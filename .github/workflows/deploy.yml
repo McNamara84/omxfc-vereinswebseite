@@ -46,7 +46,7 @@ jobs:
           labels: org.opencontainers.image.source=https://github.com/McNamara84/omxfc-vereinswebseite
 
       - name: Scan patched Typesense before deployment
-        uses: anchore/scan-action@27805bf3b4e84b4a5c980df22ed233c00390a439 # v7.4.2
+        uses: anchore/scan-action@11983a512817154c80a9db660c1a184be7513ed6 # v7.4.3
         with:
           image: ghcr.io/mcnamara84/omxfc-vereinswebseite@${{ steps.build-typesense.outputs.digest }}
           grype-version: v0.122.1
@@ -68,7 +68,7 @@ jobs:
           labels: org.opencontainers.image.source=https://github.com/McNamara84/omxfc-vereinswebseite
 
       - name: Scan patched Nginx before deployment
-        uses: anchore/scan-action@27805bf3b4e84b4a5c980df22ed233c00390a439 # v7.4.2
+        uses: anchore/scan-action@11983a512817154c80a9db660c1a184be7513ed6 # v7.4.3
         with:
           image: ghcr.io/mcnamara84/omxfc-vereinswebseite@${{ steps.build-nginx.outputs.digest }}
           grype-version: v0.122.1
@@ -91,7 +91,7 @@ jobs:
           labels: org.opencontainers.image.source=https://github.com/McNamara84/omxfc-vereinswebseite
 
       - name: Scan patched MariaDB before deployment
-        uses: anchore/scan-action@27805bf3b4e84b4a5c980df22ed233c00390a439 # v7.4.2
+        uses: anchore/scan-action@11983a512817154c80a9db660c1a184be7513ed6 # v7.4.3
         with:
           image: ghcr.io/mcnamara84/omxfc-vereinswebseite@${{ steps.build-database.outputs.digest }}
           grype-version: v0.122.1
@@ -122,7 +122,7 @@ jobs:
           labels: org.opencontainers.image.source=https://github.com/McNamara84/omxfc-vereinswebseite
 
       - name: Scan pushed image for fixable high and critical vulnerabilities
-        uses: anchore/scan-action@27805bf3b4e84b4a5c980df22ed233c00390a439 # v7.4.2
+        uses: anchore/scan-action@11983a512817154c80a9db660c1a184be7513ed6 # v7.4.3
         with:
           image: ghcr.io/mcnamara84/omxfc-vereinswebseite@${{ steps.build-and-push.outputs.digest }}
           grype-version: v0.122.1

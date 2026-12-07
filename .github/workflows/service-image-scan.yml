@@ -60,7 +60,7 @@ jobs:
         if: matrix.target == 'mariadb'
         run: bash docker/verify-mariadb-upgrade.sh omxfc-service-base:security-scan
       - name: Report upstream findings separately
-        uses: anchore/scan-action@27805bf3b4e84b4a5c980df22ed233c00390a439 # v7.4.2
+        uses: anchore/scan-action@11983a512817154c80a9db660c1a184be7513ed6 # v7.4.3
         with:
           image: ${{ matrix.image }}
           grype-version: v0.122.1
@@ -69,7 +69,7 @@ jobs:
           output-file: upstream-grype-report.json
       - name: Report all vulnerabilities in rebuilt ${{ matrix.target }}
         id: scan
-        uses: anchore/scan-action@27805bf3b4e84b4a5c980df22ed233c00390a439 # v7.4.2
+        uses: anchore/scan-action@11983a512817154c80a9db660c1a184be7513ed6 # v7.4.3
         with:
           image: omxfc-service-base:security-scan
           grype-version: v0.122.1
@@ -80,7 +80,7 @@ jobs:
           output-format: json
           output-file: grype-report.json
       - name: Block fixable high and critical vulnerabilities
-        uses: anchore/scan-action@27805bf3b4e84b4a5c980df22ed233c00390a439 # v7.4.2
+        uses: anchore/scan-action@11983a512817154c80a9db660c1a184be7513ed6 # v7.4.3
         with:
           image: omxfc-service-base:security-scan
           grype-version: v0.122.1
@@ -146,7 +146,7 @@ jobs:
           no-cache: true
           tags: omxfc-typesense:security-scan
       - name: Scan patched Typesense
-        uses: anchore/scan-action@27805bf3b4e84b4a5c980df22ed233c00390a439 # v7.4.2
+        uses: anchore/scan-action@11983a512817154c80a9db660c1a184be7513ed6 # v7.4.3
         with:
           image: omxfc-typesense:security-scan
           grype-version: v0.122.1
