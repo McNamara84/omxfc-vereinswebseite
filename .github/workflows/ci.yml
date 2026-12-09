@@ -56,7 +56,7 @@ jobs:
           php-version: '8.6'
           coverage: none
           extensions: uri, pdo_sqlite, sqlite3, pdo_mysql, mbstring, intl, zip, gd, exif, sockets, pcntl, bcmath
-          tools: composer:2.11.2@sha256:dd158c0afd41d15fac89e1b4e47b5d42911fe316c3687cd5edac98319b25d028
+          tools: composer:2.11.4@sha256:564e8ef1c09f08d3e3244b652e61379ee5153a8ea014debce0490ac9f81ec8de
           ini-values: error_reporting=-1, log_errors=On, display_errors=stderr, error_log=${{ runner.temp }}/php86-reports/laravel-deprecations.log.php.log
       - name: Verify PHP 8.6 security minimum
         run: php tools/ci/verify-php86.php
@@ -88,7 +88,7 @@ jobs:
           php tools/ci/prepare-php86.php "$COMPOSER_BINARY" "$RUNNER_TEMP/php86-reports/metadata.json" --verify
       - name: Setup Node.js for the shared test result gate
         if: ${{ github.event_name == 'push' || github.event_name == 'pull_request' || github.event_name == 'merge_group' }}
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: '.node-version'
       - name: Require the regular tests for this exact runtime revision

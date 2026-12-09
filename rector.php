@@ -10,6 +10,7 @@ use Pest\Rector\Rules\UseToMatchObjectRector;
 use Pest\Rector\Rules\UseToThrowRector;
 use Pest\Rector\Set\PestSetList;
 use Rector\Config\RectorConfig;
+use Rector\Php55\Rector\String_\StringClassNameToClassConstantRector;
 use Rector\Php84\Rector\MethodCall\NewMethodCallWithoutParenthesesRector;
 use Rector\Php86\Rector\FuncCall\MinMaxToClampRector;
 use Rector\TypeDeclaration\Rector\ClassMethod\BoolReturnTypeFromBooleanConstAndStrictReturnsRector;
@@ -49,6 +50,11 @@ return RectorConfig::configure()
         UseToThrowRector::class,
         // Keep Rector idempotent with Pint's constructor-call parentheses style.
         NewMethodCallWithoutParenthesesRector::class,
+        // The test asserts the literal, leading-backslash FQCN in compiled Blade
+        // output; ::class would drop the backslash and weaken the assertion.
+        StringClassNameToClassConstantRector::class => [
+            __DIR__.'/tests/Feature/AppServiceProviderTest.php',
+        ],
     ])
     ->withRules([
         BoolReturnTypeFromBooleanConstAndStrictReturnsRector::class,

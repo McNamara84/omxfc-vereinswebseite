@@ -1,7 +1,6 @@
 import L from 'leaflet';
-import 'leaflet.markercluster';
+import { MarkerClusterGroup } from 'leaflet.markercluster';
 import 'leaflet/dist/leaflet.css';
-import 'leaflet.markercluster/dist/MarkerCluster.css';
 import 'leaflet.markercluster/dist/MarkerCluster.Default.css';
 import http from './http/client';
 
@@ -63,9 +62,10 @@ export function mountMaddraxiversum(root, { signal: parentSignal } = {}) {
         popupAnchor: [0, -31]
     });
 
-    const cityMarkers = L.markerClusterGroup({
+    const cityMarkers = new MarkerClusterGroup({
         maxClusterRadius: 50,
-        disableClusteringAtZoom: 4
+        disableClusteringAtZoom: 4,
+        clusterLabel: (cluster) => `${cluster.getChildCount()} Städte`,
     });
 
     // Definiere Missionen lokal (später ggf. dynamisch vom Backend holen)
