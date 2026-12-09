@@ -16,6 +16,12 @@ class MitgliedAntragEingereicht extends Mailable
     use Queueable, SerializesModels;
 
     /**
+     * Gültigkeit des Bestätigungslinks. Erst nach der Bestätigung erfährt der
+     * Vorstand vom Antrag, daher darf der Link nicht zu früh ablaufen.
+     */
+    public const int VERIFICATION_LINK_VALID_DAYS = 7;
+
+    /**
      * Create a new message instance.
      */
     public function __construct(public User $user) {}
@@ -39,9 +45,10 @@ class MitgliedAntragEingereicht extends Mailable
             markdown: 'emails.mitglied.antrag-eingereicht',
             with: [
                 'user' => $this->user,
+                'validDays' => self::VERIFICATION_LINK_VALID_DAYS,
                 'verificationUrl' => URL::temporarySignedRoute(
                     'verification.verify.de',
-                    now()->addMinutes(60), // Link ist 60 Min. gültig
+                    now()->addDays(self::VERIFICATION_LINK_VALID_DAYS),
                     [
                         'id' => $this->user->id,
                         'hash' => sha1($this->user->email),
