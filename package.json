@@ -54,7 +54,7 @@
         "laravel-vite-plugin": "^3.2.1",
         "make-coverage-badge": "^1.2.0",
         "tailwindcss": "^4.3.5",
-        "vite": "^8.4.2",
+        "vite": "~8.3.8",
         "vitest": "^5.1.2",
         "zod": "^4.6.7"
     },

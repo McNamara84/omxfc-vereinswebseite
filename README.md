@@ -1100,6 +1100,13 @@ Playwright bleibt dagegen auf 1.64.1: Die isolierte Gegenprobe mit 1.65.1
 reproduziert beide Firefox-Abstürze bei ARIA-Referenzen und Rollen-Locators.
 Playwright 1.65.2 bündelt denselben Firefox-Build 1572 (Firefox 159) und ändert
 daran nichts.
+Vite bleibt auf der 8.3-Reihe (`~8.3.8`): Ab Vite 8.4 erfasst die V8-Coverage
+in importierten JSON-Modulen keine Anweisungen mehr. Dadurch verliert
+`tests/Fixtures/rpg-extension-rules.json` seine geschützten Coverage-Stellen,
+und der Baseline-Vergleich gegen `main` schlägt fehl. Die Gegenprobe mit
+Vitest 5.1.1 und Vite 8.4.2 zeigt dasselbe Verhalten, mit Vite 8.3.8 und
+Vitest 5.1.2 bleibt die Messung unverändert. Auch die `json`-Optionen von Vite
+stellen das alte Verhalten nicht wieder her.
 Firefox und alle Accessibility-Prüfungen bleiben aktiv. Die Playwright-/Core-
 Overrides sichern den einheitlichen funktionierenden Stand. Der Selector-Parser-
 Override bleibt wegen Typography 0.5.20 erhalten, das weiterhin 6.0.10 verlangt.
