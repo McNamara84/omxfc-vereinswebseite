@@ -1217,6 +1217,12 @@ ausgeblendet noch Scan-Grenzen abgesenkt. Der funktional notwendige
 Playwright-Pin ist damit ausdrücklich keine vollständige Sicherheitsabnahme.
 Composer und beide npm-Lockfile-Audits melden keine bekannten Paketlücken.
 
+Seit dem 11. Dezember 2026 scannt Container Security die Node-Buildstage nicht
+mehr. Das Produktions-Image übernimmt daraus nur die gebauten Assets aus
+`public/build`; Node, npm und dessen gebündeltes `tar` werden nicht ausgeliefert.
+Die JavaScript-Abhängigkeiten prüfen weiterhin npm audit und Dependency Review,
+die fertigen Images scannt der Deploy-Workflow.
+
 Chromium und Firefox bestehen vollständig mit jeweils 293 erfolgreichen Fällen
 und denselben zwei bestehenden Skips. Der VIP-Autoren-Validierungstest wartet
 beim Öffnen des Livewire-Formulars nun auf den exakt benannten Submit-Button und
