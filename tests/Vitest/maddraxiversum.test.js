@@ -4,10 +4,10 @@ const mocks = vi.hoisted(() => {
     const map = { setView: vi.fn().mockReturnThis(), addLayer: vi.fn(), fitBounds: vi.fn(), panTo: vi.fn(), removeLayer: vi.fn(), remove: vi.fn() };
     const marker = { setLatLng: vi.fn(), addTo: vi.fn().mockReturnThis(), bindPopup: vi.fn().mockReturnThis() };
     const cluster = { addLayer: vi.fn() };
-    return { map, marker, cluster, leaflet: { map: vi.fn(() => map), tileLayer: vi.fn(() => ({ addTo: vi.fn() })), icon: vi.fn(), markerClusterGroup: vi.fn(() => cluster), marker: vi.fn(() => marker), divIcon: vi.fn(), latLngBounds: vi.fn() }, get: vi.fn(), post: vi.fn() };
+    return { map, marker, cluster, MarkerClusterGroup: vi.fn(function MarkerClusterGroup() { return cluster; }), leaflet: { map: vi.fn(() => map), tileLayer: vi.fn(() => ({ addTo: vi.fn() })), icon: vi.fn(), marker: vi.fn(() => marker), divIcon: vi.fn(), latLngBounds: vi.fn() }, get: vi.fn(), post: vi.fn() };
 });
 vi.mock('leaflet', () => ({ default: mocks.leaflet }));
-vi.mock('leaflet.markercluster', () => ({}));
+vi.mock('leaflet.markercluster', () => ({ MarkerClusterGroup: mocks.MarkerClusterGroup }));
 vi.mock('../../resources/js/http/client', () => ({ default: { get: mocks.get, post: mocks.post } }));
 import { calculateBearing, mountMaddraxiversum } from '../../resources/js/maddraxiversum';
 let cleanup;
@@ -63,6 +63,8 @@ describe('Maddraxiversum lifecycle', () => {
     it('loads scoped tiles and cities and opens mission popups through one delegated listener', async () => {
         mount(); await tick();
         expect(mocks.leaflet.tileLayer).toHaveBeenCalledWith('/tiles/{z}/{x}/{y}.png', expect.any(Object));
+        expect(mocks.MarkerClusterGroup).toHaveBeenCalledWith(expect.objectContaining({ maxClusterRadius: 50, clusterLabel: expect.any(Function) }));
+        expect(mocks.MarkerClusterGroup.mock.calls[0][0].clusterLabel({ getChildCount: () => 3 })).toBe('3 Städte');
         expect(mocks.cluster.addLayer).toHaveBeenCalledTimes(1);
         expect(mocks.map.addLayer).toHaveBeenCalledWith(mocks.cluster);
         document.getElementById('map').innerHTML = '<button class="mission-link" data-city="Waashton" data-index="0">Mission</button>';

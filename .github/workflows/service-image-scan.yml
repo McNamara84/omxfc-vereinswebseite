@@ -25,17 +25,18 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
+        # node-base is a build-only stage: production copies just public/build,
+        # so Node and npm never ship. npm audit and Dependency Review cover the
+        # JavaScript dependencies; deploy.yml scans the final images.
         include:
-          - image: composer:2.11.2@sha256:919efe8e62179c71dfd31fad035fd671fe7454211c6b2aa30a10af0ab4acedba
+          - image: composer:2.11.3@sha256:faffbcaa22e8687143d4d26d474105f78a9ab13cd2835e3292b52d2768d75e50
             target: composer-bin
-          - image: php:8.6.0-fpm-trixie@sha256:cf1219d285d49cc07f37b94babecd02db21947dbd14c1d60d13860e051209790
+          - image: php:8.6.0-fpm-trixie@sha256:df9ead21fc3a43c80587a5461db3b859b0f6e3effe5da33a22fc762d5d8a4364
             target: php-base
-          - image: php:8.6.0-cli-trixie@sha256:d84acf3155d907afaa5afa9b9457c5f12016b6dc7ade84659f40cdc505cc087d
+          - image: php:8.6.0-cli-trixie@sha256:9bc69093cdff73d2dcf12bc34f4c308b8496a27dc3e6a4d0c332877289c6bf13
             target: playwright-php
             file: docker/playwright-php.Dockerfile
-          - image: node:26.13.1-alpine3.24@sha256:6bd9ab43c0ec0190ca7b2d193906cb8b7edf6e7f4afa43ddeccd6452710bffb5
-            target: node-base
-          - image: nginx:1.31.9-alpine3.24-slim@sha256:5bfced78d24d644270bedb0a9968697042e38d5c03fb6354603df025279c1cbe
+          - image: nginx:1.31.10-alpine3.24-slim@sha256:c293b28729906d97fa5302fce3bd79bd27a3ea9a5d9604e21c6ff0ebf14549fc
             target: nginx
             file: docker/nginx.Dockerfile
           - image: mariadb:13.0.2@sha256:54f493ea0d60b621a5bff84e5b20100f8b86b6efa6b79158e04756c5194a5e4d
@@ -60,7 +61,7 @@ jobs:
         if: matrix.target == 'mariadb'
         run: bash docker/verify-mariadb-upgrade.sh omxfc-service-base:security-scan
       - name: Report upstream findings separately
-        uses: anchore/scan-action@27805bf3b4e84b4a5c980df22ed233c00390a439 # v7.4.2
+        uses: anchore/scan-action@11983a512817154c80a9db660c1a184be7513ed6 # v7.4.3
         with:
           image: ${{ matrix.image }}
           grype-version: v0.122.1
@@ -69,7 +70,7 @@ jobs:
           output-file: upstream-grype-report.json
       - name: Report all vulnerabilities in rebuilt ${{ matrix.target }}
         id: scan
-        uses: anchore/scan-action@27805bf3b4e84b4a5c980df22ed233c00390a439 # v7.4.2
+        uses: anchore/scan-action@11983a512817154c80a9db660c1a184be7513ed6 # v7.4.3
         with:
           image: omxfc-service-base:security-scan
           grype-version: v0.122.1
@@ -80,7 +81,7 @@ jobs:
           output-format: json
           output-file: grype-report.json
       - name: Block fixable high and critical vulnerabilities
-        uses: anchore/scan-action@27805bf3b4e84b4a5c980df22ed233c00390a439 # v7.4.2
+        uses: anchore/scan-action@11983a512817154c80a9db660c1a184be7513ed6 # v7.4.3
         with:
           image: omxfc-service-base:security-scan
           grype-version: v0.122.1
@@ -146,7 +147,7 @@ jobs:
           no-cache: true
           tags: omxfc-typesense:security-scan
       - name: Scan patched Typesense
-        uses: anchore/scan-action@27805bf3b4e84b4a5c980df22ed233c00390a439 # v7.4.2
+        uses: anchore/scan-action@11983a512817154c80a9db660c1a184be7513ed6 # v7.4.3
         with:
           image: omxfc-typesense:security-scan
           grype-version: v0.122.1

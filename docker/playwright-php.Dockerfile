@@ -1,4 +1,4 @@
-FROM php:8.6.0-cli-trixie@sha256:d84acf3155d907afaa5afa9b9457c5f12016b6dc7ade84659f40cdc505cc087d AS playwright-php
+FROM php:8.6.0-cli-trixie@sha256:9bc69093cdff73d2dcf12bc34f4c308b8496a27dc3e6a4d0c332877289c6bf13 AS playwright-php
 
 # php:8.6-cli ships with sqlite3 and pdo_sqlite already enabled.
 RUN apt-get update \

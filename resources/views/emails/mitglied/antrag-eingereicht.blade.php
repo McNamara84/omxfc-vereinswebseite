@@ -5,6 +5,8 @@ Fast fertig! Bitte bestätige deine E-Mail-Adresse. Solange du diese nicht best�
 
 <x-mail::button :url="$verificationUrl" color="success">Mailadresse bestätigen</x-mail::button>
 
+Der Link ist {{ $validDays }} Tage lang gültig.
+
 Tuma sa feesa,
 
 Der Vorstand des OMXFC

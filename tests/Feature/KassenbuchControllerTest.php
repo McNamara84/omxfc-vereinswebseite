@@ -70,6 +70,14 @@ test('member cannot update payment status', function (): void {
         ->and($target->mitgliedsbeitrag)->toEqual(36.0);
 });
 
+test('vorstand and admin can add entries', function (string $role): void {
+    $role === 'admin' ? $this->actingAdmin() : $this->actingVorstand();
+    $this->get('/kassenbuch');
+    $response = $this->post('/kassenbuch/eintrag-hinzufuegen', ['buchungsdatum' => '2025-01-01', 'betrag' => 5, 'beschreibung' => "Beitrag {$role}", 'typ' => KassenbuchEntryType::Einnahme->value]);
+    $response->assertRedirect();
+    $this->assertDatabaseHas('kassenbuch_entries', ['beschreibung' => "Beitrag {$role}", 'betrag' => 5.0]);
+})->with(['vorstand', 'admin']);
+
 test('member cannot add entry', function (): void {
     $member = $this->actingMember();
     $this->actingAs($member);

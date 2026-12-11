@@ -31,7 +31,7 @@ jobs:
         with:
           php-version: '8.6'
           coverage: none
-          tools: composer:2.11.2@sha256:dd158c0afd41d15fac89e1b4e47b5d42911fe316c3687cd5edac98319b25d028
+          tools: composer:2.11.4@sha256:564e8ef1c09f08d3e3244b652e61379ee5153a8ea014debce0490ac9f81ec8de
           extensions: intl, zip, sockets
       - name: Verify PHP 8.6 security minimum
         run: php tools/ci/verify-php86.php
@@ -75,7 +75,7 @@ jobs:
           update: 'true'
         with:
           php-version: '8.6'
-          tools: composer:2.11.2@sha256:dd158c0afd41d15fac89e1b4e47b5d42911fe316c3687cd5edac98319b25d028
+          tools: composer:2.11.4@sha256:564e8ef1c09f08d3e3244b652e61379ee5153a8ea014debce0490ac9f81ec8de
           extensions: gd, exif, zip, sockets
           coverage: none
           ini-values: xdebug.mode=coverage
@@ -173,7 +173,7 @@ jobs:
         with:
           php-version: '8.6'
           coverage: none
-          tools: composer:2.11.2@sha256:dd158c0afd41d15fac89e1b4e47b5d42911fe316c3687cd5edac98319b25d028
+          tools: composer:2.11.4@sha256:564e8ef1c09f08d3e3244b652e61379ee5153a8ea014debce0490ac9f81ec8de
           extensions: pdo_mysql, zip, sockets
       - name: Verify PHP 8.6 security minimum
         run: php tools/ci/verify-php86.php
@@ -237,7 +237,7 @@ jobs:
           update: 'true'
         with:
           php-version: '8.6'
-          tools: composer:2.11.2@sha256:dd158c0afd41d15fac89e1b4e47b5d42911fe316c3687cd5edac98319b25d028
+          tools: composer:2.11.4@sha256:564e8ef1c09f08d3e3244b652e61379ee5153a8ea014debce0490ac9f81ec8de
           extensions: pdo_mysql, intl, zip, sockets
           coverage: none
       - name: Verify PHP 8.6 security minimum
@@ -300,7 +300,7 @@ jobs:
           update: 'true'
         with:
           php-version: '8.6'
-          tools: composer:2.11.2@sha256:dd158c0afd41d15fac89e1b4e47b5d42911fe316c3687cd5edac98319b25d028
+          tools: composer:2.11.4@sha256:564e8ef1c09f08d3e3244b652e61379ee5153a8ea014debce0490ac9f81ec8de
           extensions: pdo_mysql, intl, zip, sockets
           coverage: none
       - name: Verify PHP 8.6 security minimum
@@ -338,7 +338,7 @@ jobs:
         with:
           php-version: '8.6'
           coverage: none
-          tools: composer:2.11.2@sha256:dd158c0afd41d15fac89e1b4e47b5d42911fe316c3687cd5edac98319b25d028
+          tools: composer:2.11.4@sha256:564e8ef1c09f08d3e3244b652e61379ee5153a8ea014debce0490ac9f81ec8de
           extensions: zip, sockets
       - name: Verify PHP 8.6 security minimum
         run: php tools/ci/verify-php86.php
@@ -403,12 +403,12 @@ jobs:
           update: 'true'
         with:
           php-version: '8.6'
-          tools: composer:2.11.2@sha256:dd158c0afd41d15fac89e1b4e47b5d42911fe316c3687cd5edac98319b25d028
+          tools: composer:2.11.4@sha256:564e8ef1c09f08d3e3244b652e61379ee5153a8ea014debce0490ac9f81ec8de
           extensions: zip, sockets
           coverage: none
       - name: Verify PHP 8.6 security minimum
         run: php tools/ci/verify-php86.php
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: '.node-version'
       - name: Cache Composer dependencies
@@ -475,7 +475,7 @@ jobs:
         with:
           ref: ${{ github.sha }}
       - name: Setup Node.js
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: '.node-version'
       - name: Find the successful Vitest push for this revision

@@ -133,6 +133,35 @@ test('database failure removes newly published variants', function (): void {
         ->and($book->cover->status)->toBe(BookCoverStatus::Failed);
 });
 
+test('failure after a committed save keeps the durable published variants', function (): void {
+    $book = $this->mappedBook(71);
+    $downloader = Mockery::mock(CoverImageDownloader::class);
+    $downloader->expects('download')->once()->andReturn(['body' => 'downloaded-image', 'mime_type' => 'image/jpeg']);
+    $processor = Mockery::mock(CoverImageProcessor::class);
+    $processor->expects('process')->once()->andReturnUsing(function (Book $processedBook): array {
+        $small = "cover-ratings/{$processedBook->id}/new-small.webp";
+        $large = "cover-ratings/{$processedBook->id}/new-large.webp";
+        Storage::disk('private')->put($small, 'new-small');
+        Storage::disk('private')->put($large, 'new-large');
+
+        return ['small_path' => $small, 'large_path' => $large, 'width' => 720, 'height' => 1024, 'mime_type' => 'image/webp'];
+    });
+    $savedEvents = 0;
+    BookCover::saved(function () use (&$savedEvents): void {
+        $savedEvents++;
+        if ($savedEvents === 1) {
+            throw new RuntimeException('simulated post-commit failure');
+        }
+    });
+    $result = (new BookCoverSynchronizer($downloader, $processor))->sync($book, $this->source(71, str_repeat('8', 40)));
+    $cover = $book->fresh()->cover;
+    expect($result)->toBe('failed')
+        ->and($cover->status)->toBe(BookCoverStatus::Ready)
+        ->and($cover->small_path)->toBe("cover-ratings/{$book->id}/new-small.webp")
+        ->and($cover->last_error)->toBe('simulated post-commit failure')
+        ->and(Storage::disk('private')->allFiles())->toEqualCanonicalizing([$cover->small_path, $cover->large_path]);
+});
+
 test('dry run does not write database or storage', function (): void {
     $book = $this->mappedBook(8);
     $synchronizer = $this->synchronizer();

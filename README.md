@@ -1055,7 +1055,7 @@ synchronisiert oder neu aufgebaut werden.
 
 ## Abhängigkeiten und Supply-Chain-Prüfungen
 
-Stand der Aktualisierung: **21. November 2026**. Produktion, Entwicklung und
+Stand der Aktualisierung: **9. Dezember 2026**. Produktion, Entwicklung und
 Browser-Testserver verwenden ausschließlich das stabile PHP 8.6.0 auf Debian
 Trixie. Composer verlangt `~8.6.0`. Die Laufzeitprüfung
 [verify-php86.php](tools/ci/verify-php86.php) weist andere PHP-Reihen und
@@ -1064,43 +1064,49 @@ Vorabversionen vor der Paketinstallation zurück; die regulären CI-Jobs wählen
 Digests der offiziellen stabilen Builds gepinnt.
 
 Der vollständige Composer- und npm-Graph wurde mit den offiziellen Registries
-abgeglichen. Neu aufgelöst sind Livewire 4.4.9, Guzzle 8.5.4 und Promises 3.2.0
-sowie daisyUI 5.8.2 und das über jsdom eingebundene Undici 8.13.1. Livewire und
-Guzzle enthalten Sicherheitskorrekturen. Die neue
-[Guzzle-Sicherheitsmeldung](https://github.com/guzzle/guzzle/security/advisories/GHSA-q8h8-pjjq-cq2h)
-wird zusätzlich zum Composer-Audit berücksichtigt. Nach dem Livewire-Deployment
-sollen bereits geöffnete Seiten gemäß den
-[Release-Hinweisen](https://github.com/livewire/livewire/releases/tag/v4.4.9)
-neu geladen werden. Laravel 13.43.0, Pest 5.3.7, PHPUnit 13.4.7, PHPStan 2.3.7
-und Rector 2.8.5 bleiben aktuell. Pest begrenzt PHPUnit auf 13.4.7;
+abgeglichen. Neu aufgelöst sind unter anderem Laravel 13.46.0, Livewire 4.4.12,
+Fortify 1.45.0, die Symfony-Komponenten 8.2.0, WebAuthn-Lib 5.3.18,
+PKI-Framework 1.6.4 und CBOR-PHP 3.5.0. Damit sind alle 22 Composer-Sicherheitsmeldungen
+behoben, die das Lockfile-Audit am 9. Dezember 2026 meldete (u. a. Laravel,
+Symfony Routing, Mailer, HttpKernel, Serializer und die WebAuthn-Attestierungskette). Pest 5.4.0, PHPStan 2.4.0
+und Rector 2.9.4 sind aktuell. Pest begrenzt PHPUnit weiterhin auf 13.4.7;
 maryUI 2.9.11 benötigt weiterhin Diff 6.x und Sequence Matcher 4.x. Diese
 Upstream-Grenzen werden nicht durch Aliase oder erzwungene Major-Overrides umgangen.
+Die Mindestversionen in `composer.json` entsprechen den aufgelösten Versionen.
 
 Die [offizielle Laravel-Supporttabelle](https://laravel.com/framework/docs/13.x/releases#support-policy)
 nennt für Laravel 13 am Prüftag weiterhin PHP 8.3 bis 8.5. Die hier ausgeführten
 PHP-8.6-Projekttests sind ein eigener Kompatibilitätsnachweis; eine offizielle
 PHP-8.6-Freigabe von Laravel wird damit nicht behauptet.
 
-Node 26.13.1, npm 12.2.3 und Composer 2.11.2 sind weiterhin aktuell. Alle 14
-GitHub Actions sind gegen das jeweils aktuelle offizielle Release und dessen
-vollständige Commit-SHA geprüft; dabei sind keine Updates offen. Auch PHP 8.6.0,
-nginx 1.31.9, MariaDB 13.0.2, Typesense 30.2 und die zugehörigen Image-Digests
-der Build-Dateien wurden erneut abgeglichen. Für das unverändert versionierte
-Composer-Image 2.11.2 ist ein neuer Registry-Digest
-`sha256:50ea4d33fdcde1adb0f045547295faa1548b33872e5f789dae5b02ce2fb5de93`
-verfügbar; Dockerfile und Scan-Matrix verwenden noch den bisherigen Digest.
-Die Basisdatei `docker-compose.yml` enthält außerdem noch nginx 1.31.8 und einen
-älteren MariaDB-13.0.2-Digest. Das reguläre Deployment ersetzt diese Vorgaben
-durch die gescannten GHCR-Images und prüft das zusammengeführte Compose-Modell.
-Die Image-Pins sind als eigener Wartungsschritt abzugleichen. Die vorhandenen
-OS-Updates, MariaDB-/Typesense-Härtungen und die strikte npm-Installationsskript-
-Policy bleiben erhalten. Frische Builds und die bestehende Image-Scan-Policy
-sind verbindlich.
+Node 26.15.0 (`.node-version`, `.nvmrc`, Alpine 3.25 bzw. Trixie Slim) und
+npm 12.2.3 sind aktuell. Das Composer-Image steht auf 2.11.3, dem neuesten
+veröffentlichten Image; die CI installiert über `setup-php` das bereits
+verfügbare Composer-Phar 2.11.4 mit verifizierter SHA-256. Alle 14 GitHub Actions
+sind gegen das jeweils aktuelle offizielle Release und dessen vollständige
+Commit-SHA geprüft; aktualisiert wurden `actions/setup-node` 7.2.0 und
+`anchore/scan-action` 7.4.3. Die neu gebauten PHP-8.6.0-FPM- und -CLI-Images,
+nginx 1.31.10 und die zugehörigen Digests sind in Dockerfiles, Workflows und
+Scan-Matrix eingetragen. MariaDB bleibt auf 13.0.2, dem neuesten Patch der
+13.0-Reihe; der Wechsel auf 13.1 ist ein Datenbank-Upgrade und kein reines
+Abhängigkeitsupdate. Typesense bleibt auf 30.2, da 31.0 nur als Release Candidate
+vorliegt. Die vorhandenen OS-Updates, MariaDB-/Typesense-Härtungen und die
+strikte npm-Installationsskript-Policy bleiben erhalten. Frische Builds und die
+bestehende Image-Scan-Policy sind verbindlich.
 
 Entfernbare Paket-Pins werden durch passende Versionsbereiche und Lockfiles
 ersetzt. Der Badge-Helfer verwendet nun einen normalen kompatiblen Bereich.
 Playwright bleibt dagegen auf 1.64.1: Die isolierte Gegenprobe mit 1.65.1
 reproduziert beide Firefox-Abstürze bei ARIA-Referenzen und Rollen-Locators.
+Playwright 1.65.2 bündelt denselben Firefox-Build 1572 (Firefox 159) und ändert
+daran nichts.
+Vite bleibt auf der 8.3-Reihe (`~8.3.8`): Ab Vite 8.4 erfasst die V8-Coverage
+in importierten JSON-Modulen keine Anweisungen mehr. Dadurch verliert
+`tests/Fixtures/rpg-extension-rules.json` seine geschützten Coverage-Stellen,
+und der Baseline-Vergleich gegen `main` schlägt fehl. Die Gegenprobe mit
+Vitest 5.1.1 und Vite 8.4.2 zeigt dasselbe Verhalten, mit Vite 8.3.8 und
+Vitest 5.1.2 bleibt die Messung unverändert. Auch die `json`-Optionen von Vite
+stellen das alte Verhalten nicht wieder her.
 Firefox und alle Accessibility-Prüfungen bleiben aktiv. Die Playwright-/Core-
 Overrides sichern den einheitlichen funktionierenden Stand. Der Selector-Parser-
 Override bleibt wegen Typography 0.5.20 erhalten, das weiterhin 6.0.10 verlangt.
@@ -1108,8 +1114,11 @@ Auch der npm-interne Sicherheitspatch für ip-address bleibt notwendig.
 [Playwright-Regressionsbericht](https://github.com/microsoft/playwright/issues/43967),
 [Mozilla-Fehlerbericht](https://bugzilla.mozilla.org/show_bug.cgi?id=2090055).
 
-Leaflet 1.9.4 und MarkerCluster 1.5.3 bleiben auf ihren stabilen Releases;
-die verfügbaren 2.0-Betas werden nicht übernommen.
+MarkerCluster ist auf das stabile Release 2.0.0 umgestellt, das Leaflet 1.9
+weiterhin unterstützt. Der Maddraxiversum-Kartenaufbau verwendet dafür den
+ES-Modul-Export `MarkerClusterGroup`, verzichtet auf das entfallene
+`MarkerCluster.css` und vergibt deutsche Screenreader-Bezeichnungen für Cluster.
+Leaflet selbst bleibt auf 1.9.4; Leaflet 2.0 liegt nur als Beta vor.
 
 Die PHP-Modernisierung umfasst typisierte Konstanten, readonly-Eigenschaften und
 geeignete readonly-Klassen, Constructor Promotion, Override-Attribute, native
@@ -1207,6 +1216,12 @@ PHP zu; diese sind keine ausgeführte PHP-Laufzeit. Es werden weder Befunde
 ausgeblendet noch Scan-Grenzen abgesenkt. Der funktional notwendige
 Playwright-Pin ist damit ausdrücklich keine vollständige Sicherheitsabnahme.
 Composer und beide npm-Lockfile-Audits melden keine bekannten Paketlücken.
+
+Seit dem 11. Dezember 2026 scannt Container Security die Node-Buildstage nicht
+mehr. Das Produktions-Image übernimmt daraus nur die gebauten Assets aus
+`public/build`; Node, npm und dessen gebündeltes `tar` werden nicht ausgeliefert.
+Die JavaScript-Abhängigkeiten prüfen weiterhin npm audit und Dependency Review,
+die fertigen Images scannt der Deploy-Workflow.
 
 Chromium und Firefox bestehen vollständig mit jeweils 293 erfolgreichen Fällen
 und denselben zwei bestehenden Skips. Der VIP-Autoren-Validierungstest wartet
@@ -1776,7 +1791,7 @@ Die PHP-Tests verwenden funktionale Pest-Tests, benannte beziehungsweise gebunde
 
 Für das Deployment steht ein mehrstufiger Dockerfile bereit:
 
-1. **Node-Build-Stage** kompiliert die Vite-Assets mit Node 26.13.1 und gepatchtem npm 12.2.3 (`npm ci` + `npm run build`).
+1. **Node-Build-Stage** kompiliert die Vite-Assets mit Node 26.15.0 und gepatchtem npm 12.2.3 (`npm ci` + `npm run build`).
 2. **Gemeinsame PHP-Basis** installiert die produktions- und testrelevanten PHP-Extensions.
 3. **Production-Target** installiert Composer-Abhängigkeiten ohne Dev-Pakete, kopiert die Anwendung sowie die vorgerenderten Assets und setzt korrekte Dateiberechtigungen.
 4. **Development-Target** installiert zusätzlich Dev-Abhängigkeiten und dient als Basis für `docker-compose.dev.yml`.
