@@ -1079,7 +1079,7 @@ nennt für Laravel 13 am Prüftag weiterhin PHP 8.3 bis 8.5. Die hier ausgeführ
 PHP-8.6-Projekttests sind ein eigener Kompatibilitätsnachweis; eine offizielle
 PHP-8.6-Freigabe von Laravel wird damit nicht behauptet.
 
-Node 26.14.0 (`.node-version`, `.nvmrc`, Alpine 3.25 bzw. Trixie Slim) und
+Node 26.15.0 (`.node-version`, `.nvmrc`, Alpine 3.25 bzw. Trixie Slim) und
 npm 12.2.3 sind aktuell. Das Composer-Image steht auf 2.11.3, dem neuesten
 veröffentlichten Image; die CI installiert über `setup-php` das bereits
 verfügbare Composer-Phar 2.11.4 mit verifizierter SHA-256. Alle 14 GitHub Actions
@@ -1785,7 +1785,7 @@ Die PHP-Tests verwenden funktionale Pest-Tests, benannte beziehungsweise gebunde
 
 Für das Deployment steht ein mehrstufiger Dockerfile bereit:
 
-1. **Node-Build-Stage** kompiliert die Vite-Assets mit Node 26.14.0 und gepatchtem npm 12.2.3 (`npm ci` + `npm run build`).
+1. **Node-Build-Stage** kompiliert die Vite-Assets mit Node 26.15.0 und gepatchtem npm 12.2.3 (`npm ci` + `npm run build`).
 2. **Gemeinsame PHP-Basis** installiert die produktions- und testrelevanten PHP-Extensions.
 3. **Production-Target** installiert Composer-Abhängigkeiten ohne Dev-Pakete, kopiert die Anwendung sowie die vorgerenderten Assets und setzt korrekte Dateiberechtigungen.
 4. **Development-Target** installiert zusätzlich Dev-Abhängigkeiten und dient als Basis für `docker-compose.dev.yml`.

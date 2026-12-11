@@ -54,7 +54,7 @@ RUN composer install --no-dev --optimize-autoloader --no-scripts --no-interactio
 
 # Build Stage für Node/Vite. Die Tailwind-Quellen aus Composer-Paketen stammen
 # aus demselben frischen Vendor-Baum, der später im Production-Image landet.
-FROM node:26.14.0-alpine3.25@sha256:454d0b047f8c94058fee4e5c4c05c6ff84eb61989321c334cbb6f343f295a9eb AS node-base
+FROM node:26.15.0-alpine3.25@sha256:86e5f875d14818ce8131f24a3e8936c20694140045b8f03b645e60534852424e AS node-base
 
 COPY docker/patch-npm-security.sh /opt/npm-patches/patch-npm-security.sh
 COPY docker/npm-security/ /opt/npm-patches/npm-security/
@@ -156,7 +156,7 @@ EXPOSE 9000
 
 # Native Linux test tools avoid Windows bind-mount overhead for dependencies.
 # Both stages reuse the same PHP/dependency build as the isolated test runner.
-FROM node:26.14.0-trixie-slim@sha256:0266f6c9d930c7e62881a56f737231ea23fc02b0e96703da0784a09032f71389 AS test-node-bin
+FROM node:26.15.0-trixie-slim@sha256:d1bc497dd8ceb2b022365a924f667bca16d1cfe64079911ede70f426a8346818 AS test-node-bin
 
 FROM development AS test-node
 
