@@ -44,8 +44,8 @@ class HomeStatisticsService
                 ->count(),
             'swissMemberCount' => $members->where('land', 'Schweiz')->count(),
             'regionalStammtischCount' => count(config('regionalstammtische.stammtische', [])),
-            'bookOfferCount' => BookOffer::where('completed', false)->count(),
-            'bookRequestCount' => BookRequest::where('completed', false)->count(),
+            'bookOfferCount' => BookOffer::where('completed', false)->doesntHave('swap')->count(),
+            'bookRequestCount' => BookRequest::where('completed', false)->doesntHave('swap')->count(),
             'threeDModelCount' => ThreeDModel::count(),
             'rpgCharacterCount' => RpgCharacter::count(),
         ];

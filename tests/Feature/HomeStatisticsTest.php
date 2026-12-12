@@ -9,6 +9,7 @@ use App\Enums\Role;
 use App\Models\Book;
 use App\Models\BookOffer;
 use App\Models\BookRequest;
+use App\Models\BookSwap;
 use App\Models\CoverRating;
 use App\Models\FanfictionComment;
 use App\Models\Review;
@@ -80,6 +81,9 @@ test('statistics count community content and exclude completed or deleted entrie
     BookOffer::create([...$offer, 'book_number' => 3, 'completed' => true]);
     BookRequest::factory()->create(['completed' => false]);
     BookRequest::factory()->create(['completed' => true]);
+    $reservedOffer = BookOffer::create([...$offer, 'book_number' => 4, 'completed' => false]);
+    $reservedRequest = BookRequest::factory()->create(['completed' => false]);
+    BookSwap::create(['offer_id' => $reservedOffer->id, 'request_id' => $reservedRequest->id]);
     ThreeDModel::factory()->count(2)->create();
     RpgCharacter::factory()->count(4)->create();
 
