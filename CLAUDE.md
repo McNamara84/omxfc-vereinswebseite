@@ -1299,7 +1299,7 @@ response()->view('view', $data)
 - `mutation.yml` - Mutation Tests: verify monetary, progression and application assertions
 - `tia-baseline.yml` - Test Impact Baseline: record the full test dependency graph
 - `performance-benchmark.yml` - Homepage Performance: isolated loading-time measurements
-- `deploy.yml` - Production Deployment: build, scan and release the verified revision
+- `deploy.yml` - Deployment: build and scan images; pushes to `main` deploy test.maddrax-fanclub.de, published (non-pre)releases deploy maddrax-fanclub.de
 
 The required check is `CI erforderlich`. Renaming the former `PHP 8.6 erforderlich`
 context also requires updating the `Secure main` GitHub ruleset, preserving the

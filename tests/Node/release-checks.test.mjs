@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { assessReleaseChecks } from '../../.github/scripts/wait-for-release-checks.mjs';
+import { assessReleaseChecks, missingReleaseChecks, releaseRevisionOnMain } from '../../.github/scripts/wait-for-release-checks.mjs';
 
 const workflows = ['phpunit.yml', 'vitest.yml', 'playwright.yml', 'dependency-review.yml', 'mutation.yml', 'service-image-scan.yml', 'ci.yml'];
 const successfulRuns = () => workflows.map((file, index) => ({
@@ -83,4 +83,37 @@ test('deployment accepts a successful latest attempt independently of API order 
     for (const candidates of [[...runs, retry], [retry, ...runs]]) {
         assert.deepEqual(assessReleaseChecks(candidates), { ready: true, pending: 0 });
     }
+});
+
+test('release tags report push checks that never ran for the tagged revision', () => {
+    assert.deepEqual(missingReleaseChecks(successfulRuns()), []);
+    assert.deepEqual(missingReleaseChecks([]), workflows);
+    const runs = successfulRuns().filter(run => run.path !== '.github/workflows/mutation.yml');
+    assert.deepEqual(missingReleaseChecks(runs), ['mutation.yml']);
+    runs[0].status = 'in_progress';
+    assert.deepEqual(missingReleaseChecks(runs), ['mutation.yml']);
+});
+
+test('only revisions contained in main can be released to production', () => {
+    assert.equal(releaseRevisionOnMain({ status: 'identical' }), true);
+    assert.equal(releaseRevisionOnMain({ status: 'ahead' }), true);
+    for (const status of ['behind', 'diverged', undefined]) {
+        assert.equal(releaseRevisionOnMain({ status }), false);
+    }
+    assert.equal(releaseRevisionOnMain(null), false);
+});
+
+test('deployment workflow sends main to the test instance and published releases to production', () => {
+    const workflow = readFileSync(new URL('../../.github/workflows/deploy.yml', import.meta.url), 'utf8').replaceAll('\r\n', '\n');
+    assert.match(workflow, /^on:\n  push:\n    branches: \[ main \]\n  release:\n    types: \[ published \]\n/m);
+    assert.match(workflow, /if: github\.event_name != 'release' \|\| !github\.event\.release\.prerelease/);
+    assert.match(workflow, /group: \$\{\{ github\.event_name == 'release' && 'production-deployment' \|\| 'test-deployment' \}\}/);
+    const target = workflow.split('- name: Select deployment target')[1].split('- name: Require successful checks')[0];
+    const [production, testInstance] = target.split('          else');
+    assert.match(production, /stack-dir=\/opt\/stacks\/omxfc'/);
+    assert.match(production, /release-mode=tag/);
+    assert.match(testInstance, /stack-dir=\/opt\/stacks\/omxfc-test'/);
+    assert.match(testInstance, /public-host=test\.maddrax-fanclub\.de/);
+    assert.match(testInstance, /release-mode=main/);
+    assert.doesNotMatch(workflow, /maddrax-app|maddrax-nginx/);
 });

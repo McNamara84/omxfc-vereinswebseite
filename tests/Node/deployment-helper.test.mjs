@@ -12,7 +12,7 @@ const stateWriteDelay = fileURLToPath(new URL('./fixtures/delay-state-writes.cjs
 const workflow = fs.readFileSync(new URL('../../.github/workflows/deploy.yml', import.meta.url), 'utf8')
     .replaceAll('\r\n', '\n').split('          script: |\n')[1]
     .split('\n').map(line => line.slice(12)).join('\n')
-    .replace('cd /opt/stacks/omxfc', 'cd "$FIXTURE_ROOT"')
+    .replace("'${{ steps.target.outputs.stack-dir }}'", '"$FIXTURE_ROOT"')
     .replaceAll(/printf '%s' '\$\{\{ steps\.helper\.outputs\.[^\n]+\n/g, '')
     .replace('source .deployment/prepare-deployment.sh', 'source "$DEPLOY_HELPER"');
 const image = 'ghcr.io/mcnamara84/omxfc-vereinswebseite@sha256:' + 'a'.repeat(64);
@@ -39,7 +39,10 @@ const run = (root, extra = {}, suffix = '') => spawnSync('bash', ['-c', 'source 
     },
 });
 
-const runWorkflow = (root, extra = {}) => spawnSync('bash', ['-c', workflow
+const productionTarget = { 'container-prefix': 'maddrax', 'public-host': 'maddrax-fanclub.de', 'rollback-repository': 'omxfc-rollback' };
+const testTarget = { 'container-prefix': 'maddrax-test', 'public-host': 'test.maddrax-fanclub.de', 'rollback-repository': 'omxfc-test-rollback' };
+const runWorkflow = (root, extra = {}, target = productionTarget) => spawnSync('bash', ['-c', Object.entries(target)
+    .reduce((script, [key, value]) => script.replace(`'\${{ steps.target.outputs.${key} }}'`, `'${value}'`), workflow)
     .replace("'${{ needs.build.outputs.typesense-image }}'", `'${typesenseImage}'`)
     .replace("'${{ needs.build.outputs.nginx-image }}'", `'${nginxImage}'`)
     .replace("'${{ needs.build.outputs.database-image }}'", `'${databaseImage}'`)
@@ -491,4 +494,30 @@ test('termination during maintenance restores the original services and returns 
         assert.equal(state.maintenance, false);
         assert.ok(Object.values(state.running).every(Boolean));
     } finally { fs.rmSync(root, { recursive: true }); }
+});
+
+test('test instance deployments use their own containers, public host and rollback tags', () => {
+    const root = fixture();
+    try {
+        const result = runWorkflow(root, {}, testTarget);
+        assert.equal(result.status, 0, result.stderr);
+        const recorded = calls(root);
+        const containers = recorded.filter(args => args[0] === 'exec' || args[0] === 'inspect').map(args => args[1]);
+        assert.ok(containers.includes('maddrax-test-app') && containers.includes('maddrax-test-nginx'));
+        assert.ok(recorded.every(args => !args.includes('maddrax-app') && !args.includes('maddrax-nginx')));
+        const tags = recorded.filter(args => args[0] === 'image' && args[1] === 'tag').map(args => args[3]);
+        assert.equal(tags.length, 6);
+        assert.ok(tags.every(tag => tag.startsWith('omxfc-test-rollback:')));
+        assert.match(fs.readFileSync(root + '/.deployment/backups/' + fs.readdirSync(root + '/.deployment/backups')[0] + '/images.yml', 'utf8'), /image: omxfc-test-rollback:/);
+    } finally { fs.rmSync(root, { recursive: true }); }
+});
+
+test('invalid deployment targets fail before any Docker operation', () => {
+    for (const extra of [{ OMXFC_CONTAINER_PREFIX: 'Maddrax app' }, { OMXFC_ROLLBACK_REPOSITORY: '../rollback' }]) {
+        const root = fixture();
+        try {
+            assert.notEqual(run(root, extra).status, 0);
+            assert.equal(fs.existsSync(root + '/calls'), false);
+        } finally { fs.rmSync(root, { recursive: true }); }
+    }
 });

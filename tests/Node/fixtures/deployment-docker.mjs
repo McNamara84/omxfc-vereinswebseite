@@ -141,7 +141,7 @@ if (args[0] === 'inspect') {
     else if (joined.includes('SELECT 1')) {
         if (process.env.FAIL_OPERATION === 'database-ready') process.exit(19);
     } else if (joined.includes('php artisan')) artisan(joined);
-    else if (args[1] === 'maddrax-nginx' && joined.includes('wget')) fail('health');
+    else if (args[1].endsWith('-nginx') && joined.includes('wget')) fail('health');
 } else if (args[0] === 'ps') {
     const filter = args.find(arg => arg.startsWith('volume='));
     if (filter && filter.slice(7) === process.env.IN_USE_VOLUME) console.log('unrelated-stopped-container');

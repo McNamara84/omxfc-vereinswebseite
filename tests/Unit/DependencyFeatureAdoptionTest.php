@@ -31,10 +31,10 @@ test('deployment keeps writes paused until health checks pass', function (): voi
     $featureCheck = strpos($workflow, 'php artisan queue:pause --help --no-ansi');
     $pause = strpos($workflow, 'php artisan queue:pause --all');
     $stop = strpos($workflow, '$COMPOSE stop --timeout 360 queue');
-    $resume = strpos($workflow, 'docker exec maddrax-app php artisan queue:resume --all');
+    $resume = strpos($workflow, 'docker exec "$APP_CONTAINER" php artisan queue:resume --all');
     $start = strpos($workflow, '$COMPOSE up -d --force-recreate --no-deps queue scheduler');
-    $health = strpos($workflow, 'docker exec maddrax-nginx wget -q -O /dev/null http://127.0.0.1/up');
-    $release = strpos($workflow, 'docker exec maddrax-app php artisan up');
+    $health = strpos($workflow, 'docker exec "$NGINX_CONTAINER" wget -q -O /dev/null http://127.0.0.1/up');
+    $release = strpos($workflow, 'docker exec "$APP_CONTAINER" php artisan up');
     expect($featureCheck)->not->toBeFalse()
         ->and($pause)->not->toBeFalse()
         ->and($stop)->not->toBeFalse()
@@ -54,7 +54,7 @@ test('deployment prunes only stale dangling images after health checks', functio
     $workflow = (string) file_get_contents(dirname(__DIR__, 2).'/.github/workflows/deploy.yml');
     // nginx no longer publishes a host port (Traefik is the only entrypoint), so the
     // connectivity check goes through the nginx container directly and via Traefik/TLS.
-    $connectivityCheck = strpos($workflow, 'docker exec maddrax-nginx wget -q -O /dev/null http://127.0.0.1/');
+    $connectivityCheck = strpos($workflow, 'docker exec "$NGINX_CONTAINER" wget -q -O /dev/null http://127.0.0.1/');
     $imagePrune = strpos($workflow, 'docker image prune --force --filter "until=168h"');
     $retention = strpos($workflow, 'cleanup_deployment_retention');
     expect($connectivityCheck)->not->toBeFalse()
