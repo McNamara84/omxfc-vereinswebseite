@@ -6,14 +6,18 @@ namespace Tests\Feature;
 
 use App\Enums\Role;
 use App\Models\Reward;
+use App\Models\RewardPurchase;
 use App\Models\Team;
 use App\Models\User;
 use App\Services\RewardService;
 use Illuminate\Http\Client\Factory;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Config;
+use Illuminate\Support\Facades\Exceptions;
 use Illuminate\Support\Facades\Http;
+use Illuminate\Validation\ValidationException;
 use LogicException;
+use RuntimeException;
 use Tests\TestCase;
 
 pest()->extend(TestCase::class)->use(MitgliederKarteFeatureTestFixtures::class);
@@ -73,6 +77,61 @@ test('purchase returns friendly error when reward purchase throws logic exceptio
     $response = $this->actingAs($user)->post(route('mitglieder.karte.purchase'));
     $response->assertRedirect(route('mitglieder.karte'));
     $response->assertSessionHasErrors('reward');
+});
+
+test('purchase passes validation errors back to the map page', function (): void {
+    $user = $this->actingMember();
+    $reward = Reward::query()->firstOrCreate(['slug' => 'mitgliederkarte'], ['title' => 'Mitgliederkarte', 'description' => 'Interaktive Karte aller freigeschalteten Mitglieder.', 'cost_baxx' => 250, 'is_active' => true, 'category' => 'Allgemein', 'sort_order' => 0]);
+    $this->mock(RewardService::class, function ($mock) use ($reward) {
+        $mock->shouldReceive('resolveMitgliederkarteReward')->once()->andReturn($reward);
+        $mock->shouldReceive('purchaseReward')->once()->andThrow(ValidationException::withMessages(['reward' => 'Nicht genug Baxx.']));
+    });
+    $response = $this->actingAs($user)->post(route('mitglieder.karte.purchase'));
+    $response->assertRedirect(route('mitglieder.karte'));
+    $response->assertSessionHasErrors(['reward' => 'Nicht genug Baxx.']);
+});
+
+test('purchase reports unexpected errors and shows a friendly message', function (): void {
+    Exceptions::fake();
+    $user = $this->actingMember();
+    $reward = Reward::query()->firstOrCreate(['slug' => 'mitgliederkarte'], ['title' => 'Mitgliederkarte', 'description' => 'Interaktive Karte aller freigeschalteten Mitglieder.', 'cost_baxx' => 250, 'is_active' => true, 'category' => 'Allgemein', 'sort_order' => 0]);
+    $this->mock(RewardService::class, function ($mock) use ($reward) {
+        $mock->shouldReceive('resolveMitgliederkarteReward')->once()->andReturn($reward);
+        $mock->shouldReceive('purchaseReward')->once()->andThrow(new RuntimeException('Datenbank weg'));
+    });
+    $response = $this->actingAs($user)->post(route('mitglieder.karte.purchase'));
+    $response->assertRedirect(route('mitglieder.karte'));
+    $response->assertSessionHasErrors('reward');
+    Exceptions::assertReported(RuntimeException::class);
+});
+
+test('purchase redirects with success message after unlocking', function (): void {
+    $user = $this->actingMember();
+    $reward = Reward::query()->firstOrCreate(['slug' => 'mitgliederkarte'], ['title' => 'Mitgliederkarte', 'description' => 'Interaktive Karte aller freigeschalteten Mitglieder.', 'cost_baxx' => 250, 'is_active' => true, 'category' => 'Allgemein', 'sort_order' => 0]);
+    $this->mock(RewardService::class, function ($mock) use ($reward) {
+        $mock->shouldReceive('resolveMitgliederkarteReward')->once()->andReturn($reward);
+        $mock->shouldReceive('purchaseReward')->once()->andReturn(new RewardPurchase);
+    });
+    $response = $this->actingAs($user)->post(route('mitglieder.karte.purchase'));
+    $response->assertRedirect(route('mitglieder.karte'));
+    $response->assertSessionHas('success', 'Die Mitgliederkarte wurde freigeschaltet.');
+});
+
+test('locked route redirects to the member map', function (): void {
+    $user = $this->actingMember();
+    $this->actingAs($user)->get(route('mitglieder.karte.locked'))->assertRedirect(route('mitglieder.karte'));
+});
+
+test('stammtisch markers come from the regional stammtisch config', function (): void {
+    Config::set('regionalstammtische.stammtische', [
+        ['name' => 'Regionalstammtisch Test', 'lat' => 50.5, 'lon' => 8.25, 'address' => 'Teststadt', 'info' => 'Monatlich'],
+    ]);
+    $user = $this->actingMember();
+    $this->purchaseMemberMapReward($user);
+    $response = $this->actingAs($user)->get('/mitglieder/karte');
+    $response->assertOk();
+    expect(json_decode($response->viewData('stammtischData'), true))
+        ->toBe([['name' => 'Regionalstammtisch Test', 'lat' => 50.5, 'lon' => 8.25, 'address' => 'Teststadt', 'info' => 'Monatlich']]);
 });
 
 test('coordinates are cached', function (): void {
