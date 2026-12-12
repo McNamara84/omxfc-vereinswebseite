@@ -2,28 +2,18 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Review;
-use App\Models\Team;
+use App\Services\HomeStatisticsService;
 use Illuminate\Support\Facades\Storage;
 
 class PageController extends Controller
 {
-    public function home()
+    public function home(HomeStatisticsService $statistics)
     {
         $homeContent = config('content.home');
 
-        $team = Team::membersTeam();
-
-        if ($team) {
-            $memberCount = $team->activeUsers()->count();
-            $reviewCount = Review::withoutTrashed()
-                ->where('team_id', $team->id)
-                ->count();
-        } else {
-            // Fallback, falls das Team nicht gefunden wird
-            $memberCount = 0;
-            $reviewCount = 0;
-        }
+        $statValues = $statistics->statistics();
+        $memberCount = $statValues['memberCount'];
+        $reviewCount = $statValues['reviewCount'];
 
         $homeDescription = sprintf(
             data_get($homeContent, 'hero.meta_description_template', 'Aktuelle Projekte, Chronik und Vorteile einer Mitgliedschaft im offiziellen MADDRAX Fanclub e. V. sowie %d Community-Rezensionen zu MADDRAX-Romanen.'),
@@ -77,6 +67,7 @@ class PageController extends Controller
             'homeContent',
             'memberCount',
             'reviewCount',
+            'statValues',
             'homeDescription',
             'structuredData'
         ));

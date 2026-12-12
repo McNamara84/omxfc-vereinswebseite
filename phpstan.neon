@@ -9,6 +9,7 @@ parameters:
         - tests/Unit/MaddraxikonIdentityHmacPeppersTest.php
         - tests/Unit/UriSupportTest.php
         - tests/Unit/EuroTest.php
+        - tests/Unit/GermanPostalCodeStateTest.php
         - tests/Unit/UserNicknameOrNameTest.php
         - tests/Unit/UserPublicFirstNameTest.php
         - tests/Unit/TourDefinitionTest.php
@@ -25,6 +26,7 @@ parameters:
         - tests/Unit/PestMetadataTest.php
         - tests/Unit/FanfictionAuthorDisplayNameTest.php
         - app/Support/Euro.php
+        - app/Support/GermanPostalCodeState.php
         - app/Support/RpgExperienceRules.php
         - app/Support/UriSupport.php
         - app/Support/MaddraxikonIdentityHmacPeppers.php

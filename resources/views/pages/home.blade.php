@@ -5,10 +5,6 @@
     $projectsSection = data_get($homeContent, 'projects', []);
     $membershipSection = data_get($homeContent, 'membership', []);
     $reviewsSection = data_get($homeContent, 'reviews', []);
-    $statValues = [
-        'memberCount' => $memberCount,
-        'reviewCount' => $reviewCount,
-    ];
 @endphp
 
 <x-app-layout title="Startseite – Offizieller MADDRAX Fanclub e. V." :description="$homeDescription">
@@ -77,6 +73,25 @@
             </x-ui.panel>
         </section>
 
+        <section aria-labelledby="home-stats-heading" data-testid="home-stats">
+            <h2 id="home-stats-heading" class="sr-only">Zahlen und Fakten</h2>
+            <div class="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6">
+                @foreach(data_get($homeContent, 'stats', []) as $stat)
+                    @php
+                        $value = array_key_exists('value', $stat) ? $stat['value'] : ($statValues[$stat['value_key']] ?? 0);
+                    @endphp
+                    <x-ui.stat-tile
+                        :title="$stat['title']"
+                        :value="$value"
+                        :icon="$stat['icon'] ?? null"
+                        :description="$stat['description'] ?? null"
+                        :description-id="$stat['description_id'] ?? null"
+                        :sr-text="sprintf($stat['sr_text_template'], $value)"
+                    />
+                @endforeach
+            </div>
+        </section>
+
         <section class="grid gap-6 lg:grid-cols-2">
             @foreach($storySections as $section)
                 <x-ui.panel :title="$section['title']" :description="$section['description']">
@@ -123,23 +138,6 @@
 
                 <livewire:home-reviews />
             </x-ui.panel>
-        </section>
-
-        <section class="grid gap-4 sm:grid-cols-2">
-            @foreach(data_get($homeContent, 'stats', []) as $stat)
-                @php
-                    $value = $statValues[$stat['value_key']] ?? null;
-                @endphp
-                <x-bento-card
-                    :title="$stat['title']"
-                    :sr-text="sprintf($stat['sr_text_template'], $value)"
-                    :icon="$stat['icon']"
-                    :description-id="$stat['description_id']"
-                >
-                    <x-slot:description>{{ $stat['description'] }}</x-slot:description>
-                    <x-slot:value>{{ $value }}</x-slot:value>
-                </x-bento-card>
-            @endforeach
         </section>
     </x-public-page>
 
