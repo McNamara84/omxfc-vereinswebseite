@@ -117,3 +117,56 @@ test('deployment workflow sends main to the test instance and published releases
     assert.match(testInstance, /release-mode=main/);
     assert.doesNotMatch(workflow, /maddrax-app|maddrax-nginx/);
 });
+
+const releaseSha = 'f'.repeat(40);
+async function runTagRelease(comparisonStatus) {
+    const { mkdtempSync, readFileSync: read, rmSync, writeFileSync } = await import('node:fs');
+    const { tmpdir } = await import('node:os');
+    const path = await import('node:path');
+    const directory = mkdtempSync(path.join(tmpdir(), 'omxfc-release-'));
+    const output = path.join(directory, 'github-output');
+    writeFileSync(output, '');
+    const saved = { fetch: globalThis.fetch, env: { ...process.env } };
+    const requested = [];
+    Object.assign(process.env, {
+        GITHUB_REPOSITORY: 'McNamara84/omxfc-vereinswebseite', GITHUB_SHA: releaseSha,
+        GH_TOKEN: 'fixture-token', GITHUB_OUTPUT: output,
+    });
+    globalThis.fetch = async url => {
+        const route = String(url).replace('https://api.github.com/repos/McNamara84/omxfc-vereinswebseite/', '');
+        requested.push(route);
+        const body = route === `compare/${releaseSha}...main` ? { status: comparisonStatus }
+            : route.startsWith('actions/runs?') ? { workflow_runs: successfulRuns() }
+            : null;
+        return body ? new Response(JSON.stringify(body)) : new Response('{}', { status: 404 });
+    };
+    try {
+        // A fresh module instance reads the fixture environment at import time.
+        const { waitForReleaseChecks } = await import(`../../.github/scripts/wait-for-release-checks.mjs?tag-${comparisonStatus}`);
+        const result = await waitForReleaseChecks('tag').then(() => null, error => error);
+        return { error: result, output: read(output, 'utf8'), requested };
+    } finally {
+        globalThis.fetch = saved.fetch;
+        process.env = saved.env;
+        rmSync(directory, { recursive: true });
+    }
+}
+
+test('production release rejects a revision outside main before reading checks', async () => {
+    for (const status of ['diverged', 'behind']) {
+        const { error, output, requested } = await runTagRelease(status);
+        assert.match(error?.message ?? '', /is not part of main/);
+        assert.equal(output, '');
+        assert.deepEqual(requested, [`compare/${releaseSha}...main`]);
+    }
+});
+
+test('production release deploys a verified revision contained in main without a head check', async () => {
+    for (const status of ['identical', 'ahead']) {
+        const { error, output, requested } = await runTagRelease(status);
+        assert.equal(error, null);
+        assert.equal(output, 'deploy=true\n');
+        assert.equal(requested[0], `compare/${releaseSha}...main`);
+        assert.ok(!requested.includes('git/ref/heads/main'));
+    }
+});
