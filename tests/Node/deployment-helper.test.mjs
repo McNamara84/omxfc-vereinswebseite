@@ -10,7 +10,7 @@ const helper = fileURLToPath(new URL('../../docker/prepare-deployment.sh', impor
 const dockerFixture = fileURLToPath(new URL('./fixtures/deployment-docker.mjs', import.meta.url));
 const stateWriteDelay = fileURLToPath(new URL('./fixtures/delay-state-writes.cjs', import.meta.url));
 const workflow = fs.readFileSync(new URL('../../.github/workflows/deploy.yml', import.meta.url), 'utf8')
-    .replaceAll('\r\n', '\n').split('          script: |\n')[1]
+    .replaceAll('\r\n', '\n').split('          script: |\n')[1].split('\n      - ')[0]
     .split('\n').map(line => line.slice(12)).join('\n')
     .replace("'${{ steps.target.outputs.stack-dir }}'", '"$FIXTURE_ROOT"')
     .replaceAll(/printf '%s' '\$\{\{ steps\.helper\.outputs\.[^\n]+\n/g, '')

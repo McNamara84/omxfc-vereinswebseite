@@ -208,3 +208,17 @@ test('test deployments do not wait for a missing CodeQL analysis', async () => {
     assert.equal(error, null);
     assert.equal(output, 'deploy=true\n');
 });
+
+test('mutable image tags move only to a digest that passed the gates and was deployed', () => {
+    const workflow = readFileSync(new URL('../../.github/workflows/deploy.yml', import.meta.url), 'utf8').replaceAll('\r\n', '\n');
+    const [build, deploy] = workflow.split('\n  deploy:\n');
+    assert.doesNotMatch(build, /omxfc-vereinswebseite:(latest|test)\b|'latest' \|\| 'test'/);
+    assert.match(build, /tags: ghcr\.io\/mcnamara84\/omxfc-vereinswebseite:\$\{\{ github\.sha \}\}\n/);
+    const steps = deploy.split('\n      - ');
+    const index = name => steps.findIndex(step => step.startsWith(`name: ${name}`));
+    const checks = index('Require successful checks'), ssh = index('Deploy via SSH'), promote = index('Promote the deployed image');
+    assert.ok(checks >= 0 && ssh > checks && promote > ssh);
+    assert.match(steps[promote], /if: steps\.checks\.outputs\.deploy == 'true'/);
+    assert.match(steps[promote], /APP_IMAGE: \$\{\{ needs\.build\.outputs\.app-image \}\}/);
+    assert.match(steps[promote], /docker buildx imagetools create --tag "\$MUTABLE_TAG" "\$APP_IMAGE"/);
+});
