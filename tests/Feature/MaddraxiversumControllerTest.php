@@ -10,8 +10,10 @@ use App\Models\Reward;
 use App\Models\UserPoint;
 use App\Services\RewardService;
 use Carbon\Carbon;
+use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Schema;
 use Tests\TestCase;
 
 pest()->extend(TestCase::class)->use(MaddraxiversumControllerTestFixtures::class);
@@ -109,7 +111,11 @@ test('check mission status uses active special offer rule', function (): void {
 });
 
 test('migration provides a purchasable maddraxiversum reward that unlocks the map', function (): void {
-    $reward = Reward::where('slug', 'maddraxiversum')->firstOrFail();
+    // The test seeder already creates the reward; remove it so only the migration can provide it.
+    Reward::where('slug', 'maddraxiversum')->delete();
+    (require database_path('migrations/2026_12_11_120000_add_maddraxiversum_reward.php'))->up();
+
+    $reward = Reward::where('slug', 'maddraxiversum')->sole();
     expect($reward->is_active)->toBeTrue()
         ->and($reward->cost_baxx)->toBe(9)
         ->and($reward->category)->toBe('Maddraxiversum');
@@ -144,4 +150,14 @@ test('maddraxiversum reward migration keeps purchases and admin changes across r
     $reward->update(['is_active' => false]);
     $migration->up();
     expect($reward->fresh()->is_active)->toBeFalse();
+});
+
+test('maddraxiversum reward migration adds the rollback column when it is missing', function (): void {
+    Reward::where('slug', 'maddraxiversum')->delete();
+    Schema::table('rewards', fn (Blueprint $table) => $table->dropColumn('disabled_by_rollback'));
+
+    (require database_path('migrations/2026_12_11_120000_add_maddraxiversum_reward.php'))->up();
+
+    expect(Schema::hasColumn('rewards', 'disabled_by_rollback'))->toBeTrue()
+        ->and(Reward::where('slug', 'maddraxiversum')->sole()->is_active)->toBeTrue();
 });

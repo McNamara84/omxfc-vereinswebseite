@@ -1,7 +1,9 @@
 <?php
 
 use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Schema;
 
 /**
  * Legt die Belohnung "Maddraxiversum" an.
@@ -15,6 +17,7 @@ return new class extends Migration
 {
     public function up(): void
     {
+        $this->ensureRollbackState();
         DB::table('rewards')->where('slug', 'maddraxiversum')->where('disabled_by_rollback', true)
             ->update(['is_active' => true, 'disabled_by_rollback' => false, 'updated_at' => now()]);
 
@@ -35,10 +38,23 @@ return new class extends Migration
 
     public function down(): void
     {
+        $this->ensureRollbackState();
         // Belohnung und Käufe bleiben erhalten; nur eine aktive Belohnung wird
         // als durch Rollback deaktiviert markiert, damit eine bewusste
         // Admin-Deaktivierung beim erneuten up() nicht überschrieben wird.
         DB::table('rewards')->where('slug', 'maddraxiversum')->where('is_active', true)
             ->update(['is_active' => false, 'disabled_by_rollback' => true, 'updated_at' => now()]);
+    }
+
+    private function ensureRollbackState(): void
+    {
+        // Installationen, die die ursprüngliche Bildersuche-Migration ohne
+        // diese Spalte ausgeführt haben, bekommen sie hier nachgereicht. Sie
+        // bleibt beim Rollback zusammen mit der Kaufhistorie erhalten.
+        if (! Schema::hasColumn('rewards', 'disabled_by_rollback')) {
+            Schema::table('rewards', function (Blueprint $table) {
+                $table->boolean('disabled_by_rollback')->default(false);
+            });
+        }
     }
 };
