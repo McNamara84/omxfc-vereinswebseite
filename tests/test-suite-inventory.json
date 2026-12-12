@@ -1462,6 +1462,7 @@
       "forced sync publishes new files before deleting obsolete variants",
       "temporary download failure preserves a working cover and marks a new one failed",
       "database failure removes newly published variants",
+      "failure after a committed save keeps the durable published variants",
       "dry run does not write database or storage",
       "runner batches api requests and reports each result",
       "sync command fails closed when disabled and validates filters"
@@ -1696,6 +1697,7 @@
     "database": true,
     "methods": [
       "email can be verified and mails sent",
+      "verification link from application mail stays valid for seven days",
       "verification fails with invalid hash",
       "already verified user gets redirected with message"
     ],
@@ -2342,7 +2344,8 @@
       "shows max five reviews",
       "empty state when no reviews",
       "soft deleted reviews are excluded",
-      "reviews are cached as array payloads for five minutes"
+      "reviews are cached as array payloads for five minutes",
+      "date prefix is rendered outside the bold review title"
     ],
     "seeders": []
   },
@@ -2473,6 +2476,7 @@
       "update payment updates membership since",
       "index returns page for kassenwart",
       "member cannot update payment status",
+      "vorstand and admin can add entries",
       "member cannot add entry",
       "kassenbuch forms have accessibility attributes",
       "add entry requires fields",
@@ -3523,7 +3527,10 @@
       "get mission status returns none when no mission exists",
       "get mission status reports progression",
       "check mission status marks completed and awards points from effective rule",
-      "check mission status uses active special offer rule"
+      "check mission status uses active special offer rule",
+      "migration provides a purchasable maddraxiversum reward that unlocks the map",
+      "maddraxiversum reward migration keeps purchases and admin changes across rollbacks",
+      "maddraxiversum reward migration adds the rollback column when it is missing"
     ],
     "seeders": []
   },
