@@ -74,6 +74,6 @@ test('the stack layout provides every relative bind mount from the repository', 
     preg_match_all('/^\s+- (\.\/[^:\s]+):/m', $compose, $mounts);
     // Relative paths resolve from /opt/stacks/omxfc-test, which mirrors the repository root.
     expect($mounts[1])->toBe(['./deploy/nginx/laravel.conf'])
-        ->and(is_file($root.'/deploy/nginx/laravel.conf'))->toBeTrue()
+        ->and($root.'/deploy/nginx/laravel.conf')->toBeFile()
         ->and($compose)->toContain('deploy/nginx/laravel.conf      (Kopie von deploy/nginx/laravel.conf)');
 });
