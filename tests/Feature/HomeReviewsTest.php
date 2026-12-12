@@ -70,3 +70,16 @@ test('reviews are cached as array payloads for five minutes', function (): void 
         ->and($cachedReviews[0]['reviewed_at_iso'])->toBeString()
         ->and($cachedReviews[0]['reviewed_at_label'])->toBeString();
 });
+
+test('date prefix is rendered outside the bold review title', function (): void {
+    $team = Team::query()->where('name', 'Mitglieder')->first();
+    $user = User::factory()->create();
+    $book = Book::factory()->create(['title' => 'Datum Roman', 'roman_number' => 88]);
+    Review::factory()->create(['team_id' => $team->id, 'user_id' => $user->id, 'book_id' => $book->id, 'title' => 'Datum Rezension']);
+
+    $html = Livewire::test(HomeReviews::class)->html();
+
+    expect($html)
+        ->toMatch('/<span class="text-sm font-normal text-base-content\/75" data-testid="home-review-date">\s*vom\s*<time /')
+        ->not->toMatch('/<\/span>\s*vom\s*<time/');
+});

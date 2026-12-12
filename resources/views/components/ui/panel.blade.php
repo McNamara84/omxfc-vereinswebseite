@@ -6,8 +6,6 @@
 ])
 
 <section {{ $attributes->class(['omxfc-panel relative min-w-0 rounded-2xl border border-base-content/10 bg-base-100', 'p-4 sm:p-5' => $density === 'compact', 'p-6' => $density !== 'compact']) }}>
-    <div class="absolute inset-x-0 top-0 h-px bg-linear-to-r from-primary/35 via-accent/25 to-transparent"></div>
-
     @if(isset($header) || $title || $description || $eyebrow)
         <div class="mb-4 flex flex-col gap-3 lg:flex-row lg:items-start lg:justify-between">
             @isset($header)

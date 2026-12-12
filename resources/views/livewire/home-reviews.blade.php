@@ -19,14 +19,15 @@
                             {{ $review['roman_title'] }}
                         </p>
                     </div>
-                    <h3 class="mt-3 flex flex-wrap items-center gap-1 text-base font-semibold text-base-content">
+                    <h3 class="mt-3 flex flex-wrap items-baseline gap-x-1 text-base font-semibold text-base-content">
                         <span>{{ $review['review_title'] }}</span>
-                        vom
-                        <time datetime="{{ $review['reviewed_at_iso'] }}"
-                              class="text-sm font-normal text-base-content/75"
-                              aria-label="Rezension veröffentlicht am {{ $review['reviewed_at_label'] }}">
-                            {{ $review['reviewed_at_label'] }}
-                        </time>
+                        <span class="text-sm font-normal text-base-content/75" data-testid="home-review-date">
+                            vom
+                            <time datetime="{{ $review['reviewed_at_iso'] }}"
+                                  aria-label="Rezension veröffentlicht am {{ $review['reviewed_at_label'] }}">
+                                {{ $review['reviewed_at_label'] }}
+                            </time>
+                        </span>
                     </h3>
                     <p class="mt-2 text-sm leading-relaxed text-base-content/72">
                         {{ $review['excerpt'] }}
