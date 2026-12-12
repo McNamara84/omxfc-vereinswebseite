@@ -6,10 +6,14 @@ namespace Tests\Feature;
 
 use App\Models\BaxxEarningRule;
 use App\Models\MaddraxiversumBaxxSpecialOffer;
+use App\Models\Reward;
 use App\Models\UserPoint;
+use App\Services\RewardService;
 use Carbon\Carbon;
+use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Schema;
 use Tests\TestCase;
 
 pest()->extend(TestCase::class)->use(MaddraxiversumControllerTestFixtures::class);
@@ -104,4 +108,56 @@ test('check mission status uses active special offer rule', function (): void {
     $this->postJson('/mission/status-pruefen')->assertOk()->assertJson(['status' => 'completed']);
     $this->assertDatabaseHas('user_points', ['user_id' => $user->id, 'team_id' => $user->currentTeam->id, 'points' => 11]);
     expect(UserPoint::count())->toBe(1);
+});
+
+test('migration provides a purchasable maddraxiversum reward that unlocks the map', function (): void {
+    // The test seeder already creates the reward; remove it so only the migration can provide it.
+    Reward::where('slug', 'maddraxiversum')->delete();
+    (require database_path('migrations/2026_12_11_120000_add_maddraxiversum_reward.php'))->up();
+
+    $reward = Reward::where('slug', 'maddraxiversum')->sole();
+    expect($reward->is_active)->toBeTrue()
+        ->and($reward->cost_baxx)->toBe(9)
+        ->and($reward->category)->toBe('Maddraxiversum');
+
+    $user = $this->actingMember('Mitglied', 9);
+    $this->actingAs($user);
+    $this->get('/maddraxiversum')->assertViewHas('showMap', false);
+
+    app(RewardService::class)->purchaseReward($user, $reward);
+
+    $this->get('/maddraxiversum')->assertOk()->assertViewHas('showMap', true);
+});
+
+test('maddraxiversum reward migration keeps purchases and admin changes across rollbacks', function (): void {
+    $reward = Reward::where('slug', 'maddraxiversum')->firstOrFail();
+    $user = $this->actingMember('Mitglied', 9);
+    $this->purchaseMaddraxiversumReward($user);
+    $reward->update(['cost_baxx' => 20]);
+    $migration = require database_path('migrations/2026_12_11_120000_add_maddraxiversum_reward.php');
+
+    $migration->down();
+    $migration->down();
+    expect($reward->fresh()->is_active)->toBeFalse()
+        ->and($user->hasUnlockedReward('maddraxiversum'))->toBeTrue();
+
+    $migration->up();
+    $migration->up();
+    expect($reward->fresh()->is_active)->toBeTrue()
+        ->and($reward->fresh()->cost_baxx)->toBe(20)
+        ->and(Reward::where('slug', 'maddraxiversum')->count())->toBe(1);
+
+    $reward->update(['is_active' => false]);
+    $migration->up();
+    expect($reward->fresh()->is_active)->toBeFalse();
+});
+
+test('maddraxiversum reward migration adds the rollback column when it is missing', function (): void {
+    Reward::where('slug', 'maddraxiversum')->delete();
+    Schema::table('rewards', fn (Blueprint $table) => $table->dropColumn('disabled_by_rollback'));
+
+    (require database_path('migrations/2026_12_11_120000_add_maddraxiversum_reward.php'))->up();
+
+    expect(Schema::hasColumn('rewards', 'disabled_by_rollback'))->toBeTrue()
+        ->and(Reward::where('slug', 'maddraxiversum')->sole()->is_active)->toBeTrue();
 });
