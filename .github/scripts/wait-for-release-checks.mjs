@@ -46,6 +46,22 @@ export function assessReleaseChecks(runs) {
     };
 }
 
+// CodeQL runs as GitHub's managed default setup. On main it reports only
+// "Analyze (<language>)" check runs, never a push workflow run, so it is
+// verified through the commit's check runs. Policy: any failed analysis blocks
+// both targets; production releases additionally require at least one
+// completed analysis, while test deployments do not wait for CodeQL.
+export function assessCodeqlChecks(checkRuns, { required: codeqlRequired }) {
+    if (!Array.isArray(checkRuns)) throw new Error('Malformed CodeQL check response.');
+    const analyses = checkRuns.filter(run => typeof run?.name === 'string' && run.name.startsWith('Analyze (')
+        && run.app?.slug === 'github-actions');
+    const failed = analyses.find(run => run.status === 'completed' && run.conclusion !== 'success');
+    if (failed) throw new Error(`Deployment blocked by CodeQL ${failed.name}: ${failed.conclusion} (${failed.html_url})`);
+    const pending = analyses.filter(run => run.status !== 'completed').length;
+    const missing = codeqlRequired && analyses.length === 0;
+    return { ready: pending === 0 && !missing, pending: pending + (missing ? 1 : 0), missing };
+}
+
 export function missingReleaseChecks(runs) {
     return selectReleaseChecks(runs).slice(0, required.length)
         .map((run, index) => run ? null : required[index]).filter(Boolean);
@@ -74,8 +90,11 @@ export async function waitForReleaseChecks(mode = process.env.RELEASE_MODE || 'm
             }
         }
         const { workflow_runs: runs } = await api(`actions/runs?event=push&head_sha=${sha}&per_page=100`);
-        const result = assessReleaseChecks(runs);
-        const missing = mode === 'tag' ? missingReleaseChecks(runs) : [];
+        const workflows = assessReleaseChecks(runs);
+        const { check_runs: checkRuns } = await api(`commits/${sha}/check-runs?filter=latest&per_page=100`);
+        const codeql = assessCodeqlChecks(checkRuns, { required: mode === 'tag' });
+        const result = { ready: workflows.ready && codeql.ready, pending: workflows.pending + codeql.pending };
+        const missing = mode === 'tag' ? [...missingReleaseChecks(runs), ...(codeql.missing ? ['CodeQL'] : [])] : [];
         if (missing.length > 0 && Date.now() > missingRunGrace) {
             throw new Error(`Release revision ${sha} has no push checks for ${missing.join(', ')}. `
                 + 'Tag a revision that was pushed to main and verified there, normally the current head of main.');

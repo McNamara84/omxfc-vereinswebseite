@@ -1830,8 +1830,12 @@ gh release create v1.21.0 --target main --generate-notes
 
 Vor dem Ausrollen prüft der Workflow, dass der Release-Commit in `main` enthalten
 ist und alle Release-Gates (PHP, JavaScript, Browser, Abhängigkeiten, Mutation,
-Container, CI, CodeQL) für genau diesen Commit erfolgreich waren. Ein Tag auf
-einem Zwischencommit ohne eigene Push-Läufe wird nach zehn Minuten abgelehnt.
+Container, CI, CodeQL) für genau diesen Commit erfolgreich waren. CodeQL läuft
+als verwaltetes Default-Setup und wird über die Check-Runs `Analyze (…)` des
+Commits geprüft: Eine fehlgeschlagene Analyse blockiert beide Ziele, ein Release
+braucht zusätzlich mindestens eine abgeschlossene Analyse. Ein Tag auf einem
+Zwischencommit ohne eigene Push-Läufe oder CodeQL-Analyse wird nach zehn Minuten
+abgelehnt.
 Als Vorabversion markierte Releases werden nicht produktiv ausgerollt. Beide
 Ziele haben getrennte Concurrency-Gruppen; ein laufendes Testdeployment blockiert
 kein Release.

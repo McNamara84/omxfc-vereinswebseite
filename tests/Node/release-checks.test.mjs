@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { assessReleaseChecks, missingReleaseChecks, releaseRevisionOnMain } from '../../.github/scripts/wait-for-release-checks.mjs';
+import { assessCodeqlChecks, assessReleaseChecks, missingReleaseChecks, releaseRevisionOnMain } from '../../.github/scripts/wait-for-release-checks.mjs';
 
 const workflows = ['phpunit.yml', 'vitest.yml', 'playwright.yml', 'dependency-review.yml', 'mutation.yml', 'service-image-scan.yml', 'ci.yml'];
 const successfulRuns = () => workflows.map((file, index) => ({
@@ -119,7 +119,11 @@ test('deployment workflow sends main to the test instance and published releases
 });
 
 const releaseSha = 'f'.repeat(40);
-async function runTagRelease(comparisonStatus) {
+const codeqlChecks = () => ['actions', 'javascript-typescript'].map(language => ({
+    name: `Analyze (${language})`, app: { slug: 'github-actions' }, status: 'completed', conclusion: 'success',
+    html_url: `https://example.test/${language}`,
+}));
+async function runTagRelease(comparisonStatus, checkRuns = codeqlChecks(), mode = 'tag') {
     const { mkdtempSync, readFileSync: read, rmSync, writeFileSync } = await import('node:fs');
     const { tmpdir } = await import('node:os');
     const path = await import('node:path');
@@ -137,13 +141,15 @@ async function runTagRelease(comparisonStatus) {
         requested.push(route);
         const body = route === `compare/${releaseSha}...main` ? { status: comparisonStatus }
             : route.startsWith('actions/runs?') ? { workflow_runs: successfulRuns() }
+            : route.startsWith(`commits/${releaseSha}/check-runs?`) ? { check_runs: checkRuns }
+            : route === 'git/ref/heads/main' ? { object: { sha: releaseSha } }
             : null;
         return body ? new Response(JSON.stringify(body)) : new Response('{}', { status: 404 });
     };
     try {
         // A fresh module instance reads the fixture environment at import time.
-        const { waitForReleaseChecks } = await import(`../../.github/scripts/wait-for-release-checks.mjs?tag-${comparisonStatus}`);
-        const result = await waitForReleaseChecks('tag').then(() => null, error => error);
+        const { waitForReleaseChecks } = await import(`../../.github/scripts/wait-for-release-checks.mjs?${mode}-${comparisonStatus}-${checkRuns.length}-${checkRuns[0]?.conclusion}`);
+        const result = await waitForReleaseChecks(mode).then(() => null, error => error);
         return { error: result, output: read(output, 'utf8'), requested };
     } finally {
         globalThis.fetch = saved.fetch;
@@ -169,4 +175,36 @@ test('production release deploys a verified revision contained in main without a
         assert.equal(requested[0], `compare/${releaseSha}...main`);
         assert.ok(!requested.includes('git/ref/heads/main'));
     }
+});
+
+test('CodeQL analyses are an explicit gate: failures always block, releases require an analysis', () => {
+    assert.deepEqual(assessCodeqlChecks(codeqlChecks(), { required: true }), { ready: true, pending: 0, missing: false });
+    assert.deepEqual(assessCodeqlChecks([], { required: true }), { ready: false, pending: 1, missing: true });
+    assert.deepEqual(assessCodeqlChecks([], { required: false }), { ready: true, pending: 0, missing: false });
+    const running = codeqlChecks();
+    running[1].status = 'in_progress';
+    assert.deepEqual(assessCodeqlChecks(running, { required: false }), { ready: false, pending: 1, missing: false });
+    for (const conclusion of ['failure', 'cancelled', 'skipped', 'neutral', null]) {
+        const checks = codeqlChecks();
+        checks[0].conclusion = conclusion;
+        for (const required of [true, false]) {
+            assert.throws(() => assessCodeqlChecks(checks, { required }), /Deployment blocked by CodeQL Analyze \(actions\)/);
+        }
+    }
+    const foreign = [{ ...codeqlChecks()[0], app: { slug: 'other-app' } }, { ...codeqlChecks()[0], name: 'PHP Static Analysis' }];
+    assert.equal(assessCodeqlChecks(foreign, { required: true }).missing, true);
+});
+
+test('a production release with a failed CodeQL analysis is not deployed', async () => {
+    const checks = codeqlChecks();
+    checks[1].conclusion = 'failure';
+    const { error, output } = await runTagRelease('identical', checks);
+    assert.match(error?.message ?? '', /blocked by CodeQL Analyze \(javascript-typescript\)/);
+    assert.equal(output, '');
+});
+
+test('test deployments do not wait for a missing CodeQL analysis', async () => {
+    const { error, output } = await runTagRelease('identical', [], 'main');
+    assert.equal(error, null);
+    assert.equal(output, 'deploy=true\n');
 });
