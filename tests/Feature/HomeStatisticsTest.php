@@ -11,6 +11,7 @@ use App\Models\BookOffer;
 use App\Models\BookRequest;
 use App\Models\BookSwap;
 use App\Models\CoverRating;
+use App\Models\Fanfiction;
 use App\Models\FanfictionComment;
 use App\Models\Review;
 use App\Models\ReviewComment;
@@ -71,7 +72,14 @@ test('statistics count community content and exclude completed or deleted entrie
 
     ReviewComment::create(['review_id' => $review->id, 'user_id' => $user->id, 'content' => 'Toll']);
     ReviewComment::create(['review_id' => $review->id, 'user_id' => $user->id, 'content' => 'Gelöscht'])->delete();
-    FanfictionComment::factory()->create();
+    FanfictionComment::factory()->for(Fanfiction::factory()->published())->create();
+    FanfictionComment::factory()->for(Fanfiction::factory())->create();
+    $deletedFanfiction = Fanfiction::factory()->published()->create();
+    FanfictionComment::factory()->for($deletedFanfiction)->create();
+    $deletedFanfiction->delete();
+    $deletedReview = Review::factory()->create(['team_id' => $team->id, 'user_id' => $user->id, 'book_id' => Book::factory()->create()->id]);
+    ReviewComment::create(['review_id' => $deletedReview->id, 'user_id' => $user->id, 'content' => 'Elternrezension gelöscht']);
+    $deletedReview->delete();
     CoverRating::factory()->count(3)->create();
     CoverRating::factory()->create()->delete();
 

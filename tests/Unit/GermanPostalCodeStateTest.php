@@ -43,6 +43,7 @@ test('postal codes resolve to their federal state', function (string $postalCode
     'Neu-Ulm' => ['89231', 'Bayern'],
     'Ulm' => ['89073', 'Baden-Württemberg'],
     'Nürnberg' => ['90402', 'Bayern'],
+    'surrounding whitespace' => [' 10115 ', 'Berlin'],
 ]);
 
 test('invalid postal codes resolve to null', function (?string $postalCode): void {
@@ -53,4 +54,7 @@ test('invalid postal codes resolve to null', function (?string $postalCode): voi
     'too short' => ['1234'],
     'swiss' => ['8001'],
     'below range' => ['00999'],
+    'trailing letters' => ['10115abc'],
+    'inner space' => ['10 115'],
+    'country prefix' => ['D-10115'],
 ]);

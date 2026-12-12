@@ -34,7 +34,8 @@ class HomeStatisticsService
             'reviewCount' => $team
                 ? Review::withoutTrashed()->where('team_id', $team->id)->count()
                 : 0,
-            'commentCount' => ReviewComment::count() + FanfictionComment::count(),
+            'commentCount' => ReviewComment::whereHas('review')->count()
+                + FanfictionComment::whereHas('fanfiction', fn ($query) => $query->published())->count(),
             'coverRatingCount' => CoverRating::count(),
             'germanStateCount' => $members
                 ->where('land', 'Deutschland')

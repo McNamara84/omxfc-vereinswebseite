@@ -145,9 +145,9 @@ final class GermanPostalCodeState
 
     public static function resolve(?string $postalCode): ?string
     {
-        $digits = preg_replace('/\D/', '', (string) $postalCode);
+        $digits = trim((string) $postalCode);
 
-        if ($digits === null || strlen($digits) !== 5) {
+        if (preg_match('/^\d{5}$/', $digits) !== 1) {
             return null;
         }
 
