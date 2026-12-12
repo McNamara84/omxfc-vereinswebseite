@@ -40,7 +40,7 @@ cleanup_deployment_retention() {
         [[ "$(docker volume inspect "$old_volume" --format '{{ index .Labels "com.docker.compose.volume" }}')" = app_data ]] || continue
         kept_volume=1
         for service in app queue scheduler db typesense nginx; do
-            grep -Fxq -- "    image: omxfc-rollback:$id-$service" "$directory/images.yml" || kept_volume=0
+            grep -Fxq -- "    image: ${OMXFC_ROLLBACK_REPOSITORY:-omxfc-rollback}:$id-$service" "$directory/images.yml" || kept_volume=0
         done
         [[ "$kept_volume" = 1 ]] || continue
         created="$(date -u -d "${id:0:4}-${id:4:2}-${id:6:2} ${id:9:2}:${id:11:2}:${id:13:2}" +%s)" || return 1
@@ -114,7 +114,7 @@ cleanup_deployment_retention() {
             fi
         done
         for service in app queue scheduler db typesense nginx; do
-            tag="omxfc-rollback:$id-$service"
+            tag="${OMXFC_ROLLBACK_REPOSITORY:-omxfc-rollback}:$id-$service"
             grep -Fxq -- "$tag" <<< "$protected_tags" && continue
             if docker image inspect "$tag" >/dev/null 2>&1; then
                 docker image rm "$tag" >/dev/null || return 1

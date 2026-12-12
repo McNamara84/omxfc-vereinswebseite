@@ -1,15 +1,21 @@
-name: Production Deployment
+name: Deployment
+# Every push to main is deployed to the test instance (test.maddrax-fanclub.de).
+# Production (maddrax-fanclub.de) is deployed only when a GitHub release is
+# published; prereleases stay on the test instance.
 on:
   push:
     branches: [ main ]
+  release:
+    types: [ published ]
 permissions:
   contents: read
 concurrency:
-  group: production-deployment
+  group: ${{ github.event_name == 'release' && 'production-deployment' || 'test-deployment' }}
   cancel-in-progress: false
 jobs:
   build:
-    name: Build and Scan Production Images
+    name: Build and Scan Deployment Images
+    if: github.event_name != 'release' || !github.event.release.prerelease
     permissions:
       contents: read
       packages: write
@@ -116,9 +122,9 @@ jobs:
           no-cache: true
           sbom: true
           provenance: mode=max
-          tags: |
-            ghcr.io/mcnamara84/omxfc-vereinswebseite:latest
-            ghcr.io/mcnamara84/omxfc-vereinswebseite:${{ github.sha }}
+          # Only the revision tag here: the mutable :latest/:test tag is moved
+          # to this digest after the release gates and the deployment succeed.
+          tags: ghcr.io/mcnamara84/omxfc-vereinswebseite:${{ github.sha }}
           labels: org.opencontainers.image.source=https://github.com/McNamara84/omxfc-vereinswebseite
 
       - name: Scan pushed image for fixable high and critical vulnerabilities
@@ -134,22 +140,50 @@ jobs:
         run: bash docker/verify-deployment-compose.sh 'ghcr.io/mcnamara84/omxfc-vereinswebseite@${{ steps.build-and-push.outputs.digest }}'
 
   deploy:
-    name: Deploy Production
+    name: Deploy ${{ github.event_name == 'release' && 'Production' || 'Test Instance' }}
     needs: build
     runs-on: ubuntu-latest
     timeout-minutes: 240
+    environment:
+      name: ${{ github.event_name == 'release' && 'production' || 'test' }}
+      url: ${{ github.event_name == 'release' && 'https://maddrax-fanclub.de' || 'https://test.maddrax-fanclub.de' }}
     permissions:
       contents: read
       actions: read
+      checks: read
+      packages: write
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: .node-version
+      - name: Select deployment target
+        id: target
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+        run: |
+          if [ "$EVENT_NAME" = release ]; then
+            {
+              echo 'stack-dir=/opt/stacks/omxfc'
+              echo 'container-prefix=maddrax'
+              echo 'public-host=maddrax-fanclub.de'
+              echo 'rollback-repository=omxfc-rollback'
+              echo 'release-mode=tag'
+            } >> "$GITHUB_OUTPUT"
+          else
+            {
+              echo 'stack-dir=/opt/stacks/omxfc-test'
+              echo 'container-prefix=maddrax-test'
+              echo 'public-host=test.maddrax-fanclub.de'
+              echo 'rollback-repository=omxfc-test-rollback'
+              echo 'release-mode=main'
+            } >> "$GITHUB_OUTPUT"
+          fi
       - name: Require successful checks for this exact revision
         id: checks
         env:
           GH_TOKEN: ${{ github.token }}
+          RELEASE_MODE: ${{ steps.target.outputs.release-mode }}
         run: node .github/scripts/wait-for-release-checks.mjs
       - name: Prepare reviewed deployment helper
         if: steps.checks.outputs.deploy == 'true'
@@ -172,7 +206,13 @@ jobs:
           command_timeout: 30m
           script: |
             set -e
-            cd /opt/stacks/omxfc
+            export OMXFC_STACK_DIR='${{ steps.target.outputs.stack-dir }}'
+            export OMXFC_CONTAINER_PREFIX='${{ steps.target.outputs.container-prefix }}'
+            export OMXFC_PUBLIC_HOST='${{ steps.target.outputs.public-host }}'
+            export OMXFC_ROLLBACK_REPOSITORY='${{ steps.target.outputs.rollback-repository }}'
+            APP_CONTAINER="${OMXFC_CONTAINER_PREFIX}-app"
+            NGINX_CONTAINER="${OMXFC_CONTAINER_PREFIX}-nginx"
+            cd "$OMXFC_STACK_DIR"
 
             export OMXFC_APP_IMAGE='${{ needs.build.outputs.app-image }}'
             export OMXFC_TYPESENSE_IMAGE='${{ needs.build.outputs.typesense-image }}'
@@ -197,9 +237,9 @@ jobs:
             # --all option, so detect the option itself for the first rollout.
             DEPLOYMENT_SERVICES_TOUCHED=1
             DEPLOYMENT_PHASE='stopping application writers'
-            if docker exec maddrax-app php artisan queue:pause --help --no-ansi 2>/dev/null | grep -Fq -- "--all"; then
+            if docker exec "$APP_CONTAINER" php artisan queue:pause --help --no-ansi 2>/dev/null | grep -Fq -- "--all"; then
               echo "Pausing all queues before replacing containers..."
-              docker exec maddrax-app php artisan queue:pause --all
+              docker exec "$APP_CONTAINER" php artisan queue:pause --all
               QUEUES_PAUSED=1
             else
               echo "Global queue pause is not available yet; relying on the graceful worker stop."
@@ -246,45 +286,45 @@ jobs:
             # CRITICAL: Clear ALL caches FIRST - do this BEFORE any file operations
             echo "Clearing all caches BEFORE running any Laravel commands..."
             echo "Removing Laravel bootstrap cache files..."
-            docker exec maddrax-app sh -lc 'rm -f /var/www/html/bootstrap/cache/*.php' || true
-            docker exec maddrax-app sh -lc 'rm -rf /var/www/html/storage/framework/cache/*' || true
-            docker exec maddrax-app sh -lc 'rm -rf /var/www/html/storage/framework/views/*' || true
+            docker exec "$APP_CONTAINER" sh -lc 'rm -f /var/www/html/bootstrap/cache/*.php' || true
+            docker exec "$APP_CONTAINER" sh -lc 'rm -rf /var/www/html/storage/framework/cache/*' || true
+            docker exec "$APP_CONTAINER" sh -lc 'rm -rf /var/www/html/storage/framework/views/*' || true
             
             # Verify caches are gone
             echo "Verifying caches are removed..."
-            docker exec maddrax-app ls -la /var/www/html/bootstrap/cache/ || true
+            docker exec "$APP_CONTAINER" ls -la /var/www/html/bootstrap/cache/ || true
             
             # Erstelle den Storage-Link
-            docker exec maddrax-app php artisan storage:link || true
+            docker exec "$APP_CONTAINER" php artisan storage:link || true
             
             # Führe Migrationen aus
-            if docker exec maddrax-app php artisan migrate --force; then
+            if docker exec "$APP_CONTAINER" php artisan migrate --force; then
               echo "Migrations completed successfully"
             else
               echo "Migration failed, checking logs..."
-              docker logs maddrax-app
+              docker logs "$APP_CONTAINER"
               exit 1
             fi
             
             # Cache-Management - REBUILD caches after migrations
             echo "Rebuilding caches..."
-            docker exec maddrax-app php artisan config:cache
-            docker exec maddrax-app php artisan route:cache
-            docker exec maddrax-app php artisan view:cache
+            docker exec "$APP_CONTAINER" php artisan config:cache
+            docker exec "$APP_CONTAINER" php artisan route:cache
+            docker exec "$APP_CONTAINER" php artisan view:cache
             
             # Kompendium-Index wiederherstellen falls nötig
             echo "Checking Kompendium search index..."
-            docker exec maddrax-app php artisan kompendium:rebuild-index
+            docker exec "$APP_CONTAINER" php artisan kompendium:rebuild-index
             
             # Berechtigungen setzen
             echo "Setting permissions..."
-            docker exec maddrax-app chown -R www-data:www-data /var/www/html/storage
-            docker exec maddrax-app chmod -R 775 /var/www/html/storage
+            docker exec "$APP_CONTAINER" chown -R www-data:www-data /var/www/html/storage
+            docker exec "$APP_CONTAINER" chmod -R 775 /var/www/html/storage
 
             # Keep writes paused until every release check succeeds. Laravel's
             # /up health route remains accessible during maintenance mode.
-            if docker exec maddrax-app php artisan queue:pause --help --no-ansi 2>/dev/null | grep -Fq -- "--all"; then
-              docker exec maddrax-app php artisan queue:pause --all
+            if docker exec "$APP_CONTAINER" php artisan queue:pause --help --no-ansi 2>/dev/null | grep -Fq -- "--all"; then
+              docker exec "$APP_CONTAINER" php artisan queue:pause --all
             fi
             
             # Start long-running workers only after migrations and the
@@ -300,7 +340,7 @@ jobs:
             DEPLOYMENT_PHASE='release health checks'
 
             echo "=== Verifying registered Laravel schedule ==="
-            docker exec maddrax-app php artisan app:verify-schedule --no-ansi
+            docker exec "$APP_CONTAINER" php artisan app:verify-schedule --no-ansi
 
             echo "=== Container Status ==="
             docker ps
@@ -320,34 +360,34 @@ jobs:
             echo "=== Testing connectivity ==="
             # nginx veröffentlicht keinen Host-Port mehr (Traefik ist der einzige Eintrittspunkt).
             # Geprüft wird 1) der nginx-Container direkt und 2) der Weg über Traefik inkl. Zertifikat.
-            if docker exec maddrax-nginx wget -q -O /dev/null http://127.0.0.1/up               && curl -fsS --max-time 20 --resolve maddrax-fanclub.de:443:127.0.0.1 https://maddrax-fanclub.de/up >/dev/null; then
+            if docker exec "$NGINX_CONTAINER" wget -q -O /dev/null http://127.0.0.1/up               && curl -fsS --max-time 20 --resolve "$OMXFC_PUBLIC_HOST:443:127.0.0.1" "https://$OMXFC_PUBLIC_HOST/up" >/dev/null; then
               echo "✅ Connectivity test (nginx + Traefik): PASSED"
             else
               echo "❌ Connectivity test (nginx + Traefik): FAILED"
               echo "Container logs for debugging:"
               echo "=== Nginx logs ==="
-              docker logs --tail=20 maddrax-nginx
+              docker logs --tail=20 "$NGINX_CONTAINER"
               echo "=== App logs ==="
-              docker logs --tail=20 maddrax-app
+              docker logs --tail=20 "$APP_CONTAINER"
               exit 1
             fi
             
             echo "=== Verifying Livewire assets ==="
-            if docker exec maddrax-app test -f /var/www/html/public/vendor/livewire/livewire.js; then
+            if docker exec "$APP_CONTAINER" test -f /var/www/html/public/vendor/livewire/livewire.js; then
               echo "✅ Livewire assets: FOUND"
             else
               echo "❌ Livewire assets: MISSING"
               echo "Re-publishing Livewire assets..."
-              docker exec maddrax-app php artisan vendor:publish --tag=livewire:assets --force
+              docker exec "$APP_CONTAINER" php artisan vendor:publish --tag=livewire:assets --force
             fi
 
             # Release writes only after startup, migrations, caches, indexes,
             # workers, connectivity and assets have all been checked.
-            if docker exec maddrax-app php artisan queue:resume --help --no-ansi 2>/dev/null | grep -Fq -- "--all"; then
-              docker exec maddrax-app php artisan queue:resume --all
+            if docker exec "$APP_CONTAINER" php artisan queue:resume --help --no-ansi 2>/dev/null | grep -Fq -- "--all"; then
+              docker exec "$APP_CONTAINER" php artisan queue:resume --all
             fi
             QUEUES_PAUSED=0
-            docker exec maddrax-app php artisan up
+            docker exec "$APP_CONTAINER" php artisan up
             trap - EXIT INT TERM
 
             # Cleanup is best effort after a successful release. Retain seven
@@ -365,3 +405,16 @@ jobs:
             fi
             
             echo "🚀 Deployment completed successfully!"
+      - name: Log in to GitHub Container Registry
+        if: steps.checks.outputs.deploy == 'true'
+        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Promote the deployed image to its mutable tag
+        if: steps.checks.outputs.deploy == 'true'
+        env:
+          APP_IMAGE: ${{ needs.build.outputs.app-image }}
+          MUTABLE_TAG: ghcr.io/mcnamara84/omxfc-vereinswebseite:${{ github.event_name == 'release' && 'latest' || 'test' }}
+        run: docker buildx imagetools create --tag "$MUTABLE_TAG" "$APP_IMAGE"

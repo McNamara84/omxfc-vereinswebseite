@@ -10,8 +10,24 @@ for image in "$OMXFC_APP_IMAGE" "$OMXFC_TYPESENSE_IMAGE" "$OMXFC_NGINX_IMAGE" "$
     }
 done
 
+# The same helper deploys production and the test instance. Both stacks share
+# the Docker host, so container names and rollback tags must stay disjoint.
+OMXFC_CONTAINER_PREFIX="${OMXFC_CONTAINER_PREFIX:-maddrax}"
+OMXFC_ROLLBACK_REPOSITORY="${OMXFC_ROLLBACK_REPOSITORY:-omxfc-rollback}"
+[[ "$OMXFC_CONTAINER_PREFIX" =~ ^[a-z0-9][a-z0-9_-]*$ && "$OMXFC_ROLLBACK_REPOSITORY" =~ ^[a-z0-9][a-z0-9_.-]*$ ]] || {
+    echo 'Deployment requires a valid container prefix and rollback image repository.' >&2
+    exit 1
+}
+APP_CONTAINER="$OMXFC_CONTAINER_PREFIX-app"
+
 STACK_ROOT="$(pwd -P)"
 [[ "$STACK_ROOT" != *[$'\r\n|&:']* ]] || exit 1
+# Both stacks bind-mount ./deploy/nginx/laravel.conf from their own root.
+# Without it nginx would get an empty directory mount; stop before downtime.
+[[ -f "$STACK_ROOT/deploy/nginx/laravel.conf" && ! -L "$STACK_ROOT/deploy/nginx/laravel.conf" ]] || {
+    echo 'The stack requires deploy/nginx/laravel.conf (a copy of the repository file) for the nginx bind mount.' >&2
+    exit 1
+}
 IMAGE_OVERRIDE="$STACK_ROOT/.deployment/images.compose.yml"
 BACKUP_DIR="$STACK_ROOT/.deployment/backups/$(date -u +%Y%m%dT%H%M%SZ)"
 mkdir -p "$STACK_ROOT/.deployment/backups"
@@ -27,8 +43,8 @@ fi
 
 # Docker records the actual Compose inputs, including an existing override.
 # Reuse these files and retain the project name to preserve volumes/networks.
-REGISTERED_FILES="$(docker inspect maddrax-app --format '{{ index .Config.Labels "com.docker.compose.project.config_files" }}')"
-PROJECT_NAME="$(docker inspect maddrax-app --format '{{ index .Config.Labels "com.docker.compose.project" }}')"
+REGISTERED_FILES="$(docker inspect "$APP_CONTAINER" --format '{{ index .Config.Labels "com.docker.compose.project.config_files" }}')"
+PROJECT_NAME="$(docker inspect "$APP_CONTAINER" --format '{{ index .Config.Labels "com.docker.compose.project" }}')"
 [[ "$PROJECT_NAME" =~ ^[a-z0-9][a-z0-9_-]*$ ]] || exit 1
 IFS=',' read -r -a FILES <<< "$REGISTERED_FILES"
 DEPLOY_COMPOSE_ARGS=(--project-name "$PROJECT_NAME")
@@ -74,17 +90,17 @@ $COMPOSE config > "$BACKUP_DIR/compose.yml"
 # Give each application image its own code volume. Keep the previous volume
 # for rollback instead of deleting a hard-coded volume from a guessed project.
 DEPLOYMENT_PHASE='application volume and storage preflight'
-OLD_APP_VOLUME="$(docker inspect maddrax-app --format '{{range .Mounts}}{{if and (eq .Destination "/var/www/html") (eq .Type "volume")}}{{.Name}}{{end}}{{end}}')"
+OLD_APP_VOLUME="$(docker inspect "$APP_CONTAINER" --format '{{range .Mounts}}{{if and (eq .Destination "/var/www/html") (eq .Type "volume")}}{{.Name}}{{end}}{{end}}')"
 [[ "$OLD_APP_VOLUME" =~ ^[a-zA-Z0-9][a-zA-Z0-9_.-]*$ ]] || exit 1
 [[ "$(docker volume inspect "$OLD_APP_VOLUME" --format '{{ index .Labels "com.docker.compose.volume" }}')" = 'app_data' ]] || exit 1
 [[ "$(docker volume inspect "$OLD_APP_VOLUME" --format '{{ index .Labels "com.docker.compose.project" }}')" = "$PROJECT_NAME" ]] || exit 1
 # A new code volume must never hide uploads, private novels or sessions that
 # were stored in the old code volume. Require an independent writable mount.
-APP_STORAGE_MOUNT="$(docker inspect maddrax-app --format '{{range .Mounts}}{{if and (eq .Destination "/var/www/html/storage") (eq .RW true)}}{{.Type}}:{{.Source}}{{end}}{{end}}')"
+APP_STORAGE_MOUNT="$(docker inspect "$APP_CONTAINER" --format '{{range .Mounts}}{{if and (eq .Destination "/var/www/html/storage") (eq .RW true)}}{{.Type}}:{{.Source}}{{end}}{{end}}')"
 if [[ ! "$APP_STORAGE_MOUNT" =~ ^(volume|bind):.+$ ]]; then
     # Older production stacks persist app/framework/logs individually.
     for storage_target in /var/www/html/storage/{app,framework,logs}; do
-        storage_mount="$(docker inspect maddrax-app --format "{{range .Mounts}}{{if and (eq .Destination \"$storage_target\") (eq .RW true)}}{{.Type}}:{{.Source}}{{end}}{{end}}")"
+        storage_mount="$(docker inspect "$APP_CONTAINER" --format "{{range .Mounts}}{{if and (eq .Destination \"$storage_target\") (eq .RW true)}}{{.Type}}:{{.Source}}{{end}}{{end}}")"
         [[ "$storage_mount" =~ ^(volume|bind):.+$ ]] || {
             echo 'Deployment requires an independent writable storage mount (either all storage, or app/framework/logs individually); migrate and verify storage before replacing the code volume.' >&2
             exit 1
@@ -105,7 +121,7 @@ for service in app queue scheduler db typesense nginx; do
     container="$($COMPOSE ps --all --quiet "$service")"
     [[ -n "$container" ]] || { echo "Missing deployment service: $service" >&2; exit 1; }
     old_image="$(docker inspect "$container" --format '{{.Image}}')"
-    rollback_tag="omxfc-rollback:$(basename "$BACKUP_DIR")-$service"
+    rollback_tag="$OMXFC_ROLLBACK_REPOSITORY:$(basename "$BACKUP_DIR")-$service"
     docker image tag "$old_image" "$rollback_tag"
     printf '  %s:\n    image: %s\n' "$service" "$rollback_tag" >> "$BACKUP_DIR/images.yml"
 done

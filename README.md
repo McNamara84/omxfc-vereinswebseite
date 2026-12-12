@@ -1500,7 +1500,7 @@ in der Laufzeitkonfiguration statt in dauerhaften Checknamen:
 | [Mutation Tests](.github/workflows/mutation.yml) | Wirksamkeit der fachlichen Assertions durch Mutationen prüfen |
 | [Test Impact Baseline](.github/workflows/tia-baseline.yml) | Abhängigkeitsgraph für gezielte lokale Wiederholungen erzeugen |
 | [Homepage Performance](.github/workflows/performance-benchmark.yml) | Homepage-Ladezeiten getrennt von funktionalen Tests messen |
-| [Production Deployment](.github/workflows/deploy.yml) | Produktionsimages bauen, prüfen und nach erfolgreichen Release-Gates ausrollen |
+| [Deployment](.github/workflows/deploy.yml) | Images bauen und prüfen; `main` auf die Testinstanz, veröffentlichte Releases in die Produktion ausrollen |
 
 `composer test:compatibility` prüft den eigenen PHP-Bestand einschließlich
 Sprachdateien mit PHP-8.6-AST- und nativen Syntaxprüfungen auf veraltete Nutzung.
@@ -1808,6 +1808,60 @@ php artisan view:cache
 ```
 
 Stellen Sie sicher, dass `APP_URL` in der `.env` auf die öffentlich erreichbare URL zeigt und dass ein Queue-Worker für zeitkritische Prozesse aktiv ist.
+
+### Testinstanz und Releases
+
+Der Workflow [Deployment](.github/workflows/deploy.yml) kennt zwei Ziele auf
+demselben Server:
+
+| Auslöser | Ziel | Stack auf dem Server |
+|----------|------|----------------------|
+| Push auf `main` | [test.maddrax-fanclub.de](https://test.maddrax-fanclub.de) (GitHub-Environment `test`) | `/opt/stacks/omxfc-test`, Container `maddrax-test-*` |
+| Veröffentlichtes GitHub-Release (keine Vorabversion) | [maddrax-fanclub.de](https://maddrax-fanclub.de) (GitHub-Environment `production`) | `/opt/stacks/omxfc`, Container `maddrax-*` |
+
+Änderungen landen nach dem Merge auf `main` also zuerst auf der Testinstanz.
+Für ein Produktivdeployment wird ein Release mit neuem Tag (z. B. `v1.21.0`)
+auf einen bereits auf `main` geprüften Commit veröffentlicht, normalerweise den
+aktuellen Stand von `main`:
+
+```bash
+gh release create v1.21.0 --target main --generate-notes
+```
+
+Vor dem Ausrollen prüft der Workflow, dass der Release-Commit in `main` enthalten
+ist und alle Release-Gates (PHP, JavaScript, Browser, Abhängigkeiten, Mutation,
+Container, CI, CodeQL) für genau diesen Commit erfolgreich waren. CodeQL läuft
+als verwaltetes Default-Setup und wird über die Check-Runs `Analyze (…)` des
+Commits geprüft: Eine fehlgeschlagene Analyse blockiert beide Ziele, ein Release
+braucht zusätzlich mindestens eine abgeschlossene Analyse. Ein Tag auf einem
+Zwischencommit ohne eigene Push-Läufe oder CodeQL-Analyse wird nach zehn Minuten
+abgelehnt.
+Als Vorabversion markierte Releases werden nicht produktiv ausgerollt. Beide
+Ziele haben getrennte Concurrency-Gruppen; ein laufendes Testdeployment blockiert
+kein Release.
+
+Die Testinstanz:
+
+- ist durch Basic Auth in Traefik geschützt (`/opt/stacks/traefik/auth/omxfc-test.htpasswd`,
+  Zugangsdaten liegen nur für den Server-Admin lesbar in dessen Home-Verzeichnis unter `omxfc-test-zugang.txt`) und sendet
+  `X-Robots-Tag: noindex, nofollow`. Nur `/up` bleibt für den Healthcheck offen.
+- verwendet die Compose-Datei [deploy/test-instance/compose.yml](deploy/test-instance/compose.yml)
+  mit eigenem Projektnamen, eigenen Volumes, Netzwerk und Rollback-Tags
+  (`omxfc-test-rollback:*`). Sie ist eine Vorlage für `/opt/stacks/omxfc-test`;
+  dort liegen wie bei der Produktion zusätzlich `.env.production` und eine Kopie
+  von `deploy/nginx/laravel.conf`. Fehlt diese, bricht das Deployment vor jeder
+  Downtime ab.
+- wurde am 12.12.2026 einmalig mit einer Kopie der Produktionsdatenbank und von
+  `storage/app` befüllt. Sie enthält daher echte Mitgliederdaten.
+- versendet keine Mails (`MAIL_MAILER=log`) und hat Maddraxikon-Sync,
+  -Verknüpfung, -Auszeichnungen, -Bewertungen sowie Cover- und
+  Bildersuche-Synchronisation abgeschaltet. Datenbank- und Typesense-Zugangsdaten
+  unterscheiden sich von der Produktion.
+
+Den Datenstand der Testinstanz neu aus der Produktion zu übernehmen, ist ein
+bewusster manueller Schritt (Dump aus `maddrax-db` in `maddrax-test-db`
+einspielen, danach `sessions` und `jobs` leeren und
+`php artisan kompendium:rebuild-index` in `maddrax-test-app` ausführen).
 
 Der GitHub-Deployment-Workflow nutzt ab Laravel 13.25 den globalen
 Queue-Pause-Mechanismus. Vor dem Containerwechsel nimmt der Worker keine neuen

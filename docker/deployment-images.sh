@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Check the merged service model, not the image list (which includes dependencies).
 verify_deployment_images() {
-    local app_container="${1:-maddrax-app}"
+    local app_container="${1:-${OMXFC_CONTAINER_PREFIX:-maddrax}-app}"
     # The existing app already provides PHP. Send the private resolved model
     # directly to its JSON decoder; never print it or require host-side jq/PHP.
     $COMPOSE config --format json | docker exec -i "$app_container" php -r '
