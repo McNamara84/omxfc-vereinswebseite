@@ -101,7 +101,7 @@ test('home page renders all statistic tiles above the story sections', function 
     $crawler = new Crawler($response->getContent());
     $tiles = $crawler->filter('[data-testid="home-stats"] [role="group"]');
 
-    expect($tiles)->toHaveCount(count(config('content.home.stats')));
+    expect($tiles)->toHaveSameSize(config('content.home.stats'));
 
     $titles = $tiles->each(fn (Crawler $tile): string => trim($tile->filter('h3')->text()));
 
