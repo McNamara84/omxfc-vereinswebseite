@@ -1847,7 +1847,10 @@ Die Testinstanz:
   `X-Robots-Tag: noindex, nofollow`. Nur `/up` bleibt für den Healthcheck offen.
 - verwendet die Compose-Datei [deploy/test-instance/compose.yml](deploy/test-instance/compose.yml)
   mit eigenem Projektnamen, eigenen Volumes, Netzwerk und Rollback-Tags
-  (`omxfc-test-rollback:*`).
+  (`omxfc-test-rollback:*`). Sie ist eine Vorlage für `/opt/stacks/omxfc-test`;
+  dort liegen wie bei der Produktion zusätzlich `.env.production` und eine Kopie
+  von `deploy/nginx/laravel.conf`. Fehlt diese, bricht das Deployment vor jeder
+  Downtime ab.
 - wurde am 12.12.2026 einmalig mit einer Kopie der Produktionsdatenbank und von
   `storage/app` befüllt. Sie enthält daher echte Mitgliederdaten.
 - versendet keine Mails (`MAIL_MAILER=log`) und hat Maddraxikon-Sync,

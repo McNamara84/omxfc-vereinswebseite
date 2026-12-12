@@ -22,6 +22,12 @@ APP_CONTAINER="$OMXFC_CONTAINER_PREFIX-app"
 
 STACK_ROOT="$(pwd -P)"
 [[ "$STACK_ROOT" != *[$'\r\n|&:']* ]] || exit 1
+# Both stacks bind-mount ./deploy/nginx/laravel.conf from their own root.
+# Without it nginx would get an empty directory mount; stop before downtime.
+[[ -f "$STACK_ROOT/deploy/nginx/laravel.conf" && ! -L "$STACK_ROOT/deploy/nginx/laravel.conf" ]] || {
+    echo 'The stack requires deploy/nginx/laravel.conf (a copy of the repository file) for the nginx bind mount.' >&2
+    exit 1
+}
 IMAGE_OVERRIDE="$STACK_ROOT/.deployment/images.compose.yml"
 BACKUP_DIR="$STACK_ROOT/.deployment/backups/$(date -u +%Y%m%dT%H%M%SZ)"
 mkdir -p "$STACK_ROOT/.deployment/backups"

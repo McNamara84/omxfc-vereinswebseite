@@ -3,6 +3,13 @@
 # Containernamen, Volumes, Netzwerk und Traefik-Router sind deshalb getrennt.
 # Die Images setzt der Deploy-Workflow über .deployment/images.compose.yml;
 # die OMXFC_*-Variablen in .env.production dienen nur dem ersten Start.
+#
+# Vorlage, nicht aus diesem Repository-Verzeichnis startbar: Relative Pfade gelten
+# ab /opt/stacks/omxfc-test. Wie bei der Produktion muss der Stack dort enthalten:
+#   compose.yml                    (diese Datei)
+#   .env.production                (privat, nicht versioniert)
+#   deploy/nginx/laravel.conf      (Kopie von deploy/nginx/laravel.conf)
+# prepare-deployment.sh bricht vor jeder Downtime ab, wenn die Nginx-Konfiguration fehlt.
 name: maddrax-fanclub-test
 
 x-app-environment: &app-environment

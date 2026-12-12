@@ -67,3 +67,13 @@ test('the test instance stays isolated from production names', function (): void
         ->and(array_filter($names[1], static fn (string $name): bool => ! str_starts_with($name, 'maddrax-test-')))->toBeEmpty()
         ->and($compose)->not->toContain('Host(`maddrax-fanclub.de`)');
 });
+
+test('the stack layout provides every relative bind mount from the repository', function (): void {
+    $root = dirname(__DIR__, 2);
+    $compose = (string) file_get_contents($root.'/deploy/test-instance/compose.yml');
+    preg_match_all('/^\s+- (\.\/[^:\s]+):/m', $compose, $mounts);
+    // Relative paths resolve from /opt/stacks/omxfc-test, which mirrors the repository root.
+    expect($mounts[1])->toBe(['./deploy/nginx/laravel.conf'])
+        ->and(is_file($root.'/deploy/nginx/laravel.conf'))->toBeTrue()
+        ->and($compose)->toContain('deploy/nginx/laravel.conf      (Kopie von deploy/nginx/laravel.conf)');
+});

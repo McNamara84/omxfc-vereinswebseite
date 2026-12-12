@@ -24,6 +24,8 @@ const fixture = () => {
     fs.mkdirSync(path.join(root, 'bin'));
     fs.writeFileSync(path.join(root, '.env.production'), 'FAKE_SECRET=fixture-only\n');
     fs.writeFileSync(path.join(root, 'compose.yml'), 'services: {}\n');
+    fs.mkdirSync(path.join(root, 'deploy', 'nginx'), { recursive: true });
+    fs.writeFileSync(path.join(root, 'deploy', 'nginx', 'laravel.conf'), '# fixture\n');
     // This executable has no Docker access. It records and answers fixture calls.
     fs.writeFileSync(path.join(root, 'bin', 'docker'), `#!/bin/sh\nexec node "${dockerFixture}" "$@"\n`, { mode: 0o755 });
     fs.writeFileSync(path.join(root, 'bin', 'sleep'), '#!/bin/sh\nexit 0\n', { mode: 0o755 });
@@ -520,4 +522,16 @@ test('invalid deployment targets fail before any Docker operation', () => {
             assert.equal(fs.existsSync(root + '/calls'), false);
         } finally { fs.rmSync(root, { recursive: true }); }
     }
+});
+
+test('a stack without its nginx configuration fails before any Docker operation', () => {
+    const root = fixture();
+    try {
+        fs.rmSync(root + '/deploy/nginx/laravel.conf');
+        const result = run(root);
+        assert.notEqual(result.status, 0);
+        assert.match(result.stderr, /deploy\/nginx\/laravel\.conf/);
+        assert.equal(fs.existsSync(root + '/calls'), false);
+        assert.equal(fs.existsSync(root + '/.deployment'), false);
+    } finally { fs.rmSync(root, { recursive: true }); }
 });
