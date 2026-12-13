@@ -55,7 +55,23 @@ test('maps, charts and RPG survive Livewire navigation and browser history', asy
         await navigate(page, '/maddraxiversum');
         await ready(page, '[data-maddraxiversum-map]');
         await expect(page.locator('.leaflet-container')).toHaveCount(1);
-        await expect(page.locator('[data-maddraxiversum-map] img.leaflet-tile-loaded[src*="/tiles/maddraxiversum/2/"]').first()).toBeVisible();
+        const fog = page.getByRole('checkbox', { name: 'Kartennebel' });
+        const ittalya = page.locator('#map .leaflet-tile-loaded[src*="/maddraxiversum/karte/ittalya/6/34/23"]');
+        const world = page.locator('#map .leaflet-tile-loaded[src*="/maddraxiversum/karte/welt/6/34/23"]');
+        await expect(fog).toBeChecked();
+        const zoomIn = page.locator('#map .leaflet-control-zoom-in');
+        if (await zoomIn.getAttribute('aria-disabled') !== 'true') {
+            await zoomIn.click({ modifiers: ['Shift'] });
+        }
+        await expect(zoomIn).toHaveAttribute('aria-disabled', 'true');
+        await expect(ittalya.first()).toBeVisible();
+        await expect(world).toHaveCount(0);
+        await fog.uncheck();
+        await expect(world.first()).toBeVisible();
+        await expect(ittalya).toHaveCount(0);
+        await fog.check();
+        await expect(ittalya.first()).toBeVisible();
+        await expect(world).toHaveCount(0);
         await navigate(page, '/admin/statistiken');
         await ready(page, '#admin-charts-config');
         await expect(page.locator('.leaflet-container')).toHaveCount(0);

@@ -2,12 +2,21 @@
     <div class="py-4 flex flex-col h-[calc(100vh-4rem)]">
         <div class="flex-grow mx-auto w-full px-4 lg:px-6">
             <div class="bg-base-100 overflow-hidden shadow-xl rounded-lg h-full flex flex-col">
-                <div class="p-4 flex-grow flex flex-col">
+                <div class="relative p-4 flex-grow flex flex-col">
                     @if ($showMap)
-
-
-                        <div id="map" data-maddraxiversum-map data-tile-url="{{ $tileUrl }}" class="w-full flex-grow border border-base-content/10 rounded"></div>
-
+                        <div id="map" data-maddraxiversum-map
+                             data-max-zoom="{{ $maxZoom }}"
+                             data-tile-url="{{ url('maddraxiversum/karte/ittalya/{z}/{x}/{y}') }}"
+                             @if ($canRevealWorld)
+                                 data-world-tile-url="{{ url('maddraxiversum/karte/welt/{z}/{x}/{y}') }}"
+                             @endif
+                             class="isolate w-full flex-grow border border-base-content/10 rounded" style="background-color: black"></div>
+                        @if ($canRevealWorld)
+                            <label class="absolute top-7 right-7 flex items-center gap-2 rounded-lg bg-base-100 px-3 py-2 text-sm font-medium shadow-md cursor-pointer">
+                                <input type="checkbox" class="toggle toggle-primary toggle-sm" data-maddraxiversum-fog checked autocomplete="off">
+                                Kartennebel
+                            </label>
+                        @endif
                     @else
                         <div class="bg-warning/10 border-l-4 border-warning text-warning-content p-4">
                             <p class="font-bold">Zugriff eingeschränkt</p>

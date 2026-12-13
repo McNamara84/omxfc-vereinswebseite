@@ -388,8 +388,13 @@ Route::middleware(['auth', 'verified', 'redirect.if.anwaerter'])->group(function
         Route::post('/{auktion}/nicht-verkauft', 'nichtVerkauft')->name('nicht-verkauft')->whereNumber('auktion');
     });
 
+    Route::redirect('/maddraxikon', '/maddraxiversum');
     Route::controller(MaddraxiversumController::class)->group(function () {
         Route::get('/maddraxiversum', 'index')->name('maddraxiversum.index');
+        Route::get('/maddraxiversum/karte/{layer}/{z}/{x}/{y}', 'tile')
+            ->whereIn('layer', ['ittalya', 'welt'])
+            ->where(['z' => '[0-9]', 'x' => '[0-9]{1,2}', 'y' => '[0-9]{1,2}'])
+            ->name('maddraxiversum.tile');
         Route::get('/maddraxikon-staedte', 'getCities');
         Route::post('/mission/starten', 'startMission');
         Route::post('/mission/status-pruefen', 'checkMissionStatus');

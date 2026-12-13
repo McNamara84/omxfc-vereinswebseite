@@ -11,6 +11,7 @@ use App\Models\RewardPurchase;
 use App\Models\Team;
 use App\Models\UserPoint;
 use App\Services\RewardService;
+use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Validation\ValidationException;
 use LogicException;
 use Tests\TestCase;
@@ -210,6 +211,26 @@ test('get spent baxx excludes refunded', function (): void {
     expect($this->service->getSpentBaxx($user))->toEqual(15);
     $this->service->refundPurchase($purchase1, $admin);
     expect($this->service->getSpentBaxx($user))->toEqual(10);
+});
+
+test('assert reward unlocked rejects guests', function (): void {
+    expect(fn () => $this->service->assertRewardUnlocked('maddraxiversum'))
+        ->toThrow(AuthorizationException::class, 'Nicht authentifiziert.');
+});
+
+test('assert reward unlocked grants access only to the buyer until a refund', function (): void {
+    $buyer = $this->actingMemberWithPoints(10);
+    $reward = Reward::factory()->create(['cost_baxx' => 5]);
+    $purchase = $this->service->purchaseReward($buyer, $reward);
+    $checkAccess = fn () => $this->service->assertRewardUnlocked($reward->slug);
+
+    expect($checkAccess)->not->toThrow(AuthorizationException::class);
+    $this->actingMember();
+    expect($checkAccess)->toThrow(AuthorizationException::class);
+
+    $this->actingAs($buyer);
+    $this->service->refundPurchase($purchase, $this->createUserWithRole(Role::Admin));
+    expect($checkAccess)->toThrow(AuthorizationException::class);
 });
 
 test('has unlocked reward returns true for purchased', function (): void {
