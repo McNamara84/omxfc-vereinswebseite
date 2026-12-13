@@ -24,7 +24,7 @@ async function navigate(page, path) {
 const ready = (page, selector) => expect(page.locator(selector).first()).toHaveAttribute('data-feature-state', 'ready');
 test.beforeEach(async ({ page }) => {
     page.on('dialog', dialog => dialog.accept());
-    await page.route(/tile\.openstreetmap\.org|mapdraxv2\.maddraxikon\.com/, route => route.fulfill({ status: 200, contentType: 'image/png', body: Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+/p9sAAAAASUVORK5CYII=', 'base64') }));
+    await page.route(/tile\.openstreetmap\.org/, route => route.fulfill({ status: 200, contentType: 'image/png', body: Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+/p9sAAAAASUVORK5CYII=', 'base64') }));
     await page.route('**/maddraxikon-staedte', route => route.fulfill({ json: { query: { results: {} } } }));
 });
 
@@ -55,6 +55,7 @@ test('maps, charts and RPG survive Livewire navigation and browser history', asy
         await navigate(page, '/maddraxiversum');
         await ready(page, '[data-maddraxiversum-map]');
         await expect(page.locator('.leaflet-container')).toHaveCount(1);
+        await expect(page.locator('[data-maddraxiversum-map] img.leaflet-tile-loaded[src*="/tiles/maddraxiversum/2/"]').first()).toBeVisible();
         await navigate(page, '/admin/statistiken');
         await ready(page, '#admin-charts-config');
         await expect(page.locator('.leaflet-container')).toHaveCount(0);

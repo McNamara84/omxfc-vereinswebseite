@@ -1,7 +1,11 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 const mocks = vi.hoisted(() => {
-    const map = { setView: vi.fn().mockReturnThis(), addLayer: vi.fn(), fitBounds: vi.fn(), panTo: vi.fn(), removeLayer: vi.fn(), remove: vi.fn() };
+    const map = {
+        setView: vi.fn().mockReturnThis(),
+        attributionControl: { setPosition: vi.fn() },
+        addLayer: vi.fn(), fitBounds: vi.fn(), panTo: vi.fn(), removeLayer: vi.fn(), remove: vi.fn(),
+    };
     const marker = { setLatLng: vi.fn(), addTo: vi.fn().mockReturnThis(), bindPopup: vi.fn().mockReturnThis() };
     const cluster = { addLayer: vi.fn() };
     return { map, marker, cluster, MarkerClusterGroup: vi.fn(function MarkerClusterGroup() { return cluster; }), leaflet: { map: vi.fn(() => map), tileLayer: vi.fn(() => ({ addTo: vi.fn() })), icon: vi.fn(), marker: vi.fn(() => marker), divIcon: vi.fn(), latLngBounds: vi.fn() }, get: vi.fn(), post: vi.fn() };
@@ -17,7 +21,7 @@ beforeEach(() => {
     vi.spyOn(console, 'log').mockImplementation(() => {});
     vi.spyOn(console, 'error').mockImplementation(() => {});
     window.alert = vi.fn();
-    document.body.innerHTML = '<meta name="csrf-token" content="TOKEN"><div id="map" data-tile-url="/tiles/{z}/{x}/{y}.png"></div><dialog id="mission-modal"></dialog><h3 id="mission-title"></h3><p id="mission-description"></p><span id="mission-duration"></span><button id="start-mission"></button>';
+    document.body.innerHTML = '<meta name="csrf-token" content="TOKEN"><div id="map" data-tile-url="/tiles/maddraxiversum/{z}/{x}/{y}.png"></div><dialog id="mission-modal"></dialog><h3 id="mission-title"></h3><p id="mission-description"></p><span id="mission-duration"></span><button id="start-mission"></button>';
     document.querySelector('dialog').showModal = vi.fn();
     document.querySelector('dialog').close = vi.fn();
     mocks.get.mockImplementation(url => Promise.resolve(url === '/maddraxikon-staedte'
@@ -62,7 +66,12 @@ describe('Maddraxiversum lifecycle', () => {
     });
     it('loads scoped tiles and cities and opens mission popups through one delegated listener', async () => {
         mount(); await tick();
-        expect(mocks.leaflet.tileLayer).toHaveBeenCalledWith('/tiles/{z}/{x}/{y}.png', expect.any(Object));
+        expect(mocks.map.attributionControl.setPosition).toHaveBeenCalledWith('bottomleft');
+        expect(mocks.leaflet.tileLayer).toHaveBeenCalledWith('/tiles/maddraxiversum/{z}/{x}/{y}.png', expect.objectContaining({
+            minZoom: 0,
+            maxNativeZoom: 3,
+            maxZoom: 5,
+        }));
         expect(mocks.MarkerClusterGroup).toHaveBeenCalledWith(expect.objectContaining({ maxClusterRadius: 50, clusterLabel: expect.any(Function) }));
         expect(mocks.MarkerClusterGroup.mock.calls[0][0].clusterLabel({ getChildCount: () => 3 })).toBe('3 Städte');
         expect(mocks.cluster.addLayer).toHaveBeenCalledTimes(1);

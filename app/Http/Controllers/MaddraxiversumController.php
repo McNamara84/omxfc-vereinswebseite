@@ -46,7 +46,7 @@ class MaddraxiversumController extends Controller
             'showMap' => $showMap,
             'userPoints' => $userPoints,
             'rewardConfiguration' => $this->maddraxiversumBaxxService->getMemberConfiguration(),
-            'tileUrl' => 'https://mapdraxv2.maddraxikon.com/v2/{z}/{x}/{y}.png', // URL-Muster für die Tiles
+            'tileUrl' => asset('tiles/maddraxiversum/{z}/{x}/{y}.png'),
         ]);
     }
 

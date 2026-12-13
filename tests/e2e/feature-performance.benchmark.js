@@ -43,7 +43,7 @@ test('measures five cold contexts and warm feature navigation with production as
             for (let iteration = 0; iteration < 5; iteration++) await test.step(`${scenario.name}: ${mode}, run ${iteration + 1}/5`, async () => {
                 const context = await browser.newContext({ baseURL, ...(scenario.public ? {} : { storageState }) });
                 try {
-                    await context.route(/tile\.openstreetmap\.org|mapdraxv2\.maddraxikon\.com/, route => route.fulfill({ status: 200, contentType: 'image/png', body: Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+/p9sAAAAASUVORK5CYII=', 'base64') }));
+                    await context.route(/tile\.openstreetmap\.org/, route => route.fulfill({ status: 200, contentType: 'image/png', body: Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+/p9sAAAAASUVORK5CYII=', 'base64') }));
                     await context.route('**/maddraxikon-staedte', route => route.fulfill({ json: { query: { results: {} } } }));
                     await context.addInitScript(() => {
                         window.__benchmarkLcp = null;
