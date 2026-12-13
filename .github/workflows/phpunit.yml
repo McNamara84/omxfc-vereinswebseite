@@ -366,6 +366,9 @@ jobs:
             ${{ runner.os }}-
       - name: Install Dependencies
         run: composer install -q --no-ansi --no-interaction --no-scripts --no-progress --prefer-dist
+      - name: Prepare Pest Browser
+        # This job installs Composer dependencies with scripts disabled.
+        run: php tools/testing/prepare-pest-browser.php
       - name: Directory Permissions
         run: chmod -R 777 storage bootstrap/cache
       - name: Create Database
