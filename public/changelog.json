@@ -1,5 +1,18 @@
 [
   {
+    "version": "1.21.0",
+    "pub_date": "2026-12-13",
+    "notes": [
+      "[Improved] Die Startseite zeigt zwölf Vereinskennzahlen in kompakten Kacheln.",
+      "[Improved] Im Protokollarchiv schließt sich der bisherige Jahrgang beim Öffnen eines anderen automatisch.",
+      "[Improved] Screenreader geben die Anzahl gruppierter Städte auf der Maddraxiversum-Karte auf Deutsch aus.",
+      "[Fixed] Bestätigungslinks für Mitgliedsanträge sind jetzt sieben Tage gültig.",
+      "[Fixed] Die Maddraxiversum-Karte lässt sich wieder für 100 Baxx freischalten.",
+      "[Fixed] Beim erneuten Öffnen der Menüsuche in Firefox springt der Fokus ins Suchfeld.",
+      "[Fixed] Inhaltsboxen haben sauber abgerundete Ecken, und Rezensionsdaten auf der Startseite sind einheitlich formatiert."
+    ]
+  },
+  {
     "version": "1.20.0",
     "pub_date": "2026-11-21",
     "notes": [
