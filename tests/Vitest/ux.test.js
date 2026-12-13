@@ -36,12 +36,17 @@ describe('page destinations', () => {
         expect(document.activeElement.id).toBe('hash-target');
         history.replaceState(null, '', location.pathname);
     });
-    it('reveals a deep link after Livewire navigation renders its target', () => {
+    it('switches archive years for a deep link after Livewire navigation', () => {
         vi.spyOn(window, 'requestAnimationFrame').mockImplementation(callback => { callback(); return 1; });
-        document.body.innerHTML = '<details id="deep-link"><summary>Ziel</summary></details>';
+        document.body.innerHTML = `
+            <details name="protokolle-jahrgaenge" open><summary>2026</summary></details>
+            <details name="protokolle-jahrgaenge"><summary>2023</summary><div id="deep-link">Ziel</div></details>
+        `;
         history.replaceState(null, '', '#deep-link');
         document.dispatchEvent(new Event('livewire:navigated'));
-        expect(document.querySelector('details').open).toBe(true);
+        const [latestYear, linkedYear] = document.querySelectorAll('details');
+        expect(latestYear.open).toBe(false);
+        expect(linkedYear.open).toBe(true);
         expect(document.activeElement.id).toBe('deep-link');
         history.replaceState(null, '', location.pathname);
     });

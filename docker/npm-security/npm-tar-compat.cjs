@@ -11,7 +11,11 @@ function extract(options, files) {
 
     // npm's bundled pacote pipes a Node stream into tar and waits for extraction.
     const input = new PassThrough();
-    const completion = tar.extract({ ...options, input: Readable.toWeb(input) }, files);
+    // Keep draining the pipe if tar reaches the end marker before pacote does.
+    const archive = input.iterator({ destroyOnReturn: false });
+    const completion = tar.extract({ ...options, input: archive }, files).then(() => {
+        input.resume();
+    });
     const output = new Writable({
         write(chunk, encoding, callback) {
             input.write(chunk, encoding, callback);

@@ -96,7 +96,7 @@ export default defineConfig({
   workers: playwrightWorkers,
   forbidOnly: isCI,
   retries: isCI ? 1 : 0,
-  reporter: isCI ? [['line'], ['github'], ['html', { open: 'never' }]] : 'list',
+  reporter: isCI ? [['failures'], ['github'], ['html', { open: 'never', onlyFailures: true }]] : 'list',
   
   // Browser-Projekte explizit definieren
   projects: isCI
