@@ -1101,6 +1101,11 @@ erneuten Öffnen per Strg+K fokussiert.
 [Playwright 1.66.0](https://github.com/microsoft/playwright/releases/tag/v1.66.0),
 [Firefox-Regression](https://github.com/microsoft/playwright/issues/44135).
 
+Playwright 1.66 beendet seinen lokalen Server beim Schließen der
+Standardeingabe. Bei der Composer-Installation der Entwicklungsabhängigkeiten
+hält ein Kompatibilitätsfix für Pest Browser 5.3.0 diesen Eingabestrom bis zum
+Testende offen. [prepare-pest-browser.php](tools/testing/prepare-pest-browser.php).
+
 Vite 8.4 bildet importierte JSON-Daten in der V8-Coverage anders ab. Der
 Baseline-Vergleich beschränkt die Auswertung auf ausführbaren JavaScript-Code.
 Die RPG-Tests lesen weiterhin dieselbe JSON-Fixture. Die Coverage-Prüfung
