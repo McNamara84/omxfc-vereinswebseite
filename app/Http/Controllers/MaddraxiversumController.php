@@ -19,7 +19,7 @@ use Symfony\Component\HttpFoundation\Response;
 
 class MaddraxiversumController extends Controller
 {
-    private const MAX_ZOOM = 6;
+    private const int MAX_ZOOM = 6;
 
     public function __construct(
         private readonly TeamPointService $teamPointService,

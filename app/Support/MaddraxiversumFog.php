@@ -6,10 +6,10 @@ namespace App\Support;
 
 use GdImage;
 
-final class MaddraxiversumFog
+final readonly class MaddraxiversumFog
 {
     /** @var array<string, list<array{float, float}>> Umrisse in Längen- und Breitengraden mit schmalem Küstensaum. */
-    private readonly array $regions;
+    private array $regions;
 
     public function __construct()
     {
@@ -21,7 +21,7 @@ final class MaddraxiversumFog
         foreach ($this->regions as $polygon) {
             // Ein Strahl nach Osten schneidet den Umriss im Inneren ungerade oft.
             $inside = false;
-            [$x1, $y1] = $polygon[array_key_last($polygon)];
+            [$x1, $y1] = array_last($polygon);
             foreach ($polygon as [$x2, $y2]) {
                 if (($y1 > $lat) !== ($y2 > $lat) && $lon < $x1 + ($x2 - $x1) * ($lat - $y1) / ($y2 - $y1)) {
                     $inside = ! $inside;

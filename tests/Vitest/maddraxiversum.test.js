@@ -74,6 +74,18 @@ describe('Maddraxiversum lifecycle', () => {
         expect(mocks.map.remove).toHaveBeenCalledTimes(1);
         expect(console.error).not.toHaveBeenCalled();
     });
+    it('cancels both pending map requests when navigation is aborted', async () => {
+        const navigation = new AbortController();
+        cleanup = mountMaddraxiversum(document.getElementById('map'), { signal: navigation.signal });
+        navigation.abort();
+        await tick();
+        expect(mocks.get.mock.calls.map(([url, options]) => [url, options.signal.aborted])).toEqual([
+            ['/maddraxikon-staedte', true],
+            ['/mission/status', true],
+        ]);
+        expect(mocks.leaflet.marker).not.toHaveBeenCalled();
+        expect(console.error).not.toHaveBeenCalled();
+    });
     it('calculates bearings including dateline crossings and identical coordinates', () => {
         expect(calculateBearing([0, 0], [1, 0])).toBeCloseTo(0);
         expect(calculateBearing([0, 0], [0, 1])).toBeCloseTo(90);
@@ -82,6 +94,18 @@ describe('Maddraxiversum lifecycle', () => {
         expect(calculateBearing([0, 0], [0, 0])).toBeCloseTo(0);
         expect(calculateBearing([10, 170], [10, -170])).toBeCloseTo(88.246, 3);
         expect(calculateBearing([-10, -170], [-10, 170])).toBeCloseTo(268.246, 3);
+    });
+    it('waits for city data when the zoom changes while the map is loading', async () => {
+        mount();
+        const zoomEnd = mocks.map.on.mock.calls.find(([event]) => event === 'zoomend')[1];
+        zoomEnd();
+        expect(mocks.map.addLayer).not.toHaveBeenCalled();
+        expect(mocks.map.removeLayer).not.toHaveBeenCalled();
+        mocks.map.getZoom.mockReturnValueOnce(3);
+        await tick();
+        expect(mocks.map.removeLayer).toHaveBeenCalledWith(mocks.cluster);
+        zoomEnd();
+        expect(mocks.map.addLayer).toHaveBeenCalledWith(mocks.cluster);
     });
     it('loads only the fog layer and visible cities and keeps small scales clear', async () => {
         mount(); await tick();
@@ -154,12 +178,19 @@ describe('Maddraxiversum lifecycle', () => {
         expect(window.alert).toHaveBeenCalledWith(expect.stringContaining('erfolgreich'));
         expect(button.disabled).toBe(false);
     });
-    it.each(['traveling', 'in_mission'])('resumes a %s mission and sends completion', async status => {
+    it.each([
+        ['traveling', 0],
+        ['in_mission', 1],
+        ['traveling', 2],
+    ])('resumes a %s mission after %i seconds and sends completion', async (status, elapsed) => {
         const original = mocks.get.getMockImplementation();
         mocks.get.mockImplementation(url => url === '/mission/status' ? Promise.resolve({ data: { status, mission: {
-            origin: 'Waashton', destination: 'Salem', travel_duration: 1, mission_duration: 1, started_at: new Date().toISOString(),
+            origin: 'Waashton', destination: 'Salem', travel_duration: 1, mission_duration: 1, started_at: new Date(Date.now() - elapsed * 1000).toISOString(),
         } } }) : original(url));
         mount(); await vi.runAllTimersAsync();
+        const waashton = [38.9072, -77.0369];
+        const salem = [42.5195, -70.8967];
+        expect(mocks.leaflet.latLngBounds).toHaveBeenLastCalledWith(elapsed === 0 ? [waashton, salem] : [salem, waashton]);
         expect(mocks.map.fitBounds).toHaveBeenCalledTimes(1);
         expect(mocks.map.panTo).not.toHaveBeenCalled();
         expect(mocks.gliders.addTo).not.toHaveBeenCalled();
