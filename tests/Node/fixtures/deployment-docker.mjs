@@ -104,7 +104,8 @@ if (args[0] === 'inspect') {
         const joined = tail.join(' ');
         if (joined.includes('SELECT VERSION()')) {
             if (state.databaseUpgraded && process.env.FAIL_OPERATION === 'database-ready') process.exit(19);
-            console.log(state.databaseUpgraded ? (process.env.DEPLOYED_DATABASE_VERSION || '13.0.2-MariaDB') : (process.env.DATABASE_VERSION || '13.0.1-MariaDB'));
+            const version = state.databaseUpgraded ? process.env.DEPLOYED_DATABASE_VERSION : process.env.DATABASE_VERSION;
+            console.log(version || '13.1.2-MariaDB');
         }
         else if (joined.includes('SELECT @@datadir')) console.log(process.env.CUSTOM_DATABASE_DIRECTORY || '/var/lib/mysql/');
         else if (joined.includes('innodb_fast_shutdown')) fail('database-flush');

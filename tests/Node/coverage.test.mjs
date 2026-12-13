@@ -17,6 +17,25 @@ test('a lost covered line cannot be hidden by covering another line', () => {
     assert.ok(regressions.some(message => message.includes('previously covered lines 10')));
 });
 
+test('JavaScript coverage compares executable sources across JSON transform changes', () => {
+    const file = covered => ({
+        hash: 'a'.repeat(64),
+        units: { lines: { 1: covered }, statements: { 0: covered }, functions: {}, branches: {} },
+        metrics: {
+            lines: { total: 1, covered: Number(covered) },
+            statements: { total: 1, covered: Number(covered) },
+            functions: { total: 0, covered: 0 },
+            branches: { total: 0, covered: 0 },
+        },
+    });
+    const baseline = createSnapshot('javascript', 'vitest-v8', { 'resources/js/example.js': file(true), 'tests/Fixtures/data.json': file(true) });
+    const candidate = createSnapshot('javascript', 'vitest-v8', { 'resources/js/example.js': file(true) });
+    assert.deepEqual(compareCoverage(baseline, candidate), []);
+
+    const regressed = createSnapshot('javascript', 'vitest-v8', { 'resources/js/example.js': file(false), 'tests/Fixtures/data.json': file(true) });
+    assert.ok(compareCoverage(baseline, regressed).some(message => message.includes('resources/js/example.js: previously covered lines 1')));
+});
+
 test('coverage losses in one file cannot be hidden by gains elsewhere', () => {
     const baseline = mergeSnapshots([snapshot({ 10: true, 11: true }), snapshot({ 10: false, 11: false }, 'app/other.php')]);
     const candidate = mergeSnapshots([snapshot({ 10: true, 11: false }), snapshot({ 10: true, 11: true }, 'app/other.php')]);

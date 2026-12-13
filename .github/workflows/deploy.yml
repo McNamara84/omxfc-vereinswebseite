@@ -70,7 +70,7 @@ jobs:
           no-cache: true
           sbom: true
           provenance: mode=max
-          tags: ghcr.io/mcnamara84/omxfc-vereinswebseite:nginx-1.31.10
+          tags: ghcr.io/mcnamara84/omxfc-vereinswebseite:nginx-1.31.11
           labels: org.opencontainers.image.source=https://github.com/McNamara84/omxfc-vereinswebseite
 
       - name: Scan patched Nginx before deployment
@@ -93,7 +93,7 @@ jobs:
           no-cache: true
           sbom: true
           provenance: mode=max
-          tags: ghcr.io/mcnamara84/omxfc-vereinswebseite:mariadb-13.0.2
+          tags: ghcr.io/mcnamara84/omxfc-vereinswebseite:mariadb-13.1.2
           labels: org.opencontainers.image.source=https://github.com/McNamara84/omxfc-vereinswebseite
 
       - name: Scan patched MariaDB before deployment
@@ -109,8 +109,12 @@ jobs:
       - name: Verify pushed MariaDB initialization and data after restart
         run: bash docker/verify-mariadb-image.sh 'ghcr.io/mcnamara84/omxfc-vereinswebseite@${{ steps.build-database.outputs.digest }}'
 
-      - name: Verify MariaDB 12.3 upgrade and rollback before deployment
-        run: bash docker/verify-mariadb-upgrade.sh 'ghcr.io/mcnamara84/omxfc-vereinswebseite@${{ steps.build-database.outputs.digest }}'
+      - name: Verify MariaDB upgrades and rollback before deployment
+        env:
+          DATABASE_IMAGE: ghcr.io/mcnamara84/omxfc-vereinswebseite@${{ steps.build-database.outputs.digest }}
+        run: |
+          bash docker/verify-mariadb-upgrade.sh "$DATABASE_IMAGE" 12.3
+          bash docker/verify-mariadb-upgrade.sh "$DATABASE_IMAGE" 13.0
 
       - name: Build and push Docker image
         id: build-and-push

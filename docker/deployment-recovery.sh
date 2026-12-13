@@ -42,8 +42,7 @@ recover_deployment() {
         $COMPOSE stop --timeout 360 queue scheduler app nginx typesense db || return 1
         recovery_id="$(basename "$BACKUP_DIR")"
         if [[ "$DATABASE_MIGRATION_REQUIRED" = 1 ]]; then
-            # This volume was never opened by 13.0: keep every user, grant,
-            # database, routine and event rather than importing a partial dump.
+            # The original volume preserves all users, grants, databases, routines and events.
             recovery_db="$OLD_DATABASE_VOLUME"
         else
             recovery_db="${PROJECT_NAME}_recovery_db_${recovery_id}"

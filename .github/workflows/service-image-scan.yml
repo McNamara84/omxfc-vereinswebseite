@@ -25,21 +25,22 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        # node-base is a build-only stage: production copies just public/build,
-        # so Node and npm never ship. npm audit and Dependency Review cover the
-        # JavaScript dependencies; deploy.yml scans the final images.
+        # Node builds production assets and serves local development. Scanning
+        # node-base covers npm's own bundled packages alongside the app audits.
         include:
-          - image: composer:2.11.3@sha256:faffbcaa22e8687143d4d26d474105f78a9ab13cd2835e3292b52d2768d75e50
+          - image: composer:2.11.3@sha256:7300b1d7254fa3d1db0d6b30f006f7898fc768f28db6720607cb66e59566032f
             target: composer-bin
           - image: php:8.6.0-fpm-trixie@sha256:df9ead21fc3a43c80587a5461db3b859b0f6e3effe5da33a22fc762d5d8a4364
             target: php-base
           - image: php:8.6.0-cli-trixie@sha256:9bc69093cdff73d2dcf12bc34f4c308b8496a27dc3e6a4d0c332877289c6bf13
             target: playwright-php
             file: docker/playwright-php.Dockerfile
-          - image: nginx:1.31.10-alpine3.24-slim@sha256:c293b28729906d97fa5302fce3bd79bd27a3ea9a5d9604e21c6ff0ebf14549fc
+          - image: node:26.15.0-alpine3.25@sha256:86e5f875d14818ce8131f24a3e8936c20694140045b8f03b645e60534852424e
+            target: node-base
+          - image: nginx:1.31.11-alpine3.24-slim@sha256:16e1ee2677b0d3bd86f318c5d92e53e77fd84ee60a51313f712b805367059865
             target: nginx
             file: docker/nginx.Dockerfile
-          - image: mariadb:13.0.2@sha256:54f493ea0d60b621a5bff84e5b20100f8b86b6efa6b79158e04756c5194a5e4d
+          - image: mariadb:13.1.2@sha256:396c449ce655b679f6abca2ecbcf7c2dfe1df233b3f22d83f2db17d5fcd1006c
             target: mariadb
             file: docker/mariadb.Dockerfile
 
@@ -57,9 +58,11 @@ jobs:
       - name: Verify MariaDB initialization and data after restart
         if: matrix.target == 'mariadb'
         run: bash docker/verify-mariadb-image.sh omxfc-service-base:security-scan
-      - name: Verify MariaDB 12.3 upgrade and rollback
+      - name: Verify MariaDB upgrades and rollback
         if: matrix.target == 'mariadb'
-        run: bash docker/verify-mariadb-upgrade.sh omxfc-service-base:security-scan
+        run: |
+          bash docker/verify-mariadb-upgrade.sh omxfc-service-base:security-scan 12.3
+          bash docker/verify-mariadb-upgrade.sh omxfc-service-base:security-scan 13.0
       - name: Report upstream findings separately
         uses: anchore/scan-action@11983a512817154c80a9db660c1a184be7513ed6 # v7.4.3
         with:

@@ -104,10 +104,22 @@ export function checkoutSourceExists(filename) {
     }
 }
 
+function withoutJsonModules(snapshot) {
+    const files = Object.entries(snapshot.files);
+    const executableFiles = files.filter(([filename]) => !filename.endsWith('.json'));
+    if (files.length === executableFiles.length) return snapshot;
+    return createSnapshot(snapshot.language, snapshot.profile, Object.fromEntries(executableFiles), snapshot.metadata);
+}
+
 export function compareCoverage(baseline, candidate, { sourceExists = () => true } = {}) {
     validateSnapshot(baseline);
     validateSnapshot(candidate);
     if (baseline.language !== candidate.language || baseline.profile !== candidate.profile) throw new Error('Coverage profiles are not comparable');
+    if (baseline.language === 'javascript') {
+        // Vite versions emit different synthetic statements for imported JSON data.
+        baseline = withoutJsonModules(baseline);
+        candidate = withoutJsonModules(candidate);
+    }
     const claimedRenames = new Set();
     const comparableFiles = Object.entries(baseline.files).flatMap(([filename, before]) => {
         let candidateFilename = filename;

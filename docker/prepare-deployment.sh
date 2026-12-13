@@ -65,8 +65,7 @@ omxfc_compose() {
 }
 COMPOSE=omxfc_compose
 
-# Only the tested 12.3 -> 13.0 migration and forward 13.0 patch updates are allowed.
-# Never start the new major version on the original database volume.
+# Upgrade 12.3 and 13.0 on a copy. Forward 13.1 patches use the active volume.
 DEPLOYMENT_PHASE='database preflight'
 # shellcheck disable=SC2016
 DATABASE_VERSION="$($COMPOSE exec -T db sh -c '
@@ -76,10 +75,10 @@ DATABASE_VERSION="$($COMPOSE exec -T db sh -c '
 ')"
 echo "Database preflight: $DATABASE_VERSION"
 DATABASE_MIGRATION_REQUIRED=0
-if [[ "$DATABASE_VERSION" =~ ^12\.3\.[0-9]+-MariaDB ]]; then
+if [[ "$DATABASE_VERSION" =~ ^(12\.3\.[0-9]+|13\.0\.[012])-MariaDB ]]; then
     DATABASE_MIGRATION_REQUIRED=1
-elif [[ ! "$DATABASE_VERSION" =~ ^13\.0\.[012]-MariaDB ]]; then
-    echo 'Supported source versions: MariaDB 12.3.x or 13.0.0-13.0.2; other upgrades and downgrades require a separate migration.' >&2
+elif [[ ! "$DATABASE_VERSION" =~ ^13\.1\.[012]-MariaDB ]]; then
+    echo 'MariaDB 12.3.x, 13.0.0-13.0.2 and 13.1.0-13.1.2 are supported. Other versions require a separate migration.' >&2
     exit 1
 fi
 prepare_deployment_database
@@ -146,8 +145,7 @@ volumes:
     name: ${OMXFC_APP_VOLUME:?OMXFC_APP_VOLUME is required}
 COMPOSE_IMAGES
 
-# Preserve the actual database volume on every release, including the release
-# after the major upgrade. Never fall back to the original 12.3 volume then.
+# Preserve the active database volume on later releases.
 cat >> "$IMAGE_OVERRIDE.candidate" <<DATABASE_VOLUME
   deployment_db:
     external: true
