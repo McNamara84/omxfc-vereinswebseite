@@ -30,6 +30,22 @@ test('index shows map when user has unlocked reward', function (): void {
     $response->assertOk();
     $response->assertViewIs('maddraxiversum.index');
     $response->assertViewHas('showMap', true);
+    $response->assertSee('data-tile-url="'.asset('tiles/maddraxiversum/{z}/{x}/{y}.png').'"', false);
+});
+
+test('the Maddraxiversum base map has a complete set of 256 pixel PNG tiles', function (): void {
+    foreach (range(0, 3) as $zoom) {
+        $side = 2 ** $zoom;
+        for ($x = 0; $x < $side; $x++) {
+            for ($y = 0; $y < $side; $y++) {
+                $path = public_path("tiles/maddraxiversum/{$zoom}/{$x}/{$y}.png");
+                $this->assertFileExists($path);
+                $image = getimagesize($path);
+                $this->assertNotFalse($image, $path);
+                $this->assertSame([256, 256, IMAGETYPE_PNG], array_slice($image, 0, 3), $path);
+            }
+        }
+    }
 });
 
 test('index accessible for ehrenmitglied', function (): void {
@@ -44,6 +60,7 @@ test('index hides map when reward not purchased', function (): void {
     $response = $this->get('/maddraxiversum');
     $response->assertOk();
     $response->assertViewHas('showMap', false);
+    $response->assertDontSee('data-tile-url');
     $response->assertSee('Belohnungen einlösen');
 });
 

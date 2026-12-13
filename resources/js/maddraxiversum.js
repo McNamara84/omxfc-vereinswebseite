@@ -47,10 +47,13 @@ export function mountMaddraxiversum(root, { signal: parentSignal } = {}) {
     };
 
     const map = L.map(root, { minZoom: 0 }).setView([20, 0], 2);
+    map.attributionControl.setPosition('bottomleft');
 
     L.tileLayer(root.dataset.tileUrl, {
-        attribution: '&copy; Maddraxikon | OMXFC e. V.',
+        attribution: '&copy; Maddraxikon | OMXFC e. V. | NOAA ETOPO 2022',
         minZoom: 0,
+        // Bis eigene Detailkacheln vorliegen, vergrößert Leaflet für Zoom 4 und 5 die Stufe 3.
+        maxNativeZoom: 3,
         maxZoom: 5,
         noWrap: false,
     }).addTo(map);
