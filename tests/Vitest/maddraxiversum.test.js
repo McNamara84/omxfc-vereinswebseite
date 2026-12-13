@@ -2,13 +2,18 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 const mocks = vi.hoisted(() => {
     const map = {
-        setView: vi.fn().mockReturnThis(),
+        on: vi.fn(), getZoom: vi.fn(() => 5), closePopup: vi.fn(), setView: vi.fn(), setMaxBounds: vi.fn(),
         attributionControl: { setPosition: vi.fn() },
         addLayer: vi.fn(), fitBounds: vi.fn(), panTo: vi.fn(), removeLayer: vi.fn(), remove: vi.fn(),
     };
     const marker = { setLatLng: vi.fn(), addTo: vi.fn().mockReturnThis(), bindPopup: vi.fn().mockReturnThis() };
     const cluster = { addLayer: vi.fn() };
-    return { map, marker, cluster, MarkerClusterGroup: vi.fn(function MarkerClusterGroup() { return cluster; }), leaflet: { map: vi.fn(() => map), tileLayer: vi.fn(() => ({ addTo: vi.fn() })), icon: vi.fn(), marker: vi.fn(() => marker), divIcon: vi.fn(), latLngBounds: vi.fn() }, get: vi.fn(), post: vi.fn() };
+    const gliders = { addTo: vi.fn(), removeLayer: vi.fn() };
+    return { map, marker, cluster, gliders, MarkerClusterGroup: vi.fn(function MarkerClusterGroup() { return cluster; }), leaflet: {
+        map: vi.fn(() => map), tileLayer: vi.fn(() => ({ addTo: vi.fn().mockReturnThis() })),
+        layerGroup: vi.fn(() => gliders), icon: vi.fn(), marker: vi.fn(() => marker), divIcon: vi.fn(),
+        latLngBounds: vi.fn(bounds => ({ pad: () => bounds, getCenter: () => [41.15, 12.7] })),
+    }, get: vi.fn(), post: vi.fn() };
 });
 vi.mock('leaflet', () => ({ default: mocks.leaflet }));
 vi.mock('leaflet.markercluster', () => ({ MarkerClusterGroup: mocks.MarkerClusterGroup }));
@@ -21,16 +26,30 @@ beforeEach(() => {
     vi.spyOn(console, 'log').mockImplementation(() => {});
     vi.spyOn(console, 'error').mockImplementation(() => {});
     window.alert = vi.fn();
-    document.body.innerHTML = '<meta name="csrf-token" content="TOKEN"><div id="map" data-tile-url="/tiles/maddraxiversum/{z}/{x}/{y}.png"></div><dialog id="mission-modal"></dialog><h3 id="mission-title"></h3><p id="mission-description"></p><span id="mission-duration"></span><button id="start-mission"></button>';
+    document.body.innerHTML = '<meta name="csrf-token" content="TOKEN"><div id="map" data-max-zoom="6" data-tile-url="/maddraxiversum/karte/ittalya/{z}/{x}/{y}"></div><dialog id="mission-modal"></dialog><h3 id="mission-title"></h3><p id="mission-description"></p><span id="mission-duration"></span><button id="start-mission"></button>';
     document.querySelector('dialog').showModal = vi.fn();
     document.querySelector('dialog').close = vi.fn();
     mocks.get.mockImplementation(url => Promise.resolve(url === '/maddraxikon-staedte'
-        ? { data: { query: { results: { Waashton: { printouts: { Koordinaten: [{ lat: 1, lon: 2 }] }, fullurl: '/waashton' }, Empty: { printouts: {} } } } } }
+        ? { data: { query: { results: {
+            Waashton: { inIttalya: false, printouts: { Koordinaten: [{ lat: 38.9, lon: -77 }] }, fullurl: '/waashton' },
+            Rooma: { inIttalya: true, printouts: { Koordinaten: [{ lat: 41.9, lon: 12.48 }] }, fullurl: '/rooma' },
+            Empty: { printouts: {} },
+            Unknown: { printouts: { Koordinaten: [{}] } },
+        } } } }
         : { data: { status: 'none' } }));
     mocks.post.mockResolvedValue({ data: { status: 'completed' } });
 });
 afterEach(async () => { cleanup?.(); cleanup = undefined; await tick(); vi.useRealTimers(); vi.restoreAllMocks(); });
 const mount = () => { cleanup = mountMaddraxiversum(document.getElementById('map')); };
+const mountAdmin = () => {
+    document.getElementById('map').dataset.worldTileUrl = '/maddraxiversum/karte/welt/{z}/{x}/{y}';
+    const toggle = document.createElement('input');
+    toggle.type = 'checkbox';
+    toggle.dataset.maddraxiversumFog = '';
+    document.body.appendChild(toggle);
+    mount();
+    return toggle;
+};
 const start = () => {
     const button = document.getElementById('start-mission');
     button.dataset.mission = JSON.stringify({ name: 'Test', destination: 'Salem', travel_duration: 1, mission_duration: 1 });
@@ -64,18 +83,45 @@ describe('Maddraxiversum lifecycle', () => {
         expect(calculateBearing([10, 170], [10, -170])).toBeCloseTo(88.246, 3);
         expect(calculateBearing([-10, -170], [-10, 170])).toBeCloseTo(268.246, 3);
     });
-    it('loads scoped tiles and cities and opens mission popups through one delegated listener', async () => {
+    it('loads only the fog layer and visible cities and keeps small scales clear', async () => {
         mount(); await tick();
+        expect(mocks.leaflet.map).toHaveBeenCalledWith(document.getElementById('map'), expect.objectContaining({ minZoom: 0, maxZoom: 6 }));
         expect(mocks.map.attributionControl.setPosition).toHaveBeenCalledWith('bottomleft');
-        expect(mocks.leaflet.tileLayer).toHaveBeenCalledWith('/tiles/maddraxiversum/{z}/{x}/{y}.png', expect.objectContaining({
+        expect(mocks.leaflet.tileLayer).toHaveBeenCalledTimes(1);
+        expect(mocks.leaflet.tileLayer).toHaveBeenCalledWith('/maddraxiversum/karte/ittalya/{z}/{x}/{y}', expect.objectContaining({
             minZoom: 0,
-            maxNativeZoom: 3,
-            maxZoom: 5,
+            maxNativeZoom: 6,
+            maxZoom: 6,
+            noWrap: true,
         }));
-        expect(mocks.MarkerClusterGroup).toHaveBeenCalledWith(expect.objectContaining({ maxClusterRadius: 50, clusterLabel: expect.any(Function) }));
+        expect(mocks.leaflet.marker).toHaveBeenCalledTimes(1);
+        expect(mocks.leaflet.marker).toHaveBeenCalledWith([41.9, 12.48], expect.objectContaining({ title: 'Rooma' }));
+        expect(mocks.MarkerClusterGroup.mock.calls[0][0].disableClusteringAtZoom).toBeNull();
         expect(mocks.MarkerClusterGroup.mock.calls[0][0].clusterLabel({ getChildCount: () => 3 })).toBe('3 Städte');
         expect(mocks.cluster.addLayer).toHaveBeenCalledTimes(1);
         expect(mocks.map.addLayer).toHaveBeenCalledWith(mocks.cluster);
+        mocks.map.getZoom.mockReturnValueOnce(3);
+        mocks.map.on.mock.calls.find(([event]) => event === 'zoomend')[1]();
+        expect(mocks.map.removeLayer).toHaveBeenCalledWith(mocks.cluster);
+    });
+    it('starts admins with fog and switches tiles, cities and missions together', async () => {
+        const toggle = mountAdmin();
+        await tick();
+        const [fog, world] = mocks.leaflet.tileLayer.mock.results.map(result => result.value);
+        expect(mocks.leaflet.tileLayer).toHaveBeenCalledWith('/maddraxiversum/karte/welt/{z}/{x}/{y}', expect.objectContaining({
+            minZoom: 0,
+            maxNativeZoom: 6,
+            maxZoom: 6,
+        }));
+        expect(toggle.checked).toBe(true);
+        expect(world.addTo).not.toHaveBeenCalled();
+        expect(mocks.cluster.addLayer).toHaveBeenCalledTimes(1);
+        toggle.click();
+        expect(mocks.map.removeLayer).toHaveBeenCalledWith(fog);
+        expect(mocks.map.setMaxBounds).toHaveBeenCalledWith(null);
+        expect(world.addTo).toHaveBeenCalledWith(mocks.map);
+        expect(mocks.cluster.addLayer).toHaveBeenCalledTimes(3);
+        expect(mocks.gliders.addTo).toHaveBeenCalledWith(mocks.map);
         document.getElementById('map').innerHTML = '<button class="mission-link" data-city="Waashton" data-index="0">Mission</button>';
         document.querySelector('.mission-link').click();
         expect(document.getElementById('mission-title').textContent).toBe('Hexenjäger von Salem');
@@ -84,16 +130,26 @@ describe('Maddraxiversum lifecycle', () => {
         expect(document.querySelector('dialog').showModal).toHaveBeenCalledTimes(1);
         document.getElementById('map').click();
         expect(document.querySelector('dialog').showModal).toHaveBeenCalledTimes(1);
+        mocks.map.getZoom.mockReturnValueOnce(2);
+        toggle.click();
+        expect(mocks.map.setView).toHaveBeenCalledWith([41.15, 12.7], 2, { animate: false });
+        expect(mocks.map.removeLayer).toHaveBeenCalledWith(world);
+        expect(mocks.map.removeLayer).toHaveBeenCalledWith(mocks.gliders);
+        expect(fog.addTo).toHaveBeenCalledTimes(2);
+        expect(mocks.cluster.addLayer).toHaveBeenCalledTimes(4);
+        cleanup(); cleanup = undefined;
+        toggle.click();
+        expect(world.addTo).toHaveBeenCalledTimes(1);
     });
     it('starts once, flies both legs, completes, and removes transient styles', async () => {
-        mount(); await tick();
+        mountAdmin().click(); await tick();
         const button = start(); button.dispatchEvent(new Event('click'));
         await vi.runAllTimersAsync();
         expect(mocks.post.mock.calls.filter(([url]) => url === '/mission/starten')).toHaveLength(1);
-        expect(mocks.map.fitBounds).toHaveBeenCalledTimes(2);
+        expect(mocks.map.fitBounds).toHaveBeenCalledTimes(3);
         expect(mocks.marker.setLatLng).toHaveBeenCalled();
         expect(mocks.map.panTo).toHaveBeenCalled();
-        expect(mocks.map.removeLayer).toHaveBeenCalledTimes(2);
+        expect(mocks.gliders.removeLayer).toHaveBeenCalledTimes(2);
         expect(document.head.querySelector('style')).toBeNull();
         expect(window.alert).toHaveBeenCalledWith(expect.stringContaining('erfolgreich'));
         expect(button.disabled).toBe(false);
@@ -104,7 +160,9 @@ describe('Maddraxiversum lifecycle', () => {
             origin: 'Waashton', destination: 'Salem', travel_duration: 1, mission_duration: 1, started_at: new Date().toISOString(),
         } } }) : original(url));
         mount(); await vi.runAllTimersAsync();
-        expect(mocks.map.fitBounds).toHaveBeenCalled();
+        expect(mocks.map.fitBounds).toHaveBeenCalledTimes(1);
+        expect(mocks.map.panTo).not.toHaveBeenCalled();
+        expect(mocks.gliders.addTo).not.toHaveBeenCalled();
         expect(mocks.post).toHaveBeenCalledWith('/mission/status-pruefen', {}, expect.objectContaining({ signal: expect.any(AbortSignal) }));
     });
     it('aborts requests, animation, timers and listeners before a map is removed', async () => {

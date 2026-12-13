@@ -22,6 +22,11 @@ beforeEach(function (): void {
     Config::set('app.testing_minimal_layout', true);
 });
 
+test('maddraxikon redirects to the existing member map', function (): void {
+    $this->actingAs($this->actingMember('Ehrenmitglied'))
+        ->get('/maddraxikon')->assertRedirectToRoute('maddraxiversum.index');
+});
+
 test('index shows map when user has unlocked reward', function (): void {
     $user = $this->actingMember('Mitglied', 15);
     $this->purchaseMaddraxiversumReward($user);
@@ -30,15 +35,19 @@ test('index shows map when user has unlocked reward', function (): void {
     $response->assertOk();
     $response->assertViewIs('maddraxiversum.index');
     $response->assertViewHas('showMap', true);
-    $response->assertSee('data-tile-url="'.asset('tiles/maddraxiversum/{z}/{x}/{y}.png').'"', false);
+    $response->assertSee('data-tile-url="'.url('maddraxiversum/karte/ittalya/{z}/{x}/{y}').'"', false)
+        ->assertSee('data-max-zoom="6"', false)
+        ->assertDontSee('data-world-tile-url')
+        ->assertDontSee('data-maddraxiversum-fog');
 });
 
 test('the Maddraxiversum base map has a complete set of 256 pixel PNG tiles', function (): void {
-    foreach (range(0, 3) as $zoom) {
+    foreach (range(0, 6) as $zoom) {
         $side = 2 ** $zoom;
         for ($x = 0; $x < $side; $x++) {
             for ($y = 0; $y < $side; $y++) {
-                $path = public_path("tiles/maddraxiversum/{$zoom}/{$x}/{$y}.png");
+                $this->assertFileDoesNotExist(public_path("tiles/maddraxiversum/{$zoom}/{$x}/{$y}.png"));
+                $path = resource_path("maps/maddraxiversum/{$zoom}/{$x}/{$y}.png");
                 $this->assertFileExists($path);
                 $image = getimagesize($path);
                 $this->assertNotFalse($image, $path);
@@ -48,10 +57,75 @@ test('the Maddraxiversum base map has a complete set of 256 pixel PNG tiles', fu
     }
 });
 
-test('index accessible for ehrenmitglied', function (): void {
-    $user = $this->actingMember('Ehrenmitglied');
+test('only admins with map access can switch off the fog and load original tiles', function (): void {
+    $admin = $this->actingMember('Admin');
+    $this->actingAs($admin);
+    $this->get('/maddraxiversum/karte/welt/0/0/0')->assertForbidden();
+    $this->get('/maddraxiversum/karte/ittalya/0/0/0')->assertForbidden();
+    $this->purchaseMaddraxiversumReward($admin);
+
+    $this->get('/maddraxiversum')->assertOk()
+        ->assertSee('data-maddraxiversum-fog checked', false)
+        ->assertSee('data-world-tile-url="'.url('maddraxiversum/karte/welt/{z}/{x}/{y}').'"', false);
+    foreach (['0/0/0', '4/8/5', '5/17/11', '6/34/23', '6/63/63'] as $path) {
+        $world = $this->get("/maddraxiversum/karte/welt/{$path}")->assertOk()->assertHeader('Content-Type', 'image/png');
+        expect($world->headers->get('Cache-Control'))->toContain('private', 'no-store');
+        $this->assertFileEquals(resource_path("maps/maddraxiversum/{$path}.png"), $world->baseResponse->getFile()->getPathname());
+    }
+    foreach (['0/1/0', '4/16/0', '5/0/32', '6/64/0', '6/0/64', '7/0/0'] as $path) {
+        $this->get("/maddraxiversum/karte/welt/{$path}")->assertNotFound();
+    }
+});
+
+test('other roles cannot bypass the fog', function (string $role): void {
+    $user = $this->actingMember($role);
+    if ($role !== 'Ehrenmitglied') {
+        $this->purchaseMaddraxiversumReward($user);
+    }
     $this->actingAs($user);
-    $this->get('/maddraxiversum')->assertOk();
+    $this->get('/maddraxiversum?nebel=aus')->assertViewHas('showMap', true)
+        ->assertDontSee('data-maddraxiversum-fog')->assertDontSee('data-world-tile-url');
+    $this->get('/maddraxiversum/karte/welt/3/4/2')->assertForbidden();
+    $this->get('/maddraxiversum/karte/welt/6/34/23')->assertForbidden();
+})->with(['Mitglied', 'Ehrenmitglied', 'Vorstand', 'Kassenwart', 'Mitwirkender']);
+
+test('the fog leaves Ittalya visible and covers the surrounding map at every native zoom', function (): void {
+    $this->actingAs($this->actingMember('Ehrenmitglied'));
+    // Pro Kachel mindestens ein Punkt in Ittalya und einer im Nebel.
+    foreach ([
+        ['0/0/0', [[136, 95]], [129, 88]],
+        ['1/1/0', [[17, 190]], [3, 176]],
+        ['2/2/1', [[35, 124]], [6, 96]],
+        ['3/4/2', [[70, 249]], [13, 192]],
+        ['3/4/3', [[51, 13], [76, 21]], [58, 31]],
+        ['4/8/5', [[142, 242]], [102, 234]],
+        ['4/8/6', [[103, 26], [152, 42]], [136, 29]],
+        ['5/16/11', [[184, 128]], [204, 212]],
+        ['5/16/12', [[207, 52]], [112, 144]],
+        ['5/17/11', [[28, 228]], [152, 128]],
+        ['5/17/12', [[48, 84]], [17, 58]],
+        ['6/33/22', [[192, 216]], [88, 88]],
+        ['6/33/23', [[208, 48]], [153, 169]],
+        ['6/33/24', [[158, 104]], [72, 184]],
+        ['6/34/22', [[48, 200]], [160, 88]],
+        ['6/34/23', [[56, 201]], [184, 72]],
+        ['6/34/24', [[96, 169]], [34, 117]],
+        ['6/34/25', [[64, 56]], [144, 144]],
+        ['6/35/23', [[8, 240]], [128, 128]],
+        ['6/35/24', [[48, 40]], [152, 152]],
+    ] as [$path, $visible, $hidden]) {
+        $response = $this->get("/maddraxiversum/karte/ittalya/{$path}?layer=welt")->assertOk()
+            ->assertHeader('Content-Type', 'image/png');
+        $tile = imagecreatefromstring($response->streamedContent());
+        $original = imagecreatefrompng(resource_path("maps/maddraxiversum/{$path}.png"));
+        foreach ($visible as $point) {
+            expect(imagecolorat($tile, ...$point))->not->toBe(0);
+            if ($path[0] >= 4) {
+                $this->assertSame(imagecolorat($original, ...$point), imagecolorat($tile, ...$point), $path);
+            }
+        }
+        expect(imagecolorat($tile, ...$hidden))->toBe(0);
+    }
 });
 
 test('index hides map when reward not purchased', function (): void {
@@ -75,13 +149,27 @@ test('index shows effective maddraxiversum rule when reward is locked', function
     $response->assertSee('Sonderaktion: Jetzt für einen begrenzten Zeitraum 2 Baxx pro Mission!');
 });
 
-test('get cities returns api response', function (): void {
-    Http::fake(['de.maddraxikon.com/*' => Http::response(['test' => 'data'], 200)]);
-    $user = $this->actingMember('Mitglied', 10);
-    $this->actingAs($user);
-    $response = $this->get('/maddraxikon-staedte');
-    $response->assertOk();
-    $response->assertJson(['test' => 'data']);
+test('only admins receive city markers outside Ittalya', function (): void {
+    $city = fn (float $lat, float $lon) => ['printouts' => ['Koordinaten' => [compact('lat', 'lon')]]];
+    Http::fake(['de.maddraxikon.com/*' => Http::response(['query' => ['results' => [
+        'Rooma' => $city(41.9, 12.48),
+        'Paleemo' => $city(38.12, 13.36),
+        'Caglaari' => $city(39.22, 9.12),
+        'Monacco' => $city(43.73, 7.42),
+        'Korsika' => $city(42.4, 9),
+        'Waashton' => $city(38.9, -77.04),
+        'Unbekannt' => ['printouts' => []],
+    ]]])]);
+    $this->actingAs($this->actingMember('Ehrenmitglied'))->getJson('/maddraxikon-staedte?nebel=aus')
+        ->assertOk()->assertJsonCount(3, 'query.results')
+        ->assertJsonPath('query.results.Rooma.inIttalya', true)
+        ->assertJsonPath('query.results.Paleemo.inIttalya', true)
+        ->assertJsonPath('query.results.Caglaari.inIttalya', true);
+    $admin = $this->actingMember('Admin');
+    $this->purchaseMaddraxiversumReward($admin);
+    $this->actingAs($admin)->getJson('/maddraxikon-staedte')->assertOk()
+        ->assertJsonMissingPath('query.results.Unbekannt')
+        ->assertJsonPath('query.results.Waashton.inIttalya', false);
 });
 
 test('get mission status returns none when no mission exists', function (): void {

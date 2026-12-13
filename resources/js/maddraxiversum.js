@@ -46,17 +46,26 @@ export function mountMaddraxiversum(root, { signal: parentSignal } = {}) {
         Salem: [42.5195, -70.8967]
     };
 
-    const map = L.map(root, { minZoom: 0 }).setView([20, 0], 2);
+    const fogToggle = root.parentElement.querySelector('[data-maddraxiversum-fog]');
+    const ittalya = L.latLngBounds([[35, 6.4], [47.3, 19]]);
+    const fogBounds = ittalya.pad(0.5);
+    const maxZoom = Number(root.dataset.maxZoom);
+    let fogActive = true;
+    const map = L.map(root, { minZoom: 0, maxZoom, maxBounds: fogBounds });
+    map.fitBounds(ittalya, { padding: [12, 24] });
     map.attributionControl.setPosition('bottomleft');
 
-    L.tileLayer(root.dataset.tileUrl, {
-        attribution: '&copy; Maddraxikon | OMXFC e. V. | NOAA ETOPO 2022',
+    const tileOptions = {
+        attribution: '&copy; Maddraxikon | OMXFC e. V. | NOAA ETOPO 2022 | Natural Earth',
         minZoom: 0,
-        // Bis eigene Detailkacheln vorliegen, vergrößert Leaflet für Zoom 4 und 5 die Stufe 3.
-        maxNativeZoom: 3,
-        maxZoom: 5,
-        noWrap: false,
+        maxNativeZoom: maxZoom,
+        maxZoom,
+    };
+    // Außerhalb Ittalyas reicht der schwarze Hintergrund – auch jenseits der Weltgrenzen.
+    const fogLayer = L.tileLayer(root.dataset.tileUrl, {
+        ...tileOptions, bounds: ittalya, noWrap: true,
     }).addTo(map);
+    const gliders = L.layerGroup();
 
     const cityIcon = L.icon({
         iconUrl: '/images/mapdrax/StadtMarker.png',
@@ -65,11 +74,42 @@ export function mountMaddraxiversum(root, { signal: parentSignal } = {}) {
         popupAnchor: [0, -31]
     });
 
-    const cityMarkers = new MarkerClusterGroup({
-        maxClusterRadius: 50,
-        disableClusteringAtZoom: 4,
-        clusterLabel: (cluster) => `${cluster.getChildCount()} Städte`,
-    });
+    let cityMarkers;
+    let cities;
+
+    function updateCityVisibility() {
+        if (!cityMarkers) return;
+        // In der Weltansicht würde schon ein einziger Marker ganz Ittalya verdecken.
+        if (fogActive && map.getZoom() < 4) {
+            map.removeLayer(cityMarkers);
+        } else {
+            map.addLayer(cityMarkers);
+        }
+    }
+
+    map.on('zoomend', updateCityVisibility);
+
+    if (fogToggle && root.dataset.worldTileUrl) {
+        const worldLayer = L.tileLayer(root.dataset.worldTileUrl, tileOptions);
+        fogToggle.checked = true;
+        fogToggle.addEventListener('change', () => {
+            fogActive = fogToggle.checked;
+            map.closePopup();
+            map.removeLayer(fogActive ? worldLayer : fogLayer);
+            root.style.backgroundColor = fogActive ? 'black' : '';
+            if (fogActive) {
+                map.removeLayer(gliders);
+                map.setView(ittalya.getCenter(), map.getZoom(), { animate: false });
+                map.setMaxBounds(fogBounds);
+                fogLayer.addTo(map);
+            } else {
+                map.setMaxBounds(null);
+                worldLayer.addTo(map);
+                gliders.addTo(map);
+            }
+            if (cities) renderCities();
+        }, { signal });
+    }
 
     // Definiere Missionen lokal (später ggf. dynamisch vom Backend holen)
     const missions = {
@@ -88,14 +128,24 @@ export function mountMaddraxiversum(root, { signal: parentSignal } = {}) {
     // Lade Städte und erstelle Marker mit Popup und Missionslink
     http.get('/maddraxikon-staedte', { signal }).then(response => {
         if (signal.aborted) return;
-        const results = response.data.query.results;
-        for (const cityName in results) {
-            const city = results[cityName];
-            const coordinates = city.printouts.Koordinaten;
-            if (coordinates && coordinates.length > 0) {
-                const lat = coordinates[0].lat;
-                const lon = coordinates[0].lon;
+        cities = response.data.query.results;
+        renderCities();
+    }).catch(error => { if (!signal.aborted) console.error(error); });
 
+    function renderCities() {
+        if (cityMarkers) map.removeLayer(cityMarkers);
+        cityMarkers = new MarkerClusterGroup({
+            maxClusterRadius: fogActive ? 26 : 50,
+            // In Ittalya bleiben nahe Städte auch beim stärksten Zoom per Klick einzeln erreichbar.
+            disableClusteringAtZoom: fogActive ? null : 4,
+            clusterLabel: (cluster) => `${cluster.getChildCount()} Städte`,
+        });
+        for (const [cityName, city] of Object.entries(cities)) {
+            if (fogActive && !city.inIttalya) continue;
+            const point = city.printouts?.Koordinaten?.[0];
+            const lat = Number.parseFloat(point?.lat);
+            const lon = Number.parseFloat(point?.lon);
+            if (Number.isFinite(lat) && Number.isFinite(lon)) {
                 const marker = L.marker([lat, lon], {
                     icon: cityIcon,
                     title: cityName
@@ -129,13 +179,13 @@ export function mountMaddraxiversum(root, { signal: parentSignal } = {}) {
                 cityMarkers.addLayer(marker);
             }
         }
-        map.addLayer(cityMarkers);
-    }).catch(error => { if (!signal.aborted) console.error(error); });
+        updateCityVisibility();
+    }
 
     // Delegate popup clicks once; opening a popup again must not add another listener.
     root.addEventListener('click', event => {
         const link = event.target.closest('.mission-link');
-        if (link) openMissionModal(missions[link.dataset.city][Number(link.dataset.index)]);
+        if (link && !fogActive) openMissionModal(missions[link.dataset.city][Number(link.dataset.index)]);
     }, { signal });
 
     function openMissionModal(mission) {
@@ -163,7 +213,7 @@ export function mountMaddraxiversum(root, { signal: parentSignal } = {}) {
             const marker = L.marker(from, {
                 icon: gliderIcon,
                 zIndexOffset: 1000
-            }).addTo(map);
+            }).addTo(gliders);
 
             // Füge CSS für den Marker hinzu
             const style = document.createElement('style');
@@ -189,12 +239,12 @@ export function mountMaddraxiversum(root, { signal: parentSignal } = {}) {
 
             // Erstelle eine LatLngBounds für beide Punkte
             const bounds = L.latLngBounds([from, to]);
-            map.fitBounds(bounds, { padding: [50, 50] });
+            if (!fogActive) map.fitBounds(bounds, { padding: [50, 50] });
 
             const cancel = () => {
                 clearInterval(interval);
                 style.remove();
-                map.removeLayer(marker);
+                gliders.removeLayer(marker);
                 reject(new DOMException('Abgebrochen', 'AbortError'));
             };
             const interval = setInterval(() => {
@@ -204,7 +254,7 @@ export function mountMaddraxiversum(root, { signal: parentSignal } = {}) {
                     clearInterval(interval);
                     signal.removeEventListener('abort', cancel);
                     style.remove();
-                    map.removeLayer(marker);
+                    gliders.removeLayer(marker);
                     resolve();
                     return;
                 }
@@ -216,7 +266,7 @@ export function mountMaddraxiversum(root, { signal: parentSignal } = {}) {
                 marker.setLatLng([newLat, newLng]);
 
                 // Zentriere die Karte sanft
-                map.panTo([newLat, newLng], {
+                if (!fogActive) map.panTo([newLat, newLng], {
                     animate: true,
                     duration: 1/fps
                 });
@@ -328,10 +378,11 @@ export function mountMaddraxiversum(root, { signal: parentSignal } = {}) {
                             iconAnchor: [16, 16],
                         });
 
-                        const marker = L.marker(coordinates[mission.destination], { icon: gliderIcon }).addTo(map);
+                        const marker = L.marker(coordinates[mission.destination], { icon: gliderIcon }).addTo(gliders);
 
                         // Warte die verbleibende Zeit
                         await sleep(remainingSeconds);
+                        gliders.removeLayer(marker);
 
                         // Rückflug
                         await animateGlider(
@@ -366,5 +417,6 @@ export function mountMaddraxiversum(root, { signal: parentSignal } = {}) {
         parentSignal?.removeEventListener('abort', abort);
         modal.close();
         map.remove();
+        root.style.backgroundColor = 'black';
     };
 }

@@ -8,55 +8,87 @@ use App\Models\User;
 use App\Services\MaddraxiversumBaxxService;
 use App\Services\MissionCompletionService;
 use App\Services\TeamPointService;
+use App\Support\MaddraxiversumFog;
 use Carbon\Carbon;
-use Illuminate\Auth\Access\AuthorizationException;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Http;
 use Illuminate\View\View;
+use Symfony\Component\HttpFoundation\Response;
 
 class MaddraxiversumController extends Controller
 {
+    private const MAX_ZOOM = 6;
+
     public function __construct(
         private readonly TeamPointService $teamPointService,
         private readonly MaddraxiversumBaxxService $maddraxiversumBaxxService,
     ) {}
 
-    /**
-     * Zeigt die Maddraxiversum-Seite mit der Karte an,
-     * wenn der Benutzer das Feature freigeschaltet hat.
-     */
+    private function canViewMap(User $user): bool
+    {
+        return $user->hasRole(Role::Ehrenmitglied) || $user->hasUnlockedReward('maddraxiversum');
+    }
+
     public function index(Request $request): View
     {
         /** @var User $user */
-        $user = Auth::user();
-        $userPoints = $this->teamPointService->getUserPoints($user);
-        $showMap = $user->hasRole(Role::Ehrenmitglied);
-
-        if (! $showMap) {
-            try {
-                $this->teamPointService->assertRewardUnlocked('maddraxiversum');
-                $showMap = true;
-            } catch (AuthorizationException) {
-                $showMap = false;
-            }
-        }
+        $user = $request->user();
 
         return view('maddraxiversum.index', [
-            'showMap' => $showMap,
-            'userPoints' => $userPoints,
+            'showMap' => $this->canViewMap($user),
+            'maxZoom' => self::MAX_ZOOM,
+            'canRevealWorld' => $user->hasRole(Role::Admin),
+            'userPoints' => $this->teamPointService->getUserPoints($user),
             'rewardConfiguration' => $this->maddraxiversumBaxxService->getMemberConfiguration(),
-            'tileUrl' => asset('tiles/maddraxiversum/{z}/{x}/{y}.png'),
         ]);
     }
 
-    public function getCities()
+    public function tile(Request $request, MaddraxiversumFog $fog, string $layer, int $z, int $x, int $y): Response
     {
+        $user = $request->user();
+        abort_unless($this->canViewMap($user), 403);
+        abort_if($layer === 'welt' && ! $user->hasRole(Role::Admin), 403);
+        abort_if($z > self::MAX_ZOOM || $x >= (1 << $z) || $y >= (1 << $z), 404);
+
+        $path = resource_path("maps/maddraxiversum/{$z}/{$x}/{$y}.png");
+        abort_unless(is_file($path), 404);
+        $headers = ['Content-Type' => 'image/png', 'Cache-Control' => 'private, no-store'];
+
+        if ($layer === 'welt') {
+            return response()->file($path, $headers)->setPrivate();
+        }
+
+        $tile = imagecreatefrompng($path);
+        $fog->apply($tile, $z, $x, $y);
+
+        return response()->stream(static fn () => imagepng($tile), 200, $headers);
+    }
+
+    public function getCities(Request $request, MaddraxiversumFog $fog): JsonResponse
+    {
+        $user = $request->user();
+        abort_unless($this->canViewMap($user), 403);
+        $canRevealWorld = $user->hasRole(Role::Admin);
+
         $apiUrl = 'https://de.maddraxikon.com/api.php?action=ask&query=[[Kategorie:St%C3%A4dte%20in%20Amraka]]||[[Kategorie:St%C3%A4dte%20in%20Ausala]]||[[Kategorie:St%C3%A4dte%20in%20Euree]]||[[Kategorie:St%C3%A4dte%20in%20Meeraka]]||[[Kategorie:St%C3%A4dte%20in%20Aiaa]]||[[Kategorie:St%C3%A4dte%20in%20Afra]]||[[Kategorie:St%C3%A4dte%20in%20der%20Antakis]]|?Koordinaten|limit%3D400&format=json';
 
-        $response = Http::get($apiUrl);
+        $data = Http::get($apiUrl)->json();
+        $cities = [];
+        foreach ($data['query']['results'] ?? [] as $name => $city) {
+            $point = $city['printouts']['Koordinaten'][0] ?? null;
+            if (! is_numeric($point['lat'] ?? null) || ! is_numeric($point['lon'] ?? null)) {
+                continue;
+            }
 
-        return $response->json();
+            $city['inIttalya'] = $fog->contains((float) $point['lat'], (float) $point['lon']);
+            if ($city['inIttalya'] || $canRevealWorld) {
+                $cities[$name] = $city;
+            }
+        }
+
+        return response()->json(['query' => ['results' => $cities]], 200, ['Cache-Control' => 'private, no-store']);
     }
 
     public function startMission(Request $request)
