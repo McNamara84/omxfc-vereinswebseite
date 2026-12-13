@@ -110,3 +110,21 @@ test('failed feature imports offer a working retry', async ({ page }) => {
     await ready(page, '[data-feature="char-editor"]');
     await expect(page.getByLabel('Spielername')).toBeVisible();
 });
+
+test('retry reloads a failed stylesheet for the Maddraxiversum map', async ({ page }) => {
+    test.setTimeout(60_000);
+    await login(page);
+    const leafletStylesheet = '**/build/assets/leaflet-*.css';
+    await page.route(leafletStylesheet, route => route.abort(), { times: 1 });
+
+    await navigate(page, '/maddraxiversum');
+    await expect(page.locator('[data-maddraxiversum-map]')).toHaveAttribute('data-feature-state', 'error');
+
+    const [stylesheet] = await Promise.all([
+        page.waitForResponse(leafletStylesheet),
+        page.locator('[data-feature-retry]').click(),
+    ]);
+    expect(stylesheet.ok()).toBe(true);
+    await ready(page, '[data-maddraxiversum-map]');
+    await expect(page.locator('.leaflet-container')).toHaveCount(1);
+});

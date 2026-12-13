@@ -21,10 +21,11 @@
         </x-ui.page-header>
 
         <section class="grid gap-6 xl:grid-cols-[minmax(0,1fr)_minmax(18rem,0.72fr)] xl:items-start">
-            <x-ui.panel title="Archiv nach Jahren" description="Das neueste Jahr ist standardmäßig geöffnet. Weitere Jahrgänge lassen sich per Klick oder Tastatur ein- und ausklappen.">
+            <x-ui.panel title="Archiv nach Jahren" description="Das neueste Jahr ist zuerst geöffnet. Beim Wechsel per Klick oder Tastatur schließt sich der bisher offene Jahrgang.">
                 <div id="accordion" class="space-y-4">
                     @foreach($protokolle as $jahr => $dokumente)
                         <details class="group overflow-hidden rounded-3xl border border-base-content/10 bg-base-100/72 shadow-sm shadow-base-content/5"
+                                 name="protokolle-jahrgaenge"
                                  data-protokolle-accordion-item
                                  x-data="{ open: {{ $loop->first ? 'true' : 'false' }} }"
                                  x-on:toggle="open = $el.open"

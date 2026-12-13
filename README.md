@@ -1055,7 +1055,7 @@ synchronisiert oder neu aufgebaut werden.
 
 ## Abhängigkeiten und Supply-Chain-Prüfungen
 
-Stand der Aktualisierung: **9. Dezember 2026**. Produktion, Entwicklung und
+Geprüft am **12. Dezember 2026**. Produktion, Entwicklung und
 Browser-Testserver verwenden ausschließlich das stabile PHP 8.6.0 auf Debian
 Trixie. Composer verlangt `~8.6.0`. Die Laufzeitprüfung
 [verify-php86.php](tools/ci/verify-php86.php) weist andere PHP-Reihen und
@@ -1063,56 +1063,66 @@ Vorabversionen vor der Paketinstallation zurück; die regulären CI-Jobs wählen
 8.6 mit aktiviertem Patchupdate. FPM- und CLI-Images sind mit den verifizierten
 Digests der offiziellen stabilen Builds gepinnt.
 
-Der vollständige Composer- und npm-Graph wurde mit den offiziellen Registries
-abgeglichen. Neu aufgelöst sind unter anderem Laravel 13.46.0, Livewire 4.4.12,
-Fortify 1.45.0, die Symfony-Komponenten 8.2.0, WebAuthn-Lib 5.3.18,
-PKI-Framework 1.6.4 und CBOR-PHP 3.5.0. Damit sind alle 22 Composer-Sicherheitsmeldungen
-behoben, die das Lockfile-Audit am 9. Dezember 2026 meldete (u. a. Laravel,
-Symfony Routing, Mailer, HttpKernel, Serializer und die WebAuthn-Attestierungskette). Pest 5.4.0, PHPStan 2.4.0
-und Rector 2.9.4 sind aktuell. Pest begrenzt PHPUnit weiterhin auf 13.4.7;
-maryUI 2.9.11 benötigt weiterhin Diff 6.x und Sequence Matcher 4.x. Diese
-Upstream-Grenzen werden nicht durch Aliase oder erzwungene Major-Overrides umgangen.
-Die Mindestversionen in `composer.json` entsprechen den aufgelösten Versionen.
+Die Lockfiles wurden mit den offiziellen Paketregistern neu aufgelöst. Composer
+aktualisiert 24 Pakete, darunter die Symfony-Komponenten auf 8.2.1, Guzzle auf
+8.7.0, CommonMark auf 2.10.12 und WebAuthn-Lib auf 5.3.19. Laravel 13.46.0,
+Livewire 4.4.12, Pest 5.4.0, PHPStan 2.4.0 und Rector 2.9.4 sind die aktuellen
+stabilen Releases. Pest begrenzt PHPUnit auf 13.4.7 und ParaTest auf 7.29.0.
+maryUI 2.9.11 benötigt Diff 6.x und Sequence Matcher 4.x. Composer und npm
+meldeten für die aktualisierten Lockfiles keine bekannten Sicherheitslücken.
 
 Die [offizielle Laravel-Supporttabelle](https://laravel.com/framework/docs/13.x/releases#support-policy)
 nennt für Laravel 13 am Prüftag weiterhin PHP 8.3 bis 8.5. Die hier ausgeführten
 PHP-8.6-Projekttests sind ein eigener Kompatibilitätsnachweis; eine offizielle
 PHP-8.6-Freigabe von Laravel wird damit nicht behauptet.
 
-Node 26.15.0 (`.node-version`, `.nvmrc`, Alpine 3.25 bzw. Trixie Slim) und
-npm 12.2.3 sind aktuell. Das Composer-Image steht auf 2.11.3, dem neuesten
-veröffentlichten Image; die CI installiert über `setup-php` das bereits
-verfügbare Composer-Phar 2.11.4 mit verifizierter SHA-256. Alle 14 GitHub Actions
-sind gegen das jeweils aktuelle offizielle Release und dessen vollständige
-Commit-SHA geprüft; aktualisiert wurden `actions/setup-node` 7.2.0 und
-`anchore/scan-action` 7.4.3. Die neu gebauten PHP-8.6.0-FPM- und -CLI-Images,
-nginx 1.31.10 und die zugehörigen Digests sind in Dockerfiles, Workflows und
-Scan-Matrix eingetragen. MariaDB bleibt auf 13.0.2, dem neuesten Patch der
-13.0-Reihe; der Wechsel auf 13.1 ist ein Datenbank-Upgrade und kein reines
-Abhängigkeitsupdate. Typesense bleibt auf 30.2, da 31.0 nur als Release Candidate
-vorliegt. Die vorhandenen OS-Updates, MariaDB-/Typesense-Härtungen und die
-strikte npm-Installationsskript-Policy bleiben erhalten. Frische Builds und die
-bestehende Image-Scan-Policy sind verbindlich.
+Node 26.15.0 (`.node-version`, `.nvmrc`, Alpine 3.25 und Trixie Slim) und
+npm 12.2.3 sind aktuell. Docker und CI verwenden das SHA-256-geprüfte Composer-Phar
+2.11.4 mit seinen Sicherheitskorrekturen. Das offizielle Composer-Basisimage
+2.11.3 wurde auf den neuesten veröffentlichten Digest gepinnt.
+[Composer 2.11.4](https://github.com/composer/composer/releases/tag/2.11.4).
 
-Entfernbare Paket-Pins werden durch passende Versionsbereiche und Lockfiles
-ersetzt. Der Badge-Helfer verwendet nun einen normalen kompatiblen Bereich.
-Playwright bleibt dagegen auf 1.64.1: Die isolierte Gegenprobe mit 1.65.1
-reproduziert beide Firefox-Abstürze bei ARIA-Referenzen und Rollen-Locators.
-Playwright 1.65.2 bündelt denselben Firefox-Build 1572 (Firefox 159) und ändert
-daran nichts.
-Vite bleibt auf der 8.3-Reihe (`~8.3.8`): Ab Vite 8.4 erfasst die V8-Coverage
-in importierten JSON-Modulen keine Anweisungen mehr. Dadurch verliert
-`tests/Fixtures/rpg-extension-rules.json` seine geschützten Coverage-Stellen,
-und der Baseline-Vergleich gegen `main` schlägt fehl. Die Gegenprobe mit
-Vitest 5.1.1 und Vite 8.4.2 zeigt dasselbe Verhalten, mit Vite 8.3.8 und
-Vitest 5.1.2 bleibt die Messung unverändert. Auch die `json`-Optionen von Vite
-stellen das alte Verhalten nicht wieder her.
-Firefox und alle Accessibility-Prüfungen bleiben aktiv. Die Playwright-/Core-
-Overrides sichern den einheitlichen funktionierenden Stand. Der Selector-Parser-
-Override bleibt wegen Typography 0.5.20 erhalten, das weiterhin 6.0.10 verlangt.
-Auch der npm-interne Sicherheitspatch für ip-address bleibt notwendig.
-[Playwright-Regressionsbericht](https://github.com/microsoft/playwright/issues/43967),
-[Mozilla-Fehlerbericht](https://bugzilla.mozilla.org/show_bug.cgi?id=2090055).
+Alle 14 externen GitHub Actions verwenden den vollständigen Commit-SHA ihres
+jeweils aktuellen Releases. Dockerfiles, CI und Deployment verwenden nginx
+1.31.11 mit sechs Sicherheitskorrekturen und MariaDB 13.1.2. PHP-FPM und PHP-CLI
+verwenden den aktuellen stabilen PHP-8.6.0-Digest ihrer jeweiligen Variante.
+Typesense 30.2 ist das aktuelle stabile Release und erhält beim Build die
+verfügbaren Ubuntu-Sicherheitsupdates.
+[nginx-Sicherheitshinweise](https://nginx.org/en/security_advisories.html),
+[MariaDB 13.1](https://mariadb.com/resources/blog/announcing-mariadb-community-server-13-1-ga),
+[Typesense-Releases](https://github.com/typesense/typesense/releases/latest).
+
+Das npm-Lockfile aktualisiert unter anderem Playwright auf 1.66.0, jsdom auf
+31.2.0 und Vite auf 8.4.2. Die ARIA-Regressionstests bestehen mit Playwright
+1.66.0 in Chromium, Firefox und WebKit. Die Playwright-Overrides halten Runner
+und Browser-Core auf derselben Version. Die Navigationssuche blendet den
+geschlossenen Dialog über `display` aus, damit Firefox das Suchfeld auch beim
+erneuten Öffnen per Strg+K fokussiert.
+[Playwright 1.66.0](https://github.com/microsoft/playwright/releases/tag/v1.66.0),
+[Firefox-Regression](https://github.com/microsoft/playwright/issues/44135).
+
+Playwright 1.66 beendet seinen lokalen Server beim Schließen der
+Standardeingabe. Bei der Composer-Installation der Entwicklungsabhängigkeiten
+hält ein Kompatibilitätsfix für Pest Browser 5.3.0 diesen Eingabestrom bis zum
+Testende offen. [prepare-pest-browser.php](tools/testing/prepare-pest-browser.php).
+
+Vite 8.4 bildet importierte JSON-Daten in der V8-Coverage anders ab. Der
+Baseline-Vergleich beschränkt die Auswertung auf ausführbaren JavaScript-Code.
+Die RPG-Tests lesen weiterhin dieselbe JSON-Fixture. Die Coverage-Prüfung
+vergleicht global, pro Quelldatei und für unveränderte Quellpositionen.
+Typography 0.5.20 benötigt weiterhin den Selector-Parser-Override auf 7.2.1.
+
+Für die Dezember-Aktualisierung bestanden 4.887 PHP-Tests bei 84 bestehenden
+Skips, 634 separate MariaDB-Tests und 628 Vitest-Tests. Chromium bestand
+293 End-to-End-Tests bei zwei Skips. Der vollständige Firefox-Lauf hatte
+291 bestandene Tests, zwei Skips, einen instabilen Navigationsfokus und einen
+fehlgeschlagenen mobilen Profil-Tour-Test. Nach der Fokuskorrektur bestanden
+alle 22 Navigationsfälle in Chromium und Firefox. Der mobile Profil-Tour-Test
+bestand bei der isolierten Wiederholung in Firefox.
+
+Der Linux-Scan mit Grype 0.122.1 und der Datenbank vom 12. Dezember ergab
+null behebbare hohe oder kritische Befunde in den geprüften Produktions-,
+Service- und Browser-Testimages sowie in den Composer- und Node-Buildstages.
 
 MarkerCluster ist auf das stabile Release 2.0.0 umgestellt, das Leaflet 1.9
 weiterhin unterstützt. Der Maddraxiversum-Kartenaufbau verwendet dafür den
@@ -1148,11 +1158,10 @@ Verbleibende Bindungen werden unter folgenden Bedingungen aufgehoben:
 
 | Bindung | Bedingung für das nächste Update |
 | --- | --- |
-| Playwright 1.64.1 und Core-Overrides | ARIA-/Rollen-Locator-Absturz im neueren Firefox behoben; vollständige Browserläufe und Image-Sicherheitsprüfung bestehen. |
-| PHPUnit 13.4.7 | Ein stabiles Pest-Release lässt neuere PHPUnit-Versionen zu; der gemeinsame Test-/Plugin-Graph besteht. |
+| PHPUnit 13.4.7 und ParaTest 7.29.0 | Ein stabiles Pest-Release erlaubt neuere Versionen im gemeinsamen Test- und Plugin-Graphen. |
 | Diff 6.x und Sequence Matcher 4.x | maryUI hebt seine transitiven Anforderungen an; Composer löst den Graphen regulär auf. |
 | Selector-Parser-Override 7.2.1 | Typography löst regulär einen aktuellen kompatiblen Parser auf; npm-Auflösung, Audit und Tests bestehen ohne Override. |
-| npm-interner ip-address-Patch | Ein stabiles npm enthält die korrigierte Version 10.7.6 oder neuer bereits selbst. |
+| npm-interne Sicherheitspatches | Ein stabiles npm bündelt entsprechend korrigierte Versionen von `glob`, `ip-address`, `minimatch` und `tar`. |
 | Xdebug 3.6.0alpha1 nur für Tests | Ein stabiler PHP-8.6-Treiber besteht Coverage-, Mutation- und TIA-Prüfungen; Quellstand und Prüfsumme werden gemeinsam aktualisiert. |
 
 Die Gegenprüfungen verwenden die offiziellen Paketmetadaten von
@@ -1208,23 +1217,18 @@ folgende Paketzuordnungen; Befunde ohne verfügbaren Fix gelten weiterhin als of
 | nginx / MariaDB / Typesense (je Image) | 0 | 0 | 0 |
 | Browser-Testimage mit Entwicklungswerkzeugen | 147 | 1.020 | 336 |
 
-Produktion und die geprüften Service-Images erfüllen die unveränderte Grenze
-für behebbare High-/Critical-Befunde. Die Sicherheitsfreigabe des Browserimages
-bleibt offen: 244 behebbare Zuordnungen betreffen das gebündelte Firefox.
-Weitere 92 ordnet Grype unbenutzten Windows-PHPStan-DLLs im Linux-Testimage als
-PHP zu; diese sind keine ausgeführte PHP-Laufzeit. Es werden weder Befunde
-ausgeblendet noch Scan-Grenzen abgesenkt. Der funktional notwendige
-Playwright-Pin ist damit ausdrücklich keine vollständige Sicherheitsabnahme.
-Composer und beide npm-Lockfile-Audits melden keine bekannten Paketlücken.
+Bei der November-Prüfung erfüllten Produktion und die geprüften Service-Images
+die Grenze für behebbare High-/Critical-Befunde. Von den Befunden im damaligen
+Browser-Testimage betrafen 244 das gebündelte Firefox. Weitere 92 Zuordnungen
+betrafen unbenutzte Windows-PHPStan-DLLs im Linux-Testimage.
 
-Seit dem 11. Dezember 2026 scannt Container Security die Node-Buildstage nicht
-mehr. Das Produktions-Image übernimmt daraus nur die gebauten Assets aus
-`public/build`; Node, npm und dessen gebündeltes `tar` werden nicht ausgeliefert.
-Die JavaScript-Abhängigkeiten prüfen weiterhin npm audit und Dependency Review,
-die fertigen Images scannt der Deploy-Workflow.
+Container Security scannt die Node-Buildstage einschließlich der Pakete, die
+npm selbst bündelt. Das Produktions-Image übernimmt die gebauten Assets aus
+`public/build`. npm audit und Dependency Review prüfen die JavaScript-Pakete.
+Der Deploy-Workflow scannt die fertigen Images.
 
-Chromium und Firefox bestehen vollständig mit jeweils 293 erfolgreichen Fällen
-und denselben zwei bestehenden Skips. Der VIP-Autoren-Validierungstest wartet
+Bei der vorherigen Abnahme bestanden Chromium und Firefox mit jeweils 293
+erfolgreichen Fällen und zwei bestehenden Skips. Der VIP-Autoren-Validierungstest wartet
 beim Öffnen des Livewire-Formulars nun auf den exakt benannten Submit-Button und
 besteht auch in WebKit. Der zusätzliche vollständige WebKit-Lauf enthält
 277 erfolgreiche Fälle, zwei Skips und 16 Fehler bei UI-Interaktionen und
@@ -1260,7 +1264,7 @@ Auch das Werkzeug für die JS-Coverage-Badge ist als Dev-Abhängigkeit exakt im
 Lockfile gepinnt (`make-coverage-badge` 1.2.0). Der Workflow verwendet die lokale
 Installation mit `npm exec --no` und lädt dabei keine zusätzliche CLI nach.
 
-Der Deploymenthelfer führt den Wechsel von MariaDB 12.3 auf 13.0.2 automatisch
+Der Deploymenthelfer führt den Wechsel von MariaDB 12.3 oder 13.0 auf 13.1.2 automatisch
 auf einem separaten Datenvolume durch. Nach dem privaten Datenbankdump wird der
 alte Server mit `innodb_fast_shutdown=0` sauber beendet. Erst nach geprüftem
 Shutdown wird sein vollständiges Datenvolume schreibgeschützt auf das neue
@@ -1269,7 +1273,7 @@ zusätzlicher Systemtabellensicherung. Das bisherige Volume und das alte Image
 bleiben für den Rückweg erhalten. Beide Image-Workflows prüfen den Upgrade- und
 Rollback-Pfad mit echten MariaDB-Images; Testdaten, Unicode, Benutzerrechte,
 Views, Routinen, Events und Fremdschlüssel müssen erhalten bleiben. Die produktive
-`docker-compose.yml` ist absichtlich nicht versioniert.
+`docker-compose.yml` liegt auf dem jeweiligen Host.
 Der Deploymenthelfer übernimmt die tatsächlichen Compose-Dateien und den
 Projektnamen des laufenden App-Containers und ergänzt ein geprüftes Image-Overlay.
 App, Queue, Scheduler, MariaDB, Typesense und Nginx verwenden dadurch die gescannten Digests.
@@ -1279,11 +1283,12 @@ Dependency-Images und eignet sich deshalb nicht für einen Einzelvergleich.
 Ein CI-Test mit echtem Docker Compose und PHP prüft diese Abhängigkeiten und
 weist falsche Images für jeden Dienst zurück. Die private Compose-Konfiguration
 wird dabei nicht geloggt; Deploymentfehler nennen die betroffene Phase.
-Der Datenbank-Preflight erlaubt MariaDB 12.3.x sowie vorwärts gerichtete
-Patchupdates von 13.0.0–13.0.2 auf 13.0.2; unbekannte Versionen und Downgrades
-werden vor dem Anhalten blockiert. Die Anwendung startet erst nach erfolgreichem
-Upgrade und geprüfter Datenbankversion. Folge-Deployments übernehmen das tatsächlich
-verwendete Datenvolume. Vor dem Anhalten müssen sämtliche Pflichtchecks derselben
+Der Datenbank-Preflight akzeptiert MariaDB 12.3.x, 13.0.0–13.0.2 und 13.1.0–13.1.2.
+Patchupdates innerhalb der 13.1-Reihe nutzen das aktive Datenvolume.
+Unbekannte Versionen und Downgrades werden vor dem Anhalten blockiert.
+Die Anwendung startet erst nach erfolgreichem Upgrade und geprüfter Datenbankversion.
+Folge-Deployments übernehmen das tatsächlich verwendete Datenvolume.
+Vor dem Anhalten müssen sämtliche Pflichtchecks derselben
 aktuellen Revision erfolgreich sein. Private Datenbackups, alte Image-Tags und
 Codevolumes sichern den Rückweg. Die Sicherungen liegen auf dem Server unter
 `.deployment/backups/<UTC-Zeit>/`; `compose.yml` und `images.yml` halten die
@@ -1296,7 +1301,7 @@ Typesense-Backups und Wiederherstellungen übernehmen den vorhandenen Datenpfad
 
 Bei einem Deploymentabbruch vor dem Containerwechsel startet der Fehler-Trap
 die bisherigen Dienste wieder und beendet den Wartungsmodus. Nach dem Wechsel
-stellt er die alte Anwendung samt Codevolume und Images wieder her. Beim Major-Upgrade
+stellt er die alte Anwendung samt Codevolume und Images wieder her. Beim Wechsel der MariaDB-Reihe
 startet die alte MariaDB auf ihrem unveränderten ursprünglichen Datenvolume;
 beim Patchupdate wird der Datenbankdump in ein separates Volume eingespielt.
 Das Typesense-Archiv wird ebenfalls in ein separates Datenvolume eingespielt.
@@ -1342,15 +1347,14 @@ Playwright-Dockerfile unter `docker/` und die Compose-Service-Images.
 Auch npm 12.2.3 selbst erhält über `docker/patch-npm-security.sh` überprüfte
 Sicherheitskorrekturen für seine gebündelten Abhängigkeiten. Deren eigenes Lockfile
 unter `docker/npm-security/` wird separat auditiert und durch Dependabot überwacht.
-Das gebündelte `ip-address` 10.7.5 wird durch 10.7.6 ersetzt. Undici
-[6.29.1](https://github.com/nodejs/undici/releases/tag/v6.29.1) liefert npm 12.2.3
-bereits selbst mit; die zusätzliche Ersetzung wurde entfernt. Die früheren
-Ersetzungen für `brace-expansion`, `postcss-selector-parser` und
-`http-cache-semantics` bleiben ebenfalls entfernt.
-Alle Ersetzungen bleiben innerhalb der bisherigen Major-Versionen und verwenden
-exakte Versionen samt Lockfile-Integrität. Der Patch prüft die installierten
-Versionen direkt gegen dieses Manifest, damit auch künftige Dependabot-Updates
-ohne eine zweite Versionsangabe im Shellskript funktionieren.
+Der Patch installiert `glob` 15.0.3, `ip-address` 10.7.7, `minimatch` 11.0.12
+und `tar` 8.1.7 mit exakten Versionen und Lockfile-Integrität. Die notwendigen
+Major-Updates schließen Befunde, deren Korrekturen in neueren Versionsreihen
+liegen. Ein temporärer Adapter verbindet die Stream-Aufrufe von npm 12.2.3 mit der
+API von tar 8. Die Node-Buildstufe wird im Container-Sicherheitsworkflow erfasst.
+[tar-Advisory](https://github.com/advisories/GHSA-7c32-79xj-j3jp),
+[glob-Advisory](https://github.com/advisories/GHSA-c6wh-w8c3-cv3g),
+[minimatch-Advisory](https://github.com/advisories/GHSA-c859-jr93-m5j4).
 
 Der Service-Image-Scan verwendet dieselbe Regel wie der Produktionsscan:
 Hohe und kritische Befunde mit verfügbarem Fix blockieren die CI. Befunde ohne

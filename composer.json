@@ -60,7 +60,7 @@
         "pestphp/pest-plugin-rector": "^5.1.0",
         "phpunit/phpunit": "^13.4.7",
         "rector/rector": "^2.9.4",
-        "symfony/process": "^8.2.0"
+        "symfony/process": "^8.2.1"
     },
     "autoload": {
         "psr-4": {
@@ -76,6 +76,7 @@
     },
     "scripts": {
         "post-autoload-dump": [
+            "@php tools/testing/prepare-pest-browser.php",
             "Illuminate\\Foundation\\ComposerScripts::postAutoloadDump",
             "@php artisan package:discover --ansi"
         ],

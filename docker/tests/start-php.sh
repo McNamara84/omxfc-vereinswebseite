@@ -9,8 +9,9 @@ for directory in app config lang resources routes tests tools docker .github; do
     rm -rf "$directory"
     cp -a "/source/$directory" .
 done
-mkdir -p deploy/nginx storage/app/private/protokolle
+mkdir -p deploy/nginx deploy/test-instance storage/app/private/protokolle
 cp /source/deploy/nginx/laravel.conf deploy/nginx/
+cp /source/deploy/test-instance/compose.yml deploy/test-instance/
 cp /source/storage/app/private/maddrax.json /source/storage/app/private/hardcovers.json storage/app/private/
 cp /source/storage/app/private/protokolle/2026-07-15-jhv.pdf storage/app/private/protokolle/
 # Windows checkouts can contain CRLF; shell scripts execute in Linux here.

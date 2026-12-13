@@ -5,10 +5,11 @@
     x-on:livewire:navigating.document="close(false)"
     x-on:pagehide.window="close(false)"
 >
+    {{-- Use display to hide the closed dialog so Firefox can autofocus on reopening. --}}
     <dialog
         id="navigation-search-dialog"
         x-ref="dialog"
-        class="modal transition-none!"
+        class="modal visible not-open:hidden transition-none!"
         aria-labelledby="navigation-search-title"
         x-on:cancel.prevent.stop="close()"
         x-on:keydown.escape.prevent.stop="close()"

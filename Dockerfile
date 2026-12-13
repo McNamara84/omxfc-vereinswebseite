@@ -1,5 +1,7 @@
-# Composer wird als eigener, unveränderlich gepinnter Build-Stage eingebunden.
-FROM composer:2.11.3@sha256:faffbcaa22e8687143d4d26d474105f78a9ab13cd2835e3292b52d2768d75e50 AS composer-bin
+# Das offizielle Image liefert Composer 2.11.3. Das geprüfte Phar 2.11.4 bringt die Sicherheitskorrekturen in das Image.
+FROM composer:2.11.3@sha256:7300b1d7254fa3d1db0d6b30f006f7898fc768f28db6720607cb66e59566032f AS composer-bin
+
+ADD --chmod=0755 --checksum=sha256:564e8ef1c09f08d3e3244b652e61379ee5153a8ea014debce0490ac9f81ec8de https://getcomposer.org/download/2.11.4/composer.phar /usr/bin/composer
 
 RUN apk upgrade --no-cache
 

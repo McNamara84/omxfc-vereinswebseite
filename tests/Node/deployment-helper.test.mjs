@@ -87,7 +87,7 @@ test('foreign Compose files fail before containers or volumes can change', () =>
 });
 
 test('untested database upgrades and downgrades are rejected before changing services', () => {
-    for (const version of ['12.2.3-MariaDB', '12.4.0-MariaDB', '13.0.3-MariaDB', '14.0.0-MariaDB', 'unknown']) {
+    for (const version of ['12.2.3-MariaDB', '12.4.0-MariaDB', '13.0.3-MariaDB', '13.1.3-MariaDB', '14.0.0-MariaDB', 'unknown']) {
         const root = fixture();
         try {
             const result = run(root, { DATABASE_VERSION: version });
@@ -98,27 +98,29 @@ test('untested database upgrades and downgrades are rejected before changing ser
     }
 });
 
-test('12.3 upgrade clones a cleanly stopped database and verifies 13.0.2 before starting the app', () => {
-    const root = fixture();
-    try {
-        const result = runWorkflow(root, { DATABASE_VERSION: '12.3.3-MariaDB' });
-        assert.equal(result.status, 0, result.stderr);
-        const recorded = calls(root);
-        const dbStop = recorded.findIndex(args => args.includes('stop') && args.at(-1) === 'db');
-        const copy = recorded.findIndex(args => args.some(arg => arg.includes('target=/source')));
-        const dbStart = recorded.findIndex(args => args.includes('up') && args.includes('db'));
-        const version = recorded.findIndex((args, index) => index > dbStart && args.join(' ').includes('SELECT VERSION()'));
-        const appStart = recorded.findIndex(args => args.includes('up') && args.at(-1) === 'app');
-        assert.ok(dbStop >= 0 && copy > dbStop && dbStart > copy && version > dbStart && appStart > version);
-        assert.ok(recorded[copy].includes('type=volume,source=fixture_db_data_old,target=/source,readonly'));
-        assert.ok(recorded[copy].includes('--network') && recorded[copy].includes('none'));
-        const overlay = fs.readFileSync(root + '/.deployment/images.compose.yml', 'utf8');
-        assert.match(overlay, /MARIADB_AUTO_UPGRADE: "1"/);
-        assert.match(overlay, /source: deployment_db/);
-        assert.match(overlay, /name: fixture_database_\d{8}T\d{6}Z/);
-        assert.equal(JSON.parse(fs.readFileSync(root + '/state.json')).maintenance, false);
-    } finally { fs.rmSync(root, { recursive: true }); }
-});
+for (const sourceVersion of ['12.3.4-MariaDB', '13.0.2-MariaDB']) {
+    test(`MariaDB ${sourceVersion} upgrades a clean copy and verifies 13.1.2 before starting the app`, () => {
+        const root = fixture();
+        try {
+            const result = runWorkflow(root, { DATABASE_VERSION: sourceVersion });
+            assert.equal(result.status, 0, result.stderr);
+            const recorded = calls(root);
+            const dbStop = recorded.findIndex(args => args.includes('stop') && args.at(-1) === 'db');
+            const copy = recorded.findIndex(args => args.some(arg => arg.includes('target=/source')));
+            const dbStart = recorded.findIndex(args => args.includes('up') && args.includes('db'));
+            const version = recorded.findIndex((args, index) => index > dbStart && args.join(' ').includes('SELECT VERSION()'));
+            const appStart = recorded.findIndex(args => args.includes('up') && args.at(-1) === 'app');
+            assert.ok(dbStop >= 0 && copy > dbStop && dbStart > copy && version > dbStart && appStart > version);
+            assert.ok(recorded[copy].includes('type=volume,source=fixture_db_data_old,target=/source,readonly'));
+            assert.ok(recorded[copy].includes('--network') && recorded[copy].includes('none'));
+            const overlay = fs.readFileSync(root + '/.deployment/images.compose.yml', 'utf8');
+            assert.match(overlay, /MARIADB_AUTO_UPGRADE: "1"/);
+            assert.match(overlay, /source: deployment_db/);
+            assert.match(overlay, /name: fixture_database_\d{8}T\d{6}Z/);
+            assert.equal(JSON.parse(fs.readFileSync(root + '/state.json')).maintenance, false);
+        } finally { fs.rmSync(root, { recursive: true }); }
+    });
+}
 
 test('unsupported database mounts and existing upgrade targets fail before downtime', () => {
     for (const extra of [
@@ -136,10 +138,10 @@ test('unsupported database mounts and existing upgrade targets fail before downt
     }
 });
 
-test('later 13.0 deployments preserve the active database copy instead of reopening the 12.3 volume', () => {
+test('later 13.1 deployments use the active database volume', () => {
     const root = fixture();
     try {
-        const result = runWorkflow(root, { DATABASE_VERSION: '13.0.2-MariaDB', CURRENT_DATABASE_VOLUME: 'fixture_database_active' });
+        const result = runWorkflow(root, { DATABASE_VERSION: '13.1.2-MariaDB', CURRENT_DATABASE_VOLUME: 'fixture_database_active' });
         assert.equal(result.status, 0, result.stderr);
         assert.match(fs.readFileSync(root + '/.deployment/images.compose.yml', 'utf8'), /name: fixture_database_active/);
         assert.equal(calls(root).some(args => args.some(arg => arg.includes('target=/source'))), false);
@@ -196,7 +198,7 @@ test('an unclean shutdown refuses copying and restores the original database fir
     try {
         const result = runWorkflow(root, { DATABASE_VERSION: '12.3.3-MariaDB', UNCLEAN_DATABASE_STOP: '1' });
         assert.notEqual(result.status, 0);
-        assert.match(result.stderr, /did not shut down cleanly/);
+        assert.match(result.stderr, /must shut down cleanly/);
         assert.match(result.stderr, /Previous application restored/);
         assert.equal(calls(root).some(args => args.some(arg => arg.includes('target=/source'))), false);
     } finally { fs.rmSync(root, { recursive: true }); }

@@ -55,7 +55,7 @@ prepare_deployment_database() {
 stage_deployment_database() {
     [[ "$DATABASE_MIGRATION_REQUIRED" = 1 ]] || return 0
     local container
-    echo 'Preparing the MariaDB 12.3 -> 13.0 upgrade on a separate data volume...'
+    echo "Preparing the MariaDB upgrade from $DATABASE_VERSION to 13.1.2 on a separate data volume..."
     # Crash recovery must use the old server version. Flush all InnoDB data.
     # shellcheck disable=SC2016
     $COMPOSE exec -T db sh -c '
@@ -65,7 +65,7 @@ stage_deployment_database() {
     $COMPOSE stop --timeout 360 db
     container="$($COMPOSE ps --all --quiet db)"
     [[ "$(docker inspect "$container" --format '{{.State.Running}}|{{.State.ExitCode}}|{{.State.OOMKilled}}')" = 'false|0|false' ]] || {
-        echo 'MariaDB did not shut down cleanly; refusing the major upgrade.' >&2
+        echo 'MariaDB must shut down cleanly before the upgrade.' >&2
         return 1
     }
     docker volume create --label "com.docker.compose.project=$PROJECT_NAME" \
@@ -84,7 +84,7 @@ wait_for_deployment_database() {
             test -n "$MYSQL_PWD"
             mariadb --protocol=tcp -h 127.0.0.1 -uroot --batch --skip-column-names -e "SELECT VERSION()"
         ' 2>/dev/null)"; then
-            [[ "$version" = 13.0.2-MariaDB* ]] || {
+            [[ "$version" = 13.1.2-MariaDB* ]] || {
                 echo "Unexpected deployed MariaDB version: $version" >&2
                 return 1
             }
