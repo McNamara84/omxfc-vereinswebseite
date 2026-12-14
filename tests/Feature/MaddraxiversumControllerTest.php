@@ -89,30 +89,40 @@ test('other roles cannot bypass the fog', function (string $role): void {
     $this->get('/maddraxiversum/karte/welt/6/34/23')->assertForbidden();
 })->with(['Mitglied', 'Ehrenmitglied', 'Vorstand', 'Kassenwart', 'Mitwirkender']);
 
-test('the fog reveals Ittalya, Suizza, Doyzland, Fraace and Beljeq and covers the surrounding map at every native zoom', function (): void {
+test('the fog reveals the mapped regions including Britana and covers the surrounding map at every native zoom', function (): void {
     $this->actingAs($this->actingMember('Ehrenmitglied'));
     // Ab Zoom 4 die Pflanzenwälle prüfen, bei Parii auch beide Seiten der Kachelgrenzen.
     foreach ([
-        ['0/0/0', [[136, 95], [134, 89], [134, 85], [129, 88], [131, 85]], [148, 84]],
+        ['0/0/0', [[136, 95], [134, 89], [134, 85], [129, 88], [131, 85], [126, 83]], [148, 84]],
+        ['1/0/0', [[253, 167]], [244, 165]],
         ['1/1/0', [[17, 190], [12, 179], [13, 170], [3, 176], [6, 171]], [41, 169]],
+        ['2/1/1', [[250, 79]], [232, 75]],
         ['2/2/1', [[35, 124], [24, 102], [27, 85], [6, 96], [12, 87]], [82, 82]],
+        ['3/3/2', [[245, 159]], [209, 151]],
         ['3/4/2', [[70, 249], [48, 205], [54, 170], [13, 192], [24, 175]], [164, 164]],
         ['3/4/3', [[51, 13], [76, 21]], [58, 31]],
-        ['4/7/5', [[204, 137], [238, 157]], [15, 15]],
-        ['4/8/5', [[142, 242], [97, 154], [108, 85], [113, 43], [80, 88], [148, 62], [76, 102], [30, 130], [102, 234], [49, 94]], [15, 15]],
+        // Die Nordspitze Britanas reicht jeweils knapp über den oberen Kachelrand hinaus.
+        ['4/7/4', [[233, 255]], [207, 245]],
+        ['4/7/5', [[204, 137], [238, 157], [234, 63], [212, 66]], [228, 118]], // Herm liegt direkt neben Guunsay.
+        ['4/8/5', [[142, 242], [97, 154], [108, 85], [113, 43], [80, 88], [148, 62], [76, 102], [30, 130], [102, 234], [49, 94], [14, 57]], [15, 15]],
         ['4/8/6', [[103, 26], [152, 42]], [136, 29]],
-        ['5/15/10', [[213, 230]], [15, 15]],
+        ['5/15/9', [[210, 255]], [159, 234]],
+        ['5/15/10', [[213, 230], [212, 127], [168, 132], [198, 237]], [200, 236]],
         ['5/15/11', [[139, 16], [220, 58], [242, 136]], [164, 98]],
-        ['5/16/10', [[216, 171], [227, 87], [160, 192], [160, 215], [46, 255], [60, 255], [99, 188], [121, 188]], [60, 100]],
+        ['5/16/10', [[216, 171], [227, 87], [160, 192], [160, 215], [46, 255], [60, 255], [99, 188], [121, 188], [29, 114]], [60, 100]],
         ['5/16/11', [[184, 128], [194, 52], [208, 43], [204, 212], [46, 0], [60, 0]], [240, 240]],
         ['5/16/12', [[207, 52]], [112, 144]],
         ['5/17/10', [[49, 126], [41, 58], [51, 118]], [143, 126]],
         ['5/17/11', [[28, 228], [7, 26]], [152, 128]],
         ['5/17/12', [[48, 84]], [17, 58]],
-        ['6/31/21', [[171, 205]], [15, 15]],
+        ['6/30/21', [[253, 174]], [15, 15]],
+        ['6/31/19', [[164, 254]], [62, 212]],
+        ['6/31/20', [[169, 255], [182, 63]], [30, 30]],
+        ['6/31/21', [[171, 205], [80, 8], [250, 71], [140, 218], [141, 215]], [144, 217]],
         ['6/31/22', [[23, 32], [185, 116]], [73, 196]],
         ['6/31/23', [[229, 16]], [15, 15]],
-        ['6/32/21', [[84, 112], [92, 255], [121, 255], [200, 93], [198, 120], [179, 148], [131, 93], [243, 120]], [15, 15]],
+        ['6/32/20', [[59, 228], [7, 227]], [45, 121]],
+        ['6/32/21', [[84, 112], [92, 255], [121, 255], [200, 93], [198, 120], [179, 148], [131, 93], [243, 120], [15, 15], [59, 99]], [130, 15]],
         ['6/32/22', [[92, 0], [121, 0], [107, 4], [220, 212]], null], // Vollständig in Fraace.
         ['6/32/23', [[65, 94], [244, 113]], [240, 240]],
         ['6/33/20', [[198, 175], [173, 79]], [128, 10]],
@@ -187,6 +197,18 @@ test('only admins receive city markers outside Ittalya, Suizza, Doyzland, Fraace
         'Moong' => $city(50.453333, 3.949167),
         'Antwerpen' => $city(51.216667, 4.4),
         'Ostende' => $city(51.216667, 2.9),
+        'Landán' => $city(51.50939, -0.11832),
+        'Holyhead' => $city(53.309, -4.633),
+        'Hivernal City' => $city(52.864387, 0.172972),
+        'Sainpeert' => $city(49.455, -2.538611),
+        'Portpatrick' => $city(54.845, -5.124167),
+        'Edinburgh' => $city(55.950278, -3.190556),
+        'Dabblin' => $city(53.35, -6.26),
+        'Sark' => $city(49.43, -2.36),
+        'Herm' => $city(49.47, -2.45),
+        'Jethou' => $city(49.46, -2.467),
+        'Jersey' => $city(49.19, -2.11),
+        'Alderney' => $city(49.71, -2.19),
         'Maastricht' => $city(50.85, 5.69),
         'Luxemburg' => $city(49.61, 6.13),
         'Monacco' => $city(43.73, 7.42),
@@ -195,7 +217,7 @@ test('only admins receive city markers outside Ittalya, Suizza, Doyzland, Fraace
         'Unbekannt' => ['printouts' => []],
     ]]])]);
     $this->actingAs($this->actingMember('Ehrenmitglied'))->getJson('/maddraxikon-staedte?nebel=aus')
-        ->assertOk()->assertJsonCount(18, 'query.results')
+        ->assertOk()->assertJsonCount(22, 'query.results')
         ->assertJsonPath('query.results.Rooma.visibleWithFog', true)
         ->assertJsonPath('query.results.Paleemo.visibleWithFog', true)
         ->assertJsonPath('query.results.Caglaari.visibleWithFog', true)
@@ -213,6 +235,18 @@ test('only admins receive city markers outside Ittalya, Suizza, Doyzland, Fraace
         ->assertJsonPath('query.results.Moong.visibleWithFog', true)
         ->assertJsonPath('query.results.Antwerpen.visibleWithFog', true)
         ->assertJsonPath('query.results.Ostende.visibleWithFog', true)
+        ->assertJsonPath('query.results.Landán.visibleWithFog', true)
+        ->assertJsonPath('query.results.Holyhead.visibleWithFog', true)
+        ->assertJsonPath('query.results.Hivernal City.visibleWithFog', true)
+        ->assertJsonPath('query.results.Sainpeert.visibleWithFog', true)
+        ->assertJsonMissingPath('query.results.Portpatrick')
+        ->assertJsonMissingPath('query.results.Edinburgh')
+        ->assertJsonMissingPath('query.results.Dabblin')
+        ->assertJsonMissingPath('query.results.Sark')
+        ->assertJsonMissingPath('query.results.Herm')
+        ->assertJsonMissingPath('query.results.Jethou')
+        ->assertJsonMissingPath('query.results.Jersey')
+        ->assertJsonMissingPath('query.results.Alderney')
         ->assertJsonMissingPath('query.results.Maastricht')
         ->assertJsonMissingPath('query.results.Luxemburg')
         ->assertJsonPath('query.results.Korsika.visibleWithFog', true)
@@ -222,6 +256,9 @@ test('only admins receive city markers outside Ittalya, Suizza, Doyzland, Fraace
     $this->actingAs($admin)->getJson('/maddraxikon-staedte')->assertOk()
         ->assertJsonMissingPath('query.results.Unbekannt')
         ->assertJsonPath('query.results.Praaha.visibleWithFog', false)
+        ->assertJsonPath('query.results.Landán.visibleWithFog', true)
+        ->assertJsonPath('query.results.Edinburgh.visibleWithFog', false)
+        ->assertJsonPath('query.results.Dabblin.visibleWithFog', false)
         ->assertJsonPath('query.results.Bryssels.visibleWithFog', true)
         ->assertJsonPath('query.results.Maastricht.visibleWithFog', false)
         ->assertJsonPath('query.results.Luxemburg.visibleWithFog', false)
