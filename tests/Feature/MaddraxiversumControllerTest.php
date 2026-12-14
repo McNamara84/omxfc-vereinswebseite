@@ -89,21 +89,21 @@ test('other roles cannot bypass the fog', function (string $role): void {
     $this->get('/maddraxiversum/karte/welt/6/34/23')->assertForbidden();
 })->with(['Mitglied', 'Ehrenmitglied', 'Vorstand', 'Kassenwart', 'Mitwirkender']);
 
-test('the fog reveals Ittalya, Suizza, Doyzland and Fraace and covers the surrounding map at every native zoom', function (): void {
+test('the fog reveals Ittalya, Suizza, Doyzland, Fraace and Beljeq and covers the surrounding map at every native zoom', function (): void {
     $this->actingAs($this->actingMember('Ehrenmitglied'));
     // Ab Zoom 4 die Pflanzenwälle prüfen, bei Parii auch beide Seiten der Kachelgrenzen.
     foreach ([
-        ['0/0/0', [[136, 95], [134, 89], [134, 85], [129, 88]], [148, 84]],
-        ['1/1/0', [[17, 190], [12, 179], [13, 170], [3, 176]], [41, 169]],
-        ['2/2/1', [[35, 124], [24, 102], [27, 85], [6, 96]], [82, 82]],
-        ['3/4/2', [[70, 249], [48, 205], [54, 170], [13, 192]], [164, 164]],
+        ['0/0/0', [[136, 95], [134, 89], [134, 85], [129, 88], [131, 85]], [148, 84]],
+        ['1/1/0', [[17, 190], [12, 179], [13, 170], [3, 176], [6, 171]], [41, 169]],
+        ['2/2/1', [[35, 124], [24, 102], [27, 85], [6, 96], [12, 87]], [82, 82]],
+        ['3/4/2', [[70, 249], [48, 205], [54, 170], [13, 192], [24, 175]], [164, 164]],
         ['3/4/3', [[51, 13], [76, 21]], [58, 31]],
         ['4/7/5', [[204, 137], [238, 157]], [15, 15]],
-        ['4/8/5', [[142, 242], [97, 154], [108, 85], [113, 43], [80, 88], [148, 62], [76, 102], [30, 130], [102, 234]], [15, 15]],
+        ['4/8/5', [[142, 242], [97, 154], [108, 85], [113, 43], [80, 88], [148, 62], [76, 102], [30, 130], [102, 234], [49, 94]], [15, 15]],
         ['4/8/6', [[103, 26], [152, 42]], [136, 29]],
         ['5/15/10', [[213, 230]], [15, 15]],
         ['5/15/11', [[139, 16], [220, 58], [242, 136]], [164, 98]],
-        ['5/16/10', [[216, 171], [227, 87], [160, 192], [160, 215], [46, 255], [60, 255]], [60, 100]],
+        ['5/16/10', [[216, 171], [227, 87], [160, 192], [160, 215], [46, 255], [60, 255], [99, 188], [121, 188]], [60, 100]],
         ['5/16/11', [[184, 128], [194, 52], [208, 43], [204, 212], [46, 0], [60, 0]], [240, 240]],
         ['5/16/12', [[207, 52]], [112, 144]],
         ['5/17/10', [[49, 126], [41, 58], [51, 118]], [143, 126]],
@@ -112,11 +112,11 @@ test('the fog reveals Ittalya, Suizza, Doyzland and Fraace and covers the surrou
         ['6/31/21', [[171, 205]], [15, 15]],
         ['6/31/22', [[23, 32], [185, 116]], [73, 196]],
         ['6/31/23', [[229, 16]], [15, 15]],
-        ['6/32/21', [[84, 112], [92, 255], [121, 255]], [15, 15]],
+        ['6/32/21', [[84, 112], [92, 255], [121, 255], [200, 93], [198, 120], [179, 148], [131, 93], [243, 120]], [15, 15]],
         ['6/32/22', [[92, 0], [121, 0], [107, 4], [220, 212]], null], // Vollständig in Fraace.
         ['6/32/23', [[65, 94], [244, 113]], [240, 240]],
         ['6/33/20', [[198, 175], [173, 79]], [128, 10]],
-        ['6/33/21', [[176, 86], [51, 77], [44, 113], [48, 159], [25, 242]], [8, 41]],
+        ['6/33/21', [[176, 86], [51, 77], [44, 113], [48, 159], [25, 242], [14, 161]], [2, 119]],
         ['6/33/22', [[192, 216], [132, 105], [109, 138], [161, 86], [58, 63], [96, 23]], [226, 128]],
         ['6/33/23', [[208, 48], [153, 169], [13, 124]], [128, 128]],
         ['6/33/24', [[158, 104]], [72, 184]],
@@ -166,7 +166,7 @@ test('index shows effective maddraxiversum rule when reward is locked', function
     $response->assertSee('Sonderaktion: Jetzt für einen begrenzten Zeitraum 2 Baxx pro Mission!');
 });
 
-test('only admins receive city markers outside Ittalya, Suizza, Doyzland and Fraace', function (): void {
+test('only admins receive city markers outside Ittalya, Suizza, Doyzland, Fraace and Beljeq', function (): void {
     $city = fn (float $lat, float $lon) => ['printouts' => ['Koordinaten' => [compact('lat', 'lon')]]];
     Http::fake(['de.maddraxikon.com/*' => Http::response(['query' => ['results' => [
         'Rooma' => $city(41.9, 12.48),
@@ -183,13 +183,19 @@ test('only admins receive city markers outside Ittalya, Suizza, Doyzland and Fra
         'Metz' => $city(49.119722, 6.176944),
         'Parii' => $city(48.856667, 2.351667),
         'Noont' => $city(47.217222, -1.553889),
+        'Bryssels' => $city(50.843333, 4.363056),
+        'Moong' => $city(50.453333, 3.949167),
+        'Antwerpen' => $city(51.216667, 4.4),
+        'Ostende' => $city(51.216667, 2.9),
+        'Maastricht' => $city(50.85, 5.69),
+        'Luxemburg' => $city(49.61, 6.13),
         'Monacco' => $city(43.73, 7.42),
         'Korsika' => $city(42.4, 9),
         'Waashton' => $city(38.9, -77.04),
         'Unbekannt' => ['printouts' => []],
     ]]])]);
     $this->actingAs($this->actingMember('Ehrenmitglied'))->getJson('/maddraxikon-staedte?nebel=aus')
-        ->assertOk()->assertJsonCount(14, 'query.results')
+        ->assertOk()->assertJsonCount(18, 'query.results')
         ->assertJsonPath('query.results.Rooma.visibleWithFog', true)
         ->assertJsonPath('query.results.Paleemo.visibleWithFog', true)
         ->assertJsonPath('query.results.Caglaari.visibleWithFog', true)
@@ -203,6 +209,12 @@ test('only admins receive city markers outside Ittalya, Suizza, Doyzland and Fra
         ->assertJsonPath('query.results.Metz.visibleWithFog', true)
         ->assertJsonPath('query.results.Parii.visibleWithFog', true)
         ->assertJsonPath('query.results.Noont.visibleWithFog', true)
+        ->assertJsonPath('query.results.Bryssels.visibleWithFog', true)
+        ->assertJsonPath('query.results.Moong.visibleWithFog', true)
+        ->assertJsonPath('query.results.Antwerpen.visibleWithFog', true)
+        ->assertJsonPath('query.results.Ostende.visibleWithFog', true)
+        ->assertJsonMissingPath('query.results.Maastricht')
+        ->assertJsonMissingPath('query.results.Luxemburg')
         ->assertJsonPath('query.results.Korsika.visibleWithFog', true)
         ->assertJsonMissingPath('query.results.Monacco');
     $admin = $this->actingMember('Admin');
@@ -210,6 +222,9 @@ test('only admins receive city markers outside Ittalya, Suizza, Doyzland and Fra
     $this->actingAs($admin)->getJson('/maddraxikon-staedte')->assertOk()
         ->assertJsonMissingPath('query.results.Unbekannt')
         ->assertJsonPath('query.results.Praaha.visibleWithFog', false)
+        ->assertJsonPath('query.results.Bryssels.visibleWithFog', true)
+        ->assertJsonPath('query.results.Maastricht.visibleWithFog', false)
+        ->assertJsonPath('query.results.Luxemburg.visibleWithFog', false)
         ->assertJsonPath('query.results.Metz.visibleWithFog', true)
         ->assertJsonPath('query.results.Monacco.visibleWithFog', false)
         ->assertJsonPath('query.results.Waashton.visibleWithFog', false);
