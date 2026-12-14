@@ -47,7 +47,7 @@ export function mountMaddraxiversum(root, { signal: parentSignal } = {}) {
     };
 
     const fogToggle = root.parentElement.querySelector('[data-maddraxiversum-fog]');
-    const visibleBounds = L.latLngBounds([[35, 5.75], [55.25, 19]]);
+    const visibleBounds = L.latLngBounds([[35, -5.5], [55.25, 19]]);
     const fogBounds = visibleBounds.pad(0.5);
     const maxZoom = Number(root.dataset.maxZoom);
     let fogActive = true;
