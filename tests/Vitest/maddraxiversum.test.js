@@ -114,7 +114,7 @@ describe('Maddraxiversum lifecycle', () => {
         mount(); await tick();
         expect(mocks.leaflet.map).toHaveBeenCalledWith(document.getElementById('map'), expect.objectContaining({ minZoom: 0, maxZoom: 6 }));
         expect(mocks.map.attributionControl.setPosition).toHaveBeenCalledWith('bottomleft');
-        expect(mocks.leaflet.latLngBounds).toHaveBeenCalledWith([[35, -5.5], [55.25, 19]]);
+        expect(mocks.leaflet.latLngBounds).toHaveBeenCalledWith([[35, -6.5], [56, 19]]);
         expect(mocks.leaflet.tileLayer).toHaveBeenCalledTimes(1);
         expect(mocks.leaflet.tileLayer).toHaveBeenCalledWith('/maddraxiversum/karte/ittalya/{z}/{x}/{y}', expect.objectContaining({
             minZoom: 0,
