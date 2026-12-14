@@ -47,12 +47,12 @@ export function mountMaddraxiversum(root, { signal: parentSignal } = {}) {
     };
 
     const fogToggle = root.parentElement.querySelector('[data-maddraxiversum-fog]');
-    const ittalya = L.latLngBounds([[35, 6.4], [47.3, 19]]);
-    const fogBounds = ittalya.pad(0.5);
+    const visibleBounds = L.latLngBounds([[35, 5.85], [48, 19]]);
+    const fogBounds = visibleBounds.pad(0.5);
     const maxZoom = Number(root.dataset.maxZoom);
     let fogActive = true;
     const map = L.map(root, { minZoom: 0, maxZoom, maxBounds: fogBounds });
-    map.fitBounds(ittalya, { padding: [12, 24] });
+    map.fitBounds(visibleBounds, { padding: [12, 24] });
     map.attributionControl.setPosition('bottomleft');
 
     const tileOptions = {
@@ -61,9 +61,9 @@ export function mountMaddraxiversum(root, { signal: parentSignal } = {}) {
         maxNativeZoom: maxZoom,
         maxZoom,
     };
-    // Außerhalb Ittalyas reicht der schwarze Hintergrund – auch jenseits der Weltgrenzen.
+    // Außerhalb der freigelegten Regionen reicht der schwarze Hintergrund.
     const fogLayer = L.tileLayer(root.dataset.tileUrl, {
-        ...tileOptions, bounds: ittalya, noWrap: true,
+        ...tileOptions, bounds: visibleBounds, noWrap: true,
     }).addTo(map);
     const gliders = L.layerGroup();
 
@@ -79,7 +79,7 @@ export function mountMaddraxiversum(root, { signal: parentSignal } = {}) {
 
     function updateCityVisibility() {
         if (!cityMarkers) return;
-        // In der Weltansicht würde schon ein einziger Marker ganz Ittalya verdecken.
+        // In der Weltansicht würde schon ein Marker die freigelegten Regionen verdecken.
         if (fogActive && map.getZoom() < 4) {
             map.removeLayer(cityMarkers);
         } else {
@@ -99,7 +99,7 @@ export function mountMaddraxiversum(root, { signal: parentSignal } = {}) {
             root.style.backgroundColor = fogActive ? 'black' : '';
             if (fogActive) {
                 map.removeLayer(gliders);
-                map.setView(ittalya.getCenter(), map.getZoom(), { animate: false });
+                map.setView(visibleBounds.getCenter(), map.getZoom(), { animate: false });
                 map.setMaxBounds(fogBounds);
                 fogLayer.addTo(map);
             } else {
@@ -136,12 +136,12 @@ export function mountMaddraxiversum(root, { signal: parentSignal } = {}) {
         if (cityMarkers) map.removeLayer(cityMarkers);
         cityMarkers = new MarkerClusterGroup({
             maxClusterRadius: fogActive ? 26 : 50,
-            // In Ittalya bleiben nahe Städte auch beim stärksten Zoom per Klick einzeln erreichbar.
+            // Nahe Städte bleiben auch beim stärksten Zoom per Klick einzeln erreichbar.
             disableClusteringAtZoom: fogActive ? null : 4,
             clusterLabel: (cluster) => `${cluster.getChildCount()} Städte`,
         });
         for (const [cityName, city] of Object.entries(cities)) {
-            if (fogActive && !city.inIttalya) continue;
+            if (fogActive && !city.visibleWithFog) continue;
             const point = city.printouts?.Koordinaten?.[0];
             const lat = Number.parseFloat(point?.lat);
             const lon = Number.parseFloat(point?.lon);

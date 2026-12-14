@@ -19,6 +19,33 @@ class MaddraxikonApiClient
         private readonly MaddraxikonApiRequestGuard $requestGuard,
     ) {}
 
+    /** @return array<string, array<string, mixed>> */
+    public function mapCities(): array
+    {
+        $continents = ['Amraka', 'Ausala', 'Euree', 'Meeraka', 'Aiaa', 'Afra', 'der Antakis'];
+        $categories = implode('||', array_map(fn (string $area): string => "[[Kategorie:Städte in {$area}]]", $continents));
+        $cities = [];
+        $offset = 0;
+        do {
+            $payload = $this->request([
+                'action' => 'ask',
+                'query' => $categories.'|?Koordinaten|limit=500|offset='.$offset,
+            ]);
+            $page = $payload['query']['results'] ?? null;
+            if (! is_array($page)) {
+                throw new MaddraxikonApiException('Die Maddraxikon-API lieferte keine gültige Städteliste.');
+            }
+            $cities += $page;
+            $next = $payload['query-continue-offset'] ?? null;
+            if ($next !== null && (! is_int($next) || $next <= $offset || $next > $offset + count($page))) {
+                throw new MaddraxikonApiException('Ungültige Fortsetzung der Städteliste.');
+            }
+            $offset = $next ?? $offset;
+        } while ($next !== null);
+
+        return $cities;
+    }
+
     /** @param list<string> $fileTitles
      * @return array<string, array{keywords: ?array, error: ?string}>
      */

@@ -89,22 +89,22 @@ test('other roles cannot bypass the fog', function (string $role): void {
     $this->get('/maddraxiversum/karte/welt/6/34/23')->assertForbidden();
 })->with(['Mitglied', 'Ehrenmitglied', 'Vorstand', 'Kassenwart', 'Mitwirkender']);
 
-test('the fog leaves Ittalya visible and covers the surrounding map at every native zoom', function (): void {
+test('the fog reveals Ittalya and Suizza and covers the surrounding map at every native zoom', function (): void {
     $this->actingAs($this->actingMember('Ehrenmitglied'));
-    // Pro Kachel mindestens ein Punkt in Ittalya und einer im Nebel.
+    // Neben Ittalya bei jedem Zoom auch Züri in Suizza und einen Punkt im Nebel prüfen.
     foreach ([
-        ['0/0/0', [[136, 95]], [129, 88]],
-        ['1/1/0', [[17, 190]], [3, 176]],
-        ['2/2/1', [[35, 124]], [6, 96]],
-        ['3/4/2', [[70, 249]], [13, 192]],
+        ['0/0/0', [[136, 95], [134, 89]], [129, 88]],
+        ['1/1/0', [[17, 190], [12, 179]], [3, 176]],
+        ['2/2/1', [[35, 124], [24, 102]], [6, 96]],
+        ['3/4/2', [[70, 249], [48, 205]], [13, 192]],
         ['3/4/3', [[51, 13], [76, 21]], [58, 31]],
-        ['4/8/5', [[142, 242]], [102, 234]],
+        ['4/8/5', [[142, 242], [97, 154]], [102, 234]],
         ['4/8/6', [[103, 26], [152, 42]], [136, 29]],
-        ['5/16/11', [[184, 128]], [204, 212]],
+        ['5/16/11', [[184, 128], [194, 52]], [204, 212]],
         ['5/16/12', [[207, 52]], [112, 144]],
         ['5/17/11', [[28, 228]], [152, 128]],
         ['5/17/12', [[48, 84]], [17, 58]],
-        ['6/33/22', [[192, 216]], [88, 88]],
+        ['6/33/22', [[192, 216], [132, 105], [109, 138]], [88, 88]],
         ['6/33/23', [[208, 48]], [153, 169]],
         ['6/33/24', [[158, 104]], [72, 184]],
         ['6/34/22', [[48, 200]], [160, 88]],
@@ -149,27 +149,35 @@ test('index shows effective maddraxiversum rule when reward is locked', function
     $response->assertSee('Sonderaktion: Jetzt für einen begrenzten Zeitraum 2 Baxx pro Mission!');
 });
 
-test('only admins receive city markers outside Ittalya', function (): void {
+test('only admins receive city markers outside Ittalya and Suizza', function (): void {
     $city = fn (float $lat, float $lon) => ['printouts' => ['Koordinaten' => [compact('lat', 'lon')]]];
     Http::fake(['de.maddraxikon.com/*' => Http::response(['query' => ['results' => [
         'Rooma' => $city(41.9, 12.48),
         'Paleemo' => $city(38.12, 13.36),
         'Caglaari' => $city(39.22, 9.12),
+        'Züri' => $city(47.37174, 8.54226),
+        'Geneeva' => $city(46.204444, 6.143056),
+        'Baasel' => $city(47.55814, 7.58769),
+        'Constanz' => $city(47.66336, 9.17598),
         'Monacco' => $city(43.73, 7.42),
         'Korsika' => $city(42.4, 9),
         'Waashton' => $city(38.9, -77.04),
         'Unbekannt' => ['printouts' => []],
     ]]])]);
     $this->actingAs($this->actingMember('Ehrenmitglied'))->getJson('/maddraxikon-staedte?nebel=aus')
-        ->assertOk()->assertJsonCount(3, 'query.results')
-        ->assertJsonPath('query.results.Rooma.inIttalya', true)
-        ->assertJsonPath('query.results.Paleemo.inIttalya', true)
-        ->assertJsonPath('query.results.Caglaari.inIttalya', true);
+        ->assertOk()->assertJsonCount(6, 'query.results')
+        ->assertJsonPath('query.results.Rooma.visibleWithFog', true)
+        ->assertJsonPath('query.results.Paleemo.visibleWithFog', true)
+        ->assertJsonPath('query.results.Caglaari.visibleWithFog', true)
+        ->assertJsonPath('query.results.Züri.visibleWithFog', true)
+        ->assertJsonPath('query.results.Geneeva.visibleWithFog', true)
+        ->assertJsonPath('query.results.Baasel.visibleWithFog', true);
     $admin = $this->actingMember('Admin');
     $this->purchaseMaddraxiversumReward($admin);
     $this->actingAs($admin)->getJson('/maddraxikon-staedte')->assertOk()
         ->assertJsonMissingPath('query.results.Unbekannt')
-        ->assertJsonPath('query.results.Waashton.inIttalya', false);
+        ->assertJsonPath('query.results.Constanz.visibleWithFog', false)
+        ->assertJsonPath('query.results.Waashton.visibleWithFog', false);
 });
 
 test('get mission status returns none when no mission exists', function (): void {

@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Enums\Role;
 use App\Models\Mission;
 use App\Models\User;
+use App\Services\Maddraxikon\MaddraxikonApiClient;
 use App\Services\MaddraxiversumBaxxService;
 use App\Services\MissionCompletionService;
 use App\Services\TeamPointService;
@@ -13,7 +14,6 @@ use Carbon\Carbon;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\Http;
 use Illuminate\View\View;
 use Symfony\Component\HttpFoundation\Response;
 
@@ -66,24 +66,21 @@ class MaddraxiversumController extends Controller
         return response()->stream(static fn () => imagepng($tile), 200, $headers);
     }
 
-    public function getCities(Request $request, MaddraxiversumFog $fog): JsonResponse
+    public function getCities(Request $request, MaddraxiversumFog $fog, MaddraxikonApiClient $wiki): JsonResponse
     {
         $user = $request->user();
         abort_unless($this->canViewMap($user), 403);
         $canRevealWorld = $user->hasRole(Role::Admin);
 
-        $apiUrl = 'https://de.maddraxikon.com/api.php?action=ask&query=[[Kategorie:St%C3%A4dte%20in%20Amraka]]||[[Kategorie:St%C3%A4dte%20in%20Ausala]]||[[Kategorie:St%C3%A4dte%20in%20Euree]]||[[Kategorie:St%C3%A4dte%20in%20Meeraka]]||[[Kategorie:St%C3%A4dte%20in%20Aiaa]]||[[Kategorie:St%C3%A4dte%20in%20Afra]]||[[Kategorie:St%C3%A4dte%20in%20der%20Antakis]]|?Koordinaten|limit%3D400&format=json';
-
-        $data = Http::get($apiUrl)->json();
         $cities = [];
-        foreach ($data['query']['results'] ?? [] as $name => $city) {
+        foreach ($wiki->mapCities() as $name => $city) {
             $point = $city['printouts']['Koordinaten'][0] ?? null;
             if (! is_numeric($point['lat'] ?? null) || ! is_numeric($point['lon'] ?? null)) {
                 continue;
             }
 
-            $city['inIttalya'] = $fog->contains((float) $point['lat'], (float) $point['lon']);
-            if ($city['inIttalya'] || $canRevealWorld) {
+            $city['visibleWithFog'] = $fog->contains((float) $point['lat'], (float) $point['lon']);
+            if ($city['visibleWithFog'] || $canRevealWorld) {
                 $cities[$name] = $city;
             }
         }

@@ -28,6 +28,34 @@ beforeEach(function (): void {
     config(['maddraxikon.base_url' => 'https://wiki.example.test', 'maddraxikon.api_url' => 'https://wiki.example.test/api.php', 'maddraxikon.allowed_namespaces' => [0, 10, 14], 'maddraxikon.http.attempts' => 3, 'maddraxikon.http.retry_delay_ms' => 0, 'maddraxikon.http.retry_max_delay_ms' => 0, 'maddraxikon.http.user_agent' => 'OMXFC-Test/1.0']);
 });
 
+test('map cities includes Suizza locations on later pages', function (): void {
+    $city = fn (float $lat, float $lon) => ['printouts' => ['Koordinaten' => [compact('lat', 'lon')]]];
+    Http::fakeSequence()
+        ->push(['query' => ['results' => ['Baasel' => $city(47.55814, 7.58769)]], 'query-continue-offset' => 1])
+        ->push(['query' => ['results' => ['Versoix' => $city(46.28335, 6.166659), 'Züri' => $city(47.37174, 8.54226)]]]);
+
+    $cities = app(MaddraxikonApiClient::class)->mapCities();
+    expect(array_keys($cities))->toBe(['Baasel', 'Versoix', 'Züri']);
+    Http::assertSentInOrder([
+        fn (Request $request): bool => $request['action'] === 'ask'
+            && str_contains($request['query'], '[[Kategorie:Städte in Euree]]')
+            && str_ends_with($request['query'], '|?Koordinaten|limit=500|offset=0'),
+        fn (Request $request): bool => str_ends_with($request['query'], '|offset=1'),
+    ]);
+});
+
+test('map cities rejects malformed pages and invalid offsets', function (array $page): void {
+    Http::fakeSequence()->push($page);
+
+    expect(fn () => app(MaddraxikonApiClient::class)->mapCities())->toThrow(MaddraxikonApiException::class);
+    Http::assertSentCount(1);
+})->with([
+    'missing results' => [['query' => []]],
+    'repeated offset' => [['query' => ['results' => ['Baasel' => []]], 'query-continue-offset' => 0]],
+    'skipped results' => [['query' => ['results' => ['Baasel' => []]], 'query-continue-offset' => 2]],
+    'invalid offset' => [['query' => ['results' => ['Baasel' => []]], 'query-continue-offset' => 'invalid']],
+]);
+
 test('recent changes follows continuation and uses a fixed window', function (): void {
     Http::fakeSequence()->push(['continue' => ['continue' => '-||', 'rccontinue' => '20260718120000|123'], 'query' => ['recentchanges' => [['rcid' => 1, 'revid' => 101, 'title' => 'Erster Artikel']]]])->push(['batchcomplete' => true, 'query' => ['recentchanges' => [['rcid' => 2, 'revid' => 102, 'title' => 'Zweiter Artikel']]]]);
     $from = CarbonImmutable::parse('2026-07-18 10:00:00', 'UTC');
