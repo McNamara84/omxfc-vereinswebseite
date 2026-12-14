@@ -12,7 +12,7 @@ const mocks = vi.hoisted(() => {
     return { map, marker, cluster, gliders, MarkerClusterGroup: vi.fn(function MarkerClusterGroup() { return cluster; }), leaflet: {
         map: vi.fn(() => map), tileLayer: vi.fn(() => ({ addTo: vi.fn().mockReturnThis() })),
         layerGroup: vi.fn(() => gliders), icon: vi.fn(), marker: vi.fn(() => marker), divIcon: vi.fn(),
-        latLngBounds: vi.fn(bounds => ({ pad: () => bounds, getCenter: () => [41.5, 12.425] })),
+        latLngBounds: vi.fn(bounds => ({ pad: () => bounds, getCenter: () => [45.125, 12.375] })),
     }, get: vi.fn(), post: vi.fn() };
 });
 vi.mock('leaflet', () => ({ default: mocks.leaflet }));
@@ -34,6 +34,7 @@ beforeEach(() => {
             Waashton: { visibleWithFog: false, printouts: { Koordinaten: [{ lat: 38.9, lon: -77 }] }, fullurl: '/waashton' },
             Rooma: { visibleWithFog: true, printouts: { Koordinaten: [{ lat: 41.9, lon: 12.48 }] }, fullurl: '/rooma' },
             Züri: { visibleWithFog: true, printouts: { Koordinaten: [{ lat: 47.37174, lon: 8.54226 }] }, fullurl: '/zueri' },
+            Ambuur: { visibleWithFog: true, printouts: { Koordinaten: [{ lat: 53.550556, lon: 9.993333 }] }, fullurl: '/ambuur' },
             Empty: { printouts: {} },
             Unknown: { printouts: { Koordinaten: [{}] } },
         } } } }
@@ -112,7 +113,7 @@ describe('Maddraxiversum lifecycle', () => {
         mount(); await tick();
         expect(mocks.leaflet.map).toHaveBeenCalledWith(document.getElementById('map'), expect.objectContaining({ minZoom: 0, maxZoom: 6 }));
         expect(mocks.map.attributionControl.setPosition).toHaveBeenCalledWith('bottomleft');
-        expect(mocks.leaflet.latLngBounds).toHaveBeenCalledWith([[35, 5.85], [48, 19]]);
+        expect(mocks.leaflet.latLngBounds).toHaveBeenCalledWith([[35, 5.75], [55.25, 19]]);
         expect(mocks.leaflet.tileLayer).toHaveBeenCalledTimes(1);
         expect(mocks.leaflet.tileLayer).toHaveBeenCalledWith('/maddraxiversum/karte/ittalya/{z}/{x}/{y}', expect.objectContaining({
             minZoom: 0,
@@ -120,12 +121,13 @@ describe('Maddraxiversum lifecycle', () => {
             maxZoom: 6,
             noWrap: true,
         }));
-        expect(mocks.leaflet.marker).toHaveBeenCalledTimes(2);
+        expect(mocks.leaflet.marker).toHaveBeenCalledTimes(3);
         expect(mocks.leaflet.marker).toHaveBeenCalledWith([41.9, 12.48], expect.objectContaining({ title: 'Rooma' }));
         expect(mocks.leaflet.marker).toHaveBeenCalledWith([47.37174, 8.54226], expect.objectContaining({ title: 'Züri' }));
+        expect(mocks.leaflet.marker).toHaveBeenCalledWith([53.550556, 9.993333], expect.objectContaining({ title: 'Ambuur' }));
         expect(mocks.MarkerClusterGroup.mock.calls[0][0].disableClusteringAtZoom).toBeNull();
         expect(mocks.MarkerClusterGroup.mock.calls[0][0].clusterLabel({ getChildCount: () => 3 })).toBe('3 Städte');
-        expect(mocks.cluster.addLayer).toHaveBeenCalledTimes(2);
+        expect(mocks.cluster.addLayer).toHaveBeenCalledTimes(3);
         expect(mocks.map.addLayer).toHaveBeenCalledWith(mocks.cluster);
         mocks.map.getZoom.mockReturnValueOnce(3);
         mocks.map.on.mock.calls.find(([event]) => event === 'zoomend')[1]();
@@ -142,12 +144,12 @@ describe('Maddraxiversum lifecycle', () => {
         }));
         expect(toggle.checked).toBe(true);
         expect(world.addTo).not.toHaveBeenCalled();
-        expect(mocks.cluster.addLayer).toHaveBeenCalledTimes(2);
+        expect(mocks.cluster.addLayer).toHaveBeenCalledTimes(3);
         toggle.click();
         expect(mocks.map.removeLayer).toHaveBeenCalledWith(fog);
         expect(mocks.map.setMaxBounds).toHaveBeenCalledWith(null);
         expect(world.addTo).toHaveBeenCalledWith(mocks.map);
-        expect(mocks.cluster.addLayer).toHaveBeenCalledTimes(5);
+        expect(mocks.cluster.addLayer).toHaveBeenCalledTimes(7);
         expect(mocks.gliders.addTo).toHaveBeenCalledWith(mocks.map);
         document.getElementById('map').innerHTML = '<button class="mission-link" data-city="Waashton" data-index="0">Mission</button>';
         document.querySelector('.mission-link').click();
@@ -159,11 +161,11 @@ describe('Maddraxiversum lifecycle', () => {
         expect(document.querySelector('dialog').showModal).toHaveBeenCalledTimes(1);
         mocks.map.getZoom.mockReturnValueOnce(2);
         toggle.click();
-        expect(mocks.map.setView).toHaveBeenCalledWith([41.5, 12.425], 2, { animate: false });
+        expect(mocks.map.setView).toHaveBeenCalledWith([45.125, 12.375], 2, { animate: false });
         expect(mocks.map.removeLayer).toHaveBeenCalledWith(world);
         expect(mocks.map.removeLayer).toHaveBeenCalledWith(mocks.gliders);
         expect(fog.addTo).toHaveBeenCalledTimes(2);
-        expect(mocks.cluster.addLayer).toHaveBeenCalledTimes(7);
+        expect(mocks.cluster.addLayer).toHaveBeenCalledTimes(10);
         cleanup(); cleanup = undefined;
         toggle.click();
         expect(world.addTo).toHaveBeenCalledTimes(1);

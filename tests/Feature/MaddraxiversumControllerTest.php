@@ -67,7 +67,7 @@ test('only admins with map access can switch off the fog and load original tiles
     $this->get('/maddraxiversum')->assertOk()
         ->assertSee('data-maddraxiversum-fog checked', false)
         ->assertSee('data-world-tile-url="'.url('maddraxiversum/karte/welt/{z}/{x}/{y}').'"', false);
-    foreach (['0/0/0', '4/8/5', '5/17/11', '6/34/23', '6/63/63'] as $path) {
+    foreach (['0/0/0', '4/8/5', '5/16/10', '5/17/11', '6/33/21', '6/34/23', '6/63/63'] as $path) {
         $world = $this->get("/maddraxiversum/karte/welt/{$path}")->assertOk()->assertHeader('Content-Type', 'image/png');
         expect($world->headers->get('Cache-Control'))->toContain('private', 'no-store');
         $this->assertFileEquals(resource_path("maps/maddraxiversum/{$path}.png"), $world->baseResponse->getFile()->getPathname());
@@ -89,25 +89,31 @@ test('other roles cannot bypass the fog', function (string $role): void {
     $this->get('/maddraxiversum/karte/welt/6/34/23')->assertForbidden();
 })->with(['Mitglied', 'Ehrenmitglied', 'Vorstand', 'Kassenwart', 'Mitwirkender']);
 
-test('the fog reveals Ittalya and Suizza and covers the surrounding map at every native zoom', function (): void {
+test('the fog reveals Ittalya, Suizza and Doyzland and covers the surrounding map at every native zoom', function (): void {
     $this->actingAs($this->actingMember('Ehrenmitglied'));
-    // Neben Ittalya bei jedem Zoom auch Züri in Suizza und einen Punkt im Nebel prüfen.
+    // Ab Zoom 4 auch die Pflanzenwälle von Coellen, Beelinn und der Vulkaneifel prüfen.
     foreach ([
-        ['0/0/0', [[136, 95], [134, 89]], [129, 88]],
-        ['1/1/0', [[17, 190], [12, 179]], [3, 176]],
-        ['2/2/1', [[35, 124], [24, 102]], [6, 96]],
-        ['3/4/2', [[70, 249], [48, 205]], [13, 192]],
+        ['0/0/0', [[136, 95], [134, 89], [134, 85]], [129, 88]],
+        ['1/1/0', [[17, 190], [12, 179], [13, 170]], [3, 176]],
+        ['2/2/1', [[35, 124], [24, 102], [27, 85]], [6, 96]],
+        ['3/4/2', [[70, 249], [48, 205], [54, 170]], [13, 192]],
         ['3/4/3', [[51, 13], [76, 21]], [58, 31]],
-        ['4/8/5', [[142, 242], [97, 154]], [102, 234]],
+        ['4/8/5', [[142, 242], [97, 154], [108, 85], [113, 43], [80, 88], [148, 62], [76, 102]], [102, 234]],
         ['4/8/6', [[103, 26], [152, 42]], [136, 29]],
-        ['5/16/11', [[184, 128], [194, 52]], [204, 212]],
+        ['5/16/10', [[216, 171], [227, 87], [160, 192], [160, 215]], [60, 100]],
+        ['5/16/11', [[184, 128], [194, 52], [208, 43]], [204, 212]],
         ['5/16/12', [[207, 52]], [112, 144]],
-        ['5/17/11', [[28, 228]], [152, 128]],
+        ['5/17/10', [[49, 126], [41, 58], [51, 118]], [143, 126]],
+        ['5/17/11', [[28, 228], [7, 26]], [152, 128]],
         ['5/17/12', [[48, 84]], [17, 58]],
-        ['6/33/22', [[192, 216], [132, 105], [109, 138]], [88, 88]],
+        ['6/33/20', [[198, 175], [173, 79]], [128, 10]],
+        ['6/33/21', [[176, 86], [51, 77], [44, 113], [48, 159]], [8, 41]],
+        ['6/33/22', [[192, 216], [132, 105], [109, 138], [161, 86]], [58, 63]],
         ['6/33/23', [[208, 48]], [153, 169]],
         ['6/33/24', [[158, 104]], [72, 184]],
-        ['6/34/22', [[48, 200]], [160, 88]],
+        ['6/34/20', [[98, 253], [83, 116], [81, 255]], [192, 150]],
+        ['6/34/21', [[113, 105], [51, 84], [81, 0]], [143, 172]],
+        ['6/34/22', [[48, 200], [14, 53]], [160, 88]],
         ['6/34/23', [[56, 201]], [184, 72]],
         ['6/34/24', [[96, 169]], [34, 117]],
         ['6/34/25', [[64, 56]], [144, 144]],
@@ -149,7 +155,7 @@ test('index shows effective maddraxiversum rule when reward is locked', function
     $response->assertSee('Sonderaktion: Jetzt für einen begrenzten Zeitraum 2 Baxx pro Mission!');
 });
 
-test('only admins receive city markers outside Ittalya and Suizza', function (): void {
+test('only admins receive city markers outside Ittalya, Suizza and Doyzland', function (): void {
     $city = fn (float $lat, float $lon) => ['printouts' => ['Koordinaten' => [compact('lat', 'lon')]]];
     Http::fake(['de.maddraxikon.com/*' => Http::response(['query' => ['results' => [
         'Rooma' => $city(41.9, 12.48),
@@ -159,24 +165,34 @@ test('only admins receive city markers outside Ittalya and Suizza', function ():
         'Geneeva' => $city(46.204444, 6.143056),
         'Baasel' => $city(47.55814, 7.58769),
         'Constanz' => $city(47.66336, 9.17598),
+        'Ambuur' => $city(53.550556, 9.993333),
+        'Beelinn' => $city(52.518611, 13.408333),
+        'Aarachne' => $city(50.775278, 6.083889),
+        'Praaha' => $city(50.088611, 14.421389),
+        'Metz' => $city(49.119722, 6.176944),
         'Monacco' => $city(43.73, 7.42),
         'Korsika' => $city(42.4, 9),
         'Waashton' => $city(38.9, -77.04),
         'Unbekannt' => ['printouts' => []],
     ]]])]);
     $this->actingAs($this->actingMember('Ehrenmitglied'))->getJson('/maddraxikon-staedte?nebel=aus')
-        ->assertOk()->assertJsonCount(6, 'query.results')
+        ->assertOk()->assertJsonCount(10, 'query.results')
         ->assertJsonPath('query.results.Rooma.visibleWithFog', true)
         ->assertJsonPath('query.results.Paleemo.visibleWithFog', true)
         ->assertJsonPath('query.results.Caglaari.visibleWithFog', true)
         ->assertJsonPath('query.results.Züri.visibleWithFog', true)
         ->assertJsonPath('query.results.Geneeva.visibleWithFog', true)
-        ->assertJsonPath('query.results.Baasel.visibleWithFog', true);
+        ->assertJsonPath('query.results.Baasel.visibleWithFog', true)
+        ->assertJsonPath('query.results.Constanz.visibleWithFog', true)
+        ->assertJsonPath('query.results.Ambuur.visibleWithFog', true)
+        ->assertJsonPath('query.results.Beelinn.visibleWithFog', true)
+        ->assertJsonPath('query.results.Aarachne.visibleWithFog', true);
     $admin = $this->actingMember('Admin');
     $this->purchaseMaddraxiversumReward($admin);
     $this->actingAs($admin)->getJson('/maddraxikon-staedte')->assertOk()
         ->assertJsonMissingPath('query.results.Unbekannt')
-        ->assertJsonPath('query.results.Constanz.visibleWithFog', false)
+        ->assertJsonPath('query.results.Praaha.visibleWithFog', false)
+        ->assertJsonPath('query.results.Metz.visibleWithFog', false)
         ->assertJsonPath('query.results.Waashton.visibleWithFog', false);
 });
 
