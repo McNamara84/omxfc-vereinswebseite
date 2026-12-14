@@ -17,6 +17,7 @@ final readonly class MaddraxiversumFog
             ...json_decode(file_get_contents(resource_path('maps/maddraxiversum/ittalya.json')), true, flags: JSON_THROW_ON_ERROR),
             ...json_decode(file_get_contents(resource_path('maps/maddraxiversum/suizza.json')), true, flags: JSON_THROW_ON_ERROR),
             ...json_decode(file_get_contents(resource_path('maps/maddraxiversum/doyzland.json')), true, flags: JSON_THROW_ON_ERROR),
+            ...json_decode(file_get_contents(resource_path('maps/maddraxiversum/fraace.json')), true, flags: JSON_THROW_ON_ERROR),
         ];
     }
 
