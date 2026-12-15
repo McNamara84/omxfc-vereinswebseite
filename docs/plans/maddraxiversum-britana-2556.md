@@ -2,7 +2,7 @@
 
 [Landschaft in Figma](https://www.figma.com/design/6Tau95fWdKDKxEzYjIWRUk/Maddraxiversum?node-id=135-2) · [Zwölf Einzelkacheln](https://www.figma.com/design/6Tau95fWdKDKxEzYjIWRUk/Maddraxiversum?node-id=135-79) · [Kartennebel im Vergleich](https://www.figma.com/design/6Tau95fWdKDKxEzYjIWRUk/Maddraxiversum?node-id=135-197)
 
-Die Karte unter `/maddraxiversum` verwendet die zwölf freigegebenen Kacheln für Britana auf den Zoomstufen 4 bis 6. Die PNG-Dateien liegen unter `resources/maps/maddraxiversum/{z}/{x}/{y}.png` und stimmen mit den Bildflächen in Figma überein. Der Kartennebel gibt Britana mit Waals und Guunsay auf allen Zoomstufen von 0 bis 6 frei.
+Die Karte unter `/maddraxiversum` verwendet für Britana zwölf Kacheln auf den Zoomstufen 4 bis 6. Die PNG-Dateien liegen unter `resources/maps/maddraxiversum/{z}/{x}/{y}.png`. Für die gemeinsamen Kacheln mit dem [Ärmelkanal](maddraxiversum-aermelkanal-2556.md) gilt dessen neuerer Stand einschließlich des verfeinerten Reliefs von Guunsay. Der Kartennebel gibt Britana mit Waals und Guunsay auf allen Zoomstufen von 0 bis 6 frei.
 
 ## Umfang und Kacheln
 
@@ -32,7 +32,7 @@ Für das Meer zählen Gebiete bis acht Meter über dem heutigen Meeresspiegel mi
 
 [Hivernal City](https://de.maddraxikon.com/index.php?title=Hivernal_City&oldid=123691), [Portsmouth](https://de.maddraxikon.com/index.php?title=Portsmouth&oldid=114602), [Sidemouth](https://de.maddraxikon.com/index.php?title=Sidemouth&oldid=114592) und [Swansea](https://de.maddraxikon.com/index.php?title=Swansea&oldid=124296) fallen im Modell ins Wasser. Bei Hivernal City verbindet eine schmale Landzunge den angegebenen Ort mit der Küste. Form und Ausdehnung sind eine kartografische Entscheidung. An den übrigen Orten korrigiert die Karte den unmittelbaren Küstensaum einschließlich gemischter Land- und Wasserpixel.
 
-Die Datei `resources/maps/maddraxiversum/britana.json` steuert Gelände und Ortsmarker gemeinsam. Herm, Sark, Alderney und Jersey bleiben im Nebel. Bei Zoom 4 fallen Sainpeert und Jethou auf denselben Bildpunkt. Ab Zoom 5 sind sie getrennt. Der Markerfilter prüft unabhängig von der Auflösung die geografischen Koordinaten. Nur Admins mit Kartenzugang können den Kartennebel ausschalten.
+Die Datei `resources/maps/maddraxiversum/britana.json` steuert Gelände und Ortsmarker gemeinsam. Die zusätzliche Kontur des [Ärmelkanals](maddraxiversum-aermelkanal-2556.md) gibt auch Herm, Sark, Alderney, Jethou und Jersey frei. Bei Zoom 4 fallen Sainpeert und Jethou auf denselben Bildpunkt. Ab Zoom 5 sind sie getrennt. Der Markerfilter prüft unabhängig von der Auflösung die geografischen Koordinaten. Nur Admins mit Kartenzugang können den Kartennebel ausschalten.
 
 ## Geodaten und Prüfung
 
