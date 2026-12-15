@@ -2,7 +2,7 @@
 
 [Inseln und Relief in Figma](https://www.figma.com/design/6Tau95fWdKDKxEzYjIWRUk/Maddraxiversum?node-id=144-265) · [Neun Einzelkacheln](https://www.figma.com/design/6Tau95fWdKDKxEzYjIWRUk/Maddraxiversum?node-id=144-403) · [Kartennebel im Vergleich](https://www.figma.com/design/6Tau95fWdKDKxEzYjIWRUk/Maddraxiversum?node-id=144-518)
 
-Die Karte unter `/maddraxiversum` verwendet die neun freigegebenen Grundkacheln für den Ärmelkanal auf den Zoomstufen 4 bis 6. Die PNGs unter `resources/maps/maddraxiversum/{z}/{x}/{y}.png` stimmen mit den Bildflächen in Figma überein. Die Grundkacheln für Zoom 0 bis 3 bleiben unverändert. Der Kartennebel gibt den Ärmelkanal einschließlich der Inseln von Zoom 0 bis 6 frei.
+Die Karte unter `/maddraxiversum` verwendet neun Grundkacheln für den Ärmelkanal auf den Zoomstufen 4 bis 6. Die Bildflächen in Figma zeigen den Stand zur Freigabe des Ärmelkanals. Die Kacheln `4/8/5` und `5/16/10` im Projekt enthalten zusätzlich die späteren Ergänzungen für die [Ostsee](maddraxiversum-ostsee-2556.md). Die Grundkacheln für Zoom 0 bis 3 bleiben unverändert. Der Kartennebel gibt den Ärmelkanal einschließlich der Inseln von Zoom 0 bis 6 frei.
 
 ## Inseln und Quellen
 
