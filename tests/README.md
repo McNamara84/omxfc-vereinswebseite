@@ -114,8 +114,8 @@ da Pest sie anschließend ohnehin aus dem TIA-Graph entfernt. Projektcode und
 Fixtures bleiben enthalten. `tia-bootstrap.php` bietet einen Fallback für direkte
 Pest-Aufrufe. Das reguläre Coverage-Profil verwendet weiterhin `bootstrap.php`.
 
-Mit Pest 5.3.7 lädt ausschließlich `tia-bootstrap.php` zusätzlich
-`Support/TiaNativeStreamSync.php`: Der TIA-Dateilese-Wrapper wird für das echte
+Nur `tia-bootstrap.php` lädt zusätzlich `Support/TiaNativeStreamSync.php`.
+Der TIA-Dateilese-Wrapper wird für das echte
 `fsync()` des Maddraxikon Atomic Writers auf seinen nativen Stream zurückgeführt.
 Die Aufzeichnung und das native Fehlerverhalten bleiben erhalten; ein isolierter
 Prozesstest sichert diesen vorübergehenden Kompatibilitätspfad ab. Das vollständige

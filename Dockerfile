@@ -1,9 +1,4 @@
-# Das offizielle Image liefert Composer 2.11.3. Das geprüfte Phar 2.11.4 bringt die Sicherheitskorrekturen in das Image.
-FROM composer:2.11.3@sha256:7300b1d7254fa3d1db0d6b30f006f7898fc768f28db6720607cb66e59566032f AS composer-bin
-
-ADD --chmod=0755 --checksum=sha256:564e8ef1c09f08d3e3244b652e61379ee5153a8ea014debce0490ac9f81ec8de https://getcomposer.org/download/2.11.4/composer.phar /usr/bin/composer
-
-RUN apk upgrade --no-cache
+FROM composer/composer:2.11.4-bin@sha256:d3e0428ae2845c9a97ffc106720a3eacd8316729f976b760b29c226a84fce6af AS composer-bin
 
 # Gemeinsame PHP-Basis für Production und Development
 FROM php:8.6.0-fpm-trixie@sha256:df9ead21fc3a43c80587a5461db3b859b0f6e3effe5da33a22fc762d5d8a4364 AS php-base
@@ -32,8 +27,9 @@ RUN apt-get update \
     && docker-php-ext-install pdo_mysql pdo_sqlite mbstring exif pcntl bcmath gd sockets intl zip \
     && rm -rf /var/lib/apt/lists/*
 
-# Install Composer
-COPY --from=composer-bin /usr/bin/composer /usr/bin/composer
+# Verify the same Composer PHAR used by setup-php in CI.
+COPY --from=composer-bin --chmod=0755 /composer /usr/bin/composer
+RUN echo '564e8ef1c09f08d3e3244b652e61379ee5153a8ea014debce0490ac9f81ec8de  /usr/bin/composer' | sha256sum --check --strict
 
 # Set working directory
 WORKDIR /var/www/html
@@ -56,7 +52,8 @@ RUN composer install --no-dev --optimize-autoloader --no-scripts --no-interactio
 
 # Build Stage für Node/Vite. Die Tailwind-Quellen aus Composer-Paketen stammen
 # aus demselben frischen Vendor-Baum, der später im Production-Image landet.
-FROM node:26.15.0-alpine3.25@sha256:86e5f875d14818ce8131f24a3e8936c20694140045b8f03b645e60534852424e AS node-base
+# Alpine 3.24 avoids the BusyBox 1.38.0 findings in 3.25 (CVE-2026-38753 to CVE-2026-38755).
+FROM node:26.15.0-alpine3.24@sha256:5ad993aa6dbdfde1ee44f2e9d3cfba127e9985815965d4269b7ade77b54a8392 AS node-base
 
 COPY docker/patch-npm-security.sh /opt/npm-patches/patch-npm-security.sh
 COPY docker/npm-security/ /opt/npm-patches/npm-security/
