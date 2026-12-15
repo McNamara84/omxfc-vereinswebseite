@@ -21,6 +21,14 @@ async function navigate(page, path) {
     await page.evaluate(path => window.Livewire.navigate(path), path);
     await page.waitForURL(url => url.pathname === path);
 }
+async function expectMapLayer(page, active) {
+    // Leaflet requests different tiles as the bounds of the revealed regions change.
+    const inactive = active === 'ittalya' ? 'welt' : 'ittalya';
+    const tile = page.locator(`#map .leaflet-tile-loaded[src*="/maddraxiversum/karte/${active}/6/"]`).first();
+    await expect(tile).toBeVisible();
+    await expect(tile).toHaveJSProperty('naturalWidth', 256);
+    await expect(page.locator(`#map img[src*="/maddraxiversum/karte/${inactive}/"]`)).toHaveCount(0);
+}
 const ready = (page, selector) => expect(page.locator(selector).first()).toHaveAttribute('data-feature-state', 'ready');
 test.beforeEach(async ({ page }) => {
     page.on('dialog', dialog => dialog.accept());
@@ -56,22 +64,17 @@ test('maps, charts and RPG survive Livewire navigation and browser history', asy
         await ready(page, '[data-maddraxiversum-map]');
         await expect(page.locator('.leaflet-container')).toHaveCount(1);
         const fog = page.getByRole('checkbox', { name: 'Kartennebel' });
-        const ittalya = page.locator('#map .leaflet-tile-loaded[src*="/maddraxiversum/karte/ittalya/6/34/23"]');
-        const world = page.locator('#map .leaflet-tile-loaded[src*="/maddraxiversum/karte/welt/6/34/23"]');
         await expect(fog).toBeChecked();
         const zoomIn = page.locator('#map .leaflet-control-zoom-in');
         if (await zoomIn.getAttribute('aria-disabled') !== 'true') {
             await zoomIn.click({ modifiers: ['Shift'] });
         }
         await expect(zoomIn).toHaveAttribute('aria-disabled', 'true');
-        await expect(ittalya.first()).toBeVisible();
-        await expect(world).toHaveCount(0);
+        await expectMapLayer(page, 'ittalya');
         await fog.uncheck();
-        await expect(world.first()).toBeVisible();
-        await expect(ittalya).toHaveCount(0);
+        await expectMapLayer(page, 'welt');
         await fog.check();
-        await expect(ittalya.first()).toBeVisible();
-        await expect(world).toHaveCount(0);
+        await expectMapLayer(page, 'ittalya');
         await navigate(page, '/admin/statistiken');
         await ready(page, '#admin-charts-config');
         await expect(page.locator('.leaflet-container')).toHaveCount(0);

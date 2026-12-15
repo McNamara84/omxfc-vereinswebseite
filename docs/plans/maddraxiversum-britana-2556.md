@@ -2,7 +2,7 @@
 
 [Landschaft in Figma](https://www.figma.com/design/6Tau95fWdKDKxEzYjIWRUk/Maddraxiversum?node-id=135-2) · [Zwölf Einzelkacheln](https://www.figma.com/design/6Tau95fWdKDKxEzYjIWRUk/Maddraxiversum?node-id=135-79) · [Kartennebel im Vergleich](https://www.figma.com/design/6Tau95fWdKDKxEzYjIWRUk/Maddraxiversum?node-id=135-197)
 
-Die Karte unter `/maddraxiversum` verwendet für Britana zwölf Kacheln auf den Zoomstufen 4 bis 6. Die PNG-Dateien liegen unter `resources/maps/maddraxiversum/{z}/{x}/{y}.png`. Für die gemeinsamen Kacheln mit dem [Ärmelkanal](maddraxiversum-aermelkanal-2556.md) gilt dessen neuerer Stand einschließlich des verfeinerten Reliefs von Guunsay. Der Kartennebel gibt Britana mit Waals und Guunsay auf allen Zoomstufen von 0 bis 6 frei.
+Die Karte unter `/maddraxiversum` verwendet für Britana zwölf Kacheln auf den Zoomstufen 4 bis 6. Die PNG-Dateien liegen unter `resources/maps/maddraxiversum/{z}/{x}/{y}.png`. Die gemeinsamen Kacheln enthalten auch die Ergänzungen für den [Ärmelkanal](maddraxiversum-aermelkanal-2556.md) mit dem verfeinerten Relief von Guunsay und für die [Ostsee](maddraxiversum-ostsee-2556.md). Der Kartennebel gibt Britana mit Waals und Guunsay auf allen Zoomstufen von 0 bis 6 frei.
 
 ## Umfang und Kacheln
 
@@ -15,7 +15,7 @@ Das [Maddraxikon](https://de.maddraxikon.com/index.php?title=Britana&oldid=12426
 | 6 | [6/31/19](https://www.figma.com/design/6Tau95fWdKDKxEzYjIWRUk/Maddraxiversum?node-id=135-136) · [6/31/20](https://www.figma.com/design/6Tau95fWdKDKxEzYjIWRUk/Maddraxiversum?node-id=135-141) · [6/32/20](https://www.figma.com/design/6Tau95fWdKDKxEzYjIWRUk/Maddraxiversum?node-id=135-146) | Nordgrenze, Nordengland und die Nordsee |
 | 6 | [6/30/21](https://www.figma.com/design/6Tau95fWdKDKxEzYjIWRUk/Maddraxiversum?node-id=135-157) · [6/31/21](https://www.figma.com/design/6Tau95fWdKDKxEzYjIWRUk/Maddraxiversum?node-id=135-162) · [6/32/21](https://www.figma.com/design/6Tau95fWdKDKxEzYjIWRUk/Maddraxiversum?node-id=135-167) | Cornwall, der Süden mit Guunsay und der Südosten |
 
-Die Nordspitze reicht auf allen drei Stufen knapp über die Kachelgrenze bei 55,78° Nord. Der Kartenausschnitt in Leaflet reicht deshalb bis 56° Nord und im Westen bis 6,5° West. Jede Kachel ist als eigene PNG-Bildfläche mit 256 × 256 Pixeln angelegt. Städte, Gebäude, Bunker und Reiserouten bleiben separaten Ebenen vorbehalten.
+Die Nordspitze reicht auf allen drei Stufen knapp über die Kachelgrenze bei 55,78° Nord. Seit der Erweiterung um die [Ostsee](maddraxiversum-ostsee-2556.md) reicht der Kartenausschnitt in Leaflet bis 69,25° Nord. Im Westen reicht er weiterhin bis 6,5° West. Jede Kachel ist als eigene PNG-Bildfläche mit 256 × 256 Pixeln angelegt. Städte, Gebäude, Bunker und Reiserouten bleiben separaten Ebenen vorbehalten.
 
 ## Landschaft und Quellen
 

@@ -89,32 +89,69 @@ test('other roles cannot bypass the fog', function (string $role): void {
     $this->get('/maddraxiversum/karte/welt/6/34/23')->assertForbidden();
 })->with(['Mitglied', 'Ehrenmitglied', 'Vorstand', 'Kassenwart', 'Mitwirkender']);
 
-test('the fog reveals the mapped regions including the English Channel and covers the surrounding map at every native zoom', function (): void {
+test('the fog reveals the mapped regions and covers the surrounding map at every native zoom', function (): void {
     $this->actingAs($this->actingMember('Ehrenmitglied'));
     // Ab Zoom 4 die Pflanzenwälle prüfen, bei Parii auch beide Seiten der Kachelgrenzen.
     foreach ([
-        ['0/0/0', [[136, 95], [134, 89], [134, 85], [129, 88], [131, 85], [126, 83], [125, 86]], [148, 84]],
+        ['0/0/0', [[136, 95], [134, 89], [134, 85], [129, 88], [131, 85], [126, 83], [125, 86], [140, 75]], [148, 84]],
         ['1/0/0', [[253, 167], [251, 173]], [244, 165]],
-        ['1/1/0', [[17, 190], [12, 179], [13, 170], [3, 176], [6, 171]], [41, 169]],
+        ['1/1/0', [[17, 190], [12, 179], [13, 170], [3, 176], [6, 171], [25, 150]], [41, 169]],
         ['2/1/1', [[250, 79], [247, 91]], [232, 75]],
-        ['2/2/1', [[35, 124], [24, 102], [27, 85], [6, 96], [12, 87]], [82, 82]],
+        ['2/2/1', [[35, 124], [24, 102], [27, 85], [6, 96], [12, 87], [51, 45]], [82, 82]],
         ['3/3/2', [[245, 159], [238, 182]], [209, 151]],
-        ['3/4/2', [[70, 249], [48, 205], [54, 170], [13, 192], [24, 175]], [164, 164]],
+        ['3/4/2', [[70, 249], [48, 205], [54, 170], [13, 192], [24, 175], [102, 90]], [164, 164]],
         ['3/4/3', [[51, 13], [76, 21]], [58, 31]],
+        // Vom Norden Sveedis bis zum Finnischen Meerbusen und zu den dänischen Inseln.
+        ['4/8/3', [[230, 216]], [15, 15]],
+        ['4/9/3', [[13, 230]], [15, 15]],
+        ['4/8/4', [[143, 250], [177, 248], [178, 250], [189, 236], [250, 51]], [15, 15]],
+        ['4/9/4', [[54, 168], [11, 216], [1, 190]], [0, 81]],
         // Die Nordspitze Britanas reicht jeweils knapp über den oberen Kachelrand hinaus.
         ['4/7/4', [[233, 255]], [207, 245]],
         ['4/7/5', [[204, 137], [238, 157], [234, 63], [212, 66], [221, 109], [228, 118], [229, 119]], [15, 15]],
-        ['4/8/5', [[142, 242], [97, 154], [108, 85], [113, 43], [80, 88], [148, 62], [76, 102], [30, 130], [102, 234], [49, 94], [14, 57], [17, 90]], [15, 15]],
+        ['4/8/5', [[142, 242], [97, 154], [108, 85], [113, 43], [80, 88], [148, 62], [76, 102], [30, 130], [102, 234], [49, 94], [14, 57], [17, 90], [137, 2], [169, 12]], [15, 15]],
         ['4/8/6', [[103, 26], [152, 42]], [136, 29]],
+        ['5/17/7', [[204, 177]], [15, 15]],
+        ['5/18/7', [[28, 204]], [15, 15]],
+        ['5/17/8', [[244, 103]], [15, 15]],
+        ['5/18/8', [[66, 84]], [0, 160]],
+        ['5/16/9', [[196, 199]], [15, 15]],
+        ['5/17/9', [[31, 245], [98, 240], [145, 81], [100, 244], [197, 66]], [15, 15]],
+        ['5/18/9', [[109, 80], [23, 177], [2, 124]], [15, 15]],
         ['5/15/9', [[210, 255]], [159, 234]],
         ['5/15/10', [[213, 230], [212, 127], [168, 132], [198, 237], [187, 218], [200, 236], [202, 238]], [15, 15]],
         ['5/15/11', [[139, 16], [220, 58], [242, 136], [213, 3]], [164, 98]],
-        ['5/16/10', [[216, 171], [227, 87], [160, 192], [160, 215], [46, 255], [60, 255], [99, 188], [121, 188], [29, 114], [34, 181]], [60, 100]],
+        ['5/16/10', [[216, 171], [227, 87], [160, 192], [160, 215], [46, 255], [60, 255], [99, 188], [121, 188], [29, 114], [34, 181], [209, 35]], [60, 100]],
         ['5/16/11', [[184, 128], [194, 52], [208, 43], [204, 212], [46, 0], [60, 0]], [240, 240]],
         ['5/16/12', [[207, 52]], [112, 144]],
-        ['5/17/10', [[49, 126], [41, 58], [51, 118]], [143, 126]],
+        ['5/17/10', [[49, 126], [41, 58], [51, 118], [18, 5], [83, 25], [35, 7]], [143, 126]],
         ['5/17/11', [[28, 228], [7, 26]], [152, 128]],
         ['5/17/12', [[48, 84]], [17, 58]],
+        ['6/35/14', [[159, 209]], [15, 15]],
+        ['6/34/15', [[216, 217]], [15, 15]],
+        ['6/35/15', [[152, 99]], [15, 15]],
+        ['6/36/15', [[57, 160]], [15, 15]],
+        ['6/34/16', [[143, 142]], [15, 15]],
+        ['6/35/16', [[233, 206]], null], // Vollständig im freigelegten Gebiet.
+        ['6/36/16', [[127, 127]], [53, 7]],
+        ['6/34/17', [[128, 128]], [15, 15]],
+        ['6/35/17', [[128, 128]], [193, 152]],
+        ['6/36/17', [[29, 29]], [0, 63]],
+        ['6/33/18', [[247, 236]], [15, 15]],
+        ['6/34/18', [[93, 247]], [15, 15]],
+        ['6/35/18', [[34, 162], [54, 210], [139, 133]], [204, 55]],
+        ['6/36/18', [[218, 161], [5, 249]], [15, 15]],
+        ['6/37/18', [[96, 152]], [15, 15]],
+        ['6/33/19', [[136, 142]], [15, 15]],
+        ['6/34/19', [
+            [62, 234], [32, 95], [71, 248], [197, 224], [200, 233], [9, 156], [245, 179], [148, 44],
+            // Je ein Punkt auf den dreizehn modellierten Schären und zuletzt auf Eluu.
+            [197, 233], [203, 232], [208, 233], [190, 231], [195, 228], [198, 228], [206, 231],
+            [189, 234], [193, 236], [206, 236], [194, 238], [199, 239], [203, 239], [208, 245],
+        ], null],
+        ['6/35/19', [[68, 169], [71, 113], [252, 36]], [187, 208]],
+        ['6/36/19', [[47, 98]], [0, 94]],
+        ['6/35/20', [[111, 111]], [0, 95]],
         ['6/30/21', [[253, 174]], [248, 202]],
         ['6/31/19', [[164, 254]], [62, 212]],
         ['6/31/20', [[169, 255], [182, 63]], [30, 30]],
@@ -125,12 +162,12 @@ test('the fog reveals the mapped regions including the English Channel and cover
         ['6/32/21', [[84, 112], [92, 255], [121, 255], [200, 93], [198, 120], [179, 148], [131, 93], [243, 120], [15, 15], [59, 99], [68, 107]], [84, 94]],
         ['6/32/22', [[92, 0], [121, 0], [107, 4], [220, 212]], null], // Vollständig in Fraace.
         ['6/32/23', [[65, 94], [244, 113]], [240, 240]],
-        ['6/33/20', [[198, 175], [173, 79]], [128, 10]],
+        ['6/33/20', [[198, 175], [173, 79], [163, 70]], [15, 15]],
         ['6/33/21', [[176, 86], [51, 77], [44, 113], [48, 159], [25, 242], [14, 161]], [2, 119]],
         ['6/33/22', [[192, 216], [132, 105], [109, 138], [161, 86], [58, 63], [96, 23]], [226, 128]],
         ['6/33/23', [[208, 48], [153, 169], [13, 124]], [128, 128]],
         ['6/33/24', [[158, 104]], [72, 184]],
-        ['6/34/20', [[98, 253], [83, 116], [81, 255]], [192, 150]],
+        ['6/34/20', [[98, 253], [83, 116], [81, 255], [37, 10], [60, 8], [79, 14], [166, 51], [71, 15], [24, 17]], [192, 150]],
         ['6/34/21', [[113, 105], [51, 84], [81, 0]], [143, 172]],
         ['6/34/22', [[48, 200], [14, 53]], [160, 88]],
         ['6/34/23', [[56, 201]], [184, 72]],
@@ -213,6 +250,16 @@ test('only admins receive city markers outside Ittalya, Suizza, Doyzland, Fraace
         'Jethou' => $city(49.46, -2.467),
         'Jersey' => $city(49.19, -2.11),
         'Alderney' => $city(49.71, -2.19),
+        'Kobenhachen' => $city(55.675706, 12.578745),
+        'Kalskroona' => $city(56.161111, 15.5875),
+        'Stockholm' => $city(59.325, 18.070833),
+        'Dreizehn Inseln' => $city(56.05, 15.65),
+        'Männerinsel' => $city(55.13, 14.915),
+        'Åland' => $city(60.18, 19.94),
+        'Osloo' => $city(59.91, 10.75),
+        'Hellsinki' => $city(60.166667, 24.933333),
+        'Gdaans' => $city(54.350556, 18.652778),
+        'Sankt Petersburg' => $city(59.933333, 30.266667),
         'Maastricht' => $city(50.85, 5.69),
         'Luxemburg' => $city(49.61, 6.13),
         'Monacco' => $city(43.73, 7.42),
@@ -221,7 +268,7 @@ test('only admins receive city markers outside Ittalya, Suizza, Doyzland, Fraace
         'Unbekannt' => ['printouts' => []],
     ]]])]);
     $this->actingAs($this->actingMember('Ehrenmitglied'))->getJson('/maddraxikon-staedte?nebel=aus')
-        ->assertOk()->assertJsonCount(29, 'query.results')
+        ->assertOk()->assertJsonCount(35, 'query.results')
         ->assertJsonPath('query.results.Rooma.visibleWithFog', true)
         ->assertJsonPath('query.results.Paleemo.visibleWithFog', true)
         ->assertJsonPath('query.results.Caglaari.visibleWithFog', true)
@@ -255,6 +302,16 @@ test('only admins receive city markers outside Ittalya, Suizza, Doyzland, Fraace
         ->assertJsonPath('query.results.Jethou.visibleWithFog', true)
         ->assertJsonPath('query.results.Jersey.visibleWithFog', true)
         ->assertJsonPath('query.results.Alderney.visibleWithFog', true)
+        ->assertJsonPath('query.results.Kobenhachen.visibleWithFog', true)
+        ->assertJsonPath('query.results.Kalskroona.visibleWithFog', true)
+        ->assertJsonPath('query.results.Stockholm.visibleWithFog', true)
+        ->assertJsonPath('query.results.Dreizehn Inseln.visibleWithFog', true)
+        ->assertJsonPath('query.results.Männerinsel.visibleWithFog', true)
+        ->assertJsonPath('query.results.Åland.visibleWithFog', true)
+        ->assertJsonMissingPath('query.results.Osloo')
+        ->assertJsonMissingPath('query.results.Hellsinki')
+        ->assertJsonMissingPath('query.results.Gdaans')
+        ->assertJsonMissingPath('query.results.Sankt Petersburg')
         ->assertJsonMissingPath('query.results.Maastricht')
         ->assertJsonMissingPath('query.results.Luxemburg')
         ->assertJsonPath('query.results.Korsika.visibleWithFog', true)
