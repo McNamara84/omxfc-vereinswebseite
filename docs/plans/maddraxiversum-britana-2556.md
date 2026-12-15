@@ -2,7 +2,7 @@
 
 [Landschaft in Figma](https://www.figma.com/design/6Tau95fWdKDKxEzYjIWRUk/Maddraxiversum?node-id=135-2) · [Zwölf Einzelkacheln](https://www.figma.com/design/6Tau95fWdKDKxEzYjIWRUk/Maddraxiversum?node-id=135-79) · [Kartennebel im Vergleich](https://www.figma.com/design/6Tau95fWdKDKxEzYjIWRUk/Maddraxiversum?node-id=135-197)
 
-Die zwölf Kacheln liegen in Figma zur Prüfung vor. Die Karte unter `/maddraxiversum` zeigt bis zur Freigabe die bisherige Grundkarte. Der Kartennebel gibt Britana mit Waals und Guunsay bereits auf Zoom 0 bis 6 frei.
+Die Karte unter `/maddraxiversum` verwendet die zwölf freigegebenen Kacheln für Britana auf den Zoomstufen 4 bis 6. Die PNG-Dateien liegen unter `resources/maps/maddraxiversum/{z}/{x}/{y}.png` und stimmen mit den Bildflächen in Figma überein. Der Kartennebel gibt Britana mit Waals und Guunsay auf allen Zoomstufen von 0 bis 6 frei.
 
 ## Umfang und Kacheln
 
@@ -19,7 +19,7 @@ Die Nordspitze reicht auf allen drei Stufen knapp über die Kachelgrenze bei 55,
 
 ## Landschaft und Quellen
 
-Wo eine neuere Beschreibung fehlt, orientiert sich der Entwurf am letzten belegten Zustand. Farbwechsel deuten unterschiedliche Vegetation an. Exakte Waldgrenzen sind nicht überliefert.
+Wo eine neuere Beschreibung fehlt, orientiert sich die Karte am letzten belegten Zustand. Farbwechsel deuten unterschiedliche Vegetation an. Exakte Waldgrenzen sind nicht überliefert.
 
 - **Waals und Mittelengland.** Auf die Ebenen von Wiltshire und die sanften Hügel von Südwaals folgt das kargere Bergland von Snowdonia. Das Relief der Midlands orientiert sich am Höhenmodell. Die im [Landesartikel](https://de.maddraxikon.com/index.php?title=Britana&oldid=124265) beschriebene Gebirgswildnis erhält keine erfundenen Gipfel oder Gebirgszüge.
 - **Süden und Südosten.** [Folkestone](https://de.maddraxikon.com/index.php?title=Folkestone&oldid=124267) liegt im feuchten Waldgebiet. Sureei ist karger, bei Basingsloke wachsen Buchen. [Amees](https://de.maddraxikon.com/index.php?title=Amees&oldid=107391) ist bewaldet. Die Verwüstung im Umkreis von etwa drei Kilometern um die Kathedrale von [Salbuur](https://de.maddraxikon.com/index.php?title=Salbuur&oldid=120613) ist als kleine Aufhellung erkennbar. Die weißen Klippen von [Dover](https://de.maddraxikon.com/index.php?title=Dover&oldid=124291) sind noch 2549 belegt.
@@ -30,12 +30,12 @@ Wo eine neuere Beschreibung fehlt, orientiert sich der Entwurf am letzten belegt
 
 Für das Meer zählen Gebiete bis acht Meter über dem heutigen Meeresspiegel mit durchgehender Verbindung zur See. Die [Ortsliste](https://de.maddraxikon.com/index.php?title=Vorlage%3ANavigationsleiste_St%C3%A4dte_in_Britana&oldid=124304) liefert 39 Prüfpunkte. 38 stammen aus der Städteabfrage, der Eintrag Birmingham verweist auf die [Community Birmingham](https://de.maddraxikon.com/index.php?title=Community_Birmingham&oldid=120864). Die Prüfung der Koordinaten sagt nichts darüber aus, ob die Orte 2556 besiedelt sind.
 
-[Hivernal City](https://de.maddraxikon.com/index.php?title=Hivernal_City&oldid=123691), [Portsmouth](https://de.maddraxikon.com/index.php?title=Portsmouth&oldid=114602), [Sidemouth](https://de.maddraxikon.com/index.php?title=Sidemouth&oldid=114592) und [Swansea](https://de.maddraxikon.com/index.php?title=Swansea&oldid=124296) fallen im Modell ins Wasser. Bei Hivernal City verbindet eine schmale Landzunge den angegebenen Ort mit der Küste. Form und Ausdehnung sind eine kartografische Entscheidung. An den übrigen Orten korrigiert der Entwurf den unmittelbaren Küstensaum einschließlich gemischter Land- und Wasserpixel.
+[Hivernal City](https://de.maddraxikon.com/index.php?title=Hivernal_City&oldid=123691), [Portsmouth](https://de.maddraxikon.com/index.php?title=Portsmouth&oldid=114602), [Sidemouth](https://de.maddraxikon.com/index.php?title=Sidemouth&oldid=114592) und [Swansea](https://de.maddraxikon.com/index.php?title=Swansea&oldid=124296) fallen im Modell ins Wasser. Bei Hivernal City verbindet eine schmale Landzunge den angegebenen Ort mit der Küste. Form und Ausdehnung sind eine kartografische Entscheidung. An den übrigen Orten korrigiert die Karte den unmittelbaren Küstensaum einschließlich gemischter Land- und Wasserpixel.
 
 Die Datei `resources/maps/maddraxiversum/britana.json` steuert Gelände und Ortsmarker gemeinsam. Herm, Sark, Alderney und Jersey bleiben im Nebel. Bei Zoom 4 fallen Sainpeert und Jethou auf denselben Bildpunkt. Ab Zoom 5 sind sie getrennt. Der Markerfilter prüft unabhängig von der Auflösung die geografischen Koordinaten. Nur Admins mit Kartenzugang können den Kartennebel ausschalten.
 
 ## Geodaten und Prüfung
 
-Die Grundlage bilden [NOAA ETOPO 2022](https://www.ncei.noaa.gov/products/etopo-global-relief-model), die [Teilgebiete von Natural Earth](https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-admin-0-details/) und [OS Open Rivers](https://www.ordnancesurvey.co.uk/products/os-open-rivers). Der Quellenhinweis für die Karte lautet „Contains OS data © Crown Copyright and database rights 2026.“ Er steht auf den Figma-Blättern und gehört bei Übernahme der neuen Kacheln auch in die Kartenattribution.
+Die Grundlage bilden [NOAA ETOPO 2022](https://www.ncei.noaa.gov/products/etopo-global-relief-model), die [Teilgebiete von Natural Earth](https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-admin-0-details/) und [OS Open Rivers](https://www.ordnancesurvey.co.uk/products/os-open-rivers). Die Figma-Blätter und beide Kartenansichten in Leaflet enthalten den Quellenhinweis „Contains OS data © Crown Copyright and database rights 2026.“
 
 Die sechs Kacheln für Zoom 6 entstehen gemeinsam in Web Mercator. Zoom 5 und 4 übernehmen die gemittelten Farbänderungen. Die Prüfung umfasst Außenkanten, bereits ganz oder teilweise sichtbare Bildpunkte in [Fraace](maddraxiversum-fraace-2556.md) und [Beljeq](maddraxiversum-beljeq-2556.md) sowie den Vergleich der maskierten Einzelkacheln mit der zusammengesetzten Karte.

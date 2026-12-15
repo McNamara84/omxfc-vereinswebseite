@@ -56,7 +56,7 @@ export function mountMaddraxiversum(root, { signal: parentSignal } = {}) {
     map.attributionControl.setPosition('bottomleft');
 
     const tileOptions = {
-        attribution: '&copy; Maddraxikon | OMXFC e. V. | NOAA ETOPO 2022 | Natural Earth',
+        attribution: '&copy; Maddraxikon | OMXFC e. V. | NOAA ETOPO 2022 | Natural Earth | Contains OS data &copy; Crown Copyright and database rights 2026.',
         minZoom: 0,
         maxNativeZoom: maxZoom,
         maxZoom,
