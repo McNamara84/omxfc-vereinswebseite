@@ -166,7 +166,7 @@ Remove-Item Env:UX_CAPTURE_SCREENSHOTS
 |------------------|---------------------------------------------------------|
 | Docker Desktop / Docker Engine | Empfohlen für die lokale Entwicklung mit `docker-compose.dev.yml` |
 | PHP              | 8.6.0 oder neuer innerhalb der stabilen 8.6-Reihe, inklusive Extensions: `uri`, `zip`, `pdo_mysql`, `pdo_sqlite`, `mbstring`, `bcmath`, `gd`, `pcntl` |
-| Composer         | 2.11.2, nur für klassische Host-Entwicklung nötig        |
+| Composer         | 2.11.4, nur für klassische Host-Entwicklung nötig        |
 | Node.js & npm    | Node 26.x (`.node-version`) und npm 12.2.3 (`packageManager`), nur für klassische Host-Entwicklung nötig |
 | Datenbank        | MariaDB / MySQL für Runtime, SQLite für schnelle Standardtests |
 
@@ -1055,7 +1055,7 @@ synchronisiert oder neu aufgebaut werden.
 
 ## Abhängigkeiten und Supply-Chain-Prüfungen
 
-Geprüft am **12. Dezember 2026**. Produktion, Entwicklung und
+Geprüft am **15. Dezember 2026**. Produktion, Entwicklung und
 Browser-Testserver verwenden ausschließlich das stabile PHP 8.6.0 auf Debian
 Trixie. Composer verlangt `~8.6.0`. Die Laufzeitprüfung
 [verify-php86.php](tools/ci/verify-php86.php) weist andere PHP-Reihen und
@@ -1063,27 +1063,34 @@ Vorabversionen vor der Paketinstallation zurück; die regulären CI-Jobs wählen
 8.6 mit aktiviertem Patchupdate. FPM- und CLI-Images sind mit den verifizierten
 Digests der offiziellen stabilen Builds gepinnt.
 
-Die Lockfiles wurden mit den offiziellen Paketregistern neu aufgelöst. Composer
-aktualisiert 24 Pakete, darunter die Symfony-Komponenten auf 8.2.1, Guzzle auf
-8.7.0, CommonMark auf 2.10.12 und WebAuthn-Lib auf 5.3.19. Laravel 13.46.0,
-Livewire 4.4.12, Pest 5.4.0, PHPStan 2.4.0 und Rector 2.9.4 sind die aktuellen
-stabilen Releases. Pest begrenzt PHPUnit auf 13.4.7 und ParaTest auf 7.29.0.
-maryUI 2.9.11 benötigt Diff 6.x und Sequence Matcher 4.x. Composer und npm
-meldeten für die aktualisierten Lockfiles keine bekannten Sicherheitslücken.
+Composer aktualisiert acht Pakete, darunter Livewire 4.4.13, Pint 1.32.4,
+[Rector 2.9.5](https://github.com/rectorphp/rector/releases/tag/2.9.5) und
+Spatie Crawler 9.5.0. Pest 5.4.0 begrenzt PHPUnit auf 13.4.7 und damit
+ParaTest auf 7.29.0. maryUI 2.9.11 benötigt Diff 6.x und darüber Sequence
+Matcher 4.x. Die Audits aller drei Lockfiles melden keine bekannten
+Sicherheitslücken.
 
-Die [offizielle Laravel-Supporttabelle](https://laravel.com/framework/docs/13.x/releases#support-policy)
-nennt für Laravel 13 am Prüftag weiterhin PHP 8.3 bis 8.5. Die hier ausgeführten
-PHP-8.6-Projekttests sind ein eigener Kompatibilitätsnachweis; eine offizielle
-PHP-8.6-Freigabe von Laravel wird damit nicht behauptet.
+Die [offizielle Laravel-Supporttabelle](https://laravel.com/php/docs/13.x/releases#support-policy)
+führt für Laravel 13 die PHP-Versionen 8.3 bis 8.6 auf. Das Projekt verwendet
+Laravel 13.46.0.
 
-Node 26.15.0 (`.node-version`, `.nvmrc`, Alpine 3.25 und Trixie Slim) und
-npm 12.2.3 sind aktuell. Docker und CI verwenden das SHA-256-geprüfte Composer-Phar
-2.11.4 mit seinen Sicherheitskorrekturen. Das offizielle Composer-Basisimage
-2.11.3 wurde auf den neuesten veröffentlichten Digest gepinnt.
-[Composer 2.11.4](https://github.com/composer/composer/releases/tag/2.11.4).
+Node 26.15.0 und npm 12.2.3 laufen für den Asset-Build und den Vite-Dev-Server
+auf [Alpine 3.24](https://alpinelinux.org/releases/). Grype meldete im
+Vergleichsbuild mit Alpine 3.25 für BusyBox 1.38.0 die hohen Befunde
+`CVE-2026-38753`, `CVE-2026-38754` und `CVE-2026-38755`. Der Build mit
+Alpine 3.24.4 und aktuellen Paketupdates blieb ohne hohe oder kritische Treffer.
+Die Linux-Tests verwenden weiterhin Node aus Trixie Slim.
+
+Docker übernimmt das Phar aus dem [Minimalimage des Composer-Projekts](https://getcomposer.org/doc/00-intro.md#docker-image).
+Der Image-Digest ist fixiert. Docker und CI prüfen vor der Verwendung dieselbe
+[SHA-256-Prüfsumme für Composer 2.11.4](https://getcomposer.org/download/).
 
 Alle 14 externen GitHub Actions verwenden den vollständigen Commit-SHA ihres
-jeweils aktuellen Releases. Dockerfiles, CI und Deployment verwenden nginx
+jeweils aktuellen Releases. Build und Scan verwenden [Buildx 0.39.1](https://github.com/docker/buildx/releases/tag/v0.39.1)
+und das per Digest fixierte [BuildKit 0.35.2](https://github.com/moby/buildkit/releases/tag/v0.35.2).
+Die SSH-Action lädt [drone-ssh 1.8.6](https://github.com/appleboy/drone-ssh/releases/tag/v1.8.6).
+Nur die beiden Coverage-Jobs behalten bei Pull Requests die Git-Zugangsdaten
+für das Nachladen des Basis-Commits. Dockerfiles, CI und Deployment verwenden nginx
 1.31.11 mit sechs Sicherheitskorrekturen und MariaDB 13.1.2. PHP-FPM und PHP-CLI
 verwenden den aktuellen stabilen PHP-8.6.0-Digest ihrer jeweiligen Variante.
 Typesense 30.2 ist das aktuelle stabile Release und erhält beim Build die
@@ -1092,8 +1099,8 @@ verfügbaren Ubuntu-Sicherheitsupdates.
 [MariaDB 13.1](https://mariadb.com/resources/blog/announcing-mariadb-community-server-13-1-ga),
 [Typesense-Releases](https://github.com/typesense/typesense/releases/latest).
 
-Das npm-Lockfile aktualisiert unter anderem Playwright auf 1.66.0, jsdom auf
-31.2.0 und Vite auf 8.4.2. Die ARIA-Regressionstests bestehen mit Playwright
+Das npm-Lockfile enthält Playwright 1.66.0, [jsdom 31.3.0](https://github.com/jsdom/jsdom/releases/tag/v31.3.0)
+und [Vite 8.4.3](https://github.com/vitejs/vite/releases/tag/v8.4.3). Die ARIA-Regressionstests bestehen mit Playwright
 1.66.0 in Chromium, Firefox und WebKit. Die Playwright-Overrides halten Runner
 und Browser-Core auf derselben Version. Die Navigationssuche blendet den
 geschlossenen Dialog über `display` aus, damit Firefox das Suchfeld auch beim
@@ -1112,7 +1119,7 @@ Die RPG-Tests lesen weiterhin dieselbe JSON-Fixture. Die Coverage-Prüfung
 vergleicht global, pro Quelldatei und für unveränderte Quellpositionen.
 Typography 0.5.20 benötigt weiterhin den Selector-Parser-Override auf 7.2.1.
 
-Für die Dezember-Aktualisierung bestanden 4.887 PHP-Tests bei 84 bestehenden
+Bei der Prüfung am 12. Dezember bestanden 4.887 PHP-Tests bei 84 bestehenden
 Skips, 634 separate MariaDB-Tests und 628 Vitest-Tests. Chromium bestand
 293 End-to-End-Tests bei zwei Skips. Der vollständige Firefox-Lauf hatte
 291 bestandene Tests, zwei Skips, einen instabilen Navigationsfokus und einen
@@ -1120,9 +1127,13 @@ fehlgeschlagenen mobilen Profil-Tour-Test. Nach der Fokuskorrektur bestanden
 alle 22 Navigationsfälle in Chromium und Firefox. Der mobile Profil-Tour-Test
 bestand bei der isolierten Wiederholung in Firefox.
 
-Der Linux-Scan mit Grype 0.122.1 und der Datenbank vom 12. Dezember ergab
-null behebbare hohe oder kritische Befunde in den geprüften Produktions-,
-Service- und Browser-Testimages sowie in den Composer- und Node-Buildstages.
+Am 15. Dezember bestanden 4.902 PHP-Tests bei 84 übersprungenen Fällen,
+639 separate MariaDB-Tests und 172 Node-Tests. Alle 632 Vitest-Tests bestanden
+unter Windows und Linux. Der Linux-Lauf erfüllt die bisherigen Coverage-Grenzen.
+In Chromium und Firefox bestanden alle 36 ausgewählten Playwright-Fälle für
+Anmeldung, Dashboard und Navigation. Die sechs ARIA-Fälle über Chromium,
+Firefox und WebKit, fünf Vitest-Browsertests und der Pest-Browsertest für
+das Livewire-Modal bestanden ebenfalls.
 
 MarkerCluster ist auf das stabile Release 2.0.0 umgestellt, das Leaflet 1.9
 weiterhin unterstützt. Der Maddraxiversum-Kartenaufbau verwendet dafür den
@@ -1139,8 +1150,8 @@ Migrationen, Sprachdateien, Tests und Werkzeugen. PHPStan bleibt auf Level 10 un
 prüft zusätzlich die Datenobjekte unter `app/Data`.
 
 Partielle Funktionsanwendung wurde gegen PHP und Parser geprüft, wird aber noch
-nicht im Anwendungscode eingesetzt: Der Scope-Resolver des aktuellen stabilen
-Rector 2.8.5 bricht dabei ab. Dynamische oder möglicherweise vertauschte Grenzen
+nicht im Anwendungscode eingesetzt. Bei der damaligen Prüfung brach der
+Scope-Resolver von Rector 2.8.5 dabei ab. Dynamische oder möglicherweise vertauschte Grenzen
 bleiben gezielt bei `min()/max()`; `clamp()` würde hier neue Exceptions auslösen.
 Ein zusätzlicher Regressionstest schützt insbesondere verbleibende HTTP-Budgets
 unter einer Sekunde. Die Geldnormalisierung erhält mit einer expliziten
@@ -1331,10 +1342,10 @@ npm install-scripts ls
 npm audit --package-lock-only --audit-level=moderate
 ```
 
-`npm audit signatures` läuft in CI zusätzlich als Best-Effort-Prüfung. Der
-öffentliche Registry-Endpunkt liefert für einzelne Pakete ohne Attestation
-derzeit `404`; dieser externe Metadatenfehler darf die übrigen reproduzierbaren
-Sicherheitsprüfungen nicht verdecken.
+`npm audit signatures` bestätigte am 15. Dezember 2026 die Signaturen von
+167 Paketen der Anwendung und acht Paketen für den npm-Sicherheitspatch.
+Die CI führt die Signaturprüfung ergänzend aus. Fehlen Attestierungen in der
+Registry, laufen die verbindlichen Lockfile-Audits weiterhin unabhängig davon.
 
 Composer blockiert Advisories, aufgegebene Pakete und Malware bereits während
 der Auflösung. Dependabot verzögert normale Patch-, Minor- und Major-Releases
@@ -1347,8 +1358,8 @@ Playwright-Dockerfile unter `docker/` und die Compose-Service-Images.
 Auch npm 12.2.3 selbst erhält über `docker/patch-npm-security.sh` überprüfte
 Sicherheitskorrekturen für seine gebündelten Abhängigkeiten. Deren eigenes Lockfile
 unter `docker/npm-security/` wird separat auditiert und durch Dependabot überwacht.
-Der Patch installiert `glob` 15.0.3, `ip-address` 10.7.7, `minimatch` 11.0.12
-und `tar` 8.1.7 mit exakten Versionen und Lockfile-Integrität. Die notwendigen
+Der Patch installiert `glob` 15.0.5, `ip-address` 10.7.7, `minimatch` 11.0.13
+und `tar` 8.1.8 mit exakten Versionen und Lockfile-Integrität. Die notwendigen
 Major-Updates schließen Befunde, deren Korrekturen in neueren Versionsreihen
 liegen. Ein temporärer Adapter verbindet die Stream-Aufrufe von npm 12.2.3 mit der
 API von tar 8. Die Node-Buildstufe wird im Container-Sicherheitsworkflow erfasst.
@@ -1368,46 +1379,27 @@ Scanner- und Datenbankfehler führen weiterhin zum Abbruch. Das selbst gebaute
 Typesense-Image wird zusätzlich auf sämtliche hohen und kritischen Befunde
 geprüft und bei solchen Befunden blockiert.
 
-Der lokale Linux-Scan vom 17. Oktober mit Grype 0.120.1 und der Datenbank vom
-16. Oktober erfasst folgende High/Critical-Befunde (Anzahl der Paketzuordnungen,
-keine Aussage über die Erreichbarkeit im Anwendungscode):
+Der Linux-Scan vom **15. Dezember 2026** mit Grype 0.122.1 und der
+Datenbank vom 14. Dezember erfasst die folgenden Paketzuordnungen.
+Ein einzelner Sicherheitshinweis kann mehrere Pakete betreffen.
 
 | Neu gebautes Image | Critical | High | Davon mit verfügbarem Fix |
 | --- | ---: | ---: | ---: |
 | Composer, Node, nginx, Typesense, MariaDB | 0 | 0 | 0 |
-| PHP-FPM-Basis und Production (je Image) | 28 | 186 | 0 |
-| PHP-CLI für Browsertests | 13 | 132 | 0 |
+| PHP-FPM-Basis und Production (je Image) | 26 | 220 | 0 |
+| PHP-CLI für Browsertests | 17 | 167 | 0 |
 
-Die Nachprüfung vom **24. Oktober** mit Grype **0.121.0** und der Datenbank vom
-**23. Oktober** erfasst für die neu gebauten Images folgende Paketzuordnungen:
+Die 246 hohen und kritischen Zuordnungen im Produktionsimage betreffen 69
+unterschiedliche Sicherheitshinweise. Grype nennt für die hohen und kritischen
+Befunde der PHP-Images keine korrigierten Paketversionen. Die Befunde bleiben
+offen und in der CI sichtbar. Ob der Anwendungscode die betroffenen Funktionen
+erreicht, wurde hier nicht geprüft.
 
-| Neu gebautes Image | Critical | High | Davon mit verfügbarem Fix |
-| --- | ---: | ---: | ---: |
-| Composer | 0 | 1 | 0 |
-| Node, nginx (je Image) | 0 | 0 | 0 |
-| Production | 82 | 422 | 0 |
-
-Alle vier Images bestehen damit die unveränderte CI-Regel. Der Composer-Befund
-betrifft `curl` 8.22.0-r0 (`CVE-2026-92392`); die Prüfdatenbank nennt dafür noch
-keine korrigierte Paketversion. Die Prüfung von Production umfasst auch dessen
-PHP-Basis und installierte Anwendungsabhängigkeiten. Die historischen Werte oben
-stammen aus einem älteren Scanner-/Datenbankstand und sind keine aktuelle Entwarnung.
-
-Die PHP-Befunde bleiben trotz der verfügbaren Debian-Updates bestehen und werden
-nicht als behoben oder als automatisch ungefährlich eingestuft. Die CI blendet
-sie nicht aus. Auch die anderen Images enthalten weiterhin niedriger eingestufte
-Befunde. Composer und beide npm-Lockfile-Audits melden keine bekannten
-Sicherheitslücken oder aufgegebenen Composer-Pakete.
-
-Bei MariaDB meldet Grype drei niedrig beziehungsweise mittel eingestufte Befunde
-mit Fix. Zwei betreffen die Versionsnummer des Übergangspakets `coreutils`, das
-nur Dokumentation enthält: Das tatsächlich installierte `gnu-coreutils` hat
-bereits die gemeldete korrigierte Version 9.7-3ubuntu2.1. Der dritte betrifft
-`github.com/moby/sys/user` im aktuellen gosu 1.19; ein aktualisiertes offizielles
-gosu-Release ist noch nicht verfügbar. Das [Advisory](https://github.com/advisories/GHSA-mjcv-p78q-w5fw)
-beschreibt einen DoS beim Lesen manipulierter Benutzer- und Gruppendateien.
-`/etc/passwd` und `/etc/group` dürfen deshalb nicht aus unvertrauenswürdigen
-Quellen eingebunden werden. Auch dieser Befund bleibt im Bericht sichtbar.
+Für MariaDB meldet Grype einen niedrigen und einen mittleren Befund mit Fix
+für das Übergangspaket `coreutils`. Laut `dpkg -L coreutils` enthält es nur
+Dokumentation. Das installierte `gnu-coreutils` entspricht bereits der von
+Grype genannten Version 9.7-3ubuntu2.1. Die Paketverwaltung von Ubuntu 26.04
+bietet für beide Pakete kein weiteres Update an.
 
 Die Nachprüfung vom **24. Oktober** bestätigt **3.923 erfolgreiche PHP-Tests**
 (43 bestehende Skips), **552 Vitest-Tests**, **85 Node-Tests**, **410 MariaDB-Tests**
@@ -1787,7 +1779,7 @@ Externe Test- oder Sandbox-Credentials gehören ausschließlich in `.env.docker.
 Für den separat ausgeführten Snapshot-Integrationstest `TYPESENSE_INTEGRATION_HOST`
 und `TYPESENSE_INTEGRATION_API_KEY` auf eine isolierte Typesense-30.2-Instanz setzen.
 
-Der Test-Stack verwendet Pest 5.3.7, PHPUnit 13.4.7, ParaTest 7.29.0 und Pest-PHPStan 5.3.1 mit den kompatiblen Pest-5-Plugins. PHP 8.6 erfüllt die Mindestanforderung von Pest 5 (PHP 8.4). Das Pest-Agent-Plugin darf ausschließlich lokal auf einem geprüften Arbeitsbaum ohne Produktions-Credentials verwendet werden; automatisch erzeugte Änderungen werden wie Fremdcode geprüft und durch die normalen Tests abgesichert.
+Der Test-Stack verwendet Pest 5.4.0, PHPUnit 13.4.7, ParaTest 7.29.0 und Pest-PHPStan 5.4.0 mit den kompatiblen Pest-5-Plugins. PHP 8.6 erfüllt die Mindestanforderung von Pest 5 (PHP 8.4). Das Pest-Agent-Plugin darf ausschließlich lokal auf einem geprüften Arbeitsbaum ohne Produktions-Credentials verwendet werden. Automatisch erzeugte Änderungen werden wie Fremdcode geprüft und durch die normalen Tests abgesichert.
 
 Die PHP-Tests verwenden funktionale Pest-Tests, benannte beziehungsweise gebundene Datasets und nach Bedarf lokale Fixture-Traits. Fünf abstrakte Fixture-Basen erhalten die gesonderten Transaktions-Lifecycles. Konventionen und die Zuordnung der bisherigen Prüffälle stehen in [tests/README.md](tests/README.md) und [tests/pest-migration-map.json](tests/pest-migration-map.json). `composer test:mutate:core` ergänzt das bisherige 100-%-Mutation-Gate um Geld- und RPG-Kostenregeln und läuft auch bei Pull Requests. TIA umfasst Unit-, Feature- und reguläre Integrationstests; MariaDB-Parallelzugriffe, Browsertests und der manuelle Typesense-Test behalten eigene Läufe.
 

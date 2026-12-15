@@ -49,7 +49,7 @@ jobs:
         run: |
           mkdir -p "$RUNNER_TEMP/php86-reports"
           echo "PHP_DEPRECATIONS_LOG=$RUNNER_TEMP/php86-reports/laravel-deprecations.log" >> "$GITHUB_ENV"
-      - uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # v2.40.0
+      - uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
         env:
           update: 'true'
         with:
