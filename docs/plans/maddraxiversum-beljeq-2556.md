@@ -2,7 +2,7 @@
 
 [Landschaft in Figma](https://www.figma.com/design/6Tau95fWdKDKxEzYjIWRUk/Maddraxiversum?node-id=124-2) · [Vier Einzelkacheln](https://www.figma.com/design/6Tau95fWdKDKxEzYjIWRUk/Maddraxiversum?node-id=124-66) · [Kartennebel im Vergleich](https://www.figma.com/design/6Tau95fWdKDKxEzYjIWRUk/Maddraxiversum?node-id=124-134)
 
-Die Karte unter `/maddraxiversum` verwendet die vier freigegebenen Kacheln für Beljeq auf den Zoomstufen 4 bis 6. Die PNG-Dateien liegen unter `resources/maps/maddraxiversum/{z}/{x}/{y}.png` und stimmen mit den Bildflächen in Figma überein. Der Kartennebel gibt Beljeq auf allen Zoomstufen von 0 bis 6 frei.
+Die Karte unter `/maddraxiversum` verwendet für Beljeq vier Kacheln auf den Zoomstufen 4 bis 6. Die PNG-Dateien liegen unter `resources/maps/maddraxiversum/{z}/{x}/{y}.png`. Die Kacheln `4/8/5`, `5/16/10` und `6/32/21` enthalten auch die späteren Ergänzungen für den [Ärmelkanal](maddraxiversum-aermelkanal-2556.md). Der Kartennebel gibt Beljeq auf allen Zoomstufen von 0 bis 6 frei.
 
 | Zoom | XYZ in Figma | Ausschnitt |
 | --- | --- | --- |
