@@ -2,7 +2,7 @@
 
 [Gesamtkarte in Figma](https://www.figma.com/design/6Tau95fWdKDKxEzYjIWRUk/Maddraxiversum?node-id=151-2) · [Dreizehn Inseln, Danmaak und Bornholm](https://www.figma.com/design/6Tau95fWdKDKxEzYjIWRUk/Maddraxiversum?node-id=151-11) · [Zoom 4 und 5](https://www.figma.com/design/6Tau95fWdKDKxEzYjIWRUk/Maddraxiversum?node-id=151-20) · [Zoom 6](https://www.figma.com/design/6Tau95fWdKDKxEzYjIWRUk/Maddraxiversum?node-id=151-29) · [Kartennebel im Vergleich](https://www.figma.com/design/6Tau95fWdKDKxEzYjIWRUk/Maddraxiversum?node-id=151-38)
 
-Die Karte unter `/maddraxiversum` verwendet die 36 freigegebenen Grundkacheln für die Ostsee, Danmaak und Sveedi. Die PNGs unter `resources/maps/maddraxiversum/{z}/{x}/{y}.png` stimmen mit den Bildflächen in Figma überein. Die Grundkacheln der Zoomstufen 0 bis 3 bleiben unverändert. Der Kartennebel gibt die Region auf allen Stufen von 0 bis 6 frei.
+Die Karte unter `/maddraxiversum` verwendet die 36 freigegebenen Grundkacheln für die Ostsee, Danmaak und Sveedi. Die Bildflächen in Figma zeigen den Stand zur Freigabe der Ostsee. Neun gemeinsame Kacheln unter `resources/maps/maddraxiversum/{z}/{x}/{y}.png` enthalten inzwischen auch die Details für die [Nordsee](maddraxiversum-nordsee-2556.md). Die Grundkacheln der Zoomstufen 0 bis 3 bleiben unverändert. Der Kartennebel gibt die Region auf allen Stufen von 0 bis 6 frei.
 
 ## Was die Karte zeigt
 

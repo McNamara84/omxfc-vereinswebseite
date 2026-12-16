@@ -142,6 +142,10 @@ describe('Maddraxiversum lifecycle', () => {
         const toggle = mountAdmin();
         await tick();
         const [fog, world] = mocks.leaflet.tileLayer.mock.results.map(result => result.value);
+        for (const [, options] of mocks.leaflet.tileLayer.mock.calls) {
+            expect(options.attribution).toContain('Contains OS data');
+            expect(options.attribution).toContain('produced using Copernicus WorldDEM-30');
+        }
         expect(mocks.leaflet.tileLayer).toHaveBeenCalledWith('/maddraxiversum/karte/welt/{z}/{x}/{y}', expect.objectContaining({
             minZoom: 0,
             maxNativeZoom: 6,
