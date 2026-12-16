@@ -22,6 +22,7 @@ final readonly class MaddraxiversumFog
             ...json_decode(file_get_contents(resource_path('maps/maddraxiversum/britana.json')), true, flags: JSON_THROW_ON_ERROR),
             ...json_decode(file_get_contents(resource_path('maps/maddraxiversum/aermelkanal.json')), true, flags: JSON_THROW_ON_ERROR),
             ...json_decode(file_get_contents(resource_path('maps/maddraxiversum/ostsee.json')), true, flags: JSON_THROW_ON_ERROR),
+            ...json_decode(file_get_contents(resource_path('maps/maddraxiversum/nordsee.json')), true, flags: JSON_THROW_ON_ERROR),
         ];
     }
 

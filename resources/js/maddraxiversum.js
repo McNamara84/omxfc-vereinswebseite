@@ -57,7 +57,11 @@ export function mountMaddraxiversum(root, { signal: parentSignal } = {}) {
     map.attributionControl.setPosition('bottomleft');
 
     const tileOptions = {
-        attribution: '&copy; Maddraxikon | OMXFC e. V. | NOAA ETOPO 2022 | Natural Earth | Contains OS data &copy; Crown Copyright and database rights 2026.',
+        attribution: [
+            '&copy; Maddraxikon | OMXFC e. V. | NOAA ETOPO 2022 | Natural Earth',
+            'Contains OS data &copy; Crown Copyright and database rights 2026.',
+            'produced using Copernicus WorldDEM-30 &copy; DLR e.V. 2010-2014 and &copy; Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.',
+        ].join(' | '),
         minZoom: 0,
         maxNativeZoom: maxZoom,
         maxZoom,
