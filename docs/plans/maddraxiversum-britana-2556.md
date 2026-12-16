@@ -2,7 +2,7 @@
 
 [Landschaft in Figma](https://www.figma.com/design/6Tau95fWdKDKxEzYjIWRUk/Maddraxiversum?node-id=135-2) · [Zwölf Einzelkacheln](https://www.figma.com/design/6Tau95fWdKDKxEzYjIWRUk/Maddraxiversum?node-id=135-79) · [Kartennebel im Vergleich](https://www.figma.com/design/6Tau95fWdKDKxEzYjIWRUk/Maddraxiversum?node-id=135-197)
 
-Die Karte unter `/maddraxiversum` verwendet für Britana zwölf Kacheln auf den Zoomstufen 4 bis 6. Die PNG-Dateien liegen unter `resources/maps/maddraxiversum/{z}/{x}/{y}.png`. Die gemeinsamen Kacheln enthalten auch die Ergänzungen für den [Ärmelkanal](maddraxiversum-aermelkanal-2556.md) mit dem verfeinerten Relief von Guunsay, die [Ostsee](maddraxiversum-ostsee-2556.md) und die [Nordsee](maddraxiversum-nordsee-2556.md). Der Kartennebel gibt Britana mit Waals und Guunsay auf allen Zoomstufen von 0 bis 6 frei.
+Die Karte unter `/maddraxiversum` verwendet für Britana zwölf Kacheln auf den Zoomstufen 4 bis 6. Die PNG-Dateien liegen unter `resources/maps/maddraxiversum/{z}/{x}/{y}.png`. Die gemeinsamen Kacheln enthalten auch die Ergänzungen für den [Ärmelkanal](maddraxiversum-aermelkanal-2556.md) mit dem verfeinerten Relief von Guunsay, die [Ostsee](maddraxiversum-ostsee-2556.md), die [Nordsee](maddraxiversum-nordsee-2556.md) und den [Atlantik](maddraxiversum-atlantik-2556.md). Der Kartennebel gibt Britana mit Waals und Guunsay auf allen Zoomstufen von 0 bis 6 frei.
 
 ## Umfang und Kacheln
 

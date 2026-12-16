@@ -33,7 +33,7 @@ Für 18 Inselgebiete ergänzt [Copernicus GLO-30](https://dataspace.copernicus.e
 
 ## [Einzelkacheln in Figma](https://www.figma.com/design/6Tau95fWdKDKxEzYjIWRUk/Maddraxiversum?node-id=163-349)
 
-Die 21 PNGs mit je 256 × 256 Pixeln stimmen beim Einbau bytegenau mit den Bilddateien der Figma-Vorschau überein. Zoom 5 und 4 übernehmen die gemittelten Farbänderungen aus der jeweils höheren Auflösung. Die Außenkanten zu unveränderten Kacheln bleiben erhalten. Auf den zuvor sichtbaren Flächen ändern sich nur die gezielt verfeinerten Inselgebiete und der Dünensaum bei Cuxhaven.
+Die 21 PNGs mit je 256 × 256 Pixeln stimmten beim Einbau bytegenau mit den Bilddateien der Figma-Vorschau überein. Sieben davon enthalten inzwischen auch Details für den [Atlantik](maddraxiversum-atlantik-2556.md). Zoom 5 und 4 übernehmen die gemittelten Farbänderungen aus der jeweils höheren Auflösung. Die Außenkanten zu unveränderten Kacheln bleiben erhalten. Auf den zuvor sichtbaren Flächen ändern sich nur die gezielt verfeinerten Inselgebiete und der Dünensaum bei Cuxhaven.
 
 | Zoom | Y | Kacheln in der Reihenfolge Zoom / X / Y |
 | --- | --- | --- |
