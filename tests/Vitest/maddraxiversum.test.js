@@ -12,7 +12,7 @@ const mocks = vi.hoisted(() => {
     return { map, marker, cluster, gliders, MarkerClusterGroup: vi.fn(function MarkerClusterGroup() { return cluster; }), leaflet: {
         map: vi.fn(() => map), tileLayer: vi.fn(() => ({ addTo: vi.fn().mockReturnThis() })),
         layerGroup: vi.fn(() => gliders), icon: vi.fn(), marker: vi.fn(() => marker), divIcon: vi.fn(),
-        latLngBounds: vi.fn(bounds => ({ pad: vi.fn(() => bounds), getCenter: () => [52.125, 12] })),
+        latLngBounds: vi.fn(bounds => ({ pad: vi.fn(() => bounds), getCenter: () => [4.5, -33.875] })),
     }, get: vi.fn(), post: vi.fn() };
 });
 vi.mock('leaflet', () => ({ default: mocks.leaflet }));
@@ -114,7 +114,7 @@ describe('Maddraxiversum lifecycle', () => {
         mount(); await tick();
         expect(mocks.leaflet.map).toHaveBeenCalledWith(document.getElementById('map'), expect.objectContaining({ minZoom: 0, maxZoom: 6 }));
         expect(mocks.map.attributionControl.setPosition).toHaveBeenCalledWith('bottomleft');
-        expect(mocks.leaflet.latLngBounds).toHaveBeenCalledWith([[35, -6.5], [69.25, 30.5]]);
+        expect(mocks.leaflet.latLngBounds).toHaveBeenCalledWith([[-60.25, -98.25], [69.25, 30.5]]);
         const { pad } = mocks.leaflet.latLngBounds.mock.results[0].value;
         const [[south], [north]] = mocks.leaflet.latLngBounds.mock.calls[0][0];
         expect(north + (north - south) * pad.mock.calls[0][0]).toBeLessThan(85.051129);
@@ -170,7 +170,7 @@ describe('Maddraxiversum lifecycle', () => {
         expect(document.querySelector('dialog').showModal).toHaveBeenCalledTimes(1);
         mocks.map.getZoom.mockReturnValueOnce(2);
         toggle.click();
-        expect(mocks.map.setView).toHaveBeenCalledWith([52.125, 12], 2, { animate: false });
+        expect(mocks.map.setView).toHaveBeenCalledWith([4.5, -33.875], 2, { animate: false });
         expect(mocks.map.removeLayer).toHaveBeenCalledWith(world);
         expect(mocks.map.removeLayer).toHaveBeenCalledWith(mocks.gliders);
         expect(fog.addTo).toHaveBeenCalledTimes(2);

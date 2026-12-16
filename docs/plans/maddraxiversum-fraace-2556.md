@@ -51,4 +51,4 @@ Die Website verwendet **Variante B** aus dem Figma-Vergleich. Der Kartennebel l�
 
 Alle 23 geprüften Ortskoordinaten liegen im sichtbaren Gebiet. [Ferney](https://de.maddraxikon.com/index.php?title=Ferney&oldid=124255) liegt bereits innerhalb der Suizza-Maske. [Monacco](https://de.maddraxikon.com/index.php?title=Monacco&oldid=115318) und Andorra bleiben außerhalb. Die Kanalinseln liegen in der eigenen Kontur des Ärmelkanals.
 
-Die 15 exportierbaren Bildflächen in Figma zeigen den Stand zur Freigabe von Fraace. Die PNGs im Projekt unter `resources/maps/maddraxiversum/{z}/{x}/{y}.png` enthalten auf gemeinsamen Kacheln auch die späteren Ergänzungen für den [Ärmelkanal](maddraxiversum-aermelkanal-2556.md). Die Grundkarte der Zoomstufen 0 bis 3 bleibt unverändert.
+Die 15 exportierbaren Bildflächen in Figma zeigen den Stand zur Freigabe von Fraace. Die PNGs im Projekt unter `resources/maps/maddraxiversum/{z}/{x}/{y}.png` enthalten auf gemeinsamen Kacheln auch die späteren Ergänzungen für den [Ärmelkanal](maddraxiversum-aermelkanal-2556.md) und den [Atlantik](maddraxiversum-atlantik-2556.md). Die Grundkarte der Zoomstufen 0 bis 3 bleibt unverändert.

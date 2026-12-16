@@ -66,10 +66,11 @@ test('maps, charts and RPG survive Livewire navigation and browser history', asy
         const fog = page.getByRole('checkbox', { name: 'Kartennebel' });
         await expect(fog).toBeChecked();
         const zoomIn = page.locator('#map .leaflet-control-zoom-in');
-        if (await zoomIn.getAttribute('aria-disabled') !== 'true') {
+        await expect.poll(async () => {
+            if (await zoomIn.getAttribute('aria-disabled') === 'true') return true;
             await zoomIn.click({ modifiers: ['Shift'] });
-        }
-        await expect(zoomIn).toHaveAttribute('aria-disabled', 'true');
+            return false;
+        }, { intervals: [500] }).toBe(true);
         await expectMapLayer(page, 'ittalya');
         await fog.uncheck();
         await expectMapLayer(page, 'welt');

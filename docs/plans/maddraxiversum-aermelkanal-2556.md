@@ -2,7 +2,7 @@
 
 [Inseln und Relief in Figma](https://www.figma.com/design/6Tau95fWdKDKxEzYjIWRUk/Maddraxiversum?node-id=144-265) · [Neun Einzelkacheln](https://www.figma.com/design/6Tau95fWdKDKxEzYjIWRUk/Maddraxiversum?node-id=144-403) · [Kartennebel im Vergleich](https://www.figma.com/design/6Tau95fWdKDKxEzYjIWRUk/Maddraxiversum?node-id=144-518)
 
-Die Karte unter `/maddraxiversum` verwendet neun Grundkacheln für den Ärmelkanal auf den Zoomstufen 4 bis 6. Die Bildflächen in Figma zeigen den Stand zur Freigabe des Ärmelkanals. Fünf der neun Kacheln enthalten inzwischen auch die Details für die [Nordsee](maddraxiversum-nordsee-2556.md). Die Kacheln `4/8/5` und `5/16/10` enthalten außerdem die [Ostsee](maddraxiversum-ostsee-2556.md). Die Grundkacheln für Zoom 0 bis 3 bleiben unverändert. Der Kartennebel gibt den Ärmelkanal einschließlich der Inseln von Zoom 0 bis 6 frei.
+Die Karte unter `/maddraxiversum` verwendet neun Grundkacheln für den Ärmelkanal auf den Zoomstufen 4 bis 6. Die Bildflächen in Figma zeigen den Stand zur Freigabe des Ärmelkanals. Fünf der neun Kacheln enthalten auch Details für die [Nordsee](maddraxiversum-nordsee-2556.md), sechs für den [Atlantik](maddraxiversum-atlantik-2556.md). Die Kacheln `4/8/5` und `5/16/10` enthalten außerdem die [Ostsee](maddraxiversum-ostsee-2556.md). Die Grundkacheln für Zoom 0 bis 3 bleiben unverändert. Der Kartennebel gibt den Ärmelkanal einschließlich der Inseln von Zoom 0 bis 6 frei.
 
 ## Inseln und Quellen
 
@@ -35,4 +35,4 @@ Die Kacheln entstehen gemeinsam in Web Mercator. Zoom 5 und 4 übernehmen die ge
 
 `resources/maps/maddraxiversum/aermelkanal.json` ergänzt die Konturen von [Britana](maddraxiversum-britana-2556.md) und [Fraace](maddraxiversum-fraace-2556.md). Die Grenzen zur offenen See folgen der [bei NOAA veröffentlichten IHO-Gebietsbeschreibung](https://www.ncei.noaa.gov/archive/archive-management-system/OAS/bin/prd/jquery/seaname/details/60) von Land’s End zur Île Vierge und von Hope Point zur Pointe de Walde. Die landseitigen Abschnitte überlappen die bereits sichtbaren Küsten, damit keine schwarzen Lücken entstehen.
 
-Gelände und Ortsmarker verwenden dieselbe Kontur. Die Freigabe erzeugt keine neuen Ortsmarker. Im Nordosten schließt die freigegebene [Nordsee](maddraxiversum-nordsee-2556.md) an. Der offene Atlantik, Eirii und das Festland von Skoothenland bleiben abseits des Küstensaums verdeckt. Nur Admins mit Kartenzugang können den Nebel abschalten.
+Gelände und Ortsmarker verwenden dieselbe Kontur. Die Freigabe erzeugt keine neuen Ortsmarker. Im Nordosten schließt die freigegebene [Nordsee](maddraxiversum-nordsee-2556.md) an. Im Westen ist der [Atlantik](maddraxiversum-atlantik-2556.md) einschließlich der Atlantikküste von Eirii freigegeben. Das Innere von Eirii und das Festland von Skoothenland bleiben verdeckt. Nur Admins mit Kartenzugang können den Nebel abschalten.
