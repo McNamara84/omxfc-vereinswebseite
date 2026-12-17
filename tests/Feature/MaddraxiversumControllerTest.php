@@ -11,8 +11,11 @@ use App\Models\UserPoint;
 use App\Services\RewardService;
 use App\Support\MaddraxiversumFog;
 use Carbon\Carbon;
+use Illuminate\Cache\Events\CacheHit;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Config;
+use Illuminate\Support\Facades\Event;
+use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Schema;
 use Tests\TestCase;
@@ -141,6 +144,50 @@ test('labels with fog must fit completely including their margins', function ():
     $atlantic = $levels[1][0];
     expect($fog->contains($atlantic['lat'], $atlantic['lon']))->toBeTrue()
         ->and($fog->revealsLabel($atlantic['lat'], $atlantic['lon'], 1, 160, 15))->toBeFalse();
+});
+
+test('the fog catalogue is shared across authorised users without caching access decisions or world labels', function (): void {
+    $fogUrl = route('maddraxiversum.labels', 'ittalya');
+    $worldUrl = route('maddraxiversum.labels', 'welt');
+    $hits = 0;
+    Event::listen(CacheHit::class, static function (CacheHit $event) use (&$hits): void {
+        if (str_starts_with($event->key, 'maddraxiversum.labels.fog.')) {
+            $hits++;
+        }
+    });
+
+    $admin = $this->actingMember('Admin');
+    $this->purchaseMaddraxiversumReward($admin);
+    $first = $this->actingAs($admin)->getJson($fogUrl)->assertOk()->json();
+    $this->getJson($worldUrl)->assertOk()->assertJsonFragment(['name' => 'Calfoonien']);
+    $this->actingAs($this->actingMember())->getJson($fogUrl)->assertForbidden();
+    $this->actingAs($this->actingMember('Ehrenmitglied'))->getJson($worldUrl)->assertForbidden();
+    expect($hits)->toBe(0);
+
+    $cached = $this->getJson($fogUrl)->assertOk()->assertJsonMissing(['name' => 'Calfoonien']);
+    expect($hits)->toBe(1)
+        ->and($cached->json())->toBe($first)
+        ->and($cached->headers->get('Cache-Control'))->toContain('private', 'no-store');
+});
+
+test('changing either the labels or a fog polygon invalidates the catalogue immediately', function (): void {
+    $this->actingAs($this->actingMember('Ehrenmitglied'));
+    $url = route('maddraxiversum.labels', 'ittalya');
+    $labels = '{"6":[{"name":"Alt","lat":0,"lon":-150,"size":16,"width":72}]}';
+    $renamed = str_replace('Alt', 'Neu', $labels);
+    $polygon = '{"test":[[-152,-2],[-148,-2],[-148,2],[-152,2]]}';
+    $moved = str_replace(['-152', '-148'], ['-142', '-138'], $polygon);
+
+    // Gleiche Dateigröße und Zeitstempel, nur der Inhalt wechselt.
+    $files = File::partialMock();
+    $files->shouldReceive('get')->with(resource_path('maps/maddraxiversum/labels.json'))
+        ->andReturn($labels, $renamed, $renamed);
+    $files->shouldReceive('get')->with(resource_path('maps/maddraxiversum/atlantik.json'))
+        ->andReturn($polygon, $polygon, $moved);
+
+    $this->getJson($url)->assertOk()->assertJsonPath('levels.6.0.name', 'Alt');
+    $this->getJson($url)->assertOk()->assertJsonPath('levels.6.0.name', 'Neu');
+    $this->getJson($url)->assertOk()->assertJsonPath('levels', []);
 });
 
 test('a strip of fog inside a label blocks it even if the centre and all four corners are clear', function (): void {

@@ -14,6 +14,8 @@ use Carbon\Carbon;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\File;
 use Illuminate\View\View;
 use Symfony\Component\HttpFoundation\Response;
 
@@ -55,21 +57,38 @@ class MaddraxiversumController extends Controller
     {
         $this->authorizeLayer($request->user(), $layer);
 
-        $catalog = json_decode(file_get_contents(resource_path('maps/maddraxiversum/labels.json')), true, flags: JSON_THROW_ON_ERROR);
-        $levels = [];
-        foreach ($catalog as $zoom => $labels) {
-            foreach ($labels as $label) {
-                $label['height'] = (int) ceil($label['size'] * 1.25);
-                if ($layer === 'welt' || $fog->revealsLabel($label['lat'], $label['lon'], $zoom, $label['width'], $label['height'])) {
-                    $levels[$zoom][] = $label;
-                }
-            }
+        $catalog = File::get(resource_path('maps/maddraxiversum/labels.json'));
+        if ($layer === 'welt') {
+            $levels = $this->labelLevels($catalog);
+        } else {
+            // Nur die gefilterten Daten teilen. Bei Regeländerungen die Schlüsselversion erhöhen.
+            $digest = hash('sha256', $catalog.$fog->fingerprint());
+            $levels = Cache::remember(
+                'maddraxiversum.labels.fog.v1.'.MaddraxiversumFog::LABEL_MARGIN.'.'.$digest,
+                now()->addWeek(),
+                fn (): array => $this->labelLevels($catalog, $fog),
+            );
         }
 
         return response()->json([
             'margin' => MaddraxiversumFog::LABEL_MARGIN,
             'levels' => $levels,
         ], 200, ['Cache-Control' => 'private, no-store']);
+    }
+
+    private function labelLevels(string $catalog, ?MaddraxiversumFog $fog = null): array
+    {
+        $levels = [];
+        foreach (json_decode($catalog, true, flags: JSON_THROW_ON_ERROR) as $zoom => $labels) {
+            foreach ($labels as $label) {
+                $label['height'] = (int) ceil($label['size'] * 1.25);
+                if ($fog === null || $fog->revealsLabel($label['lat'], $label['lon'], $zoom, $label['width'], $label['height'])) {
+                    $levels[$zoom][] = $label;
+                }
+            }
+        }
+
+        return $levels;
     }
 
     public function tile(Request $request, MaddraxiversumFog $fog, string $layer, int $z, int $x, int $y): Response
