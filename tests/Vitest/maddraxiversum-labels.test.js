@@ -1,0 +1,157 @@
+import { afterEach, beforeEach, expect, it, vi } from 'vitest';
+import L from 'leaflet';
+import http from '../../resources/js/http/client';
+import { mountMapLabels } from '../../resources/js/maddraxiversum-labels';
+
+vi.mock('../../resources/js/http/client', () => ({ default: { get: vi.fn() } }));
+
+let root, toggle, map, controller;
+const label = (name, lon = 0) => ({ name, lat: 0, lon, kind: 'region', width: 120, height: 26, size: 20, spacing: 1 });
+const catalog = (...labels) => ({ data: { margin: 5, levels: { 6: labels } } });
+const names = () => [...root.querySelectorAll('.maddraxiversum-label')].map(node => node.textContent);
+const paint = () => vi.advanceTimersByTimeAsync(20);
+const mount = () => mountMapLabels(root, map, toggle, controller.signal);
+
+beforeEach(() => {
+    vi.useFakeTimers();
+    controller = new AbortController();
+    document.body.innerHTML = '<div id="map" data-labels-url="/fog" data-world-labels-url="/world"></div>'
+        + '<div data-map-controls><input type="checkbox" checked></div>';
+    toggle = document.querySelector('input');
+    root = document.querySelector('#map');
+    Object.defineProperties(root, { clientWidth: { value: 800 }, clientHeight: { value: 600 } });
+    map = L.map(root, { zoomAnimation: false, zoomControl: false, attributionControl: false }).setView([0, 0], 6);
+    http.get.mockResolvedValue(catalog(label('Alanta-See')));
+});
+
+afterEach(() => {
+    controller.abort();
+    map.remove();
+    vi.restoreAllMocks();
+    vi.useRealTimers();
+    localStorage.clear();
+});
+
+it('keeps only whole, non-overlapping labels and recomputes them after pan and zoom', async () => {
+    http.get.mockResolvedValue(catalog(label('A'), label('B', 1), label('C', 8), label('D', -5)));
+    toggle.parentElement.getBoundingClientRect = () => ({ left: 100, right: 180, top: 280, bottom: 320 });
+    mount();
+    await paint();
+    expect(names()).toEqual(['A']);
+    expect(map.getPane('maddraxiversum-labels').querySelector('.maddraxiversum-label').tabIndex).toBe(-1);
+    map.setView([0, 4], 6, { animate: false });
+    await paint();
+    expect(names()).toEqual(['B', 'C']);
+    map.setZoom(0);
+    await paint();
+    expect(names()).toEqual([]);
+    map.setView([0, 0], 6);
+    await paint();
+    expect(names()).toEqual(['A']);
+    expect(http.get).toHaveBeenCalledTimes(1);
+});
+
+it('starts on, remembers the choice and does not request names while switched off', async () => {
+    mount();
+    await paint();
+    expect(toggle.checked).toBe(true);
+    toggle.click();
+    expect(names()).toEqual([]);
+    controller.abort();
+    controller = new AbortController();
+    toggle.checked = true;
+    const changeFog = mount();
+    expect(toggle.checked).toBe(false);
+    changeFog(false);
+    expect(http.get).toHaveBeenCalledTimes(1);
+    http.get.mockResolvedValue(catalog(label('Calfoonien')));
+    toggle.click();
+    await paint();
+    expect(http.get).toHaveBeenLastCalledWith('/world', { signal: controller.signal });
+    expect(names()).toEqual(['Calfoonien']);
+    changeFog(true);
+    expect(names()).toEqual([]);
+});
+
+it('does not show a late world response through the fog and removes the layer on navigation', async () => {
+    const changeFog = mount();
+    await paint();
+    const pending = Promise.withResolvers();
+    http.get.mockReturnValueOnce(pending.promise);
+    changeFog(false);
+    changeFog(true);
+    pending.resolve(catalog(label('Calfoonien')));
+    await paint();
+    expect(names()).toEqual(['Alanta-See']);
+    changeFog(false);
+    await paint();
+    expect(names()).toEqual(['Calfoonien']);
+    controller.abort();
+    map.fire('move');
+    await paint();
+    expect(names()).toEqual([]);
+});
+
+it('works without local storage and renders text without interpreting markup', async () => {
+    const storage = Object.getPrototypeOf(localStorage);
+    vi.spyOn(storage, 'getItem').mockImplementation(() => { throw new Error('blocked'); });
+    vi.spyOn(storage, 'setItem').mockImplementation(() => { throw new Error('blocked'); });
+    http.get.mockResolvedValue(catalog(label('<b>Test</b>')));
+    mount();
+    await paint();
+    expect(names()).toEqual(['<b>Test</b>']);
+    expect(root.querySelector('b')).toBeNull();
+    toggle.click();
+    expect(names()).toEqual([]);
+});
+
+it('waits for a single request on rapid changes and ignores completion after disposal', async () => {
+    const pending = Promise.withResolvers();
+    http.get.mockReturnValueOnce(pending.promise);
+    mount();
+    toggle.click();
+    toggle.click();
+    expect(http.get).toHaveBeenCalledTimes(1);
+    controller.abort();
+    pending.resolve(catalog(label('Alanta-See')));
+    await paint();
+    expect(names()).toEqual([]);
+});
+
+it('retries a failed catalogue after toggling without falling back to world data', async () => {
+    const errors = vi.spyOn(console, 'error').mockImplementation(() => {});
+    http.get.mockRejectedValueOnce(new Error('offline'));
+    mount();
+    await paint();
+    expect(names()).toEqual([]);
+    expect(errors).toHaveBeenCalledOnce();
+    toggle.click();
+    toggle.click();
+    await paint();
+    expect(http.get.mock.calls.map(([url]) => url)).toEqual(['/fog', '/fog']);
+    expect(names()).toEqual(['Alanta-See']);
+});
+
+it('uses one copy of each world label across the dateline and remeasures after loading fonts', async () => {
+    const fonts = new EventTarget();
+    Object.defineProperty(document, 'fonts', { configurable: true, value: fonts });
+    try {
+        const changeFog = mount();
+        await paint();
+        map.setView([0, 360], 6, { animate: false });
+        await paint();
+        expect(names()).toEqual([]);
+        changeFog(false);
+        await paint();
+        expect(names()).toEqual(['Alanta-See']);
+        map.setView([0, 0], 6, { animate: false });
+        await paint();
+        expect(names()).toEqual(['Alanta-See']);
+        vi.spyOn(HTMLElement.prototype, 'offsetWidth', 'get').mockReturnValue(160);
+        fonts.dispatchEvent(new Event('loadingdone'));
+        await paint();
+        expect(root.querySelector('.maddraxiversum-label span').style.transform).toBe('scaleX(0.75)');
+    } finally {
+        delete document.fonts;
+    }
+});
