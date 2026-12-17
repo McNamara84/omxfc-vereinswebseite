@@ -133,8 +133,8 @@ test('labels with fog must fit completely including their margins', function ():
         ->and(array_column($levels[5], 'name'))->toContain('Nordsee', 'Doyzland', 'Ittalya')
         ->and(array_column($levels[6], 'name'))->toContain('Beljeq', 'Suizza', 'Ärmelkanal');
     foreach ($levels as $labels) {
-        expect(array_column($labels, 'kind'))->not->toContain('region', 'continent');
-        expect(array_column($labels, 'name'))->not->toContain('Calfoonien', 'Poolen', 'Skoothenland');
+        expect(array_column($labels, 'kind'))->not->toContain('region', 'continent')
+            ->and(array_column($labels, 'name'))->not->toContain('Calfoonien', 'Poolen', 'Skoothenland');
     }
 
     $fog = new MaddraxiversumFog;
