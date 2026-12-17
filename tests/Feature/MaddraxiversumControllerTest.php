@@ -9,6 +9,7 @@ use App\Models\MaddraxiversumBaxxSpecialOffer;
 use App\Models\Reward;
 use App\Models\UserPoint;
 use App\Services\RewardService;
+use App\Support\MaddraxiversumFog;
 use Carbon\Carbon;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Config;
@@ -37,6 +38,9 @@ test('index shows map when user has unlocked reward', function (): void {
     $response->assertViewHas('showMap', true);
     $response->assertSee('data-tile-url="'.url('maddraxiversum/karte/ittalya/{z}/{x}/{y}').'"', false)
         ->assertSee('data-max-zoom="6"', false)
+        ->assertSee('data-maddraxiversum-labels checked', false)
+        ->assertSee('data-labels-url="'.route('maddraxiversum.labels', 'ittalya').'"', false)
+        ->assertDontSee('data-world-labels-url')
         ->assertDontSee('data-world-tile-url')
         ->assertDontSee('data-maddraxiversum-fog');
 });
@@ -62,10 +66,13 @@ test('only admins with map access can switch off the fog and load original tiles
     $this->actingAs($admin);
     $this->get('/maddraxiversum/karte/welt/0/0/0')->assertForbidden();
     $this->get('/maddraxiversum/karte/ittalya/0/0/0')->assertForbidden();
+    $this->getJson('/maddraxiversum/karte/ittalya/beschriftungen')->assertForbidden();
+    $this->getJson('/maddraxiversum/karte/welt/beschriftungen')->assertForbidden();
     $this->purchaseMaddraxiversumReward($admin);
 
     $this->get('/maddraxiversum')->assertOk()
         ->assertSee('data-maddraxiversum-fog checked', false)
+        ->assertSee('data-world-labels-url="'.route('maddraxiversum.labels', 'welt').'"', false)
         ->assertSee('data-world-tile-url="'.url('maddraxiversum/karte/welt/{z}/{x}/{y}').'"', false);
     foreach (['0/0/0', '4/8/5', '5/16/10', '5/17/11', '6/33/21', '6/34/23', '6/63/63'] as $path) {
         $world = $this->get("/maddraxiversum/karte/welt/{$path}")->assertOk()->assertHeader('Content-Type', 'image/png');
@@ -87,7 +94,67 @@ test('other roles cannot bypass the fog', function (string $role): void {
         ->assertDontSee('data-maddraxiversum-fog')->assertDontSee('data-world-tile-url');
     $this->get('/maddraxiversum/karte/welt/3/4/2')->assertForbidden();
     $this->get('/maddraxiversum/karte/welt/6/34/23')->assertForbidden();
+    $this->getJson('/maddraxiversum/karte/welt/beschriftungen')->assertForbidden();
 })->with(['Mitglied', 'Ehrenmitglied', 'Vorstand', 'Kassenwart', 'Mitwirkender']);
+
+test('the world label catalogue follows the approved zoom ranges and Meeraka selection', function (): void {
+    $user = $this->actingMember('Admin');
+    $this->purchaseMaddraxiversumReward($user);
+    $this->actingAs($user);
+    $this->getJson('/maddraxiversum/karte/unknown/beschriftungen')->assertNotFound();
+    $response = $this->getJson('/maddraxiversum/karte/welt/beschriftungen')->assertOk();
+    expect($response->headers->get('Cache-Control'))->toContain('private', 'no-store');
+    $levels = $response->json('levels');
+    expect(array_keys($levels))->toBe(range(1, 6));
+    foreach ($levels as $zoom => $labels) {
+        $names = array_column($labels, 'name');
+        expect(array_unique($names))->toBe($names)
+            ->and($names)->toContain('Alanta-See')
+            ->and(in_array('Meeraka', $names, true))->toBe($zoom <= 3)
+            ->and(in_array('Nordsee', $names, true))->toBe($zoom >= 4)
+            ->and(in_array('Doyzland', $names, true))->toBe($zoom >= 4)
+            ->and(in_array('Britana', $names, true))->toBe($zoom >= 5);
+        $regions = array_column(array_filter($labels, static fn (array $label) => $label['kind'] === 'region'), 'name');
+        expect($regions)->toHaveCount($zoom === 6 ? 39 : 0);
+        if ($zoom === 6) {
+            expect($regions)->toContain('Calfoonien', 'Floydaa', 'Kentky', 'Looisa', 'Maiin', 'Sylvaania', 'Texx', 'Utaa', 'Wooming', 'Alaska', 'Hawaii')
+                ->not->toContain('Missouri', 'Michigan', 'New York');
+        }
+    }
+});
+
+test('labels with fog must fit completely including their margins', function (): void {
+    $this->actingAs($this->actingMember('Ehrenmitglied'));
+    $response = $this->getJson('/maddraxiversum/karte/ittalya/beschriftungen?nebel=aus')->assertOk();
+    expect($response->headers->get('Cache-Control'))->toContain('private', 'no-store');
+    $levels = $response->json('levels');
+    expect($response->json('margin'))->toBe(5)
+        ->and(array_column($levels[1], 'name'))->toBe(['Alanta-See'])
+        ->and(array_column($levels[5], 'name'))->toContain('Nordsee', 'Doyzland', 'Ittalya')
+        ->and(array_column($levels[6], 'name'))->toContain('Beljeq', 'Suizza', 'Ärmelkanal');
+    foreach ($levels as $labels) {
+        expect(array_column($labels, 'kind'))->not->toContain('region', 'continent');
+        expect(array_column($labels, 'name'))->not->toContain('Calfoonien', 'Poolen', 'Skoothenland');
+    }
+
+    $fog = new MaddraxiversumFog;
+    $atlantic = $levels[1][0];
+    expect($fog->contains($atlantic['lat'], $atlantic['lon']))->toBeTrue()
+        ->and($fog->revealsLabel($atlantic['lat'], $atlantic['lon'], 1, 160, 15))->toBeFalse();
+});
+
+test('a strip of fog inside a label blocks it even if the centre and all four corners are clear', function (): void {
+    $fog = new MaddraxiversumFog;
+    // Ein 100 × 36 Pixel großes Feld inklusive Rand über Beljeq und dem Rand von Neland.
+    foreach ([51.53609, 50.56928] as $lat) {
+        foreach ([1.93359, 6.28418] as $lon) {
+            expect($fog->contains($lat, $lon))->toBeTrue();
+        }
+    }
+
+    expect($fog->contains(51.04139, 4.13086))->toBeTrue()
+        ->and($fog->revealsLabel(51.04139, 4.13086, 5, 90, 26))->toBeFalse();
+});
 
 test('the fog reveals the mapped regions and covers the surrounding map at every native zoom', function (): void {
     $this->actingAs($this->actingMember('Ehrenmitglied'));

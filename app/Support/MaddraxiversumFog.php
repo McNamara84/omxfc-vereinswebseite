@@ -8,6 +8,8 @@ use GdImage;
 
 final readonly class MaddraxiversumFog
 {
+    public const int LABEL_MARGIN = 5;
+
     /** @var array<string, list<array{float, float}>> Umrisse in Längen- und Breitengraden mit schmalem Küstensaum. */
     private array $regions;
 
@@ -49,10 +51,46 @@ final readonly class MaddraxiversumFog
 
     public function apply(GdImage $tile, int $zoom, int $x, int $y): void
     {
-        // Vierfache Auflösung für geglättete Kanten, auch bei der Weltansicht.
-        $size = imagesx($tile) * 4;
-        $world = $size * (2 ** $zoom);
-        $mask = imagecreatetruecolor($size, $size);
+        $size = imagesx($tile);
+        $this->applyAt($tile, $size * (2 ** $zoom), $x * $size, $y * $size);
+    }
+
+    public function revealsLabel(float $lat, float $lon, int $zoom, int $width, int $height): bool
+    {
+        if (! $this->contains($lat, $lon)) {
+            return false;
+        }
+
+        // Gleiche Pixelrundung und gleicher Anker wie beim Leaflet-Icon.
+        $world = 256 << $zoom;
+        $left = (int) round($world * ($lon + 180) / 360) - intdiv($width, 2) - self::LABEL_MARGIN;
+        $top = (int) round($world * (1 - asinh(tan(deg2rad($lat))) / M_PI) / 2) - intdiv($height, 2) - self::LABEL_MARGIN;
+        $width += 2 * self::LABEL_MARGIN;
+        $height += 2 * self::LABEL_MARGIN;
+        $area = imagecreatetruecolor($width, $height);
+        imagealphablending($area, false);
+        imagefill($area, 0, 0, imagecolorallocatealpha($area, 0, 0, 0, 127));
+        $this->applyAt($area, $world, $left, $top);
+
+        // Auch schmale Lücken oder teilweise verdeckte Küstenpixel zählen als Nebel.
+        for ($y = 0; $y < $height; $y++) {
+            for ($x = 0; $x < $width; $x++) {
+                if ((imagecolorat($area, $x, $y) >> 24) !== 127) {
+                    return false;
+                }
+            }
+        }
+
+        return true;
+    }
+
+    private function applyAt(GdImage $tile, int $world, int $left, int $top): void
+    {
+        // Auch kachelübergreifende Ausschnitte verwenden dieselbe vierfache Auflösung.
+        $width = imagesx($tile) * 4;
+        $height = imagesy($tile) * 4;
+        $world *= 4;
+        $mask = imagecreatetruecolor($width, $height);
         imagealphablending($mask, false);
         $transparent = imagecolorallocatealpha($mask, 0, 0, 0, 127);
 
@@ -60,13 +98,13 @@ final readonly class MaddraxiversumFog
             $points = [];
             foreach ($polygon as [$lon, $lat]) {
                 // Dieselbe Web-Mercator-Projektion und XYZ-Adressierung wie in Leaflet.
-                $points[] = (int) round($world * ($lon + 180) / 360) - $x * $size;
-                $points[] = (int) round($world * (1 - asinh(tan(deg2rad($lat))) / M_PI) / 2) - $y * $size;
+                $points[] = (int) round($world * ($lon + 180) / 360) - $left * 4;
+                $points[] = (int) round($world * (1 - asinh(tan(deg2rad($lat))) / M_PI) / 2) - $top * 4;
             }
             imagefilledpolygon($mask, $points, $transparent);
         }
 
         imagealphablending($tile, true);
-        imagecopyresampled($tile, $mask, 0, 0, 0, 0, imagesx($tile), imagesy($tile), $size, $size);
+        imagecopyresampled($tile, $mask, 0, 0, 0, 0, imagesx($tile), imagesy($tile), $width, $height);
     }
 }

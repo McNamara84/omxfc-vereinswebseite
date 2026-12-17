@@ -7,16 +7,25 @@
                         <div id="map" data-maddraxiversum-map
                              data-max-zoom="{{ $maxZoom }}"
                              data-tile-url="{{ url('maddraxiversum/karte/ittalya/{z}/{x}/{y}') }}"
+                             data-labels-url="{{ route('maddraxiversum.labels', 'ittalya') }}"
                              @if ($canRevealWorld)
                                  data-world-tile-url="{{ url('maddraxiversum/karte/welt/{z}/{x}/{y}') }}"
+                                 data-world-labels-url="{{ route('maddraxiversum.labels', 'welt') }}"
                              @endif
                              class="isolate w-full flex-grow border border-base-content/10 rounded" style="background-color: black"></div>
-                        @if ($canRevealWorld)
-                            <label class="absolute top-7 right-7 flex items-center gap-2 rounded-lg bg-base-100 px-3 py-2 text-sm font-medium shadow-md cursor-pointer">
-                                <input type="checkbox" class="toggle toggle-primary toggle-sm" data-maddraxiversum-fog checked autocomplete="off">
-                                Kartennebel
+                        <div data-map-controls role="group" aria-label="Kartenebenen"
+                             class="absolute top-7 right-7 w-46 divide-y divide-[#e8dccc] rounded-[9px] bg-[#fff9eb] text-[15px] font-semibold leading-5 text-[#35281e] shadow-[0_3px_10px_#05141f3d]">
+                            <label class="flex min-h-11 cursor-pointer items-center gap-2.5 px-3">
+                                <input type="checkbox" class="toggle" data-maddraxiversum-labels checked autocomplete="off">
+                                Beschriftungen
                             </label>
-                        @endif
+                            @if ($canRevealWorld)
+                                <label class="flex min-h-11 cursor-pointer items-center gap-2.5 px-3">
+                                    <input type="checkbox" class="toggle" data-maddraxiversum-fog checked autocomplete="off">
+                                    Kartennebel
+                                </label>
+                            @endif
+                        </div>
                     @else
                         <div class="bg-warning/10 border-l-4 border-warning text-warning-content p-4">
                             <p class="font-bold">Zugriff eingeschränkt</p>

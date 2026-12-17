@@ -9,7 +9,9 @@ const mocks = vi.hoisted(() => {
     const marker = { setLatLng: vi.fn(), addTo: vi.fn().mockReturnThis(), bindPopup: vi.fn().mockReturnThis() };
     const cluster = { addLayer: vi.fn() };
     const gliders = { addTo: vi.fn(), removeLayer: vi.fn() };
-    return { map, marker, cluster, gliders, MarkerClusterGroup: vi.fn(function MarkerClusterGroup() { return cluster; }), leaflet: {
+    const setLabelFog = vi.fn();
+    const mountMapLabels = vi.fn(() => setLabelFog);
+    return { map, marker, cluster, gliders, mountMapLabels, setLabelFog, MarkerClusterGroup: vi.fn(function MarkerClusterGroup() { return cluster; }), leaflet: {
         map: vi.fn(() => map), tileLayer: vi.fn(() => ({ addTo: vi.fn().mockReturnThis() })),
         layerGroup: vi.fn(() => gliders), icon: vi.fn(), marker: vi.fn(() => marker), divIcon: vi.fn(),
         latLngBounds: vi.fn(bounds => ({ pad: vi.fn(() => bounds), getCenter: () => [4.5, -33.875] })),
@@ -17,6 +19,7 @@ const mocks = vi.hoisted(() => {
 });
 vi.mock('leaflet', () => ({ default: mocks.leaflet }));
 vi.mock('leaflet.markercluster', () => ({ MarkerClusterGroup: mocks.MarkerClusterGroup }));
+vi.mock('../../resources/js/maddraxiversum-labels', () => ({ mountMapLabels: mocks.mountMapLabels }));
 vi.mock('../../resources/js/http/client', () => ({ default: { get: mocks.get, post: mocks.post } }));
 import { calculateBearing, mountMaddraxiversum } from '../../resources/js/maddraxiversum';
 let cleanup;
@@ -138,9 +141,13 @@ describe('Maddraxiversum lifecycle', () => {
         mocks.map.on.mock.calls.find(([event]) => event === 'zoomend')[1]();
         expect(mocks.map.removeLayer).toHaveBeenCalledWith(mocks.cluster);
     });
-    it('starts admins with fog and switches tiles, cities and missions together', async () => {
+    it('starts admins with fog and switches tiles, labels, cities and missions together', async () => {
+        const labels = document.createElement('input');
+        labels.dataset.maddraxiversumLabels = '';
+        document.body.appendChild(labels);
         const toggle = mountAdmin();
         await tick();
+        expect(mocks.mountMapLabels).toHaveBeenCalledWith(document.getElementById('map'), mocks.map, labels, expect.any(AbortSignal));
         const [fog, world] = mocks.leaflet.tileLayer.mock.results.map(result => result.value);
         for (const [, options] of mocks.leaflet.tileLayer.mock.calls) {
             expect(options.attribution).toContain('Contains OS data');
@@ -155,6 +162,7 @@ describe('Maddraxiversum lifecycle', () => {
         expect(world.addTo).not.toHaveBeenCalled();
         expect(mocks.cluster.addLayer).toHaveBeenCalledTimes(4);
         toggle.click();
+        expect(mocks.setLabelFog).toHaveBeenLastCalledWith(false);
         expect(mocks.map.removeLayer).toHaveBeenCalledWith(fog);
         expect(mocks.map.setMaxBounds).toHaveBeenCalledWith(null);
         expect(world.addTo).toHaveBeenCalledWith(mocks.map);
@@ -170,6 +178,7 @@ describe('Maddraxiversum lifecycle', () => {
         expect(document.querySelector('dialog').showModal).toHaveBeenCalledTimes(1);
         mocks.map.getZoom.mockReturnValueOnce(2);
         toggle.click();
+        expect(mocks.setLabelFog).toHaveBeenLastCalledWith(true);
         expect(mocks.map.setView).toHaveBeenCalledWith([4.5, -33.875], 2, { animate: false });
         expect(mocks.map.removeLayer).toHaveBeenCalledWith(world);
         expect(mocks.map.removeLayer).toHaveBeenCalledWith(mocks.gliders);

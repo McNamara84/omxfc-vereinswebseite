@@ -45,11 +45,36 @@ class MaddraxiversumController extends Controller
         ]);
     }
 
-    public function tile(Request $request, MaddraxiversumFog $fog, string $layer, int $z, int $x, int $y): Response
+    private function authorizeLayer(User $user, string $layer): void
     {
-        $user = $request->user();
         abort_unless($this->canViewMap($user), 403);
         abort_if($layer === 'welt' && ! $user->hasRole(Role::Admin), 403);
+    }
+
+    public function labels(Request $request, MaddraxiversumFog $fog, string $layer): JsonResponse
+    {
+        $this->authorizeLayer($request->user(), $layer);
+
+        $catalog = json_decode(file_get_contents(resource_path('maps/maddraxiversum/labels.json')), true, flags: JSON_THROW_ON_ERROR);
+        $levels = [];
+        foreach ($catalog as $zoom => $labels) {
+            foreach ($labels as $label) {
+                $label['height'] = (int) ceil($label['size'] * 1.25);
+                if ($layer === 'welt' || $fog->revealsLabel($label['lat'], $label['lon'], $zoom, $label['width'], $label['height'])) {
+                    $levels[$zoom][] = $label;
+                }
+            }
+        }
+
+        return response()->json([
+            'margin' => MaddraxiversumFog::LABEL_MARGIN,
+            'levels' => $levels,
+        ], 200, ['Cache-Control' => 'private, no-store']);
+    }
+
+    public function tile(Request $request, MaddraxiversumFog $fog, string $layer, int $z, int $x, int $y): Response
+    {
+        $this->authorizeLayer($request->user(), $layer);
         abort_if($z > self::MAX_ZOOM || $x >= (1 << $z) || $y >= (1 << $z), 404);
 
         $path = resource_path("maps/maddraxiversum/{$z}/{$x}/{$y}.png");

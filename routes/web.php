@@ -391,6 +391,9 @@ Route::middleware(['auth', 'verified', 'redirect.if.anwaerter'])->group(function
     Route::redirect('/maddraxikon', '/maddraxiversum');
     Route::controller(MaddraxiversumController::class)->group(function () {
         Route::get('/maddraxiversum', 'index')->name('maddraxiversum.index');
+        Route::get('/maddraxiversum/karte/{layer}/beschriftungen', 'labels')
+            ->whereIn('layer', ['ittalya', 'welt'])
+            ->name('maddraxiversum.labels');
         Route::get('/maddraxiversum/karte/{layer}/{z}/{x}/{y}', 'tile')
             ->whereIn('layer', ['ittalya', 'welt'])
             ->where(['z' => '[0-9]', 'x' => '[0-9]{1,2}', 'y' => '[0-9]{1,2}'])

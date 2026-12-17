@@ -95,6 +95,33 @@ test('maps, charts and RPG survive Livewire navigation and browser history', asy
     expect(errors).toEqual([]);
 });
 
+test('map labels remember their own switch and never reveal hidden names with fog', async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await login(page);
+    await page.goto('/maddraxiversum');
+    const labels = page.getByRole('checkbox', { name: 'Beschriftungen' });
+    const fog = page.getByRole('checkbox', { name: 'Kartennebel' });
+    const names = page.locator('#map .maddraxiversum-label');
+    const atlantic = names.filter({ hasText: 'Alanta-See' });
+    const meeraka = names.filter({ hasText: 'Meeraka' });
+    await expect(labels).toBeChecked();
+    await expect(atlantic).toBeVisible();
+    await expect(meeraka).toHaveCount(0);
+    await fog.uncheck();
+    await expect(meeraka).toBeVisible();
+    await labels.uncheck();
+    await expect(names).toHaveCount(0);
+    await expect(fog).not.toBeChecked();
+    await page.reload();
+    await ready(page, '[data-maddraxiversum-map]');
+    await expect(labels).not.toBeChecked();
+    await expect(fog).toBeChecked();
+    await expect(names).toHaveCount(0);
+    await labels.check();
+    await expect(atlantic).toBeVisible();
+    await expect(meeraka).toHaveCount(0);
+});
+
 test('navigation cancels a delayed RPG import and the next visit initializes once', async ({ page }) => {
     test.setTimeout(60_000);
     const errors = [];

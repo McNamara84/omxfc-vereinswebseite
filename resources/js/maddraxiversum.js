@@ -3,6 +3,7 @@ import { MarkerClusterGroup } from 'leaflet.markercluster';
 import 'leaflet/dist/leaflet.css';
 import 'leaflet.markercluster/dist/MarkerCluster.Default.css';
 import http from './http/client';
+import { mountMapLabels } from './maddraxiversum-labels';
 
 export function calculateBearing(from, to) {
     const startLat = from[0] * Math.PI / 180;
@@ -71,6 +72,8 @@ export function mountMaddraxiversum(root, { signal: parentSignal } = {}) {
         ...tileOptions, bounds: visibleBounds, noWrap: true,
     }).addTo(map);
     const gliders = L.layerGroup();
+    const labelsToggle = root.parentElement.querySelector('[data-maddraxiversum-labels]');
+    const setLabelFog = labelsToggle && mountMapLabels(root, map, labelsToggle, signal);
 
     const cityIcon = L.icon({
         iconUrl: '/images/mapdrax/StadtMarker.png',
@@ -99,6 +102,7 @@ export function mountMaddraxiversum(root, { signal: parentSignal } = {}) {
         fogToggle.checked = true;
         fogToggle.addEventListener('change', () => {
             fogActive = fogToggle.checked;
+            setLabelFog?.(fogActive);
             map.closePopup();
             map.removeLayer(fogActive ? worldLayer : fogLayer);
             root.style.backgroundColor = fogActive ? 'black' : '';
