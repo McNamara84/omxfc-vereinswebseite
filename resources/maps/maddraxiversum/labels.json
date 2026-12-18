@@ -226,5 +226,54 @@
         {"name": "Altai", "kind": "range", "lat": 48.75, "lon": 86.31, "width": 69, "size": 17, "spacing": 4.5, "angle": 17},
         {"name": "Ringgebirge", "kind": "range", "lat": 59.58, "lon": 98.09, "width": 207, "size": 21, "spacing": 6.1, "angle": -77},
         {"name": "Werchojansker Gebirge", "kind": "range", "lat": 65.55, "lon": 140.36, "width": 282, "size": 17, "spacing": 2.5, "angle": 22}
+    ],
+    "7": [
+        {"name": "Vesuv", "kind": "peak", "lat": 40.821, "lon": 14.426, "width": 56, "size": 19, "spacing": 0.3, "volcano": true},
+        {"name": "Gaadasee", "kind": "sea", "lat": 45.69851, "lon": 11.51367, "width": 124, "size": 19, "spacing": 0.7},
+        {"name": "Großer Strom", "kind": "sea", "lat": 45.25942, "lon": 9.74487, "width": 163, "size": 20, "spacing": 0.8, "angle": 4},
+        {"name": "Saadina", "kind": "country", "lat": 40.03603, "lon": 9.07471, "width": 119, "size": 24, "spacing": 1.8},
+        {"name": "Zilija", "kind": "country", "lat": 37.59682, "lon": 14.08447, "width": 100, "size": 25, "spacing": 2.3},
+        {"name": "Ittalya", "kind": "country", "lat": 42.55308, "lon": 13.3374, "width": 200, "size": 30, "spacing": 7.2, "angle": 36},
+        {"name": "Toscaana", "kind": "country", "lat": 43.65992, "lon": 11.14014, "width": 142, "size": 21, "spacing": 1.8, "angle": 27},
+        {"name": "Eisgebirge", "kind": "range", "lat": 46.58152, "lon": 10.17334, "width": 247, "size": 23, "spacing": 6, "angle": -11},
+        {"name": "Aadrya", "kind": "sea", "lat": 43.18115, "lon": 15.61157, "width": 163, "size": 29, "spacing": 5.6, "angle": 42},
+        {"name": "Midmeer", "kind": "sea", "lat": 39.56335, "lon": 11.92017, "width": 236, "size": 36, "spacing": 6.5}
+    ],
+    "8": [
+        {"name": "Vesuv", "kind": "peak", "lat": 40.821, "lon": 14.426, "width": 56, "size": 19, "spacing": 0.3, "volcano": true},
+        {"name": "Gaadasee", "kind": "sea", "lat": 45.628, "lon": 10.655, "width": 124, "size": 19, "spacing": 0.7, "angle": -53},
+        {"name": "Großer Strom", "kind": "sea", "lat": 45.068, "lon": 10.034, "width": 163, "size": 20, "spacing": 0.8, "angle": 11},
+        {"name": "Saadina", "kind": "country", "lat": 40.03603, "lon": 9.07471, "width": 119, "size": 24, "spacing": 1.8},
+        {"name": "Zilija", "kind": "country", "lat": 37.59682, "lon": 14.08447, "width": 100, "size": 25, "spacing": 2.3},
+        {"name": "Ittalya", "kind": "country", "lat": 42.55308, "lon": 13.3374, "width": 200, "size": 30, "spacing": 7.2, "angle": 36},
+        {"name": "Toscaana", "kind": "country", "lat": 43.65992, "lon": 11.14014, "width": 142, "size": 21, "spacing": 1.8, "angle": 27},
+        {"name": "Eisgebirge", "kind": "range", "lat": 46.58152, "lon": 10.17334, "width": 247, "size": 23, "spacing": 6, "angle": -11},
+        {"name": "Aadrya", "kind": "sea", "lat": 43.18115, "lon": 15.61157, "width": 163, "size": 29, "spacing": 5.6, "angle": 42},
+        {"name": "Midmeer", "kind": "sea", "lat": 39.56335, "lon": 11.92017, "width": 236, "size": 36, "spacing": 6.5}
+    ],
+    "9": [
+        {"name": "Vesuv", "kind": "peak", "lat": 40.821, "lon": 14.426, "width": 56, "size": 19, "spacing": 0.3, "volcano": true},
+        {"name": "Gaadasee", "kind": "sea", "lat": 45.628, "lon": 10.655, "width": 124, "size": 19, "spacing": 0.7, "angle": -53},
+        {"name": "Großer Strom", "kind": "sea", "lat": 45.068, "lon": 10.034, "width": 163, "size": 20, "spacing": 0.8, "angle": 11},
+        {"name": "Saadina", "kind": "country", "lat": 40.03603, "lon": 9.07471, "width": 119, "size": 24, "spacing": 1.8},
+        {"name": "Zilija", "kind": "country", "lat": 37.59682, "lon": 14.08447, "width": 100, "size": 25, "spacing": 2.3},
+        {"name": "Toscaana", "kind": "country", "lat": 43.65992, "lon": 11.14014, "width": 142, "size": 21, "spacing": 1.8, "angle": 27},
+        {"name": "Eisgebirge", "kind": "range", "lat": 46.51, "lon": 10.535, "width": 247, "size": 23, "spacing": 6, "angle": -11}
+    ],
+    "10": [
+        {"name": "Vesuv", "kind": "peak", "lat": 40.821, "lon": 14.426, "width": 56, "size": 19, "spacing": 0.3, "volcano": true},
+        {"name": "Gaadasee", "kind": "sea", "lat": 45.628, "lon": 10.655, "width": 124, "size": 19, "spacing": 0.7, "angle": -53},
+        {"name": "Großer Strom", "kind": "sea", "lat": 45.068, "lon": 10.034, "width": 163, "size": 20, "spacing": 0.8, "angle": 11},
+        {"name": "Eisgebirge", "kind": "range", "lat": 46.51, "lon": 10.535, "width": 247, "size": 23, "spacing": 6, "angle": -11}
+    ],
+    "11": [
+        {"name": "Vesuv", "kind": "peak", "lat": 40.821, "lon": 14.426, "width": 56, "size": 19, "spacing": 0.3, "volcano": true},
+        {"name": "Gaadasee", "kind": "sea", "lat": 45.628, "lon": 10.655, "width": 124, "size": 19, "spacing": 0.7, "angle": -53},
+        {"name": "Großer Strom", "kind": "sea", "lat": 45.068, "lon": 10.034, "width": 163, "size": 20, "spacing": 0.8, "angle": 11}
+    ],
+    "12": [
+        {"name": "Vesuv", "kind": "peak", "lat": 40.821, "lon": 14.426, "width": 56, "size": 19, "spacing": 0.3, "volcano": true},
+        {"name": "Gaadasee", "kind": "sea", "lat": 45.628, "lon": 10.655, "width": 124, "size": 19, "spacing": 0.7, "angle": -53},
+        {"name": "Großer Strom", "kind": "sea", "lat": 45.068, "lon": 10.034, "width": 163, "size": 20, "spacing": 0.8, "angle": 11}
     ]
 }

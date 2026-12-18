@@ -127,6 +127,20 @@ function shape({ length, offset }, base, mode, scale) {
     return base;
 }
 
+// Auf Z12 kann eine einzige Seereise mehrere hunderttausend Pixel lang sein.
+// Wellen und Schwellen nur im Kartenausschnitt mit etwas Platz zum Verschieben zeichnen.
+function detailShape(points, bounds, mode, scale) {
+    const parts = [];
+    for (let i = 1; i < points.length; i++) {
+        const segment = L.LineUtil.clipSegment(points[i - 1], points[i], bounds);
+        if (!segment) continue;
+        const previous = parts.at(-1);
+        if (previous?.at(-1).equals(segment[0])) previous.push(segment[1]);
+        else parts.push(segment);
+    }
+    return parts.map(part => shape(measure(part), line(part), mode, scale)).join('');
+}
+
 function stroke(svg, path, color, width) {
     const element = document.createElementNS(ns, 'path');
     element.setAttribute('d', path);
@@ -218,6 +232,7 @@ export function createJourneyLayer(map, icons, select, chooseStages, signal) {
         const badges = [];
         const hits = [];
         const paths = [];
+        const detailBounds = zoom > 6 && L.bounds([-256, -256], size.add([256, 256]));
         const occupied = [];
         const reserve = placement(occupied);
         for (const { leg, points: projected } of routes) {
@@ -228,7 +243,10 @@ export function createJourneyLayer(map, icons, select, chooseStages, signal) {
             const mode = transport && zoom >= 3 ? (leg.modes?.[figure] ?? leg.mode) : 'plain';
             const base = line(points);
             stroke(svg, base, ink, 6.9 * scale);
-            const path = stroke(svg, shape(route, base, mode, scale), colors[leg.who], (widths[mode] ?? 3.5) * scale ** 0.6);
+            const geometry = detailBounds && (mode === 'sea' || mode === 'rail')
+                ? detailShape(points, detailBounds, mode, scale)
+                : shape(route, base, mode, scale);
+            const path = stroke(svg, geometry, colors[leg.who], (widths[mode] ?? 3.5) * scale ** 0.6);
             const pattern = leg.estimated ? [7, 5] : dashes[mode];
             if (pattern) path.setAttribute('stroke-dasharray', pattern.map(v => v * scale).join(' '));
             if (mode === 'mixed') path.setAttribute('opacity', leg.estimated ? 0.87 : 0.66);
@@ -236,7 +254,7 @@ export function createJourneyLayer(map, icons, select, chooseStages, signal) {
             const target = stroke(svg, base, 'transparent', hitWidth);
             target.classList.add('journey-hit');
             hits.push({ target, leg, points });
-            const roomForBadge = route.length >= (zoom === 6 ? 26 : 54);
+            const roomForBadge = route.length >= (zoom >= 6 ? 26 : 54);
             if (leg.estimated || (transport && zoom >= 5 && roomForBadge && mode !== 'mixed')) {
                 badges.push({ route, leg, mode });
             }

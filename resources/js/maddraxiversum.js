@@ -5,6 +5,33 @@ import 'leaflet.markercluster/dist/MarkerCluster.Default.css';
 import http from './http/client';
 import { mountMapLabels } from './maddraxiversum-labels';
 import { mountMapJourneys } from './maddraxiversum-journeys';
+import detailRows from '../maps/maddraxiversum/ittalya/coverage.json';
+
+function terrain(url, options, worldZoom) {
+    // Außerhalb der Detailkarte bleibt die hochskalierte Weltkarte sichtbar.
+    const world = L.tileLayer(url, { ...options, maxNativeZoom: worldZoom });
+    const details = L.tileLayer(url, {
+        minZoom: worldZoom + 1,
+        maxZoom: options.maxZoom,
+        noWrap: options.noWrap,
+        bounds: [[34, 5], [49, 20]],
+        zIndex: 2,
+    });
+    // Pro XYZ-Zeile sind nur die belegten Spaltenintervalle verzeichnet.
+    const createTile = details.createTile.bind(details);
+    details.createTile = (coords, done) => {
+        const ranges = detailRows[coords.z]?.[coords.y] ?? [];
+        for (let i = 0; i < ranges.length; i += 2) {
+            if (coords.x >= ranges[i] && coords.x <= ranges[i + 1]) return createTile(coords, done);
+        }
+        // Leaflet behandelt seine eigene Leerbild-URL als abgebrochenen Download.
+        // Auch eine Lücke muss nach dem Einfügen als fertig gemeldet werden.
+        const gap = document.createElement('div');
+        queueMicrotask(() => done(null, gap));
+        return gap;
+    };
+    return L.layerGroup([world, details]);
+}
 
 export function calculateBearing(from, to) {
     const startLat = from[0] * Math.PI / 180;
@@ -53,6 +80,7 @@ export function mountMaddraxiversum(root, { signal: parentSignal } = {}) {
     // Beim Herauszoomen muss auch der nördliche Rand unter der Mercator-Grenze bleiben.
     const fogBounds = visibleBounds.pad(0.1);
     const maxZoom = Number(root.dataset.maxZoom);
+    const worldZoom = Number(root.dataset.worldZoom);
     let fogActive = true;
     const map = L.map(root, { minZoom: 0, maxZoom, maxBounds: fogBounds });
     map.fitBounds(visibleBounds, { padding: [10, 16] });
@@ -66,17 +94,17 @@ export function mountMaddraxiversum(root, { signal: parentSignal } = {}) {
     const tileOptions = {
         attribution: [
             '&copy; Maddraxikon | OMXFC e. V. | NOAA ETOPO 2022 | Natural Earth | <a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md">Mapzen Terrain Tiles</a>',
+            '<a href="https://openfreemap.org/">OpenFreeMap</a> &copy; <a href="https://openmaptiles.org/">OpenMapTiles</a> &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap-Mitwirkende</a>',
             'Contains OS data &copy; Crown Copyright and database rights 2026.',
             'produced using Copernicus WorldDEM-30 &copy; DLR e.V. 2010-2014 and &copy; Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.',
         ].join(' | '),
         minZoom: 0,
-        maxNativeZoom: maxZoom,
         maxZoom,
     };
     // Außerhalb der freigelegten Regionen reicht der schwarze Hintergrund.
-    const fogLayer = L.tileLayer(root.dataset.tileUrl, {
+    const fogLayer = terrain(root.dataset.tileUrl, {
         ...tileOptions, bounds: visibleBounds, noWrap: true,
-    }).addTo(map);
+    }, worldZoom).addTo(map);
     const gliders = L.layerGroup();
 
     const cityIcon = L.icon({
@@ -100,13 +128,19 @@ export function mountMaddraxiversum(root, { signal: parentSignal } = {}) {
     }
 
     map.on('zoomend', updateCityVisibility);
+    const scale = L.control.scale({ imperial: false, maxWidth: 120 }).addTo(map);
+    function updateScale() {
+        scale.getContainer().hidden = map.getZoom() <= worldZoom;
+    }
+    updateScale();
+    map.on('zoomend', updateScale);
     cityToggle?.addEventListener('change', () => {
         map.closePopup();
         updateCityVisibility();
     }, { signal });
 
     if (fogToggle && root.dataset.worldTileUrl) {
-        const worldLayer = L.tileLayer(root.dataset.worldTileUrl, tileOptions);
+        const worldLayer = terrain(root.dataset.worldTileUrl, tileOptions, worldZoom);
         fogToggle.checked = true;
         fogToggle.addEventListener('change', () => {
             fogActive = fogToggle.checked;
