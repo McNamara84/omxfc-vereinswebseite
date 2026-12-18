@@ -327,9 +327,9 @@ test('labels with fog must fit completely including their margins', function ():
     expect($response->json('margin'))->toBe(5)
         ->and(array_column($levels[1], 'name'))->toBe(['Alanta-See'])
         ->and(array_column($levels[5], 'name'))->toContain('Nordsee', 'Doyzland', 'Ittalya')
-        ->and(array_column($levels[6], 'name'))->toContain('Beljeq', 'Suizza', 'Ärmelkanal', 'Apenninen', 'Vesuv', 'Lorly');
-    expect(array_column($levels[7], 'name'))->toContain('Saadina', 'Zilija', 'Vesuv')->not->toContain('Midmeer', 'Aadrya');
-    expect(array_column($levels[12], 'name'))->toContain('Vesuv', 'Großer Strom', 'Gaadasee');
+        ->and(array_column($levels[6], 'name'))->toContain('Beljeq', 'Suizza', 'Ärmelkanal', 'Apenninen', 'Vesuv', 'Lorly')
+        ->and(array_column($levels[7], 'name'))->toContain('Saadina', 'Zilija', 'Vesuv')->not->toContain('Midmeer', 'Aadrya')
+        ->and(array_column($levels[12], 'name'))->toContain('Vesuv', 'Großer Strom', 'Gaadasee');
     $mountains = array_column($levels[6], null, 'name');
     expect($mountains['Eisgebirge'])->toMatchArray(['size' => 15, 'angle' => -20])
         ->not->toHaveKey('compact')
