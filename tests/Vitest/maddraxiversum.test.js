@@ -141,6 +141,27 @@ describe('Maddraxiversum lifecycle', () => {
         mocks.map.on.mock.calls.find(([event]) => event === 'zoomend')[1]();
         expect(mocks.map.removeLayer).toHaveBeenCalledWith(mocks.cluster);
     });
+    it('closes city popups and keeps markers hidden across zoom changes until re-enabled', async () => {
+        const cities = document.createElement('input');
+        cities.type = 'checkbox';
+        cities.dataset.maddraxiversumCities = '';
+        cities.checked = true;
+        document.body.appendChild(cities);
+        mount();
+        await tick();
+        expect(mocks.map.addLayer).toHaveBeenCalledWith(mocks.cluster);
+
+        cities.click();
+        expect(mocks.map.closePopup).toHaveBeenCalledTimes(1);
+        expect(mocks.map.removeLayer).toHaveBeenCalledWith(mocks.cluster);
+        const zoomEnd = mocks.map.on.mock.calls.find(([event]) => event === 'zoomend')[1];
+        zoomEnd();
+        expect(mocks.map.addLayer).toHaveBeenCalledTimes(1);
+
+        cities.click();
+        expect(mocks.map.addLayer).toHaveBeenCalledTimes(2);
+        expect(mocks.map.addLayer).toHaveBeenLastCalledWith(mocks.cluster);
+    });
     it('starts admins with fog and switches tiles, labels, cities and missions together', async () => {
         const labels = document.createElement('input');
         labels.dataset.maddraxiversumLabels = '';
