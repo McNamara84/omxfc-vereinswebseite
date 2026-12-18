@@ -40,7 +40,8 @@ test('index shows map when user has unlocked reward', function (): void {
     $response->assertViewIs('maddraxiversum.index');
     $response->assertViewHas('showMap', true);
     $response->assertSee('data-tile-url="'.url('maddraxiversum/karte/ittalya/{z}/{x}/{y}').'"', false)
-        ->assertSee('data-max-zoom="6"', false)
+        ->assertSee('data-max-zoom="12"', false)
+        ->assertSee('data-world-zoom="6"', false)
         ->assertSee('data-maddraxiversum-labels checked', false)
         ->assertDontSee('Relief 2556')
         ->assertSee('data-maddraxiversum-journeys checked', false)
@@ -68,11 +69,71 @@ test('the Maddraxiversum base map has a complete set of 256 pixel PNG tiles', fu
     }
 });
 
+test('the Ittalya detail catalogue covers every zoom through 12 and references private map blocks', function (): void {
+    $directory = resource_path('maps/maddraxiversum/ittalya');
+    $coverage = json_decode(file_get_contents($directory.'/coverage.json'), true, flags: JSON_THROW_ON_ERROR);
+    expect(array_keys($coverage))->toBe(range(7, 12));
+    foreach ($coverage as $z => $rows) {
+        $blocks = [];
+        foreach ($rows as $y => $ranges) {
+            foreach (array_chunk($ranges, 2) as [$start, $end]) {
+                expect($start)->toBeLessThanOrEqual($end);
+                for ($x = $start; $x <= $end; $x++) {
+                    $blocks[intdiv($x, 4).'/'.intdiv($y, 4)] = true;
+                }
+            }
+        }
+        foreach (array_keys($blocks) as $block) {
+            $path = "{$directory}/{$z}/{$block}.webp";
+            $this->assertSame([1024, 1024, IMAGETYPE_WEBP], array_slice(getimagesize($path), 0, 3), $path);
+        }
+    }
+});
+
+test('all six detail levels return the right 256 pixel crop under the fog', function (): void {
+    $this->actingAs($this->actingMember('Ehrenmitglied'));
+    foreach ([
+        // Vesuv in allen sechs Stufen, danach Rooma, Saadina, Zilija und die kleinen Inseln.
+        [7, 69, 48, 33, 19], [8, 138, 96, 66, 38], [9, 276, 192, 132, 76],
+        [10, 553, 384, 8, 153], [11, 1106, 769, 17, 50], [12, 2212, 1538, 34, 100],
+        [12, 2190, 1522, 8, 74], [12, 2153, 1550, 208, 169], [12, 2209, 1585, 144, 253],
+        [12, 2184, 1597, 107, 33], [12, 2191, 1615, 92, 79],
+    ] as [$z, $x, $y, $u, $v]) {
+        $response = $this->get("/maddraxiversum/karte/ittalya/{$z}/{$x}/{$y}")->assertOk()
+            ->assertHeader('Content-Type', 'image/png');
+        expect($response->headers->get('Cache-Control'))->toContain('private', 'no-store');
+        $tile = imagecreatefromstring($response->streamedContent());
+        $block = imagecreatefromwebp(resource_path("maps/maddraxiversum/ittalya/{$z}/".intdiv($x, 4).'/'.intdiv($y, 4).'.webp'));
+        $pixel = imagecolorat($tile, $u, $v);
+        expect([imagesx($tile), imagesy($tile)])->toBe([256, 256])
+            ->and($pixel)->toBeGreaterThan(0)->toBeLessThan(1 << 24)
+            ->and($pixel)->toBe(imagecolorat($block, ($x % 4) * 256 + $u, ($y % 4) * 256 + $v));
+    }
+    $this->get('/maddraxiversum/karte/welt/12/2212/1538')->assertForbidden();
+});
+
+test('the detail layer respects the fog at the coast while the world layer blends into the base map', function (): void {
+    $admin = $this->actingMember('Admin');
+    $this->purchaseMaddraxiversumReward($admin);
+    $this->actingAs($admin);
+    $fog = $this->get('/maddraxiversum/karte/ittalya/12/2197/1537?layer=welt')->assertOk();
+    $world = $this->get('/maddraxiversum/karte/welt/12/2197/1537')->assertOk();
+    expect($world->headers->get('Cache-Control'))->toContain('private', 'no-store');
+    $masked = imagecreatefromstring($fog->streamedContent());
+    $original = imagecreatefromstring($world->streamedContent());
+    // Knapp innerhalb, knapp außerhalb und jenseits des weichen Übergangs zum Z6-Untergrund.
+    expect(imagecolorat($masked, 41, 78))->toBe(imagecolorat($original, 41, 78))->not->toBe(0)
+        ->and(imagecolorat($masked, 41, 104))->toBe(0)
+        ->and(imagecolorat($original, 41, 104) >> 24)->toBeBetween(1, 126)
+        ->and(imagecolorat($original, 41, 230) >> 24)->toBe(127);
+});
+
 test('only admins with map access can switch off the fog and load original tiles', function (): void {
     $admin = $this->actingMember('Admin');
     $this->actingAs($admin);
     $this->get('/maddraxiversum/karte/welt/0/0/0')->assertForbidden();
     $this->get('/maddraxiversum/karte/ittalya/0/0/0')->assertForbidden();
+    $this->get('/maddraxiversum/karte/ittalya/12/2212/1538')->assertForbidden();
     $this->getJson('/maddraxiversum/karte/ittalya/beschriftungen')->assertForbidden();
     $this->getJson('/maddraxiversum/karte/welt/beschriftungen')->assertForbidden();
     $this->getJson('/maddraxiversum/karte/ittalya/reiserouten')->assertForbidden();
@@ -89,7 +150,7 @@ test('only admins with map access can switch off the fog and load original tiles
         expect($world->headers->get('Cache-Control'))->toContain('private', 'no-store');
         $this->assertFileEquals(resource_path("maps/maddraxiversum/{$path}.png"), $world->baseResponse->getFile()->getPathname());
     }
-    foreach (['0/1/0', '4/16/0', '5/0/32', '6/64/0', '6/0/64', '7/0/0'] as $path) {
+    foreach (['0/1/0', '4/16/0', '5/0/32', '6/64/0', '6/0/64', '7/0/0', '12/4096/1538', '12/2212/4096', '13/4424/3076'] as $path) {
         $this->get("/maddraxiversum/karte/welt/{$path}")->assertNotFound();
     }
 });
@@ -233,11 +294,18 @@ test('the world label catalogue follows the approved zoom ranges and Meeraka sel
     $response = $this->getJson('/maddraxiversum/karte/welt/beschriftungen')->assertOk();
     expect($response->headers->get('Cache-Control'))->toContain('private', 'no-store');
     $levels = $response->json('levels');
-    expect(array_keys($levels))->toBe(range(1, 6));
+    expect(array_keys($levels))->toBe(range(1, 12));
     foreach ($levels as $zoom => $labels) {
         $names = array_column($labels, 'name');
-        expect(array_unique($names))->toBe($names)
-            ->and($names)->toContain('Alanta-See')
+        expect(array_unique($names))->toBe($names);
+        if ($zoom > 6) {
+            expect($names)->toContain('Vesuv', 'Gaadasee', 'Großer Strom')
+                ->and(in_array('Eisgebirge', $names, true))->toBe($zoom <= 10)
+                ->and(in_array('Saadina', $names, true))->toBe($zoom <= 9);
+
+            continue;
+        }
+        expect($names)->toContain('Alanta-See')
             ->and(in_array('Meeraka', $names, true))->toBe($zoom <= 3)
             ->and(in_array('Nordsee', $names, true))->toBe($zoom >= 4)
             ->and(in_array('Doyzland', $names, true))->toBe($zoom >= 4)
@@ -259,7 +327,9 @@ test('labels with fog must fit completely including their margins', function ():
     expect($response->json('margin'))->toBe(5)
         ->and(array_column($levels[1], 'name'))->toBe(['Alanta-See'])
         ->and(array_column($levels[5], 'name'))->toContain('Nordsee', 'Doyzland', 'Ittalya')
-        ->and(array_column($levels[6], 'name'))->toContain('Beljeq', 'Suizza', 'Ärmelkanal', 'Apenninen', 'Vesuv', 'Lorly');
+        ->and(array_column($levels[6], 'name'))->toContain('Beljeq', 'Suizza', 'Ärmelkanal', 'Apenninen', 'Vesuv', 'Lorly')
+        ->and(array_column($levels[7], 'name'))->toContain('Saadina', 'Zilija', 'Vesuv')->not->toContain('Midmeer', 'Aadrya')
+        ->and(array_column($levels[12], 'name'))->toContain('Vesuv', 'Großer Strom', 'Gaadasee');
     $mountains = array_column($levels[6], null, 'name');
     expect($mountains['Eisgebirge'])->toMatchArray(['size' => 15, 'angle' => -20])
         ->not->toHaveKey('compact')

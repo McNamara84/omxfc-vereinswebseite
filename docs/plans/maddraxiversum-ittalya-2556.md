@@ -1,10 +1,42 @@
 # Ittalya im Jahr 2556
 
-[Die drei Zoomstufen in Figma vergleichen](https://www.figma.com/design/6Tau95fWdKDKxEzYjIWRUk/Maddraxiversum?node-id=70-3) · [Einzelkacheln und Vorschau mit Kartennebel](https://www.figma.com/design/6Tau95fWdKDKxEzYjIWRUk/Maddraxiversum?node-id=72-2)
+[Z4 bis Z6 in Figma vergleichen](https://www.figma.com/design/6Tau95fWdKDKxEzYjIWRUk/Maddraxiversum?node-id=70-3) · [Einzelkacheln und Vorschau mit Kartennebel](https://www.figma.com/design/6Tau95fWdKDKxEzYjIWRUk/Maddraxiversum?node-id=72-2) · [Detailkarte von Z7 bis Z12](https://www.figma.com/design/6Tau95fWdKDKxEzYjIWRUk/Maddraxiversum?node-id=304-206)
 
 Die in Figma geprüften Kacheln zeigen die physische Grundkarte. Namen, Städte, Bauwerke, Reiserouten und der schwarze Kartennebel gehören auf eigene Ebenen. Die bestehenden Zoomstufen 0 bis 3 bleiben erhalten.
 
-## Welche Kacheln gehören zu Ittalya?
+## Detailkarte von Z7 bis Z12
+
+Der [freigegebene Entwurf in Figma](https://www.figma.com/design/6Tau95fWdKDKxEzYjIWRUk/Maddraxiversum?node-id=304-206) zeigt eine Übersicht, die [Zoomfolge am Vesuv](https://www.figma.com/design/6Tau95fWdKDKxEzYjIWRUk/Maddraxiversum?node-id=305-224) und ausgewählte Landschaften. Im Projekt decken alle sechs Stufen die gesamte [Ittalya-Maske](../../resources/maps/maddraxiversum/ittalya.json) ab, einschließlich Saadina, Zilija, Pantelleria und der Pelagischen Inseln.
+
+| Zoom | XYZ-Kacheln mit Bildinhalt | WebP-Dateien | Vesuv im XYZ-Raster |
+| --- | ---: | ---: | --- |
+| 7 | 27 | 4 | 7/69/48 |
+| 8 | 75 | 9 | 8/138/96 |
+| 9 | 215 | 26 | 9/276/192 |
+| 10 | 712 | 70 | 10/553/384 |
+| 11 | 2.559 | 205 | 11/1106/769 |
+| 12 | 9.648 | 694 | 12/2212/1538 |
+| Gesamt | 13.236 | 1.008 | |
+
+### Was das Gelände zeigt
+
+- Die [Höhenkacheln von Mapzen](https://registry.opendata.aws/terrain-tiles/) liefern die Geländestruktur. Für die Küste zählen mit dem Meer verbundene Flächen bis acht Meter über dem heutigen Meeresspiegel. Die vereinbarten Landpunkte bleiben erhalten. Seen und Flussläufe beruhen auf [OpenFreeMap](https://openfreemap.org/), [© OpenMapTiles](https://openmaptiles.org/), [© OpenStreetMap-Mitwirkenden](https://www.openstreetmap.org/copyright) und [Natural Earth](https://www.naturalearthdata.com/downloads/10m-physical-vectors/). Die Grundkarte enthält keine heutigen Straßen oder Gebäude.
+- Im [Eisgebirge](https://de.maddraxikon.com/index.php?title=Eisgebirge&oldid=124464) betont die Schattierung die steilen Flanken. Auch im Sommer tragen die Gipfel Schnee. Der [Gaadasee](https://de.maddraxikon.com/index.php?title=Gaadasee&oldid=124518) folgt dem Gardasee. Dunklere Uferstreifen am [Großen Strom](https://de.maddraxikon.com/index.php?title=Gro%C3%9Fer_Strom&oldid=124519) stehen für Flusswälder. Ihre genauen Grenzen sind unbekannt.
+- Bei [Rooma](https://de.maddraxikon.com/index.php?title=Rooma&oldid=124414) reicht das [Tauschgebiet von 50 km Durchmesser](https://de.maddraxikon.com/index.php?title=Rom_%28Cesaren-Welt%29&oldid=123641) bis ins Meer. Ocker markiert die kahle Fläche an Land. Die Risse auf Z12 sind eine Textur. Der letzte Befund nennt keinen Dornenwall.
+- Die Kuppe des [Vesuvs](https://de.maddraxikon.com/index.php?title=Vesuv&oldid=124502) explodierte 2544. Die Karte nähert die Vertiefung am Gipfel an. Ein genauer Lavaverlauf ist nicht überliefert.
+- Die hellere Landschaft [Saadinas](https://de.maddraxikon.com/index.php?title=Saadina&oldid=124520) erinnert an die Rodungen zur Erzverarbeitung. Auf [Zilija](https://de.maddraxikon.com/index.php?title=Zilija&oldid=124521) wechseln sich karge Hänge und olivgrüne Flächen ab. Der Verlauf der Aufforstungen und die Standorte einzelner Olivenhaine bleiben offen.
+
+### Auslieferung und Ebenen
+
+Die bestehende Weltkarte bleibt bis Z6 unverändert und bildet beim weiteren Zoomen den Hintergrund. Der [Belegungsplan](../../resources/maps/maddraxiversum/ittalya/coverage.json) enthält für jede Zoomstufe und Zeile die belegten Spalten als Paare aus erster und letzter Spalte, jeweils einschließlich. Mehrere Paare lassen beispielsweise das Meer zwischen Saadina und dem Festland frei. Der Browser fordert für diese Lücken keine Detailkacheln an. Ein schmaler transparenter Rand verbindet die Detailkarte mit dem Hintergrund.
+
+Je 4 × 4 Kacheln liegen in einer 1.024 × 1.024 Pixel großen WebP-Datei unter `resources/maps/maddraxiversum/ittalya/{z}/{floor(x/4)}/{floor(y/4)}.webp`. Der Server prüft den Kartenzugriff, schneidet bei `(x % 4, y % 4) × 256` die angeforderten 256 × 256 Pixel aus und liefert ein PNG. Auf der Ebene `ittalya` wendet er den Nebel in der angeforderten Zoomstufe an. Die Ebene `welt` bleibt Admins mit Kartenzugriff vorbehalten. Die Dateien gehören deshalb außerhalb des öffentlichen Webverzeichnisses. Die PHP-Laufzeit benötigt GD mit WebP-Unterstützung.
+
+Der Schalter **Beschriftungen** gilt auch für die Detailkarte. Der [Katalog](../../resources/maps/maddraxiversum/labels.json) zeigt Ittalya, Midmeer und Aadrya bis Z8, Saadina, Zilija und Toscaana bis Z9 sowie das Eisgebirge bis Z10. Vesuv, Gaadasee und Großer Strom bleiben bis Z12 beschriftbar. Die Nebel- und Kollisionsregeln gelten weiterhin. Die Maßstabsleiste zeigt ab Z7 Entfernungen in Kartenmitte. Städte und Reiserouten behalten ihre eigenen Schalter.
+
+Zur Sichtprüfung dient die [Kachelprobe am Vesuv](https://www.figma.com/design/6Tau95fWdKDKxEzYjIWRUk/Maddraxiversum?node-id=305-264) mit den Spalten 2211 bis 2213 und Zeilen 1537 bis 1539 auf Z12. Die WebP-Kompression kann einzelne Farbwerte geringfügig verändern. Nach Änderungen an der Abdeckung müssen Bilddateien und Belegungsplan gemeinsam aktualisiert und die Frontend-Assets neu gebaut werden.
+
+## Welche Kacheln gehören auf Z4 bis Z6 zu Ittalya?
 
 Die Auswahl folgt der bereits verwendeten Ittalya-Maske. Die Koordinaten nennen in dieser Reihenfolge Zoomstufe, Spalte und Zeile. Der Ursprung liegt im Nordwesten.
 
@@ -16,7 +48,7 @@ Die Auswahl folgt der bereits verwendeten Ittalya-Maske. Die Koordinaten nennen 
 
 Auf Zoom 6 ergänzen 6/33/25, 6/35/22 und 6/35/25 den rechteckigen Vergleichsausschnitt. Auf dem Blatt mit den Einzelkacheln erscheinen sie blass. Im weltweiten Kachelsatz haben sie die normalen Kartenfarben.
 
-## Was belegt das Maddraxikon?
+## Quellenstand der Grundkarte auf Z4 bis Z6
 
 Die Links führen zu den geprüften Artikelversionen. Für den Stand [2556](https://de.maddraxikon.com/index.php?title=2556&oldid=124177) gilt jeweils die letzte belegte Veränderung. Eine lückenlose Vermessung dieses Jahres gibt es im ausgewerteten Material nicht.
 

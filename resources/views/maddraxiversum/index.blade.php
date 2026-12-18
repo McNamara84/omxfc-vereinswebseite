@@ -6,6 +6,7 @@
                     @if ($showMap)
                         <div id="map" data-maddraxiversum-map
                              data-max-zoom="{{ $maxZoom }}"
+                             data-world-zoom="{{ $worldZoom }}"
                              data-tile-url="{{ url('maddraxiversum/karte/ittalya/{z}/{x}/{y}') }}"
                              data-labels-url="{{ route('maddraxiversum.labels', 'ittalya') }}"
                              data-journeys-url="{{ route('maddraxiversum.journeys', 'ittalya') }}"

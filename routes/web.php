@@ -399,7 +399,7 @@ Route::middleware(['auth', 'verified', 'redirect.if.anwaerter'])->group(function
             ->name('maddraxiversum.journeys');
         Route::get('/maddraxiversum/karte/{layer}/{z}/{x}/{y}', 'tile')
             ->whereIn('layer', ['ittalya', 'welt'])
-            ->where(['z' => '[0-9]', 'x' => '[0-9]{1,2}', 'y' => '[0-9]{1,2}'])
+            ->where(['z' => '[0-9]{1,2}', 'x' => '[0-9]{1,4}', 'y' => '[0-9]{1,4}'])
             ->name('maddraxiversum.tile');
         Route::get('/maddraxikon-staedte', 'getCities');
         Route::post('/mission/starten', 'startMission');

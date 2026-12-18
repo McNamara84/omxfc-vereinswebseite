@@ -21,7 +21,9 @@ use Symfony\Component\HttpFoundation\Response;
 
 class MaddraxiversumController extends Controller
 {
-    private const int MAX_ZOOM = 6;
+    private const int MAX_ZOOM = 12;
+
+    private const int WORLD_ZOOM = 6;
 
     public function __construct(
         private readonly TeamPointService $teamPointService,
@@ -41,6 +43,7 @@ class MaddraxiversumController extends Controller
         return view('maddraxiversum.index', [
             'showMap' => $this->canViewMap($user),
             'maxZoom' => self::MAX_ZOOM,
+            'worldZoom' => self::WORLD_ZOOM,
             'canRevealWorld' => $user->hasRole(Role::Admin),
             'userPoints' => $this->teamPointService->getUserPoints($user),
             'rewardConfiguration' => $this->maddraxiversumBaxxService->getMemberConfiguration(),
@@ -187,16 +190,33 @@ class MaddraxiversumController extends Controller
         $this->authorizeLayer($request->user(), $layer);
         abort_if($z > self::MAX_ZOOM || $x >= (1 << $z) || $y >= (1 << $z), 404);
 
-        $path = resource_path("maps/maddraxiversum/{$z}/{$x}/{$y}.png");
-        abort_unless(is_file($path), 404);
         $headers = ['Content-Type' => 'image/png', 'Cache-Control' => 'private, no-store'];
+        if ($z <= self::WORLD_ZOOM) {
+            $path = resource_path("maps/maddraxiversum/{$z}/{$x}/{$y}.png");
+            abort_unless(is_file($path), 404);
 
-        if ($layer === 'welt') {
-            return response()->file($path, $headers)->setPrivate();
+            if ($layer === 'welt') {
+                return response()->file($path, $headers)->setPrivate();
+            }
+
+            $tile = imagecreatefrompng($path);
+        } else {
+            // Je 4 × 4 Detailkacheln teilen sich eine Datei. Nur den angeforderten
+            // Ausschnitt an den Browser geben, auch bei abgeschaltetem Nebel.
+            $column = intdiv($x, 4);
+            $row = intdiv($y, 4);
+            $path = resource_path("maps/maddraxiversum/ittalya/{$z}/{$column}/{$row}.webp");
+            abort_unless(is_file($path), 404);
+            $block = imagecreatefromwebp($path);
+            $tile = imagecreatetruecolor(256, 256);
+            imagealphablending($tile, false);
+            imagesavealpha($tile, true);
+            imagecopy($tile, $block, 0, 0, ($x % 4) * 256, ($y % 4) * 256, 256, 256);
         }
 
-        $tile = imagecreatefrompng($path);
-        $fog->apply($tile, $z, $x, $y);
+        if ($layer === 'ittalya') {
+            $fog->apply($tile, $z, $x, $y);
+        }
 
         return response()->stream(static fn () => imagepng($tile), 200, $headers);
     }

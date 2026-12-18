@@ -9,11 +9,16 @@ const mocks = vi.hoisted(() => {
     const marker = { setLatLng: vi.fn(), addTo: vi.fn().mockReturnThis(), bindPopup: vi.fn().mockReturnThis() };
     const cluster = { addLayer: vi.fn() };
     const gliders = { addTo: vi.fn(), removeLayer: vi.fn() };
+    const scale = { addTo: vi.fn().mockReturnThis(), getContainer: vi.fn(() => scale.container), container: {} };
     const setLabelFog = vi.fn();
     const mountMapLabels = vi.fn(() => setLabelFog);
     return { map, marker, cluster, gliders, mountMapLabels, setLabelFog, MarkerClusterGroup: vi.fn(function MarkerClusterGroup() { return cluster; }), leaflet: {
-        map: vi.fn(() => map), tileLayer: vi.fn(() => ({ addTo: vi.fn().mockReturnThis() })),
-        layerGroup: vi.fn(() => gliders), icon: vi.fn(), marker: vi.fn(() => marker), divIcon: vi.fn(),
+        map: vi.fn(() => map), control: { scale: vi.fn(() => scale) },
+        tileLayer: vi.fn(url => ({
+            createTile: ({ z, x, y }) => url.replace('{z}', z).replace('{x}', x).replace('{y}', y),
+        })),
+        layerGroup: vi.fn(layers => layers ? { layers, addTo: vi.fn().mockReturnThis() } : gliders),
+        icon: vi.fn(), marker: vi.fn(() => marker), divIcon: vi.fn(),
         latLngBounds: vi.fn(bounds => ({ pad: vi.fn(() => bounds), getCenter: () => [4.5, -33.875] })),
     }, get: vi.fn(), post: vi.fn() };
 });
@@ -29,7 +34,7 @@ beforeEach(() => {
     vi.spyOn(console, 'log').mockImplementation(() => {});
     vi.spyOn(console, 'error').mockImplementation(() => {});
     window.alert = vi.fn();
-    document.body.innerHTML = '<meta name="csrf-token" content="TOKEN"><div id="map" data-max-zoom="6" data-tile-url="/maddraxiversum/karte/ittalya/{z}/{x}/{y}"></div><dialog id="mission-modal"></dialog><h3 id="mission-title"></h3><p id="mission-description"></p><span id="mission-duration"></span><button id="start-mission"></button>';
+    document.body.innerHTML = '<meta name="csrf-token" content="TOKEN"><div id="map" data-max-zoom="12" data-world-zoom="6" data-tile-url="/maddraxiversum/karte/ittalya/{z}/{x}/{y}"></div><dialog id="mission-modal"></dialog><h3 id="mission-title"></h3><p id="mission-description"></p><span id="mission-duration"></span><button id="start-mission"></button>';
     document.querySelector('dialog').showModal = vi.fn();
     document.querySelector('dialog').close = vi.fn();
     mocks.get.mockImplementation(url => Promise.resolve(url === '/maddraxikon-staedte'
@@ -115,17 +120,17 @@ describe('Maddraxiversum lifecycle', () => {
     });
     it('loads only the fog layer and visible cities and keeps small scales clear', async () => {
         mount(); await tick();
-        expect(mocks.leaflet.map).toHaveBeenCalledWith(document.getElementById('map'), expect.objectContaining({ minZoom: 0, maxZoom: 6 }));
+        expect(mocks.leaflet.map).toHaveBeenCalledWith(document.getElementById('map'), expect.objectContaining({ minZoom: 0, maxZoom: 12 }));
         expect(mocks.map.attributionControl.setPosition).toHaveBeenCalledWith('bottomleft');
         expect(mocks.leaflet.latLngBounds).toHaveBeenCalledWith([[-60.25, -98.25], [69.25, 30.5]]);
         const { pad } = mocks.leaflet.latLngBounds.mock.results[0].value;
         const [[south], [north]] = mocks.leaflet.latLngBounds.mock.calls[0][0];
         expect(north + (north - south) * pad.mock.calls[0][0]).toBeLessThan(85.051129);
-        expect(mocks.leaflet.tileLayer).toHaveBeenCalledTimes(1);
+        expect(mocks.leaflet.tileLayer).toHaveBeenCalledTimes(2);
         expect(mocks.leaflet.tileLayer).toHaveBeenCalledWith('/maddraxiversum/karte/ittalya/{z}/{x}/{y}', expect.objectContaining({
             minZoom: 0,
             maxNativeZoom: 6,
-            maxZoom: 6,
+            maxZoom: 12,
             noWrap: true,
         }));
         expect(mocks.leaflet.marker).toHaveBeenCalledTimes(4);
@@ -140,6 +145,33 @@ describe('Maddraxiversum lifecycle', () => {
         mocks.map.getZoom.mockReturnValueOnce(3);
         mocks.map.on.mock.calls.find(([event]) => event === 'zoomend')[1]();
         expect(mocks.map.removeLayer).toHaveBeenCalledWith(mocks.cluster);
+    });
+    it('loads Ittalya above the world map and skips gaps in the detail coverage', async () => {
+        mount(); await tick();
+        const [url, options] = mocks.leaflet.tileLayer.mock.calls[1];
+        expect(url).toContain('/ittalya/');
+        expect(options).toMatchObject({ minZoom: 7, maxZoom: 12, noWrap: true });
+        const scale = mocks.leaflet.control.scale.mock.results[0].value;
+        expect(scale.getContainer().hidden).toBe(true);
+        mocks.map.getZoom.mockReturnValue(12);
+        for (const [event, fn] of mocks.map.on.mock.calls) {
+            if (event === 'zoomend') fn();
+        }
+        mocks.map.getZoom.mockReturnValue(5);
+        expect(scale.getContainer().hidden).toBe(false);
+        const details = mocks.leaflet.tileLayer.mock.results[1].value;
+        for (let z = 7; z <= 12; z++) {
+            const x = 2212 >> (12 - z);
+            const y = 1538 >> (12 - z);
+            expect(details.createTile({ z, x, y })).toBe(`/maddraxiversum/karte/ittalya/${z}/${x}/${y}`);
+        }
+        const done = vi.fn();
+        const gap = details.createTile({ z: 12, x: 2180, y: 1538 }, done);
+        const outside = details.createTile({ z: 12, x: 2212, y: 1100 }, done);
+        expect(done).not.toHaveBeenCalled();
+        await tick();
+        expect(done).toHaveBeenCalledWith(null, gap);
+        expect(done).toHaveBeenCalledWith(null, outside);
     });
     it('closes city popups and keeps markers hidden across zoom changes until re-enabled', async () => {
         const cities = document.createElement('input');
@@ -169,15 +201,18 @@ describe('Maddraxiversum lifecycle', () => {
         const toggle = mountAdmin();
         await tick();
         expect(mocks.mountMapLabels).toHaveBeenCalledWith(document.getElementById('map'), mocks.map, labels, expect.any(AbortSignal));
-        const [fog, world] = mocks.leaflet.tileLayer.mock.results.map(result => result.value);
-        for (const [, options] of mocks.leaflet.tileLayer.mock.calls) {
+        const [fog, world] = mocks.leaflet.layerGroup.mock.results.map(result => result.value).filter(group => group.layers);
+        expect(fog.layers).toHaveLength(2);
+        expect(world.layers[1].createTile({ z: 12, x: 2212, y: 1538 })).toBe('/maddraxiversum/karte/welt/12/2212/1538');
+        for (const [, options] of mocks.leaflet.tileLayer.mock.calls.filter(([, layer]) => layer.minZoom === 0)) {
             expect(options.attribution).toContain('Contains OS data');
             expect(options.attribution).toContain('produced using Copernicus WorldDEM-30');
+            expect(options.attribution).toContain('OpenStreetMap');
         }
         expect(mocks.leaflet.tileLayer).toHaveBeenCalledWith('/maddraxiversum/karte/welt/{z}/{x}/{y}', expect.objectContaining({
             minZoom: 0,
             maxNativeZoom: 6,
-            maxZoom: 6,
+            maxZoom: 12,
         }));
         expect(toggle.checked).toBe(true);
         expect(world.addTo).not.toHaveBeenCalled();

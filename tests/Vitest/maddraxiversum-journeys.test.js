@@ -351,6 +351,20 @@ it('distinguishes walking and riding on the same stage and simplifies the lowest
     expect(find('path[stroke-dasharray]')).toBeNull();
 });
 
+it.each(['sea', 'rail'])('limits %s details to the visible area at zoom 12 and preserves the stage', async mode => {
+    const leg = { ...world.legs[0], mode, path: [[40.821, -50], [40.821, 14.426], [40.821, 40]] };
+    http.get.mockResolvedValue({ data: { ...world, legs: [leg] } });
+    mount();
+    await tick();
+    map.setView([40.821, 14.426], 12);
+    const hit = find('.journey-hit');
+    const detail = hit.previousElementSibling.getAttribute('d');
+    expect(detail.length).toBeGreaterThan(100);
+    expect(detail.length).toBeLessThan(40000);
+    hit.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+    expect(find('[data-field="title"]').textContent).toBe(leg.title);
+});
+
 it('discards late world responses and clears hidden list and detail content on every fog switch', async () => {
     const limited = { data: { cycles: world.cycles, books: [world.books[20]], legs: [] } };
     let resolveWorld;
