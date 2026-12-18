@@ -108,7 +108,7 @@ test('other roles cannot bypass the fog', function (string $role): void {
     $this->getJson('/maddraxiversum/karte/welt/reiserouten')->assertForbidden();
 })->with(['Mitglied', 'Ehrenmitglied', 'Vorstand', 'Kassenwart', 'Mitwirkender']);
 
-test('journeys cover both cycles without inventing journeys for side stories', function (): void {
+test('journeys cover four cycles without inventing journeys for side stories', function (): void {
     $admin = $this->actingMember('Admin');
     $this->purchaseMaddraxiversumReward($admin);
     $world = $this->actingAs($admin)->getJson(route('maddraxiversum.journeys', 'welt'))->assertOk();
@@ -117,15 +117,52 @@ test('journeys cover both cycles without inventing journeys for side stories', f
     expect($world->headers->get('Cache-Control'))->toContain('private', 'no-store');
     $books = $world->json('books');
     $legs = $world->json('legs');
-    expect(array_column($books, 'number'))->toBe(range(1, 49))
+    expect(array_column($books, 'number'))->toBe(range(1, 99))
+        ->and(array_column(array_filter($world->json('cycles'), fn ($cycle) => $cycle['available']), 'name'))
+        ->toBe(['Euree', 'Meeraka', 'Expedition', 'Kratersee'])
         ->and(array_column($legs, 'mode'))->toContain('foot', 'ride', 'land', 'rail', 'air', 'sea', 'sub')
-        ->and(array_column($legs, 'book'))->not->toContain(34, 35, 43)
+        ->and(array_column($legs, 'book'))->not->toContain(34, 35, 43, 52, 55, 56, 62, 71, 74, 76, 80, 87, 90, 92, 94)
         ->and($books[22]['point'])->toBe([46, -28])
         ->and($books[29]['point'])->toBe($books[37]['point']);
     foreach ($legs as $leg) {
         expect($leg['cycle'])->toBe($books[$leg['book'] - 1]['cycle'])
             ->and(count($leg['path']))->toBeGreaterThan(1);
     }
+});
+
+test('the Kratersee route follows the two coastal estimates and links the caves to the railway', function (): void {
+    $admin = $this->actingMember('Admin');
+    $this->purchaseMaddraxiversumReward($admin);
+    $world = $this->actingAs($admin)->getJson(route('maddraxiversum.journeys', 'welt'))->assertOk();
+    $books = array_column($world->json('books'), null, 'number');
+    $legs = collect($world->json('legs'))->whereIn('cycle', [3, 4]);
+    $taiga = $legs->sole('book', 84);
+    expect($legs)->toHaveCount(41)
+        ->and($books[51]['point'])->toBeNull()
+        ->and($books[75]['point'])->toBe([63.3, 132.7])
+        ->and($books[79]['point'])->toBe([62, 129.7])
+        ->and($books[82]['point'])->toBe([57.5, 120])
+        ->and($books[83]['point'])->toBe([61.7, 129.5])
+        ->and($books[84]['point'])->toBeNull()
+        ->and($taiga['estimated'])->toBeTrue()
+        ->and($taiga['path'][0])->toBe($books[83]['point'])
+        ->and(array_last($taiga['path']))->toBe($legs->sole('book', 85)['path'][0])
+        ->and(max(array_column($taiga['path'], 0)))->toBeGreaterThan(67);
+});
+
+test('fog omits unlocated novels and keeps the crossing of the date line out of the Atlantic', function (): void {
+    $this->actingAs($this->actingMember('Ehrenmitglied'));
+    $response = $this->getJson(route('maddraxiversum.journeys', 'ittalya'))->assertOk()
+        ->assertDontSee('Ruland')->assertDontSee('Jakutsk')->assertDontSee('Waashton')
+        ->assertDontSee('Amarillo')->assertDontSee('Sibirische Taiga');
+
+    $books = collect($response->json('books'))->whereIn('cycle', [3, 4]);
+    expect($books->pluck('number')->all())->toBe([50, 74, 93, 95, 96, 97, 98, 99]);
+    foreach (collect($response->json('legs'))->where('cycle', 3) as $leg) {
+        expect($leg)->not->toHaveKey('book');
+        expect(max(array_column($leg['path'], 0)))->toBeLessThan(39);
+    }
+    expect((new MaddraxiversumFog)->visiblePaths([[66, -174], [65, 152], [64.5, 146.5]]))->toBe([]);
 });
 
 test('fog filters journeys and the novel list before sharing the catalogue', function (): void {

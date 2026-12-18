@@ -1,8 +1,25 @@
 # Reiserouten im Maddraxiversum
 
-Unter `/maddraxiversum` startet die Karte mit dem Zyklus Euree und beiden Figuren. In Plymeth trennen sich die Wege in MX 21. Wer die Überfahrten vergleichen möchte, kann Meeraka zusätzlich auswählen. Die Karte wechselt dann zur Atlantikübersicht. Die Romanliste führt direkt zum jeweiligen Hauptschauplatz.
+Unter `/maddraxiversum` startet die Karte mit dem Zyklus Euree und beiden Figuren. Die vier Zyklen Euree (MX 1–24), Meeraka (MX 25–49), Expedition (MX 50–74) und Kratersee (MX 75–99) lassen sich einzeln und zusammen auswählen. Die Romanliste führt zum jeweiligen Hauptschauplatz. Fehlt ein verlässlicher Ort, öffnet sich der Bericht ohne Sprung auf der Karte.
 
-Die Auswahl für Reiserouten, Figuren, Zyklen, Transportmittel und Städte bleibt im Browser unter `omxfc.maddraxiversum.journeys` gespeichert. Der Kartennebel ist bei jedem Aufruf aktiv. Nur Admins mit Kartenzugang können ihn ausschalten.
+Die Auswahl für Reiserouten, Figuren, Zyklen, Transportmittel und Städte bleibt im Browser unter `omxfc.maddraxiversum.journeys` gespeichert. Die Legende der Transportmittel startet eingeklappt und merkt sich ebenfalls die letzte Einstellung. Der Kartennebel ist bei jedem Aufruf aktiv. Nur Admins mit Kartenzugang können ihn ausschalten.
+
+## Expedition und Kratersee
+
+Grundlage für die 50 Romane und 41 Etappen sind die korrigierten Pläne `docs/plans/reiserouten/3-Expedition.md` und `docs/plans/reiserouten/4-Kratersee.md`. Der [Figma-Entwurf](https://www.figma.com/design/6Tau95fWdKDKxEzYjIWRUk/Maddraxiversum?node-id=271-230) und das [Prüfblatt](https://www.figma.com/design/6Tau95fWdKDKxEzYjIWRUk/Maddraxiversum?node-id=272-205) zeigen die Umsetzung am Kratersee.
+
+Ohne Nebel gibt es für Zyklus 3 die Ausschnitte „Expedition“ und „Bärensee“, für Zyklus 4 „Kratersee“, „Tauchfahrt“ und „Britana“. Sind beide Zyklen aktiv, zeigt „Weltreise“ den gesamten Weg über die Datumsgrenze. Beim Wechsel des Ausschnitts bleibt die Auswahl der Figuren und Zyklen erhalten.
+
+- **MX 51** bleibt im Orbit. Die Übersicht zeigt Canaral → ISS → Amarillo separat. Es gibt keine Verbindungslinie auf der Erde.
+- **MX 66 und 95** zeigen die Wege von Matt und Aruula in der gemeinsamen Ansicht leicht versetzt. Die Endpunkte bleiben erhalten. Bei der Auswahl einer einzelnen Figur entfällt der Versatz.
+- **MX 73** führt vom Lager der Ostmänner westwärts über die Kolyma. Beim Zeichnen und beim Beschneiden am Nebel zählt der kurze Weg über den 180. Längengrad.
+- **MX 75 und 83** verwenden Uferlagen auf den vorhandenen Kacheln. Die Kristallfestung bei Jakutsk (62,0° N, 129,7° O) und das Ziel von Matts Tauchfahrt (57,5° N, 120,0° O) behalten ihre Planpositionen.
+- **MX 84** zeigt eine grob geschätzte Fahrt im ARET von den Bruthöhlen um das Nordufer durch die Taiga zur Bahnlinie aus MX 85. Die goldene Linie bleibt auch bei ausgeblendeten Transportmitteln gestrichelt. Bei ausreichendem Platz erscheint daneben der anklickbare Hinweis „MX 84 geschätzt“. Die Zwischenpunkte dienen nur der Linienführung. Der Roman bleibt ohne festen Kartenpunkt.
+
+| Ort | Planpunkt | Kartenpunkt | Abstand zum Planpunkt | Spielraum |
+| --- | --- | --- | --- | --- |
+| Bergwerk der Narod’kratow | 61,8° N, 133,5° O | 63,3° N, 132,7° O | rund 172 km | 200 km |
+| Bruthöhlen | 61,3° N, 127,0° O | 61,7° N, 129,5° O | rund 140 km | 150 km |
 
 ## Leseschlüssel
 
@@ -31,14 +48,15 @@ Bei unbekannten oder wechselnden Transportmitteln ohne belegbaren Wechselpunkt b
 
 ## Daten ergänzen
 
-Der private Katalog in `resources/maps/maddraxiversum/journeys.json` enthält die Routenpläne zu Euree (MX 1–24) und Meeraka (MX 25–49) in Kartenform. Zwischen den Wegpunkten verbindet die Karte die belegten oder geschätzten Positionen. Die Wege sind historische Rekonstruktionen auf der Grundkarte von 2556. Beispielsweise markiert MX 23 die ehemalige Vulkaninsel auf heute offenem Wasser.
+Der private Katalog in `resources/maps/maddraxiversum/journeys.json` enthält die Routenpläne in Kartenform. Die Wege sind historische Rekonstruktionen auf der Grundkarte von 2556. Beispielsweise markiert MX 23 die ehemalige Vulkaninsel auf heute offenem Wasser.
 
 - `cycles` folgt der Reihenfolge der Zyklen. Die Nummerierung beginnt bei 1. Erst bei vorhandenen Reisedaten erhält ein Zyklus `available: true`.
-- `books` enthält je Roman einen Hauptschauplatz mit `point` als [Breitengrad, Längengrad] in WGS84. Schätzungen werden in `sub` erläutert. `who` ist `both`, `matt`, `aruula` oder `other`. Für Nebenhandlungen entstehen keine fiktiven Wege. Bei MX 30 bleibt der Marker am physischen Aufenthaltsort im Pentagon-Bunker.
+- `books` enthält je Roman einen Eintrag mit `point` als [Breitengrad, Längengrad] in WGS84. Bei `point: null` entfällt der Marker, der Bericht bleibt ohne Nebel in der Romanliste erreichbar. `inset` liefert die Flugfolge für MX 51. Schätzungen werden in `sub` erläutert. `who` ist `both`, `matt`, `aruula` oder `other`. Für Nebenhandlungen entstehen keine fiktiven Wege. Bei MX 30 bleibt der Marker am physischen Aufenthaltsort im Pentagon-Bunker.
+- `views` legt für jeden Ausschnitt die erforderlichen Zyklen in `cycles`, den inklusiven Romanbereich in `start` und `end` sowie die maximale Zoomstufe in `zoom` fest. Die Karte passt die sichtbaren Etappen in den verfügbaren Platz ein.
 - `fogDescriptions` enthält pro Romannummer Ersatztexte für `sub` und/oder `body`, falls ein sichtbarer Schauplatz auf verdeckte Orte verweist. Bei neuen Romanen und geänderten Nebelgrenzen die Ortsnamen in beiden Feldern prüfen. Der Server ersetzt nur die angegebenen Felder und liefert das Verzeichnis der Ersatztexte nie mit aus.
-- `legs` ordnet einer Etappe Roman, Zyklus, Reisende, Transportmittel und eine geordnete Folge von mindestens zwei Punkten in `path` zu. Bei einem bekannten Wechsel werden die Etappen am Wechselpunkt getrennt.
+- `legs` ordnet einer Etappe Roman, Zyklus, Reisende, Transportmittel und eine geordnete Folge von mindestens zwei Punkten in `path` zu. Bei einem bekannten Wechsel werden die Etappen am Wechselpunkt getrennt. `estimated: true` kennzeichnet einen nur grob rekonstruierbaren Verlauf. Ein optionaler `offset` in Pixeln versetzt das Innere der Linie bei parallelen Wegen.
 - Bis Zoom 3 erscheinen ausgewählte Orientierungspunkte mit `atlas`. Ab Zoom 4 kommen die übrigen Nummern hinzu, ab Zoom 5 die Fahrzeugsymbole, soweit Platz ist. `atlas` und `offset` sind bevorzugte Verschiebungen der Nummern in Bildschirmpixeln nach rechts und unten für Zoom 3 bzw. 5–6. `labelZoom` setzt die früheste Zoomstufe für den Ortsnamen. Die Romanliste bleibt unabhängig vom Zoom.
 
-Die Route `maddraxiversum.journeys` prüft den Kartenzugang vor jedem Abruf. Bei aktivem Nebel liefert sie nur sichtbare Schauplätze und schneidet die Wege an den Grenzen der freigegebenen Flächen. Angeschnittene Abschnitte enthalten keine Etappentexte. Gemeinsame Grenzen benachbarter Nebelpolygone brauchen identische Stützpunkte, damit keine künstlichen Lücken entstehen. Der serverseitige Cache berücksichtigt den Inhalt des Katalogs und sämtlicher Nebelpolygone. Bei Änderungen der Filterlogik die Schlüsselversion in `MaddraxiversumController::journeys` erhöhen.
+Die Route `maddraxiversum.journeys` prüft den Kartenzugang vor jedem Abruf. Bei aktivem Nebel liefert sie nur sichtbare Schauplätze und schneidet die Wege an den Grenzen der freigegebenen Flächen. Romane ohne Kartenpunkt und die weltweiten Ausschnitte entfallen. Angeschnittene Abschnitte enthalten keine Etappentexte. Gemeinsame Grenzen benachbarter Nebelpolygone brauchen identische Stützpunkte, damit keine künstlichen Lücken entstehen. Der serverseitige Cache berücksichtigt den Inhalt des Katalogs und sämtlicher Nebelpolygone. Bei Änderungen der Filterlogik die Schlüsselversion in `MaddraxiversumController::journeys` erhöhen.
 
 Die Transportpiktogramme stammen von Tabler Icons, die Bedienelemente verwenden Heroicons. Der MIT-Lizenztext liegt bei den [Kartensymbolen](../public/images/maddraxiversum/LICENSE.txt).

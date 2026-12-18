@@ -107,6 +107,9 @@ final readonly class MaddraxiversumFog
             [$lat, $x] = $path[$i - 1];
             $y = self::mercator($lat);
             $dx = $path[$i][1] - $x;
+            // An der Datumsgrenze führt der kurze Weg durch Sibirien (MX 73).
+            // Die andere Richtung würde einen falschen Abschnitt im Atlantik freigeben.
+            $dx -= 360 * round($dx / 360);
             $dy = self::mercator($path[$i][0]) - $y;
             $start = 0.0;
             foreach ($this->crossings($x, $y, $dx, $dy) as $end) {

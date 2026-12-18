@@ -55,7 +55,7 @@ Offizielle Laravel-13-Anwendung für die Vereinswebseite des **Offizieller MADDR
 - **Meeting- und Kassenbuchmodule** zur Organisation von Vereinstreffen und Finanzverwaltung.
 - **Maddraxiversum-Minispiele** und weitere Community-Features (Cover-Bewertungen, Rezensionen, Romantausch, Hörbücher).
 - **Maddraxiversum-Weltkarte** mit [Regeln für Beschriftungen und Kartennebel](docs/plans/maddraxiversum-beschriftungen-2556.md) sowie [Relief, Gebirgszügen und Gipfeln der Erde 2556](docs/maddraxiversum-gebirge.md).
-- **[Reiserouten von Matt und Aruula](docs/maddraxiversum-reiserouten.md)** mit Romanliste, Transportmitteln und Filtern für die Zyklen Euree und Meeraka.
+- **[Reiserouten von Matt und Aruula](docs/maddraxiversum-reiserouten.md)** mit Romanliste, Etappen, Transportmitteln und getrennten Filtern für Euree, Meeraka, Expedition und Kratersee (MX 1–99).
 
 ## Technologie-Stack
 

@@ -37,10 +37,45 @@ function measure(points) {
     return { length, at, offset };
 }
 
+// Die Weltkarte wiederholt sich. An der Datumsgrenze muss jeder Wegpunkt
+// in der zum vorherigen Punkt nächstgelegenen Weltkopie liegen.
+export function unwrapPath(path, longitude = path[0]?.[1]) {
+    return path.map(([lat, lon]) => {
+        longitude = lon + 360 * Math.round((longitude - lon) / 360);
+        return [lat, longitude];
+    });
+}
+
+// Beim Einpassen und Zeichnen dieselbe freie Kartenfläche verwenden.
+// Sonst springt das Ende der Weltreise in die Weltkopie hinter den Filtern.
+export function journeyPadding({ x, y }) {
+    const mobile = x < 780;
+    return {
+        paddingTopLeft: [40, Math.min(mobile ? 146 : 52, y / 4)],
+        paddingBottomRight: [mobile ? 40 : Math.min(342, x / 3), Math.min(mobile ? 176 : 130, y / 3)],
+    };
+}
+
 export function journeyPosition(map, item, zoom) {
-    if (item.point) return map.project(item.point, zoom).add(item.offset ?? [0, 0]);
-    const route = measure(item.path.map(point => map.project(point, zoom)));
+    const points = unwrapPath(item.point ? [item.point] : item.path, map.getCenter().lng);
+    if (item.point) return map.project(points[0], zoom).add(item.offset ?? [0, 0]);
+    const route = measure(points.map(point => map.project(point, zoom)));
     return route.at(route.length / 2);
+}
+
+// Gleiche Start- und Zielorte bleiben erhalten, auch wenn zwei Reisen
+// zur Unterscheidung in der gemeinsamen Ansicht nebeneinander verlaufen.
+function separate(points, offset) {
+    if (!offset) return points;
+    const start = points[0];
+    const end = points.at(-1);
+    const delta = end.subtract(start);
+    const length = start.distanceTo(end);
+    if (!length) return points;
+    const shift = L.point(-delta.y, delta.x).multiplyBy(offset / length);
+    const middle = points.length > 2 ? points.slice(1, -1)
+        : [start.add(delta.multiplyBy(0.15)), start.add(delta.multiplyBy(0.85))];
+    return [start, ...middle.map(point => point.add(shift)), end];
 }
 
 function line(points) {
@@ -114,8 +149,7 @@ function markerPosition(anchor, reserve, zoom, selected, book) {
     return null;
 }
 
-function addPlace(marker, p, book, reserve) {
-    const name = book.label ?? book.place;
+function addPlace(marker, p, name, reserve) {
     const width = name.length * 7.6 + 6;
     for (const [x, y] of [[22 + width / 2, 0], [-22 - width / 2, 0], [0, 29], [0, -29], [-width / 2, 30], [width / 2, 30]]) {
         if (!reserve(p.add([x, y]), width, 18)) continue;
@@ -125,8 +159,9 @@ function addPlace(marker, p, book, reserve) {
         label.style.top = 'calc(50% + ' + y + 'px)';
         label.textContent = name;
         marker.append(label);
-        return;
+        return true;
     }
+    return false;
 }
 
 export function createJourneyLayer(map, icons, select, chooseStages, signal) {
@@ -144,10 +179,9 @@ export function createJourneyLayer(map, icons, select, chooseStages, signal) {
         const zoom = map.getZoom();
         const scale = zoom >= 5 ? 1 : zoom >= 3 ? 0.8 : 0.6;
         const size = map.getSize();
-        const center = map.getCenter().lng;
-        // Alle Punkte einer Route in derselben Weltkopie halten.
-        const shift = fog ? 0 : 360 * Math.round((center + 45) / 360);
-        const project = ([lat, lon]) => map.latLngToContainerPoint([lat, lon + shift]);
+        const { paddingTopLeft, paddingBottomRight } = journeyPadding(size);
+        const center = map.containerPointToLatLng([(size.x + paddingTopLeft[0] - paddingBottomRight[0]) / 2, size.y / 2]).lng;
+        const project = path => (fog ? path : unwrapPath(path, center)).map(point => map.latLngToContainerPoint(point));
         L.DomUtil.setPosition(overlay, map.containerPointToLayerPoint([0, 0]));
         const svg = document.createElementNS(ns, 'svg');
         svg.setAttribute('width', size.x);
@@ -160,7 +194,7 @@ export function createJourneyLayer(map, icons, select, chooseStages, signal) {
         const occupied = [];
         const reserve = placement(occupied);
         for (const leg of legs) {
-            const points = leg.path.map(project);
+            const points = separate(project(leg.path), figure === 'both' && leg.offset ? leg.offset * scale : 0);
             const route = measure(points);
             if (!route.length) continue;
             paths.push(points);
@@ -168,14 +202,15 @@ export function createJourneyLayer(map, icons, select, chooseStages, signal) {
             const base = line(points);
             stroke(svg, base, ink, 6.9 * scale);
             const path = stroke(svg, shape(route, base, mode, scale), colors[leg.who], (widths[mode] ?? 3.5) * scale ** 0.6);
-            if (dashes[mode]) path.setAttribute('stroke-dasharray', dashes[mode].map(v => v * scale).join(' '));
-            if (mode === 'mixed') path.setAttribute('opacity', 0.66);
+            const pattern = leg.estimated ? [7, 5] : dashes[mode];
+            if (pattern) path.setAttribute('stroke-dasharray', pattern.map(v => v * scale).join(' '));
+            if (mode === 'mixed') path.setAttribute('opacity', leg.estimated ? 0.87 : 0.66);
             if (!leg.book) continue;
             const target = stroke(svg, base, 'transparent', hitWidth);
             target.classList.add('journey-hit');
             hits.push({ target, leg, points });
             const roomForBadge = route.length >= (zoom === 6 ? 26 : 54);
-            if (transport && zoom >= 5 && roomForBadge && mode !== 'mixed' && mode !== 'sub') {
+            if (leg.estimated || (transport && zoom >= 5 && roomForBadge && mode !== 'mixed')) {
                 badges.push({ route, leg, mode });
             }
         }
@@ -194,7 +229,8 @@ export function createJourneyLayer(map, icons, select, chooseStages, signal) {
         const places = [];
         const priority = book => book.number === selected ? 0 : book.who === 'other' ? 2 : 1;
         for (const book of [...books].sort((a, b) => priority(a) - priority(b))) {
-            const anchor = project(book.point);
+            if (!book.point) continue;
+            const [anchor] = project([book.point]);
             const active = selected === book.number;
             if (zoom <= 3 && !active && !book.atlas) continue;
             const p = markerPosition(anchor, reserve, zoom, active, book);
@@ -224,7 +260,27 @@ export function createJourneyLayer(map, icons, select, chooseStages, signal) {
         }
         const fits = (p, width, height) => p.x > width / 2 && p.y > height / 2
             && p.x < size.x - width / 2 && p.y < size.y - height / 2 && reserve(p, width, height);
+        const fitsBesideRoute = (point, width, height) => {
+            const padding = [width / 2 + 5, height / 2 + 5];
+            const area = L.bounds(point.subtract(padding), point.add(padding));
+            return !paths.some(path => path.some((end, i) => i && L.LineUtil.clipSegment(path[i - 1], end, area)))
+                && fits(point, width, height);
+        };
         for (const { route, leg, mode } of badges) {
+            if (leg.estimated) {
+                const p = [0.5, 0.35, 0.65, 0.2, 0.8].flatMap(t =>
+                    [-32, 32, -52, 52].map(y => route.at(t * route.length).add([0, y])))
+                    .find(point => fitsBesideRoute(point, 147, 34));
+                if (p) {
+                    const note = buttonAt(p, leg.tag + ' · ' + leg.title + ' · geschätzt', () => select(leg));
+                    note.classList.add('journey-estimate');
+                    const tag = document.createElement('span');
+                    tag.textContent = leg.tag;
+                    note.append(tag, 'geschätzt');
+                    overlay.append(note);
+                }
+                continue;
+            }
             const solo = leg.who !== 'both';
             const p = [0.5, 0.35, 0.65, 0.2, 0.8, 0.12, 0.88, 0.25, 0.75].map(t => route.at(t * route.length))
                 .find(point => fits(point, solo ? 42 : 22, 22));
@@ -233,6 +289,7 @@ export function createJourneyLayer(map, icons, select, chooseStages, signal) {
             badge.classList.add('journey-badge');
             const icon = document.createElement('img');
             icon.src = icons + '/' + mode + '-map.svg';
+            icon.width = icon.height = mode === 'sub' ? 16 : 17;
             icon.alt = '';
             badge.append(icon);
             if (solo) {
@@ -245,8 +302,8 @@ export function createJourneyLayer(map, icons, select, chooseStages, signal) {
         }
         const named = new Set();
         for (const { marker, p, book } of places) {
-            if (!named.has(book.place)) addPlace(marker, p, book, fits);
-            named.add(book.place);
+            const name = book.label ?? book.place;
+            if (!named.has(name) && addPlace(marker, p, name, fitsBesideRoute)) named.add(name);
         }
         map.fire('journeychange', { paths });
     }

@@ -9,7 +9,7 @@ const labelPane = 'maddraxiversum-labels';
 function obstacles(root, controls) {
     const origin = root.getBoundingClientRect();
     return [controls, ...root.querySelectorAll('.leaflet-control, .leaflet-marker-pane .leaflet-marker-icon, .journey-marker, .journey-name'),
-        ...root.parentElement.querySelectorAll('.journey-overlay:not([hidden]), .journey-overview:not([hidden])')].map(element => {
+        ...root.parentElement.querySelectorAll('.journey-panel:not([hidden], [data-map-controls], dialog)')].map(element => {
         const rect = element.getBoundingClientRect();
         return {
             left: rect.left - origin.left - root.clientLeft,

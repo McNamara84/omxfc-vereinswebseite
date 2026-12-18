@@ -1,5 +1,5 @@
 import http from './http/client';
-import { createJourneyLayer, journeyNumber, journeyPosition } from './maddraxiversum-paths';
+import { createJourneyLayer, journeyNumber, journeyPadding, journeyPosition, unwrapPath } from './maddraxiversum-paths';
 import '@fontsource/source-serif-4/latin-600.css';
 import '../css/maddraxiversum-journeys.css';
 
@@ -62,6 +62,13 @@ export function mountMapJourneys(root, map, cityToggle, signal) {
     const listButton = find('[data-journey-list]');
     const stagesButton = find('[data-journey-stages]');
     const view = find('[data-journey-view]');
+    const views = element('nav', '');
+    views.className = 'journey-panel journey-views';
+    views.setAttribute('aria-label', 'Kartenausschnitte');
+    const inset = element('button', '');
+    inset.className = 'journey-panel journey-inset';
+    inset.type = 'button';
+    view.after(views, inset);
     const radio = [...controls.querySelectorAll('[name="journey-figure"]')];
     const cycleGroups = [...container.querySelectorAll('[data-journey-cycles]')];
     const saved = preferences();
@@ -76,7 +83,7 @@ export function mountMapJourneys(root, map, cityToggle, signal) {
     let cycles = Array.isArray(saved.cycles) ? saved.cycles.filter(Number.isInteger) : [1];
     let figure = radio.find(input => input.value === saved.figure)?.value ?? 'both';
     let expanded = !mobile();
-    let showKey = saved.showKey !== false;
+    let showKey = saved.showKey === true;
     let interacted = false;
 
     toggle.checked = saved.enabled !== false;
@@ -102,7 +109,11 @@ export function mountMapJourneys(root, map, cityToggle, signal) {
         legend.hidden = !transport.checked || !showKey;
         foldLegend.hidden = !transport.checked;
         foldLegend.setAttribute('aria-expanded', String(!legend.hidden));
-        view.hidden = !toggle.checked || (mobile() && (!filters.hidden || !card.hidden || !list.hidden));
+        const blocked = !toggle.checked || (mobile() && (!filters.hidden || !card.hidden || !list.hidden));
+        view.hidden = blocked || views.childElementCount > 0;
+        views.hidden = blocked || !views.childElementCount;
+        inset.hidden = views.hidden || !card.hidden || !list.hidden || mobile()
+            || !views.querySelector('[aria-current][data-inset]');
         listButton.setAttribute('aria-expanded', String(!list.hidden && listMode === 'books'));
         stagesButton.setAttribute('aria-expanded', String(!list.hidden && listMode === 'stages'));
         map.fire('journeychange');
@@ -112,6 +123,7 @@ export function mountMapJourneys(root, map, cityToggle, signal) {
         const overview = map.getZoom() < 5;
         view.querySelector('span').textContent = overview ? 'Euree im Detail' : 'Atlantikübersicht';
         view.querySelector('img').src = icons + (overview ? '/map.svg' : '/globe.svg');
+        layout();
     }
 
     function focusView(overview) {
@@ -123,6 +135,57 @@ export function mountMapJourneys(root, map, cityToggle, signal) {
         } else {
             const longitude = Math.max(1, Math.min(7, (740 - width / 2) * 360 / (256 << 5)));
             map.setView(mobile() ? [47.9, -1.5] : [width < 1350 ? 50.35 : 49.3, longitude], 5, { animate: false });
+        }
+    }
+
+    function focusRoute(area) {
+        const { books, legs } = filterJourneys(catalog, cycles, figure);
+        const points = area
+            ? unwrapPath(legs.filter(leg => leg.book >= area.start && leg.book <= area.end).flatMap(leg => leg.path))
+            : [...books.filter(book => book.point).map(book => book.point), ...legs.flatMap(leg => leg.path)];
+        if (!points.length) return;
+        map.fitBounds(points, {
+            animate: false, maxZoom: area?.zoom ?? 5,
+            ...journeyPadding(map.getSize()),
+        });
+    }
+
+    function clearView() {
+        views.querySelector('[aria-current]')?.removeAttribute('aria-current');
+        inset.hidden = true;
+    }
+
+    function updateViews(recenter) {
+        views.replaceChildren();
+        inset.replaceChildren();
+        inset.onclick = null;
+        const areas = fog ? [] : catalog.views?.filter(area => area.cycles.every(c => cycles.includes(c))) ?? [];
+        const extra = !fog && filterJourneys(catalog, cycles, figure).books.find(book => book.inset);
+        for (const area of areas) {
+            const button = element('button', area.name);
+            button.type = 'button';
+            if (extra && area.start <= extra.number && area.end >= extra.number) button.dataset.inset = '';
+            button.addEventListener('click', () => {
+                closeDetails();
+                focusRoute(area);
+                clearView();
+                button.setAttribute('aria-current', 'location');
+                render();
+            });
+            views.append(button);
+        }
+        if (extra) {
+            const arrow = element('img', '');
+            arrow.alt = '';
+            arrow.src = icons + '/orbit-next.svg';
+            const title = element('span', 'MX ' + extra.number + '   /   ' + extra.title);
+            title.append(arrow);
+            inset.append(title, element('strong', extra.inset), element('span', 'Im Orbit ohne Bodenroute'));
+            inset.onclick = () => select(extra);
+        }
+        if (recenter) {
+            focusRoute(areas[0]);
+            views.firstElementChild?.setAttribute('aria-current', 'location');
         }
     }
 
@@ -143,8 +206,7 @@ export function mountMapJourneys(root, map, cityToggle, signal) {
         selected = undefined;
     }
 
-    function locateItem(item) {
-        const zoom = Math.max(5, map.getZoom());
+    function locateItem(item, zoom = Math.max(5, map.getZoom())) {
         const position = journeyPosition(map, item, zoom);
         const origin = root.getBoundingClientRect();
         const detail = card.getBoundingClientRect();
@@ -177,7 +239,8 @@ export function mountMapJourneys(root, map, cityToggle, signal) {
         card.hidden = false;
         card.scrollTop = 0;
         render();
-        if (locate) locateItem(item);
+        if (locate && (item.point || item.path)) locateItem(item);
+        else if (item.estimated && mobile()) locateItem(item, map.getZoom());
         if (focus) card.querySelector('[data-field="title"]').focus({ preventScroll: true });
     }
 
@@ -203,8 +266,10 @@ export function mountMapJourneys(root, map, cityToggle, signal) {
                 button.type = 'button';
                 const number = item.number ?? item.book;
                 const title = element('span', item.title);
-                title.append(element('small', item.place));
-                button.setAttribute('aria-label', [item.tag ?? 'MX ' + number, item.title, item.place, figures[item.who]].join(' · '));
+                const description = mode === 'books' && !item.point ? item.place + ' · ohne Kartenpunkt'
+                    : mode !== 'books' && item.via ? item.via : item.place;
+                title.append(element('small', description));
+                button.setAttribute('aria-label', [item.tag ?? 'MX ' + number, item.title, description, figures[item.who]].join(' · '));
                 const arrow = document.createElement('img');
                 arrow.alt = '';
                 arrow.src = icons + '/right.svg';
@@ -220,12 +285,17 @@ export function mountMapJourneys(root, map, cityToggle, signal) {
 
     function changeSelection(next) {
         const showAtlantic = next.includes(2) && !cycles.includes(2);
+        const regionChanged = [3, 4].some(cycle => cycles.includes(cycle) !== next.includes(cycle));
         cycles = next;
         closeDetails();
         for (const group of cycleGroups) {
             for (const box of group.querySelectorAll('input')) box.checked = cycles.includes(Number(box.value));
         }
-        if (showAtlantic) focusView(true);
+        if (catalog) {
+            const newArea = cycles.includes(3) || cycles.includes(4);
+            if (regionChanged) updateViews(newArea);
+            if (!newArea && cycles.length && (regionChanged || showAtlantic)) focusView(cycles.includes(2));
+        }
         persist();
         render();
     }
@@ -235,6 +305,9 @@ export function mountMapJourneys(root, map, cityToggle, signal) {
         closeDetails();
         // Beim Nebelwechsel auch zuvor geladene, eingeklappte Inhalte entfernen.
         find('[data-journey-books]').replaceChildren();
+        views.replaceChildren();
+        inset.replaceChildren();
+        inset.onclick = null;
         for (const field of card.querySelectorAll('[data-field]')) field.textContent = '';
         status.textContent = '';
         catalog = undefined;
@@ -276,6 +349,7 @@ export function mountMapJourneys(root, map, cityToggle, signal) {
             const parents = cycle.available ? cycleGroups : [pendingCycles];
             for (const parent of parents) parent.append(cycleRow(cycle, i + 1, cycles.includes(i + 1)));
         });
+        updateViews((!initial || !interacted) && (cycles.includes(3) || cycles.includes(4)));
         const start = initial && !interacted && cycles.length === 1 && cycles[0] === 1 && figure === 'both'
             && catalog.books.find(book => book.number === 21);
         if (start && map.getZoom() === 5 && map.getSize().y >= 580 && map.getBounds().contains(start.point)) {
@@ -340,11 +414,15 @@ export function mountMapJourneys(root, map, cityToggle, signal) {
         expanded = !mobile();
         layout();
     }
+    map.on('movestart', clearView);
     map.on('zoomend', setViewButton);
     map.on('resize', resize);
     signal.addEventListener('abort', () => {
         request?.abort();
         if (chooser.open) chooser.close();
+        views.remove();
+        inset.remove();
+        map.off('movestart', clearView);
         map.off('zoomend', setViewButton);
         map.off('resize', resize);
     }, { once: true });
