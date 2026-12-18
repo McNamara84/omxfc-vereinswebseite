@@ -29,7 +29,6 @@ beforeEach(() => {
                 <button data-journey-list></button><button data-journey-stages></button>
             </div>
         </div>
-        <button data-journey-view><img alt=""><span></span></button>
         <aside data-journey-card><h2 data-field="title" tabindex="-1"></h2><button data-journey-close></button></aside>
         <aside id="journey-list"><h2 id="journey-list-title"></h2><button data-journey-close></button><div data-journey-books></div></aside>
         <dialog id="journey-chooser"><button data-journey-all></button><button data-journey-none></button>
@@ -81,8 +80,7 @@ it('renders individual novel markers, the transport key and clickable stages at 
     find('[value="aruula"]').click();
     expect(markers()).toContain(22);
     expect(markers()).not.toContain(23);
-    find('[data-journey-view]').click();
-    expect(map.getZoom()).toBe(3);
+    map.setZoom(3);
     find('[data-journey-list]').click();
     expect(document.querySelectorAll('[data-journey-books] button')).toHaveLength(23);
     find('[data-journey-books] button').click();
@@ -107,7 +105,6 @@ it('keeps filters in sync and hides the entire layer even after moving the map',
     find('[data-maddraxiversum-journeys]').click();
     map.setZoom(6);
     expect(find('.journey-marker, .journey-hit')).toBeNull();
-    expect(find('[data-journey-view]').hidden).toBe(true);
     expect(JSON.parse(localStorage.getItem('omxfc.maddraxiversum.journeys'))).toMatchObject({ enabled: false, cycles: [2] });
 });
 
@@ -127,7 +124,8 @@ it('shows only the selected cycles and keeps novels without a map point in the l
     expect(map.getCenter()).toEqual(center);
     expect(find('[data-field="title"]').textContent).toBe('Im Orbit');
     find('#journey-filters input[value="4"]').click();
-    expect(find('.journey-views [aria-current]').textContent).toBe('Weltreise');
+    expect(map.getZoom()).toBeLessThanOrEqual(3);
+    expect(find('[data-journey-view], .journey-views, .journey-inset')).toBeNull();
     find('[data-journey-list]').click();
     expect(list()).toHaveLength(50);
     find('#journey-chooser input[value="3"]').click();
@@ -197,10 +195,6 @@ it.each([936, 1440])('keeps the return to Britana beside Eurasia in the %ipx wor
     expect(Math.max(...xs)).toBeLessThan(width - 290);
     expect(Math.min(...xs)).toBeGreaterThan(0);
     expect(paths.at(-1).at(-1).x).toBeCloseTo(Math.min(...xs), -1);
-    expect(find('.journey-inset').hidden).toBe(false);
-    const lake = [...find('.journey-views').children].find(button => button.textContent === 'Kratersee');
-    lake.click();
-    expect(find('.journey-inset').hidden).toBe(true);
 });
 
 it('separates the two flights to the bear lake only in the combined figure view', async () => {
@@ -231,7 +225,6 @@ it('keeps MX 84 visibly estimated even with the transport legend disabled', asyn
     expect(find('[data-novel="84"]')).toBeNull();
     fog(true);
     expect(find('.journey-estimate')).toBeNull();
-    expect(find('.journey-views').childElementCount).toBe(0);
 });
 
 it('keeps the estimated Taiga route above its mobile report without zooming in', async () => {

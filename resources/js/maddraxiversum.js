@@ -5,7 +5,8 @@ import 'leaflet.markercluster/dist/MarkerCluster.Default.css';
 import http from './http/client';
 import { mountMapLabels } from './maddraxiversum-labels';
 import { mountMapJourneys } from './maddraxiversum-journeys';
-import detailRows from '../maps/maddraxiversum/ittalya/coverage.json';
+import ittalya from '../maps/maddraxiversum/ittalya/coverage.json';
+import suizza from '../maps/maddraxiversum/suizza/coverage.json';
 
 function terrain(url, options, worldZoom) {
     // Außerhalb der Detailkarte bleibt die hochskalierte Weltkarte sichtbar.
@@ -20,9 +21,11 @@ function terrain(url, options, worldZoom) {
     // Pro XYZ-Zeile sind nur die belegten Spaltenintervalle verzeichnet.
     const createTile = details.createTile.bind(details);
     details.createTile = (coords, done) => {
-        const ranges = detailRows[coords.z]?.[coords.y] ?? [];
-        for (let i = 0; i < ranges.length; i += 2) {
-            if (coords.x >= ranges[i] && coords.x <= ranges[i + 1]) return createTile(coords, done);
+        for (const region of [ittalya, suizza]) {
+            const ranges = region[coords.z]?.[coords.y] ?? [];
+            for (let i = 0; i < ranges.length; i += 2) {
+                if (coords.x >= ranges[i] && coords.x <= ranges[i + 1]) return createTile(coords, done);
+            }
         }
         // Leaflet behandelt seine eigene Leerbild-URL als abgebrochenen Download.
         // Auch eine Lücke muss nach dem Einfügen als fertig gemeldet werden.

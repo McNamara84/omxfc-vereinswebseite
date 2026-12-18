@@ -21,6 +21,14 @@ async function navigate(page, path) {
     await page.evaluate(path => window.Livewire.navigate(path), path);
     await page.waitForURL(url => url.pathname === path);
 }
+async function zoomToMax(page) {
+    const zoomIn = page.locator('#map .leaflet-control-zoom-in');
+    await expect.poll(async () => {
+        if (await zoomIn.getAttribute('aria-disabled') === 'true') return true;
+        await zoomIn.click({ modifiers: ['Shift'] });
+        return false;
+    }, { intervals: [500] }).toBe(true);
+}
 async function expectMapLayer(page, active) {
     // Leaflet requests different tiles as the bounds of the revealed regions change.
     const inactive = active === 'ittalya' ? 'welt' : 'ittalya';
@@ -65,12 +73,7 @@ test('maps, charts and RPG survive Livewire navigation and browser history', asy
         await expect(page.locator('.leaflet-container')).toHaveCount(1);
         const fog = page.getByRole('checkbox', { name: 'Kartennebel' });
         await expect(fog).toBeChecked();
-        const zoomIn = page.locator('#map .leaflet-control-zoom-in');
-        await expect.poll(async () => {
-            if (await zoomIn.getAttribute('aria-disabled') === 'true') return true;
-            await zoomIn.click({ modifiers: ['Shift'] });
-            return false;
-        }, { intervals: [500] }).toBe(true);
+        await zoomToMax(page);
         await expectMapLayer(page, 'ittalya');
         await fog.uncheck();
         await expectMapLayer(page, 'welt');
@@ -106,7 +109,8 @@ test('map labels remember their own switch and never reveal hidden names with fo
     const atlantic = names.filter({ hasText: 'Alanta-See' });
     const meeraka = names.filter({ hasText: 'Meeraka' });
     await expect(labels).toBeChecked();
-    await page.getByRole('button', { name: 'Atlantikübersicht' }).click();
+    await expect(page.locator('[data-journey-view]')).toHaveCount(0);
+    await page.locator('[data-map-controls]').getByRole('checkbox', { name: /Meeraka/ }).check();
     await expect(atlantic).toBeVisible();
     await expect(meeraka).toHaveCount(0);
     await fog.uncheck();
@@ -120,7 +124,7 @@ test('map labels remember their own switch and never reveal hidden names with fo
     await expect(fog).toBeChecked();
     await expect(names).toHaveCount(0);
     await labels.check();
-    await page.getByRole('button', { name: 'Atlantikübersicht' }).click();
+    await expect(page.locator('[data-map-controls]').getByRole('checkbox', { name: /Meeraka/ })).toBeChecked();
     await expect(atlantic).toBeVisible();
     await expect(meeraka).toHaveCount(0);
 });
@@ -154,6 +158,25 @@ test('map labels switch ranges and summits together while the same relief tiles 
     await fog.check();
     await expect(range).toHaveCount(0);
     await expect(peak).toBeVisible();
+});
+
+test('Suizza loads the Zürichsee detail tiles at zoom 12 with and without fog', async ({ page }) => {
+    test.setTimeout(60_000);
+    await page.setViewportSize({ width: 1440, height: 1000 });
+    await login(page);
+    await page.goto('/maddraxiversum');
+    await ready(page, '[data-maddraxiversum-map]');
+    await zoomToMax(page);
+
+    await page.getByRole('button', { name: 'Romanliste' }).click();
+    await page.locator('#journey-list').getByRole('button', { name: /Der schlafende König/ }).click();
+    const tile = layer => page.locator(`#map .leaflet-tile-loaded[src$="/karte/${layer}/12/2145/1435"]`);
+    await expect(tile('ittalya')).toHaveJSProperty('naturalWidth', 256);
+    await page.getByRole('checkbox', { name: 'Reiserouten' }).uncheck();
+    await expect(page.locator('.maddraxiversum-label').filter({ hasText: 'Zürichsee' })).toBeVisible();
+    await page.getByRole('checkbox', { name: 'Kartennebel' }).uncheck();
+    await expect(tile('welt')).toHaveJSProperty('naturalWidth', 256);
+    await expect(tile('ittalya')).toHaveCount(0);
 });
 
 test('journeys filter figures, transport and cycles and remove hidden novels immediately', async ({ page }) => {
@@ -217,37 +240,37 @@ test('Expedition and Kratersee switch independently and clear private route deta
     await page.goto('/maddraxiversum');
     const controls = page.locator('[data-map-controls]');
     const cycle = name => controls.getByRole('checkbox', { name });
-    const views = page.getByRole('navigation', { name: 'Kartenausschnitte' });
+    const openBook = async name => {
+        await controls.getByRole('button', { name: 'Romanliste' }).click();
+        await page.locator('#journey-list').getByRole('button', { name }).click();
+    };
     const card = page.locator('[data-journey-card]');
     await cycle(/Expedition/).check();
     await cycle(/Euree/).uncheck();
-    await expect(views).toBeHidden();
     await cycle('Kartennebel').uncheck();
-    await expect(views.getByRole('button', { name: 'Expedition' })).toBeVisible();
     await page.locator('[data-novel="50"]').click({ trial: true });
-    await page.getByRole('button', { name: /Canaral → ISS → Amarillo/ }).click();
+    await openBook(/Im Orbit/);
     await expect(card).toContainText('Im Orbit');
+    await expect(card).toContainText('Canaral → ISS → Amarillo');
     await expect(page.locator('[data-novel="51"]')).toHaveCount(0);
     await cycle(/Kratersee/).check();
-    await expect(views.getByRole('button', { name: 'Weltreise' })).toHaveAttribute('aria-current', 'location');
-    await views.getByRole('button', { name: 'Bärensee' }).click();
-    await page.locator('[data-novel="66"]').click();
+    await expect(page.locator('.journey-views, .journey-inset')).toHaveCount(0);
+    await openBook(/Der Preis des Überlebens/);
+    await expect(page.locator('[data-novel="66"]')).toHaveAttribute('aria-pressed', 'true');
     await expect(card).toContainText('Der Preis des Überlebens');
     await cycle(/Expedition/).uncheck();
-    await expect(views.getByRole('button', { name: 'Bärensee' })).toHaveCount(0);
     await expect(page.locator('[data-novel="66"]')).toHaveCount(0);
     await page.locator('.journey-estimate').click();
     await expect(card).toContainText('Flucht durch die Taiga');
     await expect(page.locator('[data-novel="84"]')).toHaveCount(0);
-    await views.getByRole('button', { name: 'Tauchfahrt' }).click();
-    await page.locator('[data-novel="82"]').click();
+    await openBook(/Das Geheimnis der Kristalle/);
+    await expect(page.locator('[data-novel="82"]')).toHaveAttribute('aria-pressed', 'true');
     await expect(card).toContainText('Transportqualle');
     await controls.getByRole('button', { name: 'Etappen' }).click();
     await page.getByRole('button', { name: /Flucht durch die Taiga/ }).press('Enter');
     await expect(card).toContainText('grobe Schätzung');
     await cycle('Kartennebel').check();
     await expect(card).toBeHidden();
-    await expect(page.locator('.journey-views')).toBeEmpty();
     await expect(page.locator('[data-journey-books]')).toBeEmpty();
     await expect(page.locator('[data-novel="82"], .journey-estimate')).toHaveCount(0);
 });

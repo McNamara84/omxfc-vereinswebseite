@@ -11,6 +11,7 @@ use App\Services\MissionCompletionService;
 use App\Services\TeamPointService;
 use App\Support\MaddraxiversumFog;
 use Carbon\Carbon;
+use GdImage;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -201,17 +202,7 @@ class MaddraxiversumController extends Controller
 
             $tile = imagecreatefrompng($path);
         } else {
-            // Je 4 × 4 Detailkacheln teilen sich eine Datei. Nur den angeforderten
-            // Ausschnitt an den Browser geben, auch bei abgeschaltetem Nebel.
-            $column = intdiv($x, 4);
-            $row = intdiv($y, 4);
-            $path = resource_path("maps/maddraxiversum/ittalya/{$z}/{$column}/{$row}.webp");
-            abort_unless(is_file($path), 404);
-            $block = imagecreatefromwebp($path);
-            $tile = imagecreatetruecolor(256, 256);
-            imagealphablending($tile, false);
-            imagesavealpha($tile, true);
-            imagecopy($tile, $block, 0, 0, ($x % 4) * 256, ($y % 4) * 256, 256, 256);
+            $tile = $this->detailTile($z, $x, $y);
         }
 
         if ($layer === 'ittalya') {
@@ -219,6 +210,34 @@ class MaddraxiversumController extends Controller
         }
 
         return response()->stream(static fn () => imagepng($tile), 200, $headers);
+    }
+
+    private function detailTile(int $z, int $x, int $y): GdImage
+    {
+        // Je 4 × 4 Kacheln teilen sich eine Datei. Im Eisgebirge läuft der
+        // transparente Rand von Ittalya über das Relief von Suizza aus.
+        $column = intdiv($x, 4);
+        $row = intdiv($y, 4);
+        $tile = null;
+        foreach (['suizza', 'ittalya'] as $region) {
+            $path = resource_path("maps/maddraxiversum/{$region}/{$z}/{$column}/{$row}.webp");
+            if (! is_file($path)) {
+                continue;
+            }
+
+            if ($tile === null) {
+                $tile = imagecreatetruecolor(256, 256);
+                imagesavealpha($tile, true);
+                imagealphablending($tile, false);
+            }
+            $block = imagecreatefromwebp($path);
+            imagecopy($tile, $block, 0, 0, ($x % 4) * 256, ($y % 4) * 256, 256, 256);
+            imagealphablending($tile, true);
+        }
+
+        abort_if($tile === null, 404);
+
+        return $tile;
     }
 
     public function getCities(Request $request, MaddraxiversumFog $fog, MaddraxikonApiClient $wiki): JsonResponse

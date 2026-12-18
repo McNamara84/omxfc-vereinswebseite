@@ -71,10 +71,6 @@
     </div>
 </div>
 
-<button type="button" class="journey-panel journey-overview" data-journey-view hidden>
-    <img src="{{ $icons }}/globe.svg" alt="" width="20" height="20"><span>Atlantikübersicht</span>
-</button>
-
 <aside class="journey-panel journey-overlay journey-card" data-journey-card aria-labelledby="journey-title" hidden>
     <header>
         <img src="{{ $icons }}/book.svg" width="19" height="19" alt=""><span data-field="tag"></span>
