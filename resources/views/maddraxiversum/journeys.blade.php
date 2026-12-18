@@ -20,6 +20,7 @@
             <img src="{{ $icons }}/down.svg" alt="" width="19" height="19">
         </button>
     </div>
+    <p data-journey-status role="status" aria-atomic="true"></p>
     <div id="journey-filters" hidden>
         <fieldset>
             <legend>Figuren</legend>
@@ -59,11 +60,14 @@
             </button>
         </div>
         <div data-journey-cycles style="--journey-tick: url('{{ $icons }}/tick.svg')"></div>
-        <p data-journey-status role="status"></p>
-        <button type="button" class="journey-link journey-list-link" data-journey-list aria-controls="journey-list" aria-expanded="false">
-            <img src="{{ $icons }}/list.svg" alt="" width="20" height="20">Romanliste
-            <img src="{{ $icons }}/next.svg" alt="" width="17" height="17">
-        </button>
+        <div class="journey-lists">
+            <button type="button" class="journey-link" data-journey-list aria-controls="journey-list" aria-expanded="false">
+                <img src="{{ $icons }}/list.svg" alt="" width="20" height="20">Romanliste
+            </button>
+            <button type="button" class="journey-link" data-journey-stages aria-controls="journey-list" aria-expanded="false">
+                Etappen<img src="{{ $icons }}/next.svg" alt="" width="17" height="17">
+            </button>
+        </div>
     </div>
 </div>
 
@@ -76,7 +80,7 @@
         <img src="{{ $icons }}/book.svg" width="19" height="19" alt=""><span data-field="tag"></span>
         <button type="button" aria-label="Details schließen" data-journey-close><img src="{{ $icons }}/close.svg" width="19" height="19" alt=""></button>
     </header>
-    <h2 id="journey-title" data-field="title"></h2>
+    <h2 id="journey-title" data-field="title" tabindex="-1"></h2>
     <div class="journey-place">
         <span><img src="{{ $icons }}/pin.svg" alt="" width="20" height="20"></span>
         <div><strong data-field="place"></strong><small data-field="sub"></small></div>
@@ -85,10 +89,11 @@
     <footer><span data-field="who"></span><strong data-field="via"></strong></footer>
 </aside>
 
-<aside class="journey-panel journey-overlay" id="journey-list" aria-label="Romanliste" hidden>
+<aside class="journey-panel journey-overlay" id="journey-list" aria-labelledby="journey-list-title" hidden>
     <header>
-        <img src="{{ $icons }}/book-list.svg" width="22" height="22" alt="">Romanliste
-        <button type="button" data-journey-close aria-label="Romanliste schließen"><img src="{{ $icons }}/close.svg" width="19" height="19" alt=""></button>
+        <img src="{{ $icons }}/book-list.svg" width="22" height="22" alt="">
+        <h2 id="journey-list-title">Romanliste</h2>
+        <button type="button" data-journey-close aria-label="Liste schließen"><img src="{{ $icons }}/close.svg" width="19" height="19" alt=""></button>
     </header>
     <div data-journey-books></div>
 </aside>

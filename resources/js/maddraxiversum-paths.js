@@ -5,6 +5,7 @@ const dashes = { foot: [0.05, 6.6], ride: [4.2, 6.2], air: [14, 9], sub: [7, 6, 
 const widths = { foot: 3.9, ride: 3.7, land: 3.8, rail: 2.3, sea: 3.25, mixed: 2.7 };
 const ink = '#0d2939';
 const ns = 'http://www.w3.org/2000/svg';
+const hitWidth = 14;
 
 export function journeyNumber(book) {
     const number = document.createElement('span');
@@ -34,6 +35,12 @@ function measure(points) {
         return at(distance).add(normal.multiplyBy(amount / (Math.hypot(normal.x, normal.y) || 1)));
     }
     return { length, at, offset };
+}
+
+export function journeyPosition(map, item, zoom) {
+    if (item.point) return map.project(item.point, zoom).add(item.offset ?? [0, 0]);
+    const route = measure(item.path.map(point => map.project(point, zoom)));
+    return route.at(route.length / 2);
 }
 
 function line(points) {
@@ -122,7 +129,7 @@ function addPlace(marker, p, book, reserve) {
     }
 }
 
-export function createJourneyLayer(map, icons, select, signal) {
+export function createJourneyLayer(map, icons, select, chooseStages, signal) {
     const pane = map.createPane('journeys');
     const overlay = document.createElement('div');
     pane.append(overlay);
@@ -148,6 +155,7 @@ export function createJourneyLayer(map, icons, select, signal) {
         svg.setAttribute('aria-hidden', 'true');
         overlay.append(svg);
         const badges = [];
+        const hits = [];
         const occupied = [];
         const reserve = placement(occupied);
         for (const leg of legs) {
@@ -161,14 +169,25 @@ export function createJourneyLayer(map, icons, select, signal) {
             if (dashes[mode]) path.setAttribute('stroke-dasharray', dashes[mode].map(v => v * scale).join(' '));
             if (mode === 'mixed') path.setAttribute('opacity', 0.66);
             if (!leg.book) continue;
-            const target = stroke(svg, base, 'transparent', 14);
+            const target = stroke(svg, base, 'transparent', hitWidth);
             target.classList.add('journey-hit');
-            target.addEventListener('click', () => select(leg));
+            hits.push({ target, leg, points });
             const roomForBadge = route.length >= (zoom === 6 ? 26 : 54);
             if (transport && zoom >= 5 && roomForBadge && mode !== 'mixed' && mode !== 'sub') {
                 badges.push({ route, leg, mode });
             }
         }
+
+        // Hin- und Rückwege können deckungsgleich sein. Alle Treffer in Reiserichtung anbieten.
+        svg.addEventListener('click', event => {
+            if (!event.target.classList.contains('journey-hit')) return;
+            const bounds = svg.getBoundingClientRect();
+            const click = L.point(event.clientX - bounds.left, event.clientY - bounds.top);
+            const matches = hits.filter(({ target, points }) => target === event.target || points.some((end, i) =>
+                i > 0 && L.LineUtil.pointToSegmentDistance(click, points[i - 1], end) <= hitWidth / 2));
+            if (matches.length === 1) select(matches[0].leg);
+            else chooseStages(matches.map(hit => hit.leg));
+        });
 
         const places = [];
         const priority = book => book.number === selected ? 0 : book.who === 'other' ? 2 : 1;

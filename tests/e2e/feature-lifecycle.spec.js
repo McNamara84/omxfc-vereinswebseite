@@ -179,20 +179,73 @@ test('journeys filter figures, transport and cycles and remove hidden novels imm
     await expect(controls.getByRole('checkbox', { name: /Meeraka/ })).toBeChecked();
 });
 
+test('journeys keep selected markers clear of both panels and offer overlapping stages', async ({ page }) => {
+    test.setTimeout(60_000);
+    await page.setViewportSize({ width: 1016, height: 680 });
+    await login(page);
+    await page.goto('/maddraxiversum');
+    const controls = page.locator('[data-map-controls]');
+    const detail = page.locator('[data-journey-card]');
+    const books = controls.getByRole('button', { name: 'Romanliste' });
+    await expect(books).toBeEnabled();
+    await books.click();
+    await page.locator('#journey-list').getByRole('button', { name: /Stadt der Verdammten/ }).click();
+    const marker = page.locator('[data-novel="2"]');
+    await expect(marker).toHaveAttribute('aria-pressed', 'true');
+    const position = await marker.boundingBox();
+    const card = await detail.boundingBox();
+    const panel = await controls.boundingBox();
+    expect(position.x).toBeGreaterThan(card.x + card.width);
+    expect(position.x + position.width).toBeLessThan(panel.x);
+    // MX 2's marker is offset 28px right and 5px up from the shared path in Bolluna.
+    for (const title of ['In die Altstadt', 'Zurück zum Flughafen']) {
+        await page.mouse.click(position.x + position.width / 2 - 28, position.y + position.height / 2 + 5);
+        const choices = page.getByRole('complementary', { name: 'Etappe auswählen' });
+        await choices.getByRole('button', { name: new RegExp(title) }).click();
+        await expect(detail.getByRole('heading', { name: title })).toBeFocused();
+    }
+});
+
+test('journeys expose mixed and underwater reports through the keyboard stage list', async ({ page }) => {
+    test.setTimeout(60_000);
+    await login(page);
+    await page.goto('/maddraxiversum');
+    const controls = page.locator('[data-map-controls]');
+    const stages = controls.getByRole('button', { name: 'Etappen' });
+    await expect(stages).toBeEnabled();
+    await controls.getByRole('checkbox', { name: /Meeraka/ }).check();
+    const list = page.getByRole('complementary', { name: 'Etappen' });
+    for (const [title, key] of [['Getrennte Wege in Millan', 'Enter'], ['Unter Wasser zur KIEW', 'Space']]) {
+        await stages.press('Enter');
+        await list.getByRole('button', { name: new RegExp(title) }).press(key);
+        await expect(page.getByRole('heading', { name: title })).toBeFocused();
+        await page.keyboard.press('Escape');
+        await expect(page.locator('[data-journey-card]')).toBeHidden();
+    }
+});
+
 test('mobile route filters leave room for the map and navigate to individual novels', async ({ page }) => {
     test.setTimeout(60_000);
     await page.setViewportSize({ width: 390, height: 844 });
     await login(page);
+    await page.route('**/maddraxiversum/karte/ittalya/reiserouten', route => route.fulfill({ status: 503 }), { times: 1 });
     await page.goto('/maddraxiversum');
     await ready(page, '[data-maddraxiversum-map]');
     const filter = page.getByRole('button', { name: 'Routenfilter' });
     await expect(filter).toHaveAttribute('aria-expanded', 'false');
+    const status = page.locator('[data-journey-status]');
+    await expect(status).toContainText('Reiserouten konnten nicht geladen werden');
+    await status.getByRole('button', { name: 'Erneut versuchen' }).click();
+    await expect(status).toBeEmpty();
     await filter.click();
     await expect(page.locator('[data-journey-card]')).toBeHidden();
     const list = page.getByRole('button', { name: 'Romanliste', exact: true });
     await expect(list).toBeEnabled();
     await list.click();
     await expect(filter).toHaveAttribute('aria-expanded', 'false');
+    const panel = await page.locator('[data-map-controls]').boundingBox();
+    const novels = await page.locator('#journey-list').boundingBox();
+    expect(novels.y).toBeGreaterThan(panel.y + panel.height);
     await page.locator('[data-journey-books]').getByRole('button', { name: /Blick in die Vergangenheit/ }).click();
     await expect(page.locator('[data-journey-card]')).toContainText('British Museum');
     await expect(page.locator('[data-novel="17"]')).toHaveAttribute('aria-pressed', 'true');

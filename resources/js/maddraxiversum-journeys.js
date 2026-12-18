@@ -1,5 +1,5 @@
 import http from './http/client';
-import { createJourneyLayer, journeyNumber } from './maddraxiversum-paths';
+import { createJourneyLayer, journeyNumber, journeyPosition } from './maddraxiversum-paths';
 import '@fontsource/source-serif-4/latin-600.css';
 import '../css/maddraxiversum-journeys.css';
 
@@ -60,17 +60,19 @@ export function mountMapJourneys(root, map, cityToggle, signal) {
     const card = find('[data-journey-card]');
     const list = find('#journey-list');
     const listButton = find('[data-journey-list]');
+    const stagesButton = find('[data-journey-stages]');
     const view = find('[data-journey-view]');
     const radio = [...controls.querySelectorAll('[name="journey-figure"]')];
     const cycleGroups = [...container.querySelectorAll('[data-journey-cycles]')];
     const saved = preferences();
     const mobile = () => map.getSize().x < 780;
-    const layer = createJourneyLayer(map, icons, select, signal);
+    const layer = createJourneyLayer(map, icons, select, matches => openList('overlap', matches), signal);
     const catalogs = new Map();
     let fog = true;
     let catalog;
     let request;
     let selected;
+    let listMode;
     let cycles = Array.isArray(saved.cycles) ? saved.cycles.filter(Number.isInteger) : [1];
     let figure = radio.find(input => input.value === saved.figure)?.value ?? 'both';
     let expanded = !mobile();
@@ -101,7 +103,8 @@ export function mountMapJourneys(root, map, cityToggle, signal) {
         foldLegend.hidden = !transport.checked;
         foldLegend.setAttribute('aria-expanded', String(!legend.hidden));
         view.hidden = !toggle.checked || (mobile() && (!filters.hidden || !card.hidden || !list.hidden));
-        listButton.setAttribute('aria-expanded', String(!list.hidden));
+        listButton.setAttribute('aria-expanded', String(!list.hidden && listMode === 'books'));
+        stagesButton.setAttribute('aria-expanded', String(!list.hidden && listMode === 'stages'));
         map.fire('journeychange');
     }
 
@@ -130,6 +133,7 @@ export function mountMapJourneys(root, map, cityToggle, signal) {
         status.textContent = !cycles.length ? 'Wähle mindestens einen Zyklus aus.'
             : !books.length && !legs.length ? 'In dieser Auswahl ist keine Route sichtbar.' : '';
         listButton.disabled = books.length === 0;
+        stagesButton.disabled = !legs.some(leg => leg.book);
         layer({ books, legs, selected, transport: transport.checked, figure, fog });
     }
 
@@ -137,6 +141,22 @@ export function mountMapJourneys(root, map, cityToggle, signal) {
         card.hidden = true;
         list.hidden = true;
         selected = undefined;
+    }
+
+    function locateItem(item) {
+        const zoom = Math.max(5, map.getZoom());
+        const position = journeyPosition(map, item, zoom);
+        const origin = root.getBoundingClientRect();
+        const detail = card.getBoundingClientRect();
+        const panel = controls.getBoundingClientRect();
+        // Die Kartenmitte entgegengesetzt zum gewünschten Versatz des Ziels verschieben.
+        const center = map.getSize().divideBy(2);
+        if (detail.right < panel.left) {
+            position.x += center.x - ((detail.right + panel.left) / 2 - origin.left - root.clientLeft);
+        } else if (panel.bottom < detail.top) {
+            position.y += center.y - ((panel.bottom + detail.top) / 2 - origin.top - root.clientTop);
+        }
+        map.setView(map.unproject(position, zoom), zoom, { animate: false });
     }
 
     function select(item, locate = false, focus = true) {
@@ -155,41 +175,41 @@ export function mountMapJourneys(root, map, cityToggle, signal) {
             field.textContent = fields[field.dataset.field] ?? '';
         }
         card.hidden = false;
-        if (locate) {
-            const zoom = Math.max(5, map.getZoom());
-            const point = map.project(item.point, zoom);
-            // Auf schmalen Bildschirmen sitzt die Karteikarte unter dem Ziel.
-            if (mobile()) point.y += Math.min(95, map.getSize().y * 0.12);
-            else point.x += 120;
-            map.setView(map.unproject(point, zoom), zoom, { animate: false });
-        }
+        card.scrollTop = 0;
         render();
-        if (focus) card.querySelector('button').focus({ preventScroll: true });
+        if (locate) locateItem(item);
+        if (focus) card.querySelector('[data-field="title"]').focus({ preventScroll: true });
     }
 
-    function openList() {
+    function openList(mode, matches) {
         closeDetails();
+        listMode = mode;
         list.hidden = false;
         if (mobile()) expanded = false;
+        const headings = { books: 'Romanliste', stages: 'Etappen', overlap: 'Etappe auswählen' };
+        find('#journey-list-title').textContent = headings[mode];
         const content = find('[data-journey-books]');
         content.replaceChildren();
-        const { books } = filterJourneys(catalog, cycles, figure);
+        const { books, legs } = filterJourneys(catalog, cycles, figure);
+        const items = matches ?? (mode === 'books' ? books : legs.filter(leg => leg.book));
         for (const [index, cycle] of catalog.cycles.entries()) {
-            const novels = books.filter(book => book.cycle === index + 1);
-            if (!novels.length) continue;
+            const entries = items.filter(item => item.cycle === index + 1);
+            if (!entries.length) continue;
             const heading = element('h3', cycle.name);
             heading.append(element('small', 'MX ' + cycle.start + '–' + cycle.end));
             content.append(heading);
-            for (const book of novels) {
+            for (const item of entries) {
                 const button = element('button', '');
                 button.type = 'button';
-                const title = element('span', book.title);
-                title.append(element('small', book.place));
+                const number = item.number ?? item.book;
+                const title = element('span', item.title);
+                title.append(element('small', item.place));
+                button.setAttribute('aria-label', [item.tag ?? 'MX ' + number, item.title, item.place, figures[item.who]].join(' · '));
                 const arrow = document.createElement('img');
                 arrow.alt = '';
                 arrow.src = icons + '/right.svg';
-                button.append(journeyNumber(book), title, arrow);
-                button.addEventListener('click', () => select(book, true));
+                button.append(journeyNumber({ number, who: item.who }), title, arrow);
+                button.addEventListener('click', () => select(item, mode !== 'overlap'));
                 content.append(button);
             }
         }
@@ -216,12 +236,14 @@ export function mountMapJourneys(root, map, cityToggle, signal) {
         // Beim Nebelwechsel auch zuvor geladene, eingeklappte Inhalte entfernen.
         find('[data-journey-books]').replaceChildren();
         for (const field of card.querySelectorAll('[data-field]')) field.textContent = '';
+        status.textContent = '';
         catalog = undefined;
         render();
         if (!toggle.checked) return;
         const url = fog ? root.dataset.journeysUrl : root.dataset.worldJourneysUrl;
         status.textContent = 'Reiserouten werden geladen …';
         listButton.disabled = true;
+        stagesButton.disabled = true;
         find('[data-journey-choose]').disabled = true;
         const pending = new AbortController();
         request = pending;
@@ -236,7 +258,10 @@ export function mountMapJourneys(root, map, cityToggle, signal) {
                 status.textContent = 'Reiserouten konnten nicht geladen werden. ';
                 const retry = element('button', 'Erneut versuchen');
                 retry.type = 'button';
-                retry.addEventListener('click', () => refresh());
+                retry.addEventListener('click', () => {
+                    fold.focus({ preventScroll: true });
+                    refresh();
+                }, { once: true, signal });
                 status.append(retry);
                 console.error(error);
                 return;
@@ -285,17 +310,20 @@ export function mountMapJourneys(root, map, cityToggle, signal) {
     on(find('[data-journey-choose]'), 'click', () => chooser.showModal());
     on(find('[data-journey-all]'), 'click', () => changeSelection(catalog.cycles.flatMap((cycle, i) => cycle.available ? [i + 1] : [])));
     on(find('[data-journey-none]'), 'click', () => changeSelection([]));
-    on(listButton, 'click', () => {
-        if (list.hidden) openList();
-        else { closeDetails(); render(); }
-    });
+    for (const [button, mode] of [[listButton, 'books'], [stagesButton, 'stages']]) {
+        on(button, 'click', () => {
+            if (list.hidden || listMode !== mode) openList(mode);
+            else { closeDetails(); render(); }
+        });
+    }
     function dismiss() {
         const previous = selected;
         const fromList = !list.hidden;
         closeDetails();
         render();
         const marker = previous && root.querySelector('[data-novel="' + previous + '"]');
-        (marker || (fromList && !filters.hidden ? listButton : fold)).focus({ preventScroll: true });
+        const trigger = listMode === 'books' ? listButton : stagesButton;
+        (marker || (fromList && !filters.hidden ? trigger : fold)).focus({ preventScroll: true });
     }
     for (const button of container.querySelectorAll('[data-journey-close]')) {
         on(button, 'click', () => button.closest('dialog') ? chooser.close() : dismiss());

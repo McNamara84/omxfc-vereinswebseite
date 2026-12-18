@@ -97,10 +97,11 @@ class MaddraxiversumController extends Controller
         $catalog = File::get(resource_path('maps/maddraxiversum/journeys.json'));
         if ($layer === 'welt') {
             $data = json_decode($catalog, true, flags: JSON_THROW_ON_ERROR);
+            unset($data['fogDescriptions']);
         } else {
             $digest = hash('sha256', $catalog.$fog->fingerprint());
             $data = Cache::remember(
-                'maddraxiversum.journeys.fog.v1.'.$digest,
+                'maddraxiversum.journeys.fog.v2.'.$digest,
                 now()->addWeek(),
                 fn (): array => $this->visibleJourneys($catalog, $fog),
             );
@@ -112,7 +113,13 @@ class MaddraxiversumController extends Controller
     private function visibleJourneys(string $catalog, MaddraxiversumFog $fog): array
     {
         $data = json_decode($catalog, true, flags: JSON_THROW_ON_ERROR);
-        $books = array_filter($data['books'], fn (array $book): bool => $fog->contains(...$book['point']));
+        $books = [];
+        foreach ($data['books'] as $book) {
+            if ($fog->contains(...$book['point'])) {
+                // Auch am sichtbaren Schauplatz kann der Bericht verdeckte Reiseziele nennen.
+                $books[] = array_replace($book, $data['fogDescriptions'][$book['number']] ?? []);
+            }
+        }
         $visible = array_column($books, 'number');
         $legs = [];
         foreach ($data['legs'] as $leg) {
@@ -126,7 +133,7 @@ class MaddraxiversumController extends Controller
             }
         }
 
-        return ['cycles' => $data['cycles'], 'books' => array_values($books), 'legs' => $legs];
+        return ['cycles' => $data['cycles'], 'books' => $books, 'legs' => $legs];
     }
 
     public function tile(Request $request, MaddraxiversumFog $fog, string $layer, int $z, int $x, int $y): Response

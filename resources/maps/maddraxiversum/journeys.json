@@ -21,6 +21,12 @@
         {"name": "Amraka", "start": 600, "end": 649, "available": false},
         {"name": "Weltrat", "start": 650, "end": null, "available": false}
     ],
+    "fogDescriptions": {
+        "32": {"body": "Die Hydriten bringen Matt auf einem Man’tan in ihre Hauptstadt Hykton."},
+        "33": {"body": "Matt erreicht Drytor und das Wrack der KIEW."},
+        "35": {"body": "Der Flug gehört zu David McKenzies Handlung. Matt und Aruula sind nicht dabei."},
+        "38": {"sub": "Wiedersehen im Bunker", "body": "Aruula findet Matt im Pentagon-Bunker wieder. Gemeinsam fliehen sie."}
+    },
     "books": [
         {"number": 1, "cycle": 1, "who": "both", "title": "Der Gott aus dem Eis", "place": "Eisgebirge", "sub": "Gletschertal · geschätzt ±40 km", "body": "Nach dem Absturz rettet Aruula Matt aus einer Taratzenhöhle. Die Horde zieht südwärts.", "via": "Zu Fuß", "point": [46.2,11.35], "atlas": [30,13], "offset": [23,-3], "labelZoom": 5},
         {"number": 2, "cycle": 1, "who": "both", "title": "Stadt der Verdammten", "place": "Bolluna", "sub": "Flughafen und Altstadt", "body": "Aruula bleibt am Flughafen. Matt folgt allein der Bahntrasse ins Zentrum und kehrt mit einem Jeep zurück.", "via": "Fußweg, dann Jeep", "point": [44.493889,11.342778], "offset": [28,-5], "labelZoom": 6},

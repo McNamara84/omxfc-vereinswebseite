@@ -111,6 +111,8 @@ test('journeys cover both cycles without inventing journeys for side stories', f
     $admin = $this->actingMember('Admin');
     $this->purchaseMaddraxiversumReward($admin);
     $world = $this->actingAs($admin)->getJson(route('maddraxiversum.journeys', 'welt'))->assertOk();
+    $world->assertJsonMissingPath('fogDescriptions')
+        ->assertJsonPath('books.37.sub', 'Wiedersehen in Waashton');
     expect($world->headers->get('Cache-Control'))->toContain('private', 'no-store');
     $books = $world->json('books');
     $legs = $world->json('legs');
@@ -128,8 +130,14 @@ test('journeys cover both cycles without inventing journeys for side stories', f
 test('fog filters journeys and the novel list before sharing the catalogue', function (): void {
     $this->actingAs($this->actingMember('Ehrenmitglied'));
     $url = route('maddraxiversum.journeys', 'ittalya');
-    $route = $this->getJson($url.'?nebel=aus')->assertOk()->assertDontSee('Las Vegas')->assertDontSee('Amarillo');
-    expect($route->headers->get('Cache-Control'))->toContain('private', 'no-store')
+    $route = $this->getJson($url.'?nebel=aus')->assertOk()->assertDontSee('Las Vegas')->assertDontSee('Amarillo')
+        ->assertDontSee('Waashton')->assertDontSee('Kennedy Center')->assertJsonMissingPath('fogDescriptions');
+    $books = array_column($route->json('books'), null, 'number');
+    foreach ([32, 33, 35, 38] as $number) {
+        expect($books[$number]['body'])->not->toBeEmpty();
+    }
+    expect($books[38]['sub'])->toBe('Wiedersehen im Bunker')
+        ->and($route->headers->get('Cache-Control'))->toContain('private', 'no-store')
         ->and(array_column($route->json('books'), 'number'))->toContain(21, 22, 23, 24, 38)->not->toContain(42, 46, 49);
     $hits = 0;
     Event::listen(CacheHit::class, static function (CacheHit $event) use (&$hits): void {
@@ -139,6 +147,15 @@ test('fog filters journeys and the novel list before sharing the catalogue', fun
     });
     $this->actingAs($this->actingMember('Ehrenmitglied'))->getJson($url)->assertExactJson($route->json());
     expect($hits)->toBe(1);
+});
+
+test('the MX 14 bunker stage crosses the shared Doyzland and Beljeq border intact', function (): void {
+    $this->actingAs($this->actingMember('Ehrenmitglied'));
+    $legs = $this->getJson(route('maddraxiversum.journeys', 'ittalya'))->assertOk()->json('legs');
+    $stage = collect($legs)->sole('title', 'Zu Fuß zum Bunker');
+    expect($stage['book'])->toBe(14)
+        ->and($stage['body'])->not->toBeEmpty()
+        ->and($stage['path'])->toBe([[50.775, 6.083], [50.7, 5.95]]);
 });
 
 test('changing a journey or a fog polygon invalidates the filtered journeys and suppresses partial reports', function (): void {

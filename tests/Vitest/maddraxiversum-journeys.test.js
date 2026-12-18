@@ -17,6 +17,7 @@ beforeEach(() => {
         <div data-map-controls data-icons="/images">
             <input type="checkbox" data-maddraxiversum-journeys><input type="checkbox" data-maddraxiversum-cities>
             <button aria-controls="journey-filters"></button>
+            <p data-journey-status role="status"></p>
             <div id="journey-filters">
                 <input type="radio" name="journey-figure" value="both">
                 <input type="radio" name="journey-figure" value="matt">
@@ -24,12 +25,12 @@ beforeEach(() => {
                 <input type="checkbox" data-journey-transport>
                 <button aria-controls="journey-legend"></button><ul id="journey-legend"></ul>
                 <button data-journey-choose></button><div data-journey-cycles></div>
-                <p data-journey-status></p><button data-journey-list></button>
+                <button data-journey-list></button><button data-journey-stages></button>
             </div>
         </div>
         <button data-journey-view><img alt=""><span></span></button>
-        <aside data-journey-card><span data-field="title"></span><button data-journey-close></button></aside>
-        <aside id="journey-list"><button data-journey-close></button><div data-journey-books></div></aside>
+        <aside data-journey-card><h2 data-field="title" tabindex="-1"></h2><button data-journey-close></button></aside>
+        <aside id="journey-list"><h2 id="journey-list-title"></h2><button data-journey-close></button><div data-journey-books></div></aside>
         <dialog id="journey-chooser"><button data-journey-all></button><button data-journey-none></button>
             <div data-journey-cycles></div><div data-journey-pending></div></dialog>`;
     const root = find('#map');
@@ -97,6 +98,7 @@ it('keeps filters in sync and hides the entire layer even after moving the map',
     find('[data-journey-none]').click();
     expect(markers()).toHaveLength(0);
     expect(find('[data-journey-list]').disabled).toBe(true);
+    expect(find('[data-journey-stages]').disabled).toBe(true);
     find('#journey-chooser input[value="2"]').click();
     expect(find('#journey-filters input[value="2"]').checked).toBe(true);
     find('[data-maddraxiversum-journeys]').click();
@@ -104,6 +106,92 @@ it('keeps filters in sync and hides the entire layer even after moving the map',
     expect(find('.journey-marker, .journey-hit')).toBeNull();
     expect(find('[data-journey-view]').hidden).toBe(true);
     expect(JSON.parse(localStorage.getItem('omxfc.maddraxiversum.journeys'))).toMatchObject({ enabled: false, cycles: [2] });
+});
+
+it('centres the selected marker between the measured card and filters, including the novel offset', async () => {
+    vi.spyOn(map, 'getSize').mockImplementation(() => L.point(936, 500));
+    find('#map').getBoundingClientRect = () => ({ left: 20 });
+    find('[data-journey-card]').getBoundingClientRect = () => ({ right: 442 });
+    find('[data-map-controls]').getBoundingClientRect = () => ({ left: 650 });
+    mount();
+    await tick();
+    find('[data-journey-list]').click();
+    document.querySelectorAll('[data-journey-books] button')[1].click();
+    const marker = find('[data-novel="2"]');
+    expect(Math.abs(parseFloat(marker.style.left) - 526)).toBeLessThanOrEqual(1);
+    expect(document.activeElement).toBe(find('[data-field="title"]'));
+});
+
+it('positions the marker in the gap above the mobile detail card after the filters collapse', async () => {
+    vi.spyOn(map, 'getSize').mockImplementation(() => L.point(360, 720));
+    find('#map').getBoundingClientRect = () => ({ top: 100 });
+    find('[data-journey-card]').getBoundingClientRect = () => ({ top: 480 });
+    find('[data-map-controls]').getBoundingClientRect = () => ({ bottom: find('#journey-filters').hidden ? 260 : 790 });
+    mount();
+    await tick();
+    find('[aria-controls="journey-filters"]').click();
+    find('[data-journey-list]').click();
+    find('[data-journey-books] button').click();
+    expect(Math.abs(parseFloat(find('[data-novel="1"]').style.top) - 270)).toBeLessThanOrEqual(1);
+});
+
+it('opens an unambiguous stage immediately without a chooser', async () => {
+    const leg = world.legs.find(leg => leg.title === 'Zu Fuß zum Bunker');
+    http.get.mockResolvedValue({ data: { ...world, legs: [leg] } });
+    mount();
+    await tick();
+    find('.journey-hit').dispatchEvent(new MouseEvent('click', { bubbles: true }));
+    expect(find('#journey-list').hidden).toBe(true);
+    expect(find('[data-field="title"]').textContent).toBe(leg.title);
+});
+
+it('offers both directions of the short MX 2 path even under another hit target', async () => {
+    mount();
+    await tick();
+    map.setZoom(6);
+    const shared = map.latLngToContainerPoint(world.books[1].point);
+    for (const title of ['In die Altstadt', 'Zurück zum Flughafen']) {
+        document.querySelectorAll('.journey-hit')[3].dispatchEvent(new MouseEvent('click', {
+            bubbles: true, clientX: shared.x, clientY: shared.y,
+        }));
+        expect(find('#journey-list-title').textContent).toBe('Etappe auswählen');
+        const options = [...document.querySelectorAll('[data-journey-books] button')];
+        expect(options.map(option => option.textContent)).toEqual(expect.arrayContaining([
+            expect.stringContaining('In die Altstadt'), expect.stringContaining('Zurück zum Flughafen'),
+        ]));
+        expect(find('[data-journey-books]').textContent).not.toContain('Getrennte Wege in Millan');
+        options.find(option => option.textContent.includes(title)).click();
+        expect(find('[data-field="title"]').textContent).toBe(title);
+    }
+});
+
+it('keeps every complete filtered stage accessible even without transport icons or visible markers', async () => {
+    const clipped = { cycle: 1, who: 'both', path: [[45, 10], [44, 11]] };
+    http.get.mockResolvedValue({ data: { ...world, legs: [...world.legs, clipped] } });
+    mount();
+    await tick();
+    find('[data-journey-transport]').click();
+    find('[data-journey-all]').click();
+    map.setZoom(2);
+    const stages = find('[data-journey-stages]');
+    find('[data-journey-list]').click();
+    stages.click();
+    expect(stages.getAttribute('aria-expanded')).toBe('true');
+    expect(find('[data-journey-list]').getAttribute('aria-expanded')).toBe('false');
+    const options = () => [...document.querySelectorAll('[data-journey-books] button')];
+    expect(options()).toHaveLength(world.legs.length);
+    for (const leg of world.legs) {
+        expect(options().some(button => button.getAttribute('aria-label').includes(leg.title))).toBe(true);
+    }
+    options().find(button => button.textContent.includes('Unter Wasser zur KIEW')).click();
+    expect(document.activeElement.textContent).toBe('Unter Wasser zur KIEW');
+    expect(map.getZoom()).toBe(5);
+    find('[value="aruula"]').click();
+    stages.click();
+    expect(find('[data-journey-books]').textContent).not.toContain('Unter Wasser zur KIEW');
+    expect(find('[data-journey-books]').textContent).toContain('Getrennte Wege in Millan');
+    find('#journey-list [data-journey-close]').click();
+    expect(document.activeElement).toBe(stages);
 });
 
 it('distinguishes walking and riding on the same stage and simplifies the lowest zoom levels', async () => {
@@ -156,7 +244,7 @@ it('does not request routes when disabled and aborts a pending request on dispos
 });
 
 it('keeps the mobile filters open when the initial response arrives late', async () => {
-    vi.spyOn(map, 'getSize').mockReturnValue(L.point(360, 720));
+    vi.spyOn(map, 'getSize').mockImplementation(() => L.point(360, 720));
     mount();
     const filters = find('[aria-controls="journey-filters"]');
     expect(filters.getAttribute('aria-expanded')).toBe('false');
@@ -165,4 +253,22 @@ it('keeps the mobile filters open when the initial response arrives late', async
     expect(filters.getAttribute('aria-expanded')).toBe('true');
     expect(find('[data-journey-card]').hidden).toBe(true);
     expect(find('[data-journey-list]').disabled).toBe(false);
+});
+
+it('announces mobile load failures with collapsed filters and allows retrying directly', async () => {
+    vi.spyOn(map, 'getSize').mockImplementation(() => L.point(360, 720));
+    vi.spyOn(console, 'error').mockImplementation(() => {});
+    http.get.mockRejectedValueOnce(new Error('offline'));
+    mount();
+    await tick();
+    const status = find('[data-journey-status]');
+    expect(find('#journey-filters').hidden).toBe(true);
+    expect(status.closest('[hidden]')).toBeNull();
+    expect(status.textContent).toContain('Erneut versuchen');
+    status.querySelector('button').click();
+    await tick();
+    expect(http.get).toHaveBeenCalledTimes(2);
+    expect(status.textContent).toBe('');
+    expect(find('[data-journey-stages]').disabled).toBe(false);
+    expect(document.activeElement).toBe(find('[aria-controls="journey-filters"]'));
 });

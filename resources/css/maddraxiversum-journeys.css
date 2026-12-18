@@ -43,7 +43,7 @@
 
 .journey-row { min-height: 41px; }
 .journey-row label + label, .journey-fold, .journey-row h3, .journey-panel small { flex: none; }
-.journey-row label + label, .journey-fold, .journey-panel header button, .journey-list-link img:last-child,
+.journey-row label + label, .journey-fold, .journey-panel header button,
 #journey-legend img:last-child, [data-journey-books] img { margin-left: auto; }
 .journey-main { min-height: 51px; border-top: 1px solid var(--rule); font-weight: 750; }
 .journey-fold {
@@ -82,7 +82,9 @@
 .journey-row h3 { margin-right: auto; }
 .journey-link, [data-journey-status] button { font-size: 14px; font-weight: 750; color: var(--rust); min-height: 36px; gap: 7px; }
 .journey-link:hover, [data-journey-status] button { text-decoration: underline; }
-.journey-list-link { width: 100%; margin-top: 8px; min-height: 51px; border-top: 1px solid var(--rule); font-size: 15px; gap: 10px; }
+.journey-lists { display: flex; justify-content: space-between; margin-top: 8px; border-top: 1px solid var(--rule); }
+.journey-lists button { min-height: 51px; font-size: 15px; }
+.journey-lists button[aria-expanded="true"] { text-decoration: underline; text-underline-offset: 3px; }
 [data-journey-status]:not(:empty), #journey-chooser p { font-size: 14px; font-weight: 500; margin: 8px 0; }
 [data-journey-cycles] label, [data-journey-pending] > div { min-height: 41px; }
 [data-journey-cycles] input {
@@ -134,7 +136,7 @@
 .journey-card footer { margin-top: 14px; justify-content: space-between; font-size: 13px; }
 .journey-card footer span { flex: none; padding: 5px 10px; border-radius: 20px; color: white; background: var(--ink); }
 .journey-card footer strong { color: var(--rust); text-align: right; }
-#journey-list { max-height: calc(100% - 134px); padding-top: 0; }
+#journey-list { max-height: calc(100% - 134px); padding-top: 0; scroll-padding-top: 60px; }
 #journey-list header { position: sticky; top: 0; background: var(--paper); padding: 12px 0; }
 [data-journey-books] h3 { display: flex; margin: 10px 0; align-items: center; }
 [data-journey-books] small { letter-spacing: normal; }
@@ -220,9 +222,16 @@
 [data-maddraxiversum-map] .leaflet-control-attribution { font-size: 10px; line-height: 1.25; }
 @media (max-width: 860px) {
     .journey-controls { top: 26px; right: 26px; max-height: calc(100% - 52px); }
-    .journey-overlay { top: auto; bottom: 56px; left: 50%; translate: -50%; max-height: calc(100% - 235px); }
+    .journey-overlay {
+        --bottom-gap: 56px;
+        top: auto;
+        bottom: var(--bottom-gap);
+        left: 50%;
+        translate: -50%;
+        max-height: calc(100% - var(--bottom-gap) - 224px);
+    }
     .journey-overview { left: 26px; bottom: 68px; }
-    #journey-list { max-height: calc(100% - 235px); }
+    #journey-list { max-height: calc(100% - var(--bottom-gap) - 190px); }
 }
 @media (max-width: 450px) {
     .journey-controls { width: min(290px, 100% - 94px); padding-inline: 10px; }
@@ -231,7 +240,7 @@
     .journey-key { font-size: 12px; gap: 3px; }
     .journey-key span { gap: 2px; }
     .journey-transport label { font-size: 13px; }
-    .journey-overlay { padding: 12px 15px; bottom: 90px; }
+    .journey-overlay { padding: 12px 15px; --bottom-gap: 90px; }
     .journey-card h2 { font-size: 21px; }
     .journey-card footer { font-size: 12px; }
     #journey-legend { font-size: 13px; padding-inline: 6px; }
