@@ -111,7 +111,6 @@ export function mountMaddraxiversum(root, { signal: parentSignal } = {}) {
         fogToggle.addEventListener('change', () => {
             fogActive = fogToggle.checked;
             setLabelFog?.(fogActive);
-            setJourneyFog?.(fogActive);
             map.closePopup();
             map.removeLayer(fogActive ? worldLayer : fogLayer);
             root.style.backgroundColor = fogActive ? 'black' : '';
@@ -127,6 +126,7 @@ export function mountMaddraxiversum(root, { signal: parentSignal } = {}) {
                 worldLayer.addTo(map);
                 gliders.addTo(map);
             }
+            setJourneyFog?.(fogActive);
             if (cities) renderCities();
         }, { signal });
     }

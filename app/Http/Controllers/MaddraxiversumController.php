@@ -146,7 +146,7 @@ class MaddraxiversumController extends Controller
         } else {
             $digest = hash('sha256', $catalog.$fog->fingerprint());
             $data = Cache::remember(
-                'maddraxiversum.journeys.fog.v2.'.$digest,
+                'maddraxiversum.journeys.fog.v3.'.$digest,
                 now()->addWeek(),
                 fn (): array => $this->visibleJourneys($catalog, $fog),
             );
@@ -160,7 +160,8 @@ class MaddraxiversumController extends Controller
         $data = json_decode($catalog, true, flags: JSON_THROW_ON_ERROR);
         $books = [];
         foreach ($data['books'] as $book) {
-            if ($fog->contains(...$book['point'])) {
+            // Für Romane ohne Bodenposition lässt sich keine Freigabe feststellen.
+            if (isset($book['point']) && $fog->contains(...$book['point'])) {
                 // Auch am sichtbaren Schauplatz kann der Bericht verdeckte Reiseziele nennen.
                 $books[] = array_replace($book, $data['fogDescriptions'][$book['number']] ?? []);
             }

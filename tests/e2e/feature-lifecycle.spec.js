@@ -210,6 +210,48 @@ test('journeys filter figures, transport and cycles and remove hidden novels imm
     await expect(controls.getByRole('checkbox', { name: /Meeraka/ })).toBeChecked();
 });
 
+test('Expedition and Kratersee switch independently and clear private route details when fog returns', async ({ page }) => {
+    test.setTimeout(60_000);
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await login(page);
+    await page.goto('/maddraxiversum');
+    const controls = page.locator('[data-map-controls]');
+    const cycle = name => controls.getByRole('checkbox', { name });
+    const views = page.getByRole('navigation', { name: 'Kartenausschnitte' });
+    const card = page.locator('[data-journey-card]');
+    await cycle(/Expedition/).check();
+    await cycle(/Euree/).uncheck();
+    await expect(views).toBeHidden();
+    await cycle('Kartennebel').uncheck();
+    await expect(views.getByRole('button', { name: 'Expedition' })).toBeVisible();
+    await page.locator('[data-novel="50"]').click({ trial: true });
+    await page.getByRole('button', { name: /Canaral → ISS → Amarillo/ }).click();
+    await expect(card).toContainText('Im Orbit');
+    await expect(page.locator('[data-novel="51"]')).toHaveCount(0);
+    await cycle(/Kratersee/).check();
+    await expect(views.getByRole('button', { name: 'Weltreise' })).toHaveAttribute('aria-current', 'location');
+    await views.getByRole('button', { name: 'Bärensee' }).click();
+    await page.locator('[data-novel="66"]').click();
+    await expect(card).toContainText('Der Preis des Überlebens');
+    await cycle(/Expedition/).uncheck();
+    await expect(views.getByRole('button', { name: 'Bärensee' })).toHaveCount(0);
+    await expect(page.locator('[data-novel="66"]')).toHaveCount(0);
+    await page.locator('.journey-estimate').click();
+    await expect(card).toContainText('Flucht durch die Taiga');
+    await expect(page.locator('[data-novel="84"]')).toHaveCount(0);
+    await views.getByRole('button', { name: 'Tauchfahrt' }).click();
+    await page.locator('[data-novel="82"]').click();
+    await expect(card).toContainText('Transportqualle');
+    await controls.getByRole('button', { name: 'Etappen' }).click();
+    await page.getByRole('button', { name: /Flucht durch die Taiga/ }).press('Enter');
+    await expect(card).toContainText('grobe Schätzung');
+    await cycle('Kartennebel').check();
+    await expect(card).toBeHidden();
+    await expect(page.locator('.journey-views')).toBeEmpty();
+    await expect(page.locator('[data-journey-books]')).toBeEmpty();
+    await expect(page.locator('[data-novel="82"], .journey-estimate')).toHaveCount(0);
+});
+
 test('journeys keep selected markers clear of both panels and offer overlapping stages', async ({ page }) => {
     test.setTimeout(60_000);
     await page.setViewportSize({ width: 1016, height: 680 });

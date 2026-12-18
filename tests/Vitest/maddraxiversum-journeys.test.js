@@ -2,6 +2,7 @@ import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import L from 'leaflet';
 import http from '../../resources/js/http/client';
 import { filterJourneys, mountMapJourneys } from '../../resources/js/maddraxiversum-journeys';
+import { journeyPosition, unwrapPath } from '../../resources/js/maddraxiversum-paths';
 import world from '../../resources/maps/maddraxiversum/journeys.json';
 
 vi.mock('../../resources/js/http/client', () => ({ default: { get: vi.fn() } }));
@@ -93,7 +94,9 @@ it('keeps filters in sync and hides the entire layer even after moving the map',
     mount();
     await tick();
     find('[data-journey-all]').click();
-    expect(document.querySelectorAll('[data-journey-cycles] :checked')).toHaveLength(4);
+    for (const group of document.querySelectorAll('[data-journey-cycles]')) {
+        expect([...group.querySelectorAll(':checked')].map(box => box.value)).toEqual(['1', '2', '3', '4']);
+    }
     expect(markers()).toContain(28);
     find('[data-journey-none]').click();
     expect(markers()).toHaveLength(0);
@@ -106,6 +109,145 @@ it('keeps filters in sync and hides the entire layer even after moving the map',
     expect(find('.journey-marker, .journey-hit')).toBeNull();
     expect(find('[data-journey-view]').hidden).toBe(true);
     expect(JSON.parse(localStorage.getItem('omxfc.maddraxiversum.journeys'))).toMatchObject({ enabled: false, cycles: [2] });
+});
+
+it('shows only the selected cycles and keeps novels without a map point in the list', async () => {
+    localStorage.setItem('omxfc.maddraxiversum.journeys', '{"cycles":[3]}');
+    const fog = mount();
+    fog(false);
+    await tick();
+    const list = () => [...document.querySelectorAll('[data-journey-books] button')];
+    find('[data-journey-list]').click();
+    expect(list()).toHaveLength(25);
+    expect(markers()).not.toContain(51);
+    const center = map.getCenter();
+    const orbit = list().find(button => button.textContent.includes('Im Orbit'));
+    expect(orbit.textContent).toContain('ohne Kartenpunkt');
+    orbit.click();
+    expect(map.getCenter()).toEqual(center);
+    expect(find('[data-field="title"]').textContent).toBe('Im Orbit');
+    find('#journey-filters input[value="4"]').click();
+    expect(find('.journey-views [aria-current]').textContent).toBe('Weltreise');
+    find('[data-journey-list]').click();
+    expect(list()).toHaveLength(50);
+    find('#journey-chooser input[value="3"]').click();
+    find('[data-journey-list]').click();
+    expect(list()).toHaveLength(25);
+    expect(list()[0].textContent).toContain('Im Bergwerk der Mutanten');
+    find('[value="aruula"]').click();
+    map.setZoom(5);
+    expect(markers()).not.toContain(82);
+    expect(markers()).toContain(79);
+    find('[value="matt"]').click();
+    expect(markers()).toContain(82);
+    expect(markers()).not.toContain(84);
+});
+
+it('uses the short crossing for MX 73 in the world view and when locating the stage', async () => {
+    const leg = world.legs.find(item => item.book === 73);
+    expect(unwrapPath(leg.path)).toEqual([[66, -174], [65, -208], [64.5, -213.5]]);
+    expect(unwrapPath(leg.path, 170)).toEqual([[66, 186], [65, 152], [64.5, 146.5]]);
+    localStorage.setItem('omxfc.maddraxiversum.journeys', '{"cycles":[3,4]}');
+    const fog = mount();
+    fog(false);
+    await tick();
+    const midpoint = map.unproject(journeyPosition(map, leg, 5), 5).wrap();
+    expect(Math.abs(midpoint.lng)).toBeGreaterThan(160);
+    let paths;
+    map.on('journeychange', e => { if (e.paths) paths = e.paths; });
+    map.setView([65, 179], 4);
+    const path = paths[world.legs.filter(item => item.cycle >= 3).indexOf(leg)];
+    expect(Math.abs(path[1].x - path[0].x)).toBeLessThan(400);
+});
+
+it('keeps MX 73, its marker and MX 75 connected after panning the 1440px map to 20°E', async () => {
+    localStorage.setItem('omxfc.maddraxiversum.journeys', '{"cycles":[3,4]}');
+    let paths;
+    map.on('journeychange', e => { if (e.paths) paths = e.paths; });
+    const fog = mount();
+    fog(false);
+    await tick();
+    map.setView([55, 0], 2);
+    map.panTo([55, 20], { animate: false });
+
+    const anchors = [...document.querySelectorAll('[data-novel="73"]')].map(marker =>
+        L.point(parseFloat(marker.style.left), parseFloat(marker.style.top)));
+    expect(anchors).toHaveLength(2);
+    for (const longitude of [-213.5, 146.5]) {
+        const junction = map.latLngToContainerPoint([64.5, longitude]);
+        expect(paths.some(path => path.at(-1).equals(junction))).toBe(true);
+        expect(paths.some(path => path[0].equals(junction))).toBe(true);
+        expect(anchors).toContainEqual(junction);
+    }
+
+    map.panTo([55, -145], { animate: false });
+    expect(document.querySelectorAll('[data-novel="73"]')).toHaveLength(1);
+});
+
+it.each([936, 1440])('keeps the return to Britana beside Eurasia in the %ipx world overview', async width => {
+    vi.spyOn(map, 'getSize').mockImplementation(() => L.point(width, 630));
+    localStorage.setItem('omxfc.maddraxiversum.journeys', '{"cycles":[3,4]}');
+    let paths;
+    map.on('journeychange', e => { if (e.paths) paths = e.paths; });
+    const fog = mount();
+    fog(false);
+    await tick();
+    // Sehr kurze Etappen können bei kleinem Zoom auf einen Pixel zusammenfallen.
+    const xs = paths.flat().map(point => point.x);
+    expect(Math.max(...xs)).toBeLessThan(width - 290);
+    expect(Math.min(...xs)).toBeGreaterThan(0);
+    expect(paths.at(-1).at(-1).x).toBeCloseTo(Math.min(...xs), -1);
+    expect(find('.journey-inset').hidden).toBe(false);
+    const lake = [...find('.journey-views').children].find(button => button.textContent === 'Kratersee');
+    lake.click();
+    expect(find('.journey-inset').hidden).toBe(true);
+});
+
+it('separates the two flights to the bear lake only in the combined figure view', async () => {
+    const legs = world.legs.filter(leg => leg.book === 66);
+    http.get.mockResolvedValue({ data: { ...world, legs } });
+    localStorage.setItem('omxfc.maddraxiversum.journeys', '{"cycles":[3]}');
+    const fog = mount();
+    fog(false);
+    await tick();
+    const hits = () => [...document.querySelectorAll('.journey-hit')].map(n => n.getAttribute('d'));
+    expect(hits()).toHaveLength(2);
+    expect(hits()[0]).not.toEqual(hits()[1]);
+    find('[value="matt"]').click();
+    expect(hits()).toHaveLength(1);
+    const matt = hits()[0];
+    find('[value="aruula"]').click();
+    expect(hits()).toEqual([matt]);
+});
+
+it('keeps MX 84 visibly estimated even with the transport legend disabled', async () => {
+    localStorage.setItem('omxfc.maddraxiversum.journeys', '{"cycles":[4],"transport":false}');
+    const fog = mount();
+    fog(false);
+    await tick();
+    expect(find('.journey-estimate').textContent).toContain('geschätzt');
+    find('.journey-estimate').click();
+    expect(find('[data-field="title"]').textContent).toBe('Flucht durch die Taiga');
+    expect(find('[data-novel="84"]')).toBeNull();
+    fog(true);
+    expect(find('.journey-estimate')).toBeNull();
+    expect(find('.journey-views').childElementCount).toBe(0);
+});
+
+it('keeps the estimated Taiga route above its mobile report without zooming in', async () => {
+    vi.spyOn(map, 'getSize').mockImplementation(() => L.point(360, 630));
+    find('[data-map-controls]').getBoundingClientRect = () => ({ bottom: 150 });
+    find('[data-journey-card]').getBoundingClientRect = () => ({ top: 260 });
+    localStorage.setItem('omxfc.maddraxiversum.journeys', '{"cycles":[4]}');
+    const fog = mount();
+    fog(false);
+    await tick();
+    const zoom = map.getZoom();
+    find('.journey-estimate').click();
+    const leg = world.legs.find(item => item.book === 84);
+    const middle = map.unproject(journeyPosition(map, leg, zoom), zoom);
+    expect(map.getZoom()).toBe(zoom);
+    expect(Math.abs(map.latLngToContainerPoint(middle).y - 205)).toBeLessThanOrEqual(1);
 });
 
 it('centres the selected marker between the measured card and filters, including the novel offset', async () => {
