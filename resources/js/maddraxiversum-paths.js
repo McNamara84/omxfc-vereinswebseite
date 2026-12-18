@@ -56,6 +56,35 @@ export function journeyPadding({ x, y }) {
     };
 }
 
+function projectJourneys(map, size, { legs, books, fog }) {
+    const { paddingTopLeft, paddingBottomRight } = journeyPadding(size);
+    const centerX = (size.x + paddingTopLeft[0] - paddingBottomRight[0]) / 2;
+    const center = map.containerPointToLatLng([centerX, size.y / 2]).lng;
+    const project = path => (fog ? path : unwrapPath(path, center)).map(point => map.latLngToContainerPoint(point));
+    const routes = legs.map(leg => ({ leg, points: project(leg.path) }));
+    const locations = books.filter(book => book.point).map(book => ({ book, points: project([book.point]) }));
+
+    // Solange alle Etappen in dieselbe Weltkopie passen, genügt eine Darstellung.
+    // Endet ein Weg jenseits ihres Randes, beginnt der Anschluss auf der anderen Seite.
+    const width = map.getPixelWorldBounds().getSize().x;
+    if (fog || !routes.some(({ points }) => points.some(p => Math.abs(p.x - centerX) >= width / 2))) {
+        return { routes, locations };
+    }
+
+    // Am Übergang alle sichtbaren Kopien zeichnen, auch bei mehr als einer Welt im Bild.
+    function copies(item) {
+        const { min, max } = L.bounds(item.points);
+        const first = Math.ceil(-max.x / width);
+        const last = Math.floor((size.x - min.x) / width);
+        const visible = [];
+        for (let i = first; i <= last; i++) {
+            visible.push(i === 0 ? item : { ...item, points: item.points.map(p => p.add([i * width, 0])) });
+        }
+        return visible;
+    }
+    return { routes: routes.flatMap(copies), locations: locations.flatMap(copies) };
+}
+
 export function journeyPosition(map, item, zoom) {
     const points = unwrapPath(item.point ? [item.point] : item.path, map.getCenter().lng);
     if (item.point) return map.project(points[0], zoom).add(item.offset ?? [0, 0]);
@@ -175,13 +204,11 @@ export function createJourneyLayer(map, icons, select, chooseStages, signal) {
         overlay.replaceChildren();
         overlay.hidden = !state;
         if (!state) return;
-        const { books, legs, selected, transport, figure, fog } = state;
+        const { selected, transport, figure } = state;
         const zoom = map.getZoom();
         const scale = zoom >= 5 ? 1 : zoom >= 3 ? 0.8 : 0.6;
         const size = map.getSize();
-        const { paddingTopLeft, paddingBottomRight } = journeyPadding(size);
-        const center = map.containerPointToLatLng([(size.x + paddingTopLeft[0] - paddingBottomRight[0]) / 2, size.y / 2]).lng;
-        const project = path => (fog ? path : unwrapPath(path, center)).map(point => map.latLngToContainerPoint(point));
+        const { routes, locations } = projectJourneys(map, size, state);
         L.DomUtil.setPosition(overlay, map.containerPointToLayerPoint([0, 0]));
         const svg = document.createElementNS(ns, 'svg');
         svg.setAttribute('width', size.x);
@@ -193,8 +220,8 @@ export function createJourneyLayer(map, icons, select, chooseStages, signal) {
         const paths = [];
         const occupied = [];
         const reserve = placement(occupied);
-        for (const leg of legs) {
-            const points = separate(project(leg.path), figure === 'both' && leg.offset ? leg.offset * scale : 0);
+        for (const { leg, points: projected } of routes) {
+            const points = separate(projected, figure === 'both' && leg.offset ? leg.offset * scale : 0);
             const route = measure(points);
             if (!route.length) continue;
             paths.push(points);
@@ -227,10 +254,8 @@ export function createJourneyLayer(map, icons, select, chooseStages, signal) {
         });
 
         const places = [];
-        const priority = book => book.number === selected ? 0 : book.who === 'other' ? 2 : 1;
-        for (const book of [...books].sort((a, b) => priority(a) - priority(b))) {
-            if (!book.point) continue;
-            const [anchor] = project([book.point]);
+        const priority = ({ book }) => book.number === selected ? 0 : book.who === 'other' ? 2 : 1;
+        for (const { book, points: [anchor] } of locations.sort((a, b) => priority(a) - priority(b))) {
             const active = selected === book.number;
             if (zoom <= 3 && !active && !book.atlas) continue;
             const p = markerPosition(anchor, reserve, zoom, active, book);

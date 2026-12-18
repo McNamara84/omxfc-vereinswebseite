@@ -160,6 +160,30 @@ it('uses the short crossing for MX 73 in the world view and when locating the st
     expect(Math.abs(path[1].x - path[0].x)).toBeLessThan(400);
 });
 
+it('keeps MX 73, its marker and MX 75 connected after panning the 1440px map to 20°E', async () => {
+    localStorage.setItem('omxfc.maddraxiversum.journeys', '{"cycles":[3,4]}');
+    let paths;
+    map.on('journeychange', e => { if (e.paths) paths = e.paths; });
+    const fog = mount();
+    fog(false);
+    await tick();
+    map.setView([55, 0], 2);
+    map.panTo([55, 20], { animate: false });
+
+    const anchors = [...document.querySelectorAll('[data-novel="73"]')].map(marker =>
+        L.point(parseFloat(marker.style.left), parseFloat(marker.style.top)));
+    expect(anchors).toHaveLength(2);
+    for (const longitude of [-213.5, 146.5]) {
+        const junction = map.latLngToContainerPoint([64.5, longitude]);
+        expect(paths.some(path => path.at(-1).equals(junction))).toBe(true);
+        expect(paths.some(path => path[0].equals(junction))).toBe(true);
+        expect(anchors).toContainEqual(junction);
+    }
+
+    map.panTo([55, -145], { animate: false });
+    expect(document.querySelectorAll('[data-novel="73"]')).toHaveLength(1);
+});
+
 it.each([936, 1440])('keeps the return to Britana beside Eurasia in the %ipx world overview', async width => {
     vi.spyOn(map, 'getSize').mockImplementation(() => L.point(width, 630));
     localStorage.setItem('omxfc.maddraxiversum.journeys', '{"cycles":[3,4]}');

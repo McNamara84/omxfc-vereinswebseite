@@ -12,7 +12,7 @@ Ohne Nebel gibt es für Zyklus 3 die Ausschnitte „Expedition“ und „Bärens
 
 - **MX 51** bleibt im Orbit. Die Übersicht zeigt Canaral → ISS → Amarillo separat. Es gibt keine Verbindungslinie auf der Erde.
 - **MX 66 und 95** zeigen die Wege von Matt und Aruula in der gemeinsamen Ansicht leicht versetzt. Die Endpunkte bleiben erhalten. Bei der Auswahl einer einzelnen Figur entfällt der Versatz.
-- **MX 73** führt vom Lager der Ostmänner westwärts über die Kolyma. Beim Zeichnen und beim Beschneiden am Nebel zählt der kurze Weg über den 180. Längengrad.
+- **MX 73** führt vom Lager der Ostmänner westwärts über die Kolyma. Beim Zeichnen und beim Beschneiden am Nebel zählt der kurze Weg über den 180. Längengrad. Sind die Sireenen-Felsen beim Verschieben der Weltkarte an beiden Rändern zu sehen, treffen dort jeweils die Etappen aus MX 73 und MX 75 am selben Romanmarker aufeinander.
 - **MX 75 und 83** verwenden Uferlagen auf den vorhandenen Kacheln. Die Kristallfestung bei Jakutsk (62,0° N, 129,7° O) und das Ziel von Matts Tauchfahrt (57,5° N, 120,0° O) behalten ihre Planpositionen.
 - **MX 84** zeigt eine grob geschätzte Fahrt im ARET von den Bruthöhlen um das Nordufer durch die Taiga zur Bahnlinie aus MX 85. Die goldene Linie bleibt auch bei ausgeblendeten Transportmitteln gestrichelt. Bei ausreichendem Platz erscheint daneben der anklickbare Hinweis „MX 84 geschätzt“. Die Zwischenpunkte dienen nur der Linienführung. Der Roman bleibt ohne festen Kartenpunkt.
 
