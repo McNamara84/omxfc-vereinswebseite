@@ -45,6 +45,8 @@ test('index shows map when user has unlocked reward', function (): void {
         ->assertSee('data-maddraxiversum-labels checked', false)
         ->assertDontSee('Relief 2556')
         ->assertSee('data-maddraxiversum-journeys checked', false)
+        ->assertDontSee('data-journey-view')
+        ->assertDontSee('Atlantikübersicht')
         ->assertSee('data-journeys-url="'.route('maddraxiversum.journeys', 'ittalya').'"', false)
         ->assertDontSee('data-world-journeys-url')
         ->assertSee('data-labels-url="'.route('maddraxiversum.labels', 'ittalya').'"', false)
@@ -69,8 +71,8 @@ test('the Maddraxiversum base map has a complete set of 256 pixel PNG tiles', fu
     }
 });
 
-test('the Ittalya detail catalogue covers every zoom through 12 and references private map blocks', function (): void {
-    $directory = resource_path('maps/maddraxiversum/ittalya');
+test('each detail catalogue covers every zoom through 12 and references private map blocks', function (string $region): void {
+    $directory = resource_path("maps/maddraxiversum/{$region}");
     $coverage = json_decode(file_get_contents($directory.'/coverage.json'), true, flags: JSON_THROW_ON_ERROR);
     expect(array_keys($coverage))->toBe(range(7, 12));
     foreach ($coverage as $z => $rows) {
@@ -88,28 +90,50 @@ test('the Ittalya detail catalogue covers every zoom through 12 and references p
             $this->assertSame([1024, 1024, IMAGETYPE_WEBP], array_slice(getimagesize($path), 0, 3), $path);
         }
     }
-});
+})->with(['ittalya', 'suizza']);
 
-test('all six detail levels return the right 256 pixel crop under the fog', function (): void {
+test('all six detail levels return the right 256 pixel crop under the fog', function (string $region, array $samples): void {
     $this->actingAs($this->actingMember('Ehrenmitglied'));
-    foreach ([
-        // Vesuv in allen sechs Stufen, danach Rooma, Saadina, Zilija und die kleinen Inseln.
-        [7, 69, 48, 33, 19], [8, 138, 96, 66, 38], [9, 276, 192, 132, 76],
-        [10, 553, 384, 8, 153], [11, 1106, 769, 17, 50], [12, 2212, 1538, 34, 100],
-        [12, 2190, 1522, 8, 74], [12, 2153, 1550, 208, 169], [12, 2209, 1585, 144, 253],
-        [12, 2184, 1597, 107, 33], [12, 2191, 1615, 92, 79],
-    ] as [$z, $x, $y, $u, $v]) {
+    foreach ($samples as [$z, $x, $y, $u, $v]) {
         $response = $this->get("/maddraxiversum/karte/ittalya/{$z}/{$x}/{$y}")->assertOk()
             ->assertHeader('Content-Type', 'image/png');
         expect($response->headers->get('Cache-Control'))->toContain('private', 'no-store');
         $tile = imagecreatefromstring($response->streamedContent());
-        $block = imagecreatefromwebp(resource_path("maps/maddraxiversum/ittalya/{$z}/".intdiv($x, 4).'/'.intdiv($y, 4).'.webp'));
+        $block = imagecreatefromwebp(resource_path("maps/maddraxiversum/{$region}/{$z}/".intdiv($x, 4).'/'.intdiv($y, 4).'.webp'));
         $pixel = imagecolorat($tile, $u, $v);
         expect([imagesx($tile), imagesy($tile)])->toBe([256, 256])
             ->and($pixel)->toBeGreaterThan(0)->toBeLessThan(1 << 24)
             ->and($pixel)->toBe(imagecolorat($block, ($x % 4) * 256 + $u, ($y % 4) * 256 + $v));
     }
-    $this->get('/maddraxiversum/karte/welt/12/2212/1538')->assertForbidden();
+    $this->get("/maddraxiversum/karte/welt/{$z}/{$x}/{$y}")->assertForbidden();
+})->with([
+    'Vesuv, Rooma, Saadina, Zilija und die kleinen Inseln' => ['ittalya', [
+        [7, 69, 48, 33, 19], [8, 138, 96, 66, 38], [9, 276, 192, 132, 76],
+        [10, 553, 384, 8, 153], [11, 1106, 769, 17, 50], [12, 2212, 1538, 34, 100],
+        [12, 2190, 1522, 8, 74], [12, 2153, 1550, 208, 169], [12, 2209, 1585, 144, 253],
+        [12, 2184, 1597, 107, 33], [12, 2191, 1615, 92, 79],
+    ]],
+    'Zürichsee, Kleines Meer, Eisgebirge und Großer Fluss' => ['suizza', [
+        [7, 67, 44, 11, 216], [8, 134, 89, 23, 176], [9, 268, 179, 46, 96],
+        [10, 536, 358, 92, 193], [11, 1072, 717, 184, 130], [12, 2145, 1435, 112, 5],
+        [12, 2122, 1450, 11, 45], [12, 2139, 1448, 136, 223], [12, 2141, 1430, 143, 133],
+    ]],
+]);
+
+test('a shared Alpine tile preserves both regions and blends the transparent border', function (): void {
+    $admin = $this->actingMember('Admin');
+    $this->purchaseMaddraxiversumReward($admin);
+    $response = $this->actingAs($admin)->get('/maddraxiversum/karte/welt/12/2138/1455')->assertOk();
+    $tile = imagecreatefromstring($response->streamedContent());
+    $suizza = imagecreatefromwebp(resource_path('maps/maddraxiversum/suizza/12/534/363.webp'));
+    $ittalya = imagecreatefromwebp(resource_path('maps/maddraxiversum/ittalya/12/534/363.webp'));
+    $edge = imagecolorat($tile, 244, 128);
+
+    expect(imagecolorat($tile, 128, 128))->toBe(imagecolorat($suizza, 512 + 128, 768 + 128))
+        ->and(imagecolorat($tile, 245, 150))->toBe(imagecolorat($ittalya, 512 + 245, 768 + 150))
+        ->and($edge >> 24)->toBe(0)
+        ->and($edge)->not->toBe(imagecolorat($suizza, 512 + 244, 768 + 128))
+        ->and($edge)->not->toBe(imagecolorat($ittalya, 512 + 244, 768 + 128) & 0xFFFFFF);
 });
 
 test('the detail layer respects the fog at the coast while the world layer blends into the base map', function (): void {
@@ -299,7 +323,10 @@ test('the world label catalogue follows the approved zoom ranges and Meeraka sel
         $names = array_column($labels, 'name');
         expect(array_unique($names))->toBe($names);
         if ($zoom > 6) {
-            expect($names)->toContain('Vesuv', 'Gaadasee', 'Großer Strom')
+            expect($names)->toContain('Vesuv', 'Gaadasee', 'Großer Strom', 'Bodensee', 'Kleines Meer')
+                ->and(in_array('Suizza', $names, true))->toBe($zoom <= 10)
+                ->and(in_array('Zürichsee', $names, true))->toBe($zoom >= 8)
+                ->and(in_array('Großer Fluss', $names, true))->toBe($zoom >= 9)
                 ->and(in_array('Eisgebirge', $names, true))->toBe($zoom <= 10)
                 ->and(in_array('Saadina', $names, true))->toBe($zoom <= 9);
 
@@ -329,7 +356,8 @@ test('labels with fog must fit completely including their margins', function ():
         ->and(array_column($levels[5], 'name'))->toContain('Nordsee', 'Doyzland', 'Ittalya')
         ->and(array_column($levels[6], 'name'))->toContain('Beljeq', 'Suizza', 'Ärmelkanal', 'Apenninen', 'Vesuv', 'Lorly')
         ->and(array_column($levels[7], 'name'))->toContain('Saadina', 'Zilija', 'Vesuv')->not->toContain('Midmeer', 'Aadrya')
-        ->and(array_column($levels[12], 'name'))->toContain('Vesuv', 'Großer Strom', 'Gaadasee');
+        ->and(array_column($levels[9], 'name'))->toContain('Suizza', 'Eisgebirge', 'Zürichsee', 'Kleines Meer')
+        ->and(array_column($levels[12], 'name'))->toContain('Vesuv', 'Großer Strom', 'Gaadasee', 'Zürichsee', 'Großer Fluss', 'Bodensee');
     $mountains = array_column($levels[6], null, 'name');
     expect($mountains['Eisgebirge'])->toMatchArray(['size' => 15, 'angle' => -20])
         ->not->toHaveKey('compact')

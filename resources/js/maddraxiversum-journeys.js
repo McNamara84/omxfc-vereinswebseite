@@ -61,14 +61,6 @@ export function mountMapJourneys(root, map, cityToggle, signal) {
     const list = find('#journey-list');
     const listButton = find('[data-journey-list]');
     const stagesButton = find('[data-journey-stages]');
-    const view = find('[data-journey-view]');
-    const views = element('nav', '');
-    views.className = 'journey-panel journey-views';
-    views.setAttribute('aria-label', 'Kartenausschnitte');
-    const inset = element('button', '');
-    inset.className = 'journey-panel journey-inset';
-    inset.type = 'button';
-    view.after(views, inset);
     const radio = [...controls.querySelectorAll('[name="journey-figure"]')];
     const cycleGroups = [...container.querySelectorAll('[data-journey-cycles]')];
     const saved = preferences();
@@ -109,21 +101,9 @@ export function mountMapJourneys(root, map, cityToggle, signal) {
         legend.hidden = !transport.checked || !showKey;
         foldLegend.hidden = !transport.checked;
         foldLegend.setAttribute('aria-expanded', String(!legend.hidden));
-        const blocked = !toggle.checked || (mobile() && (!filters.hidden || !card.hidden || !list.hidden));
-        view.hidden = blocked || views.childElementCount > 0;
-        views.hidden = blocked || !views.childElementCount;
-        inset.hidden = views.hidden || !card.hidden || !list.hidden || mobile()
-            || !views.querySelector('[aria-current][data-inset]');
         listButton.setAttribute('aria-expanded', String(!list.hidden && listMode === 'books'));
         stagesButton.setAttribute('aria-expanded', String(!list.hidden && listMode === 'stages'));
         map.fire('journeychange');
-    }
-
-    function setViewButton() {
-        const overview = map.getZoom() < 5;
-        view.querySelector('span').textContent = overview ? 'Euree im Detail' : 'Atlantikübersicht';
-        view.querySelector('img').src = icons + (overview ? '/map.svg' : '/globe.svg');
-        layout();
     }
 
     function focusView(overview) {
@@ -138,55 +118,19 @@ export function mountMapJourneys(root, map, cityToggle, signal) {
         }
     }
 
-    function focusRoute(area) {
+    function focusRoute() {
         const { books, legs } = filterJourneys(catalog, cycles, figure);
-        const points = area
-            ? unwrapPath(legs.filter(leg => leg.book >= area.start && leg.book <= area.end).flatMap(leg => leg.path))
-            : [...books.filter(book => book.point).map(book => book.point), ...legs.flatMap(leg => leg.path)];
+        // Mit Nebel nur freigegebene Abschnitte einpassen. Ohne Nebel folgen
+        // Expedition und Kratersee über die Datumsgrenze derselben Weltkopie.
+        const points = fog
+            ? [...books.filter(book => book.point).map(book => book.point), ...legs.flatMap(leg => leg.path)]
+            : unwrapPath(legs.filter(leg => leg.cycle === 3 || leg.cycle === 4).flatMap(leg => leg.path));
         if (!points.length) return;
+        const both = cycles.includes(3) && cycles.includes(4);
         map.fitBounds(points, {
-            animate: false, maxZoom: area?.zoom ?? 5,
+            animate: false, maxZoom: fog ? 5 : both ? 3 : 4,
             ...journeyPadding(map.getSize()),
         });
-    }
-
-    function clearView() {
-        views.querySelector('[aria-current]')?.removeAttribute('aria-current');
-        inset.hidden = true;
-    }
-
-    function updateViews(recenter) {
-        views.replaceChildren();
-        inset.replaceChildren();
-        inset.onclick = null;
-        const areas = fog ? [] : catalog.views?.filter(area => area.cycles.every(c => cycles.includes(c))) ?? [];
-        const extra = !fog && filterJourneys(catalog, cycles, figure).books.find(book => book.inset);
-        for (const area of areas) {
-            const button = element('button', area.name);
-            button.type = 'button';
-            if (extra && area.start <= extra.number && area.end >= extra.number) button.dataset.inset = '';
-            button.addEventListener('click', () => {
-                closeDetails();
-                focusRoute(area);
-                clearView();
-                button.setAttribute('aria-current', 'location');
-                render();
-            });
-            views.append(button);
-        }
-        if (extra) {
-            const arrow = element('img', '');
-            arrow.alt = '';
-            arrow.src = icons + '/orbit-next.svg';
-            const title = element('span', 'MX ' + extra.number + '   /   ' + extra.title);
-            title.append(arrow);
-            inset.append(title, element('strong', extra.inset), element('span', 'Im Orbit ohne Bodenroute'));
-            inset.onclick = () => select(extra);
-        }
-        if (recenter) {
-            focusRoute(areas[0]);
-            views.firstElementChild?.setAttribute('aria-current', 'location');
-        }
     }
 
     function render() {
@@ -293,7 +237,7 @@ export function mountMapJourneys(root, map, cityToggle, signal) {
         }
         if (catalog) {
             const newArea = cycles.includes(3) || cycles.includes(4);
-            if (regionChanged) updateViews(newArea);
+            if (newArea && regionChanged) focusRoute();
             if (!newArea && cycles.length && (regionChanged || showAtlantic)) focusView(cycles.includes(2));
         }
         persist();
@@ -305,9 +249,6 @@ export function mountMapJourneys(root, map, cityToggle, signal) {
         closeDetails();
         // Beim Nebelwechsel auch zuvor geladene, eingeklappte Inhalte entfernen.
         find('[data-journey-books]').replaceChildren();
-        views.replaceChildren();
-        inset.replaceChildren();
-        inset.onclick = null;
         for (const field of card.querySelectorAll('[data-field]')) field.textContent = '';
         status.textContent = '';
         catalog = undefined;
@@ -349,7 +290,7 @@ export function mountMapJourneys(root, map, cityToggle, signal) {
             const parents = cycle.available ? cycleGroups : [pendingCycles];
             for (const parent of parents) parent.append(cycleRow(cycle, i + 1, cycles.includes(i + 1)));
         });
-        updateViews((!initial || !interacted) && (cycles.includes(3) || cycles.includes(4)));
+        if ((!initial || !interacted) && (cycles.includes(3) || cycles.includes(4))) focusRoute();
         const start = initial && !interacted && cycles.length === 1 && cycles[0] === 1 && figure === 'both'
             && catalog.books.find(book => book.number === 21);
         if (start && map.getZoom() === 5 && map.getSize().y >= 580 && map.getBounds().contains(start.point)) {
@@ -405,29 +346,17 @@ export function mountMapJourneys(root, map, cityToggle, signal) {
     on(container, 'keydown', event => {
         if (event.key === 'Escape' && !chooser.open && (!card.hidden || !list.hidden)) dismiss();
     });
-    on(view, 'click', () => {
-        closeDetails();
-        focusView(map.getZoom() >= 5);
-        render();
-    });
     function resize() {
         expanded = !mobile();
         layout();
     }
-    map.on('movestart', clearView);
-    map.on('zoomend', setViewButton);
     map.on('resize', resize);
     signal.addEventListener('abort', () => {
         request?.abort();
         if (chooser.open) chooser.close();
-        views.remove();
-        inset.remove();
-        map.off('movestart', clearView);
-        map.off('zoomend', setViewButton);
         map.off('resize', resize);
     }, { once: true });
     if (toggle.checked && cycles.length) focusView(cycles.includes(2));
-    setViewButton();
     refresh(true);
     return active => {
         fog = active;

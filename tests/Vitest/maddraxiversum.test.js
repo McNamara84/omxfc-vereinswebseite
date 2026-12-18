@@ -146,7 +146,7 @@ describe('Maddraxiversum lifecycle', () => {
         mocks.map.on.mock.calls.find(([event]) => event === 'zoomend')[1]();
         expect(mocks.map.removeLayer).toHaveBeenCalledWith(mocks.cluster);
     });
-    it('loads Ittalya above the world map and skips gaps in the detail coverage', async () => {
+    it('loads Ittalya and Suizza above the world map and skips gaps in the detail coverage', async () => {
         mount(); await tick();
         const [url, options] = mocks.leaflet.tileLayer.mock.calls[1];
         expect(url).toContain('/ittalya/');
@@ -160,10 +160,12 @@ describe('Maddraxiversum lifecycle', () => {
         mocks.map.getZoom.mockReturnValue(5);
         expect(scale.getContainer().hidden).toBe(false);
         const details = mocks.leaflet.tileLayer.mock.results[1].value;
-        for (let z = 7; z <= 12; z++) {
-            const x = 2212 >> (12 - z);
-            const y = 1538 >> (12 - z);
-            expect(details.createTile({ z, x, y })).toBe(`/maddraxiversum/karte/ittalya/${z}/${x}/${y}`);
+        for (const [column, row] of [[2212, 1538], [2145, 1435], [2116, 1454], [2152, 1429]]) {
+            for (let z = 7; z <= 12; z++) {
+                const x = column >> (12 - z);
+                const y = row >> (12 - z);
+                expect(details.createTile({ z, x, y })).toBe(`/maddraxiversum/karte/ittalya/${z}/${x}/${y}`);
+            }
         }
         const done = vi.fn();
         const gap = details.createTile({ z: 12, x: 2180, y: 1538 }, done);

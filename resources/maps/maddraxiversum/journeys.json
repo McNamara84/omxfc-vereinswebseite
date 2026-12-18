@@ -21,14 +21,6 @@
         {"name": "Amraka", "start": 600, "end": 649, "available": false},
         {"name": "Weltrat", "start": 650, "end": null, "available": false}
     ],
-    "views": [
-        {"name": "Weltreise", "cycles": [3,4], "start": 50, "end": 99, "zoom": 3},
-        {"name": "Expedition", "cycles": [3], "start": 50, "end": 73, "zoom": 4},
-        {"name": "Bärensee", "cycles": [3], "start": 65, "end": 69, "zoom": 5},
-        {"name": "Kratersee", "cycles": [4], "start": 75, "end": 99, "zoom": 4},
-        {"name": "Tauchfahrt", "cycles": [4], "start": 75, "end": 83, "zoom": 5},
-        {"name": "Britana", "cycles": [4], "start": 95, "end": 99, "zoom": 6}
-    ],
     "fogDescriptions": {
         "32": {"body": "Die Hydriten bringen Matt auf einem Man’tan in ihre Hauptstadt Hykton."},
         "33": {"body": "Matt erreicht Drytor und das Wrack der KIEW."},
@@ -88,7 +80,7 @@
         {"number": 48, "cycle": 2, "who": "both", "title": "Cinemania", "place": "El’ay", "sub": "Arco Plaza", "body": "Vom Mount Wilson erreichen sie die Stadt und den Turm von Microware.", "via": "Flug auf Bellits", "point": [34.0508,-118.2578], "labelZoom": 5},
         {"number": 49, "cycle": 2, "who": "both", "title": "Der Android", "place": "Takeos Enklave", "sub": "San Fernando Valley · ±15 km", "body": "Die Reise führt ins San Fernando Valley. Der spätere Kurs nach Südosten lässt das genaue Ziel offen.", "via": "Takeos Gleiter", "point": [34.22,-118.55], "atlas": [2,53], "labelZoom": 6},
         {"number": 50, "cycle": 3, "who": "both", "title": "Die Mission", "place": "Canaral", "sub": "Floydaa · Dezember 2517", "body": "Der Gleiter des Weltrats bringt die Gruppe aus Waashton nach Canaral. Von hier startet die QUEEN VICTORIA zur ISS.", "via": "Gleiter und Shuttle", "point": [28.4889,-80.5778], "atlas": [1,16], "offset": [18,0], "labelZoom": 3},
-        {"number": 51, "cycle": 3, "who": "both", "title": "Im Orbit", "place": "ISS", "sub": "Erdorbit · ohne Bodenkoordinate", "body": "An Bord der ISS endet der Aufstieg. Für den Rückflug nimmt Matt Kurs auf Amarillo. Zwischen Start und Landung bleibt die Bodenkarte offen.", "via": "Shuttle", "point": null, "inset": "Canaral → ISS → Amarillo"},
+        {"number": 51, "cycle": 3, "who": "both", "title": "Im Orbit", "place": "ISS", "sub": "Canaral → ISS → Amarillo", "body": "An Bord der ISS endet der Aufstieg. Für den Rückflug nimmt Matt Kurs auf Amarillo. Zwischen Start und Landung bleibt die Bodenkarte offen.", "via": "Shuttle", "point": null},
         {"number": 52, "cycle": 3, "who": "other", "title": "Invasion der Toten", "place": "El’ay", "sub": "Aiko · Nebenhandlung", "body": "Aikos Handlung spielt in El’ay. Für Matt und Aruula ist hier kein eigener Weg eingetragen.", "via": "Nebenhandlung", "point": [34.0508,-118.2578], "offset": [-17,41], "labelZoom": 4},
         {"number": 53, "cycle": 3, "who": "both", "title": "Die Schlacht von El'ay", "place": "Amarillo", "sub": "Notlandung auf der I-40 · ±15 km", "body": "Westlich von Amarillo geht der QUEEN VICTORIA der Treibstoff aus. Cyborgs bringen die Gruppe zum Medical Science Center.", "via": "Shuttle und Gleiter", "point": [35.18,-102], "atlas": [0,14], "offset": [2,21], "labelZoom": 3},
         {"number": 54, "cycle": 3, "who": "both", "title": "Gabe und Fluch", "place": "Takeos Enklave", "sub": "San Fernando Valley · ±10 km", "body": "Nach dem Flug aus Texas bleibt die Gruppe bis Ende März in der Enklave. Aruula verliert vorübergehend ihre Gabe.", "via": "Großraumgleiter", "point": [34.22,-118.55], "atlas": [-6,25], "offset": [27,6], "labelZoom": 3},
