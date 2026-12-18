@@ -125,6 +125,37 @@ test('map labels remember their own switch and never reveal hidden names with fo
     await expect(meeraka).toHaveCount(0);
 });
 
+test('map labels switch ranges and summits together while the same relief tiles stay loaded', async ({ page }) => {
+    test.setTimeout(60_000);
+    await page.setViewportSize({ width: 1440, height: 1000 });
+    await login(page);
+    await page.goto('/maddraxiversum');
+    await ready(page, '[data-maddraxiversum-map]');
+    const labels = page.getByRole('checkbox', { name: 'Beschriftungen' });
+    const fog = page.getByRole('checkbox', { name: 'Kartennebel' });
+    const range = page.locator('#map .maddraxiversum-label--range').filter({ hasText: 'Eisgebirge' });
+    const peak = page.locator('#map .maddraxiversum-label--peak').filter({ hasText: 'Vesuv' });
+    await page.getByRole('checkbox', { name: 'Reiserouten' }).uncheck();
+    await expect(peak.locator('.volcano')).toBeVisible();
+    await expect(range).toHaveCount(0);
+    await fog.uncheck();
+    await expect(range).toBeVisible();
+    await expect(range).toHaveCSS('pointer-events', 'none');
+    await expect(peak).toBeVisible();
+    const tile = page.locator('#map .leaflet-tile-loaded[src*="/karte/welt/5/"]').first();
+    await expect(tile).toBeVisible();
+    const source = await tile.getAttribute('src');
+    await labels.uncheck();
+    await expect(page.locator('#map .maddraxiversum-label')).toHaveCount(0);
+    await expect(tile).toHaveAttribute('src', source);
+    await labels.check();
+    await expect(range).toBeVisible();
+    await expect(peak).toBeVisible();
+    await fog.check();
+    await expect(range).toHaveCount(0);
+    await expect(peak).toBeVisible();
+});
+
 test('journeys filter figures, transport and cycles and remove hidden novels immediately', async ({ page }) => {
     test.setTimeout(60_000);
     await page.setViewportSize({ width: 1440, height: 900 });

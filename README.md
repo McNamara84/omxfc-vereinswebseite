@@ -54,7 +54,7 @@ Offizielle Laravel-13-Anwendung für die Vereinswebseite des **Offizieller MADDR
 - **Maddrax-Charakter-Editor** mit wählbaren Regelquellen, gespeicherten Charakteren und PDF-Bögen.
 - **Meeting- und Kassenbuchmodule** zur Organisation von Vereinstreffen und Finanzverwaltung.
 - **Maddraxiversum-Minispiele** und weitere Community-Features (Cover-Bewertungen, Rezensionen, Romantausch, Hörbücher).
-- **Maddraxiversum-Weltkarte** mit [Regeln für Beschriftungen, Zoomstufen, Kartennebel und Namensquellen](docs/plans/maddraxiversum-beschriftungen-2556.md).
+- **Maddraxiversum-Weltkarte** mit [Regeln für Beschriftungen und Kartennebel](docs/plans/maddraxiversum-beschriftungen-2556.md) sowie [Relief, Gebirgszügen und Gipfeln der Erde 2556](docs/maddraxiversum-gebirge.md).
 - **[Reiserouten von Matt und Aruula](docs/maddraxiversum-reiserouten.md)** mit Romanliste, Transportmitteln und Filtern für die Zyklen Euree und Meeraka.
 
 ## Technologie-Stack
