@@ -2,6 +2,7 @@ import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import L from 'leaflet';
 import http from '../../resources/js/http/client';
 import { mountMapLabels } from '../../resources/js/maddraxiversum-labels';
+import { createJourneyLayer } from '../../resources/js/maddraxiversum-paths';
 
 vi.mock('../../resources/js/http/client', () => ({ default: { get: vi.fn() } }));
 
@@ -136,6 +137,35 @@ it('uses the compact range on narrow maps and protects both journey names and ro
     map.fire('journeychange', { paths: [] });
     await paint();
     expect(names()).toEqual(['Eisgebirge']);
+});
+
+it('keeps range and summit collisions aligned with the route before moveend', async () => {
+    http.get.mockResolvedValue(catalog(range('Eisgebirge'), { ...peak('Vesuv', 4), lat: -3 }));
+    const draw = createJourneyLayer(map, '', vi.fn(), vi.fn(), controller.signal);
+    mount();
+    draw({ books: [], legs: [{ who: 'both', path: [[0, -1], [0, 1]] }], fog: true });
+    await paint();
+    expect(names()).toEqual(['Vesuv']);
+
+    // Beim Ziehen rückt der Gipfel an die bisherige Bildschirmposition der Route.
+    const pane = map.getPane('mapPane');
+    const offset = map.latLngToContainerPoint([0, 0]).subtract(map.latLngToContainerPoint([-3, 4]));
+    L.DomUtil.setPosition(pane, offset);
+    map.fire('move');
+    map.fire('journeychange'); // Layoutänderung ohne neue Routengeometrie.
+    await paint();
+    expect(names()).toEqual(['Vesuv']);
+
+    map.fire('moveend');
+    await paint();
+    expect(names()).toEqual(['Vesuv']);
+    L.DomUtil.setPosition(pane, L.point(0, 0));
+    map.fire('move');
+    await paint();
+    expect(names()).toEqual(['Vesuv']);
+    draw(null);
+    await paint();
+    expect(names().sort()).toEqual(['Eisgebirge', 'Vesuv']);
 });
 
 it('leaves room beside tilted ranges but rejects a crossing name', async () => {

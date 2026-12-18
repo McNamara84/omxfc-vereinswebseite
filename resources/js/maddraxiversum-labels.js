@@ -52,16 +52,18 @@ function footprint(point, label) {
     });
 }
 
-function reserve(point, label, size, occupied, margin, paths) {
+function reserve(point, label, size, occupied, margin, routes) {
     const boxes = footprint(point, label);
     for (const { left, top, right, bottom } of boxes) {
         if (left < margin || top < margin || right + margin > size.x || bottom + margin > size.y) return false;
         if (occupied.some(box => right + margin > box.left && left - margin < box.right
             && bottom + margin > box.top && top - margin < box.bottom)) return false;
-        if (paths.length && (label.kind === 'range' || label.kind === 'peak')) {
+        if (routes && (label.kind === 'range' || label.kind === 'peak')) {
             const pad = margin + 4; // Halbe Breite der Routenkontur.
-            const area = L.bounds([left - pad, top - pad], [right + pad, bottom + pad]);
-            if (paths.some(path => path.some((p, i) => i && L.LineUtil.clipSegment(path[i - 1], p, area)))) return false;
+            // Das Prüfrechteck ins Koordinatensystem des mitbewegten Routen-SVG verschieben.
+            const { x, y } = routes.offset;
+            const area = L.bounds([left - x - pad, top - y - pad], [right - x + pad, bottom - y + pad]);
+            if (routes.paths.some(path => path.some((p, i) => i && L.LineUtil.clipSegment(path[i - 1], p, area)))) return false;
         }
     }
     occupied.push(...boxes);
@@ -114,7 +116,7 @@ export function mountMapLabels(root, map, toggle, signal) {
     const markers = new Map();
     let url = root.dataset.labelsUrl;
     let frame;
-    let paths = [];
+    let routeGeometry;
 
     try {
         toggle.checked = localStorage.getItem(preference) !== 'off';
@@ -138,6 +140,10 @@ export function mountMapLabels(root, map, toggle, signal) {
         const places = new Set([...root.querySelectorAll('.journey-name')].map(node => node.textContent));
         const size = map.getSize();
         const center = map.getCenter().lng;
+        const routes = routeGeometry && {
+            paths: routeGeometry.paths,
+            offset: map.layerPointToContainerPoint(routeGeometry.origin),
+        };
         const visible = new Set();
         for (const entry of labels) {
             const label = entry.compact && size.x <= 640 ? entry.compact : entry;
@@ -147,7 +153,7 @@ export function mountMapLabels(root, map, toggle, signal) {
                 ? label.lon + 360 * Math.round((center - label.lon) / 360)
                 : label.lon;
             const position = [label.lat, lon];
-            if (!reserve(map.latLngToContainerPoint(position), label, size, occupied, catalog.margin, paths)) continue;
+            if (!reserve(map.latLngToContainerPoint(position), label, size, occupied, catalog.margin, routes)) continue;
 
             visible.add(label);
             const marker = markers.get(label);
@@ -178,8 +184,11 @@ export function mountMapLabels(root, map, toggle, signal) {
         if (toggle.checked && frame === undefined) frame = requestAnimationFrame(render);
     }
 
-    function journeyChanged(event) {
-        paths = event.paths ?? paths;
+    function journeyChanged({ paths }) {
+        // Nur beim Neuzeichnen der Routen hat das SVG einen neuen Ursprung.
+        if (paths) {
+            routeGeometry = paths.length ? { paths, origin: map.containerPointToLayerPoint([0, 0]) } : null;
+        }
         schedule();
     }
 
