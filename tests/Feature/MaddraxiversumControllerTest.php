@@ -159,8 +159,8 @@ test('fog omits unlocated novels and keeps the crossing of the date line out of 
     $books = collect($response->json('books'))->whereIn('cycle', [3, 4]);
     expect($books->pluck('number')->all())->toBe([50, 74, 93, 95, 96, 97, 98, 99]);
     foreach (collect($response->json('legs'))->where('cycle', 3) as $leg) {
-        expect($leg)->not->toHaveKey('book');
-        expect(max(array_column($leg['path'], 0)))->toBeLessThan(39);
+        expect($leg)->not->toHaveKey('book')
+            ->and(max(array_column($leg['path'], 0)))->toBeLessThan(39);
     }
     expect((new MaddraxiversumFog)->visiblePaths([[66, -174], [65, 152], [64.5, 146.5]]))->toBe([]);
 });
