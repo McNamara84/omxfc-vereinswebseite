@@ -64,7 +64,7 @@ class MaddraxiversumController extends Controller
             // Nur die gefilterten Daten teilen. Bei Regeländerungen die Schlüsselversion erhöhen.
             $digest = hash('sha256', $catalog.$fog->fingerprint());
             $levels = Cache::remember(
-                'maddraxiversum.labels.fog.v1.'.MaddraxiversumFog::LABEL_MARGIN.'.'.$digest,
+                'maddraxiversum.labels.fog.v2.'.MaddraxiversumFog::LABEL_MARGIN.'.'.$digest,
                 now()->addWeek(),
                 fn (): array => $this->labelLevels($catalog, $fog),
             );
@@ -81,14 +81,59 @@ class MaddraxiversumController extends Controller
         $levels = [];
         foreach (json_decode($catalog, true, flags: JSON_THROW_ON_ERROR) as $zoom => $labels) {
             foreach ($labels as $label) {
-                $label['height'] = (int) ceil($label['size'] * 1.25);
-                if ($fog === null || $fog->revealsLabel($label['lat'], $label['lon'], $zoom, $label['width'], $label['height'])) {
-                    $levels[$zoom][] = $label;
+                // Im Nebel nur den westlichen, kompakten Anker des Eisgebirges ausliefern.
+                if (isset($label['compact'])) {
+                    $compact = array_replace($label, $label['compact']);
+                    unset($compact['compact']);
+                    if ($fog !== null) {
+                        $label = $compact;
+                    } else {
+                        $label['compact'] = $this->labelLayout($compact);
+                    }
                 }
+                $label = $this->labelLayout($label);
+                if ($fog !== null && ! $fog->revealsLabel(
+                    $label['lat'], $label['lon'], $zoom, $label['width'], $label['height'],
+                    $label['anchorX'] ?? null, $label['anchorY'] ?? null,
+                )) {
+                    continue;
+                }
+                if ($fog !== null && isset($label['diameter'])
+                    && ! $fog->revealsLabel($label['lat'], $label['lon'], $zoom, $label['diameter'], $label['diameter'])) {
+                    continue;
+                }
+                $levels[$zoom][] = $label;
             }
         }
 
         return $levels;
+    }
+
+    private function labelLayout(array $label): array
+    {
+        $width = $label['width'];
+        $height = (int) ceil($label['size'] * 1.25);
+        $label['height'] = $height;
+        if (isset($label['angle'])) {
+            // Für die Nebelprüfung zählt das gesamte Rechteck des gedrehten Schriftzugs.
+            $angle = deg2rad($label['angle']);
+            $cos = abs(cos($angle));
+            $sin = abs(sin($angle));
+            $label['textWidth'] = $width;
+            $label['width'] = (int) ceil($width * $cos + $height * $sin);
+            $label['height'] = (int) ceil($width * $sin + $height * $cos);
+        } elseif (($label['kind'] ?? null) === 'peak') {
+            // Der Punkt bleibt auf der Gipfelkoordinate. Nur der Text weicht aus.
+            $label['diameter'] = 12;
+            $label['height'] += isset($label['elevation']) ? 16 : 0;
+            [$label['anchorX'], $label['anchorY']] = match ($label['side'] ?? 'right') {
+                'left' => [$width + 10, intdiv($label['height'], 2)],
+                'below' => [intdiv($width, 2), -27],
+                default => [-10, intdiv($label['height'], 2)],
+            };
+        }
+
+        return $label;
     }
 
     public function journeys(Request $request, MaddraxiversumFog $fog, string $layer): JsonResponse

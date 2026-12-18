@@ -169,7 +169,7 @@ final readonly class MaddraxiversumFog
         $this->applyAt($tile, $size * (2 ** $zoom), $x * $size, $y * $size);
     }
 
-    public function revealsLabel(float $lat, float $lon, int $zoom, int $width, int $height): bool
+    public function revealsLabel(float $lat, float $lon, int $zoom, int $width, int $height, ?int $anchorX = null, ?int $anchorY = null): bool
     {
         if (! $this->contains($lat, $lon)) {
             return false;
@@ -177,8 +177,8 @@ final readonly class MaddraxiversumFog
 
         // Gleiche Pixelrundung und gleicher Anker wie beim Leaflet-Icon.
         $world = 256 << $zoom;
-        $left = (int) round($world * ($lon + 180) / 360) - intdiv($width, 2) - self::LABEL_MARGIN;
-        $top = (int) round($world * (1 - asinh(tan(deg2rad($lat))) / M_PI) / 2) - intdiv($height, 2) - self::LABEL_MARGIN;
+        $left = (int) round($world * ($lon + 180) / 360) - ($anchorX ?? intdiv($width, 2)) - self::LABEL_MARGIN;
+        $top = (int) round($world * (1 - asinh(tan(deg2rad($lat))) / M_PI) / 2) - ($anchorY ?? intdiv($height, 2)) - self::LABEL_MARGIN;
         $width += 2 * self::LABEL_MARGIN;
         $height += 2 * self::LABEL_MARGIN;
         $area = imagecreatetruecolor($width, $height);

@@ -37,6 +37,10 @@
     --label-outline: #102a30;
 }
 
+.maddraxiversum-label > div {
+    display: contents;
+}
+
 .maddraxiversum-label span {
     flex: none;
     white-space: nowrap;
@@ -56,4 +60,42 @@
     font-style: italic;
     font-weight: 500;
     --label-outline: #092e49;
+}
+
+.leaflet-marker-icon.maddraxiversum-label--range,
+.leaflet-marker-icon.maddraxiversum-label--peak {
+    --label-outline: #102e31;
+    color: #c7f9d7;
+    font-weight: 700;
+    text-shadow: 0 1px 2.6px #05141fa6;
+}
+
+.maddraxiversum-label--range span {
+    text-transform: uppercase;
+    -webkit-text-stroke-width: max(2.9px, 0.17em);
+}
+
+.leaflet-marker-icon.maddraxiversum-label--peak {
+    color: #fff1cf;
+}
+
+.maddraxiversum-label--peak small {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 16px;
+    letter-spacing: 0.5px;
+}
+
+.maddraxiversum-label--peak .mountain-point {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    border: 2px solid var(--label-outline);
+    border-radius: 50%;
+    background: currentColor;
+    box-shadow: 0 1px 2.6px #05141fa6;
+}
+
+.maddraxiversum-label--peak .volcano {
+    background: radial-gradient(circle, #753f26 2px, #ffd397 2px);
 }

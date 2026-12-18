@@ -42,6 +42,7 @@ test('index shows map when user has unlocked reward', function (): void {
     $response->assertSee('data-tile-url="'.url('maddraxiversum/karte/ittalya/{z}/{x}/{y}').'"', false)
         ->assertSee('data-max-zoom="6"', false)
         ->assertSee('data-maddraxiversum-labels checked', false)
+        ->assertDontSee('Relief 2556')
         ->assertSee('data-maddraxiversum-journeys checked', false)
         ->assertSee('data-journeys-url="'.route('maddraxiversum.journeys', 'ittalya').'"', false)
         ->assertDontSee('data-world-journeys-url')
@@ -221,16 +222,69 @@ test('labels with fog must fit completely including their margins', function ():
     expect($response->json('margin'))->toBe(5)
         ->and(array_column($levels[1], 'name'))->toBe(['Alanta-See'])
         ->and(array_column($levels[5], 'name'))->toContain('Nordsee', 'Doyzland', 'Ittalya')
-        ->and(array_column($levels[6], 'name'))->toContain('Beljeq', 'Suizza', 'Ärmelkanal');
+        ->and(array_column($levels[6], 'name'))->toContain('Beljeq', 'Suizza', 'Ärmelkanal', 'Apenninen', 'Vesuv', 'Lorly');
+    $mountains = array_column($levels[6], null, 'name');
+    expect($mountains['Eisgebirge'])->toMatchArray(['size' => 15, 'angle' => -20])
+        ->not->toHaveKey('compact')
+        ->and($mountains['Blue Mountain Peak']['elevation'])->toBe('2.256 m');
     foreach ($levels as $labels) {
         expect(array_column($labels, 'kind'))->not->toContain('region', 'continent')
-            ->and(array_column($labels, 'name'))->not->toContain('Calfoonien', 'Poolen', 'Skoothenland');
+            ->and(array_column($labels, 'name'))->not->toContain('Calfoonien', 'Poolen', 'Skoothenland', 'Himalaya', 'Kilmaaro', 'Mount Everest');
     }
 
     $fog = new MaddraxiversumFog;
     $atlantic = $levels[1][0];
     expect($fog->contains($atlantic['lat'], $atlantic['lon']))->toBeTrue()
         ->and($fog->revealsLabel($atlantic['lat'], $atlantic['lon'], 1, 160, 15))->toBeFalse();
+});
+
+test('mountain labels use the approved scales, slope and independent summit positions', function (): void {
+    $user = $this->actingMember('Admin');
+    $this->purchaseMaddraxiversumReward($user);
+    $levels = $this->actingAs($user)->getJson(route('maddraxiversum.labels', 'welt'))->assertOk()->json('levels');
+    foreach ([1 => 0, 2 => 0, 3 => 6, 4 => 14, 5 => 26, 6 => 45] as $zoom => $count) {
+        $mountains = array_filter($levels[$zoom], static fn (array $label) => in_array($label['kind'], ['range', 'peak'], true));
+        expect($mountains)->toHaveCount($count);
+        $names = array_column($mountains, 'name');
+        expect($names)->not->toContain('Uluru', 'Chomolungma', 'Sierra Madre', 'Prinzesalis')
+            ->and(in_array('Anden', $names, true))->toBe($zoom >= 3)
+            ->and(in_array('Eisgebirge', $names, true))->toBe($zoom >= 4)
+            ->and(in_array('Mount Everest', $names, true))->toBe($zoom >= 5)
+            ->and(in_array('K2', $names, true))->toBe($zoom === 6);
+    }
+
+    $byName = array_column($levels[6], null, 'name');
+    $range = $byName['Eisgebirge'];
+    expect($range['kind'])->toBe('range')
+        ->and($range['angle'])->toBe(-16)
+        ->and($range['height'])->toBeGreaterThan(60)
+        ->and($range['compact']['width'])->toBeLessThan($range['width'])
+        ->and($byName['Kilmaaro'])->toMatchArray(['volcano' => true, 'elevation' => '5.895 m', 'height' => 36])
+        ->and($byName['Mauna Kea'])->not->toHaveKey('volcano')
+        ->and($byName['Mount Wilson']['anchorY'])->toBeLessThan(0)
+        ->and($byName['Nanga Parbat']['anchorX'])->toBeGreaterThan($byName['Nanga Parbat']['width'])
+        ->and($byName['K2']['anchorX'])->toBeLessThan(0);
+});
+
+test('fog checks the summit dot, its offset caption and the rotated range independently', function (): void {
+    $this->actingAs($this->actingMember('Ehrenmitglied'));
+    $url = route('maddraxiversum.labels', 'ittalya');
+    $files = File::partialMock();
+    $files->shouldReceive('get')->with(resource_path('maps/maddraxiversum/labels.json'))
+        ->andReturn('{"6":[
+            {"name":"Gipfel","kind":"peak","lat":0,"lon":-150,"size":16,"width":72},
+            {"name":"Kamm","kind":"range","lat":0,"lon":-149,"size":16,"width":72,"angle":-90}
+        ]}');
+    // Bei Z6 entspricht ein Grad am Äquator rund 45 Pixeln.
+    $files->shouldReceive('get')->with(resource_path('maps/maddraxiversum/atlantik.json'))->andReturn(
+        '{"test":[[-150.1,-0.6],[-146,-0.6],[-146,0.6],[-150.1,0.6]]}',
+        '{"test":[[-151,-2],[-148.5,-2],[-148.5,2],[-151,2]]}',
+        '{"test":[[-151,-2],[-146,-2],[-146,2],[-151,2]]}',
+    );
+
+    $this->getJson($url)->assertOk()->assertJsonPath('levels', []);
+    $this->getJson($url)->assertOk()->assertJsonCount(1, 'levels.6')->assertJsonPath('levels.6.0.name', 'Kamm');
+    $this->getJson($url)->assertOk()->assertJsonCount(2, 'levels.6')->assertJsonPath('levels.6.0.name', 'Gipfel');
 });
 
 test('the fog catalogue is shared across authorised users without caching access decisions or world labels', function (): void {

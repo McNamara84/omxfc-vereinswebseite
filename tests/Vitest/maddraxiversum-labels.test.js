@@ -7,6 +7,12 @@ vi.mock('../../resources/js/http/client', () => ({ default: { get: vi.fn() } }))
 
 let root, toggle, map, controller;
 const label = (name, lon = 0) => ({ name, lat: 0, lon, kind: 'region', width: 120, height: 26, size: 20, spacing: 1 });
+const range = (name, lon = 0) => ({
+    ...label(name, lon), kind: 'range', angle: -45, textWidth: 140, width: 117, height: 117,
+});
+const peak = (name, lon = 0) => ({
+    ...label(name, lon), kind: 'peak', size: 16, diameter: 12, anchorX: -10, anchorY: 10, height: 20,
+});
 const catalog = (...labels) => ({ data: { margin: 5, levels: { 6: labels } } });
 const names = () => [...root.querySelectorAll('.maddraxiversum-label')].map(node => node.textContent);
 const paint = () => vi.advanceTimersByTimeAsync(20);
@@ -19,7 +25,7 @@ beforeEach(() => {
         + '<div data-map-controls><input type="checkbox" checked></div>';
     toggle = document.querySelector('input');
     root = document.querySelector('#map');
-    Object.defineProperties(root, { clientWidth: { value: 800 }, clientHeight: { value: 600 } });
+    Object.defineProperties(root, { clientWidth: { value: 800, configurable: true }, clientHeight: { value: 600 } });
     map = L.map(root, { zoomAnimation: false, zoomControl: false, attributionControl: false }).setView([0, 0], 6);
     http.get.mockResolvedValue(catalog(label('Alanta-See')));
 });
@@ -71,6 +77,74 @@ it('starts on, remembers the choice and does not request names while switched of
     expect(names()).toEqual(['Calfoonien']);
     changeFog(true);
     expect(names()).toEqual([]);
+});
+
+it('toggles both mountain layers with the other names and keeps the volcanic ring on its summit', async () => {
+    http.get.mockResolvedValue(catalog(label('Afra', -6), range('Himalaya'), {
+        ...peak('Kilmaaro', 4), elevation: '5.895 m', height: 36, anchorY: 18, volcano: true,
+    }));
+    mount();
+    await paint();
+    const dot = root.querySelector('.mountain-point.volcano');
+    expect(dot.style.left).toBe('-10px');
+    expect(dot.style.top).toBe('18px');
+    expect(root.querySelector('.maddraxiversum-label--peak small').textContent).toBe('5.895 m');
+    expect(root.querySelector('.maddraxiversum-label--range span').style.transform).toContain('rotate(-45deg)');
+    toggle.click();
+    expect(names()).toEqual([]);
+    toggle.click();
+    await paint();
+    expect(names()).toHaveLength(3);
+    expect(http.get).toHaveBeenCalledOnce();
+});
+
+it('keeps the summit and its offset caption together at the edge and around city markers', async () => {
+    http.get.mockResolvedValue(catalog(peak('K2'), peak('Lorly', 7), peak('Gipfel', -9)));
+    mount();
+    await paint();
+    expect(names()).toEqual(['K2']);
+    expect(root.querySelector('.volcano')).toBeNull();
+    const city = L.marker([0, 0], { icon: L.divIcon() }).addTo(map);
+    city.getElement().getBoundingClientRect = () => ({ left: 390, top: 290, right: 399, bottom: 310 });
+    await paint();
+    expect(names()).toEqual([]);
+    city.remove();
+    await paint();
+    expect(names()).toEqual(['K2']);
+});
+
+it('uses the compact range on narrow maps and protects both journey names and route lines', async () => {
+    const compact = { ...range('Eisgebirge'), angle: -20 };
+    http.get.mockResolvedValue(catalog({ ...range('Eisgebirge'), compact }));
+    Object.defineProperty(root, 'clientWidth', { value: 390 });
+    map.invalidateSize();
+    mount();
+    await paint();
+    expect(root.querySelector('.maddraxiversum-label--range span').style.transform).toContain('rotate(-20deg)');
+    const place = document.createElement('span');
+    place.className = 'journey-name';
+    place.textContent = 'Eisgebirge';
+    root.append(place);
+    map.fire('journeychange');
+    await paint();
+    expect(names()).toEqual([]);
+    place.remove();
+    map.fire('journeychange', { paths: [[L.point(0, 300), L.point(390, 300)]] });
+    map.fire('journeychange');
+    await paint();
+    expect(names()).toEqual([]);
+    map.fire('journeychange', { paths: [] });
+    await paint();
+    expect(names()).toEqual(['Eisgebirge']);
+});
+
+it('leaves room beside tilted ranges but rejects a crossing name', async () => {
+    const corner = { ...label('A', -1.1), lat: 1.1, width: 18, height: 18 };
+    const crossing = { ...corner, name: 'B', lon: 1.1 };
+    http.get.mockResolvedValue(catalog(range('Sierra Nevada'), corner, crossing));
+    mount();
+    await paint();
+    expect(names()).toEqual(['Sierra Nevada', 'A']);
 });
 
 it('does not show a late world response through the fog and removes the layer on navigation', async () => {

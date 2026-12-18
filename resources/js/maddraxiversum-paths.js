@@ -156,12 +156,14 @@ export function createJourneyLayer(map, icons, select, chooseStages, signal) {
         overlay.append(svg);
         const badges = [];
         const hits = [];
+        const paths = [];
         const occupied = [];
         const reserve = placement(occupied);
         for (const leg of legs) {
             const points = leg.path.map(project);
             const route = measure(points);
             if (!route.length) continue;
+            paths.push(points);
             const mode = transport && zoom >= 3 ? (leg.modes?.[figure] ?? leg.mode) : 'plain';
             const base = line(points);
             stroke(svg, base, ink, 6.9 * scale);
@@ -246,7 +248,7 @@ export function createJourneyLayer(map, icons, select, chooseStages, signal) {
             if (!named.has(book.place)) addPlace(marker, p, book, fits);
             named.add(book.place);
         }
-        map.fire('journeychange');
+        map.fire('journeychange', { paths });
     }
 
     const hide = () => { overlay.hidden = true; };
@@ -261,6 +263,6 @@ export function createJourneyLayer(map, icons, select, chooseStages, signal) {
     return data => {
         state = data;
         draw();
-        if (!state) map.fire('journeychange');
+        if (!state) map.fire('journeychange', { paths: [] });
     };
 }

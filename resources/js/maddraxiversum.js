@@ -65,7 +65,7 @@ export function mountMaddraxiversum(root, { signal: parentSignal } = {}) {
     const setLabelFog = labelsToggle && mountMapLabels(root, map, labelsToggle, signal);
     const tileOptions = {
         attribution: [
-            '&copy; Maddraxikon | OMXFC e. V. | NOAA ETOPO 2022 | Natural Earth',
+            '&copy; Maddraxikon | OMXFC e. V. | NOAA ETOPO 2022 | Natural Earth | <a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md">Mapzen Terrain Tiles</a>',
             'Contains OS data &copy; Crown Copyright and database rights 2026.',
             'produced using Copernicus WorldDEM-30 &copy; DLR e.V. 2010-2014 and &copy; Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.',
         ].join(' | '),
