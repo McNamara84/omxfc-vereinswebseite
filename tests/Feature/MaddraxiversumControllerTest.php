@@ -42,6 +42,9 @@ test('index shows map when user has unlocked reward', function (): void {
     $response->assertSee('data-tile-url="'.url('maddraxiversum/karte/ittalya/{z}/{x}/{y}').'"', false)
         ->assertSee('data-max-zoom="6"', false)
         ->assertSee('data-maddraxiversum-labels checked', false)
+        ->assertSee('data-maddraxiversum-journeys checked', false)
+        ->assertSee('data-journeys-url="'.route('maddraxiversum.journeys', 'ittalya').'"', false)
+        ->assertDontSee('data-world-journeys-url')
         ->assertSee('data-labels-url="'.route('maddraxiversum.labels', 'ittalya').'"', false)
         ->assertDontSee('data-world-labels-url')
         ->assertDontSee('data-world-tile-url')
@@ -71,10 +74,13 @@ test('only admins with map access can switch off the fog and load original tiles
     $this->get('/maddraxiversum/karte/ittalya/0/0/0')->assertForbidden();
     $this->getJson('/maddraxiversum/karte/ittalya/beschriftungen')->assertForbidden();
     $this->getJson('/maddraxiversum/karte/welt/beschriftungen')->assertForbidden();
+    $this->getJson('/maddraxiversum/karte/ittalya/reiserouten')->assertForbidden();
+    $this->getJson('/maddraxiversum/karte/welt/reiserouten')->assertForbidden();
     $this->purchaseMaddraxiversumReward($admin);
 
     $this->get('/maddraxiversum')->assertOk()
         ->assertSee('data-maddraxiversum-fog checked', false)
+        ->assertSee('data-world-journeys-url="'.route('maddraxiversum.journeys', 'welt').'"', false)
         ->assertSee('data-world-labels-url="'.route('maddraxiversum.labels', 'welt').'"', false)
         ->assertSee('data-world-tile-url="'.url('maddraxiversum/karte/welt/{z}/{x}/{y}').'"', false);
     foreach (['0/0/0', '4/8/5', '5/16/10', '5/17/11', '6/33/21', '6/34/23', '6/63/63'] as $path) {
@@ -98,7 +104,88 @@ test('other roles cannot bypass the fog', function (string $role): void {
     $this->get('/maddraxiversum/karte/welt/3/4/2')->assertForbidden();
     $this->get('/maddraxiversum/karte/welt/6/34/23')->assertForbidden();
     $this->getJson('/maddraxiversum/karte/welt/beschriftungen')->assertForbidden();
+    $this->getJson('/maddraxiversum/karte/welt/reiserouten')->assertForbidden();
 })->with(['Mitglied', 'Ehrenmitglied', 'Vorstand', 'Kassenwart', 'Mitwirkender']);
+
+test('journeys cover both cycles without inventing journeys for side stories', function (): void {
+    $admin = $this->actingMember('Admin');
+    $this->purchaseMaddraxiversumReward($admin);
+    $world = $this->actingAs($admin)->getJson(route('maddraxiversum.journeys', 'welt'))->assertOk();
+    $world->assertJsonMissingPath('fogDescriptions')
+        ->assertJsonPath('books.37.sub', 'Wiedersehen in Waashton');
+    expect($world->headers->get('Cache-Control'))->toContain('private', 'no-store');
+    $books = $world->json('books');
+    $legs = $world->json('legs');
+    expect(array_column($books, 'number'))->toBe(range(1, 49))
+        ->and(array_column($legs, 'mode'))->toContain('foot', 'ride', 'land', 'rail', 'air', 'sea', 'sub')
+        ->and(array_column($legs, 'book'))->not->toContain(34, 35, 43)
+        ->and($books[22]['point'])->toBe([46, -28])
+        ->and($books[29]['point'])->toBe($books[37]['point']);
+    foreach ($legs as $leg) {
+        expect($leg['cycle'])->toBe($books[$leg['book'] - 1]['cycle'])
+            ->and(count($leg['path']))->toBeGreaterThan(1);
+    }
+});
+
+test('fog filters journeys and the novel list before sharing the catalogue', function (): void {
+    $this->actingAs($this->actingMember('Ehrenmitglied'));
+    $url = route('maddraxiversum.journeys', 'ittalya');
+    $route = $this->getJson($url.'?nebel=aus')->assertOk()->assertDontSee('Las Vegas')->assertDontSee('Amarillo')
+        ->assertDontSee('Waashton')->assertDontSee('Kennedy Center')->assertJsonMissingPath('fogDescriptions');
+    $books = array_column($route->json('books'), null, 'number');
+    foreach ([32, 33, 35, 38] as $number) {
+        expect($books[$number]['body'])->not->toBeEmpty();
+    }
+    expect($books[38]['sub'])->toBe('Wiedersehen im Bunker')
+        ->and($route->headers->get('Cache-Control'))->toContain('private', 'no-store')
+        ->and(array_column($route->json('books'), 'number'))->toContain(21, 22, 23, 24, 38)->not->toContain(42, 46, 49);
+    $hits = 0;
+    Event::listen(CacheHit::class, static function (CacheHit $event) use (&$hits): void {
+        if (str_starts_with($event->key, 'maddraxiversum.journeys.fog.')) {
+            $hits++;
+        }
+    });
+    $this->actingAs($this->actingMember('Ehrenmitglied'))->getJson($url)->assertExactJson($route->json());
+    expect($hits)->toBe(1);
+});
+
+test('the MX 14 bunker stage crosses the shared Doyzland and Beljeq border intact', function (): void {
+    $this->actingAs($this->actingMember('Ehrenmitglied'));
+    $legs = $this->getJson(route('maddraxiversum.journeys', 'ittalya'))->assertOk()->json('legs');
+    $stage = collect($legs)->sole('title', 'Zu Fuß zum Bunker');
+    expect($stage['book'])->toBe(14)
+        ->and($stage['body'])->not->toBeEmpty()
+        ->and($stage['path'])->toBe([[50.775, 6.083], [50.7, 5.95]]);
+});
+
+test('changing a journey or a fog polygon invalidates the filtered journeys and suppresses partial reports', function (): void {
+    $this->actingAs($this->actingMember('Ehrenmitglied'));
+    $url = route('maddraxiversum.journeys', 'ittalya');
+    $data = '{"cycles":[],"books":[{"number":1,"point":[0,-150]}],"legs":[{"book":1,"cycle":1,"who":"both","mode":"air","title":"Flug","path":[[0,-150],[0,-149]]}]}';
+    $updated = str_replace('Flug', 'Reise', $data);
+    $polygon = '{"test":[[-152,-2],[-148,-2],[-148,2],[-152,2]]}';
+    $files = File::partialMock();
+    $files->shouldReceive('get')->with(resource_path('maps/maddraxiversum/journeys.json'))
+        ->andReturn($data, $updated, $updated);
+    $files->shouldReceive('get')->with(resource_path('maps/maddraxiversum/atlantik.json'))
+        ->andReturn($polygon, $polygon, str_replace('-148', '-149.5', $polygon));
+
+    $this->getJson($url)->assertOk()->assertJsonPath('legs.0.title', 'Flug');
+    $this->getJson($url)->assertOk()->assertJsonPath('legs.0.title', 'Reise');
+    $this->getJson($url)->assertOk()->assertJsonMissingPath('legs.0.title')
+        ->assertJsonMissingPath('legs.0.book')->assertJsonPath('legs.0.path.1.1', -149.5);
+});
+
+test('journeys split at gaps in the fog and preserve continuous stretches across overlapping regions', function (): void {
+    $files = File::partialMock();
+    $files->shouldReceive('get')->with(resource_path('maps/maddraxiversum/atlantik.json'))
+        ->andReturn('{"west":[[-160,-2],[-150,-2],[-150,2],[-160,2]],"east":[[-145,-2],[-140,-2],[-140,2],[-145,2]],"overlap":[[-142,-2],[-138,-2],[-138,2],[-142,2]]}');
+    $fog = new MaddraxiversumFog;
+    expect($fog->visiblePaths([[0, -155], [0, -144], [0, -139]]))
+        ->toEqual([[[0, -155], [0, -150]], [[0, -145], [0, -144], [0, -139]]])
+        ->and($fog->visiblePaths([[0, -170], [0, -148]]))->toEqual([[[0, -160], [0, -150]]])
+        ->and($fog->visiblePaths([[0, -148], [0, -147]]))->toBe([]);
+});
 
 test('the world label catalogue follows the approved zoom ranges and Meeraka selection', function (): void {
     $user = $this->actingMember('Admin');

@@ -1,0 +1,274 @@
+import { afterEach, beforeEach, expect, it, vi } from 'vitest';
+import L from 'leaflet';
+import http from '../../resources/js/http/client';
+import { filterJourneys, mountMapJourneys } from '../../resources/js/maddraxiversum-journeys';
+import world from '../../resources/maps/maddraxiversum/journeys.json';
+
+vi.mock('../../resources/js/http/client', () => ({ default: { get: vi.fn() } }));
+
+const find = selector => document.querySelector(selector);
+const markers = () => [...document.querySelectorAll('[data-novel]')].map(node => Number(node.dataset.novel));
+const tick = () => Promise.resolve();
+let map, controller;
+
+beforeEach(() => {
+    document.body.innerHTML = `
+        <div id="map" data-journeys-url="/limited" data-world-journeys-url="/world"></div>
+        <div data-map-controls data-icons="/images">
+            <input type="checkbox" data-maddraxiversum-journeys><input type="checkbox" data-maddraxiversum-cities>
+            <button aria-controls="journey-filters"></button>
+            <p data-journey-status role="status"></p>
+            <div id="journey-filters">
+                <input type="radio" name="journey-figure" value="both">
+                <input type="radio" name="journey-figure" value="matt">
+                <input type="radio" name="journey-figure" value="aruula">
+                <input type="checkbox" data-journey-transport>
+                <button aria-controls="journey-legend"></button><ul id="journey-legend"></ul>
+                <button data-journey-choose></button><div data-journey-cycles></div>
+                <button data-journey-list></button><button data-journey-stages></button>
+            </div>
+        </div>
+        <button data-journey-view><img alt=""><span></span></button>
+        <aside data-journey-card><h2 data-field="title" tabindex="-1"></h2><button data-journey-close></button></aside>
+        <aside id="journey-list"><h2 id="journey-list-title"></h2><button data-journey-close></button><div data-journey-books></div></aside>
+        <dialog id="journey-chooser"><button data-journey-all></button><button data-journey-none></button>
+            <div data-journey-cycles></div><div data-journey-pending></div></dialog>`;
+    const root = find('#map');
+    Object.defineProperties(root, { clientWidth: { value: 1440 }, clientHeight: { value: 720 } });
+    map = L.map(root, { zoomAnimation: false, zoomControl: false, attributionControl: false }).setView([0, 0], 2);
+    controller = new AbortController();
+    http.get.mockResolvedValue({ data: world });
+});
+
+const mount = () => mountMapJourneys(find('#map'), map, find('[data-maddraxiversum-cities]'), controller.signal);
+
+afterEach(() => {
+    controller.abort();
+    map.remove();
+    localStorage.clear();
+    vi.resetAllMocks();
+    vi.restoreAllMocks();
+});
+
+it('keeps shared paths in both individual views and excludes side stories from them', () => {
+    for (const who of ['aruula', 'matt']) {
+        const { books, legs } = filterJourneys(world, [1, 2], who);
+        expect(books.every(book => [who, 'both'].includes(book.who))).toBe(true);
+        expect(legs.every(leg => [who, 'both'].includes(leg.who))).toBe(true);
+        expect(books.map(book => book.number)).toEqual(expect.arrayContaining([1, 21, 38, 49]));
+    }
+    expect(filterJourneys(world, [2], 'both').books).toHaveLength(25);
+    expect(filterJourneys(world, [], 'both')).toEqual({ books: [], legs: [] });
+});
+
+it('renders individual novel markers, the transport key and clickable stages at detail zoom', async () => {
+    mount();
+    await tick();
+    expect(markers()).toHaveLength(24);
+    const plymeth = find('[data-novel="21"]');
+    expect(plymeth.style.left).not.toBe(find('[data-novel="22"]').style.left);
+    expect(plymeth.getAttribute('aria-pressed')).toBe('true');
+    find('.journey-badge').click();
+    expect(find('[data-field="title"]').textContent).toBeTruthy();
+    find('[data-journey-transport]').click();
+    expect(find('#journey-legend').hidden).toBe(true);
+    expect(find('.journey-badge')).toBeNull();
+    expect(find('path[stroke-dasharray]')).toBeNull();
+    find('[value="matt"]').click();
+    expect(markers()).toContain(23);
+    expect(markers()).not.toContain(22);
+    find('[value="aruula"]').click();
+    expect(markers()).toContain(22);
+    expect(markers()).not.toContain(23);
+    find('[data-journey-view]').click();
+    expect(map.getZoom()).toBe(3);
+    find('[data-journey-list]').click();
+    expect(document.querySelectorAll('[data-journey-books] button')).toHaveLength(23);
+    find('[data-journey-books] button').click();
+    expect(map.getZoom()).toBe(5);
+    expect(find('[data-field="title"]').textContent).toBe(world.books[0].title);
+});
+
+it('keeps filters in sync and hides the entire layer even after moving the map', async () => {
+    mount();
+    await tick();
+    find('[data-journey-all]').click();
+    expect(document.querySelectorAll('[data-journey-cycles] :checked')).toHaveLength(4);
+    expect(markers()).toContain(28);
+    find('[data-journey-none]').click();
+    expect(markers()).toHaveLength(0);
+    expect(find('[data-journey-list]').disabled).toBe(true);
+    expect(find('[data-journey-stages]').disabled).toBe(true);
+    find('#journey-chooser input[value="2"]').click();
+    expect(find('#journey-filters input[value="2"]').checked).toBe(true);
+    find('[data-maddraxiversum-journeys]').click();
+    map.setZoom(6);
+    expect(find('.journey-marker, .journey-hit')).toBeNull();
+    expect(find('[data-journey-view]').hidden).toBe(true);
+    expect(JSON.parse(localStorage.getItem('omxfc.maddraxiversum.journeys'))).toMatchObject({ enabled: false, cycles: [2] });
+});
+
+it('centres the selected marker between the measured card and filters, including the novel offset', async () => {
+    vi.spyOn(map, 'getSize').mockImplementation(() => L.point(936, 500));
+    find('#map').getBoundingClientRect = () => ({ left: 20 });
+    find('[data-journey-card]').getBoundingClientRect = () => ({ right: 442 });
+    find('[data-map-controls]').getBoundingClientRect = () => ({ left: 650 });
+    mount();
+    await tick();
+    find('[data-journey-list]').click();
+    document.querySelectorAll('[data-journey-books] button')[1].click();
+    const marker = find('[data-novel="2"]');
+    expect(Math.abs(parseFloat(marker.style.left) - 526)).toBeLessThanOrEqual(1);
+    expect(document.activeElement).toBe(find('[data-field="title"]'));
+});
+
+it('positions the marker in the gap above the mobile detail card after the filters collapse', async () => {
+    vi.spyOn(map, 'getSize').mockImplementation(() => L.point(360, 720));
+    find('#map').getBoundingClientRect = () => ({ top: 100 });
+    find('[data-journey-card]').getBoundingClientRect = () => ({ top: 480 });
+    find('[data-map-controls]').getBoundingClientRect = () => ({ bottom: find('#journey-filters').hidden ? 260 : 790 });
+    mount();
+    await tick();
+    find('[aria-controls="journey-filters"]').click();
+    find('[data-journey-list]').click();
+    find('[data-journey-books] button').click();
+    expect(Math.abs(parseFloat(find('[data-novel="1"]').style.top) - 270)).toBeLessThanOrEqual(1);
+});
+
+it('opens an unambiguous stage immediately without a chooser', async () => {
+    const leg = world.legs.find(leg => leg.title === 'Zu Fuß zum Bunker');
+    http.get.mockResolvedValue({ data: { ...world, legs: [leg] } });
+    mount();
+    await tick();
+    find('.journey-hit').dispatchEvent(new MouseEvent('click', { bubbles: true }));
+    expect(find('#journey-list').hidden).toBe(true);
+    expect(find('[data-field="title"]').textContent).toBe(leg.title);
+});
+
+it('offers both directions of the short MX 2 path even under another hit target', async () => {
+    mount();
+    await tick();
+    map.setZoom(6);
+    const shared = map.latLngToContainerPoint(world.books[1].point);
+    for (const title of ['In die Altstadt', 'Zurück zum Flughafen']) {
+        document.querySelectorAll('.journey-hit')[3].dispatchEvent(new MouseEvent('click', {
+            bubbles: true, clientX: shared.x, clientY: shared.y,
+        }));
+        expect(find('#journey-list-title').textContent).toBe('Etappe auswählen');
+        const options = [...document.querySelectorAll('[data-journey-books] button')];
+        expect(options.map(option => option.textContent)).toEqual(expect.arrayContaining([
+            expect.stringContaining('In die Altstadt'), expect.stringContaining('Zurück zum Flughafen'),
+        ]));
+        expect(find('[data-journey-books]').textContent).not.toContain('Getrennte Wege in Millan');
+        options.find(option => option.textContent.includes(title)).click();
+        expect(find('[data-field="title"]').textContent).toBe(title);
+    }
+});
+
+it('keeps every complete filtered stage accessible even without transport icons or visible markers', async () => {
+    const clipped = { cycle: 1, who: 'both', path: [[45, 10], [44, 11]] };
+    http.get.mockResolvedValue({ data: { ...world, legs: [...world.legs, clipped] } });
+    mount();
+    await tick();
+    find('[data-journey-transport]').click();
+    find('[data-journey-all]').click();
+    map.setZoom(2);
+    const stages = find('[data-journey-stages]');
+    find('[data-journey-list]').click();
+    stages.click();
+    expect(stages.getAttribute('aria-expanded')).toBe('true');
+    expect(find('[data-journey-list]').getAttribute('aria-expanded')).toBe('false');
+    const options = () => [...document.querySelectorAll('[data-journey-books] button')];
+    expect(options()).toHaveLength(world.legs.length);
+    for (const leg of world.legs) {
+        expect(options().some(button => button.getAttribute('aria-label').includes(leg.title))).toBe(true);
+    }
+    options().find(button => button.textContent.includes('Unter Wasser zur KIEW')).click();
+    expect(document.activeElement.textContent).toBe('Unter Wasser zur KIEW');
+    expect(map.getZoom()).toBe(5);
+    find('[value="aruula"]').click();
+    stages.click();
+    expect(find('[data-journey-books]').textContent).not.toContain('Unter Wasser zur KIEW');
+    expect(find('[data-journey-books]').textContent).toContain('Getrennte Wege in Millan');
+    find('#journey-list [data-journey-close]').click();
+    expect(document.activeElement).toBe(stages);
+});
+
+it('distinguishes walking and riding on the same stage and simplifies the lowest zoom levels', async () => {
+    const leg = world.legs.find(item => item.book === 15);
+    http.get.mockResolvedValue({ data: { ...world, legs: [leg] } });
+    mount();
+    await tick();
+    const dash = () => find('path[stroke-dasharray]').getAttribute('stroke-dasharray');
+    expect(dash()).toBe('4.2 6.2');
+    find('[value="matt"]').click();
+    expect(dash()).toBe('0.05 6.6');
+    find('[value="aruula"]').click();
+    expect(dash()).toBe('4.2 6.2');
+    map.setZoom(2);
+    expect(find('path[stroke-dasharray]')).toBeNull();
+});
+
+it('discards late world responses and clears hidden list and detail content on every fog switch', async () => {
+    const limited = { data: { cycles: world.cycles, books: [world.books[20]], legs: [] } };
+    let resolveWorld;
+    http.get.mockResolvedValueOnce(limited).mockReturnValueOnce(new Promise(resolve => { resolveWorld = resolve; }));
+    const fog = mount();
+    await tick();
+    fog(false);
+    fog(true);
+    resolveWorld({ data: world });
+    await tick();
+    expect(markers()).toEqual([21]);
+    expect(http.get.mock.calls[1][1].signal.aborted).toBe(true);
+    fog(false);
+    await tick();
+    find('[data-journey-all]').click();
+    find('[data-journey-list]').click();
+    expect(find('[data-journey-books]').textContent).toContain('Las Vegas');
+    fog(true);
+    expect(find('[data-journey-books]').textContent).toBe('');
+    expect(find('[data-field="title"]').textContent).toBe('');
+    expect(markers()).toEqual([21]);
+});
+
+it('does not request routes when disabled and aborts a pending request on disposal', async () => {
+    localStorage.setItem('omxfc.maddraxiversum.journeys', '{"enabled":false}');
+    mount();
+    expect(http.get).not.toHaveBeenCalled();
+    find('[data-maddraxiversum-journeys]').click();
+    controller.abort();
+    await tick();
+    expect(http.get.mock.calls[0][1].signal.aborted).toBe(true);
+    expect(find('.leaflet-journeys-pane')).toBeNull();
+});
+
+it('keeps the mobile filters open when the initial response arrives late', async () => {
+    vi.spyOn(map, 'getSize').mockImplementation(() => L.point(360, 720));
+    mount();
+    const filters = find('[aria-controls="journey-filters"]');
+    expect(filters.getAttribute('aria-expanded')).toBe('false');
+    filters.click();
+    await tick();
+    expect(filters.getAttribute('aria-expanded')).toBe('true');
+    expect(find('[data-journey-card]').hidden).toBe(true);
+    expect(find('[data-journey-list]').disabled).toBe(false);
+});
+
+it('announces mobile load failures with collapsed filters and allows retrying directly', async () => {
+    vi.spyOn(map, 'getSize').mockImplementation(() => L.point(360, 720));
+    vi.spyOn(console, 'error').mockImplementation(() => {});
+    http.get.mockRejectedValueOnce(new Error('offline'));
+    mount();
+    await tick();
+    const status = find('[data-journey-status]');
+    expect(find('#journey-filters').hidden).toBe(true);
+    expect(status.closest('[hidden]')).toBeNull();
+    expect(status.textContent).toContain('Erneut versuchen');
+    status.querySelector('button').click();
+    await tick();
+    expect(http.get).toHaveBeenCalledTimes(2);
+    expect(status.textContent).toBe('');
+    expect(find('[data-journey-stages]').disabled).toBe(false);
+    expect(document.activeElement).toBe(find('[aria-controls="journey-filters"]'));
+});

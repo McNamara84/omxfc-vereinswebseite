@@ -96,6 +96,7 @@ test('maps, charts and RPG survive Livewire navigation and browser history', asy
 });
 
 test('map labels remember their own switch and never reveal hidden names with fog', async ({ page }) => {
+    test.setTimeout(60_000);
     await page.setViewportSize({ width: 1280, height: 900 });
     await login(page);
     await page.goto('/maddraxiversum');
@@ -105,6 +106,7 @@ test('map labels remember their own switch and never reveal hidden names with fo
     const atlantic = names.filter({ hasText: 'Alanta-See' });
     const meeraka = names.filter({ hasText: 'Meeraka' });
     await expect(labels).toBeChecked();
+    await page.getByRole('button', { name: 'Atlantikübersicht' }).click();
     await expect(atlantic).toBeVisible();
     await expect(meeraka).toHaveCount(0);
     await fog.uncheck();
@@ -118,8 +120,137 @@ test('map labels remember their own switch and never reveal hidden names with fo
     await expect(fog).toBeChecked();
     await expect(names).toHaveCount(0);
     await labels.check();
+    await page.getByRole('button', { name: 'Atlantikübersicht' }).click();
     await expect(atlantic).toBeVisible();
     await expect(meeraka).toHaveCount(0);
+});
+
+test('journeys filter figures, transport and cycles and remove hidden novels immediately', async ({ page }) => {
+    test.setTimeout(60_000);
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await login(page);
+    await page.goto('/maddraxiversum');
+    const controls = page.locator('[data-map-controls]');
+    const detail = page.locator('[data-journey-card]');
+    const marker = number => page.locator(`[data-novel="${number}"]`);
+    const journeys = controls.getByRole('checkbox', { name: 'Reiserouten' });
+    await expect(detail).toContainText('Plymeth');
+    await marker(22).click();
+    await expect(detail).toContainText('Subplymouth I');
+    await controls.getByText('Matt', { exact: true }).first().click();
+    await expect(marker(22)).toHaveCount(0);
+    await expect(marker(23)).toHaveCount(1);
+    await controls.getByText('Aruula', { exact: true }).first().click();
+    await expect(marker(23)).toHaveCount(0);
+    await expect(marker(22)).toHaveCount(1);
+    await controls.getByText('Beide').click();
+    const modes = controls.getByRole('checkbox', { name: 'Transportmittel anzeigen' });
+    await expect(page.locator('.journey-badge').first()).toBeVisible();
+    await modes.uncheck();
+    await expect(page.locator('.journey-badge, .leaflet-journeys-pane [stroke-dasharray]')).toHaveCount(0);
+    await expect(marker(21)).toHaveCount(1);
+    await controls.getByRole('button', { name: 'Alle Zyklen' }).click();
+    const chooser = page.getByRole('dialog', { name: 'Zyklen' });
+    await chooser.getByRole('button', { name: 'Keine' }).click();
+    await expect(page.locator('[data-novel]')).toHaveCount(0);
+    await chooser.getByRole('checkbox', { name: /Meeraka/ }).check();
+    await chooser.getByRole('button', { name: 'Fertig' }).click();
+    await expect(marker(21)).toHaveCount(0);
+    const fog = controls.getByRole('checkbox', { name: 'Kartennebel' });
+    await fog.uncheck();
+    await expect(marker(46)).toHaveCount(1);
+    const list = controls.getByRole('button', { name: 'Romanliste' });
+    await expect(list).toBeEnabled();
+    await list.click();
+    await expect(list).toHaveAttribute('aria-expanded', 'true');
+    await page.locator('[data-journey-books]').getByRole('button', { name: /Viva Las Vegas!/ }).click();
+    await expect(detail).toContainText('Viva Las Vegas!');
+    await fog.check();
+    await expect(detail).toBeHidden();
+    await expect(page.locator('[data-journey-books]')).not.toContainText('Las Vegas');
+    await expect(marker(46)).toHaveCount(0);
+    await journeys.uncheck();
+    await page.reload();
+    await ready(page, '[data-maddraxiversum-map]');
+    await expect(journeys).not.toBeChecked();
+    await expect(page.locator('.journey-marker')).toHaveCount(0);
+    await journeys.check();
+    await expect(modes).not.toBeChecked();
+    await expect(controls.getByRole('checkbox', { name: /Meeraka/ })).toBeChecked();
+});
+
+test('journeys keep selected markers clear of both panels and offer overlapping stages', async ({ page }) => {
+    test.setTimeout(60_000);
+    await page.setViewportSize({ width: 1016, height: 680 });
+    await login(page);
+    await page.goto('/maddraxiversum');
+    const controls = page.locator('[data-map-controls]');
+    const detail = page.locator('[data-journey-card]');
+    const books = controls.getByRole('button', { name: 'Romanliste' });
+    await expect(books).toBeEnabled();
+    await books.click();
+    await page.locator('#journey-list').getByRole('button', { name: /Stadt der Verdammten/ }).click();
+    const marker = page.locator('[data-novel="2"]');
+    await expect(marker).toHaveAttribute('aria-pressed', 'true');
+    const position = await marker.boundingBox();
+    const card = await detail.boundingBox();
+    const panel = await controls.boundingBox();
+    expect(position.x).toBeGreaterThan(card.x + card.width);
+    expect(position.x + position.width).toBeLessThan(panel.x);
+    // MX 2's marker is offset 28px right and 5px up from the shared path in Bolluna.
+    for (const title of ['In die Altstadt', 'Zurück zum Flughafen']) {
+        await page.mouse.click(position.x + position.width / 2 - 28, position.y + position.height / 2 + 5);
+        const choices = page.getByRole('complementary', { name: 'Etappe auswählen' });
+        await choices.getByRole('button', { name: new RegExp(title) }).click();
+        await expect(detail.getByRole('heading', { name: title })).toBeFocused();
+    }
+});
+
+test('journeys expose mixed and underwater reports through the keyboard stage list', async ({ page }) => {
+    test.setTimeout(60_000);
+    await login(page);
+    await page.goto('/maddraxiversum');
+    const controls = page.locator('[data-map-controls]');
+    const stages = controls.getByRole('button', { name: 'Etappen' });
+    await expect(stages).toBeEnabled();
+    await controls.getByRole('checkbox', { name: /Meeraka/ }).check();
+    const list = page.getByRole('complementary', { name: 'Etappen' });
+    for (const [title, key] of [['Getrennte Wege in Millan', 'Enter'], ['Unter Wasser zur KIEW', 'Space']]) {
+        await stages.press('Enter');
+        await list.getByRole('button', { name: new RegExp(title) }).press(key);
+        await expect(page.getByRole('heading', { name: title })).toBeFocused();
+        await page.keyboard.press('Escape');
+        await expect(page.locator('[data-journey-card]')).toBeHidden();
+    }
+});
+
+test('mobile route filters leave room for the map and navigate to individual novels', async ({ page }) => {
+    test.setTimeout(60_000);
+    await page.setViewportSize({ width: 390, height: 844 });
+    await login(page);
+    await page.route('**/maddraxiversum/karte/ittalya/reiserouten', route => route.fulfill({ status: 503 }), { times: 1 });
+    await page.goto('/maddraxiversum');
+    await ready(page, '[data-maddraxiversum-map]');
+    const filter = page.getByRole('button', { name: 'Routenfilter' });
+    await expect(filter).toHaveAttribute('aria-expanded', 'false');
+    const status = page.locator('[data-journey-status]');
+    await expect(status).toContainText('Reiserouten konnten nicht geladen werden');
+    await status.getByRole('button', { name: 'Erneut versuchen' }).click();
+    await expect(status).toBeEmpty();
+    await filter.click();
+    await expect(page.locator('[data-journey-card]')).toBeHidden();
+    const list = page.getByRole('button', { name: 'Romanliste', exact: true });
+    await expect(list).toBeEnabled();
+    await list.click();
+    await expect(filter).toHaveAttribute('aria-expanded', 'false');
+    const panel = await page.locator('[data-map-controls]').boundingBox();
+    const novels = await page.locator('#journey-list').boundingBox();
+    expect(novels.y).toBeGreaterThan(panel.y + panel.height);
+    await page.locator('[data-journey-books]').getByRole('button', { name: /Blick in die Vergangenheit/ }).click();
+    await expect(page.locator('[data-journey-card]')).toContainText('British Museum');
+    await expect(page.locator('[data-novel="17"]')).toHaveAttribute('aria-pressed', 'true');
+    await page.locator('[data-novel="18"]').click();
+    await expect(page.locator('[data-journey-card]')).toContainText('Westminster Hall');
 });
 
 test('navigation cancels a delayed RPG import and the next visit initializes once', async ({ page }) => {
