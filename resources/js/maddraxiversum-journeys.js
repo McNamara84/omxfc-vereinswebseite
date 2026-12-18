@@ -1,0 +1,330 @@
+import http from './http/client';
+import { createJourneyLayer, journeyNumber } from './maddraxiversum-paths';
+import '@fontsource/source-serif-4/latin-600.css';
+import '../css/maddraxiversum-journeys.css';
+
+const preference = 'omxfc.maddraxiversum.journeys';
+const figures = { both: 'Matt und Aruula', matt: 'Matt', aruula: 'Aruula', other: 'Nebenhandlung' };
+
+function preferences() {
+    try {
+        return JSON.parse(localStorage.getItem(preference)) ?? {};
+    } catch {
+        return {};
+    }
+}
+
+export function filterJourneys(catalog, cycles, figure) {
+    const matches = item => cycles.includes(item.cycle)
+        && (figure === 'both' || item.who === figure || item.who === 'both');
+    return { books: catalog.books.filter(matches), legs: catalog.legs.filter(matches) };
+}
+
+function element(tag, text) {
+    const node = document.createElement(tag);
+    node.textContent = text;
+    return node;
+}
+
+function cycleRow(cycle, number, checked) {
+    const row = document.createElement(cycle.available ? 'label' : 'div');
+    if (cycle.available) {
+        const input = document.createElement('input');
+        input.type = 'checkbox';
+        input.value = number;
+        input.checked = checked;
+        input.autocomplete = 'off';
+        row.append(input);
+    } else {
+        row.append(element('span', String(number).padStart(2, '0')));
+    }
+    const range = cycle.end ? 'MX ' + cycle.start + '–' + cycle.end : 'ab MX ' + cycle.start;
+    row.append(cycle.name, element('small', range));
+    return row;
+}
+
+export function mountMapJourneys(root, map, cityToggle, signal) {
+    const container = root.parentElement;
+    const find = selector => container.querySelector(selector);
+    const on = (target, type, listener) => target.addEventListener(type, listener, { signal });
+    const controls = find('[data-map-controls]');
+    const icons = controls.dataset.icons;
+    const toggle = find('[data-maddraxiversum-journeys]');
+    const transport = find('[data-journey-transport]');
+    const filters = find('#journey-filters');
+    const legend = find('#journey-legend');
+    const fold = find('[aria-controls="journey-filters"]');
+    const foldLegend = find('[aria-controls="journey-legend"]');
+    const chooser = find('#journey-chooser');
+    const status = find('[data-journey-status]');
+    const card = find('[data-journey-card]');
+    const list = find('#journey-list');
+    const listButton = find('[data-journey-list]');
+    const view = find('[data-journey-view]');
+    const radio = [...controls.querySelectorAll('[name="journey-figure"]')];
+    const cycleGroups = [...container.querySelectorAll('[data-journey-cycles]')];
+    const saved = preferences();
+    const mobile = () => map.getSize().x < 780;
+    const layer = createJourneyLayer(map, icons, select, signal);
+    const catalogs = new Map();
+    let fog = true;
+    let catalog;
+    let request;
+    let selected;
+    let cycles = Array.isArray(saved.cycles) ? saved.cycles.filter(Number.isInteger) : [1];
+    let figure = radio.find(input => input.value === saved.figure)?.value ?? 'both';
+    let expanded = !mobile();
+    let showKey = saved.showKey !== false;
+    let interacted = false;
+
+    toggle.checked = saved.enabled !== false;
+    transport.checked = saved.transport !== false;
+    cityToggle.checked = saved.cities ?? !toggle.checked;
+    for (const input of radio) input.checked = input.value === figure;
+
+    function persist() {
+        try {
+            localStorage.setItem(preference, JSON.stringify({
+                enabled: toggle.checked, cities: cityToggle.checked, transport: transport.checked,
+                cycles, figure, showKey,
+            }));
+        } catch {
+            // Die Karte bleibt auch ohne lokalen Speicher bedienbar.
+        }
+    }
+
+    function layout() {
+        filters.hidden = !toggle.checked || !expanded;
+        fold.hidden = !toggle.checked;
+        fold.setAttribute('aria-expanded', String(!filters.hidden));
+        legend.hidden = !transport.checked || !showKey;
+        foldLegend.hidden = !transport.checked;
+        foldLegend.setAttribute('aria-expanded', String(!legend.hidden));
+        view.hidden = !toggle.checked || (mobile() && (!filters.hidden || !card.hidden || !list.hidden));
+        listButton.setAttribute('aria-expanded', String(!list.hidden));
+        map.fire('journeychange');
+    }
+
+    function setViewButton() {
+        const overview = map.getZoom() < 5;
+        view.querySelector('span').textContent = overview ? 'Euree im Detail' : 'Atlantikübersicht';
+        view.querySelector('img').src = icons + (overview ? '/map.svg' : '/globe.svg');
+    }
+
+    function focusView(overview) {
+        const width = map.getSize().x;
+        if (overview) {
+            // Platz für die Filter auf der rechten Seite lassen.
+            const zoom = width >= 1120 ? 3 : width >= 510 ? 2 : 1;
+            map.setView([42, mobile() ? -51 : -51 + 145 * 360 / (256 << zoom)], zoom, { animate: false });
+        } else {
+            const longitude = Math.max(1, Math.min(7, (740 - width / 2) * 360 / (256 << 5)));
+            map.setView(mobile() ? [47.9, -1.5] : [width < 1350 ? 50.35 : 49.3, longitude], 5, { animate: false });
+        }
+    }
+
+    function render() {
+        layout();
+        if (!catalog || !toggle.checked) return layer(null);
+        const { books, legs } = filterJourneys(catalog, cycles, figure);
+        status.textContent = !cycles.length ? 'Wähle mindestens einen Zyklus aus.'
+            : !books.length && !legs.length ? 'In dieser Auswahl ist keine Route sichtbar.' : '';
+        listButton.disabled = books.length === 0;
+        layer({ books, legs, selected, transport: transport.checked, figure, fog });
+    }
+
+    function closeDetails() {
+        card.hidden = true;
+        list.hidden = true;
+        selected = undefined;
+    }
+
+    function select(item, locate = false, focus = true) {
+        list.hidden = true;
+        if (mobile()) expanded = false;
+        selected = item.number ?? item.book;
+        const cycle = catalog.cycles[item.cycle - 1];
+        const mode = item.modes?.[figure] ?? item.mode;
+        const category = legend.querySelector('[data-mode="' + mode + '"]')?.textContent.trim();
+        const fields = {
+            tag: (item.tag ?? 'MX ' + item.number) + '   /   ' + cycle.name,
+            title: item.title, place: item.place, sub: item.sub, body: item.body, who: figures[item.who],
+            via: item.via ?? category ?? '',
+        };
+        for (const field of card.querySelectorAll('[data-field]')) {
+            field.textContent = fields[field.dataset.field] ?? '';
+        }
+        card.hidden = false;
+        if (locate) {
+            const zoom = Math.max(5, map.getZoom());
+            const point = map.project(item.point, zoom);
+            // Auf schmalen Bildschirmen sitzt die Karteikarte unter dem Ziel.
+            if (mobile()) point.y += Math.min(95, map.getSize().y * 0.12);
+            else point.x += 120;
+            map.setView(map.unproject(point, zoom), zoom, { animate: false });
+        }
+        render();
+        if (focus) card.querySelector('button').focus({ preventScroll: true });
+    }
+
+    function openList() {
+        closeDetails();
+        list.hidden = false;
+        if (mobile()) expanded = false;
+        const content = find('[data-journey-books]');
+        content.replaceChildren();
+        const { books } = filterJourneys(catalog, cycles, figure);
+        for (const [index, cycle] of catalog.cycles.entries()) {
+            const novels = books.filter(book => book.cycle === index + 1);
+            if (!novels.length) continue;
+            const heading = element('h3', cycle.name);
+            heading.append(element('small', 'MX ' + cycle.start + '–' + cycle.end));
+            content.append(heading);
+            for (const book of novels) {
+                const button = element('button', '');
+                button.type = 'button';
+                const title = element('span', book.title);
+                title.append(element('small', book.place));
+                const arrow = document.createElement('img');
+                arrow.alt = '';
+                arrow.src = icons + '/right.svg';
+                button.append(journeyNumber(book), title, arrow);
+                button.addEventListener('click', () => select(book, true));
+                content.append(button);
+            }
+        }
+        render();
+        list.scrollTop = 0;
+        list.querySelector('button').focus({ preventScroll: true });
+    }
+
+    function changeSelection(next) {
+        const showAtlantic = next.includes(2) && !cycles.includes(2);
+        cycles = next;
+        closeDetails();
+        for (const group of cycleGroups) {
+            for (const box of group.querySelectorAll('input')) box.checked = cycles.includes(Number(box.value));
+        }
+        if (showAtlantic) focusView(true);
+        persist();
+        render();
+    }
+
+    async function refresh(initial = false) {
+        request?.abort();
+        closeDetails();
+        // Beim Nebelwechsel auch zuvor geladene, eingeklappte Inhalte entfernen.
+        find('[data-journey-books]').replaceChildren();
+        for (const field of card.querySelectorAll('[data-field]')) field.textContent = '';
+        catalog = undefined;
+        render();
+        if (!toggle.checked) return;
+        const url = fog ? root.dataset.journeysUrl : root.dataset.worldJourneysUrl;
+        status.textContent = 'Reiserouten werden geladen …';
+        listButton.disabled = true;
+        find('[data-journey-choose]').disabled = true;
+        const pending = new AbortController();
+        request = pending;
+        if (!catalogs.has(url)) {
+            try {
+                const { data } = await http.get(url, { signal: pending.signal });
+                if (pending.signal.aborted) return;
+                if (![data?.cycles, data?.books, data?.legs].every(Array.isArray)) throw new Error('Ungültige Reiserouten.');
+                catalogs.set(url, data);
+            } catch (error) {
+                if (pending.signal.aborted) return;
+                status.textContent = 'Reiserouten konnten nicht geladen werden. ';
+                const retry = element('button', 'Erneut versuchen');
+                retry.type = 'button';
+                retry.addEventListener('click', () => refresh());
+                status.append(retry);
+                console.error(error);
+                return;
+            }
+        }
+        catalog = catalogs.get(url);
+        find('[data-journey-choose]').disabled = false;
+        const pendingCycles = find('[data-journey-pending]');
+        pendingCycles.replaceChildren();
+        for (const group of cycleGroups) group.replaceChildren();
+        catalog.cycles.forEach((cycle, i) => {
+            const parents = cycle.available ? cycleGroups : [pendingCycles];
+            for (const parent of parents) parent.append(cycleRow(cycle, i + 1, cycles.includes(i + 1)));
+        });
+        const start = initial && !interacted && cycles.length === 1 && cycles[0] === 1 && figure === 'both'
+            && catalog.books.find(book => book.number === 21);
+        if (start && map.getZoom() === 5 && map.getSize().y >= 580 && map.getBounds().contains(start.point)) {
+            select(start, false, false);
+        } else render();
+    }
+
+    // Eine späte Antwort darf geöffnete Filter und die aktuelle Kartensicht nicht verdrängen.
+    for (const event of ['pointerdown', 'keydown', 'wheel', 'click']) {
+        container.addEventListener(event, () => { interacted = true; }, { signal, capture: true, once: true });
+    }
+    on(toggle, 'change', () => {
+        expanded = toggle.checked && !mobile();
+        persist();
+        refresh();
+    });
+    on(cityToggle, 'change', persist);
+    on(fold, 'click', () => {
+        expanded = !expanded;
+        if (mobile() && expanded) closeDetails();
+        render();
+    });
+    on(transport, 'change', () => { persist(); render(); });
+    on(foldLegend, 'click', () => { showKey = !showKey; persist(); layout(); });
+    for (const input of radio) on(input, 'change', () => {
+        figure = input.value;
+        changeSelection(cycles);
+    });
+    for (const group of cycleGroups) on(group, 'change', () => {
+        changeSelection([...group.querySelectorAll('input:checked')].map(box => Number(box.value)));
+    });
+    on(find('[data-journey-choose]'), 'click', () => chooser.showModal());
+    on(find('[data-journey-all]'), 'click', () => changeSelection(catalog.cycles.flatMap((cycle, i) => cycle.available ? [i + 1] : [])));
+    on(find('[data-journey-none]'), 'click', () => changeSelection([]));
+    on(listButton, 'click', () => {
+        if (list.hidden) openList();
+        else { closeDetails(); render(); }
+    });
+    function dismiss() {
+        const previous = selected;
+        const fromList = !list.hidden;
+        closeDetails();
+        render();
+        const marker = previous && root.querySelector('[data-novel="' + previous + '"]');
+        (marker || (fromList && !filters.hidden ? listButton : fold)).focus({ preventScroll: true });
+    }
+    for (const button of container.querySelectorAll('[data-journey-close]')) {
+        on(button, 'click', () => button.closest('dialog') ? chooser.close() : dismiss());
+    }
+    on(container, 'keydown', event => {
+        if (event.key === 'Escape' && !chooser.open && (!card.hidden || !list.hidden)) dismiss();
+    });
+    on(view, 'click', () => {
+        closeDetails();
+        focusView(map.getZoom() >= 5);
+        render();
+    });
+    function resize() {
+        expanded = !mobile();
+        layout();
+    }
+    map.on('zoomend', setViewButton);
+    map.on('resize', resize);
+    signal.addEventListener('abort', () => {
+        request?.abort();
+        if (chooser.open) chooser.close();
+        map.off('zoomend', setViewButton);
+        map.off('resize', resize);
+    }, { once: true });
+    if (toggle.checked && cycles.length) focusView(cycles.includes(2));
+    setViewButton();
+    refresh(true);
+    return active => {
+        fog = active;
+        refresh();
+    };
+}

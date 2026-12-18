@@ -4,6 +4,7 @@ import 'leaflet/dist/leaflet.css';
 import 'leaflet.markercluster/dist/MarkerCluster.Default.css';
 import http from './http/client';
 import { mountMapLabels } from './maddraxiversum-labels';
+import { mountMapJourneys } from './maddraxiversum-journeys';
 
 export function calculateBearing(from, to) {
     const startLat = from[0] * Math.PI / 180;
@@ -57,6 +58,11 @@ export function mountMaddraxiversum(root, { signal: parentSignal } = {}) {
     map.fitBounds(visibleBounds, { padding: [10, 16] });
     map.attributionControl.setPosition('bottomleft');
 
+    // Den Startausschnitt vor der ersten Kachelanfrage festlegen.
+    const cityToggle = root.parentElement.querySelector('[data-maddraxiversum-cities]');
+    const setJourneyFog = root.dataset.journeysUrl && mountMapJourneys(root, map, cityToggle, signal);
+    const labelsToggle = root.parentElement.querySelector('[data-maddraxiversum-labels]');
+    const setLabelFog = labelsToggle && mountMapLabels(root, map, labelsToggle, signal);
     const tileOptions = {
         attribution: [
             '&copy; Maddraxikon | OMXFC e. V. | NOAA ETOPO 2022 | Natural Earth',
@@ -72,8 +78,6 @@ export function mountMaddraxiversum(root, { signal: parentSignal } = {}) {
         ...tileOptions, bounds: visibleBounds, noWrap: true,
     }).addTo(map);
     const gliders = L.layerGroup();
-    const labelsToggle = root.parentElement.querySelector('[data-maddraxiversum-labels]');
-    const setLabelFog = labelsToggle && mountMapLabels(root, map, labelsToggle, signal);
 
     const cityIcon = L.icon({
         iconUrl: '/images/mapdrax/StadtMarker.png',
@@ -88,7 +92,7 @@ export function mountMaddraxiversum(root, { signal: parentSignal } = {}) {
     function updateCityVisibility() {
         if (!cityMarkers) return;
         // In der Weltansicht würde schon ein Marker die freigelegten Regionen verdecken.
-        if (fogActive && map.getZoom() < 4) {
+        if ((cityToggle && !cityToggle.checked) || (fogActive && map.getZoom() < 4)) {
             map.removeLayer(cityMarkers);
         } else {
             map.addLayer(cityMarkers);
@@ -96,6 +100,10 @@ export function mountMaddraxiversum(root, { signal: parentSignal } = {}) {
     }
 
     map.on('zoomend', updateCityVisibility);
+    cityToggle?.addEventListener('change', () => {
+        map.closePopup();
+        updateCityVisibility();
+    }, { signal });
 
     if (fogToggle && root.dataset.worldTileUrl) {
         const worldLayer = L.tileLayer(root.dataset.worldTileUrl, tileOptions);
@@ -103,12 +111,15 @@ export function mountMaddraxiversum(root, { signal: parentSignal } = {}) {
         fogToggle.addEventListener('change', () => {
             fogActive = fogToggle.checked;
             setLabelFog?.(fogActive);
+            setJourneyFog?.(fogActive);
             map.closePopup();
             map.removeLayer(fogActive ? worldLayer : fogLayer);
             root.style.backgroundColor = fogActive ? 'black' : '';
             if (fogActive) {
                 map.removeLayer(gliders);
-                map.setView(visibleBounds.getCenter(), map.getZoom(), { animate: false });
+                if (!setJourneyFog || !visibleBounds.contains(map.getCenter())) {
+                    map.setView(visibleBounds.getCenter(), map.getZoom(), { animate: false });
+                }
                 map.setMaxBounds(fogBounds);
                 fogLayer.addTo(map);
             } else {

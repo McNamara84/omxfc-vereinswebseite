@@ -8,7 +8,8 @@ const labelPane = 'maddraxiversum-labels';
 
 function obstacles(root, controls) {
     const origin = root.getBoundingClientRect();
-    return [controls, ...root.querySelectorAll('.leaflet-control')].map(element => {
+    return [controls, ...root.querySelectorAll('.leaflet-control, .journey-marker, .journey-name'),
+        ...root.parentElement.querySelectorAll('.journey-overlay:not([hidden]), .journey-overview:not([hidden])')].map(element => {
         const rect = element.getBoundingClientRect();
         return {
             left: rect.left - origin.left - root.clientLeft,
@@ -149,7 +150,7 @@ export function mountMapLabels(root, map, toggle, signal) {
         refresh();
     }, { signal });
     map.on('zoomstart', clear);
-    map.on('move zoomend resize', schedule);
+    map.on('move zoomend resize journeychange', schedule);
     document.fonts?.addEventListener('loadingdone', () => {
         clear();
         schedule();
@@ -157,7 +158,7 @@ export function mountMapLabels(root, map, toggle, signal) {
     signal.addEventListener('abort', () => {
         cancelAnimationFrame(frame);
         map.off('zoomstart', clear);
-        map.off('move zoomend resize', schedule);
+        map.off('move zoomend resize journeychange', schedule);
         clear();
         layer.remove();
     }, { once: true });

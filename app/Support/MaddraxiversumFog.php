@@ -22,6 +22,9 @@ final readonly class MaddraxiversumFog
     /** @var array<string, list<array{float, float}>> */
     private array $regions;
 
+    /** @var array<string, list<array{float, float}>> */
+    private array $projected;
+
     /** @return list<string> */
     private function sources(): array
     {
@@ -48,7 +51,12 @@ final readonly class MaddraxiversumFog
 
     public function contains(float $lat, float $lon): bool
     {
-        foreach ($this->regions() as $polygon) {
+        return $this->inside($this->regions(), $lat, $lon);
+    }
+
+    private function inside(array $regions, float $lat, float $lon): bool
+    {
+        foreach ($regions as $polygon) {
             // Ein Strahl nach Osten schneidet den Umriss im Inneren ungerade oft.
             $inside = false;
             [$x1, $y1] = array_last($polygon);
@@ -64,6 +72,95 @@ final readonly class MaddraxiversumFog
         }
 
         return false;
+    }
+
+    private static function mercator(float $lat): float
+    {
+        return rad2deg(asinh(tan(deg2rad($lat))));
+    }
+
+    private static function latitude(float $y): float
+    {
+        return rad2deg(atan(sinh(deg2rad($y))));
+    }
+
+    /**
+     * Geraden werden wie in Leaflet in Web Mercator gezeichnet. Auch zwischen
+     * zwei sichtbaren Punkten können mehrere verdeckte Abschnitte liegen.
+     *
+     * @param  list<array{float, float}>  $path  [Breite, Länge]
+     * @return list<list<array{float, float}>>
+     */
+    public function visiblePaths(array $path): array
+    {
+        $this->projected ??= array_map(
+            static fn (array $polygon): array => array_map(
+                static fn (array $point): array => [$point[0], self::mercator($point[1])],
+                $polygon,
+            ),
+            $this->regions(),
+        );
+
+        $parts = [];
+        $part = [];
+        for ($i = 1; $i < count($path); $i++) {
+            [$lat, $x] = $path[$i - 1];
+            $y = self::mercator($lat);
+            $dx = $path[$i][1] - $x;
+            $dy = self::mercator($path[$i][0]) - $y;
+            $start = 0.0;
+            foreach ($this->crossings($x, $y, $dx, $dy) as $end) {
+                if ($end - $start < 1e-10) {
+                    continue;
+                }
+                $mid = ($start + $end) / 2;
+                if ($this->inside($this->projected, $y + $dy * $mid, $x + $dx * $mid)) {
+                    if ($part === []) {
+                        $part[] = $start === 0.0 ? $path[$i - 1] : [self::latitude($y + $dy * $start), $x + $dx * $start];
+                    }
+                } elseif ($part !== []) {
+                    if ($start !== 0.0) {
+                        $part[] = [self::latitude($y + $dy * $start), $x + $dx * $start];
+                    }
+                    $parts[] = $part;
+                    $part = [];
+                }
+                $start = $end;
+            }
+            if ($part !== []) {
+                $part[] = $path[$i];
+            }
+        }
+        if ($part !== []) {
+            $parts[] = $part;
+        }
+
+        return $parts;
+    }
+
+    /** @return list<float> Aufsteigende Schnittparameter der Strecke mit den Polygonkanten. */
+    private function crossings(float $x, float $y, float $dx, float $dy): array
+    {
+        $cuts = [1.0];
+        foreach ($this->projected as $polygon) {
+            [$a, $b] = array_last($polygon);
+            foreach ($polygon as [$c, $d]) {
+                $u = $c - $a;
+                $v = $d - $b;
+                $cross = $dx * $v - $dy * $u;
+                if ($cross !== 0.0) {
+                    $t = (($a - $x) * $v - ($b - $y) * $u) / $cross;
+                    $s = (($a - $x) * $dy - ($b - $y) * $dx) / $cross;
+                    if ($t > 0 && $t < 1 && $s >= 0 && $s <= 1) {
+                        $cuts[] = $t;
+                    }
+                }
+                [$a, $b] = [$c, $d];
+            }
+        }
+        sort($cuts);
+
+        return $cuts;
     }
 
     public function apply(GdImage $tile, int $zoom, int $x, int $y): void
