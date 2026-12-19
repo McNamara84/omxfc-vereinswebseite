@@ -10,6 +10,7 @@ use App\Services\MaddraxiversumBaxxService;
 use App\Services\MissionCompletionService;
 use App\Services\TeamPointService;
 use App\Support\MaddraxiversumFog;
+use App\Support\MaddraxiversumPlaces;
 use Carbon\Carbon;
 use GdImage;
 use Illuminate\Http\JsonResponse;
@@ -36,16 +37,19 @@ class MaddraxiversumController extends Controller
         return $user->hasRole(Role::Ehrenmitglied) || $user->hasUnlockedReward('maddraxiversum');
     }
 
-    public function index(Request $request): View
+    public function index(Request $request, MaddraxiversumPlaces $places): View
     {
         /** @var User $user */
         $user = $request->user();
+        $showMap = $this->canViewMap($user);
+        $canRevealWorld = $user->hasRole(Role::Admin);
 
         return view('maddraxiversum.index', [
-            'showMap' => $this->canViewMap($user),
+            'showMap' => $showMap,
+            'places' => $showMap ? $places->catalog($canRevealWorld) : [],
             'maxZoom' => self::MAX_ZOOM,
             'worldZoom' => self::WORLD_ZOOM,
-            'canRevealWorld' => $user->hasRole(Role::Admin),
+            'canRevealWorld' => $canRevealWorld,
             'userPoints' => $this->teamPointService->getUserPoints($user),
             'rewardConfiguration' => $this->maddraxiversumBaxxService->getMemberConfiguration(),
         ]);

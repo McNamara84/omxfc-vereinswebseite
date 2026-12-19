@@ -12,7 +12,8 @@ const mocks = vi.hoisted(() => {
     const scale = { addTo: vi.fn().mockReturnThis(), getContainer: vi.fn(() => scale.container), container: {} };
     const setLabelFog = vi.fn();
     const mountMapLabels = vi.fn(() => setLabelFog);
-    return { map, marker, cluster, gliders, mountMapLabels, setLabelFog, MarkerClusterGroup: vi.fn(function MarkerClusterGroup() { return cluster; }), leaflet: {
+    const places = { replaces: name => name === 'Rooma', setFog: vi.fn() };
+    return { map, marker, cluster, gliders, mountMapLabels, setLabelFog, places, MarkerClusterGroup: vi.fn(function MarkerClusterGroup() { return cluster; }), leaflet: {
         map: vi.fn(() => map), control: { scale: vi.fn(() => scale) },
         tileLayer: vi.fn(url => ({
             createTile: ({ z, x, y }) => url.replace('{z}', z).replace('{x}', x).replace('{y}', y),
@@ -25,6 +26,7 @@ const mocks = vi.hoisted(() => {
 vi.mock('leaflet', () => ({ default: mocks.leaflet }));
 vi.mock('leaflet.markercluster', () => ({ MarkerClusterGroup: mocks.MarkerClusterGroup }));
 vi.mock('../../resources/js/maddraxiversum-labels', () => ({ mountMapLabels: mocks.mountMapLabels }));
+vi.mock('../../resources/js/maddraxiversum-places', () => ({ mountMapPlaces: () => mocks.places }));
 vi.mock('../../resources/js/http/client', () => ({ default: { get: mocks.get, post: mocks.post } }));
 import { calculateBearing, mountMaddraxiversum } from '../../resources/js/maddraxiversum';
 let cleanup;
@@ -195,6 +197,18 @@ describe('Maddraxiversum lifecycle', () => {
         cities.click();
         expect(mocks.map.addLayer).toHaveBeenCalledTimes(2);
         expect(mocks.map.addLayer).toHaveBeenLastCalledWith(mocks.cluster);
+    });
+    it('replaces curated places before clustering and keeps the remaining wiki markers', async () => {
+        document.getElementById('map').dataset.places = '[]';
+        const toggle = mountAdmin();
+        await tick();
+        expect(mocks.cluster.addLayer).toHaveBeenCalledTimes(3);
+        toggle.click();
+        expect(mocks.places.setFog).toHaveBeenLastCalledWith(false);
+        expect(mocks.leaflet.marker).not.toHaveBeenCalledWith(expect.anything(), expect.objectContaining({ title: 'Rooma' }));
+        expect(mocks.leaflet.marker).toHaveBeenCalledWith(expect.anything(), expect.objectContaining({ title: 'Waashton' }));
+        toggle.click();
+        expect(mocks.places.setFog).toHaveBeenLastCalledWith(true);
     });
     it('starts admins with fog and switches tiles, labels, cities and missions together', async () => {
         const labels = document.createElement('input');

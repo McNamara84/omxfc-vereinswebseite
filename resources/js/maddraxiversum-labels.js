@@ -8,7 +8,7 @@ const labelPane = 'maddraxiversum-labels';
 
 function obstacles(root, controls) {
     const origin = root.getBoundingClientRect();
-    return [controls, ...root.querySelectorAll('.leaflet-control, .leaflet-marker-pane .leaflet-marker-icon, .journey-marker, .journey-name'),
+    return [controls, ...root.querySelectorAll('.leaflet-control, .leaflet-marker-pane .leaflet-marker-icon, .place-marker, .journey-marker, .journey-name'),
         ...root.parentElement.querySelectorAll('.journey-panel:not([hidden], [data-map-controls], dialog)')].map(element => {
         const rect = element.getBoundingClientRect();
         return {
@@ -58,7 +58,7 @@ function reserve(point, label, size, occupied, margin, routes) {
         if (left < margin || top < margin || right + margin > size.x || bottom + margin > size.y) return false;
         if (occupied.some(box => right + margin > box.left && left - margin < box.right
             && bottom + margin > box.top && top - margin < box.bottom)) return false;
-        if (routes && (label.kind === 'range' || label.kind === 'peak')) {
+        if (routes && (label.kind === 'range' || label.kind === 'peak' || label.kind === 'place')) {
             const pad = margin + 4; // Halbe Breite der Routenkontur.
             // Das Prüfrechteck ins Koordinatensystem des mitbewegten Routen-SVG verschieben.
             const { x, y } = routes.offset;
@@ -75,7 +75,7 @@ function labelMarker(label, position) {
     const text = document.createElement('span');
     text.textContent = name;
     text.style.fontSize = `${size}px`;
-    text.style.letterSpacing = `${spacing}px`;
+    text.style.letterSpacing = `${spacing ?? 0}px`;
     if (label.elevation) {
         const elevation = document.createElement('small');
         elevation.textContent = label.elevation;
@@ -91,26 +91,32 @@ function labelMarker(label, position) {
         dot.style.width = dot.style.height = `${label.diameter}px`;
         html.append(dot);
     }
-    return L.marker(position, {
-        pane: labelPane,
-        interactive: false,
+    const marker = L.marker(position, {
+        pane: kind === 'place' ? 'place-names' : labelPane,
+        interactive: kind === 'place',
         keyboard: false,
         icon: L.divIcon({
-            className: `maddraxiversum-label maddraxiversum-label--${kind}`,
+            className: `maddraxiversum-label maddraxiversum-label--${kind}` + (kind === 'place' ? ' place-' + label.type : ''),
             html,
             iconSize: [width, height],
             iconAnchor: anchor(label),
         }),
     });
+    if (kind === 'place') marker.on('click', label.open);
+    return marker;
 }
 
 export function mountMapLabels(root, map, toggle, signal) {
     const controls = toggle.closest('[data-map-controls]');
     if (!map.getPane(labelPane)) map.createPane(labelPane);
+    if (!map.getPane('place-names')) map.createPane('place-names');
     const names = L.layerGroup().addTo(map);
     const ranges = L.layerGroup().addTo(map);
     const peaks = L.layerGroup().addTo(map);
-    const layerFor = label => label.kind === 'range' ? ranges : label.kind === 'peak' ? peaks : names;
+    const cityNames = L.layerGroup().addTo(map);
+    const layers = { range: ranges, peak: peaks, place: cityNames };
+    const layerFor = label => layers[label.kind] ?? names;
+    let cities = [];
     const catalogs = new Map();
     const loading = new Set();
     const markers = new Map();
@@ -125,7 +131,7 @@ export function mountMapLabels(root, map, toggle, signal) {
     }
 
     function clear() {
-        for (const layer of [names, ranges, peaks]) layer.clearLayers();
+        for (const layer of [names, ranges, peaks, cityNames]) layer.clearLayers();
         markers.clear();
     }
 
@@ -133,8 +139,8 @@ export function mountMapLabels(root, map, toggle, signal) {
         frame = undefined;
         const catalog = catalogs.get(url);
         const zoom = map.getZoom();
-        const labels = catalog?.levels?.[zoom];
-        if (!toggle.checked || !labels) return clear();
+        const labels = catalog?.levels?.[zoom] ?? [];
+        if (!toggle.checked) return clear();
 
         const occupied = obstacles(root, controls);
         const places = new Set([...root.querySelectorAll('.journey-name')].map(node => node.textContent));
@@ -145,9 +151,20 @@ export function mountMapLabels(root, map, toggle, signal) {
             offset: map.layerPointToContainerPoint(routeGeometry.origin),
         };
         const visible = new Set();
+        for (const variants of cities) {
+            if (!variants.length) continue;
+            const position = [variants[0].lat, variants[0].lon];
+            const point = map.latLngToContainerPoint(position);
+            // Wenn alle freien Seiten eine Linie schneiden, liegt der Name vor der Linie.
+            const fits = geometry => variants.find(label => reserve(point, label, size, occupied, 5, geometry));
+            const label = fits(routes) ?? (routes && fits(null));
+            if (!label) continue;
+            visible.add(label);
+            if (!markers.has(label)) markers.set(label, labelMarker(label, position).addTo(cityNames));
+        }
         for (const entry of labels) {
             const label = entry.compact && size.x <= 640 ? entry.compact : entry;
-            if ((label.kind === 'range' || label.kind === 'peak') && places.has(label.name)) continue;
+            if (places.has(label.name)) continue;
             // Bei der umlaufenden Weltkarte nur die nächstgelegene Kopie beschriften.
             const lon = url === root.dataset.worldLabelsUrl
                 ? label.lon + 360 * Math.round((center - label.lon) / 360)
@@ -196,8 +213,14 @@ export function mountMapLabels(root, map, toggle, signal) {
         if (layer instanceof L.Marker && layer.options.pane === 'markerPane') schedule();
     }
 
+    function placesChanged({ entries }) {
+        cities = entries.map(entry => entry.anchors.map(([anchorX, anchorY]) => ({ ...entry, anchorX, anchorY })));
+        schedule();
+    }
+
     async function refresh() {
         clear();
+        if (cities.length) schedule();
         if (!toggle.checked || loading.has(url)) return;
         const requested = url;
         if (!catalogs.has(requested)) {
@@ -228,6 +251,8 @@ export function mountMapLabels(root, map, toggle, signal) {
     map.on('zoomstart', clear);
     map.on('move zoomend resize', schedule);
     map.on('journeychange', journeyChanged);
+    map.on('placeschange', placesChanged);
+    map.on('placepanelchange', schedule);
     map.on('layeradd layerremove', markerChanged);
     document.fonts?.addEventListener('loadingdone', () => {
         clear();
@@ -238,9 +263,11 @@ export function mountMapLabels(root, map, toggle, signal) {
         map.off('zoomstart', clear);
         map.off('move zoomend resize', schedule);
         map.off('journeychange', journeyChanged);
+        map.off('placeschange', placesChanged);
+        map.off('placepanelchange', schedule);
         map.off('layeradd layerremove', markerChanged);
         clear();
-        for (const layer of [names, ranges, peaks]) layer.remove();
+        for (const layer of [names, ranges, peaks, cityNames]) layer.remove();
     }, { once: true });
 
     refresh();

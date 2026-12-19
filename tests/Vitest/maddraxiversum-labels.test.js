@@ -139,6 +139,19 @@ it('uses the compact range on narrow maps and protects both journey names and ro
     expect(names()).toEqual(['Eisgebirge']);
 });
 
+it('keeps only one Kleines Meer even when the lake and the novel caption have room for both', async () => {
+    http.get.mockResolvedValue(catalog({ ...label('Kleines Meer', 4), kind: 'sea' }));
+    const draw = createJourneyLayer(map, '', vi.fn(), vi.fn(), controller.signal);
+    mount();
+    draw({ books: [{ number: 7, place: 'Kleines Meer', point: [0, 0], labelZoom: 5 }], legs: [], fog: true });
+    await paint();
+    expect(root.querySelector('.journey-name').textContent).toBe('Kleines Meer');
+    expect(names()).toEqual([]);
+    draw(null);
+    await paint();
+    expect(names()).toEqual(['Kleines Meer']);
+});
+
 it('keeps range and summit collisions aligned with the route before moveend', async () => {
     http.get.mockResolvedValue(catalog(range('Eisgebirge'), { ...peak('Vesuv', 4), lat: -3 }));
     const draw = createJourneyLayer(map, '', vi.fn(), vi.fn(), controller.signal);

@@ -1,0 +1,150 @@
+/* Figma liefert eigene Zeichen für Filter, Ortsblatt und die einzelnen Kartenmaßstäbe. */
+.place-switches {
+    --place-city: url('../images/maddraxiversum/places/city-switch.svg');
+}
+.place-types {
+    --place-city: url('../images/maddraxiversum/places/city-filter.svg');
+    --place-ruin: url('../images/maddraxiversum/places/ruin-filter.svg');
+    --place-stone: url('../images/maddraxiversum/places/stone-filter.svg');
+    --place-water: url('../images/maddraxiversum/places/water-filter.svg');
+    --place-wave: url('../images/maddraxiversum/places/wave-filter.svg');
+    --place-history: url('../images/maddraxiversum/places/history-filter.svg');
+}
+.place-card {
+    --place-city: url('../images/maddraxiversum/places/city-detail.svg');
+    --place-ruin: url('../images/maddraxiversum/places/ruin-detail.svg');
+    --place-stone: url('../images/maddraxiversum/places/stone-detail.svg');
+    --place-water: url('../images/maddraxiversum/places/water-detail.svg');
+    --place-wave: url('../images/maddraxiversum/places/wave-detail.svg');
+    --place-history: url('../images/maddraxiversum/places/history-detail.svg');
+    --place-cave: url('../images/maddraxiversum/places/cave-detail.svg');
+    --place-house: url('../images/maddraxiversum/places/house-detail.svg');
+}
+.place-marker {
+    --place-city: url('../images/maddraxiversum/places/city.svg');
+    --place-water: url('../images/maddraxiversum/places/water.svg');
+    --place-wave: url('../images/maddraxiversum/places/wave.svg');
+    --place-history: url('../images/maddraxiversum/places/history.svg');
+    --place-cave: url('../images/maddraxiversum/places/cave.svg');
+    --place-house: url('../images/maddraxiversum/places/house.svg');
+}
+.place-z7 {
+    --place-city: url('../images/maddraxiversum/places/city-z7.svg');
+    --place-ruin: url('../images/maddraxiversum/places/ruin-z7.svg');
+    --place-stone: url('../images/maddraxiversum/places/stone-z7.svg');
+}
+.place-z9, .place-z8 {
+    --place-city: url('../images/maddraxiversum/places/city-z8.svg');
+    --place-ruin: url('../images/maddraxiversum/places/ruin-z8.svg');
+    --place-stone: url('../images/maddraxiversum/places/stone-z8.svg');
+}
+.place-z10 {
+    --place-city: url('../images/maddraxiversum/places/city-z10.svg');
+    --place-ruin: url('../images/maddraxiversum/places/ruin-z10.svg');
+    --place-stone: url('../images/maddraxiversum/places/stone-z10.svg');
+}
+.place-z11 {
+    --place-city: url('../images/maddraxiversum/places/city-z11.svg');
+    --place-ruin: url('../images/maddraxiversum/places/ruin-z11.svg');
+    --place-stone: url('../images/maddraxiversum/places/stone-z11.svg');
+}
+.place-z12 {
+    --place-city: url('../images/maddraxiversum/places/city-z12.svg');
+    --place-ruin: url('../images/maddraxiversum/places/ruin-z12.svg');
+    --place-stone: url('../images/maddraxiversum/places/stone-z12.svg');
+}
+.place-z8 .place-triest {
+    --place-city: url('../images/maddraxiversum/places/city-triest.svg');
+}
+.place-z8 .place-millan {
+    --place-ruin: url('../images/maddraxiversum/places/ruin-millan.svg');
+    --place-stone: url('../images/maddraxiversum/places/stone-millan.svg');
+}
+.place-z12 .place-triest {
+    --place-city: url('../images/maddraxiversum/places/city.svg');
+}
+
+.place-symbol {
+    position: relative;
+    display: block;
+    flex: none;
+    width: 28px;
+    aspect-ratio: 1;
+    font-size: 28px;
+    pointer-events: none;
+    filter: drop-shadow(0 0.06em 0.06em #061b2285);
+}
+
+.place-symbol::before, .place-symbol::after {
+    content: "";
+    position: absolute;
+    inset: 4.167%;
+    border-radius: 50%;
+}
+
+.place-symbol::before {
+    background: var(--place-fill);
+    border: 0.05625em solid #fff5db;
+}
+
+.place-symbol::after {
+    inset: 0;
+    border-radius: 0;
+    background-repeat: no-repeat;
+}
+
+.place-symbol.place-city { --place-fill: #074852; }
+.place-city.place-symbol::after {
+    background-image: var(--place-city);
+    background-size: 54.5% 50.1%;
+    background-position: 50% 45.8%;
+}
+
+.place-symbol.place-ruin { --place-fill: #8c3d25; }
+.place-ruin.place-symbol::before {
+    inset: 14.58%;
+    border-radius: 17.65%;
+    rotate: 45deg;
+}
+.place-ruin.place-symbol::after {
+    background-image: var(--place-ruin), var(--place-stone);
+    background-size: 37.44% 41.93%, 5.24% 6.74%;
+    background-position: 46.5% 48.2%, 73.5% 67.8%;
+}
+
+.place-symbol.place-water { --place-fill: #1f4f92; }
+.place-water.place-symbol::after {
+    background-image: var(--place-water), var(--place-wave), var(--place-wave);
+    background-size: 53.57% 25%, 53.57% 9.34%, 53.57% 9.34%;
+    background-position: 50% 35.72%, 50% 60.34%, 50% 72.16%;
+}
+
+.place-symbol.place-history { --place-fill: #76501f; }
+.place-history.place-symbol::after {
+    background-image: var(--place-history);
+    background-size: 43.33% 50%;
+    background-position: center;
+}
+
+.place-symbol.place-cave { --place-fill: #51405e; }
+.place-cave.place-symbol::before { border-radius: 25%; }
+.place-cave.place-symbol::after {
+    background-image: var(--place-house), var(--place-cave);
+    background-size: 20.71% 21.58%, 55.23% 50.92%;
+    background-position: 50% 61.1%, 50% 47.1%;
+}
+
+.place-symbol.place-bunker { --place-fill: #384252; }
+.place-bunker.place-symbol::before { border-radius: 18.18%; }
+.place-bunker.place-symbol::after {
+    background-image: url('../images/maddraxiversum/places/bunker.svg');
+    background-size: 59.05% 37.83%;
+    background-position: 50% 55.2%;
+}
+
+.place-symbol.place-tech { --place-fill: #683f77; }
+.place-tech.place-symbol::after {
+    background-image: url('../images/maddraxiversum/places/center.svg'), url('../images/maddraxiversum/places/left.svg'), url('../images/maddraxiversum/places/right.svg');
+    background-size: 23.21% 42.86%, 15.54% 33.48%, 15.54% 33.48%;
+    background-position: center, 24.31% 51.68%, 75.69% 51.68%;
+}

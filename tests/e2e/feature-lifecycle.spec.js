@@ -160,6 +160,72 @@ test('map labels switch ranges and summits together while the same relief tiles 
     await expect(peak).toBeVisible();
 });
 
+test('Bolluna labels the city once and keeps MX 2 clear of the city name', async ({ page }) => {
+    test.setTimeout(60_000);
+    await page.setViewportSize({ width: 1440, height: 1000 });
+    await login(page);
+    await page.goto('/maddraxiversum');
+    await ready(page, '[data-maddraxiversum-map]');
+    // Erst auf Zoom 8 wechseln, dann den Schauplatz zwischen den Bedienfeldern zentrieren.
+    await page.locator('#map .leaflet-control-zoom-in').click({ modifiers: ['Shift'] });
+    await expectMapLayer(page, 'ittalya');
+    await page.getByRole('button', { name: 'Romanliste' }).click();
+    await page.locator('#journey-list').getByRole('button', { name: /Stadt der Verdammten/ }).click();
+    await expect(page.getByRole('button', { name: 'Bolluna · Ruinenstadt' })).toBeInViewport();
+
+    const name = page.locator('#map .maddraxiversum-label--place').filter({ hasText: /^Bolluna$/ });
+    const caption = page.locator('#map .journey-name').filter({ hasText: /^Bolluna$/ });
+    const novel = page.locator('#map [data-novel="2"]');
+    await expect(novel).toHaveAttribute('aria-pressed', 'true');
+    await expect(name).toBeInViewport();
+    await expect(caption).toHaveCount(0);
+    expect(await name.evaluate(element => {
+        const a = element.getBoundingClientRect();
+        return [...document.querySelectorAll('#map .journey-marker, #map .journey-name')].some(other => {
+            const b = other.getBoundingClientRect();
+            return a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top;
+        });
+    })).toBe(false);
+    await page.getByRole('checkbox', { name: 'Beschriftungen' }).uncheck();
+    await expect(name).toHaveCount(0);
+    await expect(caption).toHaveCount(0);
+    await page.locator('[data-journey-card] [data-journey-close]').click();
+    await novel.click();
+    await expect(page.locator('[data-journey-card]')).toContainText('Stadt der Verdammten');
+});
+
+test('Rooma has a single interactive marker and shares its label switch with the map', async ({ page }) => {
+    test.setTimeout(60_000);
+    await page.setViewportSize({ width: 1440, height: 1000 });
+    await login(page);
+    await page.goto('/maddraxiversum');
+    await ready(page, '[data-maddraxiversum-map]');
+    await zoomToMax(page);
+    await page.getByRole('button', { name: 'Romanliste' }).click();
+    await page.locator('#journey-list').getByRole('button', { name: /Rom sehen und sterben/ }).click();
+
+    const marker = page.getByRole('button', { name: 'Rooma · Früherer Standort' });
+    const name = page.locator('.maddraxiversum-label--place').filter({ hasText: 'Rooma' });
+    const card = page.locator('[data-place-card]');
+    await expect(marker).toBeInViewport();
+    await marker.press('Enter');
+    await expect(page.locator('[data-journey-card]')).toBeHidden();
+    await expect(card).toContainText('Was von Rooma blieb');
+    await card.getByRole('button', { name: '2549' }).click();
+    await expect(card).toContainText('Stadt der Cesaren-Welt');
+    await page.keyboard.press('Escape');
+    await expect(marker).toBeFocused();
+    await expect(name).toBeVisible();
+    const labels = page.getByRole('checkbox', { name: 'Beschriftungen' });
+    await labels.uncheck();
+    await expect(name).toHaveCount(0);
+    await marker.press('Space');
+    await expect(card).toContainText('Was von Rooma blieb');
+    await page.getByRole('checkbox', { name: 'Früherer Ort' }).uncheck();
+    await expect(marker).toHaveCount(0);
+    await expect(card).toBeHidden();
+});
+
 test('Suizza loads the Zürichsee detail tiles at zoom 12 with and without fog', async ({ page }) => {
     test.setTimeout(60_000);
     await page.setViewportSize({ width: 1440, height: 1000 });
