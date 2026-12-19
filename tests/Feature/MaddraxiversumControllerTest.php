@@ -32,6 +32,16 @@ test('maddraxikon redirects to the existing member map', function (): void {
         ->get('/maddraxikon')->assertRedirectToRoute('maddraxiversum.index');
 });
 
+test('only the Maddraxiversum map omits the member breadcrumbs and keeps its page title', function (): void {
+    Config::set('app.testing_minimal_layout', false);
+    $this->actingAs($this->actingMember('Ehrenmitglied'));
+    $this->get(route('maddraxiversum.index'))->assertOk()
+        ->assertSee('<title>Maddraxiversum', false)
+        ->assertDontSee('aria-label="Brotkrumen"', false);
+    $this->get(route('mitglieder.karte'))->assertOk()
+        ->assertSee('aria-label="Brotkrumen"', false);
+});
+
 test('index shows map when user has unlocked reward', function (): void {
     $user = $this->actingMember('Mitglied', 15);
     $this->purchaseMaddraxiversumReward($user);
@@ -45,6 +55,8 @@ test('index shows map when user has unlocked reward', function (): void {
         ->assertSee('data-world-zoom="6"', false)
         ->assertSee('data-maddraxiversum-labels checked', false)
         ->assertSee('data-maddraxiversum-cities checked', false)
+        ->assertSee('data-maddraxiversum-wiki-cities autocomplete="off"', false)
+        ->assertSee('aria-controls="map-settings"', false)
         ->assertSee('data-place-filter="tech"', false)
         ->assertSee('data-place-filter="bunker"', false)
         ->assertSee('Grotta Gigante')

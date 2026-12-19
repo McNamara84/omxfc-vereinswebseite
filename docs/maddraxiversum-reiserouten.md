@@ -1,6 +1,8 @@
 # Reiserouten im Maddraxiversum
 
-Unter `/maddraxiversum` startet die Karte mit dem Zyklus Euree und beiden Figuren. Die vier Zyklen Euree (MX 1–24), Meeraka (MX 25–49), Expedition (MX 50–74) und Kratersee (MX 75–99) lassen sich einzeln und zusammen auswählen. Die Romanliste führt zum jeweiligen Hauptschauplatz. Fehlt ein verlässlicher Ort, öffnet sich der Bericht ohne Sprung auf der Karte.
+Unter `/maddraxiversum` startet die Karte beim ersten Aufruf mit dem Zyklus Euree und beiden Figuren. Ein Bericht öffnet sich erst nach Auswahl eines Romans oder einer Etappe. Die vier Zyklen Euree (MX 1–24), Meeraka (MX 25–49), Expedition (MX 50–74) und Kratersee (MX 75–99) lassen sich einzeln und zusammen auswählen. Die Romanliste führt zum jeweiligen Hauptschauplatz. Fehlt ein verlässlicher Ort, öffnet sich der Bericht ohne Sprung auf der Karte.
+
+Über **Kartensteuerung** oben rechts lässt sich die gesamte Leiste ein- und ausklappen. Die gewählten Ebenen bleiben dabei aktiv. Der Browser merkt sich, ob die Leiste eingeklappt ist.
 
 Die Auswahl für Reiserouten, Figuren, Zyklen, Transportmittel und Städte bleibt im Browser unter `omxfc.maddraxiversum.journeys` gespeichert. Die Legende der Transportmittel startet eingeklappt und merkt sich ebenfalls die letzte Einstellung. Der Kartennebel ist bei jedem Aufruf aktiv. Nur Admins mit Kartenzugang können ihn ausschalten.
 

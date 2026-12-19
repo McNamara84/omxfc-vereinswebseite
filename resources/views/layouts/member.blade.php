@@ -1,5 +1,6 @@
 @php($pageNavigation = app(\App\Support\Navigation\PageNavigation::class)->resolve(auth()->user(), 'member'))
 @php($title = $title ?? ($pageNavigation['title'] . ' – Offizieller MADDRAX Fanclub e. V.'))
+@php($isMaddraxiversum = request()->routeIs('maddraxiversum.index'))
 <!DOCTYPE html>
 <html lang="de" data-theme="caramellatte">
 <head>
@@ -85,11 +86,13 @@
                 <x-slot:content class="!p-0">
                     <div
                         id="main-content" tabindex="-1"
-                        class="relative w-full scroll-mt-24 pb-12 pt-3 sm:pt-5 lg:pb-16"
+                        @class(['relative w-full scroll-mt-24', 'pb-12 pt-3 sm:pt-5 lg:pb-16' => ! $isMaddraxiversum])
                         data-testid="member-content"
                         wire:transition.navigate="member-content"
                     >
-                        <x-ui.breadcrumbs :items="$pageNavigation['breadcrumbs']" />
+                        @unless ($isMaddraxiversum)
+                            <x-ui.breadcrumbs :items="$pageNavigation['breadcrumbs']" />
+                        @endunless
                         {{ $slot }}
                     </div>
                 </x-slot:content>

@@ -29,7 +29,7 @@ vi.mock('../../resources/js/maddraxiversum-labels', () => ({ mountMapLabels: moc
 vi.mock('../../resources/js/maddraxiversum-places', () => ({ mountMapPlaces: () => mocks.places }));
 vi.mock('../../resources/js/http/client', () => ({ default: { get: mocks.get, post: mocks.post } }));
 import { calculateBearing, mountMaddraxiversum } from '../../resources/js/maddraxiversum';
-let cleanup;
+let cleanup, wikiCities;
 const tick = async () => { await vi.advanceTimersByTimeAsync(0); };
 beforeEach(() => {
     vi.useFakeTimers();
@@ -39,6 +39,10 @@ beforeEach(() => {
     document.body.innerHTML = '<meta name="csrf-token" content="TOKEN"><div id="map" data-max-zoom="12" data-world-zoom="6" data-tile-url="/maddraxiversum/karte/ittalya/{z}/{x}/{y}"></div><dialog id="mission-modal"></dialog><h3 id="mission-title"></h3><p id="mission-description"></p><span id="mission-duration"></span><button id="start-mission"></button>';
     document.querySelector('dialog').showModal = vi.fn();
     document.querySelector('dialog').close = vi.fn();
+    wikiCities = document.createElement('input');
+    wikiCities.type = 'checkbox';
+    wikiCities.dataset.maddraxiversumWikiCities = '';
+    document.body.appendChild(wikiCities);
     mocks.get.mockImplementation(url => Promise.resolve(url === '/maddraxikon-staedte'
         ? { data: { query: { results: {
             Waashton: { visibleWithFog: false, printouts: { Koordinaten: [{ lat: 38.9, lon: -77 }] }, fullurl: '/waashton' },
@@ -90,11 +94,12 @@ describe('Maddraxiversum lifecycle', () => {
     it('cancels both pending map requests when navigation is aborted', async () => {
         const navigation = new AbortController();
         cleanup = mountMaddraxiversum(document.getElementById('map'), { signal: navigation.signal });
+        wikiCities.click();
         navigation.abort();
         await tick();
         expect(mocks.get.mock.calls.map(([url, options]) => [url, options.signal.aborted])).toEqual([
-            ['/maddraxikon-staedte', true],
             ['/mission/status', true],
+            ['/maddraxikon-staedte', true],
         ]);
         expect(mocks.leaflet.marker).not.toHaveBeenCalled();
         expect(console.error).not.toHaveBeenCalled();
@@ -110,6 +115,7 @@ describe('Maddraxiversum lifecycle', () => {
     });
     it('waits for city data when the zoom changes while the map is loading', async () => {
         mount();
+        wikiCities.click();
         const zoomEnd = mocks.map.on.mock.calls.find(([event]) => event === 'zoomend')[1];
         zoomEnd();
         expect(mocks.map.addLayer).not.toHaveBeenCalled();
@@ -121,7 +127,7 @@ describe('Maddraxiversum lifecycle', () => {
         expect(mocks.map.addLayer).toHaveBeenCalledWith(mocks.cluster);
     });
     it('loads only the fog layer and visible cities and keeps small scales clear', async () => {
-        mount(); await tick();
+        mount(); wikiCities.click(); await tick();
         expect(mocks.leaflet.map).toHaveBeenCalledWith(document.getElementById('map'), expect.objectContaining({ minZoom: 0, maxZoom: 12 }));
         expect(mocks.map.attributionControl.setPosition).toHaveBeenCalledWith('bottomleft');
         expect(mocks.leaflet.latLngBounds).toHaveBeenCalledWith([[-60.25, -98.25], [69.25, 30.5]]);
@@ -177,30 +183,36 @@ describe('Maddraxiversum lifecycle', () => {
         expect(done).toHaveBeenCalledWith(null, gap);
         expect(done).toHaveBeenCalledWith(null, outside);
     });
-    it('closes city popups and keeps markers hidden across zoom changes until re-enabled', async () => {
-        const cities = document.createElement('input');
-        cities.type = 'checkbox';
-        cities.dataset.maddraxiversumCities = '';
-        cities.checked = true;
-        document.body.appendChild(cities);
+    it('loads wiki markers only on demand and respects the switch while loading and zooming', async () => {
         mount();
         await tick();
+        expect(mocks.get.mock.calls.map(([url]) => url)).toEqual(['/mission/status']);
+        expect(mocks.MarkerClusterGroup).not.toHaveBeenCalled();
+
+        wikiCities.click();
+        wikiCities.click();
+        await tick();
+        expect(mocks.map.addLayer).not.toHaveBeenCalled();
+        wikiCities.click();
         expect(mocks.map.addLayer).toHaveBeenCalledWith(mocks.cluster);
 
-        cities.click();
-        expect(mocks.map.closePopup).toHaveBeenCalledTimes(1);
+        mocks.map.closePopup.mockClear();
+        wikiCities.click();
+        expect(mocks.map.closePopup).toHaveBeenCalledOnce();
         expect(mocks.map.removeLayer).toHaveBeenCalledWith(mocks.cluster);
         const zoomEnd = mocks.map.on.mock.calls.find(([event]) => event === 'zoomend')[1];
         zoomEnd();
         expect(mocks.map.addLayer).toHaveBeenCalledTimes(1);
 
-        cities.click();
+        wikiCities.click();
         expect(mocks.map.addLayer).toHaveBeenCalledTimes(2);
         expect(mocks.map.addLayer).toHaveBeenLastCalledWith(mocks.cluster);
+        expect(mocks.get.mock.calls.filter(([url]) => url === '/maddraxikon-staedte')).toHaveLength(1);
     });
     it('replaces curated places before clustering and keeps the remaining wiki markers', async () => {
         document.getElementById('map').dataset.places = '[]';
         const toggle = mountAdmin();
+        wikiCities.click();
         await tick();
         expect(mocks.cluster.addLayer).toHaveBeenCalledTimes(2);
         toggle.click();
@@ -216,6 +228,7 @@ describe('Maddraxiversum lifecycle', () => {
         labels.dataset.maddraxiversumLabels = '';
         document.body.appendChild(labels);
         const toggle = mountAdmin();
+        wikiCities.click();
         await tick();
         expect(mocks.mountMapLabels).toHaveBeenCalledWith(document.getElementById('map'), mocks.map, labels, expect.any(AbortSignal));
         const [fog, world] = mocks.leaflet.layerGroup.mock.results.map(result => result.value).filter(group => group.layers);
@@ -311,7 +324,7 @@ describe('Maddraxiversum lifecycle', () => {
         let resolveCities;
         mocks.get.mockImplementation(url => url === '/maddraxikon-staedte'
             ? new Promise(resolve => { resolveCities = resolve; }) : Promise.resolve({ data: { status: 'none' } }));
-        mount(); start(); await vi.advanceTimersByTimeAsync(1200);
+        mount(); wikiCities.click(); start(); await vi.advanceTimersByTimeAsync(1200);
         cleanup(); cleanup = undefined;
         resolveCities({ data: { query: { results: {} } } });
         await vi.runAllTimersAsync();
@@ -331,7 +344,8 @@ describe('Maddraxiversum lifecycle', () => {
     });
     it('handles failed cities and status requests without unhandled rejections', async () => {
         mocks.get.mockRejectedValue(new Error('offline'));
-        mount(); await tick();
+        mount(); wikiCities.click(); await tick();
+        expect(wikiCities.checked).toBe(false);
         expect(console.error).toHaveBeenCalledTimes(2);
     });
 });

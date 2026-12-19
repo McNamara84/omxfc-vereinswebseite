@@ -92,6 +92,7 @@ export function mountMaddraxiversum(root, { signal: parentSignal } = {}) {
 
     // Den Startausschnitt vor der ersten Kachelanfrage festlegen.
     const cityToggle = root.parentElement.querySelector('[data-maddraxiversum-cities]');
+    const wikiCityToggle = root.parentElement.querySelector('[data-maddraxiversum-wiki-cities]');
     const setJourneyFog = root.dataset.journeysUrl && mountMapJourneys(root, map, cityToggle, signal);
     const labelsToggle = root.parentElement.querySelector('[data-maddraxiversum-labels]');
     const setLabelFog = labelsToggle && mountMapLabels(root, map, labelsToggle, signal);
@@ -121,11 +122,12 @@ export function mountMaddraxiversum(root, { signal: parentSignal } = {}) {
 
     let cityMarkers;
     let cities;
+    let loadingCities = false;
 
     function updateCityVisibility() {
         if (!cityMarkers) return;
         // In der Weltansicht würde schon ein Marker die freigelegten Regionen verdecken.
-        if ((cityToggle && !cityToggle.checked) || (fogActive && map.getZoom() < 4)) {
+        if (!wikiCityToggle.checked || (fogActive && map.getZoom() < 4)) {
             map.removeLayer(cityMarkers);
         } else {
             map.addLayer(cityMarkers);
@@ -139,10 +141,14 @@ export function mountMaddraxiversum(root, { signal: parentSignal } = {}) {
     }
     updateScale();
     map.on('zoomend', updateScale);
-    cityToggle?.addEventListener('change', () => {
-        map.closePopup();
-        updateCityVisibility();
-    }, { signal });
+    if (wikiCityToggle) {
+        wikiCityToggle.checked = false;
+        wikiCityToggle.addEventListener('change', () => {
+            map.closePopup();
+            if (wikiCityToggle.checked && !cities && !loadingCities) loadCities();
+            updateCityVisibility();
+        }, { signal });
+    }
 
     if (fogToggle && root.dataset.worldTileUrl) {
         const worldLayer = terrain(root.dataset.worldTileUrl, tileOptions, worldZoom);
@@ -185,12 +191,22 @@ export function mountMaddraxiversum(root, { signal: parentSignal } = {}) {
         ]
     };
 
-    // Lade Städte und erstelle Marker mit Popup und Missionslink
-    http.get('/maddraxikon-staedte', { signal }).then(response => {
-        if (signal.aborted) return;
-        cities = response.data.query.results;
-        renderCities();
-    }).catch(error => { if (!signal.aborted) console.error(error); });
+    // Die alten Wiki-Marker sind unabhängig von den Ortszeichen und starten ausgeblendet.
+    async function loadCities() {
+        loadingCities = true;
+        try {
+            const response = await http.get('/maddraxikon-staedte', { signal });
+            if (signal.aborted) return;
+            cities = response.data.query.results;
+            renderCities();
+        } catch (error) {
+            if (signal.aborted) return;
+            wikiCityToggle.checked = false;
+            console.error(error);
+        } finally {
+            loadingCities = false;
+        }
+    }
 
     function renderCities() {
         if (cityMarkers) map.removeLayer(cityMarkers);

@@ -49,6 +49,8 @@ export function mountMapJourneys(root, map, cityToggle, signal) {
     const on = (target, type, listener) => target.addEventListener(type, listener, { signal });
     const controls = find('[data-map-controls]');
     const icons = controls.dataset.icons;
+    const settings = find('#map-settings');
+    const foldSettings = find('[aria-controls="map-settings"]');
     const toggle = find('[data-maddraxiversum-journeys]');
     const transport = find('[data-journey-transport]');
     const filters = find('#journey-filters');
@@ -79,6 +81,7 @@ export function mountMapJourneys(root, map, cityToggle, signal) {
     let interacted = false;
 
     toggle.checked = saved.enabled !== false;
+    settings.hidden = saved.collapsed === true;
     transport.checked = saved.transport !== false;
     cityToggle.checked = saved.cities ?? cityToggle.defaultChecked;
     for (const input of radio) input.checked = input.value === figure;
@@ -87,7 +90,7 @@ export function mountMapJourneys(root, map, cityToggle, signal) {
         try {
             localStorage.setItem(preference, JSON.stringify({
                 enabled: toggle.checked, cities: cityToggle.checked, transport: transport.checked,
-                cycles, figure, showKey,
+                cycles, figure, showKey, collapsed: settings.hidden,
             }));
         } catch {
             // Die Karte bleibt auch ohne lokalen Speicher bedienbar.
@@ -95,6 +98,7 @@ export function mountMapJourneys(root, map, cityToggle, signal) {
     }
 
     function layout() {
+        foldSettings.setAttribute('aria-expanded', String(!settings.hidden));
         filters.hidden = !toggle.checked || !expanded;
         fold.hidden = !toggle.checked;
         fold.setAttribute('aria-expanded', String(!filters.hidden));
@@ -165,7 +169,7 @@ export function mountMapJourneys(root, map, cityToggle, signal) {
         map.setView(map.unproject(position, zoom), zoom, { animate: false });
     }
 
-    function select(item, locate = false, focus = true) {
+    function select(item, locate = false) {
         map.fire('journeyopen');
         list.hidden = true;
         if (mobile()) expanded = false;
@@ -186,7 +190,7 @@ export function mountMapJourneys(root, map, cityToggle, signal) {
         render();
         if (locate && (item.point || item.path)) locateItem(item);
         else if (item.estimated && mobile()) locateItem(item, map.getZoom());
-        if (focus) card.querySelector('[data-field="title"]').focus({ preventScroll: true });
+        card.querySelector('[data-field="title"]').focus({ preventScroll: true });
     }
 
     function openList(mode, matches) {
@@ -293,17 +297,18 @@ export function mountMapJourneys(root, map, cityToggle, signal) {
             for (const parent of parents) parent.append(cycleRow(cycle, i + 1, cycles.includes(i + 1)));
         });
         if ((!initial || !interacted) && (cycles.includes(3) || cycles.includes(4))) focusRoute();
-        const start = initial && !interacted && cycles.length === 1 && cycles[0] === 1 && figure === 'both'
-            && catalog.books.find(book => book.number === 21);
-        if (start && map.getZoom() === 5 && map.getSize().y >= 580 && map.getBounds().contains(start.point)) {
-            select(start, false, false);
-        } else render();
+        render();
     }
 
     // Eine späte Antwort darf geöffnete Filter und die aktuelle Kartensicht nicht verdrängen.
     for (const event of ['pointerdown', 'keydown', 'wheel', 'click']) {
         container.addEventListener(event, () => { interacted = true; }, { signal, capture: true, once: true });
     }
+    on(foldSettings, 'click', () => {
+        settings.hidden = !settings.hidden;
+        persist();
+        render();
+    });
     on(toggle, 'change', () => {
         expanded = toggle.checked && !mobile();
         persist();
@@ -340,7 +345,8 @@ export function mountMapJourneys(root, map, cityToggle, signal) {
         render();
         const marker = previous && root.querySelector('[data-novel="' + previous + '"]');
         const trigger = listMode === 'books' ? listButton : stagesButton;
-        (marker || (fromList && !filters.hidden ? trigger : fold)).focus({ preventScroll: true });
+        const fallback = fromList && !filters.hidden ? trigger : fold;
+        (marker || (settings.hidden ? foldSettings : fallback)).focus({ preventScroll: true });
     }
     for (const button of container.querySelectorAll('[data-journey-close]')) {
         on(button, 'click', () => button.closest('dialog') ? chooser.close() : dismiss());

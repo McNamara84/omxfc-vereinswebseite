@@ -29,9 +29,33 @@
 .journey-controls {
     top: 32px;
     right: 32px;
-    width: min(290px, 100% - 96px);
-    padding: 8px 16px 3px;
+    width: min(304px, 100% - 96px);
+    padding: 0 16px 3px;
 }
+.journey-controls:has(#map-settings[hidden]):has(.place-card[hidden]) {
+    width: fit-content;
+    padding-bottom: 0;
+}
+.map-controls-toggle {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    width: 100%;
+    min-height: 46px;
+    color: var(--ink);
+    background: var(--paper);
+    font-weight: 750;
+}
+.journey-controls:has(.place-card[hidden]) .map-controls-toggle {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+}
+.map-controls-toggle:hover { color: var(--rust); }
+.map-controls-toggle:focus-visible { outline-offset: -1px; }
+.map-controls-toggle img:last-child { margin-left: auto; }
+.map-controls-toggle[aria-expanded="true"] { border-bottom: 1px solid var(--rule); }
+.map-controls-toggle[aria-expanded="true"] img:last-child { transform: rotate(180deg); }
 
 .journey-row, .journey-row label, .journey-link, .journey-key, .journey-key span,
 .journey-panel header, .journey-card footer, .journey-place,
@@ -42,8 +66,8 @@
 }
 
 .journey-row { min-height: 41px; }
-.journey-row label + label, .journey-fold, .journey-row h3, .journey-panel small { flex: none; }
-.journey-row label + label, .journey-fold, .journey-panel header button,
+.journey-fold, .journey-row h3, .journey-panel small { flex: none; }
+.journey-fold, .journey-panel header button,
 #journey-legend img:last-child, [data-journey-books] img { margin-left: auto; }
 .journey-main { min-height: 51px; border-top: 1px solid var(--rule); font-weight: 750; }
 .journey-fold {
@@ -240,13 +264,12 @@
         bottom: var(--bottom-gap);
         left: 50%;
         translate: -50%;
-        max-height: calc(100% - var(--bottom-gap) - 224px);
     }
-    #journey-list { max-height: calc(100% - var(--bottom-gap) - 190px); }
+    .journey-overlay, #journey-list { max-height: calc(100% - var(--bottom-gap) - var(--top-gap, 238px)); }
+    .journey-controls:has(#map-settings[hidden]) ~ .journey-overlay { --top-gap: 90px; }
 }
 @media (max-width: 450px) {
-    .journey-controls { width: min(290px, 100% - 94px); padding-inline: 10px; }
-    .journey-controls .journey-row:first-child { flex-wrap: wrap; }
+    .journey-controls { width: min(304px, 100% - 94px); padding-inline: 10px; }
     .journey-row, .journey-row label { gap: 6px; font-size: 14px; }
     .journey-key { font-size: 12px; gap: 3px; }
     .journey-key span { gap: 2px; }
@@ -257,6 +280,9 @@
     #journey-legend { font-size: 13px; padding-inline: 6px; }
     #journey-legend li { gap: 6px; }
     #journey-legend img:last-child { max-width: 32%; }
+}
+@media (max-width: 385px) {
+    .map-controls-toggle img:first-child { display: none; }
 }
 @media (max-height: 550px) {
     .journey-overlay, #journey-list { max-height: calc(100% - 86px); bottom: 45px; }
