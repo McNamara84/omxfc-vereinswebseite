@@ -2,20 +2,29 @@ import L from 'leaflet';
 import '../css/maddraxiversum-places.css';
 
 const preference = 'omxfc.maddraxiversum.places';
-// Weitere Treffer der Wiki-Abfrage für Ittalya und Suizza sind Dörfer, Bauwerke,
+// Weitere Treffer der Wiki-Abfrage sind Dörfer, Bauwerke,
 // alte Ortsnamen oder ein anderer Zeitstand desselben Orts.
 const replaced = new Set([
     'Borgo', 'Cassaréa', 'Sansiiro', 'Turin', 'Venedig (Stadt)', 'Rom (Cesaren-Welt)', 'Refugium Grotta Gigante',
     'Aire-la-Ville', 'Flühli', 'Meyrin', 'Poorta', 'Russin', 'Sankt Moritz', 'Versoix', 'Basel', 'Genf', 'Zürich',
+    'Ruupod', 'Kassel', 'Marienthal (Ahr)', 'Ursprung', 'Mynster', 'Straalsund', 'Neenbeech', 'Cooplens',
 ]);
 
-function markerButton(place, open) {
+function markerButton(place, open, offset) {
     const button = document.createElement('button');
     button.type = 'button';
     button.className = 'place-pin';
     button.setAttribute('aria-label', place.name + ' · ' + place.category);
     button.setAttribute('aria-controls', 'place-card');
     button.setAttribute('aria-expanded', 'false');
+    if (offset) {
+        const [dx, dy] = offset;
+        const leader = document.createElement('span');
+        leader.className = 'place-leader';
+        leader.style.width = Math.hypot(dx, dy) + 'px';
+        leader.style.transform = `rotate(${Math.atan2(-dy, -dx)}rad)`;
+        button.append(leader);
+    }
     const symbol = document.createElement('span');
     symbol.className = 'place-symbol place-' + place.type + ' place-' + place.name.toLowerCase().replaceAll(' ', '-');
     button.append(symbol);
@@ -28,6 +37,7 @@ function markerButton(place, open) {
 export function mountMapPlaces(root, map, cityToggle, signal) {
     const places = JSON.parse(root.dataset.places);
     const byName = new Map(places.map(place => [place.name, place]));
+    const aliases = new Set(places.flatMap(place => place.aliases ?? []));
     const find = selector => root.parentElement.querySelector(selector);
     const labelsToggle = find('[data-maddraxiversum-labels]');
     const controls = find('[data-place-controls]');
@@ -63,6 +73,12 @@ export function mountMapPlaces(root, map, cityToggle, signal) {
 
     function longitude(lon) {
         return fog ? lon : lon + 360 * Math.round((map.getCenter().lng - lon) / 360);
+    }
+
+    function markerPosition(place, zoom) {
+        const point = L.latLng(place.lat, longitude(place.lon));
+        const offset = place.layouts[zoom]?.offset;
+        return offset ? map.unproject(map.project(point, zoom).add(offset), zoom) : point;
     }
 
     function nearby() {
@@ -142,9 +158,11 @@ export function mountMapPlaces(root, map, cityToggle, signal) {
             const enabled = visible(place);
             // Nur unterhalb der Ortszoomstufe darf die Route den Namen übernehmen.
             // Ausgeschaltete Namen und Ortsarten bleiben auch am Roman ausgeblendet.
-            if (zoom >= place.minZoom || !enabled || labelsToggle?.checked === false) reservedNames.add(place.name);
-            const lon = longitude(place.lon);
-            const position = [place.lat, lon];
+            if (zoom >= place.minZoom || !enabled || labelsToggle?.checked === false) {
+                reservedNames.add(place.name);
+                for (const alias of place.aliases ?? []) reservedNames.add(alias);
+            }
+            const position = markerPosition(place, zoom);
             let item = markers.get(place);
             if (!layout || !enabled || !renderedBounds.contains(position)) {
                 if (item) layer.removeLayer(item.marker);
@@ -155,7 +173,7 @@ export function mountMapPlaces(root, map, cityToggle, signal) {
             const { diameter } = layout;
             if (!item || item.zoom !== zoom) {
                 if (item) layer.removeLayer(item.marker);
-                const button = markerButton(place, open);
+                const button = markerButton(place, open, layout.offset);
                 button.style.fontSize = diameter + 'px';
                 button.setAttribute('aria-expanded', String(selected === place));
                 const icon = L.divIcon({
@@ -165,12 +183,12 @@ export function mountMapPlaces(root, map, cityToggle, signal) {
                 const marker = L.marker(position, { icon, pane: 'places', interactive: false, keyboard: false }).addTo(layer);
                 item = { marker, button, zoom };
                 markers.set(place, item);
-            } else if (item.marker.getLatLng().lng !== lon) {
+            } else if (item.marker.getLatLng().lng !== position.lng) {
                 item.marker.setLatLng(position);
             }
             const anchors = fog ? layout.fogAnchors : layout.anchors;
             entries.push({
-                kind: 'place', name: place.name, type: place.type, lat: place.lat, lon, ...layout,
+                kind: 'place', name: place.name, type: place.type, lat: position.lat, lon: position.lng, ...layout,
                 anchors, open: () => open(place),
             });
         }
@@ -182,7 +200,7 @@ export function mountMapPlaces(root, map, cityToggle, signal) {
         const bounds = map.getBounds();
         // Auch abgeschaltete Kategorien müssen im Kartenausschnitt wieder einschaltbar sein.
         controls.hidden = !selected && !places.some(place => place.layouts[map.getZoom()]
-            && (place.visibleWithFog || !fog) && bounds.contains([place.lat, longitude(place.lon)]));
+            && (place.visibleWithFog || !fog) && bounds.contains(markerPosition(place, map.getZoom())));
         for (const { marker, button } of markers.values()) {
             button.tabIndex = bounds.contains(marker.getLatLng()) ? 0 : -1;
         }
@@ -215,7 +233,7 @@ export function mountMapPlaces(root, map, cityToggle, signal) {
     }, { signal });
     zoomButton.addEventListener('click', () => {
         const zoom = 12;
-        const project = place => map.project([place.lat, longitude(place.lon)], zoom);
+        const project = place => map.project(markerPosition(place, zoom), zoom);
         const targets = nearby();
         const group = L.bounds([selected, ...targets].map(project));
         // Bei einem einzelnen Ziel führt der Link auch auf kleinen Bildschirmen dorthin.
@@ -246,7 +264,7 @@ export function mountMapPlaces(root, map, cityToggle, signal) {
     }, { once: true });
     render();
     return {
-        replaces: name => byName.has(name) || replaced.has(name),
+        replaces: name => byName.has(name) || aliases.has(name) || replaced.has(name),
         setFog(active) { fog = active; render(); },
     };
 }

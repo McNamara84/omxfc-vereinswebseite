@@ -72,7 +72,7 @@ class MaddraxiversumController extends Controller
             // Nur die gefilterten Daten teilen. Bei Regeländerungen die Schlüsselversion erhöhen.
             $digest = hash('sha256', $catalog.$fog->fingerprint());
             $levels = Cache::remember(
-                'maddraxiversum.labels.fog.v2.'.MaddraxiversumFog::LABEL_MARGIN.'.'.$digest,
+                'maddraxiversum.labels.fog.v3.'.MaddraxiversumFog::LABEL_MARGIN.'.'.$digest,
                 now()->addWeek(),
                 fn (): array => $this->labelLevels($catalog, $fog),
             );
@@ -99,22 +99,37 @@ class MaddraxiversumController extends Controller
                         $label['compact'] = $this->labelLayout($compact);
                     }
                 }
-                $label = $this->labelLayout($label);
-                if ($fog !== null && ! $fog->revealsLabel(
-                    $label['lat'], $label['lon'], $zoom, $label['width'], $label['height'],
-                    $label['anchorX'] ?? null, $label['anchorY'] ?? null,
-                )) {
+                // Jeden möglichen Anker einzeln prüfen, bevor Koordinaten zum Client gelangen.
+                $alternatives = $label['alternatives'] ?? [];
+                unset($label['alternatives']);
+                $visible = [];
+                foreach ([[], ...$alternatives] as $position) {
+                    $candidate = $this->labelLayout(array_replace($label, $position));
+                    if ($fog === null || $this->labelVisible($fog, $zoom, $candidate)) {
+                        $visible[] = $candidate;
+                    }
+                }
+                if (! $visible) {
                     continue;
                 }
-                if ($fog !== null && isset($label['diameter'])
-                    && ! $fog->revealsLabel($label['lat'], $label['lon'], $zoom, $label['diameter'], $label['diameter'])) {
-                    continue;
+                $label = array_shift($visible);
+                if ($visible) {
+                    $label['alternatives'] = $visible;
                 }
                 $levels[$zoom][] = $label;
             }
         }
 
         return $levels;
+    }
+
+    private function labelVisible(MaddraxiversumFog $fog, int $zoom, array $label): bool
+    {
+        return $fog->revealsLabel(
+            $label['lat'], $label['lon'], $zoom, $label['width'], $label['height'],
+            $label['anchorX'] ?? null, $label['anchorY'] ?? null,
+        ) && (! isset($label['diameter'])
+            || $fog->revealsLabel($label['lat'], $label['lon'], $zoom, $label['diameter'], $label['diameter']));
     }
 
     private function labelLayout(array $label): array
@@ -218,12 +233,12 @@ class MaddraxiversumController extends Controller
 
     private function detailTile(int $z, int $x, int $y): GdImage
     {
-        // Je 4 × 4 Kacheln teilen sich eine Datei. Im Eisgebirge läuft der
-        // transparente Rand von Ittalya über das Relief von Suizza aus.
+        // Je 4 × 4 Kacheln teilen sich eine Datei. An den Übergängen zum
+        // Bodensee und ins Eisgebirge blenden die transparenten Ränder über.
         $column = intdiv($x, 4);
         $row = intdiv($y, 4);
         $tile = null;
-        foreach (['suizza', 'ittalya'] as $region) {
+        foreach (['doyzland', 'suizza', 'ittalya'] as $region) {
             $path = resource_path("maps/maddraxiversum/{$region}/{$z}/{$column}/{$row}.webp");
             if (! is_file($path)) {
                 continue;

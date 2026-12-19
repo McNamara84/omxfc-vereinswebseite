@@ -51,10 +51,10 @@ final readonly class MaddraxiversumFog
 
     public function contains(float $lat, float $lon): bool
     {
-        return $this->inside($this->regions(), $lat, $lon);
+        return $this->containingPolygon($this->regions(), $lat, $lon) !== null;
     }
 
-    private function inside(array $regions, float $lat, float $lon): bool
+    private function containingPolygon(array $regions, float $lat, float $lon): ?array
     {
         foreach ($regions as $polygon) {
             // Ein Strahl nach Osten schneidet den Umriss im Inneren ungerade oft.
@@ -67,11 +67,11 @@ final readonly class MaddraxiversumFog
                 [$x1, $y1] = [$x2, $y2];
             }
             if ($inside) {
-                return true;
+                return $polygon;
             }
         }
 
-        return false;
+        return null;
     }
 
     private static function mercator(float $lat): float
@@ -117,7 +117,7 @@ final readonly class MaddraxiversumFog
                     continue;
                 }
                 $mid = ($start + $end) / 2;
-                if ($this->inside($this->projected, $y + $dy * $mid, $x + $dx * $mid)) {
+                if ($this->containingPolygon($this->projected, $y + $dy * $mid, $x + $dx * $mid) !== null) {
                     if ($part === []) {
                         $part[] = $start === 0.0 ? $path[$i - 1] : [self::latitude($y + $dy * $start), $x + $dx * $start];
                     }
@@ -169,12 +169,13 @@ final readonly class MaddraxiversumFog
     public function apply(GdImage $tile, int $zoom, int $x, int $y): void
     {
         $size = imagesx($tile);
-        $this->applyAt($tile, $size * (2 ** $zoom), $x * $size, $y * $size);
+        $this->applyAt($tile, $size * (2 ** $zoom), $x * $size, $y * $size, $this->regions());
     }
 
     public function revealsLabel(float $lat, float $lon, int $zoom, int $width, int $height, ?int $anchorX = null, ?int $anchorY = null): bool
     {
-        if (! $this->contains($lat, $lon)) {
+        $polygon = $this->containingPolygon($this->regions(), $lat, $lon);
+        if ($polygon === null) {
             return false;
         }
 
@@ -184,10 +185,19 @@ final readonly class MaddraxiversumFog
         $top = (int) round($world * (1 - asinh(tan(deg2rad($lat))) / M_PI) / 2) - ($anchorY ?? intdiv($height, 2)) - self::LABEL_MARGIN;
         $width += 2 * self::LABEL_MARGIN;
         $height += 2 * self::LABEL_MARGIN;
+
+        // Meist deckt die Region des Ankers schon den ganzen Namen ab. Nur am
+        // Rand können weitere freigegebene Regionen das Rechteck vervollständigen.
+        return $this->areaVisible([$polygon], $world, $left, $top, $width, $height)
+            || $this->areaVisible($this->regions(), $world, $left, $top, $width, $height);
+    }
+
+    private function areaVisible(array $regions, int $world, int $left, int $top, int $width, int $height): bool
+    {
         $area = imagecreatetruecolor($width, $height);
         imagealphablending($area, false);
         imagefill($area, 0, 0, imagecolorallocatealpha($area, 0, 0, 0, 127));
-        $this->applyAt($area, $world, $left, $top);
+        $this->applyAt($area, $world, $left, $top, $regions);
 
         // Auch schmale Lücken oder teilweise verdeckte Küstenpixel zählen als Nebel.
         for ($y = 0; $y < $height; $y++) {
@@ -201,7 +211,7 @@ final readonly class MaddraxiversumFog
         return true;
     }
 
-    private function applyAt(GdImage $tile, int $world, int $left, int $top): void
+    private function applyAt(GdImage $tile, int $world, int $left, int $top, array $regions): void
     {
         // Auch kachelübergreifende Ausschnitte verwenden dieselbe vierfache Auflösung.
         $width = imagesx($tile) * 4;
@@ -211,7 +221,7 @@ final readonly class MaddraxiversumFog
         imagealphablending($mask, false);
         $transparent = imagecolorallocatealpha($mask, 0, 0, 0, 127);
 
-        foreach ($this->regions() as $polygon) {
+        foreach ($regions as $polygon) {
             $points = [];
             foreach ($polygon as [$lon, $lat]) {
                 // Dieselbe Web-Mercator-Projektion und XYZ-Adressierung wie in Leaflet.

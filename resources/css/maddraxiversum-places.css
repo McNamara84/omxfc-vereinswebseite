@@ -13,6 +13,17 @@
     pointer-events: auto;
 }
 .place-pin .place-symbol { width: 100%; font-size: inherit; }
+.place-leader {
+    position: absolute;
+    z-index: -1;
+    top: 50%;
+    left: 50%;
+    height: 2px;
+    transform-origin: left center;
+    background: #fffcf4;
+    box-shadow: 0 0 0 1px #103241;
+    pointer-events: none;
+}
 .place-pin:is(:focus-visible, :hover, [aria-expanded="true"]) {
     outline: 2px solid #fff5db;
     outline-offset: 4px;

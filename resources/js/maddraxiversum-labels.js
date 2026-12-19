@@ -76,6 +76,7 @@ function labelMarker(label, position) {
     text.textContent = name;
     text.style.fontSize = `${size}px`;
     text.style.letterSpacing = `${spacing ?? 0}px`;
+    if (label.uppercase) text.style.textTransform = 'uppercase';
     if (label.elevation) {
         const elevation = document.createElement('small');
         elevation.textContent = label.elevation;
@@ -143,7 +144,7 @@ export function mountMapLabels(root, map, toggle, signal) {
         if (!toggle.checked) return clear();
 
         const occupied = obstacles(root, controls);
-        const places = new Set([...root.querySelectorAll('.journey-name')].map(node => node.textContent));
+        const shownNames = new Set([...root.querySelectorAll('.journey-name')].map(node => node.textContent));
         const size = map.getSize();
         const center = map.getCenter().lng;
         const routes = routeGeometry && {
@@ -164,7 +165,7 @@ export function mountMapLabels(root, map, toggle, signal) {
         }
         for (const entry of labels) {
             const label = entry.compact && size.x <= 640 ? entry.compact : entry;
-            if (places.has(label.name)) continue;
+            if (shownNames.has(label.name)) continue;
             // Bei der umlaufenden Weltkarte nur die nächstgelegene Kopie beschriften.
             const lon = url === root.dataset.worldLabelsUrl
                 ? label.lon + 360 * Math.round((center - label.lon) / 360)
@@ -172,6 +173,7 @@ export function mountMapLabels(root, map, toggle, signal) {
             const position = [label.lat, lon];
             if (!reserve(map.latLngToContainerPoint(position), label, size, occupied, catalog.margin, routes)) continue;
 
+            shownNames.add(label.name);
             visible.add(label);
             const marker = markers.get(label);
             if (!marker) {
@@ -229,7 +231,11 @@ export function mountMapLabels(root, map, toggle, signal) {
                 const { data } = await http.get(requested, { signal });
                 if (signal.aborted) return;
                 if (!data?.levels) throw new Error('Ungültiger Beschriftungskatalog.');
-                catalogs.set(requested, data);
+                // Pro Name gewinnt beim Zeichnen der erste vollständig sichtbare, freie Anker.
+                const levels = Object.fromEntries(Object.entries(data.levels).map(([zoom, labels]) => [
+                    zoom, labels.flatMap(label => [label, ...(label.alternatives ?? [])]),
+                ]));
+                catalogs.set(requested, { ...data, levels });
             } catch (error) {
                 if (!signal.aborted) console.error('Kartenbeschriftungen konnten nicht geladen werden.', error);
                 return;

@@ -1,6 +1,6 @@
 # Orte auf der Maddraxiversum-Karte
 
-Der [Ortskatalog](../resources/maps/maddraxiversum/places.json) enthält 22 Orte in Ittalya und fünf in Suizza für das Kartenjahr 2556. Die Zeichen folgen dem [freigegebenen Entwurf für Ittalya](https://www.figma.com/design/6Tau95fWdKDKxEzYjIWRUk/?node-id=330-205). Jedes Ortsblatt verweist auf eine feste Artikelfassung des Maddraxikons und nennt die Romanstellen.
+Der [Ortskatalog](../resources/maps/maddraxiversum/places.json) enthält 82 Orte für das Kartenjahr 2556. Davon liegen 22 in Ittalya, fünf in Suizza und 55 in Doyzland. Die Zeichen folgen dem [freigegebenen Entwurf für Ittalya](https://www.figma.com/design/6Tau95fWdKDKxEzYjIWRUk/?node-id=330-205). Jedes Ortsblatt verweist auf eine feste Artikelfassung des Maddraxikons und nennt die Romanstellen.
 
 ## Kartenebenen
 
@@ -51,7 +51,29 @@ Die drei Stadtpositionen stammen aus den jeweiligen Ortsartikeln. Für die beide
 
 Neben Versoix sind [Aire-la-Ville](https://de.maddraxikon.com/index.php?title=Aire-la-Ville&oldid=118202), [Meyrin](https://de.maddraxikon.com/index.php?title=Meyrin&oldid=118204), Poorta und Russin als Dörfer beschrieben. Bei Russin geben der eigene Ortsartikel und [MX 368](https://de.maddraxikon.com/index.php?title=Die_Gott-Maschine&oldid=122767) den Ausschlag gegenüber der einzelnen Bezeichnung „Städtchen“ im Artikel zu Aire-la-Ville. [Flühli](https://de.maddraxikon.com/index.php?title=Fl%C3%BChli&oldid=118197) und [Sankt Moritz](https://de.maddraxikon.com/index.php?title=Sankt_Moritz&oldid=124157) sind nur als Herkunfts- bzw. Urlaubsort belegt. Diese sieben Treffer erhalten kein Stadtzeichen. Der Abgleich mit den [Autorenfehlern](https://de.maddraxikon.com/index.php?title=Autorenfehler&oldid=124230) ergab dazu keine Korrektur.
 
+## Doyzland
+
+Die [Detailkarte von Doyzland](plans/maddraxiversum-doyzland-2556.md) zeigt 29 Städte, 17 Ruinenstädte, die versunkene Hafenstadt Lybekk, den früheren Standort Schwangau und sieben Bunkeranlagen. Für keine der Anlagen ist 2556 eine aktive Techno-Gemeinschaft gesichert. Deshalb erscheinen sie ausschließlich unter **Bunker**.
+
+| Ab Zoom | Hinzukommende Orte |
+| --- | --- |
+| 7 | Ambuur, Berlin, Coellen, Ethera, Laabsisch, Lybekk |
+| 8 | Aarachne, Barreut, Breemen, Dysdoor, Flenbuur, Fraantu, Karlsruhe, Münsta, Nunbeeg, Pottsdam, Stralsund, Stugaart, Treveer, Tysburk, Vreybürg, Wissmar |
+| 9 | Braandburg, Confluenta, Constanz, Cuxhaven, Dreesen, Kiel, Luukwald, Poruzzia, Ratzeburg, Reinsbeeg, Schwangau, Trittau, Waldsasse, Wewelsburg, Xanten |
+| 10 | Baarmen, Bochum, Elfenfeld, Essen, Luutwiksfeld, Neuwied, Reinkenhaag, Remaajen, Remseyd, Siegburg, Swelm |
+| 11 | Neue Speicherstadt |
+| 12 | Bunker bei Laabsisch, Bunker Lybekk, Bunker Tysburk, Hardt-Bunker, Marienthal, Orguudoos Höllentor |
+
+### Zeitstand und Lage
+
+- [Berlin aus der Hexenjäger-Welt](https://de.maddraxikon.com/index.php?title=Berlin_%28Hexenj%C3%A4ger-Welt%29&oldid=124627) liegt am früheren Standort Beelinns. Die Berichte zu MX 11, 34 und 93 behalten den damaligen Namen. Ab Z7 übernimmt das Ortszeichen die Beschriftung mit „Berlin“. Auch [Coellen](https://de.maddraxikon.com/index.php?title=Coellen_%28Coellen-Welt%29&oldid=124618) erhält nach dem Austausch nur ein Zeichen.
+- Bei [Lybekk](https://de.maddraxikon.com/index.php?title=Lybekk&oldid=124369) zählt der spätere Untergang der Hafenstadt. Die Sanduhr bei [Schwangau](https://de.maddraxikon.com/index.php?title=Schwangau&oldid=114995) bezeichnet die überwachsene Stadtfläche.
+- Im Tal der [Wuppoh](https://de.maddraxikon.com/index.php?title=Wuppoh&oldid=124576) teilen sich drei Wiki-Einträge eine Koordinate. Die Karte nähert ihre Lage anhand der Ortsbeschreibungen an. Baarmen liegt beim Alten Markt, Elfenfeld weiter westlich und der [Hardt-Bunker](https://de.maddraxikon.com/index.php?title=Hardt-Bunker&oldid=124567) dazwischen.
+- In [Tysburk](https://de.maddraxikon.com/index.php?title=Tysburk&oldid=124633) teilen Stadt und Bunker den geografischen Anker. Eine kurze Linie verbindet das versetzte Bunkerzeichen mit dem Anker. Beide Ortsblätter lassen sich einzeln öffnen.
+
 ## Pflege des Katalogs
+
+Unter `aliases` stehen abweichende Namen desselben Orts aus Wiki und Reiserouten. `offset` verschiebt ein Zeichen nur auf seiner ersten Zoomstufe um die angegebenen CSS-Pixel nach rechts und unten. Negative Werte verschieben es nach links und oben. Die Koordinaten bleiben erhalten. Bei der Nebelprüfung und der Platzierung des Namens zählt der Versatz mit.
 
 Die Datei `resources/maps/maddraxiversum/places.json` enthält pro Ort eine Position in geografischen Grad, den Typ, die erste Zoomstufe, die bevorzugte Textseite, die Namensbreite bei 20 px Schriftgröße und die Inhalte des Ortsblatts. Historische Fassungen stehen unter `history`. Bei einem neuen Namen auch die Zuordnung zu bisherigen Wiki-Treffern in `maddraxiversum-places.js` prüfen. Die übrigen Wiki-Marker und Missionen laufen weiter über den bisherigen Dienst.
 
