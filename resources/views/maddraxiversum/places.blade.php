@@ -42,7 +42,7 @@
             <p data-place-field="description"></p>
             <p data-place-field="note"></p>
         </div>
-        <button type="button" class="journey-link" data-place-zoom hidden>Triest und Umgebung · Z12</button>
+        <button type="button" class="journey-link" data-place-zoom hidden></button>
         <footer>
             <a target="_blank" rel="noopener noreferrer">Maddraxikon</a>
             <span data-place-field="source"></span>

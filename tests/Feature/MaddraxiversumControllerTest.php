@@ -61,14 +61,19 @@ test('index shows map when user has unlocked reward', function (): void {
         ->assertDontSee('data-maddraxiversum-fog');
 });
 
-test('the Ittalya catalogue has one marker per place and safe label positions at each detail zoom', function (): void {
+test('Ittalya and Suizza have one marker per place and safe label positions at each detail zoom', function (): void {
     $fog = new MaddraxiversumFog;
     $service = new MaddraxiversumPlaces($fog);
     $places = collect($service->catalog(false));
-    expect($places)->toHaveCount(22)
-        ->and($places->unique('name'))->toHaveCount(22)
-        ->and($places->countBy('type')->all())->toMatchArray(['city' => 15, 'ruin' => 4, 'history' => 1, 'water' => 1, 'cave' => 1])
-        ->and($places->countBy('minZoom')->all())->toMatchArray([7 => 5, 8 => 10, 10 => 3, 11 => 1, 12 => 3])
+    expect($places)->toHaveCount(27)
+        ->and($places->unique('name'))->toHaveCount(27)
+        ->and($places->countBy('type')->all())->toMatchArray(['city' => 16, 'ruin' => 6, 'history' => 1, 'water' => 1, 'cave' => 1, 'bunker' => 2])
+        ->and($places->countBy('minZoom')->all())->toMatchArray([7 => 6, 8 => 12, 10 => 3, 11 => 1, 12 => 5])
+        ->and($places->firstWhere('name', 'Züri')['minZoom'])->toBe(7)
+        ->and($places->firstWhere('name', 'Züri')['type'])->toBe('ruin')
+        ->and($places->firstWhere('name', 'Geneeva')['type'])->toBe('city')
+        ->and($places->firstWhere('name', 'Baasel')['type'])->toBe('ruin')
+        ->and($places->where('type', 'bunker')->pluck('name')->all())->toEqualCanonicalizing(['Bunker de Broglies', 'Schutzraum Russin'])
         ->and($places->firstWhere('name', 'Rooma')['history'][2549]['name'])->toBe('Rom');
 
     foreach ($places as $place) {

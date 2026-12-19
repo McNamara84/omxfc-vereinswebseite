@@ -237,12 +237,32 @@ test('Suizza loads the Zürichsee detail tiles at zoom 12 with and without fog',
     await page.getByRole('button', { name: 'Romanliste' }).click();
     await page.locator('#journey-list').getByRole('button', { name: /Der schlafende König/ }).click();
     const tile = layer => page.locator(`#map .leaflet-tile-loaded[src$="/karte/${layer}/12/2145/1435"]`);
-    await expect(tile('ittalya')).toHaveJSProperty('naturalWidth', 256);
+    // The test server serves the whole viewport's tile requests sequentially.
+    await expect(tile('ittalya')).toHaveJSProperty('naturalWidth', 256, { timeout: 15_000 });
+    const city = page.getByRole('button', { name: 'Züri · Bewohnte Ruinenstadt' });
+    const bunker = page.getByRole('button', { name: 'Bunker de Broglies · Ehemaliger Bunker' });
+    await expect(city).toBeInViewport();
+    await expect(page.locator('#map .maddraxiversum-label--place').filter({ hasText: /^Züri$/ })).toBeVisible();
+    await expect(page.locator('#map [data-novel="8"]')).toBeInViewport();
+    await expect(page.locator('#map .journey-name').filter({ hasText: /^Züri$/ })).toHaveCount(0);
+    await expect(bunker).toBeInViewport();
+    await city.press('Enter');
+    await expect(page.locator('[data-place-card]')).toContainText('Goldene Gruft');
+    await page.keyboard.press('Escape');
+    await expect(city).toBeFocused();
     await page.getByRole('checkbox', { name: 'Reiserouten' }).uncheck();
     await expect(page.locator('.maddraxiversum-label').filter({ hasText: 'Zürichsee' })).toBeVisible();
     await page.getByRole('checkbox', { name: 'Kartennebel' }).uncheck();
-    await expect(tile('welt')).toHaveJSProperty('naturalWidth', 256);
+    await expect(tile('welt')).toHaveJSProperty('naturalWidth', 256, { timeout: 15_000 });
     await expect(tile('ittalya')).toHaveCount(0);
+    await page.getByRole('checkbox', { name: 'Städte', exact: true }).uncheck();
+    await expect(city).toHaveCount(0);
+    await bunker.press('Enter');
+    await expect(page.locator('[data-place-card]')).toContainText('Broglianer-Tempel');
+    await page.keyboard.press('Escape');
+    await expect(bunker).toBeFocused();
+    await page.getByRole('checkbox', { name: 'Bunker', exact: true }).uncheck();
+    await expect(bunker).toHaveCount(0);
 });
 
 test('journeys filter figures, transport and cycles and remove hidden novels immediately', async ({ page }) => {

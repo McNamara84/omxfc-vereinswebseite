@@ -22,7 +22,7 @@ final readonly class MaddraxiversumPlaces
     {
         $json = File::get(resource_path('maps/maddraxiversum/places.json'));
         $key = hash('sha256', $json.$this->fog->fingerprint().json_encode(self::SIZES).MaddraxiversumFog::LABEL_MARGIN);
-        $places = Cache::remember('maddraxiversum.places.v1.'.$key, now()->addWeek(), function () use ($json): array {
+        $places = Cache::remember('maddraxiversum.places.v2.'.$key, now()->addWeek(), function () use ($json): array {
             $places = json_decode($json, true, flags: JSON_THROW_ON_ERROR);
             foreach ($places as &$place) {
                 $place['visibleWithFog'] = $this->fog->contains($place['lat'], $place['lon']);
@@ -30,8 +30,7 @@ final readonly class MaddraxiversumPlaces
                     if ($zoom < $place['minZoom']) {
                         continue;
                     }
-                    // Die Vorlage gibt die Namensbreite bei 20 px vor. Beide Seiten
-                    // prüfen, damit bei Kollisionen ein sicherer Ausweichplatz bleibt.
+                    // Die Vorlage gibt die Namensbreite bei 20 px vor.
                     $width = (int) ceil($place['width'] * $size / 20);
                     $height = (int) ceil($size * 1.25);
                     $gap = intdiv($diameter, 2) + 7;
@@ -39,15 +38,14 @@ final readonly class MaddraxiversumPlaces
                     if ($place['side'] === 'left') {
                         $anchors = array_reverse($anchors);
                     }
+                    // Auf schmalen Karten passen längere Namen wie „Schutzraum Russin“
+                    // auch bei freier Sicht oft nur über oder unter den Marker.
+                    $anchors[] = [intdiv($width, 2), $height + $gap];
+                    $anchors[] = [intdiv($width, 2), -$gap];
                     $visible = fn (array $anchor): bool => $this->fog->revealsLabel(
                         $place['lat'], $place['lon'], $zoom, $width, $height, ...$anchor,
                     );
                     $fogAnchors = array_values(array_filter($anchors, $visible));
-                    if (count($fogAnchors) < 2) {
-                        // Auf schmalen Inseln wie Saadina passt der Name mitunter nur über oder unter den Ort.
-                        $vertical = [[intdiv($width, 2), $height + $gap], [intdiv($width, 2), -$gap]];
-                        $fogAnchors = array_merge($fogAnchors, array_filter($vertical, $visible));
-                    }
                     $place['layouts'][$zoom] = compact('size', 'diameter', 'width', 'height', 'anchors', 'fogAnchors');
                 }
                 unset($place['width'], $place['side']);

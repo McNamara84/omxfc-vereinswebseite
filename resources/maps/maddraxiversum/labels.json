@@ -298,7 +298,7 @@
         {"name": "Großer Strom", "kind": "sea", "lat": 45.068, "lon": 10.034, "width": 163, "size": 20, "spacing": 0.8, "angle": 11}
     ],
     "12": [
-        {"name": "Zürichsee", "kind": "sea", "lat": 47.324, "lon": 8.558, "width": 150, "size": 22, "spacing": 1, "angle": 69},
+        {"name": "Zürichsee", "kind": "sea", "lat": 47.34, "lon": 8.5515, "width": 130, "size": 22, "spacing": 1, "angle": 69},
         {"name": "Kleines Meer", "kind": "sea", "lat": 46.444, "lon": 6.54236, "width": 218, "size": 27, "spacing": 3.8},
         {"name": "Bodensee", "kind": "sea", "lat": 47.62283, "lon": 9.38232, "width": 152, "size": 23, "spacing": 1.6, "angle": 28},
         {"name": "Großer Fluss", "kind": "sea", "lat": 47.5743, "lon": 8.081, "width": 143, "size": 20, "spacing": 0.8, "angle": 4},
