@@ -154,11 +154,11 @@ describe('Maddraxiversum lifecycle', () => {
         mocks.map.on.mock.calls.find(([event]) => event === 'zoomend')[1]();
         expect(mocks.map.removeLayer).toHaveBeenCalledWith(mocks.cluster);
     });
-    it('loads Ittalya, Suizza and Doyzland above the world map and skips gaps in the detail coverage', async () => {
+    it('loads Ittalya, Suizza, Doyzland and Beljeq above the world map and skips gaps in the detail coverage', async () => {
         mount(); await tick();
         const [url, options] = mocks.leaflet.tileLayer.mock.calls[1];
         expect(url).toContain('/ittalya/');
-        expect(options).toMatchObject({ minZoom: 7, maxZoom: 12, noWrap: true, bounds: [[34, 5], [56, 20]] });
+        expect(options).toMatchObject({ minZoom: 7, maxZoom: 12, noWrap: true, bounds: [[34, 2], [56, 20]] });
         const scale = mocks.leaflet.control.scale.mock.results[0].value;
         expect(scale.getContainer().hidden).toBe(true);
         mocks.map.getZoom.mockReturnValue(12);
@@ -168,7 +168,7 @@ describe('Maddraxiversum lifecycle', () => {
         mocks.map.getZoom.mockReturnValue(5);
         expect(scale.getContainer().hidden).toBe(false);
         const details = mocks.leaflet.tileLayer.mock.results[1].value;
-        for (const [column, row] of [[2212, 1538], [2145, 1435], [2116, 1454], [2152, 1429], [2130, 1381], [2161, 1323], [2200, 1343]]) {
+        for (const [column, row] of [[2212, 1538], [2145, 1435], [2116, 1454], [2152, 1429], [2130, 1381], [2161, 1323], [2200, 1343], [2080, 1367], [2094, 1380]]) {
             for (let z = 7; z <= 12; z++) {
                 const x = column >> (12 - z);
                 const y = row >> (12 - z);

@@ -233,12 +233,12 @@ class MaddraxiversumController extends Controller
 
     private function detailTile(int $z, int $x, int $y): GdImage
     {
-        // Je 4 × 4 Kacheln teilen sich eine Datei. An den Übergängen zum
-        // Bodensee und ins Eisgebirge blenden die transparenten Ränder über.
+        // Je 4 × 4 Kacheln teilen sich eine Datei. Die transparenten Ränder
+        // blenden benachbarte Regionen ineinander über.
         $column = intdiv($x, 4);
         $row = intdiv($y, 4);
         $tile = null;
-        foreach (['doyzland', 'suizza', 'ittalya'] as $region) {
+        foreach (['beljeq', 'doyzland', 'suizza', 'ittalya'] as $region) {
             $path = resource_path("maps/maddraxiversum/{$region}/{$z}/{$column}/{$row}.webp");
             if (! is_file($path)) {
                 continue;

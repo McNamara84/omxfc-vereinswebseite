@@ -83,6 +83,9 @@ it('introduces the places at their individual zoom thresholds and replaces old w
     for (const hit of ['Züri', 'Baasel', 'Geneeva', 'Aire-la-Ville', 'Flühli', 'Meyrin', 'Poorta', 'Russin', 'Sankt Moritz', 'Versoix']) {
         expect(layer.replaces(hit)).toBe(true);
     }
+    for (const hit of ['Bryssels', 'Brüssel', 'Antwerpen', 'Moong', 'Mons', 'Ostende']) {
+        expect(layer.replaces(hit)).toBe(true);
+    }
     expect(layer.replaces('Waashton')).toBe(false);
     expect(pins()).toHaveLength(0);
     for (const { name, minZoom, lat, lon } of places) {
@@ -290,6 +293,48 @@ it('keeps the underground bunker clickable at the same coordinates as Tysburk', 
     filter('bunker');
     expect(pin('Bunker Tysburk')).toBeNull();
     expect(pin('Tysburk')).toBeTruthy();
+});
+
+it('keeps Moong and Milans Bunker independently selectable and shares the label switch', async () => {
+    map.setView([50.453333, 3.949167], 10);
+    mount();
+    pin('Moong').click();
+    expect(card.textContent).toContain('Dorf');
+    expect(pin('Milans Bunker')).toBeNull();
+    const zoom = find('[data-place-zoom]');
+    expect(zoom.textContent).toContain('Milans Bunker');
+    zoom.click();
+    await paint();
+    expect(map.getZoom()).toBe(12);
+    expect(names()).toEqual(expect.arrayContaining(['Moong', 'Milans Bunker']));
+    labels.click();
+    await paint();
+    expect(names()).toHaveLength(0);
+    pin('Milans Bunker').click();
+    expect(card.textContent).toContain('Lage angenähert');
+    cities.click();
+    expect(pin('Moong')).toBeNull();
+    expect(pin('Milans Bunker')).toBeTruthy();
+    filter('bunker');
+    expect(card.hidden).toBe(true);
+    expect(pin('Milans Bunker')).toBeNull();
+});
+
+it('keeps the MX 15 book marker but only one Bryssels caption from Z7', async () => {
+    const book = journeys.books.find(entry => entry.number === 15);
+    const draw = createJourneyLayer(map, '', vi.fn(), vi.fn(), controller.signal);
+    mount();
+    const state = { books: [book], legs: [], figure: 'both', transport: true, fog: true };
+    map.setView(book.point, 6, { animate: false });
+    draw(state);
+    await paint();
+    expect(captions()).toContain('Bryssels');
+    map.setZoom(7);
+    draw(state);
+    await paint();
+    expect(names()).toContain('Bryssels');
+    expect(captions()).not.toContain('Bryssels');
+    expect(find('[data-novel="15"]')).toBeTruthy();
 });
 
 it('keeps Beelinn in the novel but only shows Berlin on the 2556 map', async () => {

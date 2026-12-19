@@ -1,6 +1,6 @@
 # Orte auf der Maddraxiversum-Karte
 
-Der [Ortskatalog](../resources/maps/maddraxiversum/places.json) enthält 82 Orte für das Kartenjahr 2556. Davon liegen 22 in Ittalya, fünf in Suizza und 55 in Doyzland. Die Zeichen folgen dem [freigegebenen Entwurf für Ittalya](https://www.figma.com/design/6Tau95fWdKDKxEzYjIWRUk/?node-id=330-205). Jedes Ortsblatt verweist auf eine feste Artikelfassung des Maddraxikons und nennt die Romanstellen.
+Der [Ortskatalog](../resources/maps/maddraxiversum/places.json) enthält 86 Orte für das Kartenjahr 2556. Davon liegen 22 in Ittalya, fünf in Suizza, 55 in Doyzland und vier in Beljeq. Die Zeichen folgen dem [freigegebenen Entwurf für Ittalya](https://www.figma.com/design/6Tau95fWdKDKxEzYjIWRUk/?node-id=330-205). Jedes Ortsblatt verweist auf eine feste Artikelfassung des Maddraxikons und nennt die Romanstellen.
 
 ## Kartenebenen
 
@@ -70,6 +70,19 @@ Die [Detailkarte von Doyzland](plans/maddraxiversum-doyzland-2556.md) zeigt 29 S
 - Bei [Lybekk](https://de.maddraxikon.com/index.php?title=Lybekk&oldid=124369) zählt der spätere Untergang der Hafenstadt. Die Sanduhr bei [Schwangau](https://de.maddraxikon.com/index.php?title=Schwangau&oldid=114995) bezeichnet die überwachsene Stadtfläche.
 - Im Tal der [Wuppoh](https://de.maddraxikon.com/index.php?title=Wuppoh&oldid=124576) teilen sich drei Wiki-Einträge eine Koordinate. Die Karte nähert ihre Lage anhand der Ortsbeschreibungen an. Baarmen liegt beim Alten Markt, Elfenfeld weiter westlich und der [Hardt-Bunker](https://de.maddraxikon.com/index.php?title=Hardt-Bunker&oldid=124567) dazwischen.
 - In [Tysburk](https://de.maddraxikon.com/index.php?title=Tysburk&oldid=124633) teilen Stadt und Bunker den geografischen Anker. Eine kurze Linie verbindet das versetzte Bunkerzeichen mit dem Anker. Beide Ortsblätter lassen sich einzeln öffnen.
+
+## Beljeq
+
+Die [Detailkarte](plans/maddraxiversum-beljeq-2556.md) und das [Prüfblatt in Figma](https://www.figma.com/design/6Tau95fWdKDKxEzYjIWRUk/Maddraxiversum?node-id=390-314) unterscheiden vier Orte.
+
+| Ab Zoom | Ort | Darstellung für 2556 |
+| --- | --- | --- |
+| 7 | [Bryssels](https://de.maddraxikon.com/index.php?title=Bryssels&oldid=124637) | Ein Ruinenzeichen fasst das überwachsene Stadtgebiet und die Siedlung am Atomium zusammen. Für die Heiler ist nach dem Brand 2516 keine aktive Techno-Gemeinschaft belegt. Bei eingeblendeter Reiseroute bleibt MX 15 separat anklickbar. Den Namen zeigt ab Z7 nur der Ort. |
+| 8 | [Antwerpen](https://de.maddraxikon.com/index.php?title=Antwerpen&oldid=124264) | Ruinenstadt. Der unbeantwortete Funkruf von Terry Nash im November 2514 lässt die Besiedlung offen. |
+| 10 | [Moong](https://de.maddraxikon.com/index.php?title=Moong&oldid=124638) | Das Dorf mit 30 bis 40 Hütten gehört zum Filter **Stadt**. Das kleinere Zeichen behält die normale Klickfläche. Das Ortsblatt führt bei aktivem Bunkerfilter zu Milans Bunker. |
+| 12 | [Milans Bunker](https://de.maddraxikon.com/index.php?title=Moong&oldid=124638) | Eigener Bunkermarker bei 50,464464° N und 4,0544° O. Die Position liegt rund 1,08 km östlich des [Schatoo Dafree](https://de.maddraxikon.com/index.php?title=Schatoo_Dafree&oldid=114870). Das Ortsblatt kennzeichnet die Lage als Annäherung. |
+
+[Ostende](https://de.maddraxikon.com/index.php?title=Ostende&oldid=119219) ist nur für 2009 belegt. Der historische Punkt erscheint ausschließlich auf dem Prüfblatt. Auch bei eingeschalteten Wiki-Städten bleibt er ausgeblendet. Das Schatoo, Milans Villa und die namenlosen Ruinen im Wald erhalten keine eigenen Ortszeichen.
 
 ## Pflege des Katalogs
 

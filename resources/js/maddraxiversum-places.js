@@ -8,6 +8,7 @@ const replaced = new Set([
     'Borgo', 'Cassaréa', 'Sansiiro', 'Turin', 'Venedig (Stadt)', 'Rom (Cesaren-Welt)', 'Refugium Grotta Gigante',
     'Aire-la-Ville', 'Flühli', 'Meyrin', 'Poorta', 'Russin', 'Sankt Moritz', 'Versoix', 'Basel', 'Genf', 'Zürich',
     'Ruupod', 'Kassel', 'Marienthal (Ahr)', 'Ursprung', 'Mynster', 'Straalsund', 'Neenbeech', 'Cooplens',
+    'Ostende', // Nur für 2009 belegt.
 ]);
 
 function markerButton(place, open, offset) {
