@@ -1,5 +1,5 @@
 <x-member-layout>
-    <div class="py-4 flex flex-col h-[calc(100vh-4rem)]">
+    <div class="py-4 flex flex-col h-[calc(100dvh-65px)]">
         <div class="flex-grow mx-auto w-full px-4 lg:px-6">
             <div class="bg-base-100 overflow-hidden shadow-xl rounded-lg h-full flex flex-col">
                 <div class="relative p-4 flex-grow flex flex-col">

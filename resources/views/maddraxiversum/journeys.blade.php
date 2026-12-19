@@ -7,69 +7,78 @@
 @endphp
 
 <div data-map-controls role="group" aria-label="Kartenebenen" class="journey-panel journey-controls" data-icons="{{ $icons }}">
-    <div class="journey-row place-switches">
-        <label><input type="checkbox" class="toggle" data-maddraxiversum-labels checked autocomplete="off">Beschriftungen</label>
-        <label><input type="checkbox" class="toggle" data-maddraxiversum-cities checked autocomplete="off"><span aria-hidden="true" class="place-symbol place-city"></span>Städte</label>
-    </div>
-    @include('maddraxiversum.places')
-    @if ($canRevealWorld)
-        <label class="journey-row"><input type="checkbox" class="toggle" data-maddraxiversum-fog checked autocomplete="off">Kartennebel</label>
-    @endif
-    <div class="journey-row journey-main">
-        <label><input type="checkbox" class="toggle" data-maddraxiversum-journeys checked autocomplete="off">Reiserouten</label>
-        <button type="button" class="journey-fold" aria-label="Routenfilter" aria-expanded="false" aria-controls="journey-filters">
-            <img src="{{ $icons }}/down.svg" alt="" width="19" height="19">
-        </button>
-    </div>
-    <p data-journey-status role="status" aria-atomic="true"></p>
-    <div id="journey-filters" hidden>
-        <fieldset>
-            <legend>Figuren</legend>
-            <div class="journey-figures">
-                @foreach (['both' => 'Beide', 'matt' => 'Matt', 'aruula' => 'Aruula'] as $value => $figure)
-                    <label>
-                        <input type="radio" class="sr-only" name="journey-figure" value="{{ $value }}" @checked($value === 'both') autocomplete="off">
-                        <span>{{ $figure }}</span>
-                    </label>
-                @endforeach
+    <button type="button" class="map-controls-toggle" aria-expanded="true" aria-controls="map-settings">
+        <img src="{{ $icons }}/map.svg" alt="" width="21" height="21">
+        Kartensteuerung
+        <img src="{{ $icons }}/down.svg" alt="" width="19" height="19">
+    </button>
+    <div id="map-settings">
+        <div class="place-switches">
+            <label><input type="checkbox" class="toggle" data-maddraxiversum-labels checked autocomplete="off">Beschriftungen</label>
+            <label><input type="checkbox" class="toggle" data-maddraxiversum-cities checked autocomplete="off"><span aria-hidden="true" class="place-symbol place-city"></span>Städte</label>
+            @if ($canRevealWorld)
+                <label><input type="checkbox" class="toggle" data-maddraxiversum-fog checked autocomplete="off">Kartennebel</label>
+            @endif
+            <label title="Alte Stadtmarker aus dem Maddraxikon"><input type="checkbox" class="toggle" data-maddraxiversum-wiki-cities autocomplete="off">Wiki-Städte</label>
+        </div>
+        @include('maddraxiversum.places')
+        <div class="journey-row journey-main">
+            <label><input type="checkbox" class="toggle" data-maddraxiversum-journeys checked autocomplete="off">Reiserouten</label>
+            <button type="button" class="journey-fold" aria-label="Routenfilter" aria-expanded="false" aria-controls="journey-filters">
+                <img src="{{ $icons }}/down.svg" alt="" width="19" height="19">
+            </button>
+        </div>
+        <p data-journey-status role="status" aria-atomic="true"></p>
+        <div id="journey-filters" hidden>
+            <fieldset>
+                <legend>Figuren</legend>
+                <div class="journey-figures">
+                    @foreach (['both' => 'Beide', 'matt' => 'Matt', 'aruula' => 'Aruula'] as $value => $figure)
+                        <label>
+                            <input type="radio" class="sr-only" name="journey-figure" value="{{ $value }}" @checked($value === 'both') autocomplete="off">
+                            <span>{{ $figure }}</span>
+                        </label>
+                    @endforeach
+                </div>
+                <div class="journey-key">
+                    @foreach (['both' => 'Zusammen', 'matt' => 'Matt', 'aruula' => 'Aruula'] as $value => $figure)
+                        <span><img src="{{ $icons }}/{{ $value }}.svg" width="17" height="12" alt="">{{ $figure }}</span>
+                    @endforeach
+                </div>
+            </fieldset>
+            <div class="journey-row journey-transport">
+                <label><input type="checkbox" class="toggle" data-journey-transport checked autocomplete="off">Transportmittel anzeigen</label>
+                <button type="button" class="journey-fold" aria-label="Legende der Transportmittel" aria-expanded="true" aria-controls="journey-legend">
+                    <img src="{{ $icons }}/fold.svg" alt="" width="18" height="18">
+                </button>
             </div>
-            <div class="journey-key">
-                @foreach (['both' => 'Zusammen', 'matt' => 'Matt', 'aruula' => 'Aruula'] as $value => $figure)
-                    <span><img src="{{ $icons }}/{{ $value }}.svg" width="17" height="12" alt="">{{ $figure }}</span>
+            <ul id="journey-legend">
+                @foreach ($transport as $type => $name)
+                    <li data-mode="{{ $type }}">
+                        <img src="{{ $icons }}/{{ $type }}.svg" alt="" width="18" height="18">
+                        {{ $name }}
+                        <img src="{{ $icons }}/{{ $type }}-line.svg" alt="" width="75" height="17">
+                    </li>
                 @endforeach
+            </ul>
+            <div class="journey-row">
+                <h3>Zyklen</h3>
+                <button type="button" class="journey-link" data-journey-choose aria-haspopup="dialog">
+                    Alle Zyklen <img src="{{ $icons }}/more.svg" alt="" width="15" height="15">
+                </button>
             </div>
-        </fieldset>
-        <div class="journey-row journey-transport">
-            <label><input type="checkbox" class="toggle" data-journey-transport checked autocomplete="off">Transportmittel anzeigen</label>
-            <button type="button" class="journey-fold" aria-label="Legende der Transportmittel" aria-expanded="true" aria-controls="journey-legend">
-                <img src="{{ $icons }}/fold.svg" alt="" width="18" height="18">
-            </button>
-        </div>
-        <ul id="journey-legend">
-            @foreach ($transport as $type => $name)
-                <li data-mode="{{ $type }}">
-                    <img src="{{ $icons }}/{{ $type }}.svg" alt="" width="18" height="18">
-                    {{ $name }}
-                    <img src="{{ $icons }}/{{ $type }}-line.svg" alt="" width="75" height="17">
-                </li>
-            @endforeach
-        </ul>
-        <div class="journey-row">
-            <h3>Zyklen</h3>
-            <button type="button" class="journey-link" data-journey-choose aria-haspopup="dialog">
-                Alle Zyklen <img src="{{ $icons }}/more.svg" alt="" width="15" height="15">
-            </button>
-        </div>
-        <div data-journey-cycles style="--journey-tick: url('{{ $icons }}/tick.svg')"></div>
-        <div class="journey-lists">
-            <button type="button" class="journey-link" data-journey-list aria-controls="journey-list" aria-expanded="false">
-                <img src="{{ $icons }}/list.svg" alt="" width="20" height="20">Romanliste
-            </button>
-            <button type="button" class="journey-link" data-journey-stages aria-controls="journey-list" aria-expanded="false">
-                Etappen<img src="{{ $icons }}/next.svg" alt="" width="17" height="17">
-            </button>
+            <div data-journey-cycles style="--journey-tick: url('{{ $icons }}/tick.svg')"></div>
+            <div class="journey-lists">
+                <button type="button" class="journey-link" data-journey-list aria-controls="journey-list" aria-expanded="false">
+                    <img src="{{ $icons }}/list.svg" alt="" width="20" height="20">Romanliste
+                </button>
+                <button type="button" class="journey-link" data-journey-stages aria-controls="journey-list" aria-expanded="false">
+                    Etappen<img src="{{ $icons }}/next.svg" alt="" width="17" height="17">
+                </button>
+            </div>
         </div>
     </div>
+    @include('maddraxiversum.place-card')
 </div>
 
 <aside class="journey-panel journey-overlay journey-card" data-journey-card aria-labelledby="journey-title" hidden>

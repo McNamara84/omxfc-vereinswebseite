@@ -16,17 +16,20 @@ beforeEach(() => {
     document.body.innerHTML = `
         <div id="map" data-journeys-url="/limited" data-world-journeys-url="/world"></div>
         <div data-map-controls data-icons="/images">
-            <input type="checkbox" data-maddraxiversum-journeys><input type="checkbox" data-maddraxiversum-cities>
-            <button aria-controls="journey-filters"></button>
-            <p data-journey-status role="status"></p>
-            <div id="journey-filters">
-                <input type="radio" name="journey-figure" value="both">
-                <input type="radio" name="journey-figure" value="matt">
-                <input type="radio" name="journey-figure" value="aruula">
-                <input type="checkbox" data-journey-transport>
-                <button aria-controls="journey-legend"></button><ul id="journey-legend"></ul>
-                <button data-journey-choose></button><div data-journey-cycles></div>
-                <button data-journey-list></button><button data-journey-stages></button>
+            <button aria-controls="map-settings"></button>
+            <div id="map-settings">
+                <input type="checkbox" data-maddraxiversum-journeys><input type="checkbox" data-maddraxiversum-cities>
+                <button aria-controls="journey-filters"></button>
+                <p data-journey-status role="status"></p>
+                <div id="journey-filters">
+                    <input type="radio" name="journey-figure" value="both">
+                    <input type="radio" name="journey-figure" value="matt">
+                    <input type="radio" name="journey-figure" value="aruula">
+                    <input type="checkbox" data-journey-transport>
+                    <button aria-controls="journey-legend"></button><ul id="journey-legend"></ul>
+                    <button data-journey-choose></button><div data-journey-cycles></div>
+                    <button data-journey-list></button><button data-journey-stages></button>
+                </div>
             </div>
         </div>
         <aside data-journey-card><h2 data-field="title" tabindex="-1"></h2><button data-journey-close></button></aside>
@@ -67,7 +70,12 @@ it('renders individual novel markers, the transport key and clickable stages at 
     expect(markers()).toHaveLength(24);
     const plymeth = find('[data-novel="21"]');
     expect(plymeth.style.left).not.toBe(find('[data-novel="22"]').style.left);
-    expect(plymeth.getAttribute('aria-pressed')).toBe('true');
+    expect(find('[data-novel][aria-pressed="true"]')).toBeNull();
+    expect(find('[data-journey-card]').hidden).toBe(true);
+    plymeth.click();
+    expect(find('[data-novel="21"]').getAttribute('aria-pressed')).toBe('true');
+    expect(find('[data-journey-card]').hidden).toBe(false);
+    expect(find('[data-field="title"]').textContent).toBe(world.books[20].title);
     find('.journey-badge').click();
     expect(find('[data-field="title"]').textContent).toBeTruthy();
     find('[data-journey-transport]').click();
@@ -86,6 +94,30 @@ it('renders individual novel markers, the transport key and clickable stages at 
     find('[data-journey-books] button').click();
     expect(map.getZoom()).toBe(5);
     expect(find('[data-field="title"]').textContent).toBe(world.books[0].title);
+});
+
+it('restores the folded controls without hiding the route or changing the selected filters', async () => {
+    localStorage.setItem('omxfc.maddraxiversum.journeys', '{"collapsed":true,"figure":"matt","cities":true}');
+    mount();
+    await tick();
+    const fold = find('[aria-controls="map-settings"]');
+    expect(fold.getAttribute('aria-expanded')).toBe('false');
+    expect(find('#map-settings').hidden).toBe(true);
+    expect(markers()).toContain(23);
+    expect(markers()).not.toContain(22);
+    find('[data-novel="21"]').click();
+    expect(find('[data-journey-card]').hidden).toBe(false);
+    fold.click();
+    expect(fold.getAttribute('aria-expanded')).toBe('true');
+    expect(find('#map-settings').hidden).toBe(false);
+    expect(find('[value="matt"]').checked).toBe(true);
+    expect(find('[data-maddraxiversum-cities]').checked).toBe(true);
+    expect(find('[data-novel="21"]').getAttribute('aria-pressed')).toBe('true');
+    expect(JSON.parse(localStorage.getItem('omxfc.maddraxiversum.journeys')).collapsed).toBe(false);
+    find('[data-journey-list]').click();
+    fold.click();
+    find('#journey-list [data-journey-close]').click();
+    expect(document.activeElement).toBe(fold);
 });
 
 it('keeps filters in sync and hides the entire layer even after moving the map', async () => {

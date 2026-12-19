@@ -98,6 +98,43 @@ test('maps, charts and RPG survive Livewire navigation and browser history', asy
     expect(errors).toEqual([]);
 });
 
+test('the map starts without wiki markers or a selected novel and remembers the folded controls', async ({ page }) => {
+    test.setTimeout(60_000);
+    await page.setViewportSize({ width: 1915, height: 943 });
+    await login(page);
+    await page.evaluate(() => localStorage.setItem('omxfc.maddraxiversum.journeys', '{"cities":true}'));
+    await page.route('**/maddraxikon-staedte', route => route.fulfill({ json: { query: { results: {
+        Ambuur: { visibleWithFog: true, printouts: { Koordinaten: [{ lat: 53.55, lon: 9.99 }] } },
+    } } } }));
+    await page.goto('/maddraxiversum');
+    const fold = page.getByRole('button', { name: 'Kartensteuerung' });
+    const wiki = page.getByRole('checkbox', { name: 'Wiki-Städte' });
+    const marker = page.locator('#map img[title="Ambuur"]');
+    const novel = page.locator('#map [data-novel="21"]');
+    await expect(novel).toHaveAttribute('aria-pressed', 'false');
+    await expect(page.locator('[data-maddraxiversum-map]')).toBeInViewport({ ratio: 1 });
+    await expect(page.locator('[data-journey-card]')).toBeHidden();
+    await expect(page.getByRole('navigation', { name: 'Brotkrumen' })).toHaveCount(0);
+    await expect(wiki).not.toBeChecked();
+    await expect(marker).toHaveCount(0);
+    await wiki.check();
+    await expect(marker).toBeVisible();
+    await fold.press('Enter');
+    await expect(fold).toHaveAttribute('aria-expanded', 'false');
+    await expect(page.locator('#map-settings')).toBeHidden();
+    await expect(marker).toBeVisible();
+    await novel.click();
+    await expect(page.locator('[data-journey-card]')).toContainText('Plymeth');
+    await page.reload();
+    await expect(novel).toHaveAttribute('aria-pressed', 'false');
+    await expect(fold).toHaveAttribute('aria-expanded', 'false');
+    await expect(page.locator('[data-journey-card]')).toBeHidden();
+    await fold.press('Space');
+    await expect(fold).toHaveAttribute('aria-expanded', 'true');
+    await expect(wiki).not.toBeChecked();
+    await expect(marker).toHaveCount(0);
+});
+
 test('map labels remember their own switch and never reveal hidden names with fog', async ({ page }) => {
     test.setTimeout(60_000);
     await page.setViewportSize({ width: 1280, height: 900 });
@@ -208,13 +245,18 @@ test('Rooma has a single interactive marker and shares its label switch with the
     const name = page.locator('.maddraxiversum-label--place').filter({ hasText: 'Rooma' });
     const card = page.locator('[data-place-card]');
     await expect(marker).toBeInViewport();
+    const fold = page.getByRole('button', { name: 'Kartensteuerung' });
+    await fold.click();
     await marker.press('Enter');
     await expect(page.locator('[data-journey-card]')).toBeHidden();
+    await expect(card).toBeVisible();
     await expect(card).toContainText('Was von Rooma blieb');
     await card.getByRole('button', { name: '2549' }).click();
     await expect(card).toContainText('Stadt der Cesaren-Welt');
     await page.keyboard.press('Escape');
     await expect(marker).toBeFocused();
+    await expect(fold).toHaveAttribute('aria-expanded', 'false');
+    await fold.click();
     await expect(name).toBeVisible();
     const labels = page.getByRole('checkbox', { name: 'Beschriftungen' });
     await labels.uncheck();
@@ -274,6 +316,9 @@ test('journeys filter figures, transport and cycles and remove hidden novels imm
     const detail = page.locator('[data-journey-card]');
     const marker = number => page.locator(`[data-novel="${number}"]`);
     const journeys = controls.getByRole('checkbox', { name: 'Reiserouten' });
+    await expect(marker(21)).toHaveAttribute('aria-pressed', 'false');
+    await expect(detail).toBeHidden();
+    await marker(21).click();
     await expect(detail).toContainText('Plymeth');
     await marker(22).click();
     await expect(detail).toContainText('Subplymouth I');

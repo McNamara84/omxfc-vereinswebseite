@@ -29,6 +29,13 @@
 .maddraxiversum-label--place:is(.place-ruin, .place-history) span { color: #ffdfaa; }
 
 /* Dieselbe rechte Leiste wie Reiserouten und Kartennebel. */
+.place-switches {
+    display: grid;
+    grid-template-columns: auto auto;
+    justify-content: space-between;
+    column-gap: 6px;
+    font-size: 14px;
+}
 .place-switches .place-symbol { display: none; }
 .journey-controls:has([data-place-controls]:not([hidden])) {
     width: min(360px, 100% - 96px);
@@ -37,12 +44,13 @@
     display: block;
 }
 .place-switches:has(+ [data-place-controls]:not([hidden])) .place-symbol { display: block; }
-.place-switches:has(+ [data-place-controls]:not([hidden])) label, .place-switch {
+.place-switches label, .place-switch {
     display: flex;
     align-items: center;
     gap: 9px;
     min-height: 41px;
 }
+.place-switches label { gap: 5px; }
 .place-switches:has(+ [data-place-controls]:not([hidden])) .toggle, .place-switch .toggle {
     order: 1;
     flex: none;
@@ -150,9 +158,16 @@
     .place-card .place-symbol { width: 32px; font-size: 32px; }
     .place-switch { font-size: 14px; gap: 6px; }
     .journey-controls:has(~ .journey-overlay:not([hidden])) [data-place-controls] { display: none; }
-    .journey-controls:has([data-place-controls]:not([hidden])) .place-switches { display: flex; }
+    .journey-controls:has([data-place-controls]:not([hidden])) .place-switches { display: grid; }
     .journey-controls:has(.place-card:not([hidden])) > :not(.place-card) { display: none; }
-    .place-switches:has(+ [data-place-controls]:not([hidden])) label { gap: 5px; border: 0; }
+    .place-switches:has(+ [data-place-controls]:not([hidden])) label { border: 0; }
     .place-switches:has(+ [data-place-controls]:not([hidden])) .place-symbol { display: none; }
     .place-switches:has(+ [data-place-controls]:not([hidden])) .toggle { order: 0; }
+}
+@media (max-width: 450px) {
+    .place-switches { font-size: 13px; }
+    [data-map-controls] .place-switches .toggle { width: 30px; height: 20px; }
+}
+@media (max-width: 385px) {
+    .place-switches label { flex-direction: column-reverse; gap: 2px; min-height: 48px; justify-content: center; }
 }

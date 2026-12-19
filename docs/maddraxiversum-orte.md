@@ -5,6 +5,7 @@ Der [Ortskatalog](../resources/maps/maddraxiversum/places.json) enthält 22 Orte
 ## Kartenebenen
 
 - **Städte** schaltet Stadt, Ruinenstadt, Wasserstadt und früheren Standort gemeinsam. Unter **Ortsarten** kann man die vier Typen einzeln filtern. Eine Hafenstadt zählt als Stadt.
+- **Wiki-Städte** lädt die alten braunen Stadtmarker aus dem Maddraxikon samt Gruppierungen und Missionslinks. Sie sind bei jedem Aufruf zunächst ausgeblendet. Orte aus dem Ortskatalog behalten ihre eigenen Zeichen.
 - **Bunker** und **Techno-Gemeinschaften** sind unabhängig von den Städten. Die bewohnte Grotta Gigante erscheint einmal, solange mindestens einer dieser beiden Schalter aktiv ist. Die zwei Schutzorte in Suizza gehören allein zum Filter **Bunker**.
 - **Beschriftungen** schaltet die Ortsnamen zusammen mit den [geografischen Namen](plans/maddraxiversum-beschriftungen-2556.md). Ein ausgeblendetes Zeichen verliert auch seinen Namen. Ein Zeichen ohne Namen bleibt anklickbar.
 - Die rechte Leiste zeigt die zusätzlichen Filter, sobald ein katalogisierter Ort im Kartenausschnitt seine Zoomstufe erreicht. Die Auswahl bleibt auf dem Gerät gespeichert. Auf kleinen Bildschirmen sind die Ortsarten zunächst eingeklappt.
