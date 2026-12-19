@@ -1,6 +1,6 @@
 # Kartenbeschriftungen im Maddraxiversum · Erde 2556
 
-Die Karte unter `/maddraxiversum` verwendet eine eigene Leaflet-Ebene für geografische Namen. [Der Katalog](../../resources/maps/maddraxiversum/labels.json) enthält 140 verschiedene Namen in 318 Einträgen für Z1 bis Z12. Die [Ortsnamen](../maddraxiversum-orte.md) verwenden denselben Schalter. [Die Figma-Übersicht](https://www.figma.com/design/6Tau95fWdKDKxEzYjIWRUk/Maddraxiversum?node-id=191-262) und [der Meeraka-Entwurf](https://www.figma.com/design/6Tau95fWdKDKxEzYjIWRUk/Maddraxiversum?node-id=199-136) zeigen die abgenommenen Beispiele.
+Die Karte unter `/maddraxiversum` verwendet eine eigene Leaflet-Ebene für geografische Namen. [Der Katalog](../../resources/maps/maddraxiversum/labels.json) enthält 140 verschiedene Namen in 321 Einträgen für Z1 bis Z12. Die [Ortsnamen](../maddraxiversum-orte.md) verwenden denselben Schalter. [Die Figma-Übersicht](https://www.figma.com/design/6Tau95fWdKDKxEzYjIWRUk/Maddraxiversum?node-id=191-262) und [der Meeraka-Entwurf](https://www.figma.com/design/6Tau95fWdKDKxEzYjIWRUk/Maddraxiversum?node-id=199-136) zeigen die abgenommenen Beispiele.
 
 ## Bedienung und Freigabe
 
@@ -23,6 +23,8 @@ Die Karte unter `/maddraxiversum` verwendet eine eigene Leaflet-Ebene für geogr
 | Z10 bis Z12 | Lokale Gewässer und Landschaften | Spree, Vulkaneifel, Laacher See, Wuppoh, Waanbach-Talsperre |
 
 Die Tabelle beschreibt die früheste mögliche Anzeige. Pro Stufe entscheidet der Katalog, welche Namen und Anker infrage kommen. Bei aktivem Nebel passt auf Z1 und Z2 derzeit nur die Alanta-See in die freie Fläche. Die Namen der Regionen Meerakas sind erst nach Abschalten des Nebels sichtbar.
+
+Auf der [Detailkarte von Beljeq](maddraxiversum-beljeq-2556.md) bleibt der Landesname nach Z6 noch auf Z7 und Z8 sichtbar. Die Nordsee erhält auf Z7 bis Z10 jeweils einen zusätzlichen Anker vor Beljeq und auf Z11 einen Anker vor der Inselkette. Auch wenn mehrere Positionen passen, erscheint der Name nur einmal. Die Namen der vier [Orte in Beljeq](../maddraxiversum-orte.md#beljeq) folgen den Filtern ihrer Zeichen.
 
 ## Darstellung und Platzbedarf
 

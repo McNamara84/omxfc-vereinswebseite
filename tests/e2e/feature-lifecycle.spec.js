@@ -310,6 +310,28 @@ test('Suizza loads the Zürichsee detail tiles at zoom 12 with and without fog',
     await expect(bunker).toHaveCount(0);
 });
 
+test('Beljeq loads west of 5°E and shares the Bryssels name with MX 15', async ({ page }) => {
+    test.setTimeout(60_000);
+    await page.setViewportSize({ width: 1440, height: 1000 });
+    await login(page);
+    await page.goto('/maddraxiversum');
+    await ready(page, '[data-maddraxiversum-map]');
+    await zoomToMax(page);
+    await page.getByRole('button', { name: 'Romanliste' }).click();
+    await page.locator('#journey-list').getByRole('button', { name: /Die Heiler/ }).click();
+
+    const tile = page.locator('#map .leaflet-tile-loaded[src$="/karte/ittalya/12/2097/1374"]');
+    await expect(tile).toHaveJSProperty('naturalWidth', 256, { timeout: 15_000 });
+    const city = page.getByRole('button', { name: 'Bryssels · Bewohnte Ruinenstadt' });
+    await expect(city).toBeInViewport();
+    await expect(page.locator('#map [data-novel="15"]')).toBeInViewport();
+    await expect(page.locator('#map .maddraxiversum-label--place').filter({ hasText: /^Bryssels$/ })).toBeVisible();
+    await expect(page.locator('#map .journey-name').filter({ hasText: /^Bryssels$/ })).toHaveCount(0);
+    await city.press('Enter');
+    await expect(page.locator('[data-place-card]')).toContainText('Am Fuß des Atomiums');
+    await expect(page.locator('[data-journey-card]')).toBeHidden();
+});
+
 test('journeys filter figures, transport and cycles and remove hidden novels immediately', async ({ page }) => {
     test.setTimeout(60_000);
     await page.setViewportSize({ width: 1440, height: 900 });
