@@ -104,12 +104,14 @@ test('the map starts without wiki markers or a selected novel and remembers the 
     await login(page);
     await page.evaluate(() => localStorage.setItem('omxfc.maddraxiversum.journeys', '{"cities":true}'));
     await page.route('**/maddraxikon-staedte', route => route.fulfill({ json: { query: { results: {
+        // Keep the switch test independent of future additions to the curated map.
+        'Wiki-Teststadt': { visibleWithFog: true, printouts: { Koordinaten: [{ lat: 47.22, lon: -1.55 }] } },
         Ambuur: { visibleWithFog: true, printouts: { Koordinaten: [{ lat: 53.55, lon: 9.99 }] } },
     } } } }));
     await page.goto('/maddraxiversum');
     const fold = page.getByRole('button', { name: 'Kartensteuerung' });
     const wiki = page.getByRole('checkbox', { name: 'Wiki-Städte' });
-    const marker = page.locator('#map img[title="Ambuur"]');
+    const marker = page.locator('#map img[title="Wiki-Teststadt"]');
     const novel = page.locator('#map [data-novel="21"]');
     await expect(novel).toHaveAttribute('aria-pressed', 'false');
     await expect(page.locator('[data-maddraxiversum-map]')).toBeInViewport({ ratio: 1 });
@@ -119,6 +121,7 @@ test('the map starts without wiki markers or a selected novel and remembers the 
     await expect(marker).toHaveCount(0);
     await wiki.check();
     await expect(marker).toBeVisible();
+    await expect(page.locator('#map img[title="Ambuur"]')).toHaveCount(0);
     await fold.press('Enter');
     await expect(fold).toHaveAttribute('aria-expanded', 'false');
     await expect(page.locator('#map-settings')).toBeHidden();
