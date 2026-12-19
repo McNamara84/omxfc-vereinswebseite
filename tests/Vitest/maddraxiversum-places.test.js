@@ -51,7 +51,7 @@ beforeEach(() => {
     cities = find('#cities');
     labels = find('#labels');
     card = find('[data-place-card]');
-    Object.defineProperties(root, { clientWidth: { value: 1300 }, clientHeight: { value: 850 } });
+    Object.defineProperties(root, { clientWidth: { value: 1300, configurable: true }, clientHeight: { value: 850 } });
     map = L.map(root, { zoomAnimation: false, zoomControl: false, attributionControl: false }).setView([40, 13], 6);
     // Synthetische Anker für die Layoutprüfung. Den realen Nebel prüft der PHP-Test.
     const box = { width: 96, height: 24, size: 19, diameter: 28, anchors: [[-23, 12]], fogAnchors: [[119, 12], [-23, 12]] };
@@ -71,10 +71,13 @@ afterEach(() => {
     vi.useRealTimers();
 });
 
-it('introduces the 22 approved places at their individual zoom thresholds and replaces old wiki hits', () => {
+it('introduces the places at their individual zoom thresholds and replaces old wiki hits', () => {
     const layer = mount();
     expect(layer.replaces('Rooma')).toBe(true);
     expect(layer.replaces('Rom (Cesaren-Welt)')).toBe(true);
+    for (const hit of ['Züri', 'Baasel', 'Geneeva', 'Aire-la-Ville', 'Flühli', 'Meyrin', 'Poorta', 'Russin', 'Sankt Moritz', 'Versoix']) {
+        expect(layer.replaces(hit)).toBe(true);
+    }
     expect(layer.replaces('Waashton')).toBe(false);
     expect(pins()).toHaveLength(0);
     for (const { name, minZoom, lat, lon } of places) {
@@ -91,8 +94,11 @@ it('introduces the 22 approved places at their individual zoom thresholds and re
     filter('history');
     expect(pin('Rooma')).toBeNull();
     map.setView([47.37, 8.54], 12);
-    expect(pins()).toHaveLength(0);
+    expect(pin('Züri')).toBeNull();
+    expect(pin('Triest')).toBeNull();
     expect(JSON.parse(localStorage.getItem('omxfc.maddraxiversum.places')).ruin).toBe(false);
+    filter('ruin');
+    expect(pin('Züri').querySelector('.place-ruin')).toBeTruthy();
     map.setView([45.65, 13.7667], 12);
     expect(pin('Triest')).toBeTruthy();
     controller.abort();
@@ -154,6 +160,7 @@ it('separates the three sites near Triest and draws one refuge for either or bot
     expect(pin('Rymaris')).toBeNull();
     expect(pin('Grotta Gigante')).toBeNull();
     pin('Triest').click();
+    expect(find('[data-place-zoom]').textContent).toBe('Triest und Umgebung · Z12');
     find('[data-place-zoom]').click();
     await paint();
     expect(map.getZoom()).toBe(12);
@@ -200,14 +207,74 @@ it('switches fog and world copies and keeps names in sync with filters and the v
     expect(find('[data-place-controls]').hidden).toBe(true);
 });
 
-it.each(['Bolluna', 'Rooma', 'Millan'])('hands %s from the journey to the city at its own zoom level', async name => {
+it.each([
+    ['Züri', 'Bunker de Broglies', false],
+    ['Geneeva', 'Schutzraum Russin', true],
+])('opens the separate shelter near %s on its own zoom level when enabled', async (city, target, mobile) => {
+    media.matches = mobile;
+    if (mobile) {
+        Object.defineProperty(root, 'clientWidth', { value: 366 });
+        map.invalidateSize();
+    }
+    const place = places.find(entry => entry.name === city);
+    map.setView([place.lat, place.lon], place.minZoom);
+    mount();
+    pin(city).click();
+    const zoom = find('[data-place-zoom]');
+    expect(zoom.textContent).toBe(target + ' · Z12');
+    expect(pin(target)).toBeNull();
+    filter('bunker');
+    expect(zoom.hidden).toBe(true);
+    filter('bunker');
+    expect(zoom.hidden).toBe(false);
+    zoom.click();
+    await paint();
+    expect(map.getZoom()).toBe(12);
+    expect(pin(target).tabIndex).toBe(0);
+    expect(names()).toContain(target);
+    expect(document.activeElement).toBe(root);
+    map.setView([place.lat, place.lon], 12, { animate: false });
+    pin(city).click();
+    expect(zoom.hidden).toBe(true);
+});
+
+it('keeps Suizza shelters separate from cities and Techno communities and restores focus on zooming out', async () => {
+    map.setView([47.37, 8.54], 12);
+    mount();
+    filter('tech');
+    cities.click();
+    await paint();
+    expect(pin('Züri')).toBeNull();
+    expect(names()).toEqual(['Bunker de Broglies']);
+    pin('Bunker de Broglies').click();
+    expect(card.textContent).toContain('Ehemaliger Bunker');
+    expect(card.querySelector('a').href).toContain('Broglianer-Tempel');
+    map.setZoom(11);
+    expect(pin('Bunker de Broglies')).toBeNull();
+    expect(document.activeElement).toBe(root);
+
+    map.setView([46.1876, 6.013], 12);
+    await paint();
+    expect(names()).toEqual(['Schutzraum Russin']);
+    filter('tech');
+    filter('bunker');
+    await paint();
+    expect(pins()).toHaveLength(0);
+    expect(names()).toEqual([]);
+    cities.click();
+    await paint();
+    expect(names()).toEqual(['Geneeva']);
+    expect(pin('Russin')).toBeNull();
+});
+
+it.each(['Bolluna', 'Rooma', 'Millan', 'Züri'])('hands %s from the journey to the city at its own zoom level', async name => {
     const city = places.find(place => place.name === name);
     const book = journeys.books.find(entry => entry.place === name);
     const select = vi.fn();
     const draw = createJourneyLayer(map, '', select, vi.fn(), controller.signal);
     mount();
     const state = { books: journeys.books, legs: journeys.legs, figure: 'both', transport: true, fog: false };
-    map.setView(book.point, city.minZoom - 1);
+    map.setView(book.point, city.minZoom - 1, { animate: false });
     draw(state);
     await paint();
     expect(pin(name)).toBeNull();

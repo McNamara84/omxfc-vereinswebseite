@@ -12,7 +12,7 @@ const mocks = vi.hoisted(() => {
     const scale = { addTo: vi.fn().mockReturnThis(), getContainer: vi.fn(() => scale.container), container: {} };
     const setLabelFog = vi.fn();
     const mountMapLabels = vi.fn(() => setLabelFog);
-    const places = { replaces: name => name === 'Rooma', setFog: vi.fn() };
+    const places = { replaces: name => ['Rooma', 'Züri'].includes(name), setFog: vi.fn() };
     return { map, marker, cluster, gliders, mountMapLabels, setLabelFog, places, MarkerClusterGroup: vi.fn(function MarkerClusterGroup() { return cluster; }), leaflet: {
         map: vi.fn(() => map), control: { scale: vi.fn(() => scale) },
         tileLayer: vi.fn(url => ({
@@ -202,10 +202,11 @@ describe('Maddraxiversum lifecycle', () => {
         document.getElementById('map').dataset.places = '[]';
         const toggle = mountAdmin();
         await tick();
-        expect(mocks.cluster.addLayer).toHaveBeenCalledTimes(3);
+        expect(mocks.cluster.addLayer).toHaveBeenCalledTimes(2);
         toggle.click();
         expect(mocks.places.setFog).toHaveBeenLastCalledWith(false);
         expect(mocks.leaflet.marker).not.toHaveBeenCalledWith(expect.anything(), expect.objectContaining({ title: 'Rooma' }));
+        expect(mocks.leaflet.marker).not.toHaveBeenCalledWith(expect.anything(), expect.objectContaining({ title: 'Züri' }));
         expect(mocks.leaflet.marker).toHaveBeenCalledWith(expect.anything(), expect.objectContaining({ title: 'Waashton' }));
         toggle.click();
         expect(mocks.places.setFog).toHaveBeenLastCalledWith(true);

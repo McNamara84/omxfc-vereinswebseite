@@ -1,16 +1,16 @@
 # Orte auf der Maddraxiversum-Karte
 
-Der erste Ortskatalog gilt für Ittalya im Jahr 2556. Grundlage sind der [freigegebene Entwurf](https://www.figma.com/design/6Tau95fWdKDKxEzYjIWRUk/?node-id=330-205) und die im [Katalog](../resources/maps/maddraxiversum/places.json) verlinkten Artikelversionen des Maddraxikons. Jedes Ortsblatt nennt auch die Romanstellen.
+Der [Ortskatalog](../resources/maps/maddraxiversum/places.json) enthält 22 Orte in Ittalya und fünf in Suizza für das Kartenjahr 2556. Die Zeichen folgen dem [freigegebenen Entwurf für Ittalya](https://www.figma.com/design/6Tau95fWdKDKxEzYjIWRUk/?node-id=330-205). Jedes Ortsblatt verweist auf eine feste Artikelfassung des Maddraxikons und nennt die Romanstellen.
 
 ## Kartenebenen
 
 - **Städte** schaltet Stadt, Ruinenstadt, Wasserstadt und früheren Standort gemeinsam. Unter **Ortsarten** kann man die vier Typen einzeln filtern. Eine Hafenstadt zählt als Stadt.
-- **Bunker** und **Techno-Gemeinschaften** sind unabhängig von den Städten. Die bewohnte Grotta Gigante erscheint einmal, solange mindestens einer dieser beiden Schalter aktiv ist.
+- **Bunker** und **Techno-Gemeinschaften** sind unabhängig von den Städten. Die bewohnte Grotta Gigante erscheint einmal, solange mindestens einer dieser beiden Schalter aktiv ist. Die zwei Schutzorte in Suizza gehören allein zum Filter **Bunker**.
 - **Beschriftungen** schaltet die Ortsnamen zusammen mit den [geografischen Namen](plans/maddraxiversum-beschriftungen-2556.md). Ein ausgeblendetes Zeichen verliert auch seinen Namen. Ein Zeichen ohne Namen bleibt anklickbar.
 - Die rechte Leiste zeigt die zusätzlichen Filter, sobald ein katalogisierter Ort im Kartenausschnitt seine Zoomstufe erreicht. Die Auswahl bleibt auf dem Gerät gespeichert. Auf kleinen Bildschirmen sind die Ortsarten zunächst eingeklappt.
 - Ein Klick auf Zeichen oder Namen öffnet das Ortsblatt. Die Zeichen lassen sich auch mit Tab erreichen und mit Enter oder der Leertaste öffnen. Escape schließt das Blatt.
 
-## Erste Anzeige der 22 Orte
+## Ittalya
 
 | Ab Zoom | Hinzukommende Orte |
 | --- | --- |
@@ -28,17 +28,41 @@ Der erste Ortskatalog gilt für Ittalya im Jahr 2556. Grundlage sind der [freige
 
 **Paleemo** trägt das Ruinenzeichen. Die Hafen- und Handelsgeschichte steht im Ortsblatt. Der Bautyp gibt keine Auskunft darüber, ob Menschen in einer Ruine leben.
 
+## Suizza
+
+| Ab Zoom | Ort | Einordnung und Beleg |
+| --- | --- | --- |
+| 7 | [Züri](https://de.maddraxikon.com/index.php?title=Z%C3%BCri&oldid=124614) | Bewohnte Ruinenstadt. MX 8 beschreibt 2516 die gesamte Stadt als Ruinen, in denen Menschen leben. Wie bei Paleemo bestimmt der letzte belegte Bauzustand das Zeichen. Der Handel der Nüsslis steht im Ortsblatt. Die Zahl von 200 Einwohnern gilt für 2112. |
+| 8 | [Baasel](https://de.maddraxikon.com/index.php?title=Baasel&oldid=107347) | Ruinenstadt an der Grenze zu Doyzland. MX 24 belegt Laborräume unter dem Stadtrand. |
+| 8 | [Geneeva](https://de.maddraxikon.com/index.php?title=Geneeva&oldid=124156) | Stadt am Kleinen Meer. Die Evakuierung im Februar 2546 betrifft das Dorf [Poorta](https://de.maddraxikon.com/index.php?title=Poorta&oldid=119235) auf dem ehemaligen Flughafengelände. |
+| 12 | [Bunker de Broglies](https://de.maddraxikon.com/index.php?title=Broglianer-Tempel&oldid=124530) | Früherer Standort unter der 2516 zerstörten Villa. Der Kartenpunkt übernimmt das geschätzte Ziel der [Bootsfahrt in MX 8](plans/reiserouten/1-Euree.md) bei 47,31° N und 8,55° O mit etwa 6 km Spielraum. |
+| 12 | [Schutzraum Russin](https://de.maddraxikon.com/index.php?title=Barrage_de_Verbois&oldid=124529) | MX 368 verortet ihn beim Rathaus. Als Näherung dienen die Koordinaten von [Russin](https://de.maddraxikon.com/index.php?title=Russin&oldid=118198). Die Position des Kraftwerks liegt weiter östlich. |
+
+Die drei Stadtpositionen stammen aus den jeweiligen Ortsartikeln. Für die beiden Schutzorte gibt es keinen Beleg für eine 2556 ansässige Techno-Gemeinschaft. Die [Goldene Gruft](https://de.maddraxikon.com/index.php?title=Goldene_Gruft&oldid=124531) ist der bewohnte Tresor der Nationalbank und gehört zum Ortsblatt von Züri.
+
+### Rund um das Kleine Meer
+
+- **[Versoix](https://de.maddraxikon.com/index.php?title=Versoix&oldid=124613)** war 2546 ein Fischerdorf und Sitz der Wächter des Sees. 2547 lebten rund 200 Menschen hinter einer Palisade auf höherem Gelände. Für den neuen Standort fehlen genaue Koordinaten. Das Ortsblatt von Geneeva unterscheidet den Umzug wegen des steigenden Seespiegels von der Evakuierung Poortas.
+- **[CERN](https://de.maddraxikon.com/index.php?title=CERN&oldid=124612)** war eine Forschungsanlage bei Meyrin. Die Bruderschaft, die den unterirdischen Teil wartete, wurde 2545 getötet. Für 2556 ist dort keine Techno-Gemeinschaft belegt. Das Ortsblatt des Schutzraums in Russin erklärt die Verbindung zum Kraftwerk. Die Strahlung des Wurmlochs erreichte 2546 Poorta. Da das Wurmloch später abtransportiert wurde, entfällt ein fester Gefahrenkreis auf der [Grundkarte](plans/maddraxiversum-suizza-2556.md).
+- **[SANDOR II](https://de.maddraxikon.com/index.php?title=SANDOR_II&oldid=124615)** lag rund 20 Meter unter der Seeoberfläche. Lemarr zerstörte das Labor im Mai 2516. Der Romanbericht zu MX 7 beschreibt das Ereignis. Der Marker bleibt bei Raroks Fischerdorf, dessen Lage im [Reiseplan](plans/reiserouten/1-Euree.md) geschätzt ist. Für das Labor selbst fehlen Koordinaten.
+
+### Weitere Wiki-Treffer
+
+Neben Versoix sind [Aire-la-Ville](https://de.maddraxikon.com/index.php?title=Aire-la-Ville&oldid=118202), [Meyrin](https://de.maddraxikon.com/index.php?title=Meyrin&oldid=118204), Poorta und Russin als Dörfer beschrieben. Bei Russin geben der eigene Ortsartikel und [MX 368](https://de.maddraxikon.com/index.php?title=Die_Gott-Maschine&oldid=122767) den Ausschlag gegenüber der einzelnen Bezeichnung „Städtchen“ im Artikel zu Aire-la-Ville. [Flühli](https://de.maddraxikon.com/index.php?title=Fl%C3%BChli&oldid=118197) und [Sankt Moritz](https://de.maddraxikon.com/index.php?title=Sankt_Moritz&oldid=124157) sind nur als Herkunfts- bzw. Urlaubsort belegt. Diese sieben Treffer erhalten kein Stadtzeichen. Der Abgleich mit den [Autorenfehlern](https://de.maddraxikon.com/index.php?title=Autorenfehler&oldid=124230) ergab dazu keine Korrektur.
+
 ## Pflege des Katalogs
 
 Die Datei `resources/maps/maddraxiversum/places.json` enthält pro Ort eine Position in geografischen Grad, den Typ, die erste Zoomstufe, die bevorzugte Textseite, die Namensbreite bei 20 px Schriftgröße und die Inhalte des Ortsblatts. Historische Fassungen stehen unter `history`. Bei einem neuen Namen auch die Zuordnung zu bisherigen Wiki-Treffern in `maddraxiversum-places.js` prüfen. Die übrigen Wiki-Marker und Missionen laufen weiter über den bisherigen Dienst.
 
 `MaddraxiversumPlaces` prüft die Anker und die vollständigen Textrechtecke mit derselben Maske wie die übrigen Beschriftungen. Das Ergebnis wird für eine Woche zwischengespeichert. Änderungen am Katalog, an den Nebelpolygonen, den Größen oder dem Sicherheitsabstand ändern den Cache-Schlüssel. Bei einer Änderung des Platzierungsalgorithmus die Schlüsselversion erhöhen.
 
-Auf der Karte haben Ortszeichen Vorrang vor Romannummern. Der Beschriftungslayer probiert die erlaubten Positionen in Reihenfolge aus. Die Namen weichen Bedienelementen, Zeichen und anderen Beschriftungen aus. Bei Platzmangel wird der Name ausgelassen. Die Zeichen und Texte sind von den Geländekacheln getrennt.
+Über `nearby` kann ein Ortsblatt auf weitere Katalogeinträge in der Umgebung verweisen. Die Schaltfläche für Zoom 12 berücksichtigt Nebel und Ortsfilter. Bei einem Ziel nennt sie dessen Namen. Bei mehreren Zielen zeigt sie die Umgebung des Ausgangsorts. Auf kleinen Bildschirmen bleibt das gewählte Ziel erreichbar.
+
+Auf der Karte haben Ortszeichen Vorrang vor Romannummern. Der Beschriftungslayer probiert zuerst beide Seiten des Zeichens, dann die Positionen darüber und darunter. Die Namen weichen Bedienelementen, Zeichen und anderen Beschriftungen aus. Bei Platzmangel wird der Name ausgelassen. Die Zeichen und Texte sind von den Geländekacheln getrennt.
 
 ## Gemeinsame Namen mit den Reiserouten
 
-- Bis zur ersten Zoomstufe eines Orts darf der Roman dessen Namen ab `labelZoom` zeigen. Sobald das Ortszeichen erscheint, gehört der Name ausschließlich zum Ort. Bei Rooma wechselt die Beschriftung auf Zoom 7, bei Bolluna und Millan auf Zoom 8. Die Romannummer bleibt separat anklickbar.
+- Unterhalb der ersten Zoomstufe eines Orts darf der Roman dessen Namen ab `labelZoom` zeigen. Sobald das Ortszeichen erscheint, gehört der Name ausschließlich zum Ort. Bei Rooma und Züri wechselt die Beschriftung auf Zoom 7, bei Bolluna und Millan auf Zoom 8. Die Romannummer bleibt separat anklickbar.
 - Wer **Beschriftungen**, **Städte** oder die zugehörige Ortsart ausschaltet, blendet den Ortsnamen auch bei der Route aus. Das gilt ebenfalls für den ausgewählten Roman.
 - Für denselben Schauplatz in mehreren Zyklen gilt ein gemeinsamer Kartenname. Bei abweichendem `place` erhält der Roman in `journeys.json` ein einheitliches `label`. So teilen sich MX 36, 43 und 50 den Namen „Canaral“. Die Detailkarte von MX 43 behält „Cape Canaveral“. Die Zuordnung erfolgt über die Namen. Nahe beieinanderliegende Orte bleiben eigenständig.
 - Bei gleichnamigen geografischen Beschriftungen wie „Kleines Meer“ genügt der sichtbare Name an der Route. Sobald er entfällt, kann der geografische Name wieder erscheinen.

@@ -2,9 +2,12 @@ import L from 'leaflet';
 import '../css/maddraxiversum-places.css';
 
 const preference = 'omxfc.maddraxiversum.places';
-// Weitere Treffer der Wiki-Abfrage für Ittalya sind Dörfer, Bauwerke,
+// Weitere Treffer der Wiki-Abfrage für Ittalya und Suizza sind Dörfer, Bauwerke,
 // alte Ortsnamen oder ein anderer Zeitstand desselben Orts.
-const replaced = ['Borgo', 'Cassaréa', 'Sansiiro', 'Turin', 'Venedig (Stadt)', 'Rom (Cesaren-Welt)', 'Refugium Grotta Gigante'];
+const replaced = new Set([
+    'Borgo', 'Cassaréa', 'Sansiiro', 'Turin', 'Venedig (Stadt)', 'Rom (Cesaren-Welt)', 'Refugium Grotta Gigante',
+    'Aire-la-Ville', 'Flühli', 'Meyrin', 'Poorta', 'Russin', 'Sankt Moritz', 'Versoix', 'Basel', 'Genf', 'Zürich',
+]);
 
 function markerButton(place, open) {
     const button = document.createElement('button');
@@ -24,7 +27,7 @@ function markerButton(place, open) {
 
 export function mountMapPlaces(root, map, cityToggle, signal) {
     const places = JSON.parse(root.dataset.places);
-    const names = new Set(places.map(place => place.name));
+    const byName = new Map(places.map(place => [place.name, place]));
     const find = selector => root.parentElement.querySelector(selector);
     const labelsToggle = find('[data-maddraxiversum-labels]');
     const controls = find('[data-place-controls]');
@@ -54,11 +57,24 @@ export function mountMapPlaces(root, map, cityToggle, signal) {
     function visible(place) {
         if (fog && !place.visibleWithFog) return false;
         if (place.type === 'cave') return filters.bunker.checked || filters.tech.checked;
+        if (place.type === 'bunker') return filters.bunker.checked;
         return cityToggle.checked && filters[place.type].checked;
     }
 
     function longitude(lon) {
         return fog ? lon : lon + 360 * Math.round((map.getCenter().lng - lon) / 360);
+    }
+
+    function nearby() {
+        return (selected.nearby ?? []).map(name => byName.get(name)).filter(place => place && visible(place));
+    }
+
+    function updateZoomButton() {
+        const targets = nearby();
+        zoomButton.hidden = !targets.length || map.getZoom() >= 12;
+        if (zoomButton.hidden) return;
+        const title = targets.length === 1 ? targets[0].name : selected.name + ' und Umgebung';
+        zoomButton.textContent = title + ' · Z12';
     }
 
     function showYear(year) {
@@ -96,7 +112,7 @@ export function mountMapPlaces(root, map, cityToggle, signal) {
         const { button, marker } = markers.get(place);
         button.setAttribute('aria-expanded', 'true');
         showYear('2556');
-        zoomButton.hidden = place.name !== 'Triest' || map.getZoom() >= 12;
+        updateZoomButton();
         card.hidden = false;
         panel.scrollTop = card.offsetTop + card.offsetHeight > panel.clientHeight ? card.offsetTop : 0;
         find('#place-title').focus({ preventScroll: true });
@@ -110,7 +126,7 @@ export function mountMapPlaces(root, map, cityToggle, signal) {
 
     function render() {
         const zoom = map.getZoom();
-        // Nur den Ausschnitt samt Puffer bestücken. So lädt z. B. Suizza keine Zeichen für Ittalya.
+        // Nur den Ausschnitt samt Puffer bestücken.
         renderedBounds = map.getBounds().pad(0.5);
         if (selected && (!visible(selected) || zoom < selected.minZoom)) {
             // Der Ortsmarker wird gleich entfernt und kann den Fokus nicht behalten.
@@ -118,7 +134,7 @@ export function mountMapPlaces(root, map, cityToggle, signal) {
             close();
             if (hadFocus) root.focus({ preventScroll: true });
         }
-        if (selected) zoomButton.hidden = selected.name !== 'Triest' || zoom >= 12;
+        if (selected) updateZoomButton();
         const entries = [];
         const reservedNames = new Set();
         for (const place of places) {
@@ -198,15 +214,22 @@ export function mountMapPlaces(root, map, cityToggle, signal) {
         if (event.key === 'Escape' && selected) close(true);
     }, { signal });
     zoomButton.addEventListener('click', () => {
-        const harbor = [selected.lat, longitude(selected.lon)];
-        close();
         const zoom = 12;
+        const project = place => map.project([place.lat, longitude(place.lon)], zoom);
+        const targets = nearby();
+        const group = L.bounds([selected, ...targets].map(project));
+        // Bei einem einzelnen Ziel führt der Link auch auf kleinen Bildschirmen dorthin.
+        const target = project(targets.length === 1 ? targets[0] : selected);
+        close();
         const size = map.getSize();
-        // Auf schmalen Karten bleibt der Hafen im Bild, selbst wenn der Golf breiter ist.
-        const offset = mobile.matches
-            ? [-size.x / 5, -Math.min(110, size.y / 5)]
-            : [panel.offsetWidth / 2 - Math.min(280, (size.x - panel.offsetWidth) / 3), -62];
-        map.setView(map.unproject(map.project(harbor, zoom).add(offset), zoom), zoom, { animate: false });
+        const top = mobile.matches ? panel.offsetHeight : 0;
+        const right = mobile.matches ? 0 : panel.offsetWidth;
+        const bottom = mobile.matches ? root.querySelector('.leaflet-bottom.leaflet-left')?.offsetHeight ?? 0 : 0;
+        const center = group.getCenter();
+        const span = group.getSize();
+        if (span.x + 96 > size.x - right) center.x = target.x;
+        if (span.y + 96 > size.y - top - bottom) center.y = target.y;
+        map.setView(map.unproject(center.add([right / 2, (bottom - top) / 2]), zoom), zoom, { animate: false });
         root.focus({ preventScroll: true });
     }, { signal });
     const dismiss = () => close();
@@ -223,7 +246,7 @@ export function mountMapPlaces(root, map, cityToggle, signal) {
     }, { once: true });
     render();
     return {
-        replaces: name => names.has(name) || replaced.includes(name),
+        replaces: name => byName.has(name) || replaced.has(name),
         setFog(active) { fog = active; render(); },
     };
 }

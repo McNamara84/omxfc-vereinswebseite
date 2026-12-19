@@ -143,7 +143,6 @@
 @media (max-width: 860px) {
     .journey-controls:has([data-place-controls]:not([hidden])) { max-height: 46%; }
     .journey-controls:has(.place-card:not([hidden])) { width: min(354px, 100% - 82px); padding: 0; }
-    .journey-controls:has(.place-card:not([hidden])) > :not(.place-card) { display: none; }
     .place-card { font-size: 14px; margin: 0; }
     .place-card header { position: sticky; top: 0; z-index: 1; padding: 10px 14px; }
     .place-card .place-body { padding: 12px 14px; }
@@ -152,6 +151,7 @@
     .place-switch { font-size: 14px; gap: 6px; }
     .journey-controls:has(~ .journey-overlay:not([hidden])) [data-place-controls] { display: none; }
     .journey-controls:has([data-place-controls]:not([hidden])) .place-switches { display: flex; }
+    .journey-controls:has(.place-card:not([hidden])) > :not(.place-card) { display: none; }
     .place-switches:has(+ [data-place-controls]:not([hidden])) label { gap: 5px; border: 0; }
     .place-switches:has(+ [data-place-controls]:not([hidden])) .place-symbol { display: none; }
     .place-switches:has(+ [data-place-controls]:not([hidden])) .toggle { order: 0; }
