@@ -80,7 +80,7 @@ export function mountMapJourneys(root, map, cityToggle, signal) {
 
     toggle.checked = saved.enabled !== false;
     transport.checked = saved.transport !== false;
-    cityToggle.checked = saved.cities ?? !toggle.checked;
+    cityToggle.checked = saved.cities ?? cityToggle.defaultChecked;
     for (const input of radio) input.checked = input.value === figure;
 
     function persist() {
@@ -166,6 +166,7 @@ export function mountMapJourneys(root, map, cityToggle, signal) {
     }
 
     function select(item, locate = false, focus = true) {
+        map.fire('journeyopen');
         list.hidden = true;
         if (mobile()) expanded = false;
         selected = item.number ?? item.book;
@@ -189,6 +190,7 @@ export function mountMapJourneys(root, map, cityToggle, signal) {
     }
 
     function openList(mode, matches) {
+        map.fire('journeyopen');
         closeDetails();
         listMode = mode;
         list.hidden = false;
@@ -350,11 +352,18 @@ export function mountMapJourneys(root, map, cityToggle, signal) {
         expanded = !mobile();
         layout();
     }
+    function placeOpened() {
+        closeDetails();
+        expanded = false;
+        render();
+    }
+    map.on('placeopen', placeOpened);
     map.on('resize', resize);
     signal.addEventListener('abort', () => {
         request?.abort();
         if (chooser.open) chooser.close();
         map.off('resize', resize);
+        map.off('placeopen', placeOpened);
     }, { once: true });
     if (toggle.checked && cycles.length) focusView(cycles.includes(2));
     refresh(true);

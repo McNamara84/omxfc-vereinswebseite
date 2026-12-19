@@ -10,6 +10,7 @@ use App\Models\Reward;
 use App\Models\UserPoint;
 use App\Services\RewardService;
 use App\Support\MaddraxiversumFog;
+use App\Support\MaddraxiversumPlaces;
 use Carbon\Carbon;
 use Illuminate\Cache\Events\CacheHit;
 use Illuminate\Database\Schema\Blueprint;
@@ -43,6 +44,11 @@ test('index shows map when user has unlocked reward', function (): void {
         ->assertSee('data-max-zoom="12"', false)
         ->assertSee('data-world-zoom="6"', false)
         ->assertSee('data-maddraxiversum-labels checked', false)
+        ->assertSee('data-maddraxiversum-cities checked', false)
+        ->assertSee('data-place-filter="tech"', false)
+        ->assertSee('data-place-filter="bunker"', false)
+        ->assertSee('Grotta Gigante')
+        ->assertDontSee('Ortsregister')
         ->assertDontSee('Relief 2556')
         ->assertSee('data-maddraxiversum-journeys checked', false)
         ->assertDontSee('data-journey-view')
@@ -53,6 +59,33 @@ test('index shows map when user has unlocked reward', function (): void {
         ->assertDontSee('data-world-labels-url')
         ->assertDontSee('data-world-tile-url')
         ->assertDontSee('data-maddraxiversum-fog');
+});
+
+test('the Ittalya catalogue has one marker per place and safe label positions at each detail zoom', function (): void {
+    $fog = new MaddraxiversumFog;
+    $service = new MaddraxiversumPlaces($fog);
+    $places = collect($service->catalog(false));
+    expect($places)->toHaveCount(22)
+        ->and($places->unique('name'))->toHaveCount(22)
+        ->and($places->countBy('type')->all())->toMatchArray(['city' => 15, 'ruin' => 4, 'history' => 1, 'water' => 1, 'cave' => 1])
+        ->and($places->countBy('minZoom')->all())->toMatchArray([7 => 5, 8 => 10, 10 => 3, 11 => 1, 12 => 3])
+        ->and($places->firstWhere('name', 'Rooma')['history'][2549]['name'])->toBe('Rom');
+
+    foreach ($places as $place) {
+        expect($place['url'])->toStartWith('https://de.maddraxikon.com/index.php?title=')->toContain('&oldid=')
+            ->and($place['source'])->not->toBeEmpty()
+            ->and(array_keys($place['layouts']))->toBe(range($place['minZoom'], 12));
+        foreach ($place['layouts'] as $zoom => $layout) {
+            expect($layout['fogAnchors'])->not->toBeEmpty();
+            foreach ($layout['fogAnchors'] as $anchor) {
+                expect($fog->revealsLabel($place['lat'], $place['lon'], $zoom, $layout['width'], $layout['height'], ...$anchor))->toBeTrue();
+            }
+        }
+    }
+
+    Event::fake([CacheHit::class]);
+    expect($service->catalog(true))->toBe($places->all());
+    Event::assertDispatched(CacheHit::class, fn ($event) => str_starts_with($event->key, 'maddraxiversum.places.'));
 });
 
 test('the Maddraxiversum base map has a complete set of 256 pixel PNG tiles', function (): void {
@@ -613,6 +646,7 @@ test('index hides map when reward not purchased', function (): void {
     $response->assertOk();
     $response->assertViewHas('showMap', false);
     $response->assertDontSee('data-tile-url');
+    $response->assertDontSee('data-places')->assertDontSee('Grotta Gigante');
     $response->assertSee('Belohnungen einlösen');
 });
 

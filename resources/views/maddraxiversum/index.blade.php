@@ -5,6 +5,7 @@
                 <div class="relative p-4 flex-grow flex flex-col">
                     @if ($showMap)
                         <div id="map" data-maddraxiversum-map
+                             data-places="{{ json_encode($places, JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) }}"
                              data-max-zoom="{{ $maxZoom }}"
                              data-world-zoom="{{ $worldZoom }}"
                              data-tile-url="{{ url('maddraxiversum/karte/ittalya/{z}/{x}/{y}') }}"

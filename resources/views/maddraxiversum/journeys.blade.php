@@ -7,10 +7,11 @@
 @endphp
 
 <div data-map-controls role="group" aria-label="Kartenebenen" class="journey-panel journey-controls" data-icons="{{ $icons }}">
-    <div class="journey-row">
+    <div class="journey-row place-switches">
         <label><input type="checkbox" class="toggle" data-maddraxiversum-labels checked autocomplete="off">Beschriftungen</label>
-        <label><input type="checkbox" class="toggle" data-maddraxiversum-cities autocomplete="off">Städte</label>
+        <label><input type="checkbox" class="toggle" data-maddraxiversum-cities checked autocomplete="off"><span aria-hidden="true" class="place-symbol place-city"></span>Städte</label>
     </div>
+    @include('maddraxiversum.places')
     @if ($canRevealWorld)
         <label class="journey-row"><input type="checkbox" class="toggle" data-maddraxiversum-fog checked autocomplete="off">Kartennebel</label>
     @endif

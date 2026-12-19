@@ -1,0 +1,281 @@
+import { afterEach, beforeEach, expect, it, vi } from 'vitest';
+import L from 'leaflet';
+import http from '../../resources/js/http/client';
+import journeys from '../../resources/maps/maddraxiversum/journeys.json';
+import places from '../../resources/maps/maddraxiversum/places.json';
+import { mountMapLabels } from '../../resources/js/maddraxiversum-labels';
+import { mountMapPlaces } from '../../resources/js/maddraxiversum-places';
+import { createJourneyLayer } from '../../resources/js/maddraxiversum-paths';
+
+vi.mock('../../resources/js/http/client', () => ({ default: { get: vi.fn() } }));
+
+const find = selector => document.querySelector(selector);
+const pins = () => [...document.querySelectorAll('.place-pin')];
+const pin = name => find(`.place-pin[aria-label^="${name} ·"]`);
+const names = () => [...document.querySelectorAll('.maddraxiversum-label--place')].map(node => node.textContent);
+const captions = () => [...document.querySelectorAll('.journey-name')].map(node => node.textContent);
+const paint = () => vi.advanceTimersByTimeAsync(30);
+const filter = type => find(`[data-place-filter="${type}"]`).click();
+const types = ['city', 'ruin', 'water', 'history', 'tech', 'bunker'];
+const fields = ['name', 'category', 'heading', 'description', 'note', 'source'];
+let map, root, controller, cities, labels, card, media;
+
+function mount() {
+    mountMapLabels(root, map, labels, controller.signal);
+    return mountMapPlaces(root, map, cities, controller.signal);
+}
+
+beforeEach(() => {
+    vi.useFakeTimers();
+    controller = new AbortController();
+    media = new EventTarget();
+    vi.stubGlobal('matchMedia', () => media);
+    document.body.innerHTML = `
+        <div id="map" data-labels-url="/labels" tabindex="0"></div>
+        <div data-map-controls>
+            <input id="labels" data-maddraxiversum-labels type="checkbox" checked><input id="cities" type="checkbox" checked>
+            <div data-place-controls>
+                <details></details>
+                ${types.map(type => `<input type="checkbox" data-place-filter="${type}" checked>`).join('')}
+            </div>
+            <aside data-place-card hidden>
+                <h2 tabindex="-1" id="place-title"><span class="place-symbol"></span></h2>
+                ${fields.map(field => `<span data-place-field="${field}"></span>`).join('')}
+                <div data-place-years>
+                    ${[2516, 2549, 2556].map(year => `<button data-place-year="${year}"></button>`).join('')}
+                </div>
+                <a></a><button data-place-close></button><button data-place-zoom></button>
+            </aside>
+        </div>`;
+    root = find('#map');
+    cities = find('#cities');
+    labels = find('#labels');
+    card = find('[data-place-card]');
+    Object.defineProperties(root, { clientWidth: { value: 1300 }, clientHeight: { value: 850 } });
+    map = L.map(root, { zoomAnimation: false, zoomControl: false, attributionControl: false }).setView([40, 13], 6);
+    // Synthetische Anker für die Layoutprüfung. Den realen Nebel prüft der PHP-Test.
+    const box = { width: 96, height: 24, size: 19, diameter: 28, anchors: [[-23, 12]], fogAnchors: [[119, 12], [-23, 12]] };
+    root.dataset.places = JSON.stringify(places.map(place => ({
+        ...place, visibleWithFog: true,
+        layouts: Object.fromEntries(Array.from({ length: 13 - place.minZoom }, (_, i) => [place.minZoom + i, box])),
+    })));
+    http.get.mockResolvedValue({ data: { margin: 5, levels: {} } });
+});
+
+afterEach(() => {
+    controller.abort();
+    map.remove();
+    localStorage.clear();
+    vi.unstubAllGlobals();
+    vi.restoreAllMocks();
+    vi.useRealTimers();
+});
+
+it('introduces the 22 approved places at their individual zoom thresholds and replaces old wiki hits', () => {
+    const layer = mount();
+    expect(layer.replaces('Rooma')).toBe(true);
+    expect(layer.replaces('Rom (Cesaren-Welt)')).toBe(true);
+    expect(layer.replaces('Waashton')).toBe(false);
+    expect(pins()).toHaveLength(0);
+    for (const { name, minZoom, lat, lon } of places) {
+        map.setView([lat, lon], minZoom - 1);
+        expect(pin(name)).toBeNull();
+        map.setZoom(minZoom);
+        expect(pin(name)).toBeTruthy();
+    }
+    map.setView([44.8, 11], 8);
+    expect(pin('Millan')).toBeTruthy();
+    filter('ruin');
+    expect(pin('Millan')).toBeNull();
+    expect(pin('Triest')).toBeTruthy();
+    filter('history');
+    expect(pin('Rooma')).toBeNull();
+    map.setView([47.37, 8.54], 12);
+    expect(pins()).toHaveLength(0);
+    expect(JSON.parse(localStorage.getItem('omxfc.maddraxiversum.places')).ruin).toBe(false);
+    map.setView([45.65, 13.7667], 12);
+    expect(pin('Triest')).toBeTruthy();
+    controller.abort();
+    expect(pins()).toHaveLength(0);
+});
+
+it('uses the single label toggle for names, keeps markers operable and keeps Rooma on the 2556 map', async () => {
+    map.setZoom(7);
+    mount();
+    await paint();
+    expect(names()).toHaveLength(5);
+    const label = [...root.querySelectorAll('.maddraxiversum-label--place')].find(el => el.textContent === 'Rooma');
+    label.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+    expect(document.activeElement).toBe(find('#place-title'));
+    expect(card.textContent).toContain('Früherer Standort');
+    find('[data-place-year="2549"]').click();
+    expect(card.textContent).toContain('Stadt der Cesaren-Welt');
+    expect(card.querySelector('a').href).toContain('Rom_(Cesaren-Welt)');
+    find('[data-place-year="2516"]').click();
+    expect(card.textContent).toContain('Aufstand in Rooma');
+    expect(pin('Rooma').querySelector('.place-history')).toBeTruthy();
+    labels.click();
+    expect(names()).toEqual([]);
+    expect(pins()).toHaveLength(5);
+    card.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+    expect(document.activeElement).toBe(pin('Rooma'));
+    pin('Rooma').click();
+    expect(find('[data-place-year="2556"]').getAttribute('aria-pressed')).toBe('true');
+    cities.focus();
+    cities.click();
+    expect(card.hidden).toBe(true);
+    expect(document.activeElement).toBe(cities);
+    expect(pins()).toHaveLength(0);
+    labels.click();
+    await paint();
+    expect(names()).toEqual([]);
+    cities.click();
+    await paint();
+    expect(names()).toHaveLength(5);
+});
+
+it('returns focus from the Rooma sheet to the map when wheel zoom removes the marker', async () => {
+    map.setZoom(7);
+    mount();
+    pin('Rooma').click();
+    expect(document.activeElement).toBe(find('#place-title'));
+
+    root.dispatchEvent(new WheelEvent('wheel', { deltaY: 60, clientX: 650, clientY: 425 }));
+    await vi.advanceTimersByTimeAsync(map.options.wheelDebounceTime);
+    expect(map.getZoom()).toBe(6);
+    expect(card.hidden).toBe(true);
+    expect(pin('Rooma')).toBeNull();
+    expect(document.activeElement).toBe(root);
+});
+
+it('separates the three sites near Triest and draws one refuge for either or both independent layers', async () => {
+    map.setView([45.65, 13.7667], 8);
+    mount();
+    expect(pin('Rymaris')).toBeNull();
+    expect(pin('Grotta Gigante')).toBeNull();
+    pin('Triest').click();
+    find('[data-place-zoom]').click();
+    await paint();
+    expect(map.getZoom()).toBe(12);
+    expect(names().sort()).toEqual(['Grotta Gigante', 'Rymaris', 'Triest']);
+    expect(root.querySelectorAll('.place-pin .place-cave')).toHaveLength(1);
+    pin('Grotta Gigante').click();
+    expect(card.textContent).toContain('Technos bei Borgo');
+    filter('bunker');
+    expect(card.hidden).toBe(false);
+    filter('tech');
+    expect(card.hidden).toBe(true);
+    expect(pin('Grotta Gigante')).toBeNull();
+    filter('bunker');
+    filter('water');
+    expect(pin('Rymaris')).toBeNull();
+    cities.click();
+    await paint();
+    expect(names()).toEqual(['Grotta Gigante']);
+    pin('Grotta Gigante').click();
+    map.setZoom(11);
+    expect(card.hidden).toBe(true);
+    expect(pins()).toHaveLength(0);
+});
+
+it('switches fog and world copies and keeps names in sync with filters and the visible map', async () => {
+    const data = JSON.parse(root.dataset.places);
+    data.find(place => place.name === 'Paleemo').visibleWithFog = false;
+    root.dataset.places = JSON.stringify(data);
+    localStorage.setItem('omxfc.maddraxiversum.places', '{"bunker":false}');
+    const layer = mount();
+    map.setZoom(7);
+    expect(pin('Paleemo')).toBeNull();
+    expect(find('[data-place-filter="bunker"]').checked).toBe(false);
+    layer.setFog(false);
+    map.setView([40, 373], 7);
+    await paint();
+    expect(names()).toContain('Paleemo');
+    pin('Paleemo').click();
+    layer.setFog(true);
+    await paint();
+    expect(pin('Paleemo')).toBeNull();
+    expect(card.hidden).toBe(true);
+    expect(names()).toEqual([]);
+    expect(find('[data-place-controls]').hidden).toBe(true);
+});
+
+it.each(['Bolluna', 'Rooma', 'Millan'])('hands %s from the journey to the city at its own zoom level', async name => {
+    const city = places.find(place => place.name === name);
+    const book = journeys.books.find(entry => entry.place === name);
+    const select = vi.fn();
+    const draw = createJourneyLayer(map, '', select, vi.fn(), controller.signal);
+    mount();
+    const state = { books: journeys.books, legs: journeys.legs, figure: 'both', transport: true, fog: false };
+    map.setView(book.point, city.minZoom - 1);
+    draw(state);
+    await paint();
+    expect(pin(name)).toBeNull();
+    expect(captions().filter(text => text === name)).toHaveLength(1);
+    labels.click();
+    expect(captions()).not.toContain(name);
+    labels.click();
+    expect(captions()).toContain(name);
+
+    map.setZoom(city.minZoom);
+    draw({ ...state, selected: book.number });
+    await paint();
+    expect(pin(name)).toBeTruthy();
+    expect(names().filter(text => text === name)).toHaveLength(1);
+    expect(captions()).not.toContain(name);
+    find(`[data-novel="${book.number}"]`).click();
+    expect(select).toHaveBeenCalledWith(book);
+
+    filter(city.type);
+    await paint();
+    expect(names()).not.toContain(name);
+    expect(captions()).not.toContain(name);
+    filter(city.type);
+    map.setZoom(city.minZoom - 1);
+    await paint();
+    expect(captions()).toContain(name);
+    expect(names()).not.toContain(name);
+});
+
+it('labels Canaral once across cycles 2 and 3 while keeping all three novel markers', () => {
+    const books = journeys.books.filter(book => [36, 43, 50].includes(book.number));
+    map.setView(books[0].point, 8);
+    const draw = createJourneyLayer(map, '', vi.fn(), vi.fn(), controller.signal);
+    draw({ books, legs: [], selected: 43, fog: false });
+    expect(captions()).toEqual(['Canaral']);
+    expect(root.querySelectorAll('[data-novel]')).toHaveLength(3);
+    expect(find('[data-novel="43"]').getAttribute('aria-label')).toContain('Kampf um Cape Canaveral');
+});
+
+it('keeps book and city buttons distinct and does not restore disabled city names via journey captions', async () => {
+    map.setView([44.493889, 11.342778], 8);
+    const draw = createJourneyLayer(map, '', vi.fn(), vi.fn(), controller.signal);
+    mount();
+    draw({ books: [{ number: 2, place: 'Bolluna', who: 'both', point: [44.493889, 11.342778], labelZoom: 6 }], legs: [], fog: true });
+    await paint();
+    expect(find('[data-novel="2"]').style.left).not.toBe('650px');
+    expect(pin('Bolluna')).toBeTruthy();
+    expect(find('.journey-name')).toBeNull();
+    labels.click();
+    expect(names()).toEqual([]);
+    expect(captions()).toEqual([]);
+    pin('Bolluna').click();
+    map.fire('journeyopen');
+    expect(card.hidden).toBe(true);
+});
+
+it('keeps a compact panel usable without browser storage', async () => {
+    vi.spyOn(Storage.prototype, 'getItem').mockImplementation(() => { throw new Error('disabled'); });
+    vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => { throw new Error('disabled'); });
+    map.setZoom(7);
+    mount();
+    media.matches = true;
+    media.dispatchEvent(new Event('change'));
+    expect(find('details').open).toBe(false);
+    filter('city');
+    await paint();
+    expect(names().sort()).toEqual(['Paleemo', 'Rooma']);
+    pin('Rooma').click();
+    find('[data-place-close]').click();
+    expect(document.activeElement).toBe(pin('Rooma'));
+});

@@ -193,7 +193,9 @@ function markerPosition(anchor, reserve, zoom, selected, book) {
 }
 
 function addPlace(marker, p, name, reserve) {
-    const width = name.length * 7.6 + 6;
+    // Bei ausgewählten Romanen berühren sich die Prüfrechtecke genau.
+    // Ganze Pixel verhindern, dass Rundungsfehler beide Seiten sperren.
+    const width = Math.ceil(name.length * 7.6 + 6);
     for (const [x, y] of [[22 + width / 2, 0], [-22 - width / 2, 0], [0, 29], [0, -29], [-width / 2, 30], [width / 2, 30]]) {
         if (!reserve(p.add([x, y]), width, 18)) continue;
         const label = document.createElement('span');
@@ -213,6 +215,8 @@ export function createJourneyLayer(map, icons, select, chooseStages, signal) {
     pane.append(overlay);
     L.DomEvent.disableClickPropagation(overlay);
     let state;
+    let cities = [];
+    let cityNames = new Set();
 
     function draw() {
         overlay.replaceChildren();
@@ -235,6 +239,10 @@ export function createJourneyLayer(map, icons, select, chooseStages, signal) {
         const detailBounds = zoom > 6 && L.bounds([-256, -256], size.add([256, 256]));
         const occupied = [];
         const reserve = placement(occupied);
+        // Stadt und Roman dürfen am selben Anker liegen. Die Nummer weicht aus.
+        for (const city of cities) {
+            reserve(map.latLngToContainerPoint([city.lat, city.lon]), city.diameter, city.diameter);
+        }
         for (const { leg, points: projected } of routes) {
             const points = separate(projected, figure === 'both' && leg.offset ? leg.offset * scale : 0);
             const route = measure(points);
@@ -343,20 +351,28 @@ export function createJourneyLayer(map, icons, select, chooseStages, signal) {
             }
             overlay.append(badge);
         }
-        const named = new Set();
+        const named = new Set(cityNames);
         for (const { marker, p, book } of places) {
             const name = book.label ?? book.place;
-            if (!named.has(name) && addPlace(marker, p, name, fitsBesideRoute)) named.add(name);
+            if (named.has(book.place) || named.has(name)) continue;
+            if (addPlace(marker, p, name, fitsBesideRoute)) named.add(name);
         }
         map.fire('journeychange', { paths });
     }
 
     const hide = () => { overlay.hidden = true; };
+    function placesChanged({ entries, reservedNames }) {
+        cities = entries;
+        cityNames = reservedNames;
+        draw();
+    }
+    map.on('placeschange', placesChanged);
     map.on('zoomstart', hide);
     map.on('moveend', draw);
     signal.addEventListener('abort', () => {
         map.off('zoomstart', hide);
         map.off('moveend', draw);
+        map.off('placeschange', placesChanged);
         L.DomEvent.off(overlay);
         pane.remove();
     }, { once: true });

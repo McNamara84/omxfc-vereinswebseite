@@ -1,0 +1,158 @@
+@import './maddraxiversum-place-symbols.css';
+
+/* Die Ortszeichen stehen vor den Linien. Die versetzten Romanzeichen bleiben anklickbar. */
+.leaflet-places-pane { z-index: 640; pointer-events: none; }
+.leaflet-place-names-pane { z-index: 638; pointer-events: none; }
+.place-pin {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    cursor: pointer;
+    pointer-events: auto;
+}
+.place-pin .place-symbol { width: 100%; font-size: inherit; }
+.place-pin:is(:focus-visible, :hover, [aria-expanded="true"]) {
+    outline: 2px solid #fff5db;
+    outline-offset: 4px;
+    box-shadow: 0 0 0 7px #103241aa;
+}
+
+.leaflet-marker-icon.maddraxiversum-label--place {
+    pointer-events: auto;
+    cursor: pointer;
+    font-family: 'Source Serif 4', serif;
+    color: #fffcf4;
+    text-shadow: 0 1px 3px #061b22, 0 0 5px #061b22;
+}
+.maddraxiversum-label--place:is(.place-ruin, .place-history) span { color: #ffdfaa; }
+
+/* Dieselbe rechte Leiste wie Reiserouten und Kartennebel. */
+.place-switches .place-symbol { display: none; }
+.journey-controls:has([data-place-controls]:not([hidden])) {
+    width: min(360px, 100% - 96px);
+}
+.journey-controls:has([data-place-controls]:not([hidden])) .place-switches {
+    display: block;
+}
+.place-switches:has(+ [data-place-controls]:not([hidden])) .place-symbol { display: block; }
+.place-switches:has(+ [data-place-controls]:not([hidden])) label, .place-switch {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    min-height: 41px;
+}
+.place-switches:has(+ [data-place-controls]:not([hidden])) .toggle, .place-switch .toggle {
+    order: 1;
+    flex: none;
+    margin-left: auto;
+}
+.place-switches:has(+ [data-place-controls]:not([hidden])) label:first-child,
+[data-place-controls] { border-bottom: 1px solid var(--rule); }
+
+[data-place-controls] summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 44px;
+    border-top: 1px solid var(--rule);
+    cursor: pointer;
+}
+[data-place-controls] summary::-webkit-details-marker { display: none; }
+[data-place-controls] summary span { color: #17655f; font-size: 14px; }
+[data-place-controls] summary span::after { content: "Einblenden  +"; }
+[data-place-controls] [open] summary span::after { content: "Ausblenden  −"; }
+
+.place-types {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 5px;
+    padding-bottom: 12px;
+}
+.place-types label {
+    gap: 5px;
+    padding: 5px 6px;
+    border: 1px solid #d5ccc0;
+    border-radius: 9px;
+    color: #143746;
+    font-size: 14px;
+}
+.place-types label:has(:checked) { background: #e0ece4; border-color: #b8caca; }
+.place-types .place-symbol { width: 24px; font-size: 24px; }
+[data-map-controls] .place-types .toggle { width: 30px; height: 19px; }
+
+.place-card {
+    margin-inline: -16px;
+    color: #143746;
+    font: 450 16px/1.36 var(--font-sans);
+    background-color: #fffcf4;
+}
+.place-card header {
+    justify-content: space-between;
+    align-items: start;
+    background: #e8eee3;
+    padding: 17px 20px;
+}
+.place-card [data-place-field="category"] {
+    color: #17655f;
+    text-transform: uppercase;
+    font: 500 12px/1.4 ui-monospace, monospace;
+    letter-spacing: 0.09em;
+}
+.place-card h2 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 8px;
+    font: 600 28px/1.1 'Source Serif 4', serif;
+}
+.place-card .place-symbol { width: 48px; font-size: 48px; }
+.place-card .place-body { padding: 17px 20px; }
+.place-card strong { font-size: 18px; font-weight: 700; }
+.place-body p { margin-top: 8px; }
+.place-body [data-place-field="note"] { margin-top: 14px; color: #48656b; font-size: 14px; }
+.place-body footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 18px;
+    padding-top: 13px;
+    border-top: 1px solid #ccddd2;
+    font: 500 13px/1.3 ui-monospace, monospace;
+}
+.place-body a, .place-body .journey-link {
+    color: #17655f;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    font: 700 16px/1.3 var(--font-sans);
+}
+.place-body .journey-link { margin-top: 12px; }
+[data-place-years] {
+    display: flex;
+    margin-bottom: 14px;
+    padding: 3px;
+    border-radius: 9px;
+    background: #e0ece4;
+}
+[data-place-year] { flex: 1; padding-block: 7px; font-weight: 700; border-radius: 7px; }
+[data-place-year][aria-pressed="true"] { background: #17655f; color: white; }
+
+@media (max-width: 860px) {
+    .journey-controls:has([data-place-controls]:not([hidden])) { max-height: 46%; }
+    .journey-controls:has(.place-card:not([hidden])) { width: min(354px, 100% - 82px); padding: 0; }
+    .journey-controls:has(.place-card:not([hidden])) > :not(.place-card) { display: none; }
+    .place-card { font-size: 14px; margin: 0; }
+    .place-card header { position: sticky; top: 0; z-index: 1; padding: 10px 14px; }
+    .place-card .place-body { padding: 12px 14px; }
+    .place-card h2 { font-size: 22px; margin-top: 3px; }
+    .place-card .place-symbol { width: 32px; font-size: 32px; }
+    .place-switch { font-size: 14px; gap: 6px; }
+    .journey-controls:has(~ .journey-overlay:not([hidden])) [data-place-controls] { display: none; }
+    .journey-controls:has([data-place-controls]:not([hidden])) .place-switches { display: flex; }
+    .place-switches:has(+ [data-place-controls]:not([hidden])) label { gap: 5px; border: 0; }
+    .place-switches:has(+ [data-place-controls]:not([hidden])) .place-symbol { display: none; }
+    .place-switches:has(+ [data-place-controls]:not([hidden])) .toggle { order: 0; }
+}

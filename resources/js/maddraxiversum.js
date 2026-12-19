@@ -5,6 +5,7 @@ import 'leaflet.markercluster/dist/MarkerCluster.Default.css';
 import http from './http/client';
 import { mountMapLabels } from './maddraxiversum-labels';
 import { mountMapJourneys } from './maddraxiversum-journeys';
+import { mountMapPlaces } from './maddraxiversum-places';
 import ittalya from '../maps/maddraxiversum/ittalya/coverage.json';
 import suizza from '../maps/maddraxiversum/suizza/coverage.json';
 
@@ -94,6 +95,7 @@ export function mountMaddraxiversum(root, { signal: parentSignal } = {}) {
     const setJourneyFog = root.dataset.journeysUrl && mountMapJourneys(root, map, cityToggle, signal);
     const labelsToggle = root.parentElement.querySelector('[data-maddraxiversum-labels]');
     const setLabelFog = labelsToggle && mountMapLabels(root, map, labelsToggle, signal);
+    const places = root.dataset.places && mountMapPlaces(root, map, cityToggle, signal);
     const tileOptions = {
         attribution: [
             '&copy; Maddraxikon | OMXFC e. V. | NOAA ETOPO 2022 | Natural Earth | <a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md">Mapzen Terrain Tiles</a>',
@@ -164,6 +166,7 @@ export function mountMaddraxiversum(root, { signal: parentSignal } = {}) {
                 gliders.addTo(map);
             }
             setJourneyFog?.(fogActive);
+            places?.setFog(fogActive);
             if (cities) renderCities();
         }, { signal });
     }
@@ -198,6 +201,7 @@ export function mountMaddraxiversum(root, { signal: parentSignal } = {}) {
             clusterLabel: (cluster) => `${cluster.getChildCount()} Städte`,
         });
         for (const [cityName, city] of Object.entries(cities)) {
+            if (places?.replaces(cityName)) continue;
             if (fogActive && !city.visibleWithFog) continue;
             const point = city.printouts?.Koordinaten?.[0];
             const lat = Number.parseFloat(point?.lat);
