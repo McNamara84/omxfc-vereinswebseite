@@ -228,6 +228,10 @@
         {"name": "Werchojansker Gebirge", "kind": "range", "lat": 65.55, "lon": 140.36, "width": 282, "size": 17, "spacing": 2.5, "angle": 22}
     ],
     "7": [
+        {"name": "Doyzland", "kind": "country", "lat": 50.792, "lon": 10.437, "width": 212, "size": 28, "spacing": 5, "uppercase": true},
+        {"name": "Nordsee", "kind": "sea", "lat": 53.7877, "lon": 6.1304, "width": 126, "size": 32},
+        {"name": "Ostsee", "kind": "sea", "lat": 54.7817, "lon": 14.3372, "width": 101, "size": 30},
+        {"name": "Ruupod", "kind": "landscape", "lat": 51.7474, "lon": 7.6794, "width": 82, "size": 19},
         {"name": "Suizza", "kind": "country", "lat": 47.00648, "lon": 7.65198, "width": 102, "size": 21, "spacing": 2.5, "angle": -12},
         {"name": "Kleines Meer", "kind": "sea", "lat": 46.444, "lon": 6.54236, "width": 105, "size": 16, "spacing": 0.4},
         {"name": "Bodensee", "kind": "sea", "lat": 47.62283, "lon": 9.38232, "width": 83, "size": 16, "spacing": 0.4, "angle": 28},
@@ -238,11 +242,19 @@
         {"name": "Zilija", "kind": "country", "lat": 37.59682, "lon": 14.08447, "width": 100, "size": 25, "spacing": 2.3},
         {"name": "Ittalya", "kind": "country", "lat": 42.55308, "lon": 13.3374, "width": 200, "size": 30, "spacing": 7.2, "angle": 36},
         {"name": "Toscaana", "kind": "country", "lat": 43.65992, "lon": 11.14014, "width": 142, "size": 21, "spacing": 1.8, "angle": 27},
-        {"name": "Eisgebirge", "kind": "range", "lat": 46.58152, "lon": 10.17334, "width": 247, "size": 23, "spacing": 6, "angle": -11},
+        {"name": "Eisgebirge", "kind": "range", "lat": 46.58152, "lon": 10.17334, "width": 247, "size": 23, "spacing": 6, "angle": -11, "alternatives": [
+            {"lat": 47.2121, "lon": 9.7009, "width": 148, "size": 22, "spacing": 1, "angle": 0}
+        ]},
         {"name": "Aadrya", "kind": "sea", "lat": 43.18115, "lon": 15.61157, "width": 163, "size": 29, "spacing": 5.6, "angle": 42},
         {"name": "Midmeer", "kind": "sea", "lat": 39.56335, "lon": 11.92017, "width": 236, "size": 36, "spacing": 6.5}
     ],
     "8": [
+        {"name": "Eifel", "kind": "landscape", "lat": 50.14, "lon": 6.7566, "width": 66, "size": 22},
+        {"name": "Ruupod", "kind": "landscape", "lat": 51.5771, "lon": 7.3828, "width": 82, "size": 19},
+        {"name": "Großer Fluss", "kind": "sea", "lat": 50.47, "lon": 7.311, "width": 108, "size": 17},
+        {"name": "Nordsee", "kind": "sea", "lat": 54.201, "lon": 8.3606, "width": 122, "size": 30},
+        {"name": "Ostsee", "kind": "sea", "lat": 54.623, "lon": 11.9751, "width": 100, "size": 29},
+        {"name": "Elb", "kind": "sea", "lat": 52.0457, "lon": 11.8707, "width": 47, "size": 24},
         {"name": "Suizza", "kind": "country", "lat": 47.00648, "lon": 7.65198, "width": 158, "size": 26, "spacing": 4, "angle": -12},
         {"name": "Zürichsee", "kind": "sea", "lat": 47.24754, "lon": 8.7204, "width": 97, "size": 17, "spacing": 0.72, "angle": 24},
         {"name": "Kleines Meer", "kind": "sea", "lat": 46.444, "lon": 6.54236, "width": 141, "size": 19, "spacing": 0.7},
@@ -259,11 +271,21 @@
         {"name": "Midmeer", "kind": "sea", "lat": 39.56335, "lon": 11.92017, "width": 236, "size": 36, "spacing": 6.5}
     ],
     "9": [
+        {"name": "Ruupod", "kind": "landscape", "lat": 51.602, "lon": 7.1548, "width": 80, "size": 18},
+        {"name": "Eifel", "kind": "landscape", "lat": 50.3752, "lon": 6.7896, "width": 66, "size": 24, "alternatives": [
+            {"lat": 50.5274, "lon": 6.4957, "width": 56, "size": 20}
+        ]},
+        {"name": "Ostsee", "kind": "sea", "lat": 54.2732, "lon": 11.0989, "width": 106, "size": 30},
+        {"name": "Elb", "kind": "sea", "lat": 53.6104, "lon": 9.4235, "width": 45, "size": 22, "alternatives": [{"lat": 52.1217, "lon": 11.7664, "size": 21}, {"lat": 51.2155, "lon": 13.7137, "size": 24}]},
+        {"name": "Nordsee", "kind": "sea", "lat": 53.7292, "lon": 8.1271, "width": 126, "size": 31},
         {"name": "Suizza", "kind": "country", "lat": 47.00648, "lon": 7.65198, "width": 242, "size": 34, "spacing": 8, "angle": -12},
         {"name": "Zürichsee", "kind": "sea", "lat": 47.24754, "lon": 8.7204, "width": 142, "size": 22, "spacing": 0.72, "angle": 24},
         {"name": "Kleines Meer", "kind": "sea", "lat": 46.444, "lon": 6.54236, "width": 180, "size": 23, "spacing": 1.3},
         {"name": "Bodensee", "kind": "sea", "lat": 47.62283, "lon": 9.38232, "width": 152, "size": 23, "spacing": 1.6, "angle": 28},
-        {"name": "Großer Fluss", "kind": "sea", "lat": 47.60616, "lon": 8.06946, "width": 160, "size": 21, "spacing": 1},
+        {"name": "Großer Fluss", "kind": "sea", "lat": 47.60616, "lon": 8.06946, "width": 160, "size": 21, "spacing": 1, "alternatives": [
+            {"lat": 50.2209, "lon": 7.8607, "width": 118, "size": 19, "spacing": 0, "angle": 0},
+            {"lat": 48.4747, "lon": 8.0063, "width": 130, "size": 21, "spacing": 0, "angle": 0}
+        ]},
         {"name": "Doyzland", "kind": "country", "lat": 47.80947, "lon": 8.12988, "width": 232, "size": 25, "spacing": 7},
         {"name": "Fraace", "kind": "country", "lat": 47.15797, "lon": 6.36383, "width": 178, "size": 24, "spacing": 6.6, "angle": -34},
         {"name": "Ittalya", "kind": "country", "lat": 45.89574, "lon": 9.33838, "width": 202, "size": 25, "spacing": 7},
@@ -273,14 +295,27 @@
         {"name": "Saadina", "kind": "country", "lat": 40.03603, "lon": 9.07471, "width": 119, "size": 24, "spacing": 1.8},
         {"name": "Zilija", "kind": "country", "lat": 37.59682, "lon": 14.08447, "width": 100, "size": 25, "spacing": 2.3},
         {"name": "Toscaana", "kind": "country", "lat": 43.65992, "lon": 11.14014, "width": 142, "size": 21, "spacing": 1.8, "angle": 27},
-        {"name": "Eisgebirge", "kind": "range", "lat": 46.60417, "lon": 8.55286, "width": 403, "size": 29, "spacing": 11, "angle": -20}
+        {"name": "Eisgebirge", "kind": "range", "lat": 46.60417, "lon": 8.55286, "width": 403, "size": 29, "spacing": 11, "angle": -20, "alternatives": [
+            {"lat": 47.4169, "lon": 10.2393, "width": 211, "size": 29, "spacing": 2, "angle": 0}
+        ]}
     ],
     "10": [
+        {"name": "Siek", "kind": "sea", "lat": 50.7521, "lon": 7.3718, "width": 45, "size": 18},
+        {"name": "Ostsee", "kind": "sea", "lat": 54.5633, "lon": 12.8087, "width": 100, "size": 29},
+        {"name": "Nordsee", "kind": "sea", "lat": 51.9451, "lon": 6.254, "width": 110, "size": 27},
+        {"name": "Ruupod", "kind": "landscape", "lat": 51.5975, "lon": 7.1109, "width": 118, "size": 27},
+        {"name": "Eifel", "kind": "landscape", "lat": 50.1417, "lon": 6.9173, "width": 60, "size": 23},
+        {"name": "Spree", "kind": "sea", "lat": 52.458, "lon": 13.506, "width": 56, "size": 18},
+        {"name": "Starnberger See", "kind": "sea", "lat": 47.8942, "lon": 11.3104, "width": 156, "size": 20},
         {"name": "Suizza", "kind": "country", "lat": 46.61832, "lon": 6.59866, "width": 189, "size": 22, "spacing": 6, "angle": -4},
         {"name": "Zürichsee", "kind": "sea", "lat": 47.24754, "lon": 8.7204, "width": 142, "size": 22, "spacing": 0.72, "angle": 24},
         {"name": "Kleines Meer", "kind": "sea", "lat": 46.444, "lon": 6.54236, "width": 218, "size": 27, "spacing": 3.8},
         {"name": "Bodensee", "kind": "sea", "lat": 47.62283, "lon": 9.38232, "width": 152, "size": 23, "spacing": 1.6, "angle": 28},
-        {"name": "Großer Fluss", "kind": "sea", "lat": 47.5743, "lon": 8.081, "width": 143, "size": 20, "spacing": 0.8, "angle": 4},
+        {"name": "Großer Fluss", "kind": "sea", "lat": 47.5743, "lon": 8.081, "width": 143, "size": 20, "spacing": 0.8, "angle": 4, "alternatives": [
+            {"lat": 51.0509, "lon": 6.9296, "width": 112, "size": 18, "spacing": 0, "angle": 0},
+            {"lat": 51.7338, "lon": 6.3295, "width": 112, "size": 18, "spacing": 0, "angle": 0},
+            {"lat": 51.3581, "lon": 6.6495, "width": 118, "size": 19, "spacing": 0, "angle": 0}
+        ]},
         {"name": "Fraace", "kind": "country", "lat": 46.30805, "lon": 6.68106, "width": 156, "size": 22, "spacing": 5.7},
         {"name": "Ittalya", "kind": "country", "lat": 45.91963, "lon": 8.15872, "width": 163, "size": 19, "spacing": 5.3},
         {"name": "Vesuv", "kind": "peak", "lat": 40.821, "lon": 14.426, "width": 56, "size": 19, "spacing": 0.3, "volcano": true},
@@ -289,19 +324,36 @@
         {"name": "Eisgebirge", "kind": "range", "lat": 46.2549, "lon": 7.74124, "width": 273, "size": 22, "spacing": 7.5, "angle": -8}
     ],
     "11": [
+        {"name": "Vulkaneifel", "kind": "landscape", "lat": 50.3507, "lon": 7.0251, "width": 152, "size": 25},
+        {"name": "Laacher See", "kind": "sea", "lat": 50.3936, "lon": 7.2702, "width": 113, "size": 18},
+        {"name": "Elb", "kind": "sea", "lat": 53.5199, "lon": 10.0092, "width": 48, "size": 24},
+        {"name": "Weesa", "kind": "sea", "lat": 53.0998, "lon": 8.765, "width": 71, "size": 21},
         {"name": "Zürichsee", "kind": "sea", "lat": 47.324, "lon": 8.558, "width": 150, "size": 22, "spacing": 1, "angle": 69},
         {"name": "Kleines Meer", "kind": "sea", "lat": 46.444, "lon": 6.54236, "width": 218, "size": 27, "spacing": 3.8},
         {"name": "Bodensee", "kind": "sea", "lat": 47.62283, "lon": 9.38232, "width": 152, "size": 23, "spacing": 1.6, "angle": 28},
-        {"name": "Großer Fluss", "kind": "sea", "lat": 47.5743, "lon": 8.081, "width": 143, "size": 20, "spacing": 0.8, "angle": 4},
+        {"name": "Großer Fluss", "kind": "sea", "lat": 47.5743, "lon": 8.081, "width": 143, "size": 20, "spacing": 0.8, "angle": 4, "alternatives": [
+            {"lat": 51.5374, "lon": 6.6062, "width": 130, "size": 21, "spacing": 0, "angle": 0}
+        ]},
         {"name": "Vesuv", "kind": "peak", "lat": 40.821, "lon": 14.426, "width": 56, "size": 19, "spacing": 0.3, "volcano": true},
         {"name": "Gaadasee", "kind": "sea", "lat": 45.628, "lon": 10.655, "width": 124, "size": 19, "spacing": 0.7, "angle": -53},
         {"name": "Großer Strom", "kind": "sea", "lat": 45.068, "lon": 10.034, "width": 163, "size": 20, "spacing": 0.8, "angle": 11}
     ],
     "12": [
+        {"name": "Laacher See", "kind": "sea", "lat": 50.3976, "lon": 7.2699, "width": 117, "size": 19},
+        {"name": "Trave", "kind": "sea", "lat": 53.8533, "lon": 10.6605, "width": 60, "size": 19},
+        {"name": "Wakenitz", "kind": "sea", "lat": 53.8446, "lon": 10.7415, "width": 88, "size": 18},
+        {"name": "Wuppoh", "kind": "sea", "lat": 51.2598, "lon": 7.253, "width": 84, "size": 19},
+        {"name": "Ruupod", "kind": "landscape", "lat": 51.5562, "lon": 7.379, "width": 102, "size": 23},
+        {"name": "Ahr", "kind": "sea", "lat": 50.5431, "lon": 7.1459, "width": 40, "size": 19},
+        {"name": "Siek", "kind": "sea", "lat": 50.786, "lon": 7.1861, "width": 53, "size": 22},
+        {"name": "Waanbach-Talsperre", "kind": "sea", "lat": 50.8248, "lon": 7.2736, "width": 185, "size": 18},
+        {"name": "Weiße Elster", "kind": "sea", "lat": 51.316, "lon": 12.339, "width": 116, "size": 18},
         {"name": "Zürichsee", "kind": "sea", "lat": 47.34, "lon": 8.5515, "width": 130, "size": 22, "spacing": 1, "angle": 69},
         {"name": "Kleines Meer", "kind": "sea", "lat": 46.444, "lon": 6.54236, "width": 218, "size": 27, "spacing": 3.8},
         {"name": "Bodensee", "kind": "sea", "lat": 47.62283, "lon": 9.38232, "width": 152, "size": 23, "spacing": 1.6, "angle": 28},
-        {"name": "Großer Fluss", "kind": "sea", "lat": 47.5743, "lon": 8.081, "width": 143, "size": 20, "spacing": 0.8, "angle": 4},
+        {"name": "Großer Fluss", "kind": "sea", "lat": 47.5743, "lon": 8.081, "width": 143, "size": 20, "spacing": 0.8, "angle": 4, "alternatives": [
+            {"lat": 51.4288, "lon": 6.6845, "width": 149, "size": 24, "spacing": 0, "angle": 0}
+        ]},
         {"name": "Vesuv", "kind": "peak", "lat": 40.821, "lon": 14.426, "width": 56, "size": 19, "spacing": 0.3, "volcano": true},
         {"name": "Gaadasee", "kind": "sea", "lat": 45.628, "lon": 10.655, "width": 124, "size": 19, "spacing": 0.7, "angle": -53},
         {"name": "Großer Strom", "kind": "sea", "lat": 45.068, "lon": 10.034, "width": 163, "size": 20, "spacing": 0.8, "angle": 11}

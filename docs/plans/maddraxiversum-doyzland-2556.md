@@ -4,7 +4,42 @@
 
 Die Grundkarte zeigt Gelände, Vegetation und Gewässer. Städte, Gebäude, Namen, Reiserouten und der schwarze Kartennebel bleiben eigene Ebenen. Die Wiki-Koordinaten dienen der Kontrolle von Küsten und Sichtbarkeit. Auch Einträge zu historischen Orten und verschiedenen Versionen einer Stadt können dieselben Koordinaten haben.
 
-## Welche Kacheln zeigen Doyzland?
+## Detailkarte von Z7 bis Z12
+
+Der [Entwurf in Figma](https://www.figma.com/design/6Tau95fWdKDKxEzYjIWRUk/Maddraxiversum?node-id=363-205) zeigt Doyzland in der Übersicht. Der [Landschaftsvergleich](https://www.figma.com/design/6Tau95fWdKDKxEzYjIWRUk/Maddraxiversum?node-id=380-7069) und die [neun Kacheln am Laacher See](https://www.figma.com/design/6Tau95fWdKDKxEzYjIWRUk/Maddraxiversum?node-id=363-246) dienen zum Abgleich der Details. Die Karte nutzt dieselbe [Freigabe für Doyzland](../../resources/maps/maddraxiversum/doyzland.json) wie bisher.
+
+| Zoom | XYZ-Kacheln mit Bildinhalt | WebP-Dateien | Laacher See im XYZ-Raster |
+| --- | ---: | ---: | --- |
+| 7 | 21 | 4 | 7/66/43 |
+| 8 | 59 | 6 | 8/133/86 |
+| 9 | 206 | 18 | 9/266/172 |
+| 10 | 727 | 57 | 10/532/345 |
+| 11 | 2.726 | 199 | 11/1065/690 |
+| 12 | 10.463 | 710 | 12/2130/1381 |
+| Gesamt | 14.202 | 994 | |
+
+### Die Landschaften auf der Detailkarte
+
+| Gebiet | Erkennungsmerkmale |
+| --- | --- |
+| [Nordküste bei Stralsund](https://de.maddraxikon.com/index.php?title=Stralsund&oldid=124365) und [Lybekk](https://de.maddraxikon.com/index.php?title=Lybekk&oldid=124369) | Torfwiesen und Brackwasser säumen das Tiefland. Für 2556 liegt Lybekk unter Wasser. Die Stadt und der frühere Bunker haben eigene Zeichen. |
+| [Ruupod](https://de.maddraxikon.com/index.php?title=Ruupod&oldid=124578) | Zwischen Tysburk und Poruzzia durchbrechen helle Trümmer den dunklen Wald. Die Flecken zeigen das Ausmaß des Ruinengebiets. Einzelne Gebäude lassen sich daraus nicht ableiten. |
+| [Eifel](https://de.maddraxikon.com/index.php?title=Eifel&oldid=124579) | Ockerfarbenes Ödland umschließt das grüne Austauschgebiet. Am Laacher See hebt sich graue Asche vom Umland ab. |
+| [Kassel](https://de.maddraxikon.com/index.php?title=Kassel&oldid=124170) | Rodungen und Wakudaweiden öffnen den Wald zwischen den Höhenzügen. |
+| [Laabsisch](https://de.maddraxikon.com/index.php?title=Laabsisch&oldid=124634) | Auf Z12 zeichnet sich vor dem Wall ein schmaler goldgelber Streifen für Tofanen und Waitz ab. |
+| [Eisgebirge](https://de.maddraxikon.com/index.php?title=Eisgebirge&oldid=124464) | Der dunkle Waldsaum vor den Felsgraten greift die Dschungelbeschreibung von 2516 auf. Sein Fortbestand und seine Ausdehnung 2556 sind Annahmen. |
+
+Die Detailkarte übernimmt die Lage der drei Pflanzenwälle aus der Grundkarte. Die Hecke um Berlin ist verdorrt. Für Coellen und die Vulkaneifel nehmen wir an, dass die 2549 beschriebenen Wälle 2556 noch stehen. Der Mittelpunkt des Eifelrings liegt weiter auf halber Strecke zwischen Daun und dem Laacher See.
+
+### Geodaten und Auslieferung
+
+Das Gelände folgt den [Mapzen Terrain Tiles](https://registry.opendata.aws/terrain-tiles/) und ihren [Höhenquellen](https://github.com/tilezen/joerd/blob/master/docs/attribution.md). Gewässer und die räumliche Verteilung der früheren Bebauung orientieren sich an [OpenFreeMap](https://openfreemap.org/), [OpenMapTiles](https://openmaptiles.org/) und [© OpenStreetMap-Mitwirkenden](https://www.openstreetmap.org/copyright). Die acht Meter Meeresspiegelanstieg gelten für mit dem Meer verbundene Flächen. An der Mündung des Großen Flusses, bei Ambuur und an weiteren im Wiki beschriebenen Küstenorten sind die Ufer lokal angepasst. Die genauen Umrisse von Mooren, Wäldern, Weiden und Trümmerfeldern sind kartografische Näherungen.
+
+Der [Belegungsplan](../../resources/maps/maddraxiversum/doyzland/coverage.json) gibt pro Zoomstufe und Zeile die belegten Spalten als inklusive Intervalle an. Eine WebP-Datei enthält bis zu 4 × 4 Kacheln. Der Server schneidet die angeforderte Kachel mit 256 × 256 Pixeln aus. Treffen mehrere Regionen zusammen, zeichnet er zuerst Doyzland, dann Suizza und zuletzt Ittalya. Durch die transparenten Ränder bleibt der Übergang zur Weltkarte sichtbar. Der Server wendet den Kartennebel auf das zusammengesetzte Bild an.
+
+[Ortszeichen und Ortsblätter](../maddraxiversum-orte.md#doyzland), [geografische Namen](maddraxiversum-beschriftungen-2556.md) und Reiserouten bleiben getrennt vom Gelände. Der Schalter **Beschriftungen** gilt auch für Doyzland.
+
+## Grundkarte von Z4 bis Z6
 
 Die Karte unter `/maddraxiversum` lädt die elf Kacheln aus `resources/maps/maddraxiversum/{z}/{x}/{y}.png`. Die PNGs enthalten das Gelände und die drei Pflanzenwälle. Den Kartennebel legt der Server beim Abruf darüber. In Figma bleiben die Wälle einzeln ausblendbar.
 

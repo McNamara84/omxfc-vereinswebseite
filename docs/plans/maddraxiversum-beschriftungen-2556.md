@@ -1,12 +1,12 @@
 # Kartenbeschriftungen im Maddraxiversum · Erde 2556
 
-Die Karte unter `/maddraxiversum` verwendet eine eigene Leaflet-Ebene für geografische Namen. [Der Katalog](../../resources/maps/maddraxiversum/labels.json) enthält 69 verschiedene Namen mit 125 Platzierungen. Calfoonien zählt dabei einmal. [Die Figma-Übersicht](https://www.figma.com/design/6Tau95fWdKDKxEzYjIWRUk/Maddraxiversum?node-id=191-262) und [der Meeraka-Entwurf](https://www.figma.com/design/6Tau95fWdKDKxEzYjIWRUk/Maddraxiversum?node-id=199-136) zeigen die abgenommenen Beispiele.
+Die Karte unter `/maddraxiversum` verwendet eine eigene Leaflet-Ebene für geografische Namen. [Der Katalog](../../resources/maps/maddraxiversum/labels.json) enthält 140 verschiedene Namen in 318 Einträgen für Z1 bis Z12. Die [Ortsnamen](../maddraxiversum-orte.md) verwenden denselben Schalter. [Die Figma-Übersicht](https://www.figma.com/design/6Tau95fWdKDKxEzYjIWRUk/Maddraxiversum?node-id=191-262) und [der Meeraka-Entwurf](https://www.figma.com/design/6Tau95fWdKDKxEzYjIWRUk/Maddraxiversum?node-id=199-136) zeigen die abgenommenen Beispiele.
 
 ## Bedienung und Freigabe
 
 - Wer Zugriff auf die Karte hat, kann oben rechts mit **Beschriftungen** alle Namensgruppen gemeinsam schalten. Beim ersten Aufruf sind sie eingeschaltet. `localStorage` speichert unter `omxfc.maddraxiversum.labels` den Wert `on` oder `off` im jeweiligen Browser. Bei gesperrtem Speicher gilt die Wahl bis zum Verlassen der Karte.
 - Der **Kartennebel** ist bei jedem neuen Kartenaufruf aktiv. Nur Admins mit Kartenzugang können ihn ausschalten. Die besondere Startansicht ohne Nebel aus dem Meeraka-Entwurf dient der Begutachtung in Figma.
-- Die Beschriftungen sind unabhängig von Kacheln, Städten, Markern, Gebäuden, Routen und Missionen. Die Textebene liegt über den Stadtmarkern und unter den Tooltips und Pop-ups. Sie fängt weder Klicks noch Tastaturfokus ab. Ein neuer Name deckt kein Land auf.
+- Geografische Namen lassen Klicks und Tastaturfokus zur Karte durch. Ortsnamen öffnen wie die zugehörigen Zeichen das Ortsblatt. Wer die Namen ausblendet, kann die Zeichen weiterhin bedienen. Ein neuer Name deckt kein Land auf.
 - Beim Wechsel des Nebels werden die bisherigen Namen sofort entfernt. Eine verspätete Antwort für die Weltkarte darf keine Namen in der Nebelansicht einblenden.
 
 ## Auswahl nach Maßstab
@@ -19,6 +19,8 @@ Die Karte unter `/maddraxiversum` verwendet eine eigene Leaflet-Ebene für geogr
 | Z4 | Die Kontinentnamen entfallen. Große Länder und weitere Meere erscheinen. | Doyzland, Fraace, Nordsee |
 | Z5 | Weitere Länder und kleinere Meere | Ittalya, Britana, Danmaak, Kalter Sund |
 | Z6 | Kleine Länder, Meerengen und die Regionen Meerakas | Beljeq, Suizza, Ärmelkanal, Calfoonien, Texx |
+| Z7 bis Z9 | Regionale Übersicht mit Landschaften, Seen und großen Flüssen | Doyzland, Ruupod, Eifel, Elb, Großer Fluss |
+| Z10 bis Z12 | Lokale Gewässer und Landschaften | Spree, Vulkaneifel, Laacher See, Wuppoh, Waanbach-Talsperre |
 
 Die Tabelle beschreibt die früheste mögliche Anzeige. Pro Stufe entscheidet der Katalog, welche Namen und Anker infrage kommen. Bei aktivem Nebel passt auf Z1 und Z2 derzeit nur die Alanta-See in die freie Fläche. Die Namen der Regionen Meerakas sind erst nach Abschalten des Nebels sichtbar.
 
@@ -28,7 +30,7 @@ Die Tabelle beschreibt die früheste mögliche Anzeige. Pro Stufe entscheidet de
 | --- | --- | --- |
 | `continent` | Figtree Bold in gesperrten Großbuchstaben | Gold `#ffe1a0` |
 | `sea` | Source Serif 4 Medium Italic | Hellblau `#c2f2fc` |
-| `country`, `region` | Figtree SemiBold | Elfenbein `#fff6db` |
+| `country`, `region`, `landscape` | Figtree SemiBold | Elfenbein `#fff6db` |
 
 Die [Kartenstile](../../resources/css/maddraxiversum-labels.css) geben jedem Namen eine dunkle Kontur und einen dezenten Schatten. Die Schriften werden lokal geladen. Die Maße gelten in CSS-Pixeln bei der jeweiligen nativen Zoomstufe.
 
@@ -37,16 +39,22 @@ Die [Kartenstile](../../resources/css/maddraxiversum-labels.css) geben jedem Nam
 3. [Die Leaflet-Ebene](../../resources/js/maddraxiversum-labels.js) prüft den Kartenausschnitt, die Schalter, die Leaflet-Bedienelemente einschließlich Quellenangabe und bereits platzierte Namen. Der erste passende Eintrag gewinnt. Bei Konflikten entfällt der nachrangige Schriftzug vollständig. Verschieben, Zoomen und Größenänderungen lösen die Prüfung erneut aus.
 4. Die Karte zeigt jeden Namen höchstens einmal. Auf der umlaufenden Weltkarte zählt die Kopie in der Nähe der Kartenmitte. Alaska und Hawaii liegen an ihrer geografischen Position. Die beiden eingerückten Ausschnitte in Figma sind nur Lesehilfen.
 
+### Mehrere Positionen für denselben Namen
+
+Pro Zoomstufe gibt es je Name einen Eintrag. Für lange Flüsse oder ausgedehnte Landschaften wie die [Eifel](maddraxiversum-doyzland-2556.md) stehen weitere Positionen unter `alternatives`. Sie übernehmen die Eigenschaften des ersten Eintrags, sofern sie keine eigenen Werte angeben. Der Server prüft jede Position einschließlich Drehung und Rand einzeln. Er entfernt verdeckte Positionen und macht die erste freie Position zum Hauptanker. Ohne freien Anker entfällt der Eintrag.
+
+Der Browser probiert die Anker der Reihe nach. Beim Verschieben kann die Beschriftung des Großen Flusses so von Suizza zum Niederrhein wechseln. Sobald ein Name vollständig in eine freie Fläche des Ausschnitts passt, entfallen seine übrigen Positionen. Mit `uppercase` lässt sich ein Schriftzug wie Doyzland auf Z7 in Großbuchstaben setzen, ohne den Namen für den Abgleich zu ändern.
+
 ## Serverseitiger Cache
 
 Laravel speichert den gefilterten Katalog für alle berechtigten Nutzer gemeinsam für höchstens sieben Tage. Der Server prüft den Kartenzugang bei jedem Abruf. Die vollständige Weltansicht für Admins verwendet diesen Cache nicht. Beide HTTP-Antworten bleiben privat und tragen `Cache-Control: private, no-store`.
 
-Der Cache-Schlüssel berücksichtigt den Inhalt von `labels.json`, alle in `MaddraxiversumFog::REGION_NAMES` aufgeführten Nebeldateien und den Rand `LABEL_MARGIN`. Bei Änderungen berechnet der Server den Katalog beim nächsten Abruf neu. Dafür ist kein manuelles Leeren des Caches nötig. Bei Änderungen der Berechnungsregeln, etwa der Formel für die Texthöhe, die Versionsnummer in `maddraxiversum.labels.fog.v1` im Controller erhöhen.
+Der Cache-Schlüssel berücksichtigt den Inhalt von `labels.json`, alle in `MaddraxiversumFog::REGION_NAMES` aufgeführten Nebeldateien und den Rand `LABEL_MARGIN`. Bei Änderungen berechnet der Server den Katalog beim nächsten Abruf neu. Dafür ist kein manuelles Leeren des Caches nötig. Bei Änderungen der Berechnungsregeln, etwa der Formel für die Texthöhe, die Versionsnummer in `maddraxiversum.labels.fog.v3` im Controller erhöhen.
 
 ## Einen Namen pflegen
 
 1. Im Maddraxikon prüfen, ob die Bezeichnung zur Region und zur Zeit nach der Katastrophe passt. Bei Varianten eine Form wählen und die Quelle unten mit Versionsnummer verlinken. Namen von Städten, Flüssen und Seen nicht auf einen Bundesstaat übertragen. Ungeklärte Fälle bleiben offen.
-2. In [labels.json](../../resources/maps/maddraxiversum/labels.json) für jede gewünschte Zoomstufe genau eine Zeile einfügen. Die Reihenfolge bestimmt die Priorität bei Kollisionen. Als Ausgangspunkt dienen größere Schriftgrade vor kleineren. Der Doyzland-Eintrag für Z5 sieht so aus.
+2. In [labels.json](../../resources/maps/maddraxiversum/labels.json) für jede gewünschte Zoomstufe genau einen Eintrag einfügen. Die Reihenfolge bestimmt die Priorität bei Kollisionen. Als Ausgangspunkt dienen größere Schriftgrade vor kleineren. Der Doyzland-Eintrag für Z5 sieht so aus.
 
 ```json
 {

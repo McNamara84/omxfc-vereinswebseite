@@ -57,7 +57,9 @@ beforeEach(() => {
     const box = { width: 96, height: 24, size: 19, diameter: 28, anchors: [[-23, 12]], fogAnchors: [[119, 12], [-23, 12]] };
     root.dataset.places = JSON.stringify(places.map(place => ({
         ...place, visibleWithFog: true,
-        layouts: Object.fromEntries(Array.from({ length: 13 - place.minZoom }, (_, i) => [place.minZoom + i, box])),
+        layouts: Object.fromEntries(Array.from({ length: 13 - place.minZoom }, (_, i) => [
+            place.minZoom + i, i === 0 && place.offset ? { ...box, offset: place.offset } : box,
+        ])),
     })));
     http.get.mockResolvedValue({ data: { margin: 5, levels: {} } });
 });
@@ -75,16 +77,19 @@ it('introduces the places at their individual zoom thresholds and replaces old w
     const layer = mount();
     expect(layer.replaces('Rooma')).toBe(true);
     expect(layer.replaces('Rom (Cesaren-Welt)')).toBe(true);
+    for (const hit of ['Berlin', 'Beelinn', 'Berlin (Hexenjäger-Welt)', 'Pottsdam (Stadt)', 'Ruupod', 'Coellen (Coellen-Welt)']) {
+        expect(layer.replaces(hit)).toBe(true);
+    }
     for (const hit of ['Züri', 'Baasel', 'Geneeva', 'Aire-la-Ville', 'Flühli', 'Meyrin', 'Poorta', 'Russin', 'Sankt Moritz', 'Versoix']) {
         expect(layer.replaces(hit)).toBe(true);
     }
     expect(layer.replaces('Waashton')).toBe(false);
     expect(pins()).toHaveLength(0);
     for (const { name, minZoom, lat, lon } of places) {
-        map.setView([lat, lon], minZoom - 1);
-        expect(pin(name)).toBeNull();
+        map.setView([lat, lon], minZoom - 1, { animate: false });
+        expect(pin(name), name).toBeNull();
         map.setZoom(minZoom);
-        expect(pin(name)).toBeTruthy();
+        expect(pin(name), name).toBeTruthy();
     }
     map.setView([44.8, 11], 8);
     expect(pin('Millan')).toBeTruthy();
@@ -265,6 +270,43 @@ it('keeps Suizza shelters separate from cities and Techno communities and restor
     await paint();
     expect(names()).toEqual(['Geneeva']);
     expect(pin('Russin')).toBeNull();
+});
+
+it('keeps the underground bunker clickable at the same coordinates as Tysburk', async () => {
+    map.setView([51.433438, 6.766144], 12);
+    mount();
+    await paint();
+    const town = pin('Tysburk');
+    const bunker = pin('Bunker Tysburk');
+    const position = button => L.DomUtil.getPosition(button.closest('.leaflet-marker-icon'));
+    expect(position(bunker).subtract(position(town))).toEqual(L.point(72, 35));
+    expect(bunker.querySelector('.place-leader')).toBeTruthy();
+    expect(names()).toContain('Tysburk');
+    expect(names()).toContain('Bunker Tysburk');
+    town.click();
+    expect(card.textContent).toContain('Am Rand von Ruupod');
+    bunker.click();
+    expect(card.textContent).toContain('Im alten U-Bahn-Netz');
+    filter('bunker');
+    expect(pin('Bunker Tysburk')).toBeNull();
+    expect(pin('Tysburk')).toBeTruthy();
+});
+
+it('keeps Beelinn in the novel but only shows Berlin on the 2556 map', async () => {
+    const book = journeys.books.find(entry => entry.number === 11);
+    const draw = createJourneyLayer(map, '', vi.fn(), vi.fn(), controller.signal);
+    mount();
+    const state = { books: [book], legs: [], figure: 'both', transport: true, fog: false };
+    map.setView(book.point, 6, { animate: false });
+    draw(state);
+    await paint();
+    expect(captions()).toContain('Beelinn');
+    map.setZoom(7);
+    draw(state);
+    await paint();
+    expect(names()).toContain('Berlin');
+    expect(captions()).not.toContain('Beelinn');
+    expect(find('[data-novel="11"]')).toBeTruthy();
 });
 
 it.each(['Bolluna', 'Rooma', 'Millan', 'Züri'])('hands %s from the journey to the city at its own zoom level', async name => {

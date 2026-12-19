@@ -58,6 +58,19 @@ it('keeps only whole, non-overlapping labels and recomputes them after pan and z
     expect(http.get).toHaveBeenCalledTimes(1);
 });
 
+it('uses another section of a long river after panning without repeating its name', async () => {
+    http.get.mockResolvedValue(catalog({ ...label('Elb', -4), alternatives: [label('Elb', 4)] }));
+    mount();
+    await paint();
+    expect(names()).toEqual(['Elb']);
+    const first = root.querySelector('.maddraxiversum-label');
+    map.setView([0, 6], 6, { animate: false });
+    await paint();
+    expect(names()).toEqual(['Elb']);
+    expect(first.isConnected).toBe(false);
+    expect(http.get).toHaveBeenCalledOnce();
+});
+
 it('starts on, remembers the choice and does not request names while switched off', async () => {
     mount();
     await paint();
