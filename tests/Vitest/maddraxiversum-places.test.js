@@ -121,8 +121,10 @@ it('uses the single label toggle for names, keeps markers operable and keeps Roo
     expect(document.activeElement).toBe(pin('Rooma'));
     pin('Rooma').click();
     expect(find('[data-place-year="2556"]').getAttribute('aria-pressed')).toBe('true');
+    cities.focus();
     cities.click();
     expect(card.hidden).toBe(true);
+    expect(document.activeElement).toBe(cities);
     expect(pins()).toHaveLength(0);
     labels.click();
     await paint();
@@ -130,6 +132,20 @@ it('uses the single label toggle for names, keeps markers operable and keeps Roo
     cities.click();
     await paint();
     expect(names()).toHaveLength(5);
+});
+
+it('returns focus from the Rooma sheet to the map when wheel zoom removes the marker', async () => {
+    map.setZoom(7);
+    mount();
+    pin('Rooma').click();
+    expect(document.activeElement).toBe(find('#place-title'));
+
+    root.dispatchEvent(new WheelEvent('wheel', { deltaY: 60, clientX: 650, clientY: 425 }));
+    await vi.advanceTimersByTimeAsync(map.options.wheelDebounceTime);
+    expect(map.getZoom()).toBe(6);
+    expect(card.hidden).toBe(true);
+    expect(pin('Rooma')).toBeNull();
+    expect(document.activeElement).toBe(root);
 });
 
 it('separates the three sites near Triest and draws one refuge for either or both independent layers', async () => {

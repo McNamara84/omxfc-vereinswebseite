@@ -112,7 +112,12 @@ export function mountMapPlaces(root, map, cityToggle, signal) {
         const zoom = map.getZoom();
         // Nur den Ausschnitt samt Puffer bestücken. So lädt z. B. Suizza keine Zeichen für Ittalya.
         renderedBounds = map.getBounds().pad(0.5);
-        if (selected && (!visible(selected) || zoom < selected.minZoom)) close(card.contains(document.activeElement));
+        if (selected && (!visible(selected) || zoom < selected.minZoom)) {
+            // Der Ortsmarker wird gleich entfernt und kann den Fokus nicht behalten.
+            const hadFocus = card.contains(document.activeElement);
+            close();
+            if (hadFocus) root.focus({ preventScroll: true });
+        }
         if (selected) zoomButton.hidden = selected.name !== 'Triest' || zoom >= 12;
         const entries = [];
         const reservedNames = new Set();
