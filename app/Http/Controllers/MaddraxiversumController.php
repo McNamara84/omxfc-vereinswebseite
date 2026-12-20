@@ -320,7 +320,7 @@ class MaddraxiversumController extends Controller
         for ($level = min($z, self::SEA_ZOOM); $level <= $z; $level++) {
             $tile = $this->overlayBlock($tile, 'alanta', $level, $x, $y, 1 << ($z - $level));
         }
-        foreach (['britana', 'fraace', 'beljeq', 'doyzland', 'suizza', 'ittalya'] as $region) {
+        foreach (['sveedi', 'britana', 'fraace', 'beljeq', 'doyzland', 'suizza', 'ittalya'] as $region) {
             $tile = $this->overlayBlock($tile, $region, $z, $x, $y);
         }
 

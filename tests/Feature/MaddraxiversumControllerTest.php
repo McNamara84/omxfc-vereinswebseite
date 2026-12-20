@@ -213,18 +213,25 @@ test('each mapped place has one marker and safe label positions at every detail 
     $fog = new MaddraxiversumFog;
     $service = new MaddraxiversumPlaces($fog);
     $places = collect($service->catalog(false));
-    expect($places)->toHaveCount(196)
-        ->and($places->unique('name'))->toHaveCount(196)
+    expect($places)->toHaveCount(200)
+        ->and($places->unique('name'))->toHaveCount(200)
         ->and($places->countBy('type')->all())->toMatchArray([
-            'city' => 93, 'ruin' => 56, 'history' => 8, 'water' => 3, 'cave' => 1, 'bunker' => 23, 'tech' => 1,
+            'city' => 95, 'ruin' => 57, 'history' => 8, 'water' => 3, 'cave' => 1, 'bunker' => 24, 'tech' => 1,
             'hydrit' => 8, 'abandoned' => 2, 'station' => 1,
         ])
-        ->and($places->countBy('minZoom')->all())->toMatchArray([7 => 36, 8 => 59, 9 => 36, 10 => 34, 11 => 3, 12 => 28])
+        ->and($places->countBy('minZoom')->all())->toMatchArray([7 => 36, 8 => 60, 9 => 37, 10 => 34, 11 => 3, 12 => 30])
         ->and($places->firstWhere('name', 'Neu-Drytor'))->toMatchArray(['type' => 'hydrit', 'lat' => 25.04375, 'lon' => -45.71458])
         ->and($places->firstWhere('name', 'En’jak'))->toMatchArray(['type' => 'station', 'minZoom' => 9])
         ->and($places->firstWhere('name', 'Amerdaam'))->toMatchArray(['type' => 'water'])
         ->and($places->where('type', 'abandoned')->pluck('name')->all())->toEqualCanonicalizing(['Drytor', 'Dykan'])
-        ->and(data_get($places->firstWhere('name', 'Bunker Kalskroona'), 'layouts.12.offset'))->toBe([68, 60])
+        ->and($places->firstWhere('name', 'Bunker Kalskroona'))->toBeNull()
+        ->and($places->firstWhere('name', 'Göteborg'))->toMatchArray(['type' => 'ruin', 'minZoom' => 8])
+        ->and($places->firstWhere('name', 'Upsalaa'))->toMatchArray(['minZoom' => 9, 'nearby' => ['Gustaavs-Bunker']])
+        ->and($places->firstWhere('name', 'Kalskroona')['nearby'])->toBe(['Erdhütte des Feuerrohrpriesters'])
+        ->and($places->firstWhere('name', 'Erdhütte des Feuerrohrpriesters')['layouts'][12])
+        ->toMatchArray(['height' => 63, 'wrapAfter' => 2])->not->toHaveKey('offset')
+        ->and($places->firstWhere('name', 'Dorf an der Landzunge'))->toMatchArray(['lat' => 55.954, 'lon' => 15.6175, 'minZoom' => 11])
+        ->and($places->firstWhere('name', 'Befestigte Hauptsiedlung'))->toMatchArray(['category' => 'Siedlung', 'minZoom' => 12])
         ->and(data_get($places->firstWhere('name', 'Bunker Kopenhagen'), 'layouts.12.offset'))->toBe([68, 60])
         ->and($places->firstWhere('name', 'Züri')['minZoom'])->toBe(7)
         ->and($places->firstWhere('name', 'Züri')['type'])->toBe('ruin')
@@ -254,7 +261,8 @@ test('each mapped place has one marker and safe label positions at every detail 
             'Bunker de Broglies', 'Schutzraum Russin', 'Marienthal', 'Hardt-Bunker', 'Neue Speicherstadt',
             'Bunker Lybekk', 'Orguudoos Höllentor', 'Bunker Tysburk', 'Bunker bei Laabsisch', 'Milans Bunker', 'Bunker Le Havre',
             'Bunker London', 'Bunker Salisbury', 'Bunker Leeds', 'Bunker Birmingham', 'Bunker Sureei', 'Subplymouth I', 'Subplymouth II',
-            'Bunker der Keloids', 'Bunker Kopenhagen', 'Bunker Kalskroona', 'Bunker Marsh Island', 'Bunker Canaral',
+            'Bunker der Keloids', 'Bunker Kopenhagen', 'Erdhütte des Feuerrohrpriesters', 'Gustaavs-Bunker',
+            'Bunker Marsh Island', 'Bunker Canaral',
         ])
         ->and($places->firstWhere('name', 'Rooma')['history'][2549]['name'])->toBe('Rom');
 
@@ -322,7 +330,7 @@ test('each detail catalogue covers every zoom through 12 and references private 
             $this->assertSame([1024, 1024, IMAGETYPE_WEBP], array_slice(getimagesize($path), 0, 3), $path);
         }
     }
-})->with(['ittalya', 'suizza', 'doyzland', 'beljeq', 'fraace', 'britana', 'alanta']);
+})->with(['ittalya', 'suizza', 'doyzland', 'beljeq', 'fraace', 'britana', 'alanta', 'sveedi']);
 
 test('all six detail levels return the right 256 pixel crop under the fog', function (string $region, array $samples): void {
     $this->actingAs($this->actingMember('Ehrenmitglied'));
@@ -373,12 +381,30 @@ test('all six detail levels return the right 256 pixel crop under the fog', func
         [12, 2046, 1361, 254, 230], [12, 1995, 1328, 73, 106], [12, 2049, 1336, 247, 214],
         [12, 2000, 1382, 220, 107], [12, 2001, 1382, 89, 6], [12, 2019, 1398, 64, 195],
     ]],
+    'Kalskroona, Sveedi und die Dreizehn Inseln' => ['sveedi', [
+        [7, 69, 39, 138, 193], [8, 139, 79, 21, 130], [9, 278, 159, 43, 5],
+        [10, 556, 318, 86, 11], [11, 1112, 636, 172, 23], [12, 2225, 1272, 89, 46],
+        [12, 2258, 983, 218, 97], [12, 2184, 1239, 1, 245], [12, 2248, 1192, 13, 193],
+        [12, 2225, 1271, 166, 165], [12, 2225, 1275, 251, 47], [12, 2225, 1276, 177, 103],
+        [12, 2224, 1274, 245, 83], [12, 2228, 1277, 7, 112],
+    ]],
     'Neu-Drytor, Kolay, Gomex-See, Jamaika und Bornholm' => ['alanta', [
         [7, 47, 54, 190, 204], [8, 95, 109, 125, 152], [9, 190, 219, 251, 48],
         [10, 381, 438, 247, 97], [11, 763, 876, 239, 195], [12, 1527, 1753, 222, 134],
         [12, 2290, 2479, 152, 81], [12, 1032, 1694, 135, 232], [12, 1174, 1840, 68, 22], [12, 2218, 1291, 80, 81],
     ]],
 ]);
+
+test('the inlet on the west coast of Sveedi stays open across the detail block boundary', function (): void {
+    // Bei 58,725° N und 11,25° O erreicht das Wasser den östlichen Block nur über den westlichen.
+    foreach ([543 => 1023, 544 => 0] as $column => $x) {
+        $block = imagecreatefromwebp(resource_path("maps/maddraxiversum/sveedi/12/{$column}/304.webp"));
+        $color = imagecolorsforindex($block, imagecolorat($block, $x, 500));
+        expect($color['alpha'])->toBe(0)
+            ->and($color['blue'])->toBeGreaterThan($color['green'])
+            ->and($color['green'])->toBeGreaterThan($color['red']);
+    }
+});
 
 test('open water uses the appropriate depth tile crop and the Kolay extension stays at sea', function (): void {
     $this->actingAs($this->actingMember('Ehrenmitglied'));
@@ -620,6 +646,9 @@ test('the world label catalogue follows the approved zoom ranges and Meeraka sel
                 ->and(in_array('Zürichsee', $names, true))->toBe($zoom >= 8)
                 ->and(in_array('Großer Fluss', $names, true))->toBe($zoom >= 8)
                 ->and(in_array('Britana', $names, true))->toBe($zoom === 7)
+                ->and(in_array('Dreizehn Inseln', $names, true))->toBe($zoom <= 10)
+                ->and(in_array('Königinneninsel', $names, true))->toBe($zoom >= 11)
+                ->and(in_array('Eisiger Sund', $names, true))->toBe($zoom >= 10)
                 ->and(in_array('Waals', $names, true))->toBe($zoom <= 8)
                 ->and(in_array('Tamms', $names, true))->toBe($zoom >= 9)
                 ->and(in_array('Guunsay', $names, true))->toBe($zoom >= 10)

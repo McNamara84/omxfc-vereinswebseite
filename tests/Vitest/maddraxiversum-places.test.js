@@ -248,6 +248,7 @@ it('switches fog and world copies and keeps names in sync with filters and the v
 it.each([
     ['Züri', 'Bunker de Broglies', false],
     ['Geneeva', 'Schutzraum Russin', true],
+    ['Kalskroona', 'Erdhütte des Feuerrohrpriesters', false],
 ])('opens the separate shelter near %s on its own zoom level when enabled', async (city, target, mobile) => {
     media.matches = mobile;
     if (mobile) {
@@ -274,6 +275,59 @@ it.each([
     map.setView([place.lat, place.lon], 12, { animate: false });
     pin(city).click();
     expect(zoom.hidden).toBe(true);
+});
+
+it('shows a single two-line label for the shelter outside Kalskroona', async () => {
+    const data = JSON.parse(root.dataset.places);
+    const shelter = data.find(place => place.name === 'Erdhütte des Feuerrohrpriesters');
+    Object.assign(shelter.layouts[12], { width: 232, height: 63, wrapAfter: shelter.wrapAfter });
+    root.dataset.places = JSON.stringify(data);
+    map.setView([shelter.lat, shelter.lon], 12);
+    const layer = mount();
+    await paint();
+    const name = find('.maddraxiversum-label--place.place-bunker span');
+    expect(name.textContent).toBe(shelter.name);
+    expect(name.querySelector('br').nextSibling.textContent).toBe('Feuerrohrpriesters');
+    expect(layer.replaces('Bunker Kalskroona')).toBe(true);
+    expect(pin('Bunker Kalskroona')).toBeNull();
+});
+
+it('keeps the name of the Gustaavs-Bunker on screen after following the link from Upsalaa on mobile', async () => {
+    media.matches = true;
+    Object.defineProperty(root, 'clientWidth', { value: 366 });
+    map.invalidateSize();
+    const data = JSON.parse(root.dataset.places);
+    const bunker = data.find(place => place.name === 'Gustaavs-Bunker');
+    // Richtige Breite und Ausweichpositionen des Z12-Katalogs auf dem schmalen Bildschirm.
+    Object.assign(bunker.layouts[12], {
+        width: 213, height: 32, diameter: 46, size: 25,
+        fogAnchors: [[243, 16], [-30, 16], [106, 62], [106, -30]],
+    });
+    root.dataset.places = JSON.stringify(data);
+    map.setView([59.859722, 17.641111], 9);
+    mount();
+    pin('Upsalaa').click();
+    find('[data-place-zoom]').click();
+    await paint();
+    const point = map.latLngToContainerPoint([bunker.lat, bunker.lon]);
+    expect(point.x).toBeGreaterThanOrEqual(112);
+    expect(names()).toContain(bunker.name);
+    expect(pin('Upsalaa')).toBeTruthy();
+});
+
+it('keeps the two settlements on the southern island distinct when toggling labels', async () => {
+    map.setView([55.992, 15.625], 11);
+    mount();
+    pin('Dorf an der Landzunge').click();
+    expect(pin('Befestigte Hauptsiedlung')).toBeNull();
+    find('[data-place-zoom]').click();
+    await paint();
+    expect(names()).toEqual(expect.arrayContaining(['Dorf an der Landzunge', 'Befestigte Hauptsiedlung']));
+    labels.click();
+    await paint();
+    expect(names()).toEqual([]);
+    pin('Befestigte Hauptsiedlung').click();
+    expect(card.textContent).toContain('Im Inneren der Südinsel');
 });
 
 it('keeps Suizza shelters separate from cities and Techno communities and restores focus on zooming out', async () => {

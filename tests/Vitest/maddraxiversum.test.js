@@ -178,6 +178,8 @@ describe('Maddraxiversum lifecycle', () => {
             // Vernon, Hykton, Kolay, Gomex-See, Neu-Drytor, Kingston, Gudhjem und offener Atlantik.
             [2068, 1320], [1196, 1571], [2290, 2479], [1032, 1694], [1527, 1753], [1174, 1840],
             [2218, 1291], [1763, 2048], [1996, 1409],
+            // Norden Sveedis, Göteborg, Upsalaa, Kalskroona und die Südinsel.
+            [2258, 983], [2184, 1239], [2248, 1192], [2225, 1272], [2225, 1276],
         ]) {
             for (let z = 7; z <= 12; z++) {
                 const x = column >> (12 - z);

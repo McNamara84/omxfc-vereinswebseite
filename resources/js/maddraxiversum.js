@@ -13,6 +13,7 @@ import doyzland from '../maps/maddraxiversum/doyzland/coverage.json';
 import beljeq from '../maps/maddraxiversum/beljeq/coverage.json';
 import fraace from '../maps/maddraxiversum/fraace/coverage.json';
 import britana from '../maps/maddraxiversum/britana/coverage.json';
+import sveedi from '../maps/maddraxiversum/sveedi/coverage.json';
 import alanta from '../maps/maddraxiversum/alanta/coverage.json';
 
 const regionBounds = [[-60.25, -98.25], [69.25, 30.5]];
@@ -44,7 +45,7 @@ function terrain(url, options, worldZoom, seaZoom) {
         for (let level = z; level >= Math.min(z, seaZoom); level--) {
             if (covered(alanta, x >> (z - level), y >> (z - level), level)) return createTile(coords, done);
         }
-        for (const region of [ittalya, suizza, doyzland, beljeq, fraace, britana]) {
+        for (const region of [ittalya, suizza, doyzland, beljeq, fraace, britana, sveedi]) {
             if (covered(region, x, y, z)) return createTile(coords, done);
         }
         // Leaflet behandelt seine eigene Leerbild-URL als abgebrochenen Download.

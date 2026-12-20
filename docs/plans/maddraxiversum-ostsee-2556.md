@@ -21,6 +21,8 @@ Die neun neu sichtbaren Koordinaten aus der Städteabfrage liegen auf Zoom 6 an 
 
 ## Die Dreizehn Inseln
 
+Die [Detailkarte von Sveedi und den Dreizehn Inseln](maddraxiversum-sveedi-2556.md) führt diese Grundkarte auf Z7 bis Z12 fort.
+
 Die meisten der im Artikel zu den [Dreizehn Inseln](https://de.maddraxikon.com/index.php?title=Dreizehn_Inseln&oldid=124344) aufgeführten Quellen verorten die Gruppe vor [Kalskroona](https://de.maddraxikon.com/index.php?title=Kalskroona&oldid=124347). Einzelne Romane nennen das ehemalige Dänemark. Der Entwurf folgt der Lage vor Sveedis Südküste. Die Formen beruhen auf Schären aus dem Höhenraster bei Karlskrona. Auswahl, Größe, Ausrichtung und Position sind Annäherungen.
 
 - Die [Königinneninsel](https://de.maddraxikon.com/index.php?title=K%C3%B6niginneninsel&oldid=124342) ist die größte Insel und hat eine Bucht im Norden. Östlich folgen jenseits des Eisigen Sundes die Astrid-Insel und weiter entfernt die Eselinsel.

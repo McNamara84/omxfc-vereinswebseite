@@ -73,7 +73,12 @@ function reserve(point, label, size, occupied, margin, routes) {
 function labelMarker(label, position) {
     const { name, kind, width, height, size, spacing } = label;
     const text = document.createElement('span');
-    text.textContent = name;
+    if (label.wrapAfter) {
+        const words = name.split(' ');
+        text.append(words.slice(0, label.wrapAfter).join(' ') + ' ', document.createElement('br'), words.slice(label.wrapAfter).join(' '));
+    } else {
+        text.textContent = name;
+    }
     text.style.fontSize = `${size}px`;
     text.style.letterSpacing = `${spacing ?? 0}px`;
     if (label.uppercase) text.style.textTransform = 'uppercase';
