@@ -13,8 +13,8 @@
     pointer-events: auto;
 }
 .place-pin .place-symbol { width: 100%; font-size: inherit; }
-/* Das Dorf behält die volle Klickfläche eines Stadtmarkers. */
-.place-pin .place-moong { width: 75%; }
+/* Auch kleinere Siedlungen behalten die volle Klickfläche eines Stadtmarkers. */
+.place-pin .place-settlement { width: 75%; }
 .place-leader {
     position: absolute;
     z-index: -1;

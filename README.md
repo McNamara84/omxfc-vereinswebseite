@@ -54,7 +54,7 @@ Offizielle Laravel-13-Anwendung für die Vereinswebseite des **Offizieller MADDR
 - **Maddrax-Charakter-Editor** mit wählbaren Regelquellen, gespeicherten Charakteren und PDF-Bögen.
 - **Meeting- und Kassenbuchmodule** zur Organisation von Vereinstreffen und Finanzverwaltung.
 - **Maddraxiversum-Minispiele** und weitere Community-Features (Cover-Bewertungen, Rezensionen, Romantausch, Hörbücher).
-- **Maddraxiversum-Weltkarte** mit [Regeln für Beschriftungen und Kartennebel](docs/plans/maddraxiversum-beschriftungen-2556.md), [Relief und Gebirgen der Erde 2556](docs/maddraxiversum-gebirge.md), [Orten und Bunkern](docs/maddraxiversum-orte.md) und den Detailkarten von [Doyzland](docs/plans/maddraxiversum-doyzland-2556.md), [Beljeq](docs/plans/maddraxiversum-beljeq-2556.md) und [Fraace](docs/plans/maddraxiversum-fraace-2556.md).
+- **Maddraxiversum-Weltkarte** mit [Regeln für Beschriftungen und Kartennebel](docs/plans/maddraxiversum-beschriftungen-2556.md), [Relief und Gebirgen der Erde 2556](docs/maddraxiversum-gebirge.md), [Orten und Bunkern](docs/maddraxiversum-orte.md) und den Detailkarten von [Doyzland](docs/plans/maddraxiversum-doyzland-2556.md), [Beljeq](docs/plans/maddraxiversum-beljeq-2556.md), [Fraace](docs/plans/maddraxiversum-fraace-2556.md) und [Britana](docs/plans/maddraxiversum-britana-2556.md).
 - **[Reiserouten von Matt und Aruula](docs/maddraxiversum-reiserouten.md)** mit Romanliste, Etappen, Transportmitteln und getrennten Filtern für Euree, Meeraka, Expedition und Kratersee (MX 1–99).
 
 ## Technologie-Stack

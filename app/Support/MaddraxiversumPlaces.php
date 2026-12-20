@@ -22,7 +22,7 @@ final readonly class MaddraxiversumPlaces
     {
         $json = File::get(resource_path('maps/maddraxiversum/places.json'));
         $key = hash('sha256', $json.$this->fog->fingerprint().json_encode(self::SIZES).MaddraxiversumFog::LABEL_MARGIN);
-        $places = Cache::remember('maddraxiversum.places.v3.'.$key, now()->addWeek(), function () use ($json): array {
+        $places = Cache::remember('maddraxiversum.places.v4.'.$key, now()->addWeek(), function () use ($json): array {
             $places = json_decode($json, true, flags: JSON_THROW_ON_ERROR);
             foreach ($places as &$place) {
                 $place['visibleWithFog'] = $this->fog->contains($place['lat'], $place['lon']);
@@ -42,19 +42,25 @@ final readonly class MaddraxiversumPlaces
                     // auch bei freier Sicht oft nur über oder unter den Marker.
                     $anchors[] = [intdiv($width, 2), $height + $gap];
                     $anchors[] = [intdiv($width, 2), -$gap];
-                    // Eng benachbarte Zeichen weichen nur auf ihrer ersten Zoomstufe aus.
-                    $offset = $zoom === $place['minZoom'] ? ($place['offset'] ?? null) : null;
+                    // Sainpeert weicht erst aus, wenn die kleine Insel Cornock sichtbar wird.
+                    $offset = $zoom === ($place['offsetZoom'] ?? $place['minZoom']) ? ($place['offset'] ?? null) : null;
                     [$dx, $dy] = $offset ?? [0, 0];
                     $visible = fn (array $anchor): bool => $this->fog->revealsLabel(
                         $place['lat'], $place['lon'], $zoom, $width, $height, $anchor[0] - $dx, $anchor[1] - $dy,
                     );
                     $fogAnchors = array_values(array_filter($anchors, $visible));
+                    // An schmalen Küsten wie bei Holyhead passt der Name teils nur schräg neben das Zeichen.
+                    if (! $fogAnchors) {
+                        $inset = MaddraxiversumFog::LABEL_MARGIN;
+                        $corners = [[-$gap, -$inset], [$width + $gap, -$inset], [-$gap, $height + $inset], [$width + $gap, $height + $inset]];
+                        $fogAnchors = array_values(array_filter($corners, $visible));
+                    }
                     $place['layouts'][$zoom] = compact('size', 'diameter', 'width', 'height', 'anchors', 'fogAnchors');
                     if ($offset !== null) {
                         $place['layouts'][$zoom]['offset'] = $offset;
                     }
                 }
-                unset($place['width'], $place['side'], $place['offset']);
+                unset($place['width'], $place['side'], $place['offset'], $place['offsetZoom']);
             }
 
             return $places;

@@ -29,6 +29,7 @@ function markerButton(place, open, offset) {
     }
     const symbol = document.createElement('span');
     symbol.className = 'place-symbol place-' + place.type + ' place-' + place.name.toLowerCase().replaceAll(' ', '-');
+    if (['Dorf', 'Siedlung', 'Fischersiedlung'].includes(place.category)) symbol.classList.add('place-settlement');
     button.append(symbol);
     L.DomEvent.disableClickPropagation(button);
     button.addEventListener('keydown', event => event.stopPropagation());

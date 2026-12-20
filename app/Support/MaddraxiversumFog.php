@@ -186,10 +186,39 @@ final readonly class MaddraxiversumFog
         $width += 2 * self::LABEL_MARGIN;
         $height += 2 * self::LABEL_MARGIN;
 
+        // Liegt das ganze Rechteck mit seinem Anker im Inneren, brauchen wir
+        // für diese Textposition keine eigene vierfach aufgelöste Bildmaske.
+        if ($this->clearOfBoundary($polygon, $lat, $lon, $world, $left, $top, $width, $height)) {
+            return true;
+        }
+
         // Meist deckt die Region des Ankers schon den ganzen Namen ab. Nur am
         // Rand können weitere freigegebene Regionen das Rechteck vervollständigen.
         return $this->areaVisible([$polygon], $world, $left, $top, $width, $height)
             || $this->areaVisible($this->regions(), $world, $left, $top, $width, $height);
+    }
+
+    private function clearOfBoundary(array $polygon, float $lat, float $lon, int $world, int $left, int $top, int $width, int $height): bool
+    {
+        // Ein zusätzlicher Pixel fängt die Rundung beim Rastern ab. Mercator
+        // erhält die Reihenfolge beider Achsen. Jede Kante bleibt daher auch
+        // nach der Projektion zwischen den Extremwerten ihrer Endpunkte.
+        $west = min($lon, ($left - 1) * 360 / $world - 180);
+        $east = max($lon, ($left + $width + 1) * 360 / $world - 180);
+        $north = max($lat, self::latitude(180 - ($top - 1) * 360 / $world));
+        $south = min($lat, self::latitude(180 - ($top + $height + 1) * 360 / $world));
+
+        [$x1, $y1] = array_last($polygon);
+        foreach ($polygon as [$x2, $y2]) {
+            if (($y1 >= $south || $y2 >= $south) && ($y1 <= $north || $y2 <= $north)
+                && ($x1 >= $west || $x2 >= $west) && ($x1 <= $east || $x2 <= $east)) {
+                return false;
+            }
+            $x1 = $x2;
+            $y1 = $y2;
+        }
+
+        return true;
     }
 
     private function areaVisible(array $regions, int $world, int $left, int $top, int $width, int $height): bool

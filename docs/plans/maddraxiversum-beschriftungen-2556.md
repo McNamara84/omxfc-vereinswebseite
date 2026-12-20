@@ -1,6 +1,6 @@
 # Kartenbeschriftungen im Maddraxiversum · Erde 2556
 
-Die Karte unter `/maddraxiversum` verwendet eine eigene Leaflet-Ebene für geografische Namen. [Der Katalog](../../resources/maps/maddraxiversum/labels.json) enthält 143 verschiedene Namen in 345 Einträgen für Z1 bis Z12. Die [Ortsnamen](../maddraxiversum-orte.md) verwenden denselben Schalter. [Die Figma-Übersicht](https://www.figma.com/design/6Tau95fWdKDKxEzYjIWRUk/Maddraxiversum?node-id=191-262) und [der Meeraka-Entwurf](https://www.figma.com/design/6Tau95fWdKDKxEzYjIWRUk/Maddraxiversum?node-id=199-136) zeigen die abgenommenen Beispiele.
+Die Karte unter `/maddraxiversum` verwendet eine eigene Leaflet-Ebene für geografische Namen. [Der Katalog](../../resources/maps/maddraxiversum/labels.json) enthält 153 verschiedene Namen in 368 Einträgen für Z1 bis Z12. Die [Ortsnamen](../maddraxiversum-orte.md) verwenden denselben Schalter. [Die Figma-Übersicht](https://www.figma.com/design/6Tau95fWdKDKxEzYjIWRUk/Maddraxiversum?node-id=191-262) und [der Meeraka-Entwurf](https://www.figma.com/design/6Tau95fWdKDKxEzYjIWRUk/Maddraxiversum?node-id=199-136) zeigen die abgenommenen Beispiele.
 
 ## Bedienung und Freigabe
 
@@ -30,6 +30,8 @@ Auf der [Detailkarte von Fraace](maddraxiversum-fraace-2556.md) steht der Landes
 
 Für Inseln wie [Kosikaa](https://de.maddraxikon.com/index.php?title=Kosikaa&oldid=124406) auf Z7 und Z9 sowie [Île d’If vor Marseii](https://de.maddraxikon.com/index.php?title=Marseii&oldid=124640) auf Z12 gilt der Typ `island`. Die aufrechte Schrift unterscheidet sie vom kursiven Namen des umgebenden Meeres. Auf Z7 passt Kosikaa bei aktivem Kartennebel noch nicht vollständig in die Freigabe. Auf Z9 erscheint der Name auch mit Nebel.
 
+Auf der [Detailkarte von Britana](maddraxiversum-britana-2556.md) erscheint Britana auf Z7 und Waals auf Z7 und Z8. Snoodonja steht auf Z8 und Z10. Die Tamms ist von Z9 bis Z12 beschriftet, Guunsay ab Z10 und Cornock ab Z11. Auf Z10 kommen Severn und Lyme Bay dazu. Der Test erscheint auf Z10 und Z11, das Tal des Todes auf Z11 und die Aaire bei Leeds auf Z12. Für Nordsee und Ärmelkanal gibt es zusätzliche Anker vor den Küsten. Auch bei mehreren passenden Ankern erscheint jeder Name höchstens einmal im Kartenausschnitt.
+
 ## Darstellung und Platzbedarf
 
 | Katalogwert | Schrift | Farbe |
@@ -53,6 +55,8 @@ Pro Zoomstufe gibt es je Name einen Eintrag. Für lange Flüsse oder ausgedehnte
 Der Browser probiert die Anker der Reihe nach. Beim Verschieben kann die Beschriftung des Großen Flusses so von Suizza zum Niederrhein wechseln. Sobald ein Name vollständig in eine freie Fläche des Ausschnitts passt, entfallen seine übrigen Positionen. Mit `uppercase` lässt sich ein Schriftzug wie Doyzland auf Z7 in Großbuchstaben setzen, ohne den Namen für den Abgleich zu ändern.
 
 ## Serverseitiger Cache
+
+Liegt das Rechteck aus Anker und Schrift samt Sicherheitsrand vollständig innerhalb einer aufgedeckten Region, kann der Server die Beschriftung direkt freigeben. Dafür prüft er, ob auch mit einem zusätzlichen Pixel für Rundungen keine Kante der Kontur in dieses Rechteck reichen kann. An möglichen Grenzübertritten entscheidet wie bei den Kartenkacheln die vierfach aufgelöste Nebelmaske.
 
 Laravel speichert den gefilterten Katalog für alle berechtigten Nutzer gemeinsam für höchstens sieben Tage. Der Server prüft den Kartenzugang bei jedem Abruf. Die vollständige Weltansicht für Admins verwendet diesen Cache nicht. Beide HTTP-Antworten bleiben privat und tragen `Cache-Control: private, no-store`.
 
