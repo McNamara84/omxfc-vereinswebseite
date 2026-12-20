@@ -14,7 +14,7 @@ Die Küsten folgen den Höhen- und Tiefendaten bei acht Metern Meeresspiegelanst
 
 ## Hydritenorte und Kartennebel
 
-Die [47 zusätzlichen Ortsblätter](../maddraxiversum-orte.md#alanta-see-und-randmeere) enthalten acht Hydritenstädte, zwei verlassene Städte, eine Station sowie 36 weitere Orte an Küsten und auf Inseln. Ortsnamen und Symbole bleiben von den Bildkacheln getrennt. Es gelten die [Regeln für Beschriftungen](maddraxiversum-beschriftungen-2556.md) und die bisherigen Berechtigungen.
+Die [39 Ortsblätter der Meereskarte](../maddraxiversum-orte.md#alanta-see-und-randmeere) enthalten acht Hydritenstädte, zwei verlassene Städte, eine Station sowie 28 weitere Orte an Küsten und auf Inseln. Die Orte in [Sveedi und auf den Dreizehn Inseln](maddraxiversum-sveedi-2556.md) sind dort separat erfasst. Ortsnamen und Symbole bleiben von den Bildkacheln getrennt. Es gelten die [Regeln für Beschriftungen](maddraxiversum-beschriftungen-2556.md) und die bisherigen Berechtigungen.
 
 | Ort | Kartografische Entscheidung |
 | --- | --- |

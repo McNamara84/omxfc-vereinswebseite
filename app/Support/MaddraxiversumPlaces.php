@@ -22,7 +22,7 @@ final readonly class MaddraxiversumPlaces
     {
         $json = File::get(resource_path('maps/maddraxiversum/places.json'));
         $key = hash('sha256', $json.$this->fog->fingerprint().json_encode(self::SIZES).MaddraxiversumFog::LABEL_MARGIN);
-        $places = Cache::remember('maddraxiversum.places.v4.'.$key, now()->addWeek(), function () use ($json): array {
+        $places = Cache::remember('maddraxiversum.places.v5.'.$key, now()->addWeek(), function () use ($json): array {
             $places = json_decode($json, true, flags: JSON_THROW_ON_ERROR);
             foreach ($places as &$place) {
                 $place['visibleWithFog'] = $this->fog->contains($place['lat'], $place['lon']);
@@ -32,7 +32,8 @@ final readonly class MaddraxiversumPlaces
                     }
                     // Die Vorlage gibt die Namensbreite bei 20 px vor.
                     $width = (int) ceil($place['width'] * $size / 20);
-                    $height = (int) ceil($size * 1.25);
+                    $lines = isset($place['wrapAfter']) ? 2 : 1;
+                    $height = (int) ceil($size * 1.25 * $lines);
                     $gap = intdiv($diameter, 2) + 7;
                     $anchors = [[-$gap, intdiv($height, 2)], [$width + $gap, intdiv($height, 2)]];
                     if ($place['side'] === 'left') {
@@ -56,11 +57,14 @@ final readonly class MaddraxiversumPlaces
                         $fogAnchors = array_values(array_filter($corners, $visible));
                     }
                     $place['layouts'][$zoom] = compact('size', 'diameter', 'width', 'height', 'anchors', 'fogAnchors');
+                    if (isset($place['wrapAfter'])) {
+                        $place['layouts'][$zoom]['wrapAfter'] = $place['wrapAfter'];
+                    }
                     if ($offset !== null) {
                         $place['layouts'][$zoom]['offset'] = $offset;
                     }
                 }
-                unset($place['width'], $place['side'], $place['offset'], $place['offsetZoom']);
+                unset($place['width'], $place['side'], $place['offset'], $place['offsetZoom'], $place['wrapAfter']);
             }
 
             return $places;

@@ -266,7 +266,15 @@ export function mountMapPlaces(root, map, cityToggle, signal, fog = true) {
         const bottom = mobile.matches ? root.querySelector('.leaflet-bottom.leaflet-left')?.offsetHeight ?? 0 : 0;
         const center = group.getCenter();
         const span = group.getSize();
-        if (span.x + 96 > size.x - right) center.x = target.x;
+        const available = size.x - right;
+        if (span.x + 96 > available) {
+            center.x = target.x;
+        } else if (targets.length === 1) {
+            // Am Rand muss der Zielname auch über oder unter dem Zeichen Platz haben.
+            const inset = Math.ceil(targets[0].layouts[zoom].width / 2) + 6;
+            const room = Math.max(0, available / 2 - inset);
+            center.x = Math.max(target.x - room, Math.min(center.x, target.x + room));
+        }
         if (span.y + 96 > size.y - top - bottom) center.y = target.y;
         map.setView(map.unproject(center.add([right / 2, (bottom - top) / 2]), zoom), zoom, { animate: false });
         root.focus({ preventScroll: true });

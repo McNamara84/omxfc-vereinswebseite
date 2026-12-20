@@ -1,6 +1,6 @@
 # Orte auf der Maddraxiversum-Karte
 
-Der [Ortskatalog](../resources/maps/maddraxiversum/places.json) enthält 196 Orte für das Kartenjahr 2556. Zu den 22 Orten in Ittalya, fünf in Suizza, 55 in Doyzland, vier in Beljeq, 17 in Fraace und 46 in Britana kommen 47 Orte in der [Alanta-See und ihren Randmeeren](plans/maddraxiversum-alanta-see-2556.md). Die Zeichen folgen dem [freigegebenen Entwurf für Ittalya](https://www.figma.com/design/6Tau95fWdKDKxEzYjIWRUk/?node-id=330-205). Jedes Ortsblatt verweist auf eine feste Artikelfassung des Maddraxikons und nennt die Romanstellen oder den Kartenbeleg.
+Der [Ortskatalog](../resources/maps/maddraxiversum/places.json) enthält 200 Orte für das Kartenjahr 2556. Zu den 22 Orten in Ittalya, fünf in Suizza, 55 in Doyzland, vier in Beljeq, 17 in Fraace und 46 in Britana kommen 39 Orte in der [Alanta-See und ihren Randmeeren](plans/maddraxiversum-alanta-see-2556.md) sowie zwölf in [Sveedi und auf den Dreizehn Inseln](plans/maddraxiversum-sveedi-2556.md). Die Zeichen folgen dem [freigegebenen Entwurf für Ittalya](https://www.figma.com/design/6Tau95fWdKDKxEzYjIWRUk/?node-id=330-205). Jedes Ortsblatt verweist auf eine feste Artikelfassung des Maddraxikons und nennt die Romanstellen oder den Kartenbeleg.
 
 ## Kartenebenen
 
@@ -125,22 +125,36 @@ Die [Detailkarte von Britana](plans/maddraxiversum-britana-2556.md) umfasst die 
 
 | Ab Zoom | Unter Wasser | An der Oberfläche und in Bunkern |
 | --- | --- | --- |
-| Z7 | Vernon, Hykton, Borna, Kolay, Esh’gathra, Neu-Drytor, Drytor | Amerdaam, Nuu’ork, Kingston, Kobenhachen, Kalskroona |
-| Z8 | Neu-Martok’shimre, Ylltha, Dykan | Port-au-Prince, Ponce, San Juan, Timbafolls, Thul’reygavee, Frederikshåb, Corkaich, Leeinch, Smörebröd, Fischerdorf, Malmee, Stockholm |
+| Z7 | Vernon, Hykton, Borna, Kolay, Esh’gathra, Neu-Drytor, Drytor | Amerdaam, Nuu’ork, Kingston, Kobenhachen |
+| Z8 | Neu-Martok’shimre, Ylltha, Dykan | Port-au-Prince, Ponce, San Juan, Timbafolls, Thul’reygavee, Frederikshåb, Corkaich, Leeinch, Smörebröd, Fischerdorf |
 | Z9 | En’jak | Lager der Izekos, Helsingor, Rønne |
-| Z10 | | Harbour View, Früheres Inseldorf, Porterazz, Gezzalupe, Mourascol, Lankroona, Gudhjem, Dorf am Palast |
-| Z11 | | Dorf an der Landzunge |
-| Z12 | | Bunker der Keloids, Bunker Kopenhagen, Bunker Kalskroona, Raalfs Dorf, Bunker Marsh Island, Bunker Canaral, Hütten der Rastaffs |
+| Z10 | | Harbour View, Früheres Inseldorf, Porterazz, Gezzalupe, Mourascol, Gudhjem |
+| Z12 | | Bunker der Keloids, Bunker Kopenhagen, Bunker Marsh Island, Bunker Canaral, Hütten der Rastaffs |
 
-Drytor und Dykan tragen das Zeichen der verlassenen Städte. En’jak ist eine Forschungsstation. Amerdaam schwimmt an der Oberfläche und gehört zu den Wasserstädten. In Kobenhachen und Kalskroona zeigt eine Linie vom Bunkerzeichen zum gemeinsamen Standort mit der Stadt. Die Ortsblätter der Städte führen jeweils zum Bunker, sofern der Bunkerfilter aktiv ist.
+Drytor und Dykan tragen das Zeichen der verlassenen Städte. En’jak ist eine Forschungsstation. Amerdaam schwimmt an der Oberfläche und gehört zu den Wasserstädten. In Kobenhachen zeigt eine Linie vom Bunkerzeichen zum gemeinsamen Standort mit der Stadt. Das Ortsblatt der Stadt führt zum Bunker, sofern der Bunkerfilter aktiv ist.
 
 Mit Nebel bleibt der schmale Flusslauf bei Neu-Martok’shimre auf Z8 frei von Text. Das Zeichen öffnet bereits das Ortsblatt. Ab Z9 findet auch der Name Platz. Bei Hykton (MX 32), Drytor (MX 33), Amerdaam (MX 96) und Vernon (MX 98) bleiben Ort und Roman getrennt anwählbar. Der Name gehört ab Z7 zum Ort.
+
+## Sveedi und die Dreizehn Inseln
+
+| Ab Zoom | Festland | Inseln |
+| --- | --- | --- |
+| Z7 | Kalskroona | |
+| Z8 | Göteborg, Malmee, Stockholm | |
+| Z9 | Upsalaa | |
+| Z10 | Lankroona | Dorf am Palast |
+| Z11 | | Dorf an der Landzunge |
+| Z12 | Erdhütte des Feuerrohrpriesters, Gustaavs-Bunker | Raalfs Dorf, Befestigte Hauptsiedlung |
+
+Die Ortsblätter von Kalskroona und Upsalaa führen zu den beiden Schutzräumen. Beide nutzen den Filter **Bunker**. „Bunker Kalskroona“ bleibt als Alias der Erdhütte erhalten. Das Dorf an der Landzunge führt zur Hauptsiedlung im Inselinneren. Beide Orte sind auf Z12 einzeln anwählbar. Die [Detailkarte von Sveedi](plans/maddraxiversum-sveedi-2556.md) erläutert die Lage der Siedlungen und die Belege für das Kartenjahr.
 
 ## Pflege des Katalogs
 
 Unter `aliases` stehen abweichende Namen desselben Orts aus Wiki und Reiserouten. `offset` verschiebt ein Zeichen auf einer einzelnen Zoomstufe um die angegebenen CSS-Pixel nach rechts und unten. Standardmäßig ist das die erste Stufe des Zeichens. Mit `offsetZoom` lässt sich dafür eine andere Stufe wählen. So weicht Sainpeert nur auf Z11 dem Inselnamen Cornock aus. Negative Werte verschieben es nach links und oben. Die Koordinaten bleiben erhalten. Bei der Nebelprüfung und der Platzierung des Namens zählt der Versatz mit.
 
 Die Datei `resources/maps/maddraxiversum/places.json` enthält pro Ort eine Position in geografischen Grad, den Typ, die erste Zoomstufe, die bevorzugte Textseite, die Namensbreite bei 20 px Schriftgröße und die Inhalte des Ortsblatts. Historische Fassungen stehen unter `history`. Bei einem neuen Namen auch die Zuordnung zu bisherigen Wiki-Treffern in `maddraxiversum-places.js` prüfen. Die übrigen Wiki-Marker und Missionen laufen weiter über den bisherigen Dienst.
+
+Für lange Namen legt `wrapAfter` die Anzahl der Wörter in der ersten Zeile fest. Bei „Erdhütte des Feuerrohrpriesters“ liegt der Umbruch nach dem zweiten Wort. `width` gibt dann die Breite der längeren Zeile bei 20 px an. Die Nebelprüfung und die Kollisionsprüfung berücksichtigen die Höhe beider Zeilen. Der Name im Ortsblatt bleibt unverändert.
 
 `MaddraxiversumPlaces` prüft die Anker und die vollständigen Textrechtecke mit derselben Maske wie die übrigen Beschriftungen. Das Ergebnis wird für eine Woche zwischengespeichert. Änderungen am Katalog, an den Nebelpolygonen, den Größen oder dem Sicherheitsabstand ändern den Cache-Schlüssel. Bei einer Änderung des Platzierungsalgorithmus die Schlüsselversion erhöhen.
 
