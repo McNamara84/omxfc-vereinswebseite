@@ -1,8 +1,10 @@
-[data-maddraxiversum-map] .leaflet-control-attribution, .map-data-credit {
+[data-maddraxiversum-map] .leaflet-bottom.leaflet-left { max-width: 100%; }
+[data-maddraxiversum-map] .leaflet-control-attribution {
     background: rgb(255 255 255 / 92%);
     color: #0d2939;
     font: 500 11px/1.35 var(--font-sans);
     padding: 0 0 0 6px;
+    max-width: 100%;
     border-radius: 0 5px 0 0;
 }
 [data-map-sources] {
@@ -20,16 +22,7 @@
     width: 17px;
     font: bold 14px/14px Georgia, serif;
 }
-.map-data-credit {
-    position: absolute;
-    z-index: 1;
-    bottom: 76px;
-    left: 17px;
-    max-width: calc(100% - 34px);
-    padding: 5px 7px;
-    font-size: 12px;
-}
-.map-data-credit a, .map-sources a { color: #00636b; text-decoration: underline; }
+[data-maddraxiversum-map] .leaflet-control-attribution a, .map-sources a { color: #00636b; text-decoration: underline; }
 .journey-panel.map-sources {
     position: fixed;
     margin: auto;
@@ -150,20 +143,24 @@
         right: calc(var(--controls-inset) + var(--controls-width) + 12px);
     }
 }
-@container map (780px <= width < 1000px) {
-    .map-feedback[data-active] { bottom: 60px; }
+@container map (width < 1080px) {
+    .map-feedback { bottom: 78px; }
+    .journey-controls { max-height: calc(100% - var(--controls-inset) - 76px); }
+}
+@container map (width < 1350px) {
+    .map-feedback[data-active] { bottom: 78px; }
 }
 @container map (width < 780px) {
     .journey-controls:has(#map-settings:not([hidden]), .place-card:not([hidden])) ~ .map-feedback .map-feedback-trigger {
         display: none;
     }
     .journey-controls:has(~ .map-feedback[data-active]) { visibility: hidden; }
-    .map-feedback { bottom: 78px; }
     .map-feedback-trigger { min-height: 38px; padding-inline: 8px; }
     .map-feedback-form { padding: 14px; }
-    .map-feedback-hint p span { display: none; }
 }
 @container map (width < 360px) {
+    .journey-controls { max-height: calc(100% - var(--controls-inset) - 96px); }
+    .map-feedback, .map-feedback[data-active] { bottom: 98px; }
     .map-feedback-form footer button { font-size: 14px; padding-inline: 7px; }
     .map-feedback-form footer svg, .map-feedback-position svg { display: none; }
     .map-feedback-position { padding-inline: 6px; }

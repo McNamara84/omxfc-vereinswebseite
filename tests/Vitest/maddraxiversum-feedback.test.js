@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import L from 'leaflet';
 import http from '../../resources/js/http/client';
-import { mountMapFeedback } from '../../resources/js/maddraxiversum-feedback';
+import { feedbackPosition, mountMapFeedback } from '../../resources/js/maddraxiversum-feedback';
 
 vi.mock('../../resources/js/http/client', () => ({ default: { post: vi.fn() } }));
 
@@ -14,7 +14,7 @@ let controller, map, root, trigger, form, message, send, success;
 
 function mount(query = '') {
     history.replaceState(null, '', '/maddraxiversum' + query);
-    mountMapFeedback(root, map, controller.signal);
+    mountMapFeedback(root, map, controller.signal, feedbackPosition(root, map.getMaxZoom()));
 }
 
 function type(text) {
@@ -38,7 +38,6 @@ beforeEach(() => {
             <div data-feedback-success hidden><button></button></div>
         </div>
         <template data-feedback-pin><svg></svg></template>
-        <div class="map-data-credit" hidden><a href="/copyright">OpenStreetMap</a></div>
         <dialog class="map-sources"></dialog>`;
     root = find('#map');
     trigger = find('.map-feedback-trigger');
@@ -89,7 +88,7 @@ it('sends the last selected point and zoom once, keeps the draft when moving the
     key(message, 'Escape');
     expect(form.hidden).toBe(false);
     expect(http.post).toHaveBeenCalledOnce();
-    expect(http.post).toHaveBeenCalledWith(form.action, { lat: 45.25, lng: 10.75, zoom: 9, message: draft },
+    expect(http.post).toHaveBeenCalledWith(form.action, { lat: 45.25, lng: 10.75, zoom: 9, fog: true, message: draft },
         expect.objectContaining({ signal: controller.signal }));
     request.resolve({ data: { sent: true } });
     await vi.advanceTimersByTimeAsync(0);
@@ -121,6 +120,25 @@ it('uses the map center with Enter and restores the previous pin when a move is 
     expect(http.post).not.toHaveBeenCalled();
 });
 
+it('preserves the draft when Escape closes a sibling control and records fog at selection time', async () => {
+    root.insertAdjacentHTML('afterend', '<input type="checkbox" data-maddraxiversum-fog><dialog><button></button></dialog>');
+    mount();
+    trigger.click();
+    select(-33.87, 151.21);
+    type(draft);
+    const fog = find('[data-maddraxiversum-fog]');
+    fog.checked = true;
+    key(fog, 'Escape');
+    key(find('dialog button'), 'Escape');
+    expect(form.hidden).toBe(false);
+    expect(pin()).not.toBeNull();
+    expect(message.value).toBe(draft);
+    http.post.mockResolvedValue({ data: { sent: true } });
+    send.click();
+    await vi.advanceTimersByTimeAsync(0);
+    expect(http.post.mock.calls[0][1].fog).toBe(false);
+});
+
 it.each([
     [422, { errors: { message: ['Bitte beschreibe deinen Vorschlag.'] } }, 'Bitte beschreibe deinen Vorschlag.'],
     [429, { message: 'Bitte warte einen Moment.' }, 'Bitte warte einen Moment.'],
@@ -132,11 +150,13 @@ it.each([
     trigger.click();
     select(45, 10);
     type(draft);
+    send.focus();
     send.click();
     await vi.advanceTimersByTimeAsync(0);
     const error = find('[role=alert]');
     expect(error.hidden).toBe(false);
     expect(error.textContent).toBe(expected);
+    expect(document.activeElement).toBe(message);
     expect(message.value).toBe(draft);
     expect(pin()).not.toBeNull();
     expect(send.disabled).toBe(false);
@@ -171,8 +191,8 @@ it('ignores a late response and detaches the map controls after navigation', asy
 
 it('opens a feedback link at the submitted coordinates and zoom without entering edit mode', () => {
     mount('?lat=47.25&lng=11.125&zoom=10');
-    expect(map.getCenter()).toMatchObject({ lat: 47.25, lng: 11.125 });
-    expect(map.getZoom()).toBe(10);
+    expect(feedbackPosition(root, 12)).toEqual({ lat: 47.25, lng: 11.125, zoom: 10, fog: true });
+    expect(map.getPane('tooltipPane').contains(pin())).toBe(true);
     expect(pin()).not.toBeNull();
     expect(trigger.hidden).toBe(false);
     expect(form.hidden).toBe(true);
@@ -187,19 +207,15 @@ it.each(['lat=40&lng=2', 'lat=91&lng=2&zoom=8', 'lat=40&lng=181&zoom=8', 'lat=40
     },
 );
 
-it('keeps focused credits visible and opens sources even after Leaflet replaces the attribution', async () => {
-    const credit = find('.map-data-credit');
+it('keeps a review read-only and opens sources after Leaflet replaces the attribution', () => {
+    find('[data-map-feedback]').remove();
+    root.dataset.feedbackPosition = JSON.stringify({ lat: 47.25, lng: 11.125, zoom: 10, fog: true });
     const dialog = find('.map-sources');
     dialog.showModal = vi.fn(() => { dialog.open = true; });
     dialog.close = vi.fn(() => { dialog.open = false; });
-    mount();
-    const link = credit.querySelector('a');
-    link.focus();
-    await vi.advanceTimersByTimeAsync(5000);
-    expect(credit.hidden).toBe(false);
-    link.blur();
-    await vi.advanceTimersByTimeAsync(0);
-    expect(credit.hidden).toBe(true);
+    mount('?review=token&lat=18&lng=19&zoom=7&fog=0');
+    expect(feedbackPosition(root, 12)).toEqual({ lat: 47.25, lng: 11.125, zoom: 10, fog: true });
+    expect(pin()).not.toBeNull();
     root.insertAdjacentHTML('beforeend', '<button data-map-sources></button>');
     find('[data-map-sources]').click();
     expect(dialog.open).toBe(true);

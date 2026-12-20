@@ -20,7 +20,10 @@ const mocks = vi.hoisted(() => {
         })),
         layerGroup: vi.fn(layers => layers ? { layers, addTo: vi.fn().mockReturnThis() } : gliders),
         icon: vi.fn(), marker: vi.fn(() => marker), divIcon: vi.fn(),
-        latLngBounds: vi.fn(bounds => ({ pad: vi.fn(() => bounds), getCenter: () => [4.5, -33.875] })),
+        latLngBounds: vi.fn(bounds => ({
+            pad: vi.fn(() => bounds), getCenter: () => [4.5, -33.875],
+            contains: ({ lat, lng }) => lat >= bounds[0][0] && lat <= bounds[1][0] && lng >= bounds[0][1] && lng <= bounds[1][1],
+        })),
     }, get: vi.fn(), post: vi.fn() };
 });
 vi.mock('leaflet', () => ({ default: mocks.leaflet }));
@@ -236,14 +239,15 @@ describe('Maddraxiversum lifecycle', () => {
         const toggle = mountAdmin();
         wikiCities.click();
         await tick();
-        expect(mocks.mountMapLabels).toHaveBeenCalledWith(document.getElementById('map'), mocks.map, labels, expect.any(AbortSignal));
+        expect(mocks.mountMapLabels).toHaveBeenCalledWith(document.getElementById('map'), mocks.map, labels, expect.any(AbortSignal), true);
         const [fog, world] = mocks.leaflet.layerGroup.mock.results.map(result => result.value).filter(group => group.layers);
         expect(fog.layers).toHaveLength(2);
         expect(world.layers[1].createTile({ z: 12, x: 2212, y: 1538 })).toBe('/maddraxiversum/karte/welt/12/2212/1538');
         for (const [, options] of mocks.leaflet.tileLayer.mock.calls.filter(([, layer]) => layer.minZoom === 0)) {
             expect(options.attribution).toContain('&copy; <a href="https://de.maddraxikon.com/">Maddraxikon</a> | OMXFC e. V.');
             expect(options.attribution).toContain('data-map-sources');
-            expect(options.attribution).not.toContain('OpenStreetMap');
+            expect(options.attribution).toContain('href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>');
+            expect(options.attribution).toContain('href="https://openmaptiles.org/">OpenMapTiles</a>');
         }
         expect(mocks.leaflet.tileLayer).toHaveBeenCalledWith('/maddraxiversum/karte/welt/{z}/{x}/{y}', expect.objectContaining({
             minZoom: 0,
@@ -279,6 +283,28 @@ describe('Maddraxiversum lifecycle', () => {
         cleanup(); cleanup = undefined;
         toggle.click();
         expect(world.addTo).toHaveBeenCalledTimes(1);
+    });
+    it('sets the authorized world layer and bounds before navigating to the feedback position', async () => {
+        const root = document.getElementById('map');
+        root.dataset.feedbackPosition = JSON.stringify({ lat: -33.87, lng: 151.21, zoom: 6, fog: false });
+        const toggle = mountAdmin();
+        await tick();
+        expect(toggle.checked).toBe(false);
+        expect(mocks.leaflet.map).toHaveBeenCalledWith(root, expect.objectContaining({ maxBounds: null }));
+        expect(mocks.map.setView).toHaveBeenCalledWith([-33.87, 151.21], 6, { animate: false });
+        expect(mocks.map.fitBounds).not.toHaveBeenCalled();
+        const [fog, world] = mocks.leaflet.layerGroup.mock.results.map(result => result.value);
+        expect(fog.addTo).not.toHaveBeenCalled();
+        expect(world.addTo).toHaveBeenCalledWith(mocks.map);
+    });
+    it('can center an out-of-region review pin with only fogged tiles available', () => {
+        const root = document.getElementById('map');
+        root.dataset.feedbackPosition = JSON.stringify({ lat: -33.87, lng: 151.21, zoom: 6, fog: true });
+        mount();
+        expect(mocks.leaflet.map).toHaveBeenCalledWith(root, expect.objectContaining({ maxBounds: null }));
+        expect(mocks.map.setView).toHaveBeenCalledWith([-33.87, 151.21], 6, { animate: false });
+        expect(mocks.leaflet.tileLayer).toHaveBeenCalledTimes(2);
+        expect(mocks.leaflet.layerGroup.mock.results[0].value.addTo).toHaveBeenCalledWith(mocks.map);
     });
     it('starts once, flies both legs, completes, and removes transient styles', async () => {
         mountAdmin().click(); await tick();

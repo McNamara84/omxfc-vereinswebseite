@@ -4,7 +4,13 @@ Unter `/maddraxiversum` startet die Karte beim ersten Aufruf mit dem Zyklus Eure
 
 Über **Kartensteuerung** oben rechts lässt sich die gesamte Leiste ein- und ausklappen. Die gewählten Ebenen bleiben dabei aktiv. Der Browser merkt sich, ob die Leiste eingeklappt ist.
 
-Die Auswahl für Reiserouten, Figuren, Zyklen, Transportmittel und Städte bleibt im Browser unter `omxfc.maddraxiversum.journeys` gespeichert. Die Legende der Transportmittel startet eingeklappt und merkt sich ebenfalls die letzte Einstellung. Der Kartennebel ist bei jedem Aufruf aktiv. Nur Admins mit Kartenzugang können ihn ausschalten.
+Die Auswahl für Reiserouten, Figuren, Zyklen, Transportmittel und Städte bleibt im Browser unter `omxfc.maddraxiversum.journeys` gespeichert. Die Legende der Transportmittel startet eingeklappt und merkt sich ebenfalls die letzte Einstellung. Beim normalen Kartenaufruf ist der Kartennebel aktiv. Nur Admins mit Kartenzugang können ihn ausschalten.
+
+## Kartenfeedback prüfen
+
+Über **Feedback** lässt sich eine Stelle direkt auf der Karte markieren. Mit der Eingabetaste wählst du die Kartenmitte. Der Vorschlag enthält Position und Zoomstufe. Die E-Mail nennt keinen Absender. Die Website speichert für das Absenden keinen Seitenbesuch. Für Kartenfeedback und allgemeines Website-Feedback gilt ein gemeinsames Stundenlimit pro Mitglied.
+
+Aktive Admins und Vorstandsmitglieder können den Link aus der E-Mail nach der Anmeldung auch ohne gekaufte Kartenbelohnung öffnen. Die Prüfansicht zentriert die Markierung auch bei gespeicherten Reisezyklen. Admins sehen die bei der Meldung gewählte Kartenebene. Für den Vorstand bleibt der Nebel aktiv. Außerhalb der freigelegten Regionen ist dort nur die Markierung auf schwarzem Grund zu sehen. Der Link schaltet die reguläre Karte nicht frei.
 
 ## Expedition und Kratersee
 

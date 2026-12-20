@@ -3,23 +3,24 @@
 namespace App\Services\WebsiteFeedback;
 
 use App\Models\User;
-use Illuminate\Cache\RateLimiter;
+use Illuminate\Contracts\Cache\Lock;
+use Illuminate\Support\Facades\Cache;
 
 class FeedbackSubmissionThrottle
 {
-    public function __construct(private readonly RateLimiter $limiter) {}
-
-    public function tooManyAttempts(User $user): bool
+    // Jede erfolgreiche Reservierung belegt einen Platz für eine Stunde.
+    // Bei Fehlern kann nur der Besitzer genau diesen Platz wieder freigeben.
+    public function reserve(User $user): ?Lock
     {
-        return $this->limiter->tooManyAttempts(
-            $this->key($user),
-            max(1, (int) config('feedback.rate_limit_per_hour', 5)),
-        );
-    }
+        $limit = max(1, (int) config('feedback.rate_limit_per_hour', 5));
+        for ($slot = 0; $slot < $limit; $slot++) {
+            $reservation = Cache::lock($this->key($user).':'.$slot, 3600);
+            if ($reservation->get()) {
+                return $reservation;
+            }
+        }
 
-    public function record(User $user): void
-    {
-        $this->limiter->hit($this->key($user), 3600);
+        return null;
     }
 
     public function key(User $user): string

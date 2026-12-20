@@ -93,8 +93,7 @@ test('rate limit blocks queueing without consuming the session', function (): vo
     $this->mockDeliveryWithoutCalls();
     config(['feedback.rate_limit_per_hour' => 1]);
     $throttle = Mockery::mock(FeedbackSubmissionThrottle::class);
-    $throttle->shouldReceive('tooManyAttempts')->once()->withArgs(fn (User $user): bool => $user->is($sender))->andReturnTrue();
-    $throttle->shouldNotReceive('record');
+    $throttle->shouldReceive('reserve')->once()->withArgs(fn (User $user): bool => $user->is($sender))->andReturnNull();
     $this->app->instance(FeedbackSubmissionThrottle::class, $throttle);
     $component = Livewire::test(WebsiteFeedback::class)->call('openFeedback', 'http://localhost/dashboard', 'Dashboard')->set('category', 'praise')->set('message', 'Die neue Vereinswebsite gefällt mir wirklich gut.');
     $component->call('submit')->assertHasErrors(['delivery'])->assertSet('sent', false);
@@ -104,4 +103,18 @@ test('already submitted session cannot invoke the action again', function (): vo
     $this->allowFeedbackSession(available: false);
     $this->actingMember();
     Livewire::test(WebsiteFeedback::class)->call('submit')->assertStatus(403);
+});
+
+test('a failed website feedback delivery restores the shared hourly slot for the same draft', function (): void {
+    config(['feedback.rate_limit_per_hour' => 1]);
+    $this->allowFeedbackSession(expectSubmitted: true);
+    $this->createUserWithRole(Role::Admin);
+    $this->actingMember();
+    $this->mock(FeedbackDeliveryService::class)->shouldReceive('queue')->twice()
+        ->andReturnUsing(static fn () => throw new \RuntimeException('Queue unavailable'), static function (): void {});
+    $component = Livewire::test(WebsiteFeedback::class)
+        ->call('openFeedback', 'http://localhost/dashboard', 'Dashboard')
+        ->set('category', 'idea')->set('message', 'Bitte die Navigation vereinfachen.');
+    $component->call('submit')->assertHasErrors(['delivery'])->assertSet('sent', false);
+    $component->call('submit')->assertHasNoErrors()->assertSet('sent', true);
 });

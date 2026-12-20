@@ -107,7 +107,7 @@ function labelMarker(label, position) {
     return marker;
 }
 
-export function mountMapLabels(root, map, toggle, signal) {
+export function mountMapLabels(root, map, toggle, signal, fog = true) {
     const controls = toggle.closest('[data-map-controls]');
     if (!map.getPane(labelPane)) map.createPane(labelPane);
     if (!map.getPane('place-names')) map.createPane('place-names');
@@ -121,7 +121,7 @@ export function mountMapLabels(root, map, toggle, signal) {
     const catalogs = new Map();
     const loading = new Set();
     const markers = new Map();
-    let url = root.dataset.labelsUrl;
+    let url = fog ? root.dataset.labelsUrl : root.dataset.worldLabelsUrl;
     let frame;
     let routeGeometry;
 

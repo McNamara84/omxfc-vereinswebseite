@@ -7,27 +7,52 @@ function coordinates({ lat, lng }) {
     return `${degrees(lat)} ${lat < 0 ? 'S' : 'N'} · ${degrees(lng)} ${lng < 0 ? 'W' : 'O'}`;
 }
 
-export function mountMapFeedback(root, map, signal) {
+export function feedbackPosition(root, maxZoom) {
+    // Der Prüfzugang liefert die geprüfte Position. Ältere Links enthalten nur Koordinaten.
+    const query = new URLSearchParams(location.search);
+    const data = root.dataset.feedbackPosition
+        ? JSON.parse(root.dataset.feedbackPosition)
+        : Object.fromEntries(query);
+    if (!['lat', 'lng', 'zoom'].every(key => String(data[key] ?? '').trim())) return null;
+    const lat = Number(data.lat);
+    const lng = Number(data.lng);
+    const zoom = Number(data.zoom);
+    if (!(Math.abs(lat) <= 90 && Math.abs(lng) <= 180 && Number.isInteger(zoom) && zoom >= 0 && zoom <= maxZoom)) {
+        return null;
+    }
+    const fog = !root.dataset.worldTileUrl || ![false, '0', 'false'].includes(data.fog);
+    return { lat, lng, zoom, fog };
+}
+
+export function mountMapFeedback(root, map, signal, initial) {
     const container = root.parentElement;
     const panel = container.querySelector('[data-map-feedback]');
-    if (!panel) return;
+    const template = container.querySelector('[data-feedback-pin]');
+    if (!template) return;
 
     const on = (target, type, listener) => target.addEventListener(type, listener, { signal });
     const sources = container.querySelector('.map-sources');
-    const credit = container.querySelector('.map-data-credit');
     // Leaflet ersetzt beim Ebenenwechsel die Elemente im Kartennachweis.
     root.addEventListener('click', event => {
         if (event.target.closest('[data-map-sources]')) sources.showModal();
     }, { signal, capture: true });
-    credit.hidden = false;
-    const creditTimer = setTimeout(() => {
-        const hide = () => { if (!credit.matches(':focus-within, :hover')) credit.hidden = true; };
-        hide();
-        if (!credit.hidden) {
-            on(credit, 'mouseleave', hide);
-            on(credit, 'focusout', () => queueMicrotask(hide));
-        }
-    }, 5000);
+    signal.addEventListener('abort', () => {
+        if (sources.open) sources.close();
+    }, { once: true });
+
+    const icon = L.divIcon({
+        className: 'map-feedback-pin',
+        html: template.innerHTML,
+        iconSize: [48, 48], iconAnchor: [24, 45],
+    });
+    let marker;
+    function pin(point) {
+        marker?.remove();
+        marker = L.marker(point, { icon, interactive: false, keyboard: false, pane: 'tooltipPane' }).addTo(map);
+    }
+
+    if (initial) pin(initial);
+    if (!panel) return;
 
     const trigger = panel.querySelector('.map-feedback-trigger');
     const hint = panel.querySelector('[data-pick-position]');
@@ -37,32 +62,9 @@ export function mountMapFeedback(root, map, signal) {
     const send = form.querySelector('[type=submit]');
     const error = form.querySelector('[role=alert]');
     const change = form.querySelector('[data-change-position]');
-    const icon = L.divIcon({
-        className: 'map-feedback-pin',
-        html: container.querySelector('[data-feedback-pin]').innerHTML,
-        iconSize: [48, 48], iconAnchor: [24, 45],
-    });
-    let marker;
     let position;
     let successTimer;
     let sending = false;
-
-    function pin(point) {
-        marker?.remove();
-        marker = L.marker(point, { icon, interactive: false, keyboard: false, pane: 'tooltipPane' }).addTo(map);
-    }
-
-    // Der Link in der Feedback-Mail führt zur markierten Stelle.
-    const query = new URLSearchParams(location.search);
-    if (['lat', 'lng', 'zoom'].every(key => query.get(key))) {
-        const lat = Number(query.get('lat'));
-        const lng = Number(query.get('lng'));
-        const zoom = Number(query.get('zoom'));
-        if (Math.abs(lat) <= 90 && Math.abs(lng) <= 180 && Number.isInteger(zoom) && zoom >= 0 && zoom <= map.getMaxZoom()) {
-            map.setView([lat, lng], zoom, { animate: false });
-            pin([lat, lng]);
-        }
-    }
 
     function updateSend() {
         send.disabled = sending || Array.from(message.value.trim()).length < message.minLength;
@@ -117,7 +119,8 @@ export function mountMapFeedback(root, map, signal) {
 
     function select(latlng) {
         const { lat, lng } = latlng.wrap();
-        position = { lat, lng, zoom: map.getZoom() };
+        const fog = container.querySelector('[data-maddraxiversum-fog]')?.checked ?? true;
+        position = { lat, lng, zoom: map.getZoom(), fog };
         write();
     }
 
@@ -143,6 +146,7 @@ export function mountMapFeedback(root, map, signal) {
     on(message, 'input', updateSend);
     map.on('click', mapClick);
     on(container, 'keydown', event => {
+        if (event.target !== root && !panel.contains(event.target)) return;
         if (sources.open || sending || !trigger.hidden) return;
         if (event.key === 'Escape') {
             if (!hint.hidden) cancelPick();
@@ -180,14 +184,13 @@ export function mountMapFeedback(root, map, signal) {
             sending = false;
             for (const control of form.elements) control.disabled = false;
             updateSend();
+            if (!signal.aborted && !error.hidden) message.focus({ preventScroll: true });
         }
     });
     signal.addEventListener('abort', () => {
-        clearTimeout(creditTimer);
         clearTimeout(successTimer);
         map.off('click', mapClick);
-        if (sources.open) sources.close();
         show('idle');
-        success.hidden = credit.hidden = true;
+        success.hidden = true;
     }, { once: true });
 }

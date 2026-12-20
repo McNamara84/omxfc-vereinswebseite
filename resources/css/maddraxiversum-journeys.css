@@ -262,7 +262,6 @@
 [data-maddraxiversum-map].leaflet-container { background: #0d2939; }
 @media (max-width: 860px) {
     .maddraxiversum-map { --controls-inset: 26px; }
-    .journey-controls { max-height: calc(100% - 88px); }
     .journey-overlay {
         --bottom-gap: 56px;
         top: auto;

@@ -48,6 +48,7 @@ use App\Http\Controllers\TourAdminController;
 use App\Http\Controllers\TourController;
 use App\Http\Controllers\VeranstaltungController;
 use App\Http\Controllers\VeranstaltungVerwaltungController;
+use App\Http\Middleware\LogPageVisit;
 use App\Http\Middleware\RedirectAuthenticatedMemberHome;
 use App\Http\Middleware\RedirectIfAnwaerter;
 use App\Http\Middleware\SecureMaddraxikonOAuthCallbackResponse;
@@ -391,7 +392,9 @@ Route::middleware(['auth', 'verified', 'redirect.if.anwaerter'])->group(function
     Route::redirect('/maddraxikon', '/maddraxiversum');
     Route::controller(MaddraxiversumController::class)->group(function () {
         Route::get('/maddraxiversum', 'index')->name('maddraxiversum.index');
-        Route::post('/maddraxiversum/feedback', 'feedback')->name('maddraxiversum.feedback');
+        Route::post('/maddraxiversum/feedback', 'feedback')
+            ->withoutMiddleware(LogPageVisit::class)
+            ->name('maddraxiversum.feedback');
         Route::get('/maddraxiversum/karte/{layer}/beschriftungen', 'labels')
             ->whereIn('layer', ['ittalya', 'welt'])
             ->name('maddraxiversum.labels');

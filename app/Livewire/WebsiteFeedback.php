@@ -109,12 +109,6 @@ class WebsiteFeedback extends Component
             return;
         }
 
-        if ($throttle->tooManyAttempts($user)) {
-            $this->addError('delivery', 'Du hast in kurzer Zeit bereits mehrere Rückmeldungen gesendet. Bitte versuche es später erneut.');
-
-            return;
-        }
-
         $anonymous = (bool) $validated['anonymous'];
         $feedback = new WebsiteFeedbackData(
             category: WebsiteFeedbackCategory::from($validated['category']),
@@ -126,9 +120,17 @@ class WebsiteFeedback extends Component
             reporterEmail: $anonymous ? null : trim((string) $user->email),
         );
 
+        $reservation = $throttle->reserve($user);
+        if ($reservation === null) {
+            $this->addError('delivery', 'Du hast in kurzer Zeit bereits mehrere Rückmeldungen gesendet. Bitte versuche es später erneut.');
+
+            return;
+        }
+
         try {
             $delivery->queue($feedback, $recipientEmails);
         } catch (Throwable $exception) {
+            $reservation->release();
             report($exception);
 
             Log::warning('Website-Feedback konnte nicht vollständig in die Mail-Queue übernommen werden.', [
@@ -140,7 +142,6 @@ class WebsiteFeedback extends Component
             return;
         }
 
-        $throttle->record($user);
         $sessions->markSubmitted($user, $this->session());
 
         $this->reset(['category', 'message', 'anonymous', 'pageUrl', 'pageTitle']);

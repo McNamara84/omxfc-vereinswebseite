@@ -1,3 +1,4 @@
+@if ($review === null)
 <div class="map-feedback" data-map-feedback>
     <button type="button" class="map-feedback-trigger" aria-label="Feedback zur Karte geben" hidden>
         <x-mary-icon name="o-chat-bubble-left-ellipsis" class="h-[18px] w-[18px]" aria-hidden="true" />
@@ -8,7 +9,7 @@
         <x-mary-icon name="o-map-pin" class="h-6 w-6" aria-hidden="true" />
         <div>
             <strong>Position markieren</strong>
-            <p id="map-position-help">Wähle eine Stelle auf der Karte. <span>Mit Enter wählst du die Kartenmitte.</span></p>
+            <p id="map-position-help">Wähle eine Stelle auf der Karte. Mit Enter wählst du die Kartenmitte.</p>
         </div>
         <button type="button" data-cancel-position aria-label="Ortswahl abbrechen">
             <x-mary-icon name="o-x-mark" />
@@ -51,15 +52,11 @@
         </div>
     </div>
 </div>
+@endif
 
 <template data-feedback-pin>
     <x-mary-icon name="s-map-pin" class="h-12 w-12" aria-hidden="true" />
 </template>
-
-<div class="map-data-credit" hidden>
-    <a href="https://openfreemap.org/">OpenFreeMap</a> © <a href="https://openmaptiles.org/">OpenMapTiles</a>
-    © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap-Mitwirkende</a>
-</div>
 
 <dialog class="journey-panel map-sources" aria-labelledby="map-sources-title">
     <form method="dialog">

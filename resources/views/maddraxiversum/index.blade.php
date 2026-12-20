@@ -8,13 +8,17 @@
                              data-places="{{ json_encode($places, JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) }}"
                              data-max-zoom="{{ $maxZoom }}"
                              data-world-zoom="{{ $worldZoom }}"
-                             data-tile-url="{{ url('maddraxiversum/karte/ittalya/{z}/{x}/{y}') }}"
-                             data-labels-url="{{ route('maddraxiversum.labels', 'ittalya') }}"
-                             data-journeys-url="{{ route('maddraxiversum.journeys', 'ittalya') }}"
+                             @if ($review !== null)
+                                 data-feedback-position="{{ json_encode($review, JSON_THROW_ON_ERROR) }}"
+                                 data-wiki-cities-url="{{ url('maddraxikon-staedte').$reviewQuery }}"
+                             @endif
+                             data-tile-url="{{ url('maddraxiversum/karte/ittalya/{z}/{x}/{y}').$reviewQuery }}"
+                             data-labels-url="{{ route('maddraxiversum.labels', 'ittalya').$reviewQuery }}"
+                             data-journeys-url="{{ route('maddraxiversum.journeys', 'ittalya').$reviewQuery }}"
                              @if ($canRevealWorld)
-                                 data-world-tile-url="{{ url('maddraxiversum/karte/welt/{z}/{x}/{y}') }}"
-                                 data-world-labels-url="{{ route('maddraxiversum.labels', 'welt') }}"
-                                 data-world-journeys-url="{{ route('maddraxiversum.journeys', 'welt') }}"
+                                 data-world-tile-url="{{ url('maddraxiversum/karte/welt/{z}/{x}/{y}').$reviewQuery }}"
+                                 data-world-labels-url="{{ route('maddraxiversum.labels', 'welt').$reviewQuery }}"
+                                 data-world-journeys-url="{{ route('maddraxiversum.journeys', 'welt').$reviewQuery }}"
                              @endif
                              class="isolate w-full flex-grow border border-base-content/10 rounded" style="background-color: black"></div>
                         @include('maddraxiversum.journeys')
