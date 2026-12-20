@@ -8,7 +8,7 @@ const labelPane = 'maddraxiversum-labels';
 
 function obstacles(root, controls) {
     const origin = root.getBoundingClientRect();
-    return [controls, ...root.querySelectorAll('.leaflet-control, .leaflet-marker-pane .leaflet-marker-icon, .place-marker, .journey-marker, .journey-name, .map-feedback-pin'),
+    return [controls, ...root.querySelectorAll('.leaflet-control, .leaflet-marker-pane .leaflet-marker-icon, .place-marker, .journey-marker, .journey-name, .map-feedback-pin, .country-unlock'),
         ...root.parentElement.querySelectorAll('.journey-panel:not([hidden], [data-map-controls], dialog), .map-feedback-trigger:not([hidden])')].map(element => {
         const rect = element.getBoundingClientRect();
         return {

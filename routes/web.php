@@ -89,6 +89,7 @@ use App\Livewire\Umfragen\UmfrageVerwaltung;
 use App\Livewire\Umfragen\UmfrageVote;
 use App\Models\Poll;
 use App\Models\Veranstaltung;
+use App\Services\MaddraxiversumAccess;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 
@@ -391,6 +392,9 @@ Route::middleware(['auth', 'verified', 'redirect.if.anwaerter'])->group(function
 
     Route::redirect('/maddraxikon', '/maddraxiversum');
     Route::controller(MaddraxiversumController::class)->group(function () {
+        Route::post('/maddraxiversum/laender/{country}/freischalten', 'purchaseCountry')
+            ->whereIn('country', array_keys(MaddraxiversumAccess::COUNTRIES))
+            ->name('maddraxiversum.purchase');
         Route::get('/maddraxiversum', 'index')->name('maddraxiversum.index');
         Route::post('/maddraxiversum/feedback', 'feedback')
             ->withoutMiddleware(LogPageVisit::class)

@@ -44,6 +44,99 @@ test.beforeEach(async ({ page }) => {
     await page.route('**/maddraxikon-staedte', route => route.fulfill({ json: { query: { results: {} } } }));
 });
 
+test('a member unlocks the map, Sveedi in the fog and Suizza in the table', async ({ page }) => {
+    test.setTimeout(150_000);
+    const email = fixture('country-buyer').email;
+    await page.setViewportSize({ width: 1440, height: 1180 });
+    await login(page, email);
+    await page.goto('/belohnungen');
+    const table = page.getByRole('table', { name: /Maddraxiversum/ });
+    await expect(table.getByText('Zuerst Maddraxiversum freischalten')).toHaveCount(6);
+    await table.getByRole('button', { name: 'Freischalten für Maddraxiversum', exact: true }).click();
+    await expect(table.getByText('Freigeschaltet', { exact: true })).toHaveCount(1);
+    await table.getByRole('link', { name: 'Zur Karte' }).click();
+    const map = page.locator('#map');
+    const countPlaces = () => map.evaluate(element => JSON.parse(element.dataset.places).length);
+    await ready(page, '[data-maddraxiversum-map]');
+    expect(await countPlaces()).toBe(33);
+    await page.getByRole('button', { name: 'Kartensteuerung' }).click();
+    const offer = map.getByRole('button', { name: /Sveedi .*25 Baxx freischalten/ });
+    await expect(offer).toBeVisible();
+    await offer.focus();
+    await page.keyboard.press('Enter');
+    const dialog = page.locator('[data-country-dialog]');
+    await expect(dialog).toContainText('45 Baxx. Danach bleiben 20 Baxx.');
+    await page.keyboard.press('Escape');
+    await expect(dialog).not.toBeVisible();
+    await expect(offer).toBeFocused();
+    await offer.click();
+    const purchase = page.waitForResponse('**/laender/sveedi/freischalten');
+    await dialog.getByRole('button', { name: 'Für 25 Baxx freischalten' }).click();
+    expect((await purchase).status()).toBe(201);
+    await expect(map).toHaveAttribute('data-places', /Kalskroona/, { timeout: 30_000 });
+    await ready(page, '[data-maddraxiversum-map]');
+    await expect(offer).toHaveCount(0);
+    expect(await countPlaces()).toBe(45);
+    await page.setViewportSize({ width: 390, height: 840 });
+    await page.goto('/belohnungen');
+    await table.getByRole('button', { name: 'Freischalten für Suizza' }).click();
+    await expect(table.getByText('Freigeschaltet', { exact: true })).toHaveCount(3);
+    await page.context().clearCookies();
+    await login(page, email);
+    await page.goto('/maddraxiversum');
+    await ready(page, '[data-maddraxiversum-map]');
+    expect(await countPlaces()).toBe(50);
+    const state = await map.evaluate(element => ({
+        balance: JSON.parse(element.dataset.countryWallet).availableBaxx,
+        countries: JSON.parse(element.dataset.countryOffers).map(offer => offer.country),
+    }));
+    expect(state).toEqual({ balance: 0, countries: ['doyzland', 'beljeq', 'fraace', 'britana'] });
+    const button = map.locator('.country-unlock').first();
+    await expect(button).toBeVisible();
+    await button.click();
+    const choice = dialog.locator('[data-country-list] button').first();
+    if (await choice.isVisible()) await choice.click();
+    await expect(dialog).toContainText('Dir fehlen noch');
+    await expect(dialog.locator('[data-country-confirm]')).toBeHidden();
+});
+
+test('admin world view hides offers and a price change requires a fresh confirmation', async ({ page }) => {
+    test.setTimeout(120_000);
+    await page.setViewportSize({ width: 1440, height: 1000 });
+    await login(page, fixture('country-admin').email);
+    await page.goto('/maddraxiversum');
+    await ready(page, '[data-maddraxiversum-map]');
+    const fog = page.getByRole('checkbox', { name: 'Kartennebel' });
+    const buttons = page.locator('#map .country-unlock');
+    await expect(buttons.first()).toBeVisible();
+    await fog.uncheck();
+    await expect(buttons).toHaveCount(0);
+    await fog.check();
+    await page.getByRole('button', { name: 'Beljeq für 10 Baxx freischalten' }).click();
+    const dialog = page.locator('[data-country-dialog]');
+    const editor = await page.context().newPage();
+    await editor.goto('/belohnungen/admin', { timeout: 60_000 });
+    const setPrice = async (before, after) => {
+        await editor.getByRole('button', { name: `Beljeq · ${before} Baxx` }).click();
+        await editor.locator('input[wire\\:model="rewardCostBaxx"]').fill(String(after));
+        await editor.locator('[wire\\:click="saveReward"]').click();
+        await expect(editor.getByRole('button', { name: `Beljeq · ${after} Baxx` })).toBeVisible();
+    };
+    await setPrice(10, 15);
+    try {
+        const response = page.waitForResponse('**/laender/beljeq/freischalten');
+        await dialog.getByRole('button', { name: 'Für 10 Baxx freischalten' }).click();
+        expect((await response).status()).toBe(422);
+        await expect(dialog.getByRole('alert')).toContainText('Preis hat sich auf 15 Baxx geändert');
+        await expect(dialog).toContainText('45 Baxx. Danach bleiben 30 Baxx.');
+        await dialog.getByRole('button', { name: 'Abbrechen' }).click();
+        await expect(page.getByRole('button', { name: 'Beljeq für 15 Baxx freischalten' })).toBeVisible();
+    } finally {
+        await setPrice(15, 10);
+        await editor.close();
+    }
+});
+
 test('ordinary pages and locked feature pages exclude heavy modules', async ({ page }) => {
     const scripts = [];
     page.on('request', request => { if (request.resourceType() === 'script') scripts.push(request.url()); });

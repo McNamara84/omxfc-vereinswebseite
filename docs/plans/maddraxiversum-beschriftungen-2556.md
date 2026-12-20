@@ -62,9 +62,9 @@ Der Browser probiert die Anker der Reihe nach. Beim Verschieben kann die Beschri
 
 Liegt das Rechteck aus Anker und Schrift samt Sicherheitsrand vollständig innerhalb einer aufgedeckten Region, kann der Server die Beschriftung direkt freigeben. Dafür prüft er, ob auch mit einem zusätzlichen Pixel für Rundungen keine Kante der Kontur in dieses Rechteck reichen kann. An möglichen Grenzübertritten entscheidet wie bei den Kartenkacheln die vierfach aufgelöste Nebelmaske.
 
-Laravel speichert den gefilterten Katalog für alle berechtigten Nutzer gemeinsam für höchstens sieben Tage. Der Server prüft den Kartenzugang bei jedem Abruf. Die vollständige Weltansicht für Admins verwendet diesen Cache nicht. Beide HTTP-Antworten bleiben privat und tragen `Cache-Control: private, no-store`.
+Bei Beschriftungen mit `region` muss das zugehörige [Land](../maddraxiversum-laender.md) freigeschaltet sein, auch wenn der Anker auf dem Wasser oder in einem anderen Land liegt. Laravel speichert den gefilterten Katalog für höchstens sieben Tage je Gebietskombination. Der Server prüft den Kartenzugang bei jedem Abruf. Die vollständige Weltansicht für Admins verwendet diesen Cache nicht. Beide HTTP-Antworten bleiben privat und tragen `Cache-Control: private, no-store`.
 
-Der Cache-Schlüssel berücksichtigt den Inhalt von `labels.json`, alle in `MaddraxiversumFog::REGION_NAMES` aufgeführten Nebeldateien und den Rand `LABEL_MARGIN`. Bei Änderungen berechnet der Server den Katalog beim nächsten Abruf neu. Dafür ist kein manuelles Leeren des Caches nötig. Bei Änderungen der Berechnungsregeln, etwa der Formel für die Texthöhe, die Versionsnummer in `maddraxiversum.labels.fog.v3` im Controller erhöhen.
+Der Cache-Schlüssel berücksichtigt den Inhalt von `labels.json`, die freigeschalteten Länder, ihre Umrisse, die Meeresflächen, den Index mit den Prüfsummen der Küstenmaske und den Rand `LABEL_MARGIN`. Bei Änderungen berechnet der Server den Katalog beim nächsten Abruf neu. Dafür ist kein manuelles Leeren des Caches nötig. Bei Änderungen der Berechnungsregeln, etwa der Formel für die Texthöhe, die Versionsnummer in `maddraxiversum.labels.fog.v4` im Controller erhöhen.
 
 ## Einen Namen pflegen
 

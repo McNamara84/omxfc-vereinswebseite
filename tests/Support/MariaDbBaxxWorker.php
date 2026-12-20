@@ -8,11 +8,13 @@ use App\Actions\Reviews\RecordReview;
 use App\Actions\Todos\TodoWorkflow;
 use App\Enums\TourAssignmentSource;
 use App\Models\Fanfiction;
+use App\Models\Reward;
 use App\Models\TourAssignment;
 use App\Models\User;
 use App\Services\Baxx\BaxxSpecialOfferManager;
 use App\Services\MembersTeamMembershipLock;
 use App\Services\MissionCompletionService;
+use App\Services\RewardService;
 use App\Services\TourAssignmentService;
 use Illuminate\Contracts\Console\Kernel;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
@@ -44,6 +46,7 @@ try {
             'profile-revoke' => app(MembersTeamMembershipLock::class)->run([$user->id], fn ($memberships) => $memberships->team->users()->detach($user->id)),
             'assign', 'verify', 'delete' => app(TodoWorkflow::class)->{$operation}($user, (int) $targetId),
             'review' => app(RecordReview::class)->execute($user, $user->current_team_id, (int) $targetId, ['title' => 'Parallel', 'content' => 'Inhalt']),
+            'purchase-country' => app(RewardService::class)->purchaseReward($user, Reward::findOrFail((int) $targetId), 20),
             'mission' => app(MissionCompletionService::class)->status($user),
             'publish' => app(PublishFanfiction::class)->execute(Fanfiction::findOrFail((int) $targetId)),
             'offer' => app(BaxxSpecialOfferManager::class)->save($user, 'rezension', [

@@ -79,8 +79,13 @@
                     <x-badge :value="count($categoryRewards) . ' Features'" class="badge-ghost" icon="o-squares-2x2" />
                 </div>
 
+                @php($mapRewards = collect($categoryRewards)->where('map_order', '!==', false)->sortBy('map_order'))
+                @if($mapRewards->isNotEmpty())
+                    @include('livewire.partials.maddraxiversum-rewards')
+                @endif
                 <div class="mb-6 grid grid-cols-1 gap-4 md:grid-cols-2">
                     @foreach($categoryRewards as $reward)
+                        @continue($reward['map_order'] !== false)
                         <x-ui.panel class="{{ $reward['purchased'] ? 'border-l-4 border-success' : '' }}">
                             <div class="flex flex-col gap-3">
                                 <div class="flex items-start justify-between gap-4">

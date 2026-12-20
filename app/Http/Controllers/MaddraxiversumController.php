@@ -6,11 +6,13 @@ use App\Data\WebsiteFeedback\WebsiteFeedbackData;
 use App\Enums\Role;
 use App\Enums\WebsiteFeedbackCategory;
 use App\Models\Mission;
+use App\Models\Reward;
 use App\Models\User;
 use App\Services\Maddraxikon\MaddraxikonApiClient;
+use App\Services\MaddraxiversumAccess;
 use App\Services\MaddraxiversumBaxxService;
 use App\Services\MissionCompletionService;
-use App\Services\TeamPointService;
+use App\Services\RewardService;
 use App\Services\WebsiteFeedback\FeedbackDeliveryService;
 use App\Services\WebsiteFeedback\FeedbackRecipientResolver;
 use App\Services\WebsiteFeedback\FeedbackSubmissionThrottle;
@@ -25,7 +27,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\File;
-use Illuminate\View\View;
+use Illuminate\Validation\ValidationException;
 use Symfony\Component\HttpFoundation\Response;
 
 class MaddraxiversumController extends Controller
@@ -38,36 +40,52 @@ class MaddraxiversumController extends Controller
     private const int SEA_ZOOM = 9;
 
     public function __construct(
-        private readonly TeamPointService $teamPointService,
+        private readonly RewardService $rewards,
         private readonly MaddraxiversumBaxxService $maddraxiversumBaxxService,
         private readonly MapFeedbackLink $feedbackLink,
     ) {}
 
-    private function canViewMap(User $user): bool
+    public function index(Request $request): Response
     {
-        return $user->hasRole(Role::Ehrenmitglied) || $user->hasUnlockedReward('maddraxiversum');
-    }
-
-    public function index(Request $request, MaddraxiversumPlaces $places): View
-    {
-        /** @var User $user */
         $user = $request->user();
         $review = $this->feedbackLink->position($request);
-        $showMap = $review !== null || $this->canViewMap($user);
+        $access = MaddraxiversumAccess::forUser($user);
+        $showMap = $review !== null || $access->hasAccess;
         $canRevealWorld = $review === null ? $user->hasRole(Role::Admin) : ! $review['fog'];
 
-        return view('maddraxiversum.index', [
+        return response()->view('maddraxiversum.index', [
             'showMap' => $showMap,
             'review' => $review,
             'reviewQuery' => $review === null ? '' : '?'.http_build_query(['review' => $request->query('review')]),
-            'places' => $showMap ? $places->catalog($canRevealWorld) : [],
+            'places' => $showMap ? (new MaddraxiversumPlaces($access->fog()))->catalog($canRevealWorld) : [],
+            'offers' => $review === null && $showMap ? $access->offers() : [],
+            'baseReward' => $showMap ? null : Reward::active()->where('slug', MaddraxiversumAccess::BASE)->first(),
+            'wallet' => $review === null ? $this->rewards->getWalletState($user) : null,
             'maxZoom' => self::MAX_ZOOM,
             'worldZoom' => self::WORLD_ZOOM,
             'seaZoom' => self::SEA_ZOOM,
             'canRevealWorld' => $canRevealWorld,
-            'userPoints' => $this->teamPointService->getUserPoints($user),
             'rewardConfiguration' => $this->maddraxiversumBaxxService->getMemberConfiguration(),
-        ]);
+        ], 200, ['Cache-Control' => 'private, no-store']);
+    }
+
+    public function purchaseCountry(Request $request, string $country): JsonResponse
+    {
+        abort_if($request->has('review'), 403);
+        $data = $request->validate(['cost' => ['required', 'integer', 'min:1']]);
+        $reward = Reward::where('slug', MaddraxiversumAccess::slug($country))->firstOrFail();
+        $user = $request->user();
+        try {
+            $purchase = $this->rewards->purchaseReward($user, $reward, (int) $data['cost']);
+        } catch (ValidationException $exception) {
+            return response()->json([
+                'message' => collect($exception->errors())->flatten()->first(),
+                'offers' => MaddraxiversumAccess::forUser($user)->offers(),
+                'wallet' => $this->rewards->getWalletState($user),
+            ], 422, ['Cache-Control' => 'private, no-store']);
+        }
+
+        return response()->json(['cost' => $purchase->cost_baxx], 201, ['Cache-Control' => 'private, no-store']);
     }
 
     public function feedback(
@@ -78,7 +96,7 @@ class MaddraxiversumController extends Controller
     ): JsonResponse {
         /** @var User $user */
         $user = $request->user();
-        abort_unless($this->canViewMap($user), 403);
+        abort_unless(MaddraxiversumAccess::forUser($user)->hasAccess, 403);
 
         $data = $request->validate([
             'lat' => ['required', 'numeric', 'between:-90,90'],
@@ -128,24 +146,24 @@ class MaddraxiversumController extends Controller
         return response()->json(['sent' => true]);
     }
 
-    private function authorizeLayer(Request $request, string $layer): void
+    private function authorizeLayer(Request $request, string $layer): MaddraxiversumFog
     {
         $review = $this->feedbackLink->position($request);
+        $user = $request->user();
+        $access = MaddraxiversumAccess::forUser($user);
         if ($review !== null) {
             abort_unless($layer === ($review['fog'] ? 'ittalya' : 'welt'), 403);
-
-            return;
+        } else {
+            abort_unless($access->hasAccess, 403);
+            abort_if($layer === 'welt' && ! $user->hasRole(Role::Admin), 403);
         }
 
-        $user = $request->user();
-        abort_unless($this->canViewMap($user), 403);
-        abort_if($layer === 'welt' && ! $user->hasRole(Role::Admin), 403);
+        return $access->fog();
     }
 
-    public function labels(Request $request, MaddraxiversumFog $fog, string $layer): JsonResponse
+    public function labels(Request $request, string $layer): JsonResponse
     {
-        $this->authorizeLayer($request, $layer);
-
+        $fog = $this->authorizeLayer($request, $layer);
         $catalog = File::get(resource_path('maps/maddraxiversum/labels.json'));
         if ($layer === 'welt') {
             $levels = $this->labelLevels($catalog);
@@ -153,7 +171,7 @@ class MaddraxiversumController extends Controller
             // Nur die gefilterten Daten teilen. Bei Regeländerungen die Schlüsselversion erhöhen.
             $digest = hash('sha256', $catalog.$fog->fingerprint());
             $levels = Cache::remember(
-                'maddraxiversum.labels.fog.v3.'.MaddraxiversumFog::LABEL_MARGIN.'.'.$digest,
+                'maddraxiversum.labels.fog.v4.'.MaddraxiversumFog::LABEL_MARGIN.'.'.$digest,
                 now()->addWeek(),
                 fn (): array => $this->labelLevels($catalog, $fog),
             );
@@ -170,6 +188,10 @@ class MaddraxiversumController extends Controller
         $levels = [];
         foreach (json_decode($catalog, true, flags: JSON_THROW_ON_ERROR) as $zoom => $labels) {
             foreach ($labels as $label) {
+                if ($fog && isset($label['region']) && ! $fog->allows($label['region'])) {
+                    continue;
+                }
+                unset($label['region']);
                 // Im Nebel nur den westlichen, kompakten Anker des Eisgebirges ausliefern.
                 if (isset($label['compact'])) {
                     $compact = array_replace($label, $label['compact']);
@@ -240,17 +262,21 @@ class MaddraxiversumController extends Controller
         return $label;
     }
 
-    public function journeys(Request $request, MaddraxiversumFog $fog, string $layer): JsonResponse
+    public function journeys(Request $request, string $layer): JsonResponse
     {
-        $this->authorizeLayer($request, $layer);
+        $fog = $this->authorizeLayer($request, $layer);
         $catalog = File::get(resource_path('maps/maddraxiversum/journeys.json'));
         if ($layer === 'welt') {
             $data = json_decode($catalog, true, flags: JSON_THROW_ON_ERROR);
             unset($data['fogDescriptions']);
+            foreach ($data['books'] as &$book) {
+                unset($book['region']);
+            }
+            unset($book);
         } else {
             $digest = hash('sha256', $catalog.$fog->fingerprint());
             $data = Cache::remember(
-                'maddraxiversum.journeys.fog.v3.'.$digest,
+                'maddraxiversum.journeys.fog.v4.'.$digest,
                 now()->addWeek(),
                 fn (): array => $this->visibleJourneys($catalog, $fog),
             );
@@ -265,10 +291,16 @@ class MaddraxiversumController extends Controller
         $books = [];
         foreach ($data['books'] as $book) {
             // Für Romane ohne Bodenposition lässt sich keine Freigabe feststellen.
-            if (isset($book['point']) && $fog->contains(...$book['point'])) {
-                // Auch am sichtbaren Schauplatz kann der Bericht verdeckte Reiseziele nennen.
-                $books[] = array_replace($book, $data['fogDescriptions'][$book['number']] ?? []);
+            if (! isset($book['point']) || ! $fog->allows($book['region'] ?? 'world') || ! $fog->contains(...$book['point'])) {
+                continue;
             }
+
+            // Ein sichtbarer Romanpunkt kann von Zielen in anderen Ländern erzählen.
+            $replacement = $data['fogDescriptions'][$book['number']] ?? [];
+            $requires = $replacement['requires'] ?? [];
+            unset($book['region'], $replacement['requires']);
+            $books[] = $requires && array_all($requires, $fog->allows(...))
+                ? $book : array_replace($book, $replacement);
         }
         $visible = array_column($books, 'number');
         $legs = [];
@@ -286,9 +318,9 @@ class MaddraxiversumController extends Controller
         return ['cycles' => $data['cycles'], 'books' => $books, 'legs' => $legs];
     }
 
-    public function tile(Request $request, MaddraxiversumFog $fog, string $layer, int $z, int $x, int $y): Response
+    public function tile(Request $request, string $layer, int $z, int $x, int $y): Response
     {
-        $this->authorizeLayer($request, $layer);
+        $fog = $this->authorizeLayer($request, $layer);
         abort_if($z > self::MAX_ZOOM || $x >= (1 << $z) || $y >= (1 << $z), 404);
 
         $headers = ['Content-Type' => 'image/png', 'Cache-Control' => 'private, no-store'];
@@ -358,11 +390,14 @@ class MaddraxiversumController extends Controller
         return $tile;
     }
 
-    public function getCities(Request $request, MaddraxiversumFog $fog, MaddraxikonApiClient $wiki): JsonResponse
+    public function getCities(Request $request, MaddraxikonApiClient $wiki): JsonResponse
     {
         $user = $request->user();
         $review = $this->feedbackLink->position($request);
-        abort_unless($review !== null || $this->canViewMap($user), 403);
+        $access = MaddraxiversumAccess::forUser($user);
+        abort_unless($review !== null || $access->hasAccess, 403);
+        $fog = $access->fog();
+        $places = new MaddraxiversumPlaces($fog);
         $canRevealWorld = $review === null ? $user->hasRole(Role::Admin) : ! $review['fog'];
 
         $cities = [];
@@ -372,7 +407,7 @@ class MaddraxiversumController extends Controller
                 continue;
             }
 
-            $city['visibleWithFog'] = $fog->contains((float) $point['lat'], (float) $point['lon']);
+            $city['visibleWithFog'] = $places->revealsCity($name, (float) $point['lat'], (float) $point['lon']);
             if ($city['visibleWithFog'] || $canRevealWorld) {
                 $cities[$name] = $city;
             }

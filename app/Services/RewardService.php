@@ -84,7 +84,7 @@ class RewardService
      *
      * @throws ValidationException
      */
-    public function purchaseReward(User $user, Reward $reward): RewardPurchase
+    public function purchaseReward(User $user, Reward $reward, ?int $confirmedCost = null): RewardPurchase
     {
         if (! $reward->is_active) {
             throw ValidationException::withMessages([
@@ -92,16 +92,24 @@ class RewardService
             ]);
         }
 
-        return DB::transaction(function () use ($user, $reward) {
+        return DB::transaction(function () use ($user, $reward, $confirmedCost) {
             // A user row exists even before their first purchase. Serialize all
             // wallet spending before reading purchases or the available balance.
             $user = User::query()->lockForUpdate()->findOrFail($user->id);
-            $reward = Reward::query()->findOrFail($reward->id);
+            $reward = Reward::query()->lockForUpdate()->findOrFail($reward->id);
             if (! $reward->is_active) {
                 throw ValidationException::withMessages(['reward' => 'Diese Belohnung ist derzeit nicht verfügbar.']);
             }
             if ($reward->slug === 'bildersuche') {
                 app(BildersucheAccessService::class)->assertPurchasable($user);
+            }
+            if (in_array($reward->slug, MaddraxiversumAccess::slugs(), true)) {
+                MaddraxiversumAccess::forUser($user)->assertPurchasable($reward->slug);
+                if ($confirmedCost !== null && $reward->cost_baxx !== $confirmedCost) {
+                    throw ValidationException::withMessages([
+                        'reward' => "Der Preis hat sich auf {$reward->cost_baxx} Baxx geändert. Bitte bestätige den Kauf erneut.",
+                    ]);
+                }
             }
 
             $existingPurchase = RewardPurchase::where('user_id', $user->id)

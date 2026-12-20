@@ -2,6 +2,7 @@
 
 namespace App\Livewire;
 
+use App\Enums\Role;
 use App\Models\BaxxEarningRule;
 use App\Models\Download;
 use App\Models\MaddraxikonRewardEvent;
@@ -157,6 +158,11 @@ class BelohnungenAdmin extends Component
 
     // --- Reward → Download link ---
     public ?int $rewardDownloadId = null;
+
+    public function boot(): void
+    {
+        abort_unless(Auth::user()?->hasRole(Role::Admin), 403);
+    }
 
     #[Computed]
     public function rewards(): \Illuminate\Database\Eloquent\Collection

@@ -9,6 +9,11 @@
                              data-max-zoom="{{ $maxZoom }}"
                              data-world-zoom="{{ $worldZoom }}"
                              data-sea-zoom="{{ $seaZoom }}"
+                             @if ($offers)
+                                 data-country-offers="{{ json_encode($offers, JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE) }}"
+                                 data-country-purchase="{{ route('maddraxiversum.purchase', '__country__') }}"
+                                 data-country-wallet="{{ json_encode(['availableBaxx' => $wallet['availableBaxx'], 'warning' => $wallet['warning']], JSON_THROW_ON_ERROR) }}"
+                             @endif
                              @if ($review !== null)
                                  data-feedback-position="{{ json_encode($review, JSON_THROW_ON_ERROR) }}"
                                  data-wiki-cities-url="{{ url('maddraxikon-staedte').$reviewQuery }}"
@@ -24,11 +29,19 @@
                              class="isolate w-full flex-grow border border-base-content/10 rounded" style="background-color: black"></div>
                         @include('maddraxiversum.journeys')
                         @include('maddraxiversum.feedback')
+                        @if ($offers)
+                            @include('maddraxiversum.countries')
+                        @endif
                     @else
                         <div class="bg-warning/10 border-l-4 border-warning text-warning-content p-4">
                             <p class="font-bold">Zugriff eingeschränkt</p>
                             <p>Du musst diese Belohnung zuerst im Bereich <a href="/belohnungen" class="underline font-semibold">Belohnungen einlösen</a> freischalten.</p>
-                            <p>Du hast aktuell {{ $userPoints }} Baxx gesammelt.</p>
+                            @if ($baseReward)
+                                <p>{{ $baseReward->description }} Der Grundzugang kostet {{ $baseReward->cost_baxx }} Baxx.</p>
+                            @else
+                                <p>Der Grundzugang ist zurzeit nicht erhältlich.</p>
+                            @endif
+                            <p>{{ $wallet['warning'] ?? ('Du hast aktuell '.$wallet['availableBaxx'].' Baxx verfügbar.') }}</p>
 
                             @if(($rewardConfiguration['effective_rule']['is_active'] ?? false) && ($rewardConfiguration['effective_rule']['points'] ?? 0) > 0)
                                 <p class="mt-3 text-sm">

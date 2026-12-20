@@ -76,8 +76,8 @@ return [
         ],
         [
             'title' => 'Maddraxiversum',
-            'description' => 'Exklusiver Beta-Zugang zur interaktiven Karte der Erde im Maddraxiversum, erstellt durch die AG MAPDRAX.',
-            'points' => 9,
+            'description' => 'Zugang zur Karte mit Ittalya, den Wasserflächen der Alanta-See und ihrer Randmeere sowie den Unterwasserorten.',
+            'points' => 100,
         ],
         [
             'title' => 'Statistik - TOP MADDRAX-Charaktere',

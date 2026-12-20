@@ -17,10 +17,13 @@ class RewardSeeder extends Seeder
     {
         $rewards = config('rewards.legacy', []);
 
-        $sortOrder = 0;
-        foreach ($rewards as $reward) {
+        foreach ($rewards as $sortOrder => $reward) {
             $title = $reward['title'];
             $slug = Str::slug($title);
+            // Die Migration verwaltet das Kartenangebot. Adminänderungen beim Seeden bewahren.
+            if ($slug === 'maddraxiversum' && Reward::where('slug', $slug)->exists()) {
+                continue;
+            }
             $category = $this->deriveCategory($title);
 
             // Statistik- und Kompendium-Legacy-Rewards werden per Migration mit
@@ -35,7 +38,7 @@ class RewardSeeder extends Seeder
                     'category' => $category,
                     'cost_baxx' => $reward['points'],
                     'is_active' => $isActive,
-                    'sort_order' => $sortOrder++,
+                    'sort_order' => $sortOrder,
                 ]
             );
         }

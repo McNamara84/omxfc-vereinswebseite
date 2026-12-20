@@ -9,6 +9,7 @@ use App\Models\BaxxEarningRule;
 use App\Models\MaddraxiversumBaxxSpecialOffer;
 use App\Models\Reward;
 use App\Models\UserPoint;
+use App\Services\MaddraxiversumAccess;
 use App\Services\RewardService;
 use App\Services\WebsiteFeedback\FeedbackDeliveryService;
 use App\Services\WebsiteFeedback\FeedbackRecipientResolver;
@@ -138,6 +139,7 @@ test('a map feedback link grants its recipients only the reported layer without 
     $this->actingAs($recipient)->get('/maddraxiversum')->assertViewHas('showMap', false);
     $this->get($url)->assertOk()->assertViewHas('review', $position)->assertViewHas('showMap', true)
         ->assertSee('data-feedback-position')->assertDontSee('data-map-feedback')->assertDontSee('data-world-tile-url')
+        ->assertDontSee('data-country-offers')->assertDontSee('data-country-dialog')->assertDontSee('Züri')
         ->assertSee(route('maddraxiversum.labels', 'ittalya').$query, false);
     $this->get('/maddraxiversum/karte/ittalya/0/0/0'.$query)->assertOk();
     $this->getJson(route('maddraxiversum.labels', 'ittalya').$query)->assertOk();
@@ -145,6 +147,7 @@ test('a map feedback link grants its recipients only the reported layer without 
     $this->get('/maddraxiversum/karte/welt/0/0/0'.$query)->assertForbidden();
     $this->get('/maddraxiversum/karte/ittalya/0/0/0')->assertForbidden();
     $this->postJson(route('maddraxiversum.feedback').$query, $position)->assertForbidden();
+    $this->postJson(route('maddraxiversum.purchase', 'sveedi').$query, ['cost' => 25])->assertForbidden();
     $this->get('/maddraxiversum?review=invalid')->assertForbidden();
     $this->actingAs($this->actingMember('Kassenwart'))->get($url)->assertForbidden();
     $this->get('/maddraxiversum/karte/ittalya/0/0/0'.$query)->assertForbidden();
@@ -210,9 +213,10 @@ test('index shows map when user has unlocked reward', function (): void {
 });
 
 test('each mapped place has one marker and safe label positions at every detail zoom', function (): void {
-    $fog = new MaddraxiversumFog;
+    $fog = new MaddraxiversumFog(array_keys(MaddraxiversumAccess::COUNTRIES));
     $service = new MaddraxiversumPlaces($fog);
-    $places = collect($service->catalog(false));
+    $places = collect($service->catalog(true));
+    expect($places->where('visibleWithFog', true))->toHaveCount(172);
     expect($places)->toHaveCount(200)
         ->and($places->unique('name'))->toHaveCount(200)
         ->and($places->countBy('type')->all())->toMatchArray([
@@ -276,7 +280,9 @@ test('each mapped place has one marker and safe label positions at every detail 
             ->and($place['source'])->not->toBeEmpty()
             ->and(array_keys($place['layouts']))->toBe(range($place['minZoom'], 12));
         foreach ($place['layouts'] as $zoom => $layout) {
-            if ($place['name'] === 'Neu-Martok’shimre' && $zoom === 8) {
+            if (! $place['visibleWithFog']) {
+                expect($layout['fogAnchors'])->toBe([]);
+            } elseif ($place['name'] === 'Neu-Martok’shimre' && $zoom <= 9) {
                 // Im schmalen Flusslauf passt bei aktivem Nebel zunächst nur der Marker.
                 expect($layout)->toHaveKey('fogAnchors', [])
                     ->and($place['visibleWithFog'])->toBeTrue();
@@ -333,7 +339,7 @@ test('each detail catalogue covers every zoom through 12 and references private 
 })->with(['ittalya', 'suizza', 'doyzland', 'beljeq', 'fraace', 'britana', 'alanta', 'sveedi']);
 
 test('all six detail levels return the right 256 pixel crop under the fog', function (string $region, array $samples): void {
-    $this->actingAs($this->actingMember('Ehrenmitglied'));
+    $this->actingAs($this->unlockedMapMember(isset(MaddraxiversumAccess::COUNTRIES[$region]) ? [$region] : []));
     foreach ($samples as [$z, $x, $y, $u, $v]) {
         $response = $this->get("/maddraxiversum/karte/ittalya/{$z}/{$x}/{$y}")->assertOk()
             ->assertHeader('Content-Type', 'image/png');
@@ -341,6 +347,12 @@ test('all six detail levels return the right 256 pixel crop under the fog', func
         $tile = imagecreatefromstring($response->streamedContent());
         $block = imagecreatefromwebp(resource_path("maps/maddraxiversum/{$region}/{$z}/".intdiv($x, 4).'/'.intdiv($y, 4).'.webp'));
         $pixel = imagecolorat($tile, $u, $v);
+        // Jamaika, Bornholm, Eluu und die französische Seite des Kleinen Meers.
+        if (in_array([$z, $x], [[12, 1174], [12, 2218], [12, 2228], [12, 2122]], true)) {
+            expect($pixel)->toBe(0);
+
+            continue;
+        }
         expect([imagesx($tile), imagesy($tile)])->toBe([256, 256])
             ->and($pixel)->toBeGreaterThan(0)->toBeLessThan(1 << 24)
             ->and($pixel)->toBe(imagecolorat($block, ($x % 4) * 256 + $u, ($y % 4) * 256 + $v));
@@ -542,7 +554,14 @@ test('fog omits unlocated novels and keeps the crossing of the date line out of 
         ->assertDontSee('Amarillo')->assertDontSee('Sibirische Taiga');
 
     $books = collect($response->json('books'))->whereIn('cycle', [3, 4]);
-    expect($books->pluck('number')->all())->toBe([50, 74, 93, 95, 96, 97, 98, 99]);
+    expect($books->pluck('number')->all())->toBe([98]);
+    $response->assertDontSee('Leeds')->assertDontSee('Amerdaam');
+    $more = $this->actingAs($this->unlockedMapMember())->getJson(route('maddraxiversum.journeys', 'ittalya'))->assertOk();
+    expect(collect($more->json('books'))->where('cycle', 1)->pluck('number')->all())->toBe(range(1, 24))
+        ->and(collect($more->json('books'))->whereIn('cycle', [3, 4])->pluck('number')->all())
+        ->toBe([74, 93, 95, 97, 98, 99]);
+    $map = $this->get('/maddraxiversum')->assertOk()->assertDontSee('data-country-offers')->assertDontSee('data-country-dialog');
+    expect($map->viewData('places'))->toHaveCount(172)->and($map->viewData('offers'))->toBe([]);
     foreach (collect($response->json('legs'))->where('cycle', 3) as $leg) {
         expect($leg)->not->toHaveKey('book')
             ->and(max(array_column($leg['path'], 0)))->toBeLessThan(39);
@@ -556,12 +575,13 @@ test('fog filters journeys and the novel list before sharing the catalogue', fun
     $route = $this->getJson($url.'?nebel=aus')->assertOk()->assertDontSee('Las Vegas')->assertDontSee('Amarillo')
         ->assertDontSee('Waashton')->assertDontSee('Kennedy Center')->assertJsonMissingPath('fogDescriptions');
     $books = array_column($route->json('books'), null, 'number');
-    foreach ([32, 33, 35, 38] as $number) {
+    foreach ([32, 33] as $number) {
         expect($books[$number]['body'])->not->toBeEmpty();
     }
-    expect($books[38]['sub'])->toBe('Wiedersehen im Bunker')
+    $route->assertDontSee('Caalaj')->assertDontSee('Plymeth')->assertDontSee('Amerdaam');
+    expect(array_keys($books))->toBe([1, 2, 3, 4, 5, 16, 23, 32, 33, 98])
         ->and($route->headers->get('Cache-Control'))->toContain('private', 'no-store')
-        ->and(array_column($route->json('books'), 'number'))->toContain(21, 22, 23, 24, 38)->not->toContain(42, 46, 49);
+        ->and(array_column($route->json('books'), 'number'))->not->toContain(21, 22, 24, 35, 38, 42, 46, 49);
     $hits = 0;
     Event::listen(CacheHit::class, static function (CacheHit $event) use (&$hits): void {
         if (str_starts_with($event->key, 'maddraxiversum.journeys.fog.')) {
@@ -573,7 +593,7 @@ test('fog filters journeys and the novel list before sharing the catalogue', fun
 });
 
 test('the MX 14 bunker stage crosses the shared Doyzland and Beljeq border intact', function (): void {
-    $this->actingAs($this->actingMember('Ehrenmitglied'));
+    $this->actingAs($this->unlockedMapMember(['fraace', 'doyzland', 'beljeq']));
     $legs = $this->getJson(route('maddraxiversum.journeys', 'ittalya'))->assertOk()->json('legs');
     $stage = collect($legs)->sole('title', 'Zu Fuß zum Bunker');
     expect($stage['book'])->toBe(14)
@@ -584,7 +604,7 @@ test('the MX 14 bunker stage crosses the shared Doyzland and Beljeq border intac
 test('changing a journey or a fog polygon invalidates the filtered journeys and suppresses partial reports', function (): void {
     $this->actingAs($this->actingMember('Ehrenmitglied'));
     $url = route('maddraxiversum.journeys', 'ittalya');
-    $data = '{"cycles":[],"books":[{"number":1,"point":[0,-150]}],"legs":[{"book":1,"cycle":1,"who":"both","mode":"air","title":"Flug","path":[[0,-150],[0,-149]]}]}';
+    $data = '{"cycles":[],"books":[{"number":1,"point":[0,-150],"region":"sea"}],"legs":[{"book":1,"cycle":1,"who":"both","mode":"air","title":"Flug","path":[[0,-150],[0,-149]]}]}';
     $updated = str_replace('Flug', 'Reise', $data);
     $polygon = '{"test":[[-152,-2],[-148,-2],[-148,2],[-152,2]]}';
     $files = File::partialMock();
@@ -675,17 +695,19 @@ test('the world label catalogue follows the approved zoom ranges and Meeraka sel
 });
 
 test('labels with fog must fit completely including their margins', function (): void {
-    $this->actingAs($this->actingMember('Ehrenmitglied'));
+    $this->actingAs($this->unlockedMapMember());
     $response = $this->getJson('/maddraxiversum/karte/ittalya/beschriftungen?nebel=aus')->assertOk();
     expect($response->headers->get('Cache-Control'))->toContain('private', 'no-store');
     $levels = $response->json('levels');
     expect($response->json('margin'))->toBe(5)
-        ->and(array_column($levels[1], 'name'))->toBe(['Alanta-See'])
+        ->and($levels)->not->toHaveKey(1)
+        ->and(array_column($levels[2], 'name'))->toBe(['Alanta-See'])
         ->and(array_column($levels[5], 'name'))->toContain('Nordsee', 'Doyzland', 'Ittalya')
         ->and(array_column($levels[6], 'name'))->toContain('Beljeq', 'Suizza', 'Ärmelkanal', 'Apenninen', 'Vesuv', 'Lorly')
         ->and(array_column($levels[7], 'name'))->toContain('Saadina', 'Zilija', 'Vesuv', 'Doyzland', 'Beljeq', 'Nordsee', 'Kalter Sund', 'Ruupod')->not->toContain('Midmeer', 'Aadrya', 'Ostsee')
-        ->and(array_column($levels[7], 'name'))->toContain('Gomex-See', 'Karibik', 'Jamaika')
-        ->and(array_column($levels[12], 'name'))->toContain('Kalter Sund', 'Eluu-Insel', 'Königinneninsel', 'Doggarland', 'Keloid Island')
+        ->and(array_column($levels[7], 'name'))->toContain('Gomex-See', 'Karibik')->not->toContain('Jamaika')
+        ->and(array_column($levels[12], 'name'))->toContain('Kalter Sund', 'Königinneninsel')
+        ->not->toContain('Eluu-Insel', 'Doggarland', 'Keloid Island')
         ->and(array_column($levels[7], 'name'))->toContain('Fraace', 'Ärmelkanal', 'Alanta-See', 'Zentralmassiv', 'Vogesen')
         ->and($response->json('levels.8.*.name'))->toContain('Beljeq', 'Fraace')
         ->and(array_column($levels[9], 'name'))->toContain('Suizza', 'Eisgebirge', 'Zürichsee', 'Kleines Meer', 'Rhone', 'Kosikaa')
@@ -698,14 +720,14 @@ test('labels with fog must fit completely including their margins', function ():
     $mountains = array_column($levels[6], null, 'name');
     expect($mountains['Eisgebirge'])->toMatchArray(['size' => 15, 'angle' => -20])
         ->not->toHaveKey('compact')
-        ->and($mountains['Blue Mountain Peak']['elevation'])->toBe('2.256 m');
+        ->and($mountains)->not->toHaveKey('Blue Mountain Peak');
     foreach ($levels as $labels) {
         expect(array_column($labels, 'kind'))->not->toContain('region', 'continent')
             ->and(array_column($labels, 'name'))->not->toContain('Calfoonien', 'Poolen', 'Skoothenland', 'Himalaya', 'Kilmaaro', 'Mount Everest');
     }
 
     $fog = new MaddraxiversumFog;
-    $atlantic = $levels[1][0];
+    $atlantic = $levels[2][0];
     expect($fog->contains($atlantic['lat'], $atlantic['lon']))->toBeTrue()
         ->and($fog->revealsLabel($atlantic['lat'], $atlantic['lon'], 1, 160, 15))->toBeFalse();
 });
@@ -842,7 +864,7 @@ test('a displaced place name must stay inside the fog boundary even when its anc
 });
 
 test('a strip of fog inside a label blocks it even if the centre and all four corners are clear', function (): void {
-    $fog = new MaddraxiversumFog;
+    $fog = new MaddraxiversumFog(array_keys(MaddraxiversumAccess::COUNTRIES));
     // Ein 100 × 36 Pixel großes Feld inklusive Rand über Beljeq und dem Rand von Neland.
     foreach ([51.53609, 50.56928] as $lat) {
         foreach ([1.93359, 6.28418] as $lon) {
@@ -855,116 +877,112 @@ test('a strip of fog inside a label blocks it even if the centre and all four co
 });
 
 test('the fog reveals the mapped regions and covers the surrounding map at every native zoom', function (): void {
-    $this->actingAs($this->actingMember('Ehrenmitglied'));
-    // Ab Zoom 4 die Pflanzenwälle prüfen, bei Parii auch beide Seiten der Kachelgrenzen.
+    $this->actingAs($this->unlockedMapMember());
+    // Je Kachel vollständig sichtbare, verdeckte und geglättete Küstenpixel.
+    // 6/34/19 enthält je einen Punkt auf allen dreizehn Schären sowie auf Eluu.
     foreach ([
-        ['0/0/0', [[108, 91], [136, 95], [134, 89], [134, 85], [129, 88], [131, 85], [126, 83], [125, 86], [140, 75], [130, 78]], [148, 84]],
-        ['1/0/0', [[216, 182], [253, 167], [251, 173]], [244, 165]],
-        ['1/1/0', [[17, 190], [12, 179], [13, 170], [3, 176], [6, 171], [25, 150], [5, 157]], [41, 169]],
-        ['2/1/1', [[176, 108], [250, 79], [247, 91]], [232, 75]],
-        ['2/2/1', [[35, 124], [24, 102], [27, 85], [6, 96], [12, 87], [51, 45], [10, 58]], [82, 82]],
-        ['3/3/2', [[96, 216], [245, 159], [238, 182]], [209, 151]],
-        ['3/4/2', [[70, 249], [48, 205], [54, 170], [13, 192], [24, 175], [102, 90], [20, 116]], [164, 164]],
-        ['3/4/3', [[51, 13], [76, 21]], [58, 31]],
+        ['0/0/0', [[108, 91], [134, 89], [134, 85], [129, 88], [126, 83], [140, 75], [130, 78]], [[148, 84]], [[136, 95], [131, 85], [125, 86]]],
+        ['1/0/0', [[216, 182], [253, 167], [251, 173]], [[244, 165]], []],
+        ['1/1/0', [[17, 190], [12, 179], [13, 170], [3, 176], [6, 171], [25, 150], [5, 157]], [[41, 169]], []],
+        ['2/1/1', [[176, 108], [250, 79], [247, 91]], [[232, 75]], []],
+        ['2/2/1', [[35, 124], [24, 102], [27, 85], [6, 96], [12, 87], [51, 45], [10, 58]], [[82, 82]], []],
+        ['3/3/2', [[96, 216], [245, 159], [238, 182]], [[209, 151]], []],
+        ['3/4/2', [[70, 249], [48, 205], [54, 170], [13, 192], [24, 175], [102, 90], [20, 116]], [[164, 164]], []],
+        ['3/4/3', [[51, 13], [76, 21]], [[58, 31]], []],
         // Vom Norden Sveedis bis zum Finnischen Meerbusen und zu den dänischen Inseln.
-        ['4/8/3', [[230, 216]], [15, 15]],
-        ['4/9/3', [[13, 230]], [15, 15]],
-        ['4/8/4', [[143, 250], [177, 248], [178, 250], [189, 236], [250, 51], [30, 146], [106, 212]], [15, 15]],
-        ['4/9/4', [[54, 168], [11, 216], [1, 190]], [0, 81]],
+        ['4/8/3', [[230, 216]], [[15, 15]], []],
+        ['4/9/3', [[13, 230]], [[15, 15]], []],
+        ['4/8/4', [[178, 250], [189, 236], [250, 51], [106, 212]], [[30, 146], [15, 15]], [[143, 250], [177, 248]]],
+        ['4/9/4', [[54, 168], [11, 216]], [[1, 190], [0, 81]], []],
         // Die Nordspitze Britanas reicht jeweils knapp über den oberen Kachelrand hinaus.
-        ['4/7/4', [[233, 255], [222, 187], [241, 159]], [207, 245]],
-        ['4/7/5', [[204, 137], [238, 157], [234, 63], [212, 66], [221, 109], [228, 118], [229, 119], [244, 21]], [176, 16]],
-        ['4/8/5', [[142, 242], [97, 154], [108, 85], [113, 43], [80, 88], [148, 62], [76, 102], [30, 130], [102, 234], [49, 94], [14, 57], [17, 90], [137, 2], [169, 12], [55, 66], [89, 31], [16, 82]], [144, 118]],
-        ['4/8/6', [[103, 26], [152, 42]], [136, 29]],
-        ['5/17/7', [[204, 177]], [15, 15]],
-        ['5/18/7', [[28, 204]], [15, 15]],
-        ['5/17/8', [[244, 103]], [15, 15]],
-        ['5/18/8', [[66, 84]], [0, 160]],
-        ['5/16/9', [[196, 199], [60, 36], [212, 168]], [15, 15]],
-        ['5/17/9', [[31, 245], [98, 240], [145, 81], [100, 244], [197, 66], [6, 168]], [15, 15]],
-        ['5/18/9', [[109, 80], [23, 177], [2, 124]], [15, 15]],
-        ['5/15/9', [[210, 255], [188, 118], [227, 63]], [159, 234]],
-        ['5/15/10', [[213, 230], [212, 127], [168, 132], [198, 237], [187, 218], [200, 236], [202, 238], [232, 43]], [48, 80]],
-        ['5/15/11', [[139, 16], [220, 58], [242, 136], [213, 3]], [80, 176]],
-        ['5/16/10', [[216, 171], [227, 87], [160, 192], [160, 215], [46, 255], [60, 255], [99, 188], [121, 188], [29, 114], [34, 181], [209, 35], [111, 132], [179, 63], [33, 165]], [144, 134]],
-        ['5/16/11', [[184, 128], [194, 52], [208, 43], [204, 212], [46, 0], [60, 0]], [240, 240]],
-        ['5/16/12', [[207, 52]], [112, 144]],
-        ['5/17/10', [[49, 126], [41, 58], [51, 118], [18, 5], [83, 25], [35, 7]], [143, 126]],
-        ['5/17/11', [[28, 228], [7, 26]], [152, 128]],
-        ['5/17/12', [[48, 84]], [17, 58]],
-        ['6/35/14', [[159, 209]], [15, 15]],
-        ['6/34/15', [[216, 217]], [15, 15]],
-        ['6/35/15', [[152, 99]], [15, 15]],
-        ['6/36/15', [[57, 160]], [15, 15]],
-        ['6/34/16', [[143, 142]], [15, 15]],
-        ['6/35/16', [[233, 206]], null], // Vollständig im freigelegten Gebiet.
-        ['6/36/16', [[127, 127]], [53, 7]],
-        ['6/34/17', [[128, 128]], [15, 15]],
-        ['6/35/17', [[128, 128]], [193, 152]],
-        ['6/36/17', [[29, 29]], [0, 63]],
+        ['4/7/4', [[233, 255]], [[241, 159], [207, 245]], [[222, 187]]],
+        ['4/7/5', [[204, 137], [238, 157], [234, 63], [212, 66], [221, 109], [244, 21]], [[176, 16]], [[228, 118], [229, 119]]],
+        ['4/8/5', [[142, 242], [97, 154], [108, 85], [113, 43], [80, 88], [148, 62], [76, 102], [30, 130], [102, 234], [49, 94], [14, 57], [17, 90]], [[169, 12], [144, 118]], [[137, 2], [55, 66], [89, 31], [16, 82]]],
+        ['4/8/6', [[103, 26], [152, 42]], [[136, 29]], []],
+        ['5/17/7', [[204, 177]], [[15, 15]], []],
+        ['5/18/7', [[28, 204]], [[15, 15]], []],
+        ['5/17/8', [[244, 103]], [[15, 15]], []],
+        ['5/18/8', [], [[0, 160]], [[66, 84]]],
+        ['5/16/9', [[196, 199], [212, 168]], [[60, 36], [15, 15]], []],
+        ['5/17/9', [[98, 240], [145, 81], [100, 244], [6, 168]], [[197, 66], [15, 15]], [[31, 245]]],
+        ['5/18/9', [[109, 80], [23, 177]], [[2, 124], [15, 15]], []],
+        ['5/15/9', [[210, 255], [188, 118]], [[227, 63], [159, 234]], []],
+        ['5/15/10', [[213, 230], [212, 127], [168, 132], [198, 237], [187, 218], [232, 43]], [[48, 80]], [[200, 236], [202, 238]]],
+        ['5/15/11', [[139, 16], [220, 58], [242, 136], [213, 3]], [[80, 176]], []],
+        ['5/16/10', [[216, 171], [227, 87], [160, 192], [160, 215], [46, 255], [60, 255], [99, 188], [121, 188], [29, 114], [34, 181], [209, 35]], [[179, 63], [144, 134]], [[111, 132], [33, 165]]],
+        ['5/16/11', [[184, 128], [194, 52], [208, 43], [204, 212], [46, 0], [60, 0]], [[240, 240]], []],
+        ['5/16/12', [[207, 52]], [[112, 144]], []],
+        ['5/17/10', [[49, 126], [41, 58], [51, 118], [35, 7]], [[18, 5], [83, 25], [143, 126]], []],
+        ['5/17/11', [[28, 228], [7, 26]], [[152, 128]], []],
+        ['5/17/12', [[48, 84]], [[17, 58]], []],
+        ['6/35/14', [[159, 209]], [[15, 15]], []],
+        ['6/34/15', [[216, 217]], [[15, 15]], []],
+        ['6/35/15', [[152, 99]], [[15, 15]], []],
+        ['6/36/15', [[57, 160]], [[15, 15]], []],
+        ['6/34/16', [[143, 142]], [[15, 15]], []],
+        ['6/35/16', [[233, 206]], [], []],
+        ['6/36/16', [[127, 127]], [[53, 7]], []],
+        ['6/34/17', [[128, 128]], [[15, 15]], []],
+        ['6/35/17', [[128, 128]], [[193, 152]], []],
+        ['6/36/17', [], [[0, 63]], [[29, 29]]],
         // Orkney, Shetland, Fair Isle, Foula, Doggarland und die Inseln vor Noorweje.
-        ['6/31/18', [[120, 237], [199, 127], [181, 191], [161, 138]], [176, 16]],
-        ['6/32/18', [[120, 72], [237, 142]], [128, 56]],
-        ['6/33/18', [[247, 236], [24, 140]], [15, 15]],
-        ['6/34/18', [[93, 247]], [15, 15]],
-        ['6/35/18', [[34, 162], [54, 210], [139, 133]], [204, 55]],
-        ['6/36/18', [[218, 161], [5, 249]], [15, 15]],
-        ['6/37/18', [[96, 152]], [15, 15]],
-        ['6/32/19', [[163, 163]], [254, 15]],
-        ['6/33/19', [[136, 142], [169, 80]], [15, 15]],
-        ['6/34/19', [
-            [62, 234], [32, 95], [71, 248], [197, 224], [200, 233], [9, 156], [245, 179], [148, 44], [17, 90],
-            // Je ein Punkt auf den dreizehn modellierten Schären und zuletzt auf Eluu.
-            [197, 233], [203, 232], [208, 233], [190, 231], [195, 228], [198, 228], [206, 231],
-            [189, 234], [193, 236], [206, 236], [194, 238], [199, 239], [203, 239], [208, 245],
-        ], null],
-        ['6/35/19', [[68, 169], [71, 113], [252, 36]], [187, 208]],
-        ['6/36/19', [[47, 98]], [0, 94]],
-        ['6/35/20', [[111, 111]], [0, 95]],
-        ['6/30/21', [[253, 174]], [80, 16]],
-        ['6/31/19', [[164, 254], [183, 184]], [62, 212]],
-        ['6/31/20', [[169, 255], [182, 63], [202, 80]], [30, 30]],
-        ['6/31/21', [[171, 205], [80, 8], [250, 71], [140, 218], [141, 215], [119, 180], [144, 217], [148, 220], [159, 237], [156, 201], [144, 141]], [15, 15]],
-        ['6/31/22', [[23, 32], [185, 116], [171, 7]], null],
-        ['6/31/23', [[229, 16]], [16, 112]],
-        ['6/32/20', [[59, 228], [7, 227], [217, 213], [243, 187], [91, 46]], null], // Vollständig in der Nordsee und in Britana.
-        ['6/32/21', [[84, 112], [92, 255], [121, 255], [200, 93], [198, 120], [179, 148], [131, 93], [243, 120], [15, 15], [59, 99], [68, 107], [66, 75], [222, 8], [84, 94]], [194, 84]],
-        ['6/32/22', [[92, 0], [121, 0], [107, 4], [220, 212]], null], // Vollständig in Fraace.
-        ['6/32/23', [[65, 94], [244, 113]], [240, 240]],
-        ['6/33/20', [[198, 175], [173, 79], [163, 70], [102, 126], [71, 162], [103, 156], [123, 69], [126, 31], [132, 51]], [67, 225]],
-        ['6/33/21', [[176, 86], [51, 77], [44, 113], [48, 159], [25, 242], [14, 161], [39, 39]], [2, 119]],
-        ['6/33/22', [[192, 216], [132, 105], [109, 138], [161, 86], [58, 63], [96, 23]], [226, 128]],
-        ['6/33/23', [[208, 48], [153, 169], [13, 124]], [128, 128]],
-        ['6/33/24', [[158, 104]], [72, 184]],
-        ['6/34/20', [[98, 253], [83, 116], [81, 255], [37, 10], [60, 8], [79, 14], [166, 51], [71, 15], [24, 17]], [192, 150]],
-        ['6/34/21', [[113, 105], [51, 84], [81, 0]], [143, 172]],
-        ['6/34/22', [[48, 200], [14, 53]], [160, 88]],
-        ['6/34/23', [[56, 201]], [184, 72]],
-        ['6/34/24', [[96, 169]], [34, 117]],
-        ['6/34/25', [[64, 56]], [144, 144]],
-        ['6/35/23', [[8, 240]], [128, 128]],
-        ['6/35/24', [[48, 40]], [152, 152]],
+        ['6/31/18', [[120, 237]], [[199, 127], [161, 138], [176, 16]], [[181, 191]]],
+        ['6/32/18', [], [[120, 72], [128, 56]], [[237, 142]]],
+        ['6/33/18', [], [[15, 15]], [[247, 236], [24, 140]]],
+        ['6/34/18', [[93, 247]], [[15, 15]], []],
+        ['6/35/18', [[34, 162], [54, 210]], [[139, 133], [204, 55]], []],
+        ['6/36/18', [[218, 161]], [[5, 249], [15, 15]], []],
+        ['6/37/18', [], [[15, 15]], [[96, 152]]],
+        ['6/32/19', [[163, 163]], [[254, 15]], []],
+        ['6/33/19', [[136, 142], [169, 80]], [[15, 15]], []],
+        ['6/34/19', [[32, 95], [197, 224], [200, 233], [9, 156], [245, 179], [148, 44], [197, 233], [203, 232], [208, 233], [190, 231], [195, 228], [206, 231], [189, 234], [193, 236], [206, 236], [194, 238], [199, 239], [203, 239]], [], [[62, 234], [71, 248], [17, 90], [198, 228], [208, 245]]],
+        ['6/35/19', [[68, 169], [71, 113]], [[252, 36], [187, 208]], []],
+        ['6/36/19', [[47, 98]], [[0, 94]], []],
+        ['6/35/20', [[111, 111]], [[0, 95]], []],
+        ['6/30/21', [[253, 174]], [[80, 16]], []],
+        ['6/31/19', [[164, 254], [183, 184]], [[62, 212]], []],
+        ['6/31/20', [[169, 255], [182, 63], [202, 80]], [[30, 30]], []],
+        ['6/31/21', [[171, 205], [80, 8], [250, 71], [140, 218], [141, 215], [119, 180], [144, 141]], [[148, 220], [15, 15]], [[144, 217], [159, 237], [156, 201]]],
+        ['6/31/22', [[23, 32], [185, 116], [171, 7]], [], []],
+        ['6/31/23', [[229, 16]], [[16, 112]], []],
+        ['6/32/20', [[59, 228], [7, 227], [217, 213], [243, 187], [91, 46]], [], []],
+        ['6/32/21', [[84, 112], [92, 255], [121, 255], [200, 93], [198, 120], [179, 148], [131, 93], [243, 120], [15, 15], [59, 99], [68, 107], [84, 94]], [[194, 84]], [[66, 75], [222, 8]]],
+        ['6/32/22', [[92, 0], [121, 0], [107, 4], [220, 212]], [], []],
+        ['6/32/23', [[65, 94], [244, 113]], [[240, 240]], []],
+        ['6/33/20', [[198, 175], [173, 79], [163, 70], [71, 162], [103, 156], [123, 69]], [[102, 126], [67, 225]], [[126, 31], [132, 51]]],
+        ['6/33/21', [[176, 86], [51, 77], [44, 113], [48, 159], [25, 242], [14, 161]], [[39, 39], [2, 119]], []],
+        ['6/33/22', [[192, 216], [132, 105], [109, 138], [161, 86], [58, 63], [96, 23]], [[226, 128]], []],
+        ['6/33/23', [[208, 48], [153, 169], [13, 124]], [[128, 128]], []],
+        ['6/33/24', [[158, 104]], [[72, 184]], []],
+        ['6/34/20', [[98, 253], [83, 116], [81, 255], [79, 14], [71, 15]], [[37, 10], [60, 8], [166, 51], [24, 17], [192, 150]], []],
+        ['6/34/21', [[113, 105], [51, 84], [81, 0]], [[143, 172]], []],
+        ['6/34/22', [[48, 200], [14, 53]], [[160, 88]], []],
+        ['6/34/23', [[56, 201]], [[184, 72]], []],
+        ['6/34/24', [[96, 169]], [[34, 117]], []],
+        ['6/34/25', [[64, 56]], [[144, 144]], []],
+        ['6/35/23', [[8, 240]], [[128, 128]], []],
+        ['6/35/24', [[48, 40]], [[152, 152]], []],
         // Ehemalige Vulkaninsel bei 46° N, 28° W. Auf Zoom 0 bis 3 jeweils der erste Punkt.
-        ['4/6/5', [[193, 177]], null],
-        ['5/13/11', [[130, 98]], null],
-        ['6/27/22', [[5, 196]], null],
+        ['4/6/5', [[193, 177]], [], []],
+        ['5/13/11', [[130, 98]], [], []],
+        ['6/27/22', [[5, 196]], [], []],
         // Südatlantik, Gomex-See, Keloid Island, Insel der Höllenhunde, Paan’ma, Porterazz und Barbedazz.
-        ['4/7/9', [[116, 199]], null],
-        ['5/7/13', [[210, 180]], [16, 16]],
-        ['6/16/27', [[0, 53]], null],
-        ['6/18/24', [[209, 124], [111, 102]], [16, 16]],
-        ['6/17/30', [[194, 118]], [16, 144]],
-        ['6/23/32', [[129, 1]], [16, 112]],
-        ['6/21/29', [[106, 162]], null],
-        ['6/29/39', [[209, 29]], null],
+        ['4/7/9', [], [], [[116, 199]]],
+        ['5/7/13', [[210, 180]], [[16, 16]], []],
+        ['6/16/27', [[0, 53]], [], []],
+        ['6/18/24', [], [[209, 124], [111, 102], [16, 16]], []],
+        ['6/17/30', [[194, 118]], [[16, 144]], []],
+        ['6/23/32', [], [[16, 112]], [[129, 1]]],
+        ['6/21/29', [], [[106, 162]], []],
+        ['6/29/39', [], [[209, 29]], []],
         // Atlantikküsten von Faunland, Groland, Thul’Izela und Eirii sowie Südgeorgien und Bouvetinsel.
-        ['6/22/22', [[145, 152]], [16, 16]],
-        ['6/23/17', [[43, 218]], [16, 16]],
-        ['6/28/17', [[25, 1]], [48, 16]],
-        ['6/30/20', [[82, 219]], [80, 176]],
-        ['6/25/43', [[130, 132]], null],
-        ['6/32/43', [[154, 146]], null],
-    ] as [$path, $visible, $hidden]) {
+        ['6/22/22', [[145, 152]], [[16, 16]], []],
+        ['6/23/17', [], [[16, 16]], [[43, 218]]],
+        ['6/28/17', [], [[48, 16]], [[25, 1]]],
+        ['6/30/20', [], [[80, 176]], [[82, 219]]],
+        ['6/25/43', [[130, 132]], [], []],
+        ['6/32/43', [], [], [[154, 146]]],
+    ] as [$path, $visible, $hidden, $coast]) {
         $response = $this->get("/maddraxiversum/karte/ittalya/{$path}?layer=welt")->assertOk()
             ->assertHeader('Content-Type', 'image/png');
         $tile = imagecreatefromstring($response->streamedContent());
@@ -975,8 +993,11 @@ test('the fog reveals the mapped regions and covers the surrounding map at every
                 $this->assertSame(imagecolorat($original, ...$point), imagecolorat($tile, ...$point), $path);
             }
         }
-        if ($hidden !== null) {
-            $this->assertSame(0, imagecolorat($tile, ...$hidden), $path);
+        foreach ($hidden as $point) {
+            $this->assertSame(0, imagecolorat($tile, ...$point), $path);
+        }
+        foreach ($coast as $point) {
+            expect(imagecolorat($tile, ...$point))->toBeGreaterThan(0)->toBeLessThan(imagecolorat($original, ...$point));
         }
     }
 });
@@ -1076,10 +1097,17 @@ test('only admins receive city markers outside the regions revealed by the fog',
         'Monacco' => $city(43.73, 7.42),
         'Korsika' => $city(42.4, 9),
         'Waashton' => $city(38.9, -77.04),
+        'Neu-Drytor' => $city(25.04375, -45.71458),
         'Unbekannt' => ['printouts' => []],
     ]]])]);
     $this->actingAs($this->actingMember('Ehrenmitglied'))->getJson('/maddraxikon-staedte?nebel=aus')
-        ->assertOk()->assertJsonCount(48, 'query.results')
+        ->assertOk()->assertJsonCount(4, 'query.results')
+        ->assertJsonPath('query.results.Rooma.visibleWithFog', true)
+        ->assertJsonPath('query.results.Neu-Drytor.visibleWithFog', true)
+        ->assertJsonMissingPath('query.results.Züri')
+        ->assertJsonMissingPath('query.results.Amerdaam');
+    $this->actingAs($this->unlockedMapMember())->getJson('/maddraxikon-staedte?nebel=aus')
+        ->assertOk()->assertJsonCount(28, 'query.results')
         ->assertJsonPath('query.results.Rooma.visibleWithFog', true)
         ->assertJsonPath('query.results.Paleemo.visibleWithFog', true)
         ->assertJsonPath('query.results.Caglaari.visibleWithFog', true)
@@ -1103,22 +1131,22 @@ test('only admins receive city markers outside the regions revealed by the fog',
         ->assertJsonPath('query.results.Sainpeert.visibleWithFog', true)
         ->assertJsonPath('query.results.Cornock.visibleWithFog', true)
         ->assertJsonPath('query.results.Portland.visibleWithFog', true)
-        ->assertJsonPath('query.results.Nordsee.visibleWithFog', true)
-        ->assertJsonPath('query.results.Amerdaam.visibleWithFog', true)
-        ->assertJsonPath('query.results.Doggarland.visibleWithFog', true)
-        ->assertJsonPath('query.results.Blutnadel.visibleWithFog', true)
-        ->assertJsonPath('query.results.Insel bei En’jak.visibleWithFog', true)
-        ->assertJsonPath('query.results.Orkney.visibleWithFog', true)
-        ->assertJsonPath('query.results.Shetland.visibleWithFog', true)
-        ->assertJsonPath('query.results.Skagerrak.visibleWithFog', true)
+        ->assertJsonMissingPath('query.results.Nordsee')
+        ->assertJsonMissingPath('query.results.Amerdaam')
+        ->assertJsonMissingPath('query.results.Doggarland')
+        ->assertJsonMissingPath('query.results.Blutnadel')
+        ->assertJsonMissingPath('query.results.Insel bei En’jak')
+        ->assertJsonMissingPath('query.results.Orkney')
+        ->assertJsonMissingPath('query.results.Shetland')
+        ->assertJsonMissingPath('query.results.Skagerrak')
         ->assertJsonMissingPath('query.results.Bergen')
         ->assertJsonMissingPath('query.results.Aalsuund')
         ->assertJsonMissingPath('query.results.Eindhoven')
-        ->assertJsonPath('query.results.Atlantik.visibleWithFog', true)
-        ->assertJsonPath('query.results.Paan’ma.visibleWithFog', true)
-        ->assertJsonPath('query.results.Keloid Island.visibleWithFog', true)
-        ->assertJsonPath('query.results.Südatlantik.visibleWithFog', true)
-        ->assertJsonPath('query.results.Thul’reygavee.visibleWithFog', true)
+        ->assertJsonMissingPath('query.results.Atlantik')
+        ->assertJsonMissingPath('query.results.Paan’ma')
+        ->assertJsonMissingPath('query.results.Keloid Island')
+        ->assertJsonMissingPath('query.results.Südatlantik')
+        ->assertJsonMissingPath('query.results.Thul’reygavee')
         ->assertJsonMissingPath('query.results.Thul’Izela im Inland')
         ->assertJsonMissingPath('query.results.Groland im Inland')
         ->assertJsonMissingPath('query.results.Faunland im Inland')
@@ -1129,17 +1157,17 @@ test('only admins receive city markers outside the regions revealed by the fog',
         ->assertJsonMissingPath('query.results.Portpatrick')
         ->assertJsonMissingPath('query.results.Edinburgh')
         ->assertJsonMissingPath('query.results.Dabblin')
-        ->assertJsonPath('query.results.Sark.visibleWithFog', true)
-        ->assertJsonPath('query.results.Herm.visibleWithFog', true)
-        ->assertJsonPath('query.results.Jethou.visibleWithFog', true)
-        ->assertJsonPath('query.results.Jersey.visibleWithFog', true)
-        ->assertJsonPath('query.results.Alderney.visibleWithFog', true)
-        ->assertJsonPath('query.results.Kobenhachen.visibleWithFog', true)
+        ->assertJsonMissingPath('query.results.Sark')
+        ->assertJsonMissingPath('query.results.Herm')
+        ->assertJsonMissingPath('query.results.Jethou')
+        ->assertJsonMissingPath('query.results.Jersey')
+        ->assertJsonMissingPath('query.results.Alderney')
+        ->assertJsonMissingPath('query.results.Kobenhachen')
         ->assertJsonPath('query.results.Kalskroona.visibleWithFog', true)
         ->assertJsonPath('query.results.Stockholm.visibleWithFog', true)
         ->assertJsonPath('query.results.Dreizehn Inseln.visibleWithFog', true)
-        ->assertJsonPath('query.results.Männerinsel.visibleWithFog', true)
-        ->assertJsonPath('query.results.Åland.visibleWithFog', true)
+        ->assertJsonMissingPath('query.results.Männerinsel')
+        ->assertJsonMissingPath('query.results.Åland')
         ->assertJsonMissingPath('query.results.Osloo')
         ->assertJsonMissingPath('query.results.Hellsinki')
         ->assertJsonMissingPath('query.results.Gdaans')
@@ -1152,18 +1180,20 @@ test('only admins receive city markers outside the regions revealed by the fog',
     $this->purchaseMaddraxiversumReward($admin);
     $this->actingAs($admin)->getJson('/maddraxikon-staedte')->assertOk()
         ->assertJsonMissingPath('query.results.Unbekannt')
+        ->assertJsonPath('query.results.Neu-Drytor.visibleWithFog', true)
+        ->assertJsonPath('query.results.Rooma.visibleWithFog', true)
         ->assertJsonPath('query.results.Praaha.visibleWithFog', false)
-        ->assertJsonPath('query.results.Amerdaam.visibleWithFog', true)
+        ->assertJsonPath('query.results.Amerdaam.visibleWithFog', false)
         ->assertJsonPath('query.results.Bergen.visibleWithFog', false)
-        ->assertJsonPath('query.results.Paan’ma.visibleWithFog', true)
+        ->assertJsonPath('query.results.Paan’ma.visibleWithFog', false)
         ->assertJsonPath('query.results.Groland im Inland.visibleWithFog', false)
-        ->assertJsonPath('query.results.Landán.visibleWithFog', true)
+        ->assertJsonPath('query.results.Landán.visibleWithFog', false)
         ->assertJsonPath('query.results.Edinburgh.visibleWithFog', false)
         ->assertJsonPath('query.results.Dabblin.visibleWithFog', false)
-        ->assertJsonPath('query.results.Bryssels.visibleWithFog', true)
+        ->assertJsonPath('query.results.Bryssels.visibleWithFog', false)
         ->assertJsonPath('query.results.Maastricht.visibleWithFog', false)
         ->assertJsonPath('query.results.Luxemburg.visibleWithFog', false)
-        ->assertJsonPath('query.results.Metz.visibleWithFog', true)
+        ->assertJsonPath('query.results.Metz.visibleWithFog', false)
         ->assertJsonPath('query.results.Monacco.visibleWithFog', false)
         ->assertJsonPath('query.results.Waashton.visibleWithFog', false);
 });
