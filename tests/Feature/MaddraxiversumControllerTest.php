@@ -77,10 +77,10 @@ test('each mapped place has one marker and safe label positions at every detail 
     $fog = new MaddraxiversumFog;
     $service = new MaddraxiversumPlaces($fog);
     $places = collect($service->catalog(false));
-    expect($places)->toHaveCount(86)
-        ->and($places->unique('name'))->toHaveCount(86)
-        ->and($places->countBy('type')->all())->toMatchArray(['city' => 46, 'ruin' => 25, 'history' => 2, 'water' => 2, 'cave' => 1, 'bunker' => 10])
-        ->and($places->countBy('minZoom')->all())->toMatchArray([7 => 13, 8 => 29, 9 => 15, 10 => 15, 11 => 2, 12 => 12])
+    expect($places)->toHaveCount(103)
+        ->and($places->unique('name'))->toHaveCount(103)
+        ->and($places->countBy('type')->all())->toMatchArray(['city' => 56, 'ruin' => 29, 'history' => 3, 'water' => 2, 'cave' => 1, 'bunker' => 11, 'tech' => 1])
+        ->and($places->countBy('minZoom')->all())->toMatchArray([7 => 18, 8 => 34, 9 => 19, 10 => 16, 11 => 2, 12 => 14])
         ->and($places->firstWhere('name', 'Züri')['minZoom'])->toBe(7)
         ->and($places->firstWhere('name', 'Züri')['type'])->toBe('ruin')
         ->and($places->firstWhere('name', 'Geneeva')['type'])->toBe('city')
@@ -94,9 +94,15 @@ test('each mapped place has one marker and safe label positions at every detail 
         ->and($places->firstWhere('name', 'Moong'))->toMatchArray(['category' => 'Dorf', 'minZoom' => 10, 'nearby' => ['Milans Bunker']])
         ->and($places->firstWhere('name', 'Milans Bunker'))->toMatchArray(['type' => 'bunker', 'minZoom' => 12])
         ->and($places->firstWhere('name', 'Ostende'))->toBeNull()
+        ->and($places->firstWhere('name', 'Parii'))->toMatchArray(['type' => 'ruin', 'minZoom' => 7])
+        ->and($places->firstWhere('name', 'Niec'))->toMatchArray(['type' => 'history', 'minZoom' => 10])
+        ->and($places->firstWhere('name', 'Le Havre'))->toMatchArray(['type' => 'ruin', 'nearby' => ['Bunker Le Havre']])
+        ->and($places->firstWhere('name', 'Bunker Le Havre'))->toMatchArray(['type' => 'bunker', 'minZoom' => 12])
+        ->and($places->firstWhere('name', 'Liion')['nearby'])->toBe(['St. Genis Laval'])
+        ->and($places->firstWhere('name', 'St. Genis Laval'))->toMatchArray(['type' => 'tech', 'minZoom' => 12])
         ->and($places->where('type', 'bunker')->pluck('name')->all())->toEqualCanonicalizing([
             'Bunker de Broglies', 'Schutzraum Russin', 'Marienthal', 'Hardt-Bunker', 'Neue Speicherstadt',
-            'Bunker Lybekk', 'Orguudoos Höllentor', 'Bunker Tysburk', 'Bunker bei Laabsisch', 'Milans Bunker',
+            'Bunker Lybekk', 'Orguudoos Höllentor', 'Bunker Tysburk', 'Bunker bei Laabsisch', 'Milans Bunker', 'Bunker Le Havre',
         ])
         ->and($places->firstWhere('name', 'Rooma')['history'][2549]['name'])->toBe('Rom');
 
@@ -153,7 +159,7 @@ test('each detail catalogue covers every zoom through 12 and references private 
             $this->assertSame([1024, 1024, IMAGETYPE_WEBP], array_slice(getimagesize($path), 0, 3), $path);
         }
     }
-})->with(['ittalya', 'suizza', 'doyzland', 'beljeq']);
+})->with(['ittalya', 'suizza', 'doyzland', 'beljeq', 'fraace']);
 
 test('all six detail levels return the right 256 pixel crop under the fog', function (string $region, array $samples): void {
     $this->actingAs($this->actingMember('Ehrenmitglied'));
@@ -190,6 +196,13 @@ test('all six detail levels return the right 256 pixel crop under the fog', func
         [7, 65, 42, 141, 240], [8, 131, 85, 32, 117], [9, 262, 171, 52, 194],
         [10, 523, 345, 59, 68], [11, 1040, 683, 127, 169], [12, 2094, 1380, 33, 224],
         [12, 2080, 1367, 254, 82], [12, 2098, 1367, 15, 82], [12, 2097, 1374, 164, 19],
+    ]],
+    'Parii, beide Bunker, die Küsten und Kosikaa' => ['fraace', [
+        [7, 64, 44, 214, 9], [8, 129, 88, 172, 18], [9, 259, 176, 88, 36],
+        [10, 518, 352, 176, 72], [11, 1037, 704, 96, 145], [12, 2074, 1409, 193, 35],
+        [12, 2069, 1372, 28, 50], [12, 2109, 1500, 43, 114], [12, 2041, 1476, 104, 10],
+        [12, 2049, 1398, 57, 12], [12, 2049, 1397, 96, 246], [12, 2102, 1462, 139, 41],
+        [12, 1996, 1417, 233, 87], [12, 2151, 1518, 137, 52],
     ]],
 ]);
 
@@ -401,7 +414,9 @@ test('the world label catalogue follows the approved zoom ranges and Meeraka sel
                 ->and(in_array('Beljeq', $names, true))->toBe($zoom <= 8)
                 ->and(in_array('Zürichsee', $names, true))->toBe($zoom >= 8)
                 ->and(in_array('Großer Fluss', $names, true))->toBe($zoom >= 8)
-                ->and(in_array('Eisgebirge', $names, true))->toBe($zoom <= 10)
+                ->and(in_array('Fraace', $names, true))->toBe($zoom <= 10)
+                ->and(in_array('Kosikaa', $names, true))->toBe(in_array($zoom, [7, 9], true))
+                ->and(in_array('Eisgebirge', $names, true))->toBe($zoom <= 11)
                 ->and(in_array('Saadina', $names, true))->toBe($zoom <= 9);
 
             continue;
@@ -430,8 +445,11 @@ test('labels with fog must fit completely including their margins', function ():
         ->and(array_column($levels[5], 'name'))->toContain('Nordsee', 'Doyzland', 'Ittalya')
         ->and(array_column($levels[6], 'name'))->toContain('Beljeq', 'Suizza', 'Ärmelkanal', 'Apenninen', 'Vesuv', 'Lorly')
         ->and(array_column($levels[7], 'name'))->toContain('Saadina', 'Zilija', 'Vesuv', 'Doyzland', 'Beljeq', 'Nordsee', 'Ostsee', 'Ruupod')->not->toContain('Midmeer', 'Aadrya')
-        ->and($response->json('levels.8.*.name'))->toContain('Beljeq')
-        ->and(array_column($levels[9], 'name'))->toContain('Suizza', 'Eisgebirge', 'Zürichsee', 'Kleines Meer')
+        ->and(array_column($levels[7], 'name'))->toContain('Fraace', 'Ärmelkanal', 'Alanta-See', 'Zentralmassiv', 'Vogesen')
+        ->and($response->json('levels.8.*.name'))->toContain('Beljeq', 'Fraace')
+        ->and(array_column($levels[9], 'name'))->toContain('Suizza', 'Eisgebirge', 'Zürichsee', 'Kleines Meer', 'Rhone', 'Kosikaa')
+        ->and(array_column($levels[10], 'name'))->toContain('Pyrenäen')
+        ->and(array_column($levels[12], 'name'))->toContain('Île d’If')
         ->and(array_column($levels[11], 'name'))->toContain('Nordsee', 'Vulkaneifel', 'Laacher See', 'Elb', 'Weesa')
         ->and(array_column($levels[12], 'name'))->toContain('Vesuv', 'Großer Strom', 'Gaadasee', 'Zürichsee', 'Großer Fluss', 'Bodensee', 'Wuppoh', 'Wakenitz', 'Siek');
     $mountains = array_column($levels[6], null, 'name');

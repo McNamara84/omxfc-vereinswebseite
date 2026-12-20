@@ -9,6 +9,7 @@ const replaced = new Set([
     'Aire-la-Ville', 'Flühli', 'Meyrin', 'Poorta', 'Russin', 'Sankt Moritz', 'Versoix', 'Basel', 'Genf', 'Zürich',
     'Ruupod', 'Kassel', 'Marienthal (Ahr)', 'Ursprung', 'Mynster', 'Straalsund', 'Neenbeech', 'Cooplens',
     'Ostende', // Nur für 2009 belegt.
+    'Amboise', 'Boulogne-sur-Mer', 'Ferney', 'Metz', 'Reims', 'Verdun', 'Versailles', 'Wimereux', 'Wimereux (Euree)',
 ]);
 
 function markerButton(place, open, offset) {
@@ -67,7 +68,7 @@ export function mountMapPlaces(root, map, cityToggle, signal) {
 
     function visible(place) {
         if (fog && !place.visibleWithFog) return false;
-        if (place.type === 'cave') return filters.bunker.checked || filters.tech.checked;
+        if (place.type === 'cave' || place.type === 'tech') return filters.bunker.checked || filters.tech.checked;
         if (place.type === 'bunker') return filters.bunker.checked;
         return cityToggle.checked && filters[place.type].checked;
     }

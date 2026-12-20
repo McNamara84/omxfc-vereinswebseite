@@ -86,6 +86,12 @@ it('introduces the places at their individual zoom thresholds and replaces old w
     for (const hit of ['Bryssels', 'Brüssel', 'Antwerpen', 'Moong', 'Mons', 'Ostende']) {
         expect(layer.replaces(hit)).toBe(true);
     }
+    for (const hit of [
+        'Parii', 'Parii (Stadt)', 'Parii (Taratzen-Welt)', 'Paris', 'Community Le Havre', 'St. Genis Laval', 'Niec',
+        'Amboise', 'Boulogne-sur-Mer', 'Ferney', 'Metz', 'Reims', 'Verdun', 'Versailles', 'Wimereux (Euree)',
+    ]) {
+        expect(layer.replaces(hit)).toBe(true);
+    }
     expect(layer.replaces('Waashton')).toBe(false);
     expect(pins()).toHaveLength(0);
     for (const { name, minZoom, lat, lon } of places) {
@@ -128,9 +134,10 @@ it('uses the single label toggle for names, keeps markers operable and keeps Roo
     find('[data-place-year="2516"]').click();
     expect(card.textContent).toContain('Aufstand in Rooma');
     expect(pin('Rooma').querySelector('.place-history')).toBeTruthy();
+    const markers = pins();
     labels.click();
     expect(names()).toEqual([]);
-    expect(pins()).toHaveLength(5);
+    expect(pins()).toEqual(markers);
     card.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
     expect(document.activeElement).toBe(pin('Rooma'));
     pin('Rooma').click();
@@ -320,6 +327,43 @@ it('keeps Moong and Milans Bunker independently selectable and shares the label 
     expect(pin('Milans Bunker')).toBeNull();
 });
 
+it('distinguishes the ruins of Le Havre from the abandoned bunker', async () => {
+    map.setView([49.493889, 0.107778], 8);
+    mount();
+    pin('Le Havre').click();
+    expect(card.textContent).toContain('Ruinen an der Mündung');
+    expect(pin('Bunker Le Havre')).toBeNull();
+    find('[data-place-zoom]').click();
+    await paint();
+    expect(map.getZoom()).toBe(12);
+    expect(names()).toEqual(expect.arrayContaining(['Le Havre', 'Bunker Le Havre']));
+    pin('Bunker Le Havre').click();
+    expect(card.textContent).toContain('Verlassener Bunker');
+    filter('bunker');
+    expect(pin('Bunker Le Havre')).toBeNull();
+    expect(pin('Le Havre')).toBeTruthy();
+});
+
+it('shows St. Genis Laval once when either bunker or community is enabled', async () => {
+    map.setView([45.758889, 4.841389], 7);
+    mount();
+    pin('Liion').click();
+    find('[data-place-zoom]').click();
+    await paint();
+    expect(names().filter(name => name === 'St. Genis Laval')).toHaveLength(1);
+    expect(pin('St. Genis Laval').querySelector('.place-tech')).toBeTruthy();
+    cities.click();
+    filter('bunker');
+    pin('St. Genis Laval').click();
+    expect(card.textContent).toContain('Unter dem Observatorium');
+    filter('tech');
+    expect(card.hidden).toBe(true);
+    expect(pin('St. Genis Laval')).toBeNull();
+    filter('bunker');
+    expect(pin('St. Genis Laval')).toBeTruthy();
+    expect(pin('Liion')).toBeNull();
+});
+
 it('keeps the MX 15 book marker but only one Bryssels caption from Z7', async () => {
     const book = journeys.books.find(entry => entry.number === 15);
     const draw = createJourneyLayer(map, '', vi.fn(), vi.fn(), controller.signal);
@@ -354,7 +398,7 @@ it('keeps Beelinn in the novel but only shows Berlin on the 2556 map', async () 
     expect(find('[data-novel="11"]')).toBeTruthy();
 });
 
-it.each(['Bolluna', 'Rooma', 'Millan', 'Züri'])('hands %s from the journey to the city at its own zoom level', async name => {
+it.each(['Bolluna', 'Rooma', 'Millan', 'Züri', 'Parii'])('hands %s from the journey to the city at its own zoom level', async name => {
     const city = places.find(place => place.name === name);
     const book = journeys.books.find(entry => entry.place === name);
     const select = vi.fn();

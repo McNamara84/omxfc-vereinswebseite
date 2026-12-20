@@ -1,12 +1,12 @@
 # Orte auf der Maddraxiversum-Karte
 
-Der [Ortskatalog](../resources/maps/maddraxiversum/places.json) enthält 86 Orte für das Kartenjahr 2556. Davon liegen 22 in Ittalya, fünf in Suizza, 55 in Doyzland und vier in Beljeq. Die Zeichen folgen dem [freigegebenen Entwurf für Ittalya](https://www.figma.com/design/6Tau95fWdKDKxEzYjIWRUk/?node-id=330-205). Jedes Ortsblatt verweist auf eine feste Artikelfassung des Maddraxikons und nennt die Romanstellen.
+Der [Ortskatalog](../resources/maps/maddraxiversum/places.json) enthält 103 Orte für das Kartenjahr 2556. Davon liegen 22 in Ittalya, fünf in Suizza, 55 in Doyzland, vier in Beljeq und 17 in Fraace. Die Zeichen folgen dem [freigegebenen Entwurf für Ittalya](https://www.figma.com/design/6Tau95fWdKDKxEzYjIWRUk/?node-id=330-205). Jedes Ortsblatt verweist auf eine feste Artikelfassung des Maddraxikons und nennt die Romanstellen oder den Kartenbeleg.
 
 ## Kartenebenen
 
 - **Städte** schaltet Stadt, Ruinenstadt, Wasserstadt und früheren Standort gemeinsam. Unter **Ortsarten** kann man die vier Typen einzeln filtern. Eine Hafenstadt zählt als Stadt.
 - **Wiki-Städte** lädt die alten braunen Stadtmarker aus dem Maddraxikon samt Gruppierungen und Missionslinks. Sie sind bei jedem Aufruf zunächst ausgeblendet. Orte aus dem Ortskatalog behalten ihre eigenen Zeichen.
-- **Bunker** und **Techno-Gemeinschaften** sind unabhängig von den Städten. Die bewohnte Grotta Gigante erscheint einmal, solange mindestens einer dieser beiden Schalter aktiv ist. Die zwei Schutzorte in Suizza gehören allein zum Filter **Bunker**.
+- **Bunker** und **Techno-Gemeinschaften** sind unabhängig von den Städten. Die Grotta Gigante und St. Genis Laval erscheinen jeweils einmal, solange mindestens einer dieser beiden Schalter aktiv ist. Die zwei Schutzorte in Suizza gehören allein zum Filter **Bunker**.
 - **Beschriftungen** schaltet die Ortsnamen zusammen mit den [geografischen Namen](plans/maddraxiversum-beschriftungen-2556.md). Ein ausgeblendetes Zeichen verliert auch seinen Namen. Ein Zeichen ohne Namen bleibt anklickbar.
 - Die rechte Leiste zeigt die zusätzlichen Filter, sobald ein katalogisierter Ort im Kartenausschnitt seine Zoomstufe erreicht. Die Auswahl bleibt auf dem Gerät gespeichert. Auf kleinen Bildschirmen sind die Ortsarten zunächst eingeklappt.
 - Ein Klick auf Zeichen oder Namen öffnet das Ortsblatt. Die Zeichen lassen sich auch mit Tab erreichen und mit Enter oder der Leertaste öffnen. Escape schließt das Blatt.
@@ -83,6 +83,24 @@ Die [Detailkarte](plans/maddraxiversum-beljeq-2556.md) und das [Prüfblatt in Fi
 | 12 | [Milans Bunker](https://de.maddraxikon.com/index.php?title=Moong&oldid=124638) | Eigener Bunkermarker bei 50,464464° N und 4,0544° O. Die Position liegt rund 1,08 km östlich des [Schatoo Dafree](https://de.maddraxikon.com/index.php?title=Schatoo_Dafree&oldid=114870). Das Ortsblatt kennzeichnet die Lage als Annäherung. |
 
 [Ostende](https://de.maddraxikon.com/index.php?title=Ostende&oldid=119219) ist nur für 2009 belegt. Der historische Punkt erscheint ausschließlich auf dem Prüfblatt. Auch bei eingeschalteten Wiki-Städten bleibt er ausgeblendet. Das Schatoo, Milans Villa und die namenlosen Ruinen im Wald erhalten keine eigenen Ortszeichen.
+
+## Fraace
+
+Im [Ortsvergleich in Figma](https://www.figma.com/design/6Tau95fWdKDKxEzYjIWRUk/Maddraxiversum?node-id=408-434) sind 15 der 23 Einträge der [Städteliste](https://de.maddraxikon.com/index.php?title=Vorlage%3ANavigationsleiste_St%C3%A4dte_in_Fraace&oldid=124250) für die [Detailkarte](plans/maddraxiversum-fraace-2556.md) ausgewählt. Zwei weitere Zeichen stehen für [Bunkeranlagen](https://www.figma.com/design/6Tau95fWdKDKxEzYjIWRUk/Maddraxiversum?node-id=408-437).
+
+| Ab Zoom | Stadt oder Hafenstadt | Ruinenstadt | Weitere Zeichen |
+| --- | --- | --- | --- |
+| 7 | Caalaj, Liion, Marseii, Bordoo | Parii | |
+| 8 | Noont, Toluu, Toulon | Straßburg, Le Havre | |
+| 9 | Dunkerque, Grenoble, Dijon | Mühlhausen | |
+| 10 | | | Niec als früherer Standort |
+| 12 | | | Bunker Le Havre und St. Genis Laval |
+
+- In [Parii](https://de.maddraxikon.com/index.php?title=Parii_%28Taratzen-Welt%29&oldid=124641) steht seit 2549 die Ruine aus der Taratzen-Welt. Die frühere Stadt und ihr Bunker erhalten kein zweites Zeichen. Ab Z7 übernimmt der Ort den Namen von MX 14. Die Romannummer bleibt anwählbar.
+- [Niec](https://de.maddraxikon.com/index.php?title=Niec&oldid=124420) liegt im 2550 ausgetauschten Gebiet um Monacco. Die Sanduhr kennzeichnet die frühere Siedlung.
+- Das Ortsblatt von [Le Havre](https://de.maddraxikon.com/index.php?title=Le_Havre&oldid=124249) führt zum [verlassenen Bunker](https://de.maddraxikon.com/index.php?title=Community_Le_Havre&oldid=108105). Stadt und Anlage haben eigene Koordinaten. Der Schalter **Bunker** steuert die Anlage.
+- Von [Liion](https://de.maddraxikon.com/index.php?title=Liion&oldid=107419) führt der Sprung zu [St. Genis Laval](https://de.maddraxikon.com/index.php?title=St._Genis_Laval&oldid=108125). Der bewohnte Bunker unter dem Observatorium trägt das violette Zeichen der Gemeinschaft. Für Caalaj und Dunkerque fehlt ein eigener belegter Anlagenstandort.
+- Amboise, Boulogne-sur-Mer, Ferney, Metz, Reims, Verdun, Versailles und Wimereux sind nur für frühere Ereignisse belegt. Auch bei eingeschalteten Wiki-Städten erscheinen sie 2556 ohne Ortszeichen.
 
 ## Pflege des Katalogs
 

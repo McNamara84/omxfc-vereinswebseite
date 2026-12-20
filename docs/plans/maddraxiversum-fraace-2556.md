@@ -4,7 +4,35 @@
 
 Die Karte unter `/maddraxiversum` zeigt das ehemalige Frankreich in [Euree](https://de.maddraxikon.com/index.php?title=Euree&oldid=124163) mit den küstennahen Inseln und Korsika. Die Grundkarte enthält Relief, Vegetation und Gewässer. Städte, Gebäude, Namen, Reiserouten und Kartennebel bleiben eigene Ebenen.
 
-## Einzelkacheln
+## Detailkarte auf Zoom 7 bis 12
+
+[Zoomfolge in Figma](https://www.figma.com/design/6Tau95fWdKDKxEzYjIWRUk/Maddraxiversum?node-id=408-206) · [Landschaftsvergleich](https://www.figma.com/design/6Tau95fWdKDKxEzYjIWRUk/Maddraxiversum?node-id=408-443) · [Kachelprobe Parii](https://www.figma.com/design/6Tau95fWdKDKxEzYjIWRUk/Maddraxiversum?node-id=408-446)
+
+Die Detailkarte folgt der [Freigabe für Fraace](../../resources/maps/maddraxiversum/fraace.json) einschließlich [Kosikaa](https://de.maddraxikon.com/index.php?title=Kosikaa&oldid=124406). Der [Belegungsplan](../../resources/maps/maddraxiversum/fraace/coverage.json) führt pro Zoomstufe und Zeile die belegten Spalten als inklusive Intervalle auf.
+
+| Zoom | XYZ-Kacheln mit Bildinhalt | WebP-Dateien | Parii im XYZ-Raster |
+| --- | ---: | ---: | --- |
+| 7 | 29 | 4 | 7/64/44 |
+| 8 | 83 | 9 | 8/129/88 |
+| 9 | 267 | 26 | 9/259/176 |
+| 10 | 940 | 79 | 10/518/352 |
+| 11 | 3.513 | 253 | 11/1037/704 |
+| 12 | 13.558 | 924 | 12/2074/1409 |
+| Gesamt | 18.390 | 1.295 | |
+
+Je 4 × 4 Kacheln teilen sich eine private WebP-Datei. Der Server schneidet daraus die angeforderten 256 × 256 Pixel aus. An den Grenzen überlagern die bisherigen Detailkarten von Beljeq, Doyzland, Suizza und Ittalya den auslaufenden Rand von Fraace. Vor der Bretagne enthalten 100 Randkacheln auf Z10 bis Z12 nur den Farbübergang zur Alanta-See. Erst nach dem Zusammensetzen wird der Kartennebel angewendet. [17 Ortszeichen und Ortsblätter](../maddraxiversum-orte.md#fraace), [Beschriftungen](maddraxiversum-beschriftungen-2556.md) und Reiserouten bleiben eigene Ebenen.
+
+Die Grundlage bilden [Mapzen Terrain Tiles](https://registry.opendata.aws/terrain-tiles/) mit ihren [Höhenquellen](https://github.com/tilezen/joerd/blob/master/docs/attribution.md). Gewässer, Bodenbedeckung und frühere Siedlungsflächen folgen [OpenFreeMap](https://openfreemap.org/), [OpenMapTiles](https://openmaptiles.org/) und [© OpenStreetMap-Mitwirkenden](https://www.openstreetmap.org/copyright). Die Berechnung der Überflutung um acht Meter berücksichtigt die Verbindung zum Meer über Kachelgrenzen hinweg. Kleine Landzungen bei Caalaj und Dunkerque halten die Hafenlagen an Land.
+
+### Landschaft im Jahr 2556
+
+Die [Austauschgebiete in Figma](https://www.figma.com/design/6Tau95fWdKDKxEzYjIWRUk/Maddraxiversum?node-id=408-440) zeigen, wie die Karte zeitlich unterschiedliche Belege auf 2556 überträgt. Die folgenden Flächengrenzen sind kartografische Näherungen.
+
+- Um [Parii aus der Taratzen-Welt](https://de.maddraxikon.com/index.php?title=Parii_%28Taratzen-Welt%29&oldid=124641) verläuft der verdorrte Pflanzenwall mit 25 km Radius. Auf Z12 zeigt die Kachelprobe den Fluss und die überwucherte Ruinenfläche im Zentrum. Der Ring ist auf Z10 im Zusammenhang sichtbar.
+- Bei [Niec](https://de.maddraxikon.com/index.php?title=Niec&oldid=124420) ist der Boden um [Monacco](https://de.maddraxikon.com/index.php?title=Monacco&oldid=124418) aufgehellt. Die Darstellung orientiert sich am [Austausch mit der Gift-Welt](https://de.maddraxikon.com/index.php?title=Monaco_%28Gift-Welt%29&oldid=124419) von 2550. Wie weit sich die Vegetation bis 2556 erholt hat, ist offen.
+- Die Buchten der Bretagne, das bewaldete Tal der [Rhone](https://de.maddraxikon.com/index.php?title=Rhone&oldid=124536), der Kamm der [Vogesen](https://de.maddraxikon.com/index.php?title=Vogesen&oldid=124494) und die [Pyrenäen](https://de.maddraxikon.com/index.php?title=Pyren%C3%A4en&oldid=124466) unterscheiden sich durch Relief und Bewuchs. Vor [Marseii](https://de.maddraxikon.com/index.php?title=Marseii&oldid=124640) bleibt die Felsinsel Île d’If erhalten.
+
+## Einzelkacheln auf Zoom 4 bis 6
 
 Die Links öffnen die exportierbare Bildfläche in Figma. Jede PNG-Datei ist 256 × 256 Pixel groß. Die Beschriftung unter dem Bild gehört nicht zum Export.
 
