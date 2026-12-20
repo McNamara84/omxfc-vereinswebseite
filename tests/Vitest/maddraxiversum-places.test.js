@@ -58,7 +58,8 @@ beforeEach(() => {
     root.dataset.places = JSON.stringify(places.map(place => ({
         ...place, visibleWithFog: true,
         layouts: Object.fromEntries(Array.from({ length: 13 - place.minZoom }, (_, i) => [
-            place.minZoom + i, i === 0 && place.offset ? { ...box, offset: place.offset } : box,
+            place.minZoom + i,
+            place.minZoom + i === (place.offsetZoom ?? place.minZoom) && place.offset ? { ...box, offset: place.offset } : box,
         ])),
     })));
     http.get.mockResolvedValue({ data: { margin: 5, levels: {} } });
@@ -84,6 +85,9 @@ it('introduces the places at their individual zoom thresholds and replaces old w
         expect(layer.replaces(hit)).toBe(true);
     }
     for (const hit of ['Bryssels', 'Brüssel', 'Antwerpen', 'Moong', 'Mons', 'Ostende']) {
+        expect(layer.replaces(hit)).toBe(true);
+    }
+    for (const hit of ['Landán', 'London (Apokalypse-2012-Welt)', 'Plymouth', 'Community London', 'Community Birmingham', 'Dorf der Technos']) {
         expect(layer.replaces(hit)).toBe(true);
     }
     for (const hit of [
@@ -396,6 +400,62 @@ it('keeps Beelinn in the novel but only shows Berlin on the 2556 map', async () 
     expect(names()).toContain('Berlin');
     expect(captions()).not.toContain('Beelinn');
     expect(find('[data-novel="11"]')).toBeTruthy();
+});
+
+it('keeps the harbour and the two entrances to Subplymouth independently selectable', async () => {
+    map.setView([50.3719, -4.136], 7);
+    mount();
+    pin('Plymeth').click();
+    expect(pin('Subplymouth I')).toBeNull();
+    find('[data-place-zoom]').click();
+    await paint();
+    expect(map.getZoom()).toBe(12);
+    expect(names()).toEqual(expect.arrayContaining(['Plymeth', 'Subplymouth I', 'Subplymouth II']));
+    expect(pin('Subplymouth I').querySelector('.place-leader')).toBeTruthy();
+    pin('Subplymouth I').click();
+    expect(card.textContent).toContain('Am alten Nordbahnhof');
+    pin('Subplymouth II').click();
+    expect(card.textContent).toContain('Unter der Chemiefabrik');
+    filter('bunker');
+    expect(pin('Plymeth')).toBeTruthy();
+    expect(pin('Subplymouth I')).toBeNull();
+    expect(pin('Subplymouth II')).toBeNull();
+    expect(card.hidden).toBe(true);
+});
+
+it('shows the village on Guunsay as a settlement and keeps the rock off Sainpeert clear', async () => {
+    map.setView([49.475, -2.54], 9);
+    mount();
+    filter('tech');
+    expect(pin('Dorf der Technos')).toBeNull();
+    map.setZoom(10);
+    expect(pin('Dorf der Technos').querySelector('.place-settlement')).toBeTruthy();
+    expect(pin('Sainpeert').querySelector('.place-leader')).toBeNull();
+    map.setZoom(11);
+    expect(pin('Sainpeert').querySelector('.place-leader')).toBeTruthy();
+    map.setZoom(12);
+    expect(pin('Sainpeert').querySelector('.place-leader')).toBeNull();
+    cities.click();
+    expect(pin('Dorf der Technos')).toBeNull();
+});
+
+it.each([['Landán', 17], ['Plymeth', 21], ['Subplymouth I', 22]])('labels %s once across the four cycles', async (name, number) => {
+    const city = places.find(place => place.name === name);
+    const select = vi.fn();
+    const draw = createJourneyLayer(map, '', select, vi.fn(), controller.signal);
+    map.setView([city.lat, city.lon], city.minZoom);
+    mount();
+    draw({ books: journeys.books, legs: journeys.legs, figure: 'both', transport: true, fog: false, selected: number });
+    await paint();
+    expect(names().filter(text => text === name)).toHaveLength(1);
+    expect(captions()).not.toContain(name);
+    find('[data-novel="' + number + '"]').click();
+    expect(select).toHaveBeenCalledWith(journeys.books.find(book => book.number === number));
+    labels.click();
+    await paint();
+    expect(captions()).not.toContain(name);
+    expect(names()).not.toContain(name);
+    expect(pin(name)).toBeTruthy();
 });
 
 it.each(['Bolluna', 'Rooma', 'Millan', 'Züri', 'Parii'])('hands %s from the journey to the city at its own zoom level', async name => {

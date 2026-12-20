@@ -238,7 +238,7 @@ class MaddraxiversumController extends Controller
         $column = intdiv($x, 4);
         $row = intdiv($y, 4);
         $tile = null;
-        foreach (['fraace', 'beljeq', 'doyzland', 'suizza', 'ittalya'] as $region) {
+        foreach (['britana', 'fraace', 'beljeq', 'doyzland', 'suizza', 'ittalya'] as $region) {
             $path = resource_path("maps/maddraxiversum/{$region}/{$z}/{$column}/{$row}.webp");
             if (! is_file($path)) {
                 continue;

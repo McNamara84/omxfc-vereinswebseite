@@ -154,11 +154,11 @@ describe('Maddraxiversum lifecycle', () => {
         mocks.map.on.mock.calls.find(([event]) => event === 'zoomend')[1]();
         expect(mocks.map.removeLayer).toHaveBeenCalledWith(mocks.cluster);
     });
-    it('loads the five regional maps above the world map and skips gaps in the detail coverage', async () => {
+    it('loads regional maps above the world map and skips gaps in the detail coverage', async () => {
         mount(); await tick();
         const [url, options] = mocks.leaflet.tileLayer.mock.calls[1];
         expect(url).toContain('/ittalya/');
-        expect(options).toMatchObject({ minZoom: 7, maxZoom: 12, noWrap: true, bounds: [[34, -6], [56, 20]] });
+        expect(options).toMatchObject({ minZoom: 7, maxZoom: 12, noWrap: true, bounds: [[34, -6.5], [56, 20]] });
         const scale = mocks.leaflet.control.scale.mock.results[0].value;
         expect(scale.getContainer().hidden).toBe(true);
         mocks.map.getZoom.mockReturnValue(12);
@@ -171,6 +171,7 @@ describe('Maddraxiversum lifecycle', () => {
         for (const [column, row] of [
             [2212, 1538], [2145, 1435], [2116, 1454], [2152, 1429], [2130, 1381], [2161, 1323],
             [2200, 1343], [2080, 1367], [2094, 1380], [1993, 1409], [1996, 1417], [2074, 1409], [2151, 1518],
+            [2046, 1361], [1995, 1328], [2049, 1336], [2019, 1398], [1974, 1390], [2029, 1295],
         ]) {
             for (let z = 7; z <= 12; z++) {
                 const x = column >> (12 - z);

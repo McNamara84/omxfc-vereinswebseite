@@ -1,6 +1,6 @@
 # Orte auf der Maddraxiversum-Karte
 
-Der [Ortskatalog](../resources/maps/maddraxiversum/places.json) enthält 103 Orte für das Kartenjahr 2556. Davon liegen 22 in Ittalya, fünf in Suizza, 55 in Doyzland, vier in Beljeq und 17 in Fraace. Die Zeichen folgen dem [freigegebenen Entwurf für Ittalya](https://www.figma.com/design/6Tau95fWdKDKxEzYjIWRUk/?node-id=330-205). Jedes Ortsblatt verweist auf eine feste Artikelfassung des Maddraxikons und nennt die Romanstellen oder den Kartenbeleg.
+Der [Ortskatalog](../resources/maps/maddraxiversum/places.json) enthält 149 Orte für das Kartenjahr 2556. Davon liegen 22 in Ittalya, fünf in Suizza, 55 in Doyzland, vier in Beljeq, 17 in Fraace und 46 in Britana. Die Zeichen folgen dem [freigegebenen Entwurf für Ittalya](https://www.figma.com/design/6Tau95fWdKDKxEzYjIWRUk/?node-id=330-205). Jedes Ortsblatt verweist auf eine feste Artikelfassung des Maddraxikons und nennt die Romanstellen oder den Kartenbeleg.
 
 ## Kartenebenen
 
@@ -102,9 +102,27 @@ Im [Ortsvergleich in Figma](https://www.figma.com/design/6Tau95fWdKDKxEzYjIWRUk/
 - Von [Liion](https://de.maddraxikon.com/index.php?title=Liion&oldid=107419) führt der Sprung zu [St. Genis Laval](https://de.maddraxikon.com/index.php?title=St._Genis_Laval&oldid=108125). Der bewohnte Bunker unter dem Observatorium trägt das violette Zeichen der Gemeinschaft. Für Caalaj und Dunkerque fehlt ein eigener belegter Anlagenstandort.
 - Amboise, Boulogne-sur-Mer, Ferney, Metz, Reims, Verdun, Versailles und Wimereux sind nur für frühere Ereignisse belegt. Auch bei eingeschalteten Wiki-Städten erscheinen sie 2556 ohne Ortszeichen.
 
+## Britana
+
+Die [Detailkarte von Britana](plans/maddraxiversum-britana-2556.md) umfasst die 39 Orte der [Städteliste](https://de.maddraxikon.com/index.php?title=Vorlage%3ANavigationsleiste_St%C3%A4dte_in_Britana&oldid=124304) und sieben Bunker. Die Prüfblätter in Figma zeigen [die erste Ortsgruppe](https://www.figma.com/design/6Tau95fWdKDKxEzYjIWRUk/Maddraxiversum?node-id=424-488), [die weiteren Orte](https://www.figma.com/design/6Tau95fWdKDKxEzYjIWRUk/Maddraxiversum?node-id=424-491), [die Bunker](https://www.figma.com/design/6Tau95fWdKDKxEzYjIWRUk/Maddraxiversum?node-id=424-494) und [die Lage der Zeichen](https://www.figma.com/design/6Tau95fWdKDKxEzYjIWRUk/Maddraxiversum?node-id=424-497).
+
+| Ab Zoom | Städte und Siedlungen | Ruinenstädte | Weitere Zeichen |
+| --- | --- | --- | --- |
+| 7 | Plymeth, Caadiff | Landán, Birmingham, Leeds, Newcastle | |
+| 8 | Levapul, Hivernal City, Dover, Holyhead, Swansea, Sainpeert | Salbuur, Saamton, Bwistol, Scheffeld | |
+| 9 | Chatham, Portsmouth, Oxford, Lowestowt | Folkestone, Canterbury, Brighton, Luton, Newark, Cheltenham, Swindon | Falmouth und Bedford als frühere Standorte |
+| 10 | Amees, Basingsloke, Bath, Sidemouth, Yeovil, Waatfoord, Southend, Dorf der Technos | Ramsgate, Farnham | |
+| 12 | | | Bunker London, Salisbury, Leeds, Birmingham und Sureei sowie Subplymouth I und II |
+
+- Der Punkt für [Landán](https://de.maddraxikon.com/index.php?title=Land%C3%A1n&oldid=124642) liegt etwa 330 m nordwestlich der Wiki-Koordinaten am Ufer der Tamms. Das Ortsblatt führt zum [Bunker London](https://de.maddraxikon.com/index.php?title=Community_London&oldid=124643) bei Westminster Hall. Der Romanmarker von MX 17 bleibt separat anwählbar.
+- [Britana](https://de.maddraxikon.com/index.php?title=Britana&oldid=124265) erwähnt die Ruinen von Birmingham. Für Stadt und [Bunker](https://de.maddraxikon.com/index.php?title=Community_Birmingham&oldid=120864) ist nur ein gemeinsamer Anker belegt. Auf Z12 verbindet eine Linie das versetzte Bunkerzeichen mit diesem Anker.
+- Bei [Leeds](https://de.maddraxikon.com/index.php?title=Community_Leeds&oldid=124650) gibt die ausführliche Beschreibung in MX 279 am Bridgewater Place den Ausschlag gegenüber der Kathedrale in MX 98. Für den [Bunker Salisbury](https://de.maddraxikon.com/index.php?title=Community_Salisbury&oldid=124644) zählt der Zugang bei [Stonehenge](https://de.maddraxikon.com/index.php?title=Stonehenge&oldid=124646).
+- Das Ortsblatt von [Plymeth](https://de.maddraxikon.com/index.php?title=Plymeth&oldid=124647) führt zu beiden Bunkern. Die Lage von [Subplymouth I](https://de.maddraxikon.com/index.php?title=Subplymouth_I&oldid=120637) beim Nordbahnhof und [Subplymouth II](https://de.maddraxikon.com/index.php?title=Subplymouth_II&oldid=120638) unter der Chemiefabrik ist nach [MX 22 im Reiseplan](plans/reiserouten/1-Euree.md) angenähert. Der Spielraum liegt bei etwa einem bzw. fünf Kilometern.
+- Auf Guunsay ist das [Dorf der Technos](https://de.maddraxikon.com/index.php?title=Dorf_der_Technos&oldid=124648) für 2526 wieder als bewohnt belegt. Es erhält wie andere Dörfer und kleine Siedlungen ein kleineres Zeichen mit voller Klickfläche. Für die sieben Bunker ist 2556 keine aktive Gemeinschaft belegt. Sie gehören zum Filter **Bunker**.
+
 ## Pflege des Katalogs
 
-Unter `aliases` stehen abweichende Namen desselben Orts aus Wiki und Reiserouten. `offset` verschiebt ein Zeichen nur auf seiner ersten Zoomstufe um die angegebenen CSS-Pixel nach rechts und unten. Negative Werte verschieben es nach links und oben. Die Koordinaten bleiben erhalten. Bei der Nebelprüfung und der Platzierung des Namens zählt der Versatz mit.
+Unter `aliases` stehen abweichende Namen desselben Orts aus Wiki und Reiserouten. `offset` verschiebt ein Zeichen auf einer einzelnen Zoomstufe um die angegebenen CSS-Pixel nach rechts und unten. Standardmäßig ist das die erste Stufe des Zeichens. Mit `offsetZoom` lässt sich dafür eine andere Stufe wählen. So weicht Sainpeert nur auf Z11 dem Inselnamen Cornock aus. Negative Werte verschieben es nach links und oben. Die Koordinaten bleiben erhalten. Bei der Nebelprüfung und der Platzierung des Namens zählt der Versatz mit.
 
 Die Datei `resources/maps/maddraxiversum/places.json` enthält pro Ort eine Position in geografischen Grad, den Typ, die erste Zoomstufe, die bevorzugte Textseite, die Namensbreite bei 20 px Schriftgröße und die Inhalte des Ortsblatts. Historische Fassungen stehen unter `history`. Bei einem neuen Namen auch die Zuordnung zu bisherigen Wiki-Treffern in `maddraxiversum-places.js` prüfen. Die übrigen Wiki-Marker und Missionen laufen weiter über den bisherigen Dienst.
 
@@ -112,7 +130,7 @@ Die Datei `resources/maps/maddraxiversum/places.json` enthält pro Ort eine Posi
 
 Über `nearby` kann ein Ortsblatt auf weitere Katalogeinträge in der Umgebung verweisen. Die Schaltfläche für Zoom 12 berücksichtigt Nebel und Ortsfilter. Bei einem Ziel nennt sie dessen Namen. Bei mehreren Zielen zeigt sie die Umgebung des Ausgangsorts. Auf kleinen Bildschirmen bleibt das gewählte Ziel erreichbar.
 
-Auf der Karte haben Ortszeichen Vorrang vor Romannummern. Der Beschriftungslayer probiert zuerst beide Seiten des Zeichens, dann die Positionen darüber und darunter. Die Namen weichen Bedienelementen, Zeichen und anderen Beschriftungen aus. Bei Platzmangel wird der Name ausgelassen. Die Zeichen und Texte sind von den Geländekacheln getrennt.
+Auf der Karte haben Ortszeichen Vorrang vor Romannummern. Der Beschriftungslayer probiert zuerst beide Seiten des Zeichens, dann die Positionen darüber und darunter. Falls der Nebel alle vier Plätze ausschließt, prüft der Server auch die vier diagonalen Positionen. Damit bleibt zum Beispiel Holyhead auf Z8 lesbar. Die Namen weichen Bedienelementen, Zeichen und anderen Beschriftungen aus. Bei Platzmangel wird der Name ausgelassen. Die Zeichen und Texte sind von den Geländekacheln getrennt.
 
 ## Gemeinsame Namen mit den Reiserouten
 
