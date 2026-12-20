@@ -1,5 +1,7 @@
 # Die Alanta-See im Jahr 2556
 
+Die [Detailkarte für Z7 bis Z12](maddraxiversum-alanta-see-2556.md) ergänzt die folgenden Grundkacheln um das Meeresbodenrelief, feinere Inselansichten und die Freigabe am Schelf von Kolay. Die [Ortsübersicht](../maddraxiversum-orte.md#alanta-see-und-randmeere) führt die Hydritenorte und die Orte an der Oberfläche getrennt auf.
+
 ## Grundkacheln und Kartennebel
 
 Die [Übersicht in Figma](https://www.figma.com/design/6Tau95fWdKDKxEzYjIWRUk/Maddraxiversum?node-id=169-2) zeigt die [Alanta-See](https://de.maddraxikon.com/index.php?title=Alanta-See&oldid=124377) mit Karibik und [Golf von Mexiko](https://de.maddraxikon.com/index.php?title=Gomex-See&oldid=118091). Die Karte unter `/maddraxiversum` verwendet die 561 freigegebenen Grundkacheln unter `resources/maps/maddraxiversum/{z}/{x}/{y}.png`. Namen, Hinweislinien, Ortsmarker, Bauwerke und Routen gehören nicht zum Kachelbild.

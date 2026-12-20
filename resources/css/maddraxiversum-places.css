@@ -85,6 +85,35 @@
 [data-place-controls] summary span::after { content: "Einblenden  +"; }
 [data-place-controls] [open] summary span::after { content: "Ausblenden  −"; }
 
+.hydritenorte { position: relative; color: #0e3040; }
+.hydritenorte summary { padding-right: 61px; font-weight: 700; }
+.hydritenorte summary span { font-weight: 500; }
+.hydritenorte-switch {
+    display: flex;
+    position: absolute;
+    top: 0;
+    right: 0;
+    height: 44px;
+    align-items: center;
+    padding-left: 10px;
+}
+.hydritenorte .place-symbol { width: 26px; font-size: 26px; }
+@container map (max-width: 380px) {
+    .hydritenorte summary span::after { content: "+"; }
+    .hydritenorte [open] summary span::after { content: "−"; }
+}
+.place-card:has(.place-hydrit, .place-abandoned, .place-station) {
+    background-color: #fff9ec;
+    color: #0e3040;
+}
+.place-card header:has(.place-hydrit, .place-abandoned, .place-station) {
+    background-color: #e5efe7;
+}
+.place-card :is(.place-hydrit, .place-abandoned, .place-station) {
+    width: 36px;
+    font-size: 36px;
+}
+
 .place-types {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));

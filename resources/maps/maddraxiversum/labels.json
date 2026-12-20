@@ -232,9 +232,9 @@
         {"name": "Beljeq", "kind": "country", "lat": 50.26828, "lon": 4.25171, "width": 120, "size": 24, "spacing": 4, "uppercase": true},
         {"name": "Nordsee", "kind": "sea", "lat": 53.7877, "lon": 6.1304, "width": 126, "size": 32, "alternatives": [
             {"lat": 52.2816, "lon": 2.82349, "width": 120, "size": 31},
-            {"lat": 53.78118, "lon": 2.94434, "width": 85, "size": 23, "spacing": 0.35, "angle": 0}
+            {"lat": 53.78118, "lon": 2.94434, "width": 85, "size": 23, "spacing": 0.35, "angle": 0},
+            {"lat": 54.3288, "lon": 3.90625, "width": 93, "size": 27}
         ]},
-        {"name": "Ostsee", "kind": "sea", "lat": 54.7817, "lon": 14.3372, "width": 101, "size": 30},
         {"name": "Ruupod", "kind": "landscape", "lat": 51.7474, "lon": 7.6794, "width": 82, "size": 19},
         {"name": "Suizza", "kind": "country", "lat": 47.00648, "lon": 7.65198, "width": 102, "size": 21, "spacing": 2.5, "angle": -12},
         {"name": "Kleines Meer", "kind": "sea", "lat": 46.444, "lon": 6.54236, "width": 105, "size": 16, "spacing": 0.4},
@@ -256,13 +256,42 @@
         ]},
         {"name": "Fraace", "kind": "country", "lat": 46.80006, "lon": 1.73584, "width": 150, "size": 29, "spacing": 6, "uppercase": true},
         {"name": "Ärmelkanal", "kind": "sea", "lat": 50.33845, "lon": -1.42822, "width": 142, "size": 27, "spacing": 0.35},
-        {"name": "Alanta-See", "kind": "sea", "lat": 45.65245, "lon": -4.07593, "width": 148, "size": 31, "spacing": 0.35},
+        {"name": "Alanta-See", "kind": "sea", "lat": 45.65245, "lon": -4.07593, "width": 148, "size": 31, "spacing": 0.35, "alternatives": [
+            {"lat": 37.21476, "lon": -70.96172, "width": 125, "size": 27, "spacing": 0},
+            {"lat": 17.11349, "lon": -59.0372, "width": 125, "size": 27, "spacing": 0},
+            {"lat": 37.03736, "lon": -30.41184, "width": 125, "size": 27, "spacing": 0}
+        ]},
         {"name": "Zentralmassiv", "kind": "range", "lat": 45.25169, "lon": 3.26294, "width": 183, "size": 19, "spacing": 2.1, "angle": -32},
         {"name": "Pyrenäen", "kind": "range", "lat": 42.4964, "lon": 0.36255, "width": 134, "size": 21, "spacing": 2.1, "angle": 7},
         {"name": "Vogesen", "kind": "range", "lat": 48.30512, "lon": 6.96533, "width": 90, "size": 15, "spacing": 2.1, "angle": -71},
         {"name": "Kosikaa", "kind": "island", "lat": 42.40723, "lon": 8.97583, "width": 65, "size": 16, "spacing": 0.7, "angle": -68},
         {"name": "Britana", "kind": "country", "lat": 53.03461, "lon": -1.13159, "width": 142, "size": 25, "spacing": 4, "uppercase": true},
-        {"name": "Waals", "kind": "country", "lat": 52.16719, "lon": -3.6, "width": 102, "size": 21, "spacing": 4, "uppercase": true}
+        {"name": "Waals", "kind": "country", "lat": 52.16719, "lon": -3.6, "width": 102, "size": 21, "spacing": 4, "uppercase": true},
+        {"name": "Kalter Sund", "kind": "sea", "lat": 54.7817, "lon": 14.3372, "width": 147, "size": 30, "alternatives": [
+            {"lat": 55.51172, "lon": 18.40355, "width": 138, "size": 27},
+            {"lat": 59.48744, "lon": 22.29484, "width": 138, "size": 27}
+        ]},
+        {"name": "Neland", "kind": "country", "lat": 52.14, "lon": 5.74, "width": 117, "size": 23, "uppercase": true, "spacing": 3},
+        {"name": "Long Island", "kind": "island", "lat": 40.83227, "lon": -72.1812, "width": 128, "size": 23},
+        {"name": "Gomex-See", "kind": "sea", "lat": 26.00227, "lon": -89.96816, "width": 126, "size": 27},
+        {"name": "Marsh Island", "kind": "island", "lat": 29.505, "lon": -91.848, "width": 141, "size": 23},
+        {"name": "Karibik", "kind": "sea", "lat": 14.58721, "lon": -81.53087, "width": 91, "size": 27, "alternatives": [
+            {"lat": 18.35261, "lon": -81.15165},
+            {"lat": 15.82819, "lon": -65.88168}
+        ]},
+        {"name": "Paan’ma", "kind": "sea", "lat": 11.62362, "lon": -84.50816, "width": 105, "size": 27},
+        {"name": "Kuba", "kind": "island", "lat": 21.54319, "lon": -79.65751, "width": 60, "size": 23},
+        {"name": "Jamaika", "kind": "island", "lat": 18.3109, "lon": -77.26249, "width": 91, "size": 23},
+        {"name": "Hispaniola", "kind": "island", "lat": 18.8524, "lon": -73.8787, "width": 119, "size": 23},
+        {"name": "Barbedazz", "kind": "island", "lat": 13.14795, "lon": -59.48764, "width": 114, "size": 23},
+        {"name": "Danmaak", "kind": "country", "lat": 55.88937, "lon": 11.19652, "width": 144, "size": 23, "uppercase": true, "spacing": 3},
+        {"name": "Sveedi", "kind": "country", "lat": 57.58233, "lon": 13.88817, "width": 103, "size": 23, "uppercase": true, "spacing": 3},
+        {"name": "Dreizehn Inseln", "kind": "island", "lat": 55.815, "lon": 15.81, "width": 171, "size": 23},
+        {"name": "Männerinsel", "kind": "island", "lat": 55.12413, "lon": 14.97582, "width": 138, "size": 23},
+        {"name": "Azoren", "kind": "island", "lat": 39.19794, "lon": -27.64329, "width": 81, "size": 23},
+        {"name": "São Miguel", "kind": "island", "lat": 37.51816, "lon": -25.43504, "width": 120, "size": 23},
+        {"name": "Kattegat", "kind": "sea", "lat": 57.23318, "lon": 11.47118, "width": 75, "size": 19},
+        {"name": "Finnischer Meerbusen", "kind": "sea", "lat": 59.922, "lon": 26.059, "width": 181, "size": 19}
     ],
     "8": [
         {"name": "Eifel", "kind": "landscape", "lat": 50.14, "lon": 6.7566, "width": 66, "size": 22},
@@ -272,9 +301,10 @@
         {"name": "Nordsee", "kind": "sea", "lat": 54.201, "lon": 8.3606, "width": 122, "size": 30, "alternatives": [
             {"lat": 51.519, "lon": 2.90039, "width": 110, "size": 27},
             {"lat": 53.39971, "lon": 2.37305, "width": 85, "size": 23, "spacing": 0.35, "angle": 0},
-            {"lat": 54.68336, "lon": -0.1593, "width": 85, "size": 23, "spacing": 0.35, "angle": 0}
+            {"lat": 54.68336, "lon": -0.1593, "width": 85, "size": 23, "spacing": 0.35, "angle": 0},
+            {"lat": 53.76549, "lon": 2.22258, "width": 93, "size": 27},
+            {"lat": 59.16867, "lon": -1.17348, "width": 93, "size": 27}
         ]},
-        {"name": "Ostsee", "kind": "sea", "lat": 54.623, "lon": 11.9751, "width": 100, "size": 29},
         {"name": "Elb", "kind": "sea", "lat": 52.0457, "lon": 11.8707, "width": 47, "size": 24},
         {"name": "Suizza", "kind": "country", "lat": 47.00648, "lon": 7.65198, "width": 158, "size": 26, "spacing": 4, "angle": -12},
         {"name": "Zürichsee", "kind": "sea", "lat": 47.24754, "lon": 8.7204, "width": 97, "size": 17, "spacing": 0.72, "angle": 24},
@@ -297,26 +327,67 @@
         {"name": "Fraace", "kind": "country", "lat": 48.07074, "lon": 1.77429, "width": 129, "size": 25, "spacing": 5, "uppercase": true},
         {"name": "Ärmelkanal", "kind": "sea", "lat": 49.96536, "lon": 0.01648, "width": 126, "size": 24, "spacing": 0.35, "alternatives": [
             {"lat": 50.47149, "lon": -0.05493, "width": 157, "size": 30, "spacing": 0.35, "angle": -9},
-            {"lat": 49.96889, "lon": -2.31262, "width": 126, "size": 23, "spacing": 0.35, "angle": 0}
+            {"lat": 49.96889, "lon": -2.31262, "width": 126, "size": 23, "spacing": 0.35, "angle": 0},
+            {"lat": 50.07244, "lon": -1.92182, "width": 137, "size": 27, "spacing": 0}
         ]},
-        {"name": "Alanta-See", "kind": "sea", "lat": 46.55131, "lon": -3.3728, "width": 143, "size": 30, "spacing": 0.35, "angle": -17},
+        {"name": "Alanta-See", "kind": "sea", "lat": 46.55131, "lon": -3.3728, "width": 143, "size": 30, "spacing": 0.35, "angle": -17, "alternatives": [
+            {"lat": 23.8235, "lon": -75.99163, "width": 125, "size": 27, "spacing": 0, "angle": 0},
+            {"lat": 51.77696, "lon": -10.97329, "width": 125, "size": 27, "spacing": 0, "angle": 0},
+            {"lat": 46.90046, "lon": -52.16978, "width": 125, "size": 27, "spacing": 0, "angle": 0},
+            {"lat": 27.19028, "lon": -14.73208, "width": 125, "size": 27, "spacing": 0, "angle": 0},
+            {"lat": 15.1958, "lon": -25.33484, "width": 125, "size": 27, "spacing": 0, "angle": 0},
+            {"lat": -52.56788, "lon": -57.36304, "width": 125, "size": 27, "spacing": 0, "angle": 0},
+            {"lat": -55.06603, "lon": -37.95681, "width": 125, "size": 27, "spacing": 0, "angle": 0},
+            {"lat": 1.73045, "lon": 5.8746, "width": 125, "size": 27, "spacing": 0, "angle": 0},
+            {"lat": -57.86986, "lon": -25.14615, "width": 125, "size": 27, "spacing": 0, "angle": 0}
+        ]},
         {"name": "Zentralmassiv", "kind": "range", "lat": 45.13556, "lon": 3.23547, "width": 216, "size": 23, "spacing": 2.1, "angle": -22},
         {"name": "Waals", "kind": "country", "lat": 51.94426, "lon": -3.2959, "width": 102, "size": 21, "spacing": 4, "uppercase": true, "alternatives": [
             {"lat": 52.3152, "lon": -3.78479, "width": 102, "size": 21, "spacing": 4, "angle": 0, "uppercase": true}
         ]},
-        {"name": "Snoodonja", "kind": "landscape", "lat": 52.826, "lon": -3.82874, "width": 109, "size": 19, "spacing": 0}
+        {"name": "Snoodonja", "kind": "landscape", "lat": 52.826, "lon": -3.82874, "width": 109, "size": 19, "spacing": 0},
+        {"name": "Kalter Sund", "kind": "sea", "lat": 54.623, "lon": 11.9751, "width": 142, "size": 29, "alternatives": [
+            {"lat": 57.20417, "lon": 20.22033, "width": 138, "size": 27},
+            {"lat": 59.14567, "lon": 19.34854, "width": 138, "size": 27}
+        ]},
+        {"name": "Gomex-See", "kind": "sea", "lat": 21.97311, "lon": -90.36218, "width": 126, "size": 27},
+        {"name": "Yutaan", "kind": "country", "lat": 20.93, "lon": -89.34, "width": 116, "size": 23, "uppercase": true, "spacing": 3},
+        {"name": "Karibik", "kind": "sea", "lat": 19.76102, "lon": -86.38513, "width": 91, "size": 27, "alternatives": [
+            {"lat": 17.5559, "lon": -70.56631}
+        ]},
+        {"name": "Cozumel", "kind": "island", "lat": 20.33382, "lon": -87.00037, "width": 97, "size": 23},
+        {"name": "Hispaniola", "kind": "island", "lat": 18.9955, "lon": -70.86844, "width": 119, "size": 23},
+        {"name": "Noorweje", "kind": "country", "lat": 58.3655, "lon": 7.86985, "width": 161, "size": 23, "uppercase": true, "spacing": 3},
+        {"name": "Danmaak", "kind": "country", "lat": 56.51533, "lon": 8.75974, "width": 144, "size": 23, "uppercase": true, "spacing": 3, "alternatives": [
+            {"lat": 55.8009, "lon": 9.68261}
+        ]},
+        {"name": "Isle of Portland", "kind": "island", "lat": 50.56698, "lon": -2.43269, "width": 164, "size": 23},
+        {"name": "Sveedi", "kind": "country", "lat": 56.18799, "lon": 13.65966, "width": 103, "size": 23, "uppercase": true, "spacing": 3},
+        {"name": "Zeeland", "kind": "island", "lat": 55.77928, "lon": 11.78649, "width": 88, "size": 23},
+        {"name": "Eirii", "kind": "country", "lat": 52.54523, "lon": -8.75955, "width": 68, "size": 23, "uppercase": true, "spacing": 3},
+        {"name": "Faunland", "kind": "country", "lat": 47.81583, "lon": -54.12534, "width": 155, "size": 23, "uppercase": true, "spacing": 3},
+        {"name": "Kanaren", "kind": "island", "lat": 28.77645, "lon": -15.91311, "width": 95, "size": 23},
+        {"name": "Orkney-Inseln", "kind": "island", "lat": 59.07, "lon": -3.04, "width": 155, "size": 23},
+        {"name": "Skagerrak", "kind": "sea", "lat": 57.77283, "lon": 8.54551, "width": 116, "size": 27},
+        {"name": "Dreizehn Inseln", "kind": "island", "lat": 55.926, "lon": 15.7, "width": 171, "size": 23},
+        {"name": "Männerinsel", "kind": "island", "lat": 55.015, "lon": 14.975, "width": 138, "size": 23},
+        {"name": "Jamaika", "kind": "island", "lat": 18.3109, "lon": -77.26249, "width": 91, "size": 23},
+        {"name": "Puerto Rico", "kind": "island", "lat": 18.24761, "lon": -66.46944, "width": 128, "size": 23},
+        {"name": "Kuba", "kind": "island", "lat": 21.54319, "lon": -79.65751, "width": 60, "size": 23}
     ],
     "9": [
         {"name": "Ruupod", "kind": "landscape", "lat": 51.602, "lon": 7.1548, "width": 80, "size": 18},
         {"name": "Eifel", "kind": "landscape", "lat": 50.3752, "lon": 6.7896, "width": 66, "size": 24, "alternatives": [
             {"lat": 50.5274, "lon": 6.4957, "width": 56, "size": 20}
         ]},
-        {"name": "Ostsee", "kind": "sea", "lat": 54.2732, "lon": 11.0989, "width": 106, "size": 30},
         {"name": "Elb", "kind": "sea", "lat": 53.6104, "lon": 9.4235, "width": 45, "size": 22, "alternatives": [{"lat": 52.1217, "lon": 11.7664, "size": 21}, {"lat": 51.2155, "lon": 13.7137, "size": 24}]},
         {"name": "Nordsee", "kind": "sea", "lat": 53.7292, "lon": 8.1271, "width": 126, "size": 31, "alternatives": [
             {"lat": 51.57707, "lon": 2.70538, "width": 110, "size": 27},
             {"lat": 51.78144, "lon": 1.57379, "width": 85, "size": 23, "spacing": 0.35, "angle": 0},
-            {"lat": 52.66805, "lon": 2.16431, "width": 85, "size": 23, "spacing": 0.35, "angle": 0}
+            {"lat": 52.66805, "lon": 2.16431, "width": 85, "size": 23, "spacing": 0.35, "angle": 0},
+            {"lat": 53.19117, "lon": 1.51636, "width": 93, "size": 27},
+            {"lat": 53.6583, "lon": 4.47115, "width": 93, "size": 27},
+            {"lat": 54.06092, "lon": 5.87654, "width": 93, "size": 27}
         ]},
         {"name": "Suizza", "kind": "country", "lat": 47.00648, "lon": 7.65198, "width": 242, "size": 34, "spacing": 8, "angle": -12},
         {"name": "Zürichsee", "kind": "sea", "lat": 47.24754, "lon": 8.7204, "width": 142, "size": 22, "spacing": 0.72, "angle": 24},
@@ -347,14 +418,47 @@
         {"name": "Tamms", "kind": "sea", "lat": 51.50703, "lon": 0.60699, "width": 66, "size": 19, "spacing": 0.35},
         {"name": "Ärmelkanal", "kind": "sea", "lat": 50.96881, "lon": 1.74683, "width": 126, "size": 23, "spacing": 0.35, "alternatives": [
             {"lat": 50.1241, "lon": -3.1778, "width": 126, "size": 23, "spacing": 0.35, "angle": 0}
-        ]}
+        ]},
+        {"name": "Kalter Sund", "kind": "sea", "lat": 54.2732, "lon": 11.0989, "width": 147, "size": 30, "alternatives": [
+            {"lat": 54.55177, "lon": 14.08284, "width": 138, "size": 27},
+            {"lat": 59.10979, "lon": 19.39989, "width": 138, "size": 27},
+            {"lat": 55.70111, "lon": 16.27742, "width": 138, "size": 27}
+        ]},
+        {"name": "Alanta-See", "kind": "sea", "lat": 38.04345, "lon": -75.01475, "width": 125, "size": 27, "alternatives": [
+            {"lat": 40.2698, "lon": -72.80554},
+            {"lat": 63.96733, "lon": -23.12771},
+            {"lat": 61.77319, "lon": -7.83968},
+            {"lat": 29.53191, "lon": -60.67865},
+            {"lat": 1.42546, "lon": -49.57546}
+        ]},
+        {"name": "Long Island", "kind": "island", "lat": 40.85819, "lon": -73.11865, "width": 128, "size": 23},
+        {"name": "Chesapeake Bay", "kind": "sea", "lat": 38.80944, "lon": -76.33311, "width": 182, "size": 27},
+        {"name": "Potomac", "kind": "sea", "lat": 38.24865, "lon": -77.09666, "width": 76, "size": 19},
+        {"name": "Gomex-See", "kind": "sea", "lat": 28.95679, "lon": -88.67082, "width": 126, "size": 27},
+        {"name": "Karibik", "kind": "sea", "lat": 17.54434, "lon": -77.85657, "width": 91, "size": 27, "alternatives": [
+            {"lat": 17.56548, "lon": -65.68941}
+        ]},
+        {"name": "Jamaika", "kind": "island", "lat": 18.17698, "lon": -77.54621, "width": 91, "size": 23},
+        {"name": "Blue Mountains", "kind": "range", "lat": 18.128, "lon": -76.655, "width": 184, "size": 18, "spacing": 1.2, "angle": -10},
+        {"name": "Puerto Rico", "kind": "island", "lat": 18.24761, "lon": -66.46944, "width": 128, "size": 23},
+        {"name": "Sveedi", "kind": "country", "lat": 59.63867, "lon": 17.56518, "width": 103, "size": 23, "uppercase": true, "spacing": 3, "alternatives": [
+            {"lat": 56.45975, "lon": 14.94807}
+        ]},
+        {"name": "Dreizehn Inseln", "kind": "island", "lat": 55.95719, "lon": 15.58253, "width": 171, "size": 23},
+        {"name": "Thul’Izela", "kind": "country", "lat": 64.23366, "lon": -21.59511, "width": 164, "size": 23, "uppercase": true, "spacing": 3},
+        {"name": "Ilha de Maracá", "kind": "island", "lat": 2.07884, "lon": -50.41317, "width": 160, "size": 23},
+        {"name": "Brasiil", "kind": "country", "lat": 1.32387, "lon": -51.30581, "width": 111, "size": 23, "uppercase": true, "spacing": 3},
+        {"name": "Männerinsel", "kind": "island", "lat": 55.127, "lon": 14.95, "width": 138, "size": 23}
     ],
     "10": [
         {"name": "Siek", "kind": "sea", "lat": 50.7521, "lon": 7.3718, "width": 45, "size": 18},
-        {"name": "Ostsee", "kind": "sea", "lat": 54.5633, "lon": 12.8087, "width": 100, "size": 29},
         {"name": "Nordsee", "kind": "sea", "lat": 51.9451, "lon": 6.254, "width": 110, "size": 27, "alternatives": [
             {"lat": 51.32632, "lon": 3.83835},
-            {"lat": 53.12041, "lon": 0.74982, "width": 85, "size": 23, "spacing": 0.35, "angle": 0}
+            {"lat": 53.12041, "lon": 0.74982, "width": 85, "size": 23, "spacing": 0.35, "angle": 0},
+            {"lat": 53.87412, "lon": 1.21175, "width": 93, "size": 27},
+            {"lat": 60.10955, "lon": -1.0484, "width": 93, "size": 27},
+            {"lat": 54.85365, "lon": 7.99273, "width": 93, "size": 27},
+            {"lat": 52.61036, "lon": 5.13853, "width": 93, "size": 27}
         ]},
         {"name": "Ruupod", "kind": "landscape", "lat": 51.5975, "lon": 7.1109, "width": 118, "size": 27},
         {"name": "Eifel", "kind": "landscape", "lat": 50.1417, "lon": 6.9173, "width": 60, "size": 23},
@@ -369,7 +473,8 @@
         {"name": "Großer Fluss", "kind": "sea", "lat": 47.5743, "lon": 8.081, "width": 143, "size": 20, "spacing": 0.8, "angle": 4, "alternatives": [
             {"lat": 51.0509, "lon": 6.9296, "width": 112, "size": 18, "spacing": 0, "angle": 0},
             {"lat": 51.7338, "lon": 6.3295, "width": 112, "size": 18, "spacing": 0, "angle": 0},
-            {"lat": 51.3581, "lon": 6.6495, "width": 118, "size": 19, "spacing": 0, "angle": 0}
+            {"lat": 51.3581, "lon": 6.6495, "width": 118, "size": 19, "spacing": 0, "angle": 0},
+            {"lat": -0.176, "lon": -50.952, "width": 105, "size": 19, "spacing": 0, "angle": 0}
         ]},
         {"name": "Fraace", "kind": "country", "lat": 46.30805, "lon": 6.68106, "width": 156, "size": 22, "spacing": 5.7},
         {"name": "Ittalya", "kind": "country", "lat": 45.91963, "lon": 8.15872, "width": 163, "size": 19, "spacing": 5.3},
@@ -383,7 +488,18 @@
             {"lat": 49.67652, "lon": -2.80701, "width": 126, "size": 23, "spacing": 0.35, "angle": 0}
         ]},
         {"name": "Alanta-See", "kind": "sea", "lat": 48.22742, "lon": -5.03174, "width": 120, "size": 25, "spacing": 0.35, "alternatives": [
-            {"lat": 45.26619, "lon": -1.39389, "width": 125, "size": 26, "spacing": 0.35, "angle": -76}
+            {"lat": 45.26619, "lon": -1.39389, "width": 125, "size": 26, "spacing": 0.35, "angle": -76},
+            {"lat": 60.391, "lon": -7.07829, "width": 125, "size": 27, "spacing": 0},
+            {"lat": -35.57271, "lon": 21.04994, "width": 125, "size": 27, "spacing": 0},
+            {"lat": 39.19769, "lon": -73.81291, "width": 125, "size": 27, "spacing": 0},
+            {"lat": 36.62847, "lon": -75.41273, "width": 125, "size": 27, "spacing": 0},
+            {"lat": 38.28796, "lon": -28.90885, "width": 125, "size": 27, "spacing": 0},
+            {"lat": 37.54627, "lon": -25.82135, "width": 125, "size": 27, "spacing": 0},
+            {"lat": 46.03529, "lon": -28.03296, "width": 125, "size": 27, "spacing": 0},
+            {"lat": 25.32585, "lon": -46.0167, "width": 125, "size": 27, "spacing": 0},
+            {"lat": 32.47201, "lon": -17.13462, "width": 125, "size": 27, "spacing": 0},
+            {"lat": -7.70919, "lon": -14.1377, "width": 125, "size": 27, "spacing": 0},
+            {"lat": -37.02829, "lon": -12.78385, "width": 125, "size": 27, "spacing": 0}
         ]},
         {"name": "Pyrenäen", "kind": "range", "lat": 42.8085, "lon": 0.25818, "width": 162, "size": 26, "spacing": 2.1, "angle": 6},
         {"name": "Midmeer", "kind": "sea", "lat": 43.2872, "lon": 4.48792, "width": 98, "size": 24, "spacing": 0.35},
@@ -392,11 +508,32 @@
         {"name": "Lyme Bay", "kind": "sea", "lat": 50.61113, "lon": -2.86743, "width": 105, "size": 23, "spacing": 0.35},
         {"name": "Severn", "kind": "sea", "lat": 51.50361, "lon": -2.87567, "width": 77, "size": 23, "spacing": 0.35},
         {"name": "Snoodonja", "kind": "landscape", "lat": 53.06598, "lon": -3.88641, "width": 109, "size": 19, "spacing": 0},
-        {"name": "Guunsay", "kind": "island", "lat": 49.40204, "lon": -2.66968, "width": 89, "size": 19, "spacing": 0}
+        {"name": "Guunsay", "kind": "island", "lat": 49.40204, "lon": -2.66968, "width": 89, "size": 19, "spacing": 0},
+        {"name": "Kalter Sund", "kind": "sea", "lat": 54.5633, "lon": 12.8087, "width": 142, "size": 29, "alternatives": [
+            {"lat": 54.95827, "lon": 15.33177, "width": 138, "size": 27},
+            {"lat": 55.91491, "lon": 16.10428, "width": 138, "size": 27}
+        ]},
+        {"name": "Keloid Island", "kind": "island", "lat": 38.88303, "lon": -74.14662, "width": 142, "size": 23},
+        {"name": "Karibik", "kind": "sea", "lat": 12.63352, "lon": -68.5, "width": 91, "size": 27},
+        {"name": "Danmaak", "kind": "country", "lat": 55.03759, "lon": 9.00865, "width": 144, "size": 23, "uppercase": true, "spacing": 3},
+        {"name": "Sveedi", "kind": "country", "lat": 55.93901, "lon": 13.09537, "width": 103, "size": 23, "uppercase": true, "spacing": 3},
+        {"name": "Dreizehn Inseln", "kind": "island", "lat": 55.96491, "lon": 15.56046, "width": 171, "size": 23},
+        {"name": "Männerinsel", "kind": "island", "lat": 55.13529, "lon": 14.93077, "width": 138, "size": 23},
+        {"name": "Zeeland", "kind": "island", "lat": 55.81267, "lon": 12.17527, "width": 88, "size": 23},
+        {"name": "Öresund", "kind": "sea", "lat": 55.80649, "lon": 12.65454, "width": 99, "size": 27},
+        {"name": "Eluu-Insel", "kind": "island", "lat": 55.87256, "lon": 15.81863, "width": 113, "size": 23},
+        {"name": "São Miguel", "kind": "island", "lat": 37.77674, "lon": -25.51236, "width": 120, "size": 23},
+        {"name": "Picoo", "kind": "island", "lat": 38.49463, "lon": -28.31147, "width": 64, "size": 23},
+        {"name": "Faial", "kind": "island", "lat": 38.58593, "lon": -28.72483, "width": 56, "size": 23},
+        {"name": "Brasiil", "kind": "country", "lat": 0.41197, "lon": -51.25713, "width": 111, "size": 23, "uppercase": true, "spacing": 3},
+        {"name": "Sylt", "kind": "island", "lat": 54.9129, "lon": 8.33743, "width": 44, "size": 23},
+        {"name": "Eisiger Sund", "kind": "sea", "lat": 56.105, "lon": 15.67, "width": 106, "size": 19}
     ],
     "11": [
         {"name": "Nordsee", "kind": "sea", "lat": 51.2718, "lon": 2.70813, "width": 110, "size": 27, "alternatives": [
-            {"lat": 55.0591, "lon": -1.28265, "width": 85, "size": 23, "spacing": 0.35, "angle": 0}
+            {"lat": 55.0591, "lon": -1.28265, "width": 85, "size": 23, "spacing": 0.35, "angle": 0},
+            {"lat": 53.81683, "lon": 1.99607, "width": 93, "size": 27},
+            {"lat": 60.75424, "lon": 2.84775, "width": 93, "size": 27}
         ]},
         {"name": "Vulkaneifel", "kind": "landscape", "lat": 50.3507, "lon": 7.0251, "width": 152, "size": 25},
         {"name": "Laacher See", "kind": "sea", "lat": 50.3936, "lon": 7.2702, "width": 113, "size": 18},
@@ -414,7 +551,8 @@
         {"name": "Ärmelkanal", "kind": "sea", "lat": 51.08153, "lon": 2.00432, "width": 131, "size": 25, "spacing": 0.35, "alternatives": [
             {"lat": 51.06341, "lon": 1.50307, "width": 126, "size": 23, "spacing": 0.35, "angle": 0},
             {"lat": 50.05846, "lon": -4.78729, "width": 126, "size": 23, "spacing": 0.35, "angle": 0},
-            {"lat": 49.60359, "lon": -2.35519, "width": 126, "size": 23, "spacing": 0.35, "angle": 0}
+            {"lat": 49.60359, "lon": -2.35519, "width": 126, "size": 23, "spacing": 0.35, "angle": 0},
+            {"lat": 49.24621, "lon": -1.96019, "width": 137, "size": 27, "spacing": 0}
         ]},
         {"name": "Eisgebirge", "kind": "range", "lat": 45.8814, "lon": 6.92619, "width": 166, "size": 24, "spacing": 2.1, "angle": -42},
         {"name": "Midmeer", "kind": "sea", "lat": 42.99661, "lon": 5.87425, "width": 94, "size": 23, "spacing": 0.35, "alternatives": [
@@ -424,7 +562,39 @@
         {"name": "Tal des Todes", "kind": "landscape", "lat": 51.04053, "lon": -1.63422, "width": 134, "size": 19, "spacing": 0},
         {"name": "Test", "kind": "sea", "lat": 50.92987, "lon": -1.48041, "width": 39, "size": 19, "spacing": 0.35},
         {"name": "Guunsay", "kind": "island", "lat": 49.43598, "lon": -2.61681, "width": 89, "size": 19, "spacing": 0},
-        {"name": "Cornock", "kind": "island", "lat": 49.45295, "lon": -2.48772, "width": 83, "size": 19, "spacing": 0}
+        {"name": "Cornock", "kind": "island", "lat": 49.45295, "lon": -2.48772, "width": 83, "size": 19, "spacing": 0},
+        {"name": "Alanta-See", "kind": "sea", "lat": 36.00871, "lon": -75.45845, "width": 125, "size": 27, "alternatives": [
+            {"lat": 13.01548, "lon": -59.3498},
+            {"lat": 61.93756, "lon": -49.89385},
+            {"lat": 32.16422, "lon": -64.58258},
+            {"lat": 27.60608, "lon": -17.85992},
+            {"lat": -3.97168, "lon": -32.56196},
+            {"lat": -16.09831, "lon": -5.57855}
+        ]},
+        {"name": "Roanoke Island", "kind": "island", "lat": 35.90311, "lon": -75.66857, "width": 166, "size": 23},
+        {"name": "Karibik", "kind": "sea", "lat": 20.36178, "lon": -86.72263, "width": 91, "size": 27, "alternatives": [
+            {"lat": 18.67328, "lon": -72.56235}
+        ]},
+        {"name": "Barbedazz", "kind": "island", "lat": 13.18, "lon": -59.54687, "width": 114, "size": 23},
+        {"name": "Doggarland", "kind": "island", "lat": 60.84602, "lon": 2.65481, "width": 126, "size": 23},
+        {"name": "Sark", "kind": "island", "lat": 49.43144, "lon": -2.35981, "width": 55, "size": 23},
+        {"name": "Sveedi", "kind": "country", "lat": 55.5264, "lon": 13.18377, "width": 103, "size": 23, "uppercase": true, "spacing": 3},
+        {"name": "Zeeland", "kind": "island", "lat": 55.64663, "lon": 11.9086, "width": 88, "size": 23},
+        {"name": "Öresund", "kind": "sea", "lat": 55.62422, "lon": 12.69419, "width": 99, "size": 27},
+        {"name": "Eluu-Insel", "kind": "island", "lat": 55.92132, "lon": 15.82217, "width": 113, "size": 23},
+        {"name": "Königinneninsel", "kind": "island", "lat": 56.06764, "lon": 15.54065, "width": 178, "size": 23},
+        {"name": "Astrid-Insel", "kind": "island", "lat": 56.0776, "lon": 15.7336, "width": 129, "size": 23},
+        {"name": "Eselinsel", "kind": "island", "lat": 56.03044, "lon": 15.84071, "width": 98, "size": 23},
+        {"name": "Eisiger Sund", "kind": "sea", "lat": 56.11399, "lon": 15.67317, "width": 106, "size": 19},
+        {"name": "Groland", "kind": "country", "lat": 62.04751, "lon": -49.51207, "width": 139, "size": 23, "uppercase": true, "spacing": 3},
+        {"name": "Keloid Island", "kind": "island", "lat": 38.939, "lon": -74.141, "width": 142, "size": 23},
+        {"name": "Blutnadel", "kind": "island", "lat": 54.19827, "lon": 7.88549, "width": 107, "size": 23},
+        {"name": "Picoo", "kind": "island", "lat": 38.49463, "lon": -28.31147, "width": 64, "size": 23},
+        {"name": "Faial", "kind": "island", "lat": 38.58593, "lon": -28.72483, "width": 56, "size": 23},
+        {"name": "Kalter Sund", "kind": "sea", "lat": 55.991, "lon": 15.878, "width": 138, "size": 27, "alternatives": [
+            {"lat": 55.91491, "lon": 16.10428}
+        ]},
+        {"name": "Marsh Island", "kind": "island", "lat": 29.58615, "lon": -91.82773, "width": 141, "size": 23}
     ],
     "12": [
         {"name": "Laacher See", "kind": "sea", "lat": 50.3976, "lon": 7.2699, "width": 117, "size": 19},
@@ -448,13 +618,67 @@
         {"name": "Île d’If", "kind": "island", "lat": 43.26846, "lon": 5.32391, "width": 53, "size": 17, "spacing": 0.7},
         {"name": "Midmeer", "kind": "sea", "lat": 42.30398, "lon": 8.52367, "width": 98, "size": 24, "spacing": 0.35},
         {"name": "Tamms", "kind": "sea", "lat": 51.4972, "lon": 0.03262, "width": 66, "size": 19, "spacing": 0.35},
-        {"name": "Ärmelkanal", "kind": "sea", "lat": 51.03211, "lon": 1.23047, "width": 126, "size": 23, "spacing": 0.35},
+        {"name": "Ärmelkanal", "kind": "sea", "lat": 51.03211, "lon": 1.23047, "width": 126, "size": 23, "spacing": 0.35, "alternatives": [
+            {"lat": 49.53943, "lon": -2.64849, "width": 137, "size": 27, "spacing": 0}
+        ]},
         {"name": "Nordsee", "kind": "sea", "lat": 51.3795, "lon": 1.52332, "width": 85, "size": 23, "spacing": 0.35, "alternatives": [
             {"lat": 52.9029, "lon": 0.3059, "width": 85, "size": 23, "spacing": 0.35, "angle": 0},
-            {"lat": 52.49302, "lon": 1.86115, "width": 85, "size": 23, "spacing": 0.35, "angle": 0}
+            {"lat": 52.49302, "lon": 1.86115, "width": 85, "size": 23, "spacing": 0.35, "angle": 0},
+            {"lat": 53.77851, "lon": 1.7451, "width": 93, "size": 27, "spacing": 0},
+            {"lat": 51.49192, "lon": 1.55007, "width": 93, "size": 27, "spacing": 0},
+            {"lat": 54.13415, "lon": 7.78524, "width": 93, "size": 27, "spacing": 0}
         ]},
         {"name": "Guunsay", "kind": "island", "lat": 49.45228, "lon": -2.61818, "width": 89, "size": 19, "spacing": 0},
         {"name": "Cornock", "kind": "island", "lat": 49.45317, "lon": -2.50591, "width": 83, "size": 19, "spacing": 0},
-        {"name": "Aaire", "kind": "sea", "lat": 53.76799, "lon": -1.47045, "width": 49, "size": 19, "spacing": 0.35}
+        {"name": "Aaire", "kind": "sea", "lat": 53.76799, "lon": -1.47045, "width": 49, "size": 19, "spacing": 0.35},
+        {"name": "Alanta-See", "kind": "sea", "lat": 38.52838, "lon": -74.73132, "width": 125, "size": 27, "alternatives": [
+            {"lat": 38.82599, "lon": -74.03632},
+            {"lat": 28.53827, "lon": -80.46745},
+            {"lat": 18.51966, "lon": -66.1445},
+            {"lat": 57.57171, "lon": -13.6674},
+            {"lat": 47.06521, "lon": -52.66331},
+            {"lat": 38.3806, "lon": -28.44435},
+            {"lat": 38.52781, "lon": -28.82452},
+            {"lat": 0.0298, "lon": -47.85068}
+        ]},
+        {"name": "Chesapeake Bay", "kind": "sea", "lat": 38.05675, "lon": -76.29061, "width": 182, "size": 27, "alternatives": [
+            {"lat": 39.31375, "lon": -76.37428}
+        ]},
+        {"name": "Keloid Island", "kind": "island", "lat": 38.92302, "lon": -74.14103, "width": 142, "size": 23},
+        {"name": "Insel der Höllenhunde", "kind": "island", "lat": 39.24705, "lon": -76.29634, "width": 239, "size": 23},
+        {"name": "Gomex-See", "kind": "sea", "lat": 29.67698, "lon": -89.35059, "width": 126, "size": 27, "alternatives": [
+            {"lat": 29.49534, "lon": -91.75186}
+        ]},
+        {"name": "Marsh Island", "kind": "island", "lat": 29.58615, "lon": -91.82773, "width": 141, "size": 23},
+        {"name": "Canaral", "kind": "island", "lat": 28.45741, "lon": -80.57834, "width": 87, "size": 23},
+        {"name": "Karibik", "kind": "sea", "lat": 17.8797, "lon": -76.70778, "width": 91, "size": 27, "alternatives": [
+            {"lat": 17.9276, "lon": -66.51833}
+        ]},
+        {"name": "Paan’ma", "kind": "sea", "lat": 8.66991, "lon": -80.97604, "width": 105, "size": 27},
+        {"name": "Hope River", "kind": "sea", "lat": 18.04463, "lon": -76.7174, "width": 95, "size": 19},
+        {"name": "Blutnadel", "kind": "island", "lat": 54.19827, "lon": 7.88549, "width": 107, "size": 23},
+        {"name": "Kalter Sund", "kind": "sea", "lat": 55.05919, "lon": 14.61268, "width": 138, "size": 27, "alternatives": [
+            {"lat": 55.25705, "lon": 15.05758},
+            {"lat": 55.94304, "lon": 15.69328},
+            {"lat": 55.87342, "lon": 15.7225},
+            {"lat": 56.11232, "lon": 15.66406}
+        ]},
+        {"name": "Sveedi", "kind": "country", "lat": 56.21058, "lon": 15.50442, "width": 103, "size": 23, "uppercase": true, "spacing": 3},
+        {"name": "Männerinsel", "kind": "island", "lat": 55.14405, "lon": 14.78674, "width": 138, "size": 23, "alternatives": [
+            {"lat": 55.18498, "lon": 14.86841}
+        ]},
+        {"name": "Zeeland", "kind": "island", "lat": 55.66021, "lon": 12.46399, "width": 88, "size": 23},
+        {"name": "Öresund", "kind": "sea", "lat": 55.70067, "lon": 12.68097, "width": 99, "size": 27},
+        {"name": "Eluu-Insel", "kind": "island", "lat": 55.92039, "lon": 15.82584, "width": 113, "size": 23},
+        {"name": "Königinneninsel", "kind": "island", "lat": 56.06559, "lon": 15.58697, "width": 178, "size": 23},
+        {"name": "Astrid-Insel", "kind": "island", "lat": 56.06636, "lon": 15.71847, "width": 129, "size": 23},
+        {"name": "Eselinsel", "kind": "island", "lat": 56.05081, "lon": 15.84268, "width": 98, "size": 23},
+        {"name": "Eisiger Sund", "kind": "sea", "lat": 56.0995, "lon": 15.66182, "width": 145, "size": 27},
+        {"name": "Eirii", "kind": "country", "lat": 51.84502, "lon": -8.3885, "width": 68, "size": 23, "uppercase": true, "spacing": 3},
+        {"name": "Faunland", "kind": "country", "lat": 47.135, "lon": -52.829, "width": 155, "size": 23, "uppercase": true, "spacing": 3},
+        {"name": "Picoo", "kind": "island", "lat": 38.50241, "lon": -28.31148, "width": 64, "size": 23},
+        {"name": "Faial", "kind": "island", "lat": 38.58205, "lon": -28.72358, "width": 56, "size": 23},
+        {"name": "Alto de Pico", "kind": "peak", "lat": 38.469, "lon": -28.398, "width": 121, "size": 19, "volcano": true, "elevation": "2.335 m"},
+        {"name": "Doggarland", "kind": "island", "lat": 60.84, "lon": 2.65, "width": 126, "size": 23}
     ]
 }

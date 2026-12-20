@@ -148,3 +148,28 @@
     background-size: 23.21% 42.86%, 15.54% 33.48%, 15.54% 33.48%;
     background-position: center, 24.31% 51.68%, 75.69% 51.68%;
 }
+
+/* Die drei Hydritenzeichen bringen ihren eigenen farbigen Rand mit. */
+.place-symbol:is(.place-hydrit, .place-abandoned, .place-station)::before { content: none; }
+.place-symbol.place-hydrit::after {
+    background-image: url('../images/maddraxiversum/places/hydrit-underwatercity.svg'),
+        url('../images/maddraxiversum/places/hydrit-wave.svg'),
+        url('../images/maddraxiversum/places/hydrit-marker.svg');
+    background-size: 66.67% 16.67%, 64.58% 9.95%, 100% 100%;
+    background-position: 50% 45%, 50% 70.56%, center;
+}
+.place-symbol.place-abandoned::after {
+    background-image: url('../images/maddraxiversum/places/abandoned-brokendome.svg'),
+        url('../images/maddraxiversum/places/abandoned-water.svg'),
+        url('../images/maddraxiversum/places/abandoned-marker.svg');
+    background-size: 45.83% 25%, 52.08% 13.54%, 100% 100%;
+    background-position: 50% 44.44%, 50% 71.08%, center;
+}
+.place-symbol.place-station::after {
+    background-image: url('../images/maddraxiversum/places/station-periscope.svg'),
+        url('../images/maddraxiversum/places/station-wave.svg'),
+        url('../images/maddraxiversum/places/station-researchstation.svg'),
+        url('../images/maddraxiversum/places/station-marker.svg');
+    background-size: 18.75% 23.96%, 60.42% 13.38%, 45.83% 25%, 100% 100%;
+    background-position: 50% 19.18%, 50% 43.49%, 50% 69.44%, center;
+}

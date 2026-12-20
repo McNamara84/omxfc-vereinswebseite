@@ -434,10 +434,11 @@ test('Suizza loads the Zürichsee detail tiles at zoom 12 with and without fog',
     await expect(bunker).toHaveCount(0);
 });
 
-for (const { region, name, category, novel, title, crop, heading } of [
+for (const { region, name, category, novel, title, crop, heading, cycle } of [
     { region: 'Beljeq', name: 'Bryssels', category: 'Bewohnte Ruinenstadt', novel: 15, title: /Die Heiler/, crop: '2097/1374', heading: 'Am Fuß des Atomiums' },
     { region: 'Britana', name: 'Landán', category: 'Ruinenstadt', novel: 17, title: /Blick in die Vergangenheit/, crop: '2046/1361', heading: 'Eine Insel im Kratersee' },
     { region: 'Fraace', name: 'Parii', category: 'Ruinenstadt · Austausch 2549', novel: 14, title: /Der Tod über Paris/, crop: '2074/1409', heading: 'Die Stadt der Taratzen' },
+    { region: 'Alanta-See', name: 'Hykton', category: 'Hydritenstadt', novel: 32, title: /Seelenträger/, crop: '1196/1571', heading: 'Hauptstadt des Neun-Städte-Bundes', cycle: /Meeraka/ },
 ]) {
     test(`${region} loads west of 5°E and shares the ${name} name with MX ${novel}`, async ({ page }) => {
         test.setTimeout(60_000);
@@ -445,6 +446,7 @@ for (const { region, name, category, novel, title, crop, heading } of [
         await login(page);
         await page.goto('/maddraxiversum');
         await ready(page, '[data-maddraxiversum-map]');
+        if (cycle) await page.getByRole('checkbox', { name: cycle }).check();
         await zoomToMax(page);
         await page.getByRole('button', { name: 'Romanliste' }).click();
         await page.locator('#journey-list').getByRole('button', { name: title }).click();
@@ -459,6 +461,14 @@ for (const { region, name, category, novel, title, crop, heading } of [
         await city.press('Enter');
         await expect(page.locator('[data-place-card]')).toContainText(heading);
         await expect(page.locator('[data-journey-card]')).toBeHidden();
+        if (region === 'Alanta-See') {
+            await page.getByRole('checkbox', { name: 'Alle Hydritenorte' }).uncheck();
+            await expect(city).toHaveCount(0);
+            await expect(page.locator('[data-place-card]')).toBeHidden();
+            await expect(page.locator('#map .journey-name').filter({ hasText: name })).toHaveCount(0);
+            await page.getByRole('checkbox', { name: 'Alle Hydritenorte' }).check();
+            await expect(city).toBeVisible();
+        }
     });
 }
 

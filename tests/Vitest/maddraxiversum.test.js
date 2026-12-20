@@ -39,7 +39,7 @@ beforeEach(() => {
     vi.spyOn(console, 'log').mockImplementation(() => {});
     vi.spyOn(console, 'error').mockImplementation(() => {});
     window.alert = vi.fn();
-    document.body.innerHTML = '<meta name="csrf-token" content="TOKEN"><div id="map" data-max-zoom="12" data-world-zoom="6" data-tile-url="/maddraxiversum/karte/ittalya/{z}/{x}/{y}"></div><dialog id="mission-modal"></dialog><h3 id="mission-title"></h3><p id="mission-description"></p><span id="mission-duration"></span><button id="start-mission"></button>';
+    document.body.innerHTML = '<meta name="csrf-token" content="TOKEN"><div id="map" data-max-zoom="12" data-world-zoom="6" data-sea-zoom="9" data-tile-url="/maddraxiversum/karte/ittalya/{z}/{x}/{y}"></div><dialog id="mission-modal"></dialog><h3 id="mission-title"></h3><p id="mission-description"></p><span id="mission-duration"></span><button id="start-mission"></button>';
     document.querySelector('dialog').showModal = vi.fn();
     document.querySelector('dialog').close = vi.fn();
     wikiCities = document.createElement('input');
@@ -161,7 +161,7 @@ describe('Maddraxiversum lifecycle', () => {
         mount(); await tick();
         const [url, options] = mocks.leaflet.tileLayer.mock.calls[1];
         expect(url).toContain('/ittalya/');
-        expect(options).toMatchObject({ minZoom: 7, maxZoom: 12, noWrap: true, bounds: [[34, -6.5], [56, 20]] });
+        expect(options).toMatchObject({ minZoom: 7, maxZoom: 12, noWrap: true, bounds: [[-60.25, -98.25], [69.25, 30.5]] });
         const scale = mocks.leaflet.control.scale.mock.results[0].value;
         expect(scale.getContainer().hidden).toBe(true);
         mocks.map.getZoom.mockReturnValue(12);
@@ -175,6 +175,9 @@ describe('Maddraxiversum lifecycle', () => {
             [2212, 1538], [2145, 1435], [2116, 1454], [2152, 1429], [2130, 1381], [2161, 1323],
             [2200, 1343], [2080, 1367], [2094, 1380], [1993, 1409], [1996, 1417], [2074, 1409], [2151, 1518],
             [2046, 1361], [1995, 1328], [2049, 1336], [2019, 1398], [1974, 1390], [2029, 1295],
+            // Vernon, Hykton, Kolay, Gomex-See, Neu-Drytor, Kingston, Gudhjem und offener Atlantik.
+            [2068, 1320], [1196, 1571], [2290, 2479], [1032, 1694], [1527, 1753], [1174, 1840],
+            [2218, 1291], [1763, 2048], [1996, 1409],
         ]) {
             for (let z = 7; z <= 12; z++) {
                 const x = column >> (12 - z);
@@ -184,12 +187,10 @@ describe('Maddraxiversum lifecycle', () => {
         }
         const done = vi.fn();
         const gap = details.createTile({ z: 12, x: 2180, y: 1538 }, done);
-        const atlantic = details.createTile({ z: 12, x: 1996, y: 1409 }, done);
-        const outside = details.createTile({ z: 12, x: 2212, y: 1100 }, done);
+        const outside = details.createTile({ z: 12, x: 10, y: 1200 }, done);
         expect(done).not.toHaveBeenCalled();
         await tick();
         expect(done).toHaveBeenCalledWith(null, gap);
-        expect(done).toHaveBeenCalledWith(null, atlantic);
         expect(done).toHaveBeenCalledWith(null, outside);
     });
     it('loads wiki markers only on demand and respects the switch while loading and zooming', async () => {

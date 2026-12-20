@@ -34,6 +34,9 @@ class MaddraxiversumController extends Controller
 
     private const int WORLD_ZOOM = 6;
 
+    // Ab Z9 überlagern die feineren Küsten, Inseln und Untiefen die durchgehende Tiefenkarte.
+    private const int SEA_ZOOM = 9;
+
     public function __construct(
         private readonly TeamPointService $teamPointService,
         private readonly MaddraxiversumBaxxService $maddraxiversumBaxxService,
@@ -60,6 +63,7 @@ class MaddraxiversumController extends Controller
             'places' => $showMap ? $places->catalog($canRevealWorld) : [],
             'maxZoom' => self::MAX_ZOOM,
             'worldZoom' => self::WORLD_ZOOM,
+            'seaZoom' => self::SEA_ZOOM,
             'canRevealWorld' => $canRevealWorld,
             'userPoints' => $this->teamPointService->getUserPoints($user),
             'rewardConfiguration' => $this->maddraxiversumBaxxService->getMemberConfiguration(),
@@ -296,7 +300,7 @@ class MaddraxiversumController extends Controller
                 return response()->file($path, $headers)->setPrivate();
             }
 
-            $tile = imagecreatefrompng($path);
+            $tile = imagecreatefrompng($path) ?: abort(500);
         } else {
             $tile = $this->detailTile($z, $x, $y);
         }
@@ -310,28 +314,46 @@ class MaddraxiversumController extends Controller
 
     private function detailTile(int $z, int $x, int $y): GdImage
     {
-        // Je 4 × 4 Kacheln teilen sich eine Datei. Die transparenten Ränder
-        // blenden benachbarte Regionen ineinander über.
-        $column = intdiv($x, 4);
-        $row = intdiv($y, 4);
         $tile = null;
+        // Auf offener See gibt es nur die Tiefenkarte. Feinere Ebenen blenden
+        // sich an ihren Rändern ein. Die vorhandenen Landkarten behalten Vorrang.
+        for ($level = min($z, self::SEA_ZOOM); $level <= $z; $level++) {
+            $tile = $this->overlayBlock($tile, 'alanta', $level, $x, $y, 1 << ($z - $level));
+        }
         foreach (['britana', 'fraace', 'beljeq', 'doyzland', 'suizza', 'ittalya'] as $region) {
-            $path = resource_path("maps/maddraxiversum/{$region}/{$z}/{$column}/{$row}.webp");
-            if (! is_file($path)) {
-                continue;
-            }
-
-            if ($tile === null) {
-                $tile = imagecreatetruecolor(256, 256);
-                imagesavealpha($tile, true);
-                imagealphablending($tile, false);
-            }
-            $block = imagecreatefromwebp($path);
-            imagecopy($tile, $block, 0, 0, ($x % 4) * 256, ($y % 4) * 256, 256, 256);
-            imagealphablending($tile, true);
+            $tile = $this->overlayBlock($tile, $region, $z, $x, $y);
         }
 
-        abort_if($tile === null, 404);
+        return $tile ?? abort(404);
+    }
+
+    private function overlayBlock(?GdImage $tile, string $region, int $level, int $x, int $y, int $scale = 1): ?GdImage
+    {
+        // Ein Block enthält 4 × 4 XYZ-Kacheln der Quellstufe.
+        $span = 4 * $scale;
+        $column = intdiv($x, $span);
+        $row = intdiv($y, $span);
+        $path = resource_path("maps/maddraxiversum/{$region}/{$level}/{$column}/{$row}.webp");
+        if (! is_file($path)) {
+            return $tile;
+        }
+
+        $block = imagecreatefromwebp($path) ?: abort(500);
+        $size = intdiv(256, $scale);
+        $left = ($x % $span) * $size;
+        $top = ($y % $span) * $size;
+        if ($tile === null) {
+            $tile = imagecreatetruecolor(256, 256);
+            imagesavealpha($tile, true);
+            imagealphablending($tile, false);
+        }
+        if ($scale > 1) {
+            $crop = imagecrop($block, ['x' => $left, 'y' => $top, 'width' => $size, 'height' => $size]) ?: abort(500);
+            $block = imagescale($crop, 256, 256, IMG_BILINEAR_FIXED) ?: abort(500);
+            $left = $top = 0;
+        }
+        imagecopy($tile, $block, 0, 0, $left, $top, 256, 256);
+        imagealphablending($tile, true);
 
         return $tile;
     }

@@ -190,6 +190,11 @@ test('index shows map when user has unlocked reward', function (): void {
         ->assertSee('aria-controls="map-settings"', false)
         ->assertSee('data-place-filter="tech"', false)
         ->assertSee('data-place-filter="bunker"', false)
+        ->assertSee('data-sea-zoom="9"', false)
+        ->assertSee('data-place-filter="hydritenorte"', false)
+        ->assertSee('data-place-filter="hydrit"', false)
+        ->assertSee('data-place-filter="abandoned"', false)
+        ->assertSee('data-place-filter="station"', false)
         ->assertSee('Grotta Gigante')
         ->assertDontSee('Ortsregister')
         ->assertDontSee('Relief 2556')
@@ -208,10 +213,19 @@ test('each mapped place has one marker and safe label positions at every detail 
     $fog = new MaddraxiversumFog;
     $service = new MaddraxiversumPlaces($fog);
     $places = collect($service->catalog(false));
-    expect($places)->toHaveCount(149)
-        ->and($places->unique('name'))->toHaveCount(149)
-        ->and($places->countBy('type')->all())->toMatchArray(['city' => 76, 'ruin' => 46, 'history' => 5, 'water' => 2, 'cave' => 1, 'bunker' => 18, 'tech' => 1])
-        ->and($places->countBy('minZoom')->all())->toMatchArray([7 => 24, 8 => 44, 9 => 32, 10 => 26, 11 => 2, 12 => 21])
+    expect($places)->toHaveCount(196)
+        ->and($places->unique('name'))->toHaveCount(196)
+        ->and($places->countBy('type')->all())->toMatchArray([
+            'city' => 93, 'ruin' => 56, 'history' => 8, 'water' => 3, 'cave' => 1, 'bunker' => 23, 'tech' => 1,
+            'hydrit' => 8, 'abandoned' => 2, 'station' => 1,
+        ])
+        ->and($places->countBy('minZoom')->all())->toMatchArray([7 => 36, 8 => 59, 9 => 36, 10 => 34, 11 => 3, 12 => 28])
+        ->and($places->firstWhere('name', 'Neu-Drytor'))->toMatchArray(['type' => 'hydrit', 'lat' => 25.04375, 'lon' => -45.71458])
+        ->and($places->firstWhere('name', 'En’jak'))->toMatchArray(['type' => 'station', 'minZoom' => 9])
+        ->and($places->firstWhere('name', 'Amerdaam'))->toMatchArray(['type' => 'water'])
+        ->and($places->where('type', 'abandoned')->pluck('name')->all())->toEqualCanonicalizing(['Drytor', 'Dykan'])
+        ->and(data_get($places->firstWhere('name', 'Bunker Kalskroona'), 'layouts.12.offset'))->toBe([68, 60])
+        ->and(data_get($places->firstWhere('name', 'Bunker Kopenhagen'), 'layouts.12.offset'))->toBe([68, 60])
         ->and($places->firstWhere('name', 'Züri')['minZoom'])->toBe(7)
         ->and($places->firstWhere('name', 'Züri')['type'])->toBe('ruin')
         ->and($places->firstWhere('name', 'Geneeva')['type'])->toBe('city')
@@ -240,6 +254,7 @@ test('each mapped place has one marker and safe label positions at every detail 
             'Bunker de Broglies', 'Schutzraum Russin', 'Marienthal', 'Hardt-Bunker', 'Neue Speicherstadt',
             'Bunker Lybekk', 'Orguudoos Höllentor', 'Bunker Tysburk', 'Bunker bei Laabsisch', 'Milans Bunker', 'Bunker Le Havre',
             'Bunker London', 'Bunker Salisbury', 'Bunker Leeds', 'Bunker Birmingham', 'Bunker Sureei', 'Subplymouth I', 'Subplymouth II',
+            'Bunker der Keloids', 'Bunker Kopenhagen', 'Bunker Kalskroona', 'Bunker Marsh Island', 'Bunker Canaral',
         ])
         ->and($places->firstWhere('name', 'Rooma')['history'][2549]['name'])->toBe('Rom');
 
@@ -253,7 +268,13 @@ test('each mapped place has one marker and safe label positions at every detail 
             ->and($place['source'])->not->toBeEmpty()
             ->and(array_keys($place['layouts']))->toBe(range($place['minZoom'], 12));
         foreach ($place['layouts'] as $zoom => $layout) {
-            expect($layout['fogAnchors'])->not->toBeEmpty();
+            if ($place['name'] === 'Neu-Martok’shimre' && $zoom === 8) {
+                // Im schmalen Flusslauf passt bei aktivem Nebel zunächst nur der Marker.
+                expect($layout)->toHaveKey('fogAnchors', [])
+                    ->and($place['visibleWithFog'])->toBeTrue();
+            } else {
+                expect($layout['fogAnchors'])->not->toBeEmpty();
+            }
             [$dx, $dy] = $layout['offset'] ?? [0, 0];
             foreach ($layout['fogAnchors'] as [$x, $y]) {
                 expect($fog->revealsLabel($place['lat'], $place['lon'], $zoom, $layout['width'], $layout['height'], $x - $dx, $y - $dy))->toBeTrue();
@@ -301,7 +322,7 @@ test('each detail catalogue covers every zoom through 12 and references private 
             $this->assertSame([1024, 1024, IMAGETYPE_WEBP], array_slice(getimagesize($path), 0, 3), $path);
         }
     }
-})->with(['ittalya', 'suizza', 'doyzland', 'beljeq', 'fraace', 'britana']);
+})->with(['ittalya', 'suizza', 'doyzland', 'beljeq', 'fraace', 'britana', 'alanta']);
 
 test('all six detail levels return the right 256 pixel crop under the fog', function (string $region, array $samples): void {
     $this->actingAs($this->actingMember('Ehrenmitglied'));
@@ -352,7 +373,26 @@ test('all six detail levels return the right 256 pixel crop under the fog', func
         [12, 2046, 1361, 254, 230], [12, 1995, 1328, 73, 106], [12, 2049, 1336, 247, 214],
         [12, 2000, 1382, 220, 107], [12, 2001, 1382, 89, 6], [12, 2019, 1398, 64, 195],
     ]],
+    'Neu-Drytor, Kolay, Gomex-See, Jamaika und Bornholm' => ['alanta', [
+        [7, 47, 54, 190, 204], [8, 95, 109, 125, 152], [9, 190, 219, 251, 48],
+        [10, 381, 438, 247, 97], [11, 763, 876, 239, 195], [12, 1527, 1753, 222, 134],
+        [12, 2290, 2479, 152, 81], [12, 1032, 1694, 135, 232], [12, 1174, 1840, 68, 22], [12, 2218, 1291, 80, 81],
+    ]],
 ]);
+
+test('open water uses the appropriate depth tile crop and the Kolay extension stays at sea', function (): void {
+    $this->actingAs($this->actingMember('Ehrenmitglied'));
+    $response = $this->get('/maddraxiversum/karte/ittalya/12/1763/2048')->assertOk();
+    $tile = imagecreatefromstring($response->streamedContent()) ?: $this->fail('Ungültige PNG-Kachel');
+    $source = imagecreatefromwebp(resource_path('maps/maddraxiversum/alanta/9/55/64.webp')) ?: $this->fail('Ungültiger WebP-Block');
+    expect([imagesx($tile), imagesy($tile)])->toBe([256, 256])
+        ->and(imagecolorat($tile, 128, 128))->toBe(imagecolorat($source, 112, 16))->toBeBetween(1, 0xFFFFFF);
+
+    $fog = new MaddraxiversumFog;
+    expect($fog->contains(-35.4117361, 21.3218501))->toBeTrue()
+        ->and($fog->contains(-34.2, 21.32))->toBeFalse()
+        ->and($fog->contains(-35.41, 22.1))->toBeFalse();
+});
 
 test('a shared Alpine tile preserves both regions and blends the transparent border', function (): void {
     $admin = $this->actingMember('Admin');
@@ -544,6 +584,23 @@ test('journeys split at gaps in the fog and preserve continuous stretches across
         ->and($fog->visiblePaths([[0, -148], [0, -147]]))->toBe([]);
 });
 
+test('fog keeps concave coasts intact across southern latitude bands', function (): void {
+    File::partialMock()->shouldReceive('get')->with(resource_path('maps/maddraxiversum/atlantik.json'))
+        ->andReturn('{"bay":[[-155,-8],[-145,-8],[-145,3],[-149,3],[-149,-5],[-151,-5],[-151,3],[-155,3]]}');
+    $fog = new MaddraxiversumFog;
+    expect($fog->contains(-4, -152))->toBeTrue()
+        ->and($fog->contains(-4, -150))->toBeFalse()
+        ->and($fog->contains(-5.001, -150))->toBeTrue()
+        ->and($fog->revealsLabel(-4.5, -151.1, 8, 24, 16))->toBeTrue()
+        ->and($fog->revealsLabel(-4.5, -151.1, 8, 80, 16))->toBeFalse()
+        ->and($fog->revealsLabel(-5, -151.1, 8, 80, 16))->toBeFalse();
+
+    $parts = $fog->visiblePaths([[-6, -150], [1, -150]]);
+    expect($parts)->toHaveCount(1)
+        ->and($parts[0])->toHaveCount(2)
+        ->and($parts[0][1][0])->toEqualWithDelta(-5, 1e-10);
+});
+
 test('the world label catalogue follows the approved zoom ranges and Meeraka selection', function (): void {
     $user = $this->actingMember('Admin');
     $this->purchaseMaddraxiversumReward($user);
@@ -597,7 +654,9 @@ test('labels with fog must fit completely including their margins', function ():
         ->and(array_column($levels[1], 'name'))->toBe(['Alanta-See'])
         ->and(array_column($levels[5], 'name'))->toContain('Nordsee', 'Doyzland', 'Ittalya')
         ->and(array_column($levels[6], 'name'))->toContain('Beljeq', 'Suizza', 'Ärmelkanal', 'Apenninen', 'Vesuv', 'Lorly')
-        ->and(array_column($levels[7], 'name'))->toContain('Saadina', 'Zilija', 'Vesuv', 'Doyzland', 'Beljeq', 'Nordsee', 'Ostsee', 'Ruupod')->not->toContain('Midmeer', 'Aadrya')
+        ->and(array_column($levels[7], 'name'))->toContain('Saadina', 'Zilija', 'Vesuv', 'Doyzland', 'Beljeq', 'Nordsee', 'Kalter Sund', 'Ruupod')->not->toContain('Midmeer', 'Aadrya', 'Ostsee')
+        ->and(array_column($levels[7], 'name'))->toContain('Gomex-See', 'Karibik', 'Jamaika')
+        ->and(array_column($levels[12], 'name'))->toContain('Kalter Sund', 'Eluu-Insel', 'Königinneninsel', 'Doggarland', 'Keloid Island')
         ->and(array_column($levels[7], 'name'))->toContain('Fraace', 'Ärmelkanal', 'Alanta-See', 'Zentralmassiv', 'Vogesen')
         ->and($response->json('levels.8.*.name'))->toContain('Beljeq', 'Fraace')
         ->and(array_column($levels[9], 'name'))->toContain('Suizza', 'Eisgebirge', 'Zürichsee', 'Kleines Meer', 'Rhone', 'Kosikaa')

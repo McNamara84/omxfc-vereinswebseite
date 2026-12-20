@@ -16,7 +16,7 @@ const names = () => [...document.querySelectorAll('.maddraxiversum-label--place'
 const captions = () => [...document.querySelectorAll('.journey-name')].map(node => node.textContent);
 const paint = () => vi.advanceTimersByTimeAsync(30);
 const filter = type => find(`[data-place-filter="${type}"]`).click();
-const types = ['city', 'ruin', 'water', 'history', 'tech', 'bunker'];
+const types = ['city', 'ruin', 'water', 'history', 'tech', 'bunker', 'hydritenorte', 'hydrit', 'abandoned', 'station'];
 const fields = ['name', 'category', 'heading', 'description', 'note', 'source'];
 let map, root, controller, cities, labels, card, media;
 
@@ -36,6 +36,7 @@ beforeEach(() => {
             <input id="labels" data-maddraxiversum-labels type="checkbox" checked><input id="cities" type="checkbox" checked>
             <div data-place-controls>
                 <details></details>
+                <div data-hydritenorte hidden><details></details></div>
                 ${types.map(type => `<input type="checkbox" data-place-filter="${type}" checked>`).join('')}
             </div>
             <aside data-place-card hidden>
@@ -74,7 +75,31 @@ afterEach(() => {
     vi.useRealTimers();
 });
 
-it('introduces the places at their individual zoom thresholds and replaces old wiki hits', () => {
+it('covers every place with native terrain at each detail zoom before falling back to parent tiles', () => {
+    const catalogues = Object.values(import.meta.glob('../../resources/maps/maddraxiversum/*/coverage.json', {
+        import: 'default', eager: true,
+    }));
+    for (const { name, lat, lon } of places) {
+        for (let z = 7; z <= 12; z++) {
+            const { x, y } = map.project([lat, lon], z).divideBy(256).floor();
+            const native = catalogues.some(catalogue => catalogue[z]?.[y]?.some((start, i, ranges) =>
+                i % 2 === 0 && start <= x && x <= ranges[i + 1]));
+            expect(native, name + ' · ' + [z, x, y].join('/')).toBe(true);
+        }
+    }
+});
+
+it.each([7, 8, 9, 10, 11, 12])('introduces all places assigned to zoom %i at their threshold', zoom => {
+    mount();
+    for (const { name, lat, lon } of places.filter(place => place.minZoom === zoom)) {
+        map.setView([lat, lon], zoom - 1, { animate: false });
+        expect(pin(name), name).toBeNull();
+        map.setZoom(zoom);
+        expect(pin(name), name).toBeTruthy();
+    }
+});
+
+it('replaces old wiki hits and remembers the selected place filters', () => {
     const layer = mount();
     expect(layer.replaces('Rooma')).toBe(true);
     expect(layer.replaces('Rom (Cesaren-Welt)')).toBe(true);
@@ -98,12 +123,6 @@ it('introduces the places at their individual zoom thresholds and replaces old w
     }
     expect(layer.replaces('Waashton')).toBe(false);
     expect(pins()).toHaveLength(0);
-    for (const { name, minZoom, lat, lon } of places) {
-        map.setView([lat, lon], minZoom - 1, { animate: false });
-        expect(pin(name), name).toBeNull();
-        map.setZoom(minZoom);
-        expect(pin(name), name).toBeTruthy();
-    }
     map.setView([44.8, 11], 8);
     expect(pin('Millan')).toBeTruthy();
     filter('ruin');
@@ -439,7 +458,62 @@ it('shows the village on Guunsay as a settlement and keeps the rock off Sainpeer
     expect(pin('Dorf der Technos')).toBeNull();
 });
 
-it.each([['Landán', 17], ['Plymeth', 21], ['Subplymouth I', 22]])('labels %s once across the four cycles', async (name, number) => {
+it('filters Hydritenorte independently of surface cities and keeps the master switch available', async () => {
+    map.setView([38.85, -74.45], 8);
+    const layer = mount();
+    const group = find('[data-hydritenorte]');
+    expect(group.hidden).toBe(false);
+    expect(group.querySelector('details').open).toBe(true);
+    expect(layer.replaces('Drytor (Stadt)')).toBe(true);
+    expect(layer.replaces("En'jak")).toBe(true);
+    cities.click();
+    await paint();
+    expect(pin('Nuu’ork')).toBeNull();
+    expect(names()).toContain('Hykton');
+    filter('abandoned');
+    expect(pin('Drytor')).toBeNull();
+    pin('Hykton').click();
+    expect(find('[data-place-field="category"]').textContent).toBe('Hydritenstadt');
+    filter('hydritenorte');
+    expect(card.hidden).toBe(true);
+    expect(pin('Hykton')).toBeNull();
+    expect(group.hidden).toBe(false);
+    expect(JSON.parse(localStorage.getItem('omxfc.maddraxiversum.places')))
+        .toMatchObject({ hydritenorte: false, hydrit: true, abandoned: false, station: true });
+    filter('hydritenorte');
+    expect(pin('Hykton')).toBeTruthy();
+    expect(pin('Drytor')).toBeNull();
+    filter('hydrit');
+    filter('abandoned');
+    expect(pin('Hykton')).toBeNull();
+    expect(pin('Drytor')).toBeTruthy();
+    map.setView([51.435, 1.442], 9);
+    expect(pin('En’jak')).toBeTruthy();
+    filter('station');
+    expect(pin('En’jak')).toBeNull();
+    map.setView([41.9, 12.5], 10);
+    expect(group.hidden).toBe(true);
+});
+
+it('scrolls the opened Hydritenorte group into the mobile panel without scrolling the page', async () => {
+    media.matches = true;
+    map.setView([51.435, 1.442], 9);
+    mount();
+    const panel = find('[data-map-controls]');
+    const group = find('[data-hydritenorte] details');
+    expect(group.open).toBe(false);
+    vi.spyOn(panel, 'getBoundingClientRect').mockReturnValue({ bottom: 400 });
+    vi.spyOn(group, 'getBoundingClientRect').mockReturnValue({ bottom: 454 });
+    group.open = true;
+    group.dispatchEvent(new Event('toggle'));
+    expect(panel.scrollTop).toBe(54);
+    expect(window.scrollY).toBe(0);
+});
+
+it.each([
+    ['Landán', 17], ['Plymeth', 21], ['Subplymouth I', 22], ['Nuu’ork', 25], ['Thul’reygavee', 28],
+    ['Hykton', 32], ['Drytor', 33], ['Amerdaam', 96], ['Vernon', 98],
+])('labels %s once across the four cycles', async (name, number) => {
     const city = places.find(place => place.name === name);
     const select = vi.fn();
     const draw = createJourneyLayer(map, '', select, vi.fn(), controller.signal);
