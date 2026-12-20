@@ -216,8 +216,8 @@ test('each mapped place has one marker and safe label positions at every detail 
     $fog = new MaddraxiversumFog(array_keys(MaddraxiversumAccess::COUNTRIES));
     $service = new MaddraxiversumPlaces($fog);
     $places = collect($service->catalog(true));
-    expect($places->where('visibleWithFog', true))->toHaveCount(172);
     expect($places)->toHaveCount(200)
+        ->and($places->where('visibleWithFog', true))->toHaveCount(172)
         ->and($places->unique('name'))->toHaveCount(200)
         ->and($places->countBy('type')->all())->toMatchArray([
             'city' => 95, 'ruin' => 57, 'history' => 8, 'water' => 3, 'cave' => 1, 'bunker' => 24, 'tech' => 1,

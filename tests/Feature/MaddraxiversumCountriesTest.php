@@ -249,9 +249,10 @@ test('personal map layers do not leak through identical URLs or the admin world 
     foreach ([[$owner, true], [$start, false], [$admin, false], [$owner, true]] as [$user, $visible]) {
         $levels = $this->actingAs($user)->getJson($labelUrl)->assertOk()->json('levels');
         $books = $this->getJson($routeUrl)->assertOk()->assertDontSee('Plymeth')->assertDontSee('Caalaj')->json('books');
+        $numbers = array_column($books, 'number');
         expect(in_array('Dreizehn Inseln', array_column($levels[10], 'name'), true))->toBe($visible)
-            ->and(in_array(24, array_column($books, 'number'), true))->toBe($visible)
-            ->and(in_array(6, array_column($books, 'number'), true))->toBeFalse();
+            ->and(in_array(24, $numbers, true))->toBe($visible)
+            ->and(6)->not->toBeIn($numbers);
         $tile = $this->get('/maddraxiversum/karte/ittalya/12/2225/1275')->assertOk();
         expect(imagecolorat(imagecreatefromstring($tile->streamedContent()), 251, 47) !== 0)->toBe($visible);
     }
@@ -318,8 +319,8 @@ test('coast blocks are complete and corrupt coverage fails closed', function ():
     File::partialMock()->shouldReceive('get')->with($path)
         ->andReturn('[]', json_encode($gap), json_encode($corrupt), json_encode($incomplete));
     $load = static fn () => (new MaddraxiversumCoasts)->rings(-180, -90, 180, 90)->current();
-    expect($load)->toThrow(RuntimeException::class, 'Der Küstenindex ist unvollständig.');
-    expect($load)->toThrow(RuntimeException::class, 'Der Küstenindex hat eine Lücke.');
-    expect($load)->toThrow(RuntimeException::class, 'Die Küstenmaske ist unvollständig.');
-    expect($load)->toThrow(RuntimeException::class, 'Die Küstenmaske ist beschädigt.');
+    expect($load)->toThrow(RuntimeException::class, 'Der Küstenindex ist unvollständig.')
+        ->toThrow(RuntimeException::class, 'Der Küstenindex hat eine Lücke.')
+        ->toThrow(RuntimeException::class, 'Die Küstenmaske ist unvollständig.')
+        ->toThrow(RuntimeException::class, 'Die Küstenmaske ist beschädigt.');
 });
