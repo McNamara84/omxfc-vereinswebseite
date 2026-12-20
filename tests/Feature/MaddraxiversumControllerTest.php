@@ -101,13 +101,28 @@ test('map feedback reserves the last attempt before delivery and restores it on 
     $data = ['lat' => 45, 'lng' => 10, 'zoom' => 8, 'message' => 'Bitte prüfen.'];
     $this->mock(FeedbackRecipientResolver::class)->shouldReceive('resolve')->andReturn([], ['admin@example.org']);
     $this->mock(FeedbackDeliveryService::class)->shouldReceive('queue')->twice()
-        ->andReturnUsing(function () use ($sender): void {
+        ->andReturnUsing(function () use ($sender): bool {
             expect(app(FeedbackSubmissionThrottle::class)->reserve($sender))->toBeNull();
-            throw new \RuntimeException('Queue unavailable');
-        }, static function (): void {});
+
+            return false;
+        }, static fn (): bool => true);
     $this->postJson(route('maddraxiversum.feedback'), $data)->assertServiceUnavailable();
     $this->postJson(route('maddraxiversum.feedback'), $data)->assertServiceUnavailable();
     $this->postJson(route('maddraxiversum.feedback'), $data)->assertOk();
+    $this->postJson(route('maddraxiversum.feedback'), $data)->assertTooManyRequests();
+});
+
+test('partially queued map feedback succeeds and keeps its hourly slot', function (): void {
+    Config::set('feedback.rate_limit_per_hour', 1);
+    $this->actingAs($this->actingMember('Ehrenmitglied'));
+    $this->mock(FeedbackRecipientResolver::class)->shouldReceive('resolve')->once()
+        ->andReturn(['admin@example.org', 'vorstand@example.org']);
+    Mail::shouldReceive('to')->twice()->andReturnSelf();
+    Mail::shouldReceive('queue')->once()->andReturnNull();
+    Mail::shouldReceive('queue')->once()->andThrow(new \RuntimeException('Second mail failed'));
+
+    $data = ['lat' => 45, 'lng' => 10, 'zoom' => 8, 'message' => 'Bitte den Gaadasee beschriften.'];
+    $this->postJson(route('maddraxiversum.feedback'), $data)->assertOk()->assertJson(['sent' => true]);
     $this->postJson(route('maddraxiversum.feedback'), $data)->assertTooManyRequests();
 });
 

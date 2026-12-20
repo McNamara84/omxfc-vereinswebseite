@@ -17,7 +17,6 @@ use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
 use Livewire\Component;
-use Throwable;
 
 class WebsiteFeedback extends Component
 {
@@ -127,16 +126,10 @@ class WebsiteFeedback extends Component
             return;
         }
 
-        try {
-            $delivery->queue($feedback, $recipientEmails);
-        } catch (Throwable $exception) {
+        if (! $delivery->queue($feedback, $recipientEmails)) {
             $reservation->release();
-            report($exception);
 
-            Log::warning('Website-Feedback konnte nicht vollständig in die Mail-Queue übernommen werden.', [
-                'user_id' => $user->getKey(),
-                'exception_class' => $exception::class,
-            ]);
+            Log::warning('Website-Feedback konnte für keinen Empfänger in die Mail-Queue übernommen werden.');
             $this->addError('delivery', 'Das Feedback kann gerade nicht versendet werden. Bitte versuche es später erneut.');
 
             return;
@@ -151,7 +144,7 @@ class WebsiteFeedback extends Component
         $this->dispatch('toast',
             type: 'success',
             title: 'Vielen Dank für dein Feedback!',
-            description: 'Deine Rückmeldung wurde an Admins und Vorstand weitergeleitet.',
+            description: 'Deine Rückmeldung wurde zur Weiterleitung angenommen.',
         );
     }
 

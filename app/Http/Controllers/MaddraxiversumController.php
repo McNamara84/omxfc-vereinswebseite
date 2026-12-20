@@ -27,7 +27,6 @@ use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\File;
 use Illuminate\View\View;
 use Symfony\Component\HttpFoundation\Response;
-use Throwable;
 
 class MaddraxiversumController extends Controller
 {
@@ -115,20 +114,11 @@ class MaddraxiversumController extends Controller
             return response()->json(['message' => 'Du hast schon mehrere Rückmeldungen gesendet. Bitte versuche es später erneut.'], 429);
         }
 
-        $failure = ['message' => 'Dein Vorschlag konnte nicht gesendet werden. Bitte versuche es später erneut.'];
-        try {
-            $emails = $recipients->resolve();
-            if ($emails === []) {
-                $reservation->release();
-
-                return response()->json($failure, 503);
-            }
-            $delivery->queue($feedback, $emails);
-        } catch (Throwable $exception) {
+        $emails = rescue($recipients->resolve(...), []);
+        if ($emails === [] || ! $delivery->queue($feedback, $emails)) {
             $reservation->release();
-            report($exception);
 
-            return response()->json($failure, 503);
+            return response()->json(['message' => 'Dein Vorschlag konnte nicht gesendet werden. Bitte versuche es später erneut.'], 503);
         }
 
         return response()->json(['sent' => true]);
