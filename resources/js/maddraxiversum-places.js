@@ -2,6 +2,7 @@ import L from 'leaflet';
 import '../css/maddraxiversum-places.css';
 
 const preference = 'omxfc.maddraxiversum.places';
+const hydritTypes = new Set(['hydrit', 'abandoned', 'station']);
 // Weitere Treffer der Wiki-Abfrage sind Dörfer, Bauwerke,
 // alte Ortsnamen oder ein anderer Zeitstand desselben Orts.
 const replaced = new Set([
@@ -29,7 +30,7 @@ function markerButton(place, open, offset) {
     }
     const symbol = document.createElement('span');
     symbol.className = 'place-symbol place-' + place.type + ' place-' + place.name.toLowerCase().replaceAll(' ', '-');
-    if (['Dorf', 'Siedlung', 'Fischersiedlung'].includes(place.category)) symbol.classList.add('place-settlement');
+    if (['Dorf', 'Siedlung', 'Fischersiedlung', 'Fischerdorf'].includes(place.category)) symbol.classList.add('place-settlement');
     button.append(symbol);
     L.DomEvent.disableClickPropagation(button);
     button.addEventListener('keydown', event => event.stopPropagation());
@@ -45,7 +46,9 @@ export function mountMapPlaces(root, map, cityToggle, signal, fog = true) {
     const labelsToggle = find('[data-maddraxiversum-labels]');
     const controls = find('[data-place-controls]');
     const panel = find('[data-map-controls]');
-    const fold = controls.querySelector('details');
+    const folds = controls.querySelectorAll('details');
+    const hydrits = controls.querySelector('[data-hydritenorte]');
+    const hydritPlaces = places.filter(place => hydritTypes.has(place.type));
     const card = find('[data-place-card]');
     const zoomButton = find('[data-place-zoom]');
     const filters = Object.fromEntries([...controls.querySelectorAll('[data-place-filter]')]
@@ -57,8 +60,11 @@ export function mountMapPlaces(root, map, cityToggle, signal, fog = true) {
     let selected;
     let renderedBounds;
 
-    fold.open = !mobile.matches;
-    mobile.addEventListener('change', () => { fold.open = !mobile.matches; }, { signal });
+    function adjustFolds() {
+        for (const fold of folds) fold.open = !mobile.matches;
+    }
+    adjustFolds();
+    mobile.addEventListener('change', adjustFolds, { signal });
     try {
         const saved = JSON.parse(localStorage.getItem(preference));
         for (const [type, box] of Object.entries(filters)) box.checked = saved?.[type] !== false;
@@ -68,6 +74,7 @@ export function mountMapPlaces(root, map, cityToggle, signal, fog = true) {
 
     function visible(place) {
         if (fog && !place.visibleWithFog) return false;
+        if (hydritTypes.has(place.type)) return filters.hydritenorte.checked && filters[place.type].checked;
         if (place.type === 'cave' || place.type === 'tech') return filters.bunker.checked || filters.tech.checked;
         if (place.type === 'bunker') return filters.bunker.checked;
         return cityToggle.checked && filters[place.type].checked;
@@ -201,8 +208,11 @@ export function mountMapPlaces(root, map, cityToggle, signal, fog = true) {
     function updateViewport() {
         const bounds = map.getBounds();
         // Auch abgeschaltete Kategorien müssen im Kartenausschnitt wieder einschaltbar sein.
-        controls.hidden = !selected && !places.some(place => place.layouts[map.getZoom()]
-            && (place.visibleWithFog || !fog) && bounds.contains(markerPosition(place, map.getZoom())));
+        const zoom = map.getZoom();
+        const inView = place => place.layouts[zoom] && (place.visibleWithFog || !fog)
+            && bounds.contains(markerPosition(place, zoom));
+        controls.hidden = !selected && !places.some(inView);
+        hydrits.hidden = !hydritTypes.has(selected?.type) && !hydritPlaces.some(inView);
         for (const { marker, button } of markers.values()) {
             button.tabIndex = bounds.contains(marker.getLatLng()) ? 0 : -1;
         }
@@ -223,7 +233,16 @@ export function mountMapPlaces(root, map, cityToggle, signal, fog = true) {
     }
 
     controls.addEventListener('change', filter, { signal });
-    fold.addEventListener('toggle', () => map.fire('placepanelchange'), { signal });
+    for (const fold of folds) {
+        fold.addEventListener('toggle', () => {
+            if (mobile.matches && fold.open) {
+                // Die neue Gruppe samt unterstem Schalter im scrollbaren Menü zeigen.
+                const overflow = fold.getBoundingClientRect().bottom - panel.getBoundingClientRect().bottom;
+                if (overflow > 0) panel.scrollTop += overflow;
+            }
+            map.fire('placepanelchange');
+        }, { signal });
+    }
     cityToggle.addEventListener('change', render, { signal });
     labelsToggle?.addEventListener('change', render, { signal });
     for (const button of card.querySelectorAll('[data-place-year]')) {

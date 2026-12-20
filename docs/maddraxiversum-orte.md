@@ -1,10 +1,11 @@
 # Orte auf der Maddraxiversum-Karte
 
-Der [Ortskatalog](../resources/maps/maddraxiversum/places.json) enthält 149 Orte für das Kartenjahr 2556. Davon liegen 22 in Ittalya, fünf in Suizza, 55 in Doyzland, vier in Beljeq, 17 in Fraace und 46 in Britana. Die Zeichen folgen dem [freigegebenen Entwurf für Ittalya](https://www.figma.com/design/6Tau95fWdKDKxEzYjIWRUk/?node-id=330-205). Jedes Ortsblatt verweist auf eine feste Artikelfassung des Maddraxikons und nennt die Romanstellen oder den Kartenbeleg.
+Der [Ortskatalog](../resources/maps/maddraxiversum/places.json) enthält 196 Orte für das Kartenjahr 2556. Zu den 22 Orten in Ittalya, fünf in Suizza, 55 in Doyzland, vier in Beljeq, 17 in Fraace und 46 in Britana kommen 47 Orte in der [Alanta-See und ihren Randmeeren](plans/maddraxiversum-alanta-see-2556.md). Die Zeichen folgen dem [freigegebenen Entwurf für Ittalya](https://www.figma.com/design/6Tau95fWdKDKxEzYjIWRUk/?node-id=330-205). Jedes Ortsblatt verweist auf eine feste Artikelfassung des Maddraxikons und nennt die Romanstellen oder den Kartenbeleg.
 
 ## Kartenebenen
 
 - **Städte** schaltet Stadt, Ruinenstadt, Wasserstadt und früheren Standort gemeinsam. Unter **Ortsarten** kann man die vier Typen einzeln filtern. Eine Hafenstadt zählt als Stadt.
+- **Hydritenorte** schaltet die Unterwasserorte unabhängig von den Städten an der Oberfläche. Die aufklappbare Gruppe bietet eigene Schalter für **Städte** (`hydrit`), **Verlassene Städte** (`abandoned`) und **Stationen** (`station`). Der Hauptschalter behält die Auswahl der Untergruppen bei. Die Gruppe bleibt im passenden Ausschnitt auch bei ausgeschaltetem Hauptschalter verfügbar.
 - **Wiki-Städte** lädt die alten braunen Stadtmarker aus dem Maddraxikon samt Gruppierungen und Missionslinks. Sie sind bei jedem Aufruf zunächst ausgeblendet. Orte aus dem Ortskatalog behalten ihre eigenen Zeichen.
 - **Bunker** und **Techno-Gemeinschaften** sind unabhängig von den Städten. Die Grotta Gigante und St. Genis Laval erscheinen jeweils einmal, solange mindestens einer dieser beiden Schalter aktiv ist. Die zwei Schutzorte in Suizza gehören allein zum Filter **Bunker**.
 - **Beschriftungen** schaltet die Ortsnamen zusammen mit den [geografischen Namen](plans/maddraxiversum-beschriftungen-2556.md). Ein ausgeblendetes Zeichen verliert auch seinen Namen. Ein Zeichen ohne Namen bleibt anklickbar.
@@ -119,6 +120,21 @@ Die [Detailkarte von Britana](plans/maddraxiversum-britana-2556.md) umfasst die 
 - Bei [Leeds](https://de.maddraxikon.com/index.php?title=Community_Leeds&oldid=124650) gibt die ausführliche Beschreibung in MX 279 am Bridgewater Place den Ausschlag gegenüber der Kathedrale in MX 98. Für den [Bunker Salisbury](https://de.maddraxikon.com/index.php?title=Community_Salisbury&oldid=124644) zählt der Zugang bei [Stonehenge](https://de.maddraxikon.com/index.php?title=Stonehenge&oldid=124646).
 - Das Ortsblatt von [Plymeth](https://de.maddraxikon.com/index.php?title=Plymeth&oldid=124647) führt zu beiden Bunkern. Die Lage von [Subplymouth I](https://de.maddraxikon.com/index.php?title=Subplymouth_I&oldid=120637) beim Nordbahnhof und [Subplymouth II](https://de.maddraxikon.com/index.php?title=Subplymouth_II&oldid=120638) unter der Chemiefabrik ist nach [MX 22 im Reiseplan](plans/reiserouten/1-Euree.md) angenähert. Der Spielraum liegt bei etwa einem bzw. fünf Kilometern.
 - Auf Guunsay ist das [Dorf der Technos](https://de.maddraxikon.com/index.php?title=Dorf_der_Technos&oldid=124648) für 2526 wieder als bewohnt belegt. Es erhält wie andere Dörfer und kleine Siedlungen ein kleineres Zeichen mit voller Klickfläche. Für die sieben Bunker ist 2556 keine aktive Gemeinschaft belegt. Sie gehören zum Filter **Bunker**.
+
+## Alanta-See und Randmeere
+
+| Ab Zoom | Unter Wasser | An der Oberfläche und in Bunkern |
+| --- | --- | --- |
+| Z7 | Vernon, Hykton, Borna, Kolay, Esh’gathra, Neu-Drytor, Drytor | Amerdaam, Nuu’ork, Kingston, Kobenhachen, Kalskroona |
+| Z8 | Neu-Martok’shimre, Ylltha, Dykan | Port-au-Prince, Ponce, San Juan, Timbafolls, Thul’reygavee, Frederikshåb, Corkaich, Leeinch, Smörebröd, Fischerdorf, Malmee, Stockholm |
+| Z9 | En’jak | Lager der Izekos, Helsingor, Rønne |
+| Z10 | | Harbour View, Früheres Inseldorf, Porterazz, Gezzalupe, Mourascol, Lankroona, Gudhjem, Dorf am Palast |
+| Z11 | | Dorf an der Landzunge |
+| Z12 | | Bunker der Keloids, Bunker Kopenhagen, Bunker Kalskroona, Raalfs Dorf, Bunker Marsh Island, Bunker Canaral, Hütten der Rastaffs |
+
+Drytor und Dykan tragen das Zeichen der verlassenen Städte. En’jak ist eine Forschungsstation. Amerdaam schwimmt an der Oberfläche und gehört zu den Wasserstädten. In Kobenhachen und Kalskroona zeigt eine Linie vom Bunkerzeichen zum gemeinsamen Standort mit der Stadt. Die Ortsblätter der Städte führen jeweils zum Bunker, sofern der Bunkerfilter aktiv ist.
+
+Mit Nebel bleibt der schmale Flusslauf bei Neu-Martok’shimre auf Z8 frei von Text. Das Zeichen öffnet bereits das Ortsblatt. Ab Z9 findet auch der Name Platz. Bei Hykton (MX 32), Drytor (MX 33), Amerdaam (MX 96) und Vernon (MX 98) bleiben Ort und Roman getrennt anwählbar. Der Name gehört ab Z7 zum Ort.
 
 ## Pflege des Katalogs
 

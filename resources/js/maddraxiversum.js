@@ -13,25 +13,39 @@ import doyzland from '../maps/maddraxiversum/doyzland/coverage.json';
 import beljeq from '../maps/maddraxiversum/beljeq/coverage.json';
 import fraace from '../maps/maddraxiversum/fraace/coverage.json';
 import britana from '../maps/maddraxiversum/britana/coverage.json';
+import alanta from '../maps/maddraxiversum/alanta/coverage.json';
 
-function terrain(url, options, worldZoom) {
+const regionBounds = [[-60.25, -98.25], [69.25, 30.5]];
+
+function covered(region, x, y, z) {
+    const ranges = region[z]?.[y] ?? [];
+    for (let i = 0; i < ranges.length; i += 2) {
+        if (x >= ranges[i] && x <= ranges[i + 1]) return true;
+    }
+    return false;
+}
+
+function terrain(url, options, worldZoom, seaZoom) {
     // Außerhalb der Detailkarte bleibt die hochskalierte Weltkarte sichtbar.
     const world = L.tileLayer(url, { ...options, maxNativeZoom: worldZoom });
     const details = L.tileLayer(url, {
         minZoom: worldZoom + 1,
         maxZoom: options.maxZoom,
         noWrap: options.noWrap,
-        bounds: [[34, -6.5], [56, 20]],
+        bounds: regionBounds,
         zIndex: 2,
     });
     // Pro XYZ-Zeile sind nur die belegten Spaltenintervalle verzeichnet.
     const createTile = details.createTile.bind(details);
     details.createTile = (coords, done) => {
+        const { x, y, z } = coords;
+        // Auf See bleibt auch die übergeordnete Kachel bis zur Tiefenkarte nutzbar.
+        // Die Anfrage selbst behält die Zielstufe für den pixelgenauen Nebel.
+        for (let level = z; level >= Math.min(z, seaZoom); level--) {
+            if (covered(alanta, x >> (z - level), y >> (z - level), level)) return createTile(coords, done);
+        }
         for (const region of [ittalya, suizza, doyzland, beljeq, fraace, britana]) {
-            const ranges = region[coords.z]?.[coords.y] ?? [];
-            for (let i = 0; i < ranges.length; i += 2) {
-                if (coords.x >= ranges[i] && coords.x <= ranges[i + 1]) return createTile(coords, done);
-            }
+            if (covered(region, x, y, z)) return createTile(coords, done);
         }
         // Leaflet behandelt seine eigene Leerbild-URL als abgebrochenen Download.
         // Auch eine Lücke muss nach dem Einfügen als fertig gemeldet werden.
@@ -85,11 +99,12 @@ export function mountMaddraxiversum(root, { signal: parentSignal } = {}) {
     };
 
     const fogToggle = root.parentElement.querySelector('[data-maddraxiversum-fog]');
-    const visibleBounds = L.latLngBounds([[-60.25, -98.25], [69.25, 30.5]]);
+    const visibleBounds = L.latLngBounds(regionBounds);
     // Beim Herauszoomen muss auch der nördliche Rand unter der Mercator-Grenze bleiben.
     const fogBounds = visibleBounds.pad(0.1);
     const maxZoom = Number(root.dataset.maxZoom);
     const worldZoom = Number(root.dataset.worldZoom);
+    const seaZoom = Number(root.dataset.seaZoom);
     const initial = feedbackPosition(root, maxZoom);
     let fogActive = initial?.fog ?? true;
     // Beim Prüfen einer Weltposition mit Nebel bleibt der Hintergrund außerhalb der Region schwarz.
@@ -119,8 +134,8 @@ export function mountMaddraxiversum(root, { signal: parentSignal } = {}) {
     // Außerhalb der freigelegten Regionen reicht der schwarze Hintergrund.
     const fogLayer = terrain(root.dataset.tileUrl, {
         ...tileOptions, bounds: visibleBounds, noWrap: true,
-    }, worldZoom);
-    const worldLayer = root.dataset.worldTileUrl && terrain(root.dataset.worldTileUrl, tileOptions, worldZoom);
+    }, worldZoom, seaZoom);
+    const worldLayer = root.dataset.worldTileUrl && terrain(root.dataset.worldTileUrl, tileOptions, worldZoom, seaZoom);
     const gliders = L.layerGroup();
     if (fogActive) fogLayer.addTo(map);
     else {

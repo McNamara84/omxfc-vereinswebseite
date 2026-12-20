@@ -8,6 +8,7 @@
                              data-places="{{ json_encode($places, JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) }}"
                              data-max-zoom="{{ $maxZoom }}"
                              data-world-zoom="{{ $worldZoom }}"
+                             data-sea-zoom="{{ $seaZoom }}"
                              @if ($review !== null)
                                  data-feedback-position="{{ json_encode($review, JSON_THROW_ON_ERROR) }}"
                                  data-wiki-cities-url="{{ url('maddraxikon-staedte').$reviewQuery }}"
