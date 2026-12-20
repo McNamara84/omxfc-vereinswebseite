@@ -26,10 +26,15 @@
     outline-offset: 1px;
 }
 
+.maddraxiversum-map {
+    container: map / inline-size;
+    --controls-width: 304px;
+    --controls-inset: 32px;
+}
 .journey-controls {
-    top: 32px;
-    right: 32px;
-    width: min(304px, 100% - 96px);
+    top: var(--controls-inset);
+    right: var(--controls-inset);
+    width: min(var(--controls-width), 100% - 96px);
     padding: 0 16px 3px;
 }
 .journey-controls:has(#map-settings[hidden]):has(.place-card[hidden]) {
@@ -255,9 +260,8 @@
 }
 
 [data-maddraxiversum-map].leaflet-container { background: #0d2939; }
-[data-maddraxiversum-map] .leaflet-control-attribution { font-size: 10px; line-height: 1.25; }
 @media (max-width: 860px) {
-    .journey-controls { top: 26px; right: 26px; max-height: calc(100% - 52px); }
+    .maddraxiversum-map { --controls-inset: 26px; }
     .journey-overlay {
         --bottom-gap: 56px;
         top: auto;
@@ -270,6 +274,8 @@
 }
 @media (max-width: 450px) {
     .journey-controls { width: min(304px, 100% - 94px); padding-inline: 10px; }
+    .journey-controls .place-switches label, [data-journey-cycles] label { min-height: 36px; }
+    .journey-main, .journey-lists button { min-height: 46px; }
     .journey-row, .journey-row label { gap: 6px; font-size: 14px; }
     .journey-key { font-size: 12px; gap: 3px; }
     .journey-key span { gap: 2px; }

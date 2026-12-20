@@ -43,7 +43,7 @@ function cycleRow(cycle, number, checked) {
     return row;
 }
 
-export function mountMapJourneys(root, map, cityToggle, signal) {
+export function mountMapJourneys(root, map, cityToggle, signal, initialPosition = null) {
     const container = root.parentElement;
     const find = selector => container.querySelector(selector);
     const on = (target, type, listener) => target.addEventListener(type, listener, { signal });
@@ -69,7 +69,7 @@ export function mountMapJourneys(root, map, cityToggle, signal) {
     const mobile = () => map.getSize().x < 780;
     const layer = createJourneyLayer(map, icons, select, matches => openList('overlap', matches), signal);
     const catalogs = new Map();
-    let fog = true;
+    let fog = initialPosition?.fog ?? true;
     let catalog;
     let request;
     let selected;
@@ -81,7 +81,7 @@ export function mountMapJourneys(root, map, cityToggle, signal) {
     let interacted = false;
 
     toggle.checked = saved.enabled !== false;
-    settings.hidden = saved.collapsed === true;
+    settings.hidden = saved.collapsed === true || (initialPosition !== null && mobile());
     transport.checked = saved.transport !== false;
     cityToggle.checked = saved.cities ?? cityToggle.defaultChecked;
     for (const input of radio) input.checked = input.value === figure;
@@ -280,7 +280,7 @@ export function mountMapJourneys(root, map, cityToggle, signal) {
                 retry.type = 'button';
                 retry.addEventListener('click', () => {
                     fold.focus({ preventScroll: true });
-                    refresh();
+                    refresh(initial);
                 }, { once: true, signal });
                 status.append(retry);
                 console.error(error);
@@ -296,7 +296,7 @@ export function mountMapJourneys(root, map, cityToggle, signal) {
             const parents = cycle.available ? cycleGroups : [pendingCycles];
             for (const parent of parents) parent.append(cycleRow(cycle, i + 1, cycles.includes(i + 1)));
         });
-        if ((!initial || !interacted) && (cycles.includes(3) || cycles.includes(4))) focusRoute();
+        if ((!initial || (!interacted && !initialPosition)) && (cycles.includes(3) || cycles.includes(4))) focusRoute();
         render();
     }
 
@@ -371,7 +371,7 @@ export function mountMapJourneys(root, map, cityToggle, signal) {
         map.off('resize', resize);
         map.off('placeopen', placeOpened);
     }, { once: true });
-    if (toggle.checked && cycles.length) focusView(cycles.includes(2));
+    if (!initialPosition && toggle.checked && cycles.length) focusView(cycles.includes(2));
     refresh(true);
     return active => {
         fog = active;

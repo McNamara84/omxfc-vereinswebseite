@@ -39,6 +39,20 @@ afterEach(() => {
     localStorage.clear();
 });
 
+it('reserves the feedback button footprint only while it is visible', async () => {
+    const button = document.createElement('button');
+    button.className = 'map-feedback-trigger';
+    button.getBoundingClientRect = () => ({ left: 400, right: 510, top: 280, bottom: 316 });
+    root.after(button);
+    mount();
+    await paint();
+    expect(names()).toEqual([]);
+    button.hidden = true;
+    map.fire('feedbackchange');
+    await paint();
+    expect(names()).toEqual(['Alanta-See']);
+});
+
 it('keeps only whole, non-overlapping labels and recomputes them after pan and zoom', async () => {
     http.get.mockResolvedValue(catalog(label('A'), label('B', 1), label('C', 8), label('D', -5)));
     toggle.parentElement.getBoundingClientRect = () => ({ left: 100, right: 180, top: 280, bottom: 320 });

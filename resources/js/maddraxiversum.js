@@ -6,6 +6,7 @@ import http from './http/client';
 import { mountMapLabels } from './maddraxiversum-labels';
 import { mountMapJourneys } from './maddraxiversum-journeys';
 import { mountMapPlaces } from './maddraxiversum-places';
+import { feedbackPosition, mountMapFeedback } from './maddraxiversum-feedback';
 import ittalya from '../maps/maddraxiversum/ittalya/coverage.json';
 import suizza from '../maps/maddraxiversum/suizza/coverage.json';
 import doyzland from '../maps/maddraxiversum/doyzland/coverage.json';
@@ -89,33 +90,44 @@ export function mountMaddraxiversum(root, { signal: parentSignal } = {}) {
     const fogBounds = visibleBounds.pad(0.1);
     const maxZoom = Number(root.dataset.maxZoom);
     const worldZoom = Number(root.dataset.worldZoom);
-    let fogActive = true;
-    const map = L.map(root, { minZoom: 0, maxZoom, maxBounds: fogBounds });
-    map.fitBounds(visibleBounds, { padding: [10, 16] });
+    const initial = feedbackPosition(root, maxZoom);
+    let fogActive = initial?.fog ?? true;
+    // Beim Prüfen einer Weltposition mit Nebel bleibt der Hintergrund außerhalb der Region schwarz.
+    // Die Markierung darf dort trotzdem in der Mitte des Ausschnitts liegen.
+    const outsideRegion = fogActive && initial && root.dataset.feedbackPosition && !visibleBounds.contains(initial);
+    const map = L.map(root, { minZoom: 0, maxZoom, maxBounds: fogActive && !outsideRegion ? fogBounds : null });
+    if (initial) map.setView([initial.lat, initial.lng], initial.zoom, { animate: false });
+    else map.fitBounds(visibleBounds, { padding: [10, 16] });
     map.attributionControl.setPosition('bottomleft');
 
     // Den Startausschnitt vor der ersten Kachelanfrage festlegen.
     const cityToggle = root.parentElement.querySelector('[data-maddraxiversum-cities]');
     const wikiCityToggle = root.parentElement.querySelector('[data-maddraxiversum-wiki-cities]');
-    const setJourneyFog = root.dataset.journeysUrl && mountMapJourneys(root, map, cityToggle, signal);
+    const setJourneyFog = root.dataset.journeysUrl && mountMapJourneys(root, map, cityToggle, signal, initial);
     const labelsToggle = root.parentElement.querySelector('[data-maddraxiversum-labels]');
-    const setLabelFog = labelsToggle && mountMapLabels(root, map, labelsToggle, signal);
-    const places = root.dataset.places && mountMapPlaces(root, map, cityToggle, signal);
+    const setLabelFog = labelsToggle && mountMapLabels(root, map, labelsToggle, signal, fogActive);
+    const places = root.dataset.places && mountMapPlaces(root, map, cityToggle, signal, fogActive);
     const tileOptions = {
-        attribution: [
-            '&copy; Maddraxikon | OMXFC e. V. | NOAA ETOPO 2022 | Natural Earth | <a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md">Mapzen Terrain Tiles</a>',
-            '<a href="https://openfreemap.org/">OpenFreeMap</a> &copy; <a href="https://openmaptiles.org/">OpenMapTiles</a> &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap-Mitwirkende</a>',
-            'Contains OS data &copy; Crown Copyright and database rights 2026.',
-            'produced using Copernicus WorldDEM-30 &copy; DLR e.V. 2010-2014 and &copy; Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.',
-        ].join(' | '),
+        attribution: '&copy; <a href="https://de.maddraxikon.com/">Maddraxikon</a> | OMXFC e. V.'
+            + ' | <a href="https://openfreemap.org/">OpenFreeMap</a>'
+            + ' &copy;&nbsp;<a href="https://openmaptiles.org/">OpenMapTiles</a>'
+            + ' &copy;&nbsp;<a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+            + '<button type="button" data-map-sources aria-label="Alle Kartenquellen anzeigen" aria-haspopup="dialog"></button>',
         minZoom: 0,
         maxZoom,
     };
     // Außerhalb der freigelegten Regionen reicht der schwarze Hintergrund.
     const fogLayer = terrain(root.dataset.tileUrl, {
         ...tileOptions, bounds: visibleBounds, noWrap: true,
-    }, worldZoom).addTo(map);
+    }, worldZoom);
+    const worldLayer = root.dataset.worldTileUrl && terrain(root.dataset.worldTileUrl, tileOptions, worldZoom);
     const gliders = L.layerGroup();
+    if (fogActive) fogLayer.addTo(map);
+    else {
+        root.style.backgroundColor = '';
+        worldLayer.addTo(map);
+        gliders.addTo(map);
+    }
 
     const cityIcon = L.icon({
         iconUrl: '/images/mapdrax/StadtMarker.png',
@@ -145,6 +157,7 @@ export function mountMaddraxiversum(root, { signal: parentSignal } = {}) {
     }
     updateScale();
     map.on('zoomend', updateScale);
+    mountMapFeedback(root, map, signal, initial);
     if (wikiCityToggle) {
         wikiCityToggle.checked = false;
         wikiCityToggle.addEventListener('change', () => {
@@ -154,9 +167,8 @@ export function mountMaddraxiversum(root, { signal: parentSignal } = {}) {
         }, { signal });
     }
 
-    if (fogToggle && root.dataset.worldTileUrl) {
-        const worldLayer = terrain(root.dataset.worldTileUrl, tileOptions, worldZoom);
-        fogToggle.checked = true;
+    if (fogToggle && worldLayer) {
+        fogToggle.checked = fogActive;
         fogToggle.addEventListener('change', () => {
             fogActive = fogToggle.checked;
             setLabelFog?.(fogActive);
@@ -199,7 +211,7 @@ export function mountMaddraxiversum(root, { signal: parentSignal } = {}) {
     async function loadCities() {
         loadingCities = true;
         try {
-            const response = await http.get('/maddraxikon-staedte', { signal });
+            const response = await http.get(root.dataset.wikiCitiesUrl ?? '/maddraxikon-staedte', { signal });
             if (signal.aborted) return;
             cities = response.data.query.results;
             renderCities();
@@ -243,7 +255,7 @@ export function mountMaddraxiversum(root, { signal: parentSignal } = {}) {
                 `;
 
                 // Missionen anzeigen, falls vorhanden
-                if (missions[cityName]) {
+                if (!root.dataset.feedbackPosition && missions[cityName]) {
                     popupContent += '<div class="mt-2 font-semibold">Missionen:</div><ul>';
                     missions[cityName].forEach((mission, index) => {
                         popupContent += `
@@ -489,7 +501,7 @@ export function mountMaddraxiversum(root, { signal: parentSignal } = {}) {
         }
     }
 
-    loadMissionStatus();
+    if (!root.dataset.feedbackPosition) loadMissionStatus();
     let disposed = false;
     return () => {
         if (disposed) return;

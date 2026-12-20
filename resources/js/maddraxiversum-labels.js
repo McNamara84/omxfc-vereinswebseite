@@ -8,8 +8,8 @@ const labelPane = 'maddraxiversum-labels';
 
 function obstacles(root, controls) {
     const origin = root.getBoundingClientRect();
-    return [controls, ...root.querySelectorAll('.leaflet-control, .leaflet-marker-pane .leaflet-marker-icon, .place-marker, .journey-marker, .journey-name'),
-        ...root.parentElement.querySelectorAll('.journey-panel:not([hidden], [data-map-controls], dialog)')].map(element => {
+    return [controls, ...root.querySelectorAll('.leaflet-control, .leaflet-marker-pane .leaflet-marker-icon, .place-marker, .journey-marker, .journey-name, .map-feedback-pin'),
+        ...root.parentElement.querySelectorAll('.journey-panel:not([hidden], [data-map-controls], dialog), .map-feedback-trigger:not([hidden])')].map(element => {
         const rect = element.getBoundingClientRect();
         return {
             left: rect.left - origin.left - root.clientLeft,
@@ -107,7 +107,7 @@ function labelMarker(label, position) {
     return marker;
 }
 
-export function mountMapLabels(root, map, toggle, signal) {
+export function mountMapLabels(root, map, toggle, signal, fog = true) {
     const controls = toggle.closest('[data-map-controls]');
     if (!map.getPane(labelPane)) map.createPane(labelPane);
     if (!map.getPane('place-names')) map.createPane('place-names');
@@ -121,7 +121,7 @@ export function mountMapLabels(root, map, toggle, signal) {
     const catalogs = new Map();
     const loading = new Set();
     const markers = new Map();
-    let url = root.dataset.labelsUrl;
+    let url = fog ? root.dataset.labelsUrl : root.dataset.worldLabelsUrl;
     let frame;
     let routeGeometry;
 
@@ -258,7 +258,7 @@ export function mountMapLabels(root, map, toggle, signal) {
     map.on('move zoomend resize', schedule);
     map.on('journeychange', journeyChanged);
     map.on('placeschange', placesChanged);
-    map.on('placepanelchange', schedule);
+    map.on('placepanelchange feedbackchange', schedule);
     map.on('layeradd layerremove', markerChanged);
     document.fonts?.addEventListener('loadingdone', () => {
         clear();
@@ -270,7 +270,7 @@ export function mountMapLabels(root, map, toggle, signal) {
         map.off('move zoomend resize', schedule);
         map.off('journeychange', journeyChanged);
         map.off('placeschange', placesChanged);
-        map.off('placepanelchange', schedule);
+        map.off('placepanelchange feedbackchange', schedule);
         map.off('layeradd layerremove', markerChanged);
         clear();
         for (const layer of [names, ranges, peaks, cityNames]) layer.remove();

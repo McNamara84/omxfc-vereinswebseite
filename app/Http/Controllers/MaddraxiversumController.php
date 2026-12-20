@@ -2,16 +2,23 @@
 
 namespace App\Http\Controllers;
 
+use App\Data\WebsiteFeedback\WebsiteFeedbackData;
 use App\Enums\Role;
+use App\Enums\WebsiteFeedbackCategory;
 use App\Models\Mission;
 use App\Models\User;
 use App\Services\Maddraxikon\MaddraxikonApiClient;
 use App\Services\MaddraxiversumBaxxService;
 use App\Services\MissionCompletionService;
 use App\Services\TeamPointService;
+use App\Services\WebsiteFeedback\FeedbackDeliveryService;
+use App\Services\WebsiteFeedback\FeedbackRecipientResolver;
+use App\Services\WebsiteFeedback\FeedbackSubmissionThrottle;
+use App\Services\WebsiteFeedback\MapFeedbackLink;
 use App\Support\MaddraxiversumFog;
 use App\Support\MaddraxiversumPlaces;
 use Carbon\Carbon;
+use Carbon\CarbonImmutable;
 use GdImage;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -30,6 +37,7 @@ class MaddraxiversumController extends Controller
     public function __construct(
         private readonly TeamPointService $teamPointService,
         private readonly MaddraxiversumBaxxService $maddraxiversumBaxxService,
+        private readonly MapFeedbackLink $feedbackLink,
     ) {}
 
     private function canViewMap(User $user): bool
@@ -41,11 +49,14 @@ class MaddraxiversumController extends Controller
     {
         /** @var User $user */
         $user = $request->user();
-        $showMap = $this->canViewMap($user);
-        $canRevealWorld = $user->hasRole(Role::Admin);
+        $review = $this->feedbackLink->position($request);
+        $showMap = $review !== null || $this->canViewMap($user);
+        $canRevealWorld = $review === null ? $user->hasRole(Role::Admin) : ! $review['fog'];
 
         return view('maddraxiversum.index', [
             'showMap' => $showMap,
+            'review' => $review,
+            'reviewQuery' => $review === null ? '' : '?'.http_build_query(['review' => $request->query('review')]),
             'places' => $showMap ? $places->catalog($canRevealWorld) : [],
             'maxZoom' => self::MAX_ZOOM,
             'worldZoom' => self::WORLD_ZOOM,
@@ -55,15 +66,81 @@ class MaddraxiversumController extends Controller
         ]);
     }
 
-    private function authorizeLayer(User $user, string $layer): void
+    public function feedback(
+        Request $request,
+        FeedbackRecipientResolver $recipients,
+        FeedbackSubmissionThrottle $throttle,
+        FeedbackDeliveryService $delivery,
+    ): JsonResponse {
+        /** @var User $user */
+        $user = $request->user();
+        abort_unless($this->canViewMap($user), 403);
+
+        $data = $request->validate([
+            'lat' => ['required', 'numeric', 'between:-90,90'],
+            'lng' => ['required', 'numeric', 'between:-180,180'],
+            'zoom' => ['required', 'integer', 'between:0,'.self::MAX_ZOOM],
+            'fog' => ['sometimes', 'boolean'],
+            'message' => [
+                'required', 'string',
+                'min:'.max(1, (int) config('feedback.message_min_length')),
+                'max:'.max(1, (int) config('feedback.message_max_length')),
+            ],
+        ], [
+            'message.required' => 'Bitte beschreibe deinen Vorschlag.',
+            'message.min' => 'Bitte schreibe mindestens :min Zeichen.',
+            'message.max' => 'Bitte schreibe höchstens :max Zeichen.',
+        ]);
+
+        $fog = $request->boolean('fog', true);
+        abort_unless($fog || $user->hasRole(Role::Admin), 403);
+
+        $position = [
+            'lat' => round((float) $data['lat'], 6),
+            'lng' => round((float) $data['lng'], 6),
+            'zoom' => (int) $data['zoom'],
+            'fog' => $fog,
+        ];
+        $feedback = new WebsiteFeedbackData(
+            category: WebsiteFeedbackCategory::Idea,
+            message: sprintf("Position: %.6F, %.6F · Zoomstufe %d\n\n%s", $position['lat'], $position['lng'], $position['zoom'], $data['message']),
+            pageTitle: 'Kartenfeedback · Maddraxiversum',
+            pageUrl: $this->feedbackLink->url($position),
+            submittedAt: CarbonImmutable::now(),
+        );
+
+        $reservation = $throttle->reserve($user);
+        if ($reservation === null) {
+            return response()->json(['message' => 'Du hast schon mehrere Rückmeldungen gesendet. Bitte versuche es später erneut.'], 429);
+        }
+
+        $emails = rescue($recipients->resolve(...), []);
+        if ($emails === [] || ! $delivery->queue($feedback, $emails)) {
+            $reservation->release();
+
+            return response()->json(['message' => 'Dein Vorschlag konnte nicht gesendet werden. Bitte versuche es später erneut.'], 503);
+        }
+
+        return response()->json(['sent' => true]);
+    }
+
+    private function authorizeLayer(Request $request, string $layer): void
     {
+        $review = $this->feedbackLink->position($request);
+        if ($review !== null) {
+            abort_unless($layer === ($review['fog'] ? 'ittalya' : 'welt'), 403);
+
+            return;
+        }
+
+        $user = $request->user();
         abort_unless($this->canViewMap($user), 403);
         abort_if($layer === 'welt' && ! $user->hasRole(Role::Admin), 403);
     }
 
     public function labels(Request $request, MaddraxiversumFog $fog, string $layer): JsonResponse
     {
-        $this->authorizeLayer($request->user(), $layer);
+        $this->authorizeLayer($request, $layer);
 
         $catalog = File::get(resource_path('maps/maddraxiversum/labels.json'));
         if ($layer === 'welt') {
@@ -161,7 +238,7 @@ class MaddraxiversumController extends Controller
 
     public function journeys(Request $request, MaddraxiversumFog $fog, string $layer): JsonResponse
     {
-        $this->authorizeLayer($request->user(), $layer);
+        $this->authorizeLayer($request, $layer);
         $catalog = File::get(resource_path('maps/maddraxiversum/journeys.json'));
         if ($layer === 'welt') {
             $data = json_decode($catalog, true, flags: JSON_THROW_ON_ERROR);
@@ -207,7 +284,7 @@ class MaddraxiversumController extends Controller
 
     public function tile(Request $request, MaddraxiversumFog $fog, string $layer, int $z, int $x, int $y): Response
     {
-        $this->authorizeLayer($request->user(), $layer);
+        $this->authorizeLayer($request, $layer);
         abort_if($z > self::MAX_ZOOM || $x >= (1 << $z) || $y >= (1 << $z), 404);
 
         $headers = ['Content-Type' => 'image/png', 'Cache-Control' => 'private, no-store'];
@@ -262,8 +339,9 @@ class MaddraxiversumController extends Controller
     public function getCities(Request $request, MaddraxiversumFog $fog, MaddraxikonApiClient $wiki): JsonResponse
     {
         $user = $request->user();
-        abort_unless($this->canViewMap($user), 403);
-        $canRevealWorld = $user->hasRole(Role::Admin);
+        $review = $this->feedbackLink->position($request);
+        abort_unless($review !== null || $this->canViewMap($user), 403);
+        $canRevealWorld = $review === null ? $user->hasRole(Role::Admin) : ! $review['fog'];
 
         $cities = [];
         foreach ($wiki->mapCities() as $name => $city) {

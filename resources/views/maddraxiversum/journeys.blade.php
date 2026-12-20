@@ -16,7 +16,7 @@
         <div class="place-switches">
             <label><input type="checkbox" class="toggle" data-maddraxiversum-labels checked autocomplete="off">Beschriftungen</label>
             <label><input type="checkbox" class="toggle" data-maddraxiversum-cities checked autocomplete="off"><span aria-hidden="true" class="place-symbol place-city"></span>Städte</label>
-            @if ($canRevealWorld)
+            @if ($canRevealWorld && $review === null)
                 <label><input type="checkbox" class="toggle" data-maddraxiversum-fog checked autocomplete="off">Kartennebel</label>
             @endif
             <label title="Alte Stadtmarker aus dem Maddraxikon"><input type="checkbox" class="toggle" data-maddraxiversum-wiki-cities autocomplete="off">Wiki-Städte</label>

@@ -4,9 +4,18 @@ namespace App\Services\WebsiteFeedback;
 
 use App\Enums\Role;
 use App\Models\Team;
+use App\Models\User;
 
 class FeedbackRecipientResolver
 {
+    private const array ROLES = [Role::Admin, Role::Vorstand];
+
+    public function canReview(User $user): bool
+    {
+        return in_array($user->mitgliederTeamRole(), self::ROLES, true)
+            && filter_var(trim((string) $user->email), FILTER_VALIDATE_EMAIL) !== false;
+    }
+
     /**
      * @return array<int, string>
      */
@@ -19,7 +28,7 @@ class FeedbackRecipientResolver
         }
 
         return $team->activeUsers()
-            ->wherePivotIn('role', [Role::Admin->value, Role::Vorstand->value])
+            ->wherePivotIn('role', array_column(self::ROLES, 'value'))
             ->whereNotNull('users.email')
             ->pluck('users.email')
             ->filter(fn (mixed $email): bool => is_string($email)

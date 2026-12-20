@@ -37,7 +37,7 @@ function markerButton(place, open, offset) {
     return button;
 }
 
-export function mountMapPlaces(root, map, cityToggle, signal) {
+export function mountMapPlaces(root, map, cityToggle, signal, fog = true) {
     const places = JSON.parse(root.dataset.places);
     const byName = new Map(places.map(place => [place.name, place]));
     const aliases = new Set(places.flatMap(place => place.aliases ?? []));
@@ -55,7 +55,6 @@ export function mountMapPlaces(root, map, cityToggle, signal) {
     const markers = new Map();
     const mobile = window.matchMedia('(max-width: 860px)');
     let selected;
-    let fog = true;
     let renderedBounds;
 
     fold.open = !mobile.matches;

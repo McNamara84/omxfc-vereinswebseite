@@ -424,6 +424,20 @@ it('does not request routes when disabled and aborts a pending request on dispos
     expect(find('.leaflet-journeys-pane')).toBeNull();
 });
 
+it.each([true, false])('keeps a feedback location when saved routes arrive late (fog %s)', async fog => {
+    localStorage.setItem('omxfc.maddraxiversum.journeys', '{"cycles":[3,4]}');
+    const request = Promise.withResolvers();
+    http.get.mockReturnValueOnce(request.promise);
+    const initial = { lat: 45.5, lng: 10.5, zoom: 8, fog };
+    map.setView([initial.lat, initial.lng], initial.zoom);
+    mountMapJourneys(find('#map'), map, find('[data-maddraxiversum-cities]'), controller.signal, initial);
+    expect(http.get.mock.calls[0][0]).toBe(fog ? '/limited' : '/world');
+    request.resolve({ data: world });
+    await tick();
+    expect(map.getCenter()).toMatchObject({ lat: initial.lat, lng: initial.lng });
+    expect(map.getZoom()).toBe(initial.zoom);
+});
+
 it('keeps the mobile filters open when the initial response arrives late', async () => {
     vi.spyOn(map, 'getSize').mockImplementation(() => L.point(360, 720));
     mount();

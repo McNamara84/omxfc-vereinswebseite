@@ -17,7 +17,6 @@ use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
 use Livewire\Component;
-use Throwable;
 
 class WebsiteFeedback extends Component
 {
@@ -109,12 +108,6 @@ class WebsiteFeedback extends Component
             return;
         }
 
-        if ($throttle->tooManyAttempts($user)) {
-            $this->addError('delivery', 'Du hast in kurzer Zeit bereits mehrere Rückmeldungen gesendet. Bitte versuche es später erneut.');
-
-            return;
-        }
-
         $anonymous = (bool) $validated['anonymous'];
         $feedback = new WebsiteFeedbackData(
             category: WebsiteFeedbackCategory::from($validated['category']),
@@ -126,21 +119,22 @@ class WebsiteFeedback extends Component
             reporterEmail: $anonymous ? null : trim((string) $user->email),
         );
 
-        try {
-            $delivery->queue($feedback, $recipientEmails);
-        } catch (Throwable $exception) {
-            report($exception);
+        $reservation = $throttle->reserve($user);
+        if ($reservation === null) {
+            $this->addError('delivery', 'Du hast in kurzer Zeit bereits mehrere Rückmeldungen gesendet. Bitte versuche es später erneut.');
 
-            Log::warning('Website-Feedback konnte nicht vollständig in die Mail-Queue übernommen werden.', [
-                'user_id' => $user->getKey(),
-                'exception_class' => $exception::class,
-            ]);
+            return;
+        }
+
+        if (! $delivery->queue($feedback, $recipientEmails)) {
+            $reservation->release();
+
+            Log::warning('Website-Feedback konnte für keinen Empfänger in die Mail-Queue übernommen werden.');
             $this->addError('delivery', 'Das Feedback kann gerade nicht versendet werden. Bitte versuche es später erneut.');
 
             return;
         }
 
-        $throttle->record($user);
         $sessions->markSubmitted($user, $this->session());
 
         $this->reset(['category', 'message', 'anonymous', 'pageUrl', 'pageTitle']);
@@ -150,7 +144,7 @@ class WebsiteFeedback extends Component
         $this->dispatch('toast',
             type: 'success',
             title: 'Vielen Dank für dein Feedback!',
-            description: 'Deine Rückmeldung wurde an Admins und Vorstand weitergeleitet.',
+            description: 'Deine Rückmeldung wurde zur Weiterleitung angenommen.',
         );
     }
 

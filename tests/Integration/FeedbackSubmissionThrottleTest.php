@@ -16,9 +16,25 @@ test('it limits successful submissions per user for one hour', function (): void
     $user = User::factory()->create();
     $otherUser = User::factory()->create();
     $throttle = app(FeedbackSubmissionThrottle::class);
-    expect($throttle->tooManyAttempts($user))->toBeFalse();
-    $throttle->record($user);
-    expect($throttle->tooManyAttempts($user))->toBeTrue()
-        ->and($throttle->tooManyAttempts($otherUser))->toBeFalse()
+    $reservation = $throttle->reserve($user);
+    expect($reservation)->not->toBeNull()
+        ->and(app(FeedbackSubmissionThrottle::class)->reserve($user))->toBeNull()
+        ->and($throttle->reserve($otherUser))->not->toBeNull()
         ->and($throttle->key($user))->toBe('website-feedback:user:'.$user->id);
+    $this->travel(1)->hour();
+    expect($throttle->reserve($user))->not->toBeNull();
+    $reservation->release();
+    expect($throttle->reserve($user))->toBeNull();
+});
+
+test('a failed delivery frees only its own slot', function (): void {
+    config(['feedback.rate_limit_per_hour' => 2]);
+    $user = User::factory()->create();
+    $throttle = app(FeedbackSubmissionThrottle::class);
+    $first = $throttle->reserve($user);
+    expect($throttle->reserve($user))->not->toBeNull()
+        ->and($throttle->reserve($user))->toBeNull();
+    $first->release();
+    expect($throttle->reserve($user))->not->toBeNull()
+        ->and($throttle->reserve($user))->toBeNull();
 });
