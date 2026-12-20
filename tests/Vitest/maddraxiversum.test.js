@@ -241,9 +241,9 @@ describe('Maddraxiversum lifecycle', () => {
         expect(fog.layers).toHaveLength(2);
         expect(world.layers[1].createTile({ z: 12, x: 2212, y: 1538 })).toBe('/maddraxiversum/karte/welt/12/2212/1538');
         for (const [, options] of mocks.leaflet.tileLayer.mock.calls.filter(([, layer]) => layer.minZoom === 0)) {
-            expect(options.attribution).toContain('Contains OS data');
-            expect(options.attribution).toContain('produced using Copernicus WorldDEM-30');
-            expect(options.attribution).toContain('OpenStreetMap');
+            expect(options.attribution).toContain('&copy; <a href="https://de.maddraxikon.com/">Maddraxikon</a> | OMXFC e. V.');
+            expect(options.attribution).toContain('data-map-sources');
+            expect(options.attribution).not.toContain('OpenStreetMap');
         }
         expect(mocks.leaflet.tileLayer).toHaveBeenCalledWith('/maddraxiversum/karte/welt/{z}/{x}/{y}', expect.objectContaining({
             minZoom: 0,

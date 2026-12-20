@@ -103,7 +103,9 @@
     @endif
 
     @auth
-        <livewire:website-feedback />
+        @unless ($isMaddraxiversum)
+            <livewire:website-feedback />
+        @endunless
     @endauth
 
     @stack('modals')

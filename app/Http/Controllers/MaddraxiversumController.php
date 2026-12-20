@@ -2,16 +2,22 @@
 
 namespace App\Http\Controllers;
 
+use App\Data\WebsiteFeedback\WebsiteFeedbackData;
 use App\Enums\Role;
+use App\Enums\WebsiteFeedbackCategory;
 use App\Models\Mission;
 use App\Models\User;
 use App\Services\Maddraxikon\MaddraxikonApiClient;
 use App\Services\MaddraxiversumBaxxService;
 use App\Services\MissionCompletionService;
 use App\Services\TeamPointService;
+use App\Services\WebsiteFeedback\FeedbackDeliveryService;
+use App\Services\WebsiteFeedback\FeedbackRecipientResolver;
+use App\Services\WebsiteFeedback\FeedbackSubmissionThrottle;
 use App\Support\MaddraxiversumFog;
 use App\Support\MaddraxiversumPlaces;
 use Carbon\Carbon;
+use Carbon\CarbonImmutable;
 use GdImage;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -20,6 +26,7 @@ use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\File;
 use Illuminate\View\View;
 use Symfony\Component\HttpFoundation\Response;
+use Throwable;
 
 class MaddraxiversumController extends Controller
 {
@@ -53,6 +60,67 @@ class MaddraxiversumController extends Controller
             'userPoints' => $this->teamPointService->getUserPoints($user),
             'rewardConfiguration' => $this->maddraxiversumBaxxService->getMemberConfiguration(),
         ]);
+    }
+
+    public function feedback(
+        Request $request,
+        FeedbackRecipientResolver $recipients,
+        FeedbackSubmissionThrottle $throttle,
+        FeedbackDeliveryService $delivery,
+    ): JsonResponse {
+        /** @var User $user */
+        $user = $request->user();
+        abort_unless($this->canViewMap($user), 403);
+
+        $data = $request->validate([
+            'lat' => ['required', 'numeric', 'between:-90,90'],
+            'lng' => ['required', 'numeric', 'between:-180,180'],
+            'zoom' => ['required', 'integer', 'between:0,'.self::MAX_ZOOM],
+            'message' => [
+                'required', 'string',
+                'min:'.max(1, (int) config('feedback.message_min_length')),
+                'max:'.max(1, (int) config('feedback.message_max_length')),
+            ],
+        ], [
+            'message.required' => 'Bitte beschreibe deinen Vorschlag.',
+            'message.min' => 'Bitte schreibe mindestens :min Zeichen.',
+            'message.max' => 'Bitte schreibe höchstens :max Zeichen.',
+        ]);
+
+        if ($throttle->tooManyAttempts($user)) {
+            return response()->json(['message' => 'Du hast schon mehrere Rückmeldungen gesendet. Bitte versuche es später erneut.'], 429);
+        }
+
+        $position = [
+            'lat' => round((float) $data['lat'], 6),
+            'lng' => round((float) $data['lng'], 6),
+            'zoom' => (int) $data['zoom'],
+        ];
+        $feedback = new WebsiteFeedbackData(
+            category: WebsiteFeedbackCategory::Idea,
+            message: sprintf("Position: %.6F, %.6F · Zoomstufe %d\n\n%s", $position['lat'], $position['lng'], $position['zoom'], $data['message']),
+            pageTitle: 'Kartenfeedback · Maddraxiversum',
+            pageUrl: route('maddraxiversum.index', $position),
+            submittedAt: CarbonImmutable::now(),
+        );
+
+        $emails = $recipients->resolve();
+        $failure = ['message' => 'Dein Vorschlag konnte nicht gesendet werden. Bitte versuche es später erneut.'];
+        if ($emails === []) {
+            return response()->json($failure, 503);
+        }
+
+        try {
+            $delivery->queue($feedback, $emails);
+        } catch (Throwable $exception) {
+            report($exception);
+
+            return response()->json($failure, 503);
+        }
+
+        $throttle->record($user);
+
+        return response()->json(['sent' => true]);
     }
 
     private function authorizeLayer(User $user, string $layer): void

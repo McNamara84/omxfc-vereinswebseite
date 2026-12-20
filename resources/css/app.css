@@ -228,11 +228,6 @@ html {
     }
 }
 
-/* Die Kartenquellen bleiben neben dem festen Feedback-Button lesbar. */
-body:has(.website-feedback-root > button) [data-maddraxiversum-map] .leaflet-bottom.leaflet-left {
-    right: calc(6rem + max(1rem, env(safe-area-inset-right)));
-}
-
 /* Cover-Bewertungen: Ein einziges Brina-Asset bildet alle Zustände ab. */
 body.cover-rating-session-open {
     overflow: hidden !important;

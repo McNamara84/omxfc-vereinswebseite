@@ -6,6 +6,7 @@ import http from './http/client';
 import { mountMapLabels } from './maddraxiversum-labels';
 import { mountMapJourneys } from './maddraxiversum-journeys';
 import { mountMapPlaces } from './maddraxiversum-places';
+import { mountMapFeedback } from './maddraxiversum-feedback';
 import ittalya from '../maps/maddraxiversum/ittalya/coverage.json';
 import suizza from '../maps/maddraxiversum/suizza/coverage.json';
 import doyzland from '../maps/maddraxiversum/doyzland/coverage.json';
@@ -102,12 +103,8 @@ export function mountMaddraxiversum(root, { signal: parentSignal } = {}) {
     const setLabelFog = labelsToggle && mountMapLabels(root, map, labelsToggle, signal);
     const places = root.dataset.places && mountMapPlaces(root, map, cityToggle, signal);
     const tileOptions = {
-        attribution: [
-            '&copy; Maddraxikon | OMXFC e. V. | NOAA ETOPO 2022 | Natural Earth | <a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md">Mapzen Terrain Tiles</a>',
-            '<a href="https://openfreemap.org/">OpenFreeMap</a> &copy; <a href="https://openmaptiles.org/">OpenMapTiles</a> &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap-Mitwirkende</a>',
-            'Contains OS data &copy; Crown Copyright and database rights 2026.',
-            'produced using Copernicus WorldDEM-30 &copy; DLR e.V. 2010-2014 and &copy; Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.',
-        ].join(' | '),
+        attribution: '&copy; <a href="https://de.maddraxikon.com/">Maddraxikon</a> | OMXFC e. V.'
+            + '<button type="button" data-map-sources aria-label="Alle Kartenquellen anzeigen" aria-haspopup="dialog"></button>',
         minZoom: 0,
         maxZoom,
     };
@@ -145,6 +142,7 @@ export function mountMaddraxiversum(root, { signal: parentSignal } = {}) {
     }
     updateScale();
     map.on('zoomend', updateScale);
+    mountMapFeedback(root, map, signal);
     if (wikiCityToggle) {
         wikiCityToggle.checked = false;
         wikiCityToggle.addEventListener('change', () => {

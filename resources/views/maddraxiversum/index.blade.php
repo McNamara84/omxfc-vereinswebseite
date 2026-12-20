@@ -2,7 +2,7 @@
     <div class="py-4 flex flex-col h-[calc(100dvh-65px)]">
         <div class="flex-grow mx-auto w-full px-4 lg:px-6">
             <div class="bg-base-100 overflow-hidden shadow-xl rounded-lg h-full flex flex-col">
-                <div class="relative p-4 flex-grow flex flex-col">
+                <div class="maddraxiversum-map relative p-4 flex-grow flex flex-col">
                     @if ($showMap)
                         <div id="map" data-maddraxiversum-map
                              data-places="{{ json_encode($places, JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) }}"
@@ -18,6 +18,7 @@
                              @endif
                              class="isolate w-full flex-grow border border-base-content/10 rounded" style="background-color: black"></div>
                         @include('maddraxiversum.journeys')
+                        @include('maddraxiversum.feedback')
                     @else
                         <div class="bg-warning/10 border-l-4 border-warning text-warning-content p-4">
                             <p class="font-bold">Zugriff eingeschränkt</p>

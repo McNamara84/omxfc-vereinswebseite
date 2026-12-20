@@ -4,11 +4,13 @@ declare(strict_types=1);
 
 namespace Tests\Feature;
 
+use App\Mail\WebsiteFeedbackReceived;
 use App\Models\BaxxEarningRule;
 use App\Models\MaddraxiversumBaxxSpecialOffer;
 use App\Models\Reward;
 use App\Models\UserPoint;
 use App\Services\RewardService;
+use App\Services\WebsiteFeedback\FeedbackRecipientResolver;
 use App\Support\MaddraxiversumFog;
 use App\Support\MaddraxiversumPlaces;
 use Carbon\Carbon;
@@ -18,6 +20,7 @@ use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Schema;
 use Tests\TestCase;
 
@@ -37,9 +40,47 @@ test('only the Maddraxiversum map omits the member breadcrumbs and keeps its pag
     $this->actingAs($this->actingMember('Ehrenmitglied'));
     $this->get(route('maddraxiversum.index'))->assertOk()
         ->assertSee('<title>Maddraxiversum', false)
+        ->assertDontSee('website-feedback-root')
+        ->assertSee('data-map-feedback')
+        ->assertSee('href="https://de.maddraxikon.com/">Maddraxikon</a>', false)
+        ->assertSee('Contains OS data')
+        ->assertSee('produced using Copernicus WorldDEM-30')
+        ->assertSee('OpenStreetMap-Mitwirkende')
         ->assertDontSee('aria-label="Brotkrumen"', false);
     $this->get(route('mitglieder.karte'))->assertOk()
+        ->assertSee('website-feedback-root')
         ->assertSee('aria-label="Brotkrumen"', false);
+});
+
+test('only members with map access can submit a valid location and suggestion', function (): void {
+    Mail::fake();
+    $this->actingAs($this->actingMember());
+    $this->get('/maddraxiversum')->assertDontSee('data-map-feedback')->assertDontSee('website-feedback-root');
+    $this->postJson(route('maddraxiversum.feedback'))->assertForbidden();
+
+    $this->actingAs($this->actingMember('Ehrenmitglied'));
+    $this->postJson(route('maddraxiversum.feedback'), [
+        'lat' => -91, 'lng' => 181, 'zoom' => 13, 'message' => 'zu kurz',
+    ])->assertUnprocessable()->assertJsonValidationErrors(['lat', 'lng', 'zoom', 'message']);
+    Mail::assertNothingQueued();
+});
+
+test('map feedback queues the anonymous suggestion with the precise map link and limits repeated submissions', function (): void {
+    Mail::fake();
+    Config::set('feedback.rate_limit_per_hour', 1);
+    $this->actingAs($this->actingMember('Ehrenmitglied'));
+    $this->mock(FeedbackRecipientResolver::class)->shouldReceive('resolve')->once()->andReturn(['admin@example.org']);
+    $data = ['lat' => 45.515, 'lng' => 10.61, 'zoom' => 8, 'message' => 'Bitte den Gaadasee beschriften.'];
+    $this->postJson(route('maddraxiversum.feedback'), $data)->assertOk()->assertJson(['sent' => true]);
+    $this->postJson(route('maddraxiversum.feedback'), $data)->assertTooManyRequests();
+    Mail::assertQueued(WebsiteFeedbackReceived::class, 1);
+    Mail::assertQueued(WebsiteFeedbackReceived::class, function (WebsiteFeedbackReceived $mail) use ($data): bool {
+        return $mail->hasTo('admin@example.org')
+            && $mail->feedback->isAnonymous()
+            && str_contains($mail->feedback->message, $data['message'])
+            && str_contains($mail->feedback->message, '45.515000, 10.610000 · Zoomstufe 8')
+            && $mail->feedback->pageUrl === route('maddraxiversum.index', ['lat' => 45.515, 'lng' => 10.61, 'zoom' => 8]);
+    });
 });
 
 test('index shows map when user has unlocked reward', function (): void {

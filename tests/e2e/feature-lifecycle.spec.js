@@ -98,6 +98,82 @@ test('maps, charts and RPG survive Livewire navigation and browser history', asy
     expect(errors).toEqual([]);
 });
 
+test('map feedback follows the expanded sidebar and keeps the selected location and suggestion', async ({ page }) => {
+    test.setTimeout(240_000);
+    await page.setViewportSize({ width: 1680, height: 1100 });
+    await login(page);
+    await page.goto('/maddraxiversum', { timeout: 60_000 });
+    await expect(page.locator('[data-maddraxiversum-map]')).toHaveAttribute('data-feature-state', 'ready', { timeout: 30_000 });
+    const map = page.locator('#map');
+    const feedback = page.getByRole('button', { name: 'Feedback zur Karte geben' });
+    const controls = page.locator('[data-map-controls]');
+    const fold = page.getByRole('button', { name: 'Kartensteuerung' });
+    const filters = page.getByRole('button', { name: 'Routenfilter' });
+    const legend = page.getByRole('button', { name: 'Legende der Transportmittel' });
+    const screenshot = async name => {
+        if (process.env.PLAYWRIGHT_MAP_SCREENSHOTS !== '1') return;
+        await expect(map.locator('.leaflet-tile-loaded').first()).toBeVisible({ timeout: 60_000 });
+        await page.waitForLoadState('networkidle', { timeout: 90_000 });
+        await expect(page.locator('.map-data-credit')).toBeHidden({ timeout: 8000 });
+        await page.evaluate(() => document.fonts.ready);
+        await page.mouse.move(1, 1);
+        await map.screenshot({ path: `docs/UX-Screenshots/maddraxiversum-${name}.png`, animations: 'disabled' });
+    };
+    await expect(page.locator('.website-feedback-root')).toHaveCount(0);
+    await expect(map.getByRole('link', { name: 'Maddraxikon' })).toHaveAttribute('href', 'https://de.maddraxikon.com/');
+    await map.getByRole('button', { name: 'Alle Kartenquellen anzeigen' }).click();
+    const sources = page.getByRole('dialog', { name: 'Kartenquellen' });
+    await expect(sources.getByRole('link', { name: 'Maddraxikon' })).toHaveAttribute('href', 'https://de.maddraxikon.com/');
+    await sources.getByText('Zurück zur Karte').click();
+    await page.getByRole('checkbox', { name: 'Kartennebel' }).uncheck();
+    await expect(filters).toHaveAttribute('aria-expanded', 'true');
+    await legend.click();
+    await expect(page.locator('#journey-legend')).toBeVisible();
+    await expect(feedback).toBeVisible();
+    const box = await feedback.boundingBox();
+    expect((await controls.boundingBox()).x - (box.x + box.width)).toBeCloseTo(12, 0);
+    await screenshot('desktop-offen');
+    await fold.click();
+    expect((await feedback.boundingBox()).x).toBeGreaterThan(box.x + 300);
+    await screenshot('desktop-geschlossen');
+
+    await page.setViewportSize({ width: 430, height: 932 });
+    await expect(feedback).toBeVisible();
+    await fold.click();
+    await expect(feedback).toBeHidden();
+    if (await filters.getAttribute('aria-expanded') === 'false') await filters.click();
+    await expect(page.locator('#journey-legend')).toBeVisible();
+    const expanded = await controls.boundingBox();
+    expect(expanded.y + expanded.height).toBeLessThan((await map.locator('.leaflet-control-attribution').boundingBox()).y);
+    await screenshot('mobil-offen');
+    await fold.click();
+    await expect(feedback).toBeVisible();
+    await screenshot('mobil-geschlossen');
+
+    await feedback.click();
+    await map.click({ position: { x: 130, y: 170 } });
+    const message = page.getByLabel('Dein Vorschlag');
+    await message.fill('Bitte den Gewässernamen weiter nach Norden verschieben.');
+    const coordinates = page.locator('[data-coordinates]');
+    const initial = await coordinates.textContent();
+    await page.getByRole('button', { name: 'Ändern', exact: true }).click();
+    await map.click({ position: { x: 178, y: 246 } });
+    await expect(coordinates).not.toHaveText(initial);
+    await expect(message).toHaveValue(/Gewässernamen/);
+    await expect(map.locator('.map-feedback-pin svg')).toBeVisible();
+    await screenshot('mobil-vorschlag');
+    const response = page.waitForResponse('**/maddraxiversum/feedback');
+    await page.getByRole('button', { name: 'Vorschlag senden' }).click();
+    expect((await response).status()).toBe(200);
+    await expect(page.locator('[data-feedback-success]')).toBeVisible();
+    await expect(map.locator('.map-feedback-pin')).toHaveCount(0);
+    await feedback.click();
+    await map.press('Enter');
+    await expect(message).toHaveValue('');
+    await message.press('Escape');
+    await expect(feedback).toBeFocused();
+});
+
 test('the map starts without wiki markers or a selected novel and remembers the folded controls', async ({ page }) => {
     test.setTimeout(60_000);
     await page.setViewportSize({ width: 1915, height: 943 });

@@ -50,8 +50,8 @@
     font-size: 14px;
 }
 .place-switches .place-symbol { display: none; }
-.journey-controls:has([data-place-controls]:not([hidden])) {
-    width: min(360px, 100% - 96px);
+.maddraxiversum-map:has([data-place-controls]:not([hidden])) {
+    --controls-width: 360px;
 }
 .journey-controls:has([data-place-controls]:not([hidden])) .place-switches {
     display: block;
