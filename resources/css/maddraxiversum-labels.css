@@ -54,9 +54,13 @@
     text-transform: uppercase;
 }
 
+.leaflet-marker-icon.maddraxiversum-label--sea,
+.leaflet-marker-icon.maddraxiversum-label--island {
+    font-family: 'Source Serif 4', serif;
+}
+
 .leaflet-marker-icon.maddraxiversum-label--sea {
     color: #c2f2fc;
-    font-family: 'Source Serif 4', serif;
     font-style: italic;
     font-weight: 500;
     --label-outline: #092e49;

@@ -1,6 +1,6 @@
 # Kartenbeschriftungen im Maddraxiversum · Erde 2556
 
-Die Karte unter `/maddraxiversum` verwendet eine eigene Leaflet-Ebene für geografische Namen. [Der Katalog](../../resources/maps/maddraxiversum/labels.json) enthält 140 verschiedene Namen in 321 Einträgen für Z1 bis Z12. Die [Ortsnamen](../maddraxiversum-orte.md) verwenden denselben Schalter. [Die Figma-Übersicht](https://www.figma.com/design/6Tau95fWdKDKxEzYjIWRUk/Maddraxiversum?node-id=191-262) und [der Meeraka-Entwurf](https://www.figma.com/design/6Tau95fWdKDKxEzYjIWRUk/Maddraxiversum?node-id=199-136) zeigen die abgenommenen Beispiele.
+Die Karte unter `/maddraxiversum` verwendet eine eigene Leaflet-Ebene für geografische Namen. [Der Katalog](../../resources/maps/maddraxiversum/labels.json) enthält 143 verschiedene Namen in 345 Einträgen für Z1 bis Z12. Die [Ortsnamen](../maddraxiversum-orte.md) verwenden denselben Schalter. [Die Figma-Übersicht](https://www.figma.com/design/6Tau95fWdKDKxEzYjIWRUk/Maddraxiversum?node-id=191-262) und [der Meeraka-Entwurf](https://www.figma.com/design/6Tau95fWdKDKxEzYjIWRUk/Maddraxiversum?node-id=199-136) zeigen die abgenommenen Beispiele.
 
 ## Bedienung und Freigabe
 
@@ -26,12 +26,17 @@ Die Tabelle beschreibt die früheste mögliche Anzeige. Pro Stufe entscheidet de
 
 Auf der [Detailkarte von Beljeq](maddraxiversum-beljeq-2556.md) bleibt der Landesname nach Z6 noch auf Z7 und Z8 sichtbar. Die Nordsee erhält auf Z7 bis Z10 jeweils einen zusätzlichen Anker vor Beljeq und auf Z11 einen Anker vor der Inselkette. Auch wenn mehrere Positionen passen, erscheint der Name nur einmal. Die Namen der vier [Orte in Beljeq](../maddraxiversum-orte.md#beljeq) folgen den Filtern ihrer Zeichen.
 
+Auf der [Detailkarte von Fraace](maddraxiversum-fraace-2556.md) steht der Landesname auf Z7 und Z8 in Großbuchstaben. Auf Z9 und Z10 bleibt der Anker bei Suizza erhalten. Das Zentralmassiv erscheint auf Z7 und Z8, die Vogesen auf Z7 und Z9, die Pyrenäen auf Z7 und Z10. Im Eisgebirge reicht die Beschriftung bis Z11. Weitere Anker an der Küste und im Rhonetal unterliegen denselben Platz- und Nebelprüfungen wie alle übrigen Namen.
+
+Für Inseln wie [Kosikaa](https://de.maddraxikon.com/index.php?title=Kosikaa&oldid=124406) auf Z7 und Z9 sowie [Île d’If vor Marseii](https://de.maddraxikon.com/index.php?title=Marseii&oldid=124640) auf Z12 gilt der Typ `island`. Die aufrechte Schrift unterscheidet sie vom kursiven Namen des umgebenden Meeres. Auf Z7 passt Kosikaa bei aktivem Kartennebel noch nicht vollständig in die Freigabe. Auf Z9 erscheint der Name auch mit Nebel.
+
 ## Darstellung und Platzbedarf
 
 | Katalogwert | Schrift | Farbe |
 | --- | --- | --- |
 | `continent` | Figtree Bold in gesperrten Großbuchstaben | Gold `#ffe1a0` |
 | `sea` | Source Serif 4 Medium Italic | Hellblau `#c2f2fc` |
+| `island` | Source Serif 4 SemiBold | Elfenbein `#fff6db` |
 | `country`, `region`, `landscape` | Figtree SemiBold | Elfenbein `#fff6db` |
 
 Die [Kartenstile](../../resources/css/maddraxiversum-labels.css) geben jedem Namen eine dunkle Kontur und einen dezenten Schatten. Die Schriften werden lokal geladen. Die Maße gelten in CSS-Pixeln bei der jeweiligen nativen Zoomstufe.

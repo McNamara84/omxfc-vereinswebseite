@@ -10,6 +10,7 @@ import ittalya from '../maps/maddraxiversum/ittalya/coverage.json';
 import suizza from '../maps/maddraxiversum/suizza/coverage.json';
 import doyzland from '../maps/maddraxiversum/doyzland/coverage.json';
 import beljeq from '../maps/maddraxiversum/beljeq/coverage.json';
+import fraace from '../maps/maddraxiversum/fraace/coverage.json';
 
 function terrain(url, options, worldZoom) {
     // Außerhalb der Detailkarte bleibt die hochskalierte Weltkarte sichtbar.
@@ -18,13 +19,13 @@ function terrain(url, options, worldZoom) {
         minZoom: worldZoom + 1,
         maxZoom: options.maxZoom,
         noWrap: options.noWrap,
-        bounds: [[34, 2], [56, 20]],
+        bounds: [[34, -6], [56, 20]],
         zIndex: 2,
     });
     // Pro XYZ-Zeile sind nur die belegten Spaltenintervalle verzeichnet.
     const createTile = details.createTile.bind(details);
     details.createTile = (coords, done) => {
-        for (const region of [ittalya, suizza, doyzland, beljeq]) {
+        for (const region of [ittalya, suizza, doyzland, beljeq, fraace]) {
             const ranges = region[coords.z]?.[coords.y] ?? [];
             for (let i = 0; i < ranges.length; i += 2) {
                 if (coords.x >= ranges[i] && coords.x <= ranges[i + 1]) return createTile(coords, done);
