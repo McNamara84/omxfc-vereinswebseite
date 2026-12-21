@@ -16,7 +16,7 @@ Die Küsten folgen den Höhen- und Tiefendaten bei acht Metern Meeresspiegelanst
 
 Die Meerespolygone begrenzen den Kartenausschnitt. Die [persönliche Freischaltung](../maddraxiversum-laender.md) zieht daraus die trockenen Küsten und Inseln ab und legt anschließend die freigeschalteten Länder darüber. Im Grundzugang sind die acht Hydritenstädte, die beiden verlassenen Städte und En’jak sichtbar. Die Dreizehn Inseln gehören zu Sveedi. Eluu, Bornholm und die Karibikinseln bleiben in dieser Phase verdeckt.
 
-Die [39 Ortsblätter der Meereskarte](../maddraxiversum-orte.md#alanta-see-und-randmeere) enthalten acht Hydritenstädte, zwei verlassene Städte, eine Station sowie 28 weitere Orte an Küsten und auf Inseln. Die Orte in [Sveedi und auf den Dreizehn Inseln](maddraxiversum-sveedi-2556.md) sind dort separat erfasst. Ortsnamen und Symbole bleiben von den Bildkacheln getrennt. Es gelten die [Regeln für Beschriftungen](maddraxiversum-beschriftungen-2556.md) und die bisherigen Berechtigungen.
+Die [37 Ortsblätter der Meereskarte](../maddraxiversum-orte.md#alanta-see-und-randmeere) enthalten acht Hydritenstädte, zwei verlassene Städte, eine Station sowie 26 weitere Orte an Küsten und auf Inseln. Die Orte in [Sveedi und auf den Dreizehn Inseln](maddraxiversum-sveedi-2556.md) sind dort separat erfasst. Ortsnamen und Symbole bleiben von den Bildkacheln getrennt. Es gelten die [Regeln für Beschriftungen](maddraxiversum-beschriftungen-2556.md) und die bisherigen Berechtigungen.
 
 | Ort | Kartografische Entscheidung |
 | --- | --- |
@@ -25,7 +25,7 @@ Die [39 Ortsblätter der Meereskarte](../maddraxiversum-orte.md#alanta-see-und-r
 | [Ylltha](https://de.maddraxikon.com/index.php?title=Ylltha&oldid=124696) | Die küstennahe Position bei 36,4° N, 75,63° W ist anhand des Schelfs vor Meeraka angenähert. |
 | [Kolay](https://de.maddraxikon.com/index.php?title=Kolay&oldid=124692) | Ein schmales zusätzliches Polygon in [atlantik.json](../../resources/maps/maddraxiversum/atlantik.json) gibt den Schelf an der Südspitze Afras bis zur Stadt frei. Die Küste bleibt verdeckt. |
 
-Die Freigabe auf Eirii, Faunland, Thul’Izela und Groland bleibt auf die bisherigen Küstenabschnitte begrenzt. Das Lager der Izekos sitzt am sichtbaren Rand der Südwestküste von Thul’Izela. Skoothenland, Midmeer und Polarmeere bleiben ausgespart. Tor’is gehört zum Binnensee in Floydaa und ist für die dortige Detailkarte vorgemerkt.
+Für Eirii, Faunland und Groland bleibt die Detailkarte auf die bisherigen Küstenabschnitte begrenzt. [Thul’Izela](maddraxiversum-thul-izela-2556.md) hat eine eigene Freischaltung für die ganze Insel mit Thul’reygavee, dem Lager der Izekos und der Eiskuppel. Skoothenland, Midmeer und Polarmeere bleiben ausgespart. Tor’is gehört zum Binnensee in Floydaa und ist für die dortige Detailkarte vorgemerkt.
 
 ## Auslieferung der Kacheln
 

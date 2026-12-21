@@ -23,6 +23,7 @@ final readonly class MaddraxiversumAccess
         'fraace' => [46.55, 2.1],
         'britana' => [52.75, -1.7],
         'sveedi' => [60.7, 15.2],
+        'thul-izela' => [64.98, -18.85],
     ];
 
     public bool $hasAccess;

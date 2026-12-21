@@ -112,6 +112,15 @@
     background-position: 46.5% 48.2%, 73.5% 67.8%;
 }
 
+/* Die Spitze der Ortsmarke weist auf die Öffnung im Eis. */
+.place-symbol.place-dome::before { content: none; }
+.place-symbol.place-dome::after {
+    background: url('../images/maddraxiversum/places/dome.svg') center / contain no-repeat;
+}
+.place-card .place-symbol.place-dome::after {
+    background-image: url('../images/maddraxiversum/places/dome-detail.svg');
+}
+
 .place-symbol.place-water { --place-fill: #1f4f92; }
 .place-water.place-symbol::after {
     background-image: var(--place-water), var(--place-wave), var(--place-wave);

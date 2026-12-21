@@ -271,11 +271,14 @@ class MaddraxiversumController extends Controller
             $label['height'] = (int) ceil($width * $sin + $height * $cos);
         } elseif (($label['kind'] ?? null) === 'peak') {
             // Der Punkt bleibt auf der Gipfelkoordinate. Nur der Text weicht aus.
-            $label['diameter'] = 12;
+            // Ein bereits im Relief sichtbarer Krater braucht kein zusätzliches Gipfelzeichen.
+            if (! ($label['terrain'] ?? false)) {
+                $label['diameter'] = 12;
+            }
             $label['height'] += isset($label['elevation']) ? 16 : 0;
             [$label['anchorX'], $label['anchorY']] = match ($label['side'] ?? 'right') {
-                'left' => [$width + 10, intdiv($label['height'], 2)],
-                'below' => [intdiv($width, 2), -27],
+                'left' => [$width + ($label['gap'] ?? 10), intdiv($label['height'], 2)],
+                'below' => [intdiv($width, 2), -($label['gap'] ?? 27)],
                 default => [-10, intdiv($label['height'], 2)],
             };
         }
@@ -406,7 +409,7 @@ class MaddraxiversumController extends Controller
         for ($level = min($z, self::SEA_ZOOM); $level <= $z; $level++) {
             $tile = $this->overlayBlock($tile, 'alanta', $level, $x, $y, 1 << ($z - $level));
         }
-        foreach (['sveedi', 'britana', 'fraace', 'beljeq', 'doyzland', 'suizza', 'ittalya'] as $region) {
+        foreach (['thul-izela', 'sveedi', 'britana', 'fraace', 'beljeq', 'doyzland', 'suizza', 'ittalya'] as $region) {
             $tile = $this->overlayBlock($tile, $region, $z, $x, $y);
         }
 

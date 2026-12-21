@@ -1,7 +1,7 @@
 """Build the private land cutouts for the 2556 sea polygons.
 
 Usage: python tools/maps/build_maddraxiversum_fog.py <directory of the 2556 map sources>
-Dependencies: numpy, rasterio, shapely 2, scipy. No network or original rasters at runtime.
+Dependencies: numpy, rasterio, shapely 2, scipy, pyproj. No network or original rasters at runtime.
 """
 import json
 import hashlib
@@ -10,12 +10,14 @@ import zlib
 from pathlib import Path
 
 import numpy as np
+from pyproj import Transformer
 from rasterio.features import shapes, rasterize
 from rasterio.transform import from_origin
 from scipy import ndimage
 from shapely import prepare, union_all
 from shapely.affinity import scale
 from shapely.geometry import Point, Polygon, box, shape
+from shapely.ops import transform
 
 
 ROOT = Path(__file__).resolve().parents[2] / "resources/maps/maddraxiversum"
@@ -68,6 +70,17 @@ def write_coasts(land):
         out.write("[\n" + ",\n".join(map(json.dumps, index)) + "\n]\n")
 
 
+def write_thul_izela():
+    # Use the same coastal strip as the detail blocks, in Iceland's metric grid.
+    island = next(shape(f["geometry"]) for f in load(SOURCES / "suizza-admin.geojson")["features"]
+                  if f["properties"]["ADM0_A3"] == "ISL")
+    project = Transformer.from_crs(4326, 3057, always_xy=True).transform
+    unproject = Transformer.from_crs(3057, 4326, always_xy=True).transform
+    coast = transform(project, island).buffer(4700, quad_segs=5).simplify(160)
+    write("thul-izela.json", {f"Thul’Izela {i}": ring
+                              for i, ring in enumerate(rings(transform(unproject, coast)))})
+
+
 def main():
     (ROOT / "fog").mkdir(exist_ok=True)
     sea = union_all([Polygon(points) for name in ("atlantik", "aermelkanal", "nordsee", "ostsee")
@@ -88,17 +101,20 @@ def main():
     for i, island in enumerate(islands[:13]):
         entries[f"Schaere {i+1}"] = next(rings(island))
     write("sveedi.json", entries)
+    write_thul_izela()
 
     # Keep narrow, locally restored stretches of coast covered even where the
     # position of a town differs slightly from the original elevation sample.
     pins = [Point(p["lon"], p["lat"]).buffer(.006, quad_segs=3)
             for p in load(ROOT / "places.json")
             if p["type"] not in ("hydrit", "abandoned", "station", "water")]
-    # Fictional islands added by the detail renderers after sampling the DEM.
+    # Islands and frozen coastal landforms added after sampling the DEM.
     # Enclose their outlines, including the uneven shore around Doggarland.
     for lon, lat, dx, dy in [
         (2.65, 60.84, .25, .085), (7.884, 54.182, .028, .02), (1.47, 51.466, .022, .011),
         (-74.14, 38.88, .04, .03), (-76.30, 39.26, .015, .012), (-47.77, -.032, .01, .01),
+        # Thul’Izela, MX 28. The frozen delta and glacier toe extend into the old sea polygon.
+        (-22.194, 64.013, .031, .0096), (-22.143, 64.013, .021, .009),
     ]:
         pins.append(scale(Point(lon, lat).buffer(1), dx, dy))
     # Local dune relief includes small Dutch, German and Danish coastal islands.

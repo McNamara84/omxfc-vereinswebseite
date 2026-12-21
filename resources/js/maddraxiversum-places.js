@@ -20,7 +20,7 @@ function markerButton(place, open, offset) {
     button.setAttribute('aria-label', place.name + ' · ' + place.category);
     button.setAttribute('aria-controls', 'place-card');
     button.setAttribute('aria-expanded', 'false');
-    if (offset) {
+    if (offset && place.symbol !== 'dome') {
         const [dx, dy] = offset;
         const leader = document.createElement('span');
         leader.className = 'place-leader';
@@ -29,7 +29,7 @@ function markerButton(place, open, offset) {
         button.append(leader);
     }
     const symbol = document.createElement('span');
-    symbol.className = 'place-symbol place-' + place.type + ' place-' + place.name.toLowerCase().replaceAll(' ', '-');
+    symbol.className = 'place-symbol place-' + (place.symbol ?? place.type) + ' place-' + place.name.toLowerCase().replaceAll(' ', '-');
     if (['Dorf', 'Siedlung', 'Fischersiedlung', 'Fischerdorf'].includes(place.category)) symbol.classList.add('place-settlement');
     button.append(symbol);
     L.DomEvent.disableClickPropagation(button);
@@ -108,7 +108,7 @@ export function mountMapPlaces(root, map, cityToggle, signal, fog = true) {
         for (const field of card.querySelectorAll('[data-place-field]')) {
             field.textContent = fields[field.dataset.placeField] ?? '';
         }
-        card.querySelector('.place-symbol').className = 'place-symbol place-' + (entry === selected ? selected.type : 'city');
+        card.querySelector('.place-symbol').className = 'place-symbol place-' + (entry === selected ? selected.symbol ?? selected.type : 'city');
         card.querySelector('a').href = entry.url;
         find('[data-place-years]').hidden = !selected.history;
         for (const button of card.querySelectorAll('[data-place-year]')) {
@@ -197,7 +197,7 @@ export function mountMapPlaces(root, map, cityToggle, signal, fog = true) {
             }
             const anchors = fog ? layout.fogAnchors : layout.anchors;
             entries.push({
-                kind: 'place', name: place.name, type: place.type, lat: position.lat, lon: position.lng, ...layout,
+                kind: 'place', name: place.name, type: place.symbol ?? place.type, lat: position.lat, lon: position.lng, ...layout,
                 anchors, open: () => open(place),
             });
         }

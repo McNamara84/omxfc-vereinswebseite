@@ -286,14 +286,14 @@ test('each mapped place has one marker and safe label positions at every detail 
     $fog = new MaddraxiversumFog(array_keys(MaddraxiversumAccess::COUNTRIES));
     $service = new MaddraxiversumPlaces($fog);
     $places = collect($service->catalog(true));
-    expect($places)->toHaveCount(200)
-        ->and($places->where('visibleWithFog', true))->toHaveCount(172)
-        ->and($places->unique('name'))->toHaveCount(200)
+    expect($places)->toHaveCount(201)
+        ->and($places->where('visibleWithFog', true))->toHaveCount(175)
+        ->and($places->unique('name'))->toHaveCount(201)
         ->and($places->countBy('type')->all())->toMatchArray([
-            'city' => 95, 'ruin' => 57, 'history' => 8, 'water' => 3, 'cave' => 1, 'bunker' => 24, 'tech' => 1,
+            'city' => 95, 'ruin' => 58, 'history' => 8, 'water' => 3, 'cave' => 1, 'bunker' => 24, 'tech' => 1,
             'hydrit' => 8, 'abandoned' => 2, 'station' => 1,
         ])
-        ->and($places->countBy('minZoom')->all())->toMatchArray([7 => 36, 8 => 60, 9 => 37, 10 => 34, 11 => 3, 12 => 30])
+        ->and($places->countBy('minZoom')->all())->toMatchArray([7 => 36, 8 => 60, 9 => 37, 10 => 34, 11 => 4, 12 => 30])
         ->and($places->firstWhere('name', 'Neu-Drytor'))->toMatchArray(['type' => 'hydrit', 'lat' => 25.04375, 'lon' => -45.71458])
         ->and($places->firstWhere('name', 'En’jak'))->toMatchArray(['type' => 'station', 'minZoom' => 9])
         ->and($places->firstWhere('name', 'Amerdaam'))->toMatchArray(['type' => 'water'])
@@ -406,7 +406,7 @@ test('each detail catalogue covers every zoom through 12 and references private 
             $this->assertSame([1024, 1024, IMAGETYPE_WEBP], array_slice(getimagesize($path), 0, 3), $path);
         }
     }
-})->with(['ittalya', 'suizza', 'doyzland', 'beljeq', 'fraace', 'britana', 'alanta', 'sveedi']);
+})->with(['ittalya', 'suizza', 'doyzland', 'beljeq', 'fraace', 'britana', 'alanta', 'sveedi', 'thul-izela']);
 
 test('low zoom tiles reuse the rendered PNG only after authorization and for matching source, coordinates and fog', function (): void {
     $owner = $this->unlockedMapMember(['doyzland']);
@@ -506,6 +506,11 @@ test('all six detail levels return the right 256 pixel crop under the fog', func
         [10, 511, 340, 166, 125], [11, 1023, 680, 77, 251], [12, 2046, 1361, 155, 246],
         [12, 2046, 1361, 254, 230], [12, 1995, 1328, 73, 106], [12, 2049, 1336, 247, 214],
         [12, 2000, 1382, 220, 107], [12, 2001, 1382, 89, 6], [12, 2019, 1398, 64, 195],
+    ]],
+    'Thul’Izela, Lager, Vulkan, Eisfeld und Eiskuppel' => ['thul-izela', [
+        [7, 57, 33, 75, 83], [8, 112, 68, 103, 7], [9, 224, 136, 90, 132],
+        [10, 448, 273, 238, 121], [11, 897, 545, 191, 251], [12, 1799, 1089, 214, 18],
+        [12, 1798, 1088, 114, 120], [12, 1794, 1092, 213, 39], [12, 1862, 1078, 80, 192],
     ]],
     'Kalskroona, Sveedi und die Dreizehn Inseln' => ['sveedi', [
         [7, 69, 39, 138, 193], [8, 139, 79, 21, 130], [9, 278, 159, 43, 5],
@@ -675,7 +680,7 @@ test('fog omits unlocated novels and keeps the crossing of the date line out of 
         ->and(collect($more->json('books'))->whereIn('cycle', [3, 4])->pluck('number')->all())
         ->toBe([74, 93, 95, 97, 98, 99]);
     $map = $this->get('/maddraxiversum')->assertOk()->assertDontSee('data-country-offers')->assertDontSee('data-country-dialog');
-    expect($map->viewData('places'))->toHaveCount(172)->and($map->viewData('offers'))->toBe([]);
+    expect($map->viewData('places'))->toHaveCount(175)->and($map->viewData('offers'))->toBe([]);
     foreach (collect($response->json('legs'))->where('cycle', 3) as $leg) {
         expect($leg)->not->toHaveKey('book')
             ->and(max(array_column($leg['path'], 0)))->toBeLessThan(39);
@@ -1089,10 +1094,11 @@ test('the fog reveals the mapped regions and covers the surrounding map at every
         ['6/23/32', [], [[16, 112]], [[129, 1]]],
         ['6/21/29', [], [[106, 162]], []],
         ['6/29/39', [], [[209, 29]], []],
-        // Atlantikküsten von Faunland, Groland, Thul’Izela und Eirii sowie Südgeorgien und Bouvetinsel.
+        // Atlantikküsten, freigeschaltetes Thul’Izela mit Nordmeergrenze, Südgeorgien und Bouvetinsel.
         ['6/22/22', [[145, 152]], [[16, 16]], []],
         ['6/23/17', [], [[16, 16]], [[43, 218]]],
-        ['6/28/17', [], [[48, 16]], [[25, 1]]],
+        ['6/28/16', [[48, 155]], [[48, 16]], [[150, 40]]],
+        ['6/28/17', [[48, 16], [25, 1]], [], []],
         ['6/30/20', [], [[80, 176]], [[82, 219]]],
         ['6/25/43', [[130, 132]], [], []],
         ['6/32/43', [], [], [[154, 146]]],
@@ -1269,7 +1275,7 @@ test('admins can inspect legacy wiki markers with their world access or a restri
         ->assertJsonMissingPath('query.results.Züri')
         ->assertJsonMissingPath('query.results.Amerdaam');
     $this->getJson($reviewUrl(array_keys(MaddraxiversumAccess::COUNTRIES)))
-        ->assertOk()->assertJsonCount(28, 'query.results')
+        ->assertOk()->assertJsonCount(30, 'query.results')
         ->assertJsonPath('query.results.Rooma.visibleWithFog', true)
         ->assertJsonPath('query.results.Paleemo.visibleWithFog', true)
         ->assertJsonPath('query.results.Caglaari.visibleWithFog', true)
@@ -1308,8 +1314,8 @@ test('admins can inspect legacy wiki markers with their world access or a restri
         ->assertJsonMissingPath('query.results.Paan’ma')
         ->assertJsonMissingPath('query.results.Keloid Island')
         ->assertJsonMissingPath('query.results.Südatlantik')
-        ->assertJsonMissingPath('query.results.Thul’reygavee')
-        ->assertJsonMissingPath('query.results.Thul’Izela im Inland')
+        ->assertJsonPath('query.results.Thul’reygavee.visibleWithFog', true)
+        ->assertJsonPath('query.results.Thul’Izela im Inland.visibleWithFog', true)
         ->assertJsonMissingPath('query.results.Groland im Inland')
         ->assertJsonMissingPath('query.results.Faunland im Inland')
         ->assertJsonMissingPath('query.results.Eirii im Inland')

@@ -12,6 +12,12 @@ Die Auswahl für Reiserouten, Figuren, Zyklen, Transportmittel und Städte bleib
 
 Aktive Admins und Vorstandsmitglieder können den Link aus der E-Mail nach der Anmeldung auch ohne gekaufte Kartenbelohnung öffnen. Die Prüfansicht zentriert die Markierung auch bei gespeicherten Reisezyklen. Admins sehen die bei der Meldung gewählte Kartenebene. Für den Vorstand bleibt der Nebel aktiv. Außerhalb der freigelegten Regionen ist dort nur die Markierung auf schwarzem Grund zu sehen. Der Link schaltet die reguläre Karte nicht frei.
 
+## Meeraka auf Thul’Izela
+
+MX 28 gehört zur [Freischaltung von Thul’Izela](maddraxiversum-laender.md). Auf die Anfahrt von den Dreizehn Inseln folgen drei örtliche Etappen für Aruula. Sie geht vom vereisten Delta zum Lager der Izekos, fährt mit dem Luftkissenboot vom Ankerplatz nach Thul’reygavee und erreicht die Eiskuppel zu Fuß. Die Überfahrt in MX 38 beginnt vor der Stadt am selben Ankerplatz wie der Fußweg durch die Ruinen. Für verdeckte Teilstrecken gelten die üblichen Nebelregeln.
+
+Die [Detailkarte](plans/maddraxiversum-thul-izela-2556.md#sichtlinien-und-reiseplan) erläutert die angenäherten Positionen und Sichtlinien. Das Lager liegt innerhalb der Toleranz des [Reiseplans](plans/reiserouten/2-Meeraka.md). Hauptschauplatz und Stadtzeichen nutzen dieselbe Koordinate.
+
 ## Expedition und Kratersee
 
 Grundlage für die 50 Romane und 41 Etappen sind die korrigierten Pläne `docs/plans/reiserouten/3-Expedition.md` und `docs/plans/reiserouten/4-Kratersee.md`. Der [Figma-Entwurf](https://www.figma.com/design/6Tau95fWdKDKxEzYjIWRUk/Maddraxiversum?node-id=271-230) und das [Prüfblatt](https://www.figma.com/design/6Tau95fWdKDKxEzYjIWRUk/Maddraxiversum?node-id=272-205) zeigen die Umsetzung am Kratersee.

@@ -228,6 +228,8 @@
         {"name": "Werchojansker Gebirge", "region": "world", "kind": "range", "lat": 65.55, "lon": 140.36, "width": 282, "size": 17, "spacing": 2.5, "angle": 22}
     ],
     "7": [
+        {"name": "Thul’Izela", "region": "thul-izela", "kind": "country", "lat": 64.97936, "lon": -18.85254, "width": 196, "size": 29, "uppercase": true, "spacing": 3},
+        {"name": "Nordmeer", "kind": "sea", "lat": 66.54389, "lon": -18.52295, "width": 119, "size": 26},
         {"name": "Doyzland", "region": "doyzland", "kind": "country", "lat": 50.792, "lon": 10.437, "width": 212, "size": 28, "spacing": 5, "uppercase": true},
         {"name": "Beljeq", "region": "beljeq", "kind": "country", "lat": 50.26828, "lon": 4.25171, "width": 120, "size": 24, "spacing": 4, "uppercase": true},
         {"name": "Nordsee", "kind": "sea", "lat": 53.7877, "lon": 6.1304, "width": 126, "size": 32, "alternatives": [
@@ -257,6 +259,7 @@
         {"name": "Fraace", "region": "fraace", "kind": "country", "lat": 46.80006, "lon": 1.73584, "width": 150, "size": 29, "spacing": 6, "uppercase": true},
         {"name": "Ärmelkanal", "kind": "sea", "lat": 50.33845, "lon": -1.42822, "width": 142, "size": 27, "spacing": 0.35},
         {"name": "Alanta-See", "kind": "sea", "lat": 45.65245, "lon": -4.07593, "width": 148, "size": 31, "spacing": 0.35, "alternatives": [
+            {"lat": 64.58147, "lon": -23.35693, "width": 125, "size": 26},
             {"lat": 37.21476, "lon": -70.96172, "width": 125, "size": 27, "spacing": 0},
             {"lat": 17.11349, "lon": -59.0372, "width": 125, "size": 27, "spacing": 0},
             {"lat": 37.03736, "lon": -30.41184, "width": 125, "size": 27, "spacing": 0}
@@ -300,6 +303,14 @@
         {"name": "Finnischer Meerbusen", "kind": "sea", "lat": 59.922, "lon": 26.059, "width": 181, "size": 19}
     ],
     "8": [
+        {"name": "Thul’Izela", "region": "thul-izela", "kind": "country", "lat": 65.11146, "lon": -20.29175, "width": 164, "size": 23, "uppercase": true, "spacing": 3, "alternatives": [
+            {"lat": 65.47651, "lon": -15.88074},
+            {"lat": 64.46332, "lon": -17.65503},
+            {"lat": 64.51301, "lon": -20.50598}
+        ]},
+        {"name": "Nordmeer", "kind": "sea", "lat": 66.32427, "lon": -20.80261, "width": 119, "size": 26, "alternatives": [
+            {"lat": 66.53077, "lon": -16.32019}
+        ]},
         {"name": "Eifel", "region": "doyzland", "kind": "landscape", "lat": 50.14, "lon": 6.7566, "width": 66, "size": 22},
         {"name": "Ruupod", "region": "doyzland", "kind": "landscape", "lat": 51.5771, "lon": 7.3828, "width": 82, "size": 19},
         {"name": "Großer Fluss", "kind": "sea", "lat": 50.47, "lon": 7.311, "width": 108, "size": 17},
@@ -337,6 +348,9 @@
             {"lat": 50.07244, "lon": -1.92182, "width": 137, "size": 27, "spacing": 0}
         ]},
         {"name": "Alanta-See", "kind": "sea", "lat": 46.55131, "lon": -3.3728, "width": 143, "size": 30, "spacing": 0.35, "angle": -17, "alternatives": [
+            {"lat": 65.35768, "lon": -23.91724, "width": 125, "size": 26, "angle": 0},
+            {"lat": 63.80432, "lon": -14.44702, "width": 125, "size": 26, "angle": 0},
+            {"lat": 63.87455, "lon": -23.58215, "width": 125, "size": 26, "angle": 0},
             {"lat": 23.8235, "lon": -75.99163, "width": 125, "size": 27, "spacing": 0, "angle": 0},
             {"lat": 51.77696, "lon": -10.97329, "width": 125, "size": 27, "spacing": 0, "angle": 0},
             {"lat": 46.90046, "lon": -52.16978, "width": 125, "size": 27, "spacing": 0, "angle": 0},
@@ -387,6 +401,11 @@
         {"name": "Kuba", "region": "world", "kind": "island", "lat": 21.54319, "lon": -79.65751, "width": 60, "size": 23}
     ],
     "9": [
+        {"name": "Thul’Izela", "region": "thul-izela", "kind": "country", "lat": 64.73781, "lon": -18.55042, "width": 164, "size": 23, "uppercase": true, "spacing": 3, "alternatives": [
+            {"lat": 64.02773, "lon": -21.29425},
+            {"lat": 64.02773, "lon": -21.525}
+        ]},
+        {"name": "Hvuravellir", "region": "thul-izela", "kind": "peak", "lat": 63.941369, "lon": -22.172298, "width": 96, "size": 17, "volcano": true, "side": "below", "terrain": true, "gap": 24},
         {"name": "Ruupod", "region": "doyzland", "kind": "landscape", "lat": 51.602, "lon": 7.1548, "width": 80, "size": 18},
         {"name": "Eifel", "region": "doyzland", "kind": "landscape", "lat": 50.3752, "lon": 6.7896, "width": 66, "size": 24, "alternatives": [
             {"lat": 50.5274, "lon": 6.4957, "width": 56, "size": 20}
@@ -436,6 +455,7 @@
             {"lat": 55.70111, "lon": 16.27742, "width": 138, "size": 27}
         ]},
         {"name": "Alanta-See", "kind": "sea", "lat": 38.04345, "lon": -75.01475, "width": 125, "size": 27, "alternatives": [
+            {"lat": 63.96029, "lon": -23.08228, "width": 125, "size": 26},
             {"lat": 40.2698, "lon": -72.80554},
             {"lat": 63.96733, "lon": -23.12771},
             {"lat": 61.77319, "lon": -7.83968},
@@ -457,12 +477,12 @@
         ]},
         {"name": "Dreizehn Inseln", "region": "sveedi", "kind": "island", "lat": 55.91227, "lon": 15.6308, "width": 171, "size": 23},
         {"name": "Kattegat", "kind": "sea", "lat": 57.3695, "lon": 10.9259, "width": 109, "size": 27},
-        {"name": "Thul’Izela", "region": "world", "kind": "country", "lat": 64.23366, "lon": -21.59511, "width": 164, "size": 23, "uppercase": true, "spacing": 3},
         {"name": "Ilha de Maracá", "region": "world", "kind": "island", "lat": 2.07884, "lon": -50.41317, "width": 160, "size": 23},
         {"name": "Brasiil", "region": "world", "kind": "country", "lat": 1.32387, "lon": -51.30581, "width": 111, "size": 23, "uppercase": true, "spacing": 3},
         {"name": "Männerinsel", "region": "world", "kind": "island", "lat": 55.127, "lon": 14.95, "width": 138, "size": 23}
     ],
     "10": [
+        {"name": "Hvuravellir", "region": "thul-izela", "kind": "peak", "lat": 63.941369, "lon": -22.172298, "width": 96, "size": 17, "volcano": true, "side": "below", "terrain": true, "gap": 31},
         {"name": "Siek", "region": "doyzland", "kind": "sea", "lat": 50.7521, "lon": 7.3718, "width": 45, "size": 18},
         {"name": "Nordsee", "kind": "sea", "lat": 51.9451, "lon": 6.254, "width": 110, "size": 27, "alternatives": [
             {"lat": 51.32632, "lon": 3.83835},
@@ -500,6 +520,8 @@
             {"lat": 49.67652, "lon": -2.80701, "width": 126, "size": 23, "spacing": 0.35, "angle": 0}
         ]},
         {"name": "Alanta-See", "kind": "sea", "lat": 48.22742, "lon": -5.03174, "width": 120, "size": 25, "spacing": 0.35, "alternatives": [
+            {"lat": 64.13398, "lon": -22.55493, "width": 125, "size": 26},
+            {"lat": 64.15434, "lon": -22.47665, "width": 125, "size": 26},
             {"lat": 45.26619, "lon": -1.39389, "width": 125, "size": 26, "spacing": 0.35, "angle": -76},
             {"lat": 60.391, "lon": -7.07829, "width": 125, "size": 27, "spacing": 0},
             {"lat": -35.57271, "lon": 21.04994, "width": 125, "size": 27, "spacing": 0},
@@ -545,6 +567,7 @@
         {"name": "Eisiger Sund", "region": "sveedi", "kind": "sea", "lat": 56.10958, "lon": 15.78461, "width": 145, "size": 27}
     ],
     "11": [
+        {"name": "Hvuravellir", "region": "thul-izela", "kind": "peak", "lat": 63.941369, "lon": -22.172298, "width": 115, "size": 21, "volcano": true, "side": "below", "terrain": true, "gap": 42},
         {"name": "Nordsee", "kind": "sea", "lat": 51.2718, "lon": 2.70813, "width": 110, "size": 27, "alternatives": [
             {"lat": 55.0591, "lon": -1.28265, "width": 85, "size": 23, "spacing": 0.35, "angle": 0},
             {"lat": 53.81683, "lon": 1.99607, "width": 93, "size": 27},
@@ -579,6 +602,8 @@
         {"name": "Guunsay", "region": "britana", "kind": "island", "lat": 49.43598, "lon": -2.61681, "width": 89, "size": 19, "spacing": 0},
         {"name": "Cornock", "region": "britana", "kind": "island", "lat": 49.45295, "lon": -2.48772, "width": 83, "size": 19, "spacing": 0},
         {"name": "Alanta-See", "kind": "sea", "lat": 36.00871, "lon": -75.45845, "width": 125, "size": 27, "alternatives": [
+            {"lat": 64.06619, "lon": -22.46567, "width": 125, "size": 26},
+            {"lat": 64.19323, "lon": -22.10793, "width": 125, "size": 26},
             {"lat": 13.01548, "lon": -59.3498},
             {"lat": 61.93756, "lon": -49.89385},
             {"lat": 32.16422, "lon": -64.58258},
@@ -617,6 +642,9 @@
         {"name": "Marsh Island", "region": "world", "kind": "island", "lat": 29.58615, "lon": -91.82773, "width": 141, "size": 23}
     ],
     "12": [
+        {"name": "Hvuravellir", "region": "thul-izela", "kind": "peak", "lat": 63.941369, "lon": -22.172298, "width": 115, "size": 21, "volcano": true, "side": "below", "terrain": true, "gap": 87, "alternatives": [
+            {"side": "left", "gap": 60}
+        ]},
         {"name": "Laacher See", "region": "doyzland", "kind": "sea", "lat": 50.3976, "lon": 7.2699, "width": 117, "size": 19},
         {"name": "Trave", "region": "doyzland", "kind": "sea", "lat": 53.8533, "lon": 10.6605, "width": 60, "size": 19},
         {"name": "Wakenitz", "region": "doyzland", "kind": "sea", "lat": 53.8446, "lon": 10.7415, "width": 88, "size": 18},
@@ -652,6 +680,9 @@
         {"name": "Cornock", "region": "britana", "kind": "island", "lat": 49.45317, "lon": -2.50591, "width": 83, "size": 19, "spacing": 0},
         {"name": "Aaire", "region": "britana", "kind": "sea", "lat": 53.76799, "lon": -1.47045, "width": 49, "size": 19, "spacing": 0.35},
         {"name": "Alanta-See", "kind": "sea", "lat": 38.52838, "lon": -74.73132, "width": 125, "size": 27, "alternatives": [
+            {"lat": 64.04186, "lon": -22.35718, "width": 125, "size": 26},
+            {"lat": 64.13143, "lon": -22.05608, "width": 125, "size": 26},
+            {"lat": 64.16915, "lon": -21.97849, "width": 125, "size": 26},
             {"lat": 38.82599, "lon": -74.03632},
             {"lat": 28.53827, "lon": -80.46745},
             {"lat": 18.51966, "lon": -66.1445},

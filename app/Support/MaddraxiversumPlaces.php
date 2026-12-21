@@ -68,8 +68,10 @@ final readonly class MaddraxiversumPlaces
                     // auch bei freier Sicht oft nur über oder unter den Marker.
                     $anchors[] = [intdiv($width, 2), $height + $gap];
                     $anchors[] = [intdiv($width, 2), -$gap];
-                    // Sainpeert weicht erst aus, wenn die kleine Insel Cornock sichtbar wird.
-                    $offset = $zoom === ($place['offsetZoom'] ?? $place['minZoom']) ? ($place['offset'] ?? null) : null;
+                    // Über einem Geländedetail wie der Eiskuppel wächst der Abstand mit dem Maßstab.
+                    $offset = $place['offsets'][$zoom] ?? (
+                        $zoom === ($place['offsetZoom'] ?? $place['minZoom']) ? ($place['offset'] ?? null) : null
+                    );
                     [$dx, $dy] = $offset ?? [0, 0];
                     $visible = fn (array $anchor): bool => $place['visibleWithFog'] && $this->fog->revealsLabel(
                         $place['lat'], $place['lon'], $zoom, $width, $height, $anchor[0] - $dx, $anchor[1] - $dy,
@@ -89,7 +91,7 @@ final readonly class MaddraxiversumPlaces
                         $place['layouts'][$zoom]['offset'] = $offset;
                     }
                 }
-                unset($place['width'], $place['side'], $place['offset'], $place['offsetZoom'], $place['wrapAfter']);
+                unset($place['width'], $place['side'], $place['offset'], $place['offsetZoom'], $place['offsets'], $place['wrapAfter']);
             }
 
             return $places;

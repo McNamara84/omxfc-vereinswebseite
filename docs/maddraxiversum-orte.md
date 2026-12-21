@@ -1,12 +1,12 @@
 # Orte auf der Maddraxiversum-Karte
 
-Der [Ortskatalog](../resources/maps/maddraxiversum/places.json) enthält 200 Orte für das Kartenjahr 2556. Zu den 22 Orten in Ittalya, fünf in Suizza, 55 in Doyzland, vier in Beljeq, 17 in Fraace und 46 in Britana kommen 39 Orte in der [Alanta-See und ihren Randmeeren](plans/maddraxiversum-alanta-see-2556.md) sowie zwölf in [Sveedi und auf den Dreizehn Inseln](plans/maddraxiversum-sveedi-2556.md). Die Zeichen folgen dem [freigegebenen Entwurf für Ittalya](https://www.figma.com/design/6Tau95fWdKDKxEzYjIWRUk/?node-id=330-205). Jedes Ortsblatt verweist auf eine feste Artikelfassung des Maddraxikons und nennt die Romanstellen oder den Kartenbeleg.
+Der [Ortskatalog](../resources/maps/maddraxiversum/places.json) enthält 201 Orte für das Kartenjahr 2556. Zu den 22 Orten in Ittalya, fünf in Suizza, 55 in Doyzland, vier in Beljeq, 17 in Fraace und 46 in Britana kommen 37 Orte in der [Alanta-See und ihren Randmeeren](plans/maddraxiversum-alanta-see-2556.md), zwölf in [Sveedi und auf den Dreizehn Inseln](plans/maddraxiversum-sveedi-2556.md) und drei auf [Thul’Izela](plans/maddraxiversum-thul-izela-2556.md). Die Zeichen folgen dem [freigegebenen Entwurf für Ittalya](https://www.figma.com/design/6Tau95fWdKDKxEzYjIWRUk/?node-id=330-205). Jedes Ortsblatt verweist auf eine feste Artikelfassung des Maddraxikons und nennt die Romanstellen oder den Kartenbeleg.
 
 ## Persönlicher Kartennebel
 
-Jeder Ort gehört über `region` zu einem Land, zum Meer (`sea`) oder zur vollständigen Weltansicht (`world`). Der [Grundzugang](maddraxiversum-laender.md) zeigt 22 Orte in Ittalya und elf Unterwasserorte. Die 28 weiteren Orte der Meereskarte, darunter Amerdaam und die Landorte in Danmaak, bleiben auch mit allen sechs Ländern verdeckt. Mit Sveedi allein sind 45 Orte zugänglich, mit allen sechs Ländern 172.
+Jeder Ort gehört über `region` zu einem Land, zum Meer (`sea`) oder zur vollständigen Weltansicht (`world`). Der [Grundzugang](maddraxiversum-laender.md) zeigt 22 Orte in Ittalya und elf Unterwasserorte. Die 26 weiteren Orte der Meereskarte, darunter Amerdaam und die Landorte in Danmaak, bleiben auch mit allen sieben Ländern verdeckt. Mit Sveedi allein sind 45 Orte zugänglich, mit allen sieben Ländern 175.
 
-Für die Freigabe müssen die Zuordnung und der Anker passen. Der Server filtert auch `nearby` und verwendet bei Bedarf eine Kurzfassung aus `fogText`, solange die dort unter `requires` genannte Region fehlt. Wiki-Städte werden über Namen, Aliasse und Koordinaten geprüft. Eine unbekannte Stadt auf einer Wasserfläche erhält dadurch keine Freigabe. Admins können nach dem Grundkauf alle 200 Ortsblätter ohne Nebel sehen.
+Für die Freigabe müssen die Zuordnung und der Anker passen. Der Server filtert auch `nearby` und verwendet bei Bedarf eine Kurzfassung aus `fogText`, solange die dort unter `requires` genannte Region fehlt. Wiki-Städte werden über Namen, Aliasse und Koordinaten geprüft. Eine unbekannte Stadt auf einer Wasserfläche erhält dadurch keine Freigabe. Admins können nach dem Grundkauf alle 201 Ortsblätter ohne Nebel sehen.
 
 ## Kartenebenen
 
@@ -132,8 +132,8 @@ Die [Detailkarte von Britana](plans/maddraxiversum-britana-2556.md) umfasst die 
 | Ab Zoom | Unter Wasser | An der Oberfläche und in Bunkern |
 | --- | --- | --- |
 | Z7 | Vernon, Hykton, Borna, Kolay, Esh’gathra, Neu-Drytor, Drytor | Amerdaam, Nuu’ork, Kingston, Kobenhachen |
-| Z8 | Neu-Martok’shimre, Ylltha, Dykan | Port-au-Prince, Ponce, San Juan, Timbafolls, Thul’reygavee, Frederikshåb, Corkaich, Leeinch, Smörebröd, Fischerdorf |
-| Z9 | En’jak | Lager der Izekos, Helsingor, Rønne |
+| Z8 | Neu-Martok’shimre, Ylltha, Dykan | Port-au-Prince, Ponce, San Juan, Timbafolls, Frederikshåb, Corkaich, Leeinch, Smörebröd, Fischerdorf |
+| Z9 | En’jak | Helsingor, Rønne |
 | Z10 | | Harbour View, Früheres Inseldorf, Porterazz, Gezzalupe, Mourascol, Gudhjem |
 | Z12 | | Bunker der Keloids, Bunker Kopenhagen, Bunker Marsh Island, Bunker Canaral, Hütten der Rastaffs |
 
@@ -153,6 +153,16 @@ Mit Nebel bleibt der schmale Flusslauf bei Neu-Martok’shimre auf Z8 frei von T
 | Z12 | Erdhütte des Feuerrohrpriesters, Gustaavs-Bunker | Raalfs Dorf, Befestigte Hauptsiedlung |
 
 Die Ortsblätter von Kalskroona und Upsalaa führen zu den beiden Schutzräumen. Beide nutzen den Filter **Bunker**. „Bunker Kalskroona“ bleibt als Alias der Erdhütte erhalten. Das Dorf an der Landzunge führt zur Hauptsiedlung im Inselinneren. Beide Orte sind auf Z12 einzeln anwählbar. Die [Detailkarte von Sveedi](plans/maddraxiversum-sveedi-2556.md) erläutert die Lage der Siedlungen und die Belege für das Kartenjahr.
+
+## Thul’Izela
+
+| Ab Zoom | Ort | Darstellung |
+| --- | --- | --- |
+| Z8 | Thul’reygavee | Ruinenstadt am Hauptschauplatz von MX 28. Der Name erscheint auch bei aktiver Reiseroute nur einmal. |
+| Z9 | Lager der Izekos | Kleines Siedlungszeichen im Talkessel. Das Ortsblatt beschreibt auch den Kampf am Delta und den Weg zum Vulkan. |
+| Z11 | Eiskuppel | Eigenes Zeichen am Ostrand von Thul’reygavee. Vom Ortsblatt der Stadt führt ein Sprung auf Z12 zur Kuppel. |
+
+Die [Detailkarte](plans/maddraxiversum-thul-izela-2556.md) zeigt Delta, Eisfeld, Gletscher und Wasserfall im Gelände. Die Eiskuppel nutzt den Filter **Ruinenstadt** (`type` = `ruin`) und ein eigenes Zeichen (`symbol` = `dome`). In `offsets` verschiebt `[0, -34]` auf Z11 und `[0, -50]` auf Z12 den Marker über die Kuppel. So bleibt ihre Öffnung sichtbar. Der Kartenpunkt der Route bleibt am Scheitel. Alle drei Namen folgen dem Schalter **Beschriftungen**.
 
 ## Pflege des Katalogs
 
