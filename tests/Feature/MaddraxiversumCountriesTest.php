@@ -14,6 +14,7 @@ use App\Services\MaddraxiversumAccess;
 use App\Services\RewardService;
 use App\Support\MaddraxiversumCoasts;
 use App\Support\MaddraxiversumFog;
+use App\Support\MaddraxiversumPlaces;
 use Database\Seeders\RewardSeeder;
 use Illuminate\Support\Facades\File;
 use Illuminate\Validation\ValidationException;
@@ -115,6 +116,30 @@ test('honorary membership grants only the base and country purchases survive los
     Livewire::test(BelohnungenIndex::class)->assertSee('Gekauft · Grundzugang fehlt')->call('purchase', $base->id, 100);
     $this->get('/maddraxiversum')->assertSee('Plymeth');
     expect($service->getAvailableBaxx($user))->toBe(0);
+});
+
+test('only honorary membership in the club grants the base while a working group is selected', function (): void {
+    $group = Team::factory()->create(['personal_team' => false, 'name' => 'AG Karte']);
+    $honorary = $this->actingMember('Ehrenmitglied', 120);
+    $member = $this->actingMember('Mitglied', 120);
+    $group->users()->attach($honorary, ['role' => 'Mitglied']);
+    $group->users()->attach($member, ['role' => 'Ehrenmitglied']);
+    $honorary->forceFill(['current_team_id' => $group->id])->save();
+    $member->forceFill(['current_team_id' => $group->id])->save();
+    $base = Reward::where('slug', MaddraxiversumAccess::BASE)->sole();
+
+    $this->actingAs($honorary->fresh())->get('/maddraxiversum')->assertViewHas('showMap', true);
+    Livewire::test(BelohnungenIndex::class)->assertSee('Grundzugang als Ehrenmitglied')->call('purchase', $base->id, 100);
+    $this->assertDatabaseMissing('reward_purchases', ['user_id' => $honorary->id, 'reward_id' => $base->id]);
+    $this->postJson(route('maddraxiversum.purchase', 'suizza'), ['cost' => 20])->assertCreated();
+    $base->update(['is_active' => false]);
+    Livewire::test(BelohnungenIndex::class)->assertSee('Grundzugang als Ehrenmitglied')->assertDontSee('Gekauft · Grundzugang fehlt');
+    $this->get('/maddraxiversum')->assertSee('Züri');
+    expect(app(RewardService::class)->getAvailableBaxx($honorary))->toBe(100);
+
+    $this->actingAs($member->fresh())->get('/maddraxiversum')->assertViewHas('showMap', false);
+    Livewire::test(BelohnungenIndex::class)->assertDontSee('Grundzugang als Ehrenmitglied');
+    $this->postJson(route('maddraxiversum.purchase', 'suizza'), ['cost' => 20])->assertUnprocessable();
 });
 
 test('deactivation preserves ownership, a base refund suspends it and a country refund removes it', function (): void {
@@ -261,6 +286,46 @@ test('personal map layers do not leak through identical URLs or the admin world 
         ->and(array_filter($world->viewData('places'), fn ($place) => $place['visibleWithFog']))->toHaveCount(33);
     $this->getJson(route('maddraxiversum.labels', 'welt'))->assertOk()->assertSee('Doggarland');
     $this->actingAs($start)->getJson(route('maddraxiversum.labels', 'welt'))->assertForbidden();
+});
+
+test('Sylt and the MX 9 leg respect Doyzland and Suizza independently', function (): void {
+    $labels = route('maddraxiversum.labels', 'ittalya');
+    $journeys = route('maddraxiversum.journeys', 'ittalya');
+    $this->actingAs($this->unlockedMapMember(['suizza']))->getJson($labels)->assertOk()->assertDontSee('Sylt');
+    foreach ([false, true] as $suizza) {
+        $this->actingAs($this->unlockedMapMember($suizza ? ['suizza', 'doyzland'] : ['doyzland']));
+        $names = array_column($this->getJson($labels)->assertOk()->json('levels.10'), 'name');
+        $response = $this->getJson($journeys)->assertOk()->assertDontSee('fogText')->assertDontSee('requires');
+        $leg = collect($response->json('legs'))->sole(fn ($leg) => ($leg['book'] ?? null) === 9 && $leg['path'][0] === [48.15, 10.94]);
+        expect($names)->toContain('Sylt')
+            ->and(array_column($response->json('books'), 'number'))->toContain(9)
+            ->and($leg['title'])->toBe('Zu Fuß mit den Pilgern')
+            ->and($leg['place'])->toBe($suizza ? 'Züri → Ethera' : 'Auf dem Weg nach Ethera');
+        if (! $suizza) {
+            $this->assertStringNotContainsString('Züri', json_encode($response->json(), JSON_UNESCAPED_UNICODE));
+        }
+    }
+
+    $admin = $this->actingMember('Admin');
+    $this->purchaseMaddraxiversumReward($admin);
+    $this->actingAs($admin)->getJson(route('maddraxiversum.journeys', 'welt'))->assertOk()
+        ->assertJsonFragment(['place' => 'Züri → Ethera'])->assertDontSee('fogText');
+});
+
+test('both Sveedi cards mention Beelinn only with Doyzland unlocked', function (): void {
+    foreach ([['sveedi'], ['sveedi', 'doyzland']] as $countries) {
+        $map = $this->actingAs($this->unlockedMapMember($countries))->get('/maddraxiversum')->assertOk()->assertDontSee('fogText');
+        $places = collect($map->viewData('places'));
+        $world = collect((new MaddraxiversumPlaces(new MaddraxiversumFog($countries)))->catalog(true));
+        foreach (['Upsalaa', 'Gustaavs-Bunker'] as $name) {
+            $description = $places->sole('name', $name)['description'];
+            $adminCard = $world->sole('name', $name);
+            expect($description)->toContain('Anastaasa')
+                ->and(str_contains($description, 'Beelinn'))->toBe(in_array('doyzland', $countries, true))
+                ->and($adminCard['description'])->toContain('Beelinn')
+                ->and($adminCard['fogText']['description'] ?? $adminCard['description'])->toBe($description);
+        }
+    }
 });
 
 test('journey text and cross-border details respect the purchased end points', function (): void {

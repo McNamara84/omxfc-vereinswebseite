@@ -6,9 +6,9 @@ use App\Models\RewardPurchase;
 use App\Models\Team;
 use App\Models\User;
 use App\Services\MaddraxiversumAccess;
-use App\Services\RewardService;
 use App\Services\WebsiteFeedback\MapFeedbackLink;
 use Illuminate\Contracts\Console\Kernel;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Str;
 
 require __DIR__.'/../../vendor/autoload.php';
@@ -18,37 +18,58 @@ if (! $app->environment('testing') || config('database.default') !== 'sqlite'
     || ! str_ends_with(config('database.connections.sqlite.database'), 'playwright.sqlite')) {
     throw new RuntimeException('This fixture requires the isolated Playwright database.');
 }
+if (in_array($argv[1] ?? '', ['lock-beljeq', 'restore-beljeq'], true)) {
+    // The array cache is process-local. Waiting workers must not write to playwright.sqlite.
+    $lock = Cache::store('file')->lock('playwright-beljeq-price', 180, $argv[2] ?? null);
+    $restore = $argv[1] === 'restore-beljeq';
+    if ($restore) {
+        if (! $lock->isOwnedByCurrentProcess()) {
+            throw new RuntimeException('The Beljeq price fixture no longer owns its lock.');
+        }
+    } else {
+        $lock->block(360);
+    }
+
+    try {
+        // Reset before every attempt as well as after failures or timeouts.
+        Reward::where('slug', MaddraxiversumAccess::slug('beljeq'))->sole()->update(['cost_baxx' => 10]);
+        echo json_encode(['owner' => $lock->owner()], JSON_THROW_ON_ERROR);
+    } catch (Throwable $exception) {
+        $lock->release();
+        throw $exception;
+    }
+    if ($restore) {
+        $lock->release();
+    }
+
+    return;
+}
 $team = Team::membersTeam();
 // Sample members must not trigger real geocoding during a map test.
 User::whereNull('lat')->orWhereNull('lon')->update(['lat' => 52.52, 'lon' => 13.405]);
 $user = User::factory()->create(['email' => 'features-'.Str::uuid().'@example.test', 'current_team_id' => $team->id, 'lat' => 52.52, 'lon' => 13.405]);
 $role = match ($argv[1] ?? '') {
-    'board-review' => Role::Vorstand,
+    'board-review', 'country-review' => Role::Vorstand,
     'country-buyer' => Role::Mitglied,
     default => Role::Admin,
 };
 $team->users()->attach($user, ['role' => $role->value]);
-if (in_array($argv[1] ?? '', ['review', 'board-review'], true)) {
-    $url = app(MapFeedbackLink::class)->url(['lat' => -33.87, 'lng' => 151.21, 'zoom' => 6, 'fog' => false]);
+if (in_array($argv[1] ?? '', ['review', 'board-review', 'country-review'], true)) {
+    $links = app(MapFeedbackLink::class);
+    $url = $argv[1] === 'country-review'
+        ? $links->url(['lat' => 47.37174, 'lng' => 8.54226, 'zoom' => 12, 'fog' => true], ['suizza'])
+        : $links->url(['lat' => -33.87, 'lng' => 151.21, 'zoom' => 6, 'fog' => false]);
     echo json_encode(['email' => $user->email, 'url' => $url], JSON_THROW_ON_ERROR);
 
     return;
 }
-if (($argv[1] ?? '') === 'country-admin') {
+if (in_array($argv[1] ?? '', ['country-admin', 'country-buyer'], true)) {
     $user->incrementTeamPoints(145);
-    $base = Reward::where('slug', MaddraxiversumAccess::BASE)->sole();
-    app(RewardService::class)->purchaseReward($user, $base);
-    echo json_encode(['email' => $user->email], JSON_THROW_ON_ERROR);
-
-    return;
+    $rewards = $role === Role::Admin ? [Reward::where('slug', MaddraxiversumAccess::BASE)->sole()] : [];
+} else {
+    $rewards = Reward::where('category', 'Statistiken')->orWhereIn('slug', ['mitgliederkarte', ...MaddraxiversumAccess::slugs()])->get();
 }
-if ($role === Role::Mitglied) {
-    $user->incrementTeamPoints(145);
-    echo json_encode(['email' => $user->email], JSON_THROW_ON_ERROR);
-
-    return;
-}
-foreach (Reward::where('category', 'Statistiken')->orWhereIn('slug', ['mitgliederkarte', ...MaddraxiversumAccess::slugs()])->get() as $reward) {
+foreach ($rewards as $reward) {
     RewardPurchase::create(['user_id' => $user->id, 'reward_id' => $reward->id, 'wallet_team_id' => $team->id, 'cost_baxx' => $reward->cost_baxx, 'purchased_at' => now()]);
 }
 echo json_encode(['email' => $user->email], JSON_THROW_ON_ERROR);

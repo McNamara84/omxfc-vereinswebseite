@@ -100,9 +100,14 @@ final readonly class MaddraxiversumPlaces
         foreach ($visible as &$place) {
             $text = $place['fogText'] ?? null;
             unset($place['fogText']);
-            if ($text && ! $admin && ! $this->fog->allows($text['requires'])) {
+            if ($text && ! $this->fog->allows($text['requires'])) {
                 unset($text['requires']);
-                $place = array_replace($place, $text);
+                if ($admin) {
+                    // Nur die umschaltbare Weltkarte braucht beide Texte.
+                    $place['fogText'] = $text;
+                } else {
+                    $place = array_replace($place, $text);
+                }
             }
             if (! $admin && isset($place['nearby'])) {
                 $place['nearby'] = array_values(array_intersect($place['nearby'], $names));

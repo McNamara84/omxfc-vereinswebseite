@@ -136,7 +136,7 @@ class BelohnungenIndex extends Component
                 $query->whereIn('slug', MaddraxiversumAccess::slugs())
                     ->whereHas('activePurchases', fn ($purchases) => $purchases->where('user_id', Auth::id()));
             });
-            if (Auth::user()->hasRole(Role::Ehrenmitglied)) {
+            if (Auth::user()->mitgliederTeamRole() === Role::Ehrenmitglied) {
                 $query->orWhere('slug', MaddraxiversumAccess::BASE);
             }
         });

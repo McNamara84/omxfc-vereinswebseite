@@ -8,7 +8,9 @@ use App\Mail\WebsiteFeedbackReceived;
 use App\Models\BaxxEarningRule;
 use App\Models\MaddraxiversumBaxxSpecialOffer;
 use App\Models\Reward;
+use App\Models\RewardPurchase;
 use App\Models\UserPoint;
+use App\Services\Maddraxikon\MaddraxikonApiClient;
 use App\Services\MaddraxiversumAccess;
 use App\Services\RewardService;
 use App\Services\WebsiteFeedback\FeedbackDeliveryService;
@@ -18,8 +20,10 @@ use App\Support\MaddraxiversumFog;
 use App\Support\MaddraxiversumPlaces;
 use Carbon\Carbon;
 use Illuminate\Cache\Events\CacheHit;
+use Illuminate\Cache\Events\KeyWritten;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Config;
+use Illuminate\Support\Facades\Crypt;
 use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Http;
@@ -152,6 +156,63 @@ test('a map feedback link grants its recipients only the reported layer without 
     $this->actingAs($this->actingMember('Kassenwart'))->get($url)->assertForbidden();
     $this->get('/maddraxiversum/karte/ittalya/0/0/0'.$query)->assertForbidden();
 })->with(['Admin', 'Vorstand']);
+
+test('a report preserves the countries unlocked by the sender on every layer independently of recipient purchases', function (): void {
+    Mail::fake();
+    $board = $this->actingMember('Vorstand');
+    $admin = $this->actingMember('Admin', 120);
+    $sender = $this->unlockedMapMember(['sveedi']);
+    $this->purchaseMaddraxiversumReward($admin);
+    $service = app(RewardService::class);
+    $service->purchaseReward($admin, Reward::where('slug', 'maddraxiversum-suizza')->sole());
+    $position = ['lat' => 56.05513, 'lng' => 15.58062, 'zoom' => 12, 'fog' => true];
+    $this->actingAs($sender)->postJson(route('maddraxiversum.feedback'), $position + [
+        'message' => 'Bitte die Dreizehn Inseln prüfen.', 'countries' => ['doyzland', 'suizza'],
+    ])->assertOk();
+    $url = Mail::queued(WebsiteFeedbackReceived::class)->first()->feedback->pageUrl;
+    $query = '?'.parse_url($url, PHP_URL_QUERY).'&countries[]=suizza';
+    $service->refundPurchase(RewardPurchase::where('user_id', $sender->id)->sole(), $admin);
+    $this->get('/maddraxiversum')->assertDontSee('Upsalaa');
+    $this->mock(MaddraxikonApiClient::class)->shouldReceive('mapCities')->andReturn([
+        'Dreizehn Inseln' => ['printouts' => ['Koordinaten' => [['lat' => 56.05513, 'lon' => 15.58062]]]],
+        'Züri' => ['printouts' => ['Koordinaten' => [['lat' => 47.37174, 'lon' => 8.54226]]]],
+    ]);
+
+    foreach ([$board, $admin] as $recipient) {
+        $this->actingAs($recipient)->get('/maddraxiversum'.$query)->assertOk()
+            ->assertViewHas('review', $position)->assertSee('Upsalaa')->assertDontSee('Züri')->assertDontSee('Beelinn')
+            ->assertDontSee('data-country-offers')->assertDontSee('data-world-tile-url')->assertDontSee('data-map-feedback');
+        $tile = $this->get('/maddraxiversum/karte/ittalya/12/2225/1275'.$query)->assertOk();
+        $labels = $this->getJson(route('maddraxiversum.labels', 'ittalya').$query)->assertOk();
+        $journeys = $this->getJson(route('maddraxiversum.journeys', 'ittalya').$query)->assertOk();
+        expect(imagecolorat(imagecreatefromstring($tile->streamedContent()), 251, 47))->not->toBe(0)
+            ->and(array_column($labels->json('levels.10'), 'name'))->toContain('Dreizehn Inseln')->not->toContain('Sylt')->not->toContain('Suizza')
+            ->and(array_column($journeys->json('books'), 'number'))->toContain(24)->not->toContain(8)->not->toContain(9);
+        $this->getJson('/maddraxikon-staedte'.$query)->assertOk()->assertJsonCount(1, 'query.results')
+            ->assertJsonPath('query.results.Dreizehn Inseln.visibleWithFog', true);
+        $this->get('/maddraxiversum/karte/welt/0/0/0'.$query)->assertForbidden();
+        $this->postJson(route('maddraxiversum.feedback').$query, $position)->assertForbidden();
+    }
+
+    $this->actingAs($board)->get('/maddraxiversum')->assertViewHas('showMap', false);
+    $this->assertDatabaseMissing('reward_purchases', ['user_id' => $board->id]);
+    expect(MaddraxiversumAccess::forUser($admin)->countries())->toBe(['suizza']);
+});
+
+test('legacy feedback links show the starter map and invalid country lists are refused', function (): void {
+    $this->actingAs($this->actingMember('Vorstand'));
+    $url = static fn (array $extra) => route('maddraxiversum.index', [
+        'review' => Crypt::encryptString(json_encode($extra + [
+            'map_feedback' => ['lat' => 45, 'lng' => 10, 'zoom' => 6, 'fog' => true],
+        ], JSON_THROW_ON_ERROR)),
+    ]);
+    $this->get($url([]))->assertOk()->assertSee('Rooma')->assertDontSee('Züri');
+    $this->get($url(['map_feedback' => null]))->assertForbidden();
+    $this->get($url(['map_feedback' => ['lat' => 45, 'lng' => 10, 'zoom' => 6, 'fog' => 0]]))->assertForbidden();
+    foreach ([null, 'suizza', ['world'], [['suizza']], ['suizza' => true]] as $countries) {
+        $this->get($url(['countries' => $countries]))->assertForbidden();
+    }
+});
 
 test('map feedback from an authorized world view retains the layer, position and zoom', function (): void {
     Mail::fake();
@@ -337,6 +398,50 @@ test('each detail catalogue covers every zoom through 12 and references private 
         }
     }
 })->with(['ittalya', 'suizza', 'doyzland', 'beljeq', 'fraace', 'britana', 'alanta', 'sveedi']);
+
+test('low zoom tiles reuse the rendered PNG only after authorization and for matching source, coordinates and fog', function (): void {
+    $owner = $this->unlockedMapMember(['doyzland']);
+    $other = $this->unlockedMapMember(['doyzland']);
+    $admin = $this->actingMember('Admin');
+    $this->purchaseMaddraxiversumReward($admin);
+    $url = '/maddraxiversum/karte/ittalya/6/33/21';
+    $writes = $hits = [];
+    Event::listen(KeyWritten::class, static function (KeyWritten $event) use (&$writes): void {
+        if (str_starts_with($event->key, 'maddraxiversum.tiles.fog.')) {
+            $writes[] = $event->key;
+        }
+    });
+    Event::listen(CacheHit::class, static function (CacheHit $event) use (&$hits): void {
+        if (str_starts_with($event->key, 'maddraxiversum.tiles.fog.')) {
+            $hits[] = $event->key;
+        }
+    });
+
+    $cold = $this->actingAs($owner)->get($url)->assertOk()->assertHeader('Content-Type', 'image/png');
+    $warm = $this->actingAs($other)->get($url)->assertOk()->assertHeader('Content-Type', 'image/png');
+    $this->actingAs($this->actingMember())->get($url)->assertForbidden();
+    $this->actingAs($admin)->get('/maddraxiversum/karte/welt/6/33/21')->assertOk();
+    $base = $this->get($url)->assertOk();
+    $png = $cold->streamedContent();
+    expect($warm->streamedContent())->toBe($png)
+        ->and($base->streamedContent())->not->toBe($png)
+        ->and($cold->headers->get('Cache-Control'))->toContain('private', 'no-store')
+        ->and($warm->headers->get('Cache-Control'))->toContain('private', 'no-store')
+        ->and($writes)->toHaveCount(2)->and($hits)->toBe([$writes[0]]);
+
+    // Gleicher Inhalt an zwei Positionen und geänderte Bytes am alten Pfad.
+    $source = file_get_contents(resource_path('maps/maddraxiversum/6/33/22.png'));
+    $files = File::partialMock();
+    $files->shouldReceive('get')->with(resource_path('maps/maddraxiversum/6/33/21.png'))->andReturn($source);
+    $changed = $this->actingAs($owner)->get($url)->assertOk()->streamedContent();
+    $this->get('/maddraxiversum/karte/ittalya/6/33/22')->assertOk();
+    $polygon = resource_path('maps/maddraxiversum/doyzland.json');
+    $files->shouldReceive('get')->with($polygon)->andReturn(file_get_contents($polygon)."\n");
+    $this->get($url)->assertOk();
+    expect($changed)->not->toBe($png)
+        ->and(array_unique($writes))->toHaveCount(5)
+        ->and($hits)->toHaveCount(1);
+});
 
 test('all six detail levels return the right 256 pixel crop under the fog', function (string $region, array $samples): void {
     $this->actingAs($this->unlockedMapMember(isset(MaddraxiversumAccess::COUNTRIES[$region]) ? [$region] : []));

@@ -32,7 +32,7 @@ final readonly class MaddraxiversumAccess
     /** @param list<string> $unlocked */
     public function __construct(User $user, private array $unlocked)
     {
-        $this->honorary = $user->hasRole(Role::Ehrenmitglied);
+        $this->honorary = $user->mitgliederTeamRole() === Role::Ehrenmitglied;
         $this->hasAccess = $this->honorary || in_array(self::BASE, $unlocked, true);
     }
 
@@ -58,12 +58,16 @@ final readonly class MaddraxiversumAccess
         return self::BASE.'-'.$country;
     }
 
+    /** @return list<string> */
+    public function countries(): array
+    {
+        return array_values(array_filter(array_keys(self::COUNTRIES),
+            fn (string $key): bool => $this->hasAccess && in_array(self::slug($key), $this->unlocked, true)));
+    }
+
     public function fog(): MaddraxiversumFog
     {
-        $countries = array_filter(array_keys(self::COUNTRIES),
-            fn (string $key): bool => $this->hasAccess && in_array(self::slug($key), $this->unlocked, true));
-
-        return new MaddraxiversumFog(array_values($countries));
+        return new MaddraxiversumFog($this->countries());
     }
 
     public function assertPurchasable(string $slug): void

@@ -541,7 +541,7 @@
         {"name": "Picoo", "region": "world", "kind": "island", "lat": 38.49463, "lon": -28.31147, "width": 64, "size": 23},
         {"name": "Faial", "region": "world", "kind": "island", "lat": 38.58593, "lon": -28.72483, "width": 56, "size": 23},
         {"name": "Brasiil", "region": "world", "kind": "country", "lat": 0.41197, "lon": -51.25713, "width": 111, "size": 23, "uppercase": true, "spacing": 3},
-        {"name": "Sylt", "region": "world", "kind": "island", "lat": 54.9129, "lon": 8.33743, "width": 44, "size": 23},
+        {"name": "Sylt", "region": "doyzland", "kind": "island", "lat": 54.9129, "lon": 8.33743, "width": 44, "size": 23},
         {"name": "Eisiger Sund", "region": "sveedi", "kind": "sea", "lat": 56.10958, "lon": 15.78461, "width": 145, "size": 27}
     ],
     "11": [

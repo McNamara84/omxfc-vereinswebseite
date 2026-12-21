@@ -44,7 +44,19 @@ test.beforeEach(async ({ page }) => {
     await page.route('**/maddraxikon-staedte', route => route.fulfill({ json: { query: { results: {} } } }));
 });
 
-test('a member unlocks the map, Sveedi in the fog and Suizza in the table', async ({ page }) => {
+// A serial describe block would still allow separate browser projects to edit the same row.
+const countryTest = test.extend({
+    beljeqPrice: [async ({}, use) => {
+        const { owner } = fixture('lock-beljeq');
+        try {
+            await use();
+        } finally {
+            fixture('restore-beljeq', owner);
+        }
+    }, { auto: true, timeout: 390_000 }],
+});
+
+countryTest('a member unlocks the map, Sveedi in the fog and Suizza in the table', async ({ page }) => {
     test.setTimeout(150_000);
     const email = fixture('country-buyer').email;
     await page.setViewportSize({ width: 1440, height: 1180 });
@@ -100,7 +112,7 @@ test('a member unlocks the map, Sveedi in the fog and Suizza in the table', asyn
     await expect(dialog.locator('[data-country-confirm]')).toBeHidden();
 });
 
-test('admin world view hides offers and a price change requires a fresh confirmation', async ({ page }) => {
+countryTest('admin world view hides offers and a price change requires a fresh confirmation', async ({ page }) => {
     test.setTimeout(120_000);
     await page.setViewportSize({ width: 1440, height: 1000 });
     await login(page, fixture('country-admin').email);
@@ -115,15 +127,12 @@ test('admin world view hides offers and a price change requires a fresh confirma
     await page.getByRole('button', { name: 'Beljeq für 10 Baxx freischalten' }).click();
     const dialog = page.locator('[data-country-dialog]');
     const editor = await page.context().newPage();
-    await editor.goto('/belohnungen/admin', { timeout: 60_000 });
-    const setPrice = async (before, after) => {
-        await editor.getByRole('button', { name: `Beljeq · ${before} Baxx` }).click();
-        await editor.locator('input[wire\\:model="rewardCostBaxx"]').fill(String(after));
-        await editor.locator('[wire\\:click="saveReward"]').click();
-        await expect(editor.getByRole('button', { name: `Beljeq · ${after} Baxx` })).toBeVisible();
-    };
-    await setPrice(10, 15);
     try {
+        await editor.goto('/belohnungen/admin', { timeout: 60_000 });
+        await editor.getByRole('button', { name: 'Beljeq · 10 Baxx' }).click();
+        await editor.locator('input[wire\\:model="rewardCostBaxx"]').fill('15');
+        await editor.locator('[wire\\:click="saveReward"]').click();
+        await expect(editor.getByRole('button', { name: 'Beljeq · 15 Baxx' })).toBeVisible();
         const response = page.waitForResponse('**/laender/beljeq/freischalten');
         await dialog.getByRole('button', { name: 'Für 10 Baxx freischalten' }).click();
         expect((await response).status()).toBe(422);
@@ -132,7 +141,6 @@ test('admin world view hides offers and a price change requires a fresh confirma
         await dialog.getByRole('button', { name: 'Abbrechen' }).click();
         await expect(page.getByRole('button', { name: 'Beljeq für 15 Baxx freischalten' })).toBeVisible();
     } finally {
-        await setPrice(15, 10);
         await editor.close();
     }
 });
@@ -314,6 +322,30 @@ for (const [mode, layer] of [['review', 'welt'], ['board-review', 'ittalya']]) {
         expect(Math.abs(pin.y + 45 - bounds.y - bounds.height / 2)).toBeLessThan(2);
     });
 }
+
+test('a board member can inspect the reported Suizza tile, label and place card only through the review link', async ({ page }) => {
+    test.setTimeout(120_000);
+    const reviewer = fixture('country-review');
+    await login(page, reviewer.email);
+    const url = new URL(reviewer.url);
+    await page.goto(url.pathname + url.search);
+    await ready(page, '[data-maddraxiversum-map]');
+    const tile = page.locator('#map .leaflet-tile-loaded[src*="/karte/ittalya/12/2145/1435?review="]');
+    await expect(tile).toHaveJSProperty('naturalWidth', 256, { timeout: 30_000 });
+    const pixel = await tile.evaluate(image => {
+        const context = document.createElement('canvas').getContext('2d');
+        context.drawImage(image, 112, 5, 1, 1, 0, 0, 1, 1);
+        return Array.from(context.getImageData(0, 0, 1, 1).data.slice(0, 3));
+    });
+    expect(pixel).not.toEqual([0, 0, 0]);
+    await expect(page.locator('#map .maddraxiversum-label--place').filter({ hasText: /^Züri$/ })).toBeVisible();
+    await page.getByRole('button', { name: 'Züri · Bewohnte Ruinenstadt' }).press('Enter');
+    await expect(page.locator('[data-place-card]')).toContainText('Goldene Gruft');
+    await expect(page.locator('[data-country-dialog]')).toHaveCount(0);
+    await page.goto('/maddraxiversum');
+    await expect(page.locator('[data-maddraxiversum-map]')).toHaveCount(0);
+    await expect(page.getByText('Du musst diese Belohnung zuerst', { exact: false })).toBeVisible();
+});
 
 test('the map starts without wiki markers or a selected novel and remembers the folded controls', async ({ page }) => {
     test.setTimeout(60_000);

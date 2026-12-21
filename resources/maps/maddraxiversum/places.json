@@ -3080,6 +3080,7 @@
         "category": "Stadt",
         "heading": "Die Stadt des Bunkerrats",
         "description": "Im Westen der Stadt liegt der Gustaavs-Bunker. Hier begann Anastaasas Weg nach Beelinn, wo sie später die Amazonen anführte.",
+        "fogText": {"requires": "doyzland", "description": "Im Westen der Stadt liegt der Gustaavs-Bunker. Von hier aus brach Anastaasa nach Süden auf."},
         "source": "MX 367",
         "url": "https://de.maddraxikon.com/index.php?title=Upsalaa&oldid=124350"
     },
@@ -3095,6 +3096,7 @@
         "category": "Bunker",
         "heading": "Anastaasas Verbannung",
         "description": "Um 2532 verwies der Bunkerrat Anastaasa aus dem Schutzraum. Sie wanderte nach Süden und erreichte im Jahr darauf Beelinn.",
+        "fogText": {"requires": "doyzland", "description": "Um 2532 verwies der Bunkerrat Anastaasa aus dem Schutzraum. Sie wanderte nach Süden."},
         "source": "MX 367",
         "url": "https://de.maddraxikon.com/index.php?title=Gustaavs-Bunker&oldid=109271"
     },
