@@ -189,6 +189,8 @@ describe('Maddraxiversum lifecycle', () => {
             [1148, 1503], [1206, 1487], [1206, 1539], [1211, 1540],
             // Tromsoy, Byorn, Eilov Duum, Torkur und die offene Beringsee.
             [2263, 928], [2264, 747], [2391, 522], [51, 1144], [4061, 1138],
+            // Pazifa-See, Bucht von Sub’Sisco, Marianengraben, Igin’dir und Ahipara.
+            [10, 1900], [655, 1582], [3670, 1917], [3379, 2112], [4017, 2475],
         ]) {
             for (let z = 7; z <= 12; z++) {
                 const x = column >> (12 - z);
@@ -198,7 +200,7 @@ describe('Maddraxiversum lifecycle', () => {
         }
         const done = vi.fn();
         const gap = details.createTile({ z: 12, x: 2180, y: 1538 }, done);
-        const outside = details.createTile({ z: 12, x: 10, y: 1900 }, done);
+        const outside = details.createTile({ z: 12, x: 10, y: 3900 }, done);
         expect(done).not.toHaveBeenCalled();
         await tick();
         expect(done).toHaveBeenCalledWith(null, gap);

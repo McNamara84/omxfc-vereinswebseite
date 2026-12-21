@@ -6,7 +6,7 @@ Die Karte unter `/maddraxiversum` verwendet eine eigene Leaflet-Ebene für geogr
 
 - Wer Zugriff auf die Karte hat, kann oben rechts mit **Beschriftungen** alle Namensgruppen gemeinsam schalten. Beim ersten Aufruf sind sie eingeschaltet. `localStorage` speichert unter `omxfc.maddraxiversum.labels` den Wert `on` oder `off` im jeweiligen Browser. Bei gesperrtem Speicher gilt die Wahl bis zum Verlassen der Karte.
 - Der **Kartennebel** ist bei jedem neuen Kartenaufruf aktiv. Nur Admins mit Kartenzugang können ihn ausschalten. Die besondere Startansicht ohne Nebel aus dem Meeraka-Entwurf dient der Begutachtung in Figma.
-- Geografische Namen lassen Klicks und Tastaturfokus zur Karte durch. Ortsnamen öffnen wie die zugehörigen Zeichen das Ortsblatt. Wer die Namen ausblendet, kann die Zeichen weiterhin bedienen. Ein neuer Name deckt kein Land auf.
+- Geografische Namen ohne hinterlegtes Ziel oder Schauplatz lassen Klicks und Tastaturfokus zur Karte durch. Namen mit `focus` oder `scene` führen per Klick, Eingabetaste oder Leertaste zum Kartenausschnitt oder öffnen die Schauplatzbeschreibung. Ortsnamen öffnen wie die zugehörigen Zeichen das Ortsblatt. Wer die Namen ausblendet, kann die Zeichen weiterhin bedienen. Ein neuer Name deckt kein Land auf.
 - Beim Wechsel des Nebels werden die bisherigen Namen sofort entfernt. Eine verspätete Antwort für die Weltkarte darf keine Namen in der Nebelansicht einblenden.
 
 ## Auswahl nach Maßstab
@@ -42,6 +42,14 @@ In [New York](maddraxiversum-new-york-2556.md) erscheint der Name des früheren 
 
 Für das [Nordmeer](maddraxiversum-nordmeer-2556.md) gibt es ab Z3 Meeresnamen und ab Z5 Anker für die Nebelinseln. Ab Z10 bezeichnet **Jammerberg** den 536 m hohen Gipfel auf Byorn. Bei Z12 bindet das optionale Feld `place` einen Geländenamen an das geöffnete Ortsblatt. Sein Wert ist der exakte Katalogname des Orts. So stehen etwa **Fort Nyflheim** und **Kaimauer** nur bei ausgewähltem Byornia auf der Karte. Dieselben Regeln für Kartennebel, Beschriftungsschalter, Lesbarkeit und Kollisionen gelten auch dort. In der Beringsee werden Anker in der nächstgelegenen sichtbaren Weltkopie gezeichnet. Überquert ein Text die Datumsgrenze, prüft der Server beide Teile des Textrechtecks.
 
+### Pazifa-See
+
+Die [Pazifa-See](maddraxiversum-pazifa-2556.md) trägt ab Z1 ihren Namen. Ab Z3 erscheinen die großen Inselgruppen und der Marianengraben, ab Z4 die Vulkaninsel und ab Z5 Iisboa, das Tal der Schiffe und Kalan Nauri. Die Gookal-See erhält ab Z7 einen schrägen Anker. Gar’onn’ek ersetzt auf Z9 den Namen Galapagos-Inseln im Ausschnitt von Isabela. Hawaii zählt durchgängig als Inselgruppe.
+
+- `focus` gibt mit `lat`, `lon` und `zoom` das Ziel eines anwählbaren Namens an. Der Server prüft den Zielpunkt zusätzlich zum Textfeld. Bei aktiviertem Nebel entfällt ein verdecktes Ziel. Die Karte springt zur nächstgelegenen erlaubten Weltkopie.
+- `scene` öffnet eine kurze Beschreibung mit Romanbeleg und festem Wiki-Link. Ein optionales `profile` zeigt den West-Ost-Schnitt durch den Ausschnitt. Bei vorhandenem `focus` führt eine Schaltfläche weiter zum Detail. Die Namen lassen sich mit Eingabe- und Leertaste bedienen. Das Abschalten von **Beschriftungen** entfernt auch die Beschreibungen.
+- Auf Z12 bindet `place` die beiden Wohnkuppeln und den früheren Übergang an Sub’Sisco, das Leuchtgitter an Gilam’esh’gad und den Schelf an Igin’dir. Andere Geländeangaben wie die SEAHORSE und der versunkene Atollrand folgen direkt dem Beschriftungsschalter.
+
 ## Darstellung und Platzbedarf
 
 | Katalogwert | Schrift | Farbe |
@@ -70,7 +78,7 @@ Liegt das Rechteck aus Anker und Schrift samt Sicherheitsrand vollständig inner
 
 Bei Beschriftungen mit `region` muss das zugehörige [Land](../maddraxiversum-laender.md) freigeschaltet sein, auch wenn der Anker auf dem Wasser oder in einem anderen Land liegt. Laravel speichert den gefilterten Katalog für höchstens sieben Tage je Gebietskombination. Der Server prüft den Kartenzugang bei jedem Abruf. Die vollständige Weltansicht für Admins verwendet diesen Cache nicht. Beide HTTP-Antworten bleiben privat und tragen `Cache-Control: private, no-store`.
 
-Der Cache-Schlüssel berücksichtigt den Inhalt von `labels.json`, die freigeschalteten Länder, ihre Umrisse, die Meeresflächen, den Index mit den Prüfsummen der Küstenmaske und den Rand `LABEL_MARGIN`. Bei Änderungen berechnet der Server den Katalog beim nächsten Abruf neu. Dafür ist kein manuelles Leeren des Caches nötig. Bei Änderungen der Berechnungsregeln, etwa der Formel für die Texthöhe, die Versionsnummer in `maddraxiversum.labels.fog.v4` im Controller erhöhen.
+Der Cache-Schlüssel berücksichtigt den Inhalt von `labels.json`, die freigeschalteten Länder, ihre Umrisse, die Meeresflächen, den Index mit den Prüfsummen der Küstenmaske und den Rand `LABEL_MARGIN`. Bei Änderungen berechnet der Server den Katalog beim nächsten Abruf neu. Dafür ist kein manuelles Leeren des Caches nötig. Bei Änderungen der Berechnungsregeln, etwa der Formel für die Texthöhe, die Versionsnummer in `maddraxiversum.labels.fog.v5` im Controller erhöhen.
 
 ## Einen Namen pflegen
 
@@ -101,7 +109,7 @@ Der Cache-Schlüssel berücksichtigt den Inhalt von `labels.json`, die freigesch
 
 ### Meeraka
 
-Die [Länderübersicht im Maddraxikon](https://de.maddraxikon.com/index.php?title=Meeraka&oldid=124432#L%C3%A4nder_und_St%C3%A4dte) und das [Figma-Verzeichnis](https://www.figma.com/design/6Tau95fWdKDKxEzYjIWRUk/Maddraxiversum?node-id=200-141) bilden die Grundlage. Auf Z6 erhalten 39 der 50 früheren US-Bundesstaaten einen Regionalnamen. Einige Zuordnungen folgen Ortsartikeln oder älteren Handlungsjahren. Eine ausdrückliche Nennung im Jahr 2556 liegt nur für einen Teil der Namen vor. Die Schrift sagt nichts über heutige Staatsgrenzen oder politische Zugehörigkeiten aus.
+Die [Länderübersicht im Maddraxikon](https://de.maddraxikon.com/index.php?title=Meeraka&oldid=124432#L%C3%A4nder_und_St%C3%A4dte) und das [Figma-Verzeichnis](https://www.figma.com/design/6Tau95fWdKDKxEzYjIWRUk/Maddraxiversum?node-id=200-141) bilden die Grundlage. Auf Z6 erhalten 38 der 50 früheren US-Bundesstaaten einen Regionalnamen. Hawaii erscheint zusätzlich als Inselgruppe. Einige Zuordnungen folgen Ortsartikeln oder älteren Handlungsjahren. Eine ausdrückliche Nennung im Jahr 2556 liegt nur für einen Teil der Namen vor. Die Schrift sagt nichts über heutige Staatsgrenzen oder politische Zugehörigkeiten aus.
 
 | Frühere Bezeichnung | Gewählte Schreibweise |
 | --- | --- |

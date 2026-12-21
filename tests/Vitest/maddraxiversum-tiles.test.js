@@ -7,6 +7,10 @@ it.each([
     ['Torkur', 61.932837, -175.472616, 51, 1144],
     ['Torkur east of 180°', 61.932837, 184.527384, 51, 1144],
     ['Bering Sea west of −180°', 62.1655, -183.0322, 4061, 1138],
+    ['Honuulu east of 180°', 21.316, 202.14, 251, 1799],
+    ['Vulkaninsel west of −180°', 35.736, -188.916, 3994, 1612],
+    ['Gilam’esh’gad', 11.366389, 142.599722, 3670, 1917],
+    ['Sub’Sisco', 37.791996, -122.404105, 655, 1582],
 ])('requests the fogged base and detail tiles at %s', (_, lat, lng, column, row) => {
     document.body.innerHTML = `
         <div id="map" data-max-zoom="12" data-world-zoom="6" data-sea-zoom="9"
@@ -25,7 +29,10 @@ it.each([
         const map = createMap.mock.results[0].value;
         for (let z = 6; z <= 12; z++) {
             map.setView([lat, lng], z, { animate: false });
-            expect(map.getCenter().lng).toBeCloseTo(lng, 3);
+            // Bei Z6 liegt Honuulu so nah am Rand von fogBounds, dass Leaflet
+            // den Mittelpunkt begrenzt. Die gewählte Weltkopie muss sichtbar bleiben.
+            expect(map.getBounds().contains([lat, lng])).toBe(true);
+            if (z > 6 || lng < 200) expect(map.getCenter().lng).toBeCloseTo(lng, 3);
             const x = column >> (12 - z);
             const y = row >> (12 - z);
             const url = `/maddraxiversum/karte/ittalya/${z}/${x}/${y}`;

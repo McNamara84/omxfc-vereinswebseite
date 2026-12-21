@@ -132,18 +132,48 @@ def nordmeer_shores(land, previous):
     for harbour, lon, lat in [("Aalsuund", 6.166667, 62.466667), ("Berbow", -168.090287, 65.636793)]:
         land[f"{harbour},shore,0"] = next(rings(scale(Point(lon, lat).buffer(1, quad_segs=5), .009, .004)))
     mask = sea.buffer(.015).difference(union_all([previous, archipelago, byorn]))
+    # Keep the Bering Sea on the original global grid even when the Pacific
+    # source set includes higher resolution files for its southern edge.
+    global_only = {"etopo-N60E150.tif", "etopo-N60E165.tif", "etopo-N60W165.tif"}
+    sample_shores(land, mask, range(55, 86, 5), [tromsoy], "north", global_only)
+
+
+def pazifa_shores(land, previous):
+    sea = union_all([Polygon(p) for p in load(ROOT / "pazifa.json").values()])
+    northern = union_all([Polygon(p) for p in load(ROOT / "nordmeer.json").values()])
+    # Include the offshore archipelagos, not the mainland or the large island states.
+    islands = union_all([
+        box(-180, -31, -123, 29), box(-123, -31, -98, 10),
+        box(159, -31, 180, 46), box(-180, 29, -171, 46),
+        box(-94, -3, -88.5, 2), box(129.8, 2, 139, 8), box(138, 2, 159, 29),
+        box(153, -22, 159, 2), box(145, -4, 153, 2), box(-145, 48, -130.25, 53.5),
+    ])
+    mask = sea.buffer(.015).difference(union_all([previous, northern, islands]))
+    # The detailed +8 m shorelines include the submerged bay, Sisco South and
+    # Shipwreck Bay. Replace the coarse cells, including the narrow inlets.
+    windows = []
+    for i, patch in enumerate(load(Path(__file__).with_name("pazifa-kuesten.json"))):
+        windows.append(box(*patch["bbox"]))
+        for j, ring in enumerate(patch["land"]):
+            land[f"pazifa,{i},{j}"] = ring
+    # Keep the inland lake and Tschiang's landing with their respective countries.
+    land["calfoonien,lake"] = next(rings(box(-122.45, 37.3, -122, 37.51735)))
+    land["tschiang,shore"] = next(rings(Point(125.2721455, 9.7970725).buffer(.008, quad_segs=5)))
+    sample_shores(land, mask, range(-55, 66, 5), windows, "pacific")
+
+
+def sample_shores(land, mask, rows, windows, region, global_only=()):
     prepare(mask)
     size = 5 * RES
-    for y in range(55, 86, 5):
+    for y in rows:
         for x in range(-180, 180, 5):
             tile = box(x, y-5, x+5, y)
             if not mask.intersects(tile):
                 continue
             west, north = x // 15 * 15, ((y-1) // 15 + 1) * 15
-            name = f"etopo-N{north:02}{'E' if west >= 0 else 'W'}{abs(west):03}.tif"
+            name = f"etopo-{'N' if north >= 0 else 'S'}{abs(north):02}{'E' if west >= 0 else 'W'}{abs(west):03}.tif"
             source = SOURCES / name
-            # The southern edge of the Bering Sea uses the global ETOPO grid.
-            if name in {"etopo-N60E150.tif", "etopo-N60E165.tif", "etopo-N60W165.tif"}:
+            if name in global_only or not source.is_file():
                 source = SOURCES / "etopo-global.tif"
             with rasterio.open(source) as dem:
                 height = dem.read(1, window=dem.window(*tile.bounds), out_shape=(size, size),
@@ -154,11 +184,14 @@ def nordmeer_shores(land, previous):
             dry = ndimage.binary_fill_holes(height > 8)
             dry &= rasterize([mask.intersection(tile)], out_shape=dry.shape, transform=transform,
                              all_touched=True).astype(bool)
-            if tile.intersects(tromsoy):
-                dry &= ~rasterize([tromsoy], out_shape=dry.shape, transform=transform).astype(bool)
+            for window in windows:
+                if tile.intersects(window):
+                    dry &= ~rasterize([window], out_shape=dry.shape, transform=transform).astype(bool)
             for i, (geom, _) in enumerate(shapes(dry.astype("uint8"), mask=dry, transform=transform)):
                 for j, ring in enumerate(rings(shape(geom).simplify(.002))):
-                    land[f"{x},{y},{i},{j},north"] = ring
+                    # Preserve the existing index offsets at the Atlantic/Pacific seam.
+                    column = f"pacific:{x}" if region == "pacific" else x
+                    land[f"{column},{y},{i},{j},{region}"] = ring
 
 
 def main():
@@ -248,6 +281,7 @@ def main():
     for i, geom in enumerate(islands + [pin for pin in pins if sea.intersects(pin)]):
         land[f"detail-{i}"] = next(rings(geom))
     nordmeer_shores(land, sea)
+    pazifa_shores(land, sea)
     write_coasts(land)
 
 

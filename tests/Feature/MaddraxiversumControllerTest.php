@@ -286,18 +286,18 @@ test('each mapped place has one marker and safe label positions at every detail 
     $fog = new MaddraxiversumFog(array_keys(MaddraxiversumAccess::COUNTRIES));
     $service = new MaddraxiversumPlaces($fog);
     $places = collect($service->catalog(true));
-    expect($places)->toHaveCount(211)
-        ->and($places->where('visibleWithFog', true))->toHaveCount(186)
-        ->and($places->unique('name'))->toHaveCount(211)
+    expect($places)->toHaveCount(218)
+        ->and($places->where('visibleWithFog', true))->toHaveCount(193)
+        ->and($places->unique('name'))->toHaveCount(218)
         ->and($places->countBy('type')->all())->toMatchArray([
-            'city' => 98, 'ruin' => 61, 'history' => 8, 'water' => 3, 'cave' => 1, 'bunker' => 27, 'tech' => 1,
-            'hydrit' => 9, 'abandoned' => 2, 'station' => 1,
+            'city' => 100, 'ruin' => 61, 'history' => 8, 'water' => 3, 'cave' => 1, 'bunker' => 27, 'tech' => 1,
+            'hydrit' => 11, 'abandoned' => 3, 'station' => 3,
         ])
-        ->and($places->countBy('minZoom')->all())->toMatchArray([6 => 1, 7 => 36, 8 => 60, 9 => 38, 10 => 36, 11 => 8, 12 => 32])
+        ->and($places->countBy('minZoom')->all())->toMatchArray([6 => 2, 7 => 40, 8 => 60, 9 => 38, 10 => 36, 11 => 9, 12 => 33])
         ->and($places->firstWhere('name', 'Neu-Drytor'))->toMatchArray(['type' => 'hydrit', 'lat' => 25.04375, 'lon' => -45.71458])
         ->and($places->firstWhere('name', 'En’jak'))->toMatchArray(['type' => 'station', 'minZoom' => 9])
         ->and($places->firstWhere('name', 'Amerdaam'))->toMatchArray(['type' => 'water'])
-        ->and($places->where('type', 'abandoned')->pluck('name')->all())->toEqualCanonicalizing(['Drytor', 'Dykan'])
+        ->and($places->where('type', 'abandoned')->pluck('name')->all())->toEqualCanonicalizing(['Drytor', 'Dykan', 'Gilam’esh’gad'])
         ->and($places->firstWhere('name', 'Bunker Kalskroona'))->toBeNull()
         ->and($places->firstWhere('name', 'Göteborg'))->toMatchArray(['type' => 'ruin', 'minZoom' => 8])
         ->and($places->firstWhere('name', 'Upsalaa'))->toMatchArray(['minZoom' => 9, 'nearby' => ['Gustaavs-Bunker']])
@@ -352,8 +352,8 @@ test('each mapped place has one marker and safe label positions at every detail 
         foreach ($place['layouts'] as $zoom => $layout) {
             if (! $place['visibleWithFog']) {
                 expect($layout['fogAnchors'])->toBe([]);
-            } elseif ($place['name'] === 'Neu-Martok’shimre' && $zoom <= 9) {
-                // Im schmalen Flusslauf passt bei aktivem Nebel zunächst nur der Marker.
+            } elseif (($place['name'] === 'Neu-Martok’shimre' && $zoom <= 9) || $place['name'] === 'Sisco South') {
+                // Im Flusslauf und auf dem kleinen Landrest in der Bucht passt nur das Zeichen.
                 expect($layout)->toHaveKey('fogAnchors', [])
                     ->and($place['visibleWithFog'])->toBeTrue();
             } else {
@@ -406,7 +406,7 @@ test('each detail catalogue covers every zoom through 12 and references private 
             $this->assertSame([1024, 1024, IMAGETYPE_WEBP], array_slice(getimagesize($path), 0, 3), $path);
         }
     }
-})->with(['ittalya', 'suizza', 'doyzland', 'beljeq', 'fraace', 'britana', 'alanta', 'sveedi', 'thul-izela', 'new-york', 'nordmeer']);
+})->with(['ittalya', 'suizza', 'doyzland', 'beljeq', 'fraace', 'britana', 'alanta', 'sveedi', 'thul-izela', 'new-york', 'nordmeer', 'pazifa']);
 
 test('low zoom tiles reuse the rendered PNG only after authorization and for matching source, coordinates and fog', function (): void {
     $owner = $this->unlockedMapMember(['doyzland']);
@@ -517,6 +517,15 @@ test('all six detail levels return the right 256 pixel crop under the fog', func
         [7, 1, 35, 156, 193], [8, 141, 46, 131, 187], [9, 283, 93, 6, 118],
         [10, 565, 232, 235, 11], [11, 1195, 261, 138, 77], [12, 51, 1144, 130, 37],
         [12, 2263, 928, 172, 45], [12, 2264, 747, 48, 177], [12, 2391, 522, 20, 155],
+    ]],
+    'Pazifa-See, Marianengraben, Küsten, Inseln und versunkene Schauplätze' => ['pazifa', [
+        [7, 114, 59, 179, 238], [8, 229, 119, 103, 221], [9, 458, 239, 206, 186],
+        [10, 917, 479, 157, 116], [11, 1835, 958, 59, 232], [12, 655, 1582, 80, 241],
+        [12, 655, 1585, 80, 14], [12, 3670, 1917, 119, 209], [12, 3670, 1918, 155, 17],
+        [12, 251, 1799, 231, 172], [12, 4017, 2475, 35, 57], [12, 3379, 2112, 255, 254],
+        [12, 3994, 1612, 142, 37], [12, 3655, 1972, 179, 148], [12, 358, 2185, 218, 118],
+        [12, 3552, 1987, 94, 39], [12, 1012, 2058, 188, 247], [12, 1050, 2050, 104, 227],
+        [12, 262, 1801, 95, 195], [12, 4017, 2475, 202, 196],
     ]],
     'Thul’Izela, Lager, Vulkan, Eisfeld und Eiskuppel' => ['thul-izela', [
         [7, 57, 33, 75, 83], [8, 112, 68, 103, 7], [9, 224, 136, 90, 132],
@@ -694,21 +703,21 @@ test('fog omits unlocated novels and keeps the crossing of the date line out of 
     $this->actingAs($this->actingMember('Ehrenmitglied'));
     $response = $this->getJson(route('maddraxiversum.journeys', 'ittalya'))->assertOk()
         ->assertDontSee('Ruland')->assertDontSee('Jakutsk')->assertDontSee('Waashton')
-        ->assertDontSee('Amarillo')->assertDontSee('Sibirische Taiga');
+        ->assertDontSee('Amarillo')->assertDontSee('Sibirische Taiga')->assertDontSee('Mont Reyy');
 
     $books = collect($response->json('books'))->whereIn('cycle', [3, 4]);
-    expect($books->pluck('number')->all())->toBe([98]);
+    expect($books->pluck('number')->all())->toBe([58, 59, 63, 98]);
     $response->assertDontSee('Leeds')->assertDontSee('Amerdaam');
     $more = $this->actingAs($this->unlockedMapMember())->getJson(route('maddraxiversum.journeys', 'ittalya'))->assertOk();
     expect(collect($more->json('books'))->where('cycle', 1)->pluck('number')->all())->toBe(range(1, 24))
         ->and(collect($more->json('books'))->whereIn('cycle', [3, 4])->pluck('number')->all())
-        ->toBe([74, 93, 95, 97, 98, 99]);
+        ->toBe([58, 59, 63, 74, 93, 95, 97, 98, 99]);
     $map = $this->get('/maddraxiversum')->assertOk()->assertDontSee('data-country-offers')->assertDontSee('data-country-dialog');
-    expect($map->viewData('places'))->toHaveCount(186)->and($map->viewData('offers'))->toBe([]);
+    expect($map->viewData('places'))->toHaveCount(193)->and($map->viewData('offers'))->toBe([]);
     $bering = [];
     foreach (collect($response->json('legs'))->where('cycle', 3) as $leg) {
         expect($leg)->not->toHaveKey('book');
-        if (max(array_column($leg['path'], 0)) >= 39) {
+        if (max(array_column($leg['path'], 0)) > 60) {
             foreach ($leg['path'] as [$lat, $lon]) {
                 expect($lat)->toBeGreaterThan(60)->and(abs($lon))->toBeGreaterThan(160);
                 $bering[] = $lon;
@@ -720,7 +729,10 @@ test('fog omits unlocated novels and keeps the crossing of the date line out of 
     $crossing = [[61, 179], [61, -179]];
     expect($fog->visiblePaths($crossing))->toBe([$crossing])
         ->and($fog->visiblePaths(array_reverse($crossing)))->toBe([array_reverse($crossing)])
-        ->and($fog->visiblePaths([[52, 179], [52, -179]]))->toBe([]);
+        ->and($fog->visiblePaths([[48, 179], [48, -179]]))->toBe([[[48, 179], [48, -179]]])
+        // Auf Höhe der Aleuten schneidet der Weg vor der Datumsgrenze eine Insel.
+        ->and($fog->visiblePaths([[52, 179], [52, -179]]))->toHaveCount(2)
+        ->and($fog->visiblePaths([[83, 179], [83, -179]]))->toBe([]);
 });
 
 test('fog filters journeys and the novel list before sharing the catalogue', function (): void {
@@ -733,7 +745,7 @@ test('fog filters journeys and the novel list before sharing the catalogue', fun
         expect($books[$number]['body'])->not->toBeEmpty();
     }
     $route->assertDontSee('Caalaj')->assertDontSee('Plymeth')->assertDontSee('Amerdaam');
-    expect(array_keys($books))->toBe([1, 2, 3, 4, 5, 16, 23, 32, 33, 98])
+    expect(array_keys($books))->toBe([1, 2, 3, 4, 5, 16, 23, 32, 33, 58, 59, 63, 98])
         ->and($route->headers->get('Cache-Control'))->toContain('private', 'no-store')
         ->and(array_column($route->json('books'), 'number'))->not->toContain(21, 22, 24, 35, 38, 42, 46, 49);
     $hits = 0;
@@ -764,7 +776,7 @@ test('changing a journey or a fog polygon invalidates the filtered journeys and 
     $files = File::partialMock();
     $files->shouldReceive('get')->with(resource_path('maps/maddraxiversum/journeys.json'))
         ->andReturn($data, $updated, $updated);
-    $files->shouldReceive('get')->with(resource_path('maps/maddraxiversum/atlantik.json'))
+    $files->shouldReceive('get')->with(resource_path('maps/maddraxiversum/pazifa.json'))
         ->andReturn($polygon, $polygon, str_replace('-148', '-149.5', $polygon));
 
     $this->getJson($url)->assertOk()->assertJsonPath('legs.0.title', 'Flug');
@@ -775,7 +787,7 @@ test('changing a journey or a fog polygon invalidates the filtered journeys and 
 
 test('journeys split at gaps in the fog and preserve continuous stretches across overlapping regions', function (): void {
     $files = File::partialMock();
-    $files->shouldReceive('get')->with(resource_path('maps/maddraxiversum/atlantik.json'))
+    $files->shouldReceive('get')->with(resource_path('maps/maddraxiversum/pazifa.json'))
         ->andReturn('{"west":[[-160,-2],[-150,-2],[-150,2],[-160,2]],"east":[[-145,-2],[-140,-2],[-140,2],[-145,2]],"overlap":[[-142,-2],[-138,-2],[-138,2],[-142,2]]}');
     $fog = new MaddraxiversumFog;
     expect($fog->visiblePaths([[0, -155], [0, -144], [0, -139]]))
@@ -785,7 +797,7 @@ test('journeys split at gaps in the fog and preserve continuous stretches across
 });
 
 test('fog keeps concave coasts intact across southern latitude bands', function (): void {
-    File::partialMock()->shouldReceive('get')->with(resource_path('maps/maddraxiversum/atlantik.json'))
+    File::partialMock()->shouldReceive('get')->with(resource_path('maps/maddraxiversum/pazifa.json'))
         ->andReturn('{"bay":[[-155,-8],[-145,-8],[-145,3],[-149,3],[-149,-5],[-151,-5],[-151,3],[-155,3]]}');
     $fog = new MaddraxiversumFog;
     expect($fog->contains(-4, -152))->toBeTrue()
@@ -840,9 +852,9 @@ test('the world label catalogue follows the approved zoom ranges and Meeraka sel
             ->and(in_array('Doyzland', $names, true))->toBe($zoom >= 4)
             ->and(in_array('Britana', $names, true))->toBe($zoom >= 5);
         $regions = array_column(array_filter($labels, static fn (array $label) => $label['kind'] === 'region'), 'name');
-        expect($regions)->toHaveCount($zoom === 6 ? 39 : 0);
+        expect($regions)->toHaveCount($zoom === 6 ? 38 : 0);
         if ($zoom === 6) {
-            expect($regions)->toContain('Calfoonien', 'Floydaa', 'Kentky', 'Looisa', 'Maiin', 'Sylvaania', 'Texx', 'Utaa', 'Wooming', 'Alaska', 'Hawaii')
+            expect($regions)->toContain('Calfoonien', 'Floydaa', 'Kentky', 'Looisa', 'Maiin', 'Sylvaania', 'Texx', 'Utaa', 'Wooming', 'Alaska')
                 ->not->toContain('Missouri', 'Michigan', 'New York');
         }
     }
@@ -854,8 +866,8 @@ test('labels with fog must fit completely including their margins', function ():
     expect($response->headers->get('Cache-Control'))->toContain('private', 'no-store');
     $levels = $response->json('levels');
     expect($response->json('margin'))->toBe(5)
-        ->and($levels)->not->toHaveKey(1)
-        ->and(array_column($levels[2], 'name'))->toBe(['Alanta-See'])
+        ->and(array_column($levels[1], 'name'))->toBe(['Pazifa-See'])
+        ->and(array_column($levels[2], 'name'))->toBe(['Pazifa-See', 'Alanta-See'])
         ->and(array_column($levels[5], 'name'))->toContain('Nordsee', 'Doyzland', 'Ittalya')
         ->and(array_column($levels[6], 'name'))->toContain('Beljeq', 'Suizza', 'Ärmelkanal', 'Apenninen', 'Vesuv', 'Lorly')
         ->and(array_column($levels[7], 'name'))->toContain('Saadina', 'Zilija', 'Vesuv', 'Doyzland', 'Beljeq', 'Nordsee', 'Kalter Sund', 'Ruupod')->not->toContain('Midmeer', 'Aadrya', 'Ostsee')
@@ -924,7 +936,7 @@ test('fog checks the summit dot, its offset caption and the rotated range indepe
             {"name":"Kamm","kind":"range","lat":0,"lon":-149,"size":16,"width":72,"angle":-90}
         ]}');
     // Bei Z6 entspricht ein Grad am Äquator rund 45 Pixeln.
-    $files->shouldReceive('get')->with(resource_path('maps/maddraxiversum/atlantik.json'))->andReturn(
+    $files->shouldReceive('get')->with(resource_path('maps/maddraxiversum/pazifa.json'))->andReturn(
         '{"test":[[-150.1,-0.6],[-146,-0.6],[-146,0.6],[-150.1,0.6]]}',
         '{"test":[[-151,-2],[-148.5,-2],[-148.5,2],[-151,2]]}',
         '{"test":[[-151,-2],[-146,-2],[-146,2],[-151,2]]}',
@@ -939,14 +951,15 @@ test('fog filters individual river anchors before selecting the first visible on
     $this->actingAs($this->actingMember('Ehrenmitglied'));
     $files = File::partialMock();
     $files->shouldReceive('get')->with(resource_path('maps/maddraxiversum/labels.json'))
-        ->andReturn('{"6":[{"name":"Fluss","lat":0,"lon":-155,"size":16,"width":72,
+        ->andReturn('{"6":[{"name":"Fluss","lat":0,"lon":-155,"size":16,"width":72,"focus":{"lat":0,"lon":-145,"zoom":12},
             "alternatives":[{"lon":-151},{"lon":-148.2},{"lon":-149}]}]}');
-    $files->shouldReceive('get')->with(resource_path('maps/maddraxiversum/atlantik.json'))
+    $files->shouldReceive('get')->with(resource_path('maps/maddraxiversum/pazifa.json'))
         ->andReturn('{"test":[[-152,-2],[-148,-2],[-148,2],[-152,2]]}');
 
     $this->getJson(route('maddraxiversum.labels', 'ittalya'))->assertOk()
         ->assertJsonCount(1, 'levels.6')->assertJsonPath('levels.6.0.lon', -151)
         ->assertJsonCount(1, 'levels.6.0.alternatives')->assertJsonPath('levels.6.0.alternatives.0.lon', -149)
+        ->assertJsonMissingPath('levels.6.0.focus')->assertJsonMissingPath('levels.6.0.alternatives.0.focus')
         ->assertJsonMissing(['lon' => -155])->assertJsonMissing(['lon' => -148.2]);
 });
 
@@ -986,7 +999,7 @@ test('changing either the labels or a fog polygon invalidates the catalogue imme
     $files = File::partialMock();
     $files->shouldReceive('get')->with(resource_path('maps/maddraxiversum/labels.json'))
         ->andReturn($labels, $renamed, $renamed);
-    $files->shouldReceive('get')->with(resource_path('maps/maddraxiversum/atlantik.json'))
+    $files->shouldReceive('get')->with(resource_path('maps/maddraxiversum/pazifa.json'))
         ->andReturn($polygon, $polygon, $moved);
 
     $this->getJson($url)->assertOk()->assertJsonPath('levels.6.0.name', 'Alt');
@@ -995,7 +1008,7 @@ test('changing either the labels or a fog polygon invalidates the catalogue imme
 });
 
 test('a label may cross two adjacent revealed regions when the first covers only its anchor', function (): void {
-    File::partialMock()->shouldReceive('get')->with(resource_path('maps/maddraxiversum/atlantik.json'))
+    File::partialMock()->shouldReceive('get')->with(resource_path('maps/maddraxiversum/pazifa.json'))
         ->andReturn('{
             "west":[[-152,-2],[-150,-2],[-150,2],[-152,2]],
             "east":[[-150,-2],[-148,-2],[-148,2],[-150,2]]
@@ -1006,7 +1019,7 @@ test('a label may cross two adjacent revealed regions when the first covers only
 });
 
 test('a displaced place name must stay inside the fog boundary even when its anchor is visible', function (): void {
-    File::partialMock()->shouldReceive('get')->with(resource_path('maps/maddraxiversum/atlantik.json'))
+    File::partialMock()->shouldReceive('get')->with(resource_path('maps/maddraxiversum/pazifa.json'))
         ->andReturn('{"island":[[-152,-2],[-148,-2],[-148,2],[-152,2]]}');
     $fog = new MaddraxiversumFog;
 
@@ -1125,7 +1138,8 @@ test('the fog reveals the mapped regions and covers the surrounding map at every
         ['5/7/13', [[210, 180]], [[16, 16]], []],
         ['6/16/27', [[0, 53]], [], []],
         ['6/18/24', [], [[209, 124], [111, 102], [16, 16]], []],
-        ['6/17/30', [[194, 118]], [[16, 144]], []],
+        // Beide Ausgänge der Meerenge von Paan’ma sind jetzt frei.
+        ['6/17/30', [[194, 118], [16, 144]], [], []],
         ['6/23/32', [], [[16, 112]], [[129, 1]]],
         ['6/21/29', [], [[106, 162]], []],
         ['6/29/39', [], [[209, 29]], []],
@@ -1133,12 +1147,12 @@ test('the fog reveals the mapped regions and covers the surrounding map at every
         ['6/22/22', [[145, 152]], [[16, 16]], []],
         ['6/23/17', [], [[16, 16]], [[43, 218]]],
         ['6/28/16', [[48, 155], [48, 16], [150, 40]], [], []],
-        // Beide Seiten der Datumsgrenze und Torkur sind frei, Polarmeer und Pazifik bleiben verdeckt.
+        // Nordmeer und Pazifa-See sind an der Datumsgrenze frei, das Polarmeer bleibt verdeckt.
         ['6/63/14', [[233, 82]], [], []],
         ['6/0/14', [[22, 82]], [], []],
         ['6/0/17', [[206, 218]], [], []],
         ['6/35/3', [], [[69, 137]], []],
-        ['6/63/21', [], [[164, 35]], []],
+        ['6/63/21', [[164, 35]], [], []],
         ['6/28/17', [[48, 16], [25, 1]], [], []],
         ['6/30/20', [], [[80, 176]], [[82, 219]]],
         ['6/25/43', [[130, 132]], [], []],

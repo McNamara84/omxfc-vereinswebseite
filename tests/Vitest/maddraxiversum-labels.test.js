@@ -39,6 +39,45 @@ afterEach(() => {
     localStorage.clear();
 });
 
+it('opens an island detail in the displayed world copy using a real button', async () => {
+    map.setView([21.3, 202.14], 6);
+    http.get.mockResolvedValue(catalog({
+        ...label('Hawaii', -157.86), lat: 21.3, focus: { lat: 21.323, lon: -157.868, zoom: 12 },
+    }));
+    mount();
+    await paint();
+    const button = root.querySelector('.maddraxiversum-label button');
+    expect(button.getAttribute('aria-label')).toBe('Hawaii · Zoomstufe 12');
+    button.click();
+    await paint();
+    expect(map.getZoom()).toBe(12);
+    expect(map.getCenter().lng).toBeCloseTo(202.132, 3);
+    expect(document.activeElement).toBe(root);
+});
+
+it('shows the scene and depth profile only while the shared labels are on', async () => {
+    http.get.mockResolvedValue(catalog({
+        ...label('Kalan Nauri'),
+        scene: {
+            title: 'Kalan Nauri', body: 'Das Atoll ist vollständig versunken.', source: 'MX 230',
+            url: 'https://de.maddraxikon.com/index.php?title=Pazifa-See',
+            profile: { km: 43, depths: [4248, 483, 4612], caption: 'Der Atollrand' },
+        },
+    }));
+    mount();
+    await paint();
+    const button = root.querySelector('.maddraxiversum-label button');
+    button.click();
+    expect(button.getAttribute('aria-expanded')).toBe('true');
+    expect(root.querySelector('.map-scene p').textContent).toContain('versunken');
+    expect(root.querySelector('.map-scene figure').textContent).toContain('Schnittmitte ca. 483 m');
+    expect(root.querySelector('.map-scene a').textContent).toContain('MX 230');
+    toggle.click();
+    await vi.advanceTimersByTimeAsync(220); // Leaflet blendet Popups über 200 ms aus.
+    expect(root.querySelector('.map-scene')).toBeNull();
+    expect(names()).toEqual([]);
+});
+
 it('reserves the feedback button footprint only while it is visible', async () => {
     const button = document.createElement('button');
     button.className = 'map-feedback-trigger';

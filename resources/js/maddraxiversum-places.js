@@ -1,32 +1,10 @@
 import L from 'leaflet';
 import { mapLongitude } from './maddraxiversum-coordinates';
+import { depthProfile } from './maddraxiversum-depth';
 import '../css/maddraxiversum-places.css';
 
 const preference = 'omxfc.maddraxiversum.places';
 const hydritTypes = new Set(['hydrit', 'abandoned', 'station']);
-
-function depthProfile({ km, depths }) {
-    const figure = document.createElement('figure');
-    figure.className = 'place-depth-profile';
-    const heading = document.createElement('figcaption');
-    heading.textContent = `Meeresboden · ${km} km von West nach Ost`;
-    const bars = document.createElement('div');
-    const center = Math.floor(depths.length / 2);
-    bars.setAttribute('role', 'img');
-    bars.setAttribute('aria-label', `Westen ${depths[0]} m, Stadt ${depths[center]} m, Osten ${depths.at(-1)} m Tiefe`);
-    const top = Math.min(...depths) - 5;
-    const bottom = Math.max(...depths) + 5;
-    for (const [index, depth] of depths.entries()) {
-        const bar = document.createElement('span');
-        bar.style.height = (bottom - depth) / (bottom - top) * 100 + '%';
-        if (index === center) bar.className = 'at-city';
-        bars.append(bar);
-    }
-    const source = document.createElement('small');
-    source.textContent = `Stadtpunkt ca. ${depths[center]} m · Modell aus NOAA ETOPO mit +8 m Meeresspiegel, vertikal überhöht.`;
-    figure.append(heading, bars, source);
-    return figure;
-}
 
 // Weitere Treffer der Wiki-Abfrage sind Dörfer, Bauwerke,
 // alte Ortsnamen oder ein anderer Zeitstand desselben Orts.
