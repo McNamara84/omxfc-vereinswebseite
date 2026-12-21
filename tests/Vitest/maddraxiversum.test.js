@@ -187,6 +187,8 @@ describe('Maddraxiversum lifecycle', () => {
             [1862, 1078], [1794, 1092], [1799, 1089],
             // Nigaara Falls, Hochland, Nuu’ork und Long Island.
             [1148, 1503], [1206, 1487], [1206, 1539], [1211, 1540],
+            // New Jersey, Atlantic City, Avalon, Perth Amboy, Hochland und Waldpiste.
+            [1201, 1559], [1198, 1563], [1203, 1543], [1201, 1534], [1198, 1557],
             // Tromsoy, Byorn, Eilov Duum, Torkur und die offene Beringsee.
             [2263, 928], [2264, 747], [2391, 522], [51, 1144], [4061, 1138],
             // Pazifa-See, Bucht von Sub’Sisco, Marianengraben, Igin’dir und Ahipara.

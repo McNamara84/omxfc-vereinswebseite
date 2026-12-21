@@ -274,6 +274,7 @@
         {"name": "Werchojansker Gebirge", "region": "world", "kind": "range", "lat": 65.55, "lon": 140.36, "width": 282, "size": 17, "spacing": 2.5, "angle": 22}
     ],
     "7": [
+        {"name": "New Jersey", "region": "new-jersey", "kind": "region", "lat": 40.548, "lon": -74.669, "width": 92, "size": 16, "spacing": 0.3},
         {"name": "Gookal-See", "region": "sea", "kind": "sea", "lat": 26.7, "lon": -110.9, "width": 85, "size": 16, "angle": -50, "scene": {"title": "Gookal-See", "body": "An der Westseite Meerakas greift der ehemalige Golf von Kalifornien tief in die Küste ein. Die Karte des 26. Jahrhunderts nennt ihn Gookal-See.", "source": "Meeraka-Karte", "url": "https://de.maddraxikon.com/index.php?title=Gookal-See&oldid=116162"}},
         {"name": "Pazifa-See", "region": "sea", "kind": "sea", "lat": 24.617508, "lon": -114.618872, "width": 128, "size": 27, "alternatives": [
             {"lat": 36.145718, "lon": -126.869282},
@@ -379,6 +380,7 @@
         {"name": "Finnischer Meerbusen", "kind": "sea", "lat": 59.922, "lon": 26.059, "width": 181, "size": 19}
     ],
     "8": [
+        {"name": "New Jersey", "region": "new-jersey", "kind": "region", "lat": 40.626371, "lon": -74.680425, "width": 109, "size": 19, "spacing": 0.3},
         {"name": "Pazifa-See", "region": "sea", "kind": "sea", "lat": 37.037741, "lon": -124.654641, "width": 124, "size": 26, "alternatives": [
             {"lat": 20.014771, "lon": -158.877297}
         ]},
@@ -459,6 +461,7 @@
             {"lat": 50.07244, "lon": -1.92182, "width": 137, "size": 27, "spacing": 0}
         ]},
         {"name": "Alanta-See", "kind": "sea", "lat": 46.55131, "lon": -3.3728, "width": 143, "size": 30, "spacing": 0.35, "angle": -17, "alternatives": [
+            {"lat": 40.400858, "lon": -72.829229, "width": 120, "size": 26, "angle": 0},
             {"lat": 40.308854, "lon": -71.971436, "width": 112, "size": 24, "angle": 0},
             {"lat": 65.35768, "lon": -23.91724, "width": 125, "size": 26, "angle": 0},
             {"lat": 63.80432, "lon": -14.44702, "width": 125, "size": 26, "angle": 0},
@@ -513,6 +516,10 @@
         {"name": "Kuba", "region": "world", "kind": "island", "lat": 21.54319, "lon": -79.65751, "width": 60, "size": 23}
     ],
     "9": [
+        {"name": "New Jersey", "region": "new-jersey", "kind": "region", "lat": 40.735383, "lon": -74.690076, "width": 125, "size": 22, "spacing": 0.3, "alternatives": [
+            {"lat": 39.814808, "lon": -74.949165}
+        ]},
+        {"name": "Hudson", "region": "new-york", "kind": "sea", "lat": 41.042683, "lon": -73.89082, "width": 64, "size": 20, "avoidRoutes": true},
         {"name": "Pazifa-See", "region": "sea", "kind": "sea", "lat": 37.44494, "lon": -123.507321, "width": 124, "size": 26},
         {"name": "Challengertief", "region": "sea", "kind": "sea", "lat": 11.092132, "lon": 141.942057, "width": 151, "size": 23, "focus": {"lat": 11.361, "lon": 142.587, "zoom": 12}},
         {"name": "Molokai", "region": "sea", "kind": "landscape", "lat": 21.306775, "lon": -156.858367, "width": 84, "size": 20, "focus": {"lat": 21.145, "lon": -156.94, "zoom": 12}},
@@ -587,6 +594,7 @@
             {"lat": 55.70111, "lon": 16.27742, "width": 138, "size": 27}
         ]},
         {"name": "Alanta-See", "kind": "sea", "lat": 38.04345, "lon": -75.01475, "width": 125, "size": 27, "alternatives": [
+            {"lat": 39.484907, "lon": -73.71595, "width": 120, "size": 26},
             {"lat": 40.304665, "lon": -72.69928, "width": 120, "size": 26},
             {"lat": 63.96029, "lon": -23.08228, "width": 125, "size": 26},
             {"lat": 40.2698, "lon": -72.80554},
@@ -614,6 +622,10 @@
         {"name": "Männerinsel", "region": "world", "kind": "island", "lat": 55.127, "lon": 14.95, "width": 138, "size": 23}
     ],
     "10": [
+        {"name": "Delaware River", "region": "new-jersey", "kind": "sea", "lat": 41.044862, "lon": -75.17371, "width": 156, "size": 21, "avoidRoutes": true},
+        {"name": "Arthur Kill", "region": "new-jersey", "kind": "sea", "lat": 40.617271, "lon": -74.250724, "width": 90, "size": 18, "avoidRoutes": true, "alternatives": [
+            {"lat": 40.617271, "lon": -74.267203}
+        ]},
         {"name": "Pazifa-See", "region": "sea", "kind": "sea", "lat": 37.62199, "lon": -122.931873, "width": 115, "size": 24, "alternatives": [
             {"lat": 21.1141, "lon": -158.248276},
             {"lat": -35.220884, "lon": 172.681059}
@@ -676,6 +688,8 @@
             {"lat": 49.67652, "lon": -2.80701, "width": 126, "size": 23, "spacing": 0.35, "angle": 0}
         ]},
         {"name": "Alanta-See", "kind": "sea", "lat": 48.22742, "lon": -5.03174, "width": 120, "size": 25, "spacing": 0.35, "alternatives": [
+            {"lat": 40.287575, "lon": -73.700721, "width": 107, "size": 23},
+            {"lat": 39.402699, "lon": -73.985615, "width": 112, "size": 24},
             {"lat": 40.620207, "lon": -72.255707, "width": 124, "size": 27},
             {"lat": 64.13398, "lon": -22.55493, "width": 125, "size": 26},
             {"lat": 64.15434, "lon": -22.47665, "width": 125, "size": 26},
@@ -704,7 +718,7 @@
             {"lat": 54.95827, "lon": 15.33177, "width": 138, "size": 27},
             {"lat": 55.91491, "lon": 16.10428, "width": 138, "size": 27}
         ]},
-        {"name": "Keloid Island", "region": "world", "kind": "island", "lat": 38.88303, "lon": -74.14662, "width": 142, "size": 23},
+        {"name": "Keloid Island", "region": "sea", "kind": "island", "lat": 38.892213, "lon": -74.139318, "width": 109, "size": 18},
         {"name": "Karibik", "kind": "sea", "lat": 12.63352, "lon": -68.5, "width": 91, "size": 27},
         {"name": "Danmaak", "region": "world", "kind": "country", "lat": 55.03759, "lon": 9.00865, "width": 144, "size": 23, "uppercase": true, "spacing": 3},
         {"name": "Sveedi", "region": "sveedi", "kind": "country", "lat": 55.93901, "lon": 13.09537, "width": 103, "size": 23, "uppercase": true, "spacing": 3, "alternatives": [
@@ -724,6 +738,9 @@
         {"name": "Eisiger Sund", "region": "sveedi", "kind": "sea", "lat": 56.10958, "lon": 15.78461, "width": 145, "size": 27}
     ],
     "11": [
+        {"name": "Delaware River", "region": "new-jersey", "kind": "sea", "lat": 39.878391, "lon": -75.216218, "width": 163, "size": 22, "avoidRoutes": true},
+        {"name": "Arthur Kill", "region": "new-jersey", "kind": "sea", "lat": 40.582181, "lon": -74.219221, "width": 117, "size": 20, "avoidRoutes": true},
+        {"name": "Raritan River", "region": "new-jersey", "kind": "sea", "lat": 40.483286, "lon": -74.364446, "width": 120, "size": 20, "avoidRoutes": true},
         {"name": "Pazifa-See", "region": "sea", "kind": "sea", "lat": 37.659493, "lon": -122.699936, "width": 115, "size": 24},
         {"name": "Isabela", "region": "sea", "kind": "island", "lat": -0.855717, "lon": -91.224798, "width": 90, "size": 24, "focus": {"lat": -0.964, "lon": -90.99, "zoom": 12}},
         {"name": "Vulkaninsel", "region": "sea", "kind": "landscape", "lat": 35.812879, "lon": 171.085373, "width": 134, "size": 22, "focus": {"lat": 35.736, "lon": 171.084, "zoom": 12}},
@@ -781,6 +798,8 @@
         {"name": "Guunsay", "region": "britana", "kind": "island", "lat": 49.43598, "lon": -2.61681, "width": 89, "size": 19, "spacing": 0},
         {"name": "Cornock", "region": "britana", "kind": "island", "lat": 49.45295, "lon": -2.48772, "width": 83, "size": 19, "spacing": 0},
         {"name": "Alanta-See", "kind": "sea", "lat": 36.00871, "lon": -75.45845, "width": 125, "size": 27, "alternatives": [
+            {"lat": 39.363053, "lon": -74.234094, "width": 107, "size": 23},
+            {"lat": 39.11277, "lon": -74.42996, "width": 116, "size": 25},
             {"lat": 40.549287, "lon": -73.753281, "width": 112, "size": 24},
             {"lat": 64.06619, "lon": -22.46567, "width": 125, "size": 26},
             {"lat": 64.19323, "lon": -22.10793, "width": 125, "size": 26},
@@ -811,7 +830,7 @@
         {"name": "Eselinsel", "region": "sveedi", "kind": "island", "lat": 56.05747, "lon": 15.826, "width": 98, "size": 23},
         {"name": "Eisiger Sund", "region": "sveedi", "kind": "sea", "lat": 56.10192, "lon": 15.691, "width": 145, "size": 27},
         {"name": "Groland", "region": "world", "kind": "country", "lat": 62.04751, "lon": -49.51207, "width": 139, "size": 23, "uppercase": true, "spacing": 3},
-        {"name": "Keloid Island", "region": "world", "kind": "island", "lat": 38.939, "lon": -74.141, "width": 142, "size": 23},
+        {"name": "Keloid Island", "region": "sea", "kind": "island", "lat": 38.939, "lon": -74.141, "width": 142, "size": 23},
         {"name": "Blutnadel", "region": "world", "kind": "island", "lat": 54.19827, "lon": 7.88549, "width": 107, "size": 23},
         {"name": "Picoo", "region": "world", "kind": "island", "lat": 38.49463, "lon": -28.31147, "width": 64, "size": 23},
         {"name": "Faial", "region": "world", "kind": "island", "lat": 38.58593, "lon": -28.72483, "width": 56, "size": 23},
@@ -822,6 +841,9 @@
         {"name": "Marsh Island", "region": "world", "kind": "island", "lat": 29.58615, "lon": -91.82773, "width": 141, "size": 23}
     ],
     "12": [
+        {"name": "Delaware River", "region": "new-jersey", "kind": "sea", "lat": 39.91884, "lon": -75.154182, "width": 156, "size": 21, "avoidRoutes": true},
+        {"name": "Arthur Kill", "region": "new-jersey", "kind": "sea", "lat": 40.568011, "lon": -74.220175, "width": 111, "size": 19, "avoidRoutes": true},
+        {"name": "Raritan River", "region": "new-jersey", "kind": "sea", "lat": 40.478627, "lon": -74.357332, "width": 126, "size": 21, "avoidRoutes": true},
         {"name": "Molokai", "region": "sea", "kind": "island", "lat": 21.14564, "lon": -156.954248, "width": 110, "size": 26, "scene": {"title": "Die Küste von Molokai", "body": "2470 landete ein Erkundungstrupp der USS HOPE auf Molokai. Bei einem Angriff am Ufer starben vier Marines. Dwight Thomas rettete weitere Mitglieder der Gruppe.", "source": "HC 9", "url": "https://de.maddraxikon.com/index.php?title=Molokai&oldid=116117"}},
         {"name": "Isabela", "region": "sea", "kind": "island", "lat": -0.918859, "lon": -91.083899, "width": 90, "size": 24, "scene": {"title": "Das verrostete Wrack", "body": "Dicht vor Isabela liegt ein großes Schiff. Der Rost hat sich tief in seinen Rumpf gefressen.", "source": "MX 193", "url": "https://de.maddraxikon.com/index.php?title=Galapagos-Inseln&oldid=124828"}},
         {"name": "Meeresfalte", "region": "sea", "kind": "sea", "lat": -0.22087, "lon": -87.691531, "width": 126, "size": 24, "scene": {"title": "Die Meeresfalte", "body": "Im Osten fällt eine tektonische Bruchstelle mehrere tausend Meter unter das umgebende Niveau der Platte ab. 2012 schlug ein Offizier der USS NIMITZ vor, dem Tsunami dort auszuweichen.", "source": "MX 604", "url": "https://de.maddraxikon.com/index.php?title=Galapagos-Inseln&oldid=124828", "profile": {"km": 44, "depths": [2578, 2579, 2583, 2588, 2589, 2590, 2595, 2601, 2609, 2622, 2642, 2673, 2715, 2757, 2801, 2843, 2876, 2900, 3026, 3479, 4289, 5120, 5582, 5744, 5917, 5879, 5607, 5070, 3923, 3436, 3045, 2938, 2924, 2918, 2917, 2908, 2891, 2880, 2874, 2860, 2841, 2825, 2814, 2797, 2776, 2759, 2746, 2731, 2712], "caption": "Die Bruchstelle ist nach MX 604 vertieft."}}},
@@ -857,6 +879,7 @@
             {"lat": 40.703286, "lon": -73.821602}
         ]},
         {"name": "Hudson", "region": "new-york", "kind": "sea", "lat": 40.795358, "lon": -73.986397, "width": 73, "size": 21, "avoidRoutes": true, "alternatives": [
+            {"lat": 40.761509, "lon": -74.034534},
             {"lat": 40.771, "lon": -73.993},
             {"lat": 40.744916, "lon": -74.010773},
             {"lat": 40.820305, "lon": -73.970261}
@@ -865,8 +888,8 @@
             {"lat": 40.7588, "lon": -73.951},
             {"lat": 40.793799, "lon": -73.908463}
         ]},
-        {"name": "Upper Bay", "region": "new-york", "kind": "sea", "lat": 40.666577, "lon": -74.015236, "width": 101, "size": 22, "avoidRoutes": true, "alternatives": [
-            {"lat": 40.655, "lon": -74.042},
+        {"name": "Upper Bay", "region": "sea", "kind": "sea", "lat": 40.666577, "lon": -74.015236, "width": 101, "size": 22, "avoidRoutes": true, "alternatives": [
+            {"lat": 40.65741, "lon": -74.036594},
             {"lat": 40.660848, "lon": -74.068108}
         ]},
         {"name": "Niaa’ra", "region": "new-york", "kind": "sea", "lat": 43.152851, "lon": -79.022255, "width": 78, "size": 23},
@@ -910,6 +933,11 @@
         {"name": "Cornock", "region": "britana", "kind": "island", "lat": 49.45317, "lon": -2.50591, "width": 83, "size": 19, "spacing": 0},
         {"name": "Aaire", "region": "britana", "kind": "sea", "lat": 53.76799, "lon": -1.47045, "width": 49, "size": 19, "spacing": 0.35},
         {"name": "Alanta-See", "kind": "sea", "lat": 38.52838, "lon": -74.73132, "width": 125, "size": 27, "alternatives": [
+            {"lat": 40.476382, "lon": -73.909812, "width": 107, "size": 23},
+            {"lat": 39.809198, "lon": -74.027736, "width": 112, "size": 24},
+            {"lat": 39.322841, "lon": -74.340167, "width": 107, "size": 23},
+            {"lat": 39.114092, "lon": -74.574257, "width": 112, "size": 24},
+            {"lat": 38.978392, "lon": -74.802957, "width": 103, "size": 22},
             {"lat": 41.012548, "lon": -72.257423, "width": 116, "size": 25},
             {"lat": 64.04186, "lon": -22.35718, "width": 125, "size": 26},
             {"lat": 64.13143, "lon": -22.05608, "width": 125, "size": 26},
@@ -926,7 +954,7 @@
         {"name": "Chesapeake Bay", "kind": "sea", "lat": 38.05675, "lon": -76.29061, "width": 182, "size": 27, "alternatives": [
             {"lat": 39.31375, "lon": -76.37428}
         ]},
-        {"name": "Keloid Island", "region": "world", "kind": "island", "lat": 38.92302, "lon": -74.14103, "width": 142, "size": 23},
+        {"name": "Keloid Island", "region": "sea", "kind": "island", "lat": 38.92302, "lon": -74.14103, "width": 142, "size": 23},
         {"name": "Insel der Höllenhunde", "region": "world", "kind": "island", "lat": 39.24705, "lon": -76.29634, "width": 239, "size": 23},
         {"name": "Gomex-See", "kind": "sea", "lat": 29.67698, "lon": -89.35059, "width": 126, "size": 27, "alternatives": [
             {"lat": 29.49534, "lon": -91.75186}

@@ -70,8 +70,9 @@ countryTest('a member unlocks the map, Sveedi in the fog and Suizza in the table
     await page.goto('/belohnungen');
     const table = page.getByRole('table', { name: /Maddraxiversum/ });
     await expect(table.locator('caption')).toContainText('Pazifa-See');
-    await expect(table.getByText('Zuerst Maddraxiversum freischalten')).toHaveCount(8);
+    await expect(table.getByText('Zuerst Maddraxiversum freischalten')).toHaveCount(9);
     await expect(table.getByRole('row').filter({ hasText: 'New York (Bundesstaat)' })).toContainText('10 Baxx');
+    await expect(table.getByRole('row').filter({ hasText: 'New Jersey' })).toContainText('10 Baxx');
     await expect(table.getByRole('row').filter({ hasText: 'Thul’Izela' })).toContainText('10 Baxx');
     await table.getByRole('button', { name: 'Freischalten für Maddraxiversum', exact: true }).click();
     await expect(table.getByText('Freigeschaltet', { exact: true })).toHaveCount(1);
@@ -79,7 +80,7 @@ countryTest('a member unlocks the map, Sveedi in the fog and Suizza in the table
     const map = page.locator('#map');
     const countPlaces = () => map.evaluate(element => JSON.parse(element.dataset.places).length);
     await ready(page, '[data-maddraxiversum-map]');
-    expect(await countPlaces()).toBe(44);
+    expect(await countPlaces()).toBe(45);
     await expect(page.locator('[data-maddraxiversum-cities]')).toBeChecked();
     await expect(page.locator('[data-maddraxiversum-wiki-cities]')).toHaveCount(0);
     await page.getByRole('button', { name: 'Kartensteuerung' }).click();
@@ -99,7 +100,7 @@ countryTest('a member unlocks the map, Sveedi in the fog and Suizza in the table
     await expect(map).toHaveAttribute('data-places', /Kalskroona/, { timeout: 30_000 });
     await ready(page, '[data-maddraxiversum-map]');
     await expect(offer).toHaveCount(0);
-    expect(await countPlaces()).toBe(56);
+    expect(await countPlaces()).toBe(57);
     await page.setViewportSize({ width: 390, height: 840 });
     await page.goto('/belohnungen');
     await table.getByRole('button', { name: 'Freischalten für Suizza' }).click();
@@ -108,7 +109,7 @@ countryTest('a member unlocks the map, Sveedi in the fog and Suizza in the table
     await login(page, email);
     await page.goto('/maddraxiversum');
     await ready(page, '[data-maddraxiversum-map]');
-    expect(await countPlaces()).toBe(61);
+    expect(await countPlaces()).toBe(62);
     await expect(page.locator('[data-maddraxiversum-wiki-cities]')).toHaveCount(0);
     await expect(map.locator('img[src*="StadtMarker.png"]')).toHaveCount(0);
     expect(wikiRequests).toEqual([]);
@@ -116,7 +117,7 @@ countryTest('a member unlocks the map, Sveedi in the fog and Suizza in the table
         balance: JSON.parse(element.dataset.countryWallet).availableBaxx,
         countries: JSON.parse(element.dataset.countryOffers).map(offer => offer.country),
     }));
-    expect(state).toEqual({ balance: 0, countries: ['doyzland', 'beljeq', 'fraace', 'britana', 'thul-izela', 'new-york'] });
+    expect(state).toEqual({ balance: 0, countries: ['doyzland', 'beljeq', 'fraace', 'britana', 'thul-izela', 'new-york', 'new-jersey'] });
     const button = map.locator('.country-unlock').first();
     await expect(button).toBeVisible();
     await button.click();
@@ -548,14 +549,59 @@ async function visitFogMap(page, lat, lng, zoom = 12) {
     await expect(page.getByRole('checkbox', { name: 'Kartennebel' })).toBeChecked();
 }
 
-async function expectDetailTiles(page, tile) {
-    await expect(page.locator(`#map .leaflet-tile-loaded[src$="/karte/ittalya/12/${tile}"]`))
+async function expectDetailTiles(page, tile, zoom = 12) {
+    await expect(page.locator(`#map .leaflet-tile-loaded[src$="/karte/ittalya/${zoom}/${tile}"]`))
         .toHaveJSProperty('naturalWidth', 256, { timeout: 15_000 });
-    const detailTiles = page.locator('#map img.leaflet-tile[src*="/karte/ittalya/12/"]');
+    const detailTiles = page.locator(`#map img.leaflet-tile[src*="/karte/ittalya/${zoom}/"]`);
     await expect.poll(() => detailTiles.evaluateAll(images =>
         images.length > 1 && images.every(image => image.complete && image.naturalWidth === 256)
     ), { timeout: 15_000 }).toBe(true);
 }
+
+test('New Jersey unlocks its coastal places separately from New York', async ({ page }) => {
+    test.setTimeout(150_000);
+    await page.setViewportSize({ width: 1440, height: 1000 });
+    await login(page, fixture('country-admin').email);
+    await visitFogMap(page, 40.12, -74.62, 8);
+    const map = page.locator('#map');
+    const harbour = map.getByRole('button', { name: 'Atlantic City · Fischersiedlung' });
+    const village = map.getByRole('button', { name: 'Avalon · Zerstörtes Fischerdorf' });
+    const former = map.getByRole('button', { name: 'Perth Amboy · Früherer Ort' });
+    await expect(harbour).toHaveCount(0);
+    await expect(village).toHaveCount(0);
+    await map.getByRole('button', { name: 'New Jersey für 10 Baxx freischalten' }).click();
+    const purchase = page.waitForResponse('**/laender/new-jersey/freischalten');
+    await page.locator('[data-country-dialog]').getByRole('button', { name: 'Für 10 Baxx freischalten' }).click();
+    expect((await purchase).status()).toBe(201);
+    await expect(map).toHaveAttribute('data-places', /Atlantic City/, { timeout: 30_000 });
+    await ready(page, '[data-maddraxiversum-map]');
+    await expectDetailTiles(page, '75/97', 8);
+    await expect(map.locator('.maddraxiversum-label--region').filter({ hasText: /^New Jersey$/ })).toBeInViewport();
+    await expect(harbour).toBeInViewport();
+    await expect(village).toBeInViewport();
+    await expect(former).toHaveCount(0);
+    await expect(map).toHaveAttribute('data-country-offers', /new-york/);
+    await expect(map.getByRole('button', { name: /Nuu’ork ·/ })).toHaveCount(0);
+
+    const labels = page.getByRole('checkbox', { name: 'Beschriftungen' });
+    const villageName = map.locator('.maddraxiversum-label--place').filter({ hasText: /^Avalon$/ });
+    await expect(villageName).toBeInViewport();
+    await labels.uncheck();
+    await expect(villageName).toHaveCount(0);
+    await expect(village).toBeInViewport();
+    await labels.check();
+    await expect(villageName).toBeInViewport();
+    await harbour.press('Enter');
+    await page.getByRole('button', { name: 'Avalon · Z12' }).click();
+    await expectDetailTiles(page, '1198/1563');
+    await village.press('Enter');
+    await expect(page.locator('[data-place-card]')).toContainText('Bibliothek');
+    await visitFogMap(page, 40.508, -74.26);
+    await expectDetailTiles(page, '1203/1543');
+    await former.press('Space');
+    await expect(page.locator('[data-place-card]')).toContainText('2039');
+    await expect(page.locator('[data-place-card]')).not.toContainText('Grancentation');
+});
 
 test('the Nordmeer shows Byornia and Torkur on the detailed map with fog', async ({ page }) => {
     test.setTimeout(90_000);

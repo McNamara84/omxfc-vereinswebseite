@@ -18,6 +18,7 @@ import britana from '../maps/maddraxiversum/britana/coverage.json';
 import sveedi from '../maps/maddraxiversum/sveedi/coverage.json';
 import thulIzela from '../maps/maddraxiversum/thul-izela/coverage.json';
 import newYork from '../maps/maddraxiversum/new-york/coverage.json';
+import newJersey from '../maps/maddraxiversum/new-jersey/coverage.json';
 import alanta from '../maps/maddraxiversum/alanta/coverage.json';
 import nordmeer from '../maps/maddraxiversum/nordmeer/coverage.json';
 import pazifa from '../maps/maddraxiversum/pazifa/coverage.json';
@@ -54,7 +55,7 @@ function terrain(url, options, worldZoom, seaZoom) {
                 return createTile(coords, done);
             }
         }
-        for (const region of [ittalya, suizza, doyzland, beljeq, fraace, britana, sveedi, thulIzela, newYork]) {
+        for (const region of [ittalya, suizza, doyzland, beljeq, fraace, britana, sveedi, thulIzela, newYork, newJersey]) {
             if (covered(region, x, y, z)) return createTile(coords, done);
         }
         // Leaflet behandelt seine eigene Leerbild-URL als abgebrochenen Download.
