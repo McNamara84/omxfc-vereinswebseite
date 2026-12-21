@@ -1,12 +1,12 @@
 # Orte auf der Maddraxiversum-Karte
 
-Der [Ortskatalog](../resources/maps/maddraxiversum/places.json) enthält 201 Orte für das Kartenjahr 2556. Zu den 22 Orten in Ittalya, fünf in Suizza, 55 in Doyzland, vier in Beljeq, 17 in Fraace und 46 in Britana kommen 37 Orte in der [Alanta-See und ihren Randmeeren](plans/maddraxiversum-alanta-see-2556.md), zwölf in [Sveedi und auf den Dreizehn Inseln](plans/maddraxiversum-sveedi-2556.md) und drei auf [Thul’Izela](plans/maddraxiversum-thul-izela-2556.md). Die Zeichen folgen dem [freigegebenen Entwurf für Ittalya](https://www.figma.com/design/6Tau95fWdKDKxEzYjIWRUk/?node-id=330-205). Jedes Ortsblatt verweist auf eine feste Artikelfassung des Maddraxikons und nennt die Romanstellen oder den Kartenbeleg.
+Der [Ortskatalog](../resources/maps/maddraxiversum/places.json) enthält 207 Orte für das Kartenjahr 2556. Zu den 22 Orten in Ittalya, fünf in Suizza, 55 in Doyzland, vier in Beljeq, 17 in Fraace und 46 in Britana kommen 36 Orte in der [Alanta-See und ihren Randmeeren](plans/maddraxiversum-alanta-see-2556.md), zwölf in [Sveedi und auf den Dreizehn Inseln](plans/maddraxiversum-sveedi-2556.md), drei auf [Thul’Izela](plans/maddraxiversum-thul-izela-2556.md) und sieben in [New York](plans/maddraxiversum-new-york-2556.md). Die Zeichen folgen dem [freigegebenen Entwurf für Ittalya](https://www.figma.com/design/6Tau95fWdKDKxEzYjIWRUk/?node-id=330-205). Jedes Ortsblatt verweist auf eine feste Artikelfassung des Maddraxikons und nennt die Romanstellen oder den Kartenbeleg.
 
 ## Persönlicher Kartennebel
 
-Jeder Ort gehört über `region` zu einem Land, zum Meer (`sea`) oder zur vollständigen Weltansicht (`world`). Der [Grundzugang](maddraxiversum-laender.md) zeigt 22 Orte in Ittalya und elf Unterwasserorte. Die 26 weiteren Orte der Meereskarte, darunter Amerdaam und die Landorte in Danmaak, bleiben auch mit allen sieben Ländern verdeckt. Mit Sveedi allein sind 45 Orte zugänglich, mit allen sieben Ländern 175.
+Jeder Ort gehört über `region` zu einem Land, zum Meer (`sea`) oder zur vollständigen Weltansicht (`world`). Der [Grundzugang](maddraxiversum-laender.md) zeigt 22 Orte in Ittalya und elf Unterwasserorte. Die 25 weiteren Orte der Meereskarte, darunter Amerdaam und die Landorte in Danmaak, bleiben auch mit allen acht Ländern verdeckt. Mit Sveedi allein sind 45 Orte zugänglich, mit allen acht Ländern 182.
 
-Für die Freigabe müssen die Zuordnung und der Anker passen. Der Server filtert auch `nearby` und verwendet bei Bedarf eine Kurzfassung aus `fogText`, solange die dort unter `requires` genannte Region fehlt. Wiki-Städte werden über Namen, Aliasse und Koordinaten geprüft. Eine unbekannte Stadt auf einer Wasserfläche erhält dadurch keine Freigabe. Admins können nach dem Grundkauf alle 201 Ortsblätter ohne Nebel sehen.
+Für die Freigabe müssen die Zuordnung und der Anker passen. Der Server filtert auch `nearby` und verwendet bei Bedarf eine Kurzfassung aus `fogText`, solange die dort unter `requires` genannte Region fehlt. Wiki-Städte werden über Namen, Aliasse und Koordinaten geprüft. Eine unbekannte Stadt auf einer Wasserfläche erhält dadurch keine Freigabe. Admins können nach dem Grundkauf alle 207 Ortsblätter ohne Nebel sehen.
 
 ## Kartenebenen
 
@@ -131,7 +131,7 @@ Die [Detailkarte von Britana](plans/maddraxiversum-britana-2556.md) umfasst die 
 
 | Ab Zoom | Unter Wasser | An der Oberfläche und in Bunkern |
 | --- | --- | --- |
-| Z7 | Vernon, Hykton, Borna, Kolay, Esh’gathra, Neu-Drytor, Drytor | Amerdaam, Nuu’ork, Kingston, Kobenhachen |
+| Z7 | Vernon, Hykton, Borna, Kolay, Esh’gathra, Neu-Drytor, Drytor | Amerdaam, Kingston, Kobenhachen |
 | Z8 | Neu-Martok’shimre, Ylltha, Dykan | Port-au-Prince, Ponce, San Juan, Timbafolls, Frederikshåb, Corkaich, Leeinch, Smörebröd, Fischerdorf |
 | Z9 | En’jak | Helsingor, Rønne |
 | Z10 | | Harbour View, Früheres Inseldorf, Porterazz, Gezzalupe, Mourascol, Gudhjem |
@@ -164,6 +164,12 @@ Die Ortsblätter von Kalskroona und Upsalaa führen zu den beiden Schutzräumen.
 
 Die [Detailkarte](plans/maddraxiversum-thul-izela-2556.md) zeigt Delta, Eisfeld, Gletscher und Wasserfall im Gelände. Die Eiskuppel nutzt den Filter **Ruinenstadt** (`type` = `ruin`) und ein eigenes Zeichen (`symbol` = `dome`). In `offsets` verschiebt `[0, -34]` auf Z11 und `[0, -50]` auf Z12 den Marker über die Kuppel. So bleibt ihre Öffnung sichtbar. Der Kartenpunkt der Route bleibt am Scheitel. Alle drei Namen folgen dem Schalter **Beschriftungen**.
 
+## New York
+
+Die [Detailkarte von New York](plans/maddraxiversum-new-york-2556.md) zeigt Nuu’ork ab Z7. Auf Z11 kommen die Bunker New City Hall, Grancentation und Calypso sowie La’berty hinzu. Gran’tral steht als Alias und im Ortsblatt der Grancentation. Ab Z12 sind das World Trade Center und der Central Park Zoo einzeln auswählbar. La’berty, die Türme und der Zoo verwenden das Wahrzeichen-Symbol `landmark` im Filter **Ruinenstadt**. Der Schalter **Beschriftungen** gilt für alle sieben Namen.
+
+Mit `compact` verwendet Manhattan kleinere Zeichen und Schriftgrößen. Für die Textpositionen in `labelAnchors` stehen je Zoomstufe die Abstände des Zeichens vom linken und oberen Rand des Textfelds in Pixeln. Diese Varianten haben Vorrang vor den Standardpositionen. Die Nebelprüfung berücksichtigt den Zeichenversatz. Bei sichtbaren Routen weichen die Namen nach Möglichkeit auf freie Positionen aus.
+
 ## Pflege des Katalogs
 
 Unter `aliases` stehen abweichende Namen desselben Orts aus Wiki und Reiserouten. `offset` verschiebt ein Zeichen auf einer einzelnen Zoomstufe um die angegebenen CSS-Pixel nach rechts und unten. Standardmäßig ist das die erste Stufe des Zeichens. Mit `offsetZoom` lässt sich dafür eine andere Stufe wählen. So weicht Sainpeert nur auf Z11 dem Inselnamen Cornock aus. Negative Werte verschieben es nach links und oben. Die Koordinaten bleiben erhalten. Bei der Nebelprüfung und der Platzierung des Namens zählt der Versatz mit.
@@ -176,7 +182,7 @@ Für lange Namen legt `wrapAfter` die Anzahl der Wörter in der ersten Zeile fes
 
 Über `nearby` kann ein Ortsblatt auf weitere Katalogeinträge in der Umgebung verweisen. Die Schaltfläche für Zoom 12 berücksichtigt Nebel und Ortsfilter. Bei einem Ziel nennt sie dessen Namen. Bei mehreren Zielen zeigt sie die Umgebung des Ausgangsorts. Auf kleinen Bildschirmen bleibt das gewählte Ziel erreichbar.
 
-Auf der Karte haben Ortszeichen Vorrang vor Romannummern. Der Beschriftungslayer probiert zuerst beide Seiten des Zeichens, dann die Positionen darüber und darunter. Falls der Nebel alle vier Plätze ausschließt, prüft der Server auch die vier diagonalen Positionen. Damit bleibt zum Beispiel Holyhead auf Z8 lesbar. Die Namen weichen Bedienelementen, Zeichen und anderen Beschriftungen aus. Bei Platzmangel wird der Name ausgelassen. Die Zeichen und Texte sind von den Geländekacheln getrennt.
+Auf der Karte haben Ortszeichen Vorrang vor Romannummern. Nach den ortsspezifischen Positionen prüft der Beschriftungslayer beide Seiten des Zeichens sowie den Platz darüber und darunter. Falls der Nebel alle Plätze ausschließt, prüft der Server auch die vier diagonalen Positionen. Damit bleibt zum Beispiel Holyhead auf Z8 lesbar. Die Namen weichen Bedienelementen, Zeichen und anderen Beschriftungen aus. Bei Platzmangel wird der Name ausgelassen. Die Zeichen und Texte sind von den Geländekacheln getrennt.
 
 ## Gemeinsame Namen mit den Reiserouten
 

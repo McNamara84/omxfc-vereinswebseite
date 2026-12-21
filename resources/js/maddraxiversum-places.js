@@ -109,7 +109,9 @@ export function mountMapPlaces(root, map, cityToggle, signal, fog = true) {
             field.textContent = fields[field.dataset.placeField] ?? '';
         }
         card.querySelector('.place-symbol').className = 'place-symbol place-' + (entry === selected ? selected.symbol ?? selected.type : 'city');
+        card.classList.toggle('place-compact', !!selected.compact);
         card.querySelector('a').href = entry.url;
+        card.querySelector('a').textContent = selected.compact ? 'Im Maddraxikon lesen' : 'Maddraxikon';
         find('[data-place-years]').hidden = !selected.history;
         for (const button of card.querySelectorAll('[data-place-year]')) {
             button.setAttribute('aria-pressed', String(button.dataset.placeYear === year));
@@ -186,7 +188,7 @@ export function mountMapPlaces(root, map, cityToggle, signal, fog = true) {
                 button.style.fontSize = diameter + 'px';
                 button.setAttribute('aria-expanded', String(selected === place));
                 const icon = L.divIcon({
-                    className: 'place-marker place-z' + zoom, html: button,
+                    className: 'place-marker place-z' + zoom + (place.compact ? ' place-compact' : ''), html: button,
                     iconSize: [diameter, diameter], iconAnchor: [diameter / 2, diameter / 2],
                 });
                 const marker = L.marker(position, { icon, pane: 'places', interactive: false, keyboard: false }).addTo(layer);

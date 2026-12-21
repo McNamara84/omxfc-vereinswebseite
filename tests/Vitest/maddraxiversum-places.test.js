@@ -110,6 +110,43 @@ it('keeps the dome distinct from the ruins and switches both names and both mark
     expect(card.hidden).toBe(true);
 });
 
+it('reveals the seven Nuu’ork markers in stages and keeps Gran’tral on the Grancentation card', async () => {
+    map.setView([40.747, -73.987], 10);
+    const layer = mount();
+    expect(layer.replaces("Nuu'ork")).toBe(true);
+    expect(layer.replaces("Gran'tral")).toBe(true);
+    expect(pin('Nuu’ork')).toBeTruthy();
+    expect(pin('Grancentation')).toBeNull();
+    expect(pin('La’berty')).toBeNull();
+    map.setZoom(11);
+    await paint();
+    for (const name of ['New City Hall', 'Calypso', 'Grancentation']) {
+        expect(pin(name).querySelector('.place-bunker')).toBeTruthy();
+    }
+    expect(pin('Gran’tral')).toBeNull();
+    expect(pin('La’berty').querySelector('.place-landmark')).toBeTruthy();
+    expect(pin('World Trade Center')).toBeNull();
+    expect(pin('Central Park Zoo')).toBeNull();
+    pin('Grancentation').click();
+    expect(card.textContent).toContain('Gran’tral');
+    expect(card.querySelector('a').href).toContain('title=Grancentation');
+    map.setZoom(12);
+    await paint();
+    expect(pins()).toHaveLength(7);
+    expect(pin('World Trade Center').querySelector('.place-landmark')).toBeTruthy();
+    expect(pin('Central Park Zoo').querySelector('.place-landmark')).toBeTruthy();
+    filter('bunker');
+    expect(card.hidden).toBe(true);
+    expect(pins()).toHaveLength(4);
+    labels.click();
+    await paint();
+    expect(names()).toEqual([]);
+    pin('World Trade Center').click();
+    expect(card.querySelector('.place-landmark')).toBeTruthy();
+    filter('ruin');
+    expect(pins()).toHaveLength(0);
+});
+
 it('covers every place with native terrain at each detail zoom before falling back to parent tiles', () => {
     const catalogues = Object.values(import.meta.glob('../../resources/maps/maddraxiversum/*/coverage.json', {
         import: 'default', eager: true,
@@ -600,7 +637,7 @@ it('scrolls the opened Hydritenorte group into the mobile panel without scrollin
 });
 
 it.each([
-    ['Landán', 17], ['Plymeth', 21], ['Subplymouth I', 22], ['Nuu’ork', 25], ['Thul’reygavee', 28],
+    ['Landán', 17], ['Plymeth', 21], ['Subplymouth I', 22], ['Nuu’ork', 25], ['Nuu’ork', 26], ['Thul’reygavee', 28],
     ['Hykton', 32], ['Drytor', 33], ['Amerdaam', 96], ['Vernon', 98],
 ])('labels %s once across the four cycles', async (name, number) => {
     const city = places.find(place => place.name === name);

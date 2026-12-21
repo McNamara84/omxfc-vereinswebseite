@@ -38,6 +38,8 @@ Auf der [Detailkarte von Sveedi](maddraxiversum-sveedi-2556.md) hat der Landesna
 
 Auf [Thul’Izela](maddraxiversum-thul-izela-2556.md) erscheint der Landesname auf Z7 bis Z9. Auf Z8 und Z9 stehen mehrere Positionen zur Wahl. Auf Z9 bis Z12 bezeichnet **Hvuravellir** den im Relief sichtbaren Vulkankegel. Bei Gipfeln mit `terrain: true` entfällt der zusätzliche Punkt. Der Abstand `gap` in Pixeln wächst mit dem sichtbaren Krater. Auf Z12 kann der Name nach links ausweichen. Für das Nordmeer gelten die üblichen Nebelgrenzen.
 
+In [New York](maddraxiversum-new-york-2556.md) erscheint der Name des früheren Bundesstaats auf Z7 bis Z9. Nigaara Falls wird ab Z10 beschriftet, die Ziegeninsel ab Z12. Im Stadtgebiet von Nuu’ork erhalten Hudson, East River und Upper Bay Ausweichpositionen. Mit `avoidRoutes: true` prüft die Karte auch diese Gewässernamen gegen die sichtbaren Reiserouten. Die [Ortszeichen](../maddraxiversum-orte.md#new-york) bleiben unabhängig von der Beschriftung bedienbar.
+
 ## Darstellung und Platzbedarf
 
 | Katalogwert | Schrift | Farbe |
@@ -97,7 +99,7 @@ Der Cache-Schlüssel berücksichtigt den Inhalt von `labels.json`, die freigesch
 
 ### Meeraka
 
-Die [Länderübersicht im Maddraxikon](https://de.maddraxikon.com/index.php?title=Meeraka&oldid=124432#L%C3%A4nder_und_St%C3%A4dte) und das [Figma-Verzeichnis](https://www.figma.com/design/6Tau95fWdKDKxEzYjIWRUk/Maddraxiversum?node-id=200-141) bilden die Grundlage. 39 der 50 früheren US-Bundesstaaten erhalten einen Regionalnamen. Einige Zuordnungen folgen Ortsartikeln oder älteren Handlungsjahren. Eine ausdrückliche Nennung im Jahr 2556 liegt nur für einen Teil der Namen vor. Die Schrift sagt nichts über heutige Staatsgrenzen oder politische Zugehörigkeiten aus.
+Die [Länderübersicht im Maddraxikon](https://de.maddraxikon.com/index.php?title=Meeraka&oldid=124432#L%C3%A4nder_und_St%C3%A4dte) und das [Figma-Verzeichnis](https://www.figma.com/design/6Tau95fWdKDKxEzYjIWRUk/Maddraxiversum?node-id=200-141) bilden die Grundlage. Auf Z6 erhalten 39 der 50 früheren US-Bundesstaaten einen Regionalnamen. Einige Zuordnungen folgen Ortsartikeln oder älteren Handlungsjahren. Eine ausdrückliche Nennung im Jahr 2556 liegt nur für einen Teil der Namen vor. Die Schrift sagt nichts über heutige Staatsgrenzen oder politische Zugehörigkeiten aus.
 
 | Frühere Bezeichnung | Gewählte Schreibweise |
 | --- | --- |
@@ -121,6 +123,6 @@ Montana ist über die Herkunft von [Louyos](https://de.maddraxikon.com/index.php
 ### Elf offene Fälle
 
 - [Missouri](https://de.maddraxikon.com/index.php?title=Missouri&oldid=115080) lässt den Fortbestand des Namens offen. Der Artikel zur [Trans-Meeraka-Linie](https://de.maddraxikon.com/index.php?title=Trans-Meeraka-Linie&oldid=123448) verwendet ihn für die 2556 eröffnete Bahnlinie.
-- [Nuu'ork](https://de.maddraxikon.com/index.php?title=Nuu%27ork&oldid=124413) bezeichnet die Stadt New York. Der Beleg bei [Millevillage](https://de.maddraxikon.com/index.php?title=Millevillage&oldid=120284) bezieht sich auf den Michigansee. Beide Namen reichen für die jeweilige Region nicht aus.
+- [Nuu’ork](https://de.maddraxikon.com/index.php?title=Nuu%27ork&oldid=124742) bezeichnet die Stadt. Der Artikel zum [Bundesstaat New York](https://de.maddraxikon.com/index.php?title=New_York_(Bundesstaat)&oldid=124738) liefert den geografischen Namen für die Detailkarte. Der Beleg bei [Millevillage](https://de.maddraxikon.com/index.php?title=Millevillage&oldid=120284) bezieht sich auf den Michigansee. Er liefert keinen Namen für den Staat Michigan.
 - Für [Arkansas](https://de.maddraxikon.com/index.php?title=Arkansas&oldid=121083), [Connecticut](https://de.maddraxikon.com/index.php?title=Connecticut&oldid=121081), [Delaware](https://de.maddraxikon.com/index.php?title=Delaware&oldid=121082), [New Hampshire](https://de.maddraxikon.com/index.php?title=New_Hampshire&oldid=121084) fehlt ein eindeutiger Beleg für die Weiterverwendung als Regionalname nach der Katastrophe.
 - Für Iowa, Rhode Island, Vermont und Wisconsin fehlt bislang ein belastbarer Regionalname.

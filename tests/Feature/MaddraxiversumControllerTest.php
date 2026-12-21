@@ -286,14 +286,14 @@ test('each mapped place has one marker and safe label positions at every detail 
     $fog = new MaddraxiversumFog(array_keys(MaddraxiversumAccess::COUNTRIES));
     $service = new MaddraxiversumPlaces($fog);
     $places = collect($service->catalog(true));
-    expect($places)->toHaveCount(201)
-        ->and($places->where('visibleWithFog', true))->toHaveCount(175)
-        ->and($places->unique('name'))->toHaveCount(201)
+    expect($places)->toHaveCount(207)
+        ->and($places->where('visibleWithFog', true))->toHaveCount(182)
+        ->and($places->unique('name'))->toHaveCount(207)
         ->and($places->countBy('type')->all())->toMatchArray([
-            'city' => 95, 'ruin' => 58, 'history' => 8, 'water' => 3, 'cave' => 1, 'bunker' => 24, 'tech' => 1,
+            'city' => 95, 'ruin' => 61, 'history' => 8, 'water' => 3, 'cave' => 1, 'bunker' => 27, 'tech' => 1,
             'hydrit' => 8, 'abandoned' => 2, 'station' => 1,
         ])
-        ->and($places->countBy('minZoom')->all())->toMatchArray([7 => 36, 8 => 60, 9 => 37, 10 => 34, 11 => 4, 12 => 30])
+        ->and($places->countBy('minZoom')->all())->toMatchArray([7 => 36, 8 => 60, 9 => 37, 10 => 34, 11 => 8, 12 => 32])
         ->and($places->firstWhere('name', 'Neu-Drytor'))->toMatchArray(['type' => 'hydrit', 'lat' => 25.04375, 'lon' => -45.71458])
         ->and($places->firstWhere('name', 'En’jak'))->toMatchArray(['type' => 'station', 'minZoom' => 9])
         ->and($places->firstWhere('name', 'Amerdaam'))->toMatchArray(['type' => 'water'])
@@ -336,7 +336,7 @@ test('each mapped place has one marker and safe label positions at every detail 
             'Bunker Lybekk', 'Orguudoos Höllentor', 'Bunker Tysburk', 'Bunker bei Laabsisch', 'Milans Bunker', 'Bunker Le Havre',
             'Bunker London', 'Bunker Salisbury', 'Bunker Leeds', 'Bunker Birmingham', 'Bunker Sureei', 'Subplymouth I', 'Subplymouth II',
             'Bunker der Keloids', 'Bunker Kopenhagen', 'Erdhütte des Feuerrohrpriesters', 'Gustaavs-Bunker',
-            'Bunker Marsh Island', 'Bunker Canaral',
+            'Bunker Marsh Island', 'Bunker Canaral', 'New City Hall', 'Calypso', 'Grancentation',
         ])
         ->and($places->firstWhere('name', 'Rooma')['history'][2549]['name'])->toBe('Rom');
 
@@ -406,7 +406,7 @@ test('each detail catalogue covers every zoom through 12 and references private 
             $this->assertSame([1024, 1024, IMAGETYPE_WEBP], array_slice(getimagesize($path), 0, 3), $path);
         }
     }
-})->with(['ittalya', 'suizza', 'doyzland', 'beljeq', 'fraace', 'britana', 'alanta', 'sveedi', 'thul-izela']);
+})->with(['ittalya', 'suizza', 'doyzland', 'beljeq', 'fraace', 'britana', 'alanta', 'sveedi', 'thul-izela', 'new-york']);
 
 test('low zoom tiles reuse the rendered PNG only after authorization and for matching source, coordinates and fog', function (): void {
     $owner = $this->unlockedMapMember(['doyzland']);
@@ -506,6 +506,12 @@ test('all six detail levels return the right 256 pixel crop under the fog', func
         [10, 511, 340, 166, 125], [11, 1023, 680, 77, 251], [12, 2046, 1361, 155, 246],
         [12, 2046, 1361, 254, 230], [12, 1995, 1328, 73, 106], [12, 2049, 1336, 247, 214],
         [12, 2000, 1382, 220, 107], [12, 2001, 1382, 89, 6], [12, 2019, 1398, 64, 195],
+    ]],
+    'New York, Hochland, Nigaara Falls, Long Island und Nuu’ork' => ['new-york', [
+        [7, 37, 47, 39, 18], [8, 72, 94, 158, 40], [9, 150, 186, 182, 49],
+        [10, 300, 380, 81, 7], [11, 603, 764, 17, 26], [12, 1206, 1487, 165, 108],
+        [12, 1148, 1503, 75, 223], [12, 1211, 1540, 145, 242], [12, 1206, 1539, 77, 106],
+        [12, 1205, 1540, 137, 94],
     ]],
     'Thul’Izela, Lager, Vulkan, Eisfeld und Eiskuppel' => ['thul-izela', [
         [7, 57, 33, 75, 83], [8, 112, 68, 103, 7], [9, 224, 136, 90, 132],
@@ -680,7 +686,7 @@ test('fog omits unlocated novels and keeps the crossing of the date line out of 
         ->and(collect($more->json('books'))->whereIn('cycle', [3, 4])->pluck('number')->all())
         ->toBe([74, 93, 95, 97, 98, 99]);
     $map = $this->get('/maddraxiversum')->assertOk()->assertDontSee('data-country-offers')->assertDontSee('data-country-dialog');
-    expect($map->viewData('places'))->toHaveCount(175)->and($map->viewData('offers'))->toBe([]);
+    expect($map->viewData('places'))->toHaveCount(182)->and($map->viewData('offers'))->toBe([]);
     foreach (collect($response->json('legs'))->where('cycle', 3) as $leg) {
         expect($leg)->not->toHaveKey('book')
             ->and(max(array_column($leg['path'], 0)))->toBeLessThan(39);

@@ -68,7 +68,8 @@ countryTest('a member unlocks the map, Sveedi in the fog and Suizza in the table
     });
     await page.goto('/belohnungen');
     const table = page.getByRole('table', { name: /Maddraxiversum/ });
-    await expect(table.getByText('Zuerst Maddraxiversum freischalten')).toHaveCount(7);
+    await expect(table.getByText('Zuerst Maddraxiversum freischalten')).toHaveCount(8);
+    await expect(table.getByRole('row').filter({ hasText: 'New York (Bundesstaat)' })).toContainText('10 Baxx');
     await expect(table.getByRole('row').filter({ hasText: 'Thul’Izela' })).toContainText('10 Baxx');
     await table.getByRole('button', { name: 'Freischalten für Maddraxiversum', exact: true }).click();
     await expect(table.getByText('Freigeschaltet', { exact: true })).toHaveCount(1);
@@ -113,7 +114,7 @@ countryTest('a member unlocks the map, Sveedi in the fog and Suizza in the table
         balance: JSON.parse(element.dataset.countryWallet).availableBaxx,
         countries: JSON.parse(element.dataset.countryOffers).map(offer => offer.country),
     }));
-    expect(state).toEqual({ balance: 0, countries: ['doyzland', 'beljeq', 'fraace', 'britana', 'thul-izela'] });
+    expect(state).toEqual({ balance: 0, countries: ['doyzland', 'beljeq', 'fraace', 'britana', 'thul-izela', 'new-york'] });
     const button = map.locator('.country-unlock').first();
     await expect(button).toBeVisible();
     await button.click();

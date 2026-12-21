@@ -166,6 +166,22 @@ it('uses the compact range on narrow maps and protects both journey names and ro
     expect(names()).toEqual(['Eisgebirge']);
 });
 
+it('moves the Hudson name to a clear anchor while the Meeraka route crosses its first position', async () => {
+    const hudson = { ...label('Hudson'), kind: 'sea', avoidRoutes: true };
+    http.get.mockResolvedValue(catalog({ ...hudson, alternatives: [{ ...hudson, lat: 2 }] }));
+    mount();
+    await paint();
+    const position = () => L.DomUtil.getPosition(root.querySelector('.maddraxiversum-label--sea')).y;
+    const first = position();
+    map.fire('journeychange', { paths: [[L.point(0, 300), L.point(800, 300)]] });
+    await paint();
+    expect(names()).toEqual(['Hudson']);
+    expect(position()).toBeLessThan(first);
+    map.fire('journeychange', { paths: [] });
+    await paint();
+    expect(position()).toBe(first);
+});
+
 it('keeps only one Kleines Meer even when the lake and the novel caption have room for both', async () => {
     http.get.mockResolvedValue(catalog({ ...label('Kleines Meer', 4), kind: 'sea' }));
     const draw = createJourneyLayer(map, '', vi.fn(), vi.fn(), controller.signal);

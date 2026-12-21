@@ -58,7 +58,7 @@ function reserve(point, label, size, occupied, margin, routes) {
         if (left < margin || top < margin || right + margin > size.x || bottom + margin > size.y) return false;
         if (occupied.some(box => right + margin > box.left && left - margin < box.right
             && bottom + margin > box.top && top - margin < box.bottom)) return false;
-        if (routes && (label.kind === 'range' || label.kind === 'peak' || label.kind === 'place')) {
+        if (routes && (label.avoidRoutes || label.kind === 'range' || label.kind === 'peak' || label.kind === 'place')) {
             const pad = margin + 4; // Halbe Breite der Routenkontur.
             // Das Prüfrechteck ins Koordinatensystem des mitbewegten Routen-SVG verschieben.
             const { x, y } = routes.offset;

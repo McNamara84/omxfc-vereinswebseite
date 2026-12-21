@@ -1,0 +1,16 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="34" height="36.8059" viewBox="0 0 34 36.8059" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Ortsmarke   /   Heroicons" filter="url(#filter0_d_0_38)">
+<path id="Vector" d="M16.3483 31.6639L16.4475 31.7206L16.4872 31.7433C16.6445 31.8283 16.8205 31.8729 16.9993 31.8729C17.1781 31.8729 17.3541 31.8283 17.5114 31.7433L17.5511 31.722L17.6517 31.6639C18.2057 31.3354 18.7464 30.9847 19.2723 30.6128C20.6339 29.6515 21.906 28.5695 23.0732 27.3799C25.8272 24.5608 28.6875 20.3249 28.6875 14.875C28.6875 11.7753 27.4561 8.80252 25.2643 6.61069C23.0725 4.41886 20.0997 3.1875 17 3.1875C13.9003 3.1875 10.9275 4.41886 8.73569 6.61069C6.54386 8.80252 5.3125 11.7753 5.3125 14.875C5.3125 20.3235 8.17417 24.5608 10.9267 27.3799C12.0936 28.5695 13.3652 29.6514 14.7263 30.6128C15.2526 30.9847 15.7938 31.3354 16.3483 31.6639ZM17 19.125C18.1272 19.125 19.2082 18.6772 20.0052 17.8802C20.8022 17.0832 21.25 16.0022 21.25 14.875C21.25 13.7478 20.8022 12.6668 20.0052 11.8698C19.2082 11.0728 18.1272 10.625 17 10.625C15.8728 10.625 14.7918 11.0728 13.9948 11.8698C13.1978 12.6668 12.75 13.7478 12.75 14.875C12.75 16.0022 13.1978 17.0832 13.9948 17.8802C14.7918 18.6772 15.8728 19.125 17 19.125Z" fill-rule="evenodd" clip-rule="evenodd" fill="#08716D" stroke-width="1.77083" stroke="#FFF9EC"/>
+</g>
+<defs>
+<filter id="filter0_d_0_38" x="-1.61905" y="-0.809524" width="38.8571" height="38.8571" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dx="0.809524" dy="1.61905"/>
+<feGaussianBlur stdDeviation="1.21429"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0.11 0 0 0 0 0.15 0 0 0 0.65 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_0_38"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_0_38" result="shape"/>
+</filter>
+</defs>
+</svg>

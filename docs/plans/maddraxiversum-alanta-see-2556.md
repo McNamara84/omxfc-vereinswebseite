@@ -16,7 +16,7 @@ Die Küsten folgen den Höhen- und Tiefendaten bei acht Metern Meeresspiegelanst
 
 Die Meerespolygone begrenzen den Kartenausschnitt. Die [persönliche Freischaltung](../maddraxiversum-laender.md) zieht daraus die trockenen Küsten und Inseln ab und legt anschließend die freigeschalteten Länder darüber. Im Grundzugang sind die acht Hydritenstädte, die beiden verlassenen Städte und En’jak sichtbar. Die Dreizehn Inseln gehören zu Sveedi. Eluu, Bornholm und die Karibikinseln bleiben in dieser Phase verdeckt.
 
-Die [37 Ortsblätter der Meereskarte](../maddraxiversum-orte.md#alanta-see-und-randmeere) enthalten acht Hydritenstädte, zwei verlassene Städte, eine Station sowie 26 weitere Orte an Küsten und auf Inseln. Die Orte in [Sveedi und auf den Dreizehn Inseln](maddraxiversum-sveedi-2556.md) sind dort separat erfasst. Ortsnamen und Symbole bleiben von den Bildkacheln getrennt. Es gelten die [Regeln für Beschriftungen](maddraxiversum-beschriftungen-2556.md) und die bisherigen Berechtigungen.
+Die [36 Ortsblätter der Meereskarte](../maddraxiversum-orte.md#alanta-see-und-randmeere) enthalten acht Hydritenstädte, zwei verlassene Städte, eine Station sowie 25 weitere Orte an Küsten und auf Inseln. Nuu’ork gehört inzwischen zur [Detailkarte von New York](maddraxiversum-new-york-2556.md). Die Orte in [Sveedi und auf den Dreizehn Inseln](maddraxiversum-sveedi-2556.md) sind dort separat erfasst. Ortsnamen und Symbole bleiben von den Bildkacheln getrennt. Es gelten die [Regeln für Beschriftungen](maddraxiversum-beschriftungen-2556.md) und die bisherigen Berechtigungen.
 
 | Ort | Kartografische Entscheidung |
 | --- | --- |
