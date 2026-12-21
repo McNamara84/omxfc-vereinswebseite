@@ -75,6 +75,17 @@ afterEach(() => {
     vi.useRealTimers();
 });
 
+it.each(['Upsalaa', 'Gustaavs-Bunker'])('updates the open %s card when an admin changes the fog layer', name => {
+    const layer = mount();
+    map.setView([59.859722, 17.641111], 12);
+    pin(name).click();
+    expect(card.textContent).not.toContain('Beelinn');
+    layer.setFog(false);
+    expect(card.textContent).toContain('Beelinn');
+    layer.setFog(true);
+    expect(card.textContent).not.toContain('Beelinn');
+});
+
 it('covers every place with native terrain at each detail zoom before falling back to parent tiles', () => {
     const catalogues = Object.values(import.meta.glob('../../resources/maps/maddraxiversum/*/coverage.json', {
         import: 'default', eager: true,

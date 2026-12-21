@@ -13,8 +13,11 @@ use App\Models\Fanfiction;
 use App\Models\Mission;
 use App\Models\Review;
 use App\Models\ReviewBaxxSpecialOffer;
+use App\Models\Reward;
+use App\Models\RewardPurchase;
 use App\Models\Todo;
 use App\Models\UserPoint;
+use App\Services\RewardService;
 use Illuminate\Support\Facades\DB;
 use RuntimeException;
 use Tests\TestCase;
@@ -76,6 +79,23 @@ test('parallel reviews cross the tenth review only once', function (): void {
     $this->assertDatabaseCount('reviews', 11);
     expect((int) UserPoint::sum('points'))->toBe(1);
 });
+
+test('parallel map and table purchases cannot spend the same 20 Baxx twice', function (string $other): void {
+    $member = $this->createUserWithRole(Role::Ehrenmitglied);
+    $member->incrementTeamPoints(20);
+    $suizza = Reward::where('slug', 'maddraxiversum-suizza')->sole();
+    $second = Reward::where('slug', 'maddraxiversum-'.$other)->sole();
+    // Beide Oberflächen rufen denselben transaktionalen Kaufdienst auf.
+    $result = $this->race([
+        ['purchase-country', $member->id, $suizza->id],
+        ['purchase-country', $member->id, $second->id],
+    ]);
+    sort($result);
+    expect($result)->toBe(['ok', 'rejected'])
+        ->and(RewardPurchase::where('user_id', $member->id)->sole()->cost_baxx)->toBe(20)
+        ->and(Activity::where('user_id', $member->id)->where('action', 'reward_unlocked')->count())->toBe(1)
+        ->and(app(RewardService::class)->getAvailableBaxx($member))->toBe(0);
+})->with(['suizza', 'fraace']);
 
 test('parallel mission completion books once', function (): void {
     $member = $this->createUserWithRole(Role::Mitglied);

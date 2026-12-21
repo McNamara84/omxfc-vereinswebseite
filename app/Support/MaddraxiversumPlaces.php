@@ -15,17 +15,42 @@ final readonly class MaddraxiversumPlaces
         10 => [22, 38], 11 => [24, 42], 12 => [25, 46],
     ];
 
+    private array $cityRegions;
+
     public function __construct(private MaddraxiversumFog $fog) {}
+
+    public function revealsCity(string $name, float $lat, float $lon): bool
+    {
+        $region = $this->fog->regionAt($lat, $lon);
+        if ($region === null) {
+            return false;
+        }
+        if (! isset($this->cityRegions)) {
+            $regions = ['Dreizehn Inseln' => 'sveedi'];
+            $json = File::get(resource_path('maps/maddraxiversum/places.json'));
+            foreach (json_decode($json, true, flags: JSON_THROW_ON_ERROR) as $place) {
+                foreach ([$place['name'], ...($place['aliases'] ?? [])] as $alias) {
+                    $regions[$alias] = $place['region'];
+                }
+            }
+            $this->cityRegions = $regions;
+        }
+        // Eine Koordinate auf See ist keine Freigabe für Städte an der Oberfläche.
+        $required = $this->cityRegions[$name] ?? ($region === 'sea' ? 'world' : $region);
+
+        return $this->fog->allows($required);
+    }
 
     /** @return list<array<string, mixed>> */
     public function catalog(bool $admin): array
     {
         $json = File::get(resource_path('maps/maddraxiversum/places.json'));
         $key = hash('sha256', $json.$this->fog->fingerprint().json_encode(self::SIZES).MaddraxiversumFog::LABEL_MARGIN);
-        $places = Cache::remember('maddraxiversum.places.v5.'.$key, now()->addWeek(), function () use ($json): array {
+        $places = Cache::remember('maddraxiversum.places.v6.'.$key, now()->addWeek(), function () use ($json): array {
             $places = json_decode($json, true, flags: JSON_THROW_ON_ERROR);
             foreach ($places as &$place) {
-                $place['visibleWithFog'] = $this->fog->contains($place['lat'], $place['lon']);
+                $place['visibleWithFog'] = $this->fog->allows($place['region']) && $this->fog->contains($place['lat'], $place['lon']);
+                unset($place['region']);
                 foreach (self::SIZES as $zoom => [$size, $diameter]) {
                     if ($zoom < $place['minZoom']) {
                         continue;
@@ -46,7 +71,7 @@ final readonly class MaddraxiversumPlaces
                     // Sainpeert weicht erst aus, wenn die kleine Insel Cornock sichtbar wird.
                     $offset = $zoom === ($place['offsetZoom'] ?? $place['minZoom']) ? ($place['offset'] ?? null) : null;
                     [$dx, $dy] = $offset ?? [0, 0];
-                    $visible = fn (array $anchor): bool => $this->fog->revealsLabel(
+                    $visible = fn (array $anchor): bool => $place['visibleWithFog'] && $this->fog->revealsLabel(
                         $place['lat'], $place['lon'], $zoom, $width, $height, $anchor[0] - $dx, $anchor[1] - $dy,
                     );
                     $fogAnchors = array_values(array_filter($anchors, $visible));
@@ -70,6 +95,25 @@ final readonly class MaddraxiversumPlaces
             return $places;
         });
 
-        return $admin ? $places : array_values(array_filter($places, static fn (array $place): bool => $place['visibleWithFog']));
+        $visible = $admin ? $places : array_values(array_filter($places, static fn (array $place): bool => $place['visibleWithFog']));
+        $names = array_column($visible, 'name');
+        foreach ($visible as &$place) {
+            $text = $place['fogText'] ?? null;
+            unset($place['fogText']);
+            if ($text && ! $this->fog->allows($text['requires'])) {
+                unset($text['requires']);
+                if ($admin) {
+                    // Nur die umschaltbare Weltkarte braucht beide Texte.
+                    $place['fogText'] = $text;
+                } else {
+                    $place = array_replace($place, $text);
+                }
+            }
+            if (! $admin && isset($place['nearby'])) {
+                $place['nearby'] = array_values(array_intersect($place['nearby'], $names));
+            }
+        }
+
+        return $visible;
     }
 }

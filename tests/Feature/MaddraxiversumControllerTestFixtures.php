@@ -8,6 +8,7 @@ use App\Models\Reward;
 use App\Models\RewardPurchase;
 use App\Models\Team;
 use App\Models\User;
+use App\Services\MaddraxiversumAccess;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 
 trait MaddraxiversumControllerTestFixtures
@@ -31,8 +32,22 @@ trait MaddraxiversumControllerTestFixtures
      */
     private function purchaseMaddraxiversumReward(User $user): void
     {
-        $reward = Reward::firstOrCreate(['slug' => 'maddraxiversum'], ['title' => 'Maddraxiversum', 'description' => 'Zugang zum Maddraxiversum', 'category' => 'Minispiele', 'cost_baxx' => 9, 'is_active' => true, 'sort_order' => 0]);
-        RewardPurchase::factory()->create(['user_id' => $user->id, 'reward_id' => $reward->id, 'cost_baxx' => $reward->cost_baxx]);
+        $reward = Reward::firstOrCreate(['slug' => 'maddraxiversum'], ['title' => 'Maddraxiversum', 'description' => 'Zugang zum Maddraxiversum', 'category' => 'Minispiele', 'cost_baxx' => 100, 'is_active' => true, 'sort_order' => 0]);
+        RewardPurchase::factory()->create(['user_id' => $user->id, 'wallet_team_id' => Team::membersTeam()->id, 'reward_id' => $reward->id, 'cost_baxx' => $reward->cost_baxx]);
+    }
+
+    private function unlockedMapMember(?array $countries = null): User
+    {
+        $user = $this->actingMember('Ehrenmitglied');
+        foreach ($countries ?? array_keys(MaddraxiversumAccess::COUNTRIES) as $country) {
+            $reward = Reward::where('slug', MaddraxiversumAccess::slug($country))->sole();
+            RewardPurchase::factory()->create([
+                'user_id' => $user->id, 'reward_id' => $reward->id,
+                'wallet_team_id' => Team::membersTeam()->id, 'cost_baxx' => $reward->cost_baxx,
+            ]);
+        }
+
+        return $user;
     }
 
     private function startMission(User $user): void

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Support;
 
+use App\Services\MaddraxiversumAccess;
 use GdImage;
 use Illuminate\Support\Facades\File;
 
@@ -11,12 +12,26 @@ final readonly class MaddraxiversumFog
 {
     public const int LABEL_MARGIN = 5;
 
-    private const array REGION_NAMES = [
-        'ittalya', 'suizza', 'doyzland', 'fraace', 'beljeq',
-        'britana', 'aermelkanal', 'ostsee', 'nordsee', 'atlantik',
-    ];
+    private const array SEAS = ['aermelkanal', 'ostsee', 'nordsee', 'atlantik'];
+
+    private MaddraxiversumCoasts $coasts;
 
     /** @var list<string> */
+    private array $countries;
+
+    /** @param list<string> $countries */
+    public function __construct(array $countries = [])
+    {
+        $this->countries = array_values(array_intersect(array_keys(MaddraxiversumAccess::COUNTRIES), $countries));
+        $this->coasts = new MaddraxiversumCoasts;
+    }
+
+    public function allows(string $region): bool
+    {
+        return in_array($region, ['ittalya', 'sea', ...$this->countries], true);
+    }
+
+    /** @var array<string, string> */
     private array $sources;
 
     /** @var array<string, list<array{float, float}>> */
@@ -28,28 +43,49 @@ final readonly class MaddraxiversumFog
     /** @var array<int, array<string, list<array{float, float, float, float}>>> */
     private array $projectedEdges;
 
-    /** @return list<string> */
+    /** @return array<string, string> */
     private function sources(): array
     {
-        return $this->sources ??= array_map(
-            static fn (string $name): string => File::get(resource_path("maps/maddraxiversum/{$name}.json")),
-            self::REGION_NAMES,
-        );
+        if (! isset($this->sources)) {
+            $files = [];
+            foreach (['ittalya', ...$this->countries, ...self::SEAS] as $region) {
+                $name = $region === 'sveedi' ? 'fog/sveedi' : $region;
+                $files[$region] = File::get(resource_path("maps/maddraxiversum/{$name}.json"));
+            }
+            $this->sources = $files;
+        }
+
+        return $this->sources;
     }
 
     public function fingerprint(): string
     {
-        return hash('sha256', implode("\0", $this->sources()));
+        return hash('sha256', implode(',', $this->countries).$this->coasts->fingerprint().implode("\0", $this->sources()));
     }
 
     /** @return array<string, list<array{float, float}>> */
     private function regions(): array
     {
-        // Erst bei Bedarf genau die Daten dekodieren, aus denen der Cache-Schlüssel stammt.
-        return $this->regions ??= array_merge(...array_map(
-            static fn (string $json): array => json_decode($json, true, flags: JSON_THROW_ON_ERROR),
-            $this->sources(),
-        ));
+        if (! isset($this->regions)) {
+            $regions = [];
+            // Bei Überlappungen hat ein freigeschaltetes Land Vorrang vor den Meeresflächen.
+            foreach ($this->sources() as $region => $json) {
+                $prefix = in_array($region, self::SEAS, true) ? 'sea' : $region;
+                foreach (json_decode($json, true, flags: JSON_THROW_ON_ERROR) as $name => $polygon) {
+                    $regions[$prefix.'.'.$name] = $polygon;
+                }
+            }
+            $this->regions = $regions;
+        }
+
+        return $this->regions;
+    }
+
+    public function regionAt(float $lat, float $lon): ?string
+    {
+        $region = $this->containingRegion($lat, $lon);
+
+        return $region === null ? null : explode('.', $region, 2)[0];
     }
 
     public function contains(float $lat, float $lon): bool
@@ -102,6 +138,10 @@ final readonly class MaddraxiversumFog
                 }
             }
             if ($inside) {
+                if (str_starts_with($name, 'sea.') && $this->coasts->onLand($projected ? self::latitude($lat) : $lat, $lon)) {
+                    return null;
+                }
+
                 return $name;
             }
         }
@@ -183,22 +223,38 @@ final readonly class MaddraxiversumFog
                     if ($band !== $first && min($b, $d) < $band) {
                         continue;
                     }
-                    $u = $c - $a;
-                    $v = $d - $b;
-                    $cross = $dx * $v - $dy * $u;
-                    if ($cross !== 0.0) {
-                        $t = (($a - $x) * $v - ($b - $y) * $u) / $cross;
-                        $s = (($a - $x) * $dy - ($b - $y) * $dx) / $cross;
-                        if ($t > 0 && $t < 1 && $s >= 0 && $s <= 1) {
-                            $cuts[] = $t;
-                        }
-                    }
+                    self::cut($cuts, $x, $y, $dx, $dy, $a, $b, $c, $d);
                 }
+            }
+        }
+        foreach ($this->coasts->rings(min($x, $x + $dx), self::latitude(min($y, $y + $dy)),
+            max($x, $x + $dx), self::latitude(max($y, $y + $dy))) as $ring) {
+            [$a, $b] = array_last($ring);
+            $b = self::mercator($b);
+            foreach ($ring as [$c, $lat]) {
+                $d = self::mercator($lat);
+                self::cut($cuts, $x, $y, $dx, $dy, $a, $b, $c, $d);
+                $a = $c;
+                $b = $d;
             }
         }
         sort($cuts);
 
         return $cuts;
+    }
+
+    private static function cut(array &$cuts, float $x, float $y, float $dx, float $dy, float $a, float $b, float $c, float $d): void
+    {
+        $u = $c - $a;
+        $v = $d - $b;
+        $cross = $dx * $v - $dy * $u;
+        if ($cross !== 0.0) {
+            $t = (($a - $x) * $v - ($b - $y) * $u) / $cross;
+            $s = (($a - $x) * $dy - ($b - $y) * $dx) / $cross;
+            if ($t > 0 && $t < 1 && $s >= 0 && $s <= 1) {
+                $cuts[] = $t;
+            }
+        }
     }
 
     public function apply(GdImage $tile, int $zoom, int $x, int $y): void
@@ -241,6 +297,9 @@ final readonly class MaddraxiversumFog
         $north = max($lat, self::latitude(180 - ($top - 1) * 360 / $world));
         $south = min($lat, self::latitude(180 - ($top + $height + 1) * 360 / $world));
 
+        if (str_starts_with($region, 'sea.') && $this->coasts->rings($west, $south, $east, $north)->valid()) {
+            return false;
+        }
         for ($band = (int) floor($south); $band <= $north; $band++) {
             foreach ($this->edges[$band][$region] ?? [] as [$x1, $y1, $x2, $y2]) {
                 if (($y1 >= $south || $y2 >= $south) && ($y1 <= $north || $y2 <= $north)
@@ -297,14 +356,38 @@ final readonly class MaddraxiversumFog
         imagealphablending($mask, false);
         $transparent = imagecolorallocatealpha($mask, 0, 0, 0, 127);
 
-        foreach ($regions as $polygon) {
+        $draw = static function (array $polygon, int $color) use ($world, $left, $top, $mask): void {
             $points = [];
             foreach ($polygon as [$lon, $lat]) {
                 // Dieselbe Web-Mercator-Projektion und XYZ-Adressierung wie in Leaflet.
                 $points[] = (int) round($world * ($lon + 180) / 360) - $left * 4;
                 $points[] = (int) round($world * (1 - asinh(tan(deg2rad($lat))) / M_PI) / 2) - $top * 4;
             }
-            imagefilledpolygon($mask, $points, $transparent);
+            imagefilledpolygon($mask, $points, $color);
+        };
+
+        // Zuerst nur das Meer öffnen, alle Inseln und Küsten wieder abdecken,
+        // zuletzt die persönlich freigeschalteten Länder darüberlegen.
+        $sea = false;
+        foreach ($regions as $name => $polygon) {
+            if (str_starts_with($name, 'sea.')) {
+                $draw($polygon, $transparent);
+                $sea = true;
+            }
+        }
+        if ($sea) {
+            $west = ($left * 4 - 1) * 360 / $world - 180;
+            $east = ($left * 4 + $width + 1) * 360 / $world - 180;
+            $north = self::latitude(180 - ($top * 4 - 1) * 360 / $world);
+            $south = self::latitude(180 - ($top * 4 + $height + 1) * 360 / $world);
+            foreach ($this->coasts->rings($west, $south, $east, $north) as $ring) {
+                $draw($ring, 0);
+            }
+        }
+        foreach ($regions as $name => $polygon) {
+            if (! str_starts_with($name, 'sea.')) {
+                $draw($polygon, $transparent);
+            }
         }
 
         imagealphablending($tile, true);

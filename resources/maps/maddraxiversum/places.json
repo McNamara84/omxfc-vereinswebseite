@@ -1,6 +1,7 @@
 [
     {
         "name": "Caglaari",
+        "region": "ittalya",
         "type": "city",
         "lat": 39.216667,
         "lon": 9.116667,
@@ -16,6 +17,7 @@
     },
     {
         "name": "Latinaa",
+        "region": "ittalya",
         "type": "city",
         "lat": 41.466667,
         "lon": 12.9,
@@ -31,6 +33,7 @@
     },
     {
         "name": "Paleemo",
+        "region": "ittalya",
         "type": "ruin",
         "lat": 38.115833,
         "lon": 13.361389,
@@ -46,6 +49,7 @@
     },
     {
         "name": "Pompeei",
+        "region": "ittalya",
         "type": "city",
         "lat": 40.748889,
         "lon": 14.484722,
@@ -61,6 +65,7 @@
     },
     {
         "name": "Rooma",
+        "region": "ittalya",
         "type": "history",
         "lat": 41.883333,
         "lon": 12.483333,
@@ -93,6 +98,7 @@
     },
     {
         "name": "Bolluna",
+        "region": "ittalya",
         "type": "ruin",
         "lat": 44.493889,
         "lon": 11.342778,
@@ -108,6 +114,7 @@
     },
     {
         "name": "Ferrara",
+        "region": "ittalya",
         "type": "city",
         "lat": 44.838333,
         "lon": 11.619722,
@@ -123,6 +130,7 @@
     },
     {
         "name": "Florenz",
+        "region": "ittalya",
         "type": "ruin",
         "lat": 43.783333,
         "lon": 11.25,
@@ -138,6 +146,7 @@
     },
     {
         "name": "Genuu",
+        "region": "ittalya",
         "type": "city",
         "lat": 44.416667,
         "lon": 8.933333,
@@ -153,6 +162,7 @@
     },
     {
         "name": "Mantua",
+        "region": "ittalya",
         "type": "city",
         "lat": 45.156111,
         "lon": 10.791111,
@@ -168,6 +178,7 @@
     },
     {
         "name": "Millan",
+        "region": "ittalya",
         "type": "ruin",
         "lat": 45.4625,
         "lon": 9.186389,
@@ -183,6 +194,7 @@
     },
     {
         "name": "Modena",
+        "region": "ittalya",
         "type": "city",
         "lat": 44.645833,
         "lon": 10.925278,
@@ -198,6 +210,7 @@
     },
     {
         "name": "Parma",
+        "region": "ittalya",
         "type": "city",
         "lat": 44.801389,
         "lon": 10.328056,
@@ -213,6 +226,7 @@
     },
     {
         "name": "Triest",
+        "region": "ittalya",
         "nearby": ["Grotta Gigante", "Rymaris"],
         "type": "city",
         "lat": 45.65,
@@ -229,6 +243,7 @@
     },
     {
         "name": "Virruna",
+        "region": "ittalya",
         "type": "city",
         "lat": 45.43869,
         "lon": 10.99338,
@@ -244,6 +259,7 @@
     },
     {
         "name": "Livorno",
+        "region": "ittalya",
         "type": "city",
         "lat": 43.55,
         "lon": 10.314722,
@@ -259,6 +275,7 @@
     },
     {
         "name": "Luucca",
+        "region": "ittalya",
         "type": "city",
         "lat": 43.843611,
         "lon": 10.507222,
@@ -274,6 +291,7 @@
     },
     {
         "name": "Piisa",
+        "region": "ittalya",
         "type": "city",
         "lat": 43.716667,
         "lon": 10.4,
@@ -289,6 +307,7 @@
     },
     {
         "name": "Montsaa",
+        "region": "ittalya",
         "type": "city",
         "lat": 45.583333,
         "lon": 9.266667,
@@ -304,6 +323,7 @@
     },
     {
         "name": "Montrejala",
+        "region": "ittalya",
         "type": "city",
         "lat": 38.0825,
         "lon": 13.291944,
@@ -319,6 +339,7 @@
     },
     {
         "name": "Grotta Gigante",
+        "region": "ittalya",
         "type": "cave",
         "lat": 45.70988008,
         "lon": 13.76456679,
@@ -334,6 +355,7 @@
     },
     {
         "name": "Rymaris",
+        "region": "ittalya",
         "type": "water",
         "lat": 45.6198,
         "lon": 13.5736,
@@ -349,6 +371,7 @@
     },
     {
         "name": "Züri",
+        "region": "suizza",
         "nearby": ["Bunker de Broglies"],
         "type": "ruin",
         "lat": 47.37174,
@@ -365,6 +388,7 @@
     },
     {
         "name": "Baasel",
+        "region": "suizza",
         "type": "ruin",
         "lat": 47.55814,
         "lon": 7.58769,
@@ -373,6 +397,7 @@
         "width": 63,
         "category": "Ruinenstadt",
         "heading": "Labore unter den Ruinen",
+        "fogText": {"requires": "doyzland", "description": "In den Ruinen des früheren Basel blieb Jacob Smythe 2516 mit seinen Nosfera für einige Wochen."},
         "description": "An der Grenze zu Doyzland liegen die Ruinen des früheren Basel. Auf dem Weg nach Berlin blieb Jacob Smythe 2516 mit seinen Nosfera für einige Wochen in Baasel.",
         "note": "Am Stadtrand fand Smythe in den unterirdischen Laboren eines Pharmakonzerns Medikamente und Geräte für die Nanotechnik.",
         "source": "MX 24",
@@ -380,6 +405,7 @@
     },
     {
         "name": "Geneeva",
+        "region": "suizza",
         "nearby": ["Schutzraum Russin"],
         "type": "city",
         "lat": 46.204444,
@@ -396,6 +422,7 @@
     },
     {
         "name": "Bunker de Broglies",
+        "region": "suizza",
         "type": "bunker",
         "lat": 47.31,
         "lon": 8.55,
@@ -411,6 +438,7 @@
     },
     {
         "name": "Schutzraum Russin",
+        "region": "suizza",
         "type": "bunker",
         "lat": 46.1876,
         "lon": 6.013,
@@ -426,6 +454,7 @@
     },
     {
         "name": "Berlin",
+        "region": "doyzland",
         "type": "city",
         "lat": 52.518611,
         "lon": 13.408333,
@@ -441,6 +470,7 @@
     },
     {
         "name": "Coellen",
+        "region": "doyzland",
         "type": "city",
         "lat": 50.938056,
         "lon": 6.956944,
@@ -456,6 +486,7 @@
     },
     {
         "name": "Lybekk",
+        "region": "doyzland",
         "type": "water",
         "lat": 53.8677,
         "lon": 10.68508,
@@ -471,6 +502,7 @@
     },
     {
         "name": "Ambuur",
+        "region": "doyzland",
         "type": "city",
         "lat": 53.550556,
         "lon": 9.993333,
@@ -486,6 +518,7 @@
     },
     {
         "name": "Laabsisch",
+        "region": "doyzland",
         "type": "city",
         "lat": 51.340333,
         "lon": 12.37475,
@@ -501,6 +534,7 @@
     },
     {
         "name": "Ethera",
+        "region": "doyzland",
         "type": "ruin",
         "lat": 48.139722,
         "lon": 11.574444,
@@ -515,6 +549,7 @@
     },
     {
         "name": "Breemen",
+        "region": "doyzland",
         "type": "city",
         "lat": 53.075878,
         "lon": 8.807311,
@@ -529,6 +564,7 @@
     },
     {
         "name": "Aarachne",
+        "region": "doyzland",
         "type": "ruin",
         "lat": 50.775278,
         "lon": 6.083889,
@@ -543,6 +579,7 @@
     },
     {
         "name": "Tysburk",
+        "region": "doyzland",
         "type": "ruin",
         "lat": 51.433438,
         "lon": 6.766144,
@@ -558,6 +595,7 @@
     },
     {
         "name": "Dysdoor",
+        "region": "doyzland",
         "type": "ruin",
         "lat": 51.225556,
         "lon": 6.782778,
@@ -572,6 +610,7 @@
     },
     {
         "name": "Münsta",
+        "region": "doyzland",
         "type": "city",
         "lat": 51.962944,
         "lon": 7.628694,
@@ -586,6 +625,7 @@
     },
     {
         "name": "Pottsdam",
+        "region": "doyzland",
         "type": "city",
         "lat": 52.395833,
         "lon": 13.061389,
@@ -601,6 +641,7 @@
     },
     {
         "name": "Nunbeeg",
+        "region": "doyzland",
         "type": "city",
         "lat": 49.455556,
         "lon": 11.078611,
@@ -615,6 +656,7 @@
     },
     {
         "name": "Treveer",
+        "region": "doyzland",
         "type": "ruin",
         "lat": 49.7596,
         "lon": 6.6439,
@@ -629,6 +671,7 @@
     },
     {
         "name": "Wissmar",
+        "region": "doyzland",
         "type": "city",
         "lat": 53.888214,
         "lon": 11.462017,
@@ -643,6 +686,7 @@
     },
     {
         "name": "Stralsund",
+        "region": "doyzland",
         "type": "city",
         "lat": 54.313889,
         "lon": 13.089722,
@@ -657,6 +701,7 @@
     },
     {
         "name": "Flenbuur",
+        "region": "doyzland",
         "type": "city",
         "lat": 54.78276,
         "lon": 9.43628,
@@ -671,6 +716,7 @@
     },
     {
         "name": "Karlsruhe",
+        "region": "doyzland",
         "type": "ruin",
         "lat": 49.009444,
         "lon": 8.404444,
@@ -685,6 +731,7 @@
     },
     {
         "name": "Barreut",
+        "region": "doyzland",
         "type": "city",
         "lat": 49.9475,
         "lon": 11.5775,
@@ -699,6 +746,7 @@
     },
     {
         "name": "Stugaart",
+        "region": "doyzland",
         "type": "city",
         "lat": 48.775556,
         "lon": 9.182778,
@@ -713,6 +761,7 @@
     },
     {
         "name": "Vreybürg",
+        "region": "doyzland",
         "type": "ruin",
         "lat": 47.994828,
         "lon": 7.849881,
@@ -727,6 +776,7 @@
     },
     {
         "name": "Xanten",
+        "region": "doyzland",
         "type": "city",
         "lat": 51.660278,
         "lon": 6.450556,
@@ -741,6 +791,7 @@
     },
     {
         "name": "Poruzzia",
+        "region": "doyzland",
         "type": "ruin",
         "lat": 51.514167,
         "lon": 7.463889,
@@ -756,6 +807,7 @@
     },
     {
         "name": "Kiel",
+        "region": "doyzland",
         "type": "ruin",
         "lat": 54.323333,
         "lon": 10.139444,
@@ -770,6 +822,7 @@
     },
     {
         "name": "Cuxhaven",
+        "region": "doyzland",
         "type": "city",
         "lat": 53.8617,
         "lon": 8.694067,
@@ -784,6 +837,7 @@
     },
     {
         "name": "Braandburg",
+        "region": "doyzland",
         "type": "city",
         "lat": 52.459028,
         "lon": 13.015833,
@@ -799,6 +853,7 @@
     },
     {
         "name": "Reinsbeeg",
+        "region": "doyzland",
         "type": "city",
         "lat": 53.098611,
         "lon": 12.889444,
@@ -813,6 +868,7 @@
     },
     {
         "name": "Fraantu",
+        "region": "doyzland",
         "type": "city",
         "lat": 50.110556,
         "lon": 8.682222,
@@ -827,6 +883,7 @@
     },
     {
         "name": "Dreesen",
+        "region": "doyzland",
         "type": "city",
         "lat": 51.049259,
         "lon": 13.73836,
@@ -841,6 +898,7 @@
     },
     {
         "name": "Waldsasse",
+        "region": "doyzland",
         "type": "ruin",
         "lat": 50,
         "lon": 12.3,
@@ -855,6 +913,7 @@
     },
     {
         "name": "Constanz",
+        "region": "doyzland",
         "type": "city",
         "lat": 47.66336,
         "lon": 9.17598,
@@ -869,6 +928,7 @@
     },
     {
         "name": "Schwangau",
+        "region": "doyzland",
         "type": "history",
         "lat": 47.576667,
         "lon": 10.735278,
@@ -883,6 +943,7 @@
     },
     {
         "name": "Baarmen",
+        "region": "doyzland",
         "type": "city",
         "lat": 51.27056,
         "lon": 7.19722,
@@ -899,6 +960,7 @@
     },
     {
         "name": "Elfenfeld",
+        "region": "doyzland",
         "type": "city",
         "lat": 51.25618,
         "lon": 7.15083,
@@ -914,6 +976,7 @@
     },
     {
         "name": "Swelm",
+        "region": "doyzland",
         "type": "ruin",
         "lat": 51.284167,
         "lon": 7.293333,
@@ -928,6 +991,7 @@
     },
     {
         "name": "Remseyd",
+        "region": "doyzland",
         "type": "city",
         "lat": 51.178333,
         "lon": 7.199444,
@@ -942,6 +1006,7 @@
     },
     {
         "name": "Essen",
+        "region": "doyzland",
         "type": "ruin",
         "lat": 51.450833,
         "lon": 7.013056,
@@ -956,6 +1021,7 @@
     },
     {
         "name": "Bochum",
+        "region": "doyzland",
         "type": "ruin",
         "lat": 51.481944,
         "lon": 7.216111,
@@ -970,6 +1036,7 @@
     },
     {
         "name": "Confluenta",
+        "region": "doyzland",
         "type": "city",
         "lat": 50.356667,
         "lon": 7.593889,
@@ -984,6 +1051,7 @@
     },
     {
         "name": "Neuwied",
+        "region": "doyzland",
         "type": "ruin",
         "lat": 50.428611,
         "lon": 7.461389,
@@ -998,6 +1066,7 @@
     },
     {
         "name": "Remaajen",
+        "region": "doyzland",
         "type": "city",
         "lat": 50.578611,
         "lon": 7.230556,
@@ -1013,6 +1082,7 @@
     },
     {
         "name": "Siegburg",
+        "region": "doyzland",
         "type": "city",
         "lat": 50.801389,
         "lon": 7.204444,
@@ -1027,6 +1097,7 @@
     },
     {
         "name": "Luutwiksfeld",
+        "region": "doyzland",
         "type": "ruin",
         "lat": 52.3,
         "lon": 13.266667,
@@ -1041,6 +1112,7 @@
     },
     {
         "name": "Luukwald",
+        "region": "doyzland",
         "type": "ruin",
         "lat": 52.090278,
         "lon": 13.167222,
@@ -1055,6 +1127,7 @@
     },
     {
         "name": "Trittau",
+        "region": "doyzland",
         "type": "city",
         "lat": 53.616667,
         "lon": 10.4,
@@ -1069,6 +1142,7 @@
     },
     {
         "name": "Ratzeburg",
+        "region": "doyzland",
         "type": "city",
         "lat": 53.699444,
         "lon": 10.773889,
@@ -1083,6 +1157,7 @@
     },
     {
         "name": "Reinkenhaag",
+        "region": "doyzland",
         "type": "ruin",
         "lat": 54.193964,
         "lon": 13.185852,
@@ -1097,6 +1172,7 @@
     },
     {
         "name": "Wewelsburg",
+        "region": "doyzland",
         "type": "city",
         "lat": 51.606667,
         "lon": 8.651389,
@@ -1112,6 +1188,7 @@
     },
     {
         "name": "Marienthal",
+        "region": "doyzland",
         "type": "bunker",
         "lat": 50.535671,
         "lon": 7.058097,
@@ -1126,6 +1203,7 @@
     },
     {
         "name": "Hardt-Bunker",
+        "region": "doyzland",
         "type": "bunker",
         "lat": 51.2603,
         "lon": 7.1634,
@@ -1141,6 +1219,7 @@
     },
     {
         "name": "Neue Speicherstadt",
+        "region": "doyzland",
         "type": "bunker",
         "lat": 53.562,
         "lon": 9.981,
@@ -1156,6 +1235,7 @@
     },
     {
         "name": "Bunker Lybekk",
+        "region": "doyzland",
         "type": "bunker",
         "lat": 53.870694368758,
         "lon": 10.700767927541,
@@ -1170,6 +1250,7 @@
     },
     {
         "name": "Orguudoos Höllentor",
+        "region": "doyzland",
         "type": "bunker",
         "lat": 51.511389,
         "lon": 7.466389,
@@ -1185,6 +1266,7 @@
     },
     {
         "name": "Bunker Tysburk",
+        "region": "doyzland",
         "type": "bunker",
         "lat": 51.433438,
         "lon": 6.766144,
@@ -1200,6 +1282,7 @@
     },
     {
         "name": "Bunker bei Laabsisch",
+        "region": "doyzland",
         "type": "bunker",
         "lat": 51.37,
         "lon": 12.31,
@@ -1214,6 +1297,7 @@
     },
     {
         "name": "Bryssels",
+        "region": "beljeq",
         "aliases": ["Brüssel"],
         "type": "ruin",
         "lat": 50.843333,
@@ -1229,6 +1313,7 @@
     },
     {
         "name": "Antwerpen",
+        "region": "beljeq",
         "type": "ruin",
         "lat": 51.216667,
         "lon": 4.4,
@@ -1243,6 +1328,7 @@
     },
     {
         "name": "Moong",
+        "region": "beljeq",
         "aliases": ["Mons"],
         "type": "city",
         "lat": 50.453333,
@@ -1259,6 +1345,7 @@
     },
     {
         "name": "Milans Bunker",
+        "region": "beljeq",
         "type": "bunker",
         "lat": 50.464464,
         "lon": 4.0544,
@@ -1273,6 +1360,7 @@
     },
     {
         "name": "Parii",
+        "region": "fraace",
         "aliases": ["Parii (Stadt)", "Parii (Taratzen-Welt)", "Paris"],
         "type": "ruin",
         "lat": 48.856667,
@@ -1288,6 +1376,7 @@
     },
     {
         "name": "Caalaj",
+        "region": "fraace",
         "aliases": ["Calais"],
         "type": "city",
         "lat": 50.9475,
@@ -1303,6 +1392,7 @@
     },
     {
         "name": "Liion",
+        "region": "fraace",
         "aliases": ["Lyon"],
         "type": "city",
         "lat": 45.758889,
@@ -1319,6 +1409,7 @@
     },
     {
         "name": "Marseii",
+        "region": "fraace",
         "aliases": ["Marseille"],
         "type": "city",
         "lat": 43.296667,
@@ -1334,6 +1425,7 @@
     },
     {
         "name": "Bordoo",
+        "region": "fraace",
         "aliases": ["Bordeaux"],
         "type": "city",
         "lat": 44.837778,
@@ -1349,6 +1441,7 @@
     },
     {
         "name": "Noont",
+        "region": "fraace",
         "aliases": ["Nantes"],
         "type": "city",
         "lat": 47.217222,
@@ -1364,6 +1457,7 @@
     },
     {
         "name": "Toluu",
+        "region": "fraace",
         "aliases": ["Toulouse"],
         "type": "city",
         "lat": 43.604444,
@@ -1379,6 +1473,7 @@
     },
     {
         "name": "Straßburg",
+        "region": "fraace",
         "aliases": ["Strasbourg"],
         "type": "ruin",
         "lat": 48.583333,
@@ -1394,6 +1489,7 @@
     },
     {
         "name": "Le Havre",
+        "region": "fraace",
         "aliases": null,
         "type": "ruin",
         "lat": 49.493889,
@@ -1410,6 +1506,7 @@
     },
     {
         "name": "Toulon",
+        "region": "fraace",
         "aliases": null,
         "type": "city",
         "lat": 43.125,
@@ -1425,6 +1522,7 @@
     },
     {
         "name": "Dunkerque",
+        "region": "fraace",
         "aliases": ["Dünkirchen"],
         "type": "city",
         "lat": 51.037778,
@@ -1440,6 +1538,7 @@
     },
     {
         "name": "Grenoble",
+        "region": "fraace",
         "aliases": null,
         "type": "city",
         "lat": 45.186944,
@@ -1455,6 +1554,7 @@
     },
     {
         "name": "Mühlhausen",
+        "region": "fraace",
         "aliases": ["Mulhouse"],
         "type": "ruin",
         "lat": 47.75,
@@ -1470,6 +1570,7 @@
     },
     {
         "name": "Dijon",
+        "region": "fraace",
         "aliases": null,
         "type": "city",
         "lat": 47.322222,
@@ -1485,6 +1586,7 @@
     },
     {
         "name": "Niec",
+        "region": "fraace",
         "aliases": ["Nizza", "Nice"],
         "type": "history",
         "lat": 43.7045,
@@ -1500,6 +1602,7 @@
     },
     {
         "name": "Bunker Le Havre",
+        "region": "fraace",
         "aliases": ["Community Le Havre"],
         "type": "bunker",
         "lat": 49.498889,
@@ -1515,6 +1618,7 @@
     },
     {
         "name": "St. Genis Laval",
+        "region": "fraace",
         "aliases": ["Saint-Genis-Laval"],
         "type": "tech",
         "lat": 45.696111,
@@ -1530,6 +1634,7 @@
     },
     {
         "name": "Landán",
+        "region": "britana",
         "aliases": ["London", "London (Apokalypse-2012-Welt)"],
         "type": "ruin",
         "lat": 51.5108,
@@ -1546,6 +1651,7 @@
     },
     {
         "name": "Plymeth",
+        "region": "britana",
         "aliases": ["Plymouth"],
         "type": "city",
         "lat": 50.3719,
@@ -1562,6 +1668,7 @@
     },
     {
         "name": "Caadiff",
+        "region": "britana",
         "aliases": ["Cardiff"],
         "type": "city",
         "lat": 51.481667,
@@ -1577,6 +1684,7 @@
     },
     {
         "name": "Birmingham",
+        "region": "britana",
         "type": "ruin",
         "lat": 52.4829,
         "lon": -1.8936,
@@ -1592,6 +1700,7 @@
     },
     {
         "name": "Leeds",
+        "region": "britana",
         "type": "ruin",
         "lat": 53.799722,
         "lon": -1.549167,
@@ -1607,6 +1716,7 @@
     },
     {
         "name": "Newcastle",
+        "region": "britana",
         "type": "ruin",
         "lat": 54.978333,
         "lon": -1.617778,
@@ -1621,6 +1731,7 @@
     },
     {
         "name": "Salbuur",
+        "region": "britana",
         "aliases": ["Salisbury", "Saalsburri"],
         "type": "ruin",
         "lat": 51.068611,
@@ -1637,6 +1748,7 @@
     },
     {
         "name": "Saamton",
+        "region": "britana",
         "aliases": ["Southampton"],
         "type": "ruin",
         "lat": 50.9069,
@@ -1652,6 +1764,7 @@
     },
     {
         "name": "Bwistol",
+        "region": "britana",
         "aliases": ["Bristol"],
         "type": "ruin",
         "lat": 51.4546,
@@ -1667,6 +1780,7 @@
     },
     {
         "name": "Levapul",
+        "region": "britana",
         "aliases": ["Liverpool"],
         "type": "city",
         "lat": 53.409167,
@@ -1682,6 +1796,7 @@
     },
     {
         "name": "Scheffeld",
+        "region": "britana",
         "aliases": ["Sheffield"],
         "type": "ruin",
         "lat": 53.3824,
@@ -1697,6 +1812,7 @@
     },
     {
         "name": "Hivernal City",
+        "region": "britana",
         "aliases": ["Hivernal"],
         "type": "city",
         "lat": 52.864386503565,
@@ -1712,6 +1828,7 @@
     },
     {
         "name": "Dover",
+        "region": "britana",
         "type": "city",
         "lat": 51.129444,
         "lon": 1.308889,
@@ -1726,6 +1843,7 @@
     },
     {
         "name": "Holyhead",
+        "region": "britana",
         "type": "city",
         "lat": 53.309,
         "lon": -4.633,
@@ -1740,6 +1858,7 @@
     },
     {
         "name": "Swansea",
+        "region": "britana",
         "type": "city",
         "lat": 51.621389,
         "lon": -3.943611,
@@ -1754,6 +1873,7 @@
     },
     {
         "name": "Sainpeert",
+        "region": "britana",
         "aliases": ["St. Peter Port"],
         "type": "city",
         "lat": 49.455,
@@ -1771,6 +1891,7 @@
     },
     {
         "name": "Folkestone",
+        "region": "britana",
         "type": "ruin",
         "lat": 51.081389,
         "lon": 1.169444,
@@ -1785,6 +1906,7 @@
     },
     {
         "name": "Chatham",
+        "region": "britana",
         "type": "city",
         "lat": 51.38,
         "lon": 0.520833,
@@ -1799,6 +1921,7 @@
     },
     {
         "name": "Canterbury",
+        "region": "britana",
         "type": "ruin",
         "lat": 51.280278,
         "lon": 1.078889,
@@ -1813,6 +1936,7 @@
     },
     {
         "name": "Brighton",
+        "region": "britana",
         "type": "ruin",
         "lat": 50.824167,
         "lon": -0.133889,
@@ -1827,6 +1951,7 @@
     },
     {
         "name": "Portsmouth",
+        "region": "britana",
         "type": "city",
         "lat": 50.805833333333,
         "lon": -1.0872222222222,
@@ -1841,6 +1966,7 @@
     },
     {
         "name": "Falmouth",
+        "region": "britana",
         "type": "history",
         "lat": 50.1525,
         "lon": -5.066389,
@@ -1855,6 +1981,7 @@
     },
     {
         "name": "Bedford",
+        "region": "britana",
         "type": "history",
         "lat": 52.136111,
         "lon": -0.466667,
@@ -1869,6 +1996,7 @@
     },
     {
         "name": "Luton",
+        "region": "britana",
         "type": "ruin",
         "lat": 51.878889,
         "lon": -0.42,
@@ -1883,6 +2011,7 @@
     },
     {
         "name": "Oxford",
+        "region": "britana",
         "type": "city",
         "lat": 51.752,
         "lon": -1.257778,
@@ -1897,6 +2026,7 @@
     },
     {
         "name": "Newark",
+        "region": "britana",
         "type": "ruin",
         "lat": 53.076389,
         "lon": -0.809444,
@@ -1911,6 +2041,7 @@
     },
     {
         "name": "Lowestowt",
+        "region": "britana",
         "aliases": ["Lowestoft"],
         "type": "city",
         "lat": 52.481111,
@@ -1926,6 +2057,7 @@
     },
     {
         "name": "Cheltenham",
+        "region": "britana",
         "type": "ruin",
         "lat": 51.899444,
         "lon": -2.078333,
@@ -1940,6 +2072,7 @@
     },
     {
         "name": "Swindon",
+        "region": "britana",
         "type": "ruin",
         "lat": 51.555833,
         "lon": -1.779722,
@@ -1954,6 +2087,7 @@
     },
     {
         "name": "Ramsgate",
+        "region": "britana",
         "type": "ruin",
         "lat": 51.335833,
         "lon": 1.416111,
@@ -1968,6 +2102,7 @@
     },
     {
         "name": "Amees",
+        "region": "britana",
         "aliases": ["Amesbury"],
         "type": "city",
         "lat": 51.175,
@@ -1984,6 +2119,7 @@
     },
     {
         "name": "Basingsloke",
+        "region": "britana",
         "aliases": ["Basingstoke"],
         "type": "city",
         "lat": 51.266667,
@@ -1999,6 +2135,7 @@
     },
     {
         "name": "Bath",
+        "region": "britana",
         "type": "city",
         "lat": 51.381111,
         "lon": -2.359,
@@ -2013,6 +2150,7 @@
     },
     {
         "name": "Farnham",
+        "region": "britana",
         "type": "ruin",
         "lat": 51.215,
         "lon": -0.799,
@@ -2027,6 +2165,7 @@
     },
     {
         "name": "Sidemouth",
+        "region": "britana",
         "aliases": ["Sidmouth"],
         "type": "city",
         "lat": 50.680099,
@@ -2042,6 +2181,7 @@
     },
     {
         "name": "Yeovil",
+        "region": "britana",
         "type": "city",
         "lat": 50.9421,
         "lon": -2.6336,
@@ -2056,6 +2196,7 @@
     },
     {
         "name": "Waatfoord",
+        "region": "britana",
         "aliases": ["Watford"],
         "type": "city",
         "lat": 51.655278,
@@ -2071,6 +2212,7 @@
     },
     {
         "name": "Southend",
+        "region": "britana",
         "type": "city",
         "lat": 51.4311,
         "lon": -0.0245,
@@ -2085,6 +2227,7 @@
     },
     {
         "name": "Dorf der Technos",
+        "region": "britana",
         "type": "city",
         "lat": 49.502306058303,
         "lon": -2.5209954423045,
@@ -2099,6 +2242,7 @@
     },
     {
         "name": "Bunker London",
+        "region": "britana",
         "aliases": ["Community London"],
         "type": "bunker",
         "lat": 51.499444,
@@ -2114,6 +2258,7 @@
     },
     {
         "name": "Bunker Salisbury",
+        "region": "britana",
         "aliases": ["Community Salisbury", "Stonehenge"],
         "type": "bunker",
         "lat": 51.17889,
@@ -2129,6 +2274,7 @@
     },
     {
         "name": "Bunker Leeds",
+        "region": "britana",
         "aliases": ["Community Leeds", "Wallbridge"],
         "type": "bunker",
         "lat": 53.792,
@@ -2145,6 +2291,7 @@
     },
     {
         "name": "Bunker Birmingham",
+        "region": "britana",
         "aliases": ["Community Birmingham"],
         "type": "bunker",
         "lat": 52.4829,
@@ -2161,6 +2308,7 @@
     },
     {
         "name": "Bunker Sureei",
+        "region": "britana",
         "aliases": ["Bunker Surrey"],
         "type": "bunker",
         "lat": 51.25,
@@ -2176,6 +2324,7 @@
     },
     {
         "name": "Subplymouth I",
+        "region": "britana",
         "type": "bunker",
         "lat": 50.378,
         "lon": -4.143,
@@ -2191,6 +2340,7 @@
     },
     {
         "name": "Subplymouth II",
+        "region": "britana",
         "type": "bunker",
         "lat": 50.4,
         "lon": -4.1,
@@ -2205,6 +2355,7 @@
     },
     {
         "name": "Vernon",
+        "region": "sea",
         "type": "hydrit",
         "lat": 53.743833,
         "lon": 1.840217,
@@ -2219,6 +2370,7 @@
     },
     {
         "name": "Hykton",
+        "region": "sea",
         "type": "hydrit",
         "lat": 38.568567,
         "lon": -74.836117,
@@ -2233,6 +2385,7 @@
     },
     {
         "name": "Borna",
+        "region": "sea",
         "type": "hydrit",
         "lat": 60.2727524,
         "lon": -6.6111323,
@@ -2247,6 +2400,7 @@
     },
     {
         "name": "Kolay",
+        "region": "sea",
         "type": "hydrit",
         "lat": -35.4117361,
         "lon": 21.3218501,
@@ -2261,6 +2415,7 @@
     },
     {
         "name": "Esh’gathra",
+        "region": "sea",
         "aliases": ["Esh'gathra"],
         "type": "hydrit",
         "lat": 29.6188146,
@@ -2276,6 +2431,7 @@
     },
     {
         "name": "Neu-Martok’shimre",
+        "region": "sea",
         "aliases": ["Neu-Martok'shimre"],
         "type": "hydrit",
         "lat": 38.002656,
@@ -2291,6 +2447,7 @@
     },
     {
         "name": "Neu-Drytor",
+        "region": "sea",
         "type": "hydrit",
         "lat": 25.04375,
         "lon": -45.71458,
@@ -2305,6 +2462,7 @@
     },
     {
         "name": "Ylltha",
+        "region": "sea",
         "type": "hydrit",
         "lat": 36.4,
         "lon": -75.63,
@@ -2319,6 +2477,7 @@
     },
     {
         "name": "Drytor",
+        "region": "sea",
         "aliases": ["Drytor (Stadt)"],
         "type": "abandoned",
         "lat": 39.121533,
@@ -2334,6 +2493,7 @@
     },
     {
         "name": "Dykan",
+        "region": "sea",
         "type": "abandoned",
         "lat": 29,
         "lon": -61,
@@ -2348,6 +2508,7 @@
     },
     {
         "name": "En’jak",
+        "region": "sea",
         "aliases": ["En'jak"],
         "type": "station",
         "lat": 51.4348361,
@@ -2363,6 +2524,7 @@
     },
     {
         "name": "Amerdaam",
+        "region": "world",
         "type": "water",
         "lat": 52.370197,
         "lon": 4.890444,
@@ -2377,6 +2539,7 @@
     },
     {
         "name": "Nuu’ork",
+        "region": "world",
         "aliases": ["Nuu'ork", "New York", "Manhattan", "Harlem", "Brooklyn"],
         "type": "ruin",
         "lat": 40.712778,
@@ -2392,6 +2555,7 @@
     },
     {
         "name": "Bunker der Keloids",
+        "region": "world",
         "type": "bunker",
         "lat": 38.873,
         "lon": -74.15,
@@ -2406,6 +2570,7 @@
     },
     {
         "name": "Kingston",
+        "region": "world",
         "aliases": ["Kingston (Jamaika)"],
         "nearby": ["Harbour View", "Hütten der Rastaffs"],
         "type": "city",
@@ -2422,6 +2587,7 @@
     },
     {
         "name": "Harbour View",
+        "region": "world",
         "type": "ruin",
         "lat": 17.95,
         "lon": -76.71667,
@@ -2436,6 +2602,7 @@
     },
     {
         "name": "Port-au-Prince",
+        "region": "world",
         "type": "ruin",
         "lat": 18.594444,
         "lon": -72.307222,
@@ -2450,6 +2617,7 @@
     },
     {
         "name": "Ponce",
+        "region": "world",
         "type": "ruin",
         "lat": 18.016667,
         "lon": -66.6,
@@ -2464,6 +2632,7 @@
     },
     {
         "name": "San Juan",
+        "region": "world",
         "type": "ruin",
         "lat": 18.451667,
         "lon": -66.068889,
@@ -2478,6 +2647,7 @@
     },
     {
         "name": "Timbafolls",
+        "region": "world",
         "type": "city",
         "lat": 47.100045,
         "lon": -52.756348,
@@ -2492,6 +2662,7 @@
     },
     {
         "name": "Thul’reygavee",
+        "region": "world",
         "aliases": ["Thul'reygavee", "Reykjavík"],
         "type": "ruin",
         "lat": 64.15,
@@ -2507,6 +2678,7 @@
     },
     {
         "name": "Lager der Izekos",
+        "region": "world",
         "type": "city",
         "lat": 63.87334,
         "lon": -22.54944,
@@ -2521,6 +2693,7 @@
     },
     {
         "name": "Frederikshåb",
+        "region": "world",
         "type": "ruin",
         "lat": 61.995556,
         "lon": -49.663611,
@@ -2535,6 +2708,7 @@
     },
     {
         "name": "Corkaich",
+        "region": "world",
         "aliases": ["Cork"],
         "type": "city",
         "lat": 51.897222,
@@ -2550,6 +2724,7 @@
     },
     {
         "name": "Leeinch",
+        "region": "world",
         "type": "history",
         "lat": 52.932222,
         "lon": -9.344167,
@@ -2564,6 +2739,7 @@
     },
     {
         "name": "Früheres Inseldorf",
+        "region": "world",
         "type": "history",
         "lat": 27.676,
         "lon": -18.022,
@@ -2578,6 +2754,7 @@
     },
     {
         "name": "Porterazz",
+        "region": "world",
         "type": "city",
         "lat": -0.034,
         "lon": -47.77,
@@ -2592,6 +2769,7 @@
     },
     {
         "name": "Gezzalupe",
+        "region": "world",
         "type": "city",
         "lat": 0.0196408,
         "lon": -50.7015918,
@@ -2606,6 +2784,7 @@
     },
     {
         "name": "Mourascol",
+        "region": "world",
         "type": "city",
         "lat": 0.1993848,
         "lon": -50.7824162,
@@ -2620,6 +2799,7 @@
     },
     {
         "name": "Kobenhachen",
+        "region": "world",
         "aliases": ["Kopenhagen"],
         "nearby": ["Bunker Kopenhagen"],
         "type": "city",
@@ -2636,6 +2816,7 @@
     },
     {
         "name": "Bunker Kopenhagen",
+        "region": "world",
         "aliases": ["Community Kopenhagen"],
         "type": "bunker",
         "lat": 55.675706,
@@ -2652,6 +2833,7 @@
     },
     {
         "name": "Smörebröd",
+        "region": "world",
         "type": "city",
         "lat": 55.6491386,
         "lon": 12.0792815,
@@ -2666,6 +2848,7 @@
     },
     {
         "name": "Helsingor",
+        "region": "world",
         "type": "ruin",
         "lat": 56.036111,
         "lon": 12.613611,
@@ -2680,6 +2863,7 @@
     },
     {
         "name": "Fischerdorf",
+        "region": "world",
         "type": "city",
         "lat": 55.426,
         "lon": 11.44,
@@ -2694,6 +2878,7 @@
     },
     {
         "name": "Göteborg",
+        "region": "sveedi",
         "type": "ruin",
         "lat": 57.706111,
         "lon": 11.953611,
@@ -2708,6 +2893,7 @@
     },
     {
         "name": "Malmee",
+        "region": "sveedi",
         "aliases": ["Malmö"],
         "type": "city",
         "lat": 55.6025,
@@ -2717,12 +2903,14 @@
         "width": 79,
         "category": "Stadt",
         "heading": "Gegenüber von Kobenhachen",
+        "fogText": {"requires": "world", "heading": "Am Öresund"},
         "description": "Zwischen den Häusern liegen Trümmer und Autowracks. 2545 standen hier noch der Turning Torso und die Lokiraaburg im früheren Messezentrum.",
         "source": "MX 367 und HC 24",
         "url": "https://de.maddraxikon.com/index.php?title=Malmee&oldid=124348"
     },
     {
         "name": "Lankroona",
+        "region": "sveedi",
         "type": "history",
         "lat": 55.870833,
         "lon": 12.83,
@@ -2737,6 +2925,7 @@
     },
     {
         "name": "Kalskroona",
+        "region": "sveedi",
         "aliases": ["Karlskrona"],
         "nearby": ["Erdhütte des Feuerrohrpriesters"],
         "type": "ruin",
@@ -2753,6 +2942,7 @@
     },
     {
         "name": "Erdhütte des Feuerrohrpriesters",
+        "region": "sveedi",
         "aliases": ["Bunker Kalskroona"],
         "type": "bunker",
         "lat": 56.1873253,
@@ -2769,6 +2959,7 @@
     },
     {
         "name": "Rønne",
+        "region": "world",
         "type": "ruin",
         "lat": 55.100833,
         "lon": 14.706667,
@@ -2783,6 +2974,7 @@
     },
     {
         "name": "Gudhjem",
+        "region": "world",
         "aliases": ["Dorf der Lauscher"],
         "type": "city",
         "lat": 55.213,
@@ -2798,6 +2990,7 @@
     },
     {
         "name": "Dorf am Palast",
+        "region": "sveedi",
         "nearby": ["Raalfs Dorf"],
         "type": "city",
         "lat": 56.05,
@@ -2813,6 +3006,7 @@
     },
     {
         "name": "Raalfs Dorf",
+        "region": "sveedi",
         "type": "city",
         "lat": 56.074,
         "lon": 15.53,
@@ -2827,6 +3021,7 @@
     },
     {
         "name": "Dorf an der Landzunge",
+        "region": "sveedi",
         "nearby": ["Befestigte Hauptsiedlung"],
         "type": "city",
         "lat": 55.954,
@@ -2842,6 +3037,7 @@
     },
     {
         "name": "Befestigte Hauptsiedlung",
+        "region": "sveedi",
         "type": "city",
         "lat": 56.0138,
         "lon": 15.643,
@@ -2856,6 +3052,7 @@
     },
     {
         "name": "Stockholm",
+        "region": "sveedi",
         "type": "city",
         "lat": 59.325,
         "lon": 18.070833,
@@ -2864,12 +3061,14 @@
         "width": 106,
         "category": "Stadt",
         "heading": "Funkkontakt nach Landán",
+        "fogText": {"requires": "britana", "heading": "Funkkontakt im Eis", "description": "Das Eis hatte die Stadt schon um 2103 erreicht. Noch 2516 gab es gelegentlichen Funkkontakt mit einer Gemeinschaft in Stockholm."},
         "description": "Im Jahr 2516 erreichte die Community von London gelegentlich eine Gemeinschaft in Stockholm über Funk. Das Eis hatte die Stadt schon um 2103 erreicht.",
         "source": "MX 18 und HC 24",
         "url": "https://de.maddraxikon.com/index.php?title=Stockholm&oldid=124349"
     },
     {
         "name": "Upsalaa",
+        "region": "sveedi",
         "aliases": ["Uppsala"],
         "nearby": ["Gustaavs-Bunker"],
         "type": "city",
@@ -2881,11 +3080,13 @@
         "category": "Stadt",
         "heading": "Die Stadt des Bunkerrats",
         "description": "Im Westen der Stadt liegt der Gustaavs-Bunker. Hier begann Anastaasas Weg nach Beelinn, wo sie später die Amazonen anführte.",
+        "fogText": {"requires": "doyzland", "description": "Im Westen der Stadt liegt der Gustaavs-Bunker. Von hier aus brach Anastaasa nach Süden auf."},
         "source": "MX 367",
         "url": "https://de.maddraxikon.com/index.php?title=Upsalaa&oldid=124350"
     },
     {
         "name": "Gustaavs-Bunker",
+        "region": "sveedi",
         "type": "bunker",
         "lat": 59.8556295,
         "lon": 17.5827778,
@@ -2895,11 +3096,13 @@
         "category": "Bunker",
         "heading": "Anastaasas Verbannung",
         "description": "Um 2532 verwies der Bunkerrat Anastaasa aus dem Schutzraum. Sie wanderte nach Süden und erreichte im Jahr darauf Beelinn.",
+        "fogText": {"requires": "doyzland", "description": "Um 2532 verwies der Bunkerrat Anastaasa aus dem Schutzraum. Sie wanderte nach Süden."},
         "source": "MX 367",
         "url": "https://de.maddraxikon.com/index.php?title=Gustaavs-Bunker&oldid=109271"
     },
     {
         "name": "Bunker Marsh Island",
+        "region": "world",
         "type": "bunker",
         "lat": 29.553,
         "lon": -91.852,
@@ -2914,6 +3117,7 @@
     },
     {
         "name": "Bunker Canaral",
+        "region": "world",
         "type": "bunker",
         "lat": 28.519,
         "lon": -80.571,
@@ -2928,6 +3132,7 @@
     },
     {
         "name": "Hütten der Rastaffs",
+        "region": "world",
         "type": "city",
         "lat": 18.0085,
         "lon": -76.7365,

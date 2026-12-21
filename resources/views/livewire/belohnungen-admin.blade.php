@@ -43,6 +43,18 @@
                     </div>
                 </x-ui.panel>
 
+                <x-ui.panel title="Maddraxiversum · Länderpreise" class="mb-6">
+                    <p class="mb-3 text-sm">Preisänderungen gelten für neue Käufe auf der Karte und unter Belohnungen.</p>
+                    <div class="flex flex-wrap gap-2">
+                        @foreach($this->rewards->whereIn('slug', array_slice(\App\Services\MaddraxiversumAccess::slugs(), 1)) as $country)
+                            <button type="button" class="btn btn-outline btn-sm h-auto min-h-10"
+                                wire:click="openEditReward({{ $country->id }})">
+                                {{ $country->title }} · {{ $country->cost_baxx }} Baxx{{ $country->is_active ? '' : ' (inaktiv)' }}
+                            </button>
+                        @endforeach
+                    </div>
+                </x-ui.panel>
+
                 <div class="flex justify-end mb-4">
                     <x-button label="Neue Belohnung" icon="o-plus" class="btn-primary" wire:click="openCreateReward" />
                 </div>

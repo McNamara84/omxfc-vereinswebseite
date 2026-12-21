@@ -104,7 +104,7 @@ export function mountMapPlaces(root, map, cityToggle, signal, fog = true) {
 
     function showYear(year) {
         const entry = selected.history?.[year] ?? selected;
-        const fields = { ...entry, note: selected.history ? 'Die Grundkarte bleibt auf dem Stand 2556.' : entry.note };
+        const fields = { ...entry, ...(fog && entry.fogText), note: selected.history ? 'Die Grundkarte bleibt auf dem Stand 2556.' : entry.note };
         for (const field of card.querySelectorAll('[data-place-field]')) {
             field.textContent = fields[field.dataset.placeField] ?? '';
         }
@@ -294,6 +294,10 @@ export function mountMapPlaces(root, map, cityToggle, signal, fog = true) {
     render();
     return {
         replaces: name => byName.has(name) || aliases.has(name) || replaced.has(name),
-        setFog(active) { fog = active; render(); },
+        setFog(active) {
+            fog = active;
+            render();
+            if (selected?.fogText) showYear('2556');
+        },
     };
 }

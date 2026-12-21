@@ -2,8 +2,10 @@
 
 namespace App\Livewire;
 
+use App\Enums\Role;
 use App\Models\Reward;
 use App\Services\BildersucheAccessService;
+use App\Services\MaddraxiversumAccess;
 use App\Services\ReviewBaxxService;
 use App\Services\RewardService;
 use Illuminate\Database\Eloquent\Builder;
@@ -68,6 +70,7 @@ class BelohnungenIndex extends Component
         $user = Auth::user();
         $rewardService = app(RewardService::class);
         $unlockedRewardSlugs = $rewardService->getUnlockedRewardSlugs($user);
+        $map = new MaddraxiversumAccess($user, $unlockedRewardSlugs);
         $walletAvailableBaxx = $this->hasAvailableWallet ? $this->availableBaxx : null;
 
         $query = $this->visibleRewardsQuery()->orderBy('sort_order')->orderBy('cost_baxx');
@@ -76,9 +79,11 @@ class BelohnungenIndex extends Component
             $query->byCategory($this->categoryFilter);
         }
 
-        $rewards = $query->get()->map(function (Reward $reward) use ($unlockedRewardSlugs, $walletAvailableBaxx, $user) {
+        $rewards = $query->get()->map(function (Reward $reward) use ($unlockedRewardSlugs, $walletAvailableBaxx, $user, $map) {
+            $mapOrder = array_search($reward->slug, MaddraxiversumAccess::slugs(), true);
+            $honorary = $mapOrder === 0 && $map->honorary;
             $agAccess = $reward->slug === 'bildersuche' && app(BildersucheAccessService::class)->isAgMember($user);
-            $purchased = $agAccess || in_array($reward->slug, $unlockedRewardSlugs, true);
+            $purchased = $agAccess || $honorary || in_array($reward->slug, $unlockedRewardSlugs, true);
             $canAfford = $walletAvailableBaxx !== null && $walletAvailableBaxx >= $reward->cost_baxx;
             $missingBaxx = $walletAvailableBaxx !== null && ! $canAfford
                 ? $reward->cost_baxx - $walletAvailableBaxx
@@ -91,6 +96,9 @@ class BelohnungenIndex extends Component
                 'category' => $reward->category,
                 'cost_baxx' => $reward->cost_baxx,
                 'purchased' => $purchased,
+                'map_order' => $mapOrder,
+                'honorary' => $honorary,
+                'requires_map' => $mapOrder !== false && $mapOrder > 0 && ! $map->hasAccess,
                 'ag_access' => $agAccess,
                 'feature_url' => $reward->slug === 'bildersuche' && $purchased ? route('bildersuche.index') : null,
                 'can_afford' => $canAfford,
@@ -122,7 +130,16 @@ class BelohnungenIndex extends Component
 
     private function visibleRewardsQuery(): Builder
     {
-        $query = Reward::active();
+        // Bereits gekaufte Karteninhalte bleiben auch bei einem Verkaufsstopp sichtbar.
+        $query = Reward::query()->where(function (Builder $query) {
+            $query->active()->orWhere(function (Builder $query) {
+                $query->whereIn('slug', MaddraxiversumAccess::slugs())
+                    ->whereHas('activePurchases', fn ($purchases) => $purchases->where('user_id', Auth::id()));
+            });
+            if (Auth::user()->mitgliederTeamRole() === Role::Ehrenmitglied) {
+                $query->orWhere('slug', MaddraxiversumAccess::BASE);
+            }
+        });
         if (! config('bildersuche.enabled') || ! app(BildersucheAccessService::class)->isEligible(Auth::user())) {
             $query->where('slug', '!=', 'bildersuche');
         }
@@ -136,14 +153,17 @@ class BelohnungenIndex extends Component
         return app(ReviewBaxxService::class)->getMemberConfiguration();
     }
 
-    public function purchase(int $rewardId): void
+    public function purchase(int $rewardId, ?int $confirmedCost = null): void
     {
         $reward = Reward::findOrFail($rewardId);
         $service = app(RewardService::class);
 
         try {
-            $service->purchaseReward(Auth::user(), $reward);
-            $this->dispatch('toast', type: 'success', title: e($reward->title).' freigeschaltet!', description: "{$reward->cost_baxx} Baxx wurden abgezogen.");
+            if ($confirmedCost === null && in_array($reward->slug, MaddraxiversumAccess::slugs(), true)) {
+                throw ValidationException::withMessages(['reward' => 'Bitte bestätige zuerst den angezeigten Preis.']);
+            }
+            $purchase = $service->purchaseReward(Auth::user(), $reward, $confirmedCost);
+            $this->dispatch('toast', type: 'success', title: e($reward->title).' freigeschaltet!', description: "{$purchase->cost_baxx} Baxx wurden abgezogen.");
         } catch (ValidationException $e) {
             $message = collect($e->errors())->flatten()->first();
             $this->dispatch('toast', type: 'error', title: 'Fehler', description: $message);

@@ -5,6 +5,8 @@ declare(strict_types=1);
 namespace App\Services\WebsiteFeedback;
 
 use App\Enums\Role;
+use App\Models\User;
+use App\Services\MaddraxiversumAccess;
 use Illuminate\Contracts\Encryption\DecryptException;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Crypt;
@@ -13,11 +15,14 @@ final readonly class MapFeedbackLink
 {
     public function __construct(private FeedbackRecipientResolver $recipients) {}
 
-    /** @param  array{lat: float, lng: float, zoom: int, fog: bool}  $position */
-    public function url(array $position): string
+    /**
+     * @param  array{lat: float, lng: float, zoom: int, fog: bool}  $position
+     * @param  list<string>  $countries
+     */
+    public function url(array $position, array $countries = []): string
     {
         return route('maddraxiversum.index', [
-            'review' => Crypt::encryptString(json_encode(['map_feedback' => $position], JSON_THROW_ON_ERROR)),
+            'review' => Crypt::encryptString(json_encode(['map_feedback' => $position, 'countries' => $countries], JSON_THROW_ON_ERROR)),
         ]);
     }
 
@@ -25,9 +30,9 @@ final readonly class MapFeedbackLink
      * Auch Kacheln und Kataloge prüfen den Link und die aktuelle Rolle.
      * Der Aufruf schaltet weder die Belohnung noch andere Tabs frei.
      *
-     * @return array{lat: float, lng: float, zoom: int, fog: bool}|null
+     * @return array{position: array{lat: float, lng: float, zoom: int, fog: bool}, countries: list<string>}|null
      */
-    public function position(Request $request): ?array
+    public function review(Request $request): ?array
     {
         $token = $request->query('review');
         if ($token === null) {
@@ -35,19 +40,46 @@ final readonly class MapFeedbackLink
         }
 
         $user = $request->user();
-        abort_unless(is_string($token) && $this->recipients->canReview($user), 403);
+        if (! is_string($token) || ! $user instanceof User || ! $this->recipients->canReview($user)) {
+            abort(403);
+        }
         try {
-            $position = json_decode(Crypt::decryptString($token), true)['map_feedback'] ?? null;
+            $payload = json_decode(Crypt::decryptString($token), true);
         } catch (DecryptException) {
             abort(403);
         }
 
-        abort_unless(is_array($position) && isset($position['lat'], $position['lng'], $position['zoom'], $position['fog']), 403);
-        // Der Vorstand darf die Position prüfen, aber keine Weltkartendaten abrufen.
-        if ($user->mitgliederTeamRole() !== Role::Admin) {
-            $position['fog'] = true;
+        if (! is_array($payload) || ! is_array($payload['map_feedback'] ?? null)) {
+            abort(403);
+        }
+        $position = $payload['map_feedback'];
+        if (! is_numeric($position['lat'] ?? null) || ! is_numeric($position['lng'] ?? null)
+            || ! is_int($position['zoom'] ?? null) || ! is_bool($position['fog'] ?? null)) {
+            abort(403);
         }
 
-        return $position;
+        // Ältere Links enthalten nur die Position und zeigen das Startgebiet.
+        $selection = array_key_exists('countries', $payload) ? $payload['countries'] : [];
+        if (! is_array($selection) || ! array_is_list($selection)) {
+            abort(403);
+        }
+        $countries = [];
+        foreach ($selection as $key) {
+            if (! is_string($key) || ! isset(MaddraxiversumAccess::COUNTRIES[$key])) {
+                abort(403);
+            }
+            $countries[] = $key;
+        }
+
+        return [
+            'position' => [
+                'lat' => (float) $position['lat'],
+                'lng' => (float) $position['lng'],
+                'zoom' => $position['zoom'],
+                // Der Vorstand darf die Position prüfen, aber keine Weltkartendaten abrufen.
+                'fog' => $position['fog'] || $user->mitgliederTeamRole() !== Role::Admin,
+            ],
+            'countries' => $countries,
+        ];
     }
 }

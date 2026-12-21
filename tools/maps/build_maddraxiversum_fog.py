@@ -1,0 +1,146 @@
+"""Build the private land cutouts for the 2556 sea polygons.
+
+Usage: python tools/maps/build_maddraxiversum_fog.py <directory of the 2556 map sources>
+Dependencies: numpy, rasterio, shapely 2, scipy. No network or original rasters at runtime.
+"""
+import json
+import hashlib
+import sys
+import zlib
+from pathlib import Path
+
+import numpy as np
+from rasterio.features import shapes, rasterize
+from rasterio.transform import from_origin
+from scipy import ndimage
+from shapely import prepare, union_all
+from shapely.affinity import scale
+from shapely.geometry import Point, Polygon, box, shape
+
+
+ROOT = Path(__file__).resolve().parents[2] / "resources/maps/maddraxiversum"
+SOURCES = Path(sys.argv[1])
+RES = 240  # ETOPO, 15 arc seconds
+
+
+def load(path):
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def rings(geometry):
+    if geometry.is_empty:
+        return
+    if isinstance(geometry, Polygon):
+        yield [[round(x, 6), round(y, 6)] for x, y in list(geometry.exterior.coords)[:-1]]
+    elif hasattr(geometry, "geoms"):
+        for part in geometry.geoms:
+            yield from rings(part)
+
+
+def write(name, entries):
+    with (ROOT / "fog" / name).open("w", encoding="utf-8", newline="\n") as out:
+        out.write("{\n")
+        out.write(",\n".join(f'"{key}":' + json.dumps(points, separators=(",", ":"))
+                             for key, points in entries.items()))
+        out.write("\n}\n")
+
+
+def grid(data, origin_x, origin_y, x, y, width):
+    u, v = (x - origin_x) * RES, (origin_y - y) * RES
+    return data[v:v + width, u:u + width]
+
+
+def write_coasts(land):
+    chunks = {}
+    for key, ring in land.items():
+        group = ",".join(key.split(",")[:2]) if "," in key else "details"
+        xs, ys = zip(*ring)
+        chunks.setdefault(group, []).append([min(xs), min(ys), max(xs), max(ys), ring])
+    index = []
+    with (ROOT / "fog/coasts.bin").open("wb") as stream:
+        for records in chunks.values():
+            west, south, east, north, _ = zip(*records)
+            data = zlib.compress(json.dumps(records, separators=(",", ":")).encode(), level=9)
+            index.append([min(west), min(south), max(east), max(north),
+                          stream.tell(), len(data), hashlib.sha256(data).hexdigest()])
+            stream.write(data)
+    with (ROOT / "fog/coasts.json").open("w", encoding="utf-8", newline="\n") as out:
+        out.write("[\n" + ",\n".join(map(json.dumps, index)) + "\n]\n")
+
+
+def main():
+    (ROOT / "fog").mkdir(exist_ok=True)
+    sea = union_all([Polygon(points) for name in ("atlantik", "aermelkanal", "nordsee", "ostsee")
+                     for points in load(ROOT / f"{name}.json").values()]).buffer(.015)
+    prepare(sea)
+    # The adjusted Atlantic DEM already excludes depressions disconnected from the sea.
+    atlantic = np.memmap(SOURCES / "atlantik-raster/adjusted.bin", "<i2", "r", shape=(32400, 32400))
+    north = np.memmap(SOURCES / "nordsee-wet.raw", "u1", "r", shape=(4080, 5280))
+    baltic = np.memmap(SOURCES / "ostsee-wet.raw", "u1", "r", shape=(4560, 7200))
+    islands = [Polygon(i["poly"]) for i in load(SOURCES / "ostsee-inseln.json")]
+    assert len(islands) == 14  # Eluu is separate from the Thirteen.
+    sweden = next(shape(f["geometry"]) for f in load(SOURCES / "suizza-admin.geojson")["features"]
+                  if f["properties"]["ADM0_A3"] == "SWE")
+    # Match the locally adjusted shores of Lankroona and Kalskroona. Keep Eluu separate.
+    original = union_all([Polygon(p) for p in load(ROOT / "ostsee.json").values()])
+    sveedi = sweden.buffer(.016, quad_segs=2).simplify(.004).intersection(original)
+    entries = {f"Sveedi {i}": ring for i, ring in enumerate(rings(sveedi))}
+    for i, island in enumerate(islands[:13]):
+        entries[f"Schaere {i+1}"] = next(rings(island))
+    write("sveedi.json", entries)
+
+    # Keep narrow, locally restored stretches of coast covered even where the
+    # position of a town differs slightly from the original elevation sample.
+    pins = [Point(p["lon"], p["lat"]).buffer(.006, quad_segs=3)
+            for p in load(ROOT / "places.json")
+            if p["type"] not in ("hydrit", "abandoned", "station", "water")]
+    # Fictional islands added by the detail renderers after sampling the DEM.
+    # Enclose their outlines, including the uneven shore around Doggarland.
+    for lon, lat, dx, dy in [
+        (2.65, 60.84, .25, .085), (7.884, 54.182, .028, .02), (1.47, 51.466, .022, .011),
+        (-74.14, 38.88, .04, .03), (-76.30, 39.26, .015, .012), (-47.77, -.032, .01, .01),
+    ]:
+        pins.append(scale(Point(lon, lat).buffer(1), dx, dy))
+    # Local dune relief includes small Dutch, German and Danish coastal islands.
+    dunes = np.memmap(SOURCES / "nordsee-duenen.raw", "u1", "r", shape=(14400, 12000))
+    dunes = dunes.reshape(960, 15, 1200, 10).max(axis=(1, 3)) > 8
+    land = {}
+    for y in range(-55, 71, 5):
+        for x in range(-100, 31, 5):
+            if not sea.intersects(box(x, y - 5, x + 5, y)):
+                continue
+            size = 5 * RES
+            dry = grid(atlantic, -105, 75, x, y, size) > 8 if x < 30 else np.zeros((size, size), bool)
+            for data, left, top, right, bottom in [(north, -7, 64, 15, 47), (baltic, 5, 71, 35, 52)]:
+                w, n, e, s = max(x, left), min(y, top), min(x + 5, right), max(y - 5, bottom)
+                if w < e and s < n:
+                    dry[(y-n)*RES:(y-s)*RES, (w-x)*RES:(e-x)*RES] = (
+                        data[(top-n)*RES:(top-s)*RES, (w-left)*RES:(e-left)*RES] == 0)
+            if x in (0, 5) and y in (55, 60):
+                w, n, e, s = max(x, 4), min(y, 56), min(x + 5, 9), max(y - 5, 52)
+                dry[(y-n)*RES:(y-s)*RES, (w-x)*RES:(e-x)*RES] |= (
+                    dunes[(56-n)*RES:(56-s)*RES, (w-4)*RES:(e-4)*RES])
+            if not dry.any():
+                continue
+            transform = from_origin(x, y, 1 / RES, 1 / RES)
+            # Ignore inland terrain far beyond the original four sea boundaries.
+            mask = rasterize([sea.intersection(box(x, y-5, x+5, y))], out_shape=dry.shape,
+                             transform=transform, all_touched=True)
+            dry &= mask.astype(bool)
+            if not dry.any():
+                continue
+            # Close small gaps conservatively. Do not lose one-cell islands on simplification.
+            dry = ndimage.binary_fill_holes(dry)
+            polygons = [shape(poly) for poly, value in shapes(dry.astype("uint8"), mask=dry, transform=transform)]
+            for i, polygon in enumerate(polygons):
+                simplified = polygon.simplify(.002)
+                for j, ring in enumerate(rings(simplified)):
+                    land[f"{x},{y},{i},{j}"] = ring
+
+    for i, geom in enumerate(islands + [pin for pin in pins if sea.intersects(pin)]):
+        land[f"detail-{i}"] = next(rings(geom))
+    write_coasts(land)
+
+
+if __name__ == "__main__":
+    main()

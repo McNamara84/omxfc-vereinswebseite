@@ -3,6 +3,7 @@ import { MarkerClusterGroup } from 'leaflet.markercluster';
 import 'leaflet/dist/leaflet.css';
 import 'leaflet.markercluster/dist/MarkerCluster.Default.css';
 import http from './http/client';
+import { mountCountryOffers, purchaseViewport } from './maddraxiversum-countries';
 import { mountMapLabels } from './maddraxiversum-labels';
 import { mountMapJourneys } from './maddraxiversum-journeys';
 import { mountMapPlaces } from './maddraxiversum-places';
@@ -106,7 +107,11 @@ export function mountMaddraxiversum(root, { signal: parentSignal } = {}) {
     const maxZoom = Number(root.dataset.maxZoom);
     const worldZoom = Number(root.dataset.worldZoom);
     const seaZoom = Number(root.dataset.seaZoom);
-    const initial = feedbackPosition(root, maxZoom);
+    const feedback = feedbackPosition(root, maxZoom);
+    const initial = feedback ?? purchaseViewport();
+    window.addEventListener('pageshow', event => {
+        if (event.persisted) window.location.reload();
+    }, { signal });
     let fogActive = initial?.fog ?? true;
     // Beim Prüfen einer Weltposition mit Nebel bleibt der Hintergrund außerhalb der Region schwarz.
     // Die Markierung darf dort trotzdem in der Mitte des Ausschnitts liegen.
@@ -118,7 +123,7 @@ export function mountMaddraxiversum(root, { signal: parentSignal } = {}) {
 
     // Den Startausschnitt vor der ersten Kachelanfrage festlegen.
     const cityToggle = root.parentElement.querySelector('[data-maddraxiversum-cities]');
-    const wikiCityToggle = root.parentElement.querySelector('[data-maddraxiversum-wiki-cities]');
+    const wikiCityToggle = root.parentElement.querySelector('[data-maddraxiversum-wiki-cities][data-wiki-cities-url]');
     const setJourneyFog = root.dataset.journeysUrl && mountMapJourneys(root, map, cityToggle, signal, initial);
     const labelsToggle = root.parentElement.querySelector('[data-maddraxiversum-labels]');
     const setLabelFog = labelsToggle && mountMapLabels(root, map, labelsToggle, signal, fogActive);
@@ -166,14 +171,15 @@ export function mountMaddraxiversum(root, { signal: parentSignal } = {}) {
         }
     }
 
-    map.on('zoomend', updateCityVisibility);
+    if (wikiCityToggle) map.on('zoomend', updateCityVisibility);
     const scale = L.control.scale({ imperial: false, maxWidth: 120 }).addTo(map);
     function updateScale() {
         scale.getContainer().hidden = map.getZoom() <= worldZoom;
     }
     updateScale();
     map.on('zoomend', updateScale);
-    mountMapFeedback(root, map, signal, initial);
+    mountMapFeedback(root, map, signal, feedback);
+    const setCountryFog = mountCountryOffers(root, map, signal, fogActive);
     if (wikiCityToggle) {
         wikiCityToggle.checked = false;
         wikiCityToggle.addEventListener('change', () => {
@@ -188,6 +194,7 @@ export function mountMaddraxiversum(root, { signal: parentSignal } = {}) {
         fogToggle.addEventListener('change', () => {
             fogActive = fogToggle.checked;
             setLabelFog?.(fogActive);
+            setCountryFog?.(fogActive);
             map.closePopup();
             map.removeLayer(fogActive ? worldLayer : fogLayer);
             root.style.backgroundColor = fogActive ? 'black' : '';
@@ -227,7 +234,7 @@ export function mountMaddraxiversum(root, { signal: parentSignal } = {}) {
     async function loadCities() {
         loadingCities = true;
         try {
-            const response = await http.get(root.dataset.wikiCitiesUrl ?? '/maddraxikon-staedte', { signal });
+            const response = await http.get(wikiCityToggle.dataset.wikiCitiesUrl, { signal });
             if (signal.aborted) return;
             cities = response.data.query.results;
             renderCities();

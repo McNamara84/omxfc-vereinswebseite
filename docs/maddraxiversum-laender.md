@@ -1,0 +1,46 @@
+# Länder im Maddraxiversum freischalten
+
+Unter `/belohnungen` öffnet der Grundzugang für **100 Baxx** die Karte unter `/maddraxiversum`. Sichtbar sind Ittalya samt zugehörigen Inseln, die Wasserflächen der Alanta-See mit Gomex-See, Karibik, Ärmelkanal, Nordsee und Kaltem Sund sowie elf Unterwasserorte. Weitere Länder lassen sich in beliebiger Reihenfolge kaufen. Eine Übersicht der ersten Reise steht im [Zyklus Euree](plans/reiserouten/1-Euree.md).
+
+| Land | Startpreis | Zusätzliche Orte | Kennung |
+| --- | ---: | ---: | --- |
+| Suizza | 20 Baxx | 5 | `suizza` |
+| Doyzland | 50 Baxx | 55 | `doyzland` |
+| Beljeq | 10 Baxx | 4 | `beljeq` |
+| Fraace | 20 Baxx | 17 | `fraace` |
+| Britana | 50 Baxx | 46 | `britana` |
+| Sveedi und die Dreizehn Inseln | 25 Baxx | 12 | `sveedi` |
+
+## Kaufen und verwalten
+
+- Die Tabelle unter `/belohnungen` zeigt den aktuellen Preis und gegebenenfalls den Fehlbetrag. Auf der Karte öffnen die Schlösser im Nebel denselben Kauf. Bei kleinem Maßstab fasst die Karte benachbarte Angebote zusammen. Wenn die Kartensteuerung ein Land verdeckt, lässt sie sich einklappen.
+- Vor der Buchung sieht das Mitglied den Preis, den verfügbaren Betrag und das Restguthaben. Hat sich der Preis inzwischen geändert, verlangt die Oberfläche eine neue Bestätigung. Nach einem Kartenkauf werden alle Ebenen für den bisherigen Ausschnitt neu geladen.
+- Wer die Karte schon besitzt, behält den Zugang zum damaligen Kaufbetrag und startet ohne zusätzliche Länder. Ehrenmitglieder erhalten den Grundzugang über ihre Rolle im Mitglieder-Team kostenlos. Er bleibt auch in einer ausgewählten Arbeitsgruppe bestehen. Bei Verlust dieser Rolle oder Erstattung des Grundkaufs ruhen erworbene Länder bis zur erneuten Freigabe. Die Erstattung eines Landes betrifft nur dieses Land.
+- Admins können unter `/belohnungen/admin` im Bereich **Maddraxiversum · Länderpreise** jedes Angebot bearbeiten. Der Preis ist eine positive ganze Zahl in Baxx. Eine Deaktivierung stoppt neue Käufe. Der historische Kaufbetrag und bestehende Rechte bleiben erhalten. Zum Abschalten des Kartennebels brauchen Admins den regulären Grundzugang. Im Nebel gilt ihre persönliche Auswahl.
+- Beim Absenden eines Kartenfeedbacks speichert der Server die freigeschalteten Länder im verschlüsselten Link. Berechtigte Empfänger sehen bei aktivem Nebel genau diese Auswahl, unabhängig von eigenen oder späteren Käufen. Ältere Links ohne Länderliste zeigen das Startgebiet. Die Prüfansicht bietet keine Käufe an und gewährt keinen dauerhaften Zugang.
+
+## Technische Zuordnung
+
+Die [Migration](../database/migrations/2026_12_20_120000_add_maddraxiversum_countries.php) aktualisiert das Angebot `maddraxiversum` und ergänzt sechs Belohnungen mit den Slugs `maddraxiversum-<kennung>`. Die [Zugriffsprüfung](../app/Services/MaddraxiversumAccess.php) verwendet aktive Käufe unabhängig vom aktuellen Verkaufspreis. Livewire und der Kartenendpunkt `POST /maddraxiversum/laender/{country}/freischalten` verwenden den [Kaufdienst](../app/Services/RewardService.php). Er sperrt innerhalb der Transaktion zuerst das Mitglied und dann das Angebot. Der Client übermittelt den bestätigten Preis ausschließlich zum Vergleich.
+
+Die Kartenebene `ittalya` verwendet die persönliche Auswahl, die Ebene `welt` die vollständige Karte. [Orte](maddraxiversum-orte.md), [Beschriftungen](plans/maddraxiversum-beschriftungen-2556.md) sowie [Romane und Routen](maddraxiversum-reiserouten.md) werden mit derselben Freigabe geprüft. Nur Admins des Mitglieder-Teams können zusätzlich die alten Wiki-Städte einblenden. Bei den Katalogen teilen sich nur identische Gebietskombinationen einen Cache-Eintrag. Für Zoom 0 bis 6 speichert der Server fertig maskierte PNG-Kacheln für eine Woche. Der Schlüssel berücksichtigt Zoom, Kachelkoordinaten, Inhalt der Quellkachel sowie die Freischaltungen, Nebelpolygone und Küstenmaske. Bei Änderungen des Zeichenverfahrens die Schlüsselversion in `MaddraxiversumController::tile` erhöhen. Der Server prüft die Berechtigung vor jedem Abruf. Der Browser erhält private Antworten mit `no-store`.
+
+## Küstenmaske für das Kartenjahr 2556
+
+Der [Kartennebel](../app/Support/MaddraxiversumFog.php) zeichnet zuerst die bisherigen Meerespolygone, spart anschließend die Landflächen aus und fügt zuletzt Ittalya und gekaufte Länder hinzu. Die [privaten Kartendaten](../resources/maps/maddraxiversum/fog/) gehören zum Deployment. PHP mit GD und zlib reicht für die Maskierung. Das große Rasterarchiv wird nur zum Neuerzeugen benötigt.
+
+| Datei | Inhalt |
+| --- | --- |
+| `coasts.bin` | Räumlich gruppierte, mit zlib komprimierte JSON-Blöcke mit Landumrissen in der Meeresabdeckung |
+| `coasts.json` | West-, Süd-, Ost- und Nordgrenze, Byteposition, Länge und SHA-256 je Block |
+| `sveedi.json` | Landesumriss innerhalb der bisherigen Ostseemaske und die dreizehn einzeln modellierten Schären ohne Eluu |
+
+Zum Neuerzeugen dient [build_maddraxiversum_fog.py](../tools/maps/build_maddraxiversum_fog.py) mit Python, NumPy, Rasterio, SciPy und Shapely 2. Der folgende Aufruf setzt das lokale Quellarchiv der Kartenproduktion voraus.
+
+```sh
+python tools/maps/build_maddraxiversum_fog.py .tmp/erde2556
+```
+
+Der Generator verwendet das an den Meeresspiegel von +8 m angepasste Atlantikraster `atlantik-raster/adjusted.bin`, die verbundenen Wasserflächen in `nordsee-wet.raw` und `ostsee-wet.raw`, das Dünenrelief `nordsee-duenen.raw`, den schwedischen Umriss in `suizza-admin.geojson` und die Schären aus `ostsee-inseln.json`. Die Wasserverbindung folgt den jeweiligen Quellen der [Meereskarte](plans/maddraxiversum-alanta-see-2556.md). Die Auflösung des Grundrasters beträgt 15 Bogensekunden. Kleine nachträglich gezeichnete Inseln und korrigierte Ortsanker werden zusätzlich ausgespart. Diese Umrisse sind Annäherungen. An der Küste können geglättete Pixel Land und Wasser überdecken.
+
+Nach Änderungen alle drei Dateien zusammen erzeugen und prüfen. Die [Freischaltungstests](../tests/Feature/MaddraxiversumCountriesTest.php) prüfen alle 64 Kombinationen und die Schären. Die [Kartentests](../tests/Feature/MaddraxiversumControllerTest.php) vergleichen Bildpunkte auf Z0–12 und prüfen die übrigen Ebenen. Die Paralleltests benötigen die isolierte MariaDB-Suite. Die Browserabläufe stehen in [feature-lifecycle.spec.js](../tests/e2e/feature-lifecycle.spec.js).
