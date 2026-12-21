@@ -15,6 +15,12 @@ final readonly class MaddraxiversumPlaces
         10 => [22, 38], 11 => [24, 42], 12 => [25, 46],
     ];
 
+    // In Manhattan liegen die Zeichen am Zoo und am Museum nur rund 51 px auseinander.
+    private const array COMPACT_SIZES = [
+        7 => [18, 28], 8 => [18, 28], 9 => [19, 30],
+        10 => [19, 30], 11 => [20, 32], 12 => [21, 34],
+    ];
+
     private array $cityRegions;
 
     public function __construct(private MaddraxiversumFog $fog) {}
@@ -45,13 +51,23 @@ final readonly class MaddraxiversumPlaces
     public function catalog(bool $admin): array
     {
         $json = File::get(resource_path('maps/maddraxiversum/places.json'));
-        $key = hash('sha256', $json.$this->fog->fingerprint().json_encode(self::SIZES).MaddraxiversumFog::LABEL_MARGIN);
-        $places = Cache::remember('maddraxiversum.places.v6.'.$key, now()->addWeek(), function () use ($json): array {
+        $sizeKey = json_encode([self::SIZES, self::COMPACT_SIZES], JSON_THROW_ON_ERROR);
+        $key = hash('sha256', $json.$this->fog->fingerprint().$sizeKey.MaddraxiversumFog::LABEL_MARGIN);
+        $places = Cache::remember('maddraxiversum.places.v7.'.$key, now()->addWeek(), function () use ($json): array {
+            /**
+             * @var list<array{
+             *     name: string, region: string, lat: float, lon: float, minZoom: int, side: string, width: int,
+             *     compact?: bool, wrapAfter?: int, offset?: array{int, int}, offsetZoom?: int,
+             *     offsets?: array<int, array{int, int}>, labelAnchors?: array<int, list<array{int, int}>>,
+             *     layouts?: array<int, array<string, mixed>>, ...
+             * }> $places
+             */
             $places = json_decode($json, true, flags: JSON_THROW_ON_ERROR);
             foreach ($places as &$place) {
                 $place['visibleWithFog'] = $this->fog->allows($place['region']) && $this->fog->contains($place['lat'], $place['lon']);
                 unset($place['region']);
-                foreach (self::SIZES as $zoom => [$size, $diameter]) {
+                $sizes = ($place['compact'] ?? false) ? self::COMPACT_SIZES : self::SIZES;
+                foreach ($sizes as $zoom => [$size, $diameter]) {
                     if ($zoom < $place['minZoom']) {
                         continue;
                     }
@@ -68,11 +84,16 @@ final readonly class MaddraxiversumPlaces
                     // auch bei freier Sicht oft nur über oder unter den Marker.
                     $anchors[] = [intdiv($width, 2), $height + $gap];
                     $anchors[] = [intdiv($width, 2), -$gap];
+                    // In dicht belegten Ausschnitten zuerst die abgestimmten Positionen prüfen.
+                    if (isset($place['labelAnchors'][$zoom])) {
+                        $anchors = array_values(array_unique(array_merge($place['labelAnchors'][$zoom], $anchors), SORT_REGULAR));
+                    }
                     // Über einem Geländedetail wie der Eiskuppel wächst der Abstand mit dem Maßstab.
                     $offset = $place['offsets'][$zoom] ?? (
                         $zoom === ($place['offsetZoom'] ?? $place['minZoom']) ? ($place['offset'] ?? null) : null
                     );
                     [$dx, $dy] = $offset ?? [0, 0];
+                    /** @param array{int, int} $anchor */
                     $visible = fn (array $anchor): bool => $place['visibleWithFog'] && $this->fog->revealsLabel(
                         $place['lat'], $place['lon'], $zoom, $width, $height, $anchor[0] - $dx, $anchor[1] - $dy,
                     );
@@ -91,7 +112,7 @@ final readonly class MaddraxiversumPlaces
                         $place['layouts'][$zoom]['offset'] = $offset;
                     }
                 }
-                unset($place['width'], $place['side'], $place['offset'], $place['offsetZoom'], $place['offsets'], $place['wrapAfter']);
+                unset($place['width'], $place['side'], $place['offset'], $place['offsetZoom'], $place['offsets'], $place['wrapAfter'], $place['labelAnchors']);
             }
 
             return $places;

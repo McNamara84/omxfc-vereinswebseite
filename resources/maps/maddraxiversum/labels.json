@@ -228,6 +228,12 @@
         {"name": "Werchojansker Gebirge", "region": "world", "kind": "range", "lat": 65.55, "lon": 140.36, "width": 282, "size": 17, "spacing": 2.5, "angle": 22}
     ],
     "7": [
+        {"name": "New York", "region": "new-york", "kind": "country", "lat": 42.948381, "lon": -75.596924, "width": 186, "size": 30, "uppercase": true, "spacing": 3},
+        {"name": "Kanda", "region": "world", "kind": "country", "lat": 44.535675, "lon": -78.969727, "width": 93, "size": 22, "uppercase": true, "spacing": 2.2},
+        {"name": "Ontariosee", "region": "new-york", "kind": "sea", "lat": 43.667872, "lon": -77.980957, "width": 103, "size": 22},
+        {"name": "Eriesee", "region": "new-york", "kind": "sea", "lat": 42.358544, "lon": -80.068359, "width": 68, "size": 22},
+        {"name": "Catskill Mountains", "region": "new-york", "kind": "landscape", "lat": 42.317939, "lon": -75.014648, "width": 149, "size": 16, "spacing": 0.5},
+        {"name": "Long Island", "region": "new-york", "kind": "island", "lat": 41.087632, "lon": -72.553711, "width": 106, "size": 17},
         {"name": "Thul’Izela", "region": "thul-izela", "kind": "country", "lat": 64.97936, "lon": -18.85254, "width": 196, "size": 29, "uppercase": true, "spacing": 3},
         {"name": "Nordmeer", "kind": "sea", "lat": 66.54389, "lon": -18.52295, "width": 119, "size": 26},
         {"name": "Doyzland", "region": "doyzland", "kind": "country", "lat": 50.792, "lon": 10.437, "width": 212, "size": 28, "spacing": 5, "uppercase": true},
@@ -259,6 +265,7 @@
         {"name": "Fraace", "region": "fraace", "kind": "country", "lat": 46.80006, "lon": 1.73584, "width": 150, "size": 29, "spacing": 6, "uppercase": true},
         {"name": "Ärmelkanal", "kind": "sea", "lat": 50.33845, "lon": -1.42822, "width": 142, "size": 27, "spacing": 0.35},
         {"name": "Alanta-See", "kind": "sea", "lat": 45.65245, "lon": -4.07593, "width": 148, "size": 31, "spacing": 0.35, "alternatives": [
+            {"lat": 40.136891, "lon": -71.652832, "width": 120, "size": 26},
             {"lat": 64.58147, "lon": -23.35693, "width": 125, "size": 26},
             {"lat": 37.21476, "lon": -70.96172, "width": 125, "size": 27, "spacing": 0},
             {"lat": 17.11349, "lon": -59.0372, "width": 125, "size": 27, "spacing": 0},
@@ -277,7 +284,6 @@
             {"lat": 60.61932, "lon": 19.95117}
         ]},
         {"name": "Neland", "region": "world", "kind": "country", "lat": 52.14, "lon": 5.74, "width": 117, "size": 23, "uppercase": true, "spacing": 3},
-        {"name": "Long Island", "region": "world", "kind": "island", "lat": 40.83227, "lon": -72.1812, "width": 128, "size": 23},
         {"name": "Gomex-See", "kind": "sea", "lat": 26.00227, "lon": -89.96816, "width": 126, "size": 27},
         {"name": "Marsh Island", "region": "world", "kind": "island", "lat": 29.505, "lon": -91.848, "width": 141, "size": 23},
         {"name": "Karibik", "kind": "sea", "lat": 14.58721, "lon": -81.53087, "width": 91, "size": 27, "alternatives": [
@@ -303,6 +309,21 @@
         {"name": "Finnischer Meerbusen", "kind": "sea", "lat": 59.922, "lon": 26.059, "width": 181, "size": 19}
     ],
     "8": [
+        {"name": "New York", "region": "new-york", "kind": "country", "lat": 42.916206, "lon": -77.184448, "width": 154, "size": 25, "uppercase": true, "spacing": 2.5, "alternatives": [
+            {"lat": 43.933506, "lon": -74.707031},
+            {"lat": 42.714732, "lon": -75.135498}
+        ]},
+        {"name": "Ontariosee", "region": "new-york", "kind": "sea", "lat": 43.715535, "lon": -77.926025, "width": 120, "size": 26, "alternatives": [
+            {"lat": 43.683764, "lon": -77.283325}
+        ]},
+        {"name": "Eriesee", "region": "new-york", "kind": "sea", "lat": 42.5207, "lon": -79.804688, "width": 74, "size": 24},
+        {"name": "Kanda", "region": "world", "kind": "country", "lat": 43.273206, "lon": -80.167236, "width": 93, "size": 22, "uppercase": true, "spacing": 2.2, "alternatives": [
+            {"lat": 45.011419, "lon": -76.437378}
+        ]},
+        {"name": "Niaa’ra", "region": "new-york", "kind": "sea", "lat": 43.149094, "lon": -78.755493, "width": 66, "size": 19},
+        {"name": "Catskill Mountains", "region": "new-york", "kind": "landscape", "lat": 42.094146, "lon": -74.750977, "width": 183, "size": 20, "spacing": 0.5},
+        {"name": "Hudsontal", "region": "new-york", "kind": "landscape", "lat": 41.640078, "lon": -73.756714, "width": 89, "size": 17, "spacing": 0.5},
+        {"name": "Long Island", "region": "new-york", "kind": "island", "lat": 40.913513, "lon": -72.70752, "width": 112, "size": 18},
         {"name": "Thul’Izela", "region": "thul-izela", "kind": "country", "lat": 65.11146, "lon": -20.29175, "width": 164, "size": 23, "uppercase": true, "spacing": 3, "alternatives": [
             {"lat": 65.47651, "lon": -15.88074},
             {"lat": 64.46332, "lon": -17.65503},
@@ -348,6 +369,7 @@
             {"lat": 50.07244, "lon": -1.92182, "width": 137, "size": 27, "spacing": 0}
         ]},
         {"name": "Alanta-See", "kind": "sea", "lat": 46.55131, "lon": -3.3728, "width": 143, "size": 30, "spacing": 0.35, "angle": -17, "alternatives": [
+            {"lat": 40.308854, "lon": -71.971436, "width": 112, "size": 24, "angle": 0},
             {"lat": 65.35768, "lon": -23.91724, "width": 125, "size": 26, "angle": 0},
             {"lat": 63.80432, "lon": -14.44702, "width": 125, "size": 26, "angle": 0},
             {"lat": 63.87455, "lon": -23.58215, "width": 125, "size": 26, "angle": 0},
@@ -401,6 +423,11 @@
         {"name": "Kuba", "region": "world", "kind": "island", "lat": 21.54319, "lon": -79.65751, "width": 60, "size": 23}
     ],
     "9": [
+        {"name": "New York", "region": "new-york", "kind": "country", "lat": 42.847779, "lon": -76.264343, "width": 144, "size": 23, "uppercase": true, "spacing": 2.3, "alternatives": [
+            {"lat": 43.854336, "lon": -73.907776}
+        ]},
+        {"name": "Ontariosee", "region": "new-york", "kind": "sea", "lat": 43.43896, "lon": -77.417908, "width": 107, "size": 23},
+        {"name": "Long Island", "region": "new-york", "kind": "island", "lat": 40.892753, "lon": -72.954712, "width": 138, "size": 23},
         {"name": "Thul’Izela", "region": "thul-izela", "kind": "country", "lat": 64.73781, "lon": -18.55042, "width": 164, "size": 23, "uppercase": true, "spacing": 3, "alternatives": [
             {"lat": 64.02773, "lon": -21.29425},
             {"lat": 64.02773, "lon": -21.525}
@@ -455,6 +482,7 @@
             {"lat": 55.70111, "lon": 16.27742, "width": 138, "size": 27}
         ]},
         {"name": "Alanta-See", "kind": "sea", "lat": 38.04345, "lon": -75.01475, "width": 125, "size": 27, "alternatives": [
+            {"lat": 40.304665, "lon": -72.69928, "width": 120, "size": 26},
             {"lat": 63.96029, "lon": -23.08228, "width": 125, "size": 26},
             {"lat": 40.2698, "lon": -72.80554},
             {"lat": 63.96733, "lon": -23.12771},
@@ -462,7 +490,6 @@
             {"lat": 29.53191, "lon": -60.67865},
             {"lat": 1.42546, "lon": -49.57546}
         ]},
-        {"name": "Long Island", "region": "world", "kind": "island", "lat": 40.85819, "lon": -73.11865, "width": 128, "size": 23},
         {"name": "Chesapeake Bay", "kind": "sea", "lat": 38.80944, "lon": -76.33311, "width": 182, "size": 27},
         {"name": "Potomac", "kind": "sea", "lat": 38.24865, "lon": -77.09666, "width": 76, "size": 19},
         {"name": "Gomex-See", "kind": "sea", "lat": 28.95679, "lon": -88.67082, "width": 126, "size": 27},
@@ -482,6 +509,14 @@
         {"name": "Männerinsel", "region": "world", "kind": "island", "lat": 55.127, "lon": 14.95, "width": 138, "size": 23}
     ],
     "10": [
+        {"name": "Catskill Mountains", "region": "new-york", "kind": "landscape", "lat": 42.112486, "lon": -74.472198, "width": 217, "size": 24, "spacing": 0.5},
+        {"name": "Hudson", "region": "new-york", "kind": "sea", "lat": 41.950299, "lon": -73.77182, "width": 70, "size": 20},
+        {"name": "Ontariosee", "region": "new-york", "kind": "sea", "lat": 43.373112, "lon": -79.056244, "width": 111, "size": 24},
+        {"name": "Niaa’ra", "region": "new-york", "kind": "sea", "lat": 43.190159, "lon": -78.916168, "width": 75, "size": 22},
+        {"name": "Nigaara Falls", "region": "new-york", "kind": "landscape", "lat": 43.08594, "lon": -78.920288, "width": 129, "size": 20, "spacing": 0.5},
+        {"name": "Eriesee", "region": "new-york", "kind": "sea", "lat": 42.765162, "lon": -79.333649, "width": 79, "size": 26},
+        {"name": "Kanda", "region": "world", "kind": "country", "lat": 43.113014, "lon": -79.414673, "width": 93, "size": 22, "uppercase": true, "spacing": 2.2},
+        {"name": "Long Island", "region": "new-york", "kind": "island", "lat": 40.833554, "lon": -72.820129, "width": 138, "size": 23},
         {"name": "Hvuravellir", "region": "thul-izela", "kind": "peak", "lat": 63.941369, "lon": -22.172298, "width": 96, "size": 17, "volcano": true, "side": "below", "terrain": true, "gap": 31},
         {"name": "Siek", "region": "doyzland", "kind": "sea", "lat": 50.7521, "lon": 7.3718, "width": 45, "size": 18},
         {"name": "Nordsee", "kind": "sea", "lat": 51.9451, "lon": 6.254, "width": 110, "size": 27, "alternatives": [
@@ -520,6 +555,7 @@
             {"lat": 49.67652, "lon": -2.80701, "width": 126, "size": 23, "spacing": 0.35, "angle": 0}
         ]},
         {"name": "Alanta-See", "kind": "sea", "lat": 48.22742, "lon": -5.03174, "width": 120, "size": 25, "spacing": 0.35, "alternatives": [
+            {"lat": 40.620207, "lon": -72.255707, "width": 124, "size": 27},
             {"lat": 64.13398, "lon": -22.55493, "width": 125, "size": 26},
             {"lat": 64.15434, "lon": -22.47665, "width": 125, "size": 26},
             {"lat": 45.26619, "lon": -1.39389, "width": 125, "size": 26, "spacing": 0.35, "angle": -76},
@@ -567,6 +603,16 @@
         {"name": "Eisiger Sund", "region": "sveedi", "kind": "sea", "lat": 56.10958, "lon": 15.78461, "width": 145, "size": 27}
     ],
     "11": [
+        {"name": "Hudsontal", "region": "new-york", "kind": "landscape", "lat": 41.569224, "lon": -74.066391, "width": 118, "size": 23, "spacing": 0.5},
+        {"name": "Hudson", "region": "new-york", "kind": "sea", "lat": 41.456622, "lon": -73.98262, "width": 76, "size": 22, "avoidRoutes": true, "alternatives": [
+            {"lat": 40.785, "lon": -73.996}
+        ]},
+        {"name": "Niaa’ra", "region": "new-york", "kind": "sea", "lat": 43.18365, "lon": -78.972473, "width": 75, "size": 22},
+        {"name": "Nigaara Falls", "region": "new-york", "kind": "landscape", "lat": 43.080424, "lon": -78.980713, "width": 135, "size": 21, "spacing": 0.5},
+        {"name": "Long Island", "region": "new-york", "kind": "island", "lat": 40.775862, "lon": -73.722382, "width": 132, "size": 22},
+        {"name": "South Oyster Bay", "region": "new-york", "kind": "sea", "lat": 40.628024, "lon": -73.518448, "width": 168, "size": 23},
+        {"name": "East River", "region": "new-york", "kind": "sea", "lat": 40.730088, "lon": -73.957901, "width": 90, "size": 20, "avoidRoutes": true},
+        {"name": "Upper Bay", "region": "new-york", "kind": "sea", "lat": 40.636362, "lon": -74.069138, "width": 105, "size": 23, "avoidRoutes": true},
         {"name": "Hvuravellir", "region": "thul-izela", "kind": "peak", "lat": 63.941369, "lon": -22.172298, "width": 115, "size": 21, "volcano": true, "side": "below", "terrain": true, "gap": 42},
         {"name": "Nordsee", "kind": "sea", "lat": 51.2718, "lon": 2.70813, "width": 110, "size": 27, "alternatives": [
             {"lat": 55.0591, "lon": -1.28265, "width": 85, "size": 23, "spacing": 0.35, "angle": 0},
@@ -602,6 +648,7 @@
         {"name": "Guunsay", "region": "britana", "kind": "island", "lat": 49.43598, "lon": -2.61681, "width": 89, "size": 19, "spacing": 0},
         {"name": "Cornock", "region": "britana", "kind": "island", "lat": 49.45295, "lon": -2.48772, "width": 83, "size": 19, "spacing": 0},
         {"name": "Alanta-See", "kind": "sea", "lat": 36.00871, "lon": -75.45845, "width": 125, "size": 27, "alternatives": [
+            {"lat": 40.549287, "lon": -73.753281, "width": 112, "size": 24},
             {"lat": 64.06619, "lon": -22.46567, "width": 125, "size": 26},
             {"lat": 64.19323, "lon": -22.10793, "width": 125, "size": 26},
             {"lat": 13.01548, "lon": -59.3498},
@@ -642,6 +689,26 @@
         {"name": "Marsh Island", "region": "world", "kind": "island", "lat": 29.58615, "lon": -91.82773, "width": 141, "size": 23}
     ],
     "12": [
+        {"name": "South Oyster Bay", "region": "new-york", "kind": "sea", "lat": 40.618643, "lon": -73.484459, "width": 188, "size": 26},
+        {"name": "Long Island", "region": "new-york", "kind": "island", "lat": 41.019283, "lon": -72.417068, "width": 132, "size": 22, "alternatives": [
+            {"lat": 40.703286, "lon": -73.821602}
+        ]},
+        {"name": "Hudson", "region": "new-york", "kind": "sea", "lat": 40.795358, "lon": -73.986397, "width": 73, "size": 21, "avoidRoutes": true, "alternatives": [
+            {"lat": 40.771, "lon": -73.993},
+            {"lat": 40.744916, "lon": -74.010773},
+            {"lat": 40.820305, "lon": -73.970261}
+        ]},
+        {"name": "East River", "region": "new-york", "kind": "sea", "lat": 40.73321, "lon": -73.966, "width": 94, "size": 21, "avoidRoutes": true, "alternatives": [
+            {"lat": 40.7588, "lon": -73.951},
+            {"lat": 40.793799, "lon": -73.908463}
+        ]},
+        {"name": "Upper Bay", "region": "new-york", "kind": "sea", "lat": 40.666577, "lon": -74.015236, "width": 101, "size": 22, "avoidRoutes": true, "alternatives": [
+            {"lat": 40.655, "lon": -74.042},
+            {"lat": 40.660848, "lon": -74.068108}
+        ]},
+        {"name": "Niaa’ra", "region": "new-york", "kind": "sea", "lat": 43.152851, "lon": -79.022255, "width": 78, "size": 23},
+        {"name": "Nigaara Falls", "region": "new-york", "kind": "landscape", "lat": 43.0884, "lon": -79.030495, "width": 141, "size": 22, "spacing": 0.5},
+        {"name": "Ziegeninsel", "region": "new-york", "kind": "island", "lat": 43.0801, "lon": -79.046631, "width": 102, "size": 16},
         {"name": "Hvuravellir", "region": "thul-izela", "kind": "peak", "lat": 63.941369, "lon": -22.172298, "width": 115, "size": 21, "volcano": true, "side": "below", "terrain": true, "gap": 87, "alternatives": [
             {"side": "left", "gap": 60}
         ]},
@@ -680,6 +747,7 @@
         {"name": "Cornock", "region": "britana", "kind": "island", "lat": 49.45317, "lon": -2.50591, "width": 83, "size": 19, "spacing": 0},
         {"name": "Aaire", "region": "britana", "kind": "sea", "lat": 53.76799, "lon": -1.47045, "width": 49, "size": 19, "spacing": 0.35},
         {"name": "Alanta-See", "kind": "sea", "lat": 38.52838, "lon": -74.73132, "width": 125, "size": 27, "alternatives": [
+            {"lat": 41.012548, "lon": -72.257423, "width": 116, "size": 25},
             {"lat": 64.04186, "lon": -22.35718, "width": 125, "size": 26},
             {"lat": 64.13143, "lon": -22.05608, "width": 125, "size": 26},
             {"lat": 64.16915, "lon": -21.97849, "width": 125, "size": 26},

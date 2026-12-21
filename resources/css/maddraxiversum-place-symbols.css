@@ -64,6 +64,28 @@
     --place-city: url('../images/maddraxiversum/places/city.svg');
 }
 
+/* Eng beieinanderliegende Orte in Nuu’ork, mit den Größen aus dem Ortskatalog. */
+.place-compact:is(.place-z7, .place-z8) {
+    --place-ruin: url('../images/maddraxiversum/places/ruin-28.svg');
+    --place-stone: url('../images/maddraxiversum/places/stone-28.svg');
+}
+.place-compact:is(.place-z9, .place-z10) {
+    --place-ruin: url('../images/maddraxiversum/places/ruin-millan.svg');
+    --place-stone: url('../images/maddraxiversum/places/stone-millan.svg');
+}
+.place-compact.place-z11 {
+    --place-ruin: url('../images/maddraxiversum/places/ruin-32.svg');
+    --place-stone: url('../images/maddraxiversum/places/stone-32.svg');
+    --place-bunker: url('../images/maddraxiversum/places/bunker-32.svg');
+    --place-landmark: url('../images/maddraxiversum/places/landmark-32.svg');
+}
+.place-compact.place-z12 {
+    --place-ruin: url('../images/maddraxiversum/places/ruin-34.svg');
+    --place-stone: url('../images/maddraxiversum/places/stone-34.svg');
+    --place-bunker: url('../images/maddraxiversum/places/bunker-34.svg');
+    --place-landmark: url('../images/maddraxiversum/places/landmark-34.svg');
+}
+
 .place-symbol {
     position: relative;
     display: block;
@@ -113,12 +135,17 @@
 }
 
 /* Die Spitze der Ortsmarke weist auf die Öffnung im Eis. */
-.place-symbol.place-dome::before { content: none; }
+.place-symbol:is(.place-dome, .place-landmark)::before { content: none; }
 .place-symbol.place-dome::after {
     background: url('../images/maddraxiversum/places/dome.svg') center / contain no-repeat;
 }
-.place-card .place-symbol.place-dome::after {
-    background-image: url('../images/maddraxiversum/places/dome-detail.svg');
+.place-symbol.place-landmark::after {
+    bottom: -8.25%;
+    background: var(--place-landmark) center / contain no-repeat;
+}
+.place-card .place-symbol:is(.place-dome, .place-landmark)::after {
+    bottom: 0;
+    background: url('../images/maddraxiversum/places/dome-detail.svg') center / contain no-repeat;
 }
 
 .place-symbol.place-water { --place-fill: #1f4f92; }
@@ -146,7 +173,7 @@
 .place-symbol.place-bunker { --place-fill: #384252; }
 .place-bunker.place-symbol::before { border-radius: 18.18%; }
 .place-bunker.place-symbol::after {
-    background-image: url('../images/maddraxiversum/places/bunker.svg');
+    background-image: var(--place-bunker, url('../images/maddraxiversum/places/bunker.svg'));
     background-size: 59.05% 37.83%;
     background-position: 50% 55.2%;
 }

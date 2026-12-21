@@ -180,6 +180,12 @@
     font: 700 16px/1.3 var(--font-sans);
 }
 .place-body .journey-link { margin-top: 12px; }
+.place-card.place-compact footer a {
+    order: 1;
+    width: 100%;
+    padding: 8px 26px 8px 0;
+    background: url('../images/maddraxiversum/places/article-arrow.svg') right center no-repeat;
+}
 [data-place-years] {
     display: flex;
     margin-bottom: 14px;

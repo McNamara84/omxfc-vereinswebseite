@@ -81,6 +81,17 @@ def write_thul_izela():
                               for i, ring in enumerate(rings(transform(unproject, coast)))})
 
 
+def write_new_york(liberty):
+    state = next(shape(f["geometry"]) for f in load(SOURCES / "new-york-tiger.geojson")["features"]
+                 if f["properties"]["NAME"] == "New York")
+    # Include the entire Horseshoe crest, keeping the towers on the Kanda bank covered.
+    crest = scale(Point(-79.0738, 43.0774).buffer(1), .336 / 81.23, .238 / 111.2)
+    # Liberty Island is a tiny enclave in the bay. Clear the same footprint the
+    # sea mask reserves for the statue, or it is left surrounded by a black ring.
+    border = union_all([state, crest, liberty]).simplify(.0001)
+    write("new-york.json", {f"New York {i}": ring for i, ring in enumerate(rings(border))})
+
+
 def main():
     (ROOT / "fog").mkdir(exist_ok=True)
     sea = union_all([Polygon(points) for name in ("atlantik", "aermelkanal", "nordsee", "ostsee")
@@ -105,9 +116,15 @@ def main():
 
     # Keep narrow, locally restored stretches of coast covered even where the
     # position of a town differs slightly from the original elevation sample.
-    pins = [Point(p["lon"], p["lat"]).buffer(.006, quad_segs=3)
-            for p in load(ROOT / "places.json")
-            if p["type"] not in ("hydrit", "abandoned", "station", "water")]
+    sites = {p["name"]: Point(p["lon"], p["lat"]).buffer(.006, quad_segs=3)
+             for p in load(ROOT / "places.json")
+             if p["type"] not in ("hydrit", "abandoned", "station", "water")}
+    write_new_york(sites["La’berty"])
+    pins = list(sites.values())
+    # The 15 arc second grid misses narrow strips of land along the Hudson.
+    # Replace the grid-aligned window with the Z12 shoreline from the same +8 m model.
+    harbor = load(SOURCES / "new-york-harbor.geojson")
+    bay_w, bay_s, bay_e, bay_n = harbor["bbox"]
     # Islands and frozen coastal landforms added after sampling the DEM.
     # Enclose their outlines, including the uneven shore around Doggarland.
     for lon, lat, dx, dy in [
@@ -147,12 +164,18 @@ def main():
                 continue
             # Close small gaps conservatively. Do not lose one-cell islands on simplification.
             dry = ndimage.binary_fill_holes(dry)
+            if x < bay_e and x + 5 > bay_w and y > bay_s and y - 5 < bay_n:
+                left, right = max(0, round((bay_w - x) * RES)), min(size, round((bay_e - x) * RES))
+                top, bottom = max(0, round((y - bay_n) * RES)), min(size, round((y - bay_s) * RES))
+                dry[top:bottom, left:right] = False
             polygons = [shape(poly) for poly, value in shapes(dry.astype("uint8"), mask=dry, transform=transform)]
             for i, polygon in enumerate(polygons):
                 simplified = polygon.simplify(.002)
                 for j, ring in enumerate(rings(simplified)):
                     land[f"{x},{y},{i},{j}"] = ring
 
+    for i, ring in enumerate(rings(shape(harbor["geometry"]))):
+        land[f"harbor,ny,{i}"] = ring
     for i, geom in enumerate(islands + [pin for pin in pins if sea.intersects(pin)]):
         land[f"detail-{i}"] = next(rings(geom))
     write_coasts(land)
