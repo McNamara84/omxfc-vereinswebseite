@@ -546,6 +546,32 @@ test('all six detail levels return the right 256 pixel crop under the fog', func
     ]],
 ]);
 
+test('Nordmeer terrain and fog stay aligned across overview zooms', function (float $lat, float $lon, bool $land, bool $visible): void {
+    $fog = new MaddraxiversumFog;
+    foreach ([2, 3, 4] as $zoom) {
+        // Dieselbe geografische Position in jeder XYZ-Stufe prüfen.
+        $size = 256 << $zoom;
+        $px = (int) (($lon + 180) / 360 * $size);
+        $py = (int) ((1 - asinh(tan(deg2rad($lat))) / M_PI) / 2 * $size);
+        $x = intdiv($px, 256);
+        $y = intdiv($py, 256);
+        $path = "maps/maddraxiversum/{$zoom}/{$x}/{$y}.png";
+        $tile = imagecreatefrompng(resource_path($path));
+        $pixel = imagecolorat($tile, $px % 256, $py % 256);
+        $color = imagecolorsforindex($tile, $pixel);
+        // An diesen Stellen ist Land grüner als blau, offenes Wasser blauer als grün.
+        $this->assertSame($land, $color['green'] > $color['blue'], $path);
+
+        $fog->apply($tile, $zoom, $x, $y);
+        $this->assertSame($visible ? $pixel : 0, imagecolorat($tile, $px % 256, $py % 256), $path);
+    }
+})->with([
+    'Spizborgh' => [77, 17, true, true],
+    'Nowaja Semlja' => [74, 56, true, false],
+    'open water east of Nowaja Semlja' => [74, 62, false, true],
+    'open water east of Thul’Izela' => [66, -7, false, true],
+]);
+
 test('Doggarland remains above the Nordmeer depth map where the two seas overlap', function (): void {
     $admin = $this->actingMember('Admin');
     $this->purchaseMaddraxiversumReward($admin);
