@@ -1,6 +1,7 @@
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import L from 'leaflet';
 import http from '../../resources/js/http/client';
+import { fogBounds } from '../../resources/js/maddraxiversum-coordinates';
 import { feedbackPosition, mountMapFeedback } from '../../resources/js/maddraxiversum-feedback';
 
 vi.mock('../../resources/js/http/client', () => ({ default: { post: vi.fn() } }));
@@ -98,6 +99,35 @@ it('sends the last selected point and zoom once, keeps the draft when moving the
     expect(document.activeElement).toBe(trigger);
     await vi.advanceTimersByTimeAsync(5000);
     expect(success.hidden).toBe(true);
+});
+
+it.each([
+    [184.527, -175.473],
+    [-184.527, 175.473],
+])('keeps the feedback pin in the clicked world at %s° and submits %s°', async (lng, canonical) => {
+    http.post.mockResolvedValue({ data: { sent: true } });
+    const point = L.latLng(61.933, lng);
+    // The click falls behind the form, so Leaflet must pan within this copy.
+    map.setView([point.lat, lng - 0.125], 12).setMaxBounds(fogBounds);
+    mount();
+    trigger.click();
+    select(point.lat, lng);
+    const expectVisiblePin = () => {
+        expect(map.getBounds().contains(point)).toBe(true);
+        expect(map.latLngToContainerPoint(point).x).toBeLessThan(form.getBoundingClientRect().left);
+        expect(L.DomUtil.getPosition(pin())).toEqual(map.latLngToLayerPoint(point));
+    };
+    expectVisiblePin();
+    type(draft);
+    find('[data-change-position]').click();
+    key(root, 'Escape');
+    expectVisiblePin();
+    expect(find('[data-coordinates]').textContent).toBe(`61,9330° N · 175,4730° ${canonical < 0 ? 'W' : 'O'}`);
+    send.click();
+    await vi.advanceTimersByTimeAsync(0);
+    expect(http.post.mock.calls[0][1]).toEqual({
+        lat: point.lat, lng: expect.closeTo(canonical, 8), zoom: 12, fog: true, message: draft,
+    });
 });
 
 it('uses the map center with Enter and restores the previous pin when a move is cancelled', () => {
