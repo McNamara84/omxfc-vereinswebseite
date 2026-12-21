@@ -123,7 +123,7 @@ export function mountMaddraxiversum(root, { signal: parentSignal } = {}) {
 
     // Den Startausschnitt vor der ersten Kachelanfrage festlegen.
     const cityToggle = root.parentElement.querySelector('[data-maddraxiversum-cities]');
-    const wikiCityToggle = root.parentElement.querySelector('[data-maddraxiversum-wiki-cities]');
+    const wikiCityToggle = root.parentElement.querySelector('[data-maddraxiversum-wiki-cities][data-wiki-cities-url]');
     const setJourneyFog = root.dataset.journeysUrl && mountMapJourneys(root, map, cityToggle, signal, initial);
     const labelsToggle = root.parentElement.querySelector('[data-maddraxiversum-labels]');
     const setLabelFog = labelsToggle && mountMapLabels(root, map, labelsToggle, signal, fogActive);
@@ -171,7 +171,7 @@ export function mountMaddraxiversum(root, { signal: parentSignal } = {}) {
         }
     }
 
-    map.on('zoomend', updateCityVisibility);
+    if (wikiCityToggle) map.on('zoomend', updateCityVisibility);
     const scale = L.control.scale({ imperial: false, maxWidth: 120 }).addTo(map);
     function updateScale() {
         scale.getContainer().hidden = map.getZoom() <= worldZoom;
@@ -234,7 +234,7 @@ export function mountMaddraxiversum(root, { signal: parentSignal } = {}) {
     async function loadCities() {
         loadingCities = true;
         try {
-            const response = await http.get(root.dataset.wikiCitiesUrl ?? '/maddraxikon-staedte', { signal });
+            const response = await http.get(wikiCityToggle.dataset.wikiCitiesUrl, { signal });
             if (signal.aborted) return;
             cities = response.data.query.results;
             renderCities();

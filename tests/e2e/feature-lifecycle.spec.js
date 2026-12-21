@@ -61,6 +61,11 @@ countryTest('a member unlocks the map, Sveedi in the fog and Suizza in the table
     const email = fixture('country-buyer').email;
     await page.setViewportSize({ width: 1440, height: 1180 });
     await login(page, email);
+    await page.evaluate(() => localStorage.setItem('omxfc.maddraxiversum.journeys', '{"cities":true}'));
+    const wikiRequests = [];
+    page.on('request', request => {
+        if (new URL(request.url()).pathname === '/maddraxikon-staedte') wikiRequests.push(request.url());
+    });
     await page.goto('/belohnungen');
     const table = page.getByRole('table', { name: /Maddraxiversum/ });
     await expect(table.getByText('Zuerst Maddraxiversum freischalten')).toHaveCount(6);
@@ -71,6 +76,8 @@ countryTest('a member unlocks the map, Sveedi in the fog and Suizza in the table
     const countPlaces = () => map.evaluate(element => JSON.parse(element.dataset.places).length);
     await ready(page, '[data-maddraxiversum-map]');
     expect(await countPlaces()).toBe(33);
+    await expect(page.locator('[data-maddraxiversum-cities]')).toBeChecked();
+    await expect(page.locator('[data-maddraxiversum-wiki-cities]')).toHaveCount(0);
     await page.getByRole('button', { name: 'Kartensteuerung' }).click();
     const offer = map.getByRole('button', { name: /Sveedi .*25 Baxx freischalten/ });
     await expect(offer).toBeVisible();
@@ -98,6 +105,9 @@ countryTest('a member unlocks the map, Sveedi in the fog and Suizza in the table
     await page.goto('/maddraxiversum');
     await ready(page, '[data-maddraxiversum-map]');
     expect(await countPlaces()).toBe(50);
+    await expect(page.locator('[data-maddraxiversum-wiki-cities]')).toHaveCount(0);
+    await expect(map.locator('img[src*="StadtMarker.png"]')).toHaveCount(0);
+    expect(wikiRequests).toEqual([]);
     const state = await map.evaluate(element => ({
         balance: JSON.parse(element.dataset.countryWallet).availableBaxx,
         countries: JSON.parse(element.dataset.countryOffers).map(offer => offer.country),
@@ -307,9 +317,12 @@ for (const [mode, layer] of [['review', 'welt'], ['board-review', 'ittalya']]) {
         await expect(page.locator('[data-journey-choose]')).toBeEnabled({ timeout: 30_000 });
         const map = page.locator('#map');
         if (layer === 'welt') {
+            await expect(page.locator('[data-maddraxiversum-wiki-cities]')).toHaveAttribute('data-wiki-cities-url',
+                new URL('/maddraxikon-staedte' + url.search, page.url()).href);
             await expect(map.locator('.leaflet-tile-loaded[src*="/welt/6/"]').first()).toBeVisible({ timeout: 30_000 });
             await expect(map.locator('img[src*="/karte/ittalya/"]')).toHaveCount(0);
         } else {
+            await expect(page.locator('[data-maddraxiversum-wiki-cities]')).toHaveCount(0);
             await expect(map).not.toHaveAttribute('data-world-tile-url');
             await expect(map.locator('img[src*="/karte/welt/"]')).toHaveCount(0);
         }
@@ -331,6 +344,7 @@ test('a board member can inspect the reported Suizza tile, label and place card 
     await page.goto(url.pathname + url.search);
     await ready(page, '[data-maddraxiversum-map]');
     const tile = page.locator('#map .leaflet-tile-loaded[src*="/karte/ittalya/12/2145/1435?review="]');
+    await expect(page.locator('[data-maddraxiversum-wiki-cities]')).toHaveCount(0);
     await expect(tile).toHaveJSProperty('naturalWidth', 256, { timeout: 30_000 });
     const pixel = await tile.evaluate(image => {
         const context = document.createElement('canvas').getContext('2d');

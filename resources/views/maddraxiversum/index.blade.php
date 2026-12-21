@@ -16,7 +16,6 @@
                              @endif
                              @if ($review !== null)
                                  data-feedback-position="{{ json_encode($review, JSON_THROW_ON_ERROR) }}"
-                                 data-wiki-cities-url="{{ url('maddraxikon-staedte').$reviewQuery }}"
                              @endif
                              data-tile-url="{{ url('maddraxiversum/karte/ittalya/{z}/{x}/{y}').$reviewQuery }}"
                              data-labels-url="{{ route('maddraxiversum.labels', 'ittalya').$reviewQuery }}"

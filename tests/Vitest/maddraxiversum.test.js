@@ -45,6 +45,7 @@ beforeEach(() => {
     wikiCities = document.createElement('input');
     wikiCities.type = 'checkbox';
     wikiCities.dataset.maddraxiversumWikiCities = '';
+    wikiCities.dataset.wikiCitiesUrl = '/maddraxikon-staedte';
     document.body.appendChild(wikiCities);
     mocks.get.mockImplementation(url => Promise.resolve(url === '/maddraxikon-staedte'
         ? { data: { query: { results: {
@@ -194,6 +195,31 @@ describe('Maddraxiversum lifecycle', () => {
         await tick();
         expect(done).toHaveBeenCalledWith(null, gap);
         expect(done).toHaveBeenCalledWith(null, outside);
+    });
+    it('does not request wiki markers without the admin control, even on zoom or with old preferences', async () => {
+        wikiCities.remove();
+        localStorage.setItem('omxfc.maddraxiversum.journeys', '{"cities":true}');
+        try {
+            mount();
+            for (const [event, listener] of mocks.map.on.mock.calls) {
+                if (event === 'zoomend') listener();
+            }
+            await tick();
+            expect(mocks.get.mock.calls.map(([url]) => url)).toEqual(['/mission/status']);
+            expect(mocks.MarkerClusterGroup).not.toHaveBeenCalled();
+            expect(mocks.leaflet.marker).not.toHaveBeenCalled();
+        } finally {
+            localStorage.removeItem('omxfc.maddraxiversum.journeys');
+        }
+    });
+    it('uses the server-provided review URL when an admin enables the wiki layer', async () => {
+        const url = '/maddraxikon-staedte?review=restricted';
+        wikiCities.dataset.wikiCitiesUrl = url;
+        mocks.get.mockResolvedValue({ data: { status: 'none', query: { results: {} } } });
+        mount();
+        wikiCities.click();
+        await tick();
+        expect(mocks.get.mock.calls.map(([path]) => path)).toEqual(['/mission/status', url]);
     });
     it('loads wiki markers only on demand and respects the switch while loading and zooming', async () => {
         mount();

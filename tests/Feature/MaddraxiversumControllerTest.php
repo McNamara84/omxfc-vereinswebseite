@@ -9,6 +9,7 @@ use App\Models\BaxxEarningRule;
 use App\Models\MaddraxiversumBaxxSpecialOffer;
 use App\Models\Reward;
 use App\Models\RewardPurchase;
+use App\Models\Team;
 use App\Models\UserPoint;
 use App\Services\Maddraxikon\MaddraxikonApiClient;
 use App\Services\MaddraxiversumAccess;
@@ -16,6 +17,7 @@ use App\Services\RewardService;
 use App\Services\WebsiteFeedback\FeedbackDeliveryService;
 use App\Services\WebsiteFeedback\FeedbackRecipientResolver;
 use App\Services\WebsiteFeedback\FeedbackSubmissionThrottle;
+use App\Services\WebsiteFeedback\MapFeedbackLink;
 use App\Support\MaddraxiversumFog;
 use App\Support\MaddraxiversumPlaces;
 use Carbon\Carbon;
@@ -173,13 +175,13 @@ test('a report preserves the countries unlocked by the sender on every layer ind
     $query = '?'.parse_url($url, PHP_URL_QUERY).'&countries[]=suizza';
     $service->refundPurchase(RewardPurchase::where('user_id', $sender->id)->sole(), $admin);
     $this->get('/maddraxiversum')->assertDontSee('Upsalaa');
-    $this->mock(MaddraxikonApiClient::class)->shouldReceive('mapCities')->andReturn([
+    $this->mock(MaddraxikonApiClient::class)->shouldReceive('mapCities')->once()->andReturn([
         'Dreizehn Inseln' => ['printouts' => ['Koordinaten' => [['lat' => 56.05513, 'lon' => 15.58062]]]],
         'Züri' => ['printouts' => ['Koordinaten' => [['lat' => 47.37174, 'lon' => 8.54226]]]],
     ]);
 
     foreach ([$board, $admin] as $recipient) {
-        $this->actingAs($recipient)->get('/maddraxiversum'.$query)->assertOk()
+        $page = $this->actingAs($recipient)->get('/maddraxiversum'.$query)->assertOk()
             ->assertViewHas('review', $position)->assertSee('Upsalaa')->assertDontSee('Züri')->assertDontSee('Beelinn')
             ->assertDontSee('data-country-offers')->assertDontSee('data-world-tile-url')->assertDontSee('data-map-feedback');
         $tile = $this->get('/maddraxiversum/karte/ittalya/12/2225/1275'.$query)->assertOk();
@@ -188,8 +190,14 @@ test('a report preserves the countries unlocked by the sender on every layer ind
         expect(imagecolorat(imagecreatefromstring($tile->streamedContent()), 251, 47))->not->toBe(0)
             ->and(array_column($labels->json('levels.10'), 'name'))->toContain('Dreizehn Inseln')->not->toContain('Sylt')->not->toContain('Suizza')
             ->and(array_column($journeys->json('books'), 'number'))->toContain(24)->not->toContain(8)->not->toContain(9);
-        $this->getJson('/maddraxikon-staedte'.$query)->assertOk()->assertJsonCount(1, 'query.results')
-            ->assertJsonPath('query.results.Dreizehn Inseln.visibleWithFog', true);
+        if ($recipient === $admin) {
+            $page->assertSee('Wiki-Städte')->assertSee(url('maddraxikon-staedte').'?'.parse_url($url, PHP_URL_QUERY), false);
+            $this->getJson('/maddraxikon-staedte'.$query)->assertOk()->assertJsonCount(1, 'query.results')
+                ->assertJsonPath('query.results.Dreizehn Inseln.visibleWithFog', true);
+        } else {
+            $page->assertDontSee('Wiki-Städte')->assertDontSee('maddraxikon-staedte');
+            $this->getJson('/maddraxikon-staedte'.$query)->assertForbidden();
+        }
         $this->get('/maddraxiversum/karte/welt/0/0/0'.$query)->assertForbidden();
         $this->postJson(route('maddraxiversum.feedback').$query, $position)->assertForbidden();
     }
@@ -250,7 +258,8 @@ test('index shows map when user has unlocked reward', function (): void {
         ->assertSee('data-world-zoom="6"', false)
         ->assertSee('data-maddraxiversum-labels checked', false)
         ->assertSee('data-maddraxiversum-cities checked', false)
-        ->assertSee('data-maddraxiversum-wiki-cities autocomplete="off"', false)
+        ->assertDontSee('data-maddraxiversum-wiki-cities')
+        ->assertDontSee('maddraxikon-staedte')
         ->assertSee('aria-controls="map-settings"', false)
         ->assertSee('data-place-filter="tech"', false)
         ->assertSee('data-place-filter="bunker"', false)
@@ -1129,7 +1138,45 @@ test('index shows effective maddraxiversum rule when reward is locked', function
     $response->assertSee('Sonderaktion: Jetzt für einen begrenzten Zeitraum 2 Baxx pro Mission!');
 });
 
-test('only admins receive city markers outside the regions revealed by the fog', function (): void {
+test('only club admins with map access can enable or request legacy wiki markers', function (): void {
+    $this->mock(MaddraxikonApiClient::class)->shouldReceive('mapCities')->never();
+    $this->getJson('/maddraxikon-staedte')->assertUnauthorized();
+    $this->actingAs($this->actingMember('Admin'))->getJson('/maddraxikon-staedte')->assertForbidden();
+    foreach (['Mitglied', 'Mitwirkender', 'Kassenwart', 'Vorstand'] as $role) {
+        $user = $this->actingMember($role);
+        $this->purchaseMaddraxiversumReward($user);
+        $this->actingAs($user)->get('/maddraxiversum')->assertOk()->assertSee('data-maddraxiversum-cities')
+            ->assertDontSee('Wiki-Städte')->assertDontSee('data-maddraxiversum-wiki-cities')->assertDontSee('maddraxikon-staedte');
+        $this->getJson('/maddraxikon-staedte?nebel=aus')->assertForbidden();
+    }
+
+    $owner = $this->unlockedMapMember();
+    $this->actingAs($owner)->get('/maddraxiversum')->assertSee('Züri')->assertDontSee('Wiki-Städte');
+    $this->getJson('/maddraxikon-staedte')->assertForbidden();
+    $group = Team::factory()->create(['personal_team' => false, 'name' => 'AG Karte']);
+    $group->users()->attach($owner, ['role' => 'Admin']);
+    $owner->forceFill(['current_team_id' => $group->id])->save();
+    $this->actingAs($owner->fresh())->get('/maddraxiversum')->assertOk()->assertDontSee('Wiki-Städte');
+    $this->getJson('/maddraxikon-staedte')->assertForbidden();
+});
+
+test('wiki access follows the club admin role across a team switch and ends when the role is revoked', function (): void {
+    $admin = $this->actingMember('Admin');
+    $this->purchaseMaddraxiversumReward($admin);
+    $group = Team::factory()->create(['personal_team' => false, 'name' => 'AG Karte']);
+    $group->users()->attach($admin, ['role' => 'Mitglied']);
+    $admin->forceFill(['current_team_id' => $group->id])->save();
+    $this->mock(MaddraxikonApiClient::class)->shouldReceive('mapCities')->once()->andReturn([]);
+    $this->actingAs($admin->fresh())->get('/maddraxiversum')->assertOk()->assertSee('Wiki-Städte');
+    $this->getJson('/maddraxikon-staedte')->assertOk();
+
+    Team::membersTeam()->users()->updateExistingPivot($admin->id, ['role' => 'Mitglied']);
+    $this->actingAs($admin->fresh())->get('/maddraxiversum')->assertOk()
+        ->assertSee('data-maddraxiversum-cities')->assertDontSee('Wiki-Städte');
+    $this->getJson('/maddraxikon-staedte')->assertForbidden();
+});
+
+test('admins can inspect legacy wiki markers with their world access or a restricted review link', function (): void {
     $city = fn (float $lat, float $lon) => ['printouts' => ['Koordinaten' => [compact('lat', 'lon')]]];
     Http::fake(['de.maddraxikon.com/*' => Http::response(['query' => ['results' => [
         'Rooma' => $city(41.9, 12.48),
@@ -1205,13 +1252,23 @@ test('only admins receive city markers outside the regions revealed by the fog',
         'Neu-Drytor' => $city(25.04375, -45.71458),
         'Unbekannt' => ['printouts' => []],
     ]]])]);
-    $this->actingAs($this->actingMember('Ehrenmitglied'))->getJson('/maddraxikon-staedte?nebel=aus')
+    $admin = $this->actingMember('Admin');
+    $this->purchaseMaddraxiversumReward($admin);
+    $this->actingAs($admin)->get('/maddraxiversum')->assertOk()
+        ->assertSee('Wiki-Städte')->assertSee('data-maddraxiversum-wiki-cities autocomplete="off"', false)
+        ->assertSee('data-wiki-cities-url="'.url('maddraxikon-staedte').'"', false);
+    $reviewUrl = static function (array $countries): string {
+        $url = app(MapFeedbackLink::class)->url(['lat' => 45, 'lng' => 10, 'zoom' => 8, 'fog' => true], $countries);
+
+        return '/maddraxikon-staedte?nebel=aus&'.parse_url($url, PHP_URL_QUERY);
+    };
+    $this->getJson($reviewUrl([]))
         ->assertOk()->assertJsonCount(4, 'query.results')
         ->assertJsonPath('query.results.Rooma.visibleWithFog', true)
         ->assertJsonPath('query.results.Neu-Drytor.visibleWithFog', true)
         ->assertJsonMissingPath('query.results.Züri')
         ->assertJsonMissingPath('query.results.Amerdaam');
-    $this->actingAs($this->unlockedMapMember())->getJson('/maddraxikon-staedte?nebel=aus')
+    $this->getJson($reviewUrl(array_keys(MaddraxiversumAccess::COUNTRIES)))
         ->assertOk()->assertJsonCount(28, 'query.results')
         ->assertJsonPath('query.results.Rooma.visibleWithFog', true)
         ->assertJsonPath('query.results.Paleemo.visibleWithFog', true)
@@ -1281,9 +1338,7 @@ test('only admins receive city markers outside the regions revealed by the fog',
         ->assertJsonMissingPath('query.results.Luxemburg')
         ->assertJsonPath('query.results.Korsika.visibleWithFog', true)
         ->assertJsonMissingPath('query.results.Monacco');
-    $admin = $this->actingMember('Admin');
-    $this->purchaseMaddraxiversumReward($admin);
-    $this->actingAs($admin)->getJson('/maddraxikon-staedte')->assertOk()
+    $this->getJson('/maddraxikon-staedte')->assertOk()
         ->assertJsonMissingPath('query.results.Unbekannt')
         ->assertJsonPath('query.results.Neu-Drytor.visibleWithFog', true)
         ->assertJsonPath('query.results.Rooma.visibleWithFog', true)

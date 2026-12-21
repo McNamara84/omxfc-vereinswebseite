@@ -409,7 +409,8 @@ Route::middleware(['auth', 'verified', 'redirect.if.anwaerter'])->group(function
             ->whereIn('layer', ['ittalya', 'welt'])
             ->where(['z' => '[0-9]{1,2}', 'x' => '[0-9]{1,4}', 'y' => '[0-9]{1,4}'])
             ->name('maddraxiversum.tile');
-        Route::get('/maddraxikon-staedte', 'getCities');
+        Route::get('/maddraxikon-staedte', 'getCities')
+            ->middleware('can:view-maddraxiversum-wiki-cities');
         Route::post('/mission/starten', 'startMission');
         Route::post('/mission/status-pruefen', 'checkMissionStatus');
         Route::get('/mission/status', 'getMissionStatus');

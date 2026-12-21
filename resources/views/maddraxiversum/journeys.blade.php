@@ -19,7 +19,12 @@
             @if ($canRevealWorld && $review === null)
                 <label><input type="checkbox" class="toggle" data-maddraxiversum-fog checked autocomplete="off">Kartennebel</label>
             @endif
-            <label title="Alte Stadtmarker aus dem Maddraxikon"><input type="checkbox" class="toggle" data-maddraxiversum-wiki-cities autocomplete="off">Wiki-Städte</label>
+            @can('view-maddraxiversum-wiki-cities')
+                <label title="Alte Stadtmarker aus dem Maddraxikon">
+                    <input type="checkbox" class="toggle" data-maddraxiversum-wiki-cities autocomplete="off"
+                           data-wiki-cities-url="{{ url('maddraxikon-staedte').$reviewQuery }}">Wiki-Städte
+                </label>
+            @endcan
         </div>
         @include('maddraxiversum.places')
         <div class="journey-row journey-main">

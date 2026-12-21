@@ -84,6 +84,8 @@ class AuthServiceProvider extends ServiceProvider
         Gate::define('access-dashboard', fn (User $user) => $user->currentTeam !== null
             && $user->hasTeamPermission($user->currentTeam, 'read'));
 
+        Gate::define('view-maddraxiversum-wiki-cities', fn (User $user): bool => $user->mitgliederTeamRole() === Role::Admin);
+
         Gate::define('access-rpg-char-editor', fn (User $user) => $user->hasAnyMitgliederTeamRole(Role::Admin)
             || $user->isMemberOfTeam('AG Rollenspiel'));
     }
