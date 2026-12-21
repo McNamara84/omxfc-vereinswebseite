@@ -1,8 +1,33 @@
 import L from 'leaflet';
+import { mapLongitude } from './maddraxiversum-coordinates';
 import '../css/maddraxiversum-places.css';
 
 const preference = 'omxfc.maddraxiversum.places';
 const hydritTypes = new Set(['hydrit', 'abandoned', 'station']);
+
+function depthProfile({ km, depths }) {
+    const figure = document.createElement('figure');
+    figure.className = 'place-depth-profile';
+    const heading = document.createElement('figcaption');
+    heading.textContent = `Meeresboden · ${km} km von West nach Ost`;
+    const bars = document.createElement('div');
+    const center = Math.floor(depths.length / 2);
+    bars.setAttribute('role', 'img');
+    bars.setAttribute('aria-label', `Westen ${depths[0]} m, Stadt ${depths[center]} m, Osten ${depths.at(-1)} m Tiefe`);
+    const top = Math.min(...depths) - 5;
+    const bottom = Math.max(...depths) + 5;
+    for (const [index, depth] of depths.entries()) {
+        const bar = document.createElement('span');
+        bar.style.height = (bottom - depth) / (bottom - top) * 100 + '%';
+        if (index === center) bar.className = 'at-city';
+        bars.append(bar);
+    }
+    const source = document.createElement('small');
+    source.textContent = `Stadtpunkt ca. ${depths[center]} m · Modell aus NOAA ETOPO mit +8 m Meeresspiegel, vertikal überhöht.`;
+    figure.append(heading, bars, source);
+    return figure;
+}
+
 // Weitere Treffer der Wiki-Abfrage sind Dörfer, Bauwerke,
 // alte Ortsnamen oder ein anderer Zeitstand desselben Orts.
 const replaced = new Set([
@@ -80,12 +105,8 @@ export function mountMapPlaces(root, map, cityToggle, signal, fog = true) {
         return cityToggle.checked && filters[place.type].checked;
     }
 
-    function longitude(lon) {
-        return fog ? lon : lon + 360 * Math.round((map.getCenter().lng - lon) / 360);
-    }
-
     function markerPosition(place, zoom) {
-        const point = L.latLng(place.lat, longitude(place.lon));
+        const point = L.latLng(place.lat, mapLongitude(place.lon, map.getCenter().lng, fog));
         const offset = place.layouts[zoom]?.offset;
         return offset ? map.unproject(map.project(point, zoom).add(offset), zoom) : point;
     }
@@ -100,6 +121,12 @@ export function mountMapPlaces(root, map, cityToggle, signal, fog = true) {
         if (zoomButton.hidden) return;
         const title = targets.length === 1 ? targets[0].name : selected.name + ' und Umgebung';
         zoomButton.textContent = title + ' · Z12';
+    }
+
+    function updateProfile() {
+        card.querySelector('.place-depth-profile')?.remove();
+        const profile = selected.depthProfiles?.[map.getZoom()];
+        if (profile) zoomButton.before(depthProfile(profile));
     }
 
     function showYear(year) {
@@ -127,7 +154,7 @@ export function mountMapPlaces(root, map, cityToggle, signal, fog = true) {
         updateViewport();
         button?.setAttribute('aria-expanded', 'false');
         if (restoreFocus) (button ?? root).focus({ preventScroll: true });
-        map.fire('placepanelchange');
+        map.fire('placepanelchange', { place: null });
     }
 
     function open(place) {
@@ -140,6 +167,7 @@ export function mountMapPlaces(root, map, cityToggle, signal, fog = true) {
         button.setAttribute('aria-expanded', 'true');
         showYear('2556');
         updateZoomButton();
+        updateProfile();
         card.hidden = false;
         panel.scrollTop = card.offsetTop + card.offsetHeight > panel.clientHeight ? card.offsetTop : 0;
         find('#place-title').focus({ preventScroll: true });
@@ -148,7 +176,7 @@ export function mountMapPlaces(root, map, cityToggle, signal, fog = true) {
             paddingTopLeft: [40, compact ? panel.offsetHeight + 40 : 40],
             paddingBottomRight: [compact ? 44 : panel.offsetWidth + 44, 64], animate: false,
         });
-        map.fire('placepanelchange');
+        map.fire('placepanelchange', { place: place.name });
     }
 
     function render() {
@@ -161,7 +189,10 @@ export function mountMapPlaces(root, map, cityToggle, signal, fog = true) {
             close();
             if (hadFocus) root.focus({ preventScroll: true });
         }
-        if (selected) updateZoomButton();
+        if (selected) {
+            updateZoomButton();
+            if (selected.depthProfiles) updateProfile();
+        }
         const entries = [];
         const reservedNames = new Set();
         for (const place of places) {
@@ -242,7 +273,7 @@ export function mountMapPlaces(root, map, cityToggle, signal, fog = true) {
                 const overflow = fold.getBoundingClientRect().bottom - panel.getBoundingClientRect().bottom;
                 if (overflow > 0) panel.scrollTop += overflow;
             }
-            map.fire('placepanelchange');
+            map.fire('placepanelchange', { place: selected?.name });
         }, { signal });
     }
     cityToggle.addEventListener('change', render, { signal });

@@ -3272,5 +3272,93 @@
         "description": "Die Rastaffs errichten am Ufer Hütten aus Schilf und Stroh. Sie handeln unter anderem mit Coffey und den kleinen grünen Todis. Der Fluss mündet bei Harbour View ins Meer.",
         "source": "MX 328",
         "url": "https://de.maddraxikon.com/index.php?title=Jamaika&oldid=124391"
+    },
+    {
+        "name": "Skölnirziti",
+        "region": "sea",
+        "type": "city",
+        "lat": 69.6517,
+        "lon": 18.9556,
+        "minZoom": 10,
+        "compact": true,
+        "side": "left",
+        "width": 102,
+        "labelAnchors": {
+            "10": [[64, 45]]
+        },
+        "category": "Stadt",
+        "heading": "Die hölzerne Hauptstadt von Tromsoy",
+        "description": "Vier Meter hohe Palisaden schützen die Stadt hinter dem Fichtenwald. Vom Tor führt eine breite Straße hinauf zum siebenstöckigen Palast König Skölnirs. Am Hafen liegt das Armenviertel.",
+        "note": "2519 suchen Orland, Rulfan und Dave auf der Insel nach Koox. In der unterirdischen NATO-Wetterstation 137 stoßen sie auf Taratzen.",
+        "source": "MX 92 und 104",
+        "url": "https://de.maddraxikon.com/index.php?title=Sk%C3%B6lnirziti&oldid=124331"
+    },
+    {
+        "name": "Byornia",
+        "region": "sea",
+        "type": "city",
+        "lat": 74.503611,
+        "lon": 19.001111,
+        "minZoom": 9,
+        "compact": true,
+        "side": "right",
+        "width": 84,
+        "category": "Hafenstadt",
+        "heading": "An der Nordküste von Byorn",
+        "description": "An der Kaimauer beginnt das Hafenviertel mit den Schenken Robbenstübchen und Rotnasige Reen. Wer in die Bucht einläuft, sieht rechts auf der Anhöhe das Fort Nyflheim.",
+        "note": "2520 versteigert Ukluk hier Rulfan und Ragnar Orland. Kurz darauf nimmt die Flotte Eynar Rotbarts die Stadt ein.",
+        "source": "MX 104",
+        "url": "https://de.maddraxikon.com/index.php?title=Byornia&oldid=124820"
+    },
+    {
+        "name": "Dorf der Hoggads",
+        "region": "sea",
+        "type": "city",
+        "lat": 78.99479,
+        "lon": 30.15368,
+        "minZoom": 10,
+        "compact": true,
+        "side": "right",
+        "width": 174,
+        "labelAnchors": {
+            "11": [[87, 49]],
+            "12": [[92, 51]]
+        },
+        "category": "Dorf",
+        "heading": "Am langen Pier von Eilov Duum",
+        "description": "Bei Ebbe müssen Gefangene in den Felsgrotten schwarze Fa’rea-Schnecken sammeln. Die Hoggads verarbeiten sie zu Kinksais. Zu den Schauplätzen gehören auch das Sklavenlager und der Steinkreis.",
+        "note": "Im Februar 2520 befreien Matt und Aruula Rulfan, Dave und Sigurs Mannschaft. Die DROTTNING sinkt, Sigur entkommt mit der FREKI.",
+        "source": "MX 105",
+        "url": "https://de.maddraxikon.com/index.php?title=Eilov_Duum&oldid=124324"
+    },
+    {
+        "name": "Torkur",
+        "region": "sea",
+        "type": "hydrit",
+        "lat": 61.93283693604757,
+        "lon": -175.472616253121,
+        "minZoom": 6,
+        "side": "right",
+        "width": 74,
+        "category": "Hydritenstadt",
+        "heading": "Unter den Kuppeln der Beringsee",
+        "description": "Die Hydriten zählen dieses Gewässer zum Nordmeer. Eine Transportröhre führt zur Stadt. In der transparenten Zentralkuppel liegen Stadtpalast, Kaserne, Verwaltung und Forschungsbetriebe. Direkt daneben steht das Hydrosseum.",
+        "note": "Als Quart’ol, Mer’ol, Rulfan und Dave 2519 eintreffen, wirkt die Stadt verlassen. Ihre Bewohner haben sich vor dem Hydrosseum versammelt.",
+        "source": "MX 70, 76 und 177",
+        "url": "https://de.maddraxikon.com/index.php?title=Torkur&oldid=124825",
+        "depthProfiles": {
+            "10": {
+                "km": 44,
+                "depths": [102, 102, 101, 101, 100, 100, 100, 100, 99, 99, 98, 97, 97, 96, 96, 95, 94, 93, 91, 90, 89, 90, 92, 93, 92, 90, 87, 85, 85, 86, 89, 92, 91, 93, 91]
+            },
+            "11": {
+                "km": 22,
+                "depths": [99, 99, 98, 98, 98, 97, 97, 97, 97, 96, 96, 96, 95, 95, 95, 94, 94, 93, 92, 91, 90, 90, 89, 89, 89, 90, 91, 92, 92, 93, 93, 92, 91, 90, 88]
+            },
+            "12": {
+                "km": 11,
+                "depths": [97, 96, 96, 96, 96, 96, 96, 95, 95, 95, 95, 95, 94, 94, 94, 94, 93, 93, 92, 92, 92, 91, 91, 90, 90, 90, 89, 89, 89, 89, 89, 89, 89, 90, 90]
+            }
+        }
     }
 ]

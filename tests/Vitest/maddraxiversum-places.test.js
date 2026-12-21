@@ -76,6 +76,57 @@ afterEach(() => {
     vi.useRealTimers();
 });
 
+it('keeps Torkur in the visible copy of the Bering Sea and scales the model profile with zoom', async () => {
+    const torkur = places.find(place => place.name === 'Torkur');
+    const position = [torkur.lat, torkur.lon + 360];
+    mount();
+    map.setView(position, 6);
+    await paint();
+    expect(names()).toContain('Torkur');
+    expect(pin('Torkur')).not.toBeNull();
+    cities.click();
+    pin('Torkur').click();
+    expect(card.textContent).toContain('Hydrosseum');
+    expect(card.querySelector('figure')).toBeNull();
+    for (const [zoom, distance] of [[10, 44], [11, 22], [12, 11]]) {
+        map.setView(position, zoom);
+        expect(card.querySelector('figcaption').textContent).toContain(distance + ' km');
+        expect(card.querySelector('[role="img"]').getAttribute('aria-label')).toContain('Stadt 93 m');
+        expect(card.querySelectorAll('figure span')).toHaveLength(35);
+    }
+    map.setView(position, 9);
+    expect(card.querySelector('figure')).toBeNull();
+    filter('hydritenorte');
+    expect(card.hidden).toBe(true);
+    expect(pin('Torkur')).toBeNull();
+    map.setView([torkur.lat, torkur.lon], 12);
+    filter('hydritenorte');
+    expect(pin('Torkur')).not.toBeNull();
+});
+
+it('only labels the pier with the village card open and the shared names enabled', async () => {
+    const village = places.find(place => place.name === 'Dorf der Hoggads');
+    const pier = { name: 'Pier', kind: 'landscape', place: village.name, lat: 78.994802, lon: 30.189779, width: 34, height: 19, size: 15 };
+    http.get.mockResolvedValue({ data: { margin: 5, levels: { 12: [pier] } } });
+    mount();
+    map.setView([village.lat, village.lon], 12);
+    await paint();
+    const details = () => root.querySelector('.maddraxiversum-label--landscape');
+    expect(details()).toBeNull();
+    pin(village.name).click();
+    await paint();
+    expect(details().textContent).toBe('Pier');
+    labels.click();
+    await paint();
+    expect(details()).toBeNull();
+    labels.click();
+    await paint();
+    expect(details().textContent).toBe('Pier');
+    find('[data-place-close]').click();
+    await paint();
+    expect(details()).toBeNull();
+});
+
 it.each(['Upsalaa', 'Gustaavs-Bunker'])('updates the open %s card when an admin changes the fog layer', name => {
     const layer = mount();
     map.setView([59.859722, 17.641111], 12);

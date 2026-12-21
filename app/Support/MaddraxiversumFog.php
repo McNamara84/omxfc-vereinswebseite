@@ -12,7 +12,7 @@ final readonly class MaddraxiversumFog
 {
     public const int LABEL_MARGIN = 5;
 
-    private const array SEAS = ['aermelkanal', 'ostsee', 'nordsee', 'atlantik'];
+    private const array SEAS = ['aermelkanal', 'ostsee', 'nordsee', 'atlantik', 'nordmeer'];
 
     private MaddraxiversumCoasts $coasts;
 
@@ -126,6 +126,10 @@ final readonly class MaddraxiversumFog
 
     private function containingRegion(float $lat, float $lon, bool $projected = false): ?string
     {
+        // Der Strahltest schließt den linken Polygonrand ein und den rechten aus.
+        if ($lon === 180.0) {
+            $lon = -180.0;
+        }
         $bands = $projected
             ? $this->projectedEdges
             : ($this->edges ??= $this->indexEdges(false));
@@ -181,18 +185,26 @@ final readonly class MaddraxiversumFog
             $dx -= 360 * round($dx / 360);
             $dy = self::mercator($path[$i][0]) - $y;
             $start = 0.0;
-            foreach ($this->crossings($x, $y, $dx, $dy) as $end) {
+            $cuts = $this->crossings($x, $y, $dx, $dy);
+            if (abs($x + $dx) > 180) {
+                // Die Beringsee und ihre Küsten liegen in beiden Hälften der
+                // Weltkarte. Die Schnittparameter beziehen sich auf dieselbe Strecke.
+                $other = $x + ($dx > 0 ? -360 : 360);
+                $cuts = array_merge($cuts, $this->crossings($other, $y, $dx, $dy));
+            }
+            sort($cuts);
+            foreach ($cuts as $end) {
                 if ($end - $start < 1e-10) {
                     continue;
                 }
                 $mid = ($start + $end) / 2;
-                if ($this->containingRegion($y + $dy * $mid, $x + $dx * $mid, true) !== null) {
+                if ($this->containingRegion($y + $dy * $mid, self::longitude($x + $dx * $mid), true) !== null) {
                     if ($part === []) {
-                        $part[] = $start === 0.0 ? $path[$i - 1] : [self::latitude($y + $dy * $start), $x + $dx * $start];
+                        $part[] = $start === 0.0 ? $path[$i - 1] : [self::latitude($y + $dy * $start), self::longitude($x + $dx * $start)];
                     }
                 } elseif ($part !== []) {
                     if ($start !== 0.0) {
-                        $part[] = [self::latitude($y + $dy * $start), $x + $dx * $start];
+                        $part[] = [self::latitude($y + $dy * $start), self::longitude($x + $dx * $start)];
                     }
                     $parts[] = $part;
                     $part = [];
@@ -210,7 +222,12 @@ final readonly class MaddraxiversumFog
         return $parts;
     }
 
-    /** @return list<float> Aufsteigende Schnittparameter der Strecke mit den Polygonkanten. */
+    private static function longitude(float $lon): float
+    {
+        return $lon - 360 * floor(($lon + 180) / 360);
+    }
+
+    /** @return list<float> Schnittparameter der Strecke mit den Polygonkanten. */
     private function crossings(float $x, float $y, float $dx, float $dy): array
     {
         $cuts = [1.0];
@@ -238,11 +255,11 @@ final readonly class MaddraxiversumFog
                 $b = $d;
             }
         }
-        sort($cuts);
 
         return $cuts;
     }
 
+    /** @param list<float> $cuts */
     private static function cut(array &$cuts, float $x, float $y, float $dx, float $dy, float $a, float $b, float $c, float $d): void
     {
         $u = $c - $a;
@@ -314,6 +331,16 @@ final readonly class MaddraxiversumFog
 
     private function areaVisible(int $world, int $left, int $top, int $width, int $height): bool
     {
+        // Ein Name über der Datumsgrenze muss auf beiden Randkacheln frei sein.
+        if ($left < 0 || $left >= $world) {
+            $left = ($left % $world + $world) % $world;
+        }
+        if ($left + $width > $world) {
+            $first = $world - $left;
+
+            return $this->areaVisible($world, $left, $top, $first, $height)
+                && $this->areaVisible($world, 0, $top, $width - $first, $height);
+        }
         $north = (int) floor(self::latitude(180 - ($top - 1) * 360 / $world));
         $south = (int) floor(self::latitude(180 - ($top + $height + 1) * 360 / $world));
         $regions = $this->regions();

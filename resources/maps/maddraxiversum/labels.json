@@ -22,6 +22,9 @@
         {"name": "Ausala", "region": "world", "kind": "continent", "lat": -24.20689, "lon": 133.59375, "width": 79, "size": 17, "spacing": 2.1}
     ],
     "3": [
+        {"name": "Nordmeer", "region": "sea", "kind": "sea", "lat": 73.455517, "lon": 17.861719, "width": 70, "size": 15},
+        {"name": "Meera-See", "region": "sea", "kind": "sea", "lat": 77.907601, "lon": 73.935937, "width": 74, "size": 15},
+        {"name": "Beringsee", "region": "sea", "kind": "sea", "lat": 58.519483, "lon": -177.585938, "width": 69, "size": 15},
         {"name": "Alanta-See", "kind": "sea", "lat": 33.43144, "lon": -36.91406, "width": 159, "size": 29, "spacing": 3.2},
         {"name": "Afra", "region": "world", "kind": "continent", "lat": 18.47961, "lon": 15.11719, "width": 90, "size": 27, "spacing": 6},
         {"name": "Meeraka", "region": "world", "kind": "continent", "lat": 51.50874, "lon": -92.28516, "width": 163, "size": 27, "spacing": 5.6},
@@ -42,6 +45,10 @@
         {"name": "Rocky Mountains", "region": "world", "kind": "range", "lat": 41, "lon": -113, "width": 137, "size": 12, "spacing": 1.3, "angle": 51}
     ],
     "4": [
+        {"name": "Meera-See", "region": "sea", "kind": "sea", "lat": 77.215387, "lon": 124.436719, "width": 128, "size": 26, "alternatives": [
+            {"lat": 76, "lon": 59}
+        ]},
+        {"name": "Beringsee", "region": "sea", "kind": "sea", "lat": 59.9, "lon": -177.7, "width": 79, "size": 17},
         {"name": "Alanta-See", "kind": "sea", "lat": 51.01375, "lon": -31.37695, "width": 187, "size": 34, "spacing": 4},
         {"name": "Pazifa-See", "kind": "sea", "lat": -4.74068, "lon": -100.54688, "width": 129, "size": 25, "spacing": 2},
         {"name": "Espaana", "region": "world", "kind": "country", "lat": 39.90974, "lon": -0.35156, "width": 86, "size": 21, "spacing": 1},
@@ -71,13 +78,20 @@
         {"name": "Himalaya", "region": "world", "kind": "range", "lat": 28.8, "lon": 86.1, "width": 104, "size": 16, "spacing": 2.6, "angle": 14}
     ],
     "5": [
+        {"name": "Nebelinseln", "region": "sea", "kind": "island", "lat": 78.39159, "lon": 19.727891, "width": 175, "size": 25, "uppercase": true, "spacing": 1.55},
+        {"name": "Byorn", "region": "sea", "kind": "island", "lat": 74.446546, "lon": 21.749375, "width": 61, "size": 17, "uppercase": true, "spacing": 1.55},
+        {"name": "Eilov Duum", "region": "sea", "kind": "island", "lat": 79.028082, "lon": 33.306992, "width": 96, "size": 16, "uppercase": true, "spacing": 1.55},
+        {"name": "Meera-See", "region": "sea", "kind": "sea", "lat": 75.853348, "lon": 9.488633, "width": 128, "size": 26},
+        {"name": "Beringsee", "region": "sea", "kind": "sea", "lat": 59.95, "lon": -177.7, "width": 92, "size": 20},
         {"name": "Pazifa-See", "kind": "sea", "lat": -4.74068, "lon": -100.54688, "width": 145, "size": 28, "spacing": 2},
         {"name": "Alanta-See", "kind": "sea", "lat": 48.04871, "lon": -11.51367, "width": 141, "size": 27, "spacing": 2.2},
         {"name": "Nordsee", "kind": "sea", "lat": 55.628, "lon": 3.20801, "width": 95, "size": 26, "spacing": 1.6},
         {"name": "Fraace", "region": "fraace", "kind": "country", "lat": 46.83013, "lon": 1.4502, "width": 82, "size": 24, "spacing": 1.6},
         {"name": "Doyzland", "region": "doyzland", "kind": "country", "lat": 49.38237, "lon": 9.75586, "width": 107, "size": 23, "spacing": 1.35},
         {"name": "Espaana", "region": "world", "kind": "country", "lat": 40.24599, "lon": -1.4502, "width": 98, "size": 23, "spacing": 1.75},
-        {"name": "Nordmeer", "kind": "sea", "lat": 62.91523, "lon": -1.05469, "width": 105, "size": 23, "spacing": 1},
+        {"name": "Nordmeer", "kind": "sea", "lat": 62.91523, "lon": -1.05469, "width": 105, "size": 23, "spacing": 1, "alternatives": [
+            {"lat": 68.553801, "lon": -4.568164}
+        ]},
         {"name": "Poolen", "region": "world", "kind": "country", "lat": 52.10651, "lon": 20.87402, "width": 80, "size": 23, "spacing": 1.6},
         {"name": "Eirii", "region": "world", "kind": "country", "lat": 53.48805, "lon": -6.85547, "width": 40, "size": 21, "spacing": 1},
         {"name": "Karibik", "kind": "sea", "lat": 15.28419, "lon": -71.19141, "width": 76, "size": 21, "spacing": 0.5},
@@ -119,6 +133,10 @@
         {"name": "Ozark Mountains", "region": "world", "kind": "range", "lat": 37.182202, "lon": -92.515869, "width": 169, "size": 14, "spacing": 2.2, "angle": -14}
     ],
     "6": [
+        {"name": "Beringsee", "region": "sea", "kind": "sea", "lat": 61.06386, "lon": -178.230195, "width": 120, "size": 26},
+        {"name": "Meera-See", "region": "sea", "kind": "sea", "lat": 76, "lon": 100, "width": 118, "size": 24},
+        {"name": "Nebelinseln", "region": "sea", "kind": "island", "lat": 78.48, "lon": 18.55, "width": 168, "size": 24, "uppercase": true, "spacing": 1.55},
+        {"name": "Byorn", "region": "sea", "kind": "island", "lat": 74.1, "lon": 19.1, "width": 61, "size": 17, "uppercase": true, "spacing": 1.55},
         {"name": "Alanta-See", "kind": "sea", "lat": 33.94336, "lon": -69.104, "width": 193, "size": 36, "spacing": 3.8},
         {"name": "Texx", "region": "world", "kind": "region", "lat": 31.76554, "lon": -99.7998, "width": 78, "size": 34, "spacing": 2.5},
         {"name": "Gomex-See", "kind": "sea", "lat": 25.95804, "lon": -91.14258, "width": 162, "size": 32, "spacing": 2.25},
@@ -228,6 +246,11 @@
         {"name": "Werchojansker Gebirge", "region": "world", "kind": "range", "lat": 65.55, "lon": 140.36, "width": 282, "size": 17, "spacing": 2.5, "angle": 22}
     ],
     "7": [
+        {"name": "Meera-See", "region": "sea", "kind": "sea", "lat": 70.452865, "lon": -175.403418, "width": 128, "size": 26},
+        {"name": "Byorn", "region": "sea", "kind": "island", "lat": 74.663293, "lon": 19.08748, "width": 75, "size": 21, "uppercase": true, "spacing": 1.55},
+        {"name": "Spizborgh", "region": "sea", "kind": "island", "lat": 78.50411, "lon": 15.893066, "width": 154, "size": 26, "uppercase": true, "spacing": 1.55},
+        {"name": "Beringstraße", "region": "sea", "kind": "sea", "lat": 65.092616, "lon": -168.946191, "width": 126, "size": 22},
+        {"name": "Beringsee", "region": "sea", "kind": "sea", "lat": 60.9, "lon": -175, "width": 106, "size": 23},
         {"name": "New York", "region": "new-york", "kind": "country", "lat": 42.948381, "lon": -75.596924, "width": 186, "size": 30, "uppercase": true, "spacing": 3},
         {"name": "Kanda", "region": "world", "kind": "country", "lat": 44.535675, "lon": -78.969727, "width": 93, "size": 22, "uppercase": true, "spacing": 2.2},
         {"name": "Ontariosee", "region": "new-york", "kind": "sea", "lat": 43.667872, "lon": -77.980957, "width": 103, "size": 22},
@@ -235,7 +258,12 @@
         {"name": "Catskill Mountains", "region": "new-york", "kind": "landscape", "lat": 42.317939, "lon": -75.014648, "width": 149, "size": 16, "spacing": 0.5},
         {"name": "Long Island", "region": "new-york", "kind": "island", "lat": 41.087632, "lon": -72.553711, "width": 106, "size": 17},
         {"name": "Thul’Izela", "region": "thul-izela", "kind": "country", "lat": 64.97936, "lon": -18.85254, "width": 196, "size": 29, "uppercase": true, "spacing": 3},
-        {"name": "Nordmeer", "kind": "sea", "lat": 66.54389, "lon": -18.52295, "width": 119, "size": 26},
+        {"name": "Nordmeer", "kind": "sea", "lat": 66.54389, "lon": -18.52295, "width": 119, "size": 26, "alternatives": [
+            {"lat": 66.03206, "lon": 5.284131},
+            {"lat": 71.593918, "lon": 24.295996},
+            {"lat": 70.536336, "lon": 14.381006},
+            {"lat": 73.816027, "lon": 16.362871}
+        ]},
         {"name": "Doyzland", "region": "doyzland", "kind": "country", "lat": 50.792, "lon": 10.437, "width": 212, "size": 28, "spacing": 5, "uppercase": true},
         {"name": "Beljeq", "region": "beljeq", "kind": "country", "lat": 50.26828, "lon": 4.25171, "width": 120, "size": 24, "spacing": 4, "uppercase": true},
         {"name": "Nordsee", "kind": "sea", "lat": 53.7877, "lon": 6.1304, "width": 126, "size": 32, "alternatives": [
@@ -309,6 +337,11 @@
         {"name": "Finnischer Meerbusen", "kind": "sea", "lat": 59.922, "lon": 26.059, "width": 181, "size": 19}
     ],
     "8": [
+        {"name": "Spizborgh", "region": "sea", "kind": "island", "lat": 78.556841, "lon": 14.046284, "width": 124, "size": 21, "uppercase": true, "spacing": 1.55},
+        {"name": "Eilov Duum", "region": "sea", "kind": "island", "lat": 79.073311, "lon": 30.302358, "width": 126, "size": 21, "uppercase": true, "spacing": 1.55},
+        {"name": "Meera-See", "region": "sea", "kind": "sea", "lat": 79.11177, "lon": 27.918325, "width": 128, "size": 26},
+        {"name": "Beringsee", "region": "sea", "kind": "sea", "lat": 62.302842, "lon": -176.294111, "width": 120, "size": 26},
+        {"name": "Byorn", "region": "sea", "kind": "island", "lat": 74.196, "lon": 19.1, "width": 68, "size": 19, "uppercase": true, "spacing": 1.55},
         {"name": "New York", "region": "new-york", "kind": "country", "lat": 42.916206, "lon": -77.184448, "width": 154, "size": 25, "uppercase": true, "spacing": 2.5, "alternatives": [
             {"lat": 43.933506, "lon": -74.707031},
             {"lat": 42.714732, "lon": -75.135498}
@@ -330,6 +363,7 @@
             {"lat": 64.51301, "lon": -20.50598}
         ]},
         {"name": "Nordmeer", "kind": "sea", "lat": 66.32427, "lon": -20.80261, "width": 119, "size": 26, "alternatives": [
+            {"lat": 70.044212, "lon": 16.602434},
             {"lat": 66.53077, "lon": -16.32019}
         ]},
         {"name": "Eifel", "region": "doyzland", "kind": "landscape", "lat": 50.14, "lon": 6.7566, "width": 66, "size": 22},
@@ -423,6 +457,10 @@
         {"name": "Kuba", "region": "world", "kind": "island", "lat": 21.54319, "lon": -79.65751, "width": 60, "size": 23}
     ],
     "9": [
+        {"name": "Byorn", "region": "sea", "kind": "island", "lat": 74.399007, "lon": 18.988404, "width": 75, "size": 21, "uppercase": true, "spacing": 1.55},
+        {"name": "Eilov Duum", "region": "sea", "kind": "island", "lat": 79.055276, "lon": 30.128823, "width": 126, "size": 21, "uppercase": true, "spacing": 1.55},
+        {"name": "Spizborgh", "region": "sea", "kind": "island", "lat": 78.49, "lon": 15.78, "width": 107, "size": 18, "uppercase": true, "spacing": 1.55},
+        {"name": "Beringsee", "region": "sea", "kind": "sea", "lat": 62.15, "lon": -176, "width": 102, "size": 22},
         {"name": "New York", "region": "new-york", "kind": "country", "lat": 42.847779, "lon": -76.264343, "width": 144, "size": 23, "uppercase": true, "spacing": 2.3, "alternatives": [
             {"lat": 43.854336, "lon": -73.907776}
         ]},
@@ -509,6 +547,9 @@
         {"name": "Männerinsel", "region": "world", "kind": "island", "lat": 55.127, "lon": 14.95, "width": 138, "size": 23}
     ],
     "10": [
+        {"name": "Byorn", "region": "sea", "kind": "island", "lat": 74.445525, "lon": 18.98887, "width": 82, "size": 23, "uppercase": true, "spacing": 1.55},
+        {"name": "Jammerberg", "region": "sea", "kind": "peak", "lat": 74.413333, "lon": 19.18333, "width": 112, "size": 18, "elevation": "536 m", "terrain": true, "side": "below", "gap": 11},
+        {"name": "Eilov Duum", "region": "sea", "kind": "island", "lat": 79.024276, "lon": 30.203346, "width": 114, "size": 19, "uppercase": true, "spacing": 1.55},
         {"name": "Catskill Mountains", "region": "new-york", "kind": "landscape", "lat": 42.112486, "lon": -74.472198, "width": 217, "size": 24, "spacing": 0.5},
         {"name": "Hudson", "region": "new-york", "kind": "sea", "lat": 41.950299, "lon": -73.77182, "width": 70, "size": 20},
         {"name": "Ontariosee", "region": "new-york", "kind": "sea", "lat": 43.373112, "lon": -79.056244, "width": 111, "size": 24},
@@ -603,6 +644,9 @@
         {"name": "Eisiger Sund", "region": "sveedi", "kind": "sea", "lat": 56.10958, "lon": 15.78461, "width": 145, "size": 27}
     ],
     "11": [
+        {"name": "Tromsoy", "region": "sea", "kind": "island", "lat": 69.694659, "lon": 18.969599, "width": 89, "size": 18, "uppercase": true, "spacing": 1.55},
+        {"name": "Jammerberg", "region": "sea", "kind": "peak", "lat": 74.413333, "lon": 19.18333, "width": 118, "size": 19, "elevation": "536 m", "terrain": true, "side": "below", "gap": 11},
+        {"name": "Eilov Duum", "region": "sea", "kind": "island", "lat": 79.023456, "lon": 30.202766, "width": 120, "size": 20, "uppercase": true, "spacing": 1.55},
         {"name": "Hudsontal", "region": "new-york", "kind": "landscape", "lat": 41.569224, "lon": -74.066391, "width": 118, "size": 23, "spacing": 0.5},
         {"name": "Hudson", "region": "new-york", "kind": "sea", "lat": 41.456622, "lon": -73.98262, "width": 76, "size": 22, "avoidRoutes": true, "alternatives": [
             {"lat": 40.785, "lon": -73.996}
@@ -689,6 +733,14 @@
         {"name": "Marsh Island", "region": "world", "kind": "island", "lat": 29.58615, "lon": -91.82773, "width": 141, "size": 23}
     ],
     "12": [
+        {"name": "Tromsoy", "region": "sea", "kind": "island", "lat": 69.68398, "lon": 18.966049, "width": 94, "size": 19, "uppercase": true, "spacing": 1.55},
+        {"name": "Jammerberg", "region": "sea", "kind": "peak", "lat": 74.413333, "lon": 19.18333, "width": 131, "size": 21, "elevation": "536 m", "terrain": true, "side": "below", "gap": 11},
+        {"name": "Fort Nyflheim", "region": "sea", "kind": "landscape", "lat": 74.498271, "lon": 18.985834, "width": 113, "size": 15, "place": "Byornia"},
+        {"name": "Kaimauer", "region": "sea", "kind": "landscape", "lat": 74.509737, "lon": 19.00094, "width": 85, "size": 15, "place": "Byornia"},
+        {"name": "Pier", "region": "sea", "kind": "landscape", "lat": 78.994802, "lon": 30.189779, "width": 34, "size": 15, "place": "Dorf der Hoggads"},
+        {"name": "Eisblock", "region": "sea", "kind": "landscape", "lat": 79.010389, "lon": 30.193212, "width": 71, "size": 15, "place": "Dorf der Hoggads"},
+        {"name": "Palast", "region": "sea", "kind": "landscape", "lat": 69.655591, "lon": 18.926223, "width": 54, "size": 15, "place": "Skölnirziti"},
+        {"name": "Palisade", "region": "sea", "kind": "landscape", "lat": 69.645443, "lon": 18.941673, "width": 71, "size": 15, "place": "Skölnirziti"},
         {"name": "South Oyster Bay", "region": "new-york", "kind": "sea", "lat": 40.618643, "lon": -73.484459, "width": 188, "size": 26},
         {"name": "Long Island", "region": "new-york", "kind": "island", "lat": 41.019283, "lon": -72.417068, "width": 132, "size": 22, "alternatives": [
             {"lat": 40.703286, "lon": -73.821602}

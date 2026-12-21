@@ -134,17 +134,18 @@ describe('Maddraxiversum lifecycle', () => {
         mount(); wikiCities.click(); await tick();
         expect(mocks.leaflet.map).toHaveBeenCalledWith(document.getElementById('map'), expect.objectContaining({ minZoom: 0, maxZoom: 12 }));
         expect(mocks.map.attributionControl.setPosition).toHaveBeenCalledWith('bottomleft');
-        expect(mocks.leaflet.latLngBounds).toHaveBeenCalledWith([[-60.25, -98.25], [69.25, 30.5]]);
-        const { pad } = mocks.leaflet.latLngBounds.mock.results[0].value;
-        const [[south], [north]] = mocks.leaflet.latLngBounds.mock.calls[0][0];
-        expect(north + (north - south) * pad.mock.calls[0][0]).toBeLessThan(85.051129);
+        expect(mocks.leaflet.latLngBounds).toHaveBeenCalledWith([[-60.25, -180], [81.3, 180]]);
+        const [[, west], [north, east]] = mocks.leaflet.map.mock.calls[0][1].maxBounds;
+        expect(north).toBeLessThan(85.051129);
+        expect(east).toBeGreaterThan(204);
+        expect(west).toBeLessThan(-180);
         expect(mocks.leaflet.tileLayer).toHaveBeenCalledTimes(2);
         expect(mocks.leaflet.tileLayer).toHaveBeenCalledWith('/maddraxiversum/karte/ittalya/{z}/{x}/{y}', expect.objectContaining({
             minZoom: 0,
             maxNativeZoom: 6,
             maxZoom: 12,
-            noWrap: true,
         }));
+        expect(mocks.leaflet.tileLayer.mock.calls[0][1].noWrap).toBeFalsy();
         expect(mocks.leaflet.marker).toHaveBeenCalledTimes(4);
         expect(mocks.leaflet.marker).toHaveBeenCalledWith([41.9, 12.48], expect.objectContaining({ title: 'Rooma' }));
         expect(mocks.leaflet.marker).toHaveBeenCalledWith([47.37174, 8.54226], expect.objectContaining({ title: 'Züri' }));
@@ -162,7 +163,8 @@ describe('Maddraxiversum lifecycle', () => {
         mount(); await tick();
         const [url, options] = mocks.leaflet.tileLayer.mock.calls[1];
         expect(url).toContain('/ittalya/');
-        expect(options).toMatchObject({ minZoom: 7, maxZoom: 12, noWrap: true, bounds: [[-60.25, -98.25], [69.25, 30.5]] });
+        expect(options).toMatchObject({ minZoom: 7, maxZoom: 12, bounds: [[-60.25, -180], [81.3, 180]] });
+        expect(options.noWrap).toBeFalsy();
         const scale = mocks.leaflet.control.scale.mock.results[0].value;
         expect(scale.getContainer().hidden).toBe(true);
         mocks.map.getZoom.mockReturnValue(12);
@@ -185,6 +187,8 @@ describe('Maddraxiversum lifecycle', () => {
             [1862, 1078], [1794, 1092], [1799, 1089],
             // Nigaara Falls, Hochland, Nuu’ork und Long Island.
             [1148, 1503], [1206, 1487], [1206, 1539], [1211, 1540],
+            // Tromsoy, Byorn, Eilov Duum, Torkur und die offene Beringsee.
+            [2263, 928], [2264, 747], [2391, 522], [51, 1144], [4061, 1138],
         ]) {
             for (let z = 7; z <= 12; z++) {
                 const x = column >> (12 - z);
@@ -194,7 +198,7 @@ describe('Maddraxiversum lifecycle', () => {
         }
         const done = vi.fn();
         const gap = details.createTile({ z: 12, x: 2180, y: 1538 }, done);
-        const outside = details.createTile({ z: 12, x: 10, y: 1200 }, done);
+        const outside = details.createTile({ z: 12, x: 10, y: 1900 }, done);
         expect(done).not.toHaveBeenCalled();
         await tick();
         expect(done).toHaveBeenCalledWith(null, gap);

@@ -39,6 +39,8 @@ Beim Wechsel zu Expedition oder Kratersee passt die Karte den Ausschnitt automat
 | Bergwerk der Narod’kratow | 61,8° N, 133,5° O | 63,3° N, 132,7° O | rund 172 km | 200 km |
 | Bruthöhlen | 61,3° N, 127,0° O | 61,7° N, 129,5° O | rund 140 km | 150 km |
 
+Mit dem [Nordmeer](plans/maddraxiversum-nordmeer-2556.md) sind die Abschnitte der Expedition in der Beringsee im Grundzugang sichtbar. Der Nebel schneidet die Wege am Ufer ab. Ein sichtbarer Wasserabschnitt gibt weder die Angaben zu verdeckten Etappen noch den Küstenort Berbow frei. Beim Überqueren der Datumsgrenze zählen die Schnittpunkte beider Kartenränder entlang derselben Strecke.
+
 ## Leseschlüssel
 
 | Farbe | Bedeutung |

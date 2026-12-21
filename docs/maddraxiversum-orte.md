@@ -1,12 +1,12 @@
 # Orte auf der Maddraxiversum-Karte
 
-Der [Ortskatalog](../resources/maps/maddraxiversum/places.json) enthält 207 Orte für das Kartenjahr 2556. Zu den 22 Orten in Ittalya, fünf in Suizza, 55 in Doyzland, vier in Beljeq, 17 in Fraace und 46 in Britana kommen 36 Orte in der [Alanta-See und ihren Randmeeren](plans/maddraxiversum-alanta-see-2556.md), zwölf in [Sveedi und auf den Dreizehn Inseln](plans/maddraxiversum-sveedi-2556.md), drei auf [Thul’Izela](plans/maddraxiversum-thul-izela-2556.md) und sieben in [New York](plans/maddraxiversum-new-york-2556.md). Die Zeichen folgen dem [freigegebenen Entwurf für Ittalya](https://www.figma.com/design/6Tau95fWdKDKxEzYjIWRUk/?node-id=330-205). Jedes Ortsblatt verweist auf eine feste Artikelfassung des Maddraxikons und nennt die Romanstellen oder den Kartenbeleg.
+Der [Ortskatalog](../resources/maps/maddraxiversum/places.json) enthält 211 Orte für das Kartenjahr 2556. Zu den 22 Orten in Ittalya, fünf in Suizza, 55 in Doyzland, vier in Beljeq, 17 in Fraace und 46 in Britana kommen 36 Orte in der [Alanta-See und ihren Randmeeren](plans/maddraxiversum-alanta-see-2556.md), zwölf in [Sveedi und auf den Dreizehn Inseln](plans/maddraxiversum-sveedi-2556.md), drei auf [Thul’Izela](plans/maddraxiversum-thul-izela-2556.md), sieben in [New York](plans/maddraxiversum-new-york-2556.md) und vier im [Nordmeer](plans/maddraxiversum-nordmeer-2556.md). Die Zeichen folgen dem [freigegebenen Entwurf für Ittalya](https://www.figma.com/design/6Tau95fWdKDKxEzYjIWRUk/?node-id=330-205). Jedes Ortsblatt verweist auf eine feste Artikelfassung des Maddraxikons und nennt die Romanstellen oder den Kartenbeleg.
 
 ## Persönlicher Kartennebel
 
-Jeder Ort gehört über `region` zu einem Land, zum Meer (`sea`) oder zur vollständigen Weltansicht (`world`). Der [Grundzugang](maddraxiversum-laender.md) zeigt 22 Orte in Ittalya und elf Unterwasserorte. Die 25 weiteren Orte der Meereskarte, darunter Amerdaam und die Landorte in Danmaak, bleiben auch mit allen acht Ländern verdeckt. Mit Sveedi allein sind 45 Orte zugänglich, mit allen acht Ländern 182.
+Jeder Ort gehört über `region` zu einem Land, zum Meer (`sea`) oder zur vollständigen Weltansicht (`world`). Der [Grundzugang](maddraxiversum-laender.md) zeigt 37 Orte, davon 22 in Ittalya, zwölf unter Wasser und drei auf den Inseln des Nordmeers. Die 25 weiteren Orte der Meereskarte, darunter Amerdaam und die Landorte in Danmaak, bleiben auch mit allen acht Ländern verdeckt. Mit Sveedi allein sind 49 Orte zugänglich, mit allen acht Ländern 186.
 
-Für die Freigabe müssen die Zuordnung und der Anker passen. Der Server filtert auch `nearby` und verwendet bei Bedarf eine Kurzfassung aus `fogText`, solange die dort unter `requires` genannte Region fehlt. Wiki-Städte werden über Namen, Aliasse und Koordinaten geprüft. Eine unbekannte Stadt auf einer Wasserfläche erhält dadurch keine Freigabe. Admins können nach dem Grundkauf alle 207 Ortsblätter ohne Nebel sehen.
+Für die Freigabe müssen die Zuordnung und der Anker passen. Der Server filtert auch `nearby` und verwendet bei Bedarf eine Kurzfassung aus `fogText`, solange die dort unter `requires` genannte Region fehlt. Wiki-Städte werden über Namen, Aliasse und Koordinaten geprüft. Eine unbekannte Stadt auf einer Wasserfläche erhält dadurch keine Freigabe. Admins können nach dem Grundkauf alle 211 Ortsblätter ohne Nebel sehen.
 
 ## Kartenebenen
 
@@ -169,6 +169,19 @@ Die [Detailkarte](plans/maddraxiversum-thul-izela-2556.md) zeigt Delta, Eisfeld,
 Die [Detailkarte von New York](plans/maddraxiversum-new-york-2556.md) zeigt Nuu’ork ab Z7. Auf Z11 kommen die Bunker New City Hall, Grancentation und Calypso sowie La’berty hinzu. Gran’tral steht als Alias und im Ortsblatt der Grancentation. Ab Z12 sind das World Trade Center und der Central Park Zoo einzeln auswählbar. La’berty, die Türme und der Zoo verwenden das Wahrzeichen-Symbol `landmark` im Filter **Ruinenstadt**. Der Schalter **Beschriftungen** gilt für alle sieben Namen.
 
 Mit `compact` verwendet Manhattan kleinere Zeichen und Schriftgrößen. Für die Textpositionen in `labelAnchors` stehen je Zoomstufe die Abstände des Zeichens vom linken und oberen Rand des Textfelds in Pixeln. Diese Varianten haben Vorrang vor den Standardpositionen. Die Nebelprüfung berücksichtigt den Zeichenversatz. Bei sichtbaren Routen weichen die Namen nach Möglichkeit auf freie Positionen aus.
+
+## Nordmeer
+
+Die [Nordmeerkarte](plans/maddraxiversum-nordmeer-2556.md) gehört zum Grundzugang. Alle vier Anker verwenden `region: "sea"`. Die drei Inselorte lassen sich unter **Städte** schalten, Torkur unter **Hydritenorte → Städte**.
+
+| Ab Zoom | Ort | Zugehörige Schauplätze |
+| --- | --- | --- |
+| 6 | Torkur | Zentralkuppel und Hydrosseum in der Beringsee |
+| 9 | Byornia | Kaimauer und Fort Nyflheim auf Byorn |
+| 10 | Skölnirziti | Palast und Palisade auf Tromsoy |
+| 10 | Dorf der Hoggads | Pier und Eisblock auf Eilov Duum |
+
+Auf Z12 zeigt das geöffnete Ortsblatt pro Inselort zwei weitere Namen auf der Karte. Diese Namen folgen **Beschriftungen**. Bei Torkur enthält `depthProfiles` pro Stufe ab Z10 eine Strecke in Kilometern und Tiefen in Metern von West nach Ost. Der mittlere Messpunkt bezeichnet den Meeresboden am Ortsanker. Die Tiefe ist aus dem Gelände abgeleitet.
 
 ## Pflege des Katalogs
 

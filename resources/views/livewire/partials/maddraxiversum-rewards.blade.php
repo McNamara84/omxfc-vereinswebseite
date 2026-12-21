@@ -2,7 +2,8 @@
     <table class="table table-sm sm:table-md">
         <caption class="p-4 text-left">
             <strong>Maddraxiversum · Euree</strong>
-            <p>Der Grundzugang umfasst Ittalya, die Wasserflächen der Alanta-See und ihrer Randmeere sowie die Unterwasserorte.
+            <p>Der Grundzugang umfasst Ittalya, die Alanta-See mit ihren Randmeeren und die Unterwasserorte.
+                Das Nordmeer bis zur Beringsee ist mit den Nebelinseln und Tromsoy automatisch ohne zusätzliche Baxx freigeschaltet.
                 Danach kannst du die Länder in beliebiger Reihenfolge freischalten.</p>
         </caption>
         <thead>

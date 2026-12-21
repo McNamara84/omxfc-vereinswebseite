@@ -1,4 +1,5 @@
 import L from 'leaflet';
+import { mapLongitude } from './maddraxiversum-coordinates';
 import http from './http/client';
 import '@fontsource/source-serif-4/latin-500-italic.css';
 import '../css/maddraxiversum-labels.css';
@@ -129,6 +130,7 @@ export function mountMapLabels(root, map, toggle, signal, fog = true) {
     let url = fog ? root.dataset.labelsUrl : root.dataset.worldLabelsUrl;
     let frame;
     let routeGeometry;
+    let openPlace;
 
     try {
         toggle.checked = localStorage.getItem(preference) !== 'off';
@@ -170,11 +172,9 @@ export function mountMapLabels(root, map, toggle, signal, fog = true) {
         }
         for (const entry of labels) {
             const label = entry.compact && size.x <= 640 ? entry.compact : entry;
-            if (shownNames.has(label.name)) continue;
-            // Bei der umlaufenden Weltkarte nur die nächstgelegene Kopie beschriften.
-            const lon = url === root.dataset.worldLabelsUrl
-                ? label.lon + 360 * Math.round((center - label.lon) / 360)
-                : label.lon;
+            if (shownNames.has(label.name) || (label.place && label.place !== openPlace)) continue;
+            // Auch mit Nebel liegt die Beringsee auf beiden Seiten des 180. Meridians.
+            const lon = mapLongitude(label.lon, center, url === root.dataset.labelsUrl);
             const position = [label.lat, lon];
             if (!reserve(map.latLngToContainerPoint(position), label, size, occupied, catalog.margin, routes)) continue;
 
@@ -260,10 +260,16 @@ export function mountMapLabels(root, map, toggle, signal, fog = true) {
         refresh();
     }, { signal });
     map.on('zoomstart', clear);
+    function placePanelChanged({ place }) {
+        openPlace = place;
+        schedule();
+    }
+
     map.on('move zoomend resize', schedule);
     map.on('journeychange', journeyChanged);
     map.on('placeschange', placesChanged);
-    map.on('placepanelchange feedbackchange', schedule);
+    map.on('placepanelchange', placePanelChanged);
+    map.on('feedbackchange', schedule);
     map.on('layeradd layerremove', markerChanged);
     document.fonts?.addEventListener('loadingdone', () => {
         clear();
@@ -275,7 +281,8 @@ export function mountMapLabels(root, map, toggle, signal, fog = true) {
         map.off('move zoomend resize', schedule);
         map.off('journeychange', journeyChanged);
         map.off('placeschange', placesChanged);
-        map.off('placepanelchange feedbackchange', schedule);
+        map.off('placepanelchange', placePanelChanged);
+        map.off('feedbackchange', schedule);
         map.off('layeradd layerremove', markerChanged);
         clear();
         for (const layer of [names, ranges, peaks, cityNames]) layer.remove();

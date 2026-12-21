@@ -10,7 +10,9 @@ import zlib
 from pathlib import Path
 
 import numpy as np
+import rasterio
 from pyproj import Transformer
+from rasterio.enums import Resampling
 from rasterio.features import shapes, rasterize
 from rasterio.transform import from_origin
 from scipy import ndimage
@@ -92,6 +94,73 @@ def write_new_york(liberty):
     write("new-york.json", {f"New York {i}": ring for i, ring in enumerate(rings(border))})
 
 
+def tromsoy_shores(bounds):
+    # Resolve the narrow straits at the same resolution as the island detail.
+    west, south, east, north = bounds.bounds
+    parts = []
+    for lon, left, right in [(18, west, 19), (19, 19, east)]:
+        with rasterio.open(SOURCES / f"N69_00_E0{lon}_00.tif") as dem:
+            window = dem.window(left, south, right, north)
+            size = (round((north - south) * 3600), round((right - left) * 1800))
+            parts.append(dem.read(1, window=window, out_shape=size))
+    dry = ndimage.binary_fill_holes(np.hstack(parts) > 8)
+    # Group fragments of Tromsoy's shore within three DEM cells of the island.
+    # Preserve the original pixels everywhere else, including both straits.
+    labels, _ = ndimage.label(ndimage.binary_dilation(dry, iterations=3))
+    island = labels[round((north - 69.665) * 3600), round((18.935 - west) * 1800)]
+    if not island:
+        raise ValueError("Tromsoy missing from the elevation model")
+    dry[labels == island] = False
+    transform = from_origin(west, north, 1/1800, 1/3600)
+    for geom, _ in shapes(dry.astype("uint8"), mask=dry, transform=transform):
+        yield from rings(shape(geom).simplify(.00025))
+
+
+def nordmeer_shores(land, previous):
+    # Only add the new water. The existing channels, custom islands and Thul’Izela
+    # keep their own coastlines in the overlapping parts of the Atlantic.
+    sea = union_all([Polygon(p) for p in load(ROOT / "nordmeer.json").values()])
+    archipelago = Polygon([(9.4, 79.7), (10.1, 78.18), (13.8, 76.1), (16.65, 76.2),
+                           (20.95, 76.7), (25, 77.3), (31.7, 78.87), (31.9, 79.18),
+                           (27.68, 79.57), (27.63, 80.33), (23, 80.53), (13.5, 80.07)])
+    byorn = box(18.69, 74.315, 19.37, 74.54)
+    tromsoy = box(18.8, 69.6, 19.1, 69.75)
+    for i, ring in enumerate(tromsoy_shores(tromsoy)):
+        land[f"tromsoy,shore,{i}"] = ring
+    # The harbour points of Aalsuund and Berbow fall just offshore in ETOPO.
+    # Reserve the short shoreline at each landing for its mainland release.
+    for harbour, lon, lat in [("Aalsuund", 6.166667, 62.466667), ("Berbow", -168.090287, 65.636793)]:
+        land[f"{harbour},shore,0"] = next(rings(scale(Point(lon, lat).buffer(1, quad_segs=5), .009, .004)))
+    mask = sea.buffer(.015).difference(union_all([previous, archipelago, byorn]))
+    prepare(mask)
+    size = 5 * RES
+    for y in range(55, 86, 5):
+        for x in range(-180, 180, 5):
+            tile = box(x, y-5, x+5, y)
+            if not mask.intersects(tile):
+                continue
+            west, north = x // 15 * 15, ((y-1) // 15 + 1) * 15
+            name = f"etopo-N{north:02}{'E' if west >= 0 else 'W'}{abs(west):03}.tif"
+            source = SOURCES / name
+            # The southern edge of the Bering Sea uses the global ETOPO grid.
+            if name in {"etopo-N60E150.tif", "etopo-N60E165.tif", "etopo-N60W165.tif"}:
+                source = SOURCES / "etopo-global.tif"
+            with rasterio.open(source) as dem:
+                height = dem.read(1, window=dem.window(*tile.bounds), out_shape=(size, size),
+                                  resampling=Resampling.bilinear)
+            if height.max() <= 8:
+                continue
+            transform = from_origin(x, y, 1/RES, 1/RES)
+            dry = ndimage.binary_fill_holes(height > 8)
+            dry &= rasterize([mask.intersection(tile)], out_shape=dry.shape, transform=transform,
+                             all_touched=True).astype(bool)
+            if tile.intersects(tromsoy):
+                dry &= ~rasterize([tromsoy], out_shape=dry.shape, transform=transform).astype(bool)
+            for i, (geom, _) in enumerate(shapes(dry.astype("uint8"), mask=dry, transform=transform)):
+                for j, ring in enumerate(rings(shape(geom).simplify(.002))):
+                    land[f"{x},{y},{i},{j},north"] = ring
+
+
 def main():
     (ROOT / "fog").mkdir(exist_ok=True)
     sea = union_all([Polygon(points) for name in ("atlantik", "aermelkanal", "nordsee", "ostsee")
@@ -118,7 +187,7 @@ def main():
     # position of a town differs slightly from the original elevation sample.
     sites = {p["name"]: Point(p["lon"], p["lat"]).buffer(.006, quad_segs=3)
              for p in load(ROOT / "places.json")
-             if p["type"] not in ("hydrit", "abandoned", "station", "water")}
+             if p["region"] != "sea" and p["type"] not in ("hydrit", "abandoned", "station", "water")}
     write_new_york(sites["La’berty"])
     pins = list(sites.values())
     # The 15 arc second grid misses narrow strips of land along the Hudson.
@@ -178,6 +247,7 @@ def main():
         land[f"harbor,ny,{i}"] = ring
     for i, geom in enumerate(islands + [pin for pin in pins if sea.intersects(pin)]):
         land[f"detail-{i}"] = next(rings(geom))
+    nordmeer_shores(land, sea)
     write_coasts(land)
 
 

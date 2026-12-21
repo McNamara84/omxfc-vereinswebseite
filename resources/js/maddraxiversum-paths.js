@@ -56,18 +56,18 @@ export function journeyPadding({ x, y }) {
     };
 }
 
-function projectJourneys(map, size, { legs, books, fog }) {
+function projectJourneys(map, size, { legs, books }) {
     const { paddingTopLeft, paddingBottomRight } = journeyPadding(size);
     const centerX = (size.x + paddingTopLeft[0] - paddingBottomRight[0]) / 2;
     const center = map.containerPointToLatLng([centerX, size.y / 2]).lng;
-    const project = path => (fog ? path : unwrapPath(path, center)).map(point => map.latLngToContainerPoint(point));
+    const project = path => unwrapPath(path, center).map(point => map.latLngToContainerPoint(point));
     const routes = legs.map(leg => ({ leg, points: project(leg.path) }));
     const locations = books.filter(book => book.point).map(book => ({ book, points: project([book.point]) }));
 
     // Solange alle Etappen in dieselbe Weltkopie passen, genügt eine Darstellung.
     // Endet ein Weg jenseits ihres Randes, beginnt der Anschluss auf der anderen Seite.
     const width = map.getPixelWorldBounds().getSize().x;
-    if (fog || !routes.some(({ points }) => points.some(p => Math.abs(p.x - centerX) >= width / 2))) {
+    if (!routes.some(({ points }) => points.some(p => Math.abs(p.x - centerX) >= width / 2))) {
         return { routes, locations };
     }
 
