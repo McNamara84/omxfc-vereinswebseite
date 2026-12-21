@@ -70,8 +70,9 @@ countryTest('a member unlocks the map, Sveedi in the fog and Suizza in the table
     await page.goto('/belohnungen');
     const table = page.getByRole('table', { name: /Maddraxiversum/ });
     await expect(table.locator('caption')).toContainText('Pazifa-See');
-    await expect(table.getByText('Zuerst Maddraxiversum freischalten')).toHaveCount(9);
+    await expect(table.getByText('Zuerst Maddraxiversum freischalten')).toHaveCount(10);
     await expect(table.getByRole('row').filter({ hasText: 'New York (Bundesstaat)' })).toContainText('10 Baxx');
+    await expect(table.getByRole('row').filter({ hasText: 'Sylvaania' })).toContainText('10 Baxx');
     await expect(table.getByRole('row').filter({ hasText: 'New Jersey' })).toContainText('10 Baxx');
     await expect(table.getByRole('row').filter({ hasText: 'Thul’Izela' })).toContainText('10 Baxx');
     await table.getByRole('button', { name: 'Freischalten für Maddraxiversum', exact: true }).click();
@@ -117,7 +118,7 @@ countryTest('a member unlocks the map, Sveedi in the fog and Suizza in the table
         balance: JSON.parse(element.dataset.countryWallet).availableBaxx,
         countries: JSON.parse(element.dataset.countryOffers).map(offer => offer.country),
     }));
-    expect(state).toEqual({ balance: 0, countries: ['doyzland', 'beljeq', 'fraace', 'britana', 'thul-izela', 'new-york', 'new-jersey'] });
+    expect(state).toEqual({ balance: 0, countries: ['doyzland', 'beljeq', 'fraace', 'britana', 'thul-izela', 'new-york', 'new-jersey', 'sylvaania'] });
     const button = map.locator('.country-unlock').first();
     await expect(button).toBeVisible();
     await button.click();
@@ -601,6 +602,47 @@ test('New Jersey unlocks its coastal places separately from New York', async ({ 
     await former.press('Space');
     await expect(page.locator('[data-place-card]')).toContainText('2039');
     await expect(page.locator('[data-place-card]')).not.toContainText('Grancentation');
+});
+
+test('Sylvaania opens the three sites around Oorvisto without unlocking the neighbouring states', async ({ page }) => {
+    test.setTimeout(150_000);
+    await page.setViewportSize({ width: 1440, height: 1000 });
+    await login(page, fixture('country-admin').email);
+    await visitFogMap(page, 40.9, -77.716667, 8);
+    const map = page.locator('#map');
+    const state = map.locator('.maddraxiversum-label--region').filter({ hasText: /^Sylvaania$/ });
+    await expect(state).toHaveCount(0);
+    await map.getByRole('button', { name: 'Sylvaania für 10 Baxx freischalten' }).click();
+    const purchase = page.waitForResponse('**/laender/sylvaania/freischalten');
+    await page.locator('[data-country-dialog]').getByRole('button', { name: 'Für 10 Baxx freischalten' }).click();
+    expect((await purchase).status()).toBe(201);
+    await expect(state).toBeInViewport({ timeout: 30_000 });
+    await expect(map).toHaveAttribute('data-country-offers', /new-york/);
+    await expect(map).toHaveAttribute('data-country-offers', /new-jersey/);
+    await visitFogMap(page, 40.0185, -78.618);
+    await expectDetailTiles(page, '1153/1550');
+    const card = page.locator('[data-place-card]');
+    for (const name of ['Oorvisto', 'Morrow-See', 'Haasrobb Inn']) {
+        await expect(map.locator('.maddraxiversum-label--place').getByText(name, { exact: true })).toBeVisible();
+        await map.getByRole('button', { name: new RegExp('^' + name + ' ·') }).press('Enter');
+        await expect(card.locator('[data-place-field="name"]')).toHaveText(name);
+        await page.keyboard.press('Escape');
+    }
+    await map.getByRole('button', { name: 'Oorvisto · Kleinstadt' }).press('Enter');
+    const enlarge = card.getByRole('button', { name: 'Zum vergrößerten Ortsplan' });
+    await enlarge.click();
+    const plan = page.getByRole('dialog', { name: 'Ortsplan von Oorvisto' });
+    await expect(plan.locator('img')).toHaveJSProperty('naturalWidth', 256);
+    await expect(plan.getByRole('listitem')).toHaveCount(10);
+    await expect(plan.locator('img')).toHaveAttribute('src', /\/karte\/ittalya\/12\/1153\/1550$/);
+    await page.keyboard.press('Escape');
+    await expect(enlarge).toBeFocused();
+    await enlarge.press('Enter');
+    await page.setViewportSize({ width: 390, height: 844 });
+    await expect.poll(() => plan.evaluate(element => element.scrollWidth <= element.clientWidth)).toBe(true);
+    await plan.getByRole('button', { name: 'Haasrobb Inn' }).click();
+    await expect(plan).toBeHidden();
+    await expect(card.locator('[data-place-field="name"]')).toHaveText('Haasrobb Inn');
 });
 
 test('the Nordmeer shows Byornia and Torkur on the detailed map with fog', async ({ page }) => {

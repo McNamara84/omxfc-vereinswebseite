@@ -274,6 +274,7 @@
         {"name": "Werchojansker Gebirge", "region": "world", "kind": "range", "lat": 65.55, "lon": 140.36, "width": 282, "size": 17, "spacing": 2.5, "angle": 22}
     ],
     "7": [
+        {"name": "Sylvaania", "region": "sylvaania", "kind": "region", "lat": 41.065873, "lon": -78.281152, "width": 132, "size": 23, "spacing": 1.5},
         {"name": "New Jersey", "region": "new-jersey", "kind": "region", "lat": 40.548, "lon": -74.669, "width": 92, "size": 16, "spacing": 0.3},
         {"name": "Gookal-See", "region": "sea", "kind": "sea", "lat": 26.7, "lon": -110.9, "width": 85, "size": 16, "angle": -50, "scene": {"title": "Gookal-See", "body": "An der Westseite Meerakas greift der ehemalige Golf von Kalifornien tief in die Küste ein. Die Karte des 26. Jahrhunderts nennt ihn Gookal-See.", "source": "Meeraka-Karte", "url": "https://de.maddraxikon.com/index.php?title=Gookal-See&oldid=116162"}},
         {"name": "Pazifa-See", "region": "sea", "kind": "sea", "lat": 24.617508, "lon": -114.618872, "width": 128, "size": 27, "alternatives": [
@@ -380,6 +381,8 @@
         {"name": "Finnischer Meerbusen", "kind": "sea", "lat": 59.922, "lon": 26.059, "width": 181, "size": 19}
     ],
     "8": [
+        {"name": "Sylvaania", "region": "sylvaania", "kind": "region", "lat": 41.029284, "lon": -77.940576, "width": 149, "size": 26, "spacing": 1.5},
+        {"name": "Alleghenys", "region": "sylvaania", "kind": "range", "lat": 40.805133, "lon": -78.813989, "width": 153, "size": 22, "spacing": 3, "angle": -47},
         {"name": "New Jersey", "region": "new-jersey", "kind": "region", "lat": 40.626371, "lon": -74.680425, "width": 109, "size": 19, "spacing": 0.3},
         {"name": "Pazifa-See", "region": "sea", "kind": "sea", "lat": 37.037741, "lon": -124.654641, "width": 124, "size": 26, "alternatives": [
             {"lat": 20.014771, "lon": -158.877297}
@@ -516,6 +519,8 @@
         {"name": "Kuba", "region": "world", "kind": "island", "lat": 21.54319, "lon": -79.65751, "width": 60, "size": 23}
     ],
     "9": [
+        {"name": "Alleghenys", "region": "sylvaania", "kind": "range", "lat": 40.418238, "lon": -79.038521, "width": 160, "size": 23, "spacing": 3, "angle": -53},
+        {"name": "Appalachen", "region": "sylvaania", "kind": "range", "lat": 40.893445, "lon": -76.696357, "width": 168, "size": 23, "spacing": 3, "angle": -27},
         {"name": "New Jersey", "region": "new-jersey", "kind": "region", "lat": 40.735383, "lon": -74.690076, "width": 125, "size": 22, "spacing": 0.3, "alternatives": [
             {"lat": 39.814808, "lon": -74.949165}
         ]},
@@ -622,6 +627,8 @@
         {"name": "Männerinsel", "region": "world", "kind": "island", "lat": 55.127, "lon": 14.95, "width": 138, "size": 23}
     ],
     "10": [
+        {"name": "Alleghenys", "region": "sylvaania", "kind": "range", "lat": 40.637527, "lon": -78.724696, "width": 181, "size": 26, "spacing": 3, "angle": -49, "alternatives": [{"lat": 40.150426, "lon": -78.257774, "width": 160, "size": 23, "angle": -29}]},
+        {"name": "Appalachen", "region": "sylvaania", "kind": "range", "lat": 40.539564, "lon": -79.463119, "width": 154, "size": 21, "spacing": 3, "angle": -52},
         {"name": "Delaware River", "region": "new-jersey", "kind": "sea", "lat": 41.044862, "lon": -75.17371, "width": 156, "size": 21, "avoidRoutes": true},
         {"name": "Arthur Kill", "region": "new-jersey", "kind": "sea", "lat": 40.617271, "lon": -74.250724, "width": 90, "size": 18, "avoidRoutes": true, "alternatives": [
             {"lat": 40.617271, "lon": -74.267203}
@@ -841,6 +848,7 @@
         {"name": "Marsh Island", "region": "world", "kind": "island", "lat": 29.58615, "lon": -91.82773, "width": 141, "size": 23}
     ],
     "12": [
+        {"name": "Eriesee", "region": "sylvaania", "kind": "sea", "lat": 42.167197, "lon": -80.161349, "width": 98, "size": 26, "avoidRoutes": true},
         {"name": "Delaware River", "region": "new-jersey", "kind": "sea", "lat": 39.91884, "lon": -75.154182, "width": 156, "size": 21, "avoidRoutes": true},
         {"name": "Arthur Kill", "region": "new-jersey", "kind": "sea", "lat": 40.568011, "lon": -74.220175, "width": 111, "size": 19, "avoidRoutes": true},
         {"name": "Raritan River", "region": "new-jersey", "kind": "sea", "lat": 40.478627, "lon": -74.357332, "width": 126, "size": 21, "avoidRoutes": true},

@@ -745,7 +745,32 @@ it.each([
     expect(pin(name)).toBeTruthy();
 });
 
-it.each(['Bolluna', 'Rooma', 'Millan', 'Züri', 'Parii', 'Sub’Sisco'])('hands %s from the journey to the city at its own zoom level', async name => {
+it('keeps the reservoir, diner and town individually selectable under the shared switches', async () => {
+    map.setView([40.0185, -78.618], 11);
+    mount();
+    await paint();
+    expect(pin('Haasrobb Inn')).toBeNull();
+    expect(pin('Morrow-See').querySelector('.place-reservoir')).toBeTruthy();
+    pin('Oorvisto').click();
+    find('[data-place-zoom]').click();
+    await paint();
+    expect(map.getZoom()).toBe(12);
+    for (const name of ['Morrow-See', 'Oorvisto', 'Haasrobb Inn']) {
+        expect(names()).toContain(name);
+        pin(name).click();
+        expect(card.querySelector('[data-place-field="name"]').textContent).toBe(name);
+        find('[data-place-close]').click();
+    }
+    labels.click();
+    await paint();
+    expect(names()).toHaveLength(0);
+    expect(pin('Haasrobb Inn')).toBeTruthy();
+    cities.click();
+    await paint();
+    expect(pins()).toHaveLength(0);
+});
+
+it.each(['Bolluna', 'Rooma', 'Millan', 'Züri', 'Parii', 'Sub’Sisco', 'Phillia'])('hands %s from the journey to the city at its own zoom level', async name => {
     const city = places.find(place => place.name === name);
     const book = journeys.books.find(entry => entry.place === name);
     const select = vi.fn();

@@ -18,6 +18,8 @@ Die [Freischaltung von New York](plans/maddraxiversum-new-york-2556.md) umfasst 
 
 Die Freischaltung von [New Jersey](plans/maddraxiversum-new-jersey-2556.md) zeigt die dortigen Abschnitte der bestehenden Reiserouten. Die Dünen aus MX 25 und 38 erhalten keine zusätzlichen Ortszeichen. Die beiden Übergänge am Delaware und die Waldpiste aus MX 651 sind Geländedetails. Ihr genauer Zusammenhang ist nicht belegt.
 
+In [Sylvaania](plans/maddraxiversum-sylvaania-2556.md) verwenden der Romanmarker für MX 27, das Ende der Etappe „Auf dem Rhiffalo“ und der Beginn der Weiterreise in MX 29 den Ortsanker von Phillia. Ist der Ortsname sichtbar, entfällt die gleichlautende Reisebeschriftung. Die übrigen Staaten entlang der Route benötigen weiterhin ihre eigene Freigabe.
+
 ## Meeraka auf Thul’Izela
 
 MX 28 gehört zur [Freischaltung von Thul’Izela](maddraxiversum-laender.md). Auf die Anfahrt von den Dreizehn Inseln folgen drei örtliche Etappen für Aruula. Sie geht vom vereisten Delta zum Lager der Izekos, fährt mit dem Luftkissenboot vom Ankerplatz nach Thul’reygavee und erreicht die Eiskuppel zu Fuß. Die Überfahrt in MX 38 beginnt vor der Stadt am selben Ankerplatz wie der Fußweg durch die Ruinen. Für verdeckte Teilstrecken gelten die üblichen Nebelregeln.

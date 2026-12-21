@@ -421,7 +421,7 @@ class MaddraxiversumController extends Controller
         }
         // Der New Yorker Kartenausschnitt reicht bis Perth Amboy. Die neuere
         // Küste von New Jersey spart das New Yorker Gebiet in der Bucht aus.
-        foreach (['new-york', 'new-jersey', 'thul-izela', 'sveedi', 'britana', 'fraace', 'beljeq', 'doyzland', 'suizza', 'ittalya'] as $region) {
+        foreach (['new-york', 'new-jersey', 'sylvaania', 'thul-izela', 'sveedi', 'britana', 'fraace', 'beljeq', 'doyzland', 'suizza', 'ittalya'] as $region) {
             $tile = $this->overlayBlock($tile, $region, $z, $x, $y);
         }
 

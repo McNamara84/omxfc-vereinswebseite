@@ -27,6 +27,11 @@
                              @endif
                              class="isolate w-full flex-grow border border-base-content/10 rounded" style="background-color: black"></div>
                         @include('maddraxiversum.journeys')
+                        @foreach ($places as $place)
+                            @isset($place['plan'])
+                                @include('maddraxiversum.place-plan')
+                            @endisset
+                        @endforeach
                         @include('maddraxiversum.feedback')
                         @if ($offers)
                             @include('maddraxiversum.countries')

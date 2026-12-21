@@ -109,6 +109,14 @@ def write_new_jersey(new_york):
     return border
 
 
+def write_sylvaania(new_york, new_jersey):
+    state = next(shape(f["geometry"]) for f in load(SOURCES / "pennsylvania-tiger.geojson")["features"]
+                 if f["properties"]["NAME"] == "Pennsylvania")
+    # Share the existing banks on the Delaware and the boundary in Lake Erie.
+    border = state.simplify(.0001).difference(new_york.union(new_jersey))
+    write("sylvaania.json", {f"Sylvaania {i}": ring for i, ring in enumerate(rings(border))})
+
+
 def tromsoy_shores(bounds):
     # Resolve the narrow straits at the same resolution as the island detail.
     west, south, east, north = bounds.bounds
@@ -238,6 +246,7 @@ def main():
              if p["region"] != "sea" and p["type"] not in ("hydrit", "abandoned", "station", "water")}
     new_york = write_new_york(sites["La’berty"])
     new_jersey = write_new_jersey(new_york)
+    write_sylvaania(new_york, new_jersey)
     # Follow the same Z12 shoreline on both sides of Arthur Kill, right up
     # to the existing Upper Bay window. This does not grant access to Staten Island.
     jersey_window = new_jersey.union(box(-74.30, 40.46, -74.035, 40.625))

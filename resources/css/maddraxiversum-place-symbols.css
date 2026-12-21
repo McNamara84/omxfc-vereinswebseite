@@ -115,6 +115,23 @@
     background-repeat: no-repeat;
 }
 
+.place-symbol.place-site, .place-symbol.place-reservoir {
+    --place-fill: #194b5b;
+    --place-dot: #f2af4f;
+}
+.place-symbol.place-reservoir {
+    --place-fill: #175773;
+    --place-dot: #82e5da;
+}
+.place-symbol:is(.place-site, .place-reservoir)::before {
+    inset: 12.5%;
+}
+.place-symbol:is(.place-site, .place-reservoir)::after {
+    inset: 36%;
+    background: var(--place-dot);
+    border-radius: 50%;
+}
+
 .place-symbol.place-city { --place-fill: #074852; }
 .place-city.place-symbol::after {
     background-image: var(--place-city);
