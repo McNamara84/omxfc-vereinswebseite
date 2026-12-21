@@ -4,9 +4,9 @@
   "version": "1.0.0",
   "description": "Security replacements for npm 12.2.3 bundled dependencies pending an upstream release.",
   "dependencies": {
-    "glob": "15.0.5",
+    "glob": "15.0.8",
     "ip-address": "10.7.7",
-    "minimatch": "11.0.13",
+    "minimatch": "11.0.17",
     "tar": "8.1.9"
   }
 }
