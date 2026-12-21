@@ -20,6 +20,7 @@ import thulIzela from '../maps/maddraxiversum/thul-izela/coverage.json';
 import newYork from '../maps/maddraxiversum/new-york/coverage.json';
 import alanta from '../maps/maddraxiversum/alanta/coverage.json';
 import nordmeer from '../maps/maddraxiversum/nordmeer/coverage.json';
+import pazifa from '../maps/maddraxiversum/pazifa/coverage.json';
 
 const regionBounds = [[-60.25, -180], [81.3, 180]];
 
@@ -49,7 +50,9 @@ function terrain(url, options, worldZoom, seaZoom) {
         for (let level = z; level >= Math.min(z, seaZoom); level--) {
             const column = x >> (z - level);
             const row = y >> (z - level);
-            if (covered(alanta, column, row, level) || covered(nordmeer, column, row, level)) return createTile(coords, done);
+            if (covered(alanta, column, row, level) || covered(nordmeer, column, row, level) || covered(pazifa, column, row, level)) {
+                return createTile(coords, done);
+            }
         }
         for (const region of [ittalya, suizza, doyzland, beljeq, fraace, britana, sveedi, thulIzela, newYork]) {
             if (covered(region, x, y, z)) return createTile(coords, done);

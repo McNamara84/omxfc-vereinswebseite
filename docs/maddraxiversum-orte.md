@@ -1,12 +1,12 @@
 # Orte auf der Maddraxiversum-Karte
 
-Der [Ortskatalog](../resources/maps/maddraxiversum/places.json) enthält 211 Orte für das Kartenjahr 2556. Zu den 22 Orten in Ittalya, fünf in Suizza, 55 in Doyzland, vier in Beljeq, 17 in Fraace und 46 in Britana kommen 36 Orte in der [Alanta-See und ihren Randmeeren](plans/maddraxiversum-alanta-see-2556.md), zwölf in [Sveedi und auf den Dreizehn Inseln](plans/maddraxiversum-sveedi-2556.md), drei auf [Thul’Izela](plans/maddraxiversum-thul-izela-2556.md), sieben in [New York](plans/maddraxiversum-new-york-2556.md) und vier im [Nordmeer](plans/maddraxiversum-nordmeer-2556.md). Die Zeichen folgen dem [freigegebenen Entwurf für Ittalya](https://www.figma.com/design/6Tau95fWdKDKxEzYjIWRUk/?node-id=330-205). Jedes Ortsblatt verweist auf eine feste Artikelfassung des Maddraxikons und nennt die Romanstellen oder den Kartenbeleg.
+Der [Ortskatalog](../resources/maps/maddraxiversum/places.json) enthält 218 Orte für das Kartenjahr 2556. Zu den 22 Orten in Ittalya, fünf in Suizza, 55 in Doyzland, vier in Beljeq, 17 in Fraace und 46 in Britana kommen 36 Orte in der [Alanta-See und ihren Randmeeren](plans/maddraxiversum-alanta-see-2556.md), zwölf in [Sveedi und auf den Dreizehn Inseln](plans/maddraxiversum-sveedi-2556.md), drei auf [Thul’Izela](plans/maddraxiversum-thul-izela-2556.md), sieben in [New York](plans/maddraxiversum-new-york-2556.md), vier im [Nordmeer](plans/maddraxiversum-nordmeer-2556.md) und sieben in der [Pazifa-See](plans/maddraxiversum-pazifa-2556.md). Die Zeichen folgen dem [freigegebenen Entwurf für Ittalya](https://www.figma.com/design/6Tau95fWdKDKxEzYjIWRUk/?node-id=330-205). Jedes Ortsblatt verweist auf eine feste Artikelfassung des Maddraxikons und nennt die Romanstellen oder den Kartenbeleg.
 
 ## Persönlicher Kartennebel
 
-Jeder Ort gehört über `region` zu einem Land, zum Meer (`sea`) oder zur vollständigen Weltansicht (`world`). Der [Grundzugang](maddraxiversum-laender.md) zeigt 37 Orte, davon 22 in Ittalya, zwölf unter Wasser und drei auf den Inseln des Nordmeers. Die 25 weiteren Orte der Meereskarte, darunter Amerdaam und die Landorte in Danmaak, bleiben auch mit allen acht Ländern verdeckt. Mit Sveedi allein sind 49 Orte zugänglich, mit allen acht Ländern 186.
+Jeder Ort gehört über `region` zu einem Land, zum Meer (`sea`) oder zur vollständigen Weltansicht (`world`). Der [Grundzugang](maddraxiversum-laender.md) zeigt 44 Orte. 22 liegen in Ittalya, 17 unter Wasser und drei auf den Inseln des Nordmeers. Hinzu kommen Honuulu und Sisco South. Die 25 weiteren Orte der Meereskarte, darunter Amerdaam und die Landorte in Danmaak, bleiben auch mit allen acht Ländern verdeckt. Mit Sveedi allein sind 56 Orte zugänglich, mit allen acht Ländern 193.
 
-Für die Freigabe müssen die Zuordnung und der Anker passen. Der Server filtert auch `nearby` und verwendet bei Bedarf eine Kurzfassung aus `fogText`, solange die dort unter `requires` genannte Region fehlt. Wiki-Städte werden über Namen, Aliasse und Koordinaten geprüft. Eine unbekannte Stadt auf einer Wasserfläche erhält dadurch keine Freigabe. Admins können nach dem Grundkauf alle 211 Ortsblätter ohne Nebel sehen.
+Für die Freigabe müssen die Zuordnung und der Anker passen. Der Server filtert auch `nearby` und verwendet bei Bedarf eine Kurzfassung aus `fogText`, solange die dort unter `requires` genannte Region fehlt. Wiki-Städte werden über Namen, Aliasse und Koordinaten geprüft. Eine unbekannte Stadt auf einer Wasserfläche erhält dadurch keine Freigabe. Admins können nach dem Grundkauf alle 218 Ortsblätter ohne Nebel sehen.
 
 ## Kartenebenen
 
@@ -182,6 +182,21 @@ Die [Nordmeerkarte](plans/maddraxiversum-nordmeer-2556.md) gehört zum Grundzuga
 | 10 | Dorf der Hoggads | Pier und Eisblock auf Eilov Duum |
 
 Auf Z12 zeigt das geöffnete Ortsblatt pro Inselort zwei weitere Namen auf der Karte. Diese Namen folgen **Beschriftungen**. Bei Torkur enthält `depthProfiles` pro Stufe ab Z10 eine Strecke in Kilometern und Tiefen in Metern von West nach Ost. Der mittlere Messpunkt bezeichnet den Meeresboden am Ortsanker. Die Tiefe ist aus dem Gelände abgeleitet.
+
+## Pazifa-See
+
+Alle sieben Ortsblätter der [Pazifa-See](plans/maddraxiversum-pazifa-2556.md) gehören über `region: sea` zum Grundzugang. Die Lagebeziehungen und die Annäherungen sind auf der Detailseite dokumentiert.
+
+| Ab Zoom | Städte | Hydritenorte |
+| --- | --- | --- |
+| 6 | | Gilam’esh’gad als verlassene Stadt |
+| 7 | Honuulu | Sub’Sisco und Igin’dir als Städte, Ahipara als ehemalige Station |
+| 11 | Sisco South | |
+| 12 | | Forschungsstation am Fuß des Massivs von Gilam’esh’gad |
+
+Die Stadt und die Forschungsstation lassen sich unabhängig schalten. Dasselbe gilt für Sub’Sisco und Sisco South. Die Namen folgen **Beschriftungen**. Bei aktiviertem Nebel ist die Fläche von Sisco South zu klein für den Schriftzug. Das Ortszeichen bleibt bedienbar.
+
+In diesen Ortsblättern kennzeichnet `depthProfiles[zoom].caption` einen auf den jeweiligen Kartenausschnitt bezogenen Schnitt durch den Meeresboden. Die farbige Säule zeigt die Tiefe in der Mitte des Schnitts. Bei Torkur liegt die Mitte immer am Ortsanker.
 
 ## Pflege des Katalogs
 

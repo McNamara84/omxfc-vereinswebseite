@@ -1,5 +1,6 @@
 import L from 'leaflet';
 import { mapLongitude } from './maddraxiversum-coordinates';
+import { depthProfile } from './maddraxiversum-depth';
 import http from './http/client';
 import '@fontsource/source-serif-4/latin-500-italic.css';
 import '../css/maddraxiversum-labels.css';
@@ -71,7 +72,57 @@ function reserve(point, label, size, occupied, margin, routes) {
     return true;
 }
 
-function labelMarker(label, position) {
+// Landschaften ohne Ortszeichen sind über ihren Namen erreichbar. Der Sprung
+// verwendet wie die Marker die gerade sichtbare Kopie der Weltkarte.
+function bindScene(marker, button, { name, focus, scene }, map, fog) {
+    const zoomToScene = () => {
+        map.getContainer().focus({ preventScroll: true });
+        map.setView([focus.lat, mapLongitude(focus.lon, map.getCenter().lng, fog)], focus.zoom);
+    };
+    L.DomEvent.disableClickPropagation(button);
+    if (!scene) {
+        button.setAttribute('aria-label', `${name} · Zoomstufe ${focus.zoom}`);
+        button.addEventListener('click', zoomToScene);
+        return;
+    }
+
+    button.setAttribute('aria-label', `${name} · Schauplatz öffnen`);
+    button.setAttribute('aria-expanded', 'false');
+    const body = document.createElement('article');
+    body.className = 'map-scene';
+    const title = document.createElement('h3');
+    title.tabIndex = -1;
+    title.textContent = scene.title;
+    const description = document.createElement('p');
+    description.textContent = scene.body;
+    body.append(title, description);
+    if (scene.profile) body.append(depthProfile(scene.profile));
+    if (focus) {
+        const zoom = document.createElement('button');
+        zoom.type = 'button';
+        zoom.textContent = `Zur Detailansicht · Z${focus.zoom}`;
+        zoom.addEventListener('click', zoomToScene);
+        body.append(zoom);
+    }
+    const source = document.createElement('a');
+    source.textContent = `Maddraxikon · ${scene.source}`;
+    source.href = scene.url;
+    source.target = '_blank';
+    source.rel = 'noopener noreferrer';
+    body.append(source);
+    marker.bindPopup(body, { maxWidth: 280, maxHeight: Math.max(140, map.getSize().y - 115) });
+    button.addEventListener('click', () => marker.togglePopup());
+    marker.on('popupopen', () => {
+        button.setAttribute('aria-expanded', 'true');
+        title.focus({ preventScroll: true });
+    });
+    marker.on('popupclose', () => {
+        button.setAttribute('aria-expanded', 'false');
+        if (body.contains(document.activeElement)) button.focus({ preventScroll: true });
+    });
+}
+
+function labelMarker(label, position, map, fog) {
     const { name, kind, width, height, size, spacing } = label;
     const text = document.createElement('span');
     if (label.wrapAfter) {
@@ -88,7 +139,8 @@ function labelMarker(label, position) {
         elevation.textContent = label.elevation;
         text.append(elevation);
     }
-    const html = document.createElement('div');
+    const action = label.focus || label.scene;
+    const html = document.createElement(action ? 'button' : 'div');
     html.append(text);
     if (kind === 'peak' && label.diameter) {
         const dot = document.createElement('i');
@@ -110,6 +162,10 @@ function labelMarker(label, position) {
         }),
     });
     if (kind === 'place') marker.on('click', label.open);
+    if (action) {
+        html.type = 'button';
+        bindScene(marker, html, label, map, fog);
+    }
     return marker;
 }
 
@@ -174,7 +230,8 @@ export function mountMapLabels(root, map, toggle, signal, fog = true) {
             const label = entry.compact && size.x <= 640 ? entry.compact : entry;
             if (shownNames.has(label.name) || (label.place && label.place !== openPlace)) continue;
             // Auch mit Nebel liegt die Beringsee auf beiden Seiten des 180. Meridians.
-            const lon = mapLongitude(label.lon, center, url === root.dataset.labelsUrl);
+            const fogged = url === root.dataset.labelsUrl;
+            const lon = mapLongitude(label.lon, center, fogged);
             const position = [label.lat, lon];
             if (!reserve(map.latLngToContainerPoint(position), label, size, occupied, catalog.margin, routes)) continue;
 
@@ -182,7 +239,7 @@ export function mountMapLabels(root, map, toggle, signal, fog = true) {
             visible.add(label);
             const marker = markers.get(label);
             if (!marker) {
-                markers.set(label, labelMarker(label, position).addTo(layerFor(label)));
+                markers.set(label, labelMarker(label, position, map, fogged).addTo(layerFor(label)));
             } else if (marker.getLatLng().lng !== lon) {
                 marker.setLatLng(position);
             }

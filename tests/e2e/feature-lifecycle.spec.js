@@ -69,6 +69,7 @@ countryTest('a member unlocks the map, Sveedi in the fog and Suizza in the table
     });
     await page.goto('/belohnungen');
     const table = page.getByRole('table', { name: /Maddraxiversum/ });
+    await expect(table.locator('caption')).toContainText('Pazifa-See');
     await expect(table.getByText('Zuerst Maddraxiversum freischalten')).toHaveCount(8);
     await expect(table.getByRole('row').filter({ hasText: 'New York (Bundesstaat)' })).toContainText('10 Baxx');
     await expect(table.getByRole('row').filter({ hasText: 'Thul’Izela' })).toContainText('10 Baxx');
@@ -78,7 +79,7 @@ countryTest('a member unlocks the map, Sveedi in the fog and Suizza in the table
     const map = page.locator('#map');
     const countPlaces = () => map.evaluate(element => JSON.parse(element.dataset.places).length);
     await ready(page, '[data-maddraxiversum-map]');
-    expect(await countPlaces()).toBe(37);
+    expect(await countPlaces()).toBe(44);
     await expect(page.locator('[data-maddraxiversum-cities]')).toBeChecked();
     await expect(page.locator('[data-maddraxiversum-wiki-cities]')).toHaveCount(0);
     await page.getByRole('button', { name: 'Kartensteuerung' }).click();
@@ -98,7 +99,7 @@ countryTest('a member unlocks the map, Sveedi in the fog and Suizza in the table
     await expect(map).toHaveAttribute('data-places', /Kalskroona/, { timeout: 30_000 });
     await ready(page, '[data-maddraxiversum-map]');
     await expect(offer).toHaveCount(0);
-    expect(await countPlaces()).toBe(49);
+    expect(await countPlaces()).toBe(56);
     await page.setViewportSize({ width: 390, height: 840 });
     await page.goto('/belohnungen');
     await table.getByRole('button', { name: 'Freischalten für Suizza' }).click();
@@ -107,7 +108,7 @@ countryTest('a member unlocks the map, Sveedi in the fog and Suizza in the table
     await login(page, email);
     await page.goto('/maddraxiversum');
     await ready(page, '[data-maddraxiversum-map]');
-    expect(await countPlaces()).toBe(54);
+    expect(await countPlaces()).toBe(61);
     await expect(page.locator('[data-maddraxiversum-wiki-cities]')).toHaveCount(0);
     await expect(map.locator('img[src*="StadtMarker.png"]')).toHaveCount(0);
     expect(wikiRequests).toEqual([]);
@@ -538,23 +539,31 @@ test('Rooma has a single interactive marker and shares its label switch with the
     await expect(card).toBeHidden();
 });
 
+async function visitFogMap(page, lat, lng, zoom = 12) {
+    await page.evaluate(position => {
+        sessionStorage.setItem('omxfc.maddraxiversum.afterPurchase', JSON.stringify(position));
+    }, { lat, lng, zoom });
+    await page.goto('/maddraxiversum');
+    await ready(page, '[data-maddraxiversum-map]');
+    await expect(page.getByRole('checkbox', { name: 'Kartennebel' })).toBeChecked();
+}
+
+async function expectDetailTiles(page, tile) {
+    await expect(page.locator(`#map .leaflet-tile-loaded[src$="/karte/ittalya/12/${tile}"]`))
+        .toHaveJSProperty('naturalWidth', 256, { timeout: 15_000 });
+    const detailTiles = page.locator('#map img.leaflet-tile[src*="/karte/ittalya/12/"]');
+    await expect.poll(() => detailTiles.evaluateAll(images =>
+        images.length > 1 && images.every(image => image.complete && image.naturalWidth === 256)
+    ), { timeout: 15_000 }).toBe(true);
+}
+
 test('the Nordmeer shows Byornia and Torkur on the detailed map with fog', async ({ page }) => {
     test.setTimeout(90_000);
     await page.setViewportSize({ width: 1440, height: 1000 });
     await login(page);
     const visit = async (lat, lng, tile, name) => {
-        await page.evaluate(position => {
-            sessionStorage.setItem('omxfc.maddraxiversum.afterPurchase', JSON.stringify(position));
-        }, { lat, lng, zoom: 12 });
-        await page.goto('/maddraxiversum');
-        await ready(page, '[data-maddraxiversum-map]');
-        await expect(page.getByRole('checkbox', { name: 'Kartennebel' })).toBeChecked();
-        await expect(page.locator(`#map .leaflet-tile-loaded[src$="/karte/ittalya/12/${tile}"]`))
-            .toHaveJSProperty('naturalWidth', 256, { timeout: 15_000 });
-        const detailTiles = page.locator('#map img.leaflet-tile[src*="/karte/ittalya/12/"]');
-        await expect.poll(() => detailTiles.evaluateAll(images =>
-            images.length > 1 && images.every(image => image.complete && image.naturalWidth === 256)
-        ), { timeout: 15_000 }).toBe(true);
+        await visitFogMap(page, lat, lng);
+        await expectDetailTiles(page, tile);
         await page.getByRole('button', { name, exact: true }).press('Enter');
     };
 
@@ -568,6 +577,50 @@ test('the Nordmeer shows Byornia and Torkur on the detailed map with fog', async
     const card = page.locator('[data-place-card]');
     await expect(card).toContainText('Hydrosseum');
     await expect(card.getByRole('figure')).toContainText('11 km von West nach Ost');
+});
+
+test('Sub’Sisco keeps a single name clear of both Expedition markers under fog', async ({ page }) => {
+    test.setTimeout(60_000);
+    await page.setViewportSize({ width: 1440, height: 1000 });
+    await login(page);
+    // Ein manueller Zykluswechsel zentriert die gesamte Expedition.
+    await page.evaluate(() => localStorage.setItem('omxfc.maddraxiversum.journeys', '{"cycles":[3]}'));
+    await visitFogMap(page, 37.791996, -122.404105, 8);
+    await expect(page.locator('[data-map-controls]').getByRole('checkbox', { name: /Expedition/ })).toBeChecked();
+    const map = page.locator('#map');
+    const name = map.locator('.maddraxiversum-label--place').filter({ hasText: /^Sub’Sisco$/ });
+    await expect(map.locator('[data-novel="58"]')).toBeInViewport();
+    await expect(map.locator('[data-novel="59"]')).toBeInViewport();
+    await expect(name).toBeInViewport();
+    await expect(map.locator('.journey-name').filter({ hasText: 'Sub’Sisco' })).toHaveCount(0);
+    await map.locator('[data-novel="59"]').click();
+    await expect(page.locator('[data-journey-card]')).toContainText('Das Experiment');
+    await expect(name).toBeInViewport();
+});
+
+test('the Pazifa-See opens the atoll profile and the two separate Mariana sites under fog', async ({ page }) => {
+    test.setTimeout(90_000);
+    await page.setViewportSize({ width: 1440, height: 1000 });
+    await login(page);
+    await visitFogMap(page, -11.993, -148.46, 8);
+    const map = page.locator('#map');
+    await map.getByRole('button', { name: 'Kalan Nauri · Zoomstufe 12' }).press('Enter');
+    await expectDetailTiles(page, '358/2185');
+    await map.getByRole('button', { name: 'Kalan Nauri · Schauplatz öffnen' }).press('Space');
+    await expect(map.locator('.map-scene figure')).toContainText('Schnittmitte ca. 483 m');
+    await expect(map.locator('.map-scene h3')).toBeInViewport();
+    const labels = page.getByRole('checkbox', { name: 'Beschriftungen' });
+    await labels.uncheck();
+    await expect(map.locator('.map-scene')).toHaveCount(0);
+    await labels.check();
+
+    await visitFogMap(page, 11.361, 142.587);
+    await expectDetailTiles(page, '3670/1917');
+    await expect(map.getByRole('button', { name: 'Gilam’esh’gad · Verlassene Hydritenstadt' })).toBeVisible();
+    await map.getByRole('button', { name: 'Forschungsstation · Station der Hydriten' }).press('Enter');
+    const card = page.locator('[data-place-card]');
+    await expect(card).toContainText('Fria’na');
+    await expect(card.getByRole('figure')).toContainText('43 km von West nach Ost');
 });
 
 test('Suizza loads the Zürichsee detail tiles at zoom 12 with and without fog', async ({ page }) => {

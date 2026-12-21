@@ -22,6 +22,9 @@
         {"name": "Ausala", "region": "world", "kind": "continent", "lat": -24.20689, "lon": 133.59375, "width": 79, "size": 17, "spacing": 2.1}
     ],
     "3": [
+        {"name": "Marianengraben", "region": "sea", "kind": "sea", "lat": 20.547318, "lon": 142.826172, "width": 139, "size": 17, "focus": {"lat": 15.4, "lon": 145.82, "zoom": 6}},
+        {"name": "Hawaii", "region": "sea", "kind": "island", "lat": 27.680511, "lon": -157.408203, "width": 67, "size": 18, "focus": {"lat": 20.78, "lon": -157.31, "zoom": 7}},
+        {"name": "Galapagos-Inseln", "region": "sea", "kind": "island", "lat": -7.191481, "lon": -102.916016, "width": 151, "size": 16, "focus": {"lat": -0.52, "lon": -90.518, "zoom": 8}},
         {"name": "Nordmeer", "region": "sea", "kind": "sea", "lat": 73.455517, "lon": 17.861719, "width": 70, "size": 15},
         {"name": "Meera-See", "region": "sea", "kind": "sea", "lat": 77.907601, "lon": 73.935937, "width": 74, "size": 15},
         {"name": "Beringsee", "region": "sea", "kind": "sea", "lat": 58.519483, "lon": -177.585938, "width": 69, "size": 15},
@@ -32,7 +35,9 @@
         {"name": "Euree", "region": "world", "kind": "continent", "lat": 50.51343, "lon": 16.69922, "width": 97, "size": 25, "spacing": 4.7},
         {"name": "Amraka", "region": "world", "kind": "continent", "lat": -10.66061, "lon": -56.77734, "width": 120, "size": 23, "spacing": 4},
         {"name": "Antakis", "region": "world", "kind": "continent", "lat": -70.84467, "lon": 54.49219, "width": 116, "size": 22, "spacing": 3},
-        {"name": "Pazifa-See", "kind": "sea", "lat": -4.74068, "lon": -100.54688, "width": 113, "size": 22, "spacing": 2},
+        {"name": "Pazifa-See", "region": "sea", "kind": "sea", "lat": 3.860855, "lon": -159.166016, "width": 176, "size": 38, "alternatives": [
+            {"lat": -4.74068, "lon": -100.54688}
+        ]},
         {"name": "Ausala", "region": "world", "kind": "continent", "lat": -24.20689, "lon": 133.59375, "width": 93, "size": 20, "spacing": 2.1},
         {"name": "Midmeer", "kind": "sea", "lat": 35.88905, "lon": 23.02734, "width": 72, "size": 17, "spacing": 0.75},
         {"name": "Karibik", "kind": "sea", "lat": 15.28419, "lon": -71.19141, "width": 54, "size": 15, "spacing": 0.5},
@@ -45,12 +50,18 @@
         {"name": "Rocky Mountains", "region": "world", "kind": "range", "lat": 41, "lon": -113, "width": 137, "size": 12, "spacing": 1.3, "angle": 51}
     ],
     "4": [
+        {"name": "Hawaii", "region": "sea", "kind": "island", "lat": 16.545324, "lon": -156.719727, "width": 76, "size": 21, "focus": {"lat": 20.78, "lon": -157.31, "zoom": 7}},
+        {"name": "Vulkaninsel", "region": "sea", "kind": "landscape", "lat": 37.990705, "lon": 171.419922, "width": 118, "size": 19, "focus": {"lat": 35.736, "lon": 171.084, "zoom": 12}},
+        {"name": "Marianengraben", "region": "sea", "kind": "sea", "lat": 19.154999, "lon": 152.43075, "width": 135, "size": 19, "focus": {"lat": 15.4, "lon": 145.82, "zoom": 6}},
+        {"name": "Galapagos-Inseln", "region": "sea", "kind": "island", "lat": -5, "lon": -92, "width": 150, "size": 18, "focus": {"lat": -0.52, "lon": -90.518, "zoom": 8}},
         {"name": "Meera-See", "region": "sea", "kind": "sea", "lat": 77.215387, "lon": 124.436719, "width": 128, "size": 26, "alternatives": [
             {"lat": 76, "lon": 59}
         ]},
         {"name": "Beringsee", "region": "sea", "kind": "sea", "lat": 59.9, "lon": -177.7, "width": 79, "size": 17},
         {"name": "Alanta-See", "kind": "sea", "lat": 51.01375, "lon": -31.37695, "width": 187, "size": 34, "spacing": 4},
-        {"name": "Pazifa-See", "kind": "sea", "lat": -4.74068, "lon": -100.54688, "width": 129, "size": 25, "spacing": 2},
+        {"name": "Pazifa-See", "region": "sea", "kind": "sea", "lat": 18.514717, "lon": 176.429688, "width": 168, "size": 36, "alternatives": [
+            {"lat": -4.74068, "lon": -100.54688}
+        ]},
         {"name": "Espaana", "region": "world", "kind": "country", "lat": 39.90974, "lon": -0.35156, "width": 86, "size": 21, "spacing": 1},
         {"name": "Midmeer", "kind": "sea", "lat": 33.79741, "lon": 15.99609, "width": 89, "size": 21, "spacing": 1.4},
         {"name": "Nordmeer", "kind": "sea", "lat": 62.91523, "lon": -1.05469, "width": 91, "size": 20, "spacing": 1},
@@ -78,12 +89,21 @@
         {"name": "Himalaya", "region": "world", "kind": "range", "lat": 28.8, "lon": 86.1, "width": 104, "size": 16, "spacing": 2.6, "angle": 14}
     ],
     "5": [
+        {"name": "Marianengraben", "region": "sea", "kind": "sea", "lat": 13.62611, "lon": 142.429688, "width": 168, "size": 21, "focus": {"lat": 15.4, "lon": 145.82, "zoom": 6}},
+        {"name": "Iisboa", "region": "sea", "kind": "landscape", "lat": 4.041133, "lon": 132.234375, "width": 59, "size": 18, "focus": {"lat": 5.34, "lon": 132.22, "zoom": 12}},
+        {"name": "Tal der Schiffe", "region": "sea", "kind": "sea", "lat": 4.523181, "lon": 142.253906, "width": 127, "size": 19, "focus": {"lat": 6.614, "lon": 141.302, "zoom": 12}},
+        {"name": "Kalan Nauri", "region": "sea", "kind": "sea", "lat": -13.190495, "lon": -147.760254, "width": 126, "size": 21, "focus": {"lat": -11.993, "lon": -148.46, "zoom": 12}},
+        {"name": "Galapagos-Inseln", "region": "sea", "kind": "island", "lat": 2.467511, "lon": -90.518, "width": 170, "size": 19, "focus": {"lat": -0.52, "lon": -90.518, "zoom": 8}},
+        {"name": "Hawaii", "region": "sea", "kind": "island", "lat": 24.399987, "lon": -157.868, "width": 107, "size": 19, "focus": {"lat": 20.78, "lon": -157.31, "zoom": 7}},
         {"name": "Nebelinseln", "region": "sea", "kind": "island", "lat": 78.39159, "lon": 19.727891, "width": 175, "size": 25, "uppercase": true, "spacing": 1.55},
         {"name": "Byorn", "region": "sea", "kind": "island", "lat": 74.446546, "lon": 21.749375, "width": 61, "size": 17, "uppercase": true, "spacing": 1.55},
         {"name": "Eilov Duum", "region": "sea", "kind": "island", "lat": 79.028082, "lon": 33.306992, "width": 96, "size": 16, "uppercase": true, "spacing": 1.55},
         {"name": "Meera-See", "region": "sea", "kind": "sea", "lat": 75.853348, "lon": 9.488633, "width": 128, "size": 26},
         {"name": "Beringsee", "region": "sea", "kind": "sea", "lat": 59.95, "lon": -177.7, "width": 92, "size": 20},
-        {"name": "Pazifa-See", "kind": "sea", "lat": -4.74068, "lon": -100.54688, "width": 145, "size": 28, "spacing": 2},
+        {"name": "Pazifa-See", "region": "sea", "kind": "sea", "lat": 8.756296, "lon": 154.185059, "width": 151, "size": 32, "alternatives": [
+            {"lat": -21.016588, "lon": -163.932129},
+            {"lat": -4.74068, "lon": -100.54688}
+        ]},
         {"name": "Alanta-See", "kind": "sea", "lat": 48.04871, "lon": -11.51367, "width": 141, "size": 27, "spacing": 2.2},
         {"name": "Nordsee", "kind": "sea", "lat": 55.628, "lon": 3.20801, "width": 95, "size": 26, "spacing": 1.6},
         {"name": "Fraace", "region": "fraace", "kind": "country", "lat": 46.83013, "lon": 1.4502, "width": 82, "size": 24, "spacing": 1.6},
@@ -133,6 +153,12 @@
         {"name": "Ozark Mountains", "region": "world", "kind": "range", "lat": 37.182202, "lon": -92.515869, "width": 169, "size": 14, "spacing": 2.2, "angle": -14}
     ],
     "6": [
+        {"name": "Marianengraben", "region": "sea", "kind": "sea", "lat": 15.347034, "lon": 149.456475, "width": 206, "size": 29, "angle": 37, "focus": {"lat": 11.361, "lon": 142.587, "zoom": 12}},
+        {"name": "Vulkaninsel", "region": "sea", "kind": "landscape", "lat": 38.027183, "lon": 171.123945, "width": 134, "size": 22, "focus": {"lat": 35.736, "lon": 171.084, "zoom": 12}},
+        {"name": "Iisboa", "region": "sea", "kind": "island", "lat": 6.170745, "lon": 133.933867, "width": 62, "size": 19, "focus": {"lat": 5.34, "lon": 132.22, "zoom": 12}},
+        {"name": "Tal der Schiffe", "region": "sea", "kind": "sea", "lat": 8.574096, "lon": 140.862547, "width": 125, "size": 19, "focus": {"lat": 6.614, "lon": 141.302, "zoom": 12}},
+        {"name": "Kalan Nauri", "region": "sea", "kind": "sea", "lat": -9.055332, "lon": -148.46, "width": 114, "size": 19, "focus": {"lat": -11.993, "lon": -148.46, "zoom": 12}},
+        {"name": "Galapagos-Inseln", "region": "sea", "kind": "island", "lat": 0.974087, "lon": -90.518, "width": 170, "size": 19, "focus": {"lat": -0.52, "lon": -90.518, "zoom": 8}},
         {"name": "Beringsee", "region": "sea", "kind": "sea", "lat": 61.06386, "lon": -178.230195, "width": 120, "size": 26},
         {"name": "Meera-See", "region": "sea", "kind": "sea", "lat": 76, "lon": 100, "width": 118, "size": 24},
         {"name": "Nebelinseln", "region": "sea", "kind": "island", "lat": 78.48, "lon": 18.55, "width": 168, "size": 24, "uppercase": true, "spacing": 1.55},
@@ -162,7 +188,9 @@
         {"name": "Alaska", "region": "world", "kind": "region", "lat": 65, "lon": -151, "width": 81, "size": 25, "spacing": 1.3},
         {"name": "Idaho", "region": "world", "kind": "region", "lat": 44.1822, "lon": -114.01611, "width": 69, "size": 25, "spacing": 1.3},
         {"name": "New Mexico", "region": "world", "kind": "region", "lat": 34.01624, "lon": -105.86426, "width": 153, "size": 25, "spacing": 1.25},
-        {"name": "Pazifa-See", "kind": "sea", "lat": 40.02761, "lon": -126.60645, "width": 121, "size": 25, "spacing": 1.5},
+        {"name": "Pazifa-See", "region": "sea", "kind": "sea", "lat": 38.217326, "lon": 166.432783, "width": 133, "size": 28, "alternatives": [
+            {"lat": 40.02761, "lon": -126.60645}
+        ]},
         {"name": "Eirii", "region": "world", "kind": "country", "lat": 53.48805, "lon": -6.85547, "width": 46, "size": 24, "spacing": 1},
         {"name": "Floydaa", "region": "world", "kind": "region", "lat": 28.63275, "lon": -81.8042, "width": 90, "size": 24, "spacing": 0.75},
         {"name": "Illinois", "region": "world", "kind": "region", "lat": 40.04444, "lon": -89.25293, "width": 78, "size": 24, "spacing": 1.3},
@@ -176,7 +204,7 @@
         {"name": "Washington", "region": "world", "kind": "region", "lat": 47.24941, "lon": -120.10254, "width": 141, "size": 24, "spacing": 1.1},
         {"name": "Britana", "region": "britana", "kind": "country", "lat": 52.4694, "lon": -1.01074, "width": 82, "size": 23, "spacing": 1.3},
         {"name": "Georgia", "region": "world", "kind": "region", "lat": 32.67637, "lon": -83.38623, "width": 90, "size": 23, "spacing": 1.1},
-        {"name": "Hawaii", "region": "world", "kind": "region", "lat": 20.75, "lon": -157.2, "width": 78, "size": 23, "spacing": 1.25},
+        {"name": "Hawaii", "region": "sea", "kind": "island", "lat": 20.75, "lon": -157.2, "width": 78, "size": 23, "spacing": 1.25, "focus": {"lat": 20.78, "lon": -157.31, "zoom": 7}},
         {"name": "Looisa", "region": "world", "kind": "region", "lat": 31.3161, "lon": -92.10938, "width": 72, "size": 23, "spacing": 0.9},
         {"name": "Tennessee", "region": "world", "kind": "region", "lat": 35.85344, "lon": -86.13281, "width": 117, "size": 23, "spacing": 0.9},
         {"name": "Alabama", "region": "world", "kind": "region", "lat": 32.82421, "lon": -86.74805, "width": 92, "size": 22, "spacing": 0.75},
@@ -246,6 +274,20 @@
         {"name": "Werchojansker Gebirge", "region": "world", "kind": "range", "lat": 65.55, "lon": 140.36, "width": 282, "size": 17, "spacing": 2.5, "angle": 22}
     ],
     "7": [
+        {"name": "Gookal-See", "region": "sea", "kind": "sea", "lat": 26.7, "lon": -110.9, "width": 85, "size": 16, "angle": -50, "scene": {"title": "Gookal-See", "body": "An der Westseite Meerakas greift der ehemalige Golf von Kalifornien tief in die Küste ein. Die Karte des 26. Jahrhunderts nennt ihn Gookal-See.", "source": "Meeraka-Karte", "url": "https://de.maddraxikon.com/index.php?title=Gookal-See&oldid=116162"}},
+        {"name": "Pazifa-See", "region": "sea", "kind": "sea", "lat": 24.617508, "lon": -114.618872, "width": 128, "size": 27, "alternatives": [
+            {"lat": 36.145718, "lon": -126.869282},
+            {"lat": 18.597576, "lon": -159.644595},
+            {"lat": -36.669807, "lon": 169.308472}
+        ]},
+        {"name": "Hawaii", "region": "sea", "kind": "island", "lat": 22.566593, "lon": -156.568423, "width": 158, "size": 28, "uppercase": true, "spacing": 2, "focus": {"lat": 21.323, "lon": -157.868, "zoom": 12}},
+        {"name": "Molokai", "region": "sea", "kind": "landscape", "lat": 20.666969, "lon": -156.23334, "width": 84, "size": 20, "focus": {"lat": 21.145, "lon": -156.94, "zoom": 12}},
+        {"name": "Galapagos-Inseln", "region": "sea", "kind": "island", "lat": 1.138994, "lon": -91.275718, "width": 223, "size": 25, "focus": {"lat": -0.52, "lon": -90.518, "zoom": 8}},
+        {"name": "Meeresfalte", "region": "sea", "kind": "sea", "lat": 0.11734, "lon": -87.392051, "width": 107, "size": 20, "focus": {"lat": -0.254, "lon": -87.679, "zoom": 12}},
+        {"name": "Vulkaninsel", "region": "sea", "kind": "landscape", "lat": 36.85168, "lon": 171.084, "width": 116, "size": 19, "focus": {"lat": 35.736, "lon": 171.084, "zoom": 12}},
+        {"name": "Iisboa", "region": "sea", "kind": "island", "lat": 5.755524, "lon": 133.076934, "width": 62, "size": 19, "focus": {"lat": 5.34, "lon": 132.22, "zoom": 12}},
+        {"name": "Tal der Schiffe", "region": "sea", "kind": "sea", "lat": 7.595165, "lon": 141.082273, "width": 125, "size": 19, "focus": {"lat": 6.614, "lon": 141.302, "zoom": 12}},
+        {"name": "Kalan Nauri", "region": "sea", "kind": "sea", "lat": -10.527665, "lon": -148.46, "width": 114, "size": 19, "focus": {"lat": -11.993, "lon": -148.46, "zoom": 12}},
         {"name": "Meera-See", "region": "sea", "kind": "sea", "lat": 70.452865, "lon": -175.403418, "width": 128, "size": 26},
         {"name": "Byorn", "region": "sea", "kind": "island", "lat": 74.663293, "lon": 19.08748, "width": 75, "size": 21, "uppercase": true, "spacing": 1.55},
         {"name": "Spizborgh", "region": "sea", "kind": "island", "lat": 78.50411, "lon": 15.893066, "width": 154, "size": 26, "uppercase": true, "spacing": 1.55},
@@ -337,6 +379,20 @@
         {"name": "Finnischer Meerbusen", "kind": "sea", "lat": 59.922, "lon": 26.059, "width": 181, "size": 19}
     ],
     "8": [
+        {"name": "Pazifa-See", "region": "sea", "kind": "sea", "lat": 37.037741, "lon": -124.654641, "width": 124, "size": 26, "alternatives": [
+            {"lat": 20.014771, "lon": -158.877297}
+        ]},
+        {"name": "Challengertief", "region": "sea", "kind": "sea", "lat": 10.798588, "lon": 141.474326, "width": 163, "size": 25, "focus": {"lat": 11.361, "lon": 142.587, "zoom": 12}},
+        {"name": "Hawaii", "region": "sea", "kind": "island", "lat": 21.930431, "lon": -156.916238, "width": 135, "size": 24, "uppercase": true, "spacing": 2, "focus": {"lat": 21.323, "lon": -157.868, "zoom": 12}},
+        {"name": "Molokai", "region": "sea", "kind": "landscape", "lat": 21.371369, "lon": -156.693765, "width": 84, "size": 20, "focus": {"lat": 21.145, "lon": -156.94, "zoom": 12}},
+        {"name": "Galapagos-Inseln", "region": "sea", "kind": "island", "lat": 0.600587, "lon": -90.894282, "width": 223, "size": 25, "scene": {"title": "Galapagos-Inseln", "body": "Die Hydriten kennen die Inselgruppe als Gar’onn’ek. Auch die Anhänger des Mar’os verwenden diesen Namen. Die Bezeichnung bedeutet Drachengrund.", "source": "MX 234", "url": "https://de.maddraxikon.com/index.php?title=Galapagos-Inseln&oldid=124828"}},
+        {"name": "Isabela", "region": "sea", "kind": "landscape", "lat": -0.874282, "lon": -91.462824, "width": 68, "size": 18, "focus": {"lat": -0.964, "lon": -90.99, "zoom": 12}, "scene": {"title": "Das verrostete Wrack", "body": "Dicht vor Isabela liegt ein großes Schiff. Der Rost hat sich tief in seinen Rumpf gefressen.", "source": "MX 193", "url": "https://de.maddraxikon.com/index.php?title=Galapagos-Inseln&oldid=124828"}},
+        {"name": "Vulkaninsel", "region": "sea", "kind": "landscape", "lat": 36.350929, "lon": 171.094986, "width": 134, "size": 22, "focus": {"lat": 35.736, "lon": 171.084, "zoom": 12}},
+        {"name": "Tal der Schiffe", "region": "sea", "kind": "sea", "lat": 7.08635, "lon": 141.297842, "width": 151, "size": 23, "focus": {"lat": 6.614, "lon": 141.302, "zoom": 12}},
+        {"name": "Kalan Nauri", "region": "sea", "kind": "sea", "lat": -11.093893, "lon": -148.416055, "width": 143, "size": 24, "focus": {"lat": -11.993, "lon": -148.46, "zoom": 12}},
+        {"name": "Iisboa", "region": "sea", "kind": "island", "lat": 5.547799, "lon": 132.648467, "width": 62, "size": 19, "focus": {"lat": 5.34, "lon": 132.22, "zoom": 12}},
+        {"name": "Meeresfalte", "region": "sea", "kind": "sea", "lat": 0.284328, "lon": -87.920699, "width": 100, "size": 19, "focus": {"lat": -0.254, "lon": -87.679, "zoom": 12}},
+        {"name": "Gookal-See", "region": "sea", "kind": "sea", "lat": 26.7, "lon": -110.9, "width": 101, "size": 21, "angle": -50, "scene": {"title": "Gookal-See", "body": "An der Westseite Meerakas greift der ehemalige Golf von Kalifornien tief in die Küste ein. Die Karte des 26. Jahrhunderts nennt ihn Gookal-See.", "source": "Meeraka-Karte", "url": "https://de.maddraxikon.com/index.php?title=Gookal-See&oldid=116162"}},
         {"name": "Spizborgh", "region": "sea", "kind": "island", "lat": 78.556841, "lon": 14.046284, "width": 124, "size": 21, "uppercase": true, "spacing": 1.55},
         {"name": "Eilov Duum", "region": "sea", "kind": "island", "lat": 79.073311, "lon": 30.302358, "width": 126, "size": 21, "uppercase": true, "spacing": 1.55},
         {"name": "Meera-See", "region": "sea", "kind": "sea", "lat": 79.11177, "lon": 27.918325, "width": 128, "size": 26},
@@ -457,6 +513,17 @@
         {"name": "Kuba", "region": "world", "kind": "island", "lat": 21.54319, "lon": -79.65751, "width": 60, "size": 23}
     ],
     "9": [
+        {"name": "Pazifa-See", "region": "sea", "kind": "sea", "lat": 37.44494, "lon": -123.507321, "width": 124, "size": 26},
+        {"name": "Challengertief", "region": "sea", "kind": "sea", "lat": 11.092132, "lon": 141.942057, "width": 151, "size": 23, "focus": {"lat": 11.361, "lon": 142.587, "zoom": 12}},
+        {"name": "Molokai", "region": "sea", "kind": "landscape", "lat": 21.306775, "lon": -156.858367, "width": 84, "size": 20, "focus": {"lat": 21.145, "lon": -156.94, "zoom": 12}},
+        {"name": "Gar’onn’ek", "region": "sea", "kind": "island", "lat": -0.018157, "lon": -90.465979, "width": 136, "size": 25, "focus": {"lat": -0.964, "lon": -90.99, "zoom": 12}, "scene": {"title": "Gar’onn’ek", "body": "2525 lebten Kor’nak und seine Krieger in einer Grotte. Zu ihnen gehörte die gewaltige Echse Rynch. Agat’ol landete mit Arthur Crow auf den Inseln. Nach dem Kampf gegen Crows Warlynnes schloss er sich Kor’nak an.", "source": "MX 234", "url": "https://de.maddraxikon.com/index.php?title=Galapagos-Inseln&oldid=124828"}},
+        {"name": "Isabela", "region": "sea", "kind": "landscape", "lat": -0.80228, "lon": -91.298193, "width": 68, "size": 18, "focus": {"lat": -0.964, "lon": -90.99, "zoom": 12}, "scene": {"title": "Das verrostete Wrack", "body": "Dicht vor Isabela liegt ein großes Schiff. Der Rost hat sich tief in seinen Rumpf gefressen.", "source": "MX 193", "url": "https://de.maddraxikon.com/index.php?title=Galapagos-Inseln&oldid=124828"}},
+        {"name": "Iisboa", "region": "sea", "kind": "island", "lat": 5.386487, "lon": 132.42462, "width": 65, "size": 20, "focus": {"lat": 5.34, "lon": 132.22, "zoom": 12}},
+        {"name": "Vulkaninsel", "region": "sea", "kind": "landscape", "lat": 36.016414, "lon": 171.084, "width": 116, "size": 19, "focus": {"lat": 35.736, "lon": 171.084, "zoom": 12}},
+        {"name": "Tal der Schiffe", "region": "sea", "kind": "sea", "lat": 6.859485, "lon": 141.247068, "width": 125, "size": 19, "focus": {"lat": 6.614, "lon": 141.302, "zoom": 12}},
+        {"name": "Kalan Nauri", "region": "sea", "kind": "sea", "lat": -11.627373, "lon": -148.46, "width": 114, "size": 19, "focus": {"lat": -11.993, "lon": -148.46, "zoom": 12}},
+        {"name": "Meeresfalte", "region": "sea", "kind": "sea", "lat": 0.015164, "lon": -87.79985, "width": 100, "size": 19, "focus": {"lat": -0.254, "lon": -87.679, "zoom": 12}},
+        {"name": "Gookal-See", "region": "sea", "kind": "sea", "lat": 26.7, "lon": -110.9, "width": 101, "size": 21, "angle": -50, "scene": {"title": "Gookal-See", "body": "An der Westseite Meerakas greift der ehemalige Golf von Kalifornien tief in die Küste ein. Die Karte des 26. Jahrhunderts nennt ihn Gookal-See.", "source": "Meeraka-Karte", "url": "https://de.maddraxikon.com/index.php?title=Gookal-See&oldid=116162"}},
         {"name": "Byorn", "region": "sea", "kind": "island", "lat": 74.399007, "lon": 18.988404, "width": 75, "size": 21, "uppercase": true, "spacing": 1.55},
         {"name": "Eilov Duum", "region": "sea", "kind": "island", "lat": 79.055276, "lon": 30.128823, "width": 126, "size": 21, "uppercase": true, "spacing": 1.55},
         {"name": "Spizborgh", "region": "sea", "kind": "island", "lat": 78.49, "lon": 15.78, "width": 107, "size": 18, "uppercase": true, "spacing": 1.55},
@@ -547,6 +614,19 @@
         {"name": "Männerinsel", "region": "world", "kind": "island", "lat": 55.127, "lon": 14.95, "width": 138, "size": 23}
     ],
     "10": [
+        {"name": "Pazifa-See", "region": "sea", "kind": "sea", "lat": 37.62199, "lon": -122.931873, "width": 115, "size": 24, "alternatives": [
+            {"lat": 21.1141, "lon": -158.248276},
+            {"lat": -35.220884, "lon": 172.681059}
+        ]},
+        {"name": "Challengertief", "region": "sea", "kind": "sea", "lat": 11.241104, "lon": 142.246028, "width": 151, "size": 23, "focus": {"lat": 11.361, "lon": 142.587, "zoom": 12}},
+        {"name": "Isabela", "region": "sea", "kind": "island", "lat": -0.877882, "lon": -91.207591, "width": 90, "size": 24, "focus": {"lat": -0.964, "lon": -90.99, "zoom": 12}},
+        {"name": "Vulkaninsel", "region": "sea", "kind": "landscape", "lat": 35.889683, "lon": 171.086747, "width": 134, "size": 22, "focus": {"lat": 35.736, "lon": 171.084, "zoom": 12}},
+        {"name": "Iisboa", "region": "sea", "kind": "island", "lat": 5.391956, "lon": 132.327117, "width": 62, "size": 19, "focus": {"lat": 5.34, "lon": 132.22, "zoom": 12}},
+        {"name": "Tal der Schiffe", "region": "sea", "kind": "sea", "lat": 6.736758, "lon": 141.274534, "width": 125, "size": 19, "focus": {"lat": 6.614, "lon": 141.302, "zoom": 12}},
+        {"name": "Kalan Nauri", "region": "sea", "kind": "sea", "lat": -11.810247, "lon": -148.46, "width": 114, "size": 19, "focus": {"lat": -11.993, "lon": -148.46, "zoom": 12}},
+        {"name": "Molokai", "region": "sea", "kind": "island", "lat": 21.206467, "lon": -156.94, "width": 81, "size": 19, "focus": {"lat": 21.145, "lon": -156.94, "zoom": 12}},
+        {"name": "Meeresfalte", "region": "sea", "kind": "sea", "lat": -0.119418, "lon": -87.739425, "width": 100, "size": 19, "focus": {"lat": -0.254, "lon": -87.679, "zoom": 12}},
+        {"name": "Gookal-See", "region": "sea", "kind": "sea", "lat": 26.7, "lon": -110.9, "width": 101, "size": 21, "angle": -50, "scene": {"title": "Gookal-See", "body": "An der Westseite Meerakas greift der ehemalige Golf von Kalifornien tief in die Küste ein. Die Karte des 26. Jahrhunderts nennt ihn Gookal-See.", "source": "Meeraka-Karte", "url": "https://de.maddraxikon.com/index.php?title=Gookal-See&oldid=116162"}},
         {"name": "Byorn", "region": "sea", "kind": "island", "lat": 74.445525, "lon": 18.98887, "width": 82, "size": 23, "uppercase": true, "spacing": 1.55},
         {"name": "Jammerberg", "region": "sea", "kind": "peak", "lat": 74.413333, "lon": 19.18333, "width": 112, "size": 18, "elevation": "536 m", "terrain": true, "side": "below", "gap": 11},
         {"name": "Eilov Duum", "region": "sea", "kind": "island", "lat": 79.024276, "lon": 30.203346, "width": 114, "size": 19, "uppercase": true, "spacing": 1.55},
@@ -644,6 +724,15 @@
         {"name": "Eisiger Sund", "region": "sveedi", "kind": "sea", "lat": 56.10958, "lon": 15.78461, "width": 145, "size": 27}
     ],
     "11": [
+        {"name": "Pazifa-See", "region": "sea", "kind": "sea", "lat": 37.659493, "lon": -122.699936, "width": 115, "size": 24},
+        {"name": "Isabela", "region": "sea", "kind": "island", "lat": -0.855717, "lon": -91.224798, "width": 90, "size": 24, "focus": {"lat": -0.964, "lon": -90.99, "zoom": 12}},
+        {"name": "Vulkaninsel", "region": "sea", "kind": "landscape", "lat": 35.812879, "lon": 171.085373, "width": 134, "size": 22, "focus": {"lat": 35.736, "lon": 171.084, "zoom": 12}},
+        {"name": "Kalan Nauri", "region": "sea", "kind": "sea", "lat": -11.881146, "lon": -148.454507, "width": 143, "size": 24, "focus": {"lat": -11.993, "lon": -148.46, "zoom": 12}, "scene": {"title": "Kalan Nauri", "body": "Im Südpazifik liegt Kalan Nauri, das „Phantom in der Tiefe“. Das Atoll ist vollständig versunken. Tief im Atoll öffnet sich die Heilige Grotte. Am Südende der Halle steht der Hochaltar mit dem Grab Quan’rills. Auf Austernschalen war die Geschichte Poz’aidons in Versen überliefert. Um 2524 tagte der Gilam’esh-Bund hier im Geheimen.", "source": "MX 230", "url": "https://de.maddraxikon.com/index.php?title=Pazifa-See&oldid=124822", "profile": {"km": 86, "depths": [5039, 5033, 5029, 5028, 5014, 4971, 4906, 4814, 4707, 4597, 4486, 4359, 4210, 4044, 3843, 3554, 3144, 2572, 1842, 934, 157, 69, 203, 352, 415, 379, 211, 100, 157, 1483, 2732, 3154, 3586, 3900, 4158, 4377, 4564, 4724, 4851, 4949, 5022, 5075, 5109, 5122, 5116, 5091, 5053, 5014, 4987], "caption": "Der Ring liegt vollständig unter der Oberfläche."}}},
+        {"name": "Iisboa", "region": "sea", "kind": "island", "lat": 5.365979, "lon": 132.273558, "width": 62, "size": 19, "focus": {"lat": 5.34, "lon": 132.22, "zoom": 12}},
+        {"name": "Tal der Schiffe", "region": "sea", "kind": "sea", "lat": 6.675383, "lon": 141.288267, "width": 125, "size": 19, "focus": {"lat": 6.614, "lon": 141.302, "zoom": 12}},
+        {"name": "Molokai", "region": "sea", "kind": "island", "lat": 21.175737, "lon": -156.94, "width": 81, "size": 19, "focus": {"lat": 21.145, "lon": -156.94, "zoom": 12}},
+        {"name": "Meeresfalte", "region": "sea", "kind": "sea", "lat": -0.186709, "lon": -87.709212, "width": 100, "size": 19, "focus": {"lat": -0.254, "lon": -87.679, "zoom": 12}},
+        {"name": "Gookal-See", "region": "sea", "kind": "sea", "lat": 26.7, "lon": -110.9, "width": 101, "size": 21, "angle": -50, "scene": {"title": "Gookal-See", "body": "An der Westseite Meerakas greift der ehemalige Golf von Kalifornien tief in die Küste ein. Die Karte des 26. Jahrhunderts nennt ihn Gookal-See.", "source": "Meeraka-Karte", "url": "https://de.maddraxikon.com/index.php?title=Gookal-See&oldid=116162"}},
         {"name": "Tromsoy", "region": "sea", "kind": "island", "lat": 69.694659, "lon": 18.969599, "width": 89, "size": 18, "uppercase": true, "spacing": 1.55},
         {"name": "Jammerberg", "region": "sea", "kind": "peak", "lat": 74.413333, "lon": 19.18333, "width": 118, "size": 19, "elevation": "536 m", "terrain": true, "side": "below", "gap": 11},
         {"name": "Eilov Duum", "region": "sea", "kind": "island", "lat": 79.023456, "lon": 30.202766, "width": 120, "size": 20, "uppercase": true, "spacing": 1.55},
@@ -733,6 +822,28 @@
         {"name": "Marsh Island", "region": "world", "kind": "island", "lat": 29.58615, "lon": -91.82773, "width": 141, "size": 23}
     ],
     "12": [
+        {"name": "Molokai", "region": "sea", "kind": "island", "lat": 21.14564, "lon": -156.954248, "width": 110, "size": 26, "scene": {"title": "Die Küste von Molokai", "body": "2470 landete ein Erkundungstrupp der USS HOPE auf Molokai. Bei einem Angriff am Ufer starben vier Marines. Dwight Thomas rettete weitere Mitglieder der Gruppe.", "source": "HC 9", "url": "https://de.maddraxikon.com/index.php?title=Molokai&oldid=116117"}},
+        {"name": "Isabela", "region": "sea", "kind": "island", "lat": -0.918859, "lon": -91.083899, "width": 90, "size": 24, "scene": {"title": "Das verrostete Wrack", "body": "Dicht vor Isabela liegt ein großes Schiff. Der Rost hat sich tief in seinen Rumpf gefressen.", "source": "MX 193", "url": "https://de.maddraxikon.com/index.php?title=Galapagos-Inseln&oldid=124828"}},
+        {"name": "Meeresfalte", "region": "sea", "kind": "sea", "lat": -0.22087, "lon": -87.691531, "width": 126, "size": 24, "scene": {"title": "Die Meeresfalte", "body": "Im Osten fällt eine tektonische Bruchstelle mehrere tausend Meter unter das umgebende Niveau der Platte ab. 2012 schlug ein Offizier der USS NIMITZ vor, dem Tsunami dort auszuweichen.", "source": "MX 604", "url": "https://de.maddraxikon.com/index.php?title=Galapagos-Inseln&oldid=124828", "profile": {"km": 44, "depths": [2578, 2579, 2583, 2588, 2589, 2590, 2595, 2601, 2609, 2622, 2642, 2673, 2715, 2757, 2801, 2843, 2876, 2900, 3026, 3479, 4289, 5120, 5582, 5744, 5917, 5879, 5607, 5070, 3923, 3436, 3045, 2938, 2924, 2918, 2917, 2908, 2891, 2880, 2874, 2860, 2841, 2825, 2814, 2797, 2776, 2759, 2746, 2731, 2712], "caption": "Die Bruchstelle ist nach MX 604 vertieft."}}},
+        {"name": "Vulkaninsel", "region": "sea", "kind": "landscape", "lat": 35.781133, "lon": 171.084687, "width": 134, "size": 22, "scene": {"title": "Omens Vulkaninsel", "body": "Am Strand liegen die Reste der SEAHORSE. Vom Eingang mit der Inschrift „Beginne!“ führt der Weg über mehrere Rätselräume bis zum Lavastrom. Miki schaltete die Fallen und den künstlichen Vulkanrauch ab. Der Gipfel liegt still über der Bucht.", "source": "MX 684", "url": "https://de.maddraxikon.com/index.php?title=Die_Jahrtausend-Formel&oldid=122388"}},
+        {"name": "Tal der Schiffe", "region": "sea", "kind": "sea", "lat": 6.648785, "lon": 141.297365, "width": 151, "size": 23, "scene": {"title": "Tal der Schiffe", "body": "Eine winzige Seepockenart hat die Schiffe versteinert. Noch nach Jahrhunderten sind Holz und Segel der großen Flotte erhalten. Die hellen Rümpfe im Tal stehen für Gruppen von Schiffen. Eine genaue Zahl ist nicht überliefert.", "source": "MX 186", "url": "https://de.maddraxikon.com/index.php?title=Pazifa-See&oldid=124822", "profile": {"km": 44, "depths": [3437, 3427, 3421, 3436, 3536, 3696, 3745, 3948, 4212, 4450, 4654, 4827, 4977, 5097, 5208, 5301, 5377, 5440, 5487, 5522, 5551, 5566, 5581, 5590, 5590, 5589, 5582, 5561, 5530, 5497, 5458, 5425, 5401, 5375, 5369, 5382, 5390, 5386, 5392, 5381, 5377, 5369, 5365, 5366, 5365, 5358, 5358, 5356, 5354], "caption": "In der Senke liegen Gruppen versteinerter Schiffe."}}},
+        {"name": "Kalan Nauri", "region": "sea", "kind": "sea", "lat": -11.92633, "lon": -148.457253, "width": 143, "size": 24, "scene": {"title": "Kalan Nauri", "body": "Im Südpazifik liegt Kalan Nauri, das „Phantom in der Tiefe“. Das Atoll ist vollständig versunken. Tief im Atoll öffnet sich die Heilige Grotte. Am Südende der Halle steht der Hochaltar mit dem Grab Quan’rills. Auf Austernschalen war die Geschichte Poz’aidons in Versen überliefert. Um 2524 tagte der Gilam’esh-Bund hier im Geheimen.", "source": "MX 230", "url": "https://de.maddraxikon.com/index.php?title=Pazifa-See&oldid=124822", "profile": {"km": 43, "depths": [4248, 4169, 4086, 3997, 3898, 3782, 3634, 3463, 3260, 3012, 2727, 2396, 2026, 1634, 1205, 636, 237, 66, 40, 89, 156, 226, 314, 379, 483, 431, 338, 269, 177, 136, 62, 43, 261, 1178, 2062, 2657, 2843, 3039, 3290, 3504, 3682, 3836, 3976, 4104, 4222, 4331, 4432, 4525, 4612], "caption": "Das versunkene Riff umschließt eine tiefere Mitte."}}},
+        {"name": "Iisboa", "region": "sea", "kind": "island", "lat": 5.358117, "lon": 132.252101, "width": 65, "size": 20, "scene": {"title": "Iisboa", "body": "In der Philippinischen See liegt Iisboa neben einer größeren Insel. Deren Bewohner kamen für ihre Initiationsriten auf das kleinere Eiland. Hi’schi strandete hier nach einem Schiffsuntergang. 2526 setzte Quart’ol die beiden Marsianer Vogler und Clarice Braxton auf der Insel ab. Hi’schi nahm Clarices Gestalt an. Beim Abflug entlarvte die Technik des Mondshuttles die Täuschung.", "source": "MX 260", "url": "https://de.maddraxikon.com/index.php?title=Iisboa&oldid=114102"}},
+        {"name": "Shipwreck Bay", "region": "sea", "kind": "sea", "lat": -35.152827, "lon": 173.100531, "width": 133, "size": 19, "scene": {"title": "Shipwreck Bay", "body": "Die USS HOPE lief nach einer Meuterei auf ein Riff. Flache Riffe säumen die Felsvorsprünge der Bucht.", "source": "MX 232", "url": "https://de.maddraxikon.com/index.php?title=Noseyland&oldid=124836", "profile": {"km": 36, "depths": [63, 64, 69, 69, 69, 69, 68, 66, 65, 63, 62, 60, 57, 55, 52, 49, 47, 45, 43, 41, 39, 37, 34, 33, 32, 31, 29, 28, 27, 26, 26, 25, 23, 17, 7, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3], "caption": "Der Schelf reicht bis an die Küste von Noseyland."}}, "alternatives": [
+            {"lat": -35.152649, "lon": 173.100422}
+        ]},
+        {"name": "Nordkuppel", "region": "sea", "kind": "landscape", "lat": 37.755213, "lon": -122.463264, "width": 103, "size": 15, "place": "Sub’Sisco"},
+        {"name": "Südkuppel", "region": "sea", "kind": "landscape", "lat": 37.761727, "lon": -122.341728, "width": 95, "size": 15, "place": "Sub’Sisco"},
+        {"name": "Früherer Übergang", "region": "sea", "kind": "landscape", "lat": 37.834974, "lon": -122.427559, "width": 157, "size": 15, "place": "Sub’Sisco"},
+        {"name": "Wrack in der Bucht", "region": "sea", "kind": "landscape", "lat": -0.991977, "lon": -90.916186, "width": 152, "size": 15},
+        {"name": "SEAHORSE", "region": "sea", "kind": "landscape", "lat": 35.759824, "lon": 171.000573, "width": 102, "size": 15},
+        {"name": "Strand", "region": "sea", "kind": "landscape", "lat": 35.698509, "lon": 171.151978, "width": 68, "size": 15},
+        {"name": "Leuchtgitter", "region": "sea", "kind": "landscape", "lat": 11.411317, "lon": 142.59318, "width": 108, "size": 15, "place": "Gilam’esh’gad"},
+        {"name": "Versunkener Atollrand", "region": "sea", "kind": "landscape", "lat": -11.959583, "lon": -148.363183, "width": 174, "size": 15},
+        {"name": "Größere Nachbarinsel", "region": "sea", "kind": "landscape", "lat": 5.299491, "lon": 132.294844, "width": 172, "size": 15},
+        {"name": "Versteinerte Segler", "region": "sea", "kind": "landscape", "lat": 6.584499, "lon": 141.211534, "width": 155, "size": 15},
+        {"name": "Schelf", "region": "sea", "kind": "landscape", "lat": -5.664908, "lon": 117.133858, "width": 66, "size": 15, "place": "Igin’dir"},
+        {"name": "Gookal-See", "region": "sea", "kind": "sea", "lat": 26.7, "lon": -110.9, "width": 101, "size": 21, "angle": -50, "scene": {"title": "Gookal-See", "body": "An der Westseite Meerakas greift der ehemalige Golf von Kalifornien tief in die Küste ein. Die Karte des 26. Jahrhunderts nennt ihn Gookal-See.", "source": "Meeraka-Karte", "url": "https://de.maddraxikon.com/index.php?title=Gookal-See&oldid=116162"}},
         {"name": "Tromsoy", "region": "sea", "kind": "island", "lat": 69.68398, "lon": 18.966049, "width": 94, "size": 19, "uppercase": true, "spacing": 1.55},
         {"name": "Jammerberg", "region": "sea", "kind": "peak", "lat": 74.413333, "lon": 19.18333, "width": 131, "size": 21, "elevation": "536 m", "terrain": true, "side": "below", "gap": 11},
         {"name": "Fort Nyflheim", "region": "sea", "kind": "landscape", "lat": 74.498271, "lon": 18.985834, "width": 113, "size": 15, "place": "Byornia"},

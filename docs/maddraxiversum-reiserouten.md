@@ -41,6 +41,8 @@ Beim Wechsel zu Expedition oder Kratersee passt die Karte den Ausschnitt automat
 
 Mit dem [Nordmeer](plans/maddraxiversum-nordmeer-2556.md) sind die Abschnitte der Expedition in der Beringsee im Grundzugang sichtbar. Der Nebel schneidet die Wege am Ufer ab. Ein sichtbarer Wasserabschnitt gibt weder die Angaben zu verdeckten Etappen noch den Küstenort Berbow frei. Beim Überqueren der Datumsgrenze zählen die Schnittpunkte beider Kartenränder entlang derselben Strecke.
 
+Die [Pazifa-See](plans/maddraxiversum-pazifa-2556.md) ergänzt im Grundzugang MX 58 und 59 in Sub’Sisco sowie MX 63 an der geschätzten Inselfestung. Die Kurzfassung von MX 58 spart den Weg durch die verdeckten Teile Calfooniens aus. Ab Z7 übernimmt das Ortszeichen den gemeinsamen Namen von MX 58 und 59. Die beiden Romanzeichen bleiben einzeln erreichbar.
+
 ## Leseschlüssel
 
 | Farbe | Bedeutung |

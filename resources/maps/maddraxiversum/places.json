@@ -3360,5 +3360,225 @@
                 "depths": [97, 96, 96, 96, 96, 96, 96, 95, 95, 95, 95, 95, 94, 94, 94, 94, 93, 93, 92, 92, 92, 91, 91, 90, 90, 90, 89, 89, 89, 89, 89, 89, 89, 90, 90]
             }
         }
+    },
+    {
+        "name": "Sub’Sisco",
+        "region": "sea",
+        "type": "hydrit",
+        "lat": 37.791996,
+        "lon": -122.404105,
+        "minZoom": 7,
+        "compact": true,
+        "side": "right",
+        "width": 90,
+        "category": "Hydritenstadt",
+        "heading": "Vom Turm zur Küste",
+        "description": "Zwischen zehn überwachsenen Hochhäusern ragen zwei Wohnkuppeln auf. Unter Wasser liegen kleinere Kuppeln und das Hydrosseum mit seinen Korallenmosaiken und Heilerräumen.",
+        "note": "Am mittleren Turm beginnt der Abstieg. In der Nordkuppel liegt der Einstieg zur Röhre 2. Die Universität öffnete 2554. Zwei Jahre später fanden Geflüchtete in der Brutkammer an der Küste Schutz.",
+        "source": "MX 58 · 644 · 698",
+        "url": "https://de.maddraxikon.com/index.php?title=Sub%27Sisco_%28Stadt%29&oldid=124839",
+        "aliases": [
+            "Sub'Sisco",
+            "Sub'Sisco (Stadt)",
+            "San Francisco"
+        ],
+        "nearby": [
+            "Sisco South"
+        ],
+        "labelAnchors": {
+            "7": [
+                [
+                    106,
+                    -24
+                ]
+            ],
+            "8": [[121, 12]],
+            "9": [[113, 2]],
+            "10": [[112, 12]]
+        }
+    },
+    {
+        "name": "Sisco South",
+        "region": "sea",
+        "type": "city",
+        "lat": 37.645,
+        "lon": -122.404,
+        "minZoom": 11,
+        "compact": true,
+        "side": "right",
+        "width": 107,
+        "category": "Stadtviertel",
+        "heading": "Das Conference Center",
+        "description": "Downtown ist der wiederaufgebaute Stadtteil südlich der Kuppeln. Über der hohen Mauer verläuft Stacheldraht. Nur ein Weg zu den übrigen Stadtteilen gilt als halbwegs sicher.",
+        "note": "In dem ehemaligen Tagungszentrum saßen die Behörden. Bei der Evakuierung aus den Unterwasserkuppeln diente es als erste Anlaufstelle. Auch die Schreibweise Cisco South meint diesen Ort.",
+        "source": "MX 674 · 698",
+        "url": "https://de.maddraxikon.com/index.php?title=Sub%27Sisco_%28Stadt%29&oldid=124839",
+        "aliases": [
+            "Cisco South"
+        ],
+        "nearby": [
+            "Sub’Sisco"
+        ]
+    },
+    {
+        "name": "Gilam’esh’gad",
+        "region": "sea",
+        "type": "abandoned",
+        "lat": 11.366389,
+        "lon": 142.599722,
+        "minZoom": 6,
+        "side": "right",
+        "width": 128,
+        "category": "Verlassene Hydritenstadt",
+        "heading": "Im Stadtzentrum",
+        "description": "Im Inneren des Felsmassivs liegen das Bestiarium und der Stadtbereich. Der Zugang von oben ist verschlossen. Die letzten Überlebenden verließen die Abfallhöhlen.",
+        "note": "Neben der Kammer der Macht liegt die leere Kammer des Wissens. Minx’on entdeckte ein verborgenes Labor. Die einstigen Ziergärten sind zu einem Unterwasserdschungel verwachsen.",
+        "source": "MX 186 · 563 · 570",
+        "url": "https://de.maddraxikon.com/index.php?title=Gilam%27esh%27gad_%28Stadt%29&oldid=124838",
+        "aliases": [
+            "Gilam'esh'gad",
+            "Gilam'esh'gad (Stadt)"
+        ],
+        "nearby": [
+            "Forschungsstation"
+        ],
+        "depthProfiles": {
+            "8": {
+                "km": 690,
+                "depths": [2954, 3428, 2627, 2201, 2041, 2532, 2811, 3093, 3348, 3861, 4197, 3914, 3864, 3801, 4095, 5530, 6824, 7125, 7713, 7629, 7885, 8782, 9300, 9290, 9166, 9078, 9038, 9103, 9074, 9282, 9306, 8993, 8559, 8434, 8130, 7638, 6658, 6242, 5432, 5054, 5122, 5005, 4482, 5115, 5183, 5130, 5218, 5235, 5038],
+                "caption": "Der Schnitt kreuzt die südwestliche Tiefseerinne."
+            },
+            "9": {
+                "km": 345,
+                "depths": [3902, 4021, 4074, 3803, 3703, 4336, 5109, 5753, 6558, 6911, 7031, 7215, 7704, 7762, 7744, 7783, 7930, 8096, 8285, 8991, 9482, 9625, 9696, 9666, 9723, 9756, 9560, 9540, 9593, 9798, 9585, 9475, 9353, 9235, 9325, 8655, 8979, 8968, 8753, 8550, 8414, 8405, 8236, 8078, 7966, 7716, 7477, 7266, 6688],
+                "caption": "Im Challengertief fällt der Meeresboden steil ab."
+            },
+            "10": {
+                "km": 173,
+                "depths": [7968, 7850, 7663, 7745, 7777, 7859, 8009, 8044, 8010, 8157, 8234, 8364, 8523, 8924, 9300, 9606, 9675, 9699, 9764, 9841, 9955, 9914, 9934, 10049, 10047, 10008, 9820, 9833, 9834, 9731, 9763, 9874, 10006, 9938, 9759, 9649, 9567, 9496, 9438, 9304, 9236, 9143, 9271, 9075, 8730, 8382, 8675, 8754, 8784],
+                "caption": "Die Rinne verläuft quer zum mittleren Kartenbereich."
+            },
+            "11": {
+                "km": 86,
+                "depths": [10035, 10136, 10245, 10143, 10043, 10043, 10006, 10052, 10193, 10332, 10459, 10484, 10477, 10468, 10502, 10534, 10513, 10473, 10412, 10338, 10324, 10453, 10510, 10458, 10350, 10233, 10125, 9969, 10104, 10109, 10105, 10096, 10035, 9955, 9779, 9681, 9780, 9779, 9757, 9640, 9524, 9400, 9300, 9232, 9202, 9187, 9179, 9245, 9169],
+                "caption": "Über dem Talboden erhebt sich das Felsmassiv."
+            },
+            "12": {
+                "km": 43,
+                "depths": [10434, 10448, 10479, 10508, 10521, 10544, 10507, 10497, 10468, 10427, 10398, 10358, 10305, 10274, 10267, 10319, 10396, 10437, 10478, 10517, 10525, 10526, 10372, 10195, 10160, 10124, 10065, 10037, 9878, 9927, 10077, 10069, 10046, 10046, 10058, 10076, 10062, 10009, 9969, 9914, 9826, 9737, 9647, 9591, 9626, 9762, 9766, 9771, 9779],
+                "caption": "Der Fels über der Stadt ist im Modell angehoben."
+            }
+        }
+    },
+    {
+        "name": "Forschungsstation",
+        "region": "sea",
+        "type": "station",
+        "lat": 11.345,
+        "lon": 142.612,
+        "minZoom": 12,
+        "compact": true,
+        "side": "right",
+        "width": 166,
+        "category": "Station der Hydriten",
+        "heading": "Ein gefährlicher Besuch",
+        "description": "Die Forschungsstation liegt am Fuß des Felsmassivs, in dem sich Gilam’esh’gad verbirgt. Um 2551 arbeitete die Hydritin Fria’na hier.",
+        "note": "Die Forscher um Quart’ol und Ei’don fanden eine Geisterstadt vor. Ein Mosasaurus aus dem Bestiarium griff Hydriten bei der Arbeit in der Stadt an.",
+        "source": "MX 563 · 570",
+        "url": "https://de.maddraxikon.com/index.php?title=Gilam%27esh%27gad_%28Stadt%29&oldid=124838",
+        "nearby": [
+            "Gilam’esh’gad"
+        ],
+        "depthProfiles": {
+            "12": {
+                "km": 43,
+                "depths": [10469, 10477, 10467, 10463, 10431, 10353, 10256, 10248, 10275, 10280, 10306, 10341, 10346, 10370, 10429, 10438, 10467, 10498, 10461, 10421, 10346, 10199, 10120, 10054, 10026, 10058, 10044, 9973, 10011, 10020, 9959, 9965, 9960, 9913, 9839, 9696, 9584, 9530, 9486, 9458, 9489, 9504, 9578, 9512, 9419, 9400, 9495, 9589, 9615],
+                "caption": "Die Station steht am Fuß des modellierten Massivs."
+            }
+        }
+    },
+    {
+        "name": "Honuulu",
+        "region": "sea",
+        "type": "city",
+        "lat": 21.316,
+        "lon": -157.86,
+        "minZoom": 7,
+        "compact": true,
+        "side": "left",
+        "width": 85,
+        "category": "Stadt auf Hawaii",
+        "heading": "Über den Pazifik",
+        "description": "Honuulu steht am Ort des früheren Honolulu. Schiffe bringen Waren aus anderen Inselgebieten hierher. Der Regent der Stadt residiert im Herrscherpalast.",
+        "note": "Der Palast kauft Fleisch von Handelsschiffen. Im Oktober 2524 lief die BAQ WAN mit einer Ladung für Honuulu aus Tschiang auf den Philippinen aus.",
+        "source": "MX 230",
+        "url": "https://de.maddraxikon.com/index.php?title=Honuulu&oldid=101403",
+        "aliases": [
+            "Honolulu"
+        ],
+        "fogText": {
+            "requires": "world",
+            "note": "Im Oktober 2524 lief die BAQ WAN mit einer Ladung Fleisch für den Herrscherpalast von Honuulu aus."
+        }
+    },
+    {
+        "name": "Ahipara",
+        "region": "sea",
+        "type": "station",
+        "lat": -35.118,
+        "lon": 173.069,
+        "minZoom": 7,
+        "compact": true,
+        "side": "left",
+        "width": 78,
+        "category": "Ehemalige Forschungsstation",
+        "heading": "Shipwreck Bay",
+        "description": "Vor der Nordwestküste von Noseyland liegt die verlassene Station Ahipara. Quart’ol wählte sie im Juli 2523 für sein Exil.",
+        "note": "Weiter südöstlich liegt die Bucht, in der die USS HOPE nach einer Meuterei auf ein Riff lief. Die Explosionen an Bord hatten das Schiff manövrierunfähig gemacht.",
+        "source": "MX 193 · 232",
+        "url": "https://de.maddraxikon.com/index.php?title=Noseyland&oldid=124836",
+        "fogText": {
+            "requires": "world",
+            "description": "Die verlassene Forschungsstation Ahipara liegt vor der Nordwestküste. Quart’ol wählte sie im Juli 2523 für sein Exil."
+        },
+        "depthProfiles": {
+            "12": {
+                "km": 36,
+                "depths": [63, 64, 69, 69, 69, 69, 68, 66, 65, 63, 62, 60, 57, 55, 52, 49, 47, 45, 43, 41, 39, 37, 34, 33, 32, 31, 29, 28, 27, 26, 26, 25, 23, 17, 7, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3],
+                "caption": "Der Schelf reicht bis an die Küste von Noseyland."
+            }
+        }
+    },
+    {
+        "name": "Igin’dir",
+        "region": "sea",
+        "type": "hydrit",
+        "lat": -5.703,
+        "lon": 117.07,
+        "minZoom": 7,
+        "compact": true,
+        "side": "right",
+        "width": 72,
+        "category": "Hydritenstadt bei Indo’neh",
+        "heading": "Der Weg nach Ausala",
+        "description": "Die Stadt liegt auf einem flachen Schelf zwischen den Inseln. Ihre bionetischen Gebäude sind auf mehreren Ebenen durch Röhren miteinander verbunden.",
+        "note": "Spiegel und Kugelquallen erhellten die Stadt. 2550 nutzten Matt und Aruula die Transportröhre nach Igin’dir, um schneller nach Ausala zu gelangen.",
+        "source": "MX 316 · 527",
+        "url": "https://de.maddraxikon.com/index.php?title=Igin%27dir&oldid=124000",
+        "aliases": [
+            "Igin'dir"
+        ],
+        "fogText": {
+            "requires": "world",
+            "heading": "Die Transportröhre",
+            "note": "Spiegel und Kugelquallen erhellten die Stadt. 2550 erreichten Matt und Aruula Igin’dir über eine Transportröhre."
+        },
+        "depthProfiles": {
+            "12": {
+                "km": 44,
+                "depths": [463, 479, 502, 527, 551, 575, 599, 621, 640, 653, 657, 659, 662, 664, 665, 662, 654, 624, 508, 379, 137, 19, 17, 16, 15, 15, 17, 19, 65, 107, 168, 210, 183, 157, 126, 92, 56, 70, 151, 183, 188, 191, 191, 185, 179, 174, 172, 172, 173],
+                "caption": "Der lokale Schelf folgt der Tiefe aus MX 316."
+            }
+        }
     }
 ]

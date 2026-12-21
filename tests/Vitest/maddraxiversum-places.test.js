@@ -76,6 +76,42 @@ afterEach(() => {
     vi.useRealTimers();
 });
 
+it('keeps the research station separate from Gilam’esh’gad and filters the two independently', async () => {
+    mount();
+    const point = [11.361, 142.587];
+    map.setView(point, 11);
+    await paint();
+    expect(pin('Forschungsstation')).toBeNull();
+    pin('Gilam’esh’gad').click();
+    expect(card.querySelector('figcaption').textContent).toContain('86 km');
+    map.setView(point, 12);
+    await paint();
+    expect(names()).toContain('Gilam’esh’gad');
+    expect(names()).toContain('Forschungsstation');
+    expect(card.querySelector('figcaption').textContent).toContain('43 km');
+    filter('station');
+    expect(pin('Forschungsstation')).toBeNull();
+    expect(pin('Gilam’esh’gad')).not.toBeNull();
+    filter('station');
+    pin('Forschungsstation').click();
+    expect(card.textContent).toContain('Fria’na');
+    expect(card.querySelector('figure').textContent).toContain('Fuß des modellierten Massivs');
+});
+
+it('keeps the submerged city and Sisco South on their separate marker layers', async () => {
+    mount();
+    map.setView([37.72, -122.404], 10);
+    await paint();
+    expect(pin('Sisco South')).toBeNull();
+    map.setZoom(11);
+    await paint();
+    expect(names()).toContain('Sisco South');
+    expect(names()).toContain('Sub’Sisco');
+    filter('hydritenorte');
+    expect(pin('Sub’Sisco')).toBeNull();
+    expect(pin('Sisco South')).not.toBeNull();
+});
+
 it('keeps Torkur in the visible copy of the Bering Sea and scales the model profile with zoom', async () => {
     const torkur = places.find(place => place.name === 'Torkur');
     const position = [torkur.lat, torkur.lon + 360];
@@ -689,7 +725,7 @@ it('scrolls the opened Hydritenorte group into the mobile panel without scrollin
 
 it.each([
     ['Landán', 17], ['Plymeth', 21], ['Subplymouth I', 22], ['Nuu’ork', 25], ['Nuu’ork', 26], ['Thul’reygavee', 28],
-    ['Hykton', 32], ['Drytor', 33], ['Amerdaam', 96], ['Vernon', 98],
+    ['Hykton', 32], ['Drytor', 33], ['Sub’Sisco', 58], ['Sub’Sisco', 59], ['Amerdaam', 96], ['Vernon', 98],
 ])('labels %s once across the four cycles', async (name, number) => {
     const city = places.find(place => place.name === name);
     const select = vi.fn();
@@ -709,7 +745,7 @@ it.each([
     expect(pin(name)).toBeTruthy();
 });
 
-it.each(['Bolluna', 'Rooma', 'Millan', 'Züri', 'Parii'])('hands %s from the journey to the city at its own zoom level', async name => {
+it.each(['Bolluna', 'Rooma', 'Millan', 'Züri', 'Parii', 'Sub’Sisco'])('hands %s from the journey to the city at its own zoom level', async name => {
     const city = places.find(place => place.name === name);
     const book = journeys.books.find(entry => entry.place === name);
     const select = vi.fn();

@@ -181,7 +181,7 @@
 }
 .place-depth-profile span { flex: 1; background: #92c5c6; }
 .place-depth-profile .at-city { background: #f3ab53; }
-.place-card .place-depth-profile small {
+.place-depth-profile small {
     display: block;
     color: inherit;
     font: inherit;

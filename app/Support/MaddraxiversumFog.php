@@ -12,7 +12,7 @@ final readonly class MaddraxiversumFog
 {
     public const int LABEL_MARGIN = 5;
 
-    private const array SEAS = ['aermelkanal', 'ostsee', 'nordsee', 'atlantik', 'nordmeer'];
+    private const array SEAS = ['aermelkanal', 'ostsee', 'nordsee', 'atlantik', 'nordmeer', 'pazifa'];
 
     private MaddraxiversumCoasts $coasts;
 

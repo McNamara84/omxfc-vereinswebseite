@@ -192,7 +192,7 @@ class MaddraxiversumController extends Controller
             // Nur die gefilterten Daten teilen. Bei Regeländerungen die Schlüsselversion erhöhen.
             $digest = hash('sha256', $catalog.$fog->fingerprint());
             $levels = Cache::remember(
-                'maddraxiversum.labels.fog.v4.'.MaddraxiversumFog::LABEL_MARGIN.'.'.$digest,
+                'maddraxiversum.labels.fog.v5.'.MaddraxiversumFog::LABEL_MARGIN.'.'.$digest,
                 now()->addWeek(),
                 fn (): array => $this->labelLevels($catalog, $fog),
             );
@@ -230,6 +230,12 @@ class MaddraxiversumController extends Controller
                 foreach ([[], ...$alternatives] as $position) {
                     $candidate = $this->labelLayout(array_replace($label, $position));
                     if ($fog === null || $this->labelVisible($fog, $zoom, $candidate)) {
+                        // Der Name kann vor der Küste stehen, sein Sprungziel aber an Land.
+                        /** @var array{lat: float, lon: float, zoom: int}|null $target */
+                        $target = $candidate['focus'] ?? null;
+                        if ($fog && $target && ! $fog->contains($target['lat'], $target['lon'])) {
+                            unset($candidate['focus']);
+                        }
                         $visible[] = $candidate;
                     }
                 }
@@ -408,6 +414,7 @@ class MaddraxiversumController extends Controller
         // sich an ihren Rändern ein. Die vorhandenen Landkarten behalten Vorrang.
         for ($level = min($z, self::SEA_ZOOM); $level <= $z; $level++) {
             $scale = 1 << ($z - $level);
+            $tile = $this->overlayBlock($tile, 'pazifa', $level, $x, $y, $scale);
             $tile = $this->overlayBlock($tile, 'nordmeer', $level, $x, $y, $scale);
             // Am Übergang zur Nordsee die modellierten Inseln wie Doggarland erhalten.
             $tile = $this->overlayBlock($tile, 'alanta', $level, $x, $y, $scale);
