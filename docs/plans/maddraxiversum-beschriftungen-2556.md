@@ -40,6 +40,8 @@ Auf [Thul’Izela](maddraxiversum-thul-izela-2556.md) erscheint der Landesname a
 
 In [New York](maddraxiversum-new-york-2556.md) erscheint der Name des früheren Bundesstaats auf Z7 bis Z9. Nigaara Falls wird ab Z10 beschriftet, die Ziegeninsel ab Z12. Im Stadtgebiet von Nuu’ork erhalten Hudson, East River und Upper Bay Ausweichpositionen. Mit `avoidRoutes: true` prüft die Karte auch diese Gewässernamen gegen die sichtbaren Reiserouten. Die [Ortszeichen](../maddraxiversum-orte.md#new-york) bleiben unabhängig von der Beschriftung bedienbar.
 
+Für [New Jersey](maddraxiversum-new-jersey-2556.md) enthält der Detailkatalog auf Z7 bis Z9 einen regionalen Schriftzug. Mit Nebel passt er auf Z8 und Z9 vollständig in den Bundesstaat. Im Norden und Süden stehen auf Z9 zwei alternative Positionen zur Wahl. Delaware River und Arthur Kill haben ab Z10 Anker, Raritan River ab Z11. Gewässernamen an der Grenze erscheinen nur bei ausreichender Sicht auf beide Ufer. Keloid Island gehört ab Z10 zum Grundzugang. Die Ortsnamen haben bei Kollisionen Vorrang.
+
 Für das [Nordmeer](maddraxiversum-nordmeer-2556.md) gibt es ab Z3 Meeresnamen und ab Z5 Anker für die Nebelinseln. Ab Z10 bezeichnet **Jammerberg** den 536 m hohen Gipfel auf Byorn. Bei Z12 bindet das optionale Feld `place` einen Geländenamen an das geöffnete Ortsblatt. Sein Wert ist der exakte Katalogname des Orts. So stehen etwa **Fort Nyflheim** und **Kaimauer** nur bei ausgewähltem Byornia auf der Karte. Dieselben Regeln für Kartennebel, Beschriftungsschalter, Lesbarkeit und Kollisionen gelten auch dort. In der Beringsee werden Anker in der nächstgelegenen sichtbaren Weltkopie gezeichnet. Überquert ein Text die Datumsgrenze, prüft der Server beide Teile des Textrechtecks.
 
 ### Pazifa-See

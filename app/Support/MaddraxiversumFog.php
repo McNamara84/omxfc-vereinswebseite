@@ -49,7 +49,7 @@ final readonly class MaddraxiversumFog
         if (! isset($this->sources)) {
             $files = [];
             foreach (['ittalya', ...$this->countries, ...self::SEAS] as $region) {
-                $name = in_array($region, ['sveedi', 'thul-izela', 'new-york'], true) ? "fog/{$region}" : $region;
+                $name = in_array($region, ['sveedi', 'thul-izela', 'new-york', 'new-jersey'], true) ? "fog/{$region}" : $region;
                 $files[$region] = File::get(resource_path("maps/maddraxiversum/{$name}.json"));
             }
             $this->sources = $files;

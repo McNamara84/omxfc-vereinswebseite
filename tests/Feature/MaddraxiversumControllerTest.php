@@ -286,14 +286,14 @@ test('each mapped place has one marker and safe label positions at every detail 
     $fog = new MaddraxiversumFog(array_keys(MaddraxiversumAccess::COUNTRIES));
     $service = new MaddraxiversumPlaces($fog);
     $places = collect($service->catalog(true));
-    expect($places)->toHaveCount(218)
-        ->and($places->where('visibleWithFog', true))->toHaveCount(193)
-        ->and($places->unique('name'))->toHaveCount(218)
+    expect($places)->toHaveCount(221)
+        ->and($places->where('visibleWithFog', true))->toHaveCount(197)
+        ->and($places->unique('name'))->toHaveCount(221)
         ->and($places->countBy('type')->all())->toMatchArray([
-            'city' => 100, 'ruin' => 61, 'history' => 8, 'water' => 3, 'cave' => 1, 'bunker' => 27, 'tech' => 1,
+            'city' => 101, 'ruin' => 62, 'history' => 9, 'water' => 3, 'cave' => 1, 'bunker' => 27, 'tech' => 1,
             'hydrit' => 11, 'abandoned' => 3, 'station' => 3,
         ])
-        ->and($places->countBy('minZoom')->all())->toMatchArray([6 => 2, 7 => 40, 8 => 60, 9 => 38, 10 => 36, 11 => 9, 12 => 33])
+        ->and($places->countBy('minZoom')->all())->toMatchArray([6 => 2, 7 => 41, 8 => 61, 9 => 38, 10 => 37, 11 => 9, 12 => 33])
         ->and($places->firstWhere('name', 'Neu-Drytor'))->toMatchArray(['type' => 'hydrit', 'lat' => 25.04375, 'lon' => -45.71458])
         ->and($places->firstWhere('name', 'En’jak'))->toMatchArray(['type' => 'station', 'minZoom' => 9])
         ->and($places->firstWhere('name', 'Amerdaam'))->toMatchArray(['type' => 'water'])
@@ -406,7 +406,7 @@ test('each detail catalogue covers every zoom through 12 and references private 
             $this->assertSame([1024, 1024, IMAGETYPE_WEBP], array_slice(getimagesize($path), 0, 3), $path);
         }
     }
-})->with(['ittalya', 'suizza', 'doyzland', 'beljeq', 'fraace', 'britana', 'alanta', 'sveedi', 'thul-izela', 'new-york', 'nordmeer', 'pazifa']);
+})->with(['ittalya', 'suizza', 'doyzland', 'beljeq', 'fraace', 'britana', 'alanta', 'sveedi', 'thul-izela', 'new-york', 'new-jersey', 'nordmeer', 'pazifa']);
 
 test('low zoom tiles reuse the rendered PNG only after authorization and for matching source, coordinates and fog', function (): void {
     $owner = $this->unlockedMapMember(['doyzland']);
@@ -512,6 +512,12 @@ test('all six detail levels return the right 256 pixel crop under the fog', func
         [10, 300, 380, 81, 7], [11, 603, 764, 17, 26], [12, 1206, 1487, 165, 108],
         [12, 1148, 1503, 75, 223], [12, 1211, 1540, 145, 242], [12, 1206, 1539, 77, 106],
         [12, 1205, 1540, 137, 94],
+    ]],
+    'New Jersey, Atlantic City, Avalon, Perth Amboy, Waldpiste und Hochland' => ['new-jersey', [
+        [7, 37, 48, 136, 191], [8, 75, 97, 16, 126], [9, 150, 194, 32, 253],
+        [10, 300, 389, 65, 251], [11, 600, 779, 131, 247], [12, 1201, 1559, 6, 239],
+        [12, 1198, 1563, 103, 65], [12, 1203, 1543, 5, 27], [12, 1198, 1557, 198, 71],
+        [12, 1201, 1534, 9, 9], [12, 1193, 1552, 86, 15],
     ]],
     'Nordmeer, Byorn, Tromsoy, Eilov Duum und Torkur' => ['nordmeer', [
         [7, 1, 35, 156, 193], [8, 141, 46, 131, 187], [9, 283, 93, 6, 118],
@@ -739,7 +745,7 @@ test('fog omits unlocated novels and keeps the crossing of the date line out of 
         ->and(collect($more->json('books'))->whereIn('cycle', [3, 4])->pluck('number')->all())
         ->toBe([58, 59, 63, 74, 93, 95, 97, 98, 99]);
     $map = $this->get('/maddraxiversum')->assertOk()->assertDontSee('data-country-offers')->assertDontSee('data-country-dialog');
-    expect($map->viewData('places'))->toHaveCount(193)->and($map->viewData('offers'))->toBe([]);
+    expect($map->viewData('places'))->toHaveCount(197)->and($map->viewData('offers'))->toBe([]);
     $bering = [];
     foreach (collect($response->json('legs'))->where('cycle', 3) as $leg) {
         expect($leg)->not->toHaveKey('book');
@@ -898,8 +904,8 @@ test('labels with fog must fit completely including their margins', function ():
         ->and(array_column($levels[6], 'name'))->toContain('Beljeq', 'Suizza', 'Ärmelkanal', 'Apenninen', 'Vesuv', 'Lorly')
         ->and(array_column($levels[7], 'name'))->toContain('Saadina', 'Zilija', 'Vesuv', 'Doyzland', 'Beljeq', 'Nordsee', 'Kalter Sund', 'Ruupod')->not->toContain('Midmeer', 'Aadrya', 'Ostsee')
         ->and(array_column($levels[7], 'name'))->toContain('Gomex-See', 'Karibik')->not->toContain('Jamaika')
-        ->and(array_column($levels[12], 'name'))->toContain('Kalter Sund', 'Königinneninsel')
-        ->not->toContain('Eluu-Insel', 'Doggarland', 'Keloid Island')
+        ->and(array_column($levels[12], 'name'))->toContain('Kalter Sund', 'Königinneninsel', 'Keloid Island')
+        ->not->toContain('Eluu-Insel', 'Doggarland')
         ->and(array_column($levels[7], 'name'))->toContain('Fraace', 'Ärmelkanal', 'Alanta-See', 'Zentralmassiv', 'Vogesen')
         ->and($response->json('levels.8.*.name'))->toContain('Beljeq', 'Fraace')
         ->and(array_column($levels[9], 'name'))->toContain('Suizza', 'Eisgebirge', 'Zürichsee', 'Kleines Meer', 'Rhone', 'Kosikaa')
@@ -1163,7 +1169,7 @@ test('the fog reveals the mapped regions and covers the surrounding map at every
         ['4/7/9', [], [], [[116, 199]]],
         ['5/7/13', [[210, 180]], [[16, 16]], []],
         ['6/16/27', [[0, 53]], [], []],
-        ['6/18/24', [], [[209, 124], [111, 102], [16, 16]], []],
+        ['6/18/24', [[193, 58], [209, 124]], [[111, 102], [16, 16]], []],
         // Beide Ausgänge der Meerenge von Paan’ma sind jetzt frei.
         ['6/17/30', [[194, 118], [16, 144]], [], []],
         ['6/23/32', [], [[16, 112]], [[129, 1]]],

@@ -16,6 +16,8 @@ Aktive Admins und Vorstandsmitglieder können den Link aus der E-Mail nach der A
 
 Die [Freischaltung von New York](plans/maddraxiversum-new-york-2556.md) umfasst die Romanzeichen für MX 25 im Hafen und MX 26 am Gran’tral. Beide verweisen auf Nuu’ork. Das Ortszeichen übernimmt den gemeinsamen Namen. Die versetzten Romannummern lassen das World Trade Center und die Grancentation frei. Beim Einlaufen der SANTANNA und auf dem Weg nach Süden gelten dieselben Nebelgrenzen wie für die übrigen Etappen. Der nächste verdeckte Schauplatz bleibt ausgeblendet.
 
+Die Freischaltung von [New Jersey](plans/maddraxiversum-new-jersey-2556.md) zeigt die dortigen Abschnitte der bestehenden Reiserouten. Die Dünen aus MX 25 und 38 erhalten keine zusätzlichen Ortszeichen. Die beiden Übergänge am Delaware und die Waldpiste aus MX 651 sind Geländedetails. Ihr genauer Zusammenhang ist nicht belegt.
+
 ## Meeraka auf Thul’Izela
 
 MX 28 gehört zur [Freischaltung von Thul’Izela](maddraxiversum-laender.md). Auf die Anfahrt von den Dreizehn Inseln folgen drei örtliche Etappen für Aruula. Sie geht vom vereisten Delta zum Lager der Izekos, fährt mit dem Luftkissenboot vom Ankerplatz nach Thul’reygavee und erreicht die Eiskuppel zu Fuß. Die Überfahrt in MX 38 beginnt vor der Stadt am selben Ankerplatz wie der Fußweg durch die Ruinen. Für verdeckte Teilstrecken gelten die üblichen Nebelregeln.

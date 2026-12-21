@@ -419,7 +419,9 @@ class MaddraxiversumController extends Controller
             // Am Übergang zur Nordsee die modellierten Inseln wie Doggarland erhalten.
             $tile = $this->overlayBlock($tile, 'alanta', $level, $x, $y, $scale);
         }
-        foreach (['new-york', 'thul-izela', 'sveedi', 'britana', 'fraace', 'beljeq', 'doyzland', 'suizza', 'ittalya'] as $region) {
+        // Der New Yorker Kartenausschnitt reicht bis Perth Amboy. Die neuere
+        // Küste von New Jersey spart das New Yorker Gebiet in der Bucht aus.
+        foreach (['new-york', 'new-jersey', 'thul-izela', 'sveedi', 'britana', 'fraace', 'beljeq', 'doyzland', 'suizza', 'ittalya'] as $region) {
             $tile = $this->overlayBlock($tile, $region, $z, $x, $y);
         }
 

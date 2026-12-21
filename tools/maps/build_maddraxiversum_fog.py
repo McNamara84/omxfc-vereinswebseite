@@ -18,8 +18,8 @@ from rasterio.transform import from_origin
 from scipy import ndimage
 from shapely import prepare, union_all
 from shapely.affinity import scale
-from shapely.geometry import Point, Polygon, box, shape
-from shapely.ops import transform
+from shapely.geometry import LineString, Point, Polygon, box, shape
+from shapely.ops import split, transform
 
 
 ROOT = Path(__file__).resolve().parents[2] / "resources/maps/maddraxiversum"
@@ -92,6 +92,21 @@ def write_new_york(liberty):
     # sea mask reserves for the statue, or it is left surrounded by a black ring.
     border = union_all([state, crest, liberty]).simplify(.0001)
     write("new-york.json", {f"New York {i}": ring for i, ring in enumerate(rings(border))})
+    return border
+
+
+def write_new_jersey(new_york):
+    state = next(shape(f["geometry"]) for f in load(SOURCES / "new-jersey-tiger.geojson")["features"]
+                 if f["properties"]["NAME"] == "New Jersey")
+    border = state.simplify(.0001).difference(new_york)
+    # The fog format only stores exterior rings. Cut across Liberty and Ellis
+    # Islands so neither New York enclave is filled in by the surrounding state.
+    cut = LineString([(-73.97, 40.68), (-74.0445, 40.68925), (-74.0395, 40.6994), (-73.97, 40.71)])
+    parts = split(border, cut)
+    if any(part.interiors for part in parts.geoms):
+        raise ValueError("Unresolved enclave in the New Jersey border")
+    write("new-jersey.json", {f"New Jersey {i}": ring for i, ring in enumerate(rings(parts))})
+    return border
 
 
 def tromsoy_shores(bounds):
@@ -221,7 +236,12 @@ def main():
     sites = {p["name"]: Point(p["lon"], p["lat"]).buffer(.006, quad_segs=3)
              for p in load(ROOT / "places.json")
              if p["region"] != "sea" and p["type"] not in ("hydrit", "abandoned", "station", "water")}
-    write_new_york(sites["La’berty"])
+    new_york = write_new_york(sites["La’berty"])
+    new_jersey = write_new_jersey(new_york)
+    # Follow the same Z12 shoreline on both sides of Arthur Kill, right up
+    # to the existing Upper Bay window. This does not grant access to Staten Island.
+    jersey_window = new_jersey.union(box(-74.30, 40.46, -74.035, 40.625))
+    prepare(jersey_window)
     pins = list(sites.values())
     # The 15 arc second grid misses narrow strips of land along the Hudson.
     # Replace the grid-aligned window with the Z12 shoreline from the same +8 m model.
@@ -231,7 +251,7 @@ def main():
     # Enclose their outlines, including the uneven shore around Doggarland.
     for lon, lat, dx, dy in [
         (2.65, 60.84, .25, .085), (7.884, 54.182, .028, .02), (1.47, 51.466, .022, .011),
-        (-74.14, 38.88, .04, .03), (-76.30, 39.26, .015, .012), (-47.77, -.032, .01, .01),
+        (-76.30, 39.26, .015, .012), (-47.77, -.032, .01, .01),
         # Thul’Izela, MX 28. The frozen delta and glacier toe extend into the old sea polygon.
         (-22.194, 64.013, .031, .0096), (-22.143, 64.013, .021, .009),
     ]:
@@ -266,6 +286,10 @@ def main():
                 continue
             # Close small gaps conservatively. Do not lose one-cell islands on simplification.
             dry = ndimage.binary_fill_holes(dry)
+            # Keloid Island and its bunkers belong to the free Alanta-See.
+            if (x, y) == (-75, 40):
+                dry[round((y-38.92)*RES):round((y-38.84)*RES),
+                    round((-74.19-x)*RES):round((-74.09-x)*RES)] = False
             if x < bay_e and x + 5 > bay_w and y > bay_s and y - 5 < bay_n:
                 left, right = max(0, round((bay_w - x) * RES)), min(size, round((bay_e - x) * RES))
                 top, bottom = max(0, round((y - bay_n) * RES)), min(size, round((y - bay_s) * RES))
@@ -273,11 +297,18 @@ def main():
             polygons = [shape(poly) for poly, value in shapes(dry.astype("uint8"), mask=dry, transform=transform)]
             for i, polygon in enumerate(polygons):
                 simplified = polygon.simplify(.002)
+                if jersey_window.intersects(simplified):
+                    simplified = simplified.buffer(0).difference(jersey_window)
                 for j, ring in enumerate(rings(simplified)):
                     land[f"{x},{y},{i},{j}"] = ring
 
-    for i, ring in enumerate(rings(shape(harbor["geometry"]))):
+    for i, ring in enumerate(rings(shape(harbor["geometry"]).difference(new_jersey))):
         land[f"harbor,ny,{i}"] = ring
+    # Use the Z12 tidal mask, including the restored shore at Atlantic City
+    # and Avalon, keeping the opposite bank of the Delaware intact.
+    shore = shape(load(SOURCES / "new-jersey-coast.geojson")["geometry"])
+    for i, ring in enumerate(rings(shore.intersection(jersey_window).intersection(sea))):
+        land[f"coast,nj,{i}"] = ring
     for i, geom in enumerate(islands + [pin for pin in pins if sea.intersects(pin)]):
         land[f"detail-{i}"] = next(rings(geom))
     nordmeer_shores(land, sea)
