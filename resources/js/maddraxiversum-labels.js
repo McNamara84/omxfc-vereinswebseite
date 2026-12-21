@@ -29,7 +29,7 @@ function footprint(point, label) {
     const left = point.x - x;
     const top = point.y - y;
     const boxes = [{ left, top, right: left + label.width, bottom: top + label.height }];
-    if (label.kind === 'peak') {
+    if (label.kind === 'peak' && label.diameter) {
         const r = label.diameter / 2;
         boxes.push({ left: point.x - r, top: point.y - r, right: point.x + r, bottom: point.y + r });
     }
@@ -89,7 +89,7 @@ function labelMarker(label, position) {
     }
     const html = document.createElement('div');
     html.append(text);
-    if (kind === 'peak') {
+    if (kind === 'peak' && label.diameter) {
         const dot = document.createElement('i');
         dot.className = label.volcano ? 'mountain-point volcano' : 'mountain-point';
         dot.style.left = `${label.anchorX}px`;

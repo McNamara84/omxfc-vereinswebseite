@@ -181,6 +181,8 @@ describe('Maddraxiversum lifecycle', () => {
             [2218, 1291], [1763, 2048], [1996, 1409],
             // Norden Sveedis, Göteborg, Upsalaa, Kalskroona und die Südinsel.
             [2258, 983], [2184, 1239], [2248, 1192], [2225, 1272], [2225, 1276],
+            // Thul’Izela, Hochland, Lager der Izekos und Eiskuppel.
+            [1862, 1078], [1794, 1092], [1799, 1089],
         ]) {
             for (let z = 7; z <= 12; z++) {
                 const x = column >> (12 - z);

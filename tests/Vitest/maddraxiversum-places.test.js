@@ -60,7 +60,8 @@ beforeEach(() => {
         ...place, visibleWithFog: true,
         layouts: Object.fromEntries(Array.from({ length: 13 - place.minZoom }, (_, i) => [
             place.minZoom + i,
-            place.minZoom + i === (place.offsetZoom ?? place.minZoom) && place.offset ? { ...box, offset: place.offset } : box,
+            place.offsets?.[place.minZoom + i] ? { ...box, offset: place.offsets[place.minZoom + i] }
+                : place.minZoom + i === (place.offsetZoom ?? place.minZoom) && place.offset ? { ...box, offset: place.offset } : box,
         ])),
     })));
     http.get.mockResolvedValue({ data: { margin: 5, levels: {} } });
@@ -84,6 +85,29 @@ it.each(['Upsalaa', 'Gustaavs-Bunker'])('updates the open %s card when an admin 
     expect(card.textContent).toContain('Beelinn');
     layer.setFog(true);
     expect(card.textContent).not.toContain('Beelinn');
+});
+
+it('keeps the dome distinct from the ruins and switches both names and both markers together', async () => {
+    mount();
+    map.setView([64.14, -21.88], 10);
+    expect(pin('Thul’reygavee')).toBeTruthy();
+    expect(pin('Eiskuppel')).toBeNull();
+    map.setZoom(11);
+    await paint();
+    expect(names()).toContain('Eiskuppel');
+    expect(pin('Eiskuppel').querySelector('.place-dome')).toBeTruthy();
+    expect(pin('Eiskuppel').querySelector('.place-leader')).toBeNull();
+    pin('Eiskuppel').click();
+    expect(card.textContent).toContain('duCODE');
+    expect(card.querySelector('.place-dome')).toBeTruthy();
+    labels.click();
+    await paint();
+    expect(names()).toEqual([]);
+    expect(pin('Eiskuppel')).toBeTruthy();
+    filter('ruin');
+    expect(pin('Eiskuppel')).toBeNull();
+    expect(pin('Thul’reygavee')).toBeNull();
+    expect(card.hidden).toBe(true);
 });
 
 it('covers every place with native terrain at each detail zoom before falling back to parent tiles', () => {

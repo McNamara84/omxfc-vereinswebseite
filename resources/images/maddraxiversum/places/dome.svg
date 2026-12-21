@@ -1,0 +1,16 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="39" height="42.2185" viewBox="0 0 39 42.2185" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Ortsmarke   /   Heroicons" filter="url(#filter0_d_0_16)">
+<path id="Vector" d="M18.7525 36.3204L18.8662 36.3854L18.9117 36.4114C19.0922 36.5089 19.2941 36.56 19.4992 36.56C19.7043 36.56 19.9062 36.5089 20.0866 36.4114L20.1321 36.387L20.2475 36.3204C20.8831 35.9435 21.5032 35.5413 22.1065 35.1146C23.6682 34.012 25.1274 32.7709 26.4664 31.4064C29.6254 28.1726 32.9062 23.3139 32.9062 17.0625C32.9062 13.5069 31.4938 10.097 28.9797 7.58285C26.4655 5.06869 23.0556 3.65625 19.5 3.65625C15.9444 3.65625 12.5345 5.06869 10.0203 7.58285C7.50619 10.097 6.09375 13.5069 6.09375 17.0625C6.09375 23.3123 9.37625 28.1726 12.5336 31.4064C13.872 32.7709 15.3307 34.012 16.8919 35.1146C17.4957 35.5413 18.1164 35.9436 18.7525 36.3204ZM19.5 21.9375C20.7929 21.9375 22.0329 21.4239 22.9471 20.5096C23.8614 19.5954 24.375 18.3554 24.375 17.0625C24.375 15.7696 23.8614 14.5296 22.9471 13.6154C22.0329 12.7011 20.7929 12.1875 19.5 12.1875C18.2071 12.1875 16.9671 12.7011 16.0529 13.6154C15.1386 14.5296 14.625 15.7696 14.625 17.0625C14.625 18.3554 15.1386 19.5954 16.0529 20.5096C16.9671 21.4239 18.2071 21.9375 19.5 21.9375Z" fill-rule="evenodd" clip-rule="evenodd" fill="#08716D" stroke-width="2.03125" stroke="#FFF9EC"/>
+</g>
+<defs>
+<filter id="filter0_d_0_16" x="-1.85714" y="-0.928571" width="44.5714" height="44.5714" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dx="0.928571" dy="1.85714"/>
+<feGaussianBlur stdDeviation="1.39286"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0.11 0 0 0 0 0.15 0 0 0 0.65 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_0_16"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_0_16" result="shape"/>
+</filter>
+</defs>
+</svg>
