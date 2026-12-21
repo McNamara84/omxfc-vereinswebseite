@@ -162,6 +162,31 @@
 .place-card strong { font-size: 18px; font-weight: 700; }
 .place-body p { margin-top: 8px; }
 .place-body [data-place-field="note"] { margin-top: 14px; color: #48656b; font-size: 14px; }
+.place-depth-profile {
+    margin: 14px 0 0;
+    padding: 12px;
+    border-radius: 8px;
+    background: #0e3040;
+    color: #fff9ec;
+    font-size: 14px;
+    line-height: 1.4;
+}
+.place-depth-profile figcaption { font-weight: 700; }
+.place-depth-profile div {
+    display: flex;
+    align-items: flex-end;
+    height: 66px;
+    margin: 8px 0;
+    background: #1c4957;
+}
+.place-depth-profile span { flex: 1; background: #92c5c6; }
+.place-depth-profile .at-city { background: #f3ab53; }
+.place-card .place-depth-profile small {
+    display: block;
+    color: inherit;
+    font: inherit;
+    font-size: 13px;
+}
 .place-body footer {
     display: flex;
     justify-content: space-between;

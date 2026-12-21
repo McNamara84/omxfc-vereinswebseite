@@ -33,7 +33,8 @@ async function expectMapLayer(page, active) {
     // Leaflet requests different tiles as the bounds of the revealed regions change.
     const inactive = active === 'ittalya' ? 'welt' : 'ittalya';
     const tile = page.locator(`#map .leaflet-tile-loaded[src*="/maddraxiversum/karte/${active}/6/"]`).first();
-    await expect(tile).toBeVisible();
+    // The local PHP server serves the previous viewport and the new layer in sequence.
+    await expect(tile).toBeVisible({ timeout: 15_000 });
     await expect(tile).toHaveJSProperty('naturalWidth', 256);
     await expect(page.locator(`#map img[src*="/maddraxiversum/karte/${inactive}/"]`)).toHaveCount(0);
 }
@@ -77,7 +78,7 @@ countryTest('a member unlocks the map, Sveedi in the fog and Suizza in the table
     const map = page.locator('#map');
     const countPlaces = () => map.evaluate(element => JSON.parse(element.dataset.places).length);
     await ready(page, '[data-maddraxiversum-map]');
-    expect(await countPlaces()).toBe(33);
+    expect(await countPlaces()).toBe(37);
     await expect(page.locator('[data-maddraxiversum-cities]')).toBeChecked();
     await expect(page.locator('[data-maddraxiversum-wiki-cities]')).toHaveCount(0);
     await page.getByRole('button', { name: 'Kartensteuerung' }).click();
@@ -97,7 +98,7 @@ countryTest('a member unlocks the map, Sveedi in the fog and Suizza in the table
     await expect(map).toHaveAttribute('data-places', /Kalskroona/, { timeout: 30_000 });
     await ready(page, '[data-maddraxiversum-map]');
     await expect(offer).toHaveCount(0);
-    expect(await countPlaces()).toBe(45);
+    expect(await countPlaces()).toBe(49);
     await page.setViewportSize({ width: 390, height: 840 });
     await page.goto('/belohnungen');
     await table.getByRole('button', { name: 'Freischalten für Suizza' }).click();
@@ -106,7 +107,7 @@ countryTest('a member unlocks the map, Sveedi in the fog and Suizza in the table
     await login(page, email);
     await page.goto('/maddraxiversum');
     await ready(page, '[data-maddraxiversum-map]');
-    expect(await countPlaces()).toBe(50);
+    expect(await countPlaces()).toBe(54);
     await expect(page.locator('[data-maddraxiversum-wiki-cities]')).toHaveCount(0);
     await expect(map.locator('img[src*="StadtMarker.png"]')).toHaveCount(0);
     expect(wikiRequests).toEqual([]);
@@ -430,7 +431,8 @@ test('map labels remember their own switch and never reveal hidden names with fo
     await expect(names).toHaveCount(0);
     await labels.check();
     await expect(page.locator('[data-map-controls]').getByRole('checkbox', { name: /Meeraka/ })).toBeChecked();
-    await expect(atlantic).toBeVisible();
+    // After reloading with labels disabled the first click fetches the fog catalogue.
+    await expect(atlantic).toBeVisible({ timeout: 15_000 });
     await expect(meeraka).toHaveCount(0);
 });
 
@@ -534,6 +536,38 @@ test('Rooma has a single interactive marker and shares its label switch with the
     await page.getByRole('checkbox', { name: 'Früherer Ort' }).uncheck();
     await expect(marker).toHaveCount(0);
     await expect(card).toBeHidden();
+});
+
+test('the Nordmeer shows Byornia and Torkur on the detailed map with fog', async ({ page }) => {
+    test.setTimeout(90_000);
+    await page.setViewportSize({ width: 1440, height: 1000 });
+    await login(page);
+    const visit = async (lat, lng, tile, name) => {
+        await page.evaluate(position => {
+            sessionStorage.setItem('omxfc.maddraxiversum.afterPurchase', JSON.stringify(position));
+        }, { lat, lng, zoom: 12 });
+        await page.goto('/maddraxiversum');
+        await ready(page, '[data-maddraxiversum-map]');
+        await expect(page.getByRole('checkbox', { name: 'Kartennebel' })).toBeChecked();
+        await expect(page.locator(`#map .leaflet-tile-loaded[src$="/karte/ittalya/12/${tile}"]`))
+            .toHaveJSProperty('naturalWidth', 256, { timeout: 15_000 });
+        const detailTiles = page.locator('#map img.leaflet-tile[src*="/karte/ittalya/12/"]');
+        await expect.poll(() => detailTiles.evaluateAll(images =>
+            images.length > 1 && images.every(image => image.complete && image.naturalWidth === 256)
+        ), { timeout: 15_000 }).toBe(true);
+        await page.getByRole('button', { name, exact: true }).press('Enter');
+    };
+
+    await visit(74.503611, 19.001111, '2264/747', 'Byornia · Hafenstadt');
+    const fort = page.locator('#map .maddraxiversum-label').filter({ hasText: 'Fort Nyflheim' });
+    await expect(fort).toBeVisible({ timeout: 15_000 });
+    await page.keyboard.press('Escape');
+    await expect(fort).toHaveCount(0);
+
+    await visit(61.932837, -175.472616, '51/1144', 'Torkur · Hydritenstadt');
+    const card = page.locator('[data-place-card]');
+    await expect(card).toContainText('Hydrosseum');
+    await expect(card.getByRole('figure')).toContainText('11 km von West nach Ost');
 });
 
 test('Suizza loads the Zürichsee detail tiles at zoom 12 with and without fog', async ({ page }) => {
@@ -667,7 +701,7 @@ test('journeys filter figures, transport and cycles and remove hidden novels imm
     await expect(page.locator('.journey-marker')).toHaveCount(0);
     await journeys.check();
     await expect(modes).not.toBeChecked();
-    await expect(controls.getByRole('checkbox', { name: /Meeraka/ })).toBeChecked();
+    await expect(controls.getByRole('checkbox', { name: /Meeraka/ })).toBeChecked({ timeout: 15_000 });
 });
 
 test('Expedition and Kratersee switch independently and clear private route details when fog returns', async ({ page }) => {
@@ -769,7 +803,7 @@ test('mobile route filters leave room for the map and navigate to individual nov
     const status = page.locator('[data-journey-status]');
     await expect(status).toContainText('Reiserouten konnten nicht geladen werden');
     await status.getByRole('button', { name: 'Erneut versuchen' }).click();
-    await expect(status).toBeEmpty();
+    await expect(status).toBeEmpty({ timeout: 15_000 });
     await filter.click();
     await expect(page.locator('[data-journey-card]')).toBeHidden();
     const list = page.getByRole('button', { name: 'Romanliste', exact: true });

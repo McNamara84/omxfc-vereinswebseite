@@ -62,7 +62,7 @@ export function mountMapFeedback(root, map, signal, initial) {
     const send = form.querySelector('[type=submit]');
     const error = form.querySelector('[role=alert]');
     const change = form.querySelector('[data-change-position]');
-    let position;
+    let selection;
     let successTimer;
     let sending = false;
 
@@ -85,7 +85,7 @@ export function mountMapFeedback(root, map, signal, initial) {
     function finish() {
         marker?.remove();
         marker = null;
-        position = null;
+        selection = null;
         form.reset();
         error.hidden = true;
         show('idle');
@@ -101,15 +101,16 @@ export function mountMapFeedback(root, map, signal, initial) {
     }
 
     function write() {
+        const { mapPoint, position } = selection;
         show('write');
-        pin(position);
+        pin(mapPoint);
         form.querySelector('[data-coordinates]').textContent = coordinates(position);
         updateSend();
         // Den gewählten Punkt neben oder oberhalb des Formulars sichtbar halten.
         const bounds = root.getBoundingClientRect();
         const card = form.getBoundingClientRect();
         const narrow = card.left - bounds.left < 100;
-        map.panInside(position, {
+        map.panInside(mapPoint, {
             paddingTopLeft: [28, 54],
             paddingBottomRight: narrow ? [28, bounds.bottom - card.top + 16] : [bounds.right - card.left + 28, 60],
             animate: false,
@@ -117,10 +118,11 @@ export function mountMapFeedback(root, map, signal, initial) {
         message.focus({ preventScroll: true });
     }
 
-    function select(latlng) {
-        const { lat, lng } = latlng.wrap();
+    function select(mapPoint) {
+        // Für den Pin die angeklickte Weltkopie behalten, nur Anzeige und Versand normalisieren.
+        const { lat, lng } = mapPoint.wrap();
         const fog = container.querySelector('[data-maddraxiversum-fog]')?.checked ?? true;
-        position = { lat, lng, zoom: map.getZoom(), fog };
+        selection = { mapPoint, position: { lat, lng, zoom: map.getZoom(), fog } };
         write();
     }
 
@@ -128,7 +130,7 @@ export function mountMapFeedback(root, map, signal, initial) {
         if (!hint.hidden) select(event.latlng);
     }
     function cancelPick() {
-        if (position) write();
+        if (selection) write();
         else finish();
     }
 
@@ -159,12 +161,12 @@ export function mountMapFeedback(root, map, signal, initial) {
 
     on(form, 'submit', async event => {
         event.preventDefault();
-        if (sending || !position || send.disabled) return;
+        if (sending || !selection || send.disabled) return;
         sending = true;
         error.hidden = true;
         for (const control of form.elements) control.disabled = true;
         try {
-            const { data } = await http.post(form.action, { ...position, message: message.value.trim() }, {
+            const { data } = await http.post(form.action, { ...selection.position, message: message.value.trim() }, {
                 signal, headers: { Accept: 'application/json' },
             });
             if (signal.aborted) return;

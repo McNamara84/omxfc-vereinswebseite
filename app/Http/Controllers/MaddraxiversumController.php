@@ -407,7 +407,10 @@ class MaddraxiversumController extends Controller
         // Auf offener See gibt es nur die Tiefenkarte. Feinere Ebenen blenden
         // sich an ihren Rändern ein. Die vorhandenen Landkarten behalten Vorrang.
         for ($level = min($z, self::SEA_ZOOM); $level <= $z; $level++) {
-            $tile = $this->overlayBlock($tile, 'alanta', $level, $x, $y, 1 << ($z - $level));
+            $scale = 1 << ($z - $level);
+            $tile = $this->overlayBlock($tile, 'nordmeer', $level, $x, $y, $scale);
+            // Am Übergang zur Nordsee die modellierten Inseln wie Doggarland erhalten.
+            $tile = $this->overlayBlock($tile, 'alanta', $level, $x, $y, $scale);
         }
         foreach (['new-york', 'thul-izela', 'sveedi', 'britana', 'fraace', 'beljeq', 'doyzland', 'suizza', 'ittalya'] as $region) {
             $tile = $this->overlayBlock($tile, $region, $z, $x, $y);

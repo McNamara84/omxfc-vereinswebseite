@@ -11,7 +11,7 @@ final readonly class MaddraxiversumPlaces
 {
     // Schriftgröße und Durchmesser des Zeichens in CSS-Pixeln.
     private const array SIZES = [
-        7 => [21, 34], 8 => [19, 28], 9 => [20, 32],
+        6 => [18, 30], 7 => [21, 34], 8 => [19, 28], 9 => [20, 32],
         10 => [22, 38], 11 => [24, 42], 12 => [25, 46],
     ];
 
