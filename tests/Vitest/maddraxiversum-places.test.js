@@ -18,7 +18,7 @@ const paint = () => vi.advanceTimersByTimeAsync(30);
 const filter = type => find(`[data-place-filter="${type}"]`).click();
 const types = ['city', 'ruin', 'water', 'history', 'tech', 'bunker', 'hydritenorte', 'hydrit', 'abandoned', 'station'];
 const fields = ['name', 'category', 'heading', 'description', 'note', 'source'];
-let map, root, controller, cities, labels, card, media;
+let map, root, controller, cities, labels, card, plan, media;
 
 function mount() {
     mountMapLabels(root, map, labels, controller.signal);
@@ -31,7 +31,9 @@ beforeEach(() => {
     media = new EventTarget();
     vi.stubGlobal('matchMedia', () => media);
     document.body.innerHTML = `
-        <div id="map" data-labels-url="/labels" tabindex="0"></div>
+        <div id="map" data-labels-url="/labels" tabindex="0"
+             data-tile-url="/karte/ittalya/{z}/{x}/{y}?review=token"
+             data-world-tile-url="/karte/welt/{z}/{x}/{y}"></div>
         <div data-map-controls>
             <input id="labels" data-maddraxiversum-labels type="checkbox" checked><input id="cities" type="checkbox" checked>
             <div data-place-controls>
@@ -47,11 +49,18 @@ beforeEach(() => {
                 </div>
                 <a></a><button data-place-close></button><button data-place-zoom></button>
             </aside>
-        </div>`;
+        </div>
+        <dialog data-place-plan="Oorvisto">
+            <button type="button" autofocus>Schließen</button>
+            <div class="place-plan-map"><img alt=""></div>
+        </dialog>`;
     root = find('#map');
     cities = find('#cities');
     labels = find('#labels');
     card = find('[data-place-card]');
+    plan = find('[data-place-plan]');
+    plan.showModal = vi.fn(() => { plan.open = true; });
+    plan.close = vi.fn(() => { plan.open = false; });
     Object.defineProperties(root, { clientWidth: { value: 1300, configurable: true }, clientHeight: { value: 850 } });
     map = L.map(root, { zoomAnimation: false, zoomControl: false, attributionControl: false }).setView([40, 13], 6);
     // Synthetische Anker für die Layoutprüfung. Den realen Nebel prüft der PHP-Test.
@@ -745,7 +754,109 @@ it.each([
     expect(pin(name)).toBeTruthy();
 });
 
-it.each(['Bolluna', 'Rooma', 'Millan', 'Züri', 'Parii', 'Sub’Sisco'])('hands %s from the journey to the city at its own zoom level', async name => {
+it('keeps the reservoir, diner and town individually selectable under the shared switches', async () => {
+    map.setView([40.0185, -78.618], 11);
+    mount();
+    await paint();
+    expect(pin('Haasrobb Inn')).toBeNull();
+    expect(pin('Morrow-See').querySelector('.place-reservoir')).toBeTruthy();
+    pin('Oorvisto').click();
+    expect(find('[data-place-zoom]').hasAttribute('aria-haspopup')).toBe(false);
+    find('[data-place-zoom]').click();
+    await paint();
+    expect(map.getZoom()).toBe(12);
+    for (const name of ['Morrow-See', 'Oorvisto', 'Haasrobb Inn']) {
+        expect(names()).toContain(name);
+        pin(name).click();
+        expect(card.querySelector('[data-place-field="name"]').textContent).toBe(name);
+        find('[data-place-close]').click();
+    }
+    labels.click();
+    await paint();
+    expect(names()).toHaveLength(0);
+    expect(pin('Haasrobb Inn')).toBeTruthy();
+    cities.click();
+    await paint();
+    expect(pins()).toHaveLength(0);
+});
+
+function openOorvistoPlan() {
+    map.setView([40.0185, -78.618], 12);
+    const layer = mount();
+    pin('Oorvisto').click();
+    find('[data-place-zoom]').click();
+    expect(plan.showModal).toHaveBeenCalledOnce();
+    return layer;
+}
+
+it('projects three plan buttons into the 256 × 172 crop and reloads the active tile layer on reopen', () => {
+    const layer = openOorvistoPlan();
+    const enlarge = find('[data-place-zoom]');
+    expect(enlarge.getAttribute('aria-haspopup')).toBe('dialog');
+    expect(enlarge.textContent).toBe('Zum vergrößerten Ortsplan');
+    const image = plan.querySelector('img');
+    expect(image.getAttribute('src')).toBe('/karte/ittalya/12/1153/1550?review=token');
+    const area = plan.querySelector('.place-plan-map');
+    const buttons = [...area.querySelectorAll('button')];
+    expect(buttons).toHaveLength(3);
+    // Prozentwerte relativ zum sichtbaren Ausschnitt der Kachel 1153/1550.
+    for (const [name, left, top] of [
+        ['Oorvisto', 50.187, 57.365],
+        ['Morrow-See', 24.939, 18.597],
+        ['Haasrobb Inn', 58.151, 85.002],
+    ]) {
+        const button = buttons.find(item => item.textContent === name);
+        expect(button.style.left).toMatch(/%$/);
+        expect(button.style.top).toMatch(/%$/);
+        expect(parseFloat(button.style.left)).toBeCloseTo(left, 2);
+        expect(parseFloat(button.style.top)).toBeCloseTo(top, 2);
+    }
+    plan.close();
+    layer.setFog(false);
+    enlarge.click();
+    expect(image.getAttribute('src')).toBe('/karte/welt/12/1153/1550');
+    expect(area.querySelectorAll('button')).toHaveLength(3);
+    area.querySelector('.place-reservoir').click();
+    expect(plan.open).toBe(false);
+    expect(find('[data-place-field="name"]').textContent).toBe('Morrow-See');
+    expect(document.activeElement).toBe(find('#place-title'));
+    expect(enlarge.hidden).toBe(true);
+    expect(enlarge.hasAttribute('aria-haspopup')).toBe(false);
+});
+
+it('brings an offscreen place back into view when selected from the plan', () => {
+    openOorvistoPlan();
+    map.setView([40, 13], 12);
+    expect(pin('Haasrobb Inn')).toBeNull();
+    plan.querySelector('.place-site').click();
+    expect(plan.open).toBe(false);
+    expect(pin('Haasrobb Inn').getAttribute('aria-expanded')).toBe('true');
+    expect(find('[data-place-field="name"]').textContent).toBe('Haasrobb Inn');
+});
+
+it('leaves Escape to the open dialog before a second Escape closes the place sheet', () => {
+    openOorvistoPlan();
+    const escape = () => new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true });
+    expect(plan.querySelector('button').dispatchEvent(escape())).toBe(true);
+    expect(plan.close).not.toHaveBeenCalled();
+    expect(card.hidden).toBe(false);
+    // jsdom führt die native Escape-Aktion des Browsers nicht aus.
+    plan.close();
+    find('[data-place-zoom]').dispatchEvent(escape());
+    expect(card.hidden).toBe(true);
+    expect(document.activeElement).toBe(pin('Oorvisto'));
+});
+
+it.each(['dismiss', 'abort'])('closes the open plan with its place sheet on %s', action => {
+    openOorvistoPlan();
+    if (action === 'abort') controller.abort();
+    else map.fire('journeyopen');
+    expect(plan.close).toHaveBeenCalledOnce();
+    expect(plan.open).toBe(false);
+    expect(card.hidden).toBe(true);
+});
+
+it.each(['Bolluna', 'Rooma', 'Millan', 'Züri', 'Parii', 'Sub’Sisco', 'Phillia'])('hands %s from the journey to the city at its own zoom level', async name => {
     const city = places.find(place => place.name === name);
     const book = journeys.books.find(entry => entry.place === name);
     const select = vi.fn();

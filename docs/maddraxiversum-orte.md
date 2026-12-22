@@ -1,16 +1,16 @@
 # Orte auf der Maddraxiversum-Karte
 
-Der [Ortskatalog](../resources/maps/maddraxiversum/places.json) enthält 221 Orte für das Kartenjahr 2556. Zu den 22 Orten in Ittalya, fünf in Suizza, 55 in Doyzland, vier in Beljeq, 17 in Fraace und 46 in Britana kommen 36 Orte in der [Alanta-See und ihren Randmeeren](plans/maddraxiversum-alanta-see-2556.md), zwölf in [Sveedi und auf den Dreizehn Inseln](plans/maddraxiversum-sveedi-2556.md), drei auf [Thul’Izela](plans/maddraxiversum-thul-izela-2556.md), sieben in [New York](plans/maddraxiversum-new-york-2556.md), drei in [New Jersey](plans/maddraxiversum-new-jersey-2556.md), vier im [Nordmeer](plans/maddraxiversum-nordmeer-2556.md) und sieben in der [Pazifa-See](plans/maddraxiversum-pazifa-2556.md). Die Zeichen folgen dem [freigegebenen Entwurf für Ittalya](https://www.figma.com/design/6Tau95fWdKDKxEzYjIWRUk/?node-id=330-205). Jedes Ortsblatt verweist auf eine feste Artikelfassung des Maddraxikons und nennt die Romanstellen oder den Kartenbeleg.
+Der [Ortskatalog](../resources/maps/maddraxiversum/places.json) enthält 233 Orte für das Kartenjahr 2556. Zu den 22 Orten in Ittalya, fünf in Suizza, 55 in Doyzland, vier in Beljeq, 17 in Fraace und 46 in Britana kommen 36 Orte in der [Alanta-See und ihren Randmeeren](plans/maddraxiversum-alanta-see-2556.md), zwölf in [Sveedi und auf den Dreizehn Inseln](plans/maddraxiversum-sveedi-2556.md), drei auf [Thul’Izela](plans/maddraxiversum-thul-izela-2556.md), sieben in [New York](plans/maddraxiversum-new-york-2556.md), drei in [New Jersey](plans/maddraxiversum-new-jersey-2556.md), zwölf in [Sylvaania](plans/maddraxiversum-sylvaania-2556.md), vier im [Nordmeer](plans/maddraxiversum-nordmeer-2556.md) und sieben in der [Pazifa-See](plans/maddraxiversum-pazifa-2556.md). Die Zeichen folgen dem [freigegebenen Entwurf für Ittalya](https://www.figma.com/design/6Tau95fWdKDKxEzYjIWRUk/?node-id=330-205). Jedes Ortsblatt verweist auf eine feste Artikelfassung des Maddraxikons und nennt die Romanstellen oder den Kartenbeleg.
 
 ## Persönlicher Kartennebel
 
-Jeder Ort gehört über `region` zu einem Land, zum Meer (`sea`) oder zur vollständigen Weltansicht (`world`). Der [Grundzugang](maddraxiversum-laender.md) zeigt 45 Orte. 22 liegen in Ittalya, 17 unter Wasser und drei auf den Inseln des Nordmeers. Hinzu kommen Honuulu, Sisco South und der Bunker der Keloids. Die 24 weiteren Orte der Meereskarte, darunter Amerdaam und die Landorte in Danmaak, bleiben auch mit allen neun Ländern verdeckt. Mit Sveedi allein sind 57 Orte zugänglich, mit allen neun Ländern 197.
+Jeder Ort gehört über `region` zu einem Land, zum Meer (`sea`) oder zur vollständigen Weltansicht (`world`). Der [Grundzugang](maddraxiversum-laender.md) zeigt 45 Orte. 22 liegen in Ittalya, 17 unter Wasser und drei auf den Inseln des Nordmeers. Hinzu kommen Honuulu, Sisco South und der Bunker der Keloids. Die 24 weiteren Orte der Meereskarte, darunter Amerdaam und die Landorte in Danmaak, bleiben auch mit allen zehn Ländern verdeckt. Mit Sveedi allein sind 57 Orte zugänglich, mit allen zehn Ländern 209.
 
-Für die Freigabe müssen die Zuordnung und der Anker passen. Der Server filtert auch `nearby` und verwendet bei Bedarf eine Kurzfassung aus `fogText`, solange die dort unter `requires` genannte Region fehlt. Wiki-Städte werden über Namen, Aliasse und Koordinaten geprüft. Eine unbekannte Stadt auf einer Wasserfläche erhält dadurch keine Freigabe. Admins können nach dem Grundkauf alle 221 Ortsblätter ohne Nebel sehen.
+Für die Freigabe müssen die Zuordnung und der Anker passen. Der Server filtert auch `nearby` und verwendet bei Bedarf eine Kurzfassung aus `fogText`, solange die dort unter `requires` genannte Region fehlt. Wiki-Städte werden über Namen, Aliasse und Koordinaten geprüft. Eine unbekannte Stadt auf einer Wasserfläche erhält dadurch keine Freigabe. Admins können nach dem Grundkauf alle 233 Ortsblätter ohne Nebel sehen.
 
 ## Kartenebenen
 
-- **Städte** schaltet Stadt, Ruinenstadt, Wasserstadt und früheren Standort gemeinsam. Unter **Ortsarten** kann man die vier Typen einzeln filtern. Eine Hafenstadt zählt als Stadt.
+- **Städte** schaltet Stadt, Ruinenstadt, Wasserstadt und früheren Standort gemeinsam. Unter **Ortsarten** kann man die vier Typen einzeln filtern. Eine Hafenstadt zählt als Stadt. Einzelne Schauplätze (`site`) folgen direkt dem Hauptschalter **Städte**.
 - **Hydritenorte** schaltet die Unterwasserorte unabhängig von den Städten an der Oberfläche. Die aufklappbare Gruppe bietet eigene Schalter für **Städte** (`hydrit`), **Verlassene Städte** (`abandoned`) und **Stationen** (`station`). Der Hauptschalter behält die Auswahl der Untergruppen bei. Die Gruppe bleibt im passenden Ausschnitt auch bei ausgeschaltetem Hauptschalter verfügbar.
 - **Wiki-Städte** steht ausschließlich Admins des Mitglieder-Teams zur Verfügung. Beim Einschalten lädt die Karte die alten braunen Stadtmarker aus dem Maddraxikon. Sie sind bei jedem Aufruf zunächst ausgeblendet. Die Berechtigung gilt auch für den direkten Datenabruf und für Feedback-Links. In der Prüfansicht gelten die gemeldeten Freischaltungen und Missionslinks bleiben ausgeblendet. Die reguläre Ebene **Städte** steht allen mit Kartenzugang zur Verfügung.
 - **Bunker** und **Techno-Gemeinschaften** sind unabhängig von den Städten. Die Grotta Gigante und St. Genis Laval erscheinen jeweils einmal, solange mindestens einer dieser beiden Schalter aktiv ist. Die zwei Schutzorte in Suizza gehören allein zum Filter **Bunker**.
@@ -173,6 +173,25 @@ Mit `compact` verwendet Manhattan kleinere Zeichen und Schriftgrößen. Für die
 ## New Jersey
 
 Die [Küste von New Jersey](plans/maddraxiversum-new-jersey-2556.md) erhält drei einzelne Ortszeichen. Atlantic City ist eine Fischersiedlung ab Z7 im Filter **Stadt**. Avalon erscheint ab Z8 unter **Ruinenstadt**. Das Ortsblatt fasst die Bauten und Schutzhöhlen des zerstörten Dorfes zusammen. Perth Amboy erscheint ab Z10 als **Früherer Ort**. Die beiden südlichen Ortsblätter verweisen aufeinander. Die Namen folgen dem gemeinsamen Schalter **Beschriftungen**. Der Bunker der Keloids liegt auf Keloid Island und ist ab Z12 mit dem Grundzugang sichtbar.
+
+## Sylvaania
+
+Die [Detailkarte von Sylvaania](plans/maddraxiversum-sylvaania-2556.md) umfasst zwölf Ortszeichen. Die Ruinenstadt Phillia teilt ihren Anker mit MX 27. Die Aliasse Philadelphia und Altoona verweisen auf Phillia und Aoona.
+
+| Ab Zoom | Hinzukommende Orte |
+| --- | --- |
+| 7 | Pittsburgh |
+| 8 | Phillia, Aoona |
+| 9 | Oorvisto |
+| 10 | Aarville, Fort Potsdam, Solomon’s Flames |
+| 11 | Morrow-See, Hotel Carnivora |
+| 12 | Haasrobb Inn, Hütte der Borowiin, Versteck der Pistenpiraten |
+
+Oorvisto, Morrow-See und Haasrobb Inn haben je ein eigenes Ortsblatt. Die weiteren Schauplätze im Tal sind dort beschrieben. Fort Potsdam, das Diner und die Hütte sind mit einem goldenen Punkt gekennzeichnet. Für den Morrow-See verwendet die Karte das türkisfarbene Zeichen `reservoir` und einen kursiven Namen. Das zerstörte Hotel und das ehemalige Versteck gehören zu **Früherer Ort**.
+
+Auf Z12 öffnet **Zum vergrößerten Ortsplan** im Ortsblatt von Oorvisto einen Ausschnitt der Kachel `12/1153/1550`. Die drei runden Zeichen führen zu den jeweiligen Ortsblättern. Zehn weitere Hinweise helfen bei der Orientierung. Auf schmalen Bildschirmen stehen sie in einer nummerierten Legende. Escape führt zum Ortsblatt zurück.
+
+Im [Ortskatalog](../resources/maps/maddraxiversum/places.json) beschreibt `plan.description` für Screenreader die Lage der drei anwählbaren Orte zueinander. Jeder Eintrag in `plan.landmarks` enthält den Namen, die Pixelkoordinaten des Ziels, die Pixelkoordinaten des Textankers und eine kurze Lageangabe für die vorgelesene Legende. Die Lageangabe bezieht sich auf den Zielpunkt. Der Ursprung der Koordinaten ist die linke obere Ecke der Z12-Kachel. Der [Ortsplan](../resources/views/maddraxiversum/place-plan.blade.php) zeigt die obersten 172 Pixel. Die drei anwählbaren Zeichen übernehmen ihre Positionen aus den geografischen Koordinaten der Orte.
 
 ## Nordmeer
 

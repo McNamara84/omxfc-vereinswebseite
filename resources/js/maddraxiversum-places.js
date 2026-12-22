@@ -54,6 +54,8 @@ export function mountMapPlaces(root, map, cityToggle, signal, fog = true) {
     const hydritPlaces = places.filter(place => hydritTypes.has(place.type));
     const card = find('[data-place-card]');
     const zoomButton = find('[data-place-zoom]');
+    const plans = new Map([...root.parentElement.querySelectorAll('[data-place-plan]')]
+        .map(dialog => [dialog.dataset.placePlan, dialog]));
     const filters = Object.fromEntries([...controls.querySelectorAll('[data-place-filter]')]
         .map(input => [input.dataset.placeFilter, input]));
     const layer = L.layerGroup().addTo(map);
@@ -80,6 +82,7 @@ export function mountMapPlaces(root, map, cityToggle, signal, fog = true) {
         if (hydritTypes.has(place.type)) return filters.hydritenorte.checked && filters[place.type].checked;
         if (place.type === 'cave' || place.type === 'tech') return filters.bunker.checked || filters.tech.checked;
         if (place.type === 'bunker') return filters.bunker.checked;
+        if (place.type === 'site') return cityToggle.checked;
         return cityToggle.checked && filters[place.type].checked;
     }
 
@@ -94,11 +97,45 @@ export function mountMapPlaces(root, map, cityToggle, signal, fog = true) {
     }
 
     function updateZoomButton() {
+        const showPlan = map.getZoom() === 12 && plans.has(selected.name);
+        if (showPlan) {
+            zoomButton.hidden = false;
+            zoomButton.setAttribute('aria-haspopup', 'dialog');
+            zoomButton.textContent = 'Zum vergrößerten Ortsplan';
+            return;
+        }
+        zoomButton.removeAttribute('aria-haspopup');
         const targets = nearby();
         zoomButton.hidden = !targets.length || map.getZoom() >= 12;
         if (zoomButton.hidden) return;
         const title = targets.length === 1 ? targets[0].name : selected.name + ' und Umgebung';
         zoomButton.textContent = title + ' · Z12';
+    }
+
+    function openPlan(dialog) {
+        // Der Plan vergrößert die obersten 172 Pixel derselben geschützten Z12-Kachel.
+        const project = place => map.project([place.lat, place.lon], 12);
+        const tile = project(selected).divideBy(256).floor();
+        const url = fog ? root.dataset.tileUrl : root.dataset.worldTileUrl;
+        const area = dialog.querySelector('.place-plan-map');
+        area.querySelector('img').src = L.Util.template(url, { z: 12, x: tile.x, y: tile.y });
+        for (const old of area.querySelectorAll('button')) old.remove();
+        for (const place of [selected, ...nearby()]) {
+            const point = project(place).subtract(tile.multiplyBy(256));
+            const button = document.createElement('button');
+            button.type = 'button';
+            button.textContent = place.name;
+            button.className = 'place-' + (place.symbol ?? place.type);
+            button.style.left = point.x / 256 * 100 + '%';
+            button.style.top = point.y / 172 * 100 + '%';
+            button.addEventListener('click', () => {
+                dialog.close();
+                if (!markers.has(place)) map.panTo([place.lat, place.lon], { animate: false });
+                open(place);
+            });
+            area.append(button);
+        }
+        dialog.showModal();
     }
 
     function updateProfile() {
@@ -125,6 +162,8 @@ export function mountMapPlaces(root, map, cityToggle, signal, fog = true) {
 
     function close(restoreFocus = false) {
         if (!selected) return;
+        const plan = plans.get(selected.name);
+        if (plan?.open) plan.close();
         const button = markers.get(selected)?.button;
         selected = undefined;
         card.hidden = true;
@@ -261,10 +300,15 @@ export function mountMapPlaces(root, map, cityToggle, signal, fog = true) {
     }
     find('[data-place-close]').addEventListener('click', () => close(true), { signal });
     root.parentElement.addEventListener('keydown', event => {
-        if (event.key === 'Escape' && selected) close(true);
+        if (event.key === 'Escape' && selected && !plans.get(selected.name)?.open) close(true);
     }, { signal });
     zoomButton.addEventListener('click', () => {
         const zoom = 12;
+        const plan = plans.get(selected.name);
+        if (map.getZoom() === zoom && plan) {
+            openPlan(plan);
+            return;
+        }
         const project = place => map.project(markerPosition(place, zoom), zoom);
         const targets = nearby();
         const group = L.bounds([selected, ...targets].map(project));
@@ -295,6 +339,9 @@ export function mountMapPlaces(root, map, cityToggle, signal, fog = true) {
     map.on('zoomend', render);
     map.on('moveend', moved);
     signal.addEventListener('abort', () => {
+        for (const dialog of plans.values()) {
+            if (dialog.open) dialog.close();
+        }
         map.off('zoomend', render);
         map.off('moveend', moved);
         map.off('journeyopen popupopen', dismiss);

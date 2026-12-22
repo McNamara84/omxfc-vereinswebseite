@@ -42,6 +42,8 @@ In [New York](maddraxiversum-new-york-2556.md) erscheint der Name des früheren 
 
 Für [New Jersey](maddraxiversum-new-jersey-2556.md) enthält der Detailkatalog auf Z7 bis Z9 einen regionalen Schriftzug. Mit Nebel passt er auf Z8 und Z9 vollständig in den Bundesstaat. Im Norden und Süden stehen auf Z9 zwei alternative Positionen zur Wahl. Delaware River und Arthur Kill haben ab Z10 Anker, Raritan River ab Z11. Gewässernamen an der Grenze erscheinen nur bei ausreichender Sicht auf beide Ufer. Keloid Island gehört ab Z10 zum Grundzugang. Die Ortsnamen haben bei Kollisionen Vorrang.
 
+[Sylvaania](maddraxiversum-sylvaania-2556.md) erscheint nach Freischaltung auf Z7 und Z8. Der bestehende Schriftzug auf Z6 gehört zur Weltansicht ohne Nebel. Die Alleghenys sind auf Z8 bis Z10 beschriftet, die Appalachen auf Z9 und Z10. Für die Alleghenys gibt es auf Z10 einen zweiten Anker. Der Eriesee hat einen Anker auf Z12. Die Namen von Oorvisto ab Z9, Morrow-See ab Z11 und Haasrobb Inn ab Z12 gehören zur Ortsebene. In Phillia hat der Ortsname ab Z8 Vorrang vor der Beschriftung von MX 27.
+
 Für das [Nordmeer](maddraxiversum-nordmeer-2556.md) gibt es ab Z3 Meeresnamen und ab Z5 Anker für die Nebelinseln. Ab Z10 bezeichnet **Jammerberg** den 536 m hohen Gipfel auf Byorn. Bei Z12 bindet das optionale Feld `place` einen Geländenamen an das geöffnete Ortsblatt. Sein Wert ist der exakte Katalogname des Orts. So stehen etwa **Fort Nyflheim** und **Kaimauer** nur bei ausgewähltem Byornia auf der Karte. Dieselben Regeln für Kartennebel, Beschriftungsschalter, Lesbarkeit und Kollisionen gelten auch dort. In der Beringsee werden Anker in der nächstgelegenen sichtbaren Weltkopie gezeichnet. Überquert ein Text die Datumsgrenze, prüft der Server beide Teile des Textrechtecks.
 
 ### Pazifa-See
@@ -120,7 +122,7 @@ Die [Länderübersicht im Maddraxikon](https://de.maddraxikon.com/index.php?titl
 | Kentucky | [Kentky](https://de.maddraxikon.com/index.php?title=Kentky&oldid=121104) |
 | Louisiana | [Looisa](https://de.maddraxikon.com/index.php?title=Looisa&oldid=116601) |
 | Maine | [Maiin](https://de.maddraxikon.com/index.php?title=Maiin&oldid=107086) |
-| Pennsylvania | [Sylvaania](https://de.maddraxikon.com/index.php?title=Pennsylvania&oldid=124450) |
+| Pennsylvania | [Sylvaania](https://de.maddraxikon.com/index.php?title=Pennsylvania&oldid=124803) |
 | Texas | [Texx](https://de.maddraxikon.com/index.php?title=Texx&oldid=119972) |
 | Utah | [Utaa](https://de.maddraxikon.com/index.php?title=Utah&oldid=124367) |
 | Wyoming | [Wooming](https://de.maddraxikon.com/index.php?title=Wyoming&oldid=121033) |

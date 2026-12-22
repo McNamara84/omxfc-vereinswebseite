@@ -19,7 +19,7 @@ Der [Entwurf in Figma](https://www.figma.com/design/6Tau95fWdKDKxEzYjIWRUk/Maddr
 
 Die Detailkarte verbindet [Copernicus DEM GLO-30](https://registry.opendata.aws/copernicus-dem/), [Mapzen](https://github.com/tilezen/joerd/blob/master/docs/attribution.md) und [NOAA ETOPO 2022](https://www.ncei.noaa.gov/products/etopo-global-relief-model) mit Gewässern aus [OpenStreetMap](https://www.openstreetmap.org/copyright) über [OpenFreeMap](https://openfreemap.org/). Für die mit dem Atlantik verbundenen Flächen gilt ein Meeresspiegelanstieg von acht Metern. Lokale Korrekturen erhalten die drei Schauplätze, die Landzunge und die vorgelagerten Felsen.
 
-Die [Nebelgrenze](../maddraxiversum-laender.md) basiert auf [TIGERweb](https://tigerweb.geo.census.gov/tigerweb/) des U.S. Census Bureau. In der Upper Bay gehören Liberty Island mit La’berty, Ellis Island und Staten Island zu New York. Am Delaware bleibt das gegenüberliegende Festland in Pennsylvania verdeckt. Die Übergänge zwischen den Kartenblöcken verändern die Freischaltung nicht.
+Die [Nebelgrenze](../maddraxiversum-laender.md) basiert auf [TIGERweb](https://tigerweb.geo.census.gov/tigerweb/) des U.S. Census Bureau. In der Upper Bay gehören Liberty Island mit La’berty, Ellis Island und Staten Island zu New York. Am Delaware bleibt das gegenüberliegende Festland bis zur Freischaltung von [Sylvaania](maddraxiversum-sylvaania-2556.md) verdeckt. Die Übergänge zwischen den Kartenblöcken verändern die Freischaltung nicht.
 
 Die [Abdeckung](../../resources/maps/maddraxiversum/new-jersey/coverage.json) zählt jede XYZ-Kachel mit sichtbaren Pixeln. Ein WebP-Block von 1.024 × 1.024 Pixeln enthält bis zu 16 Kacheln. Ortszeichen, Namen, Reiserouten und Nebel bleiben getrennte Ebenen.
 
