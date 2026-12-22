@@ -717,6 +717,24 @@ test('the Pazifa-See opens the atoll profile and the two separate Mariana sites 
     await expect(card.getByRole('figure')).toContainText('43 km von West nach Ost');
 });
 
+test('the two Midaa-See labels off Ausala zoom to Orbargol and the Ashmore islands', async ({ page }) => {
+    test.setTimeout(120_000);
+    await page.setViewportSize({ width: 1440, height: 1000 });
+    await login(page);
+    const map = page.locator('#map');
+    const sea = map.getByRole('button', { name: 'Midaa-See · Zoomstufe 12' });
+
+    await visitFogMap(page, -13.760728, 120.215149, 8);
+    await sea.click();
+    await expectDetailTiles(page, '3434/2214');
+    await expect(map.getByRole('button', { name: 'Orbargol · Hydritenstadt' })).toBeInViewport();
+
+    await visitFogMap(page, -13.549881, 124.370728, 8);
+    await sea.press('Enter');
+    await expectDetailTiles(page, '3447/2188');
+    await expect(map.getByRole('button', { name: 'Ashmore-Inseln · Schauplatz öffnen' })).toBeInViewport();
+});
+
 test('the Midaa-See opens Orbargol and the offshore Schelfland islands with fog', async ({ page }) => {
     test.setTimeout(90_000);
     await page.setViewportSize({ width: 1440, height: 1000 });

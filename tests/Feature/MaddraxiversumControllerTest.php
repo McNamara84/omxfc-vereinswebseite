@@ -912,6 +912,22 @@ test('the world label catalogue follows the approved zoom ranges and Meeraka sel
     }
 });
 
+test('the Midaa-See label keeps a local zoom target at each Z8 position with and without fog', function (): void {
+    $admin = $this->actingMember('Admin');
+    $this->purchaseMaddraxiversumReward($admin);
+    $this->actingAs($admin);
+
+    foreach (['ittalya', 'welt'] as $layer) {
+        $levels = $this->getJson(route('maddraxiversum.labels', $layer))->assertOk()->json('levels');
+        $sea = collect($levels[8])->firstWhere('name', 'Midaa-See');
+        $alternatives = collect($sea['alternatives']);
+
+        expect($sea['focus'])->toBe(['lat' => -4.068, 'lon' => 39.754, 'zoom' => 12])
+            ->and($alternatives->firstWhere('lon', 120.215149)['focus'])->toBe(['lat' => -14.46, 'lon' => 121.885, 'zoom' => 12])
+            ->and($alternatives->firstWhere('lon', 124.370728)['focus'])->toBe(['lat' => -12.232, 'lon' => 123.03, 'zoom' => 12]);
+    }
+});
+
 test('labels with fog must fit completely including their margins', function (): void {
     $this->actingAs($this->unlockedMapMember());
     $response = $this->getJson('/maddraxiversum/karte/ittalya/beschriftungen?nebel=aus')->assertOk();

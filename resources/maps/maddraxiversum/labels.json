@@ -443,8 +443,8 @@
     ],
     "8": [
         {"name": "Midaa-See", "region": "sea", "kind": "sea", "lat": -4.294375, "lon": 41.668396, "width": 108, "size": 24, "focus": {"lat": -4.068, "lon": 39.754, "zoom": 12}, "alternatives": [
-            {"lat": -13.760728, "lon": 120.215149},
-            {"lat": -13.549881, "lon": 124.370728, "width": 117, "size": 27}
+            {"lat": -13.760728, "lon": 120.215149, "focus": {"lat": -14.46, "lon": 121.885, "zoom": 12}},
+            {"lat": -13.549881, "lon": 124.370728, "width": 117, "size": 27, "focus": {"lat": -12.232, "lon": 123.03, "zoom": 12}}
         ]},
         {"name": "Ashmore-Inseln", "region": "sea", "kind": "island", "lat": -12.039321, "lon": 123.033142, "width": 166, "size": 22, "focus": {"lat": -12.232, "lon": 123.03, "zoom": 12}},
         {"name": "Schelfland", "region": "sea", "kind": "island", "lat": -77.959864, "lon": 167.431641, "width": 119, "size": 24, "focus": {"lat": -78.095, "lon": 167.2, "zoom": 10}, "scene": {"title": "Die Schelfkante", "body": "Von der etwa 50 Meter tiefen Kante steigt der Meeresboden sanft an. Die Inseln vor den Klippen sind über unterirdische Wege miteinander verbunden.", "source": "MX 235", "url": "https://de.maddraxikon.com/index.php?title=Antakis&oldid=124311", "profile": {"km": 146, "depths": [3, 3, 5, 28, 72, 84, 82, 70, 40, 15, 26, 35, 41, 47, 49, 49, 47, 45, 40, 32, 3, 16, 27, 24, 23, 28, 29, 32, 39, 37, 45, 85, 142, 165, 227, 358, 547, 720, 789, 802, 809, 817, 825, 834, 841, 846, 848, 847], "centerDepth": 21, "caption": "Die Schelfkante liegt rund 50 m unter dem Meeresspiegel."}}},
