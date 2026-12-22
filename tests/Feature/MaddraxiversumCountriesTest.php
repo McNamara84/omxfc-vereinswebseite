@@ -12,6 +12,7 @@ use App\Models\RewardPurchase;
 use App\Models\Team;
 use App\Services\MaddraxiversumAccess;
 use App\Services\RewardService;
+use App\Services\WebsiteFeedback\MapFeedbackLink;
 use App\Support\MaddraxiversumCoasts;
 use App\Support\MaddraxiversumFog;
 use App\Support\MaddraxiversumPlaces;
@@ -56,7 +57,7 @@ test('the base costs 100 and countries cannot be bought ahead of it', function (
 test('the table and fog charge the same wallet only once in any order', function (): void {
     $user = $this->actingMember('Mitglied', 145);
     $this->actingAs($user);
-    $prices = [100, 20, 50, 10, 20, 50, 25, 10, 10, 10, 10];
+    $prices = [100, 20, 50, 10, 20, 50, 25, 10, 10, 10, 10, 50];
     $rewards = Reward::whereIn('slug', MaddraxiversumAccess::slugs())->get()->keyBy('slug');
     expect($rewards)->toHaveCount(count($prices));
     foreach (MaddraxiversumAccess::slugs() as $index => $slug) {
@@ -67,7 +68,7 @@ test('the table and fog charge the same wallet only once in any order', function
     $suizza = $rewards['maddraxiversum-suizza'];
     $service = app(RewardService::class);
     $this->get('/belohnungen')->assertOk()
-        ->assertSeeInOrder(['Maddraxiversum · Euree', '100 Baxx', 'Suizza', 'Doyzland', 'Beljeq', 'Fraace', 'Britana', 'Sveedi', 'Thul’Izela', 'New York (Bundesstaat)', 'New Jersey', 'Sylvaania']);
+        ->assertSeeInOrder(['Maddraxiversum · Euree', '100 Baxx', 'Suizza', 'Doyzland', 'Beljeq', 'Fraace', 'Britana', 'Sveedi', 'Thul’Izela', 'New York (Bundesstaat)', 'New Jersey', 'Sylvaania', 'District of Columbia']);
     Livewire::test(BelohnungenIndex::class)->set('categoryFilter', 'Maddraxiversum')
         ->call('purchase', $base->id)->call('purchase', $base->id, 1);
     expect($service->getAvailableBaxx($user))->toBe(145);
@@ -81,7 +82,7 @@ test('the table and fog charge the same wallet only once in any order', function
         ->and(array_column($initial->viewData('offers'), 'cost'))->toBe(array_slice($prices, 1));
     $url = route('maddraxiversum.purchase', 'sveedi');
     $this->postJson($url, ['cost' => 25])->assertCreated()->assertExactJson(['cost' => 25]);
-    $this->postJson($url, ['cost' => 25])->assertUnprocessable()->assertJsonCount(9, 'offers');
+    $this->postJson($url, ['cost' => 25])->assertUnprocessable()->assertJsonCount(10, 'offers');
     Livewire::test(BelohnungenIndex::class)->call('purchase', $sveedi->id, 25);
     expect($service->getAvailableBaxx($user))->toBe(20);
     $map = $this->get('/maddraxiversum')->assertOk()->assertSee('Kalskroona')->assertDontSee('Züri')->assertDontSee('Kobenhachen');
@@ -92,7 +93,7 @@ test('the table and fog charge the same wallet only once in any order', function
     $this->postJson(route('maddraxiversum.purchase', 'suizza'), ['cost' => 20])->assertUnprocessable();
     $map = $this->actingAs($user->fresh())->get('/maddraxiversum')->assertSee('Kalskroona')->assertSee('Züri');
     expect($map->viewData('places'))->toHaveCount(76)
-        ->and($map->viewData('offers'))->toHaveCount(8)
+        ->and($map->viewData('offers'))->toHaveCount(9)
         ->and($service->getAvailableBaxx($user))->toBe(0)
         ->and(RewardPurchase::where('user_id', $user->id)->count())->toBe(3)
         ->and(Activity::where('user_id', $user->id)->where('action', 'reward_unlocked')->count())->toBe(3);
@@ -220,7 +221,7 @@ test('a migration and seeding preserve old purchases, country prices and manual 
         ->and(Reward::active()->whereIn('slug', MaddraxiversumAccess::slugs())->count())->toBe(count(MaddraxiversumAccess::slugs()) - 1)
         ->and(app(RewardService::class)->getAvailableBaxx($user))->toBe(0);
     $map = $this->actingAs($user)->get('/maddraxiversum')->assertOk();
-    expect($map->viewData('places'))->toHaveCount(59)->and($map->viewData('offers'))->toHaveCount(9);
+    expect($map->viewData('places'))->toHaveCount(59)->and($map->viewData('offers'))->toHaveCount(10);
     $region->update(['is_active' => false]);
     $extension->down();
     $extension->up();
@@ -230,10 +231,11 @@ test('a migration and seeding preserve old purchases, country prices and manual 
     ['new-york', '2026_12_21_180000_add_maddraxiversum_new_york.php'],
     ['new-jersey', '2026_12_21_190000_add_maddraxiversum_new_jersey.php'],
     ['sylvaania', '2026_12_21_200000_add_maddraxiversum_sylvaania.php'],
+    ['district-of-columbia', '2026_12_22_160000_add_maddraxiversum_district_of_columbia.php'],
 ]);
 
 test('all masks grant exactly their countries and the corresponding places', function (): void {
-    $counts = ['suizza' => 5, 'doyzland' => 55, 'beljeq' => 4, 'fraace' => 17, 'britana' => 46, 'sveedi' => 12, 'thul-izela' => 3, 'new-york' => 7, 'new-jersey' => 3, 'sylvaania' => 12];
+    $counts = ['suizza' => 5, 'doyzland' => 55, 'beljeq' => 4, 'fraace' => 17, 'britana' => 46, 'sveedi' => 12, 'thul-izela' => 3, 'new-york' => 7, 'new-jersey' => 3, 'sylvaania' => 12, 'district-of-columbia' => 7];
     $combinations = 1 << count($counts);
     $places = json_decode(file_get_contents(resource_path('maps/maddraxiversum/places.json')), true, flags: JSON_THROW_ON_ERROR);
     $keys = [];
@@ -345,6 +347,114 @@ test('New York unlocks Nuu’ork, both falls and MX 25–26 while the Kanda bank
         ->and(imagecolorat($tile, 92, 190))->toBeGreaterThan(0)
         ->and(imagecolorat($tile, 63, 191))->toBe(0)
         ->and(imagecolorat($tile, 56, 216))->toBe(0);
+});
+
+test('the Potomac, Waashton and the selected west bank sites require the separate 50 Baxx purchase', function (): void {
+    $member = $this->actingMember('Ehrenmitglied', 50);
+    $this->actingAs($member);
+    $purchase = route('maddraxiversum.purchase', 'district-of-columbia');
+    $plan = '/maddraxiversum/karte/ittalya/waashton/pentagon';
+    $world = '/maddraxiversum/karte/welt/waashton/pentagon';
+    $journeys = route('maddraxiversum.journeys', 'ittalya');
+    $tile = '/maddraxiversum/karte/ittalya/12/1171/1567';
+    $this->get('/maddraxiversum')->assertOk()->assertSee('District of Columbia')
+        ->assertDontSee('data-city-plan')->assertDontSee('Foggy Bottom');
+    $this->get($plan)->assertForbidden();
+    $this->get($world)->assertForbidden();
+    $this->getJson($journeys)->assertDontSee('Waashton')->assertDontSee('Pentagon-Bunker');
+    $hidden = imagecreatefromstring($this->get($tile)->assertOk()->streamedContent());
+    expect(imagecolorat($hidden, 132, 22))->toBe(0);
+    $this->postJson($purchase, ['cost' => 10])->assertUnprocessable();
+    $this->postJson($purchase, ['cost' => 50])->assertCreated()->assertExactJson(['cost' => 50]);
+    $this->postJson($purchase, ['cost' => 50])->assertUnprocessable();
+    expect(app(RewardService::class)->getAvailableBaxx($member))->toBe(0);
+
+    $map = $this->get('/maddraxiversum')->assertOk()->assertSee('data-city-plan')->assertSee('Foggy Bottom');
+    $places = collect($map->viewData('places'))->whereNotNull('cityPlan')->keyBy('name');
+    expect($places->keys()->all())->toEqualCanonicalizing([
+        'Waashton', 'Pentagon-Bunker', 'Hydritenstation', 'Maarina am Tidal Basin', 'Mayfair', 'Eerokaar', 'Takeo Industries',
+    ])->and($places['Hydritenstation']['type'])->toBe('station')
+        ->and($places['Pentagon-Bunker']['minZoom'])->toBe(11)
+        ->and(array_column($map->viewData('offers'), 'country'))->not->toContain('district-of-columbia');
+    $fog = new MaddraxiversumFog(['district-of-columbia']);
+    $base = new MaddraxiversumFog;
+    foreach ([[38.875188, -77.049031], [38.89625, -77.060059], [38.884897, -77.034592], [38.879167, -77.072222]] as $point) {
+        expect($base->contains(...$point))->toBeFalse()
+            ->and($fog->regionAt(...$point))->toBe('district-of-columbia');
+    }
+    // Der Potomac südlich der Grenze bleibt frei. Am Anacostia und an
+    // der Westküste verschwinden die überstehenden groben Rasterzellen.
+    foreach ([$base, $fog] as $mask) {
+        expect($mask->regionAt(38.796507, -77.025318))->toBe('sea')
+            ->and($mask->contains(38.955805, -76.927471))->toBeFalse()
+            ->and($mask->contains(38.803731, -77.07304))->toBeFalse();
+    }
+    expect($fog->contains(38.88, -77.11))->toBeFalse()
+        ->and($fog->contains(39.04, -77.05))->toBeFalse();
+    $this->get($world)->assertForbidden();
+    $this->get('/maddraxiversum/karte/ittalya/waashton/unknown')->assertNotFound();
+    $response = $this->get($plan)->assertOk()->assertHeader('Content-Type', 'image/webp');
+    $image = imagecreatefromstring($response->streamedContent());
+    expect($response->headers->get('Cache-Control'))->toContain('private', 'no-store')
+        ->and(imagecolorat($image, 580, 415))->toBeGreaterThan(0)
+        ->and(imagecolorat($image, 12, 790))->toBe(0);
+    $response = $this->getJson($journeys)->assertOk();
+    $books = collect($response->json('books'))->keyBy('number');
+    expect($books->keys()->all())->toContain(29, 30, 31, 37, 38)->not->toContain(27, 36)
+        ->and($books[30]['sub'])->toBe('Virtuelle Reise')
+        ->and($books[32]['body'])->toContain('Waashton')
+        ->and($books[38]['body'])->toContain('Kennedy Center')
+        ->and(array_column($response->json('legs'), 'title'))->toContain('Flucht im Luftkissenboot');
+});
+
+test('Waashton plan access follows the reviewed map and the active layer', function (): void {
+    $admin = $this->actingMember('Admin');
+    $this->purchaseMaddraxiversumReward($admin);
+    $this->actingAs($admin);
+    $fog = route('maddraxiversum.waashton', ['ittalya', 'stadtplan']);
+    $world = route('maddraxiversum.waashton', ['welt', 'stadtplan']);
+    $this->get($fog)->assertForbidden();
+    $this->get($world)->assertOk()->assertHeader('Content-Type', 'image/webp');
+
+    $this->actingAs($this->actingMember('Vorstand'));
+    $position = ['lat' => 38.895, 'lng' => -77.036667, 'zoom' => 12, 'fog' => true];
+    $link = app(MapFeedbackLink::class);
+    $without = $link->url($position, []);
+    $this->get($without)->assertOk()->assertDontSee('data-city-plan');
+    $this->get($fog.'?'.parse_url($without, PHP_URL_QUERY))->assertForbidden();
+    $with = $link->url($position, ['district-of-columbia']);
+    $query = '?'.parse_url($with, PHP_URL_QUERY);
+    $this->get($with)->assertOk()->assertSee('data-city-plan')->assertDontSee('data-plan-fog');
+    $this->get($fog.$query)->assertOk()->assertHeader('Content-Type', 'image/webp');
+    $this->get($world.$query)->assertForbidden();
+    $this->get($fog)->assertForbidden();
+});
+
+test('the Waashton city plan has a closed navigation graph and registered images for all eleven views', function (): void {
+    $plan = File::json(resource_path('maps/maddraxiversum/waashton.json'));
+    $sections = $plan['sections'];
+    $fog = new MaddraxiversumFog(['district-of-columbia']);
+    $points = [];
+    expect($sections)->toHaveCount(11)->and($plan['sites'])->toHaveCount(63);
+    foreach ($sections as $name => $section) {
+        $image = getimagesize(resource_path("maps/maddraxiversum/waashton/{$name}.webp"));
+        expect(array_slice($image, 0, 3))->toBe([1152, 812, IMAGETYPE_WEBP])
+            ->and($section['scale'])->toBeIn([4, 8])
+            ->and($sections)->toHaveKey($section['next']);
+        [$left, $top] = $section['origin'];
+        $world = (256 << 12) * $section['scale'];
+        foreach ($section['points'] as $point) {
+            $points[] = $point['site'];
+            $lat = rad2deg(atan(sinh(M_PI * (1 - 2 * ($top + $point['y']) / $world))));
+            $lon = 360 * ($left + $point['x']) / $world - 180;
+            $this->assertSame('district-of-columbia', $fog->regionAt($lat, $lon), $name.' / '.$point['site']);
+            expect($plan['sites'])->toHaveKey($point['site'])
+                ->and($sections)->toHaveKey($point['next'])
+                ->and($point['x'])->toBeBetween(0, 1152)
+                ->and($point['y'])->toBeBetween(0, 812);
+        }
+    }
+    expect($points)->toHaveCount(85)->and(array_unique($points))->toHaveCount(count($plan['sites']));
 });
 
 test('Sylvaania unlocks twelve places, its terrain and MX 27 without the neighbouring states', function (): void {
@@ -659,7 +769,7 @@ test('personal map layers do not leak through identical URLs or the admin world 
         expect(imagecolorat(imagecreatefromstring($tile->streamedContent()), 251, 47) !== 0)->toBe($visible);
     }
     $world = $this->actingAs($admin)->get('/maddraxiversum')->assertViewHas('canRevealWorld', true);
-    expect($world->viewData('places'))->toHaveCount(263)
+    expect($world->viewData('places'))->toHaveCount(270)
         ->and(array_filter($world->viewData('places'), fn ($place) => $place['visibleWithFog']))->toHaveCount(59);
     $this->getJson(route('maddraxiversum.labels', 'welt'))->assertOk()->assertSee('Doggarland');
     $this->actingAs($start)->getJson(route('maddraxiversum.labels', 'welt'))->assertForbidden();
@@ -741,6 +851,7 @@ test('each country can be purchased first from the map at its own price', functi
 })->with([
     ['suizza', 20], ['doyzland', 50], ['beljeq', 10],
     ['fraace', 20], ['britana', 50], ['sveedi', 25], ['thul-izela', 10], ['new-york', 10], ['new-jersey', 10], ['sylvaania', 10],
+    ['district-of-columbia', 50],
 ]);
 
 test('coast blocks are complete and corrupt coverage fails closed', function (): void {

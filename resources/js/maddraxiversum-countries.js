@@ -136,6 +136,7 @@ export function mountCountryOffers(root, map, signal, fog, refresh = refreshMap)
             button.style.top = y + 'px';
             button.setAttribute('aria-haspopup', 'dialog');
             const name = document.createElement('span');
+            if (!multiple && offer.country === 'district-of-columbia') name.className = 'country-long-name';
             name.textContent = multiple ? group.offers.length + ' Länder'
                 : offer.country === 'sveedi' ? 'Sveedi' : offer.title;
             const price = document.createElement('strong');

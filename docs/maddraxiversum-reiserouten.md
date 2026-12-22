@@ -20,6 +20,8 @@ Die Freischaltung von [New Jersey](plans/maddraxiversum-new-jersey-2556.md) zeig
 
 In [Sylvaania](plans/maddraxiversum-sylvaania-2556.md) verwenden der Romanmarker für MX 27, das Ende der Etappe „Auf dem Rhiffalo“ und der Beginn der Weiterreise in MX 29 den Ortsanker von Phillia. Ist der Ortsname sichtbar, entfällt die gleichlautende Reisebeschriftung. Die übrigen Staaten entlang der Route benötigen weiterhin ihre eigene Freigabe.
 
+Im [District of Columbia](maddraxiversum-waashton.md) werden MX 29, 31 und 37 in Waashton sowie MX 30 und 38 am Pentagon-Bunker sichtbar. Solange die Freigabe fehlt, verwenden die Berichte von MX 32, 33, 35, 38 und 50 die für den Kartennebel gekürzten Texte, soweit die Romane überhaupt sichtbar sind. Für MX 30 bleibt der Verweis auf Doyzland an dessen eigene Freigabe gebunden.
+
 ## Meeraka auf Thul’Izela
 
 MX 28 gehört zur [Freischaltung von Thul’Izela](maddraxiversum-laender.md). Auf die Anfahrt von den Dreizehn Inseln folgen drei örtliche Etappen für Aruula. Sie geht vom vereisten Delta zum Lager der Izekos, fährt mit dem Luftkissenboot vom Ankerplatz nach Thul’reygavee und erreicht die Eiskuppel zu Fuß. Die Überfahrt in MX 38 beginnt vor der Stadt am selben Ankerplatz wie der Fußweg durch die Ruinen. Für verdeckte Teilstrecken gelten die üblichen Nebelregeln.

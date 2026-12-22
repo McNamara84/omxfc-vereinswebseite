@@ -73,7 +73,8 @@ countryTest('a member unlocks the map, Sveedi in the fog and Suizza in the table
     await expect(table.locator('caption')).toContainText('Pazifa-See');
     await expect(table.locator('caption')).toContainText('Midaa-See');
     await expect(table.locator('caption')).toContainText('Südpolarmeer');
-    await expect(table.getByText('Zuerst Maddraxiversum freischalten')).toHaveCount(10);
+    await expect(table.getByText('Zuerst Maddraxiversum freischalten')).toHaveCount(11);
+    await expect(table.getByRole('row').filter({ hasText: 'District of Columbia' })).toContainText('50 Baxx');
     await expect(table.getByRole('row').filter({ hasText: 'New York (Bundesstaat)' })).toContainText('10 Baxx');
     await expect(table.getByRole('row').filter({ hasText: 'Sylvaania' })).toContainText('10 Baxx');
     await expect(table.getByRole('row').filter({ hasText: 'New Jersey' })).toContainText('10 Baxx');
@@ -127,7 +128,7 @@ countryTest('a member unlocks the map, Sveedi in the fog and Suizza in the table
         balance: JSON.parse(element.dataset.countryWallet).availableBaxx,
         countries: JSON.parse(element.dataset.countryOffers).map(offer => offer.country),
     }));
-    expect(state).toEqual({ balance: 0, countries: ['doyzland', 'beljeq', 'fraace', 'britana', 'thul-izela', 'new-york', 'new-jersey', 'sylvaania'] });
+    expect(state).toEqual({ balance: 0, countries: ['doyzland', 'beljeq', 'fraace', 'britana', 'thul-izela', 'new-york', 'new-jersey', 'sylvaania', 'district-of-columbia'] });
     const button = map.locator('.country-unlock').first();
     await expect(button).toBeVisible();
     await button.click();
@@ -613,6 +614,47 @@ test('New Jersey unlocks its coastal places separately from New York', async ({ 
     await former.press('Space');
     await expect(page.locator('[data-place-card]')).toContainText('2039');
     await expect(page.locator('[data-place-card]')).not.toContainText('Grancentation');
+});
+
+test('Waashton unlocks for 50 Baxx and shares labels and fog with its city plan', async ({ page }) => {
+    test.setTimeout(150_000);
+    await page.setViewportSize({ width: 1440, height: 1000 });
+    await login(page, fixture('district-admin').email);
+    await visitFogMap(page, 38.8955, -76.987);
+    const map = page.locator('#map');
+    const city = map.getByRole('button', { name: 'Waashton · Stadt' });
+    await expect(city).toHaveCount(0);
+    await map.getByRole('button', { name: 'District of Columbia für 50 Baxx freischalten' }).click();
+    const purchase = page.waitForResponse('**/laender/district-of-columbia/freischalten');
+    await page.locator('[data-country-confirm]').click();
+    expect((await purchase).status()).toBe(201);
+    await expect(city).toBeInViewport({ timeout: 30_000 });
+    await expect(map).toHaveAttribute('data-country-offers', /sylvaania/);
+    // Verify the actual purchase reload, including its restored Z12 viewport.
+    await expectDetailTiles(page, '1171/1566');
+    const names = map.locator('.maddraxiversum-label--place');
+    for (const name of ['Waashton', 'Hydritenstation', 'Pentagon-Bunker', 'Maarina am Tidal Basin', 'Eerokaar', 'Mayfair', 'Takeo Industries']) {
+        await expect(names.filter({ hasText: name })).toBeInViewport();
+    }
+    await city.press('Enter');
+    const open = page.locator('[data-place-zoom]');
+    await open.click();
+    const plan = page.getByRole('dialog', { name: 'Stadtplan von Waashton' });
+    await expect(plan.locator('img')).toHaveJSProperty('naturalWidth', 1152, { timeout: 15_000 });
+    const house = plan.getByRole('group', { name: 'Schauplätze' }).getByRole('button', { name: 'Weißes Haus' });
+    await house.click();
+    await expect(plan.locator('h3')).toHaveText('Das Weiße Haus');
+    await plan.locator('[data-plan-next]').click();
+    await expect(plan.locator('h3')).toHaveText('Am Weißen Haus');
+    await plan.getByLabel('Beschriftungen').uncheck();
+    await expect(plan.locator('.city-plan-label').first()).toBeHidden();
+    await plan.getByLabel('Kartennebel').uncheck();
+    await expect(plan.locator('img')).toHaveAttribute('src', /welt\/waashton\/weisses-haus/);
+    await page.keyboard.press('Escape');
+    await expect(plan).toBeHidden();
+    await expect(open).toBeFocused();
+    await expect(page.locator('[data-maddraxiversum-labels]')).not.toBeChecked();
+    await expect(page.locator('[data-maddraxiversum-fog]')).not.toBeChecked();
 });
 
 test('Sylvaania opens the three sites around Oorvisto without unlocking the neighbouring states', async ({ page }) => {
