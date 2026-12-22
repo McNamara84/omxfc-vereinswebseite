@@ -191,7 +191,7 @@ Oorvisto, Morrow-See und Haasrobb Inn haben je ein eigenes Ortsblatt. Die weiter
 
 Auf Z12 öffnet **Zum vergrößerten Ortsplan** im Ortsblatt von Oorvisto einen Ausschnitt der Kachel `12/1153/1550`. Die drei runden Zeichen führen zu den jeweiligen Ortsblättern. Zehn weitere Hinweise helfen bei der Orientierung. Auf schmalen Bildschirmen stehen sie in einer nummerierten Legende. Escape führt zum Ortsblatt zurück.
 
-Im [Ortskatalog](../resources/maps/maddraxiversum/places.json) enthält `plan.landmarks` pro Hinweis den Namen, die Pixelkoordinaten des Ziels und die Pixelkoordinaten des Textankers. Der Ursprung ist die linke obere Ecke der Z12-Kachel. Der [Ortsplan](../resources/views/maddraxiversum/place-plan.blade.php) zeigt die obersten 172 Pixel. Die drei anwählbaren Zeichen übernehmen ihre Positionen aus den geografischen Koordinaten der Orte.
+Im [Ortskatalog](../resources/maps/maddraxiversum/places.json) beschreibt `plan.description` für Screenreader die Lage der drei anwählbaren Orte zueinander. Jeder Eintrag in `plan.landmarks` enthält den Namen, die Pixelkoordinaten des Ziels, die Pixelkoordinaten des Textankers und eine kurze Lageangabe für die vorgelesene Legende. Die Lageangabe bezieht sich auf den Zielpunkt. Der Ursprung der Koordinaten ist die linke obere Ecke der Z12-Kachel. Der [Ortsplan](../resources/views/maddraxiversum/place-plan.blade.php) zeigt die obersten 172 Pixel. Die drei anwählbaren Zeichen übernehmen ihre Positionen aus den geografischen Koordinaten der Orte.
 
 ## Nordmeer
 

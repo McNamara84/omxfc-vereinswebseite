@@ -632,8 +632,12 @@ test('Sylvaania opens the three sites around Oorvisto without unlocking the neig
     const enlarge = card.getByRole('button', { name: 'Zum vergrößerten Ortsplan' });
     await enlarge.click();
     const plan = page.getByRole('dialog', { name: 'Ortsplan von Oorvisto' });
+    await expect(plan).toHaveAccessibleDescription(/Morrow-See liegt nordwestlich der Stadt.*Haasrobb Inn am südöstlichen Ortsausgang/);
     await expect(plan.locator('img')).toHaveJSProperty('naturalWidth', 256);
     await expect(plan.getByRole('listitem')).toHaveCount(10);
+    const legend = await plan.getByRole('list').ariaSnapshot();
+    expect(legend).toContain('am Südostende des Morrow-Sees, nördlich von Oorvisto');
+    expect(legend).toContain('unmittelbar nördlich des Haasrobb Inn');
     await expect(plan.locator('img')).toHaveAttribute('src', /\/karte\/ittalya\/12\/1153\/1550$/);
     await page.keyboard.press('Escape');
     await expect(enlarge).toBeFocused();

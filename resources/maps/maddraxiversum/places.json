@@ -2787,17 +2787,18 @@
         "nearby": ["Morrow-See", "Haasrobb Inn"],
         "plan": {
             "title": "Vom Stauwehr bis zum Diner",
+            "description": "Oorvisto liegt in der Mitte des Plans. Der Morrow-See liegt nordwestlich der Stadt, das Haasrobb Inn am südöstlichen Ortsausgang.",
             "landmarks": [
-                ["Stauwehr und Steg",125,50,189,28],
-                ["Tannen am Südufer",93,47,63,56],
-                ["Longbow Creek",135,68,192,60],
-                ["Lufflins Blockhütte",186,44,202,40],
-                ["Regenwasserspeicher",162,74,191,83],
-                ["Haus der Dunees",111,77,64,75],
-                ["Gemeindehaus und Wilkies",117,94,69,94],
-                ["Friedhof und Joannes Grab",118,107,69,116],
-                ["Mainstreet",133,106,65,136],
-                ["Millers Crossing",149,142,192,132]
+                ["Stauwehr und Steg",125,50,189,28,"am Südostende des Morrow-Sees, nördlich von Oorvisto"],
+                ["Tannen am Südufer",93,47,63,56,"westlich des Stauwehrs, nordwestlich der Stadt"],
+                ["Longbow Creek",135,68,192,60,"zwischen dem Stauwehr und dem nördlichen Ortsrand"],
+                ["Lufflins Blockhütte",186,44,202,40,"östlich des Stauwehrs, nordöstlich von Oorvisto"],
+                ["Regenwasserspeicher",162,74,191,83,"östlich des Longbow Creek, südwestlich von Lufflins Blockhütte"],
+                ["Haus der Dunees",111,77,64,75,"nordwestlich der Ortsmitte, westlich des Longbow Creek"],
+                ["Gemeindehaus und Wilkies",117,94,69,94,"westlich der Ortsmitte, südlich des Hauses der Dunees"],
+                ["Friedhof und Joannes Grab",118,107,69,116,"südwestlich der Ortsmitte, südlich des Gemeindehauses"],
+                ["Mainstreet",133,106,65,136,"südöstlich der Ortsmitte, östlich des Friedhofs"],
+                ["Millers Crossing",149,142,192,132,"am südöstlichen Ortsausgang, unmittelbar nördlich des Haasrobb Inn"]
             ]
         },
         "category": "Kleinstadt",

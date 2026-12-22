@@ -1,4 +1,5 @@
-<dialog class="place-plan" data-place-plan="{{ $place['name'] }}" aria-label="Ortsplan von {{ $place['name'] }}">
+@php($descriptionId = 'place-plan-description-'.\Illuminate\Support\Str::slug($place['name']))
+<dialog class="place-plan" data-place-plan="{{ $place['name'] }}" aria-label="Ortsplan von {{ $place['name'] }}" aria-describedby="{{ $descriptionId }}">
     <header>
         <div>
             <p>{{ $place['name'] }} · {{ $place['source'] }}</p>
@@ -17,11 +18,16 @@
                 @endforeach
             </svg>
         </div>
-        <ol>
-            @foreach ($place['plan']['landmarks'] as [$name, $x, $y, $tx, $ty])
-                <li style="left: {{ $tx / 256 * 100 }}%; top: {{ $ty / 172 * 100 }}%" @class(['from-left' => $tx < $x])>{{ $name }}</li>
+        <ol role="list">
+            @foreach ($place['plan']['landmarks'] as [$name, $x, $y, $tx, $ty, $location])
+                <li style="left: {{ $tx / 256 * 100 }}%; top: {{ $ty / 172 * 100 }}%" @class(['from-left' => $tx < $x])>
+                    {{ $name }}<span class="sr-only">, {{ $location }}.</span>
+                </li>
             @endforeach
         </ol>
-        <figcaption>Die Lage der Bauwerke ist angenähert. Die drei runden Zeichen öffnen die Ortsblätter.</figcaption>
+        <figcaption id="{{ $descriptionId }}">
+            <span class="sr-only">{{ $place['plan']['description'] }}</span>
+            Die Lage der Bauwerke ist angenähert. Die drei runden Zeichen öffnen die Ortsblätter.
+        </figcaption>
     </figure>
 </dialog>

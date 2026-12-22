@@ -661,6 +661,8 @@ test('coast blocks are complete and corrupt coverage fails closed', function ():
     $index = json_decode(file_get_contents($path), true, flags: JSON_THROW_ON_ERROR);
     $coasts = new MaddraxiversumCoasts;
     expect(iterator_count($coasts->rings(-180, -90, 180, 90)))->toBeGreaterThan(10000);
+    // Am nordwestlichen Rand von Phillia greift nur der zusätzliche Umriss aus dem Ortskatalog.
+    expect($coasts->onLand(39.9547, -75.1659))->toBeTrue();
     $gap = $corrupt = $index;
     $gap[1][4]++;
     $corrupt[0][6] = str_repeat('0', 64);
