@@ -1,6 +1,6 @@
 // Im Ortsblatt von Torkur verläuft der Schnitt durch den Stadtpunkt.
 // Die übrigen Profile sind auf den jeweiligen Kartenausschnitt zentriert.
-export function depthProfile({ km, depths, caption }) {
+export function depthProfile({ km, depths, caption, centerDepth = depths[Math.floor(depths.length / 2)] }) {
     const figure = document.createElement('figure');
     figure.className = 'place-depth-profile';
     const heading = document.createElement('figcaption');
@@ -9,7 +9,7 @@ export function depthProfile({ km, depths, caption }) {
     const center = Math.floor(depths.length / 2);
     const point = caption ? 'Schnittmitte' : 'Stadtpunkt';
     bars.setAttribute('role', 'img');
-    bars.setAttribute('aria-label', `Westen ${depths[0]} m, ${caption ? 'Mitte' : 'Stadt'} ${depths[center]} m, Osten ${depths.at(-1)} m Tiefe`);
+    bars.setAttribute('aria-label', `Westen ${depths[0]} m, ${caption ? 'Mitte' : 'Stadt'} ${centerDepth} m, Osten ${depths.at(-1)} m Tiefe`);
     const top = Math.min(...depths) - 5;
     const bottom = Math.max(...depths) + 5;
     for (const [index, depth] of depths.entries()) {
@@ -19,7 +19,7 @@ export function depthProfile({ km, depths, caption }) {
         bars.append(bar);
     }
     const source = document.createElement('small');
-    source.textContent = `${point} ca. ${depths[center]} m · Modell aus NOAA ETOPO mit +8 m Meeresspiegel, vertikal überhöht.`;
+    source.textContent = `${point} ca. ${centerDepth} m · Modell aus NOAA ETOPO mit +8 m Meeresspiegel, vertikal überhöht.`;
     if (caption) source.prepend(caption + ' ');
     figure.append(heading, bars, source);
     return figure;

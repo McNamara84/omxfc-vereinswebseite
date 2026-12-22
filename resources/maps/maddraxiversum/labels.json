@@ -22,6 +22,9 @@
         {"name": "Ausala", "region": "world", "kind": "continent", "lat": -24.20689, "lon": 133.59375, "width": 79, "size": 17, "spacing": 2.1}
     ],
     "3": [
+        {"name": "Midaa-See", "region": "sea", "kind": "sea", "lat": -21.043491, "lon": 84.199219, "width": 173, "size": 36, "focus": {"lat": 2, "lon": 58, "zoom": 4}},
+        {"name": "Arabisches Meer", "region": "sea", "kind": "sea", "lat": 10.487812, "lon": 62.929688, "width": 112, "size": 16, "focus": {"lat": 15.6, "lon": 63, "zoom": 6}},
+        {"name": "Sumra-Meer", "region": "sea", "kind": "sea", "lat": -11.3, "lon": 114.1, "width": 73, "size": 14, "focus": {"lat": -7.7, "lon": 119.65, "zoom": 6}},
         {"name": "Marianengraben", "region": "sea", "kind": "sea", "lat": 20.547318, "lon": 142.826172, "width": 139, "size": 17, "focus": {"lat": 15.4, "lon": 145.82, "zoom": 6}},
         {"name": "Hawaii", "region": "sea", "kind": "island", "lat": 27.680511, "lon": -157.408203, "width": 67, "size": 18, "focus": {"lat": 20.78, "lon": -157.31, "zoom": 7}},
         {"name": "Galapagos-Inseln", "region": "sea", "kind": "island", "lat": -7.191481, "lon": -102.916016, "width": 151, "size": 16, "focus": {"lat": -0.52, "lon": -90.518, "zoom": 8}},
@@ -50,6 +53,15 @@
         {"name": "Rocky Mountains", "region": "world", "kind": "range", "lat": 41, "lon": -113, "width": 137, "size": 12, "spacing": 1.3, "angle": 51}
     ],
     "4": [
+        {"name": "Midaa-See", "region": "sea", "kind": "sea", "lat": -12.726084, "lon": 72.861328, "width": 153, "size": 36, "focus": {"lat": -3.5, "lon": 41.15, "zoom": 7}, "alternatives": [
+            {"lat": -23.362429, "lon": 79.277344, "width": 149, "size": 35, "focus": {"lat": -14.46, "lon": 121.885, "zoom": 7}}
+        ]},
+        {"name": "Arabisches Meer", "region": "sea", "kind": "sea", "lat": 14.85985, "lon": 64.599609, "width": 157, "size": 24, "focus": {"lat": 15.6, "lon": 63, "zoom": 6}},
+        {"name": "Golf von Bengalen", "region": "sea", "kind": "sea", "lat": 11.824341, "lon": 87.802734, "width": 141, "size": 18, "focus": {"lat": 12.55, "lon": 88, "zoom": 6}, "alternatives": [
+            {"lat": 12.640338, "lon": 88.989258, "width": 168, "size": 22}
+        ]},
+        {"name": "Arafura-See", "region": "sea", "kind": "sea", "lat": -9.709057, "lon": 134.384766, "width": 62, "size": 14, "focus": {"lat": -10.34, "lon": 136.04, "zoom": 7}},
+        {"name": "Sumra-Meer", "region": "sea", "kind": "sea", "lat": -10.271681, "lon": 108.720703, "width": 107, "size": 20, "focus": {"lat": -7.7, "lon": 119.65, "zoom": 6}},
         {"name": "Hawaii", "region": "sea", "kind": "island", "lat": 16.545324, "lon": -156.719727, "width": 76, "size": 21, "focus": {"lat": 20.78, "lon": -157.31, "zoom": 7}},
         {"name": "Vulkaninsel", "region": "sea", "kind": "landscape", "lat": 37.990705, "lon": 171.419922, "width": 118, "size": 19, "focus": {"lat": 35.736, "lon": 171.084, "zoom": 12}},
         {"name": "Marianengraben", "region": "sea", "kind": "sea", "lat": 19.154999, "lon": 152.43075, "width": 135, "size": 19, "focus": {"lat": 15.4, "lon": 145.82, "zoom": 6}},
@@ -89,6 +101,12 @@
         {"name": "Himalaya", "region": "world", "kind": "range", "lat": 28.8, "lon": 86.1, "width": 104, "size": 16, "spacing": 2.6, "angle": 14}
     ],
     "5": [
+        {"name": "Ross-Meer", "region": "sea", "kind": "sea", "lat": -71.399165, "lon": 179.956055, "width": 109, "size": 25, "focus": {"lat": -77.72, "lon": 167.1, "zoom": 7}},
+        {"name": "Südpolarmeer", "region": "sea", "kind": "sea", "lat": -67.024588, "lon": -170.332031, "width": 175, "size": 30, "focus": {"lat": -68.269387, "lon": -88.242187, "zoom": 7}, "alternatives": [
+            {"lat": -62, "lon": -80, "width": 159, "size": 24}
+        ]},
+        {"name": "Midaa-See", "region": "sea", "kind": "sea", "lat": -18.4, "lon": 78.2, "width": 164, "size": 32, "focus": {"lat": -14.46, "lon": 121.885, "zoom": 7}},
+        {"name": "Schelfland", "region": "sea", "kind": "island", "lat": -78.152551, "lon": 169.189453, "width": 104, "size": 18, "focus": {"lat": -78.02, "lon": 167.32, "zoom": 8}},
         {"name": "Marianengraben", "region": "sea", "kind": "sea", "lat": 13.62611, "lon": 142.429688, "width": 168, "size": 21, "focus": {"lat": 15.4, "lon": 145.82, "zoom": 6}},
         {"name": "Iisboa", "region": "sea", "kind": "landscape", "lat": 4.041133, "lon": 132.234375, "width": 59, "size": 18, "focus": {"lat": 5.34, "lon": 132.22, "zoom": 12}},
         {"name": "Tal der Schiffe", "region": "sea", "kind": "sea", "lat": 4.523181, "lon": 142.253906, "width": 127, "size": 19, "focus": {"lat": 6.614, "lon": 141.302, "zoom": 12}},
@@ -153,6 +171,24 @@
         {"name": "Ozark Mountains", "region": "world", "kind": "range", "lat": 37.182202, "lon": -92.515869, "width": 169, "size": 14, "spacing": 2.2, "angle": -14}
     ],
     "6": [
+        {"name": "Kanal von Mosambik", "region": "sea", "kind": "sea", "lat": -18.417079, "lon": 40.847168, "width": 174, "size": 19, "angle": -71, "focus": {"lat": -12.175, "lon": 44.15, "zoom": 9}},
+        {"name": "Midaa-See", "region": "sea", "kind": "sea", "lat": -14.764259, "lon": 52.141113, "width": 133, "size": 30, "alternatives": [
+            {"lat": -18.4, "lon": 78.2, "width": 164, "size": 32, "focus": {"lat": -14.46, "lon": 121.885, "zoom": 7}}
+        ]},
+        {"name": "Komoren", "region": "sea", "kind": "island", "lat": -11.716788, "lon": 44.066162, "width": 86, "size": 19, "focus": {"lat": -11.724, "lon": 43.315, "zoom": 12}, "scene": {"title": "Komoren", "body": "Die Inselgruppe hat vier Hauptinseln. Matt, Aruula und Yann überflogen die Komoren im August 2524 mit einer Roziere.", "source": "MX 224", "url": "https://de.maddraxikon.com/index.php?title=Komoren&oldid=124910"}, "alternatives": [
+            {"lat": -12.15, "lon": 44.38, "width": 92, "size": 20, "focus": {"lat": -12.175, "lon": 44.15, "zoom": 9}}
+        ]},
+        {"name": "Rotes Meer", "region": "sea", "kind": "sea", "lat": 20.776659, "lon": 38.188477, "width": 85, "size": 19, "angle": 61, "scene": {"title": "Rotes Meer", "body": "Die PARIS überquerte das Rote Meer 2523 auf dem Weg über die arabische Halbinsel.", "source": "MX 203", "url": "https://de.maddraxikon.com/index.php?title=Rotes_Meer&oldid=124906"}},
+        {"name": "Arabisches Meer", "region": "sea", "kind": "sea", "lat": 15.125159, "lon": 62.918701, "width": 226, "size": 35},
+        {"name": "Golf von Bengalen", "region": "sea", "kind": "sea", "lat": 13.314794, "lon": 86.220703, "width": 231, "size": 32, "scene": {"title": "Golf von Bengalen", "body": "Barnum kannte das Gewässer. Bis 2550 hatte er den Golf und die Midaa-See schon mehrmals durchquert.", "source": "MX 529", "url": "https://de.maddraxikon.com/index.php?title=Midaa-See&oldid=124900"}},
+        {"name": "Sumra-Meer", "region": "sea", "kind": "sea", "lat": -12.929615, "lon": 119.685059, "width": 155, "size": 30, "scene": {"title": "Sumra-Meer", "body": "Quart’ol durchquerte 2551 auf einer Transportqualle das Sumra-Meer und die Midaa-See.", "source": "MX 563", "url": "https://de.maddraxikon.com/index.php?title=Midaa-See&oldid=124900"}},
+        {"name": "Javasee", "region": "sea", "kind": "sea", "lat": -5.747174, "lon": 111.906738, "width": 61, "size": 19, "focus": {"lat": -5.85, "lon": 110.44, "zoom": 9}},
+        {"name": "Arafura-See", "region": "sea", "kind": "sea", "lat": -9.763198, "lon": 128.210449, "width": 101, "size": 20, "focus": {"lat": -10.34, "lon": 136.04, "zoom": 7}},
+        {"name": "Südpolarmeer", "region": "sea", "kind": "sea", "lat": -62, "lon": -80, "width": 159, "size": 24, "focus": {"lat": -68.269387, "lon": -88.242187, "zoom": 7}},
+        {"name": "Schelfland", "region": "sea", "kind": "island", "lat": -78.098296, "lon": 168.025176, "width": 104, "size": 18, "focus": {"lat": -78.02, "lon": 167.32, "zoom": 8}},
+        {"name": "Karimunjawa-Inseln", "region": "sea", "kind": "island", "lat": -5.84, "lon": 110.41, "width": 165, "size": 17, "focus": {"lat": -5.85, "lon": 110.44, "zoom": 9}},
+        {"name": "Chagos-Archipel", "region": "sea", "kind": "island", "lat": -6.43, "lon": 72.05, "width": 141, "size": 19, "focus": {"lat": -7.34, "lon": 72.425, "zoom": 12}},
+        {"name": "Malediven", "region": "sea", "kind": "sea", "lat": 3, "lon": 73.11, "width": 114, "size": 20, "focus": {"lat": 4.17, "lon": 73.516, "zoom": 12}},
         {"name": "Marianengraben", "region": "sea", "kind": "sea", "lat": 15.347034, "lon": 149.456475, "width": 206, "size": 29, "angle": 37, "focus": {"lat": 11.361, "lon": 142.587, "zoom": 12}},
         {"name": "Vulkaninsel", "region": "sea", "kind": "landscape", "lat": 38.027183, "lon": 171.123945, "width": 134, "size": 22, "focus": {"lat": 35.736, "lon": 171.084, "zoom": 12}},
         {"name": "Iisboa", "region": "sea", "kind": "island", "lat": 6.170745, "lon": 133.933867, "width": 62, "size": 19, "focus": {"lat": 5.34, "lon": 132.22, "zoom": 12}},
@@ -233,7 +269,7 @@
         {"name": "Nanga Parbat", "region": "world", "kind": "peak", "lat": 35.2375, "lon": 74.589167, "width": 102, "size": 16, "spacing": 0.12, "side": "left"},
         {"name": "Mount Everest", "region": "world", "kind": "peak", "lat": 27.988056, "lon": 86.925278, "width": 109, "size": 16, "spacing": 0.12},
         {"name": "Fujii", "region": "world", "kind": "peak", "lat": 35.360556, "lon": 138.727222, "width": 32, "size": 16, "spacing": 0.12, "volcano": true},
-        {"name": "Aypayat-Berg", "region": "world", "kind": "peak", "lat": -5.852778, "lon": 110.443333, "width": 105, "size": 16, "spacing": 0.12, "volcano": true},
+        {"name": "Aypayat-Berg", "region": "sea", "kind": "peak", "lat": -5.852778, "lon": 110.443333, "width": 105, "size": 16, "spacing": 0.12, "volcano": true},
         {"name": "Mount Whitney", "region": "world", "kind": "peak", "lat": 36.578581, "lon": -118.291994, "width": 116, "size": 16, "spacing": 0.12},
         {"name": "Mount Wilson", "region": "world", "kind": "peak", "lat": 34.227222, "lon": -118.056667, "width": 103, "size": 16, "spacing": 0.12, "side": "below", "volcano": true},
         {"name": "Popocatépetl", "region": "world", "kind": "peak", "lat": 19.022778, "lon": -98.627778, "width": 101, "size": 16, "spacing": 0.12, "volcano": true},
@@ -274,6 +310,31 @@
         {"name": "Werchojansker Gebirge", "region": "world", "kind": "range", "lat": 65.55, "lon": 140.36, "width": 282, "size": 17, "spacing": 2.5, "angle": 22}
     ],
     "7": [
+        {"name": "Midaa-See", "region": "sea", "kind": "sea", "lat": -4.362843, "lon": 43.571777, "width": 145, "size": 33, "alternatives": [
+            {"lat": -13.186468, "lon": 118.482056, "width": 112, "size": 25, "focus": {"lat": -14.46, "lon": 121.885, "zoom": 10}},
+            {"lat": -50.625073, "lon": 66.373901, "width": 112, "size": 25},
+            {"lat": -16.54143, "lon": 52.470703, "width": 117, "size": 27}
+        ]},
+        {"name": "Persischer Golf", "region": "sea", "kind": "sea", "lat": 26.165299, "lon": 53.426514, "width": 153, "size": 26, "angle": 25, "focus": {"lat": 27.064, "lon": 56.455, "zoom": 12}, "scene": {"title": "Persischer Golf", "body": "Die Insel Hormus liegt in der Meerenge am Ausgang des Golfs.", "source": "JdA 12", "url": "https://de.maddraxikon.com/index.php?title=Die_Nadel_der_G%C3%B6tter&oldid=122462"}},
+        {"name": "Hormus", "region": "sea", "kind": "island", "lat": 26.755421, "lon": 56.469727, "width": 69, "size": 17, "focus": {"lat": 27.064, "lon": 56.455, "zoom": 12}, "scene": {"title": "Hormus", "body": "Die Insel liegt am Ausgang des Persischen Golfs. Die Geschichte um Tom Ericson und das Portal spielt in einer anderen Welt.", "source": "JdA 12", "url": "https://de.maddraxikon.com/index.php?title=Die_Nadel_der_G%C3%B6tter&oldid=122462"}},
+        {"name": "Straße von Malakka", "region": "sea", "kind": "sea", "lat": 3.776559, "lon": 100.05249, "width": 108, "size": 14, "angle": 56, "focus": {"lat": 5.397, "lon": 100.238, "zoom": 12}, "scene": {"title": "Straße von Malakka", "body": "Nach dem Wirbelsturm Leviathan im August 2522 wagten sich wochenlang selbst die Freibeuter kaum hierher.", "source": "MX 172", "url": "https://de.maddraxikon.com/index.php?title=Stra%C3%9Fe_von_Malakka&oldid=124908"}},
+        {"name": "Ashmore-Inseln", "region": "sea", "kind": "island", "lat": -11.797457, "lon": 122.98645, "width": 140, "size": 18, "focus": {"lat": -12.232, "lon": 123.03, "zoom": 12}},
+        {"name": "Augustus Island", "region": "sea", "kind": "island", "lat": -14.881087, "lon": 124.189453, "width": 133, "size": 17, "focus": {"lat": -15.361, "lon": 124.551, "zoom": 12}, "scene": {"title": "Augustus Island", "body": "Die Flutwelle fegte die Insel leer. Im windgeschützten Tal wachsen Gräser und Kräuter. Hier gewöhnten sich Clarice und Vogler 2523 an das Leben auf der Erde.", "source": "MX 177 · 184", "url": "https://de.maddraxikon.com/index.php?title=Augustus_Island&oldid=124826"}},
+        {"name": "Arafura-See", "region": "sea", "kind": "sea", "lat": -9.703643, "lon": 135.071411, "width": 152, "size": 32, "scene": {"title": "Arafura-See", "body": "Eine Transportröhre führt unter dem Meer bis an die gegenüberliegende Küste.", "source": "MX 184", "url": "https://de.maddraxikon.com/index.php?title=Midaa-See&oldid=124900"}},
+        {"name": "Kerguelen", "region": "sea", "kind": "island", "lat": -49.174522, "lon": 69.417114, "width": 126, "size": 27, "focus": {"lat": -49.355, "lon": 69.875, "zoom": 12}, "scene": {"title": "Der neue Südpol", "body": "Die verschobene Erdachse rückt die Kerguelen in die Nähe des Südpols. Laut den Aufzeichnungen der Raumstation wuchs hier binnen weniger Jahrzehnte ein Eispanzer.", "source": "MX 235", "url": "https://de.maddraxikon.com/index.php?title=Kerguelen&oldid=124911"}},
+        {"name": "Südpolarmeer", "region": "sea", "kind": "sea", "lat": -67.628045, "lon": -88.231201, "width": 175, "size": 30},
+        {"name": "Ross-Meer", "region": "sea", "kind": "sea", "lat": -77.322168, "lon": 169.387207, "width": 125, "size": 30},
+        {"name": "Schelfland", "region": "sea", "kind": "island", "lat": -78.2927, "lon": 167.23938, "width": 100, "size": 20, "focus": {"lat": -78.095, "lon": 167.2, "zoom": 10}, "scene": {"title": "Schelfland", "body": "Vor der Küste liegen die drei Gründerinseln und die drei Inseln der Familie Rozhkoi. Tunnel verbinden die Höfe. Die Familien tauschen Bauholz, Nahrung und Werkzeuge.", "source": "MX 235", "url": "https://de.maddraxikon.com/index.php?title=Rozhkoi&oldid=124930"}},
+        {"name": "Kanal von Mosambik", "region": "sea", "kind": "sea", "lat": -14.51978, "lon": 45.889893, "width": 181, "size": 20, "angle": -67, "focus": {"lat": -12.175, "lon": 44.15, "zoom": 9}},
+        {"name": "Karimunjawa-Inseln", "region": "sea", "kind": "island", "lat": -5.84, "lon": 110.41, "width": 165, "size": 17, "focus": {"lat": -5.85, "lon": 110.44, "zoom": 9}},
+        {"name": "Chagos-Archipel", "region": "sea", "kind": "island", "lat": -6.43, "lon": 72.05, "width": 141, "size": 19, "focus": {"lat": -7.34, "lon": 72.425, "zoom": 12}},
+        {"name": "Komoren", "region": "sea", "kind": "island", "lat": -12.15, "lon": 44.38, "width": 92, "size": 20, "focus": {"lat": -12.175, "lon": 44.15, "zoom": 9}},
+        {"name": "Malediven", "region": "sea", "kind": "sea", "lat": 3, "lon": 73.11, "width": 114, "size": 20, "focus": {"lat": 4.17, "lon": 73.516, "zoom": 12}},
+        {"name": "Fernish’gar’neh", "region": "sea", "kind": "island", "lat": -10.475, "lon": 105.634, "width": 143, "size": 19, "focus": {"lat": -10.475, "lon": 105.634, "zoom": 12}},
+        {"name": "Loaloa", "region": "sea", "kind": "island", "lat": -10.844096, "lon": 121.574707, "width": 78, "size": 21, "focus": {"lat": -10.6197, "lon": 121.5774, "zoom": 12}},
+        {"name": "Dentrillen", "region": "sea", "kind": "landscape", "lat": -67.25081, "lon": 48.746338, "width": 104, "size": 19, "focus": {"lat": -67.361, "lon": 48.956, "zoom": 12}},
+        {"name": "Eiswand", "region": "sea", "kind": "landscape", "lat": -66.120515, "lon": 110.43457, "width": 76, "size": 18, "focus": {"lat": -66.23, "lon": 110.79, "zoom": 12}},
+        {"name": "Insel der Schiffbrüchigen", "region": "sea", "kind": "island", "lat": -76.954, "lon": 166.977, "width": 196, "size": 16, "focus": {"lat": -76.954, "lon": 166.977, "zoom": 12}},
         {"name": "Sylvaania", "region": "sylvaania", "kind": "region", "lat": 41.065873, "lon": -78.281152, "width": 132, "size": 23, "spacing": 1.5},
         {"name": "New Jersey", "region": "new-jersey", "kind": "region", "lat": 40.548, "lon": -74.669, "width": 92, "size": 16, "spacing": 0.3},
         {"name": "Gookal-See", "region": "sea", "kind": "sea", "lat": 26.7, "lon": -110.9, "width": 85, "size": 16, "angle": -50, "scene": {"title": "Gookal-See", "body": "An der Westseite Meerakas greift der ehemalige Golf von Kalifornien tief in die Küste ein. Die Karte des 26. Jahrhunderts nennt ihn Gookal-See.", "source": "Meeraka-Karte", "url": "https://de.maddraxikon.com/index.php?title=Gookal-See&oldid=116162"}},
@@ -381,6 +442,26 @@
         {"name": "Finnischer Meerbusen", "kind": "sea", "lat": 59.922, "lon": 26.059, "width": 181, "size": 19}
     ],
     "8": [
+        {"name": "Midaa-See", "region": "sea", "kind": "sea", "lat": -4.294375, "lon": 41.668396, "width": 108, "size": 24, "focus": {"lat": -4.068, "lon": 39.754, "zoom": 12}, "alternatives": [
+            {"lat": -13.760728, "lon": 120.215149},
+            {"lat": -13.549881, "lon": 124.370728, "width": 117, "size": 27}
+        ]},
+        {"name": "Ashmore-Inseln", "region": "sea", "kind": "island", "lat": -12.039321, "lon": 123.033142, "width": 166, "size": 22, "focus": {"lat": -12.232, "lon": 123.03, "zoom": 12}},
+        {"name": "Schelfland", "region": "sea", "kind": "island", "lat": -77.959864, "lon": 167.431641, "width": 119, "size": 24, "focus": {"lat": -78.095, "lon": 167.2, "zoom": 10}, "scene": {"title": "Die Schelfkante", "body": "Von der etwa 50 Meter tiefen Kante steigt der Meeresboden sanft an. Die Inseln vor den Klippen sind über unterirdische Wege miteinander verbunden.", "source": "MX 235", "url": "https://de.maddraxikon.com/index.php?title=Antakis&oldid=124311", "profile": {"km": 146, "depths": [3, 3, 5, 28, 72, 84, 82, 70, 40, 15, 26, 35, 41, 47, 49, 49, 47, 45, 40, 32, 3, 16, 27, 24, 23, 28, 29, 32, 39, 37, 45, 85, 142, 165, 227, 358, 547, 720, 789, 802, 809, 817, 825, 834, 841, 846, 848, 847], "centerDepth": 21, "caption": "Die Schelfkante liegt rund 50 m unter dem Meeresspiegel."}}},
+        {"name": "Ross-Meer", "region": "sea", "kind": "sea", "lat": -77.892647, "lon": 169.035645, "width": 101, "size": 24},
+        {"name": "Karimunjawa-Inseln", "region": "sea", "kind": "island", "lat": -5.84, "lon": 110.41, "width": 165, "size": 17, "focus": {"lat": -5.85, "lon": 110.44, "zoom": 9}},
+        {"name": "Chagos-Archipel", "region": "sea", "kind": "island", "lat": -6.43, "lon": 72.05, "width": 141, "size": 19, "focus": {"lat": -7.34, "lon": 72.425, "zoom": 12}},
+        {"name": "Komoren", "region": "sea", "kind": "island", "lat": -12.15, "lon": 44.38, "width": 92, "size": 20, "focus": {"lat": -12.175, "lon": 44.15, "zoom": 9}},
+        {"name": "Malediven", "region": "sea", "kind": "sea", "lat": 3, "lon": 73.11, "width": 114, "size": 20, "focus": {"lat": 4.17, "lon": 73.516, "zoom": 12}},
+        {"name": "Fernish’gar’neh", "region": "sea", "kind": "island", "lat": -10.475, "lon": 105.634, "width": 143, "size": 19, "focus": {"lat": -10.475, "lon": 105.634, "zoom": 12}},
+        {"name": "Loaloa", "region": "sea", "kind": "island", "lat": -10.725381, "lon": 121.574707, "width": 78, "size": 21, "focus": {"lat": -10.6197, "lon": 121.5774, "zoom": 12}},
+        {"name": "Dentrillen", "region": "sea", "kind": "landscape", "lat": -67.29, "lon": 48.95, "width": 104, "size": 19, "focus": {"lat": -67.361, "lon": 48.956, "zoom": 12}},
+        {"name": "Eiswand", "region": "sea", "kind": "landscape", "lat": -66.162731, "lon": 110.747681, "width": 76, "size": 18, "focus": {"lat": -66.23, "lon": 110.79, "zoom": 12}},
+        {"name": "Insel der Schiffbrüchigen", "region": "sea", "kind": "island", "lat": -76.954, "lon": 166.977, "width": 196, "size": 16, "focus": {"lat": -76.954, "lon": 166.977, "zoom": 12}},
+        {"name": "Röhrenende", "region": "sea", "kind": "landscape", "lat": 24.686952, "lon": 66.824341, "width": 107, "size": 17, "focus": {"lat": 24.733, "lon": 66.97, "zoom": 12}},
+        {"name": "Augustus Island", "region": "sea", "kind": "island", "lat": -15.146369, "lon": 124.3927, "width": 144, "size": 19, "focus": {"lat": -15.361, "lon": 124.551, "zoom": 12}},
+        {"name": "Adelee", "region": "sea", "kind": "island", "lat": -15.19, "lon": 124.37, "width": 68, "size": 18, "focus": {"lat": -15.295, "lon": 124.402, "zoom": 12}},
+        {"name": "Kerguelen", "region": "sea", "kind": "island", "lat": -49.355, "lon": 69.875, "width": 111, "size": 21, "focus": {"lat": -49.355, "lon": 69.875, "zoom": 12}},
         {"name": "Sylvaania", "region": "sylvaania", "kind": "region", "lat": 41.029284, "lon": -77.940576, "width": 149, "size": 26, "spacing": 1.5},
         {"name": "Alleghenys", "region": "sylvaania", "kind": "range", "lat": 40.805133, "lon": -78.813989, "width": 153, "size": 22, "spacing": 3, "angle": -47},
         {"name": "New Jersey", "region": "new-jersey", "kind": "region", "lat": 40.626371, "lon": -74.680425, "width": 109, "size": 19, "spacing": 0.3},
@@ -519,6 +600,26 @@
         {"name": "Kuba", "region": "world", "kind": "island", "lat": 21.54319, "lon": -79.65751, "width": 60, "size": 23}
     ],
     "9": [
+        {"name": "Midaa-See", "region": "sea", "kind": "sea", "lat": -35.665107, "lon": 22.114105, "width": 108, "size": 24, "alternatives": [
+            {"lat": -4.420352, "lon": 40.799103, "width": 104, "focus": {"lat": -4.068, "lon": 39.754, "zoom": 12}}
+        ]},
+        {"name": "Komoren", "region": "sea", "kind": "island", "lat": -11.918416, "lon": 44.169159, "width": 122, "size": 28, "focus": {"lat": -11.724, "lon": 43.315, "zoom": 12}, "scene": {"title": "Komoren", "body": "Die Inselgruppe hat vier Hauptinseln. Matt, Aruula und Yann überflogen die Komoren im August 2524 mit einer Roziere.", "source": "MX 224", "url": "https://de.maddraxikon.com/index.php?title=Komoren&oldid=124910"}},
+        {"name": "Kanal von Mosambik", "region": "sea", "kind": "sea", "lat": -12.570648, "lon": 43.735199, "width": 198, "size": 22},
+        {"name": "Chagos-Archipel", "region": "sea", "kind": "island", "lat": -6.754624, "lon": 72.243347, "width": 213, "size": 28, "focus": {"lat": -7.34, "lon": 72.425, "zoom": 12}, "scene": {"title": "Chagos-Archipel", "body": "Hier entstand 2522 der Wirbelsturm Leviathan. Zwei Tage später traf er die Gewässer vor Meelay und die Straße von Malakka.", "source": "MX 172", "url": "https://de.maddraxikon.com/index.php?title=Midaa-See&oldid=124900"}},
+        {"name": "Karimunjawa-Inseln", "region": "sea", "kind": "island", "lat": -5.681584, "lon": 110.386505, "width": 238, "size": 25, "focus": {"lat": -5.85, "lon": 110.44, "zoom": 10}, "scene": {"title": "Karimunjawa-Inseln", "body": "Das Maddraxikon zählt 27 Inseln zum Archipel. Die Mooken leben im Umfeld der Inseln auf ihren Kabaangs. Zur Bestattung gehen sie auf Karimun an Land.", "source": "MX 176", "url": "https://de.maddraxikon.com/index.php?title=Karimunjawa-Inseln&oldid=124919"}},
+        {"name": "Javasee", "region": "sea", "kind": "sea", "lat": -6.165132, "lon": 111.220093, "width": 69, "size": 22},
+        {"name": "Schelfland", "region": "sea", "kind": "island", "lat": -78.089796, "lon": 167.233887, "width": 123, "size": 25, "focus": {"lat": -78.095, "lon": 167.2, "zoom": 10}, "scene": {"title": "Schelfland", "body": "Vor der Küste liegen die drei Gründerinseln und die drei Inseln der Familie Rozhkoi. Tunnel verbinden die Höfe. Die Familien tauschen Bauholz, Nahrung und Werkzeuge.", "source": "MX 235", "url": "https://de.maddraxikon.com/index.php?title=Rozhkoi&oldid=124930"}},
+        {"name": "Fernish’gar’neh", "region": "sea", "kind": "island", "lat": -10.475, "lon": 105.634, "width": 143, "size": 19, "focus": {"lat": -10.475, "lon": 105.634, "zoom": 12}},
+        {"name": "Loaloa", "region": "sea", "kind": "island", "lat": -10.620118, "lon": 121.555481, "width": 78, "size": 21, "focus": {"lat": -10.6197, "lon": 121.5774, "zoom": 12}},
+        {"name": "Dentrillen", "region": "sea", "kind": "landscape", "lat": -67.29, "lon": 48.95, "width": 104, "size": 19, "focus": {"lat": -67.361, "lon": 48.956, "zoom": 12}},
+        {"name": "Eiswand", "region": "sea", "kind": "landscape", "lat": -66.183812, "lon": 110.788879, "width": 76, "size": 18, "focus": {"lat": -66.23, "lon": 110.79, "zoom": 12}},
+        {"name": "Insel der Schiffbrüchigen", "region": "sea", "kind": "island", "lat": -76.954, "lon": 166.977, "width": 196, "size": 16, "focus": {"lat": -76.954, "lon": 166.977, "zoom": 12}},
+        {"name": "Röhrenende", "region": "sea", "kind": "landscape", "lat": 24.71, "lon": 66.97, "width": 107, "size": 17, "focus": {"lat": 24.733, "lon": 66.97, "zoom": 12}},
+        {"name": "Augustus Island", "region": "sea", "kind": "island", "lat": -15.390136, "lon": 124.442139, "width": 144, "size": 19, "focus": {"lat": -15.361, "lon": 124.551, "zoom": 12}},
+        {"name": "Adelee", "region": "sea", "kind": "island", "lat": -15.19, "lon": 124.37, "width": 68, "size": 18, "focus": {"lat": -15.295, "lon": 124.402, "zoom": 12}},
+        {"name": "Kerguelen", "region": "sea", "kind": "island", "lat": -49.355, "lon": 69.875, "width": 111, "size": 21, "focus": {"lat": -49.355, "lon": 69.875, "zoom": 12}},
+        {"name": "Ashmore-Inseln", "region": "sea", "kind": "island", "lat": -12.232, "lon": 123.03, "width": 149, "size": 21, "focus": {"lat": -12.232, "lon": 123.03, "zoom": 12}},
+        {"name": "Pinang", "region": "sea", "kind": "island", "lat": 5.369929, "lon": 100.19151099999999, "width": 76, "size": 20, "focus": {"lat": 5.397, "lon": 100.238, "zoom": 12}},
         {"name": "Alleghenys", "region": "sylvaania", "kind": "range", "lat": 40.418238, "lon": -79.038521, "width": 160, "size": 23, "spacing": 3, "angle": -53},
         {"name": "Appalachen", "region": "sylvaania", "kind": "range", "lat": 40.893445, "lon": -76.696357, "width": 168, "size": 23, "spacing": 3, "angle": -27},
         {"name": "New Jersey", "region": "new-jersey", "kind": "region", "lat": 40.735383, "lon": -74.690076, "width": 125, "size": 22, "spacing": 0.3, "alternatives": [
@@ -627,6 +728,22 @@
         {"name": "Männerinsel", "region": "world", "kind": "island", "lat": 55.127, "lon": 14.95, "width": 138, "size": 23}
     ],
     "10": [
+        {"name": "Karimun", "region": "sea", "kind": "island", "lat": -5.759471, "lon": 110.429764, "width": 98, "size": 24, "focus": {"lat": -5.85, "lon": 110.44, "zoom": 12}, "scene": {"title": "Karimun", "body": "Nach dem Angriff auf ihr Schiff trafen Aruula und Yngve auf die Mooken. Karimun ist die Hauptinsel des Archipels.", "source": "MX 176", "url": "https://de.maddraxikon.com/index.php?title=Insel_der_Flederm%C3%A4use&oldid=122658"}},
+        {"name": "Javasee", "region": "sea", "kind": "sea", "lat": -5.973266, "lon": 110.837631, "width": 66, "size": 21},
+        {"name": "Ashmore-Inseln", "region": "sea", "kind": "island", "lat": -12.142047, "lon": 123.033829, "width": 180, "size": 24, "focus": {"lat": -12.232, "lon": 123.03, "zoom": 12}, "scene": {"title": "Vor der Nordwestküste", "body": "Ein flaches Riff umgibt die drei Ashmore-Inseln. Die Gruppe liegt zwischen Timor und der Nordwestküste Ausalas.", "source": "MX 232", "url": "https://de.maddraxikon.com/index.php?title=Ashmore-Inseln&oldid=124915"}},
+        {"name": "Barter", "region": "sea", "kind": "island", "lat": -78.04536, "lon": 166.685257, "width": 58, "size": 18, "focus": {"lat": -78.034, "lon": 166.85, "zoom": 12}, "scene": {"title": "Barter", "body": "Die hohen Felsen an der Bucht schützten das erste Lager der Siedler. Von hier gruben sie den ersten Tunnel nach Hergé.", "source": "MX 235", "url": "https://de.maddraxikon.com/index.php?title=Barter&oldid=124927"}},
+        {"name": "Hergé", "region": "sea", "kind": "island", "lat": -78.01688, "lon": 166.986008, "width": 54, "size": 18, "focus": {"lat": -78.034, "lon": 166.85, "zoom": 12}, "scene": {"title": "Hergé", "body": "Die zweite Gründerinsel war durch einen Tunnel mit Barter verbunden. Matt und Aruula gingen mehr als 20 Kilometer durch die Tunnel zum Ankerplatz vor Hergé. Dort wurde Biotief verladen.", "source": "MX 235", "url": "https://de.maddraxikon.com/index.php?title=Herg%C3%A9&oldid=124928"}},
+        {"name": "Prokofieff", "region": "sea", "kind": "island", "lat": -78.062699, "lon": 167.165909, "width": 88, "size": 18, "focus": {"lat": -78.061, "lon": 167.019, "zoom": 12}, "scene": {"title": "Prokofieff", "body": "Die Siedler erreichten zuerst Barter, dann Hergé und schließlich Prokofieff. Für ihre ersten Windfänge verwendeten sie Blechplatten der eigenen Schiffe.", "source": "MX 235", "url": "https://de.maddraxikon.com/index.php?title=Barter&oldid=124927"}},
+        {"name": "Renova", "region": "sea", "kind": "island", "lat": -78.143949, "lon": 167.271652, "width": 66, "size": 18, "focus": {"lat": -78.149, "lon": 167.481, "zoom": 12}, "scene": {"title": "Renova", "body": "Auf der Waldinsel wachsen Kiefern und Föhren. Die Familie Rozhkoi gewinnt hier Bauholz.", "source": "MX 235", "url": "https://de.maddraxikon.com/index.php?title=Renova&oldid=124929"}},
+        {"name": "Rozhkoi", "region": "sea", "kind": "island", "lat": -78.150154, "lon": 167.666473, "width": 73, "size": 18, "focus": {"lat": -78.149, "lon": 167.481, "zoom": 12}, "scene": {"title": "Rozhkoi", "body": "Auf dem höchsten Punkt steht eine Felsnadel über dem Brunnen. Das Tor liegt in einer Mulde. Der Wasserspeicher versorgt mehr als zehn Familien.", "source": "MX 235", "url": "https://de.maddraxikon.com/index.php?title=Rozhkoi&oldid=124930"}},
+        {"name": "Kerguelen", "region": "sea", "kind": "island", "lat": -49.355, "lon": 69.875, "width": 118, "size": 22, "focus": {"lat": -49.355, "lon": 69.875, "zoom": 12}},
+        {"name": "Loaloa", "region": "sea", "kind": "island", "lat": -10.6197, "lon": 121.5774, "width": 83, "size": 23, "focus": {"lat": -10.6197, "lon": 121.5774, "zoom": 12}},
+        {"name": "Fernish’gar’neh", "region": "sea", "kind": "island", "lat": -10.475, "lon": 105.634, "width": 146, "size": 20, "focus": {"lat": -10.475, "lon": 105.634, "zoom": 12}},
+        {"name": "Chagos-Archipel", "region": "sea", "kind": "island", "lat": -7.34, "lon": 72.425, "width": 166, "size": 21, "focus": {"lat": -7.34, "lon": 72.425, "zoom": 12}},
+        {"name": "Malediven", "region": "sea", "kind": "sea", "lat": 4.17, "lon": 73.516, "width": 118, "size": 22, "focus": {"lat": 4.17, "lon": 73.516, "zoom": 12}},
+        {"name": "Augustus Island", "region": "sea", "kind": "island", "lat": -15.388812, "lon": 124.554749, "width": 157, "size": 20, "focus": {"lat": -15.361, "lon": 124.551, "zoom": 12}},
+        {"name": "Adelee", "region": "sea", "kind": "island", "lat": -15.246, "lon": 124.388, "width": 72, "size": 21, "focus": {"lat": -15.295, "lon": 124.402, "zoom": 12}},
+        {"name": "Komoren", "region": "sea", "kind": "island", "lat": -11.724, "lon": 43.315, "width": 93, "size": 20, "focus": {"lat": -11.724, "lon": 43.315, "zoom": 12}},
         {"name": "Alleghenys", "region": "sylvaania", "kind": "range", "lat": 40.637527, "lon": -78.724696, "width": 181, "size": 26, "spacing": 3, "angle": -49, "alternatives": [{"lat": 40.150426, "lon": -78.257774, "width": 160, "size": 23, "angle": -29}]},
         {"name": "Appalachen", "region": "sylvaania", "kind": "range", "lat": 40.539564, "lon": -79.463119, "width": 154, "size": 21, "spacing": 3, "angle": -52},
         {"name": "Delaware River", "region": "new-jersey", "kind": "sea", "lat": 41.044862, "lon": -75.17371, "width": 156, "size": 21, "avoidRoutes": true},
@@ -745,6 +862,23 @@
         {"name": "Eisiger Sund", "region": "sveedi", "kind": "sea", "lat": 56.10958, "lon": 15.78461, "width": 145, "size": 27}
     ],
     "11": [
+        {"name": "Karimun", "region": "sea", "kind": "island", "lat": -5.776551, "lon": 110.379982, "width": 98, "size": 24, "focus": {"lat": -5.85, "lon": 110.44, "zoom": 12}, "scene": {"title": "Karimun", "body": "Die Mooken begraben ihre Toten am Aypayat. Am Strand fingen sie 2522 drei Hydriten. Unter dem alten Bunker drang Wasser in das Höhlensystem ein.", "source": "MX 176", "url": "https://de.maddraxikon.com/index.php?title=Karimun&oldid=124918"}},
+        {"name": "Ashmore-Inseln", "region": "sea", "kind": "island", "lat": -12.13567, "lon": 123.017693, "width": 180, "size": 24, "focus": {"lat": -12.232, "lon": 123.03, "zoom": 12}, "scene": {"title": "Drei Eilande", "body": "Ein Signal aus einem Flugzeugwrack führte Überlebende der USS HOPE zu den Inseln. Ihr Kutter havarierte am Riff. Sie fanden im alten Schutzraum Zuflucht.", "source": "MX 232", "url": "https://de.maddraxikon.com/index.php?title=Ashmore-Inseln&oldid=124915"}},
+        {"name": "Barter", "region": "sea", "kind": "island", "lat": -78.046284, "lon": 166.687317, "width": 63, "size": 20, "focus": {"lat": -78.034, "lon": 166.85, "zoom": 12}, "scene": {"title": "Barter", "body": "Die hohen Felsen an der Bucht schützten das erste Lager der Siedler. Von hier gruben sie den ersten Tunnel nach Hergé.", "source": "MX 235", "url": "https://de.maddraxikon.com/index.php?title=Barter&oldid=124927"}},
+        {"name": "Hergé", "region": "sea", "kind": "island", "lat": -78.016453, "lon": 166.905327, "width": 56, "size": 19, "focus": {"lat": -78.034, "lon": 166.85, "zoom": 12}, "scene": {"title": "Hergé", "body": "Die zweite Gründerinsel war durch einen Tunnel mit Barter verbunden. Matt und Aruula gingen mehr als 20 Kilometer durch die Tunnel zum Ankerplatz vor Hergé. Dort wurde Biotief verladen.", "source": "MX 235", "url": "https://de.maddraxikon.com/index.php?title=Herg%C3%A9&oldid=124928"}},
+        {"name": "Prokofieff", "region": "sea", "kind": "island", "lat": -78.061847, "lon": 167.022057, "width": 92, "size": 19, "focus": {"lat": -78.061, "lon": 167.019, "zoom": 12}, "scene": {"title": "Prokofieff", "body": "Die Siedler erreichten zuerst Barter, dann Hergé und schließlich Prokofieff. Für ihre ersten Windfänge verwendeten sie Blechplatten der eigenen Schiffe.", "source": "MX 235", "url": "https://de.maddraxikon.com/index.php?title=Barter&oldid=124927"}},
+        {"name": "Aypayat-Berg", "region": "sea", "kind": "peak", "lat": -5.852778, "lon": 110.443333, "width": 116, "size": 17, "volcano": true, "scene": {"title": "Am Aypayat-Berg", "body": "Fünf markierte Gänge führen in die Flanken des heiligen Berges. Die Mooken bestatten ihre Toten in seiner Nähe.", "source": "MX 176", "url": "https://de.maddraxikon.com/index.php?title=Aypayat-Berg&oldid=124920"}},
+        {"name": "Flaches Riff", "region": "sea", "kind": "landscape", "lat": -12.106466, "lon": 122.903366, "width": 111, "size": 16},
+        {"name": "Kerguelen", "region": "sea", "kind": "island", "lat": -49.355, "lon": 69.875, "width": 118, "size": 22, "focus": {"lat": -49.355, "lon": 69.875, "zoom": 12}},
+        {"name": "Loaloa", "region": "sea", "kind": "island", "lat": -10.6197, "lon": 121.5774, "width": 83, "size": 23, "focus": {"lat": -10.6197, "lon": 121.5774, "zoom": 12}},
+        {"name": "Fernish’gar’neh", "region": "sea", "kind": "island", "lat": -10.475, "lon": 105.634, "width": 146, "size": 20, "focus": {"lat": -10.475, "lon": 105.634, "zoom": 12}},
+        {"name": "Chagos-Archipel", "region": "sea", "kind": "island", "lat": -7.34, "lon": 72.425, "width": 166, "size": 21, "focus": {"lat": -7.34, "lon": 72.425, "zoom": 12}},
+        {"name": "Malediven", "region": "sea", "kind": "sea", "lat": 4.17, "lon": 73.516, "width": 118, "size": 22, "focus": {"lat": 4.17, "lon": 73.516, "zoom": 12}},
+        {"name": "Augustus Island", "region": "sea", "kind": "island", "lat": -15.365, "lon": 124.59, "width": 157, "size": 20, "focus": {"lat": -15.361, "lon": 124.551, "zoom": 12}},
+        {"name": "Adelee", "region": "sea", "kind": "island", "lat": -15.246, "lon": 124.388, "width": 72, "size": 21, "focus": {"lat": -15.295, "lon": 124.402, "zoom": 12}},
+        {"name": "Komoren", "region": "sea", "kind": "island", "lat": -11.724, "lon": 43.315, "width": 93, "size": 20, "focus": {"lat": -11.724, "lon": 43.315, "zoom": 12}},
+        {"name": "Renova", "region": "sea", "kind": "island", "lat": -78.144, "lon": 167.38, "width": 71, "size": 18, "focus": {"lat": -78.149, "lon": 167.481, "zoom": 12}},
+        {"name": "Rozhkoi", "region": "sea", "kind": "island", "lat": -78.149, "lon": 167.52, "width": 82, "size": 19, "focus": {"lat": -78.149, "lon": 167.481, "zoom": 12}},
         {"name": "Delaware River", "region": "new-jersey", "kind": "sea", "lat": 39.878391, "lon": -75.216218, "width": 163, "size": 22, "avoidRoutes": true},
         {"name": "Arthur Kill", "region": "new-jersey", "kind": "sea", "lat": 40.582181, "lon": -74.219221, "width": 117, "size": 20, "avoidRoutes": true},
         {"name": "Raritan River", "region": "new-jersey", "kind": "sea", "lat": 40.483286, "lon": -74.364446, "width": 120, "size": 20, "avoidRoutes": true},
@@ -848,6 +982,68 @@
         {"name": "Marsh Island", "region": "world", "kind": "island", "lat": 29.58615, "lon": -91.82773, "width": 141, "size": 23}
     ],
     "12": [
+        {"name": "Midaa-See", "region": "sea", "kind": "sea", "lat": -0.391385, "lon": 42.651157, "width": 104, "size": 24, "scene": {"title": "Der Brand der SCHELM", "body": "Ende 2523 brannte die SCHELM vor der Küste Afras.", "source": "MX 204", "url": "https://de.maddraxikon.com/index.php?title=Somaali&oldid=108149"}, "alternatives": [
+            {"lat": -4.581901, "lon": 55.365772},
+            {"lat": -20.876135, "lon": 55.519581, "width": 112, "size": 25},
+            {"lat": 4.210492, "lon": 73.609943},
+            {"lat": -25.522924, "lon": 113.414612, "width": 117, "size": 27, "scene": {"title": "Am Ende der Floßfahrt", "body": "Eine Transportqualle schleppte die Überlebenden von den Ashmore-Inseln auf einem Floß bis zur Küste.", "source": "MX 232 · 233", "url": "https://de.maddraxikon.com/index.php?title=Ashmore-Inseln&oldid=124915"}},
+            {"lat": 6.872745, "lon": 79.744778, "width": 108},
+            {"lat": 5.582159, "lon": 95.151901, "width": 117, "size": 27},
+            {"lat": -31.955512, "lon": 115.678654, "width": 108},
+            {"lat": -3.263919, "lon": 40.233822}
+        ]},
+        {"name": "Kanal von Mosambik", "region": "sea", "kind": "sea", "lat": -11.738807, "lon": 43.186054, "width": 190, "size": 21},
+        {"name": "Chagos-Archipel", "region": "sea", "kind": "island", "lat": -7.319222, "lon": 72.360935, "width": 170, "size": 22, "scene": {"title": "Eine Lagune im Süden", "body": "Über dem flachen Riff bleiben bei höherem Wasserstand schmale Landstreifen. Die Inselreste liegen am südlichen Ende des Chagos-Archipels.", "source": "MX 172", "url": "https://de.maddraxikon.com/index.php?title=Midaa-See&oldid=124900", "profile": {"km": 44, "depths": [1219, 1206, 1199, 1198, 1198, 1201, 1214, 1227, 1209, 1186, 1182, 1172, 1136, 1101, 1062, 1003, 878, 736, 613, 516, 424, 299, 219, 136, 26, 21, 17, 12, 11, 4, 11, 19, 71, 191, 347, 480, 576, 661, 804, 981, 1113, 1263, 1506, 1840, 2126, 2192, 2225, 2284], "centerDepth": 70, "caption": "Ein flacher Riffsaum umschließt die Lagune."}}},
+        {"name": "Hormus", "region": "sea", "kind": "island", "lat": 27.065699, "lon": 56.455135, "width": 82, "size": 21, "scene": {"title": "Hormus", "body": "Die Insel liegt am Ausgang des Persischen Golfs. Die Geschichte um Tom Ericson und das Portal spielt in einer anderen Welt.", "source": "JdA 12", "url": "https://de.maddraxikon.com/index.php?title=Die_Nadel_der_G%C3%B6tter&oldid=122462"}},
+        {"name": "Arabisches Meer", "region": "sea", "kind": "sea", "lat": 24.68898, "lon": 67.043209, "width": 164, "size": 24},
+        {"name": "Straße von Malakka", "region": "sea", "kind": "sea", "lat": 5.384627, "lon": 100.135231, "width": 185, "size": 22, "scene": {"title": "Straße von Malakka", "body": "Nach dem Wirbelsturm Leviathan im August 2522 wagten sich wochenlang selbst die Freibeuter kaum hierher.", "source": "MX 172", "url": "https://de.maddraxikon.com/index.php?title=Stra%C3%9Fe_von_Malakka&oldid=124908"}},
+        {"name": "Fernish’gar’neh", "region": "sea", "kind": "island", "lat": -10.468906, "lon": 105.636635, "width": 165, "size": 24, "scene": {"title": "Fernish’gar’neh", "body": "Die Hydriten nennen die Weihnachtsinsel Fernish’gar’neh. In der Nähe verläuft ein Röhrensystem durch die Enge von Kan’rah.", "source": "MX 316", "url": "https://de.maddraxikon.com/index.php?title=Fernish%27gar%27neh&oldid=124831"}},
+        {"name": "Loaloa", "region": "sea", "kind": "island", "lat": -10.614212, "lon": 121.57402, "width": 65, "size": 20, "scene": {"title": "Loaloa", "body": "Rulfan und Victorius landeten 2523 mit der PARIS, um Wasser und Holz aufzunehmen. In einer Schenke tranken sie Grindrim. Die Brennerei lag auf Adelee.", "source": "MX 188", "url": "https://de.maddraxikon.com/index.php?title=Der_lebende_Nebel&oldid=122392"}},
+        {"name": "Ashmore-Inseln", "region": "sea", "kind": "island", "lat": -12.198764, "lon": 123.027306, "width": 173, "size": 24, "scene": {"title": "Die Ashmore-Inseln", "body": "Drei Eilande liegen auf einem flachen Riff. Bei der ehemaligen Siedlung stehen rostige Bohrtürme. Auch die Höhlen, der Schutzraum und das Flugzeugwrack gehören zu den Inseln.", "source": "MX 232", "url": "https://de.maddraxikon.com/index.php?title=Ashmore-Inseln&oldid=124915", "profile": {"km": 43, "depths": [35, 33, 31, 29, 26, 25, 22, 20, 16, 5, 3, 6, 7, 8, 7, 6, 5, 6, 7, 9, 11, 13, 15, 14, 13, 12, 11, 12, 14, 15, 15, 14, 12, 9, 7, 5, 5, 6, 3, 4, 11, 28, 31, 36, 41, 42, 43, 44], "centerDepth": 13, "caption": "Das Riff erhebt sich über den umgebenden Meeresboden."}}},
+        {"name": "Augustus Island", "region": "sea", "kind": "island", "lat": -15.366964, "lon": 124.563847, "width": 172, "size": 24, "scene": {"title": "Augustus Island", "body": "Die Flutwelle fegte die Insel leer. Im windgeschützten Tal wachsen Gräser und Kräuter. Hier gewöhnten sich Clarice und Vogler 2523 an das Leben auf der Erde.", "source": "MX 177 · 184", "url": "https://de.maddraxikon.com/index.php?title=Augustus_Island&oldid=124826"}, "alternatives": [
+            {"lat": -15.346107, "lon": 124.545135, "width": 127, "size": 16}
+        ]},
+        {"name": "Adelee", "region": "sea", "kind": "island", "lat": -15.283357, "lon": 124.402657, "width": 61, "size": 18, "scene": {"title": "Adelee", "body": "Der Wald reicht direkt bis ins Wasser. Ein Bach fließt vom Inselinneren in eine verborgene Bucht. Die Salehs unterhielten auf der Insel eine Brennerei und einen Tempel.", "source": "MX 188", "url": "https://de.maddraxikon.com/index.php?title=Adelee&oldid=124926"}, "alternatives": [
+            {"lat": -15.295445, "lon": 124.401283, "width": 75, "size": 24}
+        ]},
+        {"name": "Kerguelen", "region": "sea", "kind": "island", "lat": -49.335638, "lon": 69.81966, "width": 112, "size": 24, "scene": {"title": "Der neue Südpol", "body": "Die verschobene Erdachse rückt die Kerguelen in die Nähe des Südpols. Laut den Aufzeichnungen der Raumstation wuchs hier binnen weniger Jahrzehnte ein Eispanzer.", "source": "MX 235", "url": "https://de.maddraxikon.com/index.php?title=Kerguelen&oldid=124911"}},
+        {"name": "Südpolarmeer", "region": "sea", "kind": "sea", "lat": -67.3349, "lon": 48.891048, "width": 142, "size": 24, "alternatives": [
+            {"lat": -66.19878, "lon": 110.709915, "width": 147, "size": 25},
+            {"lat": -76.957932, "lon": 166.846962, "width": 131, "size": 22}
+        ]},
+        {"name": "Barter", "region": "sea", "kind": "island", "lat": -78.048097, "lon": 166.771774, "width": 75, "size": 24, "scene": {"title": "Barter", "body": "Die hohen Felsen an der Bucht schützten das erste Lager der Siedler. Von hier gruben sie den ersten Tunnel nach Hergé.", "source": "MX 235", "url": "https://de.maddraxikon.com/index.php?title=Barter&oldid=124927"}},
+        {"name": "Hergé", "region": "sea", "kind": "island", "lat": -78.016417, "lon": 166.90464, "width": 69, "size": 24, "scene": {"title": "Hergé", "body": "Die zweite Gründerinsel war durch einen Tunnel mit Barter verbunden. Matt und Aruula gingen mehr als 20 Kilometer durch die Tunnel zum Ankerplatz vor Hergé. Dort wurde Biotief verladen.", "source": "MX 235", "url": "https://de.maddraxikon.com/index.php?title=Herg%C3%A9&oldid=124928"}},
+        {"name": "Renova", "region": "sea", "kind": "island", "lat": -78.147052, "lon": 167.372932, "width": 81, "size": 24, "scene": {"title": "Renova", "body": "Auf der Waldinsel wachsen Kiefern und Föhren. Die Familie Rozhkoi gewinnt hier Bauholz.", "source": "MX 235", "url": "https://de.maddraxikon.com/index.php?title=Renova&oldid=124929"}},
+        {"name": "Rozhkoi", "region": "sea", "kind": "island", "lat": -78.154525, "lon": 167.524509, "width": 90, "size": 24, "scene": {"title": "Rozhkoi", "body": "Auf dem höchsten Punkt steht eine Felsnadel über dem Brunnen. Das Tor liegt in einer Mulde. Der Wasserspeicher versorgt mehr als zehn Familien.", "source": "MX 235", "url": "https://de.maddraxikon.com/index.php?title=Rozhkoi&oldid=124930"}},
+        {"name": "Ross-Meer", "region": "sea", "kind": "sea", "lat": -77.879859, "lon": 166.216965, "width": 105, "size": 24},
+        {"name": "Aypayat-Berg", "region": "sea", "kind": "peak", "lat": -5.852778, "lon": 110.443333, "width": 116, "size": 17, "volcano": true, "scene": {"title": "Am Aypayat-Berg", "body": "Fünf markierte Gänge führen in die Flanken des heiligen Berges. Die Mooken bestatten ihre Toten in seiner Nähe.", "source": "MX 176", "url": "https://de.maddraxikon.com/index.php?title=Aypayat-Berg&oldid=124920"}},
+        {"name": "Anleger", "region": "sea", "kind": "landscape", "lat": -2.898467, "lon": 40.154343, "width": 68, "size": 16, "place": "Samarco"},
+        {"name": "Zwei Kuppeln", "region": "sea", "kind": "landscape", "lat": -4.030714, "lon": 39.765358, "width": 111, "size": 16, "place": "Basis vor Mombassa"},
+        {"name": "Überspültes Riff", "region": "sea", "kind": "landscape", "lat": 4.223161, "lon": 73.359833, "width": 145, "size": 16},
+        {"name": "Röhrenende", "region": "sea", "kind": "landscape", "lat": 24.764602, "lon": 66.910172, "width": 94, "size": 16, "scene": {"title": "Ende der Transportröhre", "body": "Eine Transportröhre der Hydriten endet vor dieser Küste. Quart’ol und Baki’pas gelangten auf diesem Weg 2522 an Land.", "source": "MX 166", "url": "https://de.maddraxikon.com/index.php?title=Midaa-See&oldid=124900", "profile": {"km": 40, "depths": [37, 36, 35, 33, 31, 29, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 27, 26, 25, 25, 24, 22, 20, 19, 18, 18, 17, 16, 15, 14, 14, 13, 12, 11, 10, 9, 9, 9, 9, 9, 11, 16, 16, 19, 11, 6, 12, 15], "centerDepth": 18, "caption": "Der Meeresboden steigt nach Osten an."}}},
+        {"name": "Lagune", "region": "sea", "kind": "landscape", "lat": -7.28585, "lon": 72.362823, "width": 60, "size": 16},
+        {"name": "Fünf Gänge", "region": "sea", "kind": "landscape", "lat": -5.794313, "lon": 110.402641, "width": 94, "size": 16},
+        {"name": "Ufer", "region": "sea", "kind": "landscape", "lat": -10.656222, "lon": 121.497459, "width": 43, "size": 16},
+        {"name": "Mittlere Insel", "region": "sea", "kind": "landscape", "lat": -12.269225, "lon": 123.015976, "width": 128, "size": 16},
+        {"name": "Östliche Insel", "region": "sea", "kind": "landscape", "lat": -12.285327, "lon": 123.105583, "width": 128, "size": 16},
+        {"name": "Riffsaum", "region": "sea", "kind": "landscape", "lat": -12.182656, "lon": 122.903023, "width": 77, "size": 16},
+        {"name": "Verborgene Bucht", "region": "sea", "kind": "landscape", "lat": -15.248746, "lon": 124.345665, "width": 145, "size": 16},
+        {"name": "Gras- und Kräutertal", "region": "sea", "kind": "landscape", "lat": -15.400066, "lon": 124.469948, "width": 179, "size": 16},
+        {"name": "Dentrillen", "region": "sea", "kind": "landscape", "lat": -67.358504, "lon": 48.867531, "width": 94, "size": 16, "scene": {"title": "Dentrillen vor Enderbyland", "body": "Aruula sah 2528 aus dem Luftschiff einen grünen Streifen. Im Wasser stehen rotbraune Bäume mit gemeinsamem Bewusstsein. Am Ufer wachsen violette Pflanzen.", "source": "MX 314", "url": "https://de.maddraxikon.com/index.php?title=Dentrillen&oldid=101592", "profile": {"km": 17, "depths": [69, 66, 67, 59, 52, 68, 55, 43, 53, 70, 59, 70, 68, 61, 71, 62, 60, 65, 61, 63, 54, 48, 57, 55, 60, 67, 61, 50, 32, 32, 49, 55, 42, 35, 36, 38, 30, 20, 18, 20, 18, 22, 26, 19, 19, 18, 15, 17], "centerDepth": 56, "caption": "Dentrillen bilden einen bewachsenen Saum vor der Küste."}}},
+        {"name": "Eiswand", "region": "sea", "kind": "landscape", "lat": -66.206399, "lon": 110.722275, "width": 68, "size": 16, "scene": {"title": "An der Eiswand", "body": "Im Wilkesland liegt noch ewiges Eis. Vor der Antakis traf Matt 2525 auf eine rund 30 Meter hohe Eiswand. Die Schelfkante liegt etwa 50 Meter unter Wasser.", "source": "MX 235", "url": "https://de.maddraxikon.com/index.php?title=Antakis&oldid=124311"}},
+        {"name": "Insel der Schiffbrüchigen", "region": "sea", "kind": "landscape", "lat": -76.948166, "lon": 166.91391, "width": 221, "size": 16, "scene": {"title": "Die Insel der Schiffbrüchigen", "body": "2528 retteten sich Überlebende der MISS DAISE in eine Hütte. Grao’sil’aana kehrte später mit Gal’hal’ira zurück und befreite Kir’iye aus dem Eis.", "source": "MX 361", "url": "https://de.maddraxikon.com/index.php?title=Unter_dem_Eis&oldid=122721"}},
+        {"name": "Felsnadel", "region": "sea", "kind": "landscape", "lat": -78.139645, "lon": 167.470436, "width": 85, "size": 16},
+        {"name": "Brunnen und Tor", "region": "sea", "kind": "landscape", "lat": -78.158541, "lon": 167.431641, "width": 136, "size": 16},
+        {"name": "Geschützte Bucht", "region": "sea", "kind": "landscape", "lat": -78.027069, "lon": 166.725769, "width": 145, "size": 16},
+        {"name": "Naturhafen", "region": "sea", "kind": "landscape", "lat": -77.870015, "lon": 166.163063, "width": 94, "size": 16, "scene": {"title": "Naturhafen", "body": "Die breite Bucht öffnet sich zum Ross-Meer. Hierhin führte die Fahrt der WELLENSPRINGER.", "source": "MX 236 · 325", "url": "https://de.maddraxikon.com/index.php?title=Lanschie&oldid=107570"}},
+        {"name": "Eispanzer", "region": "sea", "kind": "landscape", "lat": -49.330045, "lon": 69.823608, "width": 85, "size": 16},
+        {"name": "Pinang", "region": "sea", "kind": "island", "lat": 5.382, "lon": 100.231, "width": 90, "size": 22, "scene": {"title": "Vor Pinang", "body": "2522 sank in der Nähe der Schoner mit Aruula, Yngve und zwanzig Telepathen.", "source": "MX 172", "url": "https://de.maddraxikon.com/index.php?title=Stra%C3%9Fe_von_Malakka&oldid=124908"}},
+        {"name": "Malediven", "region": "sea", "kind": "sea", "lat": 4.201, "lon": 73.505, "width": 124, "size": 22, "scene": {"title": "Untergegangene Malediven", "body": "2522 trieben Matt, Clarice und Vogler über den früheren Malediven. Matt beschrieb die Inseln als überspült. Das Riff bleibt unter Wasser sichtbar.", "source": "MX 177", "url": "https://de.maddraxikon.com/index.php?title=Midaa-See&oldid=124900", "profile": {"km": 44, "depths": [311, 318, 326, 331, 329, 318, 247, 204, 233, 280, 301, 255, 199, 174, 159, 141, 136, 129, 173, 183, 23, 15, 50, 63, 33, 34, 147, 437, 820, 1117, 1415, 1611, 1719, 1804, 1861, 1896, 1961, 2068, 2152, 2218, 2245, 2249, 2245, 2244, 2248, 2258, 2271, 2284], "centerDepth": 56, "caption": "Die Riffkronen bleiben unter der Wasserlinie."}}},
+        {"name": "Prokofieff", "region": "sea", "kind": "island", "lat": -78.061, "lon": 167.019, "width": 104, "size": 21, "scene": {"title": "Prokofieff", "body": "Die Siedler erreichten zuerst Barter, dann Hergé und schließlich Prokofieff. Für ihre ersten Windfänge verwendeten sie Blechplatten der eigenen Schiffe.", "source": "MX 235", "url": "https://de.maddraxikon.com/index.php?title=Barter&oldid=124927"}},
+        {"name": "Wyludas Festung", "region": "world", "kind": "landscape", "lat": -14.258, "lon": 49.996, "width": 177, "size": 20, "scene": {"title": "Wyludas Festung", "body": "Die Festung lag zwischen dem Gebirge und der Küste am Sambayafluss. Prinz Maometh belagerte sie 2524. Der Turm in Ansiraana ist ein anderer Schauplatz.", "source": "MX 215 · 224", "url": "https://de.maddraxikon.com/index.php?title=Madga&oldid=124909"}},
+        {"name": "Tempel von Borabundu", "region": "world", "kind": "landscape", "lat": -7.6079, "lon": 110.2038, "width": 206, "size": 19, "scene": {"title": "Tempel von Borabundu", "body": "Daa’tan fand 2522 das Schwert Nuntimor im Tempel mit den gefluteten Gewölben.", "source": "MX 178", "url": "https://de.maddraxikon.com/index.php?title=Java&oldid=124917"}},
+        {"name": "Srila", "region": "world", "kind": "island", "lat": 6.92, "lon": 79.897, "width": 89, "size": 22, "scene": {"title": "Srila", "body": "Die Insel war früher unter dem Namen Sri Lanka bekannt. Frauen von hier suchten den Hilar Swamui in Kovlam auf.", "source": "MX 225", "url": "https://de.maddraxikon.com/index.php?title=Srila&oldid=124913"}},
+        {"name": "Sumra", "region": "world", "kind": "island", "lat": 5.526, "lon": 95.322, "width": 86, "size": 22, "scene": {"title": "Sumra", "body": "Der Wirbelsturm Leviathan traf 2522 mehrere Häfen der Westküste. Freibeuter von Sumra kreuzten in der Straße von Malakka.", "source": "MX 172 · 178", "url": "https://de.maddraxikon.com/index.php?title=Sumra&oldid=124914"}},
         {"name": "Eriesee", "region": "sylvaania", "kind": "sea", "lat": 42.167197, "lon": -80.161349, "width": 98, "size": 26, "avoidRoutes": true},
         {"name": "Delaware River", "region": "new-jersey", "kind": "sea", "lat": 39.91884, "lon": -75.154182, "width": 156, "size": 21, "avoidRoutes": true},
         {"name": "Arthur Kill", "region": "new-jersey", "kind": "sea", "lat": 40.568011, "lon": -74.220175, "width": 111, "size": 19, "avoidRoutes": true},

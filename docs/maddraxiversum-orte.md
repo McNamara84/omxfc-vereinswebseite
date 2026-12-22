@@ -1,12 +1,12 @@
 # Orte auf der Maddraxiversum-Karte
 
-Der [Ortskatalog](../resources/maps/maddraxiversum/places.json) enthält 233 Orte für das Kartenjahr 2556. Zu den 22 Orten in Ittalya, fünf in Suizza, 55 in Doyzland, vier in Beljeq, 17 in Fraace und 46 in Britana kommen 36 Orte in der [Alanta-See und ihren Randmeeren](plans/maddraxiversum-alanta-see-2556.md), zwölf in [Sveedi und auf den Dreizehn Inseln](plans/maddraxiversum-sveedi-2556.md), drei auf [Thul’Izela](plans/maddraxiversum-thul-izela-2556.md), sieben in [New York](plans/maddraxiversum-new-york-2556.md), drei in [New Jersey](plans/maddraxiversum-new-jersey-2556.md), zwölf in [Sylvaania](plans/maddraxiversum-sylvaania-2556.md), vier im [Nordmeer](plans/maddraxiversum-nordmeer-2556.md) und sieben in der [Pazifa-See](plans/maddraxiversum-pazifa-2556.md). Die Zeichen folgen dem [freigegebenen Entwurf für Ittalya](https://www.figma.com/design/6Tau95fWdKDKxEzYjIWRUk/?node-id=330-205). Jedes Ortsblatt verweist auf eine feste Artikelfassung des Maddraxikons und nennt die Romanstellen oder den Kartenbeleg.
+Der [Ortskatalog](../resources/maps/maddraxiversum/places.json) enthält 245 Orte für das Kartenjahr 2556. Zu den 22 Orten in Ittalya, fünf in Suizza, 55 in Doyzland, vier in Beljeq, 17 in Fraace und 46 in Britana kommen 36 Orte in der [Alanta-See und ihren Randmeeren](plans/maddraxiversum-alanta-see-2556.md), zwölf in [Sveedi und auf den Dreizehn Inseln](plans/maddraxiversum-sveedi-2556.md), drei auf [Thul’Izela](plans/maddraxiversum-thul-izela-2556.md), sieben in [New York](plans/maddraxiversum-new-york-2556.md), drei in [New Jersey](plans/maddraxiversum-new-jersey-2556.md), zwölf in [Sylvaania](plans/maddraxiversum-sylvaania-2556.md), vier im [Nordmeer](plans/maddraxiversum-nordmeer-2556.md), sieben in der [Pazifa-See](plans/maddraxiversum-pazifa-2556.md) und zwölf an der [Midaa-See und am Südpolarmeer](plans/maddraxiversum-midaa-2556.md). Die Zeichen folgen dem [freigegebenen Entwurf für Ittalya](https://www.figma.com/design/6Tau95fWdKDKxEzYjIWRUk/?node-id=330-205). Jedes Ortsblatt verweist auf eine feste Artikelfassung des Maddraxikons und nennt die Romanstellen oder den Kartenbeleg.
 
 ## Persönlicher Kartennebel
 
-Jeder Ort gehört über `region` zu einem Land, zum Meer (`sea`) oder zur vollständigen Weltansicht (`world`). Der [Grundzugang](maddraxiversum-laender.md) zeigt 45 Orte. 22 liegen in Ittalya, 17 unter Wasser und drei auf den Inseln des Nordmeers. Hinzu kommen Honuulu, Sisco South und der Bunker der Keloids. Die 24 weiteren Orte der Meereskarte, darunter Amerdaam und die Landorte in Danmaak, bleiben auch mit allen zehn Ländern verdeckt. Mit Sveedi allein sind 57 Orte zugänglich, mit allen zehn Ländern 209.
+Jeder Ort gehört über `region` zu einem Land, zum Meer (`sea`) oder zur vollständigen Weltansicht (`world`). Der [Grundzugang](maddraxiversum-laender.md) zeigt 52 Orte. 22 liegen in Ittalya, 20 unter Wasser und drei auf den Inseln des Nordmeers. Hinzu kommen Honuulu, Sisco South, der Bunker der Keloids, Samarco und drei Bunker in der Midaa-See. Die 29 weiteren Orte der Meereskarte, darunter Amerdaam und die Landorte in Danmaak, bleiben auch mit allen zehn Ländern verdeckt. Mit Sveedi allein sind 64 Orte zugänglich, mit allen zehn Ländern 216.
 
-Für die Freigabe müssen die Zuordnung und der Anker passen. Der Server filtert auch `nearby` und verwendet bei Bedarf eine Kurzfassung aus `fogText`, solange die dort unter `requires` genannte Region fehlt. Wiki-Städte werden über Namen, Aliasse und Koordinaten geprüft. Eine unbekannte Stadt auf einer Wasserfläche erhält dadurch keine Freigabe. Admins können nach dem Grundkauf alle 233 Ortsblätter ohne Nebel sehen.
+Für die Freigabe müssen die Zuordnung und der Anker passen. Der Server filtert auch `nearby` und verwendet bei Bedarf eine Kurzfassung aus `fogText`, solange die dort unter `requires` genannte Region fehlt. Wiki-Städte werden über Namen, Aliasse und Koordinaten geprüft. Eine unbekannte Stadt auf einer Wasserfläche erhält dadurch keine Freigabe. Admins können nach dem Grundkauf alle 245 Ortsblätter ohne Nebel sehen.
 
 ## Kartenebenen
 
@@ -220,6 +220,12 @@ Alle sieben Ortsblätter der [Pazifa-See](plans/maddraxiversum-pazifa-2556.md) g
 Die Stadt und die Forschungsstation lassen sich unabhängig schalten. Dasselbe gilt für Sub’Sisco und Sisco South. Die Namen folgen **Beschriftungen**. Bei aktiviertem Nebel ist die Fläche von Sisco South zu klein für den Schriftzug. Das Ortszeichen bleibt bedienbar.
 
 In diesen Ortsblättern kennzeichnet `depthProfiles[zoom].caption` einen auf den jeweiligen Kartenausschnitt bezogenen Schnitt durch den Meeresboden. Die farbige Säule zeigt die Tiefe in der Mitte des Schnitts. Bei Torkur liegt die Mitte immer am Ortsanker.
+
+## Midaa-See und Südpolarmeer
+
+Die [neuen Ortsblätter](plans/maddraxiversum-midaa-2556.md) nutzen die bestehenden Schalter. Ab Z7 stehen Orbargol und Arkta bei den Hydritenstädten und die Basis vor Mombassa bei den Stationen. Samarco hat als künstliche Insel ein Wasserstadtzeichen. Ab Z12 schaltet **Bunker** den Bunker von Singapur, den Bunker der Alten auf Karimun und den Schutzraum auf den Ashmore-Inseln. Die Landorte Ansiraana, Kisaayo, Lanschie, Malindi und Perth gehören zur Weltansicht.
+
+`diagram` wählt eine der drei Skizzen für Z12 aus. Die Schaltfläche im Ortsblatt führt zur Detailstufe. Die Skizze verschwindet beim Herauszoomen. Ihr Alternativtext beschreibt die räumliche Anordnung. In den Tiefenprofilen gibt `centerDepth` den einzelnen Messwert in der Schnittmitte an. Die benachbarten Balken zeigen Mittelwerte über Abschnitte des Profils.
 
 ## Pflege des Katalogs
 

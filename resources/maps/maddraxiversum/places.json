@@ -3873,5 +3873,325 @@
                 "caption": "Der lokale Schelf folgt der Tiefe aus MX 316."
             }
         }
+    },
+    {
+        "name": "Orbargol",
+        "region": "sea",
+        "type": "hydrit",
+        "lat": -14.46,
+        "lon": 121.885,
+        "minZoom": 7,
+        "compact": true,
+        "side": "right",
+        "width": 88,
+        "category": "Hydritenstadt",
+        "heading": "Die größte Stadt von Maaris",
+        "description": "Orbargol steht auf einer kreisförmigen Fläche mit etwa 1.200 Metern Durchmesser. Vier beleuchtete Verteilerröhren münden im Kuppelraum. Die Zentralkuppel ist etwa 80 Meter hoch und hat ein Südtor. Einige Türme sind über 100 Meter hoch.",
+        "note": "2522 begleiteten Hog’tar und Xop’tul Matt, Clarice und Vogler von den überspülten Malediven hierher. In der Stadt warteten sie auf Quart’ol.",
+        "source": "MX 177 · 184",
+        "url": "https://de.maddraxikon.com/index.php?title=Orbargol&oldid=124902",
+        "offsets": {
+            "11": [75, -55],
+            "12": [75, -55]
+        },
+        "diagram": "orbargol",
+        "depthProfiles": {
+            "8": {
+                "km": 682,
+                "depths": [2020, 1994, 1968, 1941, 1916, 1891, 1865, 1841, 1816, 1792, 1769, 1746, 1723, 1701, 1679, 1607, 1606, 1616, 1597, 1566, 1124, 705, 530, 405, 345, 309, 295, 276, 233, 189, 136, 126, 119, 103, 99, 113, 98, 98, 104, 95, 90, 86, 85, 75, 71, 63, 36, 45],
+                "centerDepth": 369,
+                "caption": "Im Nordwesten Ausalas endet der Kontinentalschelf."
+            },
+            "9": {
+                "km": 341,
+                "depths": [2236, 2066, 2049, 1987, 1849, 1751, 1686, 1549, 1591, 1766, 1764, 1808, 1802, 1837, 1732, 1611, 1299, 937, 744, 664, 573, 483, 429, 378, 355, 334, 315, 303, 298, 293, 285, 267, 246, 219, 188, 191, 147, 125, 127, 124, 124, 113, 102, 103, 97, 103, 113, 113],
+                "centerDepth": 369,
+                "caption": "Zur Küste im Osten nimmt die Tiefe ab."
+            },
+            "10": {
+                "km": 171,
+                "depths": [1795, 1821, 1880, 1801, 1757, 1726, 1678, 1554, 1275, 1375, 1016, 847, 764, 731, 699, 636, 605, 544, 500, 471, 447, 414, 387, 370, 362, 351, 341, 328, 318, 313, 307, 299, 301, 296, 293, 293, 289, 283, 274, 262, 252, 241, 227, 213, 193, 184, 194, 189],
+                "centerDepth": 369,
+                "caption": "Über dem Hang zeichnet sich die Terrasse ab."
+            },
+            "11": {
+                "km": 85,
+                "depths": [778, 752, 740, 725, 707, 691, 659, 614, 624, 587, 556, 532, 510, 491, 477, 466, 454, 441, 421, 408, 397, 377, 371, 369, 366, 358, 353, 349, 344, 338, 331, 324, 320, 317, 315, 312, 309, 306, 298, 300, 302, 300, 297, 295, 294, 293, 293, 293],
+                "centerDepth": 369,
+                "caption": "Der Ring markiert die kreisförmige Stadtfläche."
+            },
+            "12": {
+                "km": 43,
+                "depths": [516, 504, 495, 488, 480, 474, 468, 463, 457, 451, 445, 437, 426, 416, 412, 405, 402, 392, 379, 375, 372, 370, 369, 369, 369, 364, 359, 356, 354, 352, 350, 347, 345, 342, 340, 337, 333, 330, 325, 322, 320, 319, 318, 317, 316, 314, 313, 311],
+                "centerDepth": 369,
+                "caption": "Auf der Terrasse ist Raum für die Türme der Stadt."
+            }
+        }
+    },
+    {
+        "name": "Arkta",
+        "region": "sea",
+        "type": "hydrit",
+        "lat": -68.269387,
+        "lon": -88.242187,
+        "minZoom": 7,
+        "compact": true,
+        "side": "right",
+        "width": 59,
+        "category": "Hydritenstadt",
+        "heading": "Im Südpolarmeer",
+        "description": "Arkta ist die südlichste Stadt des Sieben-Städte-Bundes. Kal’pel steht der Stadt vor. Im Regierungsviertel liegen Konferenzräume und Bankettsäle.",
+        "note": "An der Akademie finden ähnliche Lehrveranstaltungen statt wie in Vernon. Besucher erreichen Arkta mit Transportquallen oder über das Röhrensystem.",
+        "source": "MX 129 · 485 · 491",
+        "url": "https://de.maddraxikon.com/index.php?title=Arkta&oldid=124903",
+        "offsets": {
+            "12": [75, -55]
+        },
+        "depthProfiles": {
+            "7": {
+                "km": 522,
+                "depths": [4386, 4388, 4411, 4416, 4453, 4480, 4467, 4481, 4445, 4376, 4311, 4210, 4140, 4134, 4153, 3983, 4080, 4036, 3991, 3910, 3896, 3895, 4007, 3982, 3975, 3923, 3858, 3774, 3704, 3634, 3558, 3596, 3619, 3737, 3878, 4018, 3813, 3803, 3933, 3944, 3990, 3945, 3785, 3726, 3803, 3858, 3887, 3830],
+                "centerDepth": 3973,
+                "caption": "Südlich der Pazifa-See liegt das tiefe Becken von Arkta."
+            },
+            "11": {
+                "km": 33,
+                "depths": [4019, 4016, 4013, 4009, 4005, 4002, 4000, 3997, 3996, 3994, 3990, 3988, 3983, 3981, 3985, 3987, 3979, 3975, 3979, 3982, 3983, 3980, 3974, 3974, 3976, 3974, 3973, 3976, 3975, 3980, 3985, 3982, 3975, 3979, 3980, 3975, 3975, 3969, 3963, 3966, 3959, 3947, 3943, 3938, 3928, 3921, 3919, 3915],
+                "centerDepth": 3976,
+                "caption": "Die Schnittkurve zeigt den Grund vor der Antakis."
+            },
+            "12": {
+                "km": 16,
+                "depths": [3984, 3980, 3980, 3981, 3984, 3987, 3988, 3986, 3982, 3976, 3973, 3976, 3979, 3979, 3982, 3983, 3983, 3984, 3982, 3979, 3975, 3973, 3973, 3975, 3976, 3976, 3975, 3973, 3971, 3974, 3975, 3976, 3975, 3976, 3979, 3981, 3984, 3986, 3986, 3979, 3974, 3976, 3978, 3980, 3981, 3978, 3975, 3974],
+                "centerDepth": 3976,
+                "caption": "Tiefe am Ort nach dem Reliefmodell der Erde."
+            }
+        }
+    },
+    {
+        "name": "Basis vor Mombassa",
+        "region": "sea",
+        "type": "station",
+        "lat": -4.068,
+        "lon": 39.738,
+        "minZoom": 7,
+        "compact": true,
+        "side": "right",
+        "width": 185,
+        "category": "Hydritenstation",
+        "heading": "Zwei Kuppeln unter Wasser",
+        "description": "Die Basis bietet Platz für bis zu hundert Bewohner. Zur Anlage gehören ein Hangar, eine Forschungsabteilung und ein Gewächshaus. Über den Landeplatz gelangt Material an Bord.",
+        "note": "2551 brachten Xai’nuk und Pire’ta einen Roboterkopf hierher. Nach dem Tod der Besatzung vollzog Quart’ol das Ni’lo-Ritual.",
+        "source": "MX 563 · 573",
+        "url": "https://de.maddraxikon.com/index.php?title=Midaa-See&oldid=124900",
+        "offsets": {
+            "12": [75, 75]
+        },
+        "diagram": "mombassa",
+        "depthProfiles": {
+            "10": {
+                "km": 176,
+                "depths": [3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 9, 3, 7, 6, 16, 151, 289, 347, 377, 444, 545, 620, 670, 703, 734, 765, 783, 807, 828, 810, 792, 820, 824, 857, 891, 920, 941, 925, 931, 950, 978, 1036, 1099],
+                "centerDepth": 396,
+                "caption": "Der Schelf geht in tiefes Wasser über."
+            },
+            "11": {
+                "km": 88,
+                "depths": [3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 4, 15, 5, 3, 3, 10, 3, 6, 13, 12, 74, 172, 211, 312, 345, 344, 361, 380, 401, 451, 510, 552, 591, 626, 657, 674, 688, 706, 723, 737, 749, 770, 780, 783, 795, 809, 821, 830],
+                "centerDepth": 338,
+                "caption": "Die Küste liegt links vom Stützpunkt."
+            },
+            "12": {
+                "km": 44,
+                "depths": [3, 4, 15, 14, 7, 3, 3, 3, 3, 3, 7, 13, 4, 3, 3, 8, 14, 13, 12, 12, 41, 109, 164, 181, 183, 239, 296, 327, 344, 346, 342, 346, 355, 366, 376, 384, 393, 410, 435, 467, 498, 522, 542, 563, 582, 600, 617, 635],
+                "centerDepth": 181,
+                "caption": "Die Station liegt westlich der Schnittmitte."
+            }
+        }
+    },
+    {
+        "name": "Samarco",
+        "region": "sea",
+        "type": "water",
+        "lat": -2.938333,
+        "lon": 40.2125,
+        "minZoom": 7,
+        "compact": true,
+        "side": "right",
+        "width": 84,
+        "category": "Künstliche Insel",
+        "heading": "Die San Marco",
+        "description": "Auf dem Rumpf der Stahlplattform ist der Name „San Marco“ noch zu lesen. Vom Anleger führen eine Leiter und eine eiserne Wendeltreppe auf das schwarze Deck. Dort stehen eine Halle mit Rolltor, Hütten und die Sockel zweier Kräne.",
+        "note": "Die Plattform ruht auf zahlreichen Säulen. Sie überstand die Flutwelle im Jahr 2551.",
+        "source": "MX 568",
+        "url": "https://de.maddraxikon.com/index.php?title=Samarco&oldid=124912",
+        "aliases": [
+            "San Marco"
+        ],
+        "offsets": {
+            "12": [75, 58]
+        },
+        "diagram": "samarco",
+        "depthProfiles": {
+            "12": {
+                "km": 44,
+                "depths": [3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 5, 6, 7, 10, 11, 12, 14, 17, 18, 20, 20, 20, 21, 23, 25, 27, 28, 30, 31, 31, 29, 26, 26, 29, 35, 45, 59, 77, 96, 120, 156, 195, 222, 240, 254, 266],
+                "centerDepth": 21,
+                "caption": "Die Plattform steht auf Säulen über dem Wasser."
+            }
+        }
+    },
+    {
+        "name": "Bunker von Singapur",
+        "region": "sea",
+        "type": "bunker",
+        "lat": 1.34087,
+        "lon": 103.83026,
+        "minZoom": 12,
+        "compact": true,
+        "side": "left",
+        "width": 193,
+        "category": "Bunker",
+        "heading": "Malie Tagomies Herkunft",
+        "description": "Die Bewohner stammten von britischen Offizieren und englischsprachigen Angehörigen der malaiischen Oberschicht ab.",
+        "note": "Malie Tagomies Eltern bekleideten hohe Ämter in der Bunkerhierarchie.",
+        "source": "MX 182",
+        "url": "https://de.maddraxikon.com/index.php?title=Singapur&oldid=124925",
+        "aliases": [
+            "Singapur"
+        ]
+    },
+    {
+        "name": "Bunker der Alten",
+        "region": "sea",
+        "type": "bunker",
+        "lat": -5.8664,
+        "lon": 110.4438,
+        "minZoom": 12,
+        "compact": true,
+        "side": "left",
+        "width": 157,
+        "category": "Bunker auf Karimun",
+        "heading": "Unter dem Aypayat",
+        "description": "Fünf markierte Gänge führen in die Flanken des heiligen Berges. Unter dem alten Bunker drang Wasser in das Höhlensystem ein.",
+        "note": "Aruula sprengte 2522 den Zugang zum Bunker.",
+        "source": "MX 176",
+        "url": "https://de.maddraxikon.com/index.php?title=Karimun&oldid=124918"
+    },
+    {
+        "name": "Schutzraum",
+        "region": "sea",
+        "type": "bunker",
+        "lat": -12.241,
+        "lon": 122.972,
+        "minZoom": 12,
+        "compact": true,
+        "side": "left",
+        "width": 116,
+        "category": "Bunker auf den Ashmore-Inseln",
+        "heading": "Zuflucht hinter dem Stahlschott",
+        "description": "Bei der ehemaligen Siedlung stehen rostige Bohrtürme. Ein Stahlschott sichert den alten Schutzraum.",
+        "note": "Ein Signal aus einem Flugzeugwrack führte Überlebende der USS HOPE zu den Inseln. Als ihr Kutter am Riff havarierte, fanden sie hier Zuflucht.",
+        "source": "MX 232",
+        "url": "https://de.maddraxikon.com/index.php?title=Ashmore-Inseln&oldid=124915",
+        "offsets": {
+            "12": [-75, 70]
+        },
+        "depthProfiles": {
+            "12": {
+                "km": 43,
+                "depths": [35, 33, 31, 29, 26, 25, 22, 20, 16, 5, 3, 6, 7, 8, 7, 6, 5, 6, 7, 9, 11, 13, 15, 14, 13, 12, 11, 12, 14, 15, 15, 14, 12, 9, 7, 5, 5, 6, 3, 4, 11, 28, 31, 36, 41, 42, 43, 44],
+                "centerDepth": 13,
+                "caption": "Das Riff erhebt sich über den umgebenden Meeresboden."
+            }
+        }
+    },
+    {
+        "name": "Ansiraana",
+        "region": "world",
+        "type": "city",
+        "lat": -12.278,
+        "lon": 49.29,
+        "minZoom": 7,
+        "compact": true,
+        "side": "right",
+        "width": 100,
+        "category": "Hafenstadt auf Madga",
+        "heading": "Am nördlichen Ende der Insel",
+        "description": "Von der geschleiften Burg steht noch ein Turm. Die Festung Wyludas am Sambayafluss war eine andere Anlage.",
+        "note": "2524 gab es in der Stadt einen Statthalter Wyludas und eine Gesandtschaft des Sultans der Komoren.",
+        "source": "MX 224",
+        "url": "https://de.maddraxikon.com/index.php?title=Madga&oldid=124909"
+    },
+    {
+        "name": "Lanschie",
+        "region": "world",
+        "type": "city",
+        "lat": -77.893227,
+        "lon": 166.081733,
+        "minZoom": 9,
+        "compact": true,
+        "side": "left",
+        "width": 89,
+        "category": "Handelsstadt der Antakis",
+        "heading": "Am Ross-Meer",
+        "description": "Die Freihandelszone liegt an der Westseite eines breiten Naturhafens. Händler bieten hier unter anderem Textilien an. Mitgebrachte Waffen dürfen in der Stadt nicht benutzt werden.",
+        "note": "Das Restaurant Spritzbaum liegt in der Stadt. Die WELLENSPRINGER erreichte Lanschie über das Ross-Meer.",
+        "source": "MX 236 · 325",
+        "url": "https://de.maddraxikon.com/index.php?title=Lanschie&oldid=107570"
+    },
+    {
+        "name": "Malindi",
+        "region": "world",
+        "type": "history",
+        "lat": -3.217,
+        "lon": 40.112,
+        "minZoom": 10,
+        "compact": true,
+        "side": "right",
+        "width": 75,
+        "category": "Früherer Ort in Kenyaa",
+        "heading": "Die Stadt nach der Flut",
+        "description": "Ein von Dunklen ausgelöster Tsunami zerstörte Malindi im Jahr 2551.",
+        "note": "Die künstliche Insel Samarco weiter nördlich überstand die Flutwelle.",
+        "source": "MX 568",
+        "url": "https://de.maddraxikon.com/index.php?title=Samarco&oldid=124912"
+    },
+    {
+        "name": "Perth",
+        "region": "world",
+        "type": "city",
+        "lat": -31.95,
+        "lon": 115.85,
+        "minZoom": 8,
+        "compact": true,
+        "side": "right",
+        "width": 59,
+        "category": "Hafenstadt in Ausala",
+        "heading": "An der Westküste",
+        "description": "Matt und Rulfan versuchten 2523, in Perth eine Passage nach Afra zu finden.",
+        "note": "Die Hafenruine gehört zum Küstenstreifen der Stadt.",
+        "source": "MX 202",
+        "url": "https://de.maddraxikon.com/index.php?title=Perth&oldid=124017"
+    },
+    {
+        "name": "Kisaayo",
+        "region": "world",
+        "type": "city",
+        "lat": -0.358056,
+        "lon": 42.54527,
+        "minZoom": 8,
+        "compact": true,
+        "side": "left",
+        "width": 78,
+        "category": "Stadt in Somaali",
+        "heading": "Hinter der Schutzmauer",
+        "description": "Eine steinerne Mauer umgibt die Stadt. Ein bronzenes Tor bildet den einzigen Zugang. Dahinter stehen Häuser mit flachen Dächern.",
+        "note": "Ende 2523 brannte vor der Küste die SCHELM. Westlich der Stadt liegt eine Salzmine.",
+        "source": "MX 204",
+        "url": "https://de.maddraxikon.com/index.php?title=Kisaayo&oldid=107543",
+        "aliases": [
+            "Kismaayo"
+        ]
     }
 ]

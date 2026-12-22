@@ -77,7 +77,7 @@ test('the table and fog charge the same wallet only once in any order', function
     $initial = $this->get('/maddraxiversum')->assertOk()->assertSee('Neu-Drytor')->assertSee('En’jak')
         ->assertDontSee('Kalskroona')->assertDontSee('Züri')->assertDontSee('Amerdaam')->assertDontSee('Plymeth');
     expect($initial->headers->get('Cache-Control'))->toContain('private', 'no-store')
-        ->and($initial->viewData('places'))->toHaveCount(45)
+        ->and($initial->viewData('places'))->toHaveCount(52)
         ->and(array_column($initial->viewData('offers'), 'cost'))->toBe(array_slice($prices, 1));
     $url = route('maddraxiversum.purchase', 'sveedi');
     $this->postJson($url, ['cost' => 25])->assertCreated()->assertExactJson(['cost' => 25]);
@@ -85,13 +85,13 @@ test('the table and fog charge the same wallet only once in any order', function
     Livewire::test(BelohnungenIndex::class)->call('purchase', $sveedi->id, 25);
     expect($service->getAvailableBaxx($user))->toBe(20);
     $map = $this->get('/maddraxiversum')->assertOk()->assertSee('Kalskroona')->assertDontSee('Züri')->assertDontSee('Kobenhachen');
-    expect($map->viewData('places'))->toHaveCount(57)
+    expect($map->viewData('places'))->toHaveCount(64)
         ->and(array_column($map->viewData('offers'), 'country'))->not->toContain('sveedi');
     Livewire::test(BelohnungenIndex::class)->call('purchase', $suizza->id, 20)
         ->set('filter', 'freigeschaltet')->assertSee('Suizza')->assertSee('Sveedi')->assertDontSee('Doyzland');
     $this->postJson(route('maddraxiversum.purchase', 'suizza'), ['cost' => 20])->assertUnprocessable();
     $map = $this->actingAs($user->fresh())->get('/maddraxiversum')->assertSee('Kalskroona')->assertSee('Züri');
-    expect($map->viewData('places'))->toHaveCount(62)
+    expect($map->viewData('places'))->toHaveCount(69)
         ->and($map->viewData('offers'))->toHaveCount(8)
         ->and($service->getAvailableBaxx($user))->toBe(0)
         ->and(RewardPurchase::where('user_id', $user->id)->count())->toBe(3)
@@ -110,7 +110,7 @@ test('honorary membership grants only the base and country purchases survive los
     $this->postJson(route('maddraxiversum.purchase', 'britana'), ['cost' => 50])->assertCreated();
     $map = $this->get('/maddraxiversum')->assertSee('Plymeth')->assertSee('Subplymouth II')
         ->assertDontSee('Caalaj')->assertDontSee('Le Havre');
-    expect($map->viewData('places'))->toHaveCount(91)->and($service->getAvailableBaxx($user))->toBe(100);
+    expect($map->viewData('places'))->toHaveCount(98)->and($service->getAvailableBaxx($user))->toBe(100);
     Team::membersTeam()->users()->updateExistingPivot($user->id, ['role' => 'Mitglied']);
     $this->actingAs($user->fresh())->get('/maddraxiversum')->assertViewHas('showMap', false);
     Livewire::test(BelohnungenIndex::class)->assertSee('Gekauft · Grundzugang fehlt')->call('purchase', $base->id, 100);
@@ -220,7 +220,7 @@ test('a migration and seeding preserve old purchases, country prices and manual 
         ->and(Reward::active()->whereIn('slug', MaddraxiversumAccess::slugs())->count())->toBe(count(MaddraxiversumAccess::slugs()) - 1)
         ->and(app(RewardService::class)->getAvailableBaxx($user))->toBe(0);
     $map = $this->actingAs($user)->get('/maddraxiversum')->assertOk();
-    expect($map->viewData('places'))->toHaveCount(45)->and($map->viewData('offers'))->toHaveCount(9);
+    expect($map->viewData('places'))->toHaveCount(52)->and($map->viewData('offers'))->toHaveCount(9);
     $region->update(['is_active' => false]);
     $extension->down();
     $extension->up();
@@ -249,7 +249,7 @@ test('all masks grant exactly their countries and the corresponding places', fun
         foreach (MaddraxiversumAccess::COUNTRIES as $key => $point) {
             $this->assertSame(in_array($key, $countries, true) ? $key : null, $fog->regionAt(...$point), $key);
         }
-        $expected = ['ittalya' => 22, 'sea' => 23] + array_intersect_key($counts, array_flip($countries));
+        $expected = ['ittalya' => 22, 'sea' => 30] + array_intersect_key($counts, array_flip($countries));
         $visible = array_filter($places, fn ($place) => $fog->allows($place['region']) && $fog->contains($place['lat'], $place['lon']));
         $this->assertEquals($expected, array_count_values(array_column($visible, 'region')));
     }
@@ -279,7 +279,7 @@ test('Thul’Izela unlocks the three island sites and the local stages of MX 28 
     $visible = imagecreatefromstring($this->get($tile)->assertOk()->streamedContent());
     expect(imagecolorat($visible, 214, 18))->toBeGreaterThan(0);
     $places = collect($this->get('/maddraxiversum')->assertOk()->viewData('places'))->keyBy('name');
-    expect($places)->toHaveCount(48)
+    expect($places)->toHaveCount(55)
         ->and($places['Thul’reygavee']['nearby'])->toBe(['Eiskuppel'])
         ->and($places['Lager der Izekos'])->toMatchArray(['minZoom' => 9, 'lat' => 64.0085, 'lon' => -22.251])
         ->and($places['Eiskuppel']['layouts'][11]['offset'])->toBe([0, -34])
@@ -323,7 +323,7 @@ test('New York unlocks Nuu’ork, both falls and MX 25–26 while the Kanda bank
         ->and(imagecolorat($bay, 137, 94))->toBeGreaterThan(0)
         ->and(imagecolorat($bay, 124, 94))->toBeGreaterThan(0);
     $places = collect($this->get('/maddraxiversum')->assertOk()->viewData('places'))->keyBy('name');
-    expect($places)->toHaveCount(52)
+    expect($places)->toHaveCount(59)
         ->and($places['Nuu’ork']['minZoom'])->toBe(7)
         ->and($places['Nuu’ork']['nearby'])->toHaveCount(6)
         ->and($places['Grancentation']['description'])->toContain('Gran’tral')
@@ -487,7 +487,7 @@ test('the Nordmeer includes the island settlements and Torkur without a separate
         ->and(array_column($levels[12], 'name'))->toContain('Tromsoy', 'Jammerberg', 'Fort Nyflheim', 'Pier');
 });
 
-test('the Pazifa-See opens with the map and keeps the adjacent countries and Maaris private', function (): void {
+test('the Pazifa-See opens with the map and keeps the adjacent countries private', function (): void {
     $member = $this->actingMember('Ehrenmitglied');
     $map = $this->actingAs($member)->get('/maddraxiversum')->assertOk();
     $places = collect($map->viewData('places'))->keyBy('name');
@@ -509,20 +509,57 @@ test('the Pazifa-See opens with the map and keeps the adjacent countries and Maa
         [5.34, 132.22], [-.964, -90.99], [21.145, -156.94], [-35.157, 173.126], [-27.122, -109.35]] as $point) {
         $this->assertSame('sea', $fog->regionAt(...$point), implode(',', $point));
     }
-    // Oase, San’andra-See, Nipoo, Philippinen, Neginee, Noseyland und die beiden Inseln der Maaris.
+    // Oase, San’andra-See, Nipoo, Philippinen, Neginee, Noseyland und das Festland an der Westküste Meerakas.
     foreach ([[37.618972, -122.374889], [37.5, -122.22], [35.69, 139.69], [9.7970725, 125.2721455],
-        [-6.25, 144.1], [-36.85, 174.77], [-15.361, 124.551], [-10.475, 105.634], [53.439317, -129.321679]] as $point) {
+        [-6.25, 144.1], [-36.85, 174.77], [53.439317, -129.321679]] as $point) {
         $this->assertFalse($fog->contains(...$point), implode(',', $point));
     }
     $levels = $this->getJson(route('maddraxiversum.labels', 'ittalya'))->assertOk()->json('levels');
     expect(array_column($levels[7], 'name'))->toContain('Hawaii', 'Gookal-See', 'Molokai', 'Galapagos-Inseln')
         ->and(array_column($levels[12], 'name'))->toContain('Vulkaninsel', 'Kalan Nauri', 'Tal der Schiffe', 'Meeresfalte', 'Shipwreck Bay')
-        ->not->toContain('Augustus Island', 'Fernish’gar’neh');
+        ->toContain('Augustus Island', 'Fernish’gar’neh');
     foreach ($levels as $labels) {
         foreach (array_column($labels, 'focus') as $target) {
             expect($fog->contains($target['lat'], $target['lon']))->toBeTrue();
         }
     }
+});
+
+test('the Midaa-See and the Southern Ocean share base access and keep mainland sites private', function (): void {
+    $member = $this->actingMember('Ehrenmitglied');
+    $map = $this->actingAs($member)->get('/maddraxiversum')->assertOk();
+    $places = collect($map->viewData('places'))->keyBy('name');
+    foreach (['Orbargol' => 'hydrit', 'Arkta' => 'hydrit', 'Basis vor Mombassa' => 'station',
+        'Samarco' => 'water', 'Bunker von Singapur' => 'bunker', 'Bunker der Alten' => 'bunker',
+        'Schutzraum' => 'bunker'] as $name => $type) {
+        expect($places[$name]['type'])->toBe($type)
+            ->and($places[$name]['minZoom'])->toBe($type === 'bunker' ? 12 : 7)
+            ->and($places[$name]['layouts'][12]['fogAnchors'])->not->toBeEmpty();
+    }
+    expect($places['Orbargol']['depthProfiles'][12]['centerDepth'])->toBe(369)
+        ->and($places['Arkta']['depthProfiles'][12]['depths'])->toHaveCount(48)
+        ->and($places->keys()->all())->not->toContain('Lanschie', 'Perth', 'Malindi', 'Kisaayo', 'Ansiraana')
+        ->and(RewardPurchase::where('user_id', $member->id)->exists())->toBeFalse();
+    $this->postJson(route('maddraxiversum.purchase', 'midaa'), ['cost' => 1])->assertNotFound();
+
+    $fog = new MaddraxiversumFog;
+    // Naturhafen, Gründerinseln, Familieninseln und die beiden Seiten der Datumsgrenze.
+    foreach ([[-77.882, 166.184], [-78.045, 166.78], [-78.017, 166.897], [-78.061, 167.019],
+        [-78.144, 167.38], [-78.149, 167.52], [-78.182, 167.435], [-64, -180], [-64, 180],
+        [-15.295, 124.402], [-15.361, 124.551], [-10.475, 105.634], [-10.6197, 121.5774],
+        [-12.241, 122.972], [-12.246, 123.056], [-12.261, 123.095], [24.733, 66.97]] as $point) {
+        $this->assertSame('sea', $fog->regionAt(...$point), implode(',', $point));
+    }
+    foreach ([[-77.893227, 166.081733], [-31.95, 115.85], [-3.217, 40.112], [-.358056, 42.54527],
+        [-12.278, 49.29], [-18.75, 46.833], [7.63, 80.68], [.8, 101.4], [-7.6079, 110.2038]] as $point) {
+        $this->assertFalse($fog->contains(...$point), implode(',', $point));
+    }
+    $levels = $this->getJson(route('maddraxiversum.labels', 'ittalya'))->assertOk()->json('levels');
+    expect(array_column($levels[3], 'name'))->toContain('Midaa-See')
+        ->and(array_column($levels[5], 'name'))->toContain('Südpolarmeer', 'Ross-Meer')
+        ->and(array_column($levels[7], 'name'))->toContain('Schelfland', 'Persischer Golf', 'Straße von Malakka')
+        ->and(array_column($levels[12], 'name'))->toContain('Aypayat-Berg', 'Ashmore-Inseln', 'Hergé', 'Rozhkoi', 'Naturhafen')
+        ->not->toContain('Tempel von Borabundu', 'Wyludas Festung', 'Srila', 'Sumra');
 });
 
 test('the sea excludes land and all thirteen skerries belong only to Sveedi', function (): void {
@@ -572,8 +609,8 @@ test('personal map layers do not leak through identical URLs or the admin world 
         expect(imagecolorat(imagecreatefromstring($tile->streamedContent()), 251, 47) !== 0)->toBe($visible);
     }
     $world = $this->actingAs($admin)->get('/maddraxiversum')->assertViewHas('canRevealWorld', true);
-    expect($world->viewData('places'))->toHaveCount(233)
-        ->and(array_filter($world->viewData('places'), fn ($place) => $place['visibleWithFog']))->toHaveCount(45);
+    expect($world->viewData('places'))->toHaveCount(245)
+        ->and(array_filter($world->viewData('places'), fn ($place) => $place['visibleWithFog']))->toHaveCount(52);
     $this->getJson(route('maddraxiversum.labels', 'welt'))->assertOk()->assertSee('Doggarland');
     $this->actingAs($start)->getJson(route('maddraxiversum.labels', 'welt'))->assertForbidden();
 });

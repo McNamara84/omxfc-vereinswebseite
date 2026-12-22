@@ -70,6 +70,8 @@ countryTest('a member unlocks the map, Sveedi in the fog and Suizza in the table
     await page.goto('/belohnungen');
     const table = page.getByRole('table', { name: /Maddraxiversum/ });
     await expect(table.locator('caption')).toContainText('Pazifa-See');
+    await expect(table.locator('caption')).toContainText('Midaa-See');
+    await expect(table.locator('caption')).toContainText('Südpolarmeer');
     await expect(table.getByText('Zuerst Maddraxiversum freischalten')).toHaveCount(10);
     await expect(table.getByRole('row').filter({ hasText: 'New York (Bundesstaat)' })).toContainText('10 Baxx');
     await expect(table.getByRole('row').filter({ hasText: 'Sylvaania' })).toContainText('10 Baxx');
@@ -81,7 +83,7 @@ countryTest('a member unlocks the map, Sveedi in the fog and Suizza in the table
     const map = page.locator('#map');
     const countPlaces = () => map.evaluate(element => JSON.parse(element.dataset.places).length);
     await ready(page, '[data-maddraxiversum-map]');
-    expect(await countPlaces()).toBe(45);
+    expect(await countPlaces()).toBe(52);
     await expect(page.locator('[data-maddraxiversum-cities]')).toBeChecked();
     await expect(page.locator('[data-maddraxiversum-wiki-cities]')).toHaveCount(0);
     await page.getByRole('button', { name: 'Kartensteuerung' }).click();
@@ -101,7 +103,7 @@ countryTest('a member unlocks the map, Sveedi in the fog and Suizza in the table
     await expect(map).toHaveAttribute('data-places', /Kalskroona/, { timeout: 30_000 });
     await ready(page, '[data-maddraxiversum-map]');
     await expect(offer).toHaveCount(0);
-    expect(await countPlaces()).toBe(57);
+    expect(await countPlaces()).toBe(64);
     await page.setViewportSize({ width: 390, height: 840 });
     await page.goto('/belohnungen');
     await table.getByRole('button', { name: 'Freischalten für Suizza' }).click();
@@ -110,7 +112,7 @@ countryTest('a member unlocks the map, Sveedi in the fog and Suizza in the table
     await login(page, email);
     await page.goto('/maddraxiversum');
     await ready(page, '[data-maddraxiversum-map]');
-    expect(await countPlaces()).toBe(62);
+    expect(await countPlaces()).toBe(69);
     await expect(page.locator('[data-maddraxiversum-wiki-cities]')).toHaveCount(0);
     await expect(map.locator('img[src*="StadtMarker.png"]')).toHaveCount(0);
     expect(wikiRequests).toEqual([]);
@@ -713,6 +715,26 @@ test('the Pazifa-See opens the atoll profile and the two separate Mariana sites 
     const card = page.locator('[data-place-card]');
     await expect(card).toContainText('Fria’na');
     await expect(card.getByRole('figure')).toContainText('43 km von West nach Ost');
+});
+
+test('the Midaa-See opens Orbargol and the offshore Schelfland islands with fog', async ({ page }) => {
+    test.setTimeout(90_000);
+    await page.setViewportSize({ width: 1440, height: 1000 });
+    await login(page);
+    await visitFogMap(page, -14.46, 121.885, 7);
+    const map = page.locator('#map');
+    await map.getByRole('button', { name: 'Orbargol · Hydritenstadt' }).press('Enter');
+    const card = page.locator('[data-place-card]');
+    await card.getByRole('button', { name: 'Zur Detailansicht · Z12' }).press('Space');
+    await expectDetailTiles(page, '3434/2214');
+    const plan = card.getByAltText(/Stadtplan von Orbargol/);
+    await expect.poll(() => plan.evaluate(image => image.naturalWidth)).toBeGreaterThan(0);
+    await expect(card.getByRole('figure')).toContainText('Schnittmitte ca. 369 m');
+
+    await visitFogMap(page, -78.034, 166.85);
+    await expectDetailTiles(page, '3946/3517');
+    await map.getByRole('button', { name: 'Hergé · Schauplatz öffnen' }).press('Enter');
+    await expect(map.locator('.map-scene')).toContainText('Biotief');
 });
 
 test('Suizza loads the Zürichsee detail tiles at zoom 12 with and without fog', async ({ page }) => {
