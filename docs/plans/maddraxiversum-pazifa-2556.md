@@ -8,7 +8,7 @@ Die Pazifa-See kostet **0 zusätzliche Baxx**. Der bestehende [Grundzugang](../m
 
 - **Calfoonien** behält die [Oase der Hundert](https://de.maddraxikon.com/index.php?title=Oase_der_Hundert&oldid=124680) am ehemaligen Flughafen, den [San’andra-See](https://de.maddraxikon.com/index.php?title=San%27andra-See&oldid=123498), die Schädellinie, die Todeszone und Mont Reyy.
 - **Nipoo, Philippinen, Neginee, Noseyland, Tasman, Indo’neh und Ausala** behalten ihre Landflächen. Die Station Ahipara und das Riff vor der Shipwreck Bay gehören zur See. Der Hafen von Tschiang bleibt bei den Philippinen.
-- **Maaris** erhält später [Augustus Island](https://de.maddraxikon.com/index.php?title=Augustus_Island&oldid=124826) und [Fernish’gar’neh](https://de.maddraxikon.com/index.php?title=Fernish%27gar%27neh&oldid=124831). Die beiden Vergleichsansichten in Figma begründen keine Freigabe. Igin’dir liegt im Übergang zu Indo’neh und ist vom Meer aus zugänglich.
+- **[Maaris](maddraxiversum-midaa-2556.md)** schließt [Augustus Island](https://de.maddraxikon.com/index.php?title=Augustus_Island&oldid=124826) und [Fernish’gar’neh](https://de.maddraxikon.com/index.php?title=Fernish%27gar%27neh&oldid=124831) mit dem Grundzugang ein. Igin’dir liegt im Übergang zu Indo’neh und ist vom Meer aus zugänglich.
 
 ## Ortszeichen
 

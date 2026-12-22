@@ -12,7 +12,10 @@ final readonly class MaddraxiversumFog
 {
     public const int LABEL_MARGIN = 5;
 
-    private const array SEAS = ['aermelkanal', 'ostsee', 'nordsee', 'atlantik', 'nordmeer', 'pazifa'];
+    // GD verwendet bei Truecolor-Masken 7 Bit für den Alphawert. 127 ist durchsichtig.
+    private const int TRANSPARENT = 0x7F000000;
+
+    private const array SEAS = ['aermelkanal', 'ostsee', 'nordsee', 'atlantik', 'nordmeer', 'pazifa', 'midaa'];
 
     private MaddraxiversumCoasts $coasts;
 
@@ -358,7 +361,7 @@ final readonly class MaddraxiversumFog
 
         $area = imagecreatetruecolor($width, $height);
         imagealphablending($area, false);
-        imagefill($area, 0, 0, imagecolorallocatealpha($area, 0, 0, 0, 127));
+        imagefill($area, 0, 0, self::TRANSPARENT);
         $this->applyAt($area, $world, $left, $top, $regions);
 
         // Auch schmale Lücken oder teilweise verdeckte Küstenpixel zählen als Nebel.
@@ -373,6 +376,42 @@ final readonly class MaddraxiversumFog
         return true;
     }
 
+    /** @param list<array{float, float}> $polygon */
+    private static function drawPolygon(GdImage $mask, array $polygon, int $color, int $world, int $left, int $top): void
+    {
+        if ($polygon === []) {
+            return;
+        }
+        $points = [];
+        $previous = array_last($polygon);
+        $x = (int) round($world * ($previous[0] + 180) / 360) - $left * 4;
+        $y = (int) round($world * (180 - self::mercator($previous[1])) / 360) - $top * 4;
+        foreach ($polygon as [$lon, $lat]) {
+            // Dieselbe Web-Mercator-Projektion und XYZ-Adressierung wie in Leaflet.
+            $nextX = (int) round($world * ($lon + 180) / 360) - $left * 4;
+            $nextY = (int) round($world * (180 - self::mercator($lat)) / 360) - $top * 4;
+            // GD multipliziert beim Füllen einer Scanline zwei 32-Bit-Differenzen.
+            // Lange Diagonalen erst nach der Projektion teilen. So bleiben die
+            // Schnittpunkte in benachbarten Kacheln und Beschriftungsmasken gleich.
+            $dx = $nextX - $x;
+            $dy = $nextY - $y;
+            $product = abs($dx * $dy);
+            if ($product > 2_000_000_000) {
+                $parts = (int) ceil(sqrt($product / 2_000_000_000));
+                for ($i = 1; $i < $parts; $i++) {
+                    $points[] = $x + (int) round($dx * $i / $parts);
+                    $points[] = $y + (int) round($dy * $i / $parts);
+                }
+            }
+            $points[] = $nextX;
+            $points[] = $nextY;
+            $x = $nextX;
+            $y = $nextY;
+        }
+        imagefilledpolygon($mask, $points, $color);
+    }
+
+    /** @param array<string, list<array{float, float}>> $regions */
     private function applyAt(GdImage $tile, int $world, int $left, int $top, array $regions): void
     {
         // Auch kachelübergreifende Ausschnitte verwenden dieselbe vierfache Auflösung.
@@ -381,24 +420,13 @@ final readonly class MaddraxiversumFog
         $world *= 4;
         $mask = imagecreatetruecolor($width, $height);
         imagealphablending($mask, false);
-        $transparent = imagecolorallocatealpha($mask, 0, 0, 0, 127);
-
-        $draw = static function (array $polygon, int $color) use ($world, $left, $top, $mask): void {
-            $points = [];
-            foreach ($polygon as [$lon, $lat]) {
-                // Dieselbe Web-Mercator-Projektion und XYZ-Adressierung wie in Leaflet.
-                $points[] = (int) round($world * ($lon + 180) / 360) - $left * 4;
-                $points[] = (int) round($world * (1 - asinh(tan(deg2rad($lat))) / M_PI) / 2) - $top * 4;
-            }
-            imagefilledpolygon($mask, $points, $color);
-        };
 
         // Zuerst nur das Meer öffnen, alle Inseln und Küsten wieder abdecken,
         // zuletzt die persönlich freigeschalteten Länder darüberlegen.
         $sea = false;
         foreach ($regions as $name => $polygon) {
             if (str_starts_with($name, 'sea.')) {
-                $draw($polygon, $transparent);
+                self::drawPolygon($mask, $polygon, self::TRANSPARENT, $world, $left, $top);
                 $sea = true;
             }
         }
@@ -408,12 +436,12 @@ final readonly class MaddraxiversumFog
             $north = self::latitude(180 - ($top * 4 - 1) * 360 / $world);
             $south = self::latitude(180 - ($top * 4 + $height + 1) * 360 / $world);
             foreach ($this->coasts->rings($west, $south, $east, $north) as $ring) {
-                $draw($ring, 0);
+                self::drawPolygon($mask, $ring, 0, $world, $left, $top);
             }
         }
         foreach ($regions as $name => $polygon) {
             if (! str_starts_with($name, 'sea.')) {
-                $draw($polygon, $transparent);
+                self::drawPolygon($mask, $polygon, self::TRANSPARENT, $world, $left, $top);
             }
         }
 

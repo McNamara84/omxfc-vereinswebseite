@@ -16,7 +16,7 @@ from rasterio.enums import Resampling
 from rasterio.features import shapes, rasterize
 from rasterio.transform import from_origin
 from scipy import ndimage
-from shapely import prepare, union_all
+from shapely import get_parts, prepare, union_all
 from shapely.affinity import scale
 from shapely.geometry import LineString, Point, Polygon, box, shape
 from shapely.ops import split, transform
@@ -174,18 +174,58 @@ def pazifa_shores(land, previous):
     mask = sea.buffer(.015).difference(union_all([previous, northern, islands]))
     # The detailed +8 m shorelines include the submerged bay, Sisco South and
     # Shipwreck Bay. Replace the coarse cells, including the narrow inlets.
-    windows = []
-    for i, patch in enumerate(load(Path(__file__).with_name("pazifa-kuesten.json"))):
-        windows.append(box(*patch["bbox"]))
-        for j, ring in enumerate(patch["land"]):
-            land[f"pazifa,{i},{j}"] = ring
+    windows = detail_shores(land, "pazifa")
     # Keep the inland lake and Tschiang's landing with their respective countries.
     land["calfoonien,lake"] = next(rings(box(-122.45, 37.3, -122, 37.51735)))
     land["tschiang,shore"] = next(rings(Point(125.2721455, 9.7970725).buffer(.008, quad_segs=5)))
-    sample_shores(land, mask, range(-55, 66, 5), windows, "pacific")
+    # Keep the existing Pacific shore when adding the adjoining Midaa DEM.
+    sample_shores(land, mask, range(-55, 66, 5), windows, "pacific", {"etopo-N15E105.tif"})
 
 
-def sample_shores(land, mask, rows, windows, region, global_only=()):
+def detail_shores(land, name):
+    windows = []
+    for i, patch in enumerate(load(Path(__file__).with_name(f"{name}-kuesten.json"))):
+        windows.append(box(*patch["bbox"]))
+        for j, ring in enumerate(patch["land"]):
+            land[f"{name},{i},{j}"] = ring
+    return windows
+
+
+def midaa_shores(land, previous):
+    seas = load(ROOT / "midaa.json")
+    ocean = Polygon(seas["Midaa-See"])
+    windows = detail_shores(land, "midaa")
+    # Identify the mainlands and large islands (Madga, Srila, Sumra, Java, etc.).
+    # The buffer selects the shore to sample. The actual waterline is still +8 m.
+    mainlands = [part for feature in load(SOURCES / "suizza-admin.geojson")["features"]
+                 for part in get_parts(shape(feature["geometry"]))
+                 if part.area > 3 and ocean.intersects(part)]
+    coast = union_all(mainlands).simplify(.002).buffer(.025, quad_segs=3)
+    pacific = union_all([Polygon(p) for p in load(ROOT / "pazifa.json").values()])
+    mask = ocean.intersection(coast).difference(previous.union(pacific))
+    sample_shores(land, mask, range(-40, 36, 5), windows, "midaa")
+
+    # The 2556 coastline is the alpha channel of the approved Z3 Antakis relief.
+    # ETOPO supplies the slope at the edge, as in the terrain tiles. Keep the
+    # Schelfland islands and the harbour in the finer windows above.
+    with rasterio.open(SOURCES / "Antakis07-Tundra.png") as relief:
+        tundra = relief.read(4).astype("float32") / 255
+    sample_shores(land, Polygon(seas["Südpolarmeer"]), range(-85, -59, 5),
+                  windows, "antakis", tundra=tundra)
+
+
+def antakis_land(tundra, x, y, height):
+    size = height.shape[0]
+    lon = x + (np.arange(size) + .5) / RES
+    lat = y - (np.arange(size) + .5) / RES
+    col = 2048 * (.5 + lon / 360) - .5
+    row = 2048 * (.5 - np.arcsinh(np.tan(np.radians(lat))) / (2 * np.pi)) - 1440.5
+    base = ndimage.map_coordinates(tundra, np.broadcast_arrays(row[:, None], col[None, :]),
+                                   order=1, mode="nearest")
+    return (base - .5) * 235 + np.clip(height * .1, -25, 19) + np.maximum(0, height) * .85 > 0
+
+
+def sample_shores(land, mask, rows, windows, region, global_only=(), tundra=None):
     prepare(mask)
     size = 5 * RES
     for y in rows:
@@ -201,10 +241,11 @@ def sample_shores(land, mask, rows, windows, region, global_only=()):
             with rasterio.open(source) as dem:
                 height = dem.read(1, window=dem.window(*tile.bounds), out_shape=(size, size),
                                   resampling=Resampling.bilinear)
-            if height.max() <= 8:
+            if tundra is None and height.max() <= 8:
                 continue
             transform = from_origin(x, y, 1/RES, 1/RES)
-            dry = ndimage.binary_fill_holes(height > 8)
+            dry = (ndimage.binary_fill_holes(height > 8) if tundra is None
+                   else antakis_land(tundra, x, y, height))
             dry &= rasterize([mask.intersection(tile)], out_shape=dry.shape, transform=transform,
                              all_touched=True).astype(bool)
             for window in windows:
@@ -213,7 +254,7 @@ def sample_shores(land, mask, rows, windows, region, global_only=()):
             for i, (geom, _) in enumerate(shapes(dry.astype("uint8"), mask=dry, transform=transform)):
                 for j, ring in enumerate(rings(shape(geom).simplify(.002))):
                     # Preserve the existing index offsets at the Atlantic/Pacific seam.
-                    column = f"pacific:{x}" if region == "pacific" else x
+                    column = x if region == "north" else f"{region}:{x}"
                     land[f"{column},{y},{i},{j},{region}"] = ring
 
 
@@ -322,6 +363,7 @@ def main():
         land[f"detail-{i}"] = next(rings(geom))
     nordmeer_shores(land, sea)
     pazifa_shores(land, sea)
+    midaa_shores(land, sea)
     write_coasts(land)
 
 

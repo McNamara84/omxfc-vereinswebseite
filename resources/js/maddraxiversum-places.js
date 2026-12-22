@@ -1,7 +1,16 @@
 import L from 'leaflet';
 import { mapLongitude } from './maddraxiversum-coordinates';
 import { depthProfile } from './maddraxiversum-depth';
+import orbargol from '../images/maddraxiversum/places/orbargol.svg';
+import mombassa from '../images/maddraxiversum/places/mombassa.svg';
+import samarco from '../images/maddraxiversum/places/samarco.svg';
 import '../css/maddraxiversum-places.css';
+
+const diagrams = {
+    orbargol: [orbargol, 'Stadtplan von Orbargol, schematisch. Vier Röhren führen vom Rand der kreisförmigen Stadt zur zentralen Kuppel mit dem Südtor.'],
+    mombassa: [mombassa, 'Schema der Station. Zwei benachbarte Kuppeln beherbergen Hangar, Forschung und Gewächshaus.'],
+    samarco: [samarco, 'Deckplan von Samarco, schematisch. Vom Anleger blickt man links auf die Halle und rechts auf die Hütten. Am gegenüberliegenden Deckrand stehen zwei Kransockel.'],
+};
 
 const preference = 'omxfc.maddraxiversum.places';
 const hydritTypes = new Set(['hydrit', 'abandoned', 'station']);
@@ -106,7 +115,11 @@ export function mountMapPlaces(root, map, cityToggle, signal, fog = true) {
         }
         zoomButton.removeAttribute('aria-haspopup');
         const targets = nearby();
-        zoomButton.hidden = !targets.length || map.getZoom() >= 12;
+        zoomButton.hidden = (!targets.length && !selected.diagram) || map.getZoom() >= 12;
+        if (selected.diagram) {
+            zoomButton.textContent = 'Zur Detailansicht · Z12';
+            return;
+        }
         if (zoomButton.hidden) return;
         const title = targets.length === 1 ? targets[0].name : selected.name + ' und Umgebung';
         zoomButton.textContent = title + ' · Z12';
@@ -140,6 +153,13 @@ export function mountMapPlaces(root, map, cityToggle, signal, fog = true) {
 
     function updateProfile() {
         card.querySelector('.place-depth-profile')?.remove();
+        card.querySelector('.place-diagram')?.remove();
+        if (selected.diagram && map.getZoom() === 12) {
+            const image = document.createElement('img');
+            image.className = 'place-diagram';
+            [image.src, image.alt] = diagrams[selected.diagram];
+            zoomButton.before(image);
+        }
         const profile = selected.depthProfiles?.[map.getZoom()];
         if (profile) zoomButton.before(depthProfile(profile));
     }
@@ -208,7 +228,7 @@ export function mountMapPlaces(root, map, cityToggle, signal, fog = true) {
         }
         if (selected) {
             updateZoomButton();
-            if (selected.depthProfiles) updateProfile();
+            if (selected.depthProfiles || selected.diagram) updateProfile();
         }
         const entries = [];
         const reservedNames = new Set();
@@ -307,6 +327,11 @@ export function mountMapPlaces(root, map, cityToggle, signal, fog = true) {
         const plan = plans.get(selected.name);
         if (map.getZoom() === zoom && plan) {
             openPlan(plan);
+            return;
+        }
+        if (selected.diagram) {
+            find('#place-title').focus({ preventScroll: true });
+            map.setView(markerPosition(selected, zoom), zoom, { animate: false });
             return;
         }
         const project = place => map.project(markerPosition(place, zoom), zoom);

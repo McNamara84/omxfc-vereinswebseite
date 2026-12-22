@@ -121,6 +121,31 @@ it('keeps the submerged city and Sisco South on their separate marker layers', a
     expect(pin('Sisco South')).not.toBeNull();
 });
 
+it.each([
+    ['Orbargol', 'hydrit', 'Südtor', 369],
+    ['Basis vor Mombassa', 'station', 'Kuppeln', 181],
+    ['Samarco', 'water', 'Anleger', 21],
+])('opens the Z12 diagram for %s and keeps it with the selected layer', async (name, type, description, depth) => {
+    const place = places.find(entry => entry.name === name);
+    mount();
+    map.setView([place.lat, place.lon], 7);
+    await paint();
+    pin(name).click();
+    expect(card.querySelector('.place-diagram')).toBeNull();
+    find('[data-place-zoom]').click();
+    await paint();
+    expect(map.getZoom()).toBe(12);
+    expect(document.activeElement).toBe(find('#place-title'));
+    expect(card.querySelector('.place-diagram').alt).toContain(description);
+    expect(card.querySelector('[role="img"]').getAttribute('aria-label')).toContain(`Mitte ${depth} m`);
+    expect(card.querySelector('figure span.at-city')).not.toBeNull();
+    map.setZoom(11);
+    expect(card.querySelector('.place-diagram')).toBeNull();
+    filter(type);
+    expect(card.hidden).toBe(true);
+    expect(pin(name)).toBeNull();
+});
+
 it('keeps Torkur in the visible copy of the Bering Sea and scales the model profile with zoom', async () => {
     const torkur = places.find(place => place.name === 'Torkur');
     const position = [torkur.lat, torkur.lon + 360];

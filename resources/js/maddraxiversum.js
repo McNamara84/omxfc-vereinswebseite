@@ -23,8 +23,10 @@ import sylvaania from '../maps/maddraxiversum/sylvaania/coverage.json';
 import alanta from '../maps/maddraxiversum/alanta/coverage.json';
 import nordmeer from '../maps/maddraxiversum/nordmeer/coverage.json';
 import pazifa from '../maps/maddraxiversum/pazifa/coverage.json';
+import midaa from '../maps/maddraxiversum/midaa/coverage.json';
 
-const regionBounds = [[-60.25, -180], [81.3, 180]];
+const regionBounds = [[fogBounds[0][0], -180], [81.3, 180]];
+const seas = [alanta, nordmeer, pazifa, midaa];
 
 function covered(region, x, y, z) {
     const ranges = region[z]?.[y] ?? [];
@@ -52,7 +54,7 @@ function terrain(url, options, worldZoom, seaZoom) {
         for (let level = z; level >= Math.min(z, seaZoom); level--) {
             const column = x >> (z - level);
             const row = y >> (z - level);
-            if (covered(alanta, column, row, level) || covered(nordmeer, column, row, level) || covered(pazifa, column, row, level)) {
+            if (seas.some(sea => covered(sea, column, row, level))) {
                 return createTile(coords, done);
             }
         }

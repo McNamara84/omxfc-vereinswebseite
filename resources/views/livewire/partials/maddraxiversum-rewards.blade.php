@@ -4,6 +4,7 @@
             <strong>Maddraxiversum · Euree</strong>
             <p>Der Grundzugang umfasst Ittalya, die Alanta-See mit ihren Randmeeren und die Unterwasserorte.
                 Das Nordmeer bis zur Beringsee mit den Nebelinseln und Tromsoy sowie die Pazifa-See mit Hawaii, den Galapagos-Inseln und der Bucht von Sub’Sisco sind automatisch ohne zusätzliche Baxx freigeschaltet.
+                Auch die Midaa-See mit ihren kleinen Inseln und das Südpolarmeer rund um die Antakis gehören dazu.
                 Danach kannst du die Länder in beliebiger Reihenfolge freischalten.</p>
         </caption>
         <thead>

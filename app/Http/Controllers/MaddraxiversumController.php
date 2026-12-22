@@ -414,6 +414,7 @@ class MaddraxiversumController extends Controller
         // sich an ihren Rändern ein. Die vorhandenen Landkarten behalten Vorrang.
         for ($level = min($z, self::SEA_ZOOM); $level <= $z; $level++) {
             $scale = 1 << ($z - $level);
+            $tile = $this->overlayBlock($tile, 'midaa', $level, $x, $y, $scale);
             $tile = $this->overlayBlock($tile, 'pazifa', $level, $x, $y, $scale);
             $tile = $this->overlayBlock($tile, 'nordmeer', $level, $x, $y, $scale);
             // Am Übergang zur Nordsee die modellierten Inseln wie Doggarland erhalten.
