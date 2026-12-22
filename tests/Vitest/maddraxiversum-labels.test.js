@@ -55,6 +55,27 @@ it('opens an island detail in the displayed world copy using a real button', asy
     expect(document.activeElement).toBe(root);
 });
 
+it('loads the polar projection only on request and closes it when the map is unmounted', async () => {
+    root.insertAdjacentHTML('afterend', '<dialog data-polar-overview><img data-src="/polar"></dialog>');
+    const dialog = document.querySelector('[data-polar-overview]');
+    dialog.showModal = vi.fn(() => { dialog.open = true; });
+    dialog.close = vi.fn(() => { dialog.open = false; });
+    http.get.mockResolvedValue(catalog({
+        ...label('Nordpolarmeer'), scene: { title: 'Nordpolarmeer', polar: true, source: 'MX 51', url: '/wiki' },
+    }));
+    mount();
+    await paint();
+    root.querySelector('.maddraxiversum-label button').click();
+    const open = root.querySelector('.map-scene button[aria-haspopup="dialog"]');
+    expect(open.textContent).toBe('Zur Polansicht');
+    expect(dialog.querySelector('img').hasAttribute('src')).toBe(false);
+    open.click();
+    expect(dialog.querySelector('img').getAttribute('src')).toBe('/polar');
+    expect(dialog.open).toBe(true);
+    controller.abort();
+    expect(dialog.close).toHaveBeenCalledOnce();
+});
+
 it('shows the scene and depth profile only while the shared labels are on', async () => {
     http.get.mockResolvedValue(catalog({
         ...label('Kalan Nauri'),

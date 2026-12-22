@@ -134,9 +134,8 @@ describe('Maddraxiversum lifecycle', () => {
         mount(); wikiCities.click(); await tick();
         expect(mocks.leaflet.map).toHaveBeenCalledWith(document.getElementById('map'), expect.objectContaining({ minZoom: 0, maxZoom: 12 }));
         expect(mocks.map.attributionControl.setPosition).toHaveBeenCalledWith('bottomleft');
-        expect(mocks.leaflet.latLngBounds).toHaveBeenCalledWith([[-85.051129, -180], [81.3, 180]]);
         const [[, west], [north, east]] = mocks.leaflet.map.mock.calls[0][1].maxBounds;
-        expect(north).toBeLessThan(85.051129);
+        expect(north).toBe(85.051129);
         expect(east).toBeGreaterThan(204);
         expect(west).toBeLessThan(-180);
         expect(mocks.leaflet.tileLayer).toHaveBeenCalledTimes(2);
@@ -163,7 +162,8 @@ describe('Maddraxiversum lifecycle', () => {
         mount(); await tick();
         const [url, options] = mocks.leaflet.tileLayer.mock.calls[1];
         expect(url).toContain('/ittalya/');
-        expect(options).toMatchObject({ minZoom: 7, maxZoom: 12, bounds: [[-85.051129, -180], [81.3, 180]] });
+        expect(options).toMatchObject({ minZoom: 7, maxZoom: 12, bounds: [[-85.051129, -210], [85.051129, 210]] });
+        expect(mocks.leaflet.tileLayer.mock.calls[0][1].bounds).toEqual(options.bounds);
         expect(options.noWrap).toBeFalsy();
         const scale = mocks.leaflet.control.scale.mock.results[0].value;
         expect(scale.getContainer().hidden).toBe(true);
@@ -198,6 +198,8 @@ describe('Maddraxiversum lifecycle', () => {
             // Offene Midaa-See, Orbargol, Mombassa, Ashmore, Arkta, Schelfland und beide Seiten von 180°.
             [3003, 2048], [3434, 2214], [2500, 2094], [3447, 2188], [1044, 3124], [3952, 3524],
             [4091, 3003], [4, 3003], [10, 3900],
+            // Irische See, St.-Georgs-Kanal, Bristolkanal, Rymaris, Südsumpf und Nordpolarmeer.
+            [1993, 1314], [1987, 1355], [2005, 1365], [2241, 1518], [2653, 1597], [10, 40],
         ]) {
             for (let z = 7; z <= 12; z++) {
                 const x = column >> (12 - z);
@@ -206,8 +208,8 @@ describe('Maddraxiversum lifecycle', () => {
             }
         }
         const done = vi.fn();
-        const gap = details.createTile({ z: 12, x: 2180, y: 1538 }, done);
-        const outside = details.createTile({ z: 12, x: 10, y: 40 }, done);
+        const gap = details.createTile({ z: 12, x: 2412, y: 1274 }, done);
+        const outside = details.createTile({ z: 12, x: 2195, y: 1754 }, done);
         expect(done).not.toHaveBeenCalled();
         await tick();
         expect(done).toHaveBeenCalledWith(null, gap);

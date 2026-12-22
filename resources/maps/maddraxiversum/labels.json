@@ -42,7 +42,7 @@
             {"lat": -4.74068, "lon": -100.54688}
         ]},
         {"name": "Ausala", "region": "world", "kind": "continent", "lat": -24.20689, "lon": 133.59375, "width": 93, "size": 20, "spacing": 2.1},
-        {"name": "Midmeer", "kind": "sea", "lat": 35.88905, "lon": 23.02734, "width": 72, "size": 17, "spacing": 0.75},
+        {"name": "Midmeer", "region": "sea", "kind": "sea", "lat": 35.88905, "lon": 23.02734, "width": 72, "size": 17, "spacing": 0.75, "focus": {"lat": 36.88, "lon": 27.308, "zoom": 12}, "scene": {"title": "Das Zwischenmeer", "body": "Die Hydriten nennen das Midmeer zwischen Euree und Afra auch Zwischenmeer. Im Norden erstreckt sich die Aadrya, im Osten das Ägäische Meer.", "source": "MX 133 · HC 10", "url": "https://de.maddraxikon.com/index.php?title=Midmeer&oldid=124524"}},
         {"name": "Karibik", "kind": "sea", "lat": 15.28419, "lon": -71.19141, "width": 54, "size": 15, "spacing": 0.5},
         {"name": "Gomex-See", "kind": "sea", "lat": 25.32417, "lon": -89.82422, "width": 70, "size": 14, "spacing": 0.2},
         {"name": "Appalachen", "region": "world", "kind": "range", "lat": 37.99616, "lon": -80.68359, "width": 102, "size": 13, "spacing": 1.4, "angle": -48},
@@ -53,6 +53,12 @@
         {"name": "Rocky Mountains", "region": "world", "kind": "range", "lat": 41, "lon": -113, "width": 137, "size": 12, "spacing": 1.3, "angle": 51}
     ],
     "4": [
+        {"name": "Nordpolarmeer", "region": "sea", "kind": "sea", "lat": 82.8, "lon": 7.5, "width": 208, "size": 27, "scene": {"title": "Nordpolarmeer", "body": "Auf der Weltkarte endet die Projektion bei 85,05° Nord. Die Polansicht zeigt auch das Meer jenseits dieser Grenze. Ihr Mittelpunkt ist der geografische Nordpol des bisherigen Gradnetzes.", "source": "MX 51", "url": "https://de.maddraxikon.com/index.php?title=Erde&oldid=124235", "polar": true}, "alternatives": [
+            {"lon": 102},
+            {"lon": -109},
+            {"lon": -178},
+            {"lon": -54}
+        ]},
         {"name": "Midaa-See", "region": "sea", "kind": "sea", "lat": -12.726084, "lon": 72.861328, "width": 153, "size": 36, "focus": {"lat": -3.5, "lon": 41.15, "zoom": 7}, "alternatives": [
             {"lat": -23.362429, "lon": 79.277344, "width": 149, "size": 35, "focus": {"lat": -14.46, "lon": 121.885, "zoom": 7}}
         ]},
@@ -75,7 +81,7 @@
             {"lat": -4.74068, "lon": -100.54688}
         ]},
         {"name": "Espaana", "region": "world", "kind": "country", "lat": 39.90974, "lon": -0.35156, "width": 86, "size": 21, "spacing": 1},
-        {"name": "Midmeer", "kind": "sea", "lat": 33.79741, "lon": 15.99609, "width": 89, "size": 21, "spacing": 1.4},
+        {"name": "Midmeer", "region": "sea", "kind": "sea", "lat": 33.79741, "lon": 15.99609, "width": 89, "size": 21, "spacing": 1.4, "focus": {"lat": 38.54, "lon": 14.94, "zoom": 12}, "scene": {"title": "Das Zwischenmeer", "body": "Die Hydriten nennen das Midmeer zwischen Euree und Afra auch Zwischenmeer. Im Norden erstreckt sich die Aadrya, im Osten das Ägäische Meer.", "source": "MX 133 · HC 10", "url": "https://de.maddraxikon.com/index.php?title=Midmeer&oldid=124524"}},
         {"name": "Nordmeer", "kind": "sea", "lat": 62.91523, "lon": -1.05469, "width": 91, "size": 20, "spacing": 1},
         {"name": "Fraace", "region": "fraace", "kind": "country", "lat": 47.87214, "lon": 1.23047, "width": 59, "size": 18, "spacing": 0.7},
         {"name": "Karibik", "kind": "sea", "lat": 15.28419, "lon": -71.19141, "width": 65, "size": 18, "spacing": 0.5},
@@ -101,6 +107,13 @@
         {"name": "Himalaya", "region": "world", "kind": "range", "lat": 28.8, "lon": 86.1, "width": 104, "size": 16, "spacing": 2.6, "angle": 14}
     ],
     "5": [
+        {"name": "Nordpolarmeer", "region": "sea", "kind": "sea", "lat": 84.28, "lon": 7.5, "width": 240, "size": 31, "scene": {"title": "Nordpolarmeer", "body": "Auf der Weltkarte endet die Projektion bei 85,05° Nord. Die Polansicht zeigt auch das Meer jenseits dieser Grenze. Ihr Mittelpunkt ist der geografische Nordpol des bisherigen Gradnetzes.", "source": "MX 51", "url": "https://de.maddraxikon.com/index.php?title=Erde&oldid=124235", "polar": true}, "alternatives": [
+            {"lon": 102},
+            {"lon": -109},
+            {"lon": -178},
+            {"lon": -54}
+        ]},
+        {"name": "Schwarzes Meer", "region": "sea", "kind": "sea", "lat": 43.32, "lon": 34.49, "width": 151, "size": 18, "focus": {"lat": 44.351, "lon": 33.281, "zoom": 12}, "scene": {"title": "Über dem Schwarzen Meer", "body": "Matt, Aruula, Rulfan und Alastar überquerten das Meer 2527 an Bord der MYRIAL II. Später folgte Juefaan einem Notruf an diese Küste.", "source": "MX 288 · 395", "url": "https://de.maddraxikon.com/index.php?title=Schwarzes_Meer&oldid=118607"}},
         {"name": "Ross-Meer", "region": "sea", "kind": "sea", "lat": -71.399165, "lon": 179.956055, "width": 109, "size": 25, "focus": {"lat": -77.72, "lon": 167.1, "zoom": 7}},
         {"name": "Südpolarmeer", "region": "sea", "kind": "sea", "lat": -67.024588, "lon": -170.332031, "width": 175, "size": 30, "focus": {"lat": -68.269387, "lon": -88.242187, "zoom": 7}, "alternatives": [
             {"lat": -62, "lon": -80, "width": 159, "size": 24}
@@ -139,7 +152,9 @@
         {"name": "Noorweje", "region": "world", "kind": "country", "lat": 61.22796, "lon": 9.4043, "width": 90, "size": 19, "spacing": 0.35},
         {"name": "Sveedi", "region": "sveedi", "kind": "country", "lat": 57.82136, "lon": 14.45801, "width": 63, "size": 19, "spacing": 0.7},
         {"name": "Ittalya", "region": "ittalya", "kind": "country", "lat": 44.43378, "lon": 11.03027, "width": 56, "size": 18, "spacing": 0.6},
-        {"name": "Midmeer", "kind": "sea", "lat": 40.58058, "lon": 5.58105, "width": 75, "size": 18, "spacing": 0.6},
+        {"name": "Midmeer", "region": "sea", "kind": "sea", "lat": 40.58058, "lon": 5.58105, "width": 75, "size": 18, "spacing": 0.6, "focus": {"lat": 37.1068, "lon": 10.8734, "zoom": 12}, "scene": {"title": "Das Zwischenmeer", "body": "Die Hydriten nennen das Midmeer zwischen Euree und Afra auch Zwischenmeer. Im Norden erstreckt sich die Aadrya, im Osten das Ägäische Meer.", "source": "MX 133 · HC 10", "url": "https://de.maddraxikon.com/index.php?title=Midmeer&oldid=124524"}, "alternatives": [
+            {"lat": 35.34, "lon": 17.74, "width": 111, "size": 24, "focus": {"lat": 38.54, "lon": 14.94, "zoom": 12}}
+        ]},
         {"name": "Danmaak", "region": "world", "kind": "country", "lat": 55.75185, "lon": 9.97559, "width": 74, "size": 17, "spacing": 0.3},
         {"name": "Oystraich", "region": "world", "kind": "country", "lat": 47.5172, "lon": 15.38086, "width": 80, "size": 17, "spacing": 0.45},
         {"name": "Skoothenland", "region": "world", "kind": "country", "lat": 56.921, "lon": -3.64746, "width": 106, "size": 16, "spacing": 0.45},
@@ -171,6 +186,14 @@
         {"name": "Ozark Mountains", "region": "world", "kind": "range", "lat": 37.182202, "lon": -92.515869, "width": 169, "size": 14, "spacing": 2.2, "angle": -14}
     ],
     "6": [
+        {"name": "Nordpolarmeer", "region": "sea", "kind": "sea", "lat": 84.28, "lon": 7.5, "width": 210, "size": 28, "scene": {"title": "Nordpolarmeer", "body": "Auf der Weltkarte endet die Projektion bei 85,05° Nord. Die Polansicht zeigt auch das Meer jenseits dieser Grenze. Ihr Mittelpunkt ist der geografische Nordpol des bisherigen Gradnetzes.", "source": "MX 51", "url": "https://de.maddraxikon.com/index.php?title=Erde&oldid=124235", "polar": true}, "alternatives": [
+            {"lon": 102},
+            {"lon": -109},
+            {"lon": -178},
+            {"lon": -54}
+        ]},
+        {"name": "Schwarzes Meer", "region": "sea", "kind": "sea", "lat": 43.32, "lon": 34.49, "width": 209, "size": 25, "focus": {"lat": 44.351, "lon": 33.281, "zoom": 12}, "scene": {"title": "Über dem Schwarzen Meer", "body": "Matt, Aruula, Rulfan und Alastar überquerten das Meer 2527 an Bord der MYRIAL II. Später folgte Juefaan einem Notruf an diese Küste.", "source": "MX 288 · 395", "url": "https://de.maddraxikon.com/index.php?title=Schwarzes_Meer&oldid=118607"}},
+        {"name": "Kaspisches Meer", "region": "sea", "kind": "sea", "lat": 41.99, "lon": 50.7, "width": 152, "size": 18, "angle": -63, "focus": {"lat": 36.801, "lon": 53.188, "zoom": 12}, "scene": {"title": "Der Sumpf am Südufer", "body": "Das Kaspische Meer ist ein Binnensee. Zwischen den Wasserarmen am versumpften Südufer ragen abgestorbene Bäume auf. Hier entstand der Zirkus der Hoffnung.", "source": "MX 289", "url": "https://de.maddraxikon.com/index.php?title=Kaspisches_Meer&oldid=115977"}},
         {"name": "Kanal von Mosambik", "region": "sea", "kind": "sea", "lat": -18.417079, "lon": 40.847168, "width": 174, "size": 19, "angle": -71, "focus": {"lat": -12.175, "lon": 44.15, "zoom": 9}},
         {"name": "Midaa-See", "region": "sea", "kind": "sea", "lat": -14.764259, "lon": 52.141113, "width": 133, "size": 30, "alternatives": [
             {"lat": -18.4, "lon": 78.2, "width": 164, "size": 32, "focus": {"lat": -14.46, "lon": 121.885, "zoom": 7}}
@@ -249,7 +272,9 @@
         {"name": "Sveedi", "region": "sveedi", "kind": "country", "lat": 57.82136, "lon": 14.45801, "width": 73, "size": 22, "spacing": 0.7},
         {"name": "Virginia", "region": "world", "kind": "region", "lat": 37.31775, "lon": -78.66211, "width": 83, "size": 22, "spacing": 0.8},
         {"name": "Ittalya", "region": "ittalya", "kind": "country", "lat": 43.16512, "lon": 12.17285, "width": 66, "size": 21, "spacing": 0.6},
-        {"name": "Midmeer", "kind": "sea", "lat": 40.58058, "lon": 5.58105, "width": 88, "size": 21, "spacing": 0.6},
+        {"name": "Midmeer", "region": "sea", "kind": "sea", "lat": 40.58058, "lon": 5.58105, "width": 88, "size": 21, "spacing": 0.6, "focus": {"lat": 37.1068, "lon": 10.8734, "zoom": 12}, "scene": {"title": "Das Zwischenmeer", "body": "Die Hydriten nennen das Midmeer zwischen Euree und Afra auch Zwischenmeer. Im Norden erstreckt sich die Aadrya, im Osten das Ägäische Meer.", "source": "MX 133 · HC 10", "url": "https://de.maddraxikon.com/index.php?title=Midmeer&oldid=124524"}, "alternatives": [
+            {"lat": 35.34, "lon": 17.74, "width": 111, "size": 24, "focus": {"lat": 38.54, "lon": 14.94, "zoom": 12}}
+        ]},
         {"name": "North Carolina", "region": "world", "kind": "region", "lat": 35.67515, "lon": -79.54102, "width": 151, "size": 21, "spacing": 0.75},
         {"name": "Oystraich", "region": "world", "kind": "country", "lat": 46.90525, "lon": 16.41357, "width": 101, "size": 21, "spacing": 0.9},
         {"name": "Danmaak", "region": "world", "kind": "country", "lat": 55.75185, "lon": 9.97559, "width": 88, "size": 20, "spacing": 0.3},
@@ -310,6 +335,15 @@
         {"name": "Werchojansker Gebirge", "region": "world", "kind": "range", "lat": 65.55, "lon": 140.36, "width": 282, "size": 17, "spacing": 2.5, "angle": 22}
     ],
     "7": [
+        {"name": "Nordpolarmeer", "region": "sea", "kind": "sea", "lat": 84.28, "lon": 7.5, "width": 180, "size": 24, "scene": {"title": "Nordpolarmeer", "body": "Auf der Weltkarte endet die Projektion bei 85,05° Nord. Die Polansicht zeigt auch das Meer jenseits dieser Grenze. Ihr Mittelpunkt ist der geografische Nordpol des bisherigen Gradnetzes.", "source": "MX 51", "url": "https://de.maddraxikon.com/index.php?title=Erde&oldid=124235", "polar": true}, "alternatives": [
+            {"lon": 102},
+            {"lon": -109},
+            {"lon": -178},
+            {"lon": -54}
+        ]},
+        {"name": "Schwarzes Meer", "region": "sea", "kind": "sea", "lat": 43.32, "lon": 34.49, "width": 223, "size": 27, "focus": {"lat": 44.351, "lon": 33.281, "zoom": 12}, "scene": {"title": "Über dem Schwarzen Meer", "body": "Matt, Aruula, Rulfan und Alastar überquerten das Meer 2527 an Bord der MYRIAL II. Später folgte Juefaan einem Notruf an diese Küste.", "source": "MX 288 · 395", "url": "https://de.maddraxikon.com/index.php?title=Schwarzes_Meer&oldid=118607"}},
+        {"name": "Kaspisches Meer", "region": "sea", "kind": "sea", "lat": 40.97, "lon": 50.87, "width": 205, "size": 24, "focus": {"lat": 36.801, "lon": 53.188, "zoom": 12}, "scene": {"title": "Der Sumpf am Südufer", "body": "Das Kaspische Meer ist ein Binnensee. Zwischen den Wasserarmen am versumpften Südufer ragen abgestorbene Bäume auf. Hier entstand der Zirkus der Hoffnung.", "source": "MX 289", "url": "https://de.maddraxikon.com/index.php?title=Kaspisches_Meer&oldid=115977"}},
+        {"name": "Ägäisches Meer", "region": "sea", "kind": "sea", "lat": 36.4, "lon": 24.34, "width": 166, "size": 21, "focus": {"lat": 36.88, "lon": 27.308, "zoom": 12}, "scene": {"title": "Zwischen Greeca und Tuurk", "body": "Die Inseln des Ägäischen Meers ziehen sich bis vor die Küste Tuurks. Gegenüber von Bodrum liegt Koos.", "source": "MX 453", "url": "https://de.maddraxikon.com/index.php?title=Midmeer&oldid=124524"}},
         {"name": "Midaa-See", "region": "sea", "kind": "sea", "lat": -4.362843, "lon": 43.571777, "width": 145, "size": 33, "alternatives": [
             {"lat": -13.186468, "lon": 118.482056, "width": 112, "size": 25, "focus": {"lat": -14.46, "lon": 121.885, "zoom": 10}},
             {"lat": -50.625073, "lon": 66.373901, "width": 112, "size": 25},
@@ -391,9 +425,11 @@
             {"lat": 47.2121, "lon": 9.7009, "width": 148, "size": 22, "spacing": 1, "angle": 0},
             {"lat": 46.05036, "lon": 6.86646, "width": 154, "size": 22, "spacing": 2.1, "angle": -63}
         ]},
-        {"name": "Aadrya", "kind": "sea", "lat": 43.18115, "lon": 15.61157, "width": 163, "size": 29, "spacing": 5.6, "angle": 42},
-        {"name": "Midmeer", "kind": "sea", "lat": 39.56335, "lon": 11.92017, "width": 236, "size": 36, "spacing": 6.5, "alternatives": [
-            {"lat": 42.00033, "lon": 4.46045, "width": 122, "size": 30, "spacing": 0.35, "angle": 0}
+        {"name": "Aadrya", "region": "sea", "kind": "sea", "lat": 42.37, "lon": 16.58, "width": 77, "size": 20, "angle": 28, "focus": {"lat": 42.11081, "lon": 16.995673, "zoom": 12}, "scene": {"title": "Die Aadrya", "body": "Die Aadrya reicht im Norden bis Triest. Weiter südlich fällt ihr Grund steil ab. Hier liegt Rymaris rund 500 Meter unter der Oberfläche.", "source": "HC 14", "url": "https://de.maddraxikon.com/index.php?title=Midmeer&oldid=124524"}},
+        {"name": "Midmeer", "region": "sea", "kind": "sea", "lat": 39.56335, "lon": 11.92017, "width": 236, "size": 36, "spacing": 6.5, "focus": {"lat": 41.702, "lon": 12.068, "zoom": 12}, "scene": {"title": "Das Zwischenmeer", "body": "Die Hydriten nennen das Midmeer zwischen Euree und Afra auch Zwischenmeer. Im Norden erstreckt sich die Aadrya, im Osten das Ägäische Meer.", "source": "MX 133 · HC 10", "url": "https://de.maddraxikon.com/index.php?title=Midmeer&oldid=124524"}, "alternatives": [
+            {"lat": 42.00033, "lon": 4.46045, "width": 122, "size": 30, "spacing": 0.35, "angle": 0, "focus": {"lat": 42.188, "lon": 3.257, "zoom": 12}},
+            {"lat": 35.34, "lon": 17.74, "width": 111, "size": 24, "focus": {"lat": 38.54, "lon": 14.94, "zoom": 12}},
+            {"lat": 35.59, "lon": 29.3, "width": 123, "size": 27, "focus": {"lat": 36.88, "lon": 27.308, "zoom": 12}}
         ]},
         {"name": "Fraace", "region": "fraace", "kind": "country", "lat": 46.80006, "lon": 1.73584, "width": 150, "size": 29, "spacing": 6, "uppercase": true},
         {"name": "Ärmelkanal", "kind": "sea", "lat": 50.33845, "lon": -1.42822, "width": 142, "size": 27, "spacing": 0.35},
@@ -435,13 +471,19 @@
             {"lat": 67.43701, "lon": 20.78613}
         ]},
         {"name": "Dreizehn Inseln", "region": "sveedi", "kind": "island", "lat": 55.78275, "lon": 15.69946, "width": 171, "size": 23},
-        {"name": "Männerinsel", "region": "world", "kind": "island", "lat": 55.12413, "lon": 14.97582, "width": 138, "size": 23},
+        {"name": "Männerinsel", "region": "sea", "kind": "island", "lat": 55.12413, "lon": 14.97582, "width": 138, "size": 23, "scene": {"title": "Die Insel der Lauscher", "body": "Zwischen Doyzland und den Dreizehn Inseln liegt die Männerinsel. Das Meer verschlang Teile von Gudhjem und etwa die Hälfte der Häuser von Rønne.", "source": "MX 656", "url": "https://de.maddraxikon.com/index.php?title=M%C3%A4nnerinsel&oldid=124354"}, "focus": {"lat": 55.102, "lon": 14.703, "zoom": 12}},
         {"name": "Azoren", "region": "world", "kind": "island", "lat": 39.19794, "lon": -27.64329, "width": 81, "size": 23},
         {"name": "São Miguel", "region": "world", "kind": "island", "lat": 37.51816, "lon": -25.43504, "width": 120, "size": 23},
         {"name": "Kattegat", "kind": "sea", "lat": 57.13624, "lon": 11.39282, "width": 109, "size": 27},
         {"name": "Finnischer Meerbusen", "kind": "sea", "lat": 59.922, "lon": 26.059, "width": 181, "size": 19}
     ],
     "8": [
+        {"name": "Schwarzes Meer", "region": "sea", "kind": "sea", "lat": 43.32, "lon": 34.49, "width": 223, "size": 27, "focus": {"lat": 44.351, "lon": 33.281, "zoom": 12}, "scene": {"title": "Über dem Schwarzen Meer", "body": "Matt, Aruula, Rulfan und Alastar überquerten das Meer 2527 an Bord der MYRIAL II. Später folgte Juefaan einem Notruf an diese Küste.", "source": "MX 288 · 395", "url": "https://de.maddraxikon.com/index.php?title=Schwarzes_Meer&oldid=118607"}},
+        {"name": "Kaspisches Meer", "region": "sea", "kind": "sea", "lat": 37.527661, "lon": 52.776013, "width": 222, "size": 26, "focus": {"lat": 36.801, "lon": 53.188, "zoom": 12}, "scene": {"title": "Der Sumpf am Südufer", "body": "Das Kaspische Meer ist ein Binnensee. Zwischen den Wasserarmen am versumpften Südufer ragen abgestorbene Bäume auf. Hier entstand der Zirkus der Hoffnung.", "source": "MX 289", "url": "https://de.maddraxikon.com/index.php?title=Kaspisches_Meer&oldid=115977"}},
+        {"name": "Ägäisches Meer", "region": "sea", "kind": "sea", "lat": 36.534, "lon": 26.484, "width": 166, "size": 21, "focus": {"lat": 36.88, "lon": 27.308, "zoom": 12}, "scene": {"title": "Zwischen Greeca und Tuurk", "body": "Die Inseln des Ägäischen Meers ziehen sich bis vor die Küste Tuurks. Gegenüber von Bodrum liegt Koos.", "source": "MX 453", "url": "https://de.maddraxikon.com/index.php?title=Midmeer&oldid=124524"}},
+        {"name": "Majooca", "region": "sea", "kind": "island", "lat": 39.54, "lon": 2.951, "width": 99, "size": 20, "focus": {"lat": 39.957, "lon": 3.161, "zoom": 12}, "scene": {"title": "Majooca", "body": "Die frühere Insel Mallorca liegt vor der Ostküste Espaanas. Steile Hänge fallen an ihrer Nordseite ins Midmeer ab.", "source": "MX-Archiv", "url": "https://de.maddraxikon.com/index.php?title=Majooca&oldid=73228"}},
+        {"name": "Kreeta", "region": "world", "kind": "island", "lat": 35.197, "lon": 24.968, "width": 83, "size": 20, "scene": {"title": "Die Mine auf Kreeta", "body": "Rulfan musste auf der Insel als Sklave in einer Mine arbeiten.", "source": "HC 14", "url": "https://de.maddraxikon.com/index.php?title=Kreeta&oldid=73919"}},
+        {"name": "Zypern", "region": "world", "kind": "island", "lat": 34.998, "lon": 33.107, "width": 86, "size": 20, "scene": {"title": "Zwei Siedlungen auf Zypern", "body": "Eine Flutwelle trug Schlamm weit ins Inselinnere. Auf der Insel liegen ein Fischerdorf am Meer und die Enklave Troodos im Gebirge.", "source": "MX 459 · 465", "url": "https://de.maddraxikon.com/index.php?title=Zypern&oldid=124711"}},
         {"name": "Midaa-See", "region": "sea", "kind": "sea", "lat": -4.294375, "lon": 41.668396, "width": 108, "size": 24, "focus": {"lat": -4.068, "lon": 39.754, "zoom": 12}, "alternatives": [
             {"lat": -13.760728, "lon": 120.215149, "focus": {"lat": -14.46, "lon": 121.885, "zoom": 12}},
             {"lat": -13.549881, "lon": 124.370728, "width": 117, "size": 27, "focus": {"lat": -12.232, "lon": 123.03, "zoom": 12}}
@@ -534,9 +576,10 @@
         {"name": "Eisgebirge", "kind": "range", "lat": 46.58152, "lon": 10.17334, "width": 247, "size": 23, "spacing": 6, "angle": -11, "alternatives": [
             {"lat": 44.91036, "lon": 6.00403, "width": 154, "size": 22, "spacing": 2.1, "angle": -54}
         ]},
-        {"name": "Aadrya", "kind": "sea", "lat": 43.18115, "lon": 15.61157, "width": 163, "size": 29, "spacing": 5.6, "angle": 42},
-        {"name": "Midmeer", "kind": "sea", "lat": 39.56335, "lon": 11.92017, "width": 236, "size": 36, "spacing": 6.5, "alternatives": [
-            {"lat": 42.43967, "lon": 5.73486, "width": 122, "size": 30, "spacing": 0.35, "angle": 0}
+        {"name": "Aadrya", "region": "sea", "kind": "sea", "lat": 42.480559, "lon": 16.314521, "width": 100, "size": 26, "angle": 28, "focus": {"lat": 42.11081, "lon": 16.995673, "zoom": 12}, "scene": {"title": "Die Aadrya", "body": "Die Aadrya reicht im Norden bis Triest. Weiter südlich fällt ihr Grund steil ab. Hier liegt Rymaris rund 500 Meter unter der Oberfläche.", "source": "HC 14", "url": "https://de.maddraxikon.com/index.php?title=Midmeer&oldid=124524"}},
+        {"name": "Midmeer", "region": "sea", "kind": "sea", "lat": 39.56335, "lon": 11.92017, "width": 236, "size": 36, "spacing": 6.5, "focus": {"lat": 41.702, "lon": 12.068, "zoom": 12}, "scene": {"title": "Das Zwischenmeer", "body": "Die Hydriten nennen das Midmeer zwischen Euree und Afra auch Zwischenmeer. Im Norden erstreckt sich die Aadrya, im Osten das Ägäische Meer.", "source": "MX 133 · HC 10", "url": "https://de.maddraxikon.com/index.php?title=Midmeer&oldid=124524"}, "alternatives": [
+            {"lat": 42.43967, "lon": 5.73486, "width": 122, "size": 30, "spacing": 0.35, "angle": 0, "focus": {"lat": 37.1068, "lon": 10.8734, "zoom": 12}},
+            {"lat": 35.34, "lon": 17.74, "width": 111, "size": 24, "focus": {"lat": 38.54, "lon": 14.94, "zoom": 12}}
         ]},
         {"name": "Fraace", "region": "fraace", "kind": "country", "lat": 48.07074, "lon": 1.77429, "width": 129, "size": 25, "spacing": 5, "uppercase": true},
         {"name": "Ärmelkanal", "kind": "sea", "lat": 49.96536, "lon": 0.01648, "width": 126, "size": 24, "spacing": 0.35, "alternatives": [
@@ -594,12 +637,20 @@
         {"name": "Skagerrak", "kind": "sea", "lat": 57.77283, "lon": 8.54551, "width": 116, "size": 27},
         {"name": "Dreizehn Inseln", "region": "sveedi", "kind": "island", "lat": 55.92151, "lon": 15.75989, "width": 171, "size": 23},
         {"name": "Kattegat", "kind": "sea", "lat": 57.02578, "lon": 10.83252, "width": 109, "size": 27},
-        {"name": "Männerinsel", "region": "world", "kind": "island", "lat": 55.015, "lon": 14.975, "width": 138, "size": 23},
+        {"name": "Männerinsel", "region": "sea", "kind": "island", "lat": 55.015, "lon": 14.975, "width": 138, "size": 23, "scene": {"title": "Die Insel der Lauscher", "body": "Zwischen Doyzland und den Dreizehn Inseln liegt die Männerinsel. Das Meer verschlang Teile von Gudhjem und etwa die Hälfte der Häuser von Rønne.", "source": "MX 656", "url": "https://de.maddraxikon.com/index.php?title=M%C3%A4nnerinsel&oldid=124354"}, "focus": {"lat": 55.102, "lon": 14.703, "zoom": 12}},
         {"name": "Jamaika", "region": "world", "kind": "island", "lat": 18.3109, "lon": -77.26249, "width": 91, "size": 23},
         {"name": "Puerto Rico", "region": "world", "kind": "island", "lat": 18.24761, "lon": -66.46944, "width": 128, "size": 23},
         {"name": "Kuba", "region": "world", "kind": "island", "lat": 21.54319, "lon": -79.65751, "width": 60, "size": 23}
     ],
     "9": [
+        {"name": "Aadrya", "region": "sea", "kind": "sea", "lat": 42.295956, "lon": 16.655097, "width": 108, "size": 28, "angle": 28, "focus": {"lat": 42.11081, "lon": 16.995673, "zoom": 12}, "scene": {"title": "Die Aadrya", "body": "Die Aadrya reicht im Norden bis Triest. Weiter südlich fällt ihr Grund steil ab. Hier liegt Rymaris rund 500 Meter unter der Oberfläche.", "source": "HC 14", "url": "https://de.maddraxikon.com/index.php?title=Midmeer&oldid=124524"}},
+        {"name": "Schwarzes Meer", "region": "sea", "kind": "sea", "lat": 44.164123, "lon": 33.281, "width": 226, "size": 27, "focus": {"lat": 44.351, "lon": 33.281, "zoom": 12}, "scene": {"title": "Das Ende der SOKOL", "body": "2546 schleppten Juefaan und die Besatzung der LIBERTIA das Atom-U-Boot SOKOL vom Hafen in Richtung des Grabens. Dort explodierte es.", "source": "MX 395", "url": "https://de.maddraxikon.com/index.php?title=Schwarzes_Meer&oldid=118607", "profile": {"km": 31, "depths": [1802, 1805, 1805, 1803, 1799, 1798, 1808, 1812, 1799, 1784, 1779, 1767, 1715, 1608, 1475, 1397, 1338, 1290, 1284, 1310, 1323, 1272, 1169, 1059, 977, 936, 902, 859, 833, 831, 813, 775, 753, 760, 771, 758, 712, 655, 610, 551, 473, 381, 291, 217, 174, 155, 137, 125], "centerDepth": 1009, "caption": "Das Ende der SOKOL."}}},
+        {"name": "Kaspisches Meer", "region": "sea", "kind": "sea", "lat": 37.165204, "lon": 52.982006, "width": 222, "size": 26, "focus": {"lat": 36.801, "lon": 53.188, "zoom": 12}, "scene": {"title": "Der Sumpf am Südufer", "body": "Das Kaspische Meer ist ein Binnensee. Zwischen den Wasserarmen am versumpften Südufer ragen abgestorbene Bäume auf. Hier entstand der Zirkus der Hoffnung.", "source": "MX 289", "url": "https://de.maddraxikon.com/index.php?title=Kaspisches_Meer&oldid=115977"}},
+        {"name": "Ägäisches Meer", "region": "sea", "kind": "sea", "lat": 36.534, "lon": 26.484, "width": 166, "size": 21, "focus": {"lat": 36.88, "lon": 27.308, "zoom": 12}, "scene": {"title": "Zwischen Greeca und Tuurk", "body": "Die Inseln des Ägäischen Meers ziehen sich bis vor die Küste Tuurks. Gegenüber von Bodrum liegt Koos.", "source": "MX 453", "url": "https://de.maddraxikon.com/index.php?title=Midmeer&oldid=124524"}},
+        {"name": "Majooca", "region": "sea", "kind": "island", "lat": 39.54, "lon": 2.951, "width": 99, "size": 20, "focus": {"lat": 39.957, "lon": 3.161, "zoom": 12}, "scene": {"title": "Majooca", "body": "Die frühere Insel Mallorca liegt vor der Ostküste Espaanas. Steile Hänge fallen an ihrer Nordseite ins Midmeer ab.", "source": "MX-Archiv", "url": "https://de.maddraxikon.com/index.php?title=Majooca&oldid=73228"}},
+        {"name": "Nebelinseln", "region": "sea", "kind": "island", "lat": 38.767064, "lon": 14.866055, "width": 134, "size": 20, "focus": {"lat": 38.54, "lon": 14.94, "zoom": 12}, "scene": {"title": "Die Nebelinseln im Midmeer", "body": "Die Inselgruppe von Königin Alta ist auch als Neblige Inseln bekannt. Sie liegt weit entfernt von den neun gleichnamigen Inseln im Nordmeer.", "source": "HC 10", "url": "https://de.maddraxikon.com/index.php?title=Nebelinseln_%28Midmeer%29&oldid=73558"}},
+        {"name": "Kreeta", "region": "world", "kind": "island", "lat": 35.197, "lon": 24.968, "width": 83, "size": 20, "scene": {"title": "Die Mine auf Kreeta", "body": "Rulfan musste auf der Insel als Sklave in einer Mine arbeiten.", "source": "HC 14", "url": "https://de.maddraxikon.com/index.php?title=Kreeta&oldid=73919"}},
+        {"name": "Zypern", "region": "world", "kind": "island", "lat": 34.998, "lon": 33.107, "width": 86, "size": 20, "scene": {"title": "Zwei Siedlungen auf Zypern", "body": "Eine Flutwelle trug Schlamm weit ins Inselinnere. Auf der Insel liegen ein Fischerdorf am Meer und die Enklave Troodos im Gebirge.", "source": "MX 459 · 465", "url": "https://de.maddraxikon.com/index.php?title=Zypern&oldid=124711"}},
         {"name": "Midaa-See", "region": "sea", "kind": "sea", "lat": -35.665107, "lon": 22.114105, "width": 108, "size": 24, "alternatives": [
             {"lat": -4.420352, "lon": 40.799103, "width": 104, "focus": {"lat": -4.068, "lon": 39.754, "zoom": 12}}
         ]},
@@ -689,7 +740,9 @@
         {"name": "Vogesen", "region": "fraace", "kind": "range", "lat": 48.16059, "lon": 6.80054, "width": 141, "size": 25, "spacing": 2.1, "angle": -60},
         {"name": "Rhone", "kind": "sea", "lat": 45.26329, "lon": 4.72412, "width": 59, "size": 20, "spacing": 0.35, "angle": 79},
         {"name": "Kosikaa", "region": "fraace", "kind": "island", "lat": 42.08396, "lon": 9.06921, "width": 99, "size": 25, "spacing": 0.7, "angle": -63},
-        {"name": "Midmeer", "kind": "sea", "lat": 42.26308, "lon": 8.13263, "width": 106, "size": 26, "spacing": 0.35},
+        {"name": "Midmeer", "region": "sea", "kind": "sea", "lat": 42.26308, "lon": 8.13263, "width": 106, "size": 26, "spacing": 0.35, "focus": {"lat": 37.1068, "lon": 10.8734, "zoom": 12}, "scene": {"title": "Das Zwischenmeer", "body": "Die Hydriten nennen das Midmeer zwischen Euree und Afra auch Zwischenmeer. Im Norden erstreckt sich die Aadrya, im Osten das Ägäische Meer.", "source": "MX 133 · HC 10", "url": "https://de.maddraxikon.com/index.php?title=Midmeer&oldid=124524"}, "alternatives": [
+            {"lat": 37.434652, "lon": 10.368029, "width": 111, "size": 25}
+        ]},
         {"name": "Tamms", "region": "britana", "kind": "sea", "lat": 51.50703, "lon": 0.60699, "width": 66, "size": 19, "spacing": 0.35},
         {"name": "Ärmelkanal", "kind": "sea", "lat": 50.96881, "lon": 1.74683, "width": 126, "size": 23, "spacing": 0.35, "alternatives": [
             {"lat": 50.1241, "lon": -3.1778, "width": 126, "size": 23, "spacing": 0.35, "angle": 0}
@@ -725,9 +778,16 @@
         {"name": "Kattegat", "kind": "sea", "lat": 57.3695, "lon": 10.9259, "width": 109, "size": 27},
         {"name": "Ilha de Maracá", "region": "world", "kind": "island", "lat": 2.07884, "lon": -50.41317, "width": 160, "size": 23},
         {"name": "Brasiil", "region": "world", "kind": "country", "lat": 1.32387, "lon": -51.30581, "width": 111, "size": 23, "uppercase": true, "spacing": 3},
-        {"name": "Männerinsel", "region": "world", "kind": "island", "lat": 55.127, "lon": 14.95, "width": 138, "size": 23}
+        {"name": "Männerinsel", "region": "sea", "kind": "island", "lat": 55.127, "lon": 14.95, "width": 138, "size": 23, "scene": {"title": "Die Insel der Lauscher", "body": "Zwischen Doyzland und den Dreizehn Inseln liegt die Männerinsel. Das Meer verschlang Teile von Gudhjem und etwa die Hälfte der Häuser von Rønne.", "source": "MX 656", "url": "https://de.maddraxikon.com/index.php?title=M%C3%A4nnerinsel&oldid=124354"}, "focus": {"lat": 55.102, "lon": 14.703, "zoom": 12}}
     ],
     "10": [
+        {"name": "Aadrya", "region": "sea", "kind": "sea", "lat": 42.203451, "lon": 16.825385, "width": 100, "size": 26, "angle": 28, "focus": {"lat": 42.11081, "lon": 16.995673, "zoom": 12}, "scene": {"title": "Die Aadrya", "body": "Die Aadrya reicht im Norden bis Triest. Weiter südlich fällt ihr Grund steil ab. Hier liegt Rymaris rund 500 Meter unter der Oberfläche.", "source": "HC 14", "url": "https://de.maddraxikon.com/index.php?title=Midmeer&oldid=124524"}},
+        {"name": "Schwarzes Meer", "region": "sea", "kind": "sea", "lat": 44.257636, "lon": 33.281, "width": 226, "size": 27, "focus": {"lat": 44.351, "lon": 33.281, "zoom": 12}, "scene": {"title": "Das Ende der SOKOL", "body": "2546 schleppten Juefaan und die Besatzung der LIBERTIA das Atom-U-Boot SOKOL vom Hafen in Richtung des Grabens. Dort explodierte es.", "source": "MX 395", "url": "https://de.maddraxikon.com/index.php?title=Schwarzes_Meer&oldid=118607", "profile": {"km": 31, "depths": [1802, 1805, 1805, 1803, 1799, 1798, 1808, 1812, 1799, 1784, 1779, 1767, 1715, 1608, 1475, 1397, 1338, 1290, 1284, 1310, 1323, 1272, 1169, 1059, 977, 936, 902, 859, 833, 831, 813, 775, 753, 760, 771, 758, 712, 655, 610, 551, 473, 381, 291, 217, 174, 155, 137, 125], "centerDepth": 1009, "caption": "Das Ende der SOKOL."}}},
+        {"name": "Kaspisches Meer", "region": "sea", "kind": "sea", "lat": 36.98332, "lon": 53.085003, "width": 222, "size": 26, "focus": {"lat": 36.801, "lon": 53.188, "zoom": 12}, "scene": {"title": "Der Sumpf am Südufer", "body": "Das Kaspische Meer ist ein Binnensee. Zwischen den Wasserarmen am versumpften Südufer ragen abgestorbene Bäume auf. Hier entstand der Zirkus der Hoffnung.", "source": "MX 289", "url": "https://de.maddraxikon.com/index.php?title=Kaspisches_Meer&oldid=115977"}},
+        {"name": "Majooca", "region": "sea", "kind": "island", "lat": 39.54, "lon": 2.951, "width": 99, "size": 20, "focus": {"lat": 39.957, "lon": 3.161, "zoom": 12}, "scene": {"title": "Majooca", "body": "Die frühere Insel Mallorca liegt vor der Ostküste Espaanas. Steile Hänge fallen an ihrer Nordseite ins Midmeer ab.", "source": "MX-Archiv", "url": "https://de.maddraxikon.com/index.php?title=Majooca&oldid=73228"}},
+        {"name": "Koos", "region": "sea", "kind": "island", "lat": 36.869895, "lon": 27.233058, "width": 58, "size": 20, "focus": {"lat": 36.88, "lon": 27.308, "zoom": 12}, "scene": {"title": "Flucht nach Koos", "body": "Als die Siragippen die Region um Bodrum überrannten, flohen Menschen auf die vorgelagerte Insel Koos.", "source": "MX 503", "url": "https://de.maddraxikon.com/index.php?title=Koos&oldid=76148"}},
+        {"name": "Nebelinseln", "region": "sea", "kind": "island", "lat": 38.655619, "lon": 14.888027, "width": 134, "size": 20, "focus": {"lat": 38.54, "lon": 14.94, "zoom": 12}, "scene": {"title": "Die Nebelinseln im Midmeer", "body": "Die Inselgruppe von Königin Alta ist auch als Neblige Inseln bekannt. Sie liegt weit entfernt von den neun gleichnamigen Inseln im Nordmeer.", "source": "HC 10", "url": "https://de.maddraxikon.com/index.php?title=Nebelinseln_%28Midmeer%29&oldid=73558"}},
+        {"name": "Kirkall-Kaverne", "region": "sea", "kind": "sea", "lat": 55.698, "lon": -5.37, "width": 164, "size": 20, "focus": {"lat": 55.698, "lon": -5.37, "zoom": 12}, "scene": {"title": "Kirkall-Kaverne", "body": "Die Kaverne liegt unter Wasser auf dem Schelf vor Skoothenland. Der Schnitt folgt dem Meeresboden quer zum Sund.", "source": "MX 491", "url": "https://de.maddraxikon.com/index.php?title=Skoothenland&oldid=123506", "profile": {"km": 25, "depths": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 5, 27, 47, 63, 98, 120, 108, 98, 107, 109, 101, 109, 118, 101, 60, 3, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 17, 64, 99], "centerDepth": 105, "caption": "Kirkall-Kaverne."}}},
         {"name": "Karimun", "region": "sea", "kind": "island", "lat": -5.759471, "lon": 110.429764, "width": 98, "size": 24, "focus": {"lat": -5.85, "lon": 110.44, "zoom": 12}, "scene": {"title": "Karimun", "body": "Nach dem Angriff auf ihr Schiff trafen Aruula und Yngve auf die Mooken. Karimun ist die Hauptinsel des Archipels.", "source": "MX 176", "url": "https://de.maddraxikon.com/index.php?title=Insel_der_Flederm%C3%A4use&oldid=122658"}},
         {"name": "Javasee", "region": "sea", "kind": "sea", "lat": -5.973266, "lon": 110.837631, "width": 66, "size": 21},
         {"name": "Ashmore-Inseln", "region": "sea", "kind": "island", "lat": -12.142047, "lon": 123.033829, "width": 180, "size": 24, "focus": {"lat": -12.232, "lon": 123.03, "zoom": 12}, "scene": {"title": "Vor der Nordwestküste", "body": "Ein flaches Riff umgibt die drei Ashmore-Inseln. Die Gruppe liegt zwischen Timor und der Nordwestküste Ausalas.", "source": "MX 232", "url": "https://de.maddraxikon.com/index.php?title=Ashmore-Inseln&oldid=124915"}},
@@ -831,7 +891,7 @@
             {"lat": -37.02829, "lon": -12.78385, "width": 125, "size": 27, "spacing": 0}
         ]},
         {"name": "Pyrenäen", "region": "fraace", "kind": "range", "lat": 42.8085, "lon": 0.25818, "width": 162, "size": 26, "spacing": 2.1, "angle": 6},
-        {"name": "Midmeer", "kind": "sea", "lat": 43.2872, "lon": 4.48792, "width": 98, "size": 24, "spacing": 0.35},
+        {"name": "Midmeer", "region": "sea", "kind": "sea", "lat": 43.2872, "lon": 4.48792, "width": 98, "size": 24, "spacing": 0.35, "scene": {"title": "Das Zwischenmeer", "body": "Die Hydriten nennen das Midmeer zwischen Euree und Afra auch Zwischenmeer. Im Norden erstreckt sich die Aadrya, im Osten das Ägäische Meer.", "source": "MX 133 · HC 10", "url": "https://de.maddraxikon.com/index.php?title=Midmeer&oldid=124524"}},
         {"name": "Tamms", "region": "britana", "kind": "sea", "lat": 51.46342, "lon": 0.30212, "width": 66, "size": 19, "spacing": 0.35},
         {"name": "Test", "region": "britana", "kind": "sea", "lat": 51.05952, "lon": -1.54907, "width": 39, "size": 19, "spacing": 0.35},
         {"name": "Lyme Bay", "kind": "sea", "lat": 50.61113, "lon": -2.86743, "width": 105, "size": 23, "spacing": 0.35},
@@ -850,7 +910,7 @@
         ]},
         {"name": "Dreizehn Inseln", "region": "sveedi", "kind": "island", "lat": 55.97918, "lon": 15.47424, "width": 171, "size": 23},
         {"name": "Kattegat", "kind": "sea", "lat": 57.56226, "lon": 11.3887, "width": 109, "size": 27},
-        {"name": "Männerinsel", "region": "world", "kind": "island", "lat": 55.13529, "lon": 14.93077, "width": 138, "size": 23},
+        {"name": "Männerinsel", "region": "sea", "kind": "island", "lat": 55.13529, "lon": 14.93077, "width": 138, "size": 23, "scene": {"title": "Die Insel der Lauscher", "body": "Zwischen Doyzland und den Dreizehn Inseln liegt die Männerinsel. Das Meer verschlang Teile von Gudhjem und etwa die Hälfte der Häuser von Rønne.", "source": "MX 656", "url": "https://de.maddraxikon.com/index.php?title=M%C3%A4nnerinsel&oldid=124354"}, "focus": {"lat": 55.102, "lon": 14.703, "zoom": 12}},
         {"name": "Zeeland", "region": "world", "kind": "island", "lat": 55.81267, "lon": 12.17527, "width": 88, "size": 23},
         {"name": "Öresund", "kind": "sea", "lat": 55.80649, "lon": 12.65454, "width": 99, "size": 27},
         {"name": "Eluu-Insel", "region": "world", "kind": "island", "lat": 55.88224, "lon": 15.83817, "width": 113, "size": 23},
@@ -862,6 +922,13 @@
         {"name": "Eisiger Sund", "region": "sveedi", "kind": "sea", "lat": 56.10958, "lon": 15.78461, "width": 145, "size": 27}
     ],
     "11": [
+        {"name": "Aadrya", "region": "sea", "kind": "sea", "lat": 42.157147, "lon": 16.910529, "width": 93, "size": 24, "angle": 28, "focus": {"lat": 42.11081, "lon": 16.995673, "zoom": 12}, "scene": {"title": "Die Aadrya", "body": "Die Aadrya reicht im Norden bis Triest. Weiter südlich fällt ihr Grund steil ab. Hier liegt Rymaris rund 500 Meter unter der Oberfläche.", "source": "HC 14", "url": "https://de.maddraxikon.com/index.php?title=Midmeer&oldid=124524"}},
+        {"name": "Schwarzes Meer", "region": "sea", "kind": "sea", "lat": 44.304336, "lon": 33.281, "width": 226, "size": 27, "focus": {"lat": 44.351, "lon": 33.281, "zoom": 12}, "scene": {"title": "Das Ende der SOKOL", "body": "2546 schleppten Juefaan und die Besatzung der LIBERTIA das Atom-U-Boot SOKOL vom Hafen in Richtung des Grabens. Dort explodierte es.", "source": "MX 395", "url": "https://de.maddraxikon.com/index.php?title=Schwarzes_Meer&oldid=118607", "profile": {"km": 31, "depths": [1802, 1805, 1805, 1803, 1799, 1798, 1808, 1812, 1799, 1784, 1779, 1767, 1715, 1608, 1475, 1397, 1338, 1290, 1284, 1310, 1323, 1272, 1169, 1059, 977, 936, 902, 859, 833, 831, 813, 775, 753, 760, 771, 758, 712, 655, 610, 551, 473, 381, 291, 217, 174, 155, 137, 125], "centerDepth": 1009, "caption": "Das Ende der SOKOL."}}},
+        {"name": "Kaspisches Meer", "region": "sea", "kind": "sea", "lat": 36.892214, "lon": 53.136502, "width": 179, "size": 21, "focus": {"lat": 36.801, "lon": 53.188, "zoom": 12}, "scene": {"title": "Der Sumpf am Südufer", "body": "Das Kaspische Meer ist ein Binnensee. Zwischen den Wasserarmen am versumpften Südufer ragen abgestorbene Bäume auf. Hier entstand der Zirkus der Hoffnung.", "source": "MX 289", "url": "https://de.maddraxikon.com/index.php?title=Kaspisches_Meer&oldid=115977"}},
+        {"name": "Majooca", "region": "sea", "kind": "island", "lat": 39.932784, "lon": 3.096455, "width": 99, "size": 20, "focus": {"lat": 39.957, "lon": 3.161, "zoom": 12}, "scene": {"title": "Majooca", "body": "Die frühere Insel Mallorca liegt vor der Ostküste Espaanas. Steile Hänge fallen an ihrer Nordseite ins Midmeer ab.", "source": "MX-Archiv", "url": "https://de.maddraxikon.com/index.php?title=Majooca&oldid=73228"}},
+        {"name": "Koos", "region": "sea", "kind": "island", "lat": 36.834399, "lon": 27.236589, "width": 58, "size": 20, "focus": {"lat": 36.88, "lon": 27.308, "zoom": 12}, "scene": {"title": "Flucht nach Koos", "body": "Als die Siragippen die Region um Bodrum überrannten, flohen Menschen auf die vorgelagerte Insel Koos.", "source": "MX 503", "url": "https://de.maddraxikon.com/index.php?title=Koos&oldid=76148"}},
+        {"name": "Nebelinseln", "region": "sea", "kind": "island", "lat": 38.536777, "lon": 14.934507, "width": 134, "size": 20, "focus": {"lat": 38.54, "lon": 14.94, "zoom": 12}, "scene": {"title": "Die Nebelinseln im Midmeer", "body": "Die Inselgruppe von Königin Alta ist auch als Neblige Inseln bekannt. Sie liegt weit entfernt von den neun gleichnamigen Inseln im Nordmeer.", "source": "HC 10", "url": "https://de.maddraxikon.com/index.php?title=Nebelinseln_%28Midmeer%29&oldid=73558"}},
+        {"name": "Kirkall-Kaverne", "region": "sea", "kind": "sea", "lat": 55.698, "lon": -5.37, "width": 164, "size": 20, "focus": {"lat": 55.698, "lon": -5.37, "zoom": 12}, "scene": {"title": "Kirkall-Kaverne", "body": "Die Kaverne liegt unter Wasser auf dem Schelf vor Skoothenland. Der Schnitt folgt dem Meeresboden quer zum Sund.", "source": "MX 491", "url": "https://de.maddraxikon.com/index.php?title=Skoothenland&oldid=123506", "profile": {"km": 25, "depths": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 5, 27, 47, 63, 98, 120, 108, 98, 107, 109, 101, 109, 118, 101, 60, 3, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 17, 64, 99], "centerDepth": 105, "caption": "Kirkall-Kaverne."}}},
         {"name": "Karimun", "region": "sea", "kind": "island", "lat": -5.776551, "lon": 110.379982, "width": 98, "size": 24, "focus": {"lat": -5.85, "lon": 110.44, "zoom": 12}, "scene": {"title": "Karimun", "body": "Die Mooken begraben ihre Toten am Aypayat. Am Strand fingen sie 2522 drei Hydriten. Unter dem alten Bunker drang Wasser in das Höhlensystem ein.", "source": "MX 176", "url": "https://de.maddraxikon.com/index.php?title=Karimun&oldid=124918"}},
         {"name": "Ashmore-Inseln", "region": "sea", "kind": "island", "lat": -12.13567, "lon": 123.017693, "width": 180, "size": 24, "focus": {"lat": -12.232, "lon": 123.03, "zoom": 12}, "scene": {"title": "Drei Eilande", "body": "Ein Signal aus einem Flugzeugwrack führte Überlebende der USS HOPE zu den Inseln. Ihr Kutter havarierte am Riff. Sie fanden im alten Schutzraum Zuflucht.", "source": "MX 232", "url": "https://de.maddraxikon.com/index.php?title=Ashmore-Inseln&oldid=124915"}},
         {"name": "Barter", "region": "sea", "kind": "island", "lat": -78.046284, "lon": 166.687317, "width": 63, "size": 20, "focus": {"lat": -78.034, "lon": 166.85, "zoom": 12}, "scene": {"title": "Barter", "body": "Die hohen Felsen an der Bucht schützten das erste Lager der Siedler. Von hier gruben sie den ersten Tunnel nach Hergé.", "source": "MX 235", "url": "https://de.maddraxikon.com/index.php?title=Barter&oldid=124927"}},
@@ -930,8 +997,8 @@
             {"lat": 49.24621, "lon": -1.96019, "width": 137, "size": 27, "spacing": 0}
         ]},
         {"name": "Eisgebirge", "kind": "range", "lat": 45.8814, "lon": 6.92619, "width": 166, "size": 24, "spacing": 2.1, "angle": -42},
-        {"name": "Midmeer", "kind": "sea", "lat": 42.99661, "lon": 5.87425, "width": 94, "size": 23, "spacing": 0.35, "alternatives": [
-            {"lat": 43.60028, "lon": 7.43019, "width": 98, "size": 24, "spacing": 0.35, "angle": 0}
+        {"name": "Midmeer", "region": "sea", "kind": "sea", "lat": 42.99661, "lon": 5.87425, "width": 94, "size": 23, "spacing": 0.35, "scene": {"title": "Das Zwischenmeer", "body": "Die Hydriten nennen das Midmeer zwischen Euree und Afra auch Zwischenmeer. Im Norden erstreckt sich die Aadrya, im Osten das Ägäische Meer.", "source": "MX 133 · HC 10", "url": "https://de.maddraxikon.com/index.php?title=Midmeer&oldid=124524"}, "alternatives": [
+            {"lat": 43.60028, "lon": 7.43019, "width": 98, "size": 24, "angle": 0}
         ]},
         {"name": "Tamms", "region": "britana", "kind": "sea", "lat": 51.49934, "lon": 0.04807, "width": 66, "size": 19, "spacing": 0.35},
         {"name": "Tal des Todes", "region": "britana", "kind": "landscape", "lat": 51.04053, "lon": -1.63422, "width": 134, "size": 19, "spacing": 0},
@@ -982,6 +1049,14 @@
         {"name": "Marsh Island", "region": "world", "kind": "island", "lat": 29.58615, "lon": -91.82773, "width": 141, "size": 23}
     ],
     "12": [
+        {"name": "Aadrya", "region": "sea", "kind": "sea", "lat": 42.133983, "lon": 16.953101, "width": 85, "size": 22, "angle": 28, "scene": {"title": "Die Aadrya", "body": "Die Aadrya reicht im Norden bis Triest. Weiter südlich fällt ihr Grund steil ab. Hier liegt Rymaris rund 500 Meter unter der Oberfläche.", "source": "HC 14", "url": "https://de.maddraxikon.com/index.php?title=Midmeer&oldid=124524"}},
+        {"name": "Schwarzes Meer", "region": "sea", "kind": "sea", "lat": 44.327673, "lon": 33.281, "width": 226, "size": 27, "scene": {"title": "Das Ende der SOKOL", "body": "2546 schleppten Juefaan und die Besatzung der LIBERTIA das Atom-U-Boot SOKOL vom Hafen in Richtung des Grabens. Dort explodierte es.", "source": "MX 395", "url": "https://de.maddraxikon.com/index.php?title=Schwarzes_Meer&oldid=118607", "profile": {"km": 31, "depths": [1802, 1805, 1805, 1803, 1799, 1798, 1808, 1812, 1799, 1784, 1779, 1767, 1715, 1608, 1475, 1397, 1338, 1290, 1284, 1310, 1323, 1272, 1169, 1059, 977, 936, 902, 859, 833, 831, 813, 775, 753, 760, 771, 758, 712, 655, 610, 551, 473, 381, 291, 217, 174, 155, 137, 125], "centerDepth": 1009, "caption": "Das Ende der SOKOL."}}},
+        {"name": "Kaspisches Meer", "region": "sea", "kind": "sea", "lat": 36.846621, "lon": 53.162251, "width": 179, "size": 21, "scene": {"title": "Der Sumpf am Südufer", "body": "Das Kaspische Meer ist ein Binnensee. Zwischen den Wasserarmen am versumpften Südufer ragen abgestorbene Bäume auf. Hier entstand der Zirkus der Hoffnung.", "source": "MX 289", "url": "https://de.maddraxikon.com/index.php?title=Kaspisches_Meer&oldid=115977"}},
+        {"name": "Majooca", "region": "sea", "kind": "island", "lat": 39.944893, "lon": 3.128728, "width": 99, "size": 20, "scene": {"title": "Majooca", "body": "Die frühere Insel Mallorca liegt vor der Ostküste Espaanas. Steile Hänge fallen an ihrer Nordseite ins Midmeer ab.", "source": "MX-Archiv", "url": "https://de.maddraxikon.com/index.php?title=Majooca&oldid=73228"}},
+        {"name": "Koos", "region": "sea", "kind": "island", "lat": 36.857203, "lon": 27.272294, "width": 58, "size": 20, "scene": {"title": "Flucht nach Koos", "body": "Als die Siragippen die Region um Bodrum überrannten, flohen Menschen auf die vorgelagerte Insel Koos.", "source": "MX 503", "url": "https://de.maddraxikon.com/index.php?title=Koos&oldid=76148"}},
+        {"name": "Nebelinseln", "region": "sea", "kind": "island", "lat": 38.538389, "lon": 14.937253, "width": 134, "size": 20, "scene": {"title": "Die Nebelinseln im Midmeer", "body": "Die Inselgruppe von Königin Alta ist auch als Neblige Inseln bekannt. Sie liegt weit entfernt von den neun gleichnamigen Inseln im Nordmeer.", "source": "HC 10", "url": "https://de.maddraxikon.com/index.php?title=Nebelinseln_%28Midmeer%29&oldid=73558"}},
+        {"name": "Baas", "region": "world", "kind": "sea", "lat": 36.125, "lon": -5.359, "width": 56, "size": 20, "scene": {"title": "Der Brutplatz von Baas", "body": "Die Fish’manta’kan nutzen den ehemaligen Marinestützpunkt bei Gibraltaa als Brutplatz.", "source": "MX 133", "url": "https://de.maddraxikon.com/index.php?title=Baas&oldid=115637"}},
+        {"name": "Kirkall-Kaverne", "region": "sea", "kind": "sea", "lat": 55.698, "lon": -5.37, "width": 164, "size": 20, "scene": {"title": "Kirkall-Kaverne", "body": "Die Kaverne liegt unter Wasser auf dem Schelf vor Skoothenland. Der Schnitt folgt dem Meeresboden quer zum Sund.", "source": "MX 491", "url": "https://de.maddraxikon.com/index.php?title=Skoothenland&oldid=123506", "profile": {"km": 25, "depths": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 5, 27, 47, 63, 98, 120, 108, 98, 107, 109, 101, 109, 118, 101, 60, 3, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 17, 64, 99], "centerDepth": 105, "caption": "Kirkall-Kaverne."}}},
         {"name": "Midaa-See", "region": "sea", "kind": "sea", "lat": -0.391385, "lon": 42.651157, "width": 104, "size": 24, "scene": {"title": "Der Brand der SCHELM", "body": "Ende 2523 brannte die SCHELM vor der Küste Afras.", "source": "MX 204", "url": "https://de.maddraxikon.com/index.php?title=Somaali&oldid=108149"}, "alternatives": [
             {"lat": -4.581901, "lon": 55.365772},
             {"lat": -20.876135, "lon": 55.519581, "width": 112, "size": 25},
@@ -1120,8 +1195,8 @@
         {"name": "Vesuv", "region": "ittalya", "kind": "peak", "lat": 40.821, "lon": 14.426, "width": 56, "size": 19, "spacing": 0.3, "volcano": true},
         {"name": "Gaadasee", "region": "ittalya", "kind": "sea", "lat": 45.628, "lon": 10.655, "width": 124, "size": 19, "spacing": 0.7, "angle": -53},
         {"name": "Großer Strom", "region": "ittalya", "kind": "sea", "lat": 45.068, "lon": 10.034, "width": 163, "size": 20, "spacing": 0.8, "angle": 11},
-        {"name": "Île d’If", "region": "fraace", "kind": "island", "lat": 43.26846, "lon": 5.32391, "width": 53, "size": 17, "spacing": 0.7},
-        {"name": "Midmeer", "kind": "sea", "lat": 42.30398, "lon": 8.52367, "width": 98, "size": 24, "spacing": 0.35},
+        {"name": "Île d’If", "region": "sea", "kind": "island", "lat": 43.26846, "lon": 5.32391, "width": 53, "size": 17, "spacing": 0.7},
+        {"name": "Midmeer", "region": "sea", "kind": "sea", "lat": 42.30398, "lon": 8.52367, "width": 98, "size": 24, "spacing": 0.35, "scene": {"title": "Das Zwischenmeer", "body": "Die Hydriten nennen das Midmeer zwischen Euree und Afra auch Zwischenmeer. Im Norden erstreckt sich die Aadrya, im Osten das Ägäische Meer.", "source": "MX 133 · HC 10", "url": "https://de.maddraxikon.com/index.php?title=Midmeer&oldid=124524"}},
         {"name": "Tamms", "region": "britana", "kind": "sea", "lat": 51.4972, "lon": 0.03262, "width": 66, "size": 19, "spacing": 0.35},
         {"name": "Ärmelkanal", "kind": "sea", "lat": 51.03211, "lon": 1.23047, "width": 126, "size": 23, "spacing": 0.35, "alternatives": [
             {"lat": 49.53943, "lon": -2.64849, "width": 137, "size": 27, "spacing": 0}
@@ -1177,7 +1252,7 @@
             {"lat": 55.92959, "lon": 15.71217}
         ]},
         {"name": "Sveedi", "region": "sveedi", "kind": "country", "lat": 56.20422, "lon": 15.4842, "width": 103, "size": 23, "uppercase": true, "spacing": 3},
-        {"name": "Männerinsel", "region": "world", "kind": "island", "lat": 55.14405, "lon": 14.78674, "width": 138, "size": 23, "alternatives": [
+        {"name": "Männerinsel", "region": "sea", "kind": "island", "lat": 55.14405, "lon": 14.78674, "width": 138, "size": 23, "scene": {"title": "Die Insel der Lauscher", "body": "Zwischen Doyzland und den Dreizehn Inseln liegt die Männerinsel. Das Meer verschlang Teile von Gudhjem und etwa die Hälfte der Häuser von Rønne.", "source": "MX 656", "url": "https://de.maddraxikon.com/index.php?title=M%C3%A4nnerinsel&oldid=124354"}, "alternatives": [
             {"lat": 55.18498, "lon": 14.86841}
         ]},
         {"name": "Zeeland", "region": "world", "kind": "island", "lat": 55.66021, "lon": 12.46399, "width": 88, "size": 23},

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 419 137">
+  <title>Rymaris im Querschnitt · Schema ohne Maßstab</title>
+  <defs>
+    <path id="garden" d="M0 93v-5m11 5v-9m11 9V80m11 13v-5m11 5v-9m11 9V80"/>
+  </defs>
+  <rect width="419" height="137" fill="#104051"/>
+  <ellipse cx="206" cy="105" rx="128" ry="86" fill="#52cec6" fill-opacity=".3" stroke="#a5f0e2" stroke-width="2.2"/>
+  <rect y="96" width="419" height="41" fill="#3b605d"/>
+  <rect x="89" y="96" width="237" height="33" rx="8" fill="#0d3242"/>
+  <g fill="none" stroke-linecap="round">
+    <path d="M0 109.5h103m203 0h113" stroke="#86d6de" stroke-width="9"/>
+    <g stroke-width="6">
+      <path d="M180.5 96h51m-48.5-7h46m-43.5-7h41M188 75h36m-33.5-7h31M193 61h26" stroke="#daa961"/>
+      <path d="M195.5 54h21M198 47h16" stroke="#ffe5b5"/>
+      <g stroke="#7ee0b4">
+        <use href="#garden" x="106"/>
+        <use href="#garden" x="252"/>
+      </g>
+    </g>
+    <path d="M367 95V63m7 32V72m7 23V63m7 32V72m7 23V63m7 32V72" stroke="#c0d176" stroke-width="4"/>
+  </g>
+  <rect x="74" y="101" width="14" height="18" rx="3" fill="#f6b767"/>
+  <g fill="#fff8e9" font-family="system-ui,sans-serif" font-weight="600" font-size="12.5" text-anchor="middle">
+    <text x="206" y="35" font-size="13.2" font-weight="700">Hydrosseum</text>
+    <text x="38" y="91">Tunnel</text>
+    <text x="383" y="49">Algen</text>
+  </g>
+</svg>

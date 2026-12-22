@@ -225,6 +225,57 @@ def antakis_land(tundra, x, y, height):
     return (base - .5) * 235 + np.clip(height * .1, -25, 19) + np.maximum(0, height) * .85 > 0
 
 
+def marginal_shores(land, previous, sites):
+    # Replace the earlier estimates at narrow straits and small archipelagos.
+    # A rectangle may cut a hole in a continent. The binary format only stores
+    # exterior rings, so split any remaining holes before serialising the land.
+    patches = load(Path(__file__).with_name("randmeere-kuesten.json"))
+    windows = [box(*patch["bbox"]) for patch in patches]
+    replace = union_all(windows)
+    prepare(replace)
+
+    def pieces(geom):
+        for part in get_parts(geom):
+            if not isinstance(part, Polygon) or part.is_empty:
+                continue
+            if not part.interiors:
+                yield from rings(part)
+                continue
+            lon = part.interiors[0].centroid.x
+            yield from pieces(part.intersection(box(-180, -90, lon, 90)))
+            yield from pieces(part.intersection(box(lon, -90, 180, 90)))
+
+    for key in list(land):
+        polygon = Polygon(land[key])
+        if not replace.intersects(polygon):
+            continue
+        del land[key]
+        for index, ring in enumerate(pieces(polygon.buffer(0).difference(replace))):
+            land[f"{key},cut,{index}"] = ring
+    for index, patch in enumerate(patches):
+        for j, ring in enumerate(patch["land"]):
+            land[f"randmeere,{index},{j}"] = ring
+
+    sea = union_all([Polygon(p) for p in load(ROOT / "randmeere.json").values()])
+    existing = union_all([previous, *(Polygon(p) for name in ("nordmeer", "pazifa", "midaa")
+                                     for p in load(ROOT / f"{name}.json").values())])
+    # Small islands travel with the sea. Use the same approximate area limit
+    # (5,250 km²) as the atlas, retaining e.g. Kreeta, Zypern and Eirii.
+    # Dissolve administrative borders first. The separate parts of Cyprus
+    # fall below the limit, but the island as a whole is a land region.
+    physical = union_all([shape(feature["geometry"]).buffer(0)
+                          for feature in load(SOURCES / "suizza-admin.geojson")["features"]])
+    mainlands = [part for part in get_parts(physical)
+                 if part.area * np.cos(np.radians(part.centroid.y)) * 12364 > 5250]
+    coast = union_all(mainlands).simplify(.0015).buffer(.015, quad_segs=2)
+    mask = sea.intersection(coast).difference(existing)
+    sample_shores(land, mask, range(-55, 91, 5), windows, "randmeere")
+    # Keep the land access rules even for harbours below the model waterline.
+    for name, pin in sites.items():
+        if sea.intersects(pin) and (replace.intersects(pin) or not existing.covers(pin)):
+            land[f"harbour,{name}"] = next(rings(pin))
+
+
 def sample_shores(land, mask, rows, windows, region, global_only=(), tundra=None):
     prepare(mask)
     size = 5 * RES
@@ -236,6 +287,8 @@ def sample_shores(land, mask, rows, windows, region, global_only=(), tundra=None
             west, north = x // 15 * 15, ((y-1) // 15 + 1) * 15
             name = f"etopo-{'N' if north >= 0 else 'S'}{abs(north):02}{'E' if west >= 0 else 'W'}{abs(west):03}.tif"
             source = SOURCES / name
+            if region == "randmeere" and (SOURCES / "randmeere" / name).is_file():
+                source = SOURCES / "randmeere" / name
             if name in global_only or not source.is_file():
                 source = SOURCES / "etopo-global.tif"
             with rasterio.open(source) as dem:
@@ -364,6 +417,7 @@ def main():
     nordmeer_shores(land, sea)
     pazifa_shores(land, sea)
     midaa_shores(land, sea)
+    marginal_shores(land, sea, sites)
     write_coasts(land)
 
 

@@ -1,12 +1,12 @@
 # Orte auf der Maddraxiversum-Karte
 
-Der [Ortskatalog](../resources/maps/maddraxiversum/places.json) enthält 245 Orte für das Kartenjahr 2556. Zu den 22 Orten in Ittalya, fünf in Suizza, 55 in Doyzland, vier in Beljeq, 17 in Fraace und 46 in Britana kommen 36 Orte in der [Alanta-See und ihren Randmeeren](plans/maddraxiversum-alanta-see-2556.md), zwölf in [Sveedi und auf den Dreizehn Inseln](plans/maddraxiversum-sveedi-2556.md), drei auf [Thul’Izela](plans/maddraxiversum-thul-izela-2556.md), sieben in [New York](plans/maddraxiversum-new-york-2556.md), drei in [New Jersey](plans/maddraxiversum-new-jersey-2556.md), zwölf in [Sylvaania](plans/maddraxiversum-sylvaania-2556.md), vier im [Nordmeer](plans/maddraxiversum-nordmeer-2556.md), sieben in der [Pazifa-See](plans/maddraxiversum-pazifa-2556.md) und zwölf an der [Midaa-See und am Südpolarmeer](plans/maddraxiversum-midaa-2556.md). Die Zeichen folgen dem [freigegebenen Entwurf für Ittalya](https://www.figma.com/design/6Tau95fWdKDKxEzYjIWRUk/?node-id=330-205). Jedes Ortsblatt verweist auf eine feste Artikelfassung des Maddraxikons und nennt die Romanstellen oder den Kartenbeleg.
+Der [Ortskatalog](../resources/maps/maddraxiversum/places.json) enthält 263 Orte für das Kartenjahr 2556. Zu den 21 Orten in Ittalya, fünf in Suizza, 55 in Doyzland, vier in Beljeq, 17 in Fraace und 46 in Britana kommen 36 Orte in der [Alanta-See und ihren Randmeeren](plans/maddraxiversum-alanta-see-2556.md), zwölf in [Sveedi und auf den Dreizehn Inseln](plans/maddraxiversum-sveedi-2556.md), drei auf [Thul’Izela](plans/maddraxiversum-thul-izela-2556.md), sieben in [New York](plans/maddraxiversum-new-york-2556.md), drei in [New Jersey](plans/maddraxiversum-new-jersey-2556.md), zwölf in [Sylvaania](plans/maddraxiversum-sylvaania-2556.md), vier im [Nordmeer](plans/maddraxiversum-nordmeer-2556.md), sieben in der [Pazifa-See](plans/maddraxiversum-pazifa-2556.md), zwölf an der [Midaa-See und am Südpolarmeer](plans/maddraxiversum-midaa-2556.md) und 19 an den [übrigen Meeren](plans/maddraxiversum-randmeere-2556.md). Die Zeichen folgen dem [freigegebenen Entwurf für Ittalya](https://www.figma.com/design/6Tau95fWdKDKxEzYjIWRUk/?node-id=330-205). Jedes Ortsblatt verweist auf eine feste Artikelfassung des Maddraxikons und nennt die Romanstellen oder den Kartenbeleg.
 
 ## Persönlicher Kartennebel
 
-Jeder Ort gehört über `region` zu einem Land, zum Meer (`sea`) oder zur vollständigen Weltansicht (`world`). Der [Grundzugang](maddraxiversum-laender.md) zeigt 52 Orte. 22 liegen in Ittalya, 20 unter Wasser und drei auf den Inseln des Nordmeers. Hinzu kommen Honuulu, Sisco South, der Bunker der Keloids, Samarco und drei Bunker in der Midaa-See. Die 29 weiteren Orte der Meereskarte, darunter Amerdaam und die Landorte in Danmaak, bleiben auch mit allen zehn Ländern verdeckt. Mit Sveedi allein sind 64 Orte zugänglich, mit allen zehn Ländern 216.
+Jeder Ort gehört über `region` zu einem Land, zum Meer (`sea`) oder zur vollständigen Weltansicht (`world`). Der [Grundzugang](maddraxiversum-laender.md) zeigt 59 Orte. Davon gehören 21 zu Ittalya und 38 zu den freien Meeren und Inseln. Unter den Meeresorten sind 14 Hydritenstädte, drei verlassene Städte und sieben Stationen. Mit Sveedi allein sind 71 Orte zugänglich, mit allen zehn Ländern 223. Weitere 40 Orte, darunter Amerdaam und die Landorte in Danmaak, bleiben der Weltansicht ohne Nebel vorbehalten.
 
-Für die Freigabe müssen die Zuordnung und der Anker passen. Der Server filtert auch `nearby` und verwendet bei Bedarf eine Kurzfassung aus `fogText`, solange die dort unter `requires` genannte Region fehlt. Wiki-Städte werden über Namen, Aliasse und Koordinaten geprüft. Eine unbekannte Stadt auf einer Wasserfläche erhält dadurch keine Freigabe. Admins können nach dem Grundkauf alle 245 Ortsblätter ohne Nebel sehen.
+Für die Freigabe müssen die Zuordnung und der Anker passen. Der Server filtert auch `nearby` und verwendet bei Bedarf eine Kurzfassung aus `fogText`, solange die dort unter `requires` genannte Region fehlt. Wiki-Städte werden über Namen, Aliasse und Koordinaten geprüft. Eine unbekannte Stadt auf einer Wasserfläche erhält dadurch keine Freigabe. Admins können nach dem Grundkauf alle 263 Ortsblätter ohne Nebel sehen.
 
 ## Kartenebenen
 
@@ -26,13 +26,13 @@ Für die Freigabe müssen die Zuordnung und der Anker passen. Der Server filtert
 | 8 | Bolluna, Ferrara, Florenz, Genuu, Mantua, Millan, Modena, Parma, Triest, Virruna |
 | 10 | Livorno, Luucca, Piisa |
 | 11 | Montsaa |
-| 12 | Grotta Gigante, Montrejala, Rymaris |
+| 12 | Grotta Gigante, Montrejala |
 
 ### Redaktionelle Entscheidungen
 
 **Rooma** hat einen Anker am Standort des [Rom der Cesaren-Welt](https://de.maddraxikon.com/index.php?title=Rom_(Cesaren-Welt)&oldid=123641). 2556 kennzeichnet die Sanduhr die leere Fläche. Die Jahresauswahl zeigt im Ortsblatt Rooma 2516, das ausgetauschte Rom 2549 und den früheren Standort 2556. Die Grundkarte und das Ortszeichen bleiben dabei auf 2556.
 
-**Triest** bezeichnet allein die Hafenstadt. Die Position des Refugiums folgt der [Grotta Gigante bei Borgo](https://catastogrotte.regione.fvg.it/scheda/2-Grotta_Gigante). Für **Rymaris** hat die Reise von der Grotte in die Unterwasserstadt in MX 304 Vorrang vor der weiter südlich gesetzten Wiki-Koordinate. Die Karte verwendet die Lage im Golf von Triest aus der [früheren Artikelfassung](https://de.maddraxikon.com/index.php?title=Rymaris&oldid=75077).
+**Triest** bezeichnet allein die Hafenstadt. Die Position des Refugiums folgt der [Grotta Gigante bei Borgo](https://catastogrotte.regione.fvg.it/scheda/2-Grotta_Gigante). Der Sprung im Ortsblatt von Triest führt zur Grotte. [Rymaris](https://de.maddraxikon.com/index.php?title=Rymaris&oldid=124697) liegt in der südlichen Aadrya und gehört ab Z7 zu den Hydritenorten. Auf Z12 zeigt das Ortsblatt den Schnitt durch die Stadt.
 
 **Paleemo** trägt das Ruinenzeichen. Die Hafen- und Handelsgeschichte steht im Ortsblatt. Der Bautyp gibt keine Auskunft darüber, ob Menschen in einer Ruine leben.
 

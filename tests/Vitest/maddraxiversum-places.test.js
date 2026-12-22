@@ -123,6 +123,7 @@ it('keeps the submerged city and Sisco South on their separate marker layers', a
 
 it.each([
     ['Orbargol', 'hydrit', 'Südtor', 369],
+    ['Rymaris', 'hydrit', 'Hydrosseum', 502],
     ['Basis vor Mombassa', 'station', 'Kuppeln', 181],
     ['Samarco', 'water', 'Anleger', 21],
 ])('opens the Z12 diagram for %s and keeps it with the selected layer', async (name, type, description, depth) => {
@@ -137,7 +138,8 @@ it.each([
     expect(map.getZoom()).toBe(12);
     expect(document.activeElement).toBe(find('#place-title'));
     expect(card.querySelector('.place-diagram').alt).toContain(description);
-    expect(card.querySelector('[role="img"]').getAttribute('aria-label')).toContain(`Mitte ${depth} m`);
+    const point = name === 'Rymaris' ? 'Stadt' : 'Mitte';
+    expect(card.querySelector('[role="img"]').getAttribute('aria-label')).toContain(`${point} ${depth} m`);
     expect(card.querySelector('figure span.at-city')).not.toBeNull();
     map.setZoom(11);
     expect(card.querySelector('.place-diagram')).toBeNull();
@@ -339,7 +341,8 @@ it('uses the single label toggle for names, keeps markers operable and keeps Roo
     map.setZoom(7);
     mount();
     await paint();
-    expect(names()).toHaveLength(5);
+    expect(names()).toHaveLength(7);
+    expect(names()).toEqual(expect.arrayContaining(['Rymaris', 'Corallblu']));
     const label = [...root.querySelectorAll('.maddraxiversum-label--place')].find(el => el.textContent === 'Rooma');
     label.dispatchEvent(new MouseEvent('click', { bubbles: true }));
     expect(document.activeElement).toBe(find('#place-title'));
@@ -362,13 +365,13 @@ it('uses the single label toggle for names, keeps markers operable and keeps Roo
     cities.click();
     expect(card.hidden).toBe(true);
     expect(document.activeElement).toBe(cities);
-    expect(pins()).toHaveLength(0);
+    expect(pins()).toHaveLength(2);
     labels.click();
     await paint();
-    expect(names()).toEqual([]);
+    expect(names().sort()).toEqual(['Corallblu', 'Rymaris']);
     cities.click();
     await paint();
-    expect(names()).toHaveLength(5);
+    expect(names()).toHaveLength(7);
 });
 
 it('returns focus from the Rooma sheet to the map when wheel zoom removes the marker', async () => {
@@ -385,17 +388,17 @@ it('returns focus from the Rooma sheet to the map when wheel zoom removes the ma
     expect(document.activeElement).toBe(root);
 });
 
-it('separates the three sites near Triest and draws one refuge for either or both independent layers', async () => {
+it('keeps only the refuge near Triest and draws it once for either or both independent layers', async () => {
     map.setView([45.65, 13.7667], 8);
     mount();
     expect(pin('Rymaris')).toBeNull();
     expect(pin('Grotta Gigante')).toBeNull();
     pin('Triest').click();
-    expect(find('[data-place-zoom]').textContent).toBe('Triest und Umgebung · Z12');
+    expect(find('[data-place-zoom]').textContent).toBe('Grotta Gigante · Z12');
     find('[data-place-zoom]').click();
     await paint();
     expect(map.getZoom()).toBe(12);
-    expect(names().sort()).toEqual(['Grotta Gigante', 'Rymaris', 'Triest']);
+    expect(names().sort()).toEqual(['Grotta Gigante', 'Triest']);
     expect(root.querySelectorAll('.place-pin .place-cave')).toHaveLength(1);
     pin('Grotta Gigante').click();
     expect(card.textContent).toContain('Technos bei Borgo');
@@ -405,8 +408,6 @@ it('separates the three sites near Triest and draws one refuge for either or bot
     expect(card.hidden).toBe(true);
     expect(pin('Grotta Gigante')).toBeNull();
     filter('bunker');
-    filter('water');
-    expect(pin('Rymaris')).toBeNull();
     cities.click();
     await paint();
     expect(names()).toEqual(['Grotta Gigante']);
@@ -739,6 +740,10 @@ it('filters Hydritenorte independently of surface cities and keeps the master sw
     filter('station');
     expect(pin('En’jak')).toBeNull();
     map.setView([41.9, 12.5], 10);
+    expect(group.hidden).toBe(false);
+    filter('station');
+    expect(pin('Corallblu')).toBeTruthy();
+    map.setView([47.37, 8.54], 10);
     expect(group.hidden).toBe(true);
 });
 
@@ -955,7 +960,7 @@ it('keeps a compact panel usable without browser storage', async () => {
     expect(find('details').open).toBe(false);
     filter('city');
     await paint();
-    expect(names().sort()).toEqual(['Paleemo', 'Rooma']);
+    expect(names().sort()).toEqual(['Corallblu', 'Paleemo', 'Rooma', 'Rymaris']);
     pin('Rooma').click();
     find('[data-place-close]').click();
     expect(document.activeElement).toBe(pin('Rooma'));

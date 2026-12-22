@@ -1,6 +1,6 @@
-// Beringsee und Ross-Meer reichen über die Datumsgrenze. Im Süden
-// reicht der Meeresring um die Antakis bis an den Web-Mercator-Rand.
-export const fogBounds = [[-85.051129, -210], [84, 210]];
+// Beide Polarmeere reichen bis zum Web-Mercator-Rand. Beringsee und
+// Ross-Meer bleiben auch jenseits der Datumsgrenze erreichbar.
+export const fogBounds = [[-85.051129, -210], [85.051129, 210]];
 
 export function mapLongitude(lon, center, fog) {
     const nearest = lon + 360 * Math.round((center - lon) / 360);

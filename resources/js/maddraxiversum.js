@@ -24,9 +24,9 @@ import alanta from '../maps/maddraxiversum/alanta/coverage.json';
 import nordmeer from '../maps/maddraxiversum/nordmeer/coverage.json';
 import pazifa from '../maps/maddraxiversum/pazifa/coverage.json';
 import midaa from '../maps/maddraxiversum/midaa/coverage.json';
+import randmeere from '../maps/maddraxiversum/randmeere/coverage.json';
 
-const regionBounds = [[fogBounds[0][0], -180], [81.3, 180]];
-const seas = [alanta, nordmeer, pazifa, midaa];
+const seas = [alanta, nordmeer, pazifa, midaa, randmeere];
 
 function covered(region, x, y, z) {
     const ranges = region[z]?.[y] ?? [];
@@ -42,7 +42,7 @@ function terrain(url, options, worldZoom, seaZoom) {
     const details = L.tileLayer(url, {
         minZoom: worldZoom + 1,
         maxZoom: options.maxZoom,
-        bounds: regionBounds,
+        bounds: options.bounds,
         zIndex: 2,
     });
     // Pro XYZ-Zeile sind nur die belegten Spaltenintervalle verzeichnet.
@@ -113,7 +113,6 @@ export function mountMaddraxiversum(root, { signal: parentSignal } = {}) {
     };
 
     const fogToggle = root.parentElement.querySelector('[data-maddraxiversum-fog]');
-    const visibleBounds = L.latLngBounds(regionBounds);
     const startBounds = L.latLngBounds([[-60.25, -98.25], [69.25, 30.5]]);
     const maxZoom = Number(root.dataset.maxZoom);
     const worldZoom = Number(root.dataset.worldZoom);
@@ -127,7 +126,7 @@ export function mountMaddraxiversum(root, { signal: parentSignal } = {}) {
     // Beim Prüfen einer Weltposition mit Nebel bleibt der Hintergrund außerhalb der Region schwarz.
     // Die Markierung darf dort trotzdem in der Mitte des Ausschnitts liegen.
     const outsideRegion = fogActive && initial && root.dataset.feedbackPosition
-        && !startBounds.contains(initial) && !L.latLngBounds([[53, -180], [81.3, 180]]).contains(initial);
+        && !startBounds.contains(initial) && !L.latLngBounds([[53, -180], [fogBounds[1][0], 180]]).contains(initial);
     const map = L.map(root, { minZoom: 0, maxZoom, maxBounds: fogActive && !outsideRegion ? fogBounds : null });
     if (initial) map.setView([initial.lat, initial.lng], initial.zoom, { animate: false });
     else map.fitBounds(startBounds, { padding: [10, 16] });
@@ -151,7 +150,7 @@ export function mountMaddraxiversum(root, { signal: parentSignal } = {}) {
     };
     // Außerhalb der freigelegten Regionen reicht der schwarze Hintergrund.
     const fogLayer = terrain(root.dataset.tileUrl, {
-        ...tileOptions, bounds: visibleBounds,
+        ...tileOptions, bounds: fogBounds,
     }, worldZoom, seaZoom);
     const worldLayer = root.dataset.worldTileUrl && terrain(root.dataset.worldTileUrl, tileOptions, worldZoom, seaZoom);
     const gliders = L.layerGroup();

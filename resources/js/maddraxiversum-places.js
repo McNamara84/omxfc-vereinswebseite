@@ -2,11 +2,13 @@ import L from 'leaflet';
 import { mapLongitude } from './maddraxiversum-coordinates';
 import { depthProfile } from './maddraxiversum-depth';
 import orbargol from '../images/maddraxiversum/places/orbargol.svg';
+import rymaris from '../images/maddraxiversum/places/rymaris.svg';
 import mombassa from '../images/maddraxiversum/places/mombassa.svg';
 import samarco from '../images/maddraxiversum/places/samarco.svg';
 import '../css/maddraxiversum-places.css';
 
 const diagrams = {
+    rymaris: [rymaris, 'Querschnitt durch Rymaris, schematisch. In der Mitte der Kuppel steht das Hydrosseum zwischen Gärten. Darunter führen Tunnel mit Schleusen durch den Meeresboden. Außerhalb der Kuppel wachsen Algen.'],
     orbargol: [orbargol, 'Stadtplan von Orbargol, schematisch. Vier Röhren führen vom Rand der kreisförmigen Stadt zur zentralen Kuppel mit dem Südtor.'],
     mombassa: [mombassa, 'Schema der Station. Zwei benachbarte Kuppeln beherbergen Hangar, Forschung und Gewächshaus.'],
     samarco: [samarco, 'Deckplan von Samarco, schematisch. Vom Anleger blickt man links auf die Halle und rechts auf die Hütten. Am gegenüberliegenden Deckrand stehen zwei Kransockel.'],

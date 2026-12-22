@@ -399,6 +399,8 @@ Route::middleware(['auth', 'verified', 'redirect.if.anwaerter'])->group(function
         Route::post('/maddraxiversum/feedback', 'feedback')
             ->withoutMiddleware(LogPageVisit::class)
             ->name('maddraxiversum.feedback');
+        Route::get('/maddraxiversum/karte/nordpolarmeer', 'polarOverview')
+            ->name('maddraxiversum.polar');
         Route::get('/maddraxiversum/karte/{layer}/beschriftungen', 'labels')
             ->whereIn('layer', ['ittalya', 'welt'])
             ->name('maddraxiversum.labels');
