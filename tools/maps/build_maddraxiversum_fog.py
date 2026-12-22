@@ -225,11 +225,9 @@ def antakis_land(tundra, x, y, height):
     return (base - .5) * 235 + np.clip(height * .1, -25, 19) + np.maximum(0, height) * .85 > 0
 
 
-def marginal_shores(land, previous, sites):
-    # Replace the earlier estimates at narrow straits and small archipelagos.
+def replace_shores(land, patches, region):
     # A rectangle may cut a hole in a continent. The binary format only stores
     # exterior rings, so split any remaining holes before serialising the land.
-    patches = load(Path(__file__).with_name("randmeere-kuesten.json"))
     windows = [box(*patch["bbox"]) for patch in patches]
     replace = union_all(windows)
     prepare(replace)
@@ -254,8 +252,14 @@ def marginal_shores(land, previous, sites):
             land[f"{key},cut,{index}"] = ring
     for index, patch in enumerate(patches):
         for j, ring in enumerate(patch["land"]):
-            land[f"randmeere,{index},{j}"] = ring
+            land[f"{region},{index},{j}"] = ring
+    return windows, replace
 
+
+def marginal_shores(land, previous, sites):
+    # Replace the earlier estimates at narrow straits and small archipelagos.
+    patches = load(Path(__file__).with_name("randmeere-kuesten.json"))
+    windows, replace = replace_shores(land, patches, "randmeere")
     sea = union_all([Polygon(p) for p in load(ROOT / "randmeere.json").values()])
     existing = union_all([previous, *(Polygon(p) for name in ("nordmeer", "pazifa", "midaa")
                                      for p in load(ROOT / f"{name}.json").values())])
@@ -337,7 +341,8 @@ def main():
     # position of a town differs slightly from the original elevation sample.
     sites = {p["name"]: Point(p["lon"], p["lat"]).buffer(.006, quad_segs=3)
              for p in load(ROOT / "places.json")
-             if p["region"] != "sea" and p["type"] not in ("hydrit", "abandoned", "station", "water")}
+             if p["region"] not in ("sea", "district-of-columbia")
+             and p["type"] not in ("hydrit", "abandoned", "station", "water")}
     new_york = write_new_york(sites["La’berty"])
     new_jersey = write_new_jersey(new_york)
     write_sylvaania(new_york, new_jersey)
@@ -418,6 +423,13 @@ def main():
     pazifa_shores(land, sea)
     midaa_shores(land, sea)
     marginal_shores(land, sea, sites)
+    # Clip only the finished coast so the finer Potomac outline does not
+    # affect raster sampling elsewhere in the Atlantic.
+    replace_shores(land, [load(Path(__file__).with_name("waashton-ufer.json"))], "potomac")
+    # The tidal Potomac and the three marinas belong to the paid district.
+    # Reserve its whole footprint instead of placing individual coastal pins.
+    for i, ring in enumerate(load(ROOT / "fog/district-of-columbia.json").values()):
+        land[f"coast,dc,{i}"] = ring
     write_coasts(land)
 
 

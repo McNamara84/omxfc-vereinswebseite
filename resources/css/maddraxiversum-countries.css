@@ -36,6 +36,7 @@
 }
 
 .country-unlock span { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.country-unlock .country-long-name { white-space: normal; font-size: 12px; line-height: 1.05; }
 .country-unlock strong { color: #efc783; font-size: 13px; }
 .country-unlock:hover { background: #20445b; }
 .country-unlock:focus-visible { outline: 3px solid white; outline-offset: 2px; }

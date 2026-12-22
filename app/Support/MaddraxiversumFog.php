@@ -52,7 +52,7 @@ final readonly class MaddraxiversumFog
         if (! isset($this->sources)) {
             $files = [];
             foreach (['ittalya', ...$this->countries, ...self::SEAS] as $region) {
-                $name = in_array($region, ['sveedi', 'thul-izela', 'new-york', 'new-jersey', 'sylvaania'], true) ? "fog/{$region}" : $region;
+                $name = in_array($region, ['sveedi', 'thul-izela', 'new-york', 'new-jersey', 'sylvaania', 'district-of-columbia'], true) ? "fog/{$region}" : $region;
                 $files[$region] = File::get(resource_path("maps/maddraxiversum/{$name}.json"));
             }
             $this->sources = $files;
@@ -281,6 +281,12 @@ final readonly class MaddraxiversumFog
     {
         $size = imagesx($tile);
         $this->applyAt($tile, $size * (2 ** $zoom), $x * $size, $y * $size, $this->regions());
+    }
+
+    /** Vergrößerter Stadtplan mit pixelgenauem Ursprung im Z12-Weltraster. */
+    public function applyCityPlan(GdImage $plan, int $scale, int $left, int $top): void
+    {
+        $this->applyAt($plan, (256 << 12) * $scale, $left, $top, $this->regions());
     }
 
     public function revealsLabel(float $lat, float $lon, int $zoom, int $width, int $height, ?int $anchorX = null, ?int $anchorY = null): bool

@@ -4,6 +4,16 @@ import { latestWorkflowRun } from './latest-workflow-run.mjs';
 
 const required = ['phpunit.yml', 'vitest.yml', 'playwright.yml'];
 const events = ['push', 'pull_request', 'merge_group'];
+const retryDelays = [5_000, 15_000, 30_000];
+
+function retryDelayMs(response, attempt, now) {
+    const backoff = retryDelays[attempt];
+    if (backoff === undefined || ![500, 502, 503, 504].includes(response.status)) return null;
+    const after = response.headers?.get('retry-after');
+    if (!after) return backoff;
+    const requested = /^\d+$/.test(after) ? Number(after) * 1000 : Date.parse(after) - now;
+    return Math.max(backoff, requested || 0);
+}
 
 // PR API head_sha can differ from github.sha (the tested merge commit).
 // The explicit run title records the latter, including changes to the PR base.
@@ -16,24 +26,35 @@ export async function waitForRuntimeTests({
         || !Number.isSafeInteger(runId) || runId <= 0 || !events.includes(event) || !token) {
         throw new Error('Incomplete PHP runtime test lookup environment.');
     }
+    const deadline = now() + timeoutMs;
     const api = async path => {
-        const response = await fetchRun(`https://api.github.com/repos/${repository}/actions/${path}`, {
-            headers: {
-                Authorization: `Bearer ${token}`,
-                Accept: 'application/vnd.github+json',
-                'X-GitHub-Api-Version': '2026-03-10',
-            },
-            signal: AbortSignal.timeout(30_000),
-        });
-        if (!response.ok) throw new Error(`PHP runtime test lookup failed: HTTP ${response.status}`);
-        return response.json();
+        for (let attempt = 0; ; attempt++) {
+            const remaining = deadline - now();
+            if (remaining <= 0) throw new Error('Required tests for this PHP runtime revision did not finish within 110 minutes.');
+            const response = await fetchRun(`https://api.github.com/repos/${repository}/actions/${path}`, {
+                headers: {
+                    Authorization: `Bearer ${token}`,
+                    Accept: 'application/vnd.github+json',
+                    'X-GitHub-Api-Version': '2026-03-10',
+                },
+                signal: AbortSignal.timeout(Math.min(30_000, remaining)),
+            });
+            if (response.ok) return response.json();
+
+            await response.body?.cancel();
+            const wait = retryDelayMs(response, attempt, now());
+            if (wait === null || now() + wait >= deadline) {
+                throw new Error(`PHP runtime test lookup failed: HTTP ${response.status}`);
+            }
+            console.warn(`GitHub Actions returned HTTP ${response.status}. Retrying the lookup in ${wait} ms.`);
+            await sleep(wait);
+        }
     };
     const ownRun = await api(`runs/${runId}`);
     if (ownRun?.id !== runId || ownRun.event !== event || !/^[a-f0-9]{40}$/.test(ownRun.head_sha ?? '')) {
         throw new Error('Malformed PHP runtime workflow metadata.');
     }
-    const deadline = now() + timeoutMs;
-    while (now() < deadline) {
+    while (true) {
         const data = await api(`runs?event=${event}&head_sha=${ownRun.head_sha}&per_page=100`);
         if (!Array.isArray(data?.workflow_runs)) throw new Error('Malformed PHP runtime test response.');
         const matching = data.workflow_runs.filter(run => run?.head_sha === ownRun.head_sha
@@ -48,9 +69,8 @@ export async function waitForRuntimeTests({
             console.log(`PHP, JavaScript and browser tests passed for ${sha}.`);
             return;
         }
-        await sleep(30_000);
+        await sleep(Math.min(30_000, Math.max(0, deadline - now())));
     }
-    throw new Error('Required tests for this PHP runtime revision did not finish within 110 minutes.');
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

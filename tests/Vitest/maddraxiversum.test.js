@@ -191,6 +191,8 @@ describe('Maddraxiversum lifecycle', () => {
             [1201, 1559], [1198, 1563], [1203, 1543], [1201, 1534], [1198, 1557],
             // Sylvaania, einschließlich der Ruinenstädte, des Morrow-Sees und des früheren Hotels.
             [1192, 1551], [1137, 1544], [1156, 1542], [1153, 1550], [1157, 1550], [1156, 1553],
+            // Waashton, Flugfeld und Anacostia.
+            [1171, 1566], [1171, 1567], [1172, 1566],
             // Tromsoy, Byorn, Eilov Duum, Torkur und die offene Beringsee.
             [2263, 928], [2264, 747], [2391, 522], [51, 1144], [4061, 1138],
             // Pazifa-See, Bucht von Sub’Sisco, Marianengraben, Igin’dir und Ahipara.

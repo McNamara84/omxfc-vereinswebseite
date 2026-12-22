@@ -1,0 +1,178 @@
+.city-plan {
+    --ink: #0f3040;
+    --paper: #fff9ec;
+    --teal: #076c68;
+    --mint: #e0eee9;
+    --gold: #f5b254;
+    position: fixed;
+    margin: auto;
+    width: min(1512px, 98vw, 138dvh + 195px);
+    max-width: 100vw;
+    max-height: 96dvh;
+    overflow: auto;
+    overscroll-behavior: contain;
+    background: var(--paper);
+    color: var(--ink);
+    font: 400 16px/1.4 'Figtree', var(--font-sans), sans-serif;
+}
+.city-plan::backdrop { background: #04161fe6; }
+.city-plan button, .city-plan summary { cursor: pointer; font-weight: 700; }
+.city-plan :focus-visible { outline: 3px solid var(--gold); outline-offset: -3px; }
+.city-plan header, .city-plan nav { display: flex; background: var(--ink); color: var(--paper); }
+.city-plan header h2 {
+    align-self: center;
+    padding: 8px 26px;
+    font: 600 28px/1.2 'Source Serif 4', Georgia, serif;
+}
+.city-plan header span, .city-plan-heading p {
+    color: var(--gold);
+    font: 500 13px/1.4 'IBM Plex Mono', ui-monospace, monospace;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+.city-plan header span { margin-left: 12px; vertical-align: middle; }
+.city-plan header button { min-height: 56px; padding: 0 20px; }
+.city-plan header form button { font-size: 24px; }
+.city-plan nav { flex: 1; }
+.city-plan nav button { flex: 1; padding-inline: 8px; }
+.city-plan [data-plan-sections] { background: #194b5b; min-height: 48px; }
+.city-plan nav button:hover, .city-plan header button:hover { background: #285e69; }
+.city-plan header button[aria-current] { background: var(--gold); color: var(--ink); }
+.city-plan [data-plan-sections] [aria-current] { background: #285e69; box-shadow: inset 0 -3px var(--gold); }
+.city-plan-body { display: grid; grid-template-columns: minmax(0, 1fr) clamp(315px, 24vw, 360px); }
+.city-plan-scroll { overflow: auto; background: #000; position: relative; }
+.city-plan-map {
+    position: relative;
+    container-type: inline-size;
+    aspect-ratio: 1152/812;
+    min-width: 850px;
+}
+.city-plan-map img, .city-plan-map svg {
+    display: block;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+.city-plan-map line { stroke: #ffdb98; stroke-width: 1.8; filter: drop-shadow(0 1px 2px #001318); }
+.city-plan-map button {
+    position: absolute;
+    width: max(26px, 2.25cqw);
+    aspect-ratio: 1;
+    transform: translate(-50%, -50%);
+    color: var(--paper);
+}
+.city-plan-map .place-symbol {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: max(26px, 2.25cqw);
+    font-size: max(26px, 2.25cqw);
+    pointer-events: auto;
+    border-radius: 50%;
+}
+.city-plan-map :is(.plan-post, .plan-bunker) { width: max(28px, 2.7cqw); font-size: max(28px, 2.7cqw); }
+.city-plan-map .plan-gate { --place-fill: #955429; }
+.city-plan-map .plan-park { --place-fill: #305d45; }
+.city-plan-map .place-symbol::before { inset: 0; }
+.place-symbol.place-workshop { --place-fill: #795432; }
+.place-symbol.place-workshop::after {
+    background: url('../images/maddraxiversum/places/house.svg') center / 46% auto no-repeat;
+}
+.city-plan-label {
+    display: grid;
+    place-items: center;
+    position: absolute;
+    transform: translateY(-50%);
+    height: max(25px, 2.95cqw);
+    background: #0f3040f5;
+    font-size: 1.39cqw;
+    white-space: nowrap;
+    border: 1px solid #dcc69b;
+    border-radius: 7px;
+    box-shadow: 0 2px 5px #0006;
+}
+.city-plan-map button:is([aria-pressed=true], :focus-visible, :hover) .place-symbol {
+    outline: 3px solid var(--gold);
+    outline-offset: 3px;
+}
+.city-plan-map button:is([aria-pressed=true], :focus-visible, :hover) .city-plan-label {
+    color: var(--ink);
+    background: var(--gold);
+}
+.city-plan-unlabelled :is(.city-plan-label, svg) { display: none; }
+.city-plan-map small, .city-plan-map [data-plan-scale] {
+    position: absolute;
+    bottom: 0;
+    background: #0f3040e8;
+    color: var(--paper);
+    padding: 5px 12px;
+    font-size: 11px;
+}
+.city-plan-map small { left: 0; }
+.city-plan-map [data-plan-scale] {
+    bottom: 1.5cqw;
+    right: 1.5cqw;
+    text-align: center;
+    border-radius: 6px;
+}
+.city-plan-map [data-plan-scale]::after {
+    content: "";
+    display: block;
+    width: 5.82cqw;
+    height: 6px;
+    border: solid var(--paper);
+    border-width: 0 1px 1px;
+    margin: 4px auto;
+}
+.city-plan [data-plan-error] {
+    position: sticky;
+    bottom: 0;
+    left: 0;
+    padding: 15px;
+    background: var(--paper);
+}
+.city-plan aside {
+    height: 0;
+    min-height: 100%;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+}
+.city-plan-controls { padding: 5px 24px; }
+.city-plan-controls label { display: flex; align-items: center; justify-content: space-between; min-height: 40px; }
+.city-plan-controls input:checked { background: #a4482b; color: white; }
+.city-plan-heading { padding: 20px 24px; background: var(--mint); }
+.city-plan-heading p { color: var(--teal); }
+.city-plan-heading h3 { margin: 10px 0 16px; font: 600 26px/1.15 'Source Serif 4', Georgia, serif; }
+.city-plan article > p { margin: 18px 24px; font-size: 17px; }
+.city-plan details { margin: 4px 24px 12px; }
+.city-plan summary, .city-plan dt { color: var(--teal); }
+.city-plan dt { font-weight: bold; margin-top: 12px; }
+.city-plan footer { margin-top: auto; padding: 8px 24px 24px; display: grid; gap: 12px; }
+.city-plan footer a {
+    color: var(--teal);
+    padding: 10px 24px 10px 0;
+    font-weight: 700;
+    border-bottom: 1px solid #dadbd1;
+    background: url('../images/maddraxiversum/places/article-arrow.svg') right center no-repeat;
+}
+.city-plan footer button { background: var(--teal); color: #fff; padding: 12px; border-radius: 8px; }
+.city-plan footer [data-plan-back] { background: var(--mint); color: var(--teal); }
+@media (max-width: 1150px), (max-height: 615px) {
+    .city-plan { width: 98vw; }
+    .city-plan header { flex-wrap: wrap; }
+    .city-plan header h2 { font-size: 22px; padding: 6px 12px; flex: 1; }
+    .city-plan header button { padding: 0 10px; min-height: 44px; }
+    .city-plan [data-plan-groups] { order: 1; flex-basis: 100%; }
+    .city-plan nav button { font-size: 14px; padding-inline: 4px; overflow-wrap: anywhere; }
+    .city-plan-body { display: block; }
+    .city-plan-scroll { max-height: 43dvh; }
+    .city-plan aside { display: block; height: auto; }
+    .city-plan-controls { display: flex; flex-wrap: wrap; gap: 0 16px; justify-content: space-between; padding-inline: 12px; }
+    .city-plan-controls label { gap: 6px; font-size: 14px; }
+    .city-plan-heading { padding: 12px 20px; }
+    .city-plan-heading h3 { font-size: 22px; margin: 6px 0; }
+}

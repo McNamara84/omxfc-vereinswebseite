@@ -154,9 +154,86 @@ test('API path references are accepted but malformed run IDs and metadata fail c
     }
 });
 
-test('HTTP errors and missing configuration cannot approve a runtime', async () => {
-    for (const status of [401, 403, 500]) {
+test('a temporary GitHub outage retries the same lookup with a fresh timeout for each request', async () => {
+    const fixture = options();
+    const requests = [];
+    const sleeps = [];
+    const statuses = [502, 200, 503, 504, 200];
+    await waitForRuntimeTests(options([], {
+        sleep: async ms => sleeps.push(ms),
+        fetchRun: async (url, { signal }) => {
+            requests.push({ url, signal });
+            const status = statuses.shift();
+            return status === 200 ? fixture.fetchRun(url) : new Response(null, { status });
+        },
+    }));
+    assert.deepEqual(sleeps, [5_000, 5_000, 15_000]);
+    assert.equal(requests.length, 5);
+    assert.equal(new Set(requests.map(request => request.signal)).size, 5);
+    assert.equal(requests[0].url, requests[1].url);
+    assert.notEqual(requests[1].url, requests[2].url);
+    assert.equal(requests[2].url, requests[3].url);
+    assert.equal(requests[3].url, requests[4].url);
+});
+
+test('a failed workflow still blocks approval after a 503 with Retry-After', async () => {
+    const fixture = options(successfulRuns().map(run => ({ ...run, conclusion: 'failure' })));
+    let outage = true;
+    const sleeps = [];
+    await assert.rejects(waitForRuntimeTests(options([], {
+        sleep: async ms => sleeps.push(ms),
+        fetchRun: async url => {
+            if (url.endsWith('/42') || !outage) return fixture.fetchRun(url);
+            outage = false;
+            return new Response(null, { status: 503, headers: { 'Retry-After': '20' } });
+        },
+    })), /PHP runtime approval blocked by/);
+    assert.deepEqual(sleeps, [20_000]);
+});
+
+test('persistent GitHub errors exhaust the retry budget and cannot approve a runtime', async () => {
+    const sleeps = [];
+    await assert.rejects(waitForRuntimeTests(options([], {
+        sleep: async ms => sleeps.push(ms),
+        fetchRun: async () => new Response(null, { status: 500 }),
+    })), /HTTP 500/);
+    assert.deepEqual(sleeps, [5_000, 15_000, 30_000]);
+});
+
+test('Retry-After accepts an HTTP date and cannot shorten the local backoff', async () => {
+    const fixture = options();
+    const start = Date.UTC(2026, 11, 22, 16, 40);
+    let clock = start;
+    const after = [new Date(start + 20_000).toUTCString(), '1', 'invalid'];
+    const sleeps = [];
+    await waitForRuntimeTests(options([], {
+        now: () => clock, sleep: async ms => { clock += ms; sleeps.push(ms); },
+        fetchRun: async url => after.length
+            ? new Response(null, { status: 503, headers: { 'Retry-After': after.shift() } })
+            : fixture.fetchRun(url),
+    }));
+    assert.deepEqual(sleeps, [20_000, 15_000, 30_000]);
+});
+
+test('retry delays for metadata and workflow results share the original deadline', async () => {
+    const fixture = options();
+    let clock = 0;
+    const statuses = [503, 200, 503];
+    await assert.rejects(waitForRuntimeTests(options([], {
+        now: () => clock, timeoutMs: 9_000, sleep: async ms => { clock += ms; },
+        fetchRun: async url => {
+            const status = statuses.shift();
+            return status === 200 ? fixture.fetchRun(url) : new Response(null, { status });
+        },
+    })), /HTTP 503/);
+    assert.equal(clock, 5_000);
+    assert.equal(statuses.length, 0);
+});
+
+test('permanent HTTP errors and missing configuration cannot approve a runtime', async () => {
+    for (const status of [401, 403, 404]) {
         await assert.rejects(waitForRuntimeTests(options([], {
+            sleep: async () => assert.fail('Permanent errors must not be retried'),
             fetchRun: async () => ({ ok: false, status }),
         })), new RegExp(`HTTP ${status}`));
     }

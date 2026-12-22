@@ -3,6 +3,8 @@ import L from 'leaflet';
 import http from '../../resources/js/http/client';
 import journeys from '../../resources/maps/maddraxiversum/journeys.json';
 import places from '../../resources/maps/maddraxiversum/places.json';
+import waashton from '../../resources/maps/maddraxiversum/waashton.json';
+import cityPlanTemplate from '../../resources/views/maddraxiversum/waashton.blade.php?raw';
 import { mountMapLabels } from '../../resources/js/maddraxiversum-labels';
 import { mountMapPlaces } from '../../resources/js/maddraxiversum-places';
 import { createJourneyLayer } from '../../resources/js/maddraxiversum-paths';
@@ -316,7 +318,10 @@ it('replaces old wiki hits and remembers the selected place filters', () => {
     ]) {
         expect(layer.replaces(hit)).toBe(true);
     }
-    expect(layer.replaces('Waashton')).toBe(false);
+    for (const hit of ['Waashton', 'Washington', 'Washington D.C.', 'Washington, D.C.', 'Pentagon-Bunker']) {
+        expect(layer.replaces(hit)).toBe(true);
+    }
+    expect(layer.replaces('Quantico')).toBe(false);
     expect(pins()).toHaveLength(0);
     map.setView([44.8, 11], 8);
     expect(pin('Millan')).toBeTruthy();
@@ -808,6 +813,108 @@ it('keeps the reservoir, diner and town individually selectable under the shared
     cities.click();
     await paint();
     expect(pins()).toHaveLength(0);
+});
+
+function openCityPlan(name = 'Waashton', admin = true, fog = true) {
+    document.body.insertAdjacentHTML('beforeend', cityPlanTemplate.replace(/{{.*?}}/g, ''));
+    const dialog = find('[data-city-plan]');
+    dialog.dataset.cityPlan = JSON.stringify(waashton);
+    dialog.dataset.imageUrl = '/karte/ittalya/waashton/__section__?review=token';
+    dialog.dataset.worldImageUrl = '/karte/welt/waashton/__section__';
+    dialog.showModal = vi.fn(() => { dialog.open = true; });
+    dialog.close = vi.fn(() => { dialog.open = false; });
+    if (admin) {
+        document.body.insertAdjacentHTML('beforeend', '<input type="checkbox" data-maddraxiversum-fog checked>');
+    } else {
+        find('[data-plan-fog]').remove();
+        delete dialog.dataset.worldImageUrl;
+    }
+    const place = places.find(p => p.name === name && p.cityPlan);
+    map.setView([place.lat, place.lon], place.minZoom);
+    const layer = mount();
+    if (!fog) {
+        find('[data-maddraxiversum-fog]').checked = false;
+        layer.setFog(false);
+    }
+    find('[data-maddraxiversum-fog]')?.addEventListener('change', event => layer.setFog(event.target.checked));
+    pin(name).click();
+    find('[data-place-zoom]').click();
+    expect(dialog.showModal).toHaveBeenCalledOnce();
+    return dialog;
+}
+
+it('navigates the projected Waashton sites and mirrors the map controls in both directions', () => {
+    const dialog = openCityPlan();
+    const image = dialog.querySelector('img');
+    expect(image.getAttribute('src')).toBe('/karte/ittalya/waashton/stadtplan?review=token');
+    expect(dialog.querySelectorAll('svg line')).toHaveLength(9);
+    const house = find('[data-site="weisses-haus"]');
+    expect(house.getAttribute('aria-description')).toContain('in der Mitte');
+    expect(parseFloat(house.style.left)).toBeCloseTo(476 / 11.52);
+    expect(parseFloat(house.style.top)).toBeCloseTo(397 / 8.12);
+    house.querySelector('.city-plan-label').click();
+    expect(house.getAttribute('aria-pressed')).toBe('true');
+    expect(find('[data-plan-title]').textContent).toBe('Das Weiße Haus');
+    expect(dialog.querySelector('footer a').href).toBe(waashton.sites['weisses-haus'].url);
+    find('[data-plan-back]').click();
+    expect(document.activeElement).toBe(house);
+    expect(house.getAttribute('aria-pressed')).toBe('false');
+    find('[data-plan-next]').click();
+    expect(find('[data-plan-title]').textContent).toBe('Am Weißen Haus');
+    expect(document.activeElement.dataset.section).toBe('weisses-haus');
+    find('[data-plan-labels]').click();
+    expect(labels.checked).toBe(false);
+    expect(dialog.classList.contains('city-plan-unlabelled')).toBe(true);
+    labels.click();
+    expect(find('[data-plan-labels]').checked).toBe(true);
+    find('[data-plan-fog]').click();
+    expect(image.getAttribute('src')).toBe('/karte/welt/waashton/weisses-haus');
+    find('[data-maddraxiversum-fog]').click();
+    expect(image.getAttribute('src')).toBe('/karte/ittalya/waashton/weisses-haus?review=token');
+    find('[data-plan-groups] [data-section="downtoon"]').click();
+    find('[data-plan-sections] [data-section="pentagon"]').click();
+    expect(find('[data-plan-title]').textContent).toBe('Die Militärbasis');
+    image.dispatchEvent(new Event('error'));
+    expect(find('[data-plan-error]').hidden).toBe(false);
+    find('[data-plan-error] button').click();
+    expect(find('[data-plan-error]').hidden).toBe(true);
+    dialog.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+    expect(dialog.close).not.toHaveBeenCalled();
+    find('[data-plan-map]').click();
+    expect(dialog.open).toBe(false);
+    expect(card.hidden).toBe(false);
+});
+
+it.each(places.filter(place => place.cityPlan))('opens the local section for $name without admin controls', place => {
+    const dialog = openCityPlan(place.name, false);
+    expect(dialog.querySelector('img').getAttribute('src')).toBe('/karte/ittalya/waashton/' + place.cityPlan + '?review=token');
+    expect(find('[data-site][aria-pressed="true"]')?.dataset.site).toBe(place.cityPlanSite);
+    expect(find('[data-plan-fog]')).toBeNull();
+    map.fire('journeyopen');
+    expect(dialog.open).toBe(false);
+    expect(card.hidden).toBe(true);
+});
+
+it('disposes of the open city plan on navigation', () => {
+    const dialog = openCityPlan();
+    controller.abort();
+    expect(dialog.close).toHaveBeenCalledOnce();
+    expect(dialog.open).toBe(false);
+});
+
+it('returns focus to the map when an admin restores fog over a locked district from the plan', () => {
+    root.dataset.places = JSON.stringify(JSON.parse(root.dataset.places).map(place =>
+        place.cityPlan ? { ...place, visibleWithFog: false } : place));
+    const dialog = openCityPlan('Waashton', true, false);
+    const fog = find('[data-plan-fog]');
+    expect(fog.checked).toBe(false);
+    fog.focus();
+    fog.click();
+    expect(dialog.open).toBe(false);
+    expect(card.hidden).toBe(true);
+    expect(pin('Waashton')).toBeNull();
+    expect(document.activeElement).toBe(root);
+    expect(dialog.querySelector('img').getAttribute('src')).toBe('/karte/welt/waashton/stadtplan');
 });
 
 function openOorvistoPlan() {

@@ -53,6 +53,9 @@
                                 @include('maddraxiversum.place-plan')
                             @endisset
                         @endforeach
+                        @if ($waashton)
+                            @include('maddraxiversum.waashton')
+                        @endif
                         @include('maddraxiversum.feedback')
                         @if ($offers)
                             @include('maddraxiversum.countries')

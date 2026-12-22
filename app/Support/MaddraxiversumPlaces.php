@@ -21,6 +21,13 @@ final readonly class MaddraxiversumPlaces
         10 => [19, 30], 11 => [20, 32], 12 => [21, 34],
     ];
 
+    // Ab Z10 passen die Namen in den schmalen Distrikt. Am Tidal Basin
+    // liegen Waashton und die Maarina auf Z12 nur 38 px auseinander.
+    private const array CITY_PLAN_SIZES = [
+        7 => [18, 24], 8 => [18, 26], 9 => [18, 28],
+        10 => [15, 30], 11 => [16, 32], 12 => [16, 30],
+    ];
+
     private array $cityRegions;
 
     public function __construct(private MaddraxiversumFog $fog) {}
@@ -51,7 +58,7 @@ final readonly class MaddraxiversumPlaces
     public function catalog(bool $admin): array
     {
         $json = File::get(resource_path('maps/maddraxiversum/places.json'));
-        $sizeKey = json_encode([self::SIZES, self::COMPACT_SIZES], JSON_THROW_ON_ERROR);
+        $sizeKey = json_encode([self::SIZES, self::COMPACT_SIZES, self::CITY_PLAN_SIZES], JSON_THROW_ON_ERROR);
         $key = hash('sha256', $json.$this->fog->fingerprint().$sizeKey.MaddraxiversumFog::LABEL_MARGIN);
         $places = Cache::remember('maddraxiversum.places.v7.'.$key, now()->addWeek(), function () use ($json): array {
             /**
@@ -66,7 +73,11 @@ final readonly class MaddraxiversumPlaces
             foreach ($places as &$place) {
                 $place['visibleWithFog'] = $this->fog->allows($place['region']) && $this->fog->contains($place['lat'], $place['lon']);
                 unset($place['region']);
-                $sizes = ($place['compact'] ?? false) ? self::COMPACT_SIZES : self::SIZES;
+                $sizes = match (true) {
+                    isset($place['cityPlan']) => self::CITY_PLAN_SIZES,
+                    $place['compact'] ?? false => self::COMPACT_SIZES,
+                    default => self::SIZES,
+                };
                 foreach ($sizes as $zoom => [$size, $diameter]) {
                     if ($zoom < $place['minZoom']) {
                         continue;

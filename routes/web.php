@@ -401,6 +401,10 @@ Route::middleware(['auth', 'verified', 'redirect.if.anwaerter'])->group(function
             ->name('maddraxiversum.feedback');
         Route::get('/maddraxiversum/karte/nordpolarmeer', 'polarOverview')
             ->name('maddraxiversum.polar');
+        Route::get('/maddraxiversum/karte/{layer}/waashton/{section}', 'waashton')
+            ->whereIn('layer', ['ittalya', 'welt'])
+            ->where('section', '[a-z-]+')
+            ->name('maddraxiversum.waashton');
         Route::get('/maddraxiversum/karte/{layer}/beschriftungen', 'labels')
             ->whereIn('layer', ['ittalya', 'welt'])
             ->name('maddraxiversum.labels');

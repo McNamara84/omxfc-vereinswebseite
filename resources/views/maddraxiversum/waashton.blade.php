@@ -1,0 +1,56 @@
+<dialog class="city-plan" aria-label="Stadtplan von Waashton"
+        data-city-plan="{{ json_encode($waashton, JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) }}"
+        data-image-url="{{ route('maddraxiversum.waashton', ['ittalya', '__section__']).$reviewQuery }}"
+        @if ($canRevealWorld)
+            data-world-image-url="{{ route('maddraxiversum.waashton', ['welt', '__section__']).$reviewQuery }}"
+        @endif>
+    <header>
+        <h2>Waashton <span>2556</span></h2>
+        <button type="button" data-plan-map>Zur Karte</button>
+        <nav aria-label="Bereiche des Stadtplans" data-plan-groups></nav>
+        <form method="dialog"><button aria-label="Stadtplan schließen" autofocus>×</button></form>
+    </header>
+    <nav aria-label="Ausschnitte des Stadtplans" data-plan-sections></nav>
+    <div class="city-plan-body">
+        <div class="city-plan-scroll">
+            <div class="city-plan-map place-marker place-z12 place-compact">
+                <img alt="" width="1152" height="812">
+                <svg viewBox="0 0 1152 812" aria-hidden="true"></svg>
+                <div data-plan-points role="group" aria-label="Schauplätze"></div>
+                <span data-plan-scale></span>
+                <small>Maddraxikon · Copernicus DEM · NOAA · TIGERweb · OpenFreeMap ·
+                    <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap-Mitwirkende</a>
+                </small>
+            </div>
+            <p data-plan-error role="alert" hidden>Der Kartenausschnitt konnte nicht geladen werden.
+                <button type="button">Erneut versuchen</button>
+            </p>
+        </div>
+        <aside>
+            <div class="city-plan-controls">
+                <label>Beschriftungen <input type="checkbox" class="toggle" data-plan-labels></label>
+                @if ($canRevealWorld && $review === null)
+                    <label>Kartennebel <input type="checkbox" class="toggle" data-plan-fog></label>
+                @endif
+            </div>
+            <article aria-live="polite" aria-atomic="true">
+                <div class="city-plan-heading">
+                    <p data-plan-zoom></p>
+                    <h3 data-plan-title></h3>
+                    <p data-plan-kind></p>
+                </div>
+                <p data-plan-description></p>
+                <p data-plan-note></p>
+            </article>
+            <details>
+                <summary>Weitere Schauplätze und Geschichte</summary>
+                <dl></dl>
+            </details>
+            <footer>
+                <a target="_blank" rel="noopener">Im Maddraxikon lesen</a>
+                <button type="button" data-plan-next></button>
+                <button type="button" data-plan-back></button>
+            </footer>
+        </aside>
+    </div>
+</dialog>

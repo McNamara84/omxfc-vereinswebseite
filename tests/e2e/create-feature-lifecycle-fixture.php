@@ -63,8 +63,8 @@ if (in_array($argv[1] ?? '', ['review', 'board-review', 'country-review'], true)
 
     return;
 }
-if (in_array($argv[1] ?? '', ['country-admin', 'country-buyer'], true)) {
-    $user->incrementTeamPoints(145);
+if (in_array($argv[1] ?? '', ['country-admin', 'country-buyer', 'district-admin'], true)) {
+    $user->incrementTeamPoints($argv[1] === 'district-admin' ? 150 : 145);
     $rewards = $role === Role::Admin ? [Reward::where('slug', MaddraxiversumAccess::BASE)->sole()] : [];
 } else {
     $rewards = Reward::where('category', 'Statistiken')->orWhereIn('slug', ['mitgliederkarte', ...MaddraxiversumAccess::slugs()])->get();

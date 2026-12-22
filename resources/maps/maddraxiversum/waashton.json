@@ -1,0 +1,856 @@
+{
+    "sections": {
+        "stadtplan": {
+            "group": "Waashton",
+            "name": "Stadtplan",
+            "title": "Waashton",
+            "scale": 4,
+            "origin": [ 1199135, 1604113 ],
+            "description": "Ende 2556 liegt ein Großteil der Hauptstadt in Trümmern. Zwischen den Brandflächen der dicht bebauten Viertel leben noch Menschen. Die Stadtmauer umschließt den alten Regierungssitz.",
+            "note": "Wähle die Punkte für die Ortsblätter. Vom Weißen Haus, dem Capitol und den Ufern gelangst du zu vergrößerten Ausschnitten.",
+            "url": "https://de.maddraxikon.com/index.php?title=Waashton&oldid=124178",
+            "next": "weisses-haus",
+            "points": [
+                { "site": "stadtmauer", "x": 448, "y": 244, "labelX": 427, "labelY": 166, "width": 115, "next": "roosevelt-island" },
+                { "site": "cinnatown", "x": 616, "y": 337, "labelX": 674, "labelY": 294, "width": 109, "next": "nordviertel" },
+                { "site": "weisses-haus", "x": 476, "y": 397, "labelX": 507, "labelY": 443, "width": 123, "next": "weisses-haus" },
+                { "site": "capitol", "x": 799, "y": 515, "labelX": 646, "labelY": 556, "width": 82, "next": "capitol" },
+                { "site": "foggy-bottom", "x": 309, "y": 367, "labelX": 111, "labelY": 310, "width": 134, "next": "foggy-bottom" },
+                { "site": "tidal-basin", "x": 477, "y": 605, "labelX": 350, "labelY": 654, "width": 107, "next": "tidal-basin" },
+                { "site": "lincoln-memorial", "x": 318, "y": 521, "labelX": 104, "labelY": 563, "width": 154, "next": "roosevelt-island" },
+                { "site": "union-station", "x": 828, "y": 403, "labelX": 876, "labelY": 369, "width": 129, "next": "capitol" },
+                { "site": "navii-yaad", "x": 923, "y": 737, "labelX": 955, "labelY": 688, "width": 106, "next": "anacostia" }
+            ],
+            "more": [
+                {
+                    "heading": "City Police und Spitaal",
+                    "text": "Zum Hauptquartier im Zentrum gehören Großraumbüro, Kantine und Pathologie im Anbau. MX 694 nennt auch das Waashton Spitaal. Am Holly Market liegt eine eigene Wache."
+                },
+                {
+                    "heading": "Zerstörte Straßenzüge",
+                    "text": "Explosionen vernichteten auch den Straßenzug mit Mr. Blacks Wohnhaus. In Lagerhallen am Fischereihafen kam es zu Kämpfen. Maaloos Hütte lag am Potomac."
+                },
+                {
+                    "heading": "Hotel und Universität",
+                    "text": "2555 eröffnete ein Luxushotel im Stil der Zeit vor dem Einschlag. Eine Universität war kürzlich wieder eröffnet worden. Ihre Adresse lässt sich der alten Ruine der GWU nicht sicher zuweisen."
+                }
+            ]
+        },
+        "weisses-haus": {
+            "group": "Waashton",
+            "name": "Weißes Haus",
+            "title": "Am Weißen Haus",
+            "scale": 8,
+            "origin": [ 2398547, 3208715 ],
+            "description": "Vom ehemaligen Park vor dem früheren Regierungssitz reicht der Blick bis zum Obelisken. Westlich liegen zwei Ruinen, in denen sich die Jellos verbargen.",
+            "note": "Die Meldestelle für Vermisste erinnert an den verschollenen Bürgermeister. Wähle einen Punkt für die Geschichte des Gebäudes.",
+            "url": "https://de.maddraxikon.com/index.php?title=Wei%C3%9Fes_Haus_%28Waashton%29&oldid=124871",
+            "next": "capitol",
+            "points": [
+                { "site": "weisses-haus", "x": 675, "y": 304, "labelX": 710, "labelY": 253, "width": 123, "next": "pentagon" },
+                { "site": "ellipse", "x": 674, "y": 415, "labelX": 537, "labelY": 475, "width": 76, "next": "stadtplan" },
+                { "site": "renwick-gallery", "x": 617, "y": 259, "labelX": 431, "labelY": 192, "width": 148, "next": "stadtplan" },
+                { "site": "octagon-museum", "x": 560, "y": 343, "labelX": 351, "labelY": 348, "width": 159, "next": "foggy-bottom" },
+                { "site": "meldestelle", "x": 783, "y": 515, "labelX": 862, "labelY": 525, "width": 113, "next": "stadtplan" },
+                { "site": "waashton-monument", "x": 705, "y": 548, "labelX": 501, "labelY": 637, "width": 185, "next": "capitol" },
+                { "site": "lincoln-memorial", "x": 359, "y": 553, "labelX": 151, "labelY": 596, "width": 154, "next": "roosevelt-island" },
+                { "site": "pre-comet-history", "x": 794, "y": 324, "labelX": 854, "labelY": 375, "width": 168, "next": "capitol" }
+            ],
+            "more": [
+                {
+                    "heading": "White House Daun",
+                    "text": "In der Nähe des Weißen Hauses liegt das Vergnügungsviertel. Durch eine gepflasterte Gasse erreicht man die zweistöckige Taverne Zum Einäugigen."
+                },
+                {
+                    "heading": "National Theatre DC",
+                    "text": "2022 setzten Milizionäre das Theater in Brand. Das Dach brach ein. Die Freitreppe am Park wurde zur Falle für die fliehenden Menschen."
+                },
+                {
+                    "heading": "Spitze des Obelisken",
+                    "text": "Im Juli 2528 beschädigte eine Explosion die Spitze des Obelisken. Bis 2554 war das Denkmal wieder aufgebaut."
+                }
+            ]
+        },
+        "capitol": {
+            "group": "Waashton",
+            "name": "Capitol",
+            "title": "Rund ums Capitol",
+            "scale": 8,
+            "origin": [ 2399037, 3208679 ],
+            "description": "Die Grünachse führt vom Museum of Natural History und dem Smithsonian Institute ostwärts zum alten Parlament. Hinter der Kuppel liegt die Ruine der Kongressbibliothek.",
+            "note": "Nördlich des Hügels beginnt am Bahnhof die Trans-Meeraka-Linie. Die beiden Schauplätze der Revrends liegen weiter westlich.",
+            "url": "https://de.maddraxikon.com/index.php?title=Capitol_%28Waashton%29&oldid=124870",
+            "next": "anacostia",
+            "points": [
+                { "site": "capitol", "x": 830, "y": 576, "labelX": 679, "labelY": 553, "width": 82, "next": "pentagon" },
+                { "site": "union-station", "x": 888, "y": 351, "labelX": 922, "labelY": 302, "width": 129, "next": "stadtplan" },
+                { "site": "kongressbibliothek", "x": 947, "y": 634, "labelX": 775, "labelY": 706, "width": 170, "next": "stadtplan" },
+                { "site": "natural-history", "x": 431, "y": 532, "labelX": 241, "labelY": 504, "width": 142, "next": "weisses-haus" },
+                { "site": "smithsonian-institute", "x": 431, "y": 605, "labelX": 473, "labelY": 649, "width": 186, "next": "tidal-basin" },
+                { "site": "fordtheater", "x": 435, "y": 368, "labelX": 277, "labelY": 403, "width": 116, "next": "weisses-haus" },
+                { "site": "st-patricks-church", "x": 441, "y": 331, "labelX": 484, "labelY": 275, "width": 169, "next": "stadtplan" },
+                { "site": "capitol-hill", "x": 1109, "y": 609, "labelX": 992, "labelY": 549, "width": 110, "next": "anacostia" }
+            ],
+            "more": [
+                {
+                    "heading": "Nationalarchiv",
+                    "text": "2022 nutzte König Willie das Nationalarchiv als geheimen Winterpalast. Zwischen den Gebäuden häuften sich Schutt und Autowracks."
+                },
+                {
+                    "heading": "J. Edgar Hoover Building",
+                    "text": "Im früheren FBI-Hauptquartier an der Pennsylvania Avenue residierte König Willie im Sommer. Das Fordtheater befand sich gleich in der Nähe."
+                },
+                {
+                    "heading": "Fordtheater",
+                    "text": "2022 saßen hier die Angreifer der White Aryan Race. Später machten die Revrends aus dem ehemaligen Theater ihre befestigte Tempelresidenz."
+                },
+                {
+                    "heading": "Convention Center",
+                    "text": "Vor dem Gebäude lag ein Park mit einem kleinen Wald. Auf der anderen Seite des Parks hielten sich Roger Gunn und Esther Cohen im Winter 2022 versteckt."
+                }
+            ]
+        },
+        "nordviertel": {
+            "group": "Waashton",
+            "name": "Nordviertel",
+            "title": "Die Nordviertel",
+            "scale": 4,
+            "origin": [ 1198925, 1603678 ],
+            "description": "Vom bewaldeten Rock Creek steigt das Gelände zu den Straßen von Adams Morgan an. Am Fluss liegen die Goonshacks. Im Süden schließt die Stadtmauer den alten Stadtkern ein.",
+            "note": "Die Ortsblätter führen zum Holly Market, zum Diamond und zur Taverne Cold Fangs. Am Nordtor beginnt Cinnatown.",
+            "url": "https://de.maddraxikon.com/index.php?title=Waashton&oldid=124178",
+            "next": "roosevelt-island",
+            "points": [
+                { "site": "adams-morgan", "x": 616, "y": 478, "labelX": 688, "labelY": 416, "width": 139, "next": "roosevelt-island" },
+                { "site": "rock-creek", "x": 483, "y": 343, "labelX": 305, "labelY": 282, "width": 113, "next": "roosevelt-island" },
+                { "site": "goonshacks", "x": 355, "y": 654, "labelX": 123, "labelY": 595, "width": 118, "next": "roosevelt-island" },
+                { "site": "dupont-circle", "x": 607, "y": 650, "labelX": 507, "labelY": 579, "width": 130, "next": "stadtplan" },
+                { "site": "pesthuegel", "x": 309, "y": 719, "labelX": 138, "labelY": 712, "width": 101, "next": "roosevelt-island" },
+                { "site": "nordtor", "x": 806, "y": 761, "labelX": 924, "labelY": 675, "width": 87, "next": "stadtplan" }
+            ],
+            "more": [
+                {
+                    "heading": "Tavernen und Lokale",
+                    "text": "Zum Rotlichtviertel gehören Gawlden Lyon und Hello Goodbye. Die Trashcan Kids trafen sich in der Schänke Zur durstigen Wisaau. Die Astalavista-Bar war ein Funk- und Koordinationspunkt."
+                },
+                {
+                    "heading": "Weitere Namen",
+                    "text": "Das Goldene Wakuda, der Pub Brit Pit, das Hierissesgut und das Eight Miles Inn am Hafen bleiben im Ortszusammenhang. Eine heutige Nutzung aller früheren Lokale ist nicht belegt."
+                }
+            ]
+        },
+        "roosevelt-island": {
+            "group": "Am Potomac",
+            "name": "Roosevelt Island",
+            "title": "Roosevelt Island",
+            "scale": 4,
+            "origin": [ 1198809, 1604068 ],
+            "description": "Vom Fischereihafen geht der Blick flussabwärts zur Insel. An ihrer Ostseite liegen die Boote der Maarina. Die Brücke südlich der Stege führt direkt zum Haupttor.",
+            "note": "Der nächste Übergang verbindet das Lincoln Memorial mit Arlington. Den Weg zum Pentagon über das Südtor zeigt ein eigener Plan.",
+            "url": "https://de.maddraxikon.com/index.php?title=Roosevelt_Island&oldid=124848",
+            "next": "foggy-bottom",
+            "points": [
+                { "site": "fischereihafen", "x": 524, "y": 348, "labelX": 314, "labelY": 322, "width": 137, "next": "nordviertel" },
+                { "site": "roosevelt-island", "x": 496, "y": 473, "labelX": 450, "labelY": 409, "width": 148, "next": "foggy-bottom" },
+                { "site": "maarina-am-ostufer", "x": 529, "y": 462, "labelX": 612, "labelY": 412, "width": 174, "next": "tidal-basin" },
+                { "site": "haupttor", "x": 583, "y": 523, "labelX": 746, "labelY": 521, "width": 96, "next": "foggy-bottom" },
+                { "site": "roosevelt-bridge", "x": 536, "y": 522, "labelX": 353, "labelY": 551, "width": 153, "next": "suedbruecke" },
+                { "site": "arlington-memorial-bridge", "x": 579, "y": 597, "labelX": 686, "labelY": 637, "width": 222, "next": "downtoon" },
+                { "site": "deich-bei-arlington", "x": 495, "y": 650, "labelX": 287, "labelY": 684, "width": 170, "next": "downtoon" },
+                { "site": "goonshacks", "x": 471, "y": 265, "labelX": 548, "labelY": 184, "width": 118, "next": "nordviertel" }
+            ],
+            "more": [
+                {
+                    "heading": "Am Potomac",
+                    "text": "Die Schiffskontrolle von Fort Apache lag außerhalb der Mauer. Hinzu kommen die Landungsbrücke am Westufer, ein teilweise aufgegebener Hafen und die Kasernen am Fluss."
+                }
+            ]
+        },
+        "foggy-bottom": {
+            "group": "Am Potomac",
+            "name": "Foggy Bottom",
+            "title": "Foggy Bottom",
+            "scale": 8,
+            "origin": [ 2398200, 3208601 ],
+            "description": "Zwischen dem Fluss und dem alten Universitätsgelände liegt das Handelsviertel. Unter der Ufermauer haben die Hydriten ihren geheimen Beobachtungsposten.",
+            "note": "Bei Waatageet liegen die Reste des früheren Wohnkomplexes. Die Wege der Running Men sind in den Ortsblättern des Kennedy Centers und der Universität beschrieben.",
+            "url": "https://de.maddraxikon.com/index.php?title=Waatageet&oldid=124885",
+            "next": "tidal-basin",
+            "points": [
+                { "site": "hydritenstation", "x": 541, "y": 349, "labelX": 317, "labelY": 327, "width": 145, "next": "roosevelt-island" },
+                { "site": "waatageet", "x": 583, "y": 381, "labelX": 655, "labelY": 414, "width": 109, "next": "anacostia" },
+                { "site": "kennedy-center", "x": 571, "y": 475, "labelX": 688, "labelY": 501, "width": 148, "next": "stadtplan" },
+                { "site": "george-washington-university", "x": 780, "y": 329, "labelX": 824, "labelY": 254, "width": 254, "next": "stadtplan" },
+                { "site": "tor-zum-potomac", "x": 559, "y": 259, "labelX": 625, "labelY": 162, "width": 156, "next": "roosevelt-island" },
+                { "site": "haupttor", "x": 583, "y": 580, "labelX": 672, "labelY": 590, "width": 96, "next": "roosevelt-island" },
+                { "site": "maarina-am-ostufer", "x": 474, "y": 458, "labelX": 195, "labelY": 520, "width": 174, "next": "tidal-basin" },
+                { "site": "fischereihafen", "x": 464, "y": 229, "labelX": 240, "labelY": 171, "width": 137, "next": "nordviertel" }
+            ],
+            "more": [
+                {
+                    "heading": "Läden und Lagerhallen",
+                    "text": "Asleif Elektronix verkaufte geborgene Bauteile in Foggy Bottom. Auch Stoon Elektronix lag dort. Joe’s Garage war ursprünglich eine Werkstatt und wurde als Lagerhalle genutzt."
+                },
+                {
+                    "heading": "Fort Foggy Bottom",
+                    "text": "2022 schützten zugemauerte Fenster und Türen den alten Häuserblock. Vor einer Baulücke stand ein fünf Meter hohes Stahltor. Bewaffnete bewachten die Flachdächer."
+                },
+                {
+                    "heading": "Washington im Jahr 2022",
+                    "text": "Das Waldorf Astoria, die Crack-Bar beim Nationalmuseum und die deutsche und französische Botschaft gehören in die Zeit von HC 11. Die beiden Vertretungen lagen nur gut hundert Meter auseinander."
+                }
+            ]
+        },
+        "tidal-basin": {
+            "group": "Am Potomac",
+            "name": "Tidal Basin",
+            "title": "Tidal Basin",
+            "scale": 8,
+            "origin": [ 2398769, 3209131 ],
+            "description": "Zwischen den Vierteln am Potomac und der südlichen Landzunge bildet das Becken einen geschützten Hafen. Der Kanal verbindet die Maarina mit dem Fluss.",
+            "note": "Vom Südtor geht es zur Brücke. Das Ortsblatt der Maarina führt zur Suche nach den beiden Booten aus MX 694.",
+            "url": "https://de.maddraxikon.com/index.php?title=Tidal_Basin&oldid=124846",
+            "next": "suedbruecke",
+            "points": [
+                { "site": "maarina-im-tidal-basin", "x": 499, "y": 268, "labelX": 557, "labelY": 220, "width": 191, "next": "roosevelt-island" },
+                { "site": "waashton-channel", "x": 669, "y": 439, "labelX": 733, "labelY": 359, "width": 166, "next": "suedbruecke" },
+                { "site": "suedtor", "x": 411, "y": 409, "labelX": 255, "labelY": 359, "width": 78, "next": "suedbruecke" },
+                { "site": "east-potomac-park", "x": 560, "y": 541, "labelX": 661, "labelY": 616, "width": 166, "next": "downtoon" },
+                { "site": "hafen-der-siebten-strasse", "x": 753, "y": 457, "labelX": 813, "labelY": 509, "width": 214, "next": "anacostia" },
+                { "site": "14th-street-bridge", "x": 350, "y": 535, "labelX": 144, "labelY": 591, "width": 163, "next": "suedbruecke" },
+                { "site": "waashton-monument", "x": 483, "y": 132, "labelX": 249, "labelY": 109, "width": 185, "next": "weisses-haus" }
+            ],
+            "more": [
+                {
+                    "heading": "Straßen und Schienen",
+                    "text": "Constitution Avenue, Independence Avenue und Pennsylvania Avenue dienen der Orientierung. Eine elektrische Straßenbahn fuhr früher im Ring durch das Zentrum."
+                }
+            ]
+        },
+        "anacostia": {
+            "group": "Am Potomac",
+            "name": "Anacostia",
+            "title": "Am Anacostia",
+            "scale": 4,
+            "origin": [ 1199624, 1604360 ],
+            "description": "Die früheren Werften liegen südlich der Stadtmauer. Auf der anderen Flussseite treffen die Ruinen von Mayfair auf Wildnis und die Hänge bei Hollow Hills.",
+            "note": "Das Ortsblatt des Osthafens führt ins Polderdoorn. Über das Eerokaar-Werk gelangst du zu den früheren Wohnungen in Foggy Bottom.",
+            "url": "https://de.maddraxikon.com/index.php?title=Anacostia&oldid=123276",
+            "next": "stadtplan",
+            "points": [
+                { "site": "eerokaar", "x": 444, "y": 514, "labelX": 272, "labelY": 533, "width": 93, "next": "foggy-bottom" },
+                { "site": "mayfair", "x": 1014, "y": 80, "labelX": 879, "labelY": 74, "width": 85, "next": "stadtplan" },
+                { "site": "hollow-hills", "x": 900, "y": 295, "labelX": 959, "labelY": 228, "width": 115, "next": "nordviertel" },
+                { "site": "waisenhaus", "x": 850, "y": 316, "labelX": 696, "labelY": 273, "width": 116, "next": "stadtplan" },
+                { "site": "alter-faehranleger", "x": 588, "y": 467, "labelX": 525, "labelY": 387, "width": 156, "next": "tidal-basin" },
+                { "site": "osthafen", "x": 518, "y": 488, "labelX": 351, "labelY": 429, "width": 97, "next": "pentagon" },
+                { "site": "anacostia", "x": 624, "y": 506, "labelX": 698, "labelY": 565, "width": 102, "next": "stadtplan" },
+                { "site": "capitol-hill", "x": 448, "y": 285, "labelX": 493, "labelY": 231, "width": 110, "next": "capitol" }
+            ],
+            "more": [
+                {
+                    "heading": "Schreibweise der Werften",
+                    "text": "Das alte Werftgelände am Anacostia trägt den Namen Navii Yaad. Die City Police und die Dark Force erhalten von dort ihre Fahrzeuge."
+                }
+            ]
+        },
+        "downtoon": {
+            "group": "Zum Pentagon",
+            "name": "Downtoon",
+            "title": "Downtoon",
+            "scale": 4,
+            "origin": [ 1198890, 1604532 ],
+            "description": "Auf der anderen Seite des Potomac liegen der Ehrenfriedhof, die Militärbasis und das frühere Arlington. Im Süden erkennt man am Fluss die Landebahn von Takeo Industries.",
+            "note": "Zwei Wege verbinden diesen Teil des Westufers mit der Hauptstadt. An der südlichen Brücke ist die Fahrbahn unterbrochen.",
+            "url": "https://de.maddraxikon.com/index.php?title=Nationalfriedhof_Arlington&oldid=124779",
+            "next": "pentagon",
+            "points": [
+                { "site": "downtoon", "x": 391, "y": 214, "labelX": 236, "labelY": 142, "width": 105, "next": "roosevelt-island" },
+                { "site": "ehrenfriedhof", "x": 305, "y": 254, "labelX": 217, "labelY": 303, "width": 131, "next": "pentagon" },
+                { "site": "pentagon-bunker", "x": 496, "y": 374, "labelX": 293, "labelY": 355, "width": 156, "next": "pentagon" },
+                { "site": "takeo-industries", "x": 707, "y": 657, "labelX": 762, "labelY": 694, "width": 148, "next": "pentagon" },
+                { "site": "maarina-am-pentagon", "x": 576, "y": 313, "labelX": 465, "labelY": 249, "width": 188, "next": "pentagon" },
+                { "site": "arlington-memorial-bridge", "x": 497, "y": 133, "labelX": 554, "labelY": 87, "width": 222, "next": "roosevelt-island" },
+                { "site": "14th-street-bridge", "x": 669, "y": 301, "labelX": 738, "labelY": 259, "width": 163, "next": "suedbruecke" },
+                { "site": "east-potomac-park", "x": 774, "y": 304, "labelX": 852, "labelY": 361, "width": 166, "next": "tidal-basin" }
+            ],
+            "more": [
+                {
+                    "heading": "Fluggelände",
+                    "text": "Einst befand sich hier der PanAm-Terminal des Washington National Airports. 2042 lebte Spencer Laramy mit fast sechzig Menschen in dem Gebäude."
+                }
+            ]
+        },
+        "pentagon": {
+            "group": "Zum Pentagon",
+            "name": "Pentagon-Bunker",
+            "title": "Die Militärbasis",
+            "scale": 8,
+            "origin": [ 2398193, 3209398 ],
+            "description": "Der Pentagon-Bunker liegt auf einer Anhöhe. Fünf Seiten umschließen den Innenhof. Nordöstlich davon liegt das Hafenbecken mit zehn privaten Stegen.",
+            "note": "Die alte Bar am Becken ist verlassen. Die Stammkneipe von Matt und Aruula liegt weiter westlich an einer Straße beim Bunker.",
+            "url": "https://de.maddraxikon.com/index.php?title=Pentagon-Bunker&oldid=124987",
+            "next": "suedbruecke",
+            "points": [
+                { "site": "pentagon-bunker", "x": 580, "y": 415, "labelX": 363, "labelY": 334, "width": 156, "next": "stadtplan" },
+                { "site": "militaerbasis", "x": 486, "y": 493, "labelX": 526, "labelY": 574, "width": 113, "next": "stadtplan" },
+                { "site": "maarina-am-pentagon", "x": 738, "y": 293, "labelX": 792, "labelY": 216, "width": 188, "next": "tidal-basin" },
+                { "site": "alte-bar", "x": 670, "y": 278, "labelX": 515, "labelY": 224, "width": 87, "next": "downtoon" },
+                { "site": "potomacs-wasser", "x": 327, "y": 412, "labelX": 96, "labelY": 371, "width": 159, "next": "downtoon" },
+                { "site": "ehrenfriedhof", "x": 198, "y": 174, "labelX": 56, "labelY": 114, "width": 131, "next": "downtoon" },
+                { "site": "auffahrt-am-westufer", "x": 839, "y": 378, "labelX": 872, "labelY": 446, "width": 190, "next": "stadtplan" }
+            ],
+            "more": [
+                {
+                    "heading": "Regierung und Unterkunft",
+                    "text": "Das unterirdische Capitol ist ein Versammlungssaal. Fünf Hauptkorridore mit Laufbändern führen von dort zu Aufzügen. Hinzu kommen War Room, Situation Room, Kapelle und das Appartement von Matt und Aruula."
+                },
+                {
+                    "heading": "Forschung",
+                    "text": "Sektion C und Sektion F gehören zum Forschungskomplex. In Sektor D liegt ein Aufenthaltsraum für Wissenschaftler. Die Quellen geben keine belastbare Raumfolge vor."
+                },
+                {
+                    "heading": "Unterirdische Wege",
+                    "text": "Tunnel und Schächte führen in die Anlage. Die geheime SUBWAY 1 verband sie mit dem Weißen Haus und Langley. Der genaue Streckenverlauf bleibt frei."
+                }
+            ]
+        },
+        "suedbruecke": {
+            "group": "Zum Pentagon",
+            "name": "14th Street Bridge",
+            "title": "14th Street Bridge",
+            "scale": 8,
+            "origin": [ 2398566, 3209260 ],
+            "description": "Vom Südtor führt die Brücke über den Potomac zum Pentagon. Wracks blockieren die Fahrbahn. Wer zu Fuß unterwegs ist, kommt noch durch.",
+            "note": "Die beschädigte Stelle liegt am Westufer. Der Anleger im Pentagon Yacht Basin und die Ginkgobäume an der Auffahrt helfen bei der Orientierung.",
+            "url": "https://de.maddraxikon.com/index.php?title=14th_Street_Bridge&oldid=124849",
+            "next": "downtoon",
+            "points": [
+                { "site": "suedtor", "x": 613, "y": 280, "labelX": 675, "labelY": 247, "width": 78, "next": "tidal-basin" },
+                { "site": "einsturzstelle", "x": 512, "y": 466, "labelX": 589, "labelY": 513, "width": 127, "next": "pentagon" },
+                { "site": "auffahrt-am-westufer", "x": 466, "y": 515, "labelX": 279, "labelY": 622, "width": 190, "next": "pentagon" },
+                { "site": "maarina-am-pentagon", "x": 366, "y": 430, "labelX": 114, "labelY": 390, "width": 188, "next": "pentagon" },
+                { "site": "potomac", "x": 627, "y": 442, "labelX": 665, "labelY": 352, "width": 94, "next": "roosevelt-island" },
+                { "site": "east-potomac-park", "x": 762, "y": 412, "labelX": 858, "labelY": 350, "width": 166, "next": "tidal-basin" },
+                { "site": "maarina-im-tidal-basin", "x": 702, "y": 140, "labelX": 770, "labelY": 83, "width": 191, "next": "tidal-basin" },
+                { "site": "pentagon-bunker", "x": 207, "y": 552, "labelX": 37, "labelY": 646, "width": 156, "next": "pentagon" }
+            ],
+            "more": [
+                {
+                    "heading": "Strom und Wasser",
+                    "text": "Vor der Finsternis lieferten zwei Kraftwerke am Westufer Energie. In Foggy Bottom stand ein Heizkraftwerk. Ryser Two brannte nach dem Angriff mehr als fünfzehn Stunden."
+                },
+                {
+                    "heading": "Spuren früherer Herrschaft",
+                    "text": "Zum Sklavenmarkt gehörten eine Bühne und eine Halle. Unter Crootu gab es ein Umerziehungslager. Der Old Post Office Pavillon und das National Theatre waren schon 2517 aus dem Straßenbild verschwunden."
+                }
+            ]
+        }
+    },
+    "sites": {
+        "stadtmauer": {
+            "name": "Stadtmauer",
+            "kind": "gate",
+            "title": "Die Mauer von Waashton",
+            "description": "2527 ließ die Stadt die Mauer ausbessern und auf drei Meter erhöhen. Wachposten gingen auf der Krone Streife. Schon im Juli 2528 zeigten sich Risse.",
+            "note": "Am Fluss führt das Haupttor zur Theodore Roosevelt Bridge. Durch das Südtor drangen 2556 MAGMA-Milizen ein.",
+            "url": "https://de.maddraxikon.com/index.php?title=Waashton&oldid=124178"
+        },
+        "cinnatown": {
+            "name": "Cinnatown",
+            "kind": "town",
+            "title": "Cinnatown und das Nordtor",
+            "description": "Das Viertel liegt im Norden des ummauerten Stadtkerns. Am Nordtor beginnt der Weg aus dem Zentrum in die nördlichen Viertel.",
+            "note": "Weiter nordwestlich liegen die Anhöhe von Adams Morgan und das bewaldete Tal des Rock Creek.",
+            "url": "https://de.maddraxikon.com/index.php?title=Waashton&oldid=124178"
+        },
+        "weisses-haus": {
+            "name": "Weißes Haus",
+            "kind": "other",
+            "title": "Das Weiße Haus",
+            "description": "Vom früheren Regierungssitz des Weltrats blickt man über die Ellipse zum Obelisken. In Waashton kennt man das Haus auch als Wheiduus. Nach dem Brand von 2521 entstand wieder ein Steinbau.",
+            "note": "Unter dem Haus lagen geschützte Räume. Die geheime SUBWAY 1 verband sie mit dem Pentagon-Bunker und dem CIA-Hauptquartier in Langley.",
+            "url": "https://de.maddraxikon.com/index.php?title=Wei%C3%9Fes_Haus_%28Waashton%29&oldid=124871"
+        },
+        "capitol": {
+            "name": "Capitol",
+            "kind": "ruin",
+            "title": "Das alte Capitol",
+            "description": "Auf dem Hügel am östlichen Ende der Grünachse tagte früher das Parlament. Später diente das Gebäude als Gericht. 2548 fehlte bereits ein Teil der Kuppel.",
+            "note": "2554 traf die DARK FORCE ONE das Fundament. Auf der anderen Seite des Potomac trägt auch ein Saal im Pentagon-Bunker den Namen Capitol.",
+            "url": "https://de.maddraxikon.com/index.php?title=Capitol_%28Waashton%29&oldid=124870"
+        },
+        "foggy-bottom": {
+            "name": "Foggy Bottom",
+            "kind": "town",
+            "title": "Foggy Bottom",
+            "description": "Händler, Werkstätten und Wohnblöcke prägen das Viertel am Potomac. Hier liegen Stoon Elektronix, ein Heizkraftwerk und der Komplex Waatageet.",
+            "note": "Eerokaar produzierte zunächst hier. Das Werk zog später in die alten Werften am Anacostia.",
+            "url": "https://de.maddraxikon.com/index.php?title=Waashton&oldid=124178"
+        },
+        "tidal-basin": {
+            "name": "Tidal Basin",
+            "kind": "port",
+            "title": "Das Hafenbecken",
+            "description": "Der Waashton Channel führt vom Potomac in das geschützte Tidal Basin. Nahe der Stadtmauer liegt eine der drei Maarinas.",
+            "note": "Die beiden anderen Anlegestellen liegen an Roosevelt Island und im Pentagon Yacht Basin. Im Süden führt die Brücke zum Pentagon.",
+            "url": "https://de.maddraxikon.com/index.php?title=Tidal_Basin&oldid=124846"
+        },
+        "lincoln-memorial": {
+            "name": "Lincoln Memorial",
+            "kind": "ruin",
+            "title": "Lincoln Memorial",
+            "description": "Von der Erinnerungsstätte am Fluss blieben Ruinen. Vor dem Denkmal verläuft eine Straße im Kreis. Das Rondell liegt nur wenige hundert Meter vom Stadttor entfernt.",
+            "note": "Nach Westen führt der Weg über die Arlington Memorial Bridge. Im Osten erstreckt sich die Grünachse bis zum Obelisken und weiter zum Capitol.",
+            "url": "https://de.maddraxikon.com/index.php?title=Lincoln_Memorial&oldid=124873"
+        },
+        "union-station": {
+            "name": "Union Station",
+            "kind": "other",
+            "title": "Union Station",
+            "description": "Nördlich des Capitols steht der restaurierte Bahnhof. Angelica Ironside ließ den Bau und Teile des Schienennetzes für den Handel wiederherstellen.",
+            "note": "2556 beginnt hier die Geschichte des Trans-Meeraka-Express nach Oklahoma City. Ein regulärer Fahrplan nach dem Blackout ist nicht überliefert.",
+            "url": "https://de.maddraxikon.com/index.php?title=Union_Station_%28Waashton%29&oldid=124858"
+        },
+        "navii-yaad": {
+            "name": "Navii Yaad",
+            "kind": "other",
+            "title": "Das alte Werftviertel",
+            "description": "Am Anacostia fand der Weltrat in den alten Werften noch brauchbare Elektronik. Hierher zog das befestigte Eerokaar-Werk.",
+            "note": "Der Standort liegt außerhalb der Stadtmauer. Auf der anderen Flussseite zieht sich das Stadtgebiet bis nach Mayfair.",
+            "url": "https://de.maddraxikon.com/index.php?title=Eerokaar&oldid=124886"
+        },
+        "ellipse": {
+            "name": "Ellipse",
+            "kind": "park",
+            "title": "Die Ellipse",
+            "description": "Ein Holzzaun trennt den ehemaligen Park vom Weißen Haus. Der freie Platz öffnet den Blick vom Regierungssitz zum Obelisken.",
+            "note": "2528 landete Matt hier mit einem Shuttle. Als die Jellos das Feuer eröffneten, musste er sofort wieder starten.",
+            "url": "https://de.maddraxikon.com/index.php?title=Ellipse&oldid=124854"
+        },
+        "renwick-gallery": {
+            "name": "Renwick Gallery",
+            "kind": "ruin",
+            "title": "Renwick Gallery",
+            "description": "Die Galerie liegt nordwestlich des Weißen Hauses. Die Jellos nutzten 2528 die Ruinen in der Umgebung des Regierungssitzes als Versteck.",
+            "note": "Weiter südwestlich steht das Octagon Museum. Beide Gebäude lassen sich von der freien Fläche der Ellipse unterscheiden.",
+            "url": "https://de.maddraxikon.com/index.php?title=Renwick_Gallery&oldid=124856"
+        },
+        "octagon-museum": {
+            "name": "Octagon Museum",
+            "kind": "ruin",
+            "title": "Octagon Museum",
+            "description": "Westlich der Ellipse liegt die Ruine des achteckigen Hauses. Wie die Renwick Gallery gehört sie zu den Schauplätzen des Angriffs der Jellos im Jahr 2528.",
+            "note": "Das Weiße Haus liegt östlich der Ruine. Zum Potomac geht es durch Foggy Bottom.",
+            "url": "https://de.maddraxikon.com/index.php?title=Octagon_Museum&oldid=124855"
+        },
+        "meldestelle": {
+            "name": "Meldestelle",
+            "kind": "other",
+            "title": "Mister Black Memorial Center",
+            "description": "Seit 2556 suchen Angehörige hier nach Vermissten. Fotos und Meldungen helfen dabei, die Menschen wiederzufinden, die nach dem Blackout verschwunden sind.",
+            "note": "Das einstöckige Haus steht am Ende einer Straße zum Waashton Monument. Es trägt den Namen des verschollenen Bürgermeisters Mr. Black.",
+            "url": "https://de.maddraxikon.com/index.php?title=Mister_Black_Memorial_Center&oldid=123579"
+        },
+        "waashton-monument": {
+            "name": "Waashton Monument",
+            "kind": "other",
+            "title": "Der Obelisk",
+            "description": "Südlich des Weißen Hauses führt eine lange Grünfläche vom Obelisken zum Capitol. Auf der anderen Seite schließt sich der Weg zum Lincoln Memorial an.",
+            "note": "Die Spitze wurde im Juli 2528 durch eine Explosion beschädigt. Bis 2554 war das Monument wieder aufgebaut.",
+            "url": "https://de.maddraxikon.com/index.php?title=Washington_Monument&oldid=124872"
+        },
+        "pre-comet-history": {
+            "name": "Pre-Comet History",
+            "kind": "other",
+            "title": "Museum of Pre-Comet History",
+            "description": "In einer Seitenstraße im Zentrum zeigt das Museum Gegenstände aus der Zeit vor dem Einschlag. Ein Zeitstrahl führt durch die Geschichte Meerakas.",
+            "note": "Hier wurde die Himmelsscheibe gestohlen. Das Museum of Natural History liegt weiter südöstlich an der Grünachse.",
+            "url": "https://de.maddraxikon.com/index.php?title=Museum_of_Pre-Comet_History&oldid=124859"
+        },
+        "kongressbibliothek": {
+            "name": "Kongressbibliothek",
+            "kind": "ruin",
+            "title": "Die Kongressbibliothek",
+            "description": "Südöstlich des Capitols blieben die Kuppel und die Säulen der Front selbst an der Ruine gut erkennbar.",
+            "note": "2526 fanden sich an den Bruchstellen grüne Spuren des schleimigen Wesens, das Waashton heimgesucht hatte.",
+            "url": "https://de.maddraxikon.com/index.php?title=Kongressbibliothek&oldid=124857"
+        },
+        "natural-history": {
+            "name": "Natural History",
+            "kind": "other",
+            "title": "Museum of Natural History",
+            "description": "Das naturhistorische Museum liegt nördlich der Grünachse an der Constitution Avenue. Auf der anderen Seite steht das Smithsonian Institute.",
+            "note": "Beide Gebäude gehören zu den frühen Schauplätzen in Waashton. Das Museum of Pre-Comet History liegt abseits davon in einer Seitenstraße.",
+            "url": "https://de.maddraxikon.com/index.php?title=Museum_of_Natural_History&oldid=124878"
+        },
+        "smithsonian-institute": {
+            "name": "Smithsonian Institute",
+            "kind": "other",
+            "title": "Smithsonian Institute",
+            "description": "Südlich der Grünachse liegt der Komplex an der Independence Avenue. Gegenüber befindet sich das Museum of Natural History.",
+            "note": "Von hier aus geht es nach Osten zum Capitol und nach Westen in Richtung Washington Monument und Tidal Basin.",
+            "url": "https://de.maddraxikon.com/index.php?title=Smithsonian_Institute&oldid=124877"
+        },
+        "fordtheater": {
+            "name": "Fordtheater",
+            "kind": "other",
+            "title": "Das Fordtheater",
+            "description": "Das ehemalige Hauptquartier der Revrends wurde 2525 zerstört. Spätestens 2548 fanden hier wieder Aufführungen statt.",
+            "note": "Die Revrends wichen nach der Zerstörung in die nahe St. Patricks Church aus. Das National Theatre DC lag weiter westlich.",
+            "url": "https://de.maddraxikon.com/index.php?title=Fordtheater&oldid=124876"
+        },
+        "st-patricks-church": {
+            "name": "St. Patricks Church",
+            "kind": "old",
+            "title": "St. Patricks Church",
+            "description": "Unter der Krypta der Kirche lag eine Felskaverne. Nach der Zerstörung des Fordtheaters zogen die Revrends hierher.",
+            "note": "2528 vernichtete eine Explosion die Kirche. Ihr Standort liegt knapp nördlich des Theaters.",
+            "url": "https://de.maddraxikon.com/index.php?title=St._Patricks_Church&oldid=124884"
+        },
+        "capitol-hill": {
+            "name": "Capitol Hill",
+            "kind": "town",
+            "title": "Capitol Hill",
+            "description": "2548 lebten viele einflussreiche Familien in diesem Viertel östlich des Capitols. Zum Schutz ihrer Häuser beschäftigten sie private Wachdienste.",
+            "note": "2554 führte eine Verfolgung durch die Kanalisation nach Norden in Richtung Capitol Hill.",
+            "url": "https://de.maddraxikon.com/index.php?title=Capitol_Hill&oldid=124890"
+        },
+        "adams-morgan": {
+            "name": "Adams Morgan",
+            "kind": "town",
+            "title": "Adams Morgan",
+            "description": "Auf der Anhöhe liegt das Vergnügungsviertel. Im oberen Teil steht der Tanzclub Diamond. Auch das Fackju Fackjutu gehört zu Adams Morgan. Am Holly Market unterhält die City Police eine Station.",
+            "note": "Während der Debaser-Unruhen griffen Süchtige auf den Straßen Passanten an. Der Fischereihafen liegt etwa zwei Kilometer vom Viertel entfernt.",
+            "url": "https://de.maddraxikon.com/index.php?title=Waashton&oldid=124178"
+        },
+        "rock-creek": {
+            "name": "Rock Creek",
+            "kind": "park",
+            "title": "Die Aue des Rock Creek",
+            "description": "Nordwestlich der Stadtmauer schneidet sich das bewaldete Tal des Rock Creek ins Gelände. Der Bach fließt zwischen den Goonshacks und dem Stadtzentrum zum Potomac.",
+            "note": "Im April 2517 lag hier Schnee. Damals nutzten die Running Men die Aue als Versteck.",
+            "url": "https://de.maddraxikon.com/index.php?title=Rock_Creek&oldid=120819"
+        },
+        "goonshacks": {
+            "name": "Goonshacks",
+            "kind": "town",
+            "title": "Die Goonshacks",
+            "description": "Im früheren Georgetown leben viele der Ärmsten Waashtons außerhalb der Stadtmauer. An einer Straßenecke liegt die Taverne Cold Fangs. Im Sommer kommen Händler von außerhalb zum Markt.",
+            "note": "2556 patrouillieren hier die City Police und die DFCU. Für den Wiederaufbau des Viertels fehlen Mittel.",
+            "url": "https://de.maddraxikon.com/index.php?title=Georgetown&oldid=124888"
+        },
+        "dupont-circle": {
+            "name": "Dupont Circle",
+            "kind": "park",
+            "title": "Dupont Circle",
+            "description": "Zum einstigen Viertel gehörten eine U-Bahn-Station und das Anderson House in der P Street. Dort richtete die Washingtoner Moslem-Bruderschaft ihre Moschee ein.",
+            "note": "Bei den Kämpfen 2022 ging das Gebäude in Flammen auf. Der Platz liegt nordwestlich des alten Regierungssitzes.",
+            "url": "https://de.maddraxikon.com/index.php?title=Dupont_Circle&oldid=124891"
+        },
+        "pesthuegel": {
+            "name": "Pesthügel",
+            "kind": "park",
+            "title": "Die Pesthügel",
+            "description": "Am Potomac lag nördlich der Stadtmauer ein Quarantänegebiet. Die Bewohner Waashtons kannten das Gelände als Pesthügel.",
+            "note": "Flussabwärts liegen die Goonshacks und Roosevelt Island mit ihrer Maarina.",
+            "url": "https://de.maddraxikon.com/index.php?title=Potomac&oldid=123279"
+        },
+        "nordtor": {
+            "name": "Nordtor",
+            "kind": "gate",
+            "title": "Das Nordtor",
+            "description": "Am Tor der nördlichen Stadtmauer liegt Cinnatown. Von hier führt der Weg zurück in die dicht bebauten Straßen des Zentrums.",
+            "note": "Am Westtor steht ein Torturm. Über das Südtor gelangt man zum Brückenübergang in Richtung Pentagon.",
+            "url": "https://de.maddraxikon.com/index.php?title=Waashton&oldid=124178"
+        },
+        "fischereihafen": {
+            "name": "Fischereihafen",
+            "kind": "port",
+            "title": "Hafen und Molooko Inn",
+            "description": "In der Nähe des Fischereihafens liegt die Kneipe Molooko Inn. Auf diesem neutralen Boden traf Matt den Detective Ray Maaloo. Von hier sind es etwa zwei Kilometer nach Adams Morgan.",
+            "note": "Maaloos Fischerhütte lag ebenfalls am Potomac. Nach den Angriffen fand Tibor Douran dort Maaloo und Imelda Velasquez tot auf.",
+            "url": "https://de.maddraxikon.com/index.php?title=Waashton&oldid=124178"
+        },
+        "roosevelt-island": {
+            "name": "Roosevelt Island",
+            "kind": "park",
+            "title": "Roosevelt Island",
+            "description": "Die kleine Insel im Potomac liegt flussabwärts der Goonshacks. Zwischen ihrem Ostufer und der Stadtmauer findet sich ein geschützter Seitenarm mit Booten.",
+            "note": "In einem Winter der frühen Jahre landete hier ein Flugzeug auf dem Eis. Die aktuelle Karte zeigt den Fluss offen.",
+            "url": "https://de.maddraxikon.com/index.php?title=Roosevelt_Island&oldid=124848"
+        },
+        "maarina-am-ostufer": {
+            "name": "Maarina am Ostufer",
+            "kind": "port",
+            "title": "Maarina auf Roosevelt Island",
+            "description": "Am Ostufer der Insel liegt eine der drei Maarinas von Waashton. Das Wasser trennt den Anleger von der Mauer bei Foggy Bottom.",
+            "note": "Bei der Suche nach dem Erpresser von Eerokaar entdeckte Aruula auf dem Motorboot TARATZ 1 rote kristalline Strukturen. Das Boot gehörte Sameel Welsch.",
+            "url": "https://de.maddraxikon.com/index.php?title=Maarina_%28Roosevelt_Island%29&oldid=124852"
+        },
+        "haupttor": {
+            "name": "Haupttor",
+            "kind": "gate",
+            "title": "Das Haupttor",
+            "description": "Am Ende des früheren Highway 66 trifft die Theodore Roosevelt Bridge auf die Mauer. Vor dem Haupttor warten Lastkutschen auf Einlass.",
+            "note": "2517 wollte die Gruppe der Running Men hier Matt und Philipp Hollyday abfangen. Nördlich des Übergangs liegt das Kennedy Center.",
+            "url": "https://de.maddraxikon.com/index.php?title=Theodore_Roosevelt_Bridge&oldid=124851"
+        },
+        "roosevelt-bridge": {
+            "name": "Roosevelt Bridge",
+            "kind": "other",
+            "title": "Theodore Roosevelt Bridge",
+            "description": "Ein Holzgeländer säumt die Brücke am ehemaligen Highway 66. Sie führt über die Insel unmittelbar ans Haupttor Waashtons.",
+            "note": "Weiter südlich überspannt die Arlington Memorial Bridge den Fluss. Noch weiter flussabwärts beginnt am Südtor der Weg zum Pentagon.",
+            "url": "https://de.maddraxikon.com/index.php?title=Theodore_Roosevelt_Bridge&oldid=124851"
+        },
+        "arlington-memorial-bridge": {
+            "name": "Arlington Memorial Bridge",
+            "kind": "other",
+            "title": "Arlington Memorial Bridge",
+            "description": "Die Brücke führt vom Lincoln Memorial Richtung Arlington. Mr. Black überquerte sie 2525 auf der Fahrt zum Pentagon.",
+            "note": "2547 arbeiteten Menschen am Damm. Ein Jahr später fuhr eine Kolonne über diese Brücke zum Treffen mit Baltaks Nosfera am Obelisken.",
+            "url": "https://de.maddraxikon.com/index.php?title=Arlington_Memorial_Bridge&oldid=124850"
+        },
+        "deich-bei-arlington": {
+            "name": "Deich bei Arlington",
+            "kind": "park",
+            "title": "Der Deich am Potomac",
+            "description": "Die Überschwemmungen um 2547 führten zum Bau eines Deichs entlang des Potomac. Er begann bei Arlington.",
+            "note": "Am Westufer lag auch eine befestigte Landungsbrücke. Fischer, Lastkähne und Segler nutzten den Fluss als Handelsweg.",
+            "url": "https://de.maddraxikon.com/index.php?title=Waashton&oldid=124178"
+        },
+        "hydritenstation": {
+            "name": "Hydritenstation",
+            "kind": "post",
+            "title": "Unter der Stadtmauer",
+            "description": "Direkt am Potomac verbirgt sich der Beobachtungsposten der Hydriten unter der Stadtmauer. Ein mannshohes Rohr führt vom Fluss in die Kanalisation. Hinter dem nassen Zugang gibt es trockene Räume.",
+            "note": "Hier lernte Matt die Hydritin Belar kennen. Die Beobachter halten den Posten besetzt.",
+            "url": "https://de.maddraxikon.com/index.php?title=Potomac&oldid=123279"
+        },
+        "waatageet": {
+            "name": "Waatageet",
+            "kind": "ruin",
+            "title": "Der Waatageet-Komplex",
+            "description": "Zwei halbrunde Blöcke und ein früheres Hotel mit zwölf Stockwerken umgeben einen Hof mit altem Pool. Die Wohnanlage diente einst den Beschäftigten von Eerokaar.",
+            "note": "2556 sind große Teile zerfallen. Beide Aufzüge stehen still. Die Produktion zog an den Anacostia.",
+            "url": "https://de.maddraxikon.com/index.php?title=Waatageet&oldid=124885"
+        },
+        "kennedy-center": {
+            "name": "Kennedy Center",
+            "kind": "ruin",
+            "title": "Kennedy Center",
+            "description": "In der überwucherten Ruine richteten die Running Men ihr Hauptquartier ein. Die Kämpfe von 2517 zerstörten den Stützpunkt.",
+            "note": "Eine unterirdische Draisine verband das Gebäude über mehr als einen Kilometer mit der Universität. Ein zweiter Tunnel führte zum Potomac.",
+            "url": "https://de.maddraxikon.com/index.php?title=John_F._Kennedy_Center_of_Performing_Arts&oldid=124882"
+        },
+        "george-washington-university": {
+            "name": "George Washington University",
+            "kind": "ruin",
+            "title": "George Washington University",
+            "description": "Die Ruinen östlich des Kennedy Centers sind zugemauert. Im zweiten Keller lagen die Labore der Running Men, nach oben durch Stahlbeton abgeschottet.",
+            "note": "2555 wird in Waashton eine wiedereröffnete Universität erwähnt. Der Bericht weist ihr kein bestimmtes Gebäude zu.",
+            "url": "https://de.maddraxikon.com/index.php?title=George_Washington_University&oldid=124883"
+        },
+        "tor-zum-potomac": {
+            "name": "Tor zum Potomac",
+            "kind": "gate",
+            "title": "Tor zum Potomac",
+            "description": "An diesem westlichen Zugang zur Stadt liegt ein Marktplatz. Entlang des Flusses gab es im Schutz des Auenwalds auch einen geheimen Durchschlupf durch die Mauer.",
+            "note": "Weiter südlich führt der frühere Highway 66 direkt zum Haupttor an der Theodore Roosevelt Bridge.",
+            "url": "https://de.maddraxikon.com/index.php?title=Potomac&oldid=123279"
+        },
+        "maarina-im-tidal-basin": {
+            "name": "Maarina im Tidal Basin",
+            "kind": "port",
+            "title": "Maarina im Tidal Basin",
+            "description": "2556 verfolgte Sergeant Huub Putney einen Erpresser durch den Waashton Channel. Dabei benutzte er Maatin Stoons beschlagnahmtes Speedboot HAIL MARY.",
+            "note": "Lisaa fand das rote Boot in der Maarina. Am Steuer wuchsen rote Kristalle. Die Suche nach dem anderen Boot führte nach Roosevelt Island.",
+            "url": "https://de.maddraxikon.com/index.php?title=Maarina_%28Tidal_Basin%29&oldid=124853"
+        },
+        "waashton-channel": {
+            "name": "Waashton Channel",
+            "kind": "port",
+            "title": "Waashton Channel",
+            "description": "Der Kanal liegt südlich der Stadt zwischen Potomac und Anacostia. Er führt entlang des East Potomac Parks ins Tidal Basin.",
+            "note": "2556 verlief die Verfolgungsfahrt mit der HAIL MARY durch diese schmale Wasserstraße.",
+            "url": "https://de.maddraxikon.com/index.php?title=Waashton_Channel&oldid=124847"
+        },
+        "suedtor": {
+            "name": "Südtor",
+            "kind": "gate",
+            "title": "Das Südtor",
+            "description": "Von der Independence Avenue führt der Weg durch das Südtor auf die 14th Street Bridge. Am anderen Ufer schließt sich die Zufahrt zum Pentagon an.",
+            "note": "Nach dem Blackout drangen MAGMA-Milizen durch das Tor ein und zerstörten Teile der Energieversorgung. Das Kohlekraftwerk Ryser Two brannte über fünfzehn Stunden.",
+            "url": "https://de.maddraxikon.com/index.php?title=14th_Street_Bridge&oldid=124849"
+        },
+        "east-potomac-park": {
+            "name": "East Potomac Park",
+            "kind": "park",
+            "title": "East Potomac Park",
+            "description": "Auf der Landzunge zwischen Potomac und Waashton Channel liegen Erdhöhlen. Menschen, denen die Wachen den Einlass verwehrten, lebten hier und warteten auf eine Gelegenheit, in die Stadt zu kommen.",
+            "note": "Außerhalb der Mauer überwachte um 2548 das Kontrollfort Fort Apache den Schiffsverkehr auf dem Potomac.",
+            "url": "https://de.maddraxikon.com/index.php?title=East_Potomac_Park&oldid=103347"
+        },
+        "hafen-der-siebten-strasse": {
+            "name": "Hafen der Siebten Straße",
+            "kind": "port",
+            "title": "Am Ende der Siebten Straße",
+            "description": "Der Hafen am Ende der Straße gehört zum städtischen Handel am Fluss. Für große Seeschiffe ist der Potomac zu flach. Sie löschen ihre Ladung im rund 60 Kilometer entfernten Baltimore.",
+            "note": "Fischerboote, Lastkähne und Segler verkehren auf dem Fluss. Aus den Hafengeschichten ist auch das Eight Miles Inn bekannt.",
+            "url": "https://de.maddraxikon.com/index.php?title=Potomac&oldid=123279"
+        },
+        "14th-street-bridge": {
+            "name": "14th Street Bridge",
+            "kind": "other",
+            "title": "14th Street Bridge",
+            "description": "Diese Verbindung führt vom Südtor über den Potomac zum Pentagon. An der kurvigen Auffahrt am Westufer wachsen Ginkgobäume.",
+            "note": "Im Mai 2528 griff Aruula unter Samugaars Einfluss an der Auffahrt einen Konvoi an. Nach dem Blackout bleibt an Wracks und Abbruchkante nur ein Weg für Fußgänger.",
+            "url": "https://de.maddraxikon.com/index.php?title=14th_Street_Bridge&oldid=124849"
+        },
+        "eerokaar": {
+            "name": "Eerokaar",
+            "kind": "other",
+            "title": "Das Eerokaar-Werk",
+            "description": "Im alten Navii Yaad am Anacostia baut Eerokaar Fahrzeuge für die City Police und die Dark Force. Noch funktionsfähige Elektronik und die Werften gaben den Ausschlag für den Umzug.",
+            "note": "Weil das Gelände außerhalb der Stadtmauer liegt, ist es stark befestigt. Die früheren Arbeiterwohnungen bei Waatageet wurden aufgegeben.",
+            "url": "https://de.maddraxikon.com/index.php?title=Eerokaar&oldid=124886"
+        },
+        "mayfair": {
+            "name": "Mayfair",
+            "kind": "town",
+            "title": "Mayfair",
+            "description": "Am Ostufer des Anacostia stehen zahlreiche verfallene Häuser. In Mayfair ist nach der Schlacht um Waashton wenig wieder aufgebaut worden.",
+            "note": "2555 erreichten Matt und Aruula das Viertel mit PROTO nach einer Überfahrt per Fähre. Ein durchgehender Fährbetrieb nach dem Blackout ist nicht belegt.",
+            "url": "https://de.maddraxikon.com/index.php?title=Mayfair&oldid=124860"
+        },
+        "hollow-hills": {
+            "name": "Hollow Hills",
+            "kind": "other",
+            "title": "Hollow Hills",
+            "description": "Außerhalb der Mauer liegt in Flussnähe eine stillgelegte Deponie. Aus dem Boden steigen immer noch Dampf und Qualm auf.",
+            "note": "In den alten Kellergewölben des angrenzenden Areals betrieb die Bande von Jugo Innochin das geheime Debaser-Labor. In Adams Morgan gehörte der Club Diamond zu seinen Treffpunkten.",
+            "url": "https://de.maddraxikon.com/index.php?title=Hollow_Hills&oldid=123287"
+        },
+        "waisenhaus": {
+            "name": "Waisenhaus",
+            "kind": "other",
+            "title": "Schwestern der Gnade",
+            "description": "Am östlichen Ufer des Anacostia liegt 2556 das Waisenhaus der Schwestern der Gnade.",
+            "note": "Auf der Stadtseite prägen die alten Werften, Lagerhallen und das befestigte Werk von Eerokaar das Flussufer. Nördlich davon liegt Mayfair.",
+            "url": "https://de.maddraxikon.com/index.php?title=Anacostia&oldid=123276"
+        },
+        "alter-faehranleger": {
+            "name": "Alter Fähranleger",
+            "kind": "port",
+            "title": "Der alte Fähranleger",
+            "description": "Zwischen den Lagerhallen am stadtseitigen Kai legen Fischerboote und Schaluppen an. Daneben verfällt der Anleger einer früheren Personenfähre.",
+            "note": "Für die Fahrt nach Mayfair ist 2555 eine Überfahrt belegt. Die Karte verbindet die beiden Ufer hier mit keiner festen Linie.",
+            "url": "https://de.maddraxikon.com/index.php?title=Anacostia&oldid=123276"
+        },
+        "osthafen": {
+            "name": "Osthafen",
+            "kind": "port",
+            "title": "Osthafen und Polderdoorn",
+            "description": "Im Untergeschoss am Osthafen liegt die Kneipe Polderdoorn. Nur drei Fenster knapp unter der Holzdecke erhellen den Schankraum.",
+            "note": "2556 traf Matt hier Onriq Buloonge. Am Potomac auf der anderen Stadtseite liegt die Stammkneipe von Matt und Aruula.",
+            "url": "https://de.maddraxikon.com/index.php?title=Polderdoorn&oldid=123116"
+        },
+        "anacostia": {
+            "name": "Anacostia",
+            "kind": "port",
+            "title": "Der Anacostia",
+            "description": "Der Fluss mündet südlich der Stadt in den Potomac. Der frühere gleichnamige Stadtteil lag am Ostufer. Auf der Westseite erstreckt sich das Werftgelände.",
+            "note": "2548 nutzte Matt den Fluss bei seinem Versuch, Geiseln zu befreien und die Machtübernahme der Nosfera zu verhindern.",
+            "url": "https://de.maddraxikon.com/index.php?title=Anacostia&oldid=123276"
+        },
+        "downtoon": {
+            "name": "Downtoon",
+            "kind": "town",
+            "title": "Downtoon",
+            "description": "Am Westufer des Potomac liegt das frühere Arlington. Der Stadtteil außerhalb der Mauer gilt wie die Goonshacks als verrufen. Dahinter liegen der Ehrenfriedhof und das Pentagon.",
+            "note": "Über die Arlington Memorial Bridge kommt man zum Lincoln Memorial. Weiter südlich liegt der beschädigte Übergang zum Südtor.",
+            "url": "https://de.maddraxikon.com/index.php?title=Waashton&oldid=124178"
+        },
+        "ehrenfriedhof": {
+            "name": "Ehrenfriedhof",
+            "kind": "park",
+            "title": "Nationalfriedhof Arlington",
+            "description": "Direkt am Gelände des Pentagon-Bunkers liegt der weiter genutzte Ehrenfriedhof. Eine Flutwelle spülte um 2547 die darunter gelegene Siedlung der Guule weg.",
+            "note": "Um 2550 eröffnete nahe dem Friedhof das erste Polizeirevier außerhalb der Stadtmauer. Ihm gegenüber liegt Arlington House.",
+            "url": "https://de.maddraxikon.com/index.php?title=Nationalfriedhof_Arlington&oldid=124779"
+        },
+        "pentagon-bunker": {
+            "name": "Pentagon-Bunker",
+            "kind": "bunker",
+            "title": "Pentagon-Bunker",
+            "description": "Unter dem fünfeckigen Bau liegt die ehemalige Zentrale des Weltrats. Vom unterirdischen Capitol zweigen fünf Hauptkorridore ab. Seit 2554 bewohnten Matt und Aruula hier ein Appartement.",
+            "note": "Nach dem Blackout gewann Vizegeneral Baldur die Kontrolle zurück. Während der Kämpfe war das Tor verrammelt, die Dächer standen unter Beschuss.",
+            "url": "https://de.maddraxikon.com/index.php?title=Pentagon-Bunker&oldid=124987"
+        },
+        "takeo-industries": {
+            "name": "Takeo Industries",
+            "kind": "other",
+            "title": "Das Gleiterflugfeld",
+            "description": "Südlich des Pentagons liegt das Fluggelände von Takeo Industries auf dem früheren Reagan National Airport. Miki Takeos Firma beschäftigt Technos und ihre Nachfahren.",
+            "note": "In Waashton bestand eine Niederlassung. Die große Fabrik liegt in Amarillo. 2528 wurde die Flotte auf diesem Platz gesprengt.",
+            "url": "https://de.maddraxikon.com/index.php?title=Takeo_Industries&oldid=124780"
+        },
+        "maarina-am-pentagon": {
+            "name": "Maarina am Pentagon",
+            "kind": "port",
+            "title": "Pentagon Yacht Basin",
+            "description": "Hier liegt die dritte Maarina. Zehn private Stege ziehen sich an einer Seite des Hafenbeckens entlang. Auf der anderen lagen 2556 vier größere Boote des Weltrats und der City Police.",
+            "note": "Die alte Bar am Becken war schon lange aufgegeben. Das Potomacs Wasser an der Straße zum Bunker blieb nach dem Blackout geöffnet.",
+            "url": "https://de.maddraxikon.com/index.php?title=Maarina_%28Pentagon_Yacht_Basin%29&oldid=124781"
+        },
+        "militaerbasis": {
+            "name": "Militärbasis",
+            "kind": "other",
+            "title": "Rund um den Bunker",
+            "description": "Kasernen und Fuhrpark liegen sternförmig um das Pentagon. Hinter dem Hauptgebäude befindet sich ein Gleiterhangar, daneben ein Landeplatz.",
+            "note": "Im Inneren liegen der War Room und eine Kapelle. Im Forschungskomplex werden die Sektionen C und F sowie Sektor D genannt. Zu den Zugängen zählt der Keller einer Bibliothek.",
+            "url": "https://de.maddraxikon.com/index.php?title=Pentagon-Bunker&oldid=124987"
+        },
+        "alte-bar": {
+            "name": "Alte Bar",
+            "kind": "old",
+            "title": "Die aufgegebene Bar",
+            "description": "Unmittelbar am Pentagon Yacht Basin steht eine längst verlassene Bar. Auf der westlichen Seite des Beckens liegen die privaten Bootsstege.",
+            "note": "Die weiterhin geöffnete Bar Potomacs Wasser lag an der Straße beim Pentagon und gehört zu einem anderen Schauplatz.",
+            "url": "https://de.maddraxikon.com/index.php?title=Maarina_%28Pentagon_Yacht_Basin%29&oldid=124781"
+        },
+        "potomacs-wasser": {
+            "name": "Potomacs Wasser",
+            "kind": "other",
+            "title": "Potomacs Wasser",
+            "description": "Am Ende einer großen Straße beim Pentagon liegt Maavills Bar. Vor der Tür stehen Tische, im Schankraum brennt die offene Feuerstelle. Matt und Aruula kehrten hier regelmäßig ein.",
+            "note": "Nach dem Stromausfall öffnete Maavill weiter, bekam jedoch kaum noch Waren. Auch Angehörige der Sicherheitskräfte besuchten das Lokal.",
+            "url": "https://de.maddraxikon.com/index.php?title=Potomacs_Wasser&oldid=123571"
+        },
+        "auffahrt-am-westufer": {
+            "name": "Auffahrt am Westufer",
+            "kind": "other",
+            "title": "Auffahrt am Westufer",
+            "description": "Auf dem Weg zum Pentagon schließt an das Westende der Brücke eine kurvige Auffahrt mit Ginkgobäumen an.",
+            "note": "Hier griff Aruula im Mai 2528 einen Militärkonvoi an. Samugaar hatte sie zuvor mit einem Shuttle in der Nähe abgesetzt.",
+            "url": "https://de.maddraxikon.com/index.php?title=14th_Street_Bridge&oldid=124849"
+        },
+        "einsturzstelle": {
+            "name": "Einsturzstelle",
+            "kind": "damage",
+            "title": "Der Weg über die Trümmer",
+            "description": "Ineinander verkeilte Wracks versperren nach dem Blackout die Fahrbahn. Am Westufer ist ein Teil der Brücke eingestürzt. Menschen können die Engstelle noch zu Fuß passieren.",
+            "note": "Auf der Stadtseite liegt das Südtor. Jenseits des Potomac führt die Straße zum Pentagon.",
+            "url": "https://de.maddraxikon.com/index.php?title=Waashton&oldid=124178"
+        },
+        "potomac": {
+            "name": "Potomac",
+            "kind": "port",
+            "title": "Der Potomac",
+            "description": "Die Mauer von Waashton folgt dem Ostufer. Auf der anderen Seite liegen Downtoon und die Militärbasis. In der Flussgabelung treffen die Wege aus Hafen und Stadtzentrum zusammen.",
+            "note": "Nach den Überflutungen um 2547 schützte ein Deich Teile des Ufers. Zwischen den Brücken liegen alte Hafenflächen und der Zugang zum Pentagon Yacht Basin.",
+            "url": "https://de.maddraxikon.com/index.php?title=Potomac&oldid=123279"
+        }
+    }
+}

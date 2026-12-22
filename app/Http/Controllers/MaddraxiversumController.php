@@ -80,6 +80,8 @@ class MaddraxiversumController extends Controller
             'review' => $review,
             'reviewQuery' => $review === null ? '' : '?'.http_build_query(['review' => $request->query('review')]),
             'places' => $fog ? (new MaddraxiversumPlaces($fog))->catalog($context['canRevealWorld']) : [],
+            'waashton' => $fog && ($fog->allows('district-of-columbia') || $context['canRevealWorld'])
+                ? File::json(resource_path('maps/maddraxiversum/waashton.json')) : null,
             'offers' => $context['access']?->offers() ?? [],
             'baseReward' => $fog ? null : Reward::active()->where('slug', MaddraxiversumAccess::BASE)->first(),
             'wallet' => $review === null ? $this->rewards->getWalletState($request->user()) : null,
@@ -190,6 +192,25 @@ class MaddraxiversumController extends Controller
         return response()->file(resource_path('maps/maddraxiversum/nordpolarmeer.png'), [
             'Cache-Control' => 'no-store',
         ])->setPrivate();
+    }
+
+    public function waashton(Request $request, string $layer, string $section): Response
+    {
+        $fog = $this->authorizeLayer($request, $layer);
+        abort_unless($layer === 'welt' || $fog->allows('district-of-columbia'), 403);
+        $plan = File::json(resource_path('maps/maddraxiversum/waashton.json'))['sections'][$section] ?? null;
+        abort_unless($plan, 404);
+
+        $path = resource_path("maps/maddraxiversum/waashton/{$section}.webp");
+        $headers = ['Content-Type' => 'image/webp', 'Cache-Control' => 'private, no-store'];
+        if ($layer === 'welt') {
+            return response()->file($path, $headers)->setPrivate();
+        }
+
+        $image = imagecreatefromwebp($path) ?: abort(500);
+        $fog->applyCityPlan($image, $plan['scale'], ...$plan['origin']);
+
+        return response()->stream(static fn () => imagewebp($image, null, 92), 200, $headers);
     }
 
     public function labels(Request $request, string $layer): JsonResponse
@@ -435,7 +456,7 @@ class MaddraxiversumController extends Controller
         }
         // Der New Yorker Kartenausschnitt reicht bis Perth Amboy. Die neuere
         // Küste von New Jersey spart das New Yorker Gebiet in der Bucht aus.
-        foreach (['new-york', 'new-jersey', 'sylvaania', 'thul-izela', 'sveedi', 'britana', 'fraace', 'beljeq', 'doyzland', 'suizza', 'ittalya'] as $region) {
+        foreach (['new-york', 'new-jersey', 'sylvaania', 'district-of-columbia', 'thul-izela', 'sveedi', 'britana', 'fraace', 'beljeq', 'doyzland', 'suizza', 'ittalya'] as $region) {
             $tile = $this->overlayBlock($tile, $region, $z, $x, $y);
         }
 

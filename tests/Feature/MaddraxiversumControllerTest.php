@@ -286,14 +286,14 @@ test('each mapped place has one marker and safe label positions at every detail 
     $fog = new MaddraxiversumFog(array_keys(MaddraxiversumAccess::COUNTRIES));
     $service = new MaddraxiversumPlaces($fog);
     $places = collect($service->catalog(true));
-    expect($places)->toHaveCount(263)
-        ->and($places->where('visibleWithFog', true))->toHaveCount(223)
-        ->and($places->unique('name'))->toHaveCount(263)
+    expect($places)->toHaveCount(270)
+        ->and($places->where('visibleWithFog', true))->toHaveCount(230)
+        ->and($places->unique('name'))->toHaveCount(270)
         ->and($places->countBy('type')->all())->toMatchArray([
-            'city' => 117, 'ruin' => 68, 'history' => 15, 'site' => 4, 'water' => 3, 'cave' => 1, 'bunker' => 30, 'tech' => 1,
-            'hydrit' => 14, 'abandoned' => 3, 'station' => 7,
+            'city' => 119, 'ruin' => 68, 'history' => 15, 'site' => 7, 'water' => 3, 'cave' => 1, 'bunker' => 31, 'tech' => 1,
+            'hydrit' => 14, 'abandoned' => 3, 'station' => 8,
         ])
-        ->and($places->countBy('minZoom')->all())->toMatchArray([6 => 2, 7 => 49, 8 => 67, 9 => 46, 10 => 49, 11 => 11, 12 => 39])
+        ->and($places->countBy('minZoom')->all())->toMatchArray([6 => 2, 7 => 50, 8 => 67, 9 => 46, 10 => 49, 11 => 12, 12 => 44])
         ->and($places->firstWhere('name', 'Neu-Drytor'))->toMatchArray(['type' => 'hydrit', 'lat' => 25.04375, 'lon' => -45.71458])
         ->and($places->firstWhere('name', 'En’jak'))->toMatchArray(['type' => 'station', 'minZoom' => 9])
         ->and($places->firstWhere('name', 'Amerdaam'))->toMatchArray(['type' => 'water'])
@@ -337,7 +337,7 @@ test('each mapped place has one marker and safe label positions at every detail 
             'Bunker London', 'Bunker Salisbury', 'Bunker Leeds', 'Bunker Birmingham', 'Bunker Sureei', 'Subplymouth I', 'Subplymouth II',
             'Bunker der Keloids', 'Bunker Kopenhagen', 'Erdhütte des Feuerrohrpriesters', 'Gustaavs-Bunker',
             'Bunker Marsh Island', 'Bunker Canaral', 'New City Hall', 'Calypso', 'Grancentation',
-            'Bunker von Singapur', 'Bunker der Alten', 'Schutzraum',
+            'Bunker von Singapur', 'Bunker der Alten', 'Schutzraum', 'Pentagon-Bunker',
         ])
         ->and($places->firstWhere('name', 'Rooma')['history'][2549]['name'])->toBe('Rom');
 
@@ -353,8 +353,9 @@ test('each mapped place has one marker and safe label positions at every detail 
         foreach ($place['layouts'] as $zoom => $layout) {
             if (! $place['visibleWithFog']) {
                 expect($layout['fogAnchors'])->toBe([]);
-            } elseif (($place['name'] === 'Neu-Martok’shimre' && $zoom === 8) || $place['name'] === 'Sisco South') {
-                // Im Flusslauf und auf dem kleinen Landrest in der Bucht passt nur das Zeichen.
+            } elseif (($place['name'] === 'Neu-Martok’shimre' && $zoom === 8) || $place['name'] === 'Sisco South'
+                || ($place['name'] === 'Waashton' && $zoom < 10)) {
+                // In diesen schmalen Ausschnitten passt nur das Zeichen in die Freigabe.
                 expect($layout)->toHaveKey('fogAnchors', [])
                     ->and($place['visibleWithFog'])->toBeTrue();
             } else {
@@ -407,7 +408,7 @@ test('each detail catalogue covers every zoom through 12 and references private 
             $this->assertSame([1024, 1024, IMAGETYPE_WEBP], array_slice(getimagesize($path), 0, 3), $path);
         }
     }
-})->with(['ittalya', 'suizza', 'doyzland', 'beljeq', 'fraace', 'britana', 'alanta', 'sveedi', 'thul-izela', 'new-york', 'new-jersey', 'sylvaania', 'nordmeer', 'pazifa', 'midaa', 'randmeere']);
+})->with(['ittalya', 'suizza', 'doyzland', 'beljeq', 'fraace', 'britana', 'alanta', 'sveedi', 'thul-izela', 'new-york', 'new-jersey', 'sylvaania', 'district-of-columbia', 'nordmeer', 'pazifa', 'midaa', 'randmeere']);
 
 test('low zoom tiles reuse the rendered PNG only after authorization and for matching source, coordinates and fog', function (): void {
     $owner = $this->unlockedMapMember(['doyzland']);
@@ -531,6 +532,12 @@ test('all six detail levels return the right 256 pixel crop under the fog', func
         [7, 1, 35, 156, 193], [8, 141, 46, 131, 187], [9, 283, 93, 6, 118],
         [10, 565, 232, 235, 11], [11, 1195, 261, 138, 77], [12, 51, 1144, 130, 37],
         [12, 2263, 928, 172, 45], [12, 2264, 747, 48, 177], [12, 2391, 522, 20, 155],
+    ]],
+    'Waashton, die Ufer des Potomac und Mayfair' => ['district-of-columbia', [
+        [7, 36, 48, 155, 247], [8, 73, 97, 55, 239], [9, 146, 195, 111, 222],
+        [10, 292, 391, 223, 188], [11, 585, 783, 191, 120], [12, 1171, 1566, 126, 241],
+        [12, 1171, 1567, 70, 74], [12, 1171, 1566, 66, 222], [12, 1171, 1567, 132, 22],
+        [12, 1172, 1566, 127, 213], [12, 1171, 1567, 240, 66], [12, 1171, 1567, 123, 145],
     ]],
     'Sylvaania, Ruinenstädte und Schauplätze in den Alleghenys' => ['sylvaania', [
         [7, 36, 48, 12, 115], [8, 72, 96, 24, 230], [9, 144, 193, 48, 204],
@@ -773,7 +780,7 @@ test('fog omits unlocated novels and keeps the crossing of the date line out of 
         ->and(collect($more->json('books'))->whereIn('cycle', [3, 4])->pluck('number')->all())
         ->toBe([58, 59, 63, 74, 93, 95, 97, 98, 99]);
     $map = $this->get('/maddraxiversum')->assertOk()->assertDontSee('data-country-offers')->assertDontSee('data-country-dialog');
-    expect($map->viewData('places'))->toHaveCount(223)->and($map->viewData('offers'))->toBe([]);
+    expect($map->viewData('places'))->toHaveCount(230)->and($map->viewData('offers'))->toBe([]);
     $bering = [];
     foreach (collect($response->json('legs'))->where('cycle', 3) as $leg) {
         expect($leg)->not->toHaveKey('book');
@@ -1412,7 +1419,8 @@ test('admins can inspect legacy wiki markers with their world access or a restri
         ->assertJsonMissingPath('query.results.Züri')
         ->assertJsonMissingPath('query.results.Amerdaam');
     $this->getJson($reviewUrl(array_keys(MaddraxiversumAccess::COUNTRIES)))
-        ->assertOk()->assertJsonCount(30, 'query.results')
+        ->assertOk()->assertJsonCount(31, 'query.results')
+        ->assertJsonPath('query.results.Waashton.visibleWithFog', true)
         ->assertJsonPath('query.results.Rooma.visibleWithFog', true)
         ->assertJsonPath('query.results.Paleemo.visibleWithFog', true)
         ->assertJsonPath('query.results.Caglaari.visibleWithFog', true)

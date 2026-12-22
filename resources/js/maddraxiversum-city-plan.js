@@ -1,0 +1,178 @@
+import '../css/maddraxiversum-city-plan.css';
+
+const kinds = {
+    town: 'Stadtviertel', other: 'Schauplatz', ruin: 'Ruine', old: 'Früherer Ort',
+    park: 'Landschaft', gate: 'Stadtmauer', port: 'Gewässer und Häfen', post: 'Hydritenstation',
+    bunker: 'Bunker', damage: 'Brückenschaden',
+};
+const symbols = {
+    town: 'city', other: 'workshop', old: 'history', ruin: 'ruin', damage: 'ruin',
+    port: 'reservoir', post: 'station', bunker: 'bunker',
+};
+
+function direction({ x, y }) {
+    const horizontal = x < 384 ? 'Westen' : x > 768 ? 'Osten' : '';
+    const vertical = y < 271 ? 'Nord' : y > 541 ? 'Süd' : '';
+    if (!horizontal && !vertical) return 'in der Mitte';
+    const suffix = horizontal ? horizontal.toLowerCase() : 'en';
+    return 'im ' + (vertical ? vertical + suffix : horizontal);
+}
+
+// Punkte und Hinweislinien benutzen dasselbe 1152 × 812-Raster wie das Gelände.
+function landmark(point, site, lines) {
+    const { x, y, labelX, labelY, width } = point;
+    const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+    line.setAttribute('x1', x);
+    line.setAttribute('y1', y);
+    line.setAttribute('x2', Math.max(labelX + 8, Math.min(x, labelX + width - 8)));
+    line.setAttribute('y2', labelY);
+    lines.append(line);
+
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.dataset.site = point.site;
+    button.style.left = x / 1152 * 100 + '%';
+    button.style.top = y / 812 * 100 + '%';
+    button.setAttribute('aria-label', site.name);
+    button.setAttribute('aria-description', kinds[site.kind] + ' ' + direction(point) + ' des Ausschnitts');
+    const pin = document.createElement('span');
+    pin.className = 'place-symbol place-' + (symbols[site.kind] ?? 'site') + ' plan-' + site.kind;
+    const label = document.createElement('span');
+    label.className = 'city-plan-label';
+    label.textContent = site.name;
+    label.style.left = 'calc(50% + ' + (labelX - x) / 11.52 + 'cqw)';
+    label.style.top = 'calc(50% + ' + (labelY - y) / 11.52 + 'cqw)';
+    label.style.width = width / 11.52 + 'cqw';
+    button.append(pin, label);
+    return button;
+}
+
+export function mountCityPlan(dialog, labelsToggle, fogToggle, signal) {
+    const { sections, sites } = JSON.parse(dialog.dataset.cityPlan);
+    const find = selector => dialog.querySelector(selector);
+    const groups = find('[data-plan-groups]');
+    const views = find('[data-plan-sections]');
+    const points = find('[data-plan-points]');
+    const lines = find('svg');
+    const image = find('img');
+    const labels = find('[data-plan-labels]');
+    const mist = find('[data-plan-fog]');
+    const next = find('[data-plan-next]');
+    const back = find('[data-plan-back]');
+    const error = find('[data-plan-error]');
+    const scroll = find('.city-plan-scroll');
+    const details = find('details');
+    const entries = Object.entries(sections);
+    let current, selected, fog;
+
+    function syncLabels() {
+        labels.checked = labelsToggle.checked;
+        dialog.classList.toggle('city-plan-unlabelled', !labels.checked);
+    }
+
+    function loadImage() {
+        error.hidden = true;
+        if (mist) mist.checked = fog;
+        const url = fog ? dialog.dataset.imageUrl : dialog.dataset.worldImageUrl;
+        image.src = url.replace('__section__', current);
+    }
+
+    function select(point) {
+        selected = point;
+        const section = sections[current];
+        const item = point ? sites[point.site] : section;
+        for (const mark of points.children) {
+            mark.setAttribute('aria-pressed', String(mark.dataset.site === point?.site));
+        }
+        find('[data-plan-title]').textContent = item.title;
+        find('[data-plan-kind]').textContent = (point ? kinds[item.kind] : 'Stadtplan') + '   /   2556';
+        find('[data-plan-description]').textContent = item.description;
+        find('[data-plan-note]').textContent = item.note;
+        find('footer a').href = item.url;
+        next.textContent = 'Zum Ausschnitt · ' + sections[(point ?? section).next].name;
+        back.textContent = point ? 'Ortsblatt schließen' : 'Zur Karte';
+        details.open = false;
+        find('aside').scrollTop = 0;
+    }
+
+    function navButton(id, title, active) {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.dataset.section = id;
+        button.textContent = title;
+        if (active) button.setAttribute('aria-current', 'true');
+        return button;
+    }
+
+    function show(id, siteId) {
+        current = id;
+        const section = sections[id];
+        const seen = new Set();
+        groups.replaceChildren();
+        views.replaceChildren();
+        for (const [key, { group, name }] of entries) {
+            if (!seen.has(group)) groups.append(navButton(key, group, group === section.group));
+            seen.add(group);
+            if (group === section.group) views.append(navButton(key, name, key === id));
+        }
+        find('[data-plan-zoom]').textContent = 'Waashton   /   Z12   /   ×' + section.scale;
+        find('[data-plan-scale]').textContent = section.scale === 4 ? '500 m' : '250 m';
+        lines.replaceChildren();
+        points.replaceChildren(...section.points.map(point => landmark(point, sites[point.site], lines)));
+        find('dl').replaceChildren(...section.more.flatMap(({ heading, text }) => {
+            const term = document.createElement('dt');
+            const definition = document.createElement('dd');
+            term.textContent = heading;
+            definition.textContent = text;
+            return [term, definition];
+        }));
+        const point = section.points.find(p => p.site === siteId);
+        select(point);
+        loadImage();
+        scroll.scrollLeft = (point?.x ?? 576) / 1152 * scroll.scrollWidth - scroll.clientWidth / 2;
+        scroll.scrollTop = (point?.y ?? 406) / 812 * scroll.scrollHeight - scroll.clientHeight / 2;
+    }
+
+    function navigate(id) {
+        show(id);
+        views.querySelector('[aria-current]').focus({ preventScroll: true });
+        dialog.scrollTop = 0;
+    }
+
+    for (const bar of [groups, views]) {
+        bar.addEventListener('click', event => {
+            const id = event.target.closest('button')?.dataset.section;
+            if (id) navigate(id);
+        }, { signal });
+    }
+    points.addEventListener('click', event => {
+        const id = event.target.closest('button')?.dataset.site;
+        if (id) select(sections[current].points.find(p => p.site === id));
+    }, { signal });
+    back.addEventListener('click', () => {
+        if (!selected) return dialog.close();
+        points.querySelector('[aria-pressed="true"]').focus();
+        select();
+    }, { signal });
+    next.addEventListener('click', () => navigate((selected ?? sections[current]).next), { signal });
+    find('[data-plan-map]').addEventListener('click', () => dialog.close(), { signal });
+    labels.addEventListener('change', () => labelsToggle.click(), { signal });
+    labelsToggle.addEventListener('change', syncLabels, { signal });
+    mist?.addEventListener('change', () => fogToggle.click(), { signal });
+    image.addEventListener('error', () => { error.hidden = false; }, { signal });
+    error.querySelector('button').addEventListener('click', loadImage, { signal });
+    signal.addEventListener('abort', () => { if (dialog.open) dialog.close(); }, { once: true });
+
+    return {
+        open(place, active) {
+            fog = active;
+            syncLabels();
+            dialog.showModal();
+            show(place.cityPlan, place.cityPlanSite);
+        },
+        setFog(active) {
+            fog = active;
+            if (dialog.open) loadImage();
+        },
+    };
+}
