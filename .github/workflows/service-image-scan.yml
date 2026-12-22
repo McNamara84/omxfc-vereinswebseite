@@ -30,12 +30,12 @@ jobs:
         include:
           - image: composer/composer:2.11.4-bin@sha256:d3e0428ae2845c9a97ffc106720a3eacd8316729f976b760b29c226a84fce6af
             target: composer-bin
-          - image: php:8.6.0-fpm-trixie@sha256:df9ead21fc3a43c80587a5461db3b859b0f6e3effe5da33a22fc762d5d8a4364
+          - image: php:8.6.1-fpm-trixie@sha256:cc26e15a96c62e9851b836c8f4ebf275092f6c0ae7205b0b768dbb281396b7e7
             target: php-base
-          - image: php:8.6.0-cli-trixie@sha256:9bc69093cdff73d2dcf12bc34f4c308b8496a27dc3e6a4d0c332877289c6bf13
+          - image: php:8.6.1-cli-trixie@sha256:a0db6ef9e38b73a8f87ea30c1797bbb7425f4213488c98d43a25d989916b0a50
             target: playwright-php
             file: docker/playwright-php.Dockerfile
-          - image: node:26.15.0-alpine3.24@sha256:5ad993aa6dbdfde1ee44f2e9d3cfba127e9985815965d4269b7ade77b54a8392
+          - image: node:26.15.1-alpine3.25@sha256:5f34ae846dc28d3666d2929d94301a3cf79ca946c36f467525ee869dfb171e33
             target: node-base
           - image: nginx:1.31.11-alpine3.24-slim@sha256:16e1ee2677b0d3bd86f318c5d92e53e77fd84ee60a51313f712b805367059865
             target: nginx
@@ -73,7 +73,7 @@ jobs:
         uses: anchore/scan-action@11983a512817154c80a9db660c1a184be7513ed6 # v7.4.3
         with:
           image: ${{ matrix.image }}
-          grype-version: v0.122.1
+          grype-version: v0.124.0
           fail-build: false
           output-format: json
           output-file: upstream-grype-report.json
@@ -82,7 +82,7 @@ jobs:
         uses: anchore/scan-action@11983a512817154c80a9db660c1a184be7513ed6 # v7.4.3
         with:
           image: omxfc-service-base:security-scan
-          grype-version: v0.122.1
+          grype-version: v0.124.0
           # Keep unfixed findings visible; the next step enforces the deployment policy.
           # Scanner/database errors still fail this action with fail-build disabled.
           fail-build: false
@@ -93,7 +93,7 @@ jobs:
         uses: anchore/scan-action@11983a512817154c80a9db660c1a184be7513ed6 # v7.4.3
         with:
           image: omxfc-service-base:security-scan
-          grype-version: v0.122.1
+          grype-version: v0.124.0
           fail-build: true
           severity-cutoff: high
           only-fixed: true
@@ -162,7 +162,7 @@ jobs:
         uses: anchore/scan-action@11983a512817154c80a9db660c1a184be7513ed6 # v7.4.3
         with:
           image: omxfc-typesense:security-scan
-          grype-version: v0.122.1
+          grype-version: v0.124.0
           fail-build: true
           severity-cutoff: high
           output-format: table

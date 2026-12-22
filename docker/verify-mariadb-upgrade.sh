@@ -4,7 +4,7 @@ set -euo pipefail
 source "$(dirname "${BASH_SOURCE[0]}")/deployment-database.sh"
 image="${1:?Pass the verified MariaDB 13.1.2 image}"
 case "${2:-12.3}" in
-    12.3) old_image='mariadb:12.3.4@sha256:627879448e584e4483ca080e2278c504e222324a745185b4e313a4e9a5ae3bba' ;;
+    12.3) old_image='mariadb:12.3.4@sha256:b34e1f2b9d369e43e98f3345357ad009bbbe05ccba97c83f1ee616b6f614d021' ;;
     13.0) old_image='mariadb:13.0.2@sha256:54f493ea0d60b621a5bff84e5b20100f8b86b6efa6b79158e04756c5194a5e4d' ;;
     *) printf '%s\n' 'Use 12.3 or 13.0 as the source series.' >&2; exit 1 ;;
 esac

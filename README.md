@@ -1057,32 +1057,34 @@ synchronisiert oder neu aufgebaut werden.
 
 ## Abhängigkeiten und Supply-Chain-Prüfungen
 
-Geprüft am **16. Dezember 2026**. Produktion, Entwicklung und
-Browser-Testserver verwenden ausschließlich das stabile PHP 8.6.0 auf Debian
+Geprüft am **22. Dezember 2026**. Produktion, Entwicklung und
+Browser-Testserver verwenden ausschließlich das stabile PHP 8.6.1 auf Debian
 Trixie. Composer verlangt `~8.6.0`. Die Laufzeitprüfung
 [verify-php86.php](tools/ci/verify-php86.php) weist andere PHP-Reihen und
 Vorabversionen vor der Paketinstallation zurück; die regulären CI-Jobs wählen
 8.6 mit aktiviertem Patchupdate. FPM- und CLI-Images sind mit den verifizierten
 Digests der offiziellen stabilen Builds gepinnt.
 
-Composer aktualisiert 29 Pakete, darunter
-[Laravel 13.47.0](https://github.com/laravel/framework/releases/tag/v13.47.0),
-Jetstream 5.6.0, Pint 1.33.0, Rector 2.9.6, Guzzle 8.8.0 und die
-Symfony-Komponenten 8.2.2. Pest 5.4.0 begrenzt PHPUnit weiterhin auf 13.4.7
+Composer aktualisiert 16 Pakete, darunter
+[Laravel 13.48.0](https://github.com/laravel/framework/releases/tag/v13.48.0);
+zum aktuellen Stand gehören außerdem
+Jetstream 5.6.0, Pint 1.33.0, Rector 2.9.7, Guzzle 8.8.0 und die
+Symfony-Komponenten 8.2.2. Pest 5.5.0 begrenzt PHPUnit weiterhin auf 13.4.7
 und damit ParaTest auf 7.29.0. maryUI 2.9.11 benötigt Diff 6.x und darüber
 Sequence Matcher 4.x. Die Audits aller drei Lockfiles melden keine bekannten
 Sicherheitslücken.
 
 Die [offizielle Laravel-Supporttabelle](https://laravel.com/php/docs/13.x/releases#support-policy)
 führt für Laravel 13 die PHP-Versionen 8.3 bis 8.6 auf. Das Projekt verwendet
-Laravel 13.47.0.
+Laravel 13.48.0.
 
-Node 26.15.0 und npm 12.2.3 laufen für den Asset-Build und den Vite-Dev-Server
-auf [Alpine 3.24](https://alpinelinux.org/releases/). Grype 0.122.1 meldet
-am 16. Dezember auch für den neu gebauten Vergleich auf Alpine 3.25.1 mit
-BusyBox 1.38.0-r9 die hohen Befunde `CVE-2026-38753`, `CVE-2026-38754` und
-`CVE-2026-38755`. Der Build mit Alpine 3.24.4 und BusyBox 1.37.0-r32 bleibt
-ohne hohe oder kritische Treffer.
+Node 26.15.1 behebt die kritische Lücke `CVE-2026-143945`. Zusammen mit npm
+12.2.3 läuft es für den Asset-Build und den Vite-Dev-Server
+auf [Alpine 3.25](https://alpinelinux.org/releases/). BusyBox 1.38.0-r13 behebt dort die
+Befunde `CVE-2026-38753`, `CVE-2026-38754` und `CVE-2026-38755`, die den Wechsel
+zuvor verhindert hatten. Grype 0.124.0 meldet für die neu gebaute Node-Stage keine
+behebbaren hohen oder kritischen Befunde. Das nginx-Image basiert weiterhin auf
+Alpine 3.24, weil upstream noch keine 3.25-Variante veröffentlicht.
 Die Linux-Tests verwenden weiterhin Node aus Trixie Slim.
 
 Docker übernimmt das Phar aus dem [Minimalimage des Composer-Projekts](https://getcomposer.org/doc/00-intro.md#docker-image).
@@ -1096,16 +1098,16 @@ Die SSH-Action lädt [drone-ssh 1.8.6](https://github.com/appleboy/drone-ssh/rel
 Nur die beiden Coverage-Jobs behalten bei Pull Requests die Git-Zugangsdaten
 für das Nachladen des Basis-Commits. Dockerfiles, CI und Deployment verwenden nginx
 1.31.11 mit sechs Sicherheitskorrekturen und MariaDB 13.1.2. PHP-FPM und PHP-CLI
-verwenden den aktuellen stabilen PHP-8.6.0-Digest ihrer jeweiligen Variante.
+verwenden den aktuellen stabilen PHP-8.6.1-Digest ihrer jeweiligen Variante.
 Typesense 30.2 ist das aktuelle stabile Release und erhält beim Build die
 verfügbaren Ubuntu-Sicherheitsupdates.
 [nginx-Sicherheitshinweise](https://nginx.org/en/security_advisories.html),
 [MariaDB 13.1](https://mariadb.com/resources/blog/announcing-mariadb-community-server-13-1-ga),
 [Typesense-Releases](https://github.com/typesense/typesense/releases/latest).
 
-Das npm-Lockfile enthält Playwright 1.66.0, [jsdom 31.3.0](https://github.com/jsdom/jsdom/releases/tag/v31.3.0)
-und [Vite 8.4.4](https://github.com/vitejs/vite/releases/tag/v8.4.4). Die ARIA-Regressionstests bestehen mit Playwright
-1.66.0 in Chromium, Firefox und WebKit. Die Playwright-Overrides halten Runner
+Das npm-Lockfile enthält Playwright 1.66.1, Three.js 0.188.0, [jsdom 31.3.0](https://github.com/jsdom/jsdom/releases/tag/v31.3.0)
+und [Vite 8.4.5](https://github.com/vitejs/vite/releases/tag/v8.4.5). Die ARIA-Regressionstests bestehen mit Playwright
+1.66.1 in Chromium, Firefox und WebKit. Die Playwright-Overrides halten Runner
 und Browser-Core auf derselben Version. Die Navigationssuche blendet den
 geschlossenen Dialog über `display` aus, damit Firefox das Suchfeld auch beim
 erneuten Öffnen per Strg+K fokussiert.
@@ -1138,6 +1140,12 @@ In Chromium und Firefox bestanden alle 36 ausgewählten Playwright-Fälle für
 Anmeldung, Dashboard und Navigation. Die sechs ARIA-Fälle über Chromium,
 Firefox und WebKit, fünf Vitest-Browsertests und der Pest-Browsertest für
 das Livewire-Modal bestanden ebenfalls.
+
+Am 22. Dezember bestanden 5.014 PHP-Tests bei 86 übersprungenen Fällen,
+641 separate MariaDB-Tests, 172 Node-Tests und 789 Vitest-Tests. Chromium und
+Firefox bestanden jeweils 322 End-to-End-Tests bei zwei Skips. Die sechs
+ARIA-Fälle, fünf Vitest-Browsertests, der Pest-Browsertest und beide
+Mutation-Gates (100 %) bestanden ebenfalls.
 
 MarkerCluster ist auf das stabile Release 2.0.0 umgestellt, das Leaflet 1.9
 weiterhin unterstützt. Der Maddraxiversum-Kartenaufbau verwendet dafür den
@@ -1362,8 +1370,8 @@ Playwright-Dockerfile unter `docker/` und die Compose-Service-Images.
 Auch npm 12.2.3 selbst erhält über `docker/patch-npm-security.sh` überprüfte
 Sicherheitskorrekturen für seine gebündelten Abhängigkeiten. Deren eigenes Lockfile
 unter `docker/npm-security/` wird separat auditiert und durch Dependabot überwacht.
-Der Patch installiert `glob` 15.0.5, `ip-address` 10.7.7, `minimatch` 11.0.13
-und `tar` 8.1.9 mit exakten Versionen und Lockfile-Integrität. Die notwendigen
+Der Patch installiert `glob` 15.0.9, `ip-address` 10.7.8, `minimatch` 11.0.21
+und `tar` 8.1.12 mit exakten Versionen und Lockfile-Integrität. Die notwendigen
 Major-Updates schließen Befunde, deren Korrekturen in neueren Versionsreihen
 liegen. Ein temporärer Adapter verbindet die Stream-Aufrufe von npm 12.2.3 mit der
 API von tar 8. Die Node-Buildstufe wird im Container-Sicherheitsworkflow erfasst.
@@ -1789,7 +1797,7 @@ Externe Test- oder Sandbox-Credentials gehören ausschließlich in `.env.docker.
 Für den separat ausgeführten Snapshot-Integrationstest `TYPESENSE_INTEGRATION_HOST`
 und `TYPESENSE_INTEGRATION_API_KEY` auf eine isolierte Typesense-30.2-Instanz setzen.
 
-Der Test-Stack verwendet Pest 5.4.0, PHPUnit 13.4.7, ParaTest 7.29.0 und Pest-PHPStan 5.4.0 mit den kompatiblen Pest-5-Plugins. PHP 8.6 erfüllt die Mindestanforderung von Pest 5 (PHP 8.4). Das Pest-Agent-Plugin darf ausschließlich lokal auf einem geprüften Arbeitsbaum ohne Produktions-Credentials verwendet werden. Automatisch erzeugte Änderungen werden wie Fremdcode geprüft und durch die normalen Tests abgesichert.
+Der Test-Stack verwendet Pest 5.5.0, PHPUnit 13.4.7, ParaTest 7.29.0 und Pest-PHPStan 5.4.0 mit den kompatiblen Pest-5-Plugins. PHP 8.6 erfüllt die Mindestanforderung von Pest 5 (PHP 8.4). Das Pest-Agent-Plugin darf ausschließlich lokal auf einem geprüften Arbeitsbaum ohne Produktions-Credentials verwendet werden. Automatisch erzeugte Änderungen werden wie Fremdcode geprüft und durch die normalen Tests abgesichert.
 
 Die PHP-Tests verwenden funktionale Pest-Tests, benannte beziehungsweise gebundene Datasets und nach Bedarf lokale Fixture-Traits. Fünf abstrakte Fixture-Basen erhalten die gesonderten Transaktions-Lifecycles. Konventionen und die Zuordnung der bisherigen Prüffälle stehen in [tests/README.md](tests/README.md) und [tests/pest-migration-map.json](tests/pest-migration-map.json). `composer test:mutate:core` ergänzt das bisherige 100-%-Mutation-Gate um Geld- und RPG-Kostenregeln und läuft auch bei Pull Requests. TIA umfasst Unit-, Feature- und reguläre Integrationstests; MariaDB-Parallelzugriffe, Browsertests und der manuelle Typesense-Test behalten eigene Läufe.
 
@@ -1797,7 +1805,7 @@ Die PHP-Tests verwenden funktionale Pest-Tests, benannte beziehungsweise gebunde
 
 Für das Deployment steht ein mehrstufiger Dockerfile bereit:
 
-1. **Node-Build-Stage** kompiliert die Vite-Assets mit Node 26.15.0 und gepatchtem npm 12.2.3 (`npm ci` + `npm run build`).
+1. **Node-Build-Stage** kompiliert die Vite-Assets mit Node 26.15.1 und gepatchtem npm 12.2.3 (`npm ci` + `npm run build`).
 2. **Gemeinsame PHP-Basis** installiert die produktions- und testrelevanten PHP-Extensions.
 3. **Production-Target** installiert Composer-Abhängigkeiten ohne Dev-Pakete, kopiert die Anwendung sowie die vorgerenderten Assets und setzt korrekte Dateiberechtigungen.
 4. **Development-Target** installiert zusätzlich Dev-Abhängigkeiten und dient als Basis für `docker-compose.dev.yml`.
