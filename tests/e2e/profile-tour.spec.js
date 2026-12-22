@@ -3,6 +3,13 @@ import { spawnSync } from 'node:child_process';
 import { test, expect, clickAndWaitForLivewireUpdate } from './test-support.js';
 import { createPhpProcess } from './utils/php.js';
 
+if (process.env.CI) {
+    // Rebuilding the accessibility tree for 13,000 options around each action
+    // can time out a Firefox click before it reaches the button. Keep the DOM,
+    // screenshots and the explicit axe checks for the profile tour.
+    test.use({ trace: { mode: 'on-first-retry', snapshots: { dom: true, screen: true, aria: false } } });
+}
+
 test.afterEach(async ({ page }, testInfo) => {
     if (testInfo.status !== testInfo.expectedStatus) {
         const logs = await page.evaluate(() => window.__OMXFC_TOUR_DEBUG_LOGS__ ?? []).catch(() => []);
@@ -51,6 +58,7 @@ async function clickTourAction(page, action, endpoint, status = 200) {
     ]);
     await response.finished();
     expect(response.status()).toBe(status);
+    return response;
 }
 
 async function submitTourForm(page, button) {
@@ -169,27 +177,32 @@ test('an already complete profile with old tour completion earns the new bonus',
 
 test('completion recovers after the final progress request fails', async ({ page }) => {
     test.setTimeout(90_000);
-    const member = fixture('complete');
+    // The full tours above cover every step. Resume just before the failure so a
+    // traced retry needn't snapshot the entire profile catalogue for every click.
+    const member = fixture('complete', 'profile-browser-sessions');
     await login(page, member.email);
     await clickTourAction(page, 'start', 'starten');
     await expect(page).toHaveURL(/\/user\/profile$/, { timeout: 30_000 });
-    await advanceTo(page, 'Browser-Sitzungen');
+    await expect(page.locator('#tour-runner-title')).toHaveText('Browser-Sitzungen', { timeout: 30_000 });
 
-    let failed = false;
-    await page.route('**/touren/*/schritt', async route => {
-        if (!failed && route.request().postDataJSON()?.step_key === 'profile-complete') {
-            failed = true;
-            await route.fulfill({ status: 503, json: { message: 'Fortschritt vorübergehend nicht verfügbar.' } });
-        } else {
-            await route.continue();
-        }
-    });
-    await clickTourAction(page, 'next', 'schritt', 503);
+    const progressUrl = `**/touren/${member.assignmentId}/schritt`;
+    const message = 'Fortschritt vorübergehend nicht verfügbar.';
+    await page.route(progressUrl, route => route.fulfill({ status: 503, json: { message } }), { times: 1 });
+    const failed = await clickTourAction(page, 'next', 'schritt', 503);
+    expect(failed.request().postDataJSON().step_key).toBe('profile-complete');
     await expect(page.locator('#tour-runner-title')).toHaveText('Profilpflege abschließen');
-    await expect(page.locator('#tour-runner-error')).toContainText('Fortschritt vorübergehend nicht verfügbar.');
+    // Firefox can finish the response while the tour is still processing the error.
+    const error = page.locator('#tour-runner-error');
+    await expect(error).toBeVisible({ timeout: 30_000 });
+    await expect(error).toContainText(message);
     expect(fixture('inspect', String(member.userId))).toMatchObject({ points: 0, grants: 0, completed: 'in_progress' });
 
-    await clickTourAction(page, 'complete', 'abschliessen');
+    const [retry] = await Promise.all([
+        page.waitForResponse(progressUrl),
+        clickTourAction(page, 'complete', 'abschliessen'),
+    ]);
+    expect(retry.request().postDataJSON().step_key).toBe('profile-complete');
+    expect(retry.status()).toBe(200);
     await expect(page.locator('#tour-runner-panel')).toBeHidden();
     expect(fixture('inspect', String(member.userId))).toMatchObject({ points: 5, grants: 1, completed: 'completed' });
 });

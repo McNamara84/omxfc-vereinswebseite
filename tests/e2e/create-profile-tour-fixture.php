@@ -65,4 +65,7 @@ if (($argv[1] ?? '') === 'complete') {
 $service = app(TourAssignmentService::class);
 $service->assignIfMissing($user, 'hauptmenue', TourAssignmentSource::System);
 $assignment = $service->assignIfMissing($user, 'profilpflege', TourAssignmentSource::System);
+if (isset($argv[2])) {
+    $service->rememberProgress($service->start($assignment), $argv[2]);
+}
 echo json_encode(['email' => $user->email, 'userId' => $user->id, 'assignmentId' => $assignment->id, 'values' => $values], JSON_THROW_ON_ERROR);
