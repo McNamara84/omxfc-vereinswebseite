@@ -1,5 +1,6 @@
 import { expect, test } from './test-support.js';
 import { spawnSync } from 'node:child_process';
+import { readFileSync } from 'node:fs';
 import { createPhpProcess } from './utils/php.js';
 
 const heavy = /\/(?:leaflet|chart-|charts-|karte-|maddraxiversum-|char-editor-|rpg-checks-|rpg-progression-|rpg-combats-)/;
@@ -81,9 +82,15 @@ countryTest('a member unlocks the map, Sveedi in the fog and Suizza in the table
     await expect(table.getByText('Freigeschaltet', { exact: true })).toHaveCount(1);
     await table.getByRole('link', { name: 'Zur Karte' }).click();
     const map = page.locator('#map');
-    const countPlaces = () => map.evaluate(element => JSON.parse(element.dataset.places).length);
+    const catalog = JSON.parse(readFileSync(new URL('../../resources/maps/maddraxiversum/places.json', import.meta.url), 'utf8'));
+    const expectPlaces = async (...countries) => {
+        const regions = ['ittalya', 'sea', ...countries];
+        const expected = catalog.filter(place => regions.includes(place.region)).map(place => place.name);
+        const actual = await map.evaluate(element => JSON.parse(element.dataset.places).map(place => place.name));
+        expect(actual.sort()).toEqual(expected.sort());
+    };
     await ready(page, '[data-maddraxiversum-map]');
-    expect(await countPlaces()).toBe(52);
+    await expectPlaces();
     await expect(page.locator('[data-maddraxiversum-cities]')).toBeChecked();
     await expect(page.locator('[data-maddraxiversum-wiki-cities]')).toHaveCount(0);
     await page.getByRole('button', { name: 'Kartensteuerung' }).click();
@@ -103,7 +110,7 @@ countryTest('a member unlocks the map, Sveedi in the fog and Suizza in the table
     await expect(map).toHaveAttribute('data-places', /Kalskroona/, { timeout: 30_000 });
     await ready(page, '[data-maddraxiversum-map]');
     await expect(offer).toHaveCount(0);
-    expect(await countPlaces()).toBe(64);
+    await expectPlaces('sveedi');
     await page.setViewportSize({ width: 390, height: 840 });
     await page.goto('/belohnungen');
     await table.getByRole('button', { name: 'Freischalten für Suizza' }).click();
@@ -112,7 +119,7 @@ countryTest('a member unlocks the map, Sveedi in the fog and Suizza in the table
     await login(page, email);
     await page.goto('/maddraxiversum');
     await ready(page, '[data-maddraxiversum-map]');
-    expect(await countPlaces()).toBe(69);
+    await expectPlaces('sveedi', 'suizza');
     await expect(page.locator('[data-maddraxiversum-wiki-cities]')).toHaveCount(0);
     await expect(map.locator('img[src*="StadtMarker.png"]')).toHaveCount(0);
     expect(wikiRequests).toEqual([]);
@@ -263,8 +270,10 @@ test('map feedback follows the expanded sidebar and keeps the selected location 
     await expect(message).toHaveValue(/Markierung/);
     await expect(map.locator('.map-feedback-pin')).toBeVisible();
     await message.press('Escape');
+    await expect(feedback).toBeVisible();
     await fold.click();
-    expect((await feedback.boundingBox()).x).toBeGreaterThan(box.x + 300);
+    await expect(fold).toHaveAttribute('aria-expanded', 'false');
+    await expect.poll(() => feedback.evaluate(button => button.getBoundingClientRect().x)).toBeGreaterThan(box.x + 300);
     await screenshot('desktop-geschlossen');
 
     await page.setViewportSize({ width: 430, height: 932 });
