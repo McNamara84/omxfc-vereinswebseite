@@ -1,7 +1,7 @@
 FROM composer/composer:2.11.4-bin@sha256:d3e0428ae2845c9a97ffc106720a3eacd8316729f976b760b29c226a84fce6af AS composer-bin
 
 # Gemeinsame PHP-Basis für Production und Development
-FROM php:8.6.0-fpm-trixie@sha256:df9ead21fc3a43c80587a5461db3b859b0f6e3effe5da33a22fc762d5d8a4364 AS php-base
+FROM php:8.6.1-fpm-trixie@sha256:cc26e15a96c62e9851b836c8f4ebf275092f6c0ae7205b0b768dbb281396b7e7 AS php-base
 
 # Install available security updates before adding required system packages.
 # The base image digest stays pinned, while rebuilt images still receive fixes
@@ -52,8 +52,7 @@ RUN composer install --no-dev --optimize-autoloader --no-scripts --no-interactio
 
 # Build Stage für Node/Vite. Die Tailwind-Quellen aus Composer-Paketen stammen
 # aus demselben frischen Vendor-Baum, der später im Production-Image landet.
-# Alpine 3.24 avoids the BusyBox 1.38.0 findings in 3.25 (CVE-2026-38753 to CVE-2026-38755).
-FROM node:26.15.0-alpine3.24@sha256:5ad993aa6dbdfde1ee44f2e9d3cfba127e9985815965d4269b7ade77b54a8392 AS node-base
+FROM node:26.15.1-alpine3.25@sha256:5f34ae846dc28d3666d2929d94301a3cf79ca946c36f467525ee869dfb171e33 AS node-base
 
 COPY docker/patch-npm-security.sh /opt/npm-patches/patch-npm-security.sh
 COPY docker/npm-security/ /opt/npm-patches/npm-security/
@@ -155,7 +154,7 @@ EXPOSE 9000
 
 # Native Linux test tools avoid Windows bind-mount overhead for dependencies.
 # Both stages reuse the same PHP/dependency build as the isolated test runner.
-FROM node:26.15.0-trixie-slim@sha256:d1bc497dd8ceb2b022365a924f667bca16d1cfe64079911ede70f426a8346818 AS test-node-bin
+FROM node:26.15.1-trixie-slim@sha256:a74d637856659a6f5bb7e8e815a0c9c0be1901711ae0d0279c1e8a53e8d0c27e AS test-node-bin
 
 FROM development AS test-node
 

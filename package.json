@@ -54,7 +54,7 @@
         "laravel-vite-plugin": "^3.2.1",
         "make-coverage-badge": "^1.2.0",
         "tailwindcss": "^4.3.5",
-        "vite": "^8.4.4",
+        "vite": "^8.4.5",
         "vitest": "^5.1.2",
         "zod": "^4.6.7"
     },
@@ -69,7 +69,7 @@
         "alpinejs": "^3.17.6",
         "leaflet": "^1.9.4",
         "leaflet.markercluster": "^2.0.0",
-        "three": "^0.187.0"
+        "three": "^0.188.0"
     },
     "allowScripts": {
         "fsevents@2.3.3": true
