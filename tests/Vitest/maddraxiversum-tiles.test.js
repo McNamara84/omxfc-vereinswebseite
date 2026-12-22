@@ -11,11 +11,17 @@ it.each([
     ['Vulkaninsel west of −180°', 35.736, -188.916, 3994, 1612],
     ['Gilam’esh’gad', 11.366389, 142.599722, 3670, 1917],
     ['Sub’Sisco', 37.791996, -122.404105, 655, 1582],
+    ['Nordpolarmeer near the map edge', 84.94, 14, 2207, 14],
+    ['Irische See', 53.87, -5.4, 1986, 1317],
+    ['St.-Georgs-Kanal', 52.006, -5.885, 1981, 1352],
+    ['Bristolkanal', 51.329, -3.692, 2005, 1365],
+    ['Rymaris', 42.11080969, 16.9956727, 2241, 1518],
+    ['Kaspisches Meer', 36.801, 53.188, 2653, 1597],
 ])('requests the fogged base and detail tiles at %s', (_, lat, lng, column, row) => {
     document.body.innerHTML = `
         <div id="map" data-max-zoom="12" data-world-zoom="6" data-sea-zoom="9"
              data-tile-url="/maddraxiversum/karte/ittalya/{z}/{x}/{y}"
-             data-feedback-position='{"lat":60,"lng":0,"zoom":6,"fog":true}'></div>
+            data-feedback-position='{"lat":60,"lng":0,"zoom":5,"fog":true}'></div>
         <dialog id="mission-modal">
             <h3 id="mission-title"></h3><p id="mission-description"></p>
             <span id="mission-duration"></span><button id="start-mission"></button>
@@ -27,6 +33,8 @@ it.each([
     const unmount = mountMaddraxiversum(root);
     try {
         const map = createMap.mock.results[0].value;
+        // Auch Z6 mit einem Zoom erreichen. Beim reinen Verschieben rundet
+        // Leaflet kurze Strecken in der Nähe des Startpunkts auf ganze Pixel.
         for (let z = 6; z <= 12; z++) {
             map.setView([lat, lng], z, { animate: false });
             // Bei Z6 liegt Honuulu so nah am Rand von fogBounds, dass Leaflet

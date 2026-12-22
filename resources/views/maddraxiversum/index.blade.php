@@ -27,6 +27,27 @@
                              @endif
                              class="isolate w-full flex-grow border border-base-content/10 rounded" style="background-color: black"></div>
                         @include('maddraxiversum.journeys')
+                        <dialog data-polar-overview aria-labelledby="polar-title"
+                                class="m-auto w-[min(94vw,60rem)] rounded-2xl bg-[#0b2534] p-4 text-white backdrop:bg-black/70">
+                            <div class="flex items-center justify-between gap-3">
+                                <h2 class="text-xl font-bold" id="polar-title">Nordpolarmeer</h2>
+                                <form method="dialog">
+                                    <button class="btn btn-sm" autofocus>Schließen</button>
+                                </form>
+                            </div>
+                            <figure>
+                                <div class="relative mx-auto w-full max-w-[94vh]">
+                                    <img data-src="{{ route('maddraxiversum.polar').$reviewQuery }}" width="1152" height="812"
+                                         alt="Polansicht des Nordpolarmeers. Die Beringstraße liegt oben, Groland unten links und Spizborgh unten rechts. Land ist schwarz abgedeckt.">
+                                    <svg class="absolute inset-0 w-full" viewBox="0 0 1152 812" aria-hidden="true">
+                                        <circle cx="576" cy="406" r="52" stroke="#ffd28c" stroke-dasharray="8 5" stroke-width="3" fill="none"/>
+                                        <circle cx="576" cy="406" r="5" fill="#ffd28c"/>
+                                    </svg>
+                                </div>
+                                <figcaption class="text-sm">Der gestrichelte Kreis markiert den Kartenrand bei 85,05° Nord.
+                                    In der Mitte liegt der geografische Nordpol des bisherigen Gradnetzes.</figcaption>
+                            </figure>
+                        </dialog>
                         @foreach ($places as $place)
                             @isset($place['plan'])
                                 @include('maddraxiversum.place-plan')

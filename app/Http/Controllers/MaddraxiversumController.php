@@ -182,6 +182,16 @@ class MaddraxiversumController extends Controller
         return $context['fog'];
     }
 
+    public function polarOverview(Request $request): Response
+    {
+        // Die Polansicht zeigt für alle dieselben freien Gewässer ohne Landfreigaben.
+        abort_if($this->mapContext($request)['fog'] === null, 403);
+
+        return response()->file(resource_path('maps/maddraxiversum/nordpolarmeer.png'), [
+            'Cache-Control' => 'no-store',
+        ])->setPrivate();
+    }
+
     public function labels(Request $request, string $layer): JsonResponse
     {
         $fog = $this->authorizeLayer($request, $layer);
@@ -410,10 +420,13 @@ class MaddraxiversumController extends Controller
     private function detailTile(int $z, int $x, int $y): GdImage
     {
         $tile = null;
-        // Auf offener See gibt es nur die Tiefenkarte. Feinere Ebenen blenden
-        // sich an ihren Rändern ein. Die vorhandenen Landkarten behalten Vorrang.
+        // Auf offener See genügt die Tiefenkarte. Die übrigen Meere ergänzen
+        // Lücken zwischen den bereits ausgearbeiteten Ozeanen.
         for ($level = min($z, self::SEA_ZOOM); $level <= $z; $level++) {
             $scale = 1 << ($z - $level);
+            if ($level < $z || $level <= self::SEA_ZOOM) {
+                $tile = $this->overlayBlock($tile, 'randmeere', $level, $x, $y, $scale);
+            }
             $tile = $this->overlayBlock($tile, 'midaa', $level, $x, $y, $scale);
             $tile = $this->overlayBlock($tile, 'pazifa', $level, $x, $y, $scale);
             $tile = $this->overlayBlock($tile, 'nordmeer', $level, $x, $y, $scale);
@@ -424,6 +437,12 @@ class MaddraxiversumController extends Controller
         // Küste von New Jersey spart das New Yorker Gebiet in der Bucht aus.
         foreach (['new-york', 'new-jersey', 'sylvaania', 'thul-izela', 'sveedi', 'britana', 'fraace', 'beljeq', 'doyzland', 'suizza', 'ittalya'] as $region) {
             $tile = $this->overlayBlock($tile, $region, $z, $x, $y);
+        }
+
+        // Ab Z10 sparen die Detailblöcke bestehendes Land über ihren Alphakanal aus.
+        // Sie ersetzen auch Küstenwasser in einer Länderkarte, etwa vor Rooma.
+        if ($z > self::SEA_ZOOM) {
+            $tile = $this->overlayBlock($tile, 'randmeere', $z, $x, $y);
         }
 
         return $tile ?? abort(404);

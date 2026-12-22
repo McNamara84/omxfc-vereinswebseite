@@ -96,6 +96,19 @@ function bindScene(marker, button, { name, focus, scene }, map, fog) {
     const description = document.createElement('p');
     description.textContent = scene.body;
     body.append(title, description);
+    if (scene.polar) {
+        const dialog = map.getContainer().parentElement.querySelector('[data-polar-overview]');
+        const overview = document.createElement('button');
+        overview.type = 'button';
+        overview.textContent = 'Zur Polansicht';
+        overview.setAttribute('aria-haspopup', 'dialog');
+        overview.addEventListener('click', () => {
+            const image = dialog.querySelector('img');
+            if (!image.hasAttribute('src')) image.src = image.dataset.src;
+            dialog.showModal();
+        });
+        body.append(overview);
+    }
     if (scene.profile) body.append(depthProfile(scene.profile));
     if (focus) {
         const zoom = document.createElement('button');
@@ -342,6 +355,7 @@ export function mountMapLabels(root, map, toggle, signal, fog = true) {
         map.off('feedbackchange', schedule);
         map.off('layeradd layerremove', markerChanged);
         clear();
+        root.parentElement?.querySelector('[data-polar-overview][open]')?.close();
         for (const layer of [names, ranges, peaks, cityNames]) layer.remove();
     }, { once: true });
 

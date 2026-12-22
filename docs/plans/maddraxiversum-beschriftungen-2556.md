@@ -60,6 +60,12 @@ Die [Midaa-See](maddraxiversum-midaa-2556.md) ist ab Z3 beschriftet. Die Hydrite
 
 Auf Karimun steht das Gipfelzeichen am Aypayat-Berg. Der Bunker der Alten hat ab Z12 einen eigenen Anker. „Anleger“ und „Zwei Kuppeln“ erscheinen nur bei geöffnetem Ortsblatt von Samarco bzw. der Basis vor Mombassa. Alle Namen nutzen **Beschriftungen**. Bei engen Meerengen zählt das gesamte gedrehte Textrechteck einschließlich Rand. Ein Sprungziel unter dem Nebel wird entfernt.
 
+### Übrige Meere und Inseln
+
+Der [Entwurf der Randmeere](maddraxiversum-randmeere-2556.md) unterscheidet Arbeitsnamen und belegte Kartennamen. Die Bezeichnungen Irische See, St.-Georgs-Kanal und Bristolkanal dienen der Orientierung im Prüfblatt. Das Wasser bleibt auch ohne Namen sichtbar. Für den Namen „Nordpolarmeer“ öffnet das Schauplatzblatt eine zusätzliche Polansicht.
+
+Die Nebelinseln im Nordmeer erscheinen auf Z5 und Z6. Ab Z9 bezeichnet „Nebelinseln“ die Inselgruppe von Königin Alta im Midmeer. Die beiden Einträge haben unterschiedliche Anker und Quellen. „Kirkall-Kaverne“ ist ab Z10 als beschrifteter Unterwasserschauplatz mit Tiefenprofil anwählbar. Rymaris und die Stationen verwenden die Ortszeichen der Hydriten. Alle Namen folgen dem gemeinsamen Schalter **Beschriftungen** und den Platzregeln für den Kartennebel.
+
 ## Darstellung und Platzbedarf
 
 | Katalogwert | Schrift | Farbe |

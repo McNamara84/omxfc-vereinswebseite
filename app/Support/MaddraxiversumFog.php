@@ -15,7 +15,7 @@ final readonly class MaddraxiversumFog
     // GD verwendet bei Truecolor-Masken 7 Bit für den Alphawert. 127 ist durchsichtig.
     private const int TRANSPARENT = 0x7F000000;
 
-    private const array SEAS = ['aermelkanal', 'ostsee', 'nordsee', 'atlantik', 'nordmeer', 'pazifa', 'midaa'];
+    private const array SEAS = ['aermelkanal', 'ostsee', 'nordsee', 'atlantik', 'nordmeer', 'pazifa', 'midaa', 'randmeere'];
 
     private MaddraxiversumCoasts $coasts;
 
