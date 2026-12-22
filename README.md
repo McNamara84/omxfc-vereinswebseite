@@ -1469,6 +1469,11 @@ prüft Ereignis, Workflow und Revision; der explizite Laufname hält auch den
 tatsächlich getesteten PR-Merge-Commit fest. Ergebnisse vor einer Änderung des
 PR-Zielbranches können dadurch keine aktuelle Freigabe ersetzen. Fehlende,
 abgebrochene oder fehlgeschlagene Testläufe geben den Pflichtcheck nicht frei.
+Antwortet die GitHub-API mit HTTP 500, 502, 503 oder 504, wiederholt der
+Pflichtcheck die betroffene Abfrage bis zu dreimal nach 5, 15 und 30 Sekunden.
+Eine längere Wartezeit aus `Retry-After` hat Vorrang. Alle Versuche zählen zum
+gemeinsamen Zeitlimit von 110 Minuten. Bleibt die API unerreichbar, schlägt
+der Pflichtcheck fehl.
 Bei mehreren Läufen entscheidet der validierte Startzeitpunkt des letzten
 Versuchs (`run_started_at`), nicht die bei Wiederholungen unveränderte Lauf-ID.
 Ein später wiederholter älterer Lauf verdrängt dadurch einen früheren Erfolg

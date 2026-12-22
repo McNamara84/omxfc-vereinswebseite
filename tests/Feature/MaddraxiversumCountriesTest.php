@@ -454,7 +454,7 @@ test('the Waashton city plan has a closed navigation graph and registered images
                 ->and($point['y'])->toBeBetween(0, 812);
         }
     }
-    expect($points)->toHaveCount(85)->and(array_unique($points))->toHaveCount(count($plan['sites']));
+    expect($points)->toHaveCount(85)->and(array_unique($points))->toHaveSameSize($plan['sites']);
 });
 
 test('Sylvaania unlocks twelve places, its terrain and MX 27 without the neighbouring states', function (): void {
