@@ -1,0 +1,681 @@
+{
+    "places": [
+        {
+            "id": "01",
+            "title": "Dom",
+            "body": "Zwei ungleiche Turmstümpfe und das offene Langhaus erinnern an einen zerbrochenen Zahn. Wann und warum der Dom einstürzte, bleibt offen.",
+            "source": "MX 594, 699",
+            "state": "Lage nach Vorbild",
+            "zoom": 16,
+            "minZoom": 15,
+            "anchors": [
+                [
+                    0,
+                    -95
+                ]
+            ],
+            "related": [
+                "02",
+                "21",
+                "22"
+            ]
+        },
+        {
+            "id": "02",
+            "title": "Alter Bahnhof",
+            "short": "Bahnhof",
+            "body": "Gleich nördlich des Doms liegen die alten Bahnsteige. Hier nähten 2549 zwei Dutzend Menschen die Hülle eines Fesselballons.",
+            "source": "MX 513",
+            "state": "Lage nach Vorbild",
+            "zoom": 17,
+            "minZoom": 16,
+            "anchors": [
+                [
+                    28,
+                    -240
+                ]
+            ],
+            "related": [
+                "01",
+                "28"
+            ]
+        },
+        {
+            "id": "03",
+            "title": "Rathaus",
+            "body": "Die Treppe führt vom kleinen Platz zum Sitz von Kanzler und Rat. Unter dem großen Saal liegen Lager und Waffenkammer.",
+            "source": "MX 513, 524, 545",
+            "state": "Lage nach Vorbild",
+            "zoom": 16,
+            "minZoom": 15,
+            "anchors": [
+                [
+                    80,
+                    2
+                ]
+            ],
+            "related": [
+                "25",
+                "26"
+            ]
+        },
+        {
+            "id": "04",
+            "title": "Stadtmauer",
+            "body": "Die Coelleni verstärkten die Mauer aus Furcht vor den Daa’muren. Auf dem Wehrgang standen die Roten Funken Wache.",
+            "source": "MX 513",
+            "state": "Verlauf ergänzt",
+            "zoom": 16,
+            "minZoom": 15,
+            "anchors": [
+                [
+                    -303,
+                    18
+                ]
+            ],
+            "related": [
+                "05",
+                "30"
+            ]
+        },
+        {
+            "id": "05",
+            "title": "Stadttore",
+            "body": "Durch eines der Tore ritt Rulfan zur Hecke im Osten. Anzahl, Namen und Standorte der Tore sind offen.",
+            "source": "MX 513",
+            "state": "Lage ergänzt",
+            "zoom": 16,
+            "minZoom": 15,
+            "anchors": [
+                [
+                    -335,
+                    -100
+                ],
+                [
+                    151,
+                    -95
+                ],
+                [
+                    -37,
+                    241
+                ]
+            ],
+            "related": [
+                "15",
+                "19"
+            ]
+        },
+        {
+            "id": "06",
+            "title": "Hozollerbrück",
+            "body": "Die Brücke verbindet Domviertel und Schälsick. Bei den Coelleni ist es Brauch, eines der alten Schlösser zu knacken und mitzunehmen.",
+            "source": "MX 513",
+            "state": "Lage nach Vorbild",
+            "zoom": 16,
+            "minZoom": 15,
+            "anchors": [
+                [
+                    244,
+                    -92
+                ]
+            ],
+            "related": [
+                "01",
+                "17"
+            ]
+        },
+        {
+            "id": "09",
+            "title": "Kranhaus am Rheinhafen",
+            "short": "Kranhaus",
+            "body": "Vom einstigen Trio steht nur noch der mittlere Bau. Pflanzen drängen durch zerborstene Fenster. In den oberen Stockwerken nisten Vögel.",
+            "source": "MX 545",
+            "state": "Lage nach Vorbild",
+            "zoom": 16,
+            "minZoom": 15,
+            "anchors": [
+                [
+                    109,
+                    192
+                ]
+            ],
+            "related": [
+                "10",
+                "20"
+            ]
+        },
+        {
+            "id": "10",
+            "title": "Malakoffturm",
+            "body": "Über dem quadratischen Sockel erhebt sich ein achteckiger Turm. In der Nacht wirkt er am Rheinufer wie ein schwarzer Dolch.",
+            "source": "MX 513",
+            "state": "Lage nach Vorbild",
+            "zoom": 16,
+            "minZoom": 16,
+            "anchors": [
+                [
+                    125,
+                    88
+                ]
+            ],
+            "related": [
+                "20",
+                "09"
+            ]
+        },
+        {
+            "id": "11",
+            "title": "Bachemstraße",
+            "body": "Am Backsteinbau hing das Holzschild des Privatdetektivs Nick Brahmke. Ob er Ende 2556 noch hier wohnt, ist offen.",
+            "source": "MX 515, 524",
+            "state": "Lage nach Vorbild",
+            "zoom": 16,
+            "minZoom": 16,
+            "anchors": [
+                [
+                    -108,
+                    134
+                ]
+            ],
+            "related": [
+                "09"
+            ]
+        },
+        {
+            "id": "12",
+            "title": "Kronleuchtersaal",
+            "body": "Am nördlichen Rand der Altstadt treffen unter der Straße mehrere Kanäle zusammen. Der Klinkersaal ist vier Meter breit und fünf Meter hoch.",
+            "source": "MX 594",
+            "state": "Lage nach Vorbild",
+            "zoom": 16,
+            "minZoom": 15,
+            "anchors": [
+                [
+                    -75,
+                    -327
+                ]
+            ],
+            "underground": true,
+            "related": [
+                "31",
+                "25"
+            ]
+        },
+        {
+            "id": "15",
+            "title": "Aarachnestraße",
+            "body": "Die geschäftige Straße führt westwärts aus der Stadt. Hinter den letzten Häusern erreicht sie den Melatenfriedhof.",
+            "source": "MX 594",
+            "state": "Lage nach Vorbild",
+            "zoom": 16,
+            "minZoom": 16,
+            "anchors": [
+                [
+                    -555,
+                    -92
+                ]
+            ],
+            "related": [
+                "05",
+                "16"
+            ]
+        },
+        {
+            "id": "16",
+            "title": "Melatenfriedhof",
+            "short": "Melaten",
+            "body": "Zwischen verwitterten Grabmälern und neuen Holzkreuzen steht der Sensenmann. Steine aus vielen Epochen bilden die Friedhofsmauer.",
+            "source": "MX 594",
+            "state": "Lage nach Vorbild",
+            "zoom": 16,
+            "minZoom": 15,
+            "anchors": [
+                [
+                    -715,
+                    -167
+                ]
+            ],
+            "related": [
+                "15",
+                "19"
+            ]
+        },
+        {
+            "id": "17",
+            "title": "Coellen-Burg",
+            "body": "Die Roten Funken nutzen die alte Arena als Hauptquartier. Über der Burg hängen sechs Aussichtskörbe. Eine Bombe traf den Bau 2549.",
+            "source": "MX 513, 594",
+            "state": "Lage nach Vorbild",
+            "zoom": 16,
+            "minZoom": 15,
+            "anchors": [
+                [
+                    563,
+                    -111
+                ]
+            ],
+            "related": [
+                "18",
+                "06"
+            ]
+        },
+        {
+            "id": "18",
+            "title": "Krater der Hochschule",
+            "short": "Hochschulkrater",
+            "body": "2549 brach die Hochschule bei einem Experiment in sich zusammen. Im Kessel liegt das ruhende, unsichtbare Portal zur Coellen-Welt.",
+            "source": "MX 513, 594",
+            "state": "Lage nach Vorbild",
+            "zoom": 16,
+            "minZoom": 15,
+            "anchors": [
+                [
+                    573,
+                    65
+                ]
+            ],
+            "related": [
+                "17"
+            ]
+        },
+        {
+            "id": "19",
+            "title": "Häuser vor der Mauer",
+            "short": "Vorstadt",
+            "body": "Zwischen den Ruinen der Außenbezirke stehen einzelne bewohnte Häuser. Viele Geflüchtete fanden hier Zuflucht.",
+            "source": "MX 513",
+            "state": "Lage ergänzt",
+            "zoom": 16,
+            "minZoom": 16,
+            "anchors": [
+                [
+                    -413,
+                    9
+                ]
+            ],
+            "related": [
+                "04",
+                "16"
+            ]
+        },
+        {
+            "id": "20",
+            "title": "Schokladentempel",
+            "body": "Wozu der Bau am Rheinufer ursprünglich diente, wissen die Coelleni nicht mehr. Den goldenen Hasen vor dem Tempel warfen sie in den Fluss.",
+            "source": "MX 513",
+            "state": "Lage nach Vorbild",
+            "zoom": 16,
+            "minZoom": 17,
+            "anchors": [
+                [
+                    119,
+                    130
+                ]
+            ],
+            "related": [
+                "10",
+                "09"
+            ]
+        },
+        {
+            "id": "21",
+            "title": "Domplatz",
+            "body": "Der Platz um den Dom ist der belebteste Ort der Stadt. In den Brauhäusern am Rand bringen die Kööbes den Gästen Coelsch.",
+            "source": "MX 545, 594",
+            "state": "Lage nach Vorbild",
+            "zoom": 17,
+            "minZoom": 16,
+            "anchors": [
+                [
+                    -18,
+                    -56
+                ]
+            ],
+            "related": [
+                "01",
+                "23"
+            ]
+        },
+        {
+            "id": "22",
+            "title": "Das Gaffel",
+            "body": "Am späten Nachmittag geht Rulfan am Gaffel vorbei, den Dom links von sich. In diesem Moment fällt der Strom aus.",
+            "source": "MX 699",
+            "state": "Lage angenähert",
+            "zoom": 17,
+            "minZoom": 16,
+            "anchors": [
+                [
+                    -85,
+                    -156
+                ]
+            ],
+            "related": [
+                "01",
+                "21"
+            ]
+        },
+        {
+            "id": "23",
+            "title": "Römisch-Germanisches Museum",
+            "short": "Museum",
+            "body": "Bretter und Fundstücke verschließen die frühere Glasfront. 2550 fanden viele Obdachlose im Gebäude und unter dem Vordach Schutz.",
+            "source": "MX 545",
+            "state": "Lage nach Vorbild",
+            "zoom": 17,
+            "minZoom": 16,
+            "anchors": [
+                [
+                    80,
+                    -80
+                ]
+            ],
+            "related": [
+                "21",
+                "24"
+            ]
+        },
+        {
+            "id": "24",
+            "title": "Sprengtrichter von 2551",
+            "short": "Sprengtrichter",
+            "body": "Eine Sprengung riss die Straße an der Domplatte auf. Am Rand des mindestens zehn Meter tiefen Trichters liegen mehrere Kanäle frei.",
+            "source": "MX 594",
+            "state": "Lage ergänzt",
+            "zoom": 17,
+            "minZoom": 16,
+            "anchors": [
+                [
+                    -97,
+                    -63
+                ]
+            ],
+            "related": [
+                "31",
+                "25"
+            ]
+        },
+        {
+            "id": "25",
+            "title": "Praetorium",
+            "body": "Unter dem Rathaus liegen die Ziegeltunnel und Kammern des römischen Statthalterpalasts. Die Flut von 2550 drang in Teile der Ruine ein.",
+            "source": "MX 545",
+            "state": "Lage nach Vorbild",
+            "zoom": 17,
+            "minZoom": 15,
+            "anchors": [
+                [
+                    61,
+                    22
+                ]
+            ],
+            "underground": true,
+            "related": [
+                "03",
+                "31",
+                "12"
+            ]
+        },
+        {
+            "id": "26",
+            "title": "Marktplatz",
+            "short": "Markt",
+            "body": "Auf dem Platz südlich des Rathauses wechseln Obst, Gemüse und Fleisch im Tausch den Besitzer. In einem der Häuser liegt eine Schule.",
+            "source": "MX 524, 545, 594",
+            "state": "Lage nach Vorbild",
+            "zoom": 17,
+            "minZoom": 16,
+            "anchors": [
+                [
+                    104,
+                    47
+                ]
+            ],
+            "related": [
+                "03",
+                "27"
+            ]
+        },
+        {
+            "id": "27",
+            "title": "Coellener Archiv",
+            "short": "Archiv",
+            "body": "Hinter den zwei Giebeln eines unscheinbaren Hauses am Heumarkt stapeln sich alte Pläne und Papierrollen.",
+            "source": "MX 594",
+            "state": "Lage ergänzt",
+            "zoom": 17,
+            "minZoom": 17,
+            "anchors": [
+                [
+                    43,
+                    51
+                ]
+            ],
+            "related": [
+                "26"
+            ]
+        },
+        {
+            "id": "28",
+            "title": "Rulfans Haus",
+            "body": "Eine Wildblumenwiese, Himbeersträucher und ein Stall gehören zum Haus. Ob Rulfan Ende 2556 wieder hier wohnt, bleibt offen.",
+            "source": "MX 513, 524",
+            "state": "Lage ergänzt",
+            "zoom": 17,
+            "minZoom": 16,
+            "anchors": [
+                [
+                    -124,
+                    -193
+                ]
+            ],
+            "related": [
+                "01",
+                "22"
+            ]
+        },
+        {
+            "id": "30",
+            "title": "Haus mit der Steinfratze",
+            "short": "Steinfratze",
+            "body": "Am alten Stadtring reißt ein Wasserspeier unter der Dachrinne das Maul auf. Von vielen anderen Häusern sind die Fratzen abgebröckelt.",
+            "source": "MX 545",
+            "state": "Lage ergänzt",
+            "zoom": 16,
+            "minZoom": 17,
+            "anchors": [
+                [
+                    -243,
+                    -175
+                ]
+            ],
+            "related": [
+                "04"
+            ]
+        },
+        {
+            "id": "31",
+            "title": "Treppen zur Kanalisation",
+            "short": "Treppen",
+            "body": "Schmale Treppen führen unter die Straßen. Die Gittertüren davor sind mit Vorhängeschlössern gesichert. Die Positionen sind beispielhaft.",
+            "source": "MX 594",
+            "state": "Beispielorte",
+            "zoom": 17,
+            "minZoom": 15,
+            "anchors": [
+                [
+                    -55,
+                    -12
+                ],
+                [
+                    -142,
+                    -240
+                ],
+                [
+                    -70,
+                    173
+                ]
+            ],
+            "underground": true,
+            "related": [
+                "12",
+                "24",
+                "25"
+            ]
+        },
+        {
+            "id": "32",
+            "title": "Coloneum",
+            "body": "Auf dem alten Studiogelände im Nordwesten wurden vor dem Kometen Filme gedreht. 2549 zogen hier Filmleute aus einer weiteren Welt ein.",
+            "source": "MX 515",
+            "state": "Lage nach Vorbild",
+            "zoom": 14,
+            "minZoom": 13,
+            "points": [
+                [
+                    6.899,
+                    50.9795
+                ]
+            ],
+            "related": [
+                "16",
+                "39"
+            ]
+        },
+        {
+            "id": "33",
+            "title": "Etkütts Hütte",
+            "body": "Auf dem Weg von der östlichen Hecke zur Stadt stand die einsame Hütte eines Sehers. Ob der Etkütt 2556 noch lebt, ist offen.",
+            "source": "MX 513",
+            "state": "Lage ergänzt",
+            "zoom": 14,
+            "minZoom": 13,
+            "points": [
+                [
+                    7.176,
+                    50.955
+                ]
+            ],
+            "related": [
+                "34",
+                "17"
+            ]
+        },
+        {
+            "id": "34",
+            "title": "Siegburger Feste",
+            "body": "2549 wuchs die Hecke mitten durch das Gefängnis. Hier siehst du die versetzte Hälfte der Feste an der südöstlichen Grenze.",
+            "source": "MX 513, 514, 524",
+            "state": "Grenzlage",
+            "zoom": 14,
+            "minZoom": 13,
+            "points": [
+                [
+                    7.204444,
+                    50.801389
+                ]
+            ],
+            "related": [
+                "33",
+                "18"
+            ]
+        },
+        {
+            "id": "39",
+            "title": "Fantaland",
+            "body": "Rulfan hat von einem alten Freizeitpark bei Coellen gehört. Seine Lage südlich der Stadt orientiert sich am Vorbild in Brühl.",
+            "source": "MX 525",
+            "state": "Indirekt belegt",
+            "zoom": 14,
+            "minZoom": 13,
+            "points": [
+                [
+                    6.879,
+                    50.8
+                ]
+            ],
+            "related": [
+                "32"
+            ]
+        }
+    ],
+    "stations": [
+        {
+            "title": "Kronleuchter",
+            "x": 50,
+            "y": 38,
+            "body": "Spinnweben hängen in den Armen des alten Leuchters. Kein elektrisches Licht fällt auf das Wasser."
+        },
+        {
+            "title": "Klinkergewölbe",
+            "x": 76,
+            "y": 37,
+            "body": "Ein Gewölbe aus Klinkersteinen überspannt den vier Meter breiten und fünf Meter hohen Saal."
+        },
+        {
+            "title": "Kanalmündungen",
+            "x": 35,
+            "y": 72,
+            "body": "Mehrere Kanäle treffen hier aufeinander. Unter der Stadt liegen Abwasserwege aus drei Epochen. Die Lage der Zuläufe ist frei ergänzt."
+        }
+    ],
+    "events": [
+        {
+            "year": "2549",
+            "title": "Der Tausch",
+            "body": "Coellen und sein Umland wechseln die Welt. Die Dornenhecke durchtrennt die Siegburger Feste. Die Hochschule stürzt ein, eine Bombe trifft die Burg.",
+            "source": "MX 513, 524",
+            "target": "rhein",
+            "related": [
+                "34",
+                "17",
+                "18"
+            ]
+        },
+        {
+            "year": "2550",
+            "title": "Die Flut",
+            "body": "In der Innenstadt steigt das Wasser bis in die Kammern des Praetoriums. Die Coelleni lenken den Rhein um. Mit der Schließung des Portals vergeht die Hecke.",
+            "source": "MX 545",
+            "target": "domviertel",
+            "related": [
+                "03",
+                "25"
+            ]
+        },
+        {
+            "year": "2551",
+            "title": "Der Anschlag",
+            "body": "Eine Sprengung reißt eine Straße an der Domplatte auf. Am Rand des Trichters liegen Kanäle aus mehreren Epochen frei.",
+            "source": "MX 594",
+            "target": "domviertel",
+            "related": [
+                "24",
+                "31",
+                "12"
+            ]
+        },
+        {
+            "year": "2556",
+            "title": "Der Blackout",
+            "body": "Rulfan geht am Gaffel vorbei, als der Strom ausfällt. Am späten Nachmittag stehen Menschen vor den Brauhäusern. Die Straßenlaternen bleiben dunkel.",
+            "source": "MX 699",
+            "target": "coellen",
+            "related": [
+                "22",
+                "01"
+            ]
+        }
+    ],
+    "wall": {
+        "id": "35",
+        "title": "Dornenhecke",
+        "body": "Nach dem Tausch umgab eine über zehn Meter hohe Dornenhecke das versetzte Land. 2550 verging sie, als sich das Portal schloss.",
+        "source": "MX 513, 545",
+        "state": "Historische Spur · 2549",
+        "related": [
+            "34",
+            "18"
+        ]
+    }
+}

@@ -503,6 +503,7 @@
     },
     {
         "name": "Coellen",
+        "detailTarget": "coellen",
         "region": "doyzland",
         "type": "city",
         "lat": 50.938056,

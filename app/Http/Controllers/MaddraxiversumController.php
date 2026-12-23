@@ -83,6 +83,8 @@ class MaddraxiversumController extends Controller
             'millan' => $fog && MaddraxiversumAtlas::Millan->available(),
             'zueri' => $fog && ($fog->allows('suizza') || $context['canRevealWorld']) && MaddraxiversumAtlas::Zueri->available(),
             'personalZueri' => $fog?->allows('suizza'),
+            'coellen' => $fog && ($fog->allows('doyzland') || $context['canRevealWorld']) && MaddraxiversumAtlas::Coellen->available(),
+            'personalCoellen' => $fog?->allows('doyzland'),
             'review' => $review,
             'reviewQuery' => $review === null ? '' : '?'.http_build_query(['review' => $request->query('review')]),
             'places' => $fog ? (new MaddraxiversumPlaces($fog))->catalog($context['canRevealWorld']) : [],
@@ -237,6 +239,8 @@ class MaddraxiversumController extends Controller
             'panorama' => 'panorama.webp',
             'gruft' => 'art/vault.webp',
             'see' => 'art/lake.webp',
+            'saal' => $atlas === MaddraxiversumAtlas::Coellen ? 'art/hall.webp' : abort(404),
+            'ring' => $atlas === MaddraxiversumAtlas::Coellen ? 'ring.webp' : abort(404),
             'vorschau' => 'teaser.webp',
             default => abort(404),
         });

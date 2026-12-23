@@ -1,7 +1,8 @@
 import millan from '../maps/maddraxiversum/millan/bounds.json';
 import zueri from '../maps/maddraxiversum/zueri/bounds.json';
+import coellen from '../maps/maddraxiversum/coellen/bounds.json';
 
-export const grids = { millan, zueri };
+export const grids = { millan, zueri, coellen };
 
 export function atlasUrl(root, city, fog) {
     if (!city) return null;

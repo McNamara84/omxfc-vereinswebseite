@@ -40,6 +40,56 @@ beforeEach(function (): void {
     Config::set('app.testing_minimal_layout', true);
 });
 
+test('Coellen uses Doyzland permissions for its catalog, section, historical ring and native tiles', function (): void {
+    $base = '/maddraxiversum/karte/ittalya/coellen/';
+    $world = '/maddraxiversum/karte/welt/coellen/';
+    $assets = ['katalog', 'uebersicht', 'panorama', 'ring', 'saal', '13/4254/2744', '18/136138/87831'];
+    $this->actingAs($this->unlockedMapMember(['suizza']));
+    $this->get('/maddraxiversum')->assertDontSee('data-coellen-url');
+    foreach ($assets as $asset) {
+        $this->get($base.$asset)->assertForbidden();
+    }
+
+    $this->actingAs($this->unlockedMapMember(['doyzland']));
+    $this->get('/maddraxiversum')->assertSee('data-coellen-url')->assertDontSee('data-world-coellen-url');
+    $this->get($world.'saal')->assertForbidden();
+    $catalog = $this->getJson($base.'katalog')->assertOk()->assertJsonCount(30, 'places')
+        ->assertJsonCount(4, 'events')->assertJsonCount(3, 'stations')->assertJsonPath('wall.id', '35');
+    $fog = new MaddraxiversumFog(['doyzland']);
+    $catalog->assertJsonStructure(['places' => ['*' => ['title', 'zoom', 'points']]]);
+    /** @var list<array{title: string, zoom: int, points: list<array{float, float}>}> $places */
+    $places = $catalog->json('places');
+    foreach ($places as $place) {
+        foreach ($place['points'] as [$lng, $lat]) {
+            expect(MaddraxiversumAtlas::validPosition($lat, $lng, $place['zoom'], $fog))->toBeTrue($place['title']);
+        }
+    }
+    foreach (array_slice($assets, 1) as $asset) {
+        $this->get($base.$asset)->assertOk()->assertHeader('Content-Type', 'image/webp');
+    }
+    $this->get($base.'gruft')->assertNotFound();
+    $this->get('/maddraxiversum/karte/ittalya/millan/saal')->assertNotFound();
+    $this->get($base.'18/136500/87831')->assertNotFound();
+    expect(MaddraxiversumAtlas::Coellen->nativeZoom(18, 136138, 87831))->toBe(18)
+        ->and(MaddraxiversumAtlas::Coellen->nativeZoom(18, 136086, 87831))->toBe(13)
+        ->and(MaddraxiversumAtlas::validPosition(50.801389, 7.204444, 16, $fog))->toBeFalse();
+});
+
+test('Coellen feedback cannot unlock the atlas or cross layers', function (): void {
+    $position = ['lat' => 50.938056, 'lng' => 6.956944, 'zoom' => 18, 'fog' => true];
+    $this->actingAs($this->unlockedMapMember([]));
+    $this->postJson('/maddraxiversum/feedback', $position + ['message' => 'Bitte den Dom prüfen.'])
+        ->assertJsonValidationErrors('zoom');
+    $this->actingAs($this->actingMember('Vorstand'));
+    $link = app(MapFeedbackLink::class);
+    $this->get($link->url($position))->assertOk()->assertDontSee('data-coellen-url');
+    $url = $link->url($position, ['doyzland']);
+    $query = '?'.parse_url($url, PHP_URL_QUERY);
+    $this->get($url)->assertOk()->assertSee('data-coellen-url');
+    $this->get('/maddraxiversum/karte/ittalya/coellen/ring'.$query)->assertOk();
+    $this->get('/maddraxiversum/karte/welt/coellen/katalog'.$query)->assertForbidden();
+});
+
 test('Züri protects every plate and detail tile with the existing Suizza purchase', function (): void {
     $base = '/maddraxiversum/karte/ittalya/zueri/';
     $world = '/maddraxiversum/karte/welt/zueri/';

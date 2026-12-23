@@ -35,6 +35,13 @@ export function historicalWays(map, catalog, select) {
     return group;
 }
 
+const plates = {
+    gruft: ['Goldene Gruft', 'Rekonstruktion nach MX 8 · 2516', 'Schnitt durch den Hügel vom Stahltor bis zum Goldsaal'],
+    see: ['Der ganze Zürisee', 'Kantoyn Züri · 2556', 'Der Zürisee von der Limmat im Nordwesten bis zur Steppe im Südosten'],
+    saal: ['Kronleuchtersaal', '12 · Schematischer Schnitt · MX 594', 'Leuchter unter einem Klinkergewölbe über drei Kanalöffnungen'],
+    ring: ['Die Dornenhecke', '35 · Coellen-Welt · 2549', 'Die frühere Hecke rund um Coellen mit der Einbuchtung an der Siegburger Feste'],
+};
+
 // The plate stays outside Leaflet. Closing it restores focus without moving the map.
 export function mountPlate(dialog, signal) {
     const find = selector => dialog.querySelector(selector);
@@ -58,19 +65,22 @@ export function mountPlate(dialog, signal) {
     signal.addEventListener('abort', close, { once: true });
     image.addEventListener('error', () => { image.hidden = true; spots.hidden = true; }, { signal });
 
-    function open(vault, data, url, choose) {
-        const targets = vault ? data.stations : data.overview;
-        dialog.classList.toggle('is-lake', !vault);
+    function open(kind, data, url, choose) {
+        const section = kind === 'gruft' || kind === 'saal';
+        const targets = section ? data.stations : data.overview;
+        const [title, subtitle, alt] = plates[kind];
+        dialog.classList.toggle('is-lake', kind === 'see');
+        dialog.dataset.plate = kind;
         image.hidden = spots.hidden = false;
-        image.src = url.replace('__asset__', vault ? 'gruft' : 'see');
-        image.alt = vault ? 'Schnitt durch den Hügel vom Stahltor bis zum Goldsaal' : 'Der Zürisee von der Limmat im Nordwesten bis zur Steppe im Südosten';
-        find('small').textContent = vault ? 'Rekonstruktion nach MX 8 · 2516' : 'Kantoyn Züri · 2556';
-        find('h2').textContent = vault ? 'Goldene Gruft' : 'Der ganze Zürisee';
-        back.textContent = vault ? 'Zurück zur Gruft' : 'Zurück zur Karte';
-        description.hidden = !vault;
+        image.src = url.replace('__asset__', kind);
+        image.alt = alt;
+        find('small').textContent = subtitle;
+        find('h2').textContent = title;
+        back.textContent = kind === 'gruft' ? 'Zurück zur Gruft' : 'Zurück zur Karte';
+        description.hidden = !section;
         const select = i => {
             const item = targets[i];
-            if (!vault) {
+            if (!section) {
                 close();
                 choose(item.id);
                 return;
@@ -82,22 +92,23 @@ export function mountPlate(dialog, signal) {
             find('p').textContent = item.body;
         };
         targets.forEach((item, i) => {
-            const title = vault ? item.title : data.places.find(p => p.id === item.id).short;
+            const place = section ? item : data.places.find(p => p.id === item.id);
+            const label = place.short ?? place.title;
             for (const list of [spots, choices]) {
                 const b = document.createElement('button');
                 b.type = 'button';
                 if (list === spots) {
-                    b.textContent = vault ? String(i + 1) : item.id;
-                    b.setAttribute('aria-label', b.textContent + ' ' + title);
+                    b.textContent = section ? String(i + 1) : item.id;
+                    b.setAttribute('aria-label', b.textContent + ' ' + label);
                     // Keep the entire 44px hit area on the image even on narrow phones.
                     b.style.left = `clamp(22px, ${item.x}%, 100% - 22px)`;
                     b.style.top = (item.y ?? 78) + '%';
-                } else b.textContent = title;
+                } else b.textContent = label;
                 b.addEventListener('click', () => select(i));
                 list.append(b);
             }
         });
-        if (vault) select(0);
+        if (section) select(0);
         dialog.showModal();
         dialog.scrollTop = 0;
     }
