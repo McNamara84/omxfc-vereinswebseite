@@ -388,7 +388,11 @@
     overflow: auto;
     overscroll-behavior: contain;
 }
-.atlas-plate.is-lake { margin: auto; width: min(1040px, 96vw, 112dvh); }
+.atlas-plate.is-lake {
+    margin: auto;
+    /* Fit the 3:2 lake plate between the header, shortcuts and return button. */
+    width: min(1040px, 96vw, max(540px, calc((94dvh - 240px) * 1.5)));
+}
 .atlas-plate::backdrop { background: #041c2938; }
 .atlas-plate header { display: flex; align-items: center; justify-content: space-between; padding: 18px 24px; }
 .atlas-plate h2, .atlas-plate h3 { font: 600 30px/1.2 "Source Serif 4", Georgia, serif; }
@@ -415,6 +419,7 @@
 .atlas-drawing button:is([aria-pressed=true], :hover) { background: var(--gold); border-color: var(--sea); color: var(--sea); }
 .atlas-choices { display: flex; flex-wrap: wrap; margin: 14px 20px; gap: 4px; }
 .atlas-choices button { flex: 1 1 auto; color: var(--teal); }
+.is-lake .atlas-choices button { padding-inline: 5px; font-size: clamp(13px, 2dvh, 16px); }
 .atlas-choices button:is([aria-pressed=true], :hover) { color: var(--gold); background: var(--sea); }
 .atlas-description { margin: 18px 24px; font-size: 18px; min-height: 100px; }
 @media (max-width: 900px) {

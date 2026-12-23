@@ -89,7 +89,8 @@ export function mountPlate(dialog, signal) {
                 if (list === spots) {
                     b.textContent = vault ? String(i + 1) : item.id;
                     b.setAttribute('aria-label', b.textContent + ' ' + title);
-                    b.style.left = item.x + '%';
+                    // Keep the entire 44px hit area on the image even on narrow phones.
+                    b.style.left = `clamp(22px, ${item.x}%, 100% - 22px)`;
                     b.style.top = (item.y ?? 78) + '%';
                 } else b.textContent = title;
                 b.addEventListener('click', () => select(i));
