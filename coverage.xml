@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<coverage generated="1798004640">
-  <project timestamp="1798004640">
+<coverage generated="1798010958">
+  <project timestamp="1798010958">
     <package name="App\Actions\Fanfiction">
       <file name="/home/runner/work/omxfc-vereinswebseite/omxfc-vereinswebseite/app/Actions/Fanfiction/PublishFanfiction.php">
         <class name="App\Actions\Fanfiction\PublishFanfiction" namespace="App\Actions\Fanfiction">
@@ -6168,15 +6168,15 @@
         <line num="161" type="stmt" count="18"/>
         <line num="162" type="stmt" count="18"/>
         <line num="164" type="stmt" count="18"/>
-        <line num="165" type="stmt" count="12"/>
-        <line num="166" type="stmt" count="12"/>
-        <line num="167" type="stmt" count="12"/>
-        <line num="168" type="stmt" count="12"/>
-        <line num="169" type="stmt" count="12"/>
-        <line num="170" type="stmt" count="12"/>
-        <line num="171" type="stmt" count="12"/>
-        <line num="172" type="stmt" count="12"/>
-        <line num="174" type="stmt" count="12"/>
+        <line num="165" type="stmt" count="4"/>
+        <line num="166" type="stmt" count="4"/>
+        <line num="167" type="stmt" count="4"/>
+        <line num="168" type="stmt" count="4"/>
+        <line num="169" type="stmt" count="4"/>
+        <line num="170" type="stmt" count="4"/>
+        <line num="171" type="stmt" count="4"/>
+        <line num="172" type="stmt" count="4"/>
+        <line num="174" type="stmt" count="4"/>
         <line num="175" type="stmt" count="1"/>
         <line num="176" type="stmt" count="1"/>
         <line num="177" type="stmt" count="1"/>
@@ -6187,15 +6187,15 @@
         <line num="186" type="stmt" count="18"/>
         <line num="187" type="stmt" count="18"/>
         <line num="189" type="stmt" count="18"/>
-        <line num="190" type="stmt" count="15"/>
-        <line num="191" type="stmt" count="15"/>
-        <line num="192" type="stmt" count="15"/>
-        <line num="193" type="stmt" count="15"/>
-        <line num="194" type="stmt" count="15"/>
-        <line num="195" type="stmt" count="15"/>
-        <line num="196" type="stmt" count="15"/>
-        <line num="197" type="stmt" count="15"/>
-        <line num="199" type="stmt" count="15"/>
+        <line num="190" type="stmt" count="6"/>
+        <line num="191" type="stmt" count="6"/>
+        <line num="192" type="stmt" count="6"/>
+        <line num="193" type="stmt" count="6"/>
+        <line num="194" type="stmt" count="6"/>
+        <line num="195" type="stmt" count="6"/>
+        <line num="196" type="stmt" count="6"/>
+        <line num="197" type="stmt" count="6"/>
+        <line num="199" type="stmt" count="6"/>
         <line num="200" type="stmt" count="1"/>
         <line num="201" type="stmt" count="1"/>
         <line num="202" type="stmt" count="1"/>
@@ -7541,8 +7541,8 @@
         <line num="213" type="stmt" count="0"/>
         <line num="220" type="method" name="getMimeType" visibility="private" complexity="5" crap="5" count="2"/>
         <line num="222" type="stmt" count="2"/>
-        <line num="223" type="stmt" count="1"/>
-        <line num="224" type="stmt" count="2"/>
+        <line num="223" type="stmt" count="2"/>
+        <line num="224" type="stmt" count="1"/>
         <line num="225" type="stmt" count="1"/>
         <line num="226" type="stmt" count="2"/>
         <metrics loc="230" ncloc="194" classes="1" methods="12" coveredmethods="4" conditionals="0" coveredconditionals="0" statements="97" coveredstatements="26" elements="109" coveredelements="30"/>
@@ -8484,7 +8484,7 @@
         <class name="App\Http\Middleware\TrackWebsiteFeedbackSession" namespace="App\Http\Middleware">
           <metrics complexity="4" methods="2" coveredmethods="2" conditionals="0" coveredconditionals="0" statements="5" coveredstatements="5" elements="7" coveredelements="7"/>
         </class>
-        <line num="13" type="method" name="__construct" visibility="public" complexity="1" crap="1" count="1615"/>
+        <line num="13" type="method" name="__construct" visibility="public" complexity="1" crap="1" count="1590"/>
         <line num="18" type="method" name="handle" visibility="public" complexity="3" crap="3" count="1590"/>
         <line num="20" type="stmt" count="1590"/>
         <line num="22" type="stmt" count="1590"/>
@@ -9043,35 +9043,35 @@
         <class name="App\Jobs\GeocodeUser" namespace="App\Jobs">
           <metrics complexity="8" methods="3" coveredmethods="2" conditionals="0" coveredconditionals="0" statements="27" coveredstatements="26" elements="30" coveredelements="28"/>
         </class>
-        <line num="21" type="method" name="__construct" visibility="public" complexity="1" crap="1" count="2748"/>
-        <line num="24" type="stmt" count="2748"/>
-        <line num="26" type="method" name="handle" visibility="public" complexity="3" crap="3" count="2747"/>
-        <line num="28" type="stmt" count="2747"/>
+        <line num="21" type="method" name="__construct" visibility="public" complexity="1" crap="1" count="2747"/>
+        <line num="24" type="stmt" count="2747"/>
+        <line num="26" type="method" name="handle" visibility="public" complexity="3" crap="3" count="2746"/>
+        <line num="28" type="stmt" count="2746"/>
         <line num="29" type="stmt" count="2"/>
-        <line num="32" type="stmt" count="2745"/>
-        <line num="34" type="stmt" count="2745"/>
-        <line num="35" type="stmt" count="2745"/>
-        <line num="36" type="stmt" count="2745"/>
-        <line num="37" type="stmt" count="2745"/>
-        <line num="41" type="method" name="getCoordinatesForPostalCode" visibility="private" complexity="4" crap="4.00" count="2745"/>
-        <line num="43" type="stmt" count="2745"/>
-        <line num="45" type="stmt" count="2745"/>
+        <line num="32" type="stmt" count="2744"/>
+        <line num="34" type="stmt" count="2744"/>
+        <line num="35" type="stmt" count="2744"/>
+        <line num="36" type="stmt" count="2744"/>
+        <line num="37" type="stmt" count="2744"/>
+        <line num="41" type="method" name="getCoordinatesForPostalCode" visibility="private" complexity="4" crap="4.00" count="2744"/>
+        <line num="43" type="stmt" count="2744"/>
+        <line num="45" type="stmt" count="2744"/>
         <line num="46" type="stmt" count="269"/>
-        <line num="49" type="stmt" count="2745"/>
-        <line num="50" type="stmt" count="2745"/>
-        <line num="51" type="stmt" count="2745"/>
-        <line num="52" type="stmt" count="2745"/>
-        <line num="53" type="stmt" count="2745"/>
-        <line num="54" type="stmt" count="2745"/>
-        <line num="55" type="stmt" count="2745"/>
-        <line num="57" type="stmt" count="2745"/>
-        <line num="58" type="stmt" count="2745"/>
-        <line num="59" type="stmt" count="2745"/>
-        <line num="60" type="stmt" count="2745"/>
-        <line num="61" type="stmt" count="2745"/>
-        <line num="62" type="stmt" count="2745"/>
-        <line num="64" type="stmt" count="2745"/>
-        <line num="66" type="stmt" count="2745"/>
+        <line num="49" type="stmt" count="2744"/>
+        <line num="50" type="stmt" count="2744"/>
+        <line num="51" type="stmt" count="2744"/>
+        <line num="52" type="stmt" count="2744"/>
+        <line num="53" type="stmt" count="2744"/>
+        <line num="54" type="stmt" count="2744"/>
+        <line num="55" type="stmt" count="2744"/>
+        <line num="57" type="stmt" count="2744"/>
+        <line num="58" type="stmt" count="2744"/>
+        <line num="59" type="stmt" count="2744"/>
+        <line num="60" type="stmt" count="2744"/>
+        <line num="61" type="stmt" count="2744"/>
+        <line num="62" type="stmt" count="2744"/>
+        <line num="64" type="stmt" count="2744"/>
+        <line num="66" type="stmt" count="2744"/>
         <line num="69" type="stmt" count="0"/>
         <metrics loc="72" ncloc="71" classes="1" methods="3" coveredmethods="2" conditionals="0" coveredconditionals="0" statements="27" coveredstatements="26" elements="30" coveredelements="28"/>
       </file>
@@ -10105,9 +10105,9 @@
         <class name="App\Livewire\DashboardActivityFeed" namespace="App\Livewire">
           <metrics complexity="9" methods="8" coveredmethods="7" conditionals="0" coveredconditionals="0" statements="28" coveredstatements="27" elements="36" coveredelements="34"/>
         </class>
-        <line num="25" type="method" name="mount" visibility="public" complexity="1" crap="1" count="43"/>
-        <line num="27" type="stmt" count="43"/>
-        <line num="28" type="stmt" count="43"/>
+        <line num="25" type="method" name="mount" visibility="public" complexity="1" crap="1" count="42"/>
+        <line num="27" type="stmt" count="42"/>
+        <line num="28" type="stmt" count="42"/>
         <line num="31" type="method" name="selectFilter" visibility="public" complexity="1" crap="1" count="2"/>
         <line num="33" type="stmt" count="2"/>
         <line num="34" type="stmt" count="2"/>
@@ -10118,29 +10118,29 @@
         <line num="44" type="stmt" count="3"/>
         <line num="45" type="stmt" count="3"/>
         <line num="46" type="stmt" count="3"/>
-        <line num="53" type="method" name="activities" visibility="public" complexity="1" crap="1" count="43"/>
-        <line num="55" type="stmt" count="43"/>
-        <line num="56" type="stmt" count="43"/>
-        <line num="58" type="stmt" count="43"/>
-        <line num="60" type="stmt" count="43"/>
-        <line num="63" type="method" name="render" visibility="public" complexity="1" crap="1" count="43"/>
-        <line num="65" type="stmt" count="43"/>
-        <line num="66" type="stmt" count="43"/>
-        <line num="67" type="stmt" count="43"/>
-        <line num="70" type="method" name="placeholder" visibility="public" complexity="1" crap="1" count="89"/>
-        <line num="72" type="stmt" count="89"/>
-        <line num="75" type="method" name="resetFeed" visibility="private" complexity="1" crap="1" count="43"/>
-        <line num="77" type="stmt" count="43"/>
-        <line num="78" type="stmt" count="43"/>
-        <line num="79" type="stmt" count="43"/>
-        <line num="80" type="stmt" count="43"/>
-        <line num="81" type="stmt" count="43"/>
-        <line num="84" type="method" name="loadPage" visibility="private" complexity="1" crap="1" count="43"/>
-        <line num="86" type="stmt" count="43"/>
-        <line num="87" type="stmt" count="43"/>
-        <line num="88" type="stmt" count="43"/>
-        <line num="89" type="stmt" count="43"/>
-        <line num="90" type="stmt" count="43"/>
+        <line num="53" type="method" name="activities" visibility="public" complexity="1" crap="1" count="42"/>
+        <line num="55" type="stmt" count="42"/>
+        <line num="56" type="stmt" count="42"/>
+        <line num="58" type="stmt" count="42"/>
+        <line num="60" type="stmt" count="42"/>
+        <line num="63" type="method" name="render" visibility="public" complexity="1" crap="1" count="42"/>
+        <line num="65" type="stmt" count="42"/>
+        <line num="66" type="stmt" count="42"/>
+        <line num="67" type="stmt" count="42"/>
+        <line num="70" type="method" name="placeholder" visibility="public" complexity="1" crap="1" count="90"/>
+        <line num="72" type="stmt" count="90"/>
+        <line num="75" type="method" name="resetFeed" visibility="private" complexity="1" crap="1" count="42"/>
+        <line num="77" type="stmt" count="42"/>
+        <line num="78" type="stmt" count="42"/>
+        <line num="79" type="stmt" count="42"/>
+        <line num="80" type="stmt" count="42"/>
+        <line num="81" type="stmt" count="42"/>
+        <line num="84" type="method" name="loadPage" visibility="private" complexity="1" crap="1" count="42"/>
+        <line num="86" type="stmt" count="42"/>
+        <line num="87" type="stmt" count="42"/>
+        <line num="88" type="stmt" count="42"/>
+        <line num="89" type="stmt" count="42"/>
+        <line num="90" type="stmt" count="42"/>
         <metrics loc="93" ncloc="89" classes="1" methods="8" coveredmethods="7" conditionals="0" coveredconditionals="0" statements="28" coveredstatements="27" elements="36" coveredelements="34"/>
       </file>
       <file name="/home/runner/work/omxfc-vereinswebseite/omxfc-vereinswebseite/app/Livewire/FanfictionCreate.php">
@@ -10247,16 +10247,16 @@
         <line num="59" type="stmt" count="7"/>
         <line num="63" type="method" name="fanfiction" visibility="public" complexity="1" crap="1" count="7"/>
         <line num="65" type="stmt" count="7"/>
-        <line num="69" type="method" name="members" visibility="public" complexity="1" crap="1" count="6"/>
-        <line num="71" type="stmt" count="6"/>
-        <line num="73" type="stmt" count="6"/>
-        <line num="74" type="stmt" count="6"/>
-        <line num="75" type="stmt" count="6"/>
-        <line num="79" type="method" name="memberOptions" visibility="public" complexity="1" crap="1" count="6"/>
-        <line num="81" type="stmt" count="6"/>
-        <line num="82" type="stmt" count="6"/>
-        <line num="83" type="stmt" count="6"/>
-        <line num="84" type="stmt" count="6"/>
+        <line num="69" type="method" name="members" visibility="public" complexity="1" crap="1" count="5"/>
+        <line num="71" type="stmt" count="5"/>
+        <line num="73" type="stmt" count="5"/>
+        <line num="74" type="stmt" count="5"/>
+        <line num="75" type="stmt" count="5"/>
+        <line num="79" type="method" name="memberOptions" visibility="public" complexity="1" crap="1" count="5"/>
+        <line num="81" type="stmt" count="5"/>
+        <line num="82" type="stmt" count="5"/>
+        <line num="83" type="stmt" count="5"/>
+        <line num="84" type="stmt" count="5"/>
         <line num="87" type="method" name="updatedUserId" visibility="public" complexity="4" crap="20" count="0"/>
         <line num="89" type="stmt" count="0"/>
         <line num="90" type="stmt" count="0"/>
@@ -15269,12 +15269,12 @@
         <class name="App\Models\BaxxEarningRule" namespace="App\Models">
           <metrics complexity="13" methods="10" coveredmethods="8" conditionals="0" coveredconditionals="0" statements="38" coveredstatements="33" elements="48" coveredelements="41"/>
         </class>
-        <line num="27" type="method" name="casts" visibility="protected" complexity="1" crap="1" count="526"/>
-        <line num="29" type="stmt" count="526"/>
-        <line num="30" type="stmt" count="526"/>
-        <line num="31" type="stmt" count="526"/>
-        <line num="32" type="stmt" count="526"/>
-        <line num="33" type="stmt" count="526"/>
+        <line num="27" type="method" name="casts" visibility="protected" complexity="1" crap="1" count="525"/>
+        <line num="29" type="stmt" count="525"/>
+        <line num="30" type="stmt" count="525"/>
+        <line num="31" type="stmt" count="525"/>
+        <line num="32" type="stmt" count="525"/>
+        <line num="33" type="stmt" count="525"/>
         <line num="36" type="method" name="getActiveRuleFor" visibility="public" complexity="2" crap="2" count="16"/>
         <line num="38" type="stmt" count="16"/>
         <line num="39" type="stmt" count="16"/>
@@ -15296,27 +15296,27 @@
         <line num="73" type="stmt" count="15"/>
         <line num="76" type="method" name="getEveryCountFor" visibility="public" complexity="1" crap="1" count="3"/>
         <line num="78" type="stmt" count="3"/>
-        <line num="84" type="method" name="clearCache" visibility="public" complexity="3" crap="4.68" count="97"/>
-        <line num="86" type="stmt" count="97"/>
-        <line num="87" type="stmt" count="97"/>
-        <line num="88" type="stmt" count="97"/>
+        <line num="84" type="method" name="clearCache" visibility="public" complexity="3" crap="4.68" count="96"/>
+        <line num="86" type="stmt" count="96"/>
+        <line num="87" type="stmt" count="96"/>
+        <line num="88" type="stmt" count="96"/>
         <line num="90" type="stmt" count="0"/>
         <line num="91" type="stmt" count="0"/>
         <line num="92" type="stmt" count="0"/>
         <line num="93" type="stmt" count="0"/>
-        <line num="98" type="method" name="cacheKey" visibility="private" complexity="1" crap="1" count="112"/>
-        <line num="100" type="stmt" count="112"/>
-        <line num="103" type="method" name="legacyCacheKey" visibility="private" complexity="1" crap="1" count="112"/>
-        <line num="105" type="stmt" count="112"/>
+        <line num="98" type="method" name="cacheKey" visibility="private" complexity="1" crap="1" count="111"/>
+        <line num="100" type="stmt" count="111"/>
+        <line num="103" type="method" name="legacyCacheKey" visibility="private" complexity="1" crap="1" count="111"/>
+        <line num="105" type="stmt" count="111"/>
         <line num="108" type="method" name="maddraxikonRewardEvents" visibility="public" complexity="1" crap="1" count="1"/>
         <line num="110" type="stmt" count="1"/>
-        <line num="113" type="method" name="booted" visibility="protected" complexity="1" crap="1.00" count="526"/>
-        <line num="115" type="stmt" count="526"/>
-        <line num="116" type="stmt" count="97"/>
-        <line num="117" type="stmt" count="526"/>
-        <line num="119" type="stmt" count="526"/>
+        <line num="113" type="method" name="booted" visibility="protected" complexity="1" crap="1.00" count="525"/>
+        <line num="115" type="stmt" count="525"/>
+        <line num="116" type="stmt" count="96"/>
+        <line num="117" type="stmt" count="525"/>
+        <line num="119" type="stmt" count="525"/>
         <line num="120" type="stmt" count="0"/>
-        <line num="121" type="stmt" count="526"/>
+        <line num="121" type="stmt" count="525"/>
         <metrics loc="124" ncloc="113" classes="1" methods="10" coveredmethods="8" conditionals="0" coveredconditionals="0" statements="38" coveredstatements="33" elements="48" coveredelements="41"/>
       </file>
       <file name="/home/runner/work/omxfc-vereinswebseite/omxfc-vereinswebseite/app/Models/Book.php">
@@ -15482,7 +15482,7 @@
         <line num="99" type="stmt" count="14"/>
         <line num="100" type="stmt" count="1"/>
         <line num="103" type="stmt" count="13"/>
-        <line num="104" type="stmt" count="1"/>
+        <line num="104" type="stmt" count="4"/>
         <line num="107" type="stmt" count="12"/>
         <metrics loc="110" ncloc="95" classes="1" methods="7" coveredmethods="7" conditionals="0" coveredconditionals="0" statements="27" coveredstatements="27" elements="34" coveredelements="34"/>
       </file>
@@ -15504,8 +15504,8 @@
         <line num="112" type="stmt" count="4"/>
         <line num="115" type="method" name="memberAuthorDisplayName" visibility="public" complexity="2" crap="2" count="17"/>
         <line num="117" type="stmt" count="17"/>
-        <line num="118" type="stmt" count="12"/>
-        <line num="121" type="stmt" count="5"/>
+        <line num="118" type="stmt" count="10"/>
+        <line num="121" type="stmt" count="7"/>
         <line num="127" type="method" name="comments" visibility="public" complexity="1" crap="1" count="19"/>
         <line num="129" type="stmt" count="19"/>
         <line num="135" type="method" name="scopePublished" visibility="public" complexity="1" crap="1" count="165"/>
@@ -16729,10 +16729,10 @@
         <class name="App\Models\Membership" namespace="App\Models">
           <metrics complexity="1" methods="1" coveredmethods="1" conditionals="0" coveredconditionals="0" statements="3" coveredstatements="3" elements="4" coveredelements="4"/>
         </class>
-        <line num="26" type="method" name="booted" visibility="protected" complexity="1" crap="1" count="2626"/>
-        <line num="28" type="stmt" count="2626"/>
-        <line num="29" type="stmt" count="2626"/>
-        <line num="30" type="stmt" count="2626"/>
+        <line num="26" type="method" name="booted" visibility="protected" complexity="1" crap="1" count="2625"/>
+        <line num="28" type="stmt" count="2625"/>
+        <line num="29" type="stmt" count="2625"/>
+        <line num="30" type="stmt" count="2625"/>
         <metrics loc="33" ncloc="21" classes="1" methods="1" coveredmethods="1" conditionals="0" coveredconditionals="0" statements="3" coveredstatements="3" elements="4" coveredelements="4"/>
       </file>
       <file name="/home/runner/work/omxfc-vereinswebseite/omxfc-vereinswebseite/app/Models/Mission.php">
@@ -16976,8 +16976,8 @@
         <class name="App\Models\Review" namespace="App\Models">
           <metrics complexity="25" methods="6" coveredmethods="5" conditionals="0" coveredconditionals="0" statements="45" coveredstatements="41" elements="51" coveredelements="46"/>
         </class>
-        <line num="46" type="method" name="book" visibility="public" complexity="1" crap="1" count="61"/>
-        <line num="48" type="stmt" count="61"/>
+        <line num="46" type="method" name="book" visibility="public" complexity="1" crap="1" count="55"/>
+        <line num="48" type="stmt" count="55"/>
         <line num="54" type="method" name="user" visibility="public" complexity="1" crap="1" count="26"/>
         <line num="56" type="stmt" count="26"/>
         <line num="62" type="method" name="comments" visibility="public" complexity="1" crap="1" count="76"/>
@@ -17063,22 +17063,22 @@
         <class name="App\Models\Reward" namespace="App\Models">
           <metrics complexity="13" methods="10" coveredmethods="9" conditionals="0" coveredconditionals="0" statements="28" coveredstatements="26" elements="38" coveredelements="35"/>
         </class>
-        <line num="30" type="method" name="casts" visibility="protected" complexity="1" crap="1" count="736"/>
-        <line num="32" type="stmt" count="736"/>
-        <line num="33" type="stmt" count="736"/>
-        <line num="34" type="stmt" count="736"/>
-        <line num="35" type="stmt" count="736"/>
-        <line num="36" type="stmt" count="736"/>
-        <line num="39" type="method" name="isActive" visibility="protected" complexity="2" crap="2" count="219"/>
-        <line num="41" type="stmt" count="219"/>
-        <line num="42" type="stmt" count="218"/>
-        <line num="45" type="stmt" count="218"/>
+        <line num="30" type="method" name="casts" visibility="protected" complexity="1" crap="1" count="734"/>
+        <line num="32" type="stmt" count="734"/>
+        <line num="33" type="stmt" count="734"/>
+        <line num="34" type="stmt" count="734"/>
+        <line num="35" type="stmt" count="734"/>
+        <line num="36" type="stmt" count="734"/>
+        <line num="39" type="method" name="isActive" visibility="protected" complexity="2" crap="2" count="216"/>
+        <line num="41" type="stmt" count="216"/>
+        <line num="42" type="stmt" count="216"/>
+        <line num="45" type="stmt" count="216"/>
         <line num="46" type="stmt" count="26"/>
-        <line num="49" type="stmt" count="218"/>
-        <line num="50" type="stmt" count="219"/>
-        <line num="53" type="method" name="booted" visibility="protected" complexity="3" crap="3.07" count="736"/>
-        <line num="55" type="stmt" count="736"/>
-        <line num="56" type="stmt" count="195"/>
+        <line num="49" type="stmt" count="216"/>
+        <line num="50" type="stmt" count="216"/>
+        <line num="53" type="method" name="booted" visibility="protected" complexity="3" crap="3.07" count="734"/>
+        <line num="55" type="stmt" count="734"/>
+        <line num="56" type="stmt" count="193"/>
         <line num="57" type="stmt" count="3"/>
         <line num="58" type="stmt" count="3"/>
         <line num="59" type="stmt" count="3"/>
@@ -17086,7 +17086,7 @@
         <line num="62" type="stmt" count="0"/>
         <line num="63" type="stmt" count="0"/>
         <line num="66" type="stmt" count="3"/>
-        <line num="68" type="stmt" count="736"/>
+        <line num="68" type="stmt" count="734"/>
         <line num="74" type="method" name="download" visibility="public" complexity="1" crap="1" count="45"/>
         <line num="76" type="stmt" count="45"/>
         <line num="82" type="method" name="threeDModel" visibility="public" complexity="1" crap="1" count="43"/>
@@ -17602,10 +17602,10 @@
         <class name="App\Models\Team" namespace="App\Models">
           <metrics complexity="24" methods="8" coveredmethods="5" conditionals="0" coveredconditionals="0" statements="59" coveredstatements="52" elements="67" coveredelements="57"/>
         </class>
-        <line num="76" type="method" name="casts" visibility="protected" complexity="1" crap="1" count="2820"/>
-        <line num="78" type="stmt" count="2820"/>
-        <line num="79" type="stmt" count="2820"/>
-        <line num="80" type="stmt" count="2820"/>
+        <line num="76" type="method" name="casts" visibility="protected" complexity="1" crap="1" count="2818"/>
+        <line num="78" type="stmt" count="2818"/>
+        <line num="79" type="stmt" count="2818"/>
+        <line num="80" type="stmt" count="2818"/>
         <line num="86" type="method" name="hasUserWithRole" visibility="public" complexity="1" crap="1" count="1317"/>
         <line num="88" type="stmt" count="1317"/>
         <line num="94" type="method" name="todos" visibility="public" complexity="1" crap="2" count="0"/>
@@ -17618,7 +17618,7 @@
         <line num="125" type="stmt" count="2644"/>
         <line num="126" type="stmt" count="2644"/>
         <line num="127" type="stmt" count="2644"/>
-        <line num="129" type="stmt" count="2319"/>
+        <line num="129" type="stmt" count="2318"/>
         <line num="132" type="stmt" count="2644"/>
         <line num="134" type="stmt" count="2644"/>
         <line num="135" type="stmt" count="0"/>
@@ -17648,27 +17648,27 @@
         <line num="177" type="stmt" count="55"/>
         <line num="179" type="stmt" count="55"/>
         <line num="180" type="stmt" count="55"/>
-        <line num="183" type="method" name="booted" visibility="protected" complexity="8" crap="8" count="2820"/>
-        <line num="185" type="stmt" count="2820"/>
-        <line num="186" type="stmt" count="2820"/>
+        <line num="183" type="method" name="booted" visibility="protected" complexity="8" crap="8" count="2818"/>
+        <line num="185" type="stmt" count="2818"/>
+        <line num="186" type="stmt" count="2818"/>
         <line num="187" type="stmt" count="832"/>
         <line num="188" type="stmt" count="832"/>
-        <line num="189" type="stmt" count="2820"/>
-        <line num="190" type="stmt" count="2820"/>
-        <line num="191" type="stmt" count="2820"/>
-        <line num="192" type="stmt" count="2820"/>
+        <line num="189" type="stmt" count="2818"/>
+        <line num="190" type="stmt" count="2818"/>
+        <line num="191" type="stmt" count="2818"/>
+        <line num="192" type="stmt" count="2818"/>
         <line num="193" type="stmt" count="35"/>
         <line num="194" type="stmt" count="35"/>
         <line num="195" type="stmt" count="32"/>
         <line num="198" type="stmt" count="35"/>
         <line num="199" type="stmt" count="35"/>
         <line num="201" type="stmt" count="8"/>
-        <line num="203" type="stmt" count="2820"/>
-        <line num="205" type="stmt" count="2820"/>
+        <line num="203" type="stmt" count="2818"/>
+        <line num="205" type="stmt" count="2818"/>
         <line num="206" type="stmt" count="16"/>
         <line num="207" type="stmt" count="16"/>
         <line num="208" type="stmt" count="12"/>
-        <line num="210" type="stmt" count="2820"/>
+        <line num="210" type="stmt" count="2818"/>
         <metrics loc="213" ncloc="167" classes="1" methods="8" coveredmethods="5" conditionals="0" coveredconditionals="0" statements="59" coveredstatements="52" elements="67" coveredelements="57"/>
       </file>
       <file name="/home/runner/work/omxfc-vereinswebseite/omxfc-vereinswebseite/app/Models/TeamInvitation.php">
@@ -17690,8 +17690,8 @@
         <line num="47" type="method" name="getFileSizeFormattedAttribute" visibility="public" complexity="2" crap="2" count="14"/>
         <line num="49" type="stmt" count="14"/>
         <line num="51" type="stmt" count="14"/>
-        <line num="52" type="stmt" count="13"/>
-        <line num="55" type="stmt" count="1"/>
+        <line num="52" type="stmt" count="12"/>
+        <line num="55" type="stmt" count="2"/>
         <line num="58" type="method" name="getThumbnailUrlAttribute" visibility="public" complexity="2" crap="2.15" count="3"/>
         <line num="60" type="stmt" count="3"/>
         <line num="61" type="stmt" count="0"/>
@@ -17830,23 +17830,23 @@
         <line num="157" type="stmt" count="2830"/>
         <line num="158" type="stmt" count="2830"/>
         <line num="159" type="stmt" count="2830"/>
-        <line num="162" type="method" name="booted" visibility="protected" complexity="10" crap="10.04" count="2824"/>
-        <line num="164" type="stmt" count="2824"/>
-        <line num="165" type="stmt" count="2824"/>
-        <line num="166" type="stmt" count="2791"/>
-        <line num="167" type="stmt" count="2791"/>
-        <line num="168" type="stmt" count="2824"/>
-        <line num="169" type="stmt" count="2824"/>
-        <line num="170" type="stmt" count="2824"/>
-        <line num="171" type="stmt" count="2792"/>
+        <line num="162" type="method" name="booted" visibility="protected" complexity="10" crap="10.04" count="2823"/>
+        <line num="164" type="stmt" count="2823"/>
+        <line num="165" type="stmt" count="2823"/>
+        <line num="166" type="stmt" count="2790"/>
+        <line num="167" type="stmt" count="2790"/>
+        <line num="168" type="stmt" count="2823"/>
+        <line num="169" type="stmt" count="2823"/>
+        <line num="170" type="stmt" count="2823"/>
+        <line num="171" type="stmt" count="2791"/>
         <line num="172" type="stmt" count="228"/>
-        <line num="174" type="stmt" count="2792"/>
+        <line num="174" type="stmt" count="2791"/>
         <line num="175" type="stmt" count="0"/>
-        <line num="178" type="stmt" count="2792"/>
-        <line num="179" type="stmt" count="2792"/>
-        <line num="180" type="stmt" count="2756"/>
-        <line num="182" type="stmt" count="2824"/>
-        <line num="184" type="stmt" count="2824"/>
+        <line num="178" type="stmt" count="2791"/>
+        <line num="179" type="stmt" count="2791"/>
+        <line num="180" type="stmt" count="2755"/>
+        <line num="182" type="stmt" count="2823"/>
+        <line num="184" type="stmt" count="2823"/>
         <line num="185" type="stmt" count="13"/>
         <line num="186" type="stmt" count="13"/>
         <line num="187" type="stmt" count="13"/>
@@ -17858,16 +17858,16 @@
         <line num="196" type="stmt" count="13"/>
         <line num="198" type="stmt" count="13"/>
         <line num="199" type="stmt" count="2"/>
-        <line num="201" type="stmt" count="2824"/>
-        <line num="204" type="method" name="hasGeocodeColumns" visibility="private" complexity="1" crap="1" count="2792"/>
-        <line num="206" type="stmt" count="2792"/>
-        <line num="207" type="stmt" count="2792"/>
-        <line num="208" type="stmt" count="2792"/>
-        <line num="209" type="stmt" count="2792"/>
-        <line num="210" type="stmt" count="2792"/>
-        <line num="211" type="stmt" count="2792"/>
-        <line num="213" type="stmt" count="2792"/>
-        <line num="214" type="stmt" count="2792"/>
+        <line num="201" type="stmt" count="2823"/>
+        <line num="204" type="method" name="hasGeocodeColumns" visibility="private" complexity="1" crap="1" count="2791"/>
+        <line num="206" type="stmt" count="2791"/>
+        <line num="207" type="stmt" count="2791"/>
+        <line num="208" type="stmt" count="2791"/>
+        <line num="209" type="stmt" count="2791"/>
+        <line num="210" type="stmt" count="2791"/>
+        <line num="211" type="stmt" count="2791"/>
+        <line num="213" type="stmt" count="2791"/>
+        <line num="214" type="stmt" count="2791"/>
         <line num="220" type="method" name="createdTodos" visibility="public" complexity="1" crap="2" count="0"/>
         <line num="222" type="stmt" count="0"/>
         <line num="225" type="method" name="coverRatings" visibility="public" complexity="1" crap="2" count="0"/>
@@ -18518,18 +18518,18 @@
         <line num="110" type="stmt" count="2"/>
         <line num="111" type="stmt" count="4036"/>
         <line num="113" type="stmt" count="4036"/>
-        <line num="114" type="stmt" count="2746"/>
-        <line num="115" type="stmt" count="2746"/>
-        <line num="116" type="stmt" count="2746"/>
-        <line num="117" type="stmt" count="2746"/>
-        <line num="118" type="stmt" count="2746"/>
-        <line num="119" type="stmt" count="2746"/>
-        <line num="120" type="stmt" count="2746"/>
-        <line num="122" type="stmt" count="2746"/>
-        <line num="123" type="stmt" count="2734"/>
-        <line num="126" type="stmt" count="2746"/>
+        <line num="114" type="stmt" count="2745"/>
+        <line num="115" type="stmt" count="2745"/>
+        <line num="116" type="stmt" count="2745"/>
+        <line num="117" type="stmt" count="2745"/>
+        <line num="118" type="stmt" count="2745"/>
+        <line num="119" type="stmt" count="2745"/>
+        <line num="120" type="stmt" count="2745"/>
+        <line num="122" type="stmt" count="2745"/>
+        <line num="123" type="stmt" count="2733"/>
+        <line num="126" type="stmt" count="2745"/>
         <line num="127" type="stmt" count="0"/>
-        <line num="130" type="stmt" count="2746"/>
+        <line num="130" type="stmt" count="2745"/>
         <line num="131" type="stmt" count="4036"/>
         <line num="138" type="stmt" count="4036"/>
         <line num="139" type="stmt" count="0"/>
@@ -19241,8 +19241,8 @@
         <class name="App\Services\FanfictionAccessService" namespace="App\Services">
           <metrics complexity="8" methods="5" coveredmethods="5" conditionals="0" coveredconditionals="0" statements="25" coveredstatements="25" elements="30" coveredelements="30"/>
         </class>
-        <line num="12" type="method" name="__construct" visibility="public" complexity="1" crap="1" count="81"/>
-        <line num="14" type="stmt" count="81"/>
+        <line num="12" type="method" name="__construct" visibility="public" complexity="1" crap="1" count="80"/>
+        <line num="14" type="stmt" count="80"/>
         <line num="16" type="method" name="isOwnContribution" visibility="public" complexity="1" crap="1" count="28"/>
         <line num="18" type="stmt" count="28"/>
         <line num="21" type="method" name="hasUnlocked" visibility="public" complexity="4" crap="4" count="18"/>
@@ -20853,14 +20853,14 @@
         <line num="267" type="stmt" count="0"/>
         <line num="269" type="stmt" count="0"/>
         <line num="272" type="stmt" count="56"/>
-        <line num="274" type="stmt" count="10"/>
-        <line num="275" type="stmt" count="9"/>
-        <line num="276" type="stmt" count="9"/>
-        <line num="278" type="stmt" count="9"/>
+        <line num="274" type="stmt" count="11"/>
+        <line num="275" type="stmt" count="10"/>
+        <line num="276" type="stmt" count="10"/>
+        <line num="278" type="stmt" count="10"/>
         <line num="279" type="stmt" count="1"/>
         <line num="280" type="stmt" count="1"/>
         <line num="283" type="stmt" count="1"/>
-        <line num="284" type="stmt" count="10"/>
+        <line num="284" type="stmt" count="11"/>
         <line num="286" type="stmt" count="0"/>
         <line num="287" type="stmt" count="0"/>
         <line num="288" type="stmt" count="0"/>
@@ -23899,38 +23899,38 @@
         <line num="1423" type="stmt" count="2"/>
         <line num="1424" type="stmt" count="2"/>
         <line num="1429" type="method" name="cultureRequirements" visibility="private" complexity="13" crap="13" count="131"/>
-        <line num="1432" type="stmt" count="131"/>
-        <line num="1433" type="stmt" count="123"/>
-        <line num="1434" type="stmt" count="123"/>
-        <line num="1435" type="stmt" count="123"/>
-        <line num="1436" type="stmt" count="123"/>
-        <line num="1437" type="stmt" count="123"/>
-        <line num="1438" type="stmt" count="123"/>
-        <line num="1439" type="stmt" count="123"/>
-        <line num="1440" type="stmt" count="123"/>
-        <line num="1441" type="stmt" count="44"/>
-        <line num="1442" type="stmt" count="44"/>
-        <line num="1443" type="stmt" count="44"/>
-        <line num="1444" type="stmt" count="44"/>
-        <line num="1445" type="stmt" count="44"/>
-        <line num="1446" type="stmt" count="44"/>
-        <line num="1447" type="stmt" count="44"/>
-        <line num="1448" type="stmt" count="44"/>
-        <line num="1449" type="stmt" count="31"/>
-        <line num="1450" type="stmt" count="31"/>
-        <line num="1451" type="stmt" count="31"/>
-        <line num="1452" type="stmt" count="31"/>
-        <line num="1453" type="stmt" count="31"/>
-        <line num="1454" type="stmt" count="31"/>
-        <line num="1455" type="stmt" count="31"/>
-        <line num="1456" type="stmt" count="31"/>
-        <line num="1457" type="stmt" count="31"/>
-        <line num="1458" type="stmt" count="31"/>
-        <line num="1459" type="stmt" count="31"/>
-        <line num="1460" type="stmt" count="31"/>
-        <line num="1461" type="stmt" count="31"/>
-        <line num="1462" type="stmt" count="31"/>
-        <line num="1463" type="stmt" count="31"/>
+        <line num="1432" type="stmt" count="114"/>
+        <line num="1433" type="stmt" count="122"/>
+        <line num="1434" type="stmt" count="122"/>
+        <line num="1435" type="stmt" count="122"/>
+        <line num="1436" type="stmt" count="122"/>
+        <line num="1437" type="stmt" count="122"/>
+        <line num="1438" type="stmt" count="122"/>
+        <line num="1439" type="stmt" count="122"/>
+        <line num="1440" type="stmt" count="122"/>
+        <line num="1441" type="stmt" count="43"/>
+        <line num="1442" type="stmt" count="43"/>
+        <line num="1443" type="stmt" count="43"/>
+        <line num="1444" type="stmt" count="43"/>
+        <line num="1445" type="stmt" count="43"/>
+        <line num="1446" type="stmt" count="43"/>
+        <line num="1447" type="stmt" count="43"/>
+        <line num="1448" type="stmt" count="43"/>
+        <line num="1449" type="stmt" count="30"/>
+        <line num="1450" type="stmt" count="30"/>
+        <line num="1451" type="stmt" count="30"/>
+        <line num="1452" type="stmt" count="30"/>
+        <line num="1453" type="stmt" count="30"/>
+        <line num="1454" type="stmt" count="30"/>
+        <line num="1455" type="stmt" count="30"/>
+        <line num="1456" type="stmt" count="30"/>
+        <line num="1457" type="stmt" count="30"/>
+        <line num="1458" type="stmt" count="30"/>
+        <line num="1459" type="stmt" count="30"/>
+        <line num="1460" type="stmt" count="30"/>
+        <line num="1461" type="stmt" count="30"/>
+        <line num="1462" type="stmt" count="30"/>
+        <line num="1463" type="stmt" count="30"/>
         <line num="1464" type="stmt" count="29"/>
         <line num="1465" type="stmt" count="29"/>
         <line num="1466" type="stmt" count="29"/>
@@ -27192,21 +27192,21 @@
         <class name="App\Services\Dashboard\DashboardActivityPresenter" namespace="App\Services\Dashboard">
           <metrics complexity="29" methods="6" coveredmethods="6" conditionals="0" coveredconditionals="0" statements="69" coveredstatements="69" elements="75" coveredelements="75"/>
         </class>
-        <line num="48" type="method" name="__construct" visibility="public" complexity="1" crap="1" count="43"/>
-        <line num="51" type="stmt" count="43"/>
-        <line num="57" type="method" name="prepare" visibility="public" complexity="6" crap="6" count="43"/>
-        <line num="59" type="stmt" count="43"/>
-        <line num="60" type="stmt" count="43"/>
-        <line num="61" type="stmt" count="43"/>
+        <line num="48" type="method" name="__construct" visibility="public" complexity="1" crap="1" count="42"/>
+        <line num="51" type="stmt" count="42"/>
+        <line num="57" type="method" name="prepare" visibility="public" complexity="6" crap="6" count="42"/>
+        <line num="59" type="stmt" count="42"/>
+        <line num="60" type="stmt" count="42"/>
+        <line num="61" type="stmt" count="42"/>
         <line num="62" type="stmt" count="2"/>
         <line num="63" type="stmt" count="2"/>
         <line num="64" type="stmt" count="2"/>
         <line num="65" type="stmt" count="1"/>
         <line num="66" type="stmt" count="1"/>
         <line num="67" type="stmt" count="1"/>
-        <line num="72" type="stmt" count="43"/>
-        <line num="78" type="method" name="addPresentationMetadata" visibility="private" complexity="11" crap="11" count="43"/>
-        <line num="80" type="stmt" count="43"/>
+        <line num="72" type="stmt" count="42"/>
+        <line num="78" type="method" name="addPresentationMetadata" visibility="private" complexity="11" crap="11" count="42"/>
+        <line num="80" type="stmt" count="42"/>
         <line num="81" type="stmt" count="42"/>
         <line num="82" type="stmt" count="42"/>
         <line num="83" type="stmt" count="1"/>
@@ -27232,10 +27232,10 @@
         <line num="106" type="stmt" count="6"/>
         <line num="107" type="stmt" count="42"/>
         <line num="108" type="stmt" count="42"/>
-        <line num="109" type="stmt" count="43"/>
-        <line num="115" type="method" name="addFanfictionPreviews" visibility="private" complexity="5" crap="5" count="43"/>
-        <line num="117" type="stmt" count="43"/>
-        <line num="118" type="stmt" count="40"/>
+        <line num="109" type="stmt" count="42"/>
+        <line num="115" type="method" name="addFanfictionPreviews" visibility="private" complexity="5" crap="5" count="42"/>
+        <line num="117" type="stmt" count="42"/>
+        <line num="118" type="stmt" count="39"/>
         <line num="121" type="stmt" count="3"/>
         <line num="123" type="stmt" count="3"/>
         <line num="124" type="stmt" count="3"/>
@@ -27249,9 +27249,9 @@
         <line num="135" type="stmt" count="3"/>
         <line num="138" type="method" name="isPublishedFanfiction" visibility="private" complexity="2" crap="2" count="42"/>
         <line num="140" type="stmt" count="42"/>
-        <line num="147" type="method" name="groupMilestones" visibility="private" complexity="4" crap="4" count="43"/>
-        <line num="149" type="stmt" count="43"/>
-        <line num="151" type="stmt" count="43"/>
+        <line num="147" type="method" name="groupMilestones" visibility="private" complexity="4" crap="4" count="42"/>
+        <line num="149" type="stmt" count="42"/>
+        <line num="151" type="stmt" count="42"/>
         <line num="152" type="stmt" count="42"/>
         <line num="153" type="stmt" count="40"/>
         <line num="156" type="stmt" count="4"/>
@@ -27266,29 +27266,29 @@
         <line num="169" type="stmt" count="2"/>
         <line num="170" type="stmt" count="2"/>
         <line num="172" type="stmt" count="2"/>
-        <line num="173" type="stmt" count="43"/>
+        <line num="173" type="stmt" count="42"/>
         <metrics loc="176" ncloc="161" classes="1" methods="6" coveredmethods="6" conditionals="0" coveredconditionals="0" statements="69" coveredstatements="69" elements="75" coveredelements="75"/>
       </file>
       <file name="/home/runner/work/omxfc-vereinswebseite/omxfc-vereinswebseite/app/Services/Dashboard/DashboardActivityQuery.php">
         <class name="App\Services\Dashboard\DashboardActivityQuery" namespace="App\Services\Dashboard">
           <metrics complexity="23" methods="8" coveredmethods="7" conditionals="0" coveredconditionals="0" statements="98" coveredstatements="95" elements="106" coveredelements="102"/>
         </class>
-        <line num="36" type="method" name="filters" visibility="public" complexity="1" crap="1" count="43"/>
-        <line num="38" type="stmt" count="43"/>
-        <line num="39" type="stmt" count="43"/>
-        <line num="40" type="stmt" count="43"/>
-        <line num="41" type="stmt" count="43"/>
-        <line num="42" type="stmt" count="43"/>
-        <line num="43" type="stmt" count="43"/>
-        <line num="44" type="stmt" count="43"/>
-        <line num="47" type="method" name="validFilter" visibility="public" complexity="2" crap="2" count="43"/>
-        <line num="49" type="stmt" count="43"/>
-        <line num="55" type="method" name="page" visibility="public" complexity="4" crap="4" count="43"/>
-        <line num="57" type="stmt" count="43"/>
-        <line num="58" type="stmt" count="43"/>
-        <line num="59" type="stmt" count="43"/>
-        <line num="61" type="stmt" count="43"/>
-        <line num="63" type="stmt" count="43"/>
+        <line num="36" type="method" name="filters" visibility="public" complexity="1" crap="1" count="42"/>
+        <line num="38" type="stmt" count="42"/>
+        <line num="39" type="stmt" count="42"/>
+        <line num="40" type="stmt" count="42"/>
+        <line num="41" type="stmt" count="42"/>
+        <line num="42" type="stmt" count="42"/>
+        <line num="43" type="stmt" count="42"/>
+        <line num="44" type="stmt" count="42"/>
+        <line num="47" type="method" name="validFilter" visibility="public" complexity="2" crap="2" count="42"/>
+        <line num="49" type="stmt" count="42"/>
+        <line num="55" type="method" name="page" visibility="public" complexity="4" crap="4" count="42"/>
+        <line num="57" type="stmt" count="42"/>
+        <line num="58" type="stmt" count="42"/>
+        <line num="59" type="stmt" count="42"/>
+        <line num="61" type="stmt" count="42"/>
+        <line num="63" type="stmt" count="42"/>
         <line num="64" type="stmt" count="3"/>
         <line num="65" type="stmt" count="3"/>
         <line num="66" type="stmt" count="3"/>
@@ -27297,18 +27297,18 @@
         <line num="69" type="stmt" count="3"/>
         <line num="70" type="stmt" count="3"/>
         <line num="71" type="stmt" count="3"/>
-        <line num="74" type="stmt" count="43"/>
-        <line num="75" type="stmt" count="43"/>
-        <line num="76" type="stmt" count="43"/>
-        <line num="77" type="stmt" count="43"/>
-        <line num="79" type="stmt" count="43"/>
-        <line num="80" type="stmt" count="43"/>
-        <line num="81" type="stmt" count="43"/>
-        <line num="82" type="stmt" count="43"/>
-        <line num="83" type="stmt" count="43"/>
-        <line num="90" type="method" name="findMany" visibility="public" complexity="2" crap="2" count="44"/>
-        <line num="92" type="stmt" count="44"/>
-        <line num="93" type="stmt" count="2"/>
+        <line num="74" type="stmt" count="42"/>
+        <line num="75" type="stmt" count="42"/>
+        <line num="76" type="stmt" count="42"/>
+        <line num="77" type="stmt" count="42"/>
+        <line num="79" type="stmt" count="42"/>
+        <line num="80" type="stmt" count="42"/>
+        <line num="81" type="stmt" count="42"/>
+        <line num="82" type="stmt" count="42"/>
+        <line num="83" type="stmt" count="42"/>
+        <line num="90" type="method" name="findMany" visibility="public" complexity="2" crap="2" count="43"/>
+        <line num="92" type="stmt" count="43"/>
+        <line num="93" type="stmt" count="1"/>
         <line num="96" type="stmt" count="42"/>
         <line num="97" type="stmt" count="42"/>
         <line num="98" type="stmt" count="42"/>
@@ -27322,8 +27322,8 @@
         <line num="106" type="stmt" count="42"/>
         <line num="107" type="stmt" count="42"/>
         <line num="109" type="stmt" count="42"/>
-        <line num="112" type="method" name="applyFilter" visibility="private" complexity="6" crap="6" count="43"/>
-        <line num="114" type="stmt" count="43"/>
+        <line num="112" type="method" name="applyFilter" visibility="private" complexity="6" crap="6" count="42"/>
+        <line num="114" type="stmt" count="42"/>
         <line num="115" type="stmt" count="1"/>
         <line num="116" type="stmt" count="1"/>
         <line num="117" type="stmt" count="1"/>
@@ -27350,7 +27350,7 @@
         <line num="138" type="stmt" count="2"/>
         <line num="139" type="stmt" count="2"/>
         <line num="140" type="stmt" count="2"/>
-        <line num="141" type="stmt" count="43"/>
+        <line num="141" type="stmt" count="42"/>
         <line num="148" type="method" name="loadMorphRelations" visibility="private" complexity="1" crap="1" count="42"/>
         <line num="150" type="stmt" count="42"/>
         <line num="151" type="stmt" count="42"/>
@@ -27366,9 +27366,9 @@
         <line num="164" type="stmt" count="4"/>
         <line num="165" type="stmt" count="4"/>
         <line num="167" type="stmt" count="4"/>
-        <line num="173" type="method" name="decodeCursor" visibility="private" complexity="6" crap="6.56" count="43"/>
-        <line num="175" type="stmt" count="43"/>
-        <line num="176" type="stmt" count="43"/>
+        <line num="173" type="method" name="decodeCursor" visibility="private" complexity="6" crap="6.56" count="42"/>
+        <line num="175" type="stmt" count="42"/>
+        <line num="176" type="stmt" count="42"/>
         <line num="180" type="stmt" count="3"/>
         <line num="181" type="stmt" count="3"/>
         <line num="183" type="stmt" count="3"/>
@@ -30192,7 +30192,7 @@
       </file>
       <file name="/home/runner/work/omxfc-vereinswebseite/omxfc-vereinswebseite/app/Services/Maddraxikon/MaddraxikonContributionImporter.php">
         <class name="App\Services\Maddraxikon\MaddraxikonContributionImporter" namespace="App\Services\Maddraxikon">
-          <metrics complexity="138" methods="20" coveredmethods="10" conditionals="0" coveredconditionals="0" statements="726" coveredstatements="661" elements="746" coveredelements="671"/>
+          <metrics complexity="138" methods="20" coveredmethods="10" conditionals="0" coveredconditionals="0" statements="725" coveredstatements="661" elements="745" coveredelements="671"/>
         </class>
         <line num="22" type="method" name="__construct" visibility="public" complexity="1" crap="1" count="36"/>
         <line num="24" type="method" name="sync" visibility="public" complexity="27" crap="27" count="28"/>
@@ -30598,14 +30598,13 @@
         <line num="602" type="stmt" count="3"/>
         <line num="603" type="stmt" count="3"/>
         <line num="604" type="stmt" count="3"/>
-        <line num="608" type="method" name="validateUserContribution" visibility="private" complexity="6" crap="11.62" count="3"/>
+        <line num="608" type="method" name="validateUserContribution" visibility="private" complexity="6" crap="10.50" count="3"/>
         <line num="610" type="stmt" count="3"/>
         <line num="612" type="stmt" count="3"/>
         <line num="613" type="stmt" count="3"/>
         <line num="615" type="stmt" count="0"/>
         <line num="616" type="stmt" count="0"/>
         <line num="617" type="stmt" count="0"/>
-        <line num="621" type="stmt" count="0"/>
         <line num="622" type="stmt" count="3"/>
         <line num="623" type="stmt" count="3"/>
         <line num="624" type="stmt" count="3"/>
@@ -30939,7 +30938,7 @@
         <line num="1137" type="method" name="mediaWikiFlag" visibility="private" complexity="2" crap="2" count="22"/>
         <line num="1139" type="stmt" count="22"/>
         <line num="1140" type="stmt" count="22"/>
-        <metrics loc="1143" ncloc="1072" classes="1" methods="20" coveredmethods="10" conditionals="0" coveredconditionals="0" statements="726" coveredstatements="661" elements="746" coveredelements="671"/>
+        <metrics loc="1143" ncloc="1072" classes="1" methods="20" coveredmethods="10" conditionals="0" coveredconditionals="0" statements="725" coveredstatements="661" elements="745" coveredelements="671"/>
       </file>
       <file name="/home/runner/work/omxfc-vereinswebseite/omxfc-vereinswebseite/app/Services/Maddraxikon/MaddraxikonCrawlDeadline.php">
         <class name="App\Services\Maddraxikon\MaddraxikonCrawlDeadline" namespace="App\Services\Maddraxikon">
@@ -33578,16 +33577,16 @@
         <line num="142" type="stmt" count="732"/>
         <line num="144" type="stmt" count="732"/>
         <line num="145" type="stmt" count="732"/>
-        <line num="149" type="method" name="invalidateUser" visibility="public" complexity="10" crap="10" count="2782"/>
-        <line num="151" type="stmt" count="2782"/>
+        <line num="149" type="method" name="invalidateUser" visibility="public" complexity="10" crap="10" count="2781"/>
+        <line num="151" type="stmt" count="2781"/>
         <line num="152" type="stmt" count="228"/>
-        <line num="156" type="stmt" count="2782"/>
-        <line num="157" type="stmt" count="2782"/>
-        <line num="158" type="stmt" count="2782"/>
-        <line num="159" type="stmt" count="2782"/>
+        <line num="156" type="stmt" count="2781"/>
+        <line num="157" type="stmt" count="2781"/>
+        <line num="158" type="stmt" count="2781"/>
+        <line num="159" type="stmt" count="2781"/>
         <line num="160" type="stmt" count="174"/>
         <line num="161" type="stmt" count="174"/>
-        <line num="164" type="stmt" count="2782"/>
+        <line num="164" type="stmt" count="2781"/>
         <line num="167" type="method" name="invalidateTeam" visibility="public" complexity="11" crap="11" count="838"/>
         <line num="169" type="stmt" count="838"/>
         <line num="170" type="stmt" count="30"/>
@@ -38856,6 +38855,6 @@
         <metrics loc="60" ncloc="55" classes="1" methods="3" coveredmethods="3" conditionals="0" coveredconditionals="0" statements="25" coveredstatements="25" elements="28" coveredelements="28"/>
       </file>
     </package>
-    <metrics files="618" loc="72332" ncloc="67615" classes="593" methods="3288" coveredmethods="2459" conditionals="0" coveredconditionals="0" statements="31817" coveredstatements="28414" elements="35105" coveredelements="30873"/>
+    <metrics files="618" loc="72332" ncloc="67615" classes="593" methods="3288" coveredmethods="2459" conditionals="0" coveredconditionals="0" statements="31816" coveredstatements="28414" elements="35104" coveredelements="30873"/>
   </project>
 </coverage>
