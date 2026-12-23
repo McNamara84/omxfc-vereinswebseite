@@ -836,6 +836,52 @@ test('the MX 14 bunker stage crosses the shared Doyzland and Beljeq border intac
         ->and($stage['path'])->toBe([[50.775, 6.083], [50.7, 5.95]]);
 });
 
+test('the shared MX 16 ride skirts the North Sea inlets and meets the walk to the Euro Tunnel at Caalaj', function (): void {
+    $url = route('maddraxiversum.journeys', 'ittalya');
+    $this->actingAs($this->unlockedMapMember(['beljeq']))->getJson($url)->assertOk()
+        ->assertDontSee('Caalaj')->assertDontSee('Auf dem Frekkeuscher');
+
+    $this->actingAs($this->unlockedMapMember(['beljeq', 'fraace', 'britana']));
+    $catalogue = $this->getJson($url)->assertOk()->json();
+    $stages = collect($catalogue['legs'])->where('book', 16);
+    $ride = $stages->sole('mode', 'ride');
+    $walk = $stages->sole('mode', 'foot');
+    $rail = $stages->sole('mode', 'rail');
+    $caalaj = collect(File::json(resource_path('maps/maddraxiversum/places.json')))->sole('name', 'Caalaj');
+
+    expect($ride['who'])->toBe('both')
+        ->and($ride['path'][0])->toBe(collect($catalogue['books'])->sole('number', 15)['point'])
+        ->and(array_last($ride['path']))->toBe([$caalaj['lat'], $caalaj['lon']])
+        ->and($walk['path'][0])->toBe(array_last($ride['path']))
+        ->and(array_last($walk['path']))->toBe($rail['path'][0]);
+
+    // Die Küstenmaske erfasst die schmale Landzunge von Caalaj nur teilweise.
+    // Östlich der Stadt darf auch zwischen den Wegpunkten kein Ritt auf offener See liegen.
+    foreach ((new MaddraxiversumFog)->visiblePaths($ride['path']) as $part) {
+        expect(max(array_column($part, 1)))->toBeLessThan($caalaj['lon']);
+    }
+});
+
+test('the MX 20 slave caravan stays on land past the coastal cave all the way to Plymeth', function (): void {
+    $this->actingAs($this->unlockedMapMember(['britana']));
+    $catalogue = $this->getJson(route('maddraxiversum.journeys', 'ittalya'))->assertOk()->json();
+    $books = array_column($catalogue['books'], null, 'number');
+    $stage = collect($catalogue['legs'])->sole('book', 20);
+    $path = $stage['path'];
+    [$lat, $lon] = $books[20]['point'];
+    $sea = new MaddraxiversumFog;
+
+    expect($stage)->toMatchArray(['cycle' => 1, 'who' => 'both', 'mode' => 'foot'])
+        ->and($path[0])->toBe($books[19]['point'])
+        ->and($path)->toContain($books[20]['point'])
+        ->and(array_last($path))->toBe($books[21]['point'])
+        // Auch zwischen den Wegpunkten darf kein Stück des Fußwegs im freien Meer liegen.
+        ->and($sea->visiblePaths($path))->toBe([])
+        // Die Höhle liegt am Ufer der Bucht. Knapp 220 m nördlich liegt bereits Wasser.
+        ->and($sea->contains($lat, $lon))->toBeFalse()
+        ->and($sea->contains($lat + 0.002, $lon))->toBeTrue();
+});
+
 test('changing a journey or a fog polygon invalidates the filtered journeys and suppresses partial reports', function (): void {
     $this->actingAs($this->actingMember('Ehrenmitglied'));
     $url = route('maddraxiversum.journeys', 'ittalya');

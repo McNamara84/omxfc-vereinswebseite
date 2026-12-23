@@ -143,3 +143,36 @@ test('the MX 28 hovercraft crosses the Danish straits and rounds southern Norway
         ->and($crossing)->toContain([57.9, 9.3])
         ->and($sea->visiblePaths($crossing))->toBe([$crossing]);
 });
+
+test('the MX 38 hovercraft reaches Nuu’ork and the Potomac without cutting across the mainland or islands', function (): void {
+    $legs = collect(File::json(resource_path('maps/maddraxiversum/journeys.json'))['legs']);
+    $leg = $legs->sole('title', 'Über die Alanta-See');
+    $path = $leg['path'];
+    $departure = array_last($legs->sole('title', 'Entlang der Eisküste')['path']);
+    $harbour = array_last($legs->sole('book', 25)['path']);
+    $sea = new MaddraxiversumFog;
+    $withPorts = new MaddraxiversumFog(['thul-izela', 'district-of-columbia']);
+
+    expect($leg)->toMatchArray(['book' => 38, 'cycle' => 2, 'mode' => 'sea', 'who' => 'aruula'])
+        ->and($path[0])->toBe($departure)
+        ->and(array_last($path))->not->toBe($legs->sole('title', 'Flucht im Luftkissenboot')['path'][0])
+        ->and($withPorts->visiblePaths($path))->toBe([$path]);
+
+    // Nur die beiden Häfen dürfen den frei sichtbaren Seeweg begrenzen.
+    // visiblePaths prüft in Web Mercator auch die Strecken zwischen den Stützpunkten.
+    $parts = $sea->visiblePaths($path);
+    expect($parts)->toHaveCount(1)
+        ->and($parts[0])->toContain($harbour, [39.8, -74.1853], [37.01, -75.85], [38.798, -77.026]);
+});
+
+test('the MX 38 report keeps coastal stops private even when the entire waterway is visible', function (): void {
+    $journeys = route('maddraxiversum.journeys', 'ittalya');
+    $ports = ['thul-izela', 'district-of-columbia'];
+    foreach ([[], ['new-york'], ['new-jersey'], ['new-york', 'new-jersey']] as $stops) {
+        $this->actingAs($this->unlockedMapMember([...$ports, ...$stops], [2]));
+        $legs = $this->getJson($journeys)->assertOk()->assertDontSee('fogText')->json('legs');
+        $body = collect($legs)->sole('title', 'Über die Alanta-See')['body'];
+        expect(str_contains($body, 'Nuu’ork'))->toBe(count($stops) === 2)
+            ->and(str_contains($body, 'Mulays Stamm'))->toBe(count($stops) === 2);
+    }
+});
