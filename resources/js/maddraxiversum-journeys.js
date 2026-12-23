@@ -26,7 +26,23 @@ function element(tag, text) {
     return node;
 }
 
-function cycleRow(cycle, number, checked) {
+function cycleRow(cycle, number, checked, offer) {
+    if (offer) {
+        const row = element('div', cycle.name);
+        row.className = 'journey-offer';
+        if (offer.notice) {
+            row.append(element('span', offer.notice));
+        } else {
+            const buy = element('button', offer.cost + ' Baxx · Freischalten');
+            buy.type = 'button';
+            buy.className = 'journey-link';
+            buy.dataset.unlockCycle = number;
+            buy.setAttribute('aria-haspopup', 'dialog');
+            buy.setAttribute('aria-label', offer.title + ' für ' + offer.cost + ' Baxx freischalten');
+            row.append(buy);
+        }
+        return row;
+    }
     const row = document.createElement(cycle.available ? 'label' : 'div');
     if (cycle.available) {
         const input = document.createElement('input');
@@ -75,6 +91,7 @@ export function mountMapJourneys(root, map, cityToggle, signal, initialPosition 
     let selected;
     let listMode;
     let cycles = Array.isArray(saved.cycles) ? saved.cycles.filter(Number.isInteger) : [1];
+    if (initialPosition?.cycle && !cycles.includes(initialPosition.cycle)) cycles.push(initialPosition.cycle);
     let figure = radio.find(input => input.value === saved.figure)?.value ?? 'both';
     let expanded = !mobile();
     let showKey = saved.showKey === true;
@@ -288,17 +305,29 @@ export function mountMapJourneys(root, map, cityToggle, signal, initialPosition 
             }
         }
         catalog = catalogs.get(url);
+        // Frühere Auswahlen oder erstattete Käufe dürfen keine leere Karte hinterlassen.
+        const unlocked = cycles.filter(number => catalog.cycles[number - 1]?.available);
+        cycles = cycles.length && !unlocked.length ? [1] : unlocked;
+        if (initialPosition?.cycle) persist();
         find('[data-journey-choose]').disabled = false;
+        renderCycles();
+        if ((!initial || (!interacted && !initialPosition)) && (cycles.includes(3) || cycles.includes(4))) focusRoute();
+        render();
+    }
+
+    function renderCycles() {
+        if (!catalog) return;
+        const offers = JSON.parse(root.dataset.cycleOffers || '{}');
         const pendingCycles = find('[data-journey-pending]');
         pendingCycles.replaceChildren();
         for (const group of cycleGroups) group.replaceChildren();
         catalog.cycles.forEach((cycle, i) => {
-            const parents = cycle.available ? cycleGroups : [pendingCycles];
-            for (const parent of parents) parent.append(cycleRow(cycle, i + 1, cycles.includes(i + 1)));
+            const offer = cycle.available ? null : offers[i + 1];
+            const parents = cycle.available || offer ? cycleGroups : [pendingCycles];
+            for (const parent of parents) parent.append(cycleRow(cycle, i + 1, cycles.includes(i + 1), offer));
         });
-        if ((!initial || (!interacted && !initialPosition)) && (cycles.includes(3) || cycles.includes(4))) focusRoute();
-        render();
     }
+    on(root, 'cycleofferschange', renderCycles);
 
     // Eine späte Antwort darf geöffnete Filter und die aktuelle Kartensicht nicht verdrängen.
     for (const event of ['pointerdown', 'keydown', 'wheel', 'click']) {
@@ -371,7 +400,7 @@ export function mountMapJourneys(root, map, cityToggle, signal, initialPosition 
         map.off('resize', resize);
         map.off('placeopen', placeOpened);
     }, { once: true });
-    if (!initialPosition && toggle.checked && cycles.length) focusView(cycles.includes(2));
+    if (!initialPosition && toggle.checked && cycles.length) focusView(cycles.includes(2) && !JSON.parse(root.dataset.cycleOffers || '{}')[2]);
     refresh(true);
     return active => {
         fog = active;

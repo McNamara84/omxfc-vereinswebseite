@@ -395,6 +395,9 @@ Route::middleware(['auth', 'verified', 'redirect.if.anwaerter'])->group(function
         Route::post('/maddraxiversum/laender/{country}/freischalten', 'purchaseCountry')
             ->whereIn('country', array_keys(MaddraxiversumAccess::COUNTRIES))
             ->name('maddraxiversum.purchase');
+        Route::post('/maddraxiversum/reiserouten/{cycle}/freischalten', 'purchaseCycle')
+            ->whereIn('cycle', array_keys(MaddraxiversumAccess::CYCLES))
+            ->name('maddraxiversum.purchase-cycle');
         Route::get('/maddraxiversum', 'index')->name('maddraxiversum.index');
         Route::post('/maddraxiversum/feedback', 'feedback')
             ->withoutMiddleware(LogPageVisit::class)

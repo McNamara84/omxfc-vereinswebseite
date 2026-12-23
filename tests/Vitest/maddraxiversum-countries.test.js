@@ -118,6 +118,53 @@ it('sends one confirmed price and waits for the booking before refreshing', asyn
     expect(refresh).toHaveBeenCalledWith(map);
 });
 
+it('shows the update notice on single and grouped countries without a purchase action', () => {
+    const notice = 'Erscheint mit dem nächsten Update';
+    const disabled = { ...beljeq, notice };
+    mount([disabled, suizza, { ...sveedi, notice }]);
+    const [group, single] = document.querySelectorAll('.country-unlock');
+    expect(single.textContent).toContain(notice);
+    expect(single.getAttribute('aria-label')).toContain(notice);
+    single.click();
+    expect(find('#country-balance').textContent).toBe(notice);
+    expect(confirm().hidden).toBe(true);
+    confirm().click();
+    find('[data-country-dismiss]').click();
+    group.click();
+    const [locked, open] = find('[data-country-list]').children;
+    expect(locked.textContent).toContain(notice);
+    expect(locked.disabled).toBe(true);
+    open.click();
+    expect(confirm().disabled).toBe(false);
+    expect(http.post).not.toHaveBeenCalled();
+});
+
+it('buys a cycle from the filter even after every country was purchased', async () => {
+    root.dataset.cyclePurchase = '/reiserouten/__cycle__/freischalten';
+    const cycle = { title: 'Reiserouten · Meeraka', cost: 10, cycle: 2 };
+    root.dataset.cycleOffers = JSON.stringify({ 2: cycle });
+    const button = document.createElement('button');
+    button.dataset.unlockCycle = '2';
+    root.after(button);
+    const wallet = { availableBaxx: 15 };
+    const cycleOffers = { 2: { ...cycle, cost: 12 } };
+    http.post.mockRejectedValueOnce({ response: { status: 422, data: { offers: [], cycleOffers, wallet, message: 'Preis geändert' } } })
+        .mockResolvedValueOnce({ status: 201 });
+    mount([], wallet);
+    button.click();
+    expect(find('#country-title').textContent).toBe('Reiserouten · Meeraka freischalten');
+    expect(find('#country-balance').textContent).toContain('Abschnitte im Kartennebel bleiben verdeckt.');
+    expect(find('#country-balance').textContent).toContain('Danach bleiben 5 Baxx');
+    confirm().click();
+    await Promise.resolve();
+    expect(refresh).not.toHaveBeenCalled();
+    expect(find('#country-balance').textContent).toContain('Danach bleiben 3 Baxx');
+    confirm().click();
+    await Promise.resolve();
+    expect(http.post).toHaveBeenLastCalledWith('/reiserouten/2/freischalten', { cost: 12 }, expect.anything());
+    expect(refresh).toHaveBeenCalledWith(map, 2);
+});
+
 it('requires a new confirmation after an admin price change and uses the updated wallet', async () => {
     const data = { message: 'Preis geändert', offers: [{ ...beljeq, cost: 15 }], wallet: { availableBaxx: 18 } };
     http.post.mockRejectedValueOnce({ response: { status: 422, data } }).mockResolvedValueOnce({ status: 201 });
@@ -166,7 +213,10 @@ it('restores a valid purchase viewport once', () => {
     sessionStorage.setItem(key, JSON.stringify(position));
     expect(purchaseViewport()).toEqual(position);
     expect(purchaseViewport()).toBeNull();
-    for (const invalid of [{ ...position, lat: -900 }, { ...position, zoom: 13 }, {}]) {
+    const beringSea = { lat: 61.93, lng: 184.527, zoom: 7, cycle: 3 };
+    sessionStorage.setItem(key, JSON.stringify(beringSea));
+    expect(purchaseViewport()).toEqual(beringSea);
+    for (const invalid of [{ ...position, lat: -900 }, { ...position, lng: 211 }, { ...position, zoom: 13 }, {}]) {
         sessionStorage.setItem(key, JSON.stringify(invalid));
         expect(purchaseViewport()).toBeNull();
     }

@@ -18,11 +18,12 @@ final readonly class MapFeedbackLink
     /**
      * @param  array{lat: float, lng: float, zoom: int, fog: bool}  $position
      * @param  list<string>  $countries
+     * @param  list<int>  $cycles
      */
-    public function url(array $position, array $countries = []): string
+    public function url(array $position, array $countries = [], array $cycles = [1]): string
     {
         return route('maddraxiversum.index', [
-            'review' => Crypt::encryptString(json_encode(['map_feedback' => $position, 'countries' => $countries], JSON_THROW_ON_ERROR)),
+            'review' => Crypt::encryptString(json_encode(['map_feedback' => $position, 'countries' => $countries, 'cycles' => $cycles], JSON_THROW_ON_ERROR)),
         ]);
     }
 
@@ -30,7 +31,7 @@ final readonly class MapFeedbackLink
      * Auch Kacheln und Kataloge prüfen den Link und die aktuelle Rolle.
      * Der Aufruf schaltet weder die Belohnung noch andere Tabs frei.
      *
-     * @return array{position: array{lat: float, lng: float, zoom: int, fog: bool}, countries: list<string>}|null
+     * @return array{position: array{lat: float, lng: float, zoom: int, fog: bool}, countries: list<string>, cycles: list<int>}|null
      */
     public function review(Request $request): ?array
     {
@@ -70,6 +71,15 @@ final readonly class MapFeedbackLink
             }
             $countries[] = $key;
         }
+        $cycles = $payload['cycles'] ?? [1];
+        if (! is_array($cycles) || ! array_is_list($cycles)) {
+            abort(403);
+        }
+        foreach ($cycles as $cycle) {
+            if (! is_int($cycle) || ($cycle !== 1 && ! isset(MaddraxiversumAccess::CYCLES[$cycle]))) {
+                abort(403);
+            }
+        }
 
         return [
             'position' => [
@@ -80,6 +90,7 @@ final readonly class MapFeedbackLink
                 'fog' => $position['fog'] || $user->mitgliederTeamRole() !== Role::Admin,
             ],
             'countries' => $countries,
+            'cycles' => $cycles,
         ];
     }
 }

@@ -36,9 +36,22 @@ trait MaddraxiversumControllerTestFixtures
         RewardPurchase::factory()->create(['user_id' => $user->id, 'wallet_team_id' => Team::membersTeam()->id, 'reward_id' => $reward->id, 'cost_baxx' => $reward->cost_baxx]);
     }
 
-    private function unlockedMapMember(?array $countries = null): User
+    private function grantJourneyCycles(User $user, array $cycles = [2, 3, 4]): void
+    {
+        foreach ($cycles as $number) {
+            $reward = Reward::where('slug', MaddraxiversumAccess::slug(MaddraxiversumAccess::CYCLES[$number]))->sole();
+            $user->incrementTeamPoints($reward->cost_baxx);
+            RewardPurchase::factory()->create([
+                'user_id' => $user->id, 'reward_id' => $reward->id,
+                'wallet_team_id' => Team::membersTeam()->id, 'cost_baxx' => $reward->cost_baxx,
+            ]);
+        }
+    }
+
+    private function unlockedMapMember(?array $countries = null, array $cycles = []): User
     {
         $user = $this->actingMember('Ehrenmitglied');
+        $this->grantJourneyCycles($user, $cycles);
         foreach ($countries ?? array_keys(MaddraxiversumAccess::COUNTRIES) as $country) {
             $reward = Reward::where('slug', MaddraxiversumAccess::slug($country))->sole();
             RewardPurchase::factory()->create([

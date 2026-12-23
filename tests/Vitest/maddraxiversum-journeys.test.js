@@ -53,6 +53,40 @@ afterEach(() => {
     vi.restoreAllMocks();
 });
 
+it('keeps locked and upcoming cycles out of both checkbox groups and the select-all action', async () => {
+    const notice = 'Erscheint mit dem nächsten Update';
+    const offers = {
+        2: { cycle: 2, cost: 10, title: 'Reiserouten · Meeraka' },
+        3: { cycle: 3, cost: 10, title: 'Reiserouten · Expedition', notice },
+    };
+    find('#map').dataset.cycleOffers = JSON.stringify(offers);
+    const cycles = world.cycles.map((cycle, i) => ({ ...cycle, available: i === 0 || i === 3 }));
+    http.get.mockResolvedValue({ data: { ...world, cycles } });
+    const key = 'omxfc.maddraxiversum.journeys';
+    localStorage.setItem(key, JSON.stringify({ cycles: [2, 3] }));
+    mount();
+    await tick();
+    for (const group of document.querySelectorAll('[data-journey-cycles]')) {
+        expect(group.querySelector('[data-unlock-cycle="2"]').getAttribute('aria-label')).toContain('Meeraka für 10 Baxx');
+        expect(group.querySelector('[data-unlock-cycle="3"]')).toBeNull();
+        expect(group.textContent).toContain(notice);
+        expect([...group.querySelectorAll('input:checked')].map(input => input.value)).toEqual(['1']);
+    }
+    expect(find('[data-journey-pending]').textContent).not.toContain('Expedition');
+    find('[data-journey-all]').click();
+    expect(JSON.parse(localStorage.getItem(key)).cycles).toEqual([1, 4]);
+    offers[2].notice = notice;
+    find('#map').dataset.cycleOffers = JSON.stringify(offers);
+    find('#map').dispatchEvent(new Event('cycleofferschange'));
+    expect(find('[data-unlock-cycle]')).toBeNull();
+});
+
+it('activates the newly purchased route without losing the previous selection', async () => {
+    mountMapJourneys(find('#map'), map, find('[data-maddraxiversum-cities]'), controller.signal, { cycle: 2 });
+    await tick();
+    expect(JSON.parse(localStorage.getItem('omxfc.maddraxiversum.journeys')).cycles).toEqual([1, 2]);
+});
+
 it('keeps shared paths in both individual views and excludes side stories from them', () => {
     for (const who of ['aruula', 'matt']) {
         const { books, legs } = filterJourneys(world, [1, 2], who);

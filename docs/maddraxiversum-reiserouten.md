@@ -2,6 +2,10 @@
 
 Unter `/maddraxiversum` startet die Karte beim ersten Aufruf mit dem Zyklus Euree und beiden Figuren. Ein Bericht öffnet sich erst nach Auswahl eines Romans oder einer Etappe. Die vier Zyklen Euree (MX 1–24), Meeraka (MX 25–49), Expedition (MX 50–74) und Kratersee (MX 75–99) lassen sich einzeln und zusammen auswählen. Die Romanliste führt zum jeweiligen Hauptschauplatz. Fehlt ein verlässlicher Ort, öffnet sich der Bericht ohne Sprung auf der Karte.
 
+**Euree ist im Grundzugang enthalten.** Die [drei weiteren Zyklen](../database/migrations/2026_12_22_180000_add_maddraxiversum_journey_cycles.php) kosten anfangs jeweils 10 Baxx. Eine Freischaltung gilt für Matt und Aruula zusammen und einzeln. Der Kauf ist unter `/belohnungen` sowie auf der Karte unter **Reiserouten → Zyklen** möglich. Nach dem Kartenkauf ist der neue Zyklus zusätzlich ausgewählt.
+
+Der Server prüft die gekauften Zyklen bei jedem Abruf. Aus dem gemeinsamen Nebelcache übernimmt er für die persönliche Antwort nur freigeschaltete Bücher und Etappen, auch bei Linien ohne Titel. Dieselbe Kaufprüfung gilt in der Weltansicht. Die [Länderfreigaben](maddraxiversum-laender.md) regeln unabhängig davon, welche Teile einer gekauften Route bei aktivem Nebel sichtbar sind. Wer nur das Land besitzt, sieht dessen Ortszeichen auch ohne Routenkauf.
+
 Über **Kartensteuerung** oben rechts lässt sich die gesamte Leiste ein- und ausklappen. Die gewählten Ebenen bleiben dabei aktiv. Der Browser merkt sich, ob die Leiste eingeklappt ist.
 
 Die Auswahl für Reiserouten, Figuren, Zyklen, Transportmittel und Städte bleibt im Browser unter `omxfc.maddraxiversum.journeys` gespeichert. Die Legende der Transportmittel startet eingeklappt und merkt sich ebenfalls die letzte Einstellung. Beim normalen Kartenaufruf ist der Kartennebel aktiv. Nur Admins mit Kartenzugang können ihn ausschalten.
@@ -12,9 +16,23 @@ Die Auswahl für Reiserouten, Figuren, Zyklen, Transportmittel und Städte bleib
 
 Aktive Admins und Vorstandsmitglieder können den Link aus der E-Mail nach der Anmeldung auch ohne gekaufte Kartenbelohnung öffnen. Die Prüfansicht zentriert die Markierung auch bei gespeicherten Reisezyklen. Admins sehen die bei der Meldung gewählte Kartenebene. Für den Vorstand bleibt der Nebel aktiv. Außerhalb der freigelegten Regionen ist dort nur die Markierung auf schwarzem Grund zu sehen. Der Link schaltet die reguläre Karte nicht frei.
 
+## MX 16 von Bryssels nach Caalaj
+
+Der gemeinsame Ritt beginnt bei den [Himmelskugeln aus MX 15](https://de.maddraxikon.com/index.php?title=Die_Heiler&oldid=122778) und endet am Ortsmarker von [Caalaj](https://de.maddraxikon.com/index.php?title=Caalaj&oldid=124639). Dort verlieren Matt und Aruula den Frekkeuscher im Orkan. Für den Ritt von 2516 ist kein genauer Weg überliefert. Die Karte nähert ihn auf dem Gelände von 2556 südlich der überfluteten Buchten an. Über die Landzunge erreichen die beiden Caalaj von Südwesten.
+
+Der Fußweg führt von dort zum französischen Tunnelportal. Am Portal wechselt die Linie zur Schienendarstellung. Laut [MX 16](https://de.maddraxikon.com/index.php?title=30_Meilen_unter_dem_Meer&oldid=122680) gehen beide im Südtunnel zunächst weiter zu Fuß. Die genaue Stelle, an der sie auf die Draisine steigen, ist unbekannt.
+
+## MX 20 mit dem Sklavenzug nach Plymeth
+
+Nach dem Sklavenspiel bei [Saamton](https://de.maddraxikon.com/index.php?title=Saamton&oldid=124651) führt [Emroc](https://de.maddraxikon.com/index.php?title=Emroc&oldid=120586) die Gefangenen über die Küstenroute. Wegen des Krieges zwischen Walac und Estaru meidet er die Nordstraße. Die gemeinsame Fußetappe verbindet das Tal des Todes aus MX 19 mit dem Hafen von Plymeth aus MX 21.
+
+Die genauen Wege von 2516 sind offen. Die Rekonstruktion auf der Karte von 2556 umgeht die überfluteten Niederungen im Süden, schwenkt nach Nordwesten zum Bristolkanal und folgt den Klippen. Danach führt sie westlich am Hochland von Dartmoor vorbei nach Plymeth.
+
+Der Marker für [MX 20](https://de.maddraxikon.com/index.php?title=Zug_der_Verlorenen&oldid=122634) bezeichnet den seeseitigen Höhleneingang zur [Forschungsstation der Hydriten](https://de.maddraxikon.com/index.php?title=Forschungsstation_der_Hydriten_bei_Vernon&oldid=120558). Der Punkt am Westrand einer V-förmigen Bucht (51,2178° N, 3,627° W) liegt rund 8,6 km östlich des [Schätzpunkts im Reiseplan](plans/reiserouten/1-Euree.md) und innerhalb seiner Toleranz von 50 km. Aruulas Versteck und die Station unter Wasser erhalten keine eigenen Wegpunkte auf dem gemeinsamen Fußweg.
+
 ## Meeraka in Nuu’ork
 
-Die [Freischaltung von New York](plans/maddraxiversum-new-york-2556.md) umfasst die Romanzeichen für MX 25 im Hafen und MX 26 am Gran’tral. Beide verweisen auf Nuu’ork. Das Ortszeichen übernimmt den gemeinsamen Namen. Die versetzten Romannummern lassen das World Trade Center und die Grancentation frei. Beim Einlaufen der SANTANNA und auf dem Weg nach Süden gelten dieselben Nebelgrenzen wie für die übrigen Etappen. Der nächste verdeckte Schauplatz bleibt ausgeblendet.
+Mit dem Zyklus Meeraka und der [Freischaltung von New York](plans/maddraxiversum-new-york-2556.md) erscheinen die Romanzeichen für MX 25 im Hafen und MX 26 am Gran’tral. Beide verweisen auf Nuu’ork. Das Ortszeichen übernimmt den gemeinsamen Namen. Die versetzten Romannummern lassen das World Trade Center und die Grancentation frei. Beim Einlaufen der SANTANNA und auf dem Weg nach Süden gelten dieselben Nebelgrenzen wie für die übrigen Etappen. Der nächste verdeckte Schauplatz bleibt ausgeblendet.
 
 Die Freischaltung von [New Jersey](plans/maddraxiversum-new-jersey-2556.md) zeigt die dortigen Abschnitte der bestehenden Reiserouten. Die Dünen aus MX 25 und 38 erhalten keine zusätzlichen Ortszeichen. Die beiden Übergänge am Delaware und die Waldpiste aus MX 651 sind Geländedetails. Ihr genauer Zusammenhang ist nicht belegt.
 
@@ -24,9 +42,21 @@ Im [District of Columbia](maddraxiversum-waashton.md) werden MX 29, 31 und 37 in
 
 ## Meeraka auf Thul’Izela
 
-MX 28 gehört zur [Freischaltung von Thul’Izela](maddraxiversum-laender.md). Auf die Anfahrt von den Dreizehn Inseln folgen drei örtliche Etappen für Aruula. Sie geht vom vereisten Delta zum Lager der Izekos, fährt mit dem Luftkissenboot vom Ankerplatz nach Thul’reygavee und erreicht die Eiskuppel zu Fuß. Die Überfahrt in MX 38 beginnt vor der Stadt am selben Ankerplatz wie der Fußweg durch die Ruinen. Für verdeckte Teilstrecken gelten die üblichen Nebelregeln.
+MX 24 endet bei den Dreizehn Inseln. Die Fahrt mit der [TWILIGHT OF THE GODS](https://de.maddraxikon.com/index.php?title=TWILIGHT_OF_THE_GODS) gehört bereits zu [MX 28, Arena der Götter](https://de.maddraxikon.com/index.php?title=Arena_der_G%C3%B6tter). Das Maddraxikon belegt die Begegnung mit dem Dampfer der Nordmänner und die Weiterfahrt nach Island. Der genaue Kurs ist offen. Die Linie folgt dem [Reiseplan](plans/reiserouten/2-Meeraka.md) über eine angenäherte Wasserpassage durch den Öresund, das Kattegat und das Skagerrak südlich an Norwegen vorbei.
+
+Mit Meeraka und [Thul’Izela](maddraxiversum-laender.md) lassen sich die Überfahrt und drei örtliche Etappen aufrufen. Ohne Sveedi heißt die Überfahrt „Über See nach Thul’Izela“. Erst mit Sveedi nennt der Bericht auch die Dreizehn Inseln als Ausgangspunkt.
+
+Aruula geht vom vereisten Delta zum Lager der Izekos, fährt mit dem Luftkissenboot vom Ankerplatz nach Thul’reygavee und erreicht die Eiskuppel zu Fuß. Die Überfahrt in MX 38 beginnt vor der Stadt am selben Ankerplatz wie der Fußweg durch die Ruinen. Für verdeckte Teilstrecken gelten die üblichen Nebelregeln.
 
 Die [Detailkarte](plans/maddraxiversum-thul-izela-2556.md#sichtlinien-und-reiseplan) erläutert die angenäherten Positionen und Sichtlinien. Das Lager liegt innerhalb der Toleranz des [Reiseplans](plans/reiserouten/2-Meeraka.md). Hauptschauplatz und Stadtzeichen nutzen dieselbe Koordinate.
+
+## MX 38 von Thul’Izela nach Waashton
+
+Für die [TWILIGHT OF THE GODS](https://de.maddraxikon.com/index.php?title=TWILIGHT_OF_THE_GODS) sind die Fahrt von Island nach Nuu’ork und die Weiterfahrt nach Waashton belegt. Der [Artikel über Aruula](https://de.maddraxikon.com/index.php?title=Aruula) nennt unterwegs die Begegnung mit Mulays Stamm. [MX 38](https://de.maddraxikon.com/index.php?title=In_den_F%C3%A4ngen_des_Weltrats_%28Heftroman%29) beschreibt, wie der Weltrat das Boot vor der Stadtmauer abfängt.
+
+Der eingezeichnete Seeweg ist eine Annäherung an die Küsten der Karte von 2556. Die Route führt östlich und südlich um Neufundland, vor der Küste von Nova Scotia und südlich von Long Island in den Hafen von Nuu’ork. Der Halt bei den Dünen liegt am Strand von New Jersey, rund sieben Kilometer westlich des [Schätzpunkts im Reiseplan](plans/reiserouten/2-Meeraka.md). Für die Anfahrt zur Stadtmauer ist ein Kurs durch die Chesapeake Bay und den Potomac bis vor das Südtor angenommen. Der Romanmarker bleibt beim Pentagon-Bunker. Dort beginnt die separate Flucht durch den Tunnel.
+
+Mit aktivem Kartennebel bleibt der Seeweg zwischen den Häfen sichtbar. Der Etappenbericht nennt die Zwischenhalte erst, wenn New York und New Jersey beide freigeschaltet sind.
 
 ## Expedition und Kratersee
 

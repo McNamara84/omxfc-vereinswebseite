@@ -1,5 +1,6 @@
 import L from 'leaflet';
 import http from './http/client';
+import { fogBounds } from './maddraxiversum-coordinates';
 import '../css/maddraxiversum-countries.css';
 
 const viewportKey = 'omxfc.maddraxiversum.afterPurchase';
@@ -9,17 +10,19 @@ export function purchaseViewport() {
         const saved = sessionStorage.getItem(viewportKey);
         if (!saved) return null;
         sessionStorage.removeItem(viewportKey);
-        const { lat, lng, zoom } = JSON.parse(saved);
-        if (Number.isFinite(lat) && Math.abs(lat) <= 90 && Number.isFinite(lng) && Math.abs(lng) <= 180
-            && Number.isInteger(zoom) && zoom >= 0 && zoom <= 12) return { lat, lng, zoom };
+        const { lat, lng, zoom, cycle } = JSON.parse(saved);
+        if (Number.isFinite(lat) && Number.isFinite(lng) && L.latLngBounds(fogBounds).contains([lat, lng])
+            && Number.isInteger(zoom) && zoom >= 0 && zoom <= 12) {
+            return Number.isInteger(cycle) ? { lat, lng, zoom, cycle } : { lat, lng, zoom };
+        }
     } catch { /* Die Karte funktioniert auch ohne Sitzungsspeicher. */ }
     return null;
 }
 
-function refreshMap(map) {
+function refreshMap(map, cycle) {
     const { lat, lng } = map.getCenter();
     try {
-        sessionStorage.setItem(viewportKey, JSON.stringify({ lat, lng, zoom: map.getZoom() }));
+        sessionStorage.setItem(viewportKey, JSON.stringify({ lat, lng, zoom: map.getZoom(), cycle }));
     } catch { /* Im privaten Modus ggf. mit dem Standardausschnitt starten. */ }
     // Auch eingebettete Ortsblätter und bereits geladene Kataloge erneuern.
     window.location.reload();
@@ -30,7 +33,8 @@ export function groupCountries(offers, project) {
     const groups = [];
     for (const offer of offers) {
         const { x, y } = project(offer.point);
-        const match = groups.find(group => Math.abs(x - group.x) < 126 && Math.abs(y - group.y) < 58);
+        const match = groups.find(group => Math.abs(x - group.x) < 126
+            && Math.abs(y - group.y) < (offer.notice || group.offers[0].notice ? 76 : 58));
         if (match) match.offers.push(offer);
         else groups.push({ x, y, offers: [offer] });
     }
@@ -60,13 +64,17 @@ export function mountCountryOffers(root, map, signal, fog, refresh = refreshMap)
 
     function choose(offer) {
         selected = offer;
-        title.textContent = offer.title + ' freischalten';
+        title.textContent = offer.notice ? offer.title : offer.title + ' freischalten';
         list.hidden = true;
+        dismiss.textContent = offer.notice ? 'Schließen' : 'Abbrechen';
         const available = wallet.availableBaxx;
-        const affordable = Number.isInteger(available) && available >= offer.cost;
-        balance.textContent = offer.cost + ' Baxx · ' + (wallet.warning || (affordable
+        const affordable = !offer.notice && Number.isInteger(available) && available >= offer.cost;
+        balance.textContent = offer.notice || offer.cost + ' Baxx · ' + (wallet.warning || (affordable
             ? 'Guthaben vor dem Kauf: ' + available + ' Baxx. Danach bleiben ' + (available - offer.cost) + ' Baxx.'
             : 'Dir fehlen noch ' + (offer.cost - available) + ' Baxx.'));
+        if (offer.cycle && !offer.notice) {
+            balance.append(' Der Kauf gilt für Matt und Aruula. Abschnitte im Kartennebel bleiben verdeckt.');
+        }
         confirm.hidden = !affordable;
         confirm.disabled = !affordable;
         confirm.textContent = 'Für ' + offer.cost + ' Baxx freischalten';
@@ -79,6 +87,7 @@ export function mountCountryOffers(root, map, signal, fog, refresh = refreshMap)
             choose(group[0]);
         } else {
             selected = null;
+            dismiss.textContent = 'Abbrechen';
             title.textContent = 'Land auswählen';
             balance.textContent = '';
             list.hidden = false;
@@ -87,7 +96,9 @@ export function mountCountryOffers(root, map, signal, fog, refresh = refreshMap)
                 const button = document.createElement('button');
                 button.type = 'button';
                 button.className = 'btn btn-outline justify-between';
-                button.textContent = offer.title + ' · ' + offer.cost + ' Baxx';
+                button.textContent = offer.title + ' · ' + (offer.notice || offer.cost + ' Baxx');
+                button.disabled = Boolean(offer.notice);
+                if (offer.notice) button.classList.add('country-upcoming');
                 button.onclick = () => choose(offer);
                 return button;
             }));
@@ -116,14 +127,15 @@ export function mountCountryOffers(root, map, signal, fog, refresh = refreshMap)
         const obstacles = [...root.parentElement.querySelectorAll('.journey-panel:not([hidden]), .leaflet-control, .map-feedback-trigger')]
             .map(el => el.getBoundingClientRect()).filter(box => box.width && box.height);
         const inView = offers.filter(offer => map.getBounds().contains(offer.point));
+        const margin = inView.some(offer => offer.notice) ? 37 : 27;
         const groups = groupCountries(inView, point => {
             const { x, y } = map.latLngToContainerPoint(point);
-            return { x: Math.max(61, Math.min(width - 61, x)), y: Math.max(27, Math.min(height - 27, y)) };
+            return { x: Math.max(61, Math.min(width - 61, x)), y: Math.max(margin, Math.min(height - margin, y)) };
         });
         for (const group of groups) {
             const { x, y } = group;
             if (obstacles.some(rect => x + origin.left + 58 > rect.left && x + origin.left - 58 < rect.right
-                && y + origin.top + 25 > rect.top && y + origin.top - 25 < rect.bottom)) continue;
+                && y + origin.top + margin > rect.top && y + origin.top - margin < rect.bottom)) continue;
 
             const offer = group.offers[0];
             const multiple = group.offers.length > 1;
@@ -140,9 +152,10 @@ export function mountCountryOffers(root, map, signal, fog, refresh = refreshMap)
             name.textContent = multiple ? group.offers.length + ' Länder'
                 : offer.country === 'sveedi' ? 'Sveedi' : offer.title;
             const price = document.createElement('strong');
-            price.textContent = multiple ? 'Auswählen' : offer.cost + ' Baxx';
+            price.textContent = multiple ? 'Auswählen' : offer.notice || offer.cost + ' Baxx';
+            if (!multiple && offer.notice) price.className = 'country-notice';
             button.setAttribute('aria-label', multiple ? 'Länder auswählen: ' + group.offers.map(o => o.title).join(', ')
-                : offer.title + ' für ' + offer.cost + ' Baxx freischalten');
+                : offer.title + (offer.notice ? ' · ' + offer.notice : ' für ' + offer.cost + ' Baxx freischalten'));
             button.replaceChildren(name, price);
             button.onclick = () => open(group.offers);
             if (!buttons.has(key)) {
@@ -157,16 +170,19 @@ export function mountCountryOffers(root, map, signal, fog, refresh = refreshMap)
     }
 
     async function buy() {
-        if (pending || !dialog.open || !selected || confirm.disabled) return;
+        if (pending || !dialog.open || !selected || selected.notice || confirm.disabled) return;
         pending = true;
         confirm.disabled = dismiss.disabled = true;
         error.textContent = '';
         try {
-            const url = root.dataset.countryPurchase.replace('__country__', selected.country);
+            const url = selected.cycle
+                ? root.dataset.cyclePurchase.replace('__cycle__', selected.cycle)
+                : root.dataset.countryPurchase.replace('__country__', selected.country);
             const { status } = await http.post(url, { cost: selected.cost }, { signal, headers: { Accept: 'application/json' } });
             if (signal.aborted) return;
             if (status !== 201) throw new Error('Buchung nicht bestätigt.');
-            refresh(map);
+            if (selected.cycle) refresh(map, selected.cycle);
+            else refresh(map);
         } catch (failure) {
             if (signal.aborted) return;
             const data = failure.response?.data;
@@ -174,7 +190,12 @@ export function mountCountryOffers(root, map, signal, fog, refresh = refreshMap)
                 wallet = data.wallet;
                 offers = data.offers;
                 redrawPending = true;
-                const current = offers.find(offer => offer.country === selected.country);
+                if (data.cycleOffers) {
+                    root.dataset.cycleOffers = JSON.stringify(data.cycleOffers);
+                    root.dispatchEvent(new Event('cycleofferschange'));
+                }
+                const current = selected.cycle ? data.cycleOffers?.[selected.cycle]
+                    : offers.find(offer => offer.country === selected.country);
                 dismiss.disabled = false;
                 if (current) choose(current);
                 else confirm.hidden = true;
@@ -191,6 +212,12 @@ export function mountCountryOffers(root, map, signal, fog, refresh = refreshMap)
         }
     }
 
+    root.parentElement.addEventListener('click', event => {
+        const button = event.target.closest('[data-unlock-cycle]');
+        if (!button || dialog.open || pending) return;
+        const offer = JSON.parse(root.dataset.cycleOffers)[button.dataset.unlockCycle];
+        if (offer && !offer.notice) open([offer]);
+    }, { signal });
     confirm.addEventListener('click', buy, { signal });
     dismiss.addEventListener('click', () => dialog.close(), { signal });
     dialog.addEventListener('cancel', event => { if (pending) event.preventDefault(); }, { signal });
