@@ -42,6 +42,19 @@ if (args[0] === 'inspect') {
     else if (format.includes('/var/lib/mysql')) console.log(process.env.MISSING_DATABASE_VOLUME ? '' : (process.env.CURRENT_DATABASE_VOLUME || 'fixture_db_data_old'));
     else if (format.includes('println .Destination')) console.log(process.env.NESTED_DATABASE_MOUNT ? '/var/lib/mysql/nested' : '/var/lib/mysql');
     else if (format.includes('/data')) console.log(process.env.MISSING_TYPESENSE_MOUNT ? '' : (process.env.TYPESENSE_DATA_TARGET || '/data'));
+} else if (args[0] === 'image') {
+    // Rollback tags share one image unless a test maps a tag to its own digest.
+    const digest = process.env.IMAGE_DIGESTS && JSON.parse(process.env.IMAGE_DIGESTS)[args[2]];
+    if (args[1] === 'inspect' && digest) {
+        const format = args.at(-1);
+        const removed = state.removedImages ?? [];
+        if (format.includes('.Id')) console.log('sha256:' + digest);
+        else if (format.includes('.RepoTags')) console.log([args[2], ...(process.env.EXTRA_IMAGE_TAG ? [process.env.EXTRA_IMAGE_TAG] : [])].join('\n'));
+        else if (format.includes('.RepoDigests')) {
+            const reference = 'ghcr.io/mcnamara84/omxfc-vereinswebseite@sha256:' + digest;
+            console.log(['omxfc-rollback@sha256:' + digest, ...(removed.includes(reference) ? [] : [reference])].join('\n'));
+        }
+    } else if (args[1] === 'rm') (state.removedImages ??= []).push(args[2]);
 } else if (args[0] === 'volume') {
     if (args[1] === 'inspect') {
         if (/^fixture_database_\d{8}T/.test(args[2]) && !state.createdVolumes?.includes(args[2]) && !process.env.EXISTING_DATABASE_TARGET) process.exit(1);
@@ -146,6 +159,7 @@ if (args[0] === 'inspect') {
 } else if (args[0] === 'ps') {
     const filter = args.find(arg => arg.startsWith('volume='));
     if (filter && filter.slice(7) === process.env.IN_USE_VOLUME) console.log('unrelated-stopped-container');
+    else if (!filter) console.log('unrelated-stopped-container');
 }
 save();
 

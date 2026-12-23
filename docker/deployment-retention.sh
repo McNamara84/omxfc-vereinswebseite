@@ -9,10 +9,36 @@ retention_database_volumes() {
     printf '%s\n' "${database_metadata[1]}" "${database_metadata[2]}"
 }
 
+# Images are pulled by digest. That reference outlives the rollback tags and is
+# not covered by "docker image prune", so release it while the tags still exist.
+# Keep it when a container or a tag outside this rollback set needs the image.
+release_deployment_image_digests() {
+    local tag="$1" own_prefix="$2" image_id names name containers used_images
+    image_id="$(docker image inspect "$tag" --format '{{.Id}}')" || return 1
+    names="$(docker image inspect "$tag" --format '{{range .RepoTags}}{{println .}}{{end}}')" || return 1
+    while IFS= read -r name; do
+        [[ -z "$name" || "$name" = "$own_prefix"* || "$name" = *@sha256:* ]] || return 0
+    done <<< "$names"
+    # The "ancestor" filter misses containers created from a digest reference.
+    containers="$(docker ps --all --quiet)" || return 1
+    if [[ -n "$containers" ]]; then
+        # shellcheck disable=SC2086
+        used_images="$(docker inspect $containers --format '{{.Image}}')" || return 1
+        grep -Fxq -- "$image_id" <<< "$used_images" && return 0
+    fi
+    names="$(docker image inspect "$tag" --format '{{range .RepoDigests}}{{println .}}{{end}}')" || return 1
+    while IFS= read -r name; do
+        [[ "$name" =~ ^ghcr\.io/mcnamara84/omxfc-vereinswebseite@sha256:[a-f0-9]{64}$ ]] || continue
+        docker image rm "$name" >/dev/null || return 1
+    done <<< "$names"
+}
+
 cleanup_deployment_retention() {
     local backup_root cutoff directory latest='' id project old_volume new_volume created
     local kept_directory kept_volume volume service tag container configured_image
-    local file database_volumes role protected_directories=''
+    local file database_volumes role protected_directories='' excess_directories=''
+    local rollback_limit="${OMXFC_ROLLBACK_LIMIT:-0}"
+    local -a owned_directories=()
     local -a metadata=()
     local protected_volumes="${OMXFC_APP_VOLUME}" protected_tags='' containers
     backup_root="$STACK_ROOT/.deployment/backups"
@@ -56,13 +82,19 @@ cleanup_deployment_retention() {
         [[ "${#metadata[@]}" = 4 && "${metadata[0]}" = "$PROJECT_NAME" ]] || continue
         [[ "${metadata[1]}" =~ ^[a-zA-Z0-9][a-zA-Z0-9_.-]*$ && "${metadata[2]}" =~ ^[a-zA-Z0-9][a-zA-Z0-9_.-]*$ && "${metadata[3]}" =~ ^[0-9]{10}$ ]] || return 1
         latest="$directory"
+        owned_directories+=("$directory")
     done
+    # An optional limit expires surplus sets before the seven days are over.
+    # Directory names are UTC timestamps, so the glob above sorts oldest first.
+    if (( rollback_limit > 0 && ${#owned_directories[@]} > rollback_limit )); then
+        excess_directories="$(printf '%s\n' "${owned_directories[@]:0:${#owned_directories[@]}-rollback_limit}")"
+    fi
 
     for kept_directory in "$backup_root"/*; do
         [[ -d "$kept_directory" && ! -L "$kept_directory" && -f "$kept_directory/retention.meta" ]] || continue
         mapfile -t metadata < "$kept_directory/retention.meta" || return 1
         [[ "${#metadata[@]}" = 4 && "${metadata[0]}" = "$PROJECT_NAME" ]] || continue
-        if [[ "$kept_directory" = "$BACKUP_DIR" || "$kept_directory" = "$latest" || "${metadata[3]}" -ge "$cutoff" ]] || grep -Fxq -- "$kept_directory" <<< "$protected_directories"; then
+        if [[ "$kept_directory" = "$BACKUP_DIR" || "$kept_directory" = "$latest" ]] || { [[ "${metadata[3]}" -ge "$cutoff" ]] && ! grep -Fxq -- "$kept_directory" <<< "$excess_directories"; } || grep -Fxq -- "$kept_directory" <<< "$protected_directories"; then
             protected_volumes+=$'\n'"${metadata[1]}"$'\n'"${metadata[2]}"
             database_volumes="$(retention_database_volumes "$kept_directory")" || return 1
             protected_volumes+=$'\n'"$database_volumes"
@@ -81,7 +113,8 @@ cleanup_deployment_retention() {
         mapfile -t metadata < "$directory/retention.meta" || return 1
         [[ "${#metadata[@]}" = 4 ]] || continue
         project="${metadata[0]}"; old_volume="${metadata[1]}"; new_volume="${metadata[2]}"; created="${metadata[3]}"
-        [[ "$project" = "$PROJECT_NAME" && "$directory" != "$BACKUP_DIR" && "$directory" != "$latest" && "$created" -lt "$cutoff" ]] || continue
+        [[ "$project" = "$PROJECT_NAME" && "$directory" != "$BACKUP_DIR" && "$directory" != "$latest" ]] || continue
+        [[ "$created" -lt "$cutoff" ]] || grep -Fxq -- "$directory" <<< "$excess_directories" || continue
         grep -Fxq -- "$directory" <<< "$protected_directories" && continue
         [[ "$(realpath -- "$directory")" = "$backup_root/$id" ]] || return 1
 
@@ -117,6 +150,7 @@ cleanup_deployment_retention() {
             tag="${OMXFC_ROLLBACK_REPOSITORY:-omxfc-rollback}:$id-$service"
             grep -Fxq -- "$tag" <<< "$protected_tags" && continue
             if docker image inspect "$tag" >/dev/null 2>&1; then
+                release_deployment_image_digests "$tag" "${OMXFC_ROLLBACK_REPOSITORY:-omxfc-rollback}:$id-" || return 1
                 docker image rm "$tag" >/dev/null || return 1
             fi
         done

@@ -180,6 +180,7 @@ jobs:
               echo 'container-prefix=maddrax'
               echo 'public-host=maddrax-fanclub.de'
               echo 'rollback-repository=omxfc-rollback'
+              echo 'rollback-limit=0'
               echo 'release-mode=tag'
             } >> "$GITHUB_OUTPUT"
           else
@@ -188,6 +189,7 @@ jobs:
               echo 'container-prefix=maddrax-test'
               echo 'public-host=test.maddrax-fanclub.de'
               echo 'rollback-repository=omxfc-test-rollback'
+              echo 'rollback-limit=3'
               echo 'release-mode=main'
             } >> "$GITHUB_OUTPUT"
           fi
@@ -223,6 +225,7 @@ jobs:
             export OMXFC_CONTAINER_PREFIX='${{ steps.target.outputs.container-prefix }}'
             export OMXFC_PUBLIC_HOST='${{ steps.target.outputs.public-host }}'
             export OMXFC_ROLLBACK_REPOSITORY='${{ steps.target.outputs.rollback-repository }}'
+            export OMXFC_ROLLBACK_LIMIT='${{ steps.target.outputs.rollback-limit }}'
             APP_CONTAINER="${OMXFC_CONTAINER_PREFIX}-app"
             NGINX_CONTAINER="${OMXFC_CONTAINER_PREFIX}-nginx"
             cd "$OMXFC_STACK_DIR"
@@ -406,6 +409,7 @@ jobs:
             # Cleanup is best effort after a successful release. Retain seven
             # days of complete rollback sets, plus the newest set and all
             # volumes/images still referenced by containers or retained sets.
+            # The test instance deploys often and keeps only its newest sets.
             echo "=== Expiring deployment rollback sets ==="
             if ! cleanup_deployment_retention; then
               echo "⚠️ Some expired rollback resources could not be removed; retained for retry"
