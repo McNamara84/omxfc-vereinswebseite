@@ -36,14 +36,9 @@ enum MaddraxiversumAtlas: string
             return true;
         }
 
-        foreach (self::cases() as $atlas) {
-            if ((! $fog || $fog->allows($atlas->country())) && is_file($atlas->path('bounds.json'))
-                && $atlas->contains($lat, $lng, $zoom)) {
-                return true;
-            }
-        }
-
-        return false;
+        return array_any(self::cases(), static fn (self $atlas): bool => (! $fog || $fog->allows($atlas->country()))
+            && is_file($atlas->path('bounds.json'))
+            && $atlas->contains($lat, $lng, $zoom));
     }
 
     private function contains(float $lat, float $lng, int $zoom): bool
