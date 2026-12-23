@@ -41,8 +41,8 @@ const run = (root, extra = {}, suffix = '') => spawnSync('bash', ['-c', 'source 
     },
 });
 
-const productionTarget = { 'container-prefix': 'maddrax', 'public-host': 'maddrax-fanclub.de', 'rollback-repository': 'omxfc-rollback' };
-const testTarget = { 'container-prefix': 'maddrax-test', 'public-host': 'test.maddrax-fanclub.de', 'rollback-repository': 'omxfc-test-rollback' };
+const productionTarget = { 'container-prefix': 'maddrax', 'public-host': 'maddrax-fanclub.de', 'rollback-repository': 'omxfc-rollback', 'rollback-limit': '0' };
+const testTarget = { 'container-prefix': 'maddrax-test', 'public-host': 'test.maddrax-fanclub.de', 'rollback-repository': 'omxfc-test-rollback', 'rollback-limit': '3' };
 const runWorkflow = (root, extra = {}, target = productionTarget) => spawnSync('bash', ['-c', Object.entries(target)
     .reduce((script, [key, value]) => script.replace(`'\${{ steps.target.outputs.${key} }}'`, `'${value}'`), workflow)
     .replace("'${{ needs.build.outputs.typesense-image }}'", `'${typesenseImage}'`)
@@ -402,6 +402,47 @@ test('expired tags, orphan code volumes and private dumps are removed; recent se
     } finally { fs.rmSync(root, { recursive: true }); }
 });
 
+test('a rollback limit expires surplus recent sets while no limit keeps the full week', () => {
+    for (const [limit, remaining] of [[undefined, 5], ['0', 5], ['3', 3], ['1', 1]]) {
+        const root = fixture();
+        try {
+            const sets = [4, 3, 2, 1].map(days => rollbackSet(root, days, 'fixture_app_data_' + days, 'fixture_app_data_' + (days - 1)));
+            const result = run(root, limit === undefined ? {} : { OMXFC_ROLLBACK_LIMIT: limit }, '; cleanup_deployment_retention');
+            assert.equal(result.status, 0, result.stderr);
+            // The set of the running deployment always counts as the newest one.
+            assert.equal(fs.readdirSync(root + '/.deployment/backups').length, remaining);
+            assert.deepEqual(sets.map(set => fs.existsSync(set.directory)), [4, 3, 2, 1].map(days => days < remaining));
+            const removedVolumes = new Set(calls(root).filter(args => args[0] === 'volume' && args[1] === 'rm').map(args => args[2]));
+            // Volumes still named by a retained set survive.
+            const expected = { 5: [], 3: [4, 3], 1: [4, 3, 2, 1, 0] }[remaining];
+            assert.deepEqual([...removedVolumes], expected.map(number => 'fixture_app_data_' + number));
+        } finally { fs.rmSync(root, { recursive: true }); }
+    }
+});
+
+test('expired sets release their pulled image digest unless a container or another tag needs it', () => {
+    for (const [digest, extra, released] of [
+        ['f'.repeat(64), {}, true],
+        // The fixture reports this image for every existing container.
+        ['b'.repeat(64), {}, false],
+        ['f'.repeat(64), { EXTRA_IMAGE_TAG: 'omxfc-test-rollback:20260101T000000Z-app' }, false],
+    ]) {
+        const root = fixture();
+        try {
+            const expired = rollbackSet(root, 8, 'fixture_app_data_expired');
+            const tag = `omxfc-rollback:${expired.id}-app`;
+            const result = run(root, { IMAGE_DIGESTS: JSON.stringify({ [tag]: digest }), ...extra }, '; cleanup_deployment_retention');
+            assert.equal(result.status, 0, result.stderr);
+            const removed = calls(root).filter(args => args[0] === 'image' && args[1] === 'rm').map(args => args[2]);
+            const reference = 'ghcr.io/mcnamara84/omxfc-vereinswebseite@sha256:' + digest;
+            assert.equal(removed.includes(reference), released);
+            assert.equal(removed.includes('omxfc-rollback@sha256:' + digest), false);
+            assert.equal(removed.includes(tag), true);
+            if (released) assert.ok(removed.indexOf(reference) < removed.indexOf(tag));
+        } finally { fs.rmSync(root, { recursive: true }); }
+    }
+});
+
 test('retention preserves a code volume used by a stopped container and an active rollback image tag', () => {
     const root = fixture();
     try {
@@ -517,7 +558,7 @@ test('test instance deployments use their own containers, public host and rollba
 });
 
 test('invalid deployment targets fail before any Docker operation', () => {
-    for (const extra of [{ OMXFC_CONTAINER_PREFIX: 'Maddrax app' }, { OMXFC_ROLLBACK_REPOSITORY: '../rollback' }]) {
+    for (const extra of [{ OMXFC_CONTAINER_PREFIX: 'Maddrax app' }, { OMXFC_ROLLBACK_REPOSITORY: '../rollback' }, { OMXFC_ROLLBACK_LIMIT: '-1' }, { OMXFC_ROLLBACK_LIMIT: '3; true' }]) {
         const root = fixture();
         try {
             assert.notEqual(run(root, extra).status, 0);

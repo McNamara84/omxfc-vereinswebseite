@@ -18,6 +18,12 @@ OMXFC_ROLLBACK_REPOSITORY="${OMXFC_ROLLBACK_REPOSITORY:-omxfc-rollback}"
     echo 'Deployment requires a valid container prefix and rollback image repository.' >&2
     exit 1
 }
+# Zero keeps every rollback set for the full seven days.
+OMXFC_ROLLBACK_LIMIT="${OMXFC_ROLLBACK_LIMIT:-0}"
+[[ "$OMXFC_ROLLBACK_LIMIT" =~ ^(0|[1-9][0-9]?)$ ]] || {
+    echo 'Deployment requires a rollback limit between 0 and 99.' >&2
+    exit 1
+}
 APP_CONTAINER="$OMXFC_CONTAINER_PREFIX-app"
 
 STACK_ROOT="$(pwd -P)"

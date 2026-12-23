@@ -1344,6 +1344,11 @@ nicht mehr referenzierte Code- und Datenbankvolumes und private Backup-Verzeichn
 als sieben Tage sind. Der neueste Rollback-Satz, laufende beziehungsweise gestoppte
 Container und Ressourcen der weiterhin aufbewahrten Sätze bleiben erhalten.
 Als aktive Compose-Eingaben verwendete Backups werden ebenfalls aufbewahrt.
+Auf der häufig aktualisierten Testinstanz bleiben unabhängig vom Alter höchstens
+die drei neuesten Rollback-Sätze erhalten (`rollback-limit` in `deploy.yml`, `0` =
+kein Mengenlimit); ältere Sätze werden samt Datenbankdump vorzeitig entfernt.
+Mit den Rollback-Tags gibt der Helfer auch die per Digest gezogenen Images frei,
+sofern weder ein Container noch ein anderer Tag sie verwendet.
 Die Bereinigung erfasst auch eindeutig erkannte Backups älterer Deployments;
 unbekannte oder manuell angelegte Verzeichnisse bleiben erhalten.
 
@@ -1900,7 +1905,8 @@ Deployment von einer älteren Laravel-Version wird die Pause per Feature-Check
 
 Nach erfolgreich abgeschlossenen Healthchecks bereinigt der Workflow abgelaufene
 Rollback-Sätze einschließlich ihrer Tags, unbenutzten Codevolumes und privaten
-Backups. Der neueste Satz und die letzten sieben Tage bleiben erhalten; aktive
+Backups. Der neueste Satz und die letzten sieben Tage bleiben erhalten, auf der
+Testinstanz höchstens die drei neuesten Sätze; aktive
 Compose-Eingaben und referenzierte Ressourcen werden geschützt. Zusätzlich werden
 alte, unreferenzierte Images dieses Repositories entfernt. Datenbank-, Typesense-
 und Storage-Volumes werden durch diese Bereinigung nicht entfernt.
