@@ -1,6 +1,7 @@
 import L from 'leaflet';
 import http from './http/client';
 import { fogBounds } from './maddraxiversum-coordinates';
+import { positionZoom } from './maddraxiversum-millan-bounds';
 import '../css/maddraxiversum-countries.css';
 
 const viewportKey = 'omxfc.maddraxiversum.afterPurchase';
@@ -12,7 +13,7 @@ export function purchaseViewport() {
         sessionStorage.removeItem(viewportKey);
         const { lat, lng, zoom, cycle } = JSON.parse(saved);
         if (Number.isFinite(lat) && Number.isFinite(lng) && L.latLngBounds(fogBounds).contains([lat, lng])
-            && Number.isInteger(zoom) && zoom >= 0 && zoom <= 12) {
+            && Number.isInteger(zoom) && zoom >= 0 && positionZoom({ lat, lng }, zoom) === zoom) {
             return Number.isInteger(cycle) ? { lat, lng, zoom, cycle } : { lat, lng, zoom };
         }
     } catch { /* Die Karte funktioniert auch ohne Sitzungsspeicher. */ }
@@ -112,7 +113,7 @@ export function mountCountryOffers(root, map, signal, fog, refresh = refreshMap)
             return;
         }
         redrawPending = false;
-        if (!fog || root.hasAttribute('data-picking')) {
+        if (!fog || root.hasAttribute('data-picking') || root.parentElement.hasAttribute('data-millan-active')) {
             layer.replaceChildren();
             buttons.clear();
             return;

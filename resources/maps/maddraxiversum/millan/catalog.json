@@ -1,0 +1,929 @@
+{
+  "places": [
+    {
+      "id": "01",
+      "title": "Domo",
+      "body": "Zwei der sechs Turmspitzen stehen noch. Vor dem Westportal liegt die herausgerissene Tür. Durch das lückenhafte Marmordach fällt Licht in die fünf Schiffe.",
+      "note": "Reale Lage des Mailänder Doms. Die Fassade folgt der Beschreibung im Roman.",
+      "source": "MX 5 · MX 112",
+      "region": "millan",
+      "minZoom": 14,
+      "zoom": 16,
+      "location": "real",
+      "state": "überliefert bis 2520, für 2556 fortgeschrieben",
+      "reference": [
+        9.19139,
+        45.46417
+      ],
+      "points": [
+        [
+          9.1914101,
+          45.4641543
+        ]
+      ]
+    },
+    {
+      "id": "02",
+      "title": "Domplatz",
+      "body": "Mehr als zweihundert Meter freier Platz liegen zwischen dem Domo und den bewaldeten Schutthügeln. Einzelne Mauerreste säumen den Rand.",
+      "note": "Realer Standort. Die Darstellung verbindet zwei Beschreibungen des Platzes.",
+      "source": "MX 5 · MX 112",
+      "region": "millan",
+      "minZoom": 15,
+      "zoom": 17,
+      "location": "real",
+      "state": "zeichnerische Annahme",
+      "points": [
+        [
+          9.1840561,
+          45.4627673
+        ]
+      ]
+    },
+    {
+      "id": "03",
+      "title": "Teatro",
+      "body": "Das einstige Opernhaus ist noch zu erkennen. Wo früher die Bühne war, versorgte man im Jahr 2520 die Verwundeten.",
+      "note": "Die Scala liegt rund 400 Meter nordwestlich des Doms. Ihr Äußeres ist rekonstruiert.",
+      "source": "MX 112",
+      "region": "millan",
+      "minZoom": 15,
+      "zoom": 17,
+      "location": "real",
+      "state": "überliefert bis 2520, für 2556 fortgeschrieben",
+      "reference": [
+        9.18917,
+        45.4675
+      ],
+      "points": [
+        [
+          9.1812134,
+          45.4690517
+        ]
+      ]
+    },
+    {
+      "id": "04",
+      "title": "Festung des Blutes",
+      "body": "Bis 2516 herrschten hier die Nosfera. Als die Treibstofflager explodierten, brannte der sechsstöckige Block mit seinem Innenhof aus. Die schwarze Ruine blieb als Mahnmal.",
+      "note": "Die Lage links des Wegs vor dem Kloster ist aus den beschriebenen Fußwegen abgeleitet.",
+      "source": "MX 5 · MX 112",
+      "region": "millan",
+      "minZoom": 14,
+      "zoom": 16,
+      "location": "abgeleitet",
+      "state": "überliefert bis 2520, für 2556 fortgeschrieben",
+      "points": [
+        [
+          9.1642807,
+          45.4666247
+        ]
+      ]
+    },
+    {
+      "id": "05",
+      "title": "Santa Maria delle Grazie",
+      "body": "Das Kloster hat fast unbeschadet überdauert. Hinter dem verschütteten Eingang ist Leonardos „Letztes Abendmahl“ noch zu sehen, verblasst und mit Fehlstellen.",
+      "note": "Das Dominikanerkloster liegt rund 1,6 Kilometer westlich des Doms.",
+      "source": "MX 112",
+      "region": "millan",
+      "minZoom": 15,
+      "zoom": 16,
+      "location": "real",
+      "state": "überliefert bis 2520, für 2556 fortgeschrieben",
+      "short": "Kloster",
+      "reference": [
+        9.17111,
+        45.46583
+      ],
+      "points": [
+        [
+          9.1710785,
+          45.4619871
+        ]
+      ]
+    },
+    {
+      "id": "06",
+      "title": "Palisadenzaun",
+      "body": "Nach dem Brand errichteten die Dörfer einen über vier Meter hohen Zaun. Er umschließt den ältesten Teil Millans und die Festung.",
+      "note": "Rund ein Quadratkilometer ist belegt. Der Verlauf der Palisade ist angenähert.",
+      "source": "MX 112",
+      "region": "millan",
+      "minZoom": 15,
+      "zoom": 17,
+      "location": "abgeleitet",
+      "state": "überliefert bis 2520, für 2556 fortgeschrieben",
+      "short": "Palisade",
+      "points": [
+        [
+          9.1839325,
+          45.457219
+        ]
+      ]
+    },
+    {
+      "id": "07",
+      "title": "Großes Tor",
+      "body": "Von hier führt der Weg an der Festung und am Kloster vorbei zum Domplatz. Im Jahr 2520 brannten Fackeln am Eingang.",
+      "note": "Die Lage im Westen ergibt sich aus der Reihenfolge der Schauplätze.",
+      "source": "MX 112",
+      "region": "millan",
+      "minZoom": 15,
+      "zoom": 16,
+      "location": "Vorschlag",
+      "state": "überliefert bis 2520, für 2556 fortgeschrieben",
+      "points": [
+        [
+          9.1576065,
+          45.4642843
+        ]
+      ]
+    },
+    {
+      "id": "08",
+      "title": "Kanalausfluss",
+      "body": "Unter einem Erdwall münden drei große Rohre in ein tiefes Becken. Das schmutzige Wasser wälzt sich in drei Armen durch den Wald.",
+      "note": "Am südlichen Zaun belegt. Der genaue Standort im Südwesten ist vorgeschlagen.",
+      "source": "MX 112",
+      "region": "millan",
+      "minZoom": 15,
+      "zoom": 17,
+      "location": "abgeleitet",
+      "state": "überliefert bis 2520, für 2556 fortgeschrieben",
+      "points": [
+        [
+          9.1644661,
+          45.4585628
+        ]
+      ]
+    },
+    {
+      "id": "09",
+      "title": "Einsturzgrube",
+      "body": "Die Straße ist über ihre ganze Breite eingebrochen. Ein schmaler Steg führt daran vorbei.",
+      "note": "Die Grube ist vom Domturm aus einsehbar. Ihre genaue Lage bleibt offen.",
+      "source": "MX 112",
+      "region": "millan",
+      "minZoom": 15,
+      "zoom": 17,
+      "location": "Vorschlag",
+      "state": "überliefert bis 2520, für 2556 fortgeschrieben",
+      "points": [
+        [
+          9.1769493,
+          45.4646744
+        ]
+      ]
+    },
+    {
+      "id": "10",
+      "title": "Durchbruch von 2520",
+      "body": "Die Kriegshunde der Angreifer rissen hier die Palisade ein. Helleres Holz erinnert an die Reparatur.",
+      "note": "Der Angriff ist belegt. Nordlage und Ersatzbohlen sind zeichnerische Ergänzungen.",
+      "source": "MX 112",
+      "region": "millan",
+      "minZoom": 15,
+      "zoom": 17,
+      "location": "Vorschlag",
+      "state": "überliefert bis 2520, für 2556 fortgeschrieben",
+      "short": "Durchbruch",
+      "points": [
+        [
+          9.1727471,
+          45.471262
+        ]
+      ]
+    },
+    {
+      "id": "11",
+      "title": "Backsteingehöft",
+      "body": "Ein schmaler Steg verband das windschiefe Ziegelhaus mit einer nur fünf Meter entfernten Scheune.",
+      "note": "Nahe am Domplatz belegt. Ob das Gehöft den Brand überstand, ist unbekannt.",
+      "source": "MX 5",
+      "region": "millan",
+      "minZoom": 15,
+      "zoom": 17,
+      "location": "Vorschlag",
+      "state": "überliefert bis 2520, für 2556 fortgeschrieben",
+      "short": "Gehöft",
+      "points": [
+        [
+          9.1790505,
+          45.4605567
+        ]
+      ]
+    },
+    {
+      "id": "12",
+      "title": "Olanya",
+      "body": "Gelbbraunes Wasser fließt zwischen versumpften Ufern. Von der Festung aus war der Fluss zu sehen. Der Weg nach Sansiiro kreuzt ihn.",
+      "note": "Die Lage im Westen orientiert sich am Verlauf der Olona.",
+      "source": "MX 5",
+      "region": "millan",
+      "minZoom": 13,
+      "zoom": 17,
+      "location": "abgeleitet",
+      "state": "überliefert bis 2520, für 2556 fortgeschrieben",
+      "points": [
+        [
+          9.1534661,
+          45.46047
+        ],
+        [
+          9.1540222,
+          45.4719554
+        ],
+        [
+          9.1551346,
+          45.4539679
+        ]
+      ]
+    },
+    {
+      "id": "13",
+      "title": "Hochhausruinen",
+      "body": "Über den Wipfeln ragen hohle Türme auf. Tausende Fensterhöhlen stehen offen. Auf den Flachdächern wächst Gestrüpp.",
+      "note": "Beiderseits der Festung belegt. Weitere Türme sind frei gesetzt.",
+      "source": "MX 5",
+      "region": "millan",
+      "minZoom": 15,
+      "zoom": 17,
+      "location": "Vorschlag",
+      "state": "überliefert bis 2520, für 2556 fortgeschrieben",
+      "short": "Hochhäuser",
+      "points": [
+        [
+          9.1619942,
+          45.4722154
+        ],
+        [
+          9.162056,
+          45.4540112
+        ]
+      ]
+    },
+    {
+      "id": "14",
+      "title": "Götzenhäuser",
+      "body": "So nennen die Einheimischen die alten Kirchen. Einige haben die Jahrhunderte zwischen den Ruinen überstanden.",
+      "note": "Sant’Ambrogio und San Lorenzo sind eine mögliche Auswahl.",
+      "source": "MX 5",
+      "region": "millan",
+      "minZoom": 15,
+      "zoom": 17,
+      "location": "Vorschlag",
+      "state": "überliefert bis 2520, für 2556 fortgeschrieben",
+      "points": [
+        [
+          9.1738594,
+          45.4579993
+        ]
+      ]
+    },
+    {
+      "id": "15",
+      "title": "Dorf der Millani",
+      "body": "Rund fünfzig Häuser, Ställe und Hütten stehen am steilen Hang. Bei Gefahr suchen die Dorfbewohner Zuflucht hinter dem Eisentor der Kirche.",
+      "note": "Östlich der Festung belegt. Die Bewohnung im Jahr 2556 ist eine Annahme.",
+      "source": "MX 5",
+      "region": "millan",
+      "minZoom": 13,
+      "zoom": 16,
+      "location": "abgeleitet",
+      "state": "überliefert bis 2520, für 2556 fortgeschrieben",
+      "short": "Millani",
+      "points": [
+        [
+          9.2006798,
+          45.4700485
+        ]
+      ]
+    },
+    {
+      "id": "16",
+      "title": "Toonos Gasthof",
+      "body": "Vom höchsten Punkt des Dorfes blickt man über den Wald zur Festung, zum Domo und zur Scala. Die Kirche ist rund 300 Meter entfernt.",
+      "note": "Der Gasthof liegt am westlichen Rand des Hügels.",
+      "source": "MX 5",
+      "region": "millan",
+      "minZoom": 15,
+      "zoom": 17,
+      "location": "abgeleitet",
+      "state": "überliefert bis 2520, für 2556 fortgeschrieben",
+      "short": "Gasthof",
+      "points": [
+        [
+          9.1974663,
+          45.4696151
+        ]
+      ]
+    },
+    {
+      "id": "17",
+      "title": "Nordhügel",
+      "body": "Von dieser Anhöhe vor dem Zaun aus griffen die Kriegstatter im Jahr 2520 die Verbotene Stadt an.",
+      "note": "Die genaue Lage des Hügels ist frei gewählt.",
+      "source": "MX 112",
+      "region": "millan",
+      "minZoom": 15,
+      "zoom": 17,
+      "location": "Vorschlag",
+      "state": "zeichnerische Annahme",
+      "points": [
+        [
+          9.1847977,
+          45.4736455
+        ]
+      ]
+    },
+    {
+      "id": "18",
+      "title": "Waldpfad mit Jeepwrack",
+      "body": "Zehn Gehminuten vor den ersten Ruinen blieb 2516 ein Hummer liegen. Der Pfad führt aus dem Süden zur Stadt.",
+      "note": "Der Ausfall ist belegt. Das überwucherte Wrack ist eine mögliche Spur.",
+      "source": "MX 5",
+      "region": "millan",
+      "minZoom": 15,
+      "zoom": 17,
+      "location": "Vorschlag",
+      "state": "überliefert bis 2520, für 2556 fortgeschrieben",
+      "short": "Waldpfad",
+      "points": [
+        [
+          9.1980225,
+          45.4531876
+        ]
+      ]
+    },
+    {
+      "id": "19",
+      "title": "Sansiiro",
+      "body": "Etwa 250 Menschen lebten hier. Der Häuptling trägt den Titel Calciatore. Im Glauben an Meazza und in den Geschichten von den Tifoosi lebt die alte Welt fort.",
+      "note": "Rund 3,5 Kilometer westnordwestlich des Tores beim früheren Stadion San Siro.",
+      "source": "MX 112",
+      "region": "sansiiro",
+      "minZoom": 13,
+      "zoom": 16,
+      "location": "abgeleitet",
+      "state": "überliefert bis 2520, für 2556 fortgeschrieben",
+      "points": [
+        [
+          9.134494,
+          45.4785072
+        ]
+      ]
+    },
+    {
+      "id": "20",
+      "title": "Ring der Dörfer",
+      "body": "Sechzehn Gemeinden mit je 200 bis 300 Menschen bestellten die fruchtbare Ebene. Zwischen den Feldern steigen Rauchfahnen auf.",
+      "note": "Nur Sansiiro ist namentlich bekannt. Ob das Dorf der Millani mitzählt, bleibt offen.",
+      "source": "MX 112",
+      "region": "umland",
+      "minZoom": 13,
+      "zoom": 15,
+      "location": "Vorschlag",
+      "state": "überliefert bis 2520, für 2556 fortgeschrieben",
+      "points": [
+        [
+          8.9954157,
+          45.4716872
+        ],
+        [
+          9.0426226,
+          45.4589328
+        ],
+        [
+          8.9900513,
+          45.4428369
+        ],
+        [
+          9.1316657,
+          45.521253
+        ],
+        [
+          9.1487944,
+          45.4751631
+        ],
+        [
+          9.1703482,
+          45.5833413
+        ],
+        [
+          9.1805893,
+          45.5110466
+        ],
+        [
+          9.2237245,
+          45.5377363
+        ],
+        [
+          9.3552697,
+          45.525963
+        ],
+        [
+          9.2336089,
+          45.4513429
+        ],
+        [
+          9.3632325,
+          45.4473027
+        ],
+        [
+          9.1740196,
+          45.4390088
+        ],
+        [
+          9.2267658,
+          45.4300755
+        ],
+        [
+          9.3064976,
+          45.3817693
+        ],
+        [
+          9.1680295,
+          45.4180017
+        ]
+      ]
+    },
+    {
+      "id": "21",
+      "title": "Montsaa",
+      "body": "Aus dem früheren Monza brachten Händler Petroleum in die Dörfer rund um Millan. Die Vorräte galten als unerschöpflich.",
+      "note": "Reale Lage nordöstlich von Millan. Die schwarzen Tümpel sind ein Vorschlag.",
+      "source": "MX 112",
+      "region": "umland",
+      "minZoom": 13,
+      "zoom": 15,
+      "location": "real",
+      "state": "überliefert bis 2520, für 2556 fortgeschrieben",
+      "points": [
+        [
+          9.266667,
+          45.583333
+        ]
+      ]
+    },
+    {
+      "id": "22",
+      "title": "Lichtung im Wald",
+      "body": "Der Flugpanzer EWAT riss 2520 bei seiner Notlandung eine lange Furche in den Morast und drang dreißig Meter in den Wald ein.",
+      "note": "Etwa acht Kilometer von Sansiiro. Richtung und heutige Schneise sind angenommen.",
+      "source": "MX 112",
+      "region": "umland",
+      "minZoom": 13,
+      "zoom": 15,
+      "location": "Vorschlag",
+      "state": "überliefert bis 2520, für 2556 fortgeschrieben",
+      "short": "Lichtung",
+      "points": [
+        [
+          9.0587159,
+          45.4230555
+        ]
+      ]
+    },
+    {
+      "id": "23",
+      "title": "Lager der Kriegstatter",
+      "body": "Nach dem Zug über einen alten Alpenpass lagerten die Söldner und ihre Kriegshunde am Waldrand nördlich der Dörfer.",
+      "note": "Der historische Lagerplatz lag rund zwölf Kilometer vor dem Tor.",
+      "source": "MX 112 · 2520",
+      "region": "umland",
+      "minZoom": 13,
+      "zoom": 15,
+      "location": "abgeleitet",
+      "state": "überliefert bis 2520, für 2556 fortgeschrieben",
+      "short": "Lager von 2520",
+      "points": [
+        [
+          9.1537306,
+          45.5722572
+        ]
+      ]
+    },
+    {
+      "id": "24",
+      "title": "Altes Flugfeld",
+      "body": "Für das Jahr 1961 ist im Nordwesten ein kleiner Flughafen überliefert. Zwischen den Bäumen könnte man noch Reste einer Halle erkennen.",
+      "note": "Die heute sichtbaren Spuren sind eine freie Ergänzung.",
+      "source": "HC 18",
+      "region": "umland",
+      "minZoom": 13,
+      "zoom": 15,
+      "location": "Vorschlag",
+      "state": "überliefert bis 2520, für 2556 fortgeschrieben",
+      "points": [
+        [
+          9.100871,
+          45.5892973
+        ]
+      ]
+    },
+    {
+      "id": "12a",
+      "title": "Furt nach Sansiiro",
+      "body": "Der Weg vom großen Tor nach Sansiiro muss den Olanya queren. Eine flache Stelle zwischen den bewachsenen Ufern bietet sich dafür an.",
+      "note": "Vorschlag für den Übergang. Der Fluss selbst ist belegt.",
+      "source": "MX 5",
+      "region": "millan",
+      "minZoom": 16,
+      "zoom": 17,
+      "location": "Vorschlag",
+      "state": "zeichnerische Annahme",
+      "parent": "12",
+      "points": [
+        [
+          9.1532807,
+          45.4642409
+        ]
+      ]
+    },
+    {
+      "id": "14a",
+      "title": "Sant’Ambrogio",
+      "body": "Eine alte Kirche südlich der Palisade. Ihr Name ist in der Erinnerung an das frühere Mailand erhalten.",
+      "note": "Realer Standort. Die Erhaltung als Götzenhaus ist vorgeschlagen.",
+      "source": "MX 5",
+      "region": "millan",
+      "minZoom": 16,
+      "zoom": 17,
+      "location": "real",
+      "state": "zeichnerische Annahme",
+      "parent": "14",
+      "reference": [
+        9.175833,
+        45.4625
+      ],
+      "points": [
+        [
+          9.1702133,
+          45.4555718
+        ]
+      ]
+    },
+    {
+      "id": "14b",
+      "title": "San Lorenzo",
+      "body": "Zwischen den überwucherten Ruinen könnte sich ein weiteres der alten Götzenhäuser erhalten haben.",
+      "note": "Realer Standort. Der Zustand im Jahr 2556 ist frei ergänzt.",
+      "source": "MX 5",
+      "region": "millan",
+      "minZoom": 16,
+      "zoom": 17,
+      "location": "real",
+      "state": "zeichnerische Annahme",
+      "parent": "14",
+      "reference": [
+        9.18194,
+        45.45833
+      ],
+      "points": [
+        [
+          9.1817078,
+          45.4547482
+        ]
+      ]
+    },
+    {
+      "id": "15a",
+      "title": "Kirche der Millani",
+      "body": "Die Häuser stehen rings um den Kirchplatz. Der alte Steinbau mit seinem Turm und dem Eisentor dient den Bewohnern als Zuflucht.",
+      "note": "Die Anordnung der Häuser auf dem Hügel ist angenähert.",
+      "source": "MX 5",
+      "region": "millan",
+      "minZoom": 16,
+      "zoom": 17,
+      "location": "Vorschlag",
+      "state": "überliefert bis 2520, für 2556 fortgeschrieben",
+      "parent": "15",
+      "points": [
+        [
+          9.200927,
+          45.4716087
+        ]
+      ]
+    },
+    {
+      "id": "15b",
+      "title": "Dornenhecke",
+      "body": "Eine lange Hecke voller Dornen säumt den Weg von Toonos Gasthof zur Kirche im Dorf der Millani.",
+      "note": "Der Weg ist beschrieben, sein genauer Verlauf bleibt offen.",
+      "source": "MX 5",
+      "region": "millan",
+      "minZoom": 16,
+      "zoom": 17,
+      "location": "Vorschlag",
+      "state": "überliefert bis 2520, für 2556 fortgeschrieben",
+      "parent": "15",
+      "points": [
+        [
+          9.1995056,
+          45.4686617
+        ]
+      ]
+    },
+    {
+      "id": "19a",
+      "title": "Stadionruine",
+      "body": "Elf geborstene Türme umgeben die bewaldete Spielfläche. Rote Dachträger liegen quer über dem Ring. So könnte die „Hölle von Sansiiro“ heute aussehen.",
+      "note": "Die Ruine ist ein Vorschlag nach dem realen Stadion. Der Roman überliefert die Bräuche.",
+      "source": "MX 112 · Entwurf",
+      "region": "sansiiro",
+      "minZoom": 16,
+      "zoom": 18,
+      "location": "real",
+      "state": "zeichnerische Annahme",
+      "parent": "19",
+      "reference": [
+        9.12389,
+        45.47806
+      ],
+      "points": [
+        [
+          9.1239043,
+          45.4780594
+        ]
+      ]
+    },
+    {
+      "id": "19b",
+      "title": "Weiher",
+      "body": "Direkt neben dem Zugang zum Dorf liegt ein kleiner Weiher. Am Ufer zwischen den Wachtürmen und dem Weg wächst Schilf.",
+      "note": "Die Lage am Eingang ist überliefert.",
+      "source": "MX 112",
+      "region": "sansiiro",
+      "minZoom": 16,
+      "zoom": 18,
+      "location": "Vorschlag",
+      "state": "überliefert bis 2520, für 2556 fortgeschrieben",
+      "parent": "19",
+      "points": [
+        [
+          9.1389375,
+          45.4762311
+        ]
+      ]
+    },
+    {
+      "id": "19c",
+      "title": "Dorfbrunnen",
+      "body": "Alle Wege treffen auf dem einzigen größeren Platz des Dorfes zusammen. In seiner Mitte steht der Brunnen.",
+      "note": "In der Nähe liegt das Haus des Häuptlings.",
+      "source": "MX 112",
+      "region": "sansiiro",
+      "minZoom": 16,
+      "zoom": 18,
+      "location": "Vorschlag",
+      "state": "überliefert bis 2520, für 2556 fortgeschrieben",
+      "short": "Brunnen",
+      "parent": "19",
+      "points": [
+        [
+          9.1348666,
+          45.476996
+        ]
+      ]
+    },
+    {
+      "id": "19d",
+      "title": "Haus des Calciatore",
+      "body": "Das größte Haus am Platz gehört dem Häuptling. Sein Titel Calciatore erinnert an die Fußballer des früheren Mailand.",
+      "note": "Die Lage am Platz ist belegt.",
+      "source": "MX 112",
+      "region": "sansiiro",
+      "minZoom": 16,
+      "zoom": 18,
+      "location": "Vorschlag",
+      "state": "überliefert bis 2520, für 2556 fortgeschrieben",
+      "short": "Calciatore",
+      "parent": "19",
+      "points": [
+        [
+          9.1346005,
+          45.4779848
+        ]
+      ]
+    },
+    {
+      "id": "19e",
+      "title": "Bau der Bewahrer",
+      "body": "Die Bewahrer lehnen die Technik der alten Welt ab. In Sansiiro verfügte die Glaubensgruppe über einen eigenen Bau.",
+      "note": "Der Standort im Dorf ist frei gewählt.",
+      "source": "MX 112",
+      "region": "sansiiro",
+      "minZoom": 16,
+      "zoom": 18,
+      "location": "Vorschlag",
+      "state": "überliefert bis 2520, für 2556 fortgeschrieben",
+      "short": "Bewahrer",
+      "parent": "19",
+      "points": [
+        [
+          9.1329774,
+          45.4774438
+        ]
+      ]
+    },
+    {
+      "id": "19f",
+      "title": "Cravellis Kranhaus",
+      "body": "Wellblech, Altreifen und Schrott bilden die Werkstatt. Über dem Flachdach ragt die abgespannte Kabine eines Baukrans fast zwanzig Meter auf.",
+      "note": "2520 beschrieben. Das Kranhaus als Wahrzeichen von 2556 ist eine Fortschreibung.",
+      "source": "MX 112",
+      "region": "sansiiro",
+      "minZoom": 16,
+      "zoom": 18,
+      "location": "Vorschlag",
+      "state": "überliefert bis 2520, für 2556 fortgeschrieben",
+      "short": "Kranhaus",
+      "parent": "19",
+      "points": [
+        [
+          9.1332435,
+          45.4758952
+        ]
+      ]
+    },
+    {
+      "id": "19g",
+      "title": "Erdwall und Wachttürme",
+      "body": "Strohgedeckte Häuser bilden Teile der Außenfront. Zwei wacklige Türme und niedrige Palisadenbündel bewachen den Zugang.",
+      "note": "Die Bauweise ist beschrieben. Der Verlauf des Walls ist angenähert.",
+      "source": "MX 112",
+      "region": "sansiiro",
+      "minZoom": 16,
+      "zoom": 18,
+      "location": "Vorschlag",
+      "state": "überliefert bis 2520, für 2556 fortgeschrieben",
+      "short": "Erdwall",
+      "parent": "19",
+      "points": [
+        [
+          9.1384586,
+          45.4770147
+        ]
+      ]
+    }
+  ],
+  "lines": {
+    "motorbike": [
+      [
+        9.1576065,
+        45.4642843
+      ],
+      [
+        9.1625504,
+        45.4650644
+      ],
+      [
+        9.1687302,
+        45.4659746
+      ],
+      [
+        9.1769493,
+        45.4646744
+      ],
+      [
+        9.1839325,
+        45.4636775
+      ],
+      [
+        9.1895562,
+        45.464501
+      ]
+    ],
+    "attack": [
+      [
+        9.0962668,
+        45.6368085
+      ],
+      [
+        9.1434737,
+        45.5977863
+      ],
+      [
+        9.1537304,
+        45.5722572
+      ],
+      [
+        9.1709395,
+        45.5346932
+      ],
+      [
+        9.1816683,
+        45.500413
+      ],
+      [
+        9.1848011,
+        45.4850703
+      ],
+      [
+        9.1848011,
+        45.4736358
+      ],
+      [
+        9.1727419,
+        45.4712584
+      ]
+    ],
+    "trade": [
+      [
+        9.2666836,
+        45.5833413
+      ],
+      [
+        9.2421789,
+        45.5491207
+      ],
+      [
+        9.2117091,
+        45.5253735
+      ],
+      [
+        9.2138548,
+        45.5016161
+      ],
+      [
+        9.2030402,
+        45.4742377
+      ],
+      [
+        9.2006798,
+        45.4700545
+      ]
+    ],
+    "sewer": [
+      [
+        9.1642807,
+        45.4666247
+      ],
+      [
+        9.1673706,
+        45.4654112
+      ],
+      [
+        9.1693482,
+        45.4654979
+      ],
+      [
+        9.1769493,
+        45.4646744
+      ],
+      [
+        9.1843651,
+        45.4621605
+      ],
+      [
+        9.1914101,
+        45.4641543
+      ]
+    ],
+    "outfall": [
+      [
+        9.1693482,
+        45.4654979
+      ],
+      [
+        9.1670616,
+        45.4649778
+      ],
+      [
+        9.1653313,
+        45.4608601
+      ],
+      [
+        9.1644661,
+        45.4585628
+      ]
+    ],
+    "ford": [
+      [
+        9.138753,
+        45.476946
+      ],
+      [
+        9.1426153,
+        45.4773372
+      ],
+      [
+        9.1475506,
+        45.4733951
+      ],
+      [
+        9.1516276,
+        45.4679478
+      ],
+      [
+        9.1533013,
+        45.4642458
+      ],
+      [
+        9.1575928,
+        45.4642759
+      ]
+    ]
+  }
+}

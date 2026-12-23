@@ -1,0 +1,328 @@
+/* The Leaflet element keeps its identity. Only its available grid cell changes. */
+.maddraxiversum-map[data-millan-active] {
+    --sea: #0f3040;
+    --bar: #194b5b;
+    --paper: #fff9eb;
+    --mint: #dfeee9;
+    --teal: #076c68;
+    --gold: #f6b551;
+    --rust: #9c4426;
+    --line: #e6d9c7;
+    --rail: clamp(310px, 24%, 360px);
+    --head: clamp(50px, 7vh, 72px);
+    --foot: 52px;
+    --pad: 16px;
+    display: grid;
+    flex: 1 1 0;
+    min-width: 0;
+    padding: var(--pad);
+    grid-template-columns: minmax(0, 1fr) var(--rail);
+    grid-template-rows: var(--head) minmax(0, 1fr) var(--foot);
+    min-height: 0;
+    color: var(--sea);
+    font-family: var(--font-sans);
+}
+[data-millan-active] #map {
+    grid-area: 2 / 1;
+    min-height: 0;
+    border: 0;
+    border-radius: 0;
+    height: 100%;
+    font-family: var(--font-sans);
+}
+[data-millan-active] :is(.journey-controls,.journey-overlay,.leaflet-control-zoom),
+[data-millan][hidden], [data-millan] [hidden], .millan-status[hidden] { display: none; }
+[data-millan]:not([hidden]) { display: contents; }
+[data-millan] button:not(:disabled), .millan-layers label, .millan-pin { cursor: pointer; }
+[data-millan] :focus-visible, .millan-pin:focus-visible {
+    outline: 3px solid #148eb8;
+    outline-offset: -3px;
+    box-shadow: 0 0 0 2px white;
+}
+.millan-nav, .millan-zoom {
+    color: var(--paper);
+    background: var(--sea);
+    font-weight: 700;
+}
+.millan-nav {
+    display: grid;
+    grid-area: 1 / 1 / 2 / -1;
+    grid-template-columns: 1.15fr 1fr 1fr 1fr var(--rail);
+    font-size: clamp(14px, 1.2vw, 18px);
+}
+.millan-nav h2, #millan-index h2, .millan-story h3 {
+    font: 600 clamp(23px, 2vw, 30px)/1.16 "Source Serif 4", Georgia, serif;
+}
+.millan-nav h2, .millan-nav button, .millan-side footer button, [data-millan-close] {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+.millan-nav small, .millan-band, .millan-layers h3, #millan-index :is(small,h3), [data-millan-source] {
+    font: 600 12px/1.45 ui-monospace, monospace;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+}
+.millan-nav small { color: var(--gold); }
+.millan-nav [data-region], .millan-zoom [data-step] { background: var(--bar); }
+.millan-nav button:hover, .millan-zoom button:enabled:hover, [data-millan-back].is-index { background: var(--teal); }
+.millan-nav button[aria-current=true], .millan-zoom button[aria-current=true],
+.millan-nav button[aria-current=true]:hover, .millan-zoom button[aria-current=true]:enabled:hover { background: var(--gold); color: var(--sea); }
+[data-millan-back]::before, [data-millan-close]::before, .millan-side footer button::before {
+    content: "";
+    background: url(../images/maddraxiversum/millan/map.svg) center no-repeat;
+    width: 21px;
+    height: 21px;
+}
+[data-millan-back].is-index::before, [data-millan-close]::before { background-image: url(../images/maddraxiversum/millan/close.svg); }
+[data-millan-close]::before { filter: brightness(.35); }
+.millan-side footer button::before { background-image: url(../images/maddraxiversum/millan/list.svg); }
+.millan-zoom {
+    grid-area: 3 / 1;
+    display: flex;
+    align-items: center;
+    padding: 5px 10px;
+    font: 600 14px/1 ui-monospace, monospace;
+    gap: 3px;
+}
+.millan-zoom button { height: 100%; width: clamp(36px, 3.8vw, 55px); border-radius: 6px; }
+.millan-zoom [data-step] { font-size: 21px; width: 40px; }
+.millan-zoom :disabled { opacity: .48; }
+.millan-hint { margin: auto; font: 500 14px var(--font-sans); }
+[data-millan-scale] { margin-left: auto; pointer-events: none; }
+[data-millan-scale] .leaflet-control-scale-line {
+    background: transparent;
+    border-color: var(--paper);
+    color: var(--paper);
+    text-shadow: none;
+    text-align: center;
+    font: 11px/1.3 ui-monospace, monospace;
+    white-space: nowrap;
+}
+.millan-side {
+    grid-area: 2 / 2 / 4 / 3;
+    background: var(--paper);
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    overflow: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    color-scheme: light;
+    font-size: 16px;
+}
+.millan-layers, .millan-story, .millan-side footer { padding: clamp(14px, 1.45vw, 24px); }
+.millan-layers h3, #millan-index h3 { margin: 0 0 7px; color: var(--teal); }
+.millan-layers label, [data-millan-related] button, #millan-index button {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-weight: 650;
+    min-height: 42px;
+    gap: 9px;
+}
+.millan-layers label + label, [data-millan-related] button, #millan-index button { border-top: 1px solid var(--line); }
+.millan-layers input {
+    cursor: pointer;
+    appearance: none;
+    border: 0;
+    border-radius: 99px;
+    background: #928876;
+    padding: 3px;
+    width: 42px;
+    height: 24px;
+}
+.millan-layers input::before {
+    content: "";
+    display: block;
+    background: white;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+}
+.millan-layers input:checked { background: var(--rust); }
+.millan-layers input:checked::before { transform: translateX(18px); }
+.millan-legend { font-size: 14px; margin-top: 8px; color: #594c41; }
+.millan-legend span { display: block; font-weight: 650; }
+.millan-legend span::before { content: ""; display: inline-block; vertical-align: middle; width: 25px; margin-right: 7px; border-top: 3px dashed #b44b20; }
+.millan-legend span:nth-child(2)::before { border-color: #ad3452; }
+.millan-legend span:nth-child(3)::before { border-color: #724999; border-style: dotted; }
+.millan-legend[data-sewer-key] span::before { border-color: #008489; border-style: dotted; }
+.millan-legend button, [data-millan-sewer] { color: var(--teal); font-weight: 700; min-height: 40px; }
+.millan-band, #millan-index header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--mint);
+    padding: 0 clamp(14px, 1.45vw, 24px);
+}
+.millan-band { color: #075d59; min-height: 42px; }
+.millan-band button { min-height: 42px; font: 650 15px var(--font-sans); gap: 4px; }
+.millan-story { line-height: 1.4; }
+.millan-story p { margin: 12px 0 0; }
+[data-millan-note] { color: #605145; font-size: 15px; }
+[data-millan-source], #millan-index h3 { color: var(--rust); }
+[data-millan-related]:not(:empty) { margin-top: 18px; }
+[data-millan-related] button, #millan-index button { width: 100%; color: var(--teal); text-align: left; }
+[data-millan-related] button::after, #millan-index button::after {
+    content: "";
+    margin-left: auto;
+    width: 17px;
+    height: 17px;
+    background: url(../images/maddraxiversum/millan/chevron.svg) center no-repeat;
+}
+[data-millan-related] button:hover, #millan-index button:hover, .millan-legend button:hover { text-decoration: underline; }
+.millan-side footer { margin-top: auto; position: sticky; bottom: 0; background: var(--paper); padding-block: 10px 16px; }
+.millan-side footer button { width: 100%; min-height: 46px; background: var(--teal); color: white; font-weight: 700; border-radius: 7px; }
+.millan-side footer button:hover { background: #074e50; }
+#millan-index {
+    grid-area: 2 / 1 / 4 / -1;
+    z-index: 4;
+    overflow: auto;
+    overscroll-behavior: contain;
+    background: var(--paper);
+}
+#millan-index header { padding: 24px 4%; }
+#millan-index > div { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4%; padding: 24px 4%; }
+#millan-index button { color: var(--sea); min-height: 45px; }
+#millan-index button::after { background-image: url(../images/maddraxiversum/millan/next.svg); }
+#millan-index b { font: 600 12px ui-monospace, monospace; color: var(--paper); background: var(--sea); border-radius: 25px; min-width: 32px; text-align: center; padding: 6px; }
+.millan-mini {
+    grid-area: 2 / 1;
+    position: relative;
+    align-self: end;
+    justify-self: start;
+    margin: 0 0 40px 18px;
+    width: 144px;
+    aspect-ratio: 9/7;
+    z-index: 1;
+    background-size: cover;
+    background-position: center;
+    border: 2px solid var(--paper);
+    border-radius: 8px;
+    box-shadow: 0 3px 8px #0006;
+    overflow: hidden;
+}
+.millan-mini span { position: absolute; min-width: 5px; min-height: 5px; border: 2px solid var(--gold); background: #ffc15638; }
+.millan-status {
+    position: absolute;
+    z-index: 6;
+    left: 50%;
+    transform: translateX(-50%);
+    top: calc(var(--head, 18px) + 22px);
+    width: max-content;
+    max-width: 90%;
+    background: #0f3040;
+    color: #fff9eb;
+    box-shadow: 0 2px 6px #0004;
+    border-radius: 7px;
+    padding: 8px 14px;
+    pointer-events: none;
+}
+.millan-status button { color: #f6b551; text-decoration: underline; cursor: pointer; pointer-events: auto; }
+[data-millan-active] .map-feedback { right: calc(var(--rail) + 28px); bottom: calc(var(--foot) + 28px); }
+[data-millan-active] .map-feedback-trigger:not([hidden]) { display: flex !important; }
+[data-millan-active] .leaflet-top.leaflet-left::before {
+    content: "N";
+    display: block;
+    margin: 12px;
+    border-radius: 50%;
+    background: var(--paper);
+    color: var(--sea);
+    font: bold 15px/30px Georgia, serif;
+    text-align: center;
+    width: 30px;
+}
+.millan-markers { position: absolute; inset: 0; z-index: 650; overflow: hidden; pointer-events: none; }
+.millan-pin {
+    position: absolute;
+    display: grid;
+    place-items: center;
+    min-width: 44px;
+    height: 44px;
+    transform: translate(-50%, -50%);
+    pointer-events: auto;
+    font-size: 14px;
+    line-height: 1;
+    color: #fff9eb;
+    font-weight: 750;
+}
+.millan-pin > span {
+    display: flex;
+    align-items: center;
+    white-space: nowrap;
+    border-radius: 30px;
+    box-shadow: 0 1px 5px #000a;
+    border: 1.5px solid #fff9eb;
+    padding: 2px;
+    background: #0f3040;
+}
+.millan-pin b {
+    color: #0f3040;
+    font: bold 12px/23px ui-monospace, monospace;
+    min-width: 23px;
+    padding-inline: 3px;
+    border-radius: 20px;
+    background: #fff9eb;
+}
+.millan-pin em { margin-inline: 6px 9px; font-style: normal; }
+.millan-pin:is(:hover,[aria-pressed=true],[data-landmark]) b { background: #f6b551; }
+.millan-pin[aria-pressed=true] > span, .millan-pin:hover > span { border-color: #f6b551; box-shadow: 0 0 0 2px #0f3040; }
+.millan-pin[aria-pressed=true] { z-index: 2; }
+.millan-pin:focus-visible { outline-offset: 0; }
+.millan-pin[data-city] b { height: 20px; background: url(../images/maddraxiversum/places/ruin-millan.svg) center / contain no-repeat; filter: brightness(0) invert(1); }
+.millan-pin[data-city] em { font: 600 19px "Source Serif 4", Georgia, serif; }
+#map[data-picking] .millan-pin { pointer-events: none; }
+@container map (width < 1180px) {
+    .millan-hint { display: none; }
+}
+@media (max-width: 900px) {
+    .maddraxiversum-map[data-millan-active] {
+        --head: 88px;
+        --foot: 44px;
+        --pad: 0px;
+        --rail: 0px;
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: var(--head) minmax(0, 1fr) var(--foot) min(42%, 400px);
+    }
+    .millan-nav { grid-template-columns: repeat(6, 1fr); grid-template-rows: 1fr 1fr; }
+    .millan-nav h2, [data-millan-back] { grid-column: span 3; }
+    [data-millan-back] { grid-area: 1 / 4 / 2 / 7; }
+    .millan-nav [data-region] { grid-column: span 2; }
+    .millan-zoom { font-size: 12px; padding: 4px; gap: 0; }
+    .millan-zoom button { width: auto; flex: 1; }
+    .millan-zoom [data-step] { min-width: 28px; }
+    [data-millan-scale] { width: 58px; flex: none; }
+    [data-millan-scale] .leaflet-control-scale-line {
+        display: flex;
+        justify-content: center;
+        padding: 0 0 2px;
+        font-size: 9px;
+    }
+    .millan-hint { display: none; }
+    .millan-zoom button:not([aria-current=true]) span, .millan-mini, .millan-layers h3 { display: none; }
+    .millan-side { grid-area: 4 / 1; font-size: 15px; }
+    .millan-layers { padding: 6px 16px; }
+    .millan-layers label { min-height: 37px; }
+    .millan-side:has([data-millan-close]:not([hidden])) .millan-layers { display: none; }
+    .millan-band { min-height: 34px; }
+    .millan-story { padding: 12px 16px; }
+    .millan-side footer { padding: 6px 16px 10px; }
+    .millan-side footer button { min-height: 42px; }
+    #millan-index { grid-row-end: 5; }
+    #millan-index > div { grid-template-columns: 1fr; gap: 24px; }
+    [data-millan-active] .map-feedback { right: 7px; bottom: calc(min(42%, 400px) + var(--foot) + 30px); }
+    [data-millan-active] .map-feedback-trigger { font-size: 0; gap: 0; min-height: 34px; }
+    [data-millan-active] .map-feedback[data-active] { bottom: 12px; right: 8px; width: calc(100% - 16px); }
+    .millan-pin { font-size: 12px; }
+    .millan-pin b { font-size: 11px; min-width: 20px; line-height: 20px; }
+}
+@media (max-width: 365px) {
+    .millan-zoom button:nth-of-type(even):not([aria-current=true]):not([data-step]) { display: none; }
+}
+@media (max-height: 570px) and (max-width: 900px) {
+    .maddraxiversum-map[data-millan-active] { --head: 68px; --foot: 36px; grid-template-rows: var(--head) minmax(0, 1fr) var(--foot) 29%; }
+    [data-millan-active] .map-feedback { bottom: calc(29% + 63px); }
+    .millan-side footer { position: static; }
+}

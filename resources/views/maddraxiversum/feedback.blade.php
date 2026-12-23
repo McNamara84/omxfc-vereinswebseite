@@ -65,6 +65,8 @@
             <button aria-label="Kartenquellen schließen"><x-mary-icon name="o-x-mark" /></button>
         </header>
         <h3>Karte und Inhalte</h3>
+        <p>Millan, Sansiiro und Umland · Illustrierte Rekonstruktion nach MX 5, MX 112 und HC 18.
+            Die KI-gestützten Illustrationen zeigen einen möglichen Zustand Ende 2556. Wege und Entfernungen sind angenähert.</p>
         <p><a href="https://leafletjs.com/">Leaflet</a> | © <a href="https://de.maddraxikon.com/">Maddraxikon</a> | OMXFC e. V.</p>
         <h3>Relief und Geodaten</h3>
         <p><a href="https://www.ncei.noaa.gov/products/etopo-global-relief-model">NOAA ETOPO 2022</a> |

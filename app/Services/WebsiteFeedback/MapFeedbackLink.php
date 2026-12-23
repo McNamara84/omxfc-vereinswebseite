@@ -7,6 +7,7 @@ namespace App\Services\WebsiteFeedback;
 use App\Enums\Role;
 use App\Models\User;
 use App\Services\MaddraxiversumAccess;
+use App\Support\MaddraxiversumMillan;
 use Illuminate\Contracts\Encryption\DecryptException;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Crypt;
@@ -55,7 +56,8 @@ final readonly class MapFeedbackLink
         }
         $position = $payload['map_feedback'];
         if (! is_numeric($position['lat'] ?? null) || ! is_numeric($position['lng'] ?? null)
-            || ! is_int($position['zoom'] ?? null) || ! is_bool($position['fog'] ?? null)) {
+            || ! is_int($position['zoom'] ?? null) || ! is_bool($position['fog'] ?? null)
+            || ! MaddraxiversumMillan::validPosition((float) $position['lat'], (float) $position['lng'], $position['zoom'])) {
             abort(403);
         }
 

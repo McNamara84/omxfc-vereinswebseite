@@ -1,12 +1,18 @@
 <x-member-layout>
     <div class="py-4 flex flex-col h-[calc(100dvh-65px)]">
-        <div class="flex-grow mx-auto w-full px-4 lg:px-6">
+        <div class="flex-grow min-h-0 mx-auto w-full px-4 lg:px-6">
             <div class="bg-base-100 overflow-hidden shadow-xl rounded-lg h-full flex flex-col">
                 <div class="maddraxiversum-map relative p-4 flex-grow flex flex-col">
                     @if ($showMap)
                         <div id="map" data-maddraxiversum-map
                              data-places="{{ json_encode($places, JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) }}"
                              data-max-zoom="{{ $maxZoom }}"
+                             @if ($millan)
+                                 data-millan-url="{{ url('maddraxiversum/karte/ittalya/millan/__asset__').$reviewQuery }}"
+                                 @if ($canRevealWorld)
+                                     data-world-millan-url="{{ url('maddraxiversum/karte/welt/millan/__asset__').$reviewQuery }}"
+                                 @endif
+                             @endif
                              data-world-zoom="{{ $worldZoom }}"
                              data-sea-zoom="{{ $seaZoom }}"
                              @if ($offers || $cycleOffers)
@@ -29,6 +35,9 @@
                              @endif
                              class="isolate w-full flex-grow border border-base-content/10 rounded" style="background-color: black"></div>
                         @include('maddraxiversum.journeys')
+                        @if ($millan)
+                            @include('maddraxiversum.millan')
+                        @endif
                         <dialog data-polar-overview aria-labelledby="polar-title"
                                 class="m-auto w-[min(94vw,60rem)] rounded-2xl bg-[#0b2534] p-4 text-white backdrop:bg-black/70">
                             <div class="flex items-center justify-between gap-3">

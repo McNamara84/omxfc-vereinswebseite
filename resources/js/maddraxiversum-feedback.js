@@ -1,5 +1,6 @@
 import L from 'leaflet';
 import http from './http/client';
+import { positionZoom } from './maddraxiversum-millan-bounds';
 import '../css/maddraxiversum-feedback.css';
 
 function coordinates({ lat, lng }) {
@@ -17,7 +18,8 @@ export function feedbackPosition(root, maxZoom) {
     const lat = Number(data.lat);
     const lng = Number(data.lng);
     const zoom = Number(data.zoom);
-    if (!(Math.abs(lat) <= 90 && Math.abs(lng) <= 180 && Number.isInteger(zoom) && zoom >= 0 && zoom <= maxZoom)) {
+    const limit = root.dataset.millanUrl ? positionZoom({ lat, lng }, zoom) : maxZoom;
+    if (!(Math.abs(lat) <= 90 && Math.abs(lng) <= 180 && Number.isInteger(zoom) && zoom >= 0 && zoom <= limit)) {
         return null;
     }
     const fog = !root.dataset.worldTileUrl || ![false, '0', 'false'].includes(data.fog);
@@ -104,7 +106,8 @@ export function mountMapFeedback(root, map, signal, initial) {
         const { mapPoint, position } = selection;
         show('write');
         pin(mapPoint);
-        form.querySelector('[data-coordinates]').textContent = coordinates(position);
+        form.querySelector('[data-coordinates]').textContent = coordinates(position)
+            + (map.getZoom() > 12 ? ' · Z' + position.zoom : '');
         updateSend();
         // Den gewählten Punkt neben oder oberhalb des Formulars sichtbar halten.
         const bounds = root.getBoundingClientRect();
@@ -122,7 +125,8 @@ export function mountMapFeedback(root, map, signal, initial) {
         // Für den Pin die angeklickte Weltkopie behalten, nur Anzeige und Versand normalisieren.
         const { lat, lng } = mapPoint.wrap();
         const fog = container.querySelector('[data-maddraxiversum-fog]')?.checked ?? true;
-        selection = { mapPoint, position: { lat, lng, zoom: map.getZoom(), fog } };
+        const zoom = positionZoom({ lat: +lat.toFixed(6), lng: +lng.toFixed(6) }, map.getZoom());
+        selection = { mapPoint, position: { lat, lng, zoom, fog } };
         write();
     }
 

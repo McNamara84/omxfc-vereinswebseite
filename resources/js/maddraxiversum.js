@@ -7,6 +7,7 @@ import { mountCountryOffers, purchaseViewport } from './maddraxiversum-countries
 import { mountMapLabels } from './maddraxiversum-labels';
 import { mountMapJourneys } from './maddraxiversum-journeys';
 import { mountMapPlaces } from './maddraxiversum-places';
+import { mountMillan } from './maddraxiversum-millan';
 import { feedbackPosition, mountMapFeedback } from './maddraxiversum-feedback';
 import { fogBounds } from './maddraxiversum-coordinates';
 import ittalya from '../maps/maddraxiversum/ittalya/coverage.json';
@@ -120,6 +121,7 @@ export function mountMaddraxiversum(root, { signal: parentSignal } = {}) {
     const seaZoom = Number(root.dataset.seaZoom);
     const feedback = feedbackPosition(root, maxZoom);
     const initial = feedback ?? purchaseViewport();
+    const initialZoom = initial && Math.min(initial.zoom, maxZoom);
     window.addEventListener('pageshow', event => {
         if (event.persisted) window.location.reload();
     }, { signal });
@@ -129,7 +131,7 @@ export function mountMaddraxiversum(root, { signal: parentSignal } = {}) {
     const outsideRegion = fogActive && initial && root.dataset.feedbackPosition
         && !startBounds.contains(initial) && !L.latLngBounds([[53, -180], [fogBounds[1][0], 180]]).contains(initial);
     const map = L.map(root, { minZoom: 0, maxZoom, maxBounds: fogActive && !outsideRegion ? fogBounds : null });
-    if (initial) map.setView([initial.lat, initial.lng], initial.zoom, { animate: false });
+    if (initial) map.setView([initial.lat, initial.lng], initialZoom, { animate: false });
     else map.fitBounds(startBounds, { padding: [10, 16] });
     map.attributionControl.setPosition('bottomleft');
 
@@ -139,7 +141,7 @@ export function mountMaddraxiversum(root, { signal: parentSignal } = {}) {
     const setJourneyFog = root.dataset.journeysUrl && mountMapJourneys(root, map, cityToggle, signal, initial);
     const labelsToggle = root.parentElement.querySelector('[data-maddraxiversum-labels]');
     const setLabelFog = labelsToggle && mountMapLabels(root, map, labelsToggle, signal, fogActive);
-    const places = root.dataset.places && mountMapPlaces(root, map, cityToggle, signal, fogActive);
+    const scale = L.control.scale({ imperial: false, maxWidth: 120 }).addTo(map);
     const tileOptions = {
         attribution: '&copy; <a href="https://de.maddraxikon.com/">Maddraxikon</a> | OMXFC e. V.'
             + ' | <a href="https://openfreemap.org/">OpenFreeMap</a>'
@@ -154,6 +156,9 @@ export function mountMaddraxiversum(root, { signal: parentSignal } = {}) {
         ...tileOptions, bounds: fogBounds,
     }, worldZoom, seaZoom);
     const worldLayer = root.dataset.worldTileUrl && terrain(root.dataset.worldTileUrl, tileOptions, worldZoom, seaZoom);
+    const millan = root.dataset.millanUrl && mountMillan(root, map, scale, signal, initial,
+        () => (fogActive ? fogLayer : worldLayer).getLayers()[1]);
+    const places = root.dataset.places && mountMapPlaces(root, map, cityToggle, signal, fogActive, millan);
     const gliders = L.layerGroup();
     if (fogActive) fogLayer.addTo(map);
     else {
@@ -176,7 +181,7 @@ export function mountMaddraxiversum(root, { signal: parentSignal } = {}) {
     function updateCityVisibility() {
         if (!cityMarkers) return;
         // In der Weltansicht würde schon ein Marker die freigelegten Regionen verdecken.
-        if (!wikiCityToggle.checked || (fogActive && map.getZoom() < 4)) {
+        if (millan?.active || !wikiCityToggle.checked || (fogActive && map.getZoom() < 4)) {
             map.removeLayer(cityMarkers);
         } else {
             map.addLayer(cityMarkers);
@@ -184,7 +189,6 @@ export function mountMaddraxiversum(root, { signal: parentSignal } = {}) {
     }
 
     if (wikiCityToggle) map.on('zoomend', updateCityVisibility);
-    const scale = L.control.scale({ imperial: false, maxWidth: 120 }).addTo(map);
     function updateScale() {
         scale.getContainer().hidden = map.getZoom() <= worldZoom;
     }
@@ -203,7 +207,16 @@ export function mountMaddraxiversum(root, { signal: parentSignal } = {}) {
 
     if (fogToggle && worldLayer) {
         fogToggle.checked = fogActive;
-        fogToggle.addEventListener('change', () => {
+        fogToggle.addEventListener('change', async () => {
+            if (millan) {
+                fogToggle.disabled = true;
+                const changed = await millan.changeFog(fogToggle.checked, fogToggle.checked ? fogBounds : null);
+                fogToggle.disabled = false;
+                if (!changed || signal.aborted) {
+                    fogToggle.checked = fogActive;
+                    return;
+                }
+            }
             fogActive = fogToggle.checked;
             setLabelFog?.(fogActive);
             setCountryFog?.(fogActive);
@@ -212,13 +225,13 @@ export function mountMaddraxiversum(root, { signal: parentSignal } = {}) {
             root.style.backgroundColor = fogActive ? 'black' : '';
             if (fogActive) {
                 map.removeLayer(gliders);
-                if (!setJourneyFog || !L.latLngBounds(fogBounds).contains(map.getCenter())) {
+                if (!millan?.active && (!setJourneyFog || !L.latLngBounds(fogBounds).contains(map.getCenter()))) {
                     map.setView(startBounds.getCenter(), map.getZoom(), { animate: false });
                 }
-                map.setMaxBounds(fogBounds);
+                if (!millan?.active) map.setMaxBounds(fogBounds);
                 fogLayer.addTo(map);
             } else {
-                map.setMaxBounds(null);
+                if (!millan?.active) map.setMaxBounds(null);
                 worldLayer.addTo(map);
                 gliders.addTo(map);
             }
@@ -367,7 +380,7 @@ export function mountMaddraxiversum(root, { signal: parentSignal } = {}) {
 
             // Erstelle eine LatLngBounds für beide Punkte
             const bounds = L.latLngBounds([from, to]);
-            if (!fogActive) map.fitBounds(bounds, { padding: [50, 50] });
+            if (!fogActive && !millan?.active) map.fitBounds(bounds, { padding: [50, 50] });
 
             const cancel = () => {
                 clearInterval(interval);
@@ -394,7 +407,7 @@ export function mountMaddraxiversum(root, { signal: parentSignal } = {}) {
                 marker.setLatLng([newLat, newLng]);
 
                 // Zentriere die Karte sanft
-                if (!fogActive) map.panTo([newLat, newLng], {
+                if (!fogActive && !millan?.active) map.panTo([newLat, newLng], {
                     animate: true,
                     duration: 1/fps
                 });

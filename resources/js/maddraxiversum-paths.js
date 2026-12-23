@@ -220,8 +220,8 @@ export function createJourneyLayer(map, icons, select, chooseStages, signal) {
 
     function draw() {
         overlay.replaceChildren();
-        overlay.hidden = !state;
-        if (!state) return;
+        overlay.hidden = !state || map.getZoom() > 12;
+        if (overlay.hidden) return;
         const { selected, transport, figure } = state;
         const zoom = map.getZoom();
         const scale = zoom >= 5 ? 1 : zoom >= 3 ? 0.8 : 0.6;
