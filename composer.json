@@ -31,7 +31,7 @@
         "php": "~8.6.0",
         "dompdf/dompdf": "^3.1.6",
         "intervention/image": "^4.4.4",
-        "laravel/framework": "^13.48.0",
+        "laravel/framework": "^13.49.0",
         "laravel/jetstream": "^5.6.0",
         "laravel/sanctum": "^4.5.0",
         "laravel/scout": "^11.11.0",
