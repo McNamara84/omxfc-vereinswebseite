@@ -66,14 +66,14 @@ def render(xyz, terrain, art, bounds, origin, grids, margins=None):
         mesh = []
         # Clip both sides of each transform. Pillow clips the destination rectangle
         # but otherwise restarts the full source quad at every 1024 px block edge.
-        def strips(grid, offset, limit):
+        def strips(grid, offset, limit, ratio):
             source, target = grid
             edges = (np.array(target)+offset)/scale
             points = np.unique(np.clip(np.rint(edges).astype(int), 0, limit))
-            samples = np.interp(points, edges, source)*1536/900
+            samples = np.interp(points, edges, source)*ratio
             return zip(points, points[1:], samples, samples[1:])
-        for a, b, l, r in strips(gx, origin[0]-x0*256*scale, width):
-            for c, d, t, s in strips(gy, origin[1]-y0*256*scale, height):
+        for a, b, l, r in strips(gx, origin[0]-x0*256*scale, width, art[name].width/900):
+            for c, d, t, s in strips(gy, origin[1]-y0*256*scale, height, art[name].height/600):
                 mesh.append(((a, c, b, d), (l, t, l, s, r, s, r, t)))
         layer = art[name].transform(result.size, Image.Transform.MESH, mesh, Image.Resampling.BICUBIC)
         result.paste(layer, mask=alpha)

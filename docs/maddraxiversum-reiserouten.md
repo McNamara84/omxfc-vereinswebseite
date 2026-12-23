@@ -20,6 +20,10 @@ Aktive Admins und Vorstandsmitglieder können den Link aus der E-Mail nach der A
 
 In [Züri und am Zürisee](maddraxiversum-zueri.md) beginnt die nächtliche Überfahrt am Landungssteg 26 im Fischerdorf. Die Ruderboot-Etappe endet auf beiden Karten am Westufer. Von dort gehen Matt und Aruula zur Villa und weiter zur Goldenen Gruft. Die Detailkarte zeigt den Fußweg und die Karawanenstraße unter **Historische Wege**. Anlegestelle und Verläufe sind Annäherungen für Mai 2516.
 
+## MX 15 an den Himmelskugeln
+
+Der Dorfmarker [Bryssels](maddraxiversum-bryssels.md) und der Buchmarker teilen sich den Punkt 50,895° N und 4,341° O. Das Buch hat einen eigenen Bildschirmversatz. Ab Z7 trägt nur das Dorf den Namen. Die Etappen von MX 14 und zu MX 16 bleiben an den Himmelskugeln verankert.
+
 ## MX 16 von Bryssels nach Caalaj
 
 Der gemeinsame Ritt beginnt bei den [Himmelskugeln aus MX 15](https://de.maddraxikon.com/index.php?title=Die_Heiler&oldid=122778) und endet am Ortsmarker von [Caalaj](https://de.maddraxikon.com/index.php?title=Caalaj&oldid=124639). Dort verlieren Matt und Aruula den Frekkeuscher im Orkan. Für den Ritt von 2516 ist kein genauer Weg überliefert. Die Karte nähert ihn auf dem Gelände von 2556 südlich der überfluteten Buchten an. Über die Landzunge erreichen die beiden Caalaj von Südwesten.

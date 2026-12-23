@@ -86,7 +86,7 @@ Die [Detailkarte](plans/maddraxiversum-beljeq-2556.md) und das [Prüfblatt in Fi
 
 | Ab Zoom | Ort | Darstellung für 2556 |
 | --- | --- | --- |
-| 7 | [Bryssels](https://de.maddraxikon.com/index.php?title=Bryssels&oldid=124637) | Ein Ruinenzeichen fasst das überwachsene Stadtgebiet und die Siedlung am Atomium zusammen. Für die Heiler ist nach dem Brand 2516 keine aktive Techno-Gemeinschaft belegt. Bei eingeblendeter Reiseroute bleibt MX 15 separat anklickbar. Den Namen zeigt ab Z7 nur der Ort. |
+| 7 | [Bryssels](https://de.maddraxikon.com/index.php?title=Bryssels&oldid=124637) | Der einzige Ortsmarker liegt bei den Himmelskugeln aus MX 15. Das bewohnte Dorf ist eine Annahme für Ende 2556. MX 15 bleibt separat anklickbar. Das überwachsene Zentrum von Brüssel erscheint als 25 ausschließlich im [Detailatlas](maddraxiversum-bryssels.md). |
 | 8 | [Antwerpen](https://de.maddraxikon.com/index.php?title=Antwerpen&oldid=124264) | Ruinenstadt. Der unbeantwortete Funkruf von Terry Nash im November 2514 lässt die Besiedlung offen. |
 | 10 | [Moong](https://de.maddraxikon.com/index.php?title=Moong&oldid=124638) | Das Dorf mit 30 bis 40 Hütten gehört zum Filter **Stadt**. Das kleinere Zeichen behält die normale Klickfläche. Das Ortsblatt führt bei aktivem Bunkerfilter zu Milans Bunker. |
 | 12 | [Milans Bunker](https://de.maddraxikon.com/index.php?title=Moong&oldid=124638) | Eigener Bunkermarker bei 50,464464° N und 4,0544° O. Die Position liegt rund 1,08 km östlich des [Schatoo Dafree](https://de.maddraxikon.com/index.php?title=Schatoo_Dafree&oldid=114870). Das Ortsblatt kennzeichnet die Lage als Annäherung. |

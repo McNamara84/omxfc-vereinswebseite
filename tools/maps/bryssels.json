@@ -1,0 +1,574 @@
+{
+  "places": [
+    {
+      "id": "01",
+      "title": "Himmelskugeln",
+      "short": "Kugeln",
+      "body": "Die neun Kugeln des Atomiums sind ausgebrannt. Über dem alten Platz hängen noch die Reste des Korbaufzugs.",
+      "source": "MX 15",
+      "state": "Vorgabe",
+      "zoom": 17,
+      "minZoom": 13,
+      "related": ["02", "04", "12"],
+      "anchors": [
+        [0, 0]
+      ]
+    },
+    {
+      "id": "02",
+      "title": "Platz unter den Kugeln",
+      "short": "Markt",
+      "body": "Früher zogen die Heiler ihre Besucher und Lebensmittel in einem Korb hinauf. Heute bieten Händler am Fuß der Stützen Waren an.",
+      "source": "MX 15",
+      "state": "Fortschreibung",
+      "zoom": 18,
+      "minZoom": 16,
+      "related": ["01", "03"],
+      "anchors": [
+        [5, 16]
+      ]
+    },
+    {
+      "id": "03",
+      "title": "Breiter Weg",
+      "short": "Breiter Weg",
+      "body": "Ein breiter Weg führt vom Platz der Heiler zum Haus des Majistee. Zwischen den übrigen Hütten verlieren sich schmale Pfade.",
+      "source": "MX 15",
+      "state": "Pfade ergänzt",
+      "zoom": 17,
+      "minZoom": 16,
+      "related": ["02", "05"],
+      "anchors": [
+        [78, -12]
+      ]
+    },
+    {
+      "id": "04",
+      "title": "Dorfplatz",
+      "short": "Dorfplatz",
+      "body": "Hier versammelten sich die Bryssler bei Fackelschein, als Ely 2516 vor dem Haus ihres Mannes gegen die Heiler sprach.",
+      "source": "MX 15",
+      "zoom": 18,
+      "minZoom": 15,
+      "related": ["05", "08", "09"],
+      "anchors": [
+        [147, -56]
+      ]
+    },
+    {
+      "id": "05",
+      "title": "Haus des Majistee",
+      "short": "Majistee",
+      "body": "Nur wenig größer als die Nachbarhütten. 2516 regierte hier Tschak III. Wer den Titel des Majistee heute trägt, ist unbekannt.",
+      "source": "MX 15",
+      "state": "Stand 2556 offen",
+      "zoom": 18,
+      "minZoom": 16,
+      "related": ["04", "06"],
+      "anchors": [
+        [142, -84]
+      ]
+    },
+    {
+      "id": "06",
+      "title": "Vorratskammern",
+      "short": "Vorräte",
+      "body": "Tschak III. ließ 2516 seine Kammern öffnen, um die Heiler mit Vorräten zu beschenken.",
+      "source": "MX 15",
+      "state": "Lage ergänzt",
+      "zoom": 18,
+      "minZoom": 17,
+      "related": ["05", "07"],
+      "anchors": [
+        [171, -79]
+      ]
+    },
+    {
+      "id": "07",
+      "title": "Wohnhütten",
+      "short": "Hütten",
+      "body": "Durch niedrige Türen geht es in die Holzhütten. Statt Fensterglas schützen Läden aus Holz vor dem Wind.",
+      "source": "MX 15",
+      "state": "Anzahl geschätzt",
+      "zoom": 18,
+      "minZoom": 16,
+      "related": ["04", "08"],
+      "anchors": [
+        [147, -28]
+      ]
+    },
+    {
+      "id": "08",
+      "title": "Kochstellen",
+      "short": "Kochfeuer",
+      "body": "Über den offenen Feuerstellen garen Fleisch und Wurzeln. Auch nach dem Blackout kommt das Dorf mit Feuer und Fackeln aus.",
+      "source": "MX 15",
+      "state": "Fortschreibung",
+      "zoom": 18,
+      "minZoom": 17,
+      "related": ["04", "09"],
+      "anchors": [
+        [178, -30]
+      ]
+    },
+    {
+      "id": "09",
+      "title": "Platz der Gerber",
+      "short": "Gerber",
+      "body": "Hier gerben die älteren Bryssler Leder in der Sonne. Aufgespannte Häute markieren ihren Arbeitsplatz.",
+      "source": "MX 15",
+      "state": "Lage ergänzt",
+      "zoom": 18,
+      "minZoom": 17,
+      "related": ["04", "08"],
+      "anchors": [
+        [194, -69]
+      ]
+    },
+    {
+      "id": "10",
+      "title": "Krankenhütten",
+      "short": "Krankenhütten",
+      "body": "Aruula lag mit einer Blutvergiftung am breiten Weg. Auf der anderen Seite des Platzes kämpfte Ruut, Tschaks Sohn, mit der Pest.",
+      "source": "MX 15",
+      "state": "Lage angenähert",
+      "zoom": 18,
+      "minZoom": 16,
+      "related": ["03", "04"],
+      "anchors": [
+        [108, -62],
+        [185, -57]
+      ],
+      "sites": [
+        "Aruulas Hütte",
+        "Ruuts Hütte"
+      ]
+    },
+    {
+      "id": "11",
+      "title": "Palisadenzaun",
+      "short": "Palisade",
+      "body": "Mehrere Meter hohe Holzpfähle schließen Häuser und Himmelskugeln ein. Die lange Rundung folgt dem Rand des Tals.",
+      "source": "MX 15",
+      "state": "Form ergänzt",
+      "zoom": 17,
+      "minZoom": 16,
+      "related": ["12", "16"],
+      "anchors": [
+        [-74, 27]
+      ]
+    },
+    {
+      "id": "12",
+      "title": "Stadttor",
+      "short": "Südtor",
+      "body": "Zwischen den zwei hölzernen Wachtürmen führt der Weg ins Dorf. Die Torwachen in MX 15 tragen Speere und gehen barfuß.",
+      "source": "MX 15",
+      "state": "Süden abgeleitet",
+      "zoom": 17,
+      "minZoom": 15,
+      "related": ["13", "15", "14"],
+      "anchors": [
+        [42, 47]
+      ]
+    },
+    {
+      "id": "13",
+      "title": "Frekkeuscher-Stallungen",
+      "short": "Ställe",
+      "body": "Vor der Palisade stehen die Ställe der grünen Riesenheuschrecken. Auf dem Doppelsattel eines Frekkeuschers finden zwei Reiter Platz.",
+      "source": "MX 15",
+      "state": "Lage ergänzt",
+      "zoom": 18,
+      "minZoom": 16,
+      "related": ["12", "14"],
+      "anchors": [
+        [93, 72]
+      ]
+    },
+    {
+      "id": "14",
+      "title": "Weg ins Tal",
+      "short": "Talweg",
+      "body": "Früher zogen Kranke mit ihren Familien die Hügel hinab. Heute bringen Händler ihre Waren durch das Tor.",
+      "source": "MX 15",
+      "state": "Fortschreibung",
+      "zoom": 17,
+      "minZoom": 16,
+      "related": ["12", "19"],
+      "anchors": [
+        [46, 112]
+      ]
+    },
+    {
+      "id": "15",
+      "title": "Zelte und Altäre",
+      "short": "Altäre",
+      "body": "Wer keinen Einlass fand, betete vor dem Tor. Zwischen den Händlerzelten erinnern alte Altäre an die Pilger.",
+      "source": "MX 15",
+      "state": "Fortschreibung",
+      "zoom": 18,
+      "minZoom": 16,
+      "related": ["12", "13"],
+      "anchors": [
+        [-7, 77]
+      ]
+    },
+    {
+      "id": "16",
+      "title": "Landeplatz der Andronen",
+      "short": "Andronen",
+      "body": "Mit Fellen beladene Riesenameisen fliegen über das Tal. Eine freie Fläche hinter dem Zaun könnte ihnen als Landeplatz dienen.",
+      "source": "MX 15",
+      "state": "Platz erfunden",
+      "zoom": 17,
+      "minZoom": 16,
+      "related": ["11", "04"],
+      "anchors": [
+        [106, -128]
+      ]
+    },
+    {
+      "id": "17",
+      "title": "Stadt der Zwerge",
+      "short": "Mini-Europa",
+      "body": "Zwischen Bäumen stehen winzige Türme, halbe Tempel und ein verrosteter Eiffelturm. Hier lag einst Mini-Europa im Maßstab 1 zu 25.",
+      "source": "Vorgabe",
+      "state": "Name erfunden",
+      "zoom": 18,
+      "minZoom": 15,
+      "related": ["01", "12"],
+      "anchors": [
+        [-108, 77]
+      ]
+    },
+    {
+      "id": "18",
+      "title": "Teich",
+      "short": "Teich",
+      "body": "In einer alten Steinbruchmulde des Osseghemparks könnte sich Wasser gesammelt haben. Der Teich ist eine mögliche Wasserstelle.",
+      "source": "Vorschlag",
+      "zoom": 17,
+      "minZoom": 16,
+      "related": ["13", "24"],
+      "anchors": [
+        [183, 77]
+      ]
+    },
+    {
+      "id": "19",
+      "title": "Ebene",
+      "short": "Ebene",
+      "body": "Der Wind streicht über wilden Weizen und hüfthohes Gras. Von weidenden Kamaulern sieht man zwischen den Halmen oft nur die Köpfe.",
+      "source": "MX 15",
+      "zoom": 15,
+      "minZoom": 13,
+      "related": ["20", "14"],
+      "anchors": [
+        [-430, 380]
+      ]
+    },
+    {
+      "id": "20",
+      "title": "Waldrand",
+      "short": "Waldrand",
+      "body": "Nach mehr als zwei Stunden im Wald sah Matt die Himmelskugeln am Horizont. Von Brüssel war zwischen den Bäumen nichts mehr zu sehen.",
+      "source": "MX 15",
+      "state": "Verlauf ergänzt",
+      "zoom": 15,
+      "minZoom": 13,
+      "related": ["19", "21", "25"],
+      "anchors": [
+        [-230, 980]
+      ]
+    },
+    {
+      "id": "21",
+      "title": "Lager der Waldjäger",
+      "short": "Waldjäger",
+      "body": "Rund zwanzig Jahre vor Matts Besuch endete der Krieg mit den Waldjägern. Wo Urk und seine Leute lagerten, ist unbekannt.",
+      "source": "MX 15",
+      "state": "Lager ergänzt",
+      "zoom": 15,
+      "minZoom": 14,
+      "related": ["20", "22"],
+      "anchors": [
+        [-680, 1415]
+      ]
+    },
+    {
+      "id": "22",
+      "title": "Bach im Wald",
+      "short": "Bach",
+      "body": "Matt folgte dem Bach und stieß dabei auf die Waldjäger. Die Zeichnung nimmt für seinen Verlauf die alte Senne zum Vorbild.",
+      "source": "MX 15",
+      "state": "Senne vermutet",
+      "zoom": 15,
+      "minZoom": 14,
+      "related": ["21", "25"],
+      "anchors": [
+        [125, 2019]
+      ]
+    },
+    {
+      "id": "23",
+      "title": "Stadion und Messehallen",
+      "short": "Stadion",
+      "body": "Ein bewachsener Ring mit einer Bresche und zwei schiefen Masten verrät das Stadion. Von den Messehallen bleiben vier Pfeilerstümpfe.",
+      "source": "Reale Lage",
+      "state": "Vorgabe",
+      "zoom": 15,
+      "minZoom": 14,
+      "related": ["17", "24"],
+      "anchors": [
+        [-764, 176],
+        [-77, -218]
+      ],
+      "sites": [
+        "Stadion",
+        "Messehallen"
+      ]
+    },
+    {
+      "id": "24",
+      "title": "Schloss Laeken",
+      "short": "Laeken",
+      "body": "Hinter der dachlosen Fassade ragen die Eisenrippen der Gewächshäuser auf. Wo einst Glas war, wächst ein Baum durch das Gerüst.",
+      "source": "Reale Lage",
+      "state": "Vorgabe",
+      "zoom": 15,
+      "minZoom": 14,
+      "related": ["18", "31"],
+      "anchors": [
+        [390, 280]
+      ]
+    },
+    {
+      "id": "25",
+      "title": "Alte Stadt",
+      "short": "Alte Stadt",
+      "body": "Im Frühjahr 2012 brannte Brüssel nach den Plünderungen. Über fünf Jahrhunderte später findet man im Wald nur noch bemooste Mauern.",
+      "source": "MX 15",
+      "state": "Reale Lage",
+      "zoom": 15,
+      "minZoom": 13,
+      "related": ["26", "27", "28"],
+      "anchors": [
+        [513.942, 1907.686]
+      ]
+    },
+    {
+      "id": "26",
+      "title": "Europaparlament",
+      "short": "Parlament",
+      "body": "Im Februar 2012 stürmten Menschen das Parlament und verbrannten die Fahnen. Bäume wachsen durch das verbogene Stahlgerippe.",
+      "source": "MX 15",
+      "state": "Ruine ergänzt",
+      "zoom": 15,
+      "minZoom": 14,
+      "related": ["25", "27"],
+      "anchors": [
+        [988, 2070]
+      ]
+    },
+    {
+      "id": "27",
+      "title": "Charlemagne Hospital",
+      "short": "Hospital",
+      "body": "Am 10. Februar 2012 flohen über zwanzig Ärzte und Pflegekräfte in Rettungswagen. Ihre Nachfahren wurden die Heiler der Himmelskugeln.",
+      "source": "MX 15",
+      "state": "Lage ergänzt",
+      "zoom": 15,
+      "minZoom": 14,
+      "related": ["26", "01"],
+      "anchors": [
+        [1370, 2510]
+      ]
+    },
+    {
+      "id": "28",
+      "title": "Überwachsene Riesen",
+      "short": "Riesen",
+      "body": "Die Basilika von Koekelberg, der Justizpalast und der Triumphbogen im Jubelpark verschwinden unter den Baumkronen.",
+      "source": "Reale Lagen",
+      "state": "Vorgabe",
+      "zoom": 15,
+      "minZoom": 14,
+      "related": ["25", "26"],
+      "anchors": [
+        [-205, 1234],
+        [440, 2130],
+        [1440, 1842]
+      ],
+      "sites": [
+        "Basilika von Koekelberg",
+        "Justizpalast",
+        "Triumphbogen im Jubelpark"
+      ]
+    },
+    {
+      "id": "29",
+      "title": "NATO-Hauptquartier",
+      "short": "Haren",
+      "body": "Am 10. Januar 2012 begegnete Matt hier Professor Jacob Smythe. Heute liegen um die leeren Fahnenmasten eingestürzte Betonriegel.",
+      "source": "HC 1",
+      "state": "Ruine ergänzt",
+      "zoom": 15,
+      "minZoom": 14,
+      "related": ["30", "31"],
+      "anchors": [
+        [2180, 675]
+      ]
+    },
+    {
+      "id": "30",
+      "title": "Flughafen",
+      "short": "Flugfeld",
+      "body": "2516 kreuzten zwei Panzerfahrzeuge aus London das Flugfeld bei Zaventem. Wie viel der Landebahnen 2556 erhalten ist, bleibt offen.",
+      "source": "HC 8",
+      "state": "Reale Lage",
+      "zoom": 15,
+      "minZoom": 13,
+      "related": ["29", "31"],
+      "anchors": [
+        [3355, -185]
+      ]
+    },
+    {
+      "id": "31",
+      "title": "Seekanal",
+      "short": "Seekanal",
+      "body": "Das Meer steht acht Meter höher. Der Seekanal Brüssel–Schelde gleicht einem Meeresarm. An seinem Sandufer landete die Expedition.",
+      "source": "HC 8",
+      "state": "Vorgabe",
+      "zoom": 15,
+      "minZoom": 13,
+      "related": ["30", "24"],
+      "anchors": [
+        [998, 110]
+      ]
+    },
+    {
+      "id": "32",
+      "title": "Küste",
+      "short": "Küste",
+      "body": "Nördlich von Bryssels hat die Nordsee das Scheldetiefland überflutet. Der Strand bei der Expedition lag dagegen am Seekanal.",
+      "source": "HC 9",
+      "state": "Verlauf angenähert",
+      "position": [24, 32]
+    },
+    {
+      "id": "33",
+      "title": "Moong",
+      "short": "Moong",
+      "body": "Dreißig bis vierzig Hütten bilden das frühere Mons. Die Feuerstellen ringsum liegen unter Dächern aus Metall.",
+      "source": "MX 284",
+      "state": "Reale Lage",
+      "position": [17, 84]
+    },
+    {
+      "id": "34",
+      "title": "Schatoo Dafree",
+      "short": "Schatoo Dafree",
+      "body": "Eine schwarze Kuppel mit Wetterhahn ragt aus dem Wald. Rund um die gemiedene Burg wuchern Brennnesseln im trockenen Teich.",
+      "source": "MX 284",
+      "state": "Reale Lage",
+      "position": [31, 71]
+    },
+    {
+      "id": "35",
+      "title": "Dorf in den Dünen",
+      "short": "Dünendorf",
+      "body": "Hütten und Bruchsteinhäuser drängen sich um eine halb eingestürzte Arena. Das Dorf liegt ungefähr siebzig Kilometer von Brüssel entfernt.",
+      "source": "HC 8",
+      "state": "Lage angenähert",
+      "position": [81, 22]
+    },
+    {
+      "id": "36",
+      "title": "Antwerpen",
+      "short": "Antwerpen",
+      "body": "Aus den Ruinen antwortete 2514 niemand auf die Funksignale. Ob dort noch Menschen leben, ist ungewiss.",
+      "source": "HC 8",
+      "state": "Ufer ergänzt",
+      "position": [57, 13]
+    },
+    {
+      "id": "37",
+      "title": "Versunkenes Land",
+      "short": "Inseln",
+      "body": "Von den Niederlanden blieben unzählige kleine Inseln. Bei Ebbe treten weitere aus dem flachen Wasser hervor.",
+      "source": "HC 8",
+      "state": "Küstenform ergänzt",
+      "position": [15, 11]
+    }
+  ],
+  "stations": [
+    {
+      "id": "A",
+      "x": 68.4,
+      "y": 22,
+      "title": "Leere Fenster",
+      "body": "Vom Feuer blieben aufgerissene Metallplatten und schwarze Fensterhöhlen. Auf der Kugel wächst wieder Moos.",
+      "before": {
+        "title": "In den Kugeln",
+        "body": "Die Heiler lebten abgeschottet hinter den Fensterreihen. Auf den verwitterten Kugeln wuchsen schon damals Gras und kleine Pflanzen."
+      }
+    },
+    {
+      "id": "B",
+      "x": 74.5,
+      "y": 74,
+      "title": "Stützen und Draht",
+      "body": "Rostiger Stacheldraht umwickelt die Stützen bis zum Boden. Die alten Eingänge sind im Drahtgewirr kaum zu erkennen.",
+      "before": {
+        "title": "Versperrter Zugang",
+        "body": "Mit Stacheldraht hielten die Heiler Besucher von den Stützen fern. Nur der Korb verband sie mit dem Platz."
+      }
+    },
+    {
+      "id": "C",
+      "x": 53.7,
+      "y": 84.6,
+      "title": "Das letzte Seil",
+      "body": "An der untersten Kugel hängt ein ausgefranster Seilrest. Seit dem Brand steigt hier niemand mehr hinauf.",
+      "before": {
+        "title": "Der Korbaufzug",
+        "body": "An einem Flaschenzug hievten die Heiler Nahrung und Kranke vom Platz hinauf in die unterste Kugel."
+      }
+    },
+    {
+      "id": "D",
+      "x": 28,
+      "y": 21.5,
+      "title": "Neun Kugeln",
+      "body": "Rund 102 Meter ragt das Metallgerüst aus dem Dorf. Alle neun Kugeln haben den Brand überstanden. Im Inneren bleibt es dunkel.",
+      "before": {
+        "title": "Heiler im Atomium",
+        "body": "Die Nachfahren der Geflüchteten aus dem Charlemagne Hospital versorgten hier Kranke. Ein Generator kühlte ihre Vorräte."
+      }
+    }
+  ],
+  "lines": {
+    "22": [
+      [294, 1060],
+      [320, 1240],
+      [254, 1450],
+      [230, 1680],
+      [84, 1882],
+      [125, 2019],
+      [96, 2112],
+      [183, 2295],
+      [301, 2600],
+      [112, 2850]
+    ],
+    "03": [
+      [5, 16],
+      [47, 0],
+      [78, -12],
+      [115, -38],
+      [147, -56],
+      [142, -84]
+    ]
+  }
+}

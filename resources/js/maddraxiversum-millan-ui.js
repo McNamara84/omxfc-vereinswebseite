@@ -3,6 +3,7 @@ import '../css/maddraxiversum-millan.css';
 import { historicalWays, mountPlate, zueriRegion, zueriSections } from './maddraxiversum-zueri';
 import { grids, pixels, positionZoom } from './maddraxiversum-millan-bounds';
 import { coellenAction, coellenPaths, coellenRegion, coellenSections } from './maddraxiversum-coellen';
+import { brysselsAtlas, brysselsPaths } from './maddraxiversum-bryssels';
 
 const sections = {
     millan: ['Ruinenstadt', 'Die Verbotene Stadt', 'Zwischen der schwarzen Festung im Westen und dem hellen Domo liegt das verlassene Herz von Millan. Seit dem Brand hat sich der Wald die Gassen zurückerobert.', ['04', '01', '09']],
@@ -10,6 +11,7 @@ const sections = {
     sansiiro: ['Bauerndorf', 'Sansiiro', 'Neben dem zerfallenen Stadion liegen strohgedeckte Häuser hinter einem Erdwall. Über die Dächer ragt der alte Kran von Luigi Cravelli.', ['19a', '19f', '19c']],
 };
 const atlases = {
+    bryssels: brysselsAtlas,
     millan: {
         name: 'Millan', sections,
         tabs: { umland: 'Umland', millan: 'Stadtkern', sansiiro: 'Sansiiro' },
@@ -51,7 +53,7 @@ function placeLink(place, numbered = false) {
 
 function pinsFor(places, atlas) {
     const targets = atlas.center ? [{ id: 'city', title: atlas.name, minZoom: 13, points: [atlas.center] }, ...places] : places;
-    return targets.flatMap(place => place.points.map((point, index) => {
+    return targets.filter(place => place.points).flatMap(place => place.points.map((point, index) => {
         const button = document.createElement('button');
         button.type = 'button';
         button.className = 'millan-pin';
@@ -63,15 +65,16 @@ function pinsFor(places, atlas) {
         else badge.textContent = atlas === atlases.millan ? place.id.replace(/^0/, '') : place.id;
         if (place.underground) button.dataset.underground = '';
         if (atlas.landmarks.includes(place.id)) button.dataset.landmark = '';
-        label.textContent = place.short ?? place.title;
+        label.textContent = place.sites?.[index] ?? place.short ?? place.title;
         chip.append(badge, ' ', label);
         button.append(chip);
-        const suffix = place.points.length > 1 ? `, Standort ${index + 1}` : '';
-        const name = place.short && !place.title.startsWith(place.short + ' ')
+        const suffix = !place.sites && place.points.length > 1 ? `, Standort ${index + 1}` : '';
+        const name = place.sites ? `${place.sites[index]}, ${place.title}`
+            : place.short && !place.title.startsWith(place.short + ' ')
             ? `${place.short}, ${place.title}` : place.title;
         button.setAttribute('aria-label', place.id === 'city' ? atlas.name + ' erkunden' : `${badge.textContent} ${name}${suffix}`);
         const rank = atlas.priority.indexOf(place.id);
-        return { button, label, place, point: toLatLng(point), order: rank < 0 ? 99 : rank };
+        return { button, label, place, index, point: toLatLng(point), order: rank < 0 ? 99 : rank };
     })).sort((a, b) => a.order - b.order);
 }
 
@@ -127,7 +130,15 @@ export function mountMillanUI(root, map, scale, { move, back, jump }, signal) {
     const historyMenu = find('[data-routes]');
     const action = find('[data-coellen-action]');
     const chronology = find('.coellen-controls');
-    let catalog, pins, routes, selected, region, lastPin, grid, url, atlas, zueri, coellen, year, manualSewer;
+    const compass = find('.bryssels-compass');
+    const preview = find('[data-distant] img');
+    let catalog, pins, routes, selected, region, lastPin, grid, url, atlas, zueri, coellen, bryssels, year, manualSewer;
+
+    function showPreview() {
+        preview.hidden = false;
+        preview.onerror = () => { preview.hidden = true; };
+        preview.src = url.replace('__asset__', 'beljeq');
+    }
 
     function configure() {
         const { name, tabs, groups } = atlas;
@@ -139,22 +150,29 @@ export function mountMillanUI(root, map, scale, { move, back, jump }, signal) {
             button.type = 'button';
             button.dataset.region = key;
             button.textContent = title;
+            if (key === 'kugeln') {
+                button.setAttribute('aria-haspopup', 'dialog');
+                button.setAttribute('aria-label', title);
+            }
             find('[data-millan-back]').before(button);
         }
         mini.setAttribute('aria-label', zueri ? 'Übersicht · Ganzer Zürisee' : 'Übersicht · Zum Umland');
         const z11 = find('[data-level="11"]');
-        if (z11) z11.hidden = zueri || coellen;
+        if (z11) z11.hidden = atlas !== atlases.millan;
+        compass.hidden = !bryssels;
+        for (const button of ui.querySelectorAll('[data-distant]')) button.hidden = !bryssels;
+        if (bryssels) showPreview();
         chronology.hidden = !coellen;
         year = '2556';
         manualSewer = false;
         navigation.querySelector('small').textContent = year;
-        layers.history.closest('label').hidden = coellen;
-        find('[data-label-title]').textContent = coellen ? 'Ortsnamen' : 'Beschriftungen';
+        layers.history.closest('label').hidden = coellen || bryssels;
+        find('[data-label-title]').textContent = coellen || bryssels ? 'Ortsnamen' : 'Beschriftungen';
         find('[data-sewer-key] span').textContent = coellen ? 'Kanäle · Verlauf frei ergänzt' : 'Kanäle und Snäkken · Verlauf ergänzt';
         const sewerLink = find('[data-sewer-key] button');
         sewerLink.textContent = coellen ? 'Zu den Kanaltreppen →' : 'Zur Einsturzgrube im Stadtkern →';
         sewerLink.dataset.locate = coellen ? '31' : '09';
-        layers.sewer.closest('label').hidden = zueri;
+        layers.sewer.closest('label').hidden = zueri || bryssels;
         find('[data-history-title]').textContent = zueri ? 'Historische Wege' : 'Historische Spuren';
         historyMenu.replaceChildren(...(catalog.routes ?? []).map(route => {
             const b = document.createElement('button');
@@ -171,7 +189,7 @@ export function mountMillanUI(root, map, scale, { move, back, jump }, signal) {
             return section;
         }));
         index.querySelector('small').textContent = catalog.places.length + ' Orte · 2556';
-        directory.textContent = 'Alle ' + catalog.places.length + (coellen ? ' Orte' : ' Schauplätze');
+        directory.textContent = 'Alle ' + catalog.places.length + (coellen || bryssels ? ' Orte' : ' Schauplätze');
     }
 
     const byId = id => catalog.places.find(p => p.id === id);
@@ -182,7 +200,7 @@ export function mountMillanUI(root, map, scale, { move, back, jump }, signal) {
         const button = find('[data-millan-back]');
         button.classList.toggle('is-index', open);
         button.textContent = open ? 'Zur Karte' : 'Zur Weltkarte';
-        for (const element of [root, mini, find('.millan-side'), find('.millan-zoom'), find('[data-map-feedback]')]) {
+        for (const element of [root, mini, compass, find('.millan-side'), find('.millan-zoom'), find('[data-map-feedback]')]) {
             if (element) element.inert = open;
         }
         if (open) {
@@ -207,10 +225,11 @@ export function mountMillanUI(root, map, scale, { move, back, jump }, signal) {
         find('[data-millan-category]').textContent = route ? 'Historischer Weg · 2516' : category;
         close.hidden = !selected;
         find('[data-millan-level]').hidden = Boolean(selected);
-        heading.textContent = selected?.title ?? title;
+        const site = selected?.sites?.[pins.find(pin => pin.button === lastPin)?.index];
+        heading.textContent = site ?? selected?.title ?? title;
         find('[data-millan-body]').textContent = selected?.body ?? body;
         const note = find('[data-millan-note]');
-        note.hidden = coellen;
+        note.hidden = coellen || bryssels;
         note.textContent = selected ? (selected.note ?? '') + (selected.location === 'Vorschlag' ? ' Die Position ist angenähert.' : '')
             : 'Wähle eine Nummer auf der Karte, um den Ort zu erkunden.';
         const next = updateAction();
@@ -219,7 +238,11 @@ export function mountMillanUI(root, map, scale, { move, back, jump }, signal) {
         feature.hidden = !zueri || !(vault || (selected ? selected.id === '06' : region === 'lake'));
         feature.dataset.plate = vault ? 'vault' : 'lake';
         feature.textContent = vault ? 'Schnitt durch die Gruft' : 'Ganzen Zürisee anzeigen';
-        if (!feature.hidden && vault) {
+        if (bryssels) {
+            feature.hidden = selected ? selected.id !== '01' : region !== 'bryssels';
+            feature.dataset.plate = 'kugeln';
+            feature.textContent = 'Kugeln ansehen';
+        } else if (!feature.hidden && vault) {
             const thumbnail = document.createElement('img');
             thumbnail.alt = '';
             thumbnail.src = url.replace('__asset__', 'vorschau');
@@ -233,16 +256,26 @@ export function mountMillanUI(root, map, scale, { move, back, jump }, signal) {
             ? (selected.parent ? [byId(selected.parent)] : catalog.places.filter(p => p.parent === selected.id))
             : related.map(byId);
         const relatedLinks = coellen && !selected ? [] : links.filter(p => p.id !== next?.place);
-        find('[data-millan-related]').replaceChildren(...relatedLinks.map(p => placeLink(p)));
+        const sites = selected?.sites?.map((name, i) => {
+            const button = placeLink({ id: selected.id, title: name });
+            button.dataset.site = i;
+            return button;
+        }).filter(button => button.textContent !== site) ?? [];
+        find('[data-millan-related]').replaceChildren(...sites, ...relatedLinks.map(p => placeLink(p)));
         find('[data-millan-sewer]').hidden = atlas !== atlases.millan || selected?.id !== '09' || layers.sewer.checked;
         find('[data-millan-dogs]').hidden = atlas !== atlases.millan || selected?.id !== '09' || !layers.sewer.checked;
-        find(zueri || coellen ? '.atlas-scroll' : '.millan-side').scrollTop = 0;
+        find(atlas === atlases.millan ? '.millan-side' : '.atlas-scroll').scrollTop = 0;
     }
 
     function drawPins() {
         const zoom = map.getZoom();
         const { x: width, y: height } = map.getSize();
-        const occupied = [[0, 0, 52, 50], [width - 100, height - 79, width, height]];
+        // The attribution wraps to two lines on phones. Leave room for it below the gate.
+        const credits = bryssels ? root.querySelector('.leaflet-control-attribution')?.offsetHeight ?? 0 : 0;
+        const occupied = [[0, 0, bryssels ? 107 : 52, 55], [width - 100, height - 79, width, height]];
+        if (bryssels && window.matchMedia('(max-width: 900px)').matches) {
+            occupied.push([width - 155, 0, width, 55]);
+        }
         if (mini.offsetWidth) occupied.push([0, height - 165, 170, height]);
         const cities = find('[data-maddraxiversum-cities]')?.checked !== false;
         const ruins = cities && find('[data-place-filter=ruin]')?.checked !== false;
@@ -253,7 +286,7 @@ export function mountMillanUI(root, map, scale, { move, back, jump }, signal) {
             const { x, y } = map.latLngToContainerPoint(point);
             const active = selected === place && lastPin === button;
             const show = coellen ? (place.id !== 'city' || zoom <= 14) && (!place.underground || layers.sewer.checked)
-                : zueri || (place.id === 'city' ? zoom <= 14 && ruins
+                : bryssels || zueri || (place.id === 'city' ? zoom <= 14 && ruins
                 : !['15', '19', '20', '21'].includes(place.id) || towns);
             button.hidden = !(show && (active || zoom >= place.minZoom) && x >= 0 && y >= 0 && x <= width && y <= height);
             if (button.hidden) continue;
@@ -268,14 +301,14 @@ export function mountMillanUI(root, map, scale, { move, back, jump }, signal) {
         const named = new Set();
         for (const pin of visible) {
             const { button, label, x, y, active } = pin;
-            if (named.has(button.dataset.pin)) label.hidden = true;
+            if (named.has(button.dataset.pin) && !bryssels) label.hidden = true;
             let placed = false;
             for (const w of label.hidden ? [44] : [Math.max(44, pin.width), 44]) {
                 const cx = Math.max(w/2, Math.min(x, width - w/2));
                 // Leave the illustrated door and the veranda visible as the drawing grows.
                 const lift = zueri && ['01', '25'].includes(button.dataset.pin)
                     ? Math.min(height / 3, 92 * 2 ** (zoom - 15)) : 23;
-                const cy = Math.max(22, Math.min(y - lift, height - 22));
+                const cy = Math.max(22, Math.min(y - lift, height - 22 - credits));
                 const box = [cx - w/2, cy - 22, cx + w/2, cy + 22];
                 if (!active && occupied.some(([l,t,r,b]) => l < box[2] && t < box[3] && r > box[0] && b > box[1])) continue;
                 if (w < pin.width) label.hidden = true;
@@ -333,20 +366,26 @@ export function mountMillanUI(root, map, scale, { move, back, jump }, signal) {
                 button.setAttribute('aria-pressed', String(button.dataset.year === year));
             }
         }
-        routes = coellen ? coellenPaths(map, catalog, year, layers.sewer.checked, choose) : zueri
+        routes = bryssels ? brysselsPaths(map, catalog, selected, choose)
+            : coellen ? coellenPaths(map, catalog, year, layers.sewer.checked, choose) : zueri
             ? (layers.history.checked ? historicalWays(map, catalog, choose) : null)
             : paths(map, catalog.lines, layers.history.checked, layers.sewer.checked);
         drawPins();
         position();
     }
 
-    function choose(place, pin) {
+    function choose(place, pin, site = 0) {
         showIndex(false);
+        if (bryssels && place.position) {
+            directory.focus({ preventScroll: true });
+            return plate.open('beljeq', catalog, url, null, place.id);
+        }
         selected = place;
         if (place.underground) manualSewer = layers.sewer.checked = true;
-        lastPin = pin ?? pins.find(p => p.place === place)?.button;
-        if (place.points && (!pin || ((zueri || coellen) && map.getZoom() < 15 && place.zoom >= 15))) {
-            move(toLatLng(place.points[0]), place.zoom);
+        lastPin = pin ?? pins.find(p => p.place === place && p.index === site)?.button;
+        if (place.points && (!pin || (atlas !== atlases.millan && map.getZoom() < 15 && place.zoom >= 15))) {
+            const point = pins.find(p => p.button === lastPin)?.point ?? toLatLng(place.points[site]);
+            move(point, place.zoom);
         }
         story();
         render();
@@ -402,6 +441,13 @@ export function mountMillanUI(root, map, scale, { move, back, jump }, signal) {
         const button = event.target.closest('button');
         if (!button || !catalog) return;
         const { region: destination, step, level, locate } = button.dataset;
+        if (bryssels) {
+            if (button.hasAttribute('data-distant')) return plate.open('beljeq', catalog, url);
+            if (destination === 'kugeln' || button === feature) {
+                showIndex(false);
+                return plate.open('kugeln', catalog, url);
+            }
+        }
         if (coellen) {
             if (button.dataset.year) return showYear(button.dataset.year);
             if (button.matches('[data-hall],[data-mobile-hall]')) return plate.open('saal', catalog, url);
@@ -420,7 +466,7 @@ export function mountMillanUI(root, map, scale, { move, back, jump }, signal) {
         if (destination || button === mini) go(destination ?? 'umland');
         if (destination === 'lake' && catalog) openPlate(false);
         if (step || level) move(map.getCenter(), level ? Number(level) : map.getZoom() + Number(step));
-        if (locate) choose(byId(locate));
+        if (locate) choose(byId(locate), null, Number(button.dataset.site ?? 0));
         if (button === directory) showIndex(true);
         if (button === close) dismiss();
         if (button.hasAttribute('data-millan-back')) index.hidden ? back() : dismiss();
@@ -453,6 +499,7 @@ export function mountMillanUI(root, map, scale, { move, back, jump }, signal) {
         if (!catalog) return;
         showIndex(false);
         plate.close();
+        preview.removeAttribute('src');
         feature.replaceChildren();
         historyMenu.replaceChildren();
         index.querySelector('div').replaceChildren();
@@ -488,6 +535,7 @@ export function mountMillanUI(root, map, scale, { move, back, jump }, signal) {
             atlas = atlases[city];
             coellen = city === 'coellen';
             zueri = city === 'zueri';
+            bryssels = city === 'bryssels';
             url = assetUrl;
             configure();
             layers.labels.checked = worldLabels.checked;
@@ -513,6 +561,7 @@ export function mountMillanUI(root, map, scale, { move, back, jump }, signal) {
         fog(active, image, assetUrl) {
             if (assetUrl) {
                 url = assetUrl;
+                if (bryssels) showPreview();
                 story();
             }
             if (layers.fog) layers.fog.checked = active;

@@ -40,6 +40,62 @@ beforeEach(function (): void {
     Config::set('app.testing_minimal_layout', true);
 });
 
+test('Bryssels is part of Beljeq and keeps its six distant destinations off the geographic grid', function (): void {
+    $base = '/maddraxiversum/karte/ittalya/bryssels/';
+    $world = '/maddraxiversum/karte/welt/bryssels/';
+    $assets = ['katalog', 'uebersicht', 'panorama', 'kugeln', 'kugeln-2516', 'beljeq', '13/4194/2746', '18/134233/87881'];
+    $this->actingAs($this->unlockedMapMember(['doyzland']));
+    $this->get('/maddraxiversum')->assertDontSee('data-bryssels-url');
+    foreach ($assets as $asset) {
+        $this->get($base.$asset)->assertForbidden();
+    }
+
+    $this->actingAs($this->unlockedMapMember(['beljeq']));
+    $this->get('/maddraxiversum')->assertSee('data-bryssels-url')->assertDontSee('data-world-bryssels-url');
+    $this->get($world.'kugeln')->assertForbidden();
+    $catalog = $this->getJson($base.'katalog')->assertOk()->assertJsonCount(37, 'places')
+        ->assertJsonCount(4, 'stations')->assertJsonPath('stations.2.before.title', 'Der Korbaufzug')
+        ->assertJsonPath('places.0.points.0', [4.341, 50.895]);
+    $fog = new MaddraxiversumFog(['beljeq']);
+    /** @var list<array{title: string, zoom?: int, points?: list<array{float, float}>, position?: list<int>}> $places */
+    $places = $catalog->json('places');
+    foreach ($places as $i => $place) {
+        if ($i >= 31) {
+            expect($place)->not->toHaveKey('points')->and($place['position'] ?? [])->toHaveCount(2);
+
+            continue;
+        }
+        expect($place)->toHaveKeys(['points', 'zoom']);
+        foreach ($place['points'] ?? [] as [$lng, $lat]) {
+            expect(MaddraxiversumAtlas::validPosition($lat, $lng, $place['zoom'] ?? 19, $fog))->toBeTrue($place['title']);
+        }
+    }
+    foreach (array_slice($assets, 1) as $asset) {
+        $this->get($base.$asset)->assertOk()->assertHeader('Content-Type', 'image/webp');
+    }
+    $this->get($base.'ring')->assertNotFound();
+    $this->get('/maddraxiversum/karte/ittalya/millan/kugeln')->assertNotFound();
+    $this->get($base.'18/134337/87875')->assertNotFound();
+    expect(MaddraxiversumAtlas::Bryssels->nativeZoom(18, 134233, 87881))->toBe(18)
+        ->and(MaddraxiversumAtlas::validPosition(50.9, 4.485, 15, $fog))->toBeTrue()
+        ->and(MaddraxiversumAtlas::validPosition(50.9, 4.485, 16, $fog))->toBeFalse();
+});
+
+test('Bryssels feedback preserves the original permission and layer for the Atomium', function (): void {
+    $position = ['lat' => 50.895, 'lng' => 4.341, 'zoom' => 18, 'fog' => true];
+    $this->actingAs($this->unlockedMapMember([]));
+    $this->postJson('/maddraxiversum/feedback', $position + ['message' => 'Bitte das Atomium prüfen.'])
+        ->assertJsonValidationErrors('zoom');
+    $this->actingAs($this->actingMember('Vorstand'));
+    $link = app(MapFeedbackLink::class);
+    $this->get($link->url($position))->assertOk()->assertDontSee('data-bryssels-url');
+    $url = $link->url($position, ['beljeq']);
+    $query = '?'.parse_url($url, PHP_URL_QUERY);
+    $this->get($url)->assertOk()->assertSee('data-bryssels-url');
+    $this->get('/maddraxiversum/karte/ittalya/bryssels/kugeln-2516'.$query)->assertOk();
+    $this->get('/maddraxiversum/karte/welt/bryssels/beljeq'.$query)->assertForbidden();
+});
+
 test('Coellen uses Doyzland permissions for its catalog, section, historical ring and native tiles', function (): void {
     $base = '/maddraxiversum/karte/ittalya/coellen/';
     $world = '/maddraxiversum/karte/welt/coellen/';
@@ -462,7 +518,7 @@ test('each mapped place has one marker and safe label positions at every detail 
         ->and($places->where('visibleWithFog', true))->toHaveCount(230)
         ->and($places->unique('name'))->toHaveCount(270)
         ->and($places->countBy('type')->all())->toMatchArray([
-            'city' => 119, 'ruin' => 68, 'history' => 15, 'site' => 7, 'water' => 3, 'cave' => 1, 'bunker' => 31, 'tech' => 1,
+            'city' => 120, 'ruin' => 67, 'history' => 15, 'site' => 7, 'water' => 3, 'cave' => 1, 'bunker' => 31, 'tech' => 1,
             'hydrit' => 14, 'abandoned' => 3, 'station' => 8,
         ])
         ->and($places->countBy('minZoom')->all())->toMatchArray([6 => 2, 7 => 50, 8 => 67, 9 => 46, 10 => 49, 11 => 12, 12 => 44])
@@ -487,7 +543,11 @@ test('each mapped place has one marker and safe label positions at every detail 
         ->and($places->firstWhere('name', 'Coellen')['type'])->toBe('city')
         ->and($places->firstWhere('name', 'Lybekk')['type'])->toBe('water')
         ->and($places->firstWhere('name', 'Bunker Tysburk')['layouts'][12]['offset'])->toBe([72, 35])
-        ->and($places->firstWhere('name', 'Bryssels'))->toMatchArray(['type' => 'ruin', 'minZoom' => 7])
+        ->and($places->where('name', 'Bryssels'))->toHaveCount(1)
+        ->and($places->firstWhere('name', 'Bryssels'))->toMatchArray([
+            'type' => 'city', 'category' => 'Dorf', 'minZoom' => 7,
+            'lat' => 50.895, 'lon' => 4.341, 'detailTarget' => 'bryssels',
+        ])
         ->and($places->firstWhere('name', 'Antwerpen'))->toMatchArray(['type' => 'ruin', 'minZoom' => 8])
         ->and($places->firstWhere('name', 'Moong'))->toMatchArray(['category' => 'Dorf', 'minZoom' => 10, 'nearby' => ['Milans Bunker']])
         ->and($places->firstWhere('name', 'Milans Bunker'))->toMatchArray(['type' => 'bunker', 'minZoom' => 12])
@@ -673,7 +733,8 @@ test('all six detail levels return the right 256 pixel crop under the fog', func
     'Bryssels, Antwerpen, Moong, Milans Bunker und die Küste bei Ostende' => ['beljeq', [
         [7, 65, 42, 141, 240], [8, 131, 85, 32, 117], [9, 262, 171, 52, 194],
         [10, 523, 345, 59, 68], [11, 1040, 683, 127, 169], [12, 2094, 1380, 33, 224],
-        [12, 2080, 1367, 254, 82], [12, 2098, 1367, 15, 82], [12, 2097, 1374, 164, 19],
+        [12, 2080, 1367, 254, 82], [12, 2098, 1367, 15, 82], [12, 2097, 1373, 100, 37],
+        [12, 2097, 1374, 164, 19],
     ]],
     'Parii, beide Bunker, die Küsten und Kosikaa' => ['fraace', [
         [7, 64, 44, 214, 9], [8, 129, 88, 172, 18], [9, 259, 176, 88, 36],
