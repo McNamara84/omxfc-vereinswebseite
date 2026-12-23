@@ -24,8 +24,8 @@ Die [Freigabe für Beljeq](../../resources/maps/maddraxiversum/beljeq.json) gilt
 | 8 | 10 | 2 | 8/131/85 |
 | 9 | 27 | 6 | 9/262/171 |
 | 10 | 81 | 10 | 10/524/343 |
-| 11 | 268 | 26 | 11/1048/687 |
-| 12 | 940 | 77 | 12/2097/1374 |
+| 11 | 268 | 26 | 11/1048/686 |
+| 12 | 940 | 77 | 12/2097/1373 |
 | Gesamt | 1.332 | 122 | |
 
 Der Server schneidet jede angeforderte Kachel mit 256 × 256 Pixeln aus einem WebP-Block von 4 × 4 Kacheln aus. Am Übergang zu Doyzland liegt dessen Relief über dem transparent auslaufenden Rand von Beljeq. Der Server wendet den Kartennebel auf das zusammengesetzte Bild an. Die [Ortsmarker und Ortsblätter](../maddraxiversum-orte.md#beljeq), [Beschriftungen](maddraxiversum-beschriftungen-2556.md) und Reiserouten bleiben getrennt vom Gelände.
@@ -40,7 +40,7 @@ Die Darstellung für [2556](https://de.maddraxikon.com/index.php?title=2556&oldi
 - **Südlich von Bryssels.** Die Reisenden durchqueren 2516 feuchten, dichten Wald. Zwischen diesem Wald und [Bryssels](https://de.maddraxikon.com/index.php?title=Bryssels&oldid=124637) liegt eine hügelige Ebene mit hohem Gras und wildem Weizen. Das offene Gelände hebt sich in gelblichem Grün vom dunkleren Wald ab. Siehe [Landschaft und Klima](https://de.maddraxikon.com/index.php?title=Beljeq&oldid=124262) und [„Die Heiler“ (MX 15)](https://de.maddraxikon.com/index.php?title=Die_Heiler&oldid=122778).
 - **Wald bei Moong.** Die Umgebung von [Schatoo Dafree](https://de.maddraxikon.com/index.php?title=Schatoo_Dafree&oldid=114870) ist für 2526 als Wald belegt. Als Orientierung dienen die Koordinaten von [Moong](https://de.maddraxikon.com/index.php?title=Moong&oldid=124638) und die des Schlosses. Der Teich der Anlage ist auf diesen Maßstäben zu klein. Siehe [„Augen der Ewigkeit“ (MX 284)](https://de.maddraxikon.com/index.php?title=Augen_der_Ewigkeit&oldid=122471).
 - **Flugfeld bei Bryssels.** Die Expedition überquerte 2516 das erhaltene Flugfeld. Ab Z10 zeigen schmale Spuren die heutige Anordnung der Landebahnen als Annäherung. Für ihren individuellen Zustand im Jahr 2556 gibt es keinen Beleg. Siehe [Beljeq, HC 8](https://de.maddraxikon.com/index.php?title=Beljeq&oldid=124262).
-- **Dünen im Osten.** Der Bericht zu [„Die Expedition“ (HC 8)](https://de.maddraxikon.com/index.php?title=Die_Expedition&oldid=123935) im [Landesartikel](https://de.maddraxikon.com/index.php?title=Beljeq&oldid=124262) verortet das Nachtlager rund 70 km östlich der Brüsseler Ruinen. Vom Ortsmittelpunkt bei 50,843333° N und 4,363056° O ergibt sich bei einer Peilung von 90° ein Bezugspunkt bei rund 50,8391° N und 5,3600° O. Die ockerfarbene Schraffur deutet Sand und den Übergang in die Grasebene an. Größe, Zahl und Form einzelner Dünen sind unbekannt.
+- **Dünen im heutigen Nordosten.** Der Bericht zu [„Die Expedition“ (HC 8)](https://de.maddraxikon.com/index.php?title=Die_Expedition&oldid=123935) im [Landesartikel](https://de.maddraxikon.com/index.php?title=Beljeq&oldid=124262) verortet das Nachtlager rund 70 km östlich der Brüsseler Ruinen. Wegen des verschobenen Nordpols entspricht das auf der genordeten Karte ungefähr Nordosten. Eine Peilung von 45° ab 50,843333° N und 4,363056° O ergibt den angenommenen Bezugspunkt bei 51,2863° N und 5,0748° O. Die Ockerschraffur und die angrenzende Grasebene auf Z7–12 folgen dieser Korrektur. Das Dorf ist als Fernziel 35 im [Atlas von Bryssels](../maddraxiversum-bryssels.md) erreichbar.
 - **Dreiländereck.** Das Lager bei [Vaals](https://de.maddraxikon.com/index.php?title=Vaals&oldid=113310) wurde 2554 zerstört. Das Maddraxikon ordnet den Ort Doyzland zu. Das Relief dort bleibt unverändert. Siehe [„Metamorphosen“ (MX 654)](https://de.maddraxikon.com/index.php?title=Metamorphosen&oldid=122643).
 
 ## Küstenkontrolle und Kartennebel

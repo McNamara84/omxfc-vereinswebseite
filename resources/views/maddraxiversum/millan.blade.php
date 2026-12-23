@@ -8,6 +8,9 @@
         <h2><span>Millan</span> <small>2556</small></h2>
         <button type="button" data-millan-back>Zur Weltkarte</button>
     </nav>
+    <button type="button" class="bryssels-compass" hidden aria-label="N ↖ Pol · Norden oben · Neuer Nordpol im heutigen Nordwesten">
+        <b>N</b> <span>↖ Pol</span><em>Norden oben · Neuer Nordpol im heutigen Nordwesten</em>
+    </button>
     <div class="millan-zoom" role="group" aria-label="Vergrößerung">
         <button type="button" data-step="-1" aria-label="Verkleinern">−</button>
         @for ($level = 11; $level <= 18; $level++)
@@ -34,6 +37,10 @@
                     Wege und Zugrichtungen sind angenähert.
                 </div>
                 <div class="atlas-routes" data-routes hidden></div>
+                <button type="button" class="atlas-feature" data-distant hidden>
+                    <img alt="" hidden>
+                    Fernziele in Beljeq <span>32 – 37</span>
+                </button>
                 <div class="millan-legend" data-sewer-key hidden>
                     <span>Kanäle und Snäkken · Verlauf ergänzt</span>
                     <button type="button" data-locate="09">Zur Einsturzgrube im Stadtkern →</button>
@@ -70,6 +77,7 @@
             </article>
         </div>
         <footer>
+            <button type="button" data-distant hidden>Fernziele</button>
             <button type="button" class="coellen-cutaway" data-mobile-hall>Schnitt öffnen</button>
             <button type="button" data-millan-directory aria-expanded="false" aria-controls="millan-index">Alle 36 Schauplätze</button>
         </footer>
@@ -87,10 +95,12 @@
             <button type="button" data-plate-close aria-label="Schließen" autofocus>×</button>
         </header>
         <div class="atlas-drawing"><img alt=""><div></div></div>
+        <button type="button" data-compare hidden>Vor dem Brand · 2516</button>
         <div class="atlas-choices"></div>
         <div class="atlas-description" aria-live="polite">
             <h3></h3>
             <p></p>
+            <small data-plate-source hidden></small>
         </div>
         <button type="button" data-plate-close>Zurück zur Karte</button>
     </dialog>

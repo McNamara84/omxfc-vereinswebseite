@@ -65,6 +65,11 @@
             <button aria-label="Kartenquellen schließen"><x-mary-icon name="o-x-mark" /></button>
         </header>
         <h3>Karte und Inhalte</h3>
+        @if ($bryssels)
+            <p>Bryssels und Beljeq · KI-gestützte Rekonstruktion nach MX 15, MX 284 und HC 8.
+                Die Zeichnungen zeigen eine mögliche Entwicklung bis Ende 2556. Dorf und Wahrzeichen sind
+                vergrößert, die Fernziele schematisch. Der Vergleich am Atomium zeigt 2516 vor dem Brand.</p>
+        @endif
         @if ($zueri)
             <p>Züri und Zürisee · KI-gestützte Rekonstruktion für Ende 2556. Die Wege und der Schnitt durch
                 die Goldene Gruft zeigen die Ereignisse aus MX 8 im Mai 2516. Die heutige Besiedlung ist offen.</p>

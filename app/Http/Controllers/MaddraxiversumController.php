@@ -85,6 +85,8 @@ class MaddraxiversumController extends Controller
             'personalZueri' => $fog?->allows('suizza'),
             'coellen' => $fog && ($fog->allows('doyzland') || $context['canRevealWorld']) && MaddraxiversumAtlas::Coellen->available(),
             'personalCoellen' => $fog?->allows('doyzland'),
+            'bryssels' => $fog && ($fog->allows('beljeq') || $context['canRevealWorld']) && MaddraxiversumAtlas::Bryssels->available(),
+            'personalBryssels' => $fog?->allows('beljeq'),
             'review' => $review,
             'reviewQuery' => $review === null ? '' : '?'.http_build_query(['review' => $request->query('review')]),
             'places' => $fog ? (new MaddraxiversumPlaces($fog))->catalog($context['canRevealWorld']) : [],
@@ -241,6 +243,9 @@ class MaddraxiversumController extends Controller
             'see' => 'art/lake.webp',
             'saal' => $atlas === MaddraxiversumAtlas::Coellen ? 'art/hall.webp' : abort(404),
             'ring' => $atlas === MaddraxiversumAtlas::Coellen ? 'ring.webp' : abort(404),
+            'kugeln' => $atlas === MaddraxiversumAtlas::Bryssels ? 'art/now.webp' : abort(404),
+            'kugeln-2516' => $atlas === MaddraxiversumAtlas::Bryssels ? 'art/then.webp' : abort(404),
+            'beljeq' => $atlas === MaddraxiversumAtlas::Bryssels ? 'art/land.webp' : abort(404),
             'vorschau' => 'teaser.webp',
             default => abort(404),
         });

@@ -2,16 +2,19 @@ import L from 'leaflet';
 import { atlasAt, atlasUrl, grids, camera, cameraLimits, detailMax, positionZoom, worldMax } from './maddraxiversum-millan-bounds';
 import { mountMillanUI } from './maddraxiversum-millan-ui';
 import { coellenTargets } from './maddraxiversum-coellen';
+import { brysselsTargets } from './maddraxiversum-bryssels';
 
-const names = { millan: 'Millan', zueri: 'Züri', coellen: 'Coellen' };
+const names = { millan: 'Millan', zueri: 'Züri', coellen: 'Coellen', bryssels: 'Bryssels' };
 const limitsByCity = {
     millan: 'Hier endet der Detailplan. Für mehr Details „Stadtkern“ wählen.',
     zueri: 'Hier endet die Karte bei Z15. Für mehr Details Züri, Tempel oder Dorf wählen.',
     coellen: 'Hier endet die Karte bei Z15. Für mehr Details Stadt, Domviertel, Westtor oder Schälsick wählen.',
+    bryssels: 'Hier endet die Karte bei Z15. Für mehr Details Dorf oder Südtor wählen.',
 };
 
 const targets = {
     ...coellenTargets,
+    ...brysselsTargets,
     zueri: [[47.3677, 8.5397], 15],
     lake: [[47.274, 8.758], 13],
     temple: [[47.3325, 8.533], 16],
@@ -262,6 +265,7 @@ export function mountAtlas(root, map, scale, signal, initial, worldTiles) {
     }
 
     function jump(name) {
+        message('');
         const [point, zoom] = targets[name];
         if (root.parentElement.clientWidth < 700) {
             if (name === 'millan') return move([45.464, 9.188], zoom);

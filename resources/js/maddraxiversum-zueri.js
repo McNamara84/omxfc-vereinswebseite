@@ -40,6 +40,9 @@ const plates = {
     see: ['Der ganze Zürisee', 'Kantoyn Züri · 2556', 'Der Zürisee von der Limmat im Nordwesten bis zur Steppe im Südosten'],
     saal: ['Kronleuchtersaal', '12 · Schematischer Schnitt · MX 594', 'Leuchter unter einem Klinkergewölbe über drei Kanalöffnungen'],
     ring: ['Die Dornenhecke', '35 · Coellen-Welt · 2549', 'Die frühere Hecke rund um Coellen mit der Einbuchtung an der Siegburger Feste'],
+    beljeq: ['Fernziele in Beljeq', 'Schematische Übersicht · 2556', 'Vom Wald um Moong im Süden über Bryssels bis zur Scheldebucht und den Inseln im Nordwesten'],
+    kugeln: ['Himmelskugeln', '01 · Nach dem Brand · Ende 2556', 'Neun ausgebrannte Metallkugeln über dem Dorf. Zwischen den Stützen hängt ein Seilrest.'],
+    'kugeln-2516': ['Himmelskugeln', '01 · Vor dem Brand · 2516', 'Das Atomium vor dem Brand mit dem Korbaufzug der Heiler unter der untersten Kugel'],
 };
 
 // The plate stays outside Leaflet. Closing it restores focus without moving the map.
@@ -50,8 +53,11 @@ export function mountPlate(dialog, signal) {
     const spots = find('.atlas-drawing div');
     const description = find('.atlas-description');
     const back = find(':scope > [data-plate-close]');
+    const compare = find('[data-compare]');
 
     function clear() {
+        compare.onclick = null;
+        compare.hidden = true;
         image.removeAttribute('src');
         choices.replaceChildren();
         spots.replaceChildren();
@@ -65,50 +71,75 @@ export function mountPlate(dialog, signal) {
     signal.addEventListener('abort', close, { once: true });
     image.addEventListener('error', () => { image.hidden = true; spots.hidden = true; }, { signal });
 
-    function open(kind, data, url, choose) {
-        const section = kind === 'gruft' || kind === 'saal';
-        const targets = section ? data.stations : data.overview;
-        const [title, subtitle, alt] = plates[kind];
+    function open(kind, data, url, choose, initialId) {
+        const distant = kind === 'beljeq';
+        const spheres = kind === 'kugeln';
+        const section = spheres || kind === 'gruft' || kind === 'saal';
+        const targets = distant ? data.places.filter(p => p.position) : section ? data.stations : data.overview;
+        let current = Math.max(0, targets.findIndex(item => item.id === initialId));
+        let before = false;
         dialog.classList.toggle('is-lake', kind === 'see');
         dialog.dataset.plate = kind;
-        image.hidden = spots.hidden = false;
-        image.src = url.replace('__asset__', kind);
-        image.alt = alt;
-        find('small').textContent = subtitle;
-        find('h2').textContent = title;
+        function draw() {
+            const asset = before ? 'kugeln-2516' : kind;
+            const [title, subtitle, alt] = plates[asset];
+            image.hidden = spots.hidden = false;
+            image.src = url.replace('__asset__', asset);
+            image.alt = alt;
+            find('small').textContent = subtitle;
+            find('h2').textContent = title;
+            compare.hidden = !spheres;
+            compare.textContent = before ? 'Ansicht 2556' : 'Vor dem Brand · 2516';
+            targets.forEach((item, i) => {
+                const place = before ? item.before : section || distant ? item : data.places.find(p => p.id === item.id);
+                const label = place.short ?? place.title;
+                choices.children[i].textContent = label;
+                spots.children[i].setAttribute('aria-label', spots.children[i].textContent + ' ' + label);
+            });
+        }
         back.textContent = kind === 'gruft' ? 'Zurück zur Gruft' : 'Zurück zur Karte';
-        description.hidden = !section;
+        description.hidden = !section && !distant;
         const select = i => {
-            const item = targets[i];
-            if (!section) {
+            current = i;
+            const target = targets[i];
+            if (!section && !distant) {
                 close();
-                choose(item.id);
+                choose(target.id);
                 return;
             }
             for (const list of [spots, choices]) {
                 [...list.children].forEach((el, j) => el.setAttribute('aria-pressed', String(i === j)));
             }
-            find('h3').textContent = (i + 1) + ' · ' + item.title;
+            const item = before ? target.before : target;
+            find('h3').textContent = (target.id ?? i + 1) + ' · ' + item.title;
             find('p').textContent = item.body;
+            const source = find('[data-plate-source]');
+            source.hidden = !distant && !spheres;
+            source.textContent = distant ? [item.source, item.state].filter(Boolean).join(' · ')
+                : before ? 'MX 15 · Historischer Vergleich' : 'MX 15 · Rekonstruktion 2556';
         };
         targets.forEach((item, i) => {
-            const place = section ? item : data.places.find(p => p.id === item.id);
-            const label = place.short ?? place.title;
             for (const list of [spots, choices]) {
                 const b = document.createElement('button');
                 b.type = 'button';
                 if (list === spots) {
-                    b.textContent = section ? String(i + 1) : item.id;
-                    b.setAttribute('aria-label', b.textContent + ' ' + label);
+                    b.textContent = item.id ?? String(i + 1);
+                    const [x, y] = item.position ?? [item.x, item.y ?? 78];
                     // Keep the entire 44px hit area on the image even on narrow phones.
-                    b.style.left = `clamp(22px, ${item.x}%, 100% - 22px)`;
-                    b.style.top = (item.y ?? 78) + '%';
-                } else b.textContent = label;
+                    b.style.left = `clamp(22px, ${x}%, 100% - 22px)`;
+                    b.style.top = `clamp(22px, ${y}%, 100% - 22px)`;
+                }
                 b.addEventListener('click', () => select(i));
                 list.append(b);
             }
         });
-        if (section) select(0);
+        draw();
+        if (section || distant) select(current);
+        if (spheres) compare.onclick = () => {
+            before = !before;
+            draw();
+            select(current);
+        };
         dialog.showModal();
         dialog.scrollTop = 0;
     }
