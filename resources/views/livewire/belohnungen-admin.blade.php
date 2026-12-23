@@ -43,16 +43,37 @@
                     </div>
                 </x-ui.panel>
 
-                <x-ui.panel title="Maddraxiversum · Länderpreise" class="mb-6">
-                    <p class="mb-3 text-sm">Preisänderungen gelten für neue Käufe auf der Karte und unter Belohnungen.</p>
+                <x-ui.panel title="Maddraxiversum · Länder und Reiserouten" class="mb-6">
+                    <p class="mb-3 text-sm">Preisänderungen gelten für neue Käufe auf der Karte und unter Belohnungen.
+                        Inaktive Angebote zeigen „{{ \App\Services\MaddraxiversumAccess::COMING_SOON }}“. Bestehende Freischaltungen bleiben erhalten.</p>
+                    @php($mapOffers = $this->rewards->whereIn('slug', \App\Services\MaddraxiversumAccess::extensionSlugs())->where('disabled_by_rollback', false))
                     <div class="flex flex-wrap gap-2">
-                        @foreach($this->rewards->whereIn('slug', array_slice(\App\Services\MaddraxiversumAccess::slugs(), 1)) as $country)
+                        @foreach($mapOffers as $offer)
                             <button type="button" class="btn btn-outline btn-sm h-auto min-h-10"
-                                wire:click="openEditReward({{ $country->id }})">
-                                {{ $country->title }} · {{ $country->cost_baxx }} Baxx{{ $country->is_active ? '' : ' (inaktiv)' }}
+                                wire:click="openEditReward({{ $offer->id }})">
+                                {{ $offer->title }} · {{ $offer->cost_baxx }} Baxx{{ $offer->is_active ? '' : ' (inaktiv)' }}
                             </button>
                         @endforeach
                     </div>
+                    @if($mapOffers->contains('is_active', false))
+                        <fieldset class="mt-4 border-t border-base-300 pt-2">
+                            <legend class="font-semibold">Angebote gemeinsam freigeben</legend>
+                            <div class="flex flex-wrap gap-x-5 gap-y-2">
+                                @foreach($mapOffers->where('is_active', false) as $offer)
+                                    <label class="inline-flex items-center gap-2" wire:key="map-release-{{ $offer->id }}">
+                                        <input type="checkbox" class="checkbox checkbox-sm" wire:model="mapRelease" value="{{ $offer->slug }}">
+                                        {{ $offer->title }}
+                                    </label>
+                                @endforeach
+                            </div>
+                            @error('mapRelease') <p role="alert" class="text-error">{{ $message }}</p> @enderror
+                            <button type="button" class="btn btn-primary btn-sm mt-3"
+                                    wire:click="publishMapRewards" wire:loading.attr="disabled"
+                                    wire:confirm="Die ausgewählten Länder und Reisezyklen jetzt zum Kauf freigeben?">
+                                Auswahl freigeben
+                            </button>
+                        </fieldset>
+                    @endif
                 </x-ui.panel>
 
                 <div class="flex justify-end mb-4">

@@ -58,6 +58,30 @@ const countryTest = test.extend({
     }, { auto: true, timeout: 390_000 }],
 });
 
+test('a cycle purchased in the map chooser is selected and shares ownership with rewards', async ({ page }) => {
+    test.setTimeout(120_000);
+    await page.setViewportSize({ width: 1440, height: 1000 });
+    await login(page, fixture('country-admin').email);
+    await page.goto('/maddraxiversum');
+    const controls = page.locator('[data-map-controls]');
+    const chooser = page.locator('#journey-chooser');
+    const dialog = page.locator('[data-country-dialog]');
+    await controls.getByRole('button', { name: 'Alle Zyklen' }).click();
+    await chooser.getByRole('button', { name: /Meeraka für 10 Baxx/ }).click();
+    await expect(dialog).toContainText('Danach bleiben 35 Baxx');
+    await dialog.getByRole('button', { name: 'Für 10 Baxx freischalten' }).click();
+    await expect(controls.getByRole('checkbox', { name: /Meeraka/ })).toBeChecked({ timeout: 30_000 });
+    await expect(controls.getByRole('checkbox', { name: /Euree/ })).toBeChecked();
+    await page.goto('/belohnungen');
+    const table = page.getByRole('table', { name: /Maddraxiversum/ });
+    await expect(table.getByRole('row').filter({ hasText: 'Reiserouten · Meeraka' })).toContainText('Freigeschaltet');
+    await table.getByRole('button', { name: 'Freischalten für Reiserouten · Kratersee' }).click();
+    await expect(table.getByRole('row').filter({ hasText: 'Reiserouten · Kratersee' })).toContainText('Freigeschaltet');
+    await page.goto('/maddraxiversum');
+    await expect(controls.getByRole('checkbox', { name: /Kratersee/ })).toBeVisible();
+    await expect(controls.getByRole('button', { name: /Expedition für 10 Baxx/ })).toBeVisible();
+});
+
 countryTest('a member unlocks the map, Sveedi in the fog and Suizza in the table', async ({ page }) => {
     test.setTimeout(150_000);
     const email = fixture('country-buyer').email;
@@ -73,7 +97,10 @@ countryTest('a member unlocks the map, Sveedi in the fog and Suizza in the table
     await expect(table.locator('caption')).toContainText('Pazifa-See');
     await expect(table.locator('caption')).toContainText('Midaa-See');
     await expect(table.locator('caption')).toContainText('Südpolarmeer');
-    await expect(table.getByText('Zuerst Maddraxiversum freischalten')).toHaveCount(11);
+    await expect(table.getByText('Zuerst Maddraxiversum freischalten')).toHaveCount(14);
+    for (const name of ['Meeraka', 'Expedition', 'Kratersee']) {
+        await expect(table.getByRole('row').filter({ hasText: 'Reiserouten · ' + name })).toContainText('10 Baxx');
+    }
     await expect(table.getByRole('row').filter({ hasText: 'District of Columbia' })).toContainText('50 Baxx');
     await expect(table.getByRole('row').filter({ hasText: 'New York (Bundesstaat)' })).toContainText('10 Baxx');
     await expect(table.getByRole('row').filter({ hasText: 'Sylvaania' })).toContainText('10 Baxx');

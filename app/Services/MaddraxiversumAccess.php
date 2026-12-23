@@ -15,6 +15,14 @@ final readonly class MaddraxiversumAccess
 {
     public const string BASE = 'maddraxiversum';
 
+    public const array CYCLES = [
+        2 => 'reiserouten-meeraka',
+        3 => 'reiserouten-expedition',
+        4 => 'reiserouten-kratersee',
+    ];
+
+    public const string COMING_SOON = 'Erscheint mit dem nächsten Update';
+
     /** Kaufpositionen in Leaflet-Reihenfolge [Breite, Länge], zugleich Reihenfolge der Tabelle. */
     public const array COUNTRIES = [
         'suizza' => [46.8, 8.2],
@@ -55,7 +63,13 @@ final readonly class MaddraxiversumAccess
     /** @return list<string> */
     public static function slugs(): array
     {
-        return [self::BASE, ...array_map(self::slug(...), array_keys(self::COUNTRIES))];
+        return [self::BASE, ...self::extensionSlugs()];
+    }
+
+    /** @return list<string> */
+    public static function extensionSlugs(): array
+    {
+        return array_map(self::slug(...), [...array_keys(self::COUNTRIES), ...self::CYCLES]);
     }
 
     public static function slug(string $country): string
@@ -75,6 +89,17 @@ final readonly class MaddraxiversumAccess
         return new MaddraxiversumFog($this->countries());
     }
 
+    /** @return list<int> */
+    public function cycles(): array
+    {
+        if (! $this->hasAccess) {
+            return [];
+        }
+
+        return [1, ...array_keys(array_filter(self::CYCLES,
+            fn (string $key): bool => in_array(self::slug($key), $this->unlocked, true)))];
+    }
+
     public function assertPurchasable(string $slug): void
     {
         if ($slug === self::BASE && $this->honorary) {
@@ -85,23 +110,49 @@ final readonly class MaddraxiversumAccess
         }
     }
 
-    /** @return list<array{country: string, title: string, cost: int, point: array{float, float}}> */
-    public function offers(): array
+    /** @return array<string, array{title: string, cost: int, notice: ?string}> */
+    private function pendingOffers(array $keys): array
     {
         if (! $this->hasAccess) {
             return [];
         }
 
-        $available = Reward::query()->where('is_active', true)
-            ->whereIn('slug', array_diff(self::slugs(), $this->unlocked))
-            ->get()->keyBy('slug');
+        $rewards = Reward::query()->where('disabled_by_rollback', false)
+            ->whereIn('slug', array_diff(array_map(self::slug(...), $keys), $this->unlocked))->get();
+        $pending = [];
+        foreach ($rewards as $reward) {
+            $pending[$reward->slug] = [
+                'title' => $reward->title,
+                'cost' => $reward->cost_baxx,
+                'notice' => $reward->is_active ? null : self::COMING_SOON,
+            ];
+        }
 
+        return $pending;
+    }
+
+    /** @return list<array{country: string, title: string, cost: int, point: array{float, float}, notice: ?string}> */
+    public function offers(): array
+    {
+        $pending = $this->pendingOffers(array_keys(self::COUNTRIES));
         $offers = [];
         foreach (self::COUNTRIES as $key => $point) {
-            /** @var (Reward&object{title: string, cost_baxx: int})|null $reward */
-            $reward = $available->get(self::slug($key));
-            if ($reward) {
-                $offers[] = ['country' => $key, 'title' => $reward->title, 'cost' => $reward->cost_baxx, 'point' => $point];
+            if (isset($pending[self::slug($key)])) {
+                $offers[] = ['country' => $key, 'point' => $point, ...$pending[self::slug($key)]];
+            }
+        }
+
+        return $offers;
+    }
+
+    /** @return array<int, array{cycle: int, title: string, cost: int, notice: ?string}> */
+    public function cycleOffers(): array
+    {
+        $pending = $this->pendingOffers(self::CYCLES);
+        $offers = [];
+        foreach (self::CYCLES as $cycle => $key) {
+            if (isset($pending[self::slug($key)])) {
+                $offers[$cycle] = ['cycle' => $cycle, ...$pending[self::slug($key)]];
             }
         }
 

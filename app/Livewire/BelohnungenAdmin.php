@@ -12,6 +12,7 @@ use App\Models\Reward;
 use App\Models\RewardPurchase;
 use App\Models\RomantauschBaxxSpecialOffer;
 use App\Services\Baxx\BaxxSpecialOfferManager;
+use App\Services\MaddraxiversumAccess;
 use App\Services\MaddraxiversumBaxxService;
 use App\Services\ReviewBaxxService;
 use App\Services\RewardService;
@@ -65,6 +66,9 @@ class BelohnungenAdmin extends Component
     public int $rewardSortOrder = 0;
 
     public bool $rewardIsActive = true;
+
+    /** @var list<string> */
+    public array $mapRelease = [];
 
     // --- Purchase filter ---
     public string $purchaseSearch = '';
@@ -468,6 +472,21 @@ class BelohnungenAdmin extends Component
         $this->showRewardModal = false;
         $this->resetRewardForm();
         unset($this->rewards, $this->mitgliederkarteReward, $this->statistics);
+    }
+
+    public function publishMapRewards(): void
+    {
+        $this->validate([
+            'mapRelease' => ['required', 'array', 'list', 'min:1'],
+            'mapRelease.*' => ['string', 'distinct', Rule::in(MaddraxiversumAccess::extensionSlugs())],
+        ], ['mapRelease.required' => 'Wähle mindestens ein Land oder einen Reisezyklus aus.']);
+
+        $count = Reward::whereIn('slug', $this->mapRelease)
+            ->where('is_active', false)->where('disabled_by_rollback', false)
+            ->update(['is_active' => true]);
+        $this->mapRelease = [];
+        unset($this->rewards, $this->statistics);
+        $this->dispatch('toast', type: 'success', title: "Freigegebene Kartenangebote: {$count}");
     }
 
     public function toggleRewardActive(int $rewardId): void

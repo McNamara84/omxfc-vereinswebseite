@@ -38,6 +38,15 @@
 .country-unlock span { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 .country-unlock .country-long-name { white-space: normal; font-size: 12px; line-height: 1.05; }
 .country-unlock strong { color: #efc783; font-size: 13px; }
+.country-unlock:has(.country-notice) { padding-inline: 5px; column-gap: 5px; row-gap: 3px; }
+.country-unlock:has(.country-notice)::before { grid-row: 1; width: 14px; height: 16px; }
+.country-unlock .country-notice {
+    grid-column: 1 / -1;
+    font-size: 11px;
+    line-height: 1.2;
+    text-wrap: balance;
+}
+[data-country-list] .country-upcoming { height: auto; padding-block: 8px; color: inherit; }
 .country-unlock:hover { background: #20445b; }
 .country-unlock:focus-visible { outline: 3px solid white; outline-offset: 2px; }
 .country-offers[hidden], [data-country-dialog] [hidden] { display: none; }

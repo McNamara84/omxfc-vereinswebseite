@@ -96,6 +96,7 @@ class BelohnungenIndex extends Component
                 'category' => $reward->category,
                 'cost_baxx' => $reward->cost_baxx,
                 'purchased' => $purchased,
+                'upcoming' => ! $reward->is_active && ! $purchased,
                 'map_order' => $mapOrder,
                 'honorary' => $honorary,
                 'requires_map' => $mapOrder !== false && $mapOrder > 0 && ! $map->hasAccess,
@@ -133,6 +134,8 @@ class BelohnungenIndex extends Component
         // Bereits gekaufte Karteninhalte bleiben auch bei einem Verkaufsstopp sichtbar.
         $query = Reward::query()->where(function (Builder $query) {
             $query->active()->orWhere(function (Builder $query) {
+                $query->whereIn('slug', MaddraxiversumAccess::extensionSlugs())->where('disabled_by_rollback', false);
+            })->orWhere(function (Builder $query) {
                 $query->whereIn('slug', MaddraxiversumAccess::slugs())
                     ->whereHas('activePurchases', fn ($purchases) => $purchases->where('user_id', Auth::id()));
             });

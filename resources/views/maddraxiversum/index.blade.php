@@ -9,7 +9,9 @@
                              data-max-zoom="{{ $maxZoom }}"
                              data-world-zoom="{{ $worldZoom }}"
                              data-sea-zoom="{{ $seaZoom }}"
-                             @if ($offers)
+                             @if ($offers || $cycleOffers)
+                                 data-cycle-offers="{{ json_encode($cycleOffers, JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE) }}"
+                                 data-cycle-purchase="{{ route('maddraxiversum.purchase-cycle', '__cycle__') }}"
                                  data-country-offers="{{ json_encode($offers, JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE) }}"
                                  data-country-purchase="{{ route('maddraxiversum.purchase', '__country__') }}"
                                  data-country-wallet="{{ json_encode(['availableBaxx' => $wallet['availableBaxx'], 'warning' => $wallet['warning']], JSON_THROW_ON_ERROR) }}"
@@ -57,7 +59,7 @@
                             @include('maddraxiversum.waashton')
                         @endif
                         @include('maddraxiversum.feedback')
-                        @if ($offers)
+                        @if ($offers || $cycleOffers)
                             @include('maddraxiversum.countries')
                         @endif
                     @else

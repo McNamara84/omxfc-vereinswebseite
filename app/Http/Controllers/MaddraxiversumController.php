@@ -45,7 +45,7 @@ class MaddraxiversumController extends Controller
         private readonly MapFeedbackLink $feedbackLink,
     ) {}
 
-    /** @return array{review: ?array, access: ?MaddraxiversumAccess, fog: ?MaddraxiversumFog, canRevealWorld: bool} */
+    /** @return array{review: ?array, access: ?MaddraxiversumAccess, fog: ?MaddraxiversumFog, canRevealWorld: bool, cycles: list<int>} */
     private function mapContext(Request $request): array
     {
         $review = $this->feedbackLink->review($request);
@@ -54,6 +54,7 @@ class MaddraxiversumController extends Controller
                 'review' => $review['position'],
                 'access' => null,
                 'fog' => new MaddraxiversumFog($review['countries']),
+                'cycles' => $review['cycles'],
                 'canRevealWorld' => ! $review['position']['fog'],
             ];
         }
@@ -65,6 +66,7 @@ class MaddraxiversumController extends Controller
             'review' => null,
             'access' => $access,
             'fog' => $access->hasAccess ? $access->fog() : null,
+            'cycles' => $access->cycles(),
             'canRevealWorld' => $user->hasRole(Role::Admin),
         ];
     }
@@ -83,6 +85,7 @@ class MaddraxiversumController extends Controller
             'waashton' => $fog && ($fog->allows('district-of-columbia') || $context['canRevealWorld'])
                 ? File::json(resource_path('maps/maddraxiversum/waashton.json')) : null,
             'offers' => $context['access']?->offers() ?? [],
+            'cycleOffers' => $context['access']?->cycleOffers() ?? [],
             'baseReward' => $fog ? null : Reward::active()->where('slug', MaddraxiversumAccess::BASE)->first(),
             'wallet' => $review === null ? $this->rewards->getWalletState($request->user()) : null,
             'maxZoom' => self::MAX_ZOOM,
@@ -95,16 +98,29 @@ class MaddraxiversumController extends Controller
 
     public function purchaseCountry(Request $request, string $country): JsonResponse
     {
+        return $this->purchase($request, $country);
+    }
+
+    public function purchaseCycle(Request $request, int $cycle): JsonResponse
+    {
+        return $this->purchase($request, MaddraxiversumAccess::CYCLES[$cycle]);
+    }
+
+    private function purchase(Request $request, string $key): JsonResponse
+    {
         abort_if($request->has('review'), 403);
         $data = $request->validate(['cost' => ['required', 'integer', 'min:1']]);
-        $reward = Reward::where('slug', MaddraxiversumAccess::slug($country))->firstOrFail();
+        $reward = Reward::where('slug', MaddraxiversumAccess::slug($key))->firstOrFail();
         $user = $request->user();
         try {
             $purchase = $this->rewards->purchaseReward($user, $reward, (int) $data['cost']);
         } catch (ValidationException $exception) {
+            $access = MaddraxiversumAccess::forUser($user);
+
             return response()->json([
                 'message' => collect($exception->errors())->flatten()->first(),
-                'offers' => MaddraxiversumAccess::forUser($user)->offers(),
+                'offers' => $access->offers(),
+                'cycleOffers' => $access->cycleOffers(),
                 'wallet' => $this->rewards->getWalletState($user),
             ], 422, ['Cache-Control' => 'private, no-store']);
         }
@@ -152,7 +168,7 @@ class MaddraxiversumController extends Controller
             category: WebsiteFeedbackCategory::Idea,
             message: sprintf("Position: %.6F, %.6F · Zoomstufe %d\n\n%s", $position['lat'], $position['lng'], $position['zoom'], $data['message']),
             pageTitle: 'Kartenfeedback · Maddraxiversum',
-            pageUrl: $this->feedbackLink->url($position, $access->countries()),
+            pageUrl: $this->feedbackLink->url($position, $access->countries(), $access->cycles()),
             submittedAt: CarbonImmutable::now(),
         );
 
@@ -171,7 +187,8 @@ class MaddraxiversumController extends Controller
         return response()->json(['sent' => true]);
     }
 
-    private function authorizeLayer(Request $request, string $layer): MaddraxiversumFog
+    /** @return array{fog: MaddraxiversumFog, cycles: list<int>} */
+    private function authorizeLayer(Request $request, string $layer): array
     {
         $context = $this->mapContext($request);
         abort_if($context['fog'] === null, 403);
@@ -181,7 +198,7 @@ class MaddraxiversumController extends Controller
             abort_if($layer === 'welt' && ! $context['canRevealWorld'], 403);
         }
 
-        return $context['fog'];
+        return ['fog' => $context['fog'], 'cycles' => $context['cycles']];
     }
 
     public function polarOverview(Request $request): Response
@@ -196,7 +213,7 @@ class MaddraxiversumController extends Controller
 
     public function waashton(Request $request, string $layer, string $section): Response
     {
-        $fog = $this->authorizeLayer($request, $layer);
+        $fog = $this->authorizeLayer($request, $layer)['fog'];
         abort_unless($layer === 'welt' || $fog->allows('district-of-columbia'), 403);
         $plan = File::json(resource_path('maps/maddraxiversum/waashton.json'))['sections'][$section] ?? null;
         abort_unless($plan, 404);
@@ -215,7 +232,7 @@ class MaddraxiversumController extends Controller
 
     public function labels(Request $request, string $layer): JsonResponse
     {
-        $fog = $this->authorizeLayer($request, $layer);
+        $fog = $this->authorizeLayer($request, $layer)['fog'];
         $catalog = File::get(resource_path('maps/maddraxiversum/labels.json'));
         if ($layer === 'welt') {
             $levels = $this->labelLevels($catalog);
@@ -325,7 +342,7 @@ class MaddraxiversumController extends Controller
 
     public function journeys(Request $request, string $layer): JsonResponse
     {
-        $fog = $this->authorizeLayer($request, $layer);
+        ['fog' => $fog, 'cycles' => $cycles] = $this->authorizeLayer($request, $layer);
         $catalog = File::get(resource_path('maps/maddraxiversum/journeys.json'));
         if ($layer === 'welt') {
             $data = json_decode($catalog, true, flags: JSON_THROW_ON_ERROR);
@@ -345,6 +362,16 @@ class MaddraxiversumController extends Controller
                 now()->addWeek(),
                 fn (): array => $this->visibleJourneys($catalog, $fog),
             );
+        }
+
+        // Nur der geometrische Zuschnitt wird geteilt. Auch namenlose Teilstücke
+        // und die Weltansicht unterliegen der persönlichen Zyklusfreischaltung.
+        foreach ($data['cycles'] as $index => $cycle) {
+            $data['cycles'][$index]['available'] = $cycle['available'] && in_array($index + 1, $cycles, true);
+        }
+        foreach (['books', 'legs'] as $group) {
+            $data[$group] = array_values(array_filter($data[$group],
+                static fn (array $item): bool => in_array($item['cycle'], $cycles, true)));
         }
 
         return response()->json($data, 200, ['Cache-Control' => 'private, no-store']);
@@ -393,7 +420,7 @@ class MaddraxiversumController extends Controller
 
     public function tile(Request $request, string $layer, int $z, int $x, int $y): Response
     {
-        $fog = $this->authorizeLayer($request, $layer);
+        $fog = $this->authorizeLayer($request, $layer)['fog'];
         abort_if($z > self::MAX_ZOOM || $x >= (1 << $z) || $y >= (1 << $z), 404);
 
         $headers = ['Content-Type' => 'image/png', 'Cache-Control' => 'private, no-store'];

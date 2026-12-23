@@ -293,7 +293,14 @@ def sample_shores(land, mask, rows, windows, region, global_only=(), tundra=None
             source = SOURCES / name
             if region == "randmeere" and (SOURCES / "randmeere" / name).is_file():
                 source = SOURCES / "randmeere" / name
-            if name in global_only or not source.is_file():
+            # The global DEM includes the ice sheet. Substituting it for the
+            # Antarctic bed creates straight coastlines at 75° S and 120° W.
+            if tundra is not None and north == -75:
+                if (SOURCES / "antakis" / name).is_file():
+                    source = SOURCES / "antakis" / name
+                if not source.is_file():
+                    raise FileNotFoundError(f"Missing ETOPO 2022 bed elevation: {name}")
+            elif name in global_only or not source.is_file():
                 source = SOURCES / "etopo-global.tif"
             with rasterio.open(source) as dem:
                 height = dem.read(1, window=dem.window(*tile.bounds), out_shape=(size, size),

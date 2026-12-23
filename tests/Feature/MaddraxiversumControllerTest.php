@@ -727,6 +727,7 @@ test('other roles cannot bypass the fog', function (string $role): void {
 test('journeys cover four cycles without inventing journeys for side stories', function (): void {
     $admin = $this->actingMember('Admin');
     $this->purchaseMaddraxiversumReward($admin);
+    $this->grantJourneyCycles($admin);
     $world = $this->actingAs($admin)->getJson(route('maddraxiversum.journeys', 'welt'))->assertOk();
     $world->assertJsonMissingPath('fogDescriptions')
         ->assertJsonPath('books.37.sub', 'Wiedersehen in Waashton');
@@ -749,6 +750,7 @@ test('journeys cover four cycles without inventing journeys for side stories', f
 test('the Kratersee route follows the two coastal estimates and links the caves to the railway', function (): void {
     $admin = $this->actingMember('Admin');
     $this->purchaseMaddraxiversumReward($admin);
+    $this->grantJourneyCycles($admin);
     $world = $this->actingAs($admin)->getJson(route('maddraxiversum.journeys', 'welt'))->assertOk();
     $books = array_column($world->json('books'), null, 'number');
     $legs = collect($world->json('legs'))->whereIn('cycle', [3, 4]);
@@ -767,7 +769,7 @@ test('the Kratersee route follows the two coastal estimates and links the caves 
 });
 
 test('fog omits unlocated novels and keeps the crossing of the date line out of the Atlantic', function (): void {
-    $this->actingAs($this->actingMember('Ehrenmitglied'));
+    $this->actingAs($this->unlockedMapMember([], [3, 4]));
     $response = $this->getJson(route('maddraxiversum.journeys', 'ittalya'))->assertOk()
         ->assertDontSee('Ruland')->assertDontSee('Jakutsk')->assertDontSee('Waashton')
         ->assertDontSee('Amarillo')->assertDontSee('Sibirische Taiga')->assertDontSee('Mont Reyy');
@@ -775,7 +777,7 @@ test('fog omits unlocated novels and keeps the crossing of the date line out of 
     $books = collect($response->json('books'))->whereIn('cycle', [3, 4]);
     expect($books->pluck('number')->all())->toBe([58, 59, 63, 98]);
     $response->assertDontSee('Leeds')->assertDontSee('Amerdaam');
-    $more = $this->actingAs($this->unlockedMapMember())->getJson(route('maddraxiversum.journeys', 'ittalya'))->assertOk();
+    $more = $this->actingAs($this->unlockedMapMember(null, [2, 3, 4]))->getJson(route('maddraxiversum.journeys', 'ittalya'))->assertOk();
     expect(collect($more->json('books'))->where('cycle', 1)->pluck('number')->all())->toBe(range(1, 24))
         ->and(collect($more->json('books'))->whereIn('cycle', [3, 4])->pluck('number')->all())
         ->toBe([58, 59, 63, 74, 93, 95, 97, 98, 99]);
@@ -803,7 +805,7 @@ test('fog omits unlocated novels and keeps the crossing of the date line out of 
 });
 
 test('fog filters journeys and the novel list before sharing the catalogue', function (): void {
-    $this->actingAs($this->actingMember('Ehrenmitglied'));
+    $this->actingAs($this->unlockedMapMember([], [2, 3, 4]));
     $url = route('maddraxiversum.journeys', 'ittalya');
     $route = $this->getJson($url.'?nebel=aus')->assertOk()->assertDontSee('Las Vegas')->assertDontSee('Amarillo')
         ->assertDontSee('Waashton')->assertDontSee('Kennedy Center')->assertJsonMissingPath('fogDescriptions');
@@ -821,7 +823,7 @@ test('fog filters journeys and the novel list before sharing the catalogue', fun
             $hits++;
         }
     });
-    $this->actingAs($this->actingMember('Ehrenmitglied'))->getJson($url)->assertExactJson($route->json());
+    $this->actingAs($this->unlockedMapMember([], [2, 3, 4]))->getJson($url)->assertExactJson($route->json());
     expect($hits)->toBe(1);
 });
 
@@ -837,7 +839,7 @@ test('the MX 14 bunker stage crosses the shared Doyzland and Beljeq border intac
 test('changing a journey or a fog polygon invalidates the filtered journeys and suppresses partial reports', function (): void {
     $this->actingAs($this->actingMember('Ehrenmitglied'));
     $url = route('maddraxiversum.journeys', 'ittalya');
-    $data = '{"cycles":[],"books":[{"number":1,"point":[0,-150],"region":"sea"}],"legs":[{"book":1,"cycle":1,"who":"both","mode":"air","title":"Flug","path":[[0,-150],[0,-149]]}]}';
+    $data = '{"cycles":[{"available":true}],"books":[{"number":1,"cycle":1,"point":[0,-150],"region":"sea"}],"legs":[{"book":1,"cycle":1,"who":"both","mode":"air","title":"Flug","path":[[0,-150],[0,-149]]}]}';
     $updated = str_replace('Flug', 'Reise', $data);
     $polygon = '{"test":[[-152,-2],[-148,-2],[-148,2],[-152,2]]}';
     $files = File::partialMock();
