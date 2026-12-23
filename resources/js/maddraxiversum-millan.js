@@ -1,9 +1,13 @@
 import L from 'leaflet';
-import grid from '../maps/maddraxiversum/millan/bounds.json';
-import { camera, cameraLimits, detailMax, positionZoom, worldMax } from './maddraxiversum-millan-bounds';
+import { atlasAt, atlasUrl, grids, camera, cameraLimits, detailMax, positionZoom, worldMax } from './maddraxiversum-millan-bounds';
 import { mountMillanUI } from './maddraxiversum-millan-ui';
 
 const targets = {
+    zueri: [[47.3677, 8.5397], 15],
+    lake: [[47.274, 8.758], 13],
+    temple: [[47.3325, 8.533], 16],
+    village: [[47.3435, 8.573], 16],
+    steppe: [[47.17, 8.985], 15],
     millan: [[45.464, 9.176], 15],
     montsaa: [[45.583333, 9.266667], 15],
     sansiiro: [[45.477, 9.13], 16],
@@ -16,16 +20,17 @@ function rect(map, level, x0, y0, x1, y1) {
 
 // Decode a complete, authorized background before moving the camera. Native parent tiles
 // remain in the lower panes when another level is loading, missing or outside its footprint.
-async function loadAtlas(url, map, signal) {
+async function loadAtlas(url, map, signal, city, point) {
+    const grid = grids[city];
     const get = async name => {
         const response = await fetch(url.replace('__asset__', name), { signal, credentials: 'same-origin', priority: 'high' });
-        if (!response.ok) throw new Error('Millan · ' + response.status);
+        if (!response.ok) throw new Error(city + ' · ' + response.status);
         return response;
     };
     const [data, blob, preview] = await Promise.all([
         get('katalog').then(r => r.json()),
         get('uebersicht').then(r => r.blob()),
-        get('panorama').then(r => r.blob()).catch(() => null),
+        city === 'zueri' && positionZoom(point, 16, grid) < 16 ? null : get('panorama').then(r => r.blob()).catch(() => null),
     ]);
     signal.throwIfAborted();
     const image = new Image();
@@ -47,30 +52,33 @@ async function loadAtlas(url, map, signal) {
         if (image.naturalWidth !== (right-x)*256 || image.naturalHeight !== (bottom-y)*256
             || !data.places?.length || !data.lines || !data.coverage) throw new Error('Ungültiger Detailplan');
         const base = L.imageOverlay(image, rect(map, ...grid.overview), { pane: 'tilePane', zIndex: 3 });
-        const tiles = Object.entries(data.coverage).reverse().map(([z, box]) => {
-            const native = Number(z);
-            // A single strip covers both settlements while the finer tiles load.
-            // If it is unavailable the regular Z15 tiles provide the same view.
-            if (native === 15 && panorama.naturalWidth === (box[2] - box[0])*256
-                && panorama.naturalHeight === (box[3] - box[1])*256) {
-                return L.imageOverlay(panorama, rect(map, native, ...box), { pane: 'tilePane', zIndex: native });
-            }
-            const layer = L.tileLayer(url.replace('__asset__', '{z}/{x}/{y}'), {
-                minZoom: native, maxZoom: detailMax, maxNativeZoom: native < 16 ? native : detailMax,
-                zIndex: native, noWrap: true, bounds: rect(map, native, ...box), keepBuffer: 1,
-                updateWhenIdle: true,
+        const tiles = Object.entries(data.coverage).reverse().flatMap(([z, boxes]) => {
+            const areas = Array.isArray(boxes[0]) ? boxes : [boxes];
+            return areas.map((box, index) => {
+                const native = Number(z);
+                // A single strip covers both settlements while the finer tiles load.
+                // If it is unavailable the regular Z15 tiles provide the same view.
+                if (native === 15 && index === 0 && panorama.naturalWidth === (box[2] - box[0])*256
+                    && panorama.naturalHeight === (box[3] - box[1])*256) {
+                    return L.imageOverlay(panorama, rect(map, native, ...box), { pane: 'tilePane', zIndex: native });
+                }
+                const layer = L.tileLayer(url.replace('__asset__', '{z}/{x}/{y}'), {
+                    minZoom: native, maxZoom: detailMax, maxNativeZoom: native < 16 || city === 'zueri' ? native : detailMax,
+                    zIndex: native, noWrap: true, bounds: rect(map, native, ...box), keepBuffer: 1,
+                    updateWhenIdle: true,
+                });
+                layer.on('tileerror', ({ tile }) => { tile.style.visibility = 'hidden'; });
+                return layer;
             });
-            layer.on('tileerror', ({ tile }) => { tile.style.visibility = 'hidden'; });
-            return layer;
         });
-        return { data, image, base, tiles: L.layerGroup(tiles), dispose };
+        return { city, grid, data, image, base, tiles: L.layerGroup(tiles), dispose };
     } catch (error) {
         dispose();
         throw error;
     }
 }
 
-export function mountMillan(root, map, scale, signal, initial, worldTiles) {
+export function mountAtlas(root, map, scale, signal, initial, worldTiles) {
     const status = root.parentElement.querySelector('.millan-status');
     const retry = status.querySelector('button');
     const nativeView = map.setView;
@@ -79,7 +87,10 @@ export function mountMillan(root, map, scale, signal, initial, worldTiles) {
     const saved = { inertia: map.options.inertia, maxBoundsViscosity: map.options.maxBoundsViscosity };
     let fog = initial?.fog ?? true;
     let atlas, pending, home, worldBounds, notice, pinch, leaving, changing = false;
-    const url = active => active ? root.dataset.millanUrl : root.dataset.worldMillanUrl;
+    const permitted = point => {
+        const city = atlasAt(point);
+        return atlasUrl(root, city, fog) ? city : null;
+    };
     const ui = mountMillanUI(root, map, scale, { move, back: () => leave(home.center, home.zoom), jump }, signal);
 
     function message(text, again) {
@@ -103,12 +114,12 @@ export function mountMillan(root, map, scale, signal, initial, worldTiles) {
         if (changing) return;
         const z = map.getZoom();
         if (!atlas) {
-            // At Z12 the native plus button is enabled only over Millan. setView
+            // At Z12 the native plus button is enabled only over an authorized detail area. setView
             // still holds every transition at Z12 until the atlas is decoded.
-            const enter = z === worldMax && positionZoom(map.getCenter(), 13) === 13;
+            const enter = z === worldMax && permitted(map.getCenter());
             map.setMaxZoom(enter ? 13 : worldMax);
         } else {
-            const c = cameraLimits(z, map.getSize());
+            const c = cameraLimits(z, map.getSize(), atlas.grid);
             const { x, y } = map.project(map.getCenter(), z);
             if (c && Math.min(x-c.west, c.east-x, y-c.north, c.south-y) < 2) {
                 message('Hier endet der Detailplan. Zum Weiterreisen herauszoomen.');
@@ -167,13 +178,16 @@ export function mountMillan(root, map, scale, signal, initial, worldTiles) {
         root.focus({ preventScroll: true });
     }
 
-    async function enter(point, zoom, name) {
+    async function enter(point, zoom, name, city = permitted(point)) {
         cancel();
+        if (!city) return;
+        const title = city === 'zueri' ? 'Züri' : 'Millan';
+        const url = atlasUrl(root, city, fog);
         const request = new AbortController();
         pending = request;
-        message('Millan wird geladen …');
+        message(title + ' wird geladen …');
         try {
-            const result = await loadAtlas(url(fog), map, request.signal);
+            const result = await loadAtlas(url, map, request.signal, city, point);
             if (request.signal.aborted) { result.dispose(); return; }
             pending = null;
             clearLeaving();
@@ -185,11 +199,11 @@ export function mountMillan(root, map, scale, signal, initial, worldTiles) {
             map.closePopup();
             map.fire('millanopen');
             atlas = result;
-            ui.show(result.data, result.image.src);
+            ui.show(result.data, result.image.src, city, url);
             Object.assign(map.options, { inertia: false, maxBoundsViscosity: 1 });
             map.setMaxZoom(detailMax);
             map.invalidateSize({ pan: false });
-            const view = camera(map, point, zoom);
+            const view = camera(map, point, zoom, 1, atlas.grid);
             if (!view) {
                 leave(home.center, home.zoom);
                 message('Der Detailplan passt nicht in diesen Kartenausschnitt.');
@@ -199,14 +213,15 @@ export function mountMillan(root, map, scale, signal, initial, worldTiles) {
             place(view);
             result.tiles.addTo(map);
             root.focus({ preventScroll: true });
-            if (name === 'montsaa') ui.montsaa();
+            if (name === 'montsaa') ui.locate('21');
+            if (name === 'temple') ui.locate('15');
         } catch (error) {
             if (request.signal.aborted) return;
             pending = null;
             request.abort();
             if (atlas) leave(home.center, home.zoom);
             changing = false;
-            message('Millan konnte nicht geladen werden.', () => enter(point, zoom, name));
+            message(title + ' konnte nicht geladen werden.', () => enter(point, zoom, name));
         }
     }
 
@@ -218,19 +233,22 @@ export function mountMillan(root, map, scale, signal, initial, worldTiles) {
             else nativeView.call(map, target, zoom);
             return;
         }
-        const allowed = positionZoom(L.latLng(focus), zoom);
+        const city = atlas?.city ?? permitted(L.latLng(focus));
+        const allowed = city ? positionZoom(L.latLng(focus), zoom, grids[city]) : worldMax;
         if (allowed < zoom && zoom > map.getZoom()) {
-            if (atlas) message('Hier endet der Detailplan. Für mehr Details „Stadtkern“ wählen.');
+            if (atlas) message(city === 'zueri'
+                ? 'Hier endet die Karte bei Z15. Für mehr Details Züri, Tempel oder Dorf wählen.'
+                : 'Hier endet der Detailplan. Für mehr Details „Stadtkern“ wählen.');
             if (allowed <= map.getZoom()) return;
             zoom = allowed;
         }
         if (!atlas) {
             if (zoom <= worldMax) nativeView.call(map, target, worldMax);
-            else enter(target, zoom, name);
+            else enter(target, zoom, name, city);
             return;
         }
         const direction = zoom < map.getZoom() ? -1 : 1;
-        const view = camera(map, target, zoom, direction);
+        const view = camera(map, target, zoom, direction, atlas.grid);
         if (view) place(view);
         else if (direction === -1) leave(target, worldMax);
         else message('Der Detailplan passt nicht in diesen Kartenausschnitt.');
@@ -264,7 +282,7 @@ export function mountMillan(root, map, scale, signal, initial, worldTiles) {
     root.addEventListener('wheel', event => {
         if (map.getZoom() !== worldMax || event.deltaY >= 0 || !map.scrollWheelZoom.enabled()) return;
         const focus = map.mouseEventToContainerPoint(event);
-        if (positionZoom(map.containerPointToLatLng(focus), 13) < 13) return;
+        if (!permitted(map.containerPointToLatLng(focus))) return;
         event.preventDefault();
         event.stopImmediatePropagation();
         if (!pending) map.setZoomAround(focus, 13);
@@ -296,7 +314,7 @@ export function mountMillan(root, map, scale, signal, initial, worldTiles) {
 
     function resize() {
         if (!atlas || changing) return;
-        const view = camera(map, map.getCenter(), map.getZoom());
+        const view = camera(map, map.getCenter(), map.getZoom(), 1, atlas.grid);
         if (view) place(view);
         else leave(home.center, home.zoom);
     }
@@ -325,18 +343,30 @@ export function mountMillan(root, map, scale, signal, initial, worldTiles) {
 
     return {
         jump,
+        canJump: name => Boolean(targets[name] && permitted(L.latLng(targets[name][0]))),
         get active() { return Boolean(atlas); },
         async changeFog(next, bounds) {
             cancel();
             if (!atlas) {
                 clearLeaving();
                 fog = next;
+                limits();
+                return true;
+            }
+            const url = atlasUrl(root, atlas.city, next);
+            if (!url) {
+                fog = next;
+                // The old home can itself be in a now locked country.
+                const locked = !permitted(home.center) && atlasAt(home.center);
+                if (locked) leave(L.latLng(targets.millan[0]), 12);
+                else leave(home.center, home.zoom);
+                clearLeaving();
                 return true;
             }
             const request = new AbortController();
             pending = request;
             try {
-                const replacement = await loadAtlas(url(next), map, request.signal);
+                const replacement = await loadAtlas(url, map, request.signal, atlas.city, map.getCenter());
                 if (request.signal.aborted) { replacement.dispose(); return false; }
                 pending = null;
                 replacement.base.addTo(map);
@@ -347,7 +377,7 @@ export function mountMillan(root, map, scale, signal, initial, worldTiles) {
                 atlas = replacement;
                 fog = next;
                 worldBounds = bounds;
-                ui.fog(fog, replacement.image.src);
+                ui.fog(fog, replacement.image.src, url);
                 return true;
             } catch {
                 if (!request.signal.aborted) {

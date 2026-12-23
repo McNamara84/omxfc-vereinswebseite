@@ -17,8 +17,8 @@ use App\Services\WebsiteFeedback\FeedbackDeliveryService;
 use App\Services\WebsiteFeedback\FeedbackRecipientResolver;
 use App\Services\WebsiteFeedback\FeedbackSubmissionThrottle;
 use App\Services\WebsiteFeedback\MapFeedbackLink;
+use App\Support\MaddraxiversumAtlas;
 use App\Support\MaddraxiversumFog;
-use App\Support\MaddraxiversumMillan;
 use App\Support\MaddraxiversumPlaces;
 use Carbon\Carbon;
 use Carbon\CarbonImmutable;
@@ -80,7 +80,9 @@ class MaddraxiversumController extends Controller
 
         return response()->view('maddraxiversum.index', [
             'showMap' => $fog !== null,
-            'millan' => $fog && MaddraxiversumMillan::available($fog),
+            'millan' => $fog && MaddraxiversumAtlas::Millan->available(),
+            'zueri' => $fog && ($fog->allows('suizza') || $context['canRevealWorld']) && MaddraxiversumAtlas::Zueri->available(),
+            'personalZueri' => $fog?->allows('suizza'),
             'review' => $review,
             'reviewQuery' => $review === null ? '' : '?'.http_build_query(['review' => $request->query('review')]),
             'places' => $fog ? (new MaddraxiversumPlaces($fog))->catalog($context['canRevealWorld']) : [],
@@ -144,9 +146,10 @@ class MaddraxiversumController extends Controller
         $data = $request->validate([
             'lat' => ['required', 'numeric', 'between:-90,90'],
             'lng' => ['required', 'numeric', 'between:-180,180'],
-            'zoom' => ['required', 'integer', function (string $attribute, mixed $value, \Closure $fail) use ($request): void {
-                if (! MaddraxiversumMillan::validPosition(
+            'zoom' => ['required', 'integer', function (string $attribute, mixed $value, \Closure $fail) use ($request, $access): void {
+                if (! MaddraxiversumAtlas::validPosition(
                     round($request->float('lat'), 6), round($request->float('lng'), 6), (int) $value,
+                    $request->boolean('fog', true) ? $access->fog() : null,
                 )) {
                     $fail('Für diese Position ist die Zoomstufe nicht verfügbar.');
                 }
@@ -209,32 +212,44 @@ class MaddraxiversumController extends Controller
         return ['fog' => $context['fog'], 'cycles' => $context['cycles']];
     }
 
-    public function millan(Request $request, string $layer, string $asset): Response
+    private function authorizeAtlas(Request $request, string $layer, MaddraxiversumAtlas $atlas): MaddraxiversumFog
     {
         $fog = $this->authorizeLayer($request, $layer)['fog'];
-        abort_unless(MaddraxiversumMillan::available($fog), 404);
-        $path = resource_path('maps/maddraxiversum/millan/');
+        abort_unless($layer === 'welt' || $fog->allows($atlas->country()), 403);
+        abort_unless($atlas->available(), 404);
+
+        return $fog;
+    }
+
+    public function atlas(Request $request, string $layer, MaddraxiversumAtlas $atlas, string $asset): Response
+    {
+        $this->authorizeAtlas($request, $layer, $atlas);
         $headers = ['Cache-Control' => 'private, no-store'];
         if ($asset === 'katalog') {
             return response()->json([
-                ...File::json($path.'catalog.json'),
-                'coverage' => MaddraxiversumMillan::coverage(),
+                ...File::json($atlas->path('catalog.json')),
+                'coverage' => $atlas->coverage(),
             ], 200, $headers);
         }
 
-        // The entire rectangle was checked against the current Ittalya mask, including its margins.
-        $image = $path.($asset === 'panorama' ? 'panorama.webp' : 'overview.webp');
+        $image = $atlas->path(match ($asset) {
+            'uebersicht' => 'overview.webp',
+            'panorama' => 'panorama.webp',
+            'gruft' => 'art/vault.webp',
+            'see' => 'art/lake.webp',
+            'vorschau' => 'teaser.webp',
+            default => abort(404),
+        });
         abort_unless(is_file($image), 404);
 
         return response()->file($image, $headers + ['Content-Type' => 'image/webp'])->setPrivate();
     }
 
-    public function millanTile(Request $request, string $layer, int $z, int $x, int $y): Response
+    public function atlasTile(Request $request, string $layer, MaddraxiversumAtlas $atlas, int $z, int $x, int $y): Response
     {
-        $fog = $this->authorizeLayer($request, $layer)['fog'];
-        abort_unless(MaddraxiversumMillan::available($fog), 404);
-        $level = MaddraxiversumMillan::nativeZoom($z, $x, $y) ?? abort(404);
-        $tile = $this->overlayBlock(null, 'millan', $level, $x, $y, 1 << ($z - $level)) ?? abort(404);
+        $fog = $this->authorizeAtlas($request, $layer, $atlas);
+        $level = $atlas->nativeZoom($z, $x, $y) ?? abort(404);
+        $tile = $this->overlayBlock(null, $atlas->value, $level, $x, $y, 1 << ($z - $level)) ?? abort(404);
         if ($layer === 'ittalya') {
             $fog->apply($tile, $z, $x, $y);
         }

@@ -53,7 +53,7 @@ function markerButton(place, open, offset) {
     return button;
 }
 
-export function mountMapPlaces(root, map, cityToggle, signal, fog = true, millan) {
+export function mountMapPlaces(root, map, cityToggle, signal, fog = true, atlas) {
     const places = JSON.parse(root.dataset.places);
     const byName = new Map(places.map(place => [place.name, place]));
     const aliases = new Set(places.flatMap(place => place.aliases ?? []));
@@ -66,6 +66,13 @@ export function mountMapPlaces(root, map, cityToggle, signal, fog = true, millan
     const hydritPlaces = places.filter(place => hydritTypes.has(place.type));
     const card = find('[data-place-card]');
     const zoomButton = find('[data-place-zoom]');
+    const detailButton = document.createElement('button');
+    detailButton.type = 'button';
+    detailButton.className = 'journey-link';
+    detailButton.hidden = true;
+    zoomButton.after(detailButton);
+    detailButton.addEventListener('click', () => atlas.jump(selected.detailTarget), { signal });
+    signal.addEventListener('abort', () => detailButton.remove(), { once: true });
     const cityDialog = find('[data-city-plan]');
     const cityPlan = cityDialog && mountCityPlan(cityDialog, labelsToggle, find('[data-maddraxiversum-fog]'), signal);
     const plans = new Map([...root.parentElement.querySelectorAll('[data-place-plan]')]
@@ -111,12 +118,12 @@ export function mountMapPlaces(root, map, cityToggle, signal, fog = true, millan
     }
 
     function updateZoomButton() {
-        if (millan && selected.detailTarget) {
-            zoomButton.hidden = false;
-            zoomButton.removeAttribute('aria-haspopup');
-            zoomButton.textContent = selected.detailTarget === 'montsaa' ? 'Umland von Millan' : 'Millan erkunden';
-            return;
-        }
+        const target = selected.detailTarget;
+        detailButton.hidden = !target || !atlas?.canJump(target);
+        detailButton.textContent = {
+            zueri: 'Züri erkunden', temple: 'Zur Tempelruine',
+            millan: 'Millan erkunden', montsaa: 'Umland von Millan',
+        }[target] ?? '';
         const showPlan = (selected.cityPlan && cityPlan) || (map.getZoom() === 12 && plans.has(selected.name));
         if (showPlan) {
             zoomButton.hidden = false;
@@ -335,10 +342,6 @@ export function mountMapPlaces(root, map, cityToggle, signal, fog = true, millan
         if (event.key === 'Escape' && selected && !cityDialog?.open && !plans.get(selected.name)?.open) close(true);
     }, { signal });
     zoomButton.addEventListener('click', () => {
-        if (millan && selected.detailTarget) {
-            millan.jump(selected.detailTarget);
-            return;
-        }
         if (selected.cityPlan && cityPlan) {
             cityPlan.open(selected, fog);
             return;

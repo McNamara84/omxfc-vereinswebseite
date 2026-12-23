@@ -1,7 +1,19 @@
-import grid from '../maps/maddraxiversum/millan/bounds.json';
+import millan from '../maps/maddraxiversum/millan/bounds.json';
+import zueri from '../maps/maddraxiversum/zueri/bounds.json';
 
-export const worldMax = grid.overview[0];
-export const detailMax = grid.max;
+export const grids = { millan, zueri };
+
+export function atlasUrl(root, city, fog) {
+    if (!city) return null;
+    return root.dataset[fog ? city + 'Url' : 'world' + city[0].toUpperCase() + city.slice(1) + 'Url'];
+}
+
+export function atlasAt(point) {
+    return Object.keys(grids).find(key => positionZoom(point, 13, grids[key]) === 13);
+}
+
+export const worldMax = millan.overview[0];
+export const detailMax = millan.max;
 
 // Half-open XYZ rectangles, with the south-east corner on the outer tile edge.
 export function pixels([level, x, y, endX, endY], zoom) {
@@ -9,7 +21,8 @@ export function pixels([level, x, y, endX, endY], zoom) {
     return [x * factor, y * factor, endX * factor, endY * factor];
 }
 
-export function positionZoom({ lat, lng }, zoom) {
+export function positionZoom({ lat, lng }, zoom, grid) {
+    if (!grid) return Math.max(...Object.values(grids).map(g => positionZoom({ lat, lng }, zoom, g)));
     if (zoom <= worldMax) return zoom;
     if (Math.abs(lat) < 85) {
         for (const [bounds, max] of [[grid.city, grid.max], [grid.country, grid.countryMax]]) {
@@ -22,7 +35,7 @@ export function positionZoom({ lat, lng }, zoom) {
     return worldMax;
 }
 
-export function cameraLimits(zoom, size) {
+export function cameraLimits(zoom, size, grid = millan) {
     if (zoom <= worldMax || zoom > detailMax) return null;
     const [left, top, right, bottom] = pixels(grid.overview, zoom);
     const [x0, y0, x1, y1] = pixels(zoom <= grid.countryMax ? grid.country : grid.city, zoom);
@@ -36,10 +49,11 @@ export function cameraLimits(zoom, size) {
     return west <= east && north <= south ? { west, north, east, south } : null;
 }
 
-export function camera(map, point, requested, direction = 1) {
+export function camera(map, point, requested, direction = 1, grid = millan) {
     for (let zoom = requested; zoom > worldMax && zoom <= detailMax; zoom += direction) {
-        const c = cameraLimits(zoom, map.getSize());
+        const c = cameraLimits(zoom, map.getSize(), grid);
         if (!c) continue;
+        if (zoom > requested && positionZoom(point, zoom, grid) < zoom) return null;
         const { x, y } = map.project(point, zoom);
         const half = map.getSize().divideBy(2);
         return {

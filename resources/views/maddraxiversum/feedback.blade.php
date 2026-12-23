@@ -65,6 +65,10 @@
             <button aria-label="Kartenquellen schließen"><x-mary-icon name="o-x-mark" /></button>
         </header>
         <h3>Karte und Inhalte</h3>
+        @if ($zueri)
+            <p>Züri und Zürisee · KI-gestützte Rekonstruktion für Ende 2556. Die Wege und der Schnitt durch
+                die Goldene Gruft zeigen die Ereignisse aus MX 8 im Mai 2516. Die heutige Besiedlung ist offen.</p>
+        @endif
         <p>Millan, Sansiiro und Umland · Illustrierte Rekonstruktion nach MX 5, MX 112 und HC 18.
             Die KI-gestützten Illustrationen zeigen einen möglichen Zustand Ende 2556. Wege und Entfernungen sind angenähert.</p>
         <p><a href="https://leafletjs.com/">Leaflet</a> | © <a href="https://de.maddraxikon.com/">Maddraxikon</a> | OMXFC e. V.</p>
