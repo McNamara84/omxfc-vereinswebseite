@@ -21,7 +21,7 @@
         <div class="atlas-scroll">
             <div class="millan-layers">
                 <h3>Kartenebenen</h3>
-                <label>Beschriftungen <input type="checkbox" data-layer="labels" autocomplete="off"></label>
+                <label><span data-label-title>Beschriftungen</span> <input type="checkbox" data-layer="labels" autocomplete="off"></label>
                 <label><span data-history-title>Historische Spuren</span> <input type="checkbox" data-layer="history" autocomplete="off"></label>
                 <label>Kanalisation <input type="checkbox" data-layer="sewer" autocomplete="off"></label>
                 @if ($canRevealWorld && $review === null)
@@ -38,6 +38,18 @@
                     <span>Kanäle und Snäkken · Verlauf ergänzt</span>
                     <button type="button" data-locate="09">Zur Einsturzgrube im Stadtkern →</button>
                 </div>
+                <div class="coellen-controls" hidden>
+                    <button type="button" class="atlas-feature" data-hall>Kronleuchtersaal im Schnitt</button>
+                    <div class="coellen-years" role="group" aria-label="Chronik">
+                        <strong>Chronik</strong>
+                        <button type="button" data-year="2549">2549</button>
+                        <button type="button" data-year="2550">2550</button>
+                        <button type="button" data-year="2551">2551</button>
+                        <button type="button" data-year="2556">2556</button>
+                    </div>
+                    <button type="button" data-ring hidden>35 · Dornenhecke im Überblick</button>
+                    <small>2549 zeigt die einstige Dornenhecke. Die Grundkarte bleibt auf dem Stand von Ende 2556.</small>
+                </div>
             </div>
             <div class="millan-band">
                 <span data-millan-category></span>
@@ -50,6 +62,7 @@
                 <p data-atlas-date hidden>MX 8 · Mai 2516</p>
                 <p data-millan-note></p>
                 <p data-millan-source></p>
+                <button type="button" data-coellen-action hidden></button>
                 <button type="button" class="atlas-feature" data-feature hidden></button>
                 <div data-millan-related></div>
                 <button type="button" data-millan-sewer hidden>Kanalisation zeigen</button>
@@ -57,6 +70,7 @@
             </article>
         </div>
         <footer>
+            <button type="button" class="coellen-cutaway" data-mobile-hall>Schnitt öffnen</button>
             <button type="button" data-millan-directory aria-expanded="false" aria-controls="millan-index">Alle 36 Schauplätze</button>
         </footer>
     </aside>

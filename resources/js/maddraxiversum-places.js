@@ -121,6 +121,7 @@ export function mountMapPlaces(root, map, cityToggle, signal, fog = true, atlas)
         const target = selected.detailTarget;
         detailButton.hidden = !target || !atlas?.canJump(target);
         detailButton.textContent = {
+            coellen: 'Coellen erkunden',
             zueri: 'Züri erkunden', temple: 'Zur Tempelruine',
             millan: 'Millan erkunden', montsaa: 'Umland von Millan',
         }[target] ?? '';

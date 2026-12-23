@@ -156,7 +156,7 @@ export function mountMaddraxiversum(root, { signal: parentSignal } = {}) {
         ...tileOptions, bounds: fogBounds,
     }, worldZoom, seaZoom);
     const worldLayer = root.dataset.worldTileUrl && terrain(root.dataset.worldTileUrl, tileOptions, worldZoom, seaZoom);
-    const atlas = (root.dataset.millanUrl || root.dataset.zueriUrl || root.dataset.worldZueriUrl) && mountAtlas(root, map, scale, signal, initial,
+    const atlas = root.parentElement.querySelector('[data-millan]') && mountAtlas(root, map, scale, signal, initial,
         () => (fogActive ? fogLayer : worldLayer).getLayers()[1]);
     const places = root.dataset.places && mountMapPlaces(root, map, cityToggle, signal, fogActive, atlas);
     const gliders = L.layerGroup();

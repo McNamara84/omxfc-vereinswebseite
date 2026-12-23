@@ -415,12 +415,12 @@ Route::middleware(['auth', 'verified', 'redirect.if.anwaerter'])->group(function
             ->whereIn('layer', ['ittalya', 'welt'])
             ->name('maddraxiversum.journeys');
         Route::get('/maddraxiversum/karte/{layer}/{atlas}/{asset}', 'atlas')
-            ->whereIn('atlas', ['millan', 'zueri'])
+            ->whereIn('atlas', ['millan', 'zueri', 'coellen'])
             ->whereIn('layer', ['ittalya', 'welt'])
-            ->whereIn('asset', ['katalog', 'uebersicht', 'panorama', 'gruft', 'see', 'vorschau'])
+            ->whereIn('asset', ['katalog', 'uebersicht', 'panorama', 'gruft', 'see', 'vorschau', 'saal', 'ring'])
             ->name('maddraxiversum.atlas');
         Route::get('/maddraxiversum/karte/{layer}/{atlas}/{z}/{x}/{y}', 'atlasTile')
-            ->whereIn('atlas', ['millan', 'zueri'])
+            ->whereIn('atlas', ['millan', 'zueri', 'coellen'])
             ->whereIn('layer', ['ittalya', 'welt'])
             ->where(['z' => '[0-9]{2}', 'x' => '[0-9]{1,6}', 'y' => '[0-9]{1,6}'])
             ->name('maddraxiversum.atlas-tile');

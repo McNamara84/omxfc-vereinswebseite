@@ -10,10 +10,15 @@ enum MaddraxiversumAtlas: string
 {
     case Millan = 'millan';
     case Zueri = 'zueri';
+    case Coellen = 'coellen';
 
     public function country(): string
     {
-        return $this === self::Zueri ? 'suizza' : 'ittalya';
+        return match ($this) {
+            self::Millan => 'ittalya',
+            self::Zueri => 'suizza',
+            self::Coellen => 'doyzland',
+        };
     }
 
     public function path(string $file): string
@@ -104,14 +109,14 @@ enum MaddraxiversumAtlas: string
             return null;
         }
 
-        // Züri has gaps between its detail sheets. Only the northern area may
-        // magnify the regional drawing beyond Z15. Keep Millan's tile limits.
+        // Only inside the city can a gap between district sheets fall back
+        // to the regional drawing. Millan has continuous native detail.
         $minimum = 13;
         if ($z > $bounds['countryMax']) {
             [$level, $left, $top, $right, $bottom] = $bounds['city'];
             $col = $x >> ($z - $level);
             $row = $y >> ($z - $level);
-            if ($this !== self::Zueri || $col < $left || $col >= $right || $row < $top || $row >= $bottom) {
+            if ($this === self::Millan || $col < $left || $col >= $right || $row < $top || $row >= $bottom) {
                 $minimum = $bounds['countryMax'] + 1;
             }
         }

@@ -1,8 +1,17 @@
 import L from 'leaflet';
 import { atlasAt, atlasUrl, grids, camera, cameraLimits, detailMax, positionZoom, worldMax } from './maddraxiversum-millan-bounds';
 import { mountMillanUI } from './maddraxiversum-millan-ui';
+import { coellenTargets } from './maddraxiversum-coellen';
+
+const names = { millan: 'Millan', zueri: 'Züri', coellen: 'Coellen' };
+const limitsByCity = {
+    millan: 'Hier endet der Detailplan. Für mehr Details „Stadtkern“ wählen.',
+    zueri: 'Hier endet die Karte bei Z15. Für mehr Details Züri, Tempel oder Dorf wählen.',
+    coellen: 'Hier endet die Karte bei Z15. Für mehr Details Stadt, Domviertel, Westtor oder Schälsick wählen.',
+};
 
 const targets = {
+    ...coellenTargets,
     zueri: [[47.3677, 8.5397], 15],
     lake: [[47.274, 8.758], 13],
     temple: [[47.3325, 8.533], 16],
@@ -30,7 +39,7 @@ async function loadAtlas(url, map, signal, city, point) {
     const [data, blob, preview] = await Promise.all([
         get('katalog').then(r => r.json()),
         get('uebersicht').then(r => r.blob()),
-        city === 'zueri' && positionZoom(point, 16, grid) < 16 ? null : get('panorama').then(r => r.blob()).catch(() => null),
+        city !== 'millan' && positionZoom(point, 16, grid) < 16 ? null : get('panorama').then(r => r.blob()).catch(() => null),
     ]);
     signal.throwIfAborted();
     const image = new Image();
@@ -63,7 +72,7 @@ async function loadAtlas(url, map, signal, city, point) {
                     return L.imageOverlay(panorama, rect(map, native, ...box), { pane: 'tilePane', zIndex: native });
                 }
                 const layer = L.tileLayer(url.replace('__asset__', '{z}/{x}/{y}'), {
-                    minZoom: native, maxZoom: detailMax, maxNativeZoom: native < 16 || city === 'zueri' ? native : detailMax,
+                    minZoom: native, maxZoom: detailMax, maxNativeZoom: native < 16 || city !== 'millan' ? native : detailMax,
                     zIndex: native, noWrap: true, bounds: rect(map, native, ...box), keepBuffer: 1,
                     updateWhenIdle: true,
                 });
@@ -181,7 +190,7 @@ export function mountAtlas(root, map, scale, signal, initial, worldTiles) {
     async function enter(point, zoom, name, city = permitted(point)) {
         cancel();
         if (!city) return;
-        const title = city === 'zueri' ? 'Züri' : 'Millan';
+        const title = names[city];
         const url = atlasUrl(root, city, fog);
         const request = new AbortController();
         pending = request;
@@ -236,9 +245,7 @@ export function mountAtlas(root, map, scale, signal, initial, worldTiles) {
         const city = atlas?.city ?? permitted(L.latLng(focus));
         const allowed = city ? positionZoom(L.latLng(focus), zoom, grids[city]) : worldMax;
         if (allowed < zoom && zoom > map.getZoom()) {
-            if (atlas) message(city === 'zueri'
-                ? 'Hier endet die Karte bei Z15. Für mehr Details Züri, Tempel oder Dorf wählen.'
-                : 'Hier endet der Detailplan. Für mehr Details „Stadtkern“ wählen.');
+            if (atlas) message(limitsByCity[city]);
             if (allowed <= map.getZoom()) return;
             zoom = allowed;
         }
