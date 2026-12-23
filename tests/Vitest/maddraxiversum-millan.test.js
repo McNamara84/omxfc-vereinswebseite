@@ -1,5 +1,6 @@
 import { afterEach, expect, it, vi } from 'vitest';
 import L from 'leaflet';
+import { mountMaddraxiversum } from '../../resources/js/maddraxiversum';
 import { mountMillan } from '../../resources/js/maddraxiversum-millan';
 import { camera, cameraLimits, pixels, positionZoom } from '../../resources/js/maddraxiversum-millan-bounds';
 import { feedbackPosition } from '../../resources/js/maddraxiversum-feedback';
@@ -14,10 +15,10 @@ let map, root, controller;
 const find = selector => document.querySelector(selector);
 const ready = () => vi.waitFor(() => expect(map.getZoom()).toBeGreaterThan(12));
 
-function mount() {
+function prepareMap() {
     const levels = Array.from({ length: 8 }, (_, i) => '<button data-level="' + (11 + i) + '"></button>');
-    document.body.innerHTML = '<div><input data-maddraxiversum-labels checked type="checkbox">'
-        + '<input data-maddraxiversum-fog checked type="checkbox"><div id="map" data-millan-url="/millan/__asset__?review=token" data-world-millan-url="/welt/__asset__"></div>'
+    document.body.innerHTML = '<div><div data-map-controls><input data-maddraxiversum-labels checked type="checkbox">'
+        + '<input data-maddraxiversum-fog checked type="checkbox"></div><div id="map" data-millan-url="/millan/__asset__?review=token" data-world-millan-url="/welt/__asset__"></div>'
         + template.replace(/@for[^]*?@endfor/, levels.join('')) + '</div>';
     root = find('#map');
     Object.defineProperties(root, { clientWidth: { value: 1000 }, clientHeight: { value: 720 } });
@@ -37,6 +38,10 @@ function mount() {
         static createObjectURL = vi.fn(() => 'blob:millan');
         static revokeObjectURL = vi.fn();
     });
+}
+
+function mount() {
+    prepareMap();
     controller = new AbortController();
     map = L.map(root, { zoomAnimation: false, minZoom: 0, maxZoom: 12 }).setView(center, 12);
     return mountMillan(root, map, L.control.scale().addTo(map), controller.signal);
@@ -173,6 +178,47 @@ it('offers a retry instead of switching on a missing overview and preserves the 
     expect(await service.changeFog(false, null)).toBe(false);
     expect(map.getZoom()).toBe(15);
     expect(find('[data-layer=fog]').checked).toBe(true);
+});
+
+it.each([true, false])('keeps the active terrain on error and restores the chosen world tiles after leaving Millan (fog %s)', async fog => {
+    prepareMap();
+    root.insertAdjacentHTML('afterend', '<dialog id="mission-modal"></dialog><h3 id="mission-title"></h3>'
+        + '<p id="mission-description"></p><span id="mission-duration"></span><button id="start-mission"></button>');
+    find('dialog').close = vi.fn();
+    Object.assign(root.dataset, {
+        feedbackPosition: JSON.stringify({ lat: center.lat, lng: center.lng, zoom: 15, fog }),
+        maxZoom: '12', worldZoom: '6', seaZoom: '9',
+        tileUrl: '/fog/{z}/{x}/{y}', worldTileUrl: '/world/{z}/{x}/{y}',
+    });
+    const worldToggle = find('[data-maddraxiversum-fog]');
+    const cityToggle = find('[data-layer=fog]');
+    const dispose = mountMaddraxiversum(root);
+    try {
+        await vi.waitFor(() => expect(find('[data-millan]').hidden).toBe(false));
+        const previous = root.querySelector('.leaflet-image-layer');
+        expect(previous).not.toBeNull();
+        expect(cityToggle.checked).toBe(fog);
+
+        fetch.mockResolvedValueOnce({ ok: false, status: 403 });
+        cityToggle.click();
+        expect(worldToggle.disabled).toBe(true);
+        await vi.waitFor(() => expect(worldToggle.disabled).toBe(false));
+        expect(worldToggle.checked).toBe(fog);
+        expect(cityToggle.checked).toBe(fog);
+        expect(root.querySelector('.leaflet-image-layer')).toBe(previous);
+
+        cityToggle.click();
+        await vi.waitFor(() => expect(worldToggle.disabled).toBe(false));
+        expect(worldToggle.checked).toBe(!fog);
+        expect(cityToggle.checked).toBe(!fog);
+        expect(previous.isConnected).toBe(false);
+        find('[data-millan-back]').click();
+        expect(find('[data-millan]').hidden).toBe(true);
+        const layer = fog ? 'world' : 'fog';
+        expect(root.querySelector(`img[src^="/${layer}/12/"]`)).not.toBeNull();
+    } finally {
+        dispose();
+    }
 });
 
 it('keeps the decoded overview while using Z15 tiles if the panorama is missing', async () => {
