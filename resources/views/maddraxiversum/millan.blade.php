@@ -8,8 +8,8 @@
         <h2><span>Millan</span> <small>2556</small></h2>
         <button type="button" data-millan-back>Zur Weltkarte</button>
     </nav>
-    <button type="button" class="bryssels-compass" hidden aria-label="N ↖ Pol · Norden oben · Neuer Nordpol im heutigen Nordwesten">
-        <b>N</b> <span>↖ Pol</span><em>Norden oben · Neuer Nordpol im heutigen Nordwesten</em>
+    <button type="button" class="bryssels-compass" hidden aria-label="N Pol · Norden oben · Neuer Nordpol im heutigen Nordwesten">
+        <b>N</b> <span>Pol</span><em>Norden oben · Neuer Nordpol im heutigen Nordwesten</em>
     </button>
     <div class="millan-zoom" role="group" aria-label="Vergrößerung">
         <button type="button" data-step="-1" aria-label="Verkleinern">−</button>

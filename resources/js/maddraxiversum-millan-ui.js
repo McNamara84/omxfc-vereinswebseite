@@ -270,6 +270,8 @@ export function mountMillanUI(root, map, scale, { move, back, jump }, signal) {
     function drawPins() {
         const zoom = map.getZoom();
         const { x: width, y: height } = map.getSize();
+        // The attribution wraps to two lines on phones. Leave room for it below the gate.
+        const credits = bryssels ? root.querySelector('.leaflet-control-attribution')?.offsetHeight ?? 0 : 0;
         const occupied = [[0, 0, bryssels ? 107 : 52, 55], [width - 100, height - 79, width, height]];
         if (bryssels && window.matchMedia('(max-width: 900px)').matches) {
             occupied.push([width - 155, 0, width, 55]);
@@ -306,7 +308,7 @@ export function mountMillanUI(root, map, scale, { move, back, jump }, signal) {
                 // Leave the illustrated door and the veranda visible as the drawing grows.
                 const lift = zueri && ['01', '25'].includes(button.dataset.pin)
                     ? Math.min(height / 3, 92 * 2 ** (zoom - 15)) : 23;
-                const cy = Math.max(22, Math.min(y - lift, height - 22));
+                const cy = Math.max(22, Math.min(y - lift, height - 22 - credits));
                 const box = [cx - w/2, cy - 22, cx + w/2, cy + 22];
                 if (!active && occupied.some(([l,t,r,b]) => l < box[2] && t < box[3] && r > box[0] && b > box[1])) continue;
                 if (w < pin.width) label.hidden = true;

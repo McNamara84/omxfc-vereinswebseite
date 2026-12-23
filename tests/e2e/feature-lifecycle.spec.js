@@ -964,6 +964,10 @@ test('Bryssels opens at the Atomium and keeps the map under both illustrations',
     await page.setViewportSize({ width: 390, height: 844 });
     await expect(ui.locator('footer [data-distant]')).toBeVisible();
     await expect(current).toHaveAttribute('data-level', '16');
+    const gate = map.locator('[data-pin="12"]');
+    await expect(gate).toBeVisible();
+    await expect.poll(() => gate.evaluate(button => button.getBoundingClientRect().bottom
+        <= document.querySelector('#map .leaflet-control-attribution').getBoundingClientRect().top + 1)).toBe(true);
     await page.screenshot({ path: testInfo.outputPath('bryssels-mobile.png') });
     await directory.click();
     await index.locator('[data-locate="37"]').click();
