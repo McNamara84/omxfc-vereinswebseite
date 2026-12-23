@@ -5,6 +5,8 @@ export default defineConfig({
     cacheDir: '.vite/vitest-browser',
     test: {
         name: 'browser',
+        // Use the same loopback address in Vitest and Chromium on dual-stack hosts.
+        api: { host: '127.0.0.1' },
         dir: 'tests/Vitest/browser',
         include: ['**/*.browser.test.js'],
         setupFiles: ['tests/Vitest/browser/setup.js'],
