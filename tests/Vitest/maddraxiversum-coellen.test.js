@@ -1,7 +1,7 @@
 import { expect, it } from 'vitest';
 import L from 'leaflet';
 import { atlasAt, atlasUrl, cameraLimits, pixels, positionZoom } from '../../resources/js/maddraxiversum-millan-bounds';
-import { coellenRegion, coellenTargets } from '../../resources/js/maddraxiversum-coellen';
+import { coellenAction, coellenRegion, coellenTargets } from '../../resources/js/maddraxiversum-coellen';
 import grid from '../../resources/maps/maddraxiversum/coellen/bounds.json';
 import data from '../../resources/maps/maddraxiversum/coellen/catalog.json';
 import places from '../../resources/maps/maddraxiversum/places.json';
@@ -55,6 +55,19 @@ it('distinguishes all five areas and never borrows a world-only URL in personal 
     expect(atlasUrl(root, 'coellen', false)).toBe(root.dataset.worldCoellenUrl);
     expect(positionZoom(point(anchor('34')), 18)).toBe(15);
     expect(positionZoom(point(anchor('18')), 18)).toBe(18);
+});
+
+it('keeps the descent from the castle to the crater floor within site 18 on the right bank', () => {
+    const region = 'schaelsick';
+    const castle = data.places.find(p => p.id === '17');
+    const crater = data.places.find(p => p.id === coellenAction(region, castle, 16).place);
+    expect(crater.id).toBe('18');
+    const { center, zoom } = coellenAction(region, crater, crater.zoom);
+    expect(zoom).toBe(18);
+    expect(coellenRegion(L.latLng(center), zoom)).toBe(region);
+    expect(positionZoom(L.latLng(center), zoom, grid)).toBe(zoom);
+    expect(coellenAction(region, crater, zoom).place).toBe(crater.id);
+    expect(coellenAction(region, data.wall, 13)).toBeNull();
 });
 
 it.each([[390, 844], [1440, 900], [1441, 901], [3840, 2160], [5120, 1440]])(

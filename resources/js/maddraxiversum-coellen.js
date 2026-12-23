@@ -17,13 +17,23 @@ export const coellenSections = {
     schaelsick: ['Schälsick', 'Auf der Schälsick', 'Über den Bäumen ragt die Coellen-Burg auf. Weiter südlich liegt der Einbruchskessel der Hochschule. Das ruhende Portal ist unsichtbar.', ['17', '18']],
 };
 
-export const coellenActions = {
-    rhein: ['In die Stadt', 'coellen'],
-    coellen: ['Domviertel erkunden', 'domviertel'],
-    domviertel: ['Zur Domruine', '01'],
-    westtor: ['Zum Friedhof', '16'],
-    schaelsick: ['Zum Hochschulkrater', '18'],
+const actions = {
+    rhein: { label: 'In die Stadt', region: 'coellen' },
+    coellen: { label: 'Domviertel erkunden', region: 'domviertel' },
+    domviertel: { label: 'Zur Domruine', place: '01' },
+    westtor: { label: 'Zum Friedhof', place: '16' },
+    schaelsick: { label: 'Zum Hochschulkrater', place: '18' },
 };
+
+export function coellenAction(region, selected, zoom) {
+    if (!selected) return actions[region];
+    if (selected.id === '17') return actions.schaelsick;
+    if (selected.id !== '18') return null;
+    // Keep the crater's single directory entry while zooming into the ruined buildings below its rim.
+    return zoom < 18
+        ? { label: 'Zum Kesselgrund', center: [50.9348648, 6.9841952], zoom: 18 }
+        : { label: 'Zum Kraterrand', place: '18' };
+}
 
 export function coellenRegion({ lat, lng }, zoom) {
     if (zoom < 15 || lat > 50.97 || lat < 50.91 || lng < 6.91 || lng > 7.01) return 'rhein';

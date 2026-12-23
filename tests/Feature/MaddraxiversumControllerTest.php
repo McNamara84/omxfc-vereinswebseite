@@ -56,7 +56,10 @@ test('Coellen uses Doyzland permissions for its catalog, section, historical rin
     $catalog = $this->getJson($base.'katalog')->assertOk()->assertJsonCount(30, 'places')
         ->assertJsonCount(4, 'events')->assertJsonCount(3, 'stations')->assertJsonPath('wall.id', '35');
     $fog = new MaddraxiversumFog(['doyzland']);
-    foreach ($catalog->json('places') as $place) {
+    $catalog->assertJsonStructure(['places' => ['*' => ['title', 'zoom', 'points']]]);
+    /** @var list<array{title: string, zoom: int, points: list<array{float, float}>}> $places */
+    $places = $catalog->json('places');
+    foreach ($places as $place) {
         foreach ($place['points'] as [$lng, $lat]) {
             expect(MaddraxiversumAtlas::validPosition($lat, $lng, $place['zoom'], $fog))->toBeTrue($place['title']);
         }

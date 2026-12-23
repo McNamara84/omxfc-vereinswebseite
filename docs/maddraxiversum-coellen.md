@@ -14,6 +14,8 @@ Mit dem Grundzugang zum Maddraxiversum und der Freischaltung von **Doyzland** l�
 
 Über **Alle 30 Orte** ist jeder Schauplatz erreichbar, auch wenn am aktuellen Zoom einige Namen oder Nummern ausgeblendet sind. Die Chronik zeigt Ereignisse an der Stadt von Ende 2556. **2549** öffnet die Gesamtansicht der Hecke. Von dort führen vier Nummern zu den Orten im Umland. **2550** führt zur Flut am Rathaus und **2551** zum Anschlag an der Domplatte. **2556** kehrt zum Blackout zurück.
 
+Von der **Coellen-Burg** (17) führt „Zum Hochschulkrater“ an den Rand des Kessels (18). „Zum Kesselgrund“ zeigt die eingestürzten Bauten auf Z18. „Zum Kraterrand“ führt zur Übersicht des Kraters zurück.
+
 Die Ebene **Kanalisation** zeigt angenäherte Verläufe und Zugänge. Im Kronleuchtersaal lassen sich Leuchter, Gewölbe und Kanalmündungen auswählen. Beim Schließen bleiben Ausschnitt, Ebenen und Ortsblatt erhalten.
 
 ## Quellen und Ortsauswahl

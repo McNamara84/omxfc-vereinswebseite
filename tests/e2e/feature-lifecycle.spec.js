@@ -951,12 +951,16 @@ test('Coellen opens the transferred city with its historical wall, sewers and tw
     await expect(ui.locator('[data-mobile-hall]')).toBeFocused();
     await ui.locator('[data-millan-directory]').click();
     await expect(ui.locator('#millan-index button')).toHaveCount(30);
-    await ui.locator('#millan-index [data-locate="18"]').click();
+    await ui.locator('#millan-index [data-locate="17"]').click();
+    await expect(ui.locator('.millan-story h3')).toHaveText('Coellen-Burg');
+    await ui.getByRole('button', { name: 'Zum Hochschulkrater' }).click();
     await expect(ui.locator('.millan-story h3')).toHaveText('Krater der Hochschule');
-    await ui.locator('[data-level="18"]').click();
+    await ui.getByRole('button', { name: 'Zum Kesselgrund' }).click();
     await expect(current).toHaveAttribute('data-level', '18');
     await expect(map.locator('.leaflet-tile-loaded[src*="/coellen/18/"]').first()).toBeVisible({ timeout: 60_000 });
     await page.screenshot({ path: testInfo.outputPath('coellen-mobile.png') });
+    await ui.getByRole('button', { name: 'Zum Kraterrand' }).click();
+    await expect(current).toHaveAttribute('data-level', '16');
     await ui.locator('[data-region=rhein]').click();
     const box = await map.boundingBox();
     await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);

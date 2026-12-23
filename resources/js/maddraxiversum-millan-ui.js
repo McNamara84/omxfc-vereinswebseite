@@ -2,7 +2,7 @@ import L from 'leaflet';
 import '../css/maddraxiversum-millan.css';
 import { historicalWays, mountPlate, zueriRegion, zueriSections } from './maddraxiversum-zueri';
 import { grids, pixels, positionZoom } from './maddraxiversum-millan-bounds';
-import { coellenActions, coellenPaths, coellenRegion, coellenSections } from './maddraxiversum-coellen';
+import { coellenAction, coellenPaths, coellenRegion, coellenSections } from './maddraxiversum-coellen';
 
 const sections = {
     millan: ['Ruinenstadt', 'Die Verbotene Stadt', 'Zwischen der schwarzen Festung im Westen und dem hellen Domo liegt das verlassene Herz von Millan. Seit dem Brand hat sich der Wald die Gassen zurückerobert.', ['04', '01', '09']],
@@ -191,6 +191,13 @@ export function mountMillanUI(root, map, scale, { move, back, jump }, signal) {
         }
     }
 
+    function updateAction() {
+        const next = coellen && coellenAction(region, selected, map.getZoom());
+        action.hidden = !next;
+        if (next) action.textContent = next.label;
+        return next;
+    }
+
     function story() {
         const [type, title, body, related] = atlas.sections[region];
         const route = zueri && selected && !selected.points;
@@ -206,8 +213,7 @@ export function mountMillanUI(root, map, scale, { move, back, jump }, signal) {
         note.hidden = coellen;
         note.textContent = selected ? (selected.note ?? '') + (selected.location === 'Vorschlag' ? ' Die Position ist angenähert.' : '')
             : 'Wähle eine Nummer auf der Karte, um den Ort zu erkunden.';
-        action.hidden = !coellen || Boolean(selected);
-        if (!action.hidden) action.textContent = coellenActions[region][0];
+        const next = updateAction();
         find('[data-atlas-date]').hidden = !zueri || !selected || Boolean(route);
         const vault = selected ? selected.id === '01' : region === 'zueri';
         feature.hidden = !zueri || !(vault || (selected ? selected.id === '06' : region === 'lake'));
@@ -226,7 +232,8 @@ export function mountMillanUI(root, map, scale, { move, back, jump }, signal) {
         const links = selected?.related ? selected.related.map(byId) : selected
             ? (selected.parent ? [byId(selected.parent)] : catalog.places.filter(p => p.parent === selected.id))
             : related.map(byId);
-        find('[data-millan-related]').replaceChildren(...(coellen && !selected ? [] : links.map(p => placeLink(p))));
+        const relatedLinks = coellen && !selected ? [] : links.filter(p => p.id !== next?.place);
+        find('[data-millan-related]').replaceChildren(...relatedLinks.map(p => placeLink(p)));
         find('[data-millan-sewer]').hidden = atlas !== atlases.millan || selected?.id !== '09' || layers.sewer.checked;
         find('[data-millan-dogs]').hidden = atlas !== atlases.millan || selected?.id !== '09' || !layers.sewer.checked;
         find(zueri || coellen ? '.atlas-scroll' : '.millan-side').scrollTop = 0;
@@ -319,6 +326,7 @@ export function mountMillanUI(root, map, scale, { move, back, jump }, signal) {
         find('[data-sewer-key]').hidden = !layers.sewer.checked;
         routes?.remove();
         if (coellen) {
+            updateAction();
             navigation.querySelector('small').textContent = year;
             find('[data-ring]').hidden = year !== '2549';
             for (const button of chronology.querySelectorAll('[data-year]')) {
@@ -399,8 +407,10 @@ export function mountMillanUI(root, map, scale, { move, back, jump }, signal) {
             if (button.matches('[data-hall],[data-mobile-hall]')) return plate.open('saal', catalog, url);
             if (button.hasAttribute('data-ring')) return plate.open('ring', catalog, url, id => choose(byId(id)));
             if (button === action) {
-                const target = coellenActions[region][1];
-                return byId(target) ? choose(byId(target)) : go(target);
+                const next = coellenAction(region, selected, map.getZoom());
+                if (next.place) return choose(byId(next.place));
+                if (next.center) return move(next.center, next.zoom);
+                return go(next.region);
             }
             if (button === mini) return go('rhein');
         }
