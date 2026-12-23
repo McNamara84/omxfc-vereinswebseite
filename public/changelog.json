@@ -1,5 +1,19 @@
 [
   {
+    "version": "1.22.0",
+    "pub_date": "2026-12-24",
+    "notes": [
+      "[New] Der Grundzugang zur Maddraxiversum-Karte für 100 Baxx umfasst jetzt Ittalya, alle Meere mit 24 Hydritenorten und die Reiserouten des Euree-Zyklus. Wer die Karte bereits freigeschaltet hat, erhält diese Inhalte automatisch.",
+      "[New] Sechs weitere Gebiete lassen sich einzeln für 10 bis 50 Baxx freischalten. Zur Wahl stehen Suizza, Doyzland, Beljeq, Fraace, Britana und Sveedi mit den Dreizehn Inseln.",
+      "[New] Auf der Karte lassen sich die Reisen von Matt und Aruula in den ersten vier Zyklen (MX 1–99) gemeinsam oder einzeln verfolgen. Die Roman- und Etappenlisten führen zu den Schauplätzen. Auf Wunsch zeigt die Karte auch die Transportmittel.",
+      "[New] Die Reiserouten der Zyklen Meeraka, Expedition und Kratersee lassen sich unabhängig von den Ländern für jeweils 10 Baxx freischalten. Abschnitte in gesperrten Gebieten bleiben unter dem Kartennebel verborgen.",
+      "[New] Über „Feedback“ können Mitglieder eine Stelle auf der Karte markieren und ihren Vorschlag zusammen mit Position und Zoomstufe anonym an Admins und Vorstand senden.",
+      "[Improved] Die Weltkarte für das Jahr 2556 zeigt Küsten, Gebirge und Meerestiefen bis zur Zoomstufe 12. Beschriftungen und Maßstab passen sich beim Zoomen an. Für das Nordpolarmeer gibt es eine eigene Polansicht.",
+      "[Improved] Die einklappbare Kartensteuerung merkt sich die ausgewählten Filter. Städte, Ruinenstädte, Bunker, Techno-Gemeinschaften und Hydritenorte lassen sich getrennt ein- und ausblenden.",
+      "[Fixed] Ehrenmitglieder behalten ihren kostenlosen Grundzugang zur Karte auch dann, wenn sie zu einer Arbeitsgruppe wechseln."
+    ]
+  },
+  {
     "version": "1.21.0",
     "pub_date": "2026-12-13",
     "notes": [
