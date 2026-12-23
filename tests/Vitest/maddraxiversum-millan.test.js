@@ -1,0 +1,216 @@
+import { afterEach, expect, it, vi } from 'vitest';
+import L from 'leaflet';
+import { mountMillan } from '../../resources/js/maddraxiversum-millan';
+import { camera, cameraLimits, pixels, positionZoom } from '../../resources/js/maddraxiversum-millan-bounds';
+import { feedbackPosition } from '../../resources/js/maddraxiversum-feedback';
+import { purchaseViewport } from '../../resources/js/maddraxiversum-countries';
+import grid from '../../resources/maps/maddraxiversum/millan/bounds.json';
+import catalog from '../../resources/maps/maddraxiversum/millan/catalog.json';
+import manifest from '../../resources/maps/maddraxiversum/millan/manifest.json';
+import template from '../../resources/views/maddraxiversum/millan.blade.php?raw';
+
+const center = L.latLng(45.4625, 9.186389);
+let map, root, controller;
+const find = selector => document.querySelector(selector);
+const ready = () => vi.waitFor(() => expect(map.getZoom()).toBeGreaterThan(12));
+
+function mount() {
+    const levels = Array.from({ length: 8 }, (_, i) => '<button data-level="' + (11 + i) + '"></button>');
+    document.body.innerHTML = '<div><input data-maddraxiversum-labels checked type="checkbox">'
+        + '<input data-maddraxiversum-fog checked type="checkbox"><div id="map" data-millan-url="/millan/__asset__?review=token" data-world-millan-url="/welt/__asset__"></div>'
+        + template.replace(/@for[^]*?@endfor/, levels.join('')) + '</div>';
+    root = find('#map');
+    Object.defineProperties(root, { clientWidth: { value: 1000 }, clientHeight: { value: 720 } });
+    vi.stubGlobal('ResizeObserver', class { observe() {} disconnect() {} });
+    vi.stubGlobal('fetch', vi.fn(async () => ({
+        ok: true, json: async () => ({ ...catalog, coverage: manifest.coverage }), blob: async () => new Blob(),
+    })));
+    vi.stubGlobal('Image', class {
+        constructor() {
+            const image = document.createElement('img');
+            Object.defineProperties(image, { naturalWidth: { value: 2304 }, naturalHeight: { value: 1792 } });
+            image.decode = vi.fn().mockResolvedValue(undefined);
+            return image;
+        }
+    });
+    vi.stubGlobal('URL', class extends URL {
+        static createObjectURL = vi.fn(() => 'blob:millan');
+        static revokeObjectURL = vi.fn();
+    });
+    controller = new AbortController();
+    map = L.map(root, { zoomAnimation: false, minZoom: 0, maxZoom: 12 }).setView(center, 12);
+    return mountMillan(root, map, L.control.scale().addTo(map), controller.signal);
+}
+
+afterEach(() => {
+    controller?.abort();
+    map?.remove();
+    map = controller = null;
+    document.body.replaceChildren();
+    vi.unstubAllGlobals();
+    vi.restoreAllMocks();
+});
+
+it.each([[390, 844], [1440, 900], [1441, 901], [3840, 2160], [5120, 1440]])(
+    'keeps every corner of a %i × %i viewport inside the covered terrain', (width, height) => {
+        const size = L.point(width, height);
+        const projection = {
+            getSize: () => size, project: L.CRS.EPSG3857.latLngToPoint.bind(L.CRS.EPSG3857),
+            unproject: (p, z) => L.CRS.EPSG3857.pointToLatLng(L.point(p), z),
+        };
+        for (let z = 13; z <= 18; z++) {
+            const c = cameraLimits(z, size);
+            if (width === 5120 && z === 13) {
+                expect(c).toBeNull();
+                expect(camera(projection, center, z).zoom).toBe(14);
+                expect(camera(projection, center, z, -1)).toBeNull();
+                continue;
+            }
+            const [west, north, east, south] = pixels(grid.overview, z);
+            for (const lat of [-55, 80]) for (const lng of [-170, 170]) {
+                const view = camera(projection, L.latLng(lat, lng), z);
+                const { x, y } = projection.project(view.center, z);
+                expect(x - width/2 - west).toBeGreaterThanOrEqual(16);
+                expect(y - height/2 - north).toBeGreaterThanOrEqual(16);
+                expect(east - x - width/2).toBeGreaterThanOrEqual(16);
+                expect(south - y - height/2).toBeGreaterThanOrEqual(16);
+            }
+        }
+        expect(cameraLimits(18, L.point(200000, 900))).toBeNull();
+    },
+);
+
+it('keeps 24 numbered places, 12 linked details, shared villages and all line vertices in bounds', () => {
+    const ids = catalog.places.map(place => place.id);
+    expect(new Set(ids).size).toBe(36);
+    expect(ids.slice(0, 24)).toEqual(Array.from({ length: 24 }, (_, i) => String(i + 1).padStart(2, '0')));
+    expect(catalog.places[19].points).toHaveLength(15);
+    for (const place of catalog.places) {
+        if (place.id.length === 3) expect(ids.slice(0, 24)).toContain(place.parent);
+        for (const [lng, lat] of place.points) expect(positionZoom({ lat, lng }, place.zoom)).toBe(place.zoom);
+    }
+    for (const [lng, lat] of Object.values(catalog.lines).flat()) expect(positionZoom({ lat, lng }, 13)).toBe(13);
+});
+
+it('validates detail links, feedback and purchase return on both sides of the local zoom boundary', () => {
+    mount();
+    for (const [point, max] of [[center, 18], [{ lat: 45.583333, lng: 9.266667 }, 15], [{ lat: 47, lng: 10 }, 12]]) {
+        expect(positionZoom(point, 19)).toBe(max);
+        for (const zoom of [max, max + 1]) {
+            const saved = { lat: point.lat, lng: point.lng, zoom };
+            root.dataset.feedbackPosition = JSON.stringify(saved);
+            sessionStorage.setItem('omxfc.maddraxiversum.afterPurchase', JSON.stringify(saved));
+            expect(purchaseViewport()).toEqual(zoom === max ? saved : null);
+            expect(feedbackPosition(root, 12)).toEqual(zoom === max ? { ...saved, fog: true } : null);
+        }
+    }
+});
+
+it('holds the previous world view until decoding finishes and never re-enters after navigation', async () => {
+    const service = mount();
+    expect(fetch).not.toHaveBeenCalled();
+    const pending = Promise.withResolvers();
+    fetch.mockReturnValueOnce(pending.promise);
+    map.zoomIn();
+    expect(map.getZoom()).toBe(12);
+    expect(fetch.mock.calls.map(([url]) => url)).toEqual([
+        '/millan/katalog?review=token', '/millan/uebersicht?review=token', '/millan/panorama?review=token',
+    ]);
+    map.setView([47, 10], 11, { animate: false });
+    expect(fetch.mock.calls[0][1].signal.aborted).toBe(true);
+    pending.resolve({ ok: true, json: () => catalog });
+    await new Promise(resolve => setTimeout(resolve, 0));
+    expect(service.active).toBe(false);
+    map.setView([47, 10], 18);
+    expect(map.getZoom()).toBe(12);
+    expect(fetch).toHaveBeenCalledTimes(3);
+});
+
+it('supports independent layers, directory, detail and full cleanup on a real Leaflet map', async () => {
+    const service = mount();
+    service.jump('millan');
+    await ready();
+    expect(map.options.maxBoundsViscosity).toBe(1);
+    expect(map.options.inertia).toBe(false);
+    expect(map.getZoom()).toBe(15);
+    for (const [key, history, sewer] of [['history', true, false], ['sewer', true, true], ['history', false, true], ['sewer', false, false]]) {
+        find('[data-layer=' + key + ']').click();
+        expect(find('[data-history-key]').hidden).toBe(!history);
+        expect(find('[data-sewer-key]').hidden).toBe(!sewer);
+    }
+    find('[data-millan-directory]').click();
+    expect(document.querySelectorAll('#millan-index button')).toHaveLength(36);
+    find('#millan-index [data-locate="09"]').click();
+    find('[data-millan-sewer]').click();
+    expect(find('[data-millan-dogs]').hidden).toBe(false);
+    find('[data-region=sansiiro]').click();
+    expect(find('[data-layer=sewer]').checked).toBe(true);
+    find('[data-millan-back]').click();
+    expect(map.getZoom()).toBe(12);
+    expect(map.getCenter().distanceTo(center)).toBeLessThan(1);
+    expect(service.active).toBe(false);
+    service.jump('montsaa');
+    await ready();
+    map.zoomIn();
+    expect(map.getZoom()).toBe(15);
+    expect(find('.millan-story h3').textContent).toBe('Montsaa');
+    expect(find('[data-layer=sewer]').checked).toBe(false);
+    controller.abort();
+    expect(find('[data-millan]').hidden).toBe(true);
+    expect(find('.millan-markers')).toBeNull();
+    expect(URL.revokeObjectURL).toHaveBeenCalled();
+});
+
+it('offers a retry instead of switching on a missing overview and preserves the previous fog layer on failure', async () => {
+    const service = mount();
+    fetch.mockResolvedValueOnce({ ok: false, status: 403 });
+    service.jump('millan');
+    await vi.waitFor(() => expect(find('.millan-status button').hidden).toBe(false));
+    expect(service.active).toBe(false);
+    find('.millan-status button').click();
+    await ready();
+    fetch.mockResolvedValueOnce({ ok: false, status: 404 });
+    expect(await service.changeFog(false, null)).toBe(false);
+    expect(map.getZoom()).toBe(15);
+    expect(find('[data-layer=fog]').checked).toBe(true);
+});
+
+it('keeps the decoded overview while using Z15 tiles if the panorama is missing', async () => {
+    const service = mount();
+    const get = fetch.getMockImplementation();
+    fetch.mockImplementation(url => url.includes('panorama') ? Promise.resolve({ ok: false, status: 404 }) : get(url));
+    service.jump('millan');
+    await ready();
+    expect(root.querySelectorAll('img.leaflet-image-layer')).toHaveLength(1);
+    const tile = root.querySelector('img[src*="/millan/15/"]');
+    expect(tile.src).toContain('?review=token');
+    tile.dispatchEvent(new Event('error'));
+    expect(tile.style.visibility).toBe('hidden');
+    expect(service.active).toBe(true);
+    expect(root.querySelector('img.leaflet-image-layer').naturalWidth).toBe(2304);
+});
+
+it('checks the pointer for quick zooms and constrains two-finger gestures without enabling detail elsewhere', async () => {
+    mount();
+    map.setView([45.4625, 9.365], 12, { animate: false });
+    map.setZoomAround(L.point(999, 360), 15);
+    expect(fetch).not.toHaveBeenCalled();
+    map.setView(center, 12, { animate: false });
+    const gesture = (name, radius) => {
+        const event = new Event(name, { bubbles: true, cancelable: true });
+        event.touches = [{ clientX: 500-radius, clientY: 360 }, { clientX: 500+radius, clientY: 360 }];
+        root.dispatchEvent(event);
+    };
+    gesture('touchstart', 35);
+    gesture('touchmove', 70);
+    await ready();
+    expect(map.getZoom()).toBe(13);
+    gesture('touchmove', 280);
+    expect(map.getZoom()).toBe(15);
+    gesture('touchend', 0);
+    map.setZoomAround(L.point(500, 360), 18);
+    expect(map.getZoom()).toBe(18);
+    map.setZoom(11);
+    expect(map.getZoom()).toBe(11);
+    expect(map.getMaxZoom()).toBe(12);
+});

@@ -178,6 +178,7 @@
     },
     {
         "name": "Millan",
+        "detailTarget": "millan",
         "region": "ittalya",
         "type": "ruin",
         "lat": 45.4625,
@@ -307,6 +308,7 @@
     },
     {
         "name": "Montsaa",
+        "detailTarget": "montsaa",
         "region": "ittalya",
         "type": "city",
         "lat": 45.583333,

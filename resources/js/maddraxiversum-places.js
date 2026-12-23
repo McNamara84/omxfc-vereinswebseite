@@ -53,7 +53,7 @@ function markerButton(place, open, offset) {
     return button;
 }
 
-export function mountMapPlaces(root, map, cityToggle, signal, fog = true) {
+export function mountMapPlaces(root, map, cityToggle, signal, fog = true, millan) {
     const places = JSON.parse(root.dataset.places);
     const byName = new Map(places.map(place => [place.name, place]));
     const aliases = new Set(places.flatMap(place => place.aliases ?? []));
@@ -111,6 +111,12 @@ export function mountMapPlaces(root, map, cityToggle, signal, fog = true) {
     }
 
     function updateZoomButton() {
+        if (millan && selected.detailTarget) {
+            zoomButton.hidden = false;
+            zoomButton.removeAttribute('aria-haspopup');
+            zoomButton.textContent = selected.detailTarget === 'montsaa' ? 'Umland von Millan' : 'Millan erkunden';
+            return;
+        }
         const showPlan = (selected.cityPlan && cityPlan) || (map.getZoom() === 12 && plans.has(selected.name));
         if (showPlan) {
             zoomButton.hidden = false;
@@ -226,7 +232,7 @@ export function mountMapPlaces(root, map, cityToggle, signal, fog = true) {
         const zoom = map.getZoom();
         // Nur den Ausschnitt samt Puffer bestücken.
         renderedBounds = map.getBounds().pad(0.5);
-        if (selected && (!visible(selected) || zoom < selected.minZoom)) {
+        if (selected && (!visible(selected) || zoom < selected.minZoom || zoom > 12)) {
             // Der Ortsmarker wird gleich entfernt und kann den Fokus nicht behalten.
             const hadFocus = card.contains(document.activeElement) || cityDialog?.contains(document.activeElement);
             close();
@@ -329,6 +335,10 @@ export function mountMapPlaces(root, map, cityToggle, signal, fog = true) {
         if (event.key === 'Escape' && selected && !cityDialog?.open && !plans.get(selected.name)?.open) close(true);
     }, { signal });
     zoomButton.addEventListener('click', () => {
+        if (millan && selected.detailTarget) {
+            millan.jump(selected.detailTarget);
+            return;
+        }
         if (selected.cityPlan && cityPlan) {
             cityPlan.open(selected, fog);
             return;

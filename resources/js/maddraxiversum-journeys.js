@@ -311,7 +311,7 @@ export function mountMapJourneys(root, map, cityToggle, signal, initialPosition 
         if (initialPosition?.cycle) persist();
         find('[data-journey-choose]').disabled = false;
         renderCycles();
-        if ((!initial || (!interacted && !initialPosition)) && (cycles.includes(3) || cycles.includes(4))) focusRoute();
+        if (map.getZoom() <= 12 && (!initial || (!interacted && !initialPosition)) && (cycles.includes(3) || cycles.includes(4))) focusRoute();
         render();
     }
 
@@ -392,6 +392,7 @@ export function mountMapJourneys(root, map, cityToggle, signal, initialPosition 
         expanded = false;
         render();
     }
+    map.on('millanopen', closeDetails);
     map.on('placeopen', placeOpened);
     map.on('resize', resize);
     signal.addEventListener('abort', () => {
@@ -399,6 +400,7 @@ export function mountMapJourneys(root, map, cityToggle, signal, initialPosition 
         if (chooser.open) chooser.close();
         map.off('resize', resize);
         map.off('placeopen', placeOpened);
+        map.off('millanopen', closeDetails);
     }, { once: true });
     if (!initialPosition && toggle.checked && cycles.length) focusView(cycles.includes(2) && !JSON.parse(root.dataset.cycleOffers || '{}')[2]);
     refresh(true);

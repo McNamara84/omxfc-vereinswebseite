@@ -19,6 +19,7 @@ use App\Services\WebsiteFeedback\FeedbackRecipientResolver;
 use App\Services\WebsiteFeedback\FeedbackSubmissionThrottle;
 use App\Services\WebsiteFeedback\MapFeedbackLink;
 use App\Support\MaddraxiversumFog;
+use App\Support\MaddraxiversumMillan;
 use App\Support\MaddraxiversumPlaces;
 use Carbon\Carbon;
 use Illuminate\Cache\Events\CacheHit;
@@ -37,6 +38,67 @@ pest()->extend(TestCase::class)->use(MaddraxiversumControllerTestFixtures::class
 
 beforeEach(function (): void {
     Config::set('app.testing_minimal_layout', true);
+});
+
+test('Millan uses the base reward, private layers and a separate, bounded XYZ pyramid', function (): void {
+    $base = '/maddraxiversum/karte/ittalya/millan';
+    $world = '/maddraxiversum/karte/welt/millan';
+    $this->actingAs($this->actingMember());
+    foreach (['katalog', 'uebersicht', 'panorama', '18/137764/93820'] as $asset) {
+        $this->get($base.'/'.$asset)->assertForbidden();
+    }
+
+    $this->actingAs($this->unlockedMapMember([]));
+    $this->get('/maddraxiversum')->assertSee('data-millan-url')->assertDontSee('data-world-millan-url');
+    $catalog = $this->getJson($base.'/katalog')->assertOk()->assertJsonCount(36, 'places');
+    expect($catalog->headers->get('Cache-Control'))->toContain('private', 'no-store');
+    foreach ($catalog->json('places') as $place) {
+        foreach ($place['points'] as [$lng, $lat]) {
+            expect(MaddraxiversumMillan::validPosition($lat, $lng, $place['zoom']))->toBeTrue($place['title']);
+        }
+    }
+    $this->get($world.'/katalog')->assertForbidden();
+    $this->get($base.'/panorama')->assertOk()->assertHeader('Content-Type', 'image/webp');
+    $this->get('/maddraxiversum/karte/ittalya/13/4305/2931')->assertNotFound();
+    foreach (['12/2152/1465', '19/0/0', '13/4299/2931', '16/34444/23451', '18/137764/999999', 'art'] as $asset) {
+        $this->get($base.'/'.$asset)->assertNotFound();
+    }
+    foreach (['13/4300/2926', '13/4309/2935', '13/4300/2935', '13/4309/2926', '18/137764/93820'] as $asset) {
+        $response = $this->get($base.'/'.$asset)->assertOk()->assertHeader('Content-Type', 'image/webp');
+        expect($response->headers->get('Cache-Control'))->toContain('private', 'no-store');
+        $tile = imagecreatefromstring($response->streamedContent());
+        expect(imagesx($tile))->toBe(256)->and(imagesy($tile))->toBe(256);
+        foreach ([[0, 0], [255, 0], [0, 255], [255, 255], [128, 128]] as [$x, $y]) {
+            expect(imagecolorat($tile, $x, $y))->toBeGreaterThan(0);
+        }
+    }
+    $this->actingAs($this->actingMember('Ehrenmitglied'));
+    $image = $this->get($base.'/uebersicht')->assertOk()->assertHeader('Content-Type', 'image/webp');
+    expect($image->headers->get('Cache-Control'))->toContain('private', 'no-store');
+    $dimensions = getimagesize($image->baseResponse->getFile()->getPathname());
+    expect(array_slice($dimensions, 0, 2))->toBe([2304, 1792]);
+});
+
+test('Millan feedback sticks to its verified location, reviewer and permitted map layer', function (): void {
+    $this->actingAs($this->unlockedMapMember([]));
+    $position = ['lat' => 45.4625, 'lng' => 9.186389, 'zoom' => 18, 'fog' => true];
+    foreach ([['lat' => 55], ['zoom' => 19], ['lat' => 45.583333, 'lng' => 9.266667]] as $invalid) {
+        $this->postJson('/maddraxiversum/feedback', $invalid + $position + ['message' => 'Bitte den Weg zum Domo prüfen.'])
+            ->assertJsonValidationErrors('zoom');
+    }
+    $url = app(MapFeedbackLink::class)->url(['fog' => false] + $position);
+    $query = '?'.parse_url($url, PHP_URL_QUERY);
+    $base = '/maddraxiversum/karte/ittalya/millan';
+    $world = '/maddraxiversum/karte/welt/millan';
+    $this->get($base.'/katalog'.$query)->assertForbidden();
+    $this->actingAs($this->actingMember('Vorstand'));
+    $this->get($url)->assertOk()->assertSee('data-millan-url')->assertDontSee('data-world-millan-url');
+    $this->get($base.'/katalog'.$query)->assertOk();
+    $this->get($world.'/uebersicht'.$query)->assertForbidden();
+    $this->actingAs($this->actingMember('Admin'));
+    $this->get($world.'/katalog'.$query)->assertOk();
+    $this->get($base.'/13/4300/2926'.$query)->assertForbidden();
+    $this->get(app(MapFeedbackLink::class)->url(['lat' => 0] + $position))->assertForbidden();
 });
 
 test('maddraxikon redirects to the existing member map', function (): void {
