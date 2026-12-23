@@ -1169,7 +1169,7 @@ test('Suizza loads the Zürichsee detail tiles at zoom 12 with and without fog',
 });
 
 for (const { region, name, category, novel, title, crop, heading, cycle } of [
-    { region: 'Beljeq', name: 'Bryssels', category: 'Bewohnte Ruinenstadt', novel: 15, title: /Die Heiler/, crop: '2097/1374', heading: 'Am Fuß des Atomiums' },
+    { region: 'Beljeq', name: 'Bryssels', category: 'Dorf', novel: 15, title: /Die Heiler/, crop: '2097/1373', heading: 'Am Fuß des Atomiums' },
     { region: 'Britana', name: 'Landán', category: 'Ruinenstadt', novel: 17, title: /Blick in die Vergangenheit/, crop: '2046/1361', heading: 'Eine Insel im Kratersee' },
     { region: 'Fraace', name: 'Parii', category: 'Ruinenstadt · Austausch 2549', novel: 14, title: /Der Tod über Paris/, crop: '2074/1409', heading: 'Die Stadt der Taratzen' },
     { region: 'Alanta-See', name: 'Hykton', category: 'Hydritenstadt', novel: 32, title: /Seelenträger/, crop: '1196/1571', heading: 'Hauptstadt des Neun-Städte-Bundes', cycle: /Meeraka/ },

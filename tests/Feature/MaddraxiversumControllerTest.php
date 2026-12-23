@@ -518,7 +518,7 @@ test('each mapped place has one marker and safe label positions at every detail 
         ->and($places->where('visibleWithFog', true))->toHaveCount(230)
         ->and($places->unique('name'))->toHaveCount(270)
         ->and($places->countBy('type')->all())->toMatchArray([
-            'city' => 119, 'ruin' => 68, 'history' => 15, 'site' => 7, 'water' => 3, 'cave' => 1, 'bunker' => 31, 'tech' => 1,
+            'city' => 120, 'ruin' => 67, 'history' => 15, 'site' => 7, 'water' => 3, 'cave' => 1, 'bunker' => 31, 'tech' => 1,
             'hydrit' => 14, 'abandoned' => 3, 'station' => 8,
         ])
         ->and($places->countBy('minZoom')->all())->toMatchArray([6 => 2, 7 => 50, 8 => 67, 9 => 46, 10 => 49, 11 => 12, 12 => 44])
@@ -733,7 +733,8 @@ test('all six detail levels return the right 256 pixel crop under the fog', func
     'Bryssels, Antwerpen, Moong, Milans Bunker und die Küste bei Ostende' => ['beljeq', [
         [7, 65, 42, 141, 240], [8, 131, 85, 32, 117], [9, 262, 171, 52, 194],
         [10, 523, 345, 59, 68], [11, 1040, 683, 127, 169], [12, 2094, 1380, 33, 224],
-        [12, 2080, 1367, 254, 82], [12, 2098, 1367, 15, 82], [12, 2097, 1374, 164, 19],
+        [12, 2080, 1367, 254, 82], [12, 2098, 1367, 15, 82], [12, 2097, 1373, 100, 37],
+        [12, 2097, 1374, 164, 19],
     ]],
     'Parii, beide Bunker, die Küsten und Kosikaa' => ['fraace', [
         [7, 64, 44, 214, 9], [8, 129, 88, 172, 18], [9, 259, 176, 88, 36],
