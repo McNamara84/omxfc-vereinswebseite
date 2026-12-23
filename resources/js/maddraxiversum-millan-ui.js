@@ -38,10 +38,12 @@ function pinsFor(places) {
         else badge.textContent = place.id.replace(/^0/, '');
         if (['01', '04', '19', '19f', '21'].includes(place.id)) button.dataset.landmark = '';
         label.textContent = place.short ?? place.title;
-        chip.append(badge, label);
+        chip.append(badge, ' ', label);
         button.append(chip);
         const suffix = place.points.length > 1 ? `, Standort ${index + 1}` : '';
-        button.setAttribute('aria-label', place.id === 'city' ? 'Millan erkunden' : `${place.id} · ${place.title}${suffix}`);
+        const name = place.short && !place.title.startsWith(place.short + ' ')
+            ? `${place.short}, ${place.title}` : place.title;
+        button.setAttribute('aria-label', place.id === 'city' ? 'Millan erkunden' : `${badge.textContent} ${name}${suffix}`);
         const rank = priority.indexOf(place.id);
         return { button, label, place, point: toLatLng(point), order: rank < 0 ? 99 : rank };
     })).sort((a, b) => a.order - b.order);

@@ -138,6 +138,10 @@ it('supports independent layers, directory, detail and full cleanup on a real Le
     expect(map.options.maxBoundsViscosity).toBe(1);
     expect(map.options.inertia).toBe(false);
     expect(map.getZoom()).toBe(15);
+    expect(root.querySelector('.leaflet-image-layer').getAttribute('alt')).toBe('');
+    expect(find('[data-pin="01"]').getAttribute('aria-label')).toBe('1 Domo');
+    expect(find('[data-pin="05"]').getAttribute('aria-label')).toBe('5 Kloster, Santa Maria delle Grazie');
+    expect(find('[data-pin="19f"]').getAttribute('aria-label')).toBe('19f Kranhaus, Cravellis Kranhaus');
     for (const [key, history, sewer] of [['history', true, false], ['sewer', true, true], ['history', false, true], ['sewer', false, false]]) {
         find('[data-layer=' + key + ']').click();
         expect(find('[data-history-key]').hidden).toBe(!history);

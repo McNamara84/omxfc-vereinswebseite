@@ -14,7 +14,7 @@
     <div class="millan-zoom" role="group" aria-label="Vergrößerung">
         <button type="button" data-step="-1" aria-label="Verkleinern">−</button>
         @for ($level = 11; $level <= 18; $level++)
-            <button type="button" data-level="{{ $level }}" aria-label="Zoomstufe {{ $level }}"><span>Z</span>{{ $level }}</button>
+            <button type="button" data-level="{{ $level }}" title="Zoomstufe {{ $level }}"><span>Z</span>{{ $level }}</button>
         @endfor
         <button type="button" data-step="1" aria-label="Vergrößern">+</button>
         <span class="millan-hint">Ausschnitt verschieben · bis zum Kartenrand</span>

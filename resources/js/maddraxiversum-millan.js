@@ -29,8 +29,12 @@ async function loadAtlas(url, map, signal) {
     ]);
     signal.throwIfAborted();
     const image = new Image();
+    // The accessible locations and descriptions live in the markers and directory.
+    // Leaflet leaves alt untouched when it receives predecoded image elements.
+    image.alt = '';
     image.src = URL.createObjectURL(blob);
     const panorama = new Image();
+    panorama.alt = '';
     if (preview) panorama.src = URL.createObjectURL(preview);
     const dispose = () => {
         URL.revokeObjectURL(image.src);
