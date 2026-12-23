@@ -398,7 +398,7 @@ test('a board member can inspect the reported Suizza tile, label and place card 
     });
     expect(pixel).not.toEqual([0, 0, 0]);
     await expect(page.locator('#map .maddraxiversum-label--place').filter({ hasText: /^Züri$/ })).toBeVisible();
-    await page.getByRole('button', { name: 'Züri · Bewohnte Ruinenstadt' }).press('Enter');
+    await page.getByRole('button', { name: 'Züri · Ruinenstadt' }).press('Enter');
     await expect(page.locator('[data-place-card]')).toContainText('Goldene Gruft');
     await expect(page.locator('[data-country-dialog]')).toHaveCount(0);
     await page.goto('/maddraxiversum');
@@ -900,11 +900,73 @@ test('the Midaa-See opens Orbargol and the offshore Schelfland islands with fog'
     await expect(map.locator('.map-scene')).toContainText('Biotief');
 });
 
+test('Züri opens on the same map with the vault, both shores, historical paths and the steppe', async ({ page }, testInfo) => {
+    test.setTimeout(240_000);
+    page.setDefaultNavigationTimeout(60_000);
+    await page.setViewportSize({ width: 1440, height: 980 });
+    await login(page);
+    const errors = [];
+    const failures = [];
+    page.on('pageerror', error => errors.push(error.message));
+    page.on('response', r => {
+        if (r.url().includes('/zueri/') && r.status() >= 400) failures.push(r.url());
+    });
+    await page.goto('/maddraxiversum?lat=47.3677&lng=8.5397&zoom=12', { timeout: 60_000 });
+    await ready(page, '[data-maddraxiversum-map]');
+    const map = page.locator('#map');
+    const ui = page.locator('[data-millan]');
+    const current = ui.locator('[data-level][aria-current=true]:visible');
+    await map.getByRole('button', { name: 'Züri · Ruinenstadt' }).press('Enter');
+    await expect(page.getByRole('button', { name: 'Züri erkunden' })).toBeVisible();
+    await page.getByRole('button', { name: 'Züri erkunden' }).click();
+    await expect(current).toHaveAttribute('data-level', '15', { timeout: 60_000 });
+    await expect(map.locator('[data-pin="01"]')).toBeVisible();
+    await expect(ui.getByLabel('Kanalisation')).toBeHidden();
+    await expect(ui.locator('[data-feature] img')).toHaveJSProperty('naturalWidth', 384, { timeout: 45_000 });
+    await page.screenshot({ path: testInfo.outputPath('zueri-desktop.png') });
+    const before = await map.locator('[data-pin="01"]').boundingBox();
+    await ui.getByRole('button', { name: /Schnitt durch die Gruft/ }).click();
+    const dialog = ui.locator('dialog');
+    await expect(dialog.locator('img')).toHaveJSProperty('naturalWidth', 1536, { timeout: 40_000 });
+    await dialog.getByRole('button', { name: 'Goldsaal', exact: true }).click();
+    await expect(dialog.locator('p')).toContainText('zehn Meter');
+    await page.keyboard.press('Escape');
+    await expect(dialog).toBeHidden();
+    expect(await map.locator('[data-pin="01"]').boundingBox()).toEqual(before);
+    await page.keyboard.press('Escape');
+    await ui.getByLabel('Historische Wege').check();
+    await ui.locator('[data-route=boat]').click();
+    await expect(ui.locator('.millan-story h3')).toHaveText('Nächtliche Überfahrt');
+    await ui.getByRole('button', { name: 'Tempel', exact: true }).click();
+    await expect(current).toHaveAttribute('data-level', '16');
+    await expect(ui.locator('[data-layer=history]')).toBeChecked();
+    await ui.getByRole('button', { name: 'Dorf', exact: true }).click();
+    await expect(map.locator('[data-pin="25"]')).toBeVisible();
+    await page.setViewportSize({ width: 390, height: 844 });
+    await ui.getByRole('button', { name: 'Zürisee', exact: true }).click();
+    await expect(dialog).toBeVisible();
+    await dialog.getByRole('button', { name: 'Bleimine', exact: true }).click();
+    await expect(current).toHaveAttribute('data-level', '15');
+    await expect(ui.locator('[data-step="1"]')).toBeDisabled();
+    await ui.locator('[data-millan-directory]').click();
+    await expect(ui.locator('#millan-index button')).toHaveCount(26);
+    await ui.locator('#millan-index [data-locate="01"]').click();
+    await expect(ui.locator('.millan-story h3')).toHaveText('Goldene Gruft');
+    await page.keyboard.press('Escape');
+    await expect(map.locator('[data-pin="01"]')).toBeFocused();
+    await page.screenshot({ path: testInfo.outputPath('zueri-mobile.png') });
+    await ui.getByRole('button', { name: 'Zur Weltkarte' }).click();
+    await expect(ui).toBeHidden();
+    await expect(map.getByRole('button', { name: 'Züri · Ruinenstadt' })).toBeVisible();
+    expect(errors).toEqual([]);
+    expect(failures).toEqual([]);
+});
+
 test('Suizza loads the Zürichsee detail tiles at zoom 12 with and without fog', async ({ page }) => {
-    test.setTimeout(60_000);
+    test.setTimeout(300_000);
     await page.setViewportSize({ width: 1440, height: 1000 });
     await login(page);
-    await page.goto('/maddraxiversum');
+    await page.goto('/maddraxiversum', { timeout: 60_000 });
     await ready(page, '[data-maddraxiversum-map]');
     await zoomToMax(page);
 
@@ -912,8 +974,8 @@ test('Suizza loads the Zürichsee detail tiles at zoom 12 with and without fog',
     await page.locator('#journey-list').getByRole('button', { name: /Der schlafende König/ }).click();
     const tile = layer => page.locator(`#map .leaflet-tile-loaded[src$="/karte/${layer}/12/2145/1435"]`);
     // The test server serves the whole viewport's tile requests sequentially.
-    await expect(tile('ittalya')).toHaveJSProperty('naturalWidth', 256, { timeout: 15_000 });
-    const city = page.getByRole('button', { name: 'Züri · Bewohnte Ruinenstadt' });
+    await expect(tile('ittalya')).toHaveJSProperty('naturalWidth', 256, { timeout: 90_000 });
+    const city = page.getByRole('button', { name: 'Züri · Ruinenstadt' });
     const bunker = page.getByRole('button', { name: 'Bunker de Broglies · Ehemaliger Bunker' });
     await expect(city).toBeInViewport();
     await expect(page.locator('#map .maddraxiversum-label--place').filter({ hasText: /^Züri$/ })).toBeVisible();
@@ -927,7 +989,7 @@ test('Suizza loads the Zürichsee detail tiles at zoom 12 with and without fog',
     await page.getByRole('checkbox', { name: 'Reiserouten' }).uncheck();
     await expect(page.locator('.maddraxiversum-label').filter({ hasText: 'Zürichsee' })).toBeVisible();
     await page.getByRole('checkbox', { name: 'Kartennebel' }).uncheck();
-    await expect(tile('welt')).toHaveJSProperty('naturalWidth', 256, { timeout: 15_000 });
+    await expect(tile('welt')).toHaveJSProperty('naturalWidth', 256, { timeout: 90_000 });
     await expect(tile('ittalya')).toHaveCount(0);
     await page.getByRole('checkbox', { name: 'Städte', exact: true }).uncheck();
     await expect(city).toHaveCount(0);

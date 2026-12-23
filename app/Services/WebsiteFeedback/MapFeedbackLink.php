@@ -7,7 +7,8 @@ namespace App\Services\WebsiteFeedback;
 use App\Enums\Role;
 use App\Models\User;
 use App\Services\MaddraxiversumAccess;
-use App\Support\MaddraxiversumMillan;
+use App\Support\MaddraxiversumAtlas;
+use App\Support\MaddraxiversumFog;
 use Illuminate\Contracts\Encryption\DecryptException;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Crypt;
@@ -57,7 +58,7 @@ final readonly class MapFeedbackLink
         $position = $payload['map_feedback'];
         if (! is_numeric($position['lat'] ?? null) || ! is_numeric($position['lng'] ?? null)
             || ! is_int($position['zoom'] ?? null) || ! is_bool($position['fog'] ?? null)
-            || ! MaddraxiversumMillan::validPosition((float) $position['lat'], (float) $position['lng'], $position['zoom'])) {
+            || ! MaddraxiversumAtlas::validPosition((float) $position['lat'], (float) $position['lng'], $position['zoom'])) {
             abort(403);
         }
 
@@ -83,13 +84,20 @@ final readonly class MapFeedbackLink
             }
         }
 
+        // A board reviewer of an admin link may only see the recorded countries.
+        $fog = $position['fog'] || $user->mitgliederTeamRole() !== Role::Admin;
+        if ($fog && ! MaddraxiversumAtlas::validPosition(
+            (float) $position['lat'], (float) $position['lng'], $position['zoom'], new MaddraxiversumFog($countries),
+        )) {
+            $position['zoom'] = 12;
+        }
+
         return [
             'position' => [
                 'lat' => (float) $position['lat'],
                 'lng' => (float) $position['lng'],
                 'zoom' => $position['zoom'],
-                // Der Vorstand darf die Position prüfen, aber keine Weltkartendaten abrufen.
-                'fog' => $position['fog'] || $user->mitgliederTeamRole() !== Role::Admin,
+                'fog' => $fog,
             ],
             'countries' => $countries,
             'cycles' => $cycles,

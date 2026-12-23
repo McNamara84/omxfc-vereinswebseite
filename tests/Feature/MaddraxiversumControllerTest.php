@@ -18,8 +18,8 @@ use App\Services\WebsiteFeedback\FeedbackDeliveryService;
 use App\Services\WebsiteFeedback\FeedbackRecipientResolver;
 use App\Services\WebsiteFeedback\FeedbackSubmissionThrottle;
 use App\Services\WebsiteFeedback\MapFeedbackLink;
+use App\Support\MaddraxiversumAtlas;
 use App\Support\MaddraxiversumFog;
-use App\Support\MaddraxiversumMillan;
 use App\Support\MaddraxiversumPlaces;
 use Carbon\Carbon;
 use Illuminate\Cache\Events\CacheHit;
@@ -40,6 +40,66 @@ beforeEach(function (): void {
     Config::set('app.testing_minimal_layout', true);
 });
 
+test('Züri protects every plate and detail tile with the existing Suizza purchase', function (): void {
+    $base = '/maddraxiversum/karte/ittalya/zueri/';
+    $world = '/maddraxiversum/karte/welt/zueri/';
+    $assets = ['katalog', 'uebersicht', 'panorama', 'vorschau', 'gruft', 'see', '18/137290/91808'];
+    $this->actingAs($this->actingMember());
+    $this->get($base.'katalog')->assertForbidden();
+    $this->actingAs($this->unlockedMapMember([]));
+    $this->get('/maddraxiversum')->assertDontSee('data-zueri-url')->assertSee('data-millan-url');
+    foreach ($assets as $asset) {
+        $this->get($base.$asset)->assertForbidden();
+    }
+    $this->actingAs($this->actingMember('Ehrenmitglied'));
+    $this->get($base.'gruft')->assertForbidden();
+
+    $this->actingAs($this->unlockedMapMember(['suizza']));
+    $this->get('/maddraxiversum')->assertSee('data-zueri-url')->assertDontSee('data-world-zueri-url');
+    $this->get($world.'katalog')->assertForbidden();
+    $catalog = $this->getJson($base.'katalog')->assertOk()->assertJsonCount(26, 'places')
+        ->assertJsonCount(3, 'routes')->assertJsonCount(4, 'stations')->assertJsonCount(2, 'coverage.15');
+    foreach ($catalog->json('places') as $place) {
+        foreach ($place['points'] as [$lng, $lat]) {
+            expect(MaddraxiversumAtlas::validPosition($lat, $lng, $place['zoom']))->toBeTrue($place['title']);
+        }
+    }
+    expect(MaddraxiversumAtlas::validPosition(47.17, 9.003, 16))->toBeFalse()
+        ->and(MaddraxiversumAtlas::validPosition(47.3677, 8.5397, 18))->toBeTrue();
+    $atlas = MaddraxiversumAtlas::Zueri;
+    expect($atlas->nativeZoom(18, 137290, 91808))->toBe(17)
+        ->and($atlas->nativeZoom(18, 137282, 91840))->toBe(16)
+        ->and($atlas->nativeZoom(16, 34316, 22949))->toBe(15)
+        ->and($atlas->nativeZoom(18, 137336, 91880))->toBe(13);
+    foreach (['uebersicht', 'panorama', 'gruft', 'vorschau', 'see', '13/4289/2868', '15/17203/11502', '18/137290/91808', '18/137336/91880'] as $asset) {
+        $response = $this->get($base.$asset)->assertOk()->assertHeader('Content-Type', 'image/webp');
+        expect($response->headers->get('Cache-Control'))->toContain('private', 'no-store');
+    }
+    foreach (['art', '12/2145/1435', '16/34406/23004', '19/274580/183616', '18/999999/999999'] as $asset) {
+        $this->get($base.$asset)->assertNotFound();
+    }
+    $this->get('/maddraxiversum/karte/ittalya/millan/gruft')->assertNotFound();
+});
+
+test('Züri rechecks the approved countries and layer of each map feedback link', function (): void {
+    $position = ['lat' => 47.3677, 'lng' => 8.5397, 'zoom' => 18, 'fog' => true];
+    $this->actingAs($this->unlockedMapMember([]));
+    $this->postJson('/maddraxiversum/feedback', $position + ['message' => 'Bitte den Zugang zur Gruft prüfen.'])
+        ->assertJsonValidationErrors('zoom');
+    $this->actingAs($this->actingMember('Vorstand'));
+    $link = app(MapFeedbackLink::class);
+    $this->get($link->url($position))->assertOk()->assertDontSee('data-zueri-url');
+    $url = $link->url($position, ['suizza']);
+    $query = '?'.parse_url($url, PHP_URL_QUERY);
+    $this->get($url)->assertOk()->assertSee('data-zueri-url');
+    $this->get('/maddraxiversum/karte/ittalya/zueri/gruft'.$query)->assertOk();
+    $this->get('/maddraxiversum/karte/welt/zueri/katalog'.$query)->assertForbidden();
+    $this->actingAs($this->actingMember('Admin'));
+    $world = '?'.parse_url($link->url(['fog' => false] + $position), PHP_URL_QUERY);
+    $this->get('/maddraxiversum/karte/welt/zueri/katalog'.$world)->assertOk();
+    $this->get('/maddraxiversum/karte/ittalya/zueri/katalog'.$world)->assertForbidden();
+});
+
 test('Millan uses the base reward, private layers and a separate, bounded XYZ pyramid', function (): void {
     $base = '/maddraxiversum/karte/ittalya/millan';
     $world = '/maddraxiversum/karte/welt/millan';
@@ -54,7 +114,7 @@ test('Millan uses the base reward, private layers and a separate, bounded XYZ py
     expect($catalog->headers->get('Cache-Control'))->toContain('private', 'no-store');
     foreach ($catalog->json('places') as $place) {
         foreach ($place['points'] as [$lng, $lat]) {
-            expect(MaddraxiversumMillan::validPosition($lat, $lng, $place['zoom']))->toBeTrue($place['title']);
+            expect(MaddraxiversumAtlas::validPosition($lat, $lng, $place['zoom']))->toBeTrue($place['title']);
         }
     }
     $this->get($world.'/katalog')->assertForbidden();

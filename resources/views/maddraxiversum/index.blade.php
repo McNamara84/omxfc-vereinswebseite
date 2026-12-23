@@ -13,6 +13,12 @@
                                      data-world-millan-url="{{ url('maddraxiversum/karte/welt/millan/__asset__').$reviewQuery }}"
                                  @endif
                              @endif
+                             @if ($zueri && $personalZueri)
+                                 data-zueri-url="{{ url('maddraxiversum/karte/ittalya/zueri/__asset__').$reviewQuery }}"
+                             @endif
+                             @if ($zueri && $canRevealWorld)
+                                 data-world-zueri-url="{{ url('maddraxiversum/karte/welt/zueri/__asset__').$reviewQuery }}"
+                             @endif
                              data-world-zoom="{{ $worldZoom }}"
                              data-sea-zoom="{{ $seaZoom }}"
                              @if ($offers || $cycleOffers)
@@ -35,7 +41,7 @@
                              @endif
                              class="isolate w-full flex-grow border border-base-content/10 rounded" style="background-color: black"></div>
                         @include('maddraxiversum.journeys')
-                        @if ($millan)
+                        @if ($millan || $zueri)
                             @include('maddraxiversum.millan')
                         @endif
                         <dialog data-polar-overview aria-labelledby="polar-title"

@@ -1,0 +1,679 @@
+{
+    "places": [
+        {
+            "id": "01",
+            "title": "Goldene Gruft",
+            "short": "Goldene Gruft",
+            "region": "city",
+            "anchors": [
+                [
+                    414,
+                    269
+                ]
+            ],
+            "minZoom": 13,
+            "zoom": 15,
+            "body": "Unter den Zedern am Fuß des rund 20 Meter hohen Hügels sitzt ein gewaltiges Stahltor. Dahinter beginnt der alte Banktresor.",
+            "note": "2516 lebten hier die Nüsslis. Über dem Tresor hatte sich einst ein gläsernes Hochhaus erhoben.",
+            "location": "Lage nach MX 8",
+            "state": "Rekonstruktion 2556",
+            "source": "MX 8",
+            "related": [
+                "02",
+                "09",
+                "07"
+            ]
+        },
+        {
+            "id": "02",
+            "title": "Bankentürme",
+            "short": "Bankentürme",
+            "region": "city",
+            "anchors": [
+                [
+                    172,
+                    163
+                ]
+            ],
+            "minZoom": 14,
+            "zoom": 15,
+            "body": "Im Nordwesten ragen abgebrochene Betonrippen aus dem Wald. Zwischen den überwachsenen Stockwerken nisten Vögel.",
+            "note": "Vom Aussichtshügel aus sah man zuerst die Türme. Der Wald verbarg den niedrigen Eingang zur Gruft.",
+            "location": "Lage nach MX 8",
+            "state": "Rekonstruktion 2556",
+            "source": "MX 8",
+            "related": [
+                "01",
+                "10"
+            ]
+        },
+        {
+            "id": "03",
+            "title": "Ruinen der Altstadt",
+            "short": "Altstadt",
+            "region": "city",
+            "anchors": [
+                [
+                    699,
+                    185
+                ]
+            ],
+            "minZoom": 14,
+            "zoom": 15,
+            "body": "Auf beiden Seiten der Limmat lassen sich zwischen eingestürzten Häusern noch Straßen erkennen.",
+            "note": "2516 lebten Menschen in den Ruinen. Erst MX 266 erwähnt auch Kanaldeckel und Abwasserkanäle.",
+            "location": "Lage nach MX 8",
+            "state": "Rekonstruktion 2556",
+            "source": "MX 8, MX 266",
+            "related": [
+                "04",
+                "05",
+                "11"
+            ]
+        },
+        {
+            "id": "04",
+            "title": "Trümmerhügel",
+            "short": "Trümmerhügel",
+            "region": "city",
+            "anchors": [
+                [
+                    713,
+                    73
+                ],
+                [
+                    659,
+                    105
+                ],
+                [
+                    781,
+                    97
+                ]
+            ],
+            "minZoom": 15,
+            "zoom": 16,
+            "body": "Drei Schutthügel markieren die einstigen Standorte von Großmünster und Wasserkirche, St. Peter und Rathaus.",
+            "note": "Von der Bahnhofstraße und den Zunfthäusern war schon 2516 kaum noch etwas zu erkennen.",
+            "location": "Lage nach MX 8",
+            "state": "Rekonstruktion 2556",
+            "source": "MX 8",
+            "related": [
+                "03"
+            ]
+        },
+        {
+            "id": "05",
+            "title": "Limmat",
+            "short": "Limmat",
+            "region": "city",
+            "anchors": [
+                [
+                    553,
+                    125
+                ]
+            ],
+            "minZoom": 14,
+            "zoom": 16,
+            "body": "Der Fluss verlässt den Zürisee am Nordende, durchquert die Ruinenstadt und fließt weiter zur Aare.",
+            "note": "Die Gruft liegt westlich des Flusses. Noch weiter westlich zieht sich die Sihl durch ihr Tal.",
+            "location": "Lage nach MX 8",
+            "state": "Rekonstruktion 2556",
+            "source": "MX 8",
+            "related": [
+                "06"
+            ]
+        },
+        {
+            "id": "06",
+            "title": "Zürisee",
+            "short": "Zürisee",
+            "region": "lake",
+            "anchors": [
+                [
+                    411,
+                    357
+                ]
+            ],
+            "minZoom": 13,
+            "zoom": 13,
+            "body": "Der blaugrüne Zürisee, auf der Weltkarte Zürichsee genannt, ist rund 40 Kilometer lang und bis zu 4,5 Kilometer breit. Die Linth speist ihn, die Limmat fließt im Norden ab.",
+            "note": "Eine nächtliche Bootsfahrt führte 2516 vom Dorfsteg zum Wald am gegenüberliegenden Ufer.",
+            "location": "Lage nach MX 8",
+            "state": "Rekonstruktion 2556",
+            "source": "MX 8",
+            "related": [
+                "01",
+                "14",
+                "15",
+                "17"
+            ]
+        },
+        {
+            "id": "07",
+            "title": "Reptilienbucht",
+            "short": "Reptilienbucht",
+            "region": "city",
+            "anchors": [
+                [
+                    279,
+                    405
+                ]
+            ],
+            "minZoom": 15,
+            "zoom": 16,
+            "body": "Südwestlich der Gruft öffnet sich zwischen Felsen eine kleine Bucht. Im seichten Wasser liegt eine Stachelechse.",
+            "note": "Mit Trommelschlägen lockten die Guule von einem Kahn aus die Echsen an.",
+            "location": "Vorschlag",
+            "state": "Rekonstruktion 2556",
+            "source": "MX 8",
+            "related": [
+                "08",
+                "10",
+                "01"
+            ]
+        },
+        {
+            "id": "08",
+            "title": "Pferch der Guule",
+            "short": "Pferch",
+            "region": "city",
+            "anchors": [
+                [
+                    178,
+                    338
+                ]
+            ],
+            "minZoom": 15,
+            "zoom": 16,
+            "body": "Am Waldrand über der Bucht zeichnen die Reste eines hölzernen Zauns einen Kreis ins Gras.",
+            "note": "2516 hielten die Guule hier gefangene Stachelechsen. Wozu sie die Tiere brauchten, blieb offen.",
+            "location": "Vorschlag",
+            "state": "Rekonstruktion 2556",
+            "source": "MX 8",
+            "related": [
+                "07"
+            ]
+        },
+        {
+            "id": "09",
+            "title": "Löcher der Guule",
+            "short": "Löcher der Guule",
+            "region": "city",
+            "anchors": [
+                [
+                    435,
+                    351
+                ]
+            ],
+            "minZoom": 15,
+            "zoom": 16,
+            "body": "Vor dem Tresortor liegen flache, inzwischen teils zugewachsene Vertiefungen. Eine Verbindung zur Kanalisation ist unbelegt.",
+            "note": "Die Guule verbargen sich hier unter runden Holzschilden und warteten auf den richtigen Augenblick für den Hinterhalt.",
+            "location": "Vorschlag",
+            "state": "Rekonstruktion 2556",
+            "source": "MX 8",
+            "related": [
+                "01"
+            ]
+        },
+        {
+            "id": "10",
+            "title": "Aussichtshügel",
+            "short": "Aussichtshügel",
+            "region": "city",
+            "anchors": [
+                [
+                    126,
+                    452
+                ]
+            ],
+            "minZoom": 15,
+            "zoom": 16,
+            "body": "Zwischen Dornenranken und Geröll öffnet sich der Blick auf die Bankentürme. Als Vorbild dient das Gelände des Rieterparks.",
+            "note": "Der Weg der Reisenden führte von hier hinunter zur Reptilienbucht und weiter zur Gruft.",
+            "location": "Vorschlag",
+            "state": "Rekonstruktion 2556",
+            "source": "MX 8",
+            "related": [
+                "02",
+                "07"
+            ]
+        },
+        {
+            "id": "11",
+            "title": "Destille",
+            "short": "Destille",
+            "region": "city",
+            "anchors": [
+                [
+                    614,
+                    43
+                ]
+            ],
+            "minZoom": 15,
+            "zoom": 16,
+            "body": "Östlich der Limmat ragt zwischen den Mauern ein kupferner Kessel hervor. Er deutet auf eine der alten Brennereien hin.",
+            "note": "In Züri wurde 2516 Schnaps gebrannt. Das Haus auf der Karte steht beispielhaft für die Destillen.",
+            "location": "Vorschlag",
+            "state": "Rekonstruktion 2556",
+            "source": "MX 8",
+            "related": [
+                "03"
+            ]
+        },
+        {
+            "id": "12",
+            "title": "Kirchtürme ohne Dach",
+            "short": "Kirchtürme",
+            "region": "city",
+            "anchors": [
+                [
+                    741,
+                    361
+                ]
+            ],
+            "minZoom": 15,
+            "zoom": 16,
+            "body": "Am bewaldeten Ufer stehen noch einzelne Türme. Zwischen den offenen Mauerkronen wächst Gestrüpp.",
+            "note": "Die Kirchtürme säumten schon 2516 den See. Von den großen Kirchen der Altstadt blieben nur Schutthügel.",
+            "location": "Vorschlag",
+            "state": "Rekonstruktion 2556",
+            "source": "MX 8",
+            "related": [
+                "03",
+                "13"
+            ]
+        },
+        {
+            "id": "13",
+            "title": "Begrabene Villen",
+            "short": "Villen",
+            "region": "city",
+            "anchors": [
+                [
+                    781,
+                    251
+                ]
+            ],
+            "minZoom": 15,
+            "zoom": 16,
+            "body": "An den Uferhängen ragen Kamine und Mauerstücke aus flachen Erdbuckeln. Gestürzte Bäume verdecken die Zugänge.",
+            "note": "Unter dem abgerutschten Erdreich lagen einst die Villen am See.",
+            "location": "Vorschlag",
+            "state": "Rekonstruktion 2556",
+            "source": "MX 8",
+            "related": [
+                "12"
+            ]
+        },
+        {
+            "id": "14",
+            "title": "Dorf am Nordufer",
+            "short": "Dorf am Nordufer",
+            "region": "village",
+            "anchors": [
+                [
+                    629,
+                    212
+                ]
+            ],
+            "minZoom": 13,
+            "zoom": 15,
+            "body": "Etwa vier Kilometer südöstlich von Züri zieht sich eine einzige Straße durch die schiefen Hütten. Sie führt weiter nach Norden.",
+            "note": "Das Fischerdorf hatte 2516 keinen überlieferten Namen. Fadehäx hieß der Gasthof an der Straße.",
+            "location": "Vorschlag",
+            "state": "Rekonstruktion 2556",
+            "source": "MX 8",
+            "related": [
+                "25",
+                "26"
+            ]
+        },
+        {
+            "id": "15",
+            "title": "Tempel des schlafenden Königs",
+            "short": "Tempel",
+            "region": "temple",
+            "anchors": [
+                [
+                    274,
+                    192
+                ]
+            ],
+            "minZoom": 13,
+            "zoom": 15,
+            "body": "Zwischen See und Sihltal umschließt eine Mauer den Krater einer Villa. Im Osten führt ein schmales Tor ins Gelände.",
+            "note": "Unter der Villa lag der Bunker Claude de Broglies. Eine Explosion zerstörte 2516 das Anwesen.",
+            "location": "Vorschlag",
+            "state": "Rekonstruktion 2556",
+            "source": "MX 8",
+            "related": [
+                "18",
+                "19",
+                "20",
+                "21",
+                "22",
+                "23",
+                "24"
+            ]
+        },
+        {
+            "id": "16",
+            "title": "Felsformation mit Schlachtfeld",
+            "short": "Schlachtfeld",
+            "region": "lake",
+            "anchors": [
+                [
+                    665,
+                    429
+                ]
+            ],
+            "minZoom": 13,
+            "zoom": 15,
+            "body": "Der Fels fällt auf einer Seite steil ab. Auf der anderen zieht sich Sand bis zum Kamm. Dahinter liegen verwitterte Metallreste.",
+            "note": "An der Karawanenstraße zeugten 2516 verstreute Waffen und Rüstungen von einem Kampf.",
+            "location": "Vorschlag",
+            "state": "Rekonstruktion 2556",
+            "source": "MX 8",
+            "related": [
+                "17",
+                "14"
+            ]
+        },
+        {
+            "id": "17",
+            "title": "Bleimine und Steppe",
+            "short": "Bleimine",
+            "region": "lake",
+            "anchors": [
+                [
+                    788,
+                    409
+                ]
+            ],
+            "minZoom": 13,
+            "zoom": 15,
+            "body": "Im Südosten geht der Uferwald in sandiges Grasland über. Am Rand der Steppe öffnet sich der Eingang zur Mine.",
+            "note": "Die Reise wird in Tagesritten beschrieben. Die Lage der Mine in der Linthebene ist eine Annäherung.",
+            "location": "Vorschlag",
+            "state": "Rekonstruktion 2556",
+            "source": "MX 8",
+            "related": [
+                "16",
+                "06"
+            ]
+        },
+        {
+            "id": "18",
+            "title": "Krater der Villa",
+            "short": "Krater",
+            "region": "temple",
+            "anchors": [
+                [
+                    233,
+                    263
+                ]
+            ],
+            "minZoom": 15,
+            "zoom": 16,
+            "body": "Innerhalb der Mauer fällt das Gelände steil ab. Stufen und Mauerreste enden am bewachsenen Kraterrand.",
+            "note": "Hier stand eine dreistöckige Villa mit einem Bunker im Keller. Die Sprengung von 2516 ließ die Außenmauer stehen.",
+            "location": "Vorschlag",
+            "state": "Rekonstruktion 2556",
+            "source": "MX 8",
+            "related": [
+                "15",
+                "21"
+            ]
+        },
+        {
+            "id": "19",
+            "title": "Moor",
+            "short": "Moor",
+            "region": "temple",
+            "anchors": [
+                [
+                    481,
+                    310
+                ]
+            ],
+            "minZoom": 15,
+            "zoom": 16,
+            "body": "Ein bläulicher Dunst liegt über den Wasserflächen zwischen Waldrand und Gittertor. Der Pfad quert das Moor von Osten.",
+            "note": "Die Reisenden kamen vom See über die Knüppelbrücke und durch das Moor zum Tempel.",
+            "location": "Vorschlag",
+            "state": "Rekonstruktion 2556",
+            "source": "MX 8",
+            "related": [
+                "15",
+                "23"
+            ]
+        },
+        {
+            "id": "20",
+            "title": "Hütte an der Felswand",
+            "short": "Hütte",
+            "region": "temple",
+            "anchors": [
+                [
+                    541,
+                    76
+                ]
+            ],
+            "minZoom": 15,
+            "zoom": 16,
+            "body": "Etwa 50 Meter rechts vom Weg zum Tempel liegen unter Nadelbäumen Bretter und Reste eines Schilfdachs.",
+            "note": "Die Hütte an der Felswand ist für 2516 beschrieben. Wie viel davon erhalten blieb, ist offen.",
+            "location": "Vorschlag",
+            "state": "Rekonstruktion 2556",
+            "source": "MX 8",
+            "related": [
+                "19",
+                "15"
+            ]
+        },
+        {
+            "id": "21",
+            "title": "Abgrund",
+            "short": "Abgrund",
+            "region": "temple",
+            "anchors": [
+                [
+                    67,
+                    254
+                ]
+            ],
+            "minZoom": 15,
+            "zoom": 16,
+            "body": "Hinter der Westmauer bleiben nur rund 40 Zentimeter bis zum Rand. Die Felswand stürzt mindestens 40 Meter ins Sihltal ab.",
+            "note": "Die schmale Kante ließ schon 2516 keinen Weg um die Rückseite der Villa zu.",
+            "location": "Vorschlag",
+            "state": "Rekonstruktion 2556",
+            "source": "MX 8",
+            "related": [
+                "15"
+            ]
+        },
+        {
+            "id": "22",
+            "title": "Windbruch",
+            "short": "Windbruch",
+            "region": "temple",
+            "anchors": [
+                [
+                    346,
+                    425
+                ]
+            ],
+            "minZoom": 15,
+            "zoom": 16,
+            "body": "Südlich des Tempels unterbricht ein rund 100 Meter breiter Streifen aus umgestürzten Bäumen, Felsen und Dornbüschen den Wald.",
+            "note": "Der Weg führte durch den Windbruch zum Schilfsumpf. Der junge Bewuchs ist eine zeichnerische Annahme.",
+            "location": "Vorschlag",
+            "state": "Rekonstruktion 2556",
+            "source": "MX 8",
+            "related": [
+                "24",
+                "15"
+            ]
+        },
+        {
+            "id": "23",
+            "title": "Steinerner Schläfer",
+            "short": "Steinerner Schläfer",
+            "region": "temple",
+            "anchors": [
+                [
+                    633,
+                    209
+                ]
+            ],
+            "minZoom": 15,
+            "zoom": 16,
+            "body": "Das bemooste Standbild ist drei Meter hoch. Nur der lächelnde Kopf mit den geschlossenen Augen ist ausgearbeitet.",
+            "note": "Vom westlichen Ufer aus erreichten die Reisenden zuerst die Statue und dann die Knüppelbrücke über dem Bach.",
+            "location": "Vorschlag",
+            "state": "Rekonstruktion 2556",
+            "source": "MX 8",
+            "related": [
+                "19",
+                "15"
+            ]
+        },
+        {
+            "id": "24",
+            "title": "Schilfsumpf und Lichtung",
+            "short": "Schilfsumpf",
+            "region": "temple",
+            "anchors": [
+                [
+                    662,
+                    488
+                ]
+            ],
+            "minZoom": 15,
+            "zoom": 16,
+            "body": "Einen Kilometer südlich des Tempels geht zwei Meter hohes Schilf in eine Lichtung mit gelben und blauen Insektenfängern über.",
+            "note": "Nach dem Umweg durch das hohe Gras wandten sich die Reisenden wieder nordwärts nach Züri.",
+            "location": "Vorschlag",
+            "state": "Rekonstruktion 2556",
+            "source": "MX 8",
+            "related": [
+                "22",
+                "10"
+            ]
+        },
+        {
+            "id": "25",
+            "title": "Gasthof Fadehäx",
+            "short": "Fadehäx",
+            "region": "village",
+            "anchors": [
+                [
+                    369,
+                    218
+                ]
+            ],
+            "minZoom": 14,
+            "zoom": 16,
+            "body": "Drei Stufen führen auf die Veranda des größten Holzhauses im Dorf. Neben der Schwingtür stehen Anbindebalken und Stall.",
+            "note": "Freni führte 2516 die Fadehäx. Der heutige Zustand der Bauteile ist rekonstruiert.",
+            "location": "Vorschlag",
+            "state": "Rekonstruktion 2556",
+            "source": "MX 8",
+            "related": [
+                "14",
+                "26"
+            ]
+        },
+        {
+            "id": "26",
+            "title": "Landungssteg",
+            "short": "Landungssteg",
+            "region": "village",
+            "anchors": [
+                [
+                    263,
+                    474
+                ]
+            ],
+            "minZoom": 14,
+            "zoom": 16,
+            "body": "Unterhalb der Hütten führt ein Holzsteg in den Zürisee. Gegenüber beginnt der bewaldete Weg zum Tempel.",
+            "note": "Hier begann 2516 die nächtliche Überfahrt. Das Boot erreichte das Westufer unterhalb des Standbilds.",
+            "location": "Vorschlag",
+            "state": "Rekonstruktion 2556",
+            "source": "MX 8",
+            "related": [
+                "25",
+                "14"
+            ]
+        }
+    ],
+    "routes": [
+        {
+            "id": "caravan",
+            "title": "Karawanenstraße",
+            "body": "Vom Schlachtfeld in der Steppe führt die Straße am Ostufer zum Fischerdorf. Hinter den Hütten zieht sie weiter nach Norden.",
+            "note": "Ein Besuch der Bleimine ist nicht belegt. Der Verlauf zwischen den beschriebenen Stationen ist angenähert.",
+            "related": [
+                "16",
+                "14"
+            ],
+            "source": "MX 8 · Mai 2516",
+            "state": "Verlauf angenähert"
+        },
+        {
+            "id": "boat",
+            "title": "Nächtliche Überfahrt",
+            "body": "Am Steg unterhalb der Fadehäx legt das Boot ab. Die Fahrt führt nach Westen bis zum Wald am anderen Ufer.",
+            "note": "Dort geht es zu Fuß weiter zum steinernen Schläfer. Die genaue Fahrspur auf dem Wasser ist frei ergänzt.",
+            "related": [
+                "26",
+                "23"
+            ],
+            "source": "MX 8 · Mai 2516",
+            "state": "Verlauf angenähert"
+        },
+        {
+            "id": "foot",
+            "title": "Fußweg zur Gruft",
+            "body": "Vom Schläfer führt der Weg über die Knüppelbrücke durchs Moor zum Tempel und südwärts über Windbruch und Schilfsumpf.",
+            "note": "Erst dann geht es nach Norden über Aussichtshügel und Reptilienbucht zur Gruft. Die Pfade sind angenähert.",
+            "related": [
+                "23",
+                "19",
+                "15",
+                "22",
+                "24",
+                "10",
+                "07",
+                "01"
+            ],
+            "source": "MX 8 · Mai 2516",
+            "state": "Verlauf angenähert"
+        }
+    ],
+    "stations": [
+        {
+            "title": "Tresortor",
+            "x": 14,
+            "body": "Eine rund zwei Meter dicke Stahltür von der Größe eines Garagentors versperrt den Eingang."
+        },
+        {
+            "title": "Schleuse",
+            "x": 31,
+            "body": "Hinter dem ersten Tor liegt ein kurzer Vorraum. Erst die zweite Stahltür öffnet den Zugang ins Innere."
+        },
+        {
+            "title": "Marmorgänge",
+            "x": 50,
+            "body": "Fackeln erhellten 2516 die Gewölbe. Das Licht spiegelte sich auf dem polierten Marmor der Gänge."
+        },
+        {
+            "title": "Goldsaal",
+            "x": 81,
+            "body": "Im Saal lagen Goldbarren in bis zu zehn Meter hohen Stapeln. Wie viel Gold 2556 noch hier liegt, ist offen."
+        }
+    ]
+}

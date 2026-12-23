@@ -42,13 +42,13 @@ Für die Freigabe müssen die Zuordnung und der Anker passen. Der Server filtert
 
 | Ab Zoom | Ort | Einordnung und Beleg |
 | --- | --- | --- |
-| 7 | [Züri](https://de.maddraxikon.com/index.php?title=Z%C3%BCri&oldid=124614) | Bewohnte Ruinenstadt. MX 8 beschreibt 2516 die gesamte Stadt als Ruinen, in denen Menschen leben. Wie bei Paleemo bestimmt der letzte belegte Bauzustand das Zeichen. Der Handel der Nüsslis steht im Ortsblatt. Die Zahl von 200 Einwohnern gilt für 2112. |
+| 7 | [Züri](https://de.maddraxikon.com/index.php?title=Z%C3%BCri&oldid=124614) | Ruinenstadt. MX 8 beschreibt Bewohner im Jahr 2516. Die Besiedlung Ende 2556 bleibt offen. „Züri erkunden“ öffnet die [Karte am Eingang zur Gruft](maddraxiversum-zueri.md). |
 | 8 | [Baasel](https://de.maddraxikon.com/index.php?title=Baasel&oldid=107347) | Ruinenstadt an der Grenze zu Doyzland. MX 24 belegt Laborräume unter dem Stadtrand. |
 | 8 | [Geneeva](https://de.maddraxikon.com/index.php?title=Geneeva&oldid=124156) | Stadt am Kleinen Meer. Die Evakuierung im Februar 2546 betrifft das Dorf [Poorta](https://de.maddraxikon.com/index.php?title=Poorta&oldid=119235) auf dem ehemaligen Flughafengelände. |
-| 12 | [Bunker de Broglies](https://de.maddraxikon.com/index.php?title=Broglianer-Tempel&oldid=124530) | Früherer Standort unter der 2516 zerstörten Villa. Der Kartenpunkt übernimmt das geschätzte Ziel der [Bootsfahrt in MX 8](plans/reiserouten/1-Euree.md) bei 47,31° N und 8,55° O mit etwa 6 km Spielraum. |
+| 12 | [Bunker de Broglies](https://de.maddraxikon.com/index.php?title=Broglianer-Tempel&oldid=124530) | Unter der 2516 zerstörten Villa. Der Marker folgt der Tempelruine 15 bei 47,3338° N, 8,5298° O. Die [frühere Schätzung](plans/reiserouten/1-Euree.md) lag bei 47,31° N und 8,55° O mit etwa 6 km Spielraum. |
 | 12 | [Schutzraum Russin](https://de.maddraxikon.com/index.php?title=Barrage_de_Verbois&oldid=124529) | MX 368 verortet ihn beim Rathaus. Als Näherung dienen die Koordinaten von [Russin](https://de.maddraxikon.com/index.php?title=Russin&oldid=118198). Die Position des Kraftwerks liegt weiter östlich. |
 
-Die drei Stadtpositionen stammen aus den jeweiligen Ortsartikeln. Für die beiden Schutzorte gibt es keinen Beleg für eine 2556 ansässige Techno-Gemeinschaft. Die [Goldene Gruft](https://de.maddraxikon.com/index.php?title=Goldene_Gruft&oldid=124531) ist der bewohnte Tresor der Nationalbank und gehört zum Ortsblatt von Züri.
+Die drei Stadtpositionen stammen aus den jeweiligen Ortsartikeln. Für die beiden Schutzorte gibt es keinen Beleg für eine 2556 ansässige Techno-Gemeinschaft. Die [Goldene Gruft](https://de.maddraxikon.com/index.php?title=Goldene_Gruft&oldid=124531) gehört zum Ortsblatt von Züri. Im Mai 2516 bewohnte die Nüssli-Sippe den früheren Tresor der Nationalbank.
 
 ### Rund um das Kleine Meer
 

@@ -1,6 +1,6 @@
 import L from 'leaflet';
 import http from './http/client';
-import { positionZoom } from './maddraxiversum-millan-bounds';
+import { atlasAt, atlasUrl, positionZoom } from './maddraxiversum-millan-bounds';
 import '../css/maddraxiversum-feedback.css';
 
 function coordinates({ lat, lng }) {
@@ -18,11 +18,11 @@ export function feedbackPosition(root, maxZoom) {
     const lat = Number(data.lat);
     const lng = Number(data.lng);
     const zoom = Number(data.zoom);
-    const limit = root.dataset.millanUrl ? positionZoom({ lat, lng }, zoom) : maxZoom;
+    const fog = !root.dataset.worldTileUrl || ![false, '0', 'false'].includes(data.fog);
+    const limit = atlasUrl(root, atlasAt({ lat, lng }), fog) ? positionZoom({ lat, lng }, zoom) : maxZoom;
     if (!(Math.abs(lat) <= 90 && Math.abs(lng) <= 180 && Number.isInteger(zoom) && zoom >= 0 && zoom <= limit)) {
         return null;
     }
-    const fog = !root.dataset.worldTileUrl || ![false, '0', 'false'].includes(data.fog);
     return { lat, lng, zoom, fog };
 }
 

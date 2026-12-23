@@ -1,7 +1,7 @@
 import { afterEach, expect, it, vi } from 'vitest';
 import L from 'leaflet';
 import { mountMaddraxiversum } from '../../resources/js/maddraxiversum';
-import { mountMillan } from '../../resources/js/maddraxiversum-millan';
+import { mountAtlas } from '../../resources/js/maddraxiversum-millan';
 import { camera, cameraLimits, pixels, positionZoom } from '../../resources/js/maddraxiversum-millan-bounds';
 import { feedbackPosition } from '../../resources/js/maddraxiversum-feedback';
 import { purchaseViewport } from '../../resources/js/maddraxiversum-countries';
@@ -44,7 +44,7 @@ function mount() {
     prepareMap();
     controller = new AbortController();
     map = L.map(root, { zoomAnimation: false, minZoom: 0, maxZoom: 12 }).setView(center, 12);
-    return mountMillan(root, map, L.control.scale().addTo(map), controller.signal);
+    return mountAtlas(root, map, L.control.scale().addTo(map), controller.signal);
 }
 
 afterEach(() => {
