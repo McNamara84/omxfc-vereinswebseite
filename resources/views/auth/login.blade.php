@@ -64,7 +64,7 @@
                     </div>
 
                     <div class="mt-4">
-                        <x-checkbox label="Angemeldet bleiben" id="remember_me" name="remember" data-testid="login-remember" />
+                        <x-checkbox label="Angemeldet bleiben" id="remember_me" name="remember" error-field="remember" data-testid="login-remember" />
                     </div>
                     <button class="mx-cta" type="submit" data-testid="login-submit">Anmelden</button>
                 </form>

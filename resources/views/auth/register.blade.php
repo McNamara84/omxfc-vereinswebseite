@@ -66,7 +66,7 @@
 
             @if (Laravel\Jetstream\Jetstream::hasTermsAndPrivacyPolicyFeature())
                 <div class="mt-4">
-                    <x-checkbox name="terms" id="terms" required data-testid="register-terms">
+                    <x-checkbox name="terms" id="terms" error-field="terms" required data-testid="register-terms">
                         <x-slot:label>
                             {!! __('Ich stimme den :terms_of_service und der :privacy_policy zu.', [
                                     'terms_of_service' => '<a target="_blank" rel="noopener noreferrer" href="'.route('terms.show').'" class="underline text-base-content/70 hover:text-base-content" onclick="event.stopPropagation()">'.__('Nutzungsbedingungen').'</a>',
