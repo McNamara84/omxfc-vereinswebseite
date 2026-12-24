@@ -216,6 +216,32 @@ test('authorized roles cannot update newsletter archive entry with duplicate top
     $response->assertSessionHasErrors(['topics.1.key']);
 })->with([['Admin'], ['Vorstand']]);
 
+test('newsletter archive edit form shows why an update was rejected', function (): void {
+    Storage::fake('public');
+    Storage::disk('public')->put('newsletter-images/bestand.jpg', 'bestand');
+    $admin = $this->actingMember('Admin');
+    $ausgabe = NewsletterAusgabe::factory()->create(['subject' => 'Unverändert', 'topics' => [['key' => 'topic-1', 'title' => 'Alt', 'content' => 'Alttext', 'images' => ['newsletter-images/bestand.jpg']]]]);
+    $editUrl = route('newsletter.archiv.admin.edit', $ausgabe);
+    $tooLarge = UploadedFile::fake()->image('gross.jpg', 100, 100)->size(NewsletterImageService::MAX_FILE_SIZE_KB + 1);
+    $this->actingAs($admin)->get($editUrl)->assertOk()
+        ->assertSee('mit jeweils höchstens 2 MB')
+        ->assertDontSee('Die Änderungen wurden nicht gespeichert.');
+    $response = $this->actingAs($admin)->from($editUrl)->followingRedirects()->put(route('newsletter.archiv.admin.update', $ausgabe), ['subject' => 'Neu', 'slug' => 'neu', 'topics' => [
+        ['key' => 'topic-1', 'title' => '', 'content' => 'Neutext', 'images' => [$tooLarge]],
+        ['key' => 'topic-2', 'title' => 'Zweites', 'content' => ''],
+    ]]);
+    $response->assertOk()
+        ->assertSee('Die Änderungen wurden nicht gespeichert.')
+        ->assertSee('Bitte wähle mindestens eine Zielgruppe aus.')
+        ->assertSee('Thema 1: Bitte gib einen Titel ein.')
+        ->assertSee('Thema 1, Bild 1: Das Bild ist größer als 2 MB.')
+        ->assertSee('Thema 2: Bitte gib einen Text ein.')
+        ->assertSee('Neutext')
+        ->assertSee('bestand.jpg');
+    expect($ausgabe->fresh()->subject)->toBe('Unverändert')
+        ->and(Storage::disk('public')->allFiles(NewsletterImageService::STORAGE_PATH))->toBe(['newsletter-images/bestand.jpg']);
+});
+
 test('navigation builder places newsletter archive only in authenticated verein section', function (): void {
     $mitglied = $this->createUserWithRole('Mitglied');
     $builder = app(NavigationBuilder::class);

@@ -72,6 +72,13 @@ class NewsletterArchivAdminController extends Controller
             'topics.*.remove_images.*' => ['string'],
             'topics.*.images' => ['nullable', 'array'],
             'topics.*.images.*' => ['image', 'mimes:jpg,jpeg,png,gif,webp', 'max:'.NewsletterImageService::MAX_FILE_SIZE_KB],
+        ], [
+            'slug.required' => 'Bitte gib einen Slug ein.',
+            'slug.max' => 'Der Slug darf höchstens :max Zeichen lang sein.',
+            'recipient_roles.required' => 'Bitte wähle mindestens eine Zielgruppe aus.',
+            'recipient_roles.*.in' => 'Mindestens eine ausgewählte Zielgruppe ist ungültig.',
+            'sent_at.date' => 'Bitte gib ein gültiges Versanddatum ein.',
+            ...NewsletterTopics::validationMessages(),
         ]);
 
         try {

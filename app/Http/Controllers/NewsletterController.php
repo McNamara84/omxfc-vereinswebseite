@@ -52,6 +52,10 @@ class NewsletterController extends Controller
             'topics.*.content' => ['required', 'string'],
             'topics.*.images' => ['nullable', 'array'],
             'topics.*.images.*' => ['image', 'mimes:jpg,jpeg,png,gif,webp', 'max:'.NewsletterImageService::MAX_FILE_SIZE_KB],
+        ], [
+            'roles.required' => 'Bitte wähle mindestens eine Zielgruppe aus.',
+            'roles.*.in' => 'Mindestens eine ausgewählte Zielgruppe ist ungültig.',
+            ...NewsletterTopics::validationMessages(),
         ]);
 
         $membersTeam = Team::membersTeam();

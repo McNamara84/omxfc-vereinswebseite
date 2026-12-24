@@ -2,6 +2,7 @@
 
 namespace App\Support;
 
+use App\Services\NewsletterImageService;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Str;
@@ -137,6 +138,33 @@ final class NewsletterTopics
         }
 
         return $topics;
+    }
+
+    /**
+     * Errors are listed above the form, so every topic message names its topic.
+     *
+     * @return array<string, string>
+     */
+    public static function validationMessages(): array
+    {
+        $maxImageSizeInMb = intdiv(NewsletterImageService::MAX_FILE_SIZE_KB, 1024);
+        $invalidImage = 'Thema :position, Bild :second-position: Es werden nur Bilder im Format JPG, PNG, GIF oder WebP unterstützt.';
+        $invalidTopic = 'Thema :position konnte nicht eindeutig zugeordnet werden. Bitte lade die Seite neu.';
+
+        return [
+            'subject.required' => 'Bitte gib einen Betreff ein.',
+            'subject.max' => 'Der Betreff darf höchstens :max Zeichen lang sein.',
+            'topics.required' => 'Bitte füge mindestens ein Thema hinzu.',
+            'topics.*.key.required' => $invalidTopic,
+            'topics.*.key.distinct' => $invalidTopic,
+            'topics.*.title.required' => 'Thema :position: Bitte gib einen Titel ein.',
+            'topics.*.title.max' => 'Thema :position: Der Titel darf höchstens :max Zeichen lang sein.',
+            'topics.*.content.required' => 'Thema :position: Bitte gib einen Text ein.',
+            'topics.*.images.*.uploaded' => 'Thema :position, Bild :second-position: Das Bild konnte nicht hochgeladen werden.',
+            'topics.*.images.*.image' => $invalidImage,
+            'topics.*.images.*.mimes' => $invalidImage,
+            'topics.*.images.*.max' => "Thema :position, Bild :second-position: Das Bild ist größer als {$maxImageSizeInMb} MB.",
+        ];
     }
 
     private static function legacyKey(int $index): string
