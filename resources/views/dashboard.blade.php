@@ -3,7 +3,7 @@
         <div class="space-y-6">
             <header class="flex flex-col gap-3 border-b border-base-content/10 pb-5 sm:flex-row sm:items-end sm:justify-between">
                 <div>
-                    <p class="text-xs font-semibold uppercase tracking-[0.2em] text-primary/75">Community Hub</p>
+                    <p class="text-xs font-semibold uppercase tracking-[0.2em] text-primary">Community Hub</p>
                     <h1 class="mt-1 font-display text-3xl font-semibold tracking-tight text-base-content sm:text-4xl">{{ $dashboardGreeting }}</h1>
                     <p class="mt-1 text-sm text-base-content/75">{{ $dashboardDescription }}</p>
                 </div>

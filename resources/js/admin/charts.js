@@ -33,10 +33,9 @@ const dayNames = ['Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Sa
 const hours = Array.from({ length: 24 }, (_, i) => String(i).padStart(2, '0') + ':00');
 
 function getAxisColors() {
-    const isDarkMode = document.documentElement.dataset.theme === 'coffee';
     return {
-        axisColor: isDarkMode ? 'oklch(0.85 0 0)' : 'oklch(0.4 0 0)',
-        gridColor: isDarkMode ? 'oklch(0.3 0 0 / 0.3)' : 'oklch(0.7 0 0 / 0.3)',
+        axisColor: '#c5c0b6',
+        gridColor: '#46433e',
     };
 }
 

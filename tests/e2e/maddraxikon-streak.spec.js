@@ -67,15 +67,11 @@ test('Korrekturen zeigen Tagesanspruch und tatsächlichen Baxx-Abzug', async ({ 
     await expect(detail).toContainText('4 Baxx');
 });
 
-test('Dark Mode und reduzierte Bewegung behalten lesbare Zustände', async ({ page }, testInfo) => {
+test('Die Serie bleibt bei reduzierter Bewegung gut lesbar', async ({ page }, testInfo) => {
     await page.emulateMedia({ colorScheme: 'dark', reducedMotion: 'reduce' });
-    await page.addInitScript(() => {
-        localStorage.setItem('mary-theme', JSON.stringify('coffee'));
-        localStorage.setItem('omxfc-theme-explicit', '1');
-    });
     await page.setViewportSize({ width: 375, height: 900 });
     await login(page, 'active');
-    await expect(page.locator('html')).toHaveAttribute('data-theme', 'coffee');
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'einschlag');
     const card = page.getByTestId('maddraxikon-streak');
     await expect(card).toContainText('+5 Bonus-Baxx');
     const scan = await new AxeBuilder({ page }).include('[data-testid="maddraxikon-streak"]').analyze();

@@ -6,28 +6,18 @@ afterEach(() => {
   vi.restoreAllMocks();
 });
 
-async function loadApp(matches, { existingAlpine, bodyHtml = '' } = {}) {
+async function loadApp({ existingAlpine } = {}) {
   vi.resetModules();
   window.localStorage.clear();
-  document.body.innerHTML = bodyHtml;
+  document.body.innerHTML = '';
   document.documentElement.className = '';
-  document.documentElement.dataset.theme = '';
+  document.documentElement.dataset.theme = 'einschlag';
   // Preserve the original descriptors even when bootstrap creates these globals.
-  for (const name of ['L', 'Alpine', '__omxfcPrefersDark', '__omxfcApplyStoredTheme']) {
+  for (const name of ['L', 'Alpine']) {
     vi.stubGlobal(name, undefined);
     delete window[name];
   }
 
-  document.documentElement.classList.toggle('dark', matches);
-  document.documentElement.dataset.theme = matches ? 'coffee' : 'caramellatte';
-
-  let handler;
-  vi.stubGlobal('matchMedia', vi.fn().mockReturnValue({
-    matches,
-    addEventListener: (event, cb) => {
-      if (event === 'change') handler = cb;
-    },
-  }));
   vi.doMock('../../resources/js/bootstrap.js', () => ({}));
   vi.doMock('../../resources/js/features/index.js', () => ({}));
   vi.doMock('../../resources/js/alpine/char-editor.js', () => ({}));
@@ -58,7 +48,6 @@ async function loadApp(matches, { existingAlpine, bodyHtml = '' } = {}) {
 
   await import('../../resources/js/app.js');
   return {
-    handler,
     mockAlpine,
     plugins: {
       anchorPlugin,
@@ -70,31 +59,8 @@ async function loadApp(matches, { existingAlpine, bodyHtml = '' } = {}) {
 }
 
 describe('app module', () => {
-  test('restores explicit light theme and ignores unrelated storage changes', async () => {
-    const { handler } = await loadApp(true);
-    window.localStorage.setItem('mary-theme', JSON.stringify('caramellatte'));
-    window.localStorage.setItem('omxfc-theme-explicit', '1');
-    window.__omxfcApplyStoredTheme();
-    handler({ matches: true });
-    expect(document.documentElement.dataset.theme).toBe('caramellatte');
-    window.dispatchEvent(new StorageEvent('storage', { key: 'unrelated' }));
-    expect(document.documentElement.dataset.theme).toBe('caramellatte');
-  });
-
-  test('falls back to system preference on malformed storage and events without matches', async () => {
-    const { handler } = await loadApp(true);
-    window.localStorage.setItem('mary-theme', '{broken');
-    window.__omxfcApplyStoredTheme();
-    handler({});
-    expect(document.documentElement.dataset.theme).toBe('coffee');
-    vi.spyOn(Storage.prototype, 'getItem').mockImplementation(() => { throw new Error('denied'); });
-    window.__omxfcApplyStoredTheme();
-    handler({ matches: false });
-    expect(document.documentElement.dataset.theme).toBe('caramellatte');
-  });
-
   test('bridges object and array Livewire toast payloads to maryUI', async () => {
-    await loadApp(false);
+    await loadApp();
     const callbacks = [];
     vi.stubGlobal('Livewire', { hook: vi.fn(), on: vi.fn((name, callback) => callbacks.push(callback)) });
     vi.stubGlobal('toast', vi.fn());
@@ -109,121 +75,13 @@ describe('app module', () => {
     expect(() => toast({})).not.toThrow();
     delete window.Livewire;
   });
-  test('applies dark class based on preference', async () => {
-    const { handler } = await loadApp(true);
-    expect(document.documentElement.classList.contains('dark')).toBe(true);
-    expect(document.documentElement.dataset.theme).toBe('coffee');
-    handler({ matches: false });
-    expect(document.documentElement.classList.contains('dark')).toBe(false);
-    expect(document.documentElement.dataset.theme).toBe('caramellatte');
-  });
-
-  test('adds dark class when preference changes to dark', async () => {
-    const { handler } = await loadApp(false);
-    expect(document.documentElement.classList.contains('dark')).toBe(false);
-    expect(document.documentElement.dataset.theme).toBe('caramellatte');
-    handler({ matches: true });
-    expect(document.documentElement.classList.contains('dark')).toBe(true);
-    expect(document.documentElement.dataset.theme).toBe('coffee');
-  });
-
-  test('syncs theme toggle pressed state on initial load', async () => {
-    await loadApp(true, {
-      bodyHtml: '<button data-theme-toggle-trigger aria-pressed="false"></button>',
-    });
-
-    const trigger = document.querySelector('[data-theme-toggle-trigger]');
-    expect(trigger.getAttribute('aria-pressed')).toBe('true');
-    expect(trigger.getAttribute('aria-label')).toBe('Helles Design aktivieren');
-    expect(trigger.getAttribute('data-tip')).toBe('Helles Design aktivieren');
-  });
-
-  test('syncs theme toggle pressed state when system preference changes', async () => {
-    const { handler } = await loadApp(false, {
-      bodyHtml: '<button data-theme-toggle-trigger aria-pressed="false"></button>',
-    });
-
-    expect(document.querySelector('[data-theme-toggle-trigger]').getAttribute('aria-pressed')).toBe('false');
-
-    handler({ matches: true });
-
-    expect(document.documentElement.dataset.theme).toBe('coffee');
-    expect(document.querySelector('[data-theme-toggle-trigger]').getAttribute('aria-pressed')).toBe('true');
-  });
-
-  test('keeps maryUI internal state aligned with system preference changes', async () => {
-    const syncEvents = [];
-    window.addEventListener('omxfc-theme-sync', (event) => syncEvents.push(event.detail), { once: true });
-
-    const { handler } = await loadApp(false);
-    handler({ matches: true });
-
-    expect(syncEvents).toEqual([{ theme: 'coffee', class: 'dark' }]);
-  });
-
-  test('syncs theme toggle pressed state after storage theme updates', async () => {
-    await loadApp(false, {
-      bodyHtml: '<button data-theme-toggle-trigger aria-pressed="false"></button>',
-    });
-
-    window.localStorage.setItem('mary-theme', JSON.stringify('coffee'));
-    window.localStorage.setItem('mary-class', JSON.stringify('dark'));
-    window.localStorage.setItem('omxfc-theme-explicit', '1');
-
-    const event = new Event('storage');
-    Object.defineProperty(event, 'key', { value: 'mary-theme' });
-    window.dispatchEvent(event);
-
-    expect(document.documentElement.dataset.theme).toBe('coffee');
-    expect(document.documentElement.classList.contains('dark')).toBe(true);
-    expect(document.querySelector('[data-theme-toggle-trigger]').getAttribute('aria-pressed')).toBe('true');
-  });
-
-  test('syncs newly rendered theme toggles after livewire navigation', async () => {
-    await loadApp(false);
-
-    document.documentElement.dataset.theme = 'coffee';
-    document.documentElement.classList.add('dark');
-    document.body.innerHTML = '<button data-theme-toggle-trigger aria-pressed="false"></button>';
-    document.dispatchEvent(new Event('livewire:navigated'));
-
-    expect(document.querySelector('[data-theme-toggle-trigger]').getAttribute('aria-pressed')).toBe('true');
-  });
-
-  test('syncs the visible trigger when maryUI announces a theme change', async () => {
-    await loadApp(false, {
-      bodyHtml: '<button data-theme-toggle-trigger aria-pressed="false"></button>',
-    });
-
-    document.documentElement.dataset.theme = 'coffee';
-    document.documentElement.classList.add('dark');
-    window.dispatchEvent(new CustomEvent('theme-changed', { detail: 'coffee' }));
-
-    const trigger = document.querySelector('[data-theme-toggle-trigger]');
-    expect(trigger.getAttribute('aria-pressed')).toBe('true');
-    expect(trigger.getAttribute('aria-label')).toBe('Helles Design aktivieren');
-  });
-
-  test('does not register a second click writer beside maryUI', async () => {
-    await loadApp(false, {
-      bodyHtml: '<button data-theme-toggle-trigger aria-pressed="false"></button>',
-    });
-
-    document.querySelector('[data-theme-toggle-trigger]').click();
-
-    expect(document.documentElement.dataset.theme).toBe('caramellatte');
-    expect(document.documentElement.classList.contains('dark')).toBe(false);
-    expect(window.localStorage.getItem('mary-theme')).toBeNull();
-    expect(window.localStorage.getItem('mary-class')).toBeNull();
-  });
-
   test('does not load Leaflet on ordinary pages', async () => {
-    await loadApp(true);
+    await loadApp();
     expect(window.L).toBeUndefined();
   });
 
   test('registers all Alpine plugins required by the layout', async () => {
-    const { mockAlpine, plugins } = await loadApp(true);
+    const { mockAlpine, plugins } = await loadApp();
 
     expect(mockAlpine.plugin).toHaveBeenCalledTimes(4);
     expect(mockAlpine.plugin).toHaveBeenNthCalledWith(1, plugins.anchorPlugin);
@@ -240,7 +98,7 @@ describe('app module', () => {
       version: '3.15.4-livewire',
     };
 
-    const { mockAlpine } = await loadApp(true, { existingAlpine: livewireAlpine });
+    const { mockAlpine } = await loadApp({ existingAlpine: livewireAlpine });
 
     expect(mockAlpine.plugin).not.toHaveBeenCalled();
     expect(mockAlpine.start).not.toHaveBeenCalled();

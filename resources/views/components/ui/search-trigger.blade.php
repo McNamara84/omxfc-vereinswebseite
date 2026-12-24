@@ -1,4 +1,4 @@
-<button type="button" class="btn btn-ghost min-h-11 min-w-11 px-2"
+<button type="button" class="mx-search btn btn-ghost min-h-11 min-w-11 px-2"
     x-data x-on:click.stop="$dispatch('mary-search-open')" aria-label="Suche öffnen"
     data-testid="navigation-search-trigger" data-tour-key="navigation-search"
     aria-haspopup="dialog" aria-controls="navigation-search-dialog" aria-keyshortcuts="Control+K Meta+K">

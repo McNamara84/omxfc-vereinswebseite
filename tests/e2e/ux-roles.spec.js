@@ -78,12 +78,12 @@ test('UX guests: direct destinations, manual gallery, membership and search', as
     await page.goto('/');
     await expect(page.getByTestId('public-context')).toHaveCount(0);
     await expect(page.getByTestId('nav-sections').getByRole('link', { name: 'Termine', exact: true })).toBeVisible();
-    await expect(page.getByTestId('nav-sections').getByRole('link', { name: 'Spenden', exact: true })).toBeVisible();
+    await expect(page.getByRole('navigation', { name: 'Mehr vom Verein' }).getByRole('link', { name: 'Spenden', exact: true })).toBeVisible();
     await axe(page);
     await screenshot(page, 'gast-desktop');
     const gallery = page.getByTestId('home-gallery');
     const current = gallery.locator('[aria-live=polite]');
-    const initial = await current.innerText();
+    const initial = await current.textContent();
     await gallery.getByRole('button', { name: 'Nächstes Bild' }).click();
     await expect(current).not.toHaveText(initial);
     await gallery.getByRole('button', { name: 'Vorheriges Bild' }).click();
@@ -92,7 +92,7 @@ test('UX guests: direct destinations, manual gallery, membership and search', as
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto('/mitglied-werden');
     await expect(page.getByTestId('mitglied-submit')).toBeDisabled();
-    await expect(page.getByText('Bitte bestätige die Satzung, um deinen Antrag absenden zu können.')).toBeVisible();
+    await expect(page.getByText('Bestätige die Satzung, um fortzufahren.')).toBeVisible();
     await axe(page);
     await screenshot(page, 'gast-mitgliedsantrag', true);
     await page.goto('/');
@@ -102,16 +102,15 @@ test('UX guests: direct destinations, manual gallery, membership and search', as
     await expect(page.getByTestId('navigation-search-results').getByRole('link', { name: /Spenden/ })).toBeVisible();
 });
 
-test('UX member: breadcrumbs, dark mode and keyboard search', async ({ page }) => {
+test('UX member: breadcrumbs, fixed design and keyboard search', async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 1000 });
     await login(page, 'mitglied');
     await page.goto('/rezensionen');
     await expect(page.getByRole('navigation', { name: 'Brotkrumen' })).toContainText('Rezensionen');
-    await page.getByRole('button', { name: 'Dunkles Design aktivieren' }).click();
-    await expect(page.locator('html')).toHaveAttribute('data-theme', 'coffee');
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'einschlag');
     await page.getByRole('heading', { level: 1 }).click();
     await axe(page);
-    await screenshot(page, 'mitglied-dunkel');
+    await screenshot(page, 'mitglied-suche');
     await page.keyboard.press('Control+k');
     await expect(page.getByRole('dialog', { name: 'Seite oder Funktion suchen' })).toBeVisible();
     await page.keyboard.press('Escape');

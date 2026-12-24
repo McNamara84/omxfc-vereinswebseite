@@ -1,5 +1,12 @@
 import { test, expect } from './test-support.js';
 
+// WebKit updates scrollWidth after the viewport change has been reported.
+async function expectPageToFit(page, width, description) {
+    await expect.poll(() => page.evaluate(expected => innerWidth === expected
+        && document.documentElement.scrollWidth <= innerWidth, width),
+    { message: `${description} at ${width}px`, timeout: 2_000 }).toBe(true);
+}
+
 test('navigation and quick-action labels remain readable across responsive boundaries', async ({ page }) => {
     test.setTimeout(90_000);
     const widths = [320, 390, 480, 640, 768, 1023, 1024, 1279, 1280, 1536];
@@ -21,24 +28,24 @@ test('navigation and quick-action labels remain readable across responsive bound
         await expect(quick.getByRole('link')).toHaveCount(4);
         const labelsFit = await quick.locator('a > span').evaluateAll(labels => labels.every(label => label.scrollWidth <= label.clientWidth + 1));
         expect(labelsFit, `member labels at ${width}px`).toBe(true);
-        expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `member at ${width}px`).toBe(true);
+        await expectPageToFit(page, width, 'member');
     }
     await page.goto('/?ansicht=oeffentlich');
     for (const width of widths) {
         await page.setViewportSize({ width, height: 900 });
-        expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `public at ${width}px`).toBe(true);
+        await expectPageToFit(page, width, 'public');
     }
 });
 
 test('public pages retain a usable layout at narrow widths', async ({ page }) => {
     test.setTimeout(120_000);
     await page.setViewportSize({ width: 320, height: 812 });
-    for (const url of ['/', '/mitglied-werden', '/chronik', '/ehrenmitglieder', '/arbeitsgruppen', '/satzung', '/termine', '/spenden', '/changelog', '/impressum', '/datenschutz']) {
+    for (const url of ['/', '/verein', '/baxx', '/kontakt', '/mitglied-werden', '/mitglied-werden/erfolgreich', '/mitglied-werden/bestaetigt', '/chronik', '/ehrenmitglieder', '/arbeitsgruppen', '/satzung', '/termine', '/spenden', '/changelog', '/impressum', '/datenschutz']) {
         const response = await page.goto(url, { waitUntil: 'domcontentloaded' });
         expect(response.status(), url).toBeLessThan(400);
         await expect(page.locator('#main-content')).toBeVisible();
         await expect(page.getByRole('heading', { level: 1 })).toHaveCount(1);
-        expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), url).toBe(true);
+        await expectPageToFit(page, 320, url);
     }
 });
 
@@ -66,3 +73,35 @@ for (const role of ['admin', 'vorstand', 'kassenwart', 'mitglied']) {
         }
     });
 }
+
+test('Einschlag adapts to tablet, phone and desktop widths without clipping navigation or images', async ({ page }) => {
+    test.setTimeout(90_000);
+    const errors = [];
+    page.on('pageerror', error => errors.push(error.message));
+    for (const url of ['/', '/verein', '/baxx', '/kontakt', '/mitglied-werden']) {
+        await page.goto(url);
+        await page.evaluate(async () => {
+            await document.fonts.ready;
+            for (const image of document.images) {
+                image.loading = 'eager';
+            }
+        });
+        for (const width of [320, 390, 768, 1023, 1024, 1099, 1100, 1279, 1280, 1440]) {
+            await page.setViewportSize({ width, height: 844 });
+            await expectPageToFit(page, width, url);
+            if (url === '/mitglied-werden') {
+                const street = await page.locator('[name=strasse]').boundingBox();
+                const number = await page.locator('[name=hausnummer]').boundingBox();
+                if (width < 768) {
+                    expect(number.y).toBeGreaterThan(street.y);
+                } else {
+                    expect(street.width).toBeGreaterThan(number.width);
+                }
+            }
+        }
+        await expect.poll(() => page.evaluate(() => [...document.querySelectorAll('main img, header img')]
+            .filter(image => !image.naturalWidth).map(image => image.src))).toEqual([]);
+        await expect(page.getByRole('heading', { level: 1 })).toHaveCount(1);
+    }
+    expect(errors).toEqual([]);
+});

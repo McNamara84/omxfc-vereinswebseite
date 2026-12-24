@@ -2,17 +2,29 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Team;
 use App\Services\HomeStatisticsService;
+use App\Support\Navigation\NavigationContext;
 use Illuminate\Support\Facades\Storage;
 
 class PageController extends Controller
 {
-    public function home(HomeStatisticsService $statistics)
+    public function home(HomeStatisticsService $statistics, NavigationContext $navigation)
     {
         $homeContent = config('content.home');
 
         $statValues = $statistics->statistics();
-        $memberCount = $statValues['memberCount'];
+        $polls = $navigation->polls();
+        $pollLabel = $polls['showActivePollForGuest'] ? ($polls['activePollMenuLabel'] ?: 'Aktuelle Umfrage') : null;
+        $projectContacts = Team::query()
+            ->where('personal_team', false)
+            ->whereNotNull('email')
+            ->where('email', '!=', '')
+            ->whereIn('name', ['Maddraxikon', 'AG Maddraxikon', 'MAPDRAX', 'AG MAPDRAX'])
+            ->get(['id', 'name'])
+            ->mapWithKeys(fn (Team $team): array => [
+                strtoupper(str_replace('AG ', '', $team->name)) => route('arbeitsgruppen.kontakt', $team),
+            ]);
         $reviewCount = $statValues['reviewCount'];
 
         $homeDescription = sprintf(
@@ -21,12 +33,8 @@ class PageController extends Controller
         );
 
         $organizationUrl = config('app.url') ?? url('/');
-        $logoUrl = asset('images/omxfc-logo.png');
-        $sameAs = [
-            'https://www.facebook.com/mxikon',
-            'https://www.instagram.com/offizieller_maddrax_fanclub/',
-            'https://www.youtube.com/@mxikon',
-        ];
+        $logoUrl = asset('images/einschlag/omxfc-logo.png');
+        $sameAs = array_values(config('content.kontakt.social'));
 
         $structuredData = [
             '@context' => 'https://schema.org',
@@ -36,6 +44,9 @@ class PageController extends Controller
                     'name' => config('app.name', 'Offizieller MADDRAX Fanclub e. V.'),
                     'url' => $organizationUrl,
                     'logo' => $logoUrl,
+                    'alternateName' => 'OMXFC e. V.',
+                    'foundingDate' => '2023',
+                    'address' => ['@type' => 'PostalAddress', 'addressCountry' => 'DE'],
                     'sameAs' => $sameAs,
                 ],
                 [
@@ -65,12 +76,27 @@ class PageController extends Controller
 
         return view('pages.home', compact(
             'homeContent',
-            'memberCount',
-            'reviewCount',
+            'pollLabel',
+            'projectContacts',
             'statValues',
             'homeDescription',
             'structuredData'
         ));
+    }
+
+    public function verein(HomeStatisticsService $statistics)
+    {
+        return view('pages.verein', ['statValues' => $statistics->statistics()]);
+    }
+
+    public function baxx()
+    {
+        return view('pages.baxx');
+    }
+
+    public function kontakt()
+    {
+        return view('pages.kontakt', ['contact' => config('content.kontakt')]);
     }
 
     public function satzung()
@@ -103,9 +129,7 @@ class PageController extends Controller
 
     public function mitgliedWerden()
     {
-        return view('pages.mitglied_werden', [
-            'membershipPage' => config('content.mitglied_werden'),
-        ]);
+        return view('pages.mitglied_werden');
     }
 
     public function impressum()

@@ -102,7 +102,7 @@
 
             {{-- Antwortmöglichkeiten --}}
             <div data-testid="options-section">
-                <div class="flex items-center justify-between gap-4 mb-4">
+                <div class="flex flex-wrap items-center justify-between gap-4 mb-4">
                     <h2 class="text-lg font-semibold">Antwortmöglichkeiten (max. 13)</h2>
                     <x-button
                         wire:click="addOption"

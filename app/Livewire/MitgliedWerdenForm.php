@@ -10,6 +10,8 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Validation\Rules\Password;
+use Illuminate\Validation\ValidationException;
+use Livewire\Attributes\Locked;
 use Livewire\Component;
 
 class MitgliedWerdenForm extends Component
@@ -41,6 +43,14 @@ class MitgliedWerdenForm extends Component
     public string $verein_gefunden = '';
 
     public bool $satzung_check = false;
+
+    #[Locked]
+    public bool $reviewing = false;
+
+    private function reviewKey(): string
+    {
+        return 'mitgliedsantrag.'.$this->getId();
+    }
 
     protected function rules(): array
     {
@@ -83,12 +93,56 @@ class MitgliedWerdenForm extends Component
 
     public function updated(string $propertyName): void
     {
-        $this->validateOnly($propertyName);
+        if ($this->reviewing && $propertyName !== 'satzung_check') {
+            $this->edit();
+        }
+
+        // Passwords are checked together on the way to the review screen.
+        if (! in_array($propertyName, ['passwort', 'passwort_confirmation'], true)) {
+            $this->validateOnly($propertyName);
+        }
+    }
+
+    public function review(): void
+    {
+        try {
+            $this->validate();
+            // The review screen never needs the password or its hash in Livewire's snapshot.
+            session()->put($this->reviewKey(), Hash::make($this->passwort));
+            $this->reviewing = true;
+            $this->dispatch('membership-step');
+        } finally {
+            $this->reset('passwort', 'passwort_confirmation');
+        }
+    }
+
+    public function edit(): void
+    {
+        session()->forget($this->reviewKey());
+        $this->reviewing = false;
+        $this->resetValidation();
+        $this->dispatch('membership-step');
     }
 
     public function submit(): void
     {
-        $this->validate();
+        $password = session()->get($this->reviewKey());
+        if (! $this->reviewing || ! is_string($password)) {
+            $this->edit();
+            $this->addError('submit', 'Bitte prüfe deine Angaben erneut.');
+
+            return;
+        }
+
+        $rules = $this->rules();
+        unset($rules['passwort']);
+        try {
+            $this->validate($rules);
+        } catch (ValidationException $exception) {
+            // The email may have been registered in another request during review.
+            $this->edit();
+            throw $exception;
+        }
 
         try {
             $team = Team::membersTeam();
@@ -97,11 +151,11 @@ class MitgliedWerdenForm extends Component
                 throw new \RuntimeException('Das Mitglieder-Team existiert nicht. Bitte den Administrator kontaktieren.');
             }
 
-            $user = DB::transaction(function () use ($team) {
+            $user = DB::transaction(function () use ($team, $password) {
                 $user = User::create([
                     'name' => $this->vorname.' '.$this->nachname,
                     'email' => $this->mail,
-                    'password' => Hash::make($this->passwort),
+                    'password' => $password,
                     'vorname' => $this->vorname,
                     'nachname' => $this->nachname,
                     'strasse' => $this->strasse,
@@ -120,6 +174,7 @@ class MitgliedWerdenForm extends Component
                 return $user;
             });
 
+            session()->forget($this->reviewKey());
             Mail::to($user->email)->queue(new MitgliedAntragEingereicht($user));
 
             $this->redirect(route('mitglied.werden.erfolgreich'), navigate: true);

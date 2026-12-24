@@ -27,7 +27,7 @@ test('membership form displays accessible fields', function (): void {
         expect($html)->toContain('name="'.$field.'"');
     }
     // Prüfe, dass Labels für Pflichtfelder gerendert werden (x-input als <span>, x-form-select als <legend>)
-    $requiredLabels = ['Vorname', 'Nachname', 'Straße', 'Hausnummer', 'Postleitzahl', 'Stadt', 'Land', 'Mailadresse', 'Passwort'];
+    $requiredLabels = ['Vorname', 'Nachname', 'Straße', 'Hausnummer', 'Postleitzahl', 'Stadt', 'Land', 'E-Mail-Adresse', 'Passwort'];
     foreach ($requiredLabels as $label) {
         expect($html)->toMatch('/<(?:legend|span)\b[^>]*>\s*'.preg_quote($label, '/').'/si');
     }
@@ -62,12 +62,12 @@ test('membership application rejects passwords below the default security minimu
 });
 
 test('membership form uses a required message for an empty password', function (): void {
-    $component = Livewire::test(MitgliedWerdenForm::class)->call('submit')->assertHasErrors(['passwort' => 'required']);
+    $component = Livewire::test(MitgliedWerdenForm::class)->call('review')->assertHasErrors(['passwort' => 'required']);
     expect($component->errors()->first('passwort'))->toBe('Bitte gib ein Passwort ein.');
 });
 
 test('membership form uses the default minimum message for a short password', function (): void {
-    $component = Livewire::test(MitgliedWerdenForm::class)->set('passwort', '1234567')->set('passwort_confirmation', '1234567')->call('submit')->assertHasErrors(['passwort']);
+    $component = Livewire::test(MitgliedWerdenForm::class)->set('passwort', '1234567')->set('passwort_confirmation', '1234567')->call('review')->assertHasErrors(['passwort']);
     expect($component->errors()->first('passwort'))->toBe('Das Passwort muss mindestens 8 Zeichen lang sein.');
 });
 

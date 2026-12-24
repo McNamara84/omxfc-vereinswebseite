@@ -196,15 +196,13 @@ test('authenticated users see termine link in veranstaltungen menu', function ()
     $response = $this->withoutVite()->actingAs($user)->get('/');
     $response->assertSee(route('termine'));
 });
-test('authenticated navigation uses adaptive desktop dropdown widths', function (): void {
-    $user = User::factory()->withPersonalTeam()->create();
-    $response = $this->withoutVite()->actingAs($user)->get('/');
-    $response->assertOk();
-    $response->assertSee('data-testid="desktop-nav-dropdown-item"', false);
-    $response->assertDontSee('data-testid="desktop-nav-dropdown-panel"', false);
-    $response->assertSee('min-w-[14rem]', false);
-    $response->assertSee('max-w-[min(24rem,calc(100vw-2rem))]', false);
-    $response->assertSee('whitespace-nowrap', false);
+test('authenticated public navigation links back to the member area', function (): void {
+    $member = $this->createUserWithRole(Role::Mitglied);
+    $response = $this->actingAs($member)->get('/?ansicht=oeffentlich')->assertOk();
+    $crawler = new Crawler($response->getContent());
+
+    expect($crawler->filter('nav[aria-label="Hauptnavigation"] [data-testid="member-site-switch"]')->attr('href'))
+        ->toBe(route('dashboard'));
 });
 test('navigation menus do not render forms as direct menu children', function (): void {
     $user = $this->createUserWithRole(Role::Mitglied);
@@ -222,7 +220,7 @@ test('public route keeps public navbar for authenticated member', function (): v
         ->and($crawler->filter('#member-drawer'))->toHaveCount(0)
         ->and($crawler->filter('[data-testid="member-sidebar-navigation"]'))->toHaveCount(0);
 });
-test('protected route uses single member shell navigation and theme controller', function (): void {
+test('protected route uses single member shell navigation and fixed design', function (): void {
     $member = $this->createUserWithRole(Role::Mitglied);
     $response = $this->actingAs($member)->get(route('dashboard'));
     $crawler = new Crawler($response->getContent());
@@ -231,9 +229,8 @@ test('protected route uses single member shell navigation and theme controller',
     expect($crawler->filter('nav[aria-label="Kopfleiste des Mitgliederbereichs"]'))->toHaveCount(1)
         ->and($crawler->filter('input#member-drawer.drawer-toggle'))->toHaveCount(1)
         ->and($crawler->filter('[data-testid="member-sidebar-navigation"]'))->toHaveCount(1)
-        ->and($crawler->filter('[data-testid="theme-toggle"]'))->toHaveCount(1)
-        ->and($crawler->filter('input[id*="omxfc-theme-controller"]'))->toHaveCount(1);
-    $response->assertSee('@omxfc-theme-sync.window="syncExternal($event.detail)"', false);
+        ->and($crawler->filter('html[data-theme="einschlag"]'))->toHaveCount(1)
+        ->and($crawler->filter('[data-testid="theme-toggle"], input[id*="omxfc-theme-controller"]'))->toHaveCount(0);
     expect($crawler->filter('[data-tour-key="dashboard"][aria-current="page"]'))->toHaveCount(1)
         ->and($crawler->filter('nav[aria-label="Hauptnavigation"]'))->toHaveCount(0);
     $sidebar = $crawler->filter('[data-testid="member-sidebar-navigation"]');

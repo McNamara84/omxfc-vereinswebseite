@@ -106,7 +106,7 @@ test('statistics count community content and exclude completed or deleted entrie
         ->and($statistics['regionalStammtischCount'])->toBe(count(config('regionalstammtische.stammtische')));
 });
 
-test('home page renders all statistic tiles above the story sections', function (): void {
+test('home and club show the same twelve current figures including zeroes', function (): void {
     $response = $this->withoutVite()->get('/');
     $response->assertOk();
 
@@ -132,7 +132,11 @@ test('home page renders all statistic tiles above the story sections', function 
         'Rollenspiel-Charaktere',
     ]);
 
-    $response->assertSeeTextInOrder(['Zahlen und Fakten', 'Wer wir sind', 'Was wir machen'])
+    $club = $this->get(route('verein'))->assertOk()
+        ->assertSeeText('Lucy Guth und Michael Edelbrock');
+    $clubStats = (new Crawler($club->getContent()))->filter('[data-testid="home-stats"]');
+    expect($clubStats->text())->toBe($crawler->filter('[data-testid="home-stats"]')->text());
+    $response->assertSeeTextInOrder(['Die Fans hinter den Romanen', 'Unser Verein in Zahlen'])
         ->assertSeeText('5 organisierte überregionale Fantreffen')
         ->assertSeeText('3 regelmäßige Regionalstammtische');
 });

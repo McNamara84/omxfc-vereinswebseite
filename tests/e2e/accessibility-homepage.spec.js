@@ -6,22 +6,15 @@ test.describe('Accessibility checks', () => {
     await page.setViewportSize({ width: 375, height: 812 });
     await page.goto('/');
 
-    // maryUI <x-nav> rendert ein <div>, kein <nav> – x-data liegt auf dem Hamburger-Wrapper
-    const hamburgerWrapper = page.locator('div[x-data]').filter({
-      has: page.locator('button[aria-controls="mobile-navigation"]'),
-    });
     const menuToggle = page.locator('button[aria-controls="mobile-navigation"]');
 
-    await expect(hamburgerWrapper).toHaveAttribute('x-data', /mobileOpen/);
     await expect(menuToggle).toHaveAccessibleName('Menü öffnen');
     await expect(menuToggle).toHaveAttribute('aria-expanded', 'false');
 
     await menuToggle.click();
     await expect(menuToggle).toHaveAttribute('aria-expanded', 'true');
-    await expect(menuToggle).toContainText(/Schließen/);
-
-    await expect(menuToggle).toHaveAttribute('@click', /mobileOpen\s*=\s*!mobileOpen/);
-    await expect(menuToggle).toContainText(/Menü|Schließen/);
+    await expect(menuToggle).toHaveAccessibleName('Menü schließen');
+    await expect(page.getByTestId('mobile-navigation-menu')).toBeVisible();
 
     const accessibilityScanResults = await new AxeBuilder({ page })
       .withTags(['wcag2a', 'wcag2aa'])

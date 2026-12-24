@@ -108,7 +108,7 @@
                             @include('maddraxiversum.countries')
                         @endif
                     @else
-                        <div class="bg-warning/10 border-l-4 border-warning text-warning-content p-4">
+                        <div class="bg-warning/10 border-l-4 border-warning text-base-content p-4">
                             <p class="font-bold">Zugriff eingeschränkt</p>
                             <p>Du musst diese Belohnung zuerst im Bereich <a href="/belohnungen" class="underline font-semibold">Belohnungen einlösen</a> freischalten.</p>
                             @if ($baseReward)

@@ -212,12 +212,12 @@ test.describe('RPG Charakter-Editor', () => {
         }
     });
 
-    test('Erweiterung ist mobil im Dark Mode per Tastatur bedienbar', async ({ page }, testInfo) => {
+    test('Erweiterung ist mobil bei dunkler Systemeinstellung per Tastatur bedienbar', async ({ page }, testInfo) => {
         await page.setViewportSize({ width: 390, height: 844 });
         await page.emulateMedia({ colorScheme: 'dark' });
         await login(page, 'info@maddraxikon.com');
         await page.goto('/rpg/char-editor');
-        await expect(page.locator('html')).toHaveAttribute('data-theme', 'coffee');
+        await expect(page.locator('html')).toHaveAttribute('data-theme', 'einschlag');
         const toggle = page.getByRole('checkbox', { name: '1. Erweiterung von Stefan Küppers', exact: true });
         await toggle.focus();
         await toggle.press('Space');

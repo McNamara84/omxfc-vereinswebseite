@@ -265,10 +265,12 @@ test.describe('Umfragen Admin Dashboard', () => {
             'Empfohlen: querformatiges Bild (z. B. 1200×630)',
         );
 
+        await page.setViewportSize({ width: 390, height: 844 });
         await infoButton.hover();
         await expect.poll(
             () => tooltipElement.evaluate((element) => getComputedStyle(element, '::before').opacity),
         ).toBe('1');
+        await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
     });
 });
 

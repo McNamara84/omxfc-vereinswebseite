@@ -18,7 +18,44 @@ pest()->extend(TestCase::class)->use(RefreshDatabase::class);
 
 test('home page displays all sections and projects', function (): void {
     $response = $this->get('/');
-    $response->assertOk()->assertSee('Willkommen beim Offiziellen MADDRAX Fanclub e. V.!')->assertSee('<title>Startseite – Offizieller MADDRAX Fanclub e. V.</title>', false)->assertSee('0 Community-Rezensionen zu MADDRAX-Romanen')->assertSee('Wer wir sind')->assertSee('Wir Maddrax-Fans sind eine muntere Gruppe')->assertSee('Was wir machen')->assertSee('Wir treffen uns in unterschiedlichen Konstellationen mal online')->assertSee('Aktuelle Projekte')->assertSee('Maddraxikon')->assertSee('EARDRAX')->assertSee('MAPDRAX')->assertSee('Fantreffen 2026')->assertSee('Aktuelle Veranstaltung')->assertSee('Vorteile einer Mitgliedschaft')->assertSee('Kostenlose Teilnahme an den jährlichen Fantreffen')->assertSee('Letzte Rezensionen')->assertSeeLivewire('home-reviews')->assertSee('Lesetipps und Eindrücke zu den Romanen unserer Lieblingsserie.', false)->assertSee('aktive Mitglieder');
+    $response->assertOk()
+        ->assertSee('<title>Startseite – Offizieller MADDRAX Fanclub e. V.</title>', false)
+        ->assertSee('0 Community-Rezensionen zu MADDRAX-Romanen')
+        ->assertSeeTextInOrder([
+            'Willkommen im Jahr 2557', 'Ab 12 € pro Jahr', 'Deine Vorteile als Mitglied',
+            'alle zwei Wochen', 'Autoren kennenlernen', 'Fantreffen besuchen', 'Cover bewerten',
+            'Interaktive Weltkarte', 'Kompendium', '800 Veröffentlichungen', 'Statistiken', 'Cover-Bildersuche',
+            'Unsere Fanprojekte', 'Maddraxikon', 'EARDRAX', 'MAPDRAX',
+            'Die Fans hinter den Romanen', 'Unser Verein in Zahlen', 'Aktuelle Veranstaltung', 'Letzte Rezensionen',
+        ])
+        ->assertSeeLivewire('home-reviews')
+        ->assertSee('Lesetipps und Eindrücke zu den Romanen unserer Lieblingsserie.', false)
+        ->assertSee('aktive Mitglieder');
+});
+
+test('project links use public AG forms without disclosing addresses', function (): void {
+    $project = Team::factory()->create(['name' => 'AG MAPDRAX', 'personal_team' => false, 'email' => 'mapdrax@example.com']);
+    $this->get('/')->assertOk()
+        ->assertSee(route('arbeitsgruppen.kontakt', $project), false)
+        ->assertDontSee('mapdrax@example.com')
+        ->assertSee(route('verein'), false)
+        ->assertSee(route('baxx'), false)
+        ->assertSee(route('kontakt'), false);
+
+    $this->get(route('kontakt'))->assertOk()
+        ->assertSee('mailto:'.config('content.kontakt.email'), false)
+        ->assertSee(route('arbeitsgruppen'), false);
+});
+
+test('guest reward previews explain unlocking and route back to the application', function (): void {
+    $this->get(route('baxx'))->assertOk()
+        ->assertSeeText('Schalte deine Favoriten frei')
+        ->assertSeeText('Volltextsuche')
+        ->assertSeeText('Cover-Bildersuche')
+        ->assertSeeText('Statistiken')
+        ->assertSeeText('Interaktive Weltkarte')
+        ->assertSee(route('mitglied.werden').'#antrag', false)
+        ->assertDontSee('data-maddraxiversum-map');
 });
 
 test('home page displays member and review metrics', function (): void {

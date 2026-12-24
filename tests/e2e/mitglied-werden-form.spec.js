@@ -17,7 +17,7 @@ async function fillRequiredFields(page) {
 test('form requires acceptance of Satzung before enabling submit', async ({ page }) => {
   await gotoMitgliedWerden(page);
   await fillRequiredFields(page);
-  const submitButton = page.getByRole('button', { name: 'Antrag absenden' });
+  const submitButton = page.getByRole('button', { name: 'Antrag prüfen' });
   await expect(submitButton).toBeDisabled();
   await page.getByRole('checkbox', { name: /Satzung/ }).check();
   await expect(submitButton).toBeEnabled();

@@ -30,6 +30,7 @@ export default defineConfig(({ command }) => ({
         alias: {
             '@': path.resolve(currentDir, 'resources/js'),
             // Fuer @plugin "daisyui" in resources/css/app.css den JS-Package-Entry erzwingen.
+            'daisyui/theme': require.resolve('daisyui/theme'),
             daisyui: daisyuiEntry,
             '~leaflet': 'leaflet',
         },

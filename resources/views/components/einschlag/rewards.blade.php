@@ -1,0 +1,94 @@
+@props(['detailed' => false, 'standalone' => false])
+@php
+    $previews = [
+        'archive' => [
+            'Kompendium',
+            'Durchsuche über 800 Veröffentlichungen aus dem Maddraxiversum im Volltext.',
+            'In welchem Band taucht Waashton auf? Die Volltextsuche findet Textstellen in über 800 Veröffentlichungen aus dem Maddraxiversum.',
+        ],
+        'world' => [
+            'Interaktive Weltkarte',
+            'Zoome in die Karte von MAPDRAX und erkunde die Schauplätze der Romane.',
+            'Wo liegt der Ort, an dem Matt und Aruula gerade sind? Zoome in die interaktive Weltkarte von MAPDRAX und erkunde die Umgebung.',
+        ],
+        'covers' => [
+            'Cover-Bildersuche',
+            'Du erinnerst dich ans Bild, aber der Titel fehlt? Suche nach Figuren oder Motiven.',
+            'Du hast Aruula auf einem Titelbild vor Augen? Gib die Figur oder ein Motiv als Suchbegriff ein. Die Bildersuche nutzt die Schlagwörter aus dem Maddraxikon.',
+        ],
+        'chart' => [
+            'Statistiken',
+            'Finde die beliebtesten Romane und sieh nach, welche Figuren am häufigsten auftreten.',
+            'Schalte einzelne Auswertungen frei. Vergleiche die beliebtesten Romane oder schau nach, welche Figuren besonders häufig auftreten.',
+        ],
+    ];
+    $order = $detailed ? ['archive', 'world', 'covers', 'chart'] : ['world', 'archive', 'chart', 'covers'];
+@endphp
+<section id="baxx" @class(['mx-rewards', 'mx-rewards--full' => $detailed])>
+    <div class="mx-reward-art">
+        <div class="mx-frame">
+            @if($detailed)
+                <p class="mx-kicker">Das Belohnungssystem</p>
+                @if($standalone)
+                    <h1>So funktionieren <span>Baxx</span></h1>
+                @else
+                    <h2>So funktionieren <span>Baxx</span></h2>
+                @endif
+                <ol class="mx-steps">
+                    <li><h3>Mach mit</h3><p>Schreib eine Rezension zum neuesten Band, bewerte ein Cover oder tausch einen Roman mit einem anderen Mitglied.</p></li>
+                    <li><h3>Sammle Baxx</h3><p>Baxx sind unsere Belohnung fürs Mitmachen. Du bekommst sie für abgeschlossene Tauschvorgänge und für Meilensteine bei Rezensionen oder Cover-Bewertungen.</p></li>
+                    <li><h3>Schalte deine Favoriten frei</h3><p>Wähle im Mitgliederbereich unter „Belohnungen“, wofür du deine Baxx einsetzt. Was du freischaltest, behältst du dauerhaft.</p></li>
+                </ol>
+            @else
+                <p class="mx-kicker">Das Baxx-Belohnungssystem</p>
+                <h2>Entdecke die Geheimnisse <span>des Maddraxiversums</span></h2>
+                <p>Für Rezensionen, Cover-Bewertungen und abgeschlossene Tauschvorgänge sammelst du Baxx. Damit schaltest du diese vier Angebote dauerhaft frei.</p>
+            @endif
+        </div>
+    </div>
+    <div class="mx-frame">
+        @if($detailed)
+            <p class="mx-rule">Mit Baxx freischaltbar</p>
+        @endif
+        <div class="mx-reward-grid">
+            @foreach($order as $key)
+                @php([$title, $short, $long] = $previews[$key])
+                <article>
+                    <div class="mx-preview mx-preview--{{ $key }}" aria-hidden="true">
+                        @switch($key)
+                            @case('world')
+                                <img alt="" loading="lazy" src="{{ asset('images/einschlag/mapdrax.webp') }}">
+                                @break
+                            @case('archive')
+                                <img alt="" loading="lazy" src="{{ asset('images/einschlag/mx-700.webp') }}">
+                                <div><strong>800+</strong> Veröffentlichungen
+                                    <span><img src="{{ asset('images/einschlag/icons/search.svg') }}" alt=""> Waashton</span>
+                                </div>
+                                @break
+                            @case('covers')
+                                @foreach([699, 700, 701] as $number)
+                                    <img alt="" loading="lazy" src="{{ asset("images/einschlag/mx-{$number}.webp") }}">
+                                @endforeach
+                                @break
+                            @case('chart')
+                                <p class="mx-label">Figurenauftritte</p>
+                                @foreach(['Matt', 'Aruula', 'Aiko'] as $name)
+                                    <span>{{ $name }} <i></i></span>
+                                @endforeach
+                                @break
+                        @endswitch
+                    </div>
+                    <div><h3>{{ $title }}</h3><p>{{ $detailed ? $long : $short }}</p></div>
+                </article>
+            @endforeach
+        </div>
+        @if($detailed)
+            <p class="mx-note">In der AG Maddraxikon hast du automatisch Zugang zum Kompendium und zur Bildersuche.</p>
+            @if($standalone)
+                <a class="mx-cta" href="{{ route('mitglied.werden') }}#antrag">Zum Online-Antrag</a>
+            @endif
+        @else
+            <a class="mx-inline" href="{{ route('baxx') }}" wire:navigate>So funktionieren Baxx</a>
+        @endif
+    </div>
+</section>

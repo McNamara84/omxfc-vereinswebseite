@@ -86,7 +86,7 @@ return [
             'tour_key' => 'section-projects',
             'icon' => 'o-rectangle-group',
             'items' => [
-                ['title' => 'Challenges & Baxx', 'route' => 'todos.index', 'active_patterns' => ['todos.*'], 'search_aliases' => ['Baxx verdienen', 'Aufgaben', 'Challenges'], 'tour_key' => 'baxx-todos', 'icon' => 'o-bolt'],
+                ['title' => 'Challenges & Baxx', 'route' => 'todos.index', 'active_patterns' => ['todos.*'], 'search_aliases' => ['Baxx verdienen', 'Aufgaben', 'Challenges'], 'tour_key' => 'baxx-todos', 'icon' => 'o-credit-card'],
                 ['title' => 'Belohnungen einlösen', 'route' => 'rewards.index', 'active_patterns' => ['rewards.index'], 'tour_key' => 'baxx-rewards', 'icon' => 'o-gift'],
                 [
                     'visible_all' => [['visible_any' => [['vorstand' => true], ['has_non_personal_team' => true]]]],
@@ -207,7 +207,10 @@ return [
             'title' => 'Verein',
             'icon' => 'o-building-office-2',
             'items' => [
+                ['title' => 'Der Verein', 'route' => 'verein'],
                 ['title' => 'Chronik', 'route' => 'chronik'],
+                ['title' => 'So funktionieren Baxx', 'route' => 'baxx', 'icon' => 'o-credit-card'],
+                ['title' => 'Kontakt', 'route' => 'kontakt'],
                 ['title' => 'Ehrenmitglieder', 'route' => 'ehrenmitglieder'],
                 ['title' => 'Arbeitsgruppen', 'route' => 'arbeitsgruppen', 'active_patterns' => ['arbeitsgruppen', 'arbeitsgruppen.kontakt', 'arbeitsgruppen.kontakt.senden']],
                 ['title' => 'Satzung', 'route' => 'satzung'],
@@ -227,10 +230,10 @@ return [
             'icon' => 'o-heart',
         ],
     ],
-    'public_routes' => ['home', 'termine', 'satzung', 'chronik', 'ehrenmitglieder', 'arbeitsgruppen', 'arbeitsgruppen.kontakt*', 'spenden', 'changelog', 'impressum', 'datenschutz', 'veranstaltungen.*', 'fantreffen.2026*', 'mitglied.*'],
+    'public_routes' => ['home', 'verein', 'baxx', 'kontakt', 'termine', 'satzung', 'chronik', 'ehrenmitglieder', 'arbeitsgruppen', 'arbeitsgruppen.kontakt*', 'spenden', 'changelog', 'impressum', 'datenschutz', 'veranstaltungen.*', 'fantreffen.2026*', 'mitglied.*'],
     'quick_actions' => [
         ['title' => 'Rezensionen', 'route' => 'reviews.index', 'icon' => 'o-book-open'],
-        ['title' => 'Challenges & Baxx', 'route' => 'todos.index', 'icon' => 'o-bolt'],
+        ['title' => 'Challenges & Baxx', 'route' => 'todos.index', 'icon' => 'o-credit-card'],
         ['title' => 'Tauschbörse', 'route' => 'romantausch.index', 'icon' => 'o-arrows-right-left', 'audience' => 'member'],
         ['title' => 'Termine', 'route' => 'termine', 'icon' => 'o-calendar-days', 'audience' => 'member'],
         ['title' => 'Challenges prüfen', 'route' => 'todos.index', 'parameters' => ['filter' => 'pending'], 'icon' => 'o-shield-check', 'can' => ['verify', Todo::class]],

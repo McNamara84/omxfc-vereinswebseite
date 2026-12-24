@@ -1,94 +1,21 @@
 <?php
 
 return [
+    'kontakt' => [
+        'email' => 'vorstand@maddrax-fanclub.de',
+        'telefon' => '+49 179 4218330',
+        'strasse' => 'Guido-Seeber-Weg 12',
+        'ort' => '14480 Potsdam',
+        'social' => [
+            'Facebook' => 'https://www.facebook.com/mxikon',
+            'Instagram' => 'https://www.instagram.com/offizieller_maddrax_fanclub/',
+            'YouTube' => 'https://www.youtube.com/@mxikon',
+        ],
+    ],
     'home' => [
         'hero' => [
             'eyebrow' => 'Offizieller MADDRAX Fanclub e. V.',
-            'title' => 'Willkommen beim Offiziellen MADDRAX Fanclub e. V.!',
             'meta_description_template' => 'Aktuelle Projekte, Chronik und Vorteile einer Mitgliedschaft im offiziellen MADDRAX Fanclub e. V. sowie %d Community-Rezensionen zu MADDRAX-Romanen.',
-            'gallery' => [
-                'eyebrow' => 'Community im echten Leben',
-                'title' => 'Fantreffen, Arbeitsgruppen und echte Begegnungen',
-                'description' => 'Von der Chronik bis zum Fantreffen: Wir bauen keine lose Kommentarspalte, sondern eine aktive Fan-Community mit Projekten, Austausch und greifbaren Ergebnissen.',
-                'images' => [
-                    'images/chronik/gruendungsversammlung',
-                    'images/chronik/jahreshauptversammlung2024',
-                    'images/chronik/jahreshauptversammlung2025',
-                    'images/chronik/maddraxcon2025-1',
-                    'images/chronik/maddraxcon2025-2',
-                ],
-            ],
-            'highlights' => [
-                [
-                    'title' => 'Community statt Karteileiche',
-                    'description' => 'Regelmäßiger Austausch, gemeinsame Events und Aufgaben mit echtem Vereinsleben.',
-                ],
-                [
-                    'title' => 'Fanprojekte mit Substanz',
-                    'description' => 'Maddraxikon, EARDRAX, MAPDRAX und weitere Projekte werden gemeinsam weiterentwickelt.',
-                ],
-                [
-                    'title' => 'Direkter Einstieg',
-                    'description' => 'Du kannst direkt Mitglied werden, Rezensionen entdecken oder dich fürs nächste Fantreffen anmelden.',
-                ],
-            ],
-        ],
-        'story' => [
-            [
-                'title' => 'Wer wir sind',
-                'description' => 'Eine vielfältige Fan-Community mit gemeinsamer Leidenschaft für das Maddraxiversum.',
-                'content' => 'Wir Maddrax-Fans sind eine muntere Gruppe unterschiedlicher Typen und Charaktere, die alle eine große Leidenschaft eint: Mit archetypischen Helden in einer dystopen Welt der Zukunft auf eine außergewöhnliche Abenteuerreise zu gehen. Manchmal gruselig, phantastisch, unglaublich – und manchmal einfach nur schräg und sonderbar. All das macht das Maddraxiversum aus, in dem alles anders ist, als gedacht.',
-            ],
-            [
-                'title' => 'Was wir machen',
-                'description' => 'Vom lockeren Austausch bis zu langfristigen Gemeinschaftsprojekten.',
-                'content' => 'Wir treffen uns in unterschiedlichen Konstellationen mal online, um uns über dies und das auszutauschen, oder bei Fantreffen, um den Autor:innen Details aus der Schreibwerkstatt und dem Lektor Pläne für Künftiges zu entlocken – und einfach eine gute Zeit mit Gleichgesinnten zu haben. In mehreren Arbeitsgruppen werkeln wir gemeinsam an den unterschiedlichsten Fanprojekten, je nach Interessen der einzelnen Mitglieder.',
-            ],
-        ],
-        'projects' => [
-            'title' => 'Aktuelle Projekte',
-            'description' => 'Diese Vorhaben prägen gerade den größten Teil unseres Vereinslebens.',
-            'items' => [
-                [
-                    'title' => 'Maddraxikon',
-                    'description' => 'Gemeinsam erfassen wir Informationen aus den Romanen im größten Fan-Wiki zur Serie und tauschen uns bei unseren AG-Treffen über die neuesten Artikel und Funktionen im Maddraxikon aus. Auch Neueinsteigern wird geholfen.',
-                ],
-                [
-                    'title' => 'EARDRAX',
-                    'description' => 'Die AG EARDRAX hat sich das ehrgeizige Ziel gesetzt, die ersten 249 Romane als Inszenierte Lesungen auf YouTube zugänglich zu machen. Wenn du wissen willst, warum, auch mal was einsprechen willst und weitere Veröffentlichungen mit planen möchtest, komm gerne vorbei.',
-                ],
-                [
-                    'title' => 'MAPDRAX',
-                    'description' => 'Die AG MAPDRAX kartografiert das Maddraxiversum mit dem Tool Inkarnate. Das Ergebnis ist ein dystopisches Google Maps schön und nützlich, für Herumtreiber wie Autoren. In regelmäßigen AG Treffen gibt es immer die Gelegenheit Fragen zu stellen und Unterstützung zu bekommen.',
-                ],
-                [
-                    'title' => 'Fantreffen 2026',
-                    'description' => 'Ein Orga-Team kümmert sich um die Organisation des nächsten Fantreffens, geplant für Mai 2026. Location steht schon, alles andere wird noch geplant.',
-                ],
-            ],
-        ],
-        'membership' => [
-            'title' => 'Vorteile einer Mitgliedschaft',
-            'description' => 'Warum sich der Schritt vom stillen Mitlesen zur aktiven Mitgliedschaft lohnt.',
-            'items' => [
-                'Austausch über die aktuellen Romane mit anderen Fans',
-                'Rezensionsbereich mit über 250 Rezensionen der Mitglieder',
-                'Zugriff auf die Romantauschbörse mit Gesuchen und Angeboten',
-                'Kostenlose Teilnahme an den jährlichen Fantreffen',
-                'Kontakt zu Maddrax-Autor:innen',
-                'Aktive Mitgestaltung des Vereinslebens',
-                'Zugriff auf die neuesten Hörbücher noch vor der Veröffentlichung',
-                'Zugang zu exklusiven Sprecherrollen in den Fanhörbüchern',
-                'Belohnungssystem für aktive Mitglieder',
-                'Freischaltbares Kompendium mit Volltextsuche über alle Romane',
-                'Freischaltbare interaktive Karte des Maddraxiversums',
-            ],
-        ],
-        'reviews' => [
-            'title' => 'Letzte Rezensionen',
-            'description' => 'Die neuesten Eindrücke, Lesetipps und Diskussionen aus unserer Community.',
-            'member_cta' => 'Alle ansehen',
-            'guest_cta' => 'Alle ansehen',
         ],
         'stats' => [
             [
@@ -187,75 +114,6 @@ return [
                 'description_id' => 'stat-rpg-characters-description',
                 'sr_text_template' => '%d Rollenspiel-Charaktere',
             ],
-        ],
-    ],
-    'mitglied_werden' => [
-        'hero' => [
-            'eyebrow' => 'Mitgliedschaft im OMXFC',
-            'title' => 'Mitglied werden',
-            'description' => 'Werde Teil einer aktiven MADDRAX-Community mit Fantreffen, Fanprojekten und einem internen Mitgliederbereich. Den Antrag kannst du direkt online ausfüllen.',
-            'badges' => [
-                'ab 12 € pro Jahr',
-                'Fantreffen kostenlos',
-                'Projekte & AGs',
-            ],
-            'secondary_cta' => [
-                'label' => 'Satzung ansehen',
-                'route' => 'satzung',
-            ],
-        ],
-        'highlights' => [
-            'title' => 'Was du direkt bekommst',
-            'description' => 'Der Verein bietet dir mehr als nur ein Formular und eine Bestätigungsmail.',
-            'items' => [
-                [
-                    'eyebrow' => 'Community',
-                    'title' => 'Direkter Austausch',
-                    'description' => 'Du bist nicht nur Leser:in, sondern Teil einer aktiven Fan-Community mit Gesprächen, Projekten und Treffen.',
-                ],
-                [
-                    'eyebrow' => 'Events',
-                    'title' => 'Fantreffen inklusive',
-                    'description' => 'Mitglieder nehmen kostenlos an den jährlichen Fantreffen teil und kommen leichter mit Autor:innen ins Gespräch.',
-                ],
-                [
-                    'eyebrow' => 'Mitmachen',
-                    'title' => 'Projekte mit Wirkung',
-                    'description' => 'Vom Maddraxikon bis zu Hörbuch- und Kartenprojekten kannst du dich direkt in laufende AGs einbringen.',
-                ],
-            ],
-        ],
-        'process' => [
-            'title' => 'So läuft dein Einstieg ab',
-            'description' => 'In drei klaren Schritten vom Antrag bis zur Freischaltung.',
-            'steps' => [
-                [
-                    'title' => 'Online-Antrag absenden',
-                    'description' => 'Du füllst den Antrag aus, legst dein Passwort fest und bestätigst die Satzung.',
-                ],
-                [
-                    'title' => 'E-Mail bestätigen',
-                    'description' => 'Wir schicken dir direkt danach einen Bestätigungslink, damit wir deine Adresse sicher zuordnen können.',
-                ],
-                [
-                    'title' => 'Prüfung und Freischaltung',
-                    'description' => 'Nach Prüfung durch den Vorstand und den Infos vom Kassenwart bekommst du Zugang zum internen Mitgliederbereich.',
-                ],
-            ],
-        ],
-        'infos' => [
-            'title' => 'Gut zu wissen',
-            'description' => 'Die wichtigsten Rahmenbedingungen vor deinem Antrag.',
-            'items' => [
-                'Der Mitgliedsbeitrag ist ab 12 € pro Jahr frei wählbar und kann später im Mitgliederbereich angepasst werden.',
-                'Die Adresse wird für Vereinskommunikation, Postversand und die interne Mitgliederkarte benötigt.',
-                'Wenn du erst einmal reinschnuppern willst, kannst du danach direkt die öffentlichen Projekte und das Fantreffen entdecken.',
-            ],
-        ],
-        'form' => [
-            'eyebrow' => 'Online-Antrag',
-            'title' => 'Dein Antrag in wenigen Minuten',
-            'description' => 'Fülle die Pflichtfelder aus, bestätige die Satzung und schicke den Antrag direkt digital an den Verein.',
         ],
     ],
     'spenden' => [
