@@ -30,16 +30,16 @@ beforeEach(function (): void {
     Cache::flush();
 });
 
-test('service returns three stable groups with four metrics each', function (): void {
+test('service returns tasks, a wallet without a savings target and community metrics', function (): void {
     [$member, $team] = $this->member();
     $dashboard = $this->build($member, $team);
-    expect(array_column($dashboard['metricGroups'], 'key'))->toBe(['important', 'progress', 'community'])
-        ->and(array_map(fn (array $group): int => count($group['metrics']), $dashboard['metricGroups']))->toBe([4, 4, 4])
+    expect(array_column($dashboard['metricGroups'], 'key'))->toBe(['important', 'wallet', 'community'])
+        ->and(array_map(fn (array $group): int => count($group['metrics']), $dashboard['metricGroups']))->toBe([4, 3, 4])
         ->and($this->metric($dashboard, 'open-challenges')['value'])->toBe(0)
         ->and($this->metric($dashboard, 'open-challenges')['tone'])->toBe('neutral');
 });
 
-test('personal rank is deterministic and next reward excludes purchases', function (): void {
+test('personal rank is deterministic and available Baxx reflect purchases without suggesting a target', function (): void {
     $team = Team::membersTeam();
     $tiedBefore = $this->attachMember($team);
     $ahead = $this->attachMember($team);
@@ -49,13 +49,13 @@ test('personal rank is deterministic and next reward excludes purchases', functi
     UserPoint::create(['user_id' => $member->id, 'team_id' => $team->id, 'points' => 10]);
     Reward::query()->update(['is_active' => false]);
     $purchasedReward = Reward::factory()->create(['cost_baxx' => 2, 'sort_order' => 0]);
-    $nextReward = Reward::factory()->create(['title' => 'Das nächste Ziel', 'cost_baxx' => 12, 'sort_order' => 1]);
+    Reward::factory()->create(['title' => 'Das nächste Ziel', 'cost_baxx' => 12, 'sort_order' => 1]);
     RewardPurchase::factory()->create(['user_id' => $member->id, 'reward_id' => $purchasedReward->id, 'wallet_team_id' => $team->id, 'cost_baxx' => 2]);
     $dashboard = $this->build($member, $team);
     expect($dashboard['personalRank'])->toBe(3)
         ->and($this->metric($dashboard, 'personal-rank')['value'])->toBe('Platz 3')
-        ->and($this->metric($dashboard, 'next-reward')['value'])->toBe('4 Baxx fehlen')
-        ->and($this->metric($dashboard, 'next-reward')['description'])->toBe($nextReward->title);
+        ->and($dashboard['availableBaxx'])->toBe(8)
+        ->and(collect($dashboard['metricGroups'])->pluck('metrics')->collapse()->pluck('key')->all())->not->toContain('next-reward');
 });
 
 test('own contributions include reviews both comment types and published fanfiction', function (): void {
@@ -101,8 +101,8 @@ test('community metrics respect seven and thirty day windows', function (): void
 
 test('event registration and poll vote are reflected in important metrics', function (): void {
     [$member, $team] = $this->member();
-    $event = Veranstaltung::featuredPublic();
-    expect($event)->not->toBeNull();
+    Veranstaltung::query()->update(['status' => 'archiviert']);
+    $event = Veranstaltung::create(['titel' => 'Nächstes Treffen', 'slug' => 'naechstes-treffen', 'datum_von' => now()->addDay(), 'status' => 'veroeffentlicht']);
     FantreffenAnmeldung::create(['veranstaltung_id' => $event->id, 'user_id' => $member->id, 'vorname' => 'Alex', 'nachname' => 'Mitglied', 'email' => $member->email, 'payment_status' => 'free', 'payment_amount' => 0, 'tshirt_bestellt' => false, 'ist_mitglied' => true, 'zahlungseingang' => false]);
     $poll = Poll::create(['question' => 'Welche Idee kommt als Nächstes?', 'menu_label' => 'Nächste Idee', 'visibility' => PollVisibility::Internal, 'status' => PollStatus::Active, 'starts_at' => now()->subDay(), 'ends_at' => now()->addDay(), 'activated_at' => now(), 'created_by_user_id' => $member->id]);
     $option = PollOption::create(['poll_id' => $poll->id, 'label' => 'Option A', 'sort_order' => 0]);
@@ -119,4 +119,14 @@ test('governance zero states stay visible and neutral', function (): void {
     $tasks = collect($this->build($admin, $team, Role::Admin)['tasks']);
     expect($tasks->firstWhere('key', 'applicants')['count'])->toBe(0)
         ->and($tasks->firstWhere('key', 'verification')['count'])->toBe(0);
+});
+
+test('next event skips past highlights and includes ongoing public meetings', function (): void {
+    [$member, $team] = $this->member();
+    Veranstaltung::query()->update(['status' => 'archiviert']);
+    Veranstaltung::create(['titel' => 'Vergangen', 'slug' => 'vorbei', 'ist_highlight' => true, 'datum_von' => now()->subWeek(), 'status' => 'veroeffentlicht']);
+    expect($this->metric($this->build($member, $team), 'current-event')['href'])->toBeNull();
+    Veranstaltung::create(['titel' => 'Später', 'slug' => 'spaeter', 'ist_highlight' => true, 'datum_von' => now()->addWeek(), 'status' => 'veroeffentlicht']);
+    $meeting = Veranstaltung::create(['titel' => 'Laufendes Treffen', 'slug' => 'laufend', 'datum_von' => now()->subDay(), 'datum_bis' => now()->addDay(), 'status' => 'veroeffentlicht']);
+    expect($this->metric($this->build($member, $team), 'current-event')['href'])->toBe(route('veranstaltungen.show', $meeting));
 });

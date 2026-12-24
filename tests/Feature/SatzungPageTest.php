@@ -15,7 +15,7 @@ test('satzung page shows single main heading and orientation panel', function ()
     $response->assertOk();
     $response->assertSeeText('Satzung des Offiziellen MADDRAX Fanclub e.V.');
     $response->assertSeeText('Fassung vom 14. März 2026');
-    $response->assertSeeText('Schnelle Orientierung');
+    $response->assertSeeText('Inhalt');
     $response->assertSeeText('Wofür die Satzung wichtig ist');
     $crawler = new Crawler($response->getContent());
     expect($crawler->filter('h1'))->toHaveCount(1);

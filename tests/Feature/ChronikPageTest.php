@@ -19,8 +19,8 @@ test('chronik page shows timeline sections and single main heading', function ()
     $response = $this->withoutVite()->get('/chronik');
     $response->assertOk();
     $response->assertSeeText('Chronik des Offiziellen MADDRAX Fanclub e. V.');
-    $response->assertSeeText('Meilensteine des Vereins');
-    $response->assertSeeText('Was die Chronik zeigt');
+    $response->assertSee('aria-label="Meilensteine des Vereins"', false);
+    $response->assertSee('aria-label="Nächstes Bild"', false);
     $response->assertSeeText('Heute');
     $response->assertSee('alt="Gründungsversammlung in Berlin 2023"', false);
     $response->assertSee('width="1600"', false);

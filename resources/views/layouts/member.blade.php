@@ -38,7 +38,7 @@
     {{ $head ?? '' }}
 </head>
 
-<body class="font-sans antialiased">
+<body class="mx-member font-sans antialiased">
     <x-ui.skip-link />
     <x-banner />
 
@@ -79,18 +79,18 @@
             @include('navigation.member-navbar')
 
             <x-mary-main with-nav full-width collapse-text="Navigation einklappen">
-                <x-slot:sidebar drawer="member-drawer" collapsible class="bg-base-100 shadow-sm">
+                <x-slot:sidebar drawer="member-drawer" collapsible class="mx-side bg-base-100">
                     <livewire:navigation-menu variant="member-sidebar" :key="'member-sidebar-navigation'" />
                 </x-slot:sidebar>
 
                 <x-slot:content class="!p-0">
                     <div
                         id="main-content" tabindex="-1"
-                        @class(['relative w-full scroll-mt-24', 'pb-12 pt-3 sm:pt-5 lg:pb-16' => ! $isMaddraxiversum])
+                        @class(['relative w-full scroll-mt-24', 'pb-12 pt-3 sm:pt-5 lg:pb-16' => ! $isMaddraxiversum && ! request()->routeIs('dashboard', 'bereiche')])
                         data-testid="member-content"
                         wire:transition.navigate="member-content"
                     >
-                        @unless ($isMaddraxiversum)
+                        @unless ($isMaddraxiversum || request()->routeIs('dashboard', 'bereiche'))
                             <x-ui.breadcrumbs :items="$pageNavigation['breadcrumbs']" />
                         @endunless
                         {{ $slot }}

@@ -15,8 +15,8 @@
 @endif
 
 
-@component('mail::button', ['url' => $acceptUrl])
-{{ __('Accept Invitation') }}
+@component('mail::button', ['url' => URL::signedRoute('team-invitations.preview', ['invitation' => $invitation])])
+Einladung ansehen
 @endcomponent
 
 {{ __('If you did not expect to receive an invitation to this team, you may discard this email.') }}

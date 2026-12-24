@@ -66,7 +66,7 @@ test('review editing protects unsaved text and saves without an extra leave prom
 test('governance can reach pending challenges and confirm a completion', async ({ page }) => {
     const fixture = createFixture('challenge');
     await login(page, 'ux-vorstand@example.com');
-    await page.getByRole('navigation', { name: 'Schnellstart' }).getByRole('link', { name: 'Challenges prüfen' }).click();
+    await page.getByTestId('dashboard-task-verification').click();
     await expect(page).toHaveURL(/filter=pending/);
     const row = page.getByRole('row').filter({ hasText: fixture.todoTitle });
     await expect(row).toHaveCount(1);
@@ -77,11 +77,11 @@ test('governance can reach pending challenges and confirm a completion', async (
     await expect(page).toHaveURL(/filter=pending/);
 });
 
-test('mobile dashboard quick actions precede statistics and anchor opens governance details', async ({ page }) => {
+test('mobile dashboard tasks precede statistics and anchor opens governance details', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await login(page, 'ux-admin@example.com');
     await expect(page.locator('#dashboard-applicants')).not.toHaveAttribute('open');
-    await page.getByRole('navigation', { name: 'Schnellstart' }).getByRole('link', { name: 'Mitgliedsanträge' }).click();
+    await page.getByTestId('dashboard-task-applicants').click();
     await expect(page.locator('#dashboard-applicants')).toHaveAttribute('open');
     await expect(page.locator('#dashboard-applicants')).toBeFocused();
     await expect(page.getByTestId('dashboard-applicants-panel')).toBeVisible();

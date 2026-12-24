@@ -1,12 +1,12 @@
 # Umsetzungsplan für das Redesign „Einschlag“
 
-**Projektstand 24.12.2026** · `main` bei `30ec801dd` · [Figma-Prototyp und Einstiege](https://www.figma.com/design/2jPxrRryKJS0HTtILbJoHe/OMXFC-Vereinswebsite?node-id=151-78953) · [Projektübersicht](../../README.md)
+**Projektstand 24.12.2026** · `main` bei `4aacd8d87` · [Figma-Prototyp und Einstiege](https://www.figma.com/design/2jPxrRryKJS0HTtILbJoHe/OMXFC-Vereinswebsite?node-id=151-78953) · [Projektübersicht](../../README.md)
 
 Ziel ist eine durchgängige Vereinswebsite, auf der Gäste die Vorteile der Mitgliedschaft verstehen und ihren Antrag abschließen können. Nach der Anmeldung finden Mitglieder ihre offenen Aufgaben, Neuigkeiten und freigeschalteten Bereiche auf Anhieb. Die Fachfunktionen der bestehenden Laravel-Anwendung bleiben erhalten.
 
 **Erster sichtbarer Meilenstein** ist die Startseite mit beiden Logos, Waashton, Vorteilen, Vereinszahlen und funktionierendem Weg zum Antrag. Danach folgen der vollständige öffentliche Bereich, der Zugang, die Kommandozentrale und die internen Funktionen.
 
-**Der erste Pull Request folgt nach Etappe 2.** Der Branch `feature/redesign-einschlag` bündelt den öffentlichen Einstieg und den vollständigen Mitgliedsantrag. Die übrigen Seiten übernehmen bereits die gemeinsame Farbpalette. Ihre inhaltliche und gestalterische Überarbeitung folgt ab Etappe 3.
+**[PR #886](https://github.com/McNamara84/omxfc-vereinswebseite/pull/886) ist in `main`.** [Etappen 3 und 4](https://github.com/McNamara84/omxfc-vereinswebseite/pulls?q=is%3Apr+head%3Afeature%2Feinschlag-verein-kommandozentrale) bündeln die übrigen öffentlichen Seiten, den Zugang, die interne Navigation und die Kommandozentrale. Ab Etappe 5 folgen die einzelnen Fachfunktionen.
 
 | Etappe im ersten PR | Ergebnis |
 | --- | --- |
@@ -128,7 +128,7 @@ Auf der bisherigen Startseite wurden unter denselben Bedingungen 44.326 KiB übe
 
 ## 3 · Übrige öffentliche Seiten und Zugang
 
-Jede Tabellenzeile ist ein einzeln prüfbares Paket. Gemeinsame Layouts und Komponenten aus Etappe 1 müssen dafür verfügbar sein.
+**Umgesetzt.** Die Seiten verwenden den gemeinsamen [Seitenkopf](../../resources/views/components/einschlag/banner.blade.php) und das [Zugangslayout](../../resources/views/components/einschlag/access.blade.php). Die [Anmeldung](../../resources/views/auth/login.blade.php) hat eine eigene Ansicht mit Waashton.
 
 | Paket | Umsetzung | Abnahme |
 | --- | --- | --- |
@@ -140,27 +140,38 @@ Jede Tabellenzeile ist ein einzeln prüfbares Paket. Gemeinsame Layouts und Komp
 | [Gastangebote](https://www.figma.com/design/2jPxrRryKJS0HTtILbJoHe/OMXFC-Vereinswebsite?node-id=144-74441) | Gastumfrage mit ihren Freigaben, Fanfiction-Vorschau und öffentliche EARDRAX-Folgen abbilden. | Ohne aktive Umfrage bleibt die Navigation stimmig. Volltexte und nicht gelistete Angebote behalten ihre Zugriffs- und Sichtbarkeitsregeln. |
 | [Zugang und Fehler](https://www.figma.com/design/2jPxrRryKJS0HTtILbJoHe/OMXFC-Vereinswebsite?node-id=144-77049) sowie [Anmeldung](https://www.figma.com/design/2jPxrRryKJS0HTtILbJoHe/OMXFC-Vereinswebsite?node-id=130-3771) | Registrierung, Login, Passwortbestätigung und -reset, zweiter Faktor samt Ersatzcode, E-Mail-Bestätigung, Einladungen, ausstehende Freigabe und Fehlerseiten gestalten. | Gültige, abgelaufene und abgewiesene Zugriffe sowie die Rückkehr zum vorgesehenen Ziel funktionieren. |
 
+### Hinweise zur Abnahme von Etappe 3
+
+- Der Google-Kalender wechselt unter 768 Pixeln zur Agenda. Bei blockierter Einbettung bleibt der externe Link bedienbar. Die Darstellung im eingebetteten Kalender bestimmt Google.
+- [Veranstaltungsanmeldung](../../resources/views/veranstaltungen/anmeldung.blade.php) und Bestätigung verwenden die Preise und Optionen der konkreten Veranstaltung. Die Vorschau zeigt die Eingaben, der Server prüft und berechnet die Bestellung beim Absenden erneut. Ohne veröffentlichte Veranstaltung führt `/veranstaltungen/aktuell` zum Kalenderhinweis.
+- Neue Teameinladungen führen über eine signierte Vorschau zur bisherigen Jetstream-Bestätigung. Bereits versandte Einladungslinks bleiben gültig.
+- [EARDRAX](../../resources/views/livewire/hoerbuch-index.blade.php) bleibt ein nicht gelistetes Angebot. Folgen, Produktionsstand und Besetzung stammen aus den vorhandenen Daten. Für den Player im [Figma-Entwurf](https://www.figma.com/design/2jPxrRryKJS0HTtILbJoHe/OMXFC-Vereinswebsite?node-id=144-74441) fehlen öffentliche Audioquellen je Folge. Er bleibt zurückgestellt.
+
 ## 4 · Mitgliederbereich und Kommandozentrale
 
 ### 4.1 · Navigation zuerst
 
 [Menü und Bereiche](https://www.figma.com/design/2jPxrRryKJS0HTtILbJoHe/OMXFC-Vereinswebsite?node-id=131-3979) · [Navigation im Projekt](../../app/Support/Navigation)
 
-- [ ] Breite und eingeklappte Seitenleiste, mobile Navigation, Kopfleiste, Profilmenü, Baxx-Guthaben und „Alle Bereiche“ aus derselben gefilterten Menüstruktur erzeugen. Die fünf Bereiche Community, Lesen & Entdecken, Termine & Treffen, Projekte & Mitmachen und Verein erhalten.
-- [ ] `NavigationContext`, `NavigationBuilder`, `NavigationSearch` und `PageNavigation` weiterverwenden. „Kommandozentrale“ und „MAPDRAX“ als sichtbare Namen mit den bisherigen Suchbegriffen „Dashboard“ und „Maddraxiversum“ verbinden. Freigeschaltete Direktziele aus echten Berechtigungen ableiten.
-- [ ] Menüsuche über Strg/Cmd + K, Treffer ab zwei Zeichen, leere Trefferliste, Escape und Fokusrückgabe prüfen. Derselbe Zugriff gilt für Menü, Suche, `/mary/spotlight` und direkte Seitenaufrufe.
-- [ ] Auf jeder internen Seite Menü, aktiven Bereich, Rückweg und mobile Bedienung nach direktem Aufruf, Livewire-Navigation, Zurück und Teamwechsel prüfen. `/` führt berechtigte Mitglieder weiterhin zum Dashboard.
+- [x] Breite und eingeklappte Seitenleiste, mobile Navigation, Kopfleiste, Profilmenü, Baxx-Guthaben und „Alle Bereiche“ aus derselben gefilterten Menüstruktur erzeugen. Die fünf Bereiche Community, Lesen & Entdecken, Termine & Treffen, Projekte & Mitmachen und Verein erhalten.
+- [x] `NavigationContext`, `NavigationBuilder`, `NavigationSearch` und `PageNavigation` weiterverwenden. „Kommandozentrale“ und „MAPDRAX“ als sichtbare Namen mit den bisherigen Suchbegriffen „Dashboard“ und „Maddraxiversum“ verbinden. Freigeschaltete Direktziele aus echten Berechtigungen ableiten.
+- [x] Menüsuche über Strg/Cmd + K, Treffer ab zwei Zeichen, leere Trefferliste, Escape und Fokusrückgabe prüfen. Derselbe Zugriff gilt für Menü, Suche, `/mary/spotlight` und direkte Seitenaufrufe.
+- [x] Auf jeder internen Seite Menü, aktiven Bereich, Rückweg und mobile Bedienung nach direktem Aufruf, Livewire-Navigation, Zurück und Teamwechsel prüfen. `/` führt berechtigte Mitglieder weiterhin zum Dashboard.
 
 ### 4.2 · Dashboard als erste vollständige Mitgliederseite
 
 [Desktop](https://www.figma.com/design/2jPxrRryKJS0HTtILbJoHe/OMXFC-Vereinswebsite?node-id=113-3635) · [Mobil](https://www.figma.com/design/2jPxrRryKJS0HTtILbJoHe/OMXFC-Vereinswebsite?node-id=113-4133) · [DashboardController](../../app/Http/Controllers/DashboardController.php) · [Blade-Vorlage](../../resources/views/dashboard.blade.php)
 
-- [ ] „Wudan zum Gruße, {Vorname}!“ mit geeignetem Ersatz bei fehlendem Namen anzeigen. „Zu erledigen“, „Neues im Verein“, nächster Termin, Baxx, Umfrage und Vereinszahlen mit vorhandenen Diensten verbinden. Für fehlende Daten sinnvolle Leerzustände vorsehen.
-- [ ] Aufgaben, Aktivitätsfilter und Nachladen mit `DashboardActivityFeed` erhalten. Rollenabhängige Anträge und Prüfungen, Kontohinweise, Sonderaktionen, Maddraxikon-Serie und offene Rollenspielaktionen erreichbar halten. Vor dem Verschieben eines Moduls sein neues Ziel absichern.
-- [ ] „Schnellstart“ und „Dein Fortschritt“ entfernen. Kein Sparziel und keine Reihenfolge für Belohnungen voraussetzen. Nicht mehr benötigte Dashboard-Abfragen erst nach Prüfung weiterer Aufrufer entfernen.
-- [ ] [DashboardTest](../../tests/Feature/DashboardTest.php), [Dashboard im Browser](../../tests/e2e/dashboard.spec.js), [UX-Seitentests](../../tests/e2e/ux-pages.spec.js), [Rollentests](../../tests/e2e/ux-roles.spec.js) und [Ablauftests](../../tests/e2e/ux-workflows.spec.js) auf die neue Begrüßung, tatsächliche Aufgaben, Navigation, Schriften und mobile Lesbarkeit umstellen.
+- [x] „Wudan zum Gruße, {Vorname}!“ mit geeignetem Ersatz bei fehlendem Namen anzeigen. „Zu erledigen“, „Neues im Verein“, nächster Termin, Baxx, Umfrage und Vereinszahlen mit vorhandenen Diensten verbinden. Für fehlende Daten sinnvolle Leerzustände vorsehen.
+- [x] Aufgaben, Aktivitätsfilter und Nachladen mit `DashboardActivityFeed` erhalten. Rollenabhängige Anträge und Prüfungen, Kontohinweise, Sonderaktionen, Maddraxikon-Serie und offene Rollenspielaktionen erreichbar halten. Vor dem Verschieben eines Moduls sein neues Ziel absichern.
+- [x] „Schnellstart“ und „Dein Fortschritt“ entfernen. Kein Sparziel und keine Reihenfolge für Belohnungen voraussetzen. Nicht mehr benötigte Dashboard-Abfragen erst nach Prüfung weiterer Aufrufer entfernen.
+- [x] [DashboardTest](../../tests/Feature/DashboardTest.php), [Dashboard im Browser](../../tests/e2e/dashboard.spec.js), [UX-Seitentests](../../tests/e2e/ux-pages.spec.js), [Rollentests](../../tests/e2e/ux-roles.spec.js) und [Ablauftests](../../tests/e2e/ux-workflows.spec.js) auf die neue Begrüßung, tatsächliche Aufgaben, Navigation, Schriften und mobile Lesbarkeit umstellen.
 
 **Abnahme** — Nach dem Login sieht jede Rolle die vorgesehenen Aufgaben. Menü, Suche und Direktaufrufe stimmen überein. Das Dashboard funktioniert auch ohne offene Aufgaben, nächste Veranstaltung oder aktive Umfrage.
+
+Der [Bereichsüberblick](../../resources/views/navigation/areas.blade.php) liegt unter `/bereiche`. Die Menüsuche findet auch die früheren Bezeichnungen. Beim Teamwechsel gelten die jeweiligen Zugriffsregeln der Zielseite. Die Veranstaltungsverwaltung folgt der Vereinsrolle, die Umfrageverwaltung der Rolle im aktiven Team. Der [Navigationstest](../../tests/Feature/UxNavigationTest.php) vergleicht Direktaufruf, Bereiche und Suche.
+
+Der nächste Termin ist die erste laufende oder kommende veröffentlichte Veranstaltung. Ohne Termin führt die Kommandozentrale zum Kalender. Die [Browserprüfungen](../../tests/e2e/ux-pages.spec.js) decken die Menüziele der vier Rollen und schmale Ansichten ab. Die endgültige Freigabe auf einem echten Smartphone steht vor dem Release an.
 
 ## 5 · Interne Funktionen in fachlichen Paketen
 

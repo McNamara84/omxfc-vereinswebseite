@@ -88,6 +88,7 @@ use App\Livewire\TodoShow;
 use App\Livewire\Umfragen\UmfrageVerwaltung;
 use App\Livewire\Umfragen\UmfrageVote;
 use App\Models\Poll;
+use App\Models\TeamInvitation;
 use App\Models\Veranstaltung;
 use App\Services\MaddraxiversumAccess;
 use Illuminate\Support\Facades\Auth;
@@ -95,6 +96,12 @@ use Illuminate\Support\Facades\Route;
 
 // Umfrage (aktuelle aktive) – öffentlich oder intern je nach Konfiguration
 Route::livewire('/umfrage', UmfrageVote::class)->name('umfrage.aktuell');
+
+Route::get('/einladungen/{invitation}', function (TeamInvitation $invitation) {
+    abort_unless(strcasecmp(Auth::user()->email, $invitation->email) === 0, 403);
+
+    return view('auth.invitation', ['invitation' => $invitation]);
+})->middleware(['auth', 'verified', 'signed'])->name('team-invitations.preview');
 
 // Öffentliche Seiten
 Route::get('/', [PageController::class, 'home'])
@@ -232,6 +239,8 @@ Route::middleware(['auth', 'verified', 'redirect.if.anwaerter'])->group(function
         Route::delete('/{fanfiction}', [FanfictionAdminController::class, 'destroy'])->name('destroy');
         Route::post('/{fanfiction}/veroeffentlichen', [FanfictionAdminController::class, 'publish'])->name('publish');
     });
+
+    Route::view('/bereiche', 'navigation.areas')->middleware('can:access-dashboard')->name('bereiche');
 
     Route::controller(DashboardController::class)->group(function () {
         Route::get('/dashboard', 'index')->middleware('can:access-dashboard')->name('dashboard');

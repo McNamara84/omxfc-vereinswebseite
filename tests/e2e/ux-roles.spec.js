@@ -19,7 +19,7 @@ const login = async (page, role) => {
     await page.locator('input[name=password]').fill('password');
     await page.locator('input[name=password]').press('Enter');
     await expect(page).toHaveURL(/\/dashboard$/);
-    await expect(page.getByTestId('dashboard-quick-actions')).toBeVisible();
+    await expect(page.getByTestId('dashboard-tasks')).toBeVisible();
 };
 const screenshot = async (page, name, fullPage = false) => {
     if (!capture) return;
@@ -38,15 +38,12 @@ for (const role of ['admin', 'vorstand', 'kassenwart', 'mitglied']) {
         test.setTimeout(90_000);
         await page.setViewportSize({ width: 1440, height: 1000 });
         await login(page, role);
-        const quick = page.getByRole('navigation', { name: 'Schnellstart', exact: true });
-        await expect(quick.getByRole('link')).toHaveCount(4);
+        await expect(page.getByRole('heading', { level: 1 })).toContainText('Wudan zum Gruße');
+        await expect(page.getByRole('navigation', { name: 'Schnellstart' })).toHaveCount(0);
+        await expect(page.getByTestId('dashboard-task-verification')).toHaveCount(role === 'mitglied' ? 0 : 1);
+        await expect(page.getByTestId('dashboard-task-applicants')).toHaveCount(role === 'mitglied' ? 0 : 1);
         if (role === 'mitglied') {
-            await expect(quick.getByRole('link', { name: /Termine/ })).toBeVisible();
-            await expect(quick.getByRole('link', { name: 'Challenges prüfen' })).toHaveCount(0);
             await expect(page.getByTestId('member-sidebar-navigation').getByText('Vorstand', { exact: true })).toHaveCount(0);
-        } else {
-            await expect(quick.getByRole('link', { name: 'Challenges prüfen' })).toBeVisible();
-            await expect(quick.getByRole('link', { name: 'Mitgliedsanträge' })).toBeVisible();
         }
         await expect(page.locator('[aria-current="page"]')).toHaveCount(1);
         await axe(page);
@@ -54,9 +51,9 @@ for (const role of ['admin', 'vorstand', 'kassenwart', 'mitglied']) {
 
         await page.setViewportSize({ width: 390, height: 844 });
         await page.reload();
-        await expect(page.locator('#dashboard-details-progress')).not.toHaveAttribute('open');
-        await expect(page.getByTestId('dashboard-quick-actions')).toBeVisible();
-        if (role === 'mitglied') await expect(quick.getByRole('link').first()).toBeInViewport();
+        await expect(page.locator('#dashboard-details-community')).not.toHaveAttribute('open');
+        await expect(page.getByTestId('dashboard-tasks')).toBeVisible();
+        if (role === 'mitglied') await expect(page.getByTestId('dashboard-tasks').getByRole('link').first()).toBeInViewport();
         expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
         await screenshot(page, `${role}-mobil`);
         await page.getByTestId('member-drawer-toggle').click();

@@ -1,17 +1,14 @@
 <x-app-layout :title="'Kontakt zu '.$ag->name.' – Offizieller MADDRAX Fanclub e. V.'" description="Öffentliche Kontaktmöglichkeit zu einer Arbeitsgruppe des OMXFC, ohne die Zieladresse im Seitenquelltext offenzulegen.">
-    <x-public-page class="space-y-6">
-        <x-ui.page-header
-            eyebrow="Arbeitsgruppenkontakt"
-            :title="'Kontakt zu '.$ag->name"
-            description="Nutze dieses Formular, um der Arbeitsgruppe direkt eine Nachricht zu schicken. Die Zieladresse bleibt dabei serverseitig geschützt."
-        >
-            <x-slot:actions>
-                <a href="{{ route('arbeitsgruppen') }}" wire:navigate class="btn btn-ghost rounded-full bg-base-100/75">Zur Übersicht</a>
-            </x-slot:actions>
-        </x-ui.page-header>
+    <x-einschlag.banner :title="$ag->name" back="arbeitsgruppen" label="Alle Arbeitsgruppen" art="kontakt-ag">
+        @if ($ag->logo_path)
+            <img class="mx-ag-mark" src="{{ asset('storage/'.$ag->logo_path) }}" alt="Logo der {{ $ag->name }}">
+        @endif
+    </x-einschlag.banner>
+
+    <div class="mx-frame mx-story mx-arbeitsgruppen-kontakt">
 
         <section class="grid gap-6 lg:grid-cols-[minmax(0,1fr)_22rem] lg:items-start">
-            <x-ui.panel title="Nachricht senden" description="Die Nachricht wird direkt an die hinterlegte Kontaktadresse der Arbeitsgruppe weitergeleitet.">
+            <x-ui.panel title="Deine Nachricht" description="Die Nachricht wird direkt an die hinterlegte Kontaktadresse der Arbeitsgruppe weitergeleitet.">
                 @if (session('status'))
                     <div class="alert alert-success mb-6" data-testid="ag-contact-success">
                         <span>{{ session('status') }}</span>
@@ -25,6 +22,7 @@
                 @endif
 
                 <form method="POST" action="{{ route('arbeitsgruppen.kontakt.senden', $ag) }}" class="space-y-4" data-testid="ag-contact-form">
+                    <x-ui.error-summary />
                     @csrf
 
                     <x-input
@@ -91,5 +89,6 @@
                 </x-ui.panel>
             </div>
         </section>
-    </x-public-page>
+    </div>
+    <x-einschlag.more />
 </x-app-layout>

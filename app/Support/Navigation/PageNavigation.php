@@ -14,7 +14,7 @@ class PageNavigation
     {
         $route = request()->route()?->getName() ?? '';
         $root = $scope === 'member'
-            ? ['label' => 'Dashboard', 'link' => route('dashboard')]
+            ? ['label' => 'Kommandozentrale', 'link' => route('dashboard')]
             : ['label' => 'Startseite', 'link' => $this->context->publicHome($user)];
         if (in_array($route, ['home', 'dashboard'], true)) {
             return ['title' => $root['label'], 'breadcrumbs' => []];

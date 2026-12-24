@@ -13,7 +13,6 @@ use App\Services\MembersTeamProvider;
 use App\Services\ReviewBaxxService;
 use App\Services\TourAssignmentService;
 use App\Services\UserRoleService;
-use App\Support\Navigation\NavigationBuilder;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Cache;
@@ -69,14 +68,6 @@ class DashboardController extends Controller
         $dashboard = $this->dashboardMetricsService->build($user, $team, $userRole, $anwaerter->count());
         $showGovernanceTools = in_array($userRole, $allowedRoles, true);
         $dashboardGreeting = $this->resolveDashboardGreeting($user);
-        $dashboardDescription = $this->resolveDashboardDescription(
-            $userRole,
-            $allowedRoles,
-            $anwaerter->count(),
-            $dashboard['pendingVerification'],
-        );
-        $dashboardPrimaryAction = collect($dashboard['tasks'])
-            ->first(fn (array $task): bool => ($task['count'] ?? 0) > 0);
         ['entries' => $topUsersEntries, 'summary' => $topUsersSummary, 'payload' => $topUsersPayload] = $this->buildTopUsersViewData($dashboard['topUsers']);
 
         return view('dashboard', [
@@ -86,9 +77,6 @@ class DashboardController extends Controller
             'allowedRoles' => $allowedRoles,
             'prominentReviewSpecialOffer' => $this->reviewBaxxService->getProminentSpecialOffer(),
             'dashboardGreeting' => $dashboardGreeting,
-            'dashboardDescription' => $dashboardDescription,
-            'dashboardPrimaryAction' => $dashboardPrimaryAction,
-            'quickActions' => app(NavigationBuilder::class)->quickActions($user),
             'showGovernanceTools' => $showGovernanceTools,
             'topUsersEntries' => $topUsersEntries,
             'topUsersSummary' => $topUsersSummary,
@@ -122,22 +110,9 @@ class DashboardController extends Controller
 
     private function resolveDashboardGreeting(User $user): string
     {
-        $preferredName = trim((string) ($user->vorname ?: str($user->name)->before(' ')));
+        $preferredName = trim((string) $user->vorname) ?: str(trim((string) $user->name))->before(' ')->toString();
 
-        return $preferredName !== '' ? "Willkommen zurück, {$preferredName}" : 'Willkommen zurück';
-    }
-
-    private function resolveDashboardDescription(Role $userRole, array $allowedRoles, int $applicantCount, int $pendingVerification): string
-    {
-        if (! in_array($userRole, $allowedRoles, true)) {
-            return 'Deine nächsten Schritte, dein Fortschritt und Neues aus der Community.';
-        }
-
-        $openGovernanceTasks = $applicantCount + $pendingVerification;
-
-        return $openGovernanceTasks > 0
-            ? trans_choice(':count Verwaltungsaufgabe wartet auf dich.|:count Verwaltungsaufgaben warten auf dich.', $openGovernanceTasks, ['count' => $openGovernanceTasks])
-            : 'Deine nächsten Schritte und der aktuelle Stand im Verein.';
+        return $preferredName !== '' ? "Wudan zum Gruße, {$preferredName}!" : 'Wudan zum Gruße!';
     }
 
     public function approveAnwaerter(User $user)

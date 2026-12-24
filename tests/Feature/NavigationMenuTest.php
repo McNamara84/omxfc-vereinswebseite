@@ -41,7 +41,7 @@ test('guest navigation uses public sections and featured actions', function (): 
     $response->assertSeeText('Termine');
     $response->assertSeeText('Spenden');
     $response->assertSeeText('Login');
-    $response->assertDontSeeText('Dashboard');
+    $response->assertDontSeeText('Kommandozentrale');
     $response->assertDontSeeText('Vorstand');
     $response->assertDontSeeText('Admin');
 });
@@ -87,7 +87,7 @@ test('navigation variant cannot be changed by the client', function (): void {
 });
 test('guest navigation renders without polls table', function (): void {
     Schema::drop('polls');
-    $this->get(route('home'))->assertOk()->assertSeeText('Mitglied werden')->assertDontSeeText('Dashboard');
+    $this->get(route('home'))->assertOk()->assertSeeText('Mitglied werden')->assertDontSeeText('Kommandozentrale');
 });
 test('guest navigation ignores active polls with invalid legacy visibility values', function (): void {
     $user = User::factory()->create();
@@ -102,7 +102,7 @@ test('member navigation shows reorganized sections without governance links', fu
     $crawler = new Crawler($response->getContent());
     $navigationText = preg_replace('/\s+/u', ' ', $crawler->filter('[data-testid="member-sidebar-navigation"]')->text());
     $response->assertOk();
-    $response->assertSeeText('Dashboard');
+    $response->assertSeeText('Kommandozentrale');
     $response->assertSeeText('Community');
     $response->assertSeeText('Lesen & Entdecken');
     $response->assertSeeText('Termine & Treffen');
@@ -289,7 +289,7 @@ test('member profile menu includes its visible name in the accessible name', fun
     $crawler = new Crawler($response->getContent());
     $trigger = $crawler->filter('summary[data-testid="profile-menu-trigger"]');
     expect($trigger)->toHaveCount(1)
-        ->and(trim($trigger->filter('span')->text()))->toBe('Ada')
+        ->and(trim($trigger->filter('span:not([aria-hidden])')->text()))->toBe('Ada')
         ->and($trigger->attr('aria-label'))->toBe('Profilmenü von Ada öffnen');
 });
 test('admin users see admin menu with statistik link', function (): void {

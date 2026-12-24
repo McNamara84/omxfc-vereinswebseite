@@ -1,0 +1,259 @@
+/* Seitenköpfe und öffentliche Inhalte */
+.mx-story-head {
+    --motif: url('/images/einschlag/archiv.webp');
+    --align: 100% 50%;
+    --size: auto 100%;
+    background:
+        linear-gradient(90deg, #111110 18%, #111110eb 39%, #11111020 84%),
+        linear-gradient(0deg,#111110,transparent 28%), var(--motif) var(--align) / var(--size) no-repeat, #111110;
+    overflow: hidden;
+}
+.mx-story-head .mx-frame {
+    position: relative;
+    min-height: clamp(16rem, 24vw, 22rem);
+    padding-block: 1.75rem 3rem;
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    justify-content: center;
+}
+.mx-story-head .mx-back { font: 600 .75rem/1.3 var(--font-label); color: var(--color-secondary); letter-spacing: .12em; }
+.mx-story-head h1 {
+    font: 400 clamp(3rem, 5.65vw, 5.125rem)/1.13 var(--font-headline);
+    text-transform: uppercase;
+    margin-block: .7rem 1rem;
+    max-width: 77%;
+    overflow-wrap: anywhere;
+    hyphens: auto;
+}
+.mx-story-lead { font: 400 1.25rem/1.5 var(--font-sans); max-width: min(39rem, 58%); text-wrap: pretty; }
+.mx-art-termine { --motif: url('/images/einschlag/termine.webp'); --size: 87% auto; }
+.mx-art-terminal { --motif: url('/images/einschlag/belohnungen.webp'); }
+.mx-art-projekte, .mx-art-buch {
+    --motif: url('/images/einschlag/projekte.webp');
+    --size: 150% auto;
+    --align: 0% 19%;
+    background-image: linear-gradient(90deg, #111110 37%, #111110f7 50%, transparent 84%), linear-gradient(0deg,#111110,transparent 28%), var(--motif);
+}
+.mx-art-buch { --align: -106% 46%; }
+.mx-art-zugang { --motif: url('/images/einschlag/waashton-2557.webp'); --size: 76% auto; --align: 100% 45%; }
+.mx-art-fest { --motif: url('/images/einschlag/fest.webp'); --size: 65% auto; }
+.mx-art-spenden { --motif: url('/images/einschlag/spenden.webp'); }
+.mx-art-kontakt-ag { --motif: url('/images/einschlag/papier.webp'); }
+.mx-art-kontakt-ag .mx-frame { min-height: 15rem; }
+.mx-ag-mark { position: absolute; right: 0; top: 26%; height: 48%; width: 18%; object-fit: contain; }
+.mx-story { padding-block: 2.5rem 4rem; overflow-wrap: anywhere; }
+.mx-story .omxfc-panel, .mx-story article, .mx-story .btn { border-radius: 0; box-shadow: none; }
+.mx-story :is(h2,h3), .mx-gallery h2 { font: 700 1.6rem/1.2 var(--font-condensed); color: var(--color-base-content); }
+.mx-story .omxfc-panel > div:first-child > .space-y-2 > h2, .mx-story .mx-title {
+    text-transform: uppercase;
+    font: 400 clamp(1.55rem,2.1vw,2rem)/1.2 var(--font-headline);
+    padding-left: .55em;
+    border-left: .12em solid var(--color-primary);
+    margin-bottom: .85rem;
+}
+.mx-story .mx-title::before { content: none; }
+.mx-story :where(p,li) { color: var(--color-secondary); }
+.mx-story :where(a,button):focus-visible, .mx-years a:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 3px; }
+.mx-story :where(input:not([type=checkbox],[type=radio]),textarea,select,.input,.textarea,.select) { border-radius: 0; }
+.mx-columns, .mx-context, .mx-team-list { display: grid; gap: 1.5rem; grid-template-columns: repeat(2,minmax(0,1fr)); }
+.mx-context { margin-top: 2.25rem; }
+.mx-team-list > article { padding: .5rem; }
+.mx-team-list > article > div:nth-child(2) { display: block; }
+.mx-team-list [data-testid="ag-logo-stage"] { height: 6rem; min-height: 0; padding: 1rem; justify-content: start; }
+.mx-team-list [data-testid="ag-logo-image"] { max-height: 100%; }
+.mx-team-list article :is(dd,dt), .mx-story .mx-tile { overflow-wrap: anywhere; }
+.mx-ehrenmitglieder article img { object-position: 50% 32%; }
+.mx-impacts article { position: relative; padding-left: 3.5rem; border: 0; border-top: 1px solid var(--omxfc-line); background: transparent; }
+.mx-impacts article > img { position: absolute; top: 1.5rem; left: .25rem; }
+.mx-calendar iframe { width: 100%; height: clamp(34rem, 55vw, 47rem); border: 1px solid var(--omxfc-line); color-scheme: light; background: var(--color-base-100); }
+.mx-calendar .mx-title { margin: 0; }
+.mx-calendar .mx-cta img { filter: brightness(.15); }
+.mx-calendar .mx-cta::after { display: none; }
+.mx-document { display: grid; grid-template-columns: minmax(16rem,31%) minmax(0,1fr); gap: 3.25rem; align-items: start; }
+.mx-toc { position: sticky; top: 1.25rem; max-height: calc(100dvh - 2.5rem); overflow: auto; }
+.mx-toc .mx-rule { font: 600 .8rem/1.6 var(--font-label); color: var(--color-primary); margin-bottom: .75rem; }
+.mx-toc a { display: flex; padding: .75rem .125rem; gap: 1rem; border-bottom: 1px solid var(--omxfc-line); }
+.mx-toc a::after { content: "↓"; margin-left: auto; color: var(--color-primary); }
+.mx-toc a:hover { color: var(--color-primary); }
+.mx-prose { line-height: 1.68; font-size: 1.0625rem; }
+.mx-prose-end { grid-column: 2; display: grid; gap: 1.25rem; }
+.mx-article { padding-block: 1.25rem 1.75rem; border-bottom: 1px solid var(--omxfc-line); scroll-margin-top: 2rem; }
+.mx-article:target h2 { color: var(--color-primary); }
+.mx-article h2 { font-size: 1.875rem; margin-bottom: .875rem; }
+.mx-article h3 { font-size: 1.25rem; margin-block: 1rem .25rem; }
+.mx-article :is(p,ul,ol) { margin-top: .5rem; }
+.mx-article a { text-decoration: underline; text-underline-offset: .15em; }
+
+/* Vereinschronik und Großansicht */
+.mx-stack, .mx-photographs { position: absolute; right: 0; width: 36%; height: 61%; display: flex; justify-content: center; align-items: center; }
+.mx-stack img, .mx-photographs img { height: 93%; width: auto; max-width: 70%; object-fit: cover; transform: rotate(-12deg); box-shadow: 0 .4rem 1rem #0009; }
+.mx-stack img:nth-child(2) { transform: none; z-index: 1; height: 110%; }
+.mx-stack img:last-child { transform: rotate(12deg); }
+.mx-photographs img { border: .5rem solid #f3ead4; position: absolute; transform: rotate(9deg) translateX(12%); }
+.mx-photographs img + img { transform: rotate(-7deg) translateX(-8%); }
+.mx-years { display: flex; align-items: center; flex-wrap: wrap; gap: 1rem 2rem; background: var(--color-base-100); padding: 1rem 1.5rem; }
+.mx-years a { padding-block: .45rem; font: 700 1.25rem var(--font-condensed); }
+.mx-years a:last-child { margin-left: auto; }
+.mx-years a:hover { color: var(--color-primary); }
+.mx-timeline { display: grid; grid-template-columns: minmax(7rem,15%) minmax(0,1fr); gap: 0 2rem; }
+.mx-timeline > h2 { font: 400 clamp(2.5rem,5vw,4.5rem)/1.1 var(--font-headline); color: var(--color-primary); scroll-margin-top: 1rem; padding-top: 2rem; }
+.mx-milestone { grid-column: 2; display: flex; gap: 2rem; padding-block: 2rem; border-bottom: 1px solid var(--omxfc-line); }
+.mx-milestone p { margin-top: .75rem; font-size: 1.125rem; line-height: 1.6; }
+.mx-milestone .mx-label { color: var(--color-primary); }
+.mx-milestone button { flex: 0 0 42%; cursor: zoom-in; min-width: 0; align-self: start; text-align: left; }
+.mx-milestone button > img { aspect-ratio: 16/9; object-fit: cover; }
+.mx-milestone button span { display: flex; justify-content: space-between; gap: .75rem; font-size: .875rem; align-items: center; margin-top: .625rem; }
+.mx-gallery { position: fixed; margin: auto; width: 100%; height: 100dvh; max-width: none; max-height: none; background: #111110; color: var(--color-base-content); padding: 3.5rem 3vw 1rem; }
+.mx-gallery[open] { display: grid; align-content: center; justify-items: center; gap: 1rem; }
+html:has(.mx-gallery[open]) { overflow: hidden; }
+.mx-gallery figure { max-width: 100%; text-align: center; }
+.mx-gallery picture img { max-height: 66dvh; object-fit: contain; margin: auto; }
+.mx-gallery h2 { margin: 1rem auto .5rem; }
+.mx-gallery .mx-label { justify-content: center; }
+.mx-gallery > div { display: flex; align-items: center; gap: 1.25rem; }
+.mx-gallery button { cursor: pointer; min-width: 2.875rem; min-height: 2.875rem; background: var(--color-base-100); font-size: 1.5rem; }
+.mx-gallery button:hover { color: var(--color-primary); }
+.mx-gallery-close { position: absolute; top: 1rem; right: 2rem; }
+@media (width < 880px) {
+    .mx-document, .mx-context, .mx-team-list, .mx-columns, .mx-timeline { grid-template-columns: minmax(0,1fr); gap: 1.25rem; }
+    .mx-toc { position: static; max-height: none; }
+    .mx-prose-end, .mx-milestone { grid-column: auto; }
+    .mx-milestone, .mx-calendar .mx-heading { flex-direction: column; align-items: stretch; }
+    .mx-milestone { padding-top: .25rem; gap: 1rem; }
+    .mx-milestone button { width: 100%; }
+    .mx-story-head h1 { font-size: clamp(2.4rem,8vw,3.8rem); max-width: 100%; }
+}
+@media (width < 700px) {
+    .mx-story-head { background-size: cover,cover,auto 13.5rem; background-position: center,center,85% top; }
+    .mx-art-buch { background-size: cover,cover,180% auto; background-position: center,center,-59% 46%; }
+    .mx-art-projekte { background-size: cover,cover,180% auto; background-position: center,center,15% 23%; }
+    .mx-story-head .mx-frame { min-height: 13.5rem; padding-block: 1.25rem 2rem; }
+    .mx-story-lead { font-size: 1.0625rem; max-width: 100%; }
+    .mx-story { padding-block: 1.875rem 3rem; }
+    .mx-story-head:not(.mx-art-kontakt-ag)::before { content: ""; height: 13.5rem; position: absolute; inset: 0; background: linear-gradient(0deg,#111110 4%, #1111109e 60%,transparent); }
+    .mx-story-head { position: relative; }
+    .mx-art-autoren .mx-frame, .mx-art-chronik .mx-frame { padding-top: 8rem; }
+    .mx-stack, .mx-photographs { top: .75rem; height: 7rem; width: 60%; right: 10%; }
+    .mx-years { gap: .25rem 1rem; }
+    .mx-years .mx-label { width: 100%; }
+    .mx-years a:last-child { margin-left: 0; }
+    .mx-ag-mark { position: static; width: 4rem; }
+    .mx-gallery picture img { max-height: 55dvh; }
+    .mx-gallery h2 { font-size: 1.25rem; }
+}
+
+/* Zugang und Kontohilfe */
+.mx-login-page {
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(25rem, 2fr);
+    min-height: 100svh;
+    background: #111110;
+}
+.mx-waashton {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: space-between;
+    padding: clamp(1.25rem, 3vw, 3.5rem);
+    background: linear-gradient(0deg,#0006,transparent 35%), url('/images/einschlag/zugang.webp') 50% 49% / cover;
+}
+.mx-access-brand { display: flex; align-items: center; gap: 1.5rem; }
+.mx-welcome { background: #111110; padding: 1rem 1.375rem; font-size: 1.125rem; }
+.mx-welcome strong, .mx-login-form h1 {
+    font: 400 clamp(2.5rem,3.3vw,4rem)/1.16 var(--font-headline);
+    text-transform: uppercase;
+    display: block;
+    margin-block: .5rem;
+}
+.mx-login-form {
+    min-width: 0;
+    align-self: center;
+    justify-self: center;
+    width: min(100% - 4.5rem, 28.5rem);
+    padding-block: 3rem;
+    overflow-wrap: anywhere;
+}
+.mx-login-form h1 { margin-block: 1.25rem; }
+:is(.mx-login-form,.mx-access) .input:focus-within { outline: 2px solid var(--color-primary); outline-offset: 2px; }
+:is(.mx-login-form,.mx-access) .input input:focus { outline: none; box-shadow: none; }
+.mx-login-form > p:not(.mx-label) { color: var(--color-secondary); margin-bottom: 1.125rem; }
+.mx-login-form :is(legend,label) { font-size: 1rem; font-weight: 600; }
+:is(.mx-login-form,.mx-access) :is(.input,.checkbox) { border-radius: 0; border-color: #514d46; }
+:is(.mx-login-form,.mx-access) .input { min-height: 2.875rem; width: 100%; background-color: #111110; }
+.mx-login-form .mx-cta { margin-block: 1rem .5rem; width: 100%; justify-content: space-between; }
+.mx-login-form > a:not(.mx-cta) {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-block: 1rem;
+    font-weight: 600;
+    gap: 1rem;
+}
+.mx-login-form > a:not(.mx-cta)::after { content: '→'; color: var(--color-primary); }
+.mx-login-form > a:not(.mx-cta):hover { color: var(--color-primary); }
+.mx-login-form [data-testid="login-forgot-password"] { border-bottom: 1px solid var(--omxfc-line); margin-bottom: .5rem; }
+.mx-access .omxfc-panel { background: none; padding: 0; border: 0; }
+.mx-access section > h2 { margin-bottom: 1rem; }
+.mx-access .flex:has(> .btn), .mx-access .flex:has(> form) { flex-wrap: wrap; gap: .75rem; }
+.mx-access .btn { height: auto; min-height: 2.75rem; white-space: normal; max-width: 100%; margin-inline: 0; }
+.mx-access .btn-primary { flex: 1 1 12rem; }
+.mx-access .mx-cta { display: flex; width: 100%; justify-content: space-between; }
+@media (max-width: 800px) {
+    .mx-login-page { grid-template-columns: minmax(0,1fr); grid-template-rows: clamp(9.5rem,25svh,15rem) 1fr; }
+    .mx-waashton { padding: 1rem; background-position: 50% 41%; }
+    .mx-access-brand { gap: .75rem; }
+    .mx-access-brand img { height: 2.75rem; width: auto; }
+    .mx-welcome { display: none; }
+    .mx-login-form { align-self: start; width: min(100% - 2.25rem,30rem); padding-block: 1.5rem; }
+    .mx-login-form h1 { margin-block: .625rem; }
+}
+
+/* Öffentliche Projekte */
+.mx-vote .omxfc-panel, .mx-episode-detail .omxfc-panel { background: none; border: 0; padding: 0; }
+.mx-vote .card { border-radius: 0; }
+.mx-vote .card:has(:checked) { background: #312116; border-color: var(--color-primary); }
+.mx-vote .btn-primary { flex: 1; }
+.mx-teasers .mx-title { margin-bottom: 1rem; }
+.mx-teaser, .mx-episode {
+    display: flex;
+    gap: 1.25rem;
+    padding-block: 1.5rem;
+    border-top: 1px solid var(--omxfc-line);
+}
+.mx-teaser > img { width: 23%; object-fit: cover; align-self: start; aspect-ratio: 3/4; }
+.mx-teaser h3, .mx-episode strong { margin-block: .375rem; font: 700 1.65rem/1.2 var(--font-condensed); }
+.mx-episode { position: relative; flex-direction: column; padding-right: 2rem; gap: .125rem; }
+.mx-episode::after { position: absolute; right: 0; content: '→'; top: 45%; color: var(--color-primary); }
+.mx-episode:hover strong, .mx-login-form > .mx-label, .mx-welcome .mx-label { color: var(--color-primary); }
+.mx-story details > summary.mx-title { padding-block: 1rem; }
+@media (max-width: 640px) {
+    .mx-teaser { flex-direction: column; gap: .75rem; }
+    .mx-teaser > img { width: 100%; aspect-ratio: 16/9; }
+}
+
+/* Veranstaltung und verbindliche Anmeldung */
+.mx-event { display: grid; grid-template-columns: minmax(0, 2fr) minmax(18rem, 1fr); align-items: start; gap: 2rem; }
+.mx-event-info {
+    grid-area: 1/2;
+    display: grid;
+    gap: 1.25rem;
+    padding: 1.5rem;
+    background: var(--color-base-100);
+    border: 1px solid var(--omxfc-line);
+}
+.mx-event-info .mx-label, .mx-order > div:last-child { color: var(--color-primary); }
+.mx-event #anmeldung { scroll-margin-block: 1rem; }
+.mx-event .prose { overflow-wrap: anywhere; }
+.mx-event :is(select,label.form-control) { width: 100%; display: block; }
+.mx-event .label-text { font-size: 1rem; }
+.mx-event :is(.input,.select) { background: var(--color-neutral); border-color: #514d46; }
+.mx-event .mx-cta { justify-content: space-between; }
+.mx-event :is(h3,legend) { margin-bottom: 1rem; }
+.mx-order { margin-block: 1rem; }
+.mx-order > div { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .5rem; border-top: 1px solid var(--omxfc-line); padding-block: .875rem; }
+.mx-order dd { font-weight: 600; }
+@media (max-width: 800px) {
+    .mx-event { grid-template-columns: minmax(0,1fr); gap: 1.25rem; }
+    .mx-event-info { grid-area: auto; gap: .875rem; padding: 1rem; }
+}

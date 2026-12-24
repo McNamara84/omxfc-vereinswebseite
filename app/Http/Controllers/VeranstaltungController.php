@@ -21,11 +21,13 @@ class VeranstaltungController extends Controller
         private readonly FantreffenRegistrationService $registrationService
     ) {}
 
-    public function aktuell(): RedirectResponse
+    public function aktuell(): RedirectResponse|View
     {
         $veranstaltung = Veranstaltung::featuredPublic();
 
-        abort_if($veranstaltung === null, 404);
+        if ($veranstaltung === null) {
+            return view('veranstaltungen.geschlossen');
+        }
 
         return redirect()->route('veranstaltungen.show', $veranstaltung);
     }
@@ -83,6 +85,7 @@ class VeranstaltungController extends Controller
                 'veranstaltung' => $veranstaltung,
                 'sections' => $veranstaltung->abschnitte()->sichtbar()->get(),
                 'user' => $user,
+                'teilnahmegebuehr' => $this->registrationService->calculatePaymentAmount([], $user !== null, $veranstaltung),
                 'merchArtikel' => $merchArtikel,
                 'merchBestellbar' => $this->registrationService->canOrderMerch($veranstaltung, $merchArtikel),
                 'vipAuthors' => $vipAuthors,

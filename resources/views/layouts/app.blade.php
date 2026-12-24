@@ -1,5 +1,7 @@
 @php($pageNavigation = app(\App\Support\Navigation\PageNavigation::class)->resolve(auth()->user(), 'public'))
 @php($title = $title ?? ($pageNavigation['title'] . ' – Offizieller MADDRAX Fanclub e. V.'))
+@php($login = request()->routeIs('login'))
+@php($editorial = isset($fullWidth) || $login || request()->routeIs('veranstaltungen.*', 'umfrage.aktuell', 'hoerbuecher.index', 'hoerbuecher.show', 'fanfiction.public', 'termine', 'chronik', 'satzung', 'datenschutz', 'impressum', 'ehrenmitglieder', 'arbeitsgruppen', 'arbeitsgruppen.kontakt*', 'spenden', 'changelog'))
 @php($landing = request()->routeIs('home', 'verein', 'baxx', 'kontakt', 'mitglied.werden*', 'verification.verify.de'))
 <!DOCTYPE html>
 <html lang="de" data-theme="einschlag">
@@ -40,27 +42,30 @@
     {{ $head ?? '' }}
 </head>
 
-<body @class(['font-sans antialiased', 'mx-landing' => $landing])>
+<body @class(['font-sans antialiased', 'mx-landing' => $landing, 'mx-editorial' => $editorial])>
     <x-ui.skip-link />
     <x-banner />
     <div class="omxfc-app-shell min-h-screen bg-base-200">
-        @unless($isMinimalTestLayout)
+        @unless($isMinimalTestLayout || $login)
             @livewire('navigation-menu')
         @endunless
 
-        <x-ui.public-context />
-        @unless ($landing)
+        @unless ($login)
+            <x-ui.public-context />
+        @endunless
+        @unless ($landing || $editorial)
             <x-ui.breadcrumbs :items="$pageNavigation['breadcrumbs']" />
         @endunless
 
-        <main id="main-content" tabindex="-1" @class(['relative w-full', 'scroll-mt-24 pb-12 pt-3 sm:pt-5 lg:pb-16' => ! $landing])>
+        <main id="main-content" tabindex="-1" @class(['relative w-full', 'scroll-mt-24 pb-12 pt-3 sm:pt-5 lg:pb-16' => ! $landing && ! $editorial])>
             {{ $slot }}
         </main>
 
-        <!-- Footer -->
-        @persist('footer')
-            <x-footer />
-        @endpersist
+        @unless ($login)
+            @persist('footer')
+                <x-footer />
+            @endpersist
+        @endunless
     </div>
 
     @auth
@@ -71,7 +76,9 @@
     @stack('scripts')
 
     @unless($isMinimalTestLayout)
-        @include('navigation.spotlight', ['scope' => 'public'])
+        @unless ($login)
+            @include('navigation.spotlight', ['scope' => 'public'])
+        @endunless
         @persist('toast')
             <x-toast />
         @endpersist

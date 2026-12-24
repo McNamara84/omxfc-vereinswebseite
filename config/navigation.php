@@ -2,16 +2,16 @@
 
 use App\Enums\Role;
 use App\Models\Poll;
-use App\Models\Todo;
 
 return [
     'auth' => [
         [
             'layout' => 'featured',
-            'title' => 'Dashboard',
+            'title' => 'Kommandozentrale',
+            'search_aliases' => ['Dashboard'],
             'route' => 'dashboard',
             'tour_key' => 'dashboard',
-            'icon' => 'o-home',
+            'icon' => 'o-squares-2x2',
             'active_patterns' => ['dashboard'],
         ],
         [
@@ -65,7 +65,7 @@ return [
                 ['title' => 'Bildersuche', 'route' => 'bildersuche.index', 'active_patterns' => ['bildersuche.*'], 'tour_key' => 'content-bildersuche', 'icon' => 'o-photo', 'config_enabled' => 'bildersuche.enabled', 'search_aliases' => ['Cover', 'Cover-Suche', 'Maddrax-Bildersuche']],
                 ['title' => 'Downloads', 'route' => 'downloads', 'active_patterns' => ['downloads', 'downloads.*'], 'tour_key' => 'content-downloads', 'icon' => 'o-arrow-down-tray'],
                 ['title' => '3D-Modelle', 'route' => '3d-modelle.index', 'active_patterns' => ['3d-modelle.*'], 'tour_key' => 'content-3d-models', 'icon' => 'o-cube'],
-                ['title' => 'Maddraxiversum', 'route' => 'maddraxiversum.index', 'tour_key' => 'content-maddraxiversum', 'icon' => 'o-globe-europe-africa'],
+                ['title' => 'MAPDRAX', 'search_aliases' => ['Maddraxiversum', 'Weltkarte'], 'route' => 'maddraxiversum.index', 'tour_key' => 'content-maddraxiversum', 'icon' => 'o-globe-europe-africa'],
                 ['title' => 'Statistik', 'route' => 'statistik.index', 'active_patterns' => ['statistik.*'], 'tour_key' => 'content-stats', 'icon' => 'o-chart-bar-square'],
             ],
         ],
@@ -231,15 +231,8 @@ return [
         ],
     ],
     'public_routes' => ['home', 'verein', 'baxx', 'kontakt', 'termine', 'satzung', 'chronik', 'ehrenmitglieder', 'arbeitsgruppen', 'arbeitsgruppen.kontakt*', 'spenden', 'changelog', 'impressum', 'datenschutz', 'veranstaltungen.*', 'fantreffen.2026*', 'mitglied.*'],
-    'quick_actions' => [
-        ['title' => 'Rezensionen', 'route' => 'reviews.index', 'icon' => 'o-book-open'],
-        ['title' => 'Challenges & Baxx', 'route' => 'todos.index', 'icon' => 'o-credit-card'],
-        ['title' => 'Tauschbörse', 'route' => 'romantausch.index', 'icon' => 'o-arrows-right-left', 'audience' => 'member'],
-        ['title' => 'Termine', 'route' => 'termine', 'icon' => 'o-calendar-days', 'audience' => 'member'],
-        ['title' => 'Challenges prüfen', 'route' => 'todos.index', 'parameters' => ['filter' => 'pending'], 'icon' => 'o-shield-check', 'can' => ['verify', Todo::class]],
-        ['title' => 'Mitgliedsanträge', 'route' => 'dashboard', 'fragment' => 'dashboard-applicants', 'icon' => 'o-user-plus', 'audience' => 'governance'],
-    ],
     'pages' => [
+        'bereiche' => 'Alle Bereiche',
         'rpg.characters.index' => 'Meine Charaktere',
         'rpg.characters.history' => 'Erfahrung und Verlauf',
         'rpg.characters.improve' => 'Charakter verbessern',

@@ -52,8 +52,16 @@ test.describe('Veranstaltungsanmeldung', () => {
         await page.fill('input[name="nachname"]', 'Mustermann');
         await page.fill('input[name="email"]', uniqueGuestEmail('max-mustermann', testInfo.project.name));
 
-        // Submit
-        await page.getByTestId('fantreffen-submit').click();
+        const submit = page.getByTestId('fantreffen-submit');
+        await submit.click();
+        const review = page.getByTestId('fantreffen-review');
+        await expect(review).toContainText('Max Mustermann');
+        await expect(review.getByRole('heading', { name: 'Anmeldung prüfen' })).toBeFocused();
+        await page.getByRole('button', { name: 'Angaben ändern' }).click();
+        await page.fill('input[name="vorname"]', 'Moritz');
+        await submit.click();
+        await expect(review).toContainText('Moritz Mustermann');
+        await page.getByRole('button', { name: 'Verbindlich anmelden' }).click();
 
         // Weiterleitung zur Bestätigungsseite
         await page.waitForURL(/bestaetigung/, { timeout: 10000 });
@@ -106,6 +114,9 @@ test.describe('Veranstaltungsanmeldung', () => {
             await page.fill('input[name="email"]', gast.email);
 
             await page.getByTestId('fantreffen-submit').click();
+
+            await expect(page.getByTestId('fantreffen-review')).toContainText(gast.email);
+            await page.getByRole('button', { name: 'Verbindlich anmelden' }).click();
 
             // Muss zur Bestätigungsseite weiterleiten, NICHT 429
             await page.waitForURL(/bestaetigung/, { timeout: 10000 });

@@ -3,7 +3,7 @@ import { test, expect } from './test-support.js';
 test('satzung page displays correct main heading', async ({ page }) => {
   await page.goto('/satzung');
   await expect(page).toHaveURL(/\/satzung$/);
-  await expect(page.getByRole('heading', { level: 1, name: 'Satzung des Offiziellen MADDRAX Fanclub e.V.' })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 1, name: 'Satzung', exact: true })).toBeVisible();
 });
 
 test('satzung page displays all paragraph headings', async ({ page }) => {

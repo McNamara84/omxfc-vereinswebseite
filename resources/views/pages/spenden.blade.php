@@ -6,27 +6,19 @@
 @endphp
 
 <x-app-layout title="Spenden – Offizieller MADDRAX Fanclub e. V." description="Unterstütze unseren Fanclub finanziell für Fantreffen, Projekte und Serverkosten.">
-    <x-public-page class="space-y-6">
-        <x-ui.page-header
-            :eyebrow="data_get($hero, 'eyebrow')"
-            :title="data_get($hero, 'title')"
-            :description="data_get($hero, 'description')"
-        >
-            <x-slot:actions>
-                <x-ui.action-cluster>
-                    @foreach(data_get($hero, 'badges', []) as $badge)
-                        <span class="{{ $loop->first ? 'badge badge-primary badge-outline rounded-full px-3 py-3' : 'badge badge-outline rounded-full px-3 py-3' }}">{{ $badge }}</span>
-                    @endforeach
-                </x-ui.action-cluster>
-            </x-slot:actions>
-        </x-ui.page-header>
+    <x-einschlag.banner title="Spenden" art="spenden">
+        {{ data_get($hero, 'description') }}
+    </x-einschlag.banner>
+
+    <div class="mx-frame mx-story mx-spenden">
 
         <section class="grid gap-6 xl:grid-cols-[minmax(0,1fr)_minmax(20rem,0.82fr)] xl:items-start">
             <div class="space-y-6">
                 <x-ui.panel :title="data_get($impactSection, 'title')" :description="data_get($impactSection, 'description')">
-                    <div class="grid gap-4 md:grid-cols-3">
+                    <div class="mx-impacts">
                         @foreach(data_get($impactSection, 'items', []) as $punkt)
                             <article class="rounded-3xl border border-base-content/10 bg-base-100/72 p-5">
+                        <img alt="" src="{{ asset('images/einschlag/icons/'.(['heart','server','books'][$loop->index] ?? 'heart').'.svg') }}">
                                 <p class="text-[0.68rem] font-semibold uppercase tracking-[0.24em] text-base-content/75">{{ $punkt['eyebrow'] }}</p>
                                 <h2 class="mt-2 font-display text-xl font-semibold tracking-tight text-base-content">{{ $punkt['title'] }}</h2>
                                 <p class="mt-2 text-sm leading-relaxed text-base-content/72">{{ $punkt['description'] }}</p>
@@ -59,8 +51,7 @@
                         <input type="hidden" name="business" value="{{ data_get($paypalSection, 'business') }}" />
                         <input type="hidden" name="no_recurring" value="0" />
                         <input type="hidden" name="currency_code" value="EUR" />
-                        <input type="image" src="https://www.paypalobjects.com/de_DE/DE/i/btn/btn_donateCC_LG.gif" name="submit" alt="{{ data_get($paypalSection, 'button_alt') }}" class="w-48" />
-                        <img alt="" src="https://www.paypal.com/en_DE/i/scr/pixel.gif" width="1" height="1" />
+                        <button class="mx-cta" name="submit" type="submit">Mit PayPal spenden</button>
                         <p class="max-w-sm text-sm leading-relaxed text-base-content/72">
                             {{ data_get($paypalSection, 'footer') }}
                         </p>
@@ -68,5 +59,6 @@
                 </x-ui.panel>
             </div>
         </section>
-    </x-public-page>
+    </div>
+    <x-einschlag.more />
 </x-app-layout>
