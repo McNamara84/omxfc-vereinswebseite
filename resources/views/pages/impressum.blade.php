@@ -48,21 +48,21 @@
                             <p class="mt-2">Vertretungsberechtigter:</p>
                             <p class="mt-1">1. Vorsitzende<br>
                                 Tatjana Antipanova<br>
-                                Guido-Seeber-Weg 12<br>
-                                14480 Potsdam<br>
+                                {{ config('content.kontakt.strasse') }}<br>
+                                {{ config('content.kontakt.ort') }}<br>
                                 Deutschland</p>
                         </div>
 
                         <div class="rounded-xl border border-base-content/10 bg-base-100/72 px-4 py-3">
-                            <p>E-Mail: <a href="mailto:vorstand@maddrax-fanclub.de" class="link link-primary">vorstand@maddrax-fanclub.de</a></p>
-                            <p class="mt-2">Telefon: <a href="tel:+491794218330" class="link link-primary">+49 179 4218330</a></p>
+                            <p>E-Mail: <a href="mailto:{{ config('content.kontakt.email') }}" class="link link-primary">{{ config('content.kontakt.email') }}</a></p>
+                            <p class="mt-2">Telefon: <a href="tel:{{ str_replace(' ', '', config('content.kontakt.telefon')) }}" class="link link-primary">{{ config('content.kontakt.telefon') }}</a></p>
                         </div>
                     </div>
                 </x-ui.panel>
 
                 <x-ui.panel title="Direkter Kontakt" description="Für rechtliche Rückfragen oder formale Anliegen ist der Vorstand der richtige Einstieg.">
                     <div class="flex flex-col gap-3">
-                        <a href="mailto:vorstand@maddrax-fanclub.de" class="btn btn-primary rounded-full">E-Mail schreiben</a>
+                        <a href="mailto:{{ config('content.kontakt.email') }}" class="btn btn-primary rounded-full">E-Mail schreiben</a>
                         <a href="{{ route('datenschutz') }}" wire:navigate class="btn btn-ghost rounded-full bg-base-100/75">Zum Datenschutz</a>
                     </div>
                 </x-ui.panel>

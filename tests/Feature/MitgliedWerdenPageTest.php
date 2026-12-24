@@ -14,9 +14,9 @@ test('membership page shows onboarding sections and single main heading', functi
     $response = $this->withoutVite()->get('/mitglied-werden');
     $response->assertOk();
     $response->assertSeeText('Mitglied werden');
-    $response->assertSeeText('Was du direkt bekommst');
-    $response->assertSeeText('So läuft dein Einstieg ab');
-    $response->assertSeeText('Dein Antrag in wenigen Minuten');
+    $response->assertSeeText('Direkt dabei');
+    $response->assertSeeText('So funktionieren Baxx');
+    $response->assertSeeText('Antrag prüfen');
     $crawler = new Crawler($response->getContent());
     expect($crawler->filter('h1'))->toHaveCount(1);
 });
@@ -24,8 +24,8 @@ test('membership page shows onboarding sections and single main heading', functi
 test('membership success page shows next steps and home navigation', function (): void {
     $response = $this->withoutVite()->get('/mitglied-werden/erfolgreich');
     $response->assertOk();
-    $response->assertSeeText('Antrag erfolgreich eingereicht!');
-    $response->assertSeeText('Was jetzt passiert');
+    $response->assertSeeText('Antrag eingegangen');
+    $response->assertSeeText('Prüfe dein Postfach');
     $response->assertSeeText('Zurück zur Startseite');
     $response->assertSee(route('home'), false);
 });
@@ -33,8 +33,8 @@ test('membership success page shows next steps and home navigation', function ()
 test('membership confirmation page shows review process guidance', function (): void {
     $response = $this->withoutVite()->get('/mitglied-werden/bestaetigt');
     $response->assertOk();
-    $response->assertSeeText('Vielen Dank für deine Bestätigung!');
-    $response->assertSeeText('Wie es jetzt weitergeht');
-    $response->assertSeeText('Prüfung durch Vorstand');
+    $response->assertSeeText('E-Mail bestätigt');
+    $response->assertSeeText('So geht es weiter');
+    $response->assertSeeText('Prüfung durch den Vorstand');
     $response->assertSeeText('Zurück zur Startseite');
 });

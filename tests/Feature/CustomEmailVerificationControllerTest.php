@@ -36,7 +36,11 @@ test('verification link from application mail stays valid for seven days', funct
 
     $this->travel(7)->days();
     $this->travel(1)->minutes();
-    $this->get($verificationUrl)->assertStatus(403);
+    $this->get($verificationUrl)->assertForbidden()
+        ->assertSeeText('Link ungültig')
+        ->assertSeeText('Du brauchst keinen zweiten Antrag auszufüllen.')
+        ->assertSee(route('kontakt'), false)
+        ->assertDontSeeText('Deine E-Mail-Adresse wurde bestätigt.');
     expect($user->fresh()->hasVerifiedEmail())->toBeFalse();
 
     $this->travelBack();

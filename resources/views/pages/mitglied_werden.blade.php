@@ -1,82 +1,54 @@
-@php
-    $hero = data_get($membershipPage, 'hero', []);
-    $highlightSection = data_get($membershipPage, 'highlights', []);
-    $processSection = data_get($membershipPage, 'process', []);
-    $infoSection = data_get($membershipPage, 'infos', []);
-    $formSection = data_get($membershipPage, 'form', []);
-@endphp
-
-<x-app-layout title="Mitglied werden – Offizieller MADDRAX Fanclub e. V." description="Online-Antrag zur Aufnahme in den Fanclub der MADDRAX-Romanserie.">
-    <x-public-page class="space-y-6">
-        <x-ui.page-header
-            :eyebrow="data_get($hero, 'eyebrow')"
-            :title="data_get($hero, 'title')"
-            :description="data_get($hero, 'description')"
-            data-testid="mitglied-werden-header"
-        >
-            <x-slot:actions>
-                <x-ui.action-cluster>
-                    @foreach(data_get($hero, 'badges', []) as $badge)
-                        <span @class([
-                            'badge badge-outline rounded-full px-3 py-3',
-                            'badge-primary' => $loop->first,
-                        ])>{{ $badge }}</span>
-                    @endforeach
-                </x-ui.action-cluster>
-
-                <a href="{{ route(data_get($hero, 'secondary_cta.route')) }}" wire:navigate class="btn btn-ghost btn-sm rounded-full bg-base-100/75">
-                    {{ data_get($hero, 'secondary_cta.label') }}
-                </a>
-            </x-slot:actions>
-        </x-ui.page-header>
-
-        <section class="grid gap-6 xl:grid-cols-[minmax(0,1fr)_minmax(22rem,0.92fr)] xl:items-start">
-            <div class="order-2 space-y-6 xl:order-1">
-                <x-ui.panel :title="data_get($highlightSection, 'title')" :description="data_get($highlightSection, 'description')">
-                    <div class="grid gap-4 md:grid-cols-3">
-                        @foreach(data_get($highlightSection, 'items', []) as $highlight)
-                            <article class="rounded-xl border border-base-content/10 bg-base-100/72 p-5">
-                                <p class="text-[0.68rem] font-semibold uppercase tracking-[0.24em] text-base-content/75">{{ $highlight['eyebrow'] }}</p>
-                                <h2 class="mt-2 font-display text-xl font-semibold tracking-tight text-base-content">{{ $highlight['title'] }}</h2>
-                                <p class="mt-2 text-sm leading-relaxed text-base-content/72">{{ $highlight['description'] }}</p>
-                            </article>
-                        @endforeach
-                    </div>
-                </x-ui.panel>
-
-                <x-ui.panel :title="data_get($processSection, 'title')" :description="data_get($processSection, 'description')">
-                    <div class="space-y-4">
-                        @foreach(data_get($processSection, 'steps', []) as $schritt)
-                            <article class="flex gap-4 rounded-xl border border-base-content/10 bg-base-100/72 p-4">
-                                <span class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary/12 font-display text-lg font-semibold text-primary">
-                                    {{ str_pad((string) $loop->iteration, 2, '0', STR_PAD_LEFT) }}
-                                </span>
-                                <div class="space-y-1">
-                                    <h2 class="font-semibold text-base-content">{{ $schritt['title'] }}</h2>
-                                    <p class="text-sm leading-relaxed text-base-content/72">{{ $schritt['description'] }}</p>
-                                </div>
-                            </article>
-                        @endforeach
-                    </div>
-                </x-ui.panel>
-
-                <x-ui.panel :title="data_get($infoSection, 'title')" :description="data_get($infoSection, 'description')">
-                    <ul class="grid gap-3">
-                        @foreach(data_get($infoSection, 'items', []) as $info)
-                            <li class="flex items-start gap-3 rounded-xl border border-base-content/10 bg-base-100/72 px-4 py-3 text-sm leading-relaxed text-base-content/78">
-                                <span class="mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-success/12 text-success">✓</span>
-                                <span>{{ $info }}</span>
-                            </li>
-                        @endforeach
-                    </ul>
-                </x-ui.panel>
+<x-app-layout title="Mitglied werden – Offizieller MADDRAX Fanclub e. V." description="Werde ab 12 € pro Jahr Mitglied im Offiziellen MADDRAX Fanclub e. V. Entdecke die Vorteile und fülle deinen Antrag online aus.">
+    <section class="mx-hero mx-membership" data-testid="mitglied-werden-header">
+        <img class="mx-cover" src="{{ asset('images/einschlag/maddraxcon2025-2.webp') }}" width="1600" height="844" fetchpriority="high" alt="MaddraxCon in Aachen 2025">
+        <div class="mx-frame mx-intro">
+            <a class="mx-back" href="{{ app(\App\Support\Navigation\NavigationContext::class)->publicHome(auth()->user()) }}" wire:navigate>Zur Startseite</a>
+            <p class="mx-kicker">Offizieller MADDRAX Fanclub e. V.</p>
+            <h1>Mitglied <span>werden</span></h1>
+            <p>Der Band ist ausgelesen und du willst über das Ende reden? Bring deine Fragen zum nächsten Online-Treffen mit. Wir treffen uns alle zwei Wochen.</p>
+            <div class="mx-hero-actions"><a class="mx-cta" href="#antrag">Zum Online-Antrag</a><strong>Ab 12 € pro Jahr</strong></div>
+        </div>
+        <div class="mx-frame mx-caption"><span>MaddraxCon / Aachen 2025</span></div>
+    </section>
+    <nav class="mx-section-nav" aria-label="Mitglied werden">
+        <a href="#vorteile">Vorteile</a><a href="#baxx">Baxx</a><a href="#fragen">Fragen</a><a href="#antrag">Antrag</a>
+    </nav>
+    <x-einschlag.benefits detailed />
+    <x-einschlag.rewards detailed />
+    <section class="mx-paper" id="fragen">
+        <div class="mx-frame mx-columns">
+            <div><p class="mx-kicker">Gut zu wissen</p><h2>Häufige Fragen</h2></div>
+            <div class="mx-faq">
+                <details open>
+                    <summary>Was kostet die Mitgliedschaft?</summary>
+                    <p>Du zahlst mindestens 12 € pro Jahr. Wie viel du darüber hinaus geben möchtest, entscheidest du selbst. Den Beitrag für das nächste Jahr kannst du im Mitgliederbereich ändern.</p>
+                </details>
+                <details>
+                    <summary>Kann ich auch von zu Hause aus mitmachen?</summary>
+                    <p>Ja. Unsere Online-Treffen finden alle zwei Wochen statt. Auch in den Arbeitsgruppen kannst du von zu Hause aus mitwirken, etwa an einem Fanhörbuch oder am Maddraxikon.</p>
+                </details>
+                <details>
+                    <summary>Brauche ich Baxx für die Treffen?</summary>
+                    <p>Nein. Die Online-Treffen und das jährliche Fantreffen stehen dir als Mitglied direkt offen. Baxx brauchst du für zusätzliche Funktionen wie die interaktive Weltkarte.</p>
+                </details>
+                <details>
+                    <summary>Wann beginnt meine Mitgliedschaft?</summary>
+                    <p>Nach deiner E-Mail-Bestätigung prüft der Vorstand deinen Antrag. Bei Aufnahme erhältst du die Zahlungsdaten. Sobald dein Beitrag eingegangen ist, bist du Mitglied.</p>
+                </details>
             </div>
-
-            <div class="order-1 xl:order-2 xl:sticky xl:top-6">
-                <x-ui.panel :eyebrow="data_get($formSection, 'eyebrow')" :title="data_get($formSection, 'title')" :description="data_get($formSection, 'description')">
-                    <livewire:mitglied-werden-form />
-                </x-ui.panel>
-            </div>
-        </section>
-    </x-public-page>
+        </div>
+    </section>
+    <section id="antrag" class="mx-columns mx-frame" tabindex="-1">
+        <div>
+            <p class="mx-kicker">Mitglied werden</p>
+            <h2>Dein Antrag</h2>
+            <ol class="mx-steps">
+                <li><h3>Antrag ausfüllen</h3><p>Trag deine Daten ein, wähle deinen Jahresbeitrag und bestätige die Satzung.</p></li>
+                <li><h3>E-Mail bestätigen</h3><p>Wir schicken dir einen Link. Öffne ihn, damit der Vorstand deinen Antrag prüfen kann.</p></li>
+                <li><h3>Beitrag überweisen</h3><p>Nach der Aufnahme bekommst du die Zahlungsdaten. Mit Eingang deines Beitrags beginnt deine Mitgliedschaft.</p></li>
+            </ol>
+            <a class="mx-inline" href="{{ route('satzung') }}" target="_blank" rel="noopener">Satzung lesen</a>
+        </div>
+        <livewire:mitglied-werden-form />
+    </section>
 </x-app-layout>

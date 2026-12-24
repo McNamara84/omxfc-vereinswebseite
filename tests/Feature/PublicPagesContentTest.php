@@ -28,11 +28,11 @@ test('mitglied werden page shows form fields', function (): void {
 });
 
 test('mitglied werden erfolgreich page shows success message', function (): void {
-    $this->get('/mitglied-werden/erfolgreich')->assertOk()->assertSee('Antrag erfolgreich eingereicht');
+    $this->get('/mitglied-werden/erfolgreich')->assertOk()->assertSee('Antrag eingegangen');
 });
 
 test('mitglied werden bestaetigt page shows confirmation message', function (): void {
-    $this->get('/mitglied-werden/bestaetigt')->assertOk()->assertSee('Vielen Dank für deine Bestätigung!');
+    $this->get('/mitglied-werden/bestaetigt')->assertOk()->assertSee('E-Mail bestätigt');
 });
 
 test('spenden page shows heading and description', function (): void {

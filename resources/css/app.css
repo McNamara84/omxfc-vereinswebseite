@@ -1,6 +1,12 @@
 @import "tailwindcss";
 @import "@fontsource-variable/figtree";
 @import "@fontsource-variable/space-grotesk";
+@import "@fontsource/anton/latin-400.css";
+@import "@fontsource/barlow-condensed/latin-600.css";
+@import "@fontsource/barlow-condensed/latin-700.css";
+@import "@fontsource/ibm-plex-mono/latin-500.css";
+@import "@fontsource/ibm-plex-mono/latin-600.css";
+@import "./einschlag.css";
 
 @source "../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php";
 @source "../../vendor/laravel/jetstream/**/*.blade.php";
@@ -8,77 +14,74 @@
 @source "../../storage/framework/views/*.php";
 @source "../js/**/*.js";
 @source "../views/**/*.blade.php";
+/* x-ui.icon-action builds its position and alignment class names dynamically. */
+@source inline("tooltip-{start,center,end,top,bottom,left,right}");
 
-@custom-variant dark (&:where(.dark, .dark *));
+/* The existing dark utility classes style legacy pages on the single, fixed palette. */
+@custom-variant dark (&:where([data-theme="einschlag"], [data-theme="einschlag"] *));
 
 @theme {
-    --font-sans: "Figtree Variable", ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+    --font-sans: "Figtree Variable", ui-sans-serif, system-ui, sans-serif;
+    --font-headline: "Anton", Impact, sans-serif;
+    --font-condensed: "Barlow Condensed", "Arial Narrow", sans-serif;
+    --font-label: "IBM Plex Mono", monospace;
 }
 
 @plugin "@tailwindcss/typography";
 @plugin "daisyui" {
-    themes: caramellatte --default, coffee --prefersdark;
+    themes: false;
+}
+
+@plugin "daisyui/theme" {
+    name: "einschlag";
+    default: true;
+    prefersdark: false;
+    color-scheme: dark;
+    --color-base-100: #1c1b18;
+    --color-base-200: #111110;
+    --color-base-300: #33312d;
+    --color-base-content: #faf5e9;
+    --color-primary: #ff752f;
+    --color-primary-content: #100f0d;
+    --color-secondary: #ebe6d9;
+    --color-secondary-content: #100f0d;
+    --color-accent: #ff9a61;
+    --color-accent-content: #100f0d;
+    --color-neutral: #100f0d;
+    --color-neutral-content: #faf5e9;
+    --color-info: #87c9fa;
+    --color-info-content: #0c1928;
+    --color-success: #99db99;
+    --color-success-content: #092111;
+    --color-warning: #ffcc72;
+    --color-warning-content: #211305;
+    --color-error: #ff938b;
+    --color-error-content: #310905;
+    --radius-selector: .25rem;
+    --radius-field: .25rem;
+    --radius-box: .375rem;
+    --size-selector: .25rem;
+    --size-field: .25rem;
+    --border: 1px;
+    --depth: 0;
+    --noise: 0;
 }
 
 :root {
     --omxfc-font-display: "Space Grotesk Variable", var(--font-sans);
+    --omxfc-muted: #c5c0b6;
+    --omxfc-line: #46433e;
+    --omxfc-focus: #ffab73;
 }
 
-.font-display {
-    font-family: var(--omxfc-font-display);
-}
+.font-display { font-family: var(--omxfc-font-display); }
+.omxfc-app-shell { position: relative; isolation: isolate; }
+.fieldset-label { color: var(--omxfc-muted); }
+.tooltip[data-tip]::before { max-width: min(20rem, calc(100vw - 5rem)); }
 
-.omxfc-app-shell {
-    position: relative;
-    isolation: isolate;
-    background:
-        radial-gradient(circle at top left, oklch(70% 0.09 36 / 0.22), transparent 28rem),
-        radial-gradient(circle at top right, oklch(88% 0.04 95 / 0.18), transparent 24rem);
-}
-
-.omxfc-app-shell::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background-image:
-        linear-gradient(to right, oklch(0% 0 0 / 0.035) 1px, transparent 1px),
-        linear-gradient(to bottom, oklch(0% 0 0 / 0.035) 1px, transparent 1px);
-    background-size: 24px 24px;
-    mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.22), transparent 38%);
-    opacity: 0.45;
-    pointer-events: none;
-    z-index: -1;
-}
-
-[data-theme="coffee"] .omxfc-app-shell::after {
-    opacity: 0.14;
-}
-
-/* 
- * Swap primary and accent colors ONLY for caramellatte theme
- * Native caramellatte values:
- *   --color-primary: oklch(0% 0 0);                    (black)
- *   --color-primary-content: oklch(100% 0 0);          (white)
- *   --color-accent: oklch(46.44% 0.111 37.85);         (brownish-red)
- *   --color-accent-content: oklch(90% 0.076 70.697);   (cream)
- */
-[data-theme="caramellatte"] {
-    /* Primary ← Original Accent (brownish-red) */
-    --color-primary: oklch(46.44% 0.111 37.85);
-    --color-primary-content: oklch(90% 0.076 70.697);
-    
-    /* Accent ← Original Primary (black) */
-    --color-accent: oklch(0% 0 0);
-    --color-accent-content: oklch(100% 0 0);
-
-    /* Error: dunkleres Rot für besseren Kontrast auf hellen Hintergründen (WCAG AA ≥ 4.5:1) */
-    --color-error: oklch(48% 0.19 25);
-}
-
-/* fieldset-label (maryUI Hint-Text): DaisyUI-Standard hat zu wenig Kontrast (~3.4:1).
-   oklch(0.44 0 0) ≈ #616161 ergibt ≥ 5:1 auf Creme-Hintergrund (WCAG AA) */
-[data-theme="caramellatte"] .fieldset-label {
-    color: oklch(0.44 0 0);
+:where(a, button, summary, input, select, textarea, [tabindex]):focus-visible {
+    outline: 3px solid var(--omxfc-focus);
+    outline-offset: 3px;
 }
 
 [x-cloak] {
@@ -181,17 +184,17 @@ html {
     font-weight: 700;
 }
 
-[data-theme="coffee"] .maddraxikon-comet--filled {
+.maddraxikon-comet--filled {
     filter:
         drop-shadow(0 0 1.8px rgb(251 146 60 / 0.36))
         drop-shadow(0 0 2.5px rgb(74 222 128 / 0.5));
 }
 
-[data-theme="coffee"] .maddraxikon-comet--empty {
+.maddraxikon-comet--empty {
     opacity: 0.58;
 }
 
-[data-theme="coffee"] .maddraxikon-comet-rating__value {
+.maddraxikon-comet-rating__value {
     color: #86efac;
 }
 
@@ -608,8 +611,6 @@ dialog.modal:is(.modal-open, [open], :target) > .modal-backdrop {
 }
 
 @layer base {
-    /* Hintergrund wird jetzt vom daisyUI-Theme gesteuert (caramellatte/coffee) */
-
     [data-statistik-section] {
         scroll-margin-top: 6rem;
     }

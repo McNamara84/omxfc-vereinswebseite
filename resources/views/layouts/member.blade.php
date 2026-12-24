@@ -2,7 +2,7 @@
 @php($title = $title ?? ($pageNavigation['title'] . ' – Offizieller MADDRAX Fanclub e. V.'))
 @php($isMaddraxiversum = request()->routeIs('maddraxiversum.index'))
 <!DOCTYPE html>
-<html lang="de" data-theme="caramellatte">
+<html lang="de" data-theme="einschlag">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -28,10 +28,10 @@
     <link rel="manifest" href="{{ asset('favicon/site.webmanifest') }}">
     <link rel="shortcut icon" href="{{ asset('favicon/favicon.ico') }}">
     <meta name="msapplication-TileColor" content="#ffffff">
-    <meta name="theme-color" content="#ffffff">
+    <meta name="theme-color" content="#111110">
     @php($isMinimalTestLayout = app()->runningUnitTests() && config('app.testing_minimal_layout', false))
     @php($shouldSkipViteAssets = $isMinimalTestLayout && config('app.testing_skip_vite_assets', true))
-    @include('layouts.partials.theme-bootstrap')
+
     @unless ($shouldSkipViteAssets)
         @vite(['resources/css/app.css'])
     @endunless

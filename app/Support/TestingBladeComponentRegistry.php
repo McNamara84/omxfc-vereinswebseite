@@ -23,7 +23,6 @@ final class TestingBladeComponentRegistry
         Blade::component('testing.components.select', 'select');
         Blade::component('testing.components.stat', 'stat');
         Blade::component('testing.components.table', 'table');
-        Blade::component('testing.components.theme-toggle', 'theme-toggle');
         Blade::component('testing.components.toast', 'toast');
     }
 }

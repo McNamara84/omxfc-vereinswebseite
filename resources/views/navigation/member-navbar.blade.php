@@ -38,7 +38,6 @@
                 <span class="hidden lg:inline">Zur öffentlichen Website</span>
             </a>
             <x-ui.search-trigger />
-            <x-ui.theme-trigger />
             @auth
                 <livewire:navigation-menu variant="member-profile" :key="'member-profile-menu'" />
             @endauth

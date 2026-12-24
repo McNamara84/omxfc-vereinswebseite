@@ -114,12 +114,16 @@ test('public mobile menu closes with Escape and focus returns to its toggle', as
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto('/');
     const toggle = page.locator('button[aria-controls="mobile-navigation"]');
+    const errors = [];
+    page.on('pageerror', error => errors.push(error.message));
     await expect(toggle).toHaveAccessibleName('Menü öffnen');
     await toggle.click();
     await expect(toggle).toHaveAttribute('aria-expanded', 'true');
+    await page.getByTestId('mobile-navigation-menu').getByRole('link', { name: 'Chronik' }).focus();
     await page.keyboard.press('Escape');
     await expect(toggle).toHaveAttribute('aria-expanded', 'false');
     await expect(toggle).toBeFocused();
+    expect(errors).toEqual([]);
 });
 
 for (const shortcut of ['Control+k', 'Meta+k']) {
@@ -151,16 +155,14 @@ for (const shortcut of ['Control+k', 'Meta+k']) {
     });
 }
 
-for (const theme of ['caramellatte', 'coffee']) {
-    test(`search dialog is accessible in ${theme} and keeps one focus surface on mobile`, async ({ page }) => {
+for (const theme of ['light', 'dark']) {
+    test(`search dialog is accessible with the ${theme} system setting and keeps one focus surface on mobile`, async ({ page }) => {
         await page.setViewportSize({ width: 390, height: 844 });
+        await page.emulateMedia({ colorScheme: theme });
         await login(page);
         const logo = await page.getByTestId('member-navigation-brand-link').locator('img').boundingBox();
         expect(logo.width).toBeGreaterThanOrEqual(32);
-        await page.evaluate(theme => {
-            document.documentElement.dataset.theme = theme;
-            document.documentElement.classList.toggle('dark', theme === 'coffee');
-        }, theme);
+        await expect(page.locator('html')).toHaveAttribute('data-theme', 'einschlag');
         await page.getByTestId('member-drawer-toggle').click();
         await expect(page.locator('#member-drawer')).toBeChecked();
         await page.keyboard.press('Control+k');
@@ -193,11 +195,11 @@ test('skip link reaches actual content and fanfiction preview has the public she
 
 test('public navigation stays within its viewport for guests and members', async ({ page }) => {
     test.setTimeout(90_000);
-    const widths = [375, 390, 768, 1023, 1024, 1279, 1280, 1440, 1920];
+    const widths = [320, 375, 390, 768, 1023, 1024, 1279, 1280, 1440, 1920];
     const expectControlsInViewport = async (width, member = false) => {
-        const controls = ['navigation-search-trigger', 'theme-toggle'];
+        const controls = ['navigation-search-trigger'];
         if (member) controls.push('member-site-switch', 'profile-menu-trigger');
-        if (width < 1280) {
+        if (width < 1100) {
             const toggle = page.locator('button[aria-controls="mobile-navigation"]');
             await expect(toggle).toBeVisible();
             const bounds = await toggle.boundingBox();

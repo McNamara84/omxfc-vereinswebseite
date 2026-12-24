@@ -30,7 +30,6 @@ use App\View\Components\NavigationMain;
 use App\View\Components\NavigationMenuSeparator;
 use App\View\Components\NavigationMenuSub;
 use App\View\Components\NavigationSpotlight;
-use App\View\Components\NavigationThemeToggle;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Console\Events\CommandFinished;
 use Illuminate\Console\Events\CommandStarting;
@@ -277,7 +276,6 @@ class AppServiceProvider extends ServiceProvider
             }
             Blade::component('mary-'.$alias, $component);
         }
-        Blade::component('mary-theme-toggle', NavigationThemeToggle::class);
 
         Livewire::addPersistentMiddleware([
             EnsureAdmin::class,

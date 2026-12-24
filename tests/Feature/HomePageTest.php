@@ -13,9 +13,9 @@ pest()->extend(TestCase::class)->use(RefreshDatabase::class);
 test('home page renders single main heading and primary sections', function (): void {
     $response = $this->withoutVite()->get('/');
     $response->assertOk();
-    $response->assertSeeText('Willkommen beim Offiziellen MADDRAX Fanclub e. V.!');
-    $response->assertSeeText('Aktuelle Projekte');
-    $response->assertSeeText('Vorteile einer Mitgliedschaft');
+    $response->assertSeeText('Willkommen im Jahr 2557');
+    $response->assertSeeText('Unsere Fanprojekte');
+    $response->assertSeeText('Deine Vorteile als Mitglied');
     $response->assertSeeText('Letzte Rezensionen');
     $response->assertSeeText('Mitglied werden');
     $response->assertSeeText('Aktuelle Veranstaltung');
@@ -29,5 +29,5 @@ test('home page shows key metrics and gallery', function (): void {
     $response->assertSee('id="gallery"', false);
     $response->assertSeeText('Aktive Mitglieder');
     $response->assertSeeText('Rezensionen');
-    $response->assertSeeText('Community im echten Leben');
+    $response->assertSeeText('Die Fans hinter den Romanen');
 });

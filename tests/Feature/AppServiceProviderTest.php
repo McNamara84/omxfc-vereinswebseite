@@ -16,7 +16,6 @@ use App\View\Components\NavigationDropdown;
 use App\View\Components\NavigationMain;
 use App\View\Components\NavigationMenuSeparator;
 use App\View\Components\NavigationMenuSub;
-use App\View\Components\NavigationThemeToggle;
 use Illuminate\Auth\Events\PasswordReset;
 use Illuminate\Console\Events\CommandStarting;
 use Illuminate\Support\Facades\Blade;
@@ -31,7 +30,6 @@ use Mary\View\Components\Menu as MaryMenu;
 use Mary\View\Components\MenuItem;
 use Mary\View\Components\MenuSeparator;
 use Mary\View\Components\Nav as MaryNav;
-use Mary\View\Components\ThemeToggle;
 use Symfony\Component\Console\Input\ArrayInput;
 use Symfony\Component\Console\Output\NullOutput;
 use Tests\TestCase;
@@ -129,11 +127,9 @@ test('navigation shell uses explicit maryui component aliases', function (): voi
         ->and($aliases['mary-menu-separator'] ?? null)->toBe(NavigationMenuSeparator::class)
         ->and($aliases['mary-menu-sub'] ?? null)->toBe(NavigationMenuSub::class)
         ->and($aliases['mary-nav'] ?? null)->toBe(MaryNav::class)
-        ->and($aliases['mary-theme-toggle'] ?? null)->toBe(NavigationThemeToggle::class)
         ->and(is_subclass_of(NavigationDropdown::class, Dropdown::class))->toBeTrue()
         ->and(is_subclass_of(NavigationMain::class, MaryMain::class))->toBeTrue()
         ->and(is_subclass_of(NavigationMenuSeparator::class, MenuSeparator::class))->toBeTrue()
-        ->and(is_subclass_of(NavigationThemeToggle::class, ThemeToggle::class))->toBeTrue()
         ->and(view()->exists('layouts.admin'))->toBeFalse();
 });
 
@@ -161,16 +157,6 @@ test('navigation menu sub does not rely on the global str alias', function (): v
     $template = (new NavigationMenuSub)->render();
     expect($template)->toBeString()
         ->toContain('\Illuminate\Support\Str::contains')->not->toContain('$submenuActive = Str::contains');
-});
-
-test('navigation theme toggle guards its inline storage bootstrap', function (): void {
-    $template = (new NavigationThemeToggle)->render();
-    expect($template)->toBeString()
-        ->toContain('try {')
-        ->toContain('if (root && storedTheme !== null)')
-        ->toContain('if (root && storedClass !== null)')
-        ->toContain('} catch {}')
-        ->toContain('aria-label="Farbschema umschalten"')->not->toContain('setAttribute("data-theme", localStorage.getItem');
 });
 
 test('navigation adapters keep valid list and status semantics', function (): void {

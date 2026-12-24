@@ -413,24 +413,24 @@
             <h3 class="text-sm font-medium text-base-content mb-2">Sortieren nach:</h3>
             <div class="flex flex-wrap gap-2">
                 <button wire:click="sort('name')" type="button"
-                   class="px-3 py-1 text-xs rounded-full {{ $sortBy === 'name' ? 'bg-primary text-white' : 'bg-base-200 text-base-content' }}">
+                   class="px-3 py-1 text-xs rounded-full {{ $sortBy === 'name' ? 'bg-primary text-primary-content' : 'bg-base-200 text-base-content' }}">
                     Nickname/Name {{ $sortBy === 'name' ? ($sortDir === 'asc' ? '↑' : '↓') : '' }}
                 </button>
                 <button wire:click="sort('mitglied_seit')" type="button"
-                   class="px-3 py-1 text-xs rounded-full {{ $sortBy === 'mitglied_seit' ? 'bg-primary text-white' : 'bg-base-200 text-base-content' }}">
+                   class="px-3 py-1 text-xs rounded-full {{ $sortBy === 'mitglied_seit' ? 'bg-primary text-primary-content' : 'bg-base-200 text-base-content' }}">
                     Mitglied seit {{ $sortBy === 'mitglied_seit' ? ($sortDir === 'asc' ? '↑' : '↓') : '' }}
                 </button>
                 <button wire:click="sort('role')" type="button"
-                   class="px-3 py-1 text-xs rounded-full {{ $sortBy === 'role' ? 'bg-primary text-white' : 'bg-base-200 text-base-content' }}">
+                   class="px-3 py-1 text-xs rounded-full {{ $sortBy === 'role' ? 'bg-primary text-primary-content' : 'bg-base-200 text-base-content' }}">
                     Rolle {{ $sortBy === 'role' ? ($sortDir === 'asc' ? '↑' : '↓') : '' }}
                 </button>
                 @if($this->canViewDetails)
                 <button wire:click="sort('last_activity')" type="button"
-                   class="px-3 py-1 text-xs rounded-full {{ $sortBy === 'last_activity' ? 'bg-primary text-white' : 'bg-base-200 text-base-content' }}">
+                   class="px-3 py-1 text-xs rounded-full {{ $sortBy === 'last_activity' ? 'bg-primary text-primary-content' : 'bg-base-200 text-base-content' }}">
                     Zuletzt online {{ $sortBy === 'last_activity' ? ($sortDir === 'asc' ? '↑' : '↓') : '' }}
                 </button>
                 <button wire:click="sort('mitgliedsbeitrag')" type="button"
-                   class="px-3 py-1 text-xs rounded-full {{ $sortBy === 'mitgliedsbeitrag' ? 'bg-primary text-white' : 'bg-base-200 text-base-content' }}">
+                   class="px-3 py-1 text-xs rounded-full {{ $sortBy === 'mitgliedsbeitrag' ? 'bg-primary text-primary-content' : 'bg-base-200 text-base-content' }}">
                     Beitrag {{ $sortBy === 'mitgliedsbeitrag' ? ($sortDir === 'asc' ? '↑' : '↓') : '' }}
                 </button>
                 @endif

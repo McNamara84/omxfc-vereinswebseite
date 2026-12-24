@@ -44,7 +44,7 @@
     $allModals = array_merge($maryModals, $customOverlays);
 @endphp
 <!DOCTYPE html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" data-theme="caramellatte">
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" data-theme="einschlag">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">

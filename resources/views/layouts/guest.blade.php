@@ -1,7 +1,7 @@
 @php($pageNavigation = app(\App\Support\Navigation\PageNavigation::class)->resolve(auth()->user(), 'public'))
 @php($title = $title ?? ($pageNavigation['title'] . ' – Offizieller MADDRAX Fanclub e. V.'))
 <!DOCTYPE html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" data-theme="caramellatte">
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" data-theme="einschlag">
     <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -20,7 +20,7 @@
         <link rel="canonical" href="{{ request()->url() }}" />
 
         <!-- Styles -->
-        @include('layouts.partials.theme-bootstrap')
+
         @vite(['resources/css/app.css'])
     </head>
     <body>

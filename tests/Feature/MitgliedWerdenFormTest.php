@@ -10,8 +10,11 @@ use App\Mail\MitgliedAntragEingereicht;
 use App\Models\Team;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Exceptions;
+use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Mail;
 use Livewire\Livewire;
+use RuntimeException;
 use Tests\TestCase;
 
 pest()->extend(TestCase::class)->use(RefreshDatabase::class);
@@ -22,34 +25,149 @@ test('form renders on page', function (): void {
     $response->assertSeeLivewire(MitgliedWerdenForm::class);
 });
 
-test('successful registration creates user and team', function (): void {
+function membershipApplicationData(): array
+{
+    return [
+        'vorname' => 'Max',
+        'nachname' => 'Mustermann',
+        'strasse' => 'Teststraße',
+        'hausnummer' => '42',
+        'plz' => '12345',
+        'stadt' => 'Berlin',
+        'land' => 'Deutschland',
+        'mail' => 'antrag@example.com',
+        'passwort' => 'geheim123',
+        'passwort_confirmation' => 'geheim123',
+        'mitgliedsbeitrag' => 24,
+        'satzung_check' => true,
+    ];
+}
+
+test('only final submission creates an applicant and queues one confirmation', function (): void {
     Mail::fake();
-    Livewire::test(MitgliedWerdenForm::class)->set('vorname', 'Max')->set('nachname', 'Mustermann')->set('strasse', 'Teststraße')->set('hausnummer', '42')->set('plz', '12345')->set('stadt', 'Berlin')->set('land', 'Deutschland')->set('mail', 'max.neu@example.com')->set('passwort', 'geheim123')->set('passwort_confirmation', 'geheim123')->set('mitgliedsbeitrag', 24)->set('satzung_check', true)->call('submit')->assertRedirect(route('mitglied.werden.erfolgreich'));
-    $this->assertDatabaseHas('users', ['email' => 'max.neu@example.com', 'vorname' => 'Max', 'nachname' => 'Mustermann']);
-    $user = User::where('email', 'max.neu@example.com')->first();
-    $team = Team::where('name', 'Mitglieder')->first();
-    expect($team)->not->toBeNull()
-        ->and($user->current_team_id)->toEqual($team->id)
+    $form = Livewire::test(MitgliedWerdenForm::class)
+        ->set(membershipApplicationData())
+        ->call('review')
+        ->assertSet('reviewing', true)
+        ->assertSet('passwort', '')
+        ->assertSet('passwort_confirmation', '')
+        ->assertDontSee('geheim123')
+        ->assertSee('Max Mustermann');
+
+    $this->assertDatabaseMissing('users', ['email' => 'antrag@example.com']);
+    Mail::assertNothingQueued();
+
+    $form->call('submit')->assertRedirect(route('mitglied.werden.erfolgreich'));
+    $user = User::where('email', 'antrag@example.com')->sole();
+    $team = Team::membersTeam();
+    expect($user->current_team_id)->toEqual($team->id)
+        ->and($user->vorname)->toBe('Max')
+        ->and($user->nachname)->toBe('Mustermann')
+        ->and((int) $user->mitgliedsbeitrag)->toBe(24)
+        ->and(Hash::check('geheim123', $user->password))->toBeTrue()
         ->and($team->users()->where('user_id', $user->id)->wherePivot('role', Role::Anwaerter->value)->exists())->toBeTrue();
+
+    Mail::assertQueued(MitgliedAntragEingereicht::class, fn ($mail) => $mail->hasTo($user->email));
+    Mail::assertQueuedCount(1);
 });
 
-test('registration sends confirmation mail', function (): void {
+test('direct submission without review cannot create an account', function (): void {
     Mail::fake();
-    Livewire::test(MitgliedWerdenForm::class)->set('vorname', 'Anna')->set('nachname', 'Testerin')->set('strasse', 'Mailweg')->set('hausnummer', '1')->set('plz', '54321')->set('stadt', 'Hamburg')->set('land', 'Deutschland')->set('mail', 'anna@example.com')->set('passwort', 'sicher456')->set('passwort_confirmation', 'sicher456')->set('satzung_check', true)->call('submit');
-    Mail::assertQueued(MitgliedAntragEingereicht::class, fn ($mail) => $mail->hasTo('anna@example.com'));
+    Livewire::test(MitgliedWerdenForm::class)
+        ->set(membershipApplicationData())
+        ->call('submit')
+        ->assertHasErrors(['submit']);
+    $this->assertDatabaseMissing('users', ['email' => 'antrag@example.com']);
+    Mail::assertNothingQueued();
 });
 
-test('satzung check required', function (): void {
-    Livewire::test(MitgliedWerdenForm::class)->set('vorname', 'Max')->set('nachname', 'Mustermann')->set('strasse', 'Teststraße')->set('hausnummer', '42')->set('plz', '12345')->set('stadt', 'Berlin')->set('land', 'Deutschland')->set('mail', 'max2@example.com')->set('passwort', 'geheim123')->set('passwort_confirmation', 'geheim123')->set('satzung_check', false)->call('submit')->assertHasErrors(['satzung_check']);
+test('corrections keep contact details and require a new review', function (): void {
+    Mail::fake();
+    Livewire::test(MitgliedWerdenForm::class)
+        ->set(membershipApplicationData())
+        ->call('review')
+        ->call('edit')
+        ->assertSet('reviewing', false)
+        ->assertSet('mail', 'antrag@example.com')
+        ->assertSet('passwort', '')
+        ->set('stadt', 'Köln')
+        ->call('review')
+        ->assertOnlyHasErrors(['passwort']);
+    Mail::assertNothingQueued();
 });
 
-test('password confirmation must match', function (): void {
-    Livewire::test(MitgliedWerdenForm::class)->set('vorname', 'Max')->set('nachname', 'Mustermann')->set('strasse', 'Teststraße')->set('hausnummer', '42')->set('plz', '12345')->set('stadt', 'Berlin')->set('land', 'Deutschland')->set('mail', 'max3@example.com')->set('passwort', 'geheim123')->set('passwort_confirmation', 'falsch456')->set('satzung_check', true)->call('submit')->assertHasErrors(['passwort']);
+test('changing the annual fee during review invalidates the reviewed application', function (): void {
+    Mail::fake();
+    Livewire::test(MitgliedWerdenForm::class)
+        ->set(membershipApplicationData())
+        ->call('review')
+        ->assertSet('reviewing', true)
+        ->set('mitgliedsbeitrag', 36)
+        ->assertSet('reviewing', false)
+        ->assertSet('mitgliedsbeitrag', 36)
+        ->call('submit')
+        ->assertOnlyHasErrors(['submit']);
+
+    $this->assertDatabaseMissing('users', ['email' => 'antrag@example.com']);
+    Mail::assertNothingQueued();
 });
+
+test('submission reports a missing members team without creating an applicant', function (): void {
+    Mail::fake();
+    $form = Livewire::test(MitgliedWerdenForm::class)
+        ->set(membershipApplicationData())
+        ->call('review')
+        ->assertSet('reviewing', true);
+
+    Team::membersTeam()?->delete();
+    Exceptions::fake();
+    $form->call('submit')
+        ->assertSee('Bei der Anmeldung ist ein Fehler aufgetreten.')
+        ->assertOnlyHasErrors(['submit']);
+
+    Exceptions::assertReported(RuntimeException::class);
+    $this->assertDatabaseMissing('users', ['email' => 'antrag@example.com']);
+    Mail::assertNothingQueued();
+});
+
+test('review cannot be submitted after its session expires', function (): void {
+    Mail::fake();
+    $form = Livewire::test(MitgliedWerdenForm::class)
+        ->set(membershipApplicationData())
+        ->call('review')
+        ->assertSet('reviewing', true);
+
+    session()->forget('mitgliedsantrag');
+
+    $form->call('submit')->assertSet('reviewing', false)->assertHasErrors(['submit']);
+    $this->assertDatabaseMissing('users', ['email' => 'antrag@example.com']);
+    Mail::assertNothingQueued();
+});
+
+test('email is checked again after review and can be corrected', function (): void {
+    Mail::fake();
+    $form = Livewire::test(MitgliedWerdenForm::class)->set(membershipApplicationData())->call('review');
+    User::factory()->create(['email' => 'antrag@example.com']);
+    $form->call('submit')->assertOnlyHasErrors(['mail'])->assertSet('reviewing', false);
+    Mail::assertNothingQueued();
+});
+
+test('review rejects invalid input', function (string $field, mixed $value, string $error): void {
+    Livewire::test(MitgliedWerdenForm::class)
+        ->set(array_replace(membershipApplicationData(), [$field => $value]))
+        ->call('review')
+        ->assertOnlyHasErrors([$error])
+        ->assertSet('reviewing', false);
+})->with([
+    'consent' => ['satzung_check', false, 'satzung_check'],
+    'password confirmation' => ['passwort_confirmation', 'falsch456', 'passwort'],
+    'below minimum' => ['mitgliedsbeitrag', 11, 'mitgliedsbeitrag'],
+    'above maximum' => ['mitgliedsbeitrag', 121, 'mitgliedsbeitrag'],
+]);
 
 test('email must be unique', function (): void {
-    User::factory()->create(['email' => 'existing@example.com']);
-    Livewire::test(MitgliedWerdenForm::class)->set('vorname', 'Max')->set('nachname', 'Mustermann')->set('strasse', 'Teststraße')->set('hausnummer', '42')->set('plz', '12345')->set('stadt', 'Berlin')->set('land', 'Deutschland')->set('mail', 'existing@example.com')->set('passwort', 'geheim123')->set('passwort_confirmation', 'geheim123')->set('satzung_check', true)->call('submit')->assertHasErrors(['mail']);
+    User::factory()->create(['email' => 'antrag@example.com']);
+    Livewire::test(MitgliedWerdenForm::class)->set(membershipApplicationData())->call('review')->assertHasErrors(['mail']);
 });
 
 test('realtime validation on blur', function (): void {
@@ -57,9 +175,6 @@ test('realtime validation on blur', function (): void {
 });
 
 test('required fields validated', function (): void {
-    Livewire::test(MitgliedWerdenForm::class)->set('satzung_check', true)->call('submit')->assertOnlyHasErrors(['vorname', 'nachname', 'strasse', 'hausnummer', 'plz', 'stadt', 'land', 'mail', 'passwort']);
-});
-
-test('mitgliedsbeitrag must be in range', function (): void {
-    Livewire::test(MitgliedWerdenForm::class)->set('mitgliedsbeitrag', 5)->set('vorname', 'Max')->set('nachname', 'Test')->set('strasse', 'S')->set('hausnummer', '1')->set('plz', '12345')->set('stadt', 'X')->set('land', 'Deutschland')->set('mail', 'beitrag@example.com')->set('passwort', 'geheim123')->set('passwort_confirmation', 'geheim123')->set('satzung_check', true)->call('submit')->assertOnlyHasErrors(['mitgliedsbeitrag']);
+    Livewire::test(MitgliedWerdenForm::class)->set('satzung_check', true)->call('review')
+        ->assertOnlyHasErrors(['vorname', 'nachname', 'strasse', 'hausnummer', 'plz', 'stadt', 'land', 'mail', 'passwort']);
 });

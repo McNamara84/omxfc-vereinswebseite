@@ -1,0 +1,10 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Repeat" clip-path="url(#clip0_0_274)">
+<path id="Icon" d="M14.1667 7.5L17.5 4.16667L14.1667 0.833334M17.5 4.16667L5.83333 4.16667C4.94928 4.16667 4.10143 4.51786 3.47631 5.14298C2.85119 5.7681 2.5 6.61595 2.5 7.5V9.16667M5.83333 12.5L2.5 15.8333L5.83333 19.1667M2.5 15.8333L14.1667 15.8333C15.0507 15.8333 15.8986 15.4821 16.5237 14.857C17.1488 14.2319 17.5 13.3841 17.5 12.5V10.8333" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="#FF752F"/>
+</g>
+<defs>
+<clipPath id="clip0_0_274">
+<rect width="20" height="20" fill="white"/>
+</clipPath>
+</defs>
+</svg>

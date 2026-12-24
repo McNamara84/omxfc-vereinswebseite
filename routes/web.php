@@ -100,6 +100,9 @@ Route::livewire('/umfrage', UmfrageVote::class)->name('umfrage.aktuell');
 Route::get('/', [PageController::class, 'home'])
     ->middleware(RedirectAuthenticatedMemberHome::class)
     ->name('home');
+Route::get('/verein', [PageController::class, 'verein'])->name('verein');
+Route::get('/baxx', [PageController::class, 'baxx'])->name('baxx');
+Route::get('/kontakt', [PageController::class, 'kontakt'])->name('kontakt');
 Route::get('/satzung', [PageController::class, 'satzung'])->name('satzung');
 Route::get('/chronik', [PageController::class, 'chronik'])->name('chronik');
 Route::get('/ehrenmitglieder', [PageController::class, 'ehrenmitglieder'])->name('ehrenmitglieder');
