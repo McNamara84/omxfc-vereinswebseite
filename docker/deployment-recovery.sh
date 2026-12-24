@@ -31,7 +31,7 @@ wait_for_recovery_database() {
 }
 
 recover_deployment() {
-    local recovery_id recovery_db recovery_typesense key value service
+    local recovery_id recovery_db recovery_typesense key value service resume_help
     echo 'Deployment failed; restoring the previous application.' >&2
     RECOVERY_COMPOSE_ARGS=(--project-name "$PROJECT_NAME" -f "$BACKUP_DIR/compose.yml" -f "$BACKUP_DIR/images.yml")
 
@@ -131,7 +131,9 @@ RECOVERY_VOLUMES
         recovery_compose exec -T app php artisan config:cache || return 1
         recovery_compose exec -T app php artisan route:cache || return 1
         recovery_compose exec -T app php artisan view:cache || return 1
-        if recovery_compose exec -T app php artisan queue:resume --help --no-ansi 2>/dev/null | grep -Fq -- '--all'; then
+        # Capture first: "| grep -q" can fail under pipefail and skip the resume.
+        resume_help="$(recovery_compose exec -T app php artisan queue:resume --help --no-ansi 2>/dev/null || true)"
+        if [[ "$resume_help" == *--all* ]]; then
             recovery_compose exec -T app php artisan queue:resume --all || return 1
         fi
         recovery_compose up -d --no-deps queue scheduler || return 1
