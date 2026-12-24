@@ -1,5 +1,11 @@
 <x-member-layout title="Newsletter-Archiv – Offizieller MADDRAX Fanclub e. V." description="Archivierte Vereinsnewsletter für Mitglieder.">
     <x-member-page class="max-w-6xl space-y-6">
+        @if (session('status'))
+            <x-alert icon="o-check-circle" class="alert-success" dismissible>
+                {{ session('status') }}
+            </x-alert>
+        @endif
+
         <x-ui.page-header
             eyebrow="Verein"
             title="Newsletter-Archiv"
@@ -12,6 +18,10 @@
                 </div>
             </x-slot:actions>
         </x-ui.page-header>
+
+        @if ($canManage ?? false)
+            @include('newsletter.archiv.partials.pending')
+        @endif
 
         @if ($ausgaben->isEmpty())
             <x-ui.panel>

@@ -54,6 +54,41 @@ test('mitglieder do not see drafts in archive', function (): void {
     $this->actingAs($mitglied)->get(route('newsletter.archiv.show', $entwurf))->assertNotFound();
 });
 
+test('newsletter senders see pending issues in the archive and return there after publishing', function (string $role): void {
+    $user = $this->actingMember($role);
+    $entwurf = NewsletterAusgabe::factory()->create(['subject' => 'Anstehende Ausgabe', 'recipient_roles' => ['Mitglied', 'Ehrenmitglied']]);
+    $archiveUrl = route('newsletter.archiv.index');
+    $this->actingAs($user)->get($archiveUrl)->assertOk()
+        ->assertSeeInOrder(['Anstehende Newsletter', 'Anstehende Ausgabe', 'Zielgruppen: Mitglied, Ehrenmitglied'])
+        ->assertSee(route('newsletter.archiv.admin.publish', $entwurf), false)
+        ->assertSee(route('newsletter.archiv.admin.edit', $entwurf), false)
+        ->assertSee(route('newsletter.archiv.admin.index'), false);
+    $this->actingAs($user)->from($archiveUrl)->post(route('newsletter.archiv.admin.publish', $entwurf))->assertRedirect($archiveUrl);
+    $this->actingAs($user)->get($archiveUrl)
+        ->assertSee('Newsletter-Ausgabe veröffentlicht.')
+        ->assertSee('Alle Ausgaben sind veröffentlicht.')
+        ->assertSee(route('newsletter.archiv.show', $entwurf), false);
+})->with([['Admin'], ['Vorstand']]);
+
+test('other members do not see pending issues in the archive', function (string $role): void {
+    $user = $this->actingMember($role);
+    NewsletterAusgabe::factory()->create(['subject' => 'Interner Entwurf']);
+    $this->actingAs($user)->get(route('newsletter.archiv.index'))->assertOk()
+        ->assertDontSee('Anstehende Newsletter')
+        ->assertDontSee('Interner Entwurf');
+})->with([['Mitglied'], ['Ehrenmitglied'], ['Kassenwart']]);
+
+test('archive lists the newest pending issues and names the total', function (): void {
+    $user = $this->actingMember('Vorstand');
+    foreach (range(1, 6) as $day) {
+        NewsletterAusgabe::factory()->create(['subject' => "Entwurf Nummer {$day}", 'sent_at' => now()->subDays(10 - $day)]);
+    }
+    $this->actingAs($user)->get(route('newsletter.archiv.index'))
+        ->assertSeeInOrder(['Entwurf Nummer 6', 'Entwurf Nummer 2'])
+        ->assertDontSee('Entwurf Nummer 1')
+        ->assertSee('die neuesten 5 von 6 anstehenden Ausgaben');
+});
+
 test('mitglied cannot view vorstand only newsletter archive entry', function (): void {
     $mitglied = $this->actingMember();
     $vorstandIntern = NewsletterAusgabe::factory()->published()->create(['subject' => 'Nur fuer Vorstand', 'recipient_roles' => ['Vorstand']]);
