@@ -1057,7 +1057,7 @@ synchronisiert oder neu aufgebaut werden.
 
 ## Abhängigkeiten und Supply-Chain-Prüfungen
 
-Geprüft am **23. Dezember 2026**. Produktion, Entwicklung und
+Geprüft am **24. Dezember 2026**. Produktion, Entwicklung und
 Browser-Testserver verwenden ausschließlich das stabile PHP 8.6.1 auf Debian
 Trixie. Composer verlangt `~8.6.0`. Die Laufzeitprüfung
 [verify-php86.php](tools/ci/verify-php86.php) weist andere PHP-Reihen und
@@ -1067,7 +1067,9 @@ Digests der offiziellen stabilen Builds gepinnt.
 
 Das Composer-Update umfasst [Laravel 13.49.0](https://github.com/laravel/framework/releases/tag/v13.49.0),
 `php-http/client-common` 2.8.0, `php-http/discovery` 1.22.0 und
-`phpunit/php-code-coverage` 14.7.0. Pest 5.5.0 begrenzt PHPUnit weiterhin auf
+`phpunit/php-code-coverage` 14.7.0. Hinzu kommen `league/commonmark` 2.11.2 mit
+Korrekturen für PHP 8.6, `spatie/robots-txt` 2.7.3 und
+`pestphp/pest-plugin-profanity` 5.0.3. Pest 5.5.0 begrenzt PHPUnit weiterhin auf
 13.4.7 und damit ParaTest auf 7.29.0. maryUI 2.9.11 benötigt Diff 6.x und
 darüber Sequence Matcher 4.x. Laravel benötigt `voku/portable-ascii` 2.x.
 Die Audits aller drei Lockfiles melden keine bekannten Sicherheitslücken.
@@ -1091,7 +1093,7 @@ Der Image-Digest ist fixiert. Docker und CI prüfen vor der Verwendung dieselbe
 Alle 14 externen GitHub Actions verwenden den vollständigen Commit-SHA ihres
 jeweils aktuellen Releases. Build und Scan verwenden [Buildx 0.39.1](https://github.com/docker/buildx/releases/tag/v0.39.1)
 und das per Digest fixierte [BuildKit 0.35.2](https://github.com/moby/buildkit/releases/tag/v0.35.2).
-Die SSH-Action lädt [drone-ssh 1.8.6](https://github.com/appleboy/drone-ssh/releases/tag/v1.8.6).
+Die SSH-Action lädt [drone-ssh 1.8.7](https://github.com/appleboy/drone-ssh/releases/tag/v1.8.7).
 Nur die beiden Coverage-Jobs behalten bei Pull Requests die Git-Zugangsdaten
 für das Nachladen des Basis-Commits. Dockerfiles, CI und Deployment verwenden nginx
 1.31.11 mit sechs Sicherheitskorrekturen und MariaDB 13.1.2. PHP-FPM und PHP-CLI
@@ -1381,7 +1383,7 @@ Auch npm 12.2.3 selbst erhält über `docker/patch-npm-security.sh` überprüfte
 Sicherheitskorrekturen für seine gebündelten Abhängigkeiten. Deren eigenes Lockfile
 unter `docker/npm-security/` wird separat auditiert und durch Dependabot überwacht.
 Der Patch installiert `glob` 15.0.10, `ip-address` 10.7.8, `minimatch` 11.0.22
-und `tar` 8.1.12 mit exakten Versionen und Lockfile-Integrität. Die notwendigen
+und `tar` 8.2.0 mit exakten Versionen und Lockfile-Integrität. Die notwendigen
 Major-Updates schließen Befunde, deren Korrekturen in neueren Versionsreihen
 liegen. Deshalb meldet `npm ls --global --all` im gepatchten Image für
 `glob`, `minimatch` und `tar` Versionskonflikte mit den ursprünglichen
