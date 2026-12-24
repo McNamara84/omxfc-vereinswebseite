@@ -15,10 +15,11 @@ use Tests\TestCase;
 pest()->extend(TestCase::class)->use(RefreshDatabase::class);
 
 test('public page component only renders a surface when requested', function (): void {
-    expect(Blade::render('<x-public-page>Inhalt</x-public-page>'))
-        ->toContain('max-w-6xl', 'Inhalt')->not->toContain('bg-base-100');
-    expect(Blade::render('<x-public-page surface>Inhalt</x-public-page>'))
-        ->toContain('max-w-6xl', 'bg-base-100', 'Inhalt');
+    $plain = Blade::render('<x-public-page>Inhalt</x-public-page>');
+    $surface = Blade::render('<x-public-page surface>Inhalt</x-public-page>');
+
+    expect($plain)->toContain('max-w-6xl', 'Inhalt')->not->toContain('bg-base-100')
+        ->and($surface)->toContain('max-w-6xl', 'bg-base-100', 'Inhalt');
 });
 
 test('member page component renders with its default width', function (): void {
@@ -40,6 +41,6 @@ test('dashboard renders the command center inside the member layout', function (
     $response = $this->actingAs($user)->get('/dashboard')->assertOk();
     $page = new Crawler($response->getContent());
 
-    expect($page->filter('#main-content .mx-command-hero h1'))->toHaveCount(1);
-    expect($page->filter('#main-content .mx-command-grid'))->toHaveCount(1);
+    expect($page->filter('#main-content .mx-command-hero h1'))->toHaveCount(1)
+        ->and($page->filter('#main-content .mx-command-grid'))->toHaveCount(1);
 });
