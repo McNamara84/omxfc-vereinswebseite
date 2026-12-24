@@ -10,9 +10,11 @@ use App\Mail\MitgliedAntragEingereicht;
 use App\Models\Team;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Exceptions;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Mail;
 use Livewire\Livewire;
+use RuntimeException;
 use Tests\TestCase;
 
 pest()->extend(TestCase::class)->use(RefreshDatabase::class);
@@ -91,6 +93,40 @@ test('corrections keep contact details and require a new review', function (): v
         ->set('stadt', 'Köln')
         ->call('review')
         ->assertOnlyHasErrors(['passwort']);
+    Mail::assertNothingQueued();
+});
+
+test('changing the annual fee during review invalidates the reviewed application', function (): void {
+    Mail::fake();
+    Livewire::test(MitgliedWerdenForm::class)
+        ->set(membershipApplicationData())
+        ->call('review')
+        ->assertSet('reviewing', true)
+        ->set('mitgliedsbeitrag', 36)
+        ->assertSet('reviewing', false)
+        ->assertSet('mitgliedsbeitrag', 36)
+        ->call('submit')
+        ->assertOnlyHasErrors(['submit']);
+
+    $this->assertDatabaseMissing('users', ['email' => 'antrag@example.com']);
+    Mail::assertNothingQueued();
+});
+
+test('submission reports a missing members team without creating an applicant', function (): void {
+    Mail::fake();
+    $form = Livewire::test(MitgliedWerdenForm::class)
+        ->set(membershipApplicationData())
+        ->call('review')
+        ->assertSet('reviewing', true);
+
+    Team::membersTeam()?->delete();
+    Exceptions::fake();
+    $form->call('submit')
+        ->assertSee('Bei der Anmeldung ist ein Fehler aufgetreten.')
+        ->assertOnlyHasErrors(['submit']);
+
+    Exceptions::assertReported(RuntimeException::class);
+    $this->assertDatabaseMissing('users', ['email' => 'antrag@example.com']);
     Mail::assertNothingQueued();
 });
 
