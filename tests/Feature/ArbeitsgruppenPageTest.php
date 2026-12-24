@@ -17,7 +17,7 @@ test('arbeitsgruppen page shows information architecture and single main heading
     $ag = Team::factory()->create(['name' => 'AG Test', 'user_id' => $leader->id, 'personal_team' => false, 'description' => 'Beschreibung der AG', 'meeting_schedule' => 'monatlich online', 'email' => 'ag-test@example.com']);
     $response = $this->withoutVite()->get('/arbeitsgruppen');
     $response->assertOk();
-    $response->assertSeeText('Arbeitsgruppen des OMXFC e.V.');
+    $response->assertSeeText('Arbeitsgruppen');
     $response->assertSeeText('So funktionieren die AGs');
     $response->assertSeeText('Mitmachen');
     $response->assertSeeText('AG Test');

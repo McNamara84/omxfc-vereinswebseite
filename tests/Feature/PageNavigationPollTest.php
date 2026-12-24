@@ -27,7 +27,7 @@ test('member page navigation uses the active poll label', function (string $visi
     $this->usePollRoute();
     $page = app(PageNavigation::class)->resolve($poll->createdBy, 'member');
     expect($page['title'])->toBe($poll->menu_label)
-        ->and(array_column($page['breadcrumbs'], 'label'))->toBe(['Dashboard', $poll->menu_label]);
+        ->and(array_column($page['breadcrumbs'], 'label'))->toBe(['Kommandozentrale', $poll->menu_label]);
 })->with([['public'], ['internal']]);
 
 test('public page navigation hides polls outside its visibility and voting window', function (string $visibility, string $status, int $startHours, int $endHours): void {

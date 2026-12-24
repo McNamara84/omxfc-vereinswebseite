@@ -5,23 +5,15 @@
 @endphp
 
 <x-app-layout title="Arbeitsgruppen – Offizieller MADDRAX Fanclub e. V." description="Überblick über alle Projektteams des Vereins.">
-    <x-public-page class="space-y-6">
-        <x-ui.page-header
-            eyebrow="Projektteams im Verein"
-            title="Arbeitsgruppen des OMXFC e.V."
-            description="In den Arbeitsgruppen entstehen Fanprojekte, Vereinsorganisation und gemeinsame Formate. Hier siehst du, woran der OMXFC arbeitet, wer eine Gruppe leitet und wie du Kontakt aufnehmen kannst."
-        >
-            <x-slot:actions>
-                <div class="flex flex-wrap gap-2">
-                    <span class="badge badge-primary badge-outline rounded-full px-3 py-3">{{ $aktiveAgs }} aktive AGs</span>
-                    <span class="badge badge-outline rounded-full px-3 py-3">{{ $agMitTreffen }} mit Rhythmus</span>
-                    <span class="badge badge-outline rounded-full px-3 py-3">{{ $agMitKontakt }} mit Kontakt</span>
-                </div>
-            </x-slot:actions>
-        </x-ui.page-header>
+    <x-einschlag.banner title="Arbeitsgruppen" art="projekte">
+        Von eigenen Hörbüchern bis zur Weltkarte. Hier findest du unsere Projekte und kannst direkt mit den Teams Kontakt aufnehmen.
+    </x-einschlag.banner>
 
-        <section class="grid gap-6 xl:grid-cols-[minmax(0,1fr)_minmax(19rem,0.8fr)] xl:items-start">
-            <div class="space-y-6">
+    <div class="mx-frame mx-story mx-arbeitsgruppen">
+
+        <section>
+            <h2 class="mx-title">Unsere Projekte</h2>
+            <div class="mx-team-list">
                 @forelse($ags as $ag)
                     <article class="relative overflow-hidden rounded-2xl border border-base-content/10 bg-base-100/88 shadow-sm backdrop-blur">
                         <div class="absolute inset-x-0 top-0 h-px bg-linear-to-r from-primary/35 via-accent/25 to-transparent"></div>
@@ -101,7 +93,7 @@
                 @endforelse
             </div>
 
-            <div class="space-y-6 xl:sticky xl:top-6">
+            <div class="mx-context">
                 <x-ui.panel title="So funktionieren die AGs" description="Arbeitsgruppen sind die produktive Ebene des Vereins. Sie verbinden Austausch, Projektarbeit und Verlässlichkeit.">
                     <ul class="grid gap-3 text-sm leading-relaxed text-base-content/76 sm:text-base">
                         <li class="rounded-xl border border-base-content/10 bg-base-100/72 px-4 py-3">Jede AG bündelt ein klares Thema, damit Aufgaben nicht im allgemeinen Vereinsalltag untergehen.</li>
@@ -118,5 +110,6 @@
                 </x-ui.panel>
             </div>
         </section>
-    </x-public-page>
+    </div>
+    <x-einschlag.more />
 </x-app-layout>

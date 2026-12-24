@@ -1,13 +1,5 @@
-<x-ui.panel class="overflow-hidden">
-    <x-slot:header>
-        <div class="flex items-start justify-between gap-3">
-            <div>
-                <h2 class="font-display text-2xl font-semibold tracking-tight text-base-content">Aktivitäten</h2>
-                <p class="text-sm text-base-content/72">Neueste Rezensionen, Kommentare und Community-Aktionen im Überblick.</p>
-            </div>
-            <x-badge value="Live-Feed" class="badge-primary badge-outline hidden rounded-full sm:inline-flex" icon="o-signal" />
-        </div>
-    </x-slot:header>
+<section class="mx-feed" aria-labelledby="news-title">
+    <h2 class="mx-title" id="news-title">Neues im Verein</h2>
 
     <div class="mb-5 flex flex-wrap gap-2" aria-label="Aktivitäten filtern" data-testid="activity-filters">
         @foreach($filters as $filterKey => $filterLabel)
@@ -284,4 +276,4 @@
             <p class="text-sm text-base-content/75" data-testid="activity-feed-end">Du hast das Ende des Aktivitätsverlaufs erreicht.</p>
         @endif
     </div>
-</x-ui.panel>
+</section>

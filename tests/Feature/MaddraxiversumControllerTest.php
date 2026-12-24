@@ -431,11 +431,11 @@ test('maddraxikon redirects to the existing member map', function (): void {
         ->get('/maddraxikon')->assertRedirectToRoute('maddraxiversum.index');
 });
 
-test('only the Maddraxiversum map omits the member breadcrumbs and keeps its page title', function (): void {
+test('MAPDRAX omits the member breadcrumbs and keeps its page title while the member map retains breadcrumbs', function (): void {
     Config::set('app.testing_minimal_layout', false);
     $this->actingAs($this->actingMember('Ehrenmitglied'));
     $this->get(route('maddraxiversum.index'))->assertOk()
-        ->assertSee('<title>Maddraxiversum', false)
+        ->assertSee('<title>MAPDRAX – Offizieller MADDRAX Fanclub e. V.</title>', false)
         ->assertDontSee('website-feedback-root')
         ->assertSee('data-map-feedback')
         ->assertSee('href="https://de.maddraxikon.com/">Maddraxikon</a>', false)

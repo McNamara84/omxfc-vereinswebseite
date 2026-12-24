@@ -3,7 +3,7 @@ import { test, expect } from './test-support.js';
 test('arbeitsgruppen page shows heading for public teams', async ({ page }) => {
   await page.goto('/arbeitsgruppen');
   await expect(page).toHaveURL(/\/arbeitsgruppen$/);
-  await expect(page.getByRole('heading', { level: 1, name: 'Arbeitsgruppen des OMXFC e.V.' })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 1, name: 'Arbeitsgruppen', exact: true })).toBeVisible();
 });
 
 test('arbeitsgruppen page links to the protected contact flow and keeps the contact card wide', async ({ page }) => {

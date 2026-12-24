@@ -7,7 +7,7 @@ async function expectPageToFit(page, width, description) {
     { message: `${description} at ${width}px`, timeout: 2_000 }).toBe(true);
 }
 
-test('navigation and quick-action labels remain readable across responsive boundaries', async ({ page }) => {
+test('navigation and task labels remain readable across responsive boundaries', async ({ page }) => {
     test.setTimeout(90_000);
     const widths = [320, 390, 480, 640, 768, 1023, 1024, 1279, 1280, 1536];
     await page.goto('/login');
@@ -19,14 +19,14 @@ test('navigation and quick-action labels remain readable across responsive bound
         await document.fonts.ready;
         return [...document.fonts].filter(font => font.status === 'loaded').map(font => font.family.replaceAll(/["']/g, ''));
     });
-    expect(loadedFonts).toEqual(expect.arrayContaining(['Figtree Variable', 'Space Grotesk Variable']));
+    expect(loadedFonts).toEqual(expect.arrayContaining(['Figtree Variable', 'Anton', 'Barlow Condensed']));
     await page.locator('[data-dashboard-details]').evaluateAll(sections => sections.forEach(section => { section.open = true; }));
     await expect(page.locator('#dashboard-details-community')).toHaveAttribute('open');
     for (const width of widths) {
         await page.setViewportSize({ width, height: 900 });
-        const quick = page.getByRole('navigation', { name: 'Schnellstart' });
-        await expect(quick.getByRole('link')).toHaveCount(4);
-        const labelsFit = await quick.locator('a > span').evaluateAll(labels => labels.every(label => label.scrollWidth <= label.clientWidth + 1));
+        const tasks = page.getByTestId('dashboard-tasks');
+        await expect(tasks.getByRole('link', { name: /Alle Challenges/ })).toBeVisible();
+        const labelsFit = await tasks.locator('a, strong, h2').evaluateAll(labels => labels.every(label => label.scrollWidth <= label.clientWidth + 1));
         expect(labelsFit, `member labels at ${width}px`).toBe(true);
         await expectPageToFit(page, width, 'member');
     }
@@ -40,7 +40,7 @@ test('navigation and quick-action labels remain readable across responsive bound
 test('public pages retain a usable layout at narrow widths', async ({ page }) => {
     test.setTimeout(120_000);
     await page.setViewportSize({ width: 320, height: 812 });
-    for (const url of ['/', '/verein', '/baxx', '/kontakt', '/mitglied-werden', '/mitglied-werden/erfolgreich', '/mitglied-werden/bestaetigt', '/chronik', '/ehrenmitglieder', '/arbeitsgruppen', '/satzung', '/termine', '/spenden', '/changelog', '/impressum', '/datenschutz']) {
+    for (const url of ['/', '/verein', '/baxx', '/kontakt', '/mitglied-werden', '/mitglied-werden/erfolgreich', '/mitglied-werden/bestaetigt', '/chronik', '/ehrenmitglieder', '/arbeitsgruppen', '/satzung', '/termine', '/spenden', '/changelog', '/impressum', '/datenschutz', '/login', '/register', '/forgot-password', '/fanfiction-teaser', '/hoerbuecher', '/veranstaltungen/aktuell']) {
         const response = await page.goto(url, { waitUntil: 'domcontentloaded' });
         expect(response.status(), url).toBeLessThan(400);
         await expect(page.locator('#main-content')).toBeVisible();

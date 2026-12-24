@@ -65,23 +65,15 @@
 @endphp
 
 <x-app-layout title="Ehrenmitglieder – Offizieller MADDRAX Fanclub e. V." description="Autoren der MADDRAX-Serie, die als Ehrenmitglieder des Fanclubs geehrt werden und sich besonders für die Fangemeinschaft engagieren.">
-    <x-public-page class="space-y-6">
-        <x-ui.page-header
-            eyebrow="Autoren mit besonderem Stellenwert"
-            title="Ehrenmitglieder"
-            description="Diese Autorinnen und Autoren prägen das Maddraxiversum seit vielen Jahren. Der OMXFC würdigt ihr Engagement für Serie, Community und Fan-Kultur mit der Ehrenmitgliedschaft."
-        >
-            <x-slot:actions>
-                <div class="flex flex-wrap gap-2">
-                    <span class="badge badge-primary badge-outline rounded-full px-3 py-3">{{ $ehrenmitglieder->count() }} geehrte Stimmen</span>
-                    <span class="badge badge-outline rounded-full px-3 py-3">Maddrax-Autor:innen</span>
-                    <a href="{{ route('chronik') }}" wire:navigate class="btn btn-ghost btn-sm rounded-full bg-base-100/75">Zur Chronik</a>
-                </div>
-            </x-slot:actions>
-        </x-ui.page-header>
+    <x-einschlag.banner title="Ehrenmitglieder" art="autoren">
+        Diese Autorinnen und Autoren haben die Welt von MADDRAX und das Leben im Fanclub geprägt.
+    </x-einschlag.banner>
 
-        <section class="grid gap-6 xl:grid-cols-[minmax(0,1fr)_minmax(18rem,0.78fr)] xl:items-start">
-            <div class="grid gap-6 md:grid-cols-2 2xl:grid-cols-3">
+    <div class="mx-frame mx-story mx-ehrenmitglieder">
+
+        <section>
+            <h2 class="mx-title">Die Köpfe der Serie</h2>
+            <div class="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
                 @foreach($ehrenmitglieder as $mitglied)
                     <article class="group relative overflow-hidden rounded-2xl border border-base-content/10 bg-base-100/88 shadow-sm transition duration-200 hover:-translate-y-1 hover:shadow-2xl">
                         <div class="absolute inset-x-0 top-0 h-px bg-linear-to-r from-primary/35 via-accent/25 to-transparent"></div>
@@ -119,7 +111,7 @@
                 @endforeach
             </div>
 
-            <div class="space-y-6 xl:sticky xl:top-6">
+            <div class="mx-context">
                 <x-ui.panel title="Warum Ehrenmitglieder?" description="Die Ehrung macht sichtbar, wer die Fangemeinschaft über Jahre hinweg besonders geprägt hat.">
                     <ul class="grid gap-3 text-sm leading-relaxed text-base-content/76 sm:text-base">
                         <li class="rounded-xl border border-base-content/10 bg-base-100/72 px-4 py-3">Die Liste würdigt kreative Beiträge zur Serie ebenso wie Nähe zur Community und Präsenz bei Fantreffen.</li>
@@ -136,5 +128,6 @@
                 </x-ui.panel>
             </div>
         </section>
-    </x-public-page>
+    </div>
+    <x-einschlag.more />
 </x-app-layout>

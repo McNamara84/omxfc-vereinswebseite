@@ -146,7 +146,7 @@ test('dashboard shows available baxx after reward purchase even after previous p
     $this->actingAs($member);
     $this->get('/dashboard')->assertOk();
     app(RewardService::class)->purchaseReward($member, $reward);
-    $this->get('/dashboard')->assertOk()->assertViewHas('availableBaxx', 7)->assertSeeText('7 Baxx verfügbar')->assertSeeText('Verfügbare Baxx');
+    $this->get('/dashboard')->assertOk()->assertViewHas('availableBaxx', 7)->assertSeeText('7 Baxx verfügbar')->assertSeeText('Deine Baxx');
 });
 
 test('dashboard shows restored baxx after reward refund even after previous page load', function (): void {
@@ -159,7 +159,7 @@ test('dashboard shows restored baxx after reward refund even after previous page
     $admin = $this->actingAdmin();
     $this->actingAs($member)->get('/dashboard')->assertOk()->assertViewHas('availableBaxx', 7);
     app(RewardService::class)->refundPurchase($purchase, $admin);
-    $this->actingAs($member)->get('/dashboard')->assertOk()->assertViewHas('availableBaxx', 12)->assertSeeText('12 Baxx verfügbar')->assertSeeText('Verfügbare Baxx');
+    $this->actingAs($member)->get('/dashboard')->assertOk()->assertViewHas('availableBaxx', 12)->assertSeeText('12 Baxx verfügbar')->assertSeeText('Deine Baxx');
 });
 
 test('dashboard shows wallet warning for ambiguous legacy purchase without 500', function (): void {

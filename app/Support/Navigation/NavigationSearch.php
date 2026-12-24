@@ -29,6 +29,7 @@ class NavigationSearch
         }
         // Account routes use the existing auth/verified/applicant middleware.
         if ($this->context->canAccessMembers($user)) {
+            $entries[] = $this->entry('bereiche', 'Alle Bereiche', 'Mitgliederbereich', route('bereiche'), 'member');
             $entries[] = $this->entry('profile.show', 'Profil', 'Mein Konto', route('profile.show'), 'member');
         } elseif (! $user) {
             $entries[] = $this->entry('login', 'Login', 'Mein Konto', route('login'), 'public');

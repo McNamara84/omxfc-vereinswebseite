@@ -96,3 +96,23 @@ test('management user with other active team sees event management cta on public
     $response->assertSee(route('admin.veranstaltungen.edit', $veranstaltung));
     $response->assertSee(route('admin.veranstaltungen.anmeldungen', $veranstaltung));
 })->with([[Role::Admin->value], [Role::Vorstand->value]]);
+
+test('current event leads to the calendar when nothing is published', function (): void {
+    Veranstaltung::query()->update(['status' => 'archiviert']);
+    $this->withoutVite()->get(route('veranstaltungen.aktuell'))->assertOk()
+        ->assertSeeText('Keine offene Anmeldung')->assertSee(route('termine'))
+        ->assertDontSee('id="fantreffen-form"', false);
+});
+
+test('registration preview uses the server fee for guests and members and hides a closed form', function (): void {
+    $event = Veranstaltung::create(['titel' => 'Treffen', 'slug' => 'gebuehr', 'status' => 'veroeffentlicht', 'ist_highlight' => true, 'anmeldung_aktiv' => true, 'zahlung_aktiv' => true, 'gastgebuehr' => 12.50]);
+    $url = route('veranstaltungen.show', $event);
+    $this->withoutVite()->get($url)->assertOk()->assertSee('data-fee="1250"', false);
+    $this->actingMember();
+    $this->get($url)->assertOk()
+        ->assertSee('data-fee="0"', false)->assertSeeText('Mit Vereinsprofil anmelden')
+        ->assertDontSee('name="vorname"', false);
+    $event->update(['anmeldung_aktiv' => false]);
+    $this->get($url)->assertOk()->assertSeeText('Anmeldung geschlossen')
+        ->assertDontSee('id="fantreffen-form"', false);
+});

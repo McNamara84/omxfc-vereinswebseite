@@ -6,7 +6,7 @@ use App\Enums\Role;
 use App\Models\Activity;
 use App\Models\User;
 
-test('zeigt das kompakte dashboard responsiv und lädt den feed automatisch nach', function (): void {
+test('zeigt die Kommandozentrale responsiv und lädt den feed automatisch nach', function (): void {
     $member = $this->actingMember(Role::Mitglied, [
         'email_verified_at' => now(),
         'vorname' => 'Mara',
@@ -26,20 +26,21 @@ test('zeigt das kompakte dashboard responsiv und lädt den feed automatisch nach
     $page = visit('/', ['waitUntil' => 'domcontentloaded'])
         ->inLightMode()
         ->resize(1440, 1000)
-        ->assertSee('Schnellstart')
+        ->assertSee('Kommandozentrale')
         ->assertPathIs('/dashboard')
-        ->assertSee('Willkommen zurück, Mara')
+        ->assertSee('Wudan zum Gruße, Mara!')
         ->assertSee('Zu erledigen')
-        ->assertSee('Mein Fortschritt')
-        ->assertSee('Community')
-        ->assertVisible('[data-testid="dashboard-quick-actions"]')
+        ->assertSee('Deine Baxx')
+        ->assertSee('Vereinszahlen')
+        ->assertScript('document.querySelectorAll("[data-testid=dashboard-quick-actions], [data-testid=dashboard-metric-next-reward]").length', 0)
+        ->assertVisible('[data-testid="dashboard-tasks"]')
         ->assertVisible('[data-testid="dashboard-metric-group-important"]')
-        ->assertVisible('[data-testid="dashboard-metric-group-progress"]')
+        ->assertVisible('[data-testid="dashboard-metric-group-wallet"]')
         ->assertVisible('[data-testid="dashboard-metric-group-community"]')
         ->assertVisible('[data-testid="activity-filters"]')
         ->assertVisible('[data-dashboard-feed-load-more]')
-        ->assertScript('document.querySelectorAll("[data-testid^=dashboard-metric-]:not([data-testid^=dashboard-metric-group-])").length', 12)
-        ->assertScript('Boolean(document.querySelector("[data-testid=dashboard-quick-actions]").compareDocumentPosition(document.querySelector("[data-testid=dashboard-metric-group-important]")) & Node.DOCUMENT_POSITION_FOLLOWING)', true)
+        ->assertScript('document.querySelectorAll("[data-testid^=dashboard-metric-]:not([data-testid^=dashboard-metric-group-])").length', 11)
+        ->assertScript('Boolean(document.querySelector("[data-testid=dashboard-tasks]").compareDocumentPosition(document.querySelector("[data-testid=dashboard-metric-group-important]")) & Node.DOCUMENT_POSITION_FOLLOWING)', true)
         ->assertScript('document.documentElement.scrollWidth <= window.innerWidth', true)
         ->assertNoJavaScriptErrors()
         ->screenshot(true, 'dashboard-redesign-desktop');

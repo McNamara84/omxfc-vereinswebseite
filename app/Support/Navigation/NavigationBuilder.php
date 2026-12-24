@@ -3,8 +3,12 @@
 namespace App\Support\Navigation;
 
 use App\Enums\Role;
+use App\Models\Reward;
 use App\Models\User;
+use App\Services\BildersucheAccessService;
+use App\Services\MaddraxiversumAccess;
 use App\Services\Memberships\MembershipContext;
+use App\Services\RewardService;
 use Illuminate\Support\Str;
 
 class NavigationBuilder
@@ -114,33 +118,24 @@ class NavigationBuilder
     }
 
     /** @return list<array<string, mixed>> */
-    public function quickActions(User $user): array
+    public function unlocked(User $user, array $navigation): array
     {
-        if (! app(NavigationContext::class)->canAccessMembers($user)) {
+        if (empty($navigation['sections']) || ! app(NavigationContext::class)->canAccessMembers($user)) {
             return [];
         }
 
-        $state = $this->buildVisibilityState($user);
-        $governance = $state['has_vorstand_role'];
+        $slugs = app(RewardService::class)->getUnlockedRewardSlugs($user);
+        $available = [
+            'mitglieder.karte' => in_array('mitgliederkarte', $slugs, true),
+            'kompendium.index' => in_array('kompendium', $slugs, true) || $user->isMemberOfTeam('AG Maddraxikon'),
+            'maddraxiversum.index' => (new MaddraxiversumAccess($user, $slugs))->hasAccess,
+            'statistik.index' => $slugs !== [] && Reward::query()->whereIn('slug', $slugs)->where('category', 'Statistiken')->exists(),
+            'bildersuche.index' => app(BildersucheAccessService::class)->hasAccess($user),
+        ];
 
-        return collect(config('navigation.quick_actions', []))
-            ->filter(function (array $entry) use ($user, $state, $governance): bool {
-                if (($entry['audience'] ?? '') === 'governance' && ! $governance) {
-                    return false;
-                }
-                if (($entry['audience'] ?? '') === 'member' && $governance) {
-                    return false;
-                }
+        $items = collect($navigation['sections'])->pluck('items')->collapse()->keyBy('key');
 
-                return $this->passesVisibility($entry, $user, [], $state);
-            })
-            ->take(4)
-            ->map(fn (array $entry): array => [
-                'title' => $entry['title'],
-                'icon' => $entry['icon'],
-                'href' => route($entry['route'], $entry['parameters'] ?? []).(isset($entry['fragment']) ? '#'.$entry['fragment'] : ''),
-                'public' => $this->isPublicRoute($entry['route']),
-            ])->values()->all();
+        return $items->only(array_keys(array_filter($available)))->values()->all();
     }
 
     /**

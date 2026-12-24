@@ -13,8 +13,6 @@ use App\Models\FantreffenAnmeldung;
 use App\Models\PollVote;
 use App\Models\Review;
 use App\Models\ReviewComment;
-use App\Models\Reward;
-use App\Models\RewardPurchase;
 use App\Models\Team;
 use App\Models\Todo;
 use App\Models\User;
@@ -151,8 +149,13 @@ class DashboardMetricsService
 
         $topUsers = $this->topUsers($team, $cacheFor);
         $personalRank = $this->personalRank($user, $team);
-        $nextReward = $this->nextReward($user);
-        $event = Veranstaltung::featuredPublic();
+        $event = Veranstaltung::query()
+            ->veroeffentlicht()
+            ->whereNotNull('datum_von')
+            ->whereRaw('COALESCE(datum_bis, datum_von) >= ?', [today()])
+            ->orderBy('datum_von')
+            ->orderBy('id')
+            ->first();
         $eventRegistration = $event
             ? FantreffenAnmeldung::query()
                 ->where('veranstaltung_id', $event->id)
@@ -208,8 +211,8 @@ class DashboardMetricsService
                         ),
                         $this->metric(
                             'current-event',
-                            'Aktuelle Veranstaltung',
-                            $event?->datum_von?->format('d.m.Y') ?? 'Keine geplant',
+                            'Nächster Termin',
+                            $event?->datum_von?->format('d.m.Y') ?? 'Kein Termin geplant',
                             $event
                                 ? ($eventRegistration ? 'Du bist angemeldet · '.$event->titel : $event->titel)
                                 : 'Sobald ein Termin feststeht, erscheint er hier.',
@@ -231,8 +234,8 @@ class DashboardMetricsService
                     ],
                 ],
                 [
-                    'key' => 'progress',
-                    'title' => 'Mein Fortschritt',
+                    'key' => 'wallet',
+                    'title' => 'Deine Baxx',
                     'description' => 'Baxx, Rang und deine Beiträge kompakt zusammengefasst.',
                     'metrics' => [
                         $this->metric(
@@ -241,7 +244,7 @@ class DashboardMetricsService
                             $walletWarning ? 'Prüfung nötig' : "{$availableBaxx} Baxx verfügbar",
                             $walletWarning ?? 'Für Belohnungen und Freischaltungen.',
                             route('rewards.index'),
-                            'o-sparkles',
+                            'o-credit-card',
                             $walletWarning ? 'warning' : 'neutral'
                         ),
                         $this->metric(
@@ -251,16 +254,6 @@ class DashboardMetricsService
                             'Im aktuellen Community-Ranking.',
                             route('rewards.index'),
                             'o-trophy'
-                        ),
-                        $this->metric(
-                            'next-reward',
-                            'Nächste Belohnung',
-                            $nextReward
-                                ? ($nextReward->cost_baxx <= $availableBaxx ? 'Jetzt verfügbar' : ($nextReward->cost_baxx - $availableBaxx).' Baxx fehlen')
-                                : 'Alles entdeckt',
-                            $nextReward?->title ?? 'Keine weitere aktive Belohnung offen.',
-                            route('rewards.index'),
-                            'o-gift'
                         ),
                         $this->metric(
                             'own-contributions',
@@ -453,22 +446,6 @@ class DashboardMetricsService
             ->count();
 
         return $ahead + 1;
-    }
-
-    private function nextReward(User $user): ?Reward
-    {
-        $purchasedRewardIds = RewardPurchase::query()
-            ->where('user_id', $user->id)
-            ->active()
-            ->select('reward_id');
-
-        return Reward::query()
-            ->active()
-            ->whereNotIn('id', $purchasedRewardIds)
-            ->orderBy('cost_baxx')
-            ->orderBy('sort_order')
-            ->orderBy('id')
-            ->first();
     }
 
     /**

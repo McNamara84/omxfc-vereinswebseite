@@ -11,7 +11,7 @@
             x-bind:data-tour-open="open ? 'true' : 'false'"
             x-on:keydown.escape.window="if (open) { open = false; $refs.button.focus() }"
         >
-            <img class="h-8 w-8 rounded-full object-cover" src="{{ Auth::user()->profile_photo_url }}" alt="" />
+            <x-einschlag.avatar :user="Auth::user()" class="size-8" />
             <span class="hidden max-w-36 truncate text-sm font-semibold text-base-content md:block">
                 {{ $profileMenuName }}
             </span>

@@ -16,7 +16,7 @@ test.describe('Dashboard overview', () => {
         );
 
         await expect(metricGroups).toHaveCount(3);
-        await expect(metrics).toHaveCount(12);
+        await expect(metrics).toHaveCount(11);
     };
 
     test('admin sees dashboard insights, applicants and verification task', async ({ page }) => {
@@ -28,7 +28,8 @@ test.describe('Dashboard overview', () => {
         await expect(page.getByTestId('dashboard-applicants-panel')).toBeVisible();
         await expect(page.getByTestId('dashboard-applicant-row').first()).toBeVisible();
         await expect(page.getByTestId('dashboard-task-verification')).toBeVisible();
-        await expect(page.getByTestId('dashboard-quick-actions')).toContainText(/Schnellstart/i);
+        await expect(page.getByTestId('dashboard-quick-actions')).toHaveCount(0);
+        await expect(page.getByRole('heading', { level: 1 })).toContainText('Wudan zum Gruße');
 
         const topUsers = page.locator('[data-dashboard-top-users]');
         await expect(topUsers).toBeVisible();
@@ -42,20 +43,21 @@ test.describe('Dashboard overview', () => {
 
         await expect(page.getByTestId('dashboard-applicants-panel')).toHaveCount(0);
         await expect(page.getByTestId('dashboard-task-verification')).toHaveCount(0);
-        await expect(page.getByTestId('dashboard-quick-actions')).not.toContainText(/Fantreffen verwalten/i);
+        await expect(page.getByTestId('dashboard-quick-actions')).toHaveCount(0);
+        await expect(page.getByRole('heading', { level: 1 })).toContainText('Wudan zum Gruße');
 
         await expectDashboardMetrics(page);
         await expect(page.locator('[data-dashboard-top-summary]')).toContainText(/Top 3 Baxx-Sammler/i);
     });
 
-    test('mobile task cards keep their text and badges inside the dashboard panel', async ({ page }) => {
+    test('mobile task cards keep their text and links inside the dashboard panel', async ({ page }) => {
         await page.setViewportSize({ width: 375, height: 844 });
         await login(page, 'info@maddraxikon.com');
 
         const panel = page.getByTestId('dashboard-tasks');
         const task = page.getByTestId('dashboard-task-verification');
         await expect(task).toBeVisible();
-        await expect(task.locator('.badge')).toBeVisible();
+        await expect(task.locator('strong')).toBeVisible();
 
         const bounds = await panel.boundingBox();
         const card = await task.boundingBox();

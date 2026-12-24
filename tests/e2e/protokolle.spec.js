@@ -13,7 +13,7 @@ test.describe('Protokolle page', () => {
         await page.goto('/protokolle');
 
         await expect(page).toHaveURL(/\/login/);
-        await expect(page.getByRole('heading', { name: /login/i })).toBeVisible();
+        await expect(page.getByRole('heading', { level: 1, name: 'Anmelden', exact: true })).toBeVisible();
     });
 
     test('allows members to switch between archive years and see their documents', async ({ page }) => {

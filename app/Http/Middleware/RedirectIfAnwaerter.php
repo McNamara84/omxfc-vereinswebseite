@@ -25,6 +25,7 @@ class RedirectIfAnwaerter
 
             return (new RedirectResponse(route('login')))
                 ->setSession($request->session())
+                ->with('application_pending', true)
                 ->withErrors('Dein Mitgliedschaftsantrag wird derzeit noch bearbeitet. Wir benachrichtigen dich per E-Mail, sobald du freigeschaltet wurdest.');
         }
 

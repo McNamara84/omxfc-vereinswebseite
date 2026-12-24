@@ -16,7 +16,7 @@ for (const role of ['mitglied', 'admin']) {
     await login(page, `ux-${role}-unconfirmed@example.com`);
     const sidebar = page.getByTestId('member-sidebar-navigation');
     const assertMenu = async (active) => {
-      await expect(sidebar.getByRole('link', { name: 'Dashboard', exact: true })).toBeVisible();
+      await expect(sidebar.getByRole('link', { name: 'Kommandozentrale', exact: true })).toBeVisible();
       await expect(sidebar.getByText('Community', { exact: true })).toBeVisible();
       await expect(sidebar.getByText('Lesen & Entdecken', { exact: true })).toBeVisible();
       await expect(sidebar.locator('[aria-current="page"]')).toHaveCount(1);
@@ -26,25 +26,43 @@ for (const role of ['mitglied', 'admin']) {
       await expect(sidebar.getByRole('link', { name: 'Kurznachrichten verwalten', exact: true, includeHidden: true })).toHaveCount(role === 'admin' ? 1 : 0);
     };
 
-    await assertMenu('Dashboard');
+    await assertMenu('Kommandozentrale');
     await page.reload();
-    await assertMenu('Dashboard');
+    await assertMenu('Kommandozentrale');
     await sidebar.getByText('Lesen & Entdecken', { exact: true }).click();
     await sidebar.getByRole('link', { name: 'Kompendium', exact: true }).click();
     await expect(page).toHaveURL(/\/kompendium$/);
     await assertMenu('Kompendium');
     await page.reload();
     await assertMenu('Kompendium');
-    await sidebar.getByRole('link', { name: 'Dashboard', exact: true }).click();
+    await sidebar.getByRole('link', { name: 'Kommandozentrale', exact: true }).click();
     await expect(page).toHaveURL(/\/dashboard$/);
-    await assertMenu('Dashboard');
+    await assertMenu('Kommandozentrale');
     const collapseToggle = page.getByText('Navigation einklappen', { exact: true }).locator('..');
     await collapseToggle.click();
     await expect(sidebar.getByText('Community', { exact: true })).toBeHidden();
     await collapseToggle.click();
-    await assertMenu('Dashboard');
+    await assertMenu('Kommandozentrale');
   });
 }
+
+test('the header collapses the sidebar and links to the filtered areas', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 980 });
+  await login(page, 'ux-mitglied@example.com');
+  const sidebar = page.getByTestId('member-sidebar-navigation');
+  const button = page.getByRole('button', { name: 'Seitenleiste umschalten' });
+  await button.click();
+  await expect(sidebar.getByText('Community', { exact: true })).toBeHidden();
+  await button.click();
+  await expect(sidebar.getByText('Community', { exact: true })).toBeVisible();
+  await sidebar.getByRole('link', { name: 'Alle Bereiche' }).click();
+  await expect(page).toHaveURL(/\/bereiche$/);
+  await expect(page.getByRole('heading', { name: 'Alle Bereiche', level: 1 })).toBeVisible();
+  const directory = page.getByTestId('member-content');
+  await directory.locator('summary').filter({ hasText: 'Community' }).click();
+  await expect(directory.getByRole('link', { name: 'Mitgliederliste', exact: true })).toBeVisible();
+  await expect(directory.getByRole('link', { name: 'Kurznachrichten verwalten', includeHidden: true })).toHaveCount(0);
+});
 
 test('unconfirmed member can use and reopen the mobile drawer after navigation', async ({ page }) => {
   test.setTimeout(45_000);
@@ -54,7 +72,7 @@ test('unconfirmed member can use and reopen the mobile drawer after navigation',
   const toggle = page.getByTestId('member-drawer-toggle');
   const sidebar = page.getByTestId('member-sidebar-navigation');
   await toggle.click();
-  await expect(sidebar.getByRole('link', { name: 'Dashboard', exact: true })).toBeVisible();
+  await expect(sidebar.getByRole('link', { name: 'Kommandozentrale', exact: true })).toBeVisible();
   await sidebar.getByText('Community', { exact: true }).click();
   await sidebar.getByRole('link', { name: 'Mitgliederliste', exact: true }).click();
   await expect(page).toHaveURL(/\/mitglieder$/);
@@ -79,7 +97,7 @@ test('member shell exposes a collapsible desktop sidebar with one active link', 
   await expect(drawerToggle).toBeHidden();
   await expect(sidebar.getByRole('link', { name: /Profil von .+ öffnen/ })).toBeVisible();
   await expect(sidebar.locator('[aria-current="page"]')).toHaveCount(1);
-  await expect(sidebar.locator('[aria-current="page"]')).toContainText('Dashboard');
+  await expect(sidebar.locator('[aria-current="page"]')).toContainText('Kommandozentrale');
 
   const expandedNames = await new AxeBuilder({ page })
     .include('[data-testid="member-sidebar-navigation"]')

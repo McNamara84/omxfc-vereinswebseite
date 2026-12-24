@@ -22,29 +22,20 @@ beforeEach(function (): void {
     Config::set('app.testing_minimal_layout', true);
 });
 
-test('dashboard prioritizes quick actions and keeps all twelve metrics', function (): void {
+test('dashboard prioritizes tasks and shows the wallet without a savings target', function (): void {
     $team = Team::membersTeam();
     $user = User::factory()->create(['current_team_id' => $team->id]);
     $team->users()->attach($user, ['role' => Role::Mitglied->value]);
     $response = $this->actingAs($user)->get('/dashboard');
     $response->assertOk();
-    $expectedGroups = ['important' => 'Jetzt wichtig', 'progress' => 'Mein Fortschritt', 'community' => 'Community'];
     $crawler = new Crawler($response->getContent());
-    $groups = $crawler->filter('[data-testid^="dashboard-metric-group-"]');
-    expect($groups)->toHaveCount(3);
-    foreach ($expectedGroups as $key => $title) {
-        $group = $crawler->filter("[data-testid=\"dashboard-metric-group-{$key}\"]");
-        expect($group)->toHaveCount(1);
-        if ($key === 'important') {
-            expect(trim($group->filter('h2')->text()))->toBe($title)
-                ->and($group->attr('aria-labelledby'))->toBe($group->filter('h2')->attr('id'));
-        } else {
-            expect($group->attr('aria-label'))->toBe($title);
-        }
-        expect($group->filter('[data-testid^="dashboard-metric-"]:not([data-testid^="dashboard-metric-group-"])'))->toHaveCount($key === 'important' ? 2 : 4);
-    }
-    expect($crawler->filter('[data-testid^="dashboard-metric-"]:not([data-testid^="dashboard-metric-group-"])'))->toHaveCount(12)
-        ->and(strpos($response->getContent(), 'dashboard-quick-actions'))->toBeLessThan(strpos($response->getContent(), 'dashboard-metric-group-important'));
+    expect($crawler->filter('[data-testid="dashboard-tasks"]'))->toHaveCount(1)
+        ->and($crawler->filter('[data-testid="dashboard-metric-group-important"] [data-testid^="dashboard-metric-"]'))->toHaveCount(2)
+        ->and($crawler->filter('[data-testid="dashboard-metric-group-wallet"] [data-testid^="dashboard-metric-"]'))->toHaveCount(3)
+        ->and($crawler->filter('[data-testid="dashboard-metric-group-community"] [data-testid^="dashboard-metric-"]'))->toHaveCount(4)
+        ->and($crawler->filter('[data-testid="dashboard-metric-next-reward"], [data-testid="dashboard-quick-actions"]'))->toHaveCount(0);
+
+    $response->assertSeeTextInOrder(['Zu erledigen', 'Nächster Termin', 'Deine Baxx', 'Neues im Verein', 'Vereinszahlen']);
 });
 
 test('dashboard shows applicants for privileged roles', function (Role $role): void {
@@ -144,11 +135,11 @@ test('dashboard shows personalized header and quick actions for members', functi
     $team->users()->attach($user, ['role' => Role::Mitglied->value]);
     $response = $this->actingAs($user)->get('/dashboard');
     $response->assertOk();
-    $response->assertSeeText('Willkommen zurück, Alex');
-    $response->assertDontSeeText('Willkommen zurück, DashboardNick');
-    $response->assertSeeText('Schnellstart');
-    $response->assertSeeText('Challenges & Baxx');
-    $response->assertSeeText('Veranstaltung');
+    $response->assertSeeText('Wudan zum Gruße, Alex!');
+    $response->assertDontSeeText('Wudan zum Gruße, DashboardNick');
+    $response->assertDontSeeText('Schnellstart');
+    $response->assertSeeText('Alle Challenges');
+    $response->assertSeeText('Nächster Termin');
     $response->assertDontSeeText('Fantreffen verwalten');
 });
 
@@ -159,17 +150,14 @@ test('dashboard prioritizes governance work in tasks instead of quick actions', 
     $team->users()->attach($applicant, ['role' => Role::Anwaerter->value]);
     Todo::create(['team_id' => $team->id, 'created_by' => $user->id, 'assigned_to' => $user->id, 'title' => 'Dashboard Quick Action', 'description' => 'Soll als Schnellaktion auftauchen', 'points' => 5, 'status' => TodoStatus::Completed]);
     $response = $this->actingAs($user)->get('/dashboard');
-    $quickActions = collect($response->viewData('quickActions'));
     $tasks = collect($response->viewData('tasks'));
-    $earnBaxxAction = $quickActions->firstWhere('title', 'Challenges & Baxx');
     $verificationTask = $tasks->firstWhere('key', 'verification');
     $applicantTask = $tasks->firstWhere('key', 'applicants');
     $response->assertOk();
     $response->assertSeeText('1 Mitgliedsantrag');
     $response->assertSeeText('1 Verifizierung');
-    expect($earnBaxxAction)->not->toBeNull()
-        ->and($quickActions->firstWhere('title', 'Verifizierungen prüfen'))->toBeNull()
-        ->and($verificationTask['href'] ?? null)->toBe(route('todos.index', ['filter' => 'pending']))
+    $response->assertViewMissing('quickActions');
+    expect($verificationTask['href'] ?? null)->toBe(route('todos.index', ['filter' => 'pending']))
         ->and($verificationTask['count'] ?? null)->toBe(1)
         ->and($applicantTask['href'] ?? null)->toBe('#dashboard-applicants');
 });

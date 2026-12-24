@@ -132,7 +132,7 @@ for (const shortcut of ['Control+k', 'Meta+k']) {
         await login(page);
         await page.getByTestId('member-drawer-toggle').click();
         const drawer = page.locator('#member-drawer');
-        const opener = page.getByTestId('member-sidebar-navigation').getByRole('link', { name: 'Dashboard', exact: true, includeHidden: true });
+        const opener = page.getByTestId('member-sidebar-navigation').getByRole('link', { name: 'Kommandozentrale', exact: true, includeHidden: true });
         await expect(drawer).toBeChecked();
         await expect(opener).toBeVisible();
         await opener.focus();
@@ -160,7 +160,7 @@ for (const theme of ['light', 'dark']) {
         await page.setViewportSize({ width: 390, height: 844 });
         await page.emulateMedia({ colorScheme: theme });
         await login(page);
-        const logo = await page.getByTestId('member-navigation-brand-link').locator('img').boundingBox();
+        const logo = await page.getByTestId('member-navigation-brand-link').getByAltText('OMXFC Mitgliederbereich').boundingBox();
         expect(logo.width).toBeGreaterThanOrEqual(32);
         await expect(page.locator('html')).toHaveAttribute('data-theme', 'einschlag');
         await page.getByTestId('member-drawer-toggle').click();

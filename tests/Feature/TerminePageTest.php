@@ -14,11 +14,12 @@ test('termine page shows calendar sections and single main heading', function ()
     $response = $this->withoutVite()->get('/termine');
     $response->assertOk();
     $response->assertSeeText('Termine');
-    $response->assertSeeText('Was im Kalender landet');
+    $response->assertSee('mode=AGENDA');
     $response->assertSeeText('Vereinskalender');
-    $response->assertSeeText('Kalender abonnieren');
+    $response->assertSeeText('In Google Kalender öffnen');
     $response->assertSee('href="'.route('arbeitsgruppen').'"', false);
     $response->assertDontSee('href="'.route('arbeitsgruppen.index').'"', false);
     $crawler = new Crawler($response->getContent());
-    expect($crawler->filter('h1'))->toHaveCount(1);
+    expect($crawler->filter('h1'))->toHaveCount(1)
+        ->and($crawler->filter('iframe[title="Vereinskalender des OMXFC"]'))->toHaveCount(1);
 });

@@ -1,26 +1,25 @@
 <x-app-layout title="Impressum – Offizieller MADDRAX Fanclub e. V." description="Verantwortliche Ansprechpartner, Kontakt und Vereinsregistereintrag gemäß §5 TMG.">
-    <x-public-page class="space-y-6">
-        <x-ui.page-header
-            eyebrow="Rechtlich verantwortlich"
-            title="Impressum"
-            description="Hier findest du die offiziellen Kontaktdaten, den Vereinsregistereintrag und den Geltungsbereich für die Online-Angebote des OMXFC."
-        >
-            <x-slot:actions>
-                <div class="flex flex-wrap gap-2">
-                    <span class="badge badge-primary badge-outline rounded-full px-3 py-3">maddrax-fanclub.de</span>
-                    <span class="badge badge-outline rounded-full px-3 py-3">Angaben gemäß §5 TMG</span>
-                    <span class="badge badge-outline rounded-full px-3 py-3">Vereinsregister</span>
-                </div>
-            </x-slot:actions>
-        </x-ui.page-header>
+    <x-einschlag.banner title="Impressum" art="archiv">
+        Offizieller MADDRAX Fanclub e. V.
+    </x-einschlag.banner>
 
-        <section class="grid gap-6 xl:grid-cols-[minmax(0,1fr)_minmax(19rem,0.8fr)] xl:items-start">
+    <nav class="mx-frame mx-years" aria-label="Inhalt">
+        <span class="mx-label">Inhalt</span>
+        <a href="#geltungsbereich">Geltungsbereich ↓</a>
+        <a href="#soziale-medien">Soziale Medien ↓</a>
+        <a href="#eintragung">Eintragung ↓</a>
+        <a href="#vorstand">Angaben gemäß §5 TMG ↓</a>
+        <a href="#kontakt">Direkter Kontakt ↓</a>
+    </nav>
+    <div class="mx-frame mx-story mx-impressum">
+
+        <section class="mx-columns">
             <div class="space-y-6">
-                <x-ui.panel title="Geltungsbereich" description="Dieses Impressum umfasst die Hauptdomain und alle zugehörigen Unterseiten des Vereinsauftritts.">
+                <x-ui.panel title="Geltungsbereich" id="geltungsbereich" description="Dieses Impressum umfasst die Hauptdomain und alle zugehörigen Unterseiten des Vereinsauftritts.">
                     <p>Dieses Impressum gilt für alle Angebote unter der Domain <strong>maddrax-fanclub.de</strong> inklusive aller Subdomains (Unterseiten).</p>
                 </x-ui.panel>
 
-                <x-ui.panel title="Soziale Medien" description="Die Impressumspflicht gilt ebenso für unsere externen Profile und Community-Auftritte.">
+                <x-ui.panel title="Soziale Medien" id="soziale-medien" description="Die Impressumspflicht gilt ebenso für unsere externen Profile und Community-Auftritte.">
                     <ul class="grid gap-3 sm:grid-cols-3">
                         <li class="rounded-xl border border-base-content/10 bg-base-100/72 px-4 py-3">
                             <a href="https://www.facebook.com/mxikon" target="_blank" rel="noopener noreferrer" class="link link-primary font-medium">Facebook</a>
@@ -34,14 +33,14 @@
                     </ul>
                 </x-ui.panel>
 
-                <x-ui.panel title="Eintragung" description="Die Angaben zum Registereintrag bleiben hier transparent und schnell auffindbar.">
+                <x-ui.panel title="Eintragung" id="eintragung" description="Die Angaben zum Registereintrag bleiben hier transparent und schnell auffindbar.">
                     <p>Register: Vereinsregister<br>
                         Registernummer: 9677</p>
                 </x-ui.panel>
             </div>
 
             <div class="space-y-6 xl:sticky xl:top-6">
-                <x-ui.panel title="Angaben gemäß §5 TMG" description="Verantwortlich für den Vereinsauftritt ist der offiziell vertretungsberechtigte Vorstand.">
+                <x-ui.panel title="Angaben gemäß §5 TMG" id="vorstand" description="Verantwortlich für den Vereinsauftritt ist der offiziell vertretungsberechtigte Vorstand.">
                     <div class="space-y-4 text-sm leading-relaxed sm:text-base">
                         <div>
                             <p class="font-semibold">Offizieller MADDRAX Fanclub e. V.</p>
@@ -60,7 +59,7 @@
                     </div>
                 </x-ui.panel>
 
-                <x-ui.panel title="Direkter Kontakt" description="Für rechtliche Rückfragen oder formale Anliegen ist der Vorstand der richtige Einstieg.">
+                <x-ui.panel title="Direkter Kontakt" id="kontakt" description="Für rechtliche Rückfragen oder formale Anliegen ist der Vorstand der richtige Einstieg.">
                     <div class="flex flex-col gap-3">
                         <a href="mailto:{{ config('content.kontakt.email') }}" class="btn btn-primary rounded-full">E-Mail schreiben</a>
                         <a href="{{ route('datenschutz') }}" wire:navigate class="btn btn-ghost rounded-full bg-base-100/75">Zum Datenschutz</a>
@@ -100,5 +99,6 @@
         <script type="application/ld+json">
             @json($organizationStructuredData, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE)
         </script>
-</x-public-page>
+    </div>
+    <x-einschlag.more />
 </x-app-layout>

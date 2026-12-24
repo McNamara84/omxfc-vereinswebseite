@@ -15,6 +15,9 @@ test('anwaerter is logged out on login', function (): void {
     $response->assertRedirect(route('login', absolute: false));
     $this->assertGuest();
     $response->assertSessionHasErrors('email');
+    $this->withoutVite()->get('/login')->assertOk()->assertSeeText('Antrag in Prüfung')
+        ->assertSeeText('Dein Mitgliedschaftsantrag wird derzeit noch bearbeitet.')
+        ->assertDontSee('data-testid="login-submit"', false);
 });
 
 test('regular member is redirected to dashboard', function (): void {

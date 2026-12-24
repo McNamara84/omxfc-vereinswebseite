@@ -42,7 +42,8 @@ test('login form has accessible structure and test ids', function (): void {
     // Semantische Struktur: H1-Heading, Label-Legenden, Formular-Action
     $html = $response->getContent();
     expect($html)->toContain('<h1')
-        ->toContain('Login')
+        ->toContain('Anmelden')
+        ->toContain('Wudan zum Gruße!')
         ->toMatch('/<(legend|span)[^>]*>\s*E-Mail/si')
         ->toMatch('/<legend[^>]*>\s*Passwort/si')
         ->toContain('autocomplete="username"')

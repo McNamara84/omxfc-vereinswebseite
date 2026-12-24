@@ -6,6 +6,8 @@ namespace Tests\Feature;
 
 use App\Enums\Role;
 use App\Enums\TodoStatus;
+use App\Models\Reward;
+use App\Models\RewardPurchase;
 use App\Models\Team;
 use App\Models\Todo;
 use App\Support\Navigation\NavigationBuilder;
@@ -35,45 +37,76 @@ test('public single destinations are direct and searchable', function (): void {
     }
 });
 
-test('quick actions follow existing permissions', function (string $role, bool $governance): void {
-    $member = $this->createUserWithRole(Role::from($role));
-    $actions = app(NavigationBuilder::class)->quickActions($member);
-    $titles = array_column($actions, 'title');
-    expect(count($actions))->toBeLessThanOrEqual(4)
-        ->and($titles)->toContain('Challenges & Baxx');
-    if ($governance) {
-        expect($titles)->toContain('Challenges prüfen')
-            ->toContain('Mitgliedsanträge')
-            ->and($actions[3]['href'])->toEndWith('#dashboard-applicants');
-    } else {
-        expect($titles)->not->toContain('Challenges prüfen')->not->toContain('Mitgliedsanträge')
-            ->toContain('Termine');
-    }
-})->with([['Mitglied', false], ['Ehrenmitglied', false], ['Admin', true], ['Vorstand', true], ['Kassenwart', true]]);
-
-test('missing email confirmation does not change role based shortcuts', function (Role $role): void {
+test('members can find all areas and the former menu names', function (Role $role): void {
     $member = $this->createUserWithRole($role);
-    $actions = app(NavigationBuilder::class)->quickActions($member);
-    expect($actions)->not->toBeEmpty();
-    $member->forceFill(['email_verified_at' => null])->save();
-    expect(app(NavigationBuilder::class)->quickActions($member))->toBe($actions);
-})->with([[Role::Mitglied], [Role::Admin]]);
+    $this->actingAs($member)->get(route('bereiche'))->assertOk()
+        ->assertSeeText('Kommandozentrale')->assertSeeText('MAPDRAX')
+        ->assertSee(route('mitglieder.index'), false);
+    $search = app(NavigationSearch::class);
+    expect($search->search($member, 'Dashboard', 'member')[0]['name'])->toBe('Kommandozentrale')
+        ->and($search->search($member, 'Maddraxiversum', 'member')[0]['name'])->toBe('MAPDRAX')
+        ->and($search->search($member, 'Alle Bereiche', 'member')[0]['link'])->toBe(route('bereiche'));
+})->with([[Role::Mitglied], [Role::Ehrenmitglied], [Role::Admin], [Role::Vorstand], [Role::Kassenwart]]);
 
-test('applicants and revoked gate get no shortcuts', function (): void {
-    $applicant = $this->createUserWithRole(Role::Anwaerter);
-    expect(app(NavigationBuilder::class)->quickActions($applicant))->toBe([]);
+test('unlocked navigation follows active purchases, honorary access and allowed sections', function (): void {
     $member = $this->createUserWithRole(Role::Mitglied);
-    $member->forceFill(['email_verified_at' => null])->save();
-    Gate::define('access-dashboard', fn () => false);
-    expect(app(NavigationBuilder::class)->quickActions($member))->toBe([]);
+    $builder = app(NavigationBuilder::class);
+    $navigation = $builder->build($member);
+    expect($builder->unlocked($member, $navigation))->toBe([]);
+    $reward = Reward::where('slug', 'maddraxiversum')->first() ?? Reward::factory()->create(['slug' => 'maddraxiversum']);
+    RewardPurchase::factory()->create(['user_id' => $member->id, 'reward_id' => $reward->id, 'wallet_team_id' => Team::membersTeam()->id]);
+    $honorary = $this->createUserWithRole(Role::Ehrenmitglied);
+    expect(array_column($builder->unlocked($member, $navigation), 'title'))->toBe(['MAPDRAX'])
+        ->and($builder->unlocked($member, ['sections' => []]))->toBe([])
+        ->and(array_column($builder->unlocked($honorary, $builder->build($honorary)), 'title'))->toContain('MAPDRAX');
+    $this->actingAs($member)->get(route('bereiche'))->assertOk()->assertSeeText('Meine Zugänge');
 });
 
-test('other current team does not gain governance shortcuts', function (): void {
-    $member = $this->createUserWithRole(Role::Vorstand);
-    $other = Team::factory()->create(['name' => 'Andere AG']);
-    $other->users()->attach($member, ['role' => Role::Mitglied->value]);
-    $member->forceFill(['current_team_id' => $other->id])->save();
-    expect(array_column(app(NavigationBuilder::class)->quickActions($member->fresh()), 'title'))->not->toContain('Mitgliedsanträge');
+test('member map and legacy compendium purchases provide separate shortcuts', function (): void {
+    $member = $this->createUserWithRole(Role::Mitglied);
+    $builder = app(NavigationBuilder::class);
+    foreach (['kompendium-suche', 'mitgliederkarte'] as $slug) {
+        $reward = Reward::where('slug', $slug)->first() ?? Reward::factory()->create(['slug' => $slug, 'category' => 'Community']);
+        RewardPurchase::factory()->create(['user_id' => $member->id, 'reward_id' => $reward->id, 'wallet_team_id' => Team::membersTeam()->id]);
+    }
+
+    $unlocked = $builder->unlocked($member, $builder->build($member));
+    expect(array_column($unlocked, 'href'))->toEqualCanonicalizing([route('mitglieder.karte'), route('kompendium.index')]);
+});
+
+test('after a team switch the directory and search follow the same permissions as the target routes', function (Role $clubRole, Role $groupRole, bool $canManageEvents, bool $canManagePolls): void {
+    $member = $this->createUserWithRole($clubRole);
+    $group = Team::factory()->create(['name' => 'AG Maddraxikon', 'personal_team' => false]);
+    $group->users()->attach($member, ['role' => $groupRole->value]);
+    expect($member->switchTeam($group))->toBeTrue();
+    $directory = $this->actingAs($member)->get(route('bereiche'))->assertOk()->assertSeeText('Meine Zugänge');
+    $builder = app(NavigationBuilder::class);
+    expect(array_column($builder->unlocked($member, $builder->build($member)), 'title'))->toContain('Kompendium');
+
+    $search = app(NavigationSearch::class);
+    // Die Veranstaltungsverwaltung nutzt die Vereinsrolle, die PollPolicy das aktive Team.
+    foreach ([
+        ['admin.veranstaltungen.index', 'Veranstaltungen verwalten', $canManageEvents],
+        ['admin.umfragen.index', 'Umfragen verwalten', $canManagePolls],
+    ] as [$route, $query, $allowed]) {
+        $url = route($route);
+        $results = array_column($search->search($member, $query, 'member'), 'link');
+        expect(in_array($url, $results, true))->toBe($allowed)
+            ->and(str_contains($directory->getContent(), 'href="'.$url.'"'))->toBe($allowed);
+        $this->get($url)->assertStatus($allowed ? 200 : 403);
+    }
+})->with([[Role::Vorstand, Role::Mitglied, true, false], [Role::Mitglied, Role::Admin, false, true]]);
+
+test('applicants and users with revoked dashboard access cannot reach the directory', function (): void {
+    $builder = app(NavigationBuilder::class);
+    $applicant = $this->createUserWithRole(Role::Anwaerter);
+    $this->actingAs($applicant)->get(route('bereiche'))->assertRedirect();
+    $member = $this->createUserWithRole(Role::Mitglied);
+    $navigation = $builder->build($member);
+    Gate::define('access-dashboard', fn () => false);
+    expect($builder->unlocked($member, $navigation))->toBe([])
+        ->and(app(NavigationSearch::class)->search($member, 'Alle Bereiche'))->toBe([]);
+    $this->actingAs($member)->get(route('bereiche'))->assertForbidden();
 });
 
 test('public context has fixed return link only for eligible members', function (bool $verified): void {
@@ -89,7 +122,7 @@ test('breadcrumbs use authorized parents and plain group labels', function (bool
     request()->setRouteResolver(fn () => (new Route('GET', '/rezensionen/1/erstellen', fn () => null))->name('reviews.create'));
     $page = app(PageNavigation::class)->resolve($member, 'member');
     expect($page['title'])->toBe('Rezension schreiben')
-        ->and(array_column($page['breadcrumbs'], 'label'))->toBe(['Dashboard', 'Lesen & Entdecken', 'Rezensionen', 'Rezension schreiben'])
+        ->and(array_column($page['breadcrumbs'], 'label'))->toBe(['Kommandozentrale', 'Lesen & Entdecken', 'Rezensionen', 'Rezension schreiben'])
         ->and($page['breadcrumbs'][1])->not->toHaveKey('link')
         ->and($page['breadcrumbs'][2]['link'])->toBe(route('reviews.index'))
         ->and($page['breadcrumbs'][3])->not->toHaveKey('link');

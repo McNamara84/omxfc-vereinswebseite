@@ -43,6 +43,18 @@ test.describe('Chronik Lightbox', () => {
     await expect(title).toHaveText('Gründungsversammlung in Berlin 2023');
   });
 
+  test('navigates through photos and returns focus to the original trigger', async ({ page }) => {
+    const trigger = page.getByRole('button', { name: firstTriggerName });
+    await openLightbox(trigger);
+    const title = page.locator('#chronik-lightbox-title');
+    await page.getByLabel('Nächstes Bild').click();
+    await expect(title).toHaveText('Jahreshauptversammlung in Köln 2024');
+    await page.keyboard.press('ArrowLeft');
+    await expect(title).toHaveText('Gründungsversammlung in Berlin 2023');
+    await page.keyboard.press('Escape');
+    await expect(trigger).toBeFocused();
+  });
+
   test('closes lightbox via close button', async ({ page }) => {
     await openLightbox(page.getByRole('button', { name: firstTriggerName }));
 
