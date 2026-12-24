@@ -1,5 +1,5 @@
-[data-millan-active=bryssels] :is(.millan-mini, footer [data-distant]),
-[data-millan-active=bryssels] .leaflet-top.leaflet-left::before { display: none; }
+:is([data-millan-active=bryssels], [data-millan-active=landan]) :is(.millan-mini, footer [data-distant]),
+:is([data-millan-active=bryssels], [data-millan-active=landan]) .leaflet-top.leaflet-left::before { display: none; }
 .bryssels-compass {
     grid-area: 2 / 1;
     place-self: start;
@@ -45,32 +45,32 @@
     border-radius: 8px;
 }
 .bryssels-compass:is(:hover, :focus) em { display: block; }
-[data-millan-active=bryssels] .millan-band { background: var(--paper); }
-[data-millan-active=bryssels] .millan-story { padding-top: 0; }
-[data-millan-active=bryssels] [data-feature] { background: var(--teal); min-height: 44px; }
-[data-millan-active=bryssels] .atlas-feature::after,
-[data-millan-active=bryssels] footer [data-distant]::before { content: none; }
-[data-millan-active=bryssels] .millan-layers [data-distant] {
+:is([data-millan-active=bryssels], [data-millan-active=landan]) .millan-band { background: var(--paper); }
+:is([data-millan-active=bryssels], [data-millan-active=landan]) .millan-story { padding-top: 0; }
+:is([data-millan-active=bryssels], [data-millan-active=landan]) [data-feature] { background: var(--teal); min-height: 44px; }
+:is([data-millan-active=bryssels], [data-millan-active=landan]) .atlas-feature::after,
+:is([data-millan-active=bryssels], [data-millan-active=landan]) footer [data-distant]::before { content: none; }
+:is([data-millan-active=bryssels], [data-millan-active=landan]) .millan-layers [data-distant] {
     background: var(--bar);
     margin-top: 20px;
 }
-[data-distant] span { margin-left: 1em; color: var(--gold); }
-[data-millan-active=bryssels] #millan-index > div { gap: 18px 4%; }
-[data-millan-active=bryssels] .atlas-plate { width: min(96vw, 1120px); }
-[data-millan-active=bryssels] .atlas-drawing img { aspect-ratio: 1.5; }
-[data-millan-active=bryssels] .atlas-plate[open] {
+[data-distant-range] { margin-left: 1em; color: var(--gold); }
+:is([data-millan-active=bryssels], [data-millan-active=landan]) #millan-index > div { gap: 18px 4%; }
+:is([data-millan-active=bryssels], [data-millan-active=landan]) .atlas-plate { width: min(96vw, 1120px); }
+:is([data-millan-active=bryssels], [data-millan-active=landan]) .atlas-drawing img { aspect-ratio: 1.5; }
+:is([data-millan-active=bryssels], [data-millan-active=landan]) .atlas-plate[open] {
     display: grid;
     grid-template-columns: minmax(0, 1fr) clamp(270px, 29%, 330px);
     grid-template-rows: auto auto auto 1fr auto;
     align-items: start;
 }
-[data-millan-active=bryssels] .atlas-plate header { grid-column: 1 / -1; }
-[data-millan-active=bryssels] .atlas-drawing { grid-column: 1; grid-row: 2 / 6; align-self: center; }
-[data-millan-active=bryssels] .atlas-choices { margin: 12px; }
-[data-millan-active=bryssels] .atlas-choices button { font-size: 15px; padding: 6px 9px; }
-[data-millan-active=bryssels] .atlas-description { margin: 10px 20px 20px; font-size: 16px; }
+:is([data-millan-active=bryssels], [data-millan-active=landan]) .atlas-plate header { grid-column: 1 / -1; }
+:is([data-millan-active=bryssels], [data-millan-active=landan]) .atlas-drawing { grid-column: 1; grid-row: 2 / 6; align-self: center; }
+:is([data-millan-active=bryssels], [data-millan-active=landan]) .atlas-choices { margin: 12px; }
+:is([data-millan-active=bryssels], [data-millan-active=landan]) .atlas-choices button { font-size: 15px; padding: 6px 9px; }
+:is([data-millan-active=bryssels], [data-millan-active=landan]) .atlas-description { margin: 10px 20px 20px; font-size: 16px; }
 [data-plate-source] { display: block; margin-top: 10px; }
-[data-millan-active=bryssels] .atlas-plate > [data-plate-close] { grid-column: 2; grid-row: 5; }
+:is([data-millan-active=bryssels], [data-millan-active=landan]) .atlas-plate > [data-plate-close] { grid-column: 2; grid-row: 5; }
 [data-millan-active=bryssels] .atlas-plate > [data-compare] {
     background: var(--gold);
     color: var(--sea);
@@ -80,9 +80,9 @@
     [data-millan-active=bryssels] .millan-nav { grid-template-columns: 1fr .8fr 1.1fr 1fr 1.2fr; }
     [data-millan-active=bryssels] .millan-nav [data-region=kugeln] { font-size: 0; }
     [data-millan-active=bryssels] .millan-nav [data-region=kugeln]::after { content: "Kugeln"; font-size: 13px; }
-    [data-millan-active=bryssels] .millan-layers [data-distant] { display: none; }
-    [data-millan-active=bryssels] .millan-side footer [data-distant] { display: flex; background: var(--bar); }
-    [data-millan-active=bryssels] .millan-layers label:has([data-layer=labels]) {
+    :is([data-millan-active=bryssels], [data-millan-active=landan]) .millan-layers [data-distant] { display: none; }
+    :is([data-millan-active=bryssels], [data-millan-active=landan]) .millan-side footer [data-distant] { display: flex; background: var(--bar); }
+    :is([data-millan-active=bryssels], [data-millan-active=landan]) .millan-layers label:has([data-layer=labels]) {
         position: absolute;
         right: 8px;
         top: calc(var(--head) + 8px);
@@ -94,9 +94,9 @@
         padding: 6px 10px;
         margin: 0;
     }
-    [data-millan-active=bryssels] .millan-layers:not(:has([data-layer=fog])) { margin: 0; border: 0; padding: 0; }
-    [data-millan-active=bryssels] .atlas-plate[open] { display: block; width: min(100vw, 640px); }
+    :is([data-millan-active=bryssels], [data-millan-active=landan]) .millan-layers:not(:has([data-layer=fog])) { margin: 0; border: 0; padding: 0; }
+    :is([data-millan-active=bryssels], [data-millan-active=landan]) .atlas-plate[open] { display: block; width: min(100vw, 640px); }
     [data-millan-active=bryssels] .atlas-plate > [data-compare] { margin: 10px 16px 0; }
-    [data-millan-active=bryssels] .atlas-choices { margin: 8px 12px; }
-    [data-millan-active=bryssels] .atlas-choices button { font-size: 13px; padding-inline: 5px; }
+    :is([data-millan-active=bryssels], [data-millan-active=landan]) .atlas-choices { margin: 8px 12px; }
+    :is([data-millan-active=bryssels], [data-millan-active=landan]) .atlas-choices button { font-size: 13px; padding-inline: 5px; }
 }

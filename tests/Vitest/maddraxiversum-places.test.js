@@ -87,6 +87,33 @@ afterEach(() => {
     vi.useRealTimers();
 });
 
+it('offers the two Landán actions independently and respects ruin and bunker filters', async () => {
+    const atlas = { canJump: vi.fn(target => target === 'landan'), jump: vi.fn() };
+    mountMapPlaces(root, map, cities, controller.signal, true, atlas);
+    map.setView([51.505, -0.124], 12);
+    await paint();
+    const action = find('[data-place-zoom] + button');
+    pin('Landán').click();
+    expect(action.hidden).toBe(false);
+    expect(action.textContent).toBe('Landán erkunden');
+    action.click();
+    expect(atlas.jump).toHaveBeenCalledWith('landan');
+    pin('Bunker London').click();
+    expect(action.hidden).toBe(true);
+    filter('ruin');
+    await paint();
+    expect(pin('Landán')).toBeNull();
+    atlas.canJump.mockReturnValue(true);
+    pin('Bunker London').click();
+    expect(action.textContent).toBe('Bunkertor erkunden');
+    expect(action.hidden).toBe(false);
+    action.click();
+    expect(atlas.jump).toHaveBeenCalledWith('landanBunker');
+    filter('bunker');
+    await paint();
+    expect(pin('Bunker London')).toBeNull();
+});
+
 it('keeps the research station separate from Gilam’esh’gad and filters the two independently', async () => {
     mount();
     const point = [11.361, 142.587];

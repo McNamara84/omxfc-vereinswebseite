@@ -1,0 +1,113 @@
+/* Landán shares the city rail and the two-column illustrated plates. */
+.maddraxiversum-map[data-millan-active=landan] {
+    --sea: #0d2939;
+    --teal: #076b66;
+    --paper: #fff9ec;
+    --gold: #fbb03b;
+}
+[data-millan-active=landan] .millan-nav {
+    grid-template-columns: minmax(155px, 1.5fr) 1fr 1.1fr 1.4fr repeat(3, 1fr) minmax(145px, 1.5fr);
+}
+[data-millan-active=landan] .millan-nav h2 { gap: 6px; font-size: clamp(20px, 1.7vw, 27px); }
+[data-millan-active=landan] .millan-nav h2::before { flex-shrink: 0; }
+[data-millan-active=landan] .millan-nav small { padding: 6px; font-size: 13px; }
+[data-millan-active=landan] [data-millan-back]::before { content: none; }
+[data-millan-active=landan] .millan-layers h3 { display: none; }
+[data-millan-active=landan] .millan-layers { border: 0; padding-block: 0; }
+[data-millan-active=landan] .millan-layers label:has([data-layer=labels]) {
+    position: absolute;
+    top: calc(var(--head) + var(--pad) + 8px);
+    right: calc(var(--rail) + var(--pad) + 8px);
+    z-index: 1;
+    gap: 7px;
+    margin: 0;
+    padding: 5px 10px;
+    background: var(--sea);
+    color: white;
+    font-size: 14px;
+    border-radius: 30px;
+    min-height: 44px;
+}
+[data-millan-active=landan] .millan-side footer::after {
+    content: "Ende 2556  ·  Nach dem Blackout";
+    display: block;
+    text-align: center;
+    font-size: 14px;
+    color: #604d3b;
+    margin-block: 14px 4px;
+}
+[data-millan-active=landan] [data-millan-related] { display: grid; gap: 7px; }
+[data-millan-active=landan] [data-millan-related] button {
+    background: #f2e8d4;
+    padding: 8px 10px;
+    border: 0;
+    border-radius: 7px;
+    min-height: 44px;
+    justify-content: center;
+    text-align: center;
+}
+[data-millan-active=landan] [data-millan-related] button::after { content: none; }
+[data-millan-active=landan] [data-millan-related] button[aria-current=true],
+[data-millan-active=landan] .millan-story:not(:has([data-feature]:not([hidden]))) [data-millan-related]:not(:has([aria-current])) button:first-child {
+    background: var(--teal);
+    color: white;
+}
+[data-millan-active=landan] #millan-index details { grid-column: 1 / -1; }
+[data-millan-active=landan] #millan-index summary {
+    cursor: pointer;
+    font-weight: 700;
+    color: var(--teal);
+    background: #f2e8d4;
+    padding: 12px 16px;
+    border-radius: 7px;
+}
+[data-millan-active=landan] .atlas-choices button { background: var(--bar); color: white; }
+[data-millan-active=landan] .atlas-choices button[aria-pressed=true] {
+    background: var(--gold);
+    color: var(--sea);
+}
+[data-plate-labels] { margin-left: auto; margin-right: 10px; font-size: 14px; }
+[data-plate-labels][aria-pressed=true] { background: var(--teal); color: white; }
+[data-plate-labels][aria-pressed=false] { background: #f2e8d4; color: var(--sea); }
+[data-millan-active=landan] .atlas-drawing { container-type: inline-size; }
+@container (min-width: 580px) {
+    .atlas-plate:has([data-plate-labels][aria-pressed=true]) [data-caption]::after {
+        content: attr(data-caption);
+        position: absolute;
+        top: 50%;
+        left: calc(100% + 4px);
+        transform: translateY(-50%);
+        background: var(--sea);
+        color: white;
+        border-radius: 20px;
+        padding: 6px 9px;
+        font: 700 14px/1.2 var(--font-sans);
+        white-space: nowrap;
+    }
+    .atlas-plate:has([data-plate-labels][aria-pressed=true]) .is-right[data-caption]::after {
+        right: calc(100% + 4px);
+        left: auto;
+    }
+}
+@media (max-width: 900px) {
+    [data-plate-labels], [data-caption]::after { display: none; }
+    [data-millan-active=landan] .millan-nav {
+        grid-template-columns: 1fr .85fr 1.95fr 1.18fr .96fr .86fr;
+    }
+    [data-millan-active=landan] .millan-nav [data-millan-back] { grid-column: 4 / 7; }
+    [data-millan-active=landan] .millan-nav [data-compact] { font-size: 0; }
+    [data-millan-active=landan] [data-compact]::after {
+        content: attr(data-compact);
+        font-size: clamp(11px, 3.2vw, 14px);
+    }
+    [data-millan-active=landan] .millan-side footer::after,
+    [data-millan-active=landan] .millan-side footer button::before,
+    [data-millan-active=landan] [data-millan-scale] { display: none; }
+    [data-millan-active=landan] .millan-story:has([data-millan-source][hidden]) [data-millan-related] {
+        grid-template-columns: repeat(2, 1fr);
+        margin-top: 12px;
+    }
+    [data-millan-active=landan] .millan-zoom button span { display: none; }
+    [data-millan-active=landan] .millan-zoom { font-size: 14px; }
+    [data-millan-active=landan] .atlas-description { min-height: auto; }
+}

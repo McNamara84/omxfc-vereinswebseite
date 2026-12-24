@@ -12,6 +12,7 @@ enum MaddraxiversumAtlas: string
     case Zueri = 'zueri';
     case Coellen = 'coellen';
     case Bryssels = 'bryssels';
+    case Landan = 'landan';
 
     public function country(): string
     {
@@ -20,6 +21,7 @@ enum MaddraxiversumAtlas: string
             self::Zueri => 'suizza',
             self::Coellen => 'doyzland',
             self::Bryssels => 'beljeq',
+            self::Landan => 'britana',
         };
     }
 

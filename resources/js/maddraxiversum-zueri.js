@@ -36,6 +36,8 @@ export function historicalWays(map, catalog, select) {
 }
 
 const plates = {
+    umland: ['Von Northolt zur Nordsee', 'Landán · 38–45 · Schematische Übersicht', 'Vom Wald bei Ealing über die Docks zur Mündung der Tamms und zum Medway'],
+    bunker: ['Unter Westminster', 'Community London · Schematischer Schnitt', 'Vom aufgerissenen Bunkertor über die Vorhalle und den Geheimgang zum Brückensockel'],
     gruft: ['Goldene Gruft', 'Rekonstruktion nach MX 8 · 2516', 'Schnitt durch den Hügel vom Stahltor bis zum Goldsaal'],
     see: ['Der ganze Zürisee', 'Kantoyn Züri · 2556', 'Der Zürisee von der Limmat im Nordwesten bis zur Steppe im Südosten'],
     saal: ['Kronleuchtersaal', '12 · Schematischer Schnitt · MX 594', 'Leuchter unter einem Klinkergewölbe über drei Kanalöffnungen'],
@@ -54,6 +56,7 @@ export function mountPlate(dialog, signal) {
     const description = find('.atlas-description');
     const back = find(':scope > [data-plate-close]');
     const compare = find('[data-compare]');
+    const labels = find('[data-plate-labels]');
 
     function clear() {
         compare.onclick = null;
@@ -67,14 +70,20 @@ export function mountPlate(dialog, signal) {
         clear();
     }
     dialog.addEventListener('cancel', clear, { signal });
+    labels.addEventListener('click', () => {
+        labels.setAttribute('aria-pressed', String(labels.getAttribute('aria-pressed') !== 'true'));
+    }, { signal });
     for (const button of dialog.querySelectorAll('[data-plate-close]')) button.addEventListener('click', close, { signal });
     signal.addEventListener('abort', close, { once: true });
     image.addEventListener('error', () => { image.hidden = true; spots.hidden = true; }, { signal });
 
     function open(kind, data, url, choose, initialId) {
-        const distant = kind === 'beljeq';
+        const distant = kind === 'beljeq' || kind === 'umland';
+        const landan = kind === 'bunker' || kind === 'umland';
+        labels.hidden = !landan;
+        labels.setAttribute('aria-pressed', 'true');
         const spheres = kind === 'kugeln';
-        const section = spheres || kind === 'gruft' || kind === 'saal';
+        const section = spheres || kind === 'gruft' || kind === 'saal' || kind === 'bunker';
         const targets = distant ? data.places.filter(p => p.position) : section ? data.stations : data.overview;
         let current = Math.max(0, targets.findIndex(item => item.id === initialId));
         let before = false;
@@ -93,7 +102,8 @@ export function mountPlate(dialog, signal) {
             targets.forEach((item, i) => {
                 const place = before ? item.before : section || distant ? item : data.places.find(p => p.id === item.id);
                 const label = place.short ?? place.title;
-                choices.children[i].textContent = label;
+                choices.children[i].textContent = landan
+                    ? (place.number ?? place.id) + ' · ' + (kind === 'bunker' ? place.title : label) : label;
                 spots.children[i].setAttribute('aria-label', spots.children[i].textContent + ' ' + label);
             });
         }
@@ -111,11 +121,11 @@ export function mountPlate(dialog, signal) {
                 [...list.children].forEach((el, j) => el.setAttribute('aria-pressed', String(i === j)));
             }
             const item = before ? target.before : target;
-            find('h3').textContent = (target.id ?? i + 1) + ' · ' + item.title;
+            find('h3').textContent = (target.number ?? target.id ?? i + 1) + ' · ' + item.title;
             find('p').textContent = item.body;
             const source = find('[data-plate-source]');
-            source.hidden = !distant && !spheres;
-            source.textContent = distant ? [item.source, item.state].filter(Boolean).join(' · ')
+            source.hidden = !distant && !spheres && kind !== 'bunker';
+            source.textContent = distant || kind === 'bunker' ? [item.source, item.state].filter(Boolean).join(' · ')
                 : before ? 'MX 15 · Historischer Vergleich' : 'MX 15 · Rekonstruktion 2556';
         };
         targets.forEach((item, i) => {
@@ -123,11 +133,15 @@ export function mountPlate(dialog, signal) {
                 const b = document.createElement('button');
                 b.type = 'button';
                 if (list === spots) {
-                    b.textContent = item.id ?? String(i + 1);
+                    b.textContent = item.number ?? item.id ?? String(i + 1);
                     const [x, y] = item.position ?? [item.x, item.y ?? 78];
                     // Keep the entire 44px hit area on the image even on narrow phones.
                     b.style.left = `clamp(22px, ${x}%, 100% - 22px)`;
                     b.style.top = `clamp(22px, ${y}%, 100% - 22px)`;
+                    if (landan) {
+                        b.dataset.caption = item.short;
+                        b.classList.toggle('is-right', x > 72);
+                    }
                 }
                 b.addEventListener('click', () => select(i));
                 list.append(b);

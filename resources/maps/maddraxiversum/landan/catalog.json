@@ -1,0 +1,1249 @@
+{
+  "places": [
+    {
+      "id": "01",
+      "title": "Themse",
+      "short": "Themse",
+      "body": "Die Tamms hat Straßen verschluckt. Südlich des Kraters liegen die Dächer von Southwark wie Inseln in der braunen Lagune.",
+      "source": "MX 425, 450",
+      "state": "Ufer angenähert",
+      "location": "Flussbett",
+      "zoom": 15,
+      "minZoom": 13,
+      "related": [
+        "02",
+        "04",
+        "12"
+      ],
+      "points": [
+        [
+          -0.0986009,
+          51.5056796
+        ]
+      ]
+    },
+    {
+      "id": "02",
+      "title": "Kanäle von Southwark",
+      "short": "Kanäle",
+      "group": "Straßenkanäle",
+      "body": "In Southwark trennt Wasser die Häuserzeilen. An den Rändern reicht der Schlamm kaum bis zum Knöchel. Weiter draußen ragen nur noch Trümmer aus der Lagune.",
+      "source": "MX 425",
+      "state": "Verlauf ergänzt",
+      "location": "Verlauf angenähert",
+      "zoom": 15,
+      "minZoom": 14,
+      "related": [
+        "01",
+        "03"
+      ],
+      "alternatives": [
+        {
+          "id": "02b",
+          "title": "Kanäle von Westminster",
+          "short": "Westminster",
+          "body": "Über die Straßen am Parlament schwappt braunes Wasser. Nur die höher gelegenen Mauerreste halten der Lagune noch stand.",
+          "source": "MX 425",
+          "state": "Verlauf ergänzt",
+          "location": "Verlauf angenähert",
+          "zoom": 16,
+          "minZoom": 14,
+          "related": [
+            "01",
+            "03"
+          ],
+          "points": [
+            [
+              -0.1302295,
+              51.4984401
+            ]
+          ]
+        },
+        {
+          "id": "02c",
+          "title": "Kanäle von Pimlico",
+          "short": "Pimlico",
+          "body": "Flache Rinnen schneiden durch das alte Pimlico. Jenseits des überschwemmten Ufers ragen die Kamine von Battersea auf.",
+          "source": "MX 425",
+          "state": "Verlauf ergänzt",
+          "location": "Verlauf angenähert",
+          "zoom": 15,
+          "minZoom": 14,
+          "related": [
+            "01",
+            "03"
+          ],
+          "points": [
+            [
+              -0.136581,
+              51.4887677
+            ]
+          ]
+        },
+        {
+          "id": "02d",
+          "title": "Kanäle von Lambeth",
+          "short": "Lambeth",
+          "body": "In Lambeth zeichnen sich die alten Straßen im Wasser ab. Schutt und Mauerwerk bilden kleine Inseln.",
+          "source": "MX 425",
+          "state": "Verlauf ergänzt",
+          "location": "Verlauf angenähert",
+          "zoom": 15,
+          "minZoom": 14,
+          "related": [
+            "01",
+            "03"
+          ],
+          "points": [
+            [
+              -0.1154667,
+              51.4934706
+            ]
+          ]
+        }
+      ],
+      "points": [
+        [
+          -0.1015192,
+          51.4990813
+        ]
+      ]
+    },
+    {
+      "id": "03",
+      "title": "Hungerford Bridge",
+      "short": "Hungerford",
+      "group": "Brückenreste",
+      "body": "Wilder Wein umschlingt die Hungerford Bridge. Vom Westufer reicht die schräge Brücke fast bis zur Flussmitte. Dort verschwindet sie unter Wasser.",
+      "source": "HC 8",
+      "state": "Nach Romanbeschreibung",
+      "location": "Reale Lage",
+      "zoom": 16,
+      "minZoom": 14,
+      "related": [
+        "01",
+        "13"
+      ],
+      "alternatives": [
+        {
+          "id": "03b",
+          "title": "Waterloo Bridge",
+          "short": "Waterloo",
+          "body": "Junge Birken und Efeu haben die Fahrbahn erobert. Über dem Wasser ist die Brücke als langer Wall aus Gestrüpp zu erkennen.",
+          "source": "HC 8",
+          "state": "Nach Romanbeschreibung",
+          "location": "Reale Lage",
+          "zoom": 16,
+          "minZoom": 14,
+          "related": [
+            "01",
+            "13"
+          ],
+          "points": [
+            [
+              -0.116325,
+              51.5080302
+            ]
+          ]
+        },
+        {
+          "id": "03c",
+          "title": "Blackfriars Bridge",
+          "short": "Blackfriars",
+          "body": "Nur einzelne zerklüftete Pfeiler stehen noch im Strom. Tauben und Möwen nisten in den Spalten.",
+          "source": "HC 8",
+          "state": "Nach Romanbeschreibung",
+          "location": "Reale Lage",
+          "zoom": 16,
+          "minZoom": 14,
+          "related": [
+            "01",
+            "13"
+          ],
+          "points": [
+            [
+              -0.1050382,
+              51.5097664
+            ]
+          ]
+        },
+        {
+          "id": "03d",
+          "title": "Vauxhall Bridge",
+          "short": "Vauxhall",
+          "body": "Von der Brücke zwischen Pimlico und Vauxhall ragen nur noch die Pfeiler über das Wasser.",
+          "source": "MX 147",
+          "state": "Nach Romanbeschreibung",
+          "location": "Reale Lage",
+          "zoom": 15,
+          "minZoom": 14,
+          "related": [
+            "01",
+            "13"
+          ],
+          "points": [
+            [
+              -0.1261097,
+              51.4869506
+            ]
+          ]
+        },
+        {
+          "id": "03e",
+          "title": "Brücke an der Klinik",
+          "short": "Chelsea Bridge",
+          "body": "Die Brücke endet nach rund 65 Metern im Wasser. Die Nähe zur Klinik spricht für die Chelsea Bridge. Der Roman lässt die Zuordnung offen.",
+          "source": "MX 110",
+          "state": "Zuordnung angenommen",
+          "location": "Chelsea Bridge angenommen",
+          "zoom": 16,
+          "minZoom": 14,
+          "related": [
+            "01",
+            "13"
+          ],
+          "points": [
+            [
+              -0.1500135,
+              51.4843851
+            ]
+          ]
+        }
+      ],
+      "points": [
+        [
+          -0.1223331,
+          51.5065878
+        ]
+      ]
+    },
+    {
+      "id": "04",
+      "title": "Kratersee",
+      "short": "Kratersee",
+      "body": "Ein Bruchstück von Christopher-Floyd riss die City auf. Der See misst gut zwei Kilometer. Durch eine Lücke im südlichen Wall strömt Wasser aus der Tamms.",
+      "source": "MX 17",
+      "state": "Durchbruch ergänzt",
+      "location": "City",
+      "zoom": 16,
+      "minZoom": 13,
+      "related": [
+        "05",
+        "06",
+        "08"
+      ],
+      "points": [
+        [
+          -0.0974422,
+          51.5113423
+        ]
+      ]
+    },
+    {
+      "id": "05",
+      "title": "Tempel des Orguudoo",
+      "short": "Tempelinsel",
+      "body": "Mitten im See ragt ein gut zwanzig Meter hoher Steinbau aus dem Wald. Am Jahrestag des Einschlags versammelten sich hier die Anführer der Lords.",
+      "source": "MX 17",
+      "state": "Rekonstruktion 2556",
+      "location": "Bank of England",
+      "zoom": 18,
+      "minZoom": 13,
+      "related": [
+        "04",
+        "08"
+      ],
+      "points": [
+        [
+          -0.08843,
+          51.5142
+        ]
+      ]
+    },
+    {
+      "id": "06",
+      "title": "Trümmerwüste",
+      "short": "Schuttgürtel",
+      "body": "Hinter dem Kraterwall liegen zermahlene Steine. Kein Baum wächst auf dem Schutt. Von St. Paul’s Cathedral ist nichts geblieben.",
+      "source": "MX 17",
+      "state": "Ausdehnung angenähert",
+      "location": "Nordufer",
+      "zoom": 16,
+      "minZoom": 15,
+      "related": [
+        "04",
+        "07"
+      ],
+      "points": [
+        [
+          -0.0968843,
+          51.5221046
+        ]
+      ]
+    },
+    {
+      "id": "07",
+      "title": "Tower",
+      "short": "Tower",
+      "body": "Ein Rundturm und ein langes Mauerstück stehen am Ostrand des Kraters. Die Karte folgt hier MX 17. HC 8 beschreibt an dieser Stelle einen Krater.",
+      "source": "MX 17",
+      "state": "Nach Romanbeschreibung",
+      "location": "Reale Lage",
+      "zoom": 16,
+      "minZoom": 14,
+      "related": [
+        "08",
+        "09"
+      ],
+      "points": [
+        [
+          -0.078774,
+          51.5097397
+        ]
+      ]
+    },
+    {
+      "id": "08",
+      "title": "Tower Bridge",
+      "short": "Tower Bridge",
+      "body": "Zwischen den Türmen klafft eine Lücke. Lose Seile hängen im Wasser. Im Nebel wirken die Turmspitzen wie gezackte Berggipfel.",
+      "source": "MX 17, 283",
+      "state": "Fortbestand angenommen",
+      "location": "Reale Lage",
+      "zoom": 17,
+      "minZoom": 13,
+      "related": [
+        "05",
+        "09",
+        "07"
+      ],
+      "points": [
+        [
+          -0.0753837,
+          51.5054927
+        ]
+      ]
+    },
+    {
+      "id": "09",
+      "title": "Towerbridge-Tunnel",
+      "short": "Tunnel",
+      "body": "Ein Spalt im Asphalt führt hinab in die Stollen. Hier lagen 2526 die Strohnester von Hrrneys Volk. Heute verliert sich die Treppe im Wasser.",
+      "source": "MX 283",
+      "state": "Ufer und Flutung ergänzt",
+      "location": "Brückenfuß angenommen",
+      "zoom": 17,
+      "minZoom": 15,
+      "related": [
+        "08",
+        "10"
+      ],
+      "points": [
+        [
+          -0.0725942,
+          51.5032755
+        ]
+      ]
+    },
+    {
+      "id": "10",
+      "title": "London Bridge Station",
+      "short": "Bahnhof",
+      "body": "Unter der Halle versteckten sich die Demokraten. Nach dem Hochwasser zogen sie nach Northolt. Das rostige Dachgerippe ragt aus der Lagune.",
+      "source": "MX 250",
+      "state": "Ruine ergänzt",
+      "location": "Reale Lage",
+      "zoom": 16,
+      "minZoom": 15,
+      "related": [
+        "09",
+        "11"
+      ],
+      "points": [
+        [
+          -0.0813061,
+          51.5014589
+        ]
+      ]
+    },
+    {
+      "id": "11",
+      "title": "Pflanzenturm",
+      "short": "Pflanzenturm",
+      "body": "Aus dem zwanzigsten Stock sah Matt 2516 den Krater und die Tower Bridge. Unter dem Efeu stehen bemooste Bildschirme zwischen Sesselgerippen.",
+      "source": "MX 17",
+      "state": "Lage angenommen",
+      "location": "Guy’s Hospital angenommen",
+      "zoom": 16,
+      "minZoom": 14,
+      "related": [
+        "10",
+        "12"
+      ],
+      "points": [
+        [
+          -0.0874429,
+          51.5000965
+        ]
+      ]
+    },
+    {
+      "id": "12",
+      "title": "Am Südkai",
+      "short": "Südkai",
+      "group": "Alter Hafen",
+      "body": "Am Südkai rotten Wracks im Schlamm. Im Jahr 2519 lagen die Boote so dicht, dass man hundert Meter über ihre Decks laufen konnte.",
+      "source": "MX 94",
+      "state": "Zustand ergänzt",
+      "location": "Ufer angenähert",
+      "zoom": 16,
+      "minZoom": 14,
+      "related": [
+        "11",
+        "01"
+      ],
+      "alternatives": [
+        {
+          "id": "12b",
+          "title": "Alter Hafen am Nordufer",
+          "short": "Nordkai",
+          "body": "Unter dem Kraterwall liegt der frühere Kai der City. Die Mauern brechen ab, wo der Strom die letzten Anlegeplätze erreicht.",
+          "source": "MX 94",
+          "state": "Zustand ergänzt",
+          "location": "Ufer angenähert",
+          "zoom": 16,
+          "minZoom": 14,
+          "related": [
+            "11",
+            "01"
+          ],
+          "points": [
+            [
+              -0.0925928,
+              51.5069885
+            ]
+          ]
+        }
+      ],
+      "points": [
+        [
+          -0.0930219,
+          51.5030885
+        ]
+      ]
+    },
+    {
+      "id": "13",
+      "title": "Eluu-Turm",
+      "short": "Eluu-Turm",
+      "body": "Bei der Grünanlage am Oxo Tower hatte 2525 eine Rieseneule ihr Quartier. Der Name und das Nest auf dem Turm sind zeichnerische Ergänzungen.",
+      "source": "MX 251, 254",
+      "state": "Nest ergänzt",
+      "location": "Reale Lage",
+      "zoom": 16,
+      "minZoom": 15,
+      "related": [
+        "03c",
+        "25"
+      ],
+      "points": [
+        [
+          -0.1084715,
+          51.5062139
+        ]
+      ]
+    },
+    {
+      "id": "14",
+      "title": "Haus des Todes",
+      "short": "Haus des Todes",
+      "body": "Schlammwasser spiegelt die Säulen des Britischen Museums. Links türmt sich Schutt. Im Inneren warfen die Lords ihre Verurteilten den Riesenspinnen vor.",
+      "source": "MX 17, 450",
+      "state": "Rekonstruktion 2556",
+      "location": "Reale Lage",
+      "zoom": 16,
+      "minZoom": 13,
+      "related": [
+        "16",
+        "17",
+        "15"
+      ],
+      "points": [
+        [
+          -0.1270109,
+          51.5194076
+        ]
+      ]
+    },
+    {
+      "id": "15",
+      "title": "National Gallery",
+      "short": "Galerie",
+      "body": "Die Trümmer der National Gallery blockieren den halben Straßenzug. Zwischen den hellen Steinen steht das Wasser.",
+      "source": "MX 17",
+      "state": "Nach Romanbeschreibung",
+      "location": "Reale Lage",
+      "zoom": 16,
+      "minZoom": 15,
+      "related": [
+        "14",
+        "03"
+      ],
+      "points": [
+        [
+          -0.1286846,
+          51.5087247
+        ]
+      ]
+    },
+    {
+      "id": "16",
+      "title": "Grüne Kirche",
+      "short": "Grüne Kirche",
+      "body": "Unter den Ranken erkennt man zwei Spitzen und ein langes Kirchenschiff. Im Parkhaus gegenüber stecken verrostete Autos zwischen den Decken.",
+      "source": "MX 17",
+      "state": "Lage angenähert",
+      "location": "Nähe des Museums",
+      "zoom": 16,
+      "minZoom": 15,
+      "related": [
+        "14",
+        "17"
+      ],
+      "points": [
+        [
+          -0.1374393,
+          51.5201019
+        ]
+      ]
+    },
+    {
+      "id": "17",
+      "title": "Halle des Rattenkönigs",
+      "short": "Halle",
+      "body": "Hinter der geborstenen Treppe fehlt die Rückwand. Hier hielt der Taratzenkönig 2521 Hof. Die Zuordnung zum University College ist eine Annahme.",
+      "source": "MX 250",
+      "state": "Zuordnung angenommen",
+      "location": "University College angenommen",
+      "zoom": 16,
+      "minZoom": 14,
+      "related": [
+        "14",
+        "18"
+      ],
+      "points": [
+        [
+          -0.1331907,
+          51.5248282
+        ]
+      ]
+    },
+    {
+      "id": "18",
+      "title": "Der alte Zoo",
+      "short": "Zoo",
+      "group": "Regent’s Park und Zoo",
+      "body": "Im Norden des Parks erheben sich künstliche Felsen. Wo früher Bären lebten, versteckten sich 2525 Taratzen.",
+      "source": "MX 251",
+      "state": "Rekonstruktion 2556",
+      "location": "Reale Lage",
+      "zoom": 15,
+      "minZoom": 14,
+      "related": [
+        "17",
+        "19"
+      ],
+      "alternatives": [
+        {
+          "id": "18b",
+          "title": "Regent’s Park",
+          "short": "Park",
+          "body": "Hohe Brennnesseln bedecken den alten Park. Zwischen den Feldern führt ein Weg zu den künstlichen Felsen des Zoos im Norden.",
+          "source": "MX 251",
+          "state": "Rekonstruktion 2556",
+          "location": "Reale Lage",
+          "zoom": 15,
+          "minZoom": 14,
+          "related": [
+            "17",
+            "19"
+          ],
+          "points": [
+            [
+              -0.1540046,
+              51.5299545
+            ]
+          ]
+        }
+      ],
+      "points": [
+        [
+          -0.1549488,
+          51.5348933
+        ]
+      ]
+    },
+    {
+      "id": "19",
+      "title": "Hyde Park",
+      "short": "Hyde Park",
+      "body": "Wo einst Spazierwege durch den Park führten, versperren Wurzeln und dichtes Unterholz den Weg. Über den Kronen hängt der Dunst der Lagune.",
+      "source": "MX 450",
+      "state": "Rekonstruktion 2556",
+      "location": "Reale Lage",
+      "zoom": 15,
+      "minZoom": 13,
+      "related": [
+        "20",
+        "21"
+      ],
+      "points": [
+        [
+          -0.164991,
+          51.5080035
+        ]
+      ]
+    },
+    {
+      "id": "20",
+      "title": "Science Museum",
+      "short": "Science Museum",
+      "body": "Die lange Fassade säumt die Exhibition Road. 2548 presste die Flutwelle Matts Amphibienpanzer gegen ein Hochhaus.",
+      "source": "MX 450, 451",
+      "state": "Nach Romanbeschreibung",
+      "location": "Reale Lage",
+      "zoom": 16,
+      "minZoom": 14,
+      "related": [
+        "19",
+        "25d"
+      ],
+      "points": [
+        [
+          -0.1738315,
+          51.4974249
+        ]
+      ]
+    },
+    {
+      "id": "21",
+      "title": "Green Park",
+      "short": "Green Park",
+      "group": "Urwald der Könige",
+      "body": "Green Park geht in den Wald von St. James’s Park über. Die alten Parkgrenzen lassen sich unter den Kronen kaum noch finden.",
+      "source": "MX 147",
+      "state": "Name ergänzt",
+      "location": "Reale Lage",
+      "zoom": 15,
+      "minZoom": 14,
+      "related": [
+        "22",
+        "25b"
+      ],
+      "alternatives": [
+        {
+          "id": "21b",
+          "title": "St. James’s Park",
+          "short": "Sumpfwald",
+          "body": "In den Senken von St. James’s Park steht Wasser zwischen den Bäumen. Weiter westlich geht der Sumpfwald in den Green Park über.",
+          "source": "MX 147",
+          "state": "Sumpfwald ergänzt",
+          "location": "Reale Lage",
+          "zoom": 15,
+          "minZoom": 14,
+          "related": [
+            "22",
+            "25b"
+          ],
+          "points": [
+            [
+              -0.1343494,
+              51.5031953
+            ]
+          ]
+        }
+      ],
+      "points": [
+        [
+          -0.1425033,
+          51.5060803
+        ]
+      ]
+    },
+    {
+      "id": "22",
+      "title": "Turm der Kathedrale",
+      "short": "Kathedrale",
+      "body": "Die Spitze der Westminster Cathedral war 2522 aus zwei Kilometern Entfernung zu sehen. In dieser Rekonstruktion ragt sie noch immer über die Bäume.",
+      "source": "MX 250",
+      "state": "Fortbestand angenommen",
+      "location": "Reale Lage",
+      "zoom": 16,
+      "minZoom": 14,
+      "related": [
+        "21",
+        "23"
+      ],
+      "points": [
+        [
+          -0.139628,
+          51.4965432
+        ]
+      ]
+    },
+    {
+      "id": "23",
+      "title": "Tschelsi",
+      "short": "Tschelsi",
+      "body": "Moos bedeckt die Häuser der Lords um den dreieckigen Platz. Das verlassene Dorf ist halb überflutet. Am Ufer liegt ein unfertiger Schiffsrumpf.",
+      "source": "MX 18, 254, 283",
+      "state": "Zustand ergänzt",
+      "location": "Reale Lage",
+      "zoom": 16,
+      "minZoom": 13,
+      "related": [
+        "03e",
+        "25c"
+      ],
+      "points": [
+        [
+          -0.1709991,
+          51.484011
+        ]
+      ]
+    },
+    {
+      "id": "24",
+      "title": "Kirche der Nosfera",
+      "short": "Nosfera",
+      "body": "Eine schmale Gasse endet an der Kirche. Hinter bunten Glasresten stehen Schriftzeichen der Nosfera an den Wänden. Ihre Gemeinschaft lebte hier 2547.",
+      "source": "MX 425",
+      "state": "Lage und Leerstand ergänzt",
+      "location": "Kennington angenommen",
+      "zoom": 15,
+      "minZoom": 14,
+      "related": [
+        "02d",
+        "03d"
+      ],
+      "points": [
+        [
+          -0.1097589,
+          51.4868437
+        ]
+      ]
+    },
+    {
+      "id": "25",
+      "title": "London Eye",
+      "short": "London Eye",
+      "group": "Alte Wahrzeichen",
+      "body": "Vom London Eye steht noch ein rostiger Halbkreis in der Lagune. Für dieses Wahrzeichen gibt es keine Beschreibung nach dem Einschlag.",
+      "source": "Freie Illustration",
+      "state": "Zustand erfunden",
+      "location": "Reale Lage",
+      "zoom": 16,
+      "minZoom": 14,
+      "related": [
+        "21",
+        "03"
+      ],
+      "alternatives": [
+        {
+          "id": "25b",
+          "title": "Buckingham Palace",
+          "short": "Palast",
+          "body": "Hinter der dachlosen Fassade wächst Sumpfwald. Kein Roman beschreibt den Palast nach dem Einschlag.",
+          "source": "Freie Illustration",
+          "state": "Zustand erfunden",
+          "location": "Reale Lage",
+          "zoom": 16,
+          "minZoom": 14,
+          "related": [
+            "21",
+            "03"
+          ],
+          "points": [
+            [
+              -0.1419883,
+              51.5010048
+            ]
+          ]
+        },
+        {
+          "id": "25c",
+          "title": "Battersea Power Station",
+          "short": "Battersea",
+          "body": "Zwei Schornsteine sind abgebrochen, zwei überragen den Backsteinblock. Wasser umspült das alte Kraftwerk.",
+          "source": "Freie Illustration",
+          "state": "Zustand erfunden",
+          "location": "Reale Lage",
+          "zoom": 16,
+          "minZoom": 14,
+          "related": [
+            "21",
+            "03"
+          ],
+          "points": [
+            [
+              -0.1449924,
+              51.480991
+            ]
+          ]
+        },
+        {
+          "id": "25d",
+          "title": "Royal Albert Hall",
+          "short": "Albert Hall",
+          "body": "Von der Konzerthalle bleibt ein runder Mauerring. Unter der verschwundenen Kuppel wachsen heute Bäume.",
+          "source": "Freie Illustration",
+          "state": "Zustand erfunden",
+          "location": "Reale Lage",
+          "zoom": 16,
+          "minZoom": 14,
+          "related": [
+            "21",
+            "03"
+          ],
+          "points": [
+            [
+              -0.1770073,
+              51.5010048
+            ]
+          ]
+        }
+      ],
+      "points": [
+        [
+          -0.1191145,
+          51.5032221
+        ]
+      ]
+    },
+    {
+      "id": "26",
+      "title": "Big Ben",
+      "short": "Big Ben",
+      "body": "Das Wasser hat den Uhrturm unterspült. Schon 2547 drohte er zu stürzen. Hier hat er die Flutwelle überstanden und neigt sich noch weiter zum Fluss.",
+      "source": "MX 425",
+      "state": "Fortbestand angenommen",
+      "location": "Reale Lage",
+      "zoom": 17,
+      "minZoom": 13,
+      "related": [
+        "29",
+        "31",
+        "28"
+      ],
+      "points": [
+        [
+          -0.1240497,
+          51.5005506
+        ]
+      ]
+    },
+    {
+      "id": "27",
+      "title": "Houses of Parliament",
+      "short": "Parlament",
+      "body": "Schwarze Mauerstücke und der Stumpf des Victoria Tower sind vom Parlament geblieben. 2525 zerriss eine Explosion das Herz der Community London.",
+      "source": "MX 110, 250, 251",
+      "state": "Nach Romanbeschreibung",
+      "location": "Reale Lage",
+      "zoom": 17,
+      "minZoom": 15,
+      "related": [
+        "28",
+        "29",
+        "36"
+      ],
+      "points": [
+        [
+          -0.1250368,
+          51.4977455
+        ]
+      ]
+    },
+    {
+      "id": "28",
+      "title": "Zerbrochene Kuppel",
+      "short": "Glaskuppel",
+      "body": "Gezackte Krallen aus Titanglas stehen über den Mauern. Früher spannte sich die Kuppel 300 bis 400 Meter weit und bis zu 80 Meter hoch über das Parlament.",
+      "source": "MX 250, 283, 425",
+      "state": "Form ergänzt",
+      "location": "Reale Lage",
+      "zoom": 17,
+      "minZoom": 14,
+      "related": [
+        "29",
+        "27"
+      ],
+      "points": [
+        [
+          -0.1264101,
+          51.4985469
+        ]
+      ]
+    },
+    {
+      "id": "29",
+      "title": "Bunkertor",
+      "short": "Bunkertor",
+      "body": "Die Tore der Community London hängen aus den Angeln. Hinter dem festgetretenen Vorplatz fällt der Tunnel ins Dunkel ab. Taratzen haben sich hier eingenistet.",
+      "source": "MX 250, 425",
+      "state": "Lage angenähert",
+      "location": "Westminster Hall",
+      "zoom": 17,
+      "minZoom": 13,
+      "related": [
+        "28",
+        "31"
+      ],
+      "points": [
+        [
+          -0.1253801,
+          51.4997492
+        ]
+      ]
+    },
+    {
+      "id": "30",
+      "title": "Westminster Abbey",
+      "short": "Abbey",
+      "body": "Die Mauern der Abtei sind schwarz. Westlich der Kuppelruine markieren zwei abgebrochene Türme den früheren Eingang.",
+      "source": "MX 97",
+      "state": "Turmstümpfe ergänzt",
+      "location": "Reale Lage",
+      "zoom": 17,
+      "minZoom": 15,
+      "related": [
+        "29",
+        "26"
+      ],
+      "points": [
+        [
+          -0.1295858,
+          51.5002033
+        ]
+      ]
+    },
+    {
+      "id": "31",
+      "title": "Westminster Bridge",
+      "short": "Brücke",
+      "body": "Birken sprießen aus der Fahrbahn. Im Sockel tarnt ein Kanaldeckel den Geheimgang zum Bunker. Die heutige Lücke in der Mitte ist eine Annahme.",
+      "source": "MX 250, 251",
+      "state": "Lücke ergänzt",
+      "location": "Reale Lage",
+      "zoom": 17,
+      "minZoom": 14,
+      "related": [
+        "29",
+        "34"
+      ],
+      "points": [
+        [
+          -0.1219469,
+          51.5003903
+        ]
+      ]
+    },
+    {
+      "id": "32",
+      "title": "Westminster Station",
+      "short": "Station",
+      "body": "Reste einer Rolltreppe enden an einer tiefen Schlucht. Zwischen den eingestürzten Bahnsteigen nisteten 2525 Taratzen.",
+      "source": "MX 254",
+      "state": "Rekonstruktion 2556",
+      "location": "Reale Lage",
+      "zoom": 17,
+      "minZoom": 15,
+      "related": [
+        "34",
+        "29"
+      ],
+      "points": [
+        [
+          -0.1263242,
+          51.5008979
+        ]
+      ]
+    },
+    {
+      "id": "33",
+      "title": "Verteidigungsministerium",
+      "short": "Ministerium",
+      "body": "Die Technos hatten das Gebäude außerhalb der Kuppel restauriert. Vom flachen Dach lässt sich das Regierungsviertel überblicken.",
+      "source": "MX 147, 250",
+      "state": "Zustand ergänzt",
+      "location": "Reale Lage",
+      "zoom": 16,
+      "minZoom": 15,
+      "related": [
+        "32",
+        "35"
+      ],
+      "points": [
+        [
+          -0.1248651,
+          51.5030618
+        ]
+      ]
+    },
+    {
+      "id": "34",
+      "title": "Altes Flugfeld",
+      "short": "Flugfeld",
+      "body": "Zwischen Uhrturm und Brücke starteten die Flugpanzer der Technos. Gras wächst über die Bridge Street und um ein liegen gebliebenes Wrack.",
+      "source": "MX 147",
+      "state": "Wrack ergänzt",
+      "location": "Reale Lage",
+      "zoom": 18,
+      "minZoom": 15,
+      "related": [
+        "26",
+        "31"
+      ],
+      "points": [
+        [
+          -0.1230627,
+          51.5007109
+        ]
+      ]
+    },
+    {
+      "id": "35",
+      "title": "Kugelhaus am Fluss",
+      "short": "Kugelhaus",
+      "body": "Das Gästehaus für die Hydriten barg ein großes Becken mit Themsewasser. Die zerbrochene Kugel liegt heute im Fluss.",
+      "source": "MX 140",
+      "state": "Lage und Zustand ergänzt",
+      "location": "Lage frei",
+      "zoom": 17,
+      "minZoom": 15,
+      "related": [
+        "25",
+        "33"
+      ],
+      "points": [
+        [
+          -0.121904,
+          51.5030618
+        ]
+      ]
+    },
+    {
+      "id": "36",
+      "title": "Denkmal ohne Kreuz",
+      "short": "Denkmal",
+      "body": "Sechs dünne Säulen und einige Spitzbögen gehören zum Buxton Memorial Fountain. Das goldene Kreuz auf der Spitze fehlt.",
+      "source": "MX 254",
+      "state": "Rekonstruktion 2556",
+      "location": "Reale Lage",
+      "zoom": 16,
+      "minZoom": 15,
+      "related": [
+        "37",
+        "27"
+      ],
+      "points": [
+        [
+          -0.1239639,
+          51.4946195
+        ]
+      ]
+    },
+    {
+      "id": "37",
+      "title": "Röhre in der Kaimauer",
+      "short": "Röhre",
+      "body": "Eine zerbrochene Röhre ragt schräg aus der Kaimauer. Dahinter beginnt das Reich der Guule. Eine Verbindung zum Bunker ist nicht belegt.",
+      "source": "MX 94, 425",
+      "state": "Lage angenähert",
+      "location": "Kaimauer angenommen",
+      "zoom": 17,
+      "minZoom": 15,
+      "related": [
+        "36",
+        "31"
+      ],
+      "points": [
+        [
+          -0.1230198,
+          51.4970508
+        ]
+      ]
+    },
+    {
+      "id": "38",
+      "title": "Wald von Ealing",
+      "short": "Ealing",
+      "body": "In den Wäldern westlich von Landán versammelten sich 2525 über achtzig Taratzen. Ihr Ziel war der Flugplatz Northolt.",
+      "source": "MX 251",
+      "state": "Nach Romanbeschreibung",
+      "location": "Reale Lage",
+      "position": [
+        26,
+        48
+      ]
+    },
+    {
+      "id": "39",
+      "title": "Northolt",
+      "short": "Northolt",
+      "body": "An der Landebahn stehen rote Backsteinkasernen und der Tower. Hier lag von 2524 bis 2526 das Hauptquartier der Demokraten. Der Platz wirkt verlassen.",
+      "source": "MX 251, 254, 283",
+      "state": "Zustand ergänzt",
+      "location": "Reale Lage",
+      "position": [
+        10,
+        32
+      ]
+    },
+    {
+      "id": "40",
+      "title": "Greenland Docks",
+      "short": "Docks",
+      "body": "Mit umgelegten Masten versteckten die Demokraten 2522 die CANDULY in Rotherhithe. Die Grenzen der Hafenbecken sind im Wasser verschwunden.",
+      "source": "MX 250",
+      "state": "Überflutung ergänzt",
+      "location": "Reale Lage",
+      "position": [
+        51,
+        49
+      ]
+    },
+    {
+      "id": "41",
+      "title": "Thames Barrier",
+      "short": "Sperrwerk",
+      "body": "Bei Woolwich schauen silberne Hauben aus der Strömung. Wo einst eine Einsatzgruppe der Technos tagte, hält das Sperrwerk die Fluten nicht mehr auf.",
+      "source": "MX 130, 138",
+      "state": "Zustand ergänzt",
+      "location": "Reale Lage",
+      "position": [
+        67,
+        38
+      ]
+    },
+    {
+      "id": "42",
+      "title": "Chatham",
+      "short": "Chatham",
+      "body": "In der Werft am Medway bauten Londoner Technos an einem Zweimaster. 2522 lief die CANDULY vom Stapel.",
+      "source": "MX 250, 251, 253",
+      "state": "Nach Romanbeschreibung",
+      "location": "Reale Lage",
+      "position": [
+        72,
+        64
+      ]
+    },
+    {
+      "id": "43",
+      "title": "Themsemündung",
+      "short": "Mündung",
+      "body": "Die Themse weitet sich zur Bucht. Über den alten Marschen steht Wasser, einzelne Hügel ragen als Inseln aus der Nordsee.",
+      "source": "Pegelvorgabe",
+      "state": "Küste angenähert",
+      "location": "Mündung",
+      "position": [
+        89,
+        45
+      ]
+    },
+    {
+      "id": "44",
+      "title": "Otowajii nach Folkestone",
+      "short": "Otowajii",
+      "body": "Durch Sumpfwald und sanfte Hügel kam Matt 2516 von der Küste. Die Zeichnung folgt der M20. Auch die M2 käme infrage.",
+      "source": "MX 17",
+      "state": "Trasse angenommen",
+      "location": "M20 angenommen",
+      "position": [
+        66,
+        89
+      ]
+    },
+    {
+      "id": "45",
+      "title": "Dörfer auf den Westhügeln",
+      "short": "Westhügel",
+      "group": "Dörfer im Hinterland",
+      "body": "Auf den Hügeln im Westen stehen einzelne Häuser fernab der Flüsse. Die Flucht ins Hinterland ist belegt, die Lage der Dörfer bleibt offen.",
+      "source": "MX 17, 425",
+      "state": "Dörfer ergänzt",
+      "location": "Hügelland angenommen",
+      "position": [
+        31,
+        18
+      ],
+      "alternatives": [
+        {
+          "id": "45b",
+          "title": "Dörfer auf den Osthügeln",
+          "short": "Osthügel",
+          "body": "Auch östlich der Stadt suchen Menschen auf den Hügeln Schutz. Die Häuser stehen für mögliche Zufluchtsorte der Lords.",
+          "source": "MX 17, 425",
+          "state": "Dörfer ergänzt",
+          "location": "Hügelland angenommen",
+          "position": [
+            70,
+            13
+          ]
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "A",
+      "title": "Das aufgerissene Tor",
+      "short": "Tor",
+      "body": "Vor der offenen Anlage ist der Boden festgetreten. Hinter den schweren Torflügeln verlieren sich die Stufen in der Tiefe.",
+      "source": "MX 425",
+      "state": "Zugang 29",
+      "position": [
+        16,
+        40
+      ]
+    },
+    {
+      "id": "B",
+      "title": "Die Vorhalle",
+      "short": "Vorhalle",
+      "body": "Moos, Schimmel und Wasser überziehen den Zugang. Taratzen haben sich in den ehemaligen Räumen der Technos eingerichtet.",
+      "source": "MX 250, 425",
+      "state": "Raumform ergänzt",
+      "position": [
+        28,
+        69
+      ]
+    },
+    {
+      "id": "C",
+      "title": "Der Geheimgang",
+      "short": "Gang",
+      "body": "Der Gang verbindet die Community London mit dem Sockel der Westminster Bridge. Länge und Gefälle sind hier frei gezeichnet.",
+      "source": "MX 250",
+      "state": "Verlauf schematisch",
+      "position": [
+        58,
+        64
+      ]
+    },
+    {
+      "id": "D",
+      "title": "Im Brückensockel",
+      "short": "Ausstieg",
+      "body": "Eine als Kanaldeckel getarnte Öffnung verbirgt den Ausstieg. Der Sockel liegt an der Westminster Bridge. Die Abwasserröhre 37 ist ein anderer Zugang.",
+      "source": "MX 250",
+      "state": "Ausgang 31",
+      "position": [
+        84,
+        40
+      ]
+    }
+  ],
+  "lines": {}
+}

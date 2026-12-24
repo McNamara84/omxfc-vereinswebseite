@@ -1669,6 +1669,7 @@
     },
     {
         "name": "Landán",
+        "detailTarget": "landan",
         "region": "britana",
         "aliases": ["London", "London (Apokalypse-2012-Welt)"],
         "type": "ruin",
@@ -2277,6 +2278,7 @@
     },
     {
         "name": "Bunker London",
+        "detailTarget": "landanBunker",
         "region": "britana",
         "aliases": ["Community London"],
         "type": "bunker",

@@ -65,6 +65,11 @@
             <button aria-label="Kartenquellen schließen"><x-mary-icon name="o-x-mark" /></button>
         </header>
         <h3>Karte und Inhalte</h3>
+        @if ($landan)
+            <p>Landán und die Tamms · KI-gestützte Rekonstruktion für Ende 2556 nach MX 17, 250, 283, 425 und 450.
+                Die Wasserlinie und der Durchbruch am Kratersee sind angenähert. Der Schnitt unter Westminster
+                und die Übersicht des Umlands sind schematisch.</p>
+        @endif
         @if ($bryssels)
             <p>Bryssels und Beljeq · KI-gestützte Rekonstruktion nach MX 15, MX 284 und HC 8.
                 Die Zeichnungen zeigen eine mögliche Entwicklung bis Ende 2556. Dorf und Wahrzeichen sind

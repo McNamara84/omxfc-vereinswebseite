@@ -123,6 +123,7 @@ export function mountMapPlaces(root, map, cityToggle, signal, fog = true, atlas)
         detailButton.textContent = {
             coellen: 'Coellen erkunden',
             bryssels: 'Bryssels erkunden',
+            landan: 'Landán erkunden', landanBunker: 'Bunkertor erkunden',
             zueri: 'Züri erkunden', temple: 'Zur Tempelruine',
             millan: 'Millan erkunden', montsaa: 'Umland von Millan',
         }[target] ?? '';
