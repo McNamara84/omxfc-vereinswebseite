@@ -1,12 +1,12 @@
 # Umsetzungsplan für das Redesign „Einschlag“
 
-**Projektstand 24.12.2026** · `main` bei `4aacd8d87` · [Figma-Prototyp und Einstiege](https://www.figma.com/design/2jPxrRryKJS0HTtILbJoHe/OMXFC-Vereinswebsite?node-id=151-78953) · [Projektübersicht](../../README.md)
+**Projektstand 24.12.2026** · `main` bei `dc976c9ef` · [Figma-Prototyp und Einstiege](https://www.figma.com/design/2jPxrRryKJS0HTtILbJoHe/OMXFC-Vereinswebsite?node-id=151-78953) · [Projektübersicht](../../README.md)
 
 Ziel ist eine durchgängige Vereinswebsite, auf der Gäste die Vorteile der Mitgliedschaft verstehen und ihren Antrag abschließen können. Nach der Anmeldung finden Mitglieder ihre offenen Aufgaben, Neuigkeiten und freigeschalteten Bereiche auf Anhieb. Die Fachfunktionen der bestehenden Laravel-Anwendung bleiben erhalten.
 
 **Erster sichtbarer Meilenstein** ist die Startseite mit beiden Logos, Waashton, Vorteilen, Vereinszahlen und funktionierendem Weg zum Antrag. Danach folgen der vollständige öffentliche Bereich, der Zugang, die Kommandozentrale und die internen Funktionen.
 
-**[PR #886](https://github.com/McNamara84/omxfc-vereinswebseite/pull/886) ist in `main`.** [Etappen 3 und 4](https://github.com/McNamara84/omxfc-vereinswebseite/pulls?q=is%3Apr+head%3Afeature%2Feinschlag-verein-kommandozentrale) bündeln die übrigen öffentlichen Seiten, den Zugang, die interne Navigation und die Kommandozentrale. Ab Etappe 5 folgen die einzelnen Fachfunktionen.
+[PR #886](https://github.com/McNamara84/omxfc-vereinswebseite/pull/886) und [PR #889](https://github.com/McNamara84/omxfc-vereinswebseite/pull/889) sind in `main`. [Etappen 5 und 6](https://github.com/McNamara84/omxfc-vereinswebseite/pulls?q=is%3Apr+head%3Afeature%2Feinschlag-mitglieder-mapdrax) bündeln die Mitgliederfunktionen und MAPDRAX. Die Verwaltungsseiten folgen ab Etappe 7.
 
 | Etappe im ersten PR | Ergebnis |
 | --- | --- |
@@ -175,7 +175,7 @@ Der nächste Termin ist die erste laufende oder kommende veröffentlichte Verans
 
 ## 5 · Interne Funktionen in fachlichen Paketen
 
-Zuerst Baxx und Profil umsetzen, weil Guthaben, Sichtbarkeit und Freischaltungen in mehrere Bereiche hineinwirken. Danach lassen sich die übrigen Pakete einzeln abnehmen. Für umfangreiche Bereiche jeweils Übersicht, Details und schreibende Aktionen zusammenhängend liefern.
+Die internen Seiten teilen sich den [Rahmen mit Bereichsmotiv](../../resources/views/layouts/member.blade.php) und [responsive Stile](../../resources/css/mitgliederbereich.css). Die folgenden Abnahmepunkte umfassen auch die bestehenden fachlichen Abläufe.
 
 | Figma-Bereich | Umsetzung und wichtigste Prüfung |
 | --- | --- |
@@ -191,18 +191,35 @@ Zuerst Baxx und Profil umsetzen, weil Guthaben, Sichtbarkeit und Freischaltungen
 
 **Abnahme der Mitgliederliste** — [MitgliederIndex](../../app/Livewire/MitgliederIndex.php) bleibt maßgeblich. Alle erlaubten Daten aus den Desktopzeilen müssen auch mobil erreichbar sein. „Nur online“, Sortierung nach Name, Rolle, Beitrag, Eintritt und letzter Aktivität samt Richtung und URL-Zustand prüfen. Verwaltungsdaten ausschließlich für berechtigte Rollen ausgeben. Die Mitgliederkarte bleibt unter `/mitglieder/karte` mit eigener Freischaltung erreichbar. In der Liste entfällt ein Karten-Tab.
 
+### Stand der Mitgliederfunktionen
+
+- **Challenges und Belohnungen** zeigen den tatsächlichen Kontostand. Die 20 neuesten Buchungen des Vereinskontos umfassen Gutschriften, Käufe und Erstattungen. Die Bestätigung zeigt den Preis und die Auswirkung auf das Guthaben. Es gibt keine angenommene Reihenfolge der Freischaltungen.
+- **Mitgliederliste** lädt zuerst 15 Einträge. Die Schaltflächen am Ende laden weitere oder alle Treffer. Suche, Onlinefilter und Sortierung erfassen die gesamte Liste. Durchsuchbar sind nur die für die eigene Rolle sichtbaren Angaben. Die Karte behält ihre eigene Berechtigung. Der administrative Export bleibt unabhängig vom sichtbaren Ausschnitt.
+- **Profil und Gruppen** lassen sich über Sprunglinks erreichen. „Meine Gruppen“ nutzt den bestehenden Teamwechsel. EARDRAX und die aktuelle Umfrage verwenden für angemeldete Mitglieder die interne Navigation. Gäste behalten die öffentliche Ansicht.
+- **Lesen und Statistiken** nutzen die vorhandenen Daten. Das Regal unter Rezensionen zeigt bis zu drei verfügbare Cover passend zum Filter und zur Berechtigung. Freigeschaltete Diagramme bieten die Werte auch als aufklappbare Liste.
+- **Startseite** wechselt alle vier Sekunden mit einer kurzen Bildstörung zwischen 2557 und 2027. Klick oder Leertaste auf der fokussierten Zahl hält den Wechsel bei 2557 an und startet ihn wieder. Bei reduzierter Bewegung bleibt die Anzeige auf 2557. Die zugängliche Überschrift und der Platzbedarf bleiben unverändert.
+
 ## 6 · MAPDRAX als eigenständige Abnahme
 
 [Desktop](https://www.figma.com/design/2jPxrRryKJS0HTtILbJoHe/OMXFC-Vereinswebsite?node-id=133-26397) · [Mobil](https://www.figma.com/design/2jPxrRryKJS0HTtILbJoHe/OMXFC-Vereinswebsite?node-id=133-26647) · [Reiserouten und Ortspläne](https://www.figma.com/design/2jPxrRryKJS0HTtILbJoHe/OMXFC-Vereinswebsite?node-id=255-87134) · [Kartenansichten](../../resources/views/maddraxiversum) · [Kartenlogik](../../resources/js/maddraxiversum.js)
 
-- [ ] `/maddraxiversum` nutzt die verfügbare Fläche unter der Kopfleiste. Keine zusätzliche Suche oder Einleitung. Höhe aus dem Layout ableiten, Leaflet nach Größenänderung der Seitenleiste neu vermessen. Menü, Steuerung, Zoom, Feedback und Quellen dürfen sich nicht verdecken.
-- [ ] Bestehende Leaflet-Karte mit den echten Kacheln, Zoomstufen, Koordinatenlinks und individuellen Nebelmasken weiterbetreiben. Die Figma-Ausschnitte dienen dem Vergleich. Öffentliche Vorschauen bleiben statisch.
-- [ ] Kartensteuerung am Desktop geöffnet, mobil zunächst eingeklappt. Beschriftungen, Ortsarten, Bunker, Hydritenorte, Techno-Gemeinschaften, Matt und Aruula, Transportmittel, Zyklen, [Romanliste und Etappen](../maddraxiversum-reiserouten.md) mit den vorhandenen Einstellungen verbinden.
-- [ ] Grundzugang, [Länder](../maddraxiversum-laender.md) und Reisezyklen getrennt über [MaddraxiversumAccess](../../app/Services/MaddraxiversumAccess.php) und die bestehenden Kaufaktionen behandeln. Eine gekaufte Route legt gesperrtes Land nicht frei. Besondere Kartenrechte nur für berechtigte Konten anzeigen.
-- [ ] Ortsblätter und Pläne von Millan, Züri, Coellen, Bryssels, Parii, Landán, den Dreizehn Inseln und Waashton einschließlich Detailansichten prüfen. Beim Schließen zum vorherigen Kartenausschnitt zurückkehren. Kartenfeedback mit tatsächlich markierter Position und Zoomstufe versenden.
-- [ ] Freischaltungen mit der Tabelle unter `/belohnungen` abgleichen. Quellenangaben, alle vorhandenen Orte und weitere Zoomstufen erhalten. Über [den JavaScript-Lebenszyklus](../../resources/js/features/index.js) Karte und Listener beim Seitenwechsel sauber abbauen und neu initialisieren.
+- [x] `/maddraxiversum` nutzt die verfügbare Fläche unter der Kopfleiste. Keine zusätzliche Suche oder Einleitung. Höhe aus dem Layout ableiten, Leaflet nach Größenänderung der Seitenleiste neu vermessen. Menü, Steuerung, Zoom, Feedback und Quellen dürfen sich nicht verdecken.
+- [x] Bestehende Leaflet-Karte mit den echten Kacheln, Zoomstufen, Koordinatenlinks und individuellen Nebelmasken weiterbetreiben. Die Figma-Ausschnitte dienen dem Vergleich. Öffentliche Vorschauen bleiben statisch.
+- [x] Kartensteuerung am Desktop geöffnet, mobil zunächst eingeklappt. Beschriftungen, Ortsarten, Bunker, Hydritenorte, Techno-Gemeinschaften, Matt und Aruula, Transportmittel, Zyklen, [Romanliste und Etappen](../maddraxiversum-reiserouten.md) mit den vorhandenen Einstellungen verbinden.
+- [x] Grundzugang, [Länder](../maddraxiversum-laender.md) und Reisezyklen getrennt über [MaddraxiversumAccess](../../app/Services/MaddraxiversumAccess.php) und die bestehenden Kaufaktionen behandeln. Eine gekaufte Route legt gesperrtes Land nicht frei. Besondere Kartenrechte nur für berechtigte Konten anzeigen.
+- [x] Ortsblätter und Pläne von Millan, Züri, Coellen, Bryssels, Parii, Landán, den Dreizehn Inseln und Waashton einschließlich Detailansichten prüfen. Beim Schließen zum vorherigen Kartenausschnitt zurückkehren. Kartenfeedback mit tatsächlich markierter Position und Zoomstufe versenden.
+- [x] Freischaltungen mit der Tabelle unter `/belohnungen` abgleichen. Quellenangaben, alle vorhandenen Orte und weitere Zoomstufen erhalten. Über [den JavaScript-Lebenszyklus](../../resources/js/features/index.js) Karte und Listener beim Seitenwechsel sauber abbauen und neu initialisieren.
 
 **Abnahmepfad** — Mit Testguthaben Sveedi freischalten, über Kalskroona oder den Schriftzug zu den [Dreizehn Inseln](../maddraxiversum-inseln.md) wechseln, Königsfestung und Schnittansicht öffnen, zurück zur Karte. Danach einen Zyklus unabhängig erwerben. Mit zu wenig Guthaben, nach Neuladen und als anderes Mitglied gegenprüfen.
+
+### Gemeinsame Prüfung der Etappen 5 und 6
+
+- [Startseite](../../tests/e2e/homepage.spec.js), [Mitgliederliste](../../tests/e2e/mitglieder.spec.js) und [Kartenabläufe](../../tests/e2e/feature-lifecycle.spec.js) verwenden die echte Anwendung mit synthetischen Testkonten. Der Browser prüft unter anderem die Tastaturpause, die Kartenhöhe beim Umschalten der Navigation und die Rückkehr über den Browserverlauf.
+- Bei 1440 × 900 und 390 × 844 sowie 320 Pixel Breite wurden die wichtigsten Einstiege mit echten Komponenten verglichen. MAPDRAX füllt bei einer 65 Pixel hohen Kopfleiste auf dem Desktop 835 und auf dem Telefon 779 Pixel Höhe. Unter 780 Pixel **Kartenbreite** startet die Steuerung eingeklappt. Eine fehlgeschlagene Routenabfrage macht den erneuten Versuch direkt erreichbar.
+- Die Umsetzung benötigt keine Datenbankmigration. Das gemeinsame Stylesheet wächst durch die Bereichsstile und die Jahresanimation auf 67.075 Byte nach gzip-Komprimierung. Die zwölf Motive liegen lokal als WebP vor. Die Kartenstile werden mit dem Leaflet-Modul geladen.
+- Im lokalen Chromium-Test sank die Ladezeit der Mitgliederliste mit 60 Testmitgliedern und Verwaltungsrechten von 23 auf 2,6 Sekunden bis zum Ereignis `DOMContentLoaded`. Das ist eine Einzelmessung im Testcontainer. Das Nachladen und die Suche über alle Ergebnisse sind zusätzlich durch [Livewire-Tests](../../tests/Feature/MitgliederIndexLivewireTest.php) abgesichert.
+- Der Produktionsbuild, die Größenprüfung, Pint, Rector, PHPStan, der PHP-8.6-Check der kompilierten Ansichten und alle 865 Vitest-Tests einschließlich Abdeckungsvergleich bestanden. Für die acht oben genannten Ortspläne liefen die Browserprüfungen mit lokalen Kacheln.
+- Vor der Freigabe bleiben die Bedienung auf einem echten Telefon mit geöffneter Tastatur und die gemeinsame Sichtprüfung der Ergebnisse in Figma und auf der Testinstanz offen.
 
 ## 7 · Verwaltung, Rollen und Teams
 
@@ -234,9 +251,9 @@ Die Beispiele setzen den eingerichteten [Entwicklungs- und Teststack](../../READ
 
 ~~~powershell
 npm run build
-npm run docker:dev:test:php -- --filter='HomePage|HomeStatistics|MitgliedWerden|MitgliedschaftController|CustomEmailVerification|UxNavigation|NavigationSearch|Dashboard|MitgliederIndex|Maddraxiversum'
-npm run test:vitest -- tests/Vitest/ux.test.js tests/Vitest/theme-bootstrap.test.js tests/Vitest/dashboard-accessibility.test.js tests/Vitest/maddraxiversum
-npm run test:e2e:docker -- tests/e2e/homepage.spec.js tests/e2e/mitglied-werden.spec.js tests/e2e/mitglied-werden-form.spec.js tests/e2e/navigation-search.spec.js tests/e2e/dashboard.spec.js --project=chromium
+npm run docker:dev:test:php -- --filter='HomePage|HomeStatistics|MitgliedWerden|MitgliedschaftController|CustomEmailVerification|UxNavigation|NavigationSearch|Dashboard|MitgliederIndex|BelohnungenIndex|TodoLivewire|RezensionLivewire|HoerbuchLivewire|Statistik|Maddraxiversum'
+npm run test:vitest -- tests/Vitest/ux.test.js tests/Vitest/theme-bootstrap.test.js tests/Vitest/dashboard-accessibility.test.js tests/Vitest/mitglieder-accessibility.test.js tests/Vitest/statistik.test.js tests/Vitest/maddraxiversum
+npm run test:e2e:docker -- tests/e2e/homepage.spec.js tests/e2e/mitglieder.spec.js tests/e2e/mitglied-werden.spec.js tests/e2e/mitglied-werden-form.spec.js tests/e2e/navigation-search.spec.js tests/e2e/dashboard.spec.js --project=chromium
 npm run test:e2e:docker -- tests/e2e/ux-pages.spec.js tests/e2e/ux-roles.spec.js tests/e2e/ux-workflows.spec.js tests/e2e/feature-lifecycle.spec.js --project=chromium
 ~~~
 

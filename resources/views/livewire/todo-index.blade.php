@@ -25,7 +25,7 @@
         <x-ui.page-header
             eyebrow="Mitgliederbereich"
             title="Challenges & Baxx"
-            description="Behalte deine Fortschritte, offene Vereinsaufgaben und die wichtigsten Baxx-Signale in einer gemeinsamen Arbeitsfläche im Blick."
+            description="Wähle eine Aufgabe oder arbeite an deinen angenommenen Challenges weiter."
         >
             <x-slot:actions>
                 <div class="flex flex-col gap-3 lg:items-end">
@@ -43,270 +43,288 @@
                 </div>
             </x-slot:actions>
         </x-ui.page-header>
-        <livewire:maddraxikon-streak-panel />
-
-        <x-ui.panel
-            eyebrow="Arbeitsmodus"
-            title="Challenges filtern"
-            description="Wechsle zwischen deinen eigenen Aufgaben, offenen Challenges und dem Verifizierungsstapel. Der Statushinweis passt sich direkt an deine Auswahl an."
-        >
-            <div class="space-y-4">
-                <p role="status" aria-live="polite" class="text-sm leading-relaxed text-base-content/72" data-todo-filter-status x-text="messages[filter] ?? messages.all">
-                    {{ $todoFilterMessages[$filter] ?? $todoFilterMessages['all'] }}
-                </p>
-
-                <details class="group" data-todo-filter-details x-bind:open="filterPanelOpen">
-                    <summary data-todo-filter-summary x-on:click.prevent="filterPanelOpen = !filterPanelOpen" x-bind:aria-expanded="filterPanelOpen.toString()" class="inline-flex cursor-pointer items-center gap-2 rounded-full border border-primary/25 bg-base-100 px-4 py-2 text-sm font-semibold text-primary shadow-sm transition hover:border-primary/45 hover:bg-primary hover:text-primary-content focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
-                        <x-icon name="o-funnel" class="h-4 w-4" />
-                        <span class="group-open:hidden">Filter anzeigen</span>
-                        <span class="hidden group-open:inline">Filter ausblenden</span>
-                    </summary>
-
-                    <div class="mt-5 border-t border-base-content/10 pt-5">
-                        <nav class="flex flex-wrap gap-2" aria-label="Challenges filtern">
-                            <button wire:click="$set('filter', 'all')"
-                                class="btn {{ $filter === 'all' ? 'btn-primary font-semibold border border-primary' : 'btn-ghost font-semibold border border-primary/20 text-primary' }}"
-                                @if($filter === 'all') aria-current="page" @endif
-                            >Alle</button>
-                            <button wire:click="$set('filter', 'assigned')"
-                                class="btn {{ $filter === 'assigned' ? 'btn-primary font-semibold border border-primary' : 'btn-ghost font-semibold border border-base-content/20' }}"
-                                @if($filter === 'assigned') aria-current="page" @endif
-                            >Eigene Challenges</button>
-                            <button wire:click="$set('filter', 'open')"
-                                class="btn {{ $filter === 'open' ? 'btn-primary font-semibold border border-primary' : 'btn-ghost font-semibold border border-base-content/20' }}"
-                                @if($filter === 'open') aria-current="page" @endif
-                            >Offene Challenges</button>
-                            @if($this->canVerifyTodos)
-                                <button wire:click="$set('filter', 'pending')"
-                                    class="btn {{ $filter === 'pending' ? 'btn-primary font-semibold border border-primary' : 'btn-ghost font-semibold border border-base-content/20' }}"
-                                    @if($filter === 'pending') aria-current="page" @endif
-                                >Zu verifizieren</button>
-                            @endif
-                        </nav>
+        <div class="mx-columns-internal mx-challenges">
+            <aside class="mx-stack-internal" aria-label="Dein Konto">
+                <section class="mx-sheet">
+                    <h2>Baxx-Guthaben</h2>
+                    <div class="grid grid-cols-2 gap-3">
+                        <div>
+                            <strong class="mx-value">{{ app(\App\Services\RewardService::class)->getWalletState(auth()->user())['availableBaxx'] ?? '–' }}</strong>
+                            Verfügbar
+                        </div>
+                        <div><strong class="mx-value">{{ $dashboard['user_rank'] ?? '–' }}</strong>Rang im Verein</div>
                     </div>
-                </details>
+                    <a class="mx-row-link" href="{{ route('rewards.index') }}#bilanz" wire:navigate>Zur Bilanz</a>
+                    <a class="mx-row-link" href="{{ route('rewards.index') }}" wire:navigate>Belohnungen ansehen</a>
+                </section>
+                <livewire:maddraxikon-streak-panel />
+            </aside>
+            <div class="mx-stack-internal">
+
+                <x-ui.panel
+                    eyebrow="Arbeitsmodus"
+                    title="Challenges filtern"
+                    description="Zeige eigene Aufgaben, offene Challenges oder ausstehende Prüfungen."
+                >
+                    <div class="space-y-4">
+                        <p role="status" aria-live="polite" class="text-sm leading-relaxed text-base-content/72" data-todo-filter-status x-text="messages[filter] ?? messages.all">
+                            {{ $todoFilterMessages[$filter] ?? $todoFilterMessages['all'] }}
+                        </p>
+
+                        <details class="group" data-todo-filter-details x-bind:open="filterPanelOpen">
+                            <summary data-todo-filter-summary x-on:click.prevent="filterPanelOpen = !filterPanelOpen" x-bind:aria-expanded="filterPanelOpen.toString()" class="inline-flex cursor-pointer items-center gap-2 rounded-full border border-primary/25 bg-base-100 px-4 py-2 text-sm font-semibold text-primary shadow-sm transition hover:border-primary/45 hover:bg-primary hover:text-primary-content focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+                                <x-icon name="o-funnel" class="h-4 w-4" />
+                                <span class="group-open:hidden">Filter anzeigen</span>
+                                <span class="hidden group-open:inline">Filter ausblenden</span>
+                            </summary>
+
+                            <div class="mt-5 border-t border-base-content/10 pt-5">
+                                <nav class="flex flex-wrap gap-2" aria-label="Challenges filtern">
+                                    <button wire:click="$set('filter', 'all')"
+                                        class="btn {{ $filter === 'all' ? 'btn-primary font-semibold border border-primary' : 'btn-ghost font-semibold border border-primary/20 text-primary' }}"
+                                        @if($filter === 'all') aria-current="page" @endif
+                                    >Alle</button>
+                                    <button wire:click="$set('filter', 'assigned')"
+                                        class="btn {{ $filter === 'assigned' ? 'btn-primary font-semibold border border-primary' : 'btn-ghost font-semibold border border-base-content/20' }}"
+                                        @if($filter === 'assigned') aria-current="page" @endif
+                                    >Eigene Challenges</button>
+                                    <button wire:click="$set('filter', 'open')"
+                                        class="btn {{ $filter === 'open' ? 'btn-primary font-semibold border border-primary' : 'btn-ghost font-semibold border border-base-content/20' }}"
+                                        @if($filter === 'open') aria-current="page" @endif
+                                    >Offene Challenges</button>
+                                    @if($this->canVerifyTodos)
+                                        <button wire:click="$set('filter', 'pending')"
+                                            class="btn {{ $filter === 'pending' ? 'btn-primary font-semibold border border-primary' : 'btn-ghost font-semibold border border-base-content/20' }}"
+                                            @if($filter === 'pending') aria-current="page" @endif
+                                        >Zu verifizieren</button>
+                                    @endif
+                                </nav>
+                            </div>
+                        </details>
+                    </div>
+                </x-ui.panel>
+
+                @if($this->canVerifyTodos && $pendingCount > 0 && in_array($filter, ['all', 'pending']))
+                    <x-ui.panel
+                        x-show="filter === 'all' || filter === 'pending'"
+                        x-cloak
+                    >
+                        <x-slot:header>
+                            <div class="space-y-2">
+                                <h2 id="todo-pending-heading" class="font-display text-2xl font-semibold tracking-tight text-base-content">Zu verifizierende Challenges</h2>
+                                <p class="max-w-3xl text-sm leading-relaxed text-base-content/72">Hier warten abgeschlossene Aufgaben auf die finale Prüfung und Baxx-Gutschrift.</p>
+                            </div>
+                        </x-slot:header>
+
+                        <div class="overflow-hidden rounded-xl border border-base-content/10 bg-base-100/80">
+                            <div class="overflow-x-auto">
+                                <table class="table">
+                                    <thead>
+                                        <tr>
+                                            <th>Titel</th>
+                                            <th>Bearbeitet von</th>
+                                            <th>Erledigt am</th>
+                                            <th>Baxx</th>
+                                            <th class="text-center">Aktion</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        @foreach($this->completedTodos->where('status', TodoStatus::Completed) as $todo)
+                                            <tr wire:key="pending-{{ $todo->id }}">
+                                                <td class="font-medium text-base-content">{{ $todo->title }}</td>
+                                                <td><a href="{{ route('profile.view', $todo->assignee->id) }}" wire:navigate class="text-primary hover:underline">{{ $todo->assignee->name }}</a></td>
+                                                <td>{{ $todo->completed_at?->format('d.m.Y H:i') ?? 'Nicht hinterlegt' }}</td>
+                                                <td><span class="badge badge-outline rounded-full">{{ $todo->points }} Baxx</span></td>
+                                                <td class="text-center">
+                                                    <div class="flex flex-wrap justify-center gap-1">
+                                                        <x-button label="Details" link="{{ route('todos.show', $todo) }}" wire:navigate class="btn-ghost btn-sm" />
+                                                        @if($todo->created_by === Auth::id())
+                                                            <x-button label="Bearbeiten" link="{{ route('todos.edit', $todo) }}" wire:navigate class="btn-info btn-sm" />
+                                                        @endif
+                                                        <x-button label="Abschluss bestätigen und Baxx vergeben" wire:click="verify({{ $todo->id }})" class="btn-success btn-sm" spinner="verify({{ $todo->id }})" wire:loading.attr="disabled" wire:target="verify({{ $todo->id }})" />
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                        @endforeach
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </x-ui.panel>
+                @endif
+
+                @if($inProgressCount > 0 && $filter === 'all')
+                    <x-ui.panel
+                        x-show="filter === 'all'"
+                        x-cloak
+                    >
+                        <x-slot:header>
+                            <div class="space-y-2">
+                                <h2 id="todo-progress-heading" class="font-display text-2xl font-semibold tracking-tight text-base-content">In Bearbeitung befindliche Challenges</h2>
+                                <p class="max-w-3xl text-sm leading-relaxed text-base-content/72">Diese Aufgaben sind bereits übernommen und geben dir einen schnellen Überblick über laufende Vereinsarbeit.</p>
+                            </div>
+                        </x-slot:header>
+
+                        <div class="overflow-hidden rounded-xl border border-base-content/10 bg-base-100/80">
+                            <div class="overflow-x-auto">
+                                <table class="table">
+                                    <thead>
+                                        <tr>
+                                            <th>Titel</th>
+                                            <th>Kategorie</th>
+                                            <th>Bearbeitet von</th>
+                                            <th>Baxx</th>
+                                            <th class="text-center">Aktion</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        @foreach($this->inProgressTodos as $todo)
+                                            <tr wire:key="progress-{{ $todo->id }}">
+                                                <td class="font-medium text-base-content">{{ $todo->title }}</td>
+                                                <td>{{ $todo->category ? $todo->category->name : '-' }}</td>
+                                                <td><a href="{{ route('profile.view', $todo->assignee->id) }}" wire:navigate class="text-primary hover:underline">{{ $todo->assignee->name }}</a></td>
+                                                <td><span class="badge badge-outline rounded-full">{{ $todo->points }} Baxx</span></td>
+                                                <td class="text-center">
+                                                    <div class="flex flex-wrap justify-center gap-1">
+                                                        <x-button label="Details" link="{{ route('todos.show', $todo) }}" wire:navigate class="btn-ghost btn-sm" />
+                                                        @if($todo->created_by === Auth::id())
+                                                            <x-button label="Bearbeiten" link="{{ route('todos.edit', $todo) }}" wire:navigate class="btn-info btn-sm" />
+                                                        @endif
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                        @endforeach
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </x-ui.panel>
+                @endif
+
+                @if(in_array($filter, ['all', 'assigned']))
+                    <x-ui.panel
+                        x-show="filter === 'all' || filter === 'assigned'"
+                        x-cloak
+                        data-todo-section="assigned"
+                    >
+                        <x-slot:header>
+                            <div class="space-y-2">
+                                <h2 id="todo-assigned-heading" class="font-display text-2xl font-semibold tracking-tight text-base-content">Deine Challenges</h2>
+                                <p class="max-w-3xl text-sm leading-relaxed text-base-content/72">Alles, was du gerade bearbeitest, bereits abgeschlossen hast oder zur Verifizierung vorbereitet ist.</p>
+                            </div>
+                        </x-slot:header>
+
+                        @if($this->assignedTodos->isEmpty())
+                            <div class="rounded-xl border border-dashed border-base-content/15 bg-base-100/65 px-5 py-6 text-sm leading-relaxed text-base-content/68">
+                                Du hast aktuell keine übernommenen Challenges.
+                            </div>
+                        @else
+                            <div class="overflow-hidden rounded-xl border border-base-content/10 bg-base-100/80">
+                                <div class="overflow-x-auto">
+                                    <table class="table">
+                                        <thead>
+                                            <tr>
+                                                <th>Titel</th>
+                                                <th>Status</th>
+                                                <th>Baxx</th>
+                                                <th class="text-center">Aktion</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            @foreach($this->assignedTodos as $todo)
+                                                <tr wire:key="assigned-{{ $todo->id }}">
+                                                    <td class="font-medium text-base-content">{{ $todo->title }}</td>
+                                                    <td>
+                                                        @if($todo->status->value === 'assigned')
+                                                            <x-badge value="In Bearbeitung" class="badge-info" icon="o-arrow-path" />
+                                                        @elseif($todo->status->value === 'completed')
+                                                            <x-badge value="Wartet auf Verifizierung" class="badge-warning" icon="o-eye" />
+                                                        @elseif($todo->status->value === 'verified')
+                                                            <x-badge value="Verifiziert" class="badge-success" icon="o-check-circle" />
+                                                        @endif
+                                                    </td>
+                                                    <td><span class="badge badge-outline rounded-full">{{ $todo->points }} Baxx</span></td>
+                                                    <td class="text-center">
+                                                        <div class="flex flex-wrap justify-center gap-1">
+                                                            <x-button label="Details" link="{{ route('todos.show', $todo) }}" wire:navigate class="btn-ghost btn-sm" />
+                                                            @if($todo->created_by === Auth::id())
+                                                                <x-button label="Bearbeiten" link="{{ route('todos.edit', $todo) }}" wire:navigate class="btn-info btn-sm" />
+                                                            @endif
+                                                            @if($todo->status->value === 'assigned')
+                                                                <x-button label="Als erledigt markieren" wire:click="complete({{ $todo->id }})" class="btn-success btn-sm" wire:loading.attr="disabled" wire:target="complete({{ $todo->id }})" />
+                                                                <x-button label="Übernahme zurückgeben" wire:click="release({{ $todo->id }})" class="btn-ghost btn-sm" wire:loading.attr="disabled" wire:target="release({{ $todo->id }})" />
+                                                            @endif
+                                                        </div>
+                                                    </td>
+                                                </tr>
+                                            @endforeach
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        @endif
+                    </x-ui.panel>
+                @endif
+
+                @if(in_array($filter, ['all', 'open']))
+                    <x-ui.panel
+                        x-show="filter === 'all' || filter === 'open'"
+                        x-cloak
+                        data-todo-section="open"
+                    >
+                        <x-slot:header>
+                            <div class="space-y-2">
+                                <h2 id="todo-open-heading" class="font-display text-2xl font-semibold tracking-tight text-base-content">Offene Challenges</h2>
+                                <p class="max-w-3xl text-sm leading-relaxed text-base-content/72">Alle aktuell verfügbaren Aufgaben, die noch übernommen werden können.</p>
+                            </div>
+                        </x-slot:header>
+
+                        @if($this->unassignedTodos->isEmpty())
+                            <div class="rounded-xl border border-dashed border-base-content/15 bg-base-100/65 px-5 py-6 text-sm leading-relaxed text-base-content/68">
+                                Es sind aktuell keine offenen Challenges verfügbar.
+                            </div>
+                        @else
+                            <div class="overflow-hidden rounded-xl border border-base-content/10 bg-base-100/80">
+                                <div class="overflow-x-auto">
+                                    <table class="table">
+                                        <thead>
+                                            <tr>
+                                                <th>Titel</th>
+                                                <th>Kategorie</th>
+                                                <th>Erstellt von</th>
+                                                <th>Baxx</th>
+                                                <th class="text-center">Aktion</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            @foreach($this->unassignedTodos as $todo)
+                                                <tr wire:key="open-{{ $todo->id }}">
+                                                    <td class="font-medium text-base-content">{{ $todo->title }}</td>
+                                                    <td>{{ $todo->category ? $todo->category->name : '-' }}</td>
+                                                    <td><a href="{{ route('profile.view', $todo->creator->id) }}" wire:navigate class="text-primary hover:underline">{{ $todo->creator->name }}</a></td>
+                                                    <td><span class="badge badge-outline rounded-full">{{ $todo->points }} Baxx</span></td>
+                                                    <td class="text-center">
+                                                        <div class="flex flex-wrap justify-center gap-1">
+                                                            <x-button label="Details" link="{{ route('todos.show', $todo) }}" wire:navigate class="btn-ghost btn-sm" />
+                                                            @if($todo->created_by === Auth::id())
+                                                                <x-button label="Bearbeiten" link="{{ route('todos.edit', $todo) }}" wire:navigate class="btn-info btn-sm" />
+                                                            @endif
+                                                            <x-button label="Übernehmen" wire:click="assign({{ $todo->id }})" class="btn-info btn-sm" wire:loading.attr="disabled" wire:target="assign({{ $todo->id }})" />
+                                                        </div>
+                                                    </td>
+                                                </tr>
+                                            @endforeach
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        @endif
+                    </x-ui.panel>
+                @endif
             </div>
-        </x-ui.panel>
+        </div>
 
-        @if($this->canVerifyTodos && $pendingCount > 0 && in_array($filter, ['all', 'pending']))
-            <x-ui.panel
-                x-show="filter === 'all' || filter === 'pending'"
-                x-cloak
-            >
-                <x-slot:header>
-                    <div class="space-y-2">
-                        <h2 id="todo-pending-heading" class="font-display text-2xl font-semibold tracking-tight text-base-content">Zu verifizierende Challenges</h2>
-                        <p class="max-w-3xl text-sm leading-relaxed text-base-content/72">Hier warten abgeschlossene Aufgaben auf die finale Prüfung und Baxx-Gutschrift.</p>
-                    </div>
-                </x-slot:header>
-
-                <div class="overflow-hidden rounded-xl border border-base-content/10 bg-base-100/80">
-                    <div class="overflow-x-auto">
-                        <table class="table">
-                            <thead>
-                                <tr>
-                                    <th>Titel</th>
-                                    <th>Bearbeitet von</th>
-                                    <th>Erledigt am</th>
-                                    <th>Baxx</th>
-                                    <th class="text-center">Aktion</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                @foreach($this->completedTodos->where('status', TodoStatus::Completed) as $todo)
-                                    <tr wire:key="pending-{{ $todo->id }}">
-                                        <td class="font-medium text-base-content">{{ $todo->title }}</td>
-                                        <td><a href="{{ route('profile.view', $todo->assignee->id) }}" wire:navigate class="text-primary hover:underline">{{ $todo->assignee->name }}</a></td>
-                                        <td>{{ $todo->completed_at?->format('d.m.Y H:i') ?? 'Nicht hinterlegt' }}</td>
-                                        <td><span class="badge badge-outline rounded-full">{{ $todo->points }} Baxx</span></td>
-                                        <td class="text-center">
-                                            <div class="flex flex-wrap justify-center gap-1">
-                                                <x-button label="Details" link="{{ route('todos.show', $todo) }}" wire:navigate class="btn-ghost btn-sm" />
-                                                @if($todo->created_by === Auth::id())
-                                                    <x-button label="Bearbeiten" link="{{ route('todos.edit', $todo) }}" wire:navigate class="btn-info btn-sm" />
-                                                @endif
-                                                <x-button label="Abschluss bestätigen und Baxx vergeben" wire:click="verify({{ $todo->id }})" class="btn-success btn-sm" spinner="verify({{ $todo->id }})" wire:loading.attr="disabled" wire:target="verify({{ $todo->id }})" />
-                                            </div>
-                                        </td>
-                                    </tr>
-                                @endforeach
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
-            </x-ui.panel>
-        @endif
-
-        @if($inProgressCount > 0 && $filter === 'all')
-            <x-ui.panel
-                x-show="filter === 'all'"
-                x-cloak
-            >
-                <x-slot:header>
-                    <div class="space-y-2">
-                        <h2 id="todo-progress-heading" class="font-display text-2xl font-semibold tracking-tight text-base-content">In Bearbeitung befindliche Challenges</h2>
-                        <p class="max-w-3xl text-sm leading-relaxed text-base-content/72">Diese Aufgaben sind bereits übernommen und geben dir einen schnellen Überblick über laufende Vereinsarbeit.</p>
-                    </div>
-                </x-slot:header>
-
-                <div class="overflow-hidden rounded-xl border border-base-content/10 bg-base-100/80">
-                    <div class="overflow-x-auto">
-                        <table class="table">
-                            <thead>
-                                <tr>
-                                    <th>Titel</th>
-                                    <th>Kategorie</th>
-                                    <th>Bearbeitet von</th>
-                                    <th>Baxx</th>
-                                    <th class="text-center">Aktion</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                @foreach($this->inProgressTodos as $todo)
-                                    <tr wire:key="progress-{{ $todo->id }}">
-                                        <td class="font-medium text-base-content">{{ $todo->title }}</td>
-                                        <td>{{ $todo->category ? $todo->category->name : '-' }}</td>
-                                        <td><a href="{{ route('profile.view', $todo->assignee->id) }}" wire:navigate class="text-primary hover:underline">{{ $todo->assignee->name }}</a></td>
-                                        <td><span class="badge badge-outline rounded-full">{{ $todo->points }} Baxx</span></td>
-                                        <td class="text-center">
-                                            <div class="flex flex-wrap justify-center gap-1">
-                                                <x-button label="Details" link="{{ route('todos.show', $todo) }}" wire:navigate class="btn-ghost btn-sm" />
-                                                @if($todo->created_by === Auth::id())
-                                                    <x-button label="Bearbeiten" link="{{ route('todos.edit', $todo) }}" wire:navigate class="btn-info btn-sm" />
-                                                @endif
-                                            </div>
-                                        </td>
-                                    </tr>
-                                @endforeach
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
-            </x-ui.panel>
-        @endif
-
-        @if(in_array($filter, ['all', 'assigned']))
-            <x-ui.panel
-                x-show="filter === 'all' || filter === 'assigned'"
-                x-cloak
-                data-todo-section="assigned"
-            >
-                <x-slot:header>
-                    <div class="space-y-2">
-                        <h2 id="todo-assigned-heading" class="font-display text-2xl font-semibold tracking-tight text-base-content">Deine Challenges</h2>
-                        <p class="max-w-3xl text-sm leading-relaxed text-base-content/72">Alles, was du gerade bearbeitest, bereits abgeschlossen hast oder zur Verifizierung vorbereitet ist.</p>
-                    </div>
-                </x-slot:header>
-
-                @if($this->assignedTodos->isEmpty())
-                    <div class="rounded-xl border border-dashed border-base-content/15 bg-base-100/65 px-5 py-6 text-sm leading-relaxed text-base-content/68">
-                        Du hast aktuell keine übernommenen Challenges.
-                    </div>
-                @else
-                    <div class="overflow-hidden rounded-xl border border-base-content/10 bg-base-100/80">
-                        <div class="overflow-x-auto">
-                            <table class="table">
-                                <thead>
-                                    <tr>
-                                        <th>Titel</th>
-                                        <th>Status</th>
-                                        <th>Baxx</th>
-                                        <th class="text-center">Aktion</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    @foreach($this->assignedTodos as $todo)
-                                        <tr wire:key="assigned-{{ $todo->id }}">
-                                            <td class="font-medium text-base-content">{{ $todo->title }}</td>
-                                            <td>
-                                                @if($todo->status->value === 'assigned')
-                                                    <x-badge value="In Bearbeitung" class="badge-info" icon="o-arrow-path" />
-                                                @elseif($todo->status->value === 'completed')
-                                                    <x-badge value="Wartet auf Verifizierung" class="badge-warning" icon="o-eye" />
-                                                @elseif($todo->status->value === 'verified')
-                                                    <x-badge value="Verifiziert" class="badge-success" icon="o-check-circle" />
-                                                @endif
-                                            </td>
-                                            <td><span class="badge badge-outline rounded-full">{{ $todo->points }} Baxx</span></td>
-                                            <td class="text-center">
-                                                <div class="flex flex-wrap justify-center gap-1">
-                                                    <x-button label="Details" link="{{ route('todos.show', $todo) }}" wire:navigate class="btn-ghost btn-sm" />
-                                                    @if($todo->created_by === Auth::id())
-                                                        <x-button label="Bearbeiten" link="{{ route('todos.edit', $todo) }}" wire:navigate class="btn-info btn-sm" />
-                                                    @endif
-                                                    @if($todo->status->value === 'assigned')
-                                                        <x-button label="Als erledigt markieren" wire:click="complete({{ $todo->id }})" class="btn-success btn-sm" wire:loading.attr="disabled" wire:target="complete({{ $todo->id }})" />
-                                                        <x-button label="Übernahme zurückgeben" wire:click="release({{ $todo->id }})" class="btn-ghost btn-sm" wire:loading.attr="disabled" wire:target="release({{ $todo->id }})" />
-                                                    @endif
-                                                </div>
-                                            </td>
-                                        </tr>
-                                    @endforeach
-                                </tbody>
-                            </table>
-                        </div>
-                    </div>
-                @endif
-            </x-ui.panel>
-        @endif
-
-        @if(in_array($filter, ['all', 'open']))
-            <x-ui.panel
-                x-show="filter === 'all' || filter === 'open'"
-                x-cloak
-                data-todo-section="open"
-            >
-                <x-slot:header>
-                    <div class="space-y-2">
-                        <h2 id="todo-open-heading" class="font-display text-2xl font-semibold tracking-tight text-base-content">Offene Challenges</h2>
-                        <p class="max-w-3xl text-sm leading-relaxed text-base-content/72">Alle aktuell verfügbaren Aufgaben, die noch übernommen werden können.</p>
-                    </div>
-                </x-slot:header>
-
-                @if($this->unassignedTodos->isEmpty())
-                    <div class="rounded-xl border border-dashed border-base-content/15 bg-base-100/65 px-5 py-6 text-sm leading-relaxed text-base-content/68">
-                        Es sind aktuell keine offenen Challenges verfügbar.
-                    </div>
-                @else
-                    <div class="overflow-hidden rounded-xl border border-base-content/10 bg-base-100/80">
-                        <div class="overflow-x-auto">
-                            <table class="table">
-                                <thead>
-                                    <tr>
-                                        <th>Titel</th>
-                                        <th>Kategorie</th>
-                                        <th>Erstellt von</th>
-                                        <th>Baxx</th>
-                                        <th class="text-center">Aktion</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    @foreach($this->unassignedTodos as $todo)
-                                        <tr wire:key="open-{{ $todo->id }}">
-                                            <td class="font-medium text-base-content">{{ $todo->title }}</td>
-                                            <td>{{ $todo->category ? $todo->category->name : '-' }}</td>
-                                            <td><a href="{{ route('profile.view', $todo->creator->id) }}" wire:navigate class="text-primary hover:underline">{{ $todo->creator->name }}</a></td>
-                                            <td><span class="badge badge-outline rounded-full">{{ $todo->points }} Baxx</span></td>
-                                            <td class="text-center">
-                                                <div class="flex flex-wrap justify-center gap-1">
-                                                    <x-button label="Details" link="{{ route('todos.show', $todo) }}" wire:navigate class="btn-ghost btn-sm" />
-                                                    @if($todo->created_by === Auth::id())
-                                                        <x-button label="Bearbeiten" link="{{ route('todos.edit', $todo) }}" wire:navigate class="btn-info btn-sm" />
-                                                    @endif
-                                                    <x-button label="Übernehmen" wire:click="assign({{ $todo->id }})" class="btn-info btn-sm" wire:loading.attr="disabled" wire:target="assign({{ $todo->id }})" />
-                                                </div>
-                                            </td>
-                                        </tr>
-                                    @endforeach
-                                </tbody>
-                            </table>
-                        </div>
-                    </div>
-                @endif
-            </x-ui.panel>
-        @endif
-
-        <x-ui.panel>
+        <x-ui.panel class="mt-6">
             <x-slot:header>
                 <div class="space-y-2">
                     <h2 id="todo-dashboard-heading" class="font-display text-2xl font-semibold tracking-tight text-base-content">Vereins-Dashboard</h2>

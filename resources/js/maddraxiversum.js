@@ -1,6 +1,7 @@
 import L from 'leaflet';
 import { MarkerClusterGroup } from 'leaflet.markercluster';
 import 'leaflet/dist/leaflet.css';
+import '../css/mapdrax.css';
 import 'leaflet.markercluster/dist/MarkerCluster.Default.css';
 import http from './http/client';
 import { mountCountryOffers, purchaseViewport } from './maddraxiversum-countries';
@@ -134,6 +135,17 @@ export function mountMaddraxiversum(root, { signal: parentSignal } = {}) {
     if (initial) map.setView([initial.lat, initial.lng], initialZoom, { animate: false });
     else map.fitBounds(startBounds, { padding: [10, 16] });
     map.attributionControl.setPosition('bottomleft');
+
+    // Der Drawer ändert die Kartenbreite auch ohne ein resize-Ereignis am Fenster.
+    if (typeof ResizeObserver !== 'undefined') {
+        const observer = new ResizeObserver(() => {
+            if (!signal.aborted && root.clientWidth && root.clientHeight) {
+                map.invalidateSize({ animate: false, debounceMoveend: true });
+            }
+        });
+        observer.observe(root);
+        signal.addEventListener('abort', () => observer.disconnect(), { once: true });
+    }
 
     // Den Startausschnitt vor der ersten Kachelanfrage festlegen.
     const cityToggle = root.parentElement.querySelector('[data-maddraxiversum-cities]');

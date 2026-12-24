@@ -3,14 +3,14 @@
 <div x-data="coverRatingSession">
     <x-member-page class="max-w-6xl space-y-5 sm:space-y-6">
         <section
-            class="relative overflow-hidden rounded-2xl border border-base-content/10 bg-base-100/90 px-5 py-5 shadow-lg shadow-base-content/5 backdrop-blur sm:px-7 sm:py-6"
+            class="omxfc-page-header"
             data-testid="cover-rating-header"
         >
-            <div class="absolute inset-x-0 top-0 h-1 bg-primary"></div>
+            <div class="omxfc-header-line"></div>
 
             <div class="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
                 <div class="max-w-3xl space-y-2">
-                    <p class="text-[0.68rem] font-semibold uppercase tracking-[0.26em] text-base-content/75">Community</p>
+                    <p class="omxfc-header-eyebrow">Lesen und Entdecken</p>
                     <h1 class="font-display text-3xl font-semibold tracking-tight text-base-content sm:text-4xl">Cover-Bewertungen</h1>
                     <p class="text-sm leading-relaxed text-base-content/70 sm:text-base">
                         Wähle eine Serie und bewerte die Cover anschließend ungestört im Vollbildmodus.

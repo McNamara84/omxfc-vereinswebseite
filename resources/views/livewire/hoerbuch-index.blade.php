@@ -2,9 +2,15 @@
     <meta name="robots" content="noindex, nofollow">
 </x-slot:head>
 <div>
-    <x-einschlag.banner title="EARDRAX">
-        Hörbuchfolgen aus dem Maddraxiversum. Entdecke die Produktionen der AG Fanhörbücher und ihre Besetzung.
-    </x-einschlag.banner>
+    @can('access-dashboard')
+        <x-member-page>
+            <x-ui.page-header title="EARDRAX" description="MADDRAX zum Hören. Von Fans gelesen und gemeinsam produziert." />
+        </x-member-page>
+    @else
+        <x-einschlag.banner title="EARDRAX">
+            Hörbuchfolgen aus dem Maddraxiversum. Entdecke die Produktionen der AG Fanhörbücher und ihre Besetzung.
+        </x-einschlag.banner>
+    @endcan
     @guest
         <div class="mx-frame mx-story mx-status-body mx-teasers">
             <section>

@@ -80,6 +80,6 @@ class HoerbuchShow extends Component
     public function render()
     {
         return view('livewire.hoerbuch-show')
-            ->layout('layouts.app', ['title' => $this->episode->title]);
+            ->layout(auth()->user()?->can('access-dashboard') ? 'layouts.member' : 'layouts.app', ['title' => $this->episode->title]);
     }
 }

@@ -153,3 +153,17 @@ test('belohnungen shows prominent review special offer', function (): void {
     ReviewBaxxSpecialOffer::create(['points' => 2, 'every_count' => 1, 'ends_at' => now()->addDay(), 'is_active' => true]);
     $this->get('/belohnungen')->assertOk()->assertSee('Sonderaktion')->assertSee('2 Baxx pro Rezension');
 });
+
+test('the wallet shows its own credits, purchases and refunds and refreshes the header after a purchase', function (): void {
+    $user = $this->actingMemberWithPoints(15);
+    $reward = Reward::factory()->create(['title' => 'Kartenarchiv', 'cost_baxx' => 10]);
+    $component = Livewire::test(BelohnungenIndex::class)
+        ->set('showHistory', true)->assertSee('+15')
+        ->call('purchase', $reward->id, 10)
+        ->assertDispatched('baxx-updated', balance: 5)
+        ->assertDispatched('refresh-navigation-menu')
+        ->assertSee('-10')->assertSee('5 Baxx verfügbar');
+
+    $user->rewardPurchases()->where('reward_id', $reward->id)->update(['refunded_at' => now()]);
+    $component->call('$refresh')->assertSee('Erstattung · Kartenarchiv')->assertSee('+10')->assertSee('15 Baxx verfügbar');
+});

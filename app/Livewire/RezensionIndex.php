@@ -5,7 +5,9 @@ namespace App\Livewire;
 use App\Enums\BookType;
 use App\Enums\Role;
 use App\Models\Book;
+use App\Models\BookCover;
 use App\Models\User;
+use App\Services\CoverRatings\CoverRatingAccessService;
 use App\Services\MaddraxDataService;
 use App\Services\MembersTeamProvider;
 use App\Services\ReviewBaxxService;
@@ -153,7 +155,19 @@ class RezensionIndex extends Component
                 : (int) $cycleBooks->max('roman_number'))
             ->map(fn (Collection $cycleBooks): Collection => $cycleBooks->sortByDesc('roman_number'));
 
+        // Die Cover-Suche hat eigene Rechte. Das Regal verwendet nur freigegebene Bewertungsbilder.
+        $shelf = collect();
+        $canRateCovers = config('cover-ratings.enabled') && app(CoverRatingAccessService::class)->hasMemberRole($user);
+        if ($canRateCovers) {
+            $candidates = $books->sortByDesc('roman_number')->take(24);
+            $covers = BookCover::query()->whereIn('book_id', $candidates->pluck('id'))->get()->keyBy('book_id');
+            $shelf = $candidates->filter(fn (Book $book): bool => $covers->get($book->id)?->isReady() === true)
+                ->take(3)->map(fn (Book $book): array => ['book' => $book, 'cover' => $covers->get($book->id)]);
+        }
+
         return view('livewire.rezension-index', [
+            'shelf' => $shelf,
+            'canRateCovers' => $canRateCovers,
             'booksByCycle' => $booksByCycle,
             'hardcovers' => $hardcovers,
             'missionMars' => $missionMars,

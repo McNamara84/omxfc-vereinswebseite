@@ -197,7 +197,7 @@ class UmfrageVote extends Component
     public function render()
     {
         return view('livewire.umfragen.umfrage-vote')
-            ->layout('layouts.app', [
+            ->layout(auth()->user()?->can('access-dashboard') ? 'layouts.member' : 'layouts.app', [
                 'title' => $this->poll ? $this->poll->menu_label : 'Umfrage',
                 'description' => $this->poll ? Str::limit($this->poll->question, 140) : 'Aktuelle Umfrage',
             ]);

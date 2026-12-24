@@ -19,6 +19,7 @@
         </x-slot:trigger>
 
         <x-mary-menu-item title="Profil" :link="route('profile.show')" icon="o-user" data-tour-key="profile-settings" aria-label="Profil" />
+        <x-mary-menu-item title="Meine Gruppen" :link="route('profile.show').'#arbeitsgruppen'" icon="o-user-group" />
         <x-mary-menu-separator />
         <x-mary-menu-item title="Impressum" :link="route('impressum')" icon="o-information-circle" aria-label="Impressum" />
         <x-mary-menu-item title="Datenschutz" :link="route('datenschutz')" icon="o-shield-check" aria-label="Datenschutz" />

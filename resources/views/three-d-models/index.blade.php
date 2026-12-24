@@ -12,7 +12,7 @@
                         <x-badge value="Baxx-Guthaben wird geprüft" class="badge-warning" icon="o-exclamation-triangle" />
                     @else
                         <span>Verfügbares Baxx-Guthaben</span>
-                        <x-badge :value="$availableBaxx" class="badge-primary" icon="o-currency-dollar" />
+                        <x-badge :value="$availableBaxx" class="badge-primary" icon="o-credit-card" />
                     @endif
                 </div>
 
@@ -63,7 +63,7 @@
                                 <div class="mt-3 flex items-center justify-between">
                                     @if ($model->reward)
                                         <x-badge :value="$model->reward->cost_baxx . ' Baxx'"
-                                            class="{{ $unlocked ? 'badge-success' : 'badge-ghost' }}" icon="o-currency-dollar" />
+                                            class="{{ $unlocked ? 'badge-success' : 'badge-ghost' }}" icon="o-credit-card" />
                                     @else
                                         <x-badge value="Kostenlos" class="badge-success" icon="o-gift" />
                                     @endif

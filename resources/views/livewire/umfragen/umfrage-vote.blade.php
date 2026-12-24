@@ -1,11 +1,18 @@
 <div>
-    <x-einschlag.banner art="termine" :trail="$this->poll?->menu_label" data-testid="page-title" :title="$this->poll?->question ?? 'Keine aktive Umfrage'">
-        @if ($this->poll)
-            {{ $this->poll->visibility->value === 'internal'
-                ? 'Diese Umfrage richtet sich an Vereinsmitglieder.'
-                : 'Diese Umfrage ist öffentlich. Pro IP ist eine Stimme möglich.' }}
-        @endif
-    </x-einschlag.banner>
+    @can('access-dashboard')
+        <x-member-page>
+            <x-ui.page-header data-testid="page-title" :title="$this->poll?->question ?? 'Keine aktive Umfrage'"
+                              :description="$this->poll ? ($this->poll->visibility->value === 'internal' ? 'Diese Umfrage richtet sich an Vereinsmitglieder.' : 'Diese Umfrage ist öffentlich. Pro IP ist eine Stimme möglich.') : null" />
+        </x-member-page>
+    @else
+        <x-einschlag.banner art="termine" :trail="$this->poll?->menu_label" data-testid="page-title" :title="$this->poll?->question ?? 'Keine aktive Umfrage'">
+            @if ($this->poll)
+                {{ $this->poll->visibility->value === 'internal'
+                    ? 'Diese Umfrage richtet sich an Vereinsmitglieder.'
+                    : 'Diese Umfrage ist öffentlich. Pro IP ist eine Stimme möglich.' }}
+            @endif
+        </x-einschlag.banner>
+    @endcan
     <div class="mx-frame mx-story mx-status-body mx-vote">
         <section>
             @if ($statusMessage || ! $canVote)

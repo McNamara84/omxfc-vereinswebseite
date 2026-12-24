@@ -1,19 +1,13 @@
 <x-member-layout :title="$auktion->titel" description="Transparenter Verlauf einer Vereinsauktion mit allen sichtbaren Geboten.">
-    <div class="mx-auto flex max-w-5xl flex-col gap-6 px-4 py-8 sm:px-6 lg:px-8">
-        <div class="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
-            <div class="space-y-2">
-                <p class="text-sm font-semibold uppercase tracking-[0.24em] text-base-content/75">Auktion</p>
-                <h1 class="font-display text-4xl font-semibold tracking-tight text-base-content">{{ $auktion->titel }}</h1>
-                <p class="text-sm text-base-content/70">Status: {{ $auktion->status->label() }}</p>
-            </div>
-
-            <div class="flex flex-wrap gap-3">
+    <x-member-page class="space-y-6">
+        <x-ui.page-header :title="$auktion->titel" :description="$auktion->status->label()">
+            <x-slot:actions>
                 <a href="{{ route('auktionen.index') }}" class="btn btn-ghost">Zur Übersicht</a>
                 @can('manage', App\Models\Auktion::class)
                     <a href="{{ route('admin.auktionen.edit', $auktion) }}" class="btn btn-outline">Verwalten</a>
                 @endcan
-            </div>
-        </div>
+            </x-slot:actions>
+        </x-ui.page-header>
 
         @if (session('success'))
             <x-alert icon="o-check-circle" class="alert-success" dismissible>
@@ -136,5 +130,5 @@
                 </ol>
             @endif
         </section>
-    </div>
+    </x-member-page>
 </x-member-layout>

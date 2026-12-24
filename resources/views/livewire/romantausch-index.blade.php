@@ -40,6 +40,13 @@
     </x-ui.page-header>
 
     <x-ui.error-summary />
+    <nav class="mx-tabs mx-swap-nav" aria-label="Romantausch">
+        @if ($activeSwaps->isNotEmpty())<a href="#treffer">Deine Matches</a>@endif
+        @if (isset($bundles) && $bundles->isNotEmpty())<a href="#stapel">Stapel</a>@endif
+        <a href="#angebote">Angebote</a>
+        <a href="#gesuche">Gesuche</a>
+        <a href="#verlauf">Abgeschlossen</a>
+    </nav>
 
     <x-ui.panel aria-labelledby="swap-process-heading">
         <x-slot:header>
@@ -118,7 +125,7 @@
         </ol>
     </x-ui.panel>
     @if($activeSwaps->isNotEmpty())
-        <x-ui.panel title="Deine Matches" description="Hier siehst du laufende Tauschaktionen mit direktem Kontakt und Abschlussbestätigung.">
+        <x-ui.panel id="treffer" title="Deine Matches" description="Hier siehst du laufende Tauschaktionen mit direktem Kontakt und Abschlussbestätigung.">
             <p class="mb-4 text-base-content">Kontaktiert euch gegenseitig über die angezeigten Mailadressen und bestätigt anschließend den Tausch. Die aktuelle Baxx-Regel steht oben unter „So funktioniert der Tausch“.</p>
             <ul class="space-y-4">
                 @foreach($activeSwaps as $swap)
@@ -149,7 +156,7 @@
 
     {{-- Stapel-Angebote --}}
     @if(isset($bundles) && $bundles->isNotEmpty())
-        <x-ui.panel title="Stapel-Angebote" description="Sammlungen mit mehreren Romanen, inklusive Bereichsangaben, Match-Hinweisen und ausklappbaren Detailansichten.">
+        <x-ui.panel id="stapel" title="Stapel-Angebote" description="Sammlungen mit mehreren Romanen, inklusive Bereichsangaben, Match-Hinweisen und ausklappbaren Detailansichten.">
             <x-slot:actions>
                 <a href="{{ route('romantausch.create-bundle-offer') }}" wire:navigate
                    class="inline-flex items-center px-4 py-2 bg-neutral border border-transparent rounded-md font-semibold text-neutral-content hover:bg-neutral/80">
@@ -248,7 +255,7 @@
     @endif
 
     <!-- Angebote -->
-    <x-ui.panel title="Einzelne Angebote" description="Alle offenen Einzelangebote mit Fotos, Zustandsangaben, Match-Hinweisen und Schnellzugriff auf Bearbeiten oder Löschen.">
+    <x-ui.panel id="angebote" title="Einzelne Angebote" description="Alle offenen Einzelangebote mit Fotos, Zustandsangaben, Match-Hinweisen und Schnellzugriff auf Bearbeiten oder Löschen.">
         <x-slot:actions>
             <div class="flex gap-2">
                 <a href="{{ route('romantausch.create-bundle-offer') }}" wire:navigate
@@ -450,7 +457,7 @@
         @endif
     </x-ui.panel>
     <!-- Gesuche -->
-    <x-ui.panel title="Aktuelle Gesuche" description="Gesuchte Romane mit Mindestzustand und Live-Hinweisen, sobald eines deiner Angebote dazu passt.">
+    <x-ui.panel id="gesuche" title="Aktuelle Gesuche" description="Gesuchte Romane mit Mindestzustand und Live-Hinweisen, sobald eines deiner Angebote dazu passt.">
         <x-slot:actions>
             <a href="{{ route('romantausch.create-request') }}" wire:navigate
                class="inline-flex items-center px-4 py-2 bg-neutral border border-transparent rounded-md font-semibold text-neutral-content hover:bg-neutral/80">
@@ -506,7 +513,7 @@
         @endif
     </x-ui.panel>
     <!-- Abgeschlossene Tauschaktionen -->
-    <x-ui.panel title="Erfolgreiche Tauschaktionen" description="Abgeschlossene Tausche bleiben als Verlauf sichtbar und dokumentieren, welche Mitglieder wann erfolgreich getauscht haben.">
+    <x-ui.panel id="verlauf" title="Erfolgreiche Tauschaktionen" description="Abgeschlossene Tausche bleiben als Verlauf sichtbar und dokumentieren, welche Mitglieder wann erfolgreich getauscht haben.">
         @if($completedSwaps->isEmpty())
             <p class="text-base-content">Bisher wurden noch keine Tauschaktionen abgeschlossen.</p>
         @else

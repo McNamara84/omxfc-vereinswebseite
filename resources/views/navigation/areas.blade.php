@@ -34,6 +34,7 @@
             <h2 class="mx-title">Mein Konto</h2>
             <div class="mx-tile">
                 <a href="{{ route('profile.show') }}" wire:navigate>Mein Profil</a>
+                <a href="{{ route('profile.show') }}#arbeitsgruppen" wire:navigate>Meine Gruppen</a>
                 <a href="{{ route('rewards.index') }}" wire:navigate>Belohnungen</a>
                 <a href="{{ $context->publicHome(auth()->user()) }}" wire:navigate>Öffentliche Startseite</a>
             </div>

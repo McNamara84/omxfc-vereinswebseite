@@ -37,6 +37,9 @@
                 description="{{ $profileDescription }}"
             >
                 <x-slot:actions>
+                    @if ($isOwnProfile)
+                        <a class="btn btn-primary" href="{{ route('profile.show') }}#persoenliche-daten" wire:navigate>Profil bearbeiten</a>
+                    @endif
                     <x-button
                         label="Zur Mitgliederliste"
                         icon="o-users"
@@ -50,7 +53,8 @@
             <div class="grid gap-6 xl:grid-cols-[minmax(0,0.95fr)_minmax(0,1.4fr)]">
                 <div class="space-y-6">
                     <x-ui.panel class="overflow-hidden !p-0">
-                        <div class="relative h-36 bg-linear-to-r from-primary via-primary/85 to-accent/60 sm:h-40">
+                        <div class="relative mx-profile-card">
+                            @if ($user->profile_photo_path)
                             <button
                                 type="button"
                                 class="group absolute left-6 bottom-0 flex h-28 w-28 translate-y-1/2 items-center justify-center overflow-hidden rounded-full border-4 border-base-100 bg-base-100 shadow-xl transition-transform hover:scale-[1.02] focus:outline-none focus:ring-2 focus:ring-primary/40 sm:left-8 sm:h-36 sm:w-36"
@@ -64,12 +68,15 @@
                                     alt="{{ $user->name }}"
                                 >
                             </button>
+                            @else
+                                <x-einschlag.avatar :user="$user" class="mx-big-avatar" />
+                            @endif
                         </div>
 
                         <div class="space-y-6 px-6 pb-6 pt-18 sm:px-8 sm:pb-8 sm:pt-24">
                             <div class="space-y-3">
                                 <div class="space-y-1">
-                                    <h1 class="font-display text-3xl font-semibold tracking-tight text-base-content">{{ $user->name }}</h1>
+                                    <h2>{{ $isOwnProfile ? 'Über mich' : $user->nicknameOrName() }}</h2>
                                     <p class="text-base text-base-content/72">{{ $user->vorname }} {{ $user->nachname }}</p>
                                     @if($displayAlias)
                                         <p class="text-base font-medium text-primary">{{ __('Alias') }}: {{ $displayAlias }}</p>

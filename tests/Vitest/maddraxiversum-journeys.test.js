@@ -130,6 +130,25 @@ it('renders individual novel markers, the transport key and clickable stages at 
     expect(find('[data-field="title"]').textContent).toBe(world.books[0].title);
 });
 
+it('keeps the map visible on mobile and responds to a changing drawer width', async () => {
+    const size = vi.spyOn(map, 'getSize').mockReturnValue(L.point(390, 780));
+    mount();
+    await tick();
+    const settings = find('#map-settings');
+    const fold = find('[aria-controls="map-settings"]');
+    expect(settings.hidden).toBe(true);
+    find('[data-maddraxiversum-cities]').click();
+    expect(JSON.parse(localStorage.getItem('omxfc.maddraxiversum.journeys')).collapsed).toBe(false);
+    fold.click();
+    expect(settings.hidden).toBe(false);
+    size.mockReturnValue(L.point(1150, 800));
+    map.fire('resize');
+    expect(settings.hidden).toBe(false);
+    size.mockReturnValue(L.point(390, 780));
+    map.fire('resize');
+    expect(fold.getAttribute('aria-expanded')).toBe('false');
+});
+
 it('restores the folded controls without hiding the route or changing the selected filters', async () => {
     localStorage.setItem('omxfc.maddraxiversum.journeys', '{"collapsed":true,"figure":"matt","cities":true}');
     mount();

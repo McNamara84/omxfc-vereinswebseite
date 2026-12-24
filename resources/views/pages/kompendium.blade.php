@@ -7,7 +7,7 @@
         <x-ui.page-header
             eyebrow="Volltextsuche für Mitglieder"
             title="Maddrax-Kompendium"
-            description="Das Kompendium bündelt indexierte MADDRAX-Serien an einer Stelle. Wenn dein Zugang aktiv ist, startest du direkt hier mit Suche und Filtern."
+            description="Durchsuche die Romane im Volltext und springe direkt zu den Fundstellen."
         >
             <x-slot:actions>
                 <div class="flex flex-wrap gap-2">
@@ -59,7 +59,7 @@
             </section>
         @endif
 
-        <section class="grid gap-6 xl:grid-cols-[minmax(0,1fr)_minmax(18rem,0.74fr)] xl:items-start">
+        <section class="mx-columns-internal">
             <div class="space-y-6">
                 <x-ui.panel title="Indexierte Serien" description="Die Übersicht zeigt, welche Serien derzeit im Kompendium durchsuchbar sind.">
                     <x-slot:actions>

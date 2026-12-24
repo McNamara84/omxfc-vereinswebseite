@@ -10,7 +10,7 @@
                 @if ($walletWarning)
                     <x-badge value="Baxx-Guthaben wird geprüft" class="badge-warning" icon="o-exclamation-triangle" />
                 @else
-                    <x-badge value="{{ $availableBaxx }} Baxx verfügbar" class="badge-primary" icon="o-currency-dollar" />
+                    <x-badge value="{{ $availableBaxx }} Baxx verfügbar" class="badge-primary" icon="o-credit-card" />
                 @endif
             </x-slot:actions>
         </x-ui.page-header>
@@ -61,7 +61,7 @@
                                     @elseif ($isUnlocked)
                                         <x-badge value="Freigeschaltet" class="badge-success badge-sm" icon="o-lock-open" />
                                     @else
-                                        <x-badge value="{{ $fanfiction->reward->cost_baxx }} Baxx" class="badge-warning badge-sm" icon="o-currency-dollar" />
+                                        <x-badge value="{{ $fanfiction->reward->cost_baxx }} Baxx" class="badge-warning badge-sm" icon="o-credit-card" />
                                     @endif
                                 @else
                                     <x-badge value="Kostenlos" class="badge-success badge-sm" icon="o-gift" />

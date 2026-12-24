@@ -59,7 +59,7 @@
                 @empty<p>Noch keine NSCs erstellt.</p>@endforelse
             </x-ui.panel>
         @endcan
-        <div class="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_18rem]">
+        <div class="mt-6 mx-columns-internal">
             <x-ui.panel title="Gespeicherte Charaktere" description="Der erste Speicherplatz ist kostenlos. Gelöschte Charaktere geben ihren belegten Slot wieder frei.">
                 @if($characters->isEmpty())
                     <x-ui.empty-state
@@ -165,7 +165,7 @@
                             onclick="return confirm('Einen weiteren Speicher-Slot für {{ $slotSummary['slot_cost_baxx'] }} Baxx kaufen?');"
                             data-testid="rpg-character-buy-slot-button"
                         >
-                            <x-icon name="o-circle-stack" class="h-4 w-4" />
+                            <x-icon name="o-credit-card" class="h-4 w-4" />
                             Slot kaufen
                         </button>
                     </form>

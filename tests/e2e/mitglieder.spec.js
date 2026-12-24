@@ -157,6 +157,25 @@ test.describe('Mitgliederliste', () => {
         expect(copied?.trim()).toBe(email?.trim());
     });
 
+    test('mobile search includes members beyond the first group and preserves its URL', async ({ page }) => {
+        await page.setViewportSize({ width: 390, height: 844 });
+        await login(page, 'playwright-member@example.com');
+        await page.goto('/mitglieder');
+
+        const more = page.getByRole('button', { name: 'Weitere Mitglieder anzeigen' });
+        const cards = page.locator('.mx-directory-cards');
+        const result = cards.getByRole('link', { name: /Playwright Mitglied/ });
+        await expect(more).toBeVisible();
+        await expect(result).toHaveCount(0);
+        await page.getByRole('searchbox', { name: 'Mitglieder durchsuchen' }).fill('Playwright Mitglied');
+        await expect(result).toBeVisible();
+        await expect(more).toHaveCount(0);
+        await expect(page).toHaveURL(url => url.searchParams.get('suche') === 'Playwright Mitglied');
+        await page.reload();
+        await expect(result).toBeVisible();
+        await expect(page.getByRole('button', { name: 'CSV Export' })).toHaveCount(0);
+    });
+
     test('regular member sees the list without management actions', async ({ page }) => {
         await login(page, 'playwright-member@example.com');
 

@@ -1,6 +1,12 @@
 import { buildMembersTableSummary, enhanceMembersTable, setupMitgliederAccessibility } from '@/mitglieder/accessibility';
 
 describe('buildMembersTableSummary', () => {
+    it('announces the search and how many matches have been loaded', () => {
+        const options = { hasSearch: true, visibleMembers: 15, totalMembers: 60 };
+        expect(buildMembersTableSummary(options)).toContain('Mitglieder passend zur Suche. 15 von 60 Mitgliedern sichtbar.');
+        expect(buildMembersTableSummary({ ...options, filterOnline: true })).toContain('Online-Mitglieder passend zur Suche.');
+    });
+
     it('describes sorting, filters and totals in German', () => {
         const summary = buildMembersTableSummary({
             sortBy: 'role',

@@ -49,6 +49,29 @@ test('index sorts members by visible nickname or name asc', function (): void {
     Livewire::test(MitgliederIndex::class)->set('sortBy', 'name')->set('sortDir', 'asc')->assertSeeInOrder(['Abby', 'Barry Blank', 'Carl Civil', 'Holger Ehrmann', 'Mike Member', 'Zebra']);
 });
 
+test('members can load the entire directory and search beyond the visible rows', function (): void {
+    $user = $this->actingMember('Mitglied');
+    $team = Team::membersTeam();
+    foreach (range(1, 16) as $number) {
+        $member = User::factory()->create(['alias' => sprintf('ZZ-Mitglied-%02d', $number), 'current_team_id' => $team->id]);
+        $team->users()->attach($member, ['role' => Role::Mitglied->value]);
+    }
+
+    Livewire::actingAs($user)->test(MitgliederIndex::class)
+        ->assertSee('Weitere Mitglieder anzeigen')
+        ->assertDontSee('ZZ-Mitglied-16')
+        ->call('loadMore')
+        ->assertSee('ZZ-Mitglied-16')
+        ->call('sort', 'role')
+        ->assertSee('Weitere Mitglieder anzeigen')
+        ->call('loadMore', true)
+        ->assertDontSee('Weitere Mitglieder anzeigen')
+        ->call('sort', 'name')
+        ->set('search', 'ZZ-Mitglied-16')
+        ->assertSee('ZZ-Mitglied-16')
+        ->assertDontSee('ZZ-Mitglied-15');
+});
+
 test('visible name sort runs in database with stable id tiebreaker', function (): void {
     $team = Team::membersTeam();
     $first = User::factory()->create(['name' => 'Anna Früh', 'vorname' => 'Anna', 'nachname' => 'Früh', 'alias' => 'Gleicher Nickname', 'current_team_id' => $team->id]);
@@ -171,4 +194,24 @@ test('sort last activity defaults to desc', function (): void {
 test('sort ignores invalid column', function (): void {
     $this->actingAs($this->actingMember('Mitglied'));
     Livewire::test(MitgliederIndex::class)->call('sort', 'email')->assertSet('sortBy', 'name');
+});
+
+test('directory search respects aliases and keeps private addresses out of ordinary results', function (): void {
+    $team = Team::membersTeam();
+    $member = User::factory()->create([
+        'current_team_id' => $team->id, 'alias' => 'WaashtonFan',
+        'vorname' => 'Geheimname', 'stadt' => 'Kalskroona',
+    ]);
+    $team->users()->attach($member, ['role' => Role::Mitglied->value]);
+    $this->actingMember('Mitglied');
+
+    Livewire::test(MitgliederIndex::class)
+        ->set('search', 'waashton')->assertSee('WaashtonFan')
+        ->set('search', 'Geheimname')->assertDontSee('WaashtonFan')
+        ->set('search', 'Kalskroona')->assertDontSee('WaashtonFan');
+
+    $this->actingMember('Vorstand');
+    Livewire::test(MitgliederIndex::class)
+        ->set('search', 'Kalskroona')->assertSee('WaashtonFan')
+        ->set('search', 'Geheimname')->assertSee('WaashtonFan');
 });

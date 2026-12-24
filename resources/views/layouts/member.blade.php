@@ -1,6 +1,24 @@
-@php($pageNavigation = app(\App\Support\Navigation\PageNavigation::class)->resolve(auth()->user(), 'member'))
-@php($title = $title ?? ($pageNavigation['title'] . ' – Offizieller MADDRAX Fanclub e. V.'))
-@php($isMaddraxiversum = request()->routeIs('maddraxiversum.index'))
+@php
+    $pageNavigation = app(\App\Support\Navigation\PageNavigation::class)->resolve(auth()->user(), 'member');
+    $title = $title ?? ($pageNavigation['title'] . ' – Offizieller MADDRAX Fanclub e. V.');
+    $isMaddraxiversum = request()->routeIs('maddraxiversum.index');
+    // Der Rahmen bleibt außerhalb der Livewire-Komponente beim Filtern und Paginieren bestehen.
+    $memberArt = match (true) {
+        request()->routeIs('todos.*', 'romantausch.*', 'ag.*', '3d-modelle.*') => 'projekte',
+        request()->routeIs('rewards.index', 'kompendium.index', 'statistik.*', 'newsletter.archiv.index', 'newsletter.archiv.show', 'protokolle', 'kassenstand.*') => 'archiv',
+        request()->routeIs('profile.view', 'profile.view.self', 'mitglieder.*') => 'fest',
+        request()->routeIs('profile.show', 'auktionen.*') => 'studio',
+        request()->routeIs('reviews.*') => 'schreibtisch',
+        request()->routeIs('fanfiction.*') => 'erzaehler',
+        request()->routeIs('cover-ratings.*') => 'sammelkarten',
+        request()->routeIs('bildersuche.*', 'fotogalerie') => 'fotoalbum',
+        request()->routeIs('downloads') => 'videokassetten',
+        request()->routeIs('meetings', 'umfrage.aktuell') => 'termine',
+        request()->routeIs('hoerbuecher.*') => 'ear0',
+        request()->routeIs('rpg.*') => 'rpg',
+        default => null,
+    };
+@endphp
 <!DOCTYPE html>
 <html lang="de" data-theme="einschlag">
 <head>
@@ -86,7 +104,8 @@
                 <x-slot:content class="!p-0">
                     <div
                         id="main-content" tabindex="-1"
-                        @class(['relative w-full scroll-mt-24', 'pb-12 pt-3 sm:pt-5 lg:pb-16' => ! $isMaddraxiversum && ! request()->routeIs('dashboard', 'bereiche')])
+                        @class(['relative w-full scroll-mt-24', 'mx-workspace' => $memberArt, 'pb-12 pt-3 sm:pt-5 lg:pb-16' => ! $memberArt && ! $isMaddraxiversum && ! request()->routeIs('dashboard', 'bereiche')])
+                        @if ($memberArt) data-art="{{ $memberArt }}" @endif
                         data-testid="member-content"
                         wire:transition.navigate="member-content"
                     >
@@ -94,6 +113,12 @@
                             <x-ui.breadcrumbs :items="$pageNavigation['breadcrumbs']" />
                         @endunless
                         {{ $slot }}
+                        @if ($memberArt)
+                            <nav class="mx-workspace-links" aria-label="Am Seitenende">
+                                <a href="{{ route('dashboard') }}" wire:navigate><x-icon name="o-squares-2x2" />Kommandozentrale</a>
+                                <a href="{{ route('bereiche') }}" wire:navigate>Alle Bereiche<x-icon name="o-bars-3" /></a>
+                            </nav>
+                        @endif
                     </div>
                 </x-slot:content>
             </x-mary-main>

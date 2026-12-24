@@ -1,6 +1,11 @@
 /* resources/js/statistik.js */
 import Chart from 'chart.js/auto';
 
+const scales = () => ({
+    x: { ticks: { color: '#ebe6d9' }, grid: { display: false } },
+    y: { beginAtZero: true, ticks: { stepSize: 1, color: '#ebe6d9' }, grid: { color: '#46433e' } },
+});
+
 /**
  * Rendert ein Balkendiagramm,
  * wenn das Canvas existiert.
@@ -19,13 +24,13 @@ function drawAuthorChart(canvasId, labels, data) {
             datasets: [{
                 data,
                 borderWidth: 1,
-                backgroundColor: 'rgba(139, 1, 22, .5)',
-                hoverBackgroundColor: 'rgba(139, 1, 22, .7)'
+                backgroundColor: '#ff752f',
+                hoverBackgroundColor: '#ff9a61'
             }]
         },
         options: {
             plugins: { legend: { display: false } },
-            scales:  { y: { beginAtZero: true, ticks: { stepSize: 1 } } }
+            scales: scales()
         }
     });
 }
@@ -53,14 +58,14 @@ function drawCycleChart(canvasId, labels, data) {
             datasets: [
                 {
                     data: normalizedData,
-                    borderColor: 'rgba(139, 1, 22, .8)',
-                    backgroundColor: 'rgba(139, 1, 22, .3)',
+                    borderColor: '#ff752f',
+                    backgroundColor: 'rgba(255, 117, 47, .3)',
                     tension: 0.3,
                     label: '⌀ Bewertung',
                 },
                 {
                     data: averageData,
-                    borderColor: 'rgba(54, 162, 235, .8)',
+                    borderColor: '#87c9fa',
                     pointRadius: 0,
                     fill: false,
                     label: 'Durchschnitt',
@@ -68,8 +73,8 @@ function drawCycleChart(canvasId, labels, data) {
             ],
         },
         options: {
-            plugins: { legend: { display: true } },
-            scales:  { y: { beginAtZero: true, ticks: { stepSize: 1 } } },
+            plugins: { legend: { display: true, labels: { color: '#ebe6d9' } } },
+            scales: scales(),
         },
     });
 }

@@ -98,7 +98,8 @@ export function mountMapJourneys(root, map, cityToggle, signal, initialPosition 
     let interacted = false;
 
     toggle.checked = saved.enabled !== false;
-    settings.hidden = saved.collapsed === true || (initialPosition !== null && mobile());
+    let compact = mobile();
+    settings.hidden = compact || saved.collapsed === true;
     transport.checked = saved.transport !== false;
     cityToggle.checked = saved.cities ?? cityToggle.defaultChecked;
     for (const input of radio) input.checked = input.value === figure;
@@ -107,7 +108,7 @@ export function mountMapJourneys(root, map, cityToggle, signal, initialPosition 
         try {
             localStorage.setItem(preference, JSON.stringify({
                 enabled: toggle.checked, cities: cityToggle.checked, transport: transport.checked,
-                cycles, figure, showKey, collapsed: settings.hidden,
+                cycles, figure, showKey, collapsed: saved.collapsed === true,
             }));
         } catch {
             // Die Karte bleibt auch ohne lokalen Speicher bedienbar.
@@ -300,6 +301,9 @@ export function mountMapJourneys(root, map, cityToggle, signal, initialPosition 
                     refresh(initial);
                 }, { once: true, signal });
                 status.append(retry);
+                // Auch bei eingeklappter mobiler Steuerung muss „Erneut versuchen“ erreichbar sein.
+                settings.hidden = false;
+                layout();
                 console.error(error);
                 return;
             }
@@ -335,6 +339,7 @@ export function mountMapJourneys(root, map, cityToggle, signal, initialPosition 
     }
     on(foldSettings, 'click', () => {
         settings.hidden = !settings.hidden;
+        saved.collapsed = settings.hidden;
         persist();
         render();
     });
@@ -384,7 +389,12 @@ export function mountMapJourneys(root, map, cityToggle, signal, initialPosition 
         if (event.key === 'Escape' && !chooser.open && (!card.hidden || !list.hidden)) dismiss();
     });
     function resize() {
-        expanded = !mobile();
+        const nextCompact = mobile();
+        if (nextCompact !== compact) {
+            compact = nextCompact;
+            settings.hidden = compact || saved.collapsed === true;
+        }
+        expanded = !compact;
         layout();
     }
     function placeOpened() {

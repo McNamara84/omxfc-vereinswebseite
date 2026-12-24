@@ -8,6 +8,7 @@
 @import "@fontsource/ibm-plex-mono/latin-600.css";
 @import "./einschlag.css";
 @import "./kommandozentrale.css";
+@import "./mitgliederbereich.css";
 @import "./verein.css";
 
 @source "../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php";
