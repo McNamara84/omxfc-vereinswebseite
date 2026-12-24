@@ -15,6 +15,10 @@
             </x-alert>
         @endif
 
+        <x-ui.error-summary title="Der Newsletter wurde nicht versendet.">
+            Falls du Bilder ausgewählt hattest, wähle sie vor dem nächsten Versuch bitte erneut aus.
+        </x-ui.error-summary>
+
         <x-ui.page-header
             eyebrow="Adminbereich"
             title="Newsletter versenden"
@@ -43,10 +47,6 @@
                     </div>
                 </div>
 
-                @error('topics')
-                    <p class="mb-4 text-sm text-error">{{ $message }}</p>
-                @enderror
-
                 {{-- Dynamische Themen --}}
                 <template x-for="(topic, index) in topics" :key="topic.key">
                     <x-ui.panel class="mb-4 bg-base-200/70 shadow-none">
@@ -70,7 +70,7 @@
                                     <span class="label-text">Bilder</span>
                                 </label>
                                 <input x-bind:id="'topic-images-' + index" type="file" x-bind:name="'topics[' + index + '][images][]'" accept="image/jpeg,image/png,image/gif,image/webp" multiple class="file-input file-input-bordered w-full">
-                                <p class="mt-2 text-xs text-base-content/75">Mehrere Bilder pro Thema sind möglich. Unterstützt werden JPG, PNG, GIF und WEBP.</p>
+                                <p class="mt-2 text-xs text-base-content/75">Mehrere Bilder pro Thema sind möglich. Unterstützt werden JPG, PNG, GIF und WebP mit jeweils höchstens {{ intdiv(\App\Services\NewsletterImageService::MAX_FILE_SIZE_KB, 1024) }} MB.</p>
                             </div>
                         </div>
                     </x-ui.panel>

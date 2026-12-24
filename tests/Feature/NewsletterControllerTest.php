@@ -114,6 +114,45 @@ test('send validation rejects duplicate topic keys', function (): void {
     $response->assertSessionHasErrors(['topics.1.key']);
 });
 
+test('newsletter form shows why topic images were rejected', function (UploadedFile $image, string $message): void {
+    Mail::fake();
+    Storage::fake('public');
+    $admin = $this->actingMember('Admin');
+    $this->createUserWithRole('Mitglied');
+    $data = ['roles' => ['Mitglied'], 'subject' => 'Info', 'topics' => [
+        ['key' => 'topic-a', 'title' => 'A', 'content' => 'B'],
+        ['key' => 'topic-b', 'title' => 'C', 'content' => 'Mein langer Text', 'images' => [UploadedFile::fake()->image('ok.jpg', 100, 100), $image]],
+    ]];
+    $this->actingAs($admin)->from(route('newsletter.create'))->followingRedirects()->post(route('newsletter.send'), $data)
+        ->assertOk()
+        ->assertSee('Der Newsletter wurde nicht versendet.')
+        ->assertSee($message)
+        ->assertSee('Mein langer Text')
+        ->assertDontSee('Newsletter versendet.');
+    Mail::assertNothingQueued();
+    $this->assertDatabaseCount('newsletter_ausgaben', 0);
+})->with([
+    'too large' => [fn () => UploadedFile::fake()->image('gross.jpg', 100, 100)->size(NewsletterImageService::MAX_FILE_SIZE_KB + 1), 'Thema 2, Bild 2: Das Bild ist größer als 2 MB.'],
+    'unsupported format' => [fn () => UploadedFile::fake()->create('foto.heic', 100, 'image/heic'), 'Thema 2, Bild 2: Es werden nur Bilder im Format JPG, PNG, GIF oder WebP unterstützt.'],
+]);
+
+test('newsletter form shows missing roles and topic fields', function (): void {
+    $admin = $this->actingMember('Admin');
+    $this->actingAs($admin)->from(route('newsletter.create'))->followingRedirects()
+        ->post(route('newsletter.send'), ['subject' => 'Info', 'topics' => [['key' => 'topic-a', 'title' => '', 'content' => '']]])
+        ->assertOk()
+        ->assertSee('Bitte wähle mindestens eine Zielgruppe aus.')
+        ->assertSee('Thema 1: Bitte gib einen Titel ein.')
+        ->assertSee('Thema 1: Bitte gib einen Text ein.');
+});
+
+test('newsletter form states the image size limit without showing errors initially', function (): void {
+    $admin = $this->actingMember('Admin');
+    $this->actingAs($admin)->get(route('newsletter.create'))->assertOk()
+        ->assertSee('mit jeweils höchstens 2 MB')
+        ->assertDontSee('Der Newsletter wurde nicht versendet.');
+});
+
 test('newsletter form escapes old topics in alpine payload', function (): void {
     $admin = $this->actingMember('Admin');
     $response = $this->actingAs($admin)->withSession(['_old_input' => ['subject' => "Bob's Newsletter", 'roles' => ['Mitglied'], 'topics' => [['key' => 'topic-a', 'title' => "Bob's Thema", 'content' => "Text mit 'Zitat' und Markdown"]]]])->get(route('newsletter.create'));

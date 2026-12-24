@@ -3,6 +3,13 @@
         @php
             $initialTopics = \App\Support\NewsletterTopics::normalize(old('topics', $newsletterAusgabe->topics ?? []));
 
+            // Old input has no stored image paths, so restore them after a validation error.
+            $storedImages = array_column(\App\Support\NewsletterTopics::normalize($newsletterAusgabe->topics), 'images', 'key');
+            $initialTopics = array_map(
+                static fn (array $topic): array => [...$topic, 'images' => $storedImages[$topic['key']] ?? []],
+                $initialTopics,
+            );
+
             if ($initialTopics === []) {
                 $initialTopics = [\App\Support\NewsletterTopics::initialTopic()];
             }
@@ -13,6 +20,10 @@
                 {{ session('status') }}
             </x-alert>
         @endif
+
+        <x-ui.error-summary title="Die Änderungen wurden nicht gespeichert.">
+            Falls du neue Bilder ausgewählt oder Bilder zum Entfernen markiert hattest, wiederhole das bitte vor dem nächsten Speichern.
+        </x-ui.error-summary>
 
         <x-ui.page-header
             eyebrow="Adminbereich"
@@ -78,10 +89,6 @@
                         <x-button type="button" label="Thema hinzufügen" class="btn-ghost btn-sm" icon="o-plus" @click="addTopic" />
                     </div>
 
-                    @error('topics')
-                        <p class="text-sm text-error">{{ $message }}</p>
-                    @enderror
-
                     <template x-for="(topic, index) in topics" :key="topic.key">
                         <x-ui.panel class="bg-base-200/70 shadow-none">
                             <div class="space-y-3">
@@ -124,7 +131,7 @@
                                         <span class="label-text">Neue Bilder</span>
                                     </label>
                                     <input x-bind:id="'topic-images-' + index" x-bind:name="'topics[' + index + '][images][]'" type="file" accept="image/jpeg,image/png,image/gif,image/webp" multiple class="file-input file-input-bordered w-full">
-                                    <p class="mt-2 text-xs text-base-content/75">Mehrere Bilder pro Thema sind möglich. Neue Uploads werden an die vorhandenen Bilder angehängt.</p>
+                                    <p class="mt-2 text-xs text-base-content/75">Mehrere Bilder pro Thema sind möglich. Neue Uploads werden an die vorhandenen Bilder angehängt. Unterstützt werden JPG, PNG, GIF und WebP mit jeweils höchstens {{ intdiv(\App\Services\NewsletterImageService::MAX_FILE_SIZE_KB, 1024) }} MB.</p>
                                 </div>
                             </div>
                         </x-ui.panel>
