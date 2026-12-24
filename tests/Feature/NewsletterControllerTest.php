@@ -9,6 +9,7 @@ use App\Models\NewsletterAusgabe;
 use App\Services\NewsletterImageService;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Storage;
 use Tests\Concerns\CreatesUserWithRole;
@@ -42,6 +43,38 @@ test('authorized roles can send newsletter to selected roles', function (string 
     Mail::assertQueuedCount($senderRole === 'Vorstand' ? 3 : 2);
     $this->assertDatabaseHas('newsletter_ausgaben', ['subject' => 'Info', 'status' => 'entwurf']);
 })->with([['Admin'], ['Vorstand']]);
+
+test('newsletter mails are spaced out and the status names the recipient count', function (): void {
+    Mail::fake();
+    $admin = $this->actingMember('Admin');
+    $members = collect(range(1, 14))->map(fn () => $this->createUserWithRole('Mitglied'));
+    $data = ['roles' => ['Mitglied'], 'subject' => 'Info', 'topics' => [['key' => 'topic-a', 'title' => 'A', 'content' => 'B']]];
+    $this->actingAs($admin)->post(route('newsletter.send'), $data)
+        ->assertSessionHas('status', 'Newsletter an 14 Personen zum Versand eingereiht. Der Versand dauert etwa 2 Minuten.');
+    $queued = Mail::queued(Newsletter::class);
+    expect($queued->pluck('delay')->sort()->values()->all())->toBe(range(0, 65, 5))
+        ->and($queued->pluck('recipientId')->sort()->values()->all())->toBe($members->pluck('id')->sort()->values()->all())
+        ->and($queued->pluck('ausgabeId')->unique()->all())->toBe([NewsletterAusgabe::query()->sole()->id]);
+});
+
+test('newsletter mails become available one after another on the database queue', function (): void {
+    config(['queue.default' => 'database']);
+    $this->freezeSecond();
+    $admin = $this->actingMember('Admin');
+    $this->createUserWithRole('Ehrenmitglied');
+    $this->createUserWithRole('Ehrenmitglied');
+    $data = ['roles' => ['Ehrenmitglied'], 'subject' => 'Info', 'topics' => [['key' => 'topic-a', 'title' => 'A', 'content' => 'B']]];
+    $this->actingAs($admin)->post(route('newsletter.send'), $data);
+    expect(DB::table('jobs')->where('payload', 'like', '%Newsletter%')->orderBy('available_at')->pluck('available_at')->map(fn ($at) => (int) $at - now()->timestamp)->all())->toBe([0, 5]);
+});
+
+test('status names a single recipient', function (): void {
+    Mail::fake();
+    $admin = $this->actingMember('Admin');
+    $this->createUserWithRole('Ehrenmitglied');
+    $data = ['roles' => ['Ehrenmitglied'], 'subject' => 'Info', 'topics' => [['key' => 'topic-a', 'title' => 'A', 'content' => 'B']]];
+    $this->actingAs($admin)->post(route('newsletter.send'), $data)->assertSessionHas('status', 'Newsletter an 1 Person zum Versand eingereiht.');
+});
 
 test('send validation errors', function (): void {
     $admin = $this->actingMember('Admin');
@@ -128,7 +161,7 @@ test('newsletter form shows why topic images were rejected', function (UploadedF
         ->assertSee('Der Newsletter wurde nicht versendet.')
         ->assertSee($message)
         ->assertSee('Mein langer Text')
-        ->assertDontSee('Newsletter versendet.');
+        ->assertDontSee('zum Versand eingereiht');
     Mail::assertNothingQueued();
     $this->assertDatabaseCount('newsletter_ausgaben', 0);
 })->with([
