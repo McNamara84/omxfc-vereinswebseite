@@ -17,7 +17,7 @@
                         @elseif ($hasUnlocked)
                             <x-badge value="Freigeschaltet" class="badge-success" icon="o-lock-open" />
                         @else
-                            <x-badge value="{{ $fanfiction->reward->cost_baxx }} Baxx" class="badge-warning" icon="o-currency-dollar" />
+                            <x-badge value="{{ $fanfiction->reward->cost_baxx }} Baxx" class="badge-warning" icon="o-credit-card" />
                         @endif
                     @else
                         <x-badge value="Kostenlos" class="badge-success" icon="o-gift" />

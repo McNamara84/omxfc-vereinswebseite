@@ -1,10 +1,10 @@
 <x-member-layout>
-    <x-member-page>
+    <x-member-page class="mx-profile">
         <div class="space-y-6">
             <x-ui.page-header
                 eyebrow="Mitgliederbereich"
                 title="Profil & Einstellungen"
-                description="Verwalte persönliche Daten, Serienpräferenzen, Sicherheitsoptionen und deine aktiven Sitzungen an einem zentralen Ort."
+                description="Bearbeite dein Profil und lege fest, was andere Mitglieder sehen dürfen."
                 data-tour-profile-key="profile-header"
             >
                 <x-slot:actions>
@@ -19,8 +19,40 @@
                 </x-slot:actions>
             </x-ui.page-header>
 
+            <nav aria-label="Profileinstellungen" class="mx-tabs">
+                @if (Laravel\Fortify\Features::canUpdateProfileInformation())
+                    <a href="#persoenliche-daten">Persönliche Daten</a>
+                @endif
+                <a href="#serienspezifische-daten">Seriendaten</a>
+                <a href="#maddraxikon-account">Maddraxikon</a>
+                <a href="#arbeitsgruppen">Meine Gruppen</a>
+                <a href="#sitzungen">Sitzungen</a>
+                @if (($tourOverview ?? collect())->isNotEmpty())
+                    <a href="#hilfetouren">Hilfetouren</a>
+                @endif
+            </nav>
+
+            <x-ui.panel id="arbeitsgruppen" title="Meine Gruppen">
+                <div class="mx-team-list">
+                    @foreach (Auth::user()->allTeams()->reject->personal_team as $team)
+                        <form method="POST" action="{{ route('current-team.update') }}">
+                            @csrf
+                            @method('PUT')
+                            <input type="hidden" name="team_id" value="{{ $team->id }}">
+                            <strong>{{ $team->name }}</strong>
+                            @if (Auth::user()->isCurrentTeam($team))
+                                <span class="mx-label text-primary">Aktiv</span>
+                            @else
+                                <button type="submit" class="btn btn-outline btn-sm" aria-label="Zu {{ $team->name }} wechseln">Wechseln</button>
+                            @endif
+                        </form>
+                    @endforeach
+                    <a class="mx-row-link" href="{{ route('arbeitsgruppen') }}" wire:navigate>Arbeitsgruppen entdecken</a>
+                </div>
+            </x-ui.panel>
+
             @if (($tourOverview ?? collect())->isNotEmpty())
-                <x-ui.panel title="Touren & Hilfestart" description="Starte verfügbare Einführungen erneut, wenn du Menüs oder Vereinsbereiche noch einmal geführt erkunden möchtest." data-tour-profile-key="profile-tour-overview">
+                <x-ui.panel id="hilfetouren" title="Touren & Hilfestart" description="Starte verfügbare Einführungen erneut, wenn du Menüs oder Vereinsbereiche noch einmal geführt erkunden möchtest." data-tour-profile-key="profile-tour-overview">
                     <div class="grid gap-4 lg:grid-cols-2">
                         @foreach ($tourOverview as $tour)
                             @php
@@ -105,7 +137,7 @@
             @endif
 
             @if (Laravel\Fortify\Features::canUpdateProfileInformation())
-                <x-ui.panel title="Persönliche Daten" description="Halte Name, Foto, Adresse, Beitrag und Kontaktmöglichkeiten aktuell, damit der Verein dich zuverlässig erreicht." data-tour-profile-key="profile-personal-data">
+                <x-ui.panel id="persoenliche-daten" title="Persönliche Daten" description="Halte Name, Foto, Adresse, Beitrag und Kontaktmöglichkeiten aktuell, damit der Verein dich zuverlässig erreicht." data-tour-profile-key="profile-personal-data">
                     @livewire('profile.update-profile-information-form')
                 </x-ui.panel>
             @endif
@@ -143,7 +175,7 @@
                 </x-ui.panel>
             @endif
 
-            <x-ui.panel title="Browser-Sitzungen" description="Behalte den Überblick über aktive Geräte und beende bei Bedarf andere Sitzungen zentral." data-tour-profile-key="profile-browser-sessions">
+            <x-ui.panel id="sitzungen" title="Browser-Sitzungen" description="Behalte den Überblick über aktive Geräte und beende bei Bedarf andere Sitzungen zentral." data-tour-profile-key="profile-browser-sessions">
                 @livewire('profile.logout-other-browser-sessions-form')
             </x-ui.panel>
 

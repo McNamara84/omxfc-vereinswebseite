@@ -7,7 +7,7 @@
         <x-ui.page-header
             eyebrow="AG-Termine und Stammtische"
             title="Meetings"
-            description="Hier findest du die regelmäßigen Online-Termine des Vereins. Die Übersicht zeigt, wann die nächste Runde stattfindet und führt dich direkt in das passende Zoom-Meeting."
+            description="Wann ist der nächste CHATDRAX? Hier findest du die Termine der Gruppen und die Links zu ihren Online-Treffen."
         >
             <x-slot:actions>
                 <div class="flex flex-wrap gap-2">
@@ -21,7 +21,7 @@
             </x-slot:actions>
         </x-ui.page-header>
 
-        <section class="grid gap-6 xl:grid-cols-[minmax(0,1fr)_minmax(18rem,0.72fr)] xl:items-start">
+        <section class="mx-columns-internal">
             <x-ui.panel title="Regelmäßige Termine" description="Alle Formate bleiben an einem Ort gebündelt. Für jeden Termin findest du Zeitpunkt, Rhythmus und den direkten Einstieg in den passenden Raum.">
                 <div class="space-y-4">
                     @foreach($meetings as $meeting)

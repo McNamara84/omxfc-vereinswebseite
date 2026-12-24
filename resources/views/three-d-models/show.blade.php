@@ -99,7 +99,7 @@
                     <div class="mt-1">
                         @if ($model->reward)
                             <x-badge :value="$model->reward->cost_baxx . ' Baxx'"
-                                class="{{ $isUnlocked ? 'badge-success' : 'badge-ghost' }}" icon="o-currency-dollar" />
+                                class="{{ $isUnlocked ? 'badge-success' : 'badge-ghost' }}" icon="o-credit-card" />
                         @else
                             <x-badge value="Kostenlos" class="badge-success" icon="o-gift" />
                         @endif

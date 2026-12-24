@@ -3,7 +3,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 const mocks = vi.hoisted(() => {
     const map = {
         on: vi.fn(), getZoom: vi.fn(() => 5), closePopup: vi.fn(), setView: vi.fn(), setMaxBounds: vi.fn(),
-        attributionControl: { setPosition: vi.fn() },
+        attributionControl: { setPosition: vi.fn() }, invalidateSize: vi.fn(),
         addLayer: vi.fn(), fitBounds: vi.fn(), panTo: vi.fn(), removeLayer: vi.fn(), remove: vi.fn(),
     };
     const marker = { setLatLng: vi.fn(), addTo: vi.fn().mockReturnThis(), bindPopup: vi.fn().mockReturnThis() };
@@ -79,6 +79,35 @@ const start = () => {
 };
 
 describe('Maddraxiversum lifecycle', () => {
+    it('re-measures the visible map on drawer changes and stops observing on cleanup', () => {
+        const root = document.getElementById('map');
+        const observe = vi.fn();
+        const disconnect = vi.fn();
+        let resize;
+        vi.stubGlobal('ResizeObserver', class {
+            constructor(callback) {
+                resize = callback;
+                this.observe = observe;
+                this.disconnect = disconnect;
+            }
+        });
+        try {
+            mount();
+            expect(observe).toHaveBeenCalledWith(root);
+            resize();
+            expect(mocks.map.invalidateSize).not.toHaveBeenCalled();
+            Object.defineProperties(root, { clientWidth: { value: 390 }, clientHeight: { value: 765 } });
+            resize();
+            expect(mocks.map.invalidateSize).toHaveBeenCalledWith({ animate: false, debounceMoveend: true });
+            cleanup();
+            expect(disconnect).toHaveBeenCalledOnce();
+            resize();
+            expect(mocks.map.invalidateSize).toHaveBeenCalledOnce();
+        } finally {
+            vi.unstubAllGlobals();
+        }
+    });
+
     it('rejects an incomplete dialog before allocating map resources', () => {
         document.getElementById('start-mission').remove();
         expect(mount).toThrow('Missionsdialog ist unvollständig');

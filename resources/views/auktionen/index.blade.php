@@ -1,18 +1,12 @@
 <x-member-layout title="Auktionen" description="Laufende Vereinsauktionen mit transparentem Gebotsverlauf und Archiv abgeschlossener Verkäufe.">
-    <div class="mx-auto flex max-w-7xl flex-col gap-6 px-4 py-8 sm:px-6 lg:px-8">
-        <div class="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-            <div class="space-y-2">
-                <p class="text-sm font-semibold uppercase tracking-[0.24em] text-base-content/75">Community</p>
-                <h1 class="font-display text-4xl font-semibold tracking-tight text-base-content">Auktionen</h1>
-                <p class="max-w-3xl text-sm leading-relaxed text-base-content/70">
-                    Alle laufenden und abgeschlossenen Auktionen inklusive offenem Gebotsverlauf. Automatisches Bieten gibt es nicht.
-                </p>
-            </div>
-
-            @can('manage', App\Models\Auktion::class)
-                <a href="{{ route('admin.auktionen.index') }}" class="btn btn-outline">Auktionen verwalten</a>
-            @endcan
-        </div>
+    <x-member-page class="space-y-6">
+        <x-ui.page-header title="Auktionen" description="Verfolge die Gebote oder sieh im Archiv nach, wie eine Auktion ausgegangen ist.">
+            <x-slot:actions>
+                @can('manage', App\Models\Auktion::class)
+                    <a href="{{ route('admin.auktionen.index') }}" class="btn btn-outline">Auktionen verwalten</a>
+                @endcan
+            </x-slot:actions>
+        </x-ui.page-header>
 
         @if (session('success'))
             <x-alert icon="o-check-circle" class="alert-success" dismissible>
@@ -129,5 +123,5 @@
                 </div>
             @endif
         </section>
-    </div>
+    </x-member-page>
 </x-member-layout>

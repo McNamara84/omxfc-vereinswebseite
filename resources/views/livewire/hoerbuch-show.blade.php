@@ -2,9 +2,19 @@
     <meta name="robots" content="noindex, nofollow">
 </x-slot:head>
 <div>
-    <x-einschlag.banner :title="$this->episode->title" back="hoerbuecher.index" label="EARDRAX">
-        Folge {{ $this->episode->episode_number }} von {{ $this->episode->author }}
-    </x-einschlag.banner>
+    @can('access-dashboard')
+        <x-member-page>
+            <x-ui.page-header :title="$this->episode->title" description="Folge {{ $this->episode->episode_number }} von {{ $this->episode->author }}">
+                <x-slot:actions>
+                    <a class="btn btn-outline" href="{{ route('hoerbuecher.index') }}" wire:navigate>Alle Folgen</a>
+                </x-slot:actions>
+            </x-ui.page-header>
+        </x-member-page>
+    @else
+        <x-einschlag.banner :title="$this->episode->title" back="hoerbuecher.index" label="EARDRAX">
+            Folge {{ $this->episode->episode_number }} von {{ $this->episode->author }}
+        </x-einschlag.banner>
+    @endcan
     <div class="mx-frame mx-story mx-status-body mx-episode-detail">
         <section>
 

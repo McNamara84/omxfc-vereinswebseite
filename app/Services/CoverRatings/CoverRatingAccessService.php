@@ -8,6 +8,13 @@ use Illuminate\Support\Facades\Auth;
 
 class CoverRatingAccessService
 {
+    public function hasMemberRole(User $user): bool
+    {
+        $role = $user->mitgliederTeamRole();
+
+        return $role instanceof Role && $role !== Role::Anwaerter;
+    }
+
     public function ensureMemberAccess(): User
     {
         abort_unless((bool) config('cover-ratings.enabled'), 404);
@@ -15,8 +22,7 @@ class CoverRatingAccessService
         $user = Auth::user();
         abort_unless($user instanceof User, 403);
 
-        $role = $user->mitgliederTeamRole();
-        abort_unless($role instanceof Role && $role !== Role::Anwaerter, 403);
+        abort_unless($this->hasMemberRole($user), 403);
 
         return $user;
     }

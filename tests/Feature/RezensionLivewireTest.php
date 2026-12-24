@@ -10,6 +10,7 @@ use App\Livewire\RezensionIndex;
 use App\Livewire\RezensionShow;
 use App\Mail\NewReviewNotification;
 use App\Models\Book;
+use App\Models\BookCover;
 use App\Models\Review;
 use App\Models\ReviewBaxxSpecialOffer;
 use App\Models\ReviewComment;
@@ -65,6 +66,28 @@ test('index displays total review count per cycle', function (): void {
     Review::create(['team_id' => $teamId, 'user_id' => User::factory()->create()->id, 'book_id' => $book2->id, 'title' => 'R2', 'content' => str_repeat('B', 140)]);
     $user = $this->actingMember();
     Livewire::actingAs($user)->test(RezensionIndex::class)->assertSee('(2 Rezensionen)');
+});
+
+test('review shelf respects filters, image availability and the cover feature flag', function (): void {
+    Storage::fake('private');
+    Storage::disk('private')->put('maddrax.json', '[]');
+    $user = $this->actingMember();
+    $book = Book::create(['roman_number' => 700, 'title' => 'Roman', 'author' => 'Autor', 'cycle' => 'Weltrat']);
+    $cover = BookCover::factory()->for($book)->create();
+    $image = route('cover-ratings.image', [$cover, 'small']);
+
+    config(['cover-ratings.enabled' => true]);
+    Livewire::actingAs($user)->test(RezensionIndex::class)
+        ->assertSee($image)
+        ->set('roman_number', 701)
+        ->assertDontSee('Aus dem Regal');
+
+    config(['cover-ratings.enabled' => false]);
+    Livewire::actingAs($user)->test(RezensionIndex::class)->assertDontSee($image)->assertDontSee('Cover bewerten');
+
+    config(['cover-ratings.enabled' => true]);
+    $cover->update(['status' => 'missing']);
+    Livewire::actingAs($user)->test(RezensionIndex::class)->assertDontSee($image);
 });
 
 test('index prefers persisted cycle over stale json mapping', function (): void {

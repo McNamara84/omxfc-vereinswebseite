@@ -1,6 +1,6 @@
 {{-- resources/views/statistik/index.blade.php --}}
 <x-member-layout>
-    <x-member-page class="space-y-6">
+    <x-member-page class="mx-statistics space-y-6">
 
         @php
             $statisticSections = collect($statisticSections ?? []);
@@ -13,7 +13,7 @@
         <x-ui.page-header
             title="Statistik"
             eyebrow="Maddraxiversum in Zahlen"
-            description="Alle freischaltbaren Auswertungen zu Romanen, Autor:innen, Zyklen und Rezensionen an einem Ort, inklusive Schnellnavigation über alle Statistikabschnitte."
+            description="Wer hat wie viele Romane geschrieben? Entdecke die Zahlen zu Figuren, Zyklen und Bewertungen."
             data-testid="page-header"
         >
             <x-slot:actions>
@@ -24,8 +24,8 @@
             </x-slot:actions>
         </x-ui.page-header>
 
-        <div class="flex flex-col gap-6 lg:flex-row lg:items-start">
-            <div class="w-full lg:w-72 lg:flex-shrink-0">
+        <div class="mx-columns-internal">
+            <div class="min-w-0 mx-chart-nav">
                 @include('statistik.partials.quicknav', ['sections' => $statisticSections])
             </div>
 
@@ -42,9 +42,7 @@
                         Maddrax-Romane je Autor:in
                     </h2>
                     @if($sectionUnlocked)
-                    <div data-chart-wrapper class="mt-4">
-                        <canvas id="authorChart" data-statistik-chart="author" data-labels='@json($authorCounts->keys())' data-values='@json($authorCounts->values())' height="140" role="img" aria-labelledby="authorChartTitle"></canvas>
-                    </div>
+                    <x-einschlag.chart id="authorChart" type="author" :labels="$authorCounts->keys()" :values="$authorCounts->values()" heading="authorChartTitle" />
                     @endif
                     @include('statistik.lock-message', ['sectionId' => $section['id']])
                 </x-ui.panel>
@@ -288,9 +286,7 @@
                         Bewertungen des Euree-Zyklus
                     </h2>
                     @if($sectionUnlocked)
-                    <div data-chart-wrapper class="mt-4">
-                        <canvas id="eureeChart" data-statistik-chart="cycle" data-labels='@json($eureeLabels)' data-values='@json($eureeValues)' height="140" role="img" aria-labelledby="eureeChartTitle"></canvas>
-                    </div>
+                    <x-einschlag.chart id="eureeChart" type="cycle" :labels="$eureeLabels" :values="$eureeValues" heading="eureeChartTitle" />
                     @endif
                     @include('statistik.lock-message', ['sectionId' => $section['id']])
                 </x-ui.panel>
@@ -309,9 +305,7 @@
                         Bewertungen des Meeraka-Zyklus
                     </h2>
                     @if($sectionUnlocked)
-                    <div data-chart-wrapper class="mt-4">
-                        <canvas id="meerakaChart" data-statistik-chart="cycle" data-labels='@json($meerakaLabels)' data-values='@json($meerakaValues)' height="140" role="img" aria-labelledby="meerakaChartTitle"></canvas>
-                    </div>
+                    <x-einschlag.chart id="meerakaChart" type="cycle" :labels="$meerakaLabels" :values="$meerakaValues" heading="meerakaChartTitle" />
                     @endif
                     @include('statistik.lock-message', ['sectionId' => $section['id']])
                 </x-ui.panel>
@@ -330,9 +324,7 @@
                         Bewertungen des Expeditions-Zyklus
                     </h2>
                     @if($sectionUnlocked)
-                    <div data-chart-wrapper class="mt-4">
-                        <canvas id="expeditionChart" data-statistik-chart="cycle" data-labels='@json($expeditionLabels)' data-values='@json($expeditionValues)' height="140" role="img" aria-labelledby="expeditionChartTitle"></canvas>
-                    </div>
+                    <x-einschlag.chart id="expeditionChart" type="cycle" :labels="$expeditionLabels" :values="$expeditionValues" heading="expeditionChartTitle" />
                     @endif
                     @include('statistik.lock-message', ['sectionId' => $section['id']])
                 </x-ui.panel>
@@ -351,9 +343,7 @@
                         Bewertungen des Kratersee-Zyklus
                     </h2>
                     @if($sectionUnlocked)
-                    <div data-chart-wrapper class="mt-4">
-                        <canvas id="kraterseeChart" data-statistik-chart="cycle" data-labels='@json($kraterseeLabels)' data-values='@json($kraterseeValues)' height="140" role="img" aria-labelledby="kraterseeChartTitle"></canvas>
-                    </div>
+                    <x-einschlag.chart id="kraterseeChart" type="cycle" :labels="$kraterseeLabels" :values="$kraterseeValues" heading="kraterseeChartTitle" />
                     @endif
                     @include('statistik.lock-message', ['sectionId' => $section['id']])
                 </x-ui.panel>
@@ -372,9 +362,7 @@
                         Bewertungen des Daa'muren-Zyklus
                     </h2>
                     @if($sectionUnlocked)
-                    <div data-chart-wrapper class="mt-4">
-                        <canvas id="daaMurenChart" data-statistik-chart="cycle" data-labels='@json($daaMurenLabels)' data-values='@json($daaMurenValues)' height="140" role="img" aria-labelledby="daaMurenChartTitle"></canvas>
-                    </div>
+                    <x-einschlag.chart id="daaMurenChart" type="cycle" :labels="$daaMurenLabels" :values="$daaMurenValues" heading="daaMurenChartTitle" />
                     @endif
                     @include('statistik.lock-message', ['sectionId' => $section['id']])
                 </x-ui.panel>
@@ -393,9 +381,7 @@
                         Bewertungen des Wandler-Zyklus
                     </h2>
                     @if($sectionUnlocked)
-                    <div data-chart-wrapper class="mt-4">
-                        <canvas id="wandlerChart" data-statistik-chart="cycle" data-labels='@json($wandlerLabels)' data-values='@json($wandlerValues)' height="140" role="img" aria-labelledby="wandlerChartTitle"></canvas>
-                    </div>
+                    <x-einschlag.chart id="wandlerChart" type="cycle" :labels="$wandlerLabels" :values="$wandlerValues" heading="wandlerChartTitle" />
                     @endif
                     @include('statistik.lock-message', ['sectionId' => $section['id']])
                 </x-ui.panel>
@@ -414,9 +400,7 @@
                         Bewertungen des Mars-Zyklus
                     </h2>
                     @if($sectionUnlocked)
-                    <div data-chart-wrapper class="mt-4">
-                        <canvas id="marsChart" data-statistik-chart="cycle" data-labels='@json($marsLabels)' data-values='@json($marsValues)' height="140" role="img" aria-labelledby="marsChartTitle"></canvas>
-                    </div>
+                    <x-einschlag.chart id="marsChart" type="cycle" :labels="$marsLabels" :values="$marsValues" heading="marsChartTitle" />
                     @endif
                     @include('statistik.lock-message', ['sectionId' => $section['id']])
                 </x-ui.panel>
@@ -435,9 +419,7 @@
                         Bewertungen des Ausala-Zyklus
                     </h2>
                     @if($sectionUnlocked)
-                    <div data-chart-wrapper class="mt-4">
-                        <canvas id="ausalaChart" data-statistik-chart="cycle" data-labels='@json($ausalaLabels)' data-values='@json($ausalaValues)' height="140" role="img" aria-labelledby="ausalaChartTitle"></canvas>
-                    </div>
+                    <x-einschlag.chart id="ausalaChart" type="cycle" :labels="$ausalaLabels" :values="$ausalaValues" heading="ausalaChartTitle" />
                     @endif
                     @include('statistik.lock-message', ['sectionId' => $section['id']])
                 </x-ui.panel>
@@ -456,9 +438,7 @@
                         Bewertungen des Afra-Zyklus
                     </h2>
                     @if($sectionUnlocked)
-                    <div data-chart-wrapper class="mt-4">
-                        <canvas id="afraChart" data-statistik-chart="cycle" data-labels='@json($afraLabels)' data-values='@json($afraValues)' height="140" role="img" aria-labelledby="afraChartTitle"></canvas>
-                    </div>
+                    <x-einschlag.chart id="afraChart" type="cycle" :labels="$afraLabels" :values="$afraValues" heading="afraChartTitle" />
                     @endif
                     @include('statistik.lock-message', ['sectionId' => $section['id']])
                 </x-ui.panel>
@@ -477,9 +457,7 @@
                         Bewertungen des Antarktis-Zyklus
                     </h2>
                     @if($sectionUnlocked)
-                    <div data-chart-wrapper class="mt-4">
-                        <canvas id="antarktisChart" data-statistik-chart="cycle" data-labels='@json($antarktisLabels)' data-values='@json($antarktisValues)' height="140" role="img" aria-labelledby="antarktisChartTitle"></canvas>
-                    </div>
+                    <x-einschlag.chart id="antarktisChart" type="cycle" :labels="$antarktisLabels" :values="$antarktisValues" heading="antarktisChartTitle" />
                     @endif
                     @include('statistik.lock-message', ['sectionId' => $section['id']])
                 </x-ui.panel>
@@ -498,9 +476,7 @@
                         Bewertungen des Schatten-Zyklus
                     </h2>
                     @if($sectionUnlocked)
-                    <div data-chart-wrapper class="mt-4">
-                        <canvas id="schattenChart" data-statistik-chart="cycle" data-labels='@json($schattenLabels)' data-values='@json($schattenValues)' height="140" role="img" aria-labelledby="schattenChartTitle"></canvas>
-                    </div>
+                    <x-einschlag.chart id="schattenChart" type="cycle" :labels="$schattenLabels" :values="$schattenValues" heading="schattenChartTitle" />
                     @endif
                     @include('statistik.lock-message', ['sectionId' => $section['id']])
                 </x-ui.panel>
@@ -519,9 +495,7 @@
                         Bewertungen des Ursprung-Zyklus
                     </h2>
                     @if($sectionUnlocked)
-                    <div data-chart-wrapper class="mt-4">
-                        <canvas id="ursprungChart" data-statistik-chart="cycle" data-labels='@json($ursprungLabels)' data-values='@json($ursprungValues)' height="140" role="img" aria-labelledby="ursprungChartTitle"></canvas>
-                    </div>
+                    <x-einschlag.chart id="ursprungChart" type="cycle" :labels="$ursprungLabels" :values="$ursprungValues" heading="ursprungChartTitle" />
                     @endif
                     @include('statistik.lock-message', ['sectionId' => $section['id']])
                 </x-ui.panel>
@@ -540,9 +514,7 @@
                         Bewertungen des Streiter-Zyklus
                     </h2>
                     @if($sectionUnlocked)
-                    <div data-chart-wrapper class="mt-4">
-                        <canvas id="streiterChart" data-statistik-chart="cycle" data-labels='@json($streiterLabels)' data-values='@json($streiterValues)' height="140" role="img" aria-labelledby="streiterChartTitle"></canvas>
-                    </div>
+                    <x-einschlag.chart id="streiterChart" type="cycle" :labels="$streiterLabels" :values="$streiterValues" heading="streiterChartTitle" />
                     @endif
                     @include('statistik.lock-message', ['sectionId' => $section['id']])
                 </x-ui.panel>
@@ -561,9 +533,7 @@
                         Bewertungen des Archivar-Zyklus
                     </h2>
                     @if($sectionUnlocked)
-                    <div data-chart-wrapper class="mt-4">
-                        <canvas id="archivarChart" data-statistik-chart="cycle" data-labels='@json($archivarLabels)' data-values='@json($archivarValues)' height="140" role="img" aria-labelledby="archivarChartTitle"></canvas>
-                    </div>
+                    <x-einschlag.chart id="archivarChart" type="cycle" :labels="$archivarLabels" :values="$archivarValues" heading="archivarChartTitle" />
                     @endif
                     @include('statistik.lock-message', ['sectionId' => $section['id']])
                 </x-ui.panel>
@@ -582,9 +552,7 @@
                         Bewertungen des Zeitsprung-Zyklus
                     </h2>
                     @if($sectionUnlocked)
-                    <div data-chart-wrapper class="mt-4">
-                        <canvas id="zeitsprungChart" data-statistik-chart="cycle" data-labels='@json($zeitsprungLabels)' data-values='@json($zeitsprungValues)' height="140" role="img" aria-labelledby="zeitsprungChartTitle"></canvas>
-                    </div>
+                    <x-einschlag.chart id="zeitsprungChart" type="cycle" :labels="$zeitsprungLabels" :values="$zeitsprungValues" heading="zeitsprungChartTitle" />
                     @endif
                     @include('statistik.lock-message', ['sectionId' => $section['id']])
                 </x-ui.panel>
@@ -603,9 +571,7 @@
                         Bewertungen des Fremdwelt-Zyklus
                     </h2>
                     @if($sectionUnlocked)
-                    <div data-chart-wrapper class="mt-4">
-                        <canvas id="fremdweltChart" data-statistik-chart="cycle" data-labels='@json($fremdweltLabels)' data-values='@json($fremdweltValues)' height="140" role="img" aria-labelledby="fremdweltChartTitle"></canvas>
-                    </div>
+                    <x-einschlag.chart id="fremdweltChart" type="cycle" :labels="$fremdweltLabels" :values="$fremdweltValues" heading="fremdweltChartTitle" />
                     @endif
                     @include('statistik.lock-message', ['sectionId' => $section['id']])
                 </x-ui.panel>
@@ -624,9 +590,7 @@
                         Bewertungen des Parallelwelt-Zyklus
                     </h2>
                     @if($sectionUnlocked)
-                    <div data-chart-wrapper class="mt-4">
-                        <canvas id="parallelweltChart" data-statistik-chart="cycle" data-labels='@json($parallelweltLabels)' data-values='@json($parallelweltValues)' height="140" role="img" aria-labelledby="parallelweltChartTitle"></canvas>
-                    </div>
+                    <x-einschlag.chart id="parallelweltChart" type="cycle" :labels="$parallelweltLabels" :values="$parallelweltValues" heading="parallelweltChartTitle" />
                     @endif
                     @include('statistik.lock-message', ['sectionId' => $section['id']])
                 </x-ui.panel>
@@ -645,9 +609,7 @@
                         Bewertungen des Weltenriss-Zyklus
                     </h2>
                     @if($sectionUnlocked)
-                    <div data-chart-wrapper class="mt-4">
-                        <canvas id="weltenrissChart" data-statistik-chart="cycle" data-labels='@json($weltenrissLabels)' data-values='@json($weltenrissValues)' height="140" role="img" aria-labelledby="weltenrissChartTitle"></canvas>
-                    </div>
+                    <x-einschlag.chart id="weltenrissChart" type="cycle" :labels="$weltenrissLabels" :values="$weltenrissValues" heading="weltenrissChartTitle" />
                     @endif
                     @include('statistik.lock-message', ['sectionId' => $section['id']])
                 </x-ui.panel>
@@ -666,9 +628,7 @@
                         Bewertungen des Amraka-Zyklus
                     </h2>
                     @if($sectionUnlocked)
-                    <div data-chart-wrapper class="mt-4">
-                        <canvas id="amrakaChart" data-statistik-chart="cycle" data-labels='@json($amrakaLabels)' data-values='@json($amrakaValues)' height="140" role="img" aria-labelledby="amrakaChartTitle"></canvas>
-                    </div>
+                    <x-einschlag.chart id="amrakaChart" type="cycle" :labels="$amrakaLabels" :values="$amrakaValues" heading="amrakaChartTitle" />
                     @endif
                     @include('statistik.lock-message', ['sectionId' => $section['id']])
                 </x-ui.panel>
@@ -687,9 +647,7 @@
                         Bewertungen des Weltrat-Zyklus
                     </h2>
                     @if($sectionUnlocked)
-                    <div data-chart-wrapper class="mt-4">
-                        <canvas id="weltratChart" data-statistik-chart="cycle" data-labels='@json($weltratLabels)' data-values='@json($weltratValues)' height="140" role="img" aria-labelledby="weltratChartTitle"></canvas>
-                    </div>
+                    <x-einschlag.chart id="weltratChart" type="cycle" :labels="$weltratLabels" :values="$weltratValues" heading="weltratChartTitle" />
                     @endif
                     @include('statistik.lock-message', ['sectionId' => $section['id']])
                 </x-ui.panel>
@@ -708,9 +666,7 @@
                         Bewertungen der Hardcover
                     </h2>
                     @if($sectionUnlocked)
-                    <div data-chart-wrapper class="mt-4">
-                        <canvas id="hardcoverChart" data-statistik-chart="cycle" data-labels='@json($hardcoverLabels)' data-values='@json($hardcoverValues)' height="140" role="img" aria-labelledby="hardcoverChartTitle"></canvas>
-                    </div>
+                    <x-einschlag.chart id="hardcoverChart" type="cycle" :labels="$hardcoverLabels" :values="$hardcoverValues" heading="hardcoverChartTitle" />
                     @endif
                     @include('statistik.lock-message', ['sectionId' => $section['id']])
                 </x-ui.panel>
@@ -729,9 +685,7 @@
                         Maddrax-Hardcover je Autor:in
                     </h2>
                     @if($sectionUnlocked)
-                    <div data-chart-wrapper class="mt-4">
-                        <canvas id="hardcoverAuthorChart" data-statistik-chart="author" data-labels='@json($hardcoverAuthorCounts->keys())' data-values='@json($hardcoverAuthorCounts->values())' height="140" role="img" aria-labelledby="hardcoverAuthorChartTitle"></canvas>
-                    </div>
+                    <x-einschlag.chart id="hardcoverAuthorChart" type="author" :labels="$hardcoverAuthorCounts->keys()" :values="$hardcoverAuthorCounts->values()" heading="hardcoverAuthorChartTitle" />
                     @endif
                     @include('statistik.lock-message', ['sectionId' => $section['id']])
                 </x-ui.panel>
@@ -786,9 +740,7 @@
                         Bewertungen der Mission Mars-Heftromane
                     </h2>
                     @if($sectionUnlocked)
-                    <div data-chart-wrapper class="mt-4">
-                        <canvas id="missionMarsChart" data-statistik-chart="cycle" data-labels='@json($missionMarsLabels)' data-values='@json($missionMarsValues)' height="140" role="img" aria-labelledby="missionMarsChartTitle"></canvas>
-                    </div>
+                    <x-einschlag.chart id="missionMarsChart" type="cycle" :labels="$missionMarsLabels" :values="$missionMarsValues" heading="missionMarsChartTitle" />
                     @endif
                     @include('statistik.lock-message', ['sectionId' => $section['id']])
                 </x-ui.panel>
@@ -807,9 +759,7 @@
                         Mission Mars-Heftromane je Autor:in
                     </h2>
                     @if($sectionUnlocked)
-                    <div data-chart-wrapper class="mt-4">
-                        <canvas id="missionMarsAuthorChart" data-statistik-chart="author" data-labels='@json($missionMarsAuthorCounts->keys())' data-values='@json($missionMarsAuthorCounts->values())' height="140" role="img" aria-labelledby="missionMarsAuthorChartTitle"></canvas>
-                    </div>
+                    <x-einschlag.chart id="missionMarsAuthorChart" type="author" :labels="$missionMarsAuthorCounts->keys()" :values="$missionMarsAuthorCounts->values()" heading="missionMarsAuthorChartTitle" />
                     @endif
                     @include('statistik.lock-message', ['sectionId' => $section['id']])
                 </x-ui.panel>
@@ -828,9 +778,7 @@
                         Bewertungen der Das Volk der Tiefe-Heftromane
                     </h2>
                     @if($sectionUnlocked)
-                    <div data-chart-wrapper class="mt-4">
-                        <canvas id="volkDerTiefeChart" data-statistik-chart="cycle" data-labels='@json($volkDerTiefeLabels)' data-values='@json($volkDerTiefeValues)' height="140" role="img" aria-labelledby="volkDerTiefeChartTitle"></canvas>
-                    </div>
+                    <x-einschlag.chart id="volkDerTiefeChart" type="cycle" :labels="$volkDerTiefeLabels" :values="$volkDerTiefeValues" heading="volkDerTiefeChartTitle" />
                     @endif
                     @include('statistik.lock-message', ['sectionId' => $section['id']])
                 </x-ui.panel>
@@ -849,9 +797,7 @@
                         Das Volk der Tiefe-Heftromane je Autor:in
                     </h2>
                     @if($sectionUnlocked)
-                    <div data-chart-wrapper class="mt-4">
-                        <canvas id="volkDerTiefeAuthorChart" data-statistik-chart="author" data-labels='@json($volkDerTiefeAuthorCounts->keys())' data-values='@json($volkDerTiefeAuthorCounts->values())' height="140" role="img" aria-labelledby="volkDerTiefeAuthorChartTitle"></canvas>
-                    </div>
+                    <x-einschlag.chart id="volkDerTiefeAuthorChart" type="author" :labels="$volkDerTiefeAuthorCounts->keys()" :values="$volkDerTiefeAuthorCounts->values()" heading="volkDerTiefeAuthorChartTitle" />
                     @endif
                     @include('statistik.lock-message', ['sectionId' => $section['id']])
                 </x-ui.panel>
@@ -870,9 +816,7 @@
                         Bewertungen der 2012-Heftromane
                     </h2>
                     @if($sectionUnlocked)
-                    <div data-chart-wrapper class="mt-4">
-                        <canvas id="zweitausendzwoelfChart" data-statistik-chart="cycle" data-labels='@json($zweitausendzwoelfLabels)' data-values='@json($zweitausendzwoelfValues)' height="140" role="img" aria-labelledby="zweitausendzwoelfChartTitle"></canvas>
-                    </div>
+                    <x-einschlag.chart id="zweitausendzwoelfChart" type="cycle" :labels="$zweitausendzwoelfLabels" :values="$zweitausendzwoelfValues" heading="zweitausendzwoelfChartTitle" />
                     @endif
                     @include('statistik.lock-message', ['sectionId' => $section['id']])
                 </x-ui.panel>
@@ -891,9 +835,7 @@
                         2012-Heftromane je Autor:in
                     </h2>
                     @if($sectionUnlocked)
-                    <div data-chart-wrapper class="mt-4">
-                        <canvas id="zweitausendzwoelfAuthorChart" data-statistik-chart="author" data-labels='@json($zweitausendzwoelfAuthorCounts->keys())' data-values='@json($zweitausendzwoelfAuthorCounts->values())' height="140" role="img" aria-labelledby="zweitausendzwoelfAuthorChartTitle"></canvas>
-                    </div>
+                    <x-einschlag.chart id="zweitausendzwoelfAuthorChart" type="author" :labels="$zweitausendzwoelfAuthorCounts->keys()" :values="$zweitausendzwoelfAuthorCounts->values()" heading="zweitausendzwoelfAuthorChartTitle" />
                     @endif
                     @include('statistik.lock-message', ['sectionId' => $section['id']])
                 </x-ui.panel>
@@ -912,9 +854,7 @@
                         Bewertungen der Die Abenteurer-Heftromane
                     </h2>
                     @if($sectionUnlocked)
-                    <div data-chart-wrapper class="mt-4">
-                        <canvas id="abenteurerChart" data-statistik-chart="cycle" data-labels='@json($abenteurerLabels)' data-values='@json($abenteurerValues)' height="140" role="img" aria-labelledby="abenteurerChartTitle"></canvas>
-                    </div>
+                    <x-einschlag.chart id="abenteurerChart" type="cycle" :labels="$abenteurerLabels" :values="$abenteurerValues" heading="abenteurerChartTitle" />
                     @endif
                     @include('statistik.lock-message', ['sectionId' => $section['id']])
                 </x-ui.panel>
@@ -933,9 +873,7 @@
                         Die Abenteurer-Heftromane je Autor:in
                     </h2>
                     @if($sectionUnlocked)
-                    <div data-chart-wrapper class="mt-4">
-                        <canvas id="abenteurerAuthorChart" data-statistik-chart="author" data-labels='@json($abenteurerAuthorCounts->keys())' data-values='@json($abenteurerAuthorCounts->values())' height="140" role="img" aria-labelledby="abenteurerAuthorChartTitle"></canvas>
-                    </div>
+                    <x-einschlag.chart id="abenteurerAuthorChart" type="author" :labels="$abenteurerAuthorCounts->keys()" :values="$abenteurerAuthorCounts->values()" heading="abenteurerAuthorChartTitle" />
                     @endif
                     @include('statistik.lock-message', ['sectionId' => $section['id']])
                 </x-ui.panel>

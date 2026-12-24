@@ -69,7 +69,7 @@
 
                             <div class="flex flex-wrap items-center justify-between gap-3">
                                 @if ($model->reward)
-                                    <x-badge :value="$model->reward->cost_baxx . ' Baxx'" class="{{ $unlocked ? 'badge-success' : 'badge-ghost' }}" icon="o-currency-dollar" />
+                                    <x-badge :value="$model->reward->cost_baxx . ' Baxx'" class="{{ $unlocked ? 'badge-success' : 'badge-ghost' }}" icon="o-credit-card" />
                                 @else
                                     <x-badge value="Kostenlos" class="badge-success" icon="o-gift" />
                                 @endif

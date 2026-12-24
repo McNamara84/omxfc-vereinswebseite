@@ -98,6 +98,6 @@ class HoerbuchIndex extends Component
     public function render()
     {
         return view('livewire.hoerbuch-index')
-            ->layout('layouts.app', ['title' => 'Hörbuchfolgen']);
+            ->layout(auth()->user()?->can('access-dashboard') ? 'layouts.member' : 'layouts.app', ['title' => 'Hörbuchfolgen']);
     }
 }

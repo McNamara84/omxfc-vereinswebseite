@@ -4,11 +4,13 @@ namespace App\Livewire;
 
 use App\Enums\Role;
 use App\Models\Reward;
+use App\Models\Team;
 use App\Services\BildersucheAccessService;
 use App\Services\MaddraxiversumAccess;
 use App\Services\ReviewBaxxService;
 use App\Services\RewardService;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Validation\ValidationException;
 use Livewire\Attributes\Computed;
@@ -23,9 +25,32 @@ class BelohnungenIndex extends Component
     #[Url(except: 'alle')]
     public string $categoryFilter = 'alle';
 
-    public function mount(): void
+    public bool $showHistory = false;
+
+    /** @return Collection<int, array{at: mixed, label: string, amount: int}> */
+    #[Computed]
+    public function movements(): Collection
     {
-        // Nothing to mount — computed properties handle data loading.
+        $user = Auth::user();
+        $team = Team::membersTeam();
+        if (! $team) {
+            return collect();
+        }
+
+        // Nur das Vereinskonto auswerten. Eine Erstattung ist eine eigene Bewegung.
+        $credits = $user->points()->where('team_id', $team->id)->with('todo:id,title')
+            ->latest()->limit(20)->get()->map(fn ($entry) => [
+                'at' => $entry->created_at, 'label' => $entry->todo?->title ?? 'Baxx-Buchung', 'amount' => $entry->points,
+            ]);
+        $purchases = $user->rewardPurchases()->where('wallet_team_id', $team->id)->with('reward:id,title');
+        $debits = (clone $purchases)->latest('purchased_at')->limit(20)->get()->map(fn ($entry) => [
+            'at' => $entry->purchased_at, 'label' => $entry->reward?->title ?? 'Freischaltung', 'amount' => -$entry->cost_baxx,
+        ]);
+        $refunds = $purchases->refunded()->latest('refunded_at')->limit(20)->get()->map(fn ($entry) => [
+            'at' => $entry->refunded_at, 'label' => 'Erstattung · '.($entry->reward?->title ?? 'Freischaltung'), 'amount' => $entry->cost_baxx,
+        ]);
+
+        return $credits->concat($debits)->concat($refunds)->sortByDesc('at')->take(20)->values();
     }
 
     #[Computed]
@@ -173,7 +198,11 @@ class BelohnungenIndex extends Component
         }
 
         // Invalidate computed caches (earnedBaxx bleibt – ein Kauf ändert nicht die verdienten Baxx)
-        unset($this->walletState, $this->availableBaxx, $this->spentBaxx, $this->walletWarning, $this->hasAvailableWallet, $this->rewards);
+        unset($this->walletState, $this->availableBaxx, $this->spentBaxx, $this->walletWarning, $this->hasAvailableWallet, $this->rewards, $this->movements);
+        $this->dispatch('baxx-updated', balance: $this->walletState['availableBaxx']);
+        if (isset($purchase)) {
+            $this->dispatch('refresh-navigation-menu');
+        }
     }
 
     public function updatedFilter(): void

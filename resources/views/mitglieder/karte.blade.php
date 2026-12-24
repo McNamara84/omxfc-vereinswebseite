@@ -64,9 +64,9 @@
                                 </p>
 
                                 <div class="mt-4 flex flex-wrap justify-center gap-2">
-                                    <x-badge :value="$reward->cost_baxx . ' Baxx Preis'" class="badge-primary" icon="o-currency-dollar" />
+                                    <x-badge :value="$reward->cost_baxx . ' Baxx Preis'" class="badge-primary" icon="o-credit-card" />
                                     @if (is_int($availableBaxx))
-                                        <x-badge :value="$availableBaxx . ' Baxx verfügbar'" class="badge-success" icon="o-banknotes" />
+                                        <x-badge :value="$availableBaxx . ' Baxx verfügbar'" class="badge-success" icon="o-credit-card" />
                                     @else
                                         <x-badge value="Guthaben wird geprüft" class="badge-warning" icon="o-exclamation-triangle" />
                                     @endif

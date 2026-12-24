@@ -25,7 +25,7 @@
             </x-slot:actions>
         </x-ui.page-header>
 
-        <section class="grid gap-6 xl:grid-cols-[minmax(0,1fr)_minmax(18rem,0.78fr)] xl:items-start">
+        <section class="mx-columns-internal">
             @if($downloads->isEmpty())
                 <x-ui.panel title="Aktuell keine Downloads" description="Sobald neue Dateien veröffentlicht werden, erscheinen sie hier automatisch im passenden Bereich.">
                     <x-alert icon="o-information-circle" class="alert-info">

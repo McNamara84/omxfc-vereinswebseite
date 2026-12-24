@@ -1,0 +1,96 @@
+/* MAPDRAX gehört zur Kartenfunktion. Nur die aktive Karte lädt Leaflet und diese Bedienelemente. */
+.mx-atlas .leaflet-bar,
+.mx-atlas .country-unlock,
+.mx-atlas .leaflet-control-zoom a,
+.mx-atlas .map-feedback-trigger {
+    background: var(--color-base-100);
+    color: var(--color-base-content);
+    border: 1px solid var(--omxfc-line);
+    border-radius: .375rem;
+    box-shadow: 0 4px 14px #0006;
+}
+.mx-atlas .country-unlock strong { color: var(--color-primary); }
+.mx-atlas .leaflet-bar a {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border: 0;
+    background-color: var(--color-base-100);
+    color: var(--color-base-content);
+}
+.mx-atlas .leaflet-bar a + a { border-top: 1px solid var(--omxfc-line); }
+.mx-atlas .leaflet-bar .leaflet-disabled { color: #99958a; }
+.mx-atlas .leaflet-bar a:hover, .mx-atlas .country-unlock:hover, .mx-atlas .map-feedback-trigger:hover {
+    color: var(--color-primary);
+    background-color: #39271c;
+}
+.mx-atlas [data-maddraxiversum-map] .leaflet-control-attribution {
+    background: #100f0de8;
+    color: var(--color-secondary);
+    padding-inline: .5rem;
+    border-radius: 0;
+}
+.mx-atlas [data-maddraxiversum-map] .leaflet-control-attribution a, .mx-atlas .journey-panel.map-sources a { color: var(--color-base-content); }
+.mx-atlas [data-map-sources] { width: auto; padding: 0 .25rem; }
+.mx-atlas [data-map-sources]::before { color: var(--color-primary); }
+.mx-atlas [data-map-sources]::after { content: "Kartenquellen"; margin-left: .4rem; }
+.mx-atlas .map-feedback { bottom: 3.25rem; }
+.mx-atlas .map-feedback-trigger { min-height: 44px; }
+.mx-atlas .map-feedback-trigger svg { color: var(--color-primary); }
+.mx-atlas .journey-panel {
+    --ink: var(--color-base-content);
+    --paper: var(--color-base-100);
+    --muted: var(--omxfc-muted);
+    --rule: var(--omxfc-line);
+    --rust: var(--color-primary);
+    border: 1px solid var(--rule);
+    border-radius: .375rem;
+    color: var(--ink);
+    box-shadow: 0 6px 24px #0005;
+    color-scheme: dark;
+    font-weight: 500;
+}
+.mx-atlas .journey-controls { max-height: calc(100% - var(--controls-inset) - 7rem); }
+.mx-atlas .map-controls-toggle {
+    font: 700 1.125rem/1.1 var(--font-condensed);
+    text-transform: uppercase;
+    min-height: 48px;
+}
+.mx-atlas .journey-panel :focus-visible, .mx-atlas .journey-figures input:focus-visible + span {
+    outline-color: var(--color-primary);
+}
+.mx-atlas :is(.map-controls-toggle, .journey-fold, .journey-lists, .journey-row, .place-switches) img {
+    filter: brightness(0) invert(.9);
+}
+.mx-atlas .map-controls-toggle img:first-child { filter: brightness(0) saturate(100%) invert(53%) sepia(88%) saturate(2169%) hue-rotate(339deg); }
+.mx-atlas .journey-lists { gap: .5rem; padding-block: .75rem; }
+.mx-atlas .journey-lists button { min-height: 40px; flex: 1; justify-content: center; }
+.mx-atlas :is(.journey-fold, .journey-lists button, .map-feedback-position, .journey-place > span),
+.mx-atlas .journey-panel header button:hover,
+.mx-atlas [data-journey-books] button:hover,
+.mx-atlas [data-journey-cycles] input:not(:checked) { background: #302d28; }
+.mx-atlas :is(.journey-key, .journey-figures, #journey-legend, .map-feedback-form textarea) {
+    background: var(--color-neutral);
+    color: var(--color-base-content);
+    border-radius: .25rem;
+}
+.mx-atlas .map-feedback-form textarea { border-color: var(--omxfc-line); }
+.mx-atlas .journey-figures span { border-radius: .2rem; }
+.mx-atlas .journey-figures input:checked + span,
+.mx-atlas .journey-done, .mx-atlas .map-sources-close,
+.mx-atlas .map-feedback-form footer button:not([data-cancel-feedback]):enabled,
+.mx-atlas [data-map-controls] .toggle:checked {
+    color: var(--color-primary-content);
+    background-color: var(--color-primary);
+}
+.mx-atlas .map-feedback-form [role="alert"] { color: var(--color-error); }
+.mx-atlas :is([data-place-controls] summary span, [data-feedback-success] > svg) { color: var(--color-primary); }
+.mx-atlas .place-types label { color: var(--ink); border-color: var(--rule); }
+.mx-atlas .place-types label:has(:checked) { background: #39271c; border-color: var(--rust); }
+@container map (width < 560px) {
+    .mx-atlas [data-map-sources]::after { content: none; }
+    .mx-atlas .map-feedback { bottom: 4.5rem; }
+    .mx-atlas .journey-controls { max-height: calc(100% - 8.75rem); }
+    .mx-atlas .journey-lists { flex-wrap: wrap; }
+}

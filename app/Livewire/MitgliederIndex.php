@@ -10,6 +10,7 @@ use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Livewire\Attributes\Computed;
+use Livewire\Attributes\Locked;
 use Livewire\Attributes\Url;
 use Livewire\Component;
 
@@ -23,6 +24,14 @@ class MitgliederIndex extends Component
 
     #[Url(except: false)]
     public bool $nurOnline = false;
+
+    #[Url(as: 'suche', except: '')]
+    public string $search = '';
+
+    private const int PAGE_SIZE = 15;
+
+    #[Locked]
+    public int $limit = self::PAGE_SIZE;
 
     private UserRoleService $userRoleService;
 
@@ -74,17 +83,29 @@ class MitgliederIndex extends Component
         }
 
         if ($this->sortBy === 'role') {
-            return $query->orderByPivot('role', $this->sortDir)->get();
+            $query->orderByPivot('role', $this->sortDir);
+        } elseif ($this->sortBy === 'name') {
+            $query->orderBy(DB::raw($this->displayNameSortExpression()), $this->sortDir);
+        } else {
+            $query->orderBy($this->sortBy, $this->sortDir);
         }
 
-        if ($this->sortBy === 'name') {
-            return $query
-                ->orderBy(DB::raw($this->displayNameSortExpression()), $this->sortDir)
-                ->orderBy('users.id')
-                ->get();
+        $members = $query->orderBy('users.id')->get();
+        $needle = trim($this->search);
+        if ($needle === '') {
+            return $members;
         }
 
-        return $query->orderBy($this->sortBy, $this->sortDir)->get();
+        // Nur tatsächlich sichtbare Angaben durchsuchen, auch bei direkt eingegebener URL.
+        return $members->filter(function (User $member) use ($needle): bool {
+            $fields = [$member->nicknameOrName(), ...$member->displayAliases()];
+            if ($this->canViewDetails) {
+                $fields[] = $member->stadt;
+                $fields[] = $member->vorname.' '.$member->nachname;
+            }
+
+            return mb_stripos(implode(' ', $fields), $needle) !== false;
+        })->values();
     }
 
     private function displayNameSortExpression(): string
@@ -142,11 +163,24 @@ class MitgliederIndex extends Component
             $this->sortDir = $column === 'last_activity' ? 'desc' : 'asc';
         }
 
+        $this->limit = self::PAGE_SIZE;
         unset($this->members, $this->onlineUserIdSet);
+    }
+
+    public function loadMore(bool $all = false): void
+    {
+        $this->limit = $all ? $this->members->count() : $this->limit + self::PAGE_SIZE;
+    }
+
+    public function updatedSearch(): void
+    {
+        $this->limit = self::PAGE_SIZE;
+        unset($this->members);
     }
 
     public function updatedNurOnline(): void
     {
+        $this->limit = self::PAGE_SIZE;
         unset($this->members, $this->onlineUserIdSet);
     }
 

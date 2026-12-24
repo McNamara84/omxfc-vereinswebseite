@@ -4,7 +4,7 @@
             alt="Matt und Aruula am Potomac vor den Ruinen von Waashton" fetchpriority="high">
         <div class="mx-frame mx-intro">
             <p class="mx-kicker">{{ $homeContent['hero']['eyebrow'] }}</p>
-            <h1>Willkommen<br> im Jahr <span>2557</span></h1>
+            <h1 aria-label="Willkommen im Jahr 2557">Willkommen<br> im Jahr <span class="mx-year"><span data-echo="2027">2557</span><span data-echo="2557" aria-hidden="true">2027</span><input type="checkbox" aria-label="Jahreswechsel anhalten" title="Jahreswechsel anhalten oder fortsetzen"></span></h1>
             <p>Tausche Romane und hör neue Fanhörbücher vorab. Als Mitglied hast du beim Fantreffen freien Eintritt.</p>
             <div class="mx-hero-actions">
                 <a class="mx-cta" href="{{ route('mitglied.werden') }}" wire:navigate>Mitglied werden</a>

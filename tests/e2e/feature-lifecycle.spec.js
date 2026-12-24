@@ -473,6 +473,34 @@ test('Millan opens on the world map, keeps the full viewport covered and restore
     expect(errors).toEqual([]);
 });
 
+test('MAPDRAX fills the space below the header and folds its controls on narrow screens', async ({ page }) => {
+    test.setTimeout(90_000);
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await login(page);
+    await page.goto('/maddraxiversum');
+    const map = page.getByRole('region', { name: 'Interaktive Weltkarte MAPDRAX' });
+    const fold = page.getByRole('button', { name: 'Kartensteuerung' });
+    await ready(page, '[data-maddraxiversum-map]');
+    await expect(fold).toHaveAttribute('aria-expanded', 'true');
+    const matchesHeight = () => map.evaluate(element => {
+        const { top, bottom } = element.getBoundingClientRect();
+        const header = document.querySelector('.mx-member-bar').getBoundingClientRect();
+        return Math.abs(top - header.bottom) < 2 && Math.abs(bottom - innerHeight) < 2;
+    });
+    await expect.poll(matchesHeight).toBe(true);
+    const before = await map.boundingBox();
+    await page.getByRole('button', { name: 'Seitenleiste umschalten' }).click();
+    await expect.poll(async () => (await map.boundingBox()).width).toBeGreaterThan(before.width);
+    await expect(map.locator('.leaflet-tile-loaded').first()).toBeVisible({ timeout: 45_000 });
+    await page.setViewportSize({ width: 390, height: 844 });
+    await expect(fold).toHaveAttribute('aria-expanded', 'false');
+    await expect.poll(matchesHeight).toBe(true);
+    await expect(page.locator('.map-feedback-trigger')).toBeInViewport();
+    await fold.click();
+    await expect(page.locator('#map-settings')).toBeVisible();
+    await expect(page.locator('.leaflet-control-attribution')).toBeInViewport();
+});
+
 test('the map starts without wiki markers or a selected novel and remembers the folded controls', async ({ page }) => {
     test.setTimeout(60_000);
     await page.setViewportSize({ width: 1915, height: 943 });

@@ -25,7 +25,12 @@ afterEach(function (): void {
 test('admin can view index and episodes', function (): void {
     $user = $this->actingMember('Admin');
     $episode = AudiobookEpisode::create(['episode_number' => 'F1', 'title' => 'Erste Folge', 'author' => 'Autor', 'planned_release_date' => '2025', 'status' => 'Skripterstellung', 'responsible_user_id' => null, 'progress' => 50, 'roles_total' => 10, 'roles_filled' => 5, 'notes' => 'Bemerkung']);
-    $this->actingAs($user)->get(route('hoerbuecher.index'))->assertOk()->assertSee('Erste Folge')->assertSee($episode->planned_release_date)->assertSee('Bemerkung')->assertSee('50%')->assertSee('5/10')->assertSee(route('hoerbuecher.create'))->assertSee('id="episode-select-filters"', false)->assertSee('<fieldset', false)->assertSee('id="episode-checkbox-filters"', false)->assertSee('<legend class="text-sm font-semibold text-base-content w-full mb-2">Checkbox-Filter</legend>', false)->assertSee('href="'.route('hoerbuecher.show', $episode).'"', false)->assertSee('wire:navigate', false)->assertSee('Unveröffentlicht')->assertSee('Unveröffentlichte Folgen werden angezeigt, solange der Filter aktiv ist. Deaktiviere den Filter, um bereits veröffentlichte Folgen einzublenden.', false)->assertDontSee('onclick="window.location', false)->assertDontSee('onkeydown', false)->assertDontSee('role="button"', false)->assertDontSee('tabindex="0"', false);
+    $response = $this->actingAs($user)->get(route('hoerbuecher.index'))->assertOk()->assertSee('Erste Folge')->assertSee($episode->planned_release_date)->assertSee('Bemerkung')->assertSee('50%')->assertSee('5/10')->assertSee(route('hoerbuecher.create'))->assertSee('id="episode-select-filters"', false)->assertSee('<fieldset', false)->assertSee('id="episode-checkbox-filters"', false)->assertSee('<legend class="text-sm font-semibold text-base-content w-full mb-2">Checkbox-Filter</legend>', false)->assertSee('href="'.route('hoerbuecher.show', $episode).'"', false)->assertSee('wire:navigate', false)->assertSee('Unveröffentlicht')->assertSee('Unveröffentlichte Folgen werden angezeigt, solange der Filter aktiv ist. Deaktiviere den Filter, um bereits veröffentlichte Folgen einzublenden.', false)->assertDontSee('onclick="window.location', false)->assertDontSee('onkeydown', false)->assertDontSee('role="button"', false);
+
+    // Die geführte Tour liegt außerhalb des Inhalts und benötigt selbst einen Tastaturfokus.
+    $content = (new Crawler($response->getContent()))->filter('#main-content');
+    expect($content->filter('tbody a[href]')->count())->toBeGreaterThan(0)
+        ->and($content->filter('[tabindex="0"]')->count())->toBe(0);
 });
 
 test('member can view index', function (): void {

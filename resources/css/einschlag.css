@@ -165,6 +165,48 @@
 .mx-intro { display: flex; flex-direction: column; justify-content: center; gap: 1.5rem; }
 .mx-hero .mx-intro { flex: 1; padding-block: 2.5rem; }
 .mx-hero h1 { font-size: clamp(5rem, 7.78vw, 7rem); line-height: 1.08; letter-spacing: -.014em; }
+/* Beide Zahlen belegen dieselbe Zelle. Auch beim Wechsel bleibt die Zeile gleich breit. */
+.mx-year { display: inline-grid; position: relative; vertical-align: baseline; }
+.mx-year > span { grid-area: 1 / 1; position: relative; }
+.mx-year > [aria-hidden] { opacity: 0; }
+.mx-year input { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+    .mx-year input {
+        display: block;
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        cursor: pointer;
+        opacity: 0;
+        z-index: 1;
+    }
+    .mx-year:has(:focus-visible) { outline: 2px solid currentColor; outline-offset: .05em; }
+    .mx-year:not(:has(:checked)) > span { animation: mx-year-swap 8s steps(1) infinite; }
+    .mx-year:not(:has(:checked)) > [aria-hidden] { animation-delay: -4s; }
+    .mx-year:not(:has(:checked)) > span::after {
+        content: attr(data-echo);
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        color: var(--color-base-content);
+        text-shadow: -.04em 0 #e64213, .04em 0 #4bbfbf;
+        animation: mx-year-slice 4s steps(1) infinite;
+    }
+}
+@keyframes mx-year-swap {
+    0%, 46% { opacity: 1; transform: none; text-shadow: none; }
+    47% { transform: translateX(-.03em) skew(-4deg); text-shadow: .04em 0 #4bbfbf; }
+    48% { transform: translateX(.025em); text-shadow: -.04em 0 #e64213; }
+    49% { opacity: 1; transform: none; }
+    50%, 100% { opacity: 0; }
+}
+@keyframes mx-year-slice {
+    0%, 99% { opacity: 0; }
+    94% { opacity: 1; clip-path: inset(14% 0 66%); transform: translateX(.08em); }
+    96% { clip-path: inset(65% 0 22%); transform: translateX(-.1em); }
+    98% { clip-path: inset(39% 0 44%); transform: translateX(.05em); }
+}
 .mx-hero .mx-intro > p:not(.mx-kicker) { max-width: 34.375rem; font-size: 1.3125rem; line-height: 1.48; }
 .mx-home .mx-intro > p:not(.mx-kicker) { font-weight: 500; text-wrap: balance; }
 .mx-hero-actions { display: flex; gap: 1.75rem; align-items: center; margin-top: .625rem; }

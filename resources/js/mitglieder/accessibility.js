@@ -28,17 +28,23 @@ export const buildMembersTableSummary = ({
     sortBy = 'name',
     sortDir = 'asc',
     filterOnline = false,
+    hasSearch = false,
+    visibleMembers,
     totalMembers,
 } = {}) => {
     const sortLabel = resolveSortLabel(sortBy);
     const directionLabel = resolveDirectionLabel(sortDir);
-    const filterSummary = filterOnline
+    const filterSummary = hasSearch
+        ? (filterOnline ? 'Online-Mitglieder passend zur Suche.' : 'Mitglieder passend zur Suche.')
+        : filterOnline
         ? 'Es werden nur Mitglieder angezeigt, die aktuell online sind.'
         : 'Es werden alle aktiven Mitglieder angezeigt.';
 
     const total = Number.isFinite(totalMembers) ? totalMembers : Number.parseInt(totalMembers ?? Number.NaN, 10);
     const memberSummary = formatMemberCount(total);
-    const countSentence = memberSummary ? ` Insgesamt sind ${memberSummary} sichtbar.` : '';
+    const countSentence = visibleMembers < total
+        ? ` ${visibleMembers} von ${total} Mitgliedern sichtbar.`
+        : memberSummary ? ` Insgesamt sind ${memberSummary} sichtbar.` : '';
 
     return `Mitgliederliste, sortiert nach ${sortLabel} in ${directionLabel} Reihenfolge. ${filterSummary}${countSentence}`;
 };
@@ -104,6 +110,8 @@ export const enhanceMembersTable = (table) => {
         sortBy,
         sortDir,
         filterOnline,
+        hasSearch: parseBoolean(dataset.membersSearch),
+        visibleMembers: parseTotal(dataset.membersVisible),
         totalMembers,
     });
 

@@ -1,5 +1,5 @@
 <div>
-<x-member-page>
+<x-member-page class="mx-directory">
     @if(session('status'))
     <x-alert class="alert-success mb-4">
         {{ session('status') }}
@@ -15,7 +15,7 @@
     <x-ui.page-header
         eyebrow="Mitgliederbereich"
         title="Mitglieder"
-        description="Aktive Vereinsmitglieder, Rollen und Kontaktwege in einer einheitlichen Verwaltungsoberfläche."
+        description="Hier findest du die Kontaktwege, die andere Mitglieder freigegeben haben."
     >
         <x-slot:actions>
             <x-button
@@ -30,10 +30,7 @@
 
     <x-ui.panel>
         <x-slot:header>
-            <div class="space-y-2">
-                <h2 data-members-heading class="font-display text-2xl font-semibold tracking-tight text-base-content">Mitgliederliste</h2>
-                <p class="max-w-3xl text-sm leading-relaxed text-base-content/72">Sortiere die Übersicht nach Rolle, Eintritt oder Aktivität und filtere bei Bedarf auf aktuell online sichtbare Mitglieder.</p>
-            </div>
+            <h2 data-members-heading class="font-display">Mitgliederliste</h2>
         </x-slot:header>
 
     @php
@@ -50,29 +47,35 @@
         $filterSummary = $filterOnlineActive
             ? 'Es werden nur Mitglieder angezeigt, die aktuell online sind.'
             : 'Es werden alle aktiven Mitglieder angezeigt.';
+        $hasSearch = trim($search) !== '';
+        if ($hasSearch) {
+            $filterSummary = $nurOnline ? 'Online-Mitglieder passend zur Suche.' : 'Mitglieder passend zur Suche.';
+        }
         $memberCount = $this->members->count();
+        $visibleMembers = $this->members->take($limit);
+        $hasMore = $memberCount > $limit;
         $memberCountSummary = $memberCount === 1
             ? '1 Mitglied'
             : $memberCount . ' Mitglieder';
         $fallbackSummary = sprintf(
-            'Mitgliederliste, sortiert nach %s in %s Reihenfolge. %s Insgesamt sind %s sichtbar.',
+            'Mitgliederliste, sortiert nach %s in %s Reihenfolge. %s %s',
             $sortLabel,
             $directionLabel,
             $filterSummary,
-            $memberCountSummary
+            $hasMore ? "$limit von $memberCount Mitgliedern sichtbar." : "Insgesamt sind $memberCountSummary sichtbar."
         );
     @endphp
     <p id="members-table-summary" data-members-summary class="sr-only" aria-live="polite">{{ $fallbackSummary }}</p>
 
-    <!-- Filter -->
-    <div class="mb-6">
-        <div class="flex flex-wrap gap-4 items-center">
-            <x-checkbox
-                label="Nur online"
-                wire:model.live="nurOnline"
-                data-testid="mitglieder-filter-online"
-            />
-        </div>
+    <div class="mx-member-filter">
+        <label class="input w-full">
+            <x-icon name="o-magnifying-glass" class="size-5 shrink-0" />
+            <input type="search" wire:model.live.debounce.300ms="search" maxlength="100"
+                   placeholder="{{ $this->canViewDetails ? 'Name oder Ort eingeben' : 'Nickname, Name oder Pseudonym' }}"
+                   aria-label="Mitglieder durchsuchen" data-testid="mitglieder-search">
+        </label>
+        <x-checkbox label="Nur online" wire:model.live="nurOnline" data-testid="mitglieder-filter-online" />
+        <span class="mx-label">{{ $hasMore ? "$limit von $memberCount Mitgliedern" : $memberCountSummary }}</span>
     </div>
 
     <!-- Export-Funktionen für berechtigte Benutzer -->
@@ -139,15 +142,15 @@
     @endif
 
     <!-- Desktop-Ansicht (versteckt auf Mobilgeräten) -->
-    <div class="hidden md:block">
+    <div class="mx-directory-table hidden md:block">
 
     {{-- Skeleton Loading State --}}
-    <div wire:loading.delay wire:target="sort, nurOnline">
+    <div wire:loading.delay wire:target="sort, nurOnline, search">
         <x-skeleton-table :columns="$this->canViewDetails ? 7 : 4" :rows="10" :hasAvatar="true" />
     </div>
 
     {{-- Echte Tabelle --}}
-    <div wire:loading.remove wire:target="sort, nurOnline">
+    <div wire:loading.remove wire:target="sort, nurOnline, search">
     @php
         $nameSortState = $sortBy === 'name' ? ($sortDir === 'desc' ? 'descending' : 'ascending') : 'none';
         $mitgliedSeitSortState = $sortBy === 'mitglied_seit' ? ($sortDir === 'desc' ? 'descending' : 'ascending') : 'none';
@@ -162,6 +165,8 @@
         data-members-sort="{{ $sortBy }}"
         data-members-dir="{{ $sortDir }}"
         data-members-filter-online="{{ $nurOnline ? 'true' : 'false' }}"
+        data-members-search="{{ $hasSearch ? 'true' : 'false' }}"
+        data-members-visible="{{ $visibleMembers->count() }}"
         data-members-total="{{ $memberCount }}"
         data-members-summary-id="members-table-summary"
         aria-describedby="members-table-summary">
@@ -218,14 +223,14 @@
             </button>
         </th>
 
-        <th scope="col" class="hidden lg:table-cell">Details</th>
+        <th scope="col">Details</th>
         @endif
 
         <th scope="col" class="text-center">Aktionen</th>
     </tr>
     </thead>
     <tbody>
-    @forelse($this->members as $member)
+    @forelse($visibleMembers as $member)
     @php
         $memberAlias = $member->displayAlias();
         $memberDisplayName = $member->nicknameOrName();
@@ -238,7 +243,7 @@
         {{-- Name --}}
         <td>
             <a href="{{ route('profile.view', $member->id) }}" wire:navigate class="flex items-center">
-                <x-avatar :image="$member->profile_photo_url" :alt="$memberDisplayName" class="!w-10 !h-10" />
+                <x-einschlag.avatar :user="$member" />
                 <div class="ml-4">
                     <div class="font-medium text-base-content flex items-center">
                         <span class="inline-block w-2 h-2 rounded-full mr-2 {{ isset($this->onlineUserIdSet[$member->id]) ? 'bg-success' : 'bg-base-content/40' }}" title="{{ isset($this->onlineUserIdSet[$member->id]) ? 'Online' : 'Offline' }}"></span>
@@ -295,7 +300,7 @@
         </td>
 
         {{-- Details --}}
-        <td class="text-sm text-base-content hidden lg:table-cell">
+        <td class="text-sm text-base-content">
             <div x-data="{ showDetails: false }" class="relative">
                 <x-button
                     icon="o-information-circle"
@@ -332,7 +337,7 @@
                     class="btn-info btn-xs"
                     title="Profil ansehen"
                 >
-                    <span class="hidden xl:inline">Profil</span>
+                    <span>Profil</span>
                 </x-button>
 
                 @if($this->canViewDetails)
@@ -407,7 +412,7 @@
     </div>
 
     <!-- Mobile-Ansicht (nur auf Mobilgeräten sichtbar) -->
-    <div class="md:hidden space-y-6">
+    <div class="mx-directory-cards md:hidden space-y-4">
         <!-- Sortieroptionen für Mobile -->
         <div class="mb-4 bg-base-200 rounded-lg p-3">
             <h3 class="text-sm font-medium text-base-content mb-2">Sortieren nach:</h3>
@@ -437,7 +442,7 @@
             </div>
         </div>
 
-        @forelse($this->members as $member)
+        @forelse($visibleMembers as $member)
         @php
             $memberAlias = $member->displayAlias();
             $memberDisplayName = $member->nicknameOrName();
@@ -448,7 +453,7 @@
         @endphp
         <x-ui.panel class="!p-4" wire:key="member-mobile-{{ $member->id }}">
             <a href="{{ route('profile.view', $member->id) }}" wire:navigate class="flex items-center mb-4">
-                <x-avatar :image="$member->profile_photo_url" :alt="$memberDisplayName" class="!w-12 !h-12" />
+                <x-einschlag.avatar :user="$member" />
                 <div class="ml-4">
                     <div class="font-medium text-base-content flex items-center">
                         <span class="inline-block w-2 h-2 rounded-full mr-2 {{ isset($this->onlineUserIdSet[$member->id]) ? 'bg-success' : 'bg-base-content/40' }}" title="{{ isset($this->onlineUserIdSet[$member->id]) ? 'Online' : 'Offline' }}"></span>
@@ -534,7 +539,7 @@
                     link="{{ route('profile.view', $member->id) }}" wire:navigate
                     class="btn-info btn-sm flex-1"
                 >
-                    <span class="hidden sm:inline">Profil</span>
+                    <span>Profil ansehen</span>
                 </x-button>
 
                 @if($this->canViewDetails)
@@ -595,6 +600,13 @@
         </div>
         @endforelse
     </div>
+
+    @if ($hasMore)
+        <div class="mt-5 flex flex-wrap items-center justify-center gap-3">
+            <button type="button" class="btn btn-primary" wire:click="loadMore" wire:loading.attr="disabled">Weitere Mitglieder anzeigen</button>
+            <button type="button" class="btn btn-outline" wire:click="loadMore(true)" wire:loading.attr="disabled">Alle anzeigen ({{ $memberCount }})</button>
+        </div>
+    @endif
     </x-ui.panel>
 </x-member-page>
 </div>
