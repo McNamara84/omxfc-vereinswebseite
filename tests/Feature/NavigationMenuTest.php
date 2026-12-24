@@ -230,8 +230,8 @@ test('protected route uses single member shell navigation and fixed design', fun
         ->and($crawler->filter('input#member-drawer.drawer-toggle'))->toHaveCount(1)
         ->and($crawler->filter('[data-testid="member-sidebar-navigation"]'))->toHaveCount(1)
         ->and($crawler->filter('html[data-theme="einschlag"]'))->toHaveCount(1)
-        ->and($crawler->filter('[data-testid="theme-toggle"], input[id*="omxfc-theme-controller"]'))->toHaveCount(0);
-    expect($crawler->filter('[data-tour-key="dashboard"][aria-current="page"]'))->toHaveCount(1)
+        ->and($crawler->filter('[data-testid="theme-toggle"], input[id*="omxfc-theme-controller"]'))->toHaveCount(0)
+        ->and($crawler->filter('[data-tour-key="dashboard"][aria-current="page"]'))->toHaveCount(1)
         ->and($crawler->filter('nav[aria-label="Hauptnavigation"]'))->toHaveCount(0);
     $sidebar = $crawler->filter('[data-testid="member-sidebar-navigation"]');
     $profileLink = $sidebar->filter('a[aria-label^="Profil von "]');
