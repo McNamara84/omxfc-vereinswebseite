@@ -900,6 +900,98 @@ test('the Midaa-See opens Orbargol and the offshore Schelfland islands with fog'
     await expect(map.locator('.map-scene')).toContainText('Biotief');
 });
 
+test('Parii opens from the Fraace ruin, keeps the map under both sections and reaches all four breaches', async ({ page }, testInfo) => {
+    test.setTimeout(240_000);
+    page.setDefaultNavigationTimeout(60_000);
+    await page.setViewportSize({ width: 1512, height: 916 });
+    await login(page);
+    const errors = [];
+    page.on('pageerror', error => errors.push(error.message));
+    page.on('response', r => {
+        if (r.url().includes('/parii/') && r.status() >= 400) errors.push(r.url());
+    });
+    await page.goto('/maddraxiversum?lat=48.856667&lng=2.351667&zoom=12');
+    await ready(page, '[data-maddraxiversum-map]');
+    const map = page.locator('#map');
+    const ui = page.locator('[data-millan]');
+    const title = ui.locator('.millan-story h3');
+    const city = map.getByRole('button', { name: 'Parii · Ruinenstadt · Austausch 2549' });
+    const dialog = ui.locator('dialog');
+    const directory = ui.locator('[data-millan-directory]');
+    const open = async () => {
+        await city.press('Enter');
+        await page.getByRole('button', { name: 'Parii erkunden' }).click();
+        await expect(title).toHaveText('Zwischen Turm und Palast', { timeout: 60_000 });
+        for (const id of ['01', '02']) await expect(map.locator('[data-pin="' + id + '"]')).toBeVisible();
+    };
+    const shot = async name => {
+        await ui.locator('dialog[open] img').evaluateAll(images => Promise.all(images.map(img => img.decode())));
+        await expect.poll(() => map.locator('img.leaflet-tile[src*="/parii/"]').evaluateAll(tiles =>
+            tiles.every(img => img.complete && img.naturalWidth === 256 && img.classList.contains('leaflet-tile-loaded'))),
+        { timeout: 45_000 }).toBe(true);
+        await page.screenshot({ path: testInfo.outputPath('parii-' + name + '.png') });
+    };
+    await open();
+    await expect(ui.locator('[data-layer=history]')).toBeHidden();
+    await expect(directory).toHaveText('Alle 34 Orte');
+    await expect(ui.locator('[data-cut=turmschnitt] img')).toHaveJSProperty('naturalWidth', 1536, { timeout: 30_000 });
+    await shot('seine');
+    await ui.locator('[data-region=pariiStadt]').click();
+    await expect(title).toHaveText('Innerhalb des Rings');
+    await shot('stadt');
+    await ui.locator('[data-region=turm]').click();
+    await ui.locator('[data-layer=sewer]').check();
+    await expect(map.locator('[data-pin="31"]')).toBeVisible();
+    await expect(map.locator('.leaflet-tile-loaded[src*="/parii/16/33185/22545"]').first()).toBeVisible({ timeout: 45_000 });
+    await shot('turm');
+    const cut = ui.locator('[data-cut=turmschnitt]');
+    await cut.press('Enter');
+    await expect(dialog.locator('h3')).toHaveText('32 · Zweite Plattform');
+    await dialog.locator('.atlas-choices button').first().click();
+    await expect(dialog.locator('h3')).toHaveText('31 · Gewölbe');
+    await expect(dialog.locator('img')).toHaveJSProperty('naturalWidth', 1536);
+    await shot('schnitt');
+    await page.keyboard.press('Escape');
+    await expect(cut).toBeFocused();
+    await expect(ui.locator('[data-layer=sewer]')).toBeChecked();
+    await ui.locator('[data-region=palast]').click();
+    await map.locator('[data-pin="23"]').click();
+    await expect(dialog.locator('h3')).toHaveText('23 · Glaspyramide');
+    await dialog.locator('.atlas-choices button').nth(1).click();
+    await expect(dialog.locator('h3')).toHaveText('24 · Thronsaal');
+    await dialog.getByRole('button', { name: 'Zurück zur Karte' }).click();
+    await ui.locator('[data-region=pariiInsel]').click();
+    await expect(map.locator('[data-pin="03"]')).toBeVisible();
+    await ui.locator('[data-region=gassen]').click();
+    await ui.locator('[data-level="18"]').click();
+    await expect(map.locator('.leaflet-tile-loaded[src*="/parii/18/132758/90195"]').first()).toBeVisible({ timeout: 45_000 });
+    await expect(map.locator('[data-pin="10"]')).toBeVisible();
+    await shot('gassen');
+    await ui.locator('[data-millan-back]').click();
+    await page.setViewportSize({ width: 390, height: 844 });
+    await open();
+    await expect(cut).toBeInViewport();
+    await shot('mobil');
+    await ui.locator('[data-cut=palastschnitt]').click();
+    await expect(dialog.locator('h3')).toHaveText('24 · Thronsaal');
+    await page.keyboard.press('Escape');
+    await ui.locator('[data-region=pariiWall]').click();
+    await expect(dialog.locator('img')).toHaveJSProperty('naturalWidth', 1536);
+    await shot('wall');
+    await dialog.locator('.atlas-choices button').filter({ hasText: 'Nordosten' }).click();
+    await expect(title).toHaveText('Durchbruch im Nordosten');
+    for (const [id, direction] of [['47c', 'Südosten'], ['47d', 'Südwesten'], ['47a', 'Norden']]) {
+        await ui.locator('[data-millan-related] [data-locate="' + id + '"]').click();
+        await expect(title).toHaveText('Durchbruch im ' + direction);
+    }
+    await directory.click();
+    await ui.locator('#millan-index [data-locate="07"]').click();
+    await expect(title).toHaveText('La Sante');
+    await ui.locator('[data-millan-back]').click();
+    await expect(city).toBeInViewport();
+    expect(errors).toEqual([]);
+});
+
 test('Landán opens from both world markers and preserves the map under the plates', async ({ page }, testInfo) => {
     test.setTimeout(240_000);
     page.setDefaultNavigationTimeout(60_000);

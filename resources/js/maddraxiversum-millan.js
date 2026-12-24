@@ -1,12 +1,14 @@
 import L from 'leaflet';
-import { atlasAt, atlasUrl, grids, camera, cameraLimits, detailMax, positionZoom, worldMax } from './maddraxiversum-millan-bounds';
+import { atlasAt, atlasUrl, grids, camera, cameraLimits, clipCenter, detailMax, positionZoom, worldMax } from './maddraxiversum-millan-bounds';
 import { mountMillanUI } from './maddraxiversum-millan-ui';
 import { coellenTargets } from './maddraxiversum-coellen';
 import { brysselsTargets } from './maddraxiversum-bryssels';
 import { lakeView, landanTargets } from './maddraxiversum-landan';
+import { pariiAtlas, pariiTargets, seineView } from './maddraxiversum-parii';
 
-const names = { millan: 'Millan', zueri: 'Züri', coellen: 'Coellen', bryssels: 'Bryssels', landan: 'Landán' };
+const names = { parii: 'Parii', millan: 'Millan', zueri: 'Züri', coellen: 'Coellen', bryssels: 'Bryssels', landan: 'Landán' };
 const limitsByCity = {
+    parii: 'Am Wall endet die Karte bei Z15. Für mehr Details Turm, Palast oder Stadt wählen.',
     millan: 'Hier endet der Detailplan. Für mehr Details „Stadtkern“ wählen.',
     zueri: 'Hier endet die Karte bei Z15. Für mehr Details Züri, Tempel oder Dorf wählen.',
     coellen: 'Hier endet die Karte bei Z15. Für mehr Details Stadt, Domviertel, Westtor oder Schälsick wählen.',
@@ -18,6 +20,7 @@ const targets = {
     ...coellenTargets,
     ...brysselsTargets,
     ...landanTargets,
+    ...pariiTargets,
     zueri: [[47.3677, 8.5397], 15],
     lake: [[47.274, 8.758], 13],
     temple: [[47.3325, 8.533], 16],
@@ -45,7 +48,7 @@ async function loadAtlas(url, map, signal, city, point) {
     const [data, blob, preview] = await Promise.all([
         get('katalog').then(r => r.json()),
         get('uebersicht').then(r => r.blob()),
-        city !== 'millan' && positionZoom(point, 16, grid) < 16 ? null : get('panorama').then(r => r.blob()).catch(() => null),
+        city !== 'millan' && city !== 'parii' && positionZoom(point, 16, grid) < 16 ? null : get('panorama').then(r => r.blob()).catch(() => null),
     ]);
     signal.throwIfAborted();
     const image = new Image();
@@ -75,7 +78,16 @@ async function loadAtlas(url, map, signal, city, point) {
                 // If it is unavailable the regular Z15 tiles provide the same view.
                 if (native === 15 && index === 0 && panorama.naturalWidth === (box[2] - box[0])*256
                     && panorama.naturalHeight === (box[3] - box[1])*256) {
-                    return L.imageOverlay(panorama, rect(map, native, ...box), { pane: 'tilePane', zIndex: native });
+                    const overlay = L.imageOverlay(panorama, rect(map, native, ...box), { pane: 'tilePane', zIndex: native });
+                    if (city === 'parii') {
+                        // On small displays the Seine entry also uses the river drawing at Z13–14.
+                        // Elsewhere let the wider city drawing at those levels show through.
+                        const fit = () => overlay.setOpacity(map.getZoom() >= native
+                            || pariiAtlas.region(map.getCenter(), map.getZoom()) === 'parii' ? 1 : 0);
+                        overlay.on('add', () => { fit(); map.on('moveend', fit); });
+                        overlay.on('remove', () => map.off('moveend', fit));
+                    }
+                    return overlay;
                 }
                 const layer = L.tileLayer(url.replace('__asset__', '{z}/{x}/{y}'), {
                     minZoom: native, maxZoom: detailMax, maxNativeZoom: native < 16 || city !== 'millan' ? native : detailMax,
@@ -134,6 +146,11 @@ export function mountAtlas(root, map, scale, signal, initial, worldTiles) {
             const enter = z === worldMax && permitted(map.getCenter());
             map.setMaxZoom(enter ? 13 : worldMax);
         } else {
+            if (atlas.grid.circle && z <= atlas.grid.countryMax && positionZoom(map.getCenter(), z, atlas.grid) < z) {
+                const view = camera(map, map.getCenter(), z, 1, atlas.grid);
+                if (view) place(view);
+                return;
+            }
             const c = cameraLimits(z, map.getSize(), atlas.grid);
             const { x, y } = map.project(map.getCenter(), z);
             if (c && Math.min(x-c.west, c.east-x, y-c.north, c.south-y) < 2) {
@@ -219,6 +236,7 @@ export function mountAtlas(root, map, scale, signal, initial, worldTiles) {
             map.setMaxZoom(detailMax);
             map.invalidateSize({ pan: false });
             if (name === 'landan') [point, zoom] = lakeView(map);
+            if (name === 'parii') [point, zoom] = seineView(map);
             const view = camera(map, point, zoom, 1, atlas.grid);
             if (!view) {
                 leave(home.center, home.zoom);
@@ -271,6 +289,7 @@ export function mountAtlas(root, map, scale, signal, initial, worldTiles) {
 
     function jump(name) {
         message('');
+        if (atlas && name === 'parii') return move(...seineView(map));
         if (atlas && name === 'landan') return move(...lakeView(map));
         const [point, zoom] = targets[name];
         if (root.parentElement.clientWidth < 700) {
@@ -329,6 +348,19 @@ export function mountAtlas(root, map, scale, signal, initial, worldTiles) {
     }, { signal, passive: false });
     for (const type of ['touchend', 'touchcancel']) root.addEventListener(type, () => { pinch = null; }, { signal });
 
+    // Leaflet applies maxBounds to rectangles. Its predrag event is the last
+    // opportunity to constrain the pane before the next frame is painted.
+    const draggable = map.dragging?._draggable;
+    function constrainDrag() {
+        if (!atlas?.grid.circle || changing) return;
+        const z = map.getZoom();
+        const origin = map.getPixelOrigin().add(map.getSize().divideBy(2));
+        const point = map.unproject(origin.subtract(draggable._newPos), z);
+        const clipped = clipCenter(map, point, z, atlas.grid);
+        if (clipped !== point) draggable._newPos = origin.subtract(map.project(clipped, z));
+    }
+    draggable?.on('predrag', constrainDrag);
+
     function resize() {
         if (!atlas || changing) return;
         const view = camera(map, map.getCenter(), map.getZoom(), 1, atlas.grid);
@@ -348,6 +380,7 @@ export function mountAtlas(root, map, scale, signal, initial, worldTiles) {
         clearTimeout(notice);
         clearLeaving();
         observer.disconnect();
+        draggable?.off('predrag', constrainDrag);
         map.off('resize', resize);
         map.off('movestart', cancel);
         map.off('moveend', limits);

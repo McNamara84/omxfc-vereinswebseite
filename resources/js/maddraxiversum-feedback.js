@@ -126,6 +126,7 @@ export function mountMapFeedback(root, map, signal, initial) {
         const { lat, lng } = mapPoint.wrap();
         const fog = container.querySelector('[data-maddraxiversum-fog]')?.checked ?? true;
         const zoom = positionZoom({ lat: +lat.toFixed(6), lng: +lng.toFixed(6) }, map.getZoom());
+        if (container.dataset.millanActive === 'parii' && zoom <= 12) return;
         selection = { mapPoint, position: { lat, lng, zoom, fog } };
         write();
     }

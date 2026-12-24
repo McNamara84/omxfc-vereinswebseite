@@ -10,6 +10,8 @@ import catalog from '../../resources/maps/maddraxiversum/millan/catalog.json';
 import manifest from '../../resources/maps/maddraxiversum/millan/manifest.json';
 import landan from '../../resources/maps/maddraxiversum/landan/catalog.json';
 import landanManifest from '../../resources/maps/maddraxiversum/landan/manifest.json';
+import parii from '../../resources/maps/maddraxiversum/parii/catalog.json';
+import pariiManifest from '../../resources/maps/maddraxiversum/parii/manifest.json';
 import template from '../../resources/views/maddraxiversum/millan.blade.php?raw';
 
 const center = L.latLng(45.4625, 9.186389);
@@ -31,7 +33,8 @@ function prepareMap() {
     vi.stubGlobal('Image', class {
         constructor() {
             const image = document.createElement('img');
-            const [width, height] = root.dataset.landanUrl ? landanManifest.overview : [2304, 1792];
+            const [width, height] = root.dataset.pariiUrl ? pariiManifest.overview
+                : root.dataset.landanUrl ? landanManifest.overview : [2304, 1792];
             Object.defineProperties(image, { naturalWidth: { value: width }, naturalHeight: { value: height } });
             image.decode = vi.fn().mockResolvedValue(undefined);
             return image;
@@ -171,6 +174,96 @@ it('supports independent layers, directory, detail and full cleanup on a real Le
     expect(find('[data-millan]').hidden).toBe(true);
     expect(find('.millan-markers')).toBeNull();
     expect(URL.revokeObjectURL).toHaveBeenCalled();
+});
+
+it('explores Parii with 34 directory entries, two sections and four distinct breaches', async () => {
+    const service = mount();
+    root.dataset.pariiUrl = '/parii/__asset__?review=token';
+    fetch.mockResolvedValue({
+        ok: true, json: async () => ({ ...parii, coverage: pariiManifest.coverage }), blob: async () => new Blob(),
+    });
+    const plate = find('.atlas-plate');
+    plate.showModal = () => { plate.open = true; };
+    plate.close = () => { plate.open = false; };
+    const home = L.latLng(48.856667, 2.351667);
+    map.setView(home, 12, { animate: false });
+    expect(service.canJump('parii')).toBe(true);
+    service.jump('parii');
+    await ready();
+    expect(find('.millan-story h3').textContent).toBe('Zwischen Turm und Palast');
+    expect(find('[data-pin="01"]').hidden).toBe(false);
+    expect(find('[data-pin="02"]').hidden).toBe(false);
+    expect(find('[data-layer=history]').closest('label').hidden).toBe(true);
+    expect(find('[data-cut=turmschnitt] img').src).toContain('/parii/turmschnitt?review=token');
+    find('[data-layer=labels]').click();
+    expect(find('[data-pin="01"] em').hidden).toBe(true);
+    expect(find('[data-pin="01"]').hidden).toBe(false);
+    expect(find('[data-maddraxiversum-labels]').checked).toBe(true);
+    const viewpoint = map.getCenter();
+    for (const [cut, id] of [['turmschnitt', '32'], ['palastschnitt', '24']]) {
+        find('[data-cut="' + cut + '"]').click();
+        expect(plate.querySelector('h3').textContent.startsWith(id)).toBe(true);
+        expect(plate.querySelector('img').src).toContain('/parii/' + cut + '?review=token');
+        plate.querySelector('img').dispatchEvent(new Event('error'));
+        expect(plate.querySelector('.atlas-drawing div').hidden).toBe(true);
+        plate.querySelector('.atlas-choices button').click();
+        plate.querySelector('[data-plate-close]').click();
+        expect(map.getCenter()).toEqual(viewpoint);
+    }
+    for (const main of parii.places) {
+        for (const place of [main, ...(main.alternatives ?? [])]) {
+            find('[data-millan-directory]').click();
+            const before = map.getCenter();
+            find('#millan-index [data-locate="' + place.id + '"]').click();
+            if (place.section) {
+                expect(plate.open).toBe(true);
+                expect(plate.querySelector('h3').textContent).toBe(place.id + ' · ' + place.title);
+                plate.querySelector('[data-plate-close]').click();
+                expect(map.getCenter()).toEqual(before);
+            } else {
+                expect(find('.millan-story h3').textContent).toBe(place.title);
+                if (place.points) {
+                    expect(find('[data-pin="' + place.id + '"] b').textContent).toBe(main.id);
+                    expect(map.getCenter().distanceTo([...place.points[0]].reverse())).toBeLessThan(1);
+                }
+            }
+        }
+    }
+    find('[data-region=pariiWall]').click();
+    expect(plate.querySelector('img').src).toContain('/parii/dornenwall?review=token');
+    plate.querySelectorAll('.atlas-choices button')[1].click();
+    expect(plate.open).toBe(false);
+    expect(find('.millan-story h3').textContent).toBe('Festung Eccon');
+    find('[data-layer=sewer]').click();
+    expect(find('[data-pin="30"]').hidden).toBe(false);
+    expect(find('[data-pin="31"]').hidden).toBe(false);
+    find('[data-pin="31"]').click();
+    expect(plate.querySelector('h3').textContent).toBe('31 · Gewölbe');
+    plate.querySelector('[data-plate-close]').click();
+    find('[data-millan-back]').click();
+    expect(map.getZoom()).toBe(12);
+    expect(map.getCenter().distanceTo(home)).toBeLessThan(1);
+    expect(find('[data-cut] img').hasAttribute('src')).toBe(false);
+    map.setZoom(13);
+    await ready();
+    expect(map.getCenter().distanceTo(home)).toBeLessThan(1);
+    map.setView([49.08, 2.48], 13);
+    expect(map.getCenter().distanceTo([48.85837, 2.29448])).toBeLessThan(25000);
+    const origin = map.getPixelOrigin().add(map.getSize().divideBy(2));
+    const drag = map.dragging._draggable;
+    for (const [dx, dy] of [[3100, 0], [0, -3100], [-3100, 0], [0, 3100]]) {
+        drag._newPos = origin.subtract(map.project([48.85837, 2.29448])).add([dx, dy]);
+        drag.fire('predrag');
+        const distance = map.unproject(origin.subtract(drag._newPos)).distanceTo([48.85837, 2.29448]);
+        expect(distance).toBeLessThan(25000);
+        expect(distance).toBeGreaterThan(24990);
+    }
+    find('[data-cut=palastschnitt]').click();
+    await service.changeFog(false);
+    expect(plate.open).toBe(false);
+    expect(plate.querySelector('img').hasAttribute('src')).toBe(false);
+    expect(find('[data-cut] img').hasAttribute('src')).toBe(false);
+    expect(service.active).toBe(false);
 });
 
 it('enters Landán from each marker and keeps all 59 destinations reachable on the same Leaflet map', async () => {

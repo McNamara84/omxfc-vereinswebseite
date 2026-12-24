@@ -13,6 +13,7 @@ enum MaddraxiversumAtlas: string
     case Coellen = 'coellen';
     case Bryssels = 'bryssels';
     case Landan = 'landan';
+    case Parii = 'parii';
 
     public function country(): string
     {
@@ -22,6 +23,7 @@ enum MaddraxiversumAtlas: string
             self::Coellen => 'doyzland',
             self::Bryssels => 'beljeq',
             self::Landan => 'britana',
+            self::Parii => 'fraace',
         };
     }
 
@@ -30,7 +32,7 @@ enum MaddraxiversumAtlas: string
         return resource_path('maps/maddraxiversum/'.$this->value.'/'.$file);
     }
 
-    /** @return array{overview: list<int>, country: list<int>, city: list<int>, countryMax: int, max: int} */
+    /** @return array{overview: list<int>, country: list<int>, city: list<int>, countryMax: int, max: int, circle?: list<float>} */
     private function bounds(): array
     {
         return File::json($this->path('bounds.json'));
@@ -55,6 +57,14 @@ enum MaddraxiversumAtlas: string
         $bounds = $this->bounds();
         if ($zoom > $bounds['max'] || abs($lat) > 85) {
             return false;
+        }
+        if (isset($bounds['circle'])) {
+            [$north, $east, $radius] = $bounds['circle'];
+            $a = sin(deg2rad($lat - $north) / 2) ** 2
+                + cos(deg2rad($lat)) * cos(deg2rad($north)) * sin(deg2rad($lng - $east) / 2) ** 2;
+            if ($a > sin($radius / (2 * 6371008.8)) ** 2) {
+                return false;
+            }
         }
         [$level, $left, $top, $right, $bottom] = $bounds[$zoom <= $bounds['countryMax'] ? 'country' : 'city'];
         $x = ($lng + 180) / 360 * (1 << $level);

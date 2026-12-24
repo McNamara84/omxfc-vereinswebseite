@@ -105,7 +105,7 @@ Im [Ortsvergleich in Figma](https://www.figma.com/design/6Tau95fWdKDKxEzYjIWRUk/
 | 10 | | | Niec als früherer Standort |
 | 12 | | | Bunker Le Havre und St. Genis Laval |
 
-- In [Parii](https://de.maddraxikon.com/index.php?title=Parii_%28Taratzen-Welt%29&oldid=124641) steht seit 2549 die Ruine aus der Taratzen-Welt. Die frühere Stadt und ihr Bunker erhalten kein zweites Zeichen. Ab Z7 übernimmt der Ort den Namen von MX 14. Die Romannummer bleibt anwählbar.
+- In [Parii](https://de.maddraxikon.com/index.php?title=Parii_%28Taratzen-Welt%29&oldid=124641) steht seit 2549 die Ruine aus der Taratzen-Welt. Die frühere Stadt und ihr Bunker erhalten kein zweites Zeichen. Ab Z7 übernimmt der Ort den Namen von MX 14. Die Romannummer bleibt anwählbar. „Parii erkunden“ öffnet die [Stadtkarte an der Seine](maddraxiversum-parii.md) mit 34 Ortsblättern, der Wallübersicht und zwei Gebäudeschnitten. Der Zugang gehört zur Freischaltung von Fraace.
 - [Niec](https://de.maddraxikon.com/index.php?title=Niec&oldid=124420) liegt im 2550 ausgetauschten Gebiet um Monacco. Die Sanduhr kennzeichnet die frühere Siedlung.
 - Das Ortsblatt von [Le Havre](https://de.maddraxikon.com/index.php?title=Le_Havre&oldid=124249) führt zum [verlassenen Bunker](https://de.maddraxikon.com/index.php?title=Community_Le_Havre&oldid=108105). Stadt und Anlage haben eigene Koordinaten. Der Schalter **Bunker** steuert die Anlage.
 - Von [Liion](https://de.maddraxikon.com/index.php?title=Liion&oldid=107419) führt der Sprung zu [St. Genis Laval](https://de.maddraxikon.com/index.php?title=St._Genis_Laval&oldid=108125). Der bewohnte Bunker unter dem Observatorium trägt das violette Zeichen der Gemeinschaft. Für Caalaj und Dunkerque fehlt ein eigener belegter Anlagenstandort.

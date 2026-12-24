@@ -1395,6 +1395,7 @@
     },
     {
         "name": "Parii",
+        "detailTarget": "parii",
         "region": "fraace",
         "aliases": ["Parii (Stadt)", "Parii (Taratzen-Welt)", "Paris"],
         "type": "ruin",
