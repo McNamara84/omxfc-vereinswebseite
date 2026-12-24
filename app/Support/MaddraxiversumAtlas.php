@@ -14,6 +14,7 @@ enum MaddraxiversumAtlas: string
     case Bryssels = 'bryssels';
     case Landan = 'landan';
     case Parii = 'parii';
+    case Inseln = 'inseln';
 
     public function country(): string
     {
@@ -24,6 +25,7 @@ enum MaddraxiversumAtlas: string
             self::Bryssels => 'beljeq',
             self::Landan => 'britana',
             self::Parii => 'fraace',
+            self::Inseln => 'sveedi',
         };
     }
 
@@ -32,7 +34,7 @@ enum MaddraxiversumAtlas: string
         return resource_path('maps/maddraxiversum/'.$this->value.'/'.$file);
     }
 
-    /** @return array{overview: list<int>, country: list<int>, city: list<int>, countryMax: int, max: int, circle?: list<float>} */
+    /** @return array{overview: list<int>, country: list<int>, city: list<int>, countryMax: int, max: int, circle?: list<float>, areas?: array<string, list<int>>} */
     private function bounds(): array
     {
         return File::json($this->path('bounds.json'));
@@ -66,14 +68,24 @@ enum MaddraxiversumAtlas: string
                 return false;
             }
         }
-        [$level, $left, $top, $right, $bottom] = $bounds[$zoom <= $bounds['countryMax'] ? 'country' : 'city'];
+        if ($zoom > $bounds['countryMax'] && isset($bounds['areas'])) {
+            return array_any($bounds['areas'], fn (array $box): bool => $this->inBox($lat, $lng, $box));
+        }
+
+        return $this->inBox($lat, $lng, $bounds[$zoom <= $bounds['countryMax'] ? 'country' : 'city']);
+    }
+
+    /** @param list<int> $box */
+    private function inBox(float $lat, float $lng, array $box): bool
+    {
+        [$level, $left, $top, $right, $bottom] = $box;
         $x = ($lng + 180) / 360 * (1 << $level);
         $y = (1 - asinh(tan(deg2rad($lat))) / M_PI) / 2 * (1 << $level);
 
         return $x >= $left && $x <= $right && $y >= $top && $y <= $bottom;
     }
 
-    // Only serve an atlas whose entire footprint, including the drag buffer, lies in its own country.
+    // City footprints must fit one country. The island atlas has a neutral sea buffer.
     public function available(): bool
     {
         foreach (['manifest.json', 'overview.webp', 'catalog.json', 'bounds.json'] as $name) {
@@ -83,7 +95,8 @@ enum MaddraxiversumAtlas: string
         }
         $manifest = File::json($this->path('manifest.json'));
         $country = $this->country();
-        if (($manifest['mask'] ?? null) !== hash_file('sha256', resource_path("maps/maddraxiversum/{$country}.json"))) {
+        $mask = MaddraxiversumFog::maskPath($country);
+        if (! is_file($mask) || ($manifest['mask'] ?? null) !== hash_file('sha256', $mask)) {
             return false;
         }
         [$z, $x, $y, $endX, $endY] = $this->bounds()['overview'];
@@ -91,6 +104,14 @@ enum MaddraxiversumAtlas: string
         $lng = ($x + $endX) * 180 / (1 << $z) - 180;
 
         $dimensions = getimagesize($this->path('overview.webp'));
+        if ($this === self::Inseln) {
+            // The drawing is assembled only from the signed-off Sveedi outlines and open water.
+            $coasts = resource_path('maps/maddraxiversum/fog/coasts.json');
+
+            return $dimensions && $dimensions[0] === ($endX - $x) * 256 && $dimensions[1] === ($endY - $y) * 256
+                && is_file($coasts) && ($manifest['coasts'] ?? null) === hash_file('sha256', $coasts)
+                && ($manifest['coverage'][13] ?? []) === [array_slice($this->bounds()['country'], 1)];
+        }
         $fog = new MaddraxiversumFog([$country]);
 
         return $dimensions && $dimensions[0] === ($endX - $x) * 256 && $dimensions[1] === ($endY - $y) * 256
@@ -127,10 +148,14 @@ enum MaddraxiversumAtlas: string
         // to the regional drawing. Millan has continuous native detail.
         $minimum = 13;
         if ($z > $bounds['countryMax']) {
-            [$level, $left, $top, $right, $bottom] = $bounds['city'];
-            $col = $x >> ($z - $level);
-            $row = $y >> ($z - $level);
-            if ($this === self::Millan || $col < $left || $col >= $right || $row < $top || $row >= $bottom) {
+            $inside = array_any($bounds['areas'] ?? [$bounds['city']], static function (array $box) use ($z, $x, $y): bool {
+                [$level, $left, $top, $right, $bottom] = $box;
+                $col = $x >> ($z - $level);
+                $row = $y >> ($z - $level);
+
+                return $col >= $left && $col < $right && $row >= $top && $row < $bottom;
+            });
+            if ($this === self::Millan || ! $inside) {
                 $minimum = $bounds['countryMax'] + 1;
             }
         }

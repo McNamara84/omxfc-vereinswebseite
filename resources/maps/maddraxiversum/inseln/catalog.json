@@ -1,0 +1,1688 @@
+{
+  "places": [
+    {
+      "id": "01",
+      "title": "Königsfestung",
+      "short": "Festung",
+      "body": "Das Inselvolk fand die Burg vor rund 300 Wintern unter dem Schnee. Für Ende 2556 nehmen wir an, dass Owaana weiter regiert und die Festung unbeschädigt ist.",
+      "source": "HC 24 · MX 657 · Stand angenommen",
+      "related": [
+        "32",
+        "33",
+        "34",
+        "35",
+        "02"
+      ],
+      "minZoom": 13,
+      "zoom": 16,
+      "location": "Lage nach Skizze",
+      "state": "",
+      "points": [
+        [
+          15.5415399,
+          55.8764031
+        ]
+      ]
+    },
+    {
+      "id": "02",
+      "title": "Hauptsiedlung",
+      "short": "Hauptsiedlung",
+      "body": "Am Weststrand drängen sich Holzhütten hinter einer Palisade. Durch Dünen und Wald ist es bis zur Burg kaum eine Wegstunde. MX 315 und 367 rücken die Hütten näher an den Palast.",
+      "source": "MX 273, 275, 303 · getrennte Orte",
+      "related": [
+        "36",
+        "37",
+        "38",
+        "39",
+        "40",
+        "01"
+      ],
+      "minZoom": 13,
+      "zoom": 16,
+      "aliases": [
+        "Dorf am Palast"
+      ],
+      "location": "Lage nach Skizze",
+      "state": "",
+      "points": [
+        [
+          15.4777065,
+          55.8427278
+        ]
+      ]
+    },
+    {
+      "id": "03",
+      "title": "Geheimer Gang",
+      "short": "Hauptgang",
+      "body": "Mehr als vier Wegstunden bis zur Höhle am Meer. Etwa alle zwei Kilometer verbirgt sich ein Ausgang ins Freie.",
+      "source": "MX 275 · Biegungen frei ergänzt",
+      "related": [
+        "35",
+        "04",
+        "48"
+      ],
+      "underground": true,
+      "minZoom": 13,
+      "zoom": 14,
+      "location": "Lage angenähert",
+      "state": "",
+      "points": [
+        [
+          15.5045165,
+          55.9315102
+        ]
+      ]
+    },
+    {
+      "id": "04",
+      "title": "Nordbucht",
+      "body": "Zwischen den Nordspitzen greift die Bucht tief ins Land. Eine Höhle öffnet sich unmittelbar über dem Wasser.",
+      "source": "MX 275 · Name und Form ergänzt",
+      "related": [
+        "03",
+        "13"
+      ],
+      "minZoom": 13,
+      "zoom": 14,
+      "location": "Lage nach Skizze",
+      "state": "",
+      "points": [
+        [
+          15.4036597,
+          55.9815397
+        ]
+      ]
+    },
+    {
+      "id": "05",
+      "title": "Waldsee",
+      "body": "Ein schmaler Pfad verschwindet im Unterholz. Wer ihm bis zum See folgt, ahnt nichts von dem Toten, der seit Aruulas Jugend am Grund liegt.",
+      "source": "MX 686 · Lage frei ergänzt",
+      "related": [
+        "06",
+        "07"
+      ],
+      "minZoom": 14,
+      "zoom": 15,
+      "location": "Lage angenähert",
+      "state": "",
+      "points": [
+        [
+          15.4483431,
+          55.8857124
+        ]
+      ]
+    },
+    {
+      "id": "06",
+      "title": "Mooshöhlen und Morast",
+      "short": "Mooshöhlen",
+      "body": "Zwischen den bemoosten Höhlen treffen sich Liebespaare. Im Morast daneben blühen gelbe Stachroo-Blumen.",
+      "source": "MX 686 · Lage frei ergänzt",
+      "related": [
+        "05"
+      ],
+      "minZoom": 14,
+      "zoom": 15,
+      "location": "Lage angenähert",
+      "state": "",
+      "points": [
+        [
+          15.4113197,
+          55.90003
+        ]
+      ]
+    },
+    {
+      "id": "07",
+      "title": "Arena",
+      "body": "Ein Ring aus Steinplatten liegt auf der kahlen Kuppe. Hier kämpfen Anwärterinnen um die Kriegerinnenwürde oder den Thron.",
+      "source": "MX 645 · Richtung ergänzt",
+      "related": [
+        "01",
+        "08"
+      ],
+      "minZoom": 14,
+      "zoom": 15,
+      "location": "Lage angenähert",
+      "state": "",
+      "points": [
+        [
+          15.56452,
+          55.9365161
+        ]
+      ]
+    },
+    {
+      "id": "08",
+      "title": "Heiße Quelle",
+      "short": "Quelle",
+      "body": "Dampf steigt zwischen den Felsen auf. Bis zum nächsten Dorf ist es ein weiter Weg.",
+      "source": "MX 310 · Lage frei ergänzt",
+      "related": [
+        "09",
+        "10"
+      ],
+      "minZoom": 14,
+      "zoom": 15,
+      "location": "Lage angenähert",
+      "state": "",
+      "points": [
+        [
+          15.5121765,
+          55.9665377
+        ]
+      ]
+    },
+    {
+      "id": "09",
+      "title": "Hochplateau der Höhlen",
+      "short": "Hochplateau",
+      "body": "Über einen schmalen Grat erreichen Reisende die Schlafhöhlen. Von der Siedlung aus liegen nun zwei Drittel des Wegs nach Waarli hinter ihnen.",
+      "source": "MX 273",
+      "related": [
+        "10",
+        "11"
+      ],
+      "minZoom": 14,
+      "zoom": 15,
+      "location": "Lage angenähert",
+      "state": "",
+      "points": [
+        [
+          15.387063,
+          55.935801
+        ]
+      ]
+    },
+    {
+      "id": "10",
+      "title": "Gletscher und Gletschersee",
+      "short": "Gletschersee",
+      "body": "Izeekepirs jagen am Gletschersee. Eine Schlucht führt weiter ins Tal. Ob das Eis bis 2556 erhalten blieb, ist offen.",
+      "source": "MX 273 · Eis für 2556 angenommen",
+      "related": [
+        "11",
+        "12",
+        "09"
+      ],
+      "minZoom": 14,
+      "zoom": 16,
+      "location": "Lage nach Skizze",
+      "state": "",
+      "points": [
+        [
+          15.4368531,
+          55.9622503
+        ]
+      ]
+    },
+    {
+      "id": "11",
+      "title": "Waateruu",
+      "body": "Die weiße Spitze erinnert an einen Zuckerhut. Schon lange vor dem Höhlenplateau ist der höchste Gipfel der Insel zu sehen.",
+      "source": "MX 273",
+      "related": [
+        "10",
+        "12"
+      ],
+      "minZoom": 13,
+      "zoom": 16,
+      "location": "Lage nach Skizze",
+      "state": "",
+      "points": [
+        [
+          15.4049364,
+          55.9729678
+        ]
+      ]
+    },
+    {
+      "id": "12",
+      "title": "Waarli",
+      "body": "Das Dorf der Schneeschuhmacher liegt am Bergsee. Die Hängebrücke stürzte 2526 ein. Die Karte zeigt einen angenommenen Neubau.",
+      "source": "MX 273 · Brücke ergänzt",
+      "related": [
+        "11",
+        "10"
+      ],
+      "minZoom": 14,
+      "zoom": 16,
+      "location": "Lage nach Skizze",
+      "state": "Erneuerung der Brücke angenommen",
+      "points": [
+        [
+          15.4687698,
+          55.99368
+        ]
+      ]
+    },
+    {
+      "id": "13",
+      "title": "Raalfs Dorf",
+      "body": "An der Mole unter den Felsen liegen Fischerboote. In den wenigen Hütten leben vorwiegend Männer. Der Fischer Raalf starb 2555.",
+      "source": "MX 657 · Name beschreibend",
+      "related": [
+        "27",
+        "14"
+      ],
+      "minZoom": 13,
+      "zoom": 15,
+      "location": "Lage nach Skizze",
+      "state": "",
+      "points": [
+        [
+          15.2925895,
+          55.9886815
+        ]
+      ]
+    },
+    {
+      "id": "14",
+      "title": "Owaanas Hütte",
+      "body": "Hier wohnte Owaana, bevor sie 2555 Königin wurde. Ob seitdem jemand in die einfache Hütte eingezogen ist, bleibt offen.",
+      "source": "MX 657 · Leerstand vermutet",
+      "related": [
+        "15",
+        "13"
+      ],
+      "minZoom": 14,
+      "zoom": 15,
+      "location": "Lage angenähert",
+      "state": "Bewohnung offen",
+      "points": [
+        [
+          15.4560031,
+          56.0414898
+        ]
+      ]
+    },
+    {
+      "id": "15",
+      "title": "Horsay-Gehöft",
+      "short": "Gehöft",
+      "body": "Einige Stunden von Owaanas Hütte entfernt werden die gehörnten Reittiere der Königin gezüchtet.",
+      "source": "MX 657 · Richtung ergänzt",
+      "related": [
+        "14"
+      ],
+      "minZoom": 14,
+      "zoom": 15,
+      "location": "Lage angenähert",
+      "state": "",
+      "points": [
+        [
+          15.5083465,
+          55.9879674
+        ]
+      ]
+    },
+    {
+      "id": "16",
+      "title": "Wasserfall an der Südküste",
+      "short": "Wasserfall",
+      "body": "Ein schmaler Fluss windet sich durch die Weiden und fällt über die Steilküste direkt ins Meer.",
+      "source": "MX 275",
+      "related": [
+        "50",
+        "48"
+      ],
+      "minZoom": 14,
+      "zoom": 15,
+      "location": "Lage nach Skizze",
+      "state": "",
+      "points": [
+        [
+          15.6092034,
+          55.8161969
+        ]
+      ]
+    },
+    {
+      "id": "17",
+      "title": "Eisiger Sund",
+      "body": "Nebelbänke ziehen zwischen der Küste Sveedis und der Astrid-Insel durch. Im Winter tragen die Wellen hier das erste Treibeis.",
+      "source": "MX 367",
+      "related": [
+        "18",
+        "19",
+        "28"
+      ],
+      "minZoom": 13,
+      "zoom": 14,
+      "location": "Lage nach Skizze",
+      "state": "",
+      "points": [
+        [
+          15.7151669,
+          56.0122401
+        ]
+      ]
+    },
+    {
+      "id": "18",
+      "title": "Astrid-Insel",
+      "short": "Astrid",
+      "body": "An den Dornhecken reifen die besten Brabeelen des Reichs. Sammlerinnen rudern für mehrere Tage auf die stille Insel.",
+      "source": "MX 327, 367, 656",
+      "related": [
+        "19",
+        "17"
+      ],
+      "minZoom": 13,
+      "zoom": 14,
+      "location": "Lage nach Skizze",
+      "state": "",
+      "points": [
+        [
+          15.6998469,
+          55.9501002
+        ]
+      ]
+    },
+    {
+      "id": "19",
+      "title": "Eselinsel",
+      "body": "Vom Oststrand sieht man sie hinter der Astrid-Insel. Flüchtlinge setzten 2520 heimlich von hier zur Königinneninsel über.",
+      "source": "MX 303, 367, 656 · auch Eselsinsel",
+      "related": [
+        "20",
+        "18"
+      ],
+      "minZoom": 13,
+      "zoom": 14,
+      "aliases": [
+        "Eselsinsel"
+      ],
+      "location": "Lage nach Skizze",
+      "state": "",
+      "points": [
+        [
+          15.8453871,
+          55.9743966
+        ]
+      ]
+    },
+    {
+      "id": "20",
+      "title": "Möweninsel",
+      "body": "Hier kämpften die Insulaner 2524 am Strand gegen die Nordmänner. Im Sand steckende Wrackteile erinnern daran.",
+      "source": "MX 303, 656 · Lage und Wracks ergänzt",
+      "related": [
+        "19",
+        "21"
+      ],
+      "minZoom": 13,
+      "zoom": 14,
+      "location": "Lage angenähert",
+      "state": "",
+      "points": [
+        [
+          15.7943203,
+          55.8957353
+        ]
+      ]
+    },
+    {
+      "id": "21",
+      "title": "Speerspitzen-Insel",
+      "short": "Speerspitze",
+      "body": "MX 24 und HC 24 nennen sie Aruulas Heimat. Spätere Berichte nennen die Königinneninsel. Die Karte lässt die Frage offen.",
+      "source": "MX 24 · HC 24 · MX 645, 647, 656",
+      "related": [
+        "21a",
+        "21b",
+        "21c",
+        "21d"
+      ],
+      "minZoom": 13,
+      "zoom": 16,
+      "location": "Lage nach Skizze",
+      "state": "Wiederbesiedlung angenommen",
+      "points": [
+        [
+          15.957734,
+          55.8412941
+        ]
+      ]
+    },
+    {
+      "id": "21a",
+      "title": "Dorf an der Landzunge",
+      "short": "Landzunge",
+      "body": "Nur ein einziges Dorf liegt auf der langen, schmalen Spitze. Ihr Verlauf nach Süden folgt der Skizze.",
+      "source": "HC 24 · Richtung ergänzt",
+      "parent": "21",
+      "related": [
+        "21"
+      ],
+      "minZoom": 15,
+      "zoom": 16,
+      "location": "Lage angenähert",
+      "state": "Wiederbesiedlung angenommen",
+      "points": [
+        [
+          15.9602873,
+          55.7659538
+        ]
+      ]
+    },
+    {
+      "id": "21b",
+      "title": "Befestigte Hauptsiedlung",
+      "short": "Palisadenort",
+      "body": "Fünf Meilen landeinwärts ragen Türme über eine Palisade. Dahinter stehen die Blockhütten der Hauptsiedlung dieser Insel.",
+      "source": "HC 24",
+      "parent": "21",
+      "related": [
+        "21"
+      ],
+      "minZoom": 15,
+      "zoom": 16,
+      "location": "Lage nach Skizze",
+      "state": "Wiederbesiedlung angenommen",
+      "points": [
+        [
+          15.957734,
+          55.8412941
+        ]
+      ]
+    },
+    {
+      "id": "21c",
+      "title": "Südliche Pfahlbauten",
+      "short": "Pfahlbauten",
+      "body": "Am Südufer stehen die Häuser auf Pfählen dicht über dem Wasser.",
+      "source": "MX 24 · Lage angenähert",
+      "parent": "21",
+      "related": [
+        "21"
+      ],
+      "minZoom": 15,
+      "zoom": 16,
+      "location": "Lage angenähert",
+      "state": "Wiederbesiedlung angenommen",
+      "points": [
+        [
+          15.8862405,
+          55.8183487
+        ]
+      ]
+    },
+    {
+      "id": "21d",
+      "title": "Pfahldorf am Nordhafen",
+      "short": "Nordhafen",
+      "body": "Die Bucht an der Nordküste bietet den Booten des Pfahldorfs einen natürlichen Hafen.",
+      "source": "MX 24",
+      "parent": "21",
+      "related": [
+        "21"
+      ],
+      "minZoom": 15,
+      "zoom": 16,
+      "location": "Lage nach Skizze",
+      "state": "Wiederbesiedlung angenommen",
+      "points": [
+        [
+          15.9475206,
+          55.8627932
+        ]
+      ]
+    },
+    {
+      "id": "22",
+      "title": "Südliche Nachbarinseln",
+      "short": "Südinseln",
+      "body": "Diese beiden Inseln und die Speerspitzen-Insel griffen die Nordmänner zuerst an. Die Wiederbesiedlung ist angenommen.",
+      "source": "HC 24 · MX 24 · Lage ergänzt",
+      "related": [
+        "22a",
+        "22b"
+      ],
+      "location": "Lage angenähert",
+      "state": ""
+    },
+    {
+      "id": "22a",
+      "title": "Westliche Nachbarinsel",
+      "short": "Südwest",
+      "body": "Die westliche der beiden Südinseln. Welche der Nachbarinseln 2516 verlassene Siedlungen trug, bleibt offen.",
+      "source": "HC 24 · MX 24 · Lage ergänzt",
+      "parent": "22",
+      "related": [
+        "22"
+      ],
+      "minZoom": 13,
+      "zoom": 14,
+      "location": "Lage angenähert",
+      "state": "",
+      "points": [
+        [
+          15.7496369,
+          55.7939544
+        ]
+      ]
+    },
+    {
+      "id": "22b",
+      "title": "Östliche Nachbarinsel",
+      "short": "Südost",
+      "body": "Östlich der Speerspitze liegen wieder bewohnte Hütten am Wasser. Die Wiederbesiedlung ist eine Annahme für 2556.",
+      "source": "HC 24 · Lage und Stand ergänzt",
+      "parent": "22",
+      "related": [
+        "22"
+      ],
+      "minZoom": 13,
+      "zoom": 14,
+      "location": "Lage angenähert",
+      "state": "",
+      "points": [
+        [
+          16.1173176,
+          55.7953897
+        ]
+      ]
+    },
+    {
+      "id": "23",
+      "title": "Festlandnahe Inseln",
+      "short": "Küsteninseln",
+      "body": "Die erste liegt dicht vor Sveedi. Von dort ist die zweite nur noch etwa halb so weit entfernt wie das Festland.",
+      "source": "MX 24 · Lage angenähert",
+      "related": [
+        "23a",
+        "23b"
+      ],
+      "location": "Lage angenähert",
+      "state": ""
+    },
+    {
+      "id": "23a",
+      "title": "Erste Küsteninsel",
+      "short": "Küstennah",
+      "body": "Auf dem Weg von Kalskroona liegt diese kleine Insel zuerst im Sund. Die wenigen Hütten sind frei ergänzt.",
+      "source": "MX 24 · Lage angenähert",
+      "parent": "23",
+      "related": [
+        "23"
+      ],
+      "minZoom": 13,
+      "zoom": 14,
+      "location": "Lage nach Skizze",
+      "state": "",
+      "points": [
+        [
+          15.6321834,
+          56.0607397
+        ]
+      ]
+    },
+    {
+      "id": "23b",
+      "title": "Zweite Küsteninsel",
+      "short": "Zweite Insel",
+      "body": "Auf der kurzen zweiten Etappe kommen die bewaldeten Höhen der Königinneninsel näher.",
+      "source": "MX 24 · Lage angenähert",
+      "parent": "23",
+      "related": [
+        "23"
+      ],
+      "minZoom": 13,
+      "zoom": 14,
+      "location": "Lage nach Skizze",
+      "state": "",
+      "points": [
+        [
+          15.6194167,
+          56.0208033
+        ]
+      ]
+    },
+    {
+      "id": "24",
+      "title": "Drottning-Insel",
+      "short": "Drottning",
+      "body": "Von hier stammt der weißbärtige Heiler Aalf. Ein Kräutergarten an der großen Hütte erinnert an ihn.",
+      "source": "MX 313, 315 · Garten und Lage ergänzt",
+      "related": [
+        "25"
+      ],
+      "minZoom": 13,
+      "zoom": 14,
+      "location": "Lage angenähert",
+      "state": "",
+      "points": [
+        [
+          15.2236494,
+          55.8427278
+        ]
+      ]
+    },
+    {
+      "id": "25",
+      "title": "Kleinste Insel",
+      "body": "Nur wenige Hütten stehen auf dem Eiland, von dem die Kriegerin Evaluuna stammt.",
+      "source": "MX 303 · Lage frei ergänzt",
+      "related": [
+        "24"
+      ],
+      "minZoom": 13,
+      "zoom": 14,
+      "location": "Lage angenähert",
+      "state": "",
+      "points": [
+        [
+          15.375573,
+          55.7609259
+        ]
+      ]
+    },
+    {
+      "id": "26",
+      "title": "Namenlose Inseln",
+      "short": "Namenlose",
+      "body": "Zwei kleine Eilande mit Wald und Weiden vervollständigen die Gruppe. Zu ihnen schweigen die Romane.",
+      "source": "Briefing · frei ergänzt",
+      "related": [
+        "26a",
+        "26b"
+      ],
+      "location": "Lage angenähert",
+      "state": ""
+    },
+    {
+      "id": "26a",
+      "title": "Namenlose Insel im Westen",
+      "short": "Westinsel",
+      "body": "Eine Handvoll Fischerhütten an einem windgeschützten Ufer. Diese Insel und ihre Lage sind frei gestaltet.",
+      "source": "Briefing · frei ergänzt",
+      "parent": "26",
+      "related": [
+        "26"
+      ],
+      "minZoom": 13,
+      "zoom": 14,
+      "location": "Lage angenähert",
+      "state": "",
+      "points": [
+        [
+          15.1317292,
+          55.9415213
+        ]
+      ]
+    },
+    {
+      "id": "26b",
+      "title": "Namenlose Insel im Süden",
+      "short": "Südinsel",
+      "body": "Auf dem südlichen Eiland reichen die Weiden fast bis ans Wasser. Insel und Siedlung sind eine Ergänzung der Karte.",
+      "source": "Briefing · frei ergänzt",
+      "parent": "26",
+      "related": [
+        "26"
+      ],
+      "minZoom": 13,
+      "zoom": 14,
+      "location": "Lage angenähert",
+      "state": "",
+      "points": [
+        [
+          15.6002667,
+          55.7479941
+        ]
+      ]
+    },
+    {
+      "id": "27",
+      "title": "Lou’fer-Rin’go",
+      "body": "Seit 2555 ist das Nest leer. Haaley benannte die Eluu-Insel nach Lou’fer und Rin’go, die hier für sie starben. Der Fels zählt gesondert.",
+      "source": "MX 657 · Richtung ergänzt",
+      "related": [
+        "13"
+      ],
+      "minZoom": 13,
+      "zoom": 16,
+      "aliases": [
+        "Eluu-Insel",
+        "Lou'fer-Rin'go"
+      ],
+      "location": "Lage nach Skizze",
+      "state": "Verlassenes Nest",
+      "points": [
+        [
+          15.1381126,
+          55.7508682
+        ]
+      ]
+    },
+    {
+      "id": "28",
+      "title": "Kalskroona",
+      "body": "Zwischen Brabeelen und Mauerresten leben Fischer, deren Vorfahren aus einem Bunker kamen. Ihre Segel tragen ein eigenes Zeichen.",
+      "source": "MX 263, 275, 623, 657",
+      "related": [
+        "29",
+        "30",
+        "31"
+      ],
+      "minZoom": 13,
+      "zoom": 16,
+      "location": "Realer Bezug",
+      "state": "",
+      "points": [
+        [
+          15.5875,
+          56.161111
+        ]
+      ]
+    },
+    {
+      "id": "29",
+      "title": "Jagdturm",
+      "body": "Am Rand der Ruinen führt eine Wendeltreppe nach oben. Von hier überblicken Jäger der Inseln den Platz.",
+      "source": "MX 24 · HC 24 · Seite ergänzt",
+      "related": [
+        "28",
+        "30"
+      ],
+      "minZoom": 13,
+      "zoom": 15,
+      "location": "Lage angenähert",
+      "state": "",
+      "points": [
+        [
+          15.61431,
+          56.1731948
+        ]
+      ]
+    },
+    {
+      "id": "30",
+      "title": "Erdhütte des Feuerrohrpriesters",
+      "short": "Erdhütte",
+      "body": "Im Trümmerfeld verbirgt sich der Bunker des Feuerrohrpriesters. Mit seinen Waffen besiegte das Inselvolk 2516 die Nordmänner.",
+      "source": "MX 24 · HC 25 · Hügel ergänzt",
+      "related": [
+        "28",
+        "31"
+      ],
+      "minZoom": 13,
+      "zoom": 15,
+      "location": "Ortsanker",
+      "state": "",
+      "points": [
+        [
+          15.6139163,
+          56.1873253
+        ]
+      ]
+    },
+    {
+      "id": "31",
+      "title": "Tropfsteinhöhle",
+      "short": "Tropfsteinhöhle",
+      "body": "Mehrere Meilen nördlich der Stadt wurde Aruula 2527 gefangen gehalten. Ein Gestaltwandler regierte an ihrer Stelle.",
+      "source": "MX 313 · Lage angenähert",
+      "related": [
+        "30"
+      ],
+      "minZoom": 13,
+      "zoom": 15,
+      "location": "Lage angenähert",
+      "state": "",
+      "points": [
+        [
+          15.4866432,
+          56.2080034
+        ]
+      ]
+    },
+    {
+      "id": "32",
+      "title": "Mauern und Tor",
+      "short": "Burgtor",
+      "body": "Außen Bruchstein, innen Holz. Wächterinnen patrouillieren auf dem Wehrgang zwischen den Ecktürmen.",
+      "source": "MX 24, 263, 657",
+      "related": [
+        "33",
+        "34",
+        "35"
+      ],
+      "minZoom": 15,
+      "zoom": 16,
+      "location": "Lage nach Skizze",
+      "state": "",
+      "points": [
+        [
+          15.5418208,
+          55.8727289
+        ]
+      ]
+    },
+    {
+      "id": "33",
+      "title": "Bergfried und Thronsaal",
+      "short": "Bergfried",
+      "body": "Der dunkelgraue Turm überragt den hinteren Hof. In den Steingebäuden daneben liegen Thronsaal und Fackelhalle.",
+      "source": "MX 275, 657",
+      "related": [
+        "32",
+        "34",
+        "35"
+      ],
+      "minZoom": 15,
+      "zoom": 16,
+      "location": "Lage nach Skizze",
+      "state": "",
+      "points": [
+        [
+          15.5412591,
+          55.878924
+        ]
+      ]
+    },
+    {
+      "id": "34",
+      "title": "Festungshof",
+      "short": "Hof",
+      "body": "Mehr als zweihundert Meter misst der Hof. Zwischen Stall und Obstgarten brennen Feuer. In der Koppel stehen Reenas und Horsays.",
+      "source": "MX 275, 657",
+      "related": [
+        "33",
+        "35"
+      ],
+      "minZoom": 15,
+      "zoom": 16,
+      "location": "Lage nach Skizze",
+      "state": "",
+      "points": [
+        [
+          15.5415399,
+          55.8764031
+        ]
+      ]
+    },
+    {
+      "id": "35",
+      "title": "Labyrinth",
+      "short": "Labyrinth",
+      "body": "Drei verborgene Zugänge führen unter die Burg. In sechs Jahren Besatzung fanden die Nordmänner keinen einzigen.",
+      "source": "MX 275 · Einstiege frei platziert",
+      "related": [
+        "35a",
+        "35b",
+        "35c"
+      ],
+      "section": "festungsschnitt",
+      "underground": true,
+      "location": "Lage angenähert",
+      "state": ""
+    },
+    {
+      "id": "35a",
+      "title": "Einstieg am Stall",
+      "short": "Stall",
+      "body": "Hinter den Ställen führt ein schmaler Abstieg in den westlichen Stollen. Die genaue Stelle ist frei ergänzt.",
+      "source": "MX 275 · Lage und Treppe ergänzt",
+      "parent": "35",
+      "related": [
+        "35"
+      ],
+      "section": "festungsschnitt",
+      "underground": true,
+      "location": "Lage angenähert",
+      "state": ""
+    },
+    {
+      "id": "35b",
+      "title": "Einstieg im Hof",
+      "short": "Hof",
+      "body": "Der mittlere Abstieg führt unter den Hof. Belegt sind drei Einstiege, ihre Positionen zeigt die Zeichnung beispielhaft.",
+      "source": "MX 275 · Lage und Treppe ergänzt",
+      "parent": "35",
+      "related": [
+        "35"
+      ],
+      "section": "festungsschnitt",
+      "underground": true,
+      "location": "Lage angenähert",
+      "state": ""
+    },
+    {
+      "id": "35c",
+      "title": "Einstieg an der Halle",
+      "short": "Halle",
+      "body": "Nahe der Halle erreicht man den östlichen Stollen. Die Zeichnung deutet eine mögliche Verbindung zur Bucht an.",
+      "source": "MX 275 · HC 24 · Verlauf ergänzt",
+      "parent": "35",
+      "related": [
+        "35"
+      ],
+      "section": "festungsschnitt",
+      "underground": true,
+      "location": "Lage angenähert",
+      "state": ""
+    },
+    {
+      "id": "36",
+      "title": "Dorfplatz und Weiher",
+      "short": "Dorfplatz",
+      "body": "Zwischen immergrünen Bäumen üben die Kriegerinnen den Kampf. Im Winter gefriert das Wasser im nahen Weiher.",
+      "source": "MX 273, 313, 315 · Feuer ergänzt",
+      "related": [
+        "37",
+        "38"
+      ],
+      "minZoom": 15,
+      "zoom": 16,
+      "location": "Lage nach Skizze",
+      "state": "",
+      "points": [
+        [
+          15.4777065,
+          55.8427278
+        ]
+      ]
+    },
+    {
+      "id": "37",
+      "title": "Besondere Hütten",
+      "short": "Hütten",
+      "body": "Vorhang, Händlerhalle und weißer Falke kennzeichnen drei Hütten aus den Jahren 2526 und 2527. Wer heute hier wohnt, bleibt offen.",
+      "source": "MX 273, 303 · Anordnung ergänzt",
+      "related": [
+        "37a",
+        "37b",
+        "37c"
+      ],
+      "minZoom": 15,
+      "zoom": 16,
+      "location": "Lage angenähert",
+      "state": "Bewohnung offen",
+      "points": [
+        [
+          15.4777065,
+          55.8427278
+        ]
+      ]
+    },
+    {
+      "id": "37a",
+      "title": "Hütte der Priesterin",
+      "short": "Priesterin",
+      "body": "Ein schwerer Vorhang schützte den Eingang der Priesterinnenhütte. Die heutige Bewohnerin ist unbekannt.",
+      "source": "MX 303 · Lage ergänzt",
+      "parent": "37",
+      "related": [
+        "37"
+      ],
+      "minZoom": 15,
+      "zoom": 16,
+      "location": "Lage angenähert",
+      "state": "Bewohnung offen",
+      "points": [
+        [
+          15.4740041,
+          55.8438388
+        ]
+      ]
+    },
+    {
+      "id": "37b",
+      "title": "Hermons Hütte und Halle",
+      "short": "Hermon",
+      "body": "Neben der Hütte des Händlers Hermon stand eine Halle, groß genug für drei bis vier weitere Hütten. Ihre heutige Nutzung ist offen.",
+      "source": "MX 273 · Lage ergänzt",
+      "parent": "37",
+      "related": [
+        "37"
+      ],
+      "minZoom": 15,
+      "zoom": 16,
+      "location": "Lage angenähert",
+      "state": "Bewohnung offen",
+      "points": [
+        [
+          15.48326,
+          55.8446703
+        ]
+      ]
+    },
+    {
+      "id": "37c",
+      "title": "Hütte der Falknerin",
+      "short": "Ludmeela",
+      "body": "Ein weißer Gerfalke erinnert an die Falknerin Ludmeela. Ob sie hier 2556 noch wohnt, verraten die Quellen nicht.",
+      "source": "MX 273 · Lage ergänzt",
+      "parent": "37",
+      "related": [
+        "37"
+      ],
+      "minZoom": 15,
+      "zoom": 16,
+      "location": "Lage angenähert",
+      "state": "Bewohnung offen",
+      "points": [
+        [
+          15.4847409,
+          55.8418963
+        ]
+      ]
+    },
+    {
+      "id": "38",
+      "title": "Festplatz",
+      "body": "Vor der Palisade stehen Birken und Eichen um einen weiten Grasplatz. An mehreren Feuern feiert und berät sich das Volk.",
+      "source": "MX 273 · Richtung ergänzt",
+      "related": [
+        "39",
+        "36"
+      ],
+      "minZoom": 15,
+      "zoom": 16,
+      "location": "Lage angenähert",
+      "state": "",
+      "points": [
+        [
+          15.4762255,
+          55.8470212
+        ]
+      ]
+    },
+    {
+      "id": "39",
+      "title": "Weststrand",
+      "body": "Zwischen Dünen und Marschland warten die Reena-Gespanne. Früh am Morgen ziehen Fischer und Muschelsammler zum Wasser.",
+      "source": "MX 275",
+      "related": [
+        "40",
+        "42",
+        "43"
+      ],
+      "minZoom": 15,
+      "zoom": 16,
+      "location": "Lage nach Skizze",
+      "state": "",
+      "points": [
+        [
+          15.4651185,
+          55.8445269
+        ]
+      ]
+    },
+    {
+      "id": "40",
+      "title": "Hafen",
+      "body": "Ein langer Landesteg reicht ins natürliche Hafenbecken. Weiter draußen ankern auch größere Segler.",
+      "source": "MX 263, 303",
+      "related": [
+        "39",
+        "41",
+        "49"
+      ],
+      "minZoom": 15,
+      "zoom": 16,
+      "location": "Lage nach Skizze",
+      "state": "",
+      "points": [
+        [
+          15.4628971,
+          55.8410648
+        ]
+      ]
+    },
+    {
+      "id": "41",
+      "title": "Landzunge",
+      "body": "Felsen schirmen das Hafenbecken gegen die Brandung ab. Der Weg zurück führt über die Dünen.",
+      "source": "MX 275",
+      "related": [
+        "40",
+        "44"
+      ],
+      "minZoom": 15,
+      "zoom": 15,
+      "location": "Lage nach Skizze",
+      "state": "",
+      "points": [
+        [
+          15.4828132,
+          55.8154796
+        ]
+      ]
+    },
+    {
+      "id": "42",
+      "title": "Grottenbucht",
+      "body": "Hinter einer Schneise in den Dünen liegt die kleine Bucht. In einer Grotte an der Westseite ist ein Ruderboot versteckt.",
+      "source": "MX 303 · Lage beim Dorf abgeleitet",
+      "related": [
+        "43",
+        "40"
+      ],
+      "minZoom": 15,
+      "zoom": 16,
+      "location": "Lage angenähert",
+      "state": "",
+      "points": [
+        [
+          15.4580841,
+          55.8470212
+        ]
+      ]
+    },
+    {
+      "id": "43",
+      "title": "Bucht der Eisfischer",
+      "short": "Eisfischer",
+      "body": "Oberhalb des Dorfes schließt sich eine kleine Bucht. Im Winter sitzen die Fischer an Löchern im Eis.",
+      "source": "MX 367 · Lage angenähert",
+      "related": [
+        "42"
+      ],
+      "minZoom": 15,
+      "zoom": 16,
+      "location": "Lage angenähert",
+      "state": "",
+      "points": [
+        [
+          15.4569734,
+          55.8441112
+        ]
+      ]
+    },
+    {
+      "id": "44",
+      "title": "Flachsteine",
+      "body": "Auf großen Steinen an den Klippen waschen die Bewohner ihre Stoffe. Zum Trocknen breiten sie die Tücher über die Felsen.",
+      "source": "MX 263 · Tücher und Lage ergänzt",
+      "related": [
+        "45",
+        "41"
+      ],
+      "minZoom": 15,
+      "zoom": 15,
+      "location": "Lage angenähert",
+      "state": "",
+      "points": [
+        [
+          15.5147299,
+          55.8068709
+        ]
+      ]
+    },
+    {
+      "id": "45",
+      "title": "Wackelstein",
+      "body": "Auf dem Weg zu den Pilzplätzen lädt der Fels zur Rast ein. Von hier sieht man morgens elf Inseln aus dem Nebel auftauchen.",
+      "source": "MX 263 · genaue Lage ergänzt",
+      "related": [
+        "46",
+        "44"
+      ],
+      "minZoom": 15,
+      "zoom": 15,
+      "location": "Lage angenähert",
+      "state": "",
+      "points": [
+        [
+          15.5147299,
+          55.8319742
+        ]
+      ]
+    },
+    {
+      "id": "46",
+      "title": "Hain der Priesterinnen",
+      "short": "Heiliger Hain",
+      "body": "Vier Hügel umschließen die Mulde. Unter Eichen und Birken stehen kleine Steinpyramiden über den Gräbern.",
+      "source": "MX 139 · Richtung ergänzt",
+      "related": [
+        "47",
+        "01"
+      ],
+      "minZoom": 15,
+      "zoom": 15,
+      "location": "Lage angenähert",
+      "state": "",
+      "points": [
+        [
+          15.5619666,
+          55.8985985
+        ]
+      ]
+    },
+    {
+      "id": "47",
+      "title": "Landeplatz",
+      "body": "Auf der Felslichtung landete Matthew Drax 2555 mit dem Gleiter. Die Karte zeigt den Platz nach dem Blackout leer.",
+      "source": "MX 645, 657 · Zustand ergänzt",
+      "related": [
+        "01"
+      ],
+      "minZoom": 15,
+      "zoom": 15,
+      "location": "Lage angenähert",
+      "state": "Nach dem Blackout",
+      "points": [
+        [
+          15.5160065,
+          55.8878604
+        ]
+      ]
+    },
+    {
+      "id": "48",
+      "title": "Geheime Bucht",
+      "short": "Südbucht",
+      "body": "Unter den Steilklippen verbirgt sich ein Zugang zum Labyrinth. Die Lage im Süden und der Verlauf des Seitenarms sind Vorschläge.",
+      "source": "HC 24 · Lage und Verlauf ergänzt",
+      "related": [
+        "03",
+        "35"
+      ],
+      "underground": true,
+      "minZoom": 13,
+      "zoom": 15,
+      "location": "Lage angenähert",
+      "state": "",
+      "points": [
+        [
+          15.5734566,
+          55.8097407
+        ]
+      ]
+    },
+    {
+      "id": "49",
+      "title": "Überspültes Dorf",
+      "short": "Dachfirste",
+      "body": "Anfang 2528 verschlang das Meer das Stranddorf. Die Menschen zogen landeinwärts. Die Karte nimmt an, dass das Wasser hoch blieb.",
+      "source": "MX 327 · Dachreste und Lage ergänzt",
+      "related": [
+        "40"
+      ],
+      "minZoom": 15,
+      "zoom": 16,
+      "location": "Lage angenähert",
+      "state": "",
+      "points": [
+        [
+          15.4577138,
+          55.8364911
+        ]
+      ]
+    },
+    {
+      "id": "50",
+      "title": "Weideland",
+      "body": "Ein kleiner Fluss durchzieht die offenen Wiesen südlich der Burg. Hier grasen Horsays, Reenas und Kamauler.",
+      "source": "MX 275 · Weidetiere ergänzt",
+      "related": [
+        "16",
+        "01"
+      ],
+      "minZoom": 15,
+      "zoom": 15,
+      "location": "Lage nach Skizze",
+      "state": "",
+      "points": [
+        [
+          15.5747333,
+          55.8369929
+        ]
+      ]
+    },
+    {
+      "id": "51",
+      "title": "Männerinsel",
+      "body": "Auf dem früheren Bornholm ließen sich 2525 Männer von den Dreizehn Inseln nieder. Bewaldete Höhen wechseln mit steilen Klippen.",
+      "source": "MX 656 · Bornholm",
+      "related": [
+        "51a",
+        "51b",
+        "51c"
+      ],
+      "section": "kalter-sund",
+      "location": "Realer Bezug",
+      "state": ""
+    },
+    {
+      "id": "51a",
+      "title": "Gudhjem",
+      "body": "Unter der flügellosen Windmühle leben die Fischer. Die Hälfte des alten Dorfes liegt heute unter Wasser.",
+      "source": "MX 656 · Dorf der Lauscher",
+      "parent": "51",
+      "related": [
+        "51"
+      ],
+      "section": "maennerinsel",
+      "location": "Realer Bezug",
+      "state": ""
+    },
+    {
+      "id": "51b",
+      "title": "Hammarshuus",
+      "body": "Auf einer Klippe steht die Festungsruine. In der Nähe ragen aufrecht stehende Steine aus dem Gras.",
+      "source": "MX 656",
+      "parent": "51",
+      "related": [
+        "51"
+      ],
+      "section": "maennerinsel",
+      "location": "Realer Bezug",
+      "state": ""
+    },
+    {
+      "id": "51c",
+      "title": "Rønne",
+      "body": "Die Menschen haben die Hafenstadt im Südwesten verlassen. Etwa die Hälfte der Häuser ist im Meer versunken.",
+      "source": "MX 656",
+      "parent": "51",
+      "related": [
+        "51"
+      ],
+      "section": "maennerinsel",
+      "location": "Realer Bezug",
+      "state": ""
+    },
+    {
+      "id": "52",
+      "title": "Malmee",
+      "body": "Sieben schwarze Ringe umschließen den Turm der Lokiraaburg. Von 2541 bis 2545 lebte das Inselvolk in Malmee. Auch der gedrehte Turning Torso überragte die Stadt noch 2545.",
+      "source": "HC 1 · MX 367 · Malmö",
+      "section": "kalter-sund",
+      "location": "Realer Bezug",
+      "state": ""
+    },
+    {
+      "id": "53",
+      "title": "Eresund-Brücke",
+      "short": "Brückenrest",
+      "body": "Das Brückenstück vor Malmee endet nach kurzer Strecke im Sund. 2545 stand dieser Rest der alten Verbindung noch.",
+      "source": "HC 1 · MX 367 · Zustand angenommen",
+      "section": "kalter-sund",
+      "location": "Realer Bezug",
+      "state": "Erhalt seit 2545 angenommen"
+    },
+    {
+      "id": "54",
+      "title": "Kobenhachen",
+      "body": "Jenseits des Sundes liegen die Ruinen des früheren Kopenhagen. Von Malmee blickt man hinüber ans andere Ufer.",
+      "source": "HC 2 · Kopenhagen",
+      "section": "kalter-sund",
+      "location": "Realer Bezug",
+      "state": ""
+    },
+    {
+      "id": "55",
+      "title": "Lankroona",
+      "body": "Nördlich von Malmee lag am Eresund ein Fischerdorf. Der Name erinnert an Landskrona.",
+      "source": "HC 1 · Landskrona",
+      "section": "kalter-sund",
+      "location": "Realer Bezug",
+      "state": ""
+    },
+    {
+      "id": "56",
+      "title": "Doyze Küste",
+      "body": "An der südlichen Küste des Kalten Sundes liegen Dörfer und Ruinen. Das Meer reicht weiter ins Land als vor dem Einschlag.",
+      "source": "Briefing · +8 m · Siedlungen ergänzt",
+      "section": "kalter-sund",
+      "location": "Lage angenähert",
+      "state": ""
+    },
+    {
+      "id": "57",
+      "title": "Passage zum Nordmeer",
+      "short": "Zum Nordmeer",
+      "body": "Der Komet riss zwischen Dänemark und Norddeutschland eine Wasserstraße auf. Durch sie gelangen Segler ins Nordmeer.",
+      "source": "MX 24 · Verlauf vereinfacht",
+      "section": "kalter-sund",
+      "location": "Lage angenähert",
+      "state": ""
+    }
+  ],
+  "lines": {
+    "nord": [
+      [
+        15.5415399,
+        55.8764031
+      ],
+      [
+        15.5313266,
+        55.8978827
+      ],
+      [
+        15.5160065,
+        55.9121959
+      ],
+      [
+        15.5045165,
+        55.9315102
+      ],
+      [
+        15.4853665,
+        55.9472408
+      ],
+      [
+        15.4598331,
+        55.9586771
+      ],
+      [
+        15.4368531,
+        55.9736822
+      ],
+      [
+        15.4036597,
+        55.985825
+      ]
+    ],
+    "sued": [
+      [
+        15.5415399,
+        55.8764031
+      ],
+      [
+        15.5594133,
+        55.8635096
+      ],
+      [
+        15.5670733,
+        55.8463116
+      ],
+      [
+        15.5709033,
+        55.8255206
+      ],
+      [
+        15.5734566,
+        55.8097407
+      ]
+    ],
+    "exits": [
+      [
+        15.5332175,
+        55.8939068
+      ],
+      [
+        15.5184843,
+        55.9098814
+      ],
+      [
+        15.5073154,
+        55.9268064
+      ],
+      [
+        15.4913068,
+        55.9423618
+      ],
+      [
+        15.4683788,
+        55.9548499
+      ],
+      [
+        15.4459349,
+        55.9677528
+      ],
+      [
+        15.4214992,
+        55.9792994
+      ]
+    ]
+  },
+  "plates": {
+    "festungsschnitt": {
+      "35": [
+        53,
+        72
+      ],
+      "48": [
+        91,
+        77
+      ],
+      "35a": [
+        31,
+        41
+      ],
+      "35b": [
+        52,
+        41
+      ],
+      "35c": [
+        71,
+        40
+      ],
+      "03": [
+        11,
+        73
+      ]
+    },
+    "kalter-sund": {
+      "51": [
+        58.47,
+        50.65
+      ],
+      "52": [
+        36.25,
+        37.38
+      ],
+      "53": [
+        29.5,
+        35
+      ],
+      "54": [
+        22.91,
+        30.57
+      ],
+      "55": [
+        30.52,
+        24.8
+      ],
+      "56": [
+        35.31,
+        85.41
+      ],
+      "57": [
+        16,
+        61
+      ]
+    },
+    "maennerinsel": {
+      "51a": [
+        77,
+        25
+      ],
+      "51b": [
+        22,
+        13
+      ],
+      "51c": [
+        21,
+        72
+      ]
+    },
+    "inselgruppe": {
+      "01": [
+        45.0,
+        64.4
+      ],
+      "02": [
+        40.54,
+        70.67
+      ],
+      "11": [
+        35.45,
+        46.4
+      ],
+      "13": [
+        27.59,
+        43.47
+      ],
+      "17": [
+        57.14,
+        39.07
+      ],
+      "18": [
+        56.07,
+        50.67
+      ],
+      "19": [
+        66.25,
+        46.13
+      ],
+      "20": [
+        62.68,
+        60.8
+      ],
+      "21": [
+        74.11,
+        70.93
+      ],
+      "22a": [
+        59.55,
+        79.73
+      ],
+      "22b": [
+        85.27,
+        79.47
+      ],
+      "23a": [
+        53.8,
+        29
+      ],
+      "23b": [
+        50.45,
+        37.47
+      ],
+      "24": [
+        22.77,
+        70.67
+      ],
+      "25": [
+        33.39,
+        85.87
+      ],
+      "26a": [
+        16.34,
+        52.27
+      ],
+      "26b": [
+        49.11,
+        88.27
+      ],
+      "27": [
+        16.79,
+        87.73
+      ],
+      "28": [
+        48.21,
+        11.2
+      ]
+    }
+  }
+}

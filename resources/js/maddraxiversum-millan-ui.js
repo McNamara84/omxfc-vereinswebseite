@@ -6,6 +6,7 @@ import { coellenAction, coellenPaths, coellenRegion, coellenSections } from './m
 import { brysselsAtlas, brysselsPaths } from './maddraxiversum-bryssels';
 import { landanAtlas, landanLocations, landanPinY } from './maddraxiversum-landan';
 import { pariiAtlas, pariiBadge, pariiLocations, pariiPaths, pariiPin } from './maddraxiversum-parii';
+import { inselnAtlas, inselnPaths, inselnPin } from './maddraxiversum-inseln';
 
 const sections = {
     millan: ['Ruinenstadt', 'Die Verbotene Stadt', 'Zwischen der schwarzen Festung im Westen und dem hellen Domo liegt das verlassene Herz von Millan. Seit dem Brand hat sich der Wald die Gassen zurückerobert.', ['04', '01', '09']],
@@ -13,6 +14,7 @@ const sections = {
     sansiiro: ['Bauerndorf', 'Sansiiro', 'Neben dem zerfallenen Stadion liegen strohgedeckte Häuser hinter einem Erdwall. Über die Dächer ragt der alte Kran von Luigi Cravelli.', ['19a', '19f', '19c']],
 };
 const atlases = {
+    inseln: inselnAtlas,
     parii: pariiAtlas,
     landan: landanAtlas,
     bryssels: brysselsAtlas,
@@ -137,12 +139,31 @@ export function mountMillanUI(root, map, scale, { move, back, jump }, signal) {
     const chronology = find('.coellen-controls');
     const compass = find('.bryssels-compass');
     const preview = find('[data-distant] img');
-    let catalog, locations, pins, routes, selected, region, lastPin, grid, url, atlas, zueri, coellen, bryssels, landan, parii, year, manualSewer;
+    let catalog, locations, pins, routes, selected, region, lastPin, grid, url, atlas, zueri, coellen, bryssels, landan, parii, inseln, year, manualSewer;
 
     const cuts = find('.parii-cuts');
 
+    const search = index.querySelector('[data-inseln-search]');
+    search?.addEventListener('input', () => {
+        const query = search.value.trim().toLocaleLowerCase('de');
+        for (const section of index.querySelectorAll('section')) {
+            for (const button of section.querySelectorAll('button')) {
+                const place = byId(button.dataset.locate);
+                const names = [place.id, place.title, ...(place.aliases ?? [])];
+                button.hidden = !names.some(name => name.toLocaleLowerCase('de').includes(query));
+            }
+            section.hidden = !section.querySelector('button:not([hidden])');
+        }
+    }, { signal });
+
     function cutPreviews() {
-        for (const button of cuts.querySelectorAll('button')) {
+        const labels = inseln ? [['festungsschnitt', 'Festungsschnitt'], ['kalter-sund', 'Kalter Sund']]
+            : [['turmschnitt', 'Turmschnitt'], ['palastschnitt', 'Palastschnitt']];
+        for (const [i, button] of cuts.querySelectorAll('button').entries()) {
+            const [key, title] = labels[i];
+            button.dataset.cut = key;
+            button.lastChild.textContent = title;
+
             const image = button.querySelector('img');
             image.hidden = false;
             image.onerror = () => { image.hidden = true; };
@@ -170,7 +191,7 @@ export function mountMillanUI(root, map, scale, { move, back, jump }, signal) {
                 button.dataset.compact = atlas.compact[key];
                 button.setAttribute('aria-label', title + ' · ' + atlas.compact[key]);
             }
-            if (key === 'kugeln' || key === 'pariiWall') {
+            if (key === 'kugeln' || key === 'pariiWall' || key === 'inseln') {
                 button.setAttribute('aria-haspopup', 'dialog');
                 button.setAttribute('aria-label', title);
             }
@@ -179,9 +200,13 @@ export function mountMillanUI(root, map, scale, { move, back, jump }, signal) {
         mini.setAttribute('aria-label', zueri ? 'Übersicht · Ganzer Zürisee' : 'Übersicht · Zum Umland');
         const z11 = find('[data-level="11"]');
         if (z11) z11.hidden = atlas !== atlases.millan;
-        compass.hidden = !bryssels && !landan && !parii;
-        if (cuts) cuts.hidden = !parii;
-        if (parii) cutPreviews();
+        compass.hidden = !bryssels && !landan && !parii && !inseln;
+        if (cuts) cuts.hidden = !parii && !inseln;
+        if (parii || inseln) cutPreviews();
+        if (search) {
+            search.hidden = !inseln;
+            search.value = '';
+        }
         for (const button of ui.querySelectorAll('[data-distant]')) button.hidden = !bryssels && !landan;
         if (bryssels || landan) {
             find('[data-distant-name]').textContent = landan ? 'Umland erkunden' : 'Fernziele in Beljeq';
@@ -193,12 +218,14 @@ export function mountMillanUI(root, map, scale, { move, back, jump }, signal) {
         year = '2556';
         manualSewer = false;
         navigation.querySelector('small').textContent = year;
-        layers.history.closest('label').hidden = coellen || bryssels || landan || parii;
-        find('[data-label-title]').textContent = coellen || bryssels || landan || parii ? 'Ortsnamen' : 'Beschriftungen';
-        find('[data-sewer-key] span').textContent = parii ? '30–31 · Verlauf rekonstruiert' : coellen ? 'Kanäle · Verlauf frei ergänzt' : 'Kanäle und Snäkken · Verlauf ergänzt';
+        layers.history.closest('label').hidden = coellen || bryssels || landan || parii || inseln;
+        find('[data-label-title]').textContent = coellen || bryssels || landan || parii || inseln ? 'Ortsnamen' : 'Beschriftungen';
+        const sewerTitle = find('[data-sewer-title]');
+        if (sewerTitle) sewerTitle.textContent = inseln ? 'Geheime Wege' : 'Kanalisation';
+        find('[data-sewer-key] span').textContent = inseln ? 'Nordgang · Südweg angenommen' : parii ? '30–31 · Verlauf rekonstruiert' : coellen ? 'Kanäle · Verlauf frei ergänzt' : 'Kanäle und Snäkken · Verlauf ergänzt';
         const sewerLink = find('[data-sewer-key] button');
-        sewerLink.textContent = parii ? 'Zum Kanaleinstieg →' : coellen ? 'Zu den Kanaltreppen →' : 'Zur Einsturzgrube im Stadtkern →';
-        sewerLink.dataset.locate = parii ? '30' : coellen ? '31' : '09';
+        sewerLink.textContent = inseln ? 'Zum geheimen Gang →' : parii ? 'Zum Kanaleinstieg →' : coellen ? 'Zu den Kanaltreppen →' : 'Zur Einsturzgrube im Stadtkern →';
+        sewerLink.dataset.locate = inseln ? '03' : parii ? '30' : coellen ? '31' : '09';
         layers.sewer.closest('label').hidden = zueri || bryssels || landan;
         find('[data-history-title]').textContent = zueri ? 'Historische Wege' : 'Historische Spuren';
         historyMenu.replaceChildren(...(catalog.routes ?? []).map(route => {
@@ -212,7 +239,13 @@ export function mountMillanUI(root, map, scale, { move, back, jump }, signal) {
             const section = document.createElement('section');
             const title = document.createElement('h3');
             title.textContent = label;
-            section.append(title, ...catalog.places.slice(from, to).map(place => placeLink(place, true)));
+            section.append(title, ...catalog.places.slice(from, to).map(place => {
+                if (!inseln) return placeLink(place, true);
+                const suffix = { '02': ' · Königinneninsel', '21b': ' · Speerspitzen-Insel' }[place.id] ?? '';
+                const button = placeLink({ ...place, title: place.title + suffix }, true);
+                if (place.id.length > 2) button.dataset.subplace = '';
+                return button;
+            }));
             if (parii && to === catalog.places.length) {
                 section.append(...locations.filter(p => p.number === '47').map(p => placeLink(p, true)));
             }
@@ -225,8 +258,9 @@ export function mountMillanUI(root, map, scale, { move, back, jump }, signal) {
             details.append(summary, ...locations.filter(p => byId(p.number).group).map(p => placeLink(p, true)));
             index.querySelector('div').prepend(details);
         }
-        index.querySelector('small').textContent = catalog.places.length + ' Orte · 2556';
-        directory.textContent = 'Alle ' + catalog.places.length + (coellen || bryssels || landan || parii ? ' Orte' : ' Schauplätze');
+        const count = inseln ? catalog.places.filter(p => p.id.length === 2).length : catalog.places.length;
+        index.querySelector('small').textContent = count + ' Orte · 2556';
+        directory.textContent = 'Alle ' + count + (coellen || bryssels || landan || parii || inseln ? ' Orte' : ' Schauplätze');
     }
 
     const byId = id => locations.find(p => p.id === id);
@@ -266,7 +300,7 @@ export function mountMillanUI(root, map, scale, { move, back, jump }, signal) {
         heading.textContent = site ?? selected?.title ?? title;
         find('[data-millan-body]').textContent = selected?.body ?? body;
         const note = find('[data-millan-note]');
-        note.hidden = coellen || bryssels || landan || parii;
+        note.hidden = coellen || bryssels || landan || parii || inseln;
         note.textContent = selected ? (selected.note ?? '') + (selected.location === 'Vorschlag' ? ' Die Position ist angenähert.' : '')
             : 'Wähle eine Nummer auf der Karte, um den Ort zu erkunden.';
         const next = updateAction();
@@ -292,11 +326,11 @@ export function mountMillanUI(root, map, scale, { move, back, jump }, signal) {
         }
         const source = find('[data-millan-source]');
         source.hidden = !selected;
-        source.textContent = selected ? [selected.source, (landan || parii) && selected.location, selected.state].filter(Boolean).join(' · ') : '';
+        source.textContent = selected ? [selected.source, (landan || parii || inseln) && selected.location, selected.state].filter(Boolean).join(' · ') : '';
         const links = selected?.related ? selected.related.map(byId) : selected
             ? (selected.parent ? [byId(selected.parent)] : catalog.places.filter(p => p.parent === selected.id))
             : related.map(byId);
-        const relatedLinks = coellen && !selected ? [] : links.filter(p => p.id !== next?.place);
+        const relatedLinks = coellen && !selected ? [] : links.filter(p => p && p.id !== next?.place);
         const sites = selected?.sites?.map((name, i) => {
             const button = placeLink({ id: selected.id, title: name });
             button.dataset.site = i;
@@ -335,9 +369,9 @@ export function mountMillanUI(root, map, scale, { move, back, jump }, signal) {
         const zoom = map.getZoom();
         const { x: width, y: height } = map.getSize();
         // The attribution wraps to two lines on phones. Leave room for it below the gate.
-        const credits = bryssels || landan || parii ? root.querySelector('.leaflet-control-attribution')?.offsetHeight ?? 0 : 0;
+        const credits = bryssels || landan || parii || inseln ? root.querySelector('.leaflet-control-attribution')?.offsetHeight ?? 0 : 0;
         const occupied = [[0, 0, compass.hidden ? 52 : 107, 55]];
-        if (landan || parii) {
+        if (landan || parii || inseln) {
             const frame = root.getBoundingClientRect();
             for (const element of [layers.labels.closest('label'), find('.map-feedback-trigger')]) {
                 if (!element?.offsetWidth) continue;
@@ -358,14 +392,15 @@ export function mountMillanUI(root, map, scale, { move, back, jump }, signal) {
             const projected = map.latLngToContainerPoint(point);
             const { x, y } = parii ? pariiBadge(projected, place.id, region, zoom) : projected;
             const active = selected === place && lastPin === button;
-            const show = parii ? pariiPin(place, layers.sewer.checked)
+            const show = inseln ? inselnPin(place, layers.sewer.checked, zoom, active)
+                : parii ? pariiPin(place, layers.sewer.checked)
                 : coellen ? (place.id !== 'city' || zoom <= 14) && (!place.underground || layers.sewer.checked)
                 : bryssels || landan || zueri || (place.id === 'city' ? zoom <= 14 && ruins
                 : !['15', '19', '20', '21'].includes(place.id) || towns);
             button.hidden = !(show && (active || zoom >= place.minZoom) && x >= 0 && y >= 0 && x <= width && y <= height);
             if (button.hidden) continue;
             label.hidden = !layers.labels.checked || (atlas === atlases.millan && place.id === '20')
-                || ((landan || parii) && width < 350 && height < 220 && !active);
+                || ((landan || parii || inseln) && width < 350 && height < 220 && !active);
             button.setAttribute('aria-pressed', String(active));
             const candidate = { button, label, x, y, active };
             if (active) visible.unshift(candidate);
@@ -389,7 +424,7 @@ export function mountMillanUI(root, map, scale, { move, back, jump }, signal) {
                 if (landan && w === 44 && (active || ['05', '08'].includes(button.dataset.pin))) {
                     options.push(Math.max(22, cx-36), Math.min(width-22, cx+36));
                 }
-                const centerX = options.find(center => (active && !landan && !parii) || !occupied.some(([l,t,r,b]) =>
+                const centerX = options.find(center => (active && !landan && !parii && !inseln) || !occupied.some(([l,t,r,b]) =>
                     l < center+w/2 && t < cy+22 && r > center-w/2 && b > cy-22));
                 if (centerX === undefined) continue;
                 if (w < pin.width) label.hidden = true;
@@ -447,7 +482,8 @@ export function mountMillanUI(root, map, scale, { move, back, jump }, signal) {
                 button.setAttribute('aria-pressed', String(button.dataset.year === year));
             }
         }
-        routes = parii ? pariiPaths(map, catalog.lines, layers.sewer.checked, selected?.id)
+        routes = inseln ? inselnPaths(map, catalog.lines, layers.sewer.checked)
+            : parii ? pariiPaths(map, catalog.lines, layers.sewer.checked, selected?.id)
             : landan ? null : bryssels ? brysselsPaths(map, catalog, selected, choose)
             : coellen ? coellenPaths(map, catalog, year, layers.sewer.checked, choose) : zueri
             ? (layers.history.checked ? historicalWays(map, catalog, choose) : null)
@@ -459,9 +495,17 @@ export function mountMillanUI(root, map, scale, { move, back, jump }, signal) {
     function choose(place, pin, site = 0) {
         const fromIndex = !index.hidden;
         showIndex(false);
-        if (parii && place.section) {
+        if (inseln && place.underground && place.section) {
+            layers.sewer.checked = true;
+            render();
+        }
+        if ((parii || inseln) && place.section) {
             if (fromIndex) directory.focus({ preventScroll: true });
             return plate.open(place.section, catalog, url, null, place.id);
+        }
+        if (inseln && !place.points) {
+            const first = byId(place.related[0]);
+            move(toLatLng(first.points[0]), first.zoom);
         }
         if (parii && place.id === '47') {
             const first = place.alternatives[0];
@@ -493,6 +537,11 @@ export function mountMillanUI(root, map, scale, { move, back, jump }, signal) {
             render();
             (lastPin && !lastPin.hidden ? lastPin : directory).focus({ preventScroll: true });
         }
+    }
+
+    function overview() {
+        showIndex(false);
+        plate.open('inselgruppe', catalog, url, id => choose(byId(id)));
     }
 
     function openPlate(vault) {
@@ -532,6 +581,10 @@ export function mountMillanUI(root, map, scale, { move, back, jump }, signal) {
         const button = event.target.closest('button');
         if (!button || !catalog) return;
         const { region: destination, step, level, locate } = button.dataset;
+        if (inseln && (destination === 'inseln' || button === mini)) return overview();
+        if (inseln && button.dataset.cut) {
+            return plate.open(button.dataset.cut, catalog, url, null, button.dataset.cut === 'festungsschnitt' ? '35' : '51');
+        }
         if (parii && destination === 'pariiWall') {
             showIndex(false);
             return plate.open('dornenwall', { ...catalog, places: locations }, url, id => choose(byId(id)));
@@ -584,6 +637,11 @@ export function mountMillanUI(root, map, scale, { move, back, jump }, signal) {
         if (catalog && event.key === 'Escape' && !event.target.closest('dialog,[data-map-feedback]') && !root.hasAttribute('data-picking')) dismiss();
     }, { signal });
     ui.addEventListener('change', event => {
+        if (inseln && event.target === layers.sewer && layers.sewer.checked) {
+            selected = null;
+            move(toLatLng(byId('03').points[0]), 13);
+            story();
+        }
         if (parii && event.target === layers.sewer && layers.sewer.checked) {
             const ends = [byId('30'), byId('31')].map(p => toLatLng(p.points[0]));
             if (map.getZoom() < 15 || !ends.every(point => map.getBounds().pad(-.08).contains(point))) {
@@ -596,12 +654,12 @@ export function mountMillanUI(root, map, scale, { move, back, jump }, signal) {
         if (event.target === layers.fog) {
             worldFog.click();
             layers.fog.checked = worldFog.checked;
-        } else if (event.target === layers.labels && !parii) {
+        } else if (event.target === layers.labels && !parii && !inseln) {
             worldLabels.checked = layers.labels.checked;
             worldLabels.dispatchEvent(new Event('change'));
         }
         if (zueri && selected && !selected.points && !layers.history.checked) dismiss();
-        else if (coellen && selected?.underground && !layers.sewer.checked) dismiss();
+        else if ((coellen || inseln) && selected?.underground && !layers.sewer.checked) dismiss();
         else if (atlas === atlases.millan && selected?.id === '09') story();
         render();
     }, { signal });
@@ -611,7 +669,7 @@ export function mountMillanUI(root, map, scale, { move, back, jump }, signal) {
         showIndex(false);
         plate.close();
         preview.removeAttribute('src');
-        if (parii) for (const image of cuts.querySelectorAll('img')) image.removeAttribute('src');
+        if (parii || inseln) for (const image of cuts.querySelectorAll('img')) image.removeAttribute('src');
         feature.replaceChildren();
         historyMenu.replaceChildren();
         index.querySelector('div').replaceChildren();
@@ -640,9 +698,21 @@ export function mountMillanUI(root, map, scale, { move, back, jump }, signal) {
         map.off('moveend', reveal);
         L.DomEvent.off(markers);
     }, { once: true });
+    function installCatalog(data) {
+        catalog = data;
+        locations = parii ? pariiLocations(data.places) : landan ? landanLocations(data.places) : data.places;
+        configure();
+        pins = pinsFor(locations, atlas);
+        if (inseln) {
+            const labyrinth = { ...byId('35'), points: byId('01').points, minZoom: 13, underground: true };
+            pins.unshift(...pinsFor([labyrinth], atlas));
+        }
+        markers.replaceChildren(...pins.map(p => p.button));
+    }
+
     return {
+        overview,
         show(data, image, city, assetUrl) {
-            catalog = data;
             grid = grids[city];
             atlas = atlases[city];
             coellen = city === 'coellen';
@@ -650,14 +720,12 @@ export function mountMillanUI(root, map, scale, { move, back, jump }, signal) {
             bryssels = city === 'bryssels';
             landan = city === 'landan';
             parii = city === 'parii';
-            locations = parii ? pariiLocations(data.places) : landan ? landanLocations(data.places) : data.places;
+            inseln = city === 'inseln';
             url = assetUrl;
-            configure();
-            layers.labels.checked = worldLabels.checked;
+            installCatalog(data);
+            layers.labels.checked = inseln || worldLabels.checked;
             layers.history.checked = layers.sewer.checked = false;
             if (layers.fog) layers.fog.checked = worldFog.checked;
-            pins = pinsFor(locations, atlas);
-            markers.replaceChildren(...pins.map(p => p.button));
             root.append(markers);
             mini.style.backgroundImage = `url("${image}")`;
             const [, x, y, right, bottom] = grid.country;
@@ -673,10 +741,17 @@ export function mountMillanUI(root, map, scale, { move, back, jump }, signal) {
             map.on('movestart', conceal);
             map.on('moveend', render);
         },
-        fog(active, image, assetUrl) {
+        fog(active, image, assetUrl, data) {
             if (assetUrl) {
                 url = assetUrl;
                 plate.close();
+                if (inseln) {
+                    const id = selected?.id;
+                    installCatalog(data);
+                    selected = byId(id);
+                    lastPin = pins.find(p => p.place === selected)?.button;
+                    render();
+                }
                 if (parii) cutPreviews();
                 if (bryssels || landan) showPreview();
                 story();

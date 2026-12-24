@@ -91,6 +91,8 @@ class MaddraxiversumController extends Controller
             'personalLandan' => $fog?->allows('britana'),
             'parii' => $fog && ($fog->allows('fraace') || $context['canRevealWorld']) && MaddraxiversumAtlas::Parii->available(),
             'personalParii' => $fog?->allows('fraace'),
+            'inseln' => $fog && ($fog->allows('sveedi') || $context['canRevealWorld']) && MaddraxiversumAtlas::Inseln->available(),
+            'personalInseln' => $fog?->allows('sveedi'),
             'review' => $review,
             'reviewQuery' => $review === null ? '' : '?'.http_build_query(['review' => $request->query('review')]),
             'places' => $fog ? (new MaddraxiversumPlaces($fog))->catalog($context['canRevealWorld']) : [],
@@ -231,11 +233,24 @@ class MaddraxiversumController extends Controller
 
     public function atlas(Request $request, string $layer, MaddraxiversumAtlas $atlas, string $asset): Response
     {
-        $this->authorizeAtlas($request, $layer, $atlas);
+        $fog = $this->authorizeAtlas($request, $layer, $atlas);
+        $world = $layer === 'welt';
+        $south = $world || $fog->allows('doyzland');
         $headers = ['Cache-Control' => 'private, no-store'];
         if ($asset === 'katalog') {
+            $catalog = File::json($atlas->path('catalog.json'));
+            if ($atlas === MaddraxiversumAtlas::Inseln && ! $world) {
+                // Both the description and its clickable coordinates belong to the same entitlement.
+                $hidden = $south ? ['54'] : ['54', '56'];
+                $catalog['places'] = array_values(array_filter($catalog['places'],
+                    static fn (array $place): bool => ! in_array($place['id'], $hidden, true)));
+                foreach ($hidden as $id) {
+                    unset($catalog['plates']['kalter-sund'][$id]);
+                }
+            }
+
             return response()->json([
-                ...File::json($atlas->path('catalog.json')),
+                ...$catalog,
                 'coverage' => $atlas->coverage(),
             ], 200, $headers);
         }
@@ -255,6 +270,11 @@ class MaddraxiversumController extends Controller
             'dornenwall' => $atlas === MaddraxiversumAtlas::Parii ? 'art/wall.webp' : abort(404),
             'turmschnitt' => $atlas === MaddraxiversumAtlas::Parii ? 'art/ts.webp' : abort(404),
             'palastschnitt' => $atlas === MaddraxiversumAtlas::Parii ? 'art/ps.webp' : abort(404),
+            'inselgruppe' => $atlas === MaddraxiversumAtlas::Inseln ? 'art/gruppe.webp' : abort(404),
+            'festungsschnitt' => $atlas === MaddraxiversumAtlas::Inseln ? 'art/schnitt.webp' : abort(404),
+            'maennerinsel' => $atlas === MaddraxiversumAtlas::Inseln ? 'art/born.webp' : abort(404),
+            'kalter-sund' => $atlas === MaddraxiversumAtlas::Inseln
+                ? 'art/'.($world ? 'welt' : ($south ? 'doyzland' : 'nebel')).'.webp' : abort(404),
             'vorschau' => 'teaser.webp',
             default => abort(404),
         });

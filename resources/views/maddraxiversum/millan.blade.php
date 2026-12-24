@@ -26,7 +26,7 @@
                 <h3>Kartenebenen</h3>
                 <label><span data-label-title>Beschriftungen</span> <input type="checkbox" data-layer="labels" autocomplete="off"></label>
                 <label><span data-history-title>Historische Spuren</span> <input type="checkbox" data-layer="history" autocomplete="off"></label>
-                <label>Kanalisation <input type="checkbox" data-layer="sewer" autocomplete="off"></label>
+                <label><span data-sewer-title>Kanalisation</span> <input type="checkbox" data-layer="sewer" autocomplete="off"></label>
                 @if ($canRevealWorld && $review === null)
                     <label>Kartennebel <input type="checkbox" data-layer="fog" autocomplete="off"></label>
                 @endif
@@ -92,6 +92,7 @@
     </aside>
     <section id="millan-index" aria-label="Schauplätze" hidden>
         <header><h2 tabindex="-1">Schauplätze</h2><small>36 Orte · 2556</small></header>
+        <input type="search" data-inseln-search aria-label="Orte suchen" placeholder="Nummer, Name oder früherer Name" autocomplete="off" hidden>
         <div></div>
     </section>
     <dialog class="atlas-plate" aria-labelledby="atlas-plate-title">

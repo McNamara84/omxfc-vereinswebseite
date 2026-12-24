@@ -9,7 +9,7 @@ Unter `/belohnungen` öffnet der Grundzugang für **100 Baxx** die Karte unter `
 | Beljeq | 10 Baxx | 4 | `beljeq` |
 | Fraace | 20 Baxx | 17 | `fraace` |
 | Britana | 50 Baxx | 46 | `britana` |
-| Sveedi und die Dreizehn Inseln | 25 Baxx | 12 | `sveedi` |
+| [Sveedi und die Dreizehn Inseln](maddraxiversum-inseln.md) | 25 Baxx | 13 | `sveedi` |
 | [Thul’Izela](plans/maddraxiversum-thul-izela-2556.md) | 10 Baxx | 3 | `thul-izela` |
 | [New York (Bundesstaat)](plans/maddraxiversum-new-york-2556.md) | 10 Baxx | 7 | `new-york` |
 | [New Jersey](plans/maddraxiversum-new-jersey-2556.md) | 10 Baxx | 3 | `new-jersey` |
@@ -39,7 +39,7 @@ Der [Kartennebel](../app/Support/MaddraxiversumFog.php) zeichnet zuerst die bish
 | --- | --- |
 | `coasts.bin` | Räumlich gruppierte, mit zlib komprimierte JSON-Blöcke mit Landumrissen in der Meeresabdeckung |
 | `coasts.json` | West-, Süd-, Ost- und Nordgrenze, Byteposition, Länge und SHA-256 je Block |
-| `sveedi.json` | Landesumriss innerhalb der bisherigen Ostseemaske und die dreizehn einzeln modellierten Schären ohne Eluu |
+| `sveedi.json` | Landesumriss innerhalb der Ostseemaske, dreizehn Inseln und der separate Fels Lou’fer-Rin’go |
 | `thul-izela.json` | Umriss Islands mit 4,7 km Küstensaum, berechnet in EPSG:3057 |
 | `new-york.json` | Bundesstaat New York mit dem Hufeisen der Nigaara Falls und dem Ausschnitt um La’berty |
 | `new-jersey.json` | Bundesstaat New Jersey bis zum Delaware, mit Aussparungen für Liberty Island und Ellis Island |
@@ -52,7 +52,7 @@ Zum Neuerzeugen dient [build_maddraxiversum_fog.py](../tools/maps/build_maddraxi
 python tools/maps/build_maddraxiversum_fog.py .tmp/erde2556
 ```
 
-Der Generator verwendet das an den Meeresspiegel von +8 m angepasste Atlantikraster `atlantik-raster/adjusted.bin`, die verbundenen Wasserflächen in `nordsee-wet.raw` und `ostsee-wet.raw`, das Dünenrelief `nordsee-duenen.raw`, die Umrisse von Schweden und Island in `suizza-admin.geojson` und die Schären aus `ostsee-inseln.json`. Die Wasserverbindung folgt den jeweiligen Quellen der [Meereskarte](plans/maddraxiversum-alanta-see-2556.md). Die Auflösung des Grundrasters beträgt 15 Bogensekunden. Kleine nachträglich gezeichnete Inseln, korrigierte Ortsanker sowie das vereiste Delta und die Gletscherzunge auf Thul’Izela werden zusätzlich ausgespart. Diese Umrisse sind Annäherungen. An der Küste können geglättete Pixel Land und Wasser überdecken.
+Der Generator verwendet das an den Meeresspiegel von +8 m angepasste Atlantikraster `atlantik-raster/adjusted.bin`, die verbundenen Wasserflächen in `nordsee-wet.raw` und `ostsee-wet.raw`, das Dünenrelief `nordsee-duenen.raw`, die Umrisse von Schweden und Island in `suizza-admin.geojson` und die Umrisse aus [inseln.json](../tools/maps/inseln.json). Die Wasserverbindung folgt den jeweiligen Quellen der [Meereskarte](plans/maddraxiversum-alanta-see-2556.md). Die Auflösung des Grundrasters beträgt 15 Bogensekunden. Kleine nachträglich gezeichnete Inseln, korrigierte Ortsanker sowie das vereiste Delta und die Gletscherzunge auf Thul’Izela werden zusätzlich ausgespart. Diese Umrisse sind Annäherungen. An der Küste können geglättete Pixel Land und Wasser überdecken.
 
 Für New York kommen zwei Quellen aus dem lokalen Kartenarchiv hinzu. `new-york-tiger.geojson` enthält die Staatsgrenzen aus [TIGERweb](https://tigerweb.geo.census.gov/tigerweb/). `new-york-harbor.geojson` enthält die Landflächen der Upper Bay aus der verbundenen Wassermaske auf Z12. Die Ausdehnung des Ausschnitts folgt dem 15-Bogensekunden-Raster. Der feinere Umriss ersetzt dort die grobe Küstenmaske. Bei La’berty gehören der vom Meer ausgesparte Bereich und die Freigabe zur selben Geometrie.
 

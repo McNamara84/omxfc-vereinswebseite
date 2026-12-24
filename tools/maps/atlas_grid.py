@@ -35,7 +35,7 @@ def overview(bounds, country):
     return image
 
 
-def render(xyz, terrain, art, bounds, origin, grids, margins=None):
+def render(xyz, terrain, art, bounds, origin, grids, margins=None, clip=None):
     z, x0, y0, x1, y1 = xyz
     width, height = (x1-x0)*256, (y1-y0)*256
     scale = 2 ** (15-z)
@@ -63,6 +63,8 @@ def render(xyz, terrain, art, bounds, origin, grids, margins=None):
         else:
             opacity = np.clip(fade/30, 0, 1)
         alpha = Image.fromarray((255*opacity).astype("uint8"))
+        if clip:
+            alpha = clip(name, alpha, xyz)
         mesh = []
         # Clip both sides of each transform. Pillow clips the destination rectangle
         # but otherwise restarts the full source quad at every 1024 px block edge.

@@ -1,5 +1,5 @@
-:is([data-millan-active=bryssels], [data-millan-active=landan], [data-millan-active=parii]) :is(.millan-mini, footer [data-distant]),
-:is([data-millan-active=bryssels], [data-millan-active=landan], [data-millan-active=parii]) .leaflet-top.leaflet-left::before { display: none; }
+:is([data-millan-active=bryssels], [data-millan-active=landan], [data-millan-active=parii], [data-millan-active=inseln]) :is(.millan-mini, footer [data-distant]),
+:is([data-millan-active=bryssels], [data-millan-active=landan], [data-millan-active=parii], [data-millan-active=inseln]) .leaflet-top.leaflet-left::before { display: none; }
 .bryssels-compass {
     grid-area: 2 / 1;
     place-self: start;
@@ -45,32 +45,32 @@
     border-radius: 8px;
 }
 .bryssels-compass:is(:hover, :focus) em { display: block; }
-:is([data-millan-active=bryssels], [data-millan-active=landan], [data-millan-active=parii]) .millan-band { background: var(--paper); }
-:is([data-millan-active=bryssels], [data-millan-active=landan], [data-millan-active=parii]) .millan-story { padding-top: 0; }
-:is([data-millan-active=bryssels], [data-millan-active=landan], [data-millan-active=parii]) [data-feature] { background: var(--teal); min-height: 44px; }
-:is([data-millan-active=bryssels], [data-millan-active=landan], [data-millan-active=parii]) .atlas-feature::after,
-:is([data-millan-active=bryssels], [data-millan-active=landan], [data-millan-active=parii]) footer [data-distant]::before { content: none; }
-:is([data-millan-active=bryssels], [data-millan-active=landan], [data-millan-active=parii]) .millan-layers [data-distant] {
+:is([data-millan-active=bryssels], [data-millan-active=landan], [data-millan-active=parii], [data-millan-active=inseln]) .millan-band { background: var(--paper); }
+:is([data-millan-active=bryssels], [data-millan-active=landan], [data-millan-active=parii], [data-millan-active=inseln]) .millan-story { padding-top: 0; }
+:is([data-millan-active=bryssels], [data-millan-active=landan], [data-millan-active=parii], [data-millan-active=inseln]) [data-feature] { background: var(--teal); min-height: 44px; }
+:is([data-millan-active=bryssels], [data-millan-active=landan], [data-millan-active=parii], [data-millan-active=inseln]) .atlas-feature::after,
+:is([data-millan-active=bryssels], [data-millan-active=landan], [data-millan-active=parii], [data-millan-active=inseln]) footer [data-distant]::before { content: none; }
+:is([data-millan-active=bryssels], [data-millan-active=landan], [data-millan-active=parii], [data-millan-active=inseln]) .millan-layers [data-distant] {
     background: var(--bar);
     margin-top: 20px;
 }
 [data-distant-range] { margin-left: 1em; color: var(--gold); }
-:is([data-millan-active=bryssels], [data-millan-active=landan], [data-millan-active=parii]) #millan-index > div { gap: 18px 4%; }
-:is([data-millan-active=bryssels], [data-millan-active=landan], [data-millan-active=parii]) .atlas-plate { width: min(96vw, 1120px); }
-:is([data-millan-active=bryssels], [data-millan-active=landan], [data-millan-active=parii]) .atlas-drawing img { aspect-ratio: 1.5; }
-:is([data-millan-active=bryssels], [data-millan-active=landan], [data-millan-active=parii]) .atlas-plate[open] {
+:is([data-millan-active=bryssels], [data-millan-active=landan], [data-millan-active=parii], [data-millan-active=inseln]) #millan-index > div { gap: 18px 4%; }
+:is([data-millan-active=bryssels], [data-millan-active=landan], [data-millan-active=parii], [data-millan-active=inseln]) .atlas-plate { width: min(96vw, 1120px); }
+:is([data-millan-active=bryssels], [data-millan-active=landan], [data-millan-active=parii], [data-millan-active=inseln]) .atlas-drawing img { aspect-ratio: 1.5; }
+:is([data-millan-active=bryssels], [data-millan-active=landan], [data-millan-active=parii], [data-millan-active=inseln]) .atlas-plate[open] {
     display: grid;
     grid-template-columns: minmax(0, 1fr) clamp(270px, 29%, 330px);
     grid-template-rows: auto auto auto 1fr auto;
     align-items: start;
 }
-:is([data-millan-active=bryssels], [data-millan-active=landan], [data-millan-active=parii]) .atlas-plate header { grid-column: 1 / -1; }
-:is([data-millan-active=bryssels], [data-millan-active=landan], [data-millan-active=parii]) .atlas-drawing { grid-column: 1; grid-row: 2 / 6; align-self: center; }
-:is([data-millan-active=bryssels], [data-millan-active=landan], [data-millan-active=parii]) .atlas-choices { margin: 12px; }
-:is([data-millan-active=bryssels], [data-millan-active=landan], [data-millan-active=parii]) .atlas-choices button { font-size: 15px; padding: 6px 9px; }
-:is([data-millan-active=bryssels], [data-millan-active=landan], [data-millan-active=parii]) .atlas-description { margin: 10px 20px 20px; font-size: 16px; }
+:is([data-millan-active=bryssels], [data-millan-active=landan], [data-millan-active=parii], [data-millan-active=inseln]) .atlas-plate header { grid-column: 1 / -1; }
+:is([data-millan-active=bryssels], [data-millan-active=landan], [data-millan-active=parii], [data-millan-active=inseln]) .atlas-drawing { grid-column: 1; grid-row: 2 / 6; align-self: center; }
+:is([data-millan-active=bryssels], [data-millan-active=landan], [data-millan-active=parii], [data-millan-active=inseln]) .atlas-choices { margin: 12px; }
+:is([data-millan-active=bryssels], [data-millan-active=landan], [data-millan-active=parii], [data-millan-active=inseln]) .atlas-choices button { font-size: 15px; padding: 6px 9px; }
+:is([data-millan-active=bryssels], [data-millan-active=landan], [data-millan-active=parii], [data-millan-active=inseln]) .atlas-description { margin: 10px 20px 20px; font-size: 16px; }
 [data-plate-source] { display: block; margin-top: 10px; }
-:is([data-millan-active=bryssels], [data-millan-active=landan], [data-millan-active=parii]) .atlas-plate > [data-plate-close] { grid-column: 2; grid-row: 5; }
+:is([data-millan-active=bryssels], [data-millan-active=landan], [data-millan-active=parii], [data-millan-active=inseln]) .atlas-plate > [data-plate-close] { grid-column: 2; grid-row: 5; }
 [data-millan-active=bryssels] .atlas-plate > [data-compare] {
     background: var(--gold);
     color: var(--sea);
@@ -80,9 +80,9 @@
     [data-millan-active=bryssels] .millan-nav { grid-template-columns: 1fr .8fr 1.1fr 1fr 1.2fr; }
     [data-millan-active=bryssels] .millan-nav [data-region=kugeln] { font-size: 0; }
     [data-millan-active=bryssels] .millan-nav [data-region=kugeln]::after { content: "Kugeln"; font-size: 13px; }
-    :is([data-millan-active=bryssels], [data-millan-active=landan], [data-millan-active=parii]) .millan-layers [data-distant] { display: none; }
-    :is([data-millan-active=bryssels], [data-millan-active=landan], [data-millan-active=parii]) .millan-side footer [data-distant] { display: flex; background: var(--bar); }
-    :is([data-millan-active=bryssels], [data-millan-active=landan], [data-millan-active=parii]) .millan-layers label:has([data-layer=labels]) {
+    :is([data-millan-active=bryssels], [data-millan-active=landan], [data-millan-active=parii], [data-millan-active=inseln]) .millan-layers [data-distant] { display: none; }
+    :is([data-millan-active=bryssels], [data-millan-active=landan], [data-millan-active=parii], [data-millan-active=inseln]) .millan-side footer [data-distant] { display: flex; background: var(--bar); }
+    :is([data-millan-active=bryssels], [data-millan-active=landan], [data-millan-active=parii], [data-millan-active=inseln]) .millan-layers label:has([data-layer=labels]) {
         position: absolute;
         right: 8px;
         top: calc(var(--head) + 8px);
@@ -94,9 +94,9 @@
         padding: 6px 10px;
         margin: 0;
     }
-    :is([data-millan-active=bryssels], [data-millan-active=landan], [data-millan-active=parii]) .millan-layers:not(:has([data-layer=fog])) { margin: 0; border: 0; padding: 0; }
-    :is([data-millan-active=bryssels], [data-millan-active=landan], [data-millan-active=parii]) .atlas-plate[open] { display: block; width: min(100vw, 640px); }
+    :is([data-millan-active=bryssels], [data-millan-active=landan], [data-millan-active=parii], [data-millan-active=inseln]) .millan-layers:not(:has([data-layer=fog])) { margin: 0; border: 0; padding: 0; }
+    :is([data-millan-active=bryssels], [data-millan-active=landan], [data-millan-active=parii], [data-millan-active=inseln]) .atlas-plate[open] { display: block; width: min(100vw, 640px); }
     [data-millan-active=bryssels] .atlas-plate > [data-compare] { margin: 10px 16px 0; }
-    :is([data-millan-active=bryssels], [data-millan-active=landan], [data-millan-active=parii]) .atlas-choices { margin: 8px 12px; }
-    :is([data-millan-active=bryssels], [data-millan-active=landan], [data-millan-active=parii]) .atlas-choices button { font-size: 13px; padding-inline: 5px; }
+    :is([data-millan-active=bryssels], [data-millan-active=landan], [data-millan-active=parii], [data-millan-active=inseln]) .atlas-choices { margin: 8px 12px; }
+    :is([data-millan-active=bryssels], [data-millan-active=landan], [data-millan-active=parii], [data-millan-active=inseln]) .atlas-choices button { font-size: 13px; padding-inline: 5px; }
 }

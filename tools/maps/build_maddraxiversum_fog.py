@@ -21,6 +21,8 @@ from shapely.affinity import scale
 from shapely.geometry import LineString, Point, Polygon, box, shape
 from shapely.ops import split, transform
 
+from inseln_grid import rings as island_rings
+
 
 ROOT = Path(__file__).resolve().parents[2] / "resources/maps/maddraxiversum"
 SOURCES = Path(sys.argv[1])
@@ -331,16 +333,15 @@ def main():
     atlantic = np.memmap(SOURCES / "atlantik-raster/adjusted.bin", "<i2", "r", shape=(32400, 32400))
     north = np.memmap(SOURCES / "nordsee-wet.raw", "u1", "r", shape=(4080, 5280))
     baltic = np.memmap(SOURCES / "ostsee-wet.raw", "u1", "r", shape=(4560, 7200))
-    islands = [Polygon(i["poly"]) for i in load(SOURCES / "ostsee-inseln.json")]
-    assert len(islands) == 14  # Eluu is separate from the Thirteen.
+    outlines = island_rings()
+    islands = [Polygon(points) for points in outlines.values()]
     sweden = next(shape(f["geometry"]) for f in load(SOURCES / "suizza-admin.geojson")["features"]
                   if f["properties"]["ADM0_A3"] == "SWE")
-    # Match the locally adjusted shores of Lankroona and Kalskroona. Keep Eluu separate.
+    # All thirteen islands plus Lou’fer-Rin’go belong to the same entitlement.
     original = union_all([Polygon(p) for p in load(ROOT / "ostsee.json").values()])
     sveedi = sweden.buffer(.016, quad_segs=2).simplify(.004).intersection(original)
     entries = {f"Sveedi {i}": ring for i, ring in enumerate(rings(sveedi))}
-    for i, island in enumerate(islands[:13]):
-        entries[f"Schaere {i+1}"] = next(rings(island))
+    entries.update(outlines)
     write("sveedi.json", entries)
     write_thul_izela()
 
@@ -357,7 +358,8 @@ def main():
     # to the existing Upper Bay window. This does not grant access to Staten Island.
     jersey_window = new_jersey.union(box(-74.30, 40.46, -74.035, 40.625))
     prepare(jersey_window)
-    pins = list(sites.values())
+    # The synthetic island outlines already include these settlements.
+    pins = [pin for pin in sites.values() if not any(island.contains(pin.centroid) for island in islands)]
     # The 15 arc second grid misses narrow strips of land along the Hudson.
     # Replace the grid-aligned window with the Z12 shoreline from the same +8 m model.
     harbor = load(SOURCES / "new-york-harbor.geojson")

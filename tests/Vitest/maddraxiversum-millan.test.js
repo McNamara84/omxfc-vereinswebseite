@@ -12,6 +12,8 @@ import landan from '../../resources/maps/maddraxiversum/landan/catalog.json';
 import landanManifest from '../../resources/maps/maddraxiversum/landan/manifest.json';
 import parii from '../../resources/maps/maddraxiversum/parii/catalog.json';
 import pariiManifest from '../../resources/maps/maddraxiversum/parii/manifest.json';
+import inseln from '../../resources/maps/maddraxiversum/inseln/catalog.json';
+import inselnManifest from '../../resources/maps/maddraxiversum/inseln/manifest.json';
 import template from '../../resources/views/maddraxiversum/millan.blade.php?raw';
 
 const center = L.latLng(45.4625, 9.186389);
@@ -33,7 +35,8 @@ function prepareMap() {
     vi.stubGlobal('Image', class {
         constructor() {
             const image = document.createElement('img');
-            const [width, height] = root.dataset.pariiUrl ? pariiManifest.overview
+            const [width, height] = root.dataset.inselnUrl ? inselnManifest.overview
+                : root.dataset.pariiUrl ? pariiManifest.overview
                 : root.dataset.landanUrl ? landanManifest.overview : [2304, 1792];
             Object.defineProperties(image, { naturalWidth: { value: width }, naturalHeight: { value: height } });
             image.decode = vi.fn().mockResolvedValue(undefined);
@@ -175,6 +178,72 @@ it('supports independent layers, directory, detail and full cleanup on a real Le
     expect(find('.millan-markers')).toBeNull();
     expect(URL.revokeObjectURL).toHaveBeenCalled();
 });
+
+it('opens the island overview, follows every directory entry and drops hidden Sund targets on a layer change', async () => {
+    const service = mount();
+    root.dataset.inselnUrl = '/ittalya/inseln/__asset__?review=token';
+    root.dataset.worldInselnUrl = '/welt/inseln/__asset__';
+    const filtered = structuredClone(inseln);
+    filtered.places = filtered.places.filter(p => !['54', '56'].includes(p.id));
+    delete filtered.plates['kalter-sund']['54'];
+    delete filtered.plates['kalter-sund']['56'];
+    fetch.mockImplementation(async url => ({
+        ok: true, blob: async () => new Blob(),
+        json: async () => ({ ...(url.startsWith('/welt') ? inseln : filtered), coverage: inselnManifest.coverage }),
+    }));
+    const plate = find('.atlas-plate');
+    plate.showModal = () => { plate.open = true; };
+    plate.close = () => { plate.open = false; };
+    const close = () => plate.querySelector('[data-plate-close]').click();
+    const directory = find('[data-millan-directory]');
+    const home = L.latLng(56.161111, 15.5875);
+    map.setView(home, 12, { animate: false });
+    map.fire('atlasjump', { name: 'inseln' });
+    await ready();
+    expect(plate.open).toBe(true);
+    expect(plate.dataset.plate).toBe('inselgruppe');
+    find('[data-spot="01"]').click();
+    expect(map.getZoom()).toBe(16);
+    expect(directory.textContent).toBe('Alle 55 Orte');
+    find('[data-layer=sewer]').click();
+    expect(find('[data-pin="03"]').hidden).toBe(false);
+    find('[data-layer=sewer]').click();
+    expect(find('[data-pin="03"]').hidden).toBe(true);
+    expect(await service.changeFog(false, null)).toBe(true);
+    expect(directory.textContent).toBe('Alle 57 Orte');
+    for (const p of inseln.places) {
+        directory.click();
+        const before = map.getCenter();
+        find('#millan-index [data-locate="' + p.id + '"]').click();
+        if (p.section) {
+            expect(plate.open).toBe(true);
+            expect(plate.querySelector('h3').textContent).toBe(p.id + ' · ' + p.title);
+            close();
+            expect(map.getCenter()).toEqual(before);
+        } else {
+            expect(find('.millan-story h3').textContent).toBe(p.title);
+            if (p.points) expect(map.getCenter().distanceTo([...p.points[0]].reverse())).toBeLessThan(1);
+        }
+    }
+    directory.click();
+    const search = find('[data-inseln-search]');
+    search.value = 'eluu';
+    search.dispatchEvent(new Event('input'));
+    expect(find('#millan-index [data-locate="27"]').hidden).toBe(false);
+    expect(find('#millan-index [data-locate="01"]').hidden).toBe(true);
+    find('#millan-index [data-locate="27"]').click();
+    find('[data-cut=kalter-sund]').click();
+    find('[data-compare]').click();
+    expect(plate.dataset.plate).toBe('maennerinsel');
+    find('[data-compare]').click();
+    find('[data-spot="54"]').click();
+    expect(await service.changeFog(true, null)).toBe(true);
+    expect(plate.open).toBe(false);
+    expect(document.body.textContent).not.toContain('Kobenhachen');
+    expect(find('[data-cut=kalter-sund] img').src).toContain('/ittalya/inseln/kalter-sund?review=token');
+    find('[data-millan-back]').click();
+    expect(map.getCenter().distanceTo(home)).toBeLessThan(1);
+}, 15000);
 
 it('explores Parii with 34 directory entries, two sections and four distinct breaches', async () => {
     const service = mount();
