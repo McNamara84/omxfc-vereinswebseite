@@ -17,6 +17,11 @@ use Illuminate\Validation\Rule;
 
 class NewsletterController extends Controller
 {
+    /**
+     * Mail providers may delay or reject many near-identical mails at once.
+     */
+    private const int SECONDS_BETWEEN_MAILS = 5;
+
     public function __construct(
         private readonly NewsletterImageService $newsletterImageService,
     ) {}
@@ -82,7 +87,7 @@ class NewsletterController extends Controller
 
         try {
             DB::transaction(function () use ($data, $recipients, $topics, $user): void {
-                NewsletterAusgabe::query()->create([
+                $ausgabe = NewsletterAusgabe::query()->create([
                     'subject' => $data['subject'],
                     'topics' => $topics,
                     'recipient_roles' => $data['roles'],
@@ -91,9 +96,11 @@ class NewsletterController extends Controller
                     'created_by' => $user?->id,
                 ]);
 
-                foreach ($recipients as $recipient) {
+                foreach ($recipients->values() as $index => $recipient) {
                     Mail::to($recipient->email)->queue(
-                        (new Newsletter($data['subject'], $topics))->afterCommit(),
+                        (new Newsletter($data['subject'], $topics, $ausgabe->id, $recipient->id))
+                            ->delay($index * self::SECONDS_BETWEEN_MAILS)
+                            ->afterCommit(),
                     );
                 }
             });
@@ -103,7 +110,23 @@ class NewsletterController extends Controller
             throw $exception;
         }
 
-        return redirect()->route('newsletter.create')->with('status', 'Newsletter versendet.');
+        return redirect()->route('newsletter.create')->with('status', $this->queuedMessage($recipients->count()));
+    }
+
+    private function queuedMessage(int $recipientCount): string
+    {
+        if ($recipientCount === 1) {
+            return 'Newsletter an 1 Person zum Versand eingereiht.';
+        }
+
+        $minutes = (int) ceil(($recipientCount - 1) * self::SECONDS_BETWEEN_MAILS / 60);
+
+        return sprintf(
+            'Newsletter an %d Personen zum Versand eingereiht. Der Versand dauert etwa %d %s.',
+            $recipientCount,
+            $minutes,
+            $minutes === 1 ? 'Minute' : 'Minuten',
+        );
     }
 
     /**
