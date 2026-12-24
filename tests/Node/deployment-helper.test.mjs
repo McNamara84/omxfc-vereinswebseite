@@ -285,6 +285,22 @@ test('successful workflow validates services with dependencies and releases main
     } finally { fs.rmSync(root, { recursive: true }); }
 });
 
+test('queues are paused before the worker stops and released once before maintenance ends', () => {
+    const root = fixture();
+    try {
+        const result = runWorkflow(root);
+        assert.equal(result.status, 0, result.stderr);
+        const commands = calls(root).map(args => args.join(' '));
+        const pause = commands.findIndex(command => command.endsWith('queue:pause --all'));
+        const stop = commands.findIndex(command => command.endsWith('stop --timeout 360 queue'));
+        const release = commands.findIndex(command => command.endsWith('queue:resume --all'));
+        const confirmation = commands.findIndex(command => command.includes('isPaused'));
+        const up = commands.findIndex(command => command.endsWith('php artisan up'));
+        assert.ok(pause >= 0 && stop > pause && release > stop && confirmation > release && up > confirmation);
+        assert.doesNotMatch(result.stdout, /Global queue pause is not available yet/);
+    } finally { fs.rmSync(root, { recursive: true }); }
+});
+
 test('each unscanned service image is rejected before changing the active configuration or stopping services', () => {
     for (const service of ['app', 'queue', 'scheduler', 'typesense', 'nginx', 'db']) {
         const root = fixture();
@@ -349,7 +365,7 @@ test('the PHP fixture forwards complete error output before returning its failur
     } finally { fs.rmSync(root, { recursive: true }); }
 });
 
-for (const operation of ['pull', 'queue-stop', 'maintenance', 'app-stop', 'database-backup', 'typesense-backup', 'infrastructure', 'app-start', 'nginx-start', 'database-ready', 'migration', 'cache', 'index', 'workers', 'schedule', 'health']) {
+for (const operation of ['pull', 'queue-stop', 'maintenance', 'app-stop', 'database-backup', 'typesense-backup', 'infrastructure', 'app-start', 'nginx-start', 'database-ready', 'migration', 'cache', 'index', 'workers', 'schedule', 'health', 'queue-release']) {
     test(`failure during ${operation} restores service availability and retains failure status`, () => {
         const root = fixture();
         try {
@@ -365,7 +381,7 @@ for (const operation of ['pull', 'queue-stop', 'maintenance', 'app-stop', 'datab
             assert.doesNotMatch(result.stdout + result.stderr, /FAKE_SECRET/);
             const recorded = calls(root);
             assert.equal(recorded.some(args => args.includes('prune') || args.includes('rm')), false);
-            if (['infrastructure', 'app-start', 'nginx-start', 'database-ready', 'migration', 'cache', 'index', 'workers', 'schedule', 'health'].includes(operation)) {
+            if (['infrastructure', 'app-start', 'nginx-start', 'database-ready', 'migration', 'cache', 'index', 'workers', 'schedule', 'health', 'queue-release'].includes(operation)) {
                 assert.equal(fs.readFileSync(root + '/restored-database.sql', 'utf8'), '-- fixture database backup\n');
                 assert.match(restored, /COMPOSE_FILE=.*recovered\.compose\.yml/);
                 assert.ok(recorded.some(args => args.includes('-xzf')));

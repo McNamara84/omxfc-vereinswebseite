@@ -251,9 +251,12 @@ jobs:
             # Laravel 13.25 can pause all queues while the current job finishes.
             # Laravel 13.24 already exposes queue:pause, but does not support the
             # --all option, so detect the option itself for the first rollout.
+            # Capture the help first: "| grep -q" closes the pipe early, and
+            # pipefail then randomly reports the option as missing.
             DEPLOYMENT_SERVICES_TOUCHED=1
             DEPLOYMENT_PHASE='stopping application writers'
-            if docker exec "$APP_CONTAINER" php artisan queue:pause --help --no-ansi 2>/dev/null | grep -Fq -- "--all"; then
+            QUEUE_PAUSE_HELP="$(docker exec "$APP_CONTAINER" php artisan queue:pause --help --no-ansi 2>/dev/null || true)"
+            if [[ "$QUEUE_PAUSE_HELP" == *--all* ]]; then
               echo "Pausing all queues before replacing containers..."
               docker exec "$APP_CONTAINER" php artisan queue:pause --all
               QUEUES_PAUSED=1
@@ -339,9 +342,7 @@ jobs:
 
             # Keep writes paused until every release check succeeds. Laravel's
             # /up health route remains accessible during maintenance mode.
-            if docker exec "$APP_CONTAINER" php artisan queue:pause --help --no-ansi 2>/dev/null | grep -Fq -- "--all"; then
-              docker exec "$APP_CONTAINER" php artisan queue:pause --all
-            fi
+            docker exec "$APP_CONTAINER" php artisan queue:pause --all
             
             # Start long-running workers only after migrations and the
             # configuration cache have been rebuilt. Otherwise they can retain
@@ -399,9 +400,16 @@ jobs:
 
             # Release writes only after startup, migrations, caches, indexes,
             # workers, connectivity and assets have all been checked.
-            if docker exec "$APP_CONTAINER" php artisan queue:resume --help --no-ansi 2>/dev/null | grep -Fq -- "--all"; then
-              docker exec "$APP_CONTAINER" php artisan queue:resume --all
+            DEPLOYMENT_PHASE='queue release'
+            docker exec "$APP_CONTAINER" php artisan queue:resume --all
+            # A paused queue silently holds back every mail, so never report
+            # a successful deployment without confirming the release.
+            QUEUE_STATE="$(docker exec "$APP_CONTAINER" php artisan tinker --execute='echo Queue::isPaused(config("queue.default"), "default") ? "queues-paused" : "queues-running";')"
+            if [[ "$QUEUE_STATE" != *queues-running* ]]; then
+              echo "❌ Queues are still paused after the release"
+              exit 1
             fi
+            echo "✅ Queues: RUNNING"
             QUEUES_PAUSED=0
             docker exec "$APP_CONTAINER" php artisan up
             trap - EXIT INT TERM

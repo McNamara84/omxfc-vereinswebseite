@@ -165,11 +165,16 @@ save();
 
 function artisan(joined) {
     if (joined.includes('--help')) {
-        console.log('--all');
+        // Exceed the pipe buffer, so readers that stop early always break the pipe.
+        console.log('--all\n' + 'help text\n'.repeat(20_000));
         return;
     }
     if (joined.includes('queue:pause')) state.paused = true;
-    if (joined.includes('queue:resume')) state.paused = false;
+    if (joined.includes('queue:resume')) {
+        if (process.env.FAIL_OPERATION === 'queue-release' && !fs.existsSync(root + '/failure')) fs.writeFileSync(root + '/failure', 'queue-release');
+        else state.paused = false;
+    }
+    if (joined.includes('isPaused')) console.log(state.paused ? 'queues-paused' : 'queues-running');
     if (/artisan down\b/.test(joined)) { state.maintenance = true; fail('maintenance'); }
     if (/artisan up\b/.test(joined)) state.maintenance = false;
     if (joined.includes('migrate --force')) fail('migration');
