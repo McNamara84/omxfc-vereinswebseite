@@ -1,0 +1,1006 @@
+{
+  "places": [
+    {
+      "id": "01",
+      "title": "Eiffelturm",
+      "short": "Eiffelturm",
+      "body": "324 Meter Stahl ragen über die Dächer. Der Turm ist bis zur Spitze erhalten. Zwischen den Streben hängen die vertrockneten Ranken. Der Turm diente als Sendemast.",
+      "source": "MX 518",
+      "state": "Zustand 2556 rekonstruiert",
+      "location": "Turmfuß",
+      "zoom": 16,
+      "minZoom": 13,
+      "related": [
+        "32",
+        "29",
+        "30",
+        "36"
+      ],
+      "points": [
+        [
+          2.29448,
+          48.85837
+        ]
+      ]
+    },
+    {
+      "id": "02",
+      "title": "Palast des Königs",
+      "short": "Königspalast",
+      "body": "Raouur regierte im alten Louvre. Durch die leeren Fenster kletterten die Taratzen an der lehmverkrusteten Fassade ein und aus.",
+      "source": "MX 518",
+      "state": "Zustand 2556 rekonstruiert",
+      "location": "Louvre",
+      "zoom": 16,
+      "minZoom": 13,
+      "related": [
+        "24",
+        "23",
+        "28"
+      ],
+      "points": [
+        [
+          2.337052,
+          48.8625768
+        ]
+      ]
+    },
+    {
+      "id": "03",
+      "title": "Notre-Dame",
+      "short": "Notre-Dame",
+      "body": "Auf der Seine-Insel steht die Kathedrale fast unversehrt. Die beiden stumpfen Türme überragen noch heute die Nesthäuser.",
+      "source": "MX 518",
+      "state": "Zustand 2556 rekonstruiert",
+      "location": "Île de la Cité",
+      "zoom": 17,
+      "minZoom": 13,
+      "related": [
+        "05",
+        "04",
+        "10"
+      ],
+      "points": [
+        [
+          2.3498837,
+          48.8530051
+        ]
+      ]
+    },
+    {
+      "id": "04",
+      "title": "Seine",
+      "short": "Seine",
+      "body": "Das Wasser zieht träge an den Kaimauern vorbei. Selbst aus dem Flussbett wuchsen Ranken empor. Braune Stränge ragen noch aus dem Wasser.",
+      "source": "MX 518",
+      "state": "Spuren ergänzt",
+      "location": "Flussbett",
+      "zoom": 17,
+      "minZoom": 14,
+      "related": [
+        "05",
+        "28"
+      ],
+      "points": [
+        [
+          2.3551623,
+          48.8507742
+        ]
+      ]
+    },
+    {
+      "id": "05",
+      "title": "Steinbrücken",
+      "short": "Steinbrücken",
+      "body": "Von der Brücke sah man die Insel mit der Kathedrale. Mindestens eine Querung bauten die Bewohner nach dem Kometeneinschlag aus Stein.",
+      "source": "MX 518",
+      "state": "Lage ergänzt",
+      "location": "Inselufer",
+      "zoom": 17,
+      "minZoom": 14,
+      "related": [
+        "03",
+        "04"
+      ],
+      "points": [
+        [
+          2.3453776,
+          48.8510284
+        ]
+      ]
+    },
+    {
+      "id": "06",
+      "title": "Stadtpark",
+      "short": "Stadtpark",
+      "body": "Der Weg von der Seine zum Gefängnis führte an wilden Büschen und Bäumen vorbei. Hinter dem Grün sah man in der Ferne den Eiffelturm.",
+      "source": "MX 518",
+      "state": "Lage abgeleitet",
+      "location": "Jardin du Luxembourg",
+      "zoom": 16,
+      "minZoom": 14,
+      "related": [
+        "07",
+        "03"
+      ],
+      "points": [
+        [
+          2.3369662,
+          48.8458886
+        ]
+      ]
+    },
+    {
+      "id": "07",
+      "title": "La Sante",
+      "short": "La Sante",
+      "body": "Vier hohe Ziegelflügel treffen unter der karmesinroten Kuppel aufeinander. Hinter dem wuchtigen Tor liegt der kleine Gefängnishof.",
+      "source": "MX 518",
+      "state": "Zustand 2556 rekonstruiert",
+      "location": "La Santé",
+      "zoom": 16,
+      "minZoom": 13,
+      "related": [
+        "06",
+        "10"
+      ],
+      "points": [
+        [
+          2.3419873,
+          48.8334041
+        ]
+      ]
+    },
+    {
+      "id": "08",
+      "title": "Innerer Ring",
+      "short": "Innerer Ring",
+      "body": "Risse ziehen sich durch den Asphalt der alten Stadtautobahn. Hier lag die letzte Verteidigungslinie der Menschen und Taratzen.",
+      "source": "MX 518",
+      "state": "Zustand 2556 rekonstruiert",
+      "location": "Stadtautobahn",
+      "zoom": 14,
+      "minZoom": 13,
+      "related": [
+        "09",
+        "13"
+      ],
+      "points": [
+        [
+          2.3918978,
+          48.8365396
+        ]
+      ]
+    },
+    {
+      "id": "09",
+      "title": "Letzte Barrikade",
+      "short": "Barrikade",
+      "body": "Moriss und Präfekt Alffons hielten hier mit den Taratzen stand, bis die Munition ausging. Betonbrocken versperren die Fahrbahn.",
+      "source": "MX 518",
+      "state": "Lage ergänzt",
+      "location": "Nordring",
+      "zoom": 15,
+      "minZoom": 13,
+      "related": [
+        "08",
+        "38"
+      ],
+      "points": [
+        [
+          2.3159806,
+          48.8959084
+        ]
+      ]
+    },
+    {
+      "id": "10",
+      "title": "Nesthäuser",
+      "short": "Nesthäuser",
+      "body": "Auf altem Mauerwerk türmen sich Baumstämme und Schichten aus hartem Lehm. Runde Schlupflöcher öffnen sich über den Gassen.",
+      "source": "MX 518",
+      "state": "Beispielort",
+      "location": "Beispielstraße",
+      "zoom": 17,
+      "minZoom": 14,
+      "related": [
+        "11",
+        "12",
+        "14"
+      ],
+      "points": [
+        [
+          2.3161952,
+          48.8470747
+        ]
+      ]
+    },
+    {
+      "id": "11",
+      "title": "Rankenteppich",
+      "short": "Rankenteppich",
+      "body": "Ein Jahr nach dem Untergang zerfielen die Ranken bereits zu Staub. Durch die Lücken schimmern Pflastersteine und bleiche Knochen.",
+      "source": "MX 518 · 546",
+      "state": "Zustand ergänzt",
+      "location": "Gasse",
+      "zoom": 17,
+      "minZoom": 16,
+      "related": [
+        "10",
+        "12"
+      ],
+      "points": [
+        [
+          2.3125044,
+          48.844194
+        ]
+      ]
+    },
+    {
+      "id": "12",
+      "title": "Dampfkessel-Laster",
+      "short": "Dampflaster",
+      "body": "Auf der Ladefläche des alten Armeelasters rostet ein mächtiger Kessel. Zwischen den Metallbögen hängt noch der Maschendraht.",
+      "source": "MX 518",
+      "state": "Fundort ergänzt",
+      "location": "Hauptstraße",
+      "zoom": 17,
+      "minZoom": 16,
+      "related": [
+        "10",
+        "14"
+      ],
+      "points": [
+        [
+          2.3215167,
+          48.8425559
+        ]
+      ]
+    },
+    {
+      "id": "13",
+      "title": "Außenbezirke",
+      "short": "Außenbezirke",
+      "body": "In der Angriffsnacht brachte man die Bewohner in den Stadtkern. Zwischen den verstreuten Häusern haben sich Büsche und junge Bäume ausgebreitet.",
+      "source": "MX 518",
+      "state": "Bewuchs ergänzt",
+      "location": "Westen",
+      "zoom": 14,
+      "minZoom": 13,
+      "related": [
+        "08",
+        "37"
+      ],
+      "points": [
+        [
+          2.154576,
+          48.9204484
+        ]
+      ]
+    },
+    {
+      "id": "14",
+      "title": "Brandviertel",
+      "short": "Brandviertel",
+      "body": "In der Angriffsnacht brannten ganze Straßenzüge. Heute ragen rußgeschwärzte Mauerreste zwischen den Lehmkuppeln auf.",
+      "source": "MX 518",
+      "state": "Lage ergänzt",
+      "location": "Ostseite der Gasse",
+      "zoom": 17,
+      "minZoom": 15,
+      "related": [
+        "10",
+        "12"
+      ],
+      "points": [
+        [
+          2.3221175,
+          48.8485997
+        ]
+      ]
+    },
+    {
+      "id": "23",
+      "title": "Glaspyramide",
+      "short": "Pyramide",
+      "body": "Über dem Innenhof glänzt das Glas im Metallgerüst. Wer zwischen den Streben hindurchblickt, sieht hinunter bis in den Thronsaal.",
+      "source": "MX 518",
+      "state": "Zustand 2556 rekonstruiert",
+      "location": "Innenhof",
+      "zoom": 17,
+      "minZoom": 16,
+      "related": [
+        "24"
+      ],
+      "section": "palastschnitt",
+      "position": [
+        51,
+        33
+      ],
+      "points": [
+        [
+          2.3376528,
+          48.8606005
+        ]
+      ]
+    },
+    {
+      "id": "24",
+      "title": "Thronsaal",
+      "short": "Thronsaal",
+      "body": "Tageslicht fällt auf den goldverzierten Thron. Hier bewahrte Raouur die Kunst der Menschen auf, darunter das Bild einer lächelnden Frau.",
+      "source": "MX 518",
+      "state": "Zustand 2556 rekonstruiert",
+      "location": "Unter dem Hof",
+      "zoom": 17,
+      "minZoom": 16,
+      "related": [
+        "23"
+      ],
+      "section": "palastschnitt",
+      "position": [
+        49,
+        78
+      ],
+      "points": [
+        [
+          2.3376528,
+          48.8606005
+        ]
+      ]
+    },
+    {
+      "id": "25",
+      "title": "Gästeflügel",
+      "short": "Gästeflügel",
+      "body": "In einem der Zimmer stand ein Prunkbett mit blauem Himmel. Sogar die Fensterscheibe zur Straße war noch heil.",
+      "source": "MX 518",
+      "state": "Seite ergänzt",
+      "location": "Seitenflügel",
+      "zoom": 17,
+      "minZoom": 16,
+      "related": [
+        "23"
+      ],
+      "section": "palastschnitt",
+      "position": [
+        17,
+        33
+      ],
+      "points": [
+        [
+          2.3315589,
+          48.8608828
+        ]
+      ]
+    },
+    {
+      "id": "26",
+      "title": "Schlafhöhlen",
+      "short": "Schlafhöhlen",
+      "body": "Die Taratzen schliefen im Keller des Palasts. Durch enge Röhren gelangten sie von den Höhlen direkt auf die Straße.",
+      "source": "MX 518",
+      "state": "Lage ergänzt",
+      "location": "Keller",
+      "zoom": 17,
+      "minZoom": 16,
+      "related": [
+        "27"
+      ],
+      "section": "palastschnitt",
+      "position": [
+        85,
+        72
+      ],
+      "points": [
+        [
+          2.3434893,
+          48.8591323
+        ]
+      ]
+    },
+    {
+      "id": "27",
+      "title": "Kellerauffahrt",
+      "short": "Kellerauffahrt",
+      "body": "Die Rampe verbindet das Kellerlabyrinth mit der Uferstraße. Auf diesem Weg trugen die Diener den König samt Thron zu seinem Schiff.",
+      "source": "MX 518",
+      "state": "Zustand 2556 rekonstruiert",
+      "location": "Uferstraße",
+      "zoom": 17,
+      "minZoom": 16,
+      "related": [
+        "28"
+      ],
+      "section": "palastschnitt",
+      "position": [
+        24,
+        69
+      ],
+      "points": [
+        [
+          2.3357646,
+          48.8591888
+        ]
+      ]
+    },
+    {
+      "id": "28",
+      "title": "Anleger",
+      "short": "Anleger",
+      "body": "Am leeren Steg lag einst der Dampfer des Königs. Sein Wrack steckt heute flussabwärts am Kai beim Eiffelturm fest.",
+      "source": "MX 518",
+      "state": "Zustand ergänzt",
+      "location": "Palastkai",
+      "zoom": 17,
+      "minZoom": 15,
+      "related": [
+        "02",
+        "27",
+        "29"
+      ],
+      "points": [
+        [
+          2.3376528,
+          48.8574665
+        ]
+      ]
+    },
+    {
+      "id": "29",
+      "title": "Schiff des Königs",
+      "short": "Schiff",
+      "body": "Ranken aus dem Flussgrund umklammern das Heck des Dreideckers. Hier starb Raouur, der König der Taratzen.",
+      "source": "MX 518",
+      "state": "Zustand 2556 rekonstruiert",
+      "location": "Turmkai",
+      "zoom": 17,
+      "minZoom": 15,
+      "related": [
+        "30",
+        "01",
+        "28"
+      ],
+      "points": [
+        [
+          2.2873561,
+          48.863452
+        ]
+      ]
+    },
+    {
+      "id": "30",
+      "title": "Kanaleinstieg",
+      "short": "Einstieg",
+      "body": "Neben einem Haus liegt ein herausgerissenes Gitter. Das Loch führt über einen Keller hinab in die Kanalisation unter dem Turm.",
+      "source": "MX 518",
+      "state": "Lage ergänzt",
+      "location": "Straße am Turm",
+      "zoom": 17,
+      "minZoom": 16,
+      "related": [
+        "31",
+        "29"
+      ],
+      "points": [
+        [
+          2.3016898,
+          48.8567888
+        ]
+      ]
+    },
+    {
+      "id": "31",
+      "title": "Gewölbe",
+      "short": "Gewölbe",
+      "body": "Unter den Stahlstreben treffen mehrere Kanäle aufeinander. Vier Meter über dem Gewölbe öffnet sich ein rundes Loch zum Tageslicht.",
+      "source": "MX 518",
+      "state": "Zustand 2556 rekonstruiert",
+      "location": "Unter dem Turm",
+      "zoom": 17,
+      "minZoom": 16,
+      "related": [
+        "30"
+      ],
+      "section": "turmschnitt",
+      "position": [
+        50,
+        89
+      ],
+      "points": [
+        [
+          2.29448,
+          48.85837
+        ]
+      ]
+    },
+    {
+      "id": "32",
+      "title": "Zweite Plattform",
+      "short": "Plattform",
+      "body": "Nach 745 Stufen erreicht man den Rest des Synapsenverstärkers. Vom Aufbau blieben eine vierfingrige Metallkralle, Kabel und der Reaktor.",
+      "source": "MX 518",
+      "state": "Zustand 2556 rekonstruiert",
+      "location": "Auf halber Höhe",
+      "zoom": 17,
+      "minZoom": 16,
+      "related": [
+        "33"
+      ],
+      "section": "turmschnitt",
+      "position": [
+        50,
+        44
+      ],
+      "points": [
+        [
+          2.29448,
+          48.85837
+        ]
+      ]
+    },
+    {
+      "id": "33",
+      "title": "Turmspitze",
+      "short": "Turmspitze",
+      "body": "In der kleinen Station ganz oben überlebten Matt und seine Gefährten den Untergang der Stadt. Eine dunkle Feuerstelle erinnert an die Nacht.",
+      "source": "MX 518",
+      "state": "Feuerstelle ergänzt",
+      "location": "Spitze",
+      "zoom": 17,
+      "minZoom": 16,
+      "related": [
+        "32"
+      ],
+      "section": "turmschnitt",
+      "position": [
+        50,
+        10
+      ],
+      "points": [
+        [
+          2.29448,
+          48.85837
+        ]
+      ]
+    },
+    {
+      "id": "34",
+      "title": "Kristallsplitter",
+      "short": "Splitter",
+      "body": "Der grüne Kristall stürzte von der Plattform und zersprang. Zwischen den trockenen Dornen am Turmfuß blitzen einzelne Scherben auf.",
+      "source": "MX 518",
+      "state": "Zustand 2556 rekonstruiert",
+      "location": "Turmfuß",
+      "zoom": 17,
+      "minZoom": 16,
+      "related": [
+        "31"
+      ],
+      "section": "turmschnitt",
+      "position": [
+        59,
+        74
+      ],
+      "points": [
+        [
+          2.29448,
+          48.85837
+        ]
+      ]
+    },
+    {
+      "id": "35",
+      "title": "Grünflächen",
+      "short": "Grünflächen",
+      "body": "Beiderseits des Turms brachen besonders viele Ranken aus dem Marsfeld. Zwischen den trockenen Strängen sprießt wieder Gras.",
+      "source": "MX 518",
+      "state": "Bewuchs ergänzt",
+      "location": "Marsfeld",
+      "zoom": 17,
+      "minZoom": 16,
+      "related": [
+        "01",
+        "36"
+      ],
+      "points": [
+        [
+          2.2877423,
+          48.8606005
+        ]
+      ]
+    },
+    {
+      "id": "36",
+      "title": "Portalplatz",
+      "short": "Portalplatz",
+      "body": "2550 kehrten rund 200 Menschen durch ein Portal zurück. Sie suchten fahrbereite Wagen und zogen nach Nordosten Richtung Beelinn. Das Portal schloss sich für immer.",
+      "source": "MX 546",
+      "state": "Spuren ergänzt",
+      "location": "Turmplatz",
+      "zoom": 17,
+      "minZoom": 16,
+      "related": [
+        "01",
+        "35"
+      ],
+      "points": [
+        [
+          2.2905747,
+          48.8568735
+        ]
+      ]
+    },
+    {
+      "id": "37",
+      "title": "Dornenwall",
+      "short": "Dornenwall",
+      "body": "GRÜN ließ die Hecke nach dem Tausch wachsen. Schon 2550 war sie verdorrt. Ein lückenhafter Ring aus morschem Holz umgibt die Stadt.",
+      "source": "MX 518 · 528 · 546",
+      "state": "Zustand 2556 rekonstruiert",
+      "location": "25 km um den Turm",
+      "zoom": 14,
+      "minZoom": 13,
+      "related": [
+        "47",
+        "38"
+      ],
+      "points": [
+        [
+          1.9605986,
+          48.874038
+        ]
+      ]
+    },
+    {
+      "id": "38",
+      "title": "Festung Eccon",
+      "short": "Eccon",
+      "body": "Vom flachen Dach des umgebauten Schlosses reichte der Blick bis zum Wall. Eccon fiel als erster Stützpunkt, als die wilden Taratzen angriffen.",
+      "source": "MX 518",
+      "state": "Lage abgeleitet",
+      "location": "Nordrand",
+      "zoom": 15,
+      "minZoom": 13,
+      "related": [
+        "39",
+        "47a"
+      ],
+      "points": [
+        [
+          2.2541396,
+          49.065467
+        ]
+      ]
+    },
+    {
+      "id": "39",
+      "title": "Landeplatz",
+      "short": "Landeplatz",
+      "body": "Zwischen Festung und Hecke landete Matt mit seinem Gleiter. Heute ist nur eine freie Fläche vor dem Wall zu sehen.",
+      "source": "MX 518",
+      "state": "Zustand 2556 rekonstruiert",
+      "location": "Lichtung",
+      "zoom": 15,
+      "minZoom": 14,
+      "related": [
+        "38",
+        "47a"
+      ],
+      "points": [
+        [
+          2.2664563,
+          49.0686724
+        ]
+      ]
+    },
+    {
+      "id": "40",
+      "title": "Wersaai",
+      "short": "Wersaai",
+      "body": "Bei Wersaai suchten Trupps vergeblich einen Weg durch die Dornen. Auf den alten Schlossmauern sitzen Lehmkuppeln.",
+      "source": "MX 518",
+      "state": "Aufbau ergänzt",
+      "location": "Versailles",
+      "zoom": 14,
+      "minZoom": 13,
+      "related": [
+        "13",
+        "37"
+      ],
+      "points": [
+        [
+          2.1202866,
+          48.8048927
+        ]
+      ]
+    },
+    {
+      "id": "41",
+      "title": "Pariioli",
+      "short": "Pariioli",
+      "body": "Auch im Süden scheiterten die Trupps am Wall. Die alte Rollbahn und die Halle beruhen auf der vermuteten Nähe zu Orly.",
+      "source": "MX 518",
+      "state": "Lage vermutet",
+      "location": "Bei Orly",
+      "zoom": 14,
+      "minZoom": 13,
+      "related": [
+        "37",
+        "40"
+      ],
+      "points": [
+        [
+          2.3649899,
+          48.7250084
+        ]
+      ]
+    },
+    {
+      "id": "47",
+      "title": "Durchbruchstellen",
+      "short": "Durchbruchstellen",
+      "body": "An vier Stellen gelangten wilde Taratzen über die Hecke. Flache Knochenhügel zwischen den trockenen Ästen erinnern an die einstigen Rampen.",
+      "source": "MX 518",
+      "state": "Lage teils ergänzt",
+      "alternatives": [
+        {
+          "id": "47a",
+          "title": "Durchbruch im Norden",
+          "short": "Norden",
+          "body": "An der Lichtung von Eccon sprangen die ersten wilden Taratzen über die Hecke. Bleiche Knochen liegen noch im trockenen Holz.",
+          "source": "MX 518",
+          "state": "Lage abgeleitet",
+          "zoom": 15,
+          "minZoom": 13,
+          "related": [],
+          "points": [
+            [
+              2.2650072,
+              49.079026
+            ]
+          ]
+        },
+        {
+          "id": "47b",
+          "title": "Durchbruch im Nordosten",
+          "short": "Nordosten",
+          "body": "Auch im Nordosten überwanden die Angreifer den Wall. Unter den Dornen blieb eine flache Rampe aus Knochen.",
+          "source": "MX 518",
+          "state": "Lage abgeleitet",
+          "zoom": 15,
+          "minZoom": 13,
+          "related": [],
+          "points": [
+            [
+              2.5775162,
+              48.9786632
+            ]
+          ]
+        },
+        {
+          "id": "47c",
+          "title": "Durchbruch im Südosten",
+          "short": "Südosten",
+          "body": "Eine der vier Rampen ist hier im Südosten eingezeichnet. Ihr genauer Standort ist unbekannt.",
+          "source": "MX 518",
+          "state": "Lage ergänzt",
+          "zoom": 15,
+          "minZoom": 13,
+          "related": [],
+          "points": [
+            [
+              2.5911243,
+              48.7539997
+            ]
+          ]
+        },
+        {
+          "id": "47d",
+          "title": "Durchbruch im Südwesten",
+          "short": "Südwesten",
+          "body": "Zwischen den trockenen Ranken im Südwesten liegt ein Knochenhügel. Diese Lage ist frei ergänzt.",
+          "source": "MX 518",
+          "state": "Lage ergänzt",
+          "zoom": 15,
+          "minZoom": 13,
+          "related": [],
+          "points": [
+            [
+              2.0613518,
+              48.6987988
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "overview": [
+    {
+      "id": "37",
+      "position": [
+        18,
+        46
+      ]
+    },
+    {
+      "id": "38",
+      "position": [
+        50,
+        9
+      ]
+    },
+    {
+      "id": "01",
+      "position": [
+        49,
+        51
+      ]
+    },
+    {
+      "id": "40",
+      "position": [
+        31,
+        65
+      ]
+    },
+    {
+      "id": "41",
+      "position": [
+        54,
+        79
+      ]
+    },
+    {
+      "id": "47a",
+      "position": [
+        43,
+        6
+      ]
+    },
+    {
+      "id": "47b",
+      "position": [
+        77,
+        25
+      ]
+    },
+    {
+      "id": "47c",
+      "position": [
+        80,
+        67
+      ]
+    },
+    {
+      "id": "47d",
+      "position": [
+        23,
+        78
+      ]
+    },
+    {
+      "id": "13",
+      "position": [
+        36,
+        33
+      ]
+    }
+  ],
+  "lines": {
+    "sewer": [
+      [
+        2.3016898,
+        48.8567888
+      ],
+      [
+        2.3004452,
+        48.8576076
+      ],
+      [
+        2.2984282,
+        48.8576076
+      ],
+      [
+        2.2973553,
+        48.8582853
+      ],
+      [
+        2.2957675,
+        48.8580312
+      ],
+      [
+        2.29448,
+        48.85837
+      ]
+    ],
+    "seine": [
+      [
+        2.2481314,
+        48.867969
+      ],
+      [
+        2.272164,
+        48.8632826
+      ],
+      [
+        2.2843949,
+        48.8647507
+      ],
+      [
+        2.3037068,
+        48.8626333
+      ],
+      [
+        2.3195426,
+        48.8620969
+      ],
+      [
+        2.3376528,
+        48.8571276
+      ],
+      [
+        2.3453776,
+        48.8510284
+      ],
+      [
+        2.3551623,
+        48.8507742
+      ],
+      [
+        2.3828856,
+        48.8399857
+      ]
+    ],
+    "ring": [
+      [
+        2.2641389,
+        48.8702273
+      ],
+      [
+        2.2823779,
+        48.8899267
+      ],
+      [
+        2.3159806,
+        48.8959084
+      ],
+      [
+        2.3664919,
+        48.8952031
+      ],
+      [
+        2.3962323,
+        48.8733323
+      ],
+      [
+        2.398378,
+        48.8553205
+      ],
+      [
+        2.3918978,
+        48.8365396
+      ],
+      [
+        2.3775641,
+        48.8243635
+      ],
+      [
+        2.3457209,
+        48.8220184
+      ],
+      [
+        2.3100583,
+        48.8262565
+      ],
+      [
+        2.2838799,
+        48.8382062
+      ],
+      [
+        2.2641389,
+        48.8702273
+      ]
+    ]
+  }
+}

@@ -36,6 +36,9 @@ export function historicalWays(map, catalog, select) {
 }
 
 const plates = {
+    dornenwall: ['Dornenwall', 'Übersicht · Parii · Ende 2556', 'Das versetzte Gebiet mit vier Breschen im Wall und dem Eiffelturm in der Mitte'],
+    turmschnitt: ['Turmschnitt', 'Eiffelturm · Schnitt · Ende 2556', 'Vom Gewölbe über die Kristallsplitter und die zweite Plattform bis zur Turmspitze'],
+    palastschnitt: ['Palastschnitt', 'Königspalast · Schnitt · Ende 2556', 'Unter der Glaspyramide liegen Thronsaal, Schlafhöhlen und Auffahrt'],
     umland: ['Von Northolt zur Nordsee', 'Landán · 38–45 · Schematische Übersicht', 'Vom Wald bei Ealing über die Docks zur Mündung der Tamms und zum Medway'],
     bunker: ['Unter Westminster', 'Community London · Schematischer Schnitt', 'Vom aufgerissenen Bunkertor über die Vorhalle und den Geheimgang zum Brückensockel'],
     gruft: ['Goldene Gruft', 'Rekonstruktion nach MX 8 · 2516', 'Schnitt durch den Hügel vom Stahltor bis zum Goldsaal'],
@@ -80,11 +83,13 @@ export function mountPlate(dialog, signal) {
     function open(kind, data, url, choose, initialId) {
         const distant = kind === 'beljeq' || kind === 'umland';
         const landan = kind === 'bunker' || kind === 'umland';
-        labels.hidden = !landan;
+        const cut = kind === 'turmschnitt' || kind === 'palastschnitt';
+        const numbered = landan || cut || kind === 'dornenwall';
+        labels.hidden = !landan && !cut;
         labels.setAttribute('aria-pressed', 'true');
         const spheres = kind === 'kugeln';
-        const section = spheres || kind === 'gruft' || kind === 'saal' || kind === 'bunker';
-        const targets = distant ? data.places.filter(p => p.position) : section ? data.stations : data.overview;
+        const section = cut || spheres || kind === 'gruft' || kind === 'saal' || kind === 'bunker';
+        const targets = cut ? data.places.filter(p => p.section === kind) : distant ? data.places.filter(p => p.position) : section ? data.stations : data.overview;
         let current = Math.max(0, targets.findIndex(item => item.id === initialId));
         let before = false;
         dialog.classList.toggle('is-lake', kind === 'see');
@@ -102,9 +107,10 @@ export function mountPlate(dialog, signal) {
             targets.forEach((item, i) => {
                 const place = before ? item.before : section || distant ? item : data.places.find(p => p.id === item.id);
                 const label = place.short ?? place.title;
-                choices.children[i].textContent = landan
-                    ? (place.number ?? place.id) + ' · ' + (kind === 'bunker' ? place.title : label) : label;
-                spots.children[i].setAttribute('aria-label', spots.children[i].textContent + ' ' + label);
+                choices.children[i].textContent = numbered
+                    ? (place.number ?? place.id) + ' · ' + (cut || kind === 'bunker' ? place.title : label) : label;
+                if (kind === 'dornenwall') spots.children[i].textContent = place.number ?? place.id;
+                spots.children[i].setAttribute('aria-label', spots.children[i].textContent + ' ' + (numbered ? place.title : label));
             });
         }
         back.textContent = kind === 'gruft' ? 'Zurück zur Gruft' : 'Zurück zur Karte';
@@ -124,8 +130,8 @@ export function mountPlate(dialog, signal) {
             find('h3').textContent = (target.number ?? target.id ?? i + 1) + ' · ' + item.title;
             find('p').textContent = item.body;
             const source = find('[data-plate-source]');
-            source.hidden = !distant && !spheres && kind !== 'bunker';
-            source.textContent = distant || kind === 'bunker' ? [item.source, item.state].filter(Boolean).join(' · ')
+            source.hidden = !cut && !distant && !spheres && kind !== 'bunker';
+            source.textContent = cut || distant || kind === 'bunker' ? [item.source, item.state].filter(Boolean).join(' · ')
                 : before ? 'MX 15 · Historischer Vergleich' : 'MX 15 · Rekonstruktion 2556';
         };
         targets.forEach((item, i) => {
@@ -134,11 +140,12 @@ export function mountPlate(dialog, signal) {
                 b.type = 'button';
                 if (list === spots) {
                     b.textContent = item.number ?? item.id ?? String(i + 1);
+                    if (cut || kind === 'dornenwall') b.dataset.spot = item.id;
                     const [x, y] = item.position ?? [item.x, item.y ?? 78];
                     // Keep the entire 44px hit area on the image even on narrow phones.
                     b.style.left = `clamp(22px, ${x}%, 100% - 22px)`;
                     b.style.top = `clamp(22px, ${y}%, 100% - 22px)`;
-                    if (landan) {
+                    if (landan || cut) {
                         b.dataset.caption = item.short;
                         b.classList.toggle('is-right', x > 72);
                     }

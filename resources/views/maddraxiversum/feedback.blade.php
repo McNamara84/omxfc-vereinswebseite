@@ -65,6 +65,11 @@
             <button aria-label="Kartenquellen schließen"><x-mary-icon name="o-x-mark" /></button>
         </header>
         <h3>Karte und Inhalte</h3>
+        @if ($parii)
+            <p>Parii aus der Taratzen-Welt · KI-gestützte Rekonstruktion für Ende 2556 nach MX 518, 528 und 546.
+                Der Dornenwall liegt 25 km vom Eiffelturm entfernt. Bewuchs, Lage der Durchbrüche,
+                Kanalverlauf und Gebäudeschnitte sind zeichnerisch ergänzt.</p>
+        @endif
         @if ($landan)
             <p>Landán und die Tamms · KI-gestützte Rekonstruktion für Ende 2556 nach MX 17, 250, 283, 425 und 450.
                 Die Wasserlinie und der Durchbruch am Kratersee sind angenähert. Der Schnitt unter Westminster

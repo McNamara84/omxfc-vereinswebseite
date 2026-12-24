@@ -40,6 +40,62 @@ beforeEach(function (): void {
     Config::set('app.testing_minimal_layout', true);
 });
 
+test('Parii shares Fraace access and only admits positions inside the transferred area', function (): void {
+    $base = '/maddraxiversum/karte/ittalya/parii/';
+    $world = '/maddraxiversum/karte/welt/parii/';
+    $assets = ['katalog', 'uebersicht', 'panorama', 'dornenwall', 'turmschnitt', 'palastschnitt',
+        '13/4148/2818', '14/8296/5636', '15/16589/11244', '16/33185/22545',
+        '17/66387/45090', '18/132742/90183', '18/132782/90188', '18/132777/90210', '18/132758/90197'];
+    $this->actingAs($this->unlockedMapMember(['beljeq']));
+    $this->get('/maddraxiversum')->assertDontSee('data-parii-url');
+    foreach ($assets as $asset) {
+        $this->get($base.$asset)->assertForbidden();
+    }
+
+    $this->actingAs($this->unlockedMapMember(['fraace']));
+    $this->get('/maddraxiversum')->assertSee('data-parii-url')->assertDontSee('data-world-parii-url');
+    $this->get($world.'turmschnitt')->assertForbidden();
+    $this->getJson($base.'katalog')->assertOk()->assertJsonCount(34, 'places')
+        ->assertJsonPath('places.0.points.0', [2.29448, 48.85837])
+        ->assertJsonPath('places.14.section', 'palastschnitt')
+        ->assertJsonPath('places.22.section', 'turmschnitt')
+        ->assertJsonCount(4, 'places.33.alternatives')->assertJsonMissingPath('places.33.points');
+    foreach (array_slice($assets, 1) as $asset) {
+        $this->get($base.$asset)->assertOk()->assertHeader('Content-Type', 'image/webp');
+    }
+    $this->get($base.'ring')->assertNotFound();
+    $this->get('/maddraxiversum/karte/ittalya/millan/dornenwall')->assertNotFound();
+    $this->get($base.'18/131072/90183')->assertNotFound();
+    $fog = new MaddraxiversumFog(['fraace']);
+    expect(MaddraxiversumAtlas::Parii->available())->toBeTrue()
+        ->and(MaddraxiversumAtlas::Parii->nativeZoom(18, 132742, 90183))->toBe(18)
+        ->and(MaddraxiversumAtlas::validPosition(48.85837, 2.29448, 18, $fog))->toBeTrue()
+        ->and(MaddraxiversumAtlas::validPosition(49.08, 2.29448, 15, $fog))->toBeTrue()
+        ->and(MaddraxiversumAtlas::validPosition(49.08, 2.29448, 16, $fog))->toBeFalse()
+        ->and(MaddraxiversumAtlas::validPosition(49.08, 2.48, 13, $fog))->toBeFalse()
+        ->and(MaddraxiversumAtlas::validPosition(48.85837, 2.65, 13, $fog))->toBeFalse();
+    $admin = $this->actingMember('Admin');
+    $this->purchaseMaddraxiversumReward($admin);
+    $this->actingAs($admin);
+    $this->get($base.'dornenwall')->assertForbidden();
+    $this->get($world.'dornenwall')->assertOk();
+});
+
+test('Parii feedback respects the original layer and the circular limit', function (): void {
+    $position = ['lat' => 48.85837, 'lng' => 2.29448, 'zoom' => 17, 'fog' => true];
+    $this->actingAs($this->unlockedMapMember(['fraace']));
+    $this->postJson('/maddraxiversum/feedback', ['lat' => 49.08, 'lng' => 2.48, 'zoom' => 13,
+        'fog' => true, 'message' => 'Bitte den Wall prüfen.'])->assertJsonValidationErrors('zoom');
+    $this->actingAs($this->actingMember('Vorstand'));
+    $link = app(MapFeedbackLink::class);
+    $this->get($link->url($position))->assertOk()->assertDontSee('data-parii-url');
+    $url = $link->url($position, ['fraace']);
+    $query = '?'.parse_url($url, PHP_URL_QUERY);
+    $this->get($url)->assertOk()->assertSee('data-parii-url')->assertDontSee('data-world-parii-url');
+    $this->get('/maddraxiversum/karte/ittalya/parii/turmschnitt'.$query)->assertOk();
+    $this->get('/maddraxiversum/karte/welt/parii/palastschnitt'.$query)->assertForbidden();
+});
+
 test('Landán is unlocked with Britana including both plates and the three detail sheets', function (): void {
     $base = '/maddraxiversum/karte/ittalya/landan/';
     $world = '/maddraxiversum/karte/welt/landan/';

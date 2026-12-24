@@ -37,6 +37,12 @@
                              @if ($landan && $canRevealWorld)
                                  data-world-landan-url="{{ url('maddraxiversum/karte/welt/landan/__asset__').$reviewQuery }}"
                              @endif
+                             @if ($parii && $personalParii)
+                                 data-parii-url="{{ url('maddraxiversum/karte/ittalya/parii/__asset__').$reviewQuery }}"
+                             @endif
+                             @if ($parii && $canRevealWorld)
+                                 data-world-parii-url="{{ url('maddraxiversum/karte/welt/parii/__asset__').$reviewQuery }}"
+                             @endif
                              data-world-zoom="{{ $worldZoom }}"
                              data-sea-zoom="{{ $seaZoom }}"
                              @if ($offers || $cycleOffers)
@@ -59,7 +65,7 @@
                              @endif
                              class="isolate w-full flex-grow border border-base-content/10 rounded" style="background-color: black"></div>
                         @include('maddraxiversum.journeys')
-                        @if ($millan || $zueri || $coellen || $bryssels || $landan)
+                        @if ($millan || $zueri || $coellen || $bryssels || $landan || $parii)
                             @include('maddraxiversum.millan')
                         @endif
                         <dialog data-polar-overview aria-labelledby="polar-title"

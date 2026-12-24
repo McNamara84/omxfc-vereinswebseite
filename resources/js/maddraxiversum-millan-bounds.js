@@ -3,8 +3,9 @@ import zueri from '../maps/maddraxiversum/zueri/bounds.json';
 import coellen from '../maps/maddraxiversum/coellen/bounds.json';
 import bryssels from '../maps/maddraxiversum/bryssels/bounds.json';
 import landan from '../maps/maddraxiversum/landan/bounds.json';
+import parii from '../maps/maddraxiversum/parii/bounds.json';
 
-export const grids = { millan, zueri, coellen, bryssels, landan };
+export const grids = { millan, zueri, coellen, bryssels, landan, parii };
 
 export function atlasUrl(root, city, fog) {
     if (!city) return null;
@@ -24,9 +25,34 @@ export function pixels([level, x, y, endX, endY], zoom) {
     return [x * factor, y * factor, endX * factor, endY * factor];
 }
 
+// The rectangle covers complete edge tiles. Camera centres and feedback
+// positions inside it must also pass the same spherical cap test as Laravel.
+function inCircle({ lat, lng }, [north, east, radius]) {
+    const rad = Math.PI / 180;
+    const a = Math.sin((lat - north) * rad / 2) ** 2
+        + Math.cos(lat * rad) * Math.cos(north * rad) * Math.sin((lng - east) * rad / 2) ** 2;
+    return a <= Math.sin(radius / (2 * 6371008.8)) ** 2;
+}
+
+export function clipCenter(map, point, zoom, grid) {
+    if (!grid.circle || inCircle(point, grid.circle)) return point;
+    // Bisect in projected space so the centre stays within the rectangular
+    // viewport limits as well. The tower lies inside both sets of limits.
+    const start = map.project(grid.circle.slice(0, 2), zoom);
+    const delta = map.project(point, zoom).subtract(start);
+    let low = 0, high = 1;
+    for (let i = 0; i < 22; i++) {
+        const mid = (low + high) / 2;
+        if (inCircle(map.unproject(start.add(delta.multiplyBy(mid)), zoom), grid.circle)) low = mid;
+        else high = mid;
+    }
+    return map.unproject(start.add(delta.multiplyBy(low)), zoom);
+}
+
 export function positionZoom({ lat, lng }, zoom, grid) {
     if (!grid) return Math.max(...Object.values(grids).map(g => positionZoom({ lat, lng }, zoom, g)));
     if (zoom <= worldMax) return zoom;
+    if (grid.circle && !inCircle({ lat, lng }, grid.circle)) return worldMax;
     if (Math.abs(lat) < 85) {
         for (const [bounds, max] of [[grid.city, grid.max], [grid.country, grid.countryMax]]) {
             const [z, x, y, endX, endY] = bounds;
@@ -59,9 +85,10 @@ export function camera(map, point, requested, direction = 1, grid = millan) {
         if (zoom > requested && positionZoom(point, zoom, grid) < zoom) return null;
         const { x, y } = map.project(point, zoom);
         const half = map.getSize().divideBy(2);
+        const pointInBox = map.unproject([Math.max(c.west, Math.min(x, c.east)), Math.max(c.north, Math.min(y, c.south))], zoom);
         return {
             zoom,
-            center: map.unproject([Math.max(c.west, Math.min(x, c.east)), Math.max(c.north, Math.min(y, c.south))], zoom),
+            center: clipCenter(map, pointInBox, zoom, grid),
             bounds: [
                 map.unproject([c.west - half.x, c.north - half.y], zoom),
                 map.unproject([c.east + half.x, c.south + half.y], zoom),

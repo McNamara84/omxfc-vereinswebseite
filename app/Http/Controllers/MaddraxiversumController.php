@@ -89,6 +89,8 @@ class MaddraxiversumController extends Controller
             'personalBryssels' => $fog?->allows('beljeq'),
             'landan' => $fog && ($fog->allows('britana') || $context['canRevealWorld']) && MaddraxiversumAtlas::Landan->available(),
             'personalLandan' => $fog?->allows('britana'),
+            'parii' => $fog && ($fog->allows('fraace') || $context['canRevealWorld']) && MaddraxiversumAtlas::Parii->available(),
+            'personalParii' => $fog?->allows('fraace'),
             'review' => $review,
             'reviewQuery' => $review === null ? '' : '?'.http_build_query(['review' => $request->query('review')]),
             'places' => $fog ? (new MaddraxiversumPlaces($fog))->catalog($context['canRevealWorld']) : [],
@@ -250,6 +252,9 @@ class MaddraxiversumController extends Controller
             'beljeq' => $atlas === MaddraxiversumAtlas::Bryssels ? 'art/land.webp' : abort(404),
             'umland' => $atlas === MaddraxiversumAtlas::Landan ? 'art/land.webp' : abort(404),
             'bunker' => $atlas === MaddraxiversumAtlas::Landan ? 'art/schnitt.webp' : abort(404),
+            'dornenwall' => $atlas === MaddraxiversumAtlas::Parii ? 'art/wall.webp' : abort(404),
+            'turmschnitt' => $atlas === MaddraxiversumAtlas::Parii ? 'art/ts.webp' : abort(404),
+            'palastschnitt' => $atlas === MaddraxiversumAtlas::Parii ? 'art/ps.webp' : abort(404),
             'vorschau' => 'teaser.webp',
             default => abort(404),
         });

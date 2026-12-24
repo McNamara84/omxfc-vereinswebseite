@@ -77,6 +77,14 @@
             </article>
         </div>
         <footer>
+            <div class="parii-cuts" hidden>
+                <button type="button" data-cut="turmschnitt" aria-haspopup="dialog">
+                    <img alt="" loading="lazy">Turmschnitt
+                </button>
+                <button type="button" data-cut="palastschnitt" aria-haspopup="dialog">
+                    <img alt="" loading="lazy">Palastschnitt
+                </button>
+            </div>
             <button type="button" data-distant hidden>Fernziele</button>
             <button type="button" class="coellen-cutaway" data-mobile-hall>Schnitt öffnen</button>
             <button type="button" data-millan-directory aria-expanded="false" aria-controls="millan-index">Alle 36 Schauplätze</button>
