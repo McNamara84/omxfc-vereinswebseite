@@ -39,7 +39,7 @@ final readonly class MaddraxiversumPlaces
             return false;
         }
         if (! isset($this->cityRegions)) {
-            $regions = ['Dreizehn Inseln' => 'sveedi'];
+            $regions = array_fill_keys(['Dreizehn Inseln', 'Königinneninsel', 'Lou’fer-Rin’go', 'Eluu-Insel'], 'sveedi');
             $json = File::get(resource_path('maps/maddraxiversum/places.json'));
             foreach (json_decode($json, true, flags: JSON_THROW_ON_ERROR) as $place) {
                 foreach ([$place['name'], ...($place['aliases'] ?? [])] as $alias) {

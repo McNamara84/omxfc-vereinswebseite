@@ -1,5 +1,5 @@
 /* Landán shares the city rail and the two-column illustrated plates. */
-.maddraxiversum-map:is([data-millan-active=landan], [data-millan-active=parii]) {
+.maddraxiversum-map:is([data-millan-active=landan], [data-millan-active=parii], [data-millan-active=inseln]) {
     --sea: #0d2939;
     --teal: #076b66;
     --paper: #fff9ec;
@@ -11,10 +11,10 @@
 [data-millan-active=landan] .millan-nav h2 { gap: 6px; font-size: clamp(20px, 1.7vw, 27px); }
 [data-millan-active=landan] .millan-nav h2::before { flex-shrink: 0; }
 [data-millan-active=landan] .millan-nav small { padding: 6px; font-size: 13px; }
-:is([data-millan-active=landan], [data-millan-active=parii]) [data-millan-back]::before { content: none; }
-:is([data-millan-active=landan], [data-millan-active=parii]) .millan-layers h3 { display: none; }
-:is([data-millan-active=landan], [data-millan-active=parii]) .millan-layers { border: 0; padding-block: 0; }
-:is([data-millan-active=landan], [data-millan-active=parii]) .millan-layers label:has([data-layer=labels]) {
+:is([data-millan-active=landan], [data-millan-active=parii], [data-millan-active=inseln]) [data-millan-back]::before { content: none; }
+:is([data-millan-active=landan], [data-millan-active=parii], [data-millan-active=inseln]) .millan-layers h3 { display: none; }
+:is([data-millan-active=landan], [data-millan-active=parii], [data-millan-active=inseln]) .millan-layers { border: 0; padding-block: 0; }
+:is([data-millan-active=landan], [data-millan-active=parii], [data-millan-active=inseln]) .millan-layers label:has([data-layer=labels]) {
     position: absolute;
     top: calc(var(--head) + var(--pad) + 8px);
     right: calc(var(--rail) + var(--pad) + 8px);
@@ -28,7 +28,7 @@
     border-radius: 30px;
     min-height: 44px;
 }
-:is([data-millan-active=landan], [data-millan-active=parii]) .millan-side footer::after {
+:is([data-millan-active=landan], [data-millan-active=parii], [data-millan-active=inseln]) .millan-side footer::after {
     content: "Ende 2556  ·  Nach dem Blackout";
     display: block;
     text-align: center;
@@ -36,8 +36,8 @@
     color: #604d3b;
     margin-block: 14px 4px;
 }
-:is([data-millan-active=landan], [data-millan-active=parii]) [data-millan-related] { display: grid; gap: 7px; }
-:is([data-millan-active=landan], [data-millan-active=parii]) [data-millan-related] button {
+:is([data-millan-active=landan], [data-millan-active=parii], [data-millan-active=inseln]) [data-millan-related] { display: grid; gap: 7px; }
+:is([data-millan-active=landan], [data-millan-active=parii], [data-millan-active=inseln]) [data-millan-related] button {
     background: #f2e8d4;
     padding: 8px 10px;
     border: 0;
@@ -46,9 +46,9 @@
     justify-content: center;
     text-align: center;
 }
-:is([data-millan-active=landan], [data-millan-active=parii]) [data-millan-related] button::after { content: none; }
-:is([data-millan-active=landan], [data-millan-active=parii]) [data-millan-related] button[aria-current=true],
-:is([data-millan-active=landan], [data-millan-active=parii]) .millan-story:not(:has([data-feature]:not([hidden]))) [data-millan-related]:not(:has([aria-current])) button:first-child {
+:is([data-millan-active=landan], [data-millan-active=parii], [data-millan-active=inseln]) [data-millan-related] button::after { content: none; }
+:is([data-millan-active=landan], [data-millan-active=parii], [data-millan-active=inseln]) [data-millan-related] button[aria-current=true],
+:is([data-millan-active=landan], [data-millan-active=parii], [data-millan-active=inseln]) .millan-story:not(:has([data-feature]:not([hidden]))) [data-millan-related]:not(:has([aria-current])) button:first-child {
     background: var(--teal);
     color: white;
 }
@@ -61,15 +61,15 @@
     padding: 12px 16px;
     border-radius: 7px;
 }
-:is([data-millan-active=landan], [data-millan-active=parii]) .atlas-choices button { background: var(--bar); color: white; }
-:is([data-millan-active=landan], [data-millan-active=parii]) .atlas-choices button[aria-pressed=true] {
+:is([data-millan-active=landan], [data-millan-active=parii], [data-millan-active=inseln]) .atlas-choices button { background: var(--bar); color: white; }
+:is([data-millan-active=landan], [data-millan-active=parii], [data-millan-active=inseln]) .atlas-choices button[aria-pressed=true] {
     background: var(--gold);
     color: var(--sea);
 }
 [data-plate-labels] { margin-left: auto; margin-right: 10px; font-size: 14px; }
 [data-plate-labels][aria-pressed=true] { background: var(--teal); color: white; }
 [data-plate-labels][aria-pressed=false] { background: #f2e8d4; color: var(--sea); }
-:is([data-millan-active=landan], [data-millan-active=parii]) .atlas-drawing { container-type: inline-size; }
+:is([data-millan-active=landan], [data-millan-active=parii], [data-millan-active=inseln]) .atlas-drawing { container-type: inline-size; }
 @container (min-width: 580px) {
     .atlas-plate:has([data-plate-labels][aria-pressed=true]) [data-caption]::after {
         content: attr(data-caption);
@@ -96,18 +96,18 @@
     }
     [data-millan-active=landan] .millan-nav [data-millan-back] { grid-column: 4 / 7; }
     [data-millan-active=landan] .millan-nav [data-compact] { font-size: 0; }
-    :is([data-millan-active=landan], [data-millan-active=parii]) [data-compact]::after {
+    :is([data-millan-active=landan], [data-millan-active=parii], [data-millan-active=inseln]) [data-compact]::after {
         content: attr(data-compact);
         font-size: clamp(11px, 3.2vw, 14px);
     }
-    :is([data-millan-active=landan], [data-millan-active=parii]) .millan-side footer::after,
-    :is([data-millan-active=landan], [data-millan-active=parii]) .millan-side footer button::before,
-    :is([data-millan-active=landan], [data-millan-active=parii]) [data-millan-scale] { display: none; }
-    :is([data-millan-active=landan], [data-millan-active=parii]) .millan-story:has([data-millan-source][hidden]) [data-millan-related] {
+    :is([data-millan-active=landan], [data-millan-active=parii], [data-millan-active=inseln]) .millan-side footer::after,
+    :is([data-millan-active=landan], [data-millan-active=parii], [data-millan-active=inseln]) .millan-side footer button::before,
+    :is([data-millan-active=landan], [data-millan-active=parii], [data-millan-active=inseln]) [data-millan-scale] { display: none; }
+    :is([data-millan-active=landan], [data-millan-active=parii], [data-millan-active=inseln]) .millan-story:has([data-millan-source][hidden]) [data-millan-related] {
         grid-template-columns: repeat(2, 1fr);
         margin-top: 12px;
     }
-    :is([data-millan-active=landan], [data-millan-active=parii]) .millan-zoom button span { display: none; }
-    :is([data-millan-active=landan], [data-millan-active=parii]) .millan-zoom { font-size: 14px; }
-    :is([data-millan-active=landan], [data-millan-active=parii]) .atlas-description { min-height: auto; }
+    :is([data-millan-active=landan], [data-millan-active=parii], [data-millan-active=inseln]) .millan-zoom button span { display: none; }
+    :is([data-millan-active=landan], [data-millan-active=parii], [data-millan-active=inseln]) .millan-zoom { font-size: 14px; }
+    :is([data-millan-active=landan], [data-millan-active=parii], [data-millan-active=inseln]) .atlas-description { min-height: auto; }
 }

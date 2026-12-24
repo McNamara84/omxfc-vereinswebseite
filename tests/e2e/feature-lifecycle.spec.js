@@ -900,6 +900,87 @@ test('the Midaa-See opens Orbargol and the offshore Schelfland islands with fog'
     await expect(map.locator('.map-scene')).toContainText('Biotief');
 });
 
+test('Dreizehn Inseln open from Sveedi and keep the map under the sections on desktop and mobile', async ({ page }, testInfo) => {
+    test.setTimeout(300_000);
+    page.setDefaultNavigationTimeout(60_000);
+    await page.setViewportSize({ width: 1512, height: 916 });
+    await login(page);
+    const errors = [];
+    page.on('pageerror', error => errors.push(error.message));
+    page.on('response', r => {
+        if (r.url().includes('/inseln/') && r.status() >= 400) errors.push(r.url());
+    });
+    await page.goto('/maddraxiversum?lat=56.161111&lng=15.5875&zoom=12', { timeout: 90_000 });
+    await ready(page, '[data-maddraxiversum-map]');
+    const map = page.locator('#map');
+    const ui = page.locator('[data-millan]');
+    const dialog = ui.locator('dialog');
+    const title = ui.locator('.millan-story h3');
+    const directory = ui.locator('[data-millan-directory]');
+    const shot = async name => {
+        await ui.locator('dialog[open] img').evaluateAll(images => Promise.all(images.map(img => img.decode())));
+        if (name === 'burg' || name === 'dorf-mobil') {
+            await expect.poll(() => map.locator('img.leaflet-tile[src*="/inseln/16/"]').evaluateAll(tiles =>
+                tiles.length > 0 && tiles.every(img => img.complete && img.naturalWidth === 256
+                    && img.classList.contains('leaflet-tile-loaded'))), { timeout: 60_000 }).toBe(true);
+        }
+        await page.screenshot({ path: testInfo.outputPath('inseln-' + name + '.png') });
+    };
+    await map.getByRole('button', { name: /Kalskroona · Bewohnte Ruinenstadt/ }).press('Enter');
+    await page.getByRole('button', { name: 'Dreizehn Inseln erkunden' }).click();
+    await expect(dialog).toHaveAttribute('data-plate', 'inselgruppe', { timeout: 60_000 });
+    await expect(dialog.locator('[data-spot]')).toHaveCount(19);
+    await shot('gruppe');
+    await dialog.locator('[data-spot="01"]').click();
+    await expect(title).toHaveText('Königsfestung');
+    await expect(map.locator('.leaflet-tile-loaded[src*="/inseln/16/35597/20447"]').first()).toBeVisible({ timeout: 60_000 });
+    await shot('burg');
+    await ui.locator('[data-level="18"]').click();
+    await expect(map.locator('.leaflet-tile-loaded[src*="/inseln/18/142389/81790"]').first()).toBeVisible({ timeout: 60_000 });
+    await ui.locator('[data-cut=festungsschnitt]').click();
+    for (const id of ['35a', '35b', '35c', '03', '48']) {
+        await dialog.locator('[data-spot="' + id + '"]').click();
+        await expect(dialog.locator('h3')).toContainText(id + ' · ');
+    }
+    await shot('schnitt');
+    await page.keyboard.press('Escape');
+    await expect(ui.locator('[data-level="18"]')).toHaveAttribute('aria-current', 'true');
+    const paths = ui.locator('[data-layer=sewer]');
+    await expect(paths).not.toBeChecked();
+    await paths.check();
+    await expect(map.locator('.leaflet-overlay-pane path').first()).toBeVisible();
+    await paths.uncheck();
+    await expect(map.locator('[data-pin="03"]')).toBeHidden();
+    await ui.locator('[data-cut=kalter-sund]').click();
+    await expect(dialog.locator('[data-spot="54"]')).toHaveCount(0);
+    await dialog.locator('[data-compare]').click();
+    await dialog.locator('[data-spot="51c"]').click();
+    await expect(dialog.locator('h3')).toHaveText('51c · Rønne');
+    await dialog.locator('[data-compare]').click();
+    await expect(dialog.locator('h2')).toHaveText('Kalter Sund');
+    await page.keyboard.press('Escape');
+
+    await page.setViewportSize({ width: 390, height: 844 });
+    await directory.click();
+    await ui.locator('[data-inseln-search]').fill('Dorf am Palast');
+    await ui.locator('#millan-index [data-locate="02"]').click();
+    await expect(title).toHaveText('Hauptsiedlung');
+    await expect(map.locator('.leaflet-tile-loaded[src*="/inseln/16/35585/20458"]').first()).toBeVisible({ timeout: 60_000 });
+    await shot('dorf-mobil');
+    await directory.click();
+    await ui.locator('[data-inseln-search]').fill('21d');
+    await ui.locator('#millan-index [data-locate="21d"]').click();
+    await expect(title).toHaveText('Pfahldorf am Nordhafen');
+    await ui.locator('[data-region=inseln]').click();
+    await shot('gruppe-mobil');
+    await dialog.locator('[data-spot="27"]').click();
+    await expect(title).toHaveText('Lou’fer-Rin’go');
+    await ui.locator('[data-millan-back]').click();
+    await expect(ui).toBeHidden();
+    await expect(map.locator('[data-pin]')).toHaveCount(0);
+    expect(errors).toEqual([]);
+});
+
 test('Parii opens from the Fraace ruin, keeps the map under both sections and reaches all four breaches', async ({ page }, testInfo) => {
     test.setTimeout(240_000);
     page.setDefaultNavigationTimeout(60_000);

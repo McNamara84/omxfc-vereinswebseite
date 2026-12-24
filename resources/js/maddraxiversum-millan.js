@@ -5,9 +5,11 @@ import { coellenTargets } from './maddraxiversum-coellen';
 import { brysselsTargets } from './maddraxiversum-bryssels';
 import { lakeView, landanTargets } from './maddraxiversum-landan';
 import { pariiAtlas, pariiTargets, seineView } from './maddraxiversum-parii';
+import { inselnTargets, islandPlaces } from './maddraxiversum-inseln';
 
-const names = { parii: 'Parii', millan: 'Millan', zueri: 'Züri', coellen: 'Coellen', bryssels: 'Bryssels', landan: 'Landán' };
+const names = { inseln: 'Dreizehn Inseln', parii: 'Parii', millan: 'Millan', zueri: 'Züri', coellen: 'Coellen', bryssels: 'Bryssels', landan: 'Landán' };
 const limitsByCity = {
+    inseln: 'Hier endet die Karte bei Z15. Für mehr Details einen Ort wie die Festung oder das Dorf wählen.',
     parii: 'Am Wall endet die Karte bei Z15. Für mehr Details Turm, Palast oder Stadt wählen.',
     millan: 'Hier endet der Detailplan. Für mehr Details „Stadtkern“ wählen.',
     zueri: 'Hier endet die Karte bei Z15. Für mehr Details Züri, Tempel oder Dorf wählen.',
@@ -21,6 +23,7 @@ const targets = {
     ...brysselsTargets,
     ...landanTargets,
     ...pariiTargets,
+    ...inselnTargets,
     zueri: [[47.3677, 8.5397], 15],
     lake: [[47.274, 8.758], 13],
     temple: [[47.3325, 8.533], 16],
@@ -48,7 +51,7 @@ async function loadAtlas(url, map, signal, city, point) {
     const [data, blob, preview] = await Promise.all([
         get('katalog').then(r => r.json()),
         get('uebersicht').then(r => r.blob()),
-        city !== 'millan' && city !== 'parii' && positionZoom(point, 16, grid) < 16 ? null : get('panorama').then(r => r.blob()).catch(() => null),
+        city === 'inseln' || (city !== 'millan' && city !== 'parii' && positionZoom(point, 16, grid) < 16) ? null : get('panorama').then(r => r.blob()).catch(() => null),
     ]);
     signal.throwIfAborted();
     const image = new Image();
@@ -151,7 +154,7 @@ export function mountAtlas(root, map, scale, signal, initial, worldTiles) {
                 if (view) place(view);
                 return;
             }
-            const c = cameraLimits(z, map.getSize(), atlas.grid);
+            const c = cameraLimits(z, map.getSize(), atlas.grid, map.getCenter());
             const { x, y } = map.project(map.getCenter(), z);
             if (c && Math.min(x-c.west, c.east-x, y-c.north, c.south-y) < 2) {
                 message('Hier endet der Detailplan. Zum Weiterreisen herauszoomen.');
@@ -247,6 +250,8 @@ export function mountAtlas(root, map, scale, signal, initial, worldTiles) {
             place(view);
             result.tiles.addTo(map);
             root.focus({ preventScroll: true });
+            if (name === 'inseln') ui.overview();
+            if (islandPlaces[name]) ui.locate(islandPlaces[name]);
             if (name === 'montsaa') ui.locate('21');
             if (name === 'temple') ui.locate('15');
             if (name === 'landanBunker') ui.locate('29');
@@ -281,7 +286,7 @@ export function mountAtlas(root, map, scale, signal, initial, worldTiles) {
             return;
         }
         const direction = zoom < map.getZoom() ? -1 : 1;
-        const view = camera(map, target, zoom, direction, atlas.grid);
+        const view = camera(map, target, zoom, direction, atlas.grid, L.latLng(focus));
         if (view) place(view);
         else if (direction === -1) leave(target, worldMax);
         else message('Der Detailplan passt nicht in diesen Kartenausschnitt.');
@@ -371,6 +376,11 @@ export function mountAtlas(root, map, scale, signal, initial, worldTiles) {
         if (atlas) map.invalidateSize({ animate: false });
     });
     observer.observe(root);
+    function jumpFromLabel({ name, focus }) {
+        if (targets[name] && permitted(L.latLng(targets[name][0]))) jump(name);
+        else map.setView([focus.lat, focus.lon], worldMax);
+    }
+    map.on('atlasjump', jumpFromLabel);
     map.on('resize', resize);
     map.on('movestart', cancel);
     map.on('moveend', limits);
@@ -381,6 +391,7 @@ export function mountAtlas(root, map, scale, signal, initial, worldTiles) {
         clearLeaving();
         observer.disconnect();
         draggable?.off('predrag', constrainDrag);
+        map.off('atlasjump', jumpFromLabel);
         map.off('resize', resize);
         map.off('movestart', cancel);
         map.off('moveend', limits);
@@ -427,7 +438,7 @@ export function mountAtlas(root, map, scale, signal, initial, worldTiles) {
                 atlas = replacement;
                 fog = next;
                 worldBounds = bounds;
-                ui.fog(fog, replacement.image.src, url);
+                ui.fog(fog, replacement.image.src, url, replacement.data);
                 return true;
             } catch {
                 if (!request.signal.aborted) {

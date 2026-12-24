@@ -1,14 +1,14 @@
 # Orte auf der Maddraxiversum-Karte
 
-Der [Ortskatalog](../resources/maps/maddraxiversum/places.json) enthält 270 Orte für das Kartenjahr 2556. Zu den 21 Orten in Ittalya, fünf in Suizza, 55 in Doyzland, vier in Beljeq, 17 in Fraace und 46 in Britana kommen 36 Orte in der [Alanta-See und ihren Randmeeren](plans/maddraxiversum-alanta-see-2556.md), zwölf in [Sveedi und auf den Dreizehn Inseln](plans/maddraxiversum-sveedi-2556.md), drei auf [Thul’Izela](plans/maddraxiversum-thul-izela-2556.md), sieben in [New York](plans/maddraxiversum-new-york-2556.md), drei in [New Jersey](plans/maddraxiversum-new-jersey-2556.md), zwölf in [Sylvaania](plans/maddraxiversum-sylvaania-2556.md), sieben im [District of Columbia](maddraxiversum-waashton.md), vier im [Nordmeer](plans/maddraxiversum-nordmeer-2556.md), sieben in der [Pazifa-See](plans/maddraxiversum-pazifa-2556.md), zwölf an der [Midaa-See und am Südpolarmeer](plans/maddraxiversum-midaa-2556.md) und 19 an den [übrigen Meeren](plans/maddraxiversum-randmeere-2556.md). Die Zeichen folgen dem [freigegebenen Entwurf für Ittalya](https://www.figma.com/design/6Tau95fWdKDKxEzYjIWRUk/?node-id=330-205). Jedes Ortsblatt verweist auf eine feste Artikelfassung des Maddraxikons und nennt die Romanstellen oder den Kartenbeleg.
+Der [Ortskatalog](../resources/maps/maddraxiversum/places.json) enthält 271 Orte für das Kartenjahr 2556. Zu den 21 Orten in Ittalya, fünf in Suizza, 55 in Doyzland, vier in Beljeq, 17 in Fraace und 46 in Britana kommen 36 Orte in der [Alanta-See und ihren Randmeeren](plans/maddraxiversum-alanta-see-2556.md), 13 in [Sveedi und auf den Dreizehn Inseln](maddraxiversum-inseln.md), drei auf [Thul’Izela](plans/maddraxiversum-thul-izela-2556.md), sieben in [New York](plans/maddraxiversum-new-york-2556.md), drei in [New Jersey](plans/maddraxiversum-new-jersey-2556.md), zwölf in [Sylvaania](plans/maddraxiversum-sylvaania-2556.md), sieben im [District of Columbia](maddraxiversum-waashton.md), vier im [Nordmeer](plans/maddraxiversum-nordmeer-2556.md), sieben in der [Pazifa-See](plans/maddraxiversum-pazifa-2556.md), zwölf an der [Midaa-See und am Südpolarmeer](plans/maddraxiversum-midaa-2556.md) und 19 an den [übrigen Meeren](plans/maddraxiversum-randmeere-2556.md). Die Zeichen folgen dem [freigegebenen Entwurf für Ittalya](https://www.figma.com/design/6Tau95fWdKDKxEzYjIWRUk/?node-id=330-205). Jedes Ortsblatt verweist auf eine feste Artikelfassung des Maddraxikons und nennt die Romanstellen oder den Kartenbeleg.
 
 Ab Z13 ergänzt die [illustrierte Karte von Millan und Umgebung](maddraxiversum-millan.md) die Weltkarte um 36 lokale Ortsblätter. Millan und Montsaa bleiben im bisherigen Weltkatalog enthalten.
 
 ## Persönlicher Kartennebel
 
-Jeder Ort gehört über `region` zu einem Land, zum Meer (`sea`) oder zur vollständigen Weltansicht (`world`). Der [Grundzugang](maddraxiversum-laender.md) zeigt 59 Orte. Davon gehören 21 zu Ittalya und 38 zu den freien Meeren und Inseln. Unter den Meeresorten sind 14 Hydritenstädte, drei verlassene Städte und sieben Stationen. Mit Sveedi allein sind 71 Orte zugänglich, mit allen elf Ländern 230. Weitere 40 Orte, darunter Amerdaam und die Landorte in Danmaak, bleiben der Weltansicht ohne Nebel vorbehalten.
+Jeder Ort gehört über `region` zu einem Land, zum Meer (`sea`) oder zur vollständigen Weltansicht (`world`). Der [Grundzugang](maddraxiversum-laender.md) zeigt 59 Orte. Davon gehören 21 zu Ittalya und 38 zu den freien Meeren und Inseln. Unter den Meeresorten sind 14 Hydritenstädte, drei verlassene Städte und sieben Stationen. Mit Sveedi allein sind 72 Orte zugänglich, mit allen elf Ländern 231. Weitere 40 Orte, darunter Amerdaam und die Landorte in Danmaak, bleiben der Weltansicht ohne Nebel vorbehalten.
 
-Für die Freigabe müssen die Zuordnung und der Anker passen. Der Server filtert auch `nearby` und verwendet bei Bedarf eine Kurzfassung aus `fogText`, solange die dort unter `requires` genannte Region fehlt. Wiki-Städte werden über Namen, Aliasse und Koordinaten geprüft. Eine unbekannte Stadt auf einer Wasserfläche erhält dadurch keine Freigabe. Admins können nach dem Grundkauf alle 270 Ortsblätter ohne Nebel sehen.
+Für die Freigabe müssen die Zuordnung und der Anker passen. Der Server filtert auch `nearby` und verwendet bei Bedarf eine Kurzfassung aus `fogText`, solange die dort unter `requires` genannte Region fehlt. Wiki-Städte werden über Namen, Aliasse und Koordinaten geprüft. Eine unbekannte Stadt auf einer Wasserfläche erhält dadurch keine Freigabe. Admins können nach dem Grundkauf alle 271 Ortsblätter ohne Nebel sehen.
 
 ## Kartenebenen
 
@@ -150,11 +150,11 @@ Mit Nebel bleibt der schmale Flusslauf bei Neu-Martok’shimre auf Z8 frei von T
 | Z7 | Kalskroona | |
 | Z8 | Göteborg, Malmee, Stockholm | |
 | Z9 | Upsalaa | |
-| Z10 | Lankroona | Dorf am Palast |
+| Z10 | Lankroona | Hauptsiedlung, Königsfestung |
 | Z11 | | Dorf an der Landzunge |
 | Z12 | Erdhütte des Feuerrohrpriesters, Gustaavs-Bunker | Raalfs Dorf, Befestigte Hauptsiedlung |
 
-Die Ortsblätter von Kalskroona und Upsalaa führen zu den beiden Schutzräumen. Beide nutzen den Filter **Bunker**. „Bunker Kalskroona“ bleibt als Alias der Erdhütte erhalten. Das Dorf an der Landzunge führt zur Hauptsiedlung im Inselinneren. Beide Orte sind auf Z12 einzeln anwählbar. Die [Detailkarte von Sveedi](plans/maddraxiversum-sveedi-2556.md) erläutert die Lage der Siedlungen und die Belege für das Kartenjahr.
+Die Ortsblätter von Kalskroona und Upsalaa führen zu den beiden Schutzräumen. Beide nutzen den Filter **Bunker**. „Bunker Kalskroona“ bleibt als Alias der Erdhütte erhalten. Das Dorf an der Landzunge führt zur Hauptsiedlung im Inselinneren. Beide Orte sind auf Z12 einzeln anwählbar. Von Kalskroona aus öffnet sich die [Übersicht der Dreizehn Inseln](maddraxiversum-inseln.md). „Dorf am Palast“ bleibt als Suchname der Hauptsiedlung am Weststrand erhalten. Die Königsfestung hat einen eigenen Marker.
 
 ## Thul’Izela
 

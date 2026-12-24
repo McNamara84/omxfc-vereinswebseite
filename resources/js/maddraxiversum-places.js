@@ -21,6 +21,7 @@ const hydritTypes = new Set(['hydrit', 'abandoned', 'station']);
 // Weitere Treffer der Wiki-Abfrage sind Dörfer, Bauwerke,
 // alte Ortsnamen oder ein anderer Zeitstand desselben Orts.
 const replaced = new Set([
+    'Dreizehn Inseln', 'Königinneninsel', 'Eluu-Insel', 'Lou’fer-Rin’go', "Lou'fer-Rin'go",
     'Borgo', 'Cassaréa', 'Sansiiro', 'Turin', 'Venedig (Stadt)', 'Rom (Cesaren-Welt)', 'Refugium Grotta Gigante',
     'Aire-la-Ville', 'Flühli', 'Meyrin', 'Poorta', 'Russin', 'Sankt Moritz', 'Versoix', 'Basel', 'Genf', 'Zürich',
     'Ruupod', 'Kassel', 'Marienthal (Ahr)', 'Ursprung', 'Mynster', 'Straalsund', 'Neenbeech', 'Cooplens',
@@ -123,6 +124,9 @@ export function mountMapPlaces(root, map, cityToggle, signal, fog = true, atlas)
         detailButton.textContent = {
             coellen: 'Coellen erkunden',
             bryssels: 'Bryssels erkunden',
+            inseln: 'Dreizehn Inseln erkunden', inselnBurg: 'Zur Königsfestung', inselnDorf: 'Zur Hauptsiedlung',
+            inselnRaalf: 'Zu Raalfs Dorf', inselnSpitze: 'Zur Landzunge', inselnSpeer: 'Zur Speerspitzen-Insel',
+            inselnErdhuette: 'Zur Erdhütte',
             parii: 'Parii erkunden',
             landan: 'Landán erkunden', landanBunker: 'Bunkertor erkunden',
             zueri: 'Züri erkunden', temple: 'Zur Tempelruine',

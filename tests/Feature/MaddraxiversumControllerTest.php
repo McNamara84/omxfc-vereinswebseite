@@ -40,6 +40,60 @@ beforeEach(function (): void {
     Config::set('app.testing_minimal_layout', true);
 });
 
+test('Dreizehn Inseln share Sveedi access and filter the Kalter Sund chart with its coordinates', function (): void {
+    $base = '/maddraxiversum/karte/ittalya/inseln/';
+    $world = '/maddraxiversum/karte/welt/inseln/';
+    $assets = ['katalog', 'uebersicht', 'panorama', 'inselgruppe', 'festungsschnitt', 'kalter-sund', 'maennerinsel',
+        '13/4449/2555', '16/35597/20447', '18/142389/81790', '18/142342/81834', '18/142289/81665',
+        '18/142692/81836', '18/142422/81419', '18/142095/81953'];
+    $this->actingAs($this->unlockedMapMember(['doyzland']));
+    $this->get('/maddraxiversum')->assertDontSee('data-inseln-url');
+    foreach ($assets as $asset) {
+        $this->get($base.$asset)->assertForbidden();
+    }
+
+    $this->actingAs($this->unlockedMapMember(['sveedi']));
+    $this->get('/maddraxiversum')->assertSee('data-inseln-url')->assertDontSee('data-world-inseln-url');
+    $this->get($world.'kalter-sund')->assertForbidden();
+    $this->getJson($base.'katalog')->assertOk()->assertJsonCount(74, 'places')
+        ->assertJsonPath('places.0.points.0', [15.5415399, 55.8764031])
+        ->assertJsonPath('places.1.aliases.0', 'Dorf am Palast')
+        ->assertJsonCount(6, 'plates.festungsschnitt')->assertJsonCount(3, 'plates.maennerinsel')
+        ->assertJsonMissingPath('plates.kalter-sund.54')->assertJsonMissingPath('plates.kalter-sund.56')
+        ->assertDontSee('Kobenhachen')->assertDontSee('Doyze Küste');
+    foreach (array_slice($assets, 1) as $asset) {
+        $this->get($base.$asset)->assertOk()->assertHeader('Content-Type', 'image/webp');
+    }
+    $this->get($base.'turmschnitt')->assertNotFound();
+    $this->get($base.'18/142207/81644')->assertNotFound();
+    $this->get('/maddraxiversum/karte/ittalya/millan/inselgruppe')->assertNotFound();
+    $this->actingAs($this->unlockedMapMember(['sveedi', 'doyzland']));
+    $this->getJson($base.'katalog')->assertOk()->assertJsonCount(75, 'places')
+        ->assertJsonMissingPath('plates.kalter-sund.54')->assertJsonPath('plates.kalter-sund.56', [35.31, 85.41]);
+    $this->get($base.'kalter-sund')->assertOk()->assertHeader('Content-Type', 'image/webp');
+
+    $admin = $this->actingMember('Admin');
+    $this->purchaseMaddraxiversumReward($admin);
+    $this->actingAs($admin);
+    $this->get($base.'kalter-sund')->assertForbidden();
+    $this->getJson($world.'katalog')->assertOk()->assertJsonCount(76, 'places')->assertJsonCount(7, 'plates.kalter-sund');
+    $this->get($world.'kalter-sund')->assertOk()->assertHeader('Content-Type', 'image/webp');
+});
+
+test('Dreizehn Inseln allow feedback in six close-ups and cap open water at Z15', function (): void {
+    $fog = new MaddraxiversumFog(['sveedi']);
+    expect(MaddraxiversumAtlas::Inseln->available())->toBeTrue()
+        ->and(MaddraxiversumAtlas::validPosition(55.9214966, 15.4662165, 15, $fog))->toBeTrue()
+        ->and(MaddraxiversumAtlas::validPosition(55.9214966, 15.4662165, 16, $fog))->toBeFalse()
+        ->and(MaddraxiversumAtlas::validPosition(55.8764031, 15.5415399, 16, new MaddraxiversumFog))->toBeFalse()
+        ->and(MaddraxiversumAtlas::validPosition(55.12, 14.78, 13, $fog))->toBeFalse();
+    foreach ([[55.8764031, 15.5415399], [55.8427278, 15.4777065], [55.9729678, 15.4049364],
+        [55.8412941, 15.957734], [56.161111, 15.5875], [55.7508682, 15.1381126]] as [$lat, $lng]) {
+        expect(MaddraxiversumAtlas::validPosition($lat, $lng, 18, $fog))->toBeTrue()
+            ->and(MaddraxiversumAtlas::validPosition($lat, $lng, 19, $fog))->toBeFalse();
+    }
+});
+
 test('Parii shares Fraace access and only admits positions inside the transferred area', function (): void {
     $base = '/maddraxiversum/karte/ittalya/parii/';
     $world = '/maddraxiversum/karte/welt/parii/';
@@ -517,10 +571,10 @@ test('a report preserves the countries unlocked by the sender on every layer ind
         $page = $this->actingAs($recipient)->get('/maddraxiversum'.$query)->assertOk()
             ->assertViewHas('review', $position)->assertSee('Upsalaa')->assertDontSee('Züri')->assertDontSee('Beelinn')
             ->assertDontSee('data-country-offers')->assertDontSee('data-world-tile-url')->assertDontSee('data-map-feedback');
-        $tile = $this->get('/maddraxiversum/karte/ittalya/12/2225/1275'.$query)->assertOk();
+        $tile = $this->get('/maddraxiversum/karte/ittalya/12/2224/1277'.$query)->assertOk();
         $labels = $this->getJson(route('maddraxiversum.labels', 'ittalya').$query)->assertOk();
         $journeys = $this->getJson(route('maddraxiversum.journeys', 'ittalya').$query)->assertOk();
-        expect(imagecolorat(imagecreatefromstring($tile->streamedContent()), 251, 47))->not->toBe(0)
+        expect(imagecolorat(imagecreatefromstring($tile->streamedContent()), 212, 250))->not->toBe(0)
             ->and(array_column($labels->json('levels.10'), 'name'))->toContain('Dreizehn Inseln')->not->toContain('Sylt')->not->toContain('Suizza')
             ->and(array_column($journeys->json('books'), 'number'))->toContain(24)->not->toContain(8)->not->toContain(9);
         if ($recipient === $admin) {
@@ -619,14 +673,14 @@ test('each mapped place has one marker and safe label positions at every detail 
     $fog = new MaddraxiversumFog(array_keys(MaddraxiversumAccess::COUNTRIES));
     $service = new MaddraxiversumPlaces($fog);
     $places = collect($service->catalog(true));
-    expect($places)->toHaveCount(270)
-        ->and($places->where('visibleWithFog', true))->toHaveCount(230)
-        ->and($places->unique('name'))->toHaveCount(270)
+    expect($places)->toHaveCount(271)
+        ->and($places->where('visibleWithFog', true))->toHaveCount(231)
+        ->and($places->unique('name'))->toHaveCount(271)
         ->and($places->countBy('type')->all())->toMatchArray([
-            'city' => 120, 'ruin' => 67, 'history' => 15, 'site' => 7, 'water' => 3, 'cave' => 1, 'bunker' => 31, 'tech' => 1,
+            'city' => 121, 'ruin' => 67, 'history' => 15, 'site' => 7, 'water' => 3, 'cave' => 1, 'bunker' => 31, 'tech' => 1,
             'hydrit' => 14, 'abandoned' => 3, 'station' => 8,
         ])
-        ->and($places->countBy('minZoom')->all())->toMatchArray([6 => 2, 7 => 50, 8 => 67, 9 => 46, 10 => 49, 11 => 12, 12 => 44])
+        ->and($places->countBy('minZoom')->all())->toMatchArray([6 => 2, 7 => 50, 8 => 67, 9 => 46, 10 => 50, 11 => 12, 12 => 44])
         ->and($places->firstWhere('name', 'Neu-Drytor'))->toMatchArray(['type' => 'hydrit', 'lat' => 25.04375, 'lon' => -45.71458])
         ->and($places->firstWhere('name', 'En’jak'))->toMatchArray(['type' => 'station', 'minZoom' => 9])
         ->and($places->firstWhere('name', 'Amerdaam'))->toMatchArray(['type' => 'water'])
@@ -637,7 +691,9 @@ test('each mapped place has one marker and safe label positions at every detail 
         ->and($places->firstWhere('name', 'Kalskroona')['nearby'])->toBe(['Erdhütte des Feuerrohrpriesters'])
         ->and($places->firstWhere('name', 'Erdhütte des Feuerrohrpriesters')['layouts'][12])
         ->toMatchArray(['height' => 63, 'wrapAfter' => 2])->not->toHaveKey('offset')
-        ->and($places->firstWhere('name', 'Dorf an der Landzunge'))->toMatchArray(['lat' => 55.954, 'lon' => 15.6175, 'minZoom' => 11])
+        ->and($places->firstWhere('name', 'Königsfestung'))->toMatchArray(['minZoom' => 10, 'detailTarget' => 'inselnBurg'])
+        ->and($places->firstWhere('name', 'Hauptsiedlung'))->toMatchArray(['aliases' => ['Dorf am Palast'], 'detailTarget' => 'inselnDorf'])
+        ->and($places->firstWhere('name', 'Dorf an der Landzunge'))->toMatchArray(['lat' => 55.7659538, 'lon' => 15.9602873, 'minZoom' => 11])
         ->and($places->firstWhere('name', 'Befestigte Hauptsiedlung'))->toMatchArray(['category' => 'Siedlung', 'minZoom' => 12])
         ->and(data_get($places->firstWhere('name', 'Bunker Kopenhagen'), 'layouts.12.offset'))->toBe([68, 60])
         ->and($places->firstWhere('name', 'Züri')['minZoom'])->toBe(7)
@@ -800,8 +856,8 @@ test('all six detail levels return the right 256 pixel crop under the fog', func
         $tile = imagecreatefromstring($response->streamedContent());
         $block = imagecreatefromwebp(resource_path("maps/maddraxiversum/{$region}/{$z}/".intdiv($x, 4).'/'.intdiv($y, 4).'.webp'));
         $pixel = imagecolorat($tile, $u, $v);
-        // Jamaika, Eluu und die französische Seite des Kleinen Meers.
-        if (in_array([$z, $x], [[12, 1174], [12, 2228], [12, 2122]], true)) {
+        // Jamaika und die französische Seite des Kleinen Meers.
+        if (in_array([$z, $x], [[12, 1174], [12, 2122]], true)) {
             expect($pixel)->toBe(0);
 
             continue;
@@ -914,8 +970,8 @@ test('all six detail levels return the right 256 pixel crop under the fog', func
         [7, 69, 39, 138, 193], [8, 139, 79, 21, 130], [9, 278, 159, 43, 5],
         [10, 556, 318, 86, 11], [11, 1112, 636, 172, 23], [12, 2225, 1272, 89, 46],
         [12, 2258, 983, 218, 97], [12, 2184, 1239, 1, 245], [12, 2248, 1192, 13, 193],
-        [12, 2225, 1271, 166, 165], [12, 2225, 1275, 251, 47], [12, 2225, 1276, 177, 103],
-        [12, 2224, 1274, 245, 83], [12, 2228, 1277, 7, 112],
+        [12, 2225, 1271, 166, 165], [12, 2224, 1277, 212, 250], [12, 2224, 1278, 26, 169],
+        [12, 2229, 1280, 151, 54], [12, 2220, 1280, 60, 133],
     ]],
     'Neu-Drytor, Kolay, Gomex-See und Jamaika' => ['alanta', [
         [7, 47, 54, 190, 204], [8, 95, 109, 125, 152], [9, 190, 219, 251, 48],
@@ -1120,7 +1176,7 @@ test('fog omits unlocated novels and keeps the crossing of the date line out of 
         ->and(collect($more->json('books'))->whereIn('cycle', [3, 4])->pluck('number')->all())
         ->toBe([58, 59, 63, 74, 93, 95, 97, 98, 99]);
     $map = $this->get('/maddraxiversum')->assertOk()->assertDontSee('data-country-offers')->assertDontSee('data-country-dialog');
-    expect($map->viewData('places'))->toHaveCount(230)->and($map->viewData('offers'))->toBe([]);
+    expect($map->viewData('places'))->toHaveCount(231)->and($map->viewData('offers'))->toBe([]);
     $bering = [];
     foreach (collect($response->json('legs'))->where('cycle', 3) as $leg) {
         expect($leg)->not->toHaveKey('book');
@@ -1341,7 +1397,7 @@ test('labels with fog must fit completely including their margins', function ():
         ->and(array_column($levels[6], 'name'))->toContain('Beljeq', 'Suizza', 'Ärmelkanal', 'Apenninen', 'Vesuv', 'Lorly')
         ->and(array_column($levels[7], 'name'))->toContain('Saadina', 'Zilija', 'Vesuv', 'Doyzland', 'Beljeq', 'Nordsee', 'Kalter Sund', 'Ruupod', 'Midmeer', 'Aadrya')->not->toContain('Ostsee')
         ->and(array_column($levels[7], 'name'))->toContain('Gomex-See', 'Karibik')->not->toContain('Jamaika')
-        ->and(array_column($levels[12], 'name'))->toContain('Kalter Sund', 'Königinneninsel', 'Keloid Island')
+        ->and(array_column($levels[12], 'name'))->toContain('Kalter Sund', 'Königinneninsel', 'Lou’fer-Rin’go', 'Keloid Island')
         ->not->toContain('Eluu-Insel', 'Doggarland')
         ->and(array_column($levels[7], 'name'))->toContain('Fraace', 'Ärmelkanal', 'Alanta-See', 'Zentralmassiv', 'Vogesen')
         ->and($response->json('levels.8.*.name'))->toContain('Beljeq', 'Fraace')
@@ -1518,7 +1574,7 @@ test('a strip of fog inside a label blocks it even if the centre and all four co
 test('the fog reveals the mapped regions and covers the surrounding map at every native zoom', function (): void {
     $this->actingAs($this->unlockedMapMember());
     // Je Kachel vollständig sichtbare, verdeckte und geglättete Küstenpixel.
-    // 6/34/19 enthält je einen Punkt auf allen dreizehn Schären sowie auf Eluu.
+    // Die Dreizehn Inseln und Lou’fer-Rin’go liegen auf 6/34/19 und 6/34/20.
     // Die Männerinsel, Shetland und die Meeresengen vor Britana sind offen.
     // An den Küsten des Kalten Sunds zählen anteilig verdeckte Pixel als Übergang.
     foreach ([
@@ -1576,7 +1632,7 @@ test('the fog reveals the mapped regions and covers the surrounding map at every
         ['6/37/18', [], [[15, 15]], [[96, 152]]],
         ['6/32/19', [[163, 163]], [], [[254, 15]]],
         ['6/33/19', [[136, 142], [169, 80]], [[15, 15]], []],
-        ['6/34/19', [[32, 95], [197, 224], [200, 233], [9, 156], [245, 179], [148, 44], [197, 233], [203, 232], [208, 233], [190, 231], [195, 228], [206, 231], [189, 234], [193, 236], [206, 236], [194, 238], [199, 239], [203, 239]], [], [[62, 234], [71, 248], [17, 90], [198, 228], [208, 245]]],
+        ['6/34/19', [[32, 95], [197, 224], [9, 156], [245, 179], [148, 44], [191, 244], [202, 242], [209, 240], [206, 246], [214, 252], [204, 254], [221, 254], [199, 233], [199, 236], [180, 250], [176, 242]], [], [[62, 234], [71, 248], [17, 90]]],
         ['6/35/19', [[68, 169], [71, 113]], [[252, 36]], [[187, 208]]],
         ['6/36/19', [[47, 98]], [[0, 94]], []],
         ['6/35/20', [[111, 111]], [], [[0, 95]]],
@@ -1595,7 +1651,7 @@ test('the fog reveals the mapped regions and covers the surrounding map at every
         ['6/33/22', [[192, 216], [132, 105], [109, 138], [161, 86], [58, 63], [96, 23]], [[226, 128]], []],
         ['6/33/23', [[208, 48], [153, 169], [13, 124], [128, 128]], [], []],
         ['6/33/24', [[158, 104], [72, 184]], [], []],
-        ['6/34/20', [[98, 253], [83, 116], [81, 255], [79, 14], [71, 15], [166, 51]], [[37, 10], [60, 8], [24, 17], [192, 150]], []],
+        ['6/34/20', [[98, 253], [83, 116], [81, 255], [79, 14], [71, 15], [166, 51], [188, 1], [198, 2], [176, 3]], [[37, 10], [60, 8], [24, 17], [192, 150]], []],
         ['6/34/21', [[113, 105], [51, 84], [81, 0]], [[143, 172]], []],
         ['6/34/22', [[48, 200], [14, 53]], [[160, 88]], []],
         ['6/34/23', [[56, 201], [184, 72]], [], []],

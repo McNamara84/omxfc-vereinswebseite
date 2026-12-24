@@ -65,6 +65,12 @@
             <button aria-label="Kartenquellen schließen"><x-mary-icon name="o-x-mark" /></button>
         </header>
         <h3>Karte und Inhalte</h3>
+        @if ($inseln)
+            <p>Dreizehn Inseln · KI-gestützte Illustration nach MX 24, 273, 275, 367, 645, 656, 657 und HC 24.
+                Umrisse, Stollen und Einstiege sind angenähert. Für Ende 2556 nehmen wir an, dass Owaana weiter regiert,
+                die Burg unbeschädigt ist, alle dreizehn Inseln bewohnt sind, das Wasser hoch geblieben ist und
+                der Gletscher sowie eine erneuerte Hängebrücke den Weg nach Waarli prägen.</p>
+        @endif
         @if ($parii)
             <p>Parii aus der Taratzen-Welt · KI-gestützte Rekonstruktion für Ende 2556 nach MX 518, 528 und 546.
                 Der Dornenwall liegt 25 km vom Eiffelturm entfernt. Bewuchs, Lage der Durchbrüche,

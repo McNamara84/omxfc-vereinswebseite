@@ -74,9 +74,10 @@ function reserve(point, label, size, occupied, margin, routes) {
 
 // Landschaften ohne Ortszeichen sind über ihren Namen erreichbar. Der Sprung
 // verwendet wie die Marker die gerade sichtbare Kopie der Weltkarte.
-function bindScene(marker, button, { name, focus, scene }, map, fog) {
+function bindScene(marker, button, { name, focus, scene, detailTarget }, map, fog) {
     const zoomToScene = () => {
         map.getContainer().focus({ preventScroll: true });
+        if (detailTarget && map.listens('atlasjump')) return map.fire('atlasjump', { name: detailTarget, focus });
         map.setView([focus.lat, mapLongitude(focus.lon, map.getCenter().lng, fog)], focus.zoom);
     };
     L.DomEvent.disableClickPropagation(button);

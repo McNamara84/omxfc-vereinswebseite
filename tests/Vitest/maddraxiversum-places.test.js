@@ -542,7 +542,7 @@ it('keeps the name of the Gustaavs-Bunker on screen after following the link fro
 });
 
 it('keeps the two settlements on the southern island distinct when toggling labels', async () => {
-    map.setView([55.992, 15.625], 11);
+    map.setView([55.8036, 15.96], 11);
     mount();
     pin('Dorf an der Landzunge').click();
     expect(pin('Befestigte Hauptsiedlung')).toBeNull();

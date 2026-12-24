@@ -4,8 +4,9 @@ import coellen from '../maps/maddraxiversum/coellen/bounds.json';
 import bryssels from '../maps/maddraxiversum/bryssels/bounds.json';
 import landan from '../maps/maddraxiversum/landan/bounds.json';
 import parii from '../maps/maddraxiversum/parii/bounds.json';
+import inseln from '../maps/maddraxiversum/inseln/bounds.json';
 
-export const grids = { millan, zueri, coellen, bryssels, landan, parii };
+export const grids = { millan, zueri, coellen, bryssels, landan, parii, inseln };
 
 export function atlasUrl(root, city, fog) {
     if (!city) return null;
@@ -49,25 +50,31 @@ export function clipCenter(map, point, zoom, grid) {
     return map.unproject(start.add(delta.multiplyBy(low)), zoom);
 }
 
-export function positionZoom({ lat, lng }, zoom, grid) {
-    if (!grid) return Math.max(...Object.values(grids).map(g => positionZoom({ lat, lng }, zoom, g)));
-    if (zoom <= worldMax) return zoom;
-    if (grid.circle && !inCircle({ lat, lng }, grid.circle)) return worldMax;
-    if (Math.abs(lat) < 85) {
-        for (const [bounds, max] of [[grid.city, grid.max], [grid.country, grid.countryMax]]) {
-            const [z, x, y, endX, endY] = bounds;
-            const column = (lng + 180) / 360 * 2 ** z;
-            const row = (1 - Math.asinh(Math.tan(lat * Math.PI / 180)) / Math.PI) * 2 ** (z - 1);
-            if (column >= x && column <= endX && row >= y && row <= endY) return Math.min(max, zoom);
-        }
-    }
-    return worldMax;
+function inside({ lat, lng }, [z, x, y, endX, endY]) {
+    const column = (lng + 180) / 360 * 2 ** z;
+    const row = (1 - Math.asinh(Math.tan(lat * Math.PI / 180)) / Math.PI) * 2 ** (z - 1);
+    return column >= x && column <= endX && row >= y && row <= endY;
 }
 
-export function cameraLimits(zoom, size, grid = millan) {
+export function detailArea(point, grid) {
+    return Object.keys(grid.areas).find(key => inside(point, grid.areas[key]));
+}
+
+export function positionZoom(point, zoom, grid) {
+    if (!grid) return Math.max(...Object.values(grids).map(g => positionZoom(point, zoom, g)));
+    if (zoom <= worldMax) return zoom;
+    if (Math.abs(point.lat) >= 85 || (grid.circle && !inCircle(point, grid.circle))) return worldMax;
+    if (grid.areas ? detailArea(point, grid) : inside(point, grid.city)) return Math.min(grid.max, zoom);
+    return inside(point, grid.country) ? Math.min(grid.countryMax, zoom) : worldMax;
+}
+
+export function cameraLimits(zoom, size, grid = millan, focus) {
     if (zoom <= worldMax || zoom > detailMax) return null;
     const [left, top, right, bottom] = pixels(grid.overview, zoom);
-    const [x0, y0, x1, y1] = pixels(zoom <= grid.countryMax ? grid.country : grid.city, zoom);
+    const area = zoom <= grid.countryMax ? grid.country
+        : grid.areas && focus ? grid.areas[detailArea(focus, grid)] : grid.city;
+    if (!area) return null;
+    const [x0, y0, x1, y1] = pixels(area, zoom);
     // Keep an extra pixel for Leaflet's integer pixel origin on odd viewports.
     const dx = Math.ceil(size.x / 2) + 17;
     const dy = Math.ceil(size.y / 2) + 17;
@@ -78,9 +85,9 @@ export function cameraLimits(zoom, size, grid = millan) {
     return west <= east && north <= south ? { west, north, east, south } : null;
 }
 
-export function camera(map, point, requested, direction = 1, grid = millan) {
+export function camera(map, point, requested, direction = 1, grid = millan, focus = point) {
     for (let zoom = requested; zoom > worldMax && zoom <= detailMax; zoom += direction) {
-        const c = cameraLimits(zoom, map.getSize(), grid);
+        const c = cameraLimits(zoom, map.getSize(), grid, focus);
         if (!c) continue;
         if (zoom > requested && positionZoom(point, zoom, grid) < zoom) return null;
         const { x, y } = map.project(point, zoom);

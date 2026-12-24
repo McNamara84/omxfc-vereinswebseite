@@ -415,12 +415,12 @@ Route::middleware(['auth', 'verified', 'redirect.if.anwaerter'])->group(function
             ->whereIn('layer', ['ittalya', 'welt'])
             ->name('maddraxiversum.journeys');
         Route::get('/maddraxiversum/karte/{layer}/{atlas}/{asset}', 'atlas')
-            ->whereIn('atlas', ['millan', 'zueri', 'coellen', 'bryssels', 'landan', 'parii'])
+            ->whereIn('atlas', ['millan', 'zueri', 'coellen', 'bryssels', 'landan', 'parii', 'inseln'])
             ->whereIn('layer', ['ittalya', 'welt'])
-            ->whereIn('asset', ['katalog', 'uebersicht', 'panorama', 'gruft', 'see', 'vorschau', 'saal', 'ring', 'kugeln', 'kugeln-2516', 'beljeq', 'umland', 'bunker', 'dornenwall', 'turmschnitt', 'palastschnitt'])
+            ->whereIn('asset', ['katalog', 'uebersicht', 'panorama', 'gruft', 'see', 'vorschau', 'saal', 'ring', 'kugeln', 'kugeln-2516', 'beljeq', 'umland', 'bunker', 'dornenwall', 'turmschnitt', 'palastschnitt', 'inselgruppe', 'festungsschnitt', 'kalter-sund', 'maennerinsel'])
             ->name('maddraxiversum.atlas');
         Route::get('/maddraxiversum/karte/{layer}/{atlas}/{z}/{x}/{y}', 'atlasTile')
-            ->whereIn('atlas', ['millan', 'zueri', 'coellen', 'bryssels', 'landan', 'parii'])
+            ->whereIn('atlas', ['millan', 'zueri', 'coellen', 'bryssels', 'landan', 'parii', 'inseln'])
             ->whereIn('layer', ['ittalya', 'welt'])
             ->where(['z' => '[0-9]{2}', 'x' => '[0-9]{1,6}', 'y' => '[0-9]{1,6}'])
             ->name('maddraxiversum.atlas-tile');

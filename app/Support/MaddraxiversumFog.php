@@ -46,14 +46,20 @@ final readonly class MaddraxiversumFog
     /** @var array<int, array<string, list<array{float, float, float, float}>>> */
     private array $projectedEdges;
 
+    public static function maskPath(string $region): string
+    {
+        $prefix = in_array($region, ['sveedi', 'thul-izela', 'new-york', 'new-jersey', 'sylvaania', 'district-of-columbia'], true) ? 'fog/' : '';
+
+        return resource_path("maps/maddraxiversum/{$prefix}{$region}.json");
+    }
+
     /** @return array<string, string> */
     private function sources(): array
     {
         if (! isset($this->sources)) {
             $files = [];
             foreach (['ittalya', ...$this->countries, ...self::SEAS] as $region) {
-                $name = in_array($region, ['sveedi', 'thul-izela', 'new-york', 'new-jersey', 'sylvaania', 'district-of-columbia'], true) ? "fog/{$region}" : $region;
-                $files[$region] = File::get(resource_path("maps/maddraxiversum/{$name}.json"));
+                $files[$region] = File::get(self::maskPath($region));
             }
             $this->sources = $files;
         }

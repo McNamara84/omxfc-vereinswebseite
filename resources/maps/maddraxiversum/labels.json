@@ -470,7 +470,7 @@
             {"lat": 65.04433, "lon": 17.90771},
             {"lat": 67.43701, "lon": 20.78613}
         ]},
-        {"name": "Dreizehn Inseln", "region": "sveedi", "kind": "island", "lat": 55.78275, "lon": 15.69946, "width": 171, "size": 23},
+        {"name": "Dreizehn Inseln", "region": "sveedi", "kind": "island", "lat": 55.9214966, "lon": 15.4662165, "width": 171, "size": 23, "focus": {"lat": 55.8764031, "lon": 15.5415399, "zoom": 13}, "detailTarget": "inseln"},
         {"name": "Männerinsel", "region": "sea", "kind": "island", "lat": 55.12413, "lon": 14.97582, "width": 138, "size": 23, "scene": {"title": "Die Insel der Lauscher", "body": "Zwischen Doyzland und den Dreizehn Inseln liegt die Männerinsel. Das Meer verschlang Teile von Gudhjem und etwa die Hälfte der Häuser von Rønne.", "source": "MX 656", "url": "https://de.maddraxikon.com/index.php?title=M%C3%A4nnerinsel&oldid=124354"}, "focus": {"lat": 55.102, "lon": 14.703, "zoom": 12}},
         {"name": "Azoren", "region": "world", "kind": "island", "lat": 39.19794, "lon": -27.64329, "width": 81, "size": 23},
         {"name": "São Miguel", "region": "world", "kind": "island", "lat": 37.51816, "lon": -25.43504, "width": 120, "size": 23},
@@ -635,7 +635,7 @@
         {"name": "Kanaren", "region": "world", "kind": "island", "lat": 28.77645, "lon": -15.91311, "width": 95, "size": 23},
         {"name": "Orkney-Inseln", "region": "world", "kind": "island", "lat": 59.07, "lon": -3.04, "width": 155, "size": 23},
         {"name": "Skagerrak", "kind": "sea", "lat": 57.77283, "lon": 8.54551, "width": 116, "size": 27},
-        {"name": "Dreizehn Inseln", "region": "sveedi", "kind": "island", "lat": 55.92151, "lon": 15.75989, "width": 171, "size": 23},
+        {"name": "Dreizehn Inseln", "region": "sveedi", "kind": "island", "lat": 55.9214966, "lon": 15.4662165, "width": 171, "size": 23, "focus": {"lat": 55.8764031, "lon": 15.5415399, "zoom": 13}, "detailTarget": "inseln"},
         {"name": "Kattegat", "kind": "sea", "lat": 57.02578, "lon": 10.83252, "width": 109, "size": 27},
         {"name": "Männerinsel", "region": "sea", "kind": "island", "lat": 55.015, "lon": 14.975, "width": 138, "size": 23, "scene": {"title": "Die Insel der Lauscher", "body": "Zwischen Doyzland und den Dreizehn Inseln liegt die Männerinsel. Das Meer verschlang Teile von Gudhjem und etwa die Hälfte der Häuser von Rønne.", "source": "MX 656", "url": "https://de.maddraxikon.com/index.php?title=M%C3%A4nnerinsel&oldid=124354"}, "focus": {"lat": 55.102, "lon": 14.703, "zoom": 12}},
         {"name": "Jamaika", "region": "world", "kind": "island", "lat": 18.3109, "lon": -77.26249, "width": 91, "size": 23},
@@ -774,7 +774,7 @@
         {"name": "Sveedi", "region": "sveedi", "kind": "country", "lat": 59.60804, "lon": 17.27051, "width": 103, "size": 23, "uppercase": true, "spacing": 3, "alternatives": [
             {"lat": 56.42757, "lon": 15.08698}
         ]},
-        {"name": "Dreizehn Inseln", "region": "sveedi", "kind": "island", "lat": 55.91227, "lon": 15.6308, "width": 171, "size": 23},
+        {"name": "Dreizehn Inseln", "region": "sveedi", "kind": "island", "lat": 55.9214966, "lon": 15.4662165, "width": 171, "size": 23, "focus": {"lat": 55.8764031, "lon": 15.5415399, "zoom": 13}, "detailTarget": "inseln"},
         {"name": "Kattegat", "kind": "sea", "lat": 57.3695, "lon": 10.9259, "width": 109, "size": 27},
         {"name": "Ilha de Maracá", "region": "world", "kind": "island", "lat": 2.07884, "lon": -50.41317, "width": 160, "size": 23},
         {"name": "Brasiil", "region": "world", "kind": "country", "lat": 1.32387, "lon": -51.30581, "width": 111, "size": 23, "uppercase": true, "spacing": 3},
@@ -908,18 +908,18 @@
         {"name": "Sveedi", "region": "sveedi", "kind": "country", "lat": 55.93901, "lon": 13.09537, "width": 103, "size": 23, "uppercase": true, "spacing": 3, "alternatives": [
             {"lat": 56.26013, "lon": 15.28198}
         ]},
-        {"name": "Dreizehn Inseln", "region": "sveedi", "kind": "island", "lat": 55.97918, "lon": 15.47424, "width": 171, "size": 23},
+        {"name": "Dreizehn Inseln", "region": "sveedi", "kind": "island", "lat": 55.9214966, "lon": 15.4662165, "width": 171, "size": 23, "focus": {"lat": 55.8764031, "lon": 15.5415399, "zoom": 13}, "detailTarget": "inseln"},
         {"name": "Kattegat", "kind": "sea", "lat": 57.56226, "lon": 11.3887, "width": 109, "size": 27},
         {"name": "Männerinsel", "region": "sea", "kind": "island", "lat": 55.13529, "lon": 14.93077, "width": 138, "size": 23, "scene": {"title": "Die Insel der Lauscher", "body": "Zwischen Doyzland und den Dreizehn Inseln liegt die Männerinsel. Das Meer verschlang Teile von Gudhjem und etwa die Hälfte der Häuser von Rønne.", "source": "MX 656", "url": "https://de.maddraxikon.com/index.php?title=M%C3%A4nnerinsel&oldid=124354"}, "focus": {"lat": 55.102, "lon": 14.703, "zoom": 12}},
         {"name": "Zeeland", "region": "world", "kind": "island", "lat": 55.81267, "lon": 12.17527, "width": 88, "size": 23},
         {"name": "Öresund", "kind": "sea", "lat": 55.80649, "lon": 12.65454, "width": 99, "size": 27},
-        {"name": "Eluu-Insel", "region": "world", "kind": "island", "lat": 55.88224, "lon": 15.83817, "width": 113, "size": 23},
+        {"name": "Lou’fer-Rin’go", "region": "sveedi", "kind": "island", "lat": 55.7508682, "lon": 15.1381126, "width": 169, "size": 23, "focus": {"lat": 55.7508682, "lon": 15.1381126, "zoom": 16}, "detailTarget": "inselnFels"},
         {"name": "São Miguel", "region": "world", "kind": "island", "lat": 37.77674, "lon": -25.51236, "width": 120, "size": 23},
         {"name": "Picoo", "region": "world", "kind": "island", "lat": 38.49463, "lon": -28.31147, "width": 64, "size": 23},
         {"name": "Faial", "region": "world", "kind": "island", "lat": 38.58593, "lon": -28.72483, "width": 56, "size": 23},
         {"name": "Brasiil", "region": "world", "kind": "country", "lat": 0.41197, "lon": -51.25713, "width": 111, "size": 23, "uppercase": true, "spacing": 3},
         {"name": "Sylt", "region": "doyzland", "kind": "island", "lat": 54.9129, "lon": 8.33743, "width": 44, "size": 23},
-        {"name": "Eisiger Sund", "region": "sveedi", "kind": "sea", "lat": 56.10958, "lon": 15.78461, "width": 145, "size": 27}
+        {"name": "Eisiger Sund", "region": "sveedi", "kind": "sea", "lat": 56.0122401, "lon": 15.7151669, "width": 145, "size": 27}
     ],
     "11": [
         {"name": "Aadrya", "region": "sea", "kind": "sea", "lat": 42.157147, "lon": 16.910529, "width": 93, "size": 24, "angle": 28, "focus": {"lat": 42.11081, "lon": 16.995673, "zoom": 12}, "scene": {"title": "Die Aadrya", "body": "Die Aadrya reicht im Norden bis Triest. Weiter südlich fällt ihr Grund steil ab. Hier liegt Rymaris rund 500 Meter unter der Oberfläche.", "source": "HC 14", "url": "https://de.maddraxikon.com/index.php?title=Midmeer&oldid=124524"}},
@@ -1030,13 +1030,11 @@
         ]},
         {"name": "Zeeland", "region": "world", "kind": "island", "lat": 55.64663, "lon": 11.9086, "width": 88, "size": 23},
         {"name": "Öresund", "kind": "sea", "lat": 55.62422, "lon": 12.69419, "width": 99, "size": 27},
-        {"name": "Eluu-Insel", "region": "world", "kind": "island", "lat": 55.91689, "lon": 15.81863, "width": 113, "size": 23},
-        {"name": "Königinneninsel", "region": "sveedi", "kind": "island", "lat": 56.03369, "lon": 15.55595, "width": 178, "size": 23, "alternatives": [
-            {"lat": 56.06764, "lon": 15.54065}
-        ]},
-        {"name": "Astrid-Insel", "region": "sveedi", "kind": "island", "lat": 56.07165, "lon": 15.72899, "width": 129, "size": 23},
-        {"name": "Eselinsel", "region": "sveedi", "kind": "island", "lat": 56.05747, "lon": 15.826, "width": 98, "size": 23},
-        {"name": "Eisiger Sund", "region": "sveedi", "kind": "sea", "lat": 56.10192, "lon": 15.691, "width": 145, "size": 27},
+        {"name": "Lou’fer-Rin’go", "region": "sveedi", "kind": "island", "lat": 55.7508682, "lon": 15.1381126, "width": 169, "size": 23, "focus": {"lat": 55.7508682, "lon": 15.1381126, "zoom": 16}, "detailTarget": "inselnFels"},
+        {"name": "Königinneninsel", "region": "sveedi", "kind": "island", "lat": 55.9214966, "lon": 15.4662165, "width": 178, "size": 23},
+        {"name": "Astrid-Insel", "region": "sveedi", "kind": "island", "lat": 55.9501002, "lon": 15.6998469, "width": 129, "size": 23},
+        {"name": "Eselinsel", "region": "sveedi", "kind": "island", "lat": 55.9743966, "lon": 15.8453871, "width": 98, "size": 23},
+        {"name": "Eisiger Sund", "region": "sveedi", "kind": "sea", "lat": 56.0122401, "lon": 15.7151669, "width": 145, "size": 27},
         {"name": "Groland", "region": "world", "kind": "country", "lat": 62.04751, "lon": -49.51207, "width": 139, "size": 23, "uppercase": true, "spacing": 3},
         {"name": "Keloid Island", "region": "sea", "kind": "island", "lat": 38.939, "lon": -74.141, "width": 142, "size": 23},
         {"name": "Blutnadel", "region": "world", "kind": "island", "lat": 54.19827, "lon": 7.88549, "width": 107, "size": 23},
@@ -1260,15 +1258,11 @@
             {"lat": 55.62567, "lon": 12.87598},
             {"lat": 55.70067, "lon": 12.68097}
         ]},
-        {"name": "Eluu-Insel", "region": "world", "kind": "island", "lat": 55.88783, "lon": 15.82718, "width": 113, "size": 23, "alternatives": [
-            {"lat": 55.92039, "lon": 15.82584}
-        ]},
-        {"name": "Königinneninsel", "region": "sveedi", "kind": "island", "lat": 56.0636, "lon": 15.59182, "width": 178, "size": 23},
-        {"name": "Astrid-Insel", "region": "sveedi", "kind": "island", "lat": 56.06859, "lon": 15.71491, "width": 129, "size": 23},
-        {"name": "Eselinsel", "region": "sveedi", "kind": "island", "lat": 56.05114, "lon": 15.83782, "width": 98, "size": 23},
-        {"name": "Eisiger Sund", "region": "sveedi", "kind": "sea", "lat": 56.09579, "lon": 15.65449, "width": 145, "size": 27, "alternatives": [
-            {"lat": 56.11379, "lon": 15.66376}
-        ]},
+        {"name": "Lou’fer-Rin’go", "region": "sveedi", "kind": "island", "lat": 55.7508682, "lon": 15.1381126, "width": 169, "size": 23, "focus": {"lat": 55.7508682, "lon": 15.1381126, "zoom": 16}, "detailTarget": "inselnFels"},
+        {"name": "Königinneninsel", "region": "sveedi", "kind": "island", "lat": 55.9214966, "lon": 15.4662165, "width": 178, "size": 23},
+        {"name": "Astrid-Insel", "region": "sveedi", "kind": "island", "lat": 55.9501002, "lon": 15.6998469, "width": 129, "size": 23},
+        {"name": "Eselinsel", "region": "sveedi", "kind": "island", "lat": 55.9743966, "lon": 15.8453871, "width": 98, "size": 23},
+        {"name": "Eisiger Sund", "region": "sveedi", "kind": "sea", "lat": 56.0122401, "lon": 15.7151669, "width": 145, "size": 27},
         {"name": "Eirii", "region": "world", "kind": "country", "lat": 51.84502, "lon": -8.3885, "width": 68, "size": 23, "uppercase": true, "spacing": 3},
         {"name": "Faunland", "region": "world", "kind": "country", "lat": 47.135, "lon": -52.829, "width": 155, "size": 23, "uppercase": true, "spacing": 3},
         {"name": "Picoo", "region": "world", "kind": "island", "lat": 38.50241, "lon": -28.31148, "width": 64, "size": 23},
