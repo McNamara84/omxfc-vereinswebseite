@@ -11,6 +11,7 @@ use App\Models\Reward;
 use App\Models\RewardPurchase;
 use App\Models\Team;
 use App\Models\UserPoint;
+use App\Services\MaddraxiversumAccess;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Livewire\Livewire;
 use Tests\Concerns\CreatesUserWithRole;
@@ -152,6 +153,49 @@ test('belohnungen shows prominent review special offer', function (): void {
     $this->actingMember();
     ReviewBaxxSpecialOffer::create(['points' => 2, 'every_count' => 1, 'ends_at' => now()->addDay(), 'is_active' => true]);
     $this->get('/belohnungen')->assertOk()->assertSee('Sonderaktion')->assertSee('2 Baxx pro Rezension');
+});
+
+test('wallet history stays empty when the members team is unavailable', function (): void {
+    $this->actingMemberWithPoints(15);
+    Team::membersTeam()->update(['name' => 'Ehemaliges Mitgliederteam']);
+
+    Livewire::test(BelohnungenIndex::class)
+        ->set('showHistory', true)
+        ->assertSee('Das Mitglieder-Team ist derzeit nicht verfügbar.')
+        ->assertSee('Noch keine Buchungen.')
+        ->assertDontSee('+15');
+});
+
+test('reward filters track purchases within the selected category', function (): void {
+    $this->actingMemberWithPoints(15);
+    $first = Reward::factory()->create(['category' => 'Lesen', 'title' => 'Lesearchiv', 'cost_baxx' => 10]);
+    Reward::factory()->create(['category' => 'Lesen', 'title' => 'Leseliste', 'cost_baxx' => 5]);
+    Reward::factory()->create(['category' => 'Medien', 'title' => 'Medienübersicht']);
+
+    Livewire::test(BelohnungenIndex::class)
+        ->set('categoryFilter', 'Lesen')
+        ->set('filter', 'nicht_freigeschaltet')
+        ->assertSee('Lesearchiv')->assertSee('Leseliste')->assertDontSee('Medienübersicht')
+        ->call('purchase', $first->id, 10)
+        ->assertDontSee('Lesearchiv')->assertSee('Leseliste')
+        ->set('filter', 'freigeschaltet')
+        ->assertSee('Lesearchiv')->assertDontSee('Leseliste')
+        ->set('filter', 'alle')
+        ->assertSee('Lesearchiv')->assertSee('Leseliste')->assertDontSee('Medienübersicht');
+});
+
+test('unconfirmed map purchases leave the wallet and navigation unchanged', function (): void {
+    $user = $this->actingMemberWithPoints(150);
+    $map = Reward::where('slug', MaddraxiversumAccess::BASE)->sole();
+
+    Livewire::test(BelohnungenIndex::class)
+        ->set('showHistory', true)
+        ->call('purchase', $map->id)
+        ->assertDispatched('toast', type: 'error', title: 'Fehler', description: 'Bitte bestätige zuerst den angezeigten Preis.')
+        ->assertNotDispatched('refresh-navigation-menu')
+        ->assertSee('150 Baxx verfügbar')->assertSee('+150');
+
+    $this->assertDatabaseMissing('reward_purchases', ['user_id' => $user->id, 'reward_id' => $map->id]);
 });
 
 test('the wallet shows its own credits, purchases and refunds and refreshes the header after a purchase', function (): void {
