@@ -30,7 +30,7 @@
                     </div>
                 @endif
 
-                <div class="overflow-x-auto">
+                <div class="overflow-x-auto" role="region" aria-label="Arbeitsgruppen" tabindex="0">
                 <table class="table table-zebra">
                     <thead class="text-base-content">
                         <tr>
@@ -49,6 +49,9 @@
                             <td>{{ $ag->email ?? '-' }}</td>
                             <td>{{ $ag->meeting_schedule ?? '-' }}</td>
                             <td>
+                                @can('view', $ag)
+                                    <a class="btn btn-ghost btn-sm" wire:navigate href="{{ route('teams.show', $ag) }}">Mitwirkende</a>
+                                @endcan
                                 <x-button label="Bearbeiten" link="{{ route('arbeitsgruppen.edit', $ag) }}" wire:navigate icon="o-pencil" class="btn-ghost btn-sm text-primary" />
                             </td>
                         </tr>

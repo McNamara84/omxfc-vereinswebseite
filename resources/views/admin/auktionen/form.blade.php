@@ -1,25 +1,18 @@
 @php($basisFelderGesperrt = $auktion->exists && $auktion->basisFelderGesperrt())
 
 <x-member-layout :title="$isCreate ? 'Auktion anlegen' : 'Auktion bearbeiten'" description="Titel, Markdown-Beschreibung und Bietregeln der Auktion verwalten.">
-    <div class="mx-auto flex max-w-5xl flex-col gap-6 px-4 py-8 sm:px-6 lg:px-8">
-        <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-            <div class="space-y-2">
-                <p class="text-sm font-semibold uppercase tracking-[0.24em] text-base-content/75">Vorstand</p>
-                <h1 class="font-display text-4xl font-semibold tracking-tight text-base-content">
-                    {{ $isCreate ? 'Neue Auktion' : 'Auktion bearbeiten' }}
-                </h1>
-                <p class="max-w-3xl text-sm leading-relaxed text-base-content/70">
-                    {{ $isCreate ? 'Lege eine neue Vereinsauktion mit Startbetrag und Mindestschritt an.' : 'Passe Titel und Beschreibung an. Startbetrag und Mindestschritt bleiben nach dem ersten Gebot gesperrt.' }}
-                </p>
-            </div>
-
-            <div class="flex flex-wrap gap-3">
-                <a href="{{ route('admin.auktionen.index') }}" class="btn btn-ghost">Zur Verwaltung</a>
-                @if (! $isCreate)
-                    <a href="{{ route('auktionen.show', $auktion) }}" class="btn btn-outline">Zur Auktion</a>
-                @endif
-            </div>
-        </div>
+    <x-member-page class="space-y-6">
+        <x-ui.page-header :title="$isCreate ? 'Neue Auktion' : 'Auktion bearbeiten'"
+            :description="$isCreate ? 'Lege eine neue Vereinsauktion mit Startbetrag und Mindestschritt an.' : 'Passe Titel und Beschreibung an. Startbetrag und Mindestschritt bleiben nach dem ersten Gebot gesperrt.'">
+            <x-slot:actions>
+                <div class="flex flex-wrap gap-3">
+                    <a href="{{ route('admin.auktionen.index') }}" class="btn btn-ghost">Zur Verwaltung</a>
+                    @if (! $isCreate)
+                        <a href="{{ route('auktionen.show', $auktion) }}" class="btn btn-outline">Zur Auktion</a>
+                    @endif
+                </div>
+            </x-slot:actions>
+        </x-ui.page-header>
 
         @if (session('success'))
             <x-alert icon="o-check-circle" class="alert-success" dismissible>
@@ -37,7 +30,7 @@
             </x-alert>
         @endif
 
-        <section class="rounded-3xl border border-base-300 bg-base-100/90 p-6 shadow-sm">
+        <section class="mx-sheet">
             <form action="{{ $isCreate ? route('admin.auktionen.store') : route('admin.auktionen.update', $auktion) }}" method="POST" class="space-y-6">
                 @csrf
                 @unless ($isCreate)
@@ -101,7 +94,7 @@
         </section>
 
         @if (! $isCreate)
-            <section class="rounded-3xl border border-base-300 bg-base-100/90 p-6 shadow-sm">
+            <section class="mx-sheet">
                 <div class="flex flex-wrap items-start justify-between gap-4">
                     <div>
                         <h2 class="text-2xl font-semibold text-base-content">Ablauf</h2>
@@ -142,7 +135,7 @@
                 </div>
             </section>
 
-            <section class="rounded-3xl border border-base-300 bg-base-100/90 p-6 shadow-sm">
+            <section class="mx-sheet">
                 <div class="flex items-center justify-between gap-3">
                     <div>
                         <h2 class="text-2xl font-semibold text-base-content">Gebotsverlauf</h2>
@@ -170,5 +163,5 @@
                 @endif
             </section>
         @endif
-    </div>
+    </x-member-page>
 </x-member-layout>

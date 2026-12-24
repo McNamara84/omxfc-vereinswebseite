@@ -1,0 +1,144 @@
+.mx-workspace[data-art="waashton"] { --art: url('/images/einschlag/waashton-2557.webp'); }
+.mx-workspace[data-art="waashton"]::before { background-size: auto, cover, auto; background-position: center, center 57%, center; }
+.mx-management aside.mx-sheet h2, .mx-management aside .mx-sheet h2 { font-size: 1.375rem; }
+.mx-management .mx-row-link { font-size: .9375rem; border: 0; }
+.mx-management .mx-row-link::after { margin-left: auto; content: "→" / ""; }
+.mx-management .mx-sheet :is(.mx-row-link, .mx-duty):first-of-type { padding-top: .25rem; }
+.mx-duty {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: clamp(.625rem, 1.2cqi, 1rem);
+    padding-block: 1.125rem;
+    cursor: pointer;
+    overflow-wrap: anywhere;
+}
+.mx-duty::-webkit-details-marker { display: none; }
+.mx-duty + .mx-duty, .mx-application + .mx-application { border-block-start: 1px solid var(--rule); }
+.mx-duty:last-child, .mx-application:not([open]):last-child .mx-duty { padding-bottom: .125rem; }
+.mx-duty > svg { width: 1.1rem; color: var(--color-primary); }
+.mx-duty:hover strong { color: var(--color-primary); }
+.mx-duty-icon {
+    display: grid;
+    place-items: center;
+    width: clamp(2.5rem, 4cqi, 2.875rem);
+    aspect-ratio: 1;
+    color: var(--color-primary);
+    background-color: #292723;
+}
+.mx-duty-icon svg { width: 1.35rem; }
+.mx-duty > img { max-height: 2.875rem; width: auto; }
+.mx-duty strong { display: block; font-size: 1.0625rem; }
+.mx-duty span span { display: block; margin-top: .25rem; color: var(--omxfc-muted); font-size: .9375rem; }
+.mx-application[open] { padding-bottom: 1rem; }
+.mx-application[open] summary > svg { transform: rotate(90deg); }
+.mx-application + .mx-application > summary.mx-duty { padding-top: 1rem; }
+.mx-facts { display: flex; flex-wrap: wrap; gap: 1rem; margin-block: .5rem 1rem; }
+.mx-facts > div { flex: 1 1 6rem; min-width: 0; overflow-wrap: anywhere; }
+.mx-facts dt { font-size: .875rem; color: var(--omxfc-muted); }
+.mx-facts dd { font-weight: 600; }
+.mx-facts div:has(.mx-value) { display: flex; flex-direction: column-reverse; justify-content: flex-end; }
+
+.mx-management :is(.mx-sheet, .omxfc-panel, fieldset, form, .flex > *, .grid > *) { min-width: 0; }
+.mx-management :is(.omxfc-panel, .mx-sheet, form) { overflow-wrap: anywhere; }
+.mx-management :is(.omxfc-panel, .mx-sheet, section, form)[id] { scroll-margin-block-start: 6rem; }
+.mx-management .btn { max-width: 100%; white-space: normal; height: auto; padding-block: .625rem; }
+.mx-management .btn:is(.btn-square, .btn-circle) { padding: 0; height: var(--size); }
+.mx-management :is(.label, .label-text) { white-space: normal; }
+.mx-management .label input:is([type=checkbox], [type=radio]) { flex-shrink: 0; }
+.mx-management .omxfc-member-page > ul.space-y-3 > li { background: var(--paper); border-color: var(--rule); }
+.mx-management .omxfc-member-page > ul.space-y-3 > li:has(a:hover) { border-color: var(--color-primary); }
+.mx-management .omxfc-member-page > ul.space-y-3 > li a { text-decoration: none; color: var(--color-primary); }
+.mx-management .omxfc-member-page > ul.space-y-3 > li p { color: var(--omxfc-muted); font-size: .9375rem; }
+@container workspace (width < 44rem) {
+    .mx-management .mx-columns-internal, .mx-management .mx-stack-internal { gap: 1.25rem; }
+    .mx-management .mx-duty strong { font-size: .9375rem; }
+    .mx-management .mx-duty span span { font-size: .875rem; }
+    .mx-management .modal-action { flex-wrap: wrap; }
+    .mx-management .modal-box { padding: 1.125rem; }
+}
+
+.mx-jumps { display: flex; flex-wrap: wrap; gap: .5rem; }
+.mx-jumps a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.5rem;
+    padding: .5rem .875rem;
+    background: var(--field);
+    border: 1px solid var(--rule);
+    font-size: .9375rem;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+.mx-jumps a:hover, .mx-jumps a:focus-visible { color: var(--color-primary); border-color: currentColor; }
+.mx-ledger li {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: clamp(.5rem, 3cqi, 3rem);
+    padding-block: 1rem;
+    border-bottom: 1px solid var(--rule);
+    font-size: .9375rem;
+    font-variant-numeric: tabular-nums;
+}
+.mx-ledger li:only-child:not(:has(span)) { display: block; }
+.mx-ledger li > :first-child { color: var(--omxfc-muted); }
+.mx-management [tabindex="0"].overflow-x-auto:focus-visible { outline: 2px solid var(--color-primary); }
+@container workspace (width < 32rem) {
+    .mx-ledger li { grid-template-columns: 1fr auto; }
+    .mx-ledger li > :first-child { grid-column: 1 / -1; font-size: .8125rem; }
+    .mx-ledger strong { align-self: end; }
+    .mx-jumps a { padding-inline: .5rem; font-size: .875rem; }
+}
+
+.mx-management .mx-stat-summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); gap: .75rem; }
+.mx-management .stat { border: 1px solid var(--rule); background: var(--paper); padding: 1rem; }
+.mx-management .stat-value { color: var(--color-primary); font-family: var(--font-condensed); }
+.mx-management :is(.stat-title, .stat-desc) { color: var(--omxfc-muted); white-space: normal; opacity: 1; }
+.mx-management .stat-figure { color: var(--color-primary); }
+/* Native Dialoge bleiben bis zum Öffnen aus dem Layout. So ist das
+   Abbrechen-Feld beim automatischen Fokuswechsel sofort sichtbar. */
+.mx-management .mx-confirm {
+    width: min(32rem, calc(100vw - 2rem));
+    max-height: calc(100dvh - 2rem);
+    padding: clamp(1rem, 3cqi, 1.75rem);
+    margin: auto;
+    border: 1px solid var(--rule);
+    background-color: var(--paper);
+    color: var(--color-base-content);
+    overflow: auto;
+    overscroll-behavior: contain;
+    text-shadow: none;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+.mx-management .mx-confirm::backdrop { background: rgb(0 0 0 / 70%); }
+.mx-management .mx-confirm.mx-confirm-wide { width: min(42rem, calc(100vw - 2rem)); }
+
+/* Die Tabellenköpfe bleiben für Screenreader verfügbar. Kleine Ansichten
+   zeigen die Zuordnung zusätzlich direkt neben dem jeweiligen Wert. */
+@container workspace (width < 62rem) {
+    .mx-workspace .mx-review-table thead {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        clip-path: inset(50%);
+        overflow: hidden;
+    }
+    .mx-workspace .mx-review-table, .mx-workspace .mx-review-table tbody { display: block; }
+    .mx-workspace .mx-review-table tr { display: grid; padding: .625rem 0; border-bottom: 1px solid var(--rule); }
+    .mx-workspace .mx-review-table td[data-label] {
+        display: grid;
+        gap: .45rem;
+        padding: .5rem;
+        grid-template-columns: minmax(5rem, 27%) minmax(0, 1fr);
+        border: none;
+        min-width: 0;
+        white-space: normal;
+    }
+    .mx-workspace .mx-review-table td[data-label]::before { content: attr(data-label); color: var(--omxfc-muted); font-weight: 500; }
+    .mx-workspace .mx-review-table td:is([data-label="Aktion"], [data-label="Aktionen"]) { display: block; }
+    .mx-workspace .mx-review-table td:is([data-label="Aktion"], [data-label="Aktionen"])::before { display: none; }
+    .mx-workspace .mx-review-table td[data-label] > * { min-width: 0; grid-column: 2; }
+    .mx-workspace .mx-review-table td .btn { max-width: 100%; height: auto; padding-block: .625rem; white-space: normal; }
+    .mx-workspace .mx-review-table td:last-child > .flex { flex-wrap: wrap; justify-content: start; gap: .5rem; }
+}

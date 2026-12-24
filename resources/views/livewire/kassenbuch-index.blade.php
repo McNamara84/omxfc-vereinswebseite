@@ -16,70 +16,64 @@
     <x-ui.page-header
         title="Kassenbuch"
         eyebrow="Finanzen & Mitgliedschaft"
-        description="Behalte Mitgliedsstatus, aktuellen Kassenstand und die wichtigsten Verwaltungsaktionen in einer gemeinsamen Übersicht im Blick."
+        description="Buchungen, Beiträge und Freigaben der Vereinskasse."
         data-testid="page-header"
     />
 
-    <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:gap-6">
-        {{-- Card 1: Mitgliedsbeitrag Status --}}
-        <x-ui.panel title="Dein Mitgliedsbeitrag" description="Dein persönlicher Status mit Beitragshöhe und Zahlungszeitraum auf einen Blick.">
-            <div class="mb-4 rounded-xl border border-base-content/10 bg-base-100/78 px-4 py-4">
-                <p class="text-sm text-base-content/70">Dein aktueller Mitgliedsbeitrag:</p>
-                <p class="mt-1 text-xl font-semibold text-base-content">
-                    {{ !is_null($this->memberData->mitgliedsbeitrag) ? number_format($this->memberData->mitgliedsbeitrag, 2, ',', '.') . ' €' : 'Nicht festgelegt' }}
-                </p>
-            </div>
-
-            <div class="rounded-xl border border-base-content/10 bg-base-100/78 px-4 py-4">
-                <p class="text-sm text-base-content/70">Bezahlt bis:</p>
-                @if($this->memberData->bezahlt_bis)
-                    @php
-                        $bezahlt_bis = \Carbon\Carbon::parse($this->memberData->bezahlt_bis);
-                        $heute = \Carbon\Carbon::now();
-                        $differenz = $heute->diffInDays($bezahlt_bis, false);
-                    @endphp
-
-                    @if($differenz < 0)
-                        <p class="mt-1 text-lg font-semibold text-error">
-                            Abgelaufen: {{ $bezahlt_bis->format('d.m.Y') }}
-                        </p>
-                        <x-alert icon="o-exclamation-triangle" class="alert-error mt-3">
-                            <strong>Achtung:</strong> Deine Mitgliedschaft ist abgelaufen! Bitte kontaktiere umgehend den Kassenwart, um deine Mitgliedschaft zu verlängern.
-                        </x-alert>
-                    @elseif($this->renewalWarning)
-                        <p class="mt-1 text-lg font-semibold text-warning">
-                            {{ $bezahlt_bis->format('d.m.Y') }}
-                        </p>
-                        <x-alert icon="o-exclamation-triangle" class="alert-warning mt-3">
-                            <strong>Hinweis:</strong> Bitte denke daran rechtzeitig deine Mitgliedschaft zu verlängern, da deine Mitgliedschaft sonst erlischt.
-                        </x-alert>
-                    @else
-                        <p class="mt-1 text-lg font-semibold text-success">
-                            {{ $bezahlt_bis->format('d.m.Y') }}
-                        </p>
+        <div class="mx-columns-internal">
+            <section class="mx-sheet" data-testid="kassenstand-card">
+                <h2>Aktueller Kassenstand</h2>
+                <dl class="mx-facts">
+                    <div>
+                        <dt>Stand vom {{ \Carbon\Carbon::parse($this->kassenstand->letzte_aktualisierung)->format('d.m.Y') }}</dt>
+                        <dd class="mx-value">{{ number_format($this->kassenstand->betrag, 2, ',', '.') }} €</dd>
+                    </div>
+                    @if ($this->canProcessEditRequests)
+                        <div>
+                            <dt>Offene Korrekturen</dt>
+                            <dd class="mx-value">{{ $this->pendingRequests->count() }}</dd>
+                        </div>
                     @endif
-                @else
-                    <p class="mt-1 text-lg font-semibold text-error">
-                        Nicht festgelegt
-                    </p>
+                </dl>
+                @if ($this->canViewKassenbuch)
+                    <nav class="mx-jumps" aria-label="Im Kassenbuch">
+                        <a href="#buchungen">Buchungen</a>
+                        <a href="#beitraege">Beiträge</a>
+                        <a href="#korrekturen">Korrekturen</a>
+                    </nav>
+                    <ul class="mx-ledger" aria-label="Letzte Buchungen">
+                        @forelse ($this->kassenbuchEntries->take(3) as $entry)
+                            <li>
+                                <span>{{ \Carbon\Carbon::parse($entry->buchungsdatum)->format('d.m.y') }}</span>
+                                <span>{{ $entry->beschreibung }}</span>
+                                <strong>{{ $entry->betrag > 0 ? '+' : '' }}{{ number_format($entry->betrag, 2, ',', '.') }} €</strong>
+                            </li>
+                        @empty
+                            <li>Keine Einträge vorhanden.</li>
+                        @endforelse
+                    </ul>
+                    @if ($this->canManageKassenbuch)
+                        <x-button label="Eintrag hinzufügen" icon-right="o-arrow-right" class="btn-primary w-full mt-4 justify-between"
+                            x-data @click="$dispatch('kassenbuch-modal')" data-kassenbuch-modal-trigger="true" data-testid="add-entry-button" />
+                    @endif
                 @endif
-            </div>
-        </x-ui.panel>
+            </section>
+            <aside class="mx-sheet">
+                <h2>Aufgaben</h2>
+                @if ($this->canProcessEditRequests && $this->pendingRequests->isNotEmpty())
+                    <a class="mx-row-link" href="#korrekturen">Freigaben prüfen</a>
+                @endif
+                <a class="mx-row-link" href="#beitraege">Mitgliedsbeiträge</a>
+                <a class="mx-row-link" href="{{ route('admin.statistiken.index') }}" wire:navigate>Verwaltungsstatistik</a>
+                <a class="mx-row-link" href="{{ route('kassenstand.index') }}" wire:navigate>Mitgliederansicht</a>
+                <a class="mx-row-link" href="{{ route('mitglieder.index') }}" wire:navigate>Mitglieder verwalten</a>
+            </aside>
+        </div>
 
-        {{-- Card 2: Aktueller Kassenstand --}}
-        <x-ui.panel title="Aktueller Kassenstand" description="Der laufende Kontostand der Vereinskasse inklusive letztem Aktualisierungsdatum." data-testid="kassenstand-card">
-            <div class="rounded-xl border border-base-content/10 bg-base-100/78 px-4 py-4">
-                <p class="text-sm text-base-content/70">Kassenstand zum {{ \Carbon\Carbon::parse($this->kassenstand->letzte_aktualisierung)->format('d.m.Y') }}</p>
-                <p class="mt-1 text-2xl font-bold {{ $this->kassenstand->betrag >= 0 ? 'text-success' : 'text-error' }}">
-                {{ number_format($this->kassenstand->betrag, 2, ',', '.') }} €
-                </p>
-            </div>
-        </x-ui.panel>
-
-        @if($this->canViewKassenbuch)
-            {{-- Card: Offene Freigabeanfragen (für Vorstand und Admin sichtbar) --}}
+        <div class="mx-stack-internal">
+        @if ($this->canViewKassenbuch)
             @if($this->canProcessEditRequests && $this->pendingRequests && $this->pendingRequests->count() > 0)
-                <x-ui.panel class="md:col-span-2">
+                <x-ui.panel id="korrekturen">
                     <x-slot:header>
                         <div class="space-y-2">
                             <div class="flex items-center gap-2">
@@ -139,17 +133,26 @@
                         @endforeach
                     </div>
                 </x-ui.panel>
+            @else
+                <section id="korrekturen" class="mx-sheet">
+                    <h2>Korrekturen</h2>
+                    @if ($this->canProcessEditRequests)
+                        <p>Es stehen keine Freigaben aus.</p>
+                    @endif
+                    @if ($this->canManageKassenbuch)
+                        <a class="mx-row-link" href="#buchungen">Korrektur bei der betreffenden Buchung anfragen</a>
+                    @endif
+                </section>
             @endif
 
-            {{-- Card 3: Mitgliederliste mit Zahlungsstatus (Für Vorstand und Kassenwart) --}}
-            <x-ui.panel title="Zahlungsstatus der Mitglieder" description="Mitglieder, Beiträge und Fälligkeiten in einer kompakten Übersicht mit direkter Pflege der Zahlungsdaten." class="md:col-span-2">
+            <x-ui.panel title="Zahlungsstatus der Mitglieder" description="Mitglieder, Beiträge und Fälligkeiten in einer kompakten Übersicht mit direkter Pflege der Zahlungsdaten." id="beitraege">
                 {{-- Skeleton Loading State --}}
                 <div wire:loading.delay>
                     <x-skeleton-table :columns="5" :rows="8" :hasAvatar="true" />
                 </div>
                 <div wire:loading.remove>
-                <div class="overflow-x-auto">
-                    <table class="table">
+                <div class="overflow-x-auto" role="region" aria-label="Mitgliedsbeiträge" tabindex="0">
+                    <table class="table mx-review-table">
                         <thead>
                             <tr>
                                 <th>Mitglied</th>
@@ -164,22 +167,22 @@
                         <tbody>
                             @foreach($this->members as $member)
                                 <tr wire:key="kb-member-{{ $member->id }}" class="hover">
-                                    <td>
+                                    <td data-label="Mitglied">
                                         <a href="{{ route('profile.view', $member->id) }}" wire:navigate class="flex items-center gap-3">
-                                            <x-avatar :image="$member->profile_photo_url" class="!w-8 !h-8" />
+                                            <x-einschlag.avatar :user="$member" class="size-8" />
                                             <div>
                                                 <div class="font-medium">{{ $member->name }}</div>
                                                 <div class="text-xs text-base-content">{{ $member->vorname }} {{ $member->nachname }}</div>
                                             </div>
                                         </a>
                                     </td>
-                                    <td class="text-base-content">
+                                    <td data-label="E-Mail" class="text-base-content">
                                         {{ $member->email }}
                                     </td>
-                                    <td class="text-base-content">
+                                    <td data-label="Beitrag" class="text-base-content">
                                         {{ !is_null($member->mitgliedsbeitrag) ? number_format($member->mitgliedsbeitrag, 2, ',', '.') . ' €' : '-' }}
                                     </td>
-                                    <td>
+                                    <td data-label="Bezahlt bis">
                                         @if($member->bezahlt_bis)
                                             @php
                                                 $bezahlt_bis = \Carbon\Carbon::parse($member->bezahlt_bis);
@@ -207,7 +210,7 @@
                                         @endif
                                     </td>
                                     @if($this->userRole === \App\Enums\Role::Kassenwart || $this->userRole === \App\Enums\Role::Admin)
-                                        <td>
+                                        <td data-label="Aktionen">
                                             <x-button
                                                 label="Bearbeiten"
                                                 icon="o-pencil"
@@ -232,24 +235,14 @@
                 </div>{{-- wire:loading.remove --}}
             </x-ui.panel>
 
-            {{-- Card 4: Kassenbuch (Für Vorstand und Kassenwart) --}}
-            <x-ui.panel class="md:col-span-2">
+            <x-ui.panel id="buchungen">
                 <x-slot:header>
                     <div class="flex w-full flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
                         <div class="space-y-2">
                             <h2 class="font-display text-2xl font-semibold tracking-tight text-base-content">Kassenbuch</h2>
                             <p class="max-w-3xl text-sm leading-relaxed text-base-content/72">Chronologische Übersicht aller Einnahmen, Ausgaben und angefragten Änderungen mit direktem Zugriff auf Pflegeaktionen.</p>
                         </div>
-                        @if($this->canManageKassenbuch)
-                            <x-button
-                                label="Eintrag hinzufügen"
-                                icon="o-plus"
-                                class="btn-primary btn-sm"
-                                x-data
-                                @click="$dispatch('kassenbuch-modal')"
-                                data-kassenbuch-modal-trigger="true"
-                                data-testid="add-entry-button" />
-                        @endif
+                        <a class="btn btn-ghost btn-sm" href="#main-content">Zum Kontostand <x-icon name="o-arrow-up" /></a>
                     </div>
                 </x-slot:header>
 
@@ -257,8 +250,8 @@
                 <div wire:loading.delay>
                     <x-skeleton-table :columns="6" :rows="10" />
                 </div>
-                <div class="overflow-x-auto" wire:loading.remove>
-                    <table class="table">
+                <div class="overflow-x-auto" role="region" aria-label="Buchungen" tabindex="0" wire:loading.remove>
+                    <table class="table mx-review-table">
                         <thead>
                             <tr>
                                 <th>Datum</th>
@@ -274,34 +267,34 @@
                         <tbody>
                             @forelse($this->kassenbuchEntries as $entry)
                                 <tr wire:key="entry-{{ $entry->id }}" class="hover">
-                                    <td class="text-base-content">
+                                    <td data-label="Datum" class="text-base-content">
                                         {{ \Carbon\Carbon::parse($entry->buchungsdatum)->format('d.m.Y') }}
                                     </td>
-                                    <td>
+                                    <td data-label="Beschreibung">
                                         <span>{{ $entry->beschreibung }}</span>
                                         @if($entry->wasEdited())
                                             <span class="ml-1 text-xs text-base-content" title="Zuletzt bearbeitet am {{ $entry->last_edited_at->format('d.m.Y H:i') }} Uhr">(bearbeitet)</span>
                                         @endif
                                     </td>
-                                    <td>
+                                    <td data-label="Einnahme">
                                         @if($entry->betrag > 0)
                                             <span class="text-success font-medium">{{ number_format($entry->betrag, 2, ',', '.') }} €</span>
                                         @else
                                             -
                                         @endif
                                     </td>
-                                    <td>
+                                    <td data-label="Ausgabe">
                                         @if($entry->betrag < 0)
                                             <span class="text-error font-medium">{{ number_format(abs($entry->betrag), 2, ',', '.') }} €</span>
                                         @else
                                             -
                                         @endif
                                     </td>
-                                    <td>
+                                    <td data-label="Erstellt von">
                                         <a href="{{ route('profile.view', $entry->creator->id) }}" wire:navigate class="text-primary hover:underline">{{ $entry->creator->name }}</a>
                                     </td>
                                     @if($this->canManageKassenbuch)
-                                        <td>
+                                        <td data-label="Aktionen">
                                             @if($entry->hasApprovedEditRequest())
                                                 {{-- Bearbeiten-Button (aktiv nach Freigabe) --}}
                                                 <x-button
@@ -366,7 +359,51 @@
                     </div>{{-- wire:loading.remove + overflow-x-auto --}}
             </x-ui.panel>
         @endif
-    </div>
+
+        <x-ui.panel title="Dein Mitgliedsbeitrag" description="Dein persönlicher Status mit Beitragshöhe und Zahlungszeitraum auf einen Blick.">
+            <div class="mb-4 rounded-xl border border-base-content/10 bg-base-100/78 px-4 py-4">
+                <p class="text-sm text-base-content/70">Dein aktueller Mitgliedsbeitrag:</p>
+                <p class="mt-1 text-xl font-semibold text-base-content">
+                    {{ !is_null($this->memberData->mitgliedsbeitrag) ? number_format($this->memberData->mitgliedsbeitrag, 2, ',', '.') . ' €' : 'Nicht festgelegt' }}
+                </p>
+            </div>
+
+            <div class="rounded-xl border border-base-content/10 bg-base-100/78 px-4 py-4">
+                <p class="text-sm text-base-content/70">Bezahlt bis:</p>
+                @if($this->memberData->bezahlt_bis)
+                    @php
+                        $bezahlt_bis = \Carbon\Carbon::parse($this->memberData->bezahlt_bis);
+                        $heute = \Carbon\Carbon::now();
+                        $differenz = $heute->diffInDays($bezahlt_bis, false);
+                    @endphp
+
+                    @if($differenz < 0)
+                        <p class="mt-1 text-lg font-semibold text-error">
+                            Abgelaufen: {{ $bezahlt_bis->format('d.m.Y') }}
+                        </p>
+                        <x-alert icon="o-exclamation-triangle" class="alert-error mt-3">
+                            <strong>Achtung:</strong> Deine Mitgliedschaft ist abgelaufen! Bitte kontaktiere umgehend den Kassenwart, um deine Mitgliedschaft zu verlängern.
+                        </x-alert>
+                    @elseif($this->renewalWarning)
+                        <p class="mt-1 text-lg font-semibold text-warning">
+                            {{ $bezahlt_bis->format('d.m.Y') }}
+                        </p>
+                        <x-alert icon="o-exclamation-triangle" class="alert-warning mt-3">
+                            <strong>Hinweis:</strong> Bitte denke daran rechtzeitig deine Mitgliedschaft zu verlängern, da deine Mitgliedschaft sonst erlischt.
+                        </x-alert>
+                    @else
+                        <p class="mt-1 text-lg font-semibold text-success">
+                            {{ $bezahlt_bis->format('d.m.Y') }}
+                        </p>
+                    @endif
+                @else
+                    <p class="mt-1 text-lg font-semibold text-error">
+                        Nicht festgelegt
+                    </p>
+                @endif
+            </div>
+        </x-ui.panel>
+        </div>
 
     {{-- MODALE --}}
     @if($this->canManageKassenbuch)

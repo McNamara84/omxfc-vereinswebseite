@@ -388,6 +388,12 @@ class User extends Authenticatable
         return app(MembershipContext::class)->hasNamedTeam($this, $teamName, owned: true);
     }
 
+    /** @return Collection<int, Team> */
+    public function ownedWorkingGroups(): Collection
+    {
+        return $this->ownedTeams->filter(fn (Team $team): bool => ! $team->personal_team && $team->name !== 'Mitglieder');
+    }
+
     /**
      * Get the preferred first name for public AG listings.
      */

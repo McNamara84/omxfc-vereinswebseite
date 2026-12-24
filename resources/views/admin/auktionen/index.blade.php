@@ -1,16 +1,10 @@
 <x-member-layout title="Auktionen verwalten" description="Verwalte Vereinsauktionen, Gebotsstatus und Zuschläge zentral im Vorstandsbereich.">
-    <div class="mx-auto flex max-w-7xl flex-col gap-6 px-4 py-8 sm:px-6 lg:px-8">
-        <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-            <div class="space-y-2">
-                <p class="text-sm font-semibold uppercase tracking-[0.24em] text-base-content/75">Vorstand</p>
-                <h1 class="font-display text-4xl font-semibold tracking-tight text-base-content">Auktionen verwalten</h1>
-                <p class="max-w-3xl text-sm leading-relaxed text-base-content/70">
-                    Neue Auktionen anlegen, Gebote nachvollziehen und den Versteigerungsablauf per Zum ersten, Zum zweiten und Verkauf steuern.
-                </p>
-            </div>
-
-            <a href="{{ route('admin.auktionen.create') }}" class="btn btn-primary">Neue Auktion</a>
-        </div>
+    <x-member-page class="space-y-6">
+        <x-ui.page-header title="Auktionen verwalten" description="Lege Auktionen an, prüfe Gebote und erteile Zuschläge.">
+            <x-slot:actions>
+                <a href="{{ route('admin.auktionen.create') }}" class="btn btn-primary"><x-icon name="o-plus" /> Neue Auktion</a>
+            </x-slot:actions>
+        </x-ui.page-header>
 
         @if (session('success'))
             <x-alert icon="o-check-circle" class="alert-success" dismissible>
@@ -29,13 +23,13 @@
         @endif
 
         @if ($auktionen->isEmpty())
-            <div class="rounded-3xl border border-dashed border-base-300 bg-base-100/70 px-6 py-10 text-sm text-base-content/70">
+            <div class="mx-sheet">
                 Es sind noch keine Auktionen vorhanden.
             </div>
         @else
             <div class="grid gap-5 lg:grid-cols-2">
                 @foreach ($auktionen as $auktion)
-                    <article class="rounded-3xl border border-base-300 bg-base-100/90 p-6 shadow-sm">
+                    <article class="mx-sheet">
                         <div class="flex flex-wrap items-start justify-between gap-3">
                             <div>
                                 <h2 class="text-2xl font-semibold text-base-content">{{ $auktion->titel }}</h2>
@@ -109,5 +103,5 @@
                 @endforeach
             </div>
         @endif
-    </div>
+    </x-member-page>
 </x-member-layout>

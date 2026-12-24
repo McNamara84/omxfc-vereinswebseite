@@ -3,30 +3,35 @@
         <x-ui.page-header
             eyebrow="Adminbereich"
             title="Kurznachrichten"
-            description="Veröffentliche kurze Hinweise für Mitglieder und behalte bestehende Meldungen direkt auf einer kompakten Verwaltungsseite im Blick."
+            description="Erstelle und verwalte Hinweise für die Kommandozentrale."
         />
 
-        {{-- Neue Nachricht erstellen --}}
-        <x-ui.panel title="Neue Nachricht" description="Kurze Hinweise bis 140 Zeichen lassen sich hier schnell verfassen und sofort veröffentlichen." class="mb-6">
-            <x-slot:actions>
-                <x-button type="submit" form="admin-message-form" icon="o-paper-airplane" class="btn-primary">
-                    Speichern
-                </x-button>
-            </x-slot:actions>
-
-            <form id="admin-message-form" method="POST" action="{{ route('admin.messages.store') }}">
-                @csrf
-                <x-input
-                    id="message"
-                    name="message"
-                    label="Nachricht"
-                    :value="old('message')"
-                    placeholder="Kurznachricht eingeben (max. 140 Zeichen)"
-                    maxlength="140"
-                    required
-                />
-            </form>
-        </x-ui.panel>
+        @php($draft = is_string(old('message')) ? old('message') : '')
+        <div class="mx-columns-internal mb-6" x-data="{ message: @js($draft) }">
+            <x-ui.panel title="Neue Nachricht">
+                <form id="admin-message-form" method="POST" action="{{ route('admin.messages.store') }}">
+                    @csrf
+                    <label class="fieldset">
+                        <span class="fieldset-label">Nachricht</span>
+                        <textarea id="message" name="message" class="textarea w-full" rows="3" x-model="message"
+                            maxlength="140" aria-describedby="message-count" required>{{ $draft }}</textarea>
+                    </label>
+                    <p id="message-count" class="mt-2 text-sm text-base-content/75"><span x-text="message.length"></span> / 140 Zeichen</p>
+                    @error('message')
+                        <p role="alert" class="text-error">{{ $message }}</p>
+                    @enderror
+                    <button class="btn btn-primary mt-4 w-full justify-between" type="submit" form="admin-message-form">
+                        Speichern <x-icon name="o-paper-airplane" />
+                    </button>
+                </form>
+            </x-ui.panel>
+            <aside class="mx-sheet">
+                <h2>Vorschau</h2>
+                <p class="mb-3 whitespace-pre-wrap border-l-2 border-primary pl-3" x-show="message" x-text="message"></p>
+                <p>Die neue Nachricht erscheint nach dem Speichern in der Kommandozentrale.</p>
+                <a class="mx-row-link" href="{{ route('dashboard') }}" wire:navigate>Zur Kommandozentrale</a>
+            </aside>
+        </div>
 
         {{-- Bestehende Nachrichten --}}
         <x-ui.panel title="Bestehende Nachrichten" description="Die neuesten Einträge stehen oben und können bei Bedarf direkt wieder entfernt werden.">

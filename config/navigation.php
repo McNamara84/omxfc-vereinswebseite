@@ -6,6 +6,19 @@ use App\Models\Poll;
 return [
     'auth' => [
         [
+            'layout' => 'direct',
+            'title' => 'Verwaltung',
+            'route' => 'verwaltung.index',
+            'icon' => 'o-briefcase',
+            'search_aliases' => ['Arbeitsbereiche', 'Dienst im Verein'],
+            'active_patterns' => ['verwaltung.*'],
+            'visible_any' => [
+                ['vorstand' => true],
+                ['mitglieder_roles_any' => [Role::Admin, Role::Vorstand, Role::Kassenwart]],
+                ['owns_working_group' => true],
+            ],
+        ],
+        [
             'layout' => 'featured',
             'title' => 'Kommandozentrale',
             'search_aliases' => ['Dashboard'],
@@ -232,6 +245,10 @@ return [
     ],
     'public_routes' => ['home', 'verein', 'baxx', 'kontakt', 'termine', 'satzung', 'chronik', 'ehrenmitglieder', 'arbeitsgruppen', 'arbeitsgruppen.kontakt*', 'spenden', 'changelog', 'impressum', 'datenschutz', 'veranstaltungen.*', 'fantreffen.2026*', 'mitglied.*'],
     'pages' => [
+        'verwaltung.antraege' => 'Mitgliedsanträge',
+        'verwaltung.spielleitung' => 'Spielleitung',
+        'admin.meetings' => 'Treffen verwalten',
+        'rewards.admin.maddraxikon' => 'Maddraxikon-Baxx',
         'bereiche' => 'Alle Bereiche',
         'rpg.characters.index' => 'Meine Charaktere',
         'rpg.characters.history' => 'Erfahrung und Verlauf',

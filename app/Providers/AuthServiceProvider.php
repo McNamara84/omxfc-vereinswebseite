@@ -73,6 +73,10 @@ class AuthServiceProvider extends ServiceProvider
         $this->registerPolicies();
         Gate::policy(RpgItemType::class, RpgItemPolicy::class);
 
+        Gate::define('access-management', fn (User $user): bool => $user->hasVorstandRole()
+            || $user->hasAnyMitgliederTeamRole(Role::Admin, Role::Vorstand, Role::Kassenwart)
+            || $user->ownedWorkingGroups()->isNotEmpty());
+
         Gate::define('manage-rpg-experience', fn (User $user): bool => app(RpgAccess::class)->isLeader($user));
         Gate::define('manage-rpg-inventory', fn (User $user): bool => app(RpgAccess::class)->isLeader($user));
         Gate::define('manage-rpg-items', fn (User $user): bool => app(RpgAccess::class)->isLeader($user));

@@ -1,5 +1,5 @@
-<div class="py-12">
-    <div class="mx-auto max-w-7xl space-y-6 px-4 sm:px-6 lg:px-8">
+<div>
+    <x-member-page class="space-y-6">
         <x-ui.page-header
             eyebrow="Adminbereich"
             title="Belohnungen - Admin"
@@ -718,5 +718,5 @@
                 <x-button label="Speichern" class="btn-primary" wire:click="saveDownload" />
             </x-slot:actions>
         </x-modal>
-    </div>
+    </x-member-page>
 </div>

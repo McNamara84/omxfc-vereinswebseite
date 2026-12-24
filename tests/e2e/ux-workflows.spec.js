@@ -72,6 +72,10 @@ test('governance can reach pending challenges and confirm a completion', async (
     await expect(row).toHaveCount(1);
     const button = row.getByRole('button', { name: 'Abschluss bestätigen und Baxx vergeben', exact: true });
     await expect(button).toBeVisible();
+    page.once('dialog', dialog => dialog.dismiss());
+    await button.click();
+    await expect(row).toBeVisible();
+    page.once('dialog', dialog => dialog.accept());
     await button.click();
     await expect(row).toHaveCount(0);
     await expect(page).toHaveURL(/filter=pending/);

@@ -242,6 +242,10 @@ class NavigationBuilder
             return false;
         }
 
+        if (($predicate['owns_working_group'] ?? false) && ! ($visibilityState['owns_working_group'] ?? false)) {
+            return false;
+        }
+
         if (isset($predicate['can'])) {
             [$ability, $arguments] = $predicate['can'];
 
@@ -284,6 +288,7 @@ class NavigationBuilder
                 && in_array($mitgliederTeamRole, [Role::Admin, Role::Vorstand, Role::Kassenwart], true),
             'team_names' => array_fill_keys($teamNames, true),
             'has_non_personal_team' => $user->teams->contains(fn ($team): bool => ! $team->personal_team),
+            'owns_working_group' => $user->ownedWorkingGroups()->isNotEmpty(),
             'has_non_personal_owned_team' => $user->ownedTeams->contains(fn ($team): bool => ! $team->personal_team),
         ];
     }

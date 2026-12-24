@@ -1,4 +1,4 @@
-<div class="mx-auto max-w-6xl space-y-6">
+<x-member-page class="space-y-6">
     <x-ui.page-header
         eyebrow="Adminbereich"
         title="Treffen verwalten"
@@ -195,4 +195,4 @@
             </div>
         @endif
     </x-ui.panel>
-</div>
+</x-member-page>

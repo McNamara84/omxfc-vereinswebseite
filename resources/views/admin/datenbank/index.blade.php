@@ -23,19 +23,33 @@
             </x-alert>
         @endif
 
+        <nav class="mx-jumps" aria-label="Datenbankwerkzeuge">
+            <a href="#sicherung">Sicherung erstellen</a>
+            <a href="#import">Wiederherstellen</a>
+            <a href="#limits">Upload-Grenzen</a>
+            <a href="#vorab-dump">Letzte Sicherung</a>
+        </nav>
+
         <div class="grid gap-6 xl:grid-cols-2">
             <x-ui.panel
+                id="sicherung"
                 title="SQL-Dump herunterladen"
                 description="Erzeugt einen komprimierten Dump der aktuell konfigurierten Anwendungsdatenbank."
             >
                 <x-slot:actions>
-                    <x-button
-                        label="Dump herunterladen"
-                        link="{{ route('admin.datenbank.dump') }}"
-                        icon="o-arrow-down-tray"
-                        no-wire-navigate
-                        class="btn-primary"
-                    />
+                    <div x-data>
+                        <button class="btn btn-primary" type="button" @click="$refs.download.showModal()">
+                            <x-icon name="o-arrow-down-tray" /> Sicherung erstellen
+                        </button>
+                        <dialog class="mx-confirm" aria-labelledby="dump-title" x-ref="download">
+                            <h3 id="dump-title">Sicherung erstellen?</h3>
+                            <p class="my-4">Der Download enthält die Vereinsdaten. Speichere die Datei an einem geschützten Ort.</p>
+                            <div class="modal-action flex-wrap gap-2">
+                                <button class="btn btn-ghost" autofocus type="button" @click="$refs.download.close()">Abbrechen</button>
+                                <a class="btn btn-primary" href="{{ route('admin.datenbank.dump') }}" @click="$refs.download.close()">Dump herunterladen</a>
+                            </div>
+                        </dialog>
+                    </div>
                 </x-slot:actions>
 
                 <dl class="grid gap-3 text-sm sm:grid-cols-2">
@@ -51,10 +65,12 @@
             </x-ui.panel>
 
             <x-ui.panel
+                id="import"
                 title="Dump einspielen"
                 description="Ersetzt die aktuelle Datenbank durch den hochgeladenen SQL-Dump und erzeugt vorher automatisch eine Sicherung."
             >
-                <form method="POST" action="{{ route('admin.datenbank.restore') }}" enctype="multipart/form-data" class="space-y-5">
+                <form method="POST" action="{{ route('admin.datenbank.restore') }}" enctype="multipart/form-data" class="space-y-5"
+                    x-data="{ filename: '' }" @submit.prevent="$refs.restore.showModal()">
                     @csrf
 
                     <x-alert icon="o-exclamation-triangle" class="alert-warning" role="note">
@@ -64,7 +80,7 @@
                     <div>
                         <label for="dump" class="mb-2 block text-sm font-semibold text-base-content">SQL-Dump</label>
                         <input
-                            id="dump"
+                            id="dump" x-on:change="filename = $el.files[0]?.name"
                             name="dump"
                             type="file"
                             accept=".sql,.sql.gz"
@@ -95,14 +111,23 @@
 
                     <div class="flex justify-end">
                         <x-button type="submit" icon="o-arrow-up-tray" class="btn-error">
-                            Dump einspielen
+                            Wiederherstellung prüfen
                         </x-button>
                     </div>
+                    <dialog class="mx-confirm" aria-labelledby="restore-title" x-ref="restore">
+                        <h3 id="restore-title">Datenbank wirklich überschreiben?</h3>
+                        <p class="mt-4">Der Import ersetzt die aktuellen Daten. Kontrolliere die ausgewählte Datei vor dem Einspielen.</p>
+                        <p class="mt-2 font-semibold" x-text="filename"></p>
+                        <div class="modal-action flex-wrap gap-2">
+                            <button type="button" class="btn btn-ghost" autofocus @click="$refs.restore.close()">Abbrechen</button>
+                            <button type="button" class="btn btn-error" @click="$el.disabled = true; $el.form.submit()">Dump einspielen</button>
+                        </div>
+                    </dialog>
                 </form>
             </x-ui.panel>
         </div>
 
-        <x-ui.panel title="Aktuelle Limits" description="Die harte Grenze ergibt sich aus PHP, App-Konfiguration, bekanntem Proxy-Limit und freiem privaten Storage.">
+        <x-ui.panel id="limits" title="Aktuelle Limits" description="Die harte Grenze ergibt sich aus PHP, App-Konfiguration, bekanntem Proxy-Limit und freiem privaten Storage.">
             <dl class="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
                 <div class="rounded-lg bg-base-200/70 p-4">
                     <dt class="text-sm font-semibold text-base-content/70">Effektiver Upload</dt>
@@ -150,7 +175,7 @@
             </div>
         </x-ui.panel>
 
-        <x-ui.panel title="Vorab-Dump" description="Der neueste automatisch erzeugte Vorab-Dump bleibt privat im Storage und wird nach Ablauf der Aufbewahrungsfrist bereinigt.">
+        <x-ui.panel id="vorab-dump" title="Vorab-Dump" description="Der neueste automatisch erzeugte Vorab-Dump bleibt privat im Storage und wird nach Ablauf der Aufbewahrungsfrist bereinigt.">
             @if($lastPreRestoreDump)
                 <dl class="grid gap-3 text-sm md:grid-cols-3">
                     <div class="rounded-lg bg-base-200/70 p-3">

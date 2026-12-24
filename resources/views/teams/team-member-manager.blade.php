@@ -1,9 +1,7 @@
-<div>
+<div class="mx-stack-internal">
     {{-- Mitglied hinzufügen --}}
     @if (Gate::check('addTeamMember', $team))
-        <x-hr class="my-8" />
-
-        <x-ui.panel title="Mitglied hinzufügen" description="Füge per E-Mail ein neues Mitglied zu dieser Arbeitsgruppe hinzu und vergebe direkt eine passende Rolle.">
+        <x-ui.panel id="einladen" title="Mitglied hinzufügen" description="Füge per E-Mail ein neues Mitglied zu dieser Arbeitsgruppe hinzu und vergebe direkt eine passende Rolle.">
 
             <p class="text-sm text-base-content mb-4">
                 Gib die E-Mail-Adresse der Person ein, die du zu dieser Arbeitsgruppe hinzufügen möchtest.
@@ -24,6 +22,7 @@
                             @foreach ($this->roles as $index => $role)
                                 <button type="button"
                                     class="relative px-4 py-3 inline-flex w-full text-start focus:z-10 focus:outline-none focus:ring-2 focus:ring-primary {{ $index > 0 ? 'border-t border-base-300' : '' }}"
+                                    aria-pressed="{{ $addTeamMemberForm['role'] === $role->key ? 'true' : 'false' }}"
                                     wire:click="$set('addTeamMemberForm.role', '{{ $role->key }}')"
                                 >
                                     <div class="{{ isset($addTeamMemberForm['role']) && $addTeamMemberForm['role'] !== $role->key ? 'opacity-50' : '' }}">
@@ -56,13 +55,11 @@
 
     {{-- Ausstehende Einladungen --}}
     @if ($team->teamInvitations->isNotEmpty() && Gate::check('addTeamMember', $team))
-        <x-hr class="my-8" />
-
         <x-ui.panel title="Ausstehende Einladungen" description="Diese Personen wurden eingeladen und können der Arbeitsgruppe beitreten, sobald sie die Einladung annehmen.">
 
             <div class="space-y-4">
                 @foreach ($team->teamInvitations as $invitation)
-                    <div class="flex items-center justify-between rounded-lg bg-base-200 px-4 py-3">
+                    <div class="flex flex-wrap items-center justify-between gap-3 rounded-lg bg-base-200 px-4 py-3">
                         <span class="text-base-content">{{ $invitation->email }}</span>
 
                         @if (Gate::check('removeTeamMember', $team))
@@ -70,6 +67,7 @@
                                 label="Zurückziehen"
                                 class="btn-ghost btn-sm text-error"
                                 icon="o-x-mark"
+                                wire:confirm="Diese Einladung wirklich zurückziehen?"
                                 wire:click="cancelTeamInvitation({{ $invitation->id }})"
                             />
                         @endif
@@ -81,19 +79,17 @@
 
     {{-- Mitgliederliste --}}
     @if ($team->users->isNotEmpty())
-        <x-hr class="my-8" />
-
-        <x-ui.panel title="Mitglieder" description="Alle Personen, die dieser Arbeitsgruppe angehören, inklusive Rollenverwaltung und Direktaktionen.">
+        <x-ui.panel id="mitwirkende" title="Mitglieder" description="Alle Personen, die dieser Arbeitsgruppe angehören, inklusive Rollenverwaltung und Direktaktionen.">
 
             <div class="space-y-3">
                 @foreach ($team->users->sortBy('name') as $user)
-                    <div class="flex items-center justify-between rounded-lg bg-base-200 px-4 py-3">
+                    <div class="flex flex-wrap items-center justify-between gap-3 rounded-lg bg-base-200 px-4 py-3">
                         <a href="{{ route('profile.view', $user->id) }}" wire:navigate class="flex items-center gap-3 hover:opacity-80 transition-opacity">
-                            <x-avatar :image="$user->profile_photo_url" class="!w-8 !h-8" />
+                            <x-einschlag.avatar :user="$user" class="size-9" />
                             <span class="text-base-content font-medium">{{ $user->name }}</span>
                         </a>
 
-                        <div class="flex items-center gap-2">
+                        <div class="flex flex-wrap items-center gap-2">
                             {{-- Rollenmanagement --}}
                             @if (Gate::check('updateTeamMember', $team) && Laravel\Jetstream\Jetstream::hasRoles())
                                 <x-button
@@ -127,6 +123,11 @@
                 @endforeach
             </div>
         </x-ui.panel>
+    @else
+        <section id="mitwirkende" class="mx-sheet">
+            <h2>Mitglieder</h2>
+            <p>Noch keine Mitglieder in dieser Arbeitsgruppe.</p>
+        </section>
     @endif
 
     {{-- Rollenverwaltungs-Modal --}}
@@ -135,7 +136,8 @@
             @foreach ($this->roles as $index => $role)
                 <button type="button"
                     class="relative px-4 py-3 inline-flex w-full text-start focus:z-10 focus:outline-none focus:ring-2 focus:ring-primary {{ $index > 0 ? 'border-t border-base-300' : '' }}"
-                    wire:click="$set('currentRole', '{{ $role->key }}')"
+                    aria-pressed="{{ $currentRole === $role->key ? 'true' : 'false' }}"
+                        wire:click="$set('currentRole', '{{ $role->key }}')"
                 >
                     <div class="{{ $currentRole !== $role->key ? 'opacity-50' : '' }}">
                         <div class="flex items-center">

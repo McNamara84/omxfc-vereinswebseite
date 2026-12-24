@@ -1,12 +1,12 @@
 # Umsetzungsplan für das Redesign „Einschlag“
 
-**Projektstand 24.12.2026** · `main` bei `dc976c9ef` · [Figma-Prototyp und Einstiege](https://www.figma.com/design/2jPxrRryKJS0HTtILbJoHe/OMXFC-Vereinswebsite?node-id=151-78953) · [Projektübersicht](../../README.md)
+**Projektstand 24.12.2026** · `main` bei `0c30511a6` · [Figma-Prototyp und Einstiege](https://www.figma.com/design/2jPxrRryKJS0HTtILbJoHe/OMXFC-Vereinswebsite?node-id=151-78953) · [Projektübersicht](../../README.md)
 
 Ziel ist eine durchgängige Vereinswebsite, auf der Gäste die Vorteile der Mitgliedschaft verstehen und ihren Antrag abschließen können. Nach der Anmeldung finden Mitglieder ihre offenen Aufgaben, Neuigkeiten und freigeschalteten Bereiche auf Anhieb. Die Fachfunktionen der bestehenden Laravel-Anwendung bleiben erhalten.
 
 **Erster sichtbarer Meilenstein** ist die Startseite mit beiden Logos, Waashton, Vorteilen, Vereinszahlen und funktionierendem Weg zum Antrag. Danach folgen der vollständige öffentliche Bereich, der Zugang, die Kommandozentrale und die internen Funktionen.
 
-[PR #886](https://github.com/McNamara84/omxfc-vereinswebseite/pull/886) und [PR #889](https://github.com/McNamara84/omxfc-vereinswebseite/pull/889) sind in `main`. [Etappen 5 und 6](https://github.com/McNamara84/omxfc-vereinswebseite/pulls?q=is%3Apr+head%3Afeature%2Feinschlag-mitglieder-mapdrax) bündeln die Mitgliederfunktionen und MAPDRAX. Die Verwaltungsseiten folgen ab Etappe 7.
+[PR #886](https://github.com/McNamara84/omxfc-vereinswebseite/pull/886), [PR #889](https://github.com/McNamara84/omxfc-vereinswebseite/pull/889) und [PR #890](https://github.com/McNamara84/omxfc-vereinswebseite/pull/890) sind in `main`. Etappe 7 bündelt die Verwaltung, die Spielleitung und die Teamfunktionen.
 
 | Etappe im ersten PR | Ergebnis |
 | --- | --- |
@@ -223,7 +223,7 @@ Die internen Seiten teilen sich den [Rahmen mit Bereichsmotiv](../../resources/v
 
 ## 7 · Verwaltung, Rollen und Teams
 
-Die Berechtigungsprüfungen beginnen bereits mit dem jeweiligen Mitgliederbereich. Hier folgt die Umstellung der zugehörigen Verwaltungsoberflächen. Bestehende Menüziele bleiben bis dahin erreichbar.
+Die Verwaltung nutzt den [gemeinsamen Mitgliederrahmen](../../resources/views/layouts/member.blade.php) und die [Stile für die Verwaltungsseiten](../../resources/css/verwaltung.css). Bestehende Menüziele und Berechtigungsprüfungen bleiben erhalten.
 
 | Paket | Umfang | Abnahme mit Testdaten |
 | --- | --- | --- |
@@ -233,6 +233,23 @@ Die Berechtigungsprüfungen beginnen bereits mit dem jeweiligen Mitgliederbereic
 | [03d · Projekte und Administration](https://www.figma.com/design/2jPxrRryKJS0HTtILbJoHe/OMXFC-Vereinswebsite?node-id=136-83495) | Challenges, EARDRAX, Modelle, Hinweise, AGs, Belohnungen, Treffen, Maddraxikon, Kompendium und Datenbankwerkzeuge | Rollenrechte, Suche, Downloads und Bestätigungen prüfen. Wiederherstellung nur in einer isolierten Testumgebung erproben. |
 | [03e · Spielleitung](https://www.figma.com/design/2jPxrRryKJS0HTtILbJoHe/OMXFC-Vereinswebsite?node-id=136-91754) | Abenteuer, Figuren, Gegenstände, Inventare, Proben und Verbesserungen | Fachregeln, Versionierung, gleichzeitige Änderungen und Rückmeldung an Spielende erhalten. |
 | [03f · Teams und Rollen](https://www.figma.com/design/2jPxrRryKJS0HTtILbJoHe/OMXFC-Vereinswebsite?node-id=144-82991) | Einladungen, Mitgliedschaften, Zuständigkeiten, Austritt und Löschung | Nach Änderung stehen nur noch die zulässigen Aktionen zur Verfügung. Abbruch bleibt ohne Wirkung. |
+
+### Umsetzungsstand für Etappe 7
+
+[Änderungen für Etappe 7](https://github.com/McNamara84/omxfc-vereinswebseite/pulls?q=is%3Apr+head%3Afeature%2Feinschlag-verwaltung) · [Desktop mit 1440 × 900 Pixeln](../UX-Screenshots/verwaltung-1440.png) · [Mobil mit 390 × 844 Pixeln](../UX-Screenshots/verwaltung-390.png)
+
+- **03a** — Der Einstieg `/verwaltung` zeigt die Aufgaben des angemeldeten Kontos. Die Rollenwahl in Figma dient der Vorschau. Die Vereinsrolle bestimmt die Antragsprüfung, das aktive Team unter anderem die Kassenrechte. Offene Anträge lassen sich einzeln aufklappen, annehmen und ablehnen. Die Entscheidung erfordert eine Bestätigung.
+- **03b** — Kontostand, die letzten drei Buchungen und offene Freigaben stehen vor den vollständigen Tabellen. Für Buchungen und Beiträge stehen auf schmalen Bildschirmen die Feldnamen an den Werten. Die Mitgliederliste behält ihre Filter, Sortierung, Rollenbearbeitung und Exporte. Die Statistik bietet zusätzlich eine Liste der Seitenaufrufe je Route.
+- **03c** — Veranstaltungen verlinken Anmeldungen, VIP-Autoren, Programm und Merchandise. Redaktion, Auktionen, Umfragen und Hilfetouren nutzen den gemeinsamen Seitenrahmen. Die Newsletter-Vorschau zeigt Zielgruppen, Markdown-Quelltext und Bildnamen. Der Versand erfordert eine separate Bestätigung. Bei Fehlern bleiben die konkrete Meldung und der Hinweis zur erneuten Bildauswahl erhalten.
+- **03d** — Projekte, Online-Treffen, Belohnungen, Kurznachrichten, Arbeitsgruppen, Maddraxikon und Kompendium sind über die Verwaltung erreichbar. Die Datenbankwerkzeuge bleiben an die vorhandene Konfiguration und die Adminrolle gebunden. Die Wiederherstellung zeigt vor der Bestätigung den ausgewählten Dateinamen.
+- **03e und 03f** — Die aktive Leitung der AG Rollenspiel findet unter `/verwaltung/spielleitung` die Werkzeuge und die ältesten offenen Verbesserungsanträge. Die Teamverwaltung verlinkt Einladungen, Rollen und Löschung entsprechend den bestehenden Rechten.
+- **Abgrenzung zum Prototyp** — Ein Nachweis ist der bisherige Abschluss einer Challenge. „Nachbesserung anfragen“ öffnet eine E-Mail an das zuständige Mitglied. Der Abschluss bleibt bis zur Gutschrift offen. Für eigene Nachweisdateien, einen internen Rückfragedialog oder einen weiteren Status wäre eine gesonderte fachliche Entscheidung nötig. Etappe 7 kommt ohne Datenbankmigration aus.
+
+Die [Rollentests](../../tests/Feature/VerwaltungTest.php) prüfen unter anderem den Wechsel der aktiven AG, den Entzug der Spielleitung und den Zugriff auf Mitgliedsanträge. Der [Browsertest](../../tests/e2e/verwaltung.spec.js) verwendet die Testkonten aus dem vorhandenen Playwright-Setup. Mit `UX_CAPTURE_SCREENSHOTS=1` lassen sich die beiden Vergleichsbilder in Chromium neu erzeugen.
+
+Lokal bestanden 1.472 PHP-Tests für die betroffenen Bereiche und alle 865 Vitest-Tests. Der Produktionsbuild einschließlich Größenkontrolle, Pint, Rector, PHPStan und die PHP-8.6-Prüfung der kompilierten Ansichten waren erfolgreich. Das gemeinsame CSS umfasst nach gzip-Komprimierung 68.237 Byte, 1.162 Byte mehr als nach Etappe 6.
+
+Die gemeinsame Sichtprüfung auf der Testinstanz sowie die Bedienung auf einem echten Telefon mit geöffneter Tastatur bleiben Teil der Abnahme. Die PHP-Tests simulieren Newsletter-Zustellung und Datenbankimport. Die Abbruchtests im Browser lösen weder Versand noch Import aus.
 
 ## 8 · Abnahme und Veröffentlichung
 
@@ -251,10 +268,10 @@ Die Beispiele setzen den eingerichteten [Entwicklungs- und Teststack](../../READ
 
 ~~~powershell
 npm run build
-npm run docker:dev:test:php -- --filter='HomePage|HomeStatistics|MitgliedWerden|MitgliedschaftController|CustomEmailVerification|UxNavigation|NavigationSearch|Dashboard|MitgliederIndex|BelohnungenIndex|TodoLivewire|RezensionLivewire|HoerbuchLivewire|Statistik|Maddraxiversum'
+npm run docker:dev:test:php -- --filter='HomePage|HomeStatistics|MitgliedWerden|MitgliedschaftController|CustomEmailVerification|UxNavigation|NavigationSearch|Dashboard|MitgliederIndex|BelohnungenIndex|TodoLivewire|RezensionLivewire|HoerbuchLivewire|Statistik|Maddraxiversum|Verwaltung|Kassenbuch|Newsletter|TeamPolicy|RpgProgressionHttp'
 npm run test:vitest -- tests/Vitest/ux.test.js tests/Vitest/theme-bootstrap.test.js tests/Vitest/dashboard-accessibility.test.js tests/Vitest/mitglieder-accessibility.test.js tests/Vitest/statistik.test.js tests/Vitest/maddraxiversum
 npm run test:e2e:docker -- tests/e2e/homepage.spec.js tests/e2e/mitglieder.spec.js tests/e2e/mitglied-werden.spec.js tests/e2e/mitglied-werden-form.spec.js tests/e2e/navigation-search.spec.js tests/e2e/dashboard.spec.js --project=chromium
-npm run test:e2e:docker -- tests/e2e/ux-pages.spec.js tests/e2e/ux-roles.spec.js tests/e2e/ux-workflows.spec.js tests/e2e/feature-lifecycle.spec.js --project=chromium
+npm run test:e2e:docker -- tests/e2e/verwaltung.spec.js tests/e2e/ux-pages.spec.js tests/e2e/ux-roles.spec.js tests/e2e/ux-workflows.spec.js tests/e2e/feature-lifecycle.spec.js --project=chromium
 ~~~
 
 Bei Änderungen an Buchungen oder parallelen Freischaltungen die einschlägigen MariaDB-Tests auf einer isolierten Testdatenbank ergänzen. Die gezielten Prüfungen ergänzen die regulären CI-Läufe.

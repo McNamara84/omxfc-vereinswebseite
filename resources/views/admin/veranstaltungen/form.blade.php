@@ -1,5 +1,5 @@
 <x-member-layout :title="$isCreate ? 'Veranstaltung anlegen' : $veranstaltung->titel" description="Pflege strukturierte Veranstaltungsdaten und freie Markdown-Abschnitte.">
-    <div class="mx-auto flex max-w-7xl flex-col gap-6 px-4 py-8 sm:px-6 lg:px-8">
+    <x-member-page class="space-y-6">
         <x-ui.page-header
             eyebrow="Adminbereich"
             :title="$isCreate ? 'Neue Veranstaltung' : 'Veranstaltung bearbeiten'"
@@ -188,7 +188,7 @@
         </x-ui.panel>
 
         @unless ($isCreate)
-            <x-ui.panel title="Merchandise" description="Pflege bis zu 10 optionale Zusatzartikel mit Preis, Aktiv-Status und festen Varianten pro Veranstaltung.">
+            <x-ui.panel id="merchandise" title="Merchandise" description="Pflege bis zu 10 optionale Zusatzartikel mit Preis, Aktiv-Status und festen Varianten pro Veranstaltung.">
                 <div class="space-y-4">
                     @php($submittedMerchFormId = old('merch_form_id'))
                     @forelse ($merchartikel as $artikel)
@@ -300,7 +300,7 @@
                 </div>
             </x-ui.panel>
 
-            <x-ui.panel title="Freie Inhalte" description="Ergänze beliebig viele Markdown-Abschnitte für Programm, FAQ, Hinweise oder Archivtexte.">
+            <x-ui.panel id="programm" title="Freie Inhalte" description="Ergänze beliebig viele Markdown-Abschnitte für Programm, FAQ, Hinweise oder Archivtexte.">
                 <div class="space-y-4">
                     @foreach ($abschnitte as $abschnitt)
                         <form method="POST" action="{{ route('admin.veranstaltungen.abschnitte.update', [$veranstaltung, $abschnitt]) }}" class="rounded-box border border-base-300 p-4 space-y-3">
@@ -378,5 +378,5 @@
                 </div>
             </x-ui.panel>
         @endunless
-    </div>
+    </x-member-page>
 </x-member-layout>

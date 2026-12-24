@@ -1,13 +1,21 @@
 <x-member-layout>
-    <x-member-page class="space-y-6">
+    <x-member-page class="mx-statistics space-y-6">
         <x-ui.page-header
-            title="Seitenaufrufe"
+            title="Verwaltungsstatistik"
             eyebrow="Admin-Statistiken"
-            description="Zentrale Kennzahlen, Aktivitätstrends und Browserdaten der Website-Nutzung in einer gemeinsamen Admin-Ansicht."
+            description="Seitenaufrufe, aktive Mitglieder und verwendete Geräte."
         />
 
-        <x-ui.panel title="Sofortbild" description="Die wichtigsten Kennzahlen für Startseite, aktuelle Aktivität und Trendvergleich auf einen Blick.">
-        <div class="grid gap-6 lg:grid-cols-4">
+        <nav class="mx-jumps" aria-label="In der Statistik">
+            <a href="#aktivitaet">Aktivität</a>
+            <a href="#aufrufe">Seitenaufrufe</a>
+            <a href="#browser">Browser und Geräte</a>
+            <a href="#nutzung">Nach Mitglied</a>
+            <a href="#zeiten">Uhrzeit und Wochentag</a>
+        </nav>
+
+        <x-ui.panel title="Überblick">
+        <div class="mx-stat-summary">
             {{-- Startseiten-Aufrufe --}}
             <section aria-labelledby="homepage-visits-heading">
                 <x-stat
@@ -65,25 +73,27 @@
         @php($dailyActiveSeries = collect($dailyActiveUsers['series']))
         @php($recentDailyActiveSeries = $dailyActiveSeries->slice(-7)->values())
         @php($recentDailyActiveMax = max($recentDailyActiveSeries->max('total') ?? 0, 1))
-        <x-ui.panel title="Aktive Mitglieder (letzte 7 Tage)" description="Kompakter Verlauf der letzten sieben Tage, um Ausschläge und schwächere Tage sofort zu erkennen.">
+        <x-ui.panel id="aktivitaet" title="Aktive Mitglieder (letzte 7 Tage)" description="Kompakter Verlauf der letzten sieben Tage, um Ausschläge und schwächere Tage sofort zu erkennen.">
             @if($recentDailyActiveSeries->isEmpty())
                 <x-slot:empty>
                     <x-icon name="o-chart-bar" class="w-12 h-12 opacity-30 mx-auto" />
                     <p class="mt-2">Noch keine Login-Daten vorhanden.</p>
                 </x-slot:empty>
             @else
-                <div class="flex items-end justify-between gap-1 h-24" aria-hidden="true">
+                <div class="flex items-end justify-between gap-1 h-32">
                     @foreach ($recentDailyActiveSeries as $entry)
                         @php($barHeight = $recentDailyActiveMax > 0 ? (int) round(($entry['total'] / $recentDailyActiveMax) * 100) : 0)
                         @php($dayLabel = \Carbon\Carbon::parse($entry['date'])->translatedFormat('D'))
-                        <div class="flex-1 flex flex-col items-center text-xs opacity-60">
+                        <div class="flex h-full flex-1 flex-col items-center text-xs">
+                            <span class="sr-only">{{ \Carbon\Carbon::parse($entry['date'])->format('d.m.Y') }}</span>
+                            <strong>{{ $entry['total'] }}</strong>
                             <span class="flex h-full w-full items-end">
                                 <span
                                     class="w-full rounded-t-md {{ $entry['total'] === 0 ? 'bg-base-300' : 'bg-primary' }}"
                                     style="height: {{ $entry['total'] === 0 ? '4px' : max($barHeight, 12) . '%' }}"
                                 ></span>
                             </span>
-                            <span class="mt-1 block text-[10px] uppercase tracking-wide">{{ $dayLabel }}</span>
+                            <span aria-hidden="true" class="mt-1 block text-xs uppercase tracking-wide">{{ $dayLabel }}</span>
                         </div>
                     @endforeach
                 </div>
@@ -92,7 +102,7 @@
 
         {{-- Seitenaufrufe nach Route --}}
         @php($hasRouteData = $visitData->isNotEmpty())
-        <section aria-labelledby="route-visits-heading">
+        <section id="aufrufe" aria-labelledby="route-visits-heading">
         <x-ui.panel class="mb-8">
             <x-slot:header>
                 <div class="space-y-2">
@@ -114,6 +124,19 @@
                     aria-hidden="{{ $hasRouteData ? 'false' : 'true' }}"
                 ></canvas>
             </div>
+            @if ($hasRouteData)
+                <details class="mt-4">
+                    <summary class="cursor-pointer font-semibold text-primary">Seitenaufrufe als Liste</summary>
+                    <dl class="mt-2 divide-y divide-base-300">
+                        @foreach ($visitData as $row)
+                            <div class="flex justify-between gap-3 py-2">
+                                <dt>{{ $row['path'] }}</dt>
+                                <dd>{{ number_format($row['total'], 0, ',', '.') }}</dd>
+                            </div>
+                        @endforeach
+                    </dl>
+                </details>
+            @endif
         </x-ui.panel>
         </section>
 
@@ -121,7 +144,7 @@
         @php($hasBrowserUsageByBrowser = $browserUsageByBrowser->isNotEmpty())
         @php($hasBrowserUsageByFamily = $browserUsageByFamily->isNotEmpty())
         @php($hasDeviceUsage = $deviceUsage->isNotEmpty())
-        <x-ui.panel title="Browsernutzung unserer Mitglieder" description="Basierend auf den letzten 30 Tagen aktiver Mitglieder." class="mb-8">
+        <x-ui.panel id="browser" title="Browsernutzung unserer Mitglieder" description="Basierend auf den letzten 30 Tagen aktiver Mitglieder." class="mb-8">
             <div class="grid grid-cols-1 gap-10 xl:grid-cols-3">
                 {{-- Beliebteste Browser --}}
                 <div class="flex flex-col items-center">
@@ -218,7 +241,7 @@
 
         {{-- Seitenaufrufe nach Nutzer:in --}}
         @php($hasUserVisitData = $userVisitData->isNotEmpty())
-        <x-ui.panel title="Seitenaufrufe nach Nutzer:in" description="Aggregiert nach der jeweiligen Hauptroute." class="mb-8">
+        <x-ui.panel id="nutzung" title="Seitenaufrufe nach Nutzer:in" description="Aggregiert nach der jeweiligen Hauptroute." class="mb-8">
             <div class="mb-4">
                 <label for="userSelect" class="sr-only">Nutzer:in auswählen</label>
                 <select
@@ -245,7 +268,7 @@
         </x-ui.panel>
 
         {{-- Aktive Mitglieder nach Uhrzeit --}}
-        <x-ui.panel title="Aktive Mitglieder nach Uhrzeit" description="Durchschnittliche Anzahl aktiver Mitglieder pro Stunde." class="mb-8">
+        <x-ui.panel id="zeiten" title="Aktive Mitglieder nach Uhrzeit" description="Durchschnittliche Anzahl aktiver Mitglieder pro Stunde." class="mb-8">
             <div class="mb-4">
                 <label for="weekdaySelect" class="sr-only">Wochentag auswählen</label>
                 <select

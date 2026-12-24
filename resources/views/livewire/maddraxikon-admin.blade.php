@@ -1,5 +1,5 @@
-<div class="py-12">
-    <div class="mx-auto max-w-7xl space-y-6 px-4 sm:px-6 lg:px-8">
+<div>
+    <x-member-page class="space-y-6">
         <x-ui.page-header
             eyebrow="Adminbereich"
             title="Maddraxikon-Baxx"
@@ -25,6 +25,14 @@
             </x-slot:actions>
         </x-ui.page-header>
 
+        <nav class="mx-jumps" aria-label="Maddraxikon">
+            <a href="#regeln">Regeln</a>
+            <a href="#betrieb">Betriebszustand</a>
+            <a href="#beitraege">Beiträge</a>
+            <a href="#konten">Kontoverknüpfungen</a>
+            <a href="#buchungen">Baxx-Ereignisse</a>
+        </nav>
+
         <x-ui.panel title="Maddraxikon-Serienbonus" description="Ein zusätzlicher Bonus pro Aktivitätstag: 1, 2, 3 … Baxx. Das reguläre Tageslimit gilt nur für Beitrags-Baxx.">
             <p class="text-sm">{{ $streakOpenCount }} Mitglieder mit offener Tagesberechnung. {{ config('maddraxikon.streaks.enabled') ? 'Serienbonus freigeschaltet.' : 'Serienbonus deaktiviert.' }}</p>
             @if($streakRun?->last_error)<p class="mt-2 text-sm text-error">Letzte Prüfung: {{ $streakRun->last_error }}</p>@endif
@@ -49,6 +57,7 @@
         </x-ui.panel>
 
         <x-ui.panel
+            id="regeln"
             title="Maddraxikon-Baxx-Regeln"
             description="Versionierte Regeln nach Netto-Zuwachs pro 30-Minuten-Sitzung. Maßgeblich ist der Zeitpunkt der letzten Bearbeitung."
         >
@@ -194,6 +203,7 @@
         </x-ui.panel>
 
         <x-ui.panel
+            id="betrieb"
             title="Betriebszustand"
             description="Die Schalter werden ausschließlich über die Serverkonfiguration geändert."
         >
@@ -399,6 +409,7 @@
         </x-ui.panel>
 
         <x-ui.panel
+            id="beitraege"
             title="Importierte Beiträge"
             description="Fachliche Ablehnungen und technische Prüfprobleme werden getrennt ausgewiesen. Technische Fehler können gezielt erneut geprüft werden."
         >
@@ -512,6 +523,7 @@
         </x-ui.panel>
 
         <x-ui.panel
+            id="konten"
             title="Letzte Kontoverknüpfungen"
             description="Zuletzt geänderte Maddraxikon-Zuordnungen. OAuth-Kennungen und Tokens werden hier nicht angezeigt."
         >
@@ -641,6 +653,7 @@
         </x-ui.panel>
 
         <x-ui.panel
+            id="buchungen"
             title="Letzte Baxx-Ereignisse"
             description="Unveränderliches Vergabeprotokoll einschließlich Deckelung und administrativer Gegenbuchungen."
         >
@@ -952,5 +965,5 @@
                 />
             </x-slot:actions>
         </x-modal>
-    </div>
+    </x-member-page>
 </div>

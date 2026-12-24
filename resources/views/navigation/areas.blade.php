@@ -17,7 +17,7 @@
             </button>
             <h2 class="mx-title">Bereiche</h2>
             <div class="mx-tile">
-                @foreach ($navigation['featured'] as $entry)
+                @foreach (array_merge($navigation['featured'], $navigation['direct']) as $entry)
                     <a href="{{ $entry['href'] }}" wire:navigate><x-mary-icon :name="$entry['icon']" /> {{ $entry['title'] }}</a>
                 @endforeach
                 @foreach ($navigation['sections'] as $section)

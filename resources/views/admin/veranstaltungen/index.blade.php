@@ -1,9 +1,9 @@
 <x-member-layout title="Veranstaltungen verwalten" description="Verwalte öffentliche Veranstaltungen, Inhalte und Module zentral im Admin-Bereich.">
-    <div class="mx-auto flex max-w-7xl flex-col gap-6 px-4 py-8 sm:px-6 lg:px-8">
+    <x-member-page class="space-y-6">
         <x-ui.page-header
             eyebrow="Adminbereich"
             title="Veranstaltungen verwalten"
-            description="Pflege Inhalte, Aktivierungsstatus und die angebundenen Module pro Veranstaltung."
+            description="Plane Programm, Anmeldungen und Auftritte der VIP-Autoren."
         >
             <x-slot:actions>
                 <x-button label="Neue Veranstaltung" link="{{ route('admin.veranstaltungen.create') }}" icon="o-plus" class="btn-primary" />
@@ -16,11 +16,15 @@
             </x-alert>
         @endif
 
-        <div class="grid gap-5 lg:grid-cols-2">
-            @foreach ($veranstaltungen as $veranstaltung)
-                <x-ui.panel :title="$veranstaltung->titel" :description="$veranstaltung->untertitel ?: 'Veranstaltung ohne Untertitel'">
-                    <div class="space-y-4">
-                        <div class="flex flex-wrap gap-2 text-sm">
+        <div class="mx-stack-internal">
+            @forelse ($veranstaltungen as $veranstaltung)
+                <div class="mx-columns-internal">
+                    <section class="mx-sheet">
+                        <h2>{{ $veranstaltung->titel }}</h2>
+                        @if ($veranstaltung->untertitel)
+                            <p class="mb-4">{{ $veranstaltung->untertitel }}</p>
+                        @endif
+                        <div class="mb-4 flex flex-wrap gap-2 text-sm">
                             <x-badge :value="ucfirst($veranstaltung->status)" class="badge-outline" />
                             @if ($veranstaltung->ist_highlight)
                                 <x-badge value="Aktuelle Hauptveranstaltung" class="badge-primary" icon="o-star" />
@@ -36,7 +40,7 @@
                             @endif
                         </div>
 
-                        <dl class="grid gap-2 text-sm text-base-content/75 sm:grid-cols-2">
+                        <dl class="mb-4 grid gap-2 text-sm text-base-content/75 sm:grid-cols-2">
                             <div>
                                 <dt class="font-semibold text-base-content">Slug</dt>
                                 <dd>{{ $veranstaltung->slug }}</dd>
@@ -59,15 +63,24 @@
                             <p class="text-sm text-base-content/70">Archivierte Veranstaltung. Anmeldeliste weiterhin verfügbar.</p>
                         @endif
 
-                        <div class="flex flex-wrap gap-2">
-                            <x-button label="Bearbeiten" link="{{ route('admin.veranstaltungen.edit', $veranstaltung) }}" class="btn-primary btn-sm" />
-                            <x-button label="Anmeldungen" link="{{ route('admin.veranstaltungen.anmeldungen', $veranstaltung) }}" class="btn-ghost btn-sm" />
-                            <x-button label="VIP-Autoren" link="{{ route('admin.veranstaltungen.vip-authors', $veranstaltung) }}" class="btn-ghost btn-sm" />
-                            <x-button label="Öffentliche Seite" link="{{ route('veranstaltungen.show', $veranstaltung) }}" class="btn-ghost btn-sm" />
-                        </div>
-                    </div>
-                </x-ui.panel>
-            @endforeach
+                        <x-einschlag.management-link :href="route('admin.veranstaltungen.anmeldungen', $veranstaltung)"
+                            icon="o-ticket" title="Anmeldungen" description="Teilnahmen, Zahlungen und Merchandise" />
+                        <x-einschlag.management-link :href="route('admin.veranstaltungen.vip-authors', $veranstaltung)"
+                            icon="o-users" title="VIP-Autoren" description="Gäste und Auftritte verwalten" />
+                    </section>
+                    <aside class="mx-sheet">
+                        <h2>Veranstaltung</h2>
+                        <a class="btn btn-primary w-full justify-between" href="{{ route('admin.veranstaltungen.edit', $veranstaltung) }}">
+                            Bearbeiten <x-icon name="o-arrow-right" />
+                        </a>
+                        <a class="mx-row-link" href="{{ route('admin.veranstaltungen.edit', $veranstaltung) }}#programm">Programm und Inhalte</a>
+                        <a class="mx-row-link" href="{{ route('admin.veranstaltungen.edit', $veranstaltung) }}#merchandise">Merchandise</a>
+                        <a class="mx-row-link" href="{{ route('veranstaltungen.show', $veranstaltung) }}">Öffentliche Seite</a>
+                    </aside>
+                </div>
+            @empty
+                <p class="mx-sheet">Es sind noch keine Veranstaltungen angelegt.</p>
+            @endforelse
         </div>
-    </div>
+    </x-member-page>
 </x-member-layout>
