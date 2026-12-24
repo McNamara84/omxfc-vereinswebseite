@@ -126,7 +126,7 @@ class NewsletterArchivAdminController extends Controller
         ]);
 
         return redirect()
-            ->route('newsletter.archiv.admin.edit', $newsletterAusgabe)
+            ->back(fallback: route('newsletter.archiv.admin.edit', $newsletterAusgabe))
             ->with('status', 'Newsletter-Ausgabe veröffentlicht.');
     }
 
