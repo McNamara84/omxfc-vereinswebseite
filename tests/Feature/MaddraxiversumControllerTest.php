@@ -40,6 +40,55 @@ beforeEach(function (): void {
     Config::set('app.testing_minimal_layout', true);
 });
 
+test('Landán is unlocked with Britana including both plates and the three detail sheets', function (): void {
+    $base = '/maddraxiversum/karte/ittalya/landan/';
+    $world = '/maddraxiversum/karte/welt/landan/';
+    $assets = ['katalog', 'uebersicht', 'panorama', 'umland', 'bunker', '13/4093/2723',
+        '18/131007/87161', '18/131017/87171', '18/130980/87178', '18/130979/87155'];
+    $this->actingAs($this->unlockedMapMember(['beljeq']));
+    $this->get('/maddraxiversum')->assertDontSee('data-landan-url');
+    foreach ($assets as $asset) {
+        $this->get($base.$asset)->assertForbidden();
+    }
+
+    $this->actingAs($this->unlockedMapMember(['britana']));
+    $this->get('/maddraxiversum')->assertSee('data-landan-url')->assertDontSee('data-world-landan-url');
+    $this->get($world.'bunker')->assertForbidden();
+    $this->getJson($base.'katalog')->assertOk()->assertJsonCount(45, 'places')
+        ->assertJsonCount(4, 'stations')->assertJsonCount(4, 'places.2.alternatives')
+        ->assertJsonPath('places.4.points.0', [-0.08843, 51.5142])
+        ->assertJsonPath('places.28.id', '29')->assertJsonPath('stations.3.id', 'D')
+        ->assertJsonMissingPath('places.37.points')->assertJsonMissingPath('places.44.alternatives.0.points');
+    foreach (array_slice($assets, 1) as $asset) {
+        $this->get($base.$asset)->assertOk()->assertHeader('Content-Type', 'image/webp');
+    }
+    $this->get($base.'kugeln')->assertNotFound();
+    $this->get('/maddraxiversum/karte/ittalya/millan/bunker')->assertNotFound();
+    $this->get($base.'18/131072/87161')->assertNotFound();
+    $fog = new MaddraxiversumFog(['britana']);
+    expect(MaddraxiversumAtlas::Landan->available())->toBeTrue()
+        ->and(MaddraxiversumAtlas::Landan->nativeZoom(18, 131007, 87161))->toBe(18)
+        ->and(MaddraxiversumAtlas::Landan->nativeZoom(18, 130979, 87155))->toBe(16)
+        ->and(MaddraxiversumAtlas::validPosition(51.5142, -0.08843, 18, $fog))->toBeTrue()
+        ->and(MaddraxiversumAtlas::validPosition(51.55, -0.15, 15, $fog))->toBeTrue()
+        ->and(MaddraxiversumAtlas::validPosition(51.55, -0.15, 16, $fog))->toBeFalse();
+});
+
+test('Landán feedback keeps the original Britana permission and layer', function (): void {
+    $position = ['lat' => 51.499749, 'lng' => -0.12538, 'zoom' => 17, 'fog' => true];
+    $this->actingAs($this->unlockedMapMember([]));
+    $this->postJson('/maddraxiversum/feedback', $position + ['message' => 'Bitte das Tor 29 prüfen.'])
+        ->assertJsonValidationErrors('zoom');
+    $this->actingAs($this->actingMember('Vorstand'));
+    $link = app(MapFeedbackLink::class);
+    $this->get($link->url($position))->assertOk()->assertDontSee('data-landan-url');
+    $url = $link->url($position, ['britana']);
+    $query = '?'.parse_url($url, PHP_URL_QUERY);
+    $this->get($url)->assertOk()->assertSee('data-landan-url')->assertDontSee('data-world-landan-url');
+    $this->get('/maddraxiversum/karte/ittalya/landan/bunker'.$query)->assertOk();
+    $this->get('/maddraxiversum/karte/welt/landan/umland'.$query)->assertForbidden();
+});
+
 test('Bryssels is part of Beljeq and keeps its six distant destinations off the geographic grid', function (): void {
     $base = '/maddraxiversum/karte/ittalya/bryssels/';
     $world = '/maddraxiversum/karte/welt/bryssels/';

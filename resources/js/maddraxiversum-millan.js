@@ -3,18 +3,21 @@ import { atlasAt, atlasUrl, grids, camera, cameraLimits, detailMax, positionZoom
 import { mountMillanUI } from './maddraxiversum-millan-ui';
 import { coellenTargets } from './maddraxiversum-coellen';
 import { brysselsTargets } from './maddraxiversum-bryssels';
+import { lakeView, landanTargets } from './maddraxiversum-landan';
 
-const names = { millan: 'Millan', zueri: 'Züri', coellen: 'Coellen', bryssels: 'Bryssels' };
+const names = { millan: 'Millan', zueri: 'Züri', coellen: 'Coellen', bryssels: 'Bryssels', landan: 'Landán' };
 const limitsByCity = {
     millan: 'Hier endet der Detailplan. Für mehr Details „Stadtkern“ wählen.',
     zueri: 'Hier endet die Karte bei Z15. Für mehr Details Züri, Tempel oder Dorf wählen.',
     coellen: 'Hier endet die Karte bei Z15. Für mehr Details Stadt, Domviertel, Westtor oder Schälsick wählen.',
     bryssels: 'Hier endet die Karte bei Z15. Für mehr Details Dorf oder Südtor wählen.',
+    landan: 'Hier endet die Karte bei Z15. Für mehr Details Kratersee oder Westminster wählen.',
 };
 
 const targets = {
     ...coellenTargets,
     ...brysselsTargets,
+    ...landanTargets,
     zueri: [[47.3677, 8.5397], 15],
     lake: [[47.274, 8.758], 13],
     temple: [[47.3325, 8.533], 16],
@@ -215,6 +218,7 @@ export function mountAtlas(root, map, scale, signal, initial, worldTiles) {
             Object.assign(map.options, { inertia: false, maxBoundsViscosity: 1 });
             map.setMaxZoom(detailMax);
             map.invalidateSize({ pan: false });
+            if (name === 'landan') [point, zoom] = lakeView(map);
             const view = camera(map, point, zoom, 1, atlas.grid);
             if (!view) {
                 leave(home.center, home.zoom);
@@ -227,6 +231,7 @@ export function mountAtlas(root, map, scale, signal, initial, worldTiles) {
             root.focus({ preventScroll: true });
             if (name === 'montsaa') ui.locate('21');
             if (name === 'temple') ui.locate('15');
+            if (name === 'landanBunker') ui.locate('29');
         } catch (error) {
             if (request.signal.aborted) return;
             pending = null;
@@ -266,6 +271,7 @@ export function mountAtlas(root, map, scale, signal, initial, worldTiles) {
 
     function jump(name) {
         message('');
+        if (atlas && name === 'landan') return move(...lakeView(map));
         const [point, zoom] = targets[name];
         if (root.parentElement.clientWidth < 700) {
             if (name === 'millan') return move([45.464, 9.188], zoom);

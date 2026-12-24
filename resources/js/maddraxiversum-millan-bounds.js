@@ -2,8 +2,9 @@ import millan from '../maps/maddraxiversum/millan/bounds.json';
 import zueri from '../maps/maddraxiversum/zueri/bounds.json';
 import coellen from '../maps/maddraxiversum/coellen/bounds.json';
 import bryssels from '../maps/maddraxiversum/bryssels/bounds.json';
+import landan from '../maps/maddraxiversum/landan/bounds.json';
 
-export const grids = { millan, zueri, coellen, bryssels };
+export const grids = { millan, zueri, coellen, bryssels, landan };
 
 export function atlasUrl(root, city, fog) {
     if (!city) return null;

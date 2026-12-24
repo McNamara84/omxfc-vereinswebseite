@@ -39,7 +39,7 @@
                 <div class="atlas-routes" data-routes hidden></div>
                 <button type="button" class="atlas-feature" data-distant hidden>
                     <img alt="" hidden>
-                    Fernziele in Beljeq <span>32 – 37</span>
+                    <span data-distant-name>Fernziele in Beljeq</span> <span data-distant-range>32 – 37</span>
                 </button>
                 <div class="millan-legend" data-sewer-key hidden>
                     <span>Kanäle und Snäkken · Verlauf ergänzt</span>
@@ -92,6 +92,7 @@
                 <small></small>
                 <h2 id="atlas-plate-title"></h2>
             </div>
+            <button type="button" data-plate-labels hidden aria-pressed="true">Ortsnamen</button>
             <button type="button" data-plate-close aria-label="Schließen" autofocus>×</button>
         </header>
         <div class="atlas-drawing"><img alt=""><div></div></div>

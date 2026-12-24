@@ -8,6 +8,8 @@ import { purchaseViewport } from '../../resources/js/maddraxiversum-countries';
 import grid from '../../resources/maps/maddraxiversum/millan/bounds.json';
 import catalog from '../../resources/maps/maddraxiversum/millan/catalog.json';
 import manifest from '../../resources/maps/maddraxiversum/millan/manifest.json';
+import landan from '../../resources/maps/maddraxiversum/landan/catalog.json';
+import landanManifest from '../../resources/maps/maddraxiversum/landan/manifest.json';
 import template from '../../resources/views/maddraxiversum/millan.blade.php?raw';
 
 const center = L.latLng(45.4625, 9.186389);
@@ -29,7 +31,8 @@ function prepareMap() {
     vi.stubGlobal('Image', class {
         constructor() {
             const image = document.createElement('img');
-            Object.defineProperties(image, { naturalWidth: { value: 2304 }, naturalHeight: { value: 1792 } });
+            const [width, height] = root.dataset.landanUrl ? landanManifest.overview : [2304, 1792];
+            Object.defineProperties(image, { naturalWidth: { value: width }, naturalHeight: { value: height } });
             image.decode = vi.fn().mockResolvedValue(undefined);
             return image;
         }
@@ -168,6 +171,65 @@ it('supports independent layers, directory, detail and full cleanup on a real Le
     expect(find('[data-millan]').hidden).toBe(true);
     expect(find('.millan-markers')).toBeNull();
     expect(URL.revokeObjectURL).toHaveBeenCalled();
+});
+
+it('enters Landán from each marker and keeps all 59 destinations reachable on the same Leaflet map', async () => {
+    const service = mount();
+    root.dataset.landanUrl = '/landan/__asset__?review=token';
+    fetch.mockResolvedValue({
+        ok: true, json: async () => ({ ...landan, coverage: landanManifest.coverage }), blob: async () => new Blob(),
+    });
+    const plate = find('.atlas-plate');
+    plate.showModal = () => { plate.open = true; };
+    plate.close = () => { plate.open = false; };
+    const home = L.latLng(51.505, -0.124);
+    map.setView(home, 12, { animate: false });
+    expect(service.canJump('landan')).toBe(true);
+    service.jump('landan');
+    await ready();
+    expect(find('.millan-story h3').textContent).toBe('Im Krater der City');
+    expect(find('[data-pin="05"]').hidden).toBe(false);
+    expect(find('[data-pin="08"]').hidden).toBe(false);
+    expect(find('[data-layer=history]').closest('label').hidden).toBe(true);
+    expect(find('[data-layer=sewer]').closest('label').hidden).toBe(true);
+    expect(find('[data-distant] img').src).toContain('/landan/umland?review=token');
+    for (const main of landan.places) {
+        for (const place of [main, ...(main.alternatives ?? [])]) {
+            find('[data-millan-directory]').click();
+            find('#millan-index [data-locate="' + place.id + '"]').click();
+            if (place.position) {
+                expect(plate.open).toBe(true);
+                expect(plate.querySelector('h3').textContent).toBe(main.id + ' · ' + place.title);
+                plate.querySelector('[data-plate-close]').click();
+            } else {
+                expect(find('.millan-story h3').textContent).toBe(place.title);
+                expect(find('[data-millan-body]').textContent).toBe(place.body);
+                expect(find('[data-pin="' + place.id + '"] b').textContent).toBe(main.id);
+                expect(map.getZoom()).toBe(place.zoom);
+                if (main.group) expect(find('[data-millan-related] [aria-current=true]').textContent).toBe(place.title);
+            }
+        }
+    }
+    find('[data-region=landan]').click();
+    expect(map.getZoom()).toBe(15);
+    find('[data-millan-back]').click();
+    expect(map.getCenter().distanceTo(home)).toBeLessThan(1);
+    service.jump('landanBunker');
+    await ready();
+    expect(map.getZoom()).toBe(17);
+    for (const [id, letter] of [['29', 'A'], ['31', 'D']]) {
+        if (id === '31') find('[data-millan-related] [data-locate="31"]').click();
+        const viewpoint = map.getCenter();
+        find('[data-feature]').click();
+        expect(plate.querySelector('h3').textContent.startsWith(letter)).toBe(true);
+        plate.querySelector('[data-plate-close]').click();
+        expect(map.getCenter().equals(viewpoint)).toBe(true);
+        expect(find('[data-pin="' + id + '"]').getAttribute('aria-pressed')).toBe('true');
+    }
+    await service.changeFog(false, null);
+    expect(service.active).toBe(false);
+    expect(find('.millan-markers')).toBeNull();
+    expect(find('[data-distant] img').hasAttribute('src')).toBe(false);
 });
 
 it('offers a retry instead of switching on a missing overview and preserves the previous fog layer on failure', async () => {

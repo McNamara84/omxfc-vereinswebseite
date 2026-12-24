@@ -30,6 +30,10 @@ Der gemeinsame Ritt beginnt bei den [Himmelskugeln aus MX 15](https://de.maddrax
 
 Der Fußweg führt von dort zum französischen Tunnelportal. Am Portal wechselt die Linie zur Schienendarstellung. Laut [MX 16](https://de.maddraxikon.com/index.php?title=30_Meilen_unter_dem_Meer&oldid=122680) gehen beide im Südtunnel zunächst weiter zu Fuß. Die genaue Stelle, an der sie auf die Draisine steigen, ist unbekannt.
 
+## MX 17 in Landán
+
+Der Reiseanker von MX 17 liegt am British Museum bei 51,5194° N und 0,127° W. Das Haus des Todes trägt in der [Stadtkarte von Landán](maddraxiversum-landan.md) die Nummer 14. Der Weltort öffnet dagegen den Kratersee. Der Marker „Bunker London“ führt zu 29 bei Westminster Hall. Die Buchmarker von MX 18, 74 und 97 bleiben separat anwählbar. Die Otowajii in der Übersicht des Umlands zeigt einen möglichen Verlauf der M20.
+
 ## MX 20 mit dem Sklavenzug nach Plymeth
 
 Nach dem Sklavenspiel bei [Saamton](https://de.maddraxikon.com/index.php?title=Saamton&oldid=124651) führt [Emroc](https://de.maddraxikon.com/index.php?title=Emroc&oldid=120586) die Gefangenen über die Küstenroute. Wegen des Krieges zwischen Walac und Estaru meidet er die Nordstraße. Die gemeinsame Fußetappe verbindet das Tal des Todes aus MX 19 mit dem Hafen von Plymeth aus MX 21.
