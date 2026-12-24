@@ -43,6 +43,9 @@ it('indexes 57 entries and 19 subentries with valid targets on the map or the ap
         expect(atlasAt(L.latLng(coords))).toBe('inseln');
         expect(inselnAtlas.region(L.latLng(coords), zoom)).toBe(key);
     }
+    for (const [tab, id] of Object.entries({ inselnHaupt: '10', inselnBerg: '11', inselnSpeer: '21b', inselnKueste: '28', inselnFels: '27' })) {
+        expect(L.latLng(inselnTargets[tab][0]).equals(point(site(id)))).toBe(true);
+    }
     expect(manifest.coverage[13]).toEqual([grid.country.slice(1)]);
     expect(Object.keys(grid.areas)).toHaveLength(6);
     expect(Object.keys(data.plates.inselgruppe)).toHaveLength(19);

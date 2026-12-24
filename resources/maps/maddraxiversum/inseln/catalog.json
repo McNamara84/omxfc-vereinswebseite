@@ -16,7 +16,7 @@
       "minZoom": 13,
       "zoom": 16,
       "location": "Lage nach Skizze",
-      "state": "Herrschaft und Erhalt angenommen",
+      "state": "",
       "points": [
         [
           15.5415399,
@@ -211,7 +211,7 @@
       "minZoom": 14,
       "zoom": 16,
       "location": "Lage nach Skizze",
-      "state": "Fortbestand angenommen",
+      "state": "",
       "points": [
         [
           15.4368531,
@@ -251,7 +251,7 @@
       "minZoom": 14,
       "zoom": 16,
       "location": "Lage nach Skizze",
-      "state": "Brücke erneuert angenommen",
+      "state": "Erneuerung der Brücke angenommen",
       "points": [
         [
           15.4687698,

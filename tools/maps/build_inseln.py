@@ -57,11 +57,36 @@ REAL = {"28", "51", "51a", "51b", "51c", "52", "53", "54", "55"}
 SKETCH = {"01", "02", "04", "10", "11", "12", "13", "16", "17", "18", "19", "21", "21b",
           "21d", "23a", "23b", "27", "32", "33", "34", "36", "39", "40", "41", "50"}
 STATES = {
-    "01": "Herrschaft und Erhalt angenommen", "10": "Fortbestand angenommen",
-    "12": "Brücke erneuert angenommen", "14": "Bewohnung offen", "21": "Wiederbesiedlung angenommen",
+    "12": "Erneuerung der Brücke angenommen", "14": "Bewohnung offen", "21": "Wiederbesiedlung angenommen",
     "27": "Verlassenes Nest", "37": "Bewohnung offen", "47": "Nach dem Blackout",
     "53": "Erhalt seit 2545 angenommen",
 }
+
+
+# Artwork keys follow the rows of each unlabelled 2 × 2 texture sheet.
+CLOSE_UPS = {
+    "siedlungen": ["21a", "21b", "21c", "21d"],
+    "gebirge-kueste": ["11", "12", "28", "27"],
+}
+
+
+def close_ups(art):
+    anchors = {p["id"]: p["anchor"] for p in DATA["places"] if "anchor" in p}
+    grids = {}
+    for name, ids in CLOSE_UPS.items():
+        with Image.open(ART / f"{name}.webp") as image:
+            assert image.size == (1536, 1024)
+            for i, key in enumerate(ids):
+                left, top = (i % 2)*768, (i // 2)*512
+                art[key] = image.crop((left+3, top+3, left+765, top+509)).convert("RGB")
+                if key == "27":
+                    # Cover the oversized overview symbol before placing the lone nest.
+                    grids["meer"] = rectangle(*anchors[key], 54, v=.42)
+                if key in {"11", "27"}:
+                    grids[key] = rectangle(*anchors[key], 21, v=.42)
+                else:
+                    grids[key] = rectangle(*anchors[key], 17)
+    return grids
 
 
 def catalog():
@@ -146,6 +171,7 @@ def main(out):
     art["dorfwald"] = Image.composite(art["wald"], art["meer"].resize(art["wald"].size),
                                       Image.linear_gradient("L").rotate(90).point(
                                           lambda v: min(255, max(0, (v-104)*20))).resize(art["wald"].size))
+    drawings.update(close_ups(art))
     base = terrain(art)
     save(base, out / "overview.webp")
     coverage = {}

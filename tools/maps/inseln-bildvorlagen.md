@@ -1,0 +1,27 @@
+# Nahzeichnungen der Dreizehn Inseln
+
+Die beiden Tafeln wurden mit der integrierten Bildgenerierung von ChatGPT erstellt. Jede Tafel enthält vier Ausschnitte. Der Kartengenerator ordnet sie von links oben nach rechts unten den Ortsnummern zu. Die vollständigen Eingaben folgen im englischen Original.
+
+## Siedlungen der Speerspitzen-Insel
+
+[WebP-Bildvorlage](../../resources/maps/maddraxiversum/inseln/art/siedlungen.webp) für 21a, 21b, 21c und 21d
+
+```text
+Create a single 3:2 landscape texture atlas sheet for a fantasy map of Speerspitzen-Insel, Baltic Sea, late autumn in the year 2556. The sheet is made up of FOUR equally sized rectangular illustrated tiles in a precise 2×2 grid, edge to edge, each exactly half width and half height, with NO gutters, frames, borders, numbers, symbols, typography or labels. This one atlas is used in a zoomable map. The same extremely detailed hand-painted realistic miniature cartographic style throughout, muted ochre thatch and timber, moss and stone, late autumn rust-golden glades, shadowy dark evergreen conifers, cold dark teal water and white foam, glancing sun from upper left. Bird’s eye from very high above at a steep angle, no horizon, crisp detail and sharp edges even at the middle. Little paths, nets, actual timber architecture, scattered tiny distant villagers in fur cloaks. Preindustrial northern Nordic island people. Keep all essential objects within the central 65% of each tile. Fill the edges with natural context. Respect the following geography of the four adjacent rectangles:
+Top left tile: sole fishing hamlet on a narrow sandy peninsula, sandy tongue descends from top middle to bottom middle, very clear teal sea flanking it left and right with foam on the sand, six modest straw roof huts, fire pit, path, fishing boat beached on the right, one little group of huts only.
+Top right tile: inland palisaded log village, conifer woods and ochre meadows along all four edges, no water. Round enclosure of sharpened logs with two high wooden watchtowers, a timber gate at bottom, longhouses and individual wooden cabins within, trail through gate. No stone castle.
+Bottom left tile: south shore, a cluster of thatched rectangular fishing huts standing high on wooden piles with plank walkways ABOVE dark teal shallows, forested shore along TOP, open water at BOTTOM. Detailed tall wooden stilts, small rowing boat, fishing nets.
+Bottom right tile: north shore with a natural sheltered horseshoe harbour and stilt village. Deep inlet opening toward the TOP, water along TOP, land on bottom and sides, a few long wooden boats in the bay, a single mast with folded sail, a timber dock, huts standing on stilts at water's edge with a curving walkway to the forest. No text anywhere.
+```
+
+## Gebirge, Küste und Lou’fer-Rin’go
+
+[WebP-Bildvorlage](../../resources/maps/maddraxiversum/inseln/art/gebirge-kueste.webp) für 11, 12, 28 und 27
+
+```text
+Create one landscape texture atlas sheet, 1536 by 1024, for an illustrated fantasy map of the Dreizehn Inseln in a cold post-apocalyptic Baltic archipelago in the year 2556. Four equally sized rectangular illustrated tiles in an exact 2x2 grid touching edge to edge, each exactly half width and half height, absolutely no gutters, outlines, frames, labels, letters or symbols. The style of a highly detailed, realistic, delicately hand-painted miniature map seen from high above at a steep bird’s-eye angle. No sky or horizon. The sun falls from upper left. Crisp naturalistic detail in the central area, textured context all around. Northern evergreen forest in late autumn, slate, golden rust moss, striking glacial icy whites, dark teal water, aged timber. A primitive people using only simple tools.
+Top left: The highest summit of Waateruu, one steep white sugarloaf-shaped mountain standing alone in the centre of the composition, rising from blue-grey crevasses, snow and rocky ridges. Tip of peak at the very centre of this rectangular tile. Vast crunchy glacier and snow streaked with ash grey stone, wispy mist, no people on summit.
+Top right: The tiny isolated alpine village of Waarli beside a glacial lake. A narrow, fragile wooden suspension footbridge with two ropes and planks over a deep stony ravine leading to a handful of wooden huts clustered in the very middle at the water's edge. A tiny forest of snowy conifers, two little people in heavy winter cloaks, a couple of wooden snowshoes. Teal lake on the right, high mountains above, streaks of early snow.
+Bottom left: Kalskroona, small fishing hamlet grown among overgrown crumbling ruins of an old coastal city. Late autumn amber forest and bramble thickets across top, scattered weathered broken masonry and huts partly built into ruins, the landing in the middle, long thin jetty and small wooden fishing boats with simple off-white sails on dark blue-green water across the lower third. Little fishermen in brown leather coats. No modern city, nothing industrial.
+Bottom right: Looking almost straight down onto the very top of a lonely, fog-shrouded, slender pillar of rock in open sea. Exactly one massive EMPTY abandoned bird's nest woven of coarse sticks on the summit in the centre, no birds, no eggs. The nest is a bowl-shaped woven hollow, dry branches rimmed with lichen. Precipitous vertical cliffs fringed by foam drops straight to the dark turquoise waves below, silhouettes of old shipwrecks at the lower right, soft wisps of sea fog around the base. No text anywhere on this sheet.
+```

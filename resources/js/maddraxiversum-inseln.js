@@ -4,11 +4,11 @@ import '../css/maddraxiversum-inseln.css';
 
 export const inselnTargets = {
     inseln: [[55.8764031, 15.5415399], 13],
-    inselnHaupt: [[55.9214966, 15.4662165], 14],
+    inselnHaupt: [[55.9622503, 15.4368531], 14],
     inselnWest: [[55.8599273, 15.5083465], 15],
     inselnBurg: [[55.8764031, 15.5415399], 16],
     inselnDorf: [[55.8427278, 15.4777065], 16],
-    inselnBerg: [[55.9779683, 15.4432364], 16],
+    inselnBerg: [[55.9729678, 15.4049364], 16],
     inselnSpeer: [[55.8412941, 15.957734], 16],
     inselnKueste: [[56.161111, 15.5875], 16],
     inselnFels: [[55.7508682, 15.1381126], 16],
@@ -49,7 +49,7 @@ export const inselnAtlas = {
     region(point, zoom) {
         if (zoom === 13) return 'inseln';
         const area = detailArea(point, grids.inseln);
-        if (area && (zoom >= 16 || !['inselnDorf', 'inselnBurg'].includes(area))) return area;
+        if (area && (zoom >= 16 || !['inselnDorf', 'inselnBurg', 'inselnBerg'].includes(area))) return area;
         if (zoom >= 15 && point.lat < 55.91 && point.lat > 55.79 && point.lng > 15.42 && point.lng < 15.64) return 'inselnWest';
         if (point.lat > 55.79 && point.lat < 56.06 && point.lng > 15.24 && point.lng < 15.66) return 'inselnHaupt';
         return 'inseln';
