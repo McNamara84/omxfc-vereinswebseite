@@ -1,6 +1,7 @@
 @if($anwaerter->isNotEmpty())
     <div data-dashboard-applicants>
     <x-ui.panel title="Mitgliedsanträge" description="Neue Vereinsanträge können hier direkt geprüft, genehmigt oder abgelehnt werden." data-testid="dashboard-applicants-panel">
+        <a class="btn btn-outline mb-4" href="{{ route('verwaltung.antraege') }}" wire:navigate>Alle Anträge prüfen <x-icon name="o-arrow-right" /></a>
         <div x-data="{ rejectUrl: '' }">
             <div class="overflow-x-auto">
                 <table class="table table-zebra">

@@ -3,7 +3,18 @@
     $title = $title ?? ($pageNavigation['title'] . ' – Offizieller MADDRAX Fanclub e. V.');
     $isMaddraxiversum = request()->routeIs('maddraxiversum.index');
     // Der Rahmen bleibt außerhalb der Livewire-Komponente beim Filtern und Paginieren bestehen.
-    $memberArt = match (true) {
+    $managementArt = match (true) {
+        request()->routeIs('admin.fanfiction.*') => 'waashton',
+        request()->routeIs('verwaltung.spielleitung', 'rpg.adventures.*', 'rpg.npcs.*', 'rpg.items.*', 'rpg.inventory.*', 'rpg.advancements.*', 'rpg.checks.*') => 'rpg',
+        request()->routeIs('admin.veranstaltungen.*', 'admin.fantreffen.*') => 'fest',
+        request()->routeIs('arbeitsgruppen.index', 'arbeitsgruppen.create', 'arbeitsgruppen.edit', 'ag.index', 'todos.create', 'todos.edit', '3d-modelle.create', '3d-modelle.edit') => 'projekte',
+        request()->routeIs('admin.messages.*', 'admin.meetings', 'admin.umfragen.*') => 'termine',
+        request()->routeIs('verwaltung.index', 'verwaltung.antraege', 'admin.touren.*', 'teams.create', 'hoerbuecher.create', 'hoerbuecher.edit') => 'studio',
+        request()->routeIs('teams.show') => 'ear0',
+        request()->routeIs('admin.*', 'kassenbuch.*', 'newsletter.create', 'newsletter.archiv.admin.*', 'rewards.admin', 'rewards.admin.*', 'kompendium.admin', 'kompendium.admin.*') => 'archiv',
+        default => null,
+    };
+    $memberArt = $managementArt ?? match (true) {
         request()->routeIs('todos.*', 'romantausch.*', 'ag.*', '3d-modelle.*') => 'projekte',
         request()->routeIs('rewards.index', 'kompendium.index', 'statistik.*', 'newsletter.archiv.index', 'newsletter.archiv.show', 'protokolle', 'kassenstand.*') => 'archiv',
         request()->routeIs('profile.view', 'profile.view.self', 'mitglieder.*') => 'fest',
@@ -104,7 +115,7 @@
                 <x-slot:content class="!p-0">
                     <div
                         id="main-content" tabindex="-1"
-                        @class(['relative w-full scroll-mt-24', 'mx-workspace' => $memberArt, 'pb-12 pt-3 sm:pt-5 lg:pb-16' => ! $memberArt && ! $isMaddraxiversum && ! request()->routeIs('dashboard', 'bereiche')])
+                        @class(['relative w-full scroll-mt-24', 'mx-workspace' => $memberArt, 'mx-management' => $managementArt, 'pb-12 pt-3 sm:pt-5 lg:pb-16' => ! $memberArt && ! $isMaddraxiversum && ! request()->routeIs('dashboard', 'bereiche')])
                         @if ($memberArt) data-art="{{ $memberArt }}" @endif
                         data-testid="member-content"
                         wire:transition.navigate="member-content"
@@ -116,7 +127,13 @@
                         @if ($memberArt)
                             <nav class="mx-workspace-links" aria-label="Am Seitenende">
                                 <a href="{{ route('dashboard') }}" wire:navigate><x-icon name="o-squares-2x2" />Kommandozentrale</a>
-                                <a href="{{ route('bereiche') }}" wire:navigate>Alle Bereiche<x-icon name="o-bars-3" /></a>
+                                @if ($managementArt === 'rpg' && ! request()->routeIs('verwaltung.spielleitung') && auth()->user()->can('manage-rpg-experience'))
+                                    <a href="{{ route('verwaltung.spielleitung') }}" wire:navigate>Spielleitung<x-icon name="o-arrow-right" /></a>
+                                @elseif ($managementArt && ! request()->routeIs('verwaltung.index') && auth()->user()->can('access-management'))
+                                    <a href="{{ route('verwaltung.index') }}" wire:navigate>Verwaltung<x-icon name="o-arrow-right" /></a>
+                                @else
+                                    <a href="{{ route('bereiche') }}" wire:navigate>Alle Bereiche<x-icon name="o-bars-3" /></a>
+                                @endif
                             </nav>
                         @endif
                     </div>

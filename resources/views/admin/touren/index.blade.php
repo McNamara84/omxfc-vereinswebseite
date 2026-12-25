@@ -1,5 +1,5 @@
 <x-member-layout title="Touren verwalten" description="Weise Einführungstouren neu zu und behalte den Status je Mitglied zentral im Blick.">
-    <div class="mx-auto flex max-w-7xl flex-col gap-6 px-4 py-8 sm:px-6 lg:px-8" data-testid="tour-admin-page">
+    <x-member-page class="space-y-6" data-testid="tour-admin-page">
         <x-ui.page-header
             eyebrow="Vorstand & Admin"
             title="Touren verwalten"
@@ -130,5 +130,5 @@
                 {{ $members->links() }}
             </div>
         @endif
-    </div>
+    </x-member-page>
 </x-member-layout>

@@ -1,5 +1,5 @@
-<div class="pb-8" data-testid="kompendium-search-statistics-dashboard">
-    <div class="mx-auto max-w-7xl space-y-6 px-4 sm:px-6 lg:px-8">
+<div data-testid="kompendium-search-statistics-dashboard">
+    <x-member-page class="space-y-6">
         <x-ui.page-header
             eyebrow="Adminbereich"
             title="Kompendium-Suchstatistik"
@@ -21,7 +21,7 @@
         @endif
 
         <x-ui.panel title="Filter" description="Grenze die Auswertung nach Zeitraum, Nutzer, Quelle oder Nulltreffern ein." data-testid="search-statistics-filters">
-            <div class="grid gap-4 md:grid-cols-2 xl:grid-cols-6">
+            <div class="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
                 <x-input label="Von" type="date" wire:model.live="from" data-testid="search-statistics-from" />
                 <x-input label="Bis" type="date" wire:model.live="to" data-testid="search-statistics-to" />
 
@@ -274,5 +274,5 @@
                 />
             </div>
         </x-ui.panel>
-    </div>
+    </x-member-page>
 </div>

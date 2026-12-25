@@ -56,8 +56,8 @@
     ];
 @endphp
 
-<div class="py-12">
-    <div class="mx-auto max-w-7xl space-y-6 px-4 sm:px-6 lg:px-8">
+<div>
+    <x-member-page class="space-y-6">
         {{-- Header --}}
         <x-ui.page-header
             eyebrow="Adminbereich"
@@ -409,5 +409,5 @@
                 {{ $this->anmeldungen->links() }}
             </div>
         </x-ui.panel>
-    </div>
+    </x-member-page>
 </div>

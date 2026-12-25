@@ -13,7 +13,7 @@
         fn (array $item): bool => $item['href'] === route('dashboard')
     );
     $unlocked = $sidebarUser ? app(\App\Support\Navigation\NavigationBuilder::class)->unlocked($sidebarUser, $navigation) : [];
-    $managementStarted = false;
+    $management = collect($navigation['direct'] ?? [])->firstWhere('key', 'verwaltung.index');
 @endphp
 
 <div
@@ -60,15 +60,11 @@
         @endif
 
         <x-mary-menu-separator />
+        @if ($management)
+            <x-mary-menu-item :title="$management['title']" :link="$management['href']" :icon="$management['icon']"
+                :active="$management['active']" :aria-current="$management['aria_current']" aria-label="Verwaltung" />
+        @endif
         @foreach ($sectionNavigation as $section)
-            @if (! $managementStarted && in_array($section['title'], ['Vorstand', 'Admin'], true))
-                @php($managementStarted = true)
-                <x-mary-menu-separator />
-                <li class="menu-title mary-hideable px-4 pb-1 pt-2 text-[0.68rem] font-semibold uppercase tracking-[0.2em] text-base-content/75">
-                    Verwaltung
-                </li>
-            @endif
-
             <x-mary-menu-sub
                 :title="$section['title']"
                 :icon="$section['icon']"

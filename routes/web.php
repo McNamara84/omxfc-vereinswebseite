@@ -48,6 +48,7 @@ use App\Http\Controllers\TourAdminController;
 use App\Http\Controllers\TourController;
 use App\Http\Controllers\VeranstaltungController;
 use App\Http\Controllers\VeranstaltungVerwaltungController;
+use App\Http\Controllers\VerwaltungController;
 use App\Http\Middleware\LogPageVisit;
 use App\Http\Middleware\RedirectAuthenticatedMemberHome;
 use App\Http\Middleware\RedirectIfAnwaerter;
@@ -241,6 +242,12 @@ Route::middleware(['auth', 'verified', 'redirect.if.anwaerter'])->group(function
     });
 
     Route::view('/bereiche', 'navigation.areas')->middleware('can:access-dashboard')->name('bereiche');
+
+    Route::prefix('verwaltung')->name('verwaltung.')->middleware('can:access-dashboard')->controller(VerwaltungController::class)->group(function () {
+        Route::get('/', 'index')->middleware('can:access-management')->name('index');
+        Route::get('mitgliedsantraege', 'applications')->name('antraege');
+        Route::get('spielleitung', 'gameMaster')->middleware('can:manage-rpg-experience')->name('spielleitung');
+    });
 
     Route::controller(DashboardController::class)->group(function () {
         Route::get('/dashboard', 'index')->middleware('can:access-dashboard')->name('dashboard');

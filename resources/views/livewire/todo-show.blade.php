@@ -11,7 +11,7 @@
     <x-ui.page-header
         eyebrow="{{ $this->todo->category?->name ?? 'Challenge-Details' }}"
         title="{{ $this->todo->title }}"
-        description="Alle relevanten Infos zur Challenge, ihr aktueller Status und die verfügbaren nächsten Schritte auf einer Seite."
+        :description="$this->canVerify ? 'Nachweis prüfen und über die Baxx-Gutschrift entscheiden.' : 'Aufgabe, aktueller Status und nächste Schritte.'"
     >
         <x-slot:actions>
             <div class="flex flex-wrap gap-2">
@@ -33,7 +33,7 @@
                 </div>
             </x-ui.panel>
 
-            <x-ui.panel title="Aktionen" description="Je nach Rolle und Status stehen dir hier die passenden nächsten Schritte direkt zur Verfügung.">
+            <x-ui.panel :title="$this->canVerify ? 'Entscheidung' : 'Aktionen'">
                 <div class="flex flex-col gap-4">
                     <div class="flex flex-wrap items-center gap-2">
                         <x-button link="{{ route('todos.index', in_array($this->todo->status->value, ['completed', 'verified']) && auth()->user()->can('verify', \App\Models\Todo::class) ? ['filter' => 'pending'] : []) }}" wire:navigate icon="o-arrow-left" class="btn-ghost">
@@ -56,7 +56,13 @@
                         @endif
 
                         @if($this->canVerify)
-                            <x-button label="Abschluss bestätigen und Baxx vergeben" wire:click="verify" spinner="verify" class="btn-success" wire:loading.attr="disabled" wire:target="verify" />
+                            <x-button label="Abschluss bestätigen und Baxx vergeben" wire:click="verify" wire:confirm="{{ $this->todo->points }} Baxx für diesen Abschluss gutschreiben?" spinner="verify" class="btn-success" wire:loading.attr="disabled" wire:target="verify" />
+                            @if ($this->todo->assignee && auth()->user()->can('manage', \App\Models\User::class))
+                                <a class="btn btn-outline" href="mailto:{{ $this->todo->assignee->email }}?subject={{ rawurlencode('Rückfrage zur Challenge „'.$this->todo->title.'“') }}&amp;body={{ rawurlencode(route('todos.show', $this->todo)) }}">
+                                    <x-icon name="o-envelope" /> Nachbesserung anfragen
+                                </a>
+                                <p class="text-sm text-base-content/75">Öffnet dein E-Mail-Programm. Der Nachweis bleibt bis zur Bestätigung offen.</p>
+                            @endif
                         @endif
 
                         @if($this->canRelease)

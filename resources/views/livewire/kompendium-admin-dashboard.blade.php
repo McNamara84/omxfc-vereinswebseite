@@ -1,5 +1,5 @@
-<div class="pb-8">
-    <div class="mx-auto max-w-7xl space-y-6 px-4 sm:px-6 lg:px-8">
+<div>
+    <x-member-page class="space-y-6">
         {{-- Header --}}
         <x-ui.page-header
             eyebrow="Adminbereich"
@@ -42,7 +42,12 @@
             </x-alert>
         @endif
 
-        {{-- Statistik-Karten --}}
+        <nav class="mx-jumps" aria-label="Romane verwalten">
+            <a href="#romanliste">Romanliste</a>
+            <a href="#filter">Suche und Filter</a>
+            <a href="#upload">Romane hochladen</a>
+            <a href="#indexierung">Indexierung</a>
+        </nav>
         <div class="grid grid-cols-2 md:grid-cols-5 gap-4 mb-6" wire:poll.5s data-testid="stats-section">
             <x-stat title="Gesamt" :value="$this->statistiken['gesamt']" icon="o-document-text" />
             <x-stat title="Indexiert" :value="$this->statistiken['indexiert']" icon="o-check-circle" color="text-success" />
@@ -52,7 +57,7 @@
         </div>
 
         {{-- Fortschritts-Dashboard --}}
-        <x-ui.panel title="Indexierungs-Fortschritt" description="Der Fortschritt je Zyklus zeigt, wie viele Romane bereits indexiert sind und wo noch Lücken bestehen." class="mb-6" data-testid="progress-section">
+        <x-ui.panel id="indexierung" title="Indexierungs-Fortschritt" description="Der Fortschritt je Zyklus zeigt, wie viele Romane bereits indexiert sind und wo noch Lücken bestehen." class="mb-6" data-testid="progress-section">
             <div class="space-y-2">
                 @forelse($this->zyklenFortschritt as $eintrag)
                     <div class="flex items-center gap-3">
@@ -91,7 +96,7 @@
         </x-ui.panel>
 
         {{-- Upload-Bereich --}}
-        <x-ui.panel title="Romane hochladen" description="Lade TXT-Dateien hoch, ordne sie einer Serie zu und prüfe die erkannte Vorschau direkt vor dem Import." class="mb-6" data-testid="upload-card">
+        <x-ui.panel id="upload" title="Romane hochladen" description="Lade TXT-Dateien hoch, ordne sie einer Serie zu und prüfe die erkannte Vorschau direkt vor dem Import." class="mb-6" data-testid="upload-card">
             <form wire:submit="hochladen">
                 <div class="grid md:grid-cols-2 gap-4 mb-4">
                     {{-- Serien-Auswahl --}}
@@ -178,7 +183,7 @@
         </div>
 
         {{-- Filter & Aktionen --}}
-        <x-ui.panel title="Filter & Aktionen" description="Suche nach Romanen, filtere den Indexstatus und starte Massenaktionen für die aktuelle Serienauswahl." class="mb-6" data-testid="filter-section">
+        <x-ui.panel id="filter" title="Filter & Aktionen" description="Suche nach Romanen, filtere den Indexstatus und starte Massenaktionen für die aktuelle Serienauswahl." class="mb-6" data-testid="filter-section">
             <div class="flex flex-wrap items-end gap-4">
                 {{-- Suche --}}
                 <div class="flex-1 min-w-[200px]">
@@ -225,7 +230,7 @@
         </x-ui.panel>
 
         {{-- Romanliste --}}
-        <x-ui.panel title="Romanliste" description="Bearbeite Metadaten, starte Indexierung oder bereinige Einträge direkt aus der tabellarischen Übersicht." data-testid="novels-table-card" wire:poll.5s>
+        <x-ui.panel id="romanliste" title="Romanliste" description="Bearbeite Metadaten, starte Indexierung oder bereinige Einträge direkt aus der tabellarischen Übersicht." data-testid="novels-table-card" wire:poll.5s>
             {{-- Skeleton Loading State --}}
             <div wire:loading.delay wire:target="bearbeiten, indexieren, deIndexieren, retryFehler, loeschen, alleIndexieren, alleDeIndexieren, filterStatus, suchbegriff">
                 <x-skeleton-table :columns="7" :rows="10" />
@@ -428,5 +433,5 @@
                 <x-button label="Speichern" wire:click="speichern" class="btn-primary" spinner="speichern" data-testid="edit-save" />
             </x-slot:actions>
         </x-modal>
-    </div>
+    </x-member-page>
 </div>

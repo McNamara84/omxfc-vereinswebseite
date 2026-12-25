@@ -7,21 +7,13 @@
             data-testid="rpg-characters-header"
         >
             <x-slot:actions>
-                @can('manage-rpg-items')<a href="{{ route('rpg.items.index') }}" class="btn btn-outline">Gegenstände verwalten</a>@endcan
-
-                @can('manage-rpg-npcs')<a href="{{ route('rpg.npcs.create') }}" class="btn btn-outline">NSC aus Regelwerk erstellen</a>@endcan
+                @can('manage-rpg-experience')
+                    <a href="{{ route('verwaltung.spielleitung') }}" class="btn btn-primary" wire:navigate>Spielleitung</a>
+                @endcan
                 @can('access-rpg-checks')
                     @can('access-rpg-combats')<a href="{{ route('rpg.combats.index') }}" class="btn btn-outline">Übungskämpfe</a>@endcan
                     <a href="{{ route('rpg.checks.index') }}" class="btn btn-outline">Proben</a>
                 @endcan
-                @can('manage-rpg-checks')
-                    <a href="{{ route('rpg.checks.create') }}" class="btn btn-outline">Probe anfordern</a>
-                @endcan
-                @can('manage-rpg-experience')
-                    <a href="{{ route('rpg.adventures.create') }}" class="btn btn-outline">EP vergeben</a>
-                    <a href="{{ route('rpg.advancements.index') }}" class="btn btn-outline">Verbesserungen prüfen</a>
-                @endcan
-                @can('manage-rpg-inventory')<a href="{{ route('rpg.inventory.index') }}" class="btn btn-outline">Ausrüstung verwalten</a>@endcan
                 <a href="{{ route('rpg.char-editor') }}" class="btn btn-primary">
                     <x-icon name="o-plus" class="h-4 w-4" />
                     Neuer Charakter
@@ -172,5 +164,18 @@
                 </x-ui.panel>
             </aside>
         </div>
+        @can('manage-rpg-experience')
+            <section class="mx-sheet mt-6">
+                <h2>Spielleitung</h2>
+                <nav aria-label="Aufgaben der Spielleitung" class="mx-jumps">
+                    <a href="{{ route('rpg.adventures.create') }}">EP vergeben</a>
+                    <a href="{{ route('rpg.advancements.index') }}">Verbesserungen prüfen</a>
+                    @can('manage-rpg-items')<a href="{{ route('rpg.items.index') }}">Gegenstände verwalten</a>@endcan
+                    @can('manage-rpg-npcs')<a href="{{ route('rpg.npcs.create') }}">NSC aus Regelwerk erstellen</a>@endcan
+                    @can('manage-rpg-checks')<a href="{{ route('rpg.checks.create') }}">Probe anfordern</a>@endcan
+                    @can('manage-rpg-inventory')<a href="{{ route('rpg.inventory.index') }}">Ausrüstung verwalten</a>@endcan
+                </nav>
+            </section>
+        @endcan
     </x-member-page>
 </x-member-layout>

@@ -24,14 +24,16 @@
     <div x-data="{ filter: @entangle('filter'), messages: @js($todoFilterMessages), filterPanelOpen: false }" class="space-y-6">
         <x-ui.page-header
             eyebrow="Mitgliederbereich"
-            title="Challenges & Baxx"
-            description="Wähle eine Aufgabe oder arbeite an deinen angenommenen Challenges weiter."
+            :title="$filter === 'pending' ? 'Challenges prüfen' : 'Challenges & Baxx'"
+            :description="$filter === 'pending' ? 'Prüfe die Abschlüsse und bestätige die Gutschriften.' : 'Wähle eine Aufgabe oder arbeite an deinen angenommenen Challenges weiter.'"
         >
             <x-slot:actions>
                 <div class="flex flex-col gap-3 lg:items-end">
                     <div class="flex flex-wrap gap-2">
-                        <span class="badge badge-outline rounded-full px-3 py-3">{{ $assignedCount }} eigene</span>
-                        <span class="badge badge-outline rounded-full px-3 py-3">{{ $openCount }} offen</span>
+                        @if ($filter !== 'pending')
+                            <span class="badge badge-outline rounded-full px-3 py-3">{{ $assignedCount }} eigene</span>
+                            <span class="badge badge-outline rounded-full px-3 py-3">{{ $openCount }} offen</span>
+                        @endif
                         @if($this->canVerifyTodos)
                             <span class="badge badge-outline rounded-full px-3 py-3">{{ $pendingCount }} zu prüfen</span>
                         @endif
@@ -45,19 +47,27 @@
         </x-ui.page-header>
         <div class="mx-columns-internal mx-challenges">
             <aside class="mx-stack-internal" aria-label="Dein Konto">
-                <section class="mx-sheet">
-                    <h2>Baxx-Guthaben</h2>
-                    <div class="grid grid-cols-2 gap-3">
-                        <div>
-                            <strong class="mx-value">{{ app(\App\Services\RewardService::class)->getWalletState(auth()->user())['availableBaxx'] ?? '–' }}</strong>
-                            Verfügbar
+                @if ($this->canVerifyTodos && $filter === 'pending')
+                    <section class="mx-sheet">
+                        <h2>Prüfung</h2>
+                        <p>Öffne den Nachweis, um Rückfragen zu stellen. Eine Bestätigung schreibt die Baxx sofort gut.</p>
+                        <a class="mx-row-link" href="{{ route('verwaltung.index') }}" wire:navigate>Verwaltung</a>
+                    </section>
+                @else
+                    <section class="mx-sheet">
+                        <h2>Baxx-Guthaben</h2>
+                        <div class="grid grid-cols-2 gap-3">
+                            <div>
+                                <strong class="mx-value">{{ app(\App\Services\RewardService::class)->getWalletState(auth()->user())['availableBaxx'] ?? '–' }}</strong>
+                                Verfügbar
+                            </div>
+                            <div><strong class="mx-value">{{ $dashboard['user_rank'] ?? '–' }}</strong>Rang im Verein</div>
                         </div>
-                        <div><strong class="mx-value">{{ $dashboard['user_rank'] ?? '–' }}</strong>Rang im Verein</div>
-                    </div>
-                    <a class="mx-row-link" href="{{ route('rewards.index') }}#bilanz" wire:navigate>Zur Bilanz</a>
-                    <a class="mx-row-link" href="{{ route('rewards.index') }}" wire:navigate>Belohnungen ansehen</a>
-                </section>
-                <livewire:maddraxikon-streak-panel />
+                        <a class="mx-row-link" href="{{ route('rewards.index') }}#bilanz" wire:navigate>Zur Bilanz</a>
+                        <a class="mx-row-link" href="{{ route('rewards.index') }}" wire:navigate>Belohnungen ansehen</a>
+                    </section>
+                    <livewire:maddraxikon-streak-panel />
+                @endif
             </aside>
             <div class="mx-stack-internal">
 
@@ -117,8 +127,8 @@
                         </x-slot:header>
 
                         <div class="overflow-hidden rounded-xl border border-base-content/10 bg-base-100/80">
-                            <div class="overflow-x-auto">
-                                <table class="table">
+                            <div class="overflow-x-auto" role="region" tabindex="0" aria-labelledby="todo-pending-heading">
+                                <table class="table mx-review-table">
                                     <thead>
                                         <tr>
                                             <th>Titel</th>
@@ -131,17 +141,17 @@
                                     <tbody>
                                         @foreach($this->completedTodos->where('status', TodoStatus::Completed) as $todo)
                                             <tr wire:key="pending-{{ $todo->id }}">
-                                                <td class="font-medium text-base-content">{{ $todo->title }}</td>
-                                                <td><a href="{{ route('profile.view', $todo->assignee->id) }}" wire:navigate class="text-primary hover:underline">{{ $todo->assignee->name }}</a></td>
-                                                <td>{{ $todo->completed_at?->format('d.m.Y H:i') ?? 'Nicht hinterlegt' }}</td>
-                                                <td><span class="badge badge-outline rounded-full">{{ $todo->points }} Baxx</span></td>
-                                                <td class="text-center">
+                                                <td data-label="Titel" class="font-medium text-base-content">{{ $todo->title }}</td>
+                                                <td data-label="Bearbeitet von"><a href="{{ route('profile.view', $todo->assignee->id) }}" wire:navigate class="text-primary hover:underline">{{ $todo->assignee->name }}</a></td>
+                                                <td data-label="Erledigt am">{{ $todo->completed_at?->format('d.m.Y H:i') ?? 'Nicht hinterlegt' }}</td>
+                                                <td data-label="Baxx"><span class="badge badge-outline rounded-full">{{ $todo->points }} Baxx</span></td>
+                                                <td data-label="Aktion" class="text-center">
                                                     <div class="flex flex-wrap justify-center gap-1">
-                                                        <x-button label="Details" link="{{ route('todos.show', $todo) }}" wire:navigate class="btn-ghost btn-sm" />
+                                                        <x-button label="Nachweis prüfen" link="{{ route('todos.show', $todo) }}" wire:navigate class="btn-ghost btn-sm" />
                                                         @if($todo->created_by === Auth::id())
                                                             <x-button label="Bearbeiten" link="{{ route('todos.edit', $todo) }}" wire:navigate class="btn-info btn-sm" />
                                                         @endif
-                                                        <x-button label="Abschluss bestätigen und Baxx vergeben" wire:click="verify({{ $todo->id }})" class="btn-success btn-sm" spinner="verify({{ $todo->id }})" wire:loading.attr="disabled" wire:target="verify({{ $todo->id }})" />
+                                                        <x-button label="Abschluss bestätigen und Baxx vergeben" wire:click="verify({{ $todo->id }})" wire:confirm="{{ $todo->points }} Baxx für diesen Abschluss gutschreiben?" class="btn-success btn-sm" spinner="verify({{ $todo->id }})" wire:loading.attr="disabled" wire:target="verify({{ $todo->id }})" />
                                                     </div>
                                                 </td>
                                             </tr>
@@ -151,6 +161,11 @@
                             </div>
                         </div>
                     </x-ui.panel>
+                @elseif ($this->canVerifyTodos && $filter === 'pending')
+                    <section class="mx-sheet" role="status">
+                        <h2>Keine offenen Nachweise</h2>
+                        <p>Alle eingereichten Challenges sind geprüft.</p>
+                    </section>
                 @endif
 
                 @if($inProgressCount > 0 && $filter === 'all')

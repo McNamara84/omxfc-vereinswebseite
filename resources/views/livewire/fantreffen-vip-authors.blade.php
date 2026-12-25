@@ -1,4 +1,4 @@
-<div class="mx-auto max-w-4xl space-y-6">
+<x-member-page class="space-y-6">
     {{-- Header --}}
     <x-ui.page-header
         eyebrow="Adminbereich"
@@ -181,4 +181,4 @@
             </ul>
         </x-alert>
     @endif
-</div>
+</x-member-page>

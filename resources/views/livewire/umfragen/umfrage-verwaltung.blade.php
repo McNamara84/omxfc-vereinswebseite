@@ -1,4 +1,4 @@
-<div>
+<x-member-page class="space-y-6">
     {{-- Header --}}
     <x-ui.page-header
         eyebrow="Adminbereich"
@@ -25,8 +25,11 @@
         </x-alert>
     @endif
 
-    {{-- Umfrage-Auswahl Card --}}
-    <x-ui.panel title="Umfrage auswählen und konfigurieren" description="Wähle eine bestehende Umfrage aus oder starte eine neue Konfiguration inklusive Optionen, Zeitraum und Sichtbarkeit." class="mb-8" data-testid="poll-selection-card">
+    <nav class="mx-jumps" aria-label="Umfrage">
+        <a href="#konfiguration">Frage und Optionen</a>
+        <a href="#auswertung">Auswertung</a>
+    </nav>
+    <x-ui.panel id="konfiguration" title="Umfrage auswählen und konfigurieren" description="Wähle eine bestehende Umfrage aus oder starte eine neue Konfiguration inklusive Optionen, Zeitraum und Sichtbarkeit." class="mb-8" data-testid="poll-selection-card">
         <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
             <div class="w-full sm:max-w-md">
                 <x-select
@@ -185,7 +188,7 @@
     </x-ui.panel>
 
     {{-- Auswertung Card --}}
-    <x-ui.panel title="Auswertung" description="Diagramme dienen der Übersicht; die Tabelle bleibt die barrierearme Detailansicht." data-testid="evaluation-card" data-poll-charts>
+    <x-ui.panel id="auswertung" title="Auswertung" description="Diagramme dienen der Übersicht; die Tabelle bleibt die barrierearme Detailansicht." data-testid="evaluation-card" data-poll-charts>
         {{-- Hidden data for Chart.js --}}
         <div class="hidden" aria-hidden="true">
             <span data-omxfc-poll-color="members" class="text-indigo-600">.</span>
@@ -272,4 +275,4 @@
             </p>
         @endif
     </x-ui.panel>
-</div>
+</x-member-page>

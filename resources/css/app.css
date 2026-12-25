@@ -9,6 +9,7 @@
 @import "./einschlag.css";
 @import "./kommandozentrale.css";
 @import "./mitgliederbereich.css";
+@import "./verwaltung.css";
 @import "./verein.css";
 
 @source "../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php";
