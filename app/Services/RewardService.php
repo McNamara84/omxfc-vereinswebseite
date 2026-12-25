@@ -7,6 +7,7 @@ use App\Models\Reward;
 use App\Models\RewardPurchase;
 use App\Models\Team;
 use App\Models\User;
+use App\Services\Timeline\TimelineAccess;
 use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Auth;
@@ -102,6 +103,9 @@ class RewardService
             }
             if ($reward->slug === 'bildersuche') {
                 app(BildersucheAccessService::class)->assertPurchasable($user);
+            }
+            if ($reward->slug === 'zeitleiste') {
+                app(TimelineAccess::class)->assertPurchasable($user, $reward, $confirmedCost);
             }
             if (in_array($reward->slug, MaddraxiversumAccess::slugs(), true)) {
                 MaddraxiversumAccess::forUser($user)->assertPurchasable($reward->slug);

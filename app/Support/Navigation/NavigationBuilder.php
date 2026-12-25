@@ -9,6 +9,7 @@ use App\Services\BildersucheAccessService;
 use App\Services\MaddraxiversumAccess;
 use App\Services\Memberships\MembershipContext;
 use App\Services\RewardService;
+use App\Services\Timeline\TimelineAccess;
 use Illuminate\Support\Str;
 
 class NavigationBuilder
@@ -131,6 +132,7 @@ class NavigationBuilder
             'maddraxiversum.index' => (new MaddraxiversumAccess($user, $slugs))->hasAccess,
             'statistik.index' => $slugs !== [] && Reward::query()->whereIn('slug', $slugs)->where('category', 'Statistiken')->exists(),
             'bildersuche.index' => app(BildersucheAccessService::class)->hasAccess($user),
+            'zeitleiste.index' => app(TimelineAccess::class)->unlocked($user),
         ];
 
         $items = collect($navigation['sections'])->pluck('items')->collapse()->keyBy('key');

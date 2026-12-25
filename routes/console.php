@@ -18,6 +18,7 @@ $syncMinutes = clamp((int) config('maddraxikon.sync.interval_minutes', 15), 1, 5
 $ratingSyncMinutes = clamp((int) config('maddraxikon.ratings.sync_interval_minutes', 15), 1, 59);
 
 Schedule::command('member-map:refresh')->hourly();
+Schedule::command('zeitleiste:sync')->dailyAt('04:15')->timezone('Europe/Berlin')->withoutOverlapping(60);
 Schedule::command('rpg:process-combats')->everyMinute()->withoutOverlapping(10);
 Schedule::command('polls:archive-ended')->hourly();
 Schedule::command('database-maintenance:cleanup')->daily();

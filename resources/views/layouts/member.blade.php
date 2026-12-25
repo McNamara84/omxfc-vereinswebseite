@@ -115,12 +115,12 @@
                 <x-slot:content class="!p-0">
                     <div
                         id="main-content" tabindex="-1"
-                        @class(['relative w-full scroll-mt-24', 'mx-workspace' => $memberArt, 'mx-management' => $managementArt, 'pb-12 pt-3 sm:pt-5 lg:pb-16' => ! $memberArt && ! $isMaddraxiversum && ! request()->routeIs('dashboard', 'bereiche')])
+                        @class(['relative w-full scroll-mt-24', 'mx-workspace' => $memberArt, 'mx-management' => $managementArt, 'pb-12 pt-3 sm:pt-5 lg:pb-16' => ! $memberArt && ! $isMaddraxiversum && ! request()->routeIs('dashboard', 'bereiche', 'zeitleiste.index')])
                         @if ($memberArt) data-art="{{ $memberArt }}" @endif
                         data-testid="member-content"
                         wire:transition.navigate="member-content"
                     >
-                        @unless ($isMaddraxiversum || request()->routeIs('dashboard', 'bereiche'))
+                        @unless ($isMaddraxiversum || request()->routeIs('dashboard', 'bereiche', 'zeitleiste.index'))
                             <x-ui.breadcrumbs :items="$pageNavigation['breadcrumbs']" />
                         @endunless
                         {{ $slot }}

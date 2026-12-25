@@ -19,6 +19,42 @@ class MaddraxikonApiClient
         private readonly MaddraxikonApiRequestGuard $requestGuard,
     ) {}
 
+    /** @param list<string> $titles
+     * @return array<string, array{id:int,revision:int,content:string}>
+     */
+    public function timelineArticles(array $titles): array
+    {
+        $articles = [];
+        foreach (array_chunk($titles, 8) as $batch) {
+            $result = $this->request([
+                'action' => 'query', 'prop' => 'revisions', 'titles' => implode('|', $batch),
+                'rvprop' => 'ids|content', 'rvslots' => 'main',
+            ]);
+            $missing = array_fill_keys($batch, true);
+            foreach ($result['query']['pages'] ?? [] as $page) {
+                $title = $page['title'] ?? '';
+                if (! isset($missing[$title])) {
+                    throw new MaddraxikonApiException('Unerwarteter Zeitartikel.');
+                }
+                unset($missing[$title]);
+                if (($page['missing'] ?? false) === true) {
+                    continue;
+                }
+                $revision = $page['revisions'][0] ?? [];
+                $content = $revision['slots']['main']['content'] ?? null;
+                if (! is_int($page['pageid'] ?? null) || ! is_int($revision['revid'] ?? null) || ! is_string($content)) {
+                    throw new MaddraxikonApiException('Unvollständige Fassung eines Zeitartikels.');
+                }
+                $articles[$title] = ['id' => $page['pageid'], 'revision' => $revision['revid'], 'content' => $content];
+            }
+            if ($missing !== [] || isset($result['continue'])) {
+                throw new MaddraxikonApiException('Unvollständige Zeitartikel-Antwort.');
+            }
+        }
+
+        return $articles;
+    }
+
     /** @return array<string, array<string, mixed>> */
     public function mapCities(): array
     {

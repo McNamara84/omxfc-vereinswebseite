@@ -5820,6 +5820,27 @@
     "seeders": []
   },
   {
+    "file": "tests/Feature/TimelineTest.php",
+    "runner": "php-feature",
+    "laravel": true,
+    "database": true,
+    "methods": [
+      "the offline import keeps issue references, alternatives and the bounds of the supplied articles",
+      "a pending release never leaks or charges even via the generic reward service",
+      "AG edits are versioned and publication is explicit and restricted to the configured team",
+      "one confirmed purchase unlocks all levels and refund immediately removes access",
+      "honorary access respects precision, search, paginated lists, details and empty months",
+      "wiki reader keeps precision, signed centuries, complete citations and branches",
+      "unsupported sources fail closed",
+      "a sync queues only complete revisions, preserves editorial decisions and leaves the current release intact",
+      "API refuses malformed and incomplete article batches",
+      "a missing wiki page cannot erase a published edition",
+      "epoch arrows keep ten cards, zoom follows the selected date and only populated centuries are visited",
+      "removing an entry requires explicit additional approval and retains the previous release"
+    ],
+    "seeders": []
+  },
+  {
     "file": "tests/Feature/TodoAuthorizationTest.php",
     "runner": "php-feature",
     "laravel": true,
