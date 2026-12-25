@@ -65,18 +65,16 @@ jobs:
           php -r "file_exists('.env') || copy('.env.example', '.env');"
           php -r "file_put_contents(getenv('GITHUB_ENV'), 'APP_KEY=base64:'.base64_encode(random_bytes(32)).PHP_EOL, FILE_APPEND);"
           echo "COMPOSER_BINARY=$(command -v composer)" >> "$GITHUB_ENV"
-      - name: Cache Composer downloads
-        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        with:
-          path: ~/.composer/cache
-          key: ${{ runner.os }}-php-8.6-contract-${{ hashFiles('composer.lock') }}
       - name: Record manifest and lockfile integrity
         run: |
           composer validate --strict --no-check-publish
           php tools/ci/prepare-php86.php "$COMPOSER_BINARY" "$RUNNER_TEMP/php86-reports/metadata.json"
-      - name: Install locked dependencies and verify the platform
+      - name: Install locked dependencies
+        uses: ./.github/actions/install-composer
+        with:
+          run-scripts: 'true'
+      - name: Verify the platform and lockfile
         run: |
-          composer install --no-interaction --prefer-dist --no-progress
           composer check-platform-reqs
           php tools/ci/prepare-php86.php "$COMPOSER_BINARY" "$RUNNER_TEMP/php86-reports/metadata.json" --verify
       - name: Verify application caches and compiled Blade syntax

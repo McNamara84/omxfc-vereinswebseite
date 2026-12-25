@@ -46,7 +46,9 @@ jobs:
           echo "PHP_INI_SCAN_DIR=:$RUNNER_TEMP/php86-coverage" >> "$GITHUB_ENV"
           echo "XDEBUG_MODE=coverage" >> "$GITHUB_ENV"
       - name: Install Composer dependencies
-        run: composer install --no-interaction --prefer-dist
+        uses: ./.github/actions/install-composer
+        with:
+          run-scripts: 'true'
 
       - name: Verify monetary and progression assertions
         run: composer test:mutate:core

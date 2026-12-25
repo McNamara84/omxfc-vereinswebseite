@@ -7877,7 +7877,10 @@
     "database": false,
     "methods": [
       "${filename} updates and verifies every PHP 8.6 runtime before dependent steps",
-      "scheduled and manual runtime checks cannot cancel required push checks"
+      "scheduled and manual runtime checks cannot cancel required push checks",
+      "Composer retries only throttled downloads with staggered delays and bounded attempts",
+      "Composer returns other failures immediately and preserves the exit code",
+      "Composer cache follows the runner path and preserves the workflow script policy"
     ],
     "seeders": []
   },
