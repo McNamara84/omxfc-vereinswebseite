@@ -42,11 +42,12 @@
             @else
                 <p class="mx-kicker">Das Baxx-Belohnungssystem</p>
                 <h2>Entdecke die Geheimnisse <span>des Maddraxiversums</span></h2>
-                <p>Für Rezensionen, Cover-Bewertungen und abgeschlossene Tauschvorgänge sammelst du Baxx. Damit schaltest du diese vier Angebote dauerhaft frei.</p>
+                <p>Für Rezensionen, Cover-Bewertungen und abgeschlossene Tauschvorgänge sammelst du Baxx. Damit schaltest du Angebote dauerhaft frei.</p>
             @endif
         </div>
     </div>
     <div class="mx-frame">
+        <a class="mx-inline" href="{{ route('zeitleiste.preview') }}" wire:navigate>Die Zeitleiste entdecken</a>
         @if($detailed)
             <p class="mx-rule">Mit Baxx freischaltbar</p>
         @endif

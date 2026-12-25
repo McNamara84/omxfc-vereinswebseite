@@ -44,6 +44,7 @@ use App\Http\Controllers\RpgNpcController;
 use App\Http\Controllers\RpgProgressionController;
 use App\Http\Controllers\StatistikController;
 use App\Http\Controllers\ThreeDModelController;
+use App\Http\Controllers\TimelineController;
 use App\Http\Controllers\TourAdminController;
 use App\Http\Controllers\TourController;
 use App\Http\Controllers\VeranstaltungController;
@@ -113,6 +114,7 @@ Route::get('/baxx', [PageController::class, 'baxx'])->name('baxx');
 Route::get('/kontakt', [PageController::class, 'kontakt'])->name('kontakt');
 Route::get('/satzung', [PageController::class, 'satzung'])->name('satzung');
 Route::get('/chronik', [PageController::class, 'chronik'])->name('chronik');
+Route::get('/zeitleiste/vorschau', [TimelineController::class, 'preview'])->name('zeitleiste.preview');
 Route::get('/ehrenmitglieder', [PageController::class, 'ehrenmitglieder'])->name('ehrenmitglieder');
 Route::get('/termine', [PageController::class, 'termine'])->name('termine');
 Route::get('/arbeitsgruppen', [ArbeitsgruppenController::class, 'publicIndex'])->name('arbeitsgruppen');
@@ -596,6 +598,13 @@ Route::middleware(['auth', 'verified', 'redirect.if.anwaerter'])->group(function
     });
 
     Route::livewire('/bildersuche', Bildersuche::class)->name('bildersuche.index');
+    Route::controller(TimelineController::class)->group(function () {
+        Route::get('/zeitleiste', 'index')->name('zeitleiste.index');
+        Route::post('/zeitleiste/freischalten', 'purchase')->name('zeitleiste.purchase');
+        Route::post('/zeitleiste/spoiler-bestaetigen', 'confirm')->name('zeitleiste.confirm');
+        Route::get('/verwaltung/zeitleiste', 'review')->name('verwaltung.zeitleiste');
+        Route::post('/verwaltung/zeitleiste', 'decide')->name('verwaltung.zeitleiste.decide');
+    });
     Route::get('/bildersuche/cover/{bookCover}/{variant}', BildersucheImageController::class)
         ->whereIn('variant', ['small', 'large'])->name('bildersuche.cover');
 

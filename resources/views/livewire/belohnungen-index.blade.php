@@ -110,7 +110,7 @@
 
                                     <div class="flex flex-wrap justify-end gap-2">
                                         @if($reward['feature_url'])
-                                            <x-button label="Zur Bildersuche" :link="$reward['feature_url']" wire:navigate class="btn-ghost btn-sm" />
+                                            <x-button :label="'Zur '.$reward['category']" :link="$reward['feature_url']" wire:navigate class="btn-ghost btn-sm" />
                                         @endif
                                         @if($reward['ag_access'])
                                             <x-badge value="Zugang durch AG-Mitgliedschaft" class="badge-success" icon="o-lock-open" />

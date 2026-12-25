@@ -9,6 +9,7 @@ use App\Services\BildersucheAccessService;
 use App\Services\MaddraxiversumAccess;
 use App\Services\ReviewBaxxService;
 use App\Services\RewardService;
+use App\Services\Timeline\TimelineAccess;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Auth;
@@ -106,8 +107,8 @@ class BelohnungenIndex extends Component
 
         $rewards = $query->get()->map(function (Reward $reward) use ($unlockedRewardSlugs, $walletAvailableBaxx, $user, $map) {
             $mapOrder = array_search($reward->slug, MaddraxiversumAccess::slugs(), true);
-            $honorary = $mapOrder === 0 && $map->honorary;
-            $agAccess = $reward->slug === 'bildersuche' && app(BildersucheAccessService::class)->isAgMember($user);
+            $honorary = ($mapOrder === 0 || $reward->slug === 'zeitleiste') && $map->honorary;
+            $agAccess = in_array($reward->slug, ['bildersuche', 'zeitleiste'], true) && app(BildersucheAccessService::class)->isAgMember($user);
             $purchased = $agAccess || $honorary || in_array($reward->slug, $unlockedRewardSlugs, true);
             $canAfford = $walletAvailableBaxx !== null && $walletAvailableBaxx >= $reward->cost_baxx;
             $missingBaxx = $walletAvailableBaxx !== null && ! $canAfford
@@ -126,7 +127,7 @@ class BelohnungenIndex extends Component
                 'honorary' => $honorary,
                 'requires_map' => $mapOrder !== false && $mapOrder > 0 && ! $map->hasAccess,
                 'ag_access' => $agAccess,
-                'feature_url' => $reward->slug === 'bildersuche' && $purchased ? route('bildersuche.index') : null,
+                'feature_url' => $purchased && in_array($reward->slug, ['bildersuche', 'zeitleiste'], true) ? route($reward->slug.'.index') : null,
                 'can_afford' => $canAfford,
                 'wallet_unavailable' => $walletAvailableBaxx === null,
                 'missing_baxx' => $missingBaxx,
@@ -170,6 +171,10 @@ class BelohnungenIndex extends Component
         });
         if (! config('bildersuche.enabled') || ! app(BildersucheAccessService::class)->isEligible(Auth::user())) {
             $query->where('slug', '!=', 'bildersuche');
+        }
+        $timeline = app(TimelineAccess::class);
+        if (! $timeline->eligible(Auth::user()) || ! $timeline->available()) {
+            $query->where('slug', '!=', 'zeitleiste');
         }
 
         return $query;
