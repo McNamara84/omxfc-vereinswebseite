@@ -20,7 +20,7 @@ use Illuminate\Validation\ValidationException;
 /**
  * Service für Fantreffen-Anmeldungen.
  *
- * Konsolidiert die Anmeldelogik aus FantreffenController und FantreffenAnmeldung Livewire-Komponente.
+ * Konsolidiert die Anmeldelogik für die Anmeldeseiten der Veranstaltungen.
  */
 class FantreffenRegistrationService
 {
