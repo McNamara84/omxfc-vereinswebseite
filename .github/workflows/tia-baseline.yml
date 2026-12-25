@@ -11,7 +11,8 @@ permissions:
 jobs:
   baseline:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    # Setup, a full unsharded Xdebug run and the graph upload share this budget.
+    timeout-minutes: 90
     name: Record Test Dependencies
 
     steps:
@@ -38,16 +39,8 @@ jobs:
         run: php -r "file_put_contents(getenv('GITHUB_ENV'), 'APP_KEY=base64:'.base64_encode(random_bytes(32)).PHP_EOL, FILE_APPEND);"
       - name: Copy .env
         run: php -r "file_exists('.env') || copy('.env.example', '.env');"
-      - name: Cache Composer downloads
-        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        with:
-          path: ~/.composer/cache
-          key: ${{ runner.os }}-php-8.6-tia-composer-${{ hashFiles('composer.lock') }}
-          restore-keys: |
-            ${{ runner.os }}-php-8.6-tia-composer-
-            ${{ runner.os }}-php-8.6-composer-
       - name: Install Dependencies
-        run: composer install -q --no-ansi --no-interaction --no-scripts --no-progress --prefer-dist
+        uses: ./.github/actions/install-composer
       - name: Directory Permissions
         run: chmod -R 777 storage bootstrap/cache
       - name: Setup Node.js and build assets

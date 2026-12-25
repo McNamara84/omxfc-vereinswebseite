@@ -35,7 +35,9 @@ jobs:
           node-version-file: '.node-version'
 
       - name: Install PHP dependencies
-        run: composer install --no-interaction --prefer-dist
+        uses: ./.github/actions/install-composer
+        with:
+          run-scripts: 'true'
 
       - name: Prepare environment
         run: |

@@ -16,7 +16,7 @@ cp /source/storage/app/private/maddrax.json /source/storage/app/private/hardcove
 cp /source/storage/app/private/protokolle/2026-07-15-jhv.pdf storage/app/private/protokolle/
 # Windows checkouts can contain CRLF; shell scripts execute in Linux here.
 find docker -name '*.sh' -exec sed -i 's/\r$//' {} +
-for directory in factories migrations schema seeders; do
+for directory in data factories migrations schema seeders; do
     rm -rf "database/$directory"
     cp -a "/source/database/$directory" database/
 done

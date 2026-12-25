@@ -1,0 +1,38 @@
+name: Install locked Composer dependencies
+description: Share package archives and retry rate-limited downloads before running the installer once
+inputs:
+  run-scripts:
+    description: Run the project's Composer scripts during installation
+    required: false
+    default: 'false'
+runs:
+  using: composite
+  steps:
+    # Jobs with a restored vendor tree already have the packages. Don't save
+    # an empty archive cache under a key shared by the other jobs.
+    - name: Locate Composer package archives
+      id: archives
+      if: ${{ hashFiles('vendor/composer/installed.json') == '' }}
+      shell: bash
+      run: |
+        directory=$(composer config cache-files-dir --absolute)
+        echo "path=$directory" >> "$GITHUB_OUTPUT"
+    - name: Cache Composer package archives
+      if: ${{ steps.archives.outputs.path != '' }}
+      uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      with:
+        path: ${{ steps.archives.outputs.path }}
+        key: ${{ runner.os }}-composer-files-v1-${{ hashFiles('composer.lock') }}
+        restore-keys: |
+          ${{ runner.os }}-composer-files-v1-
+    - name: Download locked packages
+      shell: bash
+      run: bash "$GITHUB_ACTION_PATH/download.sh"
+    - name: Install packages
+      shell: bash
+      env:
+        RUN_SCRIPTS: ${{ inputs.run-scripts }}
+      run: |
+        options=(--no-scripts)
+        if [[ "$RUN_SCRIPTS" == true ]]; then options=(); fi
+        composer install --no-interaction --no-ansi --no-progress --prefer-dist "${options[@]}"

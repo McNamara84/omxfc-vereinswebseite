@@ -61,12 +61,11 @@ jobs:
         with:
           node-version-file: '.node-version'
           cache: npm
-      - name: Cache Composer downloads
-        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      - name: Install Composer dependencies
+        id: composer
+        uses: ./.github/actions/install-composer
         with:
-          path: ~/.composer/cache
-          key: ${{ runner.os }}-playwright-composer-${{ hashFiles('composer.lock') }}
-      - run: composer install --no-interaction --prefer-dist
+          run-scripts: 'true'
       - run: cp .env.example .env
       - run: php artisan key:generate
       - name: Configure SQLite
@@ -119,7 +118,7 @@ jobs:
             node tools/testing/check-deprecations.mjs --run node_modules/playwright/cli.js test --project="$BROWSER_PROJECT" --shard=${{ matrix.shard }}/2
           fi
       - name: Reject PHP deprecations from browser and application processes
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && steps.composer.outcome == 'success' }}
         run: php -d auto_prepend_file=tests/bootstrap.php tools/ci/verify-php86.php
       - name: Upload browser failure diagnostics
         if: failure()
