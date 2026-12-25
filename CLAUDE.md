@@ -131,14 +131,12 @@ omxfc-vereinswebseite/
 │   └── views/                # Blade templates
 │       ├── components/       # Reusable Blade components
 │       ├── emails/           # Email templates
-│       ├── fantreffen/       # Event registration views
-│       ├── hoerbuecher/      # Audiobook views
-│       ├── kassenbuch/       # Treasurer views
-│       ├── livewire/         # Livewire component views
-│       ├── mitglieder/       # Member management views
+│       ├── kassenbuch/       # Cash balance page and partials
+│       ├── livewire/         # Livewire component views (most member-area pages)
+│       ├── mitglieder/       # Member map views
 │       ├── pages/            # Static pages
-│       ├── reviews/          # Review system views
-│       └── romantausch/      # Book exchange views
+│       ├── reviews/          # Review partials
+│       └── veranstaltungen/  # Event pages and registration
 ├── routes/
 │   ├── api.php               # API routes (minimal)
 │   ├── console.php           # Console routes
@@ -1122,13 +1120,13 @@ Book::chunk(100, function ($books) {
 | Feature | Location |
 |---------|----------|
 | Public pages | `resources/views/pages/` |
-| Reviews | `resources/views/reviews/` |
-| Event system | `resources/views/fantreffen/` |
-| Member area | `resources/views/mitglieder/` |
-| Book exchange | `resources/views/romantausch/` |
-| Audiobooks | `resources/views/hoerbuecher/` |
-| Treasurer | `resources/views/kassenbuch/` |
-| Todo system | `resources/views/todos/` |
+| Reviews | `resources/views/livewire/rezension-*.blade.php`, `resources/views/reviews/partials/` |
+| Event system | `resources/views/veranstaltungen/`, `resources/views/livewire/fantreffen-*.blade.php` |
+| Member area | `resources/views/livewire/mitglieder-index.blade.php`, `resources/views/mitglieder/` (map) |
+| Book exchange | `resources/views/livewire/romantausch-*.blade.php` |
+| Audiobooks | `resources/views/livewire/hoerbuch-*.blade.php` |
+| Treasurer | `resources/views/livewire/kassenbuch-index.blade.php`, `resources/views/kassenbuch/` |
+| Todo system | `resources/views/livewire/todo-*.blade.php` |
 | Email templates | `resources/views/emails/` |
 
 ### JavaScript by Feature

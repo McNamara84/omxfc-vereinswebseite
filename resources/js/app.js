@@ -22,7 +22,6 @@ import { registerMarkdownEditorLifecycle } from './reviews/markdown-editor';
 import './todos';
 import './dashboard';
 import './mitglieder/accessibility';
-import './romantausch-dropzone';
 
 import './tours/runner';
 

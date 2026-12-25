@@ -2130,17 +2130,6 @@
     "seeders": []
   },
   {
-    "file": "tests/Feature/FantreffenControllerTest.php",
-    "runner": "php-feature",
-    "laravel": true,
-    "database": true,
-    "methods": [
-      "legacy registration rejects honeypot submissions without saving an attendee",
-      "create ignores legacy cached vip author models"
-    ],
-    "seeders": []
-  },
-  {
     "file": "tests/Feature/FantreffenTshirtDeadlineTest.php",
     "runner": "php-feature",
     "laravel": true,
@@ -5855,17 +5844,6 @@
     "seeders": []
   },
   {
-    "file": "tests/Feature/TodoControllerAttributeTest.php",
-    "runner": "php-feature",
-    "laravel": true,
-    "database": true,
-    "methods": [
-      "create und store verwenden laravel 13 authorize attribute fuer create",
-      "verify verwendet laravel 13 authorize attribute fuer verify"
-    ],
-    "seeders": []
-  },
-  {
     "file": "tests/Feature/TodoLivewireTest.php",
     "runner": "php-feature",
     "laravel": true,
@@ -6410,8 +6388,8 @@
       "todo form redirects foreign team challenges without loading their fields",
       "review form requires an existing book or review",
       "user wallet helpers follow purchase and refund",
-      "retained controller uses the same publication contract",
-      "retained controller rolls back story creation when publication fails",
+      "fanfiction creation follows the publication contract",
+      "fanfiction creation rolls back when publication fails",
       "publication invalidates the count only after commit",
       "unfinished missions never book points",
       "special offer service rejects nonpositive rewards without ui validation"
@@ -9322,25 +9300,6 @@
       "bleibt bei mehrfacher Initialisierung idempotent",
       "initialisiert spaeter hinzugefuegte Editoren nach livewire:navigated",
       "entfernt den livewire-Lifecycle-Listener wieder ueber Cleanup"
-    ],
-    "seeders": []
-  },
-  {
-    "file": "tests/Vitest/romantausch-dropzone.test.js",
-    "runner": "vitest",
-    "laravel": false,
-    "database": false,
-    "methods": [
-      "initialises dropzone and hides fallback while keeping accessible status region",
-      "adds previews up to the configured limit and announces when maximum reached",
-      "allows removing files and frees slots afterwards",
-      "label click opens file dialog when enabled",
-      "defaults to three files when max files attribute is invalid",
-      "supports zero as max files to keep the dropzone disabled",
-      "announces consistent message when opening file dialog while disabled",
-      "processing files while disabled reiterates the no-slots message",
-      "reuses existing object URLs across rerenders",
-      "throws when attempting to override the fallback files list"
     ],
     "seeders": []
   },

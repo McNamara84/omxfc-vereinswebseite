@@ -8,7 +8,7 @@ use App\Actions\Fanfiction\PublishFanfiction;
 use App\Enums\FanfictionStatus;
 use App\Enums\Role;
 use App\Enums\TodoStatus;
-use App\Http\Controllers\FanfictionAdminController;
+use App\Livewire\FanfictionCreate;
 use App\Livewire\RezensionForm;
 use App\Livewire\TodoForm;
 use App\Models\BaxxEarningProgress;
@@ -36,7 +36,6 @@ use App\Services\Romantausch\RomantauschBaxxService;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Route;
 use Illuminate\Validation\ValidationException;
 use Livewire\Livewire;
 use LogicException;
@@ -45,7 +44,7 @@ use Tests\Concerns\CreatesUserWithRole;
 use Tests\TestCase;
 
 pest()->extend(TestCase::class)->use(CreatesUserWithRole::class, RefreshDatabase::class);
-dataset('BaxxBoundaryTest.legacyPublications', static fn (): array => ['draft member' => ['member', 'draft', 0], 'published member' => ['member', 'published', 11], 'published guest' => ['external', 'published', 0]]);
+dataset('BaxxBoundaryTest.publications', static fn (): array => ['draft member' => ['member', 'draft', 0], 'published member' => ['member', 'published', 11], 'published guest' => ['external', 'published', 0]]);
 dataset('BaxxBoundaryTest.unfinishedMissions', static fn (): array => ['outbound' => [5, 'traveling'], 'at destination' => [15, 'in_mission']]);
 test('rule adapters return current models and expired offers disappear', function (): void {
     $review = app(ReviewBaxxService::class);
@@ -137,26 +136,22 @@ test('user wallet helpers follow purchase and refund', function (): void {
         ->and($user->rewardPurchases()->count())->toBe(1)
         ->and($user->activeRewardPurchases()->count())->toBe(0);
 });
-test('retained controller uses the same publication contract', function (string $type, string $status, int $points): void {
+test('fanfiction creation follows the publication contract', function (string $type, string $status, int $points): void {
     $this->actingVorstand();
     $author = $this->createUserWithRole(Role::Mitglied);
     BaxxEarningRule::where('action_key', 'fanfiction_publish')->update(['points' => 11]);
-    // The retained controller is an adapter; production creation routes use Livewire.
-    Route::post('/test/legacy-fanfiction', [FanfictionAdminController::class, 'store'])->middleware('web');
-    $this->post('/test/legacy-fanfiction', ['title' => 'Controllergeschichte', 'author_type' => $type, 'user_id' => $author->id, 'author_name' => $author->name, 'content' => 'Eine Geschichte aus dem alten Einstieg.', 'status' => $status])->assertRedirect(route('admin.fanfiction.index'))->assertSessionHasNoErrors();
+    Livewire::test(FanfictionCreate::class)->set('title', 'Neue Geschichte')->set('content', 'Eine Geschichte aus dem Formular.')->set('authorType', $type)->set('userId', $type === 'member' ? $author->id : null)->set('authorName', $author->name)->set('status', $status)->call('save')->assertHasNoErrors()->assertRedirect(route('admin.fanfiction.index'));
     $story = Fanfiction::firstOrFail();
     expect($story->status)->toBe(FanfictionStatus::from($status))
         ->and((int) UserPoint::sum('points'))->toBe($points)
         ->and($story->reward()->exists())->toBe($status === 'published');
-})->with('BaxxBoundaryTest.legacyPublications');
-test('retained controller rolls back story creation when publication fails', function (): void {
+})->with('BaxxBoundaryTest.publications');
+test('fanfiction creation rolls back when publication fails', function (): void {
     $this->actingVorstand();
     $author = $this->createUserWithRole(Role::Mitglied);
-    Route::post('/test/legacy-fanfiction', [FanfictionAdminController::class, 'store'])->middleware('web');
     UserPoint::creating(fn () => throw new RuntimeException('Award unavailable'));
-    $this->withoutExceptionHandling();
     try {
-        $this->post('/test/legacy-fanfiction', ['title' => 'Rollback', 'author_type' => 'member', 'user_id' => $author->id, 'author_name' => $author->name, 'content' => 'Eine Geschichte mit fehlgeschlagener Buchung.', 'status' => 'published']);
+        Livewire::test(FanfictionCreate::class)->set('title', 'Rollback')->set('content', 'Eine Geschichte mit fehlgeschlagener Buchung.')->set('authorType', 'member')->set('userId', $author->id)->set('authorName', $author->name)->set('status', 'published')->call('save');
         $this->fail('Expected publication failure.');
     } catch (RuntimeException $error) {
         expect($error->getMessage())->toBe('Award unavailable');

@@ -1,8 +1,8 @@
 {
   "schema": 1,
   "scope": "PHPUnit class tests converted to functional Pest tests",
-  "filesConverted": 402,
-  "methodsMapped": 3533,
+  "filesConverted": 400,
+  "methodsMapped": 3530,
   "initialExpectationsConverted": 6156,
   "files": {
     "tests/Unit/BuiltInServerStaticPathResolverTest.php": {
@@ -1141,13 +1141,13 @@
           "test": "user wallet helpers follow purchase and refund"
         },
         "test_retained_controller_uses_the_same_publication_contract": {
-          "test": "retained controller uses the same publication contract",
+          "test": "fanfiction creation follows the publication contract",
           "previousProviders": [
             "legacyPublications"
           ]
         },
         "test_retained_controller_rolls_back_story_creation_when_publication_fails": {
-          "test": "retained controller rolls back story creation when publication fails"
+          "test": "fanfiction creation rolls back when publication fails"
         },
         "test_publication_invalidates_the_count_only_after_commit": {
           "test": "publication invalidates the count only after commit"
@@ -5537,15 +5537,6 @@
         },
         "test_rate_limiter_can_be_disabled_via_config": {
           "test": "rate limiter can be disabled via config"
-        }
-      }
-    },
-    "tests/Feature/FantreffenControllerTest.php": {
-      "previousClass": "Tests\\Feature\\FantreffenControllerTest",
-      "previousSourceSha256": "80c52ee46d892c9d8a16725ba57f667f61cc7dce2f53000a8c4db3934c319d76",
-      "methods": {
-        "test_create_ignores_legacy_cached_vip_author_models": {
-          "test": "create ignores legacy cached vip author models"
         }
       }
     },
@@ -12606,18 +12597,6 @@
         },
         "test_slug_is_unique": {
           "test": "slug is unique"
-        }
-      }
-    },
-    "tests/Feature/TodoControllerAttributeTest.php": {
-      "previousClass": "Tests\\Feature\\TodoControllerAttributeTest",
-      "previousSourceSha256": "e646b5bfd8d4f6e9e5e32c89c1a8f28b96de62976103f19df1c7fe983cf85875",
-      "methods": {
-        "create_und_store_verwenden_laravel_13_authorize_attribute_fuer_create": {
-          "test": "create und store verwenden laravel 13 authorize attribute fuer create"
-        },
-        "verify_verwendet_laravel_13_authorize_attribute_fuer_verify": {
-          "test": "verify verwendet laravel 13 authorize attribute fuer verify"
         }
       }
     },
