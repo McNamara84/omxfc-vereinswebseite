@@ -250,8 +250,12 @@
 .mx-workspace .mx-profile :is(.dark\:text-gray-300, .dark\:text-gray-400) { color: var(--omxfc-muted); }
 .mx-workspace .mx-profile :is(input:not([type="checkbox"],[type="radio"]), select, textarea) { max-width: 100%; min-width: 0; }
 .mx-workspace .mx-profile :is(form, .btn, form > *) { max-width: 100%; min-width: 0; }
-.mx-workspace .mx-profile :is(div, form):has(> button) { flex-wrap: wrap; gap: .5rem; }
+/* Nur Aktionszeilen umbrechen. Im Passwortfeld teilen sich Auge und Eingabe eine Zeile. */
+.mx-workspace .mx-profile :is(div:not(.input), form):has(> button) { flex-wrap: wrap; gap: .5rem; }
 .mx-workspace .mx-profile form .grid > * { min-width: 0; }
+.mx-profile .input:has(> input:focus-visible) { outline: 2px solid var(--omxfc-focus); outline-offset: 2px; }
+.mx-profile .input > input:focus-visible { outline: none; box-shadow: none; }
+.mx-profile .input > button svg { opacity: .8; }
 .mx-statistics :is([data-statistik-sections-wrapper], [data-chart-wrapper], .omxfc-panel, [data-statistik-nav]) {
     min-width: 0;
     max-width: 100%;

@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import AxeBuilder from '@axe-core/playwright';
 import { test, expect } from './test-support.js';
+import { captureViewport } from './utils/ux-screenshots.js';
 
 const capture = process.env.UX_CAPTURE_SCREENSHOTS === '1';
 const directory = path.resolve('docs/UX-Screenshots');
@@ -113,3 +114,56 @@ test('UX member: breadcrumbs, fixed design and keyboard search', async ({ page }
     await page.keyboard.press('Escape');
     await expect(page.getByRole('dialog', { name: 'Seite oder Funktion suchen' })).not.toBeVisible();
 });
+
+for (const [width, height] of [[1440, 900], [390, 844]]) {
+    test(`Einschlag: keyboard entry and denied administration at ${width}px`, async ({ page }) => {
+        test.setTimeout(90_000);
+        await page.setViewportSize({ width, height });
+        await page.emulateMedia({ reducedMotion: 'reduce' });
+        await page.goto('/');
+        await captureViewport(page, 'start');
+        await page.keyboard.press('Tab');
+        const skip = page.getByRole('link', { name: 'Zum Hauptinhalt' });
+        await expect(skip).toBeFocused();
+        await expect(skip).toBeInViewport();
+        await page.keyboard.press('Enter');
+        await expect(page.locator('#main-content')).toBeFocused();
+
+        await page.goto('/mitglied-werden');
+        await page.getByRole('link', { name: 'Zum Online-Antrag' }).press('Enter');
+        await expect(page.locator('#antrag')).toBeInViewport();
+        await captureViewport(page, 'antrag');
+
+        await page.goto('/login');
+        await expect(page.getByTestId('login-email')).toBeFocused();
+        await captureViewport(page, 'login');
+        await axe(page);
+        await page.getByTestId('login-email').fill('ux-mitglied@example.com');
+        const password = page.getByTestId('login-password');
+        await password.focus();
+        if (width === 390) {
+            // Reserve room for a phone keyboard without moving focus out of the input.
+            await page.setViewportSize({ width, height: 420 });
+            await password.scrollIntoViewIfNeeded();
+            await expect(password).toBeInViewport({ ratio: 1 });
+        }
+        await page.keyboard.type('password');
+        await page.keyboard.press('Enter');
+        await expect(page).toHaveURL(/\/dashboard$/);
+        await page.setViewportSize({ width, height });
+        await expect(page.locator('[data-dashboard-activity-feed]:not([aria-busy="true"])')).toBeAttached({ timeout: 30_000 });
+        await captureViewport(page, 'kommandozentrale');
+
+        const admin = page.locator('a[href$="/verwaltung"]');
+        await expect(admin).toHaveCount(0);
+        const denied = await page.goto('/verwaltung');
+        expect(denied.status()).toBe(403);
+        await expect(page.getByRole('heading', { name: 'Kein Zugriff' })).toBeVisible();
+        await axe(page);
+        await page.getByRole('link', { name: 'Zur Kommandozentrale', exact: true }).press('Enter');
+        await expect(page.getByTestId('dashboard-tasks')).toBeVisible();
+        await page.reload();
+        await expect(page).toHaveURL(/\/dashboard$/);
+        await expect(admin).toHaveCount(0);
+    });
+}

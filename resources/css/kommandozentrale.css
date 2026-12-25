@@ -35,7 +35,10 @@
 .mx-member-bar .mx-search kbd { display: block; margin-left: auto; font-family: var(--font-label); }
 .mx-toggle-side { place-items: center; cursor: pointer; min-width: 44px; }
 .mx-return-site { margin-left: auto; font-size: .9375rem; gap: .5rem; }
-.mx-wallet-link { font: 700 1.25rem/1 var(--font-condensed); gap: .4rem; white-space: nowrap; }
+.mx-wallet-link { font: 700 1.25rem/1 var(--font-condensed); gap: .4rem; min-width: min-content; }
+@media (1024px <= width < 1200px) {
+    .mx-member-bar .mx-search { width: 10rem; }
+}
 .mx-avatar {
     display: inline-grid;
     place-items: center;
@@ -186,6 +189,6 @@
 }
 @media (width < 380px) {
     .mx-member-bar { gap: .2rem; padding-right: .25rem; }
-    .mx-wallet-link { font-size: 1rem; }
+    .mx-wallet-link { font-size: 1rem; gap: .25rem; }
     .mx-wallet-link img { width: 18px; }
 }

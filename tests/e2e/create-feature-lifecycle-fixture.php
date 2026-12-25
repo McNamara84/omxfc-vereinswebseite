@@ -47,10 +47,13 @@ if (in_array($argv[1] ?? '', ['lock-beljeq', 'restore-beljeq'], true)) {
 $team = Team::membersTeam();
 // Sample members must not trigger real geocoding during a map test.
 User::whereNull('lat')->orWhereNull('lon')->update(['lat' => 52.52, 'lon' => 13.405]);
-$user = User::factory()->create(['email' => 'features-'.Str::uuid().'@example.test', 'current_team_id' => $team->id, 'lat' => 52.52, 'lon' => 13.405]);
+$identity = ($argv[1] ?? '') === 'layout'
+    ? ['name' => 'Mara Mitglied', 'vorname' => 'Mara', 'nachname' => 'Mitglied']
+    : [];
+$user = User::factory()->create([...$identity, 'email' => 'features-'.Str::uuid().'@example.test', 'current_team_id' => $team->id, 'lat' => 52.52, 'lon' => 13.405]);
 $role = match ($argv[1] ?? '') {
     'board-review', 'country-review' => Role::Vorstand,
-    'country-buyer' => Role::Mitglied,
+    'country-buyer', 'layout' => Role::Mitglied,
     default => Role::Admin,
 };
 $team->users()->attach($user, ['role' => $role->value]);

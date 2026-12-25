@@ -9,7 +9,7 @@ async function expectPageToFit(page, width, description) {
 
 test('navigation and task labels remain readable across responsive boundaries', async ({ page }) => {
     test.setTimeout(90_000);
-    const widths = [320, 390, 480, 640, 768, 1023, 1024, 1279, 1280, 1536];
+    const widths = [320, 390, 480, 640, 720, 768, 1023, 1024, 1279, 1280, 1536];
     await page.goto('/login');
     await page.locator('[name=email]').fill('ux-admin@example.com');
     await page.locator('[name=password]').fill('password');
@@ -22,6 +22,14 @@ test('navigation and task labels remain readable across responsive boundaries', 
     expect(loadedFonts).toEqual(expect.arrayContaining(['Figtree Variable', 'Anton', 'Barlow Condensed']));
     await page.locator('[data-dashboard-details]').evaluateAll(sections => sections.forEach(section => { section.open = true; }));
     await expect(page.locator('#dashboard-details-community')).toHaveAttribute('open');
+    const wallet = page.locator('.mx-wallet-link');
+    await page.evaluate(() => {
+        window.dispatchEvent(new CustomEvent('baxx-updated', { detail: { balance: 1234567890 } }));
+        const name = 'MaximilianAlexandertestDoppelname';
+        document.querySelector('.mx-command-hero h1 span').textContent = name + '!';
+        document.querySelector('[data-testid="profile-menu-trigger"] .truncate').textContent = name;
+    });
+    await expect(wallet).toHaveAccessibleName('1234567890 Baxx verfügbar · Belohnungen');
     for (const width of widths) {
         await page.setViewportSize({ width, height: 900 });
         const tasks = page.getByTestId('dashboard-tasks');
@@ -29,6 +37,9 @@ test('navigation and task labels remain readable across responsive boundaries', 
         const labelsFit = await tasks.locator('a, strong, h2').evaluateAll(labels => labels.every(label => label.scrollWidth <= label.clientWidth + 1));
         expect(labelsFit, `member labels at ${width}px`).toBe(true);
         await expectPageToFit(page, width, 'member');
+        await expect.poll(() => wallet.evaluate(link => link.scrollWidth <= link.clientWidth + 1
+            && link.scrollHeight <= link.clientHeight + 1), { message: `Baxx link at ${width}px` }).toBe(true);
+        await expect(page.getByTestId('profile-menu-trigger')).toBeInViewport({ ratio: 1 });
     }
     await page.goto('/?ansicht=oeffentlich');
     for (const width of widths) {
@@ -92,6 +103,14 @@ test('Einschlag adapts to tablet, phone and desktop widths without clipping navi
             if (url === '/mitglied-werden') {
                 const street = await page.locator('[name=strasse]').boundingBox();
                 const number = await page.locator('[name=hausnummer]').boundingBox();
+                const steps = await page.locator('#antrag > div').first().boundingBox();
+                const form = await page.getByTestId('mitglied-werden-form').boundingBox();
+                if (width < 1100) {
+                    expect(form.y).toBeGreaterThan(steps.y + steps.height);
+                } else {
+                    expect(form.width).toBeGreaterThan(steps.width);
+                    expect(form.x).toBeGreaterThan(steps.x + steps.width);
+                }
                 if (width < 768) {
                     expect(number.y).toBeGreaterThan(street.y);
                 } else {

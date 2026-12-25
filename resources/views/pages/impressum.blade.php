@@ -13,7 +13,7 @@
     </nav>
     <div class="mx-frame mx-story mx-impressum">
 
-        <section class="mx-columns">
+        <section class="mx-imprint">
             <div class="space-y-6">
                 <x-ui.panel title="Geltungsbereich" id="geltungsbereich" description="Dieses Impressum umfasst die Hauptdomain und alle zugehörigen Unterseiten des Vereinsauftritts.">
                     <p>Dieses Impressum gilt für alle Angebote unter der Domain <strong>maddrax-fanclub.de</strong> inklusive aller Subdomains (Unterseiten).</p>

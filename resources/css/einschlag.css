@@ -4,6 +4,8 @@
     margin-inline: auto;
 }
 
+/* Die öffentliche Kopfzeile scrollt mit und verdeckt keine Sprungziele. */
+html:has(> body.mx-landing) { scroll-padding-top: 0; }
 .mx-landing { --mx-gutter: clamp(1.25rem, 6.15vw, 2rem); }
 .mx-landing #main-content { background: var(--color-base-200); }
 .mx-landing :is(section, div)[id] { scroll-margin-block-start: 1rem; }

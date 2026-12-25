@@ -133,33 +133,32 @@ genau ein Vergabenachweis und eine Buchung über 5 Baxx pro Testkonto vorliegen.
 
 ## Navigation und Menüsuche
 
+„Einschlag“ ist das einzige Design der Vereinswebsite. Öffentliche Seiten, Zugang, Kommandozentrale, MAPDRAX und Verwaltung verwenden dieselben lokalen Schriften und Farben. Einstellungen für ein helles oder dunkles Systemdesign ändern die Oberfläche nicht. Mit reduzierter Bewegung bleibt die Jahreszahl auf der Startseite bei 2557.
+
 Der Mitgliederbereich gliedert sich in **Community**, **Lesen & Entdecken**, **Termine & Treffen**, **Projekte & Mitmachen** und **Verein**. Verwaltungs- und AG-Funktionen erscheinen entsprechend den bestehenden Berechtigungen. „Challenges & Baxx“ ersetzt die bisherige Navigationsbezeichnung „Baxx verdienen“.
 
-Menü, Menüsuche und Schnellzugriffe berücksichtigen die Mitgliedschaft, das aktuelle Team und die bestehenden Rollenrechte. Bereits freigeschaltete Mitglieder behalten ihre Navigation auch ohne gespeicherten E-Mail-Bestätigungszeitpunkt. Eine allgemeine Bestätigungspflicht gilt dabei wie beim Seitenzugriff nur für ein User-Modell, das Laravels `MustVerifyEmail`-Vertrag implementiert; gesonderte Freischaltregeln einzelner Funktionen bleiben bestehen.
+Menü, Menüsuche und freigeschaltete Direktziele berücksichtigen die Mitgliedschaft, das aktuelle Team und die bestehenden Rollenrechte. Bereits freigeschaltete Mitglieder behalten ihre Navigation auch ohne gespeicherten E-Mail-Bestätigungszeitpunkt. Eine allgemeine Bestätigungspflicht gilt dabei wie beim Seitenzugriff nur für ein User-Modell, das Laravels `MustVerifyEmail`-Vertrag implementiert; gesonderte Freischaltregeln einzelner Funktionen bleiben bestehen.
 
-Auf öffentlichen Seiten bleibt die öffentliche Navigation auch nach der Anmeldung erhalten. **Zum Mitgliederbereich** und **Zur öffentlichen Website** wechseln zwischen den Bereichen. Der bewusste Aufruf der öffentlichen Startseite verwendet `/?ansicht=oeffentlich`; ein gewöhnlicher Aufruf von `/` führt berechtigte Mitglieder weiterhin zum Dashboard.
+Auf öffentlichen Seiten bleibt die öffentliche Navigation auch nach der Anmeldung erhalten. **Zurück zum Mitgliederbereich** und **Zur öffentlichen Website** wechseln zwischen den Bereichen. `/?ansicht=oeffentlich` öffnet die öffentliche Startseite. `/` führt berechtigte Mitglieder zur Kommandozentrale.
 
 Die **Suche** in der Kopfleiste öffnet sich auch mit **Strg+K** beziehungsweise **Cmd+K**. Sie findet freigegebene Menüziele ab zwei Zeichen, einschließlich bisheriger Begriffe wie „Baxx verdienen“ und „Meetings“. Sie durchsucht keine Dokumente oder personenbezogenen Datensätze. Escape schließt den Dialog und gibt den Tastaturfokus zurück. Ein Sprunglink **Zum Hauptinhalt** überspringt die Navigation.
 
 Die Definitionen und Suchsynonyme stehen in `config/navigation.php`. `NavigationContext` bestimmt Zugangs- und Umfragekontext, `NavigationBuilder` filtert die Einträge und markiert aktuelle Bereiche, `NavigationSearch` durchsucht die freigegebenen Ziele. Der maryUI-Endpunkt `/mary/spotlight` wendet diese Filter auch bei direkten HTTP-Anfragen an.
 
-**Orientierung und Dashboard:** Termine und Spenden sind öffentliche Direktziele. Brotkrumen zeigen den fachlichen Pfad; gemeinsame öffentliche Inhalte sind in der Mitgliederseitenleiste als „Öffentlich“ gekennzeichnet. Berechtigte Mitglieder erhalten auf öffentlichen Seiten einen festen Rückweg zum Dashboard. `PageNavigation` ergänzt die Seitenorientierung und Titel-Fallbacks.
+Nach dem Login zeigt die **Kommandozentrale** unter `/dashboard` die offenen Aufgaben, Neuigkeiten, Termine, Umfragen und das verfügbare Baxx-Guthaben. Die Mitglieder wählen selbst, welche Belohnungen sie freischalten. Die Menüsuche versteht auch „Dashboard“ und „Maddraxiversum“. Mitgliederliste, Mitgliederkarte und MAPDRAX haben jeweils eigene Ziele und Zugriffsprüfungen.
 
-Der Schnellstart folgt unmittelbar auf die offenen Aufgaben. Verwaltungsrollen erhalten Einstiege zu Challenge-Prüfungen und Mitgliedsanträgen. Fortschritt und Community-Zahlen lassen sich auf dem Smartphone aufklappen; Sprunglinks öffnen zugehörige Detailbereiche automatisch. Persönliche Favoriten bleiben eine spätere Erweiterung.
+Unter `/verwaltung` sehen Berechtigte ihre Aufgaben und Werkzeuge. Die Vereinsrolle bestimmt die Antragsprüfung. Die aktive Arbeitsgruppe und ihre Leitung bestimmen unter anderem die Werkzeuge der Spielleitung. `PageNavigation` ergänzt Brotkrumen und Seitentitel.
 
 Die gemeinsamen UI-Bausteine verwenden kompakte Seitenköpfe und Panels. Der Mitgliedsantrag bietet verlinkte Fehlermeldungen, Rezensionen schützen ungespeicherte Eingaben beim Verlassen. „Übernahme zurückgeben“ unterscheidet sich von „Abschluss bestätigen und Baxx vergeben“. Die Startseitengalerie wechselt ausschließlich auf Nutzeraktion.
 
-Die [Screenshot-Galerie](docs/UX-Screenshots/index.html), das [Seiteninventar](docs/UX-Seiteninventar.md) und der [Implementierungsplan mit Abnahmestand](docs/Implementierungsplan-UX-Navigation.md) dokumentieren die Umsetzung. `UxPreviewSeeder` stellt ausschließlich in der Umgebung `testing` fiktive Konten für Admin, Vorstand, Kassenwart und Mitglied bereit; die Playwright-Suite bindet ihn ein.
+Der [Umsetzungsplan](docs/plans/redesign-umsetzungsplan.md) und die [Abnahme mit Vergleichsbildern](docs/UX-Screenshots/einschlag/README.md) dokumentieren die Umsetzung und die offenen Prüfungen vor dem Release. Playwright lädt mit `UxPreviewSeeder` fiktive Konten für Admin, Vorstand, Kassenwart und Mitglied. Die Bilder entstehen ausschließlich in der lokalen Testumgebung.
 
-Für gezielte UX-Prüfungen und neue Screenshots:
+Die wichtigsten Tests für Navigation und Formulare lassen sich gezielt ausführen.
 
 ```powershell
-npm run test -- tests/Vitest/ux.test.js tests/Vitest/dashboard-accessibility.test.js
-npm run docker:dev:test:php -- --filter='UxNavigationTest|Navigation|Dashboard|MitgliedWerden|Rezension|Todo'
-npm run test:e2e:docker -- tests/e2e/ux-roles.spec.js tests/e2e/ux-workflows.spec.js tests/e2e/ux-pages.spec.js --project=chromium
-$env:UX_CAPTURE_SCREENSHOTS = '1'
-npm run test:e2e:docker -- tests/e2e/ux-roles.spec.js --project=chromium
-Remove-Item Env:UX_CAPTURE_SCREENSHOTS
+npm run test:vitest -- tests/Vitest/ux.test.js tests/Vitest/dashboard-accessibility.test.js
+npm run docker:dev:test:php -- --filter='UxNavigationTest|Navigation|Dashboard|MitgliedWerden|UpdatePassword|Rezension|Todo'
+npm run test:e2e:docker -- tests/e2e/ux-roles.spec.js tests/e2e/ux-workflows.spec.js tests/e2e/ux-pages.spec.js tests/e2e/mitglied-werden.spec.js --project=chromium
 ```
 
 ## Voraussetzungen

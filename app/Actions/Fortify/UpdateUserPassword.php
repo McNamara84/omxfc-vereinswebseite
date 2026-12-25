@@ -22,7 +22,7 @@ class UpdateUserPassword implements UpdatesUserPasswords
             'current_password' => ['required', 'string', 'current_password:web'],
             'password' => $this->passwordRules(),
         ], [
-            'current_password.current_password' => __('Das eingegebene passwort ist nicht identisch mit deinem aktuellen Passwort.'),
+            'current_password.current_password' => __('Das eingegebene Passwort stimmt nicht mit deinem aktuellen Passwort überein.'),
         ])->validateWithBag('updatePassword');
 
         $user->forceFill([
