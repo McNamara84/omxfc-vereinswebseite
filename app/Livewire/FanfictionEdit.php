@@ -5,6 +5,7 @@ namespace App\Livewire;
 use App\Models\Fanfiction;
 use App\Models\Team;
 use App\Models\User;
+use App\Services\FanfictionService;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Livewire\Attributes\Computed;
@@ -177,6 +178,11 @@ class FanfictionEdit extends Component
             'content' => $this->content,
             'photos' => $allPhotos ?: null,
         ]);
+
+        // Titel und Beschreibung der Belohnung folgen der Geschichte, der Preis bleibt.
+        if ($fanfiction->reward) {
+            app(FanfictionService::class)->updateRewardForFanfiction($fanfiction, $fanfiction->reward->cost_baxx);
+        }
 
         session()->flash('success', 'Fanfiction erfolgreich aktualisiert.');
         $this->redirect(route('admin.fanfiction.index'), navigate: true);

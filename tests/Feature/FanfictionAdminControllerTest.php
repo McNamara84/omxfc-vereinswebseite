@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Tests\Feature;
 
+use App\Actions\Fanfiction\PublishFanfiction;
 use App\Enums\FanfictionStatus;
 use App\Enums\Role;
 use App\Livewire\FanfictionCreate;
@@ -94,6 +95,29 @@ test('vorstand can update fanfiction', function (): void {
     Livewire::test(FanfictionEdit::class, ['fanfiction' => $fanfiction])->set('title', 'Neuer Titel')->call('save')->assertRedirect(route('admin.fanfiction.index'));
     $fanfiction->refresh();
     expect($fanfiction->title)->toEqual('Neuer Titel');
+});
+
+test('updating a published fanfiction keeps its reward in sync without changing the price', function (): void {
+    $fanfiction = Fanfiction::factory()->draft()->create(['team_id' => $this->memberTeam->id, 'created_by' => $this->vorstand->id, 'title' => 'Alter Titel', 'content' => 'Der alte Inhalt der Geschichte.']);
+    app(PublishFanfiction::class)->execute($fanfiction);
+    $reward = $fanfiction->refresh()->reward;
+    $reward->update(['cost_baxx' => 17]);
+    $this->actingAs($this->vorstand);
+    Livewire::test(FanfictionEdit::class, ['fanfiction' => $fanfiction])->set('title', 'Neuer Titel')->set('content', 'Der neue Inhalt der Geschichte.')->call('save')->assertHasNoErrors()->assertRedirect(route('admin.fanfiction.index'));
+    $synced = $fanfiction->refresh()->reward;
+    expect($synced->is($reward))->toBeTrue()
+        ->and($synced->title)->toBe('Neuer Titel')
+        ->and($synced->description)->toBe('Der neue Inhalt der Geschichte.')
+        ->and($synced->cost_baxx)->toBe(17)
+        ->and($synced->slug)->toBe($reward->slug);
+});
+
+test('updating a draft does not create a reward', function (): void {
+    $fanfiction = Fanfiction::factory()->draft()->create(['team_id' => $this->memberTeam->id, 'created_by' => $this->vorstand->id]);
+    $this->actingAs($this->vorstand);
+    Livewire::test(FanfictionEdit::class, ['fanfiction' => $fanfiction])->set('title', 'Neuer Titel')->call('save')->assertHasNoErrors();
+    expect($fanfiction->refresh()->title)->toBe('Neuer Titel')
+        ->and($fanfiction->reward_id)->toBeNull();
 });
 
 test('vorstand can delete fanfiction', function (): void {
