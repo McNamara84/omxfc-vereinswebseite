@@ -56,7 +56,7 @@
 .mx-story :where(p,li) { color: var(--color-secondary); }
 .mx-story :where(a,button):focus-visible, .mx-years a:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 3px; }
 .mx-story :where(input:not([type=checkbox],[type=radio]),textarea,select,.input,.textarea,.select) { border-radius: 0; }
-.mx-columns, .mx-context, .mx-team-list { display: grid; gap: 1.5rem; grid-template-columns: repeat(2,minmax(0,1fr)); }
+.mx-imprint, .mx-context, .mx-team-list { display: grid; gap: 1.5rem; grid-template-columns: repeat(2,minmax(0,1fr)); }
 .mx-context { margin-top: 2.25rem; }
 .mx-team-list > article { padding: .5rem; }
 .mx-team-list > article > div:nth-child(2) { display: block; }
@@ -116,7 +116,7 @@ html:has(.mx-gallery[open]) { overflow: hidden; }
 .mx-gallery button:hover { color: var(--color-primary); }
 .mx-gallery-close { position: absolute; top: 1rem; right: 2rem; }
 @media (width < 880px) {
-    .mx-document, .mx-context, .mx-team-list, .mx-columns, .mx-timeline { grid-template-columns: minmax(0,1fr); gap: 1.25rem; }
+    .mx-document, .mx-context, .mx-team-list, .mx-imprint, .mx-timeline { grid-template-columns: minmax(0,1fr); gap: 1.25rem; }
     .mx-toc { position: static; max-height: none; }
     .mx-prose-end, .mx-milestone { grid-column: auto; }
     .mx-milestone, .mx-calendar .mx-heading { flex-direction: column; align-items: stretch; }
@@ -200,11 +200,16 @@ html:has(.mx-gallery[open]) { overflow: hidden; }
 .mx-access .btn-primary { flex: 1 1 12rem; }
 .mx-access .mx-cta { display: flex; width: 100%; justify-content: space-between; }
 @media (max-width: 800px) {
-    .mx-login-page { grid-template-columns: minmax(0,1fr); grid-template-rows: clamp(9.5rem,25svh,15rem) 1fr; }
-    .mx-waashton { padding: 1rem; background-position: 50% 41%; }
+    .mx-login-page { grid-template-columns: minmax(0,1fr); grid-template-rows: clamp(9.5rem,28svh,15rem) 1fr; }
+    .mx-waashton {
+        padding: 1.25rem;
+        background: linear-gradient(110deg, #0009, transparent 70%),
+            url('/images/einschlag/waashton-2557.webp') 97% 48% / cover;
+    }
     .mx-access-brand { gap: .75rem; }
     .mx-access-brand img { height: 2.75rem; width: auto; }
-    .mx-welcome { display: none; }
+    .mx-welcome { padding: .5rem .75rem; line-height: 1; }
+    .mx-welcome :is(strong, p) { display: none; }
     .mx-login-form { align-self: start; width: min(100% - 2.25rem,30rem); padding-block: 1.5rem; }
     .mx-login-form h1 { margin-block: .625rem; }
 }

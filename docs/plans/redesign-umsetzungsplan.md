@@ -1,12 +1,12 @@
 # Umsetzungsplan für das Redesign „Einschlag“
 
-**Projektstand 24.12.2026** · `main` bei `0c30511a6` · [Figma-Prototyp und Einstiege](https://www.figma.com/design/2jPxrRryKJS0HTtILbJoHe/OMXFC-Vereinswebsite?node-id=151-78953) · [Projektübersicht](../../README.md)
+**Projektstand 25.12.2026** · `main` bei `8aa0c0c11` · [Figma-Prototyp und Einstiege](https://www.figma.com/design/2jPxrRryKJS0HTtILbJoHe/OMXFC-Vereinswebsite?node-id=151-78953) · [Projektübersicht](../../README.md)
 
 Ziel ist eine durchgängige Vereinswebsite, auf der Gäste die Vorteile der Mitgliedschaft verstehen und ihren Antrag abschließen können. Nach der Anmeldung finden Mitglieder ihre offenen Aufgaben, Neuigkeiten und freigeschalteten Bereiche auf Anhieb. Die Fachfunktionen der bestehenden Laravel-Anwendung bleiben erhalten.
 
 **Erster sichtbarer Meilenstein** ist die Startseite mit beiden Logos, Waashton, Vorteilen, Vereinszahlen und funktionierendem Weg zum Antrag. Danach folgen der vollständige öffentliche Bereich, der Zugang, die Kommandozentrale und die internen Funktionen.
 
-[PR #886](https://github.com/McNamara84/omxfc-vereinswebseite/pull/886), [PR #889](https://github.com/McNamara84/omxfc-vereinswebseite/pull/889) und [PR #890](https://github.com/McNamara84/omxfc-vereinswebseite/pull/890) sind in `main`. Etappe 7 bündelt die Verwaltung, die Spielleitung und die Teamfunktionen.
+[PR #886](https://github.com/McNamara84/omxfc-vereinswebseite/pull/886), [PR #889](https://github.com/McNamara84/omxfc-vereinswebseite/pull/889), [PR #890](https://github.com/McNamara84/omxfc-vereinswebseite/pull/890) und [PR #891](https://github.com/McNamara84/omxfc-vereinswebseite/pull/891) sind in `main`. Die [Abnahme für Etappe 8](../UX-Screenshots/einschlag/README.md) unterscheidet den lokal geprüften Stand von der Testinstanz und der Produktionsfreigabe.
 
 | Etappe im ersten PR | Ergebnis |
 | --- | --- |
@@ -236,7 +236,7 @@ Die Verwaltung nutzt den [gemeinsamen Mitgliederrahmen](../../resources/views/la
 
 ### Umsetzungsstand für Etappe 7
 
-[Änderungen für Etappe 7](https://github.com/McNamara84/omxfc-vereinswebseite/pulls?q=is%3Apr+head%3Afeature%2Feinschlag-verwaltung) · [Desktop mit 1440 × 900 Pixeln](../UX-Screenshots/verwaltung-1440.png) · [Mobil mit 390 × 844 Pixeln](../UX-Screenshots/verwaltung-390.png)
+[PR #891](https://github.com/McNamara84/omxfc-vereinswebseite/pull/891) · [Desktop mit 1440 × 900 Pixeln](../UX-Screenshots/verwaltung-1440.png) · [Mobil mit 390 × 844 Pixeln](../UX-Screenshots/verwaltung-390.png)
 
 - **03a** — Der Einstieg `/verwaltung` zeigt die Aufgaben des angemeldeten Kontos. Die Rollenwahl in Figma dient der Vorschau. Die Vereinsrolle bestimmt die Antragsprüfung, das aktive Team unter anderem die Kassenrechte. Offene Anträge lassen sich einzeln aufklappen, annehmen und ablehnen. Die Entscheidung erfordert eine Bestätigung.
 - **03b** — Kontostand, die letzten drei Buchungen und offene Freigaben stehen vor den vollständigen Tabellen. Für Buchungen und Beiträge stehen auf schmalen Bildschirmen die Feldnamen an den Werten. Die Mitgliederliste behält ihre Filter, Sortierung, Rollenbearbeitung und Exporte. Die Statistik bietet zusätzlich eine Liste der Seitenaufrufe je Route.
@@ -253,14 +253,20 @@ Die gemeinsame Sichtprüfung auf der Testinstanz sowie die Bedienung auf einem e
 
 ## 8 · Abnahme und Veröffentlichung
 
+[Änderungen für Etappe 8](https://github.com/McNamara84/omxfc-vereinswebseite/pulls?q=is%3Apr+head%3Afeature%2Feinschlag-abnahme) · [Vergleichsbilder, Messwerte und Freigabe](../UX-Screenshots/einschlag/README.md)
+
+Die lokale Prüfung deckt den Antrag bis zur E-Mail-Bestätigung, die Anmeldung, Profil und Passwortwechsel, die rollenabhängige Navigation, Freischaltungen, MAPDRAX und Verwaltung ab. Die Testinstanz übernimmt diese Änderungen erst mit dem Merge auf `main`. Die Freigabe bleibt bis zur Geräteabnahme und Prüfung dieses Stands auf der Testinstanz offen.
+
 ### Checkliste je Pull Request
 
-- [ ] Figma-Vergleich für **1440 × 900** und **390 × 844** mit reproduzierbaren Testdaten beilegen. Zusätzlich 320 px, Tablet, Übergänge bei 1023/1024 und 1279/1280 px sowie 200 % Browserzoom prüfen. Seitenhöhe bleibt abhängig vom Inhalt.
-- [ ] Kein unbeabsichtigtes horizontales Scrollen. Lange Namen, große Zahlen, leere Listen, Ladefehler, gesperrte Zustände und geöffnete Bildschirmtastatur berücksichtigen.
-- [ ] Tastatur, sichtbarer Fokus, Sprunglink, Überschriften, Formularbeschriftungen, Fehleransagen, Dialogfokus, Kontraste und reduzierte Bewegung prüfen. Playwright mit axe-core um manuelle Bedienprüfung ergänzen.
+- [x] Figma-Vergleich für **1440 × 900** und **390 × 844** mit reproduzierbaren Testdaten beilegen. Zusätzlich 320 px, Tablet, Übergänge bei 1023/1024 und 1279/1280 px sowie 200 % Browserzoom prüfen. Seitenhöhe bleibt abhängig vom Inhalt.
+- [x] Auf unbeabsichtigtes horizontales Scrollen, lange Namen, große Zahlen, leere Listen, Ladefehler und gesperrte Zustände prüfen.
+- [ ] Auf dem Smartphone mit geöffneter Bildschirmtastatur prüfen. Die lokale Prüfung simuliert die verkürzte Höhe.
+- [x] Tastatur, sichtbarer Fokus, Sprunglink, Überschriften, Formularbeschriftungen, Fehlerzuordnung, Dialogfokus, Kontraste und reduzierte Bewegung mit Playwright, axe-core und Sichtvergleich prüfen.
+- [ ] Fehleransagen, Fokus und Bedienung in der manuellen Geräteabnahme bestätigen.
 - [ ] Je geschützter Aktion einen erlaubten und einen verweigerten Zugriff testen. URL, Formular und Livewire-Aktion berücksichtigen. Nach Zurück, Neuladen und `wire:navigate` stimmen Zustand und Berechtigungen.
-- [ ] Passende PHP-, Vitest- und Browserfälle aktualisieren. Veraltete Prüfungen durch fachlich gleichwertige ersetzen. Build und Größenkontrolle der JavaScript-Pakete bestehen. Unterschiede zur Ausgangsmessung erklären.
-- [ ] Betroffenes Paket im Plan mit dem Pull Request und Abnahmeergebnis verknüpfen. Offene Abweichungen mit Figma-Referenz und erwartetem Verhalten dokumentieren.
+- [x] Passende PHP-, Vitest- und Browserfälle aktualisieren. Veraltete Prüfungen durch fachlich gleichwertige ersetzen. Build und Größenkontrolle der JavaScript-Pakete bestehen. Unterschiede zur Ausgangsmessung erklären.
+- [x] Betroffenes Paket im Plan mit dem Pull Request und Abnahmeergebnis verknüpfen. Offene Abweichungen mit Figma-Referenz und erwartetem Verhalten dokumentieren.
 
 ### Gezielte Prüfungen für die Umsetzung
 
@@ -268,7 +274,7 @@ Die Beispiele setzen den eingerichteten [Entwicklungs- und Teststack](../../READ
 
 ~~~powershell
 npm run build
-npm run docker:dev:test:php -- --filter='HomePage|HomeStatistics|MitgliedWerden|MitgliedschaftController|CustomEmailVerification|UxNavigation|NavigationSearch|Dashboard|MitgliederIndex|BelohnungenIndex|TodoLivewire|RezensionLivewire|HoerbuchLivewire|Statistik|Maddraxiversum|Verwaltung|Kassenbuch|Newsletter|TeamPolicy|RpgProgressionHttp'
+npm run docker:dev:test:php -- --filter='UpdatePassword|NavigationMenu|HomePage|HomeStatistics|MitgliedWerden|MitgliedschaftController|CustomEmailVerification|UxNavigation|NavigationSearch|Dashboard|MitgliederIndex|BelohnungenIndex|TodoLivewire|RezensionLivewire|HoerbuchLivewire|Statistik|Maddraxiversum|Verwaltung|Kassenbuch|Newsletter|TeamPolicy|RpgProgressionHttp'
 npm run test:vitest -- tests/Vitest/ux.test.js tests/Vitest/theme-bootstrap.test.js tests/Vitest/dashboard-accessibility.test.js tests/Vitest/mitglieder-accessibility.test.js tests/Vitest/statistik.test.js tests/Vitest/maddraxiversum
 npm run test:e2e:docker -- tests/e2e/homepage.spec.js tests/e2e/mitglieder.spec.js tests/e2e/mitglied-werden.spec.js tests/e2e/mitglied-werden-form.spec.js tests/e2e/navigation-search.spec.js tests/e2e/dashboard.spec.js --project=chromium
 npm run test:e2e:docker -- tests/e2e/verwaltung.spec.js tests/e2e/ux-pages.spec.js tests/e2e/ux-roles.spec.js tests/e2e/ux-workflows.spec.js tests/e2e/feature-lifecycle.spec.js --project=chromium

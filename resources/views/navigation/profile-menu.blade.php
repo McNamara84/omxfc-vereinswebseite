@@ -12,7 +12,7 @@
             x-on:keydown.escape.window="if (open) { open = false; $refs.button.focus() }"
         >
             <x-einschlag.avatar :user="Auth::user()" class="size-8" />
-            <span class="hidden max-w-36 truncate text-sm font-semibold text-base-content md:block">
+            <span class="hidden max-w-36 truncate text-sm font-semibold text-base-content md:block lg:max-xl:max-w-20">
                 {{ $profileMenuName }}
             </span>
             <x-mary-icon name="o-chevron-down" class="hidden h-4 w-4 md:block" aria-hidden="true" />

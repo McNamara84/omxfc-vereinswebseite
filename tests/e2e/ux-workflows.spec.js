@@ -1,21 +1,12 @@
 import AxeBuilder from '@axe-core/playwright';
-import { spawnSync } from 'node:child_process';
-import { test, expect } from './test-support.js';
-import { createPhpProcess } from './utils/php.js';
+import { clickAndWaitForLivewireUpdate, test, expect } from './test-support.js';
+import { createFixture } from './utils/ux-fixture.js';
+import { captureViewport } from './utils/ux-screenshots.js';
 
-function createFixture(scenario) {
-    const command = createPhpProcess(['tests/e2e/create-ux-workflow-fixture.php', scenario], { env: process.env });
-    const result = spawnSync(command.command, command.args, {
-        env: process.env, shell: command.shell, encoding: 'utf8', windowsHide: true,
-    });
-    if (result.error || result.status !== 0) throw new Error(result.stderr || result.error?.message || result.stdout);
-    return JSON.parse(result.stdout.trim());
-}
-
-async function login(page, email) {
+async function login(page, email, password = 'password') {
     await page.goto('/login');
     await page.locator('[name=email]').fill(email);
-    await page.locator('[name=password]').fill('password');
+    await page.locator('[name=password]').fill(password);
     await page.locator('[name=password]').press('Enter');
     await expect(page).toHaveURL(/\/dashboard$/);
 }
@@ -36,6 +27,58 @@ test('membership validation preserves values and focuses linked server errors', 
     await expect(form.locator('[name=nachname]')).toBeFocused();
     const result = await new AxeBuilder({ page }).include('[data-testid="mitglied-werden-form"]').withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa']).analyze();
     expect(result.violations).toEqual([]);
+});
+
+test('profile keeps password fields aligned and confirms a password change', async ({ page }) => {
+    test.setTimeout(90_000);
+    const { email } = createFixture('password');
+    await login(page, email);
+    await page.goto('/user/profile');
+    const panel = page.locator('[data-tour-profile-key="profile-password"]');
+    const current = panel.getByLabel('Aktuelles Passwort', { exact: true });
+    const password = panel.getByLabel('Neues Passwort', { exact: true });
+    const confirmation = panel.getByLabel('Neues Passwort bestätigen', { exact: true });
+    await current.fill('password');
+    await password.fill('Beispiel-2027!');
+    await confirmation.fill('Beispiel-2557!');
+    await page.evaluate(() => document.fonts.ready);
+
+    for (const [width, height] of [[1440, 900], [390, 844], [320, 420]]) {
+        await page.setViewportSize({ width, height });
+        if (width !== 320) await captureViewport(page, 'passwort', panel);
+        for (const field of [current, password, confirmation]) {
+            await field.focus();
+            await field.scrollIntoViewIfNeeded();
+            await expect(field).toBeInViewport({ ratio: 1 });
+            const fits = await field.evaluate(input => {
+                const frame = input.closest('.input');
+                const bounds = frame.getBoundingClientRect();
+                const toggle = frame.querySelector('button').getBoundingClientRect();
+                const box = input.getBoundingClientRect();
+                return box.top >= bounds.top && box.bottom <= bounds.bottom
+                    && box.right <= bounds.right && box.left >= toggle.right
+                    && toggle.top >= bounds.top && toggle.bottom <= bounds.bottom;
+            });
+            expect(fits, `${await field.getAttribute('aria-label')} at ${width}px`).toBe(true);
+        }
+    }
+
+    const toggle = panel.getByRole('button', { name: 'Passwort anzeigen' }).nth(1);
+    await toggle.press('Enter');
+    await expect(password).toHaveAttribute('type', 'text');
+    await panel.getByRole('button', { name: 'Passwort verbergen' }).press('Enter');
+    await expect(password).toHaveAttribute('type', 'password');
+    const save = panel.getByRole('button', { name: 'Speichern' });
+    await clickAndWaitForLivewireUpdate(page, save);
+    await expect(password).toHaveAttribute('aria-invalid', 'true');
+    await expect(panel.locator('#password-error')).toContainText(/\S/);
+    await confirmation.fill('Beispiel-2027!');
+    await clickAndWaitForLivewireUpdate(page, save);
+    await expect(password).toHaveAttribute('aria-invalid', 'false');
+    for (const field of [current, password, confirmation]) await expect(field).toBeEmpty();
+    // The change is only complete if the new password works in a fresh session.
+    await page.context().clearCookies();
+    await login(page, email, 'Beispiel-2027!');
 });
 
 test('review editing protects unsaved text and saves without an extra leave prompt', async ({ page }) => {

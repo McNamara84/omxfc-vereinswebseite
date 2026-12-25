@@ -2,6 +2,7 @@ import { expect, test } from './test-support.js';
 import { spawnSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { createPhpProcess } from './utils/php.js';
+import { captureViewport } from './utils/ux-screenshots.js';
 
 const heavy = /\/(?:leaflet|chart-|charts-|karte-|maddraxiversum-|char-editor-|rpg-checks-|rpg-progression-|rpg-combats-)/;
 function fixture(...args) {
@@ -476,8 +477,8 @@ test('Millan opens on the world map, keeps the full viewport covered and restore
 test('MAPDRAX fills the space below the header and folds its controls on narrow screens', async ({ page }) => {
     test.setTimeout(90_000);
     await page.setViewportSize({ width: 1440, height: 900 });
-    await login(page);
-    await page.goto('/maddraxiversum');
+    await login(page, fixture('layout').email);
+    await page.goto('/maddraxiversum', { timeout: 30_000 });
     const map = page.getByRole('region', { name: 'Interaktive Weltkarte MAPDRAX' });
     const fold = page.getByRole('button', { name: 'Kartensteuerung' });
     await ready(page, '[data-maddraxiversum-map]');
@@ -488,14 +489,16 @@ test('MAPDRAX fills the space below the header and folds its controls on narrow 
         return Math.abs(top - header.bottom) < 2 && Math.abs(bottom - innerHeight) < 2;
     });
     await expect.poll(matchesHeight).toBe(true);
+    await expect(map.locator('.leaflet-tile-loaded').first()).toBeVisible({ timeout: 45_000 });
+    await captureViewport(page, 'mapdrax');
     const before = await map.boundingBox();
     await page.getByRole('button', { name: 'Seitenleiste umschalten' }).click();
     await expect.poll(async () => (await map.boundingBox()).width).toBeGreaterThan(before.width);
-    await expect(map.locator('.leaflet-tile-loaded').first()).toBeVisible({ timeout: 45_000 });
     await page.setViewportSize({ width: 390, height: 844 });
     await expect(fold).toHaveAttribute('aria-expanded', 'false');
     await expect.poll(matchesHeight).toBe(true);
     await expect(page.locator('.map-feedback-trigger')).toBeInViewport();
+    await captureViewport(page, 'mapdrax');
     await fold.click();
     await expect(page.locator('#map-settings')).toBeVisible();
     await expect(page.locator('.leaflet-control-attribution')).toBeInViewport();
@@ -577,7 +580,12 @@ test('map labels switch ranges and summits together while the same relief tiles 
     test.setTimeout(60_000);
     await page.setViewportSize({ width: 1440, height: 1000 });
     await login(page);
-    await page.goto('/maddraxiversum');
+    // The feature is ready before the asynchronous label catalogue has arrived.
+    const [labelsLoaded] = await Promise.all([
+        page.waitForResponse('**/karte/ittalya/beschriftungen'),
+        page.goto('/maddraxiversum', { timeout: 30_000 }),
+    ]);
+    expect(labelsLoaded.ok()).toBe(true);
     await ready(page, '[data-maddraxiversum-map]');
     const labels = page.getByRole('checkbox', { name: 'Beschriftungen' });
     const fog = page.getByRole('checkbox', { name: 'Kartennebel' });
@@ -586,7 +594,9 @@ test('map labels switch ranges and summits together while the same relief tiles 
     await page.getByRole('checkbox', { name: 'Reiserouten' }).uncheck();
     await expect(peak.locator('.volcano')).toBeVisible();
     await expect(range).toHaveCount(0);
+    const worldLabels = page.waitForResponse('**/karte/welt/beschriftungen');
     await fog.uncheck();
+    expect((await worldLabels).ok()).toBe(true);
     await expect(range).toBeVisible();
     await expect(range).toHaveCSS('pointer-events', 'none');
     await expect(peak).toBeVisible();
@@ -1503,7 +1513,11 @@ test('journeys filter figures, transport and cycles and remove hidden novels imm
     test.setTimeout(60_000);
     await page.setViewportSize({ width: 1440, height: 900 });
     await login(page);
-    await page.goto('/maddraxiversum');
+    const [journeysLoaded] = await Promise.all([
+        page.waitForResponse('**/karte/ittalya/reiserouten'),
+        page.goto('/maddraxiversum', { timeout: 30_000 }),
+    ]);
+    expect(journeysLoaded.ok()).toBe(true);
     const controls = page.locator('[data-map-controls]');
     const detail = page.locator('[data-journey-card]');
     const marker = number => page.locator(`[data-novel="${number}"]`);
@@ -1534,7 +1548,9 @@ test('journeys filter figures, transport and cycles and remove hidden novels imm
     await chooser.getByRole('button', { name: 'Fertig' }).click();
     await expect(marker(21)).toHaveCount(0);
     const fog = controls.getByRole('checkbox', { name: 'Kartennebel' });
+    const worldJourneys = page.waitForResponse('**/karte/welt/reiserouten');
     await fog.uncheck();
+    expect((await worldJourneys).ok()).toBe(true);
     await expect(marker(46)).toHaveCount(1);
     const list = controls.getByRole('button', { name: 'Romanliste' });
     await expect(list).toBeEnabled();

@@ -3,6 +3,7 @@
 use App\Enums\BookType;
 use App\Enums\Role;
 use App\Enums\TodoStatus;
+use App\Mail\MitgliedAntragEingereicht;
 use App\Models\Book;
 use App\Models\Team;
 use App\Models\Todo;
@@ -10,7 +11,9 @@ use App\Models\User;
 use Illuminate\Contracts\Console\Kernel;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\URL;
 use Illuminate\Support\Str;
+use Symfony\Component\DomCrawler\Crawler;
 
 require __DIR__.'/../../vendor/autoload.php';
 $app = require __DIR__.'/../../bootstrap/app.php';
@@ -19,8 +22,18 @@ if (! $app->environment('testing') || config('database.default') !== 'sqlite' ||
     throw new RuntimeException('This fixture requires the isolated Playwright database.');
 }
 $scenario = $argv[1] ?? '';
-if (! in_array($scenario, ['review', 'challenge'], true)) {
-    throw new InvalidArgumentException('Expected a review or challenge fixture.');
+if ($scenario === 'verification') {
+    // Render the actual application mail with the browser's local origin. No mail is sent.
+    $applicant = User::where('email', $argv[2])->whereNull('email_verified_at')->sole();
+    URL::useOrigin('http://127.0.0.1:'.(int) $argv[3]);
+    $mail = new Crawler((new MitgliedAntragEingereicht($applicant))->render());
+    $url = $mail->filter('a[href*="/email/bestaetigen/"]')->attr('href');
+    echo json_encode(['url' => $url], JSON_THROW_ON_ERROR);
+
+    return;
+}
+if (! in_array($scenario, ['review', 'challenge', 'password'], true)) {
+    throw new InvalidArgumentException('Unknown UX workflow fixture.');
 }
 Http::fake();
 $members = Team::membersTeam() ?? throw new RuntimeException('Seed the Playwright suite first.');
@@ -35,6 +48,10 @@ $fixture = DB::transaction(function () use ($scenario, $members): array {
         'current_team_id' => $members->id,
     ]);
     $members->users()->attach($member, ['role' => Role::Mitglied->value]);
+
+    if ($scenario === 'password') {
+        return ['email' => $member->email];
+    }
 
     if ($scenario === 'review') {
         $book = Book::create([

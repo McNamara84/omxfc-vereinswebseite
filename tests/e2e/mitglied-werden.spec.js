@@ -1,9 +1,11 @@
 import { test, expect } from './test-support.js';
 import { gotoMitgliedWerden } from './utils/mitglied-werden.js';
+import { createFixture } from './utils/ux-fixture.js';
 
 for (const width of [390, 1440]) {
   test(`membership review, correction and submission at ${width}px`, async ({ page }) => {
-    await page.setViewportSize({ width, height: 900 });
+    test.setTimeout(60_000);
+    await page.setViewportSize({ width, height: width === 390 ? 844 : 900 });
     await gotoMitgliedWerden(page);
     await expect(page).toHaveURL(/\/mitglied-werden$/);
     await page.locator('input[name="vorname"]').fill('Max');
@@ -13,7 +15,8 @@ for (const width of [390, 1440]) {
     await page.locator('input[name="plz"]').fill('12345');
     await page.locator('input[name="stadt"]').fill('Berlin');
     await page.locator('select[name="land"]').selectOption('Deutschland');
-    await page.locator('input[name="mail"]').fill(`antrag-${Date.now()}@example.com`);
+    const email = `antrag-${Date.now()}-${width}@example.com`;
+    await page.locator('input[name="mail"]').fill(email);
     await page.locator('input[name="passwort"]').fill('Passwort1');
     await page.locator('input[name="passwort_confirmation"]').fill('Passwort1');
     const submitButton = page.getByRole('button', { name: 'Antrag prüfen' });
@@ -39,5 +42,20 @@ for (const width of [390, 1440]) {
     await page.getByRole('button', { name: 'Antrag absenden' }).click();
     await expect(page).toHaveURL(/\/mitglied-werden\/erfolgreich$/);
     await expect(page.getByText('Prüfe dein Postfach')).toBeVisible();
+
+    const origin = new URL(page.url());
+    const { url } = createFixture('verification', email, origin.port);
+    const link = new URL(url);
+    expect(link.origin).toBe(origin.origin);
+    const incomplete = await page.goto(link.pathname);
+    expect(incomplete.status()).toBe(403);
+    await expect(page.getByRole('heading', { level: 1, name: 'Link ungültig' })).toBeVisible();
+    await expect(page.getByRole('link', { name: 'Zum Kontakt', exact: true })).toBeVisible();
+
+    await page.goto(url);
+    await expect(page).toHaveURL(/\/mitglied-werden\/bestaetigt$/);
+    await expect(page.getByRole('heading', { level: 1, name: 'E-Mail bestätigt' })).toBeVisible();
+    await page.reload();
+    await expect(page.getByTestId('member-sidebar-navigation')).toHaveCount(0);
   });
 }
