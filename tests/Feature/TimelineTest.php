@@ -14,6 +14,7 @@ use App\Services\RewardService;
 use App\Services\Timeline\TimelineAccess;
 use App\Services\Timeline\TimelineEditions;
 use App\Services\Timeline\TimelineExpansion2012;
+use App\Services\Timeline\TimelineExpansion2516;
 use App\Services\Timeline\TimelineParser;
 use App\Services\Timeline\TimelineWindow;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -36,17 +37,19 @@ beforeEach(function (): void {
 
 test('the offline import keeps issue references, alternatives and the bounds of the supplied articles', function (): void {
     $data = app(TimelineEditions::class)->snapshot('pending');
-    expect($data['pages'])->toHaveCount(129)
-        ->and($data['events'])->toHaveCount(1728)
-        ->and(array_filter($data['events'], fn ($e) => $e['world'] !== null))->toHaveCount(163)
+    expect($data['pages'])->toHaveCount(474)
+        ->and($data['events'])->toHaveCount(3885)
+        ->and(array_filter($data['events'], fn ($e) => $e['world'] !== null))->toHaveCount(345)
         ->and(array_filter($data['events'], fn ($e) => $e['level'] === 1))->toHaveCount(10)
-        ->and(array_filter($data['events'], fn ($e) => $e['day'] !== null))->toHaveCount(495)
+        ->and(array_filter($data['events'], fn ($e) => $e['day'] !== null))->toHaveCount(772)
         ->and(array_filter($data['events'], fn ($e) => $e['year'] === 2012))->toHaveCount(153)
-        ->and(array_filter($data['events'], fn ($e) => $e['sources'] === ['Maddraxikon']))->toHaveCount(14)
+        ->and(array_filter($data['events'], fn ($e) => $e['year'] === 2516))->toHaveCount(132)
+        ->and(array_filter($data['events'], fn ($e) => $e['sources'] === ['Maddraxikon']))->toHaveCount(25)
         ->and(array_filter($data['events'], fn ($e) => $e['preview']))->toHaveCount(3);
     $titles = app(TimelineEditions::class)->titles();
     expect(array_values(array_intersect($titles, array_column($data['pages'], 'title'))))->toBe(array_column($data['pages'], 'title'))
-        ->and($titles)->toContain('11. Jahrhundert', '1901', '1904', '2012')->not->toContain('2013');
+        ->and($titles)->toContain('11. Jahrhundert', '1901', '1904', '2012', '21. Jahrhundert', '2013', '26. Jahrhundert', '2516')->not->toContain('2517')
+        ->and(array_diff(range(2013, 2516), $titles))->toBeEmpty();
     foreach ($data['events'] as $id => $entry) {
         expect($data['pages'])->toHaveKey($entry['page'])
             ->and($id)->toBe(substr(hash('sha256', $entry['page']."\n".$entry['world']."\n".$entry['text']), 0, 20))
@@ -54,7 +57,7 @@ test('the offline import keeps issue references, alternatives and the bounds of 
             ->and($entry['text'])->not->toContain('[[', '<small>', '&nbsp;', '<ref>')
             ->and($entry['title'])->not->toBeEmpty()
             ->and($entry['level'])->toBeBetween(1, $entry['year'] === null ? 2 : ($entry['day'] === null ? 3 : 4))
-            ->and(TimelineWindow::anchor($entry))->toBeBetween(-3500000000, 2012);
+            ->and(TimelineWindow::anchor($entry))->toBeBetween(-3500000000, 2516);
     }
 });
 
@@ -92,6 +95,44 @@ test('upgrading a published edition preserves its active content and custom mile
     $this->get('/zeitleiste')->assertSee('Einschlag · 2012');
 });
 
+test('upgrading the 2012 release preserves custom milestones and shows 2516 only after review', function (): void {
+    $base = TimelineExpansion2516::previousDefault();
+    $base['events'][TimelineExpansion2012::IMPACT]['level'] = 2;
+    $second = array_keys($base['events'])[1];
+    $base['events'][$second]['level'] = 1;
+    $base['events'][$second]['title'] = 'Auswahl der Redaktion';
+    DB::table('timeline_editions')->update(['status' => 'published', 'snapshot' => json_encode($base, JSON_THROW_ON_ERROR)]);
+    $migration = require database_path('migrations/2026_12_26_150000_extend_timeline_to_2516.php');
+    $migration->up();
+    $editions = app(TimelineEditions::class);
+    $pending = $editions->snapshot('pending');
+    $id = TimelineExpansion2516::LANDING;
+    expect($editions->snapshot())->toBe($base)
+        ->and(array_intersect_key($pending['events'], $base['events']))->toBe($base['events'])
+        ->and($pending['events'][$id]['level'])->toBe(2)
+        ->and($pending['events'])->toHaveCount(3885);
+    $this->get('/zeitleiste/vorschau')->assertSee('bis 2012')->assertDontSee('bis 2516');
+    $user = $this->actingMember(Role::Ehrenmitglied);
+    $this->post('/zeitleiste/spoiler-bestaetigen')->assertRedirect();
+    $this->get('/zeitleiste')->assertSee('Auswahl der Redaktion')->assertDontSee('Matt · 2516');
+    $this->get('/zeitleiste?ereignis='.$id)->assertNotFound();
+    $ag = Team::factory()->create(['personal_team' => false]);
+    $ag->users()->attach($user, ['role' => Role::Mitglied->value]);
+    config(['bildersuche.ag_team_id' => $ag->id]);
+    $this->get('/zeitleiste?entwurf=1')->assertSee('Matt · 2516')->assertSee('#karte-'.$id);
+    $edition = $editions->latest();
+    $this->post('/verwaltung/zeitleiste', ['edition' => $edition->id, 'version' => $edition->version, 'action' => 'publish', 'approve' => 1])->assertRedirect();
+    $migration->up();
+    $this->assertDatabaseCount('timeline_editions', 2);
+    $this->get('/zeitleiste/vorschau')->assertSee('bis 2516')->assertDontSee('Matt landet in den Alpen');
+    $this->get('/zeitleiste?stufe=jahr&jahr=2516&auswahl='.$id)->assertOk()->assertViewHas('page', 2)
+        ->assertViewHas('selected', $id)->assertSee('Matt landet in den Alpen')->assertSee('Stand bis 2516');
+    $this->get('/zeitleiste?ereignis='.$id)->assertOk()->assertSee('oldid=125794')->assertSee('MX 1')->assertSee('8. Februar 2516');
+    $this->get('/zeitleiste?stufe=monat&jahr=2516&monat=2')->assertViewHas('total', 11)->assertDontSee('Ende Februar');
+    $this->get('/zeitleiste?stufe=monat&jahr=2516&monat=3')->assertSee('kein genaues Tagesdatum');
+    $this->get('/zeitleiste?stufe=jahr&jahr=2516&seite=12')->assertSee('Ende Dezember 2516')->assertSee('Nag’or');
+});
+
 test('an open review defers the supplement and the first subsequent sync uses its curated cards', function (): void {
     $base = File::json(database_path('data/timeline-703.json'));
     $first = array_key_first($base['events']);
@@ -99,6 +140,7 @@ test('an open review defers the supplement and the first subsequent sync uses it
     DB::table('timeline_editions')->update(['version' => 3, 'snapshot' => json_encode($base, JSON_THROW_ON_ERROR)]);
     $migration = require database_path('migrations/2026_12_26_130000_extend_timeline_to_2012.php');
     $migration->up();
+    (require database_path('migrations/2026_12_26_150000_extend_timeline_to_2516.php'))->up();
     $editions = app(TimelineEditions::class);
     expect($editions->snapshot('pending'))->toBe($base)->and($editions->latest()->version)->toBe(3);
     DB::table('timeline_editions')->update(['status' => 'published']);
@@ -110,11 +152,16 @@ test('an open review defers the supplement and the first subsequent sync uses it
     }
     $articles['2012'] = ['id' => $impact['page'], 'revision' => 125417,
         'content' => "== Februar ==\n=== 08. Februar ===\n* ".$impact['text'].' <small>([[Quelle:MX1|MX 1]], [[Quelle:HC001|HC 1]])</small>'];
+    $landing = File::json(database_path('data/timeline-2013-2516.json'))['events'][TimelineExpansion2516::LANDING];
+    $articles['2516'] = ['id' => $landing['page'], 'revision' => 125794,
+        'content' => "== Februar ==\n=== 08. Februar ===\n* ".$landing['text'].' <small>([[Quelle:MX1|MX 1]])</small>'];
     $client = $this->mock(MaddraxikonApiClient::class);
     $client->shouldReceive('timelineArticles')->once()->andReturn($articles);
     $editions->sync($client, new TimelineParser, false, false);
     $candidate = $editions->snapshot('pending');
     expect($candidate['events'][TimelineExpansion2012::IMPACT]['title'])->toBe($impact['title'])
+        ->and($candidate['events'][TimelineExpansion2516::LANDING]['title'])->toBe($landing['title'])
+        ->and($candidate['events'][TimelineExpansion2516::LANDING]['level'])->toBe(1)
         ->and($candidate['events'][$first]['title'])->toBe('Redaktioneller Titel')
         ->and($editions->snapshot())->toBe($base);
 });
@@ -139,7 +186,7 @@ test('AG edits are versioned and publication is explicit and restricted to the c
     $ag->users()->attach($user, ['role' => Role::Mitglied->value]);
     $this->get('/verwaltung/zeitleiste')->assertForbidden();
     config(['bildersuche.ag_team_id' => $ag->id]);
-    $this->get('/verwaltung/zeitleiste')->assertOk()->assertSee('Entwurf öffnen')->assertSee('3. Jahrhundert')->assertSee('14 ohne Heftangabe');
+    $this->get('/verwaltung/zeitleiste')->assertOk()->assertSee('Entwurf öffnen')->assertSee('3. Jahrhundert')->assertSee('25 ohne Heftangabe');
     $this->get('/verwaltung/zeitleiste?ohne_heft=1')->assertOk()->assertSee('Amoz Roots')->assertDontSee('Kristall trifft den Mars');
     $this->get('/zeitleiste?entwurf=1')->assertSee('Spoiler')->assertDontSee('Yucatán');
     $this->post('/zeitleiste/spoiler-bestaetigen?entwurf=1')->assertRedirect('/zeitleiste?entwurf=1');
@@ -221,7 +268,8 @@ test('the impact opens on the correct page and every month card has a known day'
         ->assertViewHas('page', 3)->assertSee('8. Februar 2012')->assertDontSee('Ab Februar 2012');
     $this->get('/zeitleiste?ereignis='.$id)->assertOk()->assertSee('oldid=125417')->assertSee('MX 1, HC 1')->assertSee('Zentralasien');
     $this->get('/zeitleiste?stufe=monat&jahr=2012&monat=12')->assertSee('31. Dezember 2012')->assertSee('Atomium')->assertDontSee('Verfassung');
-    $this->get('/zeitleiste?stufe=jahr&jahr=2013')->assertSee('noch keine Einträge');
+    $this->get('/zeitleiste?stufe=jahr&jahr=2013')->assertSee('Gegenpapst Eusebius');
+    $this->get('/zeitleiste?stufe=jahr&jahr=2517')->assertSee('noch keine Einträge');
     $events = app(TimelineEditions::class)->snapshot()['events'];
     $days = [];
     for ($page = 1; $page <= 8; $page++) {
@@ -279,6 +327,39 @@ WIKI;
         ->and(fn () => (new TimelineParser)->parse(54, '2011', $source))->toThrow(UnexpectedValueException::class, 'Tagesdatum');
 });
 
+test('the 2516 calendar preserves relative dates and restricts the reformed February to its parallel world', function (): void {
+    $parser = new TimelineParser;
+    $source = <<<'WIKI'
+== Anfang 2516 ==
+* Noch im Winter.
+== März ==
+=== Anfang ===
+* Erste Reise.
+=== Mitte ===
+* Zweite Reise.
+== Ende April ==
+* Dritte Reise.
+== Spätherbst ==
+* Rückkehr.
+WIKI;
+    $events = $parser->parse(83, '2516', $source);
+    expect(array_column($events, 'label'))->toBe(['Anfang 2516', 'Anfang März 2516', 'Mitte März 2516', 'Ende April 2516', 'Spätherbst 2516'])
+        ->and(array_filter(array_column($events, 'day')))->toBeEmpty()
+        ->and(array_column($parser->parse(1, '2290', "== ca. 2290 ==\n* Burg."), 'label'))->toBe(['ca. 2290']);
+
+    $century = $parser->parse(2, '26. Jahrhundert', "== Beginn des 26. Jahrhunderts ==\n* Sonne.\n== Mitte ==\n* Später.");
+    expect(array_column($century, 'year'))->toBe([null])
+        ->and(array_column($century, 'label'))->toBe(['Anfang 26. Jahrhundert']);
+
+    $alternative = "{{Alternative Zeitlinie\n|Alternative Handlung = [[Parallelwelt#Krieg|Vierter-Weltkrieg-Welt]]\n* Am 30. Februar erscheint der Archivar.\n}}";
+    $item = array_first($parser->parse(3, '2460', $alternative));
+    expect($item['world'])->toBe('Vierter-Weltkrieg-Welt')
+        ->and($item['label'])->toBe('30. Februar 2460')
+        ->and(fn () => $parser->parse(3, '2016', $alternative))->toThrow(UnexpectedValueException::class, 'Tagesdatum')
+        ->and(fn () => $parser->parse(3, '2460', str_replace('30.', '31.', $alternative)))->toThrow(UnexpectedValueException::class, 'Tagesdatum')
+        ->and(fn () => $parser->parse(3, '2460', '* Am 30. Februar erscheint der Archivar.'))->toThrow(UnexpectedValueException::class, 'Tagesdatum');
+});
+
 test('century ranges retain their labels and inline day prefixes apply to one event only', function (): void {
     $source = <<<'WIKI'
 == 1420er Jahre ==
@@ -323,7 +404,7 @@ test('wiki reader keeps precision, signed centuries, complete citations and bran
 |Alternative Handlung = [[Wasser-Welt]]
 * Am Ende. <small>([[Quelle:MX99|MX 99]])</small>
 }}
-== 2013 ==
+== 2517 ==
 * Später. <small>([[Quelle:MX100|MX 100]])</small>
 WIKI;
     $events = array_values((new TimelineParser)->parse(12, 'In grauer Vorzeit', $source));
@@ -417,9 +498,10 @@ test('epoch arrows keep ten cards, zoom follows the selected date and only popul
         expect($epoch['index'])->toBe($i)->and($epoch['cards'])->toHaveCount(10);
     }
     expect($epoch['navigation']['next'])->toBeNull()
-        ->and($epoch['zoom']['jahr']['jahr'])->toBe(2012)
+        ->and($epoch['zoom']['jahr']['jahr'])->toBe(2516)
         ->and($epoch['zoom']['monat']['monat'])->toBe(2)
-        ->and($epoch['selected'])->toBe(TimelineExpansion2012::IMPACT);
+        ->and($epoch['selected'])->toBe(TimelineExpansion2516::LANDING)
+        ->and($epoch['navigation']['prev']['params']['auswahl'])->toBe(TimelineExpansion2012::IMPACT);
     $century = $reader->build($events, ['stufe' => 'jahrhundert', 'jahr' => 901]);
     expect($century['zoom']['jahr']['jahr'])->toBe(906)
         ->and($century['navigation']['next']['name'])->toBe('11. Jahrhundert');
@@ -448,9 +530,9 @@ test('removing an entry requires explicit additional approval and retains the pr
     $id = DB::table('timeline_editions')->insertGetId(['status' => 'pending', 'snapshot' => json_encode($candidate, JSON_THROW_ON_ERROR)]);
     $payload = ['edition' => $id, 'version' => 1, 'action' => 'publish', 'approve' => 1];
     $this->post('/verwaltung/zeitleiste', $payload)->assertSessionHasErrors('removals');
-    expect($editions->snapshot()['events'])->toHaveCount(1728);
+    expect($editions->snapshot()['events'])->toHaveCount(3885);
     $this->post('/verwaltung/zeitleiste', $payload + ['removals' => 1])->assertRedirect();
-    expect($editions->snapshot()['events'])->toHaveCount(1727)
-        ->and($editions->snapshot('archived')['events'])->toHaveCount(1728)
+    expect($editions->snapshot()['events'])->toHaveCount(3884)
+        ->and($editions->snapshot('archived')['events'])->toHaveCount(3885)
         ->and($editions->latest()->reviewed_by)->toBe($user->id);
 });

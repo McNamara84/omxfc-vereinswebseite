@@ -5958,6 +5958,7 @@
     "methods": [
       "the offline import keeps issue references, alternatives and the bounds of the supplied articles",
       "upgrading a published edition preserves its active content and custom milestones until approval",
+      "upgrading the 2012 release preserves custom milestones and shows 2516 only after review",
       "an open review defers the supplement and the first subsequent sync uses its curated cards",
       "a pending release never leaks or charges even via the generic reward service",
       "AG edits are versioned and publication is explicit and restricted to the configured team",
@@ -5965,6 +5966,7 @@
       "honorary access respects precision, search, paginated lists, details and empty months",
       "the impact opens on the correct page and every month card has a known day",
       "year articles separate regions, exact dates, alternatives and unspecific periods",
+      "the 2516 calendar preserves relative dates and restricts the reformed February to its parallel world",
       "century ranges retain their labels and inline day prefixes apply to one event only",
       "wiki reader keeps precision, signed centuries, complete citations and branches",
       "unsupported sources fail closed",

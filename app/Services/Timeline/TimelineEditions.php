@@ -48,6 +48,9 @@ final class TimelineEditions
             // The migration may have deferred the extension while an older review was open.
             $reference = TimelineExpansion2012::extend($reference);
         }
+        if (isset($articles['2516']) && ! isset($reference['pages'][$articles['2516']['id']])) {
+            $reference = TimelineExpansion2516::extend($reference);
+        }
         $pages = $events = [];
         foreach ($titles as $title) {
             if (! isset($articles[$title])) {
