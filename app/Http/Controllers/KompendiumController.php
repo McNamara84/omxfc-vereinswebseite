@@ -6,7 +6,7 @@ use App\Enums\Role;
 use App\Models\KompendiumRoman;
 use App\Models\Reward;
 use App\Models\User;
-use App\Services\KompendiumSearchLogService;
+use App\Services\KompendiumSearchAnalyticsService;
 use App\Services\KompendiumSearchService;
 use App\Services\KompendiumSearchSorter;
 use App\Services\KompendiumService;
@@ -27,7 +27,6 @@ class KompendiumController extends Controller
         private readonly KompendiumService $kompendiumService,
         private readonly KompendiumSearchService $searchService,
         private readonly RewardService $rewardService,
-        private readonly ?KompendiumSearchLogService $searchLogService = null
     ) {}
 
     /** Regex-Pattern für Pfad-Trennung (Windows-Backslash und Unix-Slash) */
@@ -129,7 +128,7 @@ class KompendiumController extends Controller
         $sorter = app(KompendiumSearchSorter::class);
 
         $request->validate([
-            'q' => ['required', 'string', 'min:2', 'max:'.KompendiumSearchLogService::MAX_QUERY_LENGTH],
+            'q' => ['required', 'string', 'min:2', 'max:'.KompendiumSearchService::MAX_QUERY_LENGTH],
             'page' => 'sometimes|integer|min:1',
             'serien' => 'sometimes|array',
             'serien.*' => ['string', Rule::in($validSerienKeys)],
@@ -137,8 +136,7 @@ class KompendiumController extends Controller
             'direction' => ['sometimes', 'string', Rule::in($sorter->validDirections())],
         ]);
 
-        $rawQuery = trim((string) $request->input('q'));
-        $query = mb_strtolower($rawQuery);
+        $query = mb_strtolower(trim((string) $request->input('q')));
         $selectedSerien = $request->input('serien', []);
         $page = (int) $request->input('page', 1);
         $sort = $sorter->normalizeSort($request->input('sort'));
@@ -155,7 +153,9 @@ class KompendiumController extends Controller
         $parsed = $this->searchService->parseSearchQuery($query);
 
         if (! $this->searchService->hasPositiveOperands($parsed)) {
-            $this->logSearchRequest($request, $rawQuery, $parsed, $selectedSerien, $sort, $direction, 0, false, 0, 'no_positive_operands');
+            if ($page === 1) {
+                app(KompendiumSearchAnalyticsService::class)->record('api_search', 0, 'no_positive_operands');
+            }
 
             return response()->json([
                 'data' => [],
@@ -407,63 +407,16 @@ class KompendiumController extends Controller
             $responseData['scannedCandidates'] = $scannedCandidates;
         }
 
-        $this->logSearchRequest(
-            $request,
-            $rawQuery,
-            $parsed,
-            $selectedSerien,
-            $sort,
-            $direction,
-            $total,
-            $candidatesTruncated,
-            $scannedCandidates,
-            searchMode: $raw['mode'] ?? 'lexical',
-            durationMs: isset($raw['duration_ms']) ? (int) $raw['duration_ms'] : null,
-        );
-
-        return response()->json($responseData);
-    }
-
-    private function logSearchRequest(
-        Request $request,
-        string $query,
-        ?array $parsed,
-        array $selectedSerien,
-        string $sort,
-        string $direction,
-        int $resultsCount,
-        bool $candidatesTruncated,
-        int $scannedCandidates,
-        string $status = 'ok',
-        string $searchMode = 'lexical',
-        ?int $durationMs = null,
-    ): void {
-        if ((int) $request->input('page', 1) !== 1) {
-            return;
+        if ($page === 1) {
+            app(KompendiumSearchAnalyticsService::class)->record(
+                'api_search',
+                $total,
+                searchMode: $raw['mode'] ?? 'lexical',
+                durationMs: isset($raw['duration_ms']) ? (int) $raw['duration_ms'] : null,
+            );
         }
 
-        ($this->searchLogService ?? app(KompendiumSearchLogService::class))->record(Auth::user(), [
-            'query' => $query,
-            'parsed_query' => $parsed ? [
-                'phrases' => $parsed['phrases'] ?? [],
-                'terms' => $parsed['terms'] ?? [],
-                'excludedPhrases' => $parsed['excludedPhrases'] ?? [],
-                'excludedTerms' => $parsed['excludedTerms'] ?? [],
-                'isPhraseSearch' => $parsed['isPhraseSearch'] ?? false,
-                'usesOrOperator' => $parsed['usesOrOperator'] ?? false,
-                'usesNotOperator' => $parsed['usesNotOperator'] ?? false,
-            ] : null,
-            'selected_serien' => $selectedSerien,
-            'sort' => $sort,
-            'direction' => $direction,
-            'results_count' => $resultsCount,
-            'source' => 'api_search',
-            'status' => $status,
-            'search_mode' => $searchMode,
-            'duration_ms' => $durationMs,
-            'candidates_truncated' => $candidatesTruncated,
-            'scanned_candidates' => $scannedCandidates,
-        ]);
+        return response()->json($responseData);
     }
 
     /* --------------------------------------------------------------------- */

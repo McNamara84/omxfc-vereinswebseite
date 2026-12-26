@@ -15,6 +15,8 @@ use Typesense\Exceptions\ObjectNotFound;
  */
 class KompendiumSearchService
 {
+    public const int MAX_QUERY_LENGTH = 255;
+
     /**
      * @return array{requiredTerms: list<string>, requiredPhrases: list<string>, excludedTerms: list<string>, excludedPhrases: list<string>}
      */

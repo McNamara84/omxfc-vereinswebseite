@@ -2,59 +2,10 @@
 
 namespace App\Services;
 
-use Illuminate\Support\Collection;
-use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 
 class BrowserStatsService
 {
-    /**
-     * Liefert Statistiken zur Browser- und Gerätenutzung der Mitglieder basierend auf allen Sitzungen der letzten 30 Tage.
-     *
-     * @return array{
-     *     browserCounts: Collection<int, array{label: string, value: int}>,
-     *     familyCounts: Collection<int, array{label: string, value: int}>,
-     *     deviceTypeCounts: Collection<int, array{label: string, value: int}>,
-     * }
-     */
-    public function browserUsage(): array
-    {
-        $recentSessions = $this->recentSessions();
-
-        $detected = $recentSessions
-            ->filter(fn ($session) => filled($session->user_agent))
-            ->map(fn ($session) => $this->detectBrowser($session->user_agent));
-
-        $deviceTypes = $recentSessions
-            ->map(fn ($session) => $this->detectDeviceType($session->user_agent ?? null));
-
-        $browserCounts = $detected
-            ->map(fn ($info) => $info['browser'])
-            ->countBy()
-            ->sortDesc()
-            ->map(fn ($count, $label) => ['label' => $label, 'value' => (int) $count])
-            ->values();
-
-        $familyCounts = $detected
-            ->map(fn ($info) => $info['family'])
-            ->countBy()
-            ->sortDesc()
-            ->map(fn ($count, $label) => ['label' => $label, 'value' => (int) $count])
-            ->values();
-
-        $deviceTypeCounts = $deviceTypes
-            ->countBy()
-            ->sortDesc()
-            ->map(fn ($count, $label) => ['label' => $label, 'value' => (int) $count])
-            ->values();
-
-        return [
-            'browserCounts' => $browserCounts,
-            'familyCounts' => $familyCounts,
-            'deviceTypeCounts' => $deviceTypeCounts,
-        ];
-    }
-
     /**
      * Ermittelt den Browsernamen und die Browserfamilie für einen User-Agent.
      */
@@ -144,22 +95,6 @@ class BrowserStatsService
         }
 
         return 'Festgerät';
-    }
-
-    /**
-     * Gibt alle eindeutigen Browser-Sitzungen der letzten 30 Tage pro Mitglied zurück.
-     */
-    private function recentSessions(): Collection
-    {
-        $threshold = now()->subDays(30);
-
-        return DB::table('member_client_snapshots')
-            ->select('user_id', 'user_agent', 'last_seen_at')
-            ->where('last_seen_at', '>=', $threshold)
-            ->get()
-            ->sortByDesc('last_seen_at')
-            ->unique(fn ($session) => [$session->user_id, $session->user_agent])
-            ->values();
     }
 
     /**

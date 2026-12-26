@@ -26,9 +26,9 @@
     },
     "license": "GPL-3.0-or-later",
     "require": {
+        "php": "~8.6.0",
         "ext-uri": "*",
         "ext-zip": "*",
-        "php": "~8.6.0",
         "dompdf/dompdf": "^3.1.6",
         "intervention/image": "^4.4.4",
         "laravel/framework": "^13.49.0",
@@ -38,6 +38,7 @@
         "laravel/tinker": "^3.2.0",
         "livewire/livewire": "^4.4.13",
         "robsontenorio/mary": "^2.9.11",
+        "sabre/vobject": "^5.0",
         "spatie/laravel-pdf": "^2.14.0",
         "spatie/laravel-sitemap": "^8.2.2",
         "typesense/typesense-php": "^6.1.1"

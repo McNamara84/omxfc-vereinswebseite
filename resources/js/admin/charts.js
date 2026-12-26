@@ -140,7 +140,7 @@ function renderDoughnutChart(canvasId, entries) {
                         label: (context) => {
                             const value = context.parsed;
                             const percentage = total === 0 ? 0 : ((value / total) * 100).toFixed(1);
-                            return `${context.label}: ${numberFormatter.format(value)} Mitglieder (${percentage}%)`;
+                            return `${context.label}: ${numberFormatter.format(value)} Aufrufe (${percentage}%)`;
                         },
                     },
                 },
@@ -181,7 +181,6 @@ function initAdminCharts() {
 
     // Daten aus data-Attributen lesen
     const visitData = JSON.parse(configEl.dataset.visitData || '[]');
-    const userVisitData = JSON.parse(configEl.dataset.userVisitData || '[]');
     const activityData = JSON.parse(configEl.dataset.activityData || '{}');
     const activityTimeline = JSON.parse(configEl.dataset.activityTimeline || '[]');
     const browserUsageByBrowser = JSON.parse(configEl.dataset.browserUsageByBrowser || '[]');
@@ -213,68 +212,6 @@ function initAdminCharts() {
     renderDoughnutChart('browserFamilyChart', browserUsageByFamily);
     renderDoughnutChart('deviceUsageChart', deviceUsage);
 
-    // Nutzer-Auswahl
-    const userSelect = document.getElementById('userSelect');
-    const userVisitsEmptyMessage = document.getElementById('userVisitsEmptyMessage');
-    const userVisitsChartElement = document.getElementById('userVisitsChart');
-    const userPaths = [...new Set(userVisitData.map(v => v.path))];
-    const userOptions = [...new Map(userVisitData.map(v => [String(v.user_id), v.user.name]))];
-
-    if (userVisitsChartElement && userSelect) {
-        // Alte Optionen aufräumen
-        userSelect.innerHTML = '';
-
-        const ctx2 = userVisitsChartElement.getContext('2d');
-        if (ctx2) {
-            const userChart = new Chart(ctx2, {
-                type: 'bar',
-                data: {
-                    labels: userPaths,
-                    datasets: [],
-                },
-                options: getCommonOptions(),
-            });
-            chartInstances.push(userChart);
-
-            if (userOptions.length === 0 || userPaths.length === 0) {
-                const option = document.createElement('option');
-                option.textContent = 'Keine Daten verfügbar';
-                option.disabled = true;
-                option.selected = true;
-                userSelect.appendChild(option);
-                userSelect.disabled = true;
-                userSelect.setAttribute('aria-disabled', 'true');
-                userVisitsEmptyMessage?.classList.remove('hidden');
-            } else {
-                userOptions.forEach(([id, name]) => {
-                    const option = document.createElement('option');
-                    option.value = id;
-                    option.textContent = name;
-                    userSelect.appendChild(option);
-                });
-
-                const updateUserChart = (selectedUserId) => {
-                    const datasetLabel = userOptions.find(([id]) => id === String(selectedUserId))?.[1] ?? 'Seitenaufrufe';
-                    const data = userPaths.map(path => {
-                        const record = userVisitData.find(v => v.path === path && String(v.user_id) === String(selectedUserId));
-                        return record ? record.total : 0;
-                    });
-
-                    userChart.data.datasets = [{
-                        label: datasetLabel,
-                        data,
-                        ...barDatasetStyles,
-                    }];
-                    userChart.update();
-                };
-
-                updateUserChart(userOptions[0][0]);
-                listen(userSelect, (event) => updateUserChart(event.target.value));
-                userVisitsEmptyMessage?.classList.add('hidden');
-            }
-        }
-    }
-
     // Wochentag-Auswahl
     const weekdaySelect = document.getElementById('weekdaySelect');
     if (weekdaySelect) {
@@ -295,9 +232,9 @@ function initAdminCharts() {
         });
     }
 
-    // Aktive Mitglieder nach Uhrzeit
-    const activeUsersChartElement = document.getElementById('activeUsersChart');
-    const ctx3 = activeUsersChartElement?.getContext?.('2d');
+    // Seitenaufrufe nach Uhrzeit
+    const hourlyVisitsChartElement = document.getElementById('hourlyVisitsChart');
+    const ctx3 = hourlyVisitsChartElement?.getContext?.('2d');
     if (ctx3) {
         const activeChart = new Chart(ctx3, {
             type: 'line',
@@ -329,10 +266,10 @@ function initAdminCharts() {
         listen(weekdaySelect, (event) => updateActiveChart(event.target.value));
     }
 
-    // Aktive Mitglieder nach Wochentag
+    // Seitenaufrufe nach Wochentag
     const { axisColor, gridColor } = getAxisColors();
-    const activeUsersWeekdayElement = document.getElementById('activeUsersWeekdayChart');
-    const ctx4 = activeUsersWeekdayElement?.getContext?.('2d');
+    const hourlyVisitsWeekdayElement = document.getElementById('hourlyVisitsWeekdayChart');
+    const ctx4 = hourlyVisitsWeekdayElement?.getContext?.('2d');
     if (ctx4) {
         const weekdayLabels = [];
         const weekdayValues = [];
@@ -349,7 +286,7 @@ function initAdminCharts() {
             data: {
                 labels: weekdayLabels,
                 datasets: [{
-                    label: 'Aktive Mitglieder',
+                    label: 'Seitenaufrufe',
                     data: weekdayValues,
                     ...lineDatasetStyles,
                 }],

@@ -64,6 +64,10 @@
                         <input type="text" name="website" id="website" value="" tabindex="-1" autocomplete="off" />
                     </div>
 
+                    <p class="text-sm leading-relaxed">
+                        Wir leiten deinen Namen, deine E-Mail-Adresse und deine Nachricht an die Arbeitsgruppe weiter, damit sie dir antworten kann.
+                        Mehr dazu in der <a class="link link-primary" href="{{ route('datenschutz') }}#ag-kontakt" target="_blank" rel="noopener">Datenschutzerklärung (neuer Tab)</a>.
+                    </p>
                     <div class="flex justify-end">
                         <x-button type="submit" label="Nachricht senden" icon="o-paper-airplane" class="btn-primary" />
                     </div>

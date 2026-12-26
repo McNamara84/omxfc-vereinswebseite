@@ -2,8 +2,7 @@
 
 namespace App\Http\Middleware;
 
-use App\Models\MemberClientSnapshot;
-use App\Models\PageVisit;
+use App\Services\VisitStatistics;
 use Closure;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -11,6 +10,8 @@ use Symfony\Component\HttpFoundation\Response;
 
 class LogPageVisit
 {
+    public function __construct(private readonly VisitStatistics $statistics) {}
+
     /**
      * Handle an incoming request.
      *
@@ -20,26 +21,10 @@ class LogPageVisit
     {
         $response = $next($request);
 
-        if (Auth::check()) {
-            $userId = Auth::id();
-            $userAgent = $request->userAgent();
-            $normalizedPath = '/'.ltrim($request->path(), '/');
-
-            PageVisit::create([
-                'user_id' => $userId,
-                'path' => $normalizedPath,
-            ]);
-
-            MemberClientSnapshot::updateOrCreate(
-                [
-                    'user_id' => $userId,
-                    'user_agent_hash' => MemberClientSnapshot::hashUserAgent($userAgent),
-                ],
-                [
-                    'user_agent' => $userAgent,
-                    'last_seen_at' => now(),
-                ]
-            );
+        if (Auth::check() && $request->isMethod('GET') && $response->isSuccessful()
+            && str_starts_with((string) $response->headers->get('Content-Type'), 'text/html')
+            && ! $request->prefetch() && $request->route()) {
+            $this->statistics->record($request->route()->uri(), $request->userAgent());
         }
 
         return $response;

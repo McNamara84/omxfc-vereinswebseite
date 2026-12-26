@@ -83,6 +83,14 @@
                             @endforeach
                         </fieldset>
 
+                        <p class="mt-4 text-sm leading-relaxed">
+                            @if ($this->poll->visibility->value === 'public')
+                                Zur Stimme speichern wir einen Prüfwert deiner IP-Adresse und bei angemeldeten Personen auch die Konto-ID.
+                            @else
+                                Zur Stimme speichern wir deine Konto-ID.
+                            @endif
+                            Mehr dazu in der <a class="link link-primary" href="{{ route('datenschutz') }}#umfragen" target="_blank" rel="noopener">Datenschutzerklärung (neuer Tab)</a>.
+                        </p>
                         <div class="mt-6 flex items-center gap-3">
                             <x-button type="submit" label="Stimme abgeben" icon="o-check" class="btn-primary" :disabled="! $canVote" spinner="submit" />
 

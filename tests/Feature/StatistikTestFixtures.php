@@ -8,12 +8,10 @@ use App\Models\Reward;
 use App\Models\RewardPurchase;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Tests\Concerns\CreatesMemberClientSnapshot;
 use Tests\Concerns\CreatesUserWithRole;
 
 trait StatistikTestFixtures
 {
-    use CreatesMemberClientSnapshot;
     use CreatesUserWithRole;
     use RefreshDatabase;
 

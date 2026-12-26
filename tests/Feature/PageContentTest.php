@@ -9,8 +9,9 @@ use Tests\TestCase;
 
 pest()->extend(TestCase::class)->use(RefreshDatabase::class);
 
-test('termine page contains calendar links', function (): void {
-    $this->get('/termine')->assertOk()->assertSee('calendar.google.com/calendar/embed')->assertSee('calendar.google.com/calendar/u/0?cid=');
+test('termine page offers only an external calendar link', function (): void {
+    $this->get('/termine')->assertOk()->assertDontSee('<iframe', false)
+        ->assertSee('href="https://calendar.google.com/calendar/embed?src=', false);
 });
 
 test('changelog page contains release notes container', function (): void {

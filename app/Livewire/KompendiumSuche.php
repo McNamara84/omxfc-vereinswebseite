@@ -3,10 +3,11 @@
 namespace App\Livewire;
 
 use App\Models\KompendiumRoman;
-use App\Services\KompendiumSearchLogService;
+use App\Services\KompendiumSearchAnalyticsService;
 use App\Services\KompendiumSearchService;
 use App\Services\KompendiumSearchSorter;
 use App\Services\KompendiumService;
+use App\Services\RewardService;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Livewire\Attributes\Computed;
@@ -70,11 +71,11 @@ class KompendiumSuche extends Component
             return;
         }
 
-        if (mb_strlen($query) > KompendiumSearchLogService::MAX_QUERY_LENGTH) {
+        if (mb_strlen($query) > KompendiumSearchService::MAX_QUERY_LENGTH) {
             $this->page = 1;
             $this->results = [];
             $this->hasSearched = true;
-            $this->error = 'Bitte gib maximal '.KompendiumSearchLogService::MAX_QUERY_LENGTH.' Zeichen ein.';
+            $this->error = 'Bitte gib maximal '.KompendiumSearchService::MAX_QUERY_LENGTH.' Zeichen ein.';
 
             return;
         }
@@ -106,7 +107,7 @@ class KompendiumSuche extends Component
 
         $query = trim($this->query);
 
-        if ($this->hasSearched && mb_strlen($query) >= 2 && mb_strlen($query) <= KompendiumSearchLogService::MAX_QUERY_LENGTH) {
+        if ($this->hasSearched && mb_strlen($query) >= 2 && mb_strlen($query) <= KompendiumSearchService::MAX_QUERY_LENGTH) {
             $this->page = 1;
             $this->results = [];
             $this->executeSearch('filter_change');
@@ -133,17 +134,19 @@ class KompendiumSuche extends Component
     {
         $query = trim($this->query);
 
-        if ($this->hasSearched && mb_strlen($query) >= 2 && mb_strlen($query) <= KompendiumSearchLogService::MAX_QUERY_LENGTH) {
+        if ($this->hasSearched && mb_strlen($query) >= 2 && mb_strlen($query) <= KompendiumSearchService::MAX_QUERY_LENGTH) {
             $this->page = 1;
             $this->results = [];
             $this->executeSearch('sort_change');
         }
     }
 
-    private function executeSearch(?string $logSource = null): void
+    private function executeSearch(?string $source = null): void
     {
         $searchMode = 'lexical';
         $searchDurationMs = null;
+        $status = 'ok';
+        $total = 0;
 
         try {
             $this->error = null;
@@ -153,8 +156,7 @@ class KompendiumSuche extends Component
             $sorter = app(KompendiumSearchSorter::class);
             $this->sort = $sorter->normalizeSort($this->sort);
             $this->direction = $sorter->normalizeDirection($this->direction, $this->sort);
-            $rawQuery = trim($this->query);
-            $query = mb_strtolower($rawQuery);
+            $query = mb_strtolower(trim($this->query));
             $perPage = 5;
             $snippetsPerFile = config('kompendium.snippets_per_novel', 10) ?: 10;
             $radius = 200;
@@ -174,7 +176,7 @@ class KompendiumSuche extends Component
                     'usesOrOperator' => $parsed['usesOrOperator'],
                     'usesNotOperator' => $parsed['usesNotOperator'],
                 ];
-                $this->logSearchEvent($logSource, $rawQuery, $parsed, 0, 'no_positive_operands');
+                $status = 'no_positive_operands';
 
                 return;
             }
@@ -265,15 +267,6 @@ class KompendiumSuche extends Component
 
             $this->lastPage = max(1, (int) ceil($paginationTotal / $perPage));
 
-            $this->logSearchEvent(
-                $logSource,
-                $rawQuery,
-                $parsed,
-                $total,
-                searchMode: $searchMode,
-                durationMs: $searchDurationMs,
-            );
-
             $snippetTerms = $this->buildSnippetTerms($parsed, $tntQuery);
 
             if (empty($snippetTerms)) {
@@ -330,18 +323,16 @@ class KompendiumSuche extends Component
                 'scannedCandidates' => $this->scannedCandidates,
             ];
         } catch (\Throwable $e) {
-            $this->logSearchEvent(
-                $logSource,
-                trim($this->query),
-                null,
-                0,
-                'error',
-                $searchMode,
-                $searchDurationMs,
-            );
+            $status = 'error';
             $this->error = 'Bei der Suche ist ein Fehler aufgetreten. Bitte versuche es erneut.';
             $this->lastPage = $this->page;
             report($e);
+        } finally {
+            // Loading another result page has no source and counts no new search.
+            $user = auth()->user();
+            if ($source !== null && $user && ($user->isMemberOfTeam('AG Maddraxikon') || app(RewardService::class)->hasUnlockedReward($user, 'kompendium'))) {
+                app(KompendiumSearchAnalyticsService::class)->record($source, $total, $status, $searchMode, $searchDurationMs);
+            }
         }
     }
 
@@ -400,43 +391,6 @@ class KompendiumSuche extends Component
         }
 
         return $deduped;
-    }
-
-    private function logSearchEvent(
-        ?string $source,
-        string $query,
-        ?array $parsed,
-        int $resultsCount,
-        string $status = 'ok',
-        string $searchMode = 'lexical',
-        ?int $durationMs = null,
-    ): void {
-        if (! $source) {
-            return;
-        }
-
-        app(KompendiumSearchLogService::class)->record(auth()->user(), [
-            'query' => $query,
-            'parsed_query' => $parsed ? [
-                'phrases' => $parsed['phrases'] ?? [],
-                'terms' => $parsed['terms'] ?? [],
-                'excludedPhrases' => $parsed['excludedPhrases'] ?? [],
-                'excludedTerms' => $parsed['excludedTerms'] ?? [],
-                'isPhraseSearch' => $parsed['isPhraseSearch'] ?? false,
-                'usesOrOperator' => $parsed['usesOrOperator'] ?? false,
-                'usesNotOperator' => $parsed['usesNotOperator'] ?? false,
-            ] : null,
-            'selected_serien' => $this->selectedSerien,
-            'sort' => $this->sort,
-            'direction' => $this->direction,
-            'results_count' => $resultsCount,
-            'source' => $source,
-            'status' => $status,
-            'search_mode' => $searchMode,
-            'duration_ms' => $durationMs,
-            'candidates_truncated' => $this->candidatesTruncated,
-            'scanned_candidates' => $this->scannedCandidates,
-        ]);
     }
 
     /**
