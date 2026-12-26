@@ -10,6 +10,7 @@ final class ScheduleInventory
 {
     private const array REQUIRED_TASKS = [
         'member-map:refresh',
+        'calendar:refresh',
         'zeitleiste:sync',
         'rpg:process-combats',
         'polls:archive-ended',

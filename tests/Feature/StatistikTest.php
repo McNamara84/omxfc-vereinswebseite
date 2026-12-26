@@ -112,12 +112,10 @@ test('browser usage statistics hidden on member page', function (): void {
     $this->createDataFile();
     $viewer = $this->actingMemberWithPoints(3);
     $this->actingAs($viewer);
-    $otherMember = $this->actingMemberWithPoints(3);
-    $this->createSnapshot($viewer->id, 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36', now());
-    $this->createSnapshot($otherMember->id, 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15', now());
+    $this->withHeader('User-Agent', 'Chrome/120.0')->get('/dashboard')->assertOk();
     $response = $this->get('/statistiken');
     $response->assertOk();
-    $response->assertDontSee('Browsernutzung unserer Mitglieder');
+    $response->assertDontSee('admin-charts-config');
     $response->assertDontSee('Beliebteste Browser');
     $response->assertDontSee('Browser-Familien');
     $response->assertDontSee('window.browserUsageLabels', false);

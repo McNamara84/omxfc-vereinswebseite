@@ -86,7 +86,7 @@
                 'contactPoint' => [
                     '@type' => 'ContactPoint',
                     'telephone' => '+49 179 4218330',
-                    'email' => 'vorstand@maddrax-fanclub.de',
+                    'email' => config('content.kontakt.email'),
                     'contactType' => 'customer service',
                 ],
                 'sameAs' => [

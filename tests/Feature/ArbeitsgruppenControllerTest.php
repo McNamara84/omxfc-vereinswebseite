@@ -9,6 +9,7 @@ use App\Mail\ArbeitsgruppenKontaktNachricht;
 use App\Models\Team;
 use App\Models\User;
 use Illuminate\Support\Facades\Mail;
+use Symfony\Component\DomCrawler\Crawler;
 use Tests\TestCase;
 
 pest()->extend(TestCase::class)->use(ArbeitsgruppenControllerTestFixtures::class);
@@ -126,7 +127,9 @@ test('ag overview does not show members', function (): void {
 test('public contact shows the public contact form', function (): void {
     $leader = User::factory()->create();
     $ag = Team::factory()->create(['user_id' => $leader->id, 'personal_team' => false, 'name' => 'AG Kontakt', 'email' => 'ag-kontakt@example.com']);
-    $this->get(route('arbeitsgruppen.kontakt', $ag))->assertOk()->assertSeeText('Kontakt zu AG Kontakt')->assertSee('action="'.route('arbeitsgruppen.kontakt.senden', $ag).'"', false)->assertDontSee('ag-kontakt@example.com', false)->assertDontSee('mailto:ag-kontakt@example.com', false);
+    $page = $this->get(route('arbeitsgruppen.kontakt', $ag))->assertOk()->assertSeeText('Kontakt zu AG Kontakt')->assertSee('action="'.route('arbeitsgruppen.kontakt.senden', $ag).'"', false)->assertDontSee('ag-kontakt@example.com', false)->assertDontSee('mailto:ag-kontakt@example.com', false);
+    $form = (new Crawler($page->getContent()))->filter('form[data-testid="ag-contact-form"]');
+    expect($form->filter('a[href$="#ag-kontakt"]')->attr('href'))->toBe(route('datenschutz').'#ag-kontakt');
 });
 
 test('public contact returns not found for non public teams', function (): void {

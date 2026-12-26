@@ -6,7 +6,8 @@ const login = async (page, email, password = 'password') => {
   await page.fill('input[name="email"]', email);
   await page.fill('input[name="password"]', password);
   await page.click('button[type="submit"]');
-  await page.waitForURL((url) => !url.pathname.endsWith('/login'));
+  await expect(page).toHaveURL(/\/dashboard$/);
+  await expect(page.locator('[data-dashboard-activity-feed]:not([aria-busy="true"])')).toBeAttached();
 };
 
 test.describe('Umfragen', () => {
@@ -28,6 +29,9 @@ test.describe('Umfragen', () => {
 
     await page.goto('/umfrage');
     await expect(page.locator('[data-testid="page-title"]')).toContainText('Playwright: Öffentliche Umfrage?');
+    const form = page.locator('form').filter({ has: page.getByRole('radio') });
+    await expect(form).toContainText('Prüfwert deiner IP-Adresse');
+    await expect(form.getByRole('link', { name: /Datenschutzerklärung/ })).toHaveAttribute('href', /\/datenschutz#umfragen$/);
 
     const optionARadio = page.getByRole('radio', { name: 'Option A' });
     const optionACard = optionARadio.locator('xpath=..');
@@ -120,6 +124,9 @@ test.describe('Umfragen', () => {
 
     await page.goto('/umfrage');
     await expect(page.locator('[data-testid="page-title"]')).toContainText('Playwright: Interne Umfrage?');
+    const form = page.locator('form').filter({ has: page.getByRole('radio') });
+    await expect(form).toContainText('Zur Stimme speichern wir deine Konto-ID.');
+    await expect(form).not.toContainText('IP-Adresse');
 
     await page.getByRole('radio', { name: 'Ja' }).check();
     

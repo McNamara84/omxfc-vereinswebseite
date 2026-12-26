@@ -169,6 +169,10 @@
         </dl>
         <button type="button" class="mx-inline" x-on:click="reviewing = false; $nextTick(() => $refs.edit.focus())">Angaben ändern</button>
     </div>
+    <p class="mt-4 text-sm leading-relaxed">
+        Wie wir deine Anmeldung und eventuelle Bestellungen bearbeiten, erfährst du in der
+        <a class="link link-primary" href="{{ route('datenschutz') }}#veranstaltungen" target="_blank" rel="noopener">Datenschutzerklärung (neuer Tab)</a>.
+    </p>
     <button type="submit" class="mx-cta mt-6 w-full" data-testid="fantreffen-submit"
         x-text="reviewing ? 'Verbindlich anmelden' : 'Anmeldung prüfen'">Jetzt anmelden</button>
 </form>

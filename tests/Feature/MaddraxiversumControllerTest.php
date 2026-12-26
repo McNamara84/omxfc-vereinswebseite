@@ -475,10 +475,9 @@ test('map feedback queues the anonymous suggestion with the precise map link and
     $this->postJson(route('maddraxiversum.feedback'), $data)->assertOk()->assertJson(['sent' => true]);
     $this->postJson(route('maddraxiversum.feedback'), $data)->assertTooManyRequests();
     Mail::assertQueued(WebsiteFeedbackReceived::class, 1);
-    $this->assertDatabaseMissing('page_visits', ['user_id' => $sender->id, 'path' => '/maddraxiversum/feedback']);
-    $this->assertDatabaseMissing('member_client_snapshots', ['user_id' => $sender->id]);
+    $this->assertDatabaseCount('visit_counters', 0);
     $this->get(route('maddraxiversum.index'))->assertOk();
-    $this->assertDatabaseHas('page_visits', ['user_id' => $sender->id, 'path' => '/maddraxiversum']);
+    $this->assertDatabaseHas('visit_counters', ['metric' => 'section', 'bucket' => '/maddraxiversum', 'total' => 1]);
     Mail::assertQueued(WebsiteFeedbackReceived::class, function (WebsiteFeedbackReceived $mail) use ($data): bool {
         return $mail->hasTo('admin@example.org')
             && $mail->feedback->isAnonymous()

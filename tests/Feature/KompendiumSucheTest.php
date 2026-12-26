@@ -23,6 +23,13 @@ test('component renders', function (): void {
     Livewire::test(KompendiumSuche::class)->assertSee('Suchbegriff')->assertSeeHtml('data-testid="kompendium-search-help-button"')->assertSeeHtml('data-testid="kompendium-sort-field"')->assertSeeHtml('data-testid="kompendium-sort-direction"')->assertSet('sort', 'relevance')->assertSet('direction', 'desc')->assertOk();
 });
 
+test('the search input explains the daily statistics and links to the privacy notice', function (): void {
+    Livewire::test(KompendiumSuche::class)
+        ->assertSee('Sie speichert weder deinen Suchtext noch deine Konto-ID')
+        ->assertSeeHtml('aria-describedby="kompendium-search-privacy"')
+        ->assertSeeHtml('href="'.route('datenschutz').'#kompendium"');
+});
+
 test('component renders filter help when multiple serien exist', function (): void {
     $user = User::factory()->create();
     KompendiumRoman::create(['dateiname' => '001 - Test.txt', 'dateipfad' => 'romane/maddrax/001 - Test.txt', 'serie' => 'maddrax', 'roman_nr' => 1, 'titel' => 'Test', 'hochgeladen_am' => now(), 'hochgeladen_von' => $user->id, 'status' => 'indexiert']);

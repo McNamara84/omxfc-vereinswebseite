@@ -8,6 +8,9 @@ for (const width of [390, 1440]) {
     await page.setViewportSize({ width, height: width === 390 ? 844 : 900 });
     await gotoMitgliedWerden(page);
     await expect(page).toHaveURL(/\/mitglied-werden$/);
+    const privacy = page.getByTestId('mitglied-werden-form').getByRole('link', { name: /Datenschutzerklärung/ });
+    await expect(privacy).toHaveAttribute('href', /\/datenschutz#mitgliedsantrag$/);
+    await expect(privacy).toHaveAttribute('target', '_blank');
     await page.locator('input[name="vorname"]').fill('Max');
     await page.locator('input[name="nachname"]').fill('Mustermann');
     await page.locator('input[name="strasse"]').fill('Musterstraße');
@@ -27,6 +30,7 @@ for (const width of [390, 1440]) {
     const review = page.getByRole('heading', { name: 'Antrag abschicken' });
     await expect(review).toBeVisible();
     await expect(review).toBeFocused();
+    await expect(privacy).toBeVisible();
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
     await expect(page.getByText('Max Mustermann')).toBeVisible();
     await expect(page.locator('input[type="password"]')).toHaveCount(0);

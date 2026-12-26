@@ -8,11 +8,9 @@ use App\Enums\Role;
 use App\Models\Team;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Tests\Concerns\CreatesMemberClientSnapshot;
 
 trait AdminPageTestFixtures
 {
-    use CreatesMemberClientSnapshot;
     use RefreshDatabase;
 
     private function adminUser(): User

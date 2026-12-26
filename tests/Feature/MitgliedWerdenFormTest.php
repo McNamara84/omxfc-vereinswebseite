@@ -15,6 +15,7 @@ use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Mail;
 use Livewire\Livewire;
 use RuntimeException;
+use Symfony\Component\DomCrawler\Crawler;
 use Tests\TestCase;
 
 pest()->extend(TestCase::class)->use(RefreshDatabase::class);
@@ -23,6 +24,8 @@ test('form renders on page', function (): void {
     $response = $this->get('/mitglied-werden');
     $response->assertOk();
     $response->assertSeeLivewire(MitgliedWerdenForm::class);
+    $form = (new Crawler($response->getContent()))->filter('form[data-testid="mitglied-werden-form"]');
+    expect($form->filter('a[href$="#mitgliedsantrag"]')->attr('href'))->toBe(route('datenschutz').'#mitgliedsantrag');
 });
 
 function membershipApplicationData(): array
@@ -51,6 +54,7 @@ test('only final submission creates an applicant and queues one confirmation', f
         ->assertSet('reviewing', true)
         ->assertSet('passwort', '')
         ->assertSet('passwort_confirmation', '')
+        ->assertSee(route('datenschutz').'#mitgliedsantrag')
         ->assertDontSee('geheim123')
         ->assertSee('Max Mustermann');
 

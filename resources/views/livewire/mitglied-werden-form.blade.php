@@ -18,6 +18,13 @@
         'mitgliedsbeitrag' => 'mitgliedsbeitrag',
     ]" />
 
+    <p class="mb-5 text-sm leading-relaxed">
+        Der Offizielle MADDRAX Fanclub e. V. prüft deine Eingaben bereits beim Ausfüllen und verwendet sie für Antrag und Mitgliedschaft.
+        Nach deiner E-Mail-Bestätigung erhalten Vorstand, Kassenwart und Administration die Antragsdaten ohne Passwort.
+        Mehr zu deinen Rechten und zur Mitgliederkarte in der
+        <a class="link link-primary" href="{{ route('datenschutz') }}#mitgliedsantrag" target="_blank" rel="noopener">Datenschutzerklärung (neuer Tab)</a>.
+        Kontakt unter <a class="link link-primary" href="mailto:{{ config('content.kontakt.email') }}">{{ config('content.kontakt.email') }}</a>.
+    </p>
     @if($reviewing)
         <div wire:key="check" class="mx-summary">
             <h3 tabindex="-1" class="mx-title">Antrag abschicken</h3>
@@ -49,7 +56,7 @@
                 <x-input id="membership-nachname" wire:model.live.blur="nachname" name="nachname" label="Nachname" required class="w-full" autocomplete="family-name" />
 
                 <div class="col-span-full mx-street">
-                    <x-input id="membership-strasse" wire:model.live.blur="strasse" name="strasse" label="Straße" required class="w-full" autocomplete="address-line1" title="Deine Adresse wird für die interaktive Mitgliederkarte und den Postversand benötigt." />
+                    <x-input id="membership-strasse" wire:model.live.blur="strasse" name="strasse" label="Straße" required class="w-full" autocomplete="address-line1" title="Die Straße benötigen wir für den Postversand." />
                     <x-input id="membership-hausnummer" wire:model.live.blur="hausnummer" name="hausnummer" label="Hausnummer" required class="w-full" autocomplete="address-line2" />
                 </div>
 
@@ -77,7 +84,7 @@
                         required
                     />
                 </div>
-                <p class="col-span-full">Deine Anschrift nutzen wir für Vereinspost und die interne Mitgliederkarte.</p>
+                <p class="col-span-full">Deine Anschrift nutzen wir für Vereinspost. Für die <a href="{{ route('datenschutz') }}#mitgliederkarte" class="link link-primary" target="_blank" rel="noopener">Mitgliederkarte</a> fragen wir mit Postleitzahl und Land den ungefähren Standort bei OpenStreetMap ab.</p>
 
                 <h3 class="col-span-full mx-form-heading">Dein Zugang</h3>
                 <div class="col-span-full mx-email">

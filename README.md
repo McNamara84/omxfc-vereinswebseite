@@ -1936,10 +1936,33 @@ und Storage-Volumes werden durch diese Bereinigung nicht entfernt.
 | Hardcover crawlen | `php artisan crawlhardcovers` |
 | Sitemap generieren | `php artisan sitemap:generate` |
 | Mitgliederkarte aktualisieren | `php artisan member-map:refresh` |
+| Öffentlichen Vereinskalender initial füllen oder aktualisieren | `php artisan calendar:refresh` |
 | Alle Queues kontrolliert pausieren | `php artisan queue:pause --all` |
 | Globale Queue-Pause aufheben | `php artisan queue:resume --all` |
 
 Weitere Befehle stehen über `php artisan list` zur Verfügung.
+
+### Vereinskalender und Nutzungsstatistik
+
+`/termine` liest die nächsten sechs Monate ausschließlich aus dem Cache. Der
+Scheduler lädt den öffentlichen iCalendar-Feed alle 15 Minuten. Webserver und
+Scheduler müssen denselben persistenten Cache nutzen. Nach der ersten
+Installation oder nach dem Leeren des Caches kann `php artisan calendar:refresh`
+die Liste sofort füllen. Bei Abruffehlern bleibt der letzte Stand höchstens
+24 Stunden verfügbar. Nach 30 Minuten erscheint ein Warnhinweis. Fehlt der
+Cache-Eintrag, bleibt der externe Link zu Google Kalender nutzbar.
+
+Für die Migrationen `2026_12_26_120000_aggregate_visit_statistics` und
+`2026_12_26_120100_aggregate_kompendium_search_statistics` ist ein
+Wartungsfenster ohne Schreibzugriffe auf beide Statistiken erforderlich.
+Sie prüfen jeweils die Summen und entfernen anschließend die zugehörigen
+Einzelprotokolle. Das Kompendium zählt Suchanfragen nach Tag, Quelle und
+Ergebnis sowie hybride Suchen und Laufzeiten ab einer Sekunde. Suchtexte,
+Konten, Rollen und genaue Zeitpunkte werden nicht übernommen.
+
+Aus den Summen lassen sich die Einzelprotokolle nicht wiederherstellen.
+Rückfall und Löschung vorhandener Sicherungen vorab klären. Der
+[Umsetzungsplan](docs/plans/datenschutz-umsetzungsplan.md) beschreibt die Prüfungen.
 
 ### Romandaten aus dem Maddraxikon aktualisieren
 

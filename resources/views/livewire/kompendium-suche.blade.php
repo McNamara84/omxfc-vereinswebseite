@@ -26,6 +26,10 @@
                 <p class="text-sm leading-relaxed text-base-content/70 sm:text-base">
                     Leerzeichen verknüpfen Begriffe mit UND. Für Alternativen nutze OR, für globale Ausschlüsse NOT oder ein führendes Minus.
                 </p>
+                <p id="kompendium-search-privacy" class="text-sm leading-relaxed">
+                    Die Suchstatistik zählt Anfragen pro Tag. Sie speichert weder deinen Suchtext noch deine Konto-ID.
+                    <a class="link link-primary" href="{{ route('datenschutz') }}#kompendium" target="_blank" rel="noopener">Datenschutzerklärung (neuer Tab)</a>
+                </p>
             </div>
 
             <span class="badge badge-outline rounded-full px-3 py-3 text-[0.72rem] font-semibold uppercase tracking-[0.2em]">Volltextsuche</span>
@@ -37,9 +41,10 @@
                 wire:keydown.enter="performSearch"
                 placeholder="Begriff, Phrase oder Operator eingeben …"
                 icon="o-magnifying-glass"
-                maxlength="{{ \App\Services\KompendiumSearchLogService::MAX_QUERY_LENGTH }}"
+                maxlength="{{ \App\Services\KompendiumSearchService::MAX_QUERY_LENGTH }}"
                 data-testid="kompendium-search"
                 aria-labelledby="kompendium-search-heading"
+                aria-describedby="kompendium-search-privacy"
             />
 
             <x-button

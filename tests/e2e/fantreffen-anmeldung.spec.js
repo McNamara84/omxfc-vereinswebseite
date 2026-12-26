@@ -25,6 +25,9 @@ test.describe('Veranstaltungsanmeldung', () => {
 
         // Anmeldeformular mit Überschrift vorhanden
         await expect(anmeldungsPanel(page).getByRole('heading', { name: 'Anmeldung', exact: true })).toBeVisible();
+        const privacy = page.locator('form#fantreffen-form').getByRole('link', { name: /Datenschutzerklärung/ });
+        await expect(privacy).toHaveAttribute('href', /\/datenschutz#veranstaltungen$/);
+        await expect(privacy).toHaveAttribute('target', '_blank');
     });
 
     test('Formularfelder haben korrekte name-Attribute', async ({ page }) => {

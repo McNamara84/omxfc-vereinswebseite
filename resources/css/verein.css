@@ -66,7 +66,18 @@
 .mx-ehrenmitglieder article img { object-position: 50% 32%; }
 .mx-impacts article { position: relative; padding-left: 3.5rem; border: 0; border-top: 1px solid var(--omxfc-line); background: transparent; }
 .mx-impacts article > img { position: absolute; top: 1.5rem; left: .25rem; }
-.mx-calendar iframe { width: 100%; height: clamp(34rem, 55vw, 47rem); border: 1px solid var(--omxfc-line); color-scheme: light; background: var(--color-base-100); }
+.mx-agenda { border-top: 1px solid var(--omxfc-line); }
+.mx-agenda summary { cursor: pointer; color: var(--color-primary); padding-block: 1.125rem; font: 700 1.625rem/1.2 var(--font-condensed); }
+.mx-agenda summary span { color: var(--color-base-content); font: 500 .875rem/1.5 var(--font-label); margin-left: .75rem; }
+.mx-agenda li { display: grid; grid-template-columns: minmax(12rem, 26%) minmax(0, 1fr); gap: 1rem; padding: 1.25rem 0; border-top: 1px solid var(--omxfc-line); overflow-wrap: anywhere; }
+.mx-agenda li > :first-child { font-variant-numeric: tabular-nums; }
+.mx-agenda h3 { font: 700 1.375rem/1.25 var(--font-condensed); }
+.mx-agenda p { margin-top: .25rem; }
+.mx-datenschutz, #antrag .mx-form { overflow-wrap: anywhere; }
+@media (width < 40rem) {
+    .mx-agenda li { grid-template-columns: 1fr; gap: .5rem; }
+    .mx-agenda li > :first-child { display: flex; flex-wrap: wrap; gap: .25rem .75rem; font-size: .9375rem; }
+}
 .mx-calendar .mx-title { margin: 0; }
 .mx-calendar .mx-cta img { filter: brightness(.15); }
 .mx-calendar .mx-cta::after { display: none; }
