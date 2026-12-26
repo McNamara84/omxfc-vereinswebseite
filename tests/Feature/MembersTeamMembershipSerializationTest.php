@@ -81,7 +81,7 @@ test('regular member cannot approve or reject applicants', function (): void {
 
 test('stale applicant action cannot change an active member', function (): void {
     $team = Team::membersTeam();
-    $admin = User::factory()->create(['current_team_id' => $team->id]);
+    $admin = User::factory()->withTwoFactorAuthentication()->create(['current_team_id' => $team->id]);
     $member = User::factory()->create(['current_team_id' => $team->id]);
     $team->users()->attach($admin, ['role' => Role::Admin->value]);
     $team->users()->attach($member, ['role' => Role::Mitglied->value]);

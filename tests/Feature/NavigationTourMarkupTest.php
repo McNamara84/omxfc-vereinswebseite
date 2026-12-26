@@ -10,9 +10,10 @@ use App\Models\User;
 use App\Services\TourRegistry;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Symfony\Component\DomCrawler\Crawler;
+use Tests\Concerns\CreatesUserWithRole;
 use Tests\TestCase;
 
-pest()->extend(TestCase::class)->use(RefreshDatabase::class);
+pest()->extend(TestCase::class)->use(RefreshDatabase::class, CreatesUserWithRole::class);
 
 test('member navigation renders tour runner and navigation anchors', function (): void {
     $team = Team::membersTeam();
@@ -62,9 +63,7 @@ test('bildersuche tour step matches its navigation anchor and feature flag', fun
 })->with([[true], [false]]);
 
 test('character tour anchor matches visible navigation and reveal targets', function (Role $role, bool $inRpgTeam, bool $visible): void {
-    $members = Team::membersTeam();
-    $user = User::factory()->create(['current_team_id' => $members->id]);
-    $members->users()->attach($user, ['role' => $role->value]);
+    $user = $this->createUserWithRole($role);
     if ($inRpgTeam) {
         $rpg = Team::factory()->create(['name' => 'AG Rollenspiel', 'personal_team' => false]);
         $rpg->users()->attach($user, ['role' => Role::Mitglied->value]);

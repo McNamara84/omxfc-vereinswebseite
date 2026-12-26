@@ -83,6 +83,7 @@ class VeranstaltungController extends Controller
             $this->registrationService->getDeadlineInfo($veranstaltung),
             [
                 'veranstaltung' => $veranstaltung,
+                'archived' => $veranstaltung->isPubliclyArchived(),
                 'sections' => $veranstaltung->abschnitte()->sichtbar()->get(),
                 'user' => $user,
                 'teilnahmegebuehr' => $this->registrationService->calculatePaymentAmount([], $user !== null, $veranstaltung),

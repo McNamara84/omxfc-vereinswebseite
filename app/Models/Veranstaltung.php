@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Enums\VeranstaltungsBaxxStatus;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -120,6 +121,24 @@ class Veranstaltung extends Model
         return $query->whereIn('status', ['veroeffentlicht', 'archiviert']);
     }
 
+    public function scopeAktuell(Builder $query): Builder
+    {
+        return $query->veroeffentlicht()
+            ->whereNotNull('datum_von')
+            ->where(fn (Builder $dates) => $dates
+                ->where('datum_bis', '>', now())
+                ->orWhere(fn (Builder $day) => $day->whereNull('datum_bis')->where('datum_von', '>=', today())));
+    }
+
+    // Die öffentliche Archivansicht darf die manuelle Baxx-Abrechnung nicht auslösen.
+    public function isPubliclyArchived(): bool
+    {
+        return $this->status === 'archiviert'
+            || ($this->status === 'veroeffentlicht' && ($this->datum_bis
+                ? $this->datum_bis->lte(now())
+                : $this->datum_von?->lt(today())));
+    }
+
     public function isPubliclyVisible(): bool
     {
         return in_array($this->status, ['veroeffentlicht', 'archiviert'], true);
@@ -127,7 +146,7 @@ class Veranstaltung extends Model
 
     public function isRegistrationOpen(): bool
     {
-        if ($this->status === 'archiviert' || ! $this->anmeldung_aktiv) {
+        if ($this->status !== 'veroeffentlicht' || $this->isPubliclyArchived() || ! $this->anmeldung_aktiv) {
             return false;
         }
 
@@ -161,7 +180,7 @@ class Veranstaltung extends Model
     public static function featuredPublic(): ?self
     {
         return static::query()
-            ->veroeffentlicht()
+            ->aktuell()
             ->orderByDesc('ist_highlight')
             ->orderBy('datum_von')
             ->orderBy('sort_order')

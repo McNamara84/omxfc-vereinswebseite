@@ -1,12 +1,5 @@
+import { login } from './utils/login.js';
 import { expect, test } from './test-support.js';
-
-const login = async (page, email, password = 'password') => {
-    await page.goto('/login');
-    await page.fill('input[name="email"]', email);
-    await page.fill('input[name="password"]', password);
-    await page.click('button[type="submit"]');
-    await page.waitForURL((url) => !url.pathname.endsWith('/login'));
-};
 
 test.describe('Kompendium Admin Dashboard', () => {
     test.beforeEach(async ({ page }) => {
@@ -165,13 +158,22 @@ test.describe('Kompendium Admin Dashboard', () => {
         await expect(page.getByRole('button', { name: 'Alle de-indexieren' })).toBeVisible();
     });
 
-    test('shows the unfiltered ZIP download as a regular browser link', async ({ page }) => {
+    test('requires a password before posting the ZIP export', async ({ page }) => {
         await page.goto('/kompendium/admin');
 
-        const downloadLink = page.getByTestId('download-all-novels');
-        await expect(downloadLink).toBeVisible();
-        await expect(downloadLink).toHaveAttribute('href', /\/kompendium\/admin\/romane\/herunterladen$/);
-        await expect(downloadLink).not.toHaveAttribute('wire:navigate', /.*/);
+        const trigger = page.getByTestId('download-all-novels');
+        await trigger.click();
+        const form = page.getByRole('dialog').locator('form');
+        await expect(form).toHaveAttribute('action', /\/kompendium\/admin\/romane\/herunterladen$/);
+        await expect(form).toHaveAttribute('method', 'POST');
+        await expect(form.locator('input[name="_token"]')).toHaveValue(/.+/);
+        await expect(form.getByLabel('Aktuelles Passwort')).toBeFocused();
+        await page.keyboard.press('Escape');
+        await expect(trigger).toBeFocused();
+        await trigger.click();
+        await form.getByLabel('Aktuelles Passwort').fill('absichtlich-falsch');
+        await form.getByRole('button', { name: 'ZIP herunterladen' }).click();
+        await expect(page.getByText('Das eingegebene Passwort ist falsch.')).toBeVisible();
     });
 });
 

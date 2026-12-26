@@ -1,3 +1,4 @@
+import { login as loginWithPassword } from './utils/login.js';
 import { test, expect } from './test-support.js';
 
 // WebKit updates scrollWidth after the viewport change has been reported.
@@ -7,13 +8,25 @@ async function expectPageToFit(page, width, description) {
     { message: `${description} at ${width}px`, timeout: 2_000 }).toBe(true);
 }
 
+test('audiobooks and statistics show labelled records at 375px', async ({ page }) => {
+    await page.setViewportSize({ width: 375, height: 844 });
+    await loginWithPassword(page, 'playwright-reader@example.com');
+    for (const url of ['/hoerbuecher', '/statistiken']) {
+        await page.goto(url);
+        const table = page.locator('.mx-records:visible').first();
+        await expect(table.locator('td[data-label]:visible').first()).toBeVisible();
+        expect(await table.evaluate(element =>
+            element.parentElement.scrollWidth <= element.parentElement.clientWidth
+            && [...element.querySelectorAll('td')].every(cell => getComputedStyle(cell).display === 'block')
+        ), url).toBe(true);
+        await expectPageToFit(page, 375, url);
+    }
+});
+
 test('navigation and task labels remain readable across responsive boundaries', async ({ page }) => {
     test.setTimeout(90_000);
     const widths = [320, 390, 480, 640, 720, 768, 1023, 1024, 1279, 1280, 1536];
-    await page.goto('/login');
-    await page.locator('[name=email]').fill('ux-admin@example.com');
-    await page.locator('[name=password]').fill('password');
-    await page.locator('[name=password]').press('Enter');
+    await loginWithPassword(page, 'ux-admin@example.com');
     await expect(page).toHaveURL(/\/dashboard$/);
     const loadedFonts = await page.evaluate(async () => {
         await document.fonts.ready;
@@ -64,10 +77,7 @@ for (const role of ['admin', 'vorstand', 'kassenwart', 'mitglied']) {
     test(`all menu destinations render for ${role}`, async ({ page }) => {
         test.setTimeout(180_000);
         await page.setViewportSize({ width: 1440, height: 1000 });
-        await page.goto('/login');
-        await page.locator('[name=email]').fill(`ux-${role}@example.com`);
-        await page.locator('[name=password]').fill('password');
-        await page.locator('[name=password]').press('Enter');
+        await loginWithPassword(page, `ux-${role}@example.com`);
         await expect(page).toHaveURL(/\/dashboard$/);
         await expect(page.locator('[data-dashboard-activity-feed]:not([aria-busy="true"])')).toBeAttached({ timeout: 30_000 });
         const links = await page.getByTestId('member-sidebar-navigation').locator('a[href]').evaluateAll(elements => [...new Set(elements.map(element => element.href))]);

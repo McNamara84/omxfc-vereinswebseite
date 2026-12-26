@@ -9,7 +9,9 @@ use App\Models\Team;
 use App\Models\User;
 use App\Services\MemberMapCacheService;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Http\Client\ConnectionException;
 use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\Http;
 use Tests\TestCase;
 
 pest()->extend(TestCase::class)->use(RefreshDatabase::class);
@@ -42,6 +44,21 @@ test('service caches and refreshes member map data', function (): void {
     $refreshed = $service->refresh($team);
     expect($refreshed['centerLat'])->toEqual(25.0)
         ->and($refreshed['centerLon'])->toEqual(35.0);
+});
+
+test('known locations remain visible during a geocoding outage and missing ones are retried', function (): void {
+    $team = Team::factory()->create();
+    $team->users()->detach();
+    $located = User::factory()->create(['lat' => 52.4, 'lon' => 13.1, 'current_team_id' => $team->id]);
+    $missing = User::factory()->count(2)->createQuietly(['current_team_id' => $team->id, 'lat' => null, 'lon' => null]);
+    $team->users()->attach([$located->id, ...$missing->modelKeys()], ['role' => Role::Mitglied->value]);
+    Cache::flush();
+    Http::shouldReceive('get')->once()->andThrow(new ConnectionException);
+    $service = new MemberMapCacheService;
+    expect($service->getMemberMapData($team)['memberData'])->toHaveCount(1);
+    $this->travel(3)->minutes();
+    User::whereKey($missing->modelKeys())->update(['lat' => 52.5, 'lon' => 13.2]);
+    expect($service->getMemberMapData($team)['memberData'])->toHaveCount(3);
 });
 
 test('member without coordinates is geocoded and included', function (): void {

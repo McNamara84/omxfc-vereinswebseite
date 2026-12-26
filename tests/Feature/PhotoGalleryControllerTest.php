@@ -15,6 +15,25 @@ beforeEach(function (): void {
     config(['services.nextcloud.links' => ['2026' => 'https://cloud.maddrax-fanclub.de/s/fotos2026Token', '2025' => 'https://cloud.maddrax-fanclub.de/s/jnGa6sEecKa3fiX', '2024' => 'https://cloud.maddrax-fanclub.de/s/tztWY5ML5XMRWPw', '2023' => 'https://cloud.maddrax-fanclub.de/s/jjpfnJbgStE8LcQ']]);
 });
 
+test('only the known misconfigured 2023 share is replaced', function (string $link, string $expected): void {
+    $previous = $_ENV['NEXTCLOUD_LINK_2023'] ?? null;
+    try {
+        $_ENV['NEXTCLOUD_LINK_2023'] = 'https://cloud.maddrax-fanclub.de/'.$link;
+        $services = require config_path('services.php');
+        expect($services['nextcloud']['links'][2023])->toBe('https://cloud.maddrax-fanclub.de/'.$expected);
+    } finally {
+        if ($previous === null) {
+            unset($_ENV['NEXTCLOUD_LINK_2023']);
+        } else {
+            $_ENV['NEXTCLOUD_LINK_2023'] = $previous;
+        }
+    }
+})->with([
+    ['s/jnGa6sEecKa3fiX', 's/jjpfnJbgStE8LcQ'],
+    ['public.php/dav/files/jnGa6sEecKa3fiX/Foto', 's/jjpfnJbgStE8LcQ'],
+    ['s/custom2023', 's/custom2023'],
+]);
+
 test('index loads photos for years', function (): void {
     Http::fake(['https://cloud.maddrax-fanclub.de/public.php/dav/files/fotos2026Token/' => Http::response($this->propfindResponse('fotos2026Token', ['Foto10.jpg', 'Foto2.jpg', 'Foto1.jpg']), 207), 'https://cloud.maddrax-fanclub.de/public.php/dav/files/jnGa6sEecKa3fiX/' => Http::response($this->propfindResponse('jnGa6sEecKa3fiX', ['Foto1.jpg']), 207), 'https://cloud.maddrax-fanclub.de/public.php/dav/files/tztWY5ML5XMRWPw/' => Http::response($this->propfindResponse('tztWY5ML5XMRWPw', ['Foto1.jpg']), 207), 'https://cloud.maddrax-fanclub.de/public.php/dav/files/jjpfnJbgStE8LcQ/' => Http::response($this->propfindResponse('jjpfnJbgStE8LcQ', ['Foto1.jpg']), 207)]);
     $this->actingAs($this->actingMember());

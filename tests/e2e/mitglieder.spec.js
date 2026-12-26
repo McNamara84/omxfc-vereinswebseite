@@ -1,10 +1,8 @@
+import { login as loginWithPassword } from './utils/login.js';
 import { test, expect } from './test-support.js';
 
 const login = async (page, email, password = 'password') => {
-    await page.goto('/login');
-    await page.getByTestId('login-email').fill(email);
-    await page.getByTestId('login-password').fill(password);
-    await page.getByTestId('login-submit').click();
+    await loginWithPassword(page, email, password);
     await page.waitForURL(/\/dashboard$/);
     await expect(page.locator('[data-dashboard-activity-feed]:not([aria-busy="true"])')).toBeAttached({ timeout: 30_000 });
 };

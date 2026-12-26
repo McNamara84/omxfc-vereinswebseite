@@ -114,19 +114,23 @@
 .mx-management .mx-confirm::backdrop { background: rgb(0 0 0 / 70%); }
 .mx-management .mx-confirm.mx-confirm-wide { width: min(42rem, calc(100vw - 2rem)); }
 
+.mx-record-list { container: workspace / inline-size; }
+.table.mx-records :is(th, td) { overflow-wrap: normal; }
+
 /* Die Tabellenköpfe bleiben für Screenreader verfügbar. Kleine Ansichten
    zeigen die Zuordnung zusätzlich direkt neben dem jeweiligen Wert. */
 @container workspace (width < 62rem) {
-    .mx-workspace .mx-review-table thead {
+    :is(.mx-workspace, .mx-record-list) .mx-review-table thead {
         position: absolute;
         width: 1px;
         height: 1px;
         clip-path: inset(50%);
         overflow: hidden;
     }
-    .mx-workspace .mx-review-table, .mx-workspace .mx-review-table tbody { display: block; }
-    .mx-workspace .mx-review-table tr { display: grid; padding: .625rem 0; border-bottom: 1px solid var(--rule); }
-    .mx-workspace .mx-review-table td[data-label] {
+    :is(.mx-workspace, .mx-record-list) .mx-review-table,
+    :is(.mx-workspace, .mx-record-list) .mx-review-table tbody { display: block; }
+    :is(.mx-workspace, .mx-record-list) .mx-review-table tr { display: grid; padding: .625rem 0; border-bottom: 1px solid var(--rule); }
+    :is(.mx-workspace, .mx-record-list) .mx-review-table td[data-label] {
         display: grid;
         gap: .45rem;
         padding: .5rem;
@@ -135,10 +139,14 @@
         min-width: 0;
         white-space: normal;
     }
-    .mx-workspace .mx-review-table td[data-label]::before { content: attr(data-label); color: var(--omxfc-muted); font-weight: 500; }
+    :is(.mx-workspace, .mx-record-list) .mx-review-table td[data-label]::before { content: attr(data-label); color: var(--omxfc-muted); font-weight: 500; }
     .mx-workspace .mx-review-table td:is([data-label="Aktion"], [data-label="Aktionen"]) { display: block; }
     .mx-workspace .mx-review-table td:is([data-label="Aktion"], [data-label="Aktionen"])::before { display: none; }
-    .mx-workspace .mx-review-table td[data-label] > * { min-width: 0; grid-column: 2; }
+    :is(.mx-workspace, .mx-record-list) .mx-review-table td[data-label] > * { min-width: 0; grid-column: 2; }
     .mx-workspace .mx-review-table td .btn { max-width: 100%; height: auto; padding-block: .625rem; white-space: normal; }
     .mx-workspace .mx-review-table td:last-child > .flex { flex-wrap: wrap; justify-content: start; gap: .5rem; }
+}
+@container workspace (width < 32rem) {
+    .mx-review-table.mx-records td[data-label] { display: block; overflow-wrap: break-word; }
+    .mx-review-table.mx-records td[data-label]::before { display: block; margin-bottom: .125rem; font-size: .875rem; }
 }

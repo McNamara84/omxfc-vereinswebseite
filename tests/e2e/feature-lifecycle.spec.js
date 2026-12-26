@@ -1,3 +1,4 @@
+import { login as loginWithPassword } from './utils/login.js';
 import { expect, test } from './test-support.js';
 import { spawnSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
@@ -12,11 +13,7 @@ function fixture(...args) {
     return JSON.parse(result.stdout.trim());
 }
 async function login(page, email = fixture().email) {
-    await page.goto('/login');
-    await page.locator('[name=email]').fill(email);
-    await page.locator('[name=password]').fill('password');
-    await page.locator('button[type=submit]').click();
-    await page.waitForURL(url => !url.pathname.endsWith('/login'));
+    await loginWithPassword(page, email);
     await expect(page.locator('[data-dashboard-activity-feed]:not([aria-busy="true"])')).toBeAttached();
 }
 async function navigate(page, path) {

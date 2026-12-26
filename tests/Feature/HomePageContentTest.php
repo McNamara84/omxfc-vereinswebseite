@@ -17,6 +17,7 @@ use Tests\TestCase;
 pest()->extend(TestCase::class)->use(RefreshDatabase::class);
 
 test('home page displays all sections and projects', function (): void {
+    $this->travelTo('2026-11-01');
     $response = $this->get('/');
     $response->assertOk()
         ->assertSee('<title>Startseite – Offizieller MADDRAX Fanclub e. V.</title>', false)

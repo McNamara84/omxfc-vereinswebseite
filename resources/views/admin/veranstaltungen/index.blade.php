@@ -21,19 +21,23 @@
                 <div class="mx-columns-internal">
                     <section class="mx-sheet">
                         <h2>{{ $veranstaltung->titel }}</h2>
-                        @if ($veranstaltung->untertitel)
+                        @if ($veranstaltung->untertitel && ! $veranstaltung->isPubliclyArchived())
                             <p class="mb-4">{{ $veranstaltung->untertitel }}</p>
                         @endif
                         <div class="mb-4 flex flex-wrap gap-2 text-sm">
                             <x-badge :value="ucfirst($veranstaltung->status)" class="badge-outline" />
-                            @if ($veranstaltung->ist_highlight)
+                            @if ($veranstaltung->ist_highlight && $veranstaltung->status === 'veroeffentlicht' && ! $veranstaltung->isPubliclyArchived() && $veranstaltung->datum_von)
                                 <x-badge value="Aktuelle Hauptveranstaltung" class="badge-primary" icon="o-star" />
                             @endif
                             @if ($veranstaltung->status === 'archiviert')
                                 <x-badge value="Archivierte Veranstaltung" class="badge-warning" icon="o-archive-box" />
+                            @elseif ($veranstaltung->isPubliclyArchived())
+                                <x-badge value="Beendet · öffentlich archiviert" class="badge-warning" icon="o-archive-box" />
                             @endif
-                            @if ($veranstaltung->anmeldung_aktiv)
+                            @if ($veranstaltung->isRegistrationOpen())
                                 <x-badge value="Anmeldung aktiv" class="badge-success" icon="o-ticket" />
+                            @else
+                                <x-badge value="Anmeldung geschlossen" class="badge-outline" />
                             @endif
                             @if ($veranstaltung->vip_autoren_aktiv)
                                 <x-badge value="VIP-Autoren aktiv" class="badge-warning" icon="o-users" />

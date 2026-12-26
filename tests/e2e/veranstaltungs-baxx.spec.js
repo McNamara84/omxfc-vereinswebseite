@@ -1,3 +1,4 @@
+import { login as loginWithPassword } from './utils/login.js';
 import { expect, test, clickAndWaitForLivewireUpdate } from './test-support.js';
 import { runArtisan } from './utils/artisan.js';
 
@@ -16,11 +17,7 @@ test('Bestätigte Teilnahme wird beim Archivieren einmalig vergütet und gesperr
             process.env.E2E_VERANSTALTUNGS_BAXX_FIXTURE = previousFixture;
         }
     }
-    await page.goto('/login');
-    await page.locator('input[name="email"]').fill('info@maddraxikon.com');
-    await page.locator('input[name="password"]').fill('password');
-    await page.locator('button[type="submit"]').click();
-    await page.waitForURL((url) => !url.pathname.endsWith('/login'));
+    await loginWithPassword(page, 'info@maddraxikon.com');
 
     const editUrl = `/admin/veranstaltungen/baxx-browserpruefung-${fixture}/bearbeiten`;
     const listUrl = `/admin/veranstaltungen/baxx-browserpruefung-${fixture}/anmeldungen`;

@@ -5,11 +5,18 @@ namespace App\Http\Controllers;
 use App\Models\Team;
 use App\Services\HomeStatisticsService;
 use App\Services\PublicCalendar;
+use App\Services\PublicSitemap;
 use App\Support\Navigation\NavigationContext;
+use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Storage;
 
 class PageController extends Controller
 {
+    public function sitemap(PublicSitemap $sitemap): Response
+    {
+        return response($sitemap->xml(), 200, ['Content-Type' => 'application/xml; charset=UTF-8']);
+    }
+
     public function home(HomeStatisticsService $statistics, NavigationContext $navigation)
     {
         $homeContent = config('content.home');

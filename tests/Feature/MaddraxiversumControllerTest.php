@@ -1741,7 +1741,7 @@ test('only club admins with map access can enable or request legacy wiki markers
         $this->getJson('/maddraxikon-staedte?nebel=aus')->assertForbidden();
     }
 
-    $owner = $this->unlockedMapMember();
+    $owner = $this->unlockedMapMember(withTwoFactor: true);
     $this->actingAs($owner)->get('/maddraxiversum')->assertSee('Züri')->assertDontSee('Wiki-Städte');
     $this->getJson('/maddraxikon-staedte')->assertForbidden();
     $group = Team::factory()->create(['personal_team' => false, 'name' => 'AG Karte']);

@@ -36,7 +36,7 @@ trait CreatesUserWithRole
     /**
      * Erstellt einen User mit der angegebenen Rolle im Mitglieder-Team (ohne Login).
      */
-    protected function createUserWithRole(Role|string $role): User
+    protected function createUserWithRole(Role|string $role, bool $withTwoFactor = false): User
     {
         $team = Team::membersTeam();
 
@@ -45,7 +45,8 @@ trait CreatesUserWithRole
         }
 
         $roleValue = $role instanceof Role ? $role->value : $role;
-        $user = User::factory()->create(['current_team_id' => $team->id]);
+        $user = User::factory()->when($withTwoFactor || $roleValue === Role::Admin->value, fn ($factory) => $factory->withTwoFactorAuthentication())
+            ->create(['current_team_id' => $team->id]);
         $team->users()->attach($user, ['role' => $roleValue]);
 
         return $user->refresh();
@@ -67,7 +68,7 @@ trait CreatesUserWithRole
 
         $roleValue = $role instanceof Role ? $role->value : $role;
 
-        $user = User::factory()->create(
+        $user = User::factory()->when($roleValue === Role::Admin->value, fn ($factory) => $factory->withTwoFactorAuthentication())->create(
             array_merge(['current_team_id' => $team->id], $attributes)
         );
         $team->users()->attach($user, ['role' => $roleValue]);

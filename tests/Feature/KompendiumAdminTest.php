@@ -28,7 +28,7 @@ beforeEach(function (): void {
     Storage::fake('private');
     // Admin-User erstellen (mit membersTeam)
     $team = Team::membersTeam();
-    $this->admin = User::factory()->create(['current_team_id' => $team->id]);
+    $this->admin = User::factory()->withTwoFactorAuthentication()->create(['current_team_id' => $team->id]);
     $team->users()->attach($this->admin, ['role' => Role::Admin->value]);
     // Normaler User
     $this->normalUser = User::factory()->create(['current_team_id' => $team->id]);

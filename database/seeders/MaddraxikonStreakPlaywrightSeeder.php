@@ -32,6 +32,7 @@ class MaddraxikonStreakPlaywrightSeeder extends Seeder
             $user = User::query()->firstOrCreate(['email' => "streak-{$state}@example.com"], [
                 'name' => 'Serienprüfung '.$state, 'vorname' => 'Serienprüfung', 'nachname' => $state, 'password' => Hash::make('password'),
                 'strasse' => 'Teststraße', 'hausnummer' => '1', 'plz' => '12345', 'stadt' => 'Teststadt', 'land' => 'Deutschland', 'telefon' => '', 'mitgliedsbeitrag' => 12,
+                'lat' => 52.4, 'lon' => 13.1,
                 'current_team_id' => $team->id, 'email_verified_at' => now(),
             ]);
             $team->users()->syncWithoutDetaching([$user->id => ['role' => Role::Mitglied->value]]);

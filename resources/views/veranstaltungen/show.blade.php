@@ -1,11 +1,13 @@
 <x-app-layout
-    :title="$veranstaltung->seo_title ?: $veranstaltung->titel"
-    :description="$veranstaltung->seo_description ?: ($veranstaltung->teaser ?: $veranstaltung->untertitel)">
+    :title="$archived ? $veranstaltung->titel.' – Archiv' : ($veranstaltung->seo_title ?: $veranstaltung->titel)"
+    :description="$archived ? 'Veranstaltungsarchiv des OMXFC – '.$veranstaltung->titel : ($veranstaltung->seo_description ?: ($veranstaltung->teaser ?: $veranstaltung->untertitel))">
     <x-einschlag.banner :title="$veranstaltung->titel" art="fest" back="termine" label="Termine">
-        @if ($veranstaltung->untertitel)
+        @if ($archived)
+            <p>Veranstaltungsarchiv</p>
+        @elseif ($veranstaltung->untertitel)
             <p>{{ $veranstaltung->untertitel }}</p>
         @endif
-        @if ($veranstaltung->teaser)
+        @if (! $archived && $veranstaltung->teaser)
             <p>{{ $veranstaltung->teaser }}</p>
         @endif
     </x-einschlag.banner>
@@ -52,7 +54,7 @@
             @endif
         </aside>
         <div class="min-w-0 space-y-6">
-            @if ($veranstaltung->status === 'archiviert')
+            @if ($archived)
                 <x-alert icon="o-clock" class="alert-warning">
                     Diese Veranstaltung ist archiviert. Bestehende Informationen bleiben sichtbar, neue Anmeldungen sind geschlossen.
                 </x-alert>

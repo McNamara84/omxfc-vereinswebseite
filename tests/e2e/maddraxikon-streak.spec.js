@@ -30,16 +30,23 @@ test('Unverknüpftes Mitglied findet den Einstieg auf allen drei Seiten', async 
 });
 
 test('Bestätigte Serie ist mobil und am Desktop bedienbar und verständlich', async ({ page }, testInfo) => {
+    test.setTimeout(90_000);
     await login(page, 'active');
-    for (const width of [320, 1280]) {
+    for (const width of [320, 375, 768, 1280, 1366, 1920]) {
         await page.setViewportSize({ width, height: 900 });
-        await page.goto('/dashboard');
         const card = page.getByTestId('maddraxikon-streak');
         await expect(card).toContainText('+5 Bonus-Baxx');
         await expect(card.getByRole('listitem')).toHaveCount(7);
+        const days = card.getByRole('listitem');
+        expect(await days.evaluateAll(items => items.every(item =>
+            item.getBoundingClientRect().width >= 24
+            && [...item.children].every(label => label.scrollWidth <= label.clientWidth)
+        )), `Tagesanzeige bei ${width}px`).toBe(true);
         expect(await card.evaluate((element) => element.scrollWidth <= element.clientWidth)).toBe(true);
-        const scan = await new AxeBuilder({ page }).include('[data-testid="maddraxikon-streak"]').analyze();
-        expect(scan.violations).toEqual([]);
+        if ([320, 1280].includes(width)) {
+            const scan = await new AxeBuilder({ page }).include('[data-testid="maddraxikon-streak"]').analyze();
+            expect(scan.violations).toEqual([]);
+        }
         await card.screenshot({ path: testInfo.outputPath(`serie-${width}.png`) });
     }
     await page.getByRole('link', { name: 'Serienverlauf ansehen' }).click();

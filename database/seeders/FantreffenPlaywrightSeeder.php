@@ -13,6 +13,11 @@ class FantreffenPlaywrightSeeder extends Seeder
      */
     public function run(): void
     {
+        Veranstaltung::query()->where('slug', 'jubilaeumsfeier-band-700')->update([
+            'datum_von' => now()->addMonth(),
+            'anmeldung_aktiv' => true,
+        ]);
+
         $veranstaltungId = Veranstaltung::query()
             ->where('slug', 'maddrax-fantreffen-2026')
             ->value('id');

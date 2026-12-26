@@ -1,18 +1,9 @@
+import { login } from './utils/login.js';
 import { expect, test } from './test-support.js';
 
-const login = async (page, email, password = 'password') => {
-    await page.goto('/login');
-    await page.fill('input[name="email"]', email);
-    await page.fill('input[name="password"]', password);
-    await Promise.all([
-        page.waitForURL(url => !url.pathname.endsWith('/login')),
-        page.click('button[type="submit"]'),
-    ]);
-};
-
 test.describe('Mitgliederkarte', () => {
-    test('admin sees accessible map view with legend and popup', async ({ page }) => {
-        await login(page, 'info@maddraxikon.com');
+    test('member with access sees the map with a readable legend', async ({ page }) => {
+        await login(page, 'playwright-reader@example.com');
 
         await page.goto('/mitglieder/karte');
 
@@ -21,7 +12,8 @@ test.describe('Mitgliederkarte', () => {
         await expect(mapRegion).toHaveAttribute('role', 'region');
         await expect(mapRegion).toHaveAttribute('aria-label', 'Mitgliederkarte');
         await expect(page.locator('#member-map-note')).toBeVisible();
-
+        await expect(mapRegion.locator('.legend')).toHaveCSS('color', 'rgb(31, 41, 55)');
+        await expect(mapRegion.locator('.legend')).toHaveCSS('background-color', 'rgb(255, 255, 255)');
     });
 
     test('member without enough baxx sees preview overlay and earn-cta', async ({ page }) => {

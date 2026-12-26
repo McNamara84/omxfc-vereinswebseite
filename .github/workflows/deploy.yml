@@ -330,6 +330,7 @@ jobs:
             docker exec "$APP_CONTAINER" php artisan config:cache
             docker exec "$APP_CONTAINER" php artisan route:cache
             docker exec "$APP_CONTAINER" php artisan view:cache
+            docker exec "$APP_CONTAINER" php artisan sitemap:generate --expected-url="https://$OMXFC_PUBLIC_HOST"
             
             # Kompendium-Index wiederherstellen falls nötig
             echo "Checking Kompendium search index..."

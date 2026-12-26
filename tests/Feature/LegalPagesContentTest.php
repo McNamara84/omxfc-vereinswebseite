@@ -11,7 +11,7 @@ use Tests\TestCase;
 pest()->extend(TestCase::class)->use(RefreshDatabase::class);
 
 test('impressum page shows register information', function (): void {
-    $this->get('/impressum')->assertOk()->assertSee('Registernummer: 9677')->assertSee('Vereinsregister');
+    $this->get('/impressum')->assertOk()->assertSee('Registernummer VR 9677')->assertSee('Vereinsregister');
 });
 
 test('datenschutz page highlights legal basis and rights', function (): void {

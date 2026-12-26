@@ -138,7 +138,7 @@ test('expansion trainings cost five points and respect source selection', functi
 });
 test('stored character and pdf keep sources and legacy pdf uses only base', function (): void {
     $team = Team::factory()->create(['name' => 'Mitglieder', 'personal_team' => false]);
-    $user = User::factory()->create(['current_team_id' => $team->id]);
+    $user = User::factory()->withTwoFactorAuthentication()->create(['current_team_id' => $team->id]);
     $team->users()->attach($user, ['role' => Role::Admin->value]);
     $ag = Team::factory()->create(['name' => 'AG Rollenspiel', 'personal_team' => false]);
     $ag->users()->attach($user, ['role' => Role::Mitglied->value]);

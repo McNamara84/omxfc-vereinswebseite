@@ -166,6 +166,7 @@
         }
         
         .legend {
+            color: #1f2937;
             line-height: 1.5;
             font-size: 0.875rem;
         }

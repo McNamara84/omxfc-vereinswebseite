@@ -29,7 +29,7 @@ test('home page shows correct member count', function (): void {
 });
 
 test('impressum page shows contact information', function (): void {
-    $this->get('/impressum')->assertOk()->assertSee('vorstand@maddrax-fanclub.de')->assertSee('Angaben gemäß §5 TMG');
+    $this->get('/impressum')->assertOk()->assertSee('vorstand@maddrax-fanclub.de')->assertSee('Angaben gemäß § 5 DDG');
 });
 
 test('datenschutz page displays data protection details', function (): void {

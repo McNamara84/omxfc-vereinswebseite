@@ -124,7 +124,8 @@ test('manual completion requires club management', function (Role $role, bool $h
     $this->assertDatabaseCount('user_points', $allowed ? 2 : 0);
 })->with('RomantauschWorkflowTest.roles');
 test('management role in other team does not grant manual completion', function (): void {
-    $actor = $this->actingMember();
+    $actor = $this->createUserWithRole(Role::Mitglied, withTwoFactor: true);
+    $this->actingAs($actor);
     $team = Team::factory()->create();
     $team->users()->attach($actor, ['role' => Role::Admin->value]);
     $actor->forceFill(['current_team_id' => $team->id])->save();

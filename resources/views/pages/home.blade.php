@@ -45,9 +45,11 @@
     <x-einschlag.club :values="$statValues" />
     <x-einschlag.join />
     <div class="mx-frame mx-news">
-        <a href="{{ route('veranstaltungen.aktuell') }}" wire:navigate>
-            <img src="{{ asset('images/einschlag/icons/event.svg') }}" alt="">Aktuelle Veranstaltung
-        </a>
+        @if (app(\App\Support\Navigation\NavigationContext::class)->hasCurrentEvent())
+            <a href="{{ route('veranstaltungen.aktuell') }}" wire:navigate>
+                <img src="{{ asset('images/einschlag/icons/event.svg') }}" alt="">Aktuelle Veranstaltung
+            </a>
+        @endif
         @if($pollLabel)
             <a href="{{ route('umfrage.aktuell') }}" wire:navigate>
                 <img src="{{ asset('images/einschlag/icons/poll.svg') }}" alt="">{{ $pollLabel }}

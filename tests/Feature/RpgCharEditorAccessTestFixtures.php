@@ -8,21 +8,16 @@ use App\Enums\Role;
 use App\Models\Team;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\Concerns\CreatesUserWithRole;
 
 trait RpgCharEditorAccessTestFixtures
 {
+    use CreatesUserWithRole;
     use RefreshDatabase;
 
     private function createMember(Role|string $role = Role::Mitglied): User
     {
-        $team = Team::membersTeam();
-        if (! $team) {
-            $team = Team::factory()->create(['name' => 'Mitglieder', 'personal_team' => false]);
-        }
-        $user = User::factory()->create(['current_team_id' => $team->id]);
-        $team->users()->attach($user, ['role' => $role instanceof Role ? $role->value : $role]);
-
-        return $user->refresh();
+        return $this->createUserWithRole($role);
     }
 
     private function addAgRollenspielMembership(User $user): User
@@ -36,9 +31,7 @@ trait RpgCharEditorAccessTestFixtures
 
     private function createManagementUserWithDifferentCurrentTeam(Role $role): User
     {
-        $managementTeam = Team::membersTeam() ?? Team::factory()->create(['name' => 'Mitglieder', 'personal_team' => false]);
-        $user = User::factory()->create(['current_team_id' => $managementTeam->id]);
-        $managementTeam->users()->attach($user, ['role' => $role->value]);
+        $user = $this->createUserWithRole($role);
         $otherTeam = Team::factory()->create(['user_id' => $user->id, 'name' => 'Nebenverein', 'personal_team' => false]);
         $otherTeam->users()->attach($user, ['role' => Role::Mitglied->value]);
         $user->forceFill(['current_team_id' => $otherTeam->id])->save();

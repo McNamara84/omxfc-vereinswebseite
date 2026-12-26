@@ -30,7 +30,7 @@ test('profile page renders without tour assignments table', function (): void {
 });
 
 test('completion note requires an eligible members team role', function (?Role $role): void {
-    $member = $this->createUserWithRole($role ?? Role::Mitglied);
+    $member = $this->createUserWithRole($role ?? Role::Mitglied, withTwoFactor: true);
     if ($role === null) {
         Team::membersTeam()->users()->detach($member);
     }
@@ -56,7 +56,7 @@ test('profile reward copy uses overview amount and field count', function (bool 
 })->with([[false], [true]]);
 
 test('profile tour actions require an eligible members team role', function (?Role $role, ?TourAssignmentStatus $status, bool $eligible): void {
-    $member = $this->createUserWithRole($role ?? Role::Mitglied);
+    $member = $this->createUserWithRole($role ?? Role::Mitglied, withTwoFactor: ! $eligible);
     if ($role === null) {
         Team::membersTeam()->users()->detach($member);
     }

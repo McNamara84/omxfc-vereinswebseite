@@ -318,6 +318,11 @@ class User extends Authenticatable
         return $this->role() === $role;
     }
 
+    public function requiresTwoFactorAuthentication(): bool
+    {
+        return $this->teams()->wherePivot('role', Role::Admin->value)->exists();
+    }
+
     /**
      * Check if the user has any of the given roles on the current team.
      */

@@ -85,7 +85,7 @@ test('other roles cannot use new write actions', function (Role $role): void {
 })->with([[Role::Kassenwart], [Role::Mitglied], [Role::Ehrenmitglied], [Role::Anwaerter], [Role::Mitwirkender]]);
 
 test('admin role only in another team does not authorize baxx actions', function (): void {
-    $actor = $this->member();
+    $actor = $this->createUserWithRole(Role::Mitglied, withTwoFactor: true);
     $otherTeam = Team::factory()->create();
     $actor->teams()->attach($otherTeam->id, ['role' => Role::Admin->value]);
     $actor->forceFill(['current_team_id' => $otherTeam->id])->save();

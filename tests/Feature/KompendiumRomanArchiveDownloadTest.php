@@ -42,7 +42,10 @@ test('admin can download all novels grouped by readable series name', function (
     Storage::disk('private')->put($volkDerTiefe->dateipfad, 'Inhalt mit Umlauten: äöüß');
     Storage::disk('private')->put($hardcover->dateipfad, 'Hardcover-Inhalt');
     $this->travelTo('2026-08-05 14:30:12');
-    $response = $this->actingAs($this->admin)->get(route('kompendium.admin.romane.download-all'));
+    $response = $this->actingAs($this->admin)->post(route('kompendium.admin.romane.download-all'), ['password' => 'password']);
+    $response->assertHeader('Cache-Control', 'no-store, private');
+    Log::shouldHaveReceived('notice')->once()->withArgs(fn ($message, $context) => $message === 'Admin-Export zum Download bereitgestellt.' && $context['user_id'] === $this->admin->id
+        && $context['route'] === 'kompendium.admin.romane.download-all' && ! array_key_exists('password', $context));
     $response->assertOk()->assertDownload('omxfc-kompendium-romane-2026-08-05-143012.zip')->assertHeader('Content-Type', 'application/zip')->assertHeader('X-Content-Type-Options', 'nosniff');
     $binaryResponse = $response->baseResponse;
     expect($binaryResponse)->toBeInstanceOf(BinaryFileResponse::class)
@@ -60,30 +63,30 @@ test('admin can download all novels grouped by readable series name', function (
 });
 test('non admin cannot download archive', function (Role $role): void {
     $nonAdmin = $this->createUserWithRole($role);
-    $this->actingAs($nonAdmin)->get(route('kompendium.admin.romane.download-all'))->assertForbidden();
+    $this->actingAs($nonAdmin)->post(route('kompendium.admin.romane.download-all'), ['password' => 'password'])->assertForbidden();
 })->with('KompendiumRomanArchiveDownloadTest.nonAdminRoles');
 test('guest is redirected to login', function (): void {
-    $this->get(route('kompendium.admin.romane.download-all'))->assertRedirect(route('login'));
+    $this->post(route('kompendium.admin.romane.download-all'), ['password' => 'password'])->assertRedirect(route('login'));
 });
 test('empty database aborts export', function (): void {
-    $this->actingAs($this->admin)->get(route('kompendium.admin.romane.download-all'))->assertRedirect(route('kompendium.admin'))->assertSessionHas('error', 'Es sind keine Romane für den ZIP-Export vorhanden.');
+    $this->actingAs($this->admin)->post(route('kompendium.admin.romane.download-all'), ['password' => 'password'])->assertRedirect(route('kompendium.admin'))->assertSessionHas('error', 'Es sind keine Romane für den ZIP-Export vorhanden.');
 });
 test('missing source file aborts entire export', function (): void {
     $available = $this->createRoman();
     Storage::disk('private')->put($available->dateipfad, 'Vorhanden');
     $this->createRoman(['dateiname' => '002 - Fehlt.txt', 'dateipfad' => 'romane/maddrax/002 - Fehlt.txt', 'roman_nr' => 2, 'titel' => 'Fehlt']);
-    $this->actingAs($this->admin)->get(route('kompendium.admin.romane.download-all'))->assertRedirect(route('kompendium.admin'))->assertSessionHas('error', 'Die Datei "002 - Fehlt.txt" fehlt. Der Export wurde abgebrochen.');
+    $this->actingAs($this->admin)->post(route('kompendium.admin.romane.download-all'), ['password' => 'password'])->assertRedirect(route('kompendium.admin'))->assertSessionHas('error', 'Die Datei "002 - Fehlt.txt" fehlt. Der Export wurde abgebrochen.');
     $this->assertNoTemporaryArchivesExist();
 });
 test('unsafe stored location aborts export', function (string $serie, string $dateiname, string $dateipfad): void {
     $roman = $this->createRoman(['serie' => $serie, 'dateiname' => $dateiname, 'dateipfad' => $dateipfad]);
-    $this->actingAs($this->admin)->get(route('kompendium.admin.romane.download-all'))->assertRedirect(route('kompendium.admin'))->assertSessionHas('error', "Die Dateiinformationen für Roman #{$roman->id} sind ungültig. Der Export wurde abgebrochen.");
+    $this->actingAs($this->admin)->post(route('kompendium.admin.romane.download-all'), ['password' => 'password'])->assertRedirect(route('kompendium.admin'))->assertSessionHas('error', "Die Dateiinformationen für Roman #{$roman->id} sind ungültig. Der Export wurde abgebrochen.");
     $this->assertNoTemporaryArchivesExist();
 })->with('KompendiumRomanArchiveDownloadTest.unsafeStoredLocations');
 test('directory instead of source file aborts export', function (): void {
     $roman = $this->createRoman();
     Storage::disk('private')->makeDirectory($roman->dateipfad);
-    $this->actingAs($this->admin)->get(route('kompendium.admin.romane.download-all'))->assertRedirect(route('kompendium.admin'))->assertSessionHas('error', 'Die Datei "001 - Der Gott aus dem Eis.txt" kann nicht gelesen werden. Der Export wurde abgebrochen.');
+    $this->actingAs($this->admin)->post(route('kompendium.admin.romane.download-all'), ['password' => 'password'])->assertRedirect(route('kompendium.admin'))->assertSessionHas('error', 'Die Datei "001 - Der Gott aus dem Eis.txt" kann nicht gelesen werden. Der Export wurde abgebrochen.');
     $this->assertNoTemporaryArchivesExist();
 });
 test('writer failure removes temporary archive and is logged', function (): void {
@@ -92,9 +95,9 @@ test('writer failure removes temporary archive and is logged', function (): void
     $this->mock(KompendiumRomanArchiveWriter::class, function ($mock): void {
         $mock->shouldReceive('write')->once()->andThrow(new RuntimeException('Interner technischer Fehler'));
     });
-    $this->actingAs($this->admin)->get(route('kompendium.admin.romane.download-all'))->assertRedirect(route('kompendium.admin'))->assertSessionHas('error', 'Das ZIP-Archiv konnte nicht erstellt werden.');
+    $this->actingAs($this->admin)->post(route('kompendium.admin.romane.download-all'), ['password' => 'password'])->assertRedirect(route('kompendium.admin'))->assertSessionHas('error', 'Das ZIP-Archiv konnte nicht erstellt werden.');
     $this->assertNoTemporaryArchivesExist();
-    Log::shouldHaveReceived('warning')->once()->withArgs(fn (string $message, array $context): bool => $message === 'Kompendium: ZIP-Export wurde abgebrochen.' && $context['user_id'] === $this->admin->id && $context['fehler'] === 'Das ZIP-Archiv konnte nicht erstellt werden.' && $context['exception'] instanceof KompendiumRomanArchiveException && $context['exception']->getPrevious() instanceof RuntimeException && $context['exception']->getPrevious()->getMessage() === 'Interner technischer Fehler');
+    Log::shouldHaveReceived('warning')->withArgs(fn (string $message, array $context): bool => $message === 'Kompendium: ZIP-Export wurde abgebrochen.' && $context['user_id'] === $this->admin->id && $context['fehler'] === 'Das ZIP-Archiv konnte nicht erstellt werden.' && $context['exception'] instanceof KompendiumRomanArchiveException && $context['exception']->getPrevious() instanceof RuntimeException && $context['exception']->getPrevious()->getMessage() === 'Interner technischer Fehler')->once();
 });
 test('empty archive created by writer is rejected and removed', function (): void {
     $roman = $this->createRoman();
@@ -102,12 +105,14 @@ test('empty archive created by writer is rejected and removed', function (): voi
     $this->mock(KompendiumRomanArchiveWriter::class, function ($mock): void {
         $mock->shouldReceive('write')->once();
     });
-    $this->actingAs($this->admin)->get(route('kompendium.admin.romane.download-all'))->assertRedirect(route('kompendium.admin'))->assertSessionHas('error', 'Das erstellte ZIP-Archiv ist ungültig.');
+    $this->actingAs($this->admin)->post(route('kompendium.admin.romane.download-all'), ['password' => 'password'])->assertRedirect(route('kompendium.admin'))->assertSessionHas('error', 'Das erstellte ZIP-Archiv ist ungültig.');
     $this->assertNoTemporaryArchivesExist();
 });
-test('admin dashboard shows unfiltered archive download link', function (): void {
+test('admin dashboard submits the unfiltered archive by post', function (): void {
     $downloadUrl = route('kompendium.admin.romane.download-all');
     $response = $this->actingAs($this->admin)->get(route('kompendium.admin', ['filterSerie' => 'missionmars', 'filterStatus' => 'indexiert', 'suchbegriff' => 'Mars']));
-    $response->assertOk()->assertSee('data-testid="download-all-novels"', false)->assertSee('href="'.$downloadUrl.'"', false);
-    expect($response->getContent())->toMatch('/<a(?=[^>]*data-testid="download-all-novels")(?=[^>]*href="'.preg_quote($downloadUrl, '/').'")(?![^>]*wire:navigate)[^>]*>/');
+    $response->assertOk()->assertSee('data-testid="download-all-novels"', false)
+        ->assertSee('method="POST" action="'.$downloadUrl.'"', false)
+        ->assertSee('name="password"', false)->assertSee('name="_token"', false)
+        ->assertDontSee('href="'.$downloadUrl.'"', false);
 });

@@ -37,19 +37,9 @@
                 description="Erzeugt einen komprimierten Dump der aktuell konfigurierten Anwendungsdatenbank."
             >
                 <x-slot:actions>
-                    <div x-data>
-                        <button class="btn btn-primary" type="button" @click="$refs.download.showModal()">
-                            <x-icon name="o-arrow-down-tray" /> Sicherung erstellen
-                        </button>
-                        <dialog class="mx-confirm" aria-labelledby="dump-title" x-ref="download">
-                            <h3 id="dump-title">Sicherung erstellen?</h3>
-                            <p class="my-4">Der Download enthält die Vereinsdaten. Speichere die Datei an einem geschützten Ort.</p>
-                            <div class="modal-action flex-wrap gap-2">
-                                <button class="btn btn-ghost" autofocus type="button" @click="$refs.download.close()">Abbrechen</button>
-                                <a class="btn btn-primary" href="{{ route('admin.datenbank.dump') }}" @click="$refs.download.close()">Dump herunterladen</a>
-                            </div>
-                        </dialog>
-                    </div>
+                    <x-admin-export :action="route('admin.datenbank.dump')" class="btn-primary"
+                        label="Sicherung erstellen" submit="Dump herunterladen"
+                        description="Der Download enthält die Vereinsdaten. Speichere die Datei an einem geschützten Ort." />
                 </x-slot:actions>
 
                 <dl class="grid gap-3 text-sm sm:grid-cols-2">

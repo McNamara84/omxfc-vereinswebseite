@@ -14,7 +14,11 @@ test('impressum page shows context panels and single main heading', function ():
     $response = $this->withoutVite()->get('/impressum');
     $response->assertOk();
     $response->assertSeeText('Impressum');
-    $response->assertSeeText('Angaben gemäß §5 TMG');
+    $response->assertSeeText('Angaben gemäß § 5 DDG')
+        ->assertSeeText('Amtsgericht Potsdam')
+        ->assertSeeText('VR 9677')
+        ->assertSeeText('zwei Vorstandsmitglieder gemeinsam')
+        ->assertDontSee('TMG');
     $response->assertSeeText('Direkter Kontakt');
     $crawler = new Crawler($response->getContent());
     expect($crawler->filter('h1'))->toHaveCount(1);

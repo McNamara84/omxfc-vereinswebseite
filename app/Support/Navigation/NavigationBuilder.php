@@ -24,6 +24,7 @@ class NavigationBuilder
             return ['featured' => [], 'sections' => [], 'direct' => []];
         }
         $entries = config($scope === 'member' ? 'navigation.auth' : 'navigation.guest', []);
+        $context['hasCurrentEvent'] = app(NavigationContext::class)->hasCurrentEvent();
         $visibilityState = $this->buildVisibilityState($user);
 
         $resolvedEntries = $this->resolveEntries($entries, $user, $context, $visibilityState);

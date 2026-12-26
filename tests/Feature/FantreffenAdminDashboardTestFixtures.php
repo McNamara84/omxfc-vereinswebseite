@@ -4,15 +4,14 @@ declare(strict_types=1);
 
 namespace Tests\Feature;
 
-use App\Enums\Role;
-use App\Models\Team;
-use App\Models\User;
 use App\Models\Veranstaltung;
 use App\Models\VeranstaltungsMerchartikel;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\Concerns\CreatesUserWithRole;
 
 trait FantreffenAdminDashboardTestFixtures
 {
+    use CreatesUserWithRole;
     use RefreshDatabase;
 
     protected Veranstaltung $veranstaltung;
@@ -20,16 +19,6 @@ trait FantreffenAdminDashboardTestFixtures
     protected function dashboardRoute(): string
     {
         return route('admin.veranstaltungen.anmeldungen', ['veranstaltung' => $this->veranstaltung]);
-    }
-
-    protected function createUserWithRole(Role $role): User
-    {
-        $team = Team::membersTeam() ?? Team::factory()->create(['name' => 'Mitglieder', 'personal_team' => false]);
-        $user = User::factory()->create(['current_team_id' => $team->id]);
-        // Attach user to team with role via pivot table
-        $user->teams()->attach($team->id, ['role' => $role->value, 'created_at' => now(), 'updated_at' => now()]);
-
-        return $user;
     }
 
     protected function createMerchartikel(string $bezeichnung = 'T-Shirt', float $preis = 25.0, array $varianten = []): VeranstaltungsMerchartikel

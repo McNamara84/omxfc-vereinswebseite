@@ -1,14 +1,7 @@
+import { login } from './utils/login.js';
 import { expect, test } from './test-support.js';
 
 const escapeRegExp = (value) => String(value).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-
-const login = async (page, email, password = 'password') => {
-    await page.goto('/login');
-    await page.fill('input[name="email"]', email);
-    await page.fill('input[name="password"]', password);
-    await page.click('button[type="submit"]');
-    await page.waitForURL((url) => !url.pathname.endsWith('/login'));
-};
 
 test.describe('Kassenbuch Verwaltung', () => {
     test('admin can add entries via the modal', async ({ page }) => {

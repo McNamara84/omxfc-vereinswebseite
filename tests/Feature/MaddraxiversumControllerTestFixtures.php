@@ -10,16 +10,16 @@ use App\Models\Team;
 use App\Models\User;
 use App\Services\MaddraxiversumAccess;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\Concerns\CreatesUserWithRole;
 
 trait MaddraxiversumControllerTestFixtures
 {
+    use CreatesUserWithRole;
     use RefreshDatabase;
 
     private function actingMember(string $role = 'Mitglied', int $points = 0): User
     {
-        $team = Team::membersTeam();
-        $user = User::factory()->create(['current_team_id' => $team->id]);
-        $team->users()->attach($user, ['role' => $role]);
+        $user = $this->createUserWithRole($role);
         if ($points > 0) {
             $user->incrementTeamPoints($points);
         }
@@ -48,9 +48,9 @@ trait MaddraxiversumControllerTestFixtures
         }
     }
 
-    private function unlockedMapMember(?array $countries = null, array $cycles = []): User
+    private function unlockedMapMember(?array $countries = null, array $cycles = [], bool $withTwoFactor = false): User
     {
-        $user = $this->actingMember('Ehrenmitglied');
+        $user = $this->createUserWithRole('Ehrenmitglied', $withTwoFactor);
         $this->grantJourneyCycles($user, $cycles);
         foreach ($countries ?? array_keys(MaddraxiversumAccess::COUNTRIES) as $country) {
             $reward = Reward::where('slug', MaddraxiversumAccess::slug($country))->sole();

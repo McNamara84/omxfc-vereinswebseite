@@ -1,3 +1,4 @@
+import { login as loginWithPassword } from './utils/login.js';
 import { test, expect } from './test-support.js';
 
 /**
@@ -58,11 +59,7 @@ test.describe('Fanfiction für Gäste', () => {
 test.describe('Fanfiction Menüpunkt', () => {
     test('Vorstand-Menü enthält Fanfiction-Unterpunkt', async ({ page }) => {
         // Login als Admin
-        await page.goto('/login');
-        await page.fill('input[name="email"]', 'info@maddraxikon.com');
-        await page.fill('input[name="password"]', 'password');
-        await page.click('button[type="submit"]');
-        await page.waitForURL((url) => !url.pathname.endsWith('/login'));
+        await loginWithPassword(page, 'info@maddraxikon.com');
 
         // Navigiere zum Dashboard
         await page.goto('/dashboard');
@@ -74,11 +71,7 @@ test.describe('Fanfiction Menüpunkt', () => {
 
     test('Lesen & Entdecken enthält Fanfiction-Unterpunkt', async ({ page }) => {
         // Login als Mitglied
-        await page.goto('/login');
-        await page.fill('input[name="email"]', 'playwright-member@example.com');
-        await page.fill('input[name="password"]', 'password');
-        await page.click('button[type="submit"]');
-        await page.waitForURL((url) => !url.pathname.endsWith('/login'));
+        await loginWithPassword(page, 'playwright-member@example.com');
 
         await page.goto('/dashboard');
 
@@ -91,11 +84,7 @@ test.describe('Fanfiction Menüpunkt', () => {
 test.describe('Fanfiction Verwaltung für Vorstand', () => {
     test.beforeEach(async ({ page }) => {
         // Login als Admin/Vorstand
-        await page.goto('/login');
-        await page.fill('input[name="email"]', 'info@maddraxikon.com');
-        await page.fill('input[name="password"]', 'password');
-        await page.click('button[type="submit"]');
-        await page.waitForURL((url) => !url.pathname.endsWith('/login'));
+        await loginWithPassword(page, 'info@maddraxikon.com');
     });
 
     test('Vorstand kann Fanfiction-Verwaltung aufrufen', async ({ page }) => {
@@ -179,11 +168,7 @@ test.describe('Fanfiction Verwaltung für Vorstand', () => {
 test.describe('Fanfiction Übersicht für Mitglieder', () => {
     test.beforeEach(async ({ page }) => {
         // Login als Mitglied
-        await page.goto('/login');
-        await page.fill('input[name="email"]', 'playwright-member@example.com');
-        await page.fill('input[name="password"]', 'password');
-        await page.click('button[type="submit"]');
-        await page.waitForURL((url) => !url.pathname.endsWith('/login'));
+        await loginWithPassword(page, 'playwright-member@example.com');
     });
 
     test('Mitglied kann Fanfiction-Übersicht aufrufen', async ({ page }) => {
@@ -277,11 +262,7 @@ test.describe('Fanfiction Übersicht für Mitglieder', () => {
 test.describe('Fanfiction Einzelansicht', () => {
     test.beforeEach(async ({ page }) => {
         // Login als Mitglied
-        await page.goto('/login');
-        await page.fill('input[name="email"]', 'playwright-member@example.com');
-        await page.fill('input[name="password"]', 'password');
-        await page.click('button[type="submit"]');
-        await page.waitForURL((url) => !url.pathname.endsWith('/login'));
+        await loginWithPassword(page, 'playwright-member@example.com');
     });
 
     test('Mitglied kann Einzelansicht einer Geschichte aufrufen', async ({ page }) => {
@@ -348,11 +329,7 @@ test.describe('Fanfiction Zugriffsrechte', () => {
 
     test('Mitglied kann Vorstand-Verwaltung nicht aufrufen', async ({ page }) => {
         // Login als normales Mitglied
-        await page.goto('/login');
-        await page.fill('input[name="email"]', 'playwright-member@example.com');
-        await page.fill('input[name="password"]', 'password');
-        await page.click('button[type="submit"]');
-        await page.waitForURL((url) => !url.pathname.endsWith('/login'));
+        await loginWithPassword(page, 'playwright-member@example.com');
 
         // Versuche Vorstand-Bereich aufzurufen
         const response = await page.goto('/vorstand/fanfiction');

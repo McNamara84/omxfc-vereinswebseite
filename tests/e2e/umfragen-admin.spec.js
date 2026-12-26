@@ -1,3 +1,4 @@
+import { login as loginWithPassword } from './utils/login.js';
 import { expect, test } from './test-support.js';
 import { createDatetimeLocalRange } from './utils/temporal.js';
 
@@ -5,19 +6,8 @@ const login = async (page, email, password = 'password') => {
     let lastError;
 
     for (let attempt = 0; attempt < 2; attempt += 1) {
-        await page.goto('/login');
-        await page.fill('input[name="email"]', email);
-        await page.fill('input[name="password"]', password);
-
         try {
-            await Promise.all([
-                page.waitForURL((url) => !url.pathname.endsWith('/login'), {
-                    timeout: 45000,
-                    waitUntil: 'domcontentloaded',
-                }),
-                page.click('button[type="submit"]'),
-            ]);
-
+            await loginWithPassword(page, email, password);
             return;
         } catch (error) {
             lastError = error;

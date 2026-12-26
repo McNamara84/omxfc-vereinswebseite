@@ -167,7 +167,7 @@ test('resume rejects another members profile tour', function (): void {
 });
 
 test('ineligible users cannot create or reset profile tours', function (?Role $role, bool $existing): void {
-    $member = $this->createMember();
+    $member = $this->createMember(withTwoFactor: true);
     $profile = $existing ? app(TourAssignmentService::class)->assignIfMissing($member, 'profilpflege', TourAssignmentSource::System) : null;
     $profile?->forceFill(['status' => TourAssignmentStatus::Completed, 'completed_at' => now()])->save();
     $before = $profile?->fresh()->getAttributes();
@@ -188,7 +188,7 @@ test('ineligible users cannot create or reset profile tours', function (?Role $r
 })->with([[null, false], [null, true], [Role::Anwaerter, false], [Role::Anwaerter, true]]);
 
 test('eligible member roles can restart the profile tour', function (Role $role): void {
-    $member = $this->createMember();
+    $member = $this->createMember(withTwoFactor: $role === Role::Admin);
     Team::membersTeam()->users()->updateExistingPivot($member->id, ['role' => $role->value]);
     $this->actingAs($member->refresh())->from(route('profile.show'))->post(route('touren.restart', 'profilpflege'))->assertRedirect(route('profile.show'));
     $this->assertDatabaseHas('tour_assignments', ['user_id' => $member->id, 'tour_key' => 'profilpflege', 'status' => TourAssignmentStatus::Pending->value, 'assigned_via' => TourAssignmentSource::SelfService->value]);

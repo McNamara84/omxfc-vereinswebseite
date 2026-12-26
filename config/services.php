@@ -1,5 +1,12 @@
 <?php
 
+// Ältere Deployments haben für 2023 versehentlich die Freigabe von 2025 gesetzt.
+$defaultGallery2023 = 'https://cloud.maddrax-fanclub.de/s/jjpfnJbgStE8LcQ';
+$gallery2023 = env('NEXTCLOUD_LINK_2023', $defaultGallery2023);
+if (in_array('jnGa6sEecKa3fiX', explode('/', (string) parse_url((string) $gallery2023, PHP_URL_PATH)), true)) {
+    $gallery2023 = $defaultGallery2023;
+}
+
 return [
 
     /*
@@ -39,7 +46,7 @@ return [
             '2026' => env('NEXTCLOUD_LINK_2026', ''),
             '2025' => env('NEXTCLOUD_LINK_2025', 'https://cloud.maddrax-fanclub.de/s/jnGa6sEecKa3fiX'),
             '2024' => env('NEXTCLOUD_LINK_2024', 'https://cloud.maddrax-fanclub.de/s/tztWY5ML5XMRWPw'),
-            '2023' => env('NEXTCLOUD_LINK_2023', 'https://cloud.maddrax-fanclub.de/s/jjpfnJbgStE8LcQ'),
+            '2023' => $gallery2023,
         ],
     ],
 

@@ -95,7 +95,7 @@ test('dashboard ignores legacy cached applicant collections', function (): void 
 
 test('index displays dashboard statistics', function (): void {
     $team = Team::membersTeam();
-    $admin = User::factory()->create(['current_team_id' => $team->id]);
+    $admin = User::factory()->withTwoFactorAuthentication()->create(['current_team_id' => $team->id]);
     $team->users()->attach($admin, ['role' => Role::Admin->value]);
     $applicant = User::factory()->create(['current_team_id' => $team->id]);
     $team->users()->attach($applicant, ['role' => Role::Anwaerter->value]);
@@ -204,7 +204,7 @@ test('dashboard counts book swap matches for request owner', function (): void {
 test('dashboard uses cached romantausch offer count without team context', function (): void {
     Cache::flush();
     $team = Team::membersTeam();
-    $admin = User::factory()->create(['current_team_id' => $team->id]);
+    $admin = User::factory()->withTwoFactorAuthentication()->create(['current_team_id' => $team->id]);
     $team->users()->attach($admin, ['role' => Role::Admin->value]);
     Cache::put("romantausch_offers_{$admin->id}", 7, now()->addMinutes(10));
     $this->actingAs($admin)->get('/dashboard')->assertViewHas('romantauschOffers', 7);

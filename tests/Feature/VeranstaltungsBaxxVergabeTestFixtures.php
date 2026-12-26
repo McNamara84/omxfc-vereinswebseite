@@ -7,24 +7,21 @@ namespace Tests\Feature;
 use App\Enums\Role;
 use App\Livewire\FantreffenAdminDashboard;
 use App\Models\FantreffenAnmeldung;
-use App\Models\Team;
 use App\Models\User;
 use App\Models\Veranstaltung;
 use App\Services\VeranstaltungsBaxxService;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Str;
+use Tests\Concerns\CreatesUserWithRole;
 
 trait VeranstaltungsBaxxVergabeTestFixtures
 {
+    use CreatesUserWithRole;
     use RefreshDatabase;
 
     private function member(Role $role = Role::Mitglied): User
     {
-        $team = Team::membersTeam();
-        $user = User::factory()->create(['current_team_id' => $team->id]);
-        $user->teams()->attach($team->id, ['role' => $role->value]);
-
-        return $user;
+        return $this->createUserWithRole($role);
     }
 
     private function event(array $data = []): Veranstaltung

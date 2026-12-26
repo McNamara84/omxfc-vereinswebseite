@@ -11,6 +11,7 @@ use App\Models\Book;
 use App\Models\Fanfiction;
 use App\Models\FanfictionComment;
 use App\Models\FantreffenAnmeldung;
+use App\Models\Meeting;
 use App\Models\Poll;
 use App\Models\PollOption;
 use App\Models\PollVote;
@@ -100,6 +101,7 @@ test('community metrics respect seven and thirty day windows', function (): void
 });
 
 test('event registration and poll vote are reflected in important metrics', function (): void {
+    Meeting::query()->update(['is_active' => false]);
     [$member, $team] = $this->member();
     Veranstaltung::query()->update(['status' => 'archiviert']);
     $event = Veranstaltung::create(['titel' => 'Nächstes Treffen', 'slug' => 'naechstes-treffen', 'datum_von' => now()->addDay(), 'status' => 'veroeffentlicht']);
@@ -122,6 +124,7 @@ test('governance zero states stay visible and neutral', function (): void {
 });
 
 test('next event skips past highlights and includes ongoing public meetings', function (): void {
+    Meeting::query()->update(['is_active' => false]);
     [$member, $team] = $this->member();
     Veranstaltung::query()->update(['status' => 'archiviert']);
     Veranstaltung::create(['titel' => 'Vergangen', 'slug' => 'vorbei', 'ist_highlight' => true, 'datum_von' => now()->subWeek(), 'status' => 'veroeffentlicht']);
@@ -129,4 +132,25 @@ test('next event skips past highlights and includes ongoing public meetings', fu
     Veranstaltung::create(['titel' => 'Später', 'slug' => 'spaeter', 'ist_highlight' => true, 'datum_von' => now()->addWeek(), 'status' => 'veroeffentlicht']);
     $meeting = Veranstaltung::create(['titel' => 'Laufendes Treffen', 'slug' => 'laufend', 'datum_von' => now()->subDay(), 'datum_bis' => now()->addDay(), 'status' => 'veroeffentlicht']);
     expect($this->metric($this->build($member, $team), 'current-event')['href'])->toBe(route('veranstaltungen.show', $meeting));
+});
+
+test('next appointment compares active recurring meetings with published events across years', function (): void {
+    $this->travelTo('2026-12-26 10:00:00');
+    [$member, $team] = $this->member();
+    Meeting::query()->update(['is_active' => false]);
+    Meeting::factory()->noteOnly()->create();
+    Meeting::factory()->monthlyDayOfMonth(27)->create(['is_active' => false]);
+    Meeting::factory()->monthlyDayOfMonth(3)->create(['title' => 'AG Maddraxikon']);
+    Meeting::factory()->monthlyDayOfMonth(29)->create(['title' => 'CHATDRAX', 'time_from' => '19:00']);
+    Meeting::factory()->monthlyDayOfMonth(29)->create(['title' => 'AG Fanhörbücher', 'time_from' => '20:00']);
+    Veranstaltung::create(['titel' => 'Neujahr', 'slug' => 'neujahr', 'datum_von' => '2027-01-01', 'status' => 'veroeffentlicht']);
+
+    $next = fn () => $this->metric($this->build($member, $team), 'current-event');
+    expect($next())->toMatchArray(['value' => '29.12.2026', 'description' => '19:00 Uhr · CHATDRAX', 'href' => route('meetings')]);
+    $this->travelTo('2026-12-29 19:01:00');
+    expect($next()['description'])->toBe('20:00 Uhr · AG Fanhörbücher');
+    $this->travelTo('2026-12-29 20:01:00');
+    expect($next()['description'])->toBe('Neujahr');
+    $this->travelTo('2027-01-02');
+    expect($next()['description'])->toContain('AG Maddraxikon');
 });

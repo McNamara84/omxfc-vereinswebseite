@@ -1,4 +1,4 @@
-<x-app-layout title="Impressum – Offizieller MADDRAX Fanclub e. V." description="Verantwortliche Ansprechpartner, Kontakt und Vereinsregistereintrag gemäß §5 TMG.">
+<x-app-layout title="Impressum – Offizieller MADDRAX Fanclub e. V." description="Vorstand, Kontakt und Vereinsregistereintrag gemäß § 5 DDG.">
     <x-einschlag.banner title="Impressum" art="archiv">
         Offizieller MADDRAX Fanclub e. V.
     </x-einschlag.banner>
@@ -8,7 +8,7 @@
         <a href="#geltungsbereich">Geltungsbereich ↓</a>
         <a href="#soziale-medien">Soziale Medien ↓</a>
         <a href="#eintragung">Eintragung ↓</a>
-        <a href="#vorstand">Angaben gemäß §5 TMG ↓</a>
+        <a href="#vorstand">Angaben gemäß § 5 DDG ↓</a>
         <a href="#kontakt">Direkter Kontakt ↓</a>
     </nav>
     <div class="mx-frame mx-story mx-impressum">
@@ -34,19 +34,21 @@
                 </x-ui.panel>
 
                 <x-ui.panel title="Eintragung" id="eintragung" description="Die Angaben zum Registereintrag bleiben hier transparent und schnell auffindbar.">
-                    <p>Register: Vereinsregister<br>
-                        Registernummer: 9677</p>
+                    <p>Vereinsregister beim Amtsgericht Potsdam<br>
+                        Registernummer VR 9677</p>
                 </x-ui.panel>
             </div>
 
             <div class="space-y-6 xl:sticky xl:top-6">
-                <x-ui.panel title="Angaben gemäß §5 TMG" id="vorstand" description="Verantwortlich für den Vereinsauftritt ist der offiziell vertretungsberechtigte Vorstand.">
+                <x-ui.panel title="Angaben gemäß § 5 DDG" id="vorstand">
                     <div class="space-y-4 text-sm leading-relaxed sm:text-base">
                         <div>
                             <p class="font-semibold">Offizieller MADDRAX Fanclub e. V.</p>
-                            <p class="mt-2">Vertretungsberechtigter:</p>
-                            <p class="mt-1">1. Vorsitzende<br>
-                                Tatjana Antipanova<br>
+                            <p class="mt-2">Gemäß <a class="link" href="{{ route('satzung') }}#satzung-7">§ 7 der Satzung</a>
+                                vertreten zwei Vorstandsmitglieder gemeinsam den Verein gerichtlich und außergerichtlich.</p>
+                            <p class="mt-2">Tatjana Antipanova (1. Vorsitzende)<br>
+                                Dr. Arndt Büssing (2. Vorsitzender)</p>
+                            <p class="mt-2">
                                 {{ config('content.kontakt.strasse') }}<br>
                                 {{ config('content.kontakt.ort') }}<br>
                                 Deutschland</p>

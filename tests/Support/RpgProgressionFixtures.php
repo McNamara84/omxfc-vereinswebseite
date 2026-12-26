@@ -34,7 +34,8 @@ trait RpgProgressionFixtures
     protected function progressionMember(Role $role = Role::Mitglied): User
     {
         $team = Team::membersTeam();
-        $user = User::factory()->create(['current_team_id' => $team->id]);
+        $user = User::factory()->when($role === Role::Admin, fn ($factory) => $factory->withTwoFactorAuthentication())
+            ->create(['current_team_id' => $team->id]);
         $team->users()->attach($user, ['role' => $role->value]);
 
         return $user;
