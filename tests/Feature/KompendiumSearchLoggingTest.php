@@ -5,8 +5,10 @@ declare(strict_types=1);
 namespace Tests\Feature;
 
 use App\Enums\Role;
+use App\Http\Controllers\KompendiumController;
 use App\Livewire\KompendiumSuche;
 use App\Services\KompendiumSearchService;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Facades\Storage;
@@ -34,6 +36,25 @@ test('livewire search records daily counters without query or account data', fun
         'day' => today()->toDateString(), 'source' => 'search_submit', 'outcome' => 'hits',
         'total' => 1, 'hybrid' => 0, 'slow' => 0,
     ]);
+});
+
+test('stale index entries do not inflate counts and unnumbered titles remain searchable', function (): void {
+    Storage::fake('private');
+    $user = $this->actingMemberWithPoints(150);
+    $this->purchaseKompendiumForUser($user);
+    $path = 'romane/maddrax/Sonderband.txt';
+    $this->createIndexedRoman($user, $path, 'Aruula findet einen Hinweis.');
+    $this->mockSearch(['romane/maddrax/./Sonderband.txt', 'romane/maddrax/Entfernt.txt', $path], 2);
+
+    $search = Livewire::actingAs($user)->test(KompendiumSuche::class);
+    foreach (['Aruula', 'Aruula Hinweis'] as $query) {
+        $search->set('query', $query)->call('performSearch')->assertHasNoErrors()
+            ->assertCount('results', 1)->assertSet('results.0.romanNr', '???')
+            ->assertSet('results.0.title', 'Sonderband');
+    }
+
+    $this->assertDatabaseCount('kompendium_search_counters', 1);
+    $this->assertDatabaseHas('kompendium_search_counters', ['source' => 'search_submit', 'outcome' => 'hits', 'total' => 2]);
 });
 
 test('failed hybrid search counts as a hybrid error', function (): void {
@@ -128,4 +149,20 @@ test('search without kompendium access does not change counters', function (): v
     $this->actingMember(Role::Mitglied);
     $this->getJson('/kompendium/suche?q=Aruula')->assertStatus(403);
     expect((int) DB::table('kompendium_search_counters')->sum('total'))->toBe(0);
+});
+
+test('the search controller also denies unauthenticated requests before counting', function (): void {
+    $response = app(KompendiumController::class)->search(Request::create('/kompendium/suche', 'GET', ['q' => 'Aruula']));
+    expect($response->getStatusCode())->toBe(403);
+    $this->assertDatabaseCount('kompendium_search_counters', 0);
+});
+
+test('listing a newly indexed series preserves its unknown label without counting a search', function (): void {
+    Storage::fake('private');
+    $user = $this->actingMemberWithPoints(150);
+    $this->purchaseKompendiumForUser($user);
+    $this->createIndexedRoman($user, 'romane/sonderreihe/001 - Titel.txt', 'Probe', 'sonderreihe');
+
+    $this->getJson('/kompendium/serien')->assertOk()->assertJsonPath('sonderreihe', 'sonderreihe');
+    $this->assertDatabaseCount('kompendium_search_counters', 0);
 });

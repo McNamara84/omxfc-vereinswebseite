@@ -36,3 +36,16 @@ test('detect browser version extracts supported versions', function (): void {
     expect($service->detectBrowserVersion('CustomBrowser/1.0'))->toBe('Unbekannt')
         ->and($service->detectBrowserVersion(null))->toBe('Unbekannt');
 });
+
+test('privacy browsers take precedence over their underlying browser and can omit versions', function (): void {
+    $service = app(BrowserStatsService::class);
+    $brave = 'Mozilla/5.0 Chrome/121.0.0.0 Safari/537.36 Brave/1.62.156';
+    $tor = 'Mozilla/5.0 Gecko/20100101 Firefox/115.0 TorBrowser/13.0.8';
+    expect($service->detectBrowser($brave))->toBe(['browser' => 'Brave', 'family' => 'Chromium'])
+        ->and($service->detectBrowserVersion($brave))->toBe('1.62.156')
+        ->and($service->detectBrowser($tor))->toBe(['browser' => 'Tor Browser', 'family' => 'Firefox'])
+        ->and($service->detectBrowserVersion($tor))->toBe('13.0.8')
+        ->and($service->detectBrowserVersion('Firefox/115.0 TorBrowser'))->toBe('115.0')
+        ->and($service->detectBrowserVersion('TorBrowser'))->toBe('Unbekannt')
+        ->and($service->detectBrowser('  '))->toBe(['browser' => 'Unbekannt', 'family' => 'Sonstige']);
+});
