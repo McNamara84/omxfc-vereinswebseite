@@ -9,18 +9,18 @@
         >
             <x-slot:actions>
                 <x-button label="Zurück zum Kompendium" link="{{ route('kompendium.index') }}" wire:navigate icon="o-arrow-left" class="btn-ghost" />
-                <x-button
-                    label="Alle Romane als ZIP"
-                    link="{{ route('kompendium.admin.romane.download-all') }}"
-                    :no-wire-navigate="true"
-                    icon="o-arrow-down-tray"
-                    class="btn-secondary"
+                <x-admin-export :action="route('kompendium.admin.romane.download-all')" class="btn-secondary"
+                    label="Alle Romane als ZIP" submit="ZIP herunterladen"
+                    description="Das Archiv enthält alle Romane unabhängig von den aktuellen Filtern. Die Erstellung kann einige Sekunden dauern."
                     data-testid="download-all-novels" />
                 <x-button label="Suchstatistik" link="{{ route('kompendium.admin.search-statistics') }}" wire:navigate icon="o-chart-bar-square" class="btn-primary" />
             </x-slot:actions>
         </x-ui.page-header>
 
         {{-- Flash Messages --}}
+        @error('password')
+            <x-alert icon="o-exclamation-triangle" class="alert-error mb-4" role="alert">{{ $message }}</x-alert>
+        @enderror
         @if (session('success'))
             <x-alert icon="o-check-circle" class="alert-success mb-4" dismissible>
                 {{ session('success') }}

@@ -1,12 +1,5 @@
+import { login } from './utils/login.js';
 import { expect, test } from './test-support.js';
-
-const login = async (page, email, password = 'password') => {
-    await page.goto('/login');
-    await page.fill('input[name="email"]', email);
-    await page.fill('input[name="password"]', password);
-    await page.click('button[type="submit"]');
-    await page.waitForURL((url) => !url.pathname.endsWith('/login'));
-};
 
 test.describe('Fantreffen VIP-Autoren Verwaltung', () => {
     test.beforeEach(async ({ page }) => {

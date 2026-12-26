@@ -50,7 +50,7 @@ test('route is available only to admins', function (): void {
 
 test('admin role in an unrelated team grants no access', function (): void {
     $url = route('rewards.admin.maddraxikon', absolute: false);
-    $user = $this->createUserWithRole(Role::Mitglied);
+    $user = $this->createUserWithRole(Role::Mitglied, withTwoFactor: true);
     $unrelatedTeam = Team::factory()->create(['name' => 'Unabhängiges Team', 'personal_team' => false]);
     $unrelatedTeam->users()->attach($user, ['role' => Role::Admin->value]);
     $user->forceFill(['current_team_id' => $unrelatedTeam->id])->save();

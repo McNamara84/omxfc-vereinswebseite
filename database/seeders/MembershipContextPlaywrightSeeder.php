@@ -17,7 +17,7 @@ class MembershipContextPlaywrightSeeder extends Seeder
             throw new LogicException('Membership context fixtures require the testing environment.');
         }
         $members = Team::membersTeam() ?? throw new LogicException('Seed the Playwright suite first.');
-        $user = User::firstWhere('email', 'membership-context@example.com') ?? User::factory()->create([
+        $user = User::firstWhere('email', 'membership-context@example.com') ?? User::factory()->withTwoFactorAuthentication(PlaywrightSuiteSeeder::TWO_FACTOR_SECRET)->create([
             'name' => 'Kontext Testperson',
             'vorname' => 'Kontext',
             'email' => 'membership-context@example.com',

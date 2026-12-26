@@ -44,7 +44,11 @@
                     <p class="mx-label"><x-icon name="o-calendar-days" class="size-5" /> {{ $event['value'] }}</p>
                     <h3>{{ $event['description'] }}</h3>
                     <a class="mx-inline" href="{{ $event['href'] ?? route('termine') }}" wire:navigate>
-                        {{ $event['href'] ? 'Zur Veranstaltung' : 'Zum Kalender' }}
+                        {{ match ($event['href']) {
+                            route('meetings') => 'Zu den Online-Treffen',
+                            null => 'Zum Kalender',
+                            default => 'Zur Veranstaltung',
+                        } }}
                     </a>
                 </div>
                 <div class="mx-poll" data-testid="dashboard-metric-active-poll">

@@ -1,3 +1,4 @@
+import { login as loginWithPassword } from './utils/login.js';
 import { test, expect } from './test-support.js';
 import { spawnSync } from 'node:child_process';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
@@ -27,11 +28,7 @@ test('measures five cold contexts and warm feature navigation with production as
     const { email } = JSON.parse(result.stdout);
     const loginContext = await browser.newContext({ baseURL });
     const login = await loginContext.newPage();
-    await login.goto('/login');
-    await login.locator('[name=email]').fill(email);
-    await login.locator('[name=password]').fill('password');
-    await login.locator('button[type=submit]').click();
-    await login.waitForURL(url => !url.pathname.endsWith('/login'));
+    await loginWithPassword(login, email);
     await expect(login.locator('[data-dashboard-activity-feed]:not([aria-busy="true"])')).toBeAttached();
     const storageState = await loginContext.storageState();
     await loginContext.close();

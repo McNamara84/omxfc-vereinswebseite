@@ -5,6 +5,7 @@ namespace App\Support\Navigation;
 use App\Enums\PollVisibility;
 use App\Enums\Role;
 use App\Models\User;
+use App\Models\Veranstaltung;
 use App\Services\Polls\ActivePollResolver;
 use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Support\Facades\Cache;
@@ -34,6 +35,16 @@ class NavigationContext
     public function publicHome(?User $user): string
     {
         return route('home', $this->canAccessMembers($user) ? ['ansicht' => 'oeffentlich'] : []);
+    }
+
+    public function hasCurrentEvent(): bool
+    {
+        $attributes = request()->attributes;
+        if (! $attributes->has('hasCurrentEvent')) {
+            $attributes->set('hasCurrentEvent', Veranstaltung::query()->aktuell()->exists());
+        }
+
+        return $attributes->get('hasCurrentEvent');
     }
 
     /** @return array<string, mixed> */

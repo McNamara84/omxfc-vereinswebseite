@@ -26,9 +26,7 @@ trait NavigationMenuTestFixtures
 
     private function createManagementUserWithDifferentCurrentTeam(Role $role): User
     {
-        $managementTeam = Team::membersTeam() ?? Team::factory()->create(['name' => 'Mitglieder', 'personal_team' => false]);
-        $user = User::factory()->create(['current_team_id' => $managementTeam->id]);
-        $managementTeam->users()->attach($user, ['role' => $role->value]);
+        $user = $this->createUserWithRole($role);
         $otherTeam = Team::factory()->create(['user_id' => $user->id, 'name' => 'Nebenverein', 'personal_team' => false]);
         $otherTeam->users()->attach($user, ['role' => Role::Mitglied->value]);
         $user->forceFill(['current_team_id' => $otherTeam->id])->save();

@@ -122,6 +122,8 @@
                             {{ __('Abbrechen') }}
                         </x-button>
                     </x-confirms-password>
+                @elseif ($this->user->requiresTwoFactorAuthentication())
+                    <p class="mt-3 text-sm">Die Zwei-Faktor-Authentifizierung ist für Admin-Konten verpflichtend.</p>
                 @else
                     <x-confirms-password wire:then="disableTwoFactorAuthentication">
                         <x-button class="btn-error" wire:loading.attr="disabled">

@@ -1,3 +1,4 @@
+import { login as loginWithPassword } from './utils/login.js';
 import { clickAndWaitForLivewireUpdate, expect, test } from './test-support.js';
 
 async function expectHeadingsInDomOrder(page, headings) {
@@ -40,18 +41,20 @@ async function expectHeadingsInDomOrder(page, headings) {
 }
 
 test.describe('Aufgaben (Mobile)', () => {
-    test.use({ viewport: { width: 390, height: 844 } });
+    test.use({ viewport: { width: 375, height: 844 } });
 
     test('loads with collapsed filter and shows sections in requested order', async ({ page }) => {
-        await page.goto('/login');
-        await page.fill('input[name="email"]', 'info@maddraxikon.com');
-        await page.fill('input[name="password"]', 'password');
-
-        await page.click('button[type="submit"]');
-        await page.waitForURL(url => !url.pathname.endsWith('/login'));
+        await loginWithPassword(page, 'info@maddraxikon.com');
         await expect(page.locator('[data-dashboard-activity-feed]:not([aria-busy="true"])')).toBeAttached();
 
         await page.goto('/aufgaben');
+
+        const records = page.locator('.mx-records:visible');
+        await expect(records.first()).toBeVisible();
+        expect(await records.evaluateAll(tables => tables.every(table =>
+            table.parentElement.scrollWidth <= table.parentElement.clientWidth
+            && [...table.querySelectorAll('td[data-label]')].every(cell => getComputedStyle(cell).display === 'block')
+        ))).toBe(true);
 
         const filterDetails = page.locator('[data-todo-filter-details]');
         const filterSummary = page.locator('[data-todo-filter-summary]');
@@ -94,12 +97,7 @@ test.describe('Aufgaben (Mobile)', () => {
 test('admin can filter and accept challenges', async ({ page }) => {
     test.setTimeout(60_000);
 
-    await page.goto('/login');
-    await page.fill('input[name="email"]', 'info@maddraxikon.com');
-    await page.fill('input[name="password"]', 'password');
-
-    await page.click('button[type="submit"]');
-    await page.waitForURL(url => !url.pathname.endsWith('/login'));
+    await loginWithPassword(page, 'info@maddraxikon.com');
     await expect(page.locator('[data-dashboard-activity-feed]:not([aria-busy="true"])')).toBeAttached();
 
     await page.goto('/aufgaben');
@@ -145,12 +143,7 @@ test('admin can filter and accept challenges', async ({ page }) => {
 });
 
 test('member can focus on own challenges and release one', async ({ page }) => {
-    await page.goto('/login');
-    await page.fill('input[name="email"]', 'playwright-member@example.com');
-    await page.fill('input[name="password"]', 'password');
-
-    await page.click('button[type="submit"]');
-    await page.waitForURL(url => !url.pathname.endsWith('/login'));
+    await loginWithPassword(page, 'playwright-member@example.com');
     await expect(page.locator('[data-dashboard-activity-feed]:not([aria-busy="true"])')).toBeAttached();
 
     await page.goto('/aufgaben');

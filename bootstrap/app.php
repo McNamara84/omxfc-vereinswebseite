@@ -11,6 +11,7 @@ use App\Http\Middleware\EnsureVorstand;
 use App\Http\Middleware\EnsureVorstandOrKassenwart;
 use App\Http\Middleware\LogPageVisit;
 use App\Http\Middleware\RedirectIfAnwaerter;
+use App\Http\Middleware\RequireAdminTwoFactor;
 use App\Http\Middleware\ResetMembershipContext;
 use App\Http\Middleware\SecureMaddraxikonOAuthCallbackResponse;
 use App\Http\Middleware\TrackWebsiteFeedbackSession;
@@ -51,6 +52,8 @@ return Application::configure(basePath: dirname(__DIR__))
             ThrottleRequests::class,
             SecureMaddraxikonOAuthCallbackResponse::class,
         );
+        $middleware->prependToPriorityList(ThrottleRequests::class, RequireAdminTwoFactor::class);
+        $middleware->appendToGroup('web', RequireAdminTwoFactor::class);
         $middleware->appendToGroup('web', UpdateLastActivity::class);
         $middleware->appendToGroup('web', LogPageVisit::class);
         $middleware->appendToGroup('web', TrackWebsiteFeedbackSession::class);

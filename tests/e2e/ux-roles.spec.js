@@ -1,3 +1,4 @@
+import { login as loginWithPassword } from './utils/login.js';
 import fs from 'node:fs';
 import path from 'node:path';
 import AxeBuilder from '@axe-core/playwright';
@@ -15,10 +16,7 @@ test.beforeEach(async ({ page }) => {
     });
 });
 const login = async (page, role) => {
-    await page.goto('/login');
-    await page.locator('input[name=email]').fill(`ux-${role}@example.com`);
-    await page.locator('input[name=password]').fill('password');
-    await page.locator('input[name=password]').press('Enter');
+    await loginWithPassword(page, `ux-${role}@example.com`);
     await expect(page).toHaveURL(/\/dashboard$/);
     await expect(page.getByTestId('dashboard-tasks')).toBeVisible();
 };

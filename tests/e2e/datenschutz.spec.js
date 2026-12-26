@@ -1,3 +1,4 @@
+import { login as loginWithPassword } from './utils/login.js';
 import { test, expect } from './test-support.js';
 
 test('datenschutz page has data protection contact email', async ({ page }) => {
@@ -25,10 +26,7 @@ test('the AG privacy link opens the correct section without losing the message',
 });
 
 async function login(page, email) {
-  await page.goto('/login');
-  await page.locator('[name=email]').fill(email);
-  await page.locator('[name=password]').fill('password');
-  await page.locator('[name=password]').press('Enter');
+  await loginWithPassword(page, email);
   await expect(page).toHaveURL(/\/dashboard$/);
   await expect(page.locator('[data-dashboard-activity-feed]:not([aria-busy="true"])')).toBeAttached();
 }

@@ -1,13 +1,11 @@
+import { login as loginWithPassword } from './utils/login.js';
 import AxeBuilder from '@axe-core/playwright';
 import { clickAndWaitForLivewireUpdate, test, expect } from './test-support.js';
 import { createFixture } from './utils/ux-fixture.js';
 import { captureViewport } from './utils/ux-screenshots.js';
 
 async function login(page, email, password = 'password') {
-    await page.goto('/login');
-    await page.locator('[name=email]').fill(email);
-    await page.locator('[name=password]').fill(password);
-    await page.locator('[name=password]').press('Enter');
+    await loginWithPassword(page, email, password);
     await expect(page).toHaveURL(/\/dashboard$/);
 }
 

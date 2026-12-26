@@ -210,8 +210,8 @@
                         Unveröffentlichte Folgen werden angezeigt, solange der Filter aktiv ist. Deaktiviere den Filter, um bereits veröffentlichte Folgen einzublenden.
                     </p>
                 </div>
-                <div class="overflow-x-auto">
-                    <table class="table">
+                <div class="overflow-x-auto mx-record-list">
+                    <table class="table mx-review-table mx-records">
                         <thead>
                             <tr>
                                 <th>Folge</th>
@@ -237,7 +237,7 @@
                                     data-role-names='@json($episode->roles->pluck('name')->filter()->values())'
                                     x-show="isVisible($el)"
                                 >
-                                    <td class="px-4 py-2">
+                                    <td data-label="Folge" class="px-4 py-2">
                                         <a href="{{ route('hoerbuecher.show', $episode) }}"
                                            wire:navigate
                                            class="link link-hover font-medium"
@@ -245,9 +245,9 @@
                                             {{ $episode->episode_number }}
                                         </a>
                                     </td>
-                                    <td class="px-4 py-2">{{ $episode->title }}</td>
-                                    <td class="px-4 py-2">{{ $episode->planned_release_date }}</td>
-                                    <td class="px-4 py-2">
+                                    <td data-label="Titel" class="px-4 py-2">{{ $episode->title }}</td>
+                                    <td data-label="Ziel-EVT" class="px-4 py-2">{{ $episode->planned_release_date }}</td>
+                                    <td data-label="Status" class="px-4 py-2">
                                         <span>{{ $episode->status->value }}</span>
                                         <div
                                             class="mt-1 w-full bg-base-200 rounded-full h-4"
@@ -261,7 +261,7 @@
                                             </div>
                                         </div>
                                     </td>
-                                    <td class="px-4 py-2">
+                                    <td data-label="Rollen" class="px-4 py-2">
                                         <div class="w-full bg-base-200 rounded-full h-4">
                                             <div class="h-4 rounded-full text-xs font-medium text-center leading-none text-white" style="width: {{ $episode->rolesFilledPercent() }}%; background-color: hsl({{ $episode->rolesHue() }}, 100%, 40%);">
                                                 {{ $episode->roles_filled }}/{{ $episode->roles_total }}
@@ -269,7 +269,7 @@
                                         </div>
                                     </td>
                                     @if(auth()->user()?->hasVorstandRole() || auth()->user()?->isMemberOfTeam('AG Fanhörbücher'))
-                                        <td class="px-4 py-2">{{ $episode->notes }}</td>
+                                        <td data-label="Bemerkungen" class="px-4 py-2">{{ $episode->notes }}</td>
                                     @endif
                                 </tr>
                             @empty

@@ -1,11 +1,9 @@
+import { login as loginWithPassword } from './utils/login.js';
 import AxeBuilder from '@axe-core/playwright';
 import { test, expect } from './test-support.js';
 
 async function login(page, role) {
-    await page.goto('/login');
-    await page.locator('[name=email]').fill(`ux-${role}@example.com`);
-    await page.locator('[name=password]').fill('password');
-    await page.locator('[name=password]').press('Enter');
+    await loginWithPassword(page, `ux-${role}@example.com`);
     await expect(page.getByTestId('dashboard-tasks')).toBeVisible();
     await expect(page.locator('[data-dashboard-activity-feed]:not([aria-busy="true"])')).toBeAttached({ timeout: 30_000 });
 }

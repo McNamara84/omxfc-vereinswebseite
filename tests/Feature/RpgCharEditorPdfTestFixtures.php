@@ -11,9 +11,11 @@ use App\Services\RpgCharacterSheetService;
 use App\Support\RpgCharEditorSpecialRules;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Validation\ValidationException;
+use Tests\Concerns\CreatesUserWithRole;
 
 trait RpgCharEditorPdfTestFixtures
 {
+    use CreatesUserWithRole;
     use RefreshDatabase;
 
     private function validPdfPayload(array $overrides = []): array
@@ -216,14 +218,7 @@ trait RpgCharEditorPdfTestFixtures
 
     private function createMember(Role|string $role = Role::Mitglied): User
     {
-        $team = Team::membersTeam();
-        if (! $team) {
-            $team = Team::factory()->create(['name' => 'Mitglieder', 'personal_team' => false]);
-        }
-        $user = User::factory()->create(['current_team_id' => $team->id]);
-        $team->users()->attach($user, ['role' => $role instanceof Role ? $role->value : $role]);
-
-        return $user->refresh();
+        return $this->createUserWithRole($role);
     }
 
     private function addAgRollenspielMembership(User $user): User
@@ -237,9 +232,7 @@ trait RpgCharEditorPdfTestFixtures
 
     private function createManagementUserWithDifferentCurrentTeam(Role $role): User
     {
-        $managementTeam = Team::membersTeam() ?? Team::factory()->create(['name' => 'Mitglieder', 'personal_team' => false]);
-        $user = User::factory()->create(['current_team_id' => $managementTeam->id]);
-        $managementTeam->users()->attach($user, ['role' => $role->value]);
+        $user = $this->createUserWithRole($role);
         $otherTeam = Team::factory()->create(['user_id' => $user->id, 'name' => 'Nebenverein', 'personal_team' => false]);
         $otherTeam->users()->attach($user, ['role' => Role::Mitglied->value]);
         $user->forceFill(['current_team_id' => $otherTeam->id])->save();

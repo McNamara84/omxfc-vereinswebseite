@@ -22,7 +22,8 @@ trait ProfileViewControllerTestFixtures
     private function createMember(string $role = 'Mitglied', array $attributes = []): User
     {
         $team = Team::membersTeam();
-        $user = User::factory()->create(array_merge(['current_team_id' => $team->id], $attributes));
+        $user = User::factory()->when($role === Role::Admin->value, fn ($factory) => $factory->withTwoFactorAuthentication())
+            ->create(array_merge(['current_team_id' => $team->id], $attributes));
         $team->users()->attach($user, ['role' => Role::from($role)->value]);
 
         return $user;

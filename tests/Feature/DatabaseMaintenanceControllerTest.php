@@ -13,6 +13,7 @@ use App\Services\DatabaseMaintenance\DatabaseRestoreResult;
 use App\Services\DatabaseMaintenance\DatabaseRestoreService;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\File;
+use Illuminate\Support\Facades\Log;
 use Mockery\MockInterface;
 use Tests\TestCase;
 
@@ -39,13 +40,12 @@ test('only admin can view database admin page', function (): void {
     $this->actingAs($this->createUserWithRole(Role::Admin))->get(route('admin.datenbank.index'))->assertOk()->assertSeeText('Datenbank')->assertSeeText('Dump herunterladen')->assertSeeText('Effektive Upload-Grenze')->assertSee('accept=".sql,.sql.gz"', false)->assertDontSee('accept=".sql,.gz,.sql.gz"', false)->assertSee('<dl class="grid gap-3 md:grid-cols-2 xl:grid-cols-3">', false);
 });
 
-test('database dump button bypasses livewire navigation', function (): void {
+test('database dump requires the csrf protected password form', function (): void {
     $admin = $this->createUserWithRole(Role::Admin);
-    $downloadUrl = route('admin.datenbank.dump');
-    $html = $this->actingAs($admin)->get(route('admin.datenbank.index'))->assertOk()->getContent();
-    $matched = preg_match('/<a\b(?=[^>]*href="'.preg_quote($downloadUrl, '/').'\")[^>]*>/', $html, $matches);
-    expect($matched)->toBe(1)
-        ->and($matches[0])->not->toContain('wire:navigate');
+    $this->actingAs($admin)->get(route('admin.datenbank.index'))->assertOk()
+        ->assertSee('method="POST" action="'.route('admin.datenbank.dump').'"', false)
+        ->assertSee('name="password"', false)->assertSee('name="_token"', false)
+        ->assertDontSee('href="'.route('admin.datenbank.dump').'"', false);
 });
 
 test('admin navigation contains database link', function (): void {
@@ -64,13 +64,17 @@ test('database admin page can be disabled', function (): void {
 });
 
 test('admin can download dump from service', function (): void {
+    Log::spy();
     $admin = $this->createUserWithRole(Role::Admin);
     $dumpPath = $this->storageRoot.DIRECTORY_SEPARATOR.'download.sql.gz';
     File::put($dumpPath, 'dump');
     $this->mock(DatabaseDumpService::class, function (MockInterface $mock) use ($dumpPath): void {
         $mock->shouldReceive('createDownloadDump')->once()->andReturn(new DatabaseDumpFile($dumpPath, 'download.sql.gz'));
     });
-    $response = $this->actingAs($admin)->get(route('admin.datenbank.dump'))->assertOk()->assertHeader('content-type', 'application/gzip');
+    $response = $this->actingAs($admin)->post(route('admin.datenbank.dump'), ['password' => 'password'])->assertOk()->assertHeader('content-type', 'application/gzip');
+    $response->assertHeader('Cache-Control', 'no-store, private');
+    Log::shouldHaveReceived('notice')->once()->withArgs(fn ($message, $context) => $message === 'Admin-Export zum Download bereitgestellt.' && $context['user_id'] === $admin->id
+        && $context['route'] === 'admin.datenbank.dump' && ! array_key_exists('password', $context));
     $contentDisposition = $response->headers->get('content-disposition') ?? '';
     expect(strtolower($contentDisposition))->toContain('attachment')
         ->and($contentDisposition)->toContain('download.sql.gz');

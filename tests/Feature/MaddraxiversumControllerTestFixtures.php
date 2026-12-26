@@ -10,16 +10,16 @@ use App\Models\Team;
 use App\Models\User;
 use App\Services\MaddraxiversumAccess;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\Concerns\CreatesUserWithRole;
 
 trait MaddraxiversumControllerTestFixtures
 {
+    use CreatesUserWithRole;
     use RefreshDatabase;
 
     private function actingMember(string $role = 'Mitglied', int $points = 0): User
     {
-        $team = Team::membersTeam();
-        $user = User::factory()->create(['current_team_id' => $team->id]);
-        $team->users()->attach($user, ['role' => $role]);
+        $user = $this->createUserWithRole($role);
         if ($points > 0) {
             $user->incrementTeamPoints($points);
         }

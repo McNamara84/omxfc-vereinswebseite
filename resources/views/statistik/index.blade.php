@@ -62,7 +62,7 @@
                     @if($sectionUnlocked)
 
                     <div class="overflow-x-auto">
-                        <table class="table">
+                        <table class="table mx-review-table mx-records">
                             <thead>
                                 <tr>
                                     <th>Rang</th>
@@ -73,9 +73,9 @@
                             <tbody>
                                 @foreach ($teamplayerTable as $i => $row)
                                     <tr>
-                                        <td>{{ $i + 1 }}</td>
-                                        <td>{{ $row['author'] }}</td>
-                                        <td>{{ $row['count'] }}</td>
+                                        <td data-label="Rang">{{ $i + 1 }}</td>
+                                        <td data-label="Autor:in">{{ $row['author'] }}</td>
+                                        <td data-label="Gemeinsame Romane">{{ $row['count'] }}</td>
                                     </tr>
                                 @endforeach
                             </tbody>
@@ -99,7 +99,7 @@
                     @if($sectionUnlocked)
 
                     <div class="overflow-x-auto">
-                        <table class="table">
+                        <table class="table mx-review-table mx-records">
                             <thead>
                                 <tr>
                                     <th>Nr.</th>
@@ -112,11 +112,11 @@
                             <tbody>
                                 @foreach ($romaneTable as $row)
                                     <tr>
-                                        <td>{{ $row['nummer'] }}</td>
-                                        <td>{{ $row['titel'] }}</td>
-                                        <td>{{ $row['autor'] }}</td>
-                                        <td>{{ number_format($row['bewertung'], 2, ',', '.') }}</td>
-                                        <td>{{ $row['stimmen'] }}</td>
+                                        <td data-label="Nr.">{{ $row['nummer'] }}</td>
+                                        <td data-label="Titel">{{ $row['titel'] }}</td>
+                                        <td data-label="Autor:in">{{ $row['autor'] }}</td>
+                                        <td data-label="Ø Bewertung">{{ number_format($row['bewertung'], 2, ',', '.') }}</td>
+                                        <td data-label="Stimmen">{{ $row['stimmen'] }}</td>
                                     </tr>
                                 @endforeach
                             </tbody>
@@ -139,7 +139,7 @@
                     @if($sectionUnlocked)
 
                     <div class="overflow-x-auto">
-                        <table class="table">
+                        <table class="table mx-review-table mx-records">
                             <thead>
                                 <tr>
                                     <th>Rang</th>
@@ -150,9 +150,9 @@
                             <tbody>
                                 @foreach ($topAuthorRatings as $i => $row)
                                     <tr>
-                                        <td>{{ $i + 1 }}</td>
-                                        <td>{{ $row['author'] }}</td>
-                                        <td>{{ number_format($row['average'], 2, ',', '.') }}</td>
+                                        <td data-label="Rang">{{ $i + 1 }}</td>
+                                        <td data-label="Autor:in">{{ $row['author'] }}</td>
+                                        <td data-label="Ø Bewertung">{{ number_format($row['average'], 2, ',', '.') }}</td>
                                     </tr>
                                 @endforeach
                             </tbody>
@@ -176,7 +176,7 @@
                     @if($sectionUnlocked)
 
                     <div class="overflow-x-auto">
-                        <table class="table">
+                        <table class="table mx-review-table mx-records">
                             <thead>
                                 <tr>
                                     <th>Rang</th>
@@ -187,9 +187,9 @@
                             <tbody>
                                 @foreach ($topCharacters as $i => $row)
                                     <tr>
-                                        <td>{{ $i + 1 }}</td>
-                                        <td>{{ $row['name'] }}</td>
-                                        <td>{{ $row['count'] }}</td>
+                                        <td data-label="Rang">{{ $i + 1 }}</td>
+                                        <td data-label="Charakter">{{ $row['name'] }}</td>
+                                        <td data-label="Auftritte">{{ $row['count'] }}</td>
                                     </tr>
                                 @endforeach
                             </tbody>
@@ -705,7 +705,7 @@
                     @if($sectionUnlocked)
 
                     <div class="overflow-x-auto">
-                        <table class="table">
+                        <table class="table mx-review-table mx-records">
                             <thead>
                                 <tr>
                                     <th>Rang</th>
@@ -716,9 +716,9 @@
                             <tbody>
                                 @foreach ($topThemes as $i => $row)
                                     <tr>
-                                        <td>{{ $i + 1 }}</td>
-                                        <td>{{ $row['keyword'] }}</td>
-                                        <td>{{ number_format($row['average'], 2, ',', '.') }}</td>
+                                        <td data-label="Rang">{{ $i + 1 }}</td>
+                                        <td data-label="Schlagwort">{{ $row['keyword'] }}</td>
+                                        <td data-label="Ø Bewertung">{{ number_format($row['average'], 2, ',', '.') }}</td>
                                     </tr>
                                 @endforeach
                             </tbody>
@@ -894,7 +894,7 @@
                     @if($sectionUnlocked)
 
                     <div class="overflow-x-auto">
-                        <table class="table">
+                        <table class="table mx-review-table mx-records">
                             <thead>
                                 <tr>
                                     <th>Rang</th>
@@ -905,9 +905,9 @@
                             <tbody>
                                 @foreach ($topFavoriteThemes as $i => $row)
                                     <tr>
-                                        <td>{{ $i + 1 }}</td>
-                                        <td>{{ $row['thema'] }}</td>
-                                        <td>{{ $row['count'] }}</td>
+                                        <td data-label="Rang">{{ $i + 1 }}</td>
+                                        <td data-label="Thema">{{ $row['thema'] }}</td>
+                                        <td data-label="Anzahl">{{ $row['count'] }}</td>
                                     </tr>
                                 @endforeach
                             </tbody>

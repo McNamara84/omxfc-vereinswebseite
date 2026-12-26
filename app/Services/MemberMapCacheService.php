@@ -4,7 +4,9 @@ namespace App\Services;
 
 use App\Jobs\GeocodeUser;
 use App\Models\Team;
+use Illuminate\Http\Client\ConnectionException;
 use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\Log;
 
 class MemberMapCacheService
 {
@@ -29,12 +31,18 @@ class MemberMapCacheService
         $totalLat = 0;
         $totalLon = 0;
         $memberCount = 0;
+        $geocodingAvailable = true;
 
         foreach ($members as $member) {
             if (! empty($member->plz)) {
-                if (is_null($member->lat) || is_null($member->lon)) {
-                    GeocodeUser::dispatchSync($member);
-                    $member->refresh();
+                if ($geocodingAvailable && (is_null($member->lat) || is_null($member->lon))) {
+                    try {
+                        GeocodeUser::dispatchSync($member);
+                        $member->refresh();
+                    } catch (ConnectionException) {
+                        $geocodingAvailable = false;
+                        Log::notice('Geokodierung nicht erreichbar. Die Mitgliederkarte zeigt nur bekannte Koordinaten.');
+                    }
                 }
 
                 if (! is_null($member->lat) && ! is_null($member->lon)) {
@@ -65,7 +73,7 @@ class MemberMapCacheService
             'centerLon' => $centerLon,
         ];
 
-        Cache::put($cacheKey, $data, now()->addHours(24));
+        Cache::put($cacheKey, $data, $geocodingAvailable ? now()->addDay() : now()->addMinutes(2));
 
         return $data;
     }

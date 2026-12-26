@@ -18,6 +18,7 @@ use Tests\TestCase;
 pest()->extend(TestCase::class)->use(FantreffenAnmeldungTestFixtures::class);
 
 beforeEach(function (): void {
+    $this->travelTo('2026-02-15 12:00:00');
     Config::set('app.testing_minimal_layout', true);
     $this->veranstaltung = Veranstaltung::create(['titel' => 'Test-Fantreffen 2026', 'slug' => 'test-fantreffen-2026', 'status' => 'veroeffentlicht', 'veranstaltungsart' => 'Fantreffen', 'untertitel' => 'Dynamische Event-Testseite', 'teaser' => 'Programm, Anmeldung und aktuelle Informationen zum Testevent.', 'beschreibung' => "## ColoniaCon am selben Wochenende!\n\nMaddrax-Panel um 14:00 Uhr mit Michael Schönenbröcher und Wolfgang Hohlbein (unter Vorbehalt).\n\nVorstellung des OMXFC und des Maddraxikons um 10:40 Uhr.\n\nDie Location liegt nur fünf Minuten zu Fuß entfernt. Weitere Infos: coloniacon-tng.de/2026", 'datum_von' => '2026-05-09 19:00:00', 'ort_name' => "L'Osteria Köln Mülheim", 'ort_adresse' => 'Düsseldorfer Str. 1-3, 51063 Köln', 'maps_url' => 'https://maps.app.goo.gl/dzLHUqVHqJrkWDkr5', 'anmeldung_aktiv' => true, 'zahlung_aktiv' => true, 'tshirt_aktiv' => true, 'tshirt_deadline' => '2026-02-28 23:59:59', 'merch_deadline' => '2027-02-28 23:59:59', 'gastgebuehr' => 5, 'tshirt_preis' => 25, 'ist_highlight' => true]);
     $tshirt = $this->veranstaltung->merchartikel()->create(['bezeichnung' => 'T-Shirt', 'preis' => 25, 'sort_order' => 0, 'is_active' => true]);

@@ -7,6 +7,7 @@ use App\Models\Team;
 use App\Models\User;
 use App\Services\MaddraxiversumAccess;
 use App\Services\WebsiteFeedback\MapFeedbackLink;
+use Database\Seeders\PlaywrightSuiteSeeder;
 use Illuminate\Contracts\Console\Kernel;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Str;
@@ -50,12 +51,13 @@ User::whereNull('lat')->orWhereNull('lon')->update(['lat' => 52.52, 'lon' => 13.
 $identity = ($argv[1] ?? '') === 'layout'
     ? ['name' => 'Mara Mitglied', 'vorname' => 'Mara', 'nachname' => 'Mitglied']
     : [];
-$user = User::factory()->create([...$identity, 'email' => 'features-'.Str::uuid().'@example.test', 'current_team_id' => $team->id, 'lat' => 52.52, 'lon' => 13.405]);
 $role = match ($argv[1] ?? '') {
     'board-review', 'country-review' => Role::Vorstand,
     'country-buyer', 'layout' => Role::Mitglied,
     default => Role::Admin,
 };
+$user = User::factory()->when($role === Role::Admin, fn ($factory) => $factory->withTwoFactorAuthentication(PlaywrightSuiteSeeder::TWO_FACTOR_SECRET))
+    ->create([...$identity, 'email' => 'features-'.Str::uuid().'@example.test', 'current_team_id' => $team->id, 'lat' => 52.52, 'lon' => 13.405]);
 $team->users()->attach($user, ['role' => $role->value]);
 if (in_array($argv[1] ?? '', ['review', 'board-review', 'country-review'], true)) {
     $links = app(MapFeedbackLink::class);

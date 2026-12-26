@@ -1,5 +1,6 @@
 @props(['detailed' => false])
 @php
+    $eventRoute = app(\App\Support\Navigation\NavigationContext::class)->hasCurrentEvent() ? 'veranstaltungen.aktuell' : 'termine';
     $benefits = [
         [
             'users', 'Gemeinschaft erleben', 'termine',
@@ -7,12 +8,12 @@
             'Beim Online-Treffen alle zwei Wochen kannst du über den neuesten Band diskutieren. Bei den regionalen Stammtischen lernst du Fans aus deiner Nähe kennen.',
         ],
         [
-            'message', 'Autoren kennenlernen', 'veranstaltungen.aktuell',
+            'message', 'Autoren kennenlernen', $eventRoute,
             'Wie entsteht ein neuer Zyklus? Frag die Autorinnen und Autoren beim Fantreffen selbst.',
             'Was passiert mit einer Idee, bevor sie im Roman landet? Beim Fantreffen erzählen die Autorinnen und Autoren vom Schreiben und beantworten deine Fragen.',
         ],
         [
-            'award', 'Fantreffen besuchen', 'veranstaltungen.aktuell',
+            'award', 'Fantreffen besuchen', $eventRoute,
             'Beim jährlichen Fantreffen bist du als Mitglied kostenlos dabei.',
             'Einmal im Jahr kommen Fans aus vielen Regionen zusammen. Als Mitglied nimmst du kostenlos am Fantreffen teil und kannst bei der Planung mithelfen.',
         ],

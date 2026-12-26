@@ -1,3 +1,4 @@
+import { login as loginWithPassword } from './utils/login.js';
 import { expect, test } from './test-support.js';
 import AxeBuilder from '@axe-core/playwright';
 import { spawnSync } from 'child_process';
@@ -5,11 +6,7 @@ import { randomUUID } from 'node:crypto';
 import { createPhpProcess } from './utils/php.js';
 
 const login = async (page, email, password = 'password') => {
-    await page.goto('/login');
-    await page.fill('input[name="email"]', email);
-    await page.fill('input[name="password"]', password);
-    await page.click('button[type="submit"]');
-    await page.waitForURL((url) => !url.pathname.endsWith('/login'));
+    await loginWithPassword(page, email, password);
     // Complete the deferred dashboard request before a full page navigation.
     await expect(page.locator('[data-dashboard-activity-feed]:not([aria-busy="true"])')).toBeAttached();
 };

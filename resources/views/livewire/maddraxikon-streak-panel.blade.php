@@ -2,7 +2,7 @@
     @if($streak)
         <section class="overflow-hidden rounded-2xl border border-primary/25 bg-base-100 shadow-sm" aria-label="Maddraxikon-Serie" data-testid="maddraxikon-streak">
             <div class="h-1 bg-primary" aria-hidden="true"></div>
-            <div class="space-y-5 p-5 sm:p-6">
+            <div class="space-y-5 px-4 py-5 sm:py-6">
                 <div class="flex flex-wrap items-start justify-between gap-3">
                     <div>
                         <p class="text-xs font-semibold uppercase tracking-widest text-primary">Dein Wissen zählt</p>
@@ -21,7 +21,7 @@
                         <p class="text-sm">Neue Verknüpfungen sind momentan nicht freigeschaltet.</p>
                     @endif
                 @else
-                    <div class="grid gap-5 sm:grid-cols-[auto_1fr] sm:items-center">
+                    <div class="grid grid-cols-1 gap-5">
                         <div aria-live="polite" aria-atomic="true">
                             <p class="font-display text-5xl font-semibold tabular-nums">{{ number_format($streak['current'], 0, ',', '.') }}</p>
                             <p class="mt-1 text-sm text-base-content/80">{{ $streak['current'] === 1 ? 'Tag bestätigt' : 'Tage bestätigt' }}</p>

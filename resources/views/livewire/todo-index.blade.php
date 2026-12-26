@@ -128,7 +128,7 @@
 
                         <div class="overflow-hidden rounded-xl border border-base-content/10 bg-base-100/80">
                             <div class="overflow-x-auto" role="region" tabindex="0" aria-labelledby="todo-pending-heading">
-                                <table class="table mx-review-table">
+                                <table class="table mx-review-table mx-records">
                                     <thead>
                                         <tr>
                                             <th>Titel</th>
@@ -182,7 +182,7 @@
 
                         <div class="overflow-hidden rounded-xl border border-base-content/10 bg-base-100/80">
                             <div class="overflow-x-auto">
-                                <table class="table">
+                                <table class="table mx-review-table mx-records">
                                     <thead>
                                         <tr>
                                             <th>Titel</th>
@@ -195,11 +195,11 @@
                                     <tbody>
                                         @foreach($this->inProgressTodos as $todo)
                                             <tr wire:key="progress-{{ $todo->id }}">
-                                                <td class="font-medium text-base-content">{{ $todo->title }}</td>
-                                                <td>{{ $todo->category ? $todo->category->name : '-' }}</td>
-                                                <td><a href="{{ route('profile.view', $todo->assignee->id) }}" wire:navigate class="text-primary hover:underline">{{ $todo->assignee->name }}</a></td>
-                                                <td><span class="badge badge-outline rounded-full">{{ $todo->points }} Baxx</span></td>
-                                                <td class="text-center">
+                                                <td data-label="Titel" class="font-medium text-base-content">{{ $todo->title }}</td>
+                                                <td data-label="Kategorie">{{ $todo->category ? $todo->category->name : '-' }}</td>
+                                                <td data-label="Bearbeitet von"><a href="{{ route('profile.view', $todo->assignee->id) }}" wire:navigate class="text-primary hover:underline">{{ $todo->assignee->name }}</a></td>
+                                                <td data-label="Baxx"><span class="badge badge-outline rounded-full">{{ $todo->points }} Baxx</span></td>
+                                                <td data-label="Aktion" class="text-center">
                                                     <div class="flex flex-wrap justify-center gap-1">
                                                         <x-button label="Details" link="{{ route('todos.show', $todo) }}" wire:navigate class="btn-ghost btn-sm" />
                                                         @if($todo->created_by === Auth::id())
@@ -236,7 +236,7 @@
                         @else
                             <div class="overflow-hidden rounded-xl border border-base-content/10 bg-base-100/80">
                                 <div class="overflow-x-auto">
-                                    <table class="table">
+                                    <table class="table mx-review-table mx-records">
                                         <thead>
                                             <tr>
                                                 <th>Titel</th>
@@ -248,8 +248,8 @@
                                         <tbody>
                                             @foreach($this->assignedTodos as $todo)
                                                 <tr wire:key="assigned-{{ $todo->id }}">
-                                                    <td class="font-medium text-base-content">{{ $todo->title }}</td>
-                                                    <td>
+                                                    <td data-label="Titel" class="font-medium text-base-content">{{ $todo->title }}</td>
+                                                    <td data-label="Status">
                                                         @if($todo->status->value === 'assigned')
                                                             <x-badge value="In Bearbeitung" class="badge-info" icon="o-arrow-path" />
                                                         @elseif($todo->status->value === 'completed')
@@ -258,8 +258,8 @@
                                                             <x-badge value="Verifiziert" class="badge-success" icon="o-check-circle" />
                                                         @endif
                                                     </td>
-                                                    <td><span class="badge badge-outline rounded-full">{{ $todo->points }} Baxx</span></td>
-                                                    <td class="text-center">
+                                                    <td data-label="Baxx"><span class="badge badge-outline rounded-full">{{ $todo->points }} Baxx</span></td>
+                                                    <td data-label="Aktion" class="text-center">
                                                         <div class="flex flex-wrap justify-center gap-1">
                                                             <x-button label="Details" link="{{ route('todos.show', $todo) }}" wire:navigate class="btn-ghost btn-sm" />
                                                             @if($todo->created_by === Auth::id())
@@ -301,7 +301,7 @@
                         @else
                             <div class="overflow-hidden rounded-xl border border-base-content/10 bg-base-100/80">
                                 <div class="overflow-x-auto">
-                                    <table class="table">
+                                    <table class="table mx-review-table mx-records">
                                         <thead>
                                             <tr>
                                                 <th>Titel</th>
@@ -314,11 +314,11 @@
                                         <tbody>
                                             @foreach($this->unassignedTodos as $todo)
                                                 <tr wire:key="open-{{ $todo->id }}">
-                                                    <td class="font-medium text-base-content">{{ $todo->title }}</td>
-                                                    <td>{{ $todo->category ? $todo->category->name : '-' }}</td>
-                                                    <td><a href="{{ route('profile.view', $todo->creator->id) }}" wire:navigate class="text-primary hover:underline">{{ $todo->creator->name }}</a></td>
-                                                    <td><span class="badge badge-outline rounded-full">{{ $todo->points }} Baxx</span></td>
-                                                    <td class="text-center">
+                                                    <td data-label="Titel" class="font-medium text-base-content">{{ $todo->title }}</td>
+                                                    <td data-label="Kategorie">{{ $todo->category ? $todo->category->name : '-' }}</td>
+                                                    <td data-label="Erstellt von"><a href="{{ route('profile.view', $todo->creator->id) }}" wire:navigate class="text-primary hover:underline">{{ $todo->creator->name }}</a></td>
+                                                    <td data-label="Baxx"><span class="badge badge-outline rounded-full">{{ $todo->points }} Baxx</span></td>
+                                                    <td data-label="Aktion" class="text-center">
                                                         <div class="flex flex-wrap justify-center gap-1">
                                                             <x-button label="Details" link="{{ route('todos.show', $todo) }}" wire:navigate class="btn-ghost btn-sm" />
                                                             @if($todo->created_by === Auth::id())

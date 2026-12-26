@@ -9,7 +9,7 @@ use App\Models\BookOffer;
 use App\Models\BookSwap;
 use App\Models\Fanfiction;
 use App\Models\FanfictionComment;
-use App\Models\FantreffenAnmeldung;
+use App\Models\Meeting;
 use App\Models\PollVote;
 use App\Models\Review;
 use App\Models\ReviewComment;
@@ -18,6 +18,7 @@ use App\Models\Todo;
 use App\Models\User;
 use App\Models\UserPoint;
 use App\Models\Veranstaltung;
+use App\Services\MeetingScheduleService;
 use App\Services\Polls\ActivePollResolver;
 use App\Services\RewardService;
 use Illuminate\Database\Eloquent\Builder;
@@ -39,6 +40,7 @@ class DashboardMetricsService
     public function __construct(
         private readonly RewardService $rewardService,
         private readonly ActivePollResolver $activePollResolver,
+        private readonly MeetingScheduleService $meetingSchedule,
     ) {}
 
     /**
@@ -149,19 +151,6 @@ class DashboardMetricsService
 
         $topUsers = $this->topUsers($team, $cacheFor);
         $personalRank = $this->personalRank($user, $team);
-        $event = Veranstaltung::query()
-            ->veroeffentlicht()
-            ->whereNotNull('datum_von')
-            ->whereRaw('COALESCE(datum_bis, datum_von) >= ?', [today()])
-            ->orderBy('datum_von')
-            ->orderBy('id')
-            ->first();
-        $eventRegistration = $event
-            ? FantreffenAnmeldung::query()
-                ->where('veranstaltung_id', $event->id)
-                ->where('user_id', $user->id)
-                ->exists()
-            : false;
         $poll = $this->activePollResolver->current();
         $pollIsOpen = $poll?->isWithinVotingWindow() ?? false;
         $hasVoted = $poll
@@ -209,17 +198,7 @@ class DashboardMetricsService
                             'o-arrows-right-left',
                             $romantauschMatches > 0 ? 'attention' : 'neutral'
                         ),
-                        $this->metric(
-                            'current-event',
-                            'Nächster Termin',
-                            $event?->datum_von?->format('d.m.Y') ?? 'Kein Termin geplant',
-                            $event
-                                ? ($eventRegistration ? 'Du bist angemeldet · '.$event->titel : $event->titel)
-                                : 'Sobald ein Termin feststeht, erscheint er hier.',
-                            $event ? route('veranstaltungen.show', $event) : null,
-                            'o-calendar-days',
-                            $event && ! $eventRegistration && $event->isRegistrationOpen() ? 'attention' : 'neutral'
-                        ),
+                        $this->nextAppointment($user),
                         $this->metric(
                             'active-poll',
                             'Aktive Umfrage',
@@ -318,6 +297,39 @@ class DashboardMetricsService
     /**
      * @return array<string, mixed>
      */
+    private function nextAppointment(User $user): array
+    {
+        $event = Veranstaltung::query()->aktuell()->orderBy('datum_von')->orderBy('id')->first();
+        $date = $event?->datum_von;
+        $nextMeeting = null;
+        $now = now();
+
+        foreach (Meeting::query()->active()->ordered()->get() as $meeting) {
+            $occurrence = $this->meetingSchedule->nextOccurrence($meeting, $now);
+            if ($occurrence && (! $date || $occurrence->lt($date))) {
+                $date = $occurrence;
+                $nextMeeting = $meeting;
+            }
+        }
+
+        $description = 'Sobald ein Termin feststeht, erscheint er hier.';
+        $href = null;
+        $tone = 'neutral';
+        if ($nextMeeting) {
+            $description = $date->format('H:i').' Uhr · '.$nextMeeting->title;
+            $href = route('meetings');
+        } elseif ($event) {
+            $registered = $event->anmeldungen()->where('user_id', $user->id)->exists();
+            $description = $registered ? 'Du bist angemeldet · '.$event->titel : $event->titel;
+            $href = route('veranstaltungen.show', $event);
+            $tone = ! $registered && $event->isRegistrationOpen() ? 'attention' : 'neutral';
+        }
+
+        return $this->metric('current-event', 'Nächster Termin', $date?->format('d.m.Y') ?? 'Kein Termin geplant',
+            $description, $href, 'o-calendar-days', $tone);
+    }
+
+    /** @return array<string, mixed> */
     private function metric(
         string $key,
         string $title,

@@ -10,18 +10,16 @@ use App\Models\Todo;
 use App\Models\TodoCategory;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\Concerns\CreatesUserWithRole;
 
 trait MitgliederKarteControllerTestFixtures
 {
+    use CreatesUserWithRole;
     use RefreshDatabase;
 
     private function actingMember(string $role = 'Mitglied'): User
     {
-        $team = Team::membersTeam();
-        $user = User::factory()->create(['current_team_id' => $team->id]);
-        $team->users()->attach($user, ['role' => $role]);
-
-        return $user;
+        return $this->createUserWithRole($role);
     }
 
     private function createTodo(User $creator, array $attrs = []): Todo

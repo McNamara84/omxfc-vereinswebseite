@@ -160,7 +160,7 @@ class AppServiceProvider extends ServiceProvider
 
         RateLimiter::for('arbeitsgruppen-kontakt', fn ($request) => Limit::perHour(5)->by($request->ip()));
 
-        RateLimiter::for('database-dump', fn ($request) => Limit::perMinute(3)->by(($request->user()?->id ?? 'guest').'|'.$request->ip()));
+        RateLimiter::for('admin-export', fn ($request) => Limit::perMinute(3)->by($request->user()?->id ?? $request->ip()));
 
         RateLimiter::for('database-restore', fn ($request) => Limit::perHour(3)->by(($request->user()?->id ?? 'guest').'|'.$request->ip()));
 

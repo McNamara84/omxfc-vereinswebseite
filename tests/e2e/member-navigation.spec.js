@@ -1,11 +1,9 @@
+import { login as loginWithPassword } from './utils/login.js';
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from './test-support.js';
 
 const login = async (page, email = 'playwright-member@example.com') => {
-  await page.goto('/login');
-  await page.fill('input[name="email"]', email);
-  await page.fill('input[name="password"]', 'password');
-  await page.locator('input[name="password"]').press('Enter');
+  await loginWithPassword(page, email);
   await page.waitForURL(/\/dashboard$/);
 };
 

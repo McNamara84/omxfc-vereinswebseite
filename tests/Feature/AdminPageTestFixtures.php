@@ -16,7 +16,7 @@ trait AdminPageTestFixtures
     private function adminUser(): User
     {
         $team = Team::membersTeam();
-        $user = User::factory()->create(['current_team_id' => $team->id]);
+        $user = User::factory()->withTwoFactorAuthentication()->create(['current_team_id' => $team->id]);
         $team->users()->attach($user, ['role' => Role::Admin->value]);
 
         return $user;

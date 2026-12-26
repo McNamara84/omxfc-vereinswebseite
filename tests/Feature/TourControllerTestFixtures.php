@@ -7,22 +7,19 @@ namespace Tests\Feature;
 use App\Enums\Role;
 use App\Enums\TourAssignmentSource;
 use App\Enums\TourAssignmentStatus;
-use App\Models\Team;
 use App\Models\TourAssignment;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\Concerns\CreatesUserWithRole;
 
 trait TourControllerTestFixtures
 {
+    use CreatesUserWithRole;
     use RefreshDatabase;
 
-    private function createMember(): User
+    private function createMember(bool $withTwoFactor = false): User
     {
-        $team = Team::membersTeam();
-        $user = User::factory()->create(['current_team_id' => $team->id]);
-        $team->users()->attach($user, ['role' => Role::Mitglied->value]);
-
-        return $user;
+        return $this->createUserWithRole(Role::Mitglied, $withTwoFactor);
     }
 
     private function createPendingAssignment(User $user, ?int $tourVersion = null): TourAssignment

@@ -50,6 +50,7 @@ use App\Http\Controllers\TourController;
 use App\Http\Controllers\VeranstaltungController;
 use App\Http\Controllers\VeranstaltungVerwaltungController;
 use App\Http\Controllers\VerwaltungController;
+use App\Http\Middleware\ConfirmAdminExport;
 use App\Http\Middleware\LogPageVisit;
 use App\Http\Middleware\RedirectAuthenticatedMemberHome;
 use App\Http\Middleware\RedirectIfAnwaerter;
@@ -110,6 +111,7 @@ Route::get('/', [PageController::class, 'home'])
     ->middleware(RedirectAuthenticatedMemberHome::class)
     ->name('home');
 Route::get('/verein', [PageController::class, 'verein'])->name('verein');
+Route::get('/sitemap.xml', [PageController::class, 'sitemap'])->name('sitemap');
 Route::get('/baxx', [PageController::class, 'baxx'])->name('baxx');
 Route::get('/kontakt', [PageController::class, 'kontakt'])->name('kontakt');
 Route::get('/satzung', [PageController::class, 'satzung'])->name('satzung');
@@ -174,6 +176,12 @@ Route::get(
 ])->name('maddraxikon.oauth.callback');
 
 Route::middleware('auth')->group(function () {
+    Route::get('/profil/admin-sicherheit', function () {
+        abort_unless(Auth::user()->requiresTwoFactorAuthentication(), 403);
+
+        return response()->view('auth.admin-two-factor')->header('Cache-Control', 'private, no-store');
+    })->middleware('password.confirm')->name('admin.two-factor.setup');
+
     Route::post(
         '/profil/maddraxikon/verbinden',
         [MaddraxikonOAuthController::class, 'start']
@@ -193,7 +201,7 @@ Route::middleware(['auth', 'verified', 'redirect.if.anwaerter'])->group(function
 
     Route::prefix('admin/datenbank')->name('admin.datenbank.')->middleware('admin')->controller(DatabaseMaintenanceController::class)->group(function () {
         Route::get('/', 'index')->name('index');
-        Route::get('/dump', 'dump')->middleware('throttle:database-dump')->name('dump');
+        Route::post('/dump', 'dump')->middleware(['throttle:admin-export', ConfirmAdminExport::class])->name('dump');
         Route::post('/restore', 'restore')->middleware(['password.confirm', 'throttle:database-restore'])->name('restore');
     });
 
@@ -624,8 +632,8 @@ Route::middleware(['auth', 'verified', 'redirect.if.anwaerter'])->group(function
             ->middleware('admin')
             ->name('admin.romane.download');
 
-        Route::get('admin/romane/herunterladen', KompendiumRomanArchiveDownloadController::class)
-            ->middleware('admin')
+        Route::post('admin/romane/herunterladen', KompendiumRomanArchiveDownloadController::class)
+            ->middleware(['admin', 'throttle:admin-export', ConfirmAdminExport::class])
             ->name('admin.romane.download-all');
 
         Route::get('admin/suchstatistik', KompendiumSearchAnalyticsDashboard::class)

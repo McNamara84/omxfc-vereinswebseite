@@ -11,6 +11,7 @@ use Tests\TestCase;
 pest()->extend(TestCase::class)->use(RefreshDatabase::class);
 
 test('home page renders single main heading and primary sections', function (): void {
+    $this->travelTo('2026-11-01');
     $response = $this->withoutVite()->get('/');
     $response->assertOk();
     $response->assertSeeText('Willkommen im Jahr 2557');

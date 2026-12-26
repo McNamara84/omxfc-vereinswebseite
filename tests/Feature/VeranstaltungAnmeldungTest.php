@@ -17,6 +17,7 @@ use Tests\TestCase;
 pest()->extend(TestCase::class)->use(VeranstaltungAnmeldungTestFixtures::class);
 
 test('published event page is accessible via slug', function (): void {
+    $this->travelTo('2026-11-01');
     Config::set('app.testing_minimal_layout', true);
     $veranstaltung = Veranstaltung::create(['titel' => 'Jubiläumsfeier Band 700', 'slug' => 'test-event-dynamisch', 'status' => 'veroeffentlicht', 'untertitel' => 'Das nächste Community-Treffen', 'teaser' => 'Feiere mit uns Band 700.', 'datum_von' => '2026-11-14 18:00:00', 'ort_name' => 'Cinedom Köln', 'anmeldung_aktiv' => true]);
     $response = $this->withoutVite()->get(route('veranstaltungen.show', $veranstaltung->slug));
@@ -31,6 +32,7 @@ test('legacy fantreffen route redirects permanently to canonical archiv event', 
 });
 
 test('guest can register for multiple different events with same email', function (): void {
+    $this->travelTo('2026-04-01');
     Mail::fake();
     $erstesEvent = Veranstaltung::query()->where('slug', 'maddrax-fantreffen-2026')->firstOrFail();
     $zweitesEvent = Veranstaltung::query()->where('slug', 'jubilaeumsfeier-band-700')->firstOrFail();
@@ -102,6 +104,39 @@ test('current event leads to the calendar when nothing is published', function (
     $this->withoutVite()->get(route('veranstaltungen.aktuell'))->assertOk()
         ->assertSeeText('Keine offene Anmeldung')->assertSee(route('termine'))
         ->assertDontSee('id="fantreffen-form"', false);
+});
+
+test('ended highlights disappear from guest and member links without settling attendance', function (): void {
+    $this->travelTo('2026-12-26 13:00');
+    $event = Veranstaltung::where('slug', 'jubilaeumsfeier-band-700')->firstOrFail();
+    $event->update(['titel' => 'Herbsttreffen 2026', 'anmeldung_aktiv' => true, 'ist_highlight' => true]);
+    $this->get('/')->assertOk()->assertDontSee('/veranstaltungen/aktuell')->assertDontSeeText('Aktuelle Veranstaltung');
+    $this->get(route('mitglied.werden'))->assertOk()->assertDontSee('/veranstaltungen/aktuell');
+    $this->get(route('veranstaltungen.aktuell'))->assertOk()->assertSeeText('Keine offene Anmeldung');
+    $this->get(route('veranstaltungen.show', $event))->assertOk()->assertSee('Herbsttreffen 2026 – Archiv')
+        ->assertSeeText('Diese Veranstaltung ist archiviert')->assertDontSeeText('Das nächste Community-Treffen')
+        ->assertDontSee('id="fantreffen-form"', false);
+    $this->post(route('veranstaltungen.anmeldung.store', $event))->assertSessionHasErrors('error');
+    $this->actingAdmin();
+    $this->get(route('dashboard'))->assertOk()->assertDontSee('/veranstaltungen/aktuell');
+    $this->get(route('admin.veranstaltungen.index'))->assertOk()->assertSeeText('Beendet · öffentlich archiviert')
+        ->assertSeeText('Anmeldung geschlossen')->assertDontSeeText('Anmeldung aktiv');
+    expect($event->refresh()->canEditTeilnahmeBaxx())->toBeTrue();
+});
+
+test('events run until their explicit end or the end of their start day', function (): void {
+    $this->travelTo('2026-12-26 13:00');
+    $event = Veranstaltung::create(['titel' => 'Wintertreffen', 'slug' => 'wintertreffen', 'status' => 'veroeffentlicht',
+        'datum_von' => now()->subDay(), 'datum_bis' => now()->addHour(), 'anmeldung_aktiv' => true]);
+    $this->get(route('veranstaltungen.aktuell'))->assertRedirect(route('veranstaltungen.show', $event));
+    expect($event->isRegistrationOpen())->toBeTrue();
+    $this->travelTo('2026-12-26 14:00');
+    expect($event->isRegistrationOpen())->toBeFalse()->and(Veranstaltung::featuredPublic())->toBeNull();
+    $event->update(['datum_von' => now(), 'datum_bis' => null]);
+    $this->travelTo('2026-12-26 23:59:59');
+    expect(Veranstaltung::featuredPublic()->id)->toBe($event->id);
+    $this->travelTo('2026-12-27 00:00:00');
+    expect($event->isRegistrationOpen())->toBeFalse()->and(Veranstaltung::featuredPublic())->toBeNull();
 });
 
 test('registration preview uses the server fee for guests and members and hides a closed form', function (): void {

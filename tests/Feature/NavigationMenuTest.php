@@ -30,6 +30,7 @@ dataset('NavigationMenuTest.memberSidebarCases', static function (): iterable {
     }
 });
 test('guest navigation uses public sections and featured actions', function (): void {
+    $this->travelTo('2026-11-01');
     $response = $this->get(route('home'));
     $crawler = new Crawler($response->getContent());
     $featuredText = preg_replace('/\s+/u', ' ', $crawler->filter('[data-testid="nav-featured-links"]')->text());
@@ -157,7 +158,8 @@ test('navigation builder has bounded queries with fresh transactional role reads
         ->and(array_column($teamsSection['items'], 'title'))->toBe(['Challenges & Baxx', 'Belohnungen einlösen', 'Fanhörbücher (EARDRAX)', 'AG verwalten']);
     // RefreshDatabase keeps this build in a transaction: the fresh role read
     // also clears relations, so authorization must reload its team data.
-    expect(count($queries))->toBeLessThanOrEqual(6);
+    // Eine Existenzabfrage entscheidet über den Veranstaltungshinweis.
+    expect(count($queries))->toBeLessThanOrEqual(7);
 });
 test('member sidebar entries have explicit icons', function (): void {
     $member = $this->createUserWithRole(Role::Mitglied)->load('teams', 'ownedTeams');
@@ -221,6 +223,7 @@ test('public route keeps public navbar for authenticated member', function (): v
         ->and($crawler->filter('[data-testid="member-sidebar-navigation"]'))->toHaveCount(0);
 });
 test('protected route uses single member shell navigation and fixed design', function (): void {
+    $this->travelTo('2026-11-01');
     $member = $this->createUserWithRole(Role::Mitglied);
     $response = $this->actingAs($member)->get(route('dashboard'));
     $crawler = new Crawler($response->getContent());
@@ -293,9 +296,7 @@ test('member profile menu includes its visible name in the accessible name', fun
         ->and($trigger->attr('aria-label'))->toBe('Profilmenü von Ada öffnen');
 });
 test('admin users see admin menu with statistik link', function (): void {
-    $team = Team::membersTeam();
-    $user = User::factory()->create(['current_team_id' => $team->id]);
-    $team->users()->attach($user, ['role' => Role::Admin->value]);
+    $user = $this->createUserWithRole(Role::Admin);
     $response = $this->actingAs($user)->get('/dashboard');
     $response->assertSee(route('admin.statistiken.index'));
     $response->assertSee('Newsletter versenden');
@@ -338,9 +339,7 @@ test('cover ratings navigation link follows its feature flag', function (): void
     $this->actingAs($member)->get(route('dashboard'))->assertSee('data-tour-key="community-cover-ratings"', false);
 });
 test('admin users do not see hoerbuch create link in navigation menu', function (): void {
-    $team = Team::membersTeam();
-    $user = User::factory()->create(['current_team_id' => $team->id]);
-    $team->users()->attach($user, ['role' => Role::Admin->value]);
+    $user = $this->createUserWithRole(Role::Admin);
     $response = $this->actingAs($user)->get('/dashboard');
     $response->assertDontSee(route('hoerbuecher.create'));
 });
@@ -352,12 +351,14 @@ test('non admin users do not see hoerbuch create link', function (): void {
     $response->assertDontSee(route('hoerbuecher.create'));
 });
 test('authenticated users see current event link in navigation', function (): void {
+    $this->travelTo('2026-11-01');
     $user = User::factory()->withPersonalTeam()->create();
     $response = $this->actingAs($user)->get('/');
     $response->assertSee('/veranstaltungen/aktuell', false);
     $response->assertSee('Aktuelle Veranstaltung');
 });
 test('guests see current event link in navigation', function (): void {
+    $this->travelTo('2026-11-01');
     $response = $this->withoutVite()->get('/');
     $response->assertSee('/veranstaltungen/aktuell', false);
     $response->assertSee('Aktuelle Veranstaltung');

@@ -75,7 +75,7 @@ test('member map and legacy compendium purchases provide separate shortcuts', fu
 });
 
 test('after a team switch the directory and search follow the same permissions as the target routes', function (Role $clubRole, Role $groupRole, bool $canManageEvents, bool $canManagePolls): void {
-    $member = $this->createUserWithRole($clubRole);
+    $member = $this->createUserWithRole($clubRole, withTwoFactor: $groupRole === Role::Admin);
     $group = Team::factory()->create(['name' => 'AG Maddraxikon', 'personal_team' => false]);
     $group->users()->attach($member, ['role' => $groupRole->value]);
     expect($member->switchTeam($group))->toBeTrue();

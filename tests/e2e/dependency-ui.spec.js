@@ -1,11 +1,9 @@
+import { login as loginWithPassword } from './utils/login.js';
 import AxeBuilder from '@axe-core/playwright';
 import { test, expect, clickAndWaitForLivewireUpdate } from './test-support.js';
 
 const login = async (page, { waitForFeed = true, email = 'playwright-member@example.com' } = {}) => {
-    await page.goto('/login');
-    await page.getByRole('textbox', { name: 'E-Mail', exact: true }).fill(email);
-    await page.locator('input[name="password"]').fill('password');
-    await page.locator('input[name="password"]').press('Enter');
+    await loginWithPassword(page, email);
     await page.waitForURL(/\/dashboard$/);
     if (waitForFeed) {
         await expect(page.locator('[data-dashboard-activity-feed]:not([aria-busy="true"])')).toBeAttached();

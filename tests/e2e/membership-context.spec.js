@@ -1,3 +1,4 @@
+import { login as loginWithPassword } from './utils/login.js';
 import { test, expect } from './test-support.js';
 import { runArtisan } from './utils/artisan.js';
 
@@ -5,10 +6,7 @@ test('team switch preserves the distinction between active-team and club permiss
     test.setTimeout(60_000);
     await page.setViewportSize({ width: 1440, height: 1000 });
     await runArtisan(['db:seed', '--class=Database\\Seeders\\MembershipContextPlaywrightSeeder', '--force']);
-    await page.goto('/login');
-    await page.locator('input[name=email]').fill('membership-context@example.com');
-    await page.locator('input[name=password]').fill('password');
-    await page.locator('input[name=password]').press('Enter');
+    await loginWithPassword(page, 'membership-context@example.com');
     await expect(page).toHaveURL(/\/dashboard$/);
     const sidebar = page.getByTestId('member-sidebar-navigation');
     await sidebar.getByText('Vorstand', { exact: true }).click();
