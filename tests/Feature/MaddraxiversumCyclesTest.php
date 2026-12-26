@@ -14,11 +14,13 @@ use App\Services\WebsiteFeedback\MapFeedbackLink;
 use App\Support\MaddraxiversumFog;
 use Illuminate\Support\Facades\File;
 use Livewire\Livewire;
+use Tests\Support\MaddraxiversumPlacesCache;
 use Tests\TestCase;
 
 pest()->extend(TestCase::class)->use(MaddraxiversumControllerTestFixtures::class);
 
 beforeEach(function (): void {
+    MaddraxiversumPlacesCache::reuse();
     config(['app.testing_minimal_layout' => true, 'app.testing_minimal_belohnungen_admin' => true]);
 });
 

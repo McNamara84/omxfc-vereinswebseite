@@ -9,12 +9,13 @@ use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Log;
 use Mockery;
 use ReflectionClass;
+use Tests\Support\TestStoragePath;
 use Tests\TestCase;
 
 pest()->extend(TestCase::class)->use(IndexRomaneCommandTestFixtures::class);
 
 beforeEach(function (): void {
-    $this->testStoragePath = base_path('storage/testing');
+    $this->testStoragePath = TestStoragePath::forProcess();
     $this->app->useStoragePath($this->testStoragePath);
     File::ensureDirectoryExists($this->testStoragePath.'/app/private/romane/Z1');
     File::ensureDirectoryExists($this->testStoragePath.'/framework/views');

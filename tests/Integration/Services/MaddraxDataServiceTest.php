@@ -11,6 +11,7 @@ use App\Services\Maddraxikon\MaddraxikonSnapshotRepository;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\File;
 use Mockery;
+use Tests\Support\TestStoragePath;
 use Tests\TestCase;
 
 pest()->extend(TestCase::class)->use(MaddraxDataServiceTestFixtures::class);
@@ -27,7 +28,7 @@ test('an unreadable active snapshot does not silently expose stale legacy data',
 covers(MaddraxDataService::class);
 
 beforeEach(function (): void {
-    $this->testStoragePath = base_path('storage/testing');
+    $this->testStoragePath = TestStoragePath::forProcess();
     $this->app->useStoragePath($this->testStoragePath);
     File::ensureDirectoryExists($this->testStoragePath.'/app/private');
     $this->service = app(MaddraxDataService::class);

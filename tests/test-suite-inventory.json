@@ -3521,52 +3521,42 @@
     "seeders": []
   },
   {
+    "file": "tests/Feature/MaddraxiversumAtlasTest.php",
+    "runner": "php-feature",
+    "laravel": true,
+    "database": true,
+    "methods": [
+      "Dreizehn Inseln share Sveedi access and filter the Kalter Sund chart with its coordinates",
+      "Dreizehn Inseln allow feedback in six close-ups and cap open water at Z15",
+      "Parii shares Fraace access and only admits positions inside the transferred area",
+      "Parii feedback respects the original layer and the circular limit",
+      "Landán is unlocked with Britana including both plates and the three detail sheets",
+      "Landán feedback keeps the original Britana permission and layer",
+      "Bryssels is part of Beljeq and keeps its six distant destinations off the geographic grid",
+      "Bryssels feedback preserves the original permission and layer for the Atomium",
+      "Coellen uses Doyzland permissions for its catalog, section, historical ring and native tiles",
+      "Coellen feedback cannot unlock the atlas or cross layers",
+      "Züri protects every plate and detail tile with the existing Suizza purchase",
+      "Züri rechecks the approved countries and layer of each map feedback link",
+      "Millan uses the base reward, private layers and a separate, bounded XYZ pyramid",
+      "Millan feedback sticks to its verified location, reviewer and permitted map layer"
+    ],
+    "seeders": []
+  },
+  {
     "file": "tests/Feature/MaddraxiversumControllerTest.php",
     "runner": "php-feature",
     "laravel": true,
     "database": true,
     "methods": [
       "maddraxikon redirects to the existing member map",
-      "only the Maddraxiversum map omits the member breadcrumbs and keeps its page title",
-      "only members with map access can submit a valid location and suggestion",
-      "map feedback queues the anonymous suggestion with the precise map link and limits repeated submissions",
-      "map feedback reserves the last attempt before delivery and restores it on failure",
-      "partially queued map feedback succeeds and keeps its hourly slot",
-      "a map feedback link grants its recipients only the reported layer without unlocking the reward",
-      "map feedback from an authorized world view retains the layer, position and zoom",
+      "MAPDRAX omits the member breadcrumbs and keeps its page title while the member map retains breadcrumbs",
       "index shows map when user has unlocked reward",
-      "each mapped place has one marker and safe label positions at every detail zoom",
-      "the Maddraxiversum base map has a complete set of 256 pixel PNG tiles",
-      "each detail catalogue covers every zoom through 12 and references private map blocks",
-      "all six detail levels return the right 256 pixel crop under the fog",
-      "the inlet on the west coast of Sveedi stays open across the detail block boundary",
-      "open water uses the appropriate depth tile crop and the Kolay extension stays at sea",
-      "a shared Alpine tile preserves both regions and blends the transparent border",
-      "the detail layer respects the fog at the coast while the world layer blends into the base map",
-      "only admins with map access can switch off the fog and load original tiles",
-      "other roles cannot bypass the fog",
-      "journeys cover four cycles without inventing journeys for side stories",
-      "the Kratersee route follows the two coastal estimates and links the caves to the railway",
-      "fog omits unlocated novels and keeps the crossing of the date line out of the Atlantic",
-      "fog filters journeys and the novel list before sharing the catalogue",
-      "the MX 14 bunker stage crosses the shared Doyzland and Beljeq border intact",
-      "changing a journey or a fog polygon invalidates the filtered journeys and suppresses partial reports",
-      "journeys split at gaps in the fog and preserve continuous stretches across overlapping regions",
-      "fog keeps concave coasts intact across southern latitude bands",
-      "the world label catalogue follows the approved zoom ranges and Meeraka selection",
-      "labels with fog must fit completely including their margins",
-      "mountain labels use the approved scales, slope and independent summit positions",
-      "fog checks the summit dot, its offset caption and the rotated range independently",
-      "fog filters individual river anchors before selecting the first visible one",
-      "the fog catalogue is shared across authorised users without caching access decisions or world labels",
-      "changing either the labels or a fog polygon invalidates the catalogue immediately",
-      "a label may cross two adjacent revealed regions when the first covers only its anchor",
-      "a displaced place name must stay inside the fog boundary even when its anchor is visible",
-      "a strip of fog inside a label blocks it even if the centre and all four corners are clear",
-      "the fog reveals the mapped regions and covers the surrounding map at every native zoom",
       "index hides map when reward not purchased",
       "index shows effective maddraxiversum rule when reward is locked",
-      "only admins receive city markers outside the regions revealed by the fog",
+      "only club admins with map access can enable or request legacy wiki markers",
+      "wiki access follows the club admin role across a team switch and ends when the role is revoked",
+      "admins can inspect legacy wiki markers with their world access or a restricted review link",
       "get mission status returns none when no mission exists",
       "get mission status reports progression",
       "check mission status marks completed and awards points from effective rule",
@@ -3586,19 +3576,107 @@
       "the base costs 100 and countries cannot be bought ahead of it",
       "the table and fog charge the same wallet only once in any order",
       "honorary membership grants only the base and country purchases survive losing it",
+      "only honorary membership in the club grants the base while a working group is selected",
       "deactivation preserves ownership, a base refund suspends it and a country refund removes it",
       "admin prices apply to both purchase paths, stale confirmations never charge",
       "a migration and seeding preserve old purchases, country prices and manual deactivation",
-      "all 64 masks grant exactly their countries and the corresponding places",
-      "the sea excludes land and all thirteen skerries belong only to Sveedi",
-      "personal map layers do not leak through identical URLs or the admin world view",
-      "journey text and cross-border details respect the purchased end points",
-      "each country can be purchased first from the map at its own price",
-      "coast blocks are complete and corrupt coverage fails closed"
+      "each country can be purchased first from the map at its own price"
     ],
     "seeders": [
       "RewardSeeder"
     ]
+  },
+  {
+    "file": "tests/Feature/MaddraxiversumFeedbackTest.php",
+    "runner": "php-feature",
+    "laravel": true,
+    "database": true,
+    "methods": [
+      "only members with map access can submit a valid location and suggestion",
+      "map feedback queues the anonymous suggestion with the precise map link and limits repeated submissions",
+      "map feedback reserves the last attempt before delivery and restores it on failure",
+      "partially queued map feedback succeeds and keeps its hourly slot",
+      "a map feedback link grants its recipients only the reported layer without unlocking the reward",
+      "a report preserves the countries unlocked by the sender on every layer independently of recipient purchases",
+      "legacy feedback links show the starter map and invalid country lists are refused",
+      "map feedback from an authorized world view retains the layer, position and zoom"
+    ],
+    "seeders": []
+  },
+  {
+    "file": "tests/Feature/MaddraxiversumJourneysTest.php",
+    "runner": "php-feature",
+    "laravel": true,
+    "database": true,
+    "methods": [
+      "journeys cover four cycles without inventing journeys for side stories",
+      "the Kratersee route follows the two coastal estimates and links the caves to the railway",
+      "fog omits unlocated novels and keeps the crossing of the date line out of the Atlantic",
+      "fog filters journeys and the novel list before sharing the catalogue",
+      "the MX 14 bunker stage crosses the shared Doyzland and Beljeq border intact",
+      "the shared MX 16 ride skirts the North Sea inlets and meets the walk to the Euro Tunnel at Caalaj",
+      "the MX 20 slave caravan stays on land past the coastal cave all the way to Plymeth",
+      "changing a journey or a fog polygon invalidates the filtered journeys and suppresses partial reports",
+      "journeys split at gaps in the fog and preserve continuous stretches across overlapping regions"
+    ],
+    "seeders": []
+  },
+  {
+    "file": "tests/Feature/MaddraxiversumLabelsTest.php",
+    "runner": "php-feature",
+    "laravel": true,
+    "database": true,
+    "methods": [
+      "each mapped place has one marker and safe label positions at every detail zoom",
+      "the world label catalogue follows the approved zoom ranges and Meeraka selection",
+      "the Midaa-See label keeps a local zoom target at each Z8 position with and without fog",
+      "labels with fog must fit completely including their margins",
+      "mountain labels use the approved scales, slope and independent summit positions",
+      "fog checks the summit dot, its offset caption and the rotated range independently",
+      "fog filters individual river anchors before selecting the first visible one",
+      "the fog catalogue is shared across authorised users without caching access decisions or world labels",
+      "changing either the labels or a fog polygon invalidates the catalogue immediately",
+      "a label may cross two adjacent revealed regions when the first covers only its anchor",
+      "a displaced place name must stay inside the fog boundary even when its anchor is visible",
+      "a strip of fog inside a label blocks it even if the centre and all four corners are clear"
+    ],
+    "seeders": []
+  },
+  {
+    "file": "tests/Feature/MaddraxiversumLayersTest.php",
+    "runner": "php-feature",
+    "laravel": true,
+    "database": true,
+    "methods": [
+      "personal map layers do not leak through identical URLs or the admin world view",
+      "Sylt and the MX 9 leg respect Doyzland and Suizza independently",
+      "both Sveedi cards mention Beelinn only with Doyzland unlocked",
+      "journey text and cross-border details respect the purchased end points"
+    ],
+    "seeders": []
+  },
+  {
+    "file": "tests/Feature/MaddraxiversumMasksTest.php",
+    "runner": "php-feature",
+    "laravel": true,
+    "database": true,
+    "methods": [
+      "all masks grant exactly their countries and the corresponding places"
+    ],
+    "seeders": []
+  },
+  {
+    "file": "tests/Feature/MaddraxiversumMeerakaTest.php",
+    "runner": "php-feature",
+    "laravel": true,
+    "database": true,
+    "methods": [
+      "New York unlocks Nuu’ork, both falls and MX 25–26 while the Kanda bank stays hidden",
+      "Sylvaania unlocks twelve places, its terrain and MX 27 without the neighbouring states",
+      "New Jersey costs 10 Baxx independently of New York and the free Alanta-See",
+      "the New Jersey shoreline and New York enclaves remain separate in the bay"
+    ],
+    "seeders": []
   },
   {
     "file": "tests/Feature/MaddraxiversumMissionTest.php",
@@ -3608,6 +3686,59 @@
     "methods": [
       "start mission creates record",
       "check mission status completes and rewards points"
+    ],
+    "seeders": []
+  },
+  {
+    "file": "tests/Feature/MaddraxiversumSeasTest.php",
+    "runner": "php-feature",
+    "laravel": true,
+    "database": true,
+    "methods": [
+      "the Nordmeer includes the island settlements and Torkur without a separate purchase",
+      "the Pazifa-See opens with the map and keeps the adjacent countries private",
+      "the remaining seas open with the map but do not grant access to neighbouring countries",
+      "the polar overview requires base access even after an authorized request",
+      "the Midaa-See and the Southern Ocean share base access and keep mainland sites private",
+      "the fog follows the Caspian shore and the Antarctic bed across the old raster edges",
+      "the sea excludes the thirteen islands and the separate rock belonging to Sveedi",
+      "coast blocks are complete and corrupt coverage fails closed"
+    ],
+    "seeders": []
+  },
+  {
+    "file": "tests/Feature/MaddraxiversumTilesTest.php",
+    "runner": "php-feature",
+    "laravel": true,
+    "database": true,
+    "methods": [
+      "the Maddraxiversum base map has a complete set of 256 pixel PNG tiles",
+      "each detail catalogue covers every zoom through 12 and references private map blocks",
+      "low zoom tiles reuse the rendered PNG only after authorization and for matching source, coordinates and fog",
+      "all six detail levels return the right 256 pixel crop under the fog",
+      "Nordmeer terrain and fog stay aligned across overview zooms",
+      "Doggarland remains above the Nordmeer depth map where the two seas overlap",
+      "the inlet on the west coast of Sveedi stays open across the detail block boundary",
+      "open water uses the appropriate depth tile crop and the Kolay extension stays at sea",
+      "a shared Alpine tile preserves both regions and blends the transparent border",
+      "the Midmeer fills the transition from the Ittalya detail layer to open water",
+      "only admins with map access can switch off the fog and load original tiles",
+      "other roles cannot bypass the fog",
+      "fog keeps concave coasts intact across southern latitude bands",
+      "the fog reveals the mapped regions and covers the surrounding map at every native zoom"
+    ],
+    "seeders": []
+  },
+  {
+    "file": "tests/Feature/MaddraxiversumWaashtonTest.php",
+    "runner": "php-feature",
+    "laravel": true,
+    "database": true,
+    "methods": [
+      "Thul’Izela unlocks the three island sites and the local stages of MX 28 together",
+      "the Potomac, Waashton and the selected west bank sites require the separate 50 Baxx purchase",
+      "Waashton plan access follows the reviewed map and the active layer",
+      "the Waashton city plan has a closed navigation graph and registered images for all eleven views"
     ],
     "seeders": []
   },

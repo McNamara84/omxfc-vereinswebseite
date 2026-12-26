@@ -1227,9 +1227,9 @@ Gate prüft die tatsächlich geladene Version und den aktiven Coverage-Modus.
 Der Treiber wird ausschließlich in CI und im Docker-Target `test-coverage`
 geladen. Produktions-, Entwicklungs- und Browserimages enthalten ihn nicht.
 Die Test-Speichergrenze beträgt für die inzwischen knapp 4.900 Fälle 1 GiB;
-CI erfasst die PHP-Coverage weiterhin mit zwei getrennten Prozessen.
-Das Coverage-Zeitbudget beträgt wegen des langsameren temporären Treibers
-60 Minuten pro Testprozess; der reguläre Lauf ohne Coverage behält 30 Minuten.
+CI erfasst die PHP-Coverage in zwei Shards mit je einem Pest-Prozess pro
+Prozessorkern. Das Coverage-Zeitbudget beträgt wegen des langsameren temporären
+Treibers 60 Minuten pro Shard; der reguläre Lauf ohne Coverage behält 30 Minuten.
 Der lokale Abnahmevergleich verteilt denselben vollständigen Testbestand auf acht
 kleinere Gruppen. Fehler, fehlende Tests und Coverage-Verluste bleiben blockierend.
 [Xdebug-Releases und PHP-Unterstützung](https://xdebug.org/download).

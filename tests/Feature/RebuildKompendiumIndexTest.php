@@ -11,12 +11,13 @@ use App\Services\KompendiumSearchService;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Storage;
 use Mockery;
+use Tests\Support\TestStoragePath;
 use Tests\TestCase;
 
 pest()->extend(TestCase::class)->use(RebuildKompendiumIndexTestFixtures::class);
 
 beforeEach(function (): void {
-    $this->testStoragePath = base_path('storage/testing');
+    $this->testStoragePath = TestStoragePath::forProcess();
     $this->app->useStoragePath($this->testStoragePath);
     File::ensureDirectoryExists($this->testStoragePath.'/app/private/romane/maddrax');
     File::ensureDirectoryExists($this->testStoragePath.'/framework/views');

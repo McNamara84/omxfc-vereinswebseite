@@ -115,7 +115,7 @@ Der Cache-Schlüssel berücksichtigt den Inhalt von `labels.json`, die freigesch
 
 3. `lat` und `lon` sind geografische Breite und Länge des Schriftmittelpunkts in Dezimalgrad. Westen und Süden haben negative Vorzeichen. Der Anker darf je nach Maßstab variieren. Er beansprucht keine politische Grenzgenauigkeit. `size` bezeichnet den Schriftgrad, `spacing` die Laufweite. `width` ist die gemessene Breite der vollständigen Zeile einschließlich Laufweite und ohne Reserve. Breitere Ersatzschriften werden horizontal eingepasst.
 4. Den Eintrag bei ein- und ausgeschaltetem Nebel am Desktop und auf einem schmalen Bildschirm prüfen. Bei Platzmangel einen besser geeigneten Anker wählen oder die erste Zoomstufe erhöhen. Die Nebelmaske bleibt davon unabhängig.
-5. Bei Änderungen an Namen, Freigaben oder Prioritäten die Tests in [Pest](../../tests/Feature/MaddraxiversumControllerTest.php), [Vitest](../../tests/Vitest/maddraxiversum-labels.test.js) und [Playwright](../../tests/e2e/feature-lifecycle.spec.js) prüfen und bei Bedarf anpassen.
+5. Bei Änderungen an Namen, Freigaben oder Prioritäten die Tests in [Pest](../../tests/Feature/MaddraxiversumLabelsTest.php), [Vitest](../../tests/Vitest/maddraxiversum-labels.test.js) und [Playwright](../../tests/e2e/feature-lifecycle.spec.js) prüfen und bei Bedarf anpassen.
 
 ## Belege im Maddraxikon
 
