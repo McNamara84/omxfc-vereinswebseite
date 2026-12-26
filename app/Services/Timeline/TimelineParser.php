@@ -12,7 +12,7 @@ final class TimelineParser
 
     public const int END = 2557;
 
-    public const int IMPORT_END = 2012;
+    public const int IMPORT_END = 2516;
 
     public const array MONTHS = [1 => 'Januar', 'Februar', 'März', 'April', 'Mai', 'Juni',
         'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'];
@@ -28,6 +28,7 @@ final class TimelineParser
         $annual = preg_match('/^\d{4}$/D', $title) === 1;
         $article = ($annual || preg_match('/^\d+\. Jahrhundert$/', $title)) ? $this->date($title) : null;
         $date = $base = $article;
+        $monthHeading = null;
         $world = null;
         $events = [];
 
@@ -35,18 +36,18 @@ final class TimelineParser
             $line = trim($line);
             if (preg_match('/^==\s*([^=]+?)\s*==$/u', $line, $match)) {
                 $heading = $match[1];
+                $monthHeading = null;
                 if ($heading === 'Quellen') {
                     $date = $base = null;
                 } elseif ($annual && $article !== null) {
-                    if (! in_array($heading, [...self::MONTHS, 'Frühjahr', 'Frühling', 'Sommer', 'Frühherbst', 'Herbst', 'Winter'], true)) {
-                        throw new UnexpectedValueException("Unbekannter Zeitabschnitt in {$title}: {$heading}.");
-                    }
-                    $date = $this->section($heading, $article);
-                } elseif ($article !== null && preg_match('/^(Anfang|Mitte|Ende)(?: (\d+)\. Jht\.)?$/u', $heading, $part)) {
+                    $base = $article;
+                    $monthHeading = in_array($heading, self::MONTHS, true) ? $heading : null;
+                    $date = $this->annualSection($heading, $article);
+                } elseif ($article !== null && preg_match('/^(Anfang|Beginn|Mitte|Ende)(?: (?:des )?(?:(\d+)\. )?(?:Jht\.|Jahrhunderts?))?$/u', $heading, $part)) {
                     if (isset($part[2]) && (int) $part[2] !== $article['century']) {
                         throw new UnexpectedValueException("Falsches Jahrhundert in {$title}.");
                     }
-                    $date = $base = $this->section($part[1], $article);
+                    $date = $base = $this->section($part[1] === 'Beginn' ? 'Anfang' : $part[1], $article);
                 } else {
                     $date = $base = $this->date($heading);
                 }
@@ -54,7 +55,11 @@ final class TimelineParser
                 continue;
             }
             if (preg_match('/^=== (.+) ===$/u', $line, $match) && $base !== null) {
-                $date = $this->section(trim($match[1]), $base);
+                $section = trim($match[1]);
+                if ($monthHeading !== null && in_array($section, ['Anfang', 'Mitte', 'Ende'], true)) {
+                    $section .= ' '.$monthHeading;
+                }
+                $date = $this->section($section, $base, $world);
 
                 continue;
             }
@@ -72,7 +77,7 @@ final class TimelineParser
 
                 continue;
             }
-            if (preg_match('/^\|Alternative Handlung\s*=\s*\[\[([^]]+)]](?:\s*-\s*(.+))?$/u', $line, $match)) {
+            if (preg_match('/^\|Alternative Handlung\s*=\s*(\[\[[^]]+]])(?:\s*-\s*(.+))?$/u', $line, $match)) {
                 $world = $this->plain($match[1]);
                 if (! isset($match[2])) {
                     continue;
@@ -86,22 +91,22 @@ final class TimelineParser
                 throw new UnexpectedValueException("Unklare zeitliche Zuordnung in {$title}.");
             }
 
-            $position = $date['year'] ?? $date['century'] * 100;
+            $position = $date['year'] ?? $date['sortYear'] ?? $date['century'] * 100;
             if ($position >= self::START && $position <= self::IMPORT_END) {
                 preg_match_all('/\[\[Quelle:[^]|]+\|([^]]+)]]/u', $line, $matches);
                 $sources = array_values(array_unique(array_map($this->plain(...), $matches[1])));
-                // Some annual lists cite only the article itself. Never borrow the next item's issue.
-                if ($annual && $sources === [] && ! str_contains($line, '<small') && ! str_contains($line, 'Quelle:')) {
+                // Some calendar lists cite only the article itself. Never borrow the next item's issue.
+                if (($annual || ($article['century'] ?? 0) >= 21) && $sources === [] && ! str_contains($line, '<small') && ! str_contains($line, 'Quelle:')) {
                     $sources = ['Maddraxikon'];
                 }
                 $body = $this->plain((string) preg_replace('~<small>.*?</small>|<ref>.*?</ref>~u', '', rtrim(substr($line, 2), '}')));
                 $when = $date;
                 if ($base !== null && preg_match('/^(\d{1,2}\. \p{L}+): (.+)$/u', $body, $prefix)) {
-                    $when = $this->section($prefix[1], $base);
+                    $when = $this->section($prefix[1], $base, $world);
                     $body = $prefix[2];
                 } elseif ($annual && $base !== null && $date['day'] === null
                     && preg_match('/^Am (\d{1,2}\. (?:'.implode('|', self::MONTHS).')) (?!\d{4}\b)/u', $body, $prefix)) {
-                    $when = $this->section($prefix[1], $base);
+                    $when = $this->section($prefix[1], $base, $world);
                 }
                 $id = substr(hash('sha256', $page."\n".$world."\n".$body), 0, 20);
                 if ($sources === [] || $body === '' || preg_match('/\[\[|{{|}}|]]/u', $body) || isset($events[$id])) {
@@ -122,6 +127,26 @@ final class TimelineParser
         }
 
         return $events;
+    }
+
+    /** @param array<string,mixed> $article
+     * @return array<string,mixed>
+     */
+    private function annualSection(string $heading, array $article): array
+    {
+        $year = $article['label'];
+        if ($heading === 'ca. '.$year) {
+            return $this->date($heading);
+        }
+        $period = (string) preg_replace('/^(Anfang|Mitte|Ende) '.$year.'$/u', '$1', $heading);
+        $seasons = ['Frühjahr', 'Frühling', 'Frühsommer', 'Sommer', 'Spätsommer', 'Frühherbst', 'Herbst',
+            'Spätherbst', 'Winteranfang', 'Winter', 'Ausgang des Winters'];
+        $relative = preg_match('/^(Anfang|Mitte|Ende)(?: (?:'.implode('|', self::MONTHS).'))?$/u', $period);
+        if (! $relative && ! in_array($period, $seasons, true) && ! in_array($period, self::MONTHS, true)) {
+            throw new UnexpectedValueException("Unbekannter Zeitabschnitt in {$year}: {$heading}.");
+        }
+
+        return $this->section($period, $article);
     }
 
     /** @return array<string,mixed> */
@@ -166,16 +191,21 @@ final class TimelineParser
     /** @param array<string,mixed> $base
      * @return array<string,mixed>
      */
-    private function section(string $section, array $base): array
+    private function section(string $section, array $base, ?string $world = null): array
     {
         $base['section'] = $section;
+        if ($base['year'] === null && $base['century'] > 0 && $section === 'Anfang' && $base['century'] * 100 > self::IMPORT_END) {
+            $base['sortYear'] = $base['century'] * 100 - 99;
+        }
         if ($base['year'] === null && in_array($section, ['Mitte', 'Ende'], true)) {
             $base['sortYear'] = $base['century'] * 100 - ($section === 'Mitte' ? 50 : 0);
         }
         if (preg_match('/^(\d{1,2})\. (\p{L}+)$/u', $section, $match) && preg_match('/^\d+(?: v\. Chr\.)?$/', $base['label'])) {
             $month = array_search($match[2], self::MONTHS, true);
             $day = (int) $match[1];
-            if ($month === false || ! checkdate($month, $day, abs($base['year']))) {
+            // MX 321 explicitly dates the cemetery encounter to 30 February after the calendar reform.
+            $reformed = $world === 'Vierter-Weltkrieg-Welt' && $base['year'] >= 2017 && $month === 2 && in_array($day, [29, 30], true);
+            if ($month === false || (! $reformed && ! checkdate($month, $day, abs($base['year'])))) {
                 throw new UnexpectedValueException("Ungültiges Tagesdatum: {$section}.");
             }
             $base['month'] = $month;

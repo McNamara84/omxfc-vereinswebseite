@@ -13,7 +13,7 @@ final class SyncTimeline extends Command
     protected $signature = 'zeitleiste:sync {--dry-run : Nur prüfen} {--retry : Abgelehnte Fassung erneut vorlegen}';
 
     #[\Override]
-    protected $description = 'Zeitartikel bis einschließlich 2012 zur Freigabe durch die AG Maddraxikon importieren';
+    protected $description = 'Zeitartikel bis einschließlich '.TimelineParser::IMPORT_END.' zur Freigabe durch die AG Maddraxikon importieren';
 
     public function handle(TimelineEditions $editions, MaddraxikonApiClient $client, TimelineParser $parser): int
     {

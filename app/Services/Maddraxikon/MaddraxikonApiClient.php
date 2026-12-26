@@ -25,7 +25,7 @@ class MaddraxikonApiClient
     public function timelineArticles(array $titles): array
     {
         $articles = [];
-        foreach (array_chunk($titles, 8) as $batch) {
+        foreach (array_chunk($titles, 18) as $batch) {
             $result = $this->request([
                 'action' => 'query', 'prop' => 'revisions', 'titles' => implode('|', $batch),
                 'rvprop' => 'ids|content', 'rvslots' => 'main',

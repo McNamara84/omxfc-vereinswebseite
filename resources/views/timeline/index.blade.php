@@ -101,7 +101,7 @@
                 </div>
             @endif
             <div class="zt-footnote">
-                <span><b>//</b> Zeitabstände verkürzt · Stand bis {{ $includes2012 ? '2012' : 'zum 10. Jahrhundert' }}</span>
+                <span><b>//</b> Zeitabstände verkürzt · Stand bis {{ $throughYear ?? 'zum 10. Jahrhundert' }}</span>
                 <a target="_blank" rel="noopener" href="https://de.maddraxikon.com/index.php?title=Maddraxikon:Jahreskalender">Maddraxikon ↗</a>
             </div>
         </div>
@@ -118,8 +118,11 @@
             @foreach([-3500000000 => 'Vorzeit', -3114 => 'Atlassa', 539 => 'Camlann', 901 => '10. Jahrhundert'] as $target => $label)
                 <a class="zt-btn" href="{{ $entry(['stufe' => $target === 901 ? 'jahrhundert' : 'jahr', 'jahr' => $target]) }}" wire:navigate>{{ $label }}</a>
             @endforeach
-            @if($includes2012)
+            @if($throughYear >= 2012)
                 <a class="zt-btn" href="{{ $entry(['stufe' => 'jahr', 'jahr' => 2012, 'auswahl' => $impact]) }}{{ $impact ? '#karte-'.$impact : '' }}" wire:navigate>{{ $impact ? 'Einschlag · 2012' : '2012' }}</a>
+            @endif
+            @if($throughYear >= 2516)
+                <a class="zt-btn" href="{{ $entry(['stufe' => 'jahr', 'jahr' => 2516, 'auswahl' => $landing]) }}{{ $landing ? '#karte-'.$landing : '' }}" wire:navigate>{{ $landing ? 'Matt · 2516' : '2516' }}</a>
             @endif
             <a class="zt-btn" href="{{ $entry(['stufe' => 'jahr', 'jahr' => 2557]) }}" wire:navigate>2557</a>
             @if($query === '')

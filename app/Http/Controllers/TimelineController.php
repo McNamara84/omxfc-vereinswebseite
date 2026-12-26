@@ -7,6 +7,7 @@ use App\Services\RewardService;
 use App\Services\Timeline\TimelineAccess;
 use App\Services\Timeline\TimelineEditions;
 use App\Services\Timeline\TimelineExpansion2012;
+use App\Services\Timeline\TimelineExpansion2516;
 use App\Services\Timeline\TimelineParser;
 use App\Services\Timeline\TimelineWindow;
 use Illuminate\Http\RedirectResponse;
@@ -33,7 +34,7 @@ final class TimelineController extends Controller
 
         return view('timeline.preview', [
             'teasers' => $teasers, 'price' => $this->reward()->cost_baxx,
-            'includes2012' => in_array('2012', array_column($snapshot['pages'], 'title'), true),
+            'throughYear' => $this->throughYear($snapshot['pages']),
         ]);
     }
 
@@ -70,8 +71,9 @@ final class TimelineController extends Controller
         $snapshot = $this->editions->snapshot($draft ? 'pending' : 'published');
         abort_if($snapshot['events'] === [], 404);
         $data += $window->build($snapshot['events'], $validator->validated());
-        $data['includes2012'] = in_array('2012', array_column($snapshot['pages'], 'title'), true);
+        $data['throughYear'] = $this->throughYear($snapshot['pages']);
         $data['impact'] = isset($snapshot['events'][TimelineExpansion2012::IMPACT]) ? TimelineExpansion2012::IMPACT : null;
+        $data['landing'] = isset($snapshot['events'][TimelineExpansion2516::LANDING]) ? TimelineExpansion2516::LANDING : null;
         if ($data['event'] !== null) {
             $data['source'] = $snapshot['pages'][$data['event']['page']];
         }
@@ -134,6 +136,14 @@ final class TimelineController extends Controller
         return to_route('verwaltung.zeitleiste', $request->query())->with('timeline', match ($input['action']) {
             'publish' => 'Die Zeitleiste ist veröffentlicht.', 'reject' => 'Entwurf abgelehnt.', 'edit' => 'Änderungen gespeichert.',
         });
+    }
+
+    /** @param array<int,array{title:string,revision:int}> $pages */
+    private function throughYear(array $pages): ?int
+    {
+        $years = array_filter(array_column($pages, 'title'), ctype_digit(...));
+
+        return $years === [] ? null : (int) max($years);
     }
 
     private function privateView(string $view, array $data): Response

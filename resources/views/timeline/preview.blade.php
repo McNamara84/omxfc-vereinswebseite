@@ -3,7 +3,7 @@
         <div class="zt-box">
             <p class="zt-kicker">Lesen &amp; Entdecken · Vorschau</p>
             <h1>Zeitleiste</h1>
-            <p>Wie kam das Leben auf den Mars? Was geschah in der Antarktis? Entdecke die Geschichte des Maddraxiversums{{ $includes2012 ? ' von der Vorzeit bis 2012' : '' }}, alternative Welten und die passenden Hefte.</p>
+            <p>Wie kam das Leben auf den Mars? Was geschah in der Antarktis? Entdecke die Geschichte des Maddraxiversums{{ $throughYear ? ' von der Vorzeit bis '.$throughYear : '' }}, alternative Welten und die passenden Hefte.</p>
             @if($teasers)
                 <div class="zt-examples">
                     @foreach($teasers as $item)
