@@ -6,9 +6,9 @@
             @if($errors->any())<p role="alert">{{ $errors->first() }}</p>@endif
             @if(!$ready)
                 <h2>Die erste Ausgabe ist in Prüfung</h2>
-                <p>Sobald die AG Maddraxikon die Einträge bis zum 10. Jahrhundert freigegeben hat, kannst du die Zeitleiste hier öffnen.</p>
+                <p>Sobald die AG Maddraxikon die erste Ausgabe freigegeben hat, kannst du die Zeitleiste hier öffnen.</p>
             @elseif(!$unlocked)
-                <h2>Von der Vorzeit bis zum 10. Jahrhundert</h2>
+                <h2>Die Geschichte des Maddraxiversums</h2>
                 <p>Erkunde vier Zoomstufen, springe zu einem Jahr oder suche nach Figuren, Orten und Heften. Du erhältst die gesamte Zeitleiste inklusive aller späteren Ergänzungen.</p>
                 @if(!$reward->is_active)
                     <p>Neue Freischaltungen sind momentan pausiert.</p>

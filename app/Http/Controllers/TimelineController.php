@@ -6,6 +6,7 @@ use App\Models\Reward;
 use App\Services\RewardService;
 use App\Services\Timeline\TimelineAccess;
 use App\Services\Timeline\TimelineEditions;
+use App\Services\Timeline\TimelineExpansion2012;
 use App\Services\Timeline\TimelineParser;
 use App\Services\Timeline\TimelineWindow;
 use Illuminate\Http\RedirectResponse;
@@ -30,7 +31,10 @@ final class TimelineController extends Controller
             }
         }
 
-        return view('timeline.preview', ['teasers' => $teasers, 'price' => $this->reward()->cost_baxx]);
+        return view('timeline.preview', [
+            'teasers' => $teasers, 'price' => $this->reward()->cost_baxx,
+            'includes2012' => in_array('2012', array_column($snapshot['pages'], 'title'), true),
+        ]);
     }
 
     public function index(Request $request, TimelineWindow $window): Response|RedirectResponse
@@ -66,6 +70,8 @@ final class TimelineController extends Controller
         $snapshot = $this->editions->snapshot($draft ? 'pending' : 'published');
         abort_if($snapshot['events'] === [], 404);
         $data += $window->build($snapshot['events'], $validator->validated());
+        $data['includes2012'] = in_array('2012', array_column($snapshot['pages'], 'title'), true);
+        $data['impact'] = isset($snapshot['events'][TimelineExpansion2012::IMPACT]) ? TimelineExpansion2012::IMPACT : null;
         if ($data['event'] !== null) {
             $data['source'] = $snapshot['pages'][$data['event']['page']];
         }
@@ -99,12 +105,17 @@ final class TimelineController extends Controller
         $removed = array_diff_key($current['events'], $draft['events']);
         $gaps = array_diff($this->editions->titles(), array_column($draft['pages'], 'title'));
         $changes = array_filter($draft['events'], fn ($event, $id) => ($current['events'][$id] ?? null) !== $event, ARRAY_FILTER_USE_BOTH);
-        $events = $request->boolean('changes') ? $changes : $draft['events'];
+        $withoutIssue = array_filter($draft['events'], fn ($event) => $event['sources'] === ['Maddraxikon']);
+        $events = match (true) {
+            $request->boolean('ohne_heft') => $withoutIssue,
+            $request->boolean('changes') => $changes,
+            default => $draft['events'],
+        };
         $page = max(1, min($request->integer('page', 1), (int) ceil(count($events) / 20)));
         $rows = array_slice($events, ($page - 1) * 20, 20, true);
         $lastPage = (int) ceil(count($events) / 20);
 
-        return $this->privateView('timeline.review', compact('edition', 'draft', 'rows', 'removed', 'current', 'changes', 'page', 'lastPage', 'gaps'));
+        return $this->privateView('timeline.review', compact('edition', 'draft', 'rows', 'removed', 'current', 'changes', 'page', 'lastPage', 'gaps', 'withoutIssue'));
     }
 
     public function decide(Request $request): RedirectResponse
