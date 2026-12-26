@@ -280,6 +280,8 @@ test('successful workflow validates services with dependencies and releases main
         assert.equal(recorded.some(args => args.includes('config') && args.includes('--images')), false);
         const health = recorded.findIndex(args => args.includes('wget'));
         const up = recorded.findIndex(args => args.join(' ').includes('php artisan up'));
+        const sitemap = recorded.findIndex(args => args.includes('sitemap:generate') && args.includes('--expected-url=https://maddrax-fanclub.de'));
+        assert.ok(sitemap >= 0 && sitemap < up);
         assert.ok(health >= 0 && up > health);
         assert.ok(recorded[health].includes('http://127.0.0.1/up'));
     } finally { fs.rmSync(root, { recursive: true }); }
@@ -565,6 +567,7 @@ test('test instance deployments use their own containers, public host and rollba
         const recorded = calls(root);
         const containers = recorded.filter(args => args[0] === 'exec' || args[0] === 'inspect').map(args => args[1]);
         assert.ok(containers.includes('maddrax-test-app') && containers.includes('maddrax-test-nginx'));
+        assert.ok(recorded.some(args => args.includes('sitemap:generate') && args.includes('--expected-url=https://test.maddrax-fanclub.de')));
         assert.ok(recorded.every(args => !args.includes('maddrax-app') && !args.includes('maddrax-nginx')));
         const tags = recorded.filter(args => args[0] === 'image' && args[1] === 'tag').map(args => args[3]);
         assert.equal(tags.length, 6);

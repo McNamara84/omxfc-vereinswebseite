@@ -18,9 +18,11 @@
         </x-ui.page-header>
 
         {{-- Flash Messages --}}
-        @error('password')
-            <x-alert icon="o-exclamation-triangle" class="alert-error mb-4" role="alert">{{ $message }}</x-alert>
-        @enderror
+        @if ($errors->has('password') || request()->query('export') === 'passwort')
+            <x-alert icon="o-exclamation-triangle" class="alert-error mb-4" role="alert">
+                {{ $errors->first('password') ?: 'Das eingegebene Passwort ist falsch.' }}
+            </x-alert>
+        @endif
         @if (session('success'))
             <x-alert icon="o-check-circle" class="alert-success mb-4" dismissible>
                 {{ session('success') }}

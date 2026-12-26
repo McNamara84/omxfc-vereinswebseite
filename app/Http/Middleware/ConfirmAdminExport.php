@@ -5,6 +5,7 @@ namespace App\Http\Middleware;
 use Closure;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Validation\ValidationException;
 use Symfony\Component\HttpFoundation\BinaryFileResponse;
 use Symfony\Component\HttpFoundation\Response;
 
@@ -24,7 +25,18 @@ class ConfirmAdminExport
                 'password.required' => 'Bitte gib dein aktuelles Passwort ein.',
                 'password.current_password' => 'Das eingegebene Passwort ist falsch.',
             ]);
+        } catch (ValidationException $exception) {
+            Log::warning('Admin-Export abgelehnt oder fehlgeschlagen.', $context);
 
+            // Parallele Livewire-Aktualisierungen können die Flash-Meldung vor dem Redirect verbrauchen.
+            if ($request->routeIs('kompendium.admin.romane.download-all') && ! $request->expectsJson()) {
+                $exception->redirectTo(route('kompendium.admin', ['export' => 'passwort']));
+            }
+
+            throw $exception;
+        }
+
+        try {
             $response = $next($request);
         } finally {
             if (($response ?? null) instanceof BinaryFileResponse) {

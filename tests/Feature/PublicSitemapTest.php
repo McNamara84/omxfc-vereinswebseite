@@ -16,7 +16,8 @@ test('the sitemap is generated for APP_URL and only includes canonical public pa
     $public = Team::factory()->create(['name' => 'AG Test', 'personal_team' => false, 'email' => 'test@example.org']);
     $event = Veranstaltung::create(['status' => 'entwurf', 'slug' => 'vorschau', 'titel' => 'Vorschau']);
 
-    $this->artisan('sitemap:generate')->assertSuccessful();
+    $this->artisan('sitemap:generate', ['--expected-url' => 'https://test.maddrax-fanclub.de'])->assertFailed();
+    $this->artisan('sitemap:generate', ['--expected-url' => 'https://maddrax-fanclub.de'])->assertSuccessful();
     $response = $this->get('/sitemap.xml')->assertOk()->assertHeader('Content-Type', 'application/xml; charset=UTF-8')
         ->assertDontSee('localhost')->assertDontSee('/dashboard')->assertDontSee('/hoerbuecher')
         ->assertDontSee('/veranstaltungen/aktuell')->assertDontSee('/veranstaltungen/vorschau');

@@ -330,7 +330,7 @@ jobs:
             docker exec "$APP_CONTAINER" php artisan config:cache
             docker exec "$APP_CONTAINER" php artisan route:cache
             docker exec "$APP_CONTAINER" php artisan view:cache
-            docker exec "$APP_CONTAINER" php artisan sitemap:generate
+            docker exec "$APP_CONTAINER" php artisan sitemap:generate --expected-url="https://$OMXFC_PUBLIC_HOST"
             
             # Kompendium-Index wiederherstellen falls nötig
             echo "Checking Kompendium search index..."
@@ -390,13 +390,6 @@ jobs:
               exit 1
             fi
             
-            echo "=== Verifying public sitemap through nginx ==="
-            sitemap=$(docker exec "$NGINX_CONTAINER" wget -qO- --header="Host: $OMXFC_PUBLIC_HOST" http://127.0.0.1/sitemap.xml)
-            if ! printf '%s\n' "$sitemap" | grep -Fq "<loc>https://$OMXFC_PUBLIC_HOST/impressum</loc>"; then
-              echo "Sitemap for $OMXFC_PUBLIC_HOST is missing or uses the wrong APP_URL"
-              exit 1
-            fi
-
             echo "=== Verifying Livewire assets ==="
             if docker exec "$APP_CONTAINER" test -f /var/www/html/public/vendor/livewire/livewire.js; then
               echo "✅ Livewire assets: FOUND"

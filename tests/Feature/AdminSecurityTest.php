@@ -50,7 +50,10 @@ test('both bulk exports reject links, missing two factor and stale credentials',
     $admin = $this->actingAdmin();
     $this->get($url)->assertStatus(405);
     $this->withSession(['auth.password_confirmed_at' => time()])->post($url)->assertSessionHasErrors('password');
-    $this->post($url, ['password' => 'not-the-password'])->assertSessionHasErrors('password');
+    $failure = $this->post($url, ['password' => 'not-the-password'])->assertSessionHasErrors('password');
+    if ($route === 'kompendium.admin.romane.download-all') {
+        $failure->assertRedirect(route('kompendium.admin', ['export' => 'passwort']));
+    }
     Log::shouldHaveReceived('warning')->twice()->withArgs(fn ($message, $context) => $message === 'Admin-Export abgelehnt oder fehlgeschlagen.' && $context['user_id'] === $admin->id
         && $context['route'] === $route && ! array_key_exists('password', $context));
 

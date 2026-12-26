@@ -48,9 +48,9 @@ trait MaddraxiversumControllerTestFixtures
         }
     }
 
-    private function unlockedMapMember(?array $countries = null, array $cycles = []): User
+    private function unlockedMapMember(?array $countries = null, array $cycles = [], bool $withTwoFactor = false): User
     {
-        $user = $this->actingMember('Ehrenmitglied');
+        $user = $this->createUserWithRole('Ehrenmitglied', $withTwoFactor);
         $this->grantJourneyCycles($user, $cycles);
         foreach ($countries ?? array_keys(MaddraxiversumAccess::COUNTRIES) as $country) {
             $reward = Reward::where('slug', MaddraxiversumAccess::slug($country))->sole();
