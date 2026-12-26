@@ -213,6 +213,11 @@ export function mountCountryOffers(root, map, signal, fog, refresh = refreshMap)
         }
     }
 
+    root.addEventListener('countryrequest', event => {
+        if (dialog.open || pending || !fog) return;
+        const offer = offers.find(item => item.country === event.detail);
+        if (offer) open([offer]);
+    }, { signal });
     root.parentElement.addEventListener('click', event => {
         const button = event.target.closest('[data-unlock-cycle]');
         if (!button || dialog.open || pending) return;

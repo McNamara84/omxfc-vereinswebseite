@@ -4727,5 +4727,200 @@
         "note": "In Waashton bestand eine Niederlassung. Die große Fabrik liegt in Amarillo. 2528 wurde die Flotte auf diesem Platz gesprengt.",
         "source": "MX 293, 309, 336",
         "url": "https://de.maddraxikon.com/index.php?title=Takeo_Industries&oldid=124780"
+    },
+    {
+        "name": "Baltimore",
+        "region": "maryland",
+        "type": "ruin",
+        "lat": 39.286389,
+        "lon": -76.615,
+        "minZoom": 7,
+        "compact": true,
+        "side": "right",
+        "width": 99,
+        "category": "Ruinenstadt",
+        "heading": "Ruinen am Hafen",
+        "description": "Das Zentrum ist verlassen. Zwischen Hochhausruinen steht die City Hall mit ihrer halb eingestürzten Kuppel. 2532 lebten nur noch wenige Menschen am Stadtrand. Im Hafen überwuchern Birken die alten Schuppen.",
+        "note": "Die City Hall, das frühere Labor und den Hafen kannst du im Stadtplan erkunden.",
+        "source": "MX 34, 35, 68, 74, 521, 530, 533 · HC 15, 21",
+        "url": "https://de.maddraxikon.com/index.php?title=Baltimore&oldid=125011",
+        "cityPlan": "baltimore",
+        "planAtlas": "maryland",
+        "labelAnchors": {
+            "8": [
+                [
+                    -20,
+                    11
+                ]
+            ]
+        }
+    },
+    {
+        "name": "Insel der Höllenhunde",
+        "region": "maryland",
+        "type": "site",
+        "lat": 39.26,
+        "lon": -76.3,
+        "minZoom": 9,
+        "compact": true,
+        "side": "right",
+        "width": 216,
+        "category": "Insel",
+        "heading": "Felsen in der Chesapeake Bay",
+        "description": "Am Ufer ragen kahle graue Felsen auf. Erst im geschützten Becken wachsen Pflanzen. Zwischen den Felsen liegen Teiche, einer davon mit Zugang zum Meer. Vor der Insel lauern Shargatoren.",
+        "note": "Im Norden der Bucht trennten Erdverschiebungen diesen früheren Teil des Festlandes ab.",
+        "source": "HC 15",
+        "url": "https://de.maddraxikon.com/index.php?title=Insel_der_H%C3%B6llenhunde&oldid=125018",
+        "cityPlan": "hoellenhunde",
+        "planAtlas": "maryland",
+        "previewFor": "maryland",
+        "labelAnchors": {
+            "9": [
+                [
+                    93,
+                    45
+                ]
+            ]
+        }
+    },
+    {
+        "name": "Germantown",
+        "region": "maryland",
+        "type": "city",
+        "lat": 39.183333,
+        "lon": -77.266667,
+        "minZoom": 8,
+        "compact": true,
+        "side": "left",
+        "width": 129,
+        "category": "Siedlung",
+        "heading": "Holzhäuser und Backsteinruinen",
+        "description": "An der alten Hauptstraße verfallen flache Backsteinbungalows. Eine andere Straße führt zwischen Holzhäusern und Blockhütten zum Platz. Hier beaufsichtigte eine Rev’rend im Juni 2545 den Kirchenbau.",
+        "note": "In MX 533 heißt der Ort Germantoon. Der zweite Übungsplatz, Germantoon Two, hatte fünf Simulatoren, sieben Laserstellungen, Bunker und ein Medienzentrum.",
+        "source": "MX 383, 533",
+        "url": "https://de.maddraxikon.com/index.php?title=Germantown&oldid=125015",
+        "cityPlan": "germantown",
+        "planAtlas": "maryland",
+        "aliases": [
+            "Germantoon"
+        ],
+        "labelAnchors": {
+            "8": [
+                [
+                    46,
+                    43
+                ]
+            ]
+        }
+    },
+    {
+        "name": "WMC-Übungsplatz",
+        "region": "maryland",
+        "type": "history",
+        "lat": 38.988,
+        "lon": -77.08,
+        "minZoom": 9,
+        "compact": true,
+        "side": "left",
+        "width": 175,
+        "category": "Früherer Ort",
+        "heading": "Der Angriff auf die Marines",
+        "description": "Bei einer Übung des Washington Marine Corps starben hier 2535 zwölf Marines. Durch die umliegenden Wälder führten mehrere Wege nach Germantown.",
+        "note": "Beim Training von Captain Harold Stackowitz durchbrachen zwei gestohlene Nixon-Panzer den Zaun. Den Marines standen nur Übungswaffen zur Verfügung.",
+        "source": "MX 383",
+        "url": "https://de.maddraxikon.com/index.php?title=Germantown&oldid=125015",
+        "labelAnchors": {
+            "9": [
+                [
+                    66,
+                    46
+                ]
+            ],
+            "10": [
+                [
+                    82,
+                    47
+                ]
+            ]
+        }
+    },
+    {
+        "name": "Pfahldorf",
+        "region": "maryland",
+        "type": "city",
+        "lat": 38.4941,
+        "lon": -76.5935,
+        "minZoom": 9,
+        "compact": true,
+        "side": "right",
+        "width": 100,
+        "category": "Siedlung",
+        "heading": "Im Battle Creek Cypress Swamp",
+        "description": "Unter den dichten Zypressen erreicht kaum Licht den Boden. Mitten im Sumpf lebt Uulofs Gemeinschaft auf Pfählen. Räucherkörbe an den Stegen halten den Hunger fern, einen riesigen Schwarm winziger Mücken.",
+        "note": "Schmale Bohlenwege verbinden die Plattformen. Rauch von glimmenden Kräutern hält den Hunger vom Dorf fern.",
+        "source": "MX 687",
+        "url": "https://de.maddraxikon.com/index.php?title=Battle_Creek_Cypress_Swamp&oldid=125014",
+        "cityPlan": "pfahldorf",
+        "planAtlas": "maryland",
+        "aliases": [
+            "Uulofs Pfahldorf"
+        ]
+    },
+    {
+        "name": "Calodine",
+        "region": "maryland",
+        "type": "city",
+        "lat": 38.949,
+        "lon": -76.13,
+        "minZoom": 10,
+        "compact": true,
+        "side": "left",
+        "width": 89,
+        "category": "Dorf",
+        "heading": "Das Wirtshaus am Dorfplatz",
+        "description": "Auf dem kahlen Hügel nahe dem Dorf landete Huub Putney. Zehn Tage später kamen Matt und Onriq Buloonge dorthin. Im Wirtshaus am Dorfplatz erfuhr Matt von der neuen Straße zum Herrenhaus.",
+        "note": "Im Süden liegt am Forstweg die Hütte, von der aus MAGMA die Gegend überwachte.",
+        "source": "MX 698, 699",
+        "url": "https://de.maddraxikon.com/index.php?title=Calodine&oldid=125017",
+        "cityPlan": "calodine",
+        "planAtlas": "maryland"
+    },
+    {
+        "name": "Morrowhill Manor",
+        "region": "maryland",
+        "type": "history",
+        "lat": 38.9663,
+        "lon": -76.004,
+        "minZoom": 10,
+        "compact": true,
+        "side": "right",
+        "width": 187,
+        "category": "Früherer Ort",
+        "heading": "Das zerstörte Hauptquartier",
+        "description": "Vom Wohnsitz des Miidas Patroulaakis blieben 2556 Trümmer und Brandflächen. Die WCA zerstörte mit dem Herrenhaus auch das Hauptquartier von MAGMA. Im Wald südlich des Sees lag das Lager.",
+        "note": "Vom Rand des Anwesens führte eine Steintreppe an den See.",
+        "source": "MX 675–677, 682, 687, 690, 692–694, 698–701",
+        "url": "https://de.maddraxikon.com/index.php?title=Morrowhill_Manor&oldid=125013",
+        "cityPlan": "morrowhill",
+        "planAtlas": "maryland"
+    },
+    {
+        "name": "Fort Haxter",
+        "region": "maryland",
+        "type": "site",
+        "lat": 39.189,
+        "lon": -75.915,
+        "minZoom": 10,
+        "compact": true,
+        "side": "right",
+        "width": 119,
+        "category": "Militärcamp",
+        "heading": "Das Lager am Flugfeld",
+        "description": "An der Ostküste liegen ein Flugfeld, die Funkstation und knapp ein Dutzend einfache Kasernen. Captain Bellows brachte Matt die Nachricht, dass hier ein Gleiter bereitstand, der auch PROTO aufnehmen konnte.",
+        "note": "Von hier flog Matt mit PROTO nach Westen.",
+        "source": "MX 699",
+        "url": "https://de.maddraxikon.com/index.php?title=Fort_Haxter&oldid=125016",
+        "cityPlan": "fort-haxter",
+        "planAtlas": "maryland"
     }
 ]

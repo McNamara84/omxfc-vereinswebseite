@@ -48,7 +48,7 @@ final readonly class MaddraxiversumFog
 
     public static function maskPath(string $region): string
     {
-        $prefix = in_array($region, ['sveedi', 'thul-izela', 'new-york', 'new-jersey', 'sylvaania', 'district-of-columbia'], true) ? 'fog/' : '';
+        $prefix = in_array($region, ['sveedi', 'thul-izela', 'new-york', 'new-jersey', 'sylvaania', 'district-of-columbia', 'maryland'], true) ? 'fog/' : '';
 
         return resource_path("maps/maddraxiversum/{$prefix}{$region}.json");
     }

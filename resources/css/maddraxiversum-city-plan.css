@@ -103,6 +103,28 @@
     background: var(--gold);
 }
 .city-plan-unlabelled :is(.city-plan-label, svg) { display: none; }
+.city-plan[data-atlas="maryland"] .city-plan-map line { stroke: var(--paper); }
+.city-plan[data-atlas="maryland"] .city-plan-map .place-symbol {
+    width: 1.4cqw;
+    aspect-ratio: 1;
+    background: var(--gold);
+    border: 0.26cqw solid var(--ink);
+}
+.city-plan[data-atlas="maryland"] .place-symbol::before,
+.city-plan[data-atlas="maryland"] .place-symbol::after { display: none; }
+.city-plan-label[data-number] {
+    display: flex;
+    justify-content: center;
+    gap: 1cqw;
+    height: 3.73cqw;
+    border-color: #91cec6;
+}
+.city-plan-label[data-number]::before {
+    content: attr(data-number);
+    color: var(--gold);
+    font: 500 1.35cqw/1 'IBM Plex Mono', monospace;
+}
+.city-plan-map button:is([aria-pressed=true], :focus-visible, :hover) .city-plan-label::before { color: inherit; }
 .city-plan-map small, .city-plan-map [data-plan-scale] {
     position: absolute;
     bottom: 0;
@@ -127,6 +149,7 @@
     border-width: 0 1px 1px;
     margin: 4px auto;
 }
+.city-plan[data-atlas="maryland"] [data-plan-scale]::after { width: 4.67cqw; }
 .city-plan [data-plan-error] {
     position: sticky;
     bottom: 0;

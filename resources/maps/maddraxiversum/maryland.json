@@ -1,0 +1,729 @@
+{
+    "name": "Maryland",
+    "sections": {
+        "baltimore": {
+            "group": "Chesapeake Bay",
+            "name": "Baltimore",
+            "title": "Innerer Hafen",
+            "category": "STADTPLAN",
+            "scale": 8,
+            "distance": "200 m",
+            "origin": [ 2408488, 3196904 ],
+            "description": "Die drei Punkte liegen nur wenige Gehminuten auseinander. Wähle das Rathaus, den Hafen oder das frühere Labor an der Hopkins Plaza. In den unterirdischen Gängen hauste eine Siragippe.",
+            "note": "Rathaus und Labor folgen den historischen Standorten. Heute ist der Stadtkern verlassen.",
+            "url": "https://de.maddraxikon.com/index.php?title=Baltimore&oldid=125011",
+            "next": "hoellenhunde",
+            "points": [
+                {
+                    "site": "baltimore-1",
+                    "x": 657,
+                    "y": 308,
+                    "labelX": 733,
+                    "labelY": 234,
+                    "width": 131,
+                    "direction": "Rathaus nordöstlich des Labors",
+                    "number": "01",
+                    "next": "hoellenhunde"
+                },
+                {
+                    "site": "baltimore-2",
+                    "x": 499,
+                    "y": 393,
+                    "labelX": 200,
+                    "labelY": 311,
+                    "width": 193,
+                    "direction": "Westlich der City Hall, nordwestlich vom Hafen",
+                    "number": "02",
+                    "next": "hoellenhunde"
+                },
+                {
+                    "site": "baltimore-3",
+                    "x": 627,
+                    "y": 491,
+                    "labelX": 763,
+                    "labelY": 602,
+                    "width": 111,
+                    "direction": "Südlich der City Hall, südöstlich vom Labor",
+                    "number": "03",
+                    "next": "hoellenhunde"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Die frühe Stadt",
+                    "text": "Zu David McKenzies Baltimore gehörten die St. Luke Church, die Football-Arena und Mickeys Autohaus. Unter der Stadt lagen Einkaufsstraßen und die Metro."
+                },
+                {
+                    "heading": "Der Bunker",
+                    "text": "Im August 2017 bestand Funkkontakt zum Pentagon. Für den Bunker in Baltimore ist kein genauer Standort überliefert."
+                }
+            ]
+        },
+        "hoellenhunde": {
+            "group": "Chesapeake Bay",
+            "name": "Insel der Höllenhunde",
+            "title": "Zwischen den Felsen",
+            "category": "INSELPLAN",
+            "scale": 8,
+            "distance": "200 m",
+            "origin": [ 2415809, 3197735 ],
+            "description": "Von der nördlichen Bootsgrotte bis zur fast kreisrunden Bucht im Südosten durchziehen Gänge und Höhlen den Fels. Wähle einen der vier Punkte, um mehr über die Insel zu erfahren.",
+            "note": "Die Ausfahrt der Bootsgrotte weist nach Norden.",
+            "url": "https://de.maddraxikon.com/index.php?title=Insel_der_H%C3%B6llenhunde&oldid=125018",
+            "next": "germantown",
+            "points": [
+                {
+                    "site": "hoellenhunde-1",
+                    "x": 506,
+                    "y": 135,
+                    "labelX": 199,
+                    "labelY": 135,
+                    "width": 158,
+                    "direction": "Nordküste, nordwestlich des Teichs",
+                    "number": "01",
+                    "next": "germantown"
+                },
+                {
+                    "site": "hoellenhunde-2",
+                    "x": 627,
+                    "y": 346,
+                    "labelX": 782,
+                    "labelY": 271,
+                    "width": 160,
+                    "direction": "Östlich der Inselmitte, mit Zugang zum Meer",
+                    "number": "02",
+                    "next": "germantown"
+                },
+                {
+                    "site": "hoellenhunde-3",
+                    "x": 530,
+                    "y": 451,
+                    "labelX": 182,
+                    "labelY": 512,
+                    "width": 151,
+                    "direction": "Südwestlich des Teichs im Inselinneren",
+                    "number": "03",
+                    "next": "germantown"
+                },
+                {
+                    "site": "hoellenhunde-4",
+                    "x": 765,
+                    "y": 599,
+                    "labelX": 845,
+                    "labelY": 673,
+                    "width": 163,
+                    "direction": "Südöstlich des Beckens an der Küste",
+                    "number": "04",
+                    "next": "germantown"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Jareds Hündin",
+                    "text": "Die Legende entstand, als Fischer die Welpen einer ausgesetzten Hündin sahen. Der letzte Wurf war mutiert."
+                },
+                {
+                    "heading": "In der Bucht",
+                    "text": "Die Bucht ist rund 300 Kilometer lang. Fischerhütte und bewohnte Inseln sind in der Überlieferung erwähnt. Vor den Felsen lauern Shargatoren."
+                }
+            ]
+        },
+        "germantown": {
+            "group": "Germantown",
+            "name": "Dorfplan",
+            "title": "Zwei Straßenzüge",
+            "category": "DORFPLAN",
+            "scale": 8,
+            "distance": "200 m",
+            "origin": [ 2393284, 3200041 ],
+            "description": "Die frühere Hauptstraße ist unbewohnt. Das Dorfleben spielt sich zwischen den Hütten und dem Platz ab. Wähle ein Zeichen für die Geschichte der jeweiligen Stelle.",
+            "note": "In MX 533 heißt der Ort Germantoon.",
+            "url": "https://de.maddraxikon.com/index.php?title=Germantown&oldid=125015",
+            "next": "pfahldorf",
+            "points": [
+                {
+                    "site": "germantown-1",
+                    "x": 471,
+                    "y": 356,
+                    "labelX": 151,
+                    "labelY": 261,
+                    "width": 198,
+                    "direction": "Nordwestlich des Platzes, an der verlassenen Straße",
+                    "number": "01",
+                    "next": "pfahldorf"
+                },
+                {
+                    "site": "germantown-2",
+                    "x": 613,
+                    "y": 424,
+                    "labelX": 752,
+                    "labelY": 377,
+                    "width": 187,
+                    "direction": "Östlich der Blockhütten",
+                    "number": "02",
+                    "next": "pfahldorf"
+                },
+                {
+                    "site": "germantown-3",
+                    "x": 526,
+                    "y": 457,
+                    "labelX": 272,
+                    "labelY": 586,
+                    "width": 158,
+                    "direction": "Südwestlich des Platzes, südlich der alten Hauptstraße",
+                    "number": "03",
+                    "next": "pfahldorf"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Der erste Übungsplatz",
+                    "text": "Rund zehn Kilometer nördlich von Waashton griffen 2535 zwei gestohlene Nixon-Panzer die Marines an."
+                },
+                {
+                    "heading": "Germantoon Two",
+                    "text": "Das zweite Gelände hatte fünf Simulatoren, sieben mobile Laserstellungen, Bunker, ein Medienzentrum und eine 800 Meter lange Hindernisbahn."
+                }
+            ]
+        },
+        "pfahldorf": {
+            "group": "Battle Creek",
+            "name": "Pfahldorf",
+            "title": "Uulofs Pfahldorf",
+            "category": "SIEDLUNGSPLAN",
+            "scale": 8,
+            "distance": "200 m",
+            "origin": [ 2408954, 3220650 ],
+            "description": "Schmale Bohlenwege verbinden die Plattformen der Jäger. Rings um das Dorf beginnt die Zone des Hungers. Lärm, Wärme und Erschütterungen locken den Schwarm an. Wähle einen Punkt für die Einzelheiten.",
+            "note": "Die schmalen Wege verbinden Hütten auf Plattformen über dem Wasser.",
+            "url": "https://de.maddraxikon.com/index.php?title=Battle_Creek_Cypress_Swamp&oldid=125014",
+            "next": "calodine",
+            "points": [
+                {
+                    "site": "pfahldorf-1",
+                    "x": 562,
+                    "y": 205,
+                    "labelX": 236,
+                    "labelY": 159,
+                    "width": 164,
+                    "direction": "Nördlich des Dorfes am Sumpfrand",
+                    "number": "01",
+                    "next": "calodine"
+                },
+                {
+                    "site": "pfahldorf-2",
+                    "x": 592,
+                    "y": 416,
+                    "labelX": 771,
+                    "labelY": 316,
+                    "width": 136,
+                    "direction": "Im Zentrum der Stege, südlich des Absetzpunkts",
+                    "number": "02",
+                    "next": "calodine"
+                },
+                {
+                    "site": "pfahldorf-3",
+                    "x": 478,
+                    "y": 347,
+                    "labelX": 145,
+                    "labelY": 343,
+                    "width": 185,
+                    "direction": "Nordwestlich vom Pfahldorf",
+                    "number": "03",
+                    "next": "calodine"
+                },
+                {
+                    "site": "pfahldorf-4",
+                    "x": 448,
+                    "y": 504,
+                    "labelX": 101,
+                    "labelY": 597,
+                    "width": 219,
+                    "direction": "Südwestlich des Dorfes, südlich der Schwimmstege",
+                    "number": "04",
+                    "next": "calodine"
+                },
+                {
+                    "site": "pfahldorf-5",
+                    "x": 678,
+                    "y": 535,
+                    "labelX": 787,
+                    "labelY": 642,
+                    "width": 150,
+                    "direction": "Südöstlich der Siedlung",
+                    "number": "05",
+                    "next": "calodine"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Schwarzes Wasser",
+                    "text": "Seit der Kometenkatastrophe hat sich das Gebiet in etwa verdreifacht. Über Brackwasser, Grasinseln und Schilf schließen sich die Kronen der Zypressen."
+                },
+                {
+                    "heading": "Das Signal",
+                    "text": "Die Station unter Doktor Moody registrierte einen elektromagnetischen Impuls aus dem Sumpf. General Kormak schickte Matt und Aruula zur Erkundung."
+                }
+            ]
+        },
+        "calodine": {
+            "group": "Ostufer",
+            "name": "Calodine",
+            "title": "Rund um den Dorfplatz",
+            "category": "DORFPLAN",
+            "scale": 8,
+            "distance": "200 m",
+            "origin": [ 2419794, 3207080 ],
+            "description": "Zwischen Landehügel und Forstweg liegen die Hütten um den Platz. Vom Wirtshaus führt der Weg nach Süden zum Spähposten von MAGMA. Wähle die Punkte für die Ereignisse aus MX 698 und 699.",
+            "note": "Der Spähposten ist nur wenige Gehminuten vom Dorf entfernt.",
+            "url": "https://de.maddraxikon.com/index.php?title=Calodine&oldid=125017",
+            "next": "morrowhill",
+            "points": [
+                {
+                    "site": "calodine-1",
+                    "x": 622,
+                    "y": 250,
+                    "labelX": 759,
+                    "labelY": 181,
+                    "width": 154,
+                    "direction": "Nordöstlich vom Dorf, jenseits der Hütten",
+                    "number": "01",
+                    "next": "morrowhill"
+                },
+                {
+                    "site": "calodine-2",
+                    "x": 534,
+                    "y": 386,
+                    "labelX": 198,
+                    "labelY": 281,
+                    "width": 191,
+                    "direction": "Am nordwestlichen Rand des Dorfplatzes",
+                    "number": "02",
+                    "next": "morrowhill"
+                },
+                {
+                    "site": "calodine-3",
+                    "x": 552,
+                    "y": 400,
+                    "labelX": 722,
+                    "labelY": 417,
+                    "width": 137,
+                    "direction": "Südöstlich des Wirtshauses",
+                    "number": "03",
+                    "next": "morrowhill"
+                },
+                {
+                    "site": "calodine-4",
+                    "x": 552,
+                    "y": 520,
+                    "labelX": 243,
+                    "labelY": 602,
+                    "width": 156,
+                    "direction": "Am Forstweg südlich des Dorfes",
+                    "number": "04",
+                    "next": "morrowhill"
+                },
+                {
+                    "site": "calodine-5",
+                    "x": 832,
+                    "y": 729,
+                    "labelX": 858,
+                    "labelY": 651,
+                    "width": 121,
+                    "direction": "Südöstlich vom Spähposten am Waldrand",
+                    "number": "05",
+                    "next": "morrowhill"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "In der Wirtsstube",
+                    "text": "Am Kamin gab es Wildbret mit Tofanen und Pilzen. Mit dem Biir kostete die Mahlzeit zwei Baxx."
+                },
+                {
+                    "heading": "Eine neue Straße",
+                    "text": "Einige Meilen entfernt führte eine neu gebaute Straße zum Herrenhaus Morrowhill Manor."
+                }
+            ]
+        },
+        "morrowhill": {
+            "group": "Ostufer",
+            "name": "Morrowhill Manor",
+            "title": "Nach dem Angriff",
+            "category": "GELÄNDEPLAN",
+            "scale": 8,
+            "distance": "200 m",
+            "origin": [ 2422702, 3206606 ],
+            "description": "Die hellen Flächen zeigen die zerstörten Gebäude am See und auf der südlichen Lichtung. Wähle die Punkte, um den früheren Aufbau und die Ereignisse im Herbst 2556 nachzuvollziehen.",
+            "note": "Die frühere Raumaufteilung lässt sich aus den Brandflächen allein nicht ablesen.",
+            "url": "https://de.maddraxikon.com/index.php?title=Morrowhill_Manor&oldid=125013",
+            "next": "fort-haxter",
+            "points": [
+                {
+                    "site": "morrowhill-1",
+                    "x": 543,
+                    "y": 323,
+                    "labelX": 212,
+                    "labelY": 198,
+                    "width": 200,
+                    "direction": "Nordwestlich des Hauses, oberhalb des Sees",
+                    "number": "01",
+                    "next": "fort-haxter"
+                },
+                {
+                    "site": "morrowhill-2",
+                    "x": 650,
+                    "y": 317,
+                    "labelX": 798,
+                    "labelY": 221,
+                    "width": 170,
+                    "direction": "Nordöstlich des Hauses",
+                    "number": "02",
+                    "next": "fort-haxter"
+                },
+                {
+                    "site": "morrowhill-3",
+                    "x": 520,
+                    "y": 364,
+                    "labelX": 158,
+                    "labelY": 404,
+                    "width": 218,
+                    "direction": "Westlich vom Herrenhaus, am Ostufer des Sees",
+                    "number": "03",
+                    "next": "fort-haxter"
+                },
+                {
+                    "site": "morrowhill-4",
+                    "x": 580,
+                    "y": 355,
+                    "labelX": 800,
+                    "labelY": 407,
+                    "width": 154,
+                    "direction": "Östlich der Treppe, nördlich der Lichtung",
+                    "number": "04",
+                    "next": "fort-haxter"
+                },
+                {
+                    "site": "morrowhill-5",
+                    "x": 564,
+                    "y": 580,
+                    "labelX": 780,
+                    "labelY": 646,
+                    "width": 186,
+                    "direction": "Auf einer Lichtung südlich des Herrenhauses",
+                    "number": "05",
+                    "next": "fort-haxter"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Der Turm",
+                    "text": "Im Südflügel bekam Laan’hal’bakor täglich Trilithium und Batterien. Ein weiterer Turm trug einen Störsender."
+                },
+                {
+                    "heading": "Der letzte Angriff",
+                    "text": "Die WCA zerstörte auch Garagen und Flugfeld. Kormak wurde auf dem Gelände bestattet."
+                }
+            ]
+        },
+        "fort-haxter": {
+            "group": "Ostufer",
+            "name": "Fort Haxter",
+            "title": "Aufbruch nach Westen",
+            "category": "LAGERPLAN",
+            "scale": 8,
+            "distance": "200 m",
+            "origin": [ 2424780, 3199871 ],
+            "description": "Zwei Tage vor der Finsternis erreichten Matt und Onriq Buloonge das Lager. Matt wollte Aruula nach Sub’Sisco folgen. Über Funk bekam er keine Verbindung. Er verabschiedete sich von Buloonge und flog mit PROTO los.",
+            "note": "Flugfeld, Funkstation und Kasernen bilden ein offenes Lager.",
+            "url": "https://de.maddraxikon.com/index.php?title=Fort_Haxter&oldid=125016",
+            "next": "baltimore",
+            "points": [
+                {
+                    "site": "fort-haxter-1",
+                    "x": 525,
+                    "y": 346,
+                    "labelX": 210,
+                    "labelY": 226,
+                    "width": 156,
+                    "direction": "Nordwestlich der Kasernen, nördlich der Hallen",
+                    "number": "01",
+                    "next": "baltimore"
+                },
+                {
+                    "site": "fort-haxter-2",
+                    "x": 506,
+                    "y": 388,
+                    "labelX": 160,
+                    "labelY": 489,
+                    "width": 197,
+                    "direction": "Westlich der Kasernen, nördlich des Flugfelds",
+                    "number": "02",
+                    "next": "baltimore"
+                },
+                {
+                    "site": "fort-haxter-3",
+                    "x": 586,
+                    "y": 364,
+                    "labelX": 768,
+                    "labelY": 273,
+                    "width": 136,
+                    "direction": "Östlich der Funkstation",
+                    "number": "03",
+                    "next": "baltimore"
+                },
+                {
+                    "site": "fort-haxter-4",
+                    "x": 565,
+                    "y": 451,
+                    "labelX": 754,
+                    "labelY": 593,
+                    "width": 127,
+                    "direction": "Südlich der Hangars und Kasernen",
+                    "number": "04",
+                    "next": "baltimore"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Entfernung zum Graben",
+                    "text": "Vom Wald, in dem PROTO in den Graben geriet, war es eine knappe Fahrstunde bis zum Camp."
+                }
+            ]
+        }
+    },
+    "sites": {
+        "baltimore-1": {
+            "name": "City Hall",
+            "title": "City Hall",
+            "category": "RUINE",
+            "description": "Die Kuppel ist zur Hälfte eingestürzt. Nach einer Übung 2532 stieß Mason Wolcott seinen Vorgesetzten Steve Waters vom Dach. Rings um das alte Rathaus türmen sich überwucherte Trümmer.",
+            "note": "Rathaus nordöstlich des Labors.",
+            "url": "https://de.maddraxikon.com/index.php?title=Baltimore&oldid=125011"
+        },
+        "baltimore-2": {
+            "name": "Hopkins Plaza 31",
+            "title": "Hopkins Plaza 31",
+            "category": "FRÜHERES LABOR",
+            "description": "Im USACE-Labor lagerte die Armee Genproben. Bei Crows Bergung 2485 wurde der Tresorraum zerstört. Fünf der sieben Behälter erreichten das Schiff. Unter der alten Stadt gab es Metro und Einkaufspassagen.",
+            "note": "Westlich der City Hall, nordwestlich vom Hafen.",
+            "url": "https://de.maddraxikon.com/index.php?title=Baltimore&oldid=125011"
+        },
+        "baltimore-3": {
+            "name": "Hafen",
+            "title": "Hafen",
+            "category": "HAFEN",
+            "description": "Hier gelangte Mr. Black als angeblicher Kurier des Barons auf die MAJESTAS DOMINI. Viel später lief die TITANIC einer Parallelwelt den Hafen an. Der Plan zeigt den Kai ohne dauerhaft vertäutes Schiff.",
+            "note": "Südlich der City Hall, südöstlich vom Labor.",
+            "url": "https://de.maddraxikon.com/index.php?title=Baltimore&oldid=125011"
+        },
+        "hoellenhunde-1": {
+            "name": "Bootsgrotte",
+            "title": "Bootsgrotte",
+            "category": "NORDKÜSTE",
+            "description": "Jared versteckte sein Boot in einer halb gefluteten Grotte. Sie ist etwa 20 m lang und 6 m breit. Die Ausfahrt weist nach Norden. Auf der Insel verzweigen sich die Höhlen zu einem Netz von Gängen.",
+            "note": "Nordküste, nordwestlich des Teichs.",
+            "url": "https://de.maddraxikon.com/index.php?title=Insel_der_H%C3%B6llenhunde&oldid=125018"
+        },
+        "hoellenhunde-2": {
+            "name": "Meeresteich",
+            "title": "Meeresteich",
+            "category": "FELSTEICH",
+            "description": "Tümpel und Teiche füllen die Senken zwischen den Felsen. Einer hat eine Verbindung zum Meer. Die kahlen Ufer und der grüne Bewuchs im Inneren unterscheiden die beiden Lebensräume.",
+            "note": "Östlich der Inselmitte, mit Zugang zum Meer.",
+            "url": "https://de.maddraxikon.com/index.php?title=Insel_der_H%C3%B6llenhunde&oldid=125018"
+        },
+        "hoellenhunde-3": {
+            "name": "Felsbecken",
+            "title": "Felsbecken",
+            "category": "INSELINNERES",
+            "description": "Im Schutz der Felsen wachsen einige Pflanzen. Von den vermeintlichen Höllenhunden fand Bob Ryan nur Skelette. In einer Höhle lag ein geborstener Stahlbehälter aus einem Depot der US Navy.",
+            "note": "Südwestlich des Teichs im Inselinneren.",
+            "url": "https://de.maddraxikon.com/index.php?title=Insel_der_H%C3%B6llenhunde&oldid=125018"
+        },
+        "hoellenhunde-4": {
+            "name": "Runde Bucht",
+            "title": "Runde Bucht",
+            "category": "EINFAHRT",
+            "description": "Die Bucht erinnert an einen Krater. Im Dunkeln ist ihre schmale Einfahrt kaum zu erkennen. Die RONALD REAGAN lief hier ein, bevor Truppen von Colonel Crow die MAJESTAS DOMINI enterten.",
+            "note": "Südöstlich des Beckens an der Küste.",
+            "url": "https://de.maddraxikon.com/index.php?title=Insel_der_H%C3%B6llenhunde&oldid=125018"
+        },
+        "germantown-1": {
+            "name": "Alte Hauptstraße",
+            "title": "Alte Hauptstraße",
+            "category": "RUINEN",
+            "description": "Die niedrigen Backsteinbungalows an der ehemaligen Hauptstraße stehen leer. Ein durchlöchertes grünes Ortsschild rostet zwischen den Ruinen.",
+            "note": "Nordwestlich des Platzes, an der verlassenen Straße.",
+            "url": "https://de.maddraxikon.com/index.php?title=Germantown&oldid=125015"
+        },
+        "germantown-2": {
+            "name": "Platz der Kirche",
+            "title": "Platz der Kirche",
+            "category": "DORFPLATZ",
+            "description": "Im Juni 2545 entstand hier unter Aufsicht einer Rev’rend eine Kirche. Vorgesehen waren eine längliche Halle und ein quadratischer Turm. Die letzte Beschreibung zeigt den Bau in Arbeit.",
+            "note": "Östlich der Blockhütten.",
+            "url": "https://de.maddraxikon.com/index.php?title=Germantown&oldid=125015"
+        },
+        "germantown-3": {
+            "name": "Blockhütten",
+            "title": "Blockhütten",
+            "category": "SIEDLUNG",
+            "description": "An der bewohnten Straße stehen Blockhütten und kleine Holzhäuser. Sie führt auf den Platz, an dem Jacob Smythe 2545 der Rev’rend das Motorrad stahl.",
+            "note": "Südwestlich des Platzes, südlich der alten Hauptstraße.",
+            "url": "https://de.maddraxikon.com/index.php?title=Germantown&oldid=125015"
+        },
+        "pfahldorf-1": {
+            "name": "Absetzpunkt",
+            "title": "Absetzpunkt",
+            "category": "NORDRAND",
+            "description": "Ein Gleiter des Weltrats setzte Matt und Aruula mit zwei X-Quads am nördlichen Rand des Sumpfs ab. Im aufgeweichten Boden verloren die Räder ihren Halt.",
+            "note": "Nördlich des Dorfes am Sumpfrand.",
+            "url": "https://de.maddraxikon.com/index.php?title=Battle_Creek_Cypress_Swamp&oldid=125014"
+        },
+        "pfahldorf-2": {
+            "name": "Pfahldorf",
+            "title": "Pfahldorf",
+            "category": "DORF DER JÄGER",
+            "description": "Die bemalte Halle zeigt Szenen des Dorflebens und den Hunger. Kräuterrauch hält den Schwarm von den Hütten fern. In einer Grube sammeln die Jäger die Gebeine ihrer Toten als Mahnmal.",
+            "note": "Im Zentrum der Stege, südlich des Absetzpunkts.",
+            "url": "https://de.maddraxikon.com/index.php?title=Battle_Creek_Cypress_Swamp&oldid=125014"
+        },
+        "pfahldorf-3": {
+            "name": "Schwimmstege",
+            "title": "Schwimmstege",
+            "category": "ÜBERGÄNGE",
+            "description": "Äste und Bretter sind ineinander verkeilt. Die Übergänge schwimmen auf dem Wasser und folgen seinem Stand. Nur die Jäger kennen die tragfähigen Stellen zwischen den Grasinseln.",
+            "note": "Nordwestlich vom Pfahldorf.",
+            "url": "https://de.maddraxikon.com/index.php?title=Battle_Creek_Cypress_Swamp&oldid=125014"
+        },
+        "pfahldorf-4": {
+            "name": "Konvoi von MAGMA",
+            "title": "Konvoi von MAGMA",
+            "category": "WRACK",
+            "description": "Rauul führte Matt und Aruula zu einem Transporter. Dort erschoss Kael den Jäger. Bakor lockte den Schwarm über das Wrack, dann zündete Kael eine Sprengladung. Die Ladung verbrannte.",
+            "note": "Südwestlich des Dorfes, südlich der Schwimmstege.",
+            "url": "https://de.maddraxikon.com/index.php?title=Battle_Creek_Cypress_Swamp&oldid=125014"
+        },
+        "pfahldorf-5": {
+            "name": "Sumpfrand",
+            "title": "Sumpfrand",
+            "category": "DORFGERICHT",
+            "description": "Am Rand des Sumpfs lösten Kael und Seera das Bündnis auf. Matt und Aruula überwältigten sie. Uulof nahm die beiden mit, damit sein Dorfgericht über sie entscheiden konnte.",
+            "note": "Südöstlich der Siedlung.",
+            "url": "https://de.maddraxikon.com/index.php?title=Battle_Creek_Cypress_Swamp&oldid=125014"
+        },
+        "calodine-1": {
+            "name": "Landehügel",
+            "title": "Landehügel",
+            "category": "LANDUNG",
+            "description": "MAGMA verweigerte Huub Putney die Landung am Herrenhaus. Stattdessen ging er auf diesem kahlen Hügel nieder. Zehn Tage später fanden Matt und Buloonge hier nur noch den herausgerissenen GPS-Sender.",
+            "note": "Nordöstlich vom Dorf, jenseits der Hütten.",
+            "url": "https://de.maddraxikon.com/index.php?title=Calodine&oldid=125017"
+        },
+        "calodine-2": {
+            "name": "Wirtshaus & Hof",
+            "title": "Wirtshaus & Hof",
+            "category": "AM DORFPLATZ",
+            "description": "Im reetgedeckten Wirtshaus brannte ein Kamin. Hinter dem Haus lagen Hof, Hühnerstall und Heuschober. Rabaarna mischte Matt Schlafpulver ins Essen und meldete die Fremden an MAGMA.",
+            "note": "Am nordwestlichen Rand des Dorfplatzes.",
+            "url": "https://de.maddraxikon.com/index.php?title=Calodine&oldid=125017"
+        },
+        "calodine-3": {
+            "name": "Dorfplatz",
+            "title": "Dorfplatz",
+            "category": "DORF",
+            "description": "Einfache Hütten umgeben den Platz. Mit seiner Masique gewann Buloonge das Vertrauen der Bewohner. Als er und Matt aus dem Wirtshaus kamen, eröffnete ein gepanzerter Truck von MAGMA das Feuer.",
+            "note": "Südöstlich des Wirtshauses.",
+            "url": "https://de.maddraxikon.com/index.php?title=Calodine&oldid=125017"
+        },
+        "calodine-4": {
+            "name": "Spähposten",
+            "title": "Spähposten",
+            "category": "AUSSENPOSTEN",
+            "description": "Wenige Gehminuten südlich des Dorfes steht am Forstweg die Hütte, von der aus Leutnant Jupiter Coombs den Außenposten Calodine befehligte. Seine Leute verfolgten PROTO.",
+            "note": "Am Forstweg südlich des Dorfes.",
+            "url": "https://de.maddraxikon.com/index.php?title=Calodine&oldid=125017"
+        },
+        "calodine-5": {
+            "name": "Graben",
+            "title": "Graben",
+            "category": "VERFOLGUNG",
+            "description": "Bei der Flucht vor MAGMA stürzte PROTO in einen Graben. Captain Floyd Bellows kam mit der Dark Force zu Hilfe. Matt nahm den Panzer später von Fort Haxter aus im Gleiter mit.",
+            "note": "Südöstlich vom Spähposten am Waldrand.",
+            "url": "https://de.maddraxikon.com/index.php?title=Calodine&oldid=125017"
+        },
+        "morrowhill-1": {
+            "name": "Park & Stallungen",
+            "title": "Park & Stallungen",
+            "category": "FRÜHERER PARK",
+            "description": "Zur Anlage gehörten ein Schwanenteich, Rosen und Rhododendren, ein kleiner Golfplatz und Ställe für Reit-Horsays. Der Teich im Park war ein anderes Gewässer als der See am Rand des Guts.",
+            "note": "Nordwestlich des Hauses, oberhalb des Sees.",
+            "url": "https://de.maddraxikon.com/index.php?title=Morrowhill_Manor&oldid=125013"
+        },
+        "morrowhill-2": {
+            "name": "Tor & Einfahrt",
+            "title": "Tor & Einfahrt",
+            "category": "HAUPTZUFAHRT",
+            "description": "Eine lange Einfahrt führte zum runden Rasenplatz und zur Freitreppe. Im Herbst 2556 durchbrach die Dark Force das Tor. General Kormak fuhr mit einem Quad bis vor das Herrenhaus.",
+            "note": "Nordöstlich des Hauses.",
+            "url": "https://de.maddraxikon.com/index.php?title=Morrowhill_Manor&oldid=125013"
+        },
+        "morrowhill-3": {
+            "name": "Steintreppe am See",
+            "title": "Steintreppe am See",
+            "category": "AM UFER",
+            "description": "Eine alte Steintreppe führte am Rand des Geländes zum See hinab. Oberhalb des Ufers lagen die beiden Hauptgebäude mit Terrasse, Salon, Speisesaal und dem Turm am Südflügel.",
+            "note": "Westlich vom Herrenhaus, am Ostufer des Sees.",
+            "url": "https://de.maddraxikon.com/index.php?title=Morrowhill_Manor&oldid=125013"
+        },
+        "morrowhill-4": {
+            "name": "Herrenhaus",
+            "title": "Herrenhaus",
+            "category": "ZERSTÖRT 2556",
+            "description": "Im Salon starben Miidas Patroulaakis und General Aran Kormak. Der General wurde auf dem Gelände bestattet. Im Südflügel hatte zuvor Laan’hal’bakor eine Turmkammer bewohnt.",
+            "note": "Östlich der Treppe, nördlich der Lichtung.",
+            "url": "https://de.maddraxikon.com/index.php?title=Morrowhill_Manor&oldid=125013"
+        },
+        "morrowhill-5": {
+            "name": "Camp & Hangar",
+            "title": "Camp & Hangar",
+            "category": "SÜDLICHE LICHTUNG",
+            "description": "Hinter einem Wall aus Eichen lagen Baracken, Fahrzeughallen und ein Hangar für MAGMAs einzigen Gleiter. In der Nähe störte ein Sender den Funk. Die WCA zerstörte den militärischen Komplex.",
+            "note": "Auf einer Lichtung südlich des Herrenhauses.",
+            "url": "https://de.maddraxikon.com/index.php?title=Morrowhill_Manor&oldid=125013"
+        },
+        "fort-haxter-1": {
+            "name": "Funkstation",
+            "title": "Funkstation",
+            "category": "FUNKKONTAKT",
+            "description": "Matt versuchte von dieser Station aus, Sub’Sisco zu erreichen. Die Verbindung kam nicht zustande. Er wollte Aruula an die Westküste folgen.",
+            "note": "Nordwestlich der Kasernen, nördlich der Hallen.",
+            "url": "https://de.maddraxikon.com/index.php?title=Fort_Haxter&oldid=125016"
+        },
+        "fort-haxter-2": {
+            "name": "Hangars & Hallen",
+            "title": "Hangars & Hallen",
+            "category": "FAHRZEUGE",
+            "description": "Fahrzeughallen und Hangars gehören zum Camp. Bei einer kurzen Überprüfung stellte Matt fest, dass die Waffenphalanx von PROTO nur leicht beschädigt war.",
+            "note": "Westlich der Kasernen, nördlich des Flugfelds.",
+            "url": "https://de.maddraxikon.com/index.php?title=Fort_Haxter&oldid=125016"
+        },
+        "fort-haxter-3": {
+            "name": "Kasernen",
+            "title": "Kasernen",
+            "category": "MILITÄRCAMP",
+            "description": "Knapp ein Dutzend hastig errichtete Kasernen stehen im Lager. Die offene Anlage erklärt, warum die Karte hier auf Festungsmauern verzichtet.",
+            "note": "Östlich der Funkstation.",
+            "url": "https://de.maddraxikon.com/index.php?title=Fort_Haxter&oldid=125016"
+        },
+        "fort-haxter-4": {
+            "name": "Flugfeld",
+            "title": "Flugfeld",
+            "category": "ABFLUG",
+            "description": "Auf Anordnung von General Aran Kormak wartete ein großer Gleiter auf Matt. Nach dem Abschied von Buloonge ließ Matt PROTO verladen und startete in Richtung Westen.",
+            "note": "Südlich der Hangars und Kasernen.",
+            "url": "https://de.maddraxikon.com/index.php?title=Fort_Haxter&oldid=125016"
+        }
+    }
+}

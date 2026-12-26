@@ -349,7 +349,7 @@ def main():
     # position of a town differs slightly from the original elevation sample.
     sites = {p["name"]: Point(p["lon"], p["lat"]).buffer(.006, quad_segs=3)
              for p in load(ROOT / "places.json")
-             if p["region"] not in ("sea", "district-of-columbia")
+             if p["region"] not in ("sea", "district-of-columbia", "maryland")
              and p["type"] not in ("hydrit", "abandoned", "station", "water")}
     new_york = write_new_york(sites["La’berty"])
     new_jersey = write_new_jersey(new_york)
@@ -435,6 +435,9 @@ def main():
     # Clip only the finished coast so the finer Potomac outline does not
     # affect raster sampling elsewhere in the Atlantic.
     replace_shores(land, [load(Path(__file__).with_name("waashton-ufer.json"))], "potomac")
+    # The tidal mask already protects the quay and the swamp. A pin at the
+    # centre of the island would hide public terrain behind the paid site.
+    replace_shores(land, [load(Path(__file__).with_name("maryland-ufer.json"))], "chesapeake")
     # The tidal Potomac and the three marinas belong to the paid district.
     # Reserve its whole footprint instead of placing individual coastal pins.
     for i, ring in enumerate(load(ROOT / "fog/district-of-columbia.json").values()):

@@ -48,6 +48,21 @@ afterEach(() => {
     sessionStorage.clear();
 });
 
+it('opens the current Maryland offer from the free island only when the offer is available', () => {
+    const setFog = mount([{ country: 'maryland', point: [900, 200], title: 'Maryland', cost: 30 }]);
+    const request = detail => root.dispatchEvent(new CustomEvent('countryrequest', { detail }));
+    request('suizza');
+    expect(dialog.open).toBe(false);
+    request('maryland');
+    expect(dialog.open).toBe(true);
+    expect(find('#country-title').textContent).toBe('Maryland freischalten');
+    expect(confirm().textContent).toBe('Für 30 Baxx freischalten');
+    dialog.close();
+    setFog(false);
+    request('maryland');
+    expect(dialog.open).toBe(false);
+});
+
 it('only mounts for active offers and groups overlapping buttons in the visible area', () => {
     expect(mountCountryOffers(root, map, controller.signal, true)).toBeUndefined();
     expect(groupCountries([suizza, beljeq, sveedi], p => L.point(...p)).map(group => group.offers.length)).toEqual([2, 1]);

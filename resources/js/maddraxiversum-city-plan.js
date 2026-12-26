@@ -34,12 +34,13 @@ function landmark(point, site, lines) {
     button.style.left = x / 1152 * 100 + '%';
     button.style.top = y / 812 * 100 + '%';
     button.setAttribute('aria-label', site.name);
-    button.setAttribute('aria-description', kinds[site.kind] + ' ' + direction(point) + ' des Ausschnitts');
+    button.setAttribute('aria-description', point.direction ?? (kinds[site.kind] + ' ' + direction(point) + ' des Ausschnitts'));
     const pin = document.createElement('span');
     pin.className = 'place-symbol place-' + (symbols[site.kind] ?? 'site') + ' plan-' + site.kind;
     const label = document.createElement('span');
     label.className = 'city-plan-label';
     label.textContent = site.name;
+    if (point.number) label.dataset.number = point.number;
     label.style.left = 'calc(50% + ' + (labelX - x) / 11.52 + 'cqw)';
     label.style.top = 'calc(50% + ' + (labelY - y) / 11.52 + 'cqw)';
     label.style.width = width / 11.52 + 'cqw';
@@ -48,7 +49,7 @@ function landmark(point, site, lines) {
 }
 
 export function mountCityPlan(dialog, labelsToggle, fogToggle, signal) {
-    const { sections, sites } = JSON.parse(dialog.dataset.cityPlan);
+    const { sections, sites, name = 'Waashton' } = JSON.parse(dialog.dataset.cityPlan);
     const find = selector => dialog.querySelector(selector);
     const groups = find('[data-plan-groups]');
     const views = find('[data-plan-sections]');
@@ -85,7 +86,7 @@ export function mountCityPlan(dialog, labelsToggle, fogToggle, signal) {
             mark.setAttribute('aria-pressed', String(mark.dataset.site === point?.site));
         }
         find('[data-plan-title]').textContent = item.title;
-        find('[data-plan-kind]').textContent = (point ? kinds[item.kind] : 'Stadtplan') + '   /   2556';
+        find('[data-plan-kind]').textContent = (item.category ?? (point ? kinds[item.kind] : 'Stadtplan')) + '   /   2556';
         find('[data-plan-description]').textContent = item.description;
         find('[data-plan-note]').textContent = item.note;
         find('footer a').href = item.url;
@@ -115,8 +116,8 @@ export function mountCityPlan(dialog, labelsToggle, fogToggle, signal) {
             seen.add(group);
             if (group === section.group) views.append(navButton(key, name, key === id));
         }
-        find('[data-plan-zoom]').textContent = 'Waashton   /   Z12   /   ×' + section.scale;
-        find('[data-plan-scale]').textContent = section.scale === 4 ? '500 m' : '250 m';
+        find('[data-plan-zoom]').textContent = name + '   /   Z12   /   ×' + section.scale;
+        find('[data-plan-scale]').textContent = section.distance ?? (section.scale === 4 ? '500 m' : '250 m');
         lines.replaceChildren();
         points.replaceChildren(...section.points.map(point => landmark(point, sites[point.site], lines)));
         find('dl').replaceChildren(...section.more.flatMap(({ heading, text }) => {
@@ -164,6 +165,7 @@ export function mountCityPlan(dialog, labelsToggle, fogToggle, signal) {
     signal.addEventListener('abort', () => { if (dialog.open) dialog.close(); }, { once: true });
 
     return {
+        dialog,
         open(place, active) {
             fog = active;
             syncLabels();

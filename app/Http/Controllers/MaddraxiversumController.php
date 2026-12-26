@@ -77,6 +77,8 @@ class MaddraxiversumController extends Controller
         $context = $this->mapContext($request);
         $review = $context['review'];
         $fog = $context['fog'];
+        $places = $fog ? new MaddraxiversumPlaces($fog) : null;
+        $offers = $context['access']?->offers() ?? [];
 
         return response()->view('maddraxiversum.index', [
             'showMap' => $fog !== null,
@@ -95,10 +97,13 @@ class MaddraxiversumController extends Controller
             'personalInseln' => $fog?->allows('sveedi'),
             'review' => $review,
             'reviewQuery' => $review === null ? '' : '?'.http_build_query(['review' => $request->query('review')]),
-            'places' => $fog ? (new MaddraxiversumPlaces($fog))->catalog($context['canRevealWorld']) : [],
+            'places' => $places?->catalog($context['canRevealWorld']) ?? [],
+            'placePreviews' => $places?->previews(array_column($offers, 'country')) ?? [],
             'waashton' => $fog && ($fog->allows('district-of-columbia') || $context['canRevealWorld'])
                 ? File::json(resource_path('maps/maddraxiversum/waashton.json')) : null,
-            'offers' => $context['access']?->offers() ?? [],
+            'maryland' => $fog && ($fog->allows('maryland') || $context['canRevealWorld'])
+                ? File::json(resource_path('maps/maddraxiversum/maryland.json')) : null,
+            'offers' => $offers,
             'cycleOffers' => $context['access']?->cycleOffers() ?? [],
             'baseReward' => $fog ? null : Reward::active()->where('slug', MaddraxiversumAccess::BASE)->first(),
             'wallet' => $review === null ? $this->rewards->getWalletState($request->user()) : null,
@@ -309,12 +314,22 @@ class MaddraxiversumController extends Controller
 
     public function waashton(Request $request, string $layer, string $section): Response
     {
+        return $this->placePlan($request, $layer, $section, 'waashton', 'district-of-columbia');
+    }
+
+    public function maryland(Request $request, string $layer, string $section): Response
+    {
+        return $this->placePlan($request, $layer, $section, 'maryland', 'maryland');
+    }
+
+    private function placePlan(Request $request, string $layer, string $section, string $atlas, string $country): Response
+    {
         $fog = $this->authorizeLayer($request, $layer)['fog'];
-        abort_unless($layer === 'welt' || $fog->allows('district-of-columbia'), 403);
-        $plan = File::json(resource_path('maps/maddraxiversum/waashton.json'))['sections'][$section] ?? null;
+        abort_unless($layer === 'welt' || $fog->allows($country), 403);
+        $plan = File::json(resource_path("maps/maddraxiversum/{$atlas}.json"))['sections'][$section] ?? null;
         abort_unless($plan, 404);
 
-        $path = resource_path("maps/maddraxiversum/waashton/{$section}.webp");
+        $path = resource_path("maps/maddraxiversum/{$atlas}/{$section}.webp");
         $headers = ['Content-Type' => 'image/webp', 'Cache-Control' => 'private, no-store'];
         if ($layer === 'welt') {
             return response()->file($path, $headers)->setPrivate();
@@ -589,7 +604,9 @@ class MaddraxiversumController extends Controller
             $tile = $this->overlayBlock($tile, 'randmeere', $z, $x, $y);
         }
 
-        return $tile ?? abort(404);
+        // Marylands zusammenhängende Gezeitenküste umfasst auch das freie
+        // Wasser der Chesapeake Bay. Der Distrikt ist in den Blöcken ausgespart.
+        return $this->overlayBlock($tile, 'maryland', $z, $x, $y) ?? abort(404);
     }
 
     private function overlayBlock(?GdImage $tile, string $region, int $level, int $x, int $y, int $scale = 1): ?GdImage

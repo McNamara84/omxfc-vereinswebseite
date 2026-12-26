@@ -91,6 +91,8 @@ test('the Potomac, Waashton and the selected west bank sites require the separat
         'Waashton', 'Pentagon-Bunker', 'Hydritenstation', 'Maarina am Tidal Basin', 'Mayfair', 'Eerokaar', 'Takeo Industries',
     ])->and($places['Hydritenstation']['type'])->toBe('station')
         ->and($places['Pentagon-Bunker']['minZoom'])->toBe(11)
+        ->and(array_column(array_slice($places['Waashton']['layouts'], 0, 3), 'fogAnchors'))->toBe([[], [], []])
+        ->and($places['Waashton']['layouts'][10]['fogAnchors'])->not->toBeEmpty()
         ->and(array_column($map->viewData('offers'), 'country'))->not->toContain('district-of-columbia');
     $fog = new MaddraxiversumFog(['district-of-columbia']);
     $base = new MaddraxiversumFog;

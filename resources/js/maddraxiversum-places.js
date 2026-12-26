@@ -33,9 +33,14 @@ function markerButton(place, open, offset) {
     const button = document.createElement('button');
     button.type = 'button';
     button.className = 'place-pin';
-    button.setAttribute('aria-label', place.name + ' · ' + place.category);
-    button.setAttribute('aria-controls', 'place-card');
-    button.setAttribute('aria-expanded', 'false');
+    if (place.previewFor) {
+        button.setAttribute('aria-label', place.name + ' · Ortsblatt freischalten');
+        button.setAttribute('aria-haspopup', 'dialog');
+    } else {
+        button.setAttribute('aria-label', place.name + ' · ' + place.category);
+        button.setAttribute('aria-controls', 'place-card');
+        button.setAttribute('aria-expanded', 'false');
+    }
     if (offset && place.symbol !== 'dome') {
         const [dx, dy] = offset;
         const leader = document.createElement('span');
@@ -55,7 +60,7 @@ function markerButton(place, open, offset) {
 }
 
 export function mountMapPlaces(root, map, cityToggle, signal, fog = true, atlas) {
-    const places = JSON.parse(root.dataset.places);
+    const places = [...JSON.parse(root.dataset.placePreviews ?? '[]'), ...JSON.parse(root.dataset.places)];
     const byName = new Map(places.map(place => [place.name, place]));
     const aliases = new Set(places.flatMap(place => place.aliases ?? []));
     const find = selector => root.parentElement.querySelector(selector);
@@ -74,8 +79,10 @@ export function mountMapPlaces(root, map, cityToggle, signal, fog = true, atlas)
     zoomButton.after(detailButton);
     detailButton.addEventListener('click', () => atlas.jump(selected.detailTarget), { signal });
     signal.addEventListener('abort', () => detailButton.remove(), { once: true });
-    const cityDialog = find('[data-city-plan]');
-    const cityPlan = cityDialog && mountCityPlan(cityDialog, labelsToggle, find('[data-maddraxiversum-fog]'), signal);
+    const cityPlans = new Map([...root.parentElement.querySelectorAll('[data-city-plan]')].map(dialog => [
+        dialog.dataset.atlas || 'waashton', mountCityPlan(dialog, labelsToggle, find('[data-maddraxiversum-fog]'), signal),
+    ]));
+    const cityPlan = () => cityPlans.get(selected?.planAtlas ?? 'waashton');
     const plans = new Map([...root.parentElement.querySelectorAll('[data-place-plan]')]
         .map(dialog => [dialog.dataset.placePlan, dialog]));
     const filters = Object.fromEntries([...controls.querySelectorAll('[data-place-filter]')]
@@ -100,6 +107,7 @@ export function mountMapPlaces(root, map, cityToggle, signal, fog = true, atlas)
     }
 
     function visible(place) {
+        if (place.previewFor) return fog && cityToggle.checked;
         if (fog && !place.visibleWithFog) return false;
         if (hydritTypes.has(place.type)) return filters.hydritenorte.checked && filters[place.type].checked;
         if (place.type === 'cave' || place.type === 'tech') return filters.bunker.checked || filters.tech.checked;
@@ -132,11 +140,11 @@ export function mountMapPlaces(root, map, cityToggle, signal, fog = true, atlas)
             zueri: 'Züri erkunden', temple: 'Zur Tempelruine',
             millan: 'Millan erkunden', montsaa: 'Umland von Millan',
         }[target] ?? '';
-        const showPlan = (selected.cityPlan && cityPlan) || (map.getZoom() === 12 && plans.has(selected.name));
+        const showPlan = (selected.cityPlan && cityPlan()) || (map.getZoom() === 12 && plans.has(selected.name));
         if (showPlan) {
             zoomButton.hidden = false;
             zoomButton.setAttribute('aria-haspopup', 'dialog');
-            zoomButton.textContent = selected.cityPlan ? 'Zum vergrößerten Stadtplan' : 'Zum vergrößerten Ortsplan';
+            zoomButton.textContent = selected.cityPlan && !selected.planAtlas ? 'Zum vergrößerten Stadtplan' : 'Zum vergrößerten Ortsplan';
             return;
         }
         zoomButton.removeAttribute('aria-haspopup');
@@ -208,7 +216,8 @@ export function mountMapPlaces(root, map, cityToggle, signal, fog = true, atlas)
 
     function close(restoreFocus = false) {
         if (!selected) return;
-        if (cityDialog?.open) cityDialog.close();
+        const dialog = cityPlan()?.dialog;
+        if (dialog?.open) dialog.close();
         const plan = plans.get(selected.name);
         if (plan?.open) plan.close();
         const button = markers.get(selected)?.button;
@@ -224,6 +233,10 @@ export function mountMapPlaces(root, map, cityToggle, signal, fog = true, atlas)
     function open(place) {
         if (!markers.has(place)) return;
         close();
+        if (place.previewFor) {
+            root.dispatchEvent(new CustomEvent('countryrequest', { detail: place.previewFor }));
+            return;
+        }
         map.closePopup();
         map.fire('placeopen');
         selected = place;
@@ -249,7 +262,7 @@ export function mountMapPlaces(root, map, cityToggle, signal, fog = true, atlas)
         renderedBounds = map.getBounds().pad(0.5);
         if (selected && (!visible(selected) || zoom < selected.minZoom || zoom > 12)) {
             // Der Ortsmarker wird gleich entfernt und kann den Fokus nicht behalten.
-            const hadFocus = card.contains(document.activeElement) || cityDialog?.contains(document.activeElement);
+            const hadFocus = card.contains(document.activeElement) || cityPlan()?.dialog.contains(document.activeElement);
             close();
             if (hadFocus) root.focus({ preventScroll: true });
         }
@@ -281,7 +294,7 @@ export function mountMapPlaces(root, map, cityToggle, signal, fog = true, atlas)
                 if (item) layer.removeLayer(item.marker);
                 const button = markerButton(place, open, layout.offset);
                 button.style.fontSize = diameter + 'px';
-                button.setAttribute('aria-expanded', String(selected === place));
+                if (!place.previewFor) button.setAttribute('aria-expanded', String(selected === place));
                 const icon = L.divIcon({
                     className: 'place-marker place-z' + zoom + (place.compact ? ' place-compact' : ''), html: button,
                     iconSize: [diameter, diameter], iconAnchor: [diameter / 2, diameter / 2],
@@ -347,11 +360,11 @@ export function mountMapPlaces(root, map, cityToggle, signal, fog = true, atlas)
     }
     find('[data-place-close]').addEventListener('click', () => close(true), { signal });
     root.parentElement.addEventListener('keydown', event => {
-        if (event.key === 'Escape' && selected && !cityDialog?.open && !plans.get(selected.name)?.open) close(true);
+        if (event.key === 'Escape' && selected && !cityPlan()?.dialog.open && !plans.get(selected.name)?.open) close(true);
     }, { signal });
     zoomButton.addEventListener('click', () => {
-        if (selected.cityPlan && cityPlan) {
-            cityPlan.open(selected, fog);
+        if (selected.cityPlan && cityPlan()) {
+            cityPlan().open(selected, fog);
             return;
         }
         const zoom = 12;
@@ -411,7 +424,7 @@ export function mountMapPlaces(root, map, cityToggle, signal, fog = true, atlas)
         setFog(active) {
             fog = active;
             render();
-            cityPlan?.setFog(active);
+            for (const plan of cityPlans.values()) plan.setFog(active);
             if (selected?.fogText) showYear('2556');
         },
     };

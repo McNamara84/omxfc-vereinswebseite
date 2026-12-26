@@ -4,6 +4,9 @@
         @if ($showMap)
             <div id="map" data-maddraxiversum-map
                  data-places="{{ json_encode($places, JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) }}"
+                 @if ($placePreviews)
+                     data-place-previews="{{ json_encode($placePreviews, JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE) }}"
+                 @endif
                  data-max-zoom="{{ $maxZoom }}"
                  @if ($millan)
                      data-millan-url="{{ url('maddraxiversum/karte/ittalya/millan/__asset__').$reviewQuery }}"
@@ -99,7 +102,10 @@
                 @endisset
             @endforeach
             @if ($waashton)
-                @include('maddraxiversum.waashton')
+                @include('maddraxiversum.city-plan', ['plan' => $waashton, 'atlas' => 'waashton', 'name' => 'Waashton', 'title' => 'Stadtplan von Waashton'])
+            @endif
+            @if ($maryland)
+                @include('maddraxiversum.city-plan', ['plan' => $maryland, 'atlas' => 'maryland', 'name' => 'Maryland', 'title' => 'Ortspläne von Maryland'])
             @endif
             @include('maddraxiversum.feedback')
             @if ($offers || $cycleOffers)

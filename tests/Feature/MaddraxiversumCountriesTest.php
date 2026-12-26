@@ -53,7 +53,7 @@ test('the base costs 100 and countries cannot be bought ahead of it', function (
 test('the table and fog charge the same wallet only once in any order', function (): void {
     $user = $this->actingMember('Mitglied', 145);
     $this->actingAs($user);
-    $prices = [100, 20, 50, 10, 20, 50, 25, 10, 10, 10, 10, 50, 10, 10, 10];
+    $prices = [100, 20, 50, 10, 20, 50, 25, 10, 10, 10, 10, 50, 30, 10, 10, 10];
     $rewards = Reward::whereIn('slug', MaddraxiversumAccess::slugs())->get()->keyBy('slug');
     expect($rewards)->toHaveCount(count($prices));
     foreach (MaddraxiversumAccess::slugs() as $index => $slug) {
@@ -79,7 +79,7 @@ test('the table and fog charge the same wallet only once in any order', function
         ->and(array_column($initial->viewData('cycleOffers'), 'cost'))->toBe([10, 10, 10]);
     $url = route('maddraxiversum.purchase', 'sveedi');
     $this->postJson($url, ['cost' => 25])->assertCreated()->assertExactJson(['cost' => 25]);
-    $this->postJson($url, ['cost' => 25])->assertUnprocessable()->assertJsonCount(10, 'offers');
+    $this->postJson($url, ['cost' => 25])->assertUnprocessable()->assertJsonCount(11, 'offers');
     Livewire::test(BelohnungenIndex::class)->call('purchase', $sveedi->id, 25);
     expect($service->getAvailableBaxx($user))->toBe(20);
     $map = $this->get('/maddraxiversum')->assertOk()->assertSee('Kalskroona')->assertDontSee('Züri')->assertDontSee('Kobenhachen');
@@ -90,7 +90,7 @@ test('the table and fog charge the same wallet only once in any order', function
     $this->postJson(route('maddraxiversum.purchase', 'suizza'), ['cost' => 20])->assertUnprocessable();
     $map = $this->actingAs($user->fresh())->get('/maddraxiversum')->assertSee('Kalskroona')->assertSee('Züri');
     expect($map->viewData('places'))->toHaveCount(77)
-        ->and($map->viewData('offers'))->toHaveCount(9)
+        ->and($map->viewData('offers'))->toHaveCount(10)
         ->and($service->getAvailableBaxx($user))->toBe(0)
         ->and(RewardPurchase::where('user_id', $user->id)->count())->toBe(3)
         ->and(Activity::where('user_id', $user->id)->where('action', 'reward_unlocked')->count())->toBe(3);
@@ -218,7 +218,7 @@ test('a migration and seeding preserve old purchases, country prices and manual 
         ->and(Reward::active()->whereIn('slug', MaddraxiversumAccess::slugs())->count())->toBe(count(MaddraxiversumAccess::slugs()) - 1)
         ->and(app(RewardService::class)->getAvailableBaxx($user))->toBe(0);
     $map = $this->actingAs($user)->get('/maddraxiversum')->assertOk();
-    expect($map->viewData('places'))->toHaveCount(59)->and($map->viewData('offers'))->toHaveCount(11)
+    expect($map->viewData('places'))->toHaveCount(59)->and($map->viewData('offers'))->toHaveCount(12)
         ->and($map->viewData('offers')[2]['notice'])->toBe('Erscheint mit dem nächsten Update');
     $region->update(['is_active' => false]);
     $extension->down();
@@ -230,6 +230,7 @@ test('a migration and seeding preserve old purchases, country prices and manual 
     ['new-jersey', '2026_12_21_190000_add_maddraxiversum_new_jersey.php'],
     ['sylvaania', '2026_12_21_200000_add_maddraxiversum_sylvaania.php'],
     ['district-of-columbia', '2026_12_22_160000_add_maddraxiversum_district_of_columbia.php'],
+    ['maryland', '2026_12_26_140000_add_maddraxiversum_maryland.php'],
 ]);
 
 test('each country can be purchased first from the map at its own price', function (string $country, int $price): void {
@@ -247,5 +248,5 @@ test('each country can be purchased first from the map at its own price', functi
 })->with([
     ['suizza', 20], ['doyzland', 50], ['beljeq', 10],
     ['fraace', 20], ['britana', 50], ['sveedi', 25], ['thul-izela', 10], ['new-york', 10], ['new-jersey', 10], ['sylvaania', 10],
-    ['district-of-columbia', 50],
+    ['district-of-columbia', 50], ['maryland', 30],
 ]);
