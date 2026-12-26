@@ -95,10 +95,11 @@ countryTest('a member unlocks the map, Sveedi in the fog and Suizza in the table
     await expect(table.locator('caption')).toContainText('Pazifa-See');
     await expect(table.locator('caption')).toContainText('Midaa-See');
     await expect(table.locator('caption')).toContainText('Südpolarmeer');
-    await expect(table.getByText('Zuerst Maddraxiversum freischalten')).toHaveCount(14);
+    await expect(table.getByText('Zuerst Maddraxiversum freischalten')).toHaveCount(15);
     for (const name of ['Meeraka', 'Expedition', 'Kratersee']) {
         await expect(table.getByRole('row').filter({ hasText: 'Reiserouten · ' + name })).toContainText('10 Baxx');
     }
+    await expect(table.getByRole('row').filter({ hasText: 'Maryland' })).toContainText('30 Baxx');
     await expect(table.getByRole('row').filter({ hasText: 'District of Columbia' })).toContainText('50 Baxx');
     await expect(table.getByRole('row').filter({ hasText: 'New York (Bundesstaat)' })).toContainText('10 Baxx');
     await expect(table.getByRole('row').filter({ hasText: 'Sylvaania' })).toContainText('10 Baxx');
@@ -153,7 +154,7 @@ countryTest('a member unlocks the map, Sveedi in the fog and Suizza in the table
         balance: JSON.parse(element.dataset.countryWallet).availableBaxx,
         countries: JSON.parse(element.dataset.countryOffers).map(offer => offer.country),
     }));
-    expect(state).toEqual({ balance: 0, countries: ['doyzland', 'beljeq', 'fraace', 'britana', 'thul-izela', 'new-york', 'new-jersey', 'sylvaania', 'district-of-columbia'] });
+    expect(state).toEqual({ balance: 0, countries: ['doyzland', 'beljeq', 'fraace', 'britana', 'thul-izela', 'new-york', 'new-jersey', 'sylvaania', 'district-of-columbia', 'maryland'] });
     const button = map.locator('.country-unlock').first();
     await expect(button).toBeVisible();
     await button.click();
@@ -743,6 +744,46 @@ test('New Jersey unlocks its coastal places separately from New York', async ({ 
     await former.press('Space');
     await expect(page.locator('[data-place-card]')).toContainText('2039');
     await expect(page.locator('[data-place-card]')).not.toContainText('Grancentation');
+});
+
+test('the free island opens the Maryland offer and the purchase restores its Z12 plan', async ({ page }) => {
+    test.setTimeout(150_000);
+    await page.setViewportSize({ width: 1440, height: 1000 });
+    await login(page, fixture('country-admin').email);
+    await visitFogMap(page, 39.26, -76.3);
+    const map = page.locator('#map');
+    const island = map.getByRole('button', { name: 'Insel der Höllenhunde · Insel' });
+    const preview = map.getByRole('button', { name: 'Insel der Höllenhunde · Ortsblatt freischalten' });
+    await expect(island).toHaveCount(0);
+    await preview.press('Enter');
+    const buy = page.getByRole('button', { name: 'Für 30 Baxx freischalten' });
+    await expect(buy).toBeEnabled();
+    const purchase = page.waitForResponse('**/laender/maryland/freischalten');
+    await buy.click();
+    expect((await purchase).status()).toBe(201);
+    await expect(island).toBeInViewport({ timeout: 30_000 });
+    await expect(preview).toHaveCount(0);
+    await expectDetailTiles(page, '1179/1561');
+    await island.click();
+    const open = page.getByRole('button', { name: 'Zum vergrößerten Ortsplan' });
+    await open.click();
+    const plan = page.getByRole('dialog', { name: 'Ortspläne von Maryland' });
+    await expect(plan.locator('img')).toHaveJSProperty('naturalWidth', 1152, { timeout: 15_000 });
+    await expect(plan.locator('img')).toHaveAttribute('src', /ittalya\/maryland\/hoellenhunde/);
+    await plan.getByRole('group', { name: 'Schauplätze' }).getByRole('button', { name: 'Bootsgrotte' }).click();
+    await expect(plan.locator('h3')).toHaveText('Bootsgrotte');
+    await plan.getByLabel('Beschriftungen').uncheck();
+    await expect(plan.locator('.city-plan-label').first()).toBeHidden();
+    await page.setViewportSize({ width: 390, height: 844 });
+    await plan.getByRole('button', { name: 'Ostufer', exact: true }).click();
+    const sites = plan.getByRole('group', { name: 'Schauplätze' });
+    for (const name of ['Wirtshaus & Hof', 'Dorfplatz']) {
+        await sites.getByRole('button', { name, exact: true }).click();
+        await expect(plan.locator('h3')).toHaveText(name);
+    }
+    await page.setViewportSize({ width: 1440, height: 1000 });
+    await page.keyboard.press('Escape');
+    await expect(open).toBeFocused();
 });
 
 test('Waashton unlocks for 50 Baxx and shares labels and fog with its city plan', async ({ page }) => {

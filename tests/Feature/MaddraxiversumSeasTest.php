@@ -208,16 +208,28 @@ test('the sea excludes the thirteen islands and the separate rock belonging to S
     }
     foreach ([
         [55.675706, 12.578745], [17.971389, -76.793056],
-        [54.182, 7.884], [60.84, 2.65], [51.466, 1.47], [39.26, -76.30], [-.032, -47.77],
+        [54.182, 7.884], [60.84, 2.65], [51.466, 1.47], [-.032, -47.77],
     ] as $point) {
         expect($all->contains(...$point))->toBeFalse();
     }
+    // Die Insel der Höllenhunde bleibt auch vor dem Kauf des Ortsblatts frei.
+    expect($sea->regionAt(39.26, -76.30))->toBe('sea')->and($all->contains(39.26, -76.30))->toBeTrue();
     foreach ([[55.88224, 15.83817], [38.88, -74.14], [46, -28], [25.04375, -45.71458], [51.4348361, 1.4423283], [55.5, 3.2], [56.4, 17.0], [55.13, 14.915], [25, -90]] as $point) {
         $this->assertSame('sea', $sea->regionAt(...$point), implode(',', $point));
     }
     // Eine Seereise durch Doggarland muss auf beiden Seiten der Insel abbrechen.
     $paths = $sea->visiblePaths([[60.84, 2.1], [60.84, 3.2]]);
     expect($paths)->toHaveCount(2)->and($paths[0][1][1])->toBeLessThan(2.65)->and($paths[1][0][1])->toBeGreaterThan(2.65);
+});
+
+test('the sea mask follows the same precise island outlines as the Sveedi atlas', function (): void {
+    $sveedi = File::json(resource_path('maps/maddraxiversum/fog/sveedi.json'));
+    $islands = array_filter($sveedi, static fn (string $key): bool => str_starts_with($key, 'Insel '), ARRAY_FILTER_USE_KEY);
+    $coasts = iterator_to_array((new MaddraxiversumCoasts)->rings(15, 55, 17, 57));
+    expect($islands)->toHaveCount(14);
+    foreach ($islands as $name => $outline) {
+        $this->assertTrue(in_array($outline, $coasts, true), $name);
+    }
 });
 
 test('coast blocks are complete and corrupt coverage fails closed', function (): void {

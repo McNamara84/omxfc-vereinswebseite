@@ -349,7 +349,7 @@ def main():
     # position of a town differs slightly from the original elevation sample.
     sites = {p["name"]: Point(p["lon"], p["lat"]).buffer(.006, quad_segs=3)
              for p in load(ROOT / "places.json")
-             if p["region"] not in ("sea", "district-of-columbia")
+             if p["region"] not in ("sea", "district-of-columbia", "maryland")
              and p["type"] not in ("hydrit", "abandoned", "station", "water")}
     new_york = write_new_york(sites["La’berty"])
     new_jersey = write_new_jersey(new_york)
@@ -368,7 +368,7 @@ def main():
     # Enclose their outlines, including the uneven shore around Doggarland.
     for lon, lat, dx, dy in [
         (2.65, 60.84, .25, .085), (7.884, 54.182, .028, .02), (1.47, 51.466, .022, .011),
-        (-76.30, 39.26, .015, .012), (-47.77, -.032, .01, .01),
+        (-47.77, -.032, .01, .01),
         # Thul’Izela, MX 28. The frozen delta and glacier toe extend into the old sea polygon.
         (-22.194, 64.013, .031, .0096), (-22.143, 64.013, .021, .009),
     ]:
@@ -426,7 +426,11 @@ def main():
     shore = shape(load(SOURCES / "new-jersey-coast.geojson")["geometry"])
     for i, ring in enumerate(rings(shore.intersection(jersey_window).intersection(sea))):
         land[f"coast,nj,{i}"] = ring
-    for i, geom in enumerate(islands + [pin for pin in pins if sea.intersects(pin)]):
+    # Keep the seven-decimal island outlines shared by the atlas, the
+    # entitlement and the sea. The general rings() helper rounds to six.
+    for i, outline in enumerate(outlines.values()):
+        land[f"detail-{i}"] = outline
+    for i, geom in enumerate((pin for pin in pins if sea.intersects(pin)), start=len(outlines)):
         land[f"detail-{i}"] = next(rings(geom))
     nordmeer_shores(land, sea)
     pazifa_shores(land, sea)
@@ -435,6 +439,9 @@ def main():
     # Clip only the finished coast so the finer Potomac outline does not
     # affect raster sampling elsewhere in the Atlantic.
     replace_shores(land, [load(Path(__file__).with_name("waashton-ufer.json"))], "potomac")
+    # The tidal mask already protects the quay and the swamp. A pin at the
+    # centre of the island would hide public terrain behind the paid site.
+    replace_shores(land, [load(Path(__file__).with_name("maryland-ufer.json"))], "chesapeake")
     # The tidal Potomac and the three marinas belong to the paid district.
     # Reserve its whole footprint instead of placing individual coastal pins.
     for i, ring in enumerate(load(ROOT / "fog/district-of-columbia.json").values()):

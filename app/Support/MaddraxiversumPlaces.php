@@ -21,7 +21,7 @@ final readonly class MaddraxiversumPlaces
         10 => [19, 30], 11 => [20, 32], 12 => [21, 34],
     ];
 
-    // Ab Z10 passen die Namen in den schmalen Distrikt. Am Tidal Basin
+    // Ohne Maryland passen Namen erst ab Z10 in den schmalen Distrikt. Am Tidal Basin
     // liegen Waashton und die Maarina auf Z12 nur 38 px auseinander.
     private const array CITY_PLAN_SIZES = [
         7 => [18, 24], 8 => [18, 26], 9 => [18, 28],
@@ -29,6 +29,8 @@ final readonly class MaddraxiversumPlaces
     ];
 
     private array $cityRegions;
+
+    private array $layouts;
 
     public function __construct(private MaddraxiversumFog $fog) {}
 
@@ -55,12 +57,16 @@ final readonly class MaddraxiversumPlaces
     }
 
     /** @return list<array<string, mixed>> */
-    public function catalog(bool $admin): array
+    private function layouts(): array
     {
+        if (isset($this->layouts)) {
+            return $this->layouts;
+        }
         $json = File::get(resource_path('maps/maddraxiversum/places.json'));
         $sizeKey = json_encode([self::SIZES, self::COMPACT_SIZES, self::CITY_PLAN_SIZES], JSON_THROW_ON_ERROR);
         $key = hash('sha256', $json.$this->fog->fingerprint().$sizeKey.MaddraxiversumFog::LABEL_MARGIN);
-        $places = Cache::remember('maddraxiversum.places.v7.'.$key, now()->addWeek(), function () use ($json): array {
+
+        return $this->layouts = Cache::remember('maddraxiversum.places.v8.'.$key, now()->addWeek(), function () use ($json): array {
             /**
              * @var list<array{
              *     name: string, region: string, lat: float, lon: float, minZoom: int, side: string, width: int,
@@ -71,7 +77,9 @@ final readonly class MaddraxiversumPlaces
              */
             $places = json_decode($json, true, flags: JSON_THROW_ON_ERROR);
             foreach ($places as &$place) {
-                $place['visibleWithFog'] = $this->fog->allows($place['region']) && $this->fog->contains($place['lat'], $place['lon']);
+                $region = $this->fog->regionAt($place['lat'], $place['lon']);
+                $place['visibleWithFog'] = $this->fog->allows($place['region']) && $region !== null;
+                $preview = isset($place['previewFor']) && $region === 'sea';
                 unset($place['region']);
                 $sizes = match (true) {
                     isset($place['cityPlan']) => self::CITY_PLAN_SIZES,
@@ -105,7 +113,7 @@ final readonly class MaddraxiversumPlaces
                     );
                     [$dx, $dy] = $offset ?? [0, 0];
                     /** @param array{int, int} $anchor */
-                    $visible = fn (array $anchor): bool => $place['visibleWithFog'] && $this->fog->revealsLabel(
+                    $visible = fn (array $anchor): bool => ($place['visibleWithFog'] || $preview) && $this->fog->revealsLabel(
                         $place['lat'], $place['lon'], $zoom, $width, $height, $anchor[0] - $dx, $anchor[1] - $dy,
                     );
                     $fogAnchors = array_values(array_filter($anchors, $visible));
@@ -128,12 +136,42 @@ final readonly class MaddraxiversumPlaces
 
             return $places;
         });
+    }
 
+    /**
+     * Nur das öffentliche Inselzeichen ausliefern, niemals das gesperrte Ortsblatt.
+     *
+     * @param  list<string>  $countries
+     * @return list<array<string, mixed>>
+     */
+    public function previews(array $countries): array
+    {
+        if (! $countries) {
+            return [];
+        }
+
+        $markers = [];
+        foreach ($this->layouts() as $place) {
+            if (isset($place['previewFor']) && in_array($place['previewFor'], $countries, true)
+                && $this->fog->regionAt($place['lat'], $place['lon']) === 'sea') {
+                $markers[] = array_intersect_key($place, array_flip([
+                    'name', 'type', 'lat', 'lon', 'minZoom', 'compact', 'layouts', 'previewFor',
+                ]));
+            }
+        }
+
+        return $markers;
+    }
+
+    /** @return list<array<string, mixed>> */
+    public function catalog(bool $admin): array
+    {
+        $places = $this->layouts();
         $visible = $admin ? $places : array_values(array_filter($places, static fn (array $place): bool => $place['visibleWithFog']));
         $names = array_column($visible, 'name');
         foreach ($visible as &$place) {
             $text = $place['fogText'] ?? null;
-            unset($place['fogText']);
+            unset($place['fogText'], $place['previewFor']);
             if ($text && ! $this->fog->allows($text['requires'])) {
                 unset($text['requires']);
                 if ($admin) {

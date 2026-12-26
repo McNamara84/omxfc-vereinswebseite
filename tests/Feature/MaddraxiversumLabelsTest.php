@@ -25,14 +25,14 @@ test('each mapped place has one marker and safe label positions at every detail 
     $fog = new MaddraxiversumFog(array_keys(MaddraxiversumAccess::COUNTRIES));
     $service = new MaddraxiversumPlaces($fog);
     $places = collect($service->catalog(true));
-    expect($places)->toHaveCount(271)
-        ->and($places->where('visibleWithFog', true))->toHaveCount(231)
-        ->and($places->unique('name'))->toHaveCount(271)
+    expect($places)->toHaveCount(279)
+        ->and($places->where('visibleWithFog', true))->toHaveCount(239)
+        ->and($places->unique('name'))->toHaveCount(279)
         ->and($places->countBy('type')->all())->toMatchArray([
-            'city' => 121, 'ruin' => 67, 'history' => 15, 'site' => 7, 'water' => 3, 'cave' => 1, 'bunker' => 31, 'tech' => 1,
+            'city' => 124, 'ruin' => 68, 'history' => 17, 'site' => 9, 'water' => 3, 'cave' => 1, 'bunker' => 31, 'tech' => 1,
             'hydrit' => 14, 'abandoned' => 3, 'station' => 8,
         ])
-        ->and($places->countBy('minZoom')->all())->toMatchArray([6 => 2, 7 => 50, 8 => 67, 9 => 46, 10 => 50, 11 => 12, 12 => 44])
+        ->and($places->countBy('minZoom')->all())->toMatchArray([6 => 2, 7 => 51, 8 => 68, 9 => 49, 10 => 53, 11 => 12, 12 => 44])
         ->and($places->firstWhere('name', 'Neu-Drytor'))->toMatchArray(['type' => 'hydrit', 'lat' => 25.04375, 'lon' => -45.71458])
         ->and($places->firstWhere('name', 'En’jak'))->toMatchArray(['type' => 'station', 'minZoom' => 9])
         ->and($places->firstWhere('name', 'Amerdaam'))->toMatchArray(['type' => 'water'])
@@ -98,8 +98,7 @@ test('each mapped place has one marker and safe label positions at every detail 
         foreach ($place['layouts'] as $zoom => $layout) {
             if (! $place['visibleWithFog']) {
                 expect($layout['fogAnchors'])->toBe([]);
-            } elseif (($place['name'] === 'Neu-Martok’shimre' && $zoom === 8) || $place['name'] === 'Sisco South'
-                || ($place['name'] === 'Waashton' && $zoom < 10)) {
+            } elseif (($place['name'] === 'Neu-Martok’shimre' && $zoom === 8) || $place['name'] === 'Sisco South') {
                 // In diesen schmalen Ausschnitten passt nur das Zeichen in die Freigabe.
                 expect($layout)->toHaveKey('fogAnchors', [])
                     ->and($place['visibleWithFog'])->toBeTrue();
@@ -114,7 +113,7 @@ test('each mapped place has one marker and safe label positions at every detail 
     }
 
     Event::fake([CacheHit::class]);
-    expect($service->catalog(true))->toBe($places->all());
+    expect((new MaddraxiversumPlaces($fog))->catalog(true))->toBe($places->all());
     Event::assertDispatched(CacheHit::class, fn ($event) => str_starts_with($event->key, 'maddraxiversum.places.'));
 });
 
@@ -208,7 +207,11 @@ test('labels with fog must fit completely including their margins', function ():
     expect($mountains['Eisgebirge'])->toMatchArray(['size' => 15, 'angle' => -20])
         ->not->toHaveKey('compact')
         ->and($mountains)->not->toHaveKey('Blue Mountain Peak');
-    $regionalNames = [7 => ['Sylvaania', 'New Jersey'], 8 => ['Sylvaania', 'New Jersey'], 9 => ['New Jersey']];
+    $regionalNames = [
+        7 => ['Sylvaania', 'New Jersey', 'Maryland'],
+        8 => ['Sylvaania', 'New Jersey', 'Maryland'],
+        9 => ['New Jersey', 'Maryland'],
+    ];
     foreach ($levels as $zoom => $labels) {
         $regions = array_column(array_filter($labels, static fn (array $label) => $label['kind'] === 'region'), 'name');
         expect($regions)->toEqualCanonicalizing($regionalNames[$zoom] ?? [])

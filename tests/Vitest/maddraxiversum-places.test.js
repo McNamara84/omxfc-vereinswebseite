@@ -3,8 +3,9 @@ import L from 'leaflet';
 import http from '../../resources/js/http/client';
 import journeys from '../../resources/maps/maddraxiversum/journeys.json';
 import places from '../../resources/maps/maddraxiversum/places.json';
+import maryland from '../../resources/maps/maddraxiversum/maryland.json';
 import waashton from '../../resources/maps/maddraxiversum/waashton.json';
-import cityPlanTemplate from '../../resources/views/maddraxiversum/waashton.blade.php?raw';
+import cityPlanTemplate from '../../resources/views/maddraxiversum/city-plan.blade.php?raw';
 import { mountMapLabels } from '../../resources/js/maddraxiversum-labels';
 import { mountMapPlaces } from '../../resources/js/maddraxiversum-places';
 import { createJourneyLayer } from '../../resources/js/maddraxiversum-paths';
@@ -68,7 +69,7 @@ beforeEach(() => {
     // Synthetische Anker für die Layoutprüfung. Den realen Nebel prüft der PHP-Test.
     const box = { width: 96, height: 24, size: 19, diameter: 28, anchors: [[-23, 12]], fogAnchors: [[119, 12], [-23, 12]] };
     root.dataset.places = JSON.stringify(places.map(place => ({
-        ...place, visibleWithFog: true,
+        ...place, previewFor: undefined, visibleWithFog: true,
         layouts: Object.fromEntries(Array.from({ length: 13 - place.minZoom }, (_, i) => [
             place.minZoom + i,
             place.offsets?.[place.minZoom + i] ? { ...box, offset: place.offsets[place.minZoom + i] }
@@ -845,9 +846,11 @@ it('keeps the reservoir, diner and town individually selectable under the shared
 function openCityPlan(name = 'Waashton', admin = true, fog = true) {
     document.body.insertAdjacentHTML('beforeend', cityPlanTemplate.replace(/{{.*?}}/g, ''));
     const dialog = find('[data-city-plan]');
-    dialog.dataset.cityPlan = JSON.stringify(waashton);
-    dialog.dataset.imageUrl = '/karte/ittalya/waashton/__section__?review=token';
-    dialog.dataset.worldImageUrl = '/karte/welt/waashton/__section__';
+    const atlas = places.find(p => p.name === name).planAtlas ?? 'waashton';
+    dialog.dataset.atlas = atlas;
+    dialog.dataset.cityPlan = JSON.stringify(atlas === 'maryland' ? maryland : waashton);
+    dialog.dataset.imageUrl = '/karte/ittalya/' + atlas + '/__section__?review=token';
+    dialog.dataset.worldImageUrl = '/karte/welt/' + atlas + '/__section__';
     dialog.showModal = vi.fn(() => { dialog.open = true; });
     dialog.close = vi.fn(() => { dialog.open = false; });
     if (admin) {
@@ -914,7 +917,7 @@ it('navigates the projected Waashton sites and mirrors the map controls in both 
 
 it.each(places.filter(place => place.cityPlan))('opens the local section for $name without admin controls', place => {
     const dialog = openCityPlan(place.name, false);
-    expect(dialog.querySelector('img').getAttribute('src')).toBe('/karte/ittalya/waashton/' + place.cityPlan + '?review=token');
+    expect(dialog.querySelector('img').getAttribute('src')).toBe('/karte/ittalya/' + (place.planAtlas ?? 'waashton') + '/' + place.cityPlan + '?review=token');
     expect(find('[data-site][aria-pressed="true"]')?.dataset.site).toBe(place.cityPlanSite);
     expect(find('[data-plan-fog]')).toBeNull();
     map.fire('journeyopen');
@@ -927,6 +930,59 @@ it('disposes of the open city plan on navigation', () => {
     controller.abort();
     expect(dialog.close).toHaveBeenCalledOnce();
     expect(dialog.open).toBe(false);
+});
+
+it('keeps the island marker public and switches between the purchase prompt and the admin sheet', () => {
+    const data = JSON.parse(root.dataset.places);
+    const island = data.find(place => place.name === 'Insel der Höllenhunde');
+    island.visibleWithFog = false;
+    root.dataset.places = JSON.stringify([island]);
+    root.dataset.placePreviews = JSON.stringify([{ ...island, previewFor: 'maryland' }]);
+    const request = vi.fn();
+    root.addEventListener('countryrequest', request);
+    map.setView([island.lat, island.lon], 12);
+    const layer = mount();
+    const preview = pin(island.name);
+    expect(preview.getAttribute('aria-haspopup')).toBe('dialog');
+    expect(preview.hasAttribute('aria-expanded')).toBe(false);
+    preview.click();
+    expect(request.mock.calls[0][0].detail).toBe('maryland');
+    expect(card.hidden).toBe(true);
+    layer.setFog(false);
+    expect(pins()).toHaveLength(1);
+    pin(island.name).click();
+    expect(card.hidden).toBe(false);
+    expect(request).toHaveBeenCalledOnce();
+    layer.setFog(true);
+    expect(card.hidden).toBe(true);
+    expect(pins()).toHaveLength(1);
+});
+
+it('opens all seven Maryland plans and their numbered, labelled sites with the shared switches', () => {
+    const dialog = openCityPlan('Baltimore');
+    expect(find('[data-plan-zoom]').textContent).toContain('Maryland');
+    expect(find('[data-plan-scale]').textContent).toBe('200 m');
+    for (const [key, section] of Object.entries(maryland.sections)) {
+        const group = [...dialog.querySelectorAll('[data-plan-groups] button')].find(item => item.textContent === section.group);
+        group.click();
+        find('[data-plan-sections] [data-section="' + key + '"]').click();
+        expect(dialog.querySelector('img').getAttribute('src')).toBe('/karte/ittalya/maryland/' + key + '?review=token');
+        expect(dialog.querySelectorAll('svg line')).toHaveLength(section.points.length);
+        for (const point of section.points) {
+            const button = find('[data-site="' + point.site + '"]');
+            expect(button.getAttribute('aria-description')).toBe(point.direction);
+            expect(button.querySelector('.city-plan-label').dataset.number).toBe(point.number);
+            button.click();
+            expect(find('[data-plan-title]').textContent).toBe(maryland.sites[point.site].title);
+            expect(find('[data-plan-kind]').textContent).toContain(maryland.sites[point.site].category);
+            find('[data-plan-back]').click();
+            expect(document.activeElement).toBe(button);
+        }
+    }
+    labels.click();
+    expect(dialog.classList.contains('city-plan-unlabelled')).toBe(true);
+    find('[data-plan-fog]').click();
+    expect(dialog.querySelector('img').getAttribute('src')).toBe('/karte/welt/maryland/fort-haxter');
 });
 
 it('returns focus to the map when an admin restores fog over a locked district from the plan', () => {
