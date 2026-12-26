@@ -14,6 +14,9 @@
             <div class="zt-actions">
                 <a class="zt-btn zt-primary" href="{{ route('zeitleiste.index', ['entwurf' => 1]) }}">Entwurf öffnen</a>
                 <a class="zt-btn" href="{{ route('verwaltung.zeitleiste', ['changes' => (int) !request()->boolean('changes')]) }}">{{ request()->boolean('changes') ? 'Alle anzeigen' : 'Nur Änderungen' }}</a>
+                @if($withoutIssue)
+                    <a class="zt-btn" href="{{ route('verwaltung.zeitleiste', ['ohne_heft' => (int) !request()->boolean('ohne_heft')]) }}">{{ request()->boolean('ohne_heft') ? 'Alle anzeigen' : count($withoutIssue).' ohne Heftangabe' }}</a>
+                @endif
             </div>
             @if($removed)
                 <details>
@@ -31,9 +34,10 @@
                         <p>Bislang {{ $old['label'] }} · {{ $old['title'] }} · Stufe {{ $old['level'] }} · {{ implode(', ', $old['sources']) }} · {{ $old['preview'] ? 'mit Vorschau' : 'intern' }}</p>
                     @endif
                     @if($item['world'])<b>Alternative Zeitlinie · {{ $item['world'] }}</b>@endif
+                    @if(isset($item['region']))<b>{{ $item['region'] }}</b>@endif
                     <p>{{ $item['text'] }}</p>
                     <p>{{ implode(', ', $item['sources']) }} · <a target="_blank" rel="noopener" href="https://de.maddraxikon.com/index.php?oldid={{ $draft['pages'][$item['page']]['revision'] }}">Quellfassung ↗</a></p>
-                    <form method="post" action="{{ route('verwaltung.zeitleiste.decide', ['item' => $id] + request()->only('page', 'changes')) }}">
+                    <form method="post" action="{{ route('verwaltung.zeitleiste.decide', ['item' => $id] + request()->only('page', 'changes', 'ohne_heft')) }}">
                         @csrf
                         <input type="hidden" name="edition" value="{{ $edition->id }}">
                         <input type="hidden" name="version" value="{{ $edition->version }}">

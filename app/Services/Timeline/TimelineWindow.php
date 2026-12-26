@@ -24,7 +24,7 @@ final class TimelineWindow
     /** @param array<string,mixed> $event */
     private function matches(array $event, string $query): bool
     {
-        $text = implode(' ', [$event['title'], $event['text'], $event['label'], $event['world'], implode(' ', $event['sources'])]);
+        $text = implode(' ', [$event['title'], $event['text'], $event['label'], $event['world'], $event['region'] ?? '', implode(' ', $event['sources'])]);
 
         return str_contains($this->normalize($text), $query);
     }
@@ -40,13 +40,17 @@ final class TimelineWindow
      */
     public function build(array $events, array $input): array
     {
-        // Stable sorting preserves the narrative order of events with the same date.
-        uasort($events, fn ($a, $b) => self::anchor($a) <=> self::anchor($b));
+        $level = $input['stufe'] ?? 'epoche';
+        // A dated alternative may be listed above January. Keep the narrative order within each day.
+        uasort($events, static function ($a, $b) use ($level): int {
+            $byYear = ($a['sortYear'] ?? self::anchor($a)) <=> ($b['sortYear'] ?? self::anchor($b));
+
+            return $byYear !== 0 || $level !== 'monat' ? $byYear : [$a['month'], $a['day']] <=> [$b['month'], $b['day']];
+        });
         $detail = $input['ereignis'] ?? null;
         abort_if($detail !== null && ! isset($events[$detail]), 404);
         $key = $input['auswahl'] ?? $detail ?? '';
         $anchor = $events[$key] ?? reset($events);
-        $level = $input['stufe'] ?? 'epoche';
         $year = (int) ($input['jahr'] ?? self::anchor($anchor));
         $century = TimelineParser::century($year);
         $month = (int) ($input['monat'] ?? $anchor['month'] ?? 1);

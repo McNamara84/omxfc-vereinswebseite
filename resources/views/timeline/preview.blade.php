@@ -1,9 +1,9 @@
-<x-app-layout title="Zeitleiste – Offizieller MADDRAX Fanclub e. V." description="Reise durch die Geschichte des Maddraxiversums von der Vorzeit bis zum 10. Jahrhundert.">
+<x-app-layout title="Zeitleiste – Offizieller MADDRAX Fanclub e. V." description="Entdecke die Geschichte des Maddraxiversums und die zugehörigen Romanhefte.">
     <section class="zt zt-intro">
         <div class="zt-box">
             <p class="zt-kicker">Lesen &amp; Entdecken · Vorschau</p>
             <h1>Zeitleiste</h1>
-            <p>Wie kam das Leben auf den Mars? Was geschah in der Antarktis? Reise von der Vorzeit bis zum 10. Jahrhundert durch das Maddraxiversum. Entdecke Zusammenhänge, alternative Welten und die passenden Hefte.</p>
+            <p>Wie kam das Leben auf den Mars? Was geschah in der Antarktis? Entdecke die Geschichte des Maddraxiversums{{ $includes2012 ? ' von der Vorzeit bis 2012' : '' }}, alternative Welten und die passenden Hefte.</p>
             @if($teasers)
                 <div class="zt-examples">
                     @foreach($teasers as $item)

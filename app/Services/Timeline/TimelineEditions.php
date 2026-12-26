@@ -43,6 +43,11 @@ final class TimelineEditions
         $current = $last->status === 'published' ? $previous : $this->snapshot();
         $titles = $this->titles();
         $articles = $client->timelineArticles($titles);
+        $reference = $current['events'] === [] ? $previous : $current;
+        if (isset($articles['2012']) && ! isset($reference['pages'][$articles['2012']['id']])) {
+            // The migration may have deferred the extension while an older review was open.
+            $reference = TimelineExpansion2012::extend($reference);
+        }
         $pages = $events = [];
         foreach ($titles as $title) {
             if (! isset($articles[$title])) {
@@ -52,7 +57,7 @@ final class TimelineEditions
             $page = $article['id'];
             $pages[$page] = ['title' => $title, 'revision' => $article['revision']];
             foreach ($parser->parse($page, $title, $article['content']) as $id => $event) {
-                $saved = $current['events'][$id] ?? $previous['events'][$id] ?? null;
+                $saved = $reference['events'][$id] ?? $previous['events'][$id] ?? null;
                 if ($saved !== null) {
                     $event['title'] = $saved['title'];
                     $event['level'] = min($saved['level'], $event['year'] === null ? 2 : ($event['day'] === null ? 3 : 4));
