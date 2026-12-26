@@ -102,8 +102,9 @@
     color: var(--ink);
     background: var(--gold);
 }
-.city-plan-unlabelled :is(.city-plan-label, svg) { display: none; }
 .city-plan[data-atlas="maryland"] .city-plan-map line { stroke: var(--paper); }
+/* Die Ecke der Trefferfläche am Dorfplatz würde auf kleinen Karten das Wirtshaus verdecken. */
+.city-plan[data-atlas="maryland"] .city-plan-map button { border-radius: 50%; }
 .city-plan[data-atlas="maryland"] .city-plan-map .place-symbol {
     width: 1.4cqw;
     aspect-ratio: 1;
@@ -125,6 +126,7 @@
     font: 500 1.35cqw/1 'IBM Plex Mono', monospace;
 }
 .city-plan-map button:is([aria-pressed=true], :focus-visible, :hover) .city-plan-label::before { color: inherit; }
+.city-plan-unlabelled :is(.city-plan-label, svg) { display: none; }
 .city-plan-map small, .city-plan-map [data-plan-scale] {
     position: absolute;
     bottom: 0;

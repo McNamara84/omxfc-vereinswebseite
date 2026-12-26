@@ -207,7 +207,11 @@ test('labels with fog must fit completely including their margins', function ():
     expect($mountains['Eisgebirge'])->toMatchArray(['size' => 15, 'angle' => -20])
         ->not->toHaveKey('compact')
         ->and($mountains)->not->toHaveKey('Blue Mountain Peak');
-    $regionalNames = [7 => ['Sylvaania', 'New Jersey'], 8 => ['Sylvaania', 'New Jersey'], 9 => ['New Jersey']];
+    $regionalNames = [
+        7 => ['Sylvaania', 'New Jersey', 'Maryland'],
+        8 => ['Sylvaania', 'New Jersey', 'Maryland'],
+        9 => ['New Jersey', 'Maryland'],
+    ];
     foreach ($levels as $zoom => $labels) {
         $regions = array_column(array_filter($labels, static fn (array $label) => $label['kind'] === 'region'), 'name');
         expect($regions)->toEqualCanonicalizing($regionalNames[$zoom] ?? [])

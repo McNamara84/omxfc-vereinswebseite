@@ -19,7 +19,7 @@ Maryland kostet zum Start 30 Baxx. Der Kauf über die Karte oder über `/belohnu
 | Z10 | Morrowhill Manor | Park, Tor, Steintreppe am See und zerstörtes Herrenhaus |
 | Z10 | Fort Haxter | Camp, Funkstation, Hangars, Kasernen und Flugfeld |
 
-Die 29 Ziele sind über die Karte und die Liste des jeweiligen Plans erreichbar. Die Richtungsangaben beziehen sich auf das Gelände. Die sieben Pläne vergrößern einen Ausschnitt von Z12 um den Faktor acht. Der Maßstab zeigt 200 m. Alle Namen verwenden den gemeinsamen Schalter „Beschriftungen“.
+Die 29 Ziele sind über die Punkte und die Namen im jeweiligen Plan erreichbar. Die Richtungsangaben beziehen sich auf das Gelände. Die sieben Pläne vergrößern einen Ausschnitt von Z12 um den Faktor acht. Der Maßstab zeigt 200 m. Alle Namen verwenden den gemeinsamen Schalter „Beschriftungen“.
 
 ## Lageentscheidungen
 

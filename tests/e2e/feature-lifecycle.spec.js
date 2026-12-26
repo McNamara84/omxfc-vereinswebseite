@@ -774,6 +774,14 @@ test('the free island opens the Maryland offer and the purchase restores its Z12
     await expect(plan.locator('h3')).toHaveText('Bootsgrotte');
     await plan.getByLabel('Beschriftungen').uncheck();
     await expect(plan.locator('.city-plan-label').first()).toBeHidden();
+    await page.setViewportSize({ width: 390, height: 844 });
+    await plan.getByRole('button', { name: 'Ostufer', exact: true }).click();
+    const sites = plan.getByRole('group', { name: 'Schauplätze' });
+    for (const name of ['Wirtshaus & Hof', 'Dorfplatz']) {
+        await sites.getByRole('button', { name, exact: true }).click();
+        await expect(plan.locator('h3')).toHaveText(name);
+    }
+    await page.setViewportSize({ width: 1440, height: 1000 });
     await page.keyboard.press('Escape');
     await expect(open).toBeFocused();
 });
