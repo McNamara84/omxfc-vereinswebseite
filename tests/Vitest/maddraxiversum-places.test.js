@@ -4,6 +4,7 @@ import http from '../../resources/js/http/client';
 import journeys from '../../resources/maps/maddraxiversum/journeys.json';
 import places from '../../resources/maps/maddraxiversum/places.json';
 import maryland from '../../resources/maps/maddraxiversum/maryland.json';
+import floydaa from '../../resources/maps/maddraxiversum/floydaa.json';
 import waashton from '../../resources/maps/maddraxiversum/waashton.json';
 import cityPlanTemplate from '../../resources/views/maddraxiversum/city-plan.blade.php?raw';
 import { mountMapLabels } from '../../resources/js/maddraxiversum-labels';
@@ -848,7 +849,17 @@ function openCityPlan(name = 'Waashton', admin = true, fog = true) {
     const dialog = find('[data-city-plan]');
     const atlas = places.find(p => p.name === name).planAtlas ?? 'waashton';
     dialog.dataset.atlas = atlas;
-    dialog.dataset.cityPlan = JSON.stringify(atlas === 'maryland' ? maryland : waashton);
+    dialog.dataset.cityPlan = JSON.stringify({ maryland, waashton, floydaa }[atlas]);
+    if (atlas === 'floydaa') {
+        const profile = document.createElement('section');
+        profile.dataset.planProfile = '';
+        for (const point of floydaa.sections.seeschnitt.points) {
+            const button = document.createElement('button');
+            button.dataset.site = point.site;
+            profile.append(button);
+        }
+        dialog.querySelector('.city-plan-scroll').prepend(profile);
+    }
     dialog.dataset.imageUrl = '/karte/ittalya/' + atlas + '/__section__?review=token';
     dialog.dataset.worldImageUrl = '/karte/welt/' + atlas + '/__section__';
     dialog.showModal = vi.fn(() => { dialog.open = true; });
@@ -917,7 +928,8 @@ it('navigates the projected Waashton sites and mirrors the map controls in both 
 
 it.each(places.filter(place => place.cityPlan))('opens the local section for $name without admin controls', place => {
     const dialog = openCityPlan(place.name, false);
-    expect(dialog.querySelector('img').getAttribute('src')).toBe('/karte/ittalya/' + (place.planAtlas ?? 'waashton') + '/' + place.cityPlan + '?review=token');
+    const url = '/karte/ittalya/' + (place.planAtlas ?? 'waashton') + '/' + place.cityPlan + '?review=token';
+    expect(dialog.querySelector('img').getAttribute('src')).toBe(place.cityPlan === 'seeschnitt' ? null : url);
     expect(find('[data-site][aria-pressed="true"]')?.dataset.site).toBe(place.cityPlanSite);
     expect(find('[data-plan-fog]')).toBeNull();
     map.fire('journeyopen');
@@ -956,6 +968,54 @@ it('keeps the island marker public and switches between the purchase prompt and 
     layer.setFog(true);
     expect(card.hidden).toBe(true);
     expect(pins()).toHaveLength(1);
+});
+
+it('opens the Tor’is profile, all four reports and the protected landscape in the same dialog', () => {
+    const dialog = openCityPlan('Tor’is');
+    const profile = find('[data-plan-profile]');
+    expect(profile.hidden).toBe(false);
+    expect(find('.city-plan-map').hidden).toBe(true);
+    expect(dialog.querySelector('img').hasAttribute('src')).toBe(false);
+    for (const mark of profile.children) {
+        mark.click();
+        expect(find('[data-plan-title]').textContent).toBe(floydaa.sites[mark.dataset.site].title);
+        expect(mark.getAttribute('aria-pressed')).toBe('true');
+        find('[data-plan-back]').click();
+        expect(document.activeElement).toBe(mark);
+    }
+    find('[data-plan-labels]').click();
+    expect(labels.checked).toBe(false);
+    find('[data-plan-sections] [data-section="kelpwald"]').click();
+    expect(profile.hidden).toBe(true);
+    expect(dialog.querySelector('img').getAttribute('src')).toBe('/karte/ittalya/floydaa/kelpwald?review=token');
+    find('[data-plan-fog]').click();
+    expect(dialog.querySelector('img').getAttribute('src')).toBe('/karte/welt/floydaa/kelpwald');
+    find('[data-plan-sections] [data-section="seeschnitt"]').click();
+    dialog.querySelector('img').dispatchEvent(new Event('error'));
+    expect(find('[data-plan-error]').hidden).toBe(true);
+    controller.abort();
+    expect(dialog.close).toHaveBeenCalledOnce();
+});
+
+it('separates the 2517 Canaral plans and the five older cities from the 2556 map', () => {
+    const dialog = openCityPlan('Bunker Canaral', false);
+    expect(find('[data-plan-title]').textContent).toBe('Bunker Canaral');
+    expect(find('[data-plan-year]').textContent).toBe('2517');
+    expect(find('[data-plan-zoom]').textContent).toContain('Z11');
+    for (const [key, section] of Object.entries(floydaa.sections)) {
+        const group = [...dialog.querySelectorAll('[data-plan-groups] button')].find(button => button.textContent === section.group);
+        group.click();
+        find('[data-plan-sections] [data-section="' + key + '"]').click();
+        expect(find('[data-plan-year]').textContent).toBe(section.year);
+        if (section.profile) continue;
+        expect(dialog.querySelector('img').getAttribute('src')).toBe('/karte/ittalya/floydaa/' + key + '?review=token');
+        expect(dialog.querySelectorAll('.plan-tunnel')).toHaveLength(key === 'tunnel' ? 1 : 0);
+        for (const { site } of section.points) {
+            find('[data-plan-points] [data-site="' + site + '"]').click();
+            expect(find('[data-plan-title]').textContent).toBe(floydaa.sites[site].title);
+            expect(find('[data-plan-kind]').textContent).toContain(section.year);
+        }
+    }
 });
 
 it('opens all seven Maryland plans and their numbered, labelled sites with the shared switches', () => {

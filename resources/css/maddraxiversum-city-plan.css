@@ -102,17 +102,17 @@
     color: var(--ink);
     background: var(--gold);
 }
-.city-plan[data-atlas="maryland"] .city-plan-map line { stroke: var(--paper); }
+.city-plan:is([data-atlas="maryland"], [data-atlas="floydaa"]) .city-plan-map line { stroke: var(--paper); }
 /* Die Ecke der Trefferfläche am Dorfplatz würde auf kleinen Karten das Wirtshaus verdecken. */
-.city-plan[data-atlas="maryland"] .city-plan-map button { border-radius: 50%; }
-.city-plan[data-atlas="maryland"] .city-plan-map .place-symbol {
+.city-plan:is([data-atlas="maryland"], [data-atlas="floydaa"]) .city-plan-map button { border-radius: 50%; }
+.city-plan:is([data-atlas="maryland"], [data-atlas="floydaa"]) .city-plan-map .place-symbol {
     width: 1.4cqw;
     aspect-ratio: 1;
     background: var(--gold);
     border: 0.26cqw solid var(--ink);
 }
-.city-plan[data-atlas="maryland"] .place-symbol::before,
-.city-plan[data-atlas="maryland"] .place-symbol::after { display: none; }
+.city-plan:is([data-atlas="maryland"], [data-atlas="floydaa"]) .city-plan-map .place-symbol::before,
+.city-plan:is([data-atlas="maryland"], [data-atlas="floydaa"]) .city-plan-map .place-symbol::after { display: none; }
 .city-plan-label[data-number] {
     display: flex;
     justify-content: center;
@@ -126,7 +126,8 @@
     font: 500 1.35cqw/1 'IBM Plex Mono', monospace;
 }
 .city-plan-map button:is([aria-pressed=true], :focus-visible, :hover) .city-plan-label::before { color: inherit; }
-.city-plan-unlabelled :is(.city-plan-label, svg) { display: none; }
+.city-plan-unlabelled :is(.city-plan-label, .toris-name),
+.city-plan-unlabelled .city-plan-map line:not(.plan-tunnel) { display: none; }
 .city-plan-map small, .city-plan-map [data-plan-scale] {
     position: absolute;
     bottom: 0;
@@ -151,6 +152,13 @@
     border-width: 0 1px 1px;
     margin: 4px auto;
 }
+.city-plan[data-atlas="floydaa"] .city-plan-map .plan-tunnel {
+    stroke: var(--gold);
+    stroke-dasharray: 9 8;
+    stroke-width: 3;
+}
+.city-plan[data-atlas="floydaa"] [data-plan-scale]::after { width: 5.2cqw; }
+.city-plan[data-atlas="floydaa"] [data-plan-scale][data-zoom="11"]::after { width: 6.46cqw; }
 .city-plan[data-atlas="maryland"] [data-plan-scale]::after { width: 4.67cqw; }
 .city-plan [data-plan-error] {
     position: sticky;

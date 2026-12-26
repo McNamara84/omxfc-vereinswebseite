@@ -227,11 +227,13 @@ def antakis_land(tundra, x, y, height):
     return (base - .5) * 235 + np.clip(height * .1, -25, 19) + np.maximum(0, height) * .85 > 0
 
 
-def replace_shores(land, patches, region):
+def replace_shores(land, patches, region, boundary=None):
     # A rectangle may cut a hole in a continent. The binary format only stores
     # exterior rings, so split any remaining holes before serialising the land.
     windows = [box(*patch["bbox"]) for patch in patches]
     replace = union_all(windows)
+    if boundary is not None:
+        replace = replace.intersection(boundary)
     prepare(replace)
 
     def pieces(geom):
@@ -349,7 +351,7 @@ def main():
     # position of a town differs slightly from the original elevation sample.
     sites = {p["name"]: Point(p["lon"], p["lat"]).buffer(.006, quad_segs=3)
              for p in load(ROOT / "places.json")
-             if p["region"] not in ("sea", "district-of-columbia", "maryland")
+             if p["region"] not in ("sea", "district-of-columbia", "maryland", "floydaa")
              and p["type"] not in ("hydrit", "abandoned", "station", "water")}
     new_york = write_new_york(sites["La’berty"])
     new_jersey = write_new_jersey(new_york)
@@ -442,6 +444,9 @@ def main():
     # The tidal mask already protects the quay and the swamp. A pin at the
     # centre of the island would hide public terrain behind the paid site.
     replace_shores(land, [load(Path(__file__).with_name("maryland-ufer.json"))], "chesapeake")
+    # Keep neighbouring coasts and the Bahamas outside the Floydaa patch.
+    florida = union_all([Polygon(r) for r in load(ROOT / "fog/floydaa.json").values()])
+    replace_shores(land, load(Path(__file__).with_name("floydaa-ufer.json")), "floydaa", florida)
     # The tidal Potomac and the three marinas belong to the paid district.
     # Reserve its whole footprint instead of placing individual coastal pins.
     for i, ring in enumerate(load(ROOT / "fog/district-of-columbia.json").values()):

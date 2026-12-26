@@ -144,7 +144,7 @@ export function mountMapPlaces(root, map, cityToggle, signal, fog = true, atlas)
         if (showPlan) {
             zoomButton.hidden = false;
             zoomButton.setAttribute('aria-haspopup', 'dialog');
-            zoomButton.textContent = selected.cityPlan && !selected.planAtlas ? 'Zum vergrößerten Stadtplan' : 'Zum vergrößerten Ortsplan';
+            zoomButton.textContent = selected.planTitle ?? (selected.cityPlan && !selected.planAtlas ? 'Zum vergrößerten Stadtplan' : 'Zum vergrößerten Ortsplan');
             return;
         }
         zoomButton.removeAttribute('aria-haspopup');

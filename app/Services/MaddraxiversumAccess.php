@@ -37,6 +37,7 @@ final readonly class MaddraxiversumAccess
         'sylvaania' => [40.9, -77.716667],
         'district-of-columbia' => [38.904722, -77.016389],
         'maryland' => [39.426, -77.534],
+        'floydaa' => [28.34, -81.55],
     ];
 
     public bool $hasAccess;

@@ -56,7 +56,7 @@ test('each detail catalogue covers every zoom through 12 and references private 
             $this->assertSame([1024, 1024, IMAGETYPE_WEBP], array_slice(getimagesize($path), 0, 3), $path);
         }
     }
-})->with(['ittalya', 'suizza', 'doyzland', 'beljeq', 'fraace', 'britana', 'alanta', 'sveedi', 'thul-izela', 'new-york', 'new-jersey', 'sylvaania', 'district-of-columbia', 'maryland', 'nordmeer', 'pazifa', 'midaa', 'randmeere']);
+})->with(['ittalya', 'suizza', 'doyzland', 'beljeq', 'fraace', 'britana', 'alanta', 'sveedi', 'thul-izela', 'new-york', 'new-jersey', 'sylvaania', 'district-of-columbia', 'maryland', 'floydaa', 'nordmeer', 'pazifa', 'midaa', 'randmeere']);
 
 test('low zoom tiles reuse the rendered PNG only after authorization and for matching source, coordinates and fog', function (): void {
     $owner = $this->unlockedMapMember(['doyzland']);
@@ -181,6 +181,12 @@ test('all six detail levels return the right 256 pixel crop under the fog', func
         [7, 1, 35, 156, 193], [8, 141, 46, 131, 187], [9, 283, 93, 6, 118],
         [10, 565, 232, 235, 11], [11, 1195, 261, 138, 77], [12, 51, 1144, 130, 37],
         [12, 2263, 928, 172, 45], [12, 2264, 747, 48, 177], [12, 2391, 522, 20, 155],
+    ]],
+    'Floydaa, die beiden Küsten und der Ok’cho’bee-See' => ['floydaa', [
+        [7, 35, 53, 67, 98], [8, 69, 105, 238, 91], [9, 138, 214, 185, 147],
+        [10, 282, 432, 51, 89], [11, 565, 854, 48, 47], [12, 1131, 1709, 71, 57],
+        [12, 1128, 1729, 205, 102], [12, 1128, 1708, 114, 74], [12, 1118, 1685, 228, 180],
+        [12, 1107, 1718, 74, 225], [12, 1106, 1717, 8, 15], [12, 1109, 1716, 205, 155],
     ]],
     'Maryland, Chesapeake Bay und die acht Ortszeichen' => ['maryland', [
         [7, 36, 48, 135, 213], [8, 73, 97, 14, 171], [9, 146, 195, 28, 86],

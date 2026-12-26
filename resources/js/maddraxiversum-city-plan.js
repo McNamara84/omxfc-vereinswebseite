@@ -1,4 +1,5 @@
 import '../css/maddraxiversum-city-plan.css';
+import '../css/maddraxiversum-toris.css';
 
 const kinds = {
     town: 'Stadtviertel', other: 'Schauplatz', ruin: 'Ruine', old: 'Früherer Ort',
@@ -62,9 +63,11 @@ export function mountCityPlan(dialog, labelsToggle, fogToggle, signal) {
     const back = find('[data-plan-back]');
     const error = find('[data-plan-error]');
     const scroll = find('.city-plan-scroll');
+    const profile = find('[data-plan-profile]');
+    const year = find('[data-plan-year]');
     const details = find('details');
     const entries = Object.entries(sections);
-    let current, selected, fog;
+    let current, selected, fog, selectedButton;
 
     function syncLabels() {
         labels.checked = labelsToggle.checked;
@@ -74,19 +77,21 @@ export function mountCityPlan(dialog, labelsToggle, fogToggle, signal) {
     function loadImage() {
         error.hidden = true;
         if (mist) mist.checked = fog;
+        if (sections[current].profile) return;
         const url = fog ? dialog.dataset.imageUrl : dialog.dataset.worldImageUrl;
         image.src = url.replace('__section__', current);
     }
 
-    function select(point) {
+    function select(point, button) {
         selected = point;
+        selectedButton = button;
         const section = sections[current];
         const item = point ? sites[point.site] : section;
-        for (const mark of points.children) {
+        for (const mark of scroll.querySelectorAll('[data-site]')) {
             mark.setAttribute('aria-pressed', String(mark.dataset.site === point?.site));
         }
         find('[data-plan-title]').textContent = item.title;
-        find('[data-plan-kind]').textContent = (item.category ?? (point ? kinds[item.kind] : 'Stadtplan')) + '   /   2556';
+        find('[data-plan-kind]').textContent = (item.category ?? (point ? kinds[item.kind] : 'Stadtplan')) + '   /   ' + (section.year ?? '2556');
         find('[data-plan-description]').textContent = item.description;
         find('[data-plan-note]').textContent = item.note;
         find('footer a').href = item.url;
@@ -116,10 +121,30 @@ export function mountCityPlan(dialog, labelsToggle, fogToggle, signal) {
             seen.add(group);
             if (group === section.group) views.append(navButton(key, name, key === id));
         }
-        find('[data-plan-zoom]').textContent = name + '   /   Z12   /   ×' + section.scale;
-        find('[data-plan-scale]').textContent = section.distance ?? (section.scale === 4 ? '500 m' : '250 m');
+        if (year) year.textContent = section.year ?? '2556';
+        if (profile) {
+            profile.hidden = !section.profile;
+            find('.city-plan-map').hidden = !!section.profile;
+        }
+        const zoom = 'Z' + (section.zoom ?? 12) + (section.scale > 1 ? '   /   ×' + section.scale : '');
+        find('[data-plan-zoom]').textContent = name + '   /   ' + (section.profile ? 'Seeschnitt' : zoom);
+        const scale = find('[data-plan-scale]');
+        scale.textContent = section.distance ?? (section.scale === 4 ? '500 m' : '250 m');
+        scale.dataset.zoom = section.zoom ?? 12;
         lines.replaceChildren();
-        points.replaceChildren(...section.points.map(point => landmark(point, sites[point.site], lines)));
+        points.replaceChildren();
+        if (section.crossing) {
+            const route = document.createElementNS(lines.namespaceURI, 'line');
+            section.points.forEach(({ x, y }, i) => {
+                route.setAttribute('x' + (i + 1), x);
+                route.setAttribute('y' + (i + 1), y);
+            });
+            route.classList.add('plan-tunnel');
+            lines.append(route);
+        }
+        if (!section.profile) {
+            for (const point of section.points) points.append(landmark(point, sites[point.site], lines));
+        }
         find('dl').replaceChildren(...section.more.flatMap(({ heading, text }) => {
             const term = document.createElement('dt');
             const definition = document.createElement('dd');
@@ -131,7 +156,7 @@ export function mountCityPlan(dialog, labelsToggle, fogToggle, signal) {
         select(point);
         loadImage();
         scroll.scrollLeft = (point?.x ?? 576) / 1152 * scroll.scrollWidth - scroll.clientWidth / 2;
-        scroll.scrollTop = (point?.y ?? 406) / 812 * scroll.scrollHeight - scroll.clientHeight / 2;
+        scroll.scrollTop = section.profile ? 0 : (point?.y ?? 406) / 812 * scroll.scrollHeight - scroll.clientHeight / 2;
     }
 
     function navigate(id) {
@@ -146,13 +171,13 @@ export function mountCityPlan(dialog, labelsToggle, fogToggle, signal) {
             if (id) navigate(id);
         }, { signal });
     }
-    points.addEventListener('click', event => {
-        const id = event.target.closest('button')?.dataset.site;
-        if (id) select(sections[current].points.find(p => p.site === id));
+    scroll.addEventListener('click', event => {
+        const button = event.target.closest('button[data-site]');
+        if (button) select(sections[current].points.find(p => p.site === button.dataset.site), button);
     }, { signal });
     back.addEventListener('click', () => {
         if (!selected) return dialog.close();
-        points.querySelector('[aria-pressed="true"]').focus();
+        (selectedButton ?? scroll.querySelector('[data-site][aria-pressed="true"]')).focus();
         select();
     }, { signal });
     next.addEventListener('click', () => navigate((selected ?? sections[current]).next), { signal });
@@ -160,7 +185,7 @@ export function mountCityPlan(dialog, labelsToggle, fogToggle, signal) {
     labels.addEventListener('change', () => labelsToggle.click(), { signal });
     labelsToggle.addEventListener('change', syncLabels, { signal });
     mist?.addEventListener('change', () => fogToggle.click(), { signal });
-    image.addEventListener('error', () => { error.hidden = false; }, { signal });
+    image.addEventListener('error', () => { error.hidden = !!sections[current]?.profile; }, { signal });
     error.querySelector('button').addEventListener('click', loadImage, { signal });
     signal.addEventListener('abort', () => { if (dialog.open) dialog.close(); }, { once: true });
 

@@ -3599,21 +3599,6 @@
         "url": "https://de.maddraxikon.com/index.php?title=Marsh_Island&oldid=124702"
     },
     {
-        "name": "Bunker Canaral",
-        "region": "world",
-        "type": "bunker",
-        "lat": 28.519,
-        "lon": -80.571,
-        "minZoom": 12,
-        "side": "right",
-        "width": 148,
-        "category": "Bunker",
-        "heading": "Im Norden des Raumhafens",
-        "description": "2517 stand das äußere Tor offen. Hinter einem zweiten Schott befanden sich Untersuchungsräume, ein Kontrollzentrum und ein unterirdischer Hangar.",
-        "source": "MX 36 und 43",
-        "url": "https://de.maddraxikon.com/index.php?title=Cape_Canaveral&oldid=124661"
-    },
-    {
         "name": "Hütten der Rastaffs",
         "region": "world",
         "type": "city",
@@ -4922,5 +4907,172 @@
         "url": "https://de.maddraxikon.com/index.php?title=Fort_Haxter&oldid=125016",
         "cityPlan": "fort-haxter",
         "planAtlas": "maryland"
+    },
+    {
+        "name": "Jacs",
+        "region": "floydaa",
+        "type": "city",
+        "lat": 30.319444,
+        "lon": -81.66,
+        "minZoom": 7,
+        "side": "right",
+        "width": 65,
+        "category": "Stadtort",
+        "heading": "Die Küstenstadt von 2545",
+        "description": "Hier lag die Cuckoos Cloud, der Sitz der Cuckoos. Matt und Aruula setzten Jade, Jack und sechs weitere Reisende nahe der Stadt ab. Der letzte Stadtbeleg stammt aus der Zeit vor den Mondstürmen.",
+        "source": "HC 26, MX 373 und 396",
+        "url": "https://de.maddraxikon.com/index.php?title=Jacs&oldid=124727",
+        "aliases": [
+            "Jacksonville",
+            "Jacksoonville"
+        ],
+        "cityPlan": "zypressen",
+        "planTitle": "Zu den Zypressen",
+        "note": "Hier entstand die NIXOON II. Ende 2545 reiste Jacob Smythe über Ponteveedra nach Euree.",
+        "planAtlas": "floydaa"
+    },
+    {
+        "name": "Titusville",
+        "region": "floydaa",
+        "type": "city",
+        "lat": 28.591111,
+        "lon": -80.82,
+        "minZoom": 7,
+        "side": "right",
+        "width": 110,
+        "category": "Stadt der LSD-Welt",
+        "heading": "Aus dem Jahr 1972",
+        "description": "Im Keller seines Hauses stellte Timothy Leary MDT her. Matt, Aruula und Worrex landeten mit der RIVERSIDE auf einem Flachdach. 2551 schloss Worrex das Portal wieder, ohne die Bewohner zu evakuieren.",
+        "source": "MX 534, 535 und 548",
+        "url": "https://de.maddraxikon.com/index.php?title=Titusville_(LSD-Welt)&oldid=124948",
+        "cityPlan": "dornenwall",
+        "planTitle": "Zum Dornenwall",
+        "note": "Die frühere Stadt war unbewohnt. 2550 wechselten Titusville und die Umgebung im Umkreis von 25 km in diese Welt.",
+        "planAtlas": "floydaa"
+    },
+    {
+        "name": "Taampa",
+        "region": "floydaa",
+        "type": "city",
+        "lat": 27.947222,
+        "lon": -82.458611,
+        "minZoom": 8,
+        "side": "right",
+        "width": 93,
+        "category": "Stadtort",
+        "heading": "An der Gomex-See",
+        "description": "Taampa ist der Name des früheren Tampa an der Gomex-See. 2548 zählte die Stadt zu Madisons Zielen. Wie viel nach den Mondstürmen vom Hafenort übrig blieb, ist offen.",
+        "source": "MX 472",
+        "url": "https://de.maddraxikon.com/index.php?title=Taampa&oldid=124730",
+        "aliases": [
+            "Tampa"
+        ],
+        "nearby": [
+            "Laago",
+            "Peersburg"
+        ]
+    },
+    {
+        "name": "Peersburg",
+        "region": "floydaa",
+        "type": "city",
+        "lat": 27.770556,
+        "lon": -82.679444,
+        "minZoom": 10,
+        "side": "right",
+        "width": 119,
+        "category": "Stadtort",
+        "heading": "Auf der Halbinsel",
+        "description": "Auf der Halbinsel westlich der Bucht liegt das frühere St. Petersburg. Die Fahrt der Rapture-Fleet belegt Peersburg für 2548. Ein jüngerer Siedlungsstand ist nicht überliefert.",
+        "source": "MX 472",
+        "url": "https://de.maddraxikon.com/index.php?title=Peersburg&oldid=124729",
+        "nearby": [
+            "Laago",
+            "Taampa"
+        ]
+    },
+    {
+        "name": "Laago",
+        "region": "floydaa",
+        "type": "city",
+        "lat": 27.912,
+        "lon": -82.79,
+        "minZoom": 10,
+        "side": "left",
+        "width": 75,
+        "category": "Stadtort",
+        "heading": "Westlich von Taampa",
+        "description": "Von Corpus Christi aus lag Laago jenseits der Gomex-See. 2548 war die Stadt Ziel der Rapture-Fleet. Ein neuerer Siedlungsstand ist nicht überliefert.",
+        "source": "MX 472",
+        "url": "https://de.maddraxikon.com/index.php?title=Laago&oldid=124728",
+        "aliases": [
+            "Largo"
+        ],
+        "nearby": [
+            "Peersburg",
+            "Taampa"
+        ]
+    },
+    {
+        "name": "Kennedy Space Center",
+        "region": "floydaa",
+        "type": "site",
+        "lat": 28.585,
+        "lon": -80.65,
+        "minZoom": 11,
+        "side": "right",
+        "width": 145,
+        "category": "Raumfahrtzentrum",
+        "heading": "Start in der LSD-Welt",
+        "description": "Timothy Leary und Jaydon Smythe starteten von hier im Hubschrauber nach Mexiko. Im übertragenen Gelände von 1972 konnte das spätere Challenger-Denkmal noch nicht stehen.",
+        "source": "MX 36 und 535",
+        "url": "https://de.maddraxikon.com/index.php?title=Cape_Canaveral&oldid=124940",
+        "wrapAfter": 2,
+        "cityPlan": "raumhafen",
+        "planTitle": "Zum Raumhafen von 2517",
+        "note": "Das Raumfahrtzentrum liegt innerhalb des 2550 ausgetauschten Gebiets.",
+        "planAtlas": "floydaa"
+    },
+    {
+        "name": "Bunker Canaral",
+        "region": "floydaa",
+        "type": "bunker",
+        "lat": 28.519,
+        "lon": -80.571,
+        "minZoom": 10,
+        "side": "right",
+        "width": 164,
+        "category": "Bunker",
+        "heading": "Am Rand des Dornenwalls",
+        "description": "Hinter dem äußeren Tor lag ein gesichertes Schott. Im Inneren befanden sich eine Krankenstation, Rechner, die Kommandozentrale und ein Hangar. Der Bunkerpunkt liegt außerhalb des Austauschs.",
+        "source": "MX 36, 43 und 50",
+        "url": "https://de.maddraxikon.com/index.php?title=Cape_Canaveral&oldid=124940",
+        "cityPlan": "raumhafen",
+        "planTitle": "Zum Raumhafen von 2517",
+        "cityPlanSite": "bunker",
+        "note": "Auf der anderen Seite des Walls liegt seit 2550 das Gelände aus dem Jahr 1972.",
+        "planAtlas": "floydaa"
+    },
+    {
+        "name": "Tor’is",
+        "region": "floydaa",
+        "type": "hydrit",
+        "lat": 26.949452709,
+        "lon": -80.78871563,
+        "minZoom": 10,
+        "side": "right",
+        "width": 71,
+        "category": "Hydritenstadt",
+        "heading": "Am Grund des Ok’cho’bee-Sees",
+        "description": "Unter dem Seegrund liegt Dry’tors geheime Stadt. Bewachte Eingänge führen in ein weites Höhlensystem.",
+        "source": "MX 295",
+        "url": "https://de.maddraxikon.com/index.php?title=Tor%27is&oldid=124688",
+        "aliases": [
+            "Tor'is"
+        ],
+        "cityPlan": "seeschnitt",
+        "planTitle": "Zum Seeschnitt von Tor’is",
+        "note": "2527 entdeckten Quart’ol und Mer’ol die Stadt. Sie erreichten den See durch einen schmalen Fluss.",
+        "planAtlas": "floydaa"
     }
 ]

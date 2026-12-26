@@ -5,7 +5,7 @@
             data-world-image-url="{{ route('maddraxiversum.'.$atlas, ['welt', '__section__']).$reviewQuery }}"
         @endif>
     <header>
-        <h2>{{ $name }} <span>2556</span></h2>
+        <h2>{{ $name }} <span data-plan-year>2556</span></h2>
         <button type="button" data-plan-map>Zur Karte</button>
         <nav aria-label="Bereiche des Plans" data-plan-groups></nav>
         <form method="dialog"><button aria-label="Plan schließen" autofocus>×</button></form>
@@ -13,12 +13,15 @@
     <nav aria-label="Ausschnitte des Plans" data-plan-sections></nav>
     <div class="city-plan-body">
         <div class="city-plan-scroll">
+            @if ($atlas === 'floydaa')
+                @include('maddraxiversum.toris-profile', ['profile' => $plan['sections']['seeschnitt']])
+            @endif
             <div class="city-plan-map place-marker place-z12 place-compact">
                 <img alt="" width="1152" height="812">
                 <svg viewBox="0 0 1152 812" aria-hidden="true"></svg>
                 <div data-plan-points role="group" aria-label="Schauplätze"></div>
                 <span data-plan-scale></span>
-                <small>Maddraxikon · {{ $atlas === 'maryland' ? 'Mapzen Terrain' : 'Copernicus DEM · NOAA' }} · TIGERweb · OpenFreeMap ·
+                <small>Maddraxikon · {{ $atlas === 'waashton' ? 'Copernicus DEM · NOAA' : 'Mapzen Terrain' }} · TIGERweb · OpenFreeMap ·
                     <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap-Mitwirkende</a>
                 </small>
             </div>
