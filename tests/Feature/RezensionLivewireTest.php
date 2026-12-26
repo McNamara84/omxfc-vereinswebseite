@@ -18,15 +18,32 @@ use App\Models\Team;
 use App\Models\User;
 use Carbon\Carbon;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Storage;
 use Livewire\Livewire;
 use PHPUnit\Framework\Attributes\Large;
 use Tests\Concerns\CreatesUserWithRole;
 use Tests\Support\PhpunitMetadata;
+use Tests\Support\TestStoragePath;
 use Tests\TestCase;
 
 pest()->extend(TestCase::class)->use(CreatesUserWithRole::class, RefreshDatabase::class);
+
+beforeEach(function (): void {
+    // Einige Tests überschreiben maddrax.json. Parallele Prozesse lesen das Original.
+    $source = storage_path('app/private');
+    $this->testStoragePath = TestStoragePath::forProcess();
+    $this->app->useStoragePath($this->testStoragePath);
+    File::ensureDirectoryExists($this->testStoragePath.'/app/private');
+    foreach (File::glob($source.'/*.json') as $file) {
+        File::copy($file, storage_path('app/private/'.basename($file)));
+    }
+});
+
+afterEach(function (): void {
+    File::deleteDirectory($this->testStoragePath);
+});
 
 test('store creates review and notifies author', function (): void {
     Mail::fake();

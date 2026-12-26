@@ -28,7 +28,7 @@ Thumbs.db
 /storage/logs/*
 /storage/*.key
 /storage/app/*
-/storage/testing
+/storage/testing*
 /public/storage
 
 # Composer

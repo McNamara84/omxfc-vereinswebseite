@@ -1,0 +1,528 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Tests\Feature;
+
+use App\Services\MaddraxiversumAccess;
+use App\Support\MaddraxiversumFog;
+use Illuminate\Cache\Events\CacheHit;
+use Illuminate\Cache\Events\KeyWritten;
+use Illuminate\Support\Facades\Config;
+use Illuminate\Support\Facades\Event;
+use Illuminate\Support\Facades\File;
+use Tests\Support\MaddraxiversumPlacesCache;
+use Tests\TestCase;
+
+pest()->extend(TestCase::class)->use(MaddraxiversumControllerTestFixtures::class);
+
+beforeEach(function (): void {
+    MaddraxiversumPlacesCache::reuse();
+    Config::set('app.testing_minimal_layout', true);
+});
+
+test('the Maddraxiversum base map has a complete set of 256 pixel PNG tiles', function (): void {
+    foreach (range(0, 6) as $zoom) {
+        $side = 2 ** $zoom;
+        for ($x = 0; $x < $side; $x++) {
+            for ($y = 0; $y < $side; $y++) {
+                $this->assertFileDoesNotExist(public_path("tiles/maddraxiversum/{$zoom}/{$x}/{$y}.png"));
+                $path = resource_path("maps/maddraxiversum/{$zoom}/{$x}/{$y}.png");
+                $this->assertFileExists($path);
+                $image = getimagesize($path);
+                $this->assertNotFalse($image, $path);
+                $this->assertSame([256, 256, IMAGETYPE_PNG], array_slice($image, 0, 3), $path);
+            }
+        }
+    }
+});
+
+test('each detail catalogue covers every zoom through 12 and references private map blocks', function (string $region): void {
+    $directory = resource_path("maps/maddraxiversum/{$region}");
+    $coverage = json_decode(file_get_contents($directory.'/coverage.json'), true, flags: JSON_THROW_ON_ERROR);
+    expect(array_keys($coverage))->toBe(range(7, 12));
+    foreach ($coverage as $z => $rows) {
+        $blocks = [];
+        foreach ($rows as $y => $ranges) {
+            foreach (array_chunk($ranges, 2) as [$start, $end]) {
+                expect($start)->toBeLessThanOrEqual($end);
+                for ($x = $start; $x <= $end; $x++) {
+                    $blocks[intdiv($x, 4).'/'.intdiv($y, 4)] = true;
+                }
+            }
+        }
+        foreach (array_keys($blocks) as $block) {
+            $path = "{$directory}/{$z}/{$block}.webp";
+            $this->assertSame([1024, 1024, IMAGETYPE_WEBP], array_slice(getimagesize($path), 0, 3), $path);
+        }
+    }
+})->with(['ittalya', 'suizza', 'doyzland', 'beljeq', 'fraace', 'britana', 'alanta', 'sveedi', 'thul-izela', 'new-york', 'new-jersey', 'sylvaania', 'district-of-columbia', 'nordmeer', 'pazifa', 'midaa', 'randmeere']);
+
+test('low zoom tiles reuse the rendered PNG only after authorization and for matching source, coordinates and fog', function (): void {
+    $owner = $this->unlockedMapMember(['doyzland']);
+    $other = $this->unlockedMapMember(['doyzland']);
+    $admin = $this->actingMember('Admin');
+    $this->purchaseMaddraxiversumReward($admin);
+    $url = '/maddraxiversum/karte/ittalya/6/33/21';
+    $writes = $hits = [];
+    Event::listen(KeyWritten::class, static function (KeyWritten $event) use (&$writes): void {
+        if (str_starts_with($event->key, 'maddraxiversum.tiles.fog.')) {
+            $writes[] = $event->key;
+        }
+    });
+    Event::listen(CacheHit::class, static function (CacheHit $event) use (&$hits): void {
+        if (str_starts_with($event->key, 'maddraxiversum.tiles.fog.')) {
+            $hits[] = $event->key;
+        }
+    });
+
+    $cold = $this->actingAs($owner)->get($url)->assertOk()->assertHeader('Content-Type', 'image/png');
+    $warm = $this->actingAs($other)->get($url)->assertOk()->assertHeader('Content-Type', 'image/png');
+    $this->actingAs($this->actingMember())->get($url)->assertForbidden();
+    $this->actingAs($admin)->get('/maddraxiversum/karte/welt/6/33/21')->assertOk();
+    $base = $this->get($url)->assertOk();
+    $png = $cold->streamedContent();
+    expect($warm->streamedContent())->toBe($png)
+        ->and($base->streamedContent())->not->toBe($png)
+        ->and($cold->headers->get('Cache-Control'))->toContain('private', 'no-store')
+        ->and($warm->headers->get('Cache-Control'))->toContain('private', 'no-store')
+        ->and($writes)->toHaveCount(2)->and($hits)->toBe([$writes[0]]);
+
+    // Gleicher Inhalt an zwei Positionen und geänderte Bytes am alten Pfad.
+    $source = file_get_contents(resource_path('maps/maddraxiversum/6/33/22.png'));
+    $files = File::partialMock();
+    $files->shouldReceive('get')->with(resource_path('maps/maddraxiversum/6/33/21.png'))->andReturn($source);
+    $changed = $this->actingAs($owner)->get($url)->assertOk()->streamedContent();
+    $this->get('/maddraxiversum/karte/ittalya/6/33/22')->assertOk();
+    $polygon = resource_path('maps/maddraxiversum/doyzland.json');
+    $files->shouldReceive('get')->with($polygon)->andReturn(file_get_contents($polygon)."\n");
+    $this->get($url)->assertOk();
+    expect($changed)->not->toBe($png)
+        ->and(array_unique($writes))->toHaveCount(5)
+        ->and($hits)->toHaveCount(1);
+});
+
+test('all six detail levels return the right 256 pixel crop under the fog', function (string $region, array $samples): void {
+    $this->actingAs($this->unlockedMapMember(isset(MaddraxiversumAccess::COUNTRIES[$region]) ? [$region] : []));
+    foreach ($samples as [$z, $x, $y, $u, $v]) {
+        $response = $this->get("/maddraxiversum/karte/ittalya/{$z}/{$x}/{$y}")->assertOk()
+            ->assertHeader('Content-Type', 'image/png');
+        expect($response->headers->get('Cache-Control'))->toContain('private', 'no-store');
+        $tile = imagecreatefromstring($response->streamedContent());
+        $block = imagecreatefromwebp(resource_path("maps/maddraxiversum/{$region}/{$z}/".intdiv($x, 4).'/'.intdiv($y, 4).'.webp'));
+        $pixel = imagecolorat($tile, $u, $v);
+        // Jamaika und die französische Seite des Kleinen Meers.
+        if (in_array([$z, $x], [[12, 1174], [12, 2122]], true)) {
+            expect($pixel)->toBe(0);
+
+            continue;
+        }
+        expect([imagesx($tile), imagesy($tile)])->toBe([256, 256])
+            ->and($pixel)->toBeGreaterThan(0)->toBeLessThan(1 << 24)
+            ->and($pixel)->toBe(imagecolorat($block, ($x % 4) * 256 + $u, ($y % 4) * 256 + $v));
+    }
+    $this->get("/maddraxiversum/karte/welt/{$z}/{$x}/{$y}")->assertForbidden();
+})->with([
+    'Aadrya, Man, Kirkall-Kaverne, Majooca, Koos, Männerinsel und Südsumpf' => ['randmeere', [
+        [7, 70, 47, 10, 118], [8, 140, 94, 21, 236], [9, 280, 189, 43, 217],
+        [10, 560, 379, 87, 179], [11, 1120, 759, 175, 103], [12, 2241, 1518, 95, 206],
+        [12, 1993, 1314, 171, 71], [12, 1986, 1281, 230, 150], [12, 2083, 1551, 247, 76],
+        [12, 2358, 1595, 180, 254], [12, 2653, 1597, 41, 30], [12, 2426, 1483, 169, 209],
+        [12, 2218, 1291, 80, 81], [12, 2185, 1525, 78, 14], [12, 1994, 1368, 198, 20],
+    ]],
+    'Vesuv, Rooma, Saadina, Zilija und die kleinen Inseln' => ['ittalya', [
+        [7, 69, 48, 33, 19], [8, 138, 96, 66, 38], [9, 276, 192, 132, 76],
+        [10, 553, 384, 8, 153], [11, 1106, 769, 17, 50], [12, 2212, 1538, 34, 100],
+        [12, 2190, 1522, 8, 74], [12, 2153, 1550, 208, 169], [12, 2209, 1585, 144, 253],
+        [12, 2184, 1597, 107, 33], [12, 2191, 1615, 92, 79],
+    ]],
+    'Zürichsee, Kleines Meer, Eisgebirge und Großer Fluss' => ['suizza', [
+        [7, 67, 44, 11, 216], [8, 134, 89, 23, 176], [9, 268, 179, 46, 96],
+        [10, 536, 358, 92, 193], [11, 1072, 717, 184, 130], [12, 2145, 1435, 112, 5],
+        [12, 2122, 1450, 11, 45], [12, 2139, 1448, 136, 223], [12, 2141, 1430, 143, 133],
+    ]],
+    'Laacher See, Berlin, Ruupod und Ambuur' => ['doyzland', [
+        [7, 66, 43, 149, 46], [8, 133, 86, 42, 92], [9, 266, 172, 85, 184],
+        [10, 532, 345, 171, 113], [11, 1065, 690, 87, 227], [12, 2130, 1381, 174, 198],
+        [12, 2200, 1343, 132, 77], [12, 2124, 1363, 233, 112], [12, 2161, 1323, 169, 208],
+    ]],
+    'Bryssels, Antwerpen, Moong, Milans Bunker und die Küste bei Ostende' => ['beljeq', [
+        [7, 65, 42, 141, 240], [8, 131, 85, 32, 117], [9, 262, 171, 52, 194],
+        [10, 523, 345, 59, 68], [11, 1040, 683, 127, 169], [12, 2094, 1380, 33, 224],
+        [12, 2080, 1367, 254, 82], [12, 2098, 1367, 15, 82], [12, 2097, 1373, 100, 37],
+        [12, 2097, 1374, 164, 19],
+    ]],
+    'Parii, beide Bunker, die Küsten und Kosikaa' => ['fraace', [
+        [7, 64, 44, 214, 9], [8, 129, 88, 172, 18], [9, 259, 176, 88, 36],
+        [10, 518, 352, 176, 72], [11, 1037, 704, 96, 145], [12, 2074, 1409, 193, 35],
+        [12, 2069, 1372, 28, 50], [12, 2109, 1500, 43, 114], [12, 2041, 1476, 104, 10],
+        [12, 2049, 1398, 57, 12], [12, 2049, 1397, 96, 246], [12, 2102, 1462, 139, 41],
+        [12, 1996, 1417, 233, 87], [12, 2151, 1518, 137, 52],
+    ]],
+    'Landán, Waals, die Ostküste, Subplymouth und Guunsay' => ['britana', [
+        [7, 63, 42, 244, 143], [8, 127, 85, 233, 31], [9, 255, 170, 211, 62],
+        [10, 511, 340, 166, 125], [11, 1023, 680, 77, 251], [12, 2046, 1361, 155, 246],
+        [12, 2046, 1361, 254, 230], [12, 1995, 1328, 73, 106], [12, 2049, 1336, 247, 214],
+        [12, 2000, 1382, 220, 107], [12, 2001, 1382, 89, 6], [12, 2019, 1398, 64, 195],
+    ]],
+    'New York, Hochland, Nigaara Falls, Long Island und Nuu’ork' => ['new-york', [
+        [7, 37, 47, 39, 18], [8, 72, 94, 158, 40], [9, 150, 186, 182, 49],
+        [10, 300, 380, 81, 7], [11, 603, 764, 17, 26], [12, 1206, 1487, 165, 108],
+        [12, 1148, 1503, 75, 223], [12, 1211, 1540, 145, 242], [12, 1206, 1539, 77, 106],
+        [12, 1205, 1540, 137, 94],
+    ]],
+    'New Jersey, Atlantic City, Avalon, Perth Amboy, Waldpiste und Hochland' => ['new-jersey', [
+        [7, 37, 48, 136, 191], [8, 75, 97, 16, 126], [9, 150, 194, 32, 253],
+        [10, 300, 389, 65, 251], [11, 600, 779, 131, 247], [12, 1201, 1559, 6, 239],
+        [12, 1198, 1563, 103, 65], [12, 1203, 1543, 5, 27], [12, 1198, 1557, 198, 71],
+        [12, 1201, 1534, 9, 9], [12, 1193, 1552, 86, 15],
+    ]],
+    'Nordmeer, Byorn, Tromsoy, Eilov Duum und Torkur' => ['nordmeer', [
+        [7, 1, 35, 156, 193], [8, 141, 46, 131, 187], [9, 283, 93, 6, 118],
+        [10, 565, 232, 235, 11], [11, 1195, 261, 138, 77], [12, 51, 1144, 130, 37],
+        [12, 2263, 928, 172, 45], [12, 2264, 747, 48, 177], [12, 2391, 522, 20, 155],
+    ]],
+    'Waashton, die Ufer des Potomac und Mayfair' => ['district-of-columbia', [
+        [7, 36, 48, 155, 247], [8, 73, 97, 55, 239], [9, 146, 195, 111, 222],
+        [10, 292, 391, 223, 188], [11, 585, 783, 191, 120], [12, 1171, 1566, 126, 241],
+        [12, 1171, 1567, 70, 74], [12, 1171, 1566, 66, 222], [12, 1171, 1567, 132, 22],
+        [12, 1172, 1566, 127, 213], [12, 1171, 1567, 240, 66], [12, 1171, 1567, 123, 145],
+    ]],
+    'Sylvaania, Ruinenstädte und Schauplätze in den Alleghenys' => ['sylvaania', [
+        [7, 36, 48, 12, 115], [8, 72, 96, 24, 230], [9, 144, 193, 48, 204],
+        [10, 288, 387, 96, 152], [11, 576, 775, 192, 49], [12, 1192, 1551, 205, 94],
+        [12, 1137, 1544, 211, 24], [12, 1156, 1542, 10, 237], [12, 1153, 1550, 128, 98],
+        [12, 1154, 1548, 208, 224], [12, 1148, 1550, 44, 100], [12, 1161, 1553, 26, 129],
+        [12, 1157, 1550, 242, 243], [12, 1153, 1550, 63, 31], [12, 1153, 1550, 148, 146],
+        [12, 1156, 1549, 22, 193], [12, 1156, 1553, 79, 60],
+    ]],
+    'Pazifa-See, Marianengraben, Küsten, Inseln und versunkene Schauplätze' => ['pazifa', [
+        [7, 114, 59, 179, 238], [8, 229, 119, 103, 221], [9, 458, 239, 206, 186],
+        [10, 917, 479, 157, 116], [11, 1835, 958, 59, 232], [12, 655, 1582, 80, 241],
+        [12, 655, 1585, 80, 14], [12, 3670, 1917, 119, 209], [12, 3670, 1918, 155, 17],
+        [12, 251, 1799, 231, 172], [12, 4017, 2475, 35, 57], [12, 3379, 2112, 255, 254],
+        [12, 3994, 1612, 142, 37], [12, 3655, 1972, 179, 148], [12, 358, 2185, 218, 118],
+        [12, 3552, 1987, 94, 39], [12, 1012, 2058, 188, 247], [12, 1050, 2050, 104, 227],
+        [12, 262, 1801, 95, 195], [12, 4017, 2475, 202, 196],
+    ]],
+    'Midaa-See, Hydritenorte, Inseln, Schelfland und Arkta' => ['midaa', [
+        [7, 107, 69, 86, 50], [8, 214, 138, 172, 100], [9, 429, 276, 88, 201],
+        [10, 858, 553, 177, 147], [11, 1717, 1107, 99, 38], [12, 3434, 2214, 199, 76],
+        [12, 1044, 3124, 0, 0], [12, 2500, 2094, 33, 82], [12, 2505, 2081, 135, 114],
+        [12, 3229, 2032, 91, 190], [12, 3304, 2114, 154, 221], [12, 3447, 2188, 37, 88],
+        [12, 3463, 2224, 107, 32], [12, 3465, 2224, 29, 231], [12, 3249, 2167, 225, 218],
+        [12, 3431, 2169, 71, 134], [12, 3945, 3519, 149, 16], [12, 3946, 3517, 234, 135],
+        [12, 3954, 3524, 1, 205], [12, 3952, 3524, 105, 134], [12, 3948, 3519, 78, 242],
+        [12, 3947, 3461, 211, 174], [12, 2843, 2695, 5, 133], [12, 2809, 1757, 248, 108],
+        [12, 2872, 2131, 9, 190], [12, 2884, 2000, 114, 131],
+    ]],
+    'Thul’Izela, Lager, Vulkan, Eisfeld und Eiskuppel' => ['thul-izela', [
+        [7, 57, 33, 75, 83], [8, 112, 68, 103, 7], [9, 224, 136, 90, 132],
+        [10, 448, 273, 238, 121], [11, 897, 545, 191, 251], [12, 1799, 1089, 214, 18],
+        [12, 1798, 1088, 114, 120], [12, 1794, 1092, 213, 39], [12, 1862, 1078, 80, 192],
+    ]],
+    'Kalskroona, Sveedi und die Dreizehn Inseln' => ['sveedi', [
+        [7, 69, 39, 138, 193], [8, 139, 79, 21, 130], [9, 278, 159, 43, 5],
+        [10, 556, 318, 86, 11], [11, 1112, 636, 172, 23], [12, 2225, 1272, 89, 46],
+        [12, 2258, 983, 218, 97], [12, 2184, 1239, 1, 245], [12, 2248, 1192, 13, 193],
+        [12, 2225, 1271, 166, 165], [12, 2224, 1277, 212, 250], [12, 2224, 1278, 26, 169],
+        [12, 2229, 1280, 151, 54], [12, 2220, 1280, 60, 133],
+    ]],
+    'Neu-Drytor, Kolay, Gomex-See und Jamaika' => ['alanta', [
+        [7, 47, 54, 190, 204], [8, 95, 109, 125, 152], [9, 190, 219, 251, 48],
+        [10, 381, 438, 247, 97], [11, 763, 876, 239, 195], [12, 1527, 1753, 222, 134],
+        [12, 2290, 2479, 152, 81], [12, 1032, 1694, 135, 232], [12, 1174, 1840, 68, 22],
+    ]],
+]);
+
+test('Nordmeer terrain and fog stay aligned across overview zooms', function (float $lat, float $lon, bool $land, bool $visible): void {
+    $fog = new MaddraxiversumFog;
+    foreach ([2, 3, 4] as $zoom) {
+        // Dieselbe geografische Position in jeder XYZ-Stufe prüfen.
+        $size = 256 << $zoom;
+        $px = (int) (($lon + 180) / 360 * $size);
+        $py = (int) ((1 - asinh(tan(deg2rad($lat))) / M_PI) / 2 * $size);
+        $x = intdiv($px, 256);
+        $y = intdiv($py, 256);
+        $path = "maps/maddraxiversum/{$zoom}/{$x}/{$y}.png";
+        $tile = imagecreatefrompng(resource_path($path));
+        $pixel = imagecolorat($tile, $px % 256, $py % 256);
+        $color = imagecolorsforindex($tile, $pixel);
+        // An diesen Stellen ist Land grüner als blau, offenes Wasser blauer als grün.
+        $this->assertSame($land, $color['green'] > $color['blue'], $path);
+
+        $fog->apply($tile, $zoom, $x, $y);
+        $this->assertSame($visible ? $pixel : 0, imagecolorat($tile, $px % 256, $py % 256), $path);
+    }
+})->with([
+    'Spizborgh' => [77, 17, true, true],
+    'Nowaja Semlja' => [74, 56, true, false],
+    'open water east of Nowaja Semlja' => [74, 62, false, true],
+    'open water east of Thul’Izela' => [66, -7, false, true],
+]);
+
+test('Doggarland remains above the Nordmeer depth map where the two seas overlap', function (): void {
+    $admin = $this->actingMember('Admin');
+    $this->purchaseMaddraxiversumReward($admin);
+    $this->actingAs($admin);
+    // Inselmitte bei 60,846° N, 2,655° O auf den drei gemeinsamen Übersichtsstufen.
+    foreach ([[7, 64, 36, 241, 143], [8, 129, 73, 227, 31], [9, 259, 146, 198, 63]] as [$z, $x, $y, $u, $v]) {
+        $response = $this->get("/maddraxiversum/karte/welt/{$z}/{$x}/{$y}")->assertOk();
+        $tile = imagecreatefromstring($response->streamedContent());
+        $color = imagecolorsforindex($tile, imagecolorat($tile, $u, $v));
+        expect($color['green'])->toBeGreaterThan($color['blue'])->and($color['alpha'])->toBe(0);
+    }
+});
+
+test('the inlet on the west coast of Sveedi stays open across the detail block boundary', function (): void {
+    // Bei 58,725° N und 11,25° O erreicht das Wasser den östlichen Block nur über den westlichen.
+    foreach ([543 => 1023, 544 => 0] as $column => $x) {
+        $block = imagecreatefromwebp(resource_path("maps/maddraxiversum/sveedi/12/{$column}/304.webp"));
+        $color = imagecolorsforindex($block, imagecolorat($block, $x, 500));
+        expect($color['alpha'])->toBe(0)
+            ->and($color['blue'])->toBeGreaterThan($color['green'])
+            ->and($color['green'])->toBeGreaterThan($color['red']);
+    }
+});
+
+test('open water uses the appropriate depth tile crop and the Kolay extension stays at sea', function (): void {
+    $this->actingAs($this->actingMember('Ehrenmitglied'));
+    $response = $this->get('/maddraxiversum/karte/ittalya/12/1763/2048')->assertOk();
+    $tile = imagecreatefromstring($response->streamedContent()) ?: $this->fail('Ungültige PNG-Kachel');
+    $source = imagecreatefromwebp(resource_path('maps/maddraxiversum/alanta/9/55/64.webp')) ?: $this->fail('Ungültiger WebP-Block');
+    expect([imagesx($tile), imagesy($tile)])->toBe([256, 256])
+        ->and(imagecolorat($tile, 128, 128))->toBe(imagecolorat($source, 112, 16))->toBeBetween(1, 0xFFFFFF);
+
+    $fog = new MaddraxiversumFog;
+    expect($fog->contains(-35.4117361, 21.3218501))->toBeTrue()
+        ->and($fog->contains(-34.2, 21.32))->toBeFalse()
+        ->and($fog->regionAt(-35.41, 22.1))->toBe('sea'); // Östlich von Kolay schließt die Midaa-See an.
+});
+
+test('a shared Alpine tile preserves both regions and blends the transparent border', function (): void {
+    $admin = $this->actingMember('Admin');
+    $this->purchaseMaddraxiversumReward($admin);
+    $response = $this->actingAs($admin)->get('/maddraxiversum/karte/welt/12/2138/1455')->assertOk();
+    $tile = imagecreatefromstring($response->streamedContent());
+    $suizza = imagecreatefromwebp(resource_path('maps/maddraxiversum/suizza/12/534/363.webp'));
+    $ittalya = imagecreatefromwebp(resource_path('maps/maddraxiversum/ittalya/12/534/363.webp'));
+    $edge = imagecolorat($tile, 244, 128);
+
+    expect(imagecolorat($tile, 128, 128))->toBe(imagecolorat($suizza, 512 + 128, 768 + 128))
+        ->and(imagecolorat($tile, 245, 150))->toBe(imagecolorat($ittalya, 512 + 245, 768 + 150))
+        ->and($edge >> 24)->toBe(0)
+        ->and($edge)->not->toBe(imagecolorat($suizza, 512 + 244, 768 + 128))
+        ->and($edge)->not->toBe(imagecolorat($ittalya, 512 + 244, 768 + 128) & 0xFFFFFF);
+});
+
+test('the Midmeer fills the transition from the Ittalya detail layer to open water', function (): void {
+    $admin = $this->actingMember('Admin');
+    $this->purchaseMaddraxiversumReward($admin);
+    $this->actingAs($admin);
+    $fog = $this->get('/maddraxiversum/karte/ittalya/12/2197/1537?layer=welt')->assertOk();
+    $world = $this->get('/maddraxiversum/karte/welt/12/2197/1537')->assertOk();
+    expect($world->headers->get('Cache-Control'))->toContain('private', 'no-store');
+    $masked = imagecreatefromstring($fog->streamedContent());
+    $original = imagecreatefromstring($world->streamedContent());
+    // Auch jenseits des früheren Übergangs zum Z6-Untergrund ist jetzt die Tiefenkarte sichtbar.
+    foreach ([78, 104, 230] as $y) {
+        expect(imagecolorat($masked, 41, $y))->toBe(imagecolorat($original, 41, $y))
+            ->toBeGreaterThan(0)->toBeLessThan(1 << 24);
+    }
+});
+
+test('only admins with map access can switch off the fog and load original tiles', function (): void {
+    $admin = $this->actingMember('Admin');
+    $this->actingAs($admin);
+    $this->get('/maddraxiversum/karte/welt/0/0/0')->assertForbidden();
+    $this->get('/maddraxiversum/karte/ittalya/0/0/0')->assertForbidden();
+    $this->get('/maddraxiversum/karte/ittalya/12/2212/1538')->assertForbidden();
+    $this->getJson('/maddraxiversum/karte/ittalya/beschriftungen')->assertForbidden();
+    $this->getJson('/maddraxiversum/karte/welt/beschriftungen')->assertForbidden();
+    $this->getJson('/maddraxiversum/karte/ittalya/reiserouten')->assertForbidden();
+    $this->getJson('/maddraxiversum/karte/welt/reiserouten')->assertForbidden();
+    $this->purchaseMaddraxiversumReward($admin);
+
+    $this->get('/maddraxiversum')->assertOk()
+        ->assertSee('data-maddraxiversum-fog checked', false)
+        ->assertSee('data-world-journeys-url="'.route('maddraxiversum.journeys', 'welt').'"', false)
+        ->assertSee('data-world-labels-url="'.route('maddraxiversum.labels', 'welt').'"', false)
+        ->assertSee('data-world-tile-url="'.url('maddraxiversum/karte/welt/{z}/{x}/{y}').'"', false);
+    foreach (['0/0/0', '4/8/5', '5/16/10', '5/17/11', '6/33/21', '6/34/23', '6/63/63'] as $path) {
+        $world = $this->get("/maddraxiversum/karte/welt/{$path}")->assertOk()->assertHeader('Content-Type', 'image/png');
+        expect($world->headers->get('Cache-Control'))->toContain('private', 'no-store');
+        $this->assertFileEquals(resource_path("maps/maddraxiversum/{$path}.png"), $world->baseResponse->getFile()->getPathname());
+    }
+    $this->get('/maddraxiversum/karte/welt/7/0/0')->assertOk()->assertHeader('Content-Type', 'image/png');
+    foreach (['0/1/0', '4/16/0', '5/0/32', '6/64/0', '6/0/64', '7/0/128', '12/4096/1538', '12/2212/4096', '13/4424/3076'] as $path) {
+        $this->get("/maddraxiversum/karte/welt/{$path}")->assertNotFound();
+    }
+});
+
+test('other roles cannot bypass the fog', function (string $role): void {
+    $user = $this->actingMember($role);
+    if ($role !== 'Ehrenmitglied') {
+        $this->purchaseMaddraxiversumReward($user);
+    }
+    $this->actingAs($user);
+    $this->get('/maddraxiversum?nebel=aus')->assertViewHas('showMap', true)
+        ->assertDontSee('data-maddraxiversum-fog')->assertDontSee('data-world-tile-url');
+    $this->get('/maddraxiversum/karte/welt/3/4/2')->assertForbidden();
+    $this->get('/maddraxiversum/karte/welt/6/34/23')->assertForbidden();
+    $this->getJson('/maddraxiversum/karte/welt/beschriftungen')->assertForbidden();
+    $this->getJson('/maddraxiversum/karte/welt/reiserouten')->assertForbidden();
+})->with(['Mitglied', 'Ehrenmitglied', 'Vorstand', 'Kassenwart', 'Mitwirkender']);
+
+test('fog keeps concave coasts intact across southern latitude bands', function (): void {
+    File::partialMock()->shouldReceive('get')->with(resource_path('maps/maddraxiversum/pazifa.json'))
+        ->andReturn('{"bay":[[-155,-8],[-145,-8],[-145,3],[-149,3],[-149,-5],[-151,-5],[-151,3],[-155,3]]}');
+    $fog = new MaddraxiversumFog;
+    expect($fog->contains(-4, -152))->toBeTrue()
+        ->and($fog->contains(-4, -150))->toBeFalse()
+        ->and($fog->contains(-5.001, -150))->toBeTrue()
+        ->and($fog->revealsLabel(-4.5, -151.1, 8, 24, 16))->toBeTrue()
+        ->and($fog->revealsLabel(-4.5, -151.1, 8, 80, 16))->toBeFalse()
+        ->and($fog->revealsLabel(-5, -151.1, 8, 80, 16))->toBeFalse();
+
+    $parts = $fog->visiblePaths([[-6, -150], [1, -150]]);
+    expect($parts)->toHaveCount(1)
+        ->and($parts[0])->toHaveCount(2)
+        ->and($parts[0][1][0])->toEqualWithDelta(-5, 1e-10);
+});
+
+test('the fog reveals the mapped regions and covers the surrounding map at every native zoom', function (): void {
+    $this->actingAs($this->unlockedMapMember());
+    // Je Kachel vollständig sichtbare, verdeckte und geglättete Küstenpixel.
+    // Die Dreizehn Inseln und Lou’fer-Rin’go liegen auf 6/34/19 und 6/34/20.
+    // Die Männerinsel, Shetland und die Meeresengen vor Britana sind offen.
+    // An den Küsten des Kalten Sunds zählen anteilig verdeckte Pixel als Übergang.
+    foreach ([
+        ['0/0/0', [[108, 91], [134, 89], [134, 85], [129, 88], [126, 83], [140, 75], [130, 78], [136, 95]], [[148, 84]], [[131, 85], [125, 86]]],
+        ['1/0/0', [[216, 182], [253, 167], [251, 173]], [[244, 165]], []],
+        ['1/1/0', [[17, 190], [12, 179], [13, 170], [3, 176], [6, 171], [25, 150], [5, 157]], [[41, 169]], []],
+        ['2/1/1', [[176, 108], [250, 79], [247, 91]], [[232, 75]], []],
+        ['2/2/1', [[35, 124], [24, 102], [27, 85], [6, 96], [12, 87], [51, 45], [10, 58]], [[82, 82]], []],
+        ['3/3/2', [[96, 216], [245, 159], [238, 182]], [[209, 151]], []],
+        ['3/4/2', [[70, 249], [48, 205], [54, 170], [13, 192], [24, 175], [102, 90], [20, 116]], [[164, 164]], []],
+        ['3/4/3', [[51, 13], [76, 21]], [[58, 31]], []],
+        // Vom Norden Sveedis bis zum Finnischen Meerbusen und zu den dänischen Inseln.
+        ['4/8/3', [[230, 216], [15, 15]], [], []],
+        ['4/9/3', [[13, 230], [15, 15]], [], []],
+        ['4/8/4', [[178, 250], [189, 236], [250, 51], [106, 212], [15, 15]], [[30, 146]], [[143, 250], [177, 248]]],
+        ['4/9/4', [[54, 168], [11, 216]], [[1, 190], [0, 81]], []],
+        // Die Nordspitze Britanas reicht jeweils knapp über den oberen Kachelrand hinaus.
+        ['4/7/4', [[233, 255], [241, 159], [222, 187]], [[207, 245]], []],
+        ['4/7/5', [[204, 137], [238, 157], [234, 63], [212, 66], [221, 109], [244, 21]], [[176, 16]], [[228, 118], [229, 119]]],
+        ['4/8/5', [[142, 242], [97, 154], [108, 85], [113, 43], [80, 88], [148, 62], [76, 102], [30, 130], [102, 234], [49, 94], [14, 57], [17, 90], [169, 12]], [[144, 118]], [[137, 2], [55, 66], [89, 31], [16, 82]]],
+        ['4/8/6', [[103, 26], [152, 42], [136, 29]], [], []],
+        ['5/17/7', [[204, 177], [15, 15]], [], []],
+        ['5/18/7', [[28, 204]], [[15, 15]], []],
+        ['5/17/8', [[244, 103], [15, 15]], [], []],
+        ['5/18/8', [], [], [[66, 84], [0, 160]]],
+        ['5/16/9', [[196, 199], [212, 168], [15, 15]], [[60, 36]], []],
+        ['5/17/9', [[98, 240], [145, 81], [100, 244], [6, 168]], [[197, 66], [15, 15]], [[31, 245]]],
+        ['5/18/9', [[109, 80], [23, 177]], [[2, 124], [15, 15]], []],
+        ['5/15/9', [[210, 255], [188, 118], [227, 63]], [[159, 234]], []],
+        ['5/15/10', [[213, 230], [212, 127], [168, 132], [198, 237], [187, 218], [232, 43]], [[48, 80]], [[200, 236], [202, 238]]],
+        ['5/15/11', [[139, 16], [220, 58], [242, 136], [213, 3]], [[80, 176]], []],
+        ['5/16/10', [[216, 171], [227, 87], [160, 192], [160, 215], [46, 255], [60, 255], [99, 188], [121, 188], [29, 114], [34, 181], [209, 35]], [[179, 63], [144, 134]], [[111, 132], [33, 165]]],
+        ['5/16/11', [[184, 128], [194, 52], [208, 43], [204, 212], [46, 0], [60, 0], [240, 240]], [], []],
+        ['5/16/12', [[207, 52]], [[112, 144]], []],
+        ['5/17/10', [[49, 126], [41, 58], [51, 118], [35, 7], [83, 25]], [[18, 5], [143, 126]], []],
+        ['5/17/11', [[28, 228], [7, 26]], [[152, 128]], []],
+        ['5/17/12', [[48, 84], [17, 58]], [], []],
+        ['6/35/14', [[159, 209], [15, 15]], [], []],
+        ['6/34/15', [[216, 217], [15, 15]], [], []],
+        ['6/35/15', [[152, 99]], [[15, 15]], []],
+        ['6/36/15', [[57, 160]], [[15, 15]], []],
+        ['6/34/16', [[143, 142], [15, 15]], [], []],
+        ['6/35/16', [[233, 206]], [], []],
+        ['6/36/16', [[127, 127]], [[53, 7]], []],
+        ['6/34/17', [[128, 128]], [[15, 15]], []],
+        ['6/35/17', [[128, 128], [193, 152]], [], []],
+        ['6/36/17', [], [], [[29, 29], [0, 63]]],
+        // Orkney, Shetland, Fair Isle, Foula, Doggarland und die Inseln vor Noorweje.
+        ['6/31/18', [[120, 237], [176, 16], [199, 127], [161, 138], [181, 191]], [], []],
+        ['6/32/18', [[128, 56]], [[120, 72]], [[237, 142]]],
+        ['6/33/18', [], [[15, 15]], [[247, 236], [24, 140]]],
+        ['6/34/18', [[93, 247]], [[15, 15]], []],
+        ['6/35/18', [[34, 162], [54, 210]], [[139, 133]], [[204, 55]]],
+        ['6/36/18', [[218, 161]], [[5, 249], [15, 15]], []],
+        ['6/37/18', [], [[15, 15]], [[96, 152]]],
+        ['6/32/19', [[163, 163]], [], [[254, 15]]],
+        ['6/33/19', [[136, 142], [169, 80]], [[15, 15]], []],
+        ['6/34/19', [[32, 95], [197, 224], [9, 156], [245, 179], [148, 44], [191, 244], [202, 242], [209, 240], [206, 246], [214, 252], [204, 254], [221, 254], [199, 233], [199, 236], [180, 250], [176, 242]], [], [[62, 234], [71, 248], [17, 90]]],
+        ['6/35/19', [[68, 169], [71, 113]], [[252, 36]], [[187, 208]]],
+        ['6/36/19', [[47, 98]], [[0, 94]], []],
+        ['6/35/20', [[111, 111]], [], [[0, 95]]],
+        ['6/30/21', [[253, 174]], [[80, 16]], []],
+        ['6/31/19', [[164, 254], [183, 184]], [[62, 212]], []],
+        ['6/31/20', [[169, 255], [182, 63], [202, 80], [30, 30]], [], []],
+        ['6/31/21', [[171, 205], [80, 8], [250, 71], [140, 218], [141, 215], [119, 180], [144, 141], [15, 15]], [[148, 220]], [[144, 217], [159, 237], [156, 201]]],
+        ['6/31/22', [[23, 32], [185, 116], [171, 7]], [], []],
+        ['6/31/23', [[229, 16]], [[16, 112]], []],
+        ['6/32/20', [[59, 228], [7, 227], [217, 213], [243, 187], [91, 46]], [], []],
+        ['6/32/21', [[84, 112], [92, 255], [121, 255], [200, 93], [198, 120], [179, 148], [131, 93], [243, 120], [15, 15], [59, 99], [68, 107], [84, 94], [194, 84]], [], [[66, 75], [222, 8]]],
+        ['6/32/22', [[92, 0], [121, 0], [107, 4], [220, 212]], [], []],
+        ['6/32/23', [[65, 94], [244, 113], [240, 240]], [], []],
+        ['6/33/20', [[198, 175], [173, 79], [163, 70], [71, 162], [103, 156], [123, 69]], [[102, 126], [67, 225]], [[126, 31], [132, 51]]],
+        ['6/33/21', [[176, 86], [51, 77], [44, 113], [48, 159], [25, 242], [14, 161]], [[39, 39], [2, 119]], []],
+        ['6/33/22', [[192, 216], [132, 105], [109, 138], [161, 86], [58, 63], [96, 23]], [[226, 128]], []],
+        ['6/33/23', [[208, 48], [153, 169], [13, 124], [128, 128]], [], []],
+        ['6/33/24', [[158, 104], [72, 184]], [], []],
+        ['6/34/20', [[98, 253], [83, 116], [81, 255], [79, 14], [71, 15], [166, 51], [188, 1], [198, 2], [176, 3]], [[37, 10], [60, 8], [24, 17], [192, 150]], []],
+        ['6/34/21', [[113, 105], [51, 84], [81, 0]], [[143, 172]], []],
+        ['6/34/22', [[48, 200], [14, 53]], [[160, 88]], []],
+        ['6/34/23', [[56, 201], [184, 72]], [], []],
+        ['6/34/24', [[96, 169], [34, 117]], [], []],
+        ['6/34/25', [[64, 56], [144, 144]], [], []],
+        ['6/35/23', [[8, 240]], [[128, 128]], []],
+        ['6/35/24', [[48, 40], [152, 152]], [], []],
+        // Ehemalige Vulkaninsel bei 46° N, 28° W. Auf Zoom 0 bis 3 jeweils der erste Punkt.
+        ['4/6/5', [[193, 177]], [], []],
+        ['5/13/11', [[130, 98]], [], []],
+        ['6/27/22', [[5, 196]], [], []],
+        // Südatlantik, Gomex-See, Keloid Island, Insel der Höllenhunde, Paan’ma, Porterazz und Barbedazz.
+        ['4/7/9', [], [], [[116, 199]]],
+        ['5/7/13', [[210, 180]], [[16, 16]], []],
+        ['6/16/27', [[0, 53]], [], []],
+        // Aoona und das Landesinnere Sylvaanias sind freigeschaltet, Maryland bleibt verdeckt.
+        ['6/18/24', [[193, 58], [209, 124], [16, 16], [16, 28]], [[111, 102], [16, 110]], []],
+        // Beide Ausgänge der Meerenge von Paan’ma sind jetzt frei.
+        ['6/17/30', [[194, 118], [16, 144]], [], []],
+        ['6/23/32', [], [[16, 112]], [[129, 1]]],
+        ['6/21/29', [], [[106, 162]], []],
+        ['6/29/39', [], [[209, 29]], []],
+        // Atlantikküsten, freigeschaltetes Thul’Izela mit offenem Nordmeer, Südgeorgien und Bouvetinsel.
+        ['6/22/22', [[145, 152]], [[16, 16]], []],
+        ['6/23/17', [], [[16, 16]], [[43, 218]]],
+        ['6/28/16', [[48, 155], [48, 16], [150, 40]], [], []],
+        // Freie Gewässer an der Datumsgrenze und im zentralen Nordpolarmeer.
+        ['6/63/14', [[233, 82]], [], []],
+        ['6/0/14', [[22, 82]], [], []],
+        ['6/0/17', [[206, 218]], [], []],
+        ['6/35/3', [[69, 137]], [], []],
+        ['6/63/21', [[164, 35]], [], []],
+        ['6/28/17', [[48, 16], [25, 1]], [], []],
+        ['6/30/20', [], [[80, 176]], [[82, 219]]],
+        ['6/25/43', [[130, 132]], [], []],
+        ['6/32/43', [], [], [[154, 146]]],
+    ] as [$path, $visible, $hidden, $coast]) {
+        $response = $this->get("/maddraxiversum/karte/ittalya/{$path}?layer=welt")->assertOk()
+            ->assertHeader('Content-Type', 'image/png');
+        $tile = imagecreatefromstring($response->streamedContent());
+        $original = imagecreatefrompng(resource_path("maps/maddraxiversum/{$path}.png"));
+        foreach ($visible as $point) {
+            expect(imagecolorat($tile, ...$point))->not->toBe(0);
+            if ($path[0] >= 4) {
+                $this->assertSame(imagecolorat($original, ...$point), imagecolorat($tile, ...$point), $path);
+            }
+        }
+        foreach ($hidden as $point) {
+            $this->assertSame(0, imagecolorat($tile, ...$point), $path);
+        }
+        foreach ($coast as $point) {
+            expect(imagecolorat($tile, ...$point))->toBeGreaterThan(0)->toBeLessThan(imagecolorat($original, ...$point));
+        }
+    }
+});

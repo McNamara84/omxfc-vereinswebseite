@@ -10,13 +10,14 @@ use App\Models\Book;
 use App\Services\MaddraxDataService;
 use Illuminate\Support\Facades\File;
 use Livewire\Livewire;
+use Tests\Support\TestStoragePath;
 use Tests\TestCase;
 
 pest()->extend(TestCase::class)->use(UpdateSeriendatenFormTestFixtures::class);
 
 beforeEach(function (): void {
     // Configure a separate storage path with test data
-    $this->testStoragePath = base_path('storage/testing');
+    $this->testStoragePath = TestStoragePath::forProcess();
     $this->app->useStoragePath($this->testStoragePath);
     File::ensureDirectoryExists($this->testStoragePath.'/app/private');
     config(['filesystems.disks.local.root' => $this->testStoragePath.'/app/private']);

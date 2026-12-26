@@ -11,12 +11,13 @@ use App\Models\Team;
 use App\Models\User;
 use App\Models\UserPoint;
 use Illuminate\Support\Facades\File;
+use Tests\Support\TestStoragePath;
 use Tests\TestCase;
 
 pest()->extend(TestCase::class)->use(ImportOldReviewsCommandTestFixtures::class);
 
 beforeEach(function (): void {
-    $this->testStoragePath = base_path('storage/testing');
+    $this->testStoragePath = TestStoragePath::forProcess();
     $this->app->useStoragePath($this->testStoragePath);
     File::ensureDirectoryExists($this->testStoragePath.'/app/private');
     File::ensureDirectoryExists($this->testStoragePath.'/framework/views');

@@ -120,7 +120,8 @@ Der TIA-Dateilese-Wrapper wird für das echte
 Die Aufzeichnung und das native Fehlerverhalten bleiben erhalten; ein isolierter
 Prozesstest sichert diesen vorübergehenden Kompatibilitätspfad ab. Das vollständige
 TIA-Profil sowie die regulären Tests und Coverage verwenden 1 GiB Speicher.
-CI zeichnet die vollständige PHP-Coverage in zwei getrennten Testprozessen auf.
+CI zeichnet die vollständige PHP-Coverage in zwei Shards auf. Innerhalb eines Shards
+verteilt Pest die Testdateien mit `--parallel` auf alle Prozessorkerne.
 Der TIA-Workflow hat mit dem temporären Xdebug-Treiber 60 Minuten Zeitbudget.
 Die Refresh-Command-Tests stellen das vorherige PHP-Ausführungszeitlimit nach
 jedem Fall wieder her, damit das 30-Minuten-Budget eines einzelnen Crawls nicht
@@ -133,6 +134,27 @@ im JUnit-Bericht fehlgeschlagenen Fälle erneut. Beide verwenden den gemeinsamen
 Helfer `tools/testing/stability.php`; weitere Pest-Argumente werden weitergereicht.
 Originale Fehlschläge bleiben sichtbar. Ein erfolgreicher Diagnoselauf ist keine
 Freigabe für einen zuvor fehlgeschlagenen regulären Lauf.
+
+## Parallele Läufe
+
+Pest verteilt ganze Testdateien. Die längste Datei begrenzt deshalb die Laufzeit
+eines Shards. Umfangreiche Testdateien nach Themen aufteilen.
+
+Schreibt ein Test in ein festes Verzeichnis, können sich zwei Prozesse
+gegenseitig die Dateien löschen. `Support/TestStoragePath.php` liefert jedem
+Prozess ein eigenes Storage-Verzeichnis. `Storage::fake()`, der Cache und die
+SQLite-Datenbank sind bereits getrennt.
+
+`Support/MaddraxiversumPlacesCache.php` behält den Ortskatalog der Karte innerhalb
+eines Prozesses. Seine Schlüssel hängen vom Inhalt der Kartendaten ab. Der
+Masken-Test mit allen 2.048 Länderkombinationen gehört zur Gruppe `ohne-coverage`.
+Die CI lässt diese Gruppe in den Shards aus und führt sie im Job „PHP Static
+Analysis and Architecture“ ohne Xdebug aus. In die Gruppe gehören nur Tests, deren
+Zeilen andere Tests erfassen.
+
+`.pest/shards.json` enthält die Laufzeiten für die Verteilung auf die Shards. Meldet
+Pest veraltete Zeiten oder laufen die Shards deutlich verschieden lang, die Datei mit
+`vendor/bin/pest --parallel --exclude-group=ohne-coverage --update-shards` erneuern.
 
 ## Nachvollziehbarkeit der Migration
 

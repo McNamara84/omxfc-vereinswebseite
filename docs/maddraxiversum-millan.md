@@ -47,7 +47,7 @@ Die Karte wartet auf die dekodierte Übersicht, bevor sie die Weltansicht verlä
 
 ```sh
 npm run test:vitest -- maddraxiversum
-npm run docker:dev:test:php -- --filter MaddraxiversumControllerTest
+npm run docker:dev:test:php -- --filter MaddraxiversumAtlasTest
 npm run build
 npm run test:e2e:docker -- tests/e2e/feature-lifecycle.spec.js --project=chromium --project=firefox -g "Millan opens"
 ```

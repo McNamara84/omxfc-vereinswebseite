@@ -14,13 +14,9 @@ test('ensure blade icons manifest throws when cache generation fails', function 
     $reflection = new \ReflectionClass(TestCase::class);
     $readyProperty = $reflection->getProperty('bladeIconsManifestReady');
     $ensureMethod = $reflection->getMethod('ensureBladeIconsManifest');
-    $manifestPath = app()->bootstrapPath('cache/blade-icons.php');
-    $originalManifestExists = is_file($manifestPath);
-    $originalManifestContents = $originalManifestExists ? file_get_contents($manifestPath) : null;
-    if ($originalManifestExists) {
-        unlink($manifestPath);
-    }
-    clearstatcache(true, $manifestPath);
+    // Ein leeres Verzeichnis genügt. Das echte Manifest lesen auch parallele Prozesse.
+    $bootstrapPath = app()->bootstrapPath();
+    app()->useBootstrapPath(storage_path('framework/testing/ohne-icon-manifest'));
     $readyProperty->setValue(null, false);
     Artisan::shouldReceive('call')->once()->with('icons:cache')->andReturn(1);
     Artisan::shouldReceive('output')->once()->andReturn('icons:cache failed');
@@ -32,11 +28,6 @@ test('ensure blade icons manifest throws when cache generation fails', function 
             ->and($readyProperty->getValue())->toBeFalse();
     } finally {
         $readyProperty->setValue(null, false);
-        if ($originalManifestExists) {
-            file_put_contents($manifestPath, $originalManifestContents ?: '');
-        } elseif (is_file($manifestPath)) {
-            unlink($manifestPath);
-        }
-        clearstatcache(true, $manifestPath);
+        app()->useBootstrapPath($bootstrapPath);
     }
 });
