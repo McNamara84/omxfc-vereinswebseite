@@ -1,0 +1,736 @@
+{
+    "name": "Floydaa",
+    "sections": {
+        "raumhafen": {
+            "group": "Canaral",
+            "name": "Raumhafen",
+            "title": "Raumhafen Canaral",
+            "category": "Rückblick",
+            "year": "2517",
+            "zoom": 11,
+            "scale": 1,
+            "distance": "5 km",
+            "origin": [
+                144040,
+                218327
+            ],
+            "description": "Zehn Verwaltungsgebäude umstanden den Platz. Von der Montagehalle führten rostige Träger zum Startfeld. Im Dezember startete Matt mit der QUEEN VICTORIA ins All. Wähle die Orte im Plan.",
+            "note": "Die Lage der Bauten, der Siedlung und der Bucht ist angenähert. Der Bunker folgt dem Kartenpunkt, das Denkmal dem Wiki.",
+            "url": "https://de.maddraxikon.com/index.php?title=Cape_Canaveral&oldid=124940",
+            "next": "denkmal",
+            "points": [
+                {
+                    "site": "siedlung",
+                    "number": "01",
+                    "direction": "Auf einem trockenen Festlandstreifen westlich der Lagune, nördlich der Pumpenstation",
+                    "next": "denkmal",
+                    "x": 342,
+                    "y": 232,
+                    "labelX": 90,
+                    "labelY": 159,
+                    "width": 213
+                },
+                {
+                    "site": "pumpenstation",
+                    "number": "02",
+                    "direction": "Am Westufer der Lagune, dem Verwaltungsplatz gegenüber",
+                    "next": "denkmal",
+                    "x": 451,
+                    "y": 426,
+                    "labelX": 102,
+                    "labelY": 390,
+                    "width": 186
+                },
+                {
+                    "site": "platz",
+                    "number": "03",
+                    "direction": "Auf der Insel östlich der Pumpenstation",
+                    "next": "denkmal",
+                    "x": 536,
+                    "y": 426,
+                    "labelX": 202,
+                    "labelY": 609,
+                    "width": 213
+                },
+                {
+                    "site": "montagehalle",
+                    "number": "04",
+                    "direction": "Nordöstlich des Verwaltungsplatzes, nördlich des Denkmals",
+                    "next": "denkmal",
+                    "x": 649,
+                    "y": 345,
+                    "labelX": 456,
+                    "labelY": 185,
+                    "width": 177
+                },
+                {
+                    "site": "challenger",
+                    "number": "05",
+                    "direction": "Südwestlich der Montagehalle im Schilf",
+                    "next": "denkmal",
+                    "x": 603,
+                    "y": 444,
+                    "labelX": 526,
+                    "labelY": 675,
+                    "width": 231
+                },
+                {
+                    "site": "bunker",
+                    "number": "06",
+                    "direction": "Auf dem östlichen Küstenstreifen südlich der Versuchsrampe",
+                    "next": "denkmal",
+                    "x": 764,
+                    "y": 454,
+                    "labelX": 843,
+                    "labelY": 389,
+                    "width": 195
+                },
+                {
+                    "site": "rampe",
+                    "number": "07",
+                    "direction": "An der Ostküste, nördlich des Bunkers",
+                    "next": "denkmal",
+                    "x": 761,
+                    "y": 370,
+                    "labelX": 867,
+                    "labelY": 220,
+                    "width": 186
+                },
+                {
+                    "site": "bucht",
+                    "number": "08",
+                    "direction": "An der südwestlichen Seite des Küstenstreifens",
+                    "next": "denkmal",
+                    "x": 733,
+                    "y": 557,
+                    "labelX": 834,
+                    "labelY": 650,
+                    "width": 177
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Nebenstelle des Weltrats",
+                    "text": "Im Dezember 2517 wurde das Gelände zur Nebenstelle des Weltrats. Die Söhne des Himmels beobachteten Matts Start vom Festland."
+                },
+                {
+                    "heading": "Der Hangar",
+                    "text": "Hinter dem Schott blieben die Räume im Vakuum versiegelt. In der unterirdischen Montagehalle war der Prototyp gebaut worden."
+                }
+            ]
+        },
+        "denkmal": {
+            "group": "Canaral",
+            "name": "Denkmal",
+            "title": "Challenger-Denkmal",
+            "category": "Rückblick",
+            "year": "2517",
+            "zoom": 12,
+            "scale": 1,
+            "distance": "2 km",
+            "origin": [
+                288710,
+                437135
+            ],
+            "description": "Zwischen Schilf stand 2517 das rissige Denkmal aus schwarzem Marmor. Der Ort liegt rund 15 km von Titusville entfernt und damit im später ausgetauschten Gebiet.",
+            "note": "Der Rückblick zeigt das Gelände vor dem Austausch von 2550.",
+            "url": "https://de.maddraxikon.com/index.php?title=Denkmal_f%C3%BCr_die_Opfer_der_Challenger-Katastrophe&oldid=121058",
+            "next": "tunnel",
+            "points": [
+                {
+                    "site": "denkmal",
+                    "number": "01",
+                    "direction": "Im Schilf auf dem ehemaligen Raumhafengelände",
+                    "next": "tunnel",
+                    "x": 576,
+                    "y": 406,
+                    "labelX": 694,
+                    "labelY": 288,
+                    "width": 231
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Standort",
+                    "text": "28,525232° N, 80,681598° W. Das austauschende Gebiet stammt aus dem Jahr 1972. Damals gab es das Denkmal noch nicht."
+                }
+            ]
+        },
+        "tunnel": {
+            "group": "Canaral",
+            "name": "Tunnel",
+            "title": "Unter der Lagune",
+            "category": "Rückblick",
+            "year": "2517",
+            "zoom": 12,
+            "scale": 1,
+            "distance": "2 km",
+            "origin": [
+                288531,
+                436996
+            ],
+            "description": "Ein sechs Kilometer langer Tunnel verband die alte Pumpenstation auf dem Festland mit dem Zentrum des Raumhafens. Die gestrichelte Linie zeigt eine mögliche Querung unter der Lagune.",
+            "note": "Beide Tunnelportale sind anhand der Entfernungsangabe angenähert.",
+            "url": "https://de.maddraxikon.com/index.php?title=Cape_Canaveral&oldid=124940",
+            "next": "dornenwall",
+            "points": [
+                {
+                    "site": "tunnel-west",
+                    "number": "01",
+                    "direction": "Westliches Ende des Tunnels am Festland",
+                    "next": "dornenwall",
+                    "x": 449,
+                    "y": 510,
+                    "labelX": 118,
+                    "labelY": 370,
+                    "width": 186
+                },
+                {
+                    "site": "tunnel-ost",
+                    "number": "02",
+                    "direction": "Sechs Kilometer östlich der Pumpenstation auf der Insel",
+                    "next": "dornenwall",
+                    "x": 628,
+                    "y": 510,
+                    "labelX": 755,
+                    "labelY": 382,
+                    "width": 149
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Lage",
+                    "text": "Westlich der Lagune liegt die Pumpenstation. Das östliche Portal führt auf die Insel. Die Distanz folgt MX 43."
+                }
+            ],
+            "crossing": true
+        },
+        "dornenwall": {
+            "group": "Landschaft",
+            "name": "Dornenwall",
+            "title": "Der Dornenwall",
+            "category": "Landschaft",
+            "year": "2556",
+            "zoom": 12,
+            "scale": 1,
+            "distance": "2 km",
+            "origin": [
+                287584,
+                436721
+            ],
+            "description": "Am Westrand quert der Wall das bewaldete Hinterland. Er entstand beim Weltenwechsel. Der ockerfarbene Saum macht seine Lage sichtbar. Wie dicht er 2556 noch wächst, ist offen.",
+            "note": "Der Standort folgt dem 25-km-Kreis aus MX 535. Der Verlauf endet im Osten am Meer.",
+            "url": "https://de.maddraxikon.com/index.php?title=Titusville_(LSD-Welt)&oldid=124948",
+            "next": "zypressen",
+            "points": [],
+            "more": [
+                {
+                    "heading": "Titusville",
+                    "text": "Matt unterrichtete Bürgermeister Frank D. Kelly gemeinsam mit Maxine Johnson über den Weltenwechsel. Die Stadt hatte Vorräte für mehrere Monate."
+                },
+                {
+                    "heading": "Das Portal",
+                    "text": "2551 konnten sich die Bewohner nicht auf eine Rückkehr einigen. Worrex schloss das Portal, Matt versprach wiederzukommen."
+                }
+            ]
+        },
+        "zypressen": {
+            "group": "Landschaft",
+            "name": "Zypressen",
+            "title": "Unter den Zypressen",
+            "category": "Landschaft",
+            "year": "2556",
+            "zoom": 12,
+            "scale": 1,
+            "distance": "2 km",
+            "origin": [
+                285977,
+                431773
+            ],
+            "description": "Kleine Wasserarme durchziehen die Niederung. Die Pales ziehen mit ihren Brennereien weiter. Das Gelände zeigt ihren Lebensraum. Für ihr Lager und die namenlosen Fundamente fehlt ein fester Ort.",
+            "note": "Die Pales leben als Nomaden in den Sumpfwäldern.",
+            "url": "https://de.maddraxikon.com/index.php?title=Floydaa&oldid=124988",
+            "next": "sumpfland",
+            "points": [],
+            "more": [
+                {
+                    "heading": "Jacs",
+                    "text": "Die Cuckoos Cloud war das Hauptquartier des Cuckoos-Clans. Seine genaue Lage in Jacs ist unbekannt."
+                },
+                {
+                    "heading": "Brenner und Gerber",
+                    "text": "Die Brenner der Pales handeln mit den Völkern im Norden. Eine andere Sippe gerbt Häute."
+                }
+            ]
+        },
+        "sumpfland": {
+            "group": "Landschaft",
+            "name": "Mangroven",
+            "title": "Die alten Sümpfe",
+            "category": "Landschaft",
+            "year": "2556",
+            "zoom": 12,
+            "scale": 1,
+            "distance": "2 km",
+            "origin": [
+                287008,
+                445766
+            ],
+            "description": "Flache Inseln, Mangroven und offene Wasserflächen prägen das Gebiet der früheren Everglades. Das verjüngende Sumpfloch gehört zur Apokalypse-2012-Welt und liegt außerhalb dieser Karte.",
+            "note": "Die niedrigen Küstenflächen sind großteils überspült.",
+            "url": "https://de.maddraxikon.com/index.php?title=Everglades&oldid=124941",
+            "next": "kelpwald",
+            "points": [],
+            "more": [
+                {
+                    "heading": "Andere Zeitlinie",
+                    "text": "In der Apokalypse-2012-Welt stürzte Tom Ericson in ein Sumpfloch, dessen Wasser das Altern aufhielt."
+                }
+            ]
+        },
+        "kelpwald": {
+            "group": "Tor’is",
+            "name": "Kelpwald",
+            "title": "Am Kelpwald",
+            "category": "Landschaft",
+            "year": "2556",
+            "zoom": 12,
+            "scale": 1,
+            "distance": "2 km",
+            "origin": [
+                290142,
+                441648
+            ],
+            "description": "Im Schutz des Kelps ließen Quart’ol und Mer’ol ihre Transportqualle zurück. Über den engen Fluss schwammen sie zum Ok’cho’bee-See. Der Kelpwald ist hier vor der Mündung dargestellt.",
+            "note": "Die Lage der Mündung folgt näherungsweise dem St. Lucie River.",
+            "url": "https://de.maddraxikon.com/index.php?title=Tor%27is&oldid=124688",
+            "next": "seeschnitt",
+            "points": [],
+            "more": [
+                {
+                    "heading": "Die Flussmündung",
+                    "text": "Die beiden Hydriten schwammen vom Meer ins Landesinnere. Der Kelpwald bot ihrer Transportqualle Deckung."
+                }
+            ]
+        },
+        "seeschnitt": {
+            "group": "Tor’is",
+            "name": "Seeschnitt",
+            "title": "Unter der Oberfläche",
+            "category": "Seeschnitt",
+            "year": "2556",
+            "profile": true,
+            "description": "2527 entdeckten Quart’ol und Mer’ol die Stadt der Mar’osianer. Im hinteren Teil des Sees wurden Ischtaar für den Feldzug gegen Hykton gesattelt. Wähle einen Bereich im Schnitt.",
+            "note": "Die Lage der Zugänge und die Tiefe des Sees sind schematisch dargestellt.",
+            "url": "https://de.maddraxikon.com/index.php?title=Tor%27is&oldid=124688",
+            "next": "gainesville",
+            "points": [
+                {
+                    "site": "ufer",
+                    "number": "01",
+                    "direction": "Am bewachsenen und steinigen Rand des Sees",
+                    "next": "gainesville",
+                    "subtitle": "Croocs und Tar’ril"
+                },
+                {
+                    "site": "see",
+                    "number": "02",
+                    "direction": "Weiter draußen im See, oberhalb der Höhlen",
+                    "next": "gainesville",
+                    "subtitle": "Ischtaar für den Feldzug"
+                },
+                {
+                    "site": "zugaenge",
+                    "number": "03",
+                    "direction": "Am Seegrund zwischen Freiwasser und Höhlen",
+                    "next": "gainesville",
+                    "subtitle": "Wachen am Seegrund"
+                },
+                {
+                    "site": "tor-is",
+                    "number": "04",
+                    "direction": "Unter dem Seegrund im Höhlensystem",
+                    "next": "gainesville",
+                    "subtitle": "Stadt der Mar’osianer"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Der Ok’cho’bee-See",
+                    "text": "Der See misst über 50 Kilometer. Mehrere bewachte Zugänge führen vom Seegrund in das große Höhlensystem der Stadt."
+                },
+                {
+                    "heading": "Das Ufer",
+                    "text": "Zwischen wuchernder Vegetation und Steinen liegen Croocs im Morast."
+                }
+            ]
+        },
+        "gainesville": {
+            "group": "Rückblick",
+            "name": "Gainesville",
+            "title": "Gainesville",
+            "category": "Historischer Ort",
+            "year": "Vor dem Einschlag",
+            "zoom": 12,
+            "scale": 1,
+            "distance": "2 km",
+            "origin": [
+                283892,
+                433335
+            ],
+            "description": "Gainesville war die Heimatstadt von Tom P. Das Ortszeichen steht am historischen Stadtpunkt. Die überlieferte Ortsangabe reicht für keine genauere Wohnadresse.",
+            "note": "Die Stadtlage vor dem Einschlag dient der Orientierung. Ein heutiger Siedlungsstand ist nicht belegt.",
+            "url": "https://de.maddraxikon.com/index.php?title=Gainesville&oldid=124726",
+            "next": "orlando",
+            "points": [
+                {
+                    "site": "gainesville",
+                    "number": "01",
+                    "direction": "Historischer Ortsmittelpunkt im Zentrum des Ausschnitts",
+                    "next": "orlando",
+                    "x": 576,
+                    "y": 406,
+                    "labelX": 694,
+                    "labelY": 288,
+                    "width": 168
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Vor dem Einschlag",
+                    "text": "Gudrun Heber erwähnte in DA 33 den preiswerten Urlaubsort Dumpwater. Für ihn ist nur der Bundesstaat Florida bekannt."
+                }
+            ]
+        },
+        "orlando": {
+            "group": "Rückblick",
+            "name": "Orlando",
+            "title": "Orlando",
+            "category": "Historischer Ort",
+            "year": "2011",
+            "zoom": 12,
+            "scale": 1,
+            "distance": "2 km",
+            "origin": [
+                286689,
+                437095
+            ],
+            "description": "Hier lebte 2011 die Geophysikerin Gina Perini. Ihr Arbeitsort war das Kennedy Space Center an der Atlantikküste. Der Rückblick zeigt die beiden Orte getrennt.",
+            "note": "Die Stadtlage vor dem Einschlag dient der Orientierung. Ein heutiger Siedlungsstand ist nicht belegt.",
+            "url": "https://de.maddraxikon.com/index.php?title=Orlando&oldid=124946",
+            "next": "fort-lauderdale",
+            "points": [
+                {
+                    "site": "orlando",
+                    "number": "01",
+                    "direction": "Historischer Ortsmittelpunkt im Zentrum des Ausschnitts",
+                    "next": "fort-lauderdale",
+                    "x": 576,
+                    "y": 406,
+                    "labelX": 694,
+                    "labelY": 288,
+                    "width": 131
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Kennedy Space Center",
+                    "text": "Die Karte folgt MX 36 und verortet das Raumfahrtzentrum auf Canaral. Der Hinweis auf Orlando in MX 108 betrifft hier den Wohnort von Gina Perini."
+                }
+            ]
+        },
+        "fort-lauderdale": {
+            "group": "Rückblick",
+            "name": "Fort Lauderdale",
+            "title": "Fort Lauderdale",
+            "category": "Historischer Ort",
+            "year": "1993",
+            "zoom": 12,
+            "scale": 1,
+            "distance": "2 km",
+            "origin": [
+                290276,
+                445024
+            ],
+            "description": "Von hier lief die Motoryacht SEA-FISH nach Little Abaco aus. Sie verschwand mit zwei Menschen an Bord im Bermuda-Dreieck. Der Rückblick zeigt die Hafenstadt als Ausgangspunkt.",
+            "note": "Die Stadtlage vor dem Einschlag dient der Orientierung. Ein heutiger Siedlungsstand ist nicht belegt.",
+            "url": "https://de.maddraxikon.com/index.php?title=Floydaa&oldid=124988",
+            "next": "miami",
+            "points": [
+                {
+                    "site": "fort-lauderdale",
+                    "number": "01",
+                    "direction": "Historischer Ortsmittelpunkt im Zentrum des Ausschnitts",
+                    "next": "miami",
+                    "x": 576,
+                    "y": 406,
+                    "labelX": 694,
+                    "labelY": 288,
+                    "width": 204
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Die Überfahrt",
+                    "text": "Die SEA-FISH verschwand im März 1993 auf dem Weg nach Little Abaco. Ihr genauer Liegeplatz ist nicht überliefert."
+                }
+            ]
+        },
+        "miami": {
+            "group": "Rückblick",
+            "name": "Miami",
+            "title": "Miami",
+            "category": "Historischer Ort",
+            "year": "1993 und 2011",
+            "zoom": 12,
+            "scale": 1,
+            "distance": "2 km",
+            "origin": [
+                290042,
+                446097
+            ],
+            "description": "1993 flog Connor von Miami nach Guatemala City. Im Oktober 2011 machte Marc Christopher am Strand von Miami Vivian Reynolds einen Heiratsantrag.",
+            "note": "Die Stadtlage vor dem Einschlag dient der Orientierung. Ein heutiger Siedlungsstand ist nicht belegt.",
+            "url": "https://de.maddraxikon.com/index.php?title=Miami&oldid=124989",
+            "next": "perrine",
+            "points": [
+                {
+                    "site": "miami",
+                    "number": "01",
+                    "direction": "Historischer Ortsmittelpunkt im Zentrum des Ausschnitts",
+                    "next": "perrine",
+                    "x": 576,
+                    "y": 406,
+                    "labelX": 694,
+                    "labelY": 288,
+                    "width": 113
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Am Strand",
+                    "text": "Marc und Vivian heirateten wenig später in Perrine. Der Punkt bezeichnet die Stadt, die genaue Stelle am Strand bleibt offen."
+                }
+            ]
+        },
+        "perrine": {
+            "group": "Rückblick",
+            "name": "Perrine",
+            "title": "Perrine",
+            "category": "Historischer Ort",
+            "year": "2011",
+            "zoom": 12,
+            "scale": 1,
+            "distance": "2 km",
+            "origin": [
+                289665,
+                446688
+            ],
+            "description": "In einer weißen Baptistenkirche mit Pagodendach heirateten Marc Christopher und Vivian Reynolds. Die Bänke und der Altartisch waren aus hellem Kiefernholz.",
+            "note": "Die Stadtlage vor dem Einschlag dient der Orientierung. Ein heutiger Siedlungsstand ist nicht belegt.",
+            "url": "https://de.maddraxikon.com/index.php?title=Perrine&oldid=124943",
+            "next": "raumhafen",
+            "points": [
+                {
+                    "site": "perrine",
+                    "number": "01",
+                    "direction": "Historischer Ortsmittelpunkt im Zentrum des Ausschnitts",
+                    "next": "raumhafen",
+                    "x": 576,
+                    "y": 406,
+                    "labelX": 694,
+                    "labelY": 288,
+                    "width": 131
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Die Trauzeugen",
+                    "text": "Archer Floyd und Sue Bertram waren die Trauzeugen. Floyd war der einzige Gast auf Seiten des Bräutigams."
+                }
+            ]
+        }
+    },
+    "sites": {
+        "siedlung": {
+            "name": "Geheime Siedlung",
+            "title": "Geheime Siedlung",
+            "kind": "other",
+            "category": "Rückblick",
+            "description": "Die Frauen und Kinder der Söhne des Himmels wohnten im Verborgenen auf einem trockenen Festlandstreifen zwischen Mangroven. Diese Lage am Westufer ist angenähert.",
+            "note": "Auf einem trockenen Festlandstreifen westlich der Lagune, nördlich der Pumpenstation.",
+            "url": "https://de.maddraxikon.com/index.php?title=Floydaa&oldid=124988"
+        },
+        "pumpenstation": {
+            "name": "Pumpenstation",
+            "title": "Pumpenstation",
+            "kind": "other",
+            "category": "Rückblick",
+            "description": "Auf dem Festland führte eine alte Pumpenstation zum Tunnel. Wähle oben den Tunnel, um die mögliche sechs Kilometer lange Querung unter der Lagune zu sehen.",
+            "note": "Am Westufer der Lagune, dem Verwaltungsplatz gegenüber.",
+            "url": "https://de.maddraxikon.com/index.php?title=Cape_Canaveral&oldid=124940"
+        },
+        "platz": {
+            "name": "Verwaltungsplatz",
+            "title": "Verwaltungsplatz",
+            "kind": "other",
+            "category": "Rückblick",
+            "description": "Zehn Gebäude des früheren Verwaltungskomplexes standen im Quadrat um einen zugewachsenen Platz. Die Zuordnung zum Westteil des Raumhafens ist eine Annäherung.",
+            "note": "Auf der Insel östlich der Pumpenstation.",
+            "url": "https://de.maddraxikon.com/index.php?title=Cape_Canaveral&oldid=124940"
+        },
+        "montagehalle": {
+            "name": "Montagehalle",
+            "title": "Montagehalle",
+            "kind": "other",
+            "category": "Rückblick",
+            "description": "Die größte Ruine hatte einst eine riesige Montagehalle beherbergt. Von der Bahn zum Startfeld blieben nur verbogene Eisenträger. Die Lage folgt dem früheren Montagegelände.",
+            "note": "Nordöstlich des Verwaltungsplatzes, nördlich des Denkmals.",
+            "url": "https://de.maddraxikon.com/index.php?title=Cape_Canaveral&oldid=124940"
+        },
+        "challenger": {
+            "name": "Challenger-Denkmal",
+            "title": "Challenger-Denkmal",
+            "kind": "other",
+            "category": "Rückblick",
+            "description": "Bei rund 28,525° N und 80,682° W stand das Denkmal im Schilf. Der Standort lag innerhalb des Gebiets, das 2550 ausgetauscht wurde.",
+            "note": "Südwestlich der Montagehalle im Schilf.",
+            "url": "https://de.maddraxikon.com/index.php?title=Denkmal_f%C3%BCr_die_Opfer_der_Challenger-Katastrophe&oldid=121058"
+        },
+        "bunker": {
+            "name": "Bunker Canaral",
+            "title": "Bunker Canaral",
+            "kind": "other",
+            "category": "Rückblick",
+            "description": "Hinter einem Schott mit Zahlenschloss lagen die EDV-Räume, eine medizinische Station und die Anzüge. Der Korridor führte zum Befehlsstand und zum unterirdischen Hangar.",
+            "note": "Auf dem östlichen Küstenstreifen südlich der Versuchsrampe.",
+            "url": "https://de.maddraxikon.com/index.php?title=Cape_Canaveral&oldid=124940"
+        },
+        "rampe": {
+            "name": "Versuchsrampe",
+            "title": "Versuchsrampe",
+            "kind": "other",
+            "category": "Rückblick",
+            "description": "An einer Versuchsstartrampe stellten die Söhne des Himmels einen eisernen Nachbau eines Shuttles auf. Auf dem Gelände standen auch ihre Schreine. Die Zuordnung der Rampe ist geschätzt.",
+            "note": "An der Ostküste, nördlich des Bunkers.",
+            "url": "https://de.maddraxikon.com/index.php?title=Cape_Canaveral&oldid=124940"
+        },
+        "bucht": {
+            "name": "Flache Bucht",
+            "title": "Flache Bucht",
+            "kind": "other",
+            "category": "Rückblick",
+            "description": "An der überwiegend steilen Inselküste lag eine kleine seichte Bucht mit einem Laubwäldchen. Diese Stelle dient als Beispiel für die beschriebene Geländeform.",
+            "note": "An der südwestlichen Seite des Küstenstreifens.",
+            "url": "https://de.maddraxikon.com/index.php?title=Cape_Canaveral&oldid=124940"
+        },
+        "denkmal": {
+            "name": "Challenger-Denkmal",
+            "title": "Challenger-Denkmal",
+            "kind": "other",
+            "category": "Rückblick",
+            "description": "Zwischen Schilf stand 2517 das rissige Denkmal aus schwarzem Marmor. Der Ort liegt rund 15 km von Titusville entfernt und damit im später ausgetauschten Gebiet.",
+            "note": "Der Rückblick zeigt das Gelände vor dem Austausch von 2550.",
+            "url": "https://de.maddraxikon.com/index.php?title=Denkmal_f%C3%BCr_die_Opfer_der_Challenger-Katastrophe&oldid=121058"
+        },
+        "tunnel-west": {
+            "name": "Pumpenstation",
+            "title": "Pumpenstation",
+            "kind": "other",
+            "category": "Rückblick",
+            "description": "Am westlichen Ende der Querung liegt die alte Pumpenstation auf dem Festland. Ihre genaue Lage fehlt. Die ausgewählte Uferstelle ermöglicht den Weg von rund sechs Kilometern.",
+            "note": "Beide Tunnelportale sind anhand der Entfernungsangabe angenähert.",
+            "url": "https://de.maddraxikon.com/index.php?title=Cape_Canaveral&oldid=124940"
+        },
+        "tunnel-ost": {
+            "name": "Raumhafen",
+            "title": "Raumhafen",
+            "kind": "other",
+            "category": "Rückblick",
+            "description": "Auf der Insel führte der Ausgang mitten in den Raumhafen. Der östliche Landepunkt der gestrichelten Linie ist eine Schätzung auf Grundlage der beschriebenen Entfernung.",
+            "note": "Beide Tunnelportale sind anhand der Entfernungsangabe angenähert.",
+            "url": "https://de.maddraxikon.com/index.php?title=Cape_Canaveral&oldid=124940"
+        },
+        "ufer": {
+            "name": "Morast am Ufer",
+            "title": "Morast am Ufer",
+            "kind": "port",
+            "category": "MX 295",
+            "description": "Zwischen wuchernden Pflanzen und Steinen liegen Croocs. Hier fanden Quart’ol und Mer’ol den vermissten Wissenschaftler Tar’ril. Er starb beim Versuch, ihn zu retten.",
+            "note": "Die Darstellung zeigt die räumliche Abfolge ohne Tiefenangaben.",
+            "url": "https://de.maddraxikon.com/index.php?title=Tor%27is&oldid=124688"
+        },
+        "see": {
+            "name": "Hinterer See",
+            "title": "Hinterer See",
+            "kind": "port",
+            "category": "MX 295",
+            "description": "Weiter hinten im See wurden für den Feldzug gegen Hykton zehn Einheiten mit jeweils ungefähr hundert Ischtaar gesattelt. Eine Himmelsrichtung ist nicht überliefert.",
+            "note": "Die Darstellung zeigt die räumliche Abfolge ohne Tiefenangaben.",
+            "url": "https://de.maddraxikon.com/index.php?title=Tor%27is&oldid=124688"
+        },
+        "zugaenge": {
+            "name": "Bewachte Zugänge",
+            "title": "Bewachte Zugänge",
+            "kind": "port",
+            "category": "MX 295",
+            "description": "Mehrere Öffnungen am Grund führen in das Höhlensystem. Die Wachen tragen Speere und Dreizacke, manche auch Schockstäbe. Anzahl und Lage der Zugänge bleiben offen.",
+            "note": "Die Darstellung zeigt die räumliche Abfolge ohne Tiefenangaben.",
+            "url": "https://de.maddraxikon.com/index.php?title=Tor%27is&oldid=124688"
+        },
+        "tor-is": {
+            "name": "Tor’is",
+            "title": "Tor’is",
+            "kind": "port",
+            "category": "MX 295",
+            "description": "Dry’tor führte die Mar’osianer der geheimen Stadt. Von hier aus besetzte er Neu-Martok’shimre. Quart’ol und Mer’ol entdeckten die Stadt im Jahr 2527.",
+            "note": "Die Darstellung zeigt die räumliche Abfolge ohne Tiefenangaben.",
+            "url": "https://de.maddraxikon.com/index.php?title=Tor%27is&oldid=124688"
+        },
+        "gainesville": {
+            "name": "Gainesville",
+            "title": "Gainesville",
+            "kind": "old",
+            "category": "Historischer Ort",
+            "description": "Gainesville war die Heimatstadt von Tom P. Das Ortszeichen steht am historischen Stadtpunkt. Die überlieferte Ortsangabe reicht für keine genauere Wohnadresse.",
+            "note": "Gudrun Heber erwähnte in DA 33 den preiswerten Urlaubsort Dumpwater. Für ihn ist nur der Bundesstaat Florida bekannt.",
+            "url": "https://de.maddraxikon.com/index.php?title=Gainesville&oldid=124726"
+        },
+        "orlando": {
+            "name": "Orlando",
+            "title": "Orlando",
+            "kind": "old",
+            "category": "Historischer Ort",
+            "description": "Hier lebte 2011 die Geophysikerin Gina Perini. Ihr Arbeitsort war das Kennedy Space Center an der Atlantikküste. Der Rückblick zeigt die beiden Orte getrennt.",
+            "note": "Die Karte folgt MX 36 und verortet das Raumfahrtzentrum auf Canaral. Der Hinweis auf Orlando in MX 108 betrifft hier den Wohnort von Gina Perini.",
+            "url": "https://de.maddraxikon.com/index.php?title=Orlando&oldid=124946"
+        },
+        "fort-lauderdale": {
+            "name": "Fort Lauderdale",
+            "title": "Fort Lauderdale",
+            "kind": "old",
+            "category": "Historischer Ort",
+            "description": "Von hier lief die Motoryacht SEA-FISH nach Little Abaco aus. Sie verschwand mit zwei Menschen an Bord im Bermuda-Dreieck. Der Rückblick zeigt die Hafenstadt als Ausgangspunkt.",
+            "note": "Die SEA-FISH verschwand im März 1993 auf dem Weg nach Little Abaco. Ihr genauer Liegeplatz ist nicht überliefert.",
+            "url": "https://de.maddraxikon.com/index.php?title=Floydaa&oldid=124988"
+        },
+        "miami": {
+            "name": "Miami",
+            "title": "Miami",
+            "kind": "old",
+            "category": "Historischer Ort",
+            "description": "1993 flog Connor von Miami nach Guatemala City. Im Oktober 2011 machte Marc Christopher am Strand von Miami Vivian Reynolds einen Heiratsantrag.",
+            "note": "Marc und Vivian heirateten wenig später in Perrine. Der Punkt bezeichnet die Stadt, die genaue Stelle am Strand bleibt offen.",
+            "url": "https://de.maddraxikon.com/index.php?title=Miami&oldid=124989"
+        },
+        "perrine": {
+            "name": "Perrine",
+            "title": "Perrine",
+            "kind": "old",
+            "category": "Historischer Ort",
+            "description": "In einer weißen Baptistenkirche mit Pagodendach heirateten Marc Christopher und Vivian Reynolds. Die Bänke und der Altartisch waren aus hellem Kiefernholz.",
+            "note": "Archer Floyd und Sue Bertram waren die Trauzeugen. Floyd war der einzige Gast auf Seiten des Bräutigams.",
+            "url": "https://de.maddraxikon.com/index.php?title=Perrine&oldid=124943"
+        }
+    }
+}

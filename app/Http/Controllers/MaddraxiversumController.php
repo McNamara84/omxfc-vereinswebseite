@@ -103,6 +103,8 @@ class MaddraxiversumController extends Controller
                 ? File::json(resource_path('maps/maddraxiversum/waashton.json')) : null,
             'maryland' => $fog && ($fog->allows('maryland') || $context['canRevealWorld'])
                 ? File::json(resource_path('maps/maddraxiversum/maryland.json')) : null,
+            'floydaa' => $fog && ($fog->allows('floydaa') || $context['canRevealWorld'])
+                ? File::json(resource_path('maps/maddraxiversum/floydaa.json')) : null,
             'offers' => $offers,
             'cycleOffers' => $context['access']?->cycleOffers() ?? [],
             'baseReward' => $fog ? null : Reward::active()->where('slug', MaddraxiversumAccess::BASE)->first(),
@@ -322,12 +324,17 @@ class MaddraxiversumController extends Controller
         return $this->placePlan($request, $layer, $section, 'maryland', 'maryland');
     }
 
+    public function floydaa(Request $request, string $layer, string $section): Response
+    {
+        return $this->placePlan($request, $layer, $section, 'floydaa', 'floydaa');
+    }
+
     private function placePlan(Request $request, string $layer, string $section, string $atlas, string $country): Response
     {
         $fog = $this->authorizeLayer($request, $layer)['fog'];
         abort_unless($layer === 'welt' || $fog->allows($country), 403);
         $plan = File::json(resource_path("maps/maddraxiversum/{$atlas}.json"))['sections'][$section] ?? null;
-        abort_unless($plan, 404);
+        abort_unless(isset($plan['origin']), 404);
 
         $path = resource_path("maps/maddraxiversum/{$atlas}/{$section}.webp");
         $headers = ['Content-Type' => 'image/webp', 'Cache-Control' => 'private, no-store'];
@@ -336,7 +343,7 @@ class MaddraxiversumController extends Controller
         }
 
         $image = imagecreatefromwebp($path) ?: abort(500);
-        $fog->applyCityPlan($image, $plan['scale'], ...$plan['origin']);
+        $fog->applyCityPlan($image, $plan['scale'], ...$plan['origin'], zoom: $plan['zoom'] ?? 12);
 
         return response()->stream(static fn () => imagewebp($image, null, 92), 200, $headers);
     }
@@ -604,9 +611,11 @@ class MaddraxiversumController extends Controller
             $tile = $this->overlayBlock($tile, 'randmeere', $z, $x, $y);
         }
 
-        // Marylands zusammenhängende Gezeitenküste umfasst auch das freie
-        // Wasser der Chesapeake Bay. Der Distrikt ist in den Blöcken ausgespart.
-        return $this->overlayBlock($tile, 'maryland', $z, $x, $y) ?? abort(404);
+        // Die zusammenhängenden Küsten enthalten auch das freie Wasser der
+        // Chesapeake Bay und der Lagunen von Floydaa. Erst danach folgt der Nebel.
+        $tile = $this->overlayBlock($tile, 'maryland', $z, $x, $y);
+
+        return $this->overlayBlock($tile, 'floydaa', $z, $x, $y) ?? abort(404);
     }
 
     private function overlayBlock(?GdImage $tile, string $region, int $level, int $x, int $y, int $scale = 1): ?GdImage

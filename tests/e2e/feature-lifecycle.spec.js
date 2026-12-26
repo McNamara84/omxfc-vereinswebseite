@@ -95,10 +95,11 @@ countryTest('a member unlocks the map, Sveedi in the fog and Suizza in the table
     await expect(table.locator('caption')).toContainText('Pazifa-See');
     await expect(table.locator('caption')).toContainText('Midaa-See');
     await expect(table.locator('caption')).toContainText('Südpolarmeer');
-    await expect(table.getByText('Zuerst Maddraxiversum freischalten')).toHaveCount(15);
+    await expect(table.getByText('Zuerst Maddraxiversum freischalten')).toHaveCount(16);
     for (const name of ['Meeraka', 'Expedition', 'Kratersee']) {
         await expect(table.getByRole('row').filter({ hasText: 'Reiserouten · ' + name })).toContainText('10 Baxx');
     }
+    await expect(table.getByRole('row').filter({ hasText: 'Floydaa' })).toContainText('30 Baxx');
     await expect(table.getByRole('row').filter({ hasText: 'Maryland' })).toContainText('30 Baxx');
     await expect(table.getByRole('row').filter({ hasText: 'District of Columbia' })).toContainText('50 Baxx');
     await expect(table.getByRole('row').filter({ hasText: 'New York (Bundesstaat)' })).toContainText('10 Baxx');
@@ -154,7 +155,7 @@ countryTest('a member unlocks the map, Sveedi in the fog and Suizza in the table
         balance: JSON.parse(element.dataset.countryWallet).availableBaxx,
         countries: JSON.parse(element.dataset.countryOffers).map(offer => offer.country),
     }));
-    expect(state).toEqual({ balance: 0, countries: ['doyzland', 'beljeq', 'fraace', 'britana', 'thul-izela', 'new-york', 'new-jersey', 'sylvaania', 'district-of-columbia', 'maryland'] });
+    expect(state).toEqual({ balance: 0, countries: ['doyzland', 'beljeq', 'fraace', 'britana', 'thul-izela', 'new-york', 'new-jersey', 'sylvaania', 'district-of-columbia', 'maryland', 'floydaa'] });
     const button = map.locator('.country-unlock').first();
     await expect(button).toBeVisible();
     await button.click();
@@ -692,13 +693,13 @@ async function visitFogMap(page, lat, lng, zoom = 12) {
     await expect(page.getByRole('checkbox', { name: 'Kartennebel' })).toBeChecked();
 }
 
-async function expectDetailTiles(page, tile, zoom = 12) {
+async function expectDetailTiles(page, tile, zoom = 12, timeout = 15_000) {
     await expect(page.locator(`#map .leaflet-tile-loaded[src$="/karte/ittalya/${zoom}/${tile}"]`))
-        .toHaveJSProperty('naturalWidth', 256, { timeout: 15_000 });
+        .toHaveJSProperty('naturalWidth', 256, { timeout });
     const detailTiles = page.locator(`#map img.leaflet-tile[src*="/karte/ittalya/${zoom}/"]`);
     await expect.poll(() => detailTiles.evaluateAll(images =>
         images.length > 1 && images.every(image => image.complete && image.naturalWidth === 256)
-    ), { timeout: 15_000 }).toBe(true);
+    ), { timeout }).toBe(true);
 }
 
 test('New Jersey unlocks its coastal places separately from New York', async ({ page }) => {
@@ -784,6 +785,39 @@ test('the free island opens the Maryland offer and the purchase restores its Z12
     await page.setViewportSize({ width: 1440, height: 1000 });
     await page.keyboard.press('Escape');
     await expect(open).toBeFocused();
+});
+
+test('Floydaa unlocks Tor’is and the historical plans for 30 Baxx', async ({ page }) => {
+    test.setTimeout(150_000);
+    await page.setViewportSize({ width: 1200, height: 800 });
+    await login(page, fixture('country-admin').email);
+    await visitFogMap(page, 28.34, -81.55, 9);
+    const map = page.locator('#map');
+    await map.getByRole('button', { name: /Floydaa .*30 Baxx freischalten/ }).click();
+    const purchase = page.waitForResponse('**/laender/floydaa/freischalten');
+    await page.getByRole('button', { name: 'Für 30 Baxx freischalten', exact: true }).click();
+    expect((await purchase).status()).toBe(201);
+    await expect(map).toHaveAttribute('data-places', /Tor’is/, { timeout: 30_000 });
+    await ready(page, '[data-maddraxiversum-map]');
+    await expectDetailTiles(page, '140/213', 9, 30_000);
+    await visitFogMap(page, 26.94945, -80.78872);
+    await expectDetailTiles(page, '1128/1729', 12, 30_000);
+    await map.getByRole('button', { name: /^Tor’is ·/ }).click();
+    await page.getByRole('button', { name: 'Zum Seeschnitt von Tor’is' }).click();
+    const dialog = page.getByRole('dialog', { name: 'Schauplätze von Floydaa' });
+    await dialog.getByRole('button', { name: '03 · Bewachte Zugänge' }).press('Enter');
+    await expect(dialog.locator('[data-plan-title]')).toHaveText('Bewachte Zugänge');
+    await dialog.getByLabel('Beschriftungen').uncheck();
+    await expect(dialog.locator('.toris-name').first()).toBeHidden();
+    await dialog.getByRole('button', { name: 'Canaral', exact: true }).click();
+    await expect(dialog.locator('img')).toHaveJSProperty('naturalWidth', 1152, { timeout: 15_000 });
+    await expect(dialog.locator('[data-plan-year]')).toHaveText('2517');
+    await page.setViewportSize({ width: 390, height: 844 });
+    await dialog.getByRole('button', { name: 'Rückblick', exact: true }).click();
+    await dialog.getByRole('button', { name: 'Perrine', exact: true }).first().click();
+    await expect(dialog.locator('[data-plan-title]')).toHaveText('Perrine');
+    await page.keyboard.press('Escape');
+    await expect(dialog).toBeHidden();
 });
 
 test('Waashton unlocks for 50 Baxx and shares labels and fog with its city plan', async ({ page }) => {

@@ -24,6 +24,7 @@ import newJersey from '../maps/maddraxiversum/new-jersey/coverage.json';
 import sylvaania from '../maps/maddraxiversum/sylvaania/coverage.json';
 import districtOfColumbia from '../maps/maddraxiversum/district-of-columbia/coverage.json';
 import maryland from '../maps/maddraxiversum/maryland/coverage.json';
+import floydaa from '../maps/maddraxiversum/floydaa/coverage.json';
 import alanta from '../maps/maddraxiversum/alanta/coverage.json';
 import nordmeer from '../maps/maddraxiversum/nordmeer/coverage.json';
 import pazifa from '../maps/maddraxiversum/pazifa/coverage.json';
@@ -62,7 +63,7 @@ function terrain(url, options, worldZoom, seaZoom) {
                 return createTile(coords, done);
             }
         }
-        for (const region of [ittalya, suizza, doyzland, beljeq, fraace, britana, sveedi, thulIzela, newYork, newJersey, sylvaania, districtOfColumbia, maryland]) {
+        for (const region of [ittalya, suizza, doyzland, beljeq, fraace, britana, sveedi, thulIzela, newYork, newJersey, sylvaania, districtOfColumbia, maryland, floydaa]) {
             if (covered(region, x, y, z)) return createTile(coords, done);
         }
         // Leaflet behandelt seine eigene Leerbild-URL als abgebrochenen Download.

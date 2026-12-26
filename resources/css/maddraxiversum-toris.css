@@ -1,0 +1,124 @@
+/* Verhältnis der vier Tiefenebenen, ohne erfundene Tiefenangaben. */
+.toris {
+    container-type: inline-size;
+    background: var(--ink);
+    color: #bfeff6;
+    padding: 3% 3.8%;
+}
+.toris > p:is(:first-child, :last-child) {
+    color: var(--gold);
+    font: 500 14px/1.5 'IBM Plex Mono', monospace;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+.toris > :is(h3, p) { margin-bottom: 12px; }
+.toris > h3 { font: 600 clamp(26px, 3.75cqw, 40px)/1.2 'Source Serif 4', Georgia, serif; color: var(--paper); }
+.toris-layers {
+    margin: 3.75cqw 0;
+    display: grid;
+    grid-template-columns: 645fr 419fr;
+    border-radius: 14px;
+    overflow: hidden;
+    color: var(--paper);
+}
+.toris-section {
+    container-type: inline-size;
+    position: relative;
+    aspect-ratio: 645/472;
+    background: linear-gradient(#91c8b2, #4a9588);
+}
+.toris-section > * { position: absolute; }
+.toris-water {
+    inset: 12.29% 0 auto;
+    height: 61.23%;
+    background: linear-gradient(#40989d, #0c4155);
+    border-top: 3px solid #a1f0dc;
+}
+.toris-bed {
+    inset: 3.39% 0 0;
+    background:
+        url('../images/maddraxiversum/places/tor-is/ufersaum.svg') top / 100% auto no-repeat,
+        url('../images/maddraxiversum/places/tor-is/sediment.svg') top / 100% auto no-repeat,
+        url('../images/maddraxiversum/places/tor-is/profilabschnitt.svg') top / 100% auto no-repeat;
+}
+.toris-cave {
+    top: 78.6%;
+    left: 23.26%;
+    width: 59.69%;
+    height: 14.41%;
+    background: #0a2e3c;
+    border-radius: 6cqw;
+}
+.toris-cave::before, .toris-cave::after {
+    content: "";
+    position: absolute;
+    top: -123.53%;
+    width: 5.2%;
+    height: 161.76%;
+    border-radius: 1.24cqw;
+    background: #0e394a;
+}
+.toris-section .toris-shaft {
+    left: 47.29%;
+    top: 72.78%;
+    width: 11.01%;
+    height: 0.47%;
+    transform: translate(-50%, -50%) rotate(90deg);
+    background: url('../images/maddraxiversum/places/tor-is/zugang.svg') center / contain no-repeat;
+}
+.toris-section .toris-shaft + .toris-shaft { left: 72.09%; }
+.toris-cave::before { left: 37.66%; }
+.toris-cave::after { left: 79.22%; }
+.toris-section > .toris-name {
+    left: 27.13%;
+    top: 19.7%;
+    font: italic 3.56cqw/1.4 'Source Serif 4', Georgia, serif;
+}
+.toris-number, .toris-key span {
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    color: var(--gold);
+    font: 500 16px/1 'IBM Plex Mono', monospace;
+    background: #305965;
+}
+.toris-number {
+    width: max(30px, 6.82cqw);
+    aspect-ratio: 1;
+    font-size: max(12px, 2.64cqw);
+    transform: translate(-50%, -50%);
+    background: var(--ink);
+    border: 1.5px solid var(--gold);
+}
+.toris-number:nth-of-type(1) { left: 12.56%; top: 12.08%; }
+.toris-number:nth-of-type(2) { left: 79.53%; top: 38.98%; }
+.toris-number:nth-of-type(3) { left: 72.09%; top: 65.04%; }
+.toris-number:nth-of-type(4) { left: 32.4%; top: 85.81%; }
+.toris-city {
+    left: 42%;
+    top: 81%;
+    display: flex;
+    align-items: center;
+    gap: 1cqw;
+    font: 600 3.72cqw/1.4 'Source Serif 4', Georgia, serif;
+}
+.toris-city .place-symbol { width: 7.44cqw; font-size: 7.44cqw; }
+.toris-key { display: grid; grid-template-rows: repeat(4, 1fr); }
+.toris-key button {
+    display: grid;
+    grid-template-columns: 44px auto;
+    align-content: center;
+    column-gap: 16px;
+    background: #1c4853;
+    text-align: left;
+    padding: 9px 5%;
+}
+.toris-key button:nth-child(even) { background: #173e4a; }
+.toris-key span { grid-row: span 2; align-self: center; aspect-ratio: 1; }
+.toris-key strong { font: 600 clamp(17px, 2.16cqw, 23px)/1.4 'Source Serif 4', Georgia, serif; }
+.toris-key small { font-size: clamp(14px, 1.6cqw, 17px); font-weight: 400; color: #bfeff6; }
+.toris-key button:is(:hover, [aria-pressed=true]) span,
+.toris-number:is(:hover, [aria-pressed=true]) { color: var(--ink); background: var(--gold); }
+@container (max-width: 720px) {
+    .toris-layers { grid-template-columns: 1fr; }
+}
