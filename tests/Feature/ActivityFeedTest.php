@@ -86,6 +86,13 @@ test('activity created for new review comment', function (): void {
     $dashboard->assertSeeText('Tolles Buch!');
 });
 
+test('loading the full feed for an assertion leaves the next dashboard request deferred', function (): void {
+    $this->actingAs($this->actingMember());
+
+    $this->dashboardWithLoadedFeed()->assertOk()->assertDontSeeText('Aktivitäten werden geladen');
+    $this->get('/dashboard')->assertOk()->assertSeeText('Aktivitäten werden geladen');
+});
+
 test('dashboard shows review preview excerpt', function (): void {
     $user = $this->actingMember();
     $this->actingAs($user);
