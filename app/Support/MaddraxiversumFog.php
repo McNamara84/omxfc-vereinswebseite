@@ -40,6 +40,9 @@ final readonly class MaddraxiversumFog
     /** @var array<string, list<array{float, float}>> */
     private array $regions;
 
+    /** @var array<string, array{float, float, float, float}> */
+    private array $bounds;
+
     /** @var array<int, array<string, list<array{float, float, float, float}>>> */
     private array $edges;
 
@@ -66,21 +69,41 @@ final readonly class MaddraxiversumFog
     }
 
     /** @return array<string, list<array{float, float}>> */
-    private function regions(): array
+    private function regionsInView(int $world, int $left, int $top, int $width, int $height): array
     {
         if (! isset($this->regions)) {
-            $regions = [];
+            $regions = $bounds = [];
             // Bei Überlappungen hat ein freigeschaltetes Land Vorrang vor den Meeresflächen.
             foreach ($this->sources as $region) {
                 $prefix = self::prefix($region);
                 foreach ($this->geometry->polygons($region) as $name => $polygon) {
+                    if ($polygon === []) {
+                        continue;
+                    }
                     $regions[$prefix.$name] = $polygon;
+                    $xs = array_column($polygon, 0);
+                    $ys = array_column($polygon, 1);
+                    $bounds[$prefix.$name] = [min($xs), min($ys), max($xs), max($ys)];
                 }
             }
             $this->regions = $regions;
+            $this->bounds = $bounds;
         }
 
-        return $this->regions;
+        // Mercator erhält die Reihenfolge beider Achsen. Vor der Projektion
+        // ganze Umrisse verwerfen, aber einen Pixel für die Randglättung lassen.
+        $west = ($left - 1) * 360 / $world - 180;
+        $east = ($left + $width + 1) * 360 / $world - 180;
+        $north = self::latitude(180 - ($top - 1) * 360 / $world);
+        $south = self::latitude(180 - ($top + $height + 1) * 360 / $world);
+        $visible = [];
+        foreach ($this->bounds as $name => [$x1, $y1, $x2, $y2]) {
+            if ($x1 <= $east && $x2 >= $west && $y1 <= $north && $y2 >= $south) {
+                $visible[$name] = $this->regions[$name];
+            }
+        }
+
+        return $visible;
     }
 
     public function regionAt(float $lat, float $lon): ?string
@@ -252,13 +275,13 @@ final readonly class MaddraxiversumFog
     public function apply(GdImage $tile, int $zoom, int $x, int $y): void
     {
         $size = imagesx($tile);
-        $this->applyAt($tile, $size * (2 ** $zoom), $x * $size, $y * $size, $this->regions());
+        $this->applyAt($tile, $size * (2 ** $zoom), $x * $size, $y * $size);
     }
 
     /** Der Ursprung liegt im Weltraster der jeweiligen Planstufe. */
     public function applyCityPlan(GdImage $plan, int $scale, int $left, int $top, int $zoom = 12): void
     {
-        $this->applyAt($plan, (256 << $zoom) * $scale, $left, $top, $this->regions());
+        $this->applyAt($plan, (256 << $zoom) * $scale, $left, $top);
     }
 
     public function revealsLabel(float $lat, float $lon, int $zoom, int $width, int $height, ?int $anchorX = null, ?int $anchorY = null): bool
@@ -324,12 +347,13 @@ final readonly class MaddraxiversumFog
         }
         $north = (int) floor(self::latitude(180 - ($top - 1) * 360 / $world));
         $south = (int) floor(self::latitude(180 - ($top + $height + 1) * 360 / $world));
-        $regions = $this->regions();
+        $regions = $this->regionsInView($world, $left, $top, $width, $height);
         if ($north === $south) {
             // Die Endpunkte aller Kanten im Streifen bleiben in Polygonreihenfolge.
             // Übersprungene Ketten liegen ganz ober- oder unterhalb der Maske.
+            $edgesInView = array_intersect_key($this->edges[$south] ?? [], $regions);
             $regions = [];
-            foreach ($this->edges[$south] ?? [] as $name => $edges) {
+            foreach ($edgesInView as $name => $edges) {
                 foreach ($edges as [$x1, $y1, $x2, $y2]) {
                     $regions[$name][] = [$x1, $y1];
                     $regions[$name][] = [$x2, $y2];
@@ -389,9 +413,10 @@ final readonly class MaddraxiversumFog
         imagefilledpolygon($mask, $points, $color);
     }
 
-    /** @param array<string, list<array{float, float}>> $regions */
-    private function applyAt(GdImage $tile, int $world, int $left, int $top, array $regions): void
+    /** @param array<string, list<array{float, float}>>|null $regions */
+    private function applyAt(GdImage $tile, int $world, int $left, int $top, ?array $regions = null): void
     {
+        $regions ??= $this->regionsInView($world, $left, $top, imagesx($tile), imagesy($tile));
         // Auch kachelübergreifende Ausschnitte verwenden dieselbe vierfache Auflösung.
         $width = imagesx($tile) * 4;
         $height = imagesy($tile) * 4;

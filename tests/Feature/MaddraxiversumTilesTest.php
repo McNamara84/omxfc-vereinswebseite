@@ -444,6 +444,37 @@ test('fog keeps concave coasts intact across southern latitude bands', function 
         ->and($parts[0][1][0])->toEqualWithDelta(-5, 1e-10);
 });
 
+test('fog keeps adjacent purchases and subpixel edges when changing the viewport', function (): void {
+    // Both rectangles span the view vertically. None of their corners are in it.
+    File::partialMock()->shouldReceive('get')->with(MaddraxiversumFog::maskPath('texx'))
+        ->andReturn('{"west":[[-101,30],[-100,30],[-100,32],[-101,32]],"empty":[]}');
+    File::shouldReceive('get')->with(MaddraxiversumFog::maskPath('georgia'))
+        ->andReturn('{"east":[[-100,30],[-99,30],[-99,32],[-100,32]]}');
+
+    $both = new MaddraxiversumFog(['texx', 'georgia']);
+    $west = new MaddraxiversumFog(['texx']);
+    expect($both->revealsLabel(31.5, -100.001, 12, 72, 18))->toBeTrue()
+        ->and($west->revealsLabel(31.5, -100.001, 12, 72, 18))->toBeFalse();
+
+    $world = 256 << 12;
+    $left = (int) round($world * 80 / 360);
+    $top = (int) round($world * (1 - asinh(tan(deg2rad(31.5))) / M_PI) / 2);
+    $sample = static function (MaddraxiversumFog $fog, int $x) use ($top): int {
+        $plan = imagecreatetruecolor(8, 8);
+        imagefill($plan, 0, 0, 0xFFFFFF);
+        $fog->applyCityPlan($plan, 1, $x, $top);
+
+        return imagecolorat($plan, 0, 0);
+    };
+
+    // The west polygon ends just before the first pixel but rounds onto it
+    // at fourfold resolution. Reusing the mask elsewhere must not lose it.
+    expect($sample($west, $left + 1))->toBe(0)
+        ->and($sample($west, $left))->toBeBetween(1, 0xFFFFFE)
+        ->and($sample($both, $left))->toBe(0xFFFFFF)
+        ->and($sample($west, $left - 10))->toBe(0xFFFFFF);
+});
+
 test('the fog reveals the mapped regions and covers the surrounding map at every native zoom', function (): void {
     $this->actingAs($this->unlockedMapMember());
     // Je Kachel vollständig sichtbare, verdeckte und geglättete Küstenpixel.
