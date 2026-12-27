@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Tests\Feature;
 
 use App\Services\MaddraxiversumAccess;
+use App\Support\MaddraxiversumCoasts;
 use App\Support\MaddraxiversumFog;
 use Tests\TestCase;
 
@@ -20,6 +21,9 @@ test('all masks grant exactly their countries and the corresponding places', fun
     $counts = ['suizza' => 5, 'doyzland' => 55, 'beljeq' => 4, 'fraace' => 17, 'britana' => 46, 'sveedi' => 13, 'thul-izela' => 3, 'new-york' => 7, 'new-jersey' => 3, 'sylvaania' => 12, 'district-of-columbia' => 7, 'maryland' => 8, 'floydaa' => 8, 'virginia' => 19, 'tennessee' => 5];
     $combinations = 1 << count($counts);
     $places = json_decode(file_get_contents(resource_path('maps/maddraxiversum/places.json')), true, flags: JSON_THROW_ON_ERROR);
+    // Die festen Ortspunkte benötigen nur eine Küstenprüfung. Für jede
+    // Kombination prüfen wir alle Rechte und Länderpolygone weiterhin neu.
+    $coasts = new MaddraxiversumCoasts;
     $keys = [];
     foreach (range(0, $combinations - 1) as $mask) {
         $countries = [];
@@ -28,7 +32,7 @@ test('all masks grant exactly their countries and the corresponding places', fun
                 $countries[] = $key;
             }
         }
-        $fog = new MaddraxiversumFog($countries);
+        $fog = new MaddraxiversumFog($countries, $coasts);
         $keys[] = $fog->fingerprint();
         foreach (MaddraxiversumAccess::COUNTRIES as $key => $point) {
             $this->assertSame(in_array($key, $countries, true) ? $key : null, $fog->regionAt(...$point), $key);
