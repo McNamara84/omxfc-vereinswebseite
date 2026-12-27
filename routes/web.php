@@ -467,6 +467,10 @@ Route::middleware(['auth', 'verified', 'redirect.if.anwaerter'])->group(function
             ->whereIn('layer', ['ittalya', 'welt'])
             ->where('section', '[a-z-]+')
             ->name('maddraxiversum.georgia');
+        Route::get('/maddraxiversum/karte/{layer}/texx/{section}', 'texx')
+            ->whereIn('layer', ['ittalya', 'welt'])
+            ->where('section', '[a-z-]+')
+            ->name('maddraxiversum.texx');
         Route::get('/maddraxiversum/karte/{layer}/beschriftungen', 'labels')
             ->whereIn('layer', ['ittalya', 'welt'])
             ->name('maddraxiversum.labels');

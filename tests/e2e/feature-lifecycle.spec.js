@@ -21,6 +21,11 @@ async function navigate(page, path) {
     await page.evaluate(path => window.Livewire.navigate(path), path);
     await page.waitForURL(url => url.pathname === path);
 }
+function openWorldMap(page) {
+    // The serial PHP server may still be rendering the previous map's tiles.
+    // Avoid restarting the same navigation after the default eight seconds.
+    return page.goto('/maddraxiversum', { timeout: 30_000 });
+}
 async function zoomToMax(page) {
     const zoomIn = page.locator('#map .leaflet-control-zoom-in');
     await expect.poll(async () => {
@@ -61,7 +66,7 @@ test('a cycle purchased in the map chooser is selected and shares ownership with
     test.setTimeout(120_000);
     await page.setViewportSize({ width: 1440, height: 1000 });
     await login(page, fixture('country-admin').email);
-    await page.goto('/maddraxiversum');
+    await openWorldMap(page);
     const controls = page.locator('[data-map-controls]');
     const chooser = page.locator('#journey-chooser');
     const dialog = page.locator('[data-country-dialog]');
@@ -76,7 +81,7 @@ test('a cycle purchased in the map chooser is selected and shares ownership with
     await expect(table.getByRole('row').filter({ hasText: 'Reiserouten · Meeraka' })).toContainText('Freigeschaltet');
     await table.getByRole('button', { name: 'Freischalten für Reiserouten · Kratersee' }).click();
     await expect(table.getByRole('row').filter({ hasText: 'Reiserouten · Kratersee' })).toContainText('Freigeschaltet');
-    await page.goto('/maddraxiversum');
+    await openWorldMap(page);
     await expect(controls.getByRole('checkbox', { name: /Kratersee/ })).toBeVisible();
     await expect(controls.getByRole('button', { name: /Expedition für 10 Baxx/ })).toBeVisible();
 });
@@ -98,7 +103,7 @@ countryTest('a member unlocks the map, Sveedi in the fog and Suizza in the table
     await expect(table.locator('caption')).toContainText('Südpolarmeer');
     const countries = [
         'suizza', 'doyzland', 'beljeq', 'fraace', 'britana', 'sveedi', 'thul-izela', 'new-york',
-        'new-jersey', 'sylvaania', 'district-of-columbia', 'maryland', 'floydaa', 'virginia', 'tennessee', 'north-carolina', 'south-carolina', 'georgia',
+        'new-jersey', 'sylvaania', 'district-of-columbia', 'maryland', 'floydaa', 'virginia', 'tennessee', 'north-carolina', 'south-carolina', 'georgia', 'texx',
     ];
     const cycles = ['Meeraka', 'Expedition', 'Kratersee'];
     await expect(table.getByText('Zuerst Maddraxiversum freischalten')).toHaveCount(countries.length + cycles.length + 1);
@@ -110,6 +115,7 @@ countryTest('a member unlocks the map, Sveedi in the fog and Suizza in the table
     await expect(table.getByRole('row').filter({ hasText: 'North Carolina' })).toContainText('15 Baxx');
     await expect(table.getByRole('row').filter({ hasText: 'South Carolina' })).toContainText('10 Baxx');
     await expect(table.getByRole('row').filter({ hasText: 'Georgia' })).toContainText('10 Baxx');
+    await expect(table.getByRole('row').filter({ hasText: 'Texx' })).toContainText('10 Baxx');
     await expect(table.getByRole('row').filter({ hasText: 'Virginia' })).toContainText('30 Baxx');
     await expect(table.getByRole('row').filter({ hasText: 'Floydaa' })).toContainText('30 Baxx');
     await expect(table.getByRole('row').filter({ hasText: 'Maryland' })).toContainText('30 Baxx');
@@ -157,7 +163,7 @@ countryTest('a member unlocks the map, Sveedi in the fog and Suizza in the table
     await expect(table.getByText('Freigeschaltet', { exact: true })).toHaveCount(3);
     await page.context().clearCookies();
     await login(page, email);
-    await page.goto('/maddraxiversum');
+    await openWorldMap(page);
     await ready(page, '[data-maddraxiversum-map]');
     await expectPlaces('sveedi', 'suizza');
     await expect(page.locator('[data-maddraxiversum-wiki-cities]')).toHaveCount(0);
@@ -184,7 +190,7 @@ countryTest('admin world view hides offers and a price change requires a fresh c
     test.setTimeout(120_000);
     await page.setViewportSize({ width: 1440, height: 1000 });
     await login(page, fixture('country-admin').email);
-    await page.goto('/maddraxiversum');
+    await openWorldMap(page);
     await ready(page, '[data-maddraxiversum-map]');
     const fog = page.getByRole('checkbox', { name: 'Kartennebel' });
     const buttons = page.locator('#map .country-unlock');
@@ -416,7 +422,7 @@ test('a board member can inspect the reported Suizza tile, label and place card 
     await page.getByRole('button', { name: 'Züri · Ruinenstadt' }).press('Enter');
     await expect(page.locator('[data-place-card]')).toContainText('Goldene Gruft');
     await expect(page.locator('[data-country-dialog]')).toHaveCount(0);
-    await page.goto('/maddraxiversum');
+    await openWorldMap(page);
     await expect(page.locator('[data-maddraxiversum-map]')).toHaveCount(0);
     await expect(page.getByText('Du musst diese Belohnung zuerst', { exact: false })).toBeVisible();
 });
@@ -492,7 +498,7 @@ test('MAPDRAX fills the space below the header and folds its controls on narrow 
     test.setTimeout(90_000);
     await page.setViewportSize({ width: 1440, height: 900 });
     await login(page, fixture('layout').email);
-    await page.goto('/maddraxiversum', { timeout: 30_000 });
+    await openWorldMap(page);
     const map = page.getByRole('region', { name: 'Interaktive Weltkarte MAPDRAX' });
     const fold = page.getByRole('button', { name: 'Kartensteuerung' });
     await ready(page, '[data-maddraxiversum-map]');
@@ -519,7 +525,7 @@ test('MAPDRAX fills the space below the header and folds its controls on narrow 
 });
 
 test('the map starts without wiki markers or a selected novel and remembers the folded controls', async ({ page }) => {
-    test.setTimeout(60_000);
+    test.setTimeout(120_000);
     await page.setViewportSize({ width: 1915, height: 943 });
     await login(page);
     await page.evaluate(() => localStorage.setItem('omxfc.maddraxiversum.journeys', '{"cities":true}'));
@@ -528,7 +534,7 @@ test('the map starts without wiki markers or a selected novel and remembers the 
         'Wiki-Teststadt': { visibleWithFog: true, printouts: { Koordinaten: [{ lat: 47.22, lon: -1.55 }] } },
         Ambuur: { visibleWithFog: true, printouts: { Koordinaten: [{ lat: 53.55, lon: 9.99 }] } },
     } } } }));
-    await page.goto('/maddraxiversum');
+    await openWorldMap(page);
     const fold = page.getByRole('button', { name: 'Kartensteuerung' });
     const wiki = page.getByRole('checkbox', { name: 'Wiki-Städte' });
     const marker = page.locator('#map img[title="Wiki-Teststadt"]');
@@ -559,10 +565,10 @@ test('the map starts without wiki markers or a selected novel and remembers the 
 });
 
 test('map labels remember their own switch and never reveal hidden names with fog', async ({ page }) => {
-    test.setTimeout(60_000);
+    test.setTimeout(120_000);
     await page.setViewportSize({ width: 1280, height: 900 });
     await login(page);
-    await page.goto('/maddraxiversum');
+    await openWorldMap(page);
     const labels = page.getByRole('checkbox', { name: 'Beschriftungen' });
     const fog = page.getByRole('checkbox', { name: 'Kartennebel' });
     const names = page.locator('#map .maddraxiversum-label');
@@ -597,7 +603,7 @@ test('map labels switch ranges and summits together while the same relief tiles 
     // The feature is ready before the asynchronous label catalogue has arrived.
     const [labelsLoaded] = await Promise.all([
         page.waitForResponse('**/karte/ittalya/beschriftungen'),
-        page.goto('/maddraxiversum', { timeout: 30_000 }),
+        openWorldMap(page),
     ]);
     expect(labelsLoaded.ok()).toBe(true);
     await ready(page, '[data-maddraxiversum-map]');
@@ -632,7 +638,7 @@ test('Bolluna labels the city once and keeps MX 2 clear of the city name', async
     test.setTimeout(60_000);
     await page.setViewportSize({ width: 1440, height: 1000 });
     await login(page);
-    await page.goto('/maddraxiversum');
+    await openWorldMap(page);
     await ready(page, '[data-maddraxiversum-map]');
     // Erst auf Zoom 8 wechseln, dann den Schauplatz zwischen den Bedienfeldern zentrieren.
     await page.locator('#map .leaflet-control-zoom-in').click({ modifiers: ['Shift'] });
@@ -666,7 +672,7 @@ test('Rooma has a single interactive marker and shares its label switch with the
     test.setTimeout(60_000);
     await page.setViewportSize({ width: 1440, height: 1000 });
     await login(page);
-    await page.goto('/maddraxiversum');
+    await openWorldMap(page);
     await ready(page, '[data-maddraxiversum-map]');
     await zoomToMax(page);
     await page.getByRole('button', { name: 'Romanliste' }).click();
@@ -849,6 +855,50 @@ test('South Carolina unlocks both cities and keeps Chaalston at the same point i
     expect(scan.violations.map(({ id, nodes }) => [id, nodes.map(node => node.target)])).toEqual([]);
     await page.keyboard.press('Escape');
     await expect(dialog).toBeHidden();
+});
+
+test('Texx unlocks the Panhandle and links the city plans and historical cutaways', async ({ page }) => {
+    test.setTimeout(210_000);
+    await page.setViewportSize({ width: 1440, height: 980 });
+    await login(page, fixture('country-admin').email);
+    await visitFogMap(page, 31.666667, -99.45, 10);
+    const map = page.locator('#map');
+    const visible = () => map.evaluate(element =>
+        JSON.parse(element.dataset.places).find(place => place.name === 'Fort Woodsboro')?.visibleWithFog
+    );
+    expect(await visible()).toBe(false);
+    await map.getByRole('button', { name: /Texx .*10 Baxx freischalten/ }).click();
+    const purchase = page.waitForResponse('**/laender/texx/freischalten');
+    await page.getByRole('button', { name: 'Für 10 Baxx freischalten', exact: true }).click();
+    expect((await purchase).status()).toBe(201);
+    await expect.poll(visible, { timeout: 30_000 }).toBe(true);
+    await ready(page, '[data-maddraxiversum-map]');
+    await visitFogMap(page, 35.199167, -101.845);
+    await expectDetailTiles(page, '889/1619', 12, 60_000);
+    await map.getByRole('button', { name: /^Amarillo ·/ }).click();
+    await page.getByRole('button', { name: 'Zum Medical Science Center' }).click();
+    const dialog = page.getByRole('dialog', { name: 'Schauplätze von Texx' });
+    const terrain = dialog.locator('.city-plan-map img');
+    await expect(terrain).toHaveJSProperty('naturalWidth', 1152);
+    await dialog.locator('[data-site="amarillo-medical-science-center"] .city-plan-label').click();
+    await dialog.locator('[data-plan-next]').click();
+    await expect(terrain).toHaveAttribute('src', /texx\/medical-center/);
+    await dialog.locator('[data-section="tower"]').click();
+    await expect(dialog.locator('[data-plan-year]')).toHaveText('2521');
+    await dialog.locator('[data-site="tower-4"]').click();
+    await expect(dialog.locator('[data-plan-title]')).toHaveText('Wartungshalle');
+    await expect(dialog.locator('[data-plan-diagram="tower"] [data-plan-caption]')).toContainText('QUEEN VICTORIA');
+    await page.setViewportSize({ width: 390, height: 844 });
+    await dialog.locator('[data-section="greet-playns"]').click();
+    await dialog.locator('[data-section="fort"]').click();
+    await expect(terrain).toHaveJSProperty('naturalWidth', 1152);
+    await expect(dialog.locator('[data-plan-art="fort"]')).toBeVisible();
+    await dialog.getByLabel('Beschriftungen').uncheck();
+    await expect(dialog.locator('.city-plan-label').first()).toBeHidden();
+    await dialog.locator('[data-section="woodsboro"]').click();
+    await expect(dialog.locator('[data-plan-year]')).toHaveText('2556');
+    await expect(dialog.locator('[data-plan-art="fort"]')).toBeHidden();
+    await expect(dialog.locator('[data-site="woodsboro"]')).toBeVisible();
 });
 
 test('Georgia unlocks Alentaa, the farm and the historical plans for 10 Baxx', async ({ page }) => {
@@ -1364,7 +1414,7 @@ test('Parii opens from the Fraace ruin, keeps the map under both sections and re
     page.on('response', r => {
         if (r.url().includes('/parii/') && r.status() >= 400) errors.push(r.url());
     });
-    await page.goto('/maddraxiversum?lat=48.856667&lng=2.351667&zoom=12');
+    await page.goto('/maddraxiversum?lat=48.856667&lng=2.351667&zoom=12', { timeout: 60_000 });
     await ready(page, '[data-maddraxiversum-map]');
     const map = page.locator('#map');
     const ui = page.locator('[data-millan]');
@@ -1816,7 +1866,7 @@ for (const { region, name, category, novel, title, crop, heading, cycle } of [
         test.setTimeout(60_000);
         await page.setViewportSize({ width: 1440, height: 1000 });
         await login(page);
-        await page.goto('/maddraxiversum');
+        await openWorldMap(page);
         await ready(page, '[data-maddraxiversum-map]');
         if (cycle) await page.getByRole('checkbox', { name: cycle }).check();
         await zoomToMax(page);
@@ -1850,7 +1900,7 @@ test('journeys filter figures, transport and cycles and remove hidden novels imm
     await login(page);
     const [journeysLoaded] = await Promise.all([
         page.waitForResponse('**/karte/ittalya/reiserouten'),
-        page.goto('/maddraxiversum', { timeout: 30_000 }),
+        openWorldMap(page),
     ]);
     expect(journeysLoaded.ok()).toBe(true);
     const controls = page.locator('[data-map-controls]');
@@ -1911,7 +1961,7 @@ test('Expedition and Kratersee switch independently and clear private route deta
     test.setTimeout(60_000);
     await page.setViewportSize({ width: 1440, height: 900 });
     await login(page);
-    await page.goto('/maddraxiversum');
+    await openWorldMap(page);
     const controls = page.locator('[data-map-controls]');
     const cycle = name => controls.getByRole('checkbox', { name });
     const openBook = async name => {
@@ -1953,7 +2003,7 @@ test('journeys keep selected markers clear of both panels and offer overlapping 
     test.setTimeout(60_000);
     await page.setViewportSize({ width: 1016, height: 680 });
     await login(page);
-    await page.goto('/maddraxiversum');
+    await openWorldMap(page);
     const controls = page.locator('[data-map-controls]');
     const detail = page.locator('[data-journey-card]');
     const books = controls.getByRole('button', { name: 'Romanliste' });
@@ -1979,7 +2029,7 @@ test('journeys keep selected markers clear of both panels and offer overlapping 
 test('journeys expose mixed and underwater reports through the keyboard stage list', async ({ page }) => {
     test.setTimeout(60_000);
     await login(page);
-    await page.goto('/maddraxiversum');
+    await openWorldMap(page);
     const controls = page.locator('[data-map-controls]');
     const stages = controls.getByRole('button', { name: 'Etappen' });
     await expect(stages).toBeEnabled();
@@ -1999,7 +2049,7 @@ test('mobile route filters leave room for the map and navigate to individual nov
     await page.setViewportSize({ width: 390, height: 844 });
     await login(page);
     await page.route('**/maddraxiversum/karte/ittalya/reiserouten', route => route.fulfill({ status: 503 }), { times: 1 });
-    await page.goto('/maddraxiversum');
+    await openWorldMap(page);
     await ready(page, '[data-maddraxiversum-map]');
     const filter = page.getByRole('button', { name: 'Routenfilter' });
     await expect(filter).toHaveAttribute('aria-expanded', 'false');
@@ -2130,7 +2180,7 @@ test('the map search costs 50 Baxx on the map and is open after the reload', asy
     test.setTimeout(120_000);
     await page.setViewportSize({ width: 390, height: 844 });
     await login(page, fixture('search-buyer').email);
-    await page.goto('/maddraxiversum');
+    await openWorldMap(page);
     await ready(page, '[data-maddraxiversum-map]');
     await expect(page.locator('#map-search')).toHaveCount(0);
     const locked = page.getByRole('button', { name: 'Ortssuche freischalten' });

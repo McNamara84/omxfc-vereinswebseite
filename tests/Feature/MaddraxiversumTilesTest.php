@@ -56,7 +56,7 @@ test('each detail catalogue covers every zoom through 12 and references private 
             $this->assertSame([1024, 1024, IMAGETYPE_WEBP], array_slice(getimagesize($path), 0, 3), $path);
         }
     }
-})->with(['ittalya', 'suizza', 'doyzland', 'beljeq', 'fraace', 'britana', 'alanta', 'sveedi', 'thul-izela', 'new-york', 'new-jersey', 'sylvaania', 'district-of-columbia', 'maryland', 'floydaa', 'virginia', 'tennessee', 'north-carolina', 'south-carolina', 'georgia', 'nordmeer', 'pazifa', 'midaa', 'randmeere']);
+})->with(['ittalya', 'suizza', 'doyzland', 'beljeq', 'fraace', 'britana', 'alanta', 'sveedi', 'thul-izela', 'new-york', 'new-jersey', 'sylvaania', 'district-of-columbia', 'maryland', 'floydaa', 'virginia', 'tennessee', 'north-carolina', 'south-carolina', 'georgia', 'texx', 'nordmeer', 'pazifa', 'midaa', 'randmeere']);
 
 test('low zoom tiles reuse the rendered PNG only after authorization and for matching source, coordinates and fog', function (): void {
     $owner = $this->unlockedMapMember(['doyzland']);
@@ -206,6 +206,14 @@ test('all six detail levels return the right 256 pixel crop under the fog', func
         [10, 271, 409, 244, 227], [11, 543, 819, 233, 198], [12, 1087, 1639, 211, 141],
         [12, 1087, 1641, 104, 39], [12, 1090, 1639, 21, 23], [12, 1090, 1638, 9, 250],
         [12, 1094, 1624, 103, 38], [12, 1111, 1679, 199, 19], [12, 1121, 1671, 173, 244],
+    ]],
+    'Texx von der Prärie bis zur Gomex-See' => ['texx', [
+        [7, 27, 50, 201, 157], [8, 55, 101, 147, 58], [9, 111, 202, 39, 116],
+        [10, 222, 404, 78, 233], [11, 444, 809, 157, 210], [12, 889, 1619, 58, 165],
+        [12, 836, 1666, 129, 81], [12, 946, 1652, 142, 206], [12, 904, 1621, 253, 131],
+        [12, 902, 1619, 153, 233], [12, 898, 1618, 224, 12], [12, 891, 1614, 50, 77],
+        [12, 927, 1697, 93, 100], [12, 962, 1693, 192, 5], [12, 972, 1689, 104, 163],
+        [12, 939, 1719, 200, 61], [12, 889, 1619, 50, 214], [12, 887, 1619, 113, 216],
     ]],
     'Virginia vom Shenandoah bis zur Chesapeake Bay' => ['virginia', [
         [7, 36, 49, 118, 147], [8, 72, 97, 69, 254], [9, 142, 198, 78, 208],
@@ -436,6 +444,37 @@ test('fog keeps concave coasts intact across southern latitude bands', function 
         ->and($parts[0][1][0])->toEqualWithDelta(-5, 1e-10);
 });
 
+test('fog keeps adjacent purchases and subpixel edges when changing the viewport', function (): void {
+    // Both rectangles span the view vertically. None of their corners are in it.
+    File::partialMock()->shouldReceive('get')->with(MaddraxiversumFog::maskPath('texx'))
+        ->andReturn('{"west":[[-101,30],[-100,30],[-100,32],[-101,32]],"empty":[]}');
+    File::shouldReceive('get')->with(MaddraxiversumFog::maskPath('georgia'))
+        ->andReturn('{"east":[[-100,30],[-99,30],[-99,32],[-100,32]]}');
+
+    $both = new MaddraxiversumFog(['texx', 'georgia']);
+    $west = new MaddraxiversumFog(['texx']);
+    expect($both->revealsLabel(31.5, -100.001, 12, 72, 18))->toBeTrue()
+        ->and($west->revealsLabel(31.5, -100.001, 12, 72, 18))->toBeFalse();
+
+    $world = 256 << 12;
+    $left = (int) round($world * 80 / 360);
+    $top = (int) round($world * (1 - asinh(tan(deg2rad(31.5))) / M_PI) / 2);
+    $sample = static function (MaddraxiversumFog $fog, int $x) use ($top): int {
+        $plan = imagecreatetruecolor(8, 8);
+        imagefill($plan, 0, 0, 0xFFFFFF);
+        $fog->applyCityPlan($plan, 1, $x, $top);
+
+        return imagecolorat($plan, 0, 0);
+    };
+
+    // The west polygon ends just before the first pixel but rounds onto it
+    // at fourfold resolution. Reusing the mask elsewhere must not lose it.
+    expect($sample($west, $left + 1))->toBe(0)
+        ->and($sample($west, $left))->toBeBetween(1, 0xFFFFFE)
+        ->and($sample($both, $left))->toBe(0xFFFFFF)
+        ->and($sample($west, $left - 10))->toBe(0xFFFFFF);
+});
+
 test('the fog reveals the mapped regions and covers the surrounding map at every native zoom', function (): void {
     $this->actingAs($this->unlockedMapMember());
     // Je Kachel vollständig sichtbare, verdeckte und geglättete Küstenpixel.
@@ -530,7 +569,8 @@ test('the fog reveals the mapped regions and covers the surrounding map at every
         ['6/27/22', [[5, 196]], [], []],
         // Südatlantik, Gomex-See, Keloid Island, Insel der Höllenhunde, Paan’ma, Porterazz und Barbedazz.
         ['4/7/9', [], [], [[116, 199]]],
-        ['5/7/13', [[210, 180]], [[16, 16]], []],
+        // Mit Texx ist das Landesinnere sichtbar. Südlich des Rio Grande bleibt der Nebel.
+        ['5/7/13', [[210, 180], [16, 16]], [[18, 139]], []],
         ['6/16/27', [[0, 53]], [], []],
         // Aoona, Sylvaania, Maryland und Virginia sind freigeschaltet.
         ['6/18/24', [[193, 58], [209, 124], [16, 16], [16, 28], [111, 102], [16, 110]], [], []],

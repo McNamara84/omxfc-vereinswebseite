@@ -45,6 +45,7 @@ final readonly class MaddraxiversumAccess
         'north-carolina' => [35.5, -80.0],
         'south-carolina' => [33.95, -80.95],
         'georgia' => [32.683333, -83.416667],
+        'texx' => [31.666667, -99.45],
     ];
 
     public bool $hasAccess;

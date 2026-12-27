@@ -351,7 +351,7 @@ def main():
     # position of a town differs slightly from the original elevation sample.
     sites = {p["name"]: Point(p["lon"], p["lat"]).buffer(.006, quad_segs=3)
              for p in load(ROOT / "places.json")
-             if p["region"] not in ("sea", "district-of-columbia", "maryland", "floydaa", "virginia", "tennessee", "north-carolina", "south-carolina", "georgia")
+             if p["region"] not in ("sea", "district-of-columbia", "maryland", "floydaa", "virginia", "tennessee", "north-carolina", "south-carolina", "georgia", "texx")
              and p["type"] not in ("hydrit", "abandoned", "station", "water")}
     new_york = write_new_york(sites["La’berty"])
     new_jersey = write_new_jersey(new_york)
@@ -451,7 +451,7 @@ def main():
     virginia = union_all([Polygon(r) for r in load(ROOT / "fog/virginia.json").values()])
     replace_shores(land, load(Path(__file__).with_name("virginia-ufer.json")), "virginia", virginia)
     # Keep Atlantic water open and protect the remaining land on each side of the border.
-    for region in ("north-carolina", "south-carolina", "georgia"):
+    for region in ("north-carolina", "south-carolina", "georgia", "texx"):
         state = union_all([Polygon(r) for r in load(ROOT / f"fog/{region}.json").values()])
         replace_shores(land, load(Path(__file__).with_name(f"{region}-ufer.json")), region, state)
     # The tidal Potomac and the three marinas belong to the paid district.
