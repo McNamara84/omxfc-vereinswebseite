@@ -8,6 +8,7 @@ use App\Services\Timeline\TimelineAccess;
 use App\Services\Timeline\TimelineEditions;
 use App\Services\Timeline\TimelineExpansion2012;
 use App\Services\Timeline\TimelineExpansion2516;
+use App\Services\Timeline\TimelineExpansion2556;
 use App\Services\Timeline\TimelineParser;
 use App\Services\Timeline\TimelineWindow;
 use Illuminate\Http\RedirectResponse;
@@ -74,6 +75,7 @@ final class TimelineController extends Controller
         $data['throughYear'] = $this->throughYear($snapshot['pages']);
         $data['impact'] = isset($snapshot['events'][TimelineExpansion2012::IMPACT]) ? TimelineExpansion2012::IMPACT : null;
         $data['landing'] = isset($snapshot['events'][TimelineExpansion2516::LANDING]) ? TimelineExpansion2516::LANDING : null;
+        $data['blackout'] = isset($snapshot['events'][TimelineExpansion2556::BLACKOUT]) ? TimelineExpansion2556::BLACKOUT : null;
         if ($data['event'] !== null) {
             $data['source'] = $snapshot['pages'][$data['event']['page']];
         }

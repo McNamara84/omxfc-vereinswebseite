@@ -2,7 +2,7 @@
 
 ## Quellen und Lizenz
 
-Die Ereignistexte in `timeline-703.json`, `timeline-1001-2012.json` und `timeline-2013-2516.json` stammen von den Mitwirkenden des [Maddraxikons](https://de.maddraxikon.com/index.php?title=Maddraxikon:Jahreskalender) und stehen unter [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.de). Die Vereinswebsite entfernt Wiki-Formatierung und Fußnoten, fasst Belege pro Eintrag zusammen und ergänzt Kartentitel, Datumsfelder, Zoomstufen und eine Auswahl für die öffentliche Vorschau. Die Datierungen gehören zur Romanwelt. Ungefähre Angaben und alternative Zeitlinien bleiben gekennzeichnet.
+Die Ereignistexte in `timeline-703.json`, `timeline-1001-2012.json`, `timeline-2013-2516.json` und `timeline-2517-2556.json` stammen von den Mitwirkenden des [Maddraxikons](https://de.maddraxikon.com/index.php?title=Maddraxikon:Jahreskalender) und stehen unter [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.de). Die Vereinswebsite entfernt Wiki-Formatierung und Fußnoten, fasst Belege pro Eintrag zusammen und ergänzt Kartentitel, Datumsfelder, Zoomstufen und eine Auswahl für die öffentliche Vorschau. Die Datierungen gehören zur Romanwelt. Ungefähre Angaben und alternative Zeitlinien bleiben gekennzeichnet.
 
 ## Vorzeit bis zum 10. Jahrhundert
 
@@ -499,11 +499,60 @@ Aus dem [Jahreskalender](https://de.maddraxikon.com/index.php?oldid=125437) komm
 | [2515](https://de.maddraxikon.com/index.php?oldid=125791) | [Versionsgeschichte](https://de.maddraxikon.com/index.php?title=2515&action=history) |
 | [2516](https://de.maddraxikon.com/index.php?oldid=125794) | [Versionsgeschichte](https://de.maddraxikon.com/index.php?title=2516&action=history) |
 
+## 2517 bis einschließlich 2556
+
+Die 40 weiteren Jahresartikel des [Jahreskalenders](https://de.maddraxikon.com/index.php?oldid=125437) enthalten 3.571 Ereignisse mit Heftbelegen, davon 657 mit Tagesdatum. Der Februar 2528 unterscheidet die aufgehobene und die gültige Zeitlinie. Der zweite Streiter wird im Frühjahr 2552 gestoppt (MX 599). Im Jahr 2556 liegen 158 Ereignisse, darunter der Blackout am 15. Dezember (MX 699 und 703). Die Chronologie reicht bis Ende Dezember 2556. Das Jahr 2557 bleibt als Ende der Zeitleiste anwählbar.
+
+| Artikel und Fassung | Mitwirkende |
+| --- | --- |
+| [2517](https://de.maddraxikon.com/index.php?oldid=125795) | [Versionsgeschichte](https://de.maddraxikon.com/index.php?title=2517&action=history) |
+| [2518](https://de.maddraxikon.com/index.php?oldid=125796) | [Versionsgeschichte](https://de.maddraxikon.com/index.php?title=2518&action=history) |
+| [2519](https://de.maddraxikon.com/index.php?oldid=125797) | [Versionsgeschichte](https://de.maddraxikon.com/index.php?title=2519&action=history) |
+| [2520](https://de.maddraxikon.com/index.php?oldid=125798) | [Versionsgeschichte](https://de.maddraxikon.com/index.php?title=2520&action=history) |
+| [2521](https://de.maddraxikon.com/index.php?oldid=125799) | [Versionsgeschichte](https://de.maddraxikon.com/index.php?title=2521&action=history) |
+| [2522](https://de.maddraxikon.com/index.php?oldid=125800) | [Versionsgeschichte](https://de.maddraxikon.com/index.php?title=2522&action=history) |
+| [2523](https://de.maddraxikon.com/index.php?oldid=125822) | [Versionsgeschichte](https://de.maddraxikon.com/index.php?title=2523&action=history) |
+| [2524](https://de.maddraxikon.com/index.php?oldid=125802) | [Versionsgeschichte](https://de.maddraxikon.com/index.php?title=2524&action=history) |
+| [2525](https://de.maddraxikon.com/index.php?oldid=125803) | [Versionsgeschichte](https://de.maddraxikon.com/index.php?title=2525&action=history) |
+| [2526](https://de.maddraxikon.com/index.php?oldid=125805) | [Versionsgeschichte](https://de.maddraxikon.com/index.php?title=2526&action=history) |
+| [2527](https://de.maddraxikon.com/index.php?oldid=125806) | [Versionsgeschichte](https://de.maddraxikon.com/index.php?title=2527&action=history) |
+| [2528](https://de.maddraxikon.com/index.php?oldid=125810) | [Versionsgeschichte](https://de.maddraxikon.com/index.php?title=2528&action=history) |
+| [2529](https://de.maddraxikon.com/index.php?oldid=125808) | [Versionsgeschichte](https://de.maddraxikon.com/index.php?title=2529&action=history) |
+| [2530](https://de.maddraxikon.com/index.php?oldid=125809) | [Versionsgeschichte](https://de.maddraxikon.com/index.php?title=2530&action=history) |
+| [2531](https://de.maddraxikon.com/index.php?oldid=125811) | [Versionsgeschichte](https://de.maddraxikon.com/index.php?title=2531&action=history) |
+| [2532](https://de.maddraxikon.com/index.php?oldid=125812) | [Versionsgeschichte](https://de.maddraxikon.com/index.php?title=2532&action=history) |
+| [2533](https://de.maddraxikon.com/index.php?oldid=125813) | [Versionsgeschichte](https://de.maddraxikon.com/index.php?title=2533&action=history) |
+| [2534](https://de.maddraxikon.com/index.php?oldid=125814) | [Versionsgeschichte](https://de.maddraxikon.com/index.php?title=2534&action=history) |
+| [2535](https://de.maddraxikon.com/index.php?oldid=125815) | [Versionsgeschichte](https://de.maddraxikon.com/index.php?title=2535&action=history) |
+| [2536](https://de.maddraxikon.com/index.php?oldid=125816) | [Versionsgeschichte](https://de.maddraxikon.com/index.php?title=2536&action=history) |
+| [2537](https://de.maddraxikon.com/index.php?oldid=125817) | [Versionsgeschichte](https://de.maddraxikon.com/index.php?title=2537&action=history) |
+| [2538](https://de.maddraxikon.com/index.php?oldid=125818) | [Versionsgeschichte](https://de.maddraxikon.com/index.php?title=2538&action=history) |
+| [2539](https://de.maddraxikon.com/index.php?oldid=125819) | [Versionsgeschichte](https://de.maddraxikon.com/index.php?title=2539&action=history) |
+| [2540](https://de.maddraxikon.com/index.php?oldid=125820) | [Versionsgeschichte](https://de.maddraxikon.com/index.php?title=2540&action=history) |
+| [2541](https://de.maddraxikon.com/index.php?oldid=125826) | [Versionsgeschichte](https://de.maddraxikon.com/index.php?title=2541&action=history) |
+| [2542](https://de.maddraxikon.com/index.php?oldid=125823) | [Versionsgeschichte](https://de.maddraxikon.com/index.php?title=2542&action=history) |
+| [2543](https://de.maddraxikon.com/index.php?oldid=125824) | [Versionsgeschichte](https://de.maddraxikon.com/index.php?title=2543&action=history) |
+| [2544](https://de.maddraxikon.com/index.php?oldid=125825) | [Versionsgeschichte](https://de.maddraxikon.com/index.php?title=2544&action=history) |
+| [2545](https://de.maddraxikon.com/index.php?oldid=125827) | [Versionsgeschichte](https://de.maddraxikon.com/index.php?title=2545&action=history) |
+| [2546](https://de.maddraxikon.com/index.php?oldid=125845) | [Versionsgeschichte](https://de.maddraxikon.com/index.php?title=2546&action=history) |
+| [2547](https://de.maddraxikon.com/index.php?oldid=125846) | [Versionsgeschichte](https://de.maddraxikon.com/index.php?title=2547&action=history) |
+| [2548](https://de.maddraxikon.com/index.php?oldid=125847) | [Versionsgeschichte](https://de.maddraxikon.com/index.php?title=2548&action=history) |
+| [2549](https://de.maddraxikon.com/index.php?oldid=125848) | [Versionsgeschichte](https://de.maddraxikon.com/index.php?title=2549&action=history) |
+| [2550](https://de.maddraxikon.com/index.php?oldid=125849) | [Versionsgeschichte](https://de.maddraxikon.com/index.php?title=2550&action=history) |
+| [2551](https://de.maddraxikon.com/index.php?oldid=125850) | [Versionsgeschichte](https://de.maddraxikon.com/index.php?title=2551&action=history) |
+| [2552](https://de.maddraxikon.com/index.php?oldid=125851) | [Versionsgeschichte](https://de.maddraxikon.com/index.php?title=2552&action=history) |
+| [2553](https://de.maddraxikon.com/index.php?oldid=125852) | [Versionsgeschichte](https://de.maddraxikon.com/index.php?title=2553&action=history) |
+| [2554](https://de.maddraxikon.com/index.php?oldid=125853) | [Versionsgeschichte](https://de.maddraxikon.com/index.php?title=2554&action=history) |
+| [2555](https://de.maddraxikon.com/index.php?oldid=125854) | [Versionsgeschichte](https://de.maddraxikon.com/index.php?title=2555&action=history) |
+| [2556](https://de.maddraxikon.com/index.php?oldid=125857) | [Versionsgeschichte](https://de.maddraxikon.com/index.php?title=2556&action=history) |
+
 ## Umfang und Betrieb
 
-Insgesamt enthält der lokale Stand 3.885 Ereignisse aus 474 Artikeln, davon 345 aus alternativen Zeitlinien. 772 Einträge tragen ein Tagesdatum. Nur diese erscheinen auch in der Monatsansicht. Zeitspannen, Jahreszeiten und Angaben wie „Ab Februar“ behalten ihre ursprüngliche Genauigkeit. 25 Ereignisse sind im jeweiligen Zeitartikel ohne eigenen Heftbeleg verzeichnet. Der Filter „ohne Heftangabe“ zeigt sie der AG mit Link zur Quellfassung. Die 189 fehlenden Artikel in `timeline-sources.json` werden bei jedem Abgleich erneut angefragt.
+Insgesamt enthält der lokale Stand 7.456 Ereignisse aus 514 Artikeln. 347 Ereignisse sind ausdrücklich einer alternativen Welt zugeordnet. 1.429 Einträge tragen ein Tagesdatum. Nur diese erscheinen auch in der Monatsansicht. Zeitspannen, Jahreszeiten und Angaben wie „Ab Februar“ behalten ihre ursprüngliche Genauigkeit. 25 Ereignisse sind im jeweiligen Zeitartikel ohne eigenen Heftbeleg verzeichnet. Der Filter „ohne Heftangabe“ zeigt sie der AG mit Link zur Quellfassung. Die 189 fehlenden Artikel in `timeline-sources.json` werden bei jedem Abgleich erneut angefragt.
 
-Die Erweiterungsmigration benötigt keine Netzwerkverbindung. Sie legt zu einer veröffentlichten Ausgabe einen eigenen Entwurf an und ergänzt bei einer Neuinstallation den unveränderten Erstentwurf. Läuft bereits eine redaktionelle Prüfung, bleibt der Entwurf erhalten. Nach der Entscheidung nimmt der nächste Abgleich die neuen Artikel mit den vorbereiteten Kartentiteln und Zoomstufen auf. Die zehn Meilensteine der Standardauswahl enthalten den Einschlag von Christopher-Floyd am 8. Februar 2012 und Matts Landung in den Alpen am 8. Februar 2516. Ramses II. und die Zeitblase in der Antarktis um 906 bleiben auf der Jahrhundertstufe sichtbar. Eine von der AG geänderte Auswahl bleibt bestehen.
+Die Erweiterungsmigration benötigt keine Netzwerkverbindung. Sie legt zu einer veröffentlichten Ausgabe einen eigenen Entwurf an und ergänzt bei einer Neuinstallation den unveränderten Erstentwurf. Läuft bereits eine redaktionelle Prüfung, bleibt der Entwurf erhalten. Nach der Entscheidung nimmt der nächste Abgleich die neuen Artikel mit den vorbereiteten Kartentiteln und Zoomstufen auf.
+
+Die Standardauswahl zeigt zehn Meilensteine. Auf den Kristall auf dem Mars, die Weltenwanderung, den Einschlag von Christopher-Floyd und Matts Landung folgen Beginn und Ende des Permanenten EMP, die Abwehr des Streiters, der Mondsprung, die Abwehr des weiteren Streiters und der Blackout. Die sechs abgelösten Karten bleiben auf der Jahrhundertstufe und in der Suche erreichbar. Hat die AG die Auswahl oder eine der abzulösenden Karten geändert, bleiben alle bisherigen Meilensteine erhalten. Die neuen Karten erscheinen dann ab der Jahrhundertstufe.
 
 Die für die Bildersuche konfigurierte Team-ID `BILDERSUCHE_AG_TEAM_ID` bestimmt die AG Maddraxikon auch bei deaktivierter Bildersuche. Ohne diese ID kann niemand veröffentlichen. Unter `/verwaltung/zeitleiste` prüft die AG die Ausgabe und bestätigt die Veröffentlichung. Erst die Freigabe schaltet neue Inhalte für Mitglieder frei. Bereits gekaufte Zugänge und Spoilerbestätigungen gelten weiter.
 

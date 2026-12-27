@@ -124,6 +124,9 @@
             @if($throughYear >= 2516)
                 <a class="zt-btn" href="{{ $entry(['stufe' => 'jahr', 'jahr' => 2516, 'auswahl' => $landing]) }}{{ $landing ? '#karte-'.$landing : '' }}" wire:navigate>{{ $landing ? 'Matt · 2516' : '2516' }}</a>
             @endif
+            @if($throughYear >= 2556)
+                <a class="zt-btn" href="{{ $entry(['stufe' => 'jahr', 'jahr' => 2556, 'auswahl' => $blackout]) }}{{ $blackout ? '#karte-'.$blackout : '' }}" wire:navigate>{{ $blackout ? 'Blackout · 2556' : '2556' }}</a>
+            @endif
             <a class="zt-btn" href="{{ $entry(['stufe' => 'jahr', 'jahr' => 2557]) }}" wire:navigate>2557</a>
             @if($query === '')
                 <a class="zt-btn" href="{{ $entry(['liste' => (int) !$list] + $state) }}" wire:navigate><x-mary-icon :name="$list ? 'o-clock' : 'o-list-bullet'" />{{ $list ? 'Zeitstrahl' : 'Als Liste öffnen' }}</a>
