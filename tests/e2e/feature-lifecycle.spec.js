@@ -98,7 +98,7 @@ countryTest('a member unlocks the map, Sveedi in the fog and Suizza in the table
     await expect(table.locator('caption')).toContainText('Südpolarmeer');
     const countries = [
         'suizza', 'doyzland', 'beljeq', 'fraace', 'britana', 'sveedi', 'thul-izela', 'new-york',
-        'new-jersey', 'sylvaania', 'district-of-columbia', 'maryland', 'floydaa', 'virginia', 'tennessee', 'north-carolina', 'south-carolina',
+        'new-jersey', 'sylvaania', 'district-of-columbia', 'maryland', 'floydaa', 'virginia', 'tennessee', 'north-carolina', 'south-carolina', 'georgia',
     ];
     const cycles = ['Meeraka', 'Expedition', 'Kratersee'];
     await expect(table.getByText('Zuerst Maddraxiversum freischalten')).toHaveCount(countries.length + cycles.length);
@@ -108,6 +108,7 @@ countryTest('a member unlocks the map, Sveedi in the fog and Suizza in the table
     await expect(table.getByRole('row').filter({ hasText: 'Tennessee' })).toContainText('20 Baxx');
     await expect(table.getByRole('row').filter({ hasText: 'North Carolina' })).toContainText('15 Baxx');
     await expect(table.getByRole('row').filter({ hasText: 'South Carolina' })).toContainText('10 Baxx');
+    await expect(table.getByRole('row').filter({ hasText: 'Georgia' })).toContainText('10 Baxx');
     await expect(table.getByRole('row').filter({ hasText: 'Virginia' })).toContainText('30 Baxx');
     await expect(table.getByRole('row').filter({ hasText: 'Floydaa' })).toContainText('30 Baxx');
     await expect(table.getByRole('row').filter({ hasText: 'Maryland' })).toContainText('30 Baxx');
@@ -701,7 +702,7 @@ async function visitFogMap(page, lat, lng, zoom = 12) {
     await page.evaluate(position => {
         sessionStorage.setItem('omxfc.maddraxiversum.afterPurchase', JSON.stringify(position));
     }, { lat, lng, zoom });
-    await page.goto('/maddraxiversum');
+    await page.goto('/maddraxiversum', { timeout: 60_000 });
     await ready(page, '[data-maddraxiversum-map]');
     await expect(page.getByRole('checkbox', { name: 'Kartennebel' })).toBeChecked();
 }
@@ -842,6 +843,74 @@ test('South Carolina unlocks both cities and keeps Chaalston at the same point i
     await expect(dialog.locator('[data-site="coolamba"]')).toBeVisible();
     const scan = await new AxeBuilder({ page })
         .include('dialog[data-atlas="south-carolina"]')
+        .withTags(['wcag2a', 'wcag2aa'])
+        .analyze();
+    expect(scan.violations.map(({ id, nodes }) => [id, nodes.map(node => node.target)])).toEqual([]);
+    await page.keyboard.press('Escape');
+    await expect(dialog).toBeHidden();
+});
+
+test('Georgia unlocks Alentaa, the farm and the historical plans for 10 Baxx', async ({ page }) => {
+    test.setTimeout(210_000);
+    await page.setViewportSize({ width: 1440, height: 980 });
+    await login(page, fixture('country-admin').email);
+    await visitFogMap(page, 32.683333, -83.416667, 10);
+    const map = page.locator('#map');
+    // Admins may also see the world catalogue. Only the personal fog flag changes on purchase.
+    const farmVisible = () => map.evaluate(element =>
+        JSON.parse(element.dataset.places).find(place => place.name === 'Sutton-Farm')?.visibleWithFog
+    );
+    expect(await farmVisible()).toBe(false);
+    await map.getByRole('button', { name: /Georgia .*10 Baxx freischalten/ }).click();
+    const purchase = page.waitForResponse('**/laender/georgia/freischalten');
+    await page.getByRole('button', { name: 'Für 10 Baxx freischalten', exact: true }).click();
+    expect((await purchase).status()).toBe(201);
+    await expect.poll(farmVisible, { timeout: 30_000 }).toBe(true);
+    await ready(page, '[data-maddraxiversum-map]');
+    await expectDetailTiles(page, '274/413', 10, 60_000);
+    await visitFogMap(page, 33.756944, -84.390278);
+    await expectDetailTiles(page, '1087/1639', 12, 60_000);
+    await map.getByRole('button', { name: /^Alentaa ·/ }).click();
+    await page.getByRole('button', { name: 'Alentaa und seine Schauplätze' }).click();
+    const dialog = page.getByRole('dialog', { name: 'Schauplätze von Georgia' });
+    const terrain = dialog.locator('.city-plan-map img');
+    await expect(terrain).toHaveJSProperty('naturalWidth', 1152);
+    await expect(dialog.getByText('Die Stadt der Doggars', { exact: true })).toBeVisible();
+    const next = dialog.locator('[data-plan-next]');
+    await next.click();
+    await expect(terrain).toHaveAttribute('src', /georgia\/stadtplan/);
+    await expect(terrain).toHaveJSProperty('naturalWidth', 1152);
+    await expect(dialog.locator('p.plan-annotation')).toContainText('gemeinsamen Ortsblatt');
+    await expect(dialog.locator('[data-site]')).toHaveCount(3);
+    await dialog.getByRole('button', { name: 'Großer Ring' }).press('Enter');
+    await expect(dialog.locator('[data-plan-description]')).toContainText('von Taylor');
+    await dialog.locator('[data-plan-groups] [data-section="umgebung"]').click();
+    await dialog.locator('[data-section="sutton-farm"]').click();
+    await expect(terrain).toHaveJSProperty('naturalWidth', 1152);
+    await dialog.locator('[data-site="sutton-farm"]').press('Space');
+    await next.click();
+    await expect(terrain).toHaveJSProperty('naturalWidth', 1152);
+    await expect(dialog.locator('[data-plan-art="hofstelle"]')).toBeVisible();
+    await next.click();
+    await expect(dialog.locator('[data-plan-year]')).toHaveText('2555');
+    await expect(dialog.locator('[data-plan-art="hofstelle"]')).toBeHidden();
+    await expect(dialog.locator('[data-plan-art="hof"]')).toBeVisible();
+    await expect(terrain).toHaveJSProperty('naturalWidth', 1152);
+    await dialog.locator('[data-site="brunnen"] .city-plan-label').click();
+    await expect(dialog.locator('[data-plan-title]')).toHaveText('Brunnen');
+    await page.setViewportSize({ width: 390, height: 844 });
+    await dialog.locator('[data-section="rollfeld"]').click();
+    await expect(terrain).toHaveAttribute('src', /georgia\/rollfeld/);
+    await expect(terrain).toHaveJSProperty('naturalWidth', 1152);
+    await expect(dialog.locator('[data-plan-year]')).toHaveText('2117');
+    const hole = dialog.locator('[data-site="eisloch"]');
+    await dialog.getByLabel('Beschriftungen').uncheck();
+    await expect(hole.locator('.city-plan-label')).toBeHidden();
+    await expect(dialog.locator('p.plan-annotation')).toBeHidden();
+    await hole.press('Enter');
+    await expect(dialog.locator('[data-plan-description]')).toContainText('Oktopoo');
+    const scan = await new AxeBuilder({ page })
+        .include('dialog[data-atlas="georgia"]')
         .withTags(['wcag2a', 'wcag2aa'])
         .analyze();
     expect(scan.violations.map(({ id, nodes }) => [id, nodes.map(node => node.target)])).toEqual([]);

@@ -25,14 +25,14 @@ test('each mapped place has one marker and safe label positions at every detail 
     $fog = new MaddraxiversumFog(array_keys(MaddraxiversumAccess::COUNTRIES));
     $service = new MaddraxiversumPlaces($fog);
     $places = collect($service->catalog(true));
-    expect($places)->toHaveCount(318)
-        ->and($places->where('visibleWithFog', true))->toHaveCount(279)
-        ->and($places->unique('name'))->toHaveCount(318)
+    expect($places)->toHaveCount(322)
+        ->and($places->where('visibleWithFog', true))->toHaveCount(283)
+        ->and($places->unique('name'))->toHaveCount(322)
         ->and($places->countBy('type')->all())->toMatchArray([
-            'city' => 141, 'ruin' => 70, 'history' => 24, 'site' => 19, 'water' => 3, 'cave' => 1, 'bunker' => 33, 'tech' => 1,
+            'city' => 142, 'ruin' => 71, 'history' => 26, 'site' => 19, 'water' => 3, 'cave' => 1, 'bunker' => 33, 'tech' => 1,
             'hydrit' => 15, 'abandoned' => 3, 'station' => 8,
         ])
-        ->and($places->countBy('minZoom')->all())->toMatchArray([6 => 2, 7 => 61, 8 => 75, 9 => 51, 10 => 68, 11 => 15, 12 => 46])
+        ->and($places->countBy('minZoom')->all())->toMatchArray([6 => 2, 7 => 62, 8 => 75, 9 => 51, 10 => 70, 11 => 15, 12 => 47])
         ->and($places->firstWhere('name', 'Neu-Drytor'))->toMatchArray(['type' => 'hydrit', 'lat' => 25.04375, 'lon' => -45.71458])
         ->and($places->firstWhere('name', 'En’jak'))->toMatchArray(['type' => 'station', 'minZoom' => 9])
         ->and($places->firstWhere('name', 'Amerdaam'))->toMatchArray(['type' => 'water'])
@@ -208,9 +208,9 @@ test('labels with fog must fit completely including their margins', function ():
         ->not->toHaveKey('compact')
         ->and($mountains)->not->toHaveKey('Blue Mountain Peak');
     $regionalNames = [
-        7 => ['Sylvaania', 'New Jersey', 'Maryland', 'Floydaa', 'Virginia', 'Tennessee', 'North Carolina', 'South Carolina'],
-        8 => ['Sylvaania', 'New Jersey', 'Maryland', 'Floydaa', 'Virginia', 'Tennessee', 'North Carolina', 'South Carolina'],
-        9 => ['New Jersey', 'Maryland', 'Floydaa', 'Virginia', 'Tennessee', 'North Carolina', 'South Carolina'],
+        7 => ['Sylvaania', 'New Jersey', 'Maryland', 'Floydaa', 'Virginia', 'Tennessee', 'North Carolina', 'South Carolina', 'Georgia'],
+        8 => ['Sylvaania', 'New Jersey', 'Maryland', 'Floydaa', 'Virginia', 'Tennessee', 'North Carolina', 'South Carolina', 'Georgia'],
+        9 => ['New Jersey', 'Maryland', 'Floydaa', 'Virginia', 'Tennessee', 'North Carolina', 'South Carolina', 'Georgia'],
     ];
     foreach ($levels as $zoom => $labels) {
         $regions = array_column(array_filter($labels, static fn (array $label) => $label['kind'] === 'region'), 'name');
