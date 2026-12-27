@@ -72,7 +72,9 @@ test('fog omits unlocated novels and keeps the crossing of the date line out of 
     $books = collect($response->json('books'))->whereIn('cycle', [3, 4]);
     expect($books->pluck('number')->all())->toBe([58, 59, 63, 98]);
     $response->assertDontSee('Leeds')->assertDontSee('Amerdaam');
-    $more = $this->actingAs($this->unlockedMapMember(null, [2, 3, 4]))->getJson(route('maddraxiversum.journeys', 'ittalya'))->assertOk();
+    $member = $this->unlockedMapMember(null, [2, 3, 4]);
+    $this->grantMapSearch($member);
+    $more = $this->actingAs($member)->getJson(route('maddraxiversum.journeys', 'ittalya'))->assertOk();
     expect(collect($more->json('books'))->where('cycle', 1)->pluck('number')->all())->toBe(range(1, 24))
         ->and(collect($more->json('books'))->whereIn('cycle', [3, 4])->pluck('number')->all())
         ->toBe([50, 58, 59, 63, 74, 93, 95, 97, 98, 99]);

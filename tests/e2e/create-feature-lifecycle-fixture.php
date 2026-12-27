@@ -53,7 +53,7 @@ $identity = ($argv[1] ?? '') === 'layout'
     : [];
 $role = match ($argv[1] ?? '') {
     'board-review', 'country-review' => Role::Vorstand,
-    'country-buyer', 'layout' => Role::Mitglied,
+    'country-buyer', 'search-buyer', 'layout' => Role::Mitglied,
     default => Role::Admin,
 };
 $user = User::factory()->when($role === Role::Admin, fn ($factory) => $factory->withTwoFactorAuthentication(PlaywrightSuiteSeeder::TWO_FACTOR_SECRET))
@@ -68,9 +68,9 @@ if (in_array($argv[1] ?? '', ['review', 'board-review', 'country-review'], true)
 
     return;
 }
-if (in_array($argv[1] ?? '', ['country-admin', 'country-buyer', 'district-admin'], true)) {
-    $user->incrementTeamPoints($argv[1] === 'district-admin' ? 150 : 145);
-    $rewards = $role === Role::Admin ? [Reward::where('slug', MaddraxiversumAccess::BASE)->sole()] : [];
+if (in_array($argv[1] ?? '', ['country-admin', 'country-buyer', 'district-admin', 'search-buyer'], true)) {
+    $user->incrementTeamPoints(in_array($argv[1], ['district-admin', 'search-buyer'], true) ? 150 : 145);
+    $rewards = $argv[1] === 'country-buyer' ? [] : [Reward::where('slug', MaddraxiversumAccess::BASE)->sole()];
 } else {
     $rewards = Reward::where('category', 'Statistiken')->orWhereIn('slug', ['mitgliederkarte', ...MaddraxiversumAccess::slugs()])->get();
 }

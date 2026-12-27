@@ -20,6 +20,18 @@ Für die Freigabe müssen die Zuordnung und der Anker passen. Der Server filtert
 - Die rechte Leiste zeigt die zusätzlichen Filter, sobald ein katalogisierter Ort im Kartenausschnitt seine Zoomstufe erreicht. Die Auswahl bleibt auf dem Gerät gespeichert. Auf kleinen Bildschirmen sind die Ortsarten zunächst eingeklappt.
 - Ein Klick auf Zeichen oder Namen öffnet das Ortsblatt. Die Zeichen lassen sich auch mit Tab erreichen und mit Enter oder der Leertaste öffnen. Escape schließt das Blatt.
 
+## Ortssuche
+
+Die Lupe unter den Zoomknöpfen öffnet die Suche nach Orten und Landschaften. Sie kostet einmalig **50 Baxx** und ist unter `/belohnungen` sowie direkt in der Karte erhältlich ([Kauf und Verwaltung](maddraxiversum-laender.md#kaufen-und-verwalten)). Bis zum Kauf trägt die Lupe ein Schloss.
+
+- **Umfang:** alle Orte mit Ortsblatt und alle frei stehenden Kartennamen wie Meere, Inseln, Gebirge und Länder. Beschriftungen, die zu einem geöffneten Ortsblatt gehören, zählen nicht dazu. Gefunden werden auch abweichende Schreibweisen aus dem Maddraxikon und heutige Namen: „Köln“ und „koeln“ führen nach Coellen, „Alpen“ zum Eisgebirge.
+- **Reihenfolge:** zuerst der vollständige Name, dann Namen mit passendem Anfang, danach passende Wortanfänge und zuletzt Treffer innerhalb eines Worts. Bei gleichem Rang steht der Kartenname vor einem anderen Namen. Gesucht wird ab zwei Buchstaben, die Liste zeigt höchstens acht Treffer.
+- **Sprung zum Ort:** Die Karte zoomt nur so weit wie nötig und öffnet das Ortsblatt. Ist die Ortsart ausgeblendet, wird sie wieder eingeschaltet. Bei einem noch gesperrten Zeichen im freigelegten Meer springt die Karte dorthin, ohne den Kauf zu öffnen.
+- **Sprung zur Landschaft:** Die Karte wählt eine Zoomstufe, auf der der Name steht, und markiert die Stelle bis zum nächsten Zoomen mit einem Ring.
+- **Gesperrte Gebiete:** Die Suche kennt nur, was der Server für diese Karte ausliefert. Zu gesperrten Orten nennt sie keine Namen, sondern weist allgemein auf die Freischaltung hin. Die heutigen Namen liefert der Server erst nach dem Kauf der Suche.
+
+Der [Suchindex](../resources/js/maddraxiversum-search-index.js) entsteht im Browser beim ersten Öffnen. Die [Oberfläche](../resources/js/maddraxiversum-search.js) greift nur über `searchable()` und `show()` auf die Orte und über `catalog()` auf die Beschriftungen zu.
+
 ## Ittalya
 
 | Ab Zoom | Hinzukommende Orte |
@@ -254,6 +266,8 @@ Für lange Namen legt `wrapAfter` die Anzahl der Wörter in der ersten Zeile fes
 Über `nearby` kann ein Ortsblatt auf weitere Katalogeinträge in der Umgebung verweisen. Die Schaltfläche für Zoom 12 berücksichtigt Nebel und Ortsfilter. Bei einem Ziel nennt sie dessen Namen. Bei mehreren Zielen zeigt sie die Umgebung des Ausgangsorts. Auf kleinen Bildschirmen bleibt das gewählte Ziel erreichbar.
 
 Auf der Karte haben Ortszeichen Vorrang vor Romannummern. Nach den ortsspezifischen Positionen prüft der Beschriftungslayer beide Seiten des Zeichens sowie den Platz darüber und darunter. Falls der Nebel alle Plätze ausschließt, prüft der Server auch die vier diagonalen Positionen. Damit bleibt zum Beispiel Holyhead auf Z8 lesbar. Die Namen weichen Bedienelementen, Zeichen und anderen Beschriftungen aus. Bei Platzmangel wird der Name ausgelassen. Die Zeichen und Texte sind von den Geländekacheln getrennt.
+
+Heutige Namen für die Ortssuche stehen getrennt davon: bei Orten im Feld `searchNames`, bei frei stehenden Kartennamen in der [Liste für Beschriftungen](../resources/maps/maddraxiversum/label-search-names.json). In `aliases` gehören sie nicht, denn dieses Feld entscheidet auch über die Freigabe und den Austausch der Wiki-Städte. Tragen zwei Landschaften denselben Kartennamen, trennt `searchName` in der [Beschriftungsliste](../resources/maps/maddraxiversum/labels.json) ihre Einträge in der Suche. So heißen die Inseln vor Zilija dort „Nebelinseln (Midmeer)“.
 
 ## Gemeinsame Namen mit den Reiserouten
 
