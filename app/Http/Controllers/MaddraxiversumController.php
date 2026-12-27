@@ -105,6 +105,8 @@ class MaddraxiversumController extends Controller
                 ? File::json(resource_path('maps/maddraxiversum/maryland.json')) : null,
             'floydaa' => $fog && ($fog->allows('floydaa') || $context['canRevealWorld'])
                 ? File::json(resource_path('maps/maddraxiversum/floydaa.json')) : null,
+            'virginia' => $fog && ($fog->allows('virginia') || $context['canRevealWorld'])
+                ? File::json(resource_path('maps/maddraxiversum/virginia.json')) : null,
             'offers' => $offers,
             'cycleOffers' => $context['access']?->cycleOffers() ?? [],
             'baseReward' => $fog ? null : Reward::active()->where('slug', MaddraxiversumAccess::BASE)->first(),
@@ -327,6 +329,11 @@ class MaddraxiversumController extends Controller
     public function floydaa(Request $request, string $layer, string $section): Response
     {
         return $this->placePlan($request, $layer, $section, 'floydaa', 'floydaa');
+    }
+
+    public function virginia(Request $request, string $layer, string $section): Response
+    {
+        return $this->placePlan($request, $layer, $section, 'virginia', 'virginia');
     }
 
     private function placePlan(Request $request, string $layer, string $section, string $atlas, string $country): Response
@@ -614,6 +621,7 @@ class MaddraxiversumController extends Controller
         // Die zusammenhängenden Küsten enthalten auch das freie Wasser der
         // Chesapeake Bay und der Lagunen von Floydaa. Erst danach folgt der Nebel.
         $tile = $this->overlayBlock($tile, 'maryland', $z, $x, $y);
+        $tile = $this->overlayBlock($tile, 'virginia', $z, $x, $y);
 
         return $this->overlayBlock($tile, 'floydaa', $z, $x, $y) ?? abort(404);
     }

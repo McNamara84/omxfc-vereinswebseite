@@ -55,6 +55,7 @@
     height: 100%;
     pointer-events: none;
 }
+.city-plan-map .plan-exclusion { fill: #d5854a1f; stroke: #ffcb78; stroke-width: 3; stroke-dasharray: 9 7; }
 .city-plan-map line { stroke: #ffdb98; stroke-width: 1.8; filter: drop-shadow(0 1px 2px #001318); }
 .city-plan-map button {
     position: absolute;
@@ -102,17 +103,18 @@
     color: var(--ink);
     background: var(--gold);
 }
-.city-plan:is([data-atlas="maryland"], [data-atlas="floydaa"]) .city-plan-map line { stroke: var(--paper); }
+.city-plan:is([data-atlas="maryland"], [data-atlas="floydaa"], [data-atlas="virginia"]) .city-plan-map .plan-exclusion { fill: #d5854a1f; stroke: #ffcb78; stroke-width: 3; stroke-dasharray: 9 7; }
+.city-plan-map line { stroke: var(--paper); }
 /* Die Ecke der Trefferfläche am Dorfplatz würde auf kleinen Karten das Wirtshaus verdecken. */
-.city-plan:is([data-atlas="maryland"], [data-atlas="floydaa"]) .city-plan-map button { border-radius: 50%; }
-.city-plan:is([data-atlas="maryland"], [data-atlas="floydaa"]) .city-plan-map .place-symbol {
+.city-plan:is([data-atlas="maryland"], [data-atlas="floydaa"], [data-atlas="virginia"]) .city-plan-map button { border-radius: 50%; }
+.city-plan:is([data-atlas="maryland"], [data-atlas="floydaa"], [data-atlas="virginia"]) .city-plan-map .place-symbol {
     width: 1.4cqw;
     aspect-ratio: 1;
     background: var(--gold);
     border: 0.26cqw solid var(--ink);
 }
-.city-plan:is([data-atlas="maryland"], [data-atlas="floydaa"]) .city-plan-map .place-symbol::before,
-.city-plan:is([data-atlas="maryland"], [data-atlas="floydaa"]) .city-plan-map .place-symbol::after { display: none; }
+.city-plan:is([data-atlas="maryland"], [data-atlas="floydaa"], [data-atlas="virginia"]) .city-plan-map .place-symbol::before,
+.city-plan:is([data-atlas="maryland"], [data-atlas="floydaa"], [data-atlas="virginia"]) .city-plan-map .place-symbol::after { display: none; }
 .city-plan-label[data-number] {
     display: flex;
     justify-content: center;
@@ -159,6 +161,9 @@
 }
 .city-plan[data-atlas="floydaa"] [data-plan-scale]::after { width: 5.2cqw; }
 .city-plan[data-atlas="floydaa"] [data-plan-scale][data-zoom="11"]::after { width: 6.46cqw; }
+.city-plan[data-atlas="virginia"] [data-plan-scale]::after { width: 5.68cqw; }
+.city-plan[data-atlas="virginia"] [data-plan-scale]:is([data-zoom="10"], [data-zoom="11"])::after { width: 7.1cqw; }
+.city-plan[data-atlas="virginia"] [data-plan-scale]:is([data-zoom="7"], [data-zoom="8"], [data-zoom="9"])::after { width: 8.95cqw; }
 .city-plan[data-atlas="maryland"] [data-plan-scale]::after { width: 4.67cqw; }
 .city-plan [data-plan-error] {
     position: sticky;
@@ -200,6 +205,8 @@
     .city-plan header h2 { font-size: 22px; padding: 6px 12px; flex: 1; }
     .city-plan header button { padding: 0 10px; min-height: 44px; }
     .city-plan [data-plan-groups] { order: 1; flex-basis: 100%; }
+    .city-plan[data-atlas="virginia"] nav { flex-wrap: wrap; }
+    .city-plan[data-atlas="virginia"] nav button { flex-basis: 24%; min-height: 40px; }
     .city-plan nav button { font-size: 14px; padding-inline: 4px; overflow-wrap: anywhere; }
     .city-plan-body { display: block; }
     .city-plan-scroll { max-height: 43dvh; }

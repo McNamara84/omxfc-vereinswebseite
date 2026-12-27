@@ -1,0 +1,1613 @@
+{
+    "name": "Virginia",
+    "sections": {
+        "uebersicht": {
+            "group": "Virginia",
+            "name": "Bundesstaat",
+            "title": "Virginia",
+            "category": "Meeraka",
+            "zoom": 7,
+            "scale": 1,
+            "distance": "100 km",
+            "origin": [
+                8580,
+                12258
+            ],
+            "description": "Vom Kamm der Appalachen bis zur Chesapeake Bay liegen Wald, Äcker und weite Sümpfe. Reemont und Norfolk sind die ersten Orientierungspunkte.",
+            "note": "MX 39, 643, 675 · Der Bundesstaat ist zu etwa drei Fünfteln bewaldet. Im Westen ragen die Appalachen auf. Im Osten reicht die Chesapeake Bay weit ins Land.",
+            "url": "https://de.maddraxikon.com/index.php?title=Virginia&oldid=124955",
+            "next": "westen",
+            "points": [],
+            "more": [
+                {
+                    "heading": "Bäume und Felder",
+                    "text": "In den Wäldern wachsen unter anderem Eichen, Buchen und Kiefern. Mais, Raps und Soja liefern Erträge für Waashton."
+                }
+            ]
+        },
+        "westen": {
+            "group": "Virginia",
+            "name": "Westen",
+            "title": "Westliches Virginia",
+            "category": "Appalachen",
+            "zoom": 8,
+            "scale": 1,
+            "distance": "50 km",
+            "origin": [
+                17491,
+                24938
+            ],
+            "description": "An den Berghängen wechseln sich Wald und offene Täler ab. Am Roanoke geht die Tundra in Buschland über. Jenseits des Flusses liegt das Nebelreich.",
+            "note": "MX 39 · In den Wäldern wachsen Eichen, Buchen, Linden, Hickory, Kiefern und Rotahorn.",
+            "url": "https://de.maddraxikon.com/index.php?title=Virginia&oldid=124955",
+            "next": "roanoke",
+            "points": [],
+            "more": [
+                {
+                    "heading": "Am Roanoke",
+                    "text": "Matt und Aruula erreichten ein Dorf mit etwa fünfzig Blockhütten. Von dort fuhren sie mit Orville auf einem Floß weiter. Am Ende des Weges lag ein Sumpf."
+                }
+            ]
+        },
+        "osten": {
+            "group": "Virginia",
+            "name": "Osten",
+            "title": "Flüsse und Buchten",
+            "category": "Chesapeake bay",
+            "zoom": 9,
+            "scale": 1,
+            "distance": "25 km",
+            "origin": [
+                36994,
+                50353
+            ],
+            "description": "Die Bucht reicht rund 300 Kilometer ins Land. Risse im Gelände und vom Festland getrennte Inseln prägen die Küste. Im Süden liegt Norfolk.",
+            "note": "HC 15 · MX 309 · An der ehemaligen Küstenstraße Highway 95 zog 2517 ein langer Strom von Tiergespannen entlang.",
+            "url": "https://de.maddraxikon.com/index.php?title=Chesapeake_Bay&oldid=125012",
+            "next": "kueste",
+            "points": [],
+            "more": [
+                {
+                    "heading": "Die Südküste",
+                    "text": "Wo der James River in die Bucht mündet, liegt die ehemalige Marinebasis. Weiter südlich trennt der Elizabeth River die verbliebenen Stadtteile von Norfolk und Portsmouth."
+                }
+            ]
+        },
+        "felder": {
+            "group": "Virginia",
+            "name": "Felder",
+            "title": "Felder im Osten",
+            "category": "Landwirtschaft",
+            "zoom": 10,
+            "scale": 1,
+            "distance": "10 km",
+            "origin": [
+                73759,
+                101482
+            ],
+            "description": "Virginia liefert Mais, Raps und Soja nach Waashton. Die Lastwagen fahren gut 500 Kilometer durch dünn besiedeltes Land. Die Karte zeigt die Felder, der genaue Straßenverlauf ist offen.",
+            "note": "MX 675 · Von den Feldern kommt ein Teil der Lebensmittel für die Hauptstadt.",
+            "url": "https://de.maddraxikon.com/index.php?title=Virginia&oldid=124955",
+            "next": "fluesse",
+            "points": [],
+            "more": [
+                {
+                    "heading": "Die Flusstäler",
+                    "text": "Im Norden folgt der Shenandoah dem Fuß der Berge. Der James River verbindet die Gegend von Lynchburg mit Reemont und fließt weiter zur Küste."
+                }
+            ]
+        },
+        "potomac": {
+            "group": "Potomac",
+            "name": "Potomac",
+            "title": "Am Potomac",
+            "category": "Flusslandschaft",
+            "zoom": 10,
+            "scale": 1,
+            "distance": "10 km",
+            "origin": [
+                74222,
+                100167
+            ],
+            "description": "Der Potomac trennt Virginia und Maryland. Bei Quantico hat ein Nebenarm sein Umland in einen Sumpf verwandelt. Weiter nördlich liegen Langley und Downtoon.",
+            "note": "MX 37, 562 · Der Potomac mündet weiter südlich in die Chesapeake Bay.",
+            "url": "https://de.maddraxikon.com/index.php?title=Potomac&oldid=123279",
+            "next": "quantico",
+            "points": [],
+            "more": [
+                {
+                    "heading": "Quantico",
+                    "text": "Das frühere Ausbildungsgelände ist verseucht. Der Quantico Creek hat die Ufer überschwemmt. 2517 musste der Laster mit Philipp Hollyday das Gebiet weiträumig umfahren."
+                }
+            ]
+        },
+        "quantico": {
+            "group": "Potomac",
+            "name": "Quantico",
+            "title": "Quantico",
+            "category": "Früheres lager",
+            "zoom": 12,
+            "scale": 1,
+            "distance": "2 km",
+            "origin": [
+                298579,
+                402123
+            ],
+            "description": "Das frühere Ausbildungsgelände ist verseucht. Der Quantico Creek hat die Ufer überschwemmt. 2517 musste der Laster mit Philipp Hollyday das Gebiet weiträumig umfahren.",
+            "note": "MX 37, 562 · 2551 kamen Jacob Smythe und Haaley auf einer Transportqualle am Quantico Creek vorbei.",
+            "url": "https://de.maddraxikon.com/index.php?title=Quantico&oldid=124984",
+            "next": "langley",
+            "points": [],
+            "more": [
+                {
+                    "heading": "Verseuchung",
+                    "text": "Bei der Fahrt zum ehemaligen Highway 66 mussten die Reisenden 2517 einen Umweg in Kauf nehmen."
+                },
+                {
+                    "heading": "Sumpf am Quantico Creek",
+                    "text": "2551 kamen Jacob Smythe und Haaley auf dem Potomac an der Mündung vorbei."
+                }
+            ]
+        },
+        "langley": {
+            "group": "Potomac",
+            "name": "Langley",
+            "title": "Langley",
+            "category": "Früherer ort",
+            "zoom": 12,
+            "scale": 1,
+            "distance": "2 km",
+            "origin": [
+                299008,
+                400519
+            ],
+            "description": "Hier befand sich der Sitz der CIA. Die unterirdische Bahn SUBWAY 1 verband das Hauptquartier mit dem Pentagon und dem Weißen Haus. Der genaue Tunnelverlauf ist unbekannt.",
+            "note": "MX 31 · HC 19 · Der Bahnhof am ehemaligen Hauptquartier war Teil einer geheimen Verbindung unter der Hauptstadt.",
+            "url": "https://de.maddraxikon.com/index.php?title=SUBWAY_1&oldid=121996",
+            "next": "grenze",
+            "points": [],
+            "more": [
+                {
+                    "heading": "Der ehemalige Sitz der CIA",
+                    "text": "Die Bahn verlief unterirdisch. Die Karte zeigt die Lage des früheren Hauptquartiers."
+                }
+            ]
+        },
+        "grenze": {
+            "group": "Potomac",
+            "name": "Grenze",
+            "title": "Westufer des Potomac",
+            "category": "Grenzvergleich",
+            "zoom": 12,
+            "scale": 1,
+            "distance": "2 km",
+            "origin": [
+                299174,
+                400795
+            ],
+            "description": "Zum Gebiet von Waashton gehört auch Downtoon am Westufer des Potomac. Die Ortspläne von Virginia berücksichtigen den jeweiligen Kartennebel.",
+            "note": "Virginia und Waashton werden separat freigeschaltet. Mit beiden Käufen wird das Westufer im gleichen Ausschnitt sichtbar.",
+            "url": "https://de.maddraxikon.com/index.php?title=District_of_Columbia&oldid=124845",
+            "next": "alexandria",
+            "points": [],
+            "more": [
+                {
+                    "heading": "Alexandria",
+                    "text": "Jack Greene arbeitete hier als Anwalt. In einer Backsteinmauer versteckte er Nachrichten für die Sowjetunion. Der Rückblick zeigt die Stadtlage in einer anderen Zeitlinie."
+                }
+            ]
+        },
+        "alexandria": {
+            "group": "Potomac",
+            "name": "Alexandria 2008",
+            "title": "Alexandria",
+            "category": "Kalter-krieg-welt",
+            "year": "2008",
+            "zoom": 12,
+            "scale": 1,
+            "distance": "2 km",
+            "origin": [
+                299299,
+                401068
+            ],
+            "description": "Jack Greene arbeitete hier als Anwalt. In einer Backsteinmauer versteckte er Nachrichten für die Sowjetunion. Der Rückblick zeigt die Stadtlage in einer anderen Zeitlinie.",
+            "note": "MX 530 · Dieser Rückblick gehört zur Kalter-Krieg-Welt. Die genaue Position der Mauer ist nicht bekannt.",
+            "url": "https://de.maddraxikon.com/index.php?title=Kalter-Krieg-Welt&oldid=124980",
+            "next": "fluesse",
+            "points": [],
+            "more": [
+                {
+                    "heading": "Die Flusstäler",
+                    "text": "Im Norden folgt der Shenandoah dem Fuß der Berge. Der James River verbindet die Gegend von Lynchburg mit Reemont und fließt weiter zur Küste."
+                }
+            ]
+        },
+        "fluesse": {
+            "group": "Flusstäler",
+            "name": "Flusstäler",
+            "title": "Die Flusstäler",
+            "category": "Virginia",
+            "zoom": 9,
+            "scale": 1,
+            "distance": "25 km",
+            "origin": [
+                36335,
+                50128
+            ],
+            "description": "Im Norden folgt der Shenandoah dem Fuß der Berge. Der James River verbindet die Gegend von Lynchburg mit Reemont und fließt weiter zur Küste.",
+            "note": "MX 374, 643 · Der Flusslauf des Shenandoah gab den Ausschlag für die Lage des früheren Lagers.",
+            "url": "https://de.maddraxikon.com/index.php?title=Virginia&oldid=124955",
+            "next": "james",
+            "points": [],
+            "more": [
+                {
+                    "heading": "James River",
+                    "text": "In Reemont windet sich der Fluss zwischen bewaldeten Höhen. Weiter östlich überquerte Matt 2554 den James River beim Anflug auf Norfolk."
+                }
+            ]
+        },
+        "james": {
+            "group": "Flusstäler",
+            "name": "James River",
+            "title": "James River",
+            "category": "Gewässer",
+            "zoom": 10,
+            "scale": 1,
+            "distance": "10 km",
+            "origin": [
+                74106,
+                101129
+            ],
+            "description": "In Reemont windet sich der Fluss zwischen bewaldeten Höhen. Weiter östlich überquerte Matt 2554 den James River beim Anflug auf Norfolk.",
+            "note": "MX 643 · Die Gruppe war mit einem Gleiter und drei Luftschiffen unterwegs.",
+            "url": "https://de.maddraxikon.com/index.php?title=Die_Basis&oldid=112069",
+            "next": "depot",
+            "points": [],
+            "more": [
+                {
+                    "heading": "Reemont",
+                    "text": "In den alten Militäranlagen suchte Steams Gruppe nach brauchbarer Technik. Die Lage des Depots innerhalb der Stadt ist nicht überliefert."
+                }
+            ]
+        },
+        "depot": {
+            "group": "Flusstäler",
+            "name": "Depot",
+            "title": "Reemont",
+            "category": "Ehemaliges richmond",
+            "zoom": 11,
+            "scale": 1,
+            "distance": "5 km",
+            "origin": [
+                148776,
+                202651
+            ],
+            "description": "In den alten Militäranlagen suchte Steams Gruppe nach brauchbarer Technik. Die Lage des Depots innerhalb der Stadt ist nicht überliefert.",
+            "note": "MX 533, 689 · Ein Speicherkristall aus den Anlagen war 2556 im Besitz der Gruppe.",
+            "url": "https://de.maddraxikon.com/index.php?title=Reemont&oldid=124784",
+            "next": "reemont",
+            "points": [],
+            "more": [
+                {
+                    "heading": "Reemont",
+                    "text": "Der Weltrat unterhielt hier ein Depot. 2536 verschwanden daraus zwei Panzer. 2556 besaß Steams Gruppe einen Speicherkristall aus den alten Militäranlagen der Stadt."
+                }
+            ]
+        },
+        "reemont": {
+            "group": "Flusstäler",
+            "name": "Reemont",
+            "title": "Reemont",
+            "category": "Stadt",
+            "zoom": 12,
+            "scale": 1,
+            "distance": "2 km",
+            "origin": [
+                298130,
+                405722
+            ],
+            "description": "Der Weltrat unterhielt hier ein Depot. 2536 verschwanden daraus zwei Panzer. 2556 besaß Steams Gruppe einen Speicherkristall aus den alten Militäranlagen der Stadt.",
+            "note": "MX 533, 689 · Die alten Militäranlagen liegen im früheren Richmond. Der genaue Standort des Depots ist unbekannt.",
+            "url": "https://de.maddraxikon.com/index.php?title=Reemont&oldid=124784",
+            "next": "lynchburg",
+            "points": [],
+            "more": [
+                {
+                    "heading": "Die Militäranlagen von Richmond",
+                    "text": "Die Lage des Depots innerhalb der Stadt ist unbekannt."
+                }
+            ]
+        },
+        "lynchburg": {
+            "group": "Flusstäler",
+            "name": "Lynchburg",
+            "title": "Lynchburg",
+            "category": "Stadtort",
+            "zoom": 12,
+            "scale": 1,
+            "distance": "2 km",
+            "origin": [
+                293193,
+                406219
+            ],
+            "description": "In der Nähe lag der große Bunker von J. M. Pettigrew. Von dort zog die White Aryan Race nach Washington. Für 2022 ist die Rückkehr der Überlebenden in Richtung Lynchburg belegt.",
+            "note": "HC 11 · Die Anlage selbst liegt auf einem Bergrücken nordwestlich des Stadtpunkts.",
+            "url": "https://de.maddraxikon.com/index.php?title=Lynchburg_(Virginia)&oldid=124785",
+            "next": "shenandoah",
+            "points": [
+                {
+                    "site": "pettigrew",
+                    "x": 349,
+                    "y": 278,
+                    "labelX": 98,
+                    "labelY": 194,
+                    "width": 182,
+                    "direction": "Nordwestlich der Stadt auf einem Hang",
+                    "next": "lynchburg"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Pettigrews Kauf",
+                    "text": "Für einen symbolischen Dollar kaufte der Sektenführer die Anlage der Regierung ab."
+                },
+                {
+                    "heading": "Am James River",
+                    "text": "Ob in der Stadt 2556 wieder Menschen leben, ist offen."
+                }
+            ]
+        },
+        "shenandoah": {
+            "group": "Flusstäler",
+            "name": "WCA Freedom",
+            "title": "WCA Freedom",
+            "category": "Früheres lager",
+            "zoom": 12,
+            "scale": 1,
+            "distance": "2 km",
+            "origin": [
+                295456,
+                400978
+            ],
+            "description": "Am Fuß der Berge lag 2545 das Hauptlager der WCA Freedom. Matt landete hier im Mai mit einem Gleiter. Ob das Lager später als Zweigstelle blieb, ist offen.",
+            "note": "MX 374, 375 · Die Siedlung erinnerte an ein Militärlager. Ein heutiger Lagerbetrieb ist nicht belegt.",
+            "url": "https://de.maddraxikon.com/index.php?title=Shenandoah_River&oldid=124788",
+            "next": "roanoke",
+            "points": [],
+            "more": [
+                {
+                    "heading": "Am Shenandoah River",
+                    "text": "Die kleine Siedlung am Fuß der Berge erinnerte an ein Militärlager."
+                }
+            ]
+        },
+        "roanoke": {
+            "group": "Roanoke",
+            "name": "Roanoke",
+            "title": "Am Roanoke",
+            "category": "MX 39",
+            "zoom": 9,
+            "scale": 1,
+            "distance": "25 km",
+            "origin": [
+                35700,
+                50629
+            ],
+            "description": "Matt und Aruula erreichten ein Dorf mit etwa fünfzig Blockhütten. Von dort fuhren sie mit Orville auf einem Floß weiter. Am Ende des Weges lag ein Sumpf.",
+            "note": "MX 39 · Der Roanoke fließt hier nach Südosten, der Bunker liegt südwestlich. Der Weg vom Ufer zum Sumpf ist unbekannt.",
+            "url": "https://de.maddraxikon.com/index.php?title=Roanoke_River&oldid=124961",
+            "next": "district-visa",
+            "points": [],
+            "more": [
+                {
+                    "heading": "District Visa",
+                    "text": "Im Gasthaus erklärte Hägar den Reisenden, wie man mit Bax bezahlt. Hier lernten sie Orville kennen. Vom Dorf aus begann die Floßfahrt auf dem Roanoke."
+                }
+            ]
+        },
+        "district-visa": {
+            "group": "Roanoke",
+            "name": "District Visa",
+            "title": "District Visa",
+            "category": "Dorf",
+            "zoom": 12,
+            "scale": 1,
+            "distance": "2 km",
+            "origin": [
+                290870,
+                406763
+            ],
+            "description": "Im Gasthaus erklärte Hägar den Reisenden, wie man mit Bax bezahlt. Hier lernten sie Orville kennen. Vom Dorf aus begann die Floßfahrt auf dem Roanoke.",
+            "note": "MX 39 · Ein Deer als Gegenwert für Essen, Umhänge und ein Zimmer brachte die Reisenden mit den Preisen im Ort in Berührung.",
+            "url": "https://de.maddraxikon.com/index.php?title=H%C3%A4gar&oldid=110864",
+            "next": "talkessel",
+            "points": [
+                {
+                    "site": "gasthaus",
+                    "x": 576,
+                    "y": 406,
+                    "labelX": 790,
+                    "labelY": 335,
+                    "width": 146,
+                    "direction": "Im Dorf am Roanoke",
+                    "next": "roanoke"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Bei Hägar am Roanoke",
+                    "text": "Rund fünfzig Blockhütten standen hier. Als Zahlungsmittel dienten alte Kreditkarten."
+                }
+            ]
+        },
+        "talkessel": {
+            "group": "Roanoke",
+            "name": "Talkessel",
+            "title": "Das Nebelreich",
+            "category": "Appalachen",
+            "zoom": 10,
+            "scale": 1,
+            "distance": "10 km",
+            "origin": [
+                71802,
+                101820
+            ],
+            "description": "In einem von Kraterwänden umschlossenen Talkessel liegt ein Sumpf. Seine grüne Nebelwand verbirgt die Insel der Armysten und den Zugang zu ihrem Bunker.",
+            "note": "MX 39 · Am Roanoke geht die Tundra in eine Landschaft aus Büschen über. In der Ferne leuchten die eisigen Kuppen des Gebirges.",
+            "url": "https://de.maddraxikon.com/index.php?title=Nebelreich&oldid=124958",
+            "next": "nebelreich",
+            "points": [],
+            "more": [
+                {
+                    "heading": "Die Insel im Nebel",
+                    "text": "Zwischen den Bäumen wachsen haushohe, innen hohle Pilze. Im Sumpf lauern Tenaaken. 2517 beschlossen die Armysten, die wenigen festen Zugänge zu zerstören."
+                }
+            ]
+        },
+        "nebelreich": {
+            "group": "Roanoke",
+            "name": "Nebelreich",
+            "title": "Die Insel im Nebel",
+            "category": "Sumpf",
+            "zoom": 11,
+            "scale": 1,
+            "distance": "5 km",
+            "origin": [
+                143944,
+                204269
+            ],
+            "description": "Zwischen den Bäumen wachsen haushohe, innen hohle Pilze. Im Sumpf lauern Tenaaken. 2517 beschlossen die Armysten, die wenigen festen Zugänge zu zerstören.",
+            "note": "MX 39 · Blaue und rote Dornbüsche wachsen auf einem Feld. Die roten Büsche verschießen giftige Dornen.",
+            "url": "https://de.maddraxikon.com/index.php?title=Nebelreich&oldid=124958",
+            "next": "armystan",
+            "points": [],
+            "more": [
+                {
+                    "heading": "Armystan",
+                    "text": "Am Waldrand verbirgt eine überwucherte Wand die Bohlentür. Der Bunker der Garnison von Fort Clark wurde zum Lebensraum der Armysten. Unter dem Computersaal liegt eine Grotte."
+                }
+            ]
+        },
+        "armystan": {
+            "group": "Roanoke",
+            "name": "Armystan",
+            "title": "Armystan",
+            "category": "Bunker",
+            "zoom": 12,
+            "scale": 1,
+            "distance": "2 km",
+            "origin": [
+                288563,
+                409073
+            ],
+            "description": "Am Waldrand verbirgt eine überwucherte Wand die Bohlentür. Der Bunker der Garnison von Fort Clark wurde zum Lebensraum der Armysten. Unter dem Computersaal liegt eine Grotte.",
+            "note": "MX 39 · 2517 lebten hier rund tausend Armysten. Ihre Herrscherin trug den erblichen Titel Kveenie.",
+            "url": "https://de.maddraxikon.com/index.php?title=Armystan&oldid=124959",
+            "next": "grotte",
+            "points": [
+                {
+                    "site": "einstieg",
+                    "x": 576,
+                    "y": 406,
+                    "labelX": 726,
+                    "labelY": 324,
+                    "width": 109,
+                    "direction": "Am Waldrand auf der Insel",
+                    "next": "grotte"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Unter dem Nebelreich",
+                    "text": "2517 lebten hier etwa tausend Armysten unter der Herrschaft der Kveenie."
+                }
+            ]
+        },
+        "fort-clark": {
+            "group": "Roanoke",
+            "name": "Fort Clark 2012",
+            "title": "Fort Clark",
+            "category": "Rückblick",
+            "year": "2012",
+            "zoom": 12,
+            "scale": 1,
+            "distance": "2 km",
+            "origin": [
+                288499,
+                408972
+            ],
+            "description": "Zu Fort Clark gehörte eine abgelegene Garnison mit acht Baracken, einem Offiziershaus und einem Bunker. 2012 erreichte Deborah Queen den Eingang. 2018 lagen die Ortsruinen unter Schnee.",
+            "note": "MX 39 · Auf dem Ortsschild standen 631 Einwohner. Nur etwa zwei Dutzend Soldaten erreichten den Bunker.",
+            "url": "https://de.maddraxikon.com/index.php?title=Fort_Clark&oldid=124960",
+            "next": "suedwesten",
+            "points": [
+                {
+                    "site": "garnison",
+                    "x": 640,
+                    "y": 507,
+                    "labelX": 752,
+                    "labelY": 566,
+                    "width": 200,
+                    "direction": "Südöstlich der Ortschaft Fort Clark",
+                    "next": "armystan"
+                },
+                {
+                    "site": "ort",
+                    "x": 509,
+                    "y": 366,
+                    "labelX": 244,
+                    "labelY": 270,
+                    "width": 119,
+                    "direction": "Nordwestlich der Garnison",
+                    "next": "talkessel"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Garnison und Bunker",
+                    "text": "Die Garnison bestand aus acht Baracken, einem Offiziershaus und dem Bunker. Killerautomaten sicherten den Zaun. Captain Deborah Queen erreichte den Eingang im Juni 2012."
+                },
+                {
+                    "heading": "Fort Clark",
+                    "text": "Das Schild am Ortseingang nannte 631 Einwohner. Die hungernde Bevölkerung hatte die Garnison bei Ankunft des Konvois bereits überrannt."
+                }
+            ]
+        },
+        "grotte": {
+            "group": "Roanoke",
+            "name": "Schnitt",
+            "title": "Unter dem Sumpf",
+            "category": "Bunkerschnitt",
+            "description": "Vom Saal mit den Großrechnern führt eine Luke hinab. In einem Korb am Flaschenzug gelangt man in die gut 30 Meter hohe Grotte. Wähle eine Ebene für mehr Details.",
+            "note": "MX 39 · Die Grotte gehörte einst zu einem Forschungslabor. Die genaue Lage der Räume zueinander ist schematisch.",
+            "url": "https://de.maddraxikon.com/index.php?title=Armystan&oldid=124959",
+            "next": "fort-clark",
+            "points": [
+                {
+                    "site": "insel-im-nebel",
+                    "number": "01",
+                    "direction": "An der Oberfläche über dem Bunker",
+                    "subtitle": "Hinter der grünen Wand lauern Tenaaken. Eine ein Meter breite Erdbrücke führte 2517 zur Insel mit ihren zehn Meter hohen, hohlen Pilzen.",
+                    "next": "nebelreich"
+                },
+                {
+                    "site": "bohlentuer",
+                    "number": "02",
+                    "direction": "Unter der Insel und oberhalb der Luke",
+                    "subtitle": "Die überwucherte Mauer ist etwa 200 m lang und einen Meter hoch. Hinter der Tür liegen auch der Rote Salon, Kerker und Schatzkammer.",
+                    "next": "armystan"
+                },
+                {
+                    "site": "luke",
+                    "number": "03",
+                    "direction": "Unter dem Rechnerraum und über der Grotte",
+                    "subtitle": "Nur Gorm und Jaams kannten 2517 die Steuerung der Anlage. Durch die Luke gelangte ein Korb am Flaschenzug in die Tiefe.",
+                    "next": "fort-clark"
+                },
+                {
+                    "site": "hoehle",
+                    "number": "04",
+                    "direction": "Tiefste Ebene unter dem Bunker",
+                    "subtitle": "Biisons grasen neben einem Fischteich. Licht fällt von der Decke. Matt vermutete, dass leuchtende Pilze die Ursache waren.",
+                    "next": "armystan"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Die erste Kveenie",
+                    "text": "Deborah Queen erreichte den Bunker im Juni 2012. Sie wurde die erste Kveenie der Armysten."
+                }
+            ],
+            "profile": true
+        },
+        "suedwesten": {
+            "group": "Beverley Creek",
+            "name": "Südwesten",
+            "title": "Das Land der Ballyhoo",
+            "category": "Südwesten",
+            "zoom": 9,
+            "scale": 1,
+            "distance": "25 km",
+            "origin": [
+                35072,
+                50639
+            ],
+            "description": "Die Ballyhoo verließen ihre Farmen und Siedlungen vor Jahrzehnten. Die von ihnen gezüchteten Monkees verwilderten. Heute leben sie unter anderem am Beverley Creek.",
+            "note": "MX 675 · Der Canyon liegt einige hundert Meilen von Waashton entfernt.",
+            "url": "https://de.maddraxikon.com/index.php?title=Ballyhoo&oldid=118712",
+            "next": "highway",
+            "points": [],
+            "more": [
+                {
+                    "heading": "Die nächste Siedlung",
+                    "text": "Rund 26 Kilometer trennen die Schlucht vom fast parallelen Highway. Hillside liegt 60 Kilometer südwestlich des Canyons. Dazwischen ziehen sich lange Bergrücken hin."
+                }
+            ]
+        },
+        "highway": {
+            "group": "Beverley Creek",
+            "name": "Highway",
+            "title": "Die nächste Siedlung",
+            "category": "Entfernungen",
+            "zoom": 10,
+            "scale": 1,
+            "distance": "10 km",
+            "origin": [
+                70826,
+                101643
+            ],
+            "description": "Rund 26 Kilometer trennen die Schlucht vom fast parallelen Highway. Hillside liegt 60 Kilometer südwestlich des Canyons. Dazwischen ziehen sich lange Bergrücken hin.",
+            "note": "MX 675 · Das Tal und die Lage des Highways bestimmen den Weg über den Pass.",
+            "url": "https://de.maddraxikon.com/index.php?title=Beverley_Creek&oldid=124981",
+            "next": "schlucht",
+            "points": [
+                {
+                    "site": "strasse",
+                    "x": 501,
+                    "y": 480,
+                    "labelX": 277,
+                    "labelY": 421,
+                    "width": 109,
+                    "direction": "Südwestlich des Canyons, nordöstlich von Hillside",
+                    "next": "hillside"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Highway",
+                    "text": "Rund 26 Kilometer trennen die Straße von der Schlucht. Die nächste Siedlung liegt noch weiter südwestlich."
+                }
+            ]
+        },
+        "schlucht": {
+            "group": "Beverley Creek",
+            "name": "Schlucht",
+            "title": "Über dem Canyon",
+            "category": "Schlucht",
+            "zoom": 11,
+            "scale": 1,
+            "distance": "5 km",
+            "origin": [
+                142356,
+                203526
+            ],
+            "description": "Ein holpriger Passweg windet sich an karstigen Hängen hinab. Im bewaldeten Tal wird der Bewuchs nach Süden lichter. Dort entspringt der Bach.",
+            "note": "MX 675 · Einige Meter fällt das Quellwasser in die Tiefe. Im Wald leben die Nachkommen der von den Ballyhoo gezüchteten Tiere.",
+            "url": "https://de.maddraxikon.com/index.php?title=Beverley_Creek&oldid=124981",
+            "next": "beverley-creek",
+            "points": [],
+            "more": [
+                {
+                    "heading": "Beverley Creek",
+                    "text": "Am südlichen Ende fällt das Quellwasser mehrere Meter über die Felskante. Hier stellte MAGMA 2555 zuerst Trevor Armistad und später Matt und Aruula eine Falle."
+                }
+            ]
+        },
+        "beverley-creek": {
+            "group": "Beverley Creek",
+            "name": "Beverley Creek",
+            "title": "Beverley Creek",
+            "category": "Schlüsselort",
+            "zoom": 12,
+            "scale": 1,
+            "distance": "2 km",
+            "origin": [
+                285288,
+                407459
+            ],
+            "description": "Am südlichen Ende fällt das Quellwasser mehrere Meter über die Felskante. Hier stellte MAGMA 2555 zuerst Trevor Armistad und später Matt und Aruula eine Falle.",
+            "note": "MX 675 · Ein Störsender schirmte die Schlucht ab. Caine setzte hier die Memory-Maschiin gegen Aruula und Matt ein.",
+            "url": "https://de.maddraxikon.com/index.php?title=Beverley_Creek&oldid=124981",
+            "next": "hillside",
+            "points": [
+                {
+                    "site": "pass",
+                    "x": 520,
+                    "y": 416,
+                    "labelX": 239,
+                    "labelY": 316,
+                    "width": 100,
+                    "direction": "Westlich der Schlucht und nordwestlich der Quelle",
+                    "next": "schlucht"
+                },
+                {
+                    "site": "quelle",
+                    "x": 560,
+                    "y": 480,
+                    "labelX": 744,
+                    "labelY": 578,
+                    "width": 218,
+                    "direction": "Am südlichen Ende des Canyons",
+                    "next": "hillside"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Monkees",
+                    "text": "Die Vorfahren der Monkees stammten von einer Farm der Ballyhoo. Nach dem Fortzug ihrer Züchter verwilderten die Tiere."
+                },
+                {
+                    "heading": "Canyon des Vergessens",
+                    "text": "Der Passweg führt zwischen karstigen Hängen hinab. Im bewaldeten Tal leben verwilderte Monkees."
+                },
+                {
+                    "heading": "Passweg",
+                    "text": "Der holprige Weg führt an karstigen Felswänden hinab in die bewaldete Schlucht."
+                },
+                {
+                    "heading": "Quelle und Wasserfall",
+                    "text": "Das Wasser des Beverley Creek stürzt hier mehrere Meter in die Tiefe. Nach Süden wird der Wald lichter."
+                }
+            ]
+        },
+        "hillside": {
+            "group": "Beverley Creek",
+            "name": "Hillside",
+            "title": "Hillside",
+            "category": "Kleinstadt",
+            "zoom": 12,
+            "scale": 1,
+            "distance": "2 km",
+            "origin": [
+                283639,
+                408530
+            ],
+            "description": "Die kleine Stadt ist die nächste Siedlung am Beverley Creek. Vom Canyon aus sind es rund 60 Kilometer nach Südwesten. Im Pentagon hielt man den Ort 2555 für ein Kaff.",
+            "note": "MX 675 · Die Straße zieht sich in einiger Entfernung fast parallel zur Schlucht hin.",
+            "url": "https://de.maddraxikon.com/index.php?title=Hillside&oldid=124982",
+            "next": "kueste",
+            "points": [],
+            "more": [
+                {
+                    "heading": "Südwestlich des Canyons",
+                    "text": "Die Ballyhoo haben ihre Farmen und Siedlungen in dieser Gegend vor Jahrzehnten verlassen."
+                }
+            ]
+        },
+        "kueste": {
+            "group": "Norfolk",
+            "name": "Küste",
+            "title": "Die Südküste",
+            "category": "Chesapeake bay",
+            "zoom": 10,
+            "scale": 1,
+            "distance": "10 km",
+            "origin": [
+                74936,
+                101765
+            ],
+            "description": "Wo der James River in die Bucht mündet, liegt die ehemalige Marinebasis. Weiter südlich trennt der Elizabeth River die verbliebenen Stadtteile von Norfolk und Portsmouth.",
+            "note": "MX 643, 648 · Felder der Farmer säumen den Stadtrand von Norfolk.",
+            "url": "https://de.maddraxikon.com/index.php?title=Norfolk_(Virginia)&oldid=124969",
+            "next": "ufer",
+            "points": [],
+            "more": [
+                {
+                    "heading": "Zwei Ufer",
+                    "text": "Norfolk am Ostufer war 2554 noch bewohnt. Auf der anderen Seite des Flusses landeten Matt und seine Begleiter auf dem Friedhof der Ruinenstadt Portsmouth."
+                }
+            ]
+        },
+        "ufer": {
+            "group": "Norfolk",
+            "name": "Zwei Ufer",
+            "title": "Zwei Ufer",
+            "category": "Elizabeth river",
+            "zoom": 11,
+            "scale": 1,
+            "distance": "5 km",
+            "origin": [
+                150521,
+                203827
+            ],
+            "description": "Norfolk am Ostufer war 2554 noch bewohnt. Auf der anderen Seite des Flusses landeten Matt und seine Begleiter auf dem Friedhof der Ruinenstadt Portsmouth.",
+            "note": "MX 643 · Die Stadt am Ostufer war der Ausgangspunkt für die Fahrt zur Marinebasis.",
+            "url": "https://de.maddraxikon.com/index.php?title=Portsmouth_(Virginia)&oldid=124970",
+            "next": "norfolk",
+            "points": [],
+            "more": [
+                {
+                    "heading": "Norfolk",
+                    "text": "Rankpflanzen überziehen die Gerippe der Hochhäuser. In anderen Straßen öffneten wieder Läden und Gaststätten. Nach der Räumungsanordnung von 2554 wagten sich kaum noch Menschen hinaus."
+                }
+            ]
+        },
+        "norfolk": {
+            "group": "Norfolk",
+            "name": "Norfolk",
+            "title": "Norfolk",
+            "category": "Stadt",
+            "zoom": 12,
+            "scale": 1,
+            "distance": "2 km",
+            "origin": [
+                301515,
+                408290
+            ],
+            "description": "Rankpflanzen überziehen die Gerippe der Hochhäuser. In anderen Straßen öffneten wieder Läden und Gaststätten. Nach der Räumungsanordnung von 2554 wagten sich kaum noch Menschen hinaus.",
+            "note": "MX 643, 648 · Wish You Were Beer, Gin Toxic und Booty Clapper zählten zu den Bars der Stadt. Susaan berichtete Matt von den Schüssen auf die Einwohner.",
+            "url": "https://de.maddraxikon.com/index.php?title=Norfolk_(Virginia)&oldid=124969",
+            "next": "kristian",
+            "points": [
+                {
+                    "site": "kirchen",
+                    "x": 608,
+                    "y": 197,
+                    "labelX": 733,
+                    "labelY": 152,
+                    "width": 173,
+                    "direction": "Nördlich der Innenstadt, zwischen Zentrum und Basis",
+                    "next": "kristian"
+                },
+                {
+                    "site": "strassen",
+                    "x": 576,
+                    "y": 406,
+                    "labelX": 744,
+                    "labelY": 466,
+                    "width": 109,
+                    "direction": "Am östlichen Flussufer",
+                    "next": "portsmouth"
+                },
+                {
+                    "site": "ruinen",
+                    "x": 540,
+                    "y": 459,
+                    "labelX": 300,
+                    "labelY": 578,
+                    "width": 119,
+                    "direction": "Südwestlich von Norfolk am anderen Ufer",
+                    "next": "portsmouth"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Glaube an Kristian",
+                    "text": "Das Viertel verdankt seinen Namen den vielen Kirchen. Besonders die achteckige Tubbernuckle zieht die Menschen an."
+                },
+                {
+                    "heading": "Zwischen Hafen und Kristian-Viertel",
+                    "text": "2554 fuhr Matt im Amphibienpanzer PROTO durch die Stadt. Susaan berichtete ihm von der Räumung."
+                }
+            ]
+        },
+        "kristian": {
+            "group": "Norfolk",
+            "name": "Kristian-Viertel",
+            "title": "Kristian-Viertel",
+            "category": "Stadtviertel",
+            "zoom": 12,
+            "scale": 1,
+            "distance": "2 km",
+            "origin": [
+                301545,
+                408075
+            ],
+            "description": "Drei Rev’rends bekehrten die Bevölkerung zum Glauben an Kristian. Vor den teils eingestürzten Kirchen herrschte reger Betrieb. An der achteckigen Tubbernuckle kamen die meisten Menschen zusammen.",
+            "note": "MX 643 · Vor der Tubbernuckle verkündete Corporal Upham die Räumungsanordnung.",
+            "url": "https://de.maddraxikon.com/index.php?title=Norfolk_(Virginia)&oldid=124969",
+            "next": "portsmouth",
+            "points": [
+                {
+                    "site": "tubbernuckle",
+                    "x": 578,
+                    "y": 412,
+                    "labelX": 786,
+                    "labelY": 496,
+                    "width": 137,
+                    "direction": "Südlich der Kathedrale",
+                    "next": "portsmouth"
+                },
+                {
+                    "site": "kathedrale",
+                    "x": 579,
+                    "y": 397,
+                    "labelX": 176,
+                    "labelY": 362,
+                    "width": 352,
+                    "direction": "Direkt nördlich der Tubbernuckle",
+                    "next": "norfolk"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Die Kirchen von Norfolk",
+                    "text": "Vor der Tubbernuckle verkündete Corporal Upham die Räumungsanordnung der Marinebasis."
+                },
+                {
+                    "heading": "Tubbernuckle",
+                    "text": "Vor der achteckigen Kirche versammelten sich die Menschen im Kristian-Viertel. Hier erschoss Corporal Upham einen Mann, der ihm widersprach."
+                },
+                {
+                    "heading": "Annunciation Greek Orthodox Cathedral",
+                    "text": "Die Kathedrale gehörte zu den vielen Kirchen, die hier schon vor der Kometenkatastrophe standen. Drei Rev’rends verbreiteten später den Glauben an Kristian."
+                }
+            ]
+        },
+        "portsmouth": {
+            "group": "Norfolk",
+            "name": "Portsmouth",
+            "title": "Portsmouth",
+            "category": "Ruinenstadt",
+            "zoom": 12,
+            "scale": 1,
+            "distance": "2 km",
+            "origin": [
+                301479,
+                408343
+            ],
+            "description": "Gras und Gestrüpp überwuchern die Grabsteine des Oak Grove Cemetery. Hier landete Matt mit einem Gleiter und drei Luftschiffen. Mit Isaac überquerte er im PROTO den Fluss.",
+            "note": "MX 643 · Bei der Landung 2554 wirkte die Gegend am Friedhof verlassen.",
+            "url": "https://de.maddraxikon.com/index.php?title=Portsmouth_(Virginia)&oldid=124970",
+            "next": "naval-station",
+            "points": [
+                {
+                    "site": "oak-grove",
+                    "x": 522,
+                    "y": 382,
+                    "labelX": 209,
+                    "labelY": 291,
+                    "width": 191,
+                    "direction": "Nordwestlich des Stadtpunkts, auf der westlichen Flussseite",
+                    "next": "norfolk"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Am Westufer des Elizabeth River",
+                    "text": "Der Stadtteil am Friedhof wirkte bei der Landung 2554 verlassen."
+                },
+                {
+                    "heading": "Oak Grove Cemetery",
+                    "text": "Hinter dem verrosteten Tor überwucherten Gebüsch und Gräser die Grabsteine. Matt brachte den Gleiter und die drei Luftschiffe außer Sichtweite der Basis zu Boden."
+                }
+            ]
+        },
+        "naval-station": {
+            "group": "Norfolk",
+            "name": "Stützpunkt",
+            "title": "Naval Station Norfolk",
+            "category": "Früherer stützpunkt",
+            "zoom": 12,
+            "scale": 1,
+            "distance": "2 km",
+            "origin": [
+                301463,
+                407928
+            ],
+            "description": "Vor dem Angriff auf das Pentagon ließ Matt die Basis räumen. Nach dem Fehlschlag bombardierte der Weltrat das Gelände. Die Sperrzone von 2554 ist nur im Rückblick zu sehen.",
+            "note": "MX 648, 649 · Die Basis lag direkt an der Küste. Von der einst riesigen Anlage ließ sich schon vor dem Angriff nur ein Teil nutzen.",
+            "url": "https://de.maddraxikon.com/index.php?title=Naval_Station_Norfolk&oldid=124968",
+            "next": "basis",
+            "points": [],
+            "more": [
+                {
+                    "heading": "Kommando",
+                    "text": "Die Besatzung verteidigte Norfolk unter anderem gegen eine Taratzenhorde. In Willis Manor diente ein Teil des Erdgeschosses als Kommandozentrale."
+                },
+                {
+                    "heading": "Die Marinebasis von 2554",
+                    "text": "Die damalige Besatzung von rund fünfzig Soldaten stand unter dem Kommando von Captain Robert Miller."
+                }
+            ]
+        },
+        "basis": {
+            "group": "Norfolk",
+            "name": "Basis 2554",
+            "title": "Die Basis",
+            "category": "Rückblick",
+            "year": "2554",
+            "zoom": 12,
+            "scale": 1,
+            "distance": "2 km",
+            "origin": [
+                301463,
+                407928
+            ],
+            "description": "Etwa fünfzig Soldaten waren hier stationiert. Die Befehle kamen aus Willis Manor. Nach Ankunft der Nosfera sollten die Bewohner Norfolks die Zone von drei Meilen räumen.",
+            "note": "MX 643 · Der markierte Radius entspricht drei Meilen oder 4,83 km. Die Standorte innerhalb der Basis sind schematisch.",
+            "url": "https://de.maddraxikon.com/index.php?title=Naval_Station_Norfolk&oldid=124968",
+            "next": "naval-station",
+            "points": [
+                {
+                    "site": "piers",
+                    "x": 504,
+                    "y": 395,
+                    "labelX": 163,
+                    "labelY": 301,
+                    "width": 209,
+                    "direction": "Am Westufer der Basis",
+                    "next": "naval-station"
+                },
+                {
+                    "site": "bunker-hill",
+                    "x": 540,
+                    "y": 398,
+                    "labelX": 206,
+                    "labelY": 402,
+                    "width": 114,
+                    "direction": "Östlich der Piers, westlich von Willis Manor",
+                    "next": "naval-station"
+                },
+                {
+                    "site": "gilbert",
+                    "x": 562,
+                    "y": 427,
+                    "labelX": 145,
+                    "labelY": 535,
+                    "width": 135,
+                    "direction": "Südlich von Bunker Hill",
+                    "next": "naval-station"
+                },
+                {
+                    "site": "willis",
+                    "x": 587,
+                    "y": 420,
+                    "labelX": 810,
+                    "labelY": 425,
+                    "width": 140,
+                    "direction": "Zwischen den Unterkünften und dem Tor",
+                    "next": "naval-station"
+                },
+                {
+                    "site": "tor",
+                    "x": 622,
+                    "y": 457,
+                    "labelX": 852,
+                    "labelY": 535,
+                    "width": 164,
+                    "direction": "Im Südosten der Basis",
+                    "next": "kristian"
+                },
+                {
+                    "site": "eiche",
+                    "x": 629,
+                    "y": 401,
+                    "labelX": 786,
+                    "labelY": 312,
+                    "width": 191,
+                    "direction": "Nordöstlich von Willis Manor",
+                    "next": "naval-station"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Piers am James River",
+                    "text": "An den Piers am James River lagen 2554 ein Flugzeugträger und ein Frachtschiff."
+                },
+                {
+                    "heading": "Bunker Hill",
+                    "text": "Auf dem weitläufigen Gelände standen so viele Räume leer, dass auch einfache Soldaten Einzelapartments bewohnten."
+                },
+                {
+                    "heading": "Gilbert Street",
+                    "text": "Die Offiziere der Marinebasis waren in der Gilbert Street untergebracht."
+                },
+                {
+                    "heading": "Willis Manor",
+                    "text": "Ein verglaster Gang verband zwei parallele Trakte. Von dem fünfstöckigen Südgebäude diente ein Teil des Erdgeschosses als Kommandostand. Der Nordtrakt war zur Hälfte eingestürzt."
+                },
+                {
+                    "heading": "Tor und Kapelle",
+                    "text": "Scheinwerfer sicherten den Zaun. Ein Codepanel öffnete das Haupttor. In der Nähe standen eine verfallene Kapelle und rostige Autos."
+                },
+                {
+                    "heading": "Eiche am Golfplatz",
+                    "text": "Auf dem früheren Golfplatz der Marinebasis stand eine uralte Eiche."
+                }
+            ],
+            "exclusionRadius": 158
+        },
+        "sumpf": {
+            "group": "Norfolk",
+            "name": "Sumpf",
+            "title": "Great Dismal Swamp",
+            "category": "Reservat",
+            "zoom": 12,
+            "scale": 1,
+            "distance": "2 km",
+            "origin": [
+                301080,
+                409038
+            ],
+            "description": "Zwischen Lake Drummond und Portsmouth wuchert dichter Dschungel. 2554 suchte Matt am See eine Landestelle. Das Ufer war zu unwegsam, also flog er weiter nach Nordosten.",
+            "note": "MX 643 · Der Landeplatz lag schließlich auf dem Oak Grove Cemetery in Portsmouth.",
+            "url": "https://de.maddraxikon.com/index.php?title=Great_Dismal_Swamp_National_Wildlife_Refuge&oldid=124971",
+            "next": "bucht",
+            "points": [
+                {
+                    "site": "see",
+                    "x": 508,
+                    "y": 590,
+                    "labelX": 686,
+                    "labelY": 667,
+                    "width": 146,
+                    "direction": "Südwestlich von Portsmouth im Reservat",
+                    "next": "portsmouth"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Dschungel am Lake Drummond",
+                    "text": "Schließlich landete die Gruppe auf dem Friedhof von Portsmouth."
+                },
+                {
+                    "heading": "Lake Drummond",
+                    "text": "Matt fand am See keinen geeigneten Landeplatz und flog nach Nordosten weiter."
+                }
+            ]
+        },
+        "bucht": {
+            "group": "Cape Henry",
+            "name": "Bucht",
+            "title": "Einfahrt zur Bucht",
+            "category": "Alanta-see",
+            "zoom": 10,
+            "scale": 1,
+            "distance": "10 km",
+            "origin": [
+                75086,
+                101569
+            ],
+            "description": "An der Südküste liegen Little Creek und das Kap mit seinen beiden Leuchttürmen. Die Bucht zieht sich rund 300 Kilometer nach Norden durch Meeraka.",
+            "note": "MX 336, 596 · Little Creek liegt am Wasser. Weiter östlich ist die Steilküste am Kap von wassergefüllten Löchern durchsetzt.",
+            "url": "https://de.maddraxikon.com/index.php?title=Chesapeake_Bay&oldid=125012",
+            "next": "einfahrt",
+            "points": [],
+            "more": [
+                {
+                    "heading": "Von Hampton zum Kap",
+                    "text": "Die Verbindung von Norfolk nach Hampton führt über Rip Raps Island. Östlich davon liegen der Stützpunkt Little Creek und die Station der Retrologen."
+                }
+            ]
+        },
+        "einfahrt": {
+            "group": "Cape Henry",
+            "name": "Einfahrt",
+            "title": "Von Hampton zum Kap",
+            "category": "Küste",
+            "zoom": 11,
+            "scale": 1,
+            "distance": "5 km",
+            "origin": [
+                150674,
+                203725
+            ],
+            "description": "Die Verbindung von Norfolk nach Hampton führt über Rip Raps Island. Östlich davon liegen der Stützpunkt Little Creek und die Station der Retrologen.",
+            "note": "MX 643 · Die Standorte an der Küste stammen aus den Berichten über Matt, Xij und Jacob Smythe.",
+            "url": "https://de.maddraxikon.com/index.php?title=Norfolk_(Virginia)&oldid=124969",
+            "next": "rip-raps",
+            "points": [],
+            "more": [
+                {
+                    "heading": "Rip Raps Island",
+                    "text": "Die Brücke führt von Norfolk über die Insel nach Hampton. Von hier aus öffnet sich die Bucht zum Ozean. Der Zustand der einzelnen Brückenabschnitte ist für 2556 offen."
+                }
+            ]
+        },
+        "rip-raps": {
+            "group": "Cape Henry",
+            "name": "Rip Raps",
+            "title": "Rip Raps Island",
+            "category": "Insel",
+            "zoom": 12,
+            "scale": 1,
+            "distance": "2 km",
+            "origin": [
+                301458,
+                407775
+            ],
+            "description": "Die Brücke führt von Norfolk über die Insel nach Hampton. Von hier aus öffnet sich die Bucht zum Ozean. Der Zustand der einzelnen Brückenabschnitte ist für 2556 offen.",
+            "note": "MX 643 · Die Insel ist ein Orientierungspunkt zwischen den beiden Ufern.",
+            "url": "https://de.maddraxikon.com/index.php?title=Norfolk_(Virginia)&oldid=124969",
+            "next": "little-creek",
+            "points": [
+                {
+                    "site": "hampton",
+                    "x": 457,
+                    "y": 267,
+                    "labelX": 176,
+                    "labelY": 235,
+                    "width": 109,
+                    "direction": "Nordwestlich von Rip Raps Island",
+                    "next": "einfahrt"
+                },
+                {
+                    "site": "insel",
+                    "x": 587,
+                    "y": 411,
+                    "labelX": 712,
+                    "labelY": 524,
+                    "width": 153,
+                    "direction": "Zwischen Hampton und der Marinebasis",
+                    "next": "naval-station"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Die Verbindung nach Hampton",
+                    "text": "Der Übergang gehört zu den Orientierungspunkten aus MX 643."
+                },
+                {
+                    "heading": "Hampton",
+                    "text": "Eine Brücke verband Norfolk über Rip Raps Island mit Hampton. Die Erwähnung der Stadt gibt keine Auskunft über ihre Einwohner im Jahr 2556."
+                }
+            ]
+        },
+        "little-creek": {
+            "group": "Cape Henry",
+            "name": "Little Creek",
+            "title": "Little Creek",
+            "category": "Aussenposten",
+            "zoom": 12,
+            "scale": 1,
+            "distance": "2 km",
+            "origin": [
+                301890,
+                408029
+            ],
+            "description": "2528 suchten Matt und Xij hier Schutz vor einem Sturm. Die Hydriten entführten beide nach Hykton. Die Funkzentrale meldete den Vorfall nach Waashton.",
+            "note": "MX 336 · Auf dem Stützpunkt standen noch Baracken, ein Offiziershaus, eine Kantine, Garagen und Lagerhallen.",
+            "url": "https://de.maddraxikon.com/index.php?title=Naval_Amphibious_Base_Little_Creek&oldid=124957",
+            "next": "cape-henry",
+            "points": [],
+            "more": [
+                {
+                    "heading": "An der Einfahrt zur Bucht",
+                    "text": "Zur Basis gehörten eine Kantine, Garagen, Lagerhallen, ein Offiziershaus und etwa ein Dutzend Baracken."
+                }
+            ]
+        },
+        "cape-henry": {
+            "group": "Cape Henry",
+            "name": "Cape Henry",
+            "title": "Cape Henry Lighthouse",
+            "category": "Retrologenstation",
+            "zoom": 12,
+            "scale": 1,
+            "distance": "2 km",
+            "origin": [
+                302323,
+                408003
+            ],
+            "description": "Ein Leuchtturm ist verfallen, der zweite blieb teilweise intakt. Solarmodule versorgen die Station. Im Fels neben den Türmen liegen ein Bunker, ein Keller und ein Labor.",
+            "note": "MX 596 · Curious Cat, Jingla und Mooty wollten einen der Türme als Satellitenstation nutzen. Smythe fand seinen roten Diamanten in einem Wasserloch wieder.",
+            "url": "https://de.maddraxikon.com/index.php?title=Cape_Henry_Lighthouse&oldid=124972",
+            "next": "williamsburg",
+            "points": [
+                {
+                    "site": "kleine-stadt",
+                    "x": 526,
+                    "y": 592,
+                    "labelX": 242,
+                    "labelY": 687,
+                    "width": 151,
+                    "direction": "Südsüdwestlich der Leuchttürme",
+                    "next": "cape-henry"
+                },
+                {
+                    "site": "tuerme",
+                    "x": 576,
+                    "y": 406,
+                    "labelX": 766,
+                    "labelY": 302,
+                    "width": 218,
+                    "direction": "Nördlich der kleinen Stadt auf der Steilküste",
+                    "next": "einfahrt"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Die Station",
+                    "text": "Im Bunker reichen die Räume tief in den Fels. Ein Zahlencode sichert die Tür zum Labor. Curious Cat und Mooty verhörten Jacob Smythe im Keller."
+                },
+                {
+                    "heading": "Die beiden Leuchttürme",
+                    "text": "2551 lebten Curious Cat, Jingla und Mooty an der Steilküste. Sie wollten einen Turm als Satellitenstation nutzen."
+                }
+            ]
+        },
+        "williamsburg": {
+            "group": "Cape Henry",
+            "name": "Williamsburg",
+            "title": "Williamsburg",
+            "category": "Überflug",
+            "zoom": 12,
+            "scale": 1,
+            "distance": "2 km",
+            "origin": [
+                300278,
+                406745
+            ],
+            "description": "Auf dem Anflug zur Marinebasis überflog Matt 2554 mit einem Gleiter und drei Luftschiffen Williamsburg und den James River. Der Überflug belegt keine heutige Besiedlung.",
+            "note": "MX 643 · Die Ansicht zeigt die Ortslage ohne Siedlungsmarker.",
+            "url": "https://de.maddraxikon.com/index.php?title=Virginia&oldid=124955",
+            "next": "franklin",
+            "points": [],
+            "more": [
+                {
+                    "heading": "Franklin",
+                    "text": "Matt flog in einem weiten Bogen an der Basis vorbei. Zu den Orientierungspunkten gehörte Franklin. Der See und das verwilderte Reservat lagen auf dem weiteren Weg nach Portsmouth."
+                }
+            ]
+        },
+        "franklin": {
+            "group": "Cape Henry",
+            "name": "Franklin",
+            "title": "Franklin",
+            "category": "Überflug",
+            "zoom": 12,
+            "scale": 1,
+            "distance": "2 km",
+            "origin": [
+                299658,
+                408910
+            ],
+            "description": "Matt flog in einem weiten Bogen an der Basis vorbei. Zu den Orientierungspunkten gehörte Franklin. Der See und das verwilderte Reservat lagen auf dem weiteren Weg nach Portsmouth.",
+            "note": "MX 643 · Das Ziel war ein Landeplatz außer Sichtweite der Basis.",
+            "url": "https://de.maddraxikon.com/index.php?title=Die_Basis&oldid=112069",
+            "next": "uebersicht",
+            "points": [],
+            "more": [
+                {
+                    "heading": "Virginia",
+                    "text": "Vom Kamm der Appalachen bis zur Chesapeake Bay liegen Wald, Äcker und weite Sümpfe. Reemont und Norfolk sind die ersten Orientierungspunkte."
+                }
+            ]
+        }
+    },
+    "sites": {
+        "pettigrew": {
+            "name": "Pettigrews Bunker",
+            "kind": "bunker",
+            "title": "Nordwestlich von Lynchburg",
+            "description": "Für einen symbolischen Dollar kaufte J. M. Pettigrew der Regierung den Bunker ab. Von hier aus brach seine Sekte nach Washington auf. Der letzte Bericht stammt von 2022.",
+            "note": "Nordwestlich der Stadt auf einem Hang.",
+            "url": "https://de.maddraxikon.com/index.php?title=Lynchburg_(Virginia)&oldid=124785"
+        },
+        "gasthaus": {
+            "name": "District Visa",
+            "kind": "town",
+            "title": "Hägars Gasthaus",
+            "description": "Hier bot Hägar Matt und Aruula ein Zimmer für die Nacht, Essen und Umhänge im Tausch gegen ein Deer an. Er riet ihnen, mit Orville zu reisen.",
+            "note": "Im Dorf am Roanoke.",
+            "url": "https://de.maddraxikon.com/index.php?title=H%C3%A4gar&oldid=110864"
+        },
+        "einstieg": {
+            "name": "Armystan",
+            "kind": "bunker",
+            "title": "Die Bohlentür",
+            "description": "Eine überwucherte Wand am Waldrand verbirgt den Zugang. Wähle den Bunkerschnitt, um von der Insel bis zur Grotte zu gelangen.",
+            "note": "Am Waldrand auf der Insel.",
+            "url": "https://de.maddraxikon.com/index.php?title=Armystan&oldid=124959"
+        },
+        "garnison": {
+            "name": "Garnison und Bunker",
+            "kind": "bunker",
+            "title": "Unter der Garnison",
+            "description": "Die Garnison bestand aus acht Baracken, einem Offiziershaus und dem Bunker. Killerautomaten sicherten den Zaun. Captain Deborah Queen erreichte den Eingang im Juni 2012.",
+            "note": "Südöstlich der Ortschaft Fort Clark.",
+            "url": "https://de.maddraxikon.com/index.php?title=Armystan&oldid=124959"
+        },
+        "ort": {
+            "name": "Fort Clark",
+            "kind": "old",
+            "title": "Die frühere Ortschaft",
+            "description": "Das Schild am Ortseingang nannte 631 Einwohner. Die hungernde Bevölkerung hatte die Garnison bei Ankunft des Konvois bereits überrannt.",
+            "note": "Nordwestlich der Garnison.",
+            "url": "https://de.maddraxikon.com/index.php?title=Fort_Clark&oldid=124960"
+        },
+        "strasse": {
+            "name": "Highway",
+            "kind": "other",
+            "title": "Parallel zum Tal",
+            "description": "Rund 26 Kilometer trennen die Straße von der Schlucht. Die nächste Siedlung liegt noch weiter südwestlich.",
+            "note": "Südwestlich des Canyons, nordöstlich von Hillside.",
+            "url": "https://de.maddraxikon.com/index.php?title=Beverley_Creek&oldid=124981"
+        },
+        "pass": {
+            "name": "Passweg",
+            "kind": "park",
+            "title": "Abstieg in den Canyon",
+            "description": "Der holprige Weg führt an karstigen Felswänden hinab in die bewaldete Schlucht.",
+            "note": "Westlich der Schlucht und nordwestlich der Quelle.",
+            "url": "https://de.maddraxikon.com/index.php?title=Beverley_Creek&oldid=124981"
+        },
+        "quelle": {
+            "name": "Quelle und Wasserfall",
+            "kind": "port",
+            "title": "Am südlichen Talende",
+            "description": "Das Wasser des Beverley Creek stürzt hier mehrere Meter in die Tiefe. Nach Süden wird der Wald lichter.",
+            "note": "Am südlichen Ende des Canyons.",
+            "url": "https://de.maddraxikon.com/index.php?title=Beverley_Creek&oldid=124981"
+        },
+        "kirchen": {
+            "name": "Kristian-Viertel",
+            "kind": "town",
+            "title": "Die Kirchen von Norfolk",
+            "description": "Drei Rev’rends bekehrten die Bevölkerung zum Glauben an Kristian. Vor den teils eingestürzten Kirchen herrschte reger Betrieb. An der achteckigen Tubbernuckle kamen die meisten Menschen zusammen.",
+            "note": "Nördlich der Innenstadt, zwischen Zentrum und Basis.",
+            "url": "https://de.maddraxikon.com/index.php?title=Norfolk_(Virginia)&oldid=124969"
+        },
+        "strassen": {
+            "name": "Norfolk",
+            "kind": "town",
+            "title": "Zwischen Hafen und Kristian-Viertel",
+            "description": "Rankpflanzen überziehen die Gerippe der Hochhäuser. In anderen Straßen öffneten wieder Läden und Gaststätten. Nach der Räumungsanordnung von 2554 wagten sich kaum noch Menschen hinaus.",
+            "note": "Am östlichen Flussufer.",
+            "url": "https://de.maddraxikon.com/index.php?title=Norfolk_(Virginia)&oldid=124969"
+        },
+        "ruinen": {
+            "name": "Portsmouth",
+            "kind": "ruin",
+            "title": "Am Westufer des Elizabeth River",
+            "description": "Gras und Gestrüpp überwuchern die Grabsteine des Oak Grove Cemetery. Hier landete Matt mit einem Gleiter und drei Luftschiffen. Mit Isaac überquerte er im PROTO den Fluss.",
+            "note": "Südwestlich von Norfolk am anderen Ufer.",
+            "url": "https://de.maddraxikon.com/index.php?title=Portsmouth_(Virginia)&oldid=124970"
+        },
+        "tubbernuckle": {
+            "name": "Tubbernuckle",
+            "kind": "ruin",
+            "title": "Tabernacle Church of Norfolk",
+            "description": "Vor der achteckigen Kirche versammelten sich die Menschen im Kristian-Viertel. Hier erschoss Corporal Upham einen Mann, der ihm widersprach.",
+            "note": "Südlich der Kathedrale.",
+            "url": "https://de.maddraxikon.com/index.php?title=Norfolk_(Virginia)&oldid=124969"
+        },
+        "kathedrale": {
+            "name": "Annunciation Greek Orthodox Cathedral",
+            "kind": "ruin",
+            "title": "Die griechisch-orthodoxe Kathedrale",
+            "description": "Die Kathedrale gehörte zu den vielen Kirchen, die hier schon vor der Kometenkatastrophe standen. Drei Rev’rends verbreiteten später den Glauben an Kristian.",
+            "note": "Direkt nördlich der Tubbernuckle.",
+            "url": "https://de.maddraxikon.com/index.php?title=Norfolk_(Virginia)&oldid=124969"
+        },
+        "oak-grove": {
+            "name": "Oak Grove Cemetery",
+            "kind": "old",
+            "title": "Landeplatz im hohen Gras",
+            "description": "Hinter dem verrosteten Tor überwucherten Gebüsch und Gräser die Grabsteine. Matt brachte den Gleiter und die drei Luftschiffe außer Sichtweite der Basis zu Boden.",
+            "note": "Nordwestlich des Stadtpunkts, auf der westlichen Flussseite.",
+            "url": "https://de.maddraxikon.com/index.php?title=Portsmouth_(Virginia)&oldid=124970"
+        },
+        "piers": {
+            "name": "Piers am James River",
+            "kind": "port",
+            "title": "Zwei Schiffe am Kai",
+            "description": "An den Piers am James River lagen 2554 ein Flugzeugträger und ein Frachtschiff.",
+            "note": "Am Westufer der Basis.",
+            "url": "https://de.maddraxikon.com/index.php?title=Naval_Station_Norfolk&oldid=124968"
+        },
+        "bunker-hill": {
+            "name": "Bunker Hill",
+            "kind": "town",
+            "title": "Unterkünfte der Mannschaft",
+            "description": "Auf dem weitläufigen Gelände standen so viele Räume leer, dass auch einfache Soldaten Einzelapartments bewohnten.",
+            "note": "Östlich der Piers, westlich von Willis Manor.",
+            "url": "https://de.maddraxikon.com/index.php?title=Naval_Station_Norfolk&oldid=124968"
+        },
+        "gilbert": {
+            "name": "Gilbert Street",
+            "kind": "town",
+            "title": "Quartiere der Offiziere",
+            "description": "Die Offiziere der Marinebasis waren in der Gilbert Street untergebracht.",
+            "note": "Südlich von Bunker Hill.",
+            "url": "https://de.maddraxikon.com/index.php?title=Naval_Station_Norfolk&oldid=124968"
+        },
+        "willis": {
+            "name": "Willis Manor",
+            "kind": "other",
+            "title": "Die Kommandozentrale",
+            "description": "Ein verglaster Gang verband zwei parallele Trakte. Von dem fünfstöckigen Südgebäude diente ein Teil des Erdgeschosses als Kommandostand. Der Nordtrakt war zur Hälfte eingestürzt.",
+            "note": "Zwischen den Unterkünften und dem Tor.",
+            "url": "https://de.maddraxikon.com/index.php?title=Naval_Station_Norfolk&oldid=124968"
+        },
+        "tor": {
+            "name": "Tor und Kapelle",
+            "kind": "other",
+            "title": "Hinter dem Zaun",
+            "description": "Scheinwerfer sicherten den Zaun. Ein Codepanel öffnete das Haupttor. In der Nähe standen eine verfallene Kapelle und rostige Autos.",
+            "note": "Im Südosten der Basis.",
+            "url": "https://de.maddraxikon.com/index.php?title=Naval_Station_Norfolk&oldid=124968"
+        },
+        "eiche": {
+            "name": "Eiche am Golfplatz",
+            "kind": "park",
+            "title": "Der ehemalige Golfplatz",
+            "description": "Auf dem früheren Golfplatz der Marinebasis stand eine uralte Eiche.",
+            "note": "Nordöstlich von Willis Manor.",
+            "url": "https://de.maddraxikon.com/index.php?title=Naval_Station_Norfolk&oldid=124968"
+        },
+        "see": {
+            "name": "Lake Drummond",
+            "kind": "port",
+            "title": "Zwischen See und Küste",
+            "description": "Matt fand am See keinen geeigneten Landeplatz und flog nach Nordosten weiter.",
+            "note": "Südwestlich von Portsmouth im Reservat.",
+            "url": "https://de.maddraxikon.com/index.php?title=Great_Dismal_Swamp_National_Wildlife_Refuge&oldid=124971"
+        },
+        "hampton": {
+            "name": "Hampton",
+            "kind": "town",
+            "title": "Am anderen Ufer",
+            "description": "Eine Brücke verband Norfolk über Rip Raps Island mit Hampton. Die Erwähnung der Stadt gibt keine Auskunft über ihre Einwohner im Jahr 2556.",
+            "note": "Nordwestlich von Rip Raps Island.",
+            "url": "https://de.maddraxikon.com/index.php?title=Norfolk_(Virginia)&oldid=124969"
+        },
+        "insel": {
+            "name": "Rip Raps Island",
+            "kind": "port",
+            "title": "Die Verbindung nach Hampton",
+            "description": "Die Brücke führt von Norfolk über die Insel nach Hampton. Von hier aus öffnet sich die Bucht zum Ozean. Der Zustand der einzelnen Brückenabschnitte ist für 2556 offen.",
+            "note": "Zwischen Hampton und der Marinebasis.",
+            "url": "https://de.maddraxikon.com/index.php?title=Norfolk_(Virginia)&oldid=124969"
+        },
+        "kleine-stadt": {
+            "name": "Kleine Stadt",
+            "kind": "town",
+            "title": "Südlich des Kaps",
+            "description": "Hier erfuhr Jacob Smythe 2551 von den Retrologen an den Leuchttürmen. Er war mit einem Gleiter über die Alanta-See gekommen und suchte eine Möglichkeit, seinen roten Diamanten aufzuladen.",
+            "note": "Südsüdwestlich der Leuchttürme.",
+            "url": "https://de.maddraxikon.com/index.php?title=Cape_Henry_Lighthouse&oldid=124972"
+        },
+        "tuerme": {
+            "name": "Cape Henry Lighthouse",
+            "kind": "other",
+            "title": "Die beiden Leuchttürme",
+            "description": "Ein Leuchtturm ist verfallen, der zweite blieb teilweise intakt. Solarmodule versorgen die Station. Im Fels neben den Türmen liegen ein Bunker, ein Keller und ein Labor.",
+            "note": "Nördlich der kleinen Stadt auf der Steilküste.",
+            "url": "https://de.maddraxikon.com/index.php?title=Cape_Henry_Lighthouse&oldid=124972"
+        },
+        "insel-im-nebel": {
+            "name": "Sumpfinsel",
+            "kind": "bunker",
+            "title": "Sumpfinsel",
+            "description": "Die hohlen Pilze boten Schlafplätze und lieferten Nahrung. Die Armysten beschlossen 2517, die wenigen festen Zugänge zu zerstören.",
+            "note": "An der Oberfläche über dem Bunker.",
+            "url": "https://de.maddraxikon.com/index.php?title=Nebelreich&oldid=124958"
+        },
+        "bohlentuer": {
+            "name": "Bohlentür",
+            "kind": "bunker",
+            "title": "Bohlentür",
+            "description": "Am Waldrand verbirgt eine massive Bohlentür den Eingang. Dahinter liegt auch ein holzgetäfelter Saal.",
+            "note": "Unter der Insel und oberhalb der Luke.",
+            "url": "https://de.maddraxikon.com/index.php?title=Armystan&oldid=124959"
+        },
+        "luke": {
+            "name": "Luke im Computersaal",
+            "kind": "bunker",
+            "title": "Luke im Computersaal",
+            "description": "Im Saal mit den alten Großrechnern verbirgt sich der Zugang zur Grotte. Der Flaschenzug verbindet beide Ebenen.",
+            "note": "Unter dem Rechnerraum und über der Grotte.",
+            "url": "https://de.maddraxikon.com/index.php?title=Armystan&oldid=124959"
+        },
+        "hoehle": {
+            "name": "Grotte",
+            "kind": "bunker",
+            "title": "Grotte",
+            "description": "Die unterirdische Halle ist gut dreißig Meter hoch. Auf dem Boden wachsen Gras, Büsche und Bäume. Der Mutterboden wurde genetisch behandelt.",
+            "note": "Tiefste Ebene unter dem Bunker.",
+            "url": "https://de.maddraxikon.com/index.php?title=Armystan&oldid=124959"
+        }
+    }
+}

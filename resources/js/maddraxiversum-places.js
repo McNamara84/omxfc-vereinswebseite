@@ -307,7 +307,7 @@ export function mountMapPlaces(root, map, cityToggle, signal, fog = true, atlas)
             }
             const anchors = fog ? layout.fogAnchors : layout.anchors;
             entries.push({
-                kind: 'place', name: place.name, type: place.symbol ?? place.type, lat: position.lat, lon: position.lng, ...layout,
+                kind: 'place', name: place.mapName ?? place.name, type: place.symbol ?? place.type, lat: position.lat, lon: position.lng, ...layout,
                 anchors, open: () => open(place),
             });
         }

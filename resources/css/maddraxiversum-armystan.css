@@ -1,0 +1,79 @@
+/* Wie im Ortsplan liegen die vier Ziele auf demselben Schnitt und in der Legende. */
+.armystan .toris-layers { grid-template-columns: 493fr 548fr; gap: 2.4%; }
+.armystan .toris-section {
+    aspect-ratio: 493/524;
+    border-radius: 14px;
+    background:
+        repeating-linear-gradient(transparent 0 4cqw, #ead1a522 4cqw 4.4cqw),
+        linear-gradient(#456745 25.6%, #876342 25.6% 54.6%, #644b3c 54.6%);
+    overflow: hidden;
+    font: 600 3.25cqw/1.3 Figtree, sans-serif;
+}
+.armystan [data-plan-surface] { width: 100%; height: 22.5%; object-fit: cover; }
+.armystan-rooms, .armystan-cavern {
+    background: #122932;
+    border: 0.4cqw solid #e2c498;
+    display: flex;
+    font-size: 3.25cqw;
+}
+.armystan-rooms { inset: 32% 21% 56% 15%; border-radius: 4px; }
+.armystan-rooms::before {
+    content: "";
+    position: absolute;
+    bottom: 100%;
+    left: 2%;
+    width: 8%;
+    height: 83%;
+    background: linear-gradient(90deg, #472c21 30%, #eac796 30% 70%, #472c21 70%);
+}
+.armystan-rooms span { flex: 1; align-content: center; text-align: center; }
+.armystan-rooms span + span { border-left: 0.4cqw solid #e2c498; }
+.armystan-shaft {
+    inset: 44% 43.5% 34% 49%;
+    background: #122a32;
+    border-top: 1.5cqw solid var(--gold);
+}
+.armystan-shaft::before {
+    content: "";
+    position: absolute;
+    inset: 0 47% -22%;
+    background: var(--gold);
+}
+.armystan-shaft::after {
+    content: "";
+    position: absolute;
+    inset: 120% 22% -32%;
+    background: var(--gold);
+    border-radius: 0.6cqw;
+}
+.armystan-shaft span { position: absolute; left: 130%; top: 28%; font: 500 2.65cqw monospace; }
+.armystan-cavern {
+    inset: 64% 11% 11% 10%;
+    border-radius: 11cqw;
+    overflow: hidden;
+    align-items: end;
+    background: linear-gradient(#c9f0be 5%, #122932 5% 81%, transparent 81%),
+                linear-gradient(90deg, #759754 55%, #418c9d 55%);
+}
+.armystan-cavern span:first-child {
+    position: absolute;
+    inset: 13% auto 13% 8%;
+    border-left: 0.4cqw solid var(--gold);
+    color: var(--gold);
+    padding: 3% 4%;
+    font: 500 3cqw monospace;
+}
+.armystan-cavern span + span { flex: 1; padding-bottom: 7%; text-align: center; }
+.armystan .toris-number { left: 92%; width: max(26px, 8cqw); }
+.armystan .toris-number:nth-of-type(1) { top: 13%; }
+.armystan .toris-number:nth-of-type(2) { top: 38%; }
+.armystan .toris-number:nth-of-type(3) { top: 54%; }
+.armystan .toris-number:nth-of-type(4) { top: 76%; }
+.armystan .toris-key { gap: 1cqw; }
+.armystan .toris-key button { border-radius: 10px; grid-template-columns: 36px auto; }
+.armystan :is(.toris-number, .toris-key span) { color: var(--ink); background: var(--gold); }
+.armystan button[aria-pressed=true] { outline: 3px solid #fff9ec; outline-offset: -3px; }
+.city-plan-unlabelled .armystan .toris-section span { visibility: hidden; }
+@container (max-width: 720px) {
+    .armystan .toris-layers { grid-template-columns: 1fr; gap: 12px; }
+}

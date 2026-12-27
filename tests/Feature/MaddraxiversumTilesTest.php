@@ -56,7 +56,7 @@ test('each detail catalogue covers every zoom through 12 and references private 
             $this->assertSame([1024, 1024, IMAGETYPE_WEBP], array_slice(getimagesize($path), 0, 3), $path);
         }
     }
-})->with(['ittalya', 'suizza', 'doyzland', 'beljeq', 'fraace', 'britana', 'alanta', 'sveedi', 'thul-izela', 'new-york', 'new-jersey', 'sylvaania', 'district-of-columbia', 'maryland', 'floydaa', 'nordmeer', 'pazifa', 'midaa', 'randmeere']);
+})->with(['ittalya', 'suizza', 'doyzland', 'beljeq', 'fraace', 'britana', 'alanta', 'sveedi', 'thul-izela', 'new-york', 'new-jersey', 'sylvaania', 'district-of-columbia', 'maryland', 'floydaa', 'virginia', 'nordmeer', 'pazifa', 'midaa', 'randmeere']);
 
 test('low zoom tiles reuse the rendered PNG only after authorization and for matching source, coordinates and fog', function (): void {
     $owner = $this->unlockedMapMember(['doyzland']);
@@ -181,6 +181,14 @@ test('all six detail levels return the right 256 pixel crop under the fog', func
         [7, 1, 35, 156, 193], [8, 141, 46, 131, 187], [9, 283, 93, 6, 118],
         [10, 565, 232, 235, 11], [11, 1195, 261, 138, 77], [12, 51, 1144, 130, 37],
         [12, 2263, 928, 172, 45], [12, 2264, 747, 48, 177], [12, 2391, 522, 20, 155],
+    ]],
+    'Virginia vom Shenandoah bis zur Chesapeake Bay' => ['virginia', [
+        [7, 36, 49, 118, 147], [8, 72, 97, 69, 254], [9, 142, 198, 78, 208],
+        [10, 279, 398, 42, 78], [11, 590, 798, 5, 59], [12, 1129, 1599, 114, 135],
+        [12, 1147, 1588, 136, 96], [12, 1146, 1587, 165, 224], [12, 1183, 1596, 1, 18],
+        [12, 1183, 1595, 51, 88], [12, 1180, 1595, 42, 167], [12, 1179, 1596, 230, 173],
+        [12, 1179, 1594, 220, 121], [12, 1181, 1595, 130, 115], [12, 1168, 1572, 146, 96],
+        [12, 1170, 1566, 63, 28], [12, 1178, 1598, 171, 134], [12, 1179, 1595, 215, 14],
     ]],
     'Floydaa, die beiden Küsten und der Ok’cho’bee-See' => ['floydaa', [
         [7, 35, 53, 67, 98], [8, 69, 105, 238, 91], [9, 138, 214, 185, 147],
@@ -499,8 +507,8 @@ test('the fog reveals the mapped regions and covers the surrounding map at every
         ['4/7/9', [], [], [[116, 199]]],
         ['5/7/13', [[210, 180]], [[16, 16]], []],
         ['6/16/27', [[0, 53]], [], []],
-        // Aoona, Sylvaania und Maryland sind frei. Virginia bleibt verdeckt.
-        ['6/18/24', [[193, 58], [209, 124], [16, 16], [16, 28], [111, 102]], [[16, 110]], []],
+        // Aoona, Sylvaania, Maryland und Virginia sind freigeschaltet.
+        ['6/18/24', [[193, 58], [209, 124], [16, 16], [16, 28], [111, 102], [16, 110]], [], []],
         // Beide Ausgänge der Meerenge von Paan’ma sind jetzt frei.
         ['6/17/30', [[194, 118], [16, 144]], [], []],
         ['6/23/32', [], [[16, 112]], [[129, 1]]],

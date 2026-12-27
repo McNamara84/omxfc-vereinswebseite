@@ -15,6 +15,8 @@
         <div class="city-plan-scroll">
             @if ($atlas === 'floydaa')
                 @include('maddraxiversum.toris-profile', ['profile' => $plan['sections']['seeschnitt']])
+            @elseif ($atlas === 'virginia')
+                @include('maddraxiversum.armystan-profile', ['profile' => $plan['sections']['grotte']])
             @endif
             <div class="city-plan-map place-marker place-z12 place-compact">
                 <img alt="" width="1152" height="812">

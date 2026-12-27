@@ -5,6 +5,7 @@ import journeys from '../../resources/maps/maddraxiversum/journeys.json';
 import places from '../../resources/maps/maddraxiversum/places.json';
 import maryland from '../../resources/maps/maddraxiversum/maryland.json';
 import floydaa from '../../resources/maps/maddraxiversum/floydaa.json';
+import virginia from '../../resources/maps/maddraxiversum/virginia.json';
 import waashton from '../../resources/maps/maddraxiversum/waashton.json';
 import cityPlanTemplate from '../../resources/views/maddraxiversum/city-plan.blade.php?raw';
 import { mountMapLabels } from '../../resources/js/maddraxiversum-labels';
@@ -350,7 +351,8 @@ it('replaces old wiki hits and remembers the selected place filters', () => {
     for (const hit of ['Waashton', 'Washington', 'Washington D.C.', 'Washington, D.C.', 'Pentagon-Bunker']) {
         expect(layer.replaces(hit)).toBe(true);
     }
-    expect(layer.replaces('Quantico')).toBe(false);
+    expect(layer.replaces('Quantico')).toBe(true);
+    expect(layer.replaces('Unbekannter Ort')).toBe(false);
     expect(pins()).toHaveLength(0);
     map.setView([44.8, 11], 8);
     expect(pin('Millan')).toBeTruthy();
@@ -849,11 +851,14 @@ function openCityPlan(name = 'Waashton', admin = true, fog = true) {
     const dialog = find('[data-city-plan]');
     const atlas = places.find(p => p.name === name).planAtlas ?? 'waashton';
     dialog.dataset.atlas = atlas;
-    dialog.dataset.cityPlan = JSON.stringify({ maryland, waashton, floydaa }[atlas]);
-    if (atlas === 'floydaa') {
+    const catalogue = { maryland, waashton, floydaa, virginia }[atlas];
+    dialog.dataset.cityPlan = JSON.stringify(catalogue);
+    const section = Object.values(catalogue.sections).find(entry => entry.profile);
+    if (section) {
         const profile = document.createElement('section');
         profile.dataset.planProfile = '';
-        for (const point of floydaa.sections.seeschnitt.points) {
+        if (atlas === 'virginia') profile.innerHTML = '<img data-plan-surface="armystan" alt="">';
+        for (const point of section.points) {
             const button = document.createElement('button');
             button.dataset.site = point.site;
             profile.append(button);
@@ -929,12 +934,42 @@ it('navigates the projected Waashton sites and mirrors the map controls in both 
 it.each(places.filter(place => place.cityPlan))('opens the local section for $name without admin controls', place => {
     const dialog = openCityPlan(place.name, false);
     const url = '/karte/ittalya/' + (place.planAtlas ?? 'waashton') + '/' + place.cityPlan + '?review=token';
-    expect(dialog.querySelector('img').getAttribute('src')).toBe(place.cityPlan === 'seeschnitt' ? null : url);
+    expect(dialog.querySelector('.city-plan-map img').getAttribute('src')).toBe(place.cityPlan === 'seeschnitt' ? null : url);
     expect(find('[data-site][aria-pressed="true"]')?.dataset.site).toBe(place.cityPlanSite);
     expect(find('[data-plan-fog]')).toBeNull();
     map.fire('journeyopen');
     expect(dialog.open).toBe(false);
     expect(card.hidden).toBe(true);
+});
+
+it('keeps the island in the Armystan profile protected and the three-mile perimeter in 2554', () => {
+    const dialog = openCityPlan('Armystan');
+    const surface = dialog.querySelector('[data-plan-surface]');
+    expect(surface.hasAttribute('src')).toBe(false);
+    find('[data-plan-next]').click();
+    expect(find('[data-plan-zoom]').textContent).toContain('Schnitt');
+    expect(surface.getAttribute('src')).toBe('/karte/ittalya/virginia/armystan?review=token');
+    for (const button of dialog.querySelectorAll('[data-plan-profile] button')) {
+        button.click();
+        expect(find('[data-plan-title]').textContent).toBe(virginia.sites[button.dataset.site].title);
+        expect(button.getAttribute('aria-pressed')).toBe('true');
+    }
+    find('[data-plan-fog]').click();
+    expect(surface.getAttribute('src')).toBe('/karte/welt/virginia/armystan');
+    surface.dispatchEvent(new Event('error'));
+    expect(find('[data-plan-error]').hidden).toBe(false);
+    find('[data-plan-error] button').click();
+    expect(find('[data-plan-error]').hidden).toBe(true);
+    find('[data-plan-groups] [data-section="kueste"]').click();
+    expect(find('[data-plan-profile]').hidden).toBe(true);
+    find('[data-plan-sections] [data-section="basis"]').click();
+    expect(find('[data-plan-year]').textContent).toBe('2554');
+    expect(find('circle.plan-exclusion').getAttribute('r')).toBe('158');
+    find('[data-site="willis"]').click();
+    expect(find('[data-plan-title]').textContent).toBe('Die Kommandozentrale');
+    find('[data-plan-next]').click();
+    expect(find('[data-plan-year]').textContent).toBe('2556');
+    expect(find('circle.plan-exclusion')).toBeNull();
 });
 
 it('disposes of the open city plan on navigation', () => {

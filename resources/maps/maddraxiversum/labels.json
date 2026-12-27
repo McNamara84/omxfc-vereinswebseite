@@ -335,6 +335,7 @@
         {"name": "Werchojansker Gebirge", "region": "world", "kind": "range", "lat": 65.55, "lon": 140.36, "width": 282, "size": 17, "spacing": 2.5, "angle": 22}
     ],
     "7": [
+        {"name": "Virginia", "region": "virginia", "kind": "region", "lat": 37.884, "lon": -78.95, "width": 96, "size": 16, "spacing": 1.5, "focus": {"lat": 37.548869, "lon": -77.447406, "zoom": 10}},
         {"name": "Floydaa", "region": "floydaa", "kind": "region", "lat": 29.03, "lon": -81.97, "width": 95, "size": 16, "spacing": 1.55, "focus": {"lat": 28.59, "lon": -80.8, "zoom": 10}},
         {"name": "Maryland", "region": "maryland", "kind": "region", "lat": 39.564, "lon": -77.18, "width": 84, "size": 15, "spacing": 1.5, "focus": {"lat": 39.28, "lon": -76.57, "zoom": 10}},
         {"name": "Nordpolarmeer", "region": "sea", "kind": "sea", "lat": 84.28, "lon": 7.5, "width": 180, "size": 24, "scene": {"title": "Nordpolarmeer", "body": "Auf der Weltkarte endet die Projektion bei 85,05° Nord. Die Polansicht zeigt auch das Meer jenseits dieser Grenze. Ihr Mittelpunkt ist der geografische Nordpol des bisherigen Gradnetzes.", "source": "MX 51", "url": "https://de.maddraxikon.com/index.php?title=Erde&oldid=124235", "polar": true}, "alternatives": [
@@ -480,6 +481,8 @@
         {"name": "Finnischer Meerbusen", "kind": "sea", "lat": 59.922, "lon": 26.059, "width": 181, "size": 19}
     ],
     "8": [
+        {"name": "Appalachen", "region": "virginia", "kind": "range", "lat": 37.233, "lon": -80.42, "width": 134, "size": 18, "spacing": 2, "angle": -18},
+        {"name": "Virginia", "region": "virginia", "kind": "region", "lat": 37.77, "lon": -78.67, "width": 117, "size": 19, "spacing": 1.5, "focus": {"lat": 37.548869, "lon": -77.447406, "zoom": 10}},
         {"name": "Floydaa", "region": "floydaa", "kind": "region", "lat": 28.67, "lon": -81.81, "width": 122, "size": 19, "spacing": 1.55, "focus": {"lat": 28.59, "lon": -80.8, "zoom": 10}},
         {"name": "Ok’cho’bee-See", "region": "floydaa", "kind": "sea", "lat": 27.23, "lon": -80.84, "width": 136, "size": 16, "focus": {"lat": 26.949452709, "lon": -80.78871563, "zoom": 12}},
         {"name": "Maryland", "region": "maryland", "kind": "region", "lat": 39.588, "lon": -77.421699, "width": 114, "size": 18, "spacing": 1.5, "focus": {"lat": 39.28, "lon": -76.57, "zoom": 10}},
@@ -648,6 +651,8 @@
         {"name": "Kuba", "region": "world", "kind": "island", "lat": 21.54319, "lon": -79.65751, "width": 60, "size": 23}
     ],
     "9": [
+        {"name": "Nebelreich", "region": "virginia", "kind": "island", "lat": 36.73, "lon": -80.73, "width": 112, "size": 18, "focus": {"lat": 36.63115, "lon": -80.732017, "zoom": 12}},
+        {"name": "Virginia", "region": "virginia", "kind": "region", "lat": 37.84, "lon": -78.66, "width": 140, "size": 21, "spacing": 1.5, "focus": {"lat": 37.548869, "lon": -77.447406, "zoom": 10}},
         {"name": "Floydaa", "region": "floydaa", "kind": "region", "lat": 28.88, "lon": -81.708, "width": 142, "size": 21, "spacing": 1.55, "focus": {"lat": 28.59, "lon": -80.8, "zoom": 10}},
         {"name": "Ok’cho’bee-See", "region": "floydaa", "kind": "sea", "lat": 27.033, "lon": -80.82, "width": 155, "size": 18, "focus": {"lat": 26.949452709, "lon": -80.78871563, "zoom": 12}},
         {"name": "Maryland", "region": "maryland", "kind": "region", "lat": 39.488, "lon": -77.121577, "width": 124, "size": 20, "spacing": 1.5, "focus": {"lat": 39.28, "lon": -76.57, "zoom": 10}},
@@ -680,7 +685,7 @@
         {"name": "Ashmore-Inseln", "region": "sea", "kind": "island", "lat": -12.232, "lon": 123.03, "width": 149, "size": 21, "focus": {"lat": -12.232, "lon": 123.03, "zoom": 12}},
         {"name": "Pinang", "region": "sea", "kind": "island", "lat": 5.369929, "lon": 100.19151099999999, "width": 76, "size": 20, "focus": {"lat": 5.397, "lon": 100.238, "zoom": 12}},
         {"name": "Alleghenys", "region": "sylvaania", "kind": "range", "lat": 40.418238, "lon": -79.038521, "width": 160, "size": 23, "spacing": 3, "angle": -53},
-        {"name": "Appalachen", "region": "sylvaania", "kind": "range", "lat": 40.893445, "lon": -76.696357, "width": 168, "size": 23, "spacing": 3, "angle": -27},
+        {"name": "Appalachen", "kind": "range", "lat": 40.893445, "lon": -76.696357, "width": 168, "size": 23, "spacing": 3, "angle": -27, "alternatives": [{"lat": 37.077, "lon": -82.239, "width": 147, "size": 20, "spacing": 2, "angle": -23, "focus": {"lat": 37.07463, "lon": -81.85638, "zoom": 12}}]},
         {"name": "New Jersey", "region": "new-jersey", "kind": "region", "lat": 40.735383, "lon": -74.690076, "width": 125, "size": 22, "spacing": 0.3, "alternatives": [
             {"lat": 39.814808, "lon": -74.949165}
         ]},
@@ -789,6 +794,12 @@
         {"name": "Männerinsel", "region": "sea", "kind": "island", "lat": 55.127, "lon": 14.95, "width": 138, "size": 23, "scene": {"title": "Die Insel der Lauscher", "body": "Zwischen Doyzland und den Dreizehn Inseln liegt die Männerinsel. Das Meer verschlang Teile von Gudhjem und etwa die Hälfte der Häuser von Rønne.", "source": "MX 656", "url": "https://de.maddraxikon.com/index.php?title=M%C3%A4nnerinsel&oldid=124354"}, "focus": {"lat": 55.102, "lon": 14.703, "zoom": 12}}
     ],
     "10": [
+        {"name": "Nebelreich", "region": "virginia", "kind": "island", "lat": 36.696, "lon": -80.732, "width": 112, "size": 18, "focus": {"lat": 36.63115, "lon": -80.732017, "zoom": 12}},
+        {"name": "Lake Drummond", "region": "virginia", "kind": "sea", "lat": 36.59, "lon": -76.458, "width": 151, "size": 20, "focus": {"lat": 36.59, "lon": -76.458, "zoom": 12}},
+        {"name": "Shenandoah River", "region": "virginia", "kind": "sea", "lat": 38.809, "lon": -78.362, "width": 166, "size": 19, "focus": {"lat": 38.8289, "lon": -78.3656, "zoom": 12}},
+        {"name": "Roanoke River", "region": "virginia", "kind": "sea", "lat": 37.258, "lon": -79.902, "width": 130, "size": 19, "focus": {"lat": 37.265, "lon": -79.9398, "zoom": 12}},
+        {"name": "James River", "region": "virginia", "kind": "sea", "lat": 37.561, "lon": -77.531, "width": 111, "size": 19, "focus": {"lat": 37.548869, "lon": -77.447406, "zoom": 12}},
+        {"name": "Potomac", "region": "virginia", "kind": "sea", "lat": 38.628, "lon": -77.205, "width": 82, "size": 20, "focus": {"lat": 38.522222, "lon": -77.293333, "zoom": 12}},
         {"name": "Ok’cho’bee-See", "region": "floydaa", "kind": "sea", "lat": 27.071, "lon": -80.826, "width": 163, "size": 19, "focus": {"lat": 26.949452709, "lon": -80.78871563, "zoom": 12}},
         {"name": "Dornenwall", "region": "floydaa", "kind": "island", "lat": 28.448, "lon": -81.085, "width": 118, "size": 18, "focus": {"lat": 28.65, "lon": -81.068, "zoom": 12}},
         {"name": "Kelpwald", "region": "floydaa", "kind": "island", "lat": 27.154, "lon": -80.037, "width": 98, "size": 18, "focus": {"lat": 27.154, "lon": -80.149, "zoom": 12}},
@@ -934,6 +945,11 @@
         {"name": "Eisiger Sund", "region": "sveedi", "kind": "sea", "lat": 56.0122401, "lon": 15.7151669, "width": 145, "size": 27}
     ],
     "11": [
+        {"name": "Nebelreich", "region": "virginia", "kind": "island", "lat": 36.667, "lon": -80.732, "width": 112, "size": 18, "focus": {"lat": 36.63115, "lon": -80.732017, "zoom": 12}},
+        {"name": "Lake Drummond", "region": "virginia", "kind": "sea", "lat": 36.59, "lon": -76.458, "width": 151, "size": 20, "focus": {"lat": 36.59, "lon": -76.458, "zoom": 12}},
+        {"name": "Shenandoah River", "region": "virginia", "kind": "sea", "lat": 38.809, "lon": -78.362, "width": 166, "size": 19, "focus": {"lat": 38.8289, "lon": -78.3656, "zoom": 12}},
+        {"name": "Roanoke River", "region": "virginia", "kind": "sea", "lat": 37.258, "lon": -79.902, "width": 130, "size": 19, "focus": {"lat": 37.265, "lon": -79.9398, "zoom": 12}},
+        {"name": "James River", "region": "virginia", "kind": "sea", "lat": 37.561, "lon": -77.531, "width": 111, "size": 19, "focus": {"lat": 37.548869, "lon": -77.447406, "zoom": 12}},
         {"name": "Ok’cho’bee-See", "region": "floydaa", "kind": "sea", "lat": 27.033, "lon": -80.798, "width": 175, "size": 21, "focus": {"lat": 26.949452709, "lon": -80.78871563, "zoom": 12}},
         {"name": "Dornenwall", "region": "floydaa", "kind": "island", "lat": 28.533, "lon": -81.065, "width": 118, "size": 18, "focus": {"lat": 28.65, "lon": -81.068, "zoom": 12}},
         {"name": "Kelpwald", "region": "floydaa", "kind": "island", "lat": 27.154, "lon": -80.105, "width": 98, "size": 18, "focus": {"lat": 27.154, "lon": -80.149, "zoom": 12}},
@@ -1065,6 +1081,12 @@
         {"name": "Marsh Island", "region": "world", "kind": "island", "lat": 29.58615, "lon": -91.82773, "width": 141, "size": 23}
     ],
     "12": [
+        {"name": "Elizabeth River", "region": "virginia", "kind": "sea", "lat": 36.8809, "lon": -76.314, "width": 141, "size": 20},
+        {"name": "Nebelreich", "region": "virginia", "kind": "island", "lat": 36.657, "lon": -80.732, "width": 112, "size": 18, "focus": {"lat": 36.63115, "lon": -80.732017, "zoom": 12}},
+        {"name": "Lake Drummond", "region": "virginia", "kind": "sea", "lat": 36.59, "lon": -76.458, "width": 151, "size": 20},
+        {"name": "Shenandoah River", "region": "virginia", "kind": "sea", "lat": 38.809, "lon": -78.362, "width": 166, "size": 19},
+        {"name": "Roanoke River", "region": "virginia", "kind": "sea", "lat": 37.258, "lon": -79.902, "width": 130, "size": 19},
+        {"name": "James River", "region": "virginia", "kind": "sea", "lat": 37.561, "lon": -77.531, "width": 111, "size": 19},
         {"name": "Ok’cho’bee-See", "region": "floydaa", "kind": "sea", "lat": 26.996, "lon": -80.8, "width": 184, "size": 22, "focus": {"lat": 26.949452709, "lon": -80.78871563, "zoom": 12}},
         {"name": "Dornenwall", "region": "floydaa", "kind": "island", "lat": 28.65, "lon": -81.068, "width": 118, "size": 18, "focus": {"lat": 28.65, "lon": -81.068, "zoom": 12}},
         {"name": "Kelpwald", "region": "floydaa", "kind": "island", "lat": 27.154, "lon": -80.13, "width": 98, "size": 18, "focus": {"lat": 27.154, "lon": -80.149, "zoom": 12}},

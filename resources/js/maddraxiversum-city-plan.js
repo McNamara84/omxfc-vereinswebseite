@@ -1,5 +1,6 @@
 import '../css/maddraxiversum-city-plan.css';
 import '../css/maddraxiversum-toris.css';
+import '../css/maddraxiversum-armystan.css';
 
 const kinds = {
     town: 'Stadtviertel', other: 'Schauplatz', ruin: 'Ruine', old: 'Früherer Ort',
@@ -56,7 +57,8 @@ export function mountCityPlan(dialog, labelsToggle, fogToggle, signal) {
     const views = find('[data-plan-sections]');
     const points = find('[data-plan-points]');
     const lines = find('svg');
-    const image = find('img');
+    const image = find('.city-plan-map img');
+    const surface = find('[data-plan-surface]');
     const labels = find('[data-plan-labels]');
     const mist = find('[data-plan-fog]');
     const next = find('[data-plan-next]');
@@ -77,8 +79,11 @@ export function mountCityPlan(dialog, labelsToggle, fogToggle, signal) {
     function loadImage() {
         error.hidden = true;
         if (mist) mist.checked = fog;
-        if (sections[current].profile) return;
         const url = fog ? dialog.dataset.imageUrl : dialog.dataset.worldImageUrl;
+        if (sections[current].profile) {
+            if (surface) surface.src = url.replace('__section__', surface.dataset.planSurface);
+            return;
+        }
         image.src = url.replace('__section__', current);
     }
 
@@ -127,12 +132,20 @@ export function mountCityPlan(dialog, labelsToggle, fogToggle, signal) {
             find('.city-plan-map').hidden = !!section.profile;
         }
         const zoom = 'Z' + (section.zoom ?? 12) + (section.scale > 1 ? '   /   ×' + section.scale : '');
-        find('[data-plan-zoom]').textContent = name + '   /   ' + (section.profile ? 'Seeschnitt' : zoom);
+        find('[data-plan-zoom]').textContent = name + '   /   ' + (section.profile ? section.name : zoom);
         const scale = find('[data-plan-scale]');
         scale.textContent = section.distance ?? (section.scale === 4 ? '500 m' : '250 m');
         scale.dataset.zoom = section.zoom ?? 12;
         lines.replaceChildren();
         points.replaceChildren();
+        if (section.exclusionRadius) {
+            const circle = document.createElementNS(lines.namespaceURI, 'circle');
+            circle.setAttribute('cx', 576);
+            circle.setAttribute('cy', 406);
+            circle.setAttribute('r', section.exclusionRadius);
+            circle.classList.add('plan-exclusion');
+            lines.append(circle);
+        }
         if (section.crossing) {
             const route = document.createElementNS(lines.namespaceURI, 'line');
             section.points.forEach(({ x, y }, i) => {
@@ -186,6 +199,7 @@ export function mountCityPlan(dialog, labelsToggle, fogToggle, signal) {
     labelsToggle.addEventListener('change', syncLabels, { signal });
     mist?.addEventListener('change', () => fogToggle.click(), { signal });
     image.addEventListener('error', () => { error.hidden = !!sections[current]?.profile; }, { signal });
+    surface?.addEventListener('error', () => { error.hidden = !sections[current]?.profile; }, { signal });
     error.querySelector('button').addEventListener('click', loadImage, { signal });
     signal.addEventListener('abort', () => { if (dialog.open) dialog.close(); }, { once: true });
 
