@@ -10,6 +10,8 @@ it('keeps present-day place names apart from the aliases that reveal wiki cities
     expect(place('Coellen')).toMatchObject({ aliases: ['Coellen (Coellen-Welt)'], searchNames: ['Köln'] });
     expect(place('Baarmen').searchNames).toEqual(['Barmen', 'Wuppertal']);
     expect(place('Saan’tono')).toMatchObject({ aliases: ['Santoonio', "Saan'tono"], searchNames: ['San Antonio'] });
+    expect(place('Steinviadukt').aliases).toEqual(['Viadukt über dem Arkansas River']);
+    expect(place('Westufer').aliases).toEqual(['Westufer des Miispii']);
     expect(places.filter(item => item.searchNames)).toHaveLength(74);
     for (const { name, aliases = [], searchNames: today = [] } of places) {
         expect(today.filter(value => [name, ...aliases].includes(value))).toEqual([]);

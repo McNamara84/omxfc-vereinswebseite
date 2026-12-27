@@ -6119,7 +6119,7 @@
     {
         "name": "Steinviadukt",
         "region": "arkansas",
-        "searchNames": ["Viadukt über dem Arkansas River", "Trans-Meeraka-Express"],
+        "aliases": ["Viadukt über dem Arkansas River"],
         "type": "site",
         "lat": 35.456892,
         "lon": -93.907642,
@@ -6139,7 +6139,7 @@
     {
         "name": "Westufer",
         "region": "arkansas",
-        "searchNames": ["Westufer des Miispii"],
+        "aliases": ["Westufer des Miispii"],
         "type": "history",
         "lat": 35.14393,
         "lon": -90.109,
