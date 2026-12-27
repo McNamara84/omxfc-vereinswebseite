@@ -96,8 +96,13 @@ countryTest('a member unlocks the map, Sveedi in the fog and Suizza in the table
     await expect(table.locator('caption')).toContainText('Pazifa-See');
     await expect(table.locator('caption')).toContainText('Midaa-See');
     await expect(table.locator('caption')).toContainText('Südpolarmeer');
-    await expect(table.getByText('Zuerst Maddraxiversum freischalten')).toHaveCount(18);
-    for (const name of ['Meeraka', 'Expedition', 'Kratersee']) {
+    const countries = [
+        'suizza', 'doyzland', 'beljeq', 'fraace', 'britana', 'sveedi', 'thul-izela', 'new-york',
+        'new-jersey', 'sylvaania', 'district-of-columbia', 'maryland', 'floydaa', 'virginia', 'tennessee', 'north-carolina',
+    ];
+    const cycles = ['Meeraka', 'Expedition', 'Kratersee'];
+    await expect(table.getByText('Zuerst Maddraxiversum freischalten')).toHaveCount(countries.length + cycles.length);
+    for (const name of cycles) {
         await expect(table.getByRole('row').filter({ hasText: 'Reiserouten · ' + name })).toContainText('10 Baxx');
     }
     await expect(table.getByRole('row').filter({ hasText: 'Tennessee' })).toContainText('20 Baxx');
@@ -159,7 +164,10 @@ countryTest('a member unlocks the map, Sveedi in the fog and Suizza in the table
         balance: JSON.parse(element.dataset.countryWallet).availableBaxx,
         countries: JSON.parse(element.dataset.countryOffers).map(offer => offer.country),
     }));
-    expect(state).toEqual({ balance: 0, countries: ['doyzland', 'beljeq', 'fraace', 'britana', 'thul-izela', 'new-york', 'new-jersey', 'sylvaania', 'district-of-columbia', 'maryland', 'floydaa', 'virginia', 'tennessee', 'north-carolina'] });
+    expect(state).toEqual({
+        balance: 0,
+        countries: countries.filter(country => !['sveedi', 'suizza'].includes(country)),
+    });
     const button = map.locator('.country-unlock').first();
     await expect(button).toBeVisible();
     await button.click();
