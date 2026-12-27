@@ -10,6 +10,8 @@ use App\Models\Reward;
 use App\Models\RewardPurchase;
 use App\Services\MaddraxiversumAccess;
 use App\Services\RewardService;
+use App\Support\MaddraxiversumFog;
+use App\Support\MaddraxiversumPlaces;
 use Livewire\Livewire;
 use Tests\Support\MaddraxiversumPlacesCache;
 use Tests\TestCase;
@@ -144,4 +146,34 @@ test('the search migration restores a rolled back offer while preserving admin d
     $migration->down();
     $migration->up();
     expect($reward->fresh()->is_active)->toBeFalse();
+});
+
+test('present-day names accompany only unlocked searches and labels that reach the client', function (): void {
+    $url = '/maddraxiversum/karte/ittalya/beschriftungen';
+    $this->actingAs($member = $this->unlockedMapMember([]));
+    $this->getJson($url)->assertOk()->assertJsonMissingPath('searchNames');
+    $this->grantMapSearch($member);
+    $data = $this->getJson($url)->assertOk()->json();
+    $names = collect($data['levels'])->flatten(1)->pluck('name')->unique()->all();
+    expect($data['searchNames'])->toMatchArray(['Midmeer' => ['Mittelmeer'], 'Ittalya' => ['Italien']])
+        ->not->toHaveKey('Floydaa')
+        ->and(array_diff(array_keys($data['searchNames']), $names))->toBe([]);
+
+    $this->actingAs($member = $this->unlockedMapMember());
+    $this->grantMapSearch($member);
+    expect($this->getJson($url)->json('searchNames'))->toMatchArray(['Floydaa' => ['Florida']]);
+});
+
+test('present-day place names follow the search and the visibility of their place', function (): void {
+    $base = new MaddraxiversumPlaces(new MaddraxiversumFog([]));
+    $places = collect($base->catalog(false));
+    expect($places->firstWhere('name', 'Rooma')['searchNames'])->toBe(['Rom'])
+        ->and($places->firstWhere('name', 'Coellen'))->toBeNull()
+        ->and($places->pluck('searchNames')->flatten()->all())->not->toContain('Köln')
+        ->and($base->previews(['maryland'])[0])->not->toHaveKey('searchNames');
+
+    $this->actingAs($member = $this->unlockedMapMember([]));
+    expect(collect($this->get('/maddraxiversum')->viewData('places'))->pluck('searchNames')->filter()->all())->toBe([]);
+    $this->grantMapSearch($member);
+    expect(collect($this->get('/maddraxiversum')->viewData('places'))->firstWhere('name', 'Rooma')['searchNames'])->toBe(['Rom']);
 });

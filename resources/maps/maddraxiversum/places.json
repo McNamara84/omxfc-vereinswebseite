@@ -2,6 +2,7 @@
     {
         "name": "Caglaari",
         "region": "ittalya",
+        "searchNames": ["Cagliari"],
         "type": "city",
         "lat": 39.216667,
         "lon": 9.116667,
@@ -34,6 +35,7 @@
     {
         "name": "Paleemo",
         "region": "ittalya",
+        "searchNames": ["Palermo"],
         "type": "ruin",
         "lat": 38.115833,
         "lon": 13.361389,
@@ -50,6 +52,7 @@
     {
         "name": "Pompeei",
         "region": "ittalya",
+        "searchNames": ["Pompeji"],
         "type": "city",
         "lat": 40.748889,
         "lon": 14.484722,
@@ -66,6 +69,7 @@
     {
         "name": "Rooma",
         "region": "ittalya",
+        "searchNames": ["Rom"],
         "type": "history",
         "lat": 41.883333,
         "lon": 12.483333,
@@ -99,6 +103,7 @@
     {
         "name": "Bolluna",
         "region": "ittalya",
+        "searchNames": ["Bologna"],
         "type": "ruin",
         "lat": 44.493889,
         "lon": 11.342778,
@@ -147,6 +152,7 @@
     {
         "name": "Genuu",
         "region": "ittalya",
+        "searchNames": ["Genua"],
         "type": "city",
         "lat": 44.416667,
         "lon": 8.933333,
@@ -180,6 +186,7 @@
         "name": "Millan",
         "detailTarget": "millan",
         "region": "ittalya",
+        "searchNames": ["Mailand"],
         "type": "ruin",
         "lat": 45.4625,
         "lon": 9.186389,
@@ -245,6 +252,7 @@
     {
         "name": "Virruna",
         "region": "ittalya",
+        "searchNames": ["Verona"],
         "type": "city",
         "lat": 45.43869,
         "lon": 10.99338,
@@ -277,6 +285,7 @@
     {
         "name": "Luucca",
         "region": "ittalya",
+        "searchNames": ["Lucca"],
         "type": "city",
         "lat": 43.843611,
         "lon": 10.507222,
@@ -293,6 +302,7 @@
     {
         "name": "Piisa",
         "region": "ittalya",
+        "searchNames": ["Pisa"],
         "type": "city",
         "lat": 43.716667,
         "lon": 10.4,
@@ -310,6 +320,7 @@
         "name": "Montsaa",
         "detailTarget": "montsaa",
         "region": "ittalya",
+        "searchNames": ["Monza"],
         "type": "city",
         "lat": 45.583333,
         "lon": 9.266667,
@@ -326,6 +337,7 @@
     {
         "name": "Montrejala",
         "region": "ittalya",
+        "searchNames": ["Monreale"],
         "type": "city",
         "lat": 38.0825,
         "lon": 13.291944,
@@ -404,6 +416,7 @@
         "name": "Züri",
         "detailTarget": "zueri",
         "region": "suizza",
+        "searchNames": ["Zürich"],
         "nearby": ["Bunker de Broglies"],
         "type": "ruin",
         "lat": 47.37174,
@@ -421,6 +434,7 @@
     {
         "name": "Baasel",
         "region": "suizza",
+        "searchNames": ["Basel"],
         "type": "ruin",
         "lat": 47.55814,
         "lon": 7.58769,
@@ -438,6 +452,7 @@
     {
         "name": "Geneeva",
         "region": "suizza",
+        "searchNames": ["Genf"],
         "nearby": ["Schutzraum Russin"],
         "type": "city",
         "lat": 46.204444,
@@ -512,6 +527,7 @@
         "side": "right",
         "width": 75,
         "aliases": ["Coellen (Coellen-Welt)"],
+        "searchNames": ["Köln"],
         "category": "Stadt der Coellen-Welt",
         "heading": "Zwischen Mauer und Strom",
         "description": "Die Stadt kam 2549 mit ihrem Umland in die Hauptwelt. Die Bewohner hatten große Teile der alten Stadtmauer wieder aufgebaut. 2556 stehen vom Dom nur noch Reste.",
@@ -521,6 +537,7 @@
     {
         "name": "Lybekk",
         "region": "doyzland",
+        "searchNames": ["Lübeck"],
         "type": "water",
         "lat": 53.8677,
         "lon": 10.68508,
@@ -537,6 +554,7 @@
     {
         "name": "Ambuur",
         "region": "doyzland",
+        "searchNames": ["Hamburg"],
         "type": "city",
         "lat": 53.550556,
         "lon": 9.993333,
@@ -553,6 +571,7 @@
     {
         "name": "Laabsisch",
         "region": "doyzland",
+        "searchNames": ["Leipzig"],
         "type": "city",
         "lat": 51.340333,
         "lon": 12.37475,
@@ -569,6 +588,7 @@
     {
         "name": "Ethera",
         "region": "doyzland",
+        "searchNames": ["München"],
         "type": "ruin",
         "lat": 48.139722,
         "lon": 11.574444,
@@ -584,6 +604,7 @@
     {
         "name": "Breemen",
         "region": "doyzland",
+        "searchNames": ["Bremen"],
         "type": "city",
         "lat": 53.075878,
         "lon": 8.807311,
@@ -599,6 +620,7 @@
     {
         "name": "Aarachne",
         "region": "doyzland",
+        "searchNames": ["Aachen"],
         "type": "ruin",
         "lat": 50.775278,
         "lon": 6.083889,
@@ -614,6 +636,7 @@
     {
         "name": "Tysburk",
         "region": "doyzland",
+        "searchNames": ["Duisburg"],
         "type": "ruin",
         "lat": 51.433438,
         "lon": 6.766144,
@@ -630,6 +653,7 @@
     {
         "name": "Dysdoor",
         "region": "doyzland",
+        "searchNames": ["Düsseldorf"],
         "type": "ruin",
         "lat": 51.225556,
         "lon": 6.782778,
@@ -645,6 +669,7 @@
     {
         "name": "Münsta",
         "region": "doyzland",
+        "searchNames": ["Münster"],
         "type": "city",
         "lat": 51.962944,
         "lon": 7.628694,
@@ -667,6 +692,7 @@
         "side": "right",
         "width": 93,
         "aliases": ["Pottsdam (Stadt)"],
+        "searchNames": ["Potsdam"],
         "category": "Stadtfürstentum",
         "heading": "Zwischen den Toren",
         "description": "Ein breiter Weg verband das Osttor und das Westtor der befestigten Stadt. Seit 2534 regierte Datze Höllerich über Pottsdam und Braandburg.",
@@ -676,6 +702,7 @@
     {
         "name": "Nunbeeg",
         "region": "doyzland",
+        "searchNames": ["Nürnberg"],
         "type": "city",
         "lat": 49.455556,
         "lon": 11.078611,
@@ -691,6 +718,7 @@
     {
         "name": "Treveer",
         "region": "doyzland",
+        "searchNames": ["Trier"],
         "type": "ruin",
         "lat": 49.7596,
         "lon": 6.6439,
@@ -706,6 +734,7 @@
     {
         "name": "Wissmar",
         "region": "doyzland",
+        "searchNames": ["Wismar"],
         "type": "city",
         "lat": 53.888214,
         "lon": 11.462017,
@@ -736,6 +765,7 @@
     {
         "name": "Flenbuur",
         "region": "doyzland",
+        "searchNames": ["Flensburg"],
         "type": "city",
         "lat": 54.78276,
         "lon": 9.43628,
@@ -766,6 +796,7 @@
     {
         "name": "Barreut",
         "region": "doyzland",
+        "searchNames": ["Bayreuth"],
         "type": "city",
         "lat": 49.9475,
         "lon": 11.5775,
@@ -781,6 +812,7 @@
     {
         "name": "Stugaart",
         "region": "doyzland",
+        "searchNames": ["Stuttgart"],
         "type": "city",
         "lat": 48.775556,
         "lon": 9.182778,
@@ -796,6 +828,7 @@
     {
         "name": "Vreybürg",
         "region": "doyzland",
+        "searchNames": ["Freiburg"],
         "type": "ruin",
         "lat": 47.994828,
         "lon": 7.849881,
@@ -826,6 +859,7 @@
     {
         "name": "Poruzzia",
         "region": "doyzland",
+        "searchNames": ["Dortmund"],
         "type": "ruin",
         "lat": 51.514167,
         "lon": 7.463889,
@@ -872,6 +906,7 @@
     {
         "name": "Braandburg",
         "region": "doyzland",
+        "searchNames": ["Brandenburg"],
         "type": "city",
         "lat": 52.459028,
         "lon": 13.015833,
@@ -888,6 +923,7 @@
     {
         "name": "Reinsbeeg",
         "region": "doyzland",
+        "searchNames": ["Rheinsberg"],
         "type": "city",
         "lat": 53.098611,
         "lon": 12.889444,
@@ -903,6 +939,7 @@
     {
         "name": "Fraantu",
         "region": "doyzland",
+        "searchNames": ["Frankfurt am Main"],
         "type": "city",
         "lat": 50.110556,
         "lon": 8.682222,
@@ -918,6 +955,7 @@
     {
         "name": "Dreesen",
         "region": "doyzland",
+        "searchNames": ["Dresden"],
         "type": "city",
         "lat": 51.049259,
         "lon": 13.73836,
@@ -933,6 +971,7 @@
     {
         "name": "Waldsasse",
         "region": "doyzland",
+        "searchNames": ["Waldsassen"],
         "type": "ruin",
         "lat": 50,
         "lon": 12.3,
@@ -948,6 +987,7 @@
     {
         "name": "Constanz",
         "region": "doyzland",
+        "searchNames": ["Konstanz"],
         "type": "city",
         "lat": 47.66336,
         "lon": 9.17598,
@@ -978,6 +1018,7 @@
     {
         "name": "Baarmen",
         "region": "doyzland",
+        "searchNames": ["Barmen", "Wuppertal"],
         "type": "city",
         "lat": 51.27056,
         "lon": 7.19722,
@@ -995,6 +1036,7 @@
     {
         "name": "Elfenfeld",
         "region": "doyzland",
+        "searchNames": ["Elberfeld", "Wuppertal"],
         "type": "city",
         "lat": 51.25618,
         "lon": 7.15083,
@@ -1011,6 +1053,7 @@
     {
         "name": "Swelm",
         "region": "doyzland",
+        "searchNames": ["Schwelm"],
         "type": "ruin",
         "lat": 51.284167,
         "lon": 7.293333,
@@ -1026,6 +1069,7 @@
     {
         "name": "Remseyd",
         "region": "doyzland",
+        "searchNames": ["Remscheid"],
         "type": "city",
         "lat": 51.178333,
         "lon": 7.199444,
@@ -1071,6 +1115,7 @@
     {
         "name": "Confluenta",
         "region": "doyzland",
+        "searchNames": ["Koblenz"],
         "type": "city",
         "lat": 50.356667,
         "lon": 7.593889,
@@ -1101,6 +1146,7 @@
     {
         "name": "Remaajen",
         "region": "doyzland",
+        "searchNames": ["Remagen"],
         "type": "city",
         "lat": 50.578611,
         "lon": 7.230556,
@@ -1132,6 +1178,7 @@
     {
         "name": "Luutwiksfeld",
         "region": "doyzland",
+        "searchNames": ["Ludwigsfelde"],
         "type": "ruin",
         "lat": 52.3,
         "lon": 13.266667,
@@ -1147,6 +1194,7 @@
     {
         "name": "Luukwald",
         "region": "doyzland",
+        "searchNames": ["Luckenwalde"],
         "type": "ruin",
         "lat": 52.090278,
         "lon": 13.167222,
@@ -1192,6 +1240,7 @@
     {
         "name": "Reinkenhaag",
         "region": "doyzland",
+        "searchNames": ["Reinkenhagen"],
         "type": "ruin",
         "lat": 54.193964,
         "lon": 13.185852,
@@ -1254,6 +1303,7 @@
     {
         "name": "Neue Speicherstadt",
         "region": "doyzland",
+        "searchNames": ["Bunker Hamburg"],
         "type": "bunker",
         "lat": 53.562,
         "lon": 9.981,
@@ -1270,6 +1320,7 @@
     {
         "name": "Bunker Lybekk",
         "region": "doyzland",
+        "searchNames": ["Bunker Lübeck"],
         "type": "bunker",
         "lat": 53.870694368758,
         "lon": 10.700767927541,
@@ -1285,6 +1336,7 @@
     {
         "name": "Orguudoos Höllentor",
         "region": "doyzland",
+        "searchNames": ["Bunker Dortmund"],
         "type": "bunker",
         "lat": 51.511389,
         "lon": 7.466389,
@@ -1301,6 +1353,7 @@
     {
         "name": "Bunker Tysburk",
         "region": "doyzland",
+        "searchNames": ["Bunker Duisburg"],
         "type": "bunker",
         "lat": 51.433438,
         "lon": 6.766144,
@@ -1317,6 +1370,7 @@
     {
         "name": "Bunker bei Laabsisch",
         "region": "doyzland",
+        "searchNames": ["Bunker bei Leipzig"],
         "type": "bunker",
         "lat": 51.37,
         "lon": 12.31,
@@ -1592,6 +1646,7 @@
         "name": "Mühlhausen",
         "region": "fraace",
         "aliases": ["Mulhouse"],
+        "searchNames": ["Mülhausen"],
         "type": "ruin",
         "lat": 47.75,
         "lon": 7.333333,
@@ -2563,6 +2618,7 @@
     {
         "name": "Amerdaam",
         "region": "world",
+        "searchNames": ["Amsterdam"],
         "type": "water",
         "lat": 52.370197,
         "lon": 4.890444,
@@ -3153,6 +3209,7 @@
     {
         "name": "Frederikshåb",
         "region": "world",
+        "searchNames": ["Paamiut"],
         "type": "ruin",
         "lat": 61.995556,
         "lon": -49.663611,
@@ -3184,6 +3241,7 @@
     {
         "name": "Leeinch",
         "region": "world",
+        "searchNames": ["Lahinch"],
         "type": "history",
         "lat": 52.932222,
         "lon": -9.344167,
@@ -3370,6 +3428,7 @@
     {
         "name": "Lankroona",
         "region": "sveedi",
+        "searchNames": ["Landskrona"],
         "type": "history",
         "lat": 55.870833,
         "lon": 12.83,
@@ -3616,6 +3675,7 @@
     {
         "name": "Skölnirziti",
         "region": "sea",
+        "searchNames": ["Tromsø"],
         "type": "city",
         "lat": 69.6517,
         "lon": 18.9556,
@@ -4156,6 +4216,7 @@
     {
         "name": "Ansiraana",
         "region": "world",
+        "searchNames": ["Antsiranana"],
         "type": "city",
         "lat": -12.278,
         "lon": 49.29,
@@ -4398,6 +4459,7 @@
     {
         "name": "Dabblin",
         "region": "world",
+        "searchNames": ["Dublin"],
         "type": "city",
         "lat": 53.3425,
         "lon": -6.26583,
@@ -4414,6 +4476,7 @@
     {
         "name": "Monacco",
         "region": "world",
+        "searchNames": ["Monaco"],
         "type": "city",
         "lat": 43.732,
         "lon": 7.424,
@@ -4430,6 +4493,7 @@
     {
         "name": "Piroos",
         "region": "world",
+        "searchNames": ["Piräus"],
         "type": "city",
         "lat": 37.94778,
         "lon": 23.6472,
@@ -4495,6 +4559,7 @@
     {
         "name": "Bayruut",
         "region": "world",
+        "searchNames": ["Beirut"],
         "type": "city",
         "lat": 33.886944,
         "lon": 35.51333,
@@ -4543,6 +4608,7 @@
     {
         "name": "Nydda",
         "region": "world",
+        "searchNames": ["Nyda"],
         "type": "city",
         "lat": 66.383,
         "lon": 72.561,
@@ -4975,6 +5041,7 @@
     {
         "name": "Peersburg",
         "region": "floydaa",
+        "searchNames": ["St. Petersburg"],
         "type": "city",
         "lat": 27.770556,
         "lon": -82.679444,
@@ -5036,6 +5103,7 @@
     {
         "name": "Bunker Canaral",
         "region": "floydaa",
+        "searchNames": ["Bunker Cape Canaveral"],
         "type": "bunker",
         "lat": 28.519,
         "lon": -80.571,
@@ -5723,6 +5791,7 @@
     {
         "name": "Coolamba",
         "region": "south-carolina",
+        "searchNames": ["Columbia"],
         "type": "city",
         "lat": 34.00071,
         "lon": -81.034814,
@@ -5743,6 +5812,7 @@
     {
         "name": "Chaalston",
         "region": "south-carolina",
+        "searchNames": ["Charleston"],
         "type": "city",
         "lat": 32.776475,
         "lon": -79.931051,

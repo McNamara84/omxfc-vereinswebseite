@@ -46,7 +46,7 @@ class MaddraxiversumController extends Controller
         private readonly MapFeedbackLink $feedbackLink,
     ) {}
 
-    /** @return array{review: ?array, access: ?MaddraxiversumAccess, fog: ?MaddraxiversumFog, canRevealWorld: bool, cycles: list<int>} */
+    /** @return array{review: ?array, access: ?MaddraxiversumAccess, fog: ?MaddraxiversumFog, canRevealWorld: bool, cycles: list<int>, search: bool} */
     private function mapContext(Request $request): array
     {
         $review = $this->feedbackLink->review($request);
@@ -57,6 +57,7 @@ class MaddraxiversumController extends Controller
                 'fog' => new MaddraxiversumFog($review['countries']),
                 'cycles' => $review['cycles'],
                 'canRevealWorld' => ! $review['position']['fog'],
+                'search' => false,
             ];
         }
 
@@ -69,6 +70,7 @@ class MaddraxiversumController extends Controller
             'fog' => $access->hasAccess ? $access->fog() : null,
             'cycles' => $access->cycles(),
             'canRevealWorld' => $user->hasRole(Role::Admin),
+            'search' => $access->canSearch(),
         ];
     }
 
@@ -79,6 +81,11 @@ class MaddraxiversumController extends Controller
         $fog = $context['fog'];
         $places = $fog ? new MaddraxiversumPlaces($fog) : null;
         $offers = $context['access']?->offers() ?? [];
+        $catalog = $places?->catalog($context['canRevealWorld']) ?? [];
+        if (! $context['search']) {
+            // Heutige Namen gehören zur freigeschalteten Ortssuche.
+            $catalog = array_map(static fn (array $place): array => array_diff_key($place, ['searchNames' => true]), $catalog);
+        }
 
         return response()->view('maddraxiversum.index', [
             'showMap' => $fog !== null,
@@ -97,7 +104,7 @@ class MaddraxiversumController extends Controller
             'personalInseln' => $fog?->allows('sveedi'),
             'review' => $review,
             'reviewQuery' => $review === null ? '' : '?'.http_build_query(['review' => $request->query('review')]),
-            'places' => $places?->catalog($context['canRevealWorld']) ?? [],
+            'places' => $catalog,
             'placePreviews' => $places?->previews(array_column($offers, 'country')) ?? [],
             'waashton' => $fog && ($fog->allows('district-of-columbia') || $context['canRevealWorld'])
                 ? File::json(resource_path('maps/maddraxiversum/waashton.json')) : null,
@@ -231,7 +238,7 @@ class MaddraxiversumController extends Controller
         return response()->json(['sent' => true]);
     }
 
-    /** @return array{fog: MaddraxiversumFog, cycles: list<int>} */
+    /** @return array{fog: MaddraxiversumFog, cycles: list<int>, search: bool} */
     private function authorizeLayer(Request $request, string $layer): array
     {
         $context = $this->mapContext($request);
@@ -242,7 +249,7 @@ class MaddraxiversumController extends Controller
             abort_if($layer === 'welt' && ! $context['canRevealWorld'], 403);
         }
 
-        return ['fog' => $context['fog'], 'cycles' => $context['cycles']];
+        return ['fog' => $context['fog'], 'cycles' => $context['cycles'], 'search' => $context['search']];
     }
 
     private function authorizeAtlas(Request $request, string $layer, MaddraxiversumAtlas $atlas): MaddraxiversumFog
@@ -391,7 +398,7 @@ class MaddraxiversumController extends Controller
 
     public function labels(Request $request, string $layer): JsonResponse
     {
-        $fog = $this->authorizeLayer($request, $layer)['fog'];
+        ['fog' => $fog, 'search' => $search] = $this->authorizeLayer($request, $layer);
         $catalog = File::get(resource_path('maps/maddraxiversum/labels.json'));
         if ($layer === 'welt') {
             $levels = $this->labelLevels($catalog);
@@ -405,10 +412,16 @@ class MaddraxiversumController extends Controller
             );
         }
 
-        return response()->json([
-            'margin' => MaddraxiversumFog::LABEL_MARGIN,
-            'levels' => $levels,
-        ], 200, ['Cache-Control' => 'private, no-store']);
+        $data = ['margin' => MaddraxiversumFog::LABEL_MARGIN, 'levels' => $levels];
+        if ($search) {
+            // Heutige Namen nur zu Beschriftungen liefern, die der Nebel bereits freigibt.
+            $names = array_flip(array_column(array_merge(...array_values($levels)), 'name'));
+            $data['searchNames'] = (object) array_intersect_key(
+                File::json(resource_path('maps/maddraxiversum/label-search-names.json')), $names,
+            );
+        }
+
+        return response()->json($data, 200, ['Cache-Control' => 'private, no-store']);
     }
 
     private function labelLevels(string $catalog, ?MaddraxiversumFog $fog = null): array
