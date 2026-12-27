@@ -27,7 +27,9 @@
                 <svg viewBox="0 0 1152 812" aria-hidden="true"></svg>
                 <div data-plan-points role="group" aria-label="Schauplätze"></div>
                 <span data-plan-scale></span>
-                <small>Maddraxikon · {{ $atlas === 'waashton' ? 'Copernicus DEM · NOAA' : 'Mapzen Terrain' }} · TIGERweb · OpenFreeMap ·
+                <small>Maddraxikon ·
+                    @if ($atlas === 'south-carolina') USGS 3DEP · @endif
+                    {{ $atlas === 'waashton' ? 'Copernicus DEM · NOAA' : 'Mapzen Terrain' }} · TIGERweb · OpenFreeMap ·
                     <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap-Mitwirkende</a>
                 </small>
             </div>

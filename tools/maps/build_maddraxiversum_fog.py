@@ -351,7 +351,7 @@ def main():
     # position of a town differs slightly from the original elevation sample.
     sites = {p["name"]: Point(p["lon"], p["lat"]).buffer(.006, quad_segs=3)
              for p in load(ROOT / "places.json")
-             if p["region"] not in ("sea", "district-of-columbia", "maryland", "floydaa", "virginia", "tennessee", "north-carolina")
+             if p["region"] not in ("sea", "district-of-columbia", "maryland", "floydaa", "virginia", "tennessee", "north-carolina", "south-carolina")
              and p["type"] not in ("hydrit", "abandoned", "station", "water")}
     new_york = write_new_york(sites["La’berty"])
     new_jersey = write_new_jersey(new_york)
@@ -450,9 +450,10 @@ def main():
     # Virginia excludes the existing Maryland and Waashton footprints on the Potomac.
     virginia = union_all([Polygon(r) for r in load(ROOT / "fog/virginia.json").values()])
     replace_shores(land, load(Path(__file__).with_name("virginia-ufer.json")), "virginia", virginia)
-    # Keep the strait open while reserving the restored Roanoke Island for North Carolina.
-    carolina = union_all([Polygon(r) for r in load(ROOT / "fog/north-carolina.json").values()])
-    replace_shores(land, load(Path(__file__).with_name("north-carolina-ufer.json")), "north-carolina", carolina)
+    # Keep the open water free while protecting Roanoke Island and the Chaalston peninsula.
+    for region in ("north-carolina", "south-carolina"):
+        carolina = union_all([Polygon(r) for r in load(ROOT / f"fog/{region}.json").values()])
+        replace_shores(land, load(Path(__file__).with_name(f"{region}-ufer.json")), region, carolina)
     # The tidal Potomac and the three marinas belong to the paid district.
     # Reserve its whole footprint instead of placing individual coastal pins.
     for i, ring in enumerate(load(ROOT / "fog/district-of-columbia.json").values()):

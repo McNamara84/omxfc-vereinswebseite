@@ -7,6 +7,7 @@ import maryland from '../../resources/maps/maddraxiversum/maryland.json';
 import floydaa from '../../resources/maps/maddraxiversum/floydaa.json';
 import virginia from '../../resources/maps/maddraxiversum/virginia.json';
 import northCarolina from '../../resources/maps/maddraxiversum/north-carolina.json';
+import southCarolina from '../../resources/maps/maddraxiversum/south-carolina.json';
 import tennessee from '../../resources/maps/maddraxiversum/tennessee.json';
 import waashton from '../../resources/maps/maddraxiversum/waashton.json';
 import cityPlanTemplate from '../../resources/views/maddraxiversum/city-plan.blade.php?raw';
@@ -853,7 +854,7 @@ function openCityPlan(name = 'Waashton', admin = true, fog = true) {
     const dialog = find('[data-city-plan]');
     const atlas = places.find(p => p.name === name).planAtlas ?? 'waashton';
     dialog.dataset.atlas = atlas;
-    const catalogue = { maryland, waashton, floydaa, virginia, tennessee, 'north-carolina': northCarolina }[atlas];
+    const catalogue = { maryland, waashton, floydaa, virginia, tennessee, 'north-carolina': northCarolina, 'south-carolina': southCarolina }[atlas];
     dialog.dataset.cityPlan = JSON.stringify(catalogue);
     const profiles = Object.entries(catalogue.sections).filter(([, section]) => section.profile);
     if (profiles.length) {
@@ -898,6 +899,46 @@ function openCityPlan(name = 'Waashton', admin = true, fog = true) {
     expect(dialog.showModal).toHaveBeenCalledOnce();
     return dialog;
 }
+
+it('keeps the handover and recruitment at one Chaalston marker and switches to the same bay at +8 m', () => {
+    const dialog = openCityPlan('Chaalston', false);
+    const card = dialog.querySelector('details');
+    const image = dialog.querySelector('.city-plan-map img');
+    expect(image.getAttribute('src')).toBe('/karte/ittalya/south-carolina/chaalston?review=token');
+    image.dispatchEvent(new Event('load'));
+    expect(image.style.visibility).toBe('');
+    expect(dialog.querySelectorAll('[data-site]')).toHaveLength(1);
+    expect(card.open).toBe(true);
+    expect(card.querySelector('summary').textContent).toBe('Kaliils Lieferung');
+    expect(card.textContent).toContain('angeworben');
+    dialog.querySelector('[data-plan-next]').click();
+    expect(image.getAttribute('src')).toBe('/karte/ittalya/south-carolina/hoehenmodell?review=token');
+    expect(image.style.visibility).toBe('hidden');
+    image.dispatchEvent(new Event('load'));
+    expect(image.style.visibility).toBe('');
+    expect(card.open).toBe(false);
+    expect(card.classList.contains('city-plan-story')).toBe(false);
+    expect(dialog.querySelector('[data-site="vergleich"]').style.left).toBe('50%');
+    expect(dialog.querySelector('[data-plan-year]').textContent).toBe('Modell +8 m');
+    dialog.querySelector('[data-site="vergleich"]').click();
+    dialog.querySelector('[data-plan-next]').click();
+    expect(dialog.querySelector('[data-plan-year]').textContent).toBe('2556');
+    expect(dialog.querySelector('[data-site="chaalston"]').style.left).toBe('50%');
+});
+
+it('opens Coolamba with directions and returns focus to the city when the story closes', () => {
+    const dialog = openCityPlan('Coolamba');
+    const marker = dialog.querySelector('[data-site="coolamba"]');
+    expect(marker.getAttribute('aria-description')).toContain('Flussgabel');
+    expect(dialog.querySelector('.city-plan-story').textContent).toContain('Reemont');
+    dialog.querySelector('[data-plan-back]').click();
+    expect(document.activeElement).toBe(marker);
+    expect(dialog.querySelector('details').open).toBe(false);
+    marker.click();
+    expect(dialog.querySelector('details').open).toBe(true);
+    dialog.querySelector('[data-plan-next]').click();
+    expect(dialog.querySelector('[data-plan-title]').textContent).toBe('Im Auwald');
+});
 
 it('navigates the projected Waashton sites and mirrors the map controls in both directions', () => {
     const dialog = openCityPlan();

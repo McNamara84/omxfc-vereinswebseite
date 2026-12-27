@@ -98,7 +98,7 @@ countryTest('a member unlocks the map, Sveedi in the fog and Suizza in the table
     await expect(table.locator('caption')).toContainText('Südpolarmeer');
     const countries = [
         'suizza', 'doyzland', 'beljeq', 'fraace', 'britana', 'sveedi', 'thul-izela', 'new-york',
-        'new-jersey', 'sylvaania', 'district-of-columbia', 'maryland', 'floydaa', 'virginia', 'tennessee', 'north-carolina',
+        'new-jersey', 'sylvaania', 'district-of-columbia', 'maryland', 'floydaa', 'virginia', 'tennessee', 'north-carolina', 'south-carolina',
     ];
     const cycles = ['Meeraka', 'Expedition', 'Kratersee'];
     await expect(table.getByText('Zuerst Maddraxiversum freischalten')).toHaveCount(countries.length + cycles.length);
@@ -107,6 +107,7 @@ countryTest('a member unlocks the map, Sveedi in the fog and Suizza in the table
     }
     await expect(table.getByRole('row').filter({ hasText: 'Tennessee' })).toContainText('20 Baxx');
     await expect(table.getByRole('row').filter({ hasText: 'North Carolina' })).toContainText('15 Baxx');
+    await expect(table.getByRole('row').filter({ hasText: 'South Carolina' })).toContainText('10 Baxx');
     await expect(table.getByRole('row').filter({ hasText: 'Virginia' })).toContainText('30 Baxx');
     await expect(table.getByRole('row').filter({ hasText: 'Floydaa' })).toContainText('30 Baxx');
     await expect(table.getByRole('row').filter({ hasText: 'Maryland' })).toContainText('30 Baxx');
@@ -797,6 +798,55 @@ test('the free island opens the Maryland offer and the purchase restores its Z12
     await page.setViewportSize({ width: 1440, height: 1000 });
     await page.keyboard.press('Escape');
     await expect(open).toBeFocused();
+});
+
+test('South Carolina unlocks both cities and keeps Chaalston at the same point in the coastal comparison', async ({ page }) => {
+    test.setTimeout(210_000);
+    await page.setViewportSize({ width: 1440, height: 980 });
+    await login(page, fixture('country-admin').email);
+    await visitFogMap(page, 33.95, -80.95, 10);
+    const map = page.locator('#map');
+    await map.getByRole('button', { name: /South Carolina .*10 Baxx freischalten/ }).click();
+    const purchase = page.waitForResponse('**/laender/south-carolina/freischalten');
+    await page.getByRole('button', { name: 'Für 10 Baxx freischalten', exact: true }).click();
+    expect((await purchase).status()).toBe(201);
+    await expect(map).toHaveAttribute('data-places', /Coolamba/, { timeout: 30_000 });
+    await ready(page, '[data-maddraxiversum-map]');
+    await expectDetailTiles(page, '281/409', 10, 60_000);
+    await visitFogMap(page, 32.776475, -79.931051);
+    await expectDetailTiles(page, '1138/1652', 12, 60_000);
+    await map.getByRole('button', { name: /^Chaalston ·/ }).click();
+    await page.getByRole('button', { name: 'Chaalston und die Bucht' }).click();
+    const dialog = page.getByRole('dialog', { name: 'Schauplätze von South Carolina' });
+    const terrain = dialog.locator('.city-plan-map img');
+    await expect(terrain).toHaveJSProperty('naturalWidth', 1152);
+    await expect(dialog.getByText('Die Übergabe', { exact: true })).toBeVisible();
+    await expect(dialog.locator('[data-site]')).toHaveCount(1);
+    await dialog.locator('[data-plan-next]').click();
+    await expect(terrain).toHaveAttribute('src', /south-carolina\/hoehenmodell/);
+    await expect(terrain).toBeVisible();
+    await expect(terrain).toHaveJSProperty('complete', true);
+    await expect(terrain).toHaveJSProperty('naturalWidth', 1152);
+    await expect(dialog.locator('.plan-reference')).toBeVisible();
+    await page.setViewportSize({ width: 390, height: 844 });
+    await dialog.locator('[data-plan-groups] [data-section="binnenland"]').click();
+    await dialog.locator('[data-plan-sections] [data-section="coolamba"]').click();
+    await expect(terrain).toHaveAttribute('src', /south-carolina\/coolamba/);
+    await expect(terrain).toBeVisible();
+    await expect(terrain).toHaveJSProperty('complete', true);
+    await expect(terrain).toHaveJSProperty('naturalWidth', 1152);
+    await dialog.locator('[data-site="coolamba"]').press('Enter');
+    await expect(dialog.getByText('Im Nordosten', { exact: true })).toBeVisible();
+    await dialog.getByLabel('Beschriftungen').uncheck();
+    await expect(dialog.locator('.city-plan-label')).toBeHidden();
+    await expect(dialog.locator('[data-site="coolamba"]')).toBeVisible();
+    const scan = await new AxeBuilder({ page })
+        .include('dialog[data-atlas="south-carolina"]')
+        .withTags(['wcag2a', 'wcag2aa'])
+        .analyze();
+    expect(scan.violations.map(({ id, nodes }) => [id, nodes.map(node => node.target)])).toEqual([]);
+    await page.keyboard.press('Escape');
+    await expect(dialog).toBeHidden();
 });
 
 test('North Carolina unlocks Roanoke and the XL-339 plans for 15 Baxx', async ({ page }) => {

@@ -5719,5 +5719,45 @@
         "aliases": [
             "Roanoke Research"
         ]
+    },
+    {
+        "name": "Coolamba",
+        "region": "south-carolina",
+        "type": "city",
+        "lat": 34.00071,
+        "lon": -81.034814,
+        "minZoom": 7,
+        "side": "right",
+        "width": 110,
+        "category": "Stadt",
+        "heading": "Am Rand der Wälder",
+        "description": "Die frühere Stadt Columbia heißt in Meeraka Coolamba. Sie liegt im Binnenland am Rand eines Waldgebiets, das bis an die Alanta-See reicht.",
+        "note": "Westlich liegt Alentaa, nordöstlich Reemont. Die alte Karte von Meeraka verzeichnet zwischen Alentaa und Coolamba einen Fluss, der nach Südosten ins Meer mündet.",
+        "source": "Meeraka-Karte · MX 25 und 161",
+        "url": "https://de.maddraxikon.com/index.php?title=Coolamba&oldid=125886",
+        "cityPlan": "coolamba",
+        "cityPlanSite": "coolamba",
+        "planAtlas": "south-carolina",
+        "planTitle": "Coolamba und der Auwald"
+    },
+    {
+        "name": "Chaalston",
+        "region": "south-carolina",
+        "type": "city",
+        "lat": 32.776475,
+        "lon": -79.931051,
+        "minZoom": 7,
+        "side": "right",
+        "width": 111,
+        "category": "Stadt",
+        "heading": "Kaliils Lieferung",
+        "description": "Kaliil kontrolliert einen Großteil des Waffen-, Drogen- und Menschenhandels in der Region. 2556 übernimmt Maeson hier eine Waffenlieferung für MAGMA.",
+        "note": "Zwei seiner sieben Begleiter hat Maeson in den Straßen von Chaalston angeworben. Der Konvoi bricht mit drei Transportern in Richtung Morrowhill Manor auf.",
+        "source": "MX 687",
+        "url": "https://de.maddraxikon.com/index.php?title=Chaalston&oldid=125885",
+        "cityPlan": "chaalston",
+        "cityPlanSite": "chaalston",
+        "planAtlas": "south-carolina",
+        "planTitle": "Chaalston und die Bucht"
     }
 ]

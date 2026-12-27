@@ -111,6 +111,8 @@ class MaddraxiversumController extends Controller
                 ? File::json(resource_path('maps/maddraxiversum/tennessee.json')) : null,
             'northCarolina' => $fog && ($fog->allows('north-carolina') || $context['canRevealWorld'])
                 ? File::json(resource_path('maps/maddraxiversum/north-carolina.json')) : null,
+            'southCarolina' => $fog && ($fog->allows('south-carolina') || $context['canRevealWorld'])
+                ? File::json(resource_path('maps/maddraxiversum/south-carolina.json')) : null,
             'offers' => $offers,
             'cycleOffers' => $context['access']?->cycleOffers() ?? [],
             'baseReward' => $fog ? null : Reward::active()->where('slug', MaddraxiversumAccess::BASE)->first(),
@@ -348,6 +350,11 @@ class MaddraxiversumController extends Controller
     public function northCarolina(Request $request, string $layer, string $section): Response
     {
         return $this->placePlan($request, $layer, $section, 'north-carolina', 'north-carolina');
+    }
+
+    public function southCarolina(Request $request, string $layer, string $section): Response
+    {
+        return $this->placePlan($request, $layer, $section, 'south-carolina', 'south-carolina');
     }
 
     private function placePlan(Request $request, string $layer, string $section, string $atlas, string $country): Response
@@ -642,6 +649,7 @@ class MaddraxiversumController extends Controller
         $tile = $this->overlayBlock($tile, 'virginia', $z, $x, $y);
         $tile = $this->overlayBlock($tile, 'tennessee', $z, $x, $y);
         $tile = $this->overlayBlock($tile, 'north-carolina', $z, $x, $y);
+        $tile = $this->overlayBlock($tile, 'south-carolina', $z, $x, $y);
 
         return $this->overlayBlock($tile, 'floydaa', $z, $x, $y) ?? abort(404);
     }
