@@ -95,10 +95,11 @@ countryTest('a member unlocks the map, Sveedi in the fog and Suizza in the table
     await expect(table.locator('caption')).toContainText('Pazifa-See');
     await expect(table.locator('caption')).toContainText('Midaa-See');
     await expect(table.locator('caption')).toContainText('Südpolarmeer');
-    await expect(table.getByText('Zuerst Maddraxiversum freischalten')).toHaveCount(17);
+    await expect(table.getByText('Zuerst Maddraxiversum freischalten')).toHaveCount(18);
     for (const name of ['Meeraka', 'Expedition', 'Kratersee']) {
         await expect(table.getByRole('row').filter({ hasText: 'Reiserouten · ' + name })).toContainText('10 Baxx');
     }
+    await expect(table.getByRole('row').filter({ hasText: 'Tennessee' })).toContainText('20 Baxx');
     await expect(table.getByRole('row').filter({ hasText: 'Virginia' })).toContainText('30 Baxx');
     await expect(table.getByRole('row').filter({ hasText: 'Floydaa' })).toContainText('30 Baxx');
     await expect(table.getByRole('row').filter({ hasText: 'Maryland' })).toContainText('30 Baxx');
@@ -156,7 +157,7 @@ countryTest('a member unlocks the map, Sveedi in the fog and Suizza in the table
         balance: JSON.parse(element.dataset.countryWallet).availableBaxx,
         countries: JSON.parse(element.dataset.countryOffers).map(offer => offer.country),
     }));
-    expect(state).toEqual({ balance: 0, countries: ['doyzland', 'beljeq', 'fraace', 'britana', 'thul-izela', 'new-york', 'new-jersey', 'sylvaania', 'district-of-columbia', 'maryland', 'floydaa', 'virginia'] });
+    expect(state).toEqual({ balance: 0, countries: ['doyzland', 'beljeq', 'fraace', 'britana', 'thul-izela', 'new-york', 'new-jersey', 'sylvaania', 'district-of-columbia', 'maryland', 'floydaa', 'virginia', 'tennessee'] });
     const button = map.locator('.country-unlock').first();
     await expect(button).toBeVisible();
     await button.click();
@@ -786,6 +787,47 @@ test('the free island opens the Maryland offer and the purchase restores its Z12
     await page.setViewportSize({ width: 1440, height: 1000 });
     await page.keyboard.press('Escape');
     await expect(open).toBeFocused();
+});
+
+test('Tennessee unlocks Godswill, the 2517 bridges and Greaseland for 20 Baxx', async ({ page }) => {
+    test.setTimeout(210_000);
+    await page.setViewportSize({ width: 1440, height: 980 });
+    await login(page, fixture('country-admin').email);
+    await visitFogMap(page, 35.81, -86.05, 10);
+    const map = page.locator('#map');
+    await map.getByRole('button', { name: /Tennessee .*20 Baxx freischalten/ }).click();
+    const purchase = page.waitForResponse('**/laender/tennessee/freischalten');
+    await page.getByRole('button', { name: 'Für 20 Baxx freischalten', exact: true }).click();
+    expect((await purchase).status()).toBe(201);
+    await expect(map).toHaveAttribute('data-places', /Godswill/, { timeout: 30_000 });
+    await ready(page, '[data-maddraxiversum-map]');
+    await expectDetailTiles(page, '267/402', 10, 60_000);
+    await visitFogMap(page, 35.972778, -83.942222);
+    await expectDetailTiles(page, '1092/1608', 12, 60_000);
+    await map.getByRole('button', { name: /^Godswill ·/ }).click();
+    await page.getByRole('button', { name: 'Godswill und St. Pain' }).click();
+    const dialog = page.getByRole('dialog', { name: 'Schauplätze von Tennessee' });
+    await expect(dialog.locator('.city-plan-map img')).toHaveJSProperty('naturalWidth', 1152, { timeout: 15_000 });
+    await dialog.locator('[data-plan-next]').click();
+    await expect(dialog.getByRole('button', { name: '2 · Schankhaus' })).toBeVisible();
+    await dialog.locator('[data-plan-next]').click();
+    await expect(dialog.locator('[data-plan-year]')).toHaveText('2517');
+    await expect(dialog.locator('.tn-hut')).toHaveCount(120);
+    await dialog.getByRole('button', { name: '5 · Gefängnis' }).press('Enter');
+    await expect(dialog.locator('[data-plan-title]')).toHaveText('Gefängnis');
+    await dialog.locator('[data-plan-groups] [data-section="suedviertel"]').click();
+    await page.setViewportSize({ width: 390, height: 844 });
+    await dialog.locator('[data-section="anwesen"]').click();
+    await dialog.locator('[data-plan-next]').click();
+    await dialog.locator('[data-plan-next]').click();
+    const mirror = dialog.getByRole('button', { name: '6 · Wandspiegel' });
+    await mirror.press('Space');
+    await expect(dialog.locator('[data-plan-title]')).toHaveText('Wandspiegel');
+    await dialog.getByLabel('Beschriftungen').uncheck();
+    await expect(mirror.locator('strong')).toBeHidden();
+    await expect(mirror.locator('.tn-number')).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(dialog).toBeHidden();
 });
 
 test('Virginia unlocks Armystan and the historical Norfolk base for 30 Baxx', async ({ page }) => {

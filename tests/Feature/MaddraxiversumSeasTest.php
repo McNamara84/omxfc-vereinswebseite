@@ -232,6 +232,23 @@ test('the sea mask follows the same precise island outlines as the Sveedi atlas'
     }
 });
 
+test('sharing coast lookups keeps land access specific to each fog mask', function (): void {
+    $coasts = new MaddraxiversumCoasts;
+    $locked = new MaddraxiversumFog([], $coasts);
+    $unlocked = new MaddraxiversumFog(['sylvaania'], $coasts);
+    foreach ([$locked, $unlocked, $locked] as $fog) {
+        expect($fog->regionAt(39.9547, -75.1659))->toBe($fog === $locked ? null : 'sylvaania')
+            ->and($fog->regionAt(0, -25))->toBe('sea');
+    }
+
+    // Nach vielen verschiedenen Punkten bleiben beide Küstenergebnisse gleich.
+    for ($i = 0; $i < 300; $i++) {
+        $coasts->onLand(0, -25 + $i / 1000);
+    }
+    expect($coasts->onLand(39.9547, -75.1659))->toBeTrue()
+        ->and($coasts->onLand(0, -25))->toBeFalse();
+});
+
 test('coast blocks are complete and corrupt coverage fails closed', function (): void {
     $path = resource_path('maps/maddraxiversum/fog/coasts.json');
     $index = json_decode(file_get_contents($path), true, flags: JSON_THROW_ON_ERROR);

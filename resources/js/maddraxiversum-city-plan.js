@@ -1,6 +1,7 @@
 import '../css/maddraxiversum-city-plan.css';
 import '../css/maddraxiversum-toris.css';
 import '../css/maddraxiversum-armystan.css';
+import '../css/maddraxiversum-tennessee.css';
 
 const kinds = {
     town: 'Stadtviertel', other: 'Schauplatz', ruin: 'Ruine', old: 'Früherer Ort',
@@ -28,26 +29,36 @@ function landmark(point, site, lines) {
     line.setAttribute('y1', y);
     line.setAttribute('x2', Math.max(labelX + 8, Math.min(x, labelX + width - 8)));
     line.setAttribute('y2', labelY);
-    lines.append(line);
+    if (!point.marker) lines.append(line);
 
     const button = document.createElement('button');
     button.type = 'button';
     button.dataset.site = point.site;
     button.style.left = x / 1152 * 100 + '%';
     button.style.top = y / 812 * 100 + '%';
-    button.setAttribute('aria-label', site.name);
+    button.setAttribute('aria-label', point.label ?? site.name);
+    if (point.marker) button.classList.add('plan-marker');
     button.setAttribute('aria-description', point.direction ?? (kinds[site.kind] + ' ' + direction(point) + ' des Ausschnitts'));
     const pin = document.createElement('span');
     pin.className = 'place-symbol place-' + (symbols[site.kind] ?? 'site') + ' plan-' + site.kind;
     const label = document.createElement('span');
     label.className = 'city-plan-label';
-    label.textContent = site.name;
+    label.textContent = point.label ?? site.name;
     if (point.number) label.dataset.number = point.number;
     label.style.left = 'calc(50% + ' + (labelX - x) / 11.52 + 'cqw)';
     label.style.top = 'calc(50% + ' + (labelY - y) / 11.52 + 'cqw)';
     label.style.width = width / 11.52 + 'cqw';
     button.append(pin, label);
     return button;
+}
+
+function geographicName({ name, x, y, kind }) {
+    const text = document.createElement('span');
+    text.className = 'plan-name plan-name-' + kind;
+    text.textContent = name;
+    text.style.left = x / 11.52 + '%';
+    text.style.top = y / 8.12 + '%';
+    return text;
 }
 
 export function mountCityPlan(dialog, labelsToggle, fogToggle, signal) {
@@ -130,6 +141,9 @@ export function mountCityPlan(dialog, labelsToggle, fogToggle, signal) {
         if (profile) {
             profile.hidden = !section.profile;
             find('.city-plan-map').hidden = !!section.profile;
+            for (const diagram of profile.querySelectorAll('[data-plan-diagram]')) {
+                diagram.hidden = diagram.dataset.planDiagram !== id;
+            }
         }
         const zoom = 'Z' + (section.zoom ?? 12) + (section.scale > 1 ? '   /   ×' + section.scale : '');
         find('[data-plan-zoom]').textContent = name + '   /   ' + (section.profile ? section.name : zoom);
@@ -156,6 +170,7 @@ export function mountCityPlan(dialog, labelsToggle, fogToggle, signal) {
             lines.append(route);
         }
         if (!section.profile) {
+            for (const label of section.labels ?? []) points.append(geographicName(label));
             for (const point of section.points) points.append(landmark(point, sites[point.site], lines));
         }
         find('dl').replaceChildren(...section.more.flatMap(({ heading, text }) => {

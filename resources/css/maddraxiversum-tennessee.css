@@ -1,0 +1,165 @@
+.city-plan[data-atlas="tennessee"] {
+    --ink: #0d2939;
+    --paper: #fff9eb;
+    --gold: #ffca78;
+    --teal: #066965;
+}
+.city-plan[data-atlas="tennessee"] .city-plan-map button:not(.plan-marker) {
+    width: 1cqw;
+    border-radius: 50%;
+}
+.city-plan[data-atlas="tennessee"] .city-plan-map button:not(.plan-marker) .place-symbol {
+    width: 100%;
+    height: 100%;
+    border: .17cqw solid var(--ink);
+    background: var(--gold);
+}
+.city-plan[data-atlas="tennessee"] button:not(.plan-marker) .place-symbol::before,
+.city-plan[data-atlas="tennessee"] button:not(.plan-marker) .place-symbol::after { display: none; }
+/* Eng benachbarte Ziele behalten ihre Koordinate. Die Trefferflächen öffnen sich nach außen. */
+.city-plan[data-atlas="tennessee"] .city-plan-map button:not(.plan-marker)::before {
+    content: "";
+    position: absolute;
+    inset: 50% auto auto 50%;
+    width: 26px;
+    height: 26px;
+    transform: translate(-50%, -50%);
+}
+.city-plan[data-atlas="tennessee"] :is([data-site="pyramide"], [data-site="friedhof"], [data-site="hotel"])::before { translate: -13px 0; }
+.city-plan[data-atlas="tennessee"] :is([data-site="sheriff"], [data-site="schenke"], [data-site="greaseland"])::before { translate: 13px 0; }
+.city-plan[data-atlas="tennessee"] :is([data-site="friedhof"], [data-site="schenke"]) { max-width: .47cqw; }
+.city-plan[data-atlas="tennessee"] [data-site="friedhof"]::before { translate: -9px -13px; }
+.city-plan[data-atlas="tennessee"] [data-site="lynchburg"]:not(.plan-marker)::before { translate: -9px 10px; }
+.city-plan[data-atlas="tennessee"] .city-plan-label { z-index: 1; }
+.city-plan[data-atlas="tennessee"] .plan-marker .city-plan-label,
+.plan-name {
+    font: 600 1.8cqw/1.2 'Source Serif 4', Georgia, serif;
+    color: var(--paper);
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    -webkit-text-stroke: .32cqw var(--ink);
+    paint-order: stroke fill;
+}
+.plan-name {
+    position: absolute;
+    translate: -50% -50%;
+    white-space: nowrap;
+    pointer-events: none;
+}
+.plan-name-state { font: 700 2cqw 'Figtree', sans-serif; letter-spacing: .26cqw; }
+.plan-name-water { color: #bfeff6; font-style: italic; }
+.city-plan-unlabelled :is(.plan-name, .tn-art span, .tn-stop > strong, .tn-stop > span:not(.tn-number)) { display: none; }
+.city-plan[data-atlas="tennessee"] [data-plan-scale]::after { width: 5.6cqw; }
+.city-plan[data-atlas="tennessee"] [data-plan-scale]:is([data-zoom="10"], [data-zoom="11"])::after { width: 7cqw; }
+.city-plan[data-atlas="tennessee"] [data-plan-scale]:is([data-zoom="7"], [data-zoom="8"], [data-zoom="9"])::after { width: 8.74cqw; }
+.tn-plans {
+    container-type: inline-size;
+    min-width: 850px;
+    color: var(--ink);
+    background: var(--paper);
+}
+.tn-plans [data-plan-diagram] {
+    position: relative;
+    height: 70.486cqw;
+    overflow: hidden;
+}
+.tn-drawing-title {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 1.2cqw 2.5cqw;
+    height: 7.9cqw;
+}
+.tn-drawing-title p, .tn-drawing-title span {
+    font: 500 1.2cqw 'IBM Plex Mono', monospace;
+    letter-spacing: .1cqw;
+    text-transform: uppercase;
+    color: var(--gold);
+}
+.tn-drawing-title span {
+    position: absolute;
+    top: 2.3cqw;
+    right: 2.5cqw;
+    padding: .8cqw 1.25cqw;
+    border-radius: .6cqw;
+    background: #194b5b;
+    color: var(--paper);
+}
+.tn-drawing-title h3 { font: 600 2.7cqw 'Source Serif 4', Georgia, serif; }
+.tn-sketch {
+    display: grid;
+    grid-template-columns: 19cqw 20.3cqw;
+    grid-template-rows: repeat(3, 1fr);
+    grid-auto-flow: column;
+    justify-content: space-between;
+    align-items: start;
+    padding: 6.1cqw 2.4cqw 0;
+    height: 55.8cqw;
+    background: linear-gradient(#d6c8ae42 1px, transparent 1px),
+        linear-gradient(90deg, #d6c8ae42 1px, transparent 1px) #f4eedc;
+    background-size: 4.34cqw 4.34cqw;
+}
+.tn-art, .tn-art img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    pointer-events: none;
+}
+.tn-art span {
+    position: absolute;
+    translate: -50% -50%;
+    font: 600 1.65cqw 'Source Serif 4', Georgia, serif;
+}
+[data-plan-diagram="anwesen"] .tn-art span:nth-of-type(2) { color: white; font: 1.12cqw monospace; }
+[data-plan-diagram="anwesen"] .tn-art span:last-child { color: #98462a; font: 1.3cqw monospace; }
+.tn-hut {
+    position: absolute;
+    width: 1.389cqw;
+    background: #a57854;
+    border: 1px solid #60432d;
+    border-radius: 1px;
+    transform-origin: top left;
+}
+.tn-hut-0 { width: 1.65cqw; background: #a5623a; rotate: 11deg; }
+.tn-hut-2 { background: #97684b; rotate: -11deg; }
+.tn-plans .tn-stop {
+    position: static;
+    padding: 0;
+    color: var(--ink);
+    text-align: left;
+    font: 500 1.43cqw/1.35 'Figtree', sans-serif;
+}
+.tn-stop strong {
+    display: flex;
+    align-items: center;
+    gap: .65cqw;
+    margin-bottom: .45cqw;
+    font-size: 1.53cqw;
+}
+.tn-stop b, .tn-number {
+    display: grid;
+    place-items: center;
+    width: 2.45cqw;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: var(--teal);
+    color: var(--paper);
+    font-weight: 700;
+}
+.tn-history b { background: #98462a; }
+.tn-number {
+    position: absolute;
+    translate: -50% -50%;
+    width: 2.986cqw;
+    background: var(--tn-pin) center / contain no-repeat;
+}
+.tn-history .tn-number { background-image: var(--tn-history); }
+.tn-stop:is(:hover, :focus-visible, [aria-pressed=true]) .tn-number {
+    outline: .24cqw solid var(--ink);
+    box-shadow: 0 0 0 .58cqw var(--gold);
+}
+.tn-reference { padding: 2.2cqw 2.45cqw; font-size: 1.5cqw; border-top: 2px solid #d6c8ae; }
+@media (max-width: 1150px), (max-height: 615px) {
+    .city-plan[data-atlas="tennessee"] nav { flex-wrap: wrap; }
+    .city-plan[data-atlas="tennessee"] nav button { flex-basis: 24%; min-height: 40px; }
+}

@@ -26,6 +26,9 @@ final class MaddraxiversumCoasts
     /** @var array<int, Block> */
     private array $blocks = [];
 
+    /** @var array<string, bool> */
+    private array $landByPoint = [];
+
     public function fingerprint(): string
     {
         return hash('sha256', $this->source());
@@ -98,6 +101,21 @@ final class MaddraxiversumCoasts
     }
 
     public function onLand(float $lat, float $lon): bool
+    {
+        // Nur das Küstenrelief ist für alle Freischaltungen gleich. Die beiden
+        // Koordinaten bleiben auch unmittelbar am Ufer ohne Rundung erhalten.
+        $key = pack('dd', $lat, $lon);
+        if (isset($this->landByPoint[$key])) {
+            return $this->landByPoint[$key];
+        }
+        if (count($this->landByPoint) >= 256) {
+            $this->landByPoint = [];
+        }
+
+        return $this->landByPoint[$key] = $this->containsLand($lat, $lon);
+    }
+
+    private function containsLand(float $lat, float $lon): bool
     {
         foreach ($this->rings($lon, $lat, $lon, $lat) as $ring) {
             [$x1, $y1] = array_last($ring);

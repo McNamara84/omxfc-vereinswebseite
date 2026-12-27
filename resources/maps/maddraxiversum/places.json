@@ -5483,5 +5483,121 @@
         "planAtlas": "virginia",
         "planTitle": "Zur Küste südlich des Kaps",
         "cityPlanSite": "kleine-stadt"
+    },
+    {
+        "name": "Godswill",
+        "region": "tennessee",
+        "type": "city",
+        "lat": 35.972778,
+        "lon": -83.942222,
+        "minZoom": 7,
+        "side": "left",
+        "width": 100,
+        "category": "Stadt",
+        "heading": "Zwischen Sumpf und Stahlgerippen",
+        "description": "Hinter dem Ringgraben steigt das Gelände zum Kirchplatz an. Die Basilika St. Pain überragt die Holzhütten. An ihrer Westseite liegt Saint Therese’s Last Rest mit dem Weihwasserlager im Keller.",
+        "note": "Das frühere Knoxville liegt am Fuß der Appalachen. Der Ortsplan zeigt auch die vier Brücken vor dem Angriff von 2517.",
+        "source": "MX 40, HC 18",
+        "url": "https://de.maddraxikon.com/index.php?title=Godswill&oldid=124993",
+        "cityPlan": "godswill",
+        "planAtlas": "tennessee",
+        "planTitle": "Godswill und St. Pain",
+        "aliases": [
+            "Knoxville"
+        ]
+    },
+    {
+        "name": "Memvess",
+        "region": "tennessee",
+        "type": "city",
+        "lat": 35.149444,
+        "lon": -90.048889,
+        "minZoom": 7,
+        "side": "right",
+        "width": 108,
+        "category": "Stadt",
+        "heading": "Handel am Miispii",
+        "description": "Für die Truveers ist das frühere Memphis ein heiliger Ort. In der Nacht zum 16. August erwarten sie die Rückkehr des King. Zum Fest füllen sich die Straßen mit Händlern und Pilgern.",
+        "note": "Im früheren Memphis unterhält der Weltrat 2556 einen Außenposten. Im Süden der Stadt liegt Greaseland.",
+        "source": "MX 41, HC 26",
+        "url": "https://de.maddraxikon.com/index.php?title=Memvess&oldid=124992",
+        "cityPlan": "memvess",
+        "planAtlas": "tennessee",
+        "planTitle": "Memvess und Greaseland",
+        "aliases": [
+            "Memphis"
+        ],
+        "labelAnchors": {
+            "7": [
+                [
+                    -19,
+                    27
+                ]
+            ],
+            "8": [
+                [
+                    -20,
+                    20
+                ]
+            ]
+        }
+    },
+    {
+        "name": "Lynchburg (Tennessee)",
+        "region": "tennessee",
+        "type": "city",
+        "lat": 35.281944,
+        "lon": -86.377778,
+        "minZoom": 8,
+        "side": "right",
+        "width": 116,
+        "category": "Stadtort",
+        "heading": "Bei der alten Brennerei",
+        "description": "Im August 2517 besuchten Matt und Aruula die Schenke. Als Aruula unter Mordverdacht geriet, flohen sie zu Pferd. Später nahm Schlomo Weinstein sie in seinem rosa Cadillac mit nach Memvess.",
+        "note": "Von Lynchburg blieben drei Schuppen, das Home of Mister Jack und ein ausgedehnter Friedhof.",
+        "source": "MX 41, HC 19",
+        "url": "https://de.maddraxikon.com/index.php?title=Lynchburg&oldid=124996",
+        "cityPlan": "lynchburg",
+        "planAtlas": "tennessee",
+        "planTitle": "Zur Brennerei und zum Friedhof",
+        "mapName": "Lynchburg"
+    },
+    {
+        "name": "Kingsport",
+        "region": "tennessee",
+        "type": "history",
+        "lat": 36.548,
+        "lon": -82.56,
+        "minZoom": 10,
+        "side": "right",
+        "width": 115,
+        "category": "Früherer Ort",
+        "heading": "Im Norden des Great Valley",
+        "description": "Nahe der Nordgrenze des heutigen Tennessee lag Kingsport. Matt nannte den Ort 2517 zur Orientierung, als er über die Ebene blickte. Der Name bezeichnet hier den früheren Stadtort.",
+        "note": "Der frühere Stadtort liegt nordwestlich von Johnson City.",
+        "source": "MX 40",
+        "url": "https://de.maddraxikon.com/index.php?title=Tennessee&oldid=124991",
+        "cityPlan": "kingsport",
+        "planAtlas": "tennessee",
+        "planTitle": "Zum Great Valley"
+    },
+    {
+        "name": "Johnson City",
+        "region": "tennessee",
+        "type": "history",
+        "lat": 36.315,
+        "lon": -82.353,
+        "minZoom": 10,
+        "side": "right",
+        "width": 137,
+        "category": "Früherer Ort",
+        "heading": "Am Talrand",
+        "description": "Der zweite von Matt genannte Stadtort liegt am Fuß der Berge. Wenige Kilometer östlich führt das Tal in das Gebiet des alten Steinbruchs.",
+        "note": "Matt erinnerte sich an die Stadt, als er 2517 mit Aruula das Gebirge verließ.",
+        "source": "MX 40",
+        "url": "https://de.maddraxikon.com/index.php?title=Tennessee&oldid=124991",
+        "cityPlan": "johnson-city",
+        "planAtlas": "tennessee",
+        "planTitle": "An den Talrand"
     }
 ]

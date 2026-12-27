@@ -1,0 +1,72 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="1152" height="731" viewBox="0 0 1152 731" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Geometrie   /   Graceland Mansion">
+<g id="Flur">
+<rect x="285" y="360" width="560" height="120" rx="1" fill="#EADFC9"/>
+<mask id="stroke0_0_360" fill="white">
+<path d="M285 361C285 360.448 285.448 360 286 360H844C844.552 360 845 360.448 845 361V479C845 479.552 844.552 480 844 480H286C285.448 480 285 479.552 285 479V361Z"/>
+</mask>
+<rect x="285" y="360" width="560" height="120" rx="1" stroke-width="12" stroke="#0D2939" mask="url(#stroke0_0_360)"/>
+</g>
+<g id="Treppe">
+<rect x="374" y="474" width="166" height="182" rx="1" fill="#DBE2CB"/>
+<mask id="stroke1_0_360" fill="white">
+<path d="M374 475C374 474.448 374.448 474 375 474H539C539.552 474 540 474.448 540 475V655C540 655.552 539.552 656 539 656H375C374.448 656 374 655.552 374 655V475Z"/>
+</mask>
+<rect x="374" y="474" width="166" height="182" rx="1" stroke-width="12" stroke="#0D2939" mask="url(#stroke1_0_360)"/>
+</g>
+<g id="Zimmerflucht">
+<rect x="285" y="184" width="282" height="182" rx="1" fill="#E1D2B6"/>
+<mask id="stroke2_0_360" fill="white">
+<path d="M285 185C285 184.448 285.448 184 286 184H566C566.552 184 567 184.448 567 185V365C567 365.552 566.552 366 566 366H286C285.448 366 285 365.552 285 365V185Z"/>
+</mask>
+<rect x="285" y="184" width="282" height="182" rx="1" stroke-width="12" stroke="#0D2939" mask="url(#stroke2_0_360)"/>
+</g>
+<g id="Bad">
+<rect x="561" y="184" width="284" height="182" rx="1" fill="#C1DAD5"/>
+<mask id="stroke3_0_360" fill="white">
+<path d="M561 185C561 184.448 561.448 184 562 184H844C844.552 184 845 184.448 845 185V365C845 365.552 844.552 366 844 366H562C561.448 366 561 365.552 561 365V185Z"/>
+</mask>
+<rect x="561" y="184" width="284" height="182" rx="1" stroke-width="12" stroke="#0D2939" mask="url(#stroke3_0_360)"/>
+</g>
+<g id="Nebenr&#195;&#164;ume">
+<rect x="595" y="474" width="250" height="134" rx="1" fill="#E1D2B6"/>
+<mask id="stroke4_0_360" fill="white">
+<path d="M595 475C595 474.448 595.448 474 596 474H844C844.552 474 845 474.448 845 475V607C845 607.552 844.552 608 844 608H596C595.448 608 595 607.552 595 607V475Z"/>
+</mask>
+<rect x="595" y="474" width="250" height="134" rx="1" stroke-width="12" stroke="#0D2939" mask="url(#stroke4_0_360)"/>
+</g>
+<rect id="Durchgang" x="392" y="359" width="65" height="8" fill="#F4E7CA"/>
+<rect id="Durchgang_2" x="671" y="359" width="65" height="8" fill="#F4E7CA"/>
+<rect id="Durchgang_3" x="657" y="473" width="65" height="8" fill="#F4E7CA"/>
+<rect id="Durchgang_4" x="399" y="473" width="117" height="8" fill="#F4E7CA"/>
+<rect id="Treppe_2" x="402" y="477" width="110" height="157" fill="#F2E8D5" stroke-width="2" stroke="#6F4A35"/>
+<rect id="Stufe" x="401" y="489.25" width="112" height="1.3" fill="#6F4A35"/>
+<rect id="Stufe_2" x="401" y="502.5" width="112" height="1.3" fill="#6F4A35"/>
+<rect id="Stufe_3" x="401" y="515.75" width="112" height="1.3" fill="#6F4A35"/>
+<rect id="Stufe_4" x="401" y="529" width="112" height="1.3" fill="#6F4A35"/>
+<rect id="Stufe_5" x="401" y="542.25" width="112" height="1.3" fill="#6F4A35"/>
+<rect id="Stufe_6" x="401" y="555.5" width="112" height="1.3" fill="#6F4A35"/>
+<rect id="Stufe_7" x="401" y="568.75" width="112" height="1.3" fill="#6F4A35"/>
+<rect id="Stufe_8" x="401" y="582" width="112" height="1.3" fill="#6F4A35"/>
+<rect id="Stufe_9" x="401" y="595.25" width="112" height="1.3" fill="#6F4A35"/>
+<rect id="Stufe_10" x="401" y="608.5" width="112" height="1.3" fill="#6F4A35"/>
+<rect id="Stufe_11" x="401" y="621.75" width="112" height="1.3" fill="#6F4A35"/>
+<rect id="Falte   /   blauer Vorhang" x="391" y="490" width="14" height="18" rx="3" fill="#17374E"/>
+<rect id="Falte   /   blauer Vorhang_2" x="403" y="490" width="14" height="18" rx="3" fill="#24547B"/>
+<rect id="Falte   /   blauer Vorhang_3" x="415" y="490" width="14" height="18" rx="3" fill="#17374E"/>
+<rect id="Falte   /   blauer Vorhang_4" x="427" y="490" width="14" height="18" rx="3" fill="#24547B"/>
+<rect id="Falte   /   blauer Vorhang_5" x="439" y="490" width="14" height="18" rx="3" fill="#17374E"/>
+<rect id="Falte   /   blauer Vorhang_6" x="451" y="490" width="14" height="18" rx="3" fill="#24547B"/>
+<rect id="Falte   /   blauer Vorhang_7" x="463" y="490" width="14" height="18" rx="3" fill="#17374E"/>
+<rect id="Falte   /   blauer Vorhang_8" x="475" y="490" width="14" height="18" rx="3" fill="#24547B"/>
+<rect id="Falte   /   blauer Vorhang_9" x="487" y="490" width="14" height="18" rx="3" fill="#17374E"/>
+<rect id="Falte   /   blauer Vorhang_10" x="499" y="490" width="14" height="18" rx="3" fill="#24547B"/>
+<rect id="Falte   /   blauer Vorhang_11" x="511" y="490" width="14" height="18" rx="3" fill="#17374E"/>
+<line id="Pendel" x1="460.038" y1="500.448" x2="411.038" y2="569.448" stroke-width="5" stroke="#0D2939"/>
+<circle id="Rundklinge" cx="408" cy="569" r="24" fill="#92A7AA" stroke-width="2" stroke="#103242"/>
+<rect id="Wandspiegel" x="823" y="225" width="20" height="80" rx="1" fill="#A2E0E2" stroke-width="2" stroke="#0D2939"/>
+<line id="Spiegelglas" x1="824.151" y1="257.151" x2="838.151" y2="243.151" stroke-width="2.4" stroke="#FFFDF6"/>
+<line id="Spiegelglas_2" x1="824.151" y1="275.151" x2="838.151" y2="261.151" stroke-width="2.4" stroke="#FFFDF6"/>
+<path id="Verborgener Durchgang" d="M845 262.5H847.407M871 262.5H868.593M851.259 262.5H856.074M859.926 262.5H864.741" stroke-width="5" stroke="#98462A"/>
+</g>
+</svg>

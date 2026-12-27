@@ -1,0 +1,3080 @@
+{
+    "name": "Tennessee",
+    "sections": {
+        "uebersicht": {
+            "group": "Tennessee",
+            "name": "Bundesstaat",
+            "title": "Tennessee",
+            "category": "Meeraka",
+            "zoom": 7,
+            "scale": 1,
+            "distance": "100 km",
+            "origin": [
+                7976,
+                12483
+            ],
+            "description": "Am Miispii liegt Memvess. Weiter östlich, im Hügelland, liegt Lynchburg. Am Fuß der Appalachen haben die Rev’rends zwischen Sümpfen und Ruinen Godswill errichtet.",
+            "note": "MX 40, 41, 689",
+            "url": "https://de.maddraxikon.com/index.php?title=Tennessee&oldid=124991",
+            "next": "great-valley",
+            "points": [
+                {
+                    "site": "memvess",
+                    "x": 212,
+                    "y": 480,
+                    "labelX": 240,
+                    "labelY": 476,
+                    "width": 102,
+                    "direction": "Am Ostufer des Miispii",
+                    "next": "memvess",
+                    "marker": true
+                },
+                {
+                    "site": "godswill",
+                    "x": 768,
+                    "y": 388,
+                    "labelX": 638,
+                    "labelY": 389,
+                    "width": 102,
+                    "direction": "Am Kirchplatz innerhalb des Ringgrabens",
+                    "next": "godswill",
+                    "marker": true
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Miispii",
+                    "text": "Im Westen folgt die Grenze dem gewundenen Fluss. In Memvess löschen Schiffer ihre Ladung."
+                },
+                {
+                    "heading": "Vor den Bergen",
+                    "text": "Die Höhenzüge der Appalachen laufen schräg durch den Osten Tennessees. Davor liegen das Great Valley, die verzweigten Arme des Douglas Lake und die Ruinen von Knoxville."
+                }
+            ],
+            "labels": [
+                {
+                    "name": "TENNESSEE",
+                    "x": 522,
+                    "y": 399,
+                    "kind": "state"
+                }
+            ]
+        },
+        "westen": {
+            "group": "Tennessee",
+            "name": "West",
+            "title": "Am Miispii",
+            "category": "Westen",
+            "zoom": 8,
+            "scale": 1,
+            "distance": "50 km",
+            "origin": [
+                16125,
+                25363
+            ],
+            "description": "Die Flussbögen im Westen führen nach Memvess. Auf dem Ostufer kamen noch 2556 Waren aus der Gegend von Sai’loois an. Weiter landeinwärts führt der Weg ins dünn besiedelte Land um Lynchburg.",
+            "note": "MX 41, 689",
+            "url": "https://de.maddraxikon.com/index.php?title=Miispii&oldid=120094",
+            "next": "miispii",
+            "points": [
+                {
+                    "site": "memvess",
+                    "x": 250,
+                    "y": 563,
+                    "labelX": 278,
+                    "labelY": 564,
+                    "width": 102,
+                    "direction": "Am Ostufer des Miispii",
+                    "next": "memvess",
+                    "marker": true
+                },
+                {
+                    "site": "lynchburg",
+                    "x": 919,
+                    "y": 533,
+                    "labelX": 779,
+                    "labelY": 534,
+                    "width": 112,
+                    "direction": "Südwestlich der Brennerei",
+                    "next": "lynchburg",
+                    "marker": true
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Eine Stadt am Ufer",
+                    "text": "Memvess liegt nur noch an einem Ufer des Flusses. Auf der anderen Seite erlosch das Stadtleben. Aus den abgetragenen Randbezirken stammt ein Teil des Materials für den Stadtkern."
+                }
+            ],
+            "labels": [
+                {
+                    "name": "TENNESSEE",
+                    "x": 535,
+                    "y": 380,
+                    "kind": "state"
+                }
+            ]
+        },
+        "osten": {
+            "group": "Tennessee",
+            "name": "Ost",
+            "title": "Vor den Bergen",
+            "category": "Osten",
+            "zoom": 8,
+            "scale": 1,
+            "distance": "50 km",
+            "origin": [
+                16906,
+                25363
+            ],
+            "description": "Die Höhenzüge der Appalachen laufen schräg durch den Osten Tennessees. Davor liegen das Great Valley, die verzweigten Arme des Douglas Lake und die Ruinen von Knoxville.",
+            "note": "MX 40, HC 18",
+            "url": "https://de.maddraxikon.com/index.php?title=Tennessee&oldid=124991",
+            "next": "talrand",
+            "points": [
+                {
+                    "site": "lynchburg",
+                    "x": 138,
+                    "y": 533,
+                    "labelX": 166,
+                    "labelY": 534,
+                    "width": 112,
+                    "direction": "Südwestlich der Brennerei",
+                    "next": "lynchburg",
+                    "marker": true
+                },
+                {
+                    "site": "godswill",
+                    "x": 581,
+                    "y": 378,
+                    "labelX": 609,
+                    "labelY": 379,
+                    "width": 102,
+                    "direction": "Am Kirchplatz innerhalb des Ringgrabens",
+                    "next": "godswill",
+                    "marker": true
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Great Valley",
+                    "text": "Vom Rand des Gebirges blickten Matt und Aruula über die Ebene. Matt erinnerte sich an zwei Städte, die hier einmal standen. Kingsport lag im Nordwesten, Johnson City weiter südöstlich."
+                }
+            ],
+            "labels": [
+                {
+                    "name": "TENNESSEE",
+                    "x": 333,
+                    "y": 367,
+                    "kind": "state"
+                },
+                {
+                    "name": "Appalachen",
+                    "x": 774,
+                    "y": 324,
+                    "kind": "relief"
+                }
+            ]
+        },
+        "huegelland": {
+            "group": "Tennessee",
+            "name": "Hügelland",
+            "title": "Zwischen den Tälern",
+            "category": "Mittleres Tennessee",
+            "zoom": 9,
+            "scale": 1,
+            "distance": "25 km",
+            "origin": [
+                33801,
+                51136
+            ],
+            "description": "Matt und Aruula zogen von Godswill nach Westen. Auf dem Weg nach Lynchburg folgten sie zeitweise dem früheren Highway 50. Vom alten Belag blieben überwucherte Reste.",
+            "note": "MX 41",
+            "url": "https://de.maddraxikon.com/index.php?title=Tennessee&oldid=124991",
+            "next": "wasserscheide",
+            "points": [
+                {
+                    "site": "lynchburg",
+                    "x": 286,
+                    "y": 656,
+                    "labelX": 314,
+                    "labelY": 657,
+                    "width": 112,
+                    "direction": "Südwestlich der Brennerei",
+                    "next": "lynchburg",
+                    "marker": true
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Highway 50",
+                    "text": "Zwischen Gras und Unkraut sind noch Platten aus Beton und Asphalt zu erkennen. Der Abschnitt führt von Südosten in die Gegend der Brennerei. Der genaue Fußweg der beiden ist unbekannt."
+                }
+            ],
+            "labels": [
+                {
+                    "name": "TENNESSEE",
+                    "x": 532,
+                    "y": 393,
+                    "kind": "state"
+                }
+            ]
+        },
+        "wasserscheide": {
+            "group": "Tennessee",
+            "name": "Wasserscheide",
+            "title": "Das Hügelland",
+            "category": "Gelände",
+            "zoom": 10,
+            "scale": 1,
+            "distance": "10 km",
+            "origin": [
+                68346,
+                102705
+            ],
+            "description": "Bewaldete Höhen trennen die Flusstäler. Erst im Süden lässt sich der Weg der beiden an einem konkreten Straßenabschnitt wiederfinden. Dort liegt das Home of Mister Jack.",
+            "note": "MX 41, HC 19",
+            "url": "https://de.maddraxikon.com/index.php?title=Lynchburg&oldid=124996",
+            "next": "highway",
+            "points": [],
+            "more": [
+                {
+                    "heading": "Der Süden",
+                    "text": "Im Hügelland versteckt sich der kleine Stadtort. Die Brennerei bot Reisenden einen Platz für die Nacht. Dicht daneben begann das Gräberfeld mit seinen Kreuzen aus Fassholz."
+                }
+            ]
+        },
+        "great-valley": {
+            "group": "Great Valley",
+            "name": "Great Valley",
+            "title": "Great Valley",
+            "category": "Appalachen",
+            "zoom": 9,
+            "scale": 1,
+            "distance": "25 km",
+            "origin": [
+                34781,
+                50992
+            ],
+            "description": "Vom Rand des Gebirges blickten Matt und Aruula über die Ebene. Matt erinnerte sich an zwei Städte, die hier einmal standen. Kingsport lag im Nordwesten, Johnson City weiter südöstlich.",
+            "note": "MX 40",
+            "url": "https://de.maddraxikon.com/index.php?title=Tennessee&oldid=124991",
+            "next": "talrand",
+            "points": [
+                {
+                    "site": "godswill",
+                    "x": 193,
+                    "y": 490,
+                    "labelX": 221,
+                    "labelY": 491,
+                    "width": 102,
+                    "direction": "Am Kirchplatz innerhalb des Ringgrabens",
+                    "next": "godswill",
+                    "marker": true
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Kingsport",
+                    "text": "Nahe der Nordgrenze des heutigen Tennessee lag Kingsport. Matt nannte den Ort 2517 zur Orientierung, als er über die Ebene blickte. Der Name bezeichnet hier den früheren Stadtort."
+                }
+            ],
+            "labels": [
+                {
+                    "name": "Great Valley",
+                    "x": 546,
+                    "y": 359,
+                    "kind": "relief"
+                }
+            ]
+        },
+        "talrand": {
+            "group": "Great Valley",
+            "name": "Talrand",
+            "title": "Der Talrand",
+            "category": "Great Valley",
+            "zoom": 10,
+            "scale": 1,
+            "distance": "10 km",
+            "origin": [
+                70438,
+                102248
+            ],
+            "description": "Nach fast zwei Wochen im Gebirge erreichten die beiden die Steilwand über einem alten Steinbruch. Mit Rev’rend Rage ging es von hier auf einer alkoholbetriebenen Maschine weiter.",
+            "note": "MX 40",
+            "url": "https://de.maddraxikon.com/index.php?title=Die_Faust_Gottes&oldid=122812",
+            "next": "steinbruch",
+            "points": [
+                {
+                    "site": "kingsport",
+                    "x": 516,
+                    "y": 197,
+                    "labelX": 544,
+                    "labelY": 198,
+                    "width": 104,
+                    "direction": "Nordwestlich von Johnson City, nahe der Grenze",
+                    "next": "kingsport",
+                    "marker": true
+                },
+                {
+                    "site": "johnson-city",
+                    "x": 666,
+                    "y": 408,
+                    "labelX": 694,
+                    "labelY": 409,
+                    "width": 132,
+                    "direction": "Südöstlich von Kingsport, westlich des Steinbruchs",
+                    "next": "johnson-city",
+                    "marker": true
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Johnson City",
+                    "text": "Der zweite von Matt genannte Stadtort liegt am Fuß der Berge. Wenige Kilometer östlich führt das Tal in das Gebiet des alten Steinbruchs."
+                }
+            ],
+            "labels": [
+                {
+                    "name": "Great Valley",
+                    "x": 410,
+                    "y": 465,
+                    "kind": "relief"
+                }
+            ]
+        },
+        "kingsport": {
+            "group": "Great Valley",
+            "name": "Kingsport",
+            "title": "Kingsport",
+            "category": "Früherer Ort",
+            "zoom": 12,
+            "scale": 1,
+            "distance": "2 km",
+            "origin": [
+                283239,
+                409473
+            ],
+            "description": "Nahe der Nordgrenze des heutigen Tennessee lag Kingsport. Matt nannte den Ort 2517 zur Orientierung, als er über die Ebene blickte. Der Name bezeichnet hier den früheren Stadtort.",
+            "note": "MX 40",
+            "url": "https://de.maddraxikon.com/index.php?title=Tennessee&oldid=124991",
+            "next": "johnson-city",
+            "points": [
+                {
+                    "site": "kingsport",
+                    "x": 576,
+                    "y": 308,
+                    "labelX": 604,
+                    "labelY": 309,
+                    "width": 104,
+                    "direction": "Nordwestlich von Johnson City, nahe der Grenze",
+                    "next": "johnson-city",
+                    "marker": true
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Johnson City",
+                    "text": "Der zweite von Matt genannte Stadtort liegt am Fuß der Berge. Wenige Kilometer östlich führt das Tal in das Gebiet des alten Steinbruchs."
+                }
+            ]
+        },
+        "johnson-city": {
+            "group": "Great Valley",
+            "name": "Johnson City",
+            "title": "Johnson City",
+            "category": "Früherer Ort",
+            "zoom": 12,
+            "scale": 1,
+            "distance": "2 km",
+            "origin": [
+                283842,
+                410218
+            ],
+            "description": "Der zweite von Matt genannte Stadtort liegt am Fuß der Berge. Wenige Kilometer östlich führt das Tal in das Gebiet des alten Steinbruchs.",
+            "note": "MX 40",
+            "url": "https://de.maddraxikon.com/index.php?title=Tennessee&oldid=124991",
+            "next": "steinbruch",
+            "points": [
+                {
+                    "site": "johnson-city",
+                    "x": 576,
+                    "y": 406,
+                    "labelX": 604,
+                    "labelY": 407,
+                    "width": 132,
+                    "direction": "Südöstlich von Kingsport, westlich des Steinbruchs",
+                    "next": "steinbruch",
+                    "marker": true
+                },
+                {
+                    "site": "steinbruch",
+                    "label": "Steinbruch",
+                    "x": 758,
+                    "y": 412,
+                    "labelX": 774,
+                    "labelY": 282,
+                    "width": 120,
+                    "direction": "Östlich von Johnson City",
+                    "next": "steinbruch"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Am Steinbruch",
+                    "text": "Unter der Steilwand öffnet sich die Ebene. Von hier führt die Reise zum nordwestlichen Ufer des Douglas Lake und weiter nach Godswill. Rage schaffte in zwei Stunden mehrere Tagesmärsche."
+                }
+            ]
+        },
+        "steinbruch": {
+            "group": "Great Valley",
+            "name": "Steinbruch",
+            "title": "Am Steinbruch",
+            "category": "Great Valley",
+            "zoom": 12,
+            "scale": 1,
+            "distance": "2 km",
+            "origin": [
+                284023,
+                410224
+            ],
+            "description": "Unter der Steilwand öffnet sich die Ebene. Von hier führt die Reise zum nordwestlichen Ufer des Douglas Lake und weiter nach Godswill. Rage schaffte in zwei Stunden mehrere Tagesmärsche.",
+            "note": "MX 40",
+            "url": "https://de.maddraxikon.com/index.php?title=Tennessee&oldid=124991",
+            "next": "seenland",
+            "points": [
+                {
+                    "site": "johnson-city",
+                    "x": 394,
+                    "y": 400,
+                    "labelX": 422,
+                    "labelY": 401,
+                    "width": 132,
+                    "direction": "Südöstlich von Kingsport, westlich des Steinbruchs",
+                    "next": "johnson-city",
+                    "marker": true
+                },
+                {
+                    "site": "steinbruch",
+                    "x": 576,
+                    "y": 406,
+                    "labelX": 628,
+                    "labelY": 336,
+                    "width": 232,
+                    "direction": "Östlich von Johnson City",
+                    "next": "seenland"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Das Schilfufer",
+                    "text": "Matt und Aruula saßen hinter Rage auf der Maschine. Zwischen Gras und Schilf folgten sie dem Nordwestufer. Jenseits des Sees lag das Gebirge, das sie gerade hinter sich gelassen hatten."
+                }
+            ]
+        },
+        "seenland": {
+            "group": "Douglas Lake",
+            "name": "Seenland",
+            "title": "Douglas Lake",
+            "category": "Seenland",
+            "zoom": 10,
+            "scale": 1,
+            "distance": "10 km",
+            "origin": [
+                69625,
+                102563
+            ],
+            "description": "Die Wasserarme reichen weit in die Täler. Am flacheren Nordwestufer durchziehen breite Schilfgürtel das Grasland. Im Osten zeichnen sich die Appalachen hinter dem See ab.",
+            "note": "MX 40",
+            "url": "https://de.maddraxikon.com/index.php?title=Douglas_Lake&oldid=121107",
+            "next": "trasse",
+            "points": [
+                {
+                    "site": "godswill",
+                    "x": 322,
+                    "y": 402,
+                    "labelX": 350,
+                    "labelY": 403,
+                    "width": 102,
+                    "direction": "Am Kirchplatz innerhalb des Ringgrabens",
+                    "next": "godswill",
+                    "marker": true
+                },
+                {
+                    "site": "douglas-lake",
+                    "label": "Nordwestufer",
+                    "x": 692,
+                    "y": 350,
+                    "labelX": 728,
+                    "labelY": 284,
+                    "width": 143,
+                    "direction": "Am nordwestlichen Ufer des Douglas Lake",
+                    "next": "douglas-lake"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Die alte Trasse",
+                    "text": "Vom Ufer führte ein alter Highway nach Westen. Auf dem Weg nach Godswill überquerten die Reisenden Wasserarme auf einer Holzbrücke und einem Viadukt."
+                }
+            ],
+            "labels": [
+                {
+                    "name": "Douglas Lake",
+                    "x": 693,
+                    "y": 450,
+                    "kind": "water"
+                }
+            ]
+        },
+        "trasse": {
+            "group": "Douglas Lake",
+            "name": "Trasse",
+            "title": "Die alte Trasse",
+            "category": "Douglas Lake",
+            "zoom": 11,
+            "scale": 1,
+            "distance": "5 km",
+            "origin": [
+                139884,
+                205532
+            ],
+            "description": "Vom Ufer führte ein alter Highway nach Westen. Auf dem Weg nach Godswill überquerten die Reisenden Wasserarme auf einer Holzbrücke und einem Viadukt.",
+            "note": "MX 40",
+            "url": "https://de.maddraxikon.com/index.php?title=Douglas_Lake&oldid=121107",
+            "next": "uebergaenge",
+            "points": [
+                {
+                    "site": "douglas-lake",
+                    "x": 751,
+                    "y": 293,
+                    "labelX": 792,
+                    "labelY": 196,
+                    "width": 113,
+                    "direction": "Am nordwestlichen Ufer des Douglas Lake",
+                    "next": "douglas-lake"
+                },
+                {
+                    "site": "holzbruecke",
+                    "x": 586,
+                    "y": 424,
+                    "labelX": 553,
+                    "labelY": 536,
+                    "width": 122,
+                    "direction": "Südwestlich des Viadukts",
+                    "next": "uebergaenge"
+                },
+                {
+                    "site": "viadukt",
+                    "x": 781,
+                    "y": 327,
+                    "labelX": 814,
+                    "labelY": 399,
+                    "width": 96,
+                    "direction": "Auf der östlichen Seite der beiden Übergänge",
+                    "next": "uebergaenge"
+                },
+                {
+                    "site": "french-board",
+                    "label": "French Board",
+                    "x": 203,
+                    "y": 433,
+                    "labelX": 208,
+                    "labelY": 529,
+                    "width": 137,
+                    "direction": "Östlich der Flussweitung",
+                    "next": "french-board"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Zwei Übergänge",
+                    "text": "Der Viadukt überspannt einen langen Arm im Nordosten. Die kürzere Holzbrücke liegt im Südwesten auf der Seite von Godswill. Die breite Wasserfläche dazwischen gehört zum Douglas Lake."
+                }
+            ],
+            "labels": [
+                {
+                    "name": "Douglas Lake",
+                    "x": 673,
+                    "y": 349,
+                    "kind": "water"
+                }
+            ]
+        },
+        "douglas-lake": {
+            "group": "Douglas Lake",
+            "name": "Schilfufer",
+            "title": "Das Schilfufer",
+            "category": "Douglas Lake",
+            "zoom": 12,
+            "scale": 1,
+            "distance": "2 km",
+            "origin": [
+                280692,
+                411244
+            ],
+            "description": "Matt und Aruula saßen hinter Rage auf der Maschine. Zwischen Gras und Schilf folgten sie dem Nordwestufer. Jenseits des Sees lag das Gebirge, das sie gerade hinter sich gelassen hatten.",
+            "note": "MX 40",
+            "url": "https://de.maddraxikon.com/index.php?title=Douglas_Lake&oldid=121107",
+            "next": "uebergaenge",
+            "points": [
+                {
+                    "site": "douglas-lake",
+                    "label": "Schilf und Grasland",
+                    "x": 576,
+                    "y": 406,
+                    "labelX": 207,
+                    "labelY": 291,
+                    "width": 195,
+                    "direction": "Am nordwestlichen Ufer des Douglas Lake",
+                    "next": "uebergaenge"
+                },
+                {
+                    "site": "viadukt",
+                    "x": 637,
+                    "y": 473,
+                    "labelX": 731,
+                    "labelY": 520,
+                    "width": 96,
+                    "direction": "Auf der östlichen Seite der beiden Übergänge",
+                    "next": "uebergaenge"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Zwei Übergänge",
+                    "text": "Der Viadukt überspannt einen langen Arm im Nordosten. Die kürzere Holzbrücke liegt im Südwesten auf der Seite von Godswill. Die breite Wasserfläche dazwischen gehört zum Douglas Lake."
+                }
+            ],
+            "labels": [
+                {
+                    "name": "Douglas Lake",
+                    "x": 482,
+                    "y": 551,
+                    "kind": "water"
+                }
+            ]
+        },
+        "uebergaenge": {
+            "group": "Douglas Lake",
+            "name": "Übergänge",
+            "title": "Zwei Übergänge",
+            "category": "Alte Highwaytrasse",
+            "zoom": 12,
+            "scale": 1,
+            "distance": "2 km",
+            "origin": [
+                280571,
+                411398
+            ],
+            "description": "Der Viadukt überspannt einen langen Arm im Nordosten. Die kürzere Holzbrücke liegt im Südwesten auf der Seite von Godswill. Die breite Wasserfläche dazwischen gehört zum Douglas Lake.",
+            "note": "MX 40",
+            "url": "https://de.maddraxikon.com/index.php?title=Douglas_Lake&oldid=121107",
+            "next": "french-board",
+            "points": [
+                {
+                    "site": "viadukt",
+                    "x": 759,
+                    "y": 319,
+                    "labelX": 806,
+                    "labelY": 225,
+                    "width": 96,
+                    "direction": "Auf der östlichen Seite der beiden Übergänge",
+                    "next": "douglas-lake"
+                },
+                {
+                    "site": "holzbruecke",
+                    "x": 369,
+                    "y": 514,
+                    "labelX": 79,
+                    "labelY": 584,
+                    "width": 122,
+                    "direction": "Südwestlich des Viadukts",
+                    "next": "trasse"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Das Schilfufer",
+                    "text": "Matt und Aruula saßen hinter Rage auf der Maschine. Zwischen Gras und Schilf folgten sie dem Nordwestufer. Jenseits des Sees lag das Gebirge, das sie gerade hinter sich gelassen hatten."
+                }
+            ],
+            "labels": [
+                {
+                    "name": "Douglas Lake",
+                    "x": 526,
+                    "y": 349,
+                    "kind": "water"
+                }
+            ]
+        },
+        "french-board": {
+            "group": "Douglas Lake",
+            "name": "French Board",
+            "title": "French Board",
+            "category": "Flusslandschaft",
+            "zoom": 12,
+            "scale": 1,
+            "distance": "2 km",
+            "origin": [
+                279665,
+                411531
+            ],
+            "description": "Buchten und Seitenarme lassen den Fluss wie einen lang gezogenen See wirken. Halifax überquerte ihn 2517 auf einer Brücke. Jenseits des Wassers ging es durch sumpfiges Land weiter.",
+            "note": "HC 18",
+            "url": "https://de.maddraxikon.com/index.php?title=French_Board&oldid=124995",
+            "next": "flusssee",
+            "points": [
+                {
+                    "site": "godswill",
+                    "x": 124,
+                    "y": 328,
+                    "labelX": 152,
+                    "labelY": 329,
+                    "width": 102,
+                    "direction": "Am Kirchplatz innerhalb des Ringgrabens",
+                    "next": "godswill",
+                    "marker": true
+                },
+                {
+                    "site": "french-board",
+                    "x": 509,
+                    "y": 399,
+                    "labelX": 563,
+                    "labelY": 506,
+                    "width": 223,
+                    "direction": "Östlich der Flussweitung",
+                    "next": "flusssee"
+                },
+                {
+                    "site": "flusssee",
+                    "x": 390,
+                    "y": 379,
+                    "labelX": 285,
+                    "labelY": 273,
+                    "width": 100,
+                    "direction": "Etwa achteinhalb Kilometer östlich von Godswill",
+                    "next": "flusssee"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Sumpfland",
+                    "text": "Hinter der Brücke erreichte die Kolonne erst nach zwei Stunden eine alte Straße. Sie führte nach Süden ins Gebirge."
+                },
+                {
+                    "heading": "Der See im Fluss",
+                    "text": "Rund achteinhalb Kilometer östlich der Basilika weitet sich der Fluss zu einem See. Am Ufer kämpften die Rev’rends 2449 gegen die Sklavenjäger und Drakullen von Knoxville."
+                }
+            ],
+            "labels": [
+                {
+                    "name": "French Board",
+                    "x": 742,
+                    "y": 434,
+                    "kind": "water"
+                }
+            ]
+        },
+        "flusssee": {
+            "group": "Douglas Lake",
+            "name": "Flusssee",
+            "title": "Der See im Fluss",
+            "category": "Östlich von Godswill",
+            "zoom": 12,
+            "scale": 1,
+            "distance": "2 km",
+            "origin": [
+                279461,
+                411477
+            ],
+            "description": "Rund achteinhalb Kilometer östlich der Basilika weitet sich der Fluss zu einem See. Am Ufer kämpften die Rev’rends 2449 gegen die Sklavenjäger und Drakullen von Knoxville.",
+            "note": "HC 18",
+            "url": "https://de.maddraxikon.com/index.php?title=Godswill&oldid=124993",
+            "next": "kampf-am-see",
+            "points": [
+                {
+                    "site": "godswill",
+                    "x": 328,
+                    "y": 382,
+                    "labelX": 356,
+                    "labelY": 383,
+                    "width": 102,
+                    "direction": "Am Kirchplatz innerhalb des Ringgrabens",
+                    "next": "godswill",
+                    "marker": true
+                },
+                {
+                    "site": "flusssee",
+                    "label": "Weitung des Flusses",
+                    "x": 593,
+                    "y": 433,
+                    "labelX": 338,
+                    "labelY": 544,
+                    "width": 195,
+                    "direction": "Etwa achteinhalb Kilometer östlich von Godswill",
+                    "next": "kampf-am-see"
+                },
+                {
+                    "site": "french-board",
+                    "label": "Übergang",
+                    "x": 713,
+                    "y": 453,
+                    "labelX": 814,
+                    "labelY": 322,
+                    "width": 111,
+                    "direction": "Östlich der Flussweitung",
+                    "next": "french-board"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "2449",
+                    "text": "Am Seeufer griff ein Krake ins Kampfgeschehen ein."
+                },
+                {
+                    "heading": "Der Kampf am See",
+                    "text": "Am Ufer stand Rev’rend Blood mit zwölf Männern einer Übermacht gegenüber. Aus dem Wasser griff ein Krake an. Hagen Berger geriet mit seinem Flugzeug in die Schlacht."
+                }
+            ],
+            "labels": [
+                {
+                    "name": "French Board",
+                    "x": 853,
+                    "y": 459,
+                    "kind": "water"
+                }
+            ]
+        },
+        "umgebung": {
+            "group": "Godswill",
+            "name": "Umgebung",
+            "title": "Vor Godswill",
+            "category": "Appalachen",
+            "zoom": 10,
+            "scale": 1,
+            "distance": "10 km",
+            "origin": [
+                69425,
+                102558
+            ],
+            "description": "Im Osten liegen das Seenland und die Schilfufer. Nach Westen verdichtet sich die Bebauung des alten Knoxville. Zwischen den überwachsenen Ruinen führt der Weg zum Ringgraben.",
+            "note": "MX 40, HC 18",
+            "url": "https://de.maddraxikon.com/index.php?title=Godswill&oldid=124993",
+            "next": "knoxville",
+            "points": [
+                {
+                    "site": "godswill",
+                    "x": 522,
+                    "y": 407,
+                    "labelX": 550,
+                    "labelY": 408,
+                    "width": 102,
+                    "direction": "Am Kirchplatz innerhalb des Ringgrabens",
+                    "next": "godswill",
+                    "marker": true
+                },
+                {
+                    "site": "douglas-lake",
+                    "label": "Douglas Lake",
+                    "x": 892,
+                    "y": 355,
+                    "labelX": 862,
+                    "labelY": 278,
+                    "width": 137,
+                    "direction": "Am nordwestlichen Ufer des Douglas Lake",
+                    "next": "douglas-lake"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Godswill",
+                    "text": "Hinter dem Ringgraben steigt das Gelände zum Kirchplatz an. Die Basilika St. Pain überragt die Holzhütten. An ihrer Westseite liegt Saint Therese’s Last Rest mit dem Weihwasserlager im Keller."
+                }
+            ]
+        },
+        "knoxville": {
+            "group": "Godswill",
+            "name": "Knoxville",
+            "title": "Die alte Stadt",
+            "category": "Godswill",
+            "zoom": 11,
+            "scale": 1,
+            "distance": "5 km",
+            "origin": [
+                139389,
+                205523
+            ],
+            "description": "Die Flut von 2012 überschwemmte Knoxville. Heute liegen Sümpfe zwischen Trümmern und Stahlgerippen. Mitten darin steht der gedrängte Ort mit dem schwarzen Rundturm von St. Pain.",
+            "note": "HC 18, MX 40",
+            "url": "https://de.maddraxikon.com/index.php?title=Godswill&oldid=124993",
+            "next": "godswill",
+            "points": [
+                {
+                    "site": "godswill",
+                    "x": 506,
+                    "y": 406,
+                    "labelX": 374,
+                    "labelY": 407,
+                    "width": 102,
+                    "direction": "Am Kirchplatz innerhalb des Ringgrabens",
+                    "next": "godswill",
+                    "marker": true
+                },
+                {
+                    "site": "flusssee",
+                    "x": 639,
+                    "y": 432,
+                    "labelX": 628,
+                    "labelY": 274,
+                    "width": 100,
+                    "direction": "Etwa achteinhalb Kilometer östlich von Godswill",
+                    "next": "flusssee"
+                },
+                {
+                    "site": "french-board",
+                    "label": "Brücke",
+                    "x": 698,
+                    "y": 442,
+                    "labelX": 722,
+                    "labelY": 527,
+                    "width": 89,
+                    "direction": "Östlich der Flussweitung",
+                    "next": "french-board"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Flutwelle",
+                    "text": "Nach alten Chroniken brannte es nach einer Reaktorexplosion bei Knoxville. Die Flut löschte das Feuer."
+                },
+                {
+                    "heading": "Godswill",
+                    "text": "Hinter dem Ringgraben steigt das Gelände zum Kirchplatz an. Die Basilika St. Pain überragt die Holzhütten. An ihrer Westseite liegt Saint Therese’s Last Rest mit dem Weihwasserlager im Keller."
+                }
+            ],
+            "labels": [
+                {
+                    "name": "French Board",
+                    "x": 910,
+                    "y": 409,
+                    "kind": "water"
+                }
+            ]
+        },
+        "godswill": {
+            "group": "Godswill",
+            "name": "Godswill",
+            "title": "Godswill",
+            "category": "Stadt",
+            "zoom": 12,
+            "scale": 1,
+            "distance": "2 km",
+            "origin": [
+                279213,
+                411453
+            ],
+            "description": "Hinter dem Ringgraben steigt das Gelände zum Kirchplatz an. Die Basilika St. Pain überragt die Holzhütten. An ihrer Westseite liegt Saint Therese’s Last Rest mit dem Weihwasserlager im Keller.",
+            "note": "MX 40, HC 18",
+            "url": "https://de.maddraxikon.com/index.php?title=Godswill&oldid=124993",
+            "next": "ringgraben",
+            "points": [
+                {
+                    "site": "godswill",
+                    "label": "St. Pain · Ortsplan",
+                    "x": 576,
+                    "y": 406,
+                    "labelX": 566,
+                    "labelY": 270,
+                    "width": 195,
+                    "direction": "Am Kirchplatz innerhalb des Ringgrabens",
+                    "next": "ringgraben"
+                },
+                {
+                    "site": "flusssee",
+                    "label": "Seeufer",
+                    "x": 842,
+                    "y": 458,
+                    "labelX": 731,
+                    "labelY": 589,
+                    "width": 96,
+                    "direction": "Etwa achteinhalb Kilometer östlich von Godswill",
+                    "next": "flusssee"
+                },
+                {
+                    "site": "french-board",
+                    "label": "Brücke",
+                    "x": 961,
+                    "y": 478,
+                    "labelX": 939,
+                    "labelY": 359,
+                    "width": 89,
+                    "direction": "Östlich der Flussweitung",
+                    "next": "french-board"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Kirchplatz",
+                    "text": "Bei der Befreiung der Gefangenen 2517 wurden Brücken eingerissen. Der Rückblick zeigt die Anlage vor dem Angriff."
+                },
+                {
+                    "heading": "St. Pain",
+                    "text": "Der schwarze Turm überragt den Ort um mehr als hundert Meter. Durch ein Portal an der Theke gelangt man aus der Schankstube direkt in den Chorraum der Basilika."
+                }
+            ],
+            "labels": [
+                {
+                    "name": "French Board",
+                    "x": 972,
+                    "y": 546,
+                    "kind": "water"
+                }
+            ]
+        },
+        "ringgraben": {
+            "group": "Godswill",
+            "name": "Ringgraben",
+            "title": "St. Pain",
+            "category": "Ortsplan",
+            "profile": true,
+            "drawing": {
+                "title": "Ringgraben und Basilika",
+                "layers": [
+                    "ringgraben",
+                    "basilika"
+                ]
+            },
+            "description": "Der schwarze Turm überragt den Ort um mehr als hundert Meter. Durch ein Portal an der Theke gelangt man aus der Schankstube direkt in den Chorraum der Basilika.",
+            "note": "MX 40, HC 18",
+            "url": "https://de.maddraxikon.com/index.php?title=Basilika_St._Pain&oldid=124994",
+            "next": "bruecken",
+            "points": [
+                {
+                    "site": "ringgraben-1",
+                    "x": 313,
+                    "y": 312,
+                    "number": 1,
+                    "direction": "Mittig links im Plan. Rund zwanzig Fuß breit. Zu Fuß dauerte eine Runde um den Ort etwa eine Viertelstunde.",
+                    "next": "bruecken"
+                },
+                {
+                    "site": "ringgraben-2",
+                    "x": 448,
+                    "y": 377,
+                    "number": 2,
+                    "direction": "Mittig links im Plan. Saint Therese’s Last Rest liegt unmittelbar westlich der Basilika.",
+                    "next": "bruecken"
+                },
+                {
+                    "site": "ringgraben-3",
+                    "x": 499,
+                    "y": 374,
+                    "number": 3,
+                    "direction": "Mittig links im Plan. Hinter der Theke führt ein Durchgang durch das Regal in den Chorraum.",
+                    "next": "bruecken"
+                },
+                {
+                    "site": "ringgraben-4",
+                    "x": 566,
+                    "y": 315,
+                    "number": 4,
+                    "direction": "Mittig im Plan. Der schwarze Rundturm ist von weither zu sehen. Vor der Kirche öffnet sich der Platz.",
+                    "next": "bruecken"
+                },
+                {
+                    "site": "ringgraben-5",
+                    "x": 615,
+                    "y": 453,
+                    "number": 5,
+                    "direction": "Mittig im Plan. Die beiden Türflügel öffnen sich zum Kirchplatz. Ein Seitenausgang führt in den Hof.",
+                    "next": "bruecken"
+                },
+                {
+                    "site": "ringgraben-6",
+                    "x": 777,
+                    "y": 623,
+                    "number": 6,
+                    "direction": "Unten rechts im Plan. Zwischen Trümmern und Stahlgerippen des alten Knoxville wächst Schilf.",
+                    "next": "bruecken"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Heiligtum",
+                    "text": "In der Säule der Schankstube befindet sich eine Vitrine mit der Urne der heiligen Therese."
+                },
+                {
+                    "heading": "Godswill",
+                    "text": "Hinter dem Ringgraben steigt das Gelände zum Kirchplatz an. Die Basilika St. Pain überragt die Holzhütten. An ihrer Westseite liegt Saint Therese’s Last Rest mit dem Weihwasserlager im Keller."
+                }
+            ],
+            "labels": [
+                {
+                    "name": "Kirchplatz",
+                    "x": 566,
+                    "y": 486
+                }
+            ]
+        },
+        "bruecken": {
+            "group": "Godswill",
+            "name": "2517 · Brücken",
+            "title": "Vier Brücken",
+            "category": "Vor dem Angriff",
+            "year": "2517",
+            "profile": true,
+            "drawing": {
+                "title": "Vor dem Angriff",
+                "layers": [
+                    "ringgraben",
+                    "bruecken",
+                    "gefaengnis"
+                ]
+            },
+            "description": "Vier Brücken und vier Wege führten zum Kirchplatz. Östlich der Basilika lagen die Zellen. Beim Angriff gingen Brücken verloren. Nach der Befreiung begannen Gefangene, den Anbau abzutragen.",
+            "note": "MX 40",
+            "url": "https://de.maddraxikon.com/index.php?title=Godswill&oldid=124993",
+            "next": "ringgraben",
+            "points": [
+                {
+                    "site": "bruecken-1",
+                    "x": 313,
+                    "y": 312,
+                    "number": 1,
+                    "direction": "Mittig links im Plan. Rund zwanzig Fuß breit. Zu Fuß dauerte eine Runde um den Ort etwa eine Viertelstunde.",
+                    "next": "ringgraben"
+                },
+                {
+                    "site": "bruecken-2",
+                    "x": 448,
+                    "y": 377,
+                    "number": 2,
+                    "direction": "Mittig links im Plan. Saint Therese’s Last Rest liegt unmittelbar westlich der Basilika.",
+                    "next": "ringgraben"
+                },
+                {
+                    "site": "bruecken-3",
+                    "x": 499,
+                    "y": 374,
+                    "number": 3,
+                    "direction": "Mittig links im Plan. Hinter der Theke führt ein Durchgang durch das Regal in den Chorraum.",
+                    "next": "ringgraben"
+                },
+                {
+                    "site": "bruecken-4",
+                    "x": 566,
+                    "y": 315,
+                    "number": 4,
+                    "direction": "Mittig im Plan. Der schwarze Rundturm ist von weither zu sehen. Vor der Kirche öffnet sich der Platz.",
+                    "next": "ringgraben"
+                },
+                {
+                    "site": "bruecken-5",
+                    "x": 677,
+                    "y": 375,
+                    "number": 5,
+                    "historical": true,
+                    "direction": "Mittig rechts im Plan. Im Ostanbau lagen die Zellen. Nach der Befreiung begann der Abriss.",
+                    "next": "ringgraben"
+                },
+                {
+                    "site": "bruecken-6",
+                    "x": 774,
+                    "y": 619,
+                    "number": 6,
+                    "historical": true,
+                    "direction": "Unten rechts im Plan. Jeder Übergang hatte einen Weg zum Platz. Am Stand gab es religiöse Andenken.",
+                    "next": "ringgraben"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Ortskern",
+                    "text": "Zwischen rund 120 Holzhütten führten die vier schmalen Wege hinauf zum Kirchplatz."
+                },
+                {
+                    "heading": "St. Pain",
+                    "text": "Der schwarze Turm überragt den Ort um mehr als hundert Meter. Durch ein Portal an der Theke gelangt man aus der Schankstube direkt in den Chorraum der Basilika."
+                }
+            ],
+            "labels": [
+                {
+                    "name": "Kirchplatz",
+                    "x": 566,
+                    "y": 486
+                }
+            ]
+        },
+        "erzbergwerke": {
+            "group": "Godswill",
+            "name": "2449 · Bergwerk",
+            "title": "Die Erzbergwerke",
+            "category": "Rückblick",
+            "year": "2449",
+            "zoom": 12,
+            "scale": 1,
+            "distance": "2 km",
+            "origin": [
+                278991,
+                411289
+            ],
+            "description": "Am Hang verschlossen Eisentore den Zugang. In Körben fuhren Männer und Frauen in die Tiefe. Während des Kampfs am See erhoben sich die Gefangenen und eilten den Rev’rends zu Hilfe.",
+            "note": "HC 18",
+            "url": "https://de.maddraxikon.com/index.php?title=Godswill&oldid=124993",
+            "next": "kampf-am-see",
+            "points": [
+                {
+                    "site": "erzbergwerke",
+                    "label": "Eisentore am Hang",
+                    "x": 576,
+                    "y": 406,
+                    "labelX": 637,
+                    "labelY": 300,
+                    "width": 180,
+                    "direction": "Am Hang nordwestlich von Knoxville",
+                    "next": "kampf-am-see"
+                },
+                {
+                    "site": "knoxville-alt",
+                    "x": 798,
+                    "y": 570,
+                    "labelX": 858,
+                    "labelY": 632,
+                    "width": 106,
+                    "direction": "Am Kirchplatz innerhalb des Ringgrabens",
+                    "next": "bruecken"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Der Kampf am See",
+                    "text": "Am Ufer stand Rev’rend Blood mit zwölf Männern einer Übermacht gegenüber. Aus dem Wasser griff ein Krake an. Hagen Berger geriet mit seinem Flugzeug in die Schlacht."
+                }
+            ]
+        },
+        "kampf-am-see": {
+            "group": "Godswill",
+            "name": "2449 · Seeufer",
+            "title": "Der Kampf am See",
+            "category": "Rückblick",
+            "year": "2449",
+            "zoom": 12,
+            "scale": 1,
+            "distance": "2 km",
+            "origin": [
+                279478,
+                411505
+            ],
+            "description": "Am Ufer stand Rev’rend Blood mit zwölf Männern einer Übermacht gegenüber. Aus dem Wasser griff ein Krake an. Hagen Berger geriet mit seinem Flugzeug in die Schlacht.",
+            "note": "HC 18",
+            "url": "https://de.maddraxikon.com/index.php?title=Der_lange_Weg_nach_Waashton&oldid=123943",
+            "next": "flusssee",
+            "points": [
+                {
+                    "site": "seeufer",
+                    "x": 576,
+                    "y": 406,
+                    "labelX": 633,
+                    "labelY": 326,
+                    "width": 162,
+                    "direction": "Etwa achteinhalb Kilometer östlich von Godswill",
+                    "next": "flusssee"
+                },
+                {
+                    "site": "erzbergwerke",
+                    "label": "Bergwerke",
+                    "x": 88,
+                    "y": 190,
+                    "labelX": 145,
+                    "labelY": 132,
+                    "width": 118,
+                    "direction": "Am Hang nordwestlich von Knoxville",
+                    "next": "erzbergwerke"
+                },
+                {
+                    "site": "knoxville-alt",
+                    "x": 310,
+                    "y": 354,
+                    "labelX": 63,
+                    "labelY": 440,
+                    "width": 106,
+                    "direction": "Am Kirchplatz innerhalb des Ringgrabens",
+                    "next": "bruecken"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Die Erzbergwerke",
+                    "text": "Am Hang verschlossen Eisentore den Zugang. In Körben fuhren Männer und Frauen in die Tiefe. Während des Kampfs am See erhoben sich die Gefangenen und eilten den Rev’rends zu Hilfe."
+                }
+            ]
+        },
+        "sueden": {
+            "group": "Lynchburg",
+            "name": "Süden",
+            "title": "Richtung Lynchburg",
+            "category": "Süden",
+            "zoom": 9,
+            "scale": 1,
+            "distance": "25 km",
+            "origin": [
+                33510,
+                51190
+            ],
+            "description": "Zwei Wochen nach ihrer Begegnung mit Rage erreichten Matt und Aruula die Gegend von Lynchburg. Das Land war nur dünn besiedelt. Zeitweise folgten sie einem alten Highway.",
+            "note": "MX 41",
+            "url": "https://de.maddraxikon.com/index.php?title=Tennessee&oldid=124991",
+            "next": "highway",
+            "points": [
+                {
+                    "site": "lynchburg",
+                    "x": 577,
+                    "y": 602,
+                    "labelX": 605,
+                    "labelY": 603,
+                    "width": 112,
+                    "direction": "Südwestlich der Brennerei",
+                    "next": "lynchburg",
+                    "marker": true
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Lynchburg",
+                    "text": "Im August 2517 besuchten Matt und Aruula die Schenke. Als Aruula unter Mordverdacht geriet, flohen sie zu Pferd. Später nahm Schlomo Weinstein sie in seinem rosa Cadillac mit nach Memvess."
+                }
+            ],
+            "labels": [
+                {
+                    "name": "TENNESSEE",
+                    "x": 556,
+                    "y": 331,
+                    "kind": "state"
+                }
+            ]
+        },
+        "highway": {
+            "group": "Lynchburg",
+            "name": "Highway 50",
+            "title": "Highway 50",
+            "category": "Verkehrsweg",
+            "zoom": 12,
+            "scale": 1,
+            "distance": "2 km",
+            "origin": [
+                272236,
+                414083
+            ],
+            "description": "Zwischen Gras und Unkraut sind noch Platten aus Beton und Asphalt zu erkennen. Der Abschnitt führt von Südosten in die Gegend der Brennerei. Der genaue Fußweg der beiden ist unbekannt.",
+            "note": "MX 41",
+            "url": "https://de.maddraxikon.com/index.php?title=Tennessee&oldid=124991",
+            "next": "brennerei",
+            "points": [
+                {
+                    "site": "lynchburg",
+                    "x": 459,
+                    "y": 252,
+                    "labelX": 487,
+                    "labelY": 253,
+                    "width": 112,
+                    "direction": "Südwestlich der Brennerei",
+                    "next": "lynchburg",
+                    "marker": true
+                },
+                {
+                    "site": "highway",
+                    "x": 576,
+                    "y": 406,
+                    "labelX": 648,
+                    "labelY": 496,
+                    "width": 128,
+                    "direction": "Auf der Trasse südöstlich von Lynchburg",
+                    "next": "brennerei"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Die Brennerei",
+                    "text": "Drei Schuppen, eine alte Brennerei und der Friedhof prägen das Bild. Über den Gräbern kreisen Geier. Im Inneren der heutigen Schenke hängt noch eine Verordnung zum Alkoholverbot."
+                }
+            ]
+        },
+        "lynchburger-huegel": {
+            "group": "Lynchburg",
+            "name": "Hügelland",
+            "title": "Der Süden",
+            "category": "Hügelland",
+            "zoom": 10,
+            "scale": 1,
+            "distance": "10 km",
+            "origin": [
+                67625,
+                103111
+            ],
+            "description": "Im Hügelland versteckt sich der kleine Stadtort. Die Brennerei bot Reisenden einen Platz für die Nacht. Dicht daneben begann das Gräberfeld mit seinen Kreuzen aus Fassholz.",
+            "note": "HC 19, MX 41",
+            "url": "https://de.maddraxikon.com/index.php?title=Lynchburg&oldid=124996",
+            "next": "brennerei",
+            "points": [
+                {
+                    "site": "lynchburg",
+                    "x": 548,
+                    "y": 473,
+                    "labelX": 576,
+                    "labelY": 474,
+                    "width": 112,
+                    "direction": "Südwestlich der Brennerei",
+                    "next": "lynchburg",
+                    "marker": true
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Highway 50",
+                    "text": "Zwischen Gras und Unkraut sind noch Platten aus Beton und Asphalt zu erkennen. Der Abschnitt führt von Südosten in die Gegend der Brennerei. Der genaue Fußweg der beiden ist unbekannt."
+                }
+            ]
+        },
+        "brennerei": {
+            "group": "Lynchburg",
+            "name": "Brennerei",
+            "title": "Die Brennerei",
+            "category": "Lynchburg",
+            "zoom": 11,
+            "scale": 1,
+            "distance": "5 km",
+            "origin": [
+                135794,
+                206711
+            ],
+            "description": "Drei Schuppen, eine alte Brennerei und der Friedhof prägen das Bild. Über den Gräbern kreisen Geier. Im Inneren der heutigen Schenke hängt noch eine Verordnung zum Alkoholverbot.",
+            "note": "HC 19",
+            "url": "https://de.maddraxikon.com/index.php?title=Lynchburg&oldid=124996",
+            "next": "lynchburg",
+            "points": [
+                {
+                    "site": "lynchburg",
+                    "x": 553,
+                    "y": 456,
+                    "labelX": 413,
+                    "labelY": 457,
+                    "width": 112,
+                    "direction": "Südwestlich der Brennerei",
+                    "next": "lynchburg",
+                    "marker": true
+                },
+                {
+                    "site": "highway",
+                    "x": 612,
+                    "y": 533,
+                    "labelX": 701,
+                    "labelY": 608,
+                    "width": 128,
+                    "direction": "Auf der Trasse südöstlich von Lynchburg",
+                    "next": "highway"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Home of Mister Jack",
+                    "text": "Der Bruchsteinbau gehörte zur Jack Daniel’s Distillery. Am Balken vor der Tür lassen sich Reittiere anbinden. Im Erdgeschoss gibt Mister Jack Wuissee und Magods aus. Oben schlafen die Gäste."
+                }
+            ]
+        },
+        "lynchburg": {
+            "group": "Lynchburg",
+            "name": "Lynchburg",
+            "title": "Lynchburg",
+            "category": "Stadtort",
+            "zoom": 12,
+            "scale": 1,
+            "distance": "2 km",
+            "origin": [
+                272118,
+                413928
+            ],
+            "description": "Im August 2517 besuchten Matt und Aruula die Schenke. Als Aruula unter Mordverdacht geriet, flohen sie zu Pferd. Später nahm Schlomo Weinstein sie in seinem rosa Cadillac mit nach Memvess.",
+            "note": "MX 41, HC 19",
+            "url": "https://de.maddraxikon.com/index.php?title=Lynchburg&oldid=124996",
+            "next": "schenke",
+            "points": [
+                {
+                    "site": "lynchburg",
+                    "x": 576,
+                    "y": 406,
+                    "labelX": 239,
+                    "labelY": 444,
+                    "width": 118,
+                    "direction": "Südwestlich der Brennerei",
+                    "next": "schenke"
+                },
+                {
+                    "site": "schenke",
+                    "x": 600,
+                    "y": 398,
+                    "labelX": 627,
+                    "labelY": 319,
+                    "width": 195,
+                    "direction": "Nordöstlich des Stadtorts, östlich des Friedhofs",
+                    "next": "schenke"
+                },
+                {
+                    "site": "friedhof",
+                    "x": 595,
+                    "y": 395,
+                    "labelX": 310,
+                    "labelY": 262,
+                    "width": 100,
+                    "direction": "Unmittelbar westlich der Schenke",
+                    "next": "friedhof"
+                },
+                {
+                    "site": "highway",
+                    "x": 693,
+                    "y": 560,
+                    "labelX": 766,
+                    "labelY": 601,
+                    "width": 128,
+                    "direction": "Auf der Trasse südöstlich von Lynchburg",
+                    "next": "highway"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Stadtort",
+                    "text": "Von der früheren Stadt bleiben die Brennerei, drei Schuppen und der Friedhof. In der Erde unter den Fasskreuzen leben Magods."
+                },
+                {
+                    "heading": "Kreuze aus Fassholz",
+                    "text": "Direkt neben der Schenke liegen Hunderte Gräber aus der Zeit nach dem Einschlag. Die Kreuze aus alten Fassdauben riechen nach Eiche und Whiskey. Eines trägt die Jahreszahl 2502."
+                }
+            ]
+        },
+        "schenke": {
+            "group": "Lynchburg",
+            "name": "Home of Mister Jack",
+            "title": "Home of Mister Jack",
+            "category": "Schenke",
+            "zoom": 12,
+            "scale": 1,
+            "distance": "2 km",
+            "origin": [
+                272143,
+                413920
+            ],
+            "description": "Der Bruchsteinbau gehörte zur Jack Daniel’s Distillery. Am Balken vor der Tür lassen sich Reittiere anbinden. Im Erdgeschoss gibt Mister Jack Wuissee und Magods aus. Oben schlafen die Gäste.",
+            "note": "MX 41, HC 19",
+            "url": "https://de.maddraxikon.com/index.php?title=Home_of_Mister_Jack&oldid=124997",
+            "next": "friedhof",
+            "points": [
+                {
+                    "site": "schenke",
+                    "label": "Brennereikneipe",
+                    "x": 576,
+                    "y": 406,
+                    "labelX": 626,
+                    "labelY": 313,
+                    "width": 160,
+                    "direction": "Nordöstlich des Stadtorts, östlich des Friedhofs",
+                    "next": "friedhof"
+                },
+                {
+                    "site": "friedhof",
+                    "label": "Grabkreuze",
+                    "x": 571,
+                    "y": 403,
+                    "labelX": 208,
+                    "labelY": 291,
+                    "width": 124,
+                    "direction": "Unmittelbar westlich der Schenke",
+                    "next": "friedhof"
+                },
+                {
+                    "site": "lynchburg",
+                    "label": "Stadtort",
+                    "x": 552,
+                    "y": 414,
+                    "labelX": 237,
+                    "labelY": 475,
+                    "width": 101,
+                    "direction": "Südwestlich der Brennerei",
+                    "next": "lynchburg"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Vor und hinter dem Haus",
+                    "text": "Hinter der Schenke wurde der Truveer getötet. Vor dem Haus schoss Matt den Ast ab, an dem Aruula hängen sollte."
+                },
+                {
+                    "heading": "Kreuze aus Fassholz",
+                    "text": "Direkt neben der Schenke liegen Hunderte Gräber aus der Zeit nach dem Einschlag. Die Kreuze aus alten Fassdauben riechen nach Eiche und Whiskey. Eines trägt die Jahreszahl 2502."
+                }
+            ]
+        },
+        "friedhof": {
+            "group": "Lynchburg",
+            "name": "Friedhof",
+            "title": "Kreuze aus Fassholz",
+            "category": "Lynchburg",
+            "zoom": 12,
+            "scale": 1,
+            "distance": "2 km",
+            "origin": [
+                272138,
+                413918
+            ],
+            "description": "Direkt neben der Schenke liegen Hunderte Gräber aus der Zeit nach dem Einschlag. Die Kreuze aus alten Fassdauben riechen nach Eiche und Whiskey. Eines trägt die Jahreszahl 2502.",
+            "note": "MX 41",
+            "url": "https://de.maddraxikon.com/index.php?title=Lynchburg&oldid=124996",
+            "next": "miispii",
+            "points": [
+                {
+                    "site": "friedhof",
+                    "label": "Gräberfeld",
+                    "x": 576,
+                    "y": 406,
+                    "labelX": 234,
+                    "labelY": 282,
+                    "width": 118,
+                    "direction": "Unmittelbar westlich der Schenke",
+                    "next": "miispii"
+                },
+                {
+                    "site": "schenke",
+                    "label": "Schenke",
+                    "x": 581,
+                    "y": 409,
+                    "labelX": 672,
+                    "labelY": 489,
+                    "width": 101,
+                    "direction": "Nordöstlich des Stadtorts, östlich des Friedhofs",
+                    "next": "schenke"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Home of Mister Jack",
+                    "text": "Der Bruchsteinbau gehörte zur Jack Daniel’s Distillery. Am Balken vor der Tür lassen sich Reittiere anbinden. Im Erdgeschoss gibt Mister Jack Wuissee und Magods aus. Oben schlafen die Gäste."
+                }
+            ]
+        },
+        "miispii": {
+            "group": "Memvess",
+            "name": "Miispii",
+            "title": "Der Miispii",
+            "category": "Westgrenze",
+            "zoom": 9,
+            "scale": 1,
+            "distance": "25 km",
+            "origin": [
+                32381,
+                51172
+            ],
+            "description": "Die Handelsroute auf dem Fluss verbindet Memvess mit der Gegend von Sai’loois. Lastkähne bringen Waren nach Süden. In beiden Städten unterhält der Weltrat einen Außenposten.",
+            "note": "MX 689",
+            "url": "https://de.maddraxikon.com/index.php?title=Miispii&oldid=120094",
+            "next": "ufer",
+            "points": [
+                {
+                    "site": "memvess",
+                    "x": 369,
+                    "y": 679,
+                    "labelX": 397,
+                    "labelY": 680,
+                    "width": 102,
+                    "direction": "Am Ostufer des Miispii",
+                    "next": "memvess",
+                    "marker": true
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Reise nach Westen",
+                    "text": "Nach der Abreise aus Memvess folgten Matt und Aruula auf zwei Rhiffalos der früheren Interstate 40."
+                },
+                {
+                    "heading": "Der Außenposten",
+                    "text": "2556 ist die Station des Weltrats in Memvess belegt. Nachdem verstrahlte Waren die Stadt erreicht hatten, richtete der Weltrat 2539 eine zweite Station weiter flussaufwärts in Sai’loois ein."
+                }
+            ],
+            "labels": [
+                {
+                    "name": "TENNESSEE",
+                    "x": 771,
+                    "y": 338,
+                    "kind": "state"
+                }
+            ]
+        },
+        "ufer": {
+            "group": "Memvess",
+            "name": "Ufer",
+            "title": "Eine Stadt am Ufer",
+            "category": "Miispii",
+            "zoom": 10,
+            "scale": 1,
+            "distance": "10 km",
+            "origin": [
+                65000,
+                103150
+            ],
+            "description": "Memvess liegt nur noch an einem Ufer des Flusses. Auf der anderen Seite erlosch das Stadtleben. Aus den abgetragenen Randbezirken stammt ein Teil des Materials für den Stadtkern.",
+            "note": "MX 41",
+            "url": "https://de.maddraxikon.com/index.php?title=Memvess&oldid=124992",
+            "next": "stadtkern",
+            "points": [
+                {
+                    "site": "memvess",
+                    "x": 500,
+                    "y": 552,
+                    "labelX": 528,
+                    "labelY": 553,
+                    "width": 102,
+                    "direction": "Am Ostufer des Miispii",
+                    "next": "memvess",
+                    "marker": true
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Der Stadtkern",
+                    "text": "Zwischen alten Fassaden und ausgebesserten Häusern verlaufen überraschend gute Straßen. Am Fluss steht die große Pyramide. Weiter südlich beginnen die Plantagenbäume der Truveers."
+                }
+            ]
+        },
+        "stadtkern": {
+            "group": "Memvess",
+            "name": "Stadtkern",
+            "title": "Der Stadtkern",
+            "category": "Memvess",
+            "zoom": 11,
+            "scale": 1,
+            "distance": "5 km",
+            "origin": [
+                130502,
+                207014
+            ],
+            "description": "Zwischen alten Fassaden und ausgebesserten Häusern verlaufen überraschend gute Straßen. Am Fluss steht die große Pyramide. Weiter südlich beginnen die Plantagenbäume der Truveers.",
+            "note": "MX 41, HC 26",
+            "url": "https://de.maddraxikon.com/index.php?title=Memvess&oldid=124992",
+            "next": "memvess",
+            "points": [
+                {
+                    "site": "memvess",
+                    "x": 499,
+                    "y": 389,
+                    "labelX": 527,
+                    "labelY": 385,
+                    "width": 102,
+                    "direction": "Am Ostufer des Miispii",
+                    "next": "memvess",
+                    "marker": true
+                },
+                {
+                    "site": "kirche",
+                    "x": 498,
+                    "y": 439,
+                    "labelX": 590,
+                    "labelY": 502,
+                    "width": 232,
+                    "direction": "Südlich des Stadtkerns und nördlich von Greaseland",
+                    "next": "kirche"
+                },
+                {
+                    "site": "greaseland",
+                    "x": 537,
+                    "y": 574,
+                    "labelX": 678,
+                    "labelY": 639,
+                    "width": 122,
+                    "direction": "Südöstlich des Hotels hinter dem Tor am Boulevard",
+                    "next": "greaseland"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Pyramid Arena",
+                    "text": "Die Pyramide am Fluss ist 32 Stockwerke hoch. Zur Himmelfahrts-Show trugen die Truveers den Sarg des King aus Greaseland auf die Bühne. Zum Wettsingen waren auch die Fänz zugelassen."
+                }
+            ]
+        },
+        "memvess": {
+            "group": "Memvess",
+            "name": "Memvess",
+            "title": "Memvess",
+            "category": "Stadt",
+            "zoom": 12,
+            "scale": 1,
+            "distance": "2 km",
+            "origin": [
+                261516,
+                414442
+            ],
+            "description": "Für die Truveers ist das frühere Memphis ein heiliger Ort. In der Nacht zum 16. August erwarten sie die Rückkehr des King. Zum Fest füllen sich die Straßen mit Händlern und Pilgern.",
+            "note": "MX 41, HC 26",
+            "url": "https://de.maddraxikon.com/index.php?title=Memvess&oldid=124992",
+            "next": "aussenposten",
+            "points": [
+                {
+                    "site": "pyramide",
+                    "x": 477,
+                    "y": 342,
+                    "labelX": 547,
+                    "labelY": 135,
+                    "width": 149,
+                    "direction": "Am Fluss, westlich des Amtssitzes",
+                    "next": "pyramide"
+                },
+                {
+                    "site": "sheriff",
+                    "x": 488,
+                    "y": 341,
+                    "labelX": 645,
+                    "labelY": 242,
+                    "width": 251,
+                    "direction": "Östlich der Pyramid Arena",
+                    "next": "sheriff"
+                },
+                {
+                    "site": "aussenposten",
+                    "x": 471,
+                    "y": 378,
+                    "labelX": 608,
+                    "labelY": 375,
+                    "width": 241,
+                    "direction": "Am Handelsufer südlich der Arena",
+                    "next": "aussenposten"
+                },
+                {
+                    "site": "kirche",
+                    "x": 485,
+                    "y": 464,
+                    "labelX": 662,
+                    "labelY": 506,
+                    "width": 232,
+                    "direction": "Südlich des Stadtkerns und nördlich von Greaseland",
+                    "next": "kirche"
+                },
+                {
+                    "site": "greaseland",
+                    "x": 561,
+                    "y": 734,
+                    "labelX": 693,
+                    "labelY": 653,
+                    "width": 122,
+                    "direction": "Südöstlich des Hotels hinter dem Tor am Boulevard",
+                    "next": "greaseland"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Stadtkern",
+                    "text": "Die äußeren Bezirke lieferten Baumaterial für die Stadt am Ostufer. Vom früheren Memphis auf der Gegenseite ist kein lebendiges Viertel geblieben."
+                },
+                {
+                    "heading": "Unter Plantagenbäumen",
+                    "text": "Im Süden von Memvess liegen die Heiligtümer der Truveers. Am Elvis Presley Boulevard stehen sich das hell erleuchtete Heartbreak Hotel und das abgeschlossene Anwesen gegenüber."
+                }
+            ]
+        },
+        "aussenposten": {
+            "group": "Memvess",
+            "name": "Außenposten",
+            "title": "Der Außenposten",
+            "category": "Weltrat",
+            "zoom": 12,
+            "scale": 1,
+            "distance": "2 km",
+            "origin": [
+                261411,
+                414414
+            ],
+            "description": "2556 ist die Station des Weltrats in Memvess belegt. Nachdem verstrahlte Waren die Stadt erreicht hatten, richtete der Weltrat 2539 eine zweite Station weiter flussaufwärts in Sai’loois ein.",
+            "note": "MX 689",
+            "url": "https://de.maddraxikon.com/index.php?title=Memvess&oldid=124992",
+            "next": "pyramide",
+            "points": [
+                {
+                    "site": "aussenposten",
+                    "label": "Außenposten",
+                    "x": 576,
+                    "y": 406,
+                    "labelX": 645,
+                    "labelY": 421,
+                    "width": 138,
+                    "direction": "Am Handelsufer südlich der Arena",
+                    "next": "pyramide"
+                },
+                {
+                    "site": "pyramide",
+                    "x": 582,
+                    "y": 370,
+                    "labelX": 589,
+                    "labelY": 199,
+                    "width": 149,
+                    "direction": "Am Fluss, westlich des Amtssitzes",
+                    "next": "pyramide"
+                },
+                {
+                    "site": "sheriff",
+                    "label": "Amtssitz des Sheriffs",
+                    "x": 593,
+                    "y": 369,
+                    "labelX": 667,
+                    "labelY": 309,
+                    "width": 214,
+                    "direction": "Östlich der Pyramid Arena",
+                    "next": "sheriff"
+                },
+                {
+                    "site": "kirche",
+                    "x": 590,
+                    "y": 492,
+                    "labelX": 563,
+                    "labelY": 563,
+                    "width": 232,
+                    "direction": "Südlich des Stadtkerns und nördlich von Greaseland",
+                    "next": "kirche"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Eine Stadt am Ufer",
+                    "text": "Memvess liegt nur noch an einem Ufer des Flusses. Auf der anderen Seite erlosch das Stadtleben. Aus den abgetragenen Randbezirken stammt ein Teil des Materials für den Stadtkern."
+                }
+            ]
+        },
+        "pyramide": {
+            "group": "Memvess",
+            "name": "Pyramid Arena",
+            "title": "Pyramid Arena",
+            "category": "Veranstaltungsort",
+            "zoom": 12,
+            "scale": 1,
+            "distance": "2 km",
+            "origin": [
+                261417,
+                414378
+            ],
+            "description": "Die Pyramide am Fluss ist 32 Stockwerke hoch. Zur Himmelfahrts-Show trugen die Truveers den Sarg des King aus Greaseland auf die Bühne. Zum Wettsingen waren auch die Fänz zugelassen.",
+            "note": "MX 41, MX 520",
+            "url": "https://de.maddraxikon.com/index.php?title=Pyramid_Arena&oldid=125009",
+            "next": "sheriff",
+            "points": [
+                {
+                    "site": "pyramide",
+                    "x": 576,
+                    "y": 406,
+                    "labelX": 618,
+                    "labelY": 245,
+                    "width": 149,
+                    "direction": "Am Fluss, westlich des Amtssitzes",
+                    "next": "sheriff"
+                },
+                {
+                    "site": "sheriff",
+                    "label": "Sheriff",
+                    "x": 587,
+                    "y": 405,
+                    "labelX": 750,
+                    "labelY": 345,
+                    "width": 89,
+                    "direction": "Östlich der Pyramid Arena",
+                    "next": "sheriff"
+                },
+                {
+                    "site": "aussenposten",
+                    "label": "Außenposten",
+                    "x": 570,
+                    "y": 442,
+                    "labelX": 721,
+                    "labelY": 460,
+                    "width": 138,
+                    "direction": "Am Handelsufer südlich der Arena",
+                    "next": "aussenposten"
+                },
+                {
+                    "site": "kirche",
+                    "x": 584,
+                    "y": 528,
+                    "labelX": 568,
+                    "labelY": 596,
+                    "width": 232,
+                    "direction": "Südlich des Stadtkerns und nördlich von Greaseland",
+                    "next": "kirche"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Himmelfahrts-Show",
+                    "text": "Die Arena fasste früher mehr als zwanzigtausend Menschen. Der Zugang zur Villa in Greaseland bleibt den Truveers verwehrt."
+                },
+                {
+                    "heading": "Greaseland",
+                    "text": "Eine geschwungene Zufahrt führt vom Tor durch einen verwilderten Garten hinauf zur Villa. Das Wohnhaus liegt in einer eigenen Tabuzone. Selbst die Truveers durften sie 2517 nicht betreten."
+                }
+            ]
+        },
+        "sheriff": {
+            "group": "Memvess",
+            "name": "Sheriff",
+            "title": "Beim Sheriff",
+            "category": "Memphis Police Department",
+            "zoom": 12,
+            "scale": 1,
+            "distance": "2 km",
+            "origin": [
+                261428,
+                414377
+            ],
+            "description": "Zwei steinerne Adler flankieren die Treppe. Im ehemaligen Polizeihauptquartier stehen der Schreibtisch des Sheriffs und die Zellen. Öllampen erhellen den Gang vor den Gittern.",
+            "note": "MX 41",
+            "url": "https://de.maddraxikon.com/index.php?title=Memphis_Police_Department&oldid=124999",
+            "next": "kirche",
+            "points": [
+                {
+                    "site": "sheriff",
+                    "x": 576,
+                    "y": 406,
+                    "labelX": 620,
+                    "labelY": 362,
+                    "width": 251,
+                    "direction": "Östlich der Pyramid Arena",
+                    "next": "kirche"
+                },
+                {
+                    "site": "pyramide",
+                    "x": 565,
+                    "y": 407,
+                    "labelX": 586,
+                    "labelY": 251,
+                    "width": 149,
+                    "direction": "Am Fluss, westlich des Amtssitzes",
+                    "next": "pyramide"
+                },
+                {
+                    "site": "aussenposten",
+                    "label": "Weltrat",
+                    "x": 559,
+                    "y": 443,
+                    "labelX": 687,
+                    "labelY": 481,
+                    "width": 94,
+                    "direction": "Am Handelsufer südlich der Arena",
+                    "next": "aussenposten"
+                },
+                {
+                    "site": "kirche",
+                    "x": 573,
+                    "y": 529,
+                    "labelX": 580,
+                    "labelY": 609,
+                    "width": 232,
+                    "direction": "Südlich des Stadtkerns und nördlich von Greaseland",
+                    "next": "kirche"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Pyramid Arena",
+                    "text": "Die Pyramide am Fluss ist 32 Stockwerke hoch. Zur Himmelfahrts-Show trugen die Truveers den Sarg des King aus Greaseland auf die Bühne. Zum Wettsingen waren auch die Fänz zugelassen."
+                }
+            ]
+        },
+        "kirche": {
+            "group": "Memvess",
+            "name": "Kirche",
+            "title": "Church of God in Christ",
+            "category": "Kirche",
+            "zoom": 12,
+            "scale": 1,
+            "distance": "2 km",
+            "origin": [
+                261425,
+                414500
+            ],
+            "description": "Über dem lang gestreckten Bau erhebt sich ein Steinkreuz. In der Nacht der Show von 2517 brachten die Rev’rends Matt und Jonpol hierher. Aruula folgte ihnen und deckte Brischillas Racheplan auf.",
+            "note": "MX 520",
+            "url": "https://de.maddraxikon.com/index.php?title=Church_of_God_in_Christ&oldid=125000",
+            "next": "suedviertel",
+            "points": [
+                {
+                    "site": "kirche",
+                    "x": 576,
+                    "y": 406,
+                    "labelX": 660,
+                    "labelY": 441,
+                    "width": 232,
+                    "direction": "Südlich des Stadtkerns und nördlich von Greaseland",
+                    "next": "suedviertel"
+                },
+                {
+                    "site": "pyramide",
+                    "x": 568,
+                    "y": 284,
+                    "labelX": 643,
+                    "labelY": 204,
+                    "width": 149,
+                    "direction": "Am Fluss, westlich des Amtssitzes",
+                    "next": "pyramide"
+                },
+                {
+                    "site": "greaseland",
+                    "x": 652,
+                    "y": 676,
+                    "labelX": 744,
+                    "labelY": 571,
+                    "width": 122,
+                    "direction": "Südöstlich des Hotels hinter dem Tor am Boulevard",
+                    "next": "greaseland"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Memvess",
+                    "text": "Für die Truveers ist das frühere Memphis ein heiliger Ort. In der Nacht zum 16. August erwarten sie die Rückkehr des King. Zum Fest füllen sich die Straßen mit Händlern und Pilgern."
+                }
+            ]
+        },
+        "suedviertel": {
+            "group": "Greaseland",
+            "name": "Südviertel",
+            "title": "Unter Plantagenbäumen",
+            "category": "Südviertel",
+            "zoom": 11,
+            "scale": 1,
+            "distance": "5 km",
+            "origin": [
+                130493,
+                207093
+            ],
+            "description": "Im Süden von Memvess liegen die Heiligtümer der Truveers. Am Elvis Presley Boulevard stehen sich das hell erleuchtete Heartbreak Hotel und das abgeschlossene Anwesen gegenüber.",
+            "note": "MX 41, HC 26",
+            "url": "https://de.maddraxikon.com/index.php?title=Greaseland&oldid=125007",
+            "next": "greaseland",
+            "points": [
+                {
+                    "site": "memvess",
+                    "x": 508,
+                    "y": 311,
+                    "labelX": 536,
+                    "labelY": 312,
+                    "width": 102,
+                    "direction": "Am Ostufer des Miispii",
+                    "next": "memvess",
+                    "marker": true
+                },
+                {
+                    "site": "kirche",
+                    "label": "Kirche der Rev’rends",
+                    "x": 507,
+                    "y": 360,
+                    "labelX": 575,
+                    "labelY": 392,
+                    "width": 204,
+                    "direction": "Südlich des Stadtkerns und nördlich von Greaseland",
+                    "next": "kirche"
+                },
+                {
+                    "site": "greaseland",
+                    "x": 545,
+                    "y": 495,
+                    "labelX": 623,
+                    "labelY": 551,
+                    "width": 122,
+                    "direction": "Südöstlich des Hotels hinter dem Tor am Boulevard",
+                    "next": "greaseland"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Heartbreak Hotel",
+                    "text": "Das Hotel gegenüber von Greaseland gleicht einem kleinen Palast. Während der Show 2517 ließen die Wächter nur Gäste mit Passiermünze ein. Aruula hatte ihre verloren."
+                }
+            ]
+        },
+        "greaseland": {
+            "group": "Greaseland",
+            "name": "Greaseland",
+            "title": "Greaseland",
+            "category": "Heiligtum",
+            "zoom": 12,
+            "scale": 1,
+            "distance": "2 km",
+            "origin": [
+                261501,
+                414770
+            ],
+            "description": "Eine geschwungene Zufahrt führt vom Tor durch einen verwilderten Garten hinauf zur Villa. Das Wohnhaus liegt in einer eigenen Tabuzone. Selbst die Truveers durften sie 2517 nicht betreten.",
+            "note": "MX 41, MX 520",
+            "url": "https://de.maddraxikon.com/index.php?title=Greaseland&oldid=125007",
+            "next": "anwesen",
+            "points": [
+                {
+                    "site": "greaseland",
+                    "label": "Graceland Mansion",
+                    "x": 576,
+                    "y": 406,
+                    "labelX": 640,
+                    "labelY": 496,
+                    "width": 181,
+                    "direction": "Südöstlich des Hotels hinter dem Tor am Boulevard",
+                    "next": "anwesen"
+                },
+                {
+                    "site": "hotel",
+                    "x": 565,
+                    "y": 396,
+                    "labelX": 657,
+                    "labelY": 289,
+                    "width": 168,
+                    "direction": "Nordwestlich der Villa, auf der anderen Straßenseite",
+                    "next": "hotel"
+                },
+                {
+                    "site": "kirche",
+                    "label": "Kirche der Rev’rends",
+                    "x": 500,
+                    "y": 136,
+                    "labelX": 566,
+                    "labelY": 136,
+                    "width": 204,
+                    "direction": "Südlich des Stadtkerns und nördlich von Greaseland",
+                    "next": "kirche"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Flucht",
+                    "text": "Matt rammte 2517 das Tor mit der Panzerlok. Er folgte Shou Shmou ins Obergeschoss der Villa."
+                },
+                {
+                    "heading": "Heartbreak Hotel",
+                    "text": "Das Hotel gegenüber von Greaseland gleicht einem kleinen Palast. Während der Show 2517 ließen die Wächter nur Gäste mit Passiermünze ein. Aruula hatte ihre verloren."
+                }
+            ]
+        },
+        "hotel": {
+            "group": "Greaseland",
+            "name": "Heartbreak Hotel",
+            "title": "Heartbreak Hotel",
+            "category": "Herberge",
+            "zoom": 12,
+            "scale": 1,
+            "distance": "2 km",
+            "origin": [
+                261489,
+                414760
+            ],
+            "description": "Das Hotel gegenüber von Greaseland gleicht einem kleinen Palast. Während der Show 2517 ließen die Wächter nur Gäste mit Passiermünze ein. Aruula hatte ihre verloren.",
+            "note": "MX 41",
+            "url": "https://de.maddraxikon.com/index.php?title=Heartbreak_Hotel&oldid=121119",
+            "next": "anwesen",
+            "points": [
+                {
+                    "site": "greaseland",
+                    "label": "Tabuzone",
+                    "x": 587,
+                    "y": 416,
+                    "labelX": 707,
+                    "labelY": 494,
+                    "width": 109,
+                    "direction": "Südöstlich des Hotels hinter dem Tor am Boulevard",
+                    "next": "anwesen"
+                },
+                {
+                    "site": "hotel",
+                    "x": 576,
+                    "y": 406,
+                    "labelX": 608,
+                    "labelY": 260,
+                    "width": 168,
+                    "direction": "Nordwestlich der Villa, auf der anderen Straßenseite",
+                    "next": "anwesen"
+                },
+                {
+                    "site": "kirche",
+                    "x": 511,
+                    "y": 146,
+                    "labelX": 552,
+                    "labelY": 111,
+                    "width": 232,
+                    "direction": "Südlich des Stadtkerns und nördlich von Greaseland",
+                    "next": "kirche"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Greaseland",
+                    "text": "Eine geschwungene Zufahrt führt vom Tor durch einen verwilderten Garten hinauf zur Villa. Das Wohnhaus liegt in einer eigenen Tabuzone. Selbst die Truveers durften sie 2517 nicht betreten."
+                }
+            ]
+        },
+        "anwesen": {
+            "group": "Greaseland",
+            "name": "Anwesen",
+            "title": "Hinter dem Tor",
+            "category": "Lageplan",
+            "profile": true,
+            "drawing": {
+                "title": "Vom Boulevard zur Villa",
+                "layers": [
+                    "greaseland"
+                ]
+            },
+            "description": "Geschmiedete Noten zieren das Tor am Boulevard. Wer eine Passiermünze hat, darf auf das Gelände. Die Villa ist noch einmal abgegrenzt. In der Nähe des Hauses liegt das Grab des King.",
+            "note": "MX 41, MX 520",
+            "url": "https://de.maddraxikon.com/index.php?title=Greaseland&oldid=125007",
+            "next": "erdgeschoss",
+            "points": [
+                {
+                    "site": "anwesen-1",
+                    "x": 315,
+                    "y": 286,
+                    "number": 1,
+                    "direction": "Oben links im Plan. Die Herberge blickt über den Boulevard auf das Anwesen.",
+                    "next": "hotel"
+                },
+                {
+                    "site": "anwesen-2",
+                    "x": 440,
+                    "y": 445,
+                    "number": 2,
+                    "direction": "Mittig links im Plan. Ein Tor mit Noten aus Eisen sichert die Zufahrt. Die Gilde gibt Passiermünzen aus.",
+                    "next": "erdgeschoss"
+                },
+                {
+                    "site": "anwesen-3",
+                    "x": 556,
+                    "y": 331,
+                    "number": 3,
+                    "direction": "Mittig im Plan. Der Weg steigt in einem Bogen durch den verwilderten Garten an.",
+                    "next": "greaseland"
+                },
+                {
+                    "site": "anwesen-4",
+                    "x": 816,
+                    "y": 340,
+                    "number": 4,
+                    "direction": "Mittig rechts im Plan. Der innere Bereich bleibt selbst den Truveers verschlossen.",
+                    "next": "erdgeschoss"
+                },
+                {
+                    "site": "anwesen-5",
+                    "x": 744,
+                    "y": 445,
+                    "number": 5,
+                    "direction": "Mittig rechts im Plan. Säulen rahmen den Eingang. Dahinter führen die Stufen ins Obergeschoss.",
+                    "next": "erdgeschoss"
+                },
+                {
+                    "site": "anwesen-6",
+                    "x": 760,
+                    "y": 615,
+                    "number": 6,
+                    "direction": "Unten rechts im Plan. MX 520 verortet die Grabstätte in der Nähe des Hauses.",
+                    "next": "erdgeschoss"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Greaseland",
+                    "text": "Eine geschwungene Zufahrt führt vom Tor durch einen verwilderten Garten hinauf zur Villa. Das Wohnhaus liegt in einer eigenen Tabuzone. Selbst die Truveers durften sie 2517 nicht betreten."
+                }
+            ],
+            "labels": [
+                {
+                    "name": "Elvis Presley Boulevard",
+                    "x": 406,
+                    "y": 556,
+                    "angle": -90
+                },
+                {
+                    "name": "3764",
+                    "x": 484,
+                    "y": 492
+                },
+                {
+                    "name": "TABUZONE",
+                    "x": 743,
+                    "y": 540
+                }
+            ]
+        },
+        "erdgeschoss": {
+            "group": "Greaseland",
+            "name": "Erdgeschoss",
+            "title": "Im Erdgeschoss",
+            "category": "Graceland Mansion",
+            "year": "2517",
+            "profile": true,
+            "drawing": {
+                "title": "Das Erdgeschoss",
+                "layers": [
+                    "erdgeschoss"
+                ]
+            },
+            "description": "Vom Eingang aus liegt der Speisesaal links. Rechts folgt auf das Wohnzimmer das Musikzimmer. Hier steht das Grammophon, mit dem Slinker den Truveers die Rückkehr ihres Idols vorspielt.",
+            "note": "MX 41",
+            "url": "https://de.maddraxikon.com/index.php?title=Greaseland&oldid=125007",
+            "next": "obergeschoss",
+            "points": [
+                {
+                    "site": "erdgeschoss-1",
+                    "x": 569,
+                    "y": 643,
+                    "number": 1,
+                    "direction": "Unten im Plan. Die vorgesetzten Säulen kennzeichnen den Eingang zur Villa.",
+                    "next": "anwesen"
+                },
+                {
+                    "site": "erdgeschoss-2",
+                    "x": 383,
+                    "y": 462,
+                    "number": 2,
+                    "direction": "Mittig links im Plan. Unter dem Kronleuchter stehen sechs blaue Stühle mit goldenen Rahmen am Tisch.",
+                    "next": "obergeschoss"
+                },
+                {
+                    "site": "erdgeschoss-3",
+                    "x": 567,
+                    "y": 390,
+                    "number": 3,
+                    "direction": "Mittig im Plan. Hinter der Eingangstür beginnt die Treppe. Hier geht es nach oben.",
+                    "next": "obergeschoss"
+                },
+                {
+                    "site": "erdgeschoss-4",
+                    "x": 808,
+                    "y": 508,
+                    "number": 4,
+                    "direction": "Unten rechts im Plan. Rechts von der Diele steht eine lange Couch. Dahinter geht es ins Musikzimmer.",
+                    "next": "obergeschoss"
+                },
+                {
+                    "site": "erdgeschoss-5",
+                    "x": 705,
+                    "y": 266,
+                    "number": 5,
+                    "direction": "Oben rechts im Plan. Im Musikzimmer stehen ein Flügel und ein Fernseher.",
+                    "next": "obergeschoss"
+                },
+                {
+                    "site": "erdgeschoss-6",
+                    "x": 816,
+                    "y": 301,
+                    "number": 6,
+                    "direction": "Oben rechts im Plan. Slinker benutzt ein Gerät mit Handkurbel, um die Stimme des King erklingen zu lassen.",
+                    "next": "obergeschoss"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Hinter dem Spiegel",
+                    "text": "Im Obergeschoss führt ein Flur zum Bad. Hinter einem Wandspiegel verbirgt sich ein Durchgang. Hier stellte Matt 2517 Shou Shmou und begegnete Slinker, dem Hüter des Hauses."
+                }
+            ],
+            "labels": [
+                {
+                    "name": "Speisesaal",
+                    "x": 382,
+                    "y": 332
+                },
+                {
+                    "name": "Diele",
+                    "x": 570,
+                    "y": 527
+                },
+                {
+                    "name": "Wohnzimmer",
+                    "x": 754,
+                    "y": 400
+                },
+                {
+                    "name": "Musikzimmer",
+                    "x": 754,
+                    "y": 177
+                }
+            ]
+        },
+        "obergeschoss": {
+            "group": "Greaseland",
+            "name": "Obergeschoss",
+            "title": "Hinter dem Spiegel",
+            "category": "Graceland Mansion",
+            "year": "2517",
+            "profile": true,
+            "drawing": {
+                "title": "Das Obergeschoss",
+                "layers": [
+                    "obergeschoss"
+                ]
+            },
+            "description": "Im Obergeschoss führt ein Flur zum Bad. Hinter einem Wandspiegel verbirgt sich ein Durchgang. Hier stellte Matt 2517 Shou Shmou und begegnete Slinker, dem Hüter des Hauses.",
+            "note": "MX 41",
+            "url": "https://de.maddraxikon.com/index.php?title=Slinker&oldid=121129",
+            "next": "anwesen",
+            "points": [
+                {
+                    "site": "obergeschoss-1",
+                    "x": 465,
+                    "y": 586,
+                    "number": 1,
+                    "direction": "Unten links im Plan. Von der Diele geht es ins Obergeschoss. Den Rückweg zeigt der Grundriss unten.",
+                    "next": "erdgeschoss"
+                },
+                {
+                    "site": "obergeschoss-2",
+                    "x": 463,
+                    "y": 498,
+                    "number": 2,
+                    "historical": true,
+                    "direction": "Mittig links im Plan. Über den Stufen verbirgt der Stoff eine mechanische Falle.",
+                    "next": "anwesen"
+                },
+                {
+                    "site": "obergeschoss-3",
+                    "x": 406,
+                    "y": 569,
+                    "number": 3,
+                    "historical": true,
+                    "direction": "Unten links im Plan. Am unteren Ende des Pendels sitzt eine runde Klinge.",
+                    "next": "anwesen"
+                },
+                {
+                    "site": "obergeschoss-4",
+                    "x": 477,
+                    "y": 419,
+                    "number": 4,
+                    "direction": "Mittig links im Plan. Mehrere Zimmer zweigen vom Flur ab. Ihre genaue Zahl bleibt offen.",
+                    "next": "anwesen"
+                },
+                {
+                    "site": "obergeschoss-5",
+                    "x": 715,
+                    "y": 314,
+                    "number": 5,
+                    "direction": "Mittig rechts im Plan. Beim Besuch 2517 traf Matt hier auf Shou Shmou und Slinker.",
+                    "next": "anwesen"
+                },
+                {
+                    "site": "obergeschoss-6",
+                    "x": 832,
+                    "y": 264,
+                    "number": 6,
+                    "direction": "Oben rechts im Plan. Hinter dem Spiegel liegt ein Geheimgang. Wie er weiterführt, bleibt offen.",
+                    "next": "anwesen"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Im Erdgeschoss",
+                    "text": "Vom Eingang aus liegt der Speisesaal links. Rechts folgt auf das Wohnzimmer das Musikzimmer. Hier steht das Grammophon, mit dem Slinker den Truveers die Rückkehr ihres Idols vorspielt."
+                }
+            ],
+            "labels": [
+                {
+                    "name": "Weitere Zimmer",
+                    "x": 424,
+                    "y": 252
+                },
+                {
+                    "name": "Zimmer",
+                    "x": 721,
+                    "y": 539
+                },
+                {
+                    "name": "Flur",
+                    "x": 565,
+                    "y": 418
+                },
+                {
+                    "name": "Bad",
+                    "x": 687,
+                    "y": 276
+                }
+            ]
+        }
+    },
+    "sites": {
+        "memvess": {
+            "name": "Memvess",
+            "kind": "town",
+            "title": "Memvess",
+            "category": "Stadt",
+            "description": "Für die Truveers ist das frühere Memphis ein heiliger Ort. In der Nacht zum 16. August erwarten sie die Rückkehr des King. Zum Fest füllen sich die Straßen mit Händlern und Pilgern.",
+            "note": "MX 41, HC 26",
+            "url": "https://de.maddraxikon.com/index.php?title=Memvess&oldid=124992"
+        },
+        "godswill": {
+            "name": "Godswill",
+            "kind": "town",
+            "title": "Godswill",
+            "category": "Stadt",
+            "description": "Hinter dem Ringgraben steigt das Gelände zum Kirchplatz an. Die Basilika St. Pain überragt die Holzhütten. An ihrer Westseite liegt Saint Therese’s Last Rest mit dem Weihwasserlager im Keller.",
+            "note": "MX 40, HC 18",
+            "url": "https://de.maddraxikon.com/index.php?title=Godswill&oldid=124993"
+        },
+        "lynchburg": {
+            "name": "Lynchburg",
+            "kind": "town",
+            "title": "Lynchburg",
+            "category": "Stadtort",
+            "description": "Im August 2517 besuchten Matt und Aruula die Schenke. Als Aruula unter Mordverdacht geriet, flohen sie zu Pferd. Später nahm Schlomo Weinstein sie in seinem rosa Cadillac mit nach Memvess.",
+            "note": "MX 41, HC 19",
+            "url": "https://de.maddraxikon.com/index.php?title=Lynchburg&oldid=124996"
+        },
+        "kingsport": {
+            "name": "Kingsport",
+            "kind": "old",
+            "title": "Kingsport",
+            "category": "Früherer Ort",
+            "description": "Nahe der Nordgrenze des heutigen Tennessee lag Kingsport. Matt nannte den Ort 2517 zur Orientierung, als er über die Ebene blickte. Der Name bezeichnet hier den früheren Stadtort.",
+            "note": "MX 40",
+            "url": "https://de.maddraxikon.com/index.php?title=Tennessee&oldid=124991"
+        },
+        "johnson-city": {
+            "name": "Johnson City",
+            "kind": "old",
+            "title": "Johnson City",
+            "category": "Früherer Ort",
+            "description": "Der zweite von Matt genannte Stadtort liegt am Fuß der Berge. Wenige Kilometer östlich führt das Tal in das Gebiet des alten Steinbruchs.",
+            "note": "MX 40",
+            "url": "https://de.maddraxikon.com/index.php?title=Tennessee&oldid=124991"
+        },
+        "steinbruch": {
+            "name": "Steilwand am Steinbruch",
+            "kind": "park",
+            "title": "Am Steinbruch",
+            "category": "Great Valley",
+            "description": "Unter der Steilwand öffnet sich die Ebene. Von hier führt die Reise zum nordwestlichen Ufer des Douglas Lake und weiter nach Godswill. Rage schaffte in zwei Stunden mehrere Tagesmärsche.",
+            "note": "MX 40",
+            "url": "https://de.maddraxikon.com/index.php?title=Tennessee&oldid=124991"
+        },
+        "douglas-lake": {
+            "name": "Schilfufer",
+            "kind": "port",
+            "title": "Das Schilfufer",
+            "category": "Douglas Lake",
+            "description": "Matt und Aruula saßen hinter Rage auf der Maschine. Zwischen Gras und Schilf folgten sie dem Nordwestufer. Jenseits des Sees lag das Gebirge, das sie gerade hinter sich gelassen hatten.",
+            "note": "MX 40",
+            "url": "https://de.maddraxikon.com/index.php?title=Douglas_Lake&oldid=121107"
+        },
+        "holzbruecke": {
+            "name": "Holzbrücke",
+            "kind": "port",
+            "title": "Holzbrücke",
+            "category": "Alte Highwaytrasse",
+            "description": "Der Viadukt überspannt einen langen Arm im Nordosten. Die kürzere Holzbrücke liegt im Südwesten auf der Seite von Godswill. Die breite Wasserfläche dazwischen gehört zum Douglas Lake.",
+            "note": "MX 40",
+            "url": "https://de.maddraxikon.com/index.php?title=Douglas_Lake&oldid=121107"
+        },
+        "viadukt": {
+            "name": "Viadukt",
+            "kind": "port",
+            "title": "Viadukt",
+            "category": "Alte Highwaytrasse",
+            "description": "Der Viadukt überspannt einen langen Arm im Nordosten. Die kürzere Holzbrücke liegt im Südwesten auf der Seite von Godswill. Die breite Wasserfläche dazwischen gehört zum Douglas Lake.",
+            "note": "MX 40",
+            "url": "https://de.maddraxikon.com/index.php?title=Douglas_Lake&oldid=121107"
+        },
+        "french-board": {
+            "name": "Brücke am French Board",
+            "kind": "port",
+            "title": "French Board",
+            "category": "Flusslandschaft",
+            "description": "Buchten und Seitenarme lassen den Fluss wie einen lang gezogenen See wirken. Halifax überquerte ihn 2517 auf einer Brücke. Jenseits des Wassers ging es durch sumpfiges Land weiter.",
+            "note": "HC 18",
+            "url": "https://de.maddraxikon.com/index.php?title=French_Board&oldid=124995"
+        },
+        "flusssee": {
+            "name": "Flusssee",
+            "kind": "port",
+            "title": "Der See im Fluss",
+            "category": "Östlich von Godswill",
+            "description": "Rund achteinhalb Kilometer östlich der Basilika weitet sich der Fluss zu einem See. Am Ufer kämpften die Rev’rends 2449 gegen die Sklavenjäger und Drakullen von Knoxville.",
+            "note": "HC 18",
+            "url": "https://de.maddraxikon.com/index.php?title=Godswill&oldid=124993"
+        },
+        "ringgraben-1": {
+            "name": "Ringgraben",
+            "kind": "other",
+            "title": "Ringgraben",
+            "category": "Ortsplan",
+            "description": "Rund zwanzig Fuß breit. Zu Fuß dauerte eine Runde um den Ort etwa eine Viertelstunde.",
+            "note": "MX 40, HC 18",
+            "url": "https://de.maddraxikon.com/index.php?title=Godswill&oldid=124993"
+        },
+        "ringgraben-2": {
+            "name": "Schankhaus",
+            "kind": "other",
+            "title": "Schankhaus",
+            "category": "Ortsplan",
+            "description": "Saint Therese’s Last Rest liegt unmittelbar westlich der Basilika.",
+            "note": "MX 40, HC 18",
+            "url": "https://de.maddraxikon.com/index.php?title=Saint_Therese%27s_Last_Rest&oldid=121106"
+        },
+        "ringgraben-3": {
+            "name": "Portal",
+            "kind": "other",
+            "title": "Portal",
+            "category": "Ortsplan",
+            "description": "Hinter der Theke führt ein Durchgang durch das Regal in den Chorraum.",
+            "note": "MX 40, HC 18",
+            "url": "https://de.maddraxikon.com/index.php?title=Saint_Therese%27s_Last_Rest&oldid=121106"
+        },
+        "ringgraben-4": {
+            "name": "St. Pain",
+            "kind": "other",
+            "title": "St. Pain",
+            "category": "Ortsplan",
+            "description": "Der schwarze Rundturm ist von weither zu sehen. Vor der Kirche öffnet sich der Platz.",
+            "note": "MX 40, HC 18",
+            "url": "https://de.maddraxikon.com/index.php?title=Basilika_St._Pain&oldid=124994"
+        },
+        "ringgraben-5": {
+            "name": "Hauptportal",
+            "kind": "other",
+            "title": "Hauptportal",
+            "category": "Ortsplan",
+            "description": "Die beiden Türflügel öffnen sich zum Kirchplatz. Ein Seitenausgang führt in den Hof.",
+            "note": "MX 40, HC 18",
+            "url": "https://de.maddraxikon.com/index.php?title=Basilika_St._Pain&oldid=124994"
+        },
+        "ringgraben-6": {
+            "name": "Außerhalb",
+            "kind": "other",
+            "title": "Außerhalb",
+            "category": "Ortsplan",
+            "description": "Zwischen Trümmern und Stahlgerippen des alten Knoxville wächst Schilf.",
+            "note": "MX 40",
+            "url": "https://de.maddraxikon.com/index.php?title=Basilika_St._Pain&oldid=124994"
+        },
+        "bruecken-1": {
+            "name": "Ringgraben",
+            "kind": "other",
+            "title": "Ringgraben",
+            "category": "Vor dem Angriff",
+            "description": "Rund zwanzig Fuß breit. Zu Fuß dauerte eine Runde um den Ort etwa eine Viertelstunde.",
+            "note": "MX 40",
+            "url": "https://de.maddraxikon.com/index.php?title=Godswill&oldid=124993"
+        },
+        "bruecken-2": {
+            "name": "Schankhaus",
+            "kind": "other",
+            "title": "Schankhaus",
+            "category": "Vor dem Angriff",
+            "description": "Saint Therese’s Last Rest liegt unmittelbar westlich der Basilika.",
+            "note": "MX 40",
+            "url": "https://de.maddraxikon.com/index.php?title=Saint_Therese%27s_Last_Rest&oldid=121106"
+        },
+        "bruecken-3": {
+            "name": "Portal",
+            "kind": "other",
+            "title": "Portal",
+            "category": "Vor dem Angriff",
+            "description": "Hinter der Theke führt ein Durchgang durch das Regal in den Chorraum.",
+            "note": "MX 40",
+            "url": "https://de.maddraxikon.com/index.php?title=Saint_Therese%27s_Last_Rest&oldid=121106"
+        },
+        "bruecken-4": {
+            "name": "St. Pain",
+            "kind": "other",
+            "title": "St. Pain",
+            "category": "Vor dem Angriff",
+            "description": "Der schwarze Rundturm ist von weither zu sehen. Vor der Kirche öffnet sich der Platz.",
+            "note": "MX 40",
+            "url": "https://de.maddraxikon.com/index.php?title=Basilika_St._Pain&oldid=124994"
+        },
+        "bruecken-5": {
+            "name": "Gefängnis",
+            "kind": "other",
+            "title": "Gefängnis",
+            "category": "Vor dem Angriff",
+            "description": "Im Ostanbau lagen die Zellen. Nach der Befreiung begann der Abriss.",
+            "note": "MX 40",
+            "url": "https://de.maddraxikon.com/index.php?title=Godswill&oldid=124993"
+        },
+        "bruecken-6": {
+            "name": "Vier Brücken",
+            "kind": "other",
+            "title": "Vier Brücken",
+            "category": "Vor dem Angriff",
+            "description": "Jeder Übergang hatte einen Weg zum Platz. Am Stand gab es religiöse Andenken.",
+            "note": "MX 40",
+            "url": "https://de.maddraxikon.com/index.php?title=Godswill&oldid=124993"
+        },
+        "erzbergwerke": {
+            "name": "Erzbergwerke",
+            "kind": "other",
+            "title": "Die Erzbergwerke",
+            "category": "Rückblick",
+            "description": "Am Hang verschlossen Eisentore den Zugang. In Körben fuhren Männer und Frauen in die Tiefe. Während des Kampfs am See erhoben sich die Gefangenen und eilten den Rev’rends zu Hilfe.",
+            "note": "HC 18",
+            "url": "https://de.maddraxikon.com/index.php?title=Godswill&oldid=124993"
+        },
+        "knoxville-alt": {
+            "name": "Knoxville",
+            "kind": "town",
+            "title": "Knoxville",
+            "category": "Stadt",
+            "description": "In der Nähe der Basilika kämpften die Rev’rends um den Ort. Die Gefangenen der Bergwerke kamen ihnen zu Hilfe.",
+            "note": "HC 18",
+            "url": "https://de.maddraxikon.com/index.php?title=Godswill&oldid=124993"
+        },
+        "seeufer": {
+            "name": "Schlacht am See",
+            "kind": "port",
+            "title": "Der Kampf am See",
+            "category": "Rückblick",
+            "description": "Am Ufer stand Rev’rend Blood mit zwölf Männern einer Übermacht gegenüber. Aus dem Wasser griff ein Krake an. Hagen Berger geriet mit seinem Flugzeug in die Schlacht.",
+            "note": "HC 18",
+            "url": "https://de.maddraxikon.com/index.php?title=Der_lange_Weg_nach_Waashton&oldid=123943"
+        },
+        "highway": {
+            "name": "Highway 50",
+            "kind": "other",
+            "title": "Highway 50",
+            "category": "Verkehrsweg",
+            "description": "Zwischen Gras und Unkraut sind noch Platten aus Beton und Asphalt zu erkennen. Der Abschnitt führt von Südosten in die Gegend der Brennerei. Der genaue Fußweg der beiden ist unbekannt.",
+            "note": "MX 41",
+            "url": "https://de.maddraxikon.com/index.php?title=Tennessee&oldid=124991"
+        },
+        "schenke": {
+            "name": "Home of Mister Jack",
+            "kind": "other",
+            "title": "Home of Mister Jack",
+            "category": "Schenke",
+            "description": "Der Bruchsteinbau gehörte zur Jack Daniel’s Distillery. Am Balken vor der Tür lassen sich Reittiere anbinden. Im Erdgeschoss gibt Mister Jack Wuissee und Magods aus. Oben schlafen die Gäste.",
+            "note": "MX 41, HC 19",
+            "url": "https://de.maddraxikon.com/index.php?title=Home_of_Mister_Jack&oldid=124997"
+        },
+        "friedhof": {
+            "name": "Friedhof",
+            "kind": "park",
+            "title": "Kreuze aus Fassholz",
+            "category": "Lynchburg",
+            "description": "Direkt neben der Schenke liegen Hunderte Gräber aus der Zeit nach dem Einschlag. Die Kreuze aus alten Fassdauben riechen nach Eiche und Whiskey. Eines trägt die Jahreszahl 2502.",
+            "note": "MX 41",
+            "url": "https://de.maddraxikon.com/index.php?title=Lynchburg&oldid=124996"
+        },
+        "kirche": {
+            "name": "Church of God in Christ",
+            "kind": "other",
+            "title": "Church of God in Christ",
+            "category": "Kirche",
+            "description": "Über dem lang gestreckten Bau erhebt sich ein Steinkreuz. In der Nacht der Show von 2517 brachten die Rev’rends Matt und Jonpol hierher. Aruula folgte ihnen und deckte Brischillas Racheplan auf.",
+            "note": "MX 520",
+            "url": "https://de.maddraxikon.com/index.php?title=Church_of_God_in_Christ&oldid=125000"
+        },
+        "greaseland": {
+            "name": "Greaseland",
+            "kind": "other",
+            "title": "Greaseland",
+            "category": "Heiligtum",
+            "description": "Eine geschwungene Zufahrt führt vom Tor durch einen verwilderten Garten hinauf zur Villa. Das Wohnhaus liegt in einer eigenen Tabuzone. Selbst die Truveers durften sie 2517 nicht betreten.",
+            "note": "MX 41, MX 520",
+            "url": "https://de.maddraxikon.com/index.php?title=Greaseland&oldid=125007"
+        },
+        "pyramide": {
+            "name": "Pyramid Arena",
+            "kind": "other",
+            "title": "Pyramid Arena",
+            "category": "Veranstaltungsort",
+            "description": "Die Pyramide am Fluss ist 32 Stockwerke hoch. Zur Himmelfahrts-Show trugen die Truveers den Sarg des King aus Greaseland auf die Bühne. Zum Wettsingen waren auch die Fänz zugelassen.",
+            "note": "MX 41, MX 520",
+            "url": "https://de.maddraxikon.com/index.php?title=Pyramid_Arena&oldid=125009"
+        },
+        "sheriff": {
+            "name": "Memphis Police Department",
+            "kind": "other",
+            "title": "Beim Sheriff",
+            "category": "Memphis Police Department",
+            "description": "Zwei steinerne Adler flankieren die Treppe. Im ehemaligen Polizeihauptquartier stehen der Schreibtisch des Sheriffs und die Zellen. Öllampen erhellen den Gang vor den Gittern.",
+            "note": "MX 41",
+            "url": "https://de.maddraxikon.com/index.php?title=Memphis_Police_Department&oldid=124999"
+        },
+        "aussenposten": {
+            "name": "Außenposten des Weltrats",
+            "kind": "other",
+            "title": "Der Außenposten",
+            "category": "Weltrat",
+            "description": "2556 ist die Station des Weltrats in Memvess belegt. Nachdem verstrahlte Waren die Stadt erreicht hatten, richtete der Weltrat 2539 eine zweite Station weiter flussaufwärts in Sai’loois ein.",
+            "note": "MX 689",
+            "url": "https://de.maddraxikon.com/index.php?title=Memvess&oldid=124992"
+        },
+        "hotel": {
+            "name": "Heartbreak Hotel",
+            "kind": "other",
+            "title": "Heartbreak Hotel",
+            "category": "Herberge",
+            "description": "Das Hotel gegenüber von Greaseland gleicht einem kleinen Palast. Während der Show 2517 ließen die Wächter nur Gäste mit Passiermünze ein. Aruula hatte ihre verloren.",
+            "note": "MX 41",
+            "url": "https://de.maddraxikon.com/index.php?title=Heartbreak_Hotel&oldid=121119"
+        },
+        "anwesen-1": {
+            "name": "Heartbreak Hotel",
+            "kind": "other",
+            "title": "Heartbreak Hotel",
+            "category": "Lageplan",
+            "description": "Die Herberge blickt über den Boulevard auf das Anwesen.",
+            "note": "MX 41, MX 520",
+            "url": "https://de.maddraxikon.com/index.php?title=Greaseland&oldid=125007"
+        },
+        "anwesen-2": {
+            "name": "Doppeltor",
+            "kind": "other",
+            "title": "Doppeltor",
+            "category": "Lageplan",
+            "description": "Ein Tor mit Noten aus Eisen sichert die Zufahrt. Die Gilde gibt Passiermünzen aus.",
+            "note": "MX 41, MX 520",
+            "url": "https://de.maddraxikon.com/index.php?title=Greaseland&oldid=125007"
+        },
+        "anwesen-3": {
+            "name": "Auffahrt",
+            "kind": "other",
+            "title": "Auffahrt",
+            "category": "Lageplan",
+            "description": "Der Weg steigt in einem Bogen durch den verwilderten Garten an.",
+            "note": "MX 41, MX 520",
+            "url": "https://de.maddraxikon.com/index.php?title=Greaseland&oldid=125007"
+        },
+        "anwesen-4": {
+            "name": "Tabuzone",
+            "kind": "other",
+            "title": "Tabuzone",
+            "category": "Lageplan",
+            "description": "Der innere Bereich bleibt selbst den Truveers verschlossen.",
+            "note": "MX 41, MX 520",
+            "url": "https://de.maddraxikon.com/index.php?title=Greaseland&oldid=125007"
+        },
+        "anwesen-5": {
+            "name": "Graceland Mansion",
+            "kind": "other",
+            "title": "Graceland Mansion",
+            "category": "Lageplan",
+            "description": "Säulen rahmen den Eingang. Dahinter führen die Stufen ins Obergeschoss.",
+            "note": "MX 41, MX 520",
+            "url": "https://de.maddraxikon.com/index.php?title=Greaseland&oldid=125007"
+        },
+        "anwesen-6": {
+            "name": "Grab des King",
+            "kind": "other",
+            "title": "Grab des King",
+            "category": "Lageplan",
+            "description": "MX 520 verortet die Grabstätte in der Nähe des Hauses.",
+            "note": "MX 41, MX 520",
+            "url": "https://de.maddraxikon.com/index.php?title=Verlorene_Erinnerungen&oldid=123874"
+        },
+        "erdgeschoss-1": {
+            "name": "Eingang",
+            "kind": "other",
+            "title": "Eingang",
+            "category": "Graceland Mansion",
+            "description": "Die vorgesetzten Säulen kennzeichnen den Eingang zur Villa.",
+            "note": "MX 41",
+            "url": "https://de.maddraxikon.com/index.php?title=Greaseland&oldid=125007"
+        },
+        "erdgeschoss-2": {
+            "name": "Speisesaal",
+            "kind": "other",
+            "title": "Speisesaal",
+            "category": "Graceland Mansion",
+            "description": "Unter dem Kronleuchter stehen sechs blaue Stühle mit goldenen Rahmen am Tisch.",
+            "note": "MX 41",
+            "url": "https://de.maddraxikon.com/index.php?title=Greaseland&oldid=125007"
+        },
+        "erdgeschoss-3": {
+            "name": "Treppenaufgang",
+            "kind": "other",
+            "title": "Treppenaufgang",
+            "category": "Graceland Mansion",
+            "description": "Hinter der Eingangstür beginnt die Treppe. Hier geht es nach oben.",
+            "note": "MX 41",
+            "url": "https://de.maddraxikon.com/index.php?title=Greaseland&oldid=125007"
+        },
+        "erdgeschoss-4": {
+            "name": "Wohnzimmer",
+            "kind": "other",
+            "title": "Wohnzimmer",
+            "category": "Graceland Mansion",
+            "description": "Rechts von der Diele steht eine lange Couch. Dahinter geht es ins Musikzimmer.",
+            "note": "MX 41",
+            "url": "https://de.maddraxikon.com/index.php?title=Greaseland&oldid=125007"
+        },
+        "erdgeschoss-5": {
+            "name": "Schwarzer Flügel",
+            "kind": "other",
+            "title": "Schwarzer Flügel",
+            "category": "Graceland Mansion",
+            "description": "Im Musikzimmer stehen ein Flügel und ein Fernseher.",
+            "note": "MX 41",
+            "url": "https://de.maddraxikon.com/index.php?title=Greaseland&oldid=125007"
+        },
+        "erdgeschoss-6": {
+            "name": "Grammophon",
+            "kind": "other",
+            "title": "Grammophon",
+            "category": "Graceland Mansion",
+            "description": "Slinker benutzt ein Gerät mit Handkurbel, um die Stimme des King erklingen zu lassen.",
+            "note": "MX 41",
+            "url": "https://de.maddraxikon.com/index.php?title=Slinker&oldid=121129"
+        },
+        "obergeschoss-1": {
+            "name": "Treppe",
+            "kind": "other",
+            "title": "Treppe",
+            "category": "Graceland Mansion",
+            "description": "Von der Diele geht es ins Obergeschoss. Den Rückweg zeigt der Grundriss unten.",
+            "note": "MX 41",
+            "url": "https://de.maddraxikon.com/index.php?title=Slinker&oldid=121129"
+        },
+        "obergeschoss-2": {
+            "name": "Blauer Vorhang",
+            "kind": "other",
+            "title": "Blauer Vorhang",
+            "category": "Graceland Mansion",
+            "description": "Über den Stufen verbirgt der Stoff eine mechanische Falle.",
+            "note": "MX 41",
+            "url": "https://de.maddraxikon.com/index.php?title=Greaseland&oldid=125007"
+        },
+        "obergeschoss-3": {
+            "name": "Pendel",
+            "kind": "other",
+            "title": "Pendel",
+            "category": "Graceland Mansion",
+            "description": "Am unteren Ende des Pendels sitzt eine runde Klinge.",
+            "note": "MX 41",
+            "url": "https://de.maddraxikon.com/index.php?title=Greaseland&oldid=125007"
+        },
+        "obergeschoss-4": {
+            "name": "Flur",
+            "kind": "other",
+            "title": "Flur",
+            "category": "Graceland Mansion",
+            "description": "Mehrere Zimmer zweigen vom Flur ab. Ihre genaue Zahl bleibt offen.",
+            "note": "MX 41",
+            "url": "https://de.maddraxikon.com/index.php?title=Greaseland&oldid=125007"
+        },
+        "obergeschoss-5": {
+            "name": "Bad",
+            "kind": "other",
+            "title": "Bad",
+            "category": "Graceland Mansion",
+            "description": "Beim Besuch 2517 traf Matt hier auf Shou Shmou und Slinker.",
+            "note": "MX 41",
+            "url": "https://de.maddraxikon.com/index.php?title=Slinker&oldid=121129"
+        },
+        "obergeschoss-6": {
+            "name": "Wandspiegel",
+            "kind": "other",
+            "title": "Wandspiegel",
+            "category": "Graceland Mansion",
+            "description": "Hinter dem Spiegel liegt ein Geheimgang. Wie er weiterführt, bleibt offen.",
+            "note": "MX 41",
+            "url": "https://de.maddraxikon.com/index.php?title=Greaseland&oldid=125007"
+        }
+    }
+}

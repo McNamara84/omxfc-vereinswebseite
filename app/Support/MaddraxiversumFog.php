@@ -17,16 +17,13 @@ final readonly class MaddraxiversumFog
 
     private const array SEAS = ['aermelkanal', 'ostsee', 'nordsee', 'atlantik', 'nordmeer', 'pazifa', 'midaa', 'randmeere'];
 
-    private MaddraxiversumCoasts $coasts;
-
     /** @var list<string> */
     private array $countries;
 
     /** @param list<string> $countries */
-    public function __construct(array $countries = [])
+    public function __construct(array $countries = [], private MaddraxiversumCoasts $coasts = new MaddraxiversumCoasts)
     {
         $this->countries = array_values(array_intersect(array_keys(MaddraxiversumAccess::COUNTRIES), $countries));
-        $this->coasts = new MaddraxiversumCoasts;
     }
 
     public function allows(string $region): bool
@@ -48,7 +45,7 @@ final readonly class MaddraxiversumFog
 
     public static function maskPath(string $region): string
     {
-        $prefix = in_array($region, ['sveedi', 'thul-izela', 'new-york', 'new-jersey', 'sylvaania', 'district-of-columbia', 'maryland', 'floydaa', 'virginia'], true) ? 'fog/' : '';
+        $prefix = in_array($region, ['sveedi', 'thul-izela', 'new-york', 'new-jersey', 'sylvaania', 'district-of-columbia', 'maryland', 'floydaa', 'virginia', 'tennessee'], true) ? 'fog/' : '';
 
         return resource_path("maps/maddraxiversum/{$prefix}{$region}.json");
     }
