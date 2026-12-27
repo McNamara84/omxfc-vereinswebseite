@@ -20,6 +20,8 @@ function keys(name) {
     return [...new Set([normalize(name), normalize(long)])].map(words => ({ words: ' ' + words, joined: compact(words) }));
 }
 
+export const isSearchable = query => compact(normalize(query)).length > 1;
+
 function createEntry(data) {
     const terms = (names, via) => names.map(name => ({ keys: keys(name), via: via ? name : null }));
     return { ...data, terms: [...terms(data.own, false), ...terms(data.other, true)] };
@@ -62,10 +64,9 @@ function rank({ words, joined }, query, joinedQuery) {
 }
 
 export function searchEntries(entries, query, limit = 8) {
+    if (!isSearchable(query)) return { total: 0, results: [] };
     const words = normalize(query);
     const joined = compact(words);
-    if (joined.length < 2) return { total: 0, results: [] };
-
     const hits = [];
     for (const entry of entries) {
         let best = null;

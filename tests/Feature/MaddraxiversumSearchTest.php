@@ -10,6 +10,7 @@ use App\Models\Reward;
 use App\Models\RewardPurchase;
 use App\Services\MaddraxiversumAccess;
 use App\Services\RewardService;
+use App\Services\WebsiteFeedback\MapFeedbackLink;
 use App\Support\MaddraxiversumFog;
 use App\Support\MaddraxiversumPlaces;
 use Livewire\Livewire;
@@ -176,4 +177,20 @@ test('present-day place names follow the search and the visibility of their plac
     expect(collect($this->get('/maddraxiversum')->viewData('places'))->pluck('searchNames')->filter()->all())->toBe([]);
     $this->grantMapSearch($member);
     expect(collect($this->get('/maddraxiversum')->viewData('places'))->firstWhere('name', 'Rooma')['searchNames'])->toBe(['Rom']);
+});
+
+test('only an unlocked search puts the search field on the map', function (): void {
+    $field = 'id="map-search"';
+    $this->actingAs($this->actingMember())->get('/maddraxiversum')->assertOk()->assertDontSee($field, false);
+    $this->actingAs($member = $this->unlockedMapMember());
+    $this->get('/maddraxiversum')->assertOk()->assertDontSee($field, false);
+    $this->grantMapSearch($member);
+    $this->get('/maddraxiversum')->assertOk()->assertSee($field, false);
+
+    $this->actingAs($admin = $this->actingMember('Admin'));
+    $this->purchaseMaddraxiversumReward($admin);
+    $this->grantMapSearch($admin);
+    $this->get('/maddraxiversum')->assertOk()->assertSee($field, false);
+    $review = app(MapFeedbackLink::class)->url(['lat' => 44, 'lng' => 11, 'zoom' => 9, 'fog' => true], [], []);
+    $this->get($review)->assertOk()->assertDontSee($field, false);
 });

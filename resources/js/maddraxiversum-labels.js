@@ -346,7 +346,7 @@ export function mountMapLabels(root, map, toggle, signal, fog = true) {
     map.on('journeychange', journeyChanged);
     map.on('placeschange', placesChanged);
     map.on('placepanelchange', placePanelChanged);
-    map.on('feedbackchange', schedule);
+    map.on('feedbackchange searchchange', schedule);
     map.on('layeradd layerremove', markerChanged);
     document.fonts?.addEventListener('loadingdone', () => {
         clear();
@@ -359,7 +359,7 @@ export function mountMapLabels(root, map, toggle, signal, fog = true) {
         map.off('journeychange', journeyChanged);
         map.off('placeschange', placesChanged);
         map.off('placepanelchange', placePanelChanged);
-        map.off('feedbackchange', schedule);
+        map.off('feedbackchange searchchange', schedule);
         map.off('layeradd layerremove', markerChanged);
         clear();
         root.parentElement?.querySelector('[data-polar-overview][open]')?.close();

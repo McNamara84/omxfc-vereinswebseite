@@ -232,11 +232,11 @@ export function mountCountryOffers(root, map, signal, fog, refresh = refreshMap)
     const show = () => { layer.hidden = false; draw(); };
     map.on('movestart zoomstart', hide);
     map.on('moveend zoomend resize', show);
-    map.on('feedbackchange journeychange placepanelchange', draw);
+    map.on('feedbackchange journeychange placepanelchange searchchange', draw);
     signal.addEventListener('abort', () => {
         map.off('movestart zoomstart', hide);
         map.off('moveend zoomend resize', show);
-        map.off('feedbackchange journeychange placepanelchange', draw);
+        map.off('feedbackchange journeychange placepanelchange searchchange', draw);
         L.DomEvent.off(layer);
         layer.remove();
         if (dialog.open) dialog.close();

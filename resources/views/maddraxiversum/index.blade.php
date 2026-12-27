@@ -72,6 +72,7 @@
                  @endif
                  class="isolate size-full" role="region" aria-label="Interaktive Weltkarte MAPDRAX"></div>
             @include('maddraxiversum.journeys')
+            @includeWhen($canSearch, 'maddraxiversum.search')
             @if ($millan || $zueri || $coellen || $bryssels || $landan || $parii || $inseln)
                 @include('maddraxiversum.millan')
             @endif

@@ -403,13 +403,13 @@ export function mountMapJourneys(root, map, cityToggle, signal, initialPosition 
         render();
     }
     map.on('millanopen', closeDetails);
-    map.on('placeopen', placeOpened);
+    map.on('placeopen searchopen', placeOpened);
     map.on('resize', resize);
     signal.addEventListener('abort', () => {
         request?.abort();
         if (chooser.open) chooser.close();
         map.off('resize', resize);
-        map.off('placeopen', placeOpened);
+        map.off('placeopen searchopen', placeOpened);
         map.off('millanopen', closeDetails);
     }, { once: true });
     if (!initialPosition && toggle.checked && cycles.length) focusView(cycles.includes(2) && !JSON.parse(root.dataset.cycleOffers || '{}')[2]);

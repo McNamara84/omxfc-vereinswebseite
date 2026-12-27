@@ -1,0 +1,68 @@
+.map-search-toggle button {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: inherit;
+    cursor: pointer;
+}
+.map-search-toggle button::before {
+    content: "";
+    width: 22px;
+    height: 22px;
+    background: currentColor;
+    mask: url("../images/maddraxiversum/search.svg") center/contain no-repeat;
+}
+.map-search-toggle button:focus-visible { outline: 3px solid currentColor; outline-offset: -5px; }
+.mx-atlas .map-search-toggle button:is(:hover, [aria-expanded="true"]) {
+    color: var(--color-primary);
+    background-color: #39271c;
+}
+
+.map-search {
+    left: 84px;
+    top: 32px;
+    width: min(354px, 100% - 56px);
+    padding: 14px 16px;
+}
+.map-search header { font-size: 16px; }
+.map-search header button { display: grid; place-items: center; width: 44px; height: 44px; margin-block: -6px; }
+.mx-atlas .map-search header img { filter: brightness(0) invert(.9); }
+.map-search input {
+    width: 100%;
+    min-height: 44px;
+    margin-top: 8px;
+    padding: 0 12px;
+    border: 1px solid var(--muted);
+    border-radius: 6px;
+    background: var(--paper);
+    color: inherit;
+    font: 500 16px/1.3 var(--font-sans);
+}
+.map-search input::placeholder { color: var(--muted); opacity: 1; }
+.map-search ul { max-height: min(50vh, 340px); margin-top: 8px; overflow-y: auto; overscroll-behavior: contain; }
+.map-search li {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 44px;
+    padding: 5px 10px;
+    border-left: 4px solid transparent;
+    border-top: 1px solid var(--rule);
+    cursor: pointer;
+}
+.map-search li:is(:hover, [aria-selected="true"]) { background: color-mix(in srgb, var(--rust) 18%, transparent); }
+.map-search li[aria-selected="true"] { border-left-color: var(--rust); }
+.map-search li small { margin-left: 0; font: 500 13px/1.35 var(--font-sans); }
+.map-search p { margin-top: 8px; color: var(--muted); font-size: 14px; font-weight: 500; }
+
+.leaflet-map-search-pane { z-index: 640; pointer-events: none; }
+.map-search-ring {
+    border: 3px solid #fff9eb;
+    border-radius: 50%;
+    box-shadow: 0 0 0 3px #0d2939, inset 0 0 0 3px #0d2939;
+}
+
+@media (max-width: 860px) {
+    .map-search { inset: 8px 8px auto; z-index: 2; width: auto; }
+}

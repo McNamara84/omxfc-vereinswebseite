@@ -8,6 +8,7 @@ import { mountCountryOffers, purchaseViewport } from './maddraxiversum-countries
 import { mountMapLabels } from './maddraxiversum-labels';
 import { mountMapJourneys } from './maddraxiversum-journeys';
 import { mountMapPlaces } from './maddraxiversum-places';
+import { mountMapSearch } from './maddraxiversum-search';
 import { mountAtlas } from './maddraxiversum-millan';
 import { feedbackPosition, mountMapFeedback } from './maddraxiversum-feedback';
 import { fogBounds } from './maddraxiversum-coordinates';
@@ -178,6 +179,7 @@ export function mountMaddraxiversum(root, { signal: parentSignal } = {}) {
     const atlas = root.parentElement.querySelector('[data-millan]') && mountAtlas(root, map, scale, signal, initial,
         () => (fogActive ? fogLayer : worldLayer).getLayers()[1]);
     const places = root.dataset.places && mountMapPlaces(root, map, cityToggle, signal, fogActive, atlas);
+    const search = places && mountMapSearch(root, map, { places, labels, signal, fog: fogActive });
     const gliders = L.layerGroup();
     if (fogActive) fogLayer.addTo(map);
     else {
@@ -256,6 +258,7 @@ export function mountMaddraxiversum(root, { signal: parentSignal } = {}) {
             }
             setJourneyFog?.(fogActive);
             places?.setFog(fogActive);
+            search?.setFog(fogActive);
             if (cities) renderCities();
         }, { signal });
     }

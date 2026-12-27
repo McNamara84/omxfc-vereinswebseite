@@ -104,6 +104,7 @@ class MaddraxiversumController extends Controller
             'personalInseln' => $fog?->allows('sveedi'),
             'review' => $review,
             'reviewQuery' => $review === null ? '' : '?'.http_build_query(['review' => $request->query('review')]),
+            'canSearch' => $context['search'],
             'places' => $catalog,
             'placePreviews' => $places?->previews(array_column($offers, 'country')) ?? [],
             'waashton' => $fog && ($fog->allows('district-of-columbia') || $context['canRevealWorld'])
