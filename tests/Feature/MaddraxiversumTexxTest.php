@@ -27,6 +27,10 @@ test('Texx costs 10 Baxx and grants ten places and the atlas only once', functio
         ->assertDontSee('Fort Woodsboro')->assertDontSee('Die Snäkkenfarm');
     expect(collect($start->viewData('offers'))->firstWhere('country', 'texx'))
         ->toMatchArray(['title' => 'Texx', 'cost' => 10]);
+    $overview = '/maddraxiversum/karte/ittalya/5/7/13';
+    $locked = imagecreatefromstring($this->get($overview)->assertOk()->streamedContent());
+    expect(imagecolorat($locked, 16, 16))->toBe(0)
+        ->and(imagecolorat($locked, 210, 180))->toBeGreaterThan(0);
     $this->get($url)->assertForbidden();
     $this->get($world)->assertForbidden();
     $this->postJson($purchase, ['cost' => 9])->assertUnprocessable();
@@ -46,6 +50,10 @@ test('Texx costs 10 Baxx and grants ten places and the atlas only once', functio
             expect($place['layouts'][$zoom]['fogAnchors'])->not->toBeEmpty($place['name'].' '.$zoom);
         }
     }
+    $unlocked = imagecreatefromstring($this->get($overview)->assertOk()->streamedContent());
+    expect(imagecolorat($unlocked, 16, 16))->toBeGreaterThan(0)
+        ->and(imagecolorat($unlocked, 210, 180))->toBe(imagecolorat($locked, 210, 180))
+        ->and(imagecolorat($unlocked, 18, 139))->toBe(0);
     $this->get($url)->assertOk();
     $this->get($world)->assertForbidden();
     $this->get(route('maddraxiversum.texx', ['ittalya', 'unbekannt']))->assertNotFound();

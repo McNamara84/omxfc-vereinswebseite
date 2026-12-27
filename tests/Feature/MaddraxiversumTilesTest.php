@@ -538,7 +538,8 @@ test('the fog reveals the mapped regions and covers the surrounding map at every
         ['6/27/22', [[5, 196]], [], []],
         // Südatlantik, Gomex-See, Keloid Island, Insel der Höllenhunde, Paan’ma, Porterazz und Barbedazz.
         ['4/7/9', [], [], [[116, 199]]],
-        ['5/7/13', [[210, 180]], [[16, 16]], []],
+        // Mit Texx ist das Landesinnere sichtbar. Südlich des Rio Grande bleibt der Nebel.
+        ['5/7/13', [[210, 180], [16, 16]], [[18, 139]], []],
         ['6/16/27', [[0, 53]], [], []],
         // Aoona, Sylvaania, Maryland und Virginia sind freigeschaltet.
         ['6/18/24', [[193, 58], [209, 124], [16, 16], [16, 28], [111, 102], [16, 110]], [], []],
