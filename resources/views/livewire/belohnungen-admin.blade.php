@@ -43,7 +43,7 @@
                     </div>
                 </x-ui.panel>
 
-                <x-ui.panel title="Maddraxiversum · Länder und Reiserouten" class="mb-6">
+                <x-ui.panel title="Maddraxiversum · Länder, Reiserouten und Suche" class="mb-6">
                     <p class="mb-3 text-sm">Preisänderungen gelten für neue Käufe auf der Karte und unter Belohnungen.
                         Inaktive Angebote zeigen „{{ \App\Services\MaddraxiversumAccess::COMING_SOON }}“. Bestehende Freischaltungen bleiben erhalten.</p>
                     @php($mapOffers = $this->rewards->whereIn('slug', \App\Services\MaddraxiversumAccess::extensionSlugs())->where('disabled_by_rollback', false))
@@ -69,7 +69,7 @@
                             @error('mapRelease') <p role="alert" class="text-error">{{ $message }}</p> @enderror
                             <button type="button" class="btn btn-primary btn-sm mt-3"
                                     wire:click="publishMapRewards" wire:loading.attr="disabled"
-                                    wire:confirm="Die ausgewählten Länder und Reisezyklen jetzt zum Kauf freigeben?">
+                                    wire:confirm="Die ausgewählten Angebote jetzt zum Kauf freigeben?">
                                 Auswahl freigeben
                             </button>
                         </fieldset>

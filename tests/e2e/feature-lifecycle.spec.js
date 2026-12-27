@@ -101,10 +101,11 @@ countryTest('a member unlocks the map, Sveedi in the fog and Suizza in the table
         'new-jersey', 'sylvaania', 'district-of-columbia', 'maryland', 'floydaa', 'virginia', 'tennessee', 'north-carolina', 'south-carolina', 'georgia',
     ];
     const cycles = ['Meeraka', 'Expedition', 'Kratersee'];
-    await expect(table.getByText('Zuerst Maddraxiversum freischalten')).toHaveCount(countries.length + cycles.length);
+    await expect(table.getByText('Zuerst Maddraxiversum freischalten')).toHaveCount(countries.length + cycles.length + 1);
     for (const name of cycles) {
         await expect(table.getByRole('row').filter({ hasText: 'Reiserouten · ' + name })).toContainText('10 Baxx');
     }
+    await expect(table.getByRole('row').filter({ hasText: 'Ortssuche' })).toContainText('50 Baxx');
     await expect(table.getByRole('row').filter({ hasText: 'Tennessee' })).toContainText('20 Baxx');
     await expect(table.getByRole('row').filter({ hasText: 'North Carolina' })).toContainText('15 Baxx');
     await expect(table.getByRole('row').filter({ hasText: 'South Carolina' })).toContainText('10 Baxx');
@@ -2075,4 +2076,85 @@ test('retry reloads a failed stylesheet for the Maddraxiversum map', async ({ pa
     expect(stylesheet.ok()).toBe(true);
     await ready(page, '[data-maddraxiversum-map]');
     await expect(page.locator('.leaflet-container')).toHaveCount(1);
+});
+
+test('map search finds present-day names, respects the fog and works on a phone', async ({ page }) => {
+    test.setTimeout(90_000);
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await login(page);
+    await visitFogMap(page, 41.9, 12.5, 6);
+    const open = page.getByRole('button', { name: 'Orte suchen' });
+    const input = page.getByRole('combobox', { name: 'Ort oder Landschaft suchen' });
+    const panel = page.getByRole('search', { name: 'Orte auf der Karte suchen' });
+    await open.click();
+    await input.fill('Köln');
+    await expect(panel.getByRole('option').first()).toContainText('Coellen');
+    expect((await new AxeBuilder({ page }).include('#map-search').analyze()).violations).toEqual([]);
+    await input.press('Enter');
+    await expect(page.locator('#place-title')).toContainText('Coellen');
+    await expect(page.locator('#place-title')).toBeFocused();
+
+    await open.click();
+    await input.fill('Berbow');
+    await expect(panel.getByRole('option')).toHaveCount(0);
+    await expect(panel.getByText('Orte in gesperrten Gebieten erscheinen erst nach der Freischaltung.')).toBeVisible();
+    await page.getByRole('checkbox', { name: 'Kartennebel' }).uncheck();
+    await expect(panel.getByRole('option')).toHaveCount(1);
+
+    // Im Querformat bleiben Trefferzahl und Treffer neben dem Feedback-Knopf erreichbar.
+    await page.setViewportSize({ width: 844, height: 390 });
+    await input.fill('po');
+    await expect(panel.getByRole('status')).toHaveText(/^8 von \d+ Treffern\./);
+    await expect(panel.getByRole('status')).toBeInViewport({ ratio: 1 });
+    await panel.getByRole('option').nth(2).click({ trial: true, position: { x: 420, y: 10 } });
+
+    await page.setViewportSize({ width: 390, height: 844 });
+    await input.fill('Alpen');
+    const box = await panel.boundingBox();
+    expect(box.x).toBeGreaterThanOrEqual(0);
+    expect(box.x + box.width).toBeLessThanOrEqual(390);
+    await expect(input).toHaveCSS('font-size', /^(1[6-9]|2\d)/);
+    await panel.getByRole('option', { name: /Eisgebirge/ }).click();
+    await expect(page.locator('.map-search-ring')).toBeInViewport();
+    await expect(panel).toBeHidden();
+
+    // Die Ortswahl für das Feedback räumt die offene Suche weg.
+    await open.click();
+    await expect(panel).toBeVisible();
+    await page.getByRole('button', { name: 'Feedback zur Karte geben' }).click();
+    await expect(page.locator('[data-pick-position]')).toBeVisible();
+    await expect(panel).toBeHidden();
+});
+
+test('the map search costs 50 Baxx on the map and is open after the reload', async ({ page }) => {
+    test.setTimeout(120_000);
+    await page.setViewportSize({ width: 390, height: 844 });
+    await login(page, fixture('search-buyer').email);
+    await page.goto('/maddraxiversum');
+    await ready(page, '[data-maddraxiversum-map]');
+    await expect(page.locator('#map-search')).toHaveCount(0);
+    const locked = page.getByRole('button', { name: 'Ortssuche freischalten' });
+    const dialog = page.getByRole('dialog', { name: 'Ortssuche freischalten' });
+    await locked.click();
+    await expect(dialog).toContainText('Guthaben vor dem Kauf: 50 Baxx. Danach bleiben 0 Baxx.');
+    expect((await new AxeBuilder({ page }).include('[data-country-dialog]').include('.map-search-toggle').analyze()).violations).toEqual([]);
+    await page.keyboard.press('Escape');
+    await expect(dialog).toBeHidden();
+    await expect(locked).toBeFocused();
+
+    await locked.click();
+    const purchase = page.waitForResponse('**/maddraxiversum/ortssuche/freischalten');
+    await dialog.getByRole('button', { name: 'Für 50 Baxx freischalten' }).click();
+    expect((await purchase).status()).toBe(201);
+    const input = page.getByRole('combobox', { name: 'Ort oder Landschaft suchen' });
+    await expect(input).toBeFocused({ timeout: 30_000 });
+    await expect(locked).toHaveCount(0);
+    await input.fill('Rom');
+    await expect(page.getByRole('option').first()).toContainText('Rooma');
+    await input.fill('Köln');
+    await expect(page.getByRole('option').filter({ hasText: 'Coellen' })).toHaveCount(0);
+
+    await page.goto('/belohnungen');
+    const row = page.getByRole('table', { name: /Maddraxiversum/ }).getByRole('row').filter({ hasText: 'Ortssuche' });
+    await expect(row).toContainText('Freigeschaltet');
 });

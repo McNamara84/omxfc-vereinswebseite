@@ -11,7 +11,7 @@ const mocks = vi.hoisted(() => {
     const gliders = { addTo: vi.fn(), removeLayer: vi.fn() };
     const scale = { addTo: vi.fn().mockReturnThis(), getContainer: vi.fn(() => scale.container), container: {} };
     const setLabelFog = vi.fn();
-    const mountMapLabels = vi.fn(() => setLabelFog);
+    const mountMapLabels = vi.fn(() => ({ setFog: setLabelFog, catalog: vi.fn() }));
     const places = { replaces: name => ['Rooma', 'Züri'].includes(name), setFog: vi.fn() };
     return { map, marker, cluster, gliders, mountMapLabels, setLabelFog, places, MarkerClusterGroup: vi.fn(function MarkerClusterGroup() { return cluster; }), leaflet: {
         map: vi.fn(() => map), control: { scale: vi.fn(() => scale) },

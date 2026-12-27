@@ -520,3 +520,16 @@ it('announces mobile load failures with collapsed filters and allows retrying di
     expect(find('[data-journey-stages]').disabled).toBe(false);
     expect(document.activeElement).toBe(find('[aria-controls="journey-filters"]'));
 });
+
+it('makes room for the search and keeps the novel selection closed', async () => {
+    mount();
+    await tick();
+    find('[data-novel="21"]').click();
+    expect(find('[data-journey-card]').hidden).toBe(false);
+    map.fire('searchopen');
+    expect(find('[data-journey-card]').hidden).toBe(true);
+    find('[data-journey-list]').click();
+    expect(find('#journey-list').hidden).toBe(false);
+    map.fire('searchopen');
+    expect(find('#journey-list').hidden).toBe(true);
+});

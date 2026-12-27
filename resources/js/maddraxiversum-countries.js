@@ -11,19 +11,23 @@ export function purchaseViewport() {
         const saved = sessionStorage.getItem(viewportKey);
         if (!saved) return null;
         sessionStorage.removeItem(viewportKey);
-        const { lat, lng, zoom, cycle } = JSON.parse(saved);
+        const { lat, lng, zoom, cycle, search } = JSON.parse(saved);
         if (Number.isFinite(lat) && Number.isFinite(lng) && L.latLngBounds(fogBounds).contains([lat, lng])
             && Number.isInteger(zoom) && zoom >= 0 && positionZoom({ lat, lng }, zoom) === zoom) {
-            return Number.isInteger(cycle) ? { lat, lng, zoom, cycle } : { lat, lng, zoom };
+            return {
+                lat, lng, zoom,
+                ...(Number.isInteger(cycle) && { cycle }),
+                ...(search === true && { search }),
+            };
         }
     } catch { /* Die Karte funktioniert auch ohne Sitzungsspeicher. */ }
     return null;
 }
 
-function refreshMap(map, cycle) {
+function refreshMap(map, cycle, search) {
     const { lat, lng } = map.getCenter();
     try {
-        sessionStorage.setItem(viewportKey, JSON.stringify({ lat, lng, zoom: map.getZoom(), cycle }));
+        sessionStorage.setItem(viewportKey, JSON.stringify({ lat, lng, zoom: map.getZoom(), cycle, search }));
     } catch { /* Im privaten Modus ggf. mit dem Standardausschnitt starten. */ }
     // Auch eingebettete Ortsblätter und bereits geladene Kataloge erneuern.
     window.location.reload();
@@ -75,6 +79,9 @@ export function mountCountryOffers(root, map, signal, fog, refresh = refreshMap)
             : 'Dir fehlen noch ' + (offer.cost - available) + ' Baxx.'));
         if (offer.cycle && !offer.notice) {
             balance.append(' Der Kauf gilt für Matt und Aruula. Abschnitte im Kartennebel bleiben verdeckt.');
+        }
+        if (offer.search && !offer.notice) {
+            balance.append(' Die Suche findet Orte und Landschaften auf der Karte, auch unter ihrem heutigen Namen.');
         }
         confirm.hidden = !affordable;
         confirm.disabled = !affordable;
@@ -176,13 +183,14 @@ export function mountCountryOffers(root, map, signal, fog, refresh = refreshMap)
         confirm.disabled = dismiss.disabled = true;
         error.textContent = '';
         try {
-            const url = selected.cycle
+            const url = selected.search ? root.dataset.searchPurchase : selected.cycle
                 ? root.dataset.cyclePurchase.replace('__cycle__', selected.cycle)
                 : root.dataset.countryPurchase.replace('__country__', selected.country);
             const { status } = await http.post(url, { cost: selected.cost }, { signal, headers: { Accept: 'application/json' } });
             if (signal.aborted) return;
             if (status !== 201) throw new Error('Buchung nicht bestätigt.');
-            if (selected.cycle) refresh(map, selected.cycle);
+            if (selected.search) refresh(map, undefined, true);
+            else if (selected.cycle) refresh(map, selected.cycle);
             else refresh(map);
         } catch (failure) {
             if (signal.aborted) return;
@@ -195,7 +203,11 @@ export function mountCountryOffers(root, map, signal, fog, refresh = refreshMap)
                     root.dataset.cycleOffers = JSON.stringify(data.cycleOffers);
                     root.dispatchEvent(new Event('cycleofferschange'));
                 }
-                const current = selected.cycle ? data.cycleOffers?.[selected.cycle]
+                if (selected.search && data.searchOffer) {
+                    root.dataset.searchOffer = JSON.stringify(data.searchOffer);
+                    root.dispatchEvent(new Event('searchofferchange'));
+                }
+                const current = selected.search ? data.searchOffer : selected.cycle ? data.cycleOffers?.[selected.cycle]
                     : offers.find(offer => offer.country === selected.country);
                 dismiss.disabled = false;
                 if (current) choose(current);
@@ -218,6 +230,10 @@ export function mountCountryOffers(root, map, signal, fog, refresh = refreshMap)
         const offer = offers.find(item => item.country === event.detail);
         if (offer) open([offer]);
     }, { signal });
+    // Die Suche gilt für beide Ansichten und ist deshalb auch ohne Kartennebel käuflich.
+    root.addEventListener('searchrequest', () => {
+        if (!dialog.open && !pending) open([JSON.parse(root.dataset.searchOffer)]);
+    }, { signal });
     root.parentElement.addEventListener('click', event => {
         const button = event.target.closest('[data-unlock-cycle]');
         if (!button || dialog.open || pending) return;
@@ -232,11 +248,11 @@ export function mountCountryOffers(root, map, signal, fog, refresh = refreshMap)
     const show = () => { layer.hidden = false; draw(); };
     map.on('movestart zoomstart', hide);
     map.on('moveend zoomend resize', show);
-    map.on('feedbackchange journeychange placepanelchange', draw);
+    map.on('feedbackchange journeychange placepanelchange searchchange', draw);
     signal.addEventListener('abort', () => {
         map.off('movestart zoomstart', hide);
         map.off('moveend zoomend resize', show);
-        map.off('feedbackchange journeychange placepanelchange', draw);
+        map.off('feedbackchange journeychange placepanelchange searchchange', draw);
         L.DomEvent.off(layer);
         layer.remove();
         if (dialog.open) dialog.close();

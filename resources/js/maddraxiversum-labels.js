@@ -195,7 +195,7 @@ export function mountMapLabels(root, map, toggle, signal, fog = true) {
     const layerFor = label => layers[label.kind] ?? names;
     let cities = [];
     const catalogs = new Map();
-    const loading = new Set();
+    const requests = new Map();
     const markers = new Map();
     let url = fog ? root.dataset.labelsUrl : root.dataset.worldLabelsUrl;
     let frame;
@@ -296,30 +296,36 @@ export function mountMapLabels(root, map, toggle, signal, fog = true) {
         schedule();
     }
 
+    async function request(requested) {
+        try {
+            const { data } = await http.get(requested, { signal });
+            if (signal.aborted) return null;
+            if (!data?.levels) throw new Error('Ungültiger Beschriftungskatalog.');
+            // Pro Name gewinnt beim Zeichnen der erste vollständig sichtbare, freie Anker.
+            const levels = Object.fromEntries(Object.entries(data.levels).map(([zoom, labels]) => [
+                zoom, labels.flatMap(label => [label, ...(label.alternatives ?? [])]),
+            ]));
+            catalogs.set(requested, { ...data, levels });
+            return catalogs.get(requested);
+        } catch (error) {
+            requests.delete(requested);
+            if (!signal.aborted) console.error('Kartenbeschriftungen konnten nicht geladen werden.', error);
+            return null;
+        }
+    }
+
+    // Karte und Suche teilen sich je Ansicht eine Anfrage. Nach einem Fehler ist ein neuer Versuch möglich.
+    function load() {
+        if (!requests.has(url)) requests.set(url, request(url));
+        return requests.get(url);
+    }
+
     async function refresh() {
         clear();
         if (cities.length) schedule();
-        if (!toggle.checked || loading.has(url)) return;
+        if (!toggle.checked) return;
         const requested = url;
-        if (!catalogs.has(requested)) {
-            loading.add(requested);
-            try {
-                const { data } = await http.get(requested, { signal });
-                if (signal.aborted) return;
-                if (!data?.levels) throw new Error('Ungültiger Beschriftungskatalog.');
-                // Pro Name gewinnt beim Zeichnen der erste vollständig sichtbare, freie Anker.
-                const levels = Object.fromEntries(Object.entries(data.levels).map(([zoom, labels]) => [
-                    zoom, labels.flatMap(label => [label, ...(label.alternatives ?? [])]),
-                ]));
-                catalogs.set(requested, { ...data, levels });
-            } catch (error) {
-                if (!signal.aborted) console.error('Kartenbeschriftungen konnten nicht geladen werden.', error);
-                return;
-            } finally {
-                loading.delete(requested);
-            }
-        }
-        if (requested === url) schedule();
+        if (await load() && requested === url) schedule();
     }
 
     toggle.addEventListener('change', () => {
@@ -340,7 +346,7 @@ export function mountMapLabels(root, map, toggle, signal, fog = true) {
     map.on('journeychange', journeyChanged);
     map.on('placeschange', placesChanged);
     map.on('placepanelchange', placePanelChanged);
-    map.on('feedbackchange', schedule);
+    map.on('feedbackchange searchchange', schedule);
     map.on('layeradd layerremove', markerChanged);
     document.fonts?.addEventListener('loadingdone', () => {
         clear();
@@ -353,7 +359,7 @@ export function mountMapLabels(root, map, toggle, signal, fog = true) {
         map.off('journeychange', journeyChanged);
         map.off('placeschange', placesChanged);
         map.off('placepanelchange', placePanelChanged);
-        map.off('feedbackchange', schedule);
+        map.off('feedbackchange searchchange', schedule);
         map.off('layeradd layerremove', markerChanged);
         clear();
         root.parentElement?.querySelector('[data-polar-overview][open]')?.close();
@@ -361,8 +367,11 @@ export function mountMapLabels(root, map, toggle, signal, fog = true) {
     }, { once: true });
 
     refresh();
-    return fogActive => {
-        url = fogActive ? root.dataset.labelsUrl : root.dataset.worldLabelsUrl;
-        refresh();
+    return {
+        setFog(active) {
+            url = active ? root.dataset.labelsUrl : root.dataset.worldLabelsUrl;
+            refresh();
+        },
+        catalog: load,
     };
 }

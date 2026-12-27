@@ -48,6 +48,16 @@ trait MaddraxiversumControllerTestFixtures
         }
     }
 
+    private function grantMapSearch(User $user): void
+    {
+        $reward = Reward::where('slug', MaddraxiversumAccess::slug(MaddraxiversumAccess::SEARCH))->sole();
+        $user->incrementTeamPoints($reward->cost_baxx);
+        RewardPurchase::factory()->create([
+            'user_id' => $user->id, 'reward_id' => $reward->id,
+            'wallet_team_id' => Team::membersTeam()->id, 'cost_baxx' => $reward->cost_baxx,
+        ]);
+    }
+
     private function unlockedMapMember(?array $countries = null, array $cycles = [], bool $withTwoFactor = false): User
     {
         $user = $this->createUserWithRole('Ehrenmitglied', $withTwoFactor);

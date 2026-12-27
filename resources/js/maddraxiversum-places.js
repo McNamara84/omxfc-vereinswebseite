@@ -116,6 +116,19 @@ export function mountMapPlaces(root, map, cityToggle, signal, fog = true, atlas)
         return cityToggle.checked && filters[place.type].checked;
     }
 
+    function available(place) {
+        return place.previewFor ? fog : !fog || place.visibleWithFog;
+    }
+
+    // Die Schalter, die visible() für diesen Ort mindestens braucht.
+    function switches({ previewFor, type }) {
+        if (previewFor || type === 'site') return [cityToggle];
+        if (hydritTypes.has(type)) return [filters.hydritenorte, filters[type]];
+        if (type === 'bunker') return [filters.bunker];
+        if (type === 'cave' || type === 'tech') return [filters.tech];
+        return [cityToggle, filters[type]];
+    }
+
     function markerPosition(place, zoom) {
         const point = L.latLng(place.lat, mapLongitude(place.lon, map.getCenter().lng, fog));
         const offset = place.layouts[zoom]?.offset;
@@ -426,6 +439,23 @@ export function mountMapPlaces(root, map, cityToggle, signal, fog = true, atlas)
             render();
             for (const plan of cityPlans.values()) plan.setFog(active);
             if (selected?.fogText) showYear('2556');
+        },
+        searchable: () => [...byName.values()].filter(available).map(place => (
+            fog && place.fogText?.category ? { ...place, category: place.fogText.category } : place
+        )),
+        show(name) {
+            const place = byName.get(name);
+            if (!place || !available(place)) return null;
+            const missing = visible(place) ? [] : switches(place).filter(input => !input.checked);
+            for (const input of missing) input.checked = true;
+            for (const input of missing) input.dispatchEvent(new Event('change', { bubbles: true }));
+
+            const zoom = Math.min(12, Math.max(map.getZoom(), place.minZoom));
+            map.setView(markerPosition(place, zoom), zoom, { animate: false });
+            // Das Zeichen eines gesperrten Orts öffnet den Kauf. Dorthin führt erst ein eigener Klick.
+            if (place.previewFor) markers.get(place)?.button.focus({ preventScroll: true });
+            else open(place);
+            return { enabled: missing.length > 0 };
         },
     };
 }

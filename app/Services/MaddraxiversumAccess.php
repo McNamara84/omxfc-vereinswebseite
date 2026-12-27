@@ -21,6 +21,8 @@ final readonly class MaddraxiversumAccess
         4 => 'reiserouten-kratersee',
     ];
 
+    public const string SEARCH = 'ortssuche';
+
     public const string COMING_SOON = 'Erscheint mit dem nächsten Update';
 
     /** Kaufpositionen in Leaflet-Reihenfolge [Breite, Länge], zugleich Reihenfolge der Tabelle. */
@@ -76,7 +78,7 @@ final readonly class MaddraxiversumAccess
     /** @return list<string> */
     public static function extensionSlugs(): array
     {
-        return array_map(self::slug(...), [...array_keys(self::COUNTRIES), ...self::CYCLES]);
+        return array_map(self::slug(...), [...array_keys(self::COUNTRIES), ...self::CYCLES, self::SEARCH]);
     }
 
     public static function slug(string $country): string
@@ -105,6 +107,11 @@ final readonly class MaddraxiversumAccess
 
         return [1, ...array_keys(array_filter(self::CYCLES,
             fn (string $key): bool => in_array(self::slug($key), $this->unlocked, true)))];
+    }
+
+    public function canSearch(): bool
+    {
+        return $this->hasAccess && in_array(self::slug(self::SEARCH), $this->unlocked, true);
     }
 
     public function assertPurchasable(string $slug): void
@@ -164,5 +171,13 @@ final readonly class MaddraxiversumAccess
         }
 
         return $offers;
+    }
+
+    /** @return array{search: true, title: string, cost: int, notice: ?string}|null */
+    public function searchOffer(): ?array
+    {
+        $offer = array_first($this->pendingOffers([self::SEARCH]));
+
+        return $offer === null ? null : ['search' => true, ...$offer];
     }
 }

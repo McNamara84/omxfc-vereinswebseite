@@ -8,6 +8,7 @@ import { mountCountryOffers, purchaseViewport } from './maddraxiversum-countries
 import { mountMapLabels } from './maddraxiversum-labels';
 import { mountMapJourneys } from './maddraxiversum-journeys';
 import { mountMapPlaces } from './maddraxiversum-places';
+import { mountMapSearch } from './maddraxiversum-search';
 import { mountAtlas } from './maddraxiversum-millan';
 import { feedbackPosition, mountMapFeedback } from './maddraxiversum-feedback';
 import { fogBounds } from './maddraxiversum-coordinates';
@@ -159,7 +160,7 @@ export function mountMaddraxiversum(root, { signal: parentSignal } = {}) {
     const wikiCityToggle = root.parentElement.querySelector('[data-maddraxiversum-wiki-cities][data-wiki-cities-url]');
     const setJourneyFog = root.dataset.journeysUrl && mountMapJourneys(root, map, cityToggle, signal, initial);
     const labelsToggle = root.parentElement.querySelector('[data-maddraxiversum-labels]');
-    const setLabelFog = labelsToggle && mountMapLabels(root, map, labelsToggle, signal, fogActive);
+    const labels = labelsToggle && mountMapLabels(root, map, labelsToggle, signal, fogActive);
     const scale = L.control.scale({ imperial: false, maxWidth: 120 }).addTo(map);
     const tileOptions = {
         attribution: '&copy; <a href="https://de.maddraxikon.com/">Maddraxikon</a> | OMXFC e. V.'
@@ -178,6 +179,7 @@ export function mountMaddraxiversum(root, { signal: parentSignal } = {}) {
     const atlas = root.parentElement.querySelector('[data-millan]') && mountAtlas(root, map, scale, signal, initial,
         () => (fogActive ? fogLayer : worldLayer).getLayers()[1]);
     const places = root.dataset.places && mountMapPlaces(root, map, cityToggle, signal, fogActive, atlas);
+    const search = places && mountMapSearch(root, map, { places, labels, signal, fog: fogActive, open: initial?.search });
     const gliders = L.layerGroup();
     if (fogActive) fogLayer.addTo(map);
     else {
@@ -237,7 +239,7 @@ export function mountMaddraxiversum(root, { signal: parentSignal } = {}) {
                 }
             }
             fogActive = fogToggle.checked;
-            setLabelFog?.(fogActive);
+            labels?.setFog(fogActive);
             setCountryFog?.(fogActive);
             map.closePopup();
             map.removeLayer(fogActive ? worldLayer : fogLayer);
@@ -256,6 +258,7 @@ export function mountMaddraxiversum(root, { signal: parentSignal } = {}) {
             }
             setJourneyFog?.(fogActive);
             places?.setFog(fogActive);
+            search?.setFog(fogActive);
             if (cities) renderCities();
         }, { signal });
     }

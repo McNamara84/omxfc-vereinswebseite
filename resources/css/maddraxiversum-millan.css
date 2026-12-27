@@ -30,7 +30,7 @@
     height: 100%;
     font-family: var(--font-sans);
 }
-[data-millan-active] :is(.journey-controls,.journey-overlay,.leaflet-control-zoom,.glider-icon),
+[data-millan-active] :is(.journey-controls,.journey-overlay,.map-search,.map-search-toggle,.leaflet-control-zoom,.glider-icon),
 [data-millan][hidden], [data-millan] [hidden], .millan-status[hidden] { display: none; }
 [data-millan]:not([hidden]) { display: contents; }
 [data-millan] button:not(:disabled), .millan-layers label, .millan-pin { cursor: pointer; }
