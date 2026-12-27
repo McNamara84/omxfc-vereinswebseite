@@ -53,7 +53,7 @@ test('the base costs 100 and countries cannot be bought ahead of it', function (
 test('the table and fog charge the same wallet only once in any order', function (): void {
     $user = $this->actingMember('Mitglied', 145);
     $this->actingAs($user);
-    $prices = [100, 20, 50, 10, 20, 50, 25, 10, 10, 10, 10, 50, 30, 30, 10, 10, 10];
+    $prices = [100, 20, 50, 10, 20, 50, 25, 10, 10, 10, 10, 50, 30, 30, 30, 10, 10, 10];
     $rewards = Reward::whereIn('slug', MaddraxiversumAccess::slugs())->get()->keyBy('slug');
     expect($rewards)->toHaveCount(count($prices));
     foreach (MaddraxiversumAccess::slugs() as $index => $slug) {
@@ -232,6 +232,7 @@ test('a migration and seeding preserve old purchases, country prices and manual 
     ['district-of-columbia', '2026_12_22_160000_add_maddraxiversum_district_of_columbia.php'],
     ['maryland', '2026_12_26_140000_add_maddraxiversum_maryland.php'],
     ['floydaa', '2026_12_26_190000_add_maddraxiversum_floydaa.php'],
+    ['virginia', '2026_12_27_100000_add_maddraxiversum_virginia.php'],
 ]);
 
 test('each country can be purchased first from the map at its own price', function (string $country, int $price): void {
@@ -249,5 +250,5 @@ test('each country can be purchased first from the map at its own price', functi
 })->with([
     ['suizza', 20], ['doyzland', 50], ['beljeq', 10],
     ['fraace', 20], ['britana', 50], ['sveedi', 25], ['thul-izela', 10], ['new-york', 10], ['new-jersey', 10], ['sylvaania', 10],
-    ['district-of-columbia', 50], ['maryland', 30], ['floydaa', 30],
+    ['district-of-columbia', 50], ['maryland', 30], ['floydaa', 30], ['virginia', 30],
 ]);
