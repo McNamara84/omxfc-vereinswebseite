@@ -1,0 +1,1114 @@
+{
+    "name": "Arkansas",
+    "sections": {
+        "uebersicht": {
+            "group": "Karte",
+            "name": "Überblick",
+            "title": "Arkansas",
+            "category": "Meeraka",
+            "description": "Zwischen den Ozarks im Norden und dem Miispii im Osten windet sich der Arkansas River durch das Land. Im Westen führt die Bahn über eine Schlucht.",
+            "note": "Landschaft 2556 · Arkansas",
+            "url": "https://de.maddraxikon.com/index.php?title=Arkansas&oldid=126075",
+            "next": "arkansas",
+            "points": [],
+            "more": [
+                {
+                    "heading": "Lage",
+                    "text": "Von den bewaldeten Bergen im Nordwesten aus fließt der Arkansas River nach Südosten."
+                }
+            ],
+            "origin": [
+                7395,
+                12588
+            ],
+            "scale": 1,
+            "zoom": 7,
+            "distance": "100 km",
+            "scaleWidth": 100,
+            "labels": [
+                {
+                    "name": "ARKANSAS",
+                    "x": 570,
+                    "y": 397,
+                    "kind": "state"
+                }
+            ]
+        },
+        "arkansas": {
+            "group": "Karte",
+            "name": "Arkansas",
+            "title": "Arkansas",
+            "category": "Meeraka",
+            "description": "Am Fuß der Ozarks überspannt die Trans-Meeraka-Linie den Arkansas River. Im Osten liegt am Miispii das frühere Stadtgebiet gegenüber Memvess.",
+            "note": "Landschaft 2556 · Arkansas",
+            "url": "https://de.maddraxikon.com/index.php?title=Arkansas&oldid=126075",
+            "next": "flusstal",
+            "points": [
+                {
+                    "site": "viadukt",
+                    "x": 256,
+                    "y": 249,
+                    "labelX": 286,
+                    "labelY": 249,
+                    "width": 110,
+                    "next": "viadukt",
+                    "marker": true,
+                    "direction": "Im Nordwesten liegt der Steinviadukt. Das Westufer des Miispii liegt am östlichen Rand von Arkansas."
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Lage",
+                    "text": "Im Nordwesten liegt der Steinviadukt. Das Westufer des Miispii liegt am östlichen Rand von Arkansas."
+                }
+            ],
+            "origin": [
+                15417,
+                25608
+            ],
+            "scale": 1,
+            "zoom": 8,
+            "distance": "50 km",
+            "scaleWidth": 100,
+            "labels": [
+                {
+                    "name": "ARKANSAS",
+                    "x": 459,
+                    "y": 460,
+                    "kind": "state"
+                },
+                {
+                    "name": "Ozark Mountains",
+                    "x": 435,
+                    "y": 166,
+                    "kind": "range",
+                    "angle": 7
+                },
+                {
+                    "name": "Arkansas River",
+                    "x": 430,
+                    "y": 298,
+                    "kind": "water",
+                    "angle": -21
+                },
+                {
+                    "name": "Miispii",
+                    "x": 824,
+                    "y": 437,
+                    "kind": "water",
+                    "angle": 55
+                }
+            ]
+        },
+        "sueden": {
+            "group": "Karte",
+            "name": "Süden",
+            "title": "Im Süden",
+            "category": "Landschaft",
+            "description": "Südlich des Flusstals wechseln sich Höhenrücken und flachere Täler ab. Nach Osten hin öffnet sich die Landschaft zur Ebene am Miispii.",
+            "note": "Landschaft 2556 · Arkansas",
+            "url": "https://de.maddraxikon.com/index.php?title=Arkansas&oldid=126075",
+            "next": "huegelland",
+            "points": [],
+            "more": [
+                {
+                    "heading": "Lage",
+                    "text": "Der Arkansas River durchquert die Ebene östlich des Hügellands."
+                }
+            ],
+            "origin": [
+                31256,
+                52107
+            ],
+            "scale": 1,
+            "zoom": 9,
+            "distance": "20 km",
+            "scaleWidth": 79,
+            "labels": [
+                {
+                    "name": "Arkansas River",
+                    "x": 855,
+                    "y": 181,
+                    "kind": "water",
+                    "angle": -28
+                }
+            ]
+        },
+        "huegelland": {
+            "group": "Karte",
+            "name": "Hügelland",
+            "title": "Hügelland",
+            "category": "Landschaft",
+            "description": "Die Bäche verlaufen hier in flachen Einschnitten. In der Vergrößerung lässt sich verfolgen, wie sie sich zwischen bewaldeten Höhen zu breiteren Läufen vereinen.",
+            "note": "Landschaft 2556 · Arkansas",
+            "url": "https://de.maddraxikon.com/index.php?title=Arkansas&oldid=126075",
+            "next": "wald",
+            "points": [],
+            "more": [
+                {
+                    "heading": "Lage",
+                    "text": "Die Höhen im Süden sind flacher als die Kämme der Ozarks im Norden."
+                }
+            ],
+            "origin": [
+                62969,
+                104524
+            ],
+            "scale": 1,
+            "zoom": 10,
+            "distance": "10 km",
+            "scaleWidth": 79
+        },
+        "wald": {
+            "group": "Karte",
+            "name": "Bäche",
+            "title": "Zwischen den Bächen",
+            "category": "Landschaft",
+            "description": "Im Süden von Arkansas bestimmen die flachen Kuppen und die Wasserläufe das Waldbild. Die nächste Ansicht folgt dem Arkansas River zur östlichen Ebene.",
+            "note": "Landschaft 2556 · Arkansas",
+            "url": "https://de.maddraxikon.com/index.php?title=Arkansas&oldid=126075",
+            "next": "aue",
+            "points": [],
+            "more": [
+                {
+                    "heading": "Lage",
+                    "text": "Von hier aus liegt die Aue des Arkansas River im Osten."
+                }
+            ],
+            "origin": [
+                253241,
+                419474
+            ],
+            "scale": 1,
+            "zoom": 12,
+            "distance": "2 km",
+            "scaleWidth": 63
+        },
+        "aue": {
+            "group": "Karte",
+            "name": "Flussaue",
+            "title": "Die Flussaue",
+            "category": "Landschaft",
+            "description": "Weit südöstlich der Schlucht verliert das Land an Höhe. Am Arkansas River liegen alte Flussarme neben den heutigen Windungen.",
+            "note": "Landschaft 2556 · Arkansas River",
+            "url": "https://de.maddraxikon.com/index.php?title=Arkansas_River&oldid=126079",
+            "next": "fluss",
+            "points": [],
+            "more": [
+                {
+                    "heading": "Lage",
+                    "text": "Flussaufwärts im Nordwesten führt die Bahn über die Schlucht."
+                }
+            ],
+            "origin": [
+                128207,
+                208695
+            ],
+            "scale": 1,
+            "zoom": 11,
+            "distance": "5 km",
+            "scaleWidth": 79,
+            "labels": [
+                {
+                    "name": "Arkansas River",
+                    "x": 547,
+                    "y": 532,
+                    "kind": "water",
+                    "angle": -21
+                }
+            ]
+        },
+        "fluss": {
+            "group": "Karte",
+            "name": "Flusslauf",
+            "title": "Arkansas River",
+            "category": "Landschaft",
+            "description": "In der Ebene hat der Fluss viel Raum. Am Südrand der Ozarks rücken die Felswände dagegen so dicht zusammen, dass die Bahn das Tal auf einem Viadukt quert.",
+            "note": "Landschaft 2556 · Arkansas River",
+            "url": "https://de.maddraxikon.com/index.php?title=Arkansas_River&oldid=126079",
+            "next": "flusstal",
+            "points": [],
+            "more": [
+                {
+                    "heading": "Lage",
+                    "text": "Der Arkansas River fließt nach Südosten zum Miispii."
+                }
+            ],
+            "origin": [
+                256934,
+                418070
+            ],
+            "scale": 1,
+            "zoom": 12,
+            "distance": "2 km",
+            "scaleWidth": 63,
+            "labels": [
+                {
+                    "name": "Arkansas River",
+                    "x": 457,
+                    "y": 303,
+                    "kind": "water",
+                    "angle": -27
+                }
+            ]
+        },
+        "flusstal": {
+            "group": "Steinviadukt",
+            "name": "Tal",
+            "title": "Am Fuß der Ozarks",
+            "category": "Trans-Meeraka-Linie",
+            "description": "Auf der Fahrt nach Oklahoma City zieht der Trans-Meeraka-Express an den Ozark Mountains vorbei. Vor den Reisenden öffnet sich eine tiefe Felsschlucht.",
+            "note": "MX 695 · 2556 · Trans-Meeraka-Linie",
+            "url": "https://de.maddraxikon.com/index.php?title=Trans-Meeraka-Linie&oldid=126078",
+            "next": "engstelle",
+            "points": [
+                {
+                    "site": "viadukt",
+                    "x": 416,
+                    "y": 359,
+                    "labelX": 446,
+                    "labelY": 359,
+                    "width": 110,
+                    "next": "viadukt",
+                    "marker": true,
+                    "direction": "Im Westen des Tals quert die Bahn den Arkansas River von Nordost nach Südwest."
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Lage",
+                    "text": "Im Westen des Tals quert die Bahn den Arkansas River von Nordost nach Südwest."
+                }
+            ],
+            "origin": [
+                30929,
+                51355
+            ],
+            "scale": 1,
+            "zoom": 9,
+            "distance": "20 km",
+            "scaleWidth": 80,
+            "labels": [
+                {
+                    "name": "Ozark Mountains",
+                    "x": 686,
+                    "y": 181,
+                    "kind": "range",
+                    "angle": 9
+                },
+                {
+                    "name": "Arkansas River",
+                    "x": 795,
+                    "y": 456,
+                    "kind": "water",
+                    "angle": -10
+                }
+            ]
+        },
+        "engstelle": {
+            "group": "Steinviadukt",
+            "name": "Engstelle",
+            "title": "Die Engstelle",
+            "category": "Trans-Meeraka-Linie",
+            "description": "Am Rand des Gebirges liegen die Flussschlingen tief zwischen den Hängen. Hier überspannt ein steinernes Viadukt das Tal des Arkansas River.",
+            "note": "MX 695 · 2556 · Arkansas River",
+            "url": "https://de.maddraxikon.com/index.php?title=Arkansas_River&oldid=126079",
+            "next": "bahn",
+            "points": [
+                {
+                    "site": "viadukt",
+                    "x": 531,
+                    "y": 381,
+                    "labelX": 561,
+                    "labelY": 381,
+                    "width": 110,
+                    "next": "viadukt",
+                    "marker": true,
+                    "direction": "Die Schlucht liegt südlich der bewaldeten Ausläufer der Ozarks."
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Lage",
+                    "text": "Die Schlucht liegt südlich der bewaldeten Ausläufer der Ozarks."
+                }
+            ],
+            "origin": [
+                62160,
+                103046
+            ],
+            "scale": 1,
+            "zoom": 10,
+            "distance": "10 km",
+            "scaleWidth": 80,
+            "labels": [
+                {
+                    "name": "Ozark Mountains",
+                    "x": 615,
+                    "y": 121,
+                    "kind": "range",
+                    "angle": 7
+                },
+                {
+                    "name": "Arkansas River",
+                    "x": 799,
+                    "y": 392,
+                    "kind": "water",
+                    "angle": 9
+                }
+            ]
+        },
+        "bahn": {
+            "group": "Steinviadukt",
+            "name": "Trasse",
+            "title": "Die Bahntrasse",
+            "category": "Trans-Meeraka-Linie",
+            "description": "Die Trans-Meeraka-Linie verbindet Waashton mit Oklahoma City. Auf seiner viertägigen Jungfernfahrt durchquert der Express das Land ohne Zwischenhalt.",
+            "note": "MX 695 · 2556 · Trans-Meeraka-Linie",
+            "url": "https://de.maddraxikon.com/index.php?title=Trans-Meeraka-Linie&oldid=126078",
+            "next": "viadukt",
+            "points": [
+                {
+                    "site": "viadukt",
+                    "x": 525,
+                    "y": 396,
+                    "labelX": 555,
+                    "labelY": 396,
+                    "width": 110,
+                    "next": "viadukt",
+                    "marker": true,
+                    "direction": "Der Zug nähert sich der Brücke von Nordosten und verlässt sie nach Südwesten."
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Lage",
+                    "text": "Der Zug nähert sich der Brücke von Nordosten und verlässt sie nach Südwesten."
+                }
+            ],
+            "origin": [
+                124856,
+                206459
+            ],
+            "scale": 1,
+            "zoom": 11,
+            "distance": "5 km",
+            "scaleWidth": 80,
+            "labels": [
+                {
+                    "name": "Arkansas River",
+                    "x": 350,
+                    "y": 375,
+                    "kind": "water",
+                    "angle": 12
+                },
+                {
+                    "name": "Trans-Meeraka-Linie",
+                    "x": 612,
+                    "y": 312,
+                    "kind": "track",
+                    "angle": 39
+                }
+            ]
+        },
+        "viadukt": {
+            "group": "Steinviadukt",
+            "name": "Viadukt",
+            "title": "Steinviadukt",
+            "category": "Trans-Meeraka-Linie",
+            "description": "Tief unter den Gleisen fließt der Arkansas River. Während der Überfahrt kämpfen Matt und Aruula auf dem Dach des Zuges gegen den Nosfera Serrak.",
+            "note": "MX 695 · 2556 · Arkansas River",
+            "url": "https://de.maddraxikon.com/index.php?title=Arkansas_River&oldid=126079",
+            "next": "brueckenplan",
+            "points": [
+                {
+                    "site": "viadukt",
+                    "x": 576,
+                    "y": 406,
+                    "labelX": 606,
+                    "labelY": 406,
+                    "width": 110,
+                    "next": "brueckenplan",
+                    "marker": true,
+                    "direction": "Der Viadukt quert den Fluss diagonal von Nordost nach Südwest."
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Lage",
+                    "text": "Der Viadukt quert den Fluss diagonal von Nordost nach Südwest."
+                }
+            ],
+            "origin": [
+                250186,
+                413304
+            ],
+            "scale": 1,
+            "zoom": 12,
+            "distance": "2 km",
+            "scaleWidth": 64,
+            "labels": [
+                {
+                    "name": "Arkansas River",
+                    "x": 317,
+                    "y": 277,
+                    "kind": "water",
+                    "angle": -39
+                },
+                {
+                    "name": "Trans-Meeraka-Linie",
+                    "x": 744,
+                    "y": 262,
+                    "kind": "track",
+                    "angle": 24
+                }
+            ]
+        },
+        "brueckenplan": {
+            "group": "Steinviadukt",
+            "name": "Brückenplan",
+            "title": "Über der Schlucht",
+            "category": "Trans-Meeraka-Linie",
+            "description": "Die steinerne Brücke verbindet die beiden Hänge. Als der Zug etwa die Mitte erreicht, stößt Serrak Matt in den Spalt zwischen zwei Waggons.",
+            "note": "MX 695 · 2556 · Arkansas River",
+            "url": "https://de.maddraxikon.com/index.php?title=Arkansas_River&oldid=126079",
+            "next": "zugdach",
+            "points": [
+                {
+                    "site": "mitte",
+                    "x": 576,
+                    "y": 406,
+                    "labelX": 606,
+                    "labelY": 395,
+                    "width": 118,
+                    "next": "zugdach",
+                    "direction": "Mittig über dem Arkansas River, zwischen den beiden Hängen.",
+                    "label": "MX 695"
+                },
+                {
+                    "site": "nordost",
+                    "x": 640,
+                    "y": 310,
+                    "labelX": 671,
+                    "labelY": 297,
+                    "width": 155,
+                    "next": "hoehenprofil",
+                    "direction": "Nordöstlich der Brückenmitte, auf der Seite der Ozarks.",
+                    "label": "Nordosthang"
+                },
+                {
+                    "site": "suedwest",
+                    "x": 512,
+                    "y": 503,
+                    "labelX": 330,
+                    "labelY": 511,
+                    "width": 155,
+                    "next": "hoehenprofil",
+                    "direction": "Südwestlich der Brückenmitte, in Fahrtrichtung des Zuges.",
+                    "label": "Südwesthang"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Brückenmitte",
+                    "text": "Mittig über dem Arkansas River, zwischen den beiden Hängen."
+                },
+                {
+                    "heading": "Nordosthang",
+                    "text": "Nordöstlich der Brückenmitte, auf der Seite der Ozarks."
+                },
+                {
+                    "heading": "Südwesthang",
+                    "text": "Südwestlich der Brückenmitte, in Fahrtrichtung des Zuges."
+                }
+            ],
+            "origin": [
+                1002473,
+                1654432
+            ],
+            "scale": 4,
+            "zoom": 12,
+            "distance": "1 km",
+            "scaleWidth": 128,
+            "labels": [
+                {
+                    "name": "Arkansas River",
+                    "x": 229,
+                    "y": 226,
+                    "kind": "water"
+                },
+                {
+                    "name": "Trans-Meeraka-Linie",
+                    "x": 782,
+                    "y": 156,
+                    "kind": "track",
+                    "angle": 40
+                }
+            ]
+        },
+        "zugdach": {
+            "group": "Steinviadukt",
+            "name": "Zugdach",
+            "title": "Die Kupplung",
+            "category": "Zugdach",
+            "description": "Matt fängt sich an der Kupplung ab. Zurück auf dem Dach greift er Serrak von hinten an und rettet Aruula. Zwischen den Wagen gerät der Nosfera unter die Räder.",
+            "note": "MX 695 · 2556 · Serrak",
+            "url": "https://de.maddraxikon.com/index.php?title=Serrak&oldid=121198",
+            "next": "hoehenprofil",
+            "points": [
+                {
+                    "site": "mitte",
+                    "x": 576,
+                    "y": 406,
+                    "labelX": 606,
+                    "labelY": 395,
+                    "width": 118,
+                    "next": "brueckenplan",
+                    "direction": "Mittig über dem Arkansas River, zwischen den beiden Hängen.",
+                    "label": "Zur Brücke"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Brückenmitte",
+                    "text": "Mittig über dem Arkansas River, zwischen den beiden Hängen."
+                }
+            ],
+            "origin": [
+                1002473,
+                1654432
+            ],
+            "scale": 4,
+            "zoom": 12,
+            "distance": "1 km",
+            "scaleWidth": 128,
+            "labels": [
+                {
+                    "name": "Arkansas River",
+                    "x": 229,
+                    "y": 226,
+                    "kind": "water"
+                }
+            ],
+            "annotation": {
+                "heading": "Kampf über dem Fluss",
+                "text": "Die Wagen erreichen die Mitte des Viadukts.",
+                "x": 44,
+                "y": 584,
+                "width": 513
+            }
+        },
+        "hoehenprofil": {
+            "group": "Steinviadukt",
+            "name": "Höhenprofil",
+            "title": "Die Schlucht des Arkansas River",
+            "category": "Geländeschnitt",
+            "description": "Am Südrand der Ozarks rücken zwei Felsrücken bis an den Fluss heran. Beide steigen auf über 200 Meter an.",
+            "note": "Das Profil zeigt das heutige Gelände am geschätzten Übergang vor der Vertiefung der Schlucht.",
+            "url": "https://de.maddraxikon.com/index.php?title=Arkansas_River&oldid=126079",
+            "next": "ozarks",
+            "points": [],
+            "profile": true,
+            "more": [
+                {
+                    "heading": "Von Südwest nach Nordost",
+                    "text": "Rund 225 Meter hoch liegt der Südwesthang. In der Mitte sinkt das Gelände bis zum Fluss auf 113 Meter ab. Der Nordosthang steigt deutlich steiler auf über 200 Meter an."
+                }
+            ]
+        },
+        "ozarks": {
+            "group": "Ozarks",
+            "name": "Höhenzug",
+            "title": "Ozark Mountains",
+            "category": "Landschaft",
+            "description": "Die bewaldeten Höhen im Norden bilden den südlichen Teil der Ozark Mountains. Vom fahrenden Trans-Meeraka-Express ist die Bergkette gut zu sehen.",
+            "note": "Landschaft 2556 · Ozark Mountains",
+            "url": "https://de.maddraxikon.com/index.php?title=Ozark_Mountains&oldid=126080",
+            "next": "waldguertel",
+            "points": [
+                {
+                    "site": "viadukt",
+                    "x": 274,
+                    "y": 600,
+                    "labelX": 304,
+                    "labelY": 600,
+                    "width": 110,
+                    "next": "viadukt",
+                    "marker": true,
+                    "direction": "Die Schlucht des Arkansas River liegt südwestlich des Waldgebiets."
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Lage",
+                    "text": "Die Schlucht des Arkansas River liegt südwestlich des Waldgebiets."
+                }
+            ],
+            "origin": [
+                31071,
+                51114
+            ],
+            "scale": 1,
+            "zoom": 9,
+            "distance": "20 km",
+            "scaleWidth": 81,
+            "labels": [
+                {
+                    "name": "Ozark Mountains",
+                    "x": 532,
+                    "y": 328,
+                    "kind": "range",
+                    "angle": 9
+                },
+                {
+                    "name": "Arkansas River",
+                    "x": 474,
+                    "y": 624,
+                    "kind": "water",
+                    "angle": -26
+                }
+            ]
+        },
+        "waldguertel": {
+            "group": "Ozarks",
+            "name": "Waldgürtel",
+            "title": "Bewohnte Wälder",
+            "category": "Landschaft",
+            "description": "Auch nach dem Einschlag leben Menschen in den Wäldern von Arkansas. Einer von ihnen ist der Fährtensucher Tootooz.",
+            "note": "MX 78 · Herkunft · Arkansas",
+            "url": "https://de.maddraxikon.com/index.php?title=Arkansas&oldid=126075",
+            "next": "hoehen",
+            "points": [],
+            "more": [
+                {
+                    "heading": "Lage",
+                    "text": "Das Waldtal liegt nördlich des hier gezeigten Höhenrückens."
+                }
+            ],
+            "origin": [
+                62457,
+                102656
+            ],
+            "scale": 1,
+            "zoom": 10,
+            "distance": "10 km",
+            "scaleWidth": 81,
+            "labels": [
+                {
+                    "name": "Ozark Mountains",
+                    "x": 603,
+                    "y": 397,
+                    "kind": "range",
+                    "angle": 9
+                }
+            ]
+        },
+        "hoehen": {
+            "group": "Ozarks",
+            "name": "Kämme",
+            "title": "Zwischen den Kämmen",
+            "category": "Landschaft",
+            "description": "Schmale Täler schneiden in die dicht bewaldeten Höhen ein. Der Ausschnitt führt an einem der Rücken entlang in ein tief gelegenes Waldtal.",
+            "note": "Landschaft 2556 · Ozark Mountains",
+            "url": "https://de.maddraxikon.com/index.php?title=Ozark_Mountains&oldid=126080",
+            "next": "waldtal",
+            "points": [],
+            "more": [
+                {
+                    "heading": "Lage",
+                    "text": "Der Blick folgt den bewaldeten Hängen nach Norden."
+                }
+            ],
+            "origin": [
+                125521,
+                205582
+            ],
+            "scale": 1,
+            "zoom": 11,
+            "distance": "5 km",
+            "scaleWidth": 81,
+            "labels": [
+                {
+                    "name": "Ozark Mountains",
+                    "x": 493,
+                    "y": 263,
+                    "kind": "range",
+                    "angle": 14
+                }
+            ]
+        },
+        "waldtal": {
+            "group": "Ozarks",
+            "name": "Tootooz",
+            "title": "Tootooz",
+            "category": "Landschaft",
+            "description": "Der Fährtensucher stammte aus den Wäldern von Arkansas. 2518 schloss er sich der Expedition des Weltrats zum Kratersee an. Dort kam er im folgenden Jahr ums Leben.",
+            "note": "MX 78 · Herkunft · Arkansas",
+            "url": "https://de.maddraxikon.com/index.php?title=Arkansas&oldid=126075",
+            "next": "osten",
+            "points": [],
+            "more": [
+                {
+                    "heading": "Lage",
+                    "text": "Das Tal zeigt beispielhaft die Wälder im Norden von Arkansas. Der genaue Wohnort von Tootooz ist unbekannt."
+                }
+            ],
+            "origin": [
+                251671,
+                411434
+            ],
+            "scale": 1,
+            "zoom": 12,
+            "distance": "2 km",
+            "scaleWidth": 65
+        },
+        "osten": {
+            "group": "Miispii",
+            "name": "Ebene",
+            "title": "Die östliche Ebene",
+            "category": "Landschaft",
+            "description": "An der Ostseite von Arkansas teilt sich der Miispii in Arme und Schleifen. Er bildet die Grenze zu Tennessee.",
+            "note": "Landschaft 2556 · Miispii",
+            "url": "https://de.maddraxikon.com/index.php?title=Miispii&oldid=120094",
+            "next": "flussarme",
+            "points": [],
+            "more": [
+                {
+                    "heading": "Lage",
+                    "text": "Der Miispii bildet die Ostgrenze zu Tennessee. Der Arkansas River mündet weiter südlich in den Strom."
+                }
+            ],
+            "origin": [
+                31642,
+                51496
+            ],
+            "scale": 1,
+            "zoom": 9,
+            "distance": "20 km",
+            "scaleWidth": 80,
+            "labels": [
+                {
+                    "name": "Arkansas River",
+                    "x": 259,
+                    "y": 505,
+                    "kind": "water",
+                    "angle": -42
+                }
+            ]
+        },
+        "flussarme": {
+            "group": "Miispii",
+            "name": "Flussarme",
+            "title": "Die Flussarme",
+            "category": "Landschaft",
+            "description": "Der Miispii verändert seinen Lauf immer wieder. Auf seinem Wasser bringen Flussschiffer Waren aus dem Norden bis nach Memvess.",
+            "note": "Landschaft 2556 · Miispii",
+            "url": "https://de.maddraxikon.com/index.php?title=Miispii&oldid=120094",
+            "next": "grenze",
+            "points": [],
+            "more": [
+                {
+                    "heading": "Lage",
+                    "text": "Die frühere Fernstraße führt vom Fluss nach Westen."
+                }
+            ],
+            "origin": [
+                64705,
+                103291
+            ],
+            "scale": 1,
+            "zoom": 10,
+            "distance": "10 km",
+            "scaleWidth": 80,
+            "labels": [
+                {
+                    "name": "Interstate 40",
+                    "x": 329,
+                    "y": 386,
+                    "kind": "track"
+                }
+            ]
+        },
+        "grenze": {
+            "group": "Miispii",
+            "name": "Grenze",
+            "title": "Zwei Ufer",
+            "category": "Landschaft",
+            "description": "2517 blühte am Ostufer in Memvess der Handel. Auf der anderen Seite des Stroms war das alte Stadtgebiet verlassen.",
+            "note": "MX 41 · 2517 · Memvess",
+            "url": "https://de.maddraxikon.com/index.php?title=Memvess&oldid=124992",
+            "next": "westufer",
+            "points": [],
+            "more": [
+                {
+                    "heading": "Lage",
+                    "text": "Das verlassene Ufer liegt westlich des Handelsorts Memvess."
+                }
+            ],
+            "origin": [
+                130205,
+                206991
+            ],
+            "scale": 1,
+            "zoom": 11,
+            "distance": "5 km",
+            "scaleWidth": 80,
+            "labels": [
+                {
+                    "name": "Interstate 40",
+                    "x": 401,
+                    "y": 395,
+                    "kind": "track"
+                }
+            ]
+        },
+        "westufer": {
+            "group": "Miispii",
+            "name": "Westufer",
+            "title": "Das frühere Westufer",
+            "category": "Landschaft",
+            "description": "Als Matt und Aruula 2517 Memvess erreichen, ist nur eine Seite der alten Stadt bewohnt. Die gegenüberliegende Seite liegt verlassen am Miispii.",
+            "note": "MX 41 · 2517 · Memvess",
+            "url": "https://de.maddraxikon.com/index.php?title=Memvess&oldid=124992",
+            "next": "uferplan",
+            "points": [
+                {
+                    "site": "westufer",
+                    "x": 649,
+                    "y": 425,
+                    "labelX": 540,
+                    "labelY": 425,
+                    "width": 79,
+                    "next": "uferplan",
+                    "marker": true,
+                    "direction": "Der frühere Ort liegt südlich der Interstate 40 und westlich des Miispii."
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Lage",
+                    "text": "Der frühere Ort liegt südlich der Interstate 40 und westlich des Miispii."
+                }
+            ],
+            "origin": [
+                261178,
+                414401
+            ],
+            "scale": 1,
+            "zoom": 12,
+            "distance": "2 km",
+            "scaleWidth": 64,
+            "labels": [
+                {
+                    "name": "Interstate 40",
+                    "x": 342,
+                    "y": 350,
+                    "kind": "track",
+                    "angle": 20
+                }
+            ]
+        },
+        "uferplan": {
+            "group": "Miispii",
+            "name": "Uferplan",
+            "title": "Am Westufer",
+            "category": "Landschaft",
+            "description": "Zwischen den Flussarmen und der alten Fernstraße liegt das aufgegebene Ufer. Gegenüber steht in Memvess die frühere Pyramid Arena.",
+            "note": "MX 41 · 2517 · Memvess",
+            "url": "https://de.maddraxikon.com/index.php?title=Memvess&oldid=124992",
+            "next": "interstate",
+            "points": [
+                {
+                    "site": "westufer",
+                    "x": 582,
+                    "y": 414,
+                    "labelX": 473,
+                    "labelY": 414,
+                    "width": 79,
+                    "next": "westufer",
+                    "marker": true,
+                    "direction": "Vom Westufer aus liegt Memvess rund fünfeinhalb Kilometer östlich."
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Lage",
+                    "text": "Vom Westufer aus liegt Memvess rund fünfeinhalb Kilometer östlich."
+                }
+            ],
+            "origin": [
+                523071,
+                829239
+            ],
+            "scale": 2,
+            "zoom": 12,
+            "distance": "2 km",
+            "scaleWidth": 128,
+            "labels": [
+                {
+                    "name": "Interstate 40",
+                    "x": 324,
+                    "y": 314,
+                    "kind": "track",
+                    "angle": 13
+                }
+            ]
+        },
+        "interstate": {
+            "group": "Interstate 40",
+            "name": "Fernstraße",
+            "title": "Interstate 40",
+            "category": "Landschaft",
+            "description": "Die alte Fernstraße führt vom Miispii nach Westen. In der Flussebene von Arkansas lässt sich ihr Verlauf zwischen den Wasserläufen verfolgen.",
+            "note": "Landschaft 2556 · Interstate 40",
+            "url": "https://de.maddraxikon.com/index.php?title=Interstate_40&oldid=126077",
+            "next": "trasse",
+            "points": [],
+            "more": [
+                {
+                    "heading": "Lage",
+                    "text": "Die Trasse verläuft vom Miispii nach Westen durch flaches Land."
+                }
+            ],
+            "origin": [
+                64511,
+                103350
+            ],
+            "scale": 1,
+            "zoom": 10,
+            "distance": "10 km",
+            "scaleWidth": 80,
+            "labels": [
+                {
+                    "name": "Interstate 40",
+                    "x": 575,
+                    "y": 324,
+                    "kind": "track",
+                    "angle": 10
+                },
+                {
+                    "name": "Miispii",
+                    "x": 757,
+                    "y": 582,
+                    "kind": "water",
+                    "angle": 33
+                }
+            ]
+        },
+        "trasse": {
+            "group": "Interstate 40",
+            "name": "Trasse",
+            "title": "Nach Westen",
+            "category": "Landschaft",
+            "description": "Die Trasse verläuft nördlich der offenen Ebene. Bereits 2517 war die alte Interstate 40 wegen möglicher Überfälle gefährlich.",
+            "note": "Landschaft 2556 · Interstate 40",
+            "url": "https://de.maddraxikon.com/index.php?title=Interstate_40&oldid=126077",
+            "next": "abzweig",
+            "points": [],
+            "more": [
+                {
+                    "heading": "Lage",
+                    "text": "Die Prärie schließt südlich an die Trasse an."
+                }
+            ],
+            "origin": [
+                129825,
+                207062
+            ],
+            "scale": 1,
+            "zoom": 11,
+            "distance": "5 km",
+            "scaleWidth": 80,
+            "labels": [
+                {
+                    "name": "Interstate 40",
+                    "x": 684,
+                    "y": 336,
+                    "kind": "track",
+                    "angle": 3
+                }
+            ]
+        },
+        "abzweig": {
+            "group": "Interstate 40",
+            "name": "Prärie",
+            "title": "Südlich der Trasse",
+            "category": "Landschaft",
+            "description": "Südlich der früheren Straße öffnet sich die Landschaft zur Prärie. Die Trasse bleibt als schmaler Streifen im Gelände sichtbar.",
+            "note": "Landschaft 2556 · Interstate 40",
+            "url": "https://de.maddraxikon.com/index.php?title=Interstate_40&oldid=126077",
+            "next": "uebersicht",
+            "points": [],
+            "more": [
+                {
+                    "heading": "Lage",
+                    "text": "Die frühere Fernstraße zieht sich im Norden des Ausschnitts nach Westen."
+                }
+            ],
+            "origin": [
+                260182,
+                414538
+            ],
+            "scale": 1,
+            "zoom": 12,
+            "distance": "2 km",
+            "scaleWidth": 64,
+            "labels": [
+                {
+                    "name": "Interstate 40",
+                    "x": 340,
+                    "y": 289,
+                    "kind": "track",
+                    "angle": 1
+                }
+            ]
+        }
+    },
+    "sites": {
+        "viadukt": {
+            "name": "Steinviadukt",
+            "title": "Steinviadukt",
+            "kind": "facility",
+            "category": "Schauplatz",
+            "description": "Die Bahn quert die Schlucht des Arkansas River auf einer steinernen Brücke. Hier kämpften Matt und Aruula auf dem Dach des Trans-Meeraka-Express gegen Serrak.",
+            "note": "MX 695 · Die Lage am Fuß der Ozarks ist dem Gelände angenähert.",
+            "url": "https://de.maddraxikon.com/index.php?title=Arkansas_River&oldid=126079"
+        },
+        "westufer": {
+            "name": "Westufer",
+            "title": "Westufer",
+            "kind": "old",
+            "category": "Früherer Ort",
+            "description": "2517 fanden Matt und Aruula die frühere Stadtseite am Westufer des Miispii verlassen vor. Die Händler von Memvess lebten am anderen Ufer.",
+            "note": "MX 41 · Letzter bekannter Stand von 2517. Der Punkt steht für den Uferbereich.",
+            "url": "https://de.maddraxikon.com/index.php?title=Memvess&oldid=124992"
+        },
+        "nordost": {
+            "name": "Nordosthang",
+            "title": "Nordosthang",
+            "kind": "park",
+            "category": "Ozark Mountains",
+            "description": "Die Bahn erreicht die Schlucht aus Richtung Missouri. Nördlich des Flusses steigen die bewaldeten Höhen der Ozarks an.",
+            "note": "Die Zufahrt zur Brücke ist angenähert.",
+            "url": "https://de.maddraxikon.com/index.php?title=Ozark_Mountains&oldid=126080"
+        },
+        "suedwest": {
+            "name": "Südwesthang",
+            "title": "Südwesthang",
+            "kind": "park",
+            "category": "Arkansas River",
+            "description": "Nach der Überquerung des Flusses führt die Strecke weiter nach Westen in Richtung Oklahoma City.",
+            "note": "Die Zufahrt zur Brücke ist angenähert.",
+            "url": "https://de.maddraxikon.com/index.php?title=Trans-Meeraka-Linie&oldid=126078"
+        },
+        "mitte": {
+            "name": "Brückenmitte",
+            "title": "Brückenmitte",
+            "kind": "other",
+            "category": "MX 695",
+            "description": "Etwa auf halber Strecke über die Schlucht stößt Serrak Matt zwischen zwei Wagen. Matt kann sich an der Kupplung festhalten.",
+            "note": "Der Kampf findet auf dem fahrenden Zug statt.",
+            "url": "https://de.maddraxikon.com/index.php?title=Serrak&oldid=121198"
+        }
+    }
+}

@@ -25,7 +25,7 @@ Killeen, das Kontrollzentrum in Houston, Austin und Lubbock gehören zu den Ansi
 
 ## Reise durch den Panhandle
 
-Die [Reiseabschnitte](../resources/maps/maddraxiversum/journeys.json) folgen [MX 42](https://de.maddraxikon.com/index.php?title=Die_Unsterblichen&oldid=122803). Das heutige Woodsboro bei 28,2378° N, 97,325° W liegt rund 815 km vom angenommenen Fort in der Prärie entfernt. Die Positionen und Wege zwischen den Stationen sind Annäherungen.
+Die [Reiseabschnitte](../resources/maps/maddraxiversum/journeys.json) folgen [MX 42](https://de.maddraxikon.com/index.php?title=Die_Unsterblichen&oldid=122803). Das heutige Woodsboro bei 28,2378° N, 97,325° W liegt rund 815 km vom angenommenen Fort in der Prärie entfernt. Die Positionen und Wege zwischen den Stationen sind Annäherungen. Der [Anritt durch Arkansas](maddraxiversum-arkansas.md#der-ritt-in-mx-42) erreicht den bisherigen Standort des Forts von Osten.
 
 | Station | Breite | Länge | Lage |
 | --- | --- | --- | --- |

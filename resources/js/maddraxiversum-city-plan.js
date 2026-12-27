@@ -54,9 +54,10 @@ function landmark(point, site, lines) {
     return button;
 }
 
-function geographicName({ name, x, y, kind }) {
+function geographicName({ name, x, y, kind, angle }) {
     const text = document.createElement('span');
     text.className = 'plan-name plan-name-' + kind;
+    if (angle) text.style.rotate = angle + 'deg';
     text.textContent = name;
     text.style.left = x / 11.52 + '%';
     text.style.top = y / 8.12 + '%';

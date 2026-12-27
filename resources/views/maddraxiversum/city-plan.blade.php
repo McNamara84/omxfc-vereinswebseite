@@ -23,6 +23,8 @@
                 @include('maddraxiversum.north-carolina-plans')
             @elseif ($atlas === 'texx')
                 @include('maddraxiversum.texx-sections')
+            @elseif ($atlas === 'arkansas')
+                @include('maddraxiversum.arkansas-profile')
             @endif
             <div class="city-plan-map place-marker place-z12 place-compact">
                 <img alt="" width="1152" height="812">
@@ -31,13 +33,15 @@
                         @include('maddraxiversum.georgia-plans')
                     @elseif ($atlas === 'texx')
                         @include('maddraxiversum.texx-plans')
+                    @elseif ($atlas === 'arkansas')
+                        @include('maddraxiversum.arkansas-plans')
                     @endif
                     <g data-plan-lines></g>
                 </svg>
                 <div data-plan-points role="group" aria-label="Schauplätze"></div>
                 <span data-plan-scale></span>
                 <small>Maddraxikon ·
-                    @if (in_array($atlas, ['south-carolina', 'georgia', 'texx'], true)) USGS 3DEP · @endif
+                    @if (in_array($atlas, ['south-carolina', 'georgia', 'texx', 'arkansas'], true)) USGS 3DEP · @endif
                     {{ $atlas === 'waashton' ? 'Copernicus DEM · NOAA' : 'Mapzen Terrain' }} · TIGERweb · OpenFreeMap ·
                     <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap-Mitwirkende</a>
                 </small>

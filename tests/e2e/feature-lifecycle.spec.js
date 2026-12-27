@@ -103,7 +103,7 @@ countryTest('a member unlocks the map, Sveedi in the fog and Suizza in the table
     await expect(table.locator('caption')).toContainText('Südpolarmeer');
     const countries = [
         'suizza', 'doyzland', 'beljeq', 'fraace', 'britana', 'sveedi', 'thul-izela', 'new-york',
-        'new-jersey', 'sylvaania', 'district-of-columbia', 'maryland', 'floydaa', 'virginia', 'tennessee', 'north-carolina', 'south-carolina', 'georgia', 'texx',
+        'new-jersey', 'sylvaania', 'district-of-columbia', 'maryland', 'floydaa', 'virginia', 'tennessee', 'north-carolina', 'south-carolina', 'georgia', 'texx', 'arkansas',
     ];
     const cycles = ['Meeraka', 'Expedition', 'Kratersee'];
     await expect(table.getByText('Zuerst Maddraxiversum freischalten')).toHaveCount(countries.length + cycles.length + 1);
@@ -116,6 +116,7 @@ countryTest('a member unlocks the map, Sveedi in the fog and Suizza in the table
     await expect(table.getByRole('row').filter({ hasText: 'South Carolina' })).toContainText('10 Baxx');
     await expect(table.getByRole('row').filter({ hasText: 'Georgia' })).toContainText('10 Baxx');
     await expect(table.getByRole('row').filter({ hasText: 'Texx' })).toContainText('10 Baxx');
+    await expect(table.getByRole('row').filter({ hasText: 'Arkansas' })).toContainText('10 Baxx');
     await expect(table.getByRole('row').filter({ hasText: 'Virginia' })).toContainText('30 Baxx');
     await expect(table.getByRole('row').filter({ hasText: 'Floydaa' })).toContainText('30 Baxx');
     await expect(table.getByRole('row').filter({ hasText: 'Maryland' })).toContainText('30 Baxx');
@@ -855,6 +856,47 @@ test('South Carolina unlocks both cities and keeps Chaalston at the same point i
     expect(scan.violations.map(({ id, nodes }) => [id, nodes.map(node => node.target)])).toEqual([]);
     await page.keyboard.press('Escape');
     await expect(dialog).toBeHidden();
+});
+
+test('Arkansas unlocks the stone viaduct and the western bank for 10 Baxx', async ({ page }) => {
+    test.setTimeout(210_000);
+    await page.setViewportSize({ width: 1440, height: 980 });
+    await login(page, fixture('country-admin').email);
+    await visitFogMap(page, 34.904722, -92.438889, 10);
+    const map = page.locator('#map');
+    const visible = () => map.evaluate(element =>
+        JSON.parse(element.dataset.places).find(place => place.name === 'Steinviadukt')?.visibleWithFog
+    );
+    expect(await visible()).toBe(false);
+    await map.getByRole('button', { name: /Arkansas .*10 Baxx freischalten/ }).click();
+    const purchase = page.waitForResponse('**/laender/arkansas/freischalten');
+    await page.getByRole('button', { name: 'Für 10 Baxx freischalten', exact: true }).click();
+    expect((await purchase).status()).toBe(201);
+    await expect.poll(visible, { timeout: 30_000 }).toBe(true);
+    await ready(page, '[data-maddraxiversum-map]');
+    await visitFogMap(page, 35.456892, -93.907642);
+    await expectDetailTiles(page, '979/1616', 12, 60_000);
+    await map.getByRole('button', { name: /^Steinviadukt ·/ }).click();
+    await page.getByRole('button', { name: 'Zum Steinviadukt' }).click();
+    const dialog = page.getByRole('dialog', { name: 'Schauplätze von Arkansas' });
+    const terrain = dialog.locator('.city-plan-map img');
+    await expect(terrain).toHaveJSProperty('naturalWidth', 1152);
+    await expect(dialog.locator('[data-plan-art="viadukt"]')).toBeVisible();
+    await dialog.locator('[data-plan-next]').click();
+    await expect(terrain).toHaveAttribute('src', /arkansas\/brueckenplan/);
+    await dialog.locator('[data-site="mitte"]').click();
+    await dialog.locator('[data-plan-next]').click();
+    await expect(dialog.locator('[data-plan-title]')).toHaveText('Die Kupplung');
+    await dialog.locator('[data-plan-next]').click();
+    await expect(dialog.locator('[data-plan-profile]')).toBeVisible();
+    await page.setViewportSize({ width: 390, height: 844 });
+    await dialog.locator('[data-section="osten"]').click();
+    await dialog.locator('[data-section="westufer"]').click();
+    await expect(terrain).toHaveAttribute('src', /arkansas\/westufer/);
+    await expect(dialog.locator('[data-site="westufer"]')).toBeVisible();
+    await dialog.getByLabel('Beschriftungen').uncheck();
+    await expect(dialog.locator('.city-plan-label')).toBeHidden();
+    await expect(dialog.locator('[data-site="westufer"]')).toBeVisible();
 });
 
 test('Texx unlocks the Panhandle and links the city plans and historical cutaways', async ({ page }) => {
