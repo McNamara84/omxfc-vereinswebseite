@@ -107,6 +107,8 @@ class MaddraxiversumController extends Controller
                 ? File::json(resource_path('maps/maddraxiversum/floydaa.json')) : null,
             'virginia' => $fog && ($fog->allows('virginia') || $context['canRevealWorld'])
                 ? File::json(resource_path('maps/maddraxiversum/virginia.json')) : null,
+            'tennessee' => $fog && ($fog->allows('tennessee') || $context['canRevealWorld'])
+                ? File::json(resource_path('maps/maddraxiversum/tennessee.json')) : null,
             'offers' => $offers,
             'cycleOffers' => $context['access']?->cycleOffers() ?? [],
             'baseReward' => $fog ? null : Reward::active()->where('slug', MaddraxiversumAccess::BASE)->first(),
@@ -334,6 +336,11 @@ class MaddraxiversumController extends Controller
     public function virginia(Request $request, string $layer, string $section): Response
     {
         return $this->placePlan($request, $layer, $section, 'virginia', 'virginia');
+    }
+
+    public function tennessee(Request $request, string $layer, string $section): Response
+    {
+        return $this->placePlan($request, $layer, $section, 'tennessee', 'tennessee');
     }
 
     private function placePlan(Request $request, string $layer, string $section, string $atlas, string $country): Response
@@ -622,6 +629,7 @@ class MaddraxiversumController extends Controller
         // Chesapeake Bay und der Lagunen von Floydaa. Erst danach folgt der Nebel.
         $tile = $this->overlayBlock($tile, 'maryland', $z, $x, $y);
         $tile = $this->overlayBlock($tile, 'virginia', $z, $x, $y);
+        $tile = $this->overlayBlock($tile, 'tennessee', $z, $x, $y);
 
         return $this->overlayBlock($tile, 'floydaa', $z, $x, $y) ?? abort(404);
     }

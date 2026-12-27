@@ -6,6 +6,7 @@ import places from '../../resources/maps/maddraxiversum/places.json';
 import maryland from '../../resources/maps/maddraxiversum/maryland.json';
 import floydaa from '../../resources/maps/maddraxiversum/floydaa.json';
 import virginia from '../../resources/maps/maddraxiversum/virginia.json';
+import tennessee from '../../resources/maps/maddraxiversum/tennessee.json';
 import waashton from '../../resources/maps/maddraxiversum/waashton.json';
 import cityPlanTemplate from '../../resources/views/maddraxiversum/city-plan.blade.php?raw';
 import { mountMapLabels } from '../../resources/js/maddraxiversum-labels';
@@ -851,17 +852,24 @@ function openCityPlan(name = 'Waashton', admin = true, fog = true) {
     const dialog = find('[data-city-plan]');
     const atlas = places.find(p => p.name === name).planAtlas ?? 'waashton';
     dialog.dataset.atlas = atlas;
-    const catalogue = { maryland, waashton, floydaa, virginia }[atlas];
+    const catalogue = { maryland, waashton, floydaa, virginia, tennessee }[atlas];
     dialog.dataset.cityPlan = JSON.stringify(catalogue);
-    const section = Object.values(catalogue.sections).find(entry => entry.profile);
-    if (section) {
+    const profiles = Object.entries(catalogue.sections).filter(([, section]) => section.profile);
+    if (profiles.length) {
         const profile = document.createElement('section');
         profile.dataset.planProfile = '';
         if (atlas === 'virginia') profile.innerHTML = '<img data-plan-surface="armystan" alt="">';
-        for (const point of section.points) {
-            const button = document.createElement('button');
-            button.dataset.site = point.site;
-            profile.append(button);
+        for (const [id, section] of profiles) {
+            const sheet = section.drawing ? document.createElement('section') : profile;
+            if (section.drawing) {
+                sheet.dataset.planDiagram = id;
+                profile.append(sheet);
+            }
+            for (const point of section.points) {
+                const button = document.createElement('button');
+                button.dataset.site = point.site;
+                sheet.append(button);
+            }
         }
         dialog.querySelector('.city-plan-scroll').prepend(profile);
     }
@@ -940,6 +948,39 @@ it.each(places.filter(place => place.cityPlan))('opens the local section for $na
     map.fire('journeyopen');
     expect(dialog.open).toBe(false);
     expect(card.hidden).toBe(true);
+});
+
+it('keeps the 2517 bridges in the historical plan and opens both floors of Graceland without requesting tiles for them', () => {
+    const dialog = openCityPlan('Godswill', false);
+    const mapImage = dialog.querySelector('.city-plan-map img');
+    const sheet = () => dialog.querySelector('[data-plan-diagram]:not([hidden])')?.dataset.planDiagram;
+    expect(mapImage.getAttribute('src')).toBe('/karte/ittalya/tennessee/godswill?review=token');
+    expect(find('.plan-name-water').textContent).toBe('French Board');
+    expect(find('[data-site="godswill"]').getAttribute('aria-label')).toBe('St. Pain · Ortsplan');
+    find('[data-plan-next]').click();
+    expect(sheet()).toBe('ringgraben');
+    expect(find('.city-plan-map').hidden).toBe(true);
+    find('[data-plan-next]').click();
+    expect(sheet()).toBe('bruecken');
+    expect(find('[data-plan-year]').textContent).toBe('2517');
+    find('[data-site="bruecken-5"]').click();
+    expect(find('[data-plan-title]').textContent).toBe('Gefängnis');
+    find('[data-plan-back]').click();
+    expect(find('[data-plan-title]').textContent).toBe('Vier Brücken');
+    expect(mapImage.getAttribute('src')).toContain('tennessee/godswill');
+    find('[data-plan-groups] [data-section="suedviertel"]').click();
+    expect(find('[data-plan-profile]').hidden).toBe(true);
+    expect(find('[data-site="memvess"]').classList.contains('plan-marker')).toBe(true);
+    expect(dialog.querySelectorAll('svg line')).toHaveLength(2);
+    find('[data-section="anwesen"]').click();
+    for (const key of ['anwesen', 'erdgeschoss', 'obergeschoss']) {
+        expect(sheet()).toBe(key);
+        find('[data-plan-next]').click();
+    }
+    expect(sheet()).toBe('anwesen');
+    expect(find('[data-plan-year]').textContent).toBe('2556');
+    controller.abort();
+    expect(dialog.open).toBe(false);
 });
 
 it('keeps the island in the Armystan profile protected and the three-mile perimeter in 2554', () => {

@@ -1,0 +1,88 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="1152" height="731" viewBox="0 0 1152 731" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Geometrie   /   Graceland Mansion">
+<g id="Diele">
+<rect x="490" y="299" width="158" height="324" rx="1" fill="#EADFC9"/>
+<mask id="stroke0_0_375" fill="white">
+<path d="M490 300C490 299.448 490.448 299 491 299H647C647.552 299 648 299.448 648 300V622C648 622.552 647.552 623 647 623H491C490.448 623 490 622.552 490 622V300Z"/>
+</mask>
+<rect x="490" y="299" width="158" height="324" rx="1" stroke-width="12" stroke="#0D2939" mask="url(#stroke0_0_375)"/>
+</g>
+<g id="Speisesaal">
+<rect x="269" y="299" width="227" height="324" rx="1" fill="#E1D2B6"/>
+<mask id="stroke1_0_375" fill="white">
+<path d="M269 300C269 299.448 269.448 299 270 299H495C495.552 299 496 299.448 496 300V622C496 622.552 495.552 623 495 623H270C269.448 623 269 622.552 269 622V300Z"/>
+</mask>
+<rect x="269" y="299" width="227" height="324" rx="1" stroke-width="12" stroke="#0D2939" mask="url(#stroke1_0_375)"/>
+</g>
+<g id="Wohnzimmer">
+<rect x="642" y="363" width="224" height="260" rx="1" fill="#E1D2B6"/>
+<mask id="stroke2_0_375" fill="white">
+<path d="M642 364C642 363.448 642.448 363 643 363H865C865.552 363 866 363.448 866 364V622C866 622.552 865.552 623 865 623H643C642.448 623 642 622.552 642 622V364Z"/>
+</mask>
+<rect x="642" y="363" width="224" height="260" rx="1" stroke-width="12" stroke="#0D2939" mask="url(#stroke2_0_375)"/>
+</g>
+<g id="Musikzimmer">
+<rect x="642" y="147" width="224" height="222" rx="1" fill="#DBE2CB"/>
+<mask id="stroke3_0_375" fill="white">
+<path d="M642 148C642 147.448 642.448 147 643 147H865C865.552 147 866 147.448 866 148V368C866 368.552 865.552 369 865 369H643C642.448 369 642 368.552 642 368V148Z"/>
+</mask>
+<rect x="642" y="147" width="224" height="222" rx="1" stroke-width="12" stroke="#0D2939" mask="url(#stroke3_0_375)"/>
+</g>
+<rect id="Durchgang" x="489" y="474" width="8" height="70" fill="#F4E7CA"/>
+<rect id="Durchgang_2" x="641" y="474" width="8" height="70" fill="#F4E7CA"/>
+<rect id="Durchgang_3" x="716" y="362" width="76" height="8" fill="#F4E7CA"/>
+<rect id="Durchgang_4" x="530" y="616" width="78" height="8" fill="#F4E7CA"/>
+<rect id="S&#195;&#164;ulenportal" x="492" y="623" width="154" height="27" fill="#D1BE9F" stroke-width="2" stroke="#0D2939"/>
+<circle id="S&#195;&#164;ule" cx="502" cy="641" r="6.65" fill="#FFF9EB" stroke-width="1.3" stroke="#0D2939"/>
+<circle id="S&#195;&#164;ule_2" cx="528.7" cy="641" r="6.65" fill="#FFF9EB" stroke-width="1.3" stroke="#0D2939"/>
+<circle id="S&#195;&#164;ule_3" cx="555.4" cy="641" r="6.65" fill="#FFF9EB" stroke-width="1.3" stroke="#0D2939"/>
+<circle id="S&#195;&#164;ule_4" cx="582.1" cy="641" r="6.65" fill="#FFF9EB" stroke-width="1.3" stroke="#0D2939"/>
+<circle id="S&#195;&#164;ule_5" cx="608.8" cy="641" r="6.65" fill="#FFF9EB" stroke-width="1.3" stroke="#0D2939"/>
+<circle id="S&#195;&#164;ule_6" cx="635.5" cy="641" r="6.65" fill="#FFF9EB" stroke-width="1.3" stroke="#0D2939"/>
+<rect id="Treppe" x="539" y="653" width="60" height="27" fill="#F2E8D5" stroke-width="2" stroke="#6F4A35"/>
+<rect id="Stufe" x="538" y="659.25" width="62" height="1.3" fill="#6F4A35"/>
+<rect id="Stufe_2" x="538" y="666.5" width="62" height="1.3" fill="#6F4A35"/>
+<rect id="Stufe_3" x="538" y="673.75" width="62" height="1.3" fill="#6F4A35"/>
+<rect id="Treppe_2" x="516" y="325" width="106" height="114" fill="#F2E8D5" stroke-width="2" stroke="#6F4A35"/>
+<rect id="Stufe_4" x="515" y="334.545" width="108" height="1.3" fill="#6F4A35"/>
+<rect id="Stufe_5" x="515" y="345.091" width="108" height="1.3" fill="#6F4A35"/>
+<rect id="Stufe_6" x="515" y="355.636" width="108" height="1.3" fill="#6F4A35"/>
+<rect id="Stufe_7" x="515" y="366.182" width="108" height="1.3" fill="#6F4A35"/>
+<rect id="Stufe_8" x="515" y="376.727" width="108" height="1.3" fill="#6F4A35"/>
+<rect id="Stufe_9" x="515" y="387.273" width="108" height="1.3" fill="#6F4A35"/>
+<rect id="Stufe_10" x="515" y="397.818" width="108" height="1.3" fill="#6F4A35"/>
+<rect id="Stufe_11" x="515" y="408.364" width="108" height="1.3" fill="#6F4A35"/>
+<rect id="Stufe_12" x="515" y="418.909" width="108" height="1.3" fill="#6F4A35"/>
+<rect id="Stufe_13" x="515" y="429.455" width="108" height="1.3" fill="#6F4A35"/>
+<rect id="Esstisch" x="345" y="387" width="75" height="157" rx="13" fill="#B37D4D" stroke-width="2" stroke="#6F4A35"/>
+<rect id="Stuhl" x="308.5" y="397.5" width="23" height="26" rx="4.5" fill="#273E68" stroke-width="3" stroke="#C49437"/>
+<rect id="Stuhl_2" x="433.5" y="397.5" width="23" height="26" rx="4.5" fill="#273E68" stroke-width="3" stroke="#C49437"/>
+<rect id="Stuhl_3" x="308.5" y="450.5" width="23" height="26" rx="4.5" fill="#273E68" stroke-width="3" stroke="#C49437"/>
+<rect id="Stuhl_4" x="433.5" y="450.5" width="23" height="26" rx="4.5" fill="#273E68" stroke-width="3" stroke="#C49437"/>
+<rect id="Stuhl_5" x="308.5" y="503.5" width="23" height="26" rx="4.5" fill="#273E68" stroke-width="3" stroke="#C49437"/>
+<rect id="Stuhl_6" x="433.5" y="503.5" width="23" height="26" rx="4.5" fill="#273E68" stroke-width="3" stroke="#C49437"/>
+<circle id="Kronleuchter" cx="382" cy="461" r="27" stroke-width="2" stroke="#FFCA78"/>
+<rect id="Sofa" x="796" y="439" width="38" height="151" rx="6" fill="#8AAA98" stroke-width="2" stroke="#066965"/>
+<rect id="Polster" x="786.5" y="445.5" width="42" height="32" rx="3.5" fill="#BED2BB" stroke="#066965"/>
+<rect id="Polster_2" x="786.5" y="480.5" width="42" height="32" rx="3.5" fill="#BED2BB" stroke="#066965"/>
+<rect id="Polster_3" x="786.5" y="515.5" width="42" height="32" rx="3.5" fill="#BED2BB" stroke="#066965"/>
+<rect id="Polster_4" x="786.5" y="550.5" width="42" height="32" rx="3.5" fill="#BED2BB" stroke="#066965"/>
+<rect id="Fl&#195;&#188;gel" x="667" y="219" width="83" height="101" rx="21" fill="#1F3138"/>
+<rect id="Fl&#195;&#188;gel_2" x="663" y="278" width="98" height="51" rx="7" fill="#1F3138"/>
+<rect id="Klaviatur" x="670" y="309" width="5.6" height="14" fill="#FFF9EB"/>
+<rect id="Klaviatur_2" x="676.7" y="309" width="5.6" height="14" fill="#FFF9EB"/>
+<rect id="Klaviatur_3" x="683.4" y="309" width="5.6" height="14" fill="#FFF9EB"/>
+<rect id="Klaviatur_4" x="690.1" y="309" width="5.6" height="14" fill="#FFF9EB"/>
+<rect id="Klaviatur_5" x="696.8" y="309" width="5.6" height="14" fill="#FFF9EB"/>
+<rect id="Klaviatur_6" x="703.5" y="309" width="5.6" height="14" fill="#FFF9EB"/>
+<rect id="Klaviatur_7" x="710.2" y="309" width="5.6" height="14" fill="#FFF9EB"/>
+<rect id="Klaviatur_8" x="716.9" y="309" width="5.6" height="14" fill="#FFF9EB"/>
+<rect id="Klaviatur_9" x="723.6" y="309" width="5.6" height="14" fill="#FFF9EB"/>
+<rect id="Klaviatur_10" x="730.3" y="309" width="5.6" height="14" fill="#FFF9EB"/>
+<rect id="Klaviatur_11" x="737" y="309" width="5.6" height="14" fill="#FFF9EB"/>
+<rect id="Klaviatur_12" x="743.7" y="309" width="5.6" height="14" fill="#FFF9EB"/>
+<rect id="Klaviatur_13" x="750.4" y="309" width="5.6" height="14" fill="#FFF9EB"/>
+<rect id="Fernsehger&#195;&#164;t" x="793" y="217" width="47" height="24" rx="5" fill="#8E6C57" stroke-width="2" stroke="#6F4A35"/>
+<rect id="Grammophon" x="795" y="279" width="41" height="43" rx="2" fill="#A5623A" stroke-width="2" stroke="#6F4A35"/>
+</g>
+</svg>
