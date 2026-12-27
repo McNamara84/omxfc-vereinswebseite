@@ -6,7 +6,6 @@ namespace App\Support;
 
 use App\Services\MaddraxiversumAccess;
 use GdImage;
-use Illuminate\Support\Facades\File;
 
 final readonly class MaddraxiversumFog
 {
@@ -21,9 +20,13 @@ final readonly class MaddraxiversumFog
     private array $countries;
 
     /** @param list<string> $countries */
-    public function __construct(array $countries = [], private MaddraxiversumCoasts $coasts = new MaddraxiversumCoasts)
-    {
+    public function __construct(
+        array $countries = [],
+        private MaddraxiversumCoasts $coasts = new MaddraxiversumCoasts,
+        private MaddraxiversumGeometry $geometry = new MaddraxiversumGeometry,
+    ) {
         $this->countries = array_values(array_intersect(array_keys(MaddraxiversumAccess::COUNTRIES), $countries));
+        $this->sources = ['ittalya', ...$this->countries, ...self::SEAS];
     }
 
     public function allows(string $region): bool
@@ -31,7 +34,7 @@ final readonly class MaddraxiversumFog
         return in_array($region, ['ittalya', 'sea', ...$this->countries], true);
     }
 
-    /** @var array<string, string> */
+    /** @var list<string> */
     private array $sources;
 
     /** @var array<string, list<array{float, float}>> */
@@ -45,28 +48,21 @@ final readonly class MaddraxiversumFog
 
     public static function maskPath(string $region): string
     {
-        $prefix = in_array($region, ['sveedi', 'thul-izela', 'new-york', 'new-jersey', 'sylvaania', 'district-of-columbia', 'maryland', 'floydaa', 'virginia', 'tennessee'], true) ? 'fog/' : '';
+        $prefix = in_array($region, ['sveedi', 'thul-izela', 'new-york', 'new-jersey', 'sylvaania', 'district-of-columbia', 'maryland', 'floydaa', 'virginia', 'tennessee', 'north-carolina'], true) ? 'fog/' : '';
 
         return resource_path("maps/maddraxiversum/{$prefix}{$region}.json");
     }
 
-    /** @return array<string, string> */
-    private function sources(): array
-    {
-        if (! isset($this->sources)) {
-            $files = [];
-            foreach (['ittalya', ...$this->countries, ...self::SEAS] as $region) {
-                $files[$region] = File::get(self::maskPath($region));
-            }
-            $this->sources = $files;
-        }
-
-        return $this->sources;
-    }
-
     public function fingerprint(): string
     {
-        return hash('sha256', implode(',', $this->countries).$this->coasts->fingerprint().implode("\0", $this->sources()));
+        $hashes = array_map($this->geometry->fingerprint(...), $this->sources);
+
+        return hash('sha256', implode(',', $this->countries).$this->coasts->fingerprint().implode('', $hashes));
+    }
+
+    private static function prefix(string $region): string
+    {
+        return in_array($region, self::SEAS, true) ? 'sea.'.$region.'.' : $region.'.';
     }
 
     /** @return array<string, list<array{float, float}>> */
@@ -75,10 +71,10 @@ final readonly class MaddraxiversumFog
         if (! isset($this->regions)) {
             $regions = [];
             // Bei Überlappungen hat ein freigeschaltetes Land Vorrang vor den Meeresflächen.
-            foreach ($this->sources() as $region => $json) {
-                $prefix = in_array($region, self::SEAS, true) ? 'sea' : $region;
-                foreach (json_decode($json, true, flags: JSON_THROW_ON_ERROR) as $name => $polygon) {
-                    $regions[$prefix.'.'.$name] = $polygon;
+            foreach ($this->sources as $region) {
+                $prefix = self::prefix($region);
+                foreach ($this->geometry->polygons($region) as $name => $polygon) {
+                    $regions[$prefix.$name] = $polygon;
                 }
             }
             $this->regions = $regions;
@@ -99,31 +95,16 @@ final readonly class MaddraxiversumFog
         return $this->containingRegion($lat, $lon) !== null;
     }
 
-    /**
-     * Ein horizontaler Strahl trifft nur Kanten im selben Breitenstreifen.
-     * Beide Endstreifen einschließen, auch bei ganzzahligen und negativen Breiten.
-     *
-     * @return array<int, array<string, list<array{float, float, float, float}>>>
-     */
+    /** @return array<int, array<string, list<array{float, float, float, float}>>> */
     private function indexEdges(bool $projected): array
     {
         $bands = [];
-        foreach ($this->regions() as $name => $polygon) {
-            [$x1, $y1] = array_last($polygon);
-            if ($projected) {
-                $y1 = self::mercator($y1);
-            }
-            foreach ($polygon as [$x2, $y2]) {
-                if ($projected) {
-                    $y2 = self::mercator($y2);
+        foreach ($this->sources as $region) {
+            $prefix = self::prefix($region);
+            foreach ($this->geometry->bands($region, $projected) as $band => $rings) {
+                foreach ($rings as $name => $edges) {
+                    $bands[$band][$prefix.$name] = $edges;
                 }
-                $edge = [$x1, $y1, $x2, $y2];
-                $last = (int) floor(max($y1, $y2));
-                for ($band = (int) floor(min($y1, $y2)); $band <= $last; $band++) {
-                    $bands[$band][$name][] = $edge;
-                }
-                $x1 = $x2;
-                $y1 = $y2;
             }
         }
 
@@ -140,14 +121,7 @@ final readonly class MaddraxiversumFog
             ? $this->projectedEdges
             : ($this->edges ??= $this->indexEdges(false));
         foreach ($bands[(int) floor($lat)] ?? [] as $name => $edges) {
-            // Ein Strahl nach Osten schneidet den Umriss im Inneren ungerade oft.
-            $inside = false;
-            foreach ($edges as [$x1, $y1, $x2, $y2]) {
-                if (($y1 > $lat) !== ($y2 > $lat) && $lon < $x1 + ($x2 - $x1) * ($lat - $y1) / ($y2 - $y1)) {
-                    $inside = ! $inside;
-                }
-            }
-            if ($inside) {
+            if ($this->geometry->contains($name, $edges, $lat, $lon, $projected)) {
                 if (str_starts_with($name, 'sea.') && $this->coasts->onLand($projected ? self::latitude($lat) : $lat, $lon)) {
                     return null;
                 }
@@ -157,11 +131,6 @@ final readonly class MaddraxiversumFog
         }
 
         return null;
-    }
-
-    private static function mercator(float $lat): float
-    {
-        return rad2deg(asinh(tan(deg2rad($lat))));
     }
 
     private static function latitude(float $y): float
@@ -184,12 +153,12 @@ final readonly class MaddraxiversumFog
         $part = [];
         for ($i = 1; $i < count($path); $i++) {
             [$lat, $x] = $path[$i - 1];
-            $y = self::mercator($lat);
+            $y = MaddraxiversumGeometry::mercator($lat);
             $dx = $path[$i][1] - $x;
             // An der Datumsgrenze führt der kurze Weg durch Sibirien (MX 73).
             // Die andere Richtung würde einen falschen Abschnitt im Atlantik freigeben.
             $dx -= 360 * round($dx / 360);
-            $dy = self::mercator($path[$i][0]) - $y;
+            $dy = MaddraxiversumGeometry::mercator($path[$i][0]) - $y;
             $start = 0.0;
             $cuts = $this->crossings($x, $y, $dx, $dy);
             if (abs($x + $dx) > 180) {
@@ -253,9 +222,9 @@ final readonly class MaddraxiversumFog
         foreach ($this->coasts->rings(min($x, $x + $dx), self::latitude(min($y, $y + $dy)),
             max($x, $x + $dx), self::latitude(max($y, $y + $dy))) as $ring) {
             [$a, $b] = array_last($ring);
-            $b = self::mercator($b);
+            $b = MaddraxiversumGeometry::mercator($b);
             foreach ($ring as [$c, $lat]) {
-                $d = self::mercator($lat);
+                $d = MaddraxiversumGeometry::mercator($lat);
                 self::cut($cuts, $x, $y, $dx, $dy, $a, $b, $c, $d);
                 $a = $c;
                 $b = $d;
@@ -394,11 +363,11 @@ final readonly class MaddraxiversumFog
         $points = [];
         $previous = array_last($polygon);
         $x = (int) round($world * ($previous[0] + 180) / 360) - $left * 4;
-        $y = (int) round($world * (180 - self::mercator($previous[1])) / 360) - $top * 4;
+        $y = (int) round($world * (180 - MaddraxiversumGeometry::mercator($previous[1])) / 360) - $top * 4;
         foreach ($polygon as [$lon, $lat]) {
             // Dieselbe Web-Mercator-Projektion und XYZ-Adressierung wie in Leaflet.
             $nextX = (int) round($world * ($lon + 180) / 360) - $left * 4;
-            $nextY = (int) round($world * (180 - self::mercator($lat)) / 360) - $top * 4;
+            $nextY = (int) round($world * (180 - MaddraxiversumGeometry::mercator($lat)) / 360) - $top * 4;
             // GD multipliziert beim Füllen einer Scanline zwei 32-Bit-Differenzen.
             // Lange Diagonalen erst nach der Projektion teilen. So bleiben die
             // Schnittpunkte in benachbarten Kacheln und Beschriftungsmasken gleich.

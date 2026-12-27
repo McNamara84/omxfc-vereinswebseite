@@ -1,0 +1,106 @@
+.city-plan[data-atlas="north-carolina"] {
+    --ink: #0d2939;
+    --paper: #fff9eb;
+    --teal: #066965;
+    --gold: #ffca78;
+}
+.city-plan[data-atlas="north-carolina"] [data-plan-scale]::after { width: 5.6cqw; }
+.city-plan[data-atlas="north-carolina"] [data-plan-scale]:is([data-zoom="10"], [data-zoom="11"])::after { width: 7cqw; }
+.city-plan[data-atlas="north-carolina"] [data-plan-scale]:is([data-zoom="7"], [data-zoom="8"], [data-zoom="9"])::after { width: 8.74cqw; }
+.city-plan[data-atlas="north-carolina"] .plan-ruin + .city-plan-label { color: var(--gold); }
+.nc-plans {
+    container-type: inline-size;
+    color: var(--paper);
+    background: var(--ink);
+}
+.nc-plans section, .nc-schematic { position: relative; }
+.nc-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-inline: 3.125cqw;
+    height: 7.8125cqw;
+    color: var(--gold);
+    font: 500 1.22cqw/1.35 ui-monospace, monospace;
+    text-transform: uppercase;
+}
+.nc-title span { color: #b3d9cf; }
+.nc-title h3 { font: 600 2.6cqw/1.35 'Source Serif 4', Georgia, serif; color: var(--paper); text-transform: none; }
+.nc-figure {
+    display: grid;
+    place-items: center;
+    position: relative;
+    height: 46.441cqw;
+    background: #f3e9d3;
+    color: var(--ink);
+}
+.nc-figure span {
+    position: absolute;
+    translate: -50% 0;
+    font-weight: 700;
+    white-space: pre;
+    line-height: 1.35;
+}
+.nc-figure :is(.nc-sea, .nc-wing, .nc-sign, .nc-code, .nc-hall) { font-family: ui-monospace, monospace; font-weight: 500; }
+.nc-figure .nc-key { translate: 0 0; font-weight: 600; }
+.nc-figure .nc-sea { translate: -50% -50%; rotate: -90deg; color: #194b5b; }
+.nc-sign { color: #844328; }
+.nc-hall { color: #305466; }
+.nc-code { color: var(--gold); }
+.nc-wing, .nc-view { color: var(--teal); }
+.nc-legend, .nc-detail { display: flex; padding: 2cqw 3.125cqw 0; gap: 1.04cqw; }
+.nc-plans button {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: .95cqw;
+    font-size: max(14px, 1.56cqw);
+    background: #194b5b;
+    border-radius: .78cqw;
+}
+.nc-legend button { flex: 1; min-height: max(42px, 4.86cqw); }
+.nc-legend b, .nc-pin {
+    display: grid;
+    place-items: center;
+    background: var(--ink);
+    border-radius: 50%;
+    border: .19cqw solid var(--gold);
+    width: 2.605cqw;
+    aspect-ratio: 1;
+    font-size: 1.4cqw;
+}
+.nc-pin {
+    position: absolute;
+    translate: -50% -50%;
+    width: 2.95cqw;
+    background: var(--gold);
+    color: var(--ink);
+    border-color: var(--ink);
+    font-size: 1.56cqw;
+}
+.nc-plans button:is(:hover, :focus-visible, [aria-pressed=true]) { background: var(--teal); }
+.nc-legend button:is(:hover, :focus-visible, [aria-pressed=true]) .nc-pin {
+    background: var(--teal);
+    color: white;
+    outline: .24cqw solid var(--gold);
+}
+.city-plan-unlabelled :is(.nc-figure span, .nc-pin) { display: none; }
+.nc-detail {
+    padding-block: 1.5cqw 2cqw;
+    align-items: center;
+    gap: 1.56cqw;
+    font-size: max(15px, 1.56cqw);
+}
+.nc-detail button { min-width: max(100px, 11.46cqw); min-height: 42px; }
+@media (max-width: 1150px), (max-height: 615px) {
+    .city-plan[data-atlas="north-carolina"] nav { flex-wrap: wrap; }
+    .city-plan[data-atlas="north-carolina"] nav button { flex-basis: 24%; min-height: 40px; }
+}
+@container (max-width: 760px) {
+    .nc-title { height: auto; padding-block: 8px; font-size: 12px; }
+    .nc-title span { font-size: 10px; text-align: right; max-width: 92px; }
+    .nc-title h3 { font-size: 17px; }
+    .nc-legend { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; }
+    .nc-legend b, .nc-pin { width: 24px; font-size: 13px; border-width: 1px; }
+    .nc-detail { padding-block: 12px; align-items: start; }
+}

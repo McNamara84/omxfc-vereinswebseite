@@ -23,11 +23,13 @@ trait ActivityFeedTestFixtures
 
     private function dashboardWithLoadedFeed(): TestResponse
     {
-        // A preceding Livewire interaction flushes its test configuration, so
-        // enable resolved rendering immediately before each content assertion.
-        // DashboardActivityFeedTest separately covers the deferred response.
+        // Livewire keeps this flag across requests in the same test worker.
         Livewire::withoutLazyLoading();
 
-        return $this->get('/dashboard');
+        try {
+            return $this->get('/dashboard');
+        } finally {
+            Livewire::flushState();
+        }
     }
 }

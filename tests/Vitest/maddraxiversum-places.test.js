@@ -6,6 +6,7 @@ import places from '../../resources/maps/maddraxiversum/places.json';
 import maryland from '../../resources/maps/maddraxiversum/maryland.json';
 import floydaa from '../../resources/maps/maddraxiversum/floydaa.json';
 import virginia from '../../resources/maps/maddraxiversum/virginia.json';
+import northCarolina from '../../resources/maps/maddraxiversum/north-carolina.json';
 import tennessee from '../../resources/maps/maddraxiversum/tennessee.json';
 import waashton from '../../resources/maps/maddraxiversum/waashton.json';
 import cityPlanTemplate from '../../resources/views/maddraxiversum/city-plan.blade.php?raw';
@@ -852,7 +853,7 @@ function openCityPlan(name = 'Waashton', admin = true, fog = true) {
     const dialog = find('[data-city-plan]');
     const atlas = places.find(p => p.name === name).planAtlas ?? 'waashton';
     dialog.dataset.atlas = atlas;
-    const catalogue = { maryland, waashton, floydaa, virginia, tennessee }[atlas];
+    const catalogue = { maryland, waashton, floydaa, virginia, tennessee, 'north-carolina': northCarolina }[atlas];
     dialog.dataset.cityPlan = JSON.stringify(catalogue);
     const profiles = Object.entries(catalogue.sections).filter(([, section]) => section.profile);
     if (profiles.length) {
@@ -863,6 +864,7 @@ function openCityPlan(name = 'Waashton', admin = true, fog = true) {
             const sheet = section.drawing ? document.createElement('section') : profile;
             if (section.drawing) {
                 sheet.dataset.planDiagram = id;
+                if (section.drawing.hint) sheet.innerHTML = '<button data-plan-reset></button><p data-plan-caption></p>';
                 profile.append(sheet);
             }
             for (const point of section.points) {
@@ -948,6 +950,35 @@ it.each(places.filter(place => place.cityPlan))('opens the local section for $na
     map.fire('journeyopen');
     expect(dialog.open).toBe(false);
     expect(card.hidden).toBe(true);
+});
+
+it('explores the Roanoke cliff and both XL-339 plans and resets the numbered details', () => {
+    const dialog = openCityPlan('Roanoke', false);
+    const click = key => dialog.querySelector('[data-section="' + key + '"]').click();
+    const sheet = () => dialog.querySelector('[data-plan-diagram]:not([hidden])');
+    const next = find('[data-plan-next]');
+    next.click();
+    expect(sheet().dataset.planDiagram).toBe('klippe');
+    const caption = sheet().querySelector('[data-plan-caption]');
+    sheet().querySelector('[data-site="klippe-3"]').click();
+    expect(caption.textContent).toBe(northCarolina.sites['klippe-3'].description);
+    sheet().querySelector('[data-plan-reset]').click();
+    expect(caption.textContent).toBe(northCarolina.sections.klippe.drawing.hint);
+    next.click();
+    expect(find('[data-plan-year]').textContent).toBe('1587');
+    next.click();
+    expect(find('[data-plan-year]').textContent).toBe('1588');
+    click('roanoke-research');
+    expect(dialog.querySelector('.plan-facility')).not.toBeNull();
+    for (const id of ['station', 'raumplan', 'hauptlabor']) {
+        next.click();
+        expect(sheet().dataset.planDiagram).toBe(id);
+        expect(sheet().querySelector('[data-plan-caption]').textContent).toBe(northCarolina.sections[id].drawing.hint);
+    }
+    sheet().querySelector('[data-site="hauptlabor-2"]').click();
+    expect(find('[data-plan-description]').textContent).toContain('Croatoan');
+    next.click();
+    expect(sheet().querySelector('[data-plan-caption]').textContent).toBe(northCarolina.sections.klippe.drawing.hint);
 });
 
 it('keeps the 2517 bridges in the historical plan and opens both floors of Graceland without requesting tiles for them', () => {

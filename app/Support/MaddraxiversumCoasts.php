@@ -29,9 +29,11 @@ final class MaddraxiversumCoasts
     /** @var array<string, bool> */
     private array $landByPoint = [];
 
+    private string $fingerprint;
+
     public function fingerprint(): string
     {
-        return hash('sha256', $this->source());
+        return $this->fingerprint ??= hash('sha256', $this->source());
     }
 
     private function source(): string
