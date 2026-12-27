@@ -12,7 +12,7 @@ final class TimelineParser
 
     public const int END = 2557;
 
-    public const int IMPORT_END = 2516;
+    public const int IMPORT_END = 2556;
 
     public const array MONTHS = [1 => 'Januar', 'Februar', 'März', 'April', 'Mai', 'Juni',
         'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'];
@@ -59,7 +59,18 @@ final class TimelineParser
                 if ($monthHeading !== null && in_array($section, ['Anfang', 'Mitte', 'Ende'], true)) {
                     $section .= ' '.$monthHeading;
                 }
+                if ($monthHeading !== null && $section === 'Weitere Ereignisse im '.$monthHeading) {
+                    $section = $monthHeading;
+                }
+                $timeline = null;
+                if ($annual && preg_match('/^(.+) \((aufgehobene|gültige) Zeitlinie\)$/u', $section, $parts)) {
+                    $section = $parts[1];
+                    $timeline = $parts[2];
+                }
                 $date = $this->section($section, $base, $world);
+                if ($timeline !== null) {
+                    $date['label'] .= ' ('.$timeline.' Zeitlinie)';
+                }
 
                 continue;
             }
@@ -141,8 +152,9 @@ final class TimelineParser
         $period = (string) preg_replace('/^(Anfang|Mitte|Ende) '.$year.'$/u', '$1', $heading);
         $seasons = ['Frühjahr', 'Frühling', 'Frühsommer', 'Sommer', 'Spätsommer', 'Frühherbst', 'Herbst',
             'Spätherbst', 'Winteranfang', 'Winter', 'Ausgang des Winters'];
-        $relative = preg_match('/^(Anfang|Mitte|Ende)(?: (?:'.implode('|', self::MONTHS).'))?$/u', $period);
-        if (! $relative && ! in_array($period, $seasons, true) && ! in_array($period, self::MONTHS, true)) {
+        $month = '(?:'.implode('|', self::MONTHS).')';
+        $relative = preg_match('/^(?:(?:Anfang|Mitte|Ende)(?: '.$month.')?|Ab '.$month.'|'.$month.'(?:\/'.$month.')?)$/u', $period);
+        if (! $relative && ! in_array($period, $seasons, true)) {
             throw new UnexpectedValueException("Unbekannter Zeitabschnitt in {$year}: {$heading}.");
         }
 

@@ -51,6 +51,9 @@ final class TimelineEditions
         if (isset($articles['2516']) && ! isset($reference['pages'][$articles['2516']['id']])) {
             $reference = TimelineExpansion2516::extend($reference);
         }
+        if (isset($articles['2556']) && ! isset($reference['pages'][$articles['2556']['id']])) {
+            $reference = TimelineExpansion2556::extend($reference);
+        }
         $pages = $events = [];
         foreach ($titles as $title) {
             if (! isset($articles[$title])) {
