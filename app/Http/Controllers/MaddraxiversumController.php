@@ -109,6 +109,8 @@ class MaddraxiversumController extends Controller
                 ? File::json(resource_path('maps/maddraxiversum/virginia.json')) : null,
             'tennessee' => $fog && ($fog->allows('tennessee') || $context['canRevealWorld'])
                 ? File::json(resource_path('maps/maddraxiversum/tennessee.json')) : null,
+            'northCarolina' => $fog && ($fog->allows('north-carolina') || $context['canRevealWorld'])
+                ? File::json(resource_path('maps/maddraxiversum/north-carolina.json')) : null,
             'offers' => $offers,
             'cycleOffers' => $context['access']?->cycleOffers() ?? [],
             'baseReward' => $fog ? null : Reward::active()->where('slug', MaddraxiversumAccess::BASE)->first(),
@@ -343,6 +345,11 @@ class MaddraxiversumController extends Controller
         return $this->placePlan($request, $layer, $section, 'tennessee', 'tennessee');
     }
 
+    public function northCarolina(Request $request, string $layer, string $section): Response
+    {
+        return $this->placePlan($request, $layer, $section, 'north-carolina', 'north-carolina');
+    }
+
     private function placePlan(Request $request, string $layer, string $section, string $atlas, string $country): Response
     {
         $fog = $this->authorizeLayer($request, $layer)['fog'];
@@ -389,9 +396,7 @@ class MaddraxiversumController extends Controller
         $levels = [];
         foreach (json_decode($catalog, true, flags: JSON_THROW_ON_ERROR) as $zoom => $labels) {
             foreach ($labels as $label) {
-                if ($fog && isset($label['region']) && ! $fog->allows($label['region'])) {
-                    continue;
-                }
+                $region = $label['region'] ?? null;
                 unset($label['region']);
                 // Im Nebel nur den westlichen, kompakten Anker des Eisgebirges ausliefern.
                 if (isset($label['compact'])) {
@@ -408,6 +413,12 @@ class MaddraxiversumController extends Controller
                 unset($label['alternatives']);
                 $visible = [];
                 foreach ([[], ...$alternatives] as $position) {
+                    // Der Roanoke River hat eigene Anker in Virginia und North Carolina.
+                    $required = $position['region'] ?? $region;
+                    if ($fog && $required !== null && ! $fog->allows($required)) {
+                        continue;
+                    }
+                    unset($position['region']);
                     $candidate = $this->labelLayout(array_replace($label, $position));
                     if ($fog === null || $this->labelVisible($fog, $zoom, $candidate)) {
                         // Der Name kann vor der Küste stehen, sein Sprungziel aber an Land.
@@ -630,6 +641,7 @@ class MaddraxiversumController extends Controller
         $tile = $this->overlayBlock($tile, 'maryland', $z, $x, $y);
         $tile = $this->overlayBlock($tile, 'virginia', $z, $x, $y);
         $tile = $this->overlayBlock($tile, 'tennessee', $z, $x, $y);
+        $tile = $this->overlayBlock($tile, 'north-carolina', $z, $x, $y);
 
         return $this->overlayBlock($tile, 'floydaa', $z, $x, $y) ?? abort(404);
     }

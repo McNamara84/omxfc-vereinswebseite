@@ -335,6 +335,8 @@
         {"name": "Werchojansker Gebirge", "region": "world", "kind": "range", "lat": 65.55, "lon": 140.36, "width": 282, "size": 17, "spacing": 2.5, "angle": 22}
     ],
     "7": [
+        {"name": "Roanoke Island", "region": "north-carolina", "kind": "island", "lat": 35.92, "lon": -74.45, "width": 135, "size": 17, "focus": {"lat": 35.888611, "lon": -75.661389, "zoom": 12}},
+        {"name": "North Carolina", "region": "north-carolina", "kind": "region", "lat": 35.53, "lon": -79.82, "width": 163, "size": 16, "spacing": 1.4, "focus": {"lat": 35.7796, "lon": -78.6382, "zoom": 10}},
         {"name": "Tennessee", "region": "tennessee", "kind": "region", "lat": 35.86, "lon": -86.64, "width": 122, "size": 16, "spacing": 1.5, "focus": {"lat": 35.972778, "lon": -83.942222, "zoom": 10}},
         {"name": "Virginia", "region": "virginia", "kind": "region", "lat": 37.884, "lon": -78.95, "width": 96, "size": 16, "spacing": 1.5, "focus": {"lat": 37.548869, "lon": -77.447406, "zoom": 10}},
         {"name": "Floydaa", "region": "floydaa", "kind": "region", "lat": 29.03, "lon": -81.97, "width": 95, "size": 16, "spacing": 1.55, "focus": {"lat": 28.59, "lon": -80.8, "zoom": 10}},
@@ -442,7 +444,8 @@
             {"lat": 64.58147, "lon": -23.35693, "width": 125, "size": 26},
             {"lat": 37.21476, "lon": -70.96172, "width": 125, "size": 27, "spacing": 0},
             {"lat": 17.11349, "lon": -59.0372, "width": 125, "size": 27, "spacing": 0},
-            {"lat": 37.03736, "lon": -30.41184, "width": 125, "size": 27, "spacing": 0}
+            {"lat": 37.03736, "lon": -30.41184, "width": 125, "size": 27, "spacing": 0},
+            {"lat": 34.15, "lon": -74.37, "width": 123, "size": 22, "focus": {"lat": 35.85, "lon": -75.79, "zoom": 11}}
         ]},
         {"name": "Zentralmassiv", "region": "fraace", "kind": "range", "lat": 45.25169, "lon": 3.26294, "width": 183, "size": 19, "spacing": 2.1, "angle": -32},
         {"name": "Pyrenäen", "region": "fraace", "kind": "range", "lat": 42.4964, "lon": 0.36255, "width": 134, "size": 21, "spacing": 2.1, "angle": 7},
@@ -482,8 +485,10 @@
         {"name": "Finnischer Meerbusen", "kind": "sea", "lat": 59.922, "lon": 26.059, "width": 181, "size": 19}
     ],
     "8": [
+        {"name": "Roanoke Island", "region": "north-carolina", "kind": "island", "lat": 35.93, "lon": -75.19, "width": 135, "size": 17, "focus": {"lat": 35.888611, "lon": -75.661389, "zoom": 12}},
+        {"name": "North Carolina", "region": "north-carolina", "kind": "region", "lat": 35.61, "lon": -79.82, "width": 183, "size": 18, "spacing": 1.4, "focus": {"lat": 35.7796, "lon": -78.6382, "zoom": 10}},
         {"name": "Tennessee", "region": "tennessee", "kind": "region", "lat": 35.88, "lon": -86.75, "width": 142, "size": 19, "spacing": 1.5, "focus": {"lat": 35.972778, "lon": -83.942222, "zoom": 10}},
-        {"name": "Appalachen", "kind": "range", "lat": 37.233, "lon": -80.42, "width": 134, "size": 18, "spacing": 2, "angle": -18, "alternatives": [{"lat": 36.28, "lon": -83.05, "width": 110, "size": 15, "spacing": 0.8, "angle": -14, "focus": {"lat": 36.313327, "lon": -82.290516, "zoom": 12}}]},
+        {"name": "Appalachen", "kind": "range", "lat": 37.233, "lon": -80.42, "width": 134, "size": 18, "spacing": 2, "angle": -18, "alternatives": [{"lat": 36.28, "lon": -83.05, "width": 110, "size": 15, "spacing": 0.8, "angle": -14, "focus": {"lat": 36.313327, "lon": -82.290516, "zoom": 12}}, {"region": "north-carolina", "lat": 35.94, "lon": -81.99, "width": 126, "size": 17, "angle": -12, "spacing": 0.8, "focus": {"lat": 35.621507, "lon": -82.270395, "zoom": 12}}]},
         {"name": "Virginia", "region": "virginia", "kind": "region", "lat": 37.77, "lon": -78.67, "width": 117, "size": 19, "spacing": 1.5, "focus": {"lat": 37.548869, "lon": -77.447406, "zoom": 10}},
         {"name": "Floydaa", "region": "floydaa", "kind": "region", "lat": 28.67, "lon": -81.81, "width": 122, "size": 19, "spacing": 1.55, "focus": {"lat": 28.59, "lon": -80.8, "zoom": 10}},
         {"name": "Ok’cho’bee-See", "region": "floydaa", "kind": "sea", "lat": 27.23, "lon": -80.84, "width": 136, "size": 16, "focus": {"lat": 26.949452709, "lon": -80.78871563, "zoom": 12}},
@@ -611,7 +616,8 @@
             {"lat": -52.56788, "lon": -57.36304, "width": 125, "size": 27, "spacing": 0, "angle": 0},
             {"lat": -55.06603, "lon": -37.95681, "width": 125, "size": 27, "spacing": 0, "angle": 0},
             {"lat": 1.73045, "lon": 5.8746, "width": 125, "size": 27, "spacing": 0, "angle": 0},
-            {"lat": -57.86986, "lon": -25.14615, "width": 125, "size": 27, "spacing": 0, "angle": 0}
+            {"lat": -57.86986, "lon": -25.14615, "width": 125, "size": 27, "spacing": 0, "angle": 0},
+            {"lat": 34.6, "lon": -74.9, "width": 123, "size": 22, "focus": {"lat": 35.85, "lon": -75.79, "zoom": 11}}
         ]},
         {"name": "Zentralmassiv", "region": "fraace", "kind": "range", "lat": 45.13556, "lon": 3.23547, "width": 216, "size": 23, "spacing": 2.1, "angle": -22},
         {"name": "Waals", "region": "britana", "kind": "country", "lat": 51.94426, "lon": -3.2959, "width": 102, "size": 21, "spacing": 4, "uppercase": true, "alternatives": [
@@ -653,6 +659,9 @@
         {"name": "Kuba", "region": "world", "kind": "island", "lat": 21.54319, "lon": -79.65751, "width": 60, "size": 23}
     ],
     "9": [
+        {"name": "Roanoke River", "region": "north-carolina", "kind": "sea", "lat": 35.9606, "lon": -76.755, "width": 132, "size": 19, "focus": {"lat": 35.9432, "lon": -76.7036, "zoom": 12}},
+        {"name": "Roanoke Island", "region": "north-carolina", "kind": "island", "lat": 35.93, "lon": -75.56, "width": 135, "size": 17, "focus": {"lat": 35.888611, "lon": -75.661389, "zoom": 12}},
+        {"name": "North Carolina", "region": "north-carolina", "kind": "region", "lat": 35.55, "lon": -79.92, "width": 206, "size": 21, "spacing": 1.4, "focus": {"lat": 35.7796, "lon": -78.6382, "zoom": 10}},
         {"name": "Great Valley", "region": "tennessee", "kind": "range", "lat": 36.186, "lon": -82.99, "width": 124, "size": 17, "spacing": 0.6, "angle": -21, "focus": {"lat": 36.313327, "lon": -82.290516, "zoom": 12}},
         {"name": "Tennessee", "region": "tennessee", "kind": "region", "lat": 35.87, "lon": -85.7, "width": 160, "size": 21, "spacing": 1.5, "focus": {"lat": 35.972778, "lon": -83.942222, "zoom": 10}},
         {"name": "Nebelreich", "region": "virginia", "kind": "island", "lat": 36.73, "lon": -80.73, "width": 112, "size": 18, "focus": {"lat": 36.63115, "lon": -80.732017, "zoom": 12}},
@@ -689,7 +698,7 @@
         {"name": "Ashmore-Inseln", "region": "sea", "kind": "island", "lat": -12.232, "lon": 123.03, "width": 149, "size": 21, "focus": {"lat": -12.232, "lon": 123.03, "zoom": 12}},
         {"name": "Pinang", "region": "sea", "kind": "island", "lat": 5.369929, "lon": 100.19151099999999, "width": 76, "size": 20, "focus": {"lat": 5.397, "lon": 100.238, "zoom": 12}},
         {"name": "Alleghenys", "region": "sylvaania", "kind": "range", "lat": 40.418238, "lon": -79.038521, "width": 160, "size": 23, "spacing": 3, "angle": -53},
-        {"name": "Appalachen", "kind": "range", "lat": 40.893445, "lon": -76.696357, "width": 168, "size": 23, "spacing": 3, "angle": -27, "alternatives": [{"lat": 37.077, "lon": -82.239, "width": 147, "size": 20, "spacing": 2, "angle": -23, "focus": {"lat": 37.07463, "lon": -81.85638, "zoom": 12}}]},
+        {"name": "Appalachen", "kind": "range", "lat": 40.893445, "lon": -76.696357, "width": 168, "size": 23, "spacing": 3, "angle": -27, "alternatives": [{"lat": 37.077, "lon": -82.239, "width": 147, "size": 20, "spacing": 2, "angle": -23, "focus": {"lat": 37.07463, "lon": -81.85638, "zoom": 12}}, {"region": "north-carolina", "lat": 35.92, "lon": -82.09, "width": 126, "size": 17, "angle": -12, "spacing": 0.8, "focus": {"lat": 35.621507, "lon": -82.270395, "zoom": 12}}]},
         {"name": "New Jersey", "region": "new-jersey", "kind": "region", "lat": 40.735383, "lon": -74.690076, "width": 125, "size": 22, "spacing": 0.3, "alternatives": [
             {"lat": 39.814808, "lon": -74.949165}
         ]},
@@ -777,7 +786,8 @@
             {"lat": 63.96733, "lon": -23.12771},
             {"lat": 61.77319, "lon": -7.83968},
             {"lat": 29.53191, "lon": -60.67865},
-            {"lat": 1.42546, "lon": -49.57546}
+            {"lat": 1.42546, "lon": -49.57546},
+            {"lat": 34.905, "lon": -75.91, "width": 123, "size": 22, "focus": {"lat": 35.85, "lon": -75.79, "zoom": 11}}
         ]},
         {"name": "Chesapeake Bay", "kind": "sea", "lat": 38.80944, "lon": -76.33311, "width": 182, "size": 27},
         {"name": "Potomac", "kind": "sea", "lat": 38.24865, "lon": -77.09666, "width": 76, "size": 19},
@@ -798,12 +808,13 @@
         {"name": "Männerinsel", "region": "sea", "kind": "island", "lat": 55.127, "lon": 14.95, "width": 138, "size": 23, "scene": {"title": "Die Insel der Lauscher", "body": "Zwischen Doyzland und den Dreizehn Inseln liegt die Männerinsel. Das Meer verschlang Teile von Gudhjem und etwa die Hälfte der Häuser von Rønne.", "source": "MX 656", "url": "https://de.maddraxikon.com/index.php?title=M%C3%A4nnerinsel&oldid=124354"}, "focus": {"lat": 55.102, "lon": 14.703, "zoom": 12}}
     ],
     "10": [
+        {"name": "Roanoke Island", "region": "north-carolina", "kind": "island", "lat": 35.798, "lon": -75.63, "width": 155, "size": 20, "focus": {"lat": 35.888611, "lon": -75.661389, "zoom": 12}},
         {"name": "Great Valley", "region": "tennessee", "kind": "range", "lat": 36.186, "lon": -82.99, "width": 124, "size": 17, "spacing": 0.6, "angle": -21, "focus": {"lat": 36.313327, "lon": -82.290516, "zoom": 12}},
         {"name": "Douglas Lake", "region": "tennessee", "kind": "sea", "lat": 35.979, "lon": -83.424, "width": 132, "size": 18, "spacing": 0.6, "angle": -23, "focus": {"lat": 36.030638, "lon": -83.434124, "zoom": 12}},
         {"name": "Nebelreich", "region": "virginia", "kind": "island", "lat": 36.696, "lon": -80.732, "width": 112, "size": 18, "focus": {"lat": 36.63115, "lon": -80.732017, "zoom": 12}},
         {"name": "Lake Drummond", "region": "virginia", "kind": "sea", "lat": 36.59, "lon": -76.458, "width": 151, "size": 20, "focus": {"lat": 36.59, "lon": -76.458, "zoom": 12}},
         {"name": "Shenandoah River", "region": "virginia", "kind": "sea", "lat": 38.809, "lon": -78.362, "width": 166, "size": 19, "focus": {"lat": 38.8289, "lon": -78.3656, "zoom": 12}},
-        {"name": "Roanoke River", "region": "virginia", "kind": "sea", "lat": 37.258, "lon": -79.902, "width": 130, "size": 19, "focus": {"lat": 37.265, "lon": -79.9398, "zoom": 12}},
+        {"name": "Roanoke River", "region": "virginia", "kind": "sea", "lat": 37.258, "lon": -79.902, "width": 130, "size": 19, "focus": {"lat": 37.265, "lon": -79.9398, "zoom": 12}, "alternatives": [{"region": "north-carolina", "lat": 35.9606, "lon": -76.755, "width": 132, "size": 19, "focus": {"lat": 35.9432, "lon": -76.7036, "zoom": 12}}]},
         {"name": "James River", "region": "virginia", "kind": "sea", "lat": 37.561, "lon": -77.531, "width": 111, "size": 19, "focus": {"lat": 37.548869, "lon": -77.447406, "zoom": 12}},
         {"name": "Potomac", "region": "virginia", "kind": "sea", "lat": 38.628, "lon": -77.205, "width": 82, "size": 20, "focus": {"lat": 38.522222, "lon": -77.293333, "zoom": 12}},
         {"name": "Ok’cho’bee-See", "region": "floydaa", "kind": "sea", "lat": 27.071, "lon": -80.826, "width": 163, "size": 19, "focus": {"lat": 26.949452709, "lon": -80.78871563, "zoom": 12}},
@@ -834,7 +845,7 @@
         {"name": "Adelee", "region": "sea", "kind": "island", "lat": -15.246, "lon": 124.388, "width": 72, "size": 21, "focus": {"lat": -15.295, "lon": 124.402, "zoom": 12}},
         {"name": "Komoren", "region": "sea", "kind": "island", "lat": -11.724, "lon": 43.315, "width": 93, "size": 20, "focus": {"lat": -11.724, "lon": 43.315, "zoom": 12}},
         {"name": "Alleghenys", "region": "sylvaania", "kind": "range", "lat": 40.637527, "lon": -78.724696, "width": 181, "size": 26, "spacing": 3, "angle": -49, "alternatives": [{"lat": 40.150426, "lon": -78.257774, "width": 160, "size": 23, "angle": -29}]},
-        {"name": "Appalachen", "region": "sylvaania", "kind": "range", "lat": 40.539564, "lon": -79.463119, "width": 154, "size": 21, "spacing": 3, "angle": -52},
+        {"name": "Appalachen", "region": "sylvaania", "kind": "range", "lat": 40.539564, "lon": -79.463119, "width": 154, "size": 21, "spacing": 3, "angle": -52, "alternatives": [{"region": "north-carolina", "lat": 35.72, "lon": -82.32, "width": 126, "size": 17, "angle": -12, "spacing": 0.8, "focus": {"lat": 35.621507, "lon": -82.270395, "zoom": 12}}]},
         {"name": "Delaware River", "region": "new-jersey", "kind": "sea", "lat": 41.044862, "lon": -75.17371, "width": 156, "size": 21, "avoidRoutes": true},
         {"name": "Arthur Kill", "region": "new-jersey", "kind": "sea", "lat": 40.617271, "lon": -74.250724, "width": 90, "size": 18, "avoidRoutes": true, "alternatives": [
             {"lat": 40.617271, "lon": -74.267203}
@@ -917,7 +928,8 @@
             {"lat": 25.32585, "lon": -46.0167, "width": 125, "size": 27, "spacing": 0},
             {"lat": 32.47201, "lon": -17.13462, "width": 125, "size": 27, "spacing": 0},
             {"lat": -7.70919, "lon": -14.1377, "width": 125, "size": 27, "spacing": 0},
-            {"lat": -37.02829, "lon": -12.78385, "width": 125, "size": 27, "spacing": 0}
+            {"lat": -37.02829, "lon": -12.78385, "width": 125, "size": 27, "spacing": 0},
+            {"lat": 35.554, "lon": -75.49, "width": 123, "size": 22, "focus": {"lat": 35.85, "lon": -75.79, "zoom": 11}}
         ]},
         {"name": "Pyrenäen", "region": "fraace", "kind": "range", "lat": 42.8085, "lon": 0.25818, "width": 162, "size": 26, "spacing": 2.1, "angle": 6},
         {"name": "Midmeer", "region": "sea", "kind": "sea", "lat": 43.2872, "lon": 4.48792, "width": 98, "size": 24, "spacing": 0.35, "scene": {"title": "Das Zwischenmeer", "body": "Die Hydriten nennen das Midmeer zwischen Euree und Afra auch Zwischenmeer. Im Norden erstreckt sich die Aadrya, im Osten das Ägäische Meer.", "source": "MX 133 · HC 10", "url": "https://de.maddraxikon.com/index.php?title=Midmeer&oldid=124524"}},
@@ -951,12 +963,13 @@
         {"name": "Eisiger Sund", "region": "sveedi", "kind": "sea", "lat": 56.0122401, "lon": 15.7151669, "width": 145, "size": 27}
     ],
     "11": [
+        {"name": "Appalachen", "region": "north-carolina", "kind": "range", "lat": 35.654, "lon": -82.44, "width": 126, "size": 17, "angle": -12, "spacing": 0.8, "focus": {"lat": 35.621507, "lon": -82.270395, "zoom": 12}},
         {"name": "Douglas Lake", "region": "tennessee", "kind": "sea", "lat": 35.993, "lon": -83.433, "width": 132, "size": 18, "spacing": 0.6, "angle": -12, "focus": {"lat": 36.030638, "lon": -83.434124, "zoom": 12}},
         {"name": "French Board", "region": "tennessee", "kind": "sea", "lat": 35.934, "lon": -83.817, "width": 141, "size": 18, "spacing": 0.6, "angle": 10, "focus": {"lat": 35.95287, "lon": -83.8099, "zoom": 12}},
         {"name": "Nebelreich", "region": "virginia", "kind": "island", "lat": 36.667, "lon": -80.732, "width": 112, "size": 18, "focus": {"lat": 36.63115, "lon": -80.732017, "zoom": 12}},
         {"name": "Lake Drummond", "region": "virginia", "kind": "sea", "lat": 36.59, "lon": -76.458, "width": 151, "size": 20, "focus": {"lat": 36.59, "lon": -76.458, "zoom": 12}},
         {"name": "Shenandoah River", "region": "virginia", "kind": "sea", "lat": 38.809, "lon": -78.362, "width": 166, "size": 19, "focus": {"lat": 38.8289, "lon": -78.3656, "zoom": 12}},
-        {"name": "Roanoke River", "region": "virginia", "kind": "sea", "lat": 37.258, "lon": -79.902, "width": 130, "size": 19, "focus": {"lat": 37.265, "lon": -79.9398, "zoom": 12}},
+        {"name": "Roanoke River", "region": "virginia", "kind": "sea", "lat": 37.258, "lon": -79.902, "width": 130, "size": 19, "focus": {"lat": 37.265, "lon": -79.9398, "zoom": 12}, "alternatives": [{"region": "north-carolina", "lat": 35.9606, "lon": -76.755, "width": 132, "size": 19, "focus": {"lat": 35.9432, "lon": -76.7036, "zoom": 12}}]},
         {"name": "James River", "region": "virginia", "kind": "sea", "lat": 37.561, "lon": -77.531, "width": 111, "size": 19, "focus": {"lat": 37.548869, "lon": -77.447406, "zoom": 12}},
         {"name": "Ok’cho’bee-See", "region": "floydaa", "kind": "sea", "lat": 27.033, "lon": -80.798, "width": 175, "size": 21, "focus": {"lat": 26.949452709, "lon": -80.78871563, "zoom": 12}},
         {"name": "Dornenwall", "region": "floydaa", "kind": "island", "lat": 28.533, "lon": -81.065, "width": 118, "size": 18, "focus": {"lat": 28.65, "lon": -81.068, "zoom": 12}},
@@ -1058,9 +1071,10 @@
             {"lat": 32.16422, "lon": -64.58258},
             {"lat": 27.60608, "lon": -17.85992},
             {"lat": -3.97168, "lon": -32.56196},
-            {"lat": -16.09831, "lon": -5.57855}
+            {"lat": -16.09831, "lon": -5.57855},
+            {"lat": 35.96, "lon": -75.498, "width": 123, "size": 22, "focus": {"lat": 35.85, "lon": -75.79, "zoom": 11}}
         ]},
-        {"name": "Roanoke Island", "region": "world", "kind": "island", "lat": 35.90311, "lon": -75.66857, "width": 166, "size": 23},
+        {"name": "Roanoke Island", "region": "north-carolina", "kind": "island", "lat": 35.824, "lon": -75.633, "width": 155, "size": 20, "focus": {"lat": 35.888611, "lon": -75.661389, "zoom": 12}},
         {"name": "Karibik", "kind": "sea", "lat": 20.36178, "lon": -86.72263, "width": 91, "size": 27, "alternatives": [
             {"lat": 18.67328, "lon": -72.56235}
         ]},
@@ -1089,13 +1103,14 @@
         {"name": "Marsh Island", "region": "world", "kind": "island", "lat": 29.58615, "lon": -91.82773, "width": 141, "size": 23}
     ],
     "12": [
+        {"name": "Roanoke Island", "region": "north-carolina", "kind": "island", "lat": 35.837, "lon": -75.671, "width": 155, "size": 20, "focus": {"lat": 35.888611, "lon": -75.661389, "zoom": 12}},
         {"name": "French Board", "region": "tennessee", "kind": "sea", "lat": 35.934, "lon": -83.817, "width": 141, "size": 18, "spacing": 0.6, "angle": 10, "focus": {"lat": 35.95287, "lon": -83.8099, "zoom": 12}},
         {"name": "Douglas Lake", "region": "tennessee", "kind": "sea", "lat": 35.993, "lon": -83.433, "width": 132, "size": 18, "spacing": 0.6, "angle": -12, "focus": {"lat": 36.030638, "lon": -83.434124, "zoom": 12}},
         {"name": "Elizabeth River", "region": "virginia", "kind": "sea", "lat": 36.8809, "lon": -76.314, "width": 141, "size": 20},
         {"name": "Nebelreich", "region": "virginia", "kind": "island", "lat": 36.657, "lon": -80.732, "width": 112, "size": 18, "focus": {"lat": 36.63115, "lon": -80.732017, "zoom": 12}},
         {"name": "Lake Drummond", "region": "virginia", "kind": "sea", "lat": 36.59, "lon": -76.458, "width": 151, "size": 20},
         {"name": "Shenandoah River", "region": "virginia", "kind": "sea", "lat": 38.809, "lon": -78.362, "width": 166, "size": 19},
-        {"name": "Roanoke River", "region": "virginia", "kind": "sea", "lat": 37.258, "lon": -79.902, "width": 130, "size": 19},
+        {"name": "Roanoke River", "region": "virginia", "kind": "sea", "lat": 37.258, "lon": -79.902, "width": 130, "size": 19, "alternatives": [{"region": "north-carolina", "lat": 35.9606, "lon": -76.755, "width": 132, "size": 19, "focus": {"lat": 35.9432, "lon": -76.7036, "zoom": 12}}]},
         {"name": "James River", "region": "virginia", "kind": "sea", "lat": 37.561, "lon": -77.531, "width": 111, "size": 19},
         {"name": "Ok’cho’bee-See", "region": "floydaa", "kind": "sea", "lat": 26.996, "lon": -80.8, "width": 184, "size": 22, "focus": {"lat": 26.949452709, "lon": -80.78871563, "zoom": 12}},
         {"name": "Dornenwall", "region": "floydaa", "kind": "island", "lat": 28.65, "lon": -81.068, "width": 118, "size": 18, "focus": {"lat": 28.65, "lon": -81.068, "zoom": 12}},
@@ -1281,7 +1296,8 @@
             {"lat": 47.06521, "lon": -52.66331},
             {"lat": 38.3806, "lon": -28.44435},
             {"lat": 38.52781, "lon": -28.82452},
-            {"lat": 0.0298, "lon": -47.85068}
+            {"lat": 0.0298, "lon": -47.85068},
+            {"lat": 35.98, "lon": -75.58, "width": 123, "size": 22, "focus": {"lat": 35.85, "lon": -75.79, "zoom": 11}}
         ]},
         {"name": "Chesapeake Bay", "kind": "sea", "lat": 38.05675, "lon": -76.29061, "width": 182, "size": 27, "alternatives": [
             {"lat": 39.31375, "lon": -76.37428}

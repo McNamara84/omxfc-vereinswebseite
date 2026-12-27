@@ -19,6 +19,8 @@
                 @include('maddraxiversum.armystan-profile', ['profile' => $plan['sections']['grotte']])
             @elseif ($atlas === 'tennessee')
                 @include('maddraxiversum.tennessee-plans')
+            @elseif ($atlas === 'north-carolina')
+                @include('maddraxiversum.north-carolina-plans')
             @endif
             <div class="city-plan-map place-marker place-z12 place-compact">
                 <img alt="" width="1152" height="812">

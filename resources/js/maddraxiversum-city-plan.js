@@ -2,6 +2,7 @@ import '../css/maddraxiversum-city-plan.css';
 import '../css/maddraxiversum-toris.css';
 import '../css/maddraxiversum-armystan.css';
 import '../css/maddraxiversum-tennessee.css';
+import '../css/maddraxiversum-north-carolina.css';
 
 const kinds = {
     town: 'Stadtviertel', other: 'Schauplatz', ruin: 'Ruine', old: 'Früherer Ort',
@@ -10,7 +11,7 @@ const kinds = {
 };
 const symbols = {
     town: 'city', other: 'workshop', old: 'history', ruin: 'ruin', damage: 'ruin',
-    port: 'reservoir', post: 'station', bunker: 'bunker',
+    port: 'reservoir', post: 'station', bunker: 'bunker', facility: 'site',
 };
 
 function direction({ x, y }) {
@@ -103,6 +104,8 @@ export function mountCityPlan(dialog, labelsToggle, fogToggle, signal) {
         selectedButton = button;
         const section = sections[current];
         const item = point ? sites[point.site] : section;
+        const caption = profile?.querySelector('[data-plan-diagram]:not([hidden]) [data-plan-caption]');
+        if (caption) caption.textContent = point ? item.description : section.drawing.hint;
         for (const mark of scroll.querySelectorAll('[data-site]')) {
             mark.setAttribute('aria-pressed', String(mark.dataset.site === point?.site));
         }
@@ -200,6 +203,7 @@ export function mountCityPlan(dialog, labelsToggle, fogToggle, signal) {
         }, { signal });
     }
     scroll.addEventListener('click', event => {
+        if (event.target.closest('[data-plan-reset]')) return select();
         const button = event.target.closest('button[data-site]');
         if (button) select(sections[current].points.find(p => p.site === button.dataset.site), button);
     }, { signal });

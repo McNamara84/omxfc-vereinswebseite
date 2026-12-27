@@ -1,0 +1,2163 @@
+{
+    "name": "North Carolina",
+    "sections": {
+        "uebersicht": {
+            "group": "Karte",
+            "name": "Bundesstaat",
+            "title": "North Carolina",
+            "category": "Meeraka",
+            "description": "Zwischen den bewaldeten Appalachen und der Alanta-See liegt das frühere North Carolina. Von Ashville im Westen führt der Blick über Raleigh bis zur Insel der verschwundenen Siedler.",
+            "note": "HC 18, MX 687, 691",
+            "url": "https://de.maddraxikon.com/index.php?title=North_Carolina&oldid=125873",
+            "next": "westen",
+            "points": [
+                {
+                    "site": "ashville",
+                    "x": 321,
+                    "y": 386,
+                    "labelX": 348,
+                    "labelY": 386,
+                    "width": 96,
+                    "direction": "Im bewaldeten Flusstal westlich des Passes",
+                    "next": "ashville",
+                    "marker": true
+                },
+                {
+                    "site": "raleigh",
+                    "x": 677,
+                    "y": 365,
+                    "labelX": 704,
+                    "labelY": 365,
+                    "width": 92,
+                    "direction": "Östlich des Militärdepots",
+                    "next": "raleigh",
+                    "marker": true
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Drei Landschaften",
+                    "text": "Die Appalachen bilden den Westen. Über die niedrigeren Hügel bei Raleigh geht das Land in eine flache, von Buchten eingeschnittene Küste über."
+                }
+            ],
+            "zoom": 7,
+            "scale": 1,
+            "distance": "100 km",
+            "origin": [
+                8549,
+                12527
+            ],
+            "labels": [
+                {
+                    "name": "NORTH CAROLINA",
+                    "x": 569,
+                    "y": 408,
+                    "kind": "state"
+                },
+                {
+                    "name": "Alanta-See",
+                    "x": 937,
+                    "y": 525,
+                    "kind": "water"
+                },
+                {
+                    "name": "Roanoke Island",
+                    "x": 994,
+                    "y": 322,
+                    "kind": "island"
+                }
+            ]
+        },
+        "westen": {
+            "group": "Karte",
+            "name": "Westen",
+            "title": "Im Westen",
+            "category": "Appalachen",
+            "description": "Östlich von Godswill liegen die Trümmer von Ashville in einem bewaldeten Tal. Jenseits des Ortes steigt das Gelände wieder an. Hier suchte die Expedition von Ruben Halifax einen Weg nach Osten.",
+            "note": "HC 18",
+            "url": "https://de.maddraxikon.com/index.php?title=Ashville_(North_Carolina)&oldid=125878",
+            "next": "appalachen",
+            "points": [
+                {
+                    "site": "ashville",
+                    "x": 497,
+                    "y": 421,
+                    "labelX": 524,
+                    "labelY": 421,
+                    "width": 96,
+                    "direction": "Im bewaldeten Flusstal westlich des Passes",
+                    "next": "ashville",
+                    "marker": true
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Vom Tennessee nach Waashton",
+                    "text": "2517 flohen Halifax und seine Begleiter aus Godswill. Zwischen Wald und schroffen Hängen bot Ashville zunächst Schutz."
+                }
+            ],
+            "zoom": 8,
+            "scale": 1,
+            "distance": "50 km",
+            "origin": [
+                17243,
+                25405
+            ],
+            "labels": [
+                {
+                    "name": "Appalachen",
+                    "x": 587,
+                    "y": 361,
+                    "kind": "range"
+                },
+                {
+                    "name": "NORTH CAROLINA",
+                    "x": 842,
+                    "y": 449,
+                    "kind": "state"
+                }
+            ]
+        },
+        "osten": {
+            "group": "Karte",
+            "name": "Osten",
+            "title": "Die Küste",
+            "category": "Alanta-See",
+            "description": "Vor den flachen Buchten und Flussmündungen liegt Roanoke Island. Matt und Aruula erreichten die Insel 2556 mit dem Amphibienpanzer PROTO, als der Funkkontakt zu XL-339 abbrach.",
+            "note": "MX 691",
+            "url": "https://de.maddraxikon.com/index.php?title=Roanoke_Island&oldid=125874",
+            "next": "alanta-see",
+            "points": [
+                {
+                    "site": "raleigh",
+                    "x": 412,
+                    "y": 315,
+                    "labelX": 439,
+                    "labelY": 315,
+                    "width": 92,
+                    "direction": "Östlich des Militärdepots",
+                    "next": "raleigh",
+                    "marker": true
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Die Insel vor der Küste",
+                    "text": "Das frühere Dorf und die Station liegen rund sieben Kilometer auseinander. Der Ort der beiden Kolonien liegt nordwestlich von XL-339."
+                }
+            ],
+            "zoom": 8,
+            "scale": 1,
+            "distance": "50 km",
+            "origin": [
+                18040,
+                25470
+            ],
+            "labels": [
+                {
+                    "name": "NORTH CAROLINA",
+                    "x": 309,
+                    "y": 425,
+                    "kind": "state"
+                },
+                {
+                    "name": "Alanta-See",
+                    "x": 921,
+                    "y": 605,
+                    "kind": "water"
+                },
+                {
+                    "name": "Roanoke Island",
+                    "x": 952,
+                    "y": 249,
+                    "kind": "island"
+                }
+            ]
+        },
+        "appalachen": {
+            "group": "Ashville",
+            "name": "Appalachen",
+            "title": "Appalachen",
+            "category": "Bewaldete Hochzüge",
+            "description": "2550 überwucherten Stechbäume und Bleichen die Bergkette. Dazwischen liegt der Pass, den Halifax und seine Begleiter 2517 auf dem Weg von Godswill nach Waashton erreichten.",
+            "note": "HC 18",
+            "url": "https://de.maddraxikon.com/index.php?title=Appalachen&oldid=124482",
+            "next": "flusstal",
+            "points": [
+                {
+                    "site": "ashville",
+                    "x": 441,
+                    "y": 426,
+                    "labelX": 318,
+                    "labelY": 426,
+                    "width": 96,
+                    "direction": "Im bewaldeten Flusstal westlich des Passes",
+                    "next": "ashville",
+                    "marker": true
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Bleichen und Stechbäume",
+                    "text": "Die Bäume mit der weißen, abblätternden Rinde heißen Bleichen. Zwischen dem dichten Gestrüpp wachsen auch Stechbäume mit essbaren Kernen."
+                }
+            ],
+            "zoom": 9,
+            "scale": 1,
+            "distance": "25 km",
+            "origin": [
+                35039,
+                51226
+            ],
+            "labels": [
+                {
+                    "name": "Appalachen",
+                    "x": 566,
+                    "y": 275,
+                    "kind": "range"
+                },
+                {
+                    "name": "NORTH CAROLINA",
+                    "x": 690,
+                    "y": 524,
+                    "kind": "state"
+                }
+            ]
+        },
+        "flusstal": {
+            "group": "Ashville",
+            "name": "Flusstal",
+            "title": "Am Fluss",
+            "category": "Appalachen",
+            "description": "Ein Fluss zieht sich durch das Tal westlich der Ruinen. Seine Talsohle hebt sich deutlich von den bewaldeten Kämmen ab. In dieser Landschaft lebten 2517 Jäger, Steinmetze und Fellhändler.",
+            "note": "HC 18",
+            "url": "https://de.maddraxikon.com/index.php?title=Ashville_(North_Carolina)&oldid=125878",
+            "next": "talkessel",
+            "points": [
+                {
+                    "site": "ashville",
+                    "x": 597,
+                    "y": 383,
+                    "labelX": 474,
+                    "labelY": 383,
+                    "width": 96,
+                    "direction": "Im bewaldeten Flusstal westlich des Passes",
+                    "next": "ashville",
+                    "marker": true
+                },
+                {
+                    "site": "pass",
+                    "x": 802,
+                    "y": 360,
+                    "labelX": 829,
+                    "labelY": 360,
+                    "width": 65,
+                    "direction": "Östlich der Ruinen von Ashville",
+                    "next": "pass",
+                    "marker": true
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Zwischen Mauerresten",
+                    "text": "In den Ruinen lebten die Familien der Jäger, Steinmetze und Fellhändler. Für ihre Verteidigung nutzten sie Bögen und Speere."
+                }
+            ],
+            "zoom": 10,
+            "scale": 1,
+            "distance": "10 km",
+            "origin": [
+                70363,
+                102920
+            ],
+            "labels": [
+                {
+                    "name": "Appalachen",
+                    "x": 751,
+                    "y": 279,
+                    "kind": "range"
+                }
+            ]
+        },
+        "talkessel": {
+            "group": "Ashville",
+            "name": "Talkessel",
+            "title": "Der Talkessel",
+            "category": "Ashville",
+            "description": "Der Stadtort liegt östlich der Flussbiegung. An den Hängen ringsum steht Wald. Gestrüpp hat zwischen dem Schutt und den Resten der Mauern Fuß gefasst.",
+            "note": "HC 18",
+            "url": "https://de.maddraxikon.com/index.php?title=Ashville_(North_Carolina)&oldid=125878",
+            "next": "ashville",
+            "points": [
+                {
+                    "site": "ashville",
+                    "x": 568,
+                    "y": 400,
+                    "labelX": 445,
+                    "labelY": 400,
+                    "width": 96,
+                    "direction": "Im bewaldeten Flusstal westlich des Passes",
+                    "next": "ashville",
+                    "marker": true
+                },
+                {
+                    "site": "pass",
+                    "x": 977,
+                    "y": 353,
+                    "labelX": 1004,
+                    "labelY": 353,
+                    "width": 65,
+                    "direction": "Östlich der Ruinen von Ashville",
+                    "next": "pass",
+                    "marker": true
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Die Warnung",
+                    "text": "Späher meldeten 2517 rund 120 Verfolger. Die Bewohner und die Soldaten verschanzten sich im befestigten Gebäude im Zentrum."
+                }
+            ],
+            "zoom": 11,
+            "scale": 1,
+            "distance": "5 km",
+            "origin": [
+                141352,
+                206207
+            ],
+            "labels": [
+                {
+                    "name": "Appalachen",
+                    "x": 745,
+                    "y": 302,
+                    "kind": "range"
+                }
+            ]
+        },
+        "ashville": {
+            "group": "Ashville",
+            "name": "Ashville",
+            "title": "Ashville",
+            "category": "Ruinenort",
+            "description": "2517 suchten bis zu zweihundert Bewohner mit der Expedition Schutz im befestigten Capitol. Die Drakullen eroberten die Ruine. Vier Männer entkamen im Transporter in Richtung Pass.",
+            "note": "HC 18",
+            "url": "https://de.maddraxikon.com/index.php?title=Ashville_(North_Carolina)&oldid=125878",
+            "next": "capitol",
+            "points": [
+                {
+                    "site": "ashville",
+                    "x": 576,
+                    "y": 406,
+                    "labelX": 603,
+                    "labelY": 406,
+                    "width": 96,
+                    "direction": "Im bewaldeten Flusstal westlich des Passes",
+                    "next": "capitol",
+                    "marker": true
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Im Zentrum",
+                    "text": "Aus dem Wald heraus gelangte die Expedition in die Siedlung. Zwischen Mauerresten, Schutthalden und Gebüsch erhob sich das Capitol."
+                }
+            ],
+            "zoom": 12,
+            "scale": 1,
+            "distance": "2 km",
+            "origin": [
+                283264,
+                412807
+            ]
+        },
+        "capitol": {
+            "group": "Ashville",
+            "name": "2517 · Capitol",
+            "title": "Das Capitol",
+            "category": "Ashville",
+            "year": "2517",
+            "description": "Vor der Treppe bezogen Halifax, Rage, Luder und Brokowic im Transporter Stellung. Rage rettete Halifax das Leben und wurde dabei schwer verwundet. Niemand im Gebäude überlebte den Angriff.",
+            "note": "HC 18",
+            "url": "https://de.maddraxikon.com/index.php?title=Ashville_(North_Carolina)&oldid=125878",
+            "next": "ostweg",
+            "points": [
+                {
+                    "site": "capitol-1",
+                    "number": 1,
+                    "x": 377,
+                    "y": 229,
+                    "direction": "Unter der Kuppel über dem Portal",
+                    "next": "ostweg"
+                },
+                {
+                    "site": "capitol-2",
+                    "number": 2,
+                    "x": 512,
+                    "y": 276,
+                    "direction": "Über dem Portal rechts von der Glocke",
+                    "next": "ostweg"
+                },
+                {
+                    "site": "capitol-3",
+                    "number": 3,
+                    "x": 421,
+                    "y": 357,
+                    "direction": "In der Mitte der Fassade über der Treppe",
+                    "next": "ostweg"
+                },
+                {
+                    "site": "capitol-4",
+                    "number": 4,
+                    "x": 459,
+                    "y": 431,
+                    "direction": "Vor dem Portal am Fuß des Gebäudes",
+                    "next": "ostweg"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Glocke",
+                    "text": "Unter der Kuppel über dem Portal."
+                },
+                {
+                    "heading": "Balkon",
+                    "text": "Über dem Portal rechts von der Glocke."
+                },
+                {
+                    "heading": "Portal",
+                    "text": "In der Mitte der Fassade über der Treppe."
+                },
+                {
+                    "heading": "Vortreppe",
+                    "text": "Vor dem Portal am Fuß des Gebäudes."
+                }
+            ],
+            "drawing": {
+                "title": "Verteidigung des Capitols",
+                "width": 840,
+                "height": 503,
+                "hint": "Die Glocke unter der Kuppel gab der Ruine ihr markantes Profil. Wähle eine Nummer, um die Einzelheiten zu lesen."
+            },
+            "profile": true
+        },
+        "ostweg": {
+            "group": "Ashville",
+            "name": "Ostweg",
+            "title": "Östlich der Ruinen",
+            "category": "Appalachen",
+            "description": "Das Tal verengt sich auf dem Weg zum Kamm. Laut HC 18 fuhr der Truppentransporter etwa drei Stunden von Ashville bis kurz unterhalb des Passes.",
+            "note": "HC 18",
+            "url": "https://de.maddraxikon.com/index.php?title=Ashville_(North_Carolina)&oldid=125878",
+            "next": "pass",
+            "points": [
+                {
+                    "site": "ashville",
+                    "x": 331,
+                    "y": 407,
+                    "labelX": 208,
+                    "labelY": 407,
+                    "width": 96,
+                    "direction": "Im bewaldeten Flusstal westlich des Passes",
+                    "next": "ashville",
+                    "marker": true
+                },
+                {
+                    "site": "pass",
+                    "x": 740,
+                    "y": 360,
+                    "labelX": 767,
+                    "labelY": 360,
+                    "width": 65,
+                    "direction": "Östlich der Ruinen von Ashville",
+                    "next": "pass",
+                    "marker": true
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Die Überlebenden",
+                    "text": "Halifax, Rage, Marty Luder und Theodor Brokowic ließen die besetzte Ruine im Westen zurück."
+                }
+            ],
+            "zoom": 11,
+            "scale": 1,
+            "distance": "5 km",
+            "origin": [
+                141589,
+                206200
+            ]
+        },
+        "pass": {
+            "group": "Ashville",
+            "name": "Pass",
+            "title": "Der Pass",
+            "category": "Gebirgsübergang",
+            "description": "Auf dem Pass verschanzten sich die vier Geflüchteten mit dem Transporter. Rev’rend Rage hielt die nachrückenden Drakullen zuletzt allein auf. Er opferte sich, damit die drei anderen entkommen konnten.",
+            "note": "HC 18",
+            "url": "https://de.maddraxikon.com/index.php?title=Der_lange_Weg_nach_Waashton&oldid=123943",
+            "next": "ostweg",
+            "points": [
+                {
+                    "site": "pass",
+                    "x": 576,
+                    "y": 406,
+                    "labelX": 603,
+                    "labelY": 406,
+                    "width": 65,
+                    "direction": "Östlich der Ruinen von Ashville",
+                    "next": "ostweg",
+                    "marker": true
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Rages letztes Gefecht",
+                    "text": "Der verwundete Rev’rend weihte Luder und Brokowic zu Novizen, bevor er sich den Angreifern stellte."
+                }
+            ],
+            "zoom": 12,
+            "scale": 1,
+            "distance": "2 km",
+            "origin": [
+                284082,
+                412714
+            ]
+        },
+        "binnenland": {
+            "group": "Raleigh",
+            "name": "Binnenland",
+            "title": "Im Binnenland",
+            "category": "North Carolina",
+            "description": "Im flacheren Land östlich der Appalachen liegt Raleigh. Eine Spur aus Maesons Vergangenheit führt zu einem Militärdepot westlich der Stadt.",
+            "note": "MX 687",
+            "url": "https://de.maddraxikon.com/index.php?title=North_Carolina&oldid=125873",
+            "next": "umgebung",
+            "points": [
+                {
+                    "site": "raleigh",
+                    "x": 744,
+                    "y": 325,
+                    "labelX": 771,
+                    "labelY": 325,
+                    "width": 92,
+                    "direction": "Östlich des Militärdepots",
+                    "next": "raleigh",
+                    "marker": true
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Die Lage des Depots",
+                    "text": "Maesons Angriff galt einer Anlage im Westen von Raleigh. Der Name der Stadt ist in der Geschichte des Einsatzes überliefert."
+                }
+            ],
+            "zoom": 9,
+            "scale": 1,
+            "distance": "25 km",
+            "origin": [
+                36161,
+                51244
+            ],
+            "labels": [
+                {
+                    "name": "NORTH CAROLINA",
+                    "x": 368,
+                    "y": 443,
+                    "kind": "state"
+                }
+            ]
+        },
+        "umgebung": {
+            "group": "Raleigh",
+            "name": "Raleigh",
+            "title": "Raleigh",
+            "category": "Stadt und Umland",
+            "description": "Raleigh dient in der Geschichte von Maeson als Ortsangabe. Sein Ziel war ein Militärdepot westlich der Stadt. Dort übernahm er erstmals selbst die Leitung einer Mission für MAGMA.",
+            "note": "MX 687",
+            "url": "https://de.maddraxikon.com/index.php?title=North_Carolina&oldid=125873",
+            "next": "westlich-von-raleigh",
+            "points": [
+                {
+                    "site": "raleigh",
+                    "x": 672,
+                    "y": 424,
+                    "labelX": 699,
+                    "labelY": 424,
+                    "width": 92,
+                    "direction": "Östlich des Militärdepots",
+                    "next": "raleigh",
+                    "marker": true
+                },
+                {
+                    "site": "militaerdepot",
+                    "x": 509,
+                    "y": 406,
+                    "labelX": 332,
+                    "labelY": 406,
+                    "width": 150,
+                    "direction": "Westlich des Stadtorts Raleigh",
+                    "next": "militaerdepot",
+                    "marker": true
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Der Stadtort",
+                    "text": "Die beiden Zeichen führen zum Stadtort im Osten und zur Anlage im Westen."
+                }
+            ],
+            "zoom": 10,
+            "scale": 1,
+            "distance": "10 km",
+            "origin": [
+                73137,
+                102714
+            ]
+        },
+        "westlich-von-raleigh": {
+            "group": "Raleigh",
+            "name": "Westlich der Stadt",
+            "title": "Westlich der Stadt",
+            "category": "Raleigh",
+            "description": "Zwischen dem Stadtort und dem Depot liegen Waldstücke und kleine Gewässer. Ein Klick auf die beiden Zeichen öffnet den jeweiligen Ausschnitt.",
+            "note": "MX 687",
+            "url": "https://de.maddraxikon.com/index.php?title=North_Carolina&oldid=125873",
+            "next": "raleigh",
+            "points": [
+                {
+                    "site": "militaerdepot",
+                    "x": 413,
+                    "y": 389,
+                    "labelX": 236,
+                    "labelY": 389,
+                    "width": 150,
+                    "direction": "Westlich des Stadtorts Raleigh",
+                    "next": "militaerdepot",
+                    "marker": true
+                },
+                {
+                    "site": "raleigh",
+                    "x": 739,
+                    "y": 425,
+                    "labelX": 766,
+                    "labelY": 425,
+                    "width": 92,
+                    "direction": "Östlich des Militärdepots",
+                    "next": "raleigh",
+                    "marker": true
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Der Anschlag",
+                    "text": "Der Angriff auf das Depot gehörte zu den frühen Einsätzen von Maeson für MAGMA."
+                }
+            ],
+            "zoom": 11,
+            "scale": 1,
+            "distance": "5 km",
+            "origin": [
+                146880,
+                205852
+            ]
+        },
+        "raleigh": {
+            "group": "Raleigh",
+            "name": "Stadtort",
+            "title": "Raleigh",
+            "category": "Stadtort",
+            "description": "Das Maddraxikon führt Raleigh als Stadt in North Carolina. In MX 687 dient sie als Bezugspunkt für den Anschlag auf ein Militärdepot weiter westlich.",
+            "note": "MX 687",
+            "url": "https://de.maddraxikon.com/index.php?title=North_Carolina&oldid=125873",
+            "next": "militaerdepot",
+            "points": [
+                {
+                    "site": "raleigh",
+                    "x": 576,
+                    "y": 406,
+                    "labelX": 603,
+                    "labelY": 406,
+                    "width": 92,
+                    "direction": "Östlich des Militärdepots",
+                    "next": "militaerdepot",
+                    "marker": true
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Westlich der Stadt",
+                    "text": "Der Bericht über das Militärdepot lässt offen, wie viele Menschen hier 2556 lebten."
+                }
+            ],
+            "zoom": 12,
+            "scale": 1,
+            "distance": "2 km",
+            "origin": [
+                294662,
+                412147
+            ]
+        },
+        "militaerdepot": {
+            "group": "Raleigh",
+            "name": "Militärdepot",
+            "title": "Militärdepot",
+            "category": "Westlich von Raleigh",
+            "description": "Noch vor 2556 führte Maeson hier einen kleineren Anschlag aus. Es war seine erste eigene Mission für MAGMA. Über das Ausmaß des Schadens berichtet MX 687 nichts.",
+            "note": "MX 687",
+            "url": "https://de.maddraxikon.com/index.php?title=North_Carolina&oldid=125873",
+            "next": "westlich-von-raleigh",
+            "points": [
+                {
+                    "site": "militaerdepot",
+                    "x": 576,
+                    "y": 406,
+                    "labelX": 603,
+                    "labelY": 406,
+                    "width": 150,
+                    "direction": "Westlich des Stadtorts Raleigh",
+                    "next": "westlich-von-raleigh",
+                    "marker": true
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Maeson und MAGMA",
+                    "text": "Als Ausgangspunkt für die Lage des Depots dient der Stadtort Raleigh östlich der Anlage."
+                }
+            ],
+            "zoom": 12,
+            "scale": 1,
+            "distance": "2 km",
+            "origin": [
+                294009,
+                412076
+            ]
+        },
+        "alanta-see": {
+            "group": "Küste",
+            "name": "Alanta-See",
+            "title": "Alanta-See",
+            "category": "Küstengewässer",
+            "description": "Vor der Küste North Carolinas liegt Roanoke Island. Die Wasserflächen gehören zum Grundzugang. Die Insel mit der Forschungsstation und den Schauplätzen der alten Kolonie gehört zu North Carolina.",
+            "note": "MX 691",
+            "url": "https://de.maddraxikon.com/index.php?title=Alanta-See&oldid=124377",
+            "next": "lagune",
+            "points": [],
+            "more": [
+                {
+                    "heading": "Auf dem Landweg",
+                    "text": "Von Waashton aus gelangt man entlang der Küste nach Süden. Die Insel liegt vor der Küste North Carolinas."
+                }
+            ],
+            "zoom": 9,
+            "scale": 1,
+            "distance": "25 km",
+            "origin": [
+                37056,
+                51391
+            ],
+            "labels": [
+                {
+                    "name": "Alanta-See",
+                    "x": 790,
+                    "y": 551,
+                    "kind": "water"
+                },
+                {
+                    "name": "Roanoke Island",
+                    "x": 963,
+                    "y": 194,
+                    "kind": "island"
+                },
+                {
+                    "name": "Roanoke River",
+                    "x": 483,
+                    "y": 139,
+                    "kind": "water"
+                }
+            ]
+        },
+        "suedkueste": {
+            "group": "Küste",
+            "name": "Südküste",
+            "title": "Die Südküste",
+            "category": "Alanta-See",
+            "description": "Flache Niederungen gehen in verzweigte Meeresarme über. Die Karte folgt hier dem erhöhten Meeresspiegel. Die freie Alanta-See reicht bis zur sichtbaren Küstenlinie.",
+            "note": "MX 420",
+            "url": "https://de.maddraxikon.com/index.php?title=North_Carolina&oldid=125873",
+            "next": "muendung",
+            "points": [],
+            "more": [
+                {
+                    "heading": "Ein Sturm im August",
+                    "text": "Im August 2011 berichtete die Los Angeles Times auf der Titelseite von einem Sturm in North Carolina."
+                }
+            ],
+            "zoom": 10,
+            "scale": 1,
+            "distance": "10 km",
+            "origin": [
+                73917,
+                103828
+            ],
+            "labels": [
+                {
+                    "name": "Alanta-See",
+                    "x": 806,
+                    "y": 547,
+                    "kind": "water"
+                }
+            ]
+        },
+        "muendung": {
+            "group": "Küste",
+            "name": "Mündung",
+            "title": "Roanoke River",
+            "category": "Mündung",
+            "description": "Der Fluss aus Virginia erreicht die flache Küstenlandschaft westlich von Roanoke Island. Die gleichnamige Siedlung lag auf der Insel. Fort Clark und Armystan bleiben Virginia zugeordnet.",
+            "note": "MX 39",
+            "url": "https://de.maddraxikon.com/index.php?title=Roanoke_River&oldid=124961",
+            "next": "lagune",
+            "points": [],
+            "more": [
+                {
+                    "heading": "Fluss und Insel",
+                    "text": "Auf dem Fluss in Virginia waren Matt und Aruula 2517 mit Orvilles Floß unterwegs. Die Insel der verschwundenen Siedler liegt weiter östlich."
+                }
+            ],
+            "zoom": 12,
+            "scale": 1,
+            "distance": "2 km",
+            "origin": [
+                300297,
+                411559
+            ],
+            "labels": [
+                {
+                    "name": "Roanoke River",
+                    "x": 356,
+                    "y": 380,
+                    "kind": "water"
+                }
+            ]
+        },
+        "lagune": {
+            "group": "Küste",
+            "name": "Lagune",
+            "title": "Die Lagune",
+            "category": "Ostküste",
+            "description": "Zwischen der gegliederten Küste und den Resten der vorgelagerten Sandinseln liegt Roanoke Island. Im Norden lag die frühere Siedlung, weiter südöstlich steht XL-339.",
+            "note": "MX 691",
+            "url": "https://de.maddraxikon.com/index.php?title=Roanoke_Island&oldid=125874",
+            "next": "insel",
+            "points": [
+                {
+                    "site": "roanoke",
+                    "x": 715,
+                    "y": 327,
+                    "labelX": 587,
+                    "labelY": 327,
+                    "width": 101,
+                    "direction": "Im Norden der Insel, nordwestlich von XL-339",
+                    "next": "roanoke",
+                    "marker": true
+                },
+                {
+                    "site": "roanoke-research",
+                    "x": 750,
+                    "y": 371,
+                    "labelX": 777,
+                    "labelY": 371,
+                    "width": 82,
+                    "direction": "Südöstlich der ehemaligen Kolonie an der Küste",
+                    "next": "roanoke-research",
+                    "marker": true
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Zwischen Land und Meer",
+                    "text": "Der schmale Sund trennt die Insel vom Festland. Der Atlantik liegt jenseits der Sandinseln im Osten."
+                }
+            ],
+            "zoom": 10,
+            "scale": 1,
+            "distance": "10 km",
+            "origin": [
+                75227,
+                102669
+            ],
+            "labels": [
+                {
+                    "name": "Roanoke Island",
+                    "x": 746,
+                    "y": 453,
+                    "kind": "island"
+                },
+                {
+                    "name": "Alanta-See",
+                    "x": 865,
+                    "y": 590,
+                    "kind": "water"
+                }
+            ]
+        },
+        "kitty-hawk": {
+            "group": "Küste",
+            "name": "1903 · Kitty Hawk",
+            "title": "Kitty Hawk",
+            "category": "Historischer Küstenort",
+            "year": "1903",
+            "description": "Im Dezember 1903 gelang den Brüdern Wright in den Dünen bei Kitty Hawk der Flug mit dem Flyer. Dieser Rückblick zeigt die frühere Küste. Die Karte von 2556 lässt den historischen Flugort unmarkiert.",
+            "note": "MX 240",
+            "url": "https://de.maddraxikon.com/index.php?title=1903&oldid=125319",
+            "next": "lagune",
+            "points": [
+                {
+                    "site": "kitty-hawk",
+                    "x": 576,
+                    "y": 406,
+                    "labelX": 603,
+                    "labelY": 406,
+                    "width": 145,
+                    "direction": "In den Dünen an der früheren Küste",
+                    "next": "lagune",
+                    "marker": true
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Die Brüder Wright",
+                    "text": "Wilbur und Orville Wright brachten hier 1903 den Flyer in die Luft. Die Ansicht zeigt die Dünen an der früheren Küste."
+                }
+            ],
+            "zoom": 12,
+            "scale": 1,
+            "distance": "2 km",
+            "origin": [
+                303316,
+                411298
+            ],
+            "labels": [
+                {
+                    "name": "Alanta-See",
+                    "x": 910,
+                    "y": 361,
+                    "kind": "water"
+                }
+            ]
+        },
+        "meerenge": {
+            "group": "Küste",
+            "name": "Meerenge",
+            "title": "Die Meerenge",
+            "category": "Roanoke Island",
+            "description": "An der schmalsten Stelle liegen nur etwa drei Kilometer zwischen Festland und Insel. Das Wasser bleibt frei zugänglich. Die Inselorte öffnen sich mit North Carolina.",
+            "note": "MX 691",
+            "url": "https://de.maddraxikon.com/index.php?title=Roanoke_Island&oldid=125874",
+            "next": "insel",
+            "points": [
+                {
+                    "site": "roanoke",
+                    "x": 658,
+                    "y": 146,
+                    "labelX": 530,
+                    "labelY": 146,
+                    "width": 101,
+                    "direction": "Im Norden der Insel, nordwestlich von XL-339",
+                    "next": "roanoke",
+                    "marker": true
+                },
+                {
+                    "site": "roanoke-research",
+                    "x": 799,
+                    "y": 325,
+                    "labelX": 826,
+                    "labelY": 325,
+                    "width": 82,
+                    "direction": "Südöstlich der ehemaligen Kolonie an der Küste",
+                    "next": "roanoke-research",
+                    "marker": true
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Die Überfahrt",
+                    "text": "Matt und Aruula kamen mit dem Amphibienpanzer PROTO vom Festland zur Insel."
+                }
+            ],
+            "zoom": 12,
+            "scale": 1,
+            "distance": "2 km",
+            "origin": [
+                303109,
+                411837
+            ],
+            "labels": [
+                {
+                    "name": "Roanoke Island",
+                    "x": 773,
+                    "y": 451,
+                    "kind": "island"
+                }
+            ]
+        },
+        "insel": {
+            "group": "Roanoke",
+            "name": "Insel",
+            "title": "Roanoke Island",
+            "category": "Insel",
+            "description": "Am bewaldeten Nordufer verschwanden die ersten beiden Kolonien. Weiter südöstlich untersuchten zehn Wissenschaftler in der Station XL-339 den Nachthimmel. 2556 verstummte ihr Funkgerät.",
+            "note": "MX 691",
+            "url": "https://de.maddraxikon.com/index.php?title=Roanoke_Island&oldid=125874",
+            "next": "roanoke",
+            "points": [
+                {
+                    "site": "roanoke",
+                    "x": 577,
+                    "y": 313,
+                    "labelX": 449,
+                    "labelY": 313,
+                    "width": 101,
+                    "direction": "Im Norden der Insel, nordwestlich von XL-339",
+                    "next": "roanoke",
+                    "marker": true
+                },
+                {
+                    "site": "roanoke-research",
+                    "x": 647,
+                    "y": 403,
+                    "labelX": 674,
+                    "labelY": 403,
+                    "width": 82,
+                    "direction": "Südöstlich der ehemaligen Kolonie an der Küste",
+                    "next": "roanoke-research",
+                    "marker": true
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Die beiden Kolonien",
+                    "text": "Im 16. Jahrhundert entstanden hier zwei Siedlungen am selben Ort. Die erste verschwand, die zweite brannte nieder."
+                }
+            ],
+            "zoom": 11,
+            "scale": 1,
+            "distance": "5 km",
+            "origin": [
+                151307,
+                205678
+            ],
+            "labels": [
+                {
+                    "name": "Roanoke Island",
+                    "x": 694,
+                    "y": 519,
+                    "kind": "island"
+                },
+                {
+                    "name": "Alanta-See",
+                    "x": 826,
+                    "y": 314,
+                    "kind": "water"
+                }
+            ]
+        },
+        "roanoke": {
+            "group": "Roanoke",
+            "name": "Nordufer",
+            "title": "Roanoke",
+            "category": "Früherer Ort",
+            "description": "Hier lagen nacheinander zwei Siedlungen. 1588 brannte die zweite nieder. Nur wenige hundert Schritte trennten ihre Häuser von der Klippe, an der Ton’tral 2556 das Ritual von Croatoan wiederholen wollte.",
+            "note": "MX 691",
+            "url": "https://de.maddraxikon.com/index.php?title=Roanoke&oldid=125875",
+            "next": "klippe",
+            "points": [
+                {
+                    "site": "roanoke",
+                    "x": 576,
+                    "y": 406,
+                    "labelX": 448,
+                    "labelY": 406,
+                    "width": 101,
+                    "direction": "Im Norden der Insel, nordwestlich von XL-339",
+                    "next": "klippe",
+                    "marker": true
+                },
+                {
+                    "site": "roanoke-research",
+                    "x": 717,
+                    "y": 585,
+                    "labelX": 744,
+                    "labelY": 585,
+                    "width": 82,
+                    "direction": "Südöstlich der ehemaligen Kolonie an der Küste",
+                    "next": "roanoke-research",
+                    "marker": true
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Am Rand des Dorfes",
+                    "text": "Ein Wald umgab die Siedlung. Vom Gasthaus aus konnte man das Ufer sehen. Nur einige hundert Schritte weiter stand der Altarstein."
+                }
+            ],
+            "zoom": 12,
+            "scale": 1,
+            "distance": "2 km",
+            "origin": [
+                303191,
+                411577
+            ],
+            "labels": [
+                {
+                    "name": "Roanoke Island",
+                    "x": 715,
+                    "y": 674,
+                    "kind": "island"
+                }
+            ]
+        },
+        "klippe": {
+            "group": "Roanoke",
+            "name": "Klippe und Höhle",
+            "title": "Die Klippe",
+            "category": "Roanoke Island",
+            "description": "Ein bemooster Stein und ein abgestorbener Baum mit der Inschrift Croatoan stehen am Rand der Klippe. Unterhalb fanden Matt und Aruula fünf Vermisste. Die Mar’osianer nahmen auch sie gefangen.",
+            "note": "MX 691",
+            "url": "https://de.maddraxikon.com/index.php?title=Roanoke_Island&oldid=125874",
+            "next": "strand",
+            "points": [
+                {
+                    "site": "klippe-1",
+                    "number": 1,
+                    "x": 496,
+                    "y": 138,
+                    "direction": "Auf der Klippe links vom Baum",
+                    "next": "strand"
+                },
+                {
+                    "site": "klippe-2",
+                    "number": 2,
+                    "x": 682,
+                    "y": 115,
+                    "direction": "An der Abbruchkante rechts vom Stein",
+                    "next": "strand"
+                },
+                {
+                    "site": "klippe-3",
+                    "number": 3,
+                    "x": 662,
+                    "y": 413,
+                    "direction": "Unter Wasser am Fuß der Felswand",
+                    "next": "strand"
+                },
+                {
+                    "site": "klippe-4",
+                    "number": 4,
+                    "x": 418,
+                    "y": 324,
+                    "direction": "Links vom Tunnel unter dem Altarstein",
+                    "next": "strand"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Altarstein",
+                    "text": "Auf der Klippe links vom Baum."
+                },
+                {
+                    "heading": "Toter Baum",
+                    "text": "An der Abbruchkante rechts vom Stein."
+                },
+                {
+                    "heading": "Tunnel",
+                    "text": "Unter Wasser am Fuß der Felswand."
+                },
+                {
+                    "heading": "Höhle",
+                    "text": "Links vom Tunnel unter dem Altarstein."
+                }
+            ],
+            "drawing": {
+                "title": "Über und unter der Wasserlinie",
+                "width": 1080,
+                "height": 535,
+                "hint": "Wähle die Nummern für den Weg vom Meer durch den Tunnel in die Höhle und zum Ritualplatz darüber."
+            },
+            "profile": true
+        },
+        "strand": {
+            "group": "Roanoke",
+            "name": "1587 · Küste",
+            "title": "Am Strand",
+            "category": "Roanoke",
+            "year": "1587",
+            "description": "1587 starben Helen und Geoffrey am Strand. James Berringer fand Spuren, die ins Wasser führten. Er wachte am Ufer und verhängte eine Sperrstunde. 1588 teilte er junge Männer zur Nachtwache ein.",
+            "note": "MX 691",
+            "url": "https://de.maddraxikon.com/index.php?title=Roanoke&oldid=125875",
+            "next": "dorf",
+            "points": [
+                {
+                    "site": "kolonie",
+                    "x": 576,
+                    "y": 406,
+                    "labelX": 448,
+                    "labelY": 406,
+                    "width": 101,
+                    "direction": "Am Strand der zweiten Kolonie",
+                    "next": "dorf",
+                    "marker": true
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Eine Wache am Ufer",
+                    "text": "Berringer fand Spuren, die zum Meer führten. Seine Suche im Wald brachte keine Erklärung für den Tod seiner Tochter Helen und Geoffreys."
+                }
+            ],
+            "zoom": 12,
+            "scale": 1,
+            "distance": "2 km",
+            "origin": [
+                303191,
+                411577
+            ],
+            "labels": [
+                {
+                    "name": "Roanoke Island",
+                    "x": 702,
+                    "y": 676,
+                    "kind": "island"
+                }
+            ]
+        },
+        "dorf": {
+            "group": "Roanoke",
+            "name": "1588 · Dorf",
+            "title": "Die Siedlung",
+            "category": "Vor dem Brand",
+            "year": "1588",
+            "description": "Um den Dorfplatz lagen das Schulhaus, die Kirche und das Gasthaus. 1588 kamen die Angreifer vom Meer her. Sie setzten das Dorf in Brand und trieben die Überlebenden zur Klippe.",
+            "note": "MX 691",
+            "url": "https://de.maddraxikon.com/index.php?title=Roanoke&oldid=125875",
+            "next": "gasthaus",
+            "points": [
+                {
+                    "site": "dorf-1",
+                    "number": 1,
+                    "x": 540,
+                    "y": 177,
+                    "direction": "Zwischen Dorfplatz und Strand",
+                    "next": "gasthaus"
+                },
+                {
+                    "site": "dorf-2",
+                    "number": 2,
+                    "x": 540,
+                    "y": 304,
+                    "direction": "In der Dorfmitte südlich des Gasthauses",
+                    "next": "gasthaus"
+                },
+                {
+                    "site": "dorf-3",
+                    "number": 3,
+                    "x": 378,
+                    "y": 288,
+                    "direction": "Links vom Platz",
+                    "next": "gasthaus"
+                },
+                {
+                    "site": "dorf-4",
+                    "number": 4,
+                    "x": 727,
+                    "y": 294,
+                    "direction": "Rechts vom Platz, gegenüber der Kirche",
+                    "next": "gasthaus"
+                },
+                {
+                    "site": "dorf-5",
+                    "number": 5,
+                    "x": 362,
+                    "y": 475,
+                    "direction": "Am unteren Dorfrand links der Scheune",
+                    "next": "gasthaus"
+                },
+                {
+                    "site": "dorf-6",
+                    "number": 6,
+                    "x": 812,
+                    "y": 398,
+                    "direction": "Rechts unten neben der alten Eiche",
+                    "next": "gasthaus"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Gasthaus",
+                    "text": "Zwischen Dorfplatz und Strand."
+                },
+                {
+                    "heading": "Dorfplatz",
+                    "text": "In der Dorfmitte südlich des Gasthauses."
+                },
+                {
+                    "heading": "Kirche",
+                    "text": "Links vom Platz."
+                },
+                {
+                    "heading": "Schule",
+                    "text": "Rechts vom Platz, gegenüber der Kirche."
+                },
+                {
+                    "heading": "Hof",
+                    "text": "Am unteren Dorfrand links der Scheune."
+                },
+                {
+                    "heading": "Scheune",
+                    "text": "Rechts unten neben der alten Eiche."
+                }
+            ],
+            "drawing": {
+                "title": "Das Dorf vor dem Brand",
+                "width": 1080,
+                "height": 535,
+                "hint": "Wähle einen Ort. Die Gebäude am Dorfplatz und die Lage des Hofes sind schematisch angeordnet."
+            },
+            "profile": true
+        },
+        "gasthaus": {
+            "group": "Roanoke",
+            "name": "1588 · Gasthaus",
+            "title": "The Olde King’s Lament",
+            "category": "Gasthaus",
+            "year": "1588",
+            "description": "Molly Ashton führte das einzige Gasthaus der Siedlung. Von der Tür sah sie das Meer, vom Fenster aus den Dorfplatz. Als sie 1588 Berringer am Ufer aufsuchte, stiegen die Angreifer aus dem Wasser.",
+            "note": "MX 691",
+            "url": "https://de.maddraxikon.com/index.php?title=The_Olde_King%27s_Lament&oldid=125877",
+            "next": "roanoke-research",
+            "points": [
+                {
+                    "site": "gasthaus-1",
+                    "number": 1,
+                    "x": 408,
+                    "y": 94,
+                    "direction": "An der oberen Wand zum Ufer",
+                    "next": "roanoke-research"
+                },
+                {
+                    "site": "gasthaus-2",
+                    "number": 2,
+                    "x": 227,
+                    "y": 221,
+                    "direction": "Links beim Eintritt in der Zeichnung",
+                    "next": "roanoke-research"
+                },
+                {
+                    "site": "gasthaus-3",
+                    "number": 3,
+                    "x": 566,
+                    "y": 171,
+                    "direction": "An der rechten Seite des Raums",
+                    "next": "roanoke-research"
+                },
+                {
+                    "site": "gasthaus-4",
+                    "number": 4,
+                    "x": 406,
+                    "y": 389,
+                    "direction": "Gegenüber der Tür zum Dorfplatz",
+                    "next": "roanoke-research"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Tür",
+                    "text": "An der oberen Wand zum Ufer."
+                },
+                {
+                    "heading": "Tresen",
+                    "text": "Links beim Eintritt in der Zeichnung."
+                },
+                {
+                    "heading": "Ecktische",
+                    "text": "An der rechten Seite des Raums."
+                },
+                {
+                    "heading": "Fenster",
+                    "text": "Gegenüber der Tür zum Dorfplatz."
+                }
+            ],
+            "drawing": {
+                "title": "The Olde King’s Lament",
+                "width": 810,
+                "height": 492,
+                "hint": "Der Schankraum verbindet den Dorfplatz mit dem Meeresufer. Wähle eine Nummer, um die Blickrichtungen zu prüfen."
+            },
+            "profile": true
+        },
+        "roanoke-research": {
+            "group": "XL-339",
+            "name": "Roanoke Research",
+            "title": "Roanoke Research",
+            "category": "XL-339",
+            "description": "Eine schmale unbefestigte Straße führt durch Gestrüpp und lichten Wald zur Forschungsstation der WCA. Hier brach der Kontakt nach Waashton mitten in einer Nachricht über ein Himmelsereignis ab.",
+            "note": "MX 691",
+            "url": "https://de.maddraxikon.com/index.php?title=XL-339&oldid=125876",
+            "next": "station",
+            "points": [
+                {
+                    "site": "roanoke",
+                    "x": 435,
+                    "y": 227,
+                    "labelX": 307,
+                    "labelY": 227,
+                    "width": 101,
+                    "direction": "Im Norden der Insel, nordwestlich von XL-339",
+                    "next": "roanoke",
+                    "marker": true
+                },
+                {
+                    "site": "roanoke-research",
+                    "x": 576,
+                    "y": 406,
+                    "labelX": 603,
+                    "labelY": 406,
+                    "width": 82,
+                    "direction": "Südöstlich der ehemaligen Kolonie an der Küste",
+                    "next": "station",
+                    "marker": true
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Der letzte Funkspruch",
+                    "text": "Rund dreißig Stunden nach dem Abbruch des Funkkontakts schickte General Aran Kormak Matt und Aruula zur Station."
+                }
+            ],
+            "zoom": 12,
+            "scale": 1,
+            "distance": "2 km",
+            "origin": [
+                303332,
+                411756
+            ],
+            "labels": [
+                {
+                    "name": "Roanoke Island",
+                    "x": 543,
+                    "y": 605,
+                    "kind": "island"
+                }
+            ]
+        },
+        "station": {
+            "group": "XL-339",
+            "name": "Stationsgelände",
+            "title": "XL-339",
+            "category": "Forschungsstation",
+            "description": "Zwei schmale Gebäude schließen aneinander an. Am Ende des zweiten erhebt sich die Kuppel. Das Team unter Maxell Childs untersuchte hier die Gestirne. Nach dem Angriff war die Anlage verwüstet.",
+            "note": "MX 691",
+            "url": "https://de.maddraxikon.com/index.php?title=XL-339&oldid=125876",
+            "next": "raumplan",
+            "points": [
+                {
+                    "site": "station-1",
+                    "number": 1,
+                    "x": 163,
+                    "y": 355,
+                    "direction": "Links unten durch den Wald zum ersten Bau",
+                    "next": "raumplan"
+                },
+                {
+                    "site": "station-2",
+                    "number": 2,
+                    "x": 334,
+                    "y": 240,
+                    "direction": "Am Ende der Zufahrt",
+                    "next": "raumplan"
+                },
+                {
+                    "site": "station-3",
+                    "number": 3,
+                    "x": 536,
+                    "y": 265,
+                    "direction": "Vom Knick des Gebäudes zur Kuppel",
+                    "next": "raumplan"
+                },
+                {
+                    "site": "station-4",
+                    "number": 4,
+                    "x": 650,
+                    "y": 146,
+                    "direction": "Am Ende des zweiten Gebäudes beim Ufer",
+                    "next": "raumplan"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Zufahrt",
+                    "text": "Links unten durch den Wald zum ersten Bau."
+                },
+                {
+                    "heading": "Erster Bau",
+                    "text": "Am Ende der Zufahrt."
+                },
+                {
+                    "heading": "Zweiter Bau",
+                    "text": "Vom Knick des Gebäudes zur Kuppel."
+                },
+                {
+                    "heading": "Kuppel",
+                    "text": "Am Ende des zweiten Gebäudes beim Ufer."
+                }
+            ],
+            "drawing": {
+                "title": "Roanoke Research",
+                "width": 880,
+                "height": 495,
+                "hint": "Wähle eine Nummer für den Zugang durch den Wald, die beiden schmalen Gebäude und die Kuppel."
+            },
+            "profile": true
+        },
+        "raumplan": {
+            "group": "XL-339",
+            "name": "Raumplan",
+            "title": "Die Station",
+            "category": "Raumfolge",
+            "description": "Lange Korridore erschließen Büros, Konferenzraum, Labore und Unterkünfte. Die Fenster der Messe gehen zum Meer. Die zweiflügelige Tür des Hauptlabors war durch einen Zahlencode gesichert.",
+            "note": "MX 691",
+            "url": "https://de.maddraxikon.com/index.php?title=XL-339&oldid=125876",
+            "next": "hauptlabor",
+            "points": [
+                {
+                    "site": "raumplan-1",
+                    "number": 1,
+                    "x": 96,
+                    "y": 125,
+                    "direction": "Im ersten Bau links oberhalb des Korridors",
+                    "next": "hauptlabor"
+                },
+                {
+                    "site": "raumplan-2",
+                    "number": 2,
+                    "x": 354,
+                    "y": 125,
+                    "direction": "Rechts neben den Büros im ersten Gebäude",
+                    "next": "hauptlabor"
+                },
+                {
+                    "site": "raumplan-3",
+                    "number": 3,
+                    "x": 96,
+                    "y": 352,
+                    "direction": "Gegenüber den Büros unterhalb des Flurs",
+                    "next": "hauptlabor"
+                },
+                {
+                    "site": "raumplan-4",
+                    "number": 4,
+                    "x": 638,
+                    "y": 125,
+                    "direction": "Im zweiten Gebäude oberhalb des Flurs",
+                    "next": "hauptlabor"
+                },
+                {
+                    "site": "raumplan-5",
+                    "number": 5,
+                    "x": 638,
+                    "y": 352,
+                    "direction": "Gegenüber den Laboren auf der Wasserseite",
+                    "next": "hauptlabor"
+                },
+                {
+                    "site": "raumplan-6",
+                    "number": 6,
+                    "x": 925,
+                    "y": 203,
+                    "direction": "Am Ende des Flurs rechts vom zweiten Gebäude",
+                    "next": "hauptlabor"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Büros",
+                    "text": "Im ersten Bau links oberhalb des Korridors."
+                },
+                {
+                    "heading": "Konferenz",
+                    "text": "Rechts neben den Büros im ersten Gebäude."
+                },
+                {
+                    "heading": "Unterkünfte",
+                    "text": "Gegenüber den Büros unterhalb des Flurs."
+                },
+                {
+                    "heading": "Labore",
+                    "text": "Im zweiten Gebäude oberhalb des Flurs."
+                },
+                {
+                    "heading": "Messe",
+                    "text": "Gegenüber den Laboren auf der Wasserseite."
+                },
+                {
+                    "heading": "Kuppel",
+                    "text": "Am Ende des Flurs rechts vom zweiten Gebäude."
+                }
+            ],
+            "drawing": {
+                "title": "Die beiden Stationsgebäude",
+                "width": 1080,
+                "height": 535,
+                "hint": "Die Räume sind anhand der Beschreibung gruppiert. Die Nummern führen zu den Angaben aus MX 691."
+            },
+            "profile": true,
+            "labels": [
+                {
+                    "name": "01    /    ERSTES GEBÄUDE",
+                    "x": 318,
+                    "y": 40,
+                    "kind": "wing",
+                    "size": 15
+                },
+                {
+                    "name": "02    /    ZWEITES GEBÄUDE",
+                    "x": 795,
+                    "y": 40,
+                    "kind": "wing",
+                    "size": 15
+                },
+                {
+                    "name": "Büros",
+                    "x": 180.5,
+                    "y": 161,
+                    "kind": "room",
+                    "size": 22
+                },
+                {
+                    "name": "Konferenzraum",
+                    "x": 442.5,
+                    "y": 161,
+                    "kind": "room",
+                    "size": 21
+                },
+                {
+                    "name": "Unterkünfte",
+                    "x": 307.5,
+                    "y": 360,
+                    "kind": "room",
+                    "size": 22
+                },
+                {
+                    "name": "Labore",
+                    "x": 710,
+                    "y": 161,
+                    "kind": "room",
+                    "size": 22
+                },
+                {
+                    "name": "Messe",
+                    "x": 714,
+                    "y": 360,
+                    "kind": "room",
+                    "size": 22
+                },
+                {
+                    "name": "Kuppel",
+                    "x": 935,
+                    "y": 254,
+                    "kind": "room",
+                    "size": 20
+                },
+                {
+                    "name": "K O R R I D O R",
+                    "x": 315,
+                    "y": 259,
+                    "kind": "hall",
+                    "size": 14
+                },
+                {
+                    "name": "K O R R I D O R",
+                    "x": 708,
+                    "y": 259,
+                    "kind": "hall",
+                    "size": 14
+                },
+                {
+                    "name": "Arbeitsräume",
+                    "x": 86,
+                    "y": 484,
+                    "kind": "key",
+                    "size": 17
+                },
+                {
+                    "name": "Erschließung",
+                    "x": 326,
+                    "y": 484,
+                    "kind": "key",
+                    "size": 17
+                },
+                {
+                    "name": "Glas und Fenster",
+                    "x": 578,
+                    "y": 484,
+                    "kind": "key",
+                    "size": 17
+                },
+                {
+                    "name": "Laborbereich",
+                    "x": 866,
+                    "y": 484,
+                    "kind": "key",
+                    "size": 17
+                }
+            ]
+        },
+        "hauptlabor": {
+            "group": "XL-339",
+            "name": "Hauptlabor und Messe",
+            "title": "Im Hauptlabor",
+            "category": "XL-339",
+            "description": "Im verwüsteten Labor fanden Matt und Aruula den Schriftzug Croatoan. Dr. Richard Biggs hatte als Einziger in der Station überlebt. Seine Erinnerungen führten die beiden zur Suche im Meer.",
+            "note": "MX 691",
+            "url": "https://de.maddraxikon.com/index.php?title=XL-339&oldid=125876",
+            "next": "klippe",
+            "points": [
+                {
+                    "site": "hauptlabor-1",
+                    "number": 1,
+                    "x": 100,
+                    "y": 92,
+                    "direction": "Links der Messe über dem Korridor",
+                    "next": "klippe"
+                },
+                {
+                    "site": "hauptlabor-2",
+                    "number": 2,
+                    "x": 247,
+                    "y": 196,
+                    "direction": "Im Hauptlabor gegenüber der Doppeltür",
+                    "next": "klippe"
+                },
+                {
+                    "site": "hauptlabor-3",
+                    "number": 3,
+                    "x": 290,
+                    "y": 334,
+                    "direction": "Zwischen Korridor und Hauptlabor",
+                    "next": "klippe"
+                },
+                {
+                    "site": "hauptlabor-4",
+                    "number": 4,
+                    "x": 685,
+                    "y": 92,
+                    "direction": "Rechts des Labors mit den Fenstern zum Meer",
+                    "next": "klippe"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Hauptlabor",
+                    "text": "Links der Messe über dem Korridor."
+                },
+                {
+                    "heading": "Inschrift",
+                    "text": "Im Hauptlabor gegenüber der Doppeltür."
+                },
+                {
+                    "heading": "Doppeltür",
+                    "text": "Zwischen Korridor und Hauptlabor."
+                },
+                {
+                    "heading": "Messe",
+                    "text": "Rechts des Labors mit den Fenstern zum Meer."
+                }
+            ],
+            "drawing": {
+                "title": "Hauptlabor und Messe",
+                "width": 1080,
+                "height": 535,
+                "hint": "Wähle die Fundstelle, die Sicherung der Labortür oder die Blickachse der Messe zum Meer."
+            },
+            "profile": true,
+            "labels": [
+                {
+                    "name": "CROATOAN",
+                    "x": 348.5,
+                    "y": 184,
+                    "kind": "sign",
+                    "size": 20
+                },
+                {
+                    "name": "Hauptlabor",
+                    "x": 289,
+                    "y": 98,
+                    "kind": "room",
+                    "size": 28
+                },
+                {
+                    "name": "Messe",
+                    "x": 793.5,
+                    "y": 133,
+                    "kind": "room",
+                    "size": 28
+                },
+                {
+                    "name": "• • • •",
+                    "x": 412.5,
+                    "y": 317,
+                    "kind": "code",
+                    "size": 19
+                },
+                {
+                    "name": "KORRIDOR",
+                    "x": 505,
+                    "y": 369,
+                    "kind": "hall",
+                    "size": 17
+                },
+                {
+                    "name": "ALANTA-SEE",
+                    "x": 991,
+                    "y": 197.5,
+                    "kind": "sea",
+                    "size": 16
+                },
+                {
+                    "name": "Blick zum Meer   →",
+                    "x": 817,
+                    "y": 223,
+                    "kind": "view",
+                    "size": 17
+                },
+                {
+                    "name": "Hauptlabor",
+                    "x": 86,
+                    "y": 484,
+                    "kind": "key",
+                    "size": 17
+                },
+                {
+                    "name": "Fundstelle",
+                    "x": 312,
+                    "y": 484,
+                    "kind": "key",
+                    "size": 17
+                },
+                {
+                    "name": "Zugang",
+                    "x": 570,
+                    "y": 484,
+                    "kind": "key",
+                    "size": 17
+                },
+                {
+                    "name": "Messe mit Fenstern",
+                    "x": 803,
+                    "y": 484,
+                    "kind": "key",
+                    "size": 17
+                }
+            ]
+        }
+    },
+    "sites": {
+        "ashville": {
+            "name": "Ashville",
+            "kind": "ruin",
+            "title": "Ashville",
+            "category": "Ruinenort",
+            "description": "2517 suchten bis zu zweihundert Bewohner mit der Expedition Schutz im befestigten Capitol. Die Drakullen eroberten die Ruine. Vier Männer entkamen im Transporter in Richtung Pass.",
+            "note": "HC 18",
+            "url": "https://de.maddraxikon.com/index.php?title=Ashville_(North_Carolina)&oldid=125878"
+        },
+        "raleigh": {
+            "name": "Raleigh",
+            "kind": "town",
+            "title": "Raleigh",
+            "category": "Stadtort",
+            "description": "Das Maddraxikon führt Raleigh als Stadt in North Carolina. In MX 687 dient sie als Bezugspunkt für den Anschlag auf ein Militärdepot weiter westlich.",
+            "note": "MX 687",
+            "url": "https://de.maddraxikon.com/index.php?title=North_Carolina&oldid=125873"
+        },
+        "pass": {
+            "name": "Pass",
+            "kind": "facility",
+            "title": "Pass",
+            "category": "Gebirgsübergang",
+            "description": "Auf dem Pass verschanzten sich die vier Geflüchteten mit dem Transporter. Rev’rend Rage hielt die nachrückenden Drakullen zuletzt allein auf. Er opferte sich, damit die drei anderen entkommen konnten.",
+            "note": "HC 18",
+            "url": "https://de.maddraxikon.com/index.php?title=Der_lange_Weg_nach_Waashton&oldid=123943"
+        },
+        "capitol-1": {
+            "title": "Glocke",
+            "category": "Verteidigung des Capitols",
+            "description": "Unter dem Kuppeldach hing eine Glocke. Die Soldaten der WCA verglichen die Ruine mit Bildern eines Capitols.",
+            "note": "HC 18",
+            "url": "https://de.maddraxikon.com/index.php?title=Ashville_(North_Carolina)&oldid=125878"
+        },
+        "capitol-2": {
+            "title": "Balkon",
+            "category": "Verteidigung des Capitols",
+            "description": "Über dem Zugang wuchs dichtes Gestrüpp auf dem Balkon. Zwischen den Mauern im Ort lagen Schutthalden.",
+            "note": "HC 18",
+            "url": "https://de.maddraxikon.com/index.php?title=Ashville_(North_Carolina)&oldid=125878"
+        },
+        "capitol-3": {
+            "title": "Portal",
+            "category": "Verteidigung des Capitols",
+            "description": "Der befestigte Eingang bot den Bewohnern und den Soldaten zunächst Schutz. Die Drakullen drangen ins Gebäude ein.",
+            "note": "HC 18",
+            "url": "https://de.maddraxikon.com/index.php?title=Ashville_(North_Carolina)&oldid=125878"
+        },
+        "capitol-4": {
+            "title": "Vortreppe",
+            "category": "Verteidigung des Capitols",
+            "description": "Hier draußen hielten vier Männer im Transporter Stellung. Neben der Treppe starb Sergeant Victor Lewis.",
+            "note": "HC 18",
+            "url": "https://de.maddraxikon.com/index.php?title=Ashville_(North_Carolina)&oldid=125878"
+        },
+        "militaerdepot": {
+            "name": "Militärdepot",
+            "kind": "facility",
+            "title": "Militärdepot",
+            "category": "Westlich von Raleigh",
+            "description": "Noch vor 2556 führte Maeson hier einen kleineren Anschlag aus. Es war seine erste eigene Mission für MAGMA. Über das Ausmaß des Schadens berichtet MX 687 nichts.",
+            "note": "MX 687",
+            "url": "https://de.maddraxikon.com/index.php?title=North_Carolina&oldid=125873"
+        },
+        "roanoke": {
+            "name": "Roanoke",
+            "kind": "old",
+            "title": "Roanoke",
+            "category": "Früherer Ort",
+            "description": "Hier lagen nacheinander zwei Siedlungen. 1588 brannte die zweite nieder. Nur wenige hundert Schritte trennten ihre Häuser von der Klippe, an der Ton’tral 2556 das Ritual von Croatoan wiederholen wollte.",
+            "note": "MX 691",
+            "url": "https://de.maddraxikon.com/index.php?title=Roanoke&oldid=125875"
+        },
+        "roanoke-research": {
+            "name": "XL-339",
+            "kind": "facility",
+            "title": "XL-339",
+            "category": "XL-339",
+            "description": "Eine schmale unbefestigte Straße führt durch Gestrüpp und lichten Wald zur Forschungsstation der WCA. Hier brach der Kontakt nach Waashton mitten in einer Nachricht über ein Himmelsereignis ab.",
+            "note": "MX 691",
+            "url": "https://de.maddraxikon.com/index.php?title=XL-339&oldid=125876"
+        },
+        "kitty-hawk": {
+            "name": "Kitty Hawk",
+            "kind": "old",
+            "title": "Kitty Hawk",
+            "category": "Historischer Küstenort",
+            "description": "Im Dezember 1903 gelang den Brüdern Wright in den Dünen bei Kitty Hawk der Flug mit dem Flyer. Dieser Rückblick zeigt die frühere Küste. Die Karte von 2556 lässt den historischen Flugort unmarkiert.",
+            "note": "MX 240",
+            "url": "https://de.maddraxikon.com/index.php?title=1903&oldid=125319"
+        },
+        "klippe-1": {
+            "title": "Altarstein",
+            "category": "Über und unter der Wasserlinie",
+            "description": "Der bemooste Stein ist etwa hüfthoch. Hier wiederholte Ton’tral das Ritual von 1588. Carrol Wochenske kam dabei ums Leben.",
+            "note": "MX 691",
+            "url": "https://de.maddraxikon.com/index.php?title=Roanoke_Island&oldid=125874"
+        },
+        "klippe-2": {
+            "title": "Toter Baum",
+            "category": "Über und unter der Wasserlinie",
+            "description": "In den Stamm an der Klippenkante wurde das Wort Croatoan geritzt. Richard Biggs kam den Gefangenen auf der Klippe zu Hilfe.",
+            "note": "MX 691",
+            "url": "https://de.maddraxikon.com/index.php?title=Roanoke_Island&oldid=125874"
+        },
+        "klippe-3": {
+            "title": "Tunnel",
+            "category": "Über und unter der Wasserlinie",
+            "description": "Der Einstieg liegt unter dem Meeresspiegel. Eine Öffnung von knapp einem Meter Breite führt durch den kurzen Tunnel in die Felswand.",
+            "note": "MX 691",
+            "url": "https://de.maddraxikon.com/index.php?title=Roanoke_Island&oldid=125874"
+        },
+        "klippe-4": {
+            "title": "Höhle",
+            "category": "Über und unter der Wasserlinie",
+            "description": "In der Höhle gibt es Atemluft. Leuchtende Adern im Fels spenden Licht. Von den fünf hierher Verschleppten überlebten vier.",
+            "note": "MX 691",
+            "url": "https://de.maddraxikon.com/index.php?title=Roanoke_Island&oldid=125874"
+        },
+        "kolonie": {
+            "name": "Roanoke",
+            "kind": "town",
+            "title": "Roanoke",
+            "category": "Roanoke",
+            "description": "1587 starben Helen und Geoffrey am Strand. James Berringer fand Spuren, die ins Wasser führten. Er wachte am Ufer und verhängte eine Sperrstunde. 1588 teilte er junge Männer zur Nachtwache ein.",
+            "note": "MX 691",
+            "url": "https://de.maddraxikon.com/index.php?title=Roanoke&oldid=125875"
+        },
+        "dorf-1": {
+            "title": "Gasthaus",
+            "category": "Das Dorf vor dem Brand",
+            "description": "The Olde King’s Lament öffnete sich zum Ufer. Aus dem Schankraum konnte die Wirtin Molly Ashton den Dorfplatz überblicken.",
+            "note": "MX 691",
+            "url": "https://de.maddraxikon.com/index.php?title=The_Olde_King%27s_Lament&oldid=125877"
+        },
+        "dorf-2": {
+            "title": "Dorfplatz",
+            "category": "Das Dorf vor dem Brand",
+            "description": "Der Dorfplatz bildete die Mitte der zweiten Siedlung. Am selben Ort hatte bereits die erste Kolonie gestanden.",
+            "note": "MX 691",
+            "url": "https://de.maddraxikon.com/index.php?title=Roanoke&oldid=125875"
+        },
+        "dorf-3": {
+            "title": "Kirche",
+            "category": "Das Dorf vor dem Brand",
+            "description": "Die kleine Kirche gehörte zur zweiten Siedlung. Beim Angriff von 1588 setzten die Mar’osianer das Dorf in Brand.",
+            "note": "MX 691",
+            "url": "https://de.maddraxikon.com/index.php?title=Roanoke&oldid=125875"
+        },
+        "dorf-4": {
+            "title": "Schule",
+            "category": "Das Dorf vor dem Brand",
+            "description": "Die Siedlung hatte ein eigenes Schulhaus. Bryce Dawkins war der Lehrer des Dorfes.",
+            "note": "MX 691",
+            "url": "https://de.maddraxikon.com/index.php?title=Roanoke&oldid=125875"
+        },
+        "dorf-5": {
+            "title": "Hof",
+            "category": "Das Dorf vor dem Brand",
+            "description": "Auf Bill Stuarts Bauernhof standen Ställe für Kühe und Schafe. Sam Winslow half dem Bauern als Knecht.",
+            "note": "MX 691",
+            "url": "https://de.maddraxikon.com/index.php?title=Roanoke&oldid=125875"
+        },
+        "dorf-6": {
+            "title": "Scheune",
+            "category": "Das Dorf vor dem Brand",
+            "description": "Am Rand des Dorfes stand neben der Scheune eine alte Eiche. Bis zur Klippe waren es vom Dorf nur ein paar hundert Schritte.",
+            "note": "MX 691",
+            "url": "https://de.maddraxikon.com/index.php?title=Roanoke&oldid=125875"
+        },
+        "gasthaus-1": {
+            "title": "Tür",
+            "category": "The Olde King’s Lament",
+            "description": "Von der Tür überblickte Molly den Strand. Als sie 1588 am Ufer auf James Berringer zuging, griffen die Mar’osianer an.",
+            "note": "MX 691",
+            "url": "https://de.maddraxikon.com/index.php?title=The_Olde_King%27s_Lament&oldid=125877"
+        },
+        "gasthaus-2": {
+            "title": "Tresen",
+            "category": "The Olde King’s Lament",
+            "description": "An ihrem hölzernen Tresen schenkte Molly Bier und den besonders starken Schnaps aus, den der Totengräber Wilkins selbst brannte.",
+            "note": "MX 691",
+            "url": "https://de.maddraxikon.com/index.php?title=The_Olde_King%27s_Lament&oldid=125877"
+        },
+        "gasthaus-3": {
+            "title": "Ecktische",
+            "category": "The Olde King’s Lament",
+            "description": "Hier saßen die Gäste des einzigen Gasthauses der Siedlung. Molly setzte die 1587 verhängte Sperrstunde trotz des Unmuts durch.",
+            "note": "MX 691",
+            "url": "https://de.maddraxikon.com/index.php?title=The_Olde_King%27s_Lament&oldid=125877"
+        },
+        "gasthaus-4": {
+            "title": "Fenster",
+            "category": "The Olde King’s Lament",
+            "description": "Vom Fenster aus war der Platz in der Dorfmitte zu sehen. Das Gasthaus brannte 1588 mit der zweiten Siedlung nieder.",
+            "note": "MX 691",
+            "url": "https://de.maddraxikon.com/index.php?title=The_Olde_King%27s_Lament&oldid=125877"
+        },
+        "station-1": {
+            "title": "Zufahrt",
+            "category": "Roanoke Research",
+            "description": "Eine schmale unbefestigte Straße führt durch die Büsche und den lichten Wald bis zur Anlage des Weltrats.",
+            "note": "MX 691",
+            "url": "https://de.maddraxikon.com/index.php?title=XL-339&oldid=125876"
+        },
+        "station-2": {
+            "title": "Erster Bau",
+            "category": "Roanoke Research",
+            "description": "Der erste schmale Bau grenzt an den zweiten. Lange Flure erschließen die Räume. Ihre genaue Anordnung ist eine Rekonstruktion.",
+            "note": "MX 691",
+            "url": "https://de.maddraxikon.com/index.php?title=XL-339&oldid=125876"
+        },
+        "station-3": {
+            "title": "Zweiter Bau",
+            "category": "Roanoke Research",
+            "description": "Bis zu dem Überfall arbeiteten in der Station zehn Wissenschaftler unter der Leitung von Maxell Childs.",
+            "note": "MX 691",
+            "url": "https://de.maddraxikon.com/index.php?title=XL-339&oldid=125876"
+        },
+        "station-4": {
+            "title": "Kuppel",
+            "category": "Roanoke Research",
+            "description": "Am Ende des zweiten Gebäudes erhebt sich eine Kuppel. Sie dürfte als Sternwarte gedient haben. Das Team untersuchte hier die Gestirne.",
+            "note": "MX 691",
+            "url": "https://de.maddraxikon.com/index.php?title=XL-339&oldid=125876"
+        },
+        "raumplan-1": {
+            "title": "Büros",
+            "category": "Die beiden Stationsgebäude",
+            "description": "Büros und weitere Arbeitsräume sind über lange Korridore zu erreichen. Die Zuordnung zum ersten Gebäude ist schematisch.",
+            "note": "MX 691",
+            "url": "https://de.maddraxikon.com/index.php?title=XL-339&oldid=125876"
+        },
+        "raumplan-2": {
+            "title": "Konferenz",
+            "category": "Die beiden Stationsgebäude",
+            "description": "Der Konferenzraum ist verglast. Welche Wandflächen aus Glas bestehen, bleibt in der Beschreibung offen.",
+            "note": "MX 691",
+            "url": "https://de.maddraxikon.com/index.php?title=XL-339&oldid=125876"
+        },
+        "raumplan-3": {
+            "title": "Unterkünfte",
+            "category": "Die beiden Stationsgebäude",
+            "description": "Die Unterkünfte gehören zur Station. Richard Biggs überlebte als Einziger den Überfall in der Anlage.",
+            "note": "MX 691",
+            "url": "https://de.maddraxikon.com/index.php?title=XL-339&oldid=125876"
+        },
+        "raumplan-4": {
+            "title": "Labore",
+            "category": "Die beiden Stationsgebäude",
+            "description": "Mehrere Labore sind belegt. Am Hauptlabor führt eine zweiflügelige Tür mit einem vierstelligen Code ins Innere.",
+            "note": "MX 691",
+            "url": "https://de.maddraxikon.com/index.php?title=XL-339&oldid=125876"
+        },
+        "raumplan-5": {
+            "title": "Messe",
+            "category": "Die beiden Stationsgebäude",
+            "description": "Von den Fenstern der Messe kann man das Meer sehen. Die Darstellung legt diese Fenster deshalb an die Seite zum Wasser.",
+            "note": "MX 691",
+            "url": "https://de.maddraxikon.com/index.php?title=XL-339&oldid=125876"
+        },
+        "raumplan-6": {
+            "title": "Kuppel",
+            "category": "Die beiden Stationsgebäude",
+            "description": "Die Kuppel am Ende des zweiten Gebäudes gehört vermutlich zu einer Sternwarte. Ihre Größe und Form sind angenähert.",
+            "note": "MX 691",
+            "url": "https://de.maddraxikon.com/index.php?title=XL-339&oldid=125876"
+        },
+        "hauptlabor-1": {
+            "title": "Hauptlabor",
+            "category": "Hauptlabor und Messe",
+            "description": "Bei ihrer Ankunft fanden Matt und Aruula die Forschungsstation verwüstet vor. Im Hauptlabor stießen sie auf die zentrale Spur.",
+            "note": "MX 691",
+            "url": "https://de.maddraxikon.com/index.php?title=XL-339&oldid=125876"
+        },
+        "hauptlabor-2": {
+            "title": "Inschrift",
+            "category": "Hauptlabor und Messe",
+            "description": "Das mit Blut geschriebene Wort Croatoan verband den Überfall mit der verschwundenen Kolonie und dem Baum an der Klippe.",
+            "note": "MX 691",
+            "url": "https://de.maddraxikon.com/index.php?title=XL-339&oldid=125876"
+        },
+        "hauptlabor-3": {
+            "title": "Doppeltür",
+            "category": "Hauptlabor und Messe",
+            "description": "Zwei Türflügel und eine vierstellige Zugangssicherung schützen das Hauptlabor. Die Kassette im Plan zeigt nur das Format.",
+            "note": "MX 691",
+            "url": "https://de.maddraxikon.com/index.php?title=XL-339&oldid=125876"
+        },
+        "hauptlabor-4": {
+            "title": "Messe",
+            "category": "Hauptlabor und Messe",
+            "description": "Durch die Fenster der Messe geht der Blick zum Meer. Die Angreifer waren in der Nacht von dort in die Station gelangt.",
+            "note": "MX 691",
+            "url": "https://de.maddraxikon.com/index.php?title=XL-339&oldid=125876"
+        }
+    }
+}

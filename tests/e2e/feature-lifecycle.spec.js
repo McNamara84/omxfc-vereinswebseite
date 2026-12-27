@@ -1,3 +1,4 @@
+import AxeBuilder from '@axe-core/playwright';
 import { login as loginWithPassword } from './utils/login.js';
 import { expect, test } from './test-support.js';
 import { spawnSync } from 'node:child_process';
@@ -100,6 +101,7 @@ countryTest('a member unlocks the map, Sveedi in the fog and Suizza in the table
         await expect(table.getByRole('row').filter({ hasText: 'Reiserouten · ' + name })).toContainText('10 Baxx');
     }
     await expect(table.getByRole('row').filter({ hasText: 'Tennessee' })).toContainText('20 Baxx');
+    await expect(table.getByRole('row').filter({ hasText: 'North Carolina' })).toContainText('15 Baxx');
     await expect(table.getByRole('row').filter({ hasText: 'Virginia' })).toContainText('30 Baxx');
     await expect(table.getByRole('row').filter({ hasText: 'Floydaa' })).toContainText('30 Baxx');
     await expect(table.getByRole('row').filter({ hasText: 'Maryland' })).toContainText('30 Baxx');
@@ -157,7 +159,7 @@ countryTest('a member unlocks the map, Sveedi in the fog and Suizza in the table
         balance: JSON.parse(element.dataset.countryWallet).availableBaxx,
         countries: JSON.parse(element.dataset.countryOffers).map(offer => offer.country),
     }));
-    expect(state).toEqual({ balance: 0, countries: ['doyzland', 'beljeq', 'fraace', 'britana', 'thul-izela', 'new-york', 'new-jersey', 'sylvaania', 'district-of-columbia', 'maryland', 'floydaa', 'virginia', 'tennessee'] });
+    expect(state).toEqual({ balance: 0, countries: ['doyzland', 'beljeq', 'fraace', 'britana', 'thul-izela', 'new-york', 'new-jersey', 'sylvaania', 'district-of-columbia', 'maryland', 'floydaa', 'virginia', 'tennessee', 'north-carolina'] });
     const button = map.locator('.country-unlock').first();
     await expect(button).toBeVisible();
     await button.click();
@@ -787,6 +789,58 @@ test('the free island opens the Maryland offer and the purchase restores its Z12
     await page.setViewportSize({ width: 1440, height: 1000 });
     await page.keyboard.press('Escape');
     await expect(open).toBeFocused();
+});
+
+test('North Carolina unlocks Roanoke and the XL-339 plans for 15 Baxx', async ({ page }) => {
+    test.setTimeout(210_000);
+    await page.setViewportSize({ width: 1440, height: 980 });
+    await login(page, fixture('country-admin').email);
+    await visitFogMap(page, 35.5, -80, 10);
+    const map = page.locator('#map');
+    await map.getByRole('button', { name: /North Carolina .*15 Baxx freischalten/ }).click();
+    const purchase = page.waitForResponse('**/laender/north-carolina/freischalten');
+    await page.getByRole('button', { name: 'Für 15 Baxx freischalten', exact: true }).click();
+    expect((await purchase).status()).toBe(201);
+    await expect(map).toHaveAttribute('data-places', /XL-339/, { timeout: 30_000 });
+    await ready(page, '[data-maddraxiversum-map]');
+    await expectDetailTiles(page, '284/403', 10, 60_000);
+    await visitFogMap(page, 35.938333, -75.709722);
+    await expectDetailTiles(page, '1186/1609', 12, 60_000);
+    await map.getByRole('button', { name: /^Roanoke ·/ }).click();
+    await page.getByRole('button', { name: 'Roanoke und die Klippe' }).click();
+    const dialog = page.getByRole('dialog', { name: 'Schauplätze von North Carolina' });
+    const plans = dialog.locator('.nc-figure img');
+    await expect(plans).toHaveCount(7);
+    await expect.poll(() => plans.evaluateAll(images => images.every(image => image.naturalWidth > 0))).toBe(true);
+    await expect(dialog.locator('.city-plan-map img')).toHaveJSProperty('naturalWidth', 1152, { timeout: 15_000 });
+    const next = dialog.locator('[data-plan-next]');
+    await next.click();
+    const tunnel = dialog.getByRole('button', { name: '3 · Tunnel' });
+    await tunnel.locator('.nc-pin').click();
+    await expect(dialog.locator('[data-plan-title]')).toHaveText('Tunnel');
+    await dialog.locator('[data-plan-diagram="klippe"] [data-plan-reset]').click();
+    await next.click();
+    await expect(dialog.locator('[data-plan-year]')).toHaveText('1587');
+    await next.click();
+    await expect(dialog.locator('[data-plan-year]')).toHaveText('1588');
+    await dialog.locator('[data-plan-groups] [data-section="roanoke-research"]').click();
+    await next.click();
+    await next.click();
+    await page.emulateMedia({ colorScheme: 'dark' });
+    await page.setViewportSize({ width: 390, height: 844 });
+    const mess = dialog.getByRole('button', { name: '5 · Messe' });
+    await mess.press('Space');
+    await expect(dialog.locator('[data-plan-description]')).toContainText('Meer');
+    await dialog.getByLabel('Beschriftungen').uncheck();
+    await expect(mess.locator('.nc-pin')).toBeHidden();
+    await expect(mess).toBeVisible();
+    const scan = await new AxeBuilder({ page })
+        .include('dialog[data-atlas="north-carolina"]')
+        .withTags(['wcag2a', 'wcag2aa'])
+        .analyze();
+    expect(scan.violations.map(({ id, nodes }) => [id, nodes.map(node => node.target)])).toEqual([]);
+    await page.keyboard.press('Escape');
+    await expect(dialog).toBeHidden();
 });
 
 test('Tennessee unlocks Godswill, the 2517 bridges and Greaseland for 20 Baxx', async ({ page }) => {
