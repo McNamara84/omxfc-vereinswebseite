@@ -479,7 +479,7 @@ class BelohnungenAdmin extends Component
         $this->validate([
             'mapRelease' => ['required', 'array', 'list', 'min:1'],
             'mapRelease.*' => ['string', 'distinct', Rule::in(MaddraxiversumAccess::extensionSlugs())],
-        ], ['mapRelease.required' => 'Wähle mindestens ein Land oder einen Reisezyklus aus.']);
+        ], ['mapRelease.required' => 'Wähle mindestens ein Angebot aus.']);
 
         $count = Reward::whereIn('slug', $this->mapRelease)
             ->where('is_active', false)->where('disabled_by_rollback', false)

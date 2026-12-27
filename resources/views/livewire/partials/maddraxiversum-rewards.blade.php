@@ -1,12 +1,13 @@
 <div class="overflow-x-auto rounded-box border border-base-300 bg-base-100">
     <table class="table table-sm sm:table-md">
         <caption class="p-4 text-left">
-            <strong>Maddraxiversum · Länder und Reiserouten</strong>
+            <strong>Maddraxiversum · Länder, Reiserouten und Suche</strong>
             <p>Der Grundzugang umfasst Ittalya, die Alanta-See mit ihren Randmeeren und die Unterwasserorte.
                 Das Nordmeer bis zur Beringsee mit den Nebelinseln und Tromsoy sowie die Pazifa-See mit Hawaii, den Galapagos-Inseln und der Bucht von Sub’Sisco sind automatisch ohne zusätzliche Baxx freigeschaltet.
                 Auch die Midaa-See mit ihren kleinen Inseln und das Südpolarmeer rund um die Antakis gehören dazu.
                 Die Reiserouten von Matt und Aruula im Zyklus Euree sind enthalten.
-                Weitere Zyklen und Länder kannst du unabhängig voneinander freischalten. Der Kartennebel gilt auch für gekaufte Routen.</p>
+                Weitere Zyklen und Länder kannst du unabhängig voneinander freischalten. Der Kartennebel gilt auch für gekaufte Routen.
+                Mit der Ortssuche findest du Orte und Landschaften auf der Karte, auch unter ihrem heutigen Namen.</p>
         </caption>
         <thead>
             <tr>

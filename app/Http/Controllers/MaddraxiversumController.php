@@ -137,6 +137,11 @@ class MaddraxiversumController extends Controller
         return $this->purchase($request, MaddraxiversumAccess::CYCLES[$cycle]);
     }
 
+    public function purchaseSearch(Request $request): JsonResponse
+    {
+        return $this->purchase($request, MaddraxiversumAccess::SEARCH);
+    }
+
     private function purchase(Request $request, string $key): JsonResponse
     {
         abort_if($request->has('review'), 403);
@@ -152,6 +157,7 @@ class MaddraxiversumController extends Controller
                 'message' => collect($exception->errors())->flatten()->first(),
                 'offers' => $access->offers(),
                 'cycleOffers' => $access->cycleOffers(),
+                'searchOffer' => $access->searchOffer(),
                 'wallet' => $this->rewards->getWalletState($user),
             ], 422, ['Cache-Control' => 'private, no-store']);
         }
