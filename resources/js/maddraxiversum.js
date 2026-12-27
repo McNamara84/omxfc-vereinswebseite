@@ -159,7 +159,7 @@ export function mountMaddraxiversum(root, { signal: parentSignal } = {}) {
     const wikiCityToggle = root.parentElement.querySelector('[data-maddraxiversum-wiki-cities][data-wiki-cities-url]');
     const setJourneyFog = root.dataset.journeysUrl && mountMapJourneys(root, map, cityToggle, signal, initial);
     const labelsToggle = root.parentElement.querySelector('[data-maddraxiversum-labels]');
-    const setLabelFog = labelsToggle && mountMapLabels(root, map, labelsToggle, signal, fogActive);
+    const labels = labelsToggle && mountMapLabels(root, map, labelsToggle, signal, fogActive);
     const scale = L.control.scale({ imperial: false, maxWidth: 120 }).addTo(map);
     const tileOptions = {
         attribution: '&copy; <a href="https://de.maddraxikon.com/">Maddraxikon</a> | OMXFC e. V.'
@@ -237,7 +237,7 @@ export function mountMaddraxiversum(root, { signal: parentSignal } = {}) {
                 }
             }
             fogActive = fogToggle.checked;
-            setLabelFog?.(fogActive);
+            labels?.setFog(fogActive);
             setCountryFog?.(fogActive);
             map.closePopup();
             map.removeLayer(fogActive ? worldLayer : fogLayer);

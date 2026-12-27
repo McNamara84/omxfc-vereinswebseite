@@ -154,7 +154,7 @@ it('starts on, remembers the choice and does not request names while switched of
     controller.abort();
     controller = new AbortController();
     toggle.checked = true;
-    const changeFog = mount();
+    const { setFog: changeFog } = mount();
     expect(toggle.checked).toBe(false);
     changeFog(false);
     expect(http.get).toHaveBeenCalledTimes(1);
@@ -294,7 +294,7 @@ it('leaves room beside tilted ranges but rejects a crossing name', async () => {
 });
 
 it('does not show a late world response through the fog and removes the layer on navigation', async () => {
-    const changeFog = mount();
+    const { setFog: changeFog } = mount();
     await paint();
     const pending = Promise.withResolvers();
     http.get.mockReturnValueOnce(pending.promise);
@@ -356,7 +356,7 @@ it('uses one copy of each world label across the dateline and remeasures after l
     const fonts = new EventTarget();
     Object.defineProperty(document, 'fonts', { configurable: true, value: fonts });
     try {
-        const changeFog = mount();
+        const { setFog: changeFog } = mount();
         await paint();
         map.setView([0, 360], 6, { animate: false });
         await paint();
@@ -374,4 +374,27 @@ it('uses one copy of each world label across the dateline and remeasures after l
     } finally {
         delete document.fonts;
     }
+});
+
+it('shares one catalogue request between the map and the search', async () => {
+    const layer = mount();
+    const [first, second] = await Promise.all([layer.catalog(), layer.catalog()]);
+    expect(http.get).toHaveBeenCalledOnce();
+    expect(first).toBe(second);
+    expect(first.levels[6][0].name).toBe('Alanta-See');
+});
+
+it('loads names for the search while labels stay switched off and retries after an error', async () => {
+    localStorage.setItem('omxfc.maddraxiversum.labels', 'off');
+    vi.spyOn(console, 'error').mockImplementation(() => {});
+    http.get.mockRejectedValueOnce(new Error('offline'));
+    const layer = mount();
+    expect(http.get).not.toHaveBeenCalled();
+    expect(await layer.catalog()).toBeNull();
+    expect((await layer.catalog()).levels[6]).toHaveLength(1);
+    await paint();
+    expect(names()).toEqual([]);
+    layer.setFog(false);
+    await layer.catalog();
+    expect(http.get).toHaveBeenLastCalledWith('/world', expect.anything());
 });

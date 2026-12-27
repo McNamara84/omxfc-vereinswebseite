@@ -1416,3 +1416,65 @@ it('keeps a compact panel usable without browser storage', async () => {
     find('[data-place-close]').click();
     expect(document.activeElement).toBe(pin('Rooma'));
 });
+
+it('lists only places the current layer may show', () => {
+    root.dataset.places = JSON.stringify(JSON.parse(root.dataset.places)
+        .map(place => ({
+            Berbow: { ...place, visibleWithFog: false },
+            Coellen: { ...place, fogText: { category: 'Stadt am Strom' } },
+        })[place.name] ?? place));
+    const layer = mount();
+    const category = () => layer.searchable().find(place => place.name === 'Coellen').category;
+    const names = () => layer.searchable().map(place => place.name);
+    expect(names()).toContain('Coellen');
+    expect(names()).not.toContain('Berbow');
+    expect(layer.show('Berbow')).toBeNull();
+    expect(category()).toBe('Stadt am Strom');
+    layer.setFog(false);
+    expect(names()).toContain('Berbow');
+    expect(category()).toBe('Stadt der Coellen-Welt');
+});
+
+it('moves to a found place, zooms only as far as needed and opens its card', () => {
+    const layer = mount();
+    expect(layer.show('Coellen')).toEqual({ enabled: false });
+    expect(map.getZoom()).toBe(7);
+    expect(card.hidden).toBe(false);
+    expect(card.textContent).toContain('Coellen');
+    expect(document.activeElement.id).toBe('place-title');
+    map.setZoom(11);
+    layer.show('Rooma');
+    expect(map.getZoom()).toBe(11);
+    expect(card.textContent).toContain('Rooma');
+});
+
+it('switches a hidden category back on and remembers it', () => {
+    const layer = mount();
+    filter('city');
+    cities.click();
+    expect(layer.show('Coellen')).toEqual({ enabled: true });
+    expect(cities.checked).toBe(true);
+    expect(JSON.parse(localStorage.getItem('omxfc.maddraxiversum.places')).city).toBe(true);
+    filter('bunker');
+    expect(layer.show('Hardt-Bunker')).toEqual({ enabled: true });
+    expect(card.textContent).toContain('Hardt-Bunker');
+});
+
+it('takes the short way across the date line', () => {
+    const layer = mount();
+    map.setView([60, 179], 9);
+    layer.show('Torkur');
+    expect(map.getCenter().lng).toBeGreaterThan(180);
+});
+
+it('moves to a locked preview without opening the purchase dialog', () => {
+    const request = vi.fn();
+    root.addEventListener('countryrequest', request);
+    const all = JSON.parse(root.dataset.places);
+    const island = all.find(place => place.name === 'Insel der Höllenhunde');
+    root.dataset.places = JSON.stringify(all.filter(place => place !== island));
+    root.dataset.placePreviews = JSON.stringify([{ ...island, previewFor: 'maryland' }]);
+    expect(mount().show(island.name)).toEqual({ enabled: false });
+    expect(request).not.toHaveBeenCalled();
+    expect(document.activeElement).toBe(pin(island.name));
+});
