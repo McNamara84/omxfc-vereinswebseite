@@ -457,6 +457,10 @@ Route::middleware(['auth', 'verified', 'redirect.if.anwaerter'])->group(function
             ->whereIn('layer', ['ittalya', 'welt'])
             ->where('section', '[a-z-]+')
             ->name('maddraxiversum.north-carolina');
+        Route::get('/maddraxiversum/karte/{layer}/south-carolina/{section}', 'southCarolina')
+            ->whereIn('layer', ['ittalya', 'welt'])
+            ->where('section', '[a-z-]+')
+            ->name('maddraxiversum.south-carolina');
         Route::get('/maddraxiversum/karte/{layer}/beschriftungen', 'labels')
             ->whereIn('layer', ['ittalya', 'welt'])
             ->name('maddraxiversum.labels');

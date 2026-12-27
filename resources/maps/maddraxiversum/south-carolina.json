@@ -1,0 +1,947 @@
+{
+    "name": "South Carolina",
+    "sections": {
+        "uebersicht": {
+            "group": "Karte",
+            "name": "Bundesstaat",
+            "title": "South Carolina",
+            "category": "Meeraka",
+            "description": "Zwischen den Appalachen und der Alanta-See liegen zwei Städte. Von Coolamba am Waldrand führt der Blick nach Südosten bis zur schmalen Landzunge von Chaalston.",
+            "note": "South Carolina · MX 687 und 691",
+            "url": "https://de.maddraxikon.com/index.php?title=South_Carolina&oldid=125884",
+            "next": "westen",
+            "points": [
+                {
+                    "site": "chaalston",
+                    "x": 665,
+                    "y": 515,
+                    "labelX": 692,
+                    "labelY": 515,
+                    "width": 114,
+                    "direction": "Auf der Südostspitze der Halbinsel an der Alanta-See, südöstlich von Coolamba.",
+                    "next": "chaalston",
+                    "marker": true
+                },
+                {
+                    "site": "coolamba",
+                    "x": 565,
+                    "y": 382,
+                    "labelX": 592,
+                    "labelY": 382,
+                    "width": 114,
+                    "direction": "Östlich der Flussgabel am Waldrand, nordwestlich von Chaalston.",
+                    "next": "coolamba",
+                    "marker": true
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Die Himmelsscheibe",
+                    "text": "Die tönerne Himmelsscheibe aus dem Museum of Pre-Comet History in Waashton stammte laut der Direktorin aus North oder South Carolina. Die Scheibe wurde 2556 beim Croatoan-Ritual auf Roanoke Island zerstört. Ein Fundort ist nicht überliefert."
+                }
+            ],
+            "zoom": 7,
+            "scale": 1,
+            "distance": "100 km",
+            "origin": [
+                8443,
+                12708
+            ],
+            "labels": [
+                {
+                    "name": "SOUTH CAROLINA",
+                    "x": 597,
+                    "y": 433,
+                    "kind": "state"
+                },
+                {
+                    "name": "Alanta-See",
+                    "x": 873,
+                    "y": 591,
+                    "kind": "water"
+                }
+            ]
+        },
+        "westen": {
+            "group": "Karte",
+            "name": "Westen",
+            "title": "Vom Kamm ins Tal",
+            "category": "Meeraka",
+            "description": "Im Nordwesten ragen die bewaldeten Höhen der Appalachen auf. Nach Südosten werden die Täler breiter. Coolamba liegt dort, wo zwei Flüsse zusammentreffen.",
+            "note": "Appalachen · MX 662",
+            "url": "https://de.maddraxikon.com/index.php?title=Appalachen&oldid=124482",
+            "next": "osten",
+            "points": [
+                {
+                    "site": "chaalston",
+                    "x": 938,
+                    "y": 756,
+                    "labelX": 797,
+                    "labelY": 756,
+                    "width": 114,
+                    "direction": "Auf der Südostspitze der Halbinsel an der Alanta-See, südöstlich von Coolamba.",
+                    "next": "chaalston",
+                    "marker": true
+                },
+                {
+                    "site": "coolamba",
+                    "x": 737,
+                    "y": 489,
+                    "labelX": 764,
+                    "labelY": 489,
+                    "width": 114,
+                    "direction": "Östlich der Flussgabel am Waldrand, nordwestlich von Chaalston.",
+                    "next": "coolamba",
+                    "marker": true
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Die Himmelsscheibe",
+                    "text": "Die tönerne Himmelsscheibe aus dem Museum of Pre-Comet History in Waashton stammte laut der Direktorin aus North oder South Carolina. Die Scheibe wurde 2556 beim Croatoan-Ritual auf Roanoke Island zerstört. Ein Fundort ist nicht überliefert."
+                }
+            ],
+            "zoom": 8,
+            "scale": 1,
+            "distance": "50 km",
+            "origin": [
+                17279,
+                25690
+            ],
+            "labels": [
+                {
+                    "name": "SOUTH CAROLINA",
+                    "x": 687,
+                    "y": 553,
+                    "kind": "state"
+                }
+            ]
+        },
+        "osten": {
+            "group": "Karte",
+            "name": "Osten",
+            "title": "Wald und Küste",
+            "category": "Meeraka",
+            "description": "Das Waldgebiet bei Coolamba reicht bis zur Alanta-See. Zwischen den weiten Buchten im Süden ragt die schmale Halbinsel mit Chaalston ins Wasser.",
+            "note": "South Carolina · MX 687 und 691",
+            "url": "https://de.maddraxikon.com/index.php?title=South_Carolina&oldid=125884",
+            "next": "vorgebirge",
+            "points": [
+                {
+                    "site": "chaalston",
+                    "x": 552,
+                    "y": 546,
+                    "labelX": 579,
+                    "labelY": 546,
+                    "width": 114,
+                    "direction": "Auf der Südostspitze der Halbinsel an der Alanta-See, südöstlich von Coolamba.",
+                    "next": "chaalston",
+                    "marker": true
+                },
+                {
+                    "site": "coolamba",
+                    "x": 351,
+                    "y": 279,
+                    "labelX": 378,
+                    "labelY": 279,
+                    "width": 114,
+                    "direction": "Östlich der Flussgabel am Waldrand, nordwestlich von Chaalston.",
+                    "next": "coolamba",
+                    "marker": true
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Die Himmelsscheibe",
+                    "text": "Die tönerne Himmelsscheibe aus dem Museum of Pre-Comet History in Waashton stammte laut der Direktorin aus North oder South Carolina. Die Scheibe wurde 2556 beim Croatoan-Ritual auf Roanoke Island zerstört. Ein Fundort ist nicht überliefert."
+                }
+            ],
+            "zoom": 8,
+            "scale": 1,
+            "distance": "50 km",
+            "origin": [
+                17665,
+                25900
+            ],
+            "labels": [
+                {
+                    "name": "SOUTH CAROLINA",
+                    "x": 402,
+                    "y": 344,
+                    "kind": "state"
+                },
+                {
+                    "name": "Alanta-See",
+                    "x": 908,
+                    "y": 525,
+                    "kind": "water"
+                }
+            ]
+        },
+        "vorgebirge": {
+            "group": "Bergland",
+            "name": "Vorgebirge",
+            "title": "Appalachen",
+            "category": "Bergland",
+            "description": "Der Gebirgszug reicht von Kanda bis ins nördliche Alabama. In South Carolina fällt sein bewaldeter Südostrand zur flacheren Hügellandschaft ab.",
+            "note": "Appalachen · MX 662",
+            "url": "https://de.maddraxikon.com/index.php?title=Appalachen&oldid=124482",
+            "next": "hoehenzug",
+            "points": [],
+            "more": [
+                {
+                    "heading": "Vom Gebirge zur Küste",
+                    "text": "Die Appalachen reichen von Kanda bis ins nördliche Alabama. In South Carolina gehen die bewaldeten Höhen nach Südosten in weitläufiges Hügelland über."
+                }
+            ],
+            "zoom": 9,
+            "scale": 1,
+            "distance": "25 km",
+            "origin": [
+                34869,
+                51574
+            ],
+            "labels": [
+                {
+                    "name": "Appalachen",
+                    "x": 628,
+                    "y": 330,
+                    "kind": "range"
+                }
+            ]
+        },
+        "hoehenzug": {
+            "group": "Bergland",
+            "name": "Höhenzug",
+            "title": "Am Steilhang",
+            "category": "Bergland",
+            "description": "Vom Kamm im Nordwesten ziehen schmale Täler nach Süden. Wo die Hänge abflachen, sammeln sich die Wasserläufe in verzweigten Becken.",
+            "note": "Appalachen · MX 662",
+            "url": "https://de.maddraxikon.com/index.php?title=Appalachen&oldid=124482",
+            "next": "quelltaeler",
+            "points": [],
+            "more": [
+                {
+                    "heading": "Vom Gebirge zur Küste",
+                    "text": "Die Appalachen reichen von Kanda bis ins nördliche Alabama. In South Carolina gehen die bewaldeten Höhen nach Südosten in weitläufiges Hügelland über."
+                }
+            ],
+            "zoom": 10,
+            "scale": 1,
+            "distance": "10 km",
+            "origin": [
+                70211,
+                103487
+            ],
+            "labels": [
+                {
+                    "name": "Appalachen",
+                    "x": 564,
+                    "y": 322,
+                    "kind": "range"
+                }
+            ]
+        },
+        "quelltaeler": {
+            "group": "Bergland",
+            "name": "Quelltäler",
+            "title": "Quelltäler",
+            "category": "Bergland",
+            "description": "An den hellen Hängen lassen sich die Einschnitte des Wassers verfolgen. Unterhalb des Kamms laufen die schmalen Täler auf einen langen See zu.",
+            "note": "Appalachen · MX 662",
+            "url": "https://de.maddraxikon.com/index.php?title=Appalachen&oldid=124482",
+            "next": "hauptkamm",
+            "points": [],
+            "more": [
+                {
+                    "heading": "Vom Gebirge zur Küste",
+                    "text": "Die Appalachen reichen von Kanda bis ins nördliche Alabama. In South Carolina gehen die bewaldeten Höhen nach Südosten in weitläufiges Hügelland über."
+                }
+            ],
+            "zoom": 11,
+            "scale": 1,
+            "distance": "5 km",
+            "origin": [
+                140936,
+                207337
+            ]
+        },
+        "hauptkamm": {
+            "group": "Bergland",
+            "name": "Hauptkamm",
+            "title": "Am Hauptkamm",
+            "category": "Bergland",
+            "description": "Die tiefen Einschnitte zwischen den Bergrücken sind im Norden besonders gut zu sehen. Bei eingeschaltetem Kartennebel endet die Ansicht an der Grenze zu North Carolina.",
+            "note": "Appalachen · MX 662",
+            "url": "https://de.maddraxikon.com/index.php?title=Appalachen&oldid=124482",
+            "next": "huegelland",
+            "points": [],
+            "more": [
+                {
+                    "heading": "Vom Gebirge zur Küste",
+                    "text": "Die Appalachen reichen von Kanda bis ins nördliche Alabama. In South Carolina gehen die bewaldeten Höhen nach Südosten in weitläufiges Hügelland über."
+                }
+            ],
+            "zoom": 12,
+            "scale": 1,
+            "distance": "2 km",
+            "origin": [
+                282761,
+                414820
+            ]
+        },
+        "huegelland": {
+            "group": "Bergland",
+            "name": "Hügelland",
+            "title": "Hügelland",
+            "category": "Bergland",
+            "description": "Ein langes Gewässer durchzieht das Hügelland westlich von Coolamba. Viele kleine Seitenarme reichen weit in die bewaldeten Hänge hinein.",
+            "note": "South Carolina · MX 687 und 691",
+            "url": "https://de.maddraxikon.com/index.php?title=South_Carolina&oldid=125884",
+            "next": "binnenland",
+            "points": [],
+            "more": [
+                {
+                    "heading": "Vom Gebirge zur Küste",
+                    "text": "Die Appalachen reichen von Kanda bis ins nördliche Alabama. In South Carolina gehen die bewaldeten Höhen nach Südosten in weitläufiges Hügelland über."
+                }
+            ],
+            "zoom": 12,
+            "scale": 1,
+            "distance": "2 km",
+            "origin": [
+                284736,
+                417623
+            ]
+        },
+        "binnenland": {
+            "group": "Coolamba",
+            "name": "Binnenland",
+            "title": "Bei Coolamba",
+            "category": "Binnenland",
+            "description": "Westlich der Stadt liegt Alentaa, nordöstlich von ihr Reemont. Die alte Karte von Meeraka setzt Coolamba unmittelbar an den Rand eines großen Waldgebiets.",
+            "note": "Meeraka-Karte · MX 25 und 161",
+            "url": "https://de.maddraxikon.com/index.php?title=Coolamba&oldid=125886",
+            "next": "waldrand",
+            "points": [
+                {
+                    "site": "coolamba",
+                    "x": 629,
+                    "y": 421,
+                    "labelX": 656,
+                    "labelY": 421,
+                    "width": 114,
+                    "direction": "Östlich der Flussgabel am Waldrand, nordwestlich von Chaalston.",
+                    "next": "coolamba",
+                    "marker": true
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Im Westen",
+                    "text": "Zwischen Alentaa und Coolamba zieht ein Fluss nach Südosten zum Meer. Die alte Karte nennt seinen Namen nicht."
+                },
+                {
+                    "heading": "An der Stadt",
+                    "text": "Westlich von Coolamba fließen zwei Gewässer zusammen. Südöstlich der Stadt säumt Wald die Flussauen."
+                },
+                {
+                    "heading": "Im Nordosten",
+                    "text": "Reemont liegt nordöstlich von Coolamba in Virginia. Beide Städte sind auf der Karte von Meeraka verzeichnet."
+                }
+            ],
+            "zoom": 9,
+            "scale": 1,
+            "distance": "25 km",
+            "origin": [
+                35403,
+                51938
+            ],
+            "labels": [
+                {
+                    "name": "SOUTH CAROLINA",
+                    "x": 634,
+                    "y": 498,
+                    "kind": "state"
+                }
+            ]
+        },
+        "waldrand": {
+            "group": "Coolamba",
+            "name": "Waldrand",
+            "title": "Am Waldrand",
+            "category": "Binnenland",
+            "description": "Vom Stadtrand ziehen die Wälder bis an die Alanta-See. Im Südosten wechseln sich dunkle Waldstücke mit hellen Auen und gewundenen Flussarmen ab.",
+            "note": "Meeraka-Karte · MX 25 und 161",
+            "url": "https://de.maddraxikon.com/index.php?title=Coolamba&oldid=125886",
+            "next": "flussgabel",
+            "points": [
+                {
+                    "site": "coolamba",
+                    "x": 445,
+                    "y": 249,
+                    "labelX": 472,
+                    "labelY": 249,
+                    "width": 114,
+                    "direction": "Östlich der Flussgabel am Waldrand, nordwestlich von Chaalston.",
+                    "next": "coolamba",
+                    "marker": true
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Im Westen",
+                    "text": "Zwischen Alentaa und Coolamba zieht ein Fluss nach Südosten zum Meer. Die alte Karte nennt seinen Namen nicht."
+                },
+                {
+                    "heading": "An der Stadt",
+                    "text": "Westlich von Coolamba fließen zwei Gewässer zusammen. Südöstlich der Stadt säumt Wald die Flussauen."
+                },
+                {
+                    "heading": "Im Nordosten",
+                    "text": "Reemont liegt nordöstlich von Coolamba in Virginia. Beide Städte sind auf der Karte von Meeraka verzeichnet."
+                }
+            ],
+            "zoom": 10,
+            "scale": 1,
+            "distance": "10 km",
+            "origin": [
+                71619,
+                104469
+            ]
+        },
+        "flussgabel": {
+            "group": "Coolamba",
+            "name": "Flussgabel",
+            "title": "Zwei Flüsse",
+            "category": "Binnenland",
+            "description": "Westlich des Stadtorts treffen zwei Wasserläufe aufeinander. Der gemeinsame Fluss wendet sich nach Südosten und durchzieht die breiten Waldauen.",
+            "note": "Meeraka-Karte · MX 25 und 161",
+            "url": "https://de.maddraxikon.com/index.php?title=Coolamba&oldid=125886",
+            "next": "coolamba",
+            "points": [
+                {
+                    "site": "coolamba",
+                    "x": 606,
+                    "y": 390,
+                    "labelX": 633,
+                    "labelY": 390,
+                    "width": 114,
+                    "direction": "Östlich der Flussgabel am Waldrand, nordwestlich von Chaalston.",
+                    "next": "coolamba",
+                    "marker": true
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Im Westen",
+                    "text": "Zwischen Alentaa und Coolamba zieht ein Fluss nach Südosten zum Meer. Die alte Karte nennt seinen Namen nicht."
+                },
+                {
+                    "heading": "An der Stadt",
+                    "text": "Westlich von Coolamba fließen zwei Gewässer zusammen. Südöstlich der Stadt säumt Wald die Flussauen."
+                },
+                {
+                    "heading": "Im Nordosten",
+                    "text": "Reemont liegt nordöstlich von Coolamba in Virginia. Beide Städte sind auf der Karte von Meeraka verzeichnet."
+                }
+            ],
+            "zoom": 11,
+            "scale": 1,
+            "distance": "5 km",
+            "origin": [
+                143522,
+                209045
+            ]
+        },
+        "coolamba": {
+            "group": "Coolamba",
+            "name": "Coolamba",
+            "title": "Coolamba",
+            "category": "Stadt",
+            "description": "Die frühere Stadt Columbia heißt in Meeraka Coolamba. Ihr Zentrum liegt östlich der Flussgabel. Über das Stadtzeichen öffnest du das Ortsblatt mit der alten Karte als Quelle.",
+            "note": "Meeraka-Karte · MX 25 und 161",
+            "url": "https://de.maddraxikon.com/index.php?title=Coolamba&oldid=125886",
+            "next": "auwald",
+            "points": [
+                {
+                    "site": "coolamba",
+                    "x": 576,
+                    "y": 406,
+                    "labelX": 603,
+                    "labelY": 406,
+                    "width": 114,
+                    "direction": "Östlich der Flussgabel am Waldrand, nordwestlich von Chaalston.",
+                    "next": "auwald",
+                    "marker": true
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Im Westen",
+                    "text": "Zwischen Alentaa und Coolamba zieht ein Fluss nach Südosten zum Meer. Die alte Karte nennt seinen Namen nicht."
+                },
+                {
+                    "heading": "An der Stadt",
+                    "text": "Westlich von Coolamba fließen zwei Gewässer zusammen. Südöstlich der Stadt säumt Wald die Flussauen."
+                },
+                {
+                    "heading": "Im Nordosten",
+                    "text": "Reemont liegt nordöstlich von Coolamba in Virginia. Beide Städte sind auf der Karte von Meeraka verzeichnet."
+                }
+            ],
+            "zoom": 12,
+            "scale": 1,
+            "distance": "2 km",
+            "origin": [
+                287681,
+                418465
+            ],
+            "story": "Am Rand der Wälder"
+        },
+        "auwald": {
+            "group": "Coolamba",
+            "name": "Auwald",
+            "title": "Im Auwald",
+            "category": "Binnenland",
+            "description": "Südöstlich der Stadt mäandert der Fluss durch ein breites Waldgebiet. Alte Flussschlingen lassen sich als feine helle Bögen neben dem heutigen Bett erkennen.",
+            "note": "Meeraka-Karte · MX 25 und 161",
+            "url": "https://de.maddraxikon.com/index.php?title=Coolamba&oldid=125886",
+            "next": "kuestenebene",
+            "points": [],
+            "more": [
+                {
+                    "heading": "Im Westen",
+                    "text": "Zwischen Alentaa und Coolamba zieht ein Fluss nach Südosten zum Meer. Die alte Karte nennt seinen Namen nicht."
+                },
+                {
+                    "heading": "An der Stadt",
+                    "text": "Westlich von Coolamba fließen zwei Gewässer zusammen. Südöstlich der Stadt säumt Wald die Flussauen."
+                },
+                {
+                    "heading": "Im Nordosten",
+                    "text": "Reemont liegt nordöstlich von Coolamba in Virginia. Beide Städte sind auf der Karte von Meeraka verzeichnet."
+                }
+            ],
+            "zoom": 12,
+            "scale": 1,
+            "distance": "2 km",
+            "origin": [
+                288296,
+                419085
+            ]
+        },
+        "kuestenebene": {
+            "group": "Chaalston",
+            "name": "Küstenebene",
+            "title": "Küstenebene",
+            "category": "Küste",
+            "description": "Von Coolamba aus reichen die Wälder bis ans Meer. In den tief gelegenen Flusstälern dringt die Alanta-See weit ins Land vor.",
+            "note": "South Carolina · MX 687 und 691",
+            "url": "https://de.maddraxikon.com/index.php?title=South_Carolina&oldid=125884",
+            "next": "flussarme",
+            "points": [
+                {
+                    "site": "chaalston",
+                    "x": 503,
+                    "y": 537,
+                    "labelX": 530,
+                    "labelY": 537,
+                    "width": 114,
+                    "direction": "Auf der Südostspitze der Halbinsel an der Alanta-See, südöstlich von Coolamba.",
+                    "next": "chaalston",
+                    "marker": true
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Die Übergabe",
+                    "text": "Maeson übernimmt für MAGMA Waffen, Sprengstoff, EMP-Granaten und Lagepläne von Kaliil."
+                },
+                {
+                    "heading": "In den Straßen",
+                    "text": "Zwei seiner sieben Begleiter hat Maeson in den Straßen von Chaalston angeworben."
+                },
+                {
+                    "heading": "Die Abfahrt",
+                    "text": "Der Konvoi verlässt die Stadt mit drei Transportern. Sein Ziel ist Morrowhill Manor in Maryland."
+                }
+            ],
+            "zoom": 9,
+            "scale": 1,
+            "distance": "25 km",
+            "origin": [
+                35931,
+                52356
+            ],
+            "labels": [
+                {
+                    "name": "Alanta-See",
+                    "x": 878,
+                    "y": 648,
+                    "kind": "water"
+                }
+            ]
+        },
+        "flussarme": {
+            "group": "Chaalston",
+            "name": "Flussarme",
+            "title": "Die Flussarme",
+            "category": "Küste",
+            "description": "Mehrere Wasserläufe öffnen sich zu einer gemeinsamen Bucht. An ihrer Westseite läuft ein schmaler Rücken nach Südosten aus. Dort liegt Chaalston.",
+            "note": "Sie kamen aus dem Sumpf · MX 687",
+            "url": "https://de.maddraxikon.com/index.php?title=Chaalston&oldid=125885",
+            "next": "bucht",
+            "points": [
+                {
+                    "site": "chaalston",
+                    "x": 591,
+                    "y": 482,
+                    "labelX": 618,
+                    "labelY": 482,
+                    "width": 114,
+                    "direction": "Auf der Südostspitze der Halbinsel an der Alanta-See, südöstlich von Coolamba.",
+                    "next": "chaalston",
+                    "marker": true
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Die Übergabe",
+                    "text": "Maeson übernimmt für MAGMA Waffen, Sprengstoff, EMP-Granaten und Lagepläne von Kaliil."
+                },
+                {
+                    "heading": "In den Straßen",
+                    "text": "Zwei seiner sieben Begleiter hat Maeson in den Straßen von Chaalston angeworben."
+                },
+                {
+                    "heading": "Die Abfahrt",
+                    "text": "Der Konvoi verlässt die Stadt mit drei Transportern. Sein Ziel ist Morrowhill Manor in Maryland."
+                }
+            ],
+            "zoom": 10,
+            "scale": 1,
+            "distance": "10 km",
+            "origin": [
+                72277,
+                105303
+            ],
+            "labels": [
+                {
+                    "name": "Alanta-See",
+                    "x": 904,
+                    "y": 662,
+                    "kind": "water"
+                }
+            ]
+        },
+        "bucht": {
+            "group": "Chaalston",
+            "name": "Bucht",
+            "title": "In der Bucht",
+            "category": "Küste",
+            "description": "Die Stadt liegt an der Spitze einer langgezogenen Halbinsel. Über den bewaldeten Rücken im Nordwesten bleibt sie mit dem Festland verbunden.",
+            "note": "Sie kamen aus dem Sumpf · MX 687",
+            "url": "https://de.maddraxikon.com/index.php?title=Chaalston&oldid=125885",
+            "next": "chaalston",
+            "points": [
+                {
+                    "site": "chaalston",
+                    "x": 633,
+                    "y": 438,
+                    "labelX": 660,
+                    "labelY": 438,
+                    "width": 114,
+                    "direction": "Auf der Südostspitze der Halbinsel an der Alanta-See, südöstlich von Coolamba.",
+                    "next": "chaalston",
+                    "marker": true
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Die Übergabe",
+                    "text": "Maeson übernimmt für MAGMA Waffen, Sprengstoff, EMP-Granaten und Lagepläne von Kaliil."
+                },
+                {
+                    "heading": "In den Straßen",
+                    "text": "Zwei seiner sieben Begleiter hat Maeson in den Straßen von Chaalston angeworben."
+                },
+                {
+                    "heading": "Die Abfahrt",
+                    "text": "Der Konvoi verlässt die Stadt mit drei Transportern. Sein Ziel ist Morrowhill Manor in Maryland."
+                }
+            ],
+            "zoom": 11,
+            "scale": 1,
+            "distance": "5 km",
+            "origin": [
+                145103,
+                211133
+            ]
+        },
+        "chaalston": {
+            "group": "Chaalston",
+            "name": "Chaalston",
+            "title": "Chaalston",
+            "category": "Stadt",
+            "description": "Kaliil kontrolliert hier einen großen Teil des Waffen-, Drogen- und Menschenhandels der Region. 2556 trifft Maeson in der Stadt ein, um eine Lieferung für MAGMA abzuholen.",
+            "note": "Sie kamen aus dem Sumpf · MX 687",
+            "url": "https://de.maddraxikon.com/index.php?title=Chaalston&oldid=125885",
+            "next": "hoehenmodell",
+            "points": [
+                {
+                    "site": "chaalston",
+                    "x": 576,
+                    "y": 406,
+                    "labelX": 603,
+                    "labelY": 406,
+                    "width": 114,
+                    "direction": "Auf der Südostspitze der Halbinsel an der Alanta-See, südöstlich von Coolamba.",
+                    "next": "hoehenmodell",
+                    "marker": true
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Die Übergabe",
+                    "text": "Maeson übernimmt für MAGMA Waffen, Sprengstoff, EMP-Granaten und Lagepläne von Kaliil."
+                },
+                {
+                    "heading": "In den Straßen",
+                    "text": "Zwei seiner sieben Begleiter hat Maeson in den Straßen von Chaalston angeworben."
+                },
+                {
+                    "heading": "Die Abfahrt",
+                    "text": "Der Konvoi verlässt die Stadt mit drei Transportern. Sein Ziel ist Morrowhill Manor in Maryland."
+                }
+            ],
+            "zoom": 12,
+            "scale": 1,
+            "distance": "2 km",
+            "origin": [
+                290896,
+                422735
+            ],
+            "story": "Kaliils Lieferung"
+        },
+        "hoehenmodell": {
+            "group": "Chaalston",
+            "name": "Vergleich +8 m",
+            "title": "Ohne Landzugabe",
+            "category": "Modellvergleich",
+            "description": "Das Kreuz markiert den Wiki-Punkt. Bei acht Metern Meeresspiegelanstieg wäre im Umkreis von einem Kilometer alles überflutet. Wechsle zur selben Bucht mit der Halbinsel.",
+            "note": "USGS 3DEP · Wasserlinie bei +8 m",
+            "url": "https://de.maddraxikon.com/index.php?title=Chaalston&oldid=125885",
+            "next": "suedwesten",
+            "points": [
+                {
+                    "site": "vergleich",
+                    "x": 576,
+                    "y": 406,
+                    "labelX": 603,
+                    "labelY": 406,
+                    "width": 115,
+                    "direction": "Im Zentrum der überfluteten Bucht am Wiki-Punkt von Chaalston.",
+                    "next": "chaalston",
+                    "marker": true
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Der Wiki-Punkt",
+                    "text": "Das USGS-Höhenmodell ergibt bei 32,776475° N und 79,931051° W rund 3,3 Meter Geländehöhe."
+                },
+                {
+                    "heading": "Die Halbinsel",
+                    "text": "Im Entwurf für 2556 bleibt der Stadtort an seinem überlieferten Punkt. Ein angehobener Rücken verbindet ihn nach Nordwesten mit dem Festland. Die beiden Wasserläufe bleiben offen."
+                },
+                {
+                    "heading": "Die Landfläche",
+                    "text": "Mit der Anpassung liegen rund 71 Prozent des Geländes im Umkreis von einem Kilometer über Wasser. Die Zahl beschreibt nur die Modellfläche."
+                }
+            ],
+            "zoom": 12,
+            "scale": 1,
+            "distance": "2 km",
+            "origin": [
+                290896,
+                422735
+            ],
+            "year": "Modell +8 m"
+        },
+        "suedwesten": {
+            "group": "Gezeitenküste",
+            "name": "Südwesten",
+            "title": "Südliche Buchten",
+            "category": "Gezeitenküste",
+            "description": "Im Südwesten verzweigt sich die Küste in breite Meeresarme. Die höchsten Teile der früheren Inseln ragen im Modell noch über das Wasser.",
+            "note": "Alanta-See · Küstenmodell bei +8 m",
+            "url": "https://de.maddraxikon.com/index.php?title=Alanta-See&oldid=124377",
+            "next": "watt",
+            "points": [
+                {
+                    "site": "chaalston",
+                    "x": 1057,
+                    "y": 193,
+                    "labelX": 916,
+                    "labelY": 193,
+                    "width": 114,
+                    "direction": "Auf der Südostspitze der Halbinsel an der Alanta-See, südöstlich von Coolamba.",
+                    "next": "chaalston",
+                    "marker": true
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Küstenverlauf",
+                    "text": "Die Wasserlinie liegt im Modell acht Meter höher. Die kleinen Inseln folgen den verbliebenen Höhenrücken. Die Halbinsel bei Chaalston ist eine lokale Annäherung."
+                }
+            ],
+            "zoom": 10,
+            "scale": 1,
+            "distance": "10 km",
+            "origin": [
+                71811,
+                105592
+            ],
+            "labels": [
+                {
+                    "name": "Alanta-See",
+                    "x": 805,
+                    "y": 576,
+                    "kind": "water"
+                }
+            ]
+        },
+        "watt": {
+            "group": "Gezeitenküste",
+            "name": "Watt",
+            "title": "Über dem Watt",
+            "category": "Gezeitenküste",
+            "description": "Wo früher Wattflächen und schmale Rinnen wechselten, liegt heute offenes Wasser. Helle Säume zeichnen die Ränder der verbliebenen Inseln nach.",
+            "note": "Alanta-See · Küstenmodell bei +8 m",
+            "url": "https://de.maddraxikon.com/index.php?title=Alanta-See&oldid=124377",
+            "next": "muendung",
+            "points": [],
+            "more": [
+                {
+                    "heading": "Küstenverlauf",
+                    "text": "Die Wasserlinie liegt im Modell acht Meter höher. Die kleinen Inseln folgen den verbliebenen Höhenrücken. Die Halbinsel bei Chaalston ist eine lokale Annäherung."
+                }
+            ],
+            "zoom": 11,
+            "scale": 1,
+            "distance": "5 km",
+            "origin": [
+                144462,
+                211539
+            ]
+        },
+        "muendung": {
+            "group": "Gezeitenküste",
+            "name": "Mündung",
+            "title": "Inselreste",
+            "category": "Gezeitenküste",
+            "description": "Nur die höher gelegenen Stücke der alten Mündung bleiben im Modell trocken. Die kleinen Inseln im Osten und Westen trennt eine breite Wasserfläche.",
+            "note": "Alanta-See · Küstenmodell bei +8 m",
+            "url": "https://de.maddraxikon.com/index.php?title=Alanta-See&oldid=124377",
+            "next": "nordosten",
+            "points": [],
+            "more": [
+                {
+                    "heading": "Küstenverlauf",
+                    "text": "Die Wasserlinie liegt im Modell acht Meter höher. Die kleinen Inseln folgen den verbliebenen Höhenrücken. Die Halbinsel bei Chaalston ist eine lokale Annäherung."
+                }
+            ],
+            "zoom": 12,
+            "scale": 1,
+            "distance": "2 km",
+            "origin": [
+                289344,
+                423419
+            ]
+        },
+        "nordosten": {
+            "group": "Gezeitenküste",
+            "name": "Nordosten",
+            "title": "An der Flussmündung",
+            "category": "Gezeitenküste",
+            "description": "Vor der breiten Mündung zieht sich eine schmale Kette von Inseln nach Norden. Sie zeichnet den früheren Verlauf der Küste nach.",
+            "note": "Alanta-See · Küstenmodell bei +8 m",
+            "url": "https://de.maddraxikon.com/index.php?title=Alanta-See&oldid=124377",
+            "next": "salzwiesen",
+            "points": [],
+            "more": [
+                {
+                    "heading": "Küstenverlauf",
+                    "text": "Die Wasserlinie liegt im Modell acht Meter höher. Die kleinen Inseln folgen den verbliebenen Höhenrücken. Die Halbinsel bei Chaalston ist eine lokale Annäherung."
+                }
+            ],
+            "zoom": 10,
+            "scale": 1,
+            "distance": "10 km",
+            "origin": [
+                72760,
+                104911
+            ],
+            "labels": [
+                {
+                    "name": "Alanta-See",
+                    "x": 822,
+                    "y": 595,
+                    "kind": "water"
+                }
+            ]
+        },
+        "salzwiesen": {
+            "group": "Gezeitenküste",
+            "name": "Salzwiesen",
+            "title": "Frühere Salzwiesen",
+            "category": "Gezeitenküste",
+            "description": "Die tiefen Salzwiesen liegen unter Wasser. Vom früheren Küstenstreifen sind schmale Sandrücken geblieben. Auf dem Prüfblatt kannst du die Geländedaten nachsehen.",
+            "note": "Alanta-See · Küstenmodell bei +8 m",
+            "url": "https://de.maddraxikon.com/index.php?title=Alanta-See&oldid=124377",
+            "next": "uebersicht",
+            "points": [],
+            "more": [
+                {
+                    "heading": "Küstenverlauf",
+                    "text": "Die Wasserlinie liegt im Modell acht Meter höher. Die kleinen Inseln folgen den verbliebenen Höhenrücken. Die Halbinsel bei Chaalston ist eine lokale Annäherung."
+                }
+            ],
+            "zoom": 12,
+            "scale": 1,
+            "distance": "2 km",
+            "origin": [
+                292763,
+                421216
+            ]
+        }
+    },
+    "sites": {
+        "coolamba": {
+            "title": "Coolamba",
+            "kind": "town",
+            "category": "Stadt",
+            "description": "Die Karte aus MX 25 und MX 161 verzeichnet Coolamba am Waldrand. Sie zeigt die Lage der Stadt in Meeraka, lässt aber offen, wie viele Menschen hier leben.",
+            "note": "Meeraka-Karte · MX 25 und 161",
+            "url": "https://de.maddraxikon.com/index.php?title=Coolamba&oldid=125886"
+        },
+        "chaalston": {
+            "title": "Chaalston",
+            "kind": "town",
+            "category": "Stadt",
+            "description": "Maeson bricht mit drei Transportern in Richtung Morrowhill Manor auf. Er nimmt eine Abkürzung nach Norden. Im Battle Creek Cypress Swamp in Maryland geht der Konvoi verloren.",
+            "note": "Sie kamen aus dem Sumpf · MX 687",
+            "url": "https://de.maddraxikon.com/index.php?title=Sie_kamen_aus_dem_Sumpf&oldid=122769"
+        },
+        "vergleich": {
+            "title": "Chaalston bei +8 m",
+            "kind": "reference",
+            "category": "Modellvergleich",
+            "description": "Im Entwurf für 2556 bleibt der Stadtort an seinem überlieferten Punkt. Ein angehobener Rücken verbindet ihn nach Nordwesten mit dem Festland. Die beiden Wasserläufe bleiben offen.",
+            "note": "Die genaue Form der Halbinsel ist geschätzt.",
+            "url": "https://de.maddraxikon.com/index.php?title=Chaalston&oldid=125885"
+        }
+    }
+}

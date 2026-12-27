@@ -97,6 +97,7 @@
         <p><a href="https://www.ncei.noaa.gov/products/etopo-global-relief-model">NOAA ETOPO 2022</a> |
             <a href="https://www.naturalearthdata.com/">Natural Earth</a><br>
             <a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md">Mapzen Terrain Tiles</a> |
+            <a href="https://www.usgs.gov/3d-elevation-program">USGS 3DEP</a> |
             <a href="https://tigerweb.geo.census.gov/tigerweb/">U.S. Census Bureau · TIGERweb</a>
         </p>
         <p><a href="https://openfreemap.org/">OpenFreeMap</a> © <a href="https://openmaptiles.org/">OpenMapTiles</a><br>

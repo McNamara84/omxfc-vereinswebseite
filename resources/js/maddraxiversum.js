@@ -28,6 +28,7 @@ import floydaa from '../maps/maddraxiversum/floydaa/coverage.json';
 import virginia from '../maps/maddraxiversum/virginia/coverage.json';
 import tennessee from '../maps/maddraxiversum/tennessee/coverage.json';
 import northCarolina from '../maps/maddraxiversum/north-carolina/coverage.json';
+import southCarolina from '../maps/maddraxiversum/south-carolina/coverage.json';
 import alanta from '../maps/maddraxiversum/alanta/coverage.json';
 import nordmeer from '../maps/maddraxiversum/nordmeer/coverage.json';
 import pazifa from '../maps/maddraxiversum/pazifa/coverage.json';
@@ -66,7 +67,7 @@ function terrain(url, options, worldZoom, seaZoom) {
                 return createTile(coords, done);
             }
         }
-        for (const region of [ittalya, suizza, doyzland, beljeq, fraace, britana, sveedi, thulIzela, newYork, newJersey, sylvaania, districtOfColumbia, maryland, floydaa, virginia, tennessee, northCarolina]) {
+        for (const region of [ittalya, suizza, doyzland, beljeq, fraace, britana, sveedi, thulIzela, newYork, newJersey, sylvaania, districtOfColumbia, maryland, floydaa, virginia, tennessee, northCarolina, southCarolina]) {
             if (covered(region, x, y, z)) return createTile(coords, done);
         }
         // Leaflet behandelt seine eigene Leerbild-URL als abgebrochenen Download.

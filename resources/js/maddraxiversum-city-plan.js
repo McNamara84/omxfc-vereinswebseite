@@ -80,6 +80,8 @@ export function mountCityPlan(dialog, labelsToggle, fogToggle, signal) {
     const profile = find('[data-plan-profile]');
     const year = find('[data-plan-year]');
     const details = find('details');
+    const summary = details.querySelector('summary');
+    const defaultSummary = summary.textContent;
     const entries = Object.entries(sections);
     let current, selected, fog, selectedButton;
 
@@ -97,6 +99,8 @@ export function mountCityPlan(dialog, labelsToggle, fogToggle, signal) {
             return;
         }
         image.src = url.replace('__section__', current);
+        // Beim Ortswechsel darf das bisherige Gelände nicht unter den neuen Markern stehen.
+        image.style.visibility = image.complete ? '' : 'hidden';
     }
 
     function select(point, button) {
@@ -116,7 +120,10 @@ export function mountCityPlan(dialog, labelsToggle, fogToggle, signal) {
         find('footer a').href = item.url;
         next.textContent = 'Zum Ausschnitt · ' + sections[(point ?? section).next].name;
         back.textContent = point ? 'Ortsblatt schließen' : 'Zur Karte';
-        details.open = false;
+        const story = point && section.story;
+        details.classList.toggle('city-plan-story', Boolean(story));
+        summary.textContent = story || defaultSummary;
+        details.open = Boolean(story);
         find('aside').scrollTop = 0;
     }
 
@@ -217,6 +224,7 @@ export function mountCityPlan(dialog, labelsToggle, fogToggle, signal) {
     labels.addEventListener('change', () => labelsToggle.click(), { signal });
     labelsToggle.addEventListener('change', syncLabels, { signal });
     mist?.addEventListener('change', () => fogToggle.click(), { signal });
+    image.addEventListener('load', () => { image.style.visibility = ''; }, { signal });
     image.addEventListener('error', () => { error.hidden = !!sections[current]?.profile; }, { signal });
     surface?.addEventListener('error', () => { error.hidden = !sections[current]?.profile; }, { signal });
     error.querySelector('button').addEventListener('click', loadImage, { signal });
