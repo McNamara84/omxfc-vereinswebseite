@@ -172,6 +172,11 @@ export function mountMapSearch(root, map, { places, labels, signal, fog, open: o
         clearRing();
     }
 
+    // Die Ortswahl für das Kartenfeedback braucht die Karte. Auf dem Handy läge das Feld auf dem Formular.
+    function makeRoom() {
+        if (root.hasAttribute('data-picking')) close();
+    }
+
     button.addEventListener('click', () => { if (form.hidden) open(); else close(); }, { signal });
     form.querySelector('[data-map-search-close]').addEventListener('click', dismiss, { signal });
     form.addEventListener('submit', event => {
@@ -203,9 +208,11 @@ export function mountMapSearch(root, map, { places, labels, signal, fog, open: o
     }, { signal });
     map.on('placeopen journeyopen millanopen', leave);
     map.on('zoomstart', clearRing);
+    map.on('feedbackchange', makeRoom);
     signal.addEventListener('abort', () => {
         map.off('placeopen journeyopen millanopen', leave);
         map.off('zoomstart', clearRing);
+        map.off('feedbackchange', makeRoom);
         close();
         clearRing();
         control.remove();

@@ -2117,6 +2117,13 @@ test('map search finds present-day names, respects the fog and works on a phone'
     await panel.getByRole('option', { name: /Eisgebirge/ }).click();
     await expect(page.locator('.map-search-ring')).toBeInViewport();
     await expect(panel).toBeHidden();
+
+    // Die Ortswahl für das Feedback räumt die offene Suche weg.
+    await open.click();
+    await expect(panel).toBeVisible();
+    await page.getByRole('button', { name: 'Feedback zur Karte geben' }).click();
+    await expect(page.locator('[data-pick-position]')).toBeVisible();
+    await expect(panel).toBeHidden();
 });
 
 test('the map search costs 50 Baxx on the map and is open after the reload', async ({ page }) => {

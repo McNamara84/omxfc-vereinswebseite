@@ -125,6 +125,51 @@ it('repeats the query after a fog change and ignores the outdated catalogue', as
     expect(options()).toHaveLength(1);
 });
 
+it('drops the results of the previous view at once, before the new map names arrive', async () => {
+    const search = mount();
+    toggle().click();
+    await type('köln');
+    expect(options()).toHaveLength(2);
+    entries = [{ name: 'Berbow', category: 'Fischerdorf' }];
+    labels.catalog.mockReturnValueOnce(new Promise(() => {}));
+    search.setFog(true);
+    expect(options()).toHaveLength(0);
+    expect(status()).toBe('Kartennamen werden geladen …');
+});
+
+it('takes the short way across the date line to a landscape', async () => {
+    labels.catalog.mockResolvedValue({ levels: { 5: [{ name: 'Beringsee', kind: 'sea', lat: 58, lon: 178 }] } });
+    map.setView([58, -175], 5);
+    mount({ fog: false });
+    toggle().click();
+    await type('beringsee');
+    options()[0].click();
+    expect(map.getCenter().lng).toBeCloseTo(-182, 1);
+});
+
+it.each([
+    ['a place opens', () => map.fire('placeopen')],
+    ['the fog changes', search => search.setFog(false)],
+])('removes the ring when %s', async (_, act) => {
+    const search = mount();
+    toggle().click();
+    await type('alpen');
+    press('Enter');
+    expect(find('.map-search-ring')).toBeTruthy();
+    act(search);
+    expect(find('.map-search-ring')).toBeNull();
+});
+
+it('makes room when a position is picked for the feedback', () => {
+    mount();
+    toggle().click();
+    map.fire('feedbackchange');
+    expect(panel().hidden).toBe(false);
+    root.setAttribute('data-picking', '');
+    map.fire('feedbackchange');
+    expect(panel().hidden).toBe(true);
+});
+
 it.each(['journeyopen', 'placeopen', 'millanopen'])('closes when %s fires', event => {
     mount();
     toggle().click();
