@@ -3,6 +3,7 @@ import '../css/maddraxiversum-toris.css';
 import '../css/maddraxiversum-armystan.css';
 import '../css/maddraxiversum-tennessee.css';
 import '../css/maddraxiversum-north-carolina.css';
+import '../css/maddraxiversum-texx.css';
 
 const kinds = {
     town: 'Stadtviertel', other: 'Schauplatz', ruin: 'Ruine', old: 'Früherer Ort',

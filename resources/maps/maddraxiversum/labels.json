@@ -186,6 +186,7 @@
         {"name": "Ozark Mountains", "region": "world", "kind": "range", "lat": 37.182202, "lon": -92.515869, "width": 169, "size": 14, "spacing": 2.2, "angle": -14}
     ],
     "6": [
+        {"name": "Texx", "region": "texx", "kind": "region", "lat": 31.76554, "lon": -99.7998, "width": 86, "size": 22, "spacing": 1.6, "focus": {"lat": 29.428611, "lon": -98.493333, "zoom": 12}},
         {"name": "Nordpolarmeer", "region": "sea", "kind": "sea", "lat": 84.28, "lon": 7.5, "width": 210, "size": 28, "scene": {"title": "Nordpolarmeer", "body": "Auf der Weltkarte endet die Projektion bei 85,05° Nord. Die Polansicht zeigt auch das Meer jenseits dieser Grenze. Ihr Mittelpunkt ist der geografische Nordpol des bisherigen Gradnetzes.", "source": "MX 51", "url": "https://de.maddraxikon.com/index.php?title=Erde&oldid=124235", "polar": true}, "alternatives": [
             {"lon": 102},
             {"lon": -109},
@@ -223,7 +224,6 @@
         {"name": "Nebelinseln", "region": "sea", "kind": "island", "lat": 78.48, "lon": 18.55, "width": 168, "size": 24, "uppercase": true, "spacing": 1.55},
         {"name": "Byorn", "region": "sea", "kind": "island", "lat": 74.1, "lon": 19.1, "width": 61, "size": 17, "uppercase": true, "spacing": 1.55},
         {"name": "Alanta-See", "kind": "sea", "lat": 33.94336, "lon": -69.104, "width": 193, "size": 36, "spacing": 3.8},
-        {"name": "Texx", "region": "world", "kind": "region", "lat": 31.76554, "lon": -99.7998, "width": 78, "size": 34, "spacing": 2.5},
         {"name": "Gomex-See", "kind": "sea", "lat": 25.95804, "lon": -91.14258, "width": 162, "size": 32, "spacing": 2.25},
         {"name": "Nordsee", "kind": "sea", "lat": 53.78767, "lon": 3.27393, "width": 113, "size": 30, "spacing": 2.5},
         {"name": "Calfoonien", "region": "world", "kind": "region", "lat": 36.65079, "lon": -121.59668, "width": 160, "size": 29, "spacing": 1.75},
@@ -335,6 +335,9 @@
         {"name": "Werchojansker Gebirge", "region": "world", "kind": "range", "lat": 65.55, "lon": 140.36, "width": 282, "size": 17, "spacing": 2.5, "angle": 22}
     ],
     "7": [
+        {"name": "Texx", "region": "texx", "kind": "region", "lat": 31.76554, "lon": -99.7998, "width": 79, "size": 17, "spacing": 1.6, "focus": {"lat": 29.428611, "lon": -98.493333, "zoom": 12}},
+        {"name": "Greet Playns", "region": "texx", "kind": "landscape", "lat": 34.587, "lon": -101.32, "width": 116, "size": 16, "focus": {"lat": 35.065, "lon": -100.46, "zoom": 12}},
+        {"name": "Staked Plains", "region": "texx", "kind": "landscape", "lat": 33.028, "lon": -101.5, "width": 120, "size": 16, "focus": {"lat": 33.028, "lon": -102.12, "zoom": 12}},
         {"name": "Georgia", "region": "georgia", "kind": "region", "lat": 32.67637, "lon": -83.38623, "width": 107, "size": 17, "spacing": 1.4, "focus": {"lat": 33.756944, "lon": -84.390278, "zoom": 12}},
         {"name": "South Carolina", "region": "south-carolina", "kind": "region", "lat": 33.532237, "lon": -80.683594, "width": 170, "size": 17, "spacing": 1.4, "focus": {"lat": 34.00071, "lon": -81.034814, "zoom": 12}},
         {"name": "Roanoke Island", "region": "north-carolina", "kind": "island", "lat": 35.92, "lon": -74.45, "width": 135, "size": 17, "focus": {"lat": 35.888611, "lon": -75.661389, "zoom": 12}},
@@ -489,6 +492,9 @@
         {"name": "Finnischer Meerbusen", "kind": "sea", "lat": 59.922, "lon": 26.059, "width": 181, "size": 19}
     ],
     "8": [
+        {"name": "Texx", "region": "texx", "kind": "region", "lat": 31.76554, "lon": -99.7998, "width": 91, "size": 19, "spacing": 1.6, "focus": {"lat": 29.428611, "lon": -98.493333, "zoom": 12}},
+        {"name": "Greet Playns", "region": "texx", "kind": "landscape", "lat": 34.587, "lon": -101.32, "width": 116, "size": 16, "focus": {"lat": 35.065, "lon": -100.46, "zoom": 12}},
+        {"name": "Staked Plains", "region": "texx", "kind": "landscape", "lat": 33.028, "lon": -102.12, "width": 120, "size": 16, "focus": {"lat": 33.028, "lon": -102.12, "zoom": 12}},
         {"name": "Georgia", "region": "georgia", "kind": "region", "lat": 32.67637, "lon": -83.38623, "width": 118, "size": 19, "spacing": 1.4, "focus": {"lat": 33.756944, "lon": -84.390278, "zoom": 12}},
         {"name": "South Carolina", "region": "south-carolina", "kind": "region", "lat": 33.706063, "lon": -80.755005, "width": 195, "size": 19, "spacing": 1.4, "focus": {"lat": 34.00071, "lon": -81.034814, "zoom": 12}},
         {"name": "Roanoke Island", "region": "north-carolina", "kind": "island", "lat": 35.93, "lon": -75.19, "width": 135, "size": 17, "focus": {"lat": 35.888611, "lon": -75.661389, "zoom": 12}},
@@ -667,6 +673,9 @@
         {"name": "Kuba", "region": "world", "kind": "island", "lat": 21.54319, "lon": -79.65751, "width": 60, "size": 23}
     ],
     "9": [
+        {"name": "Texx", "region": "texx", "kind": "region", "lat": 31.76554, "lon": -99.7998, "width": 99, "size": 21, "spacing": 1.6, "focus": {"lat": 29.428611, "lon": -98.493333, "zoom": 12}},
+        {"name": "Greet Playns", "region": "texx", "kind": "landscape", "lat": 34.587, "lon": -101.32, "width": 147, "size": 20, "focus": {"lat": 35.065, "lon": -100.46, "zoom": 12}},
+        {"name": "Staked Plains", "region": "texx", "kind": "landscape", "lat": 33.028, "lon": -102.12, "width": 148, "size": 20, "focus": {"lat": 33.028, "lon": -102.12, "zoom": 12}},
         {"name": "Georgia", "region": "georgia", "kind": "region", "lat": 32.67637, "lon": -83.38623, "width": 123, "size": 21, "spacing": 1.4, "focus": {"lat": 33.756944, "lon": -84.390278, "zoom": 12}},
         {"name": "South Carolina", "region": "south-carolina", "kind": "region", "lat": 33.824794, "lon": -81.021423, "width": 207, "size": 21, "spacing": 1.4, "focus": {"lat": 34.00071, "lon": -81.034814, "zoom": 12}},
         {"name": "Roanoke River", "region": "north-carolina", "kind": "sea", "lat": 35.9606, "lon": -76.755, "width": 132, "size": 19, "focus": {"lat": 35.9432, "lon": -76.7036, "zoom": 12}},
@@ -820,6 +829,9 @@
         {"name": "Männerinsel", "region": "sea", "kind": "island", "lat": 55.127, "lon": 14.95, "width": 138, "size": 23, "scene": {"title": "Die Insel der Lauscher", "body": "Zwischen Doyzland und den Dreizehn Inseln liegt die Männerinsel. Das Meer verschlang Teile von Gudhjem und etwa die Hälfte der Häuser von Rønne.", "source": "MX 656", "url": "https://de.maddraxikon.com/index.php?title=M%C3%A4nnerinsel&oldid=124354"}, "focus": {"lat": 55.102, "lon": 14.703, "zoom": 12}}
     ],
     "10": [
+        {"name": "Greet Playns", "region": "texx", "kind": "landscape", "lat": 34.587, "lon": -101.32, "width": 147, "size": 20, "focus": {"lat": 35.065, "lon": -100.46, "zoom": 12}},
+        {"name": "Staked Plains", "region": "texx", "kind": "landscape", "lat": 33.028, "lon": -102.12, "width": 148, "size": 20, "focus": {"lat": 33.028, "lon": -102.12, "zoom": 12}},
+        {"name": "Nueces Bay", "region": "texx", "kind": "sea", "lat": 27.8594, "lon": -97.469, "width": 128, "size": 20, "focus": {"lat": 27.85, "lon": -97.375, "zoom": 12}},
         {"name": "Roanoke Island", "region": "north-carolina", "kind": "island", "lat": 35.798, "lon": -75.63, "width": 155, "size": 20, "focus": {"lat": 35.888611, "lon": -75.661389, "zoom": 12}},
         {"name": "Great Valley", "region": "tennessee", "kind": "range", "lat": 36.186, "lon": -82.99, "width": 124, "size": 17, "spacing": 0.6, "angle": -21, "focus": {"lat": 36.313327, "lon": -82.290516, "zoom": 12}},
         {"name": "Douglas Lake", "region": "tennessee", "kind": "sea", "lat": 35.979, "lon": -83.424, "width": 132, "size": 18, "spacing": 0.6, "angle": -23, "focus": {"lat": 36.030638, "lon": -83.434124, "zoom": 12}},
@@ -979,6 +991,11 @@
         {"name": "Eisiger Sund", "region": "sveedi", "kind": "sea", "lat": 56.0122401, "lon": 15.7151669, "width": 145, "size": 27}
     ],
     "11": [
+        {"name": "Greet Playns", "region": "texx", "kind": "landscape", "lat": 34.587, "lon": -101.32, "width": 147, "size": 20, "focus": {"lat": 35.065, "lon": -100.46, "zoom": 12}},
+        {"name": "Staked Plains", "region": "texx", "kind": "landscape", "lat": 33.028, "lon": -102.12, "width": 148, "size": 20, "focus": {"lat": 33.028, "lon": -102.12, "zoom": 12}},
+        {"name": "Nueces Bay", "region": "texx", "kind": "sea", "lat": 27.8594, "lon": -97.469, "width": 128, "size": 20, "focus": {"lat": 27.85, "lon": -97.375, "zoom": 12}},
+        {"name": "Buffalo Bayou", "region": "texx", "kind": "sea", "lat": 29.755, "lon": -95.31, "width": 140, "size": 19, "focus": {"lat": 29.76126, "lon": -95.37648, "zoom": 12}},
+        {"name": "Calaveras Lake", "region": "texx", "kind": "sea", "lat": 29.298, "lon": -98.325, "width": 150, "size": 19, "focus": {"lat": 29.299, "lon": -98.325, "zoom": 12}},
         {"name": "Appalachen", "region": "north-carolina", "kind": "range", "lat": 35.654, "lon": -82.44, "width": 126, "size": 17, "angle": -12, "spacing": 0.8, "focus": {"lat": 35.621507, "lon": -82.270395, "zoom": 12}},
         {"name": "Douglas Lake", "region": "tennessee", "kind": "sea", "lat": 35.993, "lon": -83.433, "width": 132, "size": 18, "spacing": 0.6, "angle": -12, "focus": {"lat": 36.030638, "lon": -83.434124, "zoom": 12}},
         {"name": "French Board", "region": "tennessee", "kind": "sea", "lat": 35.934, "lon": -83.817, "width": 141, "size": 18, "spacing": 0.6, "angle": 10, "focus": {"lat": 35.95287, "lon": -83.8099, "zoom": 12}},
@@ -1119,6 +1136,11 @@
         {"name": "Marsh Island", "region": "world", "kind": "island", "lat": 29.58615, "lon": -91.82773, "width": 141, "size": 23}
     ],
     "12": [
+        {"name": "Staked Plains", "region": "texx", "kind": "landscape", "lat": 33.028, "lon": -102.12, "width": 148, "size": 20, "focus": {"lat": 33.028, "lon": -102.12, "zoom": 12}},
+        {"name": "Nueces Bay", "region": "texx", "kind": "sea", "lat": 27.8594, "lon": -97.469, "width": 128, "size": 20, "focus": {"lat": 27.85, "lon": -97.375, "zoom": 12}},
+        {"name": "Buffalo Bayou", "region": "texx", "kind": "sea", "lat": 29.755, "lon": -95.31, "width": 140, "size": 19, "focus": {"lat": 29.76126, "lon": -95.37648, "zoom": 12}},
+        {"name": "Calaveras Lake", "region": "texx", "kind": "sea", "lat": 29.298, "lon": -98.325, "width": 150, "size": 19, "focus": {"lat": 29.299, "lon": -98.325, "zoom": 12}},
+        {"name": "Rio San Antonio", "region": "texx", "kind": "sea", "lat": 29.3902, "lon": -98.4896, "width": 154, "size": 18, "angle": 52, "focus": {"lat": 29.4247, "lon": -98.4908, "zoom": 12}},
         {"name": "Roanoke Island", "region": "north-carolina", "kind": "island", "lat": 35.837, "lon": -75.671, "width": 155, "size": 20, "focus": {"lat": 35.888611, "lon": -75.661389, "zoom": 12}},
         {"name": "French Board", "region": "tennessee", "kind": "sea", "lat": 35.934, "lon": -83.817, "width": 141, "size": 18, "spacing": 0.6, "angle": 10, "focus": {"lat": 35.95287, "lon": -83.8099, "zoom": 12}},
         {"name": "Douglas Lake", "region": "tennessee", "kind": "sea", "lat": 35.993, "lon": -83.433, "width": 132, "size": 18, "spacing": 0.6, "angle": -12, "focus": {"lat": 36.030638, "lon": -83.434124, "zoom": 12}},

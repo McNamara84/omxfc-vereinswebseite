@@ -1,0 +1,50 @@
+.city-plan[data-atlas="texx"] {
+    --ink: #102c38;
+    --paper: #fff9eb;
+    --teal: #066965;
+    --gold: #f8c574;
+}
+.city-plan[data-atlas="texx"] nav { flex-wrap: wrap; }
+.city-plan[data-atlas="texx"] nav button { min-height: 42px; }
+.city-plan[data-atlas="texx"] .plan-ruin + .city-plan-label { color: var(--gold); }
+/* Die benachbarten Punkte bleiben bei ihren Koordinaten. Auch der volle Name ist anwählbar. */
+.city-plan[data-atlas="texx"] .city-plan-map button:not(.plan-marker) { width: .9cqw; }
+.city-plan[data-atlas="texx"] .city-plan-map :is([data-site="main-plaza-kathedrale"],
+    [data-site="main-plaza-main-plaza"], [data-site="almadome-almadome"],
+    [data-site="almadome-transportplattform"]):not(.plan-marker) { width: .55cqw; }
+.texx-sections {
+    container-type: inline-size;
+    color: var(--paper);
+    background: var(--ink);
+}
+.texx-heading, .texx-caption { padding: 2.4cqw 4.8cqw; }
+.texx-heading p { color: var(--gold); font: 500 max(13px, 1.32cqw) ui-monospace, monospace; text-transform: uppercase; }
+.texx-heading h3 { font: 600 max(21px, 3cqw) 'Source Serif 4', Georgia, serif; }
+.texx-cutaway {
+    display: grid;
+    grid-template-columns: 460fr 582fr;
+    margin-inline: 4.8cqw;
+    align-items: center;
+    background: #15232a;
+}
+.texx-cutaway img { width: 100%; height: auto; }
+.texx-levels { display: grid; align-self: stretch; background: var(--paper); }
+.texx-levels button {
+    color: var(--ink);
+    text-align: left;
+    padding: 1cqw 2cqw 1cqw 6cqw;
+    position: relative;
+    font: 400 max(15px, 1.5cqw)/1.35 'Figtree', sans-serif;
+    border-bottom: 1px solid #102c3833;
+}
+.texx-levels strong { display: block; font-size: 1.1em; }
+.texx-levels span { position: absolute; left: 2cqw; font-weight: 700; }
+.texx-sections button:is(:hover, :focus-visible, [aria-pressed=true]) { color: white; background: var(--teal); }
+.texx-caption { display: flex; align-items: center; gap: 2cqw; min-height: 9cqw; }
+.texx-caption button { min-width: 108px; min-height: 42px; }
+@container (max-width: 720px) {
+    .texx-cutaway { grid-template-columns: 1fr; }
+    .texx-cutaway img { max-height: 42vh; object-fit: contain; }
+    .texx-levels button { padding: 12px 12px 12px 34px; }
+    .texx-caption { flex-wrap: wrap; padding-block: 16px; }
+}

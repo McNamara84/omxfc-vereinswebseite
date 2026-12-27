@@ -8,6 +8,8 @@ import floydaa from '../../resources/maps/maddraxiversum/floydaa.json';
 import virginia from '../../resources/maps/maddraxiversum/virginia.json';
 import northCarolina from '../../resources/maps/maddraxiversum/north-carolina.json';
 import southCarolina from '../../resources/maps/maddraxiversum/south-carolina.json';
+import texx from '../../resources/maps/maddraxiversum/texx.json';
+import texxPlans from '../../resources/views/maddraxiversum/texx-plans.blade.php?raw';
 import georgia from '../../resources/maps/maddraxiversum/georgia.json';
 import georgiaPlans from '../../resources/views/maddraxiversum/georgia-plans.blade.php?raw';
 import tennessee from '../../resources/maps/maddraxiversum/tennessee.json';
@@ -856,7 +858,8 @@ function openCityPlan(name = 'Waashton', admin = true, fog = true) {
     const dialog = find('[data-city-plan]');
     const atlas = places.find(p => p.name === name).planAtlas ?? 'waashton';
     dialog.dataset.atlas = atlas;
-    const catalogue = { maryland, waashton, floydaa, virginia, tennessee, 'north-carolina': northCarolina, 'south-carolina': southCarolina, georgia }[atlas];
+    const catalogue = { maryland, waashton, floydaa, virginia, tennessee, 'north-carolina': northCarolina, 'south-carolina': southCarolina, georgia, texx }[atlas];
+    if (atlas === 'texx') dialog.querySelector('[data-plan-lines]').insertAdjacentHTML('beforebegin', texxPlans);
     if (atlas === 'georgia') dialog.querySelector('[data-plan-lines]').insertAdjacentHTML('beforebegin', georgiaPlans);
     dialog.dataset.cityPlan = JSON.stringify(catalogue);
     const profiles = Object.entries(catalogue.sections).filter(([, section]) => section.profile);
@@ -902,6 +905,45 @@ function openCityPlan(name = 'Waashton', admin = true, fog = true) {
     expect(dialog.showModal).toHaveBeenCalledOnce();
     return dialog;
 }
+
+it('opens the Texx city sites, cutaways and historical plans without mixing their time periods', () => {
+    const dialog = openCityPlan('Saan’tono');
+    const select = selector => dialog.querySelector(selector);
+    const goto = id => select('[data-section="' + id + '"]').click();
+    const terrain = select('.city-plan-map img');
+    expect(terrain.getAttribute('src')).toContain('/ittalya/texx/saan-tono');
+    expect(select('[data-plan-points]').querySelectorAll('button')).toHaveLength(6);
+    select('[data-site="saan-tono-alamo"] .city-plan-label').click();
+    select('[data-plan-next]').click();
+    expect(select('[data-plan-year]').textContent).toBe('2555');
+    expect(select('[data-plan-art="alamo"]').style.display).toBe('');
+    select('[data-plan-labels]').click();
+    expect(dialog.classList.contains('city-plan-unlabelled')).toBe(true);
+    goto('keller');
+    const sheet = select('[data-plan-diagram="keller"]');
+    expect(sheet.hidden).toBe(false);
+    expect(select('.city-plan-map').hidden).toBe(true);
+    expect(select('[data-plan-art="alamo"]').style.display).toBe('none');
+    sheet.querySelector('[data-site="keller-4"]').click();
+    expect(select('[data-plan-title]').textContent).toBe('Die tiefere Brutkammer');
+    expect(sheet.querySelector('[data-plan-caption]').textContent).toContain('2555');
+    sheet.querySelector('[data-plan-reset]').click();
+    expect(select('[data-plan-title]').textContent).toBe('Die Snäkkenfarm');
+    select('[data-plan-fog]').click();
+    goto('praerie');
+    goto('tower');
+    expect(sheet.hidden).toBe(true);
+    expect(select('[data-plan-diagram="tower"]').hidden).toBe(false);
+    goto('greet-playns');
+    goto('fort');
+    expect(select('[data-plan-year]').textContent).toBe('2517');
+    expect(terrain.getAttribute('src')).toBe('/karte/welt/texx/fort');
+    expect(select('[data-plan-art="fort"]').style.display).toBe('');
+    goto('woodsboro');
+    expect(select('[data-plan-year]').textContent).toBe('2556');
+    expect(select('[data-plan-art="fort"]').style.display).toBe('none');
+    expect(select('[data-site="woodsboro"]').classList.contains('plan-marker')).toBe(true);
+});
 
 it('opens one Alentaa marker with three city sites and keeps the labels linked to the map', () => {
     const dialog = openCityPlan('Alentaa', false);

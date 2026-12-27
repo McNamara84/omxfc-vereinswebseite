@@ -70,6 +70,10 @@ Der eingezeichnete Seeweg ist eine Annäherung an die Küsten der Karte von 2556
 
 Mit aktivem Kartennebel bleibt der Seeweg zwischen den Häfen sichtbar. Der Etappenbericht nennt die Zwischenhalte erst, wenn New York und New Jersey beide freigeschaltet sind.
 
+## MX 42 im Panhandle
+
+Die [Stationen in Texx](maddraxiversum-texx.md) verbinden Fort Woodsboro, das Nachtlager im Waldhain, die Siedlung der Biisonjäger und das Medical Science Center. Die Reise beginnt in Memvess. Die Lage der drei Prärieorte folgt den Richtungen im Roman. Die Verbindungslinien sind geschätzt. Die Weiterreise in MX 44 und der Besuch in MX 53 verwenden denselben Standort in Amarillo.
+
 ## Expedition und Kratersee
 
 Grundlage für die 50 Romane und 41 Etappen sind die korrigierten Pläne `docs/plans/reiserouten/3-Expedition.md` und `docs/plans/reiserouten/4-Kratersee.md`. Der [Figma-Entwurf](https://www.figma.com/design/6Tau95fWdKDKxEzYjIWRUk/Maddraxiversum?node-id=271-230) und das [Prüfblatt](https://www.figma.com/design/6Tau95fWdKDKxEzYjIWRUk/Maddraxiversum?node-id=272-205) zeigen die Umsetzung am Kratersee.

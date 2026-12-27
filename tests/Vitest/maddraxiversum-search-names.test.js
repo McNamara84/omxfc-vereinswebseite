@@ -9,7 +9,8 @@ const place = name => places.find(item => item.name === name);
 it('keeps present-day place names apart from the aliases that reveal wiki cities', () => {
     expect(place('Coellen')).toMatchObject({ aliases: ['Coellen (Coellen-Welt)'], searchNames: ['Köln'] });
     expect(place('Baarmen').searchNames).toEqual(['Barmen', 'Wuppertal']);
-    expect(places.filter(item => item.searchNames)).toHaveLength(70);
+    expect(place('Saan’tono')).toMatchObject({ aliases: ['Santoonio', "Saan'tono"], searchNames: ['San Antonio'] });
+    expect(places.filter(item => item.searchNames)).toHaveLength(74);
     for (const { name, aliases = [], searchNames: today = [] } of places) {
         expect(today.filter(value => [name, ...aliases].includes(value))).toEqual([]);
     }
@@ -17,7 +18,8 @@ it('keeps present-day place names apart from the aliases that reveal wiki cities
 
 it('lists present-day names only for free-standing map names', () => {
     expect(Object.keys(searchNames).filter(name => !free.some(label => label.name === name))).toEqual([]);
-    expect(Object.keys(searchNames)).toHaveLength(86);
+    expect(Object.keys(searchNames)).toHaveLength(87);
+    expect(searchNames['Greet Playns']).toEqual(['Great Plains']);
     expect(searchNames).toMatchObject({ Eisgebirge: ['Alpen'], 'Midaa-See': ['Indischer Ozean'], Midmeer: ['Mittelmeer'] });
 });
 
