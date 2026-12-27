@@ -310,3 +310,67 @@ it('moves focus to cancel when a changed price exceeds the balance', async () =>
     expect(dialog.dispatchEvent(new Event('cancel', { cancelable: true }))).toBe(true);
     expect(http.post).toHaveBeenCalledOnce();
 });
+
+it('buys the search from its button in either view and reopens it after the reload', async () => {
+    root.dataset.searchPurchase = '/ortssuche/freischalten';
+    root.dataset.searchOffer = JSON.stringify({ search: true, title: 'Ortssuche', cost: 50, notice: null });
+    http.post.mockRejectedValueOnce({ response: { status: 422, data: {
+        offers: [], cycleOffers: {}, searchOffer: { search: true, title: 'Ortssuche', cost: 60, notice: null },
+        wallet: { availableBaxx: 70 }, message: 'Preis geändert',
+    } } }).mockResolvedValueOnce({ status: 201 });
+    const changed = vi.fn();
+    root.addEventListener('searchofferchange', changed);
+    mount([], { availableBaxx: 70 })(false); // auch ohne Kartennebel
+    root.dispatchEvent(new Event('searchrequest'));
+    expect(find('#country-title').textContent).toBe('Ortssuche freischalten');
+    expect(find('#country-balance').textContent).toContain('auch unter ihrem heutigen Namen.');
+    confirm().click();
+    await Promise.resolve();
+    expect(confirm().textContent).toBe('Für 60 Baxx freischalten');
+    expect(JSON.parse(root.dataset.searchOffer).cost).toBe(60);
+    expect(changed).toHaveBeenCalledOnce();
+    confirm().click();
+    await Promise.resolve();
+    expect(http.post).toHaveBeenLastCalledWith('/ortssuche/freischalten', { cost: 60 }, expect.anything());
+    expect(refresh).toHaveBeenCalledWith(map, undefined, true);
+});
+
+it('explains a missing balance and a stopped sale of the search without a purchase button', () => {
+    const offer = { search: true, title: 'Ortssuche', cost: 50, notice: null };
+    root.dataset.searchOffer = JSON.stringify(offer);
+    mount([], { availableBaxx: 45 });
+    const request = () => root.dispatchEvent(new Event('searchrequest'));
+    request();
+    expect(find('#country-balance').textContent).toContain('Dir fehlen noch 5 Baxx.');
+    expect(confirm().hidden).toBe(true);
+    dialog.close();
+    root.dataset.searchOffer = JSON.stringify({ ...offer, notice: 'Erscheint mit dem nächsten Update' });
+    request();
+    expect(find('#country-title').textContent).toBe('Ortssuche');
+    expect(find('#country-balance').textContent).toBe('Erscheint mit dem nächsten Update');
+    expect(confirm().hidden).toBe(true);
+});
+
+it('reloads without a second booking when the search was bought in another window', async () => {
+    root.dataset.searchPurchase = '/ortssuche/freischalten';
+    root.dataset.searchOffer = JSON.stringify({ search: true, title: 'Ortssuche', cost: 50, notice: null });
+    http.post.mockRejectedValueOnce({ response: { status: 422, data: {
+        offers: [], cycleOffers: {}, searchOffer: null, wallet: { availableBaxx: 20 }, message: 'Bereits freigeschaltet',
+    } } });
+    mount([], { availableBaxx: 70 });
+    root.dispatchEvent(new Event('searchrequest'));
+    confirm().click();
+    await Promise.resolve();
+    expect(http.post).toHaveBeenCalledOnce();
+    expect(refresh).toHaveBeenCalledOnce();
+    expect(confirm().hidden).toBe(true);
+});
+
+it('remembers to reopen the search only for exactly that value', () => {
+    const key = 'omxfc.maddraxiversum.afterPurchase';
+    const position = { lat: 50, lng: 2, zoom: 5 };
+    sessionStorage.setItem(key, JSON.stringify({ ...position, search: true }));
+    expect(purchaseViewport()).toEqual({ ...position, search: true });
+    sessionStorage.setItem(key, JSON.stringify({ ...position, search: 'ja' }));
+    expect(purchaseViewport()).toEqual(position);
+});

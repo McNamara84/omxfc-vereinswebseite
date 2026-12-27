@@ -52,12 +52,16 @@
                  @endif
                  data-world-zoom="{{ $worldZoom }}"
                  data-sea-zoom="{{ $seaZoom }}"
-                 @if ($offers || $cycleOffers)
+                 @if ($offers || $cycleOffers || $searchOffer)
                      data-cycle-offers="{{ json_encode($cycleOffers, JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE) }}"
                      data-cycle-purchase="{{ route('maddraxiversum.purchase-cycle', '__cycle__') }}"
                      data-country-offers="{{ json_encode($offers, JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE) }}"
                      data-country-purchase="{{ route('maddraxiversum.purchase', '__country__') }}"
                      data-country-wallet="{{ json_encode(['availableBaxx' => $wallet['availableBaxx'], 'warning' => $wallet['warning']], JSON_THROW_ON_ERROR) }}"
+                     @if ($searchOffer)
+                         data-search-offer="{{ json_encode($searchOffer, JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE) }}"
+                         data-search-purchase="{{ route('maddraxiversum.purchase-search') }}"
+                     @endif
                  @endif
                  @if ($review !== null)
                      data-feedback-position="{{ json_encode($review, JSON_THROW_ON_ERROR) }}"
@@ -127,7 +131,7 @@
                 @include('maddraxiversum.city-plan', ['plan' => $georgia, 'atlas' => 'georgia', 'name' => 'Georgia', 'title' => 'Schauplätze von Georgia'])
             @endif
             @include('maddraxiversum.feedback')
-            @if ($offers || $cycleOffers)
+            @if ($offers || $cycleOffers || $searchOffer)
                 @include('maddraxiversum.countries')
             @endif
         @else

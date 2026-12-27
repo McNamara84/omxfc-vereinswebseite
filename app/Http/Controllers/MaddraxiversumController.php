@@ -125,6 +125,7 @@ class MaddraxiversumController extends Controller
                 ? File::json(resource_path('maps/maddraxiversum/georgia.json')) : null,
             'offers' => $offers,
             'cycleOffers' => $context['access']?->cycleOffers() ?? [],
+            'searchOffer' => $context['access']?->searchOffer(),
             'baseReward' => $fog ? null : Reward::active()->where('slug', MaddraxiversumAccess::BASE)->first(),
             'wallet' => $review === null ? $this->rewards->getWalletState($request->user()) : null,
             'maxZoom' => self::MAX_ZOOM,

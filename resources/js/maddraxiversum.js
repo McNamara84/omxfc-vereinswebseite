@@ -179,7 +179,7 @@ export function mountMaddraxiversum(root, { signal: parentSignal } = {}) {
     const atlas = root.parentElement.querySelector('[data-millan]') && mountAtlas(root, map, scale, signal, initial,
         () => (fogActive ? fogLayer : worldLayer).getLayers()[1]);
     const places = root.dataset.places && mountMapPlaces(root, map, cityToggle, signal, fogActive, atlas);
-    const search = places && mountMapSearch(root, map, { places, labels, signal, fog: fogActive });
+    const search = places && mountMapSearch(root, map, { places, labels, signal, fog: fogActive, open: initial?.search });
     const gliders = L.layerGroup();
     if (fogActive) fogLayer.addTo(map);
     else {

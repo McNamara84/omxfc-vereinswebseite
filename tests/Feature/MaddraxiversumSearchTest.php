@@ -194,3 +194,26 @@ test('only an unlocked search puts the search field on the map', function (): vo
     $review = app(MapFeedbackLink::class)->url(['lat' => 44, 'lng' => 11, 'zoom' => 9, 'fog' => true], [], []);
     $this->get($review)->assertOk()->assertDontSee($field, false);
 });
+
+test('the map offers the search on its own once every country and cycle is owned', function (): void {
+    $parts = ['data-search-offer=', 'data-search-purchase="'.route('maddraxiversum.purchase-search').'"', 'data-country-dialog'];
+    $this->actingAs($member = $this->unlockedMapMember(cycles: array_keys(MaddraxiversumAccess::CYCLES)));
+    $page = $this->get('/maddraxiversum')->assertOk();
+    foreach ($parts as $part) {
+        $page->assertSee($part, false);
+    }
+    expect($page->viewData('searchOffer'))->toMatchArray(['title' => 'Ortssuche', 'cost' => 50]);
+
+    $this->grantMapSearch($member);
+    $page = $this->get('/maddraxiversum')->assertOk();
+    foreach ($parts as $part) {
+        $page->assertDontSee($part, false);
+    }
+
+    $this->actingAs($this->actingMember('Vorstand'));
+    $review = app(MapFeedbackLink::class)->url(['lat' => 44, 'lng' => 11, 'zoom' => 9, 'fog' => true], [], []);
+    $page = $this->get($review)->assertOk();
+    foreach ($parts as $part) {
+        $page->assertDontSee($part, false);
+    }
+});

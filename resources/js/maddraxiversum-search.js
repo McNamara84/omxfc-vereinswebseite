@@ -5,12 +5,12 @@ import '../css/maddraxiversum-search.css';
 
 const ringPane = 'map-search';
 
-function searchButton(map) {
+function searchButton(map, label) {
     const control = L.control({ position: 'topleft' });
     const button = document.createElement('button');
     button.type = 'button';
-    button.title = 'Orte suchen';
-    button.setAttribute('aria-label', 'Orte suchen');
+    button.title = label;
+    button.setAttribute('aria-label', label);
     control.onAdd = () => {
         const container = document.createElement('div');
         container.className = 'leaflet-bar map-search-toggle';
@@ -22,14 +22,34 @@ function searchButton(map) {
     return { control, button };
 }
 
-export function mountMapSearch(root, map, { places, labels, signal, fog }) {
+// Vor dem Kauf führt dieselbe Lupe mit einem Schloss zum Kaufdialog.
+function mountSearchOffer(root, map, signal) {
+    const label = () => {
+        const { title, notice } = JSON.parse(root.dataset.searchOffer);
+        return notice ? `${title} · ${notice}` : `${title} freischalten`;
+    };
+    const { control, button } = searchButton(map, label());
+    button.className = 'map-search-locked';
+    button.setAttribute('aria-haspopup', 'dialog');
+    button.addEventListener('click', () => root.dispatchEvent(new Event('searchrequest')), { signal });
+    root.addEventListener('searchofferchange', () => {
+        button.title = label();
+        button.setAttribute('aria-label', label());
+    }, { signal });
+    signal.addEventListener('abort', () => control.remove(), { once: true });
+}
+
+export function mountMapSearch(root, map, { places, labels, signal, fog, open: openNow = false }) {
     const form = root.parentElement.querySelector('#map-search');
-    if (!form) return;
+    if (!form) {
+        if (root.dataset.searchOffer) mountSearchOffer(root, map, signal);
+        return;
+    }
     const input = form.querySelector('[role="combobox"]');
     const list = form.querySelector('[role="listbox"]');
     const status = form.querySelector('[role="status"]');
     const note = root.parentElement.querySelector('[data-map-search-note]');
-    const { control, button } = searchButton(map);
+    const { control, button } = searchButton(map, 'Orte suchen');
     button.setAttribute('aria-controls', form.id);
     button.setAttribute('aria-expanded', 'false');
     map.createPane(ringPane);
@@ -190,6 +210,7 @@ export function mountMapSearch(root, map, { places, labels, signal, fog }) {
         clearRing();
         control.remove();
     }, { once: true });
+    if (openNow) open();
 
     return {
         setFog(active) {

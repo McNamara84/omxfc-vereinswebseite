@@ -25,7 +25,7 @@ async function type(value) {
     await tick();
 }
 
-const mount = () => mountMapSearch(root, map, { places, labels, signal: controller.signal, fog: true });
+const mount = options => mountMapSearch(root, map, { places, labels, signal: controller.signal, fog: true, ...options });
 
 beforeEach(() => {
     controller = new AbortController();
@@ -235,4 +235,38 @@ it('stays away without an unlocked search', () => {
     panel().remove();
     expect(mount()).toBeUndefined();
     expect(toggle()).toBeNull();
+});
+
+it('offers the locked search on the same button and asks for the purchase dialog', () => {
+    panel().remove();
+    root.dataset.searchOffer = JSON.stringify({ search: true, title: 'Ortssuche', cost: 50, notice: null });
+    const request = vi.fn();
+    root.addEventListener('searchrequest', request);
+    mount();
+    expect(toggle().getAttribute('aria-label')).toBe('Ortssuche freischalten');
+    expect(toggle().getAttribute('aria-haspopup')).toBe('dialog');
+    toggle().click();
+    expect(request).toHaveBeenCalledOnce();
+    expect(labels.catalog).not.toHaveBeenCalled();
+});
+
+it('names a stopped sale on the button, also when the sale stops after loading', () => {
+    panel().remove();
+    const offer = { search: true, title: 'Ortssuche', cost: 50, notice: null };
+    root.dataset.searchOffer = JSON.stringify(offer);
+    mount();
+    root.dataset.searchOffer = JSON.stringify({ ...offer, notice: 'Erscheint mit dem nächsten Update' });
+    root.dispatchEvent(new Event('searchofferchange'));
+    expect(toggle().getAttribute('aria-label')).toBe('Ortssuche · Erscheint mit dem nächsten Update');
+    expect(toggle().title).toBe('Ortssuche · Erscheint mit dem nächsten Update');
+    controller.abort();
+    expect(toggle()).toBeNull();
+});
+
+it('opens right away after the purchase', async () => {
+    mount({ open: true });
+    expect(panel().hidden).toBe(false);
+    expect(document.activeElement).toBe(input());
+    await type('alpen');
+    expect(options()).toHaveLength(1);
 });
