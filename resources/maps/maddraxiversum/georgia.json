@@ -1,0 +1,2229 @@
+{
+    "name": "Georgia",
+    "sections": {
+        "uebersicht": {
+            "group": "Karte",
+            "name": "Georgia",
+            "title": "Georgia",
+            "category": "Meeraka",
+            "description": "Von den Appalachen bis zur Alanta-See verändert sich das Land. Bei Alentaa weiden Biisons im Grasland. Im Süden stehen Zypressen im dunklen Wasser.",
+            "note": "Georgia · Landschaft 2556",
+            "url": "https://de.maddraxikon.com/index.php?title=Georgia&oldid=125881",
+            "next": "norden",
+            "points": [
+                {
+                    "site": "alentaa",
+                    "x": 477,
+                    "y": 287,
+                    "labelX": 505,
+                    "labelY": 287,
+                    "width": 100,
+                    "direction": "Nordöstlich des alten Flughafens, westlich der Sutton-Farm.",
+                    "next": "alentaa",
+                    "marker": true
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Alentaa",
+                    "text": "Nordöstlich des alten Flughafens, westlich der Sutton-Farm."
+                }
+            ],
+            "origin": [
+                8226,
+                12829
+            ],
+            "scale": 1,
+            "zoom": 7,
+            "distance": "100 km",
+            "scaleWidth": 97,
+            "labels": [
+                {
+                    "kind": "state",
+                    "name": "Georgia",
+                    "x": 568,
+                    "y": 406
+                },
+                {
+                    "kind": "water",
+                    "name": "Alanta-See",
+                    "x": 927,
+                    "y": 590
+                }
+            ]
+        },
+        "norden": {
+            "group": "Karte",
+            "name": "Norden",
+            "title": "Im Norden",
+            "category": "Georgia",
+            "description": "Am Fuß der bewaldeten Höhen liegt Alentaa. Östlich der Stadt ragen Felsen aus dem Grasland. Dort lag die Farm des Doggar-Züchters Sutton.",
+            "note": "Georgia · Landschaft 2556",
+            "url": "https://de.maddraxikon.com/index.php?title=Georgia&oldid=125881",
+            "next": "umland",
+            "points": [
+                {
+                    "site": "alentaa",
+                    "x": 490,
+                    "y": 492,
+                    "labelX": 518,
+                    "labelY": 492,
+                    "width": 100,
+                    "direction": "Nordöstlich des alten Flughafens, westlich der Sutton-Farm.",
+                    "next": "alentaa",
+                    "marker": true
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Alentaa",
+                    "text": "Nordöstlich des alten Flughafens, westlich der Sutton-Farm."
+                }
+            ],
+            "origin": [
+                16915,
+                25741
+            ],
+            "scale": 1,
+            "zoom": 8,
+            "distance": "50 km",
+            "scaleWidth": 99,
+            "labels": [
+                {
+                    "kind": "state",
+                    "name": "Georgia",
+                    "x": 639,
+                    "y": 701
+                }
+            ]
+        },
+        "sueden": {
+            "group": "Karte",
+            "name": "Süden",
+            "title": "Im Süden",
+            "category": "Georgia",
+            "description": "Flüsse verzweigen sich auf ihrem Weg zur Alanta-See. Weiter südlich gehen die Niederungen in die Sümpfe von Floydaa über.",
+            "note": "Georgia · Landschaft 2556",
+            "url": "https://de.maddraxikon.com/index.php?title=Georgia&oldid=125881",
+            "next": "sumpfguertel",
+            "points": [],
+            "more": [
+                {
+                    "heading": "Weiter zum Ausschnitt · Der Sumpfgürtel",
+                    "text": "Von Georgia bis Floydaa reichen die Sümpfe. Über dem brackigen Wasser stehen hohe Zypressen und Mangroven. Heiße Quellen wärmen das Wasser."
+                }
+            ],
+            "origin": [
+                17084,
+                26368
+            ],
+            "scale": 1,
+            "zoom": 8,
+            "distance": "50 km",
+            "scaleWidth": 96,
+            "labels": [
+                {
+                    "kind": "state",
+                    "name": "Georgia",
+                    "x": 496,
+                    "y": 126
+                },
+                {
+                    "kind": "water",
+                    "name": "Alanta-See",
+                    "x": 981,
+                    "y": 555
+                }
+            ]
+        },
+        "appalachen": {
+            "group": "Bergland",
+            "name": "Appalachen",
+            "title": "Appalachen",
+            "category": "Bergland",
+            "description": "Die bewaldeten Kämme der Appalachen ziehen von Norden durch Georgia und weiter nach Alabama. Hier geht das Gebirge ins Hügelland über.",
+            "note": "Appalachen · Meeraka",
+            "url": "https://de.maddraxikon.com/index.php?title=Appalachen&oldid=124482",
+            "next": "hoehenzuege",
+            "points": [
+                {
+                    "site": "alentaa",
+                    "x": 452,
+                    "y": 758,
+                    "labelX": 324,
+                    "labelY": 758,
+                    "width": 100,
+                    "direction": "Nordöstlich des alten Flughafens, westlich der Sutton-Farm.",
+                    "next": "alentaa",
+                    "marker": true
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Alentaa",
+                    "text": "Nordöstlich des alten Flughafens, westlich der Sutton-Farm."
+                }
+            ],
+            "origin": [
+                34358,
+                51708
+            ],
+            "scale": 1,
+            "zoom": 9,
+            "distance": "25 km",
+            "scaleWidth": 99,
+            "labels": [
+                {
+                    "kind": "range",
+                    "name": "Appalachen",
+                    "x": 570,
+                    "y": 372
+                }
+            ]
+        },
+        "hoehenzuege": {
+            "group": "Bergland",
+            "name": "Höhenzüge",
+            "title": "Höhenzüge",
+            "category": "Appalachen",
+            "description": "Die Flanken liegen dicht beieinander. Wasser hat tiefe Kerben in die Hänge geschnitten. An den schmalen Graten tritt heller Fels zutage.",
+            "note": "Appalachen · Meeraka",
+            "url": "https://de.maddraxikon.com/index.php?title=Appalachen&oldid=124482",
+            "next": "quelltaeler",
+            "points": [],
+            "more": [
+                {
+                    "heading": "Weiter zum Ausschnitt · Quelltäler",
+                    "text": "Kleine Bäche laufen an den Hängen zusammen. Zwischen ihren Tälern steigen die dicht bewaldeten Rücken zum höchsten Teil des Kamms auf."
+                }
+            ],
+            "origin": [
+                69435,
+                103697
+            ],
+            "scale": 1,
+            "zoom": 10,
+            "distance": "10 km",
+            "scaleWidth": 80,
+            "labels": [
+                {
+                    "kind": "range",
+                    "name": "Appalachen",
+                    "x": 543,
+                    "y": 347
+                }
+            ]
+        },
+        "quelltaeler": {
+            "group": "Bergland",
+            "name": "Quelltäler",
+            "title": "Quelltäler",
+            "category": "Appalachen",
+            "description": "Kleine Bäche laufen an den Hängen zusammen. Zwischen ihren Tälern steigen die dicht bewaldeten Rücken zum höchsten Teil des Kamms auf.",
+            "note": "Appalachen · Meeraka",
+            "url": "https://de.maddraxikon.com/index.php?title=Appalachen&oldid=124482",
+            "next": "hauptkamm",
+            "points": [],
+            "more": [
+                {
+                    "heading": "Weiter zum Ausschnitt · Am Hauptkamm",
+                    "text": "Der hohe Rücken liegt im Norden Georgias. Ein dichtes Netz aus Seitentälern reicht fast bis an die Kuppe. Im Westen wird das Relief flacher."
+                }
+            ],
+            "origin": [
+                139479,
+                207601
+            ],
+            "scale": 1,
+            "zoom": 11,
+            "distance": "5 km",
+            "scaleWidth": 80
+        },
+        "hauptkamm": {
+            "group": "Bergland",
+            "name": "Hauptkamm",
+            "title": "Am Hauptkamm",
+            "category": "Appalachen",
+            "description": "Der hohe Rücken liegt im Norden Georgias. Ein dichtes Netz aus Seitentälern reicht fast bis an die Kuppe. Im Westen wird das Relief flacher.",
+            "note": "Appalachen · Meeraka",
+            "url": "https://de.maddraxikon.com/index.php?title=Appalachen&oldid=124482",
+            "next": "westen",
+            "points": [],
+            "more": [
+                {
+                    "heading": "Weiter zum Ausschnitt · Im Westen",
+                    "text": "Am Westrand des Gebirges folgen lang gestreckte Höhenzüge aufeinander. Auf der anderen Seite der bewaldeten Rücken liegt Alabama."
+                }
+            ],
+            "origin": [
+                279592,
+                415377
+            ],
+            "scale": 1,
+            "zoom": 12,
+            "distance": "2 km",
+            "scaleWidth": 64
+        },
+        "westen": {
+            "group": "Bergland",
+            "name": "Westen",
+            "title": "Im Westen",
+            "category": "Appalachen",
+            "description": "Am Westrand des Gebirges folgen lang gestreckte Höhenzüge aufeinander. Auf der anderen Seite der bewaldeten Rücken liegt Alabama.",
+            "note": "Appalachen · Meeraka",
+            "url": "https://de.maddraxikon.com/index.php?title=Appalachen&oldid=124482",
+            "next": "umland",
+            "points": [],
+            "more": [
+                {
+                    "heading": "Weiter zum Ausschnitt · Stadt und Umland",
+                    "text": "Alentaa liegt im hügeligen Grasland. Die Sonne brennt am Tag, doch in den Nächten kühlt es stark ab. Zwischen den Gehöften wohnen nur wenige Menschen."
+                }
+            ],
+            "origin": [
+                275112,
+                415997
+            ],
+            "scale": 1,
+            "zoom": 12,
+            "distance": "2 km",
+            "scaleWidth": 64
+        },
+        "umland": {
+            "group": "Alentaa",
+            "name": "Umland",
+            "title": "Stadt und Umland",
+            "category": "Alentaa",
+            "description": "Alentaa liegt im hügeligen Grasland. Die Sonne brennt am Tag, doch in den Nächten kühlt es stark ab. Zwischen den Gehöften wohnen nur wenige Menschen.",
+            "note": "Georgia · Landschaft 2556",
+            "url": "https://de.maddraxikon.com/index.php?title=Georgia&oldid=125881",
+            "next": "grasland",
+            "points": [
+                {
+                    "site": "alentaa",
+                    "x": 536,
+                    "y": 407,
+                    "labelX": 408,
+                    "labelY": 407,
+                    "width": 100,
+                    "direction": "Nordöstlich des alten Flughafens, westlich der Sutton-Farm.",
+                    "next": "alentaa",
+                    "marker": true
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Alentaa",
+                    "text": "Nordöstlich des alten Flughafens, westlich der Sutton-Farm."
+                }
+            ],
+            "origin": [
+                34275,
+                52058
+            ],
+            "scale": 1,
+            "zoom": 9,
+            "distance": "25 km",
+            "scaleWidth": 98
+        },
+        "grasland": {
+            "group": "Alentaa",
+            "name": "Grasland",
+            "title": "Grasland",
+            "category": "Alentaa",
+            "description": "Aus Nordosten führt eine Spur durch Sand und Kies auf die Stadt zu. Biisons grasen neben den Ruinen alter Gehöfte. Von Zeit zu Zeit ziehen große Rudel Steppenwölfe durch das Land.",
+            "note": "Georgia · Landschaft 2556",
+            "url": "https://de.maddraxikon.com/index.php?title=Georgia&oldid=125881",
+            "next": "stadtgebiet",
+            "points": [
+                {
+                    "site": "alentaa",
+                    "x": 430,
+                    "y": 435,
+                    "labelX": 302,
+                    "labelY": 435,
+                    "width": 100,
+                    "direction": "Nordöstlich des alten Flughafens, westlich der Sutton-Farm.",
+                    "next": "alentaa",
+                    "marker": true
+                },
+                {
+                    "site": "flughafen",
+                    "x": 403,
+                    "y": 537,
+                    "labelX": 431,
+                    "labelY": 537,
+                    "width": 173,
+                    "direction": "Südlich von Alentaa, etwas nach Westen versetzt.",
+                    "next": "flughafen",
+                    "marker": true
+                },
+                {
+                    "site": "sutton-farm",
+                    "x": 575,
+                    "y": 405,
+                    "labelX": 603,
+                    "labelY": 405,
+                    "width": 137,
+                    "direction": "Östlich von Alentaa, einen Kilometer südöstlich des Dorfes.",
+                    "next": "sutton-farm",
+                    "marker": true
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Alentaa",
+                    "text": "Nordöstlich des alten Flughafens, westlich der Sutton-Farm."
+                },
+                {
+                    "heading": "Alter Flughafen",
+                    "text": "Südlich von Alentaa, etwas nach Westen versetzt."
+                },
+                {
+                    "heading": "Sutton-Farm",
+                    "text": "Östlich von Alentaa, einen Kilometer südöstlich des Dorfes."
+                }
+            ],
+            "origin": [
+                69191,
+                104496
+            ],
+            "scale": 1,
+            "zoom": 10,
+            "distance": "10 km",
+            "scaleWidth": 79
+        },
+        "stadtgebiet": {
+            "group": "Alentaa",
+            "name": "Stadtgebiet",
+            "title": "Am Stadtrand",
+            "category": "Alentaa",
+            "description": "Die Menschen aus dem Dorf bei Suttons Farm kommen höchstens einmal im Monat zum Einkaufen nach Alentaa. Südlich der Stadt liegt der frühere Flughafen.",
+            "note": "Alentaa · MX 672",
+            "url": "https://de.maddraxikon.com/index.php?title=Alentaa&oldid=125883",
+            "next": "alentaa",
+            "points": [
+                {
+                    "site": "alentaa",
+                    "x": 510,
+                    "y": 361,
+                    "labelX": 382,
+                    "labelY": 361,
+                    "width": 100,
+                    "direction": "Nordöstlich des alten Flughafens, westlich der Sutton-Farm.",
+                    "next": "alentaa",
+                    "marker": true
+                },
+                {
+                    "site": "flughafen",
+                    "x": 457,
+                    "y": 565,
+                    "labelX": 485,
+                    "labelY": 565,
+                    "width": 173,
+                    "direction": "Südlich von Alentaa, etwas nach Westen versetzt.",
+                    "next": "flughafen",
+                    "marker": true
+                },
+                {
+                    "site": "sutton-farm",
+                    "x": 799,
+                    "y": 301,
+                    "labelX": 827,
+                    "labelY": 301,
+                    "width": 137,
+                    "direction": "Östlich von Alentaa, einen Kilometer südöstlich des Dorfes.",
+                    "next": "sutton-farm",
+                    "marker": true
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Alentaa",
+                    "text": "Nordöstlich des alten Flughafens, westlich der Sutton-Farm."
+                },
+                {
+                    "heading": "Alter Flughafen",
+                    "text": "Südlich von Alentaa, etwas nach Westen versetzt."
+                },
+                {
+                    "heading": "Sutton-Farm",
+                    "text": "Östlich von Alentaa, einen Kilometer südöstlich des Dorfes."
+                }
+            ],
+            "origin": [
+                138732,
+                209502
+            ],
+            "scale": 1,
+            "zoom": 11,
+            "distance": "5 km",
+            "scaleWidth": 79
+        },
+        "alentaa": {
+            "group": "Alentaa",
+            "name": "Alentaa",
+            "title": "Alentaa",
+            "category": "Stadt",
+            "description": "Die Stadt hieß früher Atlanta. Wer wohlhabend ist, fährt hier mit der Kutsche oder einem kleinen Dampfwagen. Zu den Doggar-Kämpfen kommen Zuschauer, die um hohe Einsätze wetten.",
+            "note": "Alentaa · MX 672",
+            "url": "https://de.maddraxikon.com/index.php?title=Alentaa&oldid=125883",
+            "next": "stadtplan",
+            "points": [
+                {
+                    "site": "alentaa",
+                    "x": 576,
+                    "y": 406,
+                    "labelX": 604,
+                    "labelY": 406,
+                    "width": 100,
+                    "direction": "Nordöstlich des alten Flughafens, westlich der Sutton-Farm.",
+                    "next": "stadtplan",
+                    "marker": true
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Der große Ring",
+                    "text": "In der Arena kämpfen Doggars. Nur wenige der Tiere überstehen zehn oder mehr Kämpfe."
+                },
+                {
+                    "heading": "Taylors Zucht",
+                    "text": "Der Züchter verdiente mit seinen Tieren ein Vermögen. Sutton hielt ihn für den Drahtzieher der Diebstähle."
+                },
+                {
+                    "heading": "Hardins Haus",
+                    "text": "Hier pflegte der Gunslinger Browen gesund. Etwa ein Jahr später halfen Matt und Aruula ihnen auf der Farm."
+                }
+            ],
+            "origin": [
+                277907,
+                419320
+            ],
+            "scale": 1,
+            "zoom": 12,
+            "distance": "2 km",
+            "scaleWidth": 63,
+            "story": "Die Stadt der Doggars"
+        },
+        "stadtplan": {
+            "group": "Alentaa",
+            "name": "Stadtplan",
+            "title": "In der Stadt",
+            "category": "Stadtplan",
+            "description": "Im großen Ring besiegten Taylors Doggars zwei Tiere von Sutton. Ein Dieb stahl drei weitere. Sutton verdächtigte Taylor, doch Hardin hatte den Diebstahl veranlasst.",
+            "note": "Alentaa · MX 672",
+            "url": "https://de.maddraxikon.com/index.php?title=Alentaa&oldid=125883",
+            "next": "alentaa",
+            "points": [
+                {
+                    "site": "haus",
+                    "x": 491,
+                    "y": 352,
+                    "labelX": 182,
+                    "labelY": 283,
+                    "width": 146,
+                    "direction": "Im Nordwesten der Stadt, nördlich des Rings.",
+                    "next": "alentaa"
+                },
+                {
+                    "site": "ring",
+                    "x": 530,
+                    "y": 484,
+                    "labelX": 254,
+                    "labelY": 585,
+                    "width": 137,
+                    "direction": "Im Südwesten der Stadt, südlich von Hardins Haus.",
+                    "next": "alentaa"
+                },
+                {
+                    "site": "zucht",
+                    "x": 797,
+                    "y": 288,
+                    "labelX": 868,
+                    "labelY": 196,
+                    "width": 155,
+                    "direction": "Im Nordosten der Stadt, jenseits des Rings.",
+                    "next": "alentaa"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Hardins Haus",
+                    "text": "Im Nordwesten der Stadt, nördlich des Rings."
+                },
+                {
+                    "heading": "Großer Ring",
+                    "text": "Im Südwesten der Stadt, südlich von Hardins Haus."
+                },
+                {
+                    "heading": "Taylors Zucht",
+                    "text": "Im Nordosten der Stadt, jenseits des Rings."
+                }
+            ],
+            "origin": [
+                834874,
+                1258771
+            ],
+            "scale": 3,
+            "zoom": 12,
+            "distance": "1 km",
+            "scaleWidth": 94,
+            "annotation": {
+                "x": 26,
+                "y": 643,
+                "width": 387,
+                "heading": "MX 672   /   Alentaa",
+                "text": "Die drei Schauplätze gehören zum gemeinsamen Ortsblatt der Stadt."
+            }
+        },
+        "nordosten": {
+            "group": "Alentaa",
+            "name": "Nordosten",
+            "title": "Aus Nordosten",
+            "category": "Alentaa",
+            "description": "Die Straße ist kaum mehr als eine Spur. Abseits davon liegen verfallene Höfe. Wer hier über Land reist, befindet sich außerhalb der Gerichtsbarkeit von Alentaa.",
+            "note": "Georgia · Landschaft 2556",
+            "url": "https://de.maddraxikon.com/index.php?title=Georgia&oldid=125881",
+            "next": "umgebung",
+            "points": [],
+            "more": [
+                {
+                    "heading": "Weiter zum Ausschnitt · Östlich der Stadt",
+                    "text": "Zwischen dem Hügelgrasland und dem Felsgebirge lag Suttons Farm. Der Brunnen dort war die einzige Wasserstelle an der Straße bis Alentaa."
+                }
+            ],
+            "origin": [
+                278829,
+                418541
+            ],
+            "scale": 1,
+            "zoom": 12,
+            "distance": "2 km",
+            "scaleWidth": 63,
+            "annotation": {
+                "x": 34,
+                "y": 592,
+                "width": 402,
+                "heading": "MX 672   /   Die Straße",
+                "text": "Zwischen den Gräsern verlieren sich die Spuren der Reisenden in Kies und Sand."
+            }
+        },
+        "umgebung": {
+            "group": "Sutton-Farm",
+            "name": "Umgebung",
+            "title": "Östlich der Stadt",
+            "category": "MX 672",
+            "description": "Zwischen dem Hügelgrasland und dem Felsgebirge lag Suttons Farm. Der Brunnen dort war die einzige Wasserstelle an der Straße bis Alentaa.",
+            "note": "Sutton-Farm · MX 672",
+            "url": "https://de.maddraxikon.com/index.php?title=Sutton-Farm&oldid=125882",
+            "next": "sutton-farm",
+            "points": [
+                {
+                    "site": "alentaa",
+                    "x": 249,
+                    "y": 410,
+                    "labelX": 277,
+                    "labelY": 410,
+                    "width": 100,
+                    "direction": "Nordöstlich des alten Flughafens, westlich der Sutton-Farm.",
+                    "next": "alentaa",
+                    "marker": true
+                },
+                {
+                    "site": "flughafen",
+                    "x": 196,
+                    "y": 614,
+                    "labelX": 224,
+                    "labelY": 614,
+                    "width": 173,
+                    "direction": "Südlich von Alentaa, etwas nach Westen versetzt.",
+                    "next": "flughafen",
+                    "marker": true
+                },
+                {
+                    "site": "sutton-farm",
+                    "x": 539,
+                    "y": 350,
+                    "labelX": 567,
+                    "labelY": 350,
+                    "width": 137,
+                    "direction": "Östlich von Alentaa, einen Kilometer südöstlich des Dorfes.",
+                    "next": "sutton-farm",
+                    "marker": true
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Alentaa",
+                    "text": "Nordöstlich des alten Flughafens, westlich der Sutton-Farm."
+                },
+                {
+                    "heading": "Alter Flughafen",
+                    "text": "Südlich von Alentaa, etwas nach Westen versetzt."
+                },
+                {
+                    "heading": "Sutton-Farm",
+                    "text": "Östlich von Alentaa, einen Kilometer südöstlich des Dorfes."
+                }
+            ],
+            "origin": [
+                138992,
+                209453
+            ],
+            "scale": 1,
+            "zoom": 11,
+            "distance": "5 km",
+            "scaleWidth": 79
+        },
+        "sutton-farm": {
+            "group": "Sutton-Farm",
+            "name": "Farm",
+            "title": "Sutton-Farm",
+            "category": "Früherer Ort",
+            "description": "2555 halfen Matt und Aruula dem Gunslinger Hardin und seiner Frau Browen, die Doggar-Zucht zu zerstören. Das nahe Dorf liegt rund einen Kilometer von der Hofstelle entfernt.",
+            "note": "Sutton-Farm · MX 672",
+            "url": "https://de.maddraxikon.com/index.php?title=Sutton-Farm&oldid=125882",
+            "next": "hofstelle",
+            "points": [
+                {
+                    "site": "sutton-farm",
+                    "x": 576,
+                    "y": 406,
+                    "labelX": 411,
+                    "labelY": 406,
+                    "width": 137,
+                    "direction": "Östlich von Alentaa, einen Kilometer südöstlich des Dorfes.",
+                    "next": "hofstelle",
+                    "marker": true
+                },
+                {
+                    "site": "dorf",
+                    "x": 564,
+                    "y": 377,
+                    "labelX": 267,
+                    "labelY": 240,
+                    "width": 191,
+                    "direction": "Etwa einen Kilometer nordwestlich der Hofstelle auf einer Anhöhe.",
+                    "next": "dorf"
+                },
+                {
+                    "site": "oase",
+                    "x": 608,
+                    "y": 461,
+                    "labelX": 462,
+                    "labelY": 603,
+                    "width": 100,
+                    "direction": "Rund zwei Kilometer südöstlich der Farm.",
+                    "next": "oase"
+                },
+                {
+                    "site": "mine",
+                    "x": 661,
+                    "y": 367,
+                    "labelX": 791,
+                    "labelY": 387,
+                    "width": 118,
+                    "direction": "Nordöstlich der Farm am Fuß des Felsrückens, südwestlich des Plateaus.",
+                    "next": "mine"
+                },
+                {
+                    "site": "versteck",
+                    "x": 686,
+                    "y": 339,
+                    "labelX": 761,
+                    "labelY": 209,
+                    "width": 182,
+                    "direction": "Im Felsgebirge nordöstlich der Mine, an der Wasserstelle auf dem Plateau.",
+                    "next": "versteck"
+                },
+                {
+                    "site": "waldrand",
+                    "x": 985,
+                    "y": 645,
+                    "labelX": 895,
+                    "labelY": 550,
+                    "width": 109,
+                    "direction": "Etwa 15 Kilometer südöstlich der Farm.",
+                    "next": "waldrand"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Sutton-Farm",
+                    "text": "Östlich von Alentaa, einen Kilometer südöstlich des Dorfes."
+                },
+                {
+                    "heading": "Dorf bei der Farm",
+                    "text": "Etwa einen Kilometer nordwestlich der Hofstelle auf einer Anhöhe."
+                },
+                {
+                    "heading": "Oase",
+                    "text": "Rund zwei Kilometer südöstlich der Farm."
+                },
+                {
+                    "heading": "Alte Mine",
+                    "text": "Nordöstlich der Farm am Fuß des Felsrückens, südwestlich des Plateaus."
+                },
+                {
+                    "heading": "Browens Versteck",
+                    "text": "Im Felsgebirge nordöstlich der Mine, an der Wasserstelle auf dem Plateau."
+                },
+                {
+                    "heading": "Waldrand",
+                    "text": "Etwa 15 Kilometer südöstlich der Farm."
+                }
+            ],
+            "origin": [
+                278486,
+                419201
+            ],
+            "scale": 1,
+            "zoom": 12,
+            "distance": "2 km",
+            "scaleWidth": 63
+        },
+        "hofstelle": {
+            "group": "Sutton-Farm",
+            "name": "Hofstelle 2556",
+            "title": "Die Hofstelle",
+            "category": "Ortsplan",
+            "description": "Suttons Leute waren geflohen, bevor Matt auf das Herrenhaus und das Gesindehaus feuerte. Die Doggars kamen frei. Vom Wirtschaftsgebäude ist kein späterer Zustand überliefert.",
+            "note": "Sutton-Farm · MX 672",
+            "url": "https://de.maddraxikon.com/index.php?title=Sutton-Farm&oldid=125882",
+            "next": "hof",
+            "points": [
+                {
+                    "site": "truemmer-herrenhaus",
+                    "x": 578,
+                    "y": 397,
+                    "labelX": 218,
+                    "labelY": 296,
+                    "width": 218,
+                    "direction": "Nördlich des Gesindehauses, westlich des Brunnens.",
+                    "next": "hof"
+                },
+                {
+                    "site": "truemmer-gesindehaus",
+                    "x": 587,
+                    "y": 414,
+                    "labelX": 272,
+                    "labelY": 543,
+                    "width": 228,
+                    "direction": "Südöstlich der Trümmer des Herrenhauses.",
+                    "next": "hof"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Trümmer · Herrenhaus",
+                    "text": "Nördlich des Gesindehauses, westlich des Brunnens."
+                },
+                {
+                    "heading": "Trümmer · Gesindehaus",
+                    "text": "Südöstlich der Trümmer des Herrenhauses."
+                }
+            ],
+            "origin": [
+                4185352,
+                6293701
+            ],
+            "scale": 15,
+            "zoom": 12,
+            "distance": "200 m",
+            "scaleWidth": 94,
+            "annotation": {
+                "x": 692,
+                "y": 146,
+                "width": 386,
+                "heading": "Nach dem Angriff",
+                "text": "Matt traf das Herrenhaus und das Gesindehaus mit zwei Salven aus PROTO."
+            }
+        },
+        "dorf": {
+            "group": "Sutton-Farm",
+            "name": "Das Dorf",
+            "title": "Dorf bei der Farm",
+            "category": "Ruinensiedlung",
+            "description": "Rund hundert Menschen lebten 2555 in den Ruinen. Sie bauten Zwinger und versorgten die Farm mit Nahrung. Im Dorf durfte niemand reiten. An der Hauptstraße lagen Saloon und Warenhaus.",
+            "note": "Sutton-Farm · MX 672",
+            "url": "https://de.maddraxikon.com/index.php?title=Sutton-Farm&oldid=125882",
+            "next": "oase",
+            "points": [
+                {
+                    "site": "dorf",
+                    "x": 576,
+                    "y": 406,
+                    "labelX": 604,
+                    "labelY": 406,
+                    "width": 191,
+                    "direction": "Etwa einen Kilometer nordwestlich der Hofstelle auf einer Anhöhe.",
+                    "next": "sutton-farm",
+                    "marker": true
+                },
+                {
+                    "site": "sutton-farm",
+                    "x": 637,
+                    "y": 551,
+                    "labelX": 665,
+                    "labelY": 551,
+                    "width": 137,
+                    "direction": "Östlich von Alentaa, einen Kilometer südöstlich des Dorfes.",
+                    "next": "sutton-farm",
+                    "marker": true
+                },
+                {
+                    "site": "saloon",
+                    "x": 545,
+                    "y": 407,
+                    "labelX": 267,
+                    "labelY": 320,
+                    "width": 100,
+                    "direction": "An der Hauptstraße im Südwesten, westlich des Warenhauses.",
+                    "next": "sutton-farm"
+                },
+                {
+                    "site": "warenhaus",
+                    "x": 616,
+                    "y": 374,
+                    "labelX": 770,
+                    "labelY": 290,
+                    "width": 118,
+                    "direction": "Im Nordosten an der Hauptstraße, östlich des Saloons.",
+                    "next": "sutton-farm"
+                },
+                {
+                    "site": "hauptstrasse",
+                    "x": 511,
+                    "y": 445,
+                    "labelX": 238,
+                    "labelY": 539,
+                    "width": 137,
+                    "direction": "Vom Südwesten nach Nordosten, vorbei an Saloon und Warenhaus.",
+                    "next": "sutton-farm"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Dorf bei der Farm",
+                    "text": "Etwa einen Kilometer nordwestlich der Hofstelle auf einer Anhöhe."
+                },
+                {
+                    "heading": "Sutton-Farm",
+                    "text": "Östlich von Alentaa, einen Kilometer südöstlich des Dorfes."
+                },
+                {
+                    "heading": "Saloon",
+                    "text": "An der Hauptstraße im Südwesten, westlich des Warenhauses."
+                },
+                {
+                    "heading": "Warenhaus",
+                    "text": "Im Nordosten an der Hauptstraße, östlich des Saloons."
+                },
+                {
+                    "heading": "Hauptstraße",
+                    "text": "Vom Südwesten nach Nordosten, vorbei an Saloon und Warenhaus."
+                }
+            ],
+            "origin": [
+                1394672,
+                2097484
+            ],
+            "scale": 5,
+            "zoom": 12,
+            "distance": "500 m",
+            "scaleWidth": 79
+        },
+        "oase": {
+            "group": "Sutton-Farm",
+            "name": "Die Oase",
+            "title": "Die Oase",
+            "category": "Umgebung",
+            "description": "Etwa eine halbe Stunde zu Fuß von der Farm liegt eine kleine Oase. Große Felsblöcke und eine Baumgruppe schirmen die Senke ab.",
+            "note": "Sutton-Farm · MX 672",
+            "url": "https://de.maddraxikon.com/index.php?title=Sutton-Farm&oldid=125882",
+            "next": "mine",
+            "points": [
+                {
+                    "site": "felsbloecke",
+                    "x": 557,
+                    "y": 414,
+                    "labelX": 247,
+                    "labelY": 476,
+                    "width": 127,
+                    "direction": "Im Südwesten der Senke gegenüber dem Wäldchen.",
+                    "next": "sutton-farm"
+                },
+                {
+                    "site": "waeldchen",
+                    "x": 583,
+                    "y": 388,
+                    "labelX": 715,
+                    "labelY": 307,
+                    "width": 109,
+                    "direction": "Nordöstlich der Felsblöcke am Rand der Senke.",
+                    "next": "sutton-farm"
+                },
+                {
+                    "site": "sutton-farm",
+                    "x": 416,
+                    "y": 132,
+                    "labelX": 497,
+                    "labelY": 134,
+                    "width": 137,
+                    "direction": "Östlich von Alentaa, einen Kilometer südöstlich des Dorfes.",
+                    "next": "sutton-farm"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Felsblöcke",
+                    "text": "Im Südwesten der Senke gegenüber dem Wäldchen."
+                },
+                {
+                    "heading": "Wäldchen",
+                    "text": "Nordöstlich der Felsblöcke am Rand der Senke."
+                },
+                {
+                    "heading": "Sutton-Farm",
+                    "text": "Östlich von Alentaa, einen Kilometer südöstlich des Dorfes."
+                }
+            ],
+            "origin": [
+                1394894,
+                2097904
+            ],
+            "scale": 5,
+            "zoom": 12,
+            "distance": "500 m",
+            "scaleWidth": 79,
+            "annotation": {
+                "x": 28,
+                "y": 634,
+                "width": 365,
+                "heading": "Von der Farm",
+                "text": "Etwa eine halbe Stunde zu Fuß bis in die geschützte Senke."
+            }
+        },
+        "mine": {
+            "group": "Sutton-Farm",
+            "name": "Die Mine",
+            "title": "Die alte Mine",
+            "category": "Felsgebirge",
+            "description": "Die Mine war schon zu Suttons Zeit verlassen. Vom Hauptgang zweigen viele Seitengänge ab. Weiter im Felsgebirge liegt ein Plateau mit einer Wasserstelle.",
+            "note": "Sutton-Farm · MX 672",
+            "url": "https://de.maddraxikon.com/index.php?title=Sutton-Farm&oldid=125882",
+            "next": "versteck",
+            "points": [
+                {
+                    "site": "mine",
+                    "x": 501,
+                    "y": 448,
+                    "labelX": 254,
+                    "labelY": 322,
+                    "width": 118,
+                    "direction": "Nordöstlich der Farm am Fuß des Felsrückens, südwestlich des Plateaus.",
+                    "next": "versteck"
+                },
+                {
+                    "site": "plateau",
+                    "x": 599,
+                    "y": 339,
+                    "labelX": 741,
+                    "labelY": 242,
+                    "width": 100,
+                    "direction": "Nordöstlich der Mine, oberhalb des alten Stollens.",
+                    "next": "versteck"
+                },
+                {
+                    "site": "sutton-farm",
+                    "x": 160,
+                    "y": 605,
+                    "labelX": 267,
+                    "labelY": 661,
+                    "width": 137,
+                    "direction": "Östlich von Alentaa, einen Kilometer südöstlich des Dorfes.",
+                    "next": "sutton-farm"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Alte Mine",
+                    "text": "Nordöstlich der Farm am Fuß des Felsrückens, südwestlich des Plateaus."
+                },
+                {
+                    "heading": "Plateau",
+                    "text": "Nordöstlich der Mine, oberhalb des alten Stollens."
+                },
+                {
+                    "heading": "Sutton-Farm",
+                    "text": "Östlich von Alentaa, einen Kilometer südöstlich des Dorfes."
+                }
+            ],
+            "origin": [
+                1116088,
+                1677824
+            ],
+            "scale": 4,
+            "zoom": 12,
+            "distance": "500 m",
+            "scaleWidth": 63,
+            "annotation": {
+                "x": 695,
+                "y": 615,
+                "width": 403,
+                "heading": "Verlassene Mine",
+                "text": "Zahlreiche Seitengänge zweigen ab. Ihr Verlauf ist nicht überliefert."
+            }
+        },
+        "versteck": {
+            "group": "Sutton-Farm",
+            "name": "Felsversteck",
+            "title": "Browens Versteck",
+            "category": "Felsgebirge",
+            "description": "Browen nutzte ein altes Banditenversteck. Sie brachte die gestohlenen Doggars in einer Höhle mit kleinem See und Wasserfall unter. Ein gedeckter Weg führte von dort zur Farm.",
+            "note": "Sutton-Farm · MX 672",
+            "url": "https://de.maddraxikon.com/index.php?title=Sutton-Farm&oldid=125882",
+            "next": "waldrand",
+            "points": [
+                {
+                    "site": "wasserstelle",
+                    "x": 634,
+                    "y": 317,
+                    "labelX": 787,
+                    "labelY": 231,
+                    "width": 146,
+                    "direction": "Auf dem Plateau östlich des Höhleneingangs.",
+                    "next": "mine"
+                },
+                {
+                    "site": "versteck",
+                    "x": 605,
+                    "y": 322,
+                    "labelX": 271,
+                    "labelY": 214,
+                    "width": 182,
+                    "direction": "Im Felsgebirge nordöstlich der Mine, an der Wasserstelle auf dem Plateau.",
+                    "next": "mine",
+                    "label": "Höhle am Plateau"
+                },
+                {
+                    "site": "hoehlen-see",
+                    "x": 616,
+                    "y": 332,
+                    "labelX": 742,
+                    "labelY": 425,
+                    "width": 200,
+                    "direction": "Im Höhleninneren, in der Zeichnung südöstlich des Zugangs.",
+                    "next": "mine"
+                },
+                {
+                    "site": "mine",
+                    "x": 483,
+                    "y": 459,
+                    "labelX": 279,
+                    "labelY": 553,
+                    "width": 118,
+                    "direction": "Nordöstlich der Farm am Fuß des Felsrückens, südwestlich des Plateaus.",
+                    "next": "mine"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Wasserstelle",
+                    "text": "Auf dem Plateau östlich des Höhleneingangs."
+                },
+                {
+                    "heading": "Höhle am Plateau",
+                    "text": "Im Felsgebirge nordöstlich der Mine, an der Wasserstelle auf dem Plateau."
+                },
+                {
+                    "heading": "See und Wasserfall",
+                    "text": "Im Höhleninneren, in der Zeichnung südöstlich des Zugangs."
+                },
+                {
+                    "heading": "Alte Mine",
+                    "text": "Nordöstlich der Farm am Fuß des Felsrückens, südwestlich des Plateaus."
+                }
+            ],
+            "origin": [
+                1395253,
+                2097381
+            ],
+            "scale": 5,
+            "zoom": 12,
+            "distance": "500 m",
+            "scaleWidth": 79,
+            "annotation": {
+                "x": 27,
+                "y": 583,
+                "width": 359,
+                "heading": "Das Versteck",
+                "text": "Browen versteckte die Doggars in der Höhle. Vom Plateau aus gab es einen direkten Weg zur Farm."
+            }
+        },
+        "waldrand": {
+            "group": "Sutton-Farm",
+            "name": "Waldrand",
+            "title": "Der Waldrand",
+            "category": "Umgebung",
+            "description": "Fünfzehn Kilometer weit mussten Suttons Opfer laufen, wenn sie den Wald erreichen wollten. Bis zum Morgengrauen zu überleben war ihre einzige Aussicht auf Rettung.",
+            "note": "Sutton-Farm · MX 672",
+            "url": "https://de.maddraxikon.com/index.php?title=Sutton-Farm&oldid=125882",
+            "next": "hatz",
+            "points": [],
+            "more": [
+                {
+                    "heading": "Weiter zum Ausschnitt · Die Hatz",
+                    "text": "Fünf Helfer mit Fackeln markierten die Strecke zum Wald. Nach einem Vorsprung der Gejagten ließ Sutton fünf Doggars los. Peete lenkte sie auf den letzten Posten und überlebte."
+                }
+            ],
+            "origin": [
+                278895,
+                419440
+            ],
+            "scale": 1,
+            "zoom": 12,
+            "distance": "2 km",
+            "scaleWidth": 63,
+            "labels": [
+                {
+                    "kind": "place",
+                    "name": "Waldrand",
+                    "x": 576,
+                    "y": 406
+                }
+            ]
+        },
+        "flughafen": {
+            "group": "Rückblicke",
+            "name": "Flughafen",
+            "title": "Alter Flughafen",
+            "category": "Früherer Ort",
+            "description": "Die Rev’rends lebten in den Rümpfen von Großraumflugzeugen. Noch 2517 war Alentaa Sitz des Ordens. Über die Bewohnung des Rollfelds im Jahr 2556 ist nichts überliefert.",
+            "note": "Alentaa · HC 18",
+            "url": "https://de.maddraxikon.com/index.php?title=Alentaa&oldid=125883",
+            "next": "rollfeld",
+            "points": [
+                {
+                    "site": "flughafen",
+                    "x": 576,
+                    "y": 406,
+                    "labelX": 604,
+                    "labelY": 406,
+                    "width": 173,
+                    "direction": "Südlich von Alentaa, etwas nach Westen versetzt.",
+                    "next": "rollfeld",
+                    "marker": true
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Alter Flughafen",
+                    "text": "Südlich von Alentaa, etwas nach Westen versetzt."
+                }
+            ],
+            "origin": [
+                277801,
+                419729
+            ],
+            "scale": 1,
+            "zoom": 12,
+            "distance": "2 km",
+            "scaleWidth": 63
+        },
+        "rollfeld": {
+            "group": "Rückblicke",
+            "name": "Das Rollfeld 2117",
+            "title": "Rollfeld 2117",
+            "category": "Rückblick",
+            "description": "2098 öffneten die Rev’rends einen Jumbojet. Bis 2117 wohnten hier fast 120 Menschen in drei Flugzeugrümpfen. Sie hielten ein Loch im vier bis fünf Meter dicken Eis zum Fischen offen.",
+            "note": "Alentaa · HC 18",
+            "url": "https://de.maddraxikon.com/index.php?title=Alentaa&oldid=125883",
+            "next": "flughafen",
+            "points": [
+                {
+                    "site": "flugzeuge",
+                    "x": 533,
+                    "y": 388,
+                    "labelX": 203,
+                    "labelY": 260,
+                    "width": 209,
+                    "direction": "Auf dem Rollfeld westlich des Eislochs, nordöstlich des Parkhauses.",
+                    "next": "flughafen"
+                },
+                {
+                    "site": "eisloch",
+                    "x": 670,
+                    "y": 409,
+                    "labelX": 809,
+                    "labelY": 279,
+                    "width": 100,
+                    "direction": "Östlich der Flugzeugrümpfe im vier bis fünf Meter dicken Eis.",
+                    "next": "flughafen"
+                },
+                {
+                    "site": "parkhaus",
+                    "x": 436,
+                    "y": 521,
+                    "labelX": 196,
+                    "labelY": 613,
+                    "width": 109,
+                    "direction": "Südwestlich der Flugzeugrümpfe am Rand des Rollfelds.",
+                    "next": "flughafen"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Unter dem Rollfeld",
+                    "text": "Eine vier bis fünf Meter dicke Eisschicht trennte die Siedlung vom Wasser. Arnold nannte das Wesen Oktopoo. Mit acht langen Armen brach es immer wieder durch das Eis."
+                }
+            ],
+            "origin": [
+                1669683,
+                2520405
+            ],
+            "scale": 6,
+            "zoom": 12,
+            "distance": "500 m",
+            "scaleWidth": 94,
+            "year": "2117",
+            "annotation": {
+                "x": 692,
+                "y": 582,
+                "width": 410,
+                "heading": "Unter dem Eis",
+                "text": "Arnold nannte das Wesen im Wasser Oktopoo. Acht Arme reichten aus dem Eisloch."
+            }
+        },
+        "atlanta": {
+            "group": "Rückblicke",
+            "name": "Atlanta 2012",
+            "title": "Atlanta 2012",
+            "category": "Rückblick",
+            "description": "Das damalige Atlanta war Sitz des Center for Disease Control. Der Name Atlanta blieb bei den Rev’rends bis 2517 in Gebrauch. Heute ist die Stadt als Alentaa bekannt.",
+            "note": "Alentaa · MX 15",
+            "url": "https://de.maddraxikon.com/index.php?title=Alentaa&oldid=125883",
+            "next": "alentaa",
+            "points": [
+                {
+                    "site": "atlanta",
+                    "x": 576,
+                    "y": 406,
+                    "labelX": 318,
+                    "labelY": 453,
+                    "width": 100,
+                    "direction": "Im Zentrum des Ausschnitts, südwestlich des Center for Disease Control.",
+                    "next": "alentaa"
+                },
+                {
+                    "site": "cdc",
+                    "x": 760,
+                    "y": 262,
+                    "labelX": 759,
+                    "labelY": 166,
+                    "width": 273,
+                    "direction": "Nordöstlich der Stadtmitte von Atlanta.",
+                    "next": "alentaa"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Atlanta",
+                    "text": "Im Zentrum des Ausschnitts, südwestlich des Center for Disease Control."
+                },
+                {
+                    "heading": "Center for Disease Control",
+                    "text": "Nordöstlich der Stadtmitte von Atlanta."
+                }
+            ],
+            "origin": [
+                277907,
+                419320
+            ],
+            "scale": 1,
+            "zoom": 12,
+            "distance": "2 km",
+            "scaleWidth": 63,
+            "year": "2012",
+            "annotation": {
+                "x": 29,
+                "y": 620,
+                "width": 393,
+                "heading": "Rückblick   /   MX 15",
+                "text": "Atlanta vor der Kometenkatastrophe. Der Standort ist im Stadtgebiet angenähert."
+            }
+        },
+        "hof": {
+            "group": "Rückblicke",
+            "name": "Der Hof 2555",
+            "title": "Der Hof 2555",
+            "category": "Rückblick",
+            "description": "Ein Torbogen führte zu den Korrals. Hinter dem Herrenhaus lagen die Zwinger und die Hütten für die Welpen. Ein hoher Zaun umgab den Trainingsplatz. Sutton hielt zuletzt sechzig ausgewachsene Doggars.",
+            "note": "Sutton-Farm · MX 672",
+            "url": "https://de.maddraxikon.com/index.php?title=Sutton-Farm&oldid=125882",
+            "next": "hofstelle",
+            "points": [
+                {
+                    "site": "torbogen",
+                    "x": 445,
+                    "y": 438,
+                    "labelX": 166,
+                    "labelY": 448,
+                    "width": 109,
+                    "direction": "Am westlichen Ende der Zufahrt vor den Korrals.",
+                    "next": "hofstelle"
+                },
+                {
+                    "site": "korrals",
+                    "x": 549,
+                    "y": 431,
+                    "labelX": 291,
+                    "labelY": 561,
+                    "width": 100,
+                    "direction": "Zwischen dem Torbogen und den Häusern, südwestlich des Herrenhauses.",
+                    "next": "hofstelle"
+                },
+                {
+                    "site": "herrenhaus",
+                    "x": 578,
+                    "y": 397,
+                    "labelX": 228,
+                    "labelY": 264,
+                    "width": 127,
+                    "direction": "Östlich der Korrals, nordwestlich von Gesindehaus und Brunnen.",
+                    "next": "hofstelle"
+                },
+                {
+                    "site": "geraetehaus",
+                    "x": 586,
+                    "y": 382,
+                    "labelX": 589,
+                    "labelY": 175,
+                    "width": 127,
+                    "direction": "Nördlich des Herrenhauses, westlich der Zwinger.",
+                    "next": "hofstelle"
+                },
+                {
+                    "site": "gesindehaus",
+                    "x": 587,
+                    "y": 414,
+                    "labelX": 506,
+                    "labelY": 653,
+                    "width": 137,
+                    "direction": "Südöstlich des Herrenhauses, südwestlich des Brunnens.",
+                    "next": "hofstelle"
+                },
+                {
+                    "site": "brunnen",
+                    "x": 597,
+                    "y": 398,
+                    "labelX": 729,
+                    "labelY": 564,
+                    "width": 100,
+                    "direction": "Östlich des Herrenhauses, zwischen Gesindehaus und Zwingern.",
+                    "next": "hofstelle"
+                },
+                {
+                    "site": "zwinger",
+                    "x": 619,
+                    "y": 391,
+                    "labelX": 806,
+                    "labelY": 261,
+                    "width": 100,
+                    "direction": "Hinter dem Herrenhaus, zwischen Brunnen und Trainingsplatz.",
+                    "next": "hofstelle"
+                },
+                {
+                    "site": "trainingsplatz",
+                    "x": 652,
+                    "y": 385,
+                    "labelX": 864,
+                    "labelY": 399,
+                    "width": 164,
+                    "direction": "Im Osten des Hofes, hinter den Zwingern.",
+                    "next": "hofstelle"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Torbogen",
+                    "text": "Am westlichen Ende der Zufahrt vor den Korrals."
+                },
+                {
+                    "heading": "Korrals",
+                    "text": "Zwischen dem Torbogen und den Häusern, südwestlich des Herrenhauses."
+                },
+                {
+                    "heading": "Herrenhaus",
+                    "text": "Östlich der Korrals, nordwestlich von Gesindehaus und Brunnen."
+                },
+                {
+                    "heading": "Gerätehaus",
+                    "text": "Nördlich des Herrenhauses, westlich der Zwinger."
+                },
+                {
+                    "heading": "Gesindehaus",
+                    "text": "Südöstlich des Herrenhauses, südwestlich des Brunnens."
+                },
+                {
+                    "heading": "Brunnen",
+                    "text": "Östlich des Herrenhauses, zwischen Gesindehaus und Zwingern."
+                },
+                {
+                    "heading": "Zwinger",
+                    "text": "Hinter dem Herrenhaus, zwischen Brunnen und Trainingsplatz."
+                },
+                {
+                    "heading": "Trainingsplatz",
+                    "text": "Im Osten des Hofes, hinter den Zwingern."
+                }
+            ],
+            "origin": [
+                4185352,
+                6293701
+            ],
+            "scale": 15,
+            "zoom": 12,
+            "distance": "200 m",
+            "scaleWidth": 94,
+            "year": "2555"
+        },
+        "hatz": {
+            "group": "Rückblicke",
+            "name": "Die Hatz",
+            "title": "Die Hatz",
+            "category": "Rückblick",
+            "description": "Fünf Helfer mit Fackeln markierten die Strecke zum Wald. Nach einem Vorsprung der Gejagten ließ Sutton fünf Doggars los. Peete lenkte sie auf den letzten Posten und überlebte.",
+            "note": "Sutton-Farm · MX 672",
+            "url": "https://de.maddraxikon.com/index.php?title=Sutton-Farm&oldid=125882",
+            "next": "sutton-farm",
+            "points": [
+                {
+                    "site": "sutton-farm",
+                    "x": 428,
+                    "y": 252,
+                    "labelX": 239,
+                    "labelY": 175,
+                    "width": 137,
+                    "direction": "Östlich von Alentaa, einen Kilometer südöstlich des Dorfes.",
+                    "next": "hof"
+                },
+                {
+                    "site": "waldrand",
+                    "x": 837,
+                    "y": 490,
+                    "labelX": 874,
+                    "labelY": 596,
+                    "width": 109,
+                    "direction": "Etwa 15 Kilometer südöstlich der Farm.",
+                    "next": "waldrand"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Zum Wald",
+                    "text": "Die Messlinie veranschaulicht die Entfernung von 15 Kilometern. Der Weg der Gejagten und die Standorte der fünf Helfer sind nicht überliefert."
+                }
+            ],
+            "origin": [
+                278634,
+                419355
+            ],
+            "scale": 1,
+            "zoom": 12,
+            "distance": "2 km",
+            "scaleWidth": 63,
+            "year": "2555",
+            "annotation": {
+                "x": 36,
+                "y": 603,
+                "width": 394,
+                "heading": "Fünf Streckenposten",
+                "text": "Die Messlinie vergleicht Start und Ziel. Die Positionen der Fackeln sind offen."
+            }
+        },
+        "huegelland": {
+            "group": "Flussland",
+            "name": "Hügelland",
+            "title": "Zum Tiefland",
+            "category": "Georgia",
+            "description": "Die letzten Hügel laufen nach Südosten aus. Zwischen den bewaldeten Höhen werden die Täler breiter, bis die Flüsse weit in die Ebene ausschwingen.",
+            "note": "Georgia · Landschaft 2556",
+            "url": "https://de.maddraxikon.com/index.php?title=Georgia&oldid=125881",
+            "next": "flussboegen",
+            "points": [],
+            "more": [
+                {
+                    "heading": "Weiter zum Ausschnitt · Die Flussbögen",
+                    "text": "Der Fluss windet sich durch feuchte Niederungen. In seinen Außenkurven rückt der Wald bis ans Wasser. An den Innenufern liegen helle Sandflächen."
+                }
+            ],
+            "origin": [
+                34526,
+                52628
+            ],
+            "scale": 1,
+            "zoom": 9,
+            "distance": "25 km",
+            "scaleWidth": 97,
+            "labels": [
+                {
+                    "kind": "state",
+                    "name": "Georgia",
+                    "x": 669,
+                    "y": 327
+                }
+            ]
+        },
+        "flussboegen": {
+            "group": "Flussland",
+            "name": "Flussbögen",
+            "title": "Die Flussbögen",
+            "category": "Flussland",
+            "description": "Der Fluss windet sich durch feuchte Niederungen. In seinen Außenkurven rückt der Wald bis ans Wasser. An den Innenufern liegen helle Sandflächen.",
+            "note": "Georgia · Landschaft 2556",
+            "url": "https://de.maddraxikon.com/index.php?title=Georgia&oldid=125881",
+            "next": "zusammenfluss",
+            "points": [],
+            "more": [
+                {
+                    "heading": "Weiter zum Ausschnitt · Zusammenfluss",
+                    "text": "Zwei Zuflüsse treffen in der Ebene aufeinander. An ihren Ufern zieht sich ein Band aus Auwald nach Südosten, der Alanta-See entgegen."
+                }
+            ],
+            "origin": [
+                70305,
+                105868
+            ],
+            "scale": 1,
+            "zoom": 10,
+            "distance": "10 km",
+            "scaleWidth": 77
+        },
+        "zusammenfluss": {
+            "group": "Flussland",
+            "name": "Zusammenfluss",
+            "title": "Zusammenfluss",
+            "category": "Flussland",
+            "description": "Zwei Zuflüsse treffen in der Ebene aufeinander. An ihren Ufern zieht sich ein Band aus Auwald nach Südosten, der Alanta-See entgegen.",
+            "note": "Georgia · Landschaft 2556",
+            "url": "https://de.maddraxikon.com/index.php?title=Georgia&oldid=125881",
+            "next": "auwald",
+            "points": [],
+            "more": [
+                {
+                    "heading": "Weiter zum Ausschnitt · Im Auwald",
+                    "text": "Zwischen den Flussarmen ist der Boden oft nass. Wo sich das Wasser zurückzieht, bleiben kleine Seen, Schilfflächen und feuchte Waldinseln zurück."
+                }
+            ],
+            "origin": [
+                141375,
+                212581
+            ],
+            "scale": 1,
+            "zoom": 11,
+            "distance": "5 km",
+            "scaleWidth": 77
+        },
+        "auwald": {
+            "group": "Flussland",
+            "name": "Auwald",
+            "title": "Im Auwald",
+            "category": "Flussland",
+            "description": "Zwischen den Flussarmen ist der Boden oft nass. Wo sich das Wasser zurückzieht, bleiben kleine Seen, Schilfflächen und feuchte Waldinseln zurück.",
+            "note": "Georgia · Landschaft 2556",
+            "url": "https://de.maddraxikon.com/index.php?title=Georgia&oldid=125881",
+            "next": "suedwesten",
+            "points": [],
+            "more": [
+                {
+                    "heading": "Weiter zum Ausschnitt · Südwesten",
+                    "text": "Das Gelände fällt zur Grenze von Floydaa ab. In den feuchten Senken beginnt das Sumpfland, das sich über die Grenze hinweg fortsetzt."
+                }
+            ],
+            "origin": [
+                283297,
+                425551
+            ],
+            "scale": 1,
+            "zoom": 12,
+            "distance": "2 km",
+            "scaleWidth": 62
+        },
+        "suedwesten": {
+            "group": "Flussland",
+            "name": "Südwesten",
+            "title": "Südwesten",
+            "category": "Georgia",
+            "description": "Das Gelände fällt zur Grenze von Floydaa ab. In den feuchten Senken beginnt das Sumpfland, das sich über die Grenze hinweg fortsetzt.",
+            "note": "Floydaa · Meeraka",
+            "url": "https://de.maddraxikon.com/index.php?title=Floydaa&oldid=124988",
+            "next": "sumpfguertel",
+            "points": [],
+            "more": [
+                {
+                    "heading": "Weiter zum Ausschnitt · Der Sumpfgürtel",
+                    "text": "Von Georgia bis Floydaa reichen die Sümpfe. Über dem brackigen Wasser stehen hohe Zypressen und Mangroven. Heiße Quellen wärmen das Wasser."
+                }
+            ],
+            "origin": [
+                277326,
+                428340
+            ],
+            "scale": 1,
+            "zoom": 12,
+            "distance": "2 km",
+            "scaleWidth": 61
+        },
+        "sumpfguertel": {
+            "group": "Sümpfe",
+            "name": "Sumpfgürtel",
+            "title": "Der Sumpfgürtel",
+            "category": "MX 36",
+            "description": "Von Georgia bis Floydaa reichen die Sümpfe. Über dem brackigen Wasser stehen hohe Zypressen und Mangroven. Heiße Quellen wärmen das Wasser.",
+            "note": "Georgia · MX 36",
+            "url": "https://de.maddraxikon.com/index.php?title=Georgia&oldid=125881",
+            "next": "zypressen",
+            "points": [],
+            "more": [
+                {
+                    "heading": "Weiter zum Ausschnitt · Zypressenwald",
+                    "text": "Vor der Kometenkatastrophe waren die Sümpfe gefährdete Schutzgebiete. Inzwischen steht der Wald auf weiten Flächen wieder im Wasser."
+                }
+            ],
+            "origin": [
+                34976,
+                53234
+            ],
+            "scale": 1,
+            "zoom": 9,
+            "distance": "25 km",
+            "scaleWidth": 95
+        },
+        "zypressen": {
+            "group": "Sümpfe",
+            "name": "Zypressen",
+            "title": "Zypressenwald",
+            "category": "Sümpfe",
+            "description": "Vor der Kometenkatastrophe waren die Sümpfe gefährdete Schutzgebiete. Inzwischen steht der Wald auf weiten Flächen wieder im Wasser.",
+            "note": "Georgia · MX 36",
+            "url": "https://de.maddraxikon.com/index.php?title=Georgia&oldid=125881",
+            "next": "sumpfwald",
+            "points": [],
+            "more": [
+                {
+                    "heading": "Weiter zum Ausschnitt · Im Sumpfwald",
+                    "text": "2517 kamen Matt, Philipp Hollyday und Rorke auf dem Weg nach Canaral durch das Sumpfland. Die Räder ihres gepanzerten Lasters sanken immer tiefer in den Boden."
+                }
+            ],
+            "origin": [
+                70588,
+                106968
+            ],
+            "scale": 1,
+            "zoom": 10,
+            "distance": "10 km",
+            "scaleWidth": 76
+        },
+        "sumpfwald": {
+            "group": "Sümpfe",
+            "name": "Sumpfwald",
+            "title": "Im Sumpfwald",
+            "category": "Sümpfe",
+            "description": "2517 kamen Matt, Philipp Hollyday und Rorke auf dem Weg nach Canaral durch das Sumpfland. Die Räder ihres gepanzerten Lasters sanken immer tiefer in den Boden.",
+            "note": "Georgia · MX 36",
+            "url": "https://de.maddraxikon.com/index.php?title=Georgia&oldid=125881",
+            "next": "schwarzwasser",
+            "points": [],
+            "more": [
+                {
+                    "heading": "Weiter zum Ausschnitt · Schwarzwasser",
+                    "text": "Nur schmale Streifen festen Bodens trennen die dunklen Tümpel. Über den warmen Wasserflächen hängt schwüle Luft. Zwischen den Bäumen schwirren Moskitos."
+                }
+            ],
+            "origin": [
+                141723,
+                214411
+            ],
+            "scale": 1,
+            "zoom": 11,
+            "distance": "5 km",
+            "scaleWidth": 76
+        },
+        "schwarzwasser": {
+            "group": "Sümpfe",
+            "name": "Schwarzwasser",
+            "title": "Schwarzwasser",
+            "category": "Sümpfe",
+            "description": "Nur schmale Streifen festen Bodens trennen die dunklen Tümpel. Über den warmen Wasserflächen hängt schwüle Luft. Zwischen den Bäumen schwirren Moskitos.",
+            "note": "Georgia · MX 36",
+            "url": "https://de.maddraxikon.com/index.php?title=Georgia&oldid=125881",
+            "next": "gezeitenkueste",
+            "points": [],
+            "more": [
+                {
+                    "heading": "Weiter zum Ausschnitt · Gezeitenküste",
+                    "text": "Im Osten reicht die Alanta-See weit in die flache Küstenebene. Die alten Flussmündungen öffnen sich zu Buchten. Dazwischen ragen noch einzelne Höhen aus dem Wasser."
+                }
+            ],
+            "origin": [
+                284040,
+                429438
+            ],
+            "scale": 1,
+            "zoom": 12,
+            "distance": "2 km",
+            "scaleWidth": 61
+        },
+        "gezeitenkueste": {
+            "group": "Küste",
+            "name": "Gezeitenküste",
+            "title": "Gezeitenküste",
+            "category": "Alanta-See",
+            "description": "Im Osten reicht die Alanta-See weit in die flache Küstenebene. Die alten Flussmündungen öffnen sich zu Buchten. Dazwischen ragen noch einzelne Höhen aus dem Wasser.",
+            "note": "Georgia · Landschaft 2556",
+            "url": "https://de.maddraxikon.com/index.php?title=Georgia&oldid=125881",
+            "next": "watt",
+            "points": [],
+            "more": [
+                {
+                    "heading": "Weiter zum Ausschnitt · Watt und Buchten",
+                    "text": "Die helle Wasserfarbe zeichnet die flachen Bereiche vor der Küste nach. An den geschützten Rändern gehen die Priele in Marschland über."
+                }
+            ],
+            "origin": [
+                35280,
+                52977
+            ],
+            "scale": 1,
+            "zoom": 9,
+            "distance": "25 km",
+            "scaleWidth": 96,
+            "labels": [
+                {
+                    "kind": "water",
+                    "name": "Alanta-See",
+                    "x": 943,
+                    "y": 532
+                }
+            ]
+        },
+        "watt": {
+            "group": "Küste",
+            "name": "Watten",
+            "title": "Watt und Buchten",
+            "category": "Küste",
+            "description": "Die helle Wasserfarbe zeichnet die flachen Bereiche vor der Küste nach. An den geschützten Rändern gehen die Priele in Marschland über.",
+            "note": "Georgia · Landschaft 2556",
+            "url": "https://de.maddraxikon.com/index.php?title=Georgia&oldid=125881",
+            "next": "delta",
+            "points": [],
+            "more": [
+                {
+                    "heading": "Weiter zum Ausschnitt · Das Delta",
+                    "text": "Vom früheren Delta sind nur die höher gelegenen Flächen übrig. Die alten Wasserläufe bleiben als tiefe, dunklere Rinnen im Meeresboden erkennbar."
+                }
+            ],
+            "origin": [
+                71246,
+                106434
+            ],
+            "scale": 1,
+            "zoom": 10,
+            "distance": "10 km",
+            "scaleWidth": 77,
+            "labels": [
+                {
+                    "kind": "water",
+                    "name": "Alanta-See",
+                    "x": 873,
+                    "y": 509
+                }
+            ]
+        },
+        "delta": {
+            "group": "Küste",
+            "name": "Delta",
+            "title": "Das Delta",
+            "category": "Küste",
+            "description": "Vom früheren Delta sind nur die höher gelegenen Flächen übrig. Die alten Wasserläufe bleiben als tiefe, dunklere Rinnen im Meeresboden erkennbar.",
+            "note": "Georgia · Landschaft 2556",
+            "url": "https://de.maddraxikon.com/index.php?title=Georgia&oldid=125881",
+            "next": "inselreste",
+            "points": [],
+            "more": [
+                {
+                    "heading": "Weiter zum Ausschnitt · Inselreste",
+                    "text": "Bei acht Metern höherem Meeresspiegel liegen große Teile der früheren Küste im Wasser. Die erhaltenen Inseln gehören zu Georgia. Die Alanta-See ist mit dem Grundzugang sichtbar."
+                }
+            ],
+            "origin": [
+                142999,
+                213604
+            ],
+            "scale": 1,
+            "zoom": 11,
+            "distance": "5 km",
+            "scaleWidth": 77
+        },
+        "inselreste": {
+            "group": "Küste",
+            "name": "Inselreste",
+            "title": "Inselreste",
+            "category": "Küste",
+            "description": "Bei acht Metern höherem Meeresspiegel liegen große Teile der früheren Küste im Wasser. Die erhaltenen Inseln gehören zu Georgia. Die Alanta-See ist mit dem Grundzugang sichtbar.",
+            "note": "Georgia · Landschaft 2556",
+            "url": "https://de.maddraxikon.com/index.php?title=Georgia&oldid=125881",
+            "next": "grenzfluss",
+            "points": [],
+            "more": [
+                {
+                    "heading": "Weiter zum Ausschnitt · Der Grenzfluss",
+                    "text": "Am nordöstlichen Rand Georgias folgt die Grenze zu South Carolina dem Fluss. Auf der alten Meeraka-Karte trennt ein Fluss die Gegenden um Alentaa und Coolamba."
+                }
+            ],
+            "origin": [
+                286600,
+                427437
+            ],
+            "scale": 1,
+            "zoom": 12,
+            "distance": "2 km",
+            "scaleWidth": 61
+        },
+        "grenzfluss": {
+            "group": "Küste",
+            "name": "Grenzfluss",
+            "title": "Der Grenzfluss",
+            "category": "Küste",
+            "description": "Am nordöstlichen Rand Georgias folgt die Grenze zu South Carolina dem Fluss. Auf der alten Meeraka-Karte trennt ein Fluss die Gegenden um Alentaa und Coolamba.",
+            "note": "Meeraka-Karte · Meeraka",
+            "url": "https://de.maddraxikon.com/index.php?title=Datei%3AMeeraka.jpg",
+            "next": "uebersicht",
+            "points": [],
+            "more": [
+                {
+                    "heading": "Weiter zum Ausschnitt · Georgia",
+                    "text": "Von den Appalachen bis zur Alanta-See verändert sich das Land. Bei Alentaa weiden Biisons im Grasland. Im Süden stehen Zypressen im dunklen Wasser."
+                }
+            ],
+            "origin": [
+                287264,
+                424809
+            ],
+            "scale": 1,
+            "zoom": 12,
+            "distance": "2 km",
+            "scaleWidth": 62
+        }
+    },
+    "sites": {
+        "alentaa": {
+            "name": "Alentaa",
+            "title": "Alentaa",
+            "kind": "town",
+            "category": "Stadt",
+            "description": "Hardin fand Browen schwer verletzt an der Straße und brachte sie nach Alentaa. Nach ihrer Heirat wollten die beiden hier ein Kautionsbüro eröffnen. Ob sie es eröffneten, ist offen.",
+            "note": "Alentaa · MX 672",
+            "url": "https://de.maddraxikon.com/index.php?title=Alentaa&oldid=125883"
+        },
+        "flughafen": {
+            "name": "Alter Flughafen",
+            "title": "Alter Flughafen",
+            "kind": "old",
+            "category": "Früherer Ort",
+            "description": "Die Rev’rends lebten in den Rümpfen von Großraumflugzeugen. Noch 2517 war Alentaa Sitz des Ordens. Über die Bewohnung des Rollfelds im Jahr 2556 ist nichts überliefert.",
+            "note": "Alentaa · HC 18",
+            "url": "https://de.maddraxikon.com/index.php?title=Alentaa&oldid=125883"
+        },
+        "sutton-farm": {
+            "name": "Sutton-Farm",
+            "title": "Sutton-Farm",
+            "kind": "old",
+            "category": "Früherer Ort",
+            "description": "2555 halfen Matt und Aruula dem Gunslinger Hardin und seiner Frau Browen, die Doggar-Zucht zu zerstören. Das nahe Dorf liegt rund einen Kilometer von der Hofstelle entfernt.",
+            "note": "Sutton-Farm · MX 672",
+            "url": "https://de.maddraxikon.com/index.php?title=Sutton-Farm&oldid=125882"
+        },
+        "dorf": {
+            "name": "Dorf bei der Farm",
+            "title": "Dorf bei der Farm",
+            "kind": "ruin",
+            "category": "Ruinensiedlung",
+            "description": "Rund hundert Menschen lebten 2555 in den Ruinen. Sie bauten Zwinger und versorgten die Farm mit Nahrung. Im Dorf durfte niemand reiten. An der Hauptstraße lagen Saloon und Warenhaus.",
+            "note": "Sutton-Farm · MX 672",
+            "url": "https://de.maddraxikon.com/index.php?title=Sutton-Farm&oldid=125882"
+        },
+        "haus": {
+            "name": "Hardins Haus",
+            "title": "Hardins Haus",
+            "kind": "other",
+            "category": "Stadtplan",
+            "description": "Hardin fand Browen schwer verletzt und nahm sie bei sich auf. Nach ihrer Genesung heirateten die beiden.",
+            "note": "Alentaa · MX 672",
+            "url": "https://de.maddraxikon.com/index.php?title=Die_vor_die_Hunde_gehen&oldid=122300"
+        },
+        "ring": {
+            "name": "Großer Ring",
+            "title": "Großer Ring",
+            "kind": "other",
+            "category": "Stadtplan",
+            "description": "Zwei Doggars von Sutton unterlagen hier den Tieren von Taylor. Die Zuschauer setzten hohe Summen auf den Ausgang der Kämpfe.",
+            "note": "Alentaa · MX 672",
+            "url": "https://de.maddraxikon.com/index.php?title=Die_vor_die_Hunde_gehen&oldid=122300"
+        },
+        "zucht": {
+            "name": "Taylors Zucht",
+            "title": "Taylors Zucht",
+            "kind": "other",
+            "category": "Stadtplan",
+            "description": "Taylors Doggars brachten ihm ein Vermögen ein. Sutton hielt den Züchter für den Auftraggeber der Diebstähle.",
+            "note": "Alentaa · MX 672",
+            "url": "https://de.maddraxikon.com/index.php?title=Die_vor_die_Hunde_gehen&oldid=122300"
+        },
+        "oase": {
+            "name": "Oase",
+            "title": "Oase",
+            "kind": "park",
+            "category": "Grasland",
+            "description": "Etwa eine halbe Stunde zu Fuß von der Farm liegt eine kleine Oase. Große Felsblöcke und eine Baumgruppe schirmen die Senke ab.",
+            "note": "Sutton-Farm · MX 672",
+            "url": "https://de.maddraxikon.com/index.php?title=Sutton-Farm&oldid=125882"
+        },
+        "mine": {
+            "name": "Alte Mine",
+            "title": "Alte Mine",
+            "kind": "old",
+            "category": "Früherer Ort",
+            "description": "Die Mine war schon zu Suttons Zeit verlassen. Vom Hauptgang zweigen viele Seitengänge ab. Weiter im Felsgebirge liegt ein Plateau mit einer Wasserstelle.",
+            "note": "Sutton-Farm · MX 672",
+            "url": "https://de.maddraxikon.com/index.php?title=Sutton-Farm&oldid=125882"
+        },
+        "versteck": {
+            "name": "Browens Versteck",
+            "title": "Browens Versteck",
+            "kind": "other",
+            "category": "Höhle",
+            "description": "Browen nutzte ein altes Banditenversteck. Sie brachte die gestohlenen Doggars in einer Höhle mit kleinem See und Wasserfall unter. Ein gedeckter Weg führte von dort zur Farm.",
+            "note": "Sutton-Farm · MX 672",
+            "url": "https://de.maddraxikon.com/index.php?title=Sutton-Farm&oldid=125882"
+        },
+        "waldrand": {
+            "name": "Waldrand",
+            "title": "Waldrand",
+            "kind": "park",
+            "category": "Grasland",
+            "description": "Fünfzehn Kilometer weit mussten Suttons Opfer laufen, wenn sie den Wald erreichen wollten. Bis zum Morgengrauen zu überleben war ihre einzige Aussicht auf Rettung.",
+            "note": "Sutton-Farm · MX 672",
+            "url": "https://de.maddraxikon.com/index.php?title=Sutton-Farm&oldid=125882"
+        },
+        "truemmer-herrenhaus": {
+            "name": "Trümmer · Herrenhaus",
+            "title": "Trümmer · Herrenhaus",
+            "kind": "ruin",
+            "category": "Hofstelle",
+            "description": "Matt zerstörte das Herrenhaus, nachdem Suttons Leute geflohen waren.",
+            "note": "Sutton-Farm · MX 672",
+            "url": "https://de.maddraxikon.com/index.php?title=Sutton-Farm&oldid=125882"
+        },
+        "truemmer-gesindehaus": {
+            "name": "Trümmer · Gesindehaus",
+            "title": "Trümmer · Gesindehaus",
+            "kind": "ruin",
+            "category": "Hofstelle",
+            "description": "Matt feuerte auch auf das Gesindehaus. Die Tiere wurden befreit.",
+            "note": "Sutton-Farm · MX 672",
+            "url": "https://de.maddraxikon.com/index.php?title=Sutton-Farm&oldid=125882"
+        },
+        "saloon": {
+            "name": "Saloon",
+            "title": "Saloon",
+            "kind": "other",
+            "category": "Schauplatz",
+            "description": "Der Saloon lag an der Hauptstraße des Dorfes. Wer ins Dorf kam, musste vom Reittier absteigen.",
+            "note": "Sutton-Farm · MX 672",
+            "url": "https://de.maddraxikon.com/index.php?title=Sutton-Farm&oldid=125882"
+        },
+        "warenhaus": {
+            "name": "Warenhaus",
+            "title": "Warenhaus",
+            "kind": "other",
+            "category": "Schauplatz",
+            "description": "Das Warenhaus lag wie der Saloon an der Hauptstraße. Zum Stoffkauf fuhren Dorfbewohner auch nach Alentaa.",
+            "note": "Sutton-Farm · MX 672",
+            "url": "https://de.maddraxikon.com/index.php?title=Sutton-Farm&oldid=125882"
+        },
+        "hauptstrasse": {
+            "name": "Hauptstraße",
+            "title": "Hauptstraße",
+            "kind": "other",
+            "category": "Schauplatz",
+            "description": "Im Dorf galt ein Reitverbot. Entlang der Hauptstraße standen die Gebäude der kleinen Siedlung.",
+            "note": "Sutton-Farm · MX 672",
+            "url": "https://de.maddraxikon.com/index.php?title=Sutton-Farm&oldid=125882"
+        },
+        "felsbloecke": {
+            "name": "Felsblöcke",
+            "title": "Felsblöcke",
+            "kind": "park",
+            "category": "Oase",
+            "description": "Große Felsblöcke schirmen die kleine Oase im Grasland ab.",
+            "note": "Sutton-Farm · MX 672",
+            "url": "https://de.maddraxikon.com/index.php?title=Sutton-Farm&oldid=125882"
+        },
+        "waeldchen": {
+            "name": "Wäldchen",
+            "title": "Wäldchen",
+            "kind": "park",
+            "category": "Oase",
+            "description": "Die Baumgruppe liegt an der geschützten Senke, etwa eine halbe Stunde Fußweg von der Farm entfernt.",
+            "note": "Sutton-Farm · MX 672",
+            "url": "https://de.maddraxikon.com/index.php?title=Sutton-Farm&oldid=125882"
+        },
+        "plateau": {
+            "name": "Plateau",
+            "title": "Plateau",
+            "kind": "park",
+            "category": "Felsgebirge",
+            "description": "Auf dem Plateau gibt es eine Wasserstelle. In der Nähe liegt das frühere Versteck der Banditen.",
+            "note": "Sutton-Farm · MX 672",
+            "url": "https://de.maddraxikon.com/index.php?title=Sutton-Farm&oldid=125882"
+        },
+        "wasserstelle": {
+            "name": "Wasserstelle",
+            "title": "Wasserstelle",
+            "kind": "park",
+            "category": "Plateau",
+            "description": "Browens Versteck lag im Felsgebirge nahe einer Wasserstelle.",
+            "note": "Sutton-Farm · MX 672",
+            "url": "https://de.maddraxikon.com/index.php?title=Sutton-Farm&oldid=125882"
+        },
+        "hoehlen-see": {
+            "name": "See und Wasserfall",
+            "title": "See und Wasserfall",
+            "kind": "park",
+            "category": "Höhle",
+            "description": "In der Höhle lagen ein kleiner See und ein Wasserfall. Dort versteckte Browen die Doggars.",
+            "note": "Sutton-Farm · MX 672",
+            "url": "https://de.maddraxikon.com/index.php?title=Sutton-Farm&oldid=125882"
+        },
+        "atlanta": {
+            "name": "Atlanta",
+            "title": "Atlanta",
+            "kind": "town",
+            "category": "Stadt",
+            "description": "Das damalige Atlanta war Sitz des Center for Disease Control. Der Name Atlanta blieb bei den Rev’rends bis 2517 in Gebrauch. Heute ist die Stadt als Alentaa bekannt.",
+            "note": "Atlanta · MX 15",
+            "url": "https://de.maddraxikon.com/index.php?title=Alentaa&oldid=125883"
+        },
+        "cdc": {
+            "name": "Center for Disease Control",
+            "title": "Center for Disease Control",
+            "kind": "other",
+            "category": "Atlanta",
+            "description": "In Atlanta befand sich 2012 das Center for Disease Control. Die Ansicht zeigt die Stadt vor der Kometenkatastrophe.",
+            "note": "Atlanta · MX 15",
+            "url": "https://de.maddraxikon.com/index.php?title=Alentaa&oldid=125883"
+        },
+        "flugzeuge": {
+            "name": "Drei Flugzeugrümpfe",
+            "title": "Drei Flugzeugrümpfe",
+            "kind": "other",
+            "category": "Rev’rends",
+            "description": "2098 öffneten die Rev’rends einen Jumbojet. Bis 2117 wohnten hier fast 120 Menschen in drei Flugzeugrümpfen. Sie hielten ein Loch im vier bis fünf Meter dicken Eis zum Fischen offen.",
+            "note": "Atlanta · HC 18",
+            "url": "https://de.maddraxikon.com/index.php?title=Der_lange_Weg_nach_Waashton&oldid=123943"
+        },
+        "eisloch": {
+            "name": "Eisloch",
+            "title": "Eisloch",
+            "kind": "port",
+            "category": "Rev’rends",
+            "description": "Die Rev’rends hielten das Loch zum Fischen offen. Arnold nannte das Wesen unter dem Eis Oktopoo.",
+            "note": "Atlanta · HC 18",
+            "url": "https://de.maddraxikon.com/index.php?title=Der_lange_Weg_nach_Waashton&oldid=123943"
+        },
+        "parkhaus": {
+            "name": "Parkhaus",
+            "title": "Parkhaus",
+            "kind": "other",
+            "category": "Flughafen",
+            "description": "Das Parkhaus gehörte zum ehemaligen Flughafen von Atlanta. Die Siedlung der Rev’rends befand sich auf dem vereisten Rollfeld.",
+            "note": "Atlanta · HC 18",
+            "url": "https://de.maddraxikon.com/index.php?title=Der_lange_Weg_nach_Waashton&oldid=123943"
+        },
+        "torbogen": {
+            "name": "Torbogen",
+            "title": "Torbogen",
+            "kind": "other",
+            "category": "Schauplatz",
+            "description": "Der Torbogen bildete den Zugang zur Farm. Dahinter lagen die Korrals.",
+            "note": "Sutton-Farm · MX 672",
+            "url": "https://de.maddraxikon.com/index.php?title=Sutton-Farm&oldid=125882"
+        },
+        "korrals": {
+            "name": "Korrals",
+            "title": "Korrals",
+            "kind": "other",
+            "category": "Schauplatz",
+            "description": "Von der Zufahrt gelangte man über die Korrals zu den Gebäuden der Farm.",
+            "note": "Sutton-Farm · MX 672",
+            "url": "https://de.maddraxikon.com/index.php?title=Sutton-Farm&oldid=125882"
+        },
+        "herrenhaus": {
+            "name": "Herrenhaus",
+            "title": "Herrenhaus",
+            "kind": "other",
+            "category": "Schauplatz",
+            "description": "Hinter dem Herrenhaus lagen die Zwinger und die Hütten der Welpen. Matt zerstörte das Haus beim Angriff auf die Farm.",
+            "note": "Sutton-Farm · MX 672",
+            "url": "https://de.maddraxikon.com/index.php?title=Sutton-Farm&oldid=125882"
+        },
+        "geraetehaus": {
+            "name": "Gerätehaus",
+            "title": "Gerätehaus",
+            "kind": "other",
+            "category": "Schauplatz",
+            "description": "Das Gerätehaus gehörte zur Farm. Über seinen Zustand nach dem Angriff ist nichts überliefert.",
+            "note": "Sutton-Farm · MX 672",
+            "url": "https://de.maddraxikon.com/index.php?title=Sutton-Farm&oldid=125882"
+        },
+        "gesindehaus": {
+            "name": "Gesindehaus",
+            "title": "Gesindehaus",
+            "kind": "other",
+            "category": "Schauplatz",
+            "description": "Auch das Gesindehaus wurde beim Angriff auf die Farm zerstört.",
+            "note": "Sutton-Farm · MX 672",
+            "url": "https://de.maddraxikon.com/index.php?title=Sutton-Farm&oldid=125882"
+        },
+        "brunnen": {
+            "name": "Brunnen",
+            "title": "Brunnen",
+            "kind": "port",
+            "category": "Sutton-Farm",
+            "description": "Der Brunnen war die einzige Wasserstelle an der Straße bis Alentaa.",
+            "note": "Sutton-Farm · MX 672",
+            "url": "https://de.maddraxikon.com/index.php?title=Sutton-Farm&oldid=125882"
+        },
+        "zwinger": {
+            "name": "Zwinger",
+            "title": "Zwinger",
+            "kind": "other",
+            "category": "Schauplatz",
+            "description": "Die Dorfbewohner bauten die Zwinger für Suttons Doggars. Auf der Farm gab es auch Hütten für die Welpen.",
+            "note": "Sutton-Farm · MX 672",
+            "url": "https://de.maddraxikon.com/index.php?title=Sutton-Farm&oldid=125882"
+        },
+        "trainingsplatz": {
+            "name": "Trainingsplatz",
+            "title": "Trainingsplatz",
+            "kind": "other",
+            "category": "Schauplatz",
+            "description": "Ein hoher Zaun umgab den Platz, auf dem die Doggars trainiert wurden.",
+            "note": "Sutton-Farm · MX 672",
+            "url": "https://de.maddraxikon.com/index.php?title=Sutton-Farm&oldid=125882"
+        }
+    }
+}

@@ -62,13 +62,26 @@ function geographicName({ name, x, y, kind }) {
     return text;
 }
 
+function planNote({ heading, text, x, y, width }) {
+    const note = document.createElement('p');
+    note.className = 'plan-annotation';
+    note.style.left = x / 11.52 + '%';
+    note.style.top = y / 8.12 + '%';
+    note.style.width = width / 11.52 + '%';
+    const title = document.createElement('strong');
+    title.textContent = heading;
+    note.append(title, text);
+    return note;
+}
+
 export function mountCityPlan(dialog, labelsToggle, fogToggle, signal) {
     const { sections, sites, name = 'Waashton' } = JSON.parse(dialog.dataset.cityPlan);
     const find = selector => dialog.querySelector(selector);
     const groups = find('[data-plan-groups]');
     const views = find('[data-plan-sections]');
     const points = find('[data-plan-points]');
-    const lines = find('svg');
+    const lines = find('[data-plan-lines]');
+    const drawings = dialog.querySelectorAll('[data-plan-art]');
     const image = find('.city-plan-map img');
     const surface = find('[data-plan-surface]');
     const labels = find('[data-plan-labels]');
@@ -160,6 +173,11 @@ export function mountCityPlan(dialog, labelsToggle, fogToggle, signal) {
         const scale = find('[data-plan-scale]');
         scale.textContent = section.distance ?? (section.scale === 4 ? '500 m' : '250 m');
         scale.dataset.zoom = section.zoom ?? 12;
+        if (section.scaleWidth) scale.style.setProperty('--scale-width', section.scaleWidth / 11.52 + 'cqw');
+        else scale.style.removeProperty('--scale-width');
+        for (const drawing of drawings) {
+            drawing.style.display = drawing.dataset.planArt === id ? '' : 'none';
+        }
         lines.replaceChildren();
         points.replaceChildren();
         if (section.exclusionRadius) {
@@ -180,6 +198,7 @@ export function mountCityPlan(dialog, labelsToggle, fogToggle, signal) {
             lines.append(route);
         }
         if (!section.profile) {
+            if (section.annotation) points.append(planNote(section.annotation));
             for (const label of section.labels ?? []) points.append(geographicName(label));
             for (const point of section.points) points.append(landmark(point, sites[point.site], lines));
         }

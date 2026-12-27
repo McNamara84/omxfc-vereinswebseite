@@ -24,11 +24,16 @@
             @endif
             <div class="city-plan-map place-marker place-z12 place-compact">
                 <img alt="" width="1152" height="812">
-                <svg viewBox="0 0 1152 812" aria-hidden="true"></svg>
+                <svg viewBox="0 0 1152 812" aria-hidden="true">
+                    @if ($atlas === 'georgia')
+                        @include('maddraxiversum.georgia-plans')
+                    @endif
+                    <g data-plan-lines></g>
+                </svg>
                 <div data-plan-points role="group" aria-label="Schauplätze"></div>
                 <span data-plan-scale></span>
                 <small>Maddraxikon ·
-                    @if ($atlas === 'south-carolina') USGS 3DEP · @endif
+                    @if (in_array($atlas, ['south-carolina', 'georgia'], true)) USGS 3DEP · @endif
                     {{ $atlas === 'waashton' ? 'Copernicus DEM · NOAA' : 'Mapzen Terrain' }} · TIGERweb · OpenFreeMap ·
                     <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap-Mitwirkende</a>
                 </small>

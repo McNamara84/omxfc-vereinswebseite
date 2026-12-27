@@ -8,6 +8,8 @@ import floydaa from '../../resources/maps/maddraxiversum/floydaa.json';
 import virginia from '../../resources/maps/maddraxiversum/virginia.json';
 import northCarolina from '../../resources/maps/maddraxiversum/north-carolina.json';
 import southCarolina from '../../resources/maps/maddraxiversum/south-carolina.json';
+import georgia from '../../resources/maps/maddraxiversum/georgia.json';
+import georgiaPlans from '../../resources/views/maddraxiversum/georgia-plans.blade.php?raw';
 import tennessee from '../../resources/maps/maddraxiversum/tennessee.json';
 import waashton from '../../resources/maps/maddraxiversum/waashton.json';
 import cityPlanTemplate from '../../resources/views/maddraxiversum/city-plan.blade.php?raw';
@@ -854,7 +856,8 @@ function openCityPlan(name = 'Waashton', admin = true, fog = true) {
     const dialog = find('[data-city-plan]');
     const atlas = places.find(p => p.name === name).planAtlas ?? 'waashton';
     dialog.dataset.atlas = atlas;
-    const catalogue = { maryland, waashton, floydaa, virginia, tennessee, 'north-carolina': northCarolina, 'south-carolina': southCarolina }[atlas];
+    const catalogue = { maryland, waashton, floydaa, virginia, tennessee, 'north-carolina': northCarolina, 'south-carolina': southCarolina, georgia }[atlas];
+    if (atlas === 'georgia') dialog.querySelector('[data-plan-lines]').insertAdjacentHTML('beforebegin', georgiaPlans);
     dialog.dataset.cityPlan = JSON.stringify(catalogue);
     const profiles = Object.entries(catalogue.sections).filter(([, section]) => section.profile);
     if (profiles.length) {
@@ -899,6 +902,56 @@ function openCityPlan(name = 'Waashton', admin = true, fog = true) {
     expect(dialog.showModal).toHaveBeenCalledOnce();
     return dialog;
 }
+
+it('opens one Alentaa marker with three city sites and keeps the labels linked to the map', () => {
+    const dialog = openCityPlan('Alentaa', false);
+    const image = dialog.querySelector('img');
+    expect(dialog.querySelectorAll('[data-site]')).toHaveLength(1);
+    expect(dialog.querySelector('details').open).toBe(true);
+    expect(dialog.querySelector('summary').textContent).toBe('Die Stadt der Doggars');
+    dialog.querySelector('[data-plan-next]').click();
+    expect(image.getAttribute('src')).toBe('/karte/ittalya/georgia/stadtplan?review=token');
+    expect(dialog.querySelector('p.plan-annotation').textContent).toContain('gemeinsamen Ortsblatt');
+    expect(dialog.querySelectorAll('[data-site]')).toHaveLength(3);
+    expect(dialog.querySelectorAll('svg line')).toHaveLength(3);
+    dialog.querySelector('[data-site="ring"]').click();
+    expect(dialog.querySelector('[data-plan-title]').textContent).toBe('Großer Ring');
+    dialog.querySelector('[data-plan-labels]').click();
+    expect(labels.checked).toBe(false);
+    expect(dialog.classList.contains('city-plan-unlabelled')).toBe(true);
+    expect(dialog.querySelector('[data-site="ring"]').getAttribute('aria-description')).toContain('Südwesten');
+});
+
+it('switches Georgia drawings and scale bars with the time and detail level of the plan', () => {
+    const dialog = openCityPlan('Sutton-Farm');
+    const drawing = () => [...dialog.querySelectorAll('[data-plan-art]')]
+        .filter(group => group.style.display !== 'none').map(group => group.dataset.planArt);
+    const currentYear = () => dialog.querySelector('[data-plan-year]').textContent;
+    const scale = dialog.querySelector('[data-plan-scale]');
+    expect(drawing()).toEqual([]);
+    dialog.querySelector('[data-plan-next]').click();
+    expect(drawing()).toEqual(['hofstelle']);
+    expect(currentYear()).toBe('2556');
+    expect(scale.textContent).toBe('200 m');
+    expect(scale.style.getPropertyValue('--scale-width')).toBe(georgia.sections.hofstelle.scaleWidth / 11.52 + 'cqw');
+    dialog.querySelector('[data-plan-next]').click();
+    expect(currentYear()).toBe('2555');
+    expect(drawing()).toEqual(['hof']);
+    expect(dialog.querySelector('p.plan-annotation')).toBeNull();
+    expect(dialog.querySelectorAll('[data-site]')).toHaveLength(8);
+    dialog.querySelector('[data-section="rollfeld"]').click();
+    expect(currentYear()).toBe('2117');
+    expect(drawing()).toEqual(['rollfeld']);
+    expect(scale.textContent).toBe('500 m');
+    dialog.querySelector('[data-site="eisloch"]').click();
+    expect(dialog.querySelector('[data-plan-description]').textContent).toContain('Oktopoo');
+    dialog.querySelector('[data-plan-next]').click();
+    expect(currentYear()).toBe('2556');
+    expect(drawing()).toEqual([]);
+    expect(dialog.querySelectorAll('[data-site]')).toHaveLength(1);
+    dialog.querySelector('[data-plan-fog]').click();
+    expect(dialog.querySelector('img').getAttribute('src')).toBe('/karte/welt/georgia/flughafen');
+});
 
 it('keeps the handover and recruitment at one Chaalston marker and switches to the same bay at +8 m', () => {
     const dialog = openCityPlan('Chaalston', false);

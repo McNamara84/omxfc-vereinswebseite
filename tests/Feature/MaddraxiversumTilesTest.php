@@ -56,7 +56,7 @@ test('each detail catalogue covers every zoom through 12 and references private 
             $this->assertSame([1024, 1024, IMAGETYPE_WEBP], array_slice(getimagesize($path), 0, 3), $path);
         }
     }
-})->with(['ittalya', 'suizza', 'doyzland', 'beljeq', 'fraace', 'britana', 'alanta', 'sveedi', 'thul-izela', 'new-york', 'new-jersey', 'sylvaania', 'district-of-columbia', 'maryland', 'floydaa', 'virginia', 'tennessee', 'north-carolina', 'south-carolina', 'nordmeer', 'pazifa', 'midaa', 'randmeere']);
+})->with(['ittalya', 'suizza', 'doyzland', 'beljeq', 'fraace', 'britana', 'alanta', 'sveedi', 'thul-izela', 'new-york', 'new-jersey', 'sylvaania', 'district-of-columbia', 'maryland', 'floydaa', 'virginia', 'tennessee', 'north-carolina', 'south-carolina', 'georgia', 'nordmeer', 'pazifa', 'midaa', 'randmeere']);
 
 test('low zoom tiles reuse the rendered PNG only after authorization and for matching source, coordinates and fog', function (): void {
     $owner = $this->unlockedMapMember(['doyzland']);
@@ -200,6 +200,12 @@ test('all six detail levels return the right 256 pixel crop under the fog', func
         [10, 281, 409, 128, 13], [11, 563, 818, 0, 27], [12, 1126, 1636, 0, 54],
         [12, 1138, 1652, 143, 229], [12, 1106, 1621, 200, 249], [12, 1138, 1651, 10, 178],
         [12, 1128, 1638, 104, 163],
+    ]],
+    'Georgia von den Appalachen bis zur Gezeitenküste' => ['georgia', [
+        [7, 33, 51, 254, 60], [8, 67, 102, 253, 120], [9, 135, 204, 250, 241],
+        [10, 271, 409, 244, 227], [11, 543, 819, 233, 198], [12, 1087, 1639, 211, 141],
+        [12, 1087, 1641, 104, 39], [12, 1090, 1639, 21, 23], [12, 1090, 1638, 9, 250],
+        [12, 1094, 1624, 103, 38], [12, 1111, 1679, 199, 19], [12, 1121, 1671, 173, 244],
     ]],
     'Virginia vom Shenandoah bis zur Chesapeake Bay' => ['virginia', [
         [7, 36, 49, 118, 147], [8, 72, 97, 69, 254], [9, 142, 198, 78, 208],
