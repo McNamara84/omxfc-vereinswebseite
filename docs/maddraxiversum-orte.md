@@ -6,9 +6,9 @@ Ab Z13 ergänzt die [illustrierte Karte von Millan und Umgebung](maddraxiversum-
 
 ## Persönlicher Kartennebel
 
-Jeder Ort gehört über `region` zu einem Land, zum Meer (`sea`) oder zur vollständigen Weltansicht (`world`). Der [Grundzugang](maddraxiversum-laender.md) zeigt 59 Ortsblätter. Davon gehören 21 zu Ittalya und 38 zu den freien Meeren und Inseln. Unter den Meeresorten sind 14 Hydritenstädte, drei verlassene Städte und sieben Stationen. Mit Sveedi allein sind 72 Orte zugänglich, mit allen 14 Ländern 266. Weitere 39 Orte, darunter Amerdaam und die Landorte in Danmaak, bleiben der Weltansicht ohne Nebel vorbehalten.
+Jeder Ort gehört über `region` zu einem Land, zum Meer (`sea`) oder zur vollständigen Weltansicht (`world`). Der [Grundzugang](maddraxiversum-laender.md) zeigt 59 Ortsblätter. Davon gehören 21 zu Ittalya und 38 zu den freien Meeren und Inseln. Unter den Meeresorten sind 14 Hydritenstädte, drei verlassene Städte und sieben Stationen. Mit Sveedi allein sind 72 Orte zugänglich, mit allen 15 Ländern 271. Weitere 39 Orte, darunter Amerdaam und die Landorte in Danmaak, bleiben der Weltansicht ohne Nebel vorbehalten.
 
-Für die Freigabe müssen die Zuordnung und der Anker passen. Der Server filtert auch `nearby` und verwendet bei Bedarf eine Kurzfassung aus `fogText`, solange die dort unter `requires` genannte Region fehlt. Wiki-Städte werden über Namen, Aliasse und Koordinaten geprüft. Eine unbekannte Stadt auf einer Wasserfläche erhält dadurch keine Freigabe. Admins können nach dem Grundkauf alle 305 Ortsblätter ohne Nebel sehen.
+Für die Freigabe müssen die Zuordnung und der Anker passen. Der Server filtert auch `nearby` und verwendet bei Bedarf eine Kurzfassung aus `fogText`, solange die dort unter `requires` genannte Region fehlt. Wiki-Städte werden über Namen, Aliasse und Koordinaten geprüft. Eine unbekannte Stadt auf einer Wasserfläche erhält dadurch keine Freigabe. Admins können nach dem Grundkauf alle 310 Ortsblätter ohne Nebel sehen.
 
 ## Kartenebenen
 

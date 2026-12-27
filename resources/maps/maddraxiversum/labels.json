@@ -798,6 +798,7 @@
         {"name": "Männerinsel", "region": "sea", "kind": "island", "lat": 55.127, "lon": 14.95, "width": 138, "size": 23, "scene": {"title": "Die Insel der Lauscher", "body": "Zwischen Doyzland und den Dreizehn Inseln liegt die Männerinsel. Das Meer verschlang Teile von Gudhjem und etwa die Hälfte der Häuser von Rønne.", "source": "MX 656", "url": "https://de.maddraxikon.com/index.php?title=M%C3%A4nnerinsel&oldid=124354"}, "focus": {"lat": 55.102, "lon": 14.703, "zoom": 12}}
     ],
     "10": [
+        {"name": "Great Valley", "region": "tennessee", "kind": "range", "lat": 36.186, "lon": -82.99, "width": 124, "size": 17, "spacing": 0.6, "angle": -21, "focus": {"lat": 36.313327, "lon": -82.290516, "zoom": 12}},
         {"name": "Douglas Lake", "region": "tennessee", "kind": "sea", "lat": 35.979, "lon": -83.424, "width": 132, "size": 18, "spacing": 0.6, "angle": -23, "focus": {"lat": 36.030638, "lon": -83.434124, "zoom": 12}},
         {"name": "Nebelreich", "region": "virginia", "kind": "island", "lat": 36.696, "lon": -80.732, "width": 112, "size": 18, "focus": {"lat": 36.63115, "lon": -80.732017, "zoom": 12}},
         {"name": "Lake Drummond", "region": "virginia", "kind": "sea", "lat": 36.59, "lon": -76.458, "width": 151, "size": 20, "focus": {"lat": 36.59, "lon": -76.458, "zoom": 12}},

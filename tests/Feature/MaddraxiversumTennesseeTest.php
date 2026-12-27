@@ -57,11 +57,12 @@ test('Tennessee and Virginia reveal only their own Lynchburg and state labels', 
     foreach (range(7, 12) as $z) {
         $names = array_column($levels[$z], 'name');
         expect($names)->not->toContain('Virginia')
-            ->and(in_array('Tennessee', $names, true))->toBe($z <= 9);
+            ->and(in_array('Tennessee', $names, true))->toBe($z <= 9)
+            ->and(in_array('Great Valley', $names, true))->toBe(in_array($z, [9, 10], true))
+            ->and(in_array('Douglas Lake', $names, true))->toBe($z >= 10)
+            ->and(in_array('French Board', $names, true))->toBe($z >= 11);
     }
-    expect(array_column($levels[8], 'name'))->toContain('Appalachen')
-        ->and(array_column($levels[9], 'name'))->toContain('Great Valley')
-        ->and(array_column($levels[12], 'name'))->toContain('Douglas Lake', 'French Board');
+    expect(array_column($levels[8], 'name'))->toContain('Appalachen');
 });
 
 test('the Tennessee atlas exposes 39 masked map sections and five linked schematic plans', function (): void {
