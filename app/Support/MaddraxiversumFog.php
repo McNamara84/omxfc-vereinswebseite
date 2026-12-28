@@ -51,7 +51,7 @@ final readonly class MaddraxiversumFog
 
     public static function maskPath(string $region): string
     {
-        $prefix = in_array($region, ['sveedi', 'thul-izela', 'new-york', 'new-jersey', 'sylvaania', 'district-of-columbia', 'maryland', 'floydaa', 'virginia', 'tennessee', 'north-carolina', 'south-carolina', 'georgia', 'texx', 'arkansas'], true) ? 'fog/' : '';
+        $prefix = in_array($region, ['sveedi', 'thul-izela', 'new-york', 'new-jersey', 'sylvaania', 'district-of-columbia', 'maryland', 'floydaa', 'virginia', 'tennessee', 'north-carolina', 'south-carolina', 'georgia', 'texx', 'arkansas', 'new-mexico'], true) ? 'fog/' : '';
 
         return resource_path("maps/maddraxiversum/{$prefix}{$region}.json");
     }
@@ -279,9 +279,9 @@ final readonly class MaddraxiversumFog
     }
 
     /** Der Ursprung liegt im Weltraster der jeweiligen Planstufe. */
-    public function applyCityPlan(GdImage $plan, int $scale, int $left, int $top, int $zoom = 12): void
+    public function applyCityPlan(GdImage $plan, float $scale, int $left, int $top, int $zoom = 12): void
     {
-        $this->applyAt($plan, (256 << $zoom) * $scale, $left, $top);
+        $this->applyAt($plan, (int) round((256 << $zoom) * $scale), $left, $top);
     }
 
     public function revealsLabel(float $lat, float $lon, int $zoom, int $width, int $height, ?int $anchorX = null, ?int $anchorY = null): bool

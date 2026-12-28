@@ -25,14 +25,14 @@ test('each mapped place has one marker and safe label positions at every detail 
     $fog = new MaddraxiversumFog(array_keys(MaddraxiversumAccess::COUNTRIES));
     $service = new MaddraxiversumPlaces($fog);
     $places = collect($service->catalog(true));
-    expect($places)->toHaveCount(334)
-        ->and($places->where('visibleWithFog', true))->toHaveCount(295)
-        ->and($places->unique('name'))->toHaveCount(334)
+    expect($places)->toHaveCount(356)
+        ->and($places->where('visibleWithFog', true))->toHaveCount(317)
+        ->and($places->unique('name'))->toHaveCount(356)
         ->and($places->countBy('type')->all())->toMatchArray([
-            'city' => 146, 'ruin' => 73, 'history' => 30, 'site' => 21, 'water' => 3, 'cave' => 1, 'bunker' => 33, 'tech' => 1,
+            'city' => 152, 'ruin' => 75, 'history' => 35, 'site' => 29, 'water' => 3, 'cave' => 1, 'bunker' => 34, 'tech' => 1,
             'hydrit' => 15, 'abandoned' => 3, 'station' => 8,
         ])
-        ->and($places->countBy('minZoom')->all())->toMatchArray([6 => 6, 7 => 64, 8 => 78, 9 => 53, 10 => 70, 11 => 15, 12 => 48])
+        ->and($places->countBy('minZoom')->all())->toMatchArray([6 => 6, 7 => 72, 8 => 79, 9 => 54, 10 => 74, 11 => 16, 12 => 55])
         ->and($places->firstWhere('name', 'Neu-Drytor'))->toMatchArray(['type' => 'hydrit', 'lat' => 25.04375, 'lon' => -45.71458])
         ->and($places->firstWhere('name', 'En’jak'))->toMatchArray(['type' => 'station', 'minZoom' => 9])
         ->and($places->firstWhere('name', 'Amerdaam'))->toMatchArray(['type' => 'water'])
@@ -82,7 +82,7 @@ test('each mapped place has one marker and safe label positions at every detail 
             'Bunker London', 'Bunker Salisbury', 'Bunker Leeds', 'Bunker Birmingham', 'Bunker Sureei', 'Subplymouth I', 'Subplymouth II',
             'Bunker der Keloids', 'Bunker Kopenhagen', 'Erdhütte des Feuerrohrpriesters', 'Gustaavs-Bunker',
             'Bunker Marsh Island', 'Bunker Canaral', 'New City Hall', 'Calypso', 'Grancentation',
-            'Bunker von Singapur', 'Bunker der Alten', 'Schutzraum', 'Pentagon-Bunker', 'Armystan', 'Pettigrews Bunker',
+            'Bunker von Singapur', 'Bunker der Alten', 'Schutzraum', 'Pentagon-Bunker', 'Armystan', 'Pettigrews Bunker', 'Evergreen-Bunker',
         ])
         ->and($places->firstWhere('name', 'Rooma')['history'][2549]['name'])->toBe('Rom');
 
@@ -209,9 +209,9 @@ test('labels with fog must fit completely including their margins', function ():
         ->and($mountains)->not->toHaveKey('Blue Mountain Peak');
     $regionalNames = [
         6 => ['Texx'],
-        7 => ['Sylvaania', 'New Jersey', 'Maryland', 'Floydaa', 'Virginia', 'Tennessee', 'North Carolina', 'South Carolina', 'Georgia', 'Texx', 'Arkansas'],
-        8 => ['Sylvaania', 'New Jersey', 'Maryland', 'Floydaa', 'Virginia', 'Tennessee', 'North Carolina', 'South Carolina', 'Georgia', 'Texx', 'Arkansas'],
-        9 => ['New Jersey', 'Maryland', 'Floydaa', 'Virginia', 'Tennessee', 'North Carolina', 'South Carolina', 'Georgia', 'Texx', 'Arkansas'],
+        7 => ['Sylvaania', 'New Jersey', 'Maryland', 'Floydaa', 'Virginia', 'Tennessee', 'North Carolina', 'South Carolina', 'Georgia', 'Texx', 'Arkansas', 'New Mexico'],
+        8 => ['Sylvaania', 'New Jersey', 'Maryland', 'Floydaa', 'Virginia', 'Tennessee', 'North Carolina', 'South Carolina', 'Georgia', 'Texx', 'Arkansas', 'New Mexico'],
+        9 => ['New Jersey', 'Maryland', 'Floydaa', 'Virginia', 'Tennessee', 'North Carolina', 'South Carolina', 'Georgia', 'Texx', 'Arkansas', 'New Mexico'],
     ];
     foreach ($levels as $zoom => $labels) {
         $regions = array_column(array_filter($labels, static fn (array $label) => $label['kind'] === 'region'), 'name');

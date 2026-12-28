@@ -87,6 +87,10 @@ Mit aktivem Kartennebel bleibt der Seeweg zwischen den Häfen sichtbar. Der Etap
 
 Die [Stationen in Texx](maddraxiversum-texx.md) verbinden Fort Woodsboro, das Nachtlager im Waldhain, die Siedlung der Biisonjäger und das Medical Science Center. Der [Ritt durch Arkansas](maddraxiversum-arkansas.md#der-ritt-in-mx-42) führt von Memvess zunächst auf der alten Interstate 40 nach Westen und dann in die Prärie südlich der Straße. Die Lage der drei Prärieorte folgt den Richtungen im Roman. Die Verbindungslinien sind geschätzt. Die Weiterreise in MX 44 und der Besuch in MX 53 verwenden denselben Standort in Amarillo.
 
+## MX 44 bis 46 in New Mexico
+
+Die [Etappen in New Mexico](maddraxiversum-new-mexico.md#der-flug-zum-iskatán) führen von Amarillo zum Nachtlager, zu Fuß durch den Felsspalt zum Quadranten und wieder zurück zum Gleiter. In MX 45 folgt der geschätzte Flug dem Vulkanland nach Süden. Das Romanzeichen liegt bei Sipapu am Iskatán, der Landeplatz in der Schlucht daneben. MX 46 startet am selben Landeplatz. Erst mit Texx und New Mexico ist die gesamte Anreise zum Nachtlager sichtbar. Der Zyklus Meeraka bleibt separat freischaltbar.
+
 ## Expedition und Kratersee
 
 Grundlage für die 50 Romane und 41 Etappen sind die korrigierten Pläne `docs/plans/reiserouten/3-Expedition.md` und `docs/plans/reiserouten/4-Kratersee.md`. Der [Figma-Entwurf](https://www.figma.com/design/6Tau95fWdKDKxEzYjIWRUk/Maddraxiversum?node-id=271-230) und das [Prüfblatt](https://www.figma.com/design/6Tau95fWdKDKxEzYjIWRUk/Maddraxiversum?node-id=272-205) zeigen die Umsetzung am Kratersee.

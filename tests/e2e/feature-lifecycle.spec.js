@@ -103,7 +103,7 @@ countryTest('a member unlocks the map, Sveedi in the fog and Suizza in the table
     await expect(table.locator('caption')).toContainText('Südpolarmeer');
     const countries = [
         'suizza', 'doyzland', 'beljeq', 'fraace', 'britana', 'sveedi', 'thul-izela', 'new-york',
-        'new-jersey', 'sylvaania', 'district-of-columbia', 'maryland', 'floydaa', 'virginia', 'tennessee', 'north-carolina', 'south-carolina', 'georgia', 'texx', 'arkansas',
+        'new-jersey', 'sylvaania', 'district-of-columbia', 'maryland', 'floydaa', 'virginia', 'tennessee', 'north-carolina', 'south-carolina', 'georgia', 'texx', 'arkansas', 'new-mexico',
     ];
     const cycles = ['Meeraka', 'Expedition', 'Kratersee'];
     await expect(table.getByText('Zuerst Maddraxiversum freischalten')).toHaveCount(countries.length + cycles.length + 1);
@@ -117,6 +117,7 @@ countryTest('a member unlocks the map, Sveedi in the fog and Suizza in the table
     await expect(table.getByRole('row').filter({ hasText: 'Georgia' })).toContainText('10 Baxx');
     await expect(table.getByRole('row').filter({ hasText: 'Texx' })).toContainText('10 Baxx');
     await expect(table.getByRole('row').filter({ hasText: 'Arkansas' })).toContainText('10 Baxx');
+    await expect(table.getByRole('row').filter({ hasText: 'New Mexico' })).toContainText('30 Baxx');
     await expect(table.getByRole('row').filter({ hasText: 'Virginia' })).toContainText('30 Baxx');
     await expect(table.getByRole('row').filter({ hasText: 'Floydaa' })).toContainText('30 Baxx');
     await expect(table.getByRole('row').filter({ hasText: 'Maryland' })).toContainText('30 Baxx');
@@ -856,6 +857,45 @@ test('South Carolina unlocks both cities and keeps Chaalston at the same point i
     expect(scan.violations.map(({ id, nodes }) => [id, nodes.map(node => node.target)])).toEqual([]);
     await page.keyboard.press('Escape');
     await expect(dialog).toBeHidden();
+});
+
+test('New Mexico unlocks independently for 30 Baxx and links the entrance to the depth plan', async ({ page }) => {
+    test.setTimeout(210_000);
+    await page.setViewportSize({ width: 1440, height: 980 });
+    await login(page, fixture('country-admin').email);
+    await visitFogMap(page, 34.35, -106.14, 10);
+    const map = page.locator('#map');
+    const visible = () => map.evaluate(element =>
+        JSON.parse(element.dataset.places).find(place => place.name === 'Zugang zum Zweiten Eden')?.visibleWithFog
+    );
+    expect(await visible()).toBe(false);
+    await map.getByRole('button', { name: /New Mexico .*30 Baxx freischalten/ }).click();
+    const purchase = page.waitForResponse('**/laender/new-mexico/freischalten');
+    await page.getByRole('button', { name: 'Für 30 Baxx freischalten', exact: true }).click();
+    expect((await purchase).status()).toBe(201);
+    await expect.poll(visible, { timeout: 30_000 }).toBe(true);
+    await ready(page, '[data-maddraxiversum-map]');
+    await visitFogMap(page, 36.2701, -107.7225);
+    await expectDetailTiles(page, '822/1604', 12, 60_000);
+    await map.getByRole('button', { name: /^Zugang zum Zweiten Eden ·/ }).click();
+    await page.getByRole('button', { name: 'Tiefenplan öffnen' }).click();
+    const dialog = page.getByRole('dialog', { name: 'Schauplätze von New Mexico' });
+    await expect(dialog.locator('.city-plan-map')).toBeHidden();
+    await dialog.locator('[data-plan-diagram="tiefenplan"] button[data-section="deposito"]').press('Enter');
+    await expect(dialog.locator('[data-plan-diagram="deposito"]')).toBeVisible();
+    await expect(dialog.locator('[data-plan-sections] button[data-section="deposito"]')).toBeFocused();
+    await dialog.locator('[data-plan-next]').press('Space');
+    await expect(dialog.locator('[data-plan-diagram="tiefe"]')).toBeVisible();
+    await page.setViewportSize({ width: 390, height: 844 });
+    await dialog.locator('[data-plan-sections] button[data-section="tiefengrund"]').click();
+    await expect(dialog.locator('[data-plan-diagram="tiefengrund"]')).toBeVisible();
+    await dialog.locator('[data-plan-next]').click();
+    const terrain = dialog.locator('.city-plan-map img');
+    await expect(terrain).toHaveAttribute('src', /new-mexico\/eingang/);
+    await expect(terrain).toHaveJSProperty('naturalWidth', 1152);
+    await expect(dialog.locator('[data-plan-profile]')).toBeHidden();
+    await dialog.getByLabel('Beschriftungen').uncheck();
+    await expect(dialog.locator('.city-plan-label').first()).toBeHidden();
 });
 
 test('Arkansas unlocks the stone viaduct and the western bank for 10 Baxx', async ({ page }) => {
