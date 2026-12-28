@@ -13,7 +13,7 @@
                         <p>{{ $schema['label'] }} &nbsp; / &nbsp; SCHEMA</p>
                         <h3>{{ $schema['title'] }}</h3>
                     </div>
-                    <button type="button" data-section="{{ $schema['back'] }}">Plan schließen</button>
+                    <button type="button" data-section="{{ $schema['back'] }}" aria-label="Detailplan {{ $schema['title'] }} schließen">Plan schließen</button>
                 </div>
                 @foreach ($schema['rows'] as $row)
                     <div class="ca-row">

@@ -7280,7 +7280,7 @@
             ]
         },
         "salzseen": {
-            "group": "Kartenvergleich",
+            "group": "Vergleich",
             "name": "Salzseen",
             "title": "Die Seenplatte",
             "category": "KARTENVERGLEICH · ANNÄHERUNG",
@@ -7386,7 +7386,7 @@
             ]
         },
         "kueste": {
-            "group": "Kartenvergleich",
+            "group": "Vergleich",
             "name": "Küsten",
             "title": "Land und Wasser",
             "category": "KARTENVERGLEICH · ANNÄHERUNG",
@@ -7481,7 +7481,7 @@
             ]
         },
         "hoehenmodell": {
-            "group": "Kartenvergleich",
+            "group": "Vergleich",
             "name": "Höhenmodell",
             "title": "Orte am Wasser",
             "category": "KARTENVERGLEICH · GELÄNDE",
@@ -7575,7 +7575,7 @@
             ]
         },
         "zeitstaende": {
-            "group": "Kartenvergleich",
+            "group": "Vergleich",
             "name": "Namen",
             "title": "Namen und Zeitstände",
             "category": "KARTENVERGLEICH · ZUORDNUNG",
@@ -7658,7 +7658,7 @@
             ]
         },
         "schaetzungen": {
-            "group": "Kartenvergleich",
+            "group": "Vergleich",
             "name": "Schätzungen",
             "title": "Dorf und Tal",
             "category": "KARTENVERGLEICH · ANNÄHERUNG",
@@ -7756,7 +7756,7 @@
             ]
         },
         "details": {
-            "group": "Kartenvergleich",
+            "group": "Vergleich",
             "name": "Details",
             "title": "Details im Gelände",
             "category": "KARTENVERGLEICH · ANNÄHERUNG",
@@ -7840,7 +7840,7 @@
             ]
         },
         "vergleich-sueden": {
-            "group": "Kartenvergleich",
+            "group": "Vergleich",
             "name": "MX 47–49",
             "title": "Stadt und Flugplatz",
             "category": "KARTENVERGLEICH · ROUTENVERGLEICH",
@@ -7920,7 +7920,7 @@
             ]
         },
         "vergleich-norden": {
-            "group": "Kartenvergleich",
+            "group": "Vergleich",
             "name": "MX 58",
             "title": "Zwischen den Becken",
             "category": "KARTENVERGLEICH · ROUTENVERGLEICH",

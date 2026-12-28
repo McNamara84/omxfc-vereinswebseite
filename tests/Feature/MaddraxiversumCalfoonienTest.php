@@ -155,3 +155,28 @@ test('the Calfoonien paths meet at Muniport, Arco Plaza and Fresno and stop at t
         ->getJson($url)->assertOk()->assertSee('Mont Reyy')->assertDontSee('Nach dem Flug aus Texas');
     expect(array_column($journeys->json('books'), 'number'))->toContain(47, 48, 49, 52, 54, 57, 58);
 });
+
+test('Calfoonien keeps both bays and the salt lake on the same side of the coastline at the detail transition', function (): void {
+    // San’andra-See, nördliche und südliche Bucht, Fresno, El’ay und Bakersfield.
+    $samples = [
+        [37.51, -122.126, true], [35.21, -119.98, true], [33.779, -118.018, true],
+        [36.78, -119.79, false], [34.052222, -118.243611, false], [35.373333, -119.018611, false],
+    ];
+    $root = resource_path('maps/maddraxiversum');
+    foreach (range(5, 8) as $zoom) {
+        $size = 256 << $zoom;
+        foreach ($samples as [$lat, $lon, $water]) {
+            $x = (int) ($size * ($lon + 180) / 360);
+            $y = (int) ($size * (1 - asinh(tan(deg2rad($lat))) / M_PI) / 2);
+            if ($zoom <= 6) {
+                $image = imagecreatefrompng("{$root}/{$zoom}/".intdiv($x, 256).'/'.intdiv($y, 256).'.png');
+                $pixel = imagecolorat($image, $x % 256, $y % 256);
+            } else {
+                $image = imagecreatefromwebp("{$root}/calfoonien/{$zoom}/".intdiv($x, 1024).'/'.intdiv($y, 1024).'.webp');
+                $pixel = imagecolorat($image, $x % 1024, $y % 1024);
+            }
+            // Blau dominiert im Wasser. Kleine Abweichungen durch das Resampling sind zulässig.
+            $this->assertSame($water, ($pixel & 255) > (($pixel >> 16) & 255) + 35, "Z{$zoom} · {$lat}, {$lon}");
+        }
+    }
+});
