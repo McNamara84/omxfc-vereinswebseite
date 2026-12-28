@@ -1,0 +1,4336 @@
+{
+    "name": "New Mexico",
+    "sections": {
+        "ueberblick": {
+            "group": "Karte",
+            "name": "Z7 · Übersicht",
+            "title": "New Mexico",
+            "category": "Meeraka",
+            "description": "Der Rio Grande durchquert New Mexico von Nord nach Süd. Im Osten wechseln sich Dschungel und trockene Ebenen ab. Die Encantos nennen ihre Heimat Tierra de Encanto.",
+            "note": "Die Encantos ziehen mit ihren Wohnwagen durch das Land. Im Westen haben Lava und dunkles Gestein frühere Landschaften überprägt.",
+            "url": "https://de.maddraxikon.com/index.php?title=New_Mexico&oldid=125050",
+            "next": "new-mexico",
+            "zoom": 7,
+            "origin": [
+                6147,
+                12645
+            ],
+            "scale": 1,
+            "scaleWidth": 99,
+            "distance": "100 km",
+            "labels": [
+                {
+                    "name": "NEW MEXICO",
+                    "x": 606,
+                    "y": 403,
+                    "kind": "state"
+                }
+            ],
+            "points": [
+                {
+                    "site": "nagii",
+                    "x": 430,
+                    "y": 193,
+                    "labelX": 342,
+                    "labelY": 193,
+                    "width": 62,
+                    "marker": true,
+                    "next": "nagii"
+                },
+                {
+                    "site": "los-alamos",
+                    "x": 562,
+                    "y": 234,
+                    "labelX": 506,
+                    "labelY": 195,
+                    "width": 113,
+                    "marker": true,
+                    "next": "los-alamos"
+                },
+                {
+                    "site": "santa-fe",
+                    "x": 593,
+                    "y": 258,
+                    "labelX": 619,
+                    "labelY": 258,
+                    "width": 92,
+                    "marker": true,
+                    "next": "santa-fe"
+                },
+                {
+                    "site": "albuquerque",
+                    "x": 533,
+                    "y": 322,
+                    "labelX": 384,
+                    "labelY": 322,
+                    "width": 123,
+                    "marker": true,
+                    "next": "albuquerque"
+                },
+                {
+                    "site": "quadrant",
+                    "x": 827,
+                    "y": 335,
+                    "labelX": 709,
+                    "labelY": 335,
+                    "width": 92,
+                    "marker": true,
+                    "next": "quadrant"
+                },
+                {
+                    "site": "very-large-array",
+                    "x": 441,
+                    "y": 436,
+                    "labelX": 467,
+                    "labelY": 436,
+                    "width": 175,
+                    "marker": true,
+                    "next": "very-large-array"
+                },
+                {
+                    "site": "last-remember",
+                    "x": 723,
+                    "y": 511,
+                    "labelX": 553,
+                    "labelY": 511,
+                    "width": 144,
+                    "marker": true,
+                    "next": "last-remember"
+                },
+                {
+                    "site": "sipapu",
+                    "x": 432,
+                    "y": 604,
+                    "labelX": 334,
+                    "labelY": 604,
+                    "width": 72,
+                    "marker": true,
+                    "next": "sipapu"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Zeit und Quelle",
+                    "text": "MEERAKA · 2556"
+                }
+            ]
+        },
+        "new-mexico": {
+            "group": "Karte",
+            "name": "Z8 · New Mexico",
+            "title": "New Mexico",
+            "category": "Freigeschaltet",
+            "description": "Bei Nagii führt ein Weg tief unter den Sandstein. Im Osten liegt der Quadrant hinter einem schmalen Canyon. Wähle einen Ort auf der Karte oder folge dem Rio Grande zu den Ruinen von Albuquerque.",
+            "note": "Dschungel, aufgewölbte Böden und Spalten prägen weite Teile von New Mexico. Die Ruinen um Los Alamos sind zum Teil vergiftet.",
+            "url": "https://de.maddraxikon.com/index.php?title=New_Mexico&oldid=125050",
+            "next": "mitte",
+            "zoom": 8,
+            "origin": [
+                12879,
+                25699
+            ],
+            "scale": 1,
+            "scaleWidth": 99,
+            "distance": "50 km",
+            "labels": [
+                {
+                    "name": "NEW MEXICO",
+                    "x": 615,
+                    "y": 358,
+                    "kind": "state"
+                },
+                {
+                    "name": "Rio Grande",
+                    "x": 509,
+                    "y": 545,
+                    "kind": "water"
+                },
+                {
+                    "name": "Staked Plains",
+                    "x": 970,
+                    "y": 180,
+                    "kind": "range"
+                },
+                {
+                    "name": "San Augustin",
+                    "x": 291,
+                    "y": 516,
+                    "kind": "range"
+                }
+            ],
+            "points": [
+                {
+                    "site": "albuquerque",
+                    "x": 481,
+                    "y": 235,
+                    "labelX": 332,
+                    "labelY": 235,
+                    "width": 123,
+                    "marker": true,
+                    "next": "albuquerque"
+                },
+                {
+                    "site": "los-alamos",
+                    "x": 538,
+                    "y": 61,
+                    "labelX": 399,
+                    "labelY": 61,
+                    "width": 113,
+                    "marker": true,
+                    "next": "los-alamos"
+                },
+                {
+                    "site": "santa-fe",
+                    "x": 602,
+                    "y": 107,
+                    "labelX": 628,
+                    "labelY": 107,
+                    "width": 92,
+                    "marker": true,
+                    "next": "santa-fe"
+                },
+                {
+                    "site": "very-large-array",
+                    "x": 298,
+                    "y": 464,
+                    "labelX": 97,
+                    "labelY": 464,
+                    "width": 175,
+                    "marker": true,
+                    "next": "very-large-array"
+                },
+                {
+                    "site": "last-remember",
+                    "x": 861,
+                    "y": 613,
+                    "labelX": 887,
+                    "labelY": 613,
+                    "width": 144,
+                    "marker": true,
+                    "next": "last-remember"
+                },
+                {
+                    "site": "quadrant",
+                    "x": 1068,
+                    "y": 263,
+                    "labelX": 950,
+                    "labelY": 263,
+                    "width": 92,
+                    "marker": true,
+                    "next": "quadrant"
+                },
+                {
+                    "site": "lavafelder",
+                    "x": 225,
+                    "y": 290,
+                    "labelX": 86,
+                    "labelY": 290,
+                    "width": 113,
+                    "marker": true,
+                    "next": "vulkanland"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Zeit und Quelle",
+                    "text": "New Mexico · 2556"
+                }
+            ]
+        },
+        "mitte": {
+            "group": "Karte",
+            "name": "Z9 · Mitte",
+            "title": "Am Rio Grande",
+            "category": "Flusstal",
+            "description": "Von Norden her erreicht der Fluss zuerst Los Ranchos, dann die Trümmerberge von Albuquerque. Zwischen dem Tal und den Farmen im Osten ragen die Sandia Mountains auf.",
+            "note": "Die Vermessung der Trans-Meeraka-Linie reicht 2556 bis Albuquerque. Eine fertige Bahn nach Nagii ist nicht belegt.",
+            "url": "https://de.maddraxikon.com/index.php?title=Rio_Grande&oldid=125042",
+            "next": "gebirge",
+            "zoom": 9,
+            "origin": [
+                26294,
+                51391
+            ],
+            "scale": 1,
+            "scaleWidth": 100,
+            "distance": "25 km",
+            "labels": [
+                {
+                    "name": "Rio Grande",
+                    "x": 500,
+                    "y": 319,
+                    "kind": "water"
+                },
+                {
+                    "name": "Sandia Mountains",
+                    "x": 701,
+                    "y": 477,
+                    "kind": "range"
+                }
+            ],
+            "points": [
+                {
+                    "site": "albuquerque",
+                    "x": 427,
+                    "y": 477,
+                    "labelX": 278,
+                    "labelY": 477,
+                    "width": 123,
+                    "marker": true,
+                    "next": "albuquerque"
+                },
+                {
+                    "site": "los-alamos",
+                    "x": 540,
+                    "y": 128,
+                    "labelX": 401,
+                    "labelY": 128,
+                    "width": 113,
+                    "marker": true,
+                    "next": "los-alamos"
+                },
+                {
+                    "site": "santa-fe",
+                    "x": 668,
+                    "y": 221,
+                    "labelX": 694,
+                    "labelY": 221,
+                    "width": 92,
+                    "marker": true,
+                    "next": "santa-fe"
+                },
+                {
+                    "site": "los-ranchos",
+                    "x": 429,
+                    "y": 432,
+                    "labelX": 455,
+                    "labelY": 432,
+                    "width": 123,
+                    "marker": true,
+                    "next": "los-ranchos"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Zeit und Quelle",
+                    "text": "FLUSSTAL · MX 680 UND 697"
+                }
+            ]
+        },
+        "gebirge": {
+            "group": "Karte",
+            "name": "Z10 · Gebirge",
+            "title": "Sandia Mountains",
+            "category": "Relief",
+            "description": "Im Norden liegen die Sümpfe von Santa Fe. Westlich des Rio Grande verstecken sich zwischen den Ruinen von Los Alamos die Häuser von Ellannell. Weiter südlich beginnen die Sandia Mountains.",
+            "note": "Hinter dem Gebirge liegen die Mohnfarmen. Der Weg der Familie Morelos ist nur an einzelnen Stationen überliefert.",
+            "url": "https://de.maddraxikon.com/index.php?title=New_Mexico&oldid=125050",
+            "next": "flusstal",
+            "zoom": 10,
+            "origin": [
+                53193,
+                102857
+            ],
+            "scale": 1,
+            "scaleWidth": 80,
+            "distance": "10 km",
+            "labels": [
+                {
+                    "name": "Rio Grande",
+                    "x": 602,
+                    "y": 511,
+                    "kind": "water"
+                }
+            ],
+            "points": [
+                {
+                    "site": "los-alamos",
+                    "x": 476,
+                    "y": 181,
+                    "labelX": 337,
+                    "labelY": 181,
+                    "width": 113,
+                    "marker": true,
+                    "next": "los-alamos"
+                },
+                {
+                    "site": "santa-fe",
+                    "x": 731,
+                    "y": 367,
+                    "labelX": 757,
+                    "labelY": 367,
+                    "width": 92,
+                    "marker": true,
+                    "next": "santa-fe"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Zeit und Quelle",
+                    "text": "RELIEF · MX 697"
+                }
+            ]
+        },
+        "flusstal": {
+            "group": "Karte",
+            "name": "Z11 · Flusstal",
+            "title": "Städte am Fluss",
+            "category": "Rio Grande",
+            "description": "Am Ostufer handeln die Rio-Grande-Apachii mit Opium. Weiter südlich haben Vertriebene aus Los Ranchos zwischen den Trümmern von Albuquerque ein neues Zuhause gefunden.",
+            "note": "Die Apachii nahmen Los Ranchos 2541 ein. Viele der vertriebenen Mechicos leben seitdem auf Farmen oder im Süden bei Albuquerque.",
+            "url": "https://de.maddraxikon.com/index.php?title=Los_Ranchos&oldid=125051",
+            "next": "albuquerque",
+            "zoom": 11,
+            "origin": [
+                106255,
+                206989
+            ],
+            "scale": 1,
+            "scaleWidth": 80,
+            "distance": "5 km",
+            "labels": [
+                {
+                    "name": "Rio Grande",
+                    "x": 513,
+                    "y": 442,
+                    "kind": "water"
+                },
+                {
+                    "name": "Sandia Mountains",
+                    "x": 905,
+                    "y": 485,
+                    "kind": "range"
+                }
+            ],
+            "points": [
+                {
+                    "site": "albuquerque",
+                    "x": 627,
+                    "y": 483,
+                    "labelX": 653,
+                    "labelY": 483,
+                    "width": 123,
+                    "marker": true,
+                    "next": "albuquerque"
+                },
+                {
+                    "site": "los-ranchos",
+                    "x": 634,
+                    "y": 304,
+                    "labelX": 660,
+                    "labelY": 304,
+                    "width": 123,
+                    "marker": true,
+                    "next": "los-ranchos"
+                },
+                {
+                    "site": "heilige-hoehle",
+                    "x": 574,
+                    "y": 332,
+                    "labelX": 404,
+                    "labelY": 332,
+                    "width": 144,
+                    "marker": true,
+                    "next": "heilige-hoehle"
+                },
+                {
+                    "site": "kirtland-air-force-base",
+                    "x": 555,
+                    "y": 593,
+                    "labelX": 282,
+                    "labelY": 593,
+                    "width": 247,
+                    "marker": true,
+                    "next": "kirtland"
+                },
+                {
+                    "site": "morelos-farm",
+                    "x": 1020,
+                    "y": 281,
+                    "labelX": 953,
+                    "labelY": 242,
+                    "width": 134,
+                    "marker": true,
+                    "next": "morelos"
+                },
+                {
+                    "site": "schutzhuette",
+                    "x": 831,
+                    "y": 305,
+                    "labelX": 770,
+                    "labelY": 266,
+                    "width": 123,
+                    "marker": true,
+                    "next": "schutzhuette"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Zeit und Quelle",
+                    "text": "RIO GRANDE · 2556"
+                }
+            ]
+        },
+        "albuquerque": {
+            "group": "Karte",
+            "name": "Z12 · Albuquerque",
+            "title": "Albuquerque",
+            "category": "Bewohnte Ruinen",
+            "description": "Zwischen den Trümmern wachsen Eichen und Brabeelenbüsche. Hier leben die Mechicos Mateo und Camila. Ximena findet Nick Dschenn nach dem Hinterhalt, doch die Miliz nimmt ihn gefangen.",
+            "note": "Die Stadt ist bewohnt. Die Menschen gewinnen aus den Trümmern Baumaterial und fahren mit Dampfkutschen.",
+            "url": "https://de.maddraxikon.com/index.php?title=Albuquerque&oldid=125052",
+            "next": "truemmerberge",
+            "zoom": 12,
+            "origin": [
+                213189,
+                414539
+            ],
+            "scale": 1,
+            "scaleWidth": 96,
+            "distance": "3 km",
+            "labels": [
+                {
+                    "name": "Rio Grande",
+                    "x": 333,
+                    "y": 327,
+                    "kind": "water"
+                }
+            ],
+            "points": [
+                {
+                    "site": "albuquerque",
+                    "x": 576,
+                    "y": 406,
+                    "labelX": 602,
+                    "labelY": 406,
+                    "width": 123,
+                    "marker": true,
+                    "next": "truemmerberge"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Zeit und Quelle",
+                    "text": "BEWOHNTE RUINEN · MX 697"
+                }
+            ]
+        },
+        "rio-grande": {
+            "group": "Rio Grande",
+            "name": "Z10 · Fluss",
+            "title": "Die Morelos",
+            "category": "Farmen",
+            "description": "Östlich der Hafenstadt liegt das Land der Mohnbauern. Auf der Flucht trifft die Familie in den Bergen auf einen Grizzo. Drei Schauplätze lassen sich hier einzeln anwählen.",
+            "note": "Emilio baut Mohn an und muss seine Ernte an Arzate abliefern. Nach dem Brand kann er seine Schulden nicht begleichen.",
+            "url": "https://de.maddraxikon.com/index.php?title=Los_Ranchos&oldid=125051",
+            "next": "sandia",
+            "zoom": 10,
+            "origin": [
+                52950,
+                103260
+            ],
+            "scale": 1,
+            "scaleWidth": 80,
+            "distance": "10 km",
+            "labels": [
+                {
+                    "name": "Sandia Mountains",
+                    "x": 682,
+                    "y": 272,
+                    "kind": "range"
+                },
+                {
+                    "name": "Rio Grande",
+                    "x": 364,
+                    "y": 477,
+                    "kind": "water"
+                }
+            ],
+            "points": [
+                {
+                    "site": "albuquerque",
+                    "x": 491,
+                    "y": 476,
+                    "labelX": 517,
+                    "labelY": 476,
+                    "width": 123,
+                    "marker": true,
+                    "next": "albuquerque"
+                },
+                {
+                    "site": "los-ranchos",
+                    "x": 495,
+                    "y": 386,
+                    "labelX": 346,
+                    "labelY": 386,
+                    "width": 123,
+                    "marker": true,
+                    "next": "los-ranchos"
+                },
+                {
+                    "site": "morelos-farm",
+                    "x": 687,
+                    "y": 375,
+                    "labelX": 713,
+                    "labelY": 375,
+                    "width": 134,
+                    "marker": true,
+                    "next": "morelos"
+                },
+                {
+                    "site": "schutzhuette",
+                    "x": 593,
+                    "y": 387,
+                    "labelX": 532,
+                    "labelY": 348,
+                    "width": 123,
+                    "marker": true,
+                    "next": "schutzhuette"
+                },
+                {
+                    "site": "kirtland-air-force-base",
+                    "x": 455,
+                    "y": 531,
+                    "labelX": 182,
+                    "labelY": 531,
+                    "width": 247,
+                    "marker": true,
+                    "next": "kirtland"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Zeit und Quelle",
+                    "text": "FARMEN · HERBST 2556"
+                }
+            ]
+        },
+        "sandia": {
+            "group": "Rio Grande",
+            "name": "Z11 · Sandia",
+            "title": "Im Kiefernwald",
+            "category": "MX 697",
+            "description": "Auf dem Weg zum Fluss sind das verlassene Farmhaus und der nahe Waldrand wichtige Anhaltspunkte. Weiter westlich liegt die Hütte von Abe Man’eela. Der genaue Weg ist unbekannt.",
+            "note": "Marias Sterbeort liegt im Gebirge. Für diese Höhle ist die genaue Position unbekannt.",
+            "url": "https://de.maddraxikon.com/index.php?title=Verschollen_in_der_Apachii%27ria&oldid=122892",
+            "next": "morelos",
+            "zoom": 11,
+            "origin": [
+                106510,
+                206845
+            ],
+            "scale": 1,
+            "scaleWidth": 80,
+            "distance": "5 km",
+            "labels": [
+                {
+                    "name": "Sandia Mountains",
+                    "x": 652,
+                    "y": 314,
+                    "kind": "range"
+                }
+            ],
+            "points": [
+                {
+                    "site": "albuquerque",
+                    "x": 373,
+                    "y": 628,
+                    "labelX": 399,
+                    "labelY": 628,
+                    "width": 123,
+                    "marker": true,
+                    "next": "albuquerque"
+                },
+                {
+                    "site": "los-ranchos",
+                    "x": 380,
+                    "y": 449,
+                    "labelX": 231,
+                    "labelY": 449,
+                    "width": 123,
+                    "marker": true,
+                    "next": "los-ranchos"
+                },
+                {
+                    "site": "morelos-farm",
+                    "x": 765,
+                    "y": 426,
+                    "labelX": 791,
+                    "labelY": 426,
+                    "width": 134,
+                    "marker": true,
+                    "next": "morelos"
+                },
+                {
+                    "site": "schutzhuette",
+                    "x": 576,
+                    "y": 449,
+                    "labelX": 514,
+                    "labelY": 410,
+                    "width": 123,
+                    "marker": true,
+                    "next": "schutzhuette"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Zeit und Quelle",
+                    "text": "MX 697 · RÜCKBLICK"
+                }
+            ]
+        },
+        "morelos": {
+            "group": "Rio Grande",
+            "name": "Z12 · Morelos",
+            "title": "Die Farm von Morelos",
+            "category": "Farmland",
+            "description": "Das Mohnfeld von Emilio Morelos geht in Flammen auf. Ein anderes, verlassenes Farmhaus dient als Treffpunkt. Von dort liegt der Kiefernwald nur wenige hundert Meter entfernt.",
+            "note": "Die Anlegestelle liegt rund 25 km westlich der Farm. Der Abstand vom Treffpunkt zum Waldrand ist mit 400 m angenähert.",
+            "url": "https://de.maddraxikon.com/index.php?title=Los_Ranchos&oldid=125051",
+            "next": "schutzhuette",
+            "zoom": 12,
+            "origin": [
+                213974,
+                414053
+            ],
+            "scale": 1,
+            "scaleWidth": 96,
+            "distance": "3 km",
+            "labels": [
+                {
+                    "name": "Kiefernwald",
+                    "x": 601,
+                    "y": 592,
+                    "kind": "range"
+                }
+            ],
+            "annotation": {
+                "heading": "Vom Farmhaus bis zum Wald",
+                "text": "rund 400 m",
+                "x": 355,
+                "y": 635,
+                "width": 310
+            },
+            "points": [
+                {
+                    "site": "morelos-farm",
+                    "x": 576,
+                    "y": 488,
+                    "labelX": 602,
+                    "labelY": 488,
+                    "width": 134,
+                    "marker": true,
+                    "next": "schutzhuette"
+                },
+                {
+                    "site": "verlassenes-farmhaus",
+                    "x": 525,
+                    "y": 532,
+                    "labelX": 283,
+                    "labelY": 532,
+                    "width": 216,
+                    "marker": true,
+                    "next": "schutzhuette"
+                },
+                {
+                    "site": "schutzhuette",
+                    "x": 198,
+                    "y": 535,
+                    "labelX": 49,
+                    "labelY": 535,
+                    "width": 123,
+                    "marker": true,
+                    "next": "schutzhuette"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Zeit und Quelle",
+                    "text": "FARMLAND · MX 697"
+                },
+                {
+                    "heading": "Lagebeziehungen",
+                    "text": "Schutzhütte und Farmen liegen östlich des Flusses. Die heilige Höhle der Apachii liegt am Westufer. Der Verlauf der Flucht ist nur teilweise bekannt."
+                }
+            ]
+        },
+        "schutzhuette": {
+            "group": "Rio Grande",
+            "name": "Z12 · Hütte",
+            "title": "Schutzhütte",
+            "category": "Schutzort",
+            "description": "Auf dem Weg zum Arzt tötet Matt in einer Schutzhütte einen Wolverine. Abe und Man’eela pflegen ihn und benutzen ihn als Köder für einen Grizzo. Maria stirbt in einer Höhle im Gebirge.",
+            "note": "Matt erlegt den Grizzo. Abe kommt bei dem Angriff ums Leben. Man’eela hilft später bei der Befreiung am Fluss.",
+            "url": "https://de.maddraxikon.com/index.php?title=Verschollen_in_der_Apachii%27ria&oldid=122892",
+            "next": "los-ranchos",
+            "zoom": 12,
+            "origin": [
+                213613,
+                414153
+            ],
+            "scale": 1,
+            "scaleWidth": 96,
+            "distance": "3 km",
+            "labels": [
+                {
+                    "name": "Sandia Mountains",
+                    "x": 549,
+                    "y": 282,
+                    "kind": "range"
+                }
+            ],
+            "points": [
+                {
+                    "site": "schutzhuette",
+                    "x": 559,
+                    "y": 435,
+                    "labelX": 585,
+                    "labelY": 435,
+                    "width": 123,
+                    "marker": true,
+                    "next": "sandia"
+                },
+                {
+                    "site": "los-ranchos",
+                    "x": 166,
+                    "y": 435,
+                    "labelX": 192,
+                    "labelY": 435,
+                    "width": 123,
+                    "marker": true,
+                    "next": "los-ranchos"
+                },
+                {
+                    "site": "morelos-farm",
+                    "x": 937,
+                    "y": 388,
+                    "labelX": 963,
+                    "labelY": 388,
+                    "width": 134,
+                    "marker": true,
+                    "next": "morelos"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Zeit und Quelle",
+                    "text": "SCHUTZORT · MX 697"
+                },
+                {
+                    "heading": "Lagebeziehungen",
+                    "text": "Schutzhütte und Farmen liegen östlich des Flusses. Die heilige Höhle der Apachii liegt am Westufer. Der Verlauf der Flucht ist nur teilweise bekannt."
+                }
+            ]
+        },
+        "los-ranchos": {
+            "group": "Rio Grande",
+            "name": "Z12 · Hafen",
+            "title": "Los Ranchos",
+            "category": "Hafenstadt",
+            "description": "Häuser aus Lehmziegeln steigen in Terrassen an. Die Apachii haben die Mechicos vertrieben. Am Fluss liegen das Jail und der Liegeplatz der BELLA PRINCESS. Eine alte Brücke überspannt den Rio Grande.",
+            "note": "Am Marterplatz im Osten der Stadt befreit Matt Aruula und die Morelos beim Eroberungsfest.",
+            "url": "https://de.maddraxikon.com/index.php?title=Los_Ranchos&oldid=125051",
+            "next": "hafenplan",
+            "zoom": 12,
+            "origin": [
+                213159,
+                414203
+            ],
+            "scale": 1,
+            "scaleWidth": 96,
+            "distance": "3 km",
+            "labels": [
+                {
+                    "name": "Rio Grande",
+                    "x": 480,
+                    "y": 274,
+                    "kind": "water"
+                }
+            ],
+            "points": [
+                {
+                    "site": "los-ranchos",
+                    "x": 620,
+                    "y": 385,
+                    "labelX": 646,
+                    "labelY": 385,
+                    "width": 123,
+                    "marker": true,
+                    "next": "hafenplan"
+                },
+                {
+                    "site": "heilige-hoehle",
+                    "x": 499,
+                    "y": 439,
+                    "labelX": 329,
+                    "labelY": 439,
+                    "width": 144,
+                    "marker": true,
+                    "next": "heilige-hoehle"
+                },
+                {
+                    "site": "schutzhuette",
+                    "x": 1013,
+                    "y": 385,
+                    "labelX": 952,
+                    "labelY": 346,
+                    "width": 123,
+                    "marker": true,
+                    "next": "schutzhuette"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Zeit und Quelle",
+                    "text": "HAFENSTADT · MX 697"
+                }
+            ]
+        },
+        "hafenplan": {
+            "group": "Rio Grande",
+            "name": "Hafenplan",
+            "title": "An der Mainstreet",
+            "category": "Ortsplan",
+            "description": "Hinter der Rattle Snake Bar liegt Arzates Kontor. Beim Kampf brennen Bar und Lager. Das Steuerhaus der BELLA PRINCESS und zwei Wachtürme werden zerstört. Mateos Laden gehört zur früheren Stadt.",
+            "note": "Arzate ist zugleich Richter und Vollstrecker der Apachii. Die Bar liegt im Zentrum, der Platz mit dem Galgen am Ostrand.",
+            "url": "https://de.maddraxikon.com/index.php?title=Los_Ranchos&oldid=125051",
+            "next": "heilige-hoehle",
+            "year": "Herbst 2556",
+            "zoom": 12,
+            "origin": [
+                640628,
+                1243420
+            ],
+            "scale": 3,
+            "scaleWidth": 96,
+            "distance": "1 km",
+            "labels": [
+                {
+                    "name": "Mainstreet",
+                    "x": 739,
+                    "y": 386,
+                    "kind": "road",
+                    "angle": -70
+                }
+            ],
+            "points": [
+                {
+                    "site": "hafenplan-bruecke",
+                    "x": 747,
+                    "y": 211,
+                    "labelX": 42,
+                    "labelY": 148,
+                    "width": 294,
+                    "subtitle": "Panzerflak am Scheitel",
+                    "next": "los-ranchos"
+                },
+                {
+                    "site": "hafenplan-hafen-und-jail",
+                    "x": 628,
+                    "y": 343,
+                    "labelX": 42,
+                    "labelY": 302,
+                    "width": 294,
+                    "subtitle": "Liegeplatz der BELLA PRINCESS",
+                    "next": "los-ranchos"
+                },
+                {
+                    "site": "hafenplan-heilige-hoehle",
+                    "x": 345,
+                    "y": 504,
+                    "labelX": 42,
+                    "labelY": 488,
+                    "width": 294,
+                    "subtitle": "Im Seitencanyon jenseits des Flusses",
+                    "next": "heilige-hoehle"
+                },
+                {
+                    "site": "hafenplan-wachtuerme-am-ufer",
+                    "x": 373,
+                    "y": 535,
+                    "labelX": 42,
+                    "labelY": 652,
+                    "width": 294,
+                    "subtitle": "Zwei Türme zerstört",
+                    "next": "kirtland"
+                },
+                {
+                    "site": "hafenplan-mateos-general-store",
+                    "x": 786,
+                    "y": 271,
+                    "labelX": 808,
+                    "labelY": 140,
+                    "width": 294,
+                    "subtitle": "Vor der Vertreibung",
+                    "next": "truemmerberge"
+                },
+                {
+                    "site": "hafenplan-rattle-snake-bar",
+                    "x": 706,
+                    "y": 368,
+                    "labelX": 808,
+                    "labelY": 279,
+                    "width": 294,
+                    "subtitle": "Arzates Kontor im hinteren Teil",
+                    "next": "los-ranchos"
+                },
+                {
+                    "site": "hafenplan-marterplatz",
+                    "x": 776,
+                    "y": 406,
+                    "labelX": 808,
+                    "labelY": 422,
+                    "width": 294,
+                    "subtitle": "Galgen und zwei bemalte Pfähle",
+                    "next": "los-ranchos"
+                },
+                {
+                    "site": "hafenplan-futterspeicher",
+                    "x": 701,
+                    "y": 464,
+                    "labelX": 808,
+                    "labelY": 581,
+                    "width": 294,
+                    "subtitle": "Beim Angriff angezündet",
+                    "next": "los-ranchos"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Brücke",
+                    "text": "Panzerflak am Scheitel."
+                },
+                {
+                    "heading": "Hafen und Jail",
+                    "text": "Liegeplatz der BELLA PRINCESS."
+                },
+                {
+                    "heading": "Heilige Höhle",
+                    "text": "Im Seitencanyon jenseits des Flusses."
+                },
+                {
+                    "heading": "Wachtürme am Ufer",
+                    "text": "Zwei Türme zerstört."
+                },
+                {
+                    "heading": "Mateos General Store",
+                    "text": "Vor der Vertreibung."
+                },
+                {
+                    "heading": "Rattle Snake Bar",
+                    "text": "Arzates Kontor im hinteren Teil."
+                },
+                {
+                    "heading": "Marterplatz",
+                    "text": "Galgen und zwei bemalte Pfähle."
+                },
+                {
+                    "heading": "Futterspeicher",
+                    "text": "Beim Angriff angezündet."
+                }
+            ]
+        },
+        "heilige-hoehle": {
+            "group": "Rio Grande",
+            "name": "Z12 · Höhle",
+            "title": "Die heilige Höhle",
+            "category": "Westufer",
+            "description": "Ein Seitencanyon führt vom Fluss zur Höhle mit Felszeichnungen. Der alte Mangus bewacht diesen heiligen Ort der Apachii. Am gegenüberliegenden Ufer liegt Los Ranchos.",
+            "note": "Die heilige Höhle liegt auf der anderen Seite des Rio Grande als die Hafenstadt. Sie ist von Marias Sterbeort zu unterscheiden.",
+            "url": "https://de.maddraxikon.com/index.php?title=Los_Ranchos&oldid=125051",
+            "next": "kirtland",
+            "zoom": 12,
+            "origin": [
+                213115,
+                414203
+            ],
+            "scale": 1,
+            "scaleWidth": 96,
+            "distance": "3 km",
+            "labels": [
+                {
+                    "name": "Rio Grande",
+                    "x": 580,
+                    "y": 251,
+                    "kind": "water"
+                }
+            ],
+            "points": [
+                {
+                    "site": "los-ranchos",
+                    "x": 664,
+                    "y": 385,
+                    "labelX": 690,
+                    "labelY": 385,
+                    "width": 123,
+                    "marker": true,
+                    "next": "hafenplan"
+                },
+                {
+                    "site": "heilige-hoehle",
+                    "x": 543,
+                    "y": 439,
+                    "labelX": 373,
+                    "labelY": 439,
+                    "width": 144,
+                    "marker": true,
+                    "next": "los-ranchos"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Zeit und Quelle",
+                    "text": "WESTUFER · MX 697"
+                },
+                {
+                    "heading": "Lagebeziehungen",
+                    "text": "Schutzhütte und Farmen liegen östlich des Flusses. Die heilige Höhle der Apachii liegt am Westufer. Der Verlauf der Flucht ist nur teilweise bekannt."
+                }
+            ]
+        },
+        "kirtland": {
+            "group": "Rio Grande",
+            "name": "Z12 · Kirtland",
+            "title": "Kirtland Air Force Base",
+            "category": "Früherer Stützpunkt",
+            "description": "Vom Hafen fliehen Matt, Aruula und die Morelos im Kanu zum alten Stützpunkt. Hier trennen sich ihre Wege. Nur Matt und Aruula steigen in die DARK FORCE FIVE.",
+            "note": "Die Lage am Fluss folgt der Kanufahrt. Eine genaue Anlegestelle am früheren Stützpunkt ist nicht überliefert.",
+            "url": "https://de.maddraxikon.com/index.php?title=Albuquerque&oldid=125052",
+            "next": "truemmerberge",
+            "zoom": 12,
+            "origin": [
+                213042,
+                414758
+            ],
+            "scale": 1,
+            "scaleWidth": 96,
+            "distance": "3 km",
+            "labels": [
+                {
+                    "name": "Rio Grande",
+                    "x": 517,
+                    "y": 306,
+                    "kind": "water"
+                }
+            ],
+            "points": [
+                {
+                    "site": "albuquerque",
+                    "x": 722,
+                    "y": 187,
+                    "labelX": 748,
+                    "labelY": 187,
+                    "width": 123,
+                    "marker": true,
+                    "next": "albuquerque"
+                },
+                {
+                    "site": "kirtland-air-force-base",
+                    "x": 578,
+                    "y": 406,
+                    "labelX": 604,
+                    "labelY": 406,
+                    "width": 247,
+                    "marker": true,
+                    "next": "truemmerberge"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Zeit und Quelle",
+                    "text": "FRÜHERER STÜTZPUNKT · MX 697"
+                }
+            ]
+        },
+        "truemmerberge": {
+            "group": "Rio Grande",
+            "name": "Trümmerberge",
+            "title": "Die Trümmerberge",
+            "category": "Albuquerque",
+            "description": "Aus dem Schutt holen sich die Bewohner Baumaterial. Zwischen den Eichen lauern Taratzen. Mateo kennt Los Ranchos aus der Zeit vor der Vertreibung. Sein Wissen hilft bei der Befreiung der Gefangenen.",
+            "note": "Ximena bringt Nick Dschenn zu ihren Eltern. Die Miliz hält ihn für einen Spion. Für Walma ist keine sichere Position überliefert.",
+            "url": "https://de.maddraxikon.com/index.php?title=Albuquerque&oldid=125052",
+            "next": "los-ranchos",
+            "zoom": 12,
+            "origin": [
+                309383,
+                601265
+            ],
+            "scale": 1.45,
+            "scaleWidth": 139,
+            "distance": "3 km",
+            "points": [
+                {
+                    "site": "truemmerberge-am-fluss",
+                    "x": 406,
+                    "y": 247,
+                    "labelX": 38,
+                    "labelY": 189,
+                    "width": 294,
+                    "subtitle": "In Richtung Los Ranchos",
+                    "next": "los-ranchos"
+                },
+                {
+                    "site": "truemmerberge-schutt-und-alteisen",
+                    "x": 447,
+                    "y": 408,
+                    "labelX": 38,
+                    "labelY": 407,
+                    "width": 294,
+                    "subtitle": "Material für neue Bauten",
+                    "next": "albuquerque"
+                },
+                {
+                    "site": "truemmerberge-flussabwaerts",
+                    "x": 435,
+                    "y": 589,
+                    "labelX": 38,
+                    "labelY": 635,
+                    "width": 294,
+                    "subtitle": "Zum früheren Stützpunkt",
+                    "next": "kirtland"
+                },
+                {
+                    "site": "truemmerberge-eichen-und-brabeelen",
+                    "x": 670,
+                    "y": 274,
+                    "labelX": 814,
+                    "labelY": 202,
+                    "width": 294,
+                    "subtitle": "Bewuchs zwischen den Trümmern",
+                    "next": "albuquerque"
+                },
+                {
+                    "site": "truemmerberge-bei-mateo-und-camila",
+                    "x": 646,
+                    "y": 455,
+                    "labelX": 814,
+                    "labelY": 456,
+                    "width": 294,
+                    "subtitle": "Ximena rettet Nick Dschenn",
+                    "next": "albuquerque"
+                },
+                {
+                    "site": "truemmerberge-miliz-der-mechicos",
+                    "x": 689,
+                    "y": 548,
+                    "labelX": 814,
+                    "labelY": 638,
+                    "width": 294,
+                    "subtitle": "Matt kauft Nick frei",
+                    "next": "albuquerque"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Am Fluss",
+                    "text": "In Richtung Los Ranchos."
+                },
+                {
+                    "heading": "Schutt und Alteisen",
+                    "text": "Material für neue Bauten."
+                },
+                {
+                    "heading": "Flussabwärts",
+                    "text": "Zum früheren Stützpunkt."
+                },
+                {
+                    "heading": "Eichen und Brabeelen",
+                    "text": "Bewuchs zwischen den Trümmern."
+                },
+                {
+                    "heading": "Bei Mateo und Camila",
+                    "text": "Ximena rettet Nick Dschenn."
+                },
+                {
+                    "heading": "Miliz der Mechicos",
+                    "text": "Matt kauft Nick frei."
+                }
+            ]
+        },
+        "santa-fe": {
+            "group": "Norden",
+            "name": "Z12 · Santa Fe",
+            "title": "Santa Fe",
+            "category": "Bewohnte Ruinen",
+            "description": "Sumpf umgibt die Ruinenstadt. 2545 lässt ein Artefakt aus dem zeitlosen Raum die Moskitos auf Unterarmlänge wachsen. Die Bewohner zerstören das Artefakt selbst.",
+            "note": "Die Strahlung wirkte in einem Umkreis von etwa einem halben Kilometer. Den Bewohnern gelang es, diese Gefahr zu beseitigen.",
+            "url": "https://de.maddraxikon.com/index.php?title=Santa_Fe&oldid=125065",
+            "next": "plateau",
+            "zoom": 12,
+            "origin": [
+                215117,
+                412491
+            ],
+            "scale": 1,
+            "scaleWidth": 97,
+            "distance": "3 km",
+            "points": [
+                {
+                    "site": "santa-fe",
+                    "x": 576,
+                    "y": 406,
+                    "labelX": 602,
+                    "labelY": 406,
+                    "width": 92,
+                    "marker": true,
+                    "next": "plateau"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Zeit und Quelle",
+                    "text": "BEWOHNTE RUINEN · 2545"
+                }
+            ]
+        },
+        "plateau": {
+            "group": "Norden",
+            "name": "Z11 · Plateau",
+            "title": "Das Plateau",
+            "category": "Los Alamos",
+            "description": "Im Unwetter liegen überwucherte Straßenzüge und vergiftete Böden dicht nebeneinander. Der alte Stadtkern und das frühere Laborgelände bilden zwei getrennte Schauplätze.",
+            "note": "Die Stadt und das National Laboratory sind getrennte Orte. Der Name Ellannell entstand aus der englischen Aussprache der Abkürzung LANL.",
+            "url": "https://de.maddraxikon.com/index.php?title=Los_Alamos&oldid=125053",
+            "next": "los-alamos",
+            "zoom": 11,
+            "origin": [
+                106776,
+                205688
+            ],
+            "scale": 1,
+            "scaleWidth": 81,
+            "distance": "5 km",
+            "points": [
+                {
+                    "site": "los-alamos",
+                    "x": 560,
+                    "y": 388,
+                    "labelX": 586,
+                    "labelY": 388,
+                    "width": 113,
+                    "marker": true,
+                    "next": "los-alamos"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Zeit und Quelle",
+                    "text": "LOS ALAMOS · MX 470"
+                }
+            ]
+        },
+        "los-alamos": {
+            "group": "Norden",
+            "name": "Z12 · Los Alamos",
+            "title": "Los Alamos",
+            "category": "Ruinen",
+            "description": "Schwere Unwetter ziehen über die Ruinen. Pflanzen erobern Teile der Stadt zurück, andere bleiben vergiftet. Auf dem südwestlich gelegenen Forschungsgelände steht die Siedlung Ellannell.",
+            "note": "1943 entstand das Forschungszentrum. Vor dem Einschlag leiteten Victor und Elizabeth McGuffin hier das Projekt Evergreen.",
+            "url": "https://de.maddraxikon.com/index.php?title=Los_Alamos&oldid=125053",
+            "next": "ellannell",
+            "zoom": 12,
+            "origin": [
+                214097,
+                411747
+            ],
+            "scale": 1,
+            "scaleWidth": 97,
+            "distance": "3 km",
+            "points": [
+                {
+                    "site": "los-alamos",
+                    "x": 576,
+                    "y": 406,
+                    "labelX": 602,
+                    "labelY": 406,
+                    "width": 113,
+                    "marker": true,
+                    "next": "ellannell"
+                },
+                {
+                    "site": "ellannell",
+                    "x": 529,
+                    "y": 467,
+                    "labelX": 400,
+                    "labelY": 467,
+                    "width": 103,
+                    "marker": true,
+                    "next": "ellannell"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Zeit und Quelle",
+                    "text": "RUINEN · MX 470"
+                }
+            ]
+        },
+        "ellannell": {
+            "group": "Norden",
+            "name": "Z12 · Ellannell",
+            "title": "Ellannell",
+            "category": "Siedlung",
+            "description": "Willow, Oak und Maple gehören zu den Kindern Evergreens. Sie nehmen Reisende bei sich auf. Unter den Gebäuden liegen weitere Räume. Der Eingang zum Bunker erhält auf dieser Stufe ein eigenes Zeichen.",
+            "note": "Die Kinder Evergreens sind pflanzenartige Wesen. Sie schützen sich mit dem „Schweiß der Alten“ vor den Siragippen in den Kellern.",
+            "url": "https://de.maddraxikon.com/index.php?title=Los_Alamos&oldid=125053",
+            "next": "evergreen",
+            "zoom": 12,
+            "origin": [
+                214050,
+                411808
+            ],
+            "scale": 1,
+            "scaleWidth": 97,
+            "distance": "3 km",
+            "points": [
+                {
+                    "site": "los-alamos",
+                    "x": 623,
+                    "y": 345,
+                    "labelX": 649,
+                    "labelY": 345,
+                    "width": 113,
+                    "marker": true,
+                    "next": "los-alamos"
+                },
+                {
+                    "site": "ellannell",
+                    "x": 576,
+                    "y": 406,
+                    "labelX": 602,
+                    "labelY": 406,
+                    "width": 103,
+                    "marker": true,
+                    "next": "evergreen"
+                },
+                {
+                    "site": "evergreen-bunker",
+                    "x": 527,
+                    "y": 492,
+                    "labelX": 326,
+                    "labelY": 492,
+                    "width": 175,
+                    "marker": true,
+                    "next": "evergreen"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Zeit und Quelle",
+                    "text": "SIEDLUNG · LETZTER STAND 2548"
+                }
+            ]
+        },
+        "evergreen": {
+            "group": "Norden",
+            "name": "Evergreen",
+            "title": "Der Evergreen-Bunker",
+            "category": "Rückblick",
+            "description": "2012 wird Elizabeth im Bunker eingeschlossen. Siragippen leben in den Kellern. Zwischen weißen Ranken befreit Tom Ericson 2548 Elizabeths Bewusstsein. Der Sprengsatz zerstört die Bunkertür.",
+            "note": "Die farblosen Pflanzen im Untergrund gehen auf den Versuch zurück, eine verwüstete Welt zu begrünen.",
+            "url": "https://de.maddraxikon.com/index.php?title=Los_Alamos&oldid=125053",
+            "next": "sandstein",
+            "year": "2548",
+            "zoom": 12,
+            "origin": [
+                857928,
+                1648448
+            ],
+            "scale": 4,
+            "scaleWidth": 129,
+            "distance": "1 km",
+            "points": [
+                {
+                    "site": "evergreen-forschungsgelaende",
+                    "x": 521,
+                    "y": 339,
+                    "labelX": 52,
+                    "labelY": 172,
+                    "width": 294,
+                    "subtitle": "Früheres National Laboratory",
+                    "next": "los-alamos"
+                },
+                {
+                    "site": "evergreen-evergreen-bunker",
+                    "x": 529,
+                    "y": 448,
+                    "labelX": 52,
+                    "labelY": 466,
+                    "width": 294,
+                    "subtitle": "McGuffins Projekt zur Begrünung",
+                    "next": "ellannell"
+                },
+                {
+                    "site": "evergreen-ellannell",
+                    "x": 583,
+                    "y": 403,
+                    "labelX": 792,
+                    "labelY": 226,
+                    "width": 294,
+                    "subtitle": "Willow, Oak und Maple",
+                    "next": "ellannell"
+                },
+                {
+                    "site": "evergreen-keller-unter-den-haeusern",
+                    "x": 589,
+                    "y": 420,
+                    "labelX": 792,
+                    "labelY": 458,
+                    "width": 294,
+                    "subtitle": "Siragippen und weiße Ranken",
+                    "next": "ellannell"
+                },
+                {
+                    "site": "evergreen-los-alamos",
+                    "x": 765,
+                    "y": 162,
+                    "labelX": 792,
+                    "labelY": 117,
+                    "width": 294,
+                    "subtitle": "Stadtruinen im Nordosten",
+                    "next": "los-alamos"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Forschungsgelände",
+                    "text": "Früheres National Laboratory."
+                },
+                {
+                    "heading": "Evergreen-Bunker",
+                    "text": "McGuffins Projekt zur Begrünung."
+                },
+                {
+                    "heading": "Ellannell",
+                    "text": "Willow, Oak und Maple."
+                },
+                {
+                    "heading": "Keller unter den Häusern",
+                    "text": "Siragippen und weiße Ranken."
+                },
+                {
+                    "heading": "Los Alamos",
+                    "text": "Stadtruinen im Nordosten."
+                }
+            ]
+        },
+        "sandstein": {
+            "group": "Norden",
+            "name": "Z10 · Sandstein",
+            "title": "Der alte Highway 550",
+            "category": "Sandstein",
+            "description": "Wind und Wasser haben die hellen und rotbraunen Schichten unterschiedlich tief ausgewaschen. Unter den Überhängen öffnen sich Höhlen. Wegen der Einbrüche warnen Matt und Aruula vor einer Bahntrasse hierher.",
+            "note": "Der instabile Untergrund birgt ein weit verzweigtes Höhlensystem. Ein Felsüberhang stürzte über PROTO ein.",
+            "url": "https://de.maddraxikon.com/index.php?title=New_Mexico&oldid=125050",
+            "next": "nagii",
+            "zoom": 10,
+            "origin": [
+                52035,
+                102309
+            ],
+            "scale": 1,
+            "scaleWidth": 81,
+            "distance": "10 km",
+            "points": [
+                {
+                    "site": "nagii",
+                    "x": 579,
+                    "y": 399,
+                    "labelX": 605,
+                    "labelY": 399,
+                    "width": 62,
+                    "marker": true,
+                    "next": "nagii"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Zeit und Quelle",
+                    "text": "SANDSTEIN · MX 680"
+                }
+            ]
+        },
+        "nagii": {
+            "group": "Norden",
+            "name": "Z11 · Nagii",
+            "title": "Nagii",
+            "category": "Siedlung",
+            "description": "Yahzeera und Handu jagen Scorpocs. Ezra und Cataliina führen Matt und Aruula in die Höhlen. Später holt Aruula hier Ahnoa und den Siebenarmigen Affen an Bord ihres Gleiters.",
+            "note": "Prospektoren haben ein funktionsfähiges Relikt gefunden. Die Suche nach Vermissten führt 2556 zum Eingang der Höhlen.",
+            "url": "https://de.maddraxikon.com/index.php?title=Nagii&oldid=125058",
+            "next": "eingang",
+            "zoom": 11,
+            "origin": [
+                104650,
+                205007
+            ],
+            "scale": 1,
+            "scaleWidth": 81,
+            "distance": "5 km",
+            "points": [
+                {
+                    "site": "nagii",
+                    "x": 579,
+                    "y": 409,
+                    "labelX": 605,
+                    "labelY": 409,
+                    "width": 62,
+                    "marker": true,
+                    "next": "eingang"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Zeit und Quelle",
+                    "text": "SIEDLUNG · MX 680 UND 699"
+                }
+            ]
+        },
+        "eingang": {
+            "group": "Norden",
+            "name": "Z12 · Eingang",
+            "title": "Unter Nagii",
+            "category": "Zugang",
+            "description": "Hinter einem bemoosten Gang öffnet sich die erste Halle des Zweiten Eden. In der Nähe des Dorfs stürzte der Überhang ein, unter dem PROTO stand. Über den Zugang erreichst du alle vier Höhlenregionen.",
+            "note": "Die Jäger des Dorfs treiben Handel mit Déposito. Der Standort am Talzugang ist eine Annäherung.",
+            "url": "https://de.maddraxikon.com/index.php?title=Zweites_Eden&oldid=125060",
+            "next": "tiefenplan",
+            "zoom": 12,
+            "origin": [
+                209881,
+                410426
+            ],
+            "scale": 1,
+            "scaleWidth": 97,
+            "distance": "3 km",
+            "points": [
+                {
+                    "site": "nagii",
+                    "x": 576,
+                    "y": 406,
+                    "labelX": 488,
+                    "labelY": 406,
+                    "width": 62,
+                    "marker": true,
+                    "next": "nagii"
+                },
+                {
+                    "site": "zugang-zum-zweiten-eden",
+                    "x": 642,
+                    "y": 360,
+                    "labelX": 668,
+                    "labelY": 360,
+                    "width": 247,
+                    "marker": true,
+                    "next": "tiefenplan"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Zeit und Quelle",
+                    "text": "ZUGANG · MX 680 UND 681"
+                },
+                {
+                    "heading": "Das Zweite Eden",
+                    "text": "Die Lage des Eingangs ist geschätzt. Die Koordinaten von Déposito beschreiben einen unterirdischen Ort."
+                }
+            ]
+        },
+        "tiefenplan": {
+            "group": "Zweites Eden",
+            "name": "Tiefenplan",
+            "title": "Das Zweite Eden",
+            "category": "Nagii",
+            "description": "Die Ikairydree nennen das Höhlensystem Neunfaltige Ewigblüte. Wähle eine Region oder öffne den Stadtplan von Déposito. Die Linien ordnen die Räume nach ihrer Verbindung und Tiefe.",
+            "note": "Die Visores suchen nach Grauzeug und Relikten. Die Bollwerke der Ikairydree stützen das Höhlensystem.",
+            "url": "https://de.maddraxikon.com/index.php?title=Zweites_Eden&oldid=125060",
+            "next": "wilder-garten",
+            "profile": true,
+            "diagram": {
+                "title": "Das Zweite Eden",
+                "eyebrow": "Tiefenplan",
+                "context": "Nagii und Umgebung    /    MX 680–681",
+                "legend": "Wähle eine Region oder Déposito. Die Abstände geben keine Höhenmeter an.",
+                "rows": [
+                    {
+                        "name": "Wilder Garten",
+                        "cells": [
+                            {
+                                "title": "Eingang am Tal",
+                                "caption": "Moostunnel und zwei Dschungelhöhlen",
+                                "section": "wilder-garten"
+                            },
+                            {
+                                "title": "Déposito",
+                                "caption": "Stadt und Schacht",
+                                "section": "deposito"
+                            },
+                            {
+                                "title": "Käferkolonie",
+                                "caption": "Bollwerk am Abstieg",
+                                "section": "wilder-garten"
+                            }
+                        ],
+                        "section": "wilder-garten"
+                    },
+                    {
+                        "name": "Die Tiefe",
+                        "cells": [
+                            {
+                                "title": "Rote Seen",
+                                "caption": "Torhaus und Lange Treppe",
+                                "section": "tiefe"
+                            },
+                            {
+                                "title": "Siebensäulen",
+                                "caption": "Festung der Makellosen",
+                                "section": "tiefe"
+                            },
+                            {
+                                "title": "Schachtsperre",
+                                "caption": "Flüssige Mäuler",
+                                "section": "tiefe"
+                            }
+                        ],
+                        "section": "tiefe"
+                    },
+                    {
+                        "name": "Das Vergessen",
+                        "cells": [
+                            {
+                                "title": "Finsterster Wald",
+                                "caption": "Abzweig der Langen Treppe",
+                                "section": "vergessen"
+                            },
+                            {
+                                "title": "Der Turm",
+                                "caption": "Chi’kathais Auriona",
+                                "section": "vergessen"
+                            },
+                            {
+                                "title": "Maschiinhölle",
+                                "caption": "Bohrer und Wasserfälle",
+                                "section": "vergessen"
+                            }
+                        ],
+                        "section": "vergessen"
+                    },
+                    {
+                        "name": "Tiefengrund",
+                        "cells": [
+                            {
+                                "title": "Azathoa",
+                                "caption": "Das kriechende Meer",
+                                "section": "tiefengrund"
+                            },
+                            {
+                                "title": "Bollwerk",
+                                "caption": "Grab des letzten Schülers",
+                                "section": "tiefengrund"
+                            },
+                            {
+                                "title": "Arkosphäre",
+                                "caption": "Kristallmatrix",
+                                "section": "tiefengrund"
+                            }
+                        ],
+                        "section": "tiefengrund"
+                    }
+                ]
+            },
+            "points": [],
+            "more": [
+                {
+                    "heading": "Nagii und Umgebung    /    MX 680–681",
+                    "text": "Wähle eine Region oder Déposito. Die Abstände geben keine Höhenmeter an."
+                },
+                {
+                    "heading": "Zur Oberfläche",
+                    "text": "Der einzige Zugang auf der Karte liegt im Sandsteinland bei Nagii. Im Tiefenplan tragen die miteinander verknüpften Bereiche goldene Namen."
+                }
+            ]
+        },
+        "wilder-garten": {
+            "group": "Zweites Eden",
+            "name": "Wilder Garten",
+            "title": "Der Wilde Garten",
+            "category": "Region 01",
+            "description": "Schon im Eingang leuchten grüne Dolden. Die erste Halle enthält einen Dschungel unter einer gut 60 Meter hohen Decke. Einen Tagesmarsch unterhalb von Déposito leben die Käferkolonien.",
+            "note": "Goldkäfer sammeln besonders viel Grauzeug. Im Bollwerk flackert ein Lichtschild vor einem Gang.",
+            "url": "https://de.maddraxikon.com/index.php?title=Zweites_Eden&oldid=125060",
+            "next": "deposito",
+            "profile": true,
+            "diagram": {
+                "title": "Der Wilde Garten",
+                "eyebrow": "Region 01",
+                "context": "Einstieg und Schacht    /    MX 680",
+                "legend": "Die Käferkolonie liegt einen Tagesmarsch unterhalb von Déposito.",
+                "rows": [
+                    {
+                        "name": "Am Eingang",
+                        "cells": [
+                            {
+                                "title": "Tal bei Nagii",
+                                "caption": "Zugang zwischen Sandsteinfelsen",
+                                "section": "eingang"
+                            },
+                            {
+                                "title": "Moostunnel",
+                                "caption": "Leuchtende Dolden"
+                            },
+                            {
+                                "title": "Erste Halle",
+                                "caption": "Gut 60 m hohe Decke"
+                            }
+                        ]
+                    },
+                    {
+                        "name": "Höhlen",
+                        "cells": [
+                            {
+                                "title": "Klamm",
+                                "caption": "Becken mit breitmauligen Molchen"
+                            },
+                            {
+                                "title": "Dschungel",
+                                "caption": "Nierenförmige Höhle"
+                            },
+                            {
+                                "title": "Déposito",
+                                "caption": "Felder und Markttage",
+                                "section": "deposito"
+                            }
+                        ]
+                    },
+                    {
+                        "name": "Am Schacht",
+                        "cells": [
+                            {
+                                "title": "Hauptstraße",
+                                "caption": "Beginn der Rampe in der Stadt",
+                                "section": "deposito"
+                            },
+                            {
+                                "title": "Rampe",
+                                "caption": "Ohne Geländer"
+                            },
+                            {
+                                "title": "Käferkolonie",
+                                "caption": "Wuchs auf Chitinboden"
+                            }
+                        ]
+                    },
+                    {
+                        "name": "Im Revier",
+                        "cells": [
+                            {
+                                "title": "Bollwerk",
+                                "caption": "Stein der Waffen Vanguardía und Batalla"
+                            },
+                            {
+                                "title": "Höhlen der Zierlinge",
+                                "caption": "Goldkäfer im Revier"
+                            },
+                            {
+                                "title": "Lichtschild",
+                                "caption": "Versperrter Gang"
+                            }
+                        ]
+                    }
+                ]
+            },
+            "points": [],
+            "more": [
+                {
+                    "heading": "Einstieg und Schacht    /    MX 680",
+                    "text": "Die Käferkolonie liegt einen Tagesmarsch unterhalb von Déposito."
+                },
+                {
+                    "heading": "Zur Oberfläche",
+                    "text": "Der einzige Zugang auf der Karte liegt im Sandsteinland bei Nagii. Im Tiefenplan tragen die miteinander verknüpften Bereiche goldene Namen."
+                }
+            ]
+        },
+        "deposito": {
+            "group": "Zweites Eden",
+            "name": "Déposito",
+            "title": "Déposito",
+            "category": "Stadt der Visores",
+            "description": "Die Visores handeln mit Grauzeug und Relikten. An Markttagen treffen sich über zweihundert Menschen. Auf dem Pflaster vor dem Schacht kommt es 2556 zum Kampf um ein Stück Bollwerk-Stein.",
+            "note": "Ahnoas Gemeinde entdeckte die Höhlen 2018. In der Siedlung fanden sich Spuren älterer Bewohner.",
+            "url": "https://de.maddraxikon.com/index.php?title=D%C3%A9posito&oldid=125059",
+            "next": "tiefe",
+            "profile": true,
+            "diagram": {
+                "title": "Déposito",
+                "eyebrow": "Stadtplan",
+                "context": "Wilder Garten    /    Wandseite bis Schacht",
+                "legend": "Das grüne Licht stammt aus der Höhle. Die Anordnung der Häuser ist angenähert.",
+                "rows": [
+                    {
+                        "name": "Wandseite",
+                        "cells": [
+                            {
+                                "title": "Weizenfelder",
+                                "caption": "Am Felsrand der Siedlung"
+                            },
+                            {
+                                "title": "Steinhäuser",
+                                "caption": "Beige und graue Bögen"
+                            },
+                            {
+                                "title": "Einfriedungen",
+                                "caption": "Teils eingestürzt"
+                            }
+                        ]
+                    },
+                    {
+                        "name": "Gewerbe",
+                        "cells": [
+                            {
+                                "title": "Steinmetz",
+                                "caption": "Auch Waffenmeister genannt"
+                            },
+                            {
+                                "title": "Näher",
+                                "caption": "Stoffe und Leder"
+                            },
+                            {
+                                "title": "Brenner",
+                                "caption": "Schnaps und Grauzeug"
+                            }
+                        ]
+                    },
+                    {
+                        "name": "Hauptstraße",
+                        "cells": [
+                            {
+                                "title": "Mundschänke",
+                                "caption": "Carlosos Lokal mit Schwingtür"
+                            },
+                            {
+                                "title": "Vier Tische",
+                                "caption": "Vorn im Gastraum"
+                            },
+                            {
+                                "title": "Lange Theke",
+                                "caption": "Im hinteren Bereich"
+                            }
+                        ]
+                    },
+                    {
+                        "name": "Zum Schacht",
+                        "cells": [
+                            {
+                                "title": "Horacios Labor",
+                                "caption": "Historischer Standort · Brand 2070"
+                            },
+                            {
+                                "title": "Runder Schacht",
+                                "caption": "Über 100 m Durchmesser"
+                            },
+                            {
+                                "title": "Abstieg",
+                                "caption": "Zur Käferkolonie",
+                                "section": "wilder-garten"
+                            }
+                        ]
+                    }
+                ]
+            },
+            "points": [],
+            "more": [
+                {
+                    "heading": "Wilder Garten    /    Wandseite bis Schacht",
+                    "text": "Das grüne Licht stammt aus der Höhle. Die Anordnung der Häuser ist angenähert."
+                },
+                {
+                    "heading": "Zur Oberfläche",
+                    "text": "Der einzige Zugang auf der Karte liegt im Sandsteinland bei Nagii. Im Tiefenplan tragen die miteinander verknüpften Bereiche goldene Namen."
+                }
+            ]
+        },
+        "tiefe": {
+            "group": "Zweites Eden",
+            "name": "Die Tiefe",
+            "title": "Die Tiefe",
+            "category": "Region 02",
+            "description": "Die Flüssigen Mäuler versperren 2556 den Schacht. Vor der Sperre liegen die roten Seen. Am Torhaus führt ein Weg über das Fluttor zur Langen Treppe. Andere Übergänge führen nach Siebensäulen.",
+            "note": "Kalkbarrieren trennen die Tümpel am Rand. Im sauren Wasser stehen pilzförmige Steinsäulen. Das Torhaus bewacht eine Spalte in der Wand.",
+            "url": "https://de.maddraxikon.com/index.php?title=Zweites_Eden&oldid=125060",
+            "next": "vergessen",
+            "profile": true,
+            "diagram": {
+                "title": "Die Tiefe",
+                "eyebrow": "Region 02",
+                "context": "Am blockierten Schacht    /    2556",
+                "legend": "Die Übersicht gruppiert benachbarte Kammern. Die Wege ab den roten Seen verzweigen sich.",
+                "rows": [
+                    {
+                        "name": "Am Schacht",
+                        "cells": [
+                            {
+                                "title": "Hungrige Kristalle",
+                                "caption": "Name aus der Höhlenskizze"
+                            },
+                            {
+                                "title": "Die roten Seen",
+                                "caption": "Letzter offener Abzweig"
+                            },
+                            {
+                                "title": "Flüssige Mäuler",
+                                "caption": "Sperre aus goldenen Fäden"
+                            }
+                        ]
+                    },
+                    {
+                        "name": "Am Fluttor",
+                        "cells": [
+                            {
+                                "title": "Torhaus",
+                                "caption": "Ovaler Platz hinter dem Eingang"
+                            },
+                            {
+                                "title": "Labor des Monsters",
+                                "caption": "Links des Platzes"
+                            },
+                            {
+                                "title": "Lange Treppe",
+                                "caption": "Abstieg ins Vergessen",
+                                "section": "vergessen"
+                            }
+                        ]
+                    },
+                    {
+                        "name": "Seitenwege",
+                        "cells": [
+                            {
+                                "title": "Abgrund",
+                                "caption": "Zugang von den roten Seen"
+                            },
+                            {
+                                "title": "Reich der Fäden",
+                                "caption": "Flechten an der Decke"
+                            },
+                            {
+                                "title": "Siebensäulen",
+                                "caption": "Rund 100 m hohe Halle"
+                            }
+                        ]
+                    },
+                    {
+                        "name": "An der Säule",
+                        "cells": [
+                            {
+                                "title": "Festung der Makellosen",
+                                "caption": "Terrassen hinter der Mauer"
+                            },
+                            {
+                                "title": "Hütten am Stein",
+                                "caption": "Hängebrücken und Leitern"
+                            },
+                            {
+                                "title": "Hohe Halle",
+                                "caption": "Haus des schwebenden Geistes"
+                            }
+                        ]
+                    }
+                ]
+            },
+            "points": [],
+            "more": [
+                {
+                    "heading": "Am blockierten Schacht    /    2556",
+                    "text": "Die Übersicht gruppiert benachbarte Kammern. Die Wege ab den roten Seen verzweigen sich."
+                },
+                {
+                    "heading": "Zur Oberfläche",
+                    "text": "Der einzige Zugang auf der Karte liegt im Sandsteinland bei Nagii. Im Tiefenplan tragen die miteinander verknüpften Bereiche goldene Namen."
+                }
+            ]
+        },
+        "vergessen": {
+            "group": "Zweites Eden",
+            "name": "Das Vergessen",
+            "title": "Das Vergessen",
+            "category": "Region 03",
+            "description": "Die Lange Treppe verzweigt sich. Im Finstersten Wald schluckt die Rinde fast jedes Licht. In der Maschiinhölle entstehen 2556 neue Wasserfälle. Ein Erdrutsch verschüttet eine Flanke des alten Bohrers.",
+            "note": "Der Turm steht in schwarzem Sand. Schmale Brücken verbinden das Mausoleum mit Gängen in den Felswänden.",
+            "url": "https://de.maddraxikon.com/index.php?title=Zweites_Eden&oldid=125060",
+            "next": "tiefengrund",
+            "profile": true,
+            "diagram": {
+                "title": "Das Vergessen",
+                "eyebrow": "Region 03",
+                "context": "Unterhalb der Langen Treppe    /    MX 681",
+                "legend": "Der Turm ist ein Mausoleum. Die Maschiinhölle liegt am tiefsten in dieser Region.",
+                "rows": [
+                    {
+                        "name": "Abzweigung",
+                        "cells": [
+                            {
+                                "title": "Lange Treppe",
+                                "caption": "Mehrere Gänge in der Tiefe",
+                                "section": "tiefe"
+                            },
+                            {
+                                "title": "Finsterster Wald",
+                                "caption": "Lichtschluckende Rinde"
+                            },
+                            {
+                                "title": "Schwarze Bären",
+                                "caption": "Tarnung durch Abrieb"
+                            }
+                        ]
+                    },
+                    {
+                        "name": "Elysheedra",
+                        "cells": [
+                            {
+                                "title": "Hort der Geflügelten",
+                                "caption": "Heimat einer Gemeinschaft"
+                            },
+                            {
+                                "title": "Entmenschlichte",
+                                "caption": "Abhorr stammt von hier"
+                            },
+                            {
+                                "title": "Geflügelte",
+                                "caption": "Auch nahe dem Turm"
+                            }
+                        ]
+                    },
+                    {
+                        "name": "Mausoleum",
+                        "cells": [
+                            {
+                                "title": "Der Turm",
+                                "caption": "Über 50 m Durchmesser"
+                            },
+                            {
+                                "title": "Auriona",
+                                "caption": "Einst „korallener Berg“"
+                            },
+                            {
+                                "title": "Brücken",
+                                "caption": "Gänge in den Felswänden"
+                            }
+                        ]
+                    },
+                    {
+                        "name": "Maschiinhölle",
+                        "cells": [
+                            {
+                                "title": "Leuchtende Senke",
+                                "caption": "Gräser in Blau und Orange"
+                            },
+                            {
+                                "title": "Alter Bohrer",
+                                "caption": "Eine Flanke verschüttet"
+                            },
+                            {
+                                "title": "Wasserfälle",
+                                "caption": "Nach den Entladungen"
+                            }
+                        ]
+                    }
+                ]
+            },
+            "points": [],
+            "more": [
+                {
+                    "heading": "Unterhalb der Langen Treppe    /    MX 681",
+                    "text": "Der Turm ist ein Mausoleum. Die Maschiinhölle liegt am tiefsten in dieser Region."
+                },
+                {
+                    "heading": "Zur Oberfläche",
+                    "text": "Der einzige Zugang auf der Karte liegt im Sandsteinland bei Nagii. Im Tiefenplan tragen die miteinander verknüpften Bereiche goldene Namen."
+                }
+            ]
+        },
+        "tiefengrund": {
+            "group": "Zweites Eden",
+            "name": "Tiefengrund",
+            "title": "Tiefengrund",
+            "category": "Region 04",
+            "description": "Inmitten der grauen und beigen Wogen Azathoas steht das Haus des letzten Schülers. 2556 zerstören Entladungen den Thron Ben’arans und die Wand dahinter. Der Gang führt zur Kristallmatrix.",
+            "note": "Die Kristallmatrix liegt in einer Hohlkugel aus Meerschaumkeramik. Eine schwebende Brücke führt zum Rundlauf.",
+            "url": "https://de.maddraxikon.com/index.php?title=Zweites_Eden&oldid=125060",
+            "next": "eingang",
+            "profile": true,
+            "diagram": {
+                "title": "Tiefengrund",
+                "eyebrow": "Region 04",
+                "context": "Unterste bekannte Region    /    MX 681",
+                "legend": "Der Palast ewiger Geduld wird in MX 681 genannt. Seine genaue Position bleibt offen.",
+                "rows": [
+                    {
+                        "name": "Azathoa",
+                        "cells": [
+                            {
+                                "title": "Kriechendes Meer",
+                                "caption": "Bionetische Masse mit eigenem Licht"
+                            },
+                            {
+                                "title": "Graue Wogen",
+                                "caption": "Zwischen beigen Wellen"
+                            },
+                            {
+                                "title": "Gestalten",
+                                "caption": "Von Grauzeug umhüllt"
+                            }
+                        ]
+                    },
+                    {
+                        "name": "Im Meer",
+                        "cells": [
+                            {
+                                "title": "Haus des letzten Schülers",
+                                "caption": "Inschrift am Eingang des Bollwerks"
+                            },
+                            {
+                                "title": "Grab des letzten Schülers",
+                                "caption": "Wortlaut des Eingangs"
+                            },
+                            {
+                                "title": "Langer Gang",
+                                "caption": "Ins Innere des Hauses"
+                            }
+                        ]
+                    },
+                    {
+                        "name": "Säulenhalle",
+                        "cells": [
+                            {
+                                "title": "Reliefs",
+                                "caption": "Strudel, Wellen und Planetenbahnen"
+                            },
+                            {
+                                "title": "Ben’arans Thron",
+                                "caption": "2556 zerstört"
+                            },
+                            {
+                                "title": "Bionetische Wand",
+                                "caption": "Ebenfalls zerstört"
+                            }
+                        ]
+                    },
+                    {
+                        "name": "Innenraum",
+                        "cells": [
+                            {
+                                "title": "Gang hinter dem Thron",
+                                "caption": "Weg in die Hohlkugel"
+                            },
+                            {
+                                "title": "Arkosphäre",
+                                "caption": "Brücke zum Rundlauf"
+                            },
+                            {
+                                "title": "Kristallmatrix",
+                                "caption": "Bläulich leuchtende Säule"
+                            }
+                        ]
+                    }
+                ]
+            },
+            "points": [],
+            "more": [
+                {
+                    "heading": "Unterste bekannte Region    /    MX 681",
+                    "text": "Der Palast ewiger Geduld wird in MX 681 genannt. Seine genaue Position bleibt offen."
+                },
+                {
+                    "heading": "Zur Oberfläche",
+                    "text": "Der einzige Zugang auf der Karte liegt im Sandsteinland bei Nagii. Im Tiefenplan tragen die miteinander verknüpften Bereiche goldene Namen."
+                }
+            ]
+        },
+        "grenze": {
+            "group": "MX 44 und 45",
+            "name": "Z10 · Grenze",
+            "title": "Hinter der Grenze",
+            "category": "Staked Plains",
+            "description": "Westlich von Texx ragt aus der verdorrten Landschaft ein Felsmassiv auf. Hinter ihm liegt ein grünes Tal. Das Nachtlager markiert den Übergang vom Flug zur Erkundung am Boden.",
+            "note": "Die genaue Lage ist ungewiss. Das Felsmassiv schirmt den einzigen Zugang zum Tal gegen die Staked Plains ab.",
+            "url": "https://de.maddraxikon.com/index.php?title=Quadrant&oldid=125064",
+            "next": "felsmassiv",
+            "zoom": 10,
+            "origin": [
+                55246,
+                103411
+            ],
+            "scale": 1,
+            "scaleWidth": 80,
+            "distance": "10 km",
+            "labels": [
+                {
+                    "name": "Staked Plains",
+                    "x": 675,
+                    "y": 266,
+                    "kind": "range"
+                }
+            ],
+            "points": [
+                {
+                    "site": "quadrant",
+                    "x": 542,
+                    "y": 435,
+                    "labelX": 424,
+                    "labelY": 435,
+                    "width": 92,
+                    "marker": true,
+                    "next": "quadrant"
+                },
+                {
+                    "site": "nachtlager",
+                    "x": 586,
+                    "y": 415,
+                    "labelX": 612,
+                    "labelY": 415,
+                    "width": 113,
+                    "marker": true,
+                    "next": "canyon"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Zeit und Quelle",
+                    "text": "STAKED PLAINS · MX 44"
+                }
+            ]
+        },
+        "felsmassiv": {
+            "group": "MX 44 und 45",
+            "name": "Z11 · Fels",
+            "title": "Vor dem Spalt",
+            "category": "Felsmassiv",
+            "description": "Das Tal verbirgt sich zwischen Felsen. Vom Lager zieht sich ein schmaler Canyon zum einzigen Zugang. Der letzte Abschnitt ist erst im nächstgrößeren Ausschnitt zu erkennen.",
+            "note": "Die Treks halten die Außenwelt für unzugänglich. Für Lemoy führt der Spalt in einen anderen Quadranten.",
+            "url": "https://de.maddraxikon.com/index.php?title=Quadrant&oldid=125064",
+            "next": "canyon",
+            "zoom": 11,
+            "origin": [
+                111017,
+                207302
+            ],
+            "scale": 1,
+            "scaleWidth": 80,
+            "distance": "5 km",
+            "points": [
+                {
+                    "site": "quadrant",
+                    "x": 559,
+                    "y": 389,
+                    "labelX": 441,
+                    "labelY": 389,
+                    "width": 92,
+                    "marker": true,
+                    "next": "quadrant"
+                },
+                {
+                    "site": "nachtlager",
+                    "x": 647,
+                    "y": 349,
+                    "labelX": 673,
+                    "labelY": 349,
+                    "width": 113,
+                    "marker": true,
+                    "next": "canyon"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Zeit und Quelle",
+                    "text": "FELSMASSIV · 2517"
+                }
+            ]
+        },
+        "canyon": {
+            "group": "MX 44 und 45",
+            "name": "Z12 · Canyon",
+            "title": "Durch den Canyon",
+            "category": "Zugang",
+            "description": "Ein Spalt führt nur wenige Meter weit durch den Felsen. Hier endet die Weltkarte der Treks. Auf der anderen Seite setzt sich ein Streifen Wüstensand bis zu einem Hügel im Tal fort.",
+            "note": "Hinter der kargen Landschaft beginnt eine fruchtbare Senke. Hier leben die Treks nach den Regeln eines Rollenspiels.",
+            "url": "https://de.maddraxikon.com/index.php?title=Quadrant&oldid=125064",
+            "next": "quadrant",
+            "year": "2517",
+            "zoom": 12,
+            "origin": [
+                222683,
+                414933
+            ],
+            "scale": 1,
+            "scaleWidth": 96,
+            "distance": "3 km",
+            "points": [
+                {
+                    "site": "nachtlager",
+                    "x": 646,
+                    "y": 370,
+                    "labelX": 672,
+                    "labelY": 370,
+                    "width": 113,
+                    "marker": true,
+                    "next": "felsmassiv"
+                },
+                {
+                    "site": "quadrant",
+                    "x": 470,
+                    "y": 451,
+                    "labelX": 352,
+                    "labelY": 451,
+                    "width": 92,
+                    "marker": true,
+                    "next": "quadrant"
+                },
+                {
+                    "site": "felsspalt",
+                    "x": 539,
+                    "y": 437,
+                    "labelX": 488,
+                    "labelY": 398,
+                    "width": 103,
+                    "marker": true,
+                    "next": "quadrant"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Zeit und Quelle",
+                    "text": "ZUGANG · MX 44"
+                }
+            ]
+        },
+        "quadrant": {
+            "group": "MX 44 und 45",
+            "name": "Z12 · Tal",
+            "title": "Der Quadrant",
+            "category": "Tal der Treks",
+            "description": "Weiße Wege durchziehen Wiesen mit roten Blüten. Obstbäume wachsen am Bach. Wer beim Würfeln alle Lebenspunkte verliert, zieht ins Dorf der Toten. Seine Bewohner leben dort in Lehmhütten.",
+            "note": "Die Bewohner des Dorfs der Toten tragen schwarze Masken und Roben. Die übrigen Spieler dürfen sie weder sehen noch hören.",
+            "url": "https://de.maddraxikon.com/index.php?title=Dorf_der_Toten&oldid=121136",
+            "next": "talplan",
+            "zoom": 12,
+            "origin": [
+                222616,
+                415004
+            ],
+            "scale": 1,
+            "scaleWidth": 96,
+            "distance": "3 km",
+            "points": [
+                {
+                    "site": "quadrant",
+                    "x": 537,
+                    "y": 380,
+                    "labelX": 491,
+                    "labelY": 341,
+                    "width": 92,
+                    "marker": true,
+                    "next": "talplan"
+                },
+                {
+                    "site": "felsspalt",
+                    "x": 606,
+                    "y": 365,
+                    "labelX": 632,
+                    "labelY": 365,
+                    "width": 103,
+                    "marker": true,
+                    "next": "canyon"
+                },
+                {
+                    "site": "dorf-der-toten",
+                    "x": 505,
+                    "y": 409,
+                    "labelX": 428,
+                    "labelY": 448,
+                    "width": 154,
+                    "marker": true,
+                    "next": "talplan"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Zeit und Quelle",
+                    "text": "TAL DER TREKS · MX 44"
+                }
+            ]
+        },
+        "talplan": {
+            "group": "MX 44 und 45",
+            "name": "Talplan",
+            "title": "Das Tal der Treks",
+            "category": "Talplan",
+            "description": "Die Feds leben in Holzhütten mit Gärten. Die Klings feiern in einer Grotte. Die weißen Reihen der Roms stehen den bunten Gassen der Andors gegenüber. Die Vulks sind in den Feds aufgegangen.",
+            "note": "Hinter dem Waldstück steht die Hütte des Masters. Die jeweiligen Lager und Gebäude sind im Tal angenähert.",
+            "url": "https://de.maddraxikon.com/index.php?title=Quadrant&oldid=125064",
+            "next": "vulkanland",
+            "year": "2517",
+            "zoom": 12,
+            "origin": [
+                892193,
+                1661233
+            ],
+            "scale": 4,
+            "scaleWidth": 128,
+            "distance": "1 km",
+            "points": [
+                {
+                    "site": "talplan-dorf-der-feds",
+                    "x": 419,
+                    "y": 302,
+                    "labelX": 24,
+                    "labelY": 150,
+                    "width": 260,
+                    "subtitle": "Ratsgebäude, Platz und Holzarena",
+                    "next": "quadrant"
+                },
+                {
+                    "site": "talplan-andors",
+                    "x": 358,
+                    "y": 341,
+                    "labelX": 24,
+                    "labelY": 272,
+                    "width": 260,
+                    "subtitle": "Bunte Planen, enge Gassen",
+                    "next": "quadrant"
+                },
+                {
+                    "site": "talplan-alte-scheune",
+                    "x": 301,
+                    "y": 373,
+                    "labelX": 24,
+                    "labelY": 416,
+                    "width": 260,
+                    "subtitle": "Abseits der Lager",
+                    "next": "quadrant"
+                },
+                {
+                    "site": "talplan-dorf-der-toten",
+                    "x": 293,
+                    "y": 419,
+                    "labelX": 24,
+                    "labelY": 568,
+                    "width": 260,
+                    "subtitle": "Lehmhütten der Ausgeschiedenen",
+                    "next": "quadrant"
+                },
+                {
+                    "site": "talplan-huette-des-masters",
+                    "x": 383,
+                    "y": 395,
+                    "labelX": 362,
+                    "labelY": 653,
+                    "width": 260,
+                    "subtitle": "Hinter einem Waldstück",
+                    "next": "quadrant"
+                },
+                {
+                    "site": "talplan-felsspalt",
+                    "x": 697,
+                    "y": 244,
+                    "labelX": 806,
+                    "labelY": 127,
+                    "width": 260,
+                    "subtitle": "Einziger Zugang durch den Fels",
+                    "next": "canyon"
+                },
+                {
+                    "site": "talplan-roms",
+                    "x": 541,
+                    "y": 238,
+                    "labelX": 806,
+                    "labelY": 282,
+                    "width": 260,
+                    "subtitle": "Weiße Zelte in geraden Reihen",
+                    "next": "quadrant"
+                },
+                {
+                    "site": "talplan-neutraler-bereich",
+                    "x": 524,
+                    "y": 288,
+                    "labelX": 806,
+                    "labelY": 430,
+                    "width": 260,
+                    "subtitle": "Sandstreifen vom Spalt zum Hügel",
+                    "next": "quadrant"
+                },
+                {
+                    "site": "talplan-klings",
+                    "x": 557,
+                    "y": 420,
+                    "labelX": 806,
+                    "labelY": 591,
+                    "width": 260,
+                    "subtitle": "Zeltstadt und Festgrotte",
+                    "next": "quadrant"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Dorf der Feds",
+                    "text": "Ratsgebäude, Platz und Holzarena."
+                },
+                {
+                    "heading": "Andors",
+                    "text": "Bunte Planen, enge Gassen."
+                },
+                {
+                    "heading": "Alte Scheune",
+                    "text": "Abseits der Lager."
+                },
+                {
+                    "heading": "Dorf der Toten",
+                    "text": "Lehmhütten der Ausgeschiedenen."
+                },
+                {
+                    "heading": "Hütte des Masters",
+                    "text": "Hinter einem Waldstück."
+                },
+                {
+                    "heading": "Felsspalt",
+                    "text": "Einziger Zugang durch den Fels."
+                },
+                {
+                    "heading": "Roms",
+                    "text": "Weiße Zelte in geraden Reihen."
+                },
+                {
+                    "heading": "Neutraler Bereich",
+                    "text": "Sandstreifen vom Spalt zum Hügel."
+                },
+                {
+                    "heading": "Klings",
+                    "text": "Zeltstadt und Festgrotte."
+                }
+            ]
+        },
+        "vulkanland": {
+            "group": "MX 44 und 45",
+            "name": "Z12 · Lava",
+            "title": "Das Vulkanland",
+            "category": "Fluggebiet",
+            "description": "Dunkles Gestein bedeckt die früheren Canyons. Dazwischen ziehen sich Adern aus Lava über den Boden. Beim Weiterflug fällt Matt und Aruula eine Steilwand auf, die weit über den Horizont reicht.",
+            "note": "Die Lavafelder sind nach dem Gelände verortet. Aus der Beschreibung lässt sich keine genaue Ausdehnung der Felswand ableiten.",
+            "url": "https://de.maddraxikon.com/index.php?title=Felswand_(New_Mexico)&oldid=125063",
+            "next": "cookes-range",
+            "zoom": 12,
+            "origin": [
+                209081,
+                415395
+            ],
+            "scale": 1,
+            "scaleWidth": 96,
+            "distance": "3 km",
+            "points": [
+                {
+                    "site": "lavafelder",
+                    "x": 576,
+                    "y": 424,
+                    "labelX": 602,
+                    "labelY": 424,
+                    "width": 113,
+                    "marker": true,
+                    "next": "cookes-range"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Zeit und Quelle",
+                    "text": "FLUGGEBIET · MX 45"
+                }
+            ]
+        },
+        "cookes-range": {
+            "group": "MX 44 und 45",
+            "name": "Z11 · Grat",
+            "title": "Die Cookes Range",
+            "category": "Erdwall",
+            "description": "Der Felsenhügel Iskatán steht auf dem Grat. Die Mechicos meiden ihn seit Generationen. Im Schatten der Steilwand wachsen essbare Kakteen. Davor öffnet sich eine kleine Schlucht.",
+            "note": "1953 legte ein Hochwasser am Iskatán Teile eines alten Flugzeugs frei. 1969 führte Jaydon Smythe eine Expedition zum Felsen.",
+            "url": "https://de.maddraxikon.com/index.php?title=Felswand_(New_Mexico)&oldid=125063",
+            "next": "sipapu",
+            "zoom": 11,
+            "origin": [
+                104684,
+                211603
+            ],
+            "scale": 1,
+            "scaleWidth": 78,
+            "distance": "5 km",
+            "labels": [
+                {
+                    "name": "Cookes Range",
+                    "x": 478,
+                    "y": 291,
+                    "kind": "range"
+                }
+            ],
+            "points": [
+                {
+                    "site": "sipapu",
+                    "x": 583,
+                    "y": 386,
+                    "labelX": 609,
+                    "labelY": 386,
+                    "width": 72,
+                    "marker": true,
+                    "next": "sipapu"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Zeit und Quelle",
+                    "text": "ERDWALL · HC 17 UND MX 45"
+                }
+            ]
+        },
+        "sipapu": {
+            "group": "MX 44 und 45",
+            "name": "Z12 · Sipapu",
+            "title": "Sipapu",
+            "category": "Pueblo",
+            "description": "Am Iskatán steht das Pueblo der Anasazi. 2517 landen Matt und Aruula vor der mehr als 30 Meter hohen Wand. Keine Leiter reicht zum Boden. Im leeren Dorf sind die Vorräte erhalten. Hier beginnt der Weg zur Fünften Welt.",
+            "note": "Das Sipapu-Tleku bewacht das Pueblo. Aruula gelangt in die Welt der Anasazi. Die Position auf dem Grat folgt der Beschreibung im Maddraxikon.",
+            "url": "https://de.maddraxikon.com/index.php?title=Sipapu&oldid=125062",
+            "next": "felsplan",
+            "zoom": 12,
+            "origin": [
+                209940,
+                423612
+            ],
+            "scale": 1,
+            "scaleWidth": 93,
+            "distance": "3 km",
+            "labels": [
+                {
+                    "name": "Iskatán",
+                    "x": 649,
+                    "y": 305,
+                    "kind": "range"
+                }
+            ],
+            "points": [
+                {
+                    "site": "sipapu",
+                    "x": 593,
+                    "y": 366,
+                    "labelX": 495,
+                    "labelY": 366,
+                    "width": 72,
+                    "marker": true,
+                    "next": "felsplan"
+                },
+                {
+                    "site": "schlucht-und-landeplatz",
+                    "x": 617,
+                    "y": 408,
+                    "labelX": 643,
+                    "labelY": 408,
+                    "width": 247,
+                    "marker": true,
+                    "next": "felsplan"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Zeit und Quelle",
+                    "text": "PUEBLO · MX 45"
+                },
+                {
+                    "heading": "Felsplateau und Hochgräber",
+                    "text": "Die Steilwand ist nur im Bereich des Pueblos rekonstruiert. Die Hochgräber stehen auf Stelzen über dem Ort."
+                }
+            ]
+        },
+        "felsplan": {
+            "group": "MX 44 und 45",
+            "name": "Felsplan",
+            "title": "Das steinerne Tor",
+            "category": "Felsenpueblo",
+            "description": "1540 reichten Leitern bis auf den Boden. Als Matt und Aruula am 16. Oktober 2517 vor der Wand landen, müssen sie klettern. Über die Dächer erreichen sie die Gemeinschaftshöhle. Oberhalb liegen die Hochgräber.",
+            "note": "Die Gemeinschaftshöhle ist mit Symbolen und Malereien geschmückt. Unterhalb des Pueblos liegt der Versammlungsort der Ältesten.",
+            "url": "https://de.maddraxikon.com/index.php?title=Sipapu&oldid=125062",
+            "next": "sipapu",
+            "year": "2517",
+            "profile": true,
+            "diagram": {
+                "title": "Sipapu am Iskatán",
+                "eyebrow": "Felsprofil",
+                "context": "Cookes Range    /    16. Oktober 2517",
+                "legend": "Die Felswand ragt über 30 m auf. 2517 führt vom Fuß der Wand keine Leiter zum Pueblo.",
+                "rows": [
+                    {
+                        "name": "Auf dem Grat",
+                        "cells": [
+                            {
+                                "title": "Felsplateau",
+                                "caption": "Linien im Stein, erreichbar über Leitern"
+                            },
+                            {
+                                "title": "Hochgräber",
+                                "caption": "Auf hohen Stelzen"
+                            },
+                            {
+                                "title": "Iskatán",
+                                "caption": "Hügel auf dem Erdwall"
+                            }
+                        ]
+                    },
+                    {
+                        "name": "Am Abbruch",
+                        "cells": [
+                            {
+                                "title": "Pueblo",
+                                "caption": "Bauten aus Lehm und Stein"
+                            },
+                            {
+                                "title": "Dachleitern",
+                                "caption": "Zwischen den Ebenen"
+                            },
+                            {
+                                "title": "Gemeinschaftshöhle",
+                                "caption": "Wandbilder und Symbole"
+                            }
+                        ]
+                    },
+                    {
+                        "name": "Im Felsen",
+                        "cells": [
+                            {
+                                "title": "Kivas",
+                                "caption": "Rat der Ältesten unter dem Dorf"
+                            },
+                            {
+                                "title": "Lagerkammern",
+                                "caption": "Maismehl und Dörrfleisch"
+                            },
+                            {
+                                "title": "Höhle der Geister",
+                                "caption": "Im Inneren des Felsens"
+                            }
+                        ]
+                    },
+                    {
+                        "name": "Am Wandfuß",
+                        "cells": [
+                            {
+                                "title": "Felsschatten",
+                                "caption": "Dunkle Erde mit essbaren Kakteen"
+                            },
+                            {
+                                "title": "Kleine Schlucht",
+                                "caption": "Landung des Gleiters"
+                            },
+                            {
+                                "title": "Vulkanland",
+                                "caption": "Lava vor dem Erdwall"
+                            }
+                        ]
+                    }
+                ]
+            },
+            "points": [],
+            "more": [
+                {
+                    "heading": "Cookes Range    /    16. Oktober 2517",
+                    "text": "Die Felswand ragt über 30 m auf. 2517 führt vom Fuß der Wand keine Leiter zum Pueblo."
+                }
+            ]
+        },
+        "sueden": {
+            "group": "Süden",
+            "name": "Z9 · Süden",
+            "title": "Zwischen den Bergen",
+            "category": "Süden",
+            "description": "Am Grat der Cookes Range liegt Sipapu. Die historischen Ansichten von Silver City und Las Cruces helfen, den Felsenhügel einzuordnen. Weiter nördlich steht eine gewaltige Anlage in der Ebene von San Augustin.",
+            "note": "Welche der alten Städte 2556 noch bewohnt sind, ist offen. Die historischen Ansichten halten ihre Standorte fest.",
+            "url": "https://de.maddraxikon.com/index.php?title=New_Mexico&oldid=125050",
+            "next": "san-augustin",
+            "zoom": 9,
+            "origin": [
+                25930,
+                52463
+            ],
+            "scale": 1,
+            "scaleWidth": 97,
+            "distance": "25 km",
+            "labels": [
+                {
+                    "name": "Cookes Range",
+                    "x": 326,
+                    "y": 449,
+                    "kind": "range"
+                },
+                {
+                    "name": "Rio Grande",
+                    "x": 685,
+                    "y": 557,
+                    "kind": "water"
+                }
+            ],
+            "points": [
+                {
+                    "site": "sipapu",
+                    "x": 387,
+                    "y": 534,
+                    "labelX": 413,
+                    "labelY": 534,
+                    "width": 72,
+                    "marker": true,
+                    "next": "sipapu"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Zeit und Quelle",
+                    "text": "SÜDEN · 2556"
+                }
+            ]
+        },
+        "san-augustin": {
+            "group": "Süden",
+            "name": "Z10 · Ebene",
+            "title": "San Augustin",
+            "category": "Ebene",
+            "description": "Zwischen Magdalena und Datil überwuchern Pflanzen die einst karge Ebene. In den feuchtheißen Senken liegt dichtes Gras. Aus dem Grün ragen die Reflektoren des Very Large Array.",
+            "note": "Die Schüsseln stehen auf Schienen. Aus der Ferne bleibt die alte Anlage zwischen Hügeln und dichtem Bewuchs erkennbar.",
+            "url": "https://de.maddraxikon.com/index.php?title=Very_Large_Array&oldid=125056",
+            "next": "very-large-array",
+            "zoom": 10,
+            "origin": [
+                52130,
+                104242
+            ],
+            "scale": 1,
+            "scaleWidth": 79,
+            "distance": "10 km",
+            "labels": [
+                {
+                    "name": "Ebene von San Augustin",
+                    "x": 604,
+                    "y": 261,
+                    "kind": "range"
+                }
+            ],
+            "points": [
+                {
+                    "site": "very-large-array",
+                    "x": 577,
+                    "y": 407,
+                    "labelX": 376,
+                    "labelY": 407,
+                    "width": 175,
+                    "marker": true,
+                    "next": "very-large-array"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Zeit und Quelle",
+                    "text": "EBENE · MX 491 UND 499"
+                }
+            ]
+        },
+        "very-large-array": {
+            "group": "Süden",
+            "name": "Z12 · VLA",
+            "title": "Very Large Array",
+            "category": "Frühere Anlage",
+            "description": "Die Anlage bei Socorro bestand aus 27 Schüsseln mit je 25 Metern Durchmesser. Bewuchs verdeckt die Schienen. Für Projekt Mondsprung waren nur zwei Reflektoren nutzbar. Einer stürzte danach um.",
+            "note": "Die Schalen der Götter sind ein heiliger Ort der Encantos. Das Lager lag nordöstlich des Geländes.",
+            "url": "https://de.maddraxikon.com/index.php?title=Very_Large_Array&oldid=125056",
+            "next": "mondsprung",
+            "zoom": 12,
+            "origin": [
+                210251,
+                418191
+            ],
+            "scale": 1,
+            "scaleWidth": 95,
+            "distance": "3 km",
+            "points": [
+                {
+                    "site": "very-large-array",
+                    "x": 576,
+                    "y": 406,
+                    "labelX": 375,
+                    "labelY": 406,
+                    "width": 175,
+                    "marker": true,
+                    "next": "mondsprung"
+                },
+                {
+                    "site": "wagenburg-der-encantos",
+                    "x": 679,
+                    "y": 329,
+                    "labelX": 705,
+                    "labelY": 329,
+                    "width": 237,
+                    "marker": true,
+                    "next": "wagenburg"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Zeit und Quelle",
+                    "text": "FRÜHERE ANLAGE · 2549"
+                }
+            ]
+        },
+        "mondsprung": {
+            "group": "Süden",
+            "name": "Mondsprung",
+            "title": "Projekt Mondsprung",
+            "category": "Anlagenplan",
+            "description": "Die beiden Schüsseln verstärken den Wurmloch-Generator. Mit PROTOs Seilwinde, Seilen und Biisons stützen Matt und die Encantos den kippenden Reflektor bis zum Transfer. Das Tor nach Cancriss schließt sich.",
+            "note": "Der Mond kehrt in seine ursprüngliche Bahn zurück. Izzan und Herrmaano sterben bei der Rettungsaktion.",
+            "url": "https://de.maddraxikon.com/index.php?title=Projekt_Mondsprung&oldid=78015",
+            "next": "wagenburg",
+            "year": "2549",
+            "zoom": 12,
+            "origin": [
+                408428,
+                811672
+            ],
+            "scale": 1.94,
+            "scaleWidth": 123,
+            "distance": "2 km",
+            "points": [
+                {
+                    "site": "mondsprung-baracken",
+                    "x": 482,
+                    "y": 294,
+                    "labelX": 43,
+                    "labelY": 160,
+                    "width": 294,
+                    "subtitle": "Wohncontainer am befestigten Weg",
+                    "next": "very-large-array"
+                },
+                {
+                    "site": "mondsprung-erster-reflektor",
+                    "x": 510,
+                    "y": 418,
+                    "labelX": 43,
+                    "labelY": 414,
+                    "width": 294,
+                    "subtitle": "Für den Transfer neu ausgerichtet",
+                    "next": "very-large-array"
+                },
+                {
+                    "site": "mondsprung-proto",
+                    "x": 537,
+                    "y": 535,
+                    "labelX": 43,
+                    "labelY": 607,
+                    "width": 294,
+                    "subtitle": "Seilwinde als Sicherung",
+                    "next": "very-large-array"
+                },
+                {
+                    "site": "mondsprung-wagenburg",
+                    "x": 776,
+                    "y": 257,
+                    "labelX": 815,
+                    "labelY": 138,
+                    "width": 294,
+                    "subtitle": "Encantos nordöstlich der Anlage",
+                    "next": "wagenburg"
+                },
+                {
+                    "site": "mondsprung-wurmloch-generator",
+                    "x": 659,
+                    "y": 367,
+                    "labelX": 815,
+                    "labelY": 330,
+                    "width": 294,
+                    "subtitle": "Beide Schüsseln zugeschaltet",
+                    "next": "very-large-array"
+                },
+                {
+                    "site": "mondsprung-zweiter-reflektor",
+                    "x": 673,
+                    "y": 484,
+                    "labelX": 815,
+                    "labelY": 519,
+                    "width": 294,
+                    "subtitle": "Nach dem Transfer eingestürzt",
+                    "next": "very-large-array"
+                },
+                {
+                    "site": "mondsprung-biisons-und-seile",
+                    "x": 642,
+                    "y": 552,
+                    "labelX": 815,
+                    "labelY": 660,
+                    "width": 294,
+                    "subtitle": "Die Encantos helfen beim Stützen",
+                    "next": "wagenburg"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Baracken",
+                    "text": "Wohncontainer am befestigten Weg."
+                },
+                {
+                    "heading": "Erster Reflektor",
+                    "text": "Für den Transfer neu ausgerichtet."
+                },
+                {
+                    "heading": "PROTO",
+                    "text": "Seilwinde als Sicherung."
+                },
+                {
+                    "heading": "Wagenburg",
+                    "text": "Encantos nordöstlich der Anlage."
+                },
+                {
+                    "heading": "Wurmloch-Generator",
+                    "text": "Beide Schüsseln zugeschaltet."
+                },
+                {
+                    "heading": "Zweiter Reflektor",
+                    "text": "Nach dem Transfer eingestürzt."
+                },
+                {
+                    "heading": "Biisons und Seile",
+                    "text": "Die Encantos helfen beim Stützen."
+                }
+            ]
+        },
+        "wagenburg": {
+            "group": "Süden",
+            "name": "Z12 · Lager",
+            "title": "Lager der Encantos",
+            "category": "Früheres Lager",
+            "description": "In einer grasbewachsenen Senke nordöstlich des VLA stellen die Encantos ihre Wagen im Kreis auf. Sie verehren die Schüsseln als Schalen der Götter. Nach dem Mondtransfer zieht der Treck weiter.",
+            "note": "Die Schüsseln gelten den Encantos als Ausgangspunkt für den Weg ins Totenreich über die Calzada del Hueso.",
+            "url": "https://de.maddraxikon.com/index.php?title=Very_Large_Array&oldid=125056",
+            "next": "apache-point",
+            "year": "2549",
+            "zoom": 12,
+            "origin": [
+                210360,
+                418116
+            ],
+            "scale": 1,
+            "scaleWidth": 95,
+            "distance": "3 km",
+            "points": [
+                {
+                    "site": "very-large-array",
+                    "x": 467,
+                    "y": 481,
+                    "labelX": 266,
+                    "labelY": 481,
+                    "width": 175,
+                    "marker": true,
+                    "next": "very-large-array"
+                },
+                {
+                    "site": "wagenburg-der-encantos",
+                    "x": 570,
+                    "y": 404,
+                    "labelX": 596,
+                    "labelY": 404,
+                    "width": 237,
+                    "marker": true,
+                    "next": "mondsprung"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Zeit und Quelle",
+                    "text": "FRÜHERES LAGER · MX 499"
+                }
+            ]
+        },
+        "apache-point": {
+            "group": "Süden",
+            "name": "Apache Point",
+            "title": "Apache Point",
+            "category": "Observatorium",
+            "description": "2011 beobachtet Jacob Smythes Team hier den Kometen Christopher-Floyd. Das Teleskop hat 3,5 Meter Öffnung. Ein Laser erzeugt für die Beobachtung einen künstlichen Leitstern.",
+            "note": "36 Mitarbeiter verfolgen den Kometen rund um die Uhr. David McKenzie wird Smythes Stellvertreter.",
+            "url": "https://de.maddraxikon.com/index.php?title=New_Mexico&oldid=125050",
+            "next": "las-cruces",
+            "year": "2011",
+            "zoom": 12,
+            "origin": [
+                215489,
+                422722
+            ],
+            "scale": 1,
+            "scaleWidth": 93,
+            "distance": "3 km",
+            "points": [
+                {
+                    "site": "apache-point",
+                    "x": 575,
+                    "y": 406,
+                    "labelX": 601,
+                    "labelY": 406,
+                    "width": 134,
+                    "marker": true,
+                    "next": "las-cruces"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Zeit und Quelle",
+                    "text": "OBSERVATORIUM · HC 1"
+                }
+            ]
+        },
+        "las-cruces": {
+            "group": "Süden",
+            "name": "Las Cruces",
+            "title": "Las Cruces",
+            "category": "Rückblick",
+            "description": "Die Universitätsstadt liegt am Rio Grande. Von hier bricht Jaydon Smythe 1969 mit seiner Expedition zum Iskatán auf. Auch die geschlossene Psychiatrie gehört zu den historischen Schauplätzen der Stadt.",
+            "note": "Die Expedition untersucht das Pueblo. Während einer Schießerei kommt Jacob Smythe zur Welt.",
+            "url": "https://de.maddraxikon.com/index.php?title=Las_Cruces&oldid=125067",
+            "next": "silver-city",
+            "year": "1969",
+            "zoom": 12,
+            "origin": [
+                212736,
+                424315
+            ],
+            "scale": 1,
+            "scaleWidth": 93,
+            "distance": "3 km",
+            "points": [
+                {
+                    "site": "las-cruces",
+                    "x": 576,
+                    "y": 406,
+                    "labelX": 602,
+                    "labelY": 406,
+                    "width": 113,
+                    "marker": true,
+                    "next": "silver-city"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Zeit und Quelle",
+                    "text": "RÜCKBLICK · HC 17 UND 22"
+                }
+            ]
+        },
+        "silver-city": {
+            "group": "Süden",
+            "name": "Silver City",
+            "title": "Silver City",
+            "category": "Rückblick",
+            "description": "Silver City ist der westliche Bezugspunkt für den Iskatán. Am 16. Juli 1969 berichtet die Silver City Daily Press von der Schießerei in den Bergen und der Geburt von Jacob Smythe.",
+            "note": "Die Meldung stellt einen zeitlichen Bezug zur Expedition von Jaydon Smythe her.",
+            "url": "https://de.maddraxikon.com/index.php?title=Silver_City&oldid=125066",
+            "next": "white-sands",
+            "year": "1969",
+            "zoom": 12,
+            "origin": [
+                208341,
+                422730
+            ],
+            "scale": 1,
+            "scaleWidth": 93,
+            "distance": "3 km",
+            "points": [
+                {
+                    "site": "silver-city",
+                    "x": 576,
+                    "y": 406,
+                    "labelX": 602,
+                    "labelY": 406,
+                    "width": 123,
+                    "marker": true,
+                    "next": "white-sands"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Zeit und Quelle",
+                    "text": "RÜCKBLICK · HC 17"
+                }
+            ]
+        },
+        "white-sands": {
+            "group": "Süden",
+            "name": "White Sands",
+            "title": "White Sands",
+            "category": "Testgelände",
+            "description": "Auf den White Sands Proving Grounds finden 1945 Atomtests statt. Der historische Ausschnitt zeigt den Ort des Trinity-Tests als Bezugspunkt in dem weitläufigen Testgelände.",
+            "note": "Der Punkt steht für einen historischen Schauplatz innerhalb der White Sands Proving Grounds.",
+            "url": "https://de.maddraxikon.com/index.php?title=1945&oldid=125352",
+            "next": "texx",
+            "year": "1945",
+            "zoom": 12,
+            "origin": [
+                213580,
+                419599
+            ],
+            "scale": 1,
+            "scaleWidth": 94,
+            "distance": "3 km",
+            "points": [
+                {
+                    "site": "white-sands",
+                    "x": 576,
+                    "y": 406,
+                    "labelX": 602,
+                    "labelY": 406,
+                    "width": 123,
+                    "marker": true,
+                    "next": "texx"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Zeit und Quelle",
+                    "text": "TESTGELÄNDE · 1945"
+                }
+            ]
+        },
+        "texx": {
+            "group": "Süden",
+            "name": "Texx",
+            "title": "Am Rand von Texx",
+            "category": "Gebietsgrenze",
+            "description": "Südlich der Grenze liegt Elpaaso. Die Stadt bleibt bei Texx. Schalte den Kartennebel ein, um den Rand der Freigabe für New Mexico zu prüfen. Der Rio Grande setzt sich über die Grenze hinweg fort.",
+            "note": "Die Lage von Elpaaso jenseits der Grenze ist im benachbarten Bundesstaat belegt.",
+            "url": "https://de.maddraxikon.com/index.php?title=Elpaaso&oldid=125036",
+            "next": "sueden",
+            "zoom": 11,
+            "origin": [
+                106373,
+                212693
+            ],
+            "scale": 1,
+            "scaleWidth": 77,
+            "distance": "5 km",
+            "labels": [
+                {
+                    "name": "Grenze zu Texx",
+                    "x": 293,
+                    "y": 238,
+                    "kind": "range"
+                }
+            ],
+            "points": [],
+            "more": [
+                {
+                    "heading": "Zeit und Quelle",
+                    "text": "GEBIETSGRENZE · 2556"
+                }
+            ]
+        },
+        "wueste": {
+            "group": "Last Remember",
+            "name": "Z10 · Wüste",
+            "title": "Die Wüste im Osten",
+            "category": "Wüstenland",
+            "description": "Abseits des Dschungels liegt Last Remember in trockenem Land. Als das Eis zurückwich, kehrten Nachkommen der Bewohner von Roswell zurück. Sie besiedelten nur einen kleinen Teil der früheren Stadt.",
+            "note": "Der Name der wiederbesiedelten Stadt erinnert an Roswell. Die Einwohner geben ihr Wissen mündlich weiter.",
+            "url": "https://de.maddraxikon.com/index.php?title=Last_Remember&oldid=125054",
+            "next": "roswell",
+            "zoom": 10,
+            "origin": [
+                54384,
+                104842
+            ],
+            "scale": 1,
+            "scaleWidth": 78,
+            "distance": "10 km",
+            "points": [
+                {
+                    "site": "last-remember",
+                    "x": 576,
+                    "y": 406,
+                    "labelX": 602,
+                    "labelY": 406,
+                    "width": 144,
+                    "marker": true,
+                    "next": "roswell"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Zeit und Quelle",
+                    "text": "WÜSTENLAND · MX 473"
+                }
+            ]
+        },
+        "roswell": {
+            "group": "Last Remember",
+            "name": "Z11 · Roswell",
+            "title": "Das frühere Roswell",
+            "category": "Wüstenstadt",
+            "description": "Windräder der Vorväter liefern Strom. Viele Leitungsmasten liegen umgestürzt in der Wüste. Der bewohnte Kern ist von einem Fallenring umgeben. Wenn eine Grube auslöst, erfährt es der Bürgermeister in seinem Haus.",
+            "note": "Bürgermeister Elldrige wird über ausgelöste Fallen durch eine Mechanik informiert.",
+            "url": "https://de.maddraxikon.com/index.php?title=Last_Remember&oldid=125054",
+            "next": "last-remember",
+            "zoom": 11,
+            "origin": [
+                109350,
+                210091
+            ],
+            "scale": 1,
+            "scaleWidth": 78,
+            "distance": "5 km",
+            "points": [
+                {
+                    "site": "last-remember",
+                    "x": 571,
+                    "y": 404,
+                    "labelX": 597,
+                    "labelY": 404,
+                    "width": 144,
+                    "marker": true,
+                    "next": "last-remember"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Zeit und Quelle",
+                    "text": "WÜSTENSTADT · MX 473"
+                }
+            ]
+        },
+        "last-remember": {
+            "group": "Last Remember",
+            "name": "Z12 · Stadt",
+            "title": "Last Remember",
+            "category": "Stadt",
+            "description": "In der Erlöserkirche zeigt Father Riverdale historische Filme. Im Anbau nebenan wohnt Hoke Nevermore. Die Attrappe des UFO-Cafés fehlt seit Greys Flug vom 8. April 2549.",
+            "note": "Das UFO-Café stand am Stadtrand. Der vermeintliche Flugkörper war eine Attrappe, die Grey umgebaut hatte.",
+            "url": "https://de.maddraxikon.com/index.php?title=Last_Remember&oldid=125054",
+            "next": "stadtplan",
+            "zoom": 12,
+            "origin": [
+                219265,
+                420585
+            ],
+            "scale": 1,
+            "scaleWidth": 94,
+            "distance": "3 km",
+            "points": [
+                {
+                    "site": "last-remember",
+                    "x": 576,
+                    "y": 406,
+                    "labelX": 602,
+                    "labelY": 406,
+                    "width": 144,
+                    "marker": true,
+                    "next": "stadtplan"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Zeit und Quelle",
+                    "text": "STADT · MX 473 UND 502"
+                }
+            ]
+        },
+        "stadtplan": {
+            "group": "Last Remember",
+            "name": "Stadtplan",
+            "title": "Hinter dem Trap Belt",
+            "category": "Ortsplan",
+            "description": "Im Roswell Museum fand Hordelab einen Defibrillator. Am Stadtrand machte er später als Grey aus der Attrappe ein Fluggerät. Ein Leuchten versetzte ihn beim Flug in die New-Mexico-Welt des Jahres 1947.",
+            "note": "Das Museum ist eine Ruine mit Objekten aus der Zeit vor dem Einschlag. Mit dem Defibrillator konnte Hordelab Josh Strong retten.",
+            "url": "https://de.maddraxikon.com/index.php?title=Last_Remember&oldid=125054",
+            "next": "corona",
+            "zoom": 12,
+            "origin": [
+                1318470,
+                2525541
+            ],
+            "scale": 6,
+            "scaleWidth": 94,
+            "distance": "500 m",
+            "points": [
+                {
+                    "site": "stadtplan-windraeder",
+                    "x": 497,
+                    "y": 279,
+                    "labelX": 40,
+                    "labelY": 158,
+                    "width": 294,
+                    "subtitle": "Brüchige Stromleitungen",
+                    "next": "last-remember"
+                },
+                {
+                    "site": "stadtplan-soloshack",
+                    "x": 511,
+                    "y": 350,
+                    "labelX": 40,
+                    "labelY": 292,
+                    "width": 294,
+                    "subtitle": "Hokes Anbau neben der Kirche",
+                    "next": "last-remember"
+                },
+                {
+                    "site": "stadtplan-haus-des-buergermeisters",
+                    "x": 508,
+                    "y": 412,
+                    "labelX": 40,
+                    "labelY": 454,
+                    "width": 294,
+                    "subtitle": "Meldung ausgelöster Fallen",
+                    "next": "last-remember"
+                },
+                {
+                    "site": "stadtplan-trap-belt",
+                    "x": 444,
+                    "y": 499,
+                    "labelX": 40,
+                    "labelY": 614,
+                    "width": 294,
+                    "subtitle": "Fallenring um den Stadtkern",
+                    "next": "last-remember"
+                },
+                {
+                    "site": "stadtplan-erloeserkirche",
+                    "x": 553,
+                    "y": 360,
+                    "labelX": 807,
+                    "labelY": 197,
+                    "width": 294,
+                    "subtitle": "Filmvorführungen am Sonntag",
+                    "next": "last-remember"
+                },
+                {
+                    "site": "stadtplan-roswell-museum",
+                    "x": 599,
+                    "y": 448,
+                    "labelX": 807,
+                    "labelY": 394,
+                    "width": 294,
+                    "subtitle": "Modell und Defibrillator",
+                    "next": "last-remember"
+                },
+                {
+                    "site": "stadtplan-ufo-caf",
+                    "x": 709,
+                    "y": 544,
+                    "labelX": 807,
+                    "labelY": 606,
+                    "width": 294,
+                    "subtitle": "Der Kran trägt keine Scheibe mehr",
+                    "next": "corona"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Windräder",
+                    "text": "Brüchige Stromleitungen."
+                },
+                {
+                    "heading": "Soloshack",
+                    "text": "Hokes Anbau neben der Kirche."
+                },
+                {
+                    "heading": "Haus des Bürgermeisters",
+                    "text": "Meldung ausgelöster Fallen."
+                },
+                {
+                    "heading": "Trap Belt",
+                    "text": "Fallenring um den Stadtkern."
+                },
+                {
+                    "heading": "Erlöserkirche",
+                    "text": "Filmvorführungen am Sonntag."
+                },
+                {
+                    "heading": "Roswell Museum",
+                    "text": "Modell und Defibrillator."
+                },
+                {
+                    "heading": "UFO-Café",
+                    "text": "Der Kran trägt keine Scheibe mehr."
+                }
+            ]
+        },
+        "corona": {
+            "group": "Last Remember",
+            "name": "Corona · 1947",
+            "title": "Corona",
+            "category": "New-Mexico-Welt",
+            "description": "Sheriff George Wilcox hat sein Büro in Corona. Südöstlich der Kleinstadt liegt die Foster-Ranch. Von der Ranch aus führt der Vergleich zum Militärflugplatz bei Roswell.",
+            "note": "Bei Greys Flug kam es zum ersten bekannten Austausch von Gebieten mit einer Parallelwelt.",
+            "url": "https://de.maddraxikon.com/index.php?title=New-Mexico-Welt&oldid=125055",
+            "next": "foster-ranch",
+            "year": "1947",
+            "zoom": 12,
+            "origin": [
+                216138,
+                417584
+            ],
+            "scale": 1,
+            "scaleWidth": 95,
+            "distance": "3 km",
+            "points": [
+                {
+                    "site": "corona",
+                    "x": 576,
+                    "y": 406,
+                    "labelX": 602,
+                    "labelY": 406,
+                    "width": 72,
+                    "marker": true,
+                    "next": "foster-ranch"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Zeit und Quelle",
+                    "text": "NEW-MEXICO-WELT · 1947"
+                },
+                {
+                    "heading": "Parallelwelt",
+                    "text": "Die Lage der Farm und ihre Entfernung zum Flugplatz sind angenähert. Der historische Vergleich verwendet das Gelände der Hauptwelt."
+                }
+            ]
+        },
+        "foster-ranch": {
+            "group": "Last Remember",
+            "name": "Foster-Ranch",
+            "title": "Die Foster-Ranch",
+            "category": "New-Mexico-Welt",
+            "description": "Zwischen Corona und Roswell liegt eine Schaffarm mit Schutzkeller. Ihr Weideland erstreckt sich nach Osten. Der Luftwaffenstützpunkt bei Roswell ist von der Ranch aus gut siebzig Meilen entfernt.",
+            "note": "Die Lage der Farm ist aus der Entfernungsangabe im Roman und der Richtung von Corona nach Roswell abgeleitet.",
+            "url": "https://de.maddraxikon.com/index.php?title=New-Mexico-Welt&oldid=125055",
+            "next": "stuetzpunkt",
+            "year": "1947",
+            "zoom": 12,
+            "origin": [
+                216887,
+                418221
+            ],
+            "scale": 1,
+            "scaleWidth": 95,
+            "distance": "3 km",
+            "points": [
+                {
+                    "site": "foster-ranch",
+                    "x": 599,
+                    "y": 413,
+                    "labelX": 625,
+                    "labelY": 413,
+                    "width": 134,
+                    "marker": true,
+                    "next": "stuetzpunkt"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Zeit und Quelle",
+                    "text": "NEW-MEXICO-WELT · 1947"
+                },
+                {
+                    "heading": "Parallelwelt",
+                    "text": "Die Lage der Farm und ihre Entfernung zum Flugplatz sind angenähert. Der historische Vergleich verwendet das Gelände der Hauptwelt."
+                }
+            ]
+        },
+        "stuetzpunkt": {
+            "group": "Last Remember",
+            "name": "Flugplatz · 1947",
+            "title": "Bei Roswell",
+            "category": "New-Mexico-Welt",
+            "description": "Auf dem Stützpunkt ist das einzige mobile Atomwaffengeschwader dieser Parallelwelt stationiert. Die Grenzen des Areals, das mit Matts Welt ausgetauscht wurde, sind unbekannt.",
+            "note": "Der Stützpunkt gehört zu den Schauplätzen der New-Mexico-Welt des Jahres 1947.",
+            "url": "https://de.maddraxikon.com/index.php?title=New-Mexico-Welt&oldid=125055",
+            "next": "last-remember",
+            "year": "1947",
+            "zoom": 12,
+            "origin": [
+                219246,
+                420916
+            ],
+            "scale": 1,
+            "scaleWidth": 94,
+            "distance": "3 km",
+            "points": [
+                {
+                    "site": "luftwaffenstuetzpunkt",
+                    "x": 576,
+                    "y": 403,
+                    "labelX": 602,
+                    "labelY": 403,
+                    "width": 216,
+                    "marker": true,
+                    "next": "stadtplan"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Zeit und Quelle",
+                    "text": "NEW-MEXICO-WELT · MX 502"
+                },
+                {
+                    "heading": "Parallelwelt",
+                    "text": "Die Lage der Farm und ihre Entfernung zum Flugplatz sind angenähert. Der historische Vergleich verwendet das Gelände der Hauptwelt."
+                }
+            ]
+        }
+    },
+    "sites": {
+        "nagii": {
+            "name": "Nagii",
+            "title": "Nagii",
+            "kind": "town",
+            "category": "Siedlung",
+            "description": "Yahzeera und Handu jagen Scorpocs. Ezra und Cataliina führen Matt und Aruula in die Höhlen. Später holt Aruula hier Ahnoa und den Siebenarmigen Affen an Bord ihres Gleiters.",
+            "note": "Prospektoren haben ein funktionsfähiges Relikt gefunden. Die Suche nach Vermissten führt 2556 zum Eingang der Höhlen.",
+            "url": "https://de.maddraxikon.com/index.php?title=Nagii&oldid=125058"
+        },
+        "los-alamos": {
+            "name": "Los Alamos",
+            "title": "Los Alamos",
+            "kind": "old",
+            "category": "Ruinen",
+            "description": "Schwere Unwetter ziehen über die Ruinen. Pflanzen erobern Teile der Stadt zurück, andere bleiben vergiftet. Auf dem südwestlich gelegenen Forschungsgelände steht die Siedlung Ellannell.",
+            "note": "1943 entstand das Forschungszentrum. Vor dem Einschlag leiteten Victor und Elizabeth McGuffin hier das Projekt Evergreen.",
+            "url": "https://de.maddraxikon.com/index.php?title=Los_Alamos&oldid=125053"
+        },
+        "santa-fe": {
+            "name": "Santa Fe",
+            "title": "Santa Fe",
+            "kind": "ruin",
+            "category": "Bewohnte Ruinen",
+            "description": "Sumpf umgibt die Ruinenstadt. 2545 lässt ein Artefakt aus dem zeitlosen Raum die Moskitos auf Unterarmlänge wachsen. Die Bewohner zerstören das Artefakt selbst.",
+            "note": "Die Strahlung wirkte in einem Umkreis von etwa einem halben Kilometer. Den Bewohnern gelang es, diese Gefahr zu beseitigen.",
+            "url": "https://de.maddraxikon.com/index.php?title=Santa_Fe&oldid=125065"
+        },
+        "albuquerque": {
+            "name": "Albuquerque",
+            "title": "Albuquerque",
+            "kind": "ruin",
+            "category": "Bewohnte Ruinen",
+            "description": "Zwischen den Trümmern wachsen Eichen und Brabeelenbüsche. Hier leben die Mechicos Mateo und Camila. Ximena findet Nick Dschenn nach dem Hinterhalt, doch die Miliz nimmt ihn gefangen.",
+            "note": "Die Stadt ist bewohnt. Die Menschen gewinnen aus den Trümmern Baumaterial und fahren mit Dampfkutschen.",
+            "url": "https://de.maddraxikon.com/index.php?title=Albuquerque&oldid=125052"
+        },
+        "quadrant": {
+            "name": "Quadrant",
+            "title": "Quadrant",
+            "kind": "town",
+            "category": "Tal der Treks",
+            "description": "Weiße Wege durchziehen Wiesen mit roten Blüten. Obstbäume wachsen am Bach. Wer beim Würfeln alle Lebenspunkte verliert, zieht ins Dorf der Toten. Seine Bewohner leben dort in Lehmhütten.",
+            "note": "Die Bewohner des Dorfs der Toten tragen schwarze Masken und Roben. Die übrigen Spieler dürfen sie weder sehen noch hören.",
+            "url": "https://de.maddraxikon.com/index.php?title=Dorf_der_Toten&oldid=121136"
+        },
+        "very-large-array": {
+            "name": "Very Large Array",
+            "title": "Very Large Array",
+            "kind": "old",
+            "category": "Frühere Anlage",
+            "description": "Die Anlage bei Socorro bestand aus 27 Schüsseln mit je 25 Metern Durchmesser. Bewuchs verdeckt die Schienen. Für Projekt Mondsprung waren nur zwei Reflektoren nutzbar. Einer stürzte danach um.",
+            "note": "Die Schalen der Götter sind ein heiliger Ort der Encantos. Das Lager lag nordöstlich des Geländes.",
+            "url": "https://de.maddraxikon.com/index.php?title=Very_Large_Array&oldid=125056"
+        },
+        "last-remember": {
+            "name": "Last Remember",
+            "title": "Last Remember",
+            "kind": "town",
+            "category": "Stadt",
+            "description": "In der Erlöserkirche zeigt Father Riverdale historische Filme. Im Anbau nebenan wohnt Hoke Nevermore. Die Attrappe des UFO-Cafés fehlt seit Greys Flug vom 8. April 2549.",
+            "note": "Das UFO-Café stand am Stadtrand. Der vermeintliche Flugkörper war eine Attrappe, die Grey umgebaut hatte.",
+            "url": "https://de.maddraxikon.com/index.php?title=Last_Remember&oldid=125054"
+        },
+        "sipapu": {
+            "name": "Sipapu",
+            "title": "Sipapu",
+            "kind": "old",
+            "category": "Pueblo",
+            "description": "Am Iskatán steht das Pueblo der Anasazi. 2517 landen Matt und Aruula vor der mehr als 30 Meter hohen Wand. Keine Leiter reicht zum Boden. Im leeren Dorf sind die Vorräte erhalten. Hier beginnt der Weg zur Fünften Welt.",
+            "note": "Das Sipapu-Tleku bewacht das Pueblo. Aruula gelangt in die Welt der Anasazi. Die Position auf dem Grat folgt der Beschreibung im Maddraxikon.",
+            "url": "https://de.maddraxikon.com/index.php?title=Sipapu&oldid=125062"
+        },
+        "lavafelder": {
+            "name": "Lavafelder",
+            "title": "Lavafelder",
+            "kind": "facility",
+            "category": "Fluggebiet",
+            "description": "Dunkles Gestein bedeckt die früheren Canyons. Dazwischen ziehen sich Adern aus Lava über den Boden. Beim Weiterflug fällt Matt und Aruula eine Steilwand auf, die weit über den Horizont reicht.",
+            "note": "Die Lavafelder sind nach dem Gelände verortet. Aus der Beschreibung lässt sich keine genaue Ausdehnung der Felswand ableiten.",
+            "url": "https://de.maddraxikon.com/index.php?title=Felswand_(New_Mexico)&oldid=125063"
+        },
+        "los-ranchos": {
+            "name": "Los Ranchos",
+            "title": "Los Ranchos",
+            "kind": "town",
+            "category": "Hafenstadt",
+            "description": "Häuser aus Lehmziegeln steigen in Terrassen an. Die Apachii haben die Mechicos vertrieben. Am Fluss liegen das Jail und der Liegeplatz der BELLA PRINCESS. Eine alte Brücke überspannt den Rio Grande.",
+            "note": "Am Marterplatz im Osten der Stadt befreit Matt Aruula und die Morelos beim Eroberungsfest.",
+            "url": "https://de.maddraxikon.com/index.php?title=Los_Ranchos&oldid=125051"
+        },
+        "heilige-hoehle": {
+            "name": "Heilige Höhle",
+            "title": "Heilige Höhle",
+            "kind": "facility",
+            "category": "Westufer",
+            "description": "Ein Seitencanyon führt vom Fluss zur Höhle mit Felszeichnungen. Der alte Mangus bewacht diesen heiligen Ort der Apachii. Am gegenüberliegenden Ufer liegt Los Ranchos.",
+            "note": "Die heilige Höhle liegt auf der anderen Seite des Rio Grande als die Hafenstadt. Sie ist von Marias Sterbeort zu unterscheiden.",
+            "url": "https://de.maddraxikon.com/index.php?title=Los_Ranchos&oldid=125051"
+        },
+        "kirtland-air-force-base": {
+            "name": "Kirtland Air Force Base",
+            "title": "Kirtland Air Force Base",
+            "kind": "old",
+            "category": "Früherer Stützpunkt",
+            "description": "Vom Hafen fliehen Matt, Aruula und die Morelos im Kanu zum alten Stützpunkt. Hier trennen sich ihre Wege. Nur Matt und Aruula steigen in die DARK FORCE FIVE.",
+            "note": "Die Lage am Fluss folgt der Kanufahrt. Eine genaue Anlegestelle am früheren Stützpunkt ist nicht überliefert.",
+            "url": "https://de.maddraxikon.com/index.php?title=Albuquerque&oldid=125052"
+        },
+        "morelos-farm": {
+            "name": "Morelos-Farm",
+            "title": "Morelos-Farm",
+            "kind": "facility",
+            "category": "Farmland",
+            "description": "Das Mohnfeld von Emilio Morelos geht in Flammen auf. Ein anderes, verlassenes Farmhaus dient als Treffpunkt. Von dort liegt der Kiefernwald nur wenige hundert Meter entfernt.",
+            "note": "Die Anlegestelle liegt rund 25 km westlich der Farm. Der Abstand vom Treffpunkt zum Waldrand ist mit 400 m angenähert.",
+            "url": "https://de.maddraxikon.com/index.php?title=Los_Ranchos&oldid=125051"
+        },
+        "schutzhuette": {
+            "name": "Schutzhütte",
+            "title": "Schutzhütte",
+            "kind": "facility",
+            "category": "Schutzort",
+            "description": "Auf dem Weg zum Arzt tötet Matt in einer Schutzhütte einen Wolverine. Abe und Man’eela pflegen ihn und benutzen ihn als Köder für einen Grizzo. Maria stirbt in einer Höhle im Gebirge.",
+            "note": "Matt erlegt den Grizzo. Abe kommt bei dem Angriff ums Leben. Man’eela hilft später bei der Befreiung am Fluss.",
+            "url": "https://de.maddraxikon.com/index.php?title=Verschollen_in_der_Apachii%27ria&oldid=122892"
+        },
+        "verlassenes-farmhaus": {
+            "name": "Verlassenes Farmhaus",
+            "title": "Verlassenes Farmhaus",
+            "kind": "old",
+            "category": "Farmland",
+            "description": "Das Mohnfeld von Emilio Morelos geht in Flammen auf. Ein anderes, verlassenes Farmhaus dient als Treffpunkt. Von dort liegt der Kiefernwald nur wenige hundert Meter entfernt.",
+            "note": "Die Anlegestelle liegt rund 25 km westlich der Farm. Der Abstand vom Treffpunkt zum Waldrand ist mit 400 m angenähert.",
+            "url": "https://de.maddraxikon.com/index.php?title=Los_Ranchos&oldid=125051"
+        },
+        "hafenplan-bruecke": {
+            "name": "Brücke",
+            "title": "Brücke",
+            "kind": "other",
+            "category": "MX 697",
+            "description": "Panzerflak am Scheitel.",
+            "note": "Hinter der Rattle Snake Bar liegt Arzates Kontor. Beim Kampf brennen Bar und Lager. Das Steuerhaus der BELLA PRINCESS und zwei Wachtürme werden zerstört. Mateos Laden gehört zur früheren Stadt.",
+            "url": "https://de.maddraxikon.com/index.php?title=Los_Ranchos&oldid=125051"
+        },
+        "hafenplan-hafen-und-jail": {
+            "name": "Hafen und Jail",
+            "title": "Hafen und Jail",
+            "kind": "other",
+            "category": "MX 697",
+            "description": "Liegeplatz der BELLA PRINCESS.",
+            "note": "Hinter der Rattle Snake Bar liegt Arzates Kontor. Beim Kampf brennen Bar und Lager. Das Steuerhaus der BELLA PRINCESS und zwei Wachtürme werden zerstört. Mateos Laden gehört zur früheren Stadt.",
+            "url": "https://de.maddraxikon.com/index.php?title=Los_Ranchos&oldid=125051"
+        },
+        "hafenplan-heilige-hoehle": {
+            "name": "Heilige Höhle",
+            "title": "Heilige Höhle",
+            "kind": "other",
+            "category": "MX 697",
+            "description": "Im Seitencanyon jenseits des Flusses.",
+            "note": "Hinter der Rattle Snake Bar liegt Arzates Kontor. Beim Kampf brennen Bar und Lager. Das Steuerhaus der BELLA PRINCESS und zwei Wachtürme werden zerstört. Mateos Laden gehört zur früheren Stadt.",
+            "url": "https://de.maddraxikon.com/index.php?title=Los_Ranchos&oldid=125051"
+        },
+        "hafenplan-wachtuerme-am-ufer": {
+            "name": "Wachtürme am Ufer",
+            "title": "Wachtürme am Ufer",
+            "kind": "other",
+            "category": "MX 697",
+            "description": "Zwei Türme zerstört.",
+            "note": "Hinter der Rattle Snake Bar liegt Arzates Kontor. Beim Kampf brennen Bar und Lager. Das Steuerhaus der BELLA PRINCESS und zwei Wachtürme werden zerstört. Mateos Laden gehört zur früheren Stadt.",
+            "url": "https://de.maddraxikon.com/index.php?title=Los_Ranchos&oldid=125051"
+        },
+        "hafenplan-mateos-general-store": {
+            "name": "Mateos General Store",
+            "title": "Mateos General Store",
+            "kind": "other",
+            "category": "MX 697",
+            "description": "Vor der Vertreibung.",
+            "note": "Hinter der Rattle Snake Bar liegt Arzates Kontor. Beim Kampf brennen Bar und Lager. Das Steuerhaus der BELLA PRINCESS und zwei Wachtürme werden zerstört. Mateos Laden gehört zur früheren Stadt.",
+            "url": "https://de.maddraxikon.com/index.php?title=Los_Ranchos&oldid=125051"
+        },
+        "hafenplan-rattle-snake-bar": {
+            "name": "Rattle Snake Bar",
+            "title": "Rattle Snake Bar",
+            "kind": "other",
+            "category": "MX 697",
+            "description": "Arzates Kontor im hinteren Teil.",
+            "note": "Hinter der Rattle Snake Bar liegt Arzates Kontor. Beim Kampf brennen Bar und Lager. Das Steuerhaus der BELLA PRINCESS und zwei Wachtürme werden zerstört. Mateos Laden gehört zur früheren Stadt.",
+            "url": "https://de.maddraxikon.com/index.php?title=Los_Ranchos&oldid=125051"
+        },
+        "hafenplan-marterplatz": {
+            "name": "Marterplatz",
+            "title": "Marterplatz",
+            "kind": "other",
+            "category": "MX 697",
+            "description": "Galgen und zwei bemalte Pfähle.",
+            "note": "Hinter der Rattle Snake Bar liegt Arzates Kontor. Beim Kampf brennen Bar und Lager. Das Steuerhaus der BELLA PRINCESS und zwei Wachtürme werden zerstört. Mateos Laden gehört zur früheren Stadt.",
+            "url": "https://de.maddraxikon.com/index.php?title=Los_Ranchos&oldid=125051"
+        },
+        "hafenplan-futterspeicher": {
+            "name": "Futterspeicher",
+            "title": "Futterspeicher",
+            "kind": "other",
+            "category": "MX 697",
+            "description": "Beim Angriff angezündet.",
+            "note": "Hinter der Rattle Snake Bar liegt Arzates Kontor. Beim Kampf brennen Bar und Lager. Das Steuerhaus der BELLA PRINCESS und zwei Wachtürme werden zerstört. Mateos Laden gehört zur früheren Stadt.",
+            "url": "https://de.maddraxikon.com/index.php?title=Los_Ranchos&oldid=125051"
+        },
+        "truemmerberge-am-fluss": {
+            "name": "Am Fluss",
+            "title": "Am Fluss",
+            "kind": "other",
+            "category": "MX 697",
+            "description": "In Richtung Los Ranchos.",
+            "note": "Aus dem Schutt holen sich die Bewohner Baumaterial. Zwischen den Eichen lauern Taratzen. Mateo kennt Los Ranchos aus der Zeit vor der Vertreibung. Sein Wissen hilft bei der Befreiung der Gefangenen.",
+            "url": "https://de.maddraxikon.com/index.php?title=Albuquerque&oldid=125052"
+        },
+        "truemmerberge-schutt-und-alteisen": {
+            "name": "Schutt und Alteisen",
+            "title": "Schutt und Alteisen",
+            "kind": "other",
+            "category": "MX 697",
+            "description": "Material für neue Bauten.",
+            "note": "Aus dem Schutt holen sich die Bewohner Baumaterial. Zwischen den Eichen lauern Taratzen. Mateo kennt Los Ranchos aus der Zeit vor der Vertreibung. Sein Wissen hilft bei der Befreiung der Gefangenen.",
+            "url": "https://de.maddraxikon.com/index.php?title=Albuquerque&oldid=125052"
+        },
+        "truemmerberge-flussabwaerts": {
+            "name": "Flussabwärts",
+            "title": "Flussabwärts",
+            "kind": "other",
+            "category": "MX 697",
+            "description": "Zum früheren Stützpunkt.",
+            "note": "Aus dem Schutt holen sich die Bewohner Baumaterial. Zwischen den Eichen lauern Taratzen. Mateo kennt Los Ranchos aus der Zeit vor der Vertreibung. Sein Wissen hilft bei der Befreiung der Gefangenen.",
+            "url": "https://de.maddraxikon.com/index.php?title=Albuquerque&oldid=125052"
+        },
+        "truemmerberge-eichen-und-brabeelen": {
+            "name": "Eichen und Brabeelen",
+            "title": "Eichen und Brabeelen",
+            "kind": "other",
+            "category": "MX 697",
+            "description": "Bewuchs zwischen den Trümmern.",
+            "note": "Aus dem Schutt holen sich die Bewohner Baumaterial. Zwischen den Eichen lauern Taratzen. Mateo kennt Los Ranchos aus der Zeit vor der Vertreibung. Sein Wissen hilft bei der Befreiung der Gefangenen.",
+            "url": "https://de.maddraxikon.com/index.php?title=Albuquerque&oldid=125052"
+        },
+        "truemmerberge-bei-mateo-und-camila": {
+            "name": "Bei Mateo und Camila",
+            "title": "Bei Mateo und Camila",
+            "kind": "other",
+            "category": "MX 697",
+            "description": "Ximena rettet Nick Dschenn.",
+            "note": "Aus dem Schutt holen sich die Bewohner Baumaterial. Zwischen den Eichen lauern Taratzen. Mateo kennt Los Ranchos aus der Zeit vor der Vertreibung. Sein Wissen hilft bei der Befreiung der Gefangenen.",
+            "url": "https://de.maddraxikon.com/index.php?title=Albuquerque&oldid=125052"
+        },
+        "truemmerberge-miliz-der-mechicos": {
+            "name": "Miliz der Mechicos",
+            "title": "Miliz der Mechicos",
+            "kind": "other",
+            "category": "MX 697",
+            "description": "Matt kauft Nick frei.",
+            "note": "Aus dem Schutt holen sich die Bewohner Baumaterial. Zwischen den Eichen lauern Taratzen. Mateo kennt Los Ranchos aus der Zeit vor der Vertreibung. Sein Wissen hilft bei der Befreiung der Gefangenen.",
+            "url": "https://de.maddraxikon.com/index.php?title=Albuquerque&oldid=125052"
+        },
+        "ellannell": {
+            "name": "Ellannell",
+            "title": "Ellannell",
+            "kind": "town",
+            "category": "Siedlung",
+            "description": "Willow, Oak und Maple gehören zu den Kindern Evergreens. Sie nehmen Reisende bei sich auf. Unter den Gebäuden liegen weitere Räume. Der Eingang zum Bunker erhält auf dieser Stufe ein eigenes Zeichen.",
+            "note": "Die Kinder Evergreens sind pflanzenartige Wesen. Sie schützen sich mit dem „Schweiß der Alten“ vor den Siragippen in den Kellern.",
+            "url": "https://de.maddraxikon.com/index.php?title=Los_Alamos&oldid=125053"
+        },
+        "evergreen-bunker": {
+            "name": "Evergreen-Bunker",
+            "title": "Evergreen-Bunker",
+            "kind": "bunker",
+            "category": "Rückblick",
+            "description": "2012 wird Elizabeth im Bunker eingeschlossen. Siragippen leben in den Kellern. Zwischen weißen Ranken befreit Tom Ericson 2548 Elizabeths Bewusstsein. Der Sprengsatz zerstört die Bunkertür.",
+            "note": "Die farblosen Pflanzen im Untergrund gehen auf den Versuch zurück, eine verwüstete Welt zu begrünen.",
+            "url": "https://de.maddraxikon.com/index.php?title=Los_Alamos&oldid=125053"
+        },
+        "evergreen-forschungsgelaende": {
+            "name": "Forschungsgelände",
+            "title": "Forschungsgelände",
+            "kind": "other",
+            "category": "MX 470",
+            "description": "Früheres National Laboratory.",
+            "note": "2012 wird Elizabeth im Bunker eingeschlossen. Siragippen leben in den Kellern. Zwischen weißen Ranken befreit Tom Ericson 2548 Elizabeths Bewusstsein. Der Sprengsatz zerstört die Bunkertür.",
+            "url": "https://de.maddraxikon.com/index.php?title=Los_Alamos&oldid=125053"
+        },
+        "evergreen-evergreen-bunker": {
+            "name": "Evergreen-Bunker",
+            "title": "Evergreen-Bunker",
+            "kind": "other",
+            "category": "MX 470",
+            "description": "McGuffins Projekt zur Begrünung.",
+            "note": "2012 wird Elizabeth im Bunker eingeschlossen. Siragippen leben in den Kellern. Zwischen weißen Ranken befreit Tom Ericson 2548 Elizabeths Bewusstsein. Der Sprengsatz zerstört die Bunkertür.",
+            "url": "https://de.maddraxikon.com/index.php?title=Los_Alamos&oldid=125053"
+        },
+        "evergreen-ellannell": {
+            "name": "Ellannell",
+            "title": "Ellannell",
+            "kind": "other",
+            "category": "MX 470",
+            "description": "Willow, Oak und Maple.",
+            "note": "2012 wird Elizabeth im Bunker eingeschlossen. Siragippen leben in den Kellern. Zwischen weißen Ranken befreit Tom Ericson 2548 Elizabeths Bewusstsein. Der Sprengsatz zerstört die Bunkertür.",
+            "url": "https://de.maddraxikon.com/index.php?title=Los_Alamos&oldid=125053"
+        },
+        "evergreen-keller-unter-den-haeusern": {
+            "name": "Keller unter den Häusern",
+            "title": "Keller unter den Häusern",
+            "kind": "other",
+            "category": "MX 470",
+            "description": "Siragippen und weiße Ranken.",
+            "note": "2012 wird Elizabeth im Bunker eingeschlossen. Siragippen leben in den Kellern. Zwischen weißen Ranken befreit Tom Ericson 2548 Elizabeths Bewusstsein. Der Sprengsatz zerstört die Bunkertür.",
+            "url": "https://de.maddraxikon.com/index.php?title=Los_Alamos&oldid=125053"
+        },
+        "evergreen-los-alamos": {
+            "name": "Los Alamos",
+            "title": "Los Alamos",
+            "kind": "other",
+            "category": "MX 470",
+            "description": "Stadtruinen im Nordosten.",
+            "note": "2012 wird Elizabeth im Bunker eingeschlossen. Siragippen leben in den Kellern. Zwischen weißen Ranken befreit Tom Ericson 2548 Elizabeths Bewusstsein. Der Sprengsatz zerstört die Bunkertür.",
+            "url": "https://de.maddraxikon.com/index.php?title=Los_Alamos&oldid=125053"
+        },
+        "zugang-zum-zweiten-eden": {
+            "name": "Zugang zum Zweiten Eden",
+            "title": "Zugang zum Zweiten Eden",
+            "kind": "facility",
+            "category": "Nagii",
+            "description": "Die Ikairydree nennen das Höhlensystem Neunfaltige Ewigblüte. Wähle eine Region oder öffne den Stadtplan von Déposito. Die Linien ordnen die Räume nach ihrer Verbindung und Tiefe.",
+            "note": "Die Visores suchen nach Grauzeug und Relikten. Die Bollwerke der Ikairydree stützen das Höhlensystem.",
+            "url": "https://de.maddraxikon.com/index.php?title=Zweites_Eden&oldid=125060"
+        },
+        "nachtlager": {
+            "name": "Nachtlager",
+            "title": "Nachtlager",
+            "kind": "facility",
+            "category": "Zugang",
+            "description": "Ein Spalt führt nur wenige Meter weit durch den Felsen. Hier endet die Weltkarte der Treks. Auf der anderen Seite setzt sich ein Streifen Wüstensand bis zu einem Hügel im Tal fort.",
+            "note": "Hinter der kargen Landschaft beginnt eine fruchtbare Senke. Hier leben die Treks nach den Regeln eines Rollenspiels.",
+            "url": "https://de.maddraxikon.com/index.php?title=Quadrant&oldid=125064"
+        },
+        "felsspalt": {
+            "name": "Felsspalt",
+            "title": "Felsspalt",
+            "kind": "facility",
+            "category": "Tal der Treks",
+            "description": "Weiße Wege durchziehen Wiesen mit roten Blüten. Obstbäume wachsen am Bach. Wer beim Würfeln alle Lebenspunkte verliert, zieht ins Dorf der Toten. Seine Bewohner leben dort in Lehmhütten.",
+            "note": "Die Bewohner des Dorfs der Toten tragen schwarze Masken und Roben. Die übrigen Spieler dürfen sie weder sehen noch hören.",
+            "url": "https://de.maddraxikon.com/index.php?title=Dorf_der_Toten&oldid=121136"
+        },
+        "dorf-der-toten": {
+            "name": "Dorf der Toten",
+            "title": "Dorf der Toten",
+            "kind": "town",
+            "category": "Talplan",
+            "description": "Die Feds leben in Holzhütten mit Gärten. Die Klings feiern in einer Grotte. Die weißen Reihen der Roms stehen den bunten Gassen der Andors gegenüber. Die Vulks sind in den Feds aufgegangen.",
+            "note": "Hinter dem Waldstück steht die Hütte des Masters. Die jeweiligen Lager und Gebäude sind im Tal angenähert.",
+            "url": "https://de.maddraxikon.com/index.php?title=Quadrant&oldid=125064"
+        },
+        "talplan-dorf-der-feds": {
+            "name": "Dorf der Feds",
+            "title": "Dorf der Feds",
+            "kind": "other",
+            "category": "MX 44",
+            "description": "Ratsgebäude, Platz und Holzarena.",
+            "note": "Die Feds leben in Holzhütten mit Gärten. Die Klings feiern in einer Grotte. Die weißen Reihen der Roms stehen den bunten Gassen der Andors gegenüber. Die Vulks sind in den Feds aufgegangen.",
+            "url": "https://de.maddraxikon.com/index.php?title=Quadrant&oldid=125064"
+        },
+        "talplan-andors": {
+            "name": "Andors",
+            "title": "Andors",
+            "kind": "other",
+            "category": "MX 44",
+            "description": "Bunte Planen, enge Gassen.",
+            "note": "Die Feds leben in Holzhütten mit Gärten. Die Klings feiern in einer Grotte. Die weißen Reihen der Roms stehen den bunten Gassen der Andors gegenüber. Die Vulks sind in den Feds aufgegangen.",
+            "url": "https://de.maddraxikon.com/index.php?title=Quadrant&oldid=125064"
+        },
+        "talplan-alte-scheune": {
+            "name": "Alte Scheune",
+            "title": "Alte Scheune",
+            "kind": "other",
+            "category": "MX 44",
+            "description": "Abseits der Lager.",
+            "note": "Die Feds leben in Holzhütten mit Gärten. Die Klings feiern in einer Grotte. Die weißen Reihen der Roms stehen den bunten Gassen der Andors gegenüber. Die Vulks sind in den Feds aufgegangen.",
+            "url": "https://de.maddraxikon.com/index.php?title=Quadrant&oldid=125064"
+        },
+        "talplan-dorf-der-toten": {
+            "name": "Dorf der Toten",
+            "title": "Dorf der Toten",
+            "kind": "other",
+            "category": "MX 44",
+            "description": "Lehmhütten der Ausgeschiedenen.",
+            "note": "Die Feds leben in Holzhütten mit Gärten. Die Klings feiern in einer Grotte. Die weißen Reihen der Roms stehen den bunten Gassen der Andors gegenüber. Die Vulks sind in den Feds aufgegangen.",
+            "url": "https://de.maddraxikon.com/index.php?title=Quadrant&oldid=125064"
+        },
+        "talplan-huette-des-masters": {
+            "name": "Hütte des Masters",
+            "title": "Hütte des Masters",
+            "kind": "other",
+            "category": "MX 44",
+            "description": "Hinter einem Waldstück.",
+            "note": "Die Feds leben in Holzhütten mit Gärten. Die Klings feiern in einer Grotte. Die weißen Reihen der Roms stehen den bunten Gassen der Andors gegenüber. Die Vulks sind in den Feds aufgegangen.",
+            "url": "https://de.maddraxikon.com/index.php?title=Quadrant&oldid=125064"
+        },
+        "talplan-felsspalt": {
+            "name": "Felsspalt",
+            "title": "Felsspalt",
+            "kind": "other",
+            "category": "MX 44",
+            "description": "Einziger Zugang durch den Fels.",
+            "note": "Die Feds leben in Holzhütten mit Gärten. Die Klings feiern in einer Grotte. Die weißen Reihen der Roms stehen den bunten Gassen der Andors gegenüber. Die Vulks sind in den Feds aufgegangen.",
+            "url": "https://de.maddraxikon.com/index.php?title=Quadrant&oldid=125064"
+        },
+        "talplan-roms": {
+            "name": "Roms",
+            "title": "Roms",
+            "kind": "other",
+            "category": "MX 44",
+            "description": "Weiße Zelte in geraden Reihen.",
+            "note": "Die Feds leben in Holzhütten mit Gärten. Die Klings feiern in einer Grotte. Die weißen Reihen der Roms stehen den bunten Gassen der Andors gegenüber. Die Vulks sind in den Feds aufgegangen.",
+            "url": "https://de.maddraxikon.com/index.php?title=Quadrant&oldid=125064"
+        },
+        "talplan-neutraler-bereich": {
+            "name": "Neutraler Bereich",
+            "title": "Neutraler Bereich",
+            "kind": "other",
+            "category": "MX 44",
+            "description": "Sandstreifen vom Spalt zum Hügel.",
+            "note": "Die Feds leben in Holzhütten mit Gärten. Die Klings feiern in einer Grotte. Die weißen Reihen der Roms stehen den bunten Gassen der Andors gegenüber. Die Vulks sind in den Feds aufgegangen.",
+            "url": "https://de.maddraxikon.com/index.php?title=Quadrant&oldid=125064"
+        },
+        "talplan-klings": {
+            "name": "Klings",
+            "title": "Klings",
+            "kind": "other",
+            "category": "MX 44",
+            "description": "Zeltstadt und Festgrotte.",
+            "note": "Die Feds leben in Holzhütten mit Gärten. Die Klings feiern in einer Grotte. Die weißen Reihen der Roms stehen den bunten Gassen der Andors gegenüber. Die Vulks sind in den Feds aufgegangen.",
+            "url": "https://de.maddraxikon.com/index.php?title=Quadrant&oldid=125064"
+        },
+        "schlucht-und-landeplatz": {
+            "name": "Schlucht und Landeplatz",
+            "title": "Schlucht und Landeplatz",
+            "kind": "facility",
+            "category": "Felsenpueblo",
+            "description": "1540 reichten Leitern bis auf den Boden. Als Matt und Aruula am 16. Oktober 2517 vor der Wand landen, müssen sie klettern. Über die Dächer erreichen sie die Gemeinschaftshöhle. Oberhalb liegen die Hochgräber.",
+            "note": "Die Gemeinschaftshöhle ist mit Symbolen und Malereien geschmückt. Unterhalb des Pueblos liegt der Versammlungsort der Ältesten.",
+            "url": "https://de.maddraxikon.com/index.php?title=Sipapu&oldid=125062"
+        },
+        "wagenburg-der-encantos": {
+            "name": "Wagenburg der Encantos",
+            "title": "Wagenburg der Encantos",
+            "kind": "old",
+            "category": "Früheres Lager",
+            "description": "In einer grasbewachsenen Senke nordöstlich des VLA stellen die Encantos ihre Wagen im Kreis auf. Sie verehren die Schüsseln als Schalen der Götter. Nach dem Mondtransfer zieht der Treck weiter.",
+            "note": "Die Schüsseln gelten den Encantos als Ausgangspunkt für den Weg ins Totenreich über die Calzada del Hueso.",
+            "url": "https://de.maddraxikon.com/index.php?title=Very_Large_Array&oldid=125056"
+        },
+        "mondsprung-baracken": {
+            "name": "Baracken",
+            "title": "Baracken",
+            "kind": "old",
+            "category": "MX 499 und 500",
+            "description": "Wohncontainer am befestigten Weg.",
+            "note": "Die beiden Schüsseln verstärken den Wurmloch-Generator. Mit PROTOs Seilwinde, Seilen und Biisons stützen Matt und die Encantos den kippenden Reflektor bis zum Transfer. Das Tor nach Cancriss schließt sich.",
+            "url": "https://de.maddraxikon.com/index.php?title=Projekt_Mondsprung&oldid=78015"
+        },
+        "mondsprung-erster-reflektor": {
+            "name": "Erster Reflektor",
+            "title": "Erster Reflektor",
+            "kind": "old",
+            "category": "MX 499 und 500",
+            "description": "Für den Transfer neu ausgerichtet.",
+            "note": "Die beiden Schüsseln verstärken den Wurmloch-Generator. Mit PROTOs Seilwinde, Seilen und Biisons stützen Matt und die Encantos den kippenden Reflektor bis zum Transfer. Das Tor nach Cancriss schließt sich.",
+            "url": "https://de.maddraxikon.com/index.php?title=Projekt_Mondsprung&oldid=78015"
+        },
+        "mondsprung-proto": {
+            "name": "PROTO",
+            "title": "PROTO",
+            "kind": "old",
+            "category": "MX 499 und 500",
+            "description": "Seilwinde als Sicherung.",
+            "note": "Die beiden Schüsseln verstärken den Wurmloch-Generator. Mit PROTOs Seilwinde, Seilen und Biisons stützen Matt und die Encantos den kippenden Reflektor bis zum Transfer. Das Tor nach Cancriss schließt sich.",
+            "url": "https://de.maddraxikon.com/index.php?title=Projekt_Mondsprung&oldid=78015"
+        },
+        "mondsprung-wagenburg": {
+            "name": "Wagenburg",
+            "title": "Wagenburg",
+            "kind": "old",
+            "category": "MX 499 und 500",
+            "description": "Encantos nordöstlich der Anlage.",
+            "note": "Die beiden Schüsseln verstärken den Wurmloch-Generator. Mit PROTOs Seilwinde, Seilen und Biisons stützen Matt und die Encantos den kippenden Reflektor bis zum Transfer. Das Tor nach Cancriss schließt sich.",
+            "url": "https://de.maddraxikon.com/index.php?title=Projekt_Mondsprung&oldid=78015"
+        },
+        "mondsprung-wurmloch-generator": {
+            "name": "Wurmloch-Generator",
+            "title": "Wurmloch-Generator",
+            "kind": "old",
+            "category": "MX 499 und 500",
+            "description": "Beide Schüsseln zugeschaltet.",
+            "note": "Die beiden Schüsseln verstärken den Wurmloch-Generator. Mit PROTOs Seilwinde, Seilen und Biisons stützen Matt und die Encantos den kippenden Reflektor bis zum Transfer. Das Tor nach Cancriss schließt sich.",
+            "url": "https://de.maddraxikon.com/index.php?title=Projekt_Mondsprung&oldid=78015"
+        },
+        "mondsprung-zweiter-reflektor": {
+            "name": "Zweiter Reflektor",
+            "title": "Zweiter Reflektor",
+            "kind": "old",
+            "category": "MX 499 und 500",
+            "description": "Nach dem Transfer eingestürzt.",
+            "note": "Die beiden Schüsseln verstärken den Wurmloch-Generator. Mit PROTOs Seilwinde, Seilen und Biisons stützen Matt und die Encantos den kippenden Reflektor bis zum Transfer. Das Tor nach Cancriss schließt sich.",
+            "url": "https://de.maddraxikon.com/index.php?title=Projekt_Mondsprung&oldid=78015"
+        },
+        "mondsprung-biisons-und-seile": {
+            "name": "Biisons und Seile",
+            "title": "Biisons und Seile",
+            "kind": "old",
+            "category": "MX 499 und 500",
+            "description": "Die Encantos helfen beim Stützen.",
+            "note": "Die beiden Schüsseln verstärken den Wurmloch-Generator. Mit PROTOs Seilwinde, Seilen und Biisons stützen Matt und die Encantos den kippenden Reflektor bis zum Transfer. Das Tor nach Cancriss schließt sich.",
+            "url": "https://de.maddraxikon.com/index.php?title=Projekt_Mondsprung&oldid=78015"
+        },
+        "apache-point": {
+            "name": "Apache Point",
+            "title": "Apache Point",
+            "kind": "old",
+            "category": "Rückblick",
+            "description": "Die Universitätsstadt liegt am Rio Grande. Von hier bricht Jaydon Smythe 1969 mit seiner Expedition zum Iskatán auf. Auch die geschlossene Psychiatrie gehört zu den historischen Schauplätzen der Stadt.",
+            "note": "Die Expedition untersucht das Pueblo. Während einer Schießerei kommt Jacob Smythe zur Welt.",
+            "url": "https://de.maddraxikon.com/index.php?title=Las_Cruces&oldid=125067"
+        },
+        "las-cruces": {
+            "name": "Las Cruces",
+            "title": "Las Cruces",
+            "kind": "old",
+            "category": "Rückblick",
+            "description": "Silver City ist der westliche Bezugspunkt für den Iskatán. Am 16. Juli 1969 berichtet die Silver City Daily Press von der Schießerei in den Bergen und der Geburt von Jacob Smythe.",
+            "note": "Die Meldung stellt einen zeitlichen Bezug zur Expedition von Jaydon Smythe her.",
+            "url": "https://de.maddraxikon.com/index.php?title=Silver_City&oldid=125066"
+        },
+        "silver-city": {
+            "name": "Silver City",
+            "title": "Silver City",
+            "kind": "old",
+            "category": "Testgelände",
+            "description": "Auf den White Sands Proving Grounds finden 1945 Atomtests statt. Der historische Ausschnitt zeigt den Ort des Trinity-Tests als Bezugspunkt in dem weitläufigen Testgelände.",
+            "note": "Der Punkt steht für einen historischen Schauplatz innerhalb der White Sands Proving Grounds.",
+            "url": "https://de.maddraxikon.com/index.php?title=1945&oldid=125352"
+        },
+        "white-sands": {
+            "name": "White Sands",
+            "title": "White Sands",
+            "kind": "old",
+            "category": "Gebietsgrenze",
+            "description": "Südlich der Grenze liegt Elpaaso. Die Stadt bleibt bei Texx. Schalte den Kartennebel ein, um den Rand der Freigabe für New Mexico zu prüfen. Der Rio Grande setzt sich über die Grenze hinweg fort.",
+            "note": "Die Lage von Elpaaso jenseits der Grenze ist im benachbarten Bundesstaat belegt.",
+            "url": "https://de.maddraxikon.com/index.php?title=Elpaaso&oldid=125036"
+        },
+        "stadtplan-windraeder": {
+            "name": "Windräder",
+            "title": "Windräder",
+            "kind": "other",
+            "category": "MX 473 und 502",
+            "description": "Brüchige Stromleitungen.",
+            "note": "Im Roswell Museum fand Hordelab einen Defibrillator. Am Stadtrand machte er später als Grey aus der Attrappe ein Fluggerät. Ein Leuchten versetzte ihn beim Flug in die New-Mexico-Welt des Jahres 1947.",
+            "url": "https://de.maddraxikon.com/index.php?title=Last_Remember&oldid=125054"
+        },
+        "stadtplan-soloshack": {
+            "name": "Soloshack",
+            "title": "Soloshack",
+            "kind": "other",
+            "category": "MX 473 und 502",
+            "description": "Hokes Anbau neben der Kirche.",
+            "note": "Im Roswell Museum fand Hordelab einen Defibrillator. Am Stadtrand machte er später als Grey aus der Attrappe ein Fluggerät. Ein Leuchten versetzte ihn beim Flug in die New-Mexico-Welt des Jahres 1947.",
+            "url": "https://de.maddraxikon.com/index.php?title=Last_Remember&oldid=125054"
+        },
+        "stadtplan-haus-des-buergermeisters": {
+            "name": "Haus des Bürgermeisters",
+            "title": "Haus des Bürgermeisters",
+            "kind": "other",
+            "category": "MX 473 und 502",
+            "description": "Meldung ausgelöster Fallen.",
+            "note": "Im Roswell Museum fand Hordelab einen Defibrillator. Am Stadtrand machte er später als Grey aus der Attrappe ein Fluggerät. Ein Leuchten versetzte ihn beim Flug in die New-Mexico-Welt des Jahres 1947.",
+            "url": "https://de.maddraxikon.com/index.php?title=Last_Remember&oldid=125054"
+        },
+        "stadtplan-trap-belt": {
+            "name": "Trap Belt",
+            "title": "Trap Belt",
+            "kind": "other",
+            "category": "MX 473 und 502",
+            "description": "Fallenring um den Stadtkern.",
+            "note": "Im Roswell Museum fand Hordelab einen Defibrillator. Am Stadtrand machte er später als Grey aus der Attrappe ein Fluggerät. Ein Leuchten versetzte ihn beim Flug in die New-Mexico-Welt des Jahres 1947.",
+            "url": "https://de.maddraxikon.com/index.php?title=Last_Remember&oldid=125054"
+        },
+        "stadtplan-erloeserkirche": {
+            "name": "Erlöserkirche",
+            "title": "Erlöserkirche",
+            "kind": "other",
+            "category": "MX 473 und 502",
+            "description": "Filmvorführungen am Sonntag.",
+            "note": "Im Roswell Museum fand Hordelab einen Defibrillator. Am Stadtrand machte er später als Grey aus der Attrappe ein Fluggerät. Ein Leuchten versetzte ihn beim Flug in die New-Mexico-Welt des Jahres 1947.",
+            "url": "https://de.maddraxikon.com/index.php?title=Last_Remember&oldid=125054"
+        },
+        "stadtplan-roswell-museum": {
+            "name": "Roswell Museum",
+            "title": "Roswell Museum",
+            "kind": "other",
+            "category": "MX 473 und 502",
+            "description": "Modell und Defibrillator.",
+            "note": "Im Roswell Museum fand Hordelab einen Defibrillator. Am Stadtrand machte er später als Grey aus der Attrappe ein Fluggerät. Ein Leuchten versetzte ihn beim Flug in die New-Mexico-Welt des Jahres 1947.",
+            "url": "https://de.maddraxikon.com/index.php?title=Last_Remember&oldid=125054"
+        },
+        "stadtplan-ufo-caf": {
+            "name": "UFO-Café",
+            "title": "UFO-Café",
+            "kind": "other",
+            "category": "MX 473 und 502",
+            "description": "Der Kran trägt keine Scheibe mehr.",
+            "note": "Im Roswell Museum fand Hordelab einen Defibrillator. Am Stadtrand machte er später als Grey aus der Attrappe ein Fluggerät. Ein Leuchten versetzte ihn beim Flug in die New-Mexico-Welt des Jahres 1947.",
+            "url": "https://de.maddraxikon.com/index.php?title=Last_Remember&oldid=125054"
+        },
+        "corona": {
+            "name": "Corona",
+            "title": "Corona",
+            "kind": "facility",
+            "category": "New-Mexico-Welt",
+            "description": "Zwischen Corona und Roswell liegt eine Schaffarm mit Schutzkeller. Ihr Weideland erstreckt sich nach Osten. Der Luftwaffenstützpunkt bei Roswell ist von der Ranch aus gut siebzig Meilen entfernt.",
+            "note": "Die Lage der Farm ist aus der Entfernungsangabe im Roman und der Richtung von Corona nach Roswell abgeleitet.",
+            "url": "https://de.maddraxikon.com/index.php?title=New-Mexico-Welt&oldid=125055"
+        },
+        "foster-ranch": {
+            "name": "Foster-Ranch",
+            "title": "Foster-Ranch",
+            "kind": "facility",
+            "category": "New-Mexico-Welt",
+            "description": "Auf dem Stützpunkt ist das einzige mobile Atomwaffengeschwader dieser Parallelwelt stationiert. Die Grenzen des Areals, das mit Matts Welt ausgetauscht wurde, sind unbekannt.",
+            "note": "Der Stützpunkt gehört zu den Schauplätzen der New-Mexico-Welt des Jahres 1947.",
+            "url": "https://de.maddraxikon.com/index.php?title=New-Mexico-Welt&oldid=125055"
+        },
+        "luftwaffenstuetzpunkt": {
+            "name": "Luftwaffenstützpunkt",
+            "title": "Luftwaffenstützpunkt",
+            "kind": "facility",
+            "category": "Ortsplan",
+            "description": "Im Roswell Museum fand Hordelab einen Defibrillator. Am Stadtrand machte er später als Grey aus der Attrappe ein Fluggerät. Ein Leuchten versetzte ihn beim Flug in die New-Mexico-Welt des Jahres 1947.",
+            "note": "Das Museum ist eine Ruine mit Objekten aus der Zeit vor dem Einschlag. Mit dem Defibrillator konnte Hordelab Josh Strong retten.",
+            "url": "https://de.maddraxikon.com/index.php?title=Last_Remember&oldid=125054"
+        }
+    }
+}

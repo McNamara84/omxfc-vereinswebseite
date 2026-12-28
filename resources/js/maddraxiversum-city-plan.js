@@ -4,11 +4,12 @@ import '../css/maddraxiversum-armystan.css';
 import '../css/maddraxiversum-tennessee.css';
 import '../css/maddraxiversum-north-carolina.css';
 import '../css/maddraxiversum-texx.css';
+import '../css/maddraxiversum-new-mexico.css';
 
 const kinds = {
     town: 'Stadtviertel', other: 'Schauplatz', ruin: 'Ruine', old: 'Früherer Ort',
     park: 'Landschaft', gate: 'Stadtmauer', port: 'Gewässer und Häfen', post: 'Hydritenstation',
-    bunker: 'Bunker', damage: 'Brückenschaden',
+    bunker: 'Bunker', facility: 'Anlage', damage: 'Brückenschaden',
 };
 const symbols = {
     town: 'city', other: 'workshop', old: 'history', ruin: 'ruin', damage: 'ruin',
@@ -46,6 +47,11 @@ function landmark(point, site, lines) {
     const label = document.createElement('span');
     label.className = 'city-plan-label';
     label.textContent = point.label ?? site.name;
+    if (point.subtitle) {
+        const subtitle = document.createElement('small');
+        subtitle.textContent = point.subtitle;
+        label.append(subtitle);
+    }
     if (point.number) label.dataset.number = point.number;
     label.style.left = 'calc(50% + ' + (labelX - x) / 11.52 + 'cqw)';
     label.style.top = 'calc(50% + ' + (labelY - y) / 11.52 + 'cqw)';
@@ -231,6 +237,8 @@ export function mountCityPlan(dialog, labelsToggle, fogToggle, signal) {
         }, { signal });
     }
     scroll.addEventListener('click', event => {
+        const target = event.target.closest('button[data-section]');
+        if (target) return navigate(target.dataset.section);
         if (event.target.closest('[data-plan-reset]')) return select();
         const button = event.target.closest('button[data-site]');
         if (button) select(sections[current].points.find(p => p.site === button.dataset.site), button);

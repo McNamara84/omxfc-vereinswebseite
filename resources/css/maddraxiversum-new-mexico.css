@@ -1,0 +1,173 @@
+.city-plan[data-atlas="new-mexico"] .city-plan-map button:not(.plan-marker) .city-plan-label {
+    height: 6.68cqw;
+    padding: .8cqw 1.4cqw;
+    align-content: center;
+    justify-items: start;
+    border: 0;
+    font: 700 1.73cqw/1.26 'Source Serif 4', Georgia, serif;
+}
+.city-plan[data-atlas="new-mexico"] .city-plan-label small {
+    position: static;
+    background: none;
+    color: #b7e3ea;
+    padding: 0;
+    font: 600 1.28cqw/1.6 'Figtree', sans-serif;
+}
+.city-plan[data-atlas="new-mexico"] button:is(:hover, :focus-visible, [aria-pressed=true]) .city-plan-label small {
+    color: inherit;
+}
+.nm-profile { color: var(--paper); background: var(--ink); container-type: inline-size; }
+.nm-title { display: grid; align-content: center; min-height: 12.15cqw; padding: 2cqw 3.5cqw; }
+.nm-title p { grid-column: 1 / -1; color: var(--gold); font: 500 1.31cqw/1.6 'IBM Plex Mono', monospace; text-transform: uppercase; }
+.nm-title h3 { font: 700 3.72cqw/1.45 'Source Serif 4', Georgia, serif; }
+.nm-title span { grid-area: 2 / 2; align-self: center; text-align: right; color: #b7e3ea; font-size: 1.48cqw; }
+.nm-profile ol, .nm-profile ul { margin: 0; padding: 0; list-style: none; }
+.nm-level {
+    display: grid;
+    grid-template-columns: 25.87% 1fr;
+    min-height: 12.59cqw;
+    border-bottom: 1px solid var(--ink);
+    background-color: var(--band);
+}
+.nm-level h4 {
+    display: flex;
+    align-items: center;
+    gap: 1.85cqw;
+    padding: 0 1.3cqw 0 2.26cqw;
+    font: 700 1.97cqw/1.2 'Source Serif 4', Georgia, serif;
+    background: linear-gradient(var(--tint), var(--tint)) 4.25cqw center / .25cqw 100% no-repeat, #071d2a80;
+}
+.nm-level:first-child h4 { background-size: .25cqw 50%; background-position-y: bottom; }
+.nm-level:last-child h4 { background-size: .25cqw 50%; background-position-y: top; }
+.nm-level h4 span {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 4.17cqw;
+    aspect-ratio: 1;
+    color: var(--tint);
+    font: 500 1.64cqw 'IBM Plex Mono', monospace;
+    background: var(--ring) center / contain no-repeat;
+}
+.nm-level ul {
+    display: grid;
+    grid-template-columns: 34.8% 32.4% 1fr;
+    position: relative;
+    background: var(--branch) left 6.16cqw / .79cqw .18cqw no-repeat,
+        var(--line) .78cqw 2.52cqw / 52.95cqw .18cqw no-repeat;
+}
+.nm-level ul::before {
+    content: "";
+    position: absolute;
+    top: 2.6cqw;
+    left: .78cqw;
+    width: 3.65cqw;
+    height: .18cqw;
+    transform-origin: left center;
+    rotate: 90deg;
+    background: var(--stem) center / contain no-repeat;
+}
+.nm-level ul li { padding: 1.98cqw 0 1cqw 2.12cqw; }
+.nm-level ul :is(span, button) {
+    display: block;
+    font: 700 1.7cqw/1.3 'Source Serif 4', Georgia, serif;
+    padding: 2.53cqw .25cqw .4cqw 0;
+    background: var(--dot) left top / 1.22cqw no-repeat;
+    white-space: normal;
+    text-align: left;
+}
+.nm-level button { text-align: left; }
+.nm-level ul button { color: var(--gold); background-image: var(--link); }
+.nm-level button:hover { text-decoration: underline; }
+.nm-level small { display: block; margin-top: .8cqw; color: #d8e9e8; font: 500 1.4cqw/1.25 'Figtree', sans-serif; }
+.nm-legend { padding: 2.25cqw 3.5cqw; color: #b7e3ea; font-size: 1.56cqw; }
+@container (width < 790px) {
+    .nm-title { display: block; padding: 18px; }
+    .nm-title p, .nm-title span { font-size: 14px; }
+    .nm-title h3 { font-size: 25px; }
+    .nm-level { display: block; }
+    .nm-level h4 { font-size: 20px; padding: 12px; background-image: none; }
+    .nm-level h4 span { width: 34px; font-size: 15px; }
+    .nm-level ul { display: block; background: none; }
+    .nm-level ul::before { display: none; }
+    .nm-level ul li { padding: 4px 16px; }
+    .nm-level ul :is(span, button) { padding: 5px 0 5px 22px; background-size: 12px; background-position: left 10px; font-size: 17px; }
+    .nm-level small { font-size: 15px; margin-top: 3px; }
+    .nm-legend { font-size: 16px; padding: 16px; }
+}
+.nm-eden .nm-level:nth-child(1) {
+    --band: #103e41;
+    --tint: #97e1b1;
+    --ring: url('../images/maddraxiversum/new-mexico/eden-1-ring.svg');
+    --branch: url('../images/maddraxiversum/new-mexico/eden-1-ast.svg');
+    --stem: url('../images/maddraxiversum/new-mexico/eden-1-steg.svg');
+    --line: url('../images/maddraxiversum/new-mexico/eden-1-linie.svg');
+    --dot: url('../images/maddraxiversum/new-mexico/eden-1-punkt.svg');
+    --link: url('../images/maddraxiversum/new-mexico/eden-1-link.svg');
+}
+.nm-eden .nm-level:nth-child(2) {
+    --band: #453435;
+    --tint: #ffb084;
+    --ring: url('../images/maddraxiversum/new-mexico/eden-2-ring.svg');
+    --branch: url('../images/maddraxiversum/new-mexico/eden-2-ast.svg');
+    --stem: url('../images/maddraxiversum/new-mexico/eden-2-steg.svg');
+    --line: url('../images/maddraxiversum/new-mexico/eden-2-linie.svg');
+    --dot: url('../images/maddraxiversum/new-mexico/eden-2-punkt.svg');
+    --link: url('../images/maddraxiversum/new-mexico/eden-2-link.svg');
+}
+.nm-eden .nm-level:nth-child(3) {
+    --band: #19334d;
+    --tint: #9bcdea;
+    --ring: url('../images/maddraxiversum/new-mexico/eden-3-ring.svg');
+    --branch: url('../images/maddraxiversum/new-mexico/eden-3-ast.svg');
+    --stem: url('../images/maddraxiversum/new-mexico/eden-3-steg.svg');
+    --line: url('../images/maddraxiversum/new-mexico/eden-3-linie.svg');
+    --dot: url('../images/maddraxiversum/new-mexico/eden-3-punkt.svg');
+    --link: url('../images/maddraxiversum/new-mexico/eden-3-link.svg');
+}
+.nm-eden .nm-level:nth-child(4) {
+    --band: #2b3238;
+    --tint: #f2dcb7;
+    --ring: url('../images/maddraxiversum/new-mexico/eden-4-ring.svg');
+    --branch: url('../images/maddraxiversum/new-mexico/eden-4-ast.svg');
+    --stem: url('../images/maddraxiversum/new-mexico/eden-4-steg.svg');
+    --line: url('../images/maddraxiversum/new-mexico/eden-4-linie.svg');
+    --dot: url('../images/maddraxiversum/new-mexico/eden-4-punkt.svg');
+    --link: url('../images/maddraxiversum/new-mexico/eden-4-link.svg');
+}
+.nm-sipapu .nm-level:nth-child(1) {
+    --band: #503f31;
+    --tint: #d6b38f;
+    --ring: url('../images/maddraxiversum/new-mexico/sipapu-1-ring.svg');
+    --branch: url('../images/maddraxiversum/new-mexico/sipapu-1-ast.svg');
+    --stem: url('../images/maddraxiversum/new-mexico/sipapu-1-steg.svg');
+    --line: url('../images/maddraxiversum/new-mexico/sipapu-1-linie.svg');
+    --dot: url('../images/maddraxiversum/new-mexico/sipapu-1-punkt.svg');
+}
+.nm-sipapu .nm-level:nth-child(2) {
+    --band: #42332f;
+    --tint: #f5c98f;
+    --ring: url('../images/maddraxiversum/new-mexico/sipapu-2-ring.svg');
+    --branch: url('../images/maddraxiversum/new-mexico/sipapu-2-ast.svg');
+    --stem: url('../images/maddraxiversum/new-mexico/sipapu-2-steg.svg');
+    --line: url('../images/maddraxiversum/new-mexico/sipapu-2-linie.svg');
+    --dot: url('../images/maddraxiversum/new-mexico/sipapu-2-punkt.svg');
+}
+.nm-sipapu .nm-level:nth-child(3) {
+    --band: #382a2c;
+    --tint: #f3d0c3;
+    --ring: url('../images/maddraxiversum/new-mexico/sipapu-3-ring.svg');
+    --branch: url('../images/maddraxiversum/new-mexico/sipapu-3-ast.svg');
+    --stem: url('../images/maddraxiversum/new-mexico/sipapu-3-steg.svg');
+    --line: url('../images/maddraxiversum/new-mexico/sipapu-3-linie.svg');
+    --dot: url('../images/maddraxiversum/new-mexico/sipapu-3-punkt.svg');
+}
+.nm-sipapu .nm-level:nth-child(4) {
+    --band: #2a2425;
+    --tint: #ff9b79;
+    --ring: url('../images/maddraxiversum/new-mexico/sipapu-4-ring.svg');
+    --branch: url('../images/maddraxiversum/new-mexico/sipapu-4-ast.svg');
+    --stem: url('../images/maddraxiversum/new-mexico/sipapu-4-steg.svg');
+    --line: url('../images/maddraxiversum/new-mexico/sipapu-4-linie.svg');
+    --dot: url('../images/maddraxiversum/new-mexico/sipapu-4-punkt.svg');
+}

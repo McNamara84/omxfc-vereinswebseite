@@ -10,6 +10,7 @@ import northCarolina from '../../resources/maps/maddraxiversum/north-carolina.js
 import southCarolina from '../../resources/maps/maddraxiversum/south-carolina.json';
 import texx from '../../resources/maps/maddraxiversum/texx.json';
 import texxPlans from '../../resources/views/maddraxiversum/texx-plans.blade.php?raw';
+import newMexico from '../../resources/maps/maddraxiversum/new-mexico.json';
 import arkansas from '../../resources/maps/maddraxiversum/arkansas.json';
 import arkansasPlans from '../../resources/views/maddraxiversum/arkansas-plans.blade.php?raw';
 import georgia from '../../resources/maps/maddraxiversum/georgia.json';
@@ -860,7 +861,7 @@ function openCityPlan(name = 'Waashton', admin = true, fog = true) {
     const dialog = find('[data-city-plan]');
     const atlas = places.find(p => p.name === name).planAtlas ?? 'waashton';
     dialog.dataset.atlas = atlas;
-    const catalogue = { maryland, waashton, floydaa, virginia, tennessee, 'north-carolina': northCarolina, 'south-carolina': southCarolina, georgia, texx, arkansas }[atlas];
+    const catalogue = { maryland, waashton, floydaa, virginia, tennessee, 'north-carolina': northCarolina, 'south-carolina': southCarolina, georgia, texx, arkansas, 'new-mexico': newMexico }[atlas];
     if (atlas === 'arkansas') dialog.querySelector('[data-plan-lines]').insertAdjacentHTML('beforebegin', arkansasPlans);
     if (atlas === 'texx') dialog.querySelector('[data-plan-lines]').insertAdjacentHTML('beforebegin', texxPlans);
     if (atlas === 'georgia') dialog.querySelector('[data-plan-lines]').insertAdjacentHTML('beforebegin', georgiaPlans);
@@ -871,10 +872,19 @@ function openCityPlan(name = 'Waashton', admin = true, fog = true) {
         profile.dataset.planProfile = '';
         if (atlas === 'virginia') profile.innerHTML = '<img data-plan-surface="armystan" alt="">';
         for (const [id, section] of profiles) {
-            const sheet = section.drawing ? document.createElement('section') : profile;
-            if (section.drawing) {
+            const sheet = section.drawing || section.diagram ? document.createElement('section') : profile;
+            if (section.drawing || section.diagram) {
                 sheet.dataset.planDiagram = id;
-                if (section.drawing.hint) sheet.innerHTML = '<button data-plan-reset></button><p data-plan-caption></p>';
+                for (const row of section.diagram?.rows ?? []) {
+                    for (const item of [row, ...row.cells]) {
+                        if (!item.section) continue;
+                        const button = document.createElement('button');
+                        button.dataset.section = item.section;
+                        button.textContent = item.title ?? item.name;
+                        sheet.append(button);
+                    }
+                }
+                if (section.drawing?.hint) sheet.innerHTML = '<button data-plan-reset></button><p data-plan-caption></p>';
                 profile.append(sheet);
             }
             for (const point of section.points) {
@@ -908,6 +918,39 @@ function openCityPlan(name = 'Waashton', admin = true, fog = true) {
     expect(dialog.showModal).toHaveBeenCalledOnce();
     return dialog;
 }
+
+it('navigates from the single Eden entrance to the chambers and back to the surface', () => {
+    const dialog = openCityPlan('Zugang zum Zweiten Eden', false);
+    const select = selector => dialog.querySelector(selector);
+    const current = () => select('[data-plan-diagram]:not([hidden])')?.dataset.planDiagram;
+    expect(current()).toBe('tiefenplan');
+    expect(select('.city-plan-map').hidden).toBe(true);
+    expect(select('.city-plan-map img').hasAttribute('src')).toBe(false);
+    select('[data-plan-diagram="tiefenplan"] button[data-section="deposito"]').click();
+    expect(current()).toBe('deposito');
+    expect(document.activeElement.dataset.section).toBe('deposito');
+    for (const id of ['tiefe', 'vergessen', 'tiefengrund']) {
+        select('[data-plan-next]').click();
+        expect(current()).toBe(id);
+    }
+    select('[data-plan-next]').click();
+    expect(current()).toBeUndefined();
+    expect(select('[data-plan-profile]').hidden).toBe(true);
+    expect(select('.city-plan-map').hidden).toBe(false);
+    expect(select('.city-plan-map img').getAttribute('src')).toContain('/ittalya/new-mexico/eingang');
+    expect(select('[data-plan-points]').textContent).not.toContain('Déposito');
+});
+
+it('shows the local details in Los Ranchos with the common map labels', () => {
+    const dialog = openCityPlan('Los Ranchos');
+    expect(dialog.querySelector('.city-plan-label small').textContent).toBe('Panzerflak am Scheitel');
+    dialog.querySelector('[data-site="hafenplan-hafen-und-jail"]').click();
+    expect(dialog.querySelector('[data-plan-title]').textContent).toContain('Hafen und Jail');
+    dialog.querySelector('[data-plan-labels]').click();
+    expect(dialog.classList.contains('city-plan-unlabelled')).toBe(true);
+    dialog.querySelector('[data-plan-fog]').click();
+    expect(dialog.querySelector('.city-plan-map img').getAttribute('src')).toBe('/karte/welt/new-mexico/hafenplan');
+});
 
 it('links the Arkansas rail crossing, the train and the elevation profile without drawing the paid ride', () => {
     const dialog = openCityPlan('Steinviadukt');
@@ -1113,7 +1156,9 @@ it('navigates the projected Waashton sites and mirrors the map controls in both 
 it.each(places.filter(place => place.cityPlan))('opens the local section for $name without admin controls', place => {
     const dialog = openCityPlan(place.name, false);
     const url = '/karte/ittalya/' + (place.planAtlas ?? 'waashton') + '/' + place.cityPlan + '?review=token';
-    expect(dialog.querySelector('.city-plan-map img').getAttribute('src')).toBe(place.cityPlan === 'seeschnitt' ? null : url);
+    const { profile } = JSON.parse(dialog.dataset.cityPlan).sections[place.cityPlan];
+    expect(dialog.querySelector('.city-plan-map img').getAttribute('src')).toBe(profile ? null : url);
+    expect(dialog.querySelector('.city-plan-map').hidden).toBe(!!profile);
     expect(find('[data-site][aria-pressed="true"]')?.dataset.site).toBe(place.cityPlanSite);
     expect(find('[data-plan-fog]')).toBeNull();
     map.fire('journeyopen');
