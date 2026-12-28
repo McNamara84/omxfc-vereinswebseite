@@ -351,7 +351,7 @@ def main():
     # position of a town differs slightly from the original elevation sample.
     sites = {p["name"]: Point(p["lon"], p["lat"]).buffer(.006, quad_segs=3)
              for p in load(ROOT / "places.json")
-             if p["region"] not in ("sea", "district-of-columbia", "maryland", "floydaa", "virginia", "tennessee", "north-carolina", "south-carolina", "georgia", "texx", "arkansas", "new-mexico", "oklahoma", "arizona")
+             if p["region"] not in ("sea", "district-of-columbia", "maryland", "floydaa", "virginia", "tennessee", "north-carolina", "south-carolina", "georgia", "texx", "arkansas", "new-mexico", "oklahoma", "arizona", "nevada")
              and p["type"] not in ("hydrit", "abandoned", "station", "water")}
     new_york = write_new_york(sites["La’berty"])
     new_jersey = write_new_jersey(new_york)

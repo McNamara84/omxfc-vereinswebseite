@@ -665,3 +665,44 @@ test('Sylvaania opens the three sites around Oorvisto without unlocking the neig
     await expect(plan).toBeHidden();
     await expect(card.locator('[data-place-field="name"]')).toHaveText('Haasrobb Inn');
 });
+
+test('Nevada unlocks for 20 Baxx and connects Las Vegas to the Strip and the historical plans', async ({ page }) => {
+    test.setTimeout(210_000);
+    await page.setViewportSize({ width: 1440, height: 980 });
+    await login(page, fixture('country-admin').email);
+    await visitFogMap(page, 38.585, -116.98, 10);
+    const map = page.locator('#map');
+    const visible = () => map.evaluate(element =>
+        JSON.parse(element.dataset.places).find(place => place.name === 'Las Vegas')?.visibleWithFog
+    );
+    expect(await visible()).toBe(false);
+    await map.getByRole('button', { name: /Nevada .*20 Baxx freischalten/ }).click();
+    const purchase = page.waitForResponse('**/laender/nevada/freischalten');
+    await page.getByRole('button', { name: 'Für 20 Baxx freischalten', exact: true }).click();
+    expect((await purchase).status()).toBe(201);
+    await expect.poll(visible, { timeout: 30_000 }).toBe(true);
+    await ready(page, '[data-maddraxiversum-map]');
+    await visitFogMap(page, 36.175, -115.136389);
+    await expectDetailTiles(page, '738/1605', 12, 60_000);
+    await map.getByRole('button', { name: 'Las Vegas · Stadt', exact: true }).click();
+    await page.getByRole('button', { name: 'Zum Stadtplan von Las Vegas' }).click();
+    const dialog = page.getByRole('dialog', { name: 'Schauplätze von Nevada' });
+    const terrain = dialog.locator('.city-plan-map img');
+    await expect(terrain).toHaveJSProperty('naturalWidth', 1152);
+    await expect(dialog.locator('[data-plan-zoom]')).toContainText('Z12');
+    await dialog.locator('[data-plan-groups] [data-section="spielhaeuser"]').click();
+    await expect(dialog.locator('[data-plan-year]')).toHaveText('2517');
+    await expect(dialog.locator('[data-plan-scale]')).toBeHidden();
+    await dialog.locator('[data-site="seesaws-pallas-vorher"]').press('Enter');
+    await dialog.locator('[data-plan-next]').press('Space');
+    await expect(terrain).toHaveAttribute('src', /nevada\/krater/);
+    await expect(dialog.locator('[data-plan-year]')).toHaveText('2527');
+    await page.setViewportSize({ width: 390, height: 844 });
+    await dialog.locator('[data-plan-groups] [data-section="prison"]').click();
+    await dialog.locator('[data-plan-sections] [data-section="homey"]').click();
+    await expect(dialog.locator('[data-plan-year]')).toHaveText('2011');
+    await expect(terrain).toHaveJSProperty('naturalWidth', 1152);
+    await dialog.getByLabel('Beschriftungen').uncheck();
+    await expect(dialog.locator('.city-plan-label').first()).toBeHidden();
+    await expect(dialog.locator('[data-site="homey-airport"]').first()).toBeVisible();
+});

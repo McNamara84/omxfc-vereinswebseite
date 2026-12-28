@@ -33,9 +33,9 @@ use Symfony\Component\HttpFoundation\Response;
 
 /**
  * @phpstan-type PlanCatalog array{sections: array<string, array{
- *     cycle?: int, diagramImage?: string,
+ *     cycle?: int, diagramImage?: string, mapImage?: string,
  *     origin?: array{int, int}, zoom?: int, scale?: float, ...
- * }>, ...}
+ * }>, sites?: array<string, array{cycle?: int, ...}>, ...}
  */
 class MaddraxiversumController extends Controller
 {
@@ -139,6 +139,8 @@ class MaddraxiversumController extends Controller
                 ? $this->planCatalog('oklahoma', $context['cycles']) : null,
             'arizona' => $fog && ($fog->allows('arizona') || $context['canRevealWorld'])
                 ? $this->planCatalog('arizona', $context['cycles'], $context['canRevealWorld']) : null,
+            'nevada' => $fog && ($fog->allows('nevada') || $context['canRevealWorld'])
+                ? $this->planCatalog('nevada', $context['cycles'], $context['canRevealWorld']) : null,
             'offers' => $offers,
             'cycleOffers' => $context['access']?->cycleOffers() ?? [],
             'searchOffer' => $context['access']?->searchOffer(),
@@ -420,6 +422,11 @@ class MaddraxiversumController extends Controller
         return $this->placePlan($request, $layer, $section, 'arizona', 'arizona');
     }
 
+    public function nevada(Request $request, string $layer, string $section): Response
+    {
+        return $this->placePlan($request, $layer, $section, 'nevada', 'nevada');
+    }
+
     /**
      * @param  list<int>  $cycles
      * @return PlanCatalog
@@ -434,6 +441,13 @@ class MaddraxiversumController extends Controller
                 unset($catalog['sections'][$id]);
             } elseif (! $canRevealWorld && isset($section['worldLabels'])) {
                 unset($catalog['sections'][$id]['worldLabels']);
+            }
+        }
+
+        // Die Ortsblätter werden separat von den Abschnitten an den Browser übergeben.
+        foreach ($catalog['sites'] ?? [] as $id => $site) {
+            if (isset($site['cycle']) && ! in_array($site['cycle'], $cycles, true)) {
+                unset($catalog['sites'][$id]);
             }
         }
 
@@ -457,7 +471,7 @@ class MaddraxiversumController extends Controller
             abort(404);
         }
 
-        $path = "{$directory}/{$section}.webp";
+        $path = $directory.'/'.($plan['mapImage'] ?? $section).'.webp';
         if ($layer === 'welt') {
             return response()->file($path, $headers)->setPrivate();
         }
@@ -753,6 +767,7 @@ class MaddraxiversumController extends Controller
         $tile = $this->overlayBlock($tile, 'arkansas', $z, $x, $y);
         $tile = $this->overlayBlock($tile, 'new-mexico', $z, $x, $y);
         $tile = $this->overlayBlock($tile, 'oklahoma', $z, $x, $y);
+        $tile = $this->overlayBlock($tile, 'nevada', $z, $x, $y);
         $tile = $this->overlayBlock($tile, 'arizona', $z, $x, $y);
 
         return $this->overlayBlock($tile, 'floydaa', $z, $x, $y) ?? abort(404);
