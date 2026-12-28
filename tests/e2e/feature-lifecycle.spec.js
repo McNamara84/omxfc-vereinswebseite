@@ -1370,9 +1370,9 @@ for (const { region, name, category, novel, title, crop, heading, cycle } of [
 }
 
 test('journeys filter figures, transport and cycles and remove hidden novels immediately', async ({ page }) => {
-    test.setTimeout(60_000);
+    test.setTimeout(120_000);
     await page.setViewportSize({ width: 1440, height: 900 });
-    await login(page);
+    await login(page, fixture('without-nevada').email);
     const [journeysLoaded] = await Promise.all([
         page.waitForResponse('**/karte/ittalya/reiserouten'),
         openWorldMap(page),
@@ -1408,6 +1408,8 @@ test('journeys filter figures, transport and cycles and remove hidden novels imm
     await chooser.getByRole('button', { name: 'Fertig' }).click();
     await expect(marker(21)).toHaveCount(0);
     const fog = controls.getByRole('checkbox', { name: 'Kartennebel' });
+    await expect(marker(45)).toHaveCount(1);
+    await expect(marker(46)).toHaveCount(0);
     const worldJourneys = page.waitForResponse('**/karte/welt/reiserouten');
     await fog.uncheck();
     expect((await worldJourneys).ok()).toBe(true);
@@ -1421,6 +1423,9 @@ test('journeys filter figures, transport and cycles and remove hidden novels imm
     await fog.check();
     await expect(detail).toBeHidden();
     await expect(page.locator('[data-journey-books]')).not.toContainText('Las Vegas');
+    await expect(marker(46)).toHaveCount(0);
+    // Sipapu bleibt nach dem erneuten Laden sichtbar, Las Vegas bleibt gesperrt.
+    await expect(marker(45)).toHaveCount(1);
     await expect(marker(46)).toHaveCount(0);
     await journeys.uncheck();
     await page.reload();

@@ -72,7 +72,11 @@ if (in_array($argv[1] ?? '', ['country-admin', 'country-buyer', 'district-admin'
     $user->incrementTeamPoints(in_array($argv[1], ['district-admin', 'search-buyer'], true) ? 150 : 145);
     $rewards = $argv[1] === 'country-buyer' ? [] : [Reward::where('slug', MaddraxiversumAccess::BASE)->sole()];
 } else {
-    $rewards = Reward::where('category', 'Statistiken')->orWhereIn('slug', ['mitgliederkarte', ...MaddraxiversumAccess::slugs()])->get();
+    $slugs = MaddraxiversumAccess::slugs();
+    if (($argv[1] ?? '') === 'without-nevada') {
+        $slugs = array_diff($slugs, [MaddraxiversumAccess::slug('nevada')]);
+    }
+    $rewards = Reward::where('category', 'Statistiken')->orWhereIn('slug', ['mitgliederkarte', ...$slugs])->get();
 }
 foreach ($rewards as $reward) {
     RewardPurchase::create(['user_id' => $user->id, 'reward_id' => $reward->id, 'wallet_team_id' => $team->id, 'cost_baxx' => $reward->cost_baxx, 'purchased_at' => now()]);
