@@ -18,6 +18,16 @@ use Livewire\Livewire;
 use Tests\Support\MaddraxiversumPlacesCache;
 use Tests\TestCase;
 
+const MADDRAXIVERSUM_COUNTRY_PRICES = [
+    ['suizza', 20], ['doyzland', 50], ['beljeq', 10], ['fraace', 20],
+    ['britana', 50], ['sveedi', 25], ['thul-izela', 10], ['new-york', 10],
+    ['new-jersey', 10], ['sylvaania', 10], ['district-of-columbia', 50], ['maryland', 30],
+    ['floydaa', 30], ['virginia', 30], ['tennessee', 20], ['north-carolina', 15],
+    ['south-carolina', 10], ['georgia', 10], ['texx', 10], ['arkansas', 10],
+    ['new-mexico', 30], ['oklahoma', 30], ['arizona', 20], ['nevada', 20],
+    ['calfoonien', 50],
+];
+
 pest()->extend(TestCase::class)->use(MaddraxiversumControllerTestFixtures::class);
 
 beforeEach(function (): void {
@@ -53,7 +63,9 @@ test('the base costs 100 and countries cannot be bought ahead of it', function (
 test('the table and fog charge the same wallet only once in any order', function (): void {
     $user = $this->actingMember('Mitglied', 145);
     $this->actingAs($user);
-    $prices = [100, 20, 50, 10, 20, 50, 25, 10, 10, 10, 10, 50, 30, 30, 30, 20, 15, 10, 10, 10, 10, 30, 30, 20, 20, 10, 10, 10, 50];
+    expect(array_column(MADDRAXIVERSUM_COUNTRY_PRICES, 0))->toBe(array_keys(MaddraxiversumAccess::COUNTRIES));
+    $countryPrices = array_column(MADDRAXIVERSUM_COUNTRY_PRICES, 1);
+    $prices = [100, ...$countryPrices, 10, 10, 10, 50];
     $rewards = Reward::whereIn('slug', MaddraxiversumAccess::slugs())->get()->keyBy('slug');
     expect($rewards)->toHaveCount(count($prices));
     foreach (MaddraxiversumAccess::slugs() as $index => $slug) {
@@ -75,7 +87,7 @@ test('the table and fog charge the same wallet only once in any order', function
         ->assertDontSee('Kalskroona')->assertDontSee('Züri')->assertDontSee('Amerdaam')->assertDontSee('Plymeth');
     expect($initial->headers->get('Cache-Control'))->toContain('private', 'no-store')
         ->and($initial->viewData('places'))->toHaveCount(59)
-        ->and(array_column($initial->viewData('offers'), 'cost'))->toBe(array_slice($prices, 1, count(MaddraxiversumAccess::COUNTRIES)))
+        ->and(array_column($initial->viewData('offers'), 'cost'))->toBe($countryPrices)
         ->and(array_column($initial->viewData('cycleOffers'), 'cost'))->toBe([10, 10, 10]);
     $url = route('maddraxiversum.purchase', 'sveedi');
     $this->postJson($url, ['cost' => 25])->assertCreated()->assertExactJson(['cost' => 25]);
@@ -258,8 +270,4 @@ test('each country can be purchased first from the map at its own price', functi
         ->and($purchase->cost_baxx)->toBe($price)
         ->and($purchase->wallet_team_id)->toBe(Team::membersTeam()->id)
         ->and(app(RewardService::class)->getAvailableBaxx($user))->toBe(0);
-})->with([
-    ['suizza', 20], ['doyzland', 50], ['beljeq', 10],
-    ['fraace', 20], ['britana', 50], ['sveedi', 25], ['thul-izela', 10], ['new-york', 10], ['new-jersey', 10], ['sylvaania', 10],
-    ['district-of-columbia', 50], ['maryland', 30], ['floydaa', 30], ['virginia', 30], ['tennessee', 20], ['north-carolina', 15], ['south-carolina', 10], ['georgia', 10], ['texx', 10], ['arkansas', 10], ['new-mexico', 30], ['oklahoma', 30], ['arizona', 20], ['nevada', 20], ['calfoonien', 50],
-]);
+})->with(MADDRAXIVERSUM_COUNTRY_PRICES);
