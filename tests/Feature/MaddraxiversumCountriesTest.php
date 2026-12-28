@@ -53,7 +53,7 @@ test('the base costs 100 and countries cannot be bought ahead of it', function (
 test('the table and fog charge the same wallet only once in any order', function (): void {
     $user = $this->actingMember('Mitglied', 145);
     $this->actingAs($user);
-    $prices = [100, 20, 50, 10, 20, 50, 25, 10, 10, 10, 10, 50, 30, 30, 30, 20, 15, 10, 10, 10, 10, 30, 30, 10, 10, 10, 50];
+    $prices = [100, 20, 50, 10, 20, 50, 25, 10, 10, 10, 10, 50, 30, 30, 30, 20, 15, 10, 10, 10, 10, 30, 30, 20, 10, 10, 10, 50];
     $rewards = Reward::whereIn('slug', MaddraxiversumAccess::slugs())->get()->keyBy('slug');
     expect($rewards)->toHaveCount(count($prices));
     foreach (MaddraxiversumAccess::slugs() as $index => $slug) {
@@ -241,6 +241,7 @@ test('a migration and seeding preserve old purchases, country prices and manual 
     ['arkansas', '2026_12_27_220000_add_maddraxiversum_arkansas.php'],
     ['new-mexico', '2026_12_28_120000_add_maddraxiversum_new_mexico.php'],
     ['oklahoma', '2026_12_28_160000_add_maddraxiversum_oklahoma.php'],
+    ['arizona', '2026_12_28_180000_add_maddraxiversum_arizona.php'],
 ]);
 
 test('each country can be purchased first from the map at its own price', function (string $country, int $price): void {
@@ -258,5 +259,5 @@ test('each country can be purchased first from the map at its own price', functi
 })->with([
     ['suizza', 20], ['doyzland', 50], ['beljeq', 10],
     ['fraace', 20], ['britana', 50], ['sveedi', 25], ['thul-izela', 10], ['new-york', 10], ['new-jersey', 10], ['sylvaania', 10],
-    ['district-of-columbia', 50], ['maryland', 30], ['floydaa', 30], ['virginia', 30], ['tennessee', 20], ['north-carolina', 15], ['south-carolina', 10], ['georgia', 10], ['texx', 10], ['arkansas', 10], ['new-mexico', 30], ['oklahoma', 30],
+    ['district-of-columbia', 50], ['maryland', 30], ['floydaa', 30], ['virginia', 30], ['tennessee', 20], ['north-carolina', 15], ['south-carolina', 10], ['georgia', 10], ['texx', 10], ['arkansas', 10], ['new-mexico', 30], ['oklahoma', 30], ['arizona', 20],
 ]);

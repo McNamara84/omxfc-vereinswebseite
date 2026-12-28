@@ -116,6 +116,7 @@ export function mountCityPlan(dialog, labelsToggle, fogToggle, signal) {
     function loadImage() {
         error.hidden = true;
         if (mist) mist.checked = fog;
+        dialog.classList.toggle('city-plan-fog', fog);
         const url = fog ? dialog.dataset.imageUrl : dialog.dataset.worldImageUrl;
         if (sections[current].profile) {
             if (surface) surface.src = url.replace('__section__', surface.dataset.planSurface);
@@ -181,9 +182,11 @@ export function mountCityPlan(dialog, labelsToggle, fogToggle, signal) {
                 chapter.setAttribute('aria-current', String(chapter.dataset.section === id));
             }
         }
-        const zoom = 'Z' + (section.zoom ?? 12) + (section.scale > 1 ? '   /   ×' + section.scale : '');
+        const zoom = section.diagramImage ? 'Schema' : 'Z' + (section.zoom ?? 12) + (section.scale > 1 ? '   /   ×' + section.scale : '');
         find('[data-plan-zoom]').textContent = name + '   /   ' + (section.profile ? section.name : zoom);
         const scale = find('[data-plan-scale]');
+        scale.hidden = Boolean(section.diagramImage);
+        dialog.classList.toggle('city-plan-diagram', Boolean(section.diagramImage));
         scale.textContent = section.distance ?? (section.scale === 4 ? '500 m' : '250 m');
         scale.dataset.zoom = section.zoom ?? 12;
         if (section.scaleWidth) scale.style.setProperty('--scale-width', section.scaleWidth / 11.52 + 'cqw');
@@ -213,6 +216,11 @@ export function mountCityPlan(dialog, labelsToggle, fogToggle, signal) {
         if (!section.profile) {
             if (section.annotation) points.append(planNote(section.annotation));
             for (const label of section.labels ?? []) points.append(geographicName(label));
+            for (const label of section.worldLabels ?? []) {
+                const mark = geographicName(label);
+                mark.classList.add('plan-world');
+                points.append(mark);
+            }
             for (const point of section.points) points.append(landmark(point, sites[point.site], lines));
         }
         find('dl').replaceChildren(...section.more.flatMap(({ heading, text }) => {

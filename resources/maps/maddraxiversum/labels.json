@@ -335,6 +335,7 @@
         {"name": "Werchojansker Gebirge", "region": "world", "kind": "range", "lat": 65.55, "lon": 140.36, "width": 282, "size": 17, "spacing": 2.5, "angle": 22}
     ],
     "7": [
+        {"name": "Arizona", "region": "arizona", "kind": "region", "lat": 34.86, "lon": -111.865, "width": 122, "size": 17, "spacing": 1.5, "focus": {"lat": 33.962, "lon": -112.747, "zoom": 12}},
         {"name": "Oklahoma", "region": "oklahoma", "kind": "region", "lat": 35.02, "lon": -98.9, "width": 150, "size": 17, "spacing": 1.5, "focus": {"lat": 35.4688, "lon": -97.516417, "zoom": 12}},
         {"name": "New Mexico", "region": "new-mexico", "kind": "region", "lat": 34.45, "lon": -105.76, "width": 195, "size": 20, "spacing": 1.5, "focus": {"lat": 35.110556, "lon": -106.609722, "zoom": 12}},
         {"name": "Arkansas", "region": "arkansas", "kind": "region", "lat": 34.65, "lon": -92.65, "width": 113, "size": 16, "spacing": 1.5, "focus": {"lat": 35.456892, "lon": -93.907642, "zoom": 12}},
@@ -495,6 +496,9 @@
         {"name": "Finnischer Meerbusen", "kind": "sea", "lat": 59.922, "lon": 26.059, "width": 181, "size": 19}
     ],
     "8": [
+        {"name": "Arizona", "region": "arizona", "kind": "region", "lat": 34.86, "lon": -111.865, "width": 152, "size": 20, "spacing": 1.5, "focus": {"lat": 33.962, "lon": -112.747, "zoom": 12}},
+        {"name": "Graancan", "region": "arizona", "kind": "landscape", "lat": 36.146, "lon": -112.86, "width": 119, "size": 17, "angle": -8, "focus": {"lat": 36.048266, "lon": -111.923904, "zoom": 12}},
+        {"name": "Sonoora-Wüste", "region": "arizona", "kind": "landscape", "lat": 33.71, "lon": -113.112, "width": 146, "size": 16, "angle": -9, "focus": {"lat": 33.887802, "lon": -113.171883, "zoom": 12}},
         {"name": "Oklahoma", "region": "oklahoma", "kind": "region", "lat": 35.015, "lon": -98.15, "width": 171, "size": 20, "spacing": 1.5, "focus": {"lat": 35.4688, "lon": -97.516417, "zoom": 12}},
         {"name": "New Mexico", "region": "new-mexico", "kind": "region", "lat": 34.45, "lon": -105.76, "width": 195, "size": 20, "spacing": 1.5, "focus": {"lat": 35.110556, "lon": -106.609722, "zoom": 12}},
         {"name": "Rio Grande", "region": "new-mexico", "kind": "sea", "lat": 33.702, "lon": -106.98, "width": 110, "size": 17, "focus": {"lat": 35.211, "lon": -106.6049, "zoom": 12}},
@@ -683,6 +687,11 @@
         {"name": "Kuba", "region": "world", "kind": "island", "lat": 21.54319, "lon": -79.65751, "width": 60, "size": 23}
     ],
     "9": [
+        {"name": "Graancan", "region": "arizona", "kind": "landscape", "lat": 36.146, "lon": -112.86, "width": 119, "size": 17, "angle": -8, "focus": {"lat": 36.048266, "lon": -111.923904, "zoom": 12}},
+        {"name": "Sonoora-Wüste", "region": "arizona", "kind": "landscape", "lat": 33.71, "lon": -113.45, "width": 146, "size": 16, "angle": -9, "focus": {"lat": 33.887802, "lon": -113.171883, "zoom": 12}},
+        {"name": "Colorado River", "region": "arizona", "kind": "sea", "lat": 36.114, "lon": -112.25, "width": 131, "size": 17, "angle": 12, "focus": {"lat": 36.048266, "lon": -111.923904, "zoom": 12}},
+        {"name": "Gila River", "region": "arizona", "kind": "sea", "lat": 33.07, "lon": -113.73, "width": 93, "size": 16, "angle": -11, "focus": {"lat": 33.00171, "lon": -113.17778, "zoom": 12}},
+        {"name": "Heiliges Land", "region": "arizona", "kind": "landscape", "lat": 33.225, "lon": -113.47, "width": 143, "size": 16, "focus": {"lat": 33.015573, "lon": -113.128281, "zoom": 12}},
         {"name": "New Mexico", "region": "new-mexico", "kind": "region", "lat": 34.45, "lon": -105.76, "width": 195, "size": 20, "spacing": 1.5, "focus": {"lat": 35.110556, "lon": -106.609722, "zoom": 12}},
         {"name": "Rio Grande", "region": "new-mexico", "kind": "sea", "lat": 35.51, "lon": -106.44, "width": 110, "size": 17, "focus": {"lat": 35.211, "lon": -106.6049, "zoom": 12}},
         {"name": "Ebene von San Augustin", "region": "new-mexico", "kind": "landscape", "lat": 34.154, "lon": -107.63, "width": 209, "size": 16, "focus": {"lat": 34.078611, "lon": -107.618333, "zoom": 12}},
@@ -847,6 +856,11 @@
         {"name": "Männerinsel", "region": "sea", "kind": "island", "lat": 55.127, "lon": 14.95, "width": 138, "size": 23, "scene": {"title": "Die Insel der Lauscher", "body": "Zwischen Doyzland und den Dreizehn Inseln liegt die Männerinsel. Das Meer verschlang Teile von Gudhjem und etwa die Hälfte der Häuser von Rønne.", "source": "MX 656", "url": "https://de.maddraxikon.com/index.php?title=M%C3%A4nnerinsel&oldid=124354"}, "focus": {"lat": 55.102, "lon": 14.703, "zoom": 12}}
     ],
     "10": [
+        {"name": "Graancan", "region": "arizona", "kind": "landscape", "lat": 36.146, "lon": -112.113, "width": 119, "size": 17, "angle": -8, "focus": {"lat": 36.048266, "lon": -111.923904, "zoom": 12}},
+        {"name": "Sonoora-Wüste", "region": "arizona", "kind": "landscape", "lat": 33.71, "lon": -113.45, "width": 146, "size": 16, "angle": -9, "focus": {"lat": 33.887802, "lon": -113.171883, "zoom": 12}},
+        {"name": "Colorado River", "region": "arizona", "kind": "sea", "lat": 36.065, "lon": -111.994, "width": 131, "size": 17, "angle": 12, "focus": {"lat": 36.048266, "lon": -111.923904, "zoom": 12}},
+        {"name": "Gila River", "region": "arizona", "kind": "sea", "lat": 33.02, "lon": -113.73, "width": 93, "size": 16, "angle": -11, "focus": {"lat": 33.00171, "lon": -113.17778, "zoom": 12}},
+        {"name": "Heiliges Land", "region": "arizona", "kind": "landscape", "lat": 33.225, "lon": -113.47, "width": 143, "size": 16, "focus": {"lat": 33.015573, "lon": -113.128281, "zoom": 12}},
         {"name": "Rio Grande", "region": "new-mexico", "kind": "sea", "lat": 35.395, "lon": -106.513, "width": 110, "size": 17, "focus": {"lat": 35.211, "lon": -106.6049, "zoom": 12}},
         {"name": "Ebene von San Augustin", "region": "new-mexico", "kind": "landscape", "lat": 34.154, "lon": -107.63, "width": 209, "size": 16, "focus": {"lat": 34.078611, "lon": -107.618333, "zoom": 12}},
         {"name": "Sandia Mountains", "region": "new-mexico", "kind": "range", "lat": 35.21, "lon": -106.44, "width": 172, "size": 18, "angle": -64, "spacing": 1.15, "focus": {"lat": 35.2108, "lon": -106.4698, "zoom": 12}},
@@ -1017,6 +1031,12 @@
         {"name": "Eisiger Sund", "region": "sveedi", "kind": "sea", "lat": 56.0122401, "lon": 15.7151669, "width": 145, "size": 27}
     ],
     "11": [
+        {"name": "Graancan", "region": "arizona", "kind": "landscape", "lat": 36.146, "lon": -112.113, "width": 119, "size": 17, "angle": -8, "focus": {"lat": 36.048266, "lon": -111.923904, "zoom": 12}},
+        {"name": "Sonoora-Wüste", "region": "arizona", "kind": "landscape", "lat": 33.71, "lon": -113.45, "width": 146, "size": 16, "angle": -9, "focus": {"lat": 33.887802, "lon": -113.171883, "zoom": 12}},
+        {"name": "Colorado River", "region": "arizona", "kind": "sea", "lat": 36.065, "lon": -111.994, "width": 131, "size": 17, "angle": 12, "focus": {"lat": 36.048266, "lon": -111.923904, "zoom": 12}},
+        {"name": "Gila River", "region": "arizona", "kind": "sea", "lat": 33.02, "lon": -113.22, "width": 93, "size": 16, "angle": -11, "focus": {"lat": 33.00171, "lon": -113.17778, "zoom": 12}},
+        {"name": "Heiliges Land", "region": "arizona", "kind": "landscape", "lat": 33.225, "lon": -113.47, "width": 143, "size": 16, "focus": {"lat": 33.015573, "lon": -113.128281, "zoom": 12}},
+        {"name": "Narrenpfad", "region": "arizona", "kind": "landscape", "lat": 33.945, "lon": -112.934, "width": 124, "size": 15, "angle": -10, "focus": {"lat": 33.942, "lon": -112.926, "zoom": 12}},
         {"name": "Rio Grande", "region": "new-mexico", "kind": "sea", "lat": 35.14, "lon": -106.682, "width": 110, "size": 17, "focus": {"lat": 35.211, "lon": -106.6049, "zoom": 12}},
         {"name": "Ebene von San Augustin", "region": "new-mexico", "kind": "landscape", "lat": 34.154, "lon": -107.63, "width": 209, "size": 16, "focus": {"lat": 34.078611, "lon": -107.618333, "zoom": 12}},
         {"name": "Sandia Mountains", "region": "new-mexico", "kind": "range", "lat": 35.21, "lon": -106.44, "width": 172, "size": 18, "angle": -64, "spacing": 1.15, "focus": {"lat": 35.2108, "lon": -106.4698, "zoom": 12}},
@@ -1171,6 +1191,12 @@
         {"name": "Marsh Island", "region": "world", "kind": "island", "lat": 29.58615, "lon": -91.82773, "width": 141, "size": 23}
     ],
     "12": [
+        {"name": "Graancan", "region": "arizona", "kind": "landscape", "lat": 36.146, "lon": -112.113, "width": 119, "size": 17, "angle": -8, "focus": {"lat": 36.048266, "lon": -111.923904, "zoom": 12}},
+        {"name": "Sonoora-Wüste", "region": "arizona", "kind": "landscape", "lat": 33.71, "lon": -113.45, "width": 146, "size": 16, "angle": -9, "focus": {"lat": 33.887802, "lon": -113.171883, "zoom": 12}},
+        {"name": "Colorado River", "region": "arizona", "kind": "sea", "lat": 36.065, "lon": -111.994, "width": 131, "size": 17, "angle": 12, "focus": {"lat": 36.048266, "lon": -111.923904, "zoom": 12}},
+        {"name": "Gila River", "region": "arizona", "kind": "sea", "lat": 33.02, "lon": -113.22, "width": 93, "size": 16, "angle": -11, "focus": {"lat": 33.00171, "lon": -113.17778, "zoom": 12}},
+        {"name": "Heiliges Land", "region": "arizona", "kind": "landscape", "lat": 33.225, "lon": -113.47, "width": 143, "size": 16, "focus": {"lat": 33.015573, "lon": -113.128281, "zoom": 12}},
+        {"name": "Narrenpfad", "region": "arizona", "kind": "landscape", "lat": 33.945, "lon": -112.934, "width": 124, "size": 15, "angle": -10, "focus": {"lat": 33.942, "lon": -112.926, "zoom": 12}},
         {"name": "Rio Grande", "region": "new-mexico", "kind": "sea", "lat": 35.159, "lon": -106.672, "width": 110, "size": 17, "focus": {"lat": 35.211, "lon": -106.6049, "zoom": 12}},
         {"name": "Ebene von San Augustin", "region": "new-mexico", "kind": "landscape", "lat": 34.154, "lon": -107.63, "width": 209, "size": 16, "focus": {"lat": 34.078611, "lon": -107.618333, "zoom": 12}},
         {"name": "Sandia Mountains", "region": "new-mexico", "kind": "range", "lat": 35.21, "lon": -106.44, "width": 172, "size": 18, "angle": -64, "spacing": 1.15, "focus": {"lat": 35.2108, "lon": -106.4698, "zoom": 12}},

@@ -860,6 +860,46 @@ test('South Carolina unlocks both cities and keeps Chaalston at the same point i
     await expect(dialog).toBeHidden();
 });
 
+test('Arizona unlocks for 20 Baxx and links the Graancan to the refuge and the Dam', async ({ page }) => {
+    test.setTimeout(210_000);
+    await page.setViewportSize({ width: 1440, height: 980 });
+    await login(page, fixture('country-admin').email);
+    await visitFogMap(page, 34.286667, -111.656944, 10);
+    const map = page.locator('#map');
+    const visible = () => map.evaluate(element =>
+        JSON.parse(element.dataset.places).find(place => place.name === 'Jourlain')?.visibleWithFog
+    );
+    expect(await visible()).toBe(false);
+    await map.getByRole('button', { name: /Arizona .*20 Baxx freischalten/ }).click();
+    const purchase = page.waitForResponse('**/laender/arizona/freischalten');
+    await page.getByRole('button', { name: 'Für 20 Baxx freischalten', exact: true }).click();
+    expect((await purchase).status()).toBe(201);
+    await expect.poll(visible, { timeout: 30_000 }).toBe(true);
+    await ready(page, '[data-maddraxiversum-map]');
+    await visitFogMap(page, 36.048266, -111.923904);
+    await expectDetailTiles(page, '774/1607', 12, 60_000);
+    await map.getByRole('button', { name: /^Zuflucht der Kinder ·/ }).click();
+    await page.getByRole('button', { name: 'Zum Lageplan der Zuflucht' }).click();
+    const dialog = page.getByRole('dialog', { name: 'Schauplätze von Arizona' });
+    await expect(dialog.locator('.city-plan-map img')).toHaveJSProperty('naturalWidth', 1152);
+    await expect(dialog.locator('[data-plan-scale]')).toBeHidden();
+    await dialog.locator('[data-site="wasserfall"]').click();
+    await expect(dialog.locator('[data-plan-title]')).toHaveText('Wasserfall');
+    await dialog.locator('[data-site="colorado"]').press('Enter');
+    await dialog.locator('[data-plan-next]').press('Space');
+    await expect(dialog.locator('.city-plan-map img')).toHaveAttribute('src', /arizona\/zuflucht/);
+    await expect(dialog.locator('[data-plan-scale]')).toBeVisible();
+    await dialog.locator('[data-plan-groups] [data-section="dam"]').click();
+    await dialog.locator('[data-plan-sections] [data-section="innenplan"]').click();
+    await expect(dialog.locator('[data-plan-year]')).toHaveText('2517');
+    await page.setViewportSize({ width: 390, height: 844 });
+    await dialog.locator('[data-site="halle"]').press('Enter');
+    await expect(dialog.locator('[data-plan-title]')).toHaveText('Halle des Heilens');
+    await dialog.getByLabel('Beschriftungen').uncheck();
+    await expect(dialog.locator('.city-plan-label').first()).toBeHidden();
+    await expect(dialog.locator('[data-site="halle"]')).toBeVisible();
+});
+
 test('Oklahoma unlocks for 30 Baxx and links the station, the 2528 workshop and the caves', async ({ page }) => {
     test.setTimeout(210_000);
     await page.setViewportSize({ width: 1440, height: 980 });

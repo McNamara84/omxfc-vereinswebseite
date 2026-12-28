@@ -16,10 +16,10 @@ beforeEach(function (): void {
     config(['app.testing_minimal_layout' => true, 'app.testing_minimal_belohnungen_admin' => true]);
 });
 
-// Läuft in der CI getrennt und ohne Xdebug, das die 4.194.304 Durchläufe um ein Mehrfaches
+// Läuft in der CI getrennt und ohne Xdebug, das die 8.388.608 Durchläufe um ein Mehrfaches
 // verlangsamt. Dieselben Zeilen messen die übrigen Kartentests.
 test('all masks grant exactly their countries and the corresponding places', function (): void {
-    $counts = ['suizza' => 5, 'doyzland' => 55, 'beljeq' => 4, 'fraace' => 17, 'britana' => 46, 'sveedi' => 13, 'thul-izela' => 3, 'new-york' => 7, 'new-jersey' => 3, 'sylvaania' => 12, 'district-of-columbia' => 7, 'maryland' => 8, 'floydaa' => 8, 'virginia' => 19, 'tennessee' => 5, 'north-carolina' => 6, 'south-carolina' => 2, 'georgia' => 4, 'texx' => 10, 'arkansas' => 2, 'new-mexico' => 22, 'oklahoma' => 7];
+    $counts = ['suizza' => 5, 'doyzland' => 55, 'beljeq' => 4, 'fraace' => 17, 'britana' => 46, 'sveedi' => 13, 'thul-izela' => 3, 'new-york' => 7, 'new-jersey' => 3, 'sylvaania' => 12, 'district-of-columbia' => 7, 'maryland' => 8, 'floydaa' => 8, 'virginia' => 19, 'tennessee' => 5, 'north-carolina' => 6, 'south-carolina' => 2, 'georgia' => 4, 'texx' => 10, 'arkansas' => 2, 'new-mexico' => 22, 'oklahoma' => 7, 'arizona' => 13];
     $combinations = 1 << count($counts);
     $places = json_decode(file_get_contents(resource_path('maps/maddraxiversum/places.json')), true, flags: JSON_THROW_ON_ERROR);
     $geometry = new MaddraxiversumGeometry;
@@ -28,8 +28,9 @@ test('all masks grant exactly their countries and the corresponding places', fun
     expect($regions)->toBe(array_keys(MaddraxiversumAccess::COUNTRIES));
 
     // Jede Kombination hat eigene Rechte und einen eigenen Cache-Schlüssel.
-    // Binär speichern, damit keine zweite Kopie über array_unique nötig wird.
-    $keys = [];
+    // Nach dem ersten Byte gruppieren. So bleiben alle Kombinationen prüfbar,
+    // ohne Millionen Hash-Tabelleneinträge gleichzeitig im Speicher zu halten.
+    $buckets = array_fill(0, 256, '');
     for ($mask = 0; $mask < $combinations; $mask++) {
         $countries = [];
         foreach ($regions as $bit => $key) {
@@ -38,11 +39,16 @@ test('all masks grant exactly their countries and the corresponding places', fun
             }
         }
         $fog = new MaddraxiversumFog($countries, $coasts, $geometry);
-        $keys[hex2bin($fog->fingerprint())] = true;
+        $key = hex2bin($fog->fingerprint());
+        $buckets[ord($key[0])] .= $key;
         $this->assertSame($countries, array_values(array_filter($regions, $fog->allows(...))));
     }
-    expect($keys)->toHaveCount($combinations);
-    unset($keys);
+    $unique = 0;
+    foreach ($buckets as $bucket) {
+        $unique += count(array_unique(str_split($bucket, 32)));
+    }
+    expect($unique)->toBe($combinations);
+    unset($buckets);
     expect((new MaddraxiversumFog(['world', 'danmaak']))->fingerprint())->toBe((new MaddraxiversumFog([]))->fingerprint())
         ->and((new MaddraxiversumFog(array_reverse($regions)))->fingerprint())->toBe((new MaddraxiversumFog($regions))->fingerprint());
 
