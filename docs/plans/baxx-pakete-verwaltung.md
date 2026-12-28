@@ -121,7 +121,7 @@ Diese Punkte ändern nichts an diesem PR, sollten aber vor der Kaufseite entschi
 
 **Interfaces:**
 - Produces:
-  - `BaxxPackage` mit `baxx: int`, `price_cents: int`, `is_active: bool`, `scopeActive(Builder $query): Builder`, `label(): string` → `5 Baxx für 20,00 €`
+  - `BaxxPackage` mit `baxx: int`, `price_cents: int`, `is_active: bool`, `scopeActive(Builder $query): Builder` und dem Attribut `label: string` → `5 Baxx für 20,00 €`
   - `BaxxPackageFactory` mit Zustand `inactive()`. `baxx` ist eindeutig zwischen 10 und 1000, damit es nicht mit den Startpaketen kollidiert.
   - `BaxxShopSetting::pageIsActive(): bool` und `BaxxShopSetting::setPageActive(bool $active): void`
 
@@ -142,7 +142,7 @@ test('the shop starts switched off with the two starter packages', function (): 
             ['baxx' => 1, 'price_cents' => 500, 'is_active' => true],
             ['baxx' => 5, 'price_cents' => 2000, 'is_active' => true],
         ])
-        ->and(BaxxPackage::firstWhere('baxx', 5)->label())->toBe('5 Baxx für 20,00 €');
+        ->and(BaxxPackage::firstWhere('baxx', 5)->label)->toBe('5 Baxx für 20,00 €');
 });
 
 test('the page switch is stored once and defaults to off without a row', function (): void {
@@ -209,10 +209,12 @@ test('only active packages are offered', function (): void {
 ```php
 test('an admin creates a package that appears in the sorted list', function (): void {
     $this->actingAdmin();
-    Livewire::test(BaxxPaketeAdmin::class)->call('openCreate')
+    $component = Livewire::test(BaxxPaketeAdmin::class)->call('openCreate')
         ->set('baxx', '3')->set('betrag', '12,50')->call('save')
         ->assertHasNoErrors()->assertSet('showModal', false)->assertDispatched('baxx-packages-changed')
-        ->assertSeeInOrder(['1 Baxx für 5,00 €', '3 Baxx für 12,50 €', '5 Baxx für 20,00 €']);
+        ->assertSee('3 Baxx für 12,50 €');
+    expect($component->instance()->packages()->pluck('label')->all())
+        ->toBe(['1 Baxx für 5,00 €', '3 Baxx für 12,50 €', '5 Baxx für 20,00 €']);
     $this->assertDatabaseHas('baxx_packages', ['baxx' => 3, 'price_cents' => 1250, 'is_active' => true]);
 });
 
@@ -228,10 +230,11 @@ test('an admin changes the price of a package without colliding with itself', fu
 
 test('invalid input is explained at the field and saves nothing', function (string $field, string $value, string $message): void {
     $this->actingAdmin();
-    Livewire::test(BaxxPaketeAdmin::class)->call('openCreate')
+    $component = Livewire::test(BaxxPaketeAdmin::class)->call('openCreate')
         ->set('baxx', '7')->set('betrag', '30')->set($field, $value)->call('save')
-        ->assertHasErrors($field)->assertSee($message)->assertSet('showModal', true);
-    expect(BaxxPackage::count())->toBe(2);
+        ->assertHasErrors($field)->assertSet('showModal', true);
+    expect($component->errors()->first($field))->toContain($message)
+        ->and(BaxxPackage::count())->toBe(2);
 })->with([
     'no baxx' => ['baxx', '', 'Bitte gib die Anzahl der Baxx an.'],
     'fractional baxx' => ['baxx', '2,5', 'Bitte gib eine ganze Zahl ein.'],
@@ -246,12 +249,12 @@ test('invalid input is explained at the field and saves nothing', function (stri
     'above the limit' => ['betrag', '1000,01', 'Möglich sind 1,00 € bis 1.000,00 €.'],
 ]);
 
-test('the limits themselves are allowed', function (string $baxx, string $betrag, int $cents): void {
+test('the limits and surrounding spaces are allowed', function (string $baxx, string $betrag, int $cents): void {
     $this->actingAdmin();
     Livewire::test(BaxxPaketeAdmin::class)->call('openCreate')
         ->set('baxx', $baxx)->set('betrag', $betrag)->call('save')->assertHasNoErrors();
     $this->assertDatabaseHas('baxx_packages', ['baxx' => (int) $baxx, 'price_cents' => $cents]);
-})->with([['2', '1', 100], ['1000', '1000,00', 100000]]);
+})->with([['2', '1', 100], ['1000', '1000,00', 100000], ['3', ' 12,50 ', 1250]]);
 
 test('a new package starts empty after an abandoned edit', function (): void {
     $this->actingAdmin();
