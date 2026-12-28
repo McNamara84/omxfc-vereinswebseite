@@ -1,4 +1,4 @@
-.city-plan[data-atlas="new-mexico"] .city-plan-map button:not(.plan-marker) .city-plan-label {
+.city-plan:is([data-atlas="new-mexico"], [data-atlas="oklahoma"]) .city-plan-map button:not(.plan-marker) .city-plan-label {
     height: 6.68cqw;
     padding: .8cqw 1.4cqw;
     align-content: center;
@@ -6,14 +6,14 @@
     border: 0;
     font: 700 1.73cqw/1.26 'Source Serif 4', Georgia, serif;
 }
-.city-plan[data-atlas="new-mexico"] .city-plan-label small {
+.city-plan:is([data-atlas="new-mexico"], [data-atlas="oklahoma"]) .city-plan-label small {
     position: static;
     background: none;
     color: #b7e3ea;
     padding: 0;
     font: 600 1.28cqw/1.6 'Figtree', sans-serif;
 }
-.city-plan[data-atlas="new-mexico"] button:is(:hover, :focus-visible, [aria-pressed=true]) .city-plan-label small {
+.city-plan:is([data-atlas="new-mexico"], [data-atlas="oklahoma"]) button:is(:hover, :focus-visible, [aria-pressed=true]) .city-plan-label small {
     color: inherit;
 }
 .nm-profile { color: var(--paper); background: var(--ink); container-type: inline-size; }

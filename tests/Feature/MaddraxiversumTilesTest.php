@@ -56,7 +56,7 @@ test('each detail catalogue covers every zoom through 12 and references private 
             $this->assertSame([1024, 1024, IMAGETYPE_WEBP], array_slice(getimagesize($path), 0, 3), $path);
         }
     }
-})->with(['ittalya', 'suizza', 'doyzland', 'beljeq', 'fraace', 'britana', 'alanta', 'sveedi', 'thul-izela', 'new-york', 'new-jersey', 'sylvaania', 'district-of-columbia', 'maryland', 'floydaa', 'virginia', 'tennessee', 'north-carolina', 'south-carolina', 'georgia', 'texx', 'arkansas', 'new-mexico', 'nordmeer', 'pazifa', 'midaa', 'randmeere']);
+})->with(['ittalya', 'suizza', 'doyzland', 'beljeq', 'fraace', 'britana', 'alanta', 'sveedi', 'thul-izela', 'new-york', 'new-jersey', 'sylvaania', 'district-of-columbia', 'maryland', 'floydaa', 'virginia', 'tennessee', 'north-carolina', 'south-carolina', 'georgia', 'texx', 'arkansas', 'new-mexico', 'oklahoma', 'nordmeer', 'pazifa', 'midaa', 'randmeere']);
 
 test('low zoom tiles reuse the rendered PNG only after authorization and for matching source, coordinates and fog', function (): void {
     $owner = $this->unlockedMapMember(['doyzland']);
@@ -214,6 +214,12 @@ test('all six detail levels return the right 256 pixel crop under the fog', func
         [12, 902, 1619, 153, 233], [12, 898, 1618, 224, 12], [12, 891, 1614, 50, 77],
         [12, 927, 1697, 93, 100], [12, 962, 1693, 192, 5], [12, 972, 1689, 104, 163],
         [12, 939, 1719, 200, 61], [12, 889, 1619, 50, 214], [12, 887, 1619, 113, 216],
+    ]],
+    'Oklahoma vom Tal der Nebel bis Tinker' => ['oklahoma', [
+        [7, 28, 50, 240, 55], [8, 57, 100, 225, 110], [9, 115, 200, 195, 220],
+        [10, 231, 401, 134, 184], [11, 463, 803, 13, 113], [12, 926, 1606, 27, 227],
+        [12, 938, 1615, 122, 226], [12, 938, 1615, 133, 239], [12, 939, 1616, 244, 164],
+        [12, 925, 1606, 177, 109], [12, 926, 1607, 184, 152], [12, 925, 1605, 210, 163],
     ]],
     'New Mexico von Nagii bis zum Iskatán' => ['new-mexico', [
         [7, 25, 50, 176, 38], [8, 51, 100, 97, 77], [9, 102, 200, 195, 154],

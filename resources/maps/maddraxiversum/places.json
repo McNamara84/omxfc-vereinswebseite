@@ -6639,5 +6639,171 @@
         "cityPlan": "sipapu",
         "planAtlas": "new-mexico",
         "planTitle": "Zur Schlucht vor Sipapu"
+    },
+    {
+        "name": "Oklahoma City",
+        "region": "oklahoma",
+        "type": "city",
+        "lat": 35.4688,
+        "lon": -97.516417,
+        "minZoom": 7,
+        "side": "right",
+        "width": 147,
+        "category": "Stadt",
+        "heading": "Endstation der Trans-Meeraka-Linie",
+        "description": "Die unteren Stockwerke der alten Hochhäuser sind noch bewohnt. Die Ankunft der Bahn bringt Hotels und Fabriken in die Stadt. Cafés und Saloons säumen die Straßen.",
+        "note": "Der Stadtplan zeigt auch die Retrologen und Bobs Werkstatt im Jahr 2528.",
+        "source": "MX 345, 665, 680, 695 und 696",
+        "url": "https://de.maddraxikon.com/index.php?title=Oklahoma_City&oldid=126101",
+        "cityPlan": "stadtplan",
+        "planAtlas": "oklahoma",
+        "planTitle": "Zum Stadtplan von Oklahoma City",
+        "labelAnchors": {
+            "11": [
+                [
+                    163,
+                    12
+                ]
+            ],
+            "12": [
+                [
+                    178,
+                    12
+                ]
+            ]
+        }
+    },
+    {
+        "name": "Tal der Nebel",
+        "region": "oklahoma",
+        "type": "site",
+        "lat": 36.1102,
+        "lon": -98.6038,
+        "minZoom": 7,
+        "side": "left",
+        "width": 134,
+        "category": "Heiliger Ort",
+        "heading": "Im Becken des Canton Lake",
+        "description": "Über dem Grasland und den Nadelwäldern ragen die Kämme auf. Gegenüber der verschütteten Kluft liegt der kleine See. Heiße Quellen speisen ihn. An seinen Hängen öffnen sich die Höhlen der Vorfahren.",
+        "note": "Die Ohiyesa bleiben seit 2528 nur einige Monate im Jahr im Tal. Die frühere Zufahrt im Südosten ist seit der Sprengung von 2555 verschüttet.",
+        "source": "MX 665",
+        "url": "https://de.maddraxikon.com/index.php?title=Tal_der_Nebel&oldid=126102",
+        "cityPlan": "tal-der-nebel",
+        "planAtlas": "oklahoma",
+        "planTitle": "Das Tal der Nebel erkunden",
+        "searchNames": [
+            "Canton Lake"
+        ],
+        "labelAnchors": {
+            "7": [
+                [
+                    -24,
+                    11
+                ]
+            ]
+        }
+    },
+    {
+        "name": "Tinker Air Force Base",
+        "region": "oklahoma",
+        "type": "history",
+        "lat": 35.414722,
+        "lon": -97.386667,
+        "minZoom": 10,
+        "side": "left",
+        "width": 211,
+        "category": "Früherer Ort",
+        "heading": "Das frühere Flugfeld",
+        "description": "Die Rollbahnen sind verschwunden. Die ebene Fläche ist nur dünn bewachsen. Hier setzte die DARK FORCE FIVE im Mai 2555 Matt, Aruula und PROTO ab. Leroii Sanders erwartete sie schon.",
+        "note": "Von hier führte der Weg auf dem wiederhergestellten Highway 40 durch die Stadt und weiter zum Tal der Nebel.",
+        "source": "MX 665",
+        "url": "https://de.maddraxikon.com/index.php?title=Tinker_Air_Force_Base&oldid=126103",
+        "cityPlan": "tinker",
+        "planAtlas": "oklahoma",
+        "planTitle": "Zum früheren Flugfeld"
+    },
+    {
+        "name": "Verschüttete Kluft",
+        "region": "oklahoma",
+        "type": "site",
+        "lat": 36.06,
+        "lon": -98.55,
+        "minZoom": 11,
+        "side": "right",
+        "width": 180,
+        "category": "Früherer Zugang",
+        "heading": "Die Sprengung im Schiefer",
+        "description": "Die Einfahrt war nur etwa zehn Meter breit. Im Mai 2555 stürzte sie bei einer Sprengung ein. Eine Räumung hätte Jahrzehnte gedauert. Devopeake gab das Vorhaben auf.",
+        "note": "Am Hang tritt Öl aus dem Fels. Ins Tal führen noch schmale Pfade über die Berge.",
+        "source": "MX 665",
+        "url": "https://de.maddraxikon.com/index.php?title=Devopeake_Oil%26Gas&oldid=116703",
+        "cityPlan": "suedosthang",
+        "planAtlas": "oklahoma",
+        "planTitle": "Zum Schieferhang"
+    },
+    {
+        "name": "Quellsee",
+        "region": "oklahoma",
+        "type": "site",
+        "lat": 36.143,
+        "lon": -98.6402,
+        "minZoom": 11,
+        "side": "left",
+        "width": 86,
+        "category": "Warme Quellen",
+        "heading": "Nebel über dem See",
+        "description": "In kalten Nächten steigt Nebel vom kleinen See auf und zieht zwischen die Bäume. Unter den Hügeln erwärmt das Quellwasser den Fels. Die Höhlen boten in der langen Kälte Schutz.",
+        "note": "Gegenüber dem einstigen Zugang liegt am See der heiligste Ort der Ohiyesa.",
+        "source": "MX 665",
+        "url": "https://de.maddraxikon.com/index.php?title=Tal_der_Nebel&oldid=126102",
+        "cityPlan": "quellsee",
+        "planAtlas": "oklahoma",
+        "planTitle": "Zu den Höhlen am See"
+    },
+    {
+        "name": "Erdspalten",
+        "region": "oklahoma",
+        "type": "site",
+        "lat": 36.199,
+        "lon": -98.629,
+        "minZoom": 11,
+        "side": "left",
+        "width": 108,
+        "category": "Fundort",
+        "heading": "Nördlich des Tals",
+        "description": "2199 verschwanden Chaska und Palaiti nach einem Streit über die Öffnung des Tals. Im folgenden Juni fanden Jäger ihre Körper nördlich des Tals in den Spalten.",
+        "note": "Die Spalten liegen jenseits der Berge, die den Talkessel umgeben.",
+        "source": "MX 665",
+        "url": "https://de.maddraxikon.com/index.php?title=Tal_der_Nebel&oldid=126102",
+        "cityPlan": "erdspalten",
+        "planAtlas": "oklahoma",
+        "planTitle": "Zu den Erdspalten"
+    },
+    {
+        "name": "Bahnhof",
+        "region": "oklahoma",
+        "type": "site",
+        "lat": 35.4653,
+        "lon": -97.5128,
+        "minZoom": 12,
+        "side": "right",
+        "width": 91,
+        "category": "Oklahoma City",
+        "heading": "Ankunft des ersten Express",
+        "description": "Am vierten Tag erreicht der erste Express die Endstation. Hier übergeben die Reisenden Greevs Leichnam den Behörden. Der Zug soll zweimal in der Woche zwischen Oklahoma und Waashton verkehren.",
+        "note": "Der Plan ordnet die Endstation dem historischen Santa Fe Depot zu. Die Verlängerung nach Westen ist erst vermessen.",
+        "source": "MX 680 und 695",
+        "url": "https://de.maddraxikon.com/index.php?title=Trans-Meeraka-Express_(Zug)&oldid=121222",
+        "cityPlan": "bahnhof",
+        "planAtlas": "oklahoma",
+        "planTitle": "Zum Bahnhof von Oklahoma City",
+        "offset": [
+            38,
+            51
+        ],
+        "searchNames": [
+            "Santa Fe Depot",
+            "Bahnhof Oklahoma City"
+        ]
     }
 ]

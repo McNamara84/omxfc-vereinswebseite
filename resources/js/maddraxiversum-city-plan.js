@@ -5,6 +5,7 @@ import '../css/maddraxiversum-tennessee.css';
 import '../css/maddraxiversum-north-carolina.css';
 import '../css/maddraxiversum-texx.css';
 import '../css/maddraxiversum-new-mexico.css';
+import '../css/maddraxiversum-oklahoma.css';
 
 const kinds = {
     town: 'Stadtviertel', other: 'Schauplatz', ruin: 'Ruine', old: 'Früherer Ort',
@@ -30,9 +31,10 @@ function landmark(point, site, lines) {
     const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
     line.setAttribute('x1', x);
     line.setAttribute('y1', y);
-    line.setAttribute('x2', Math.max(labelX + 8, Math.min(x, labelX + width - 8)));
-    line.setAttribute('y2', labelY);
-    if (!point.marker) lines.append(line);
+    // Ein versetzter Marker verweist auf seinen tatsächlichen Standort.
+    line.setAttribute('x2', point.origin?.[0] ?? Math.max(labelX + 8, Math.min(x, labelX + width - 8)));
+    line.setAttribute('y2', point.origin?.[1] ?? labelY);
+    if (!point.marker || point.origin) lines.append(line);
 
     const button = document.createElement('button');
     button.type = 'button';
@@ -174,6 +176,9 @@ export function mountCityPlan(dialog, labelsToggle, fogToggle, signal) {
             find('.city-plan-map').hidden = !!section.profile;
             for (const diagram of profile.querySelectorAll('[data-plan-diagram]')) {
                 diagram.hidden = diagram.dataset.planDiagram !== id;
+            }
+            for (const chapter of profile.querySelectorAll('[data-plan-chapters] button')) {
+                chapter.setAttribute('aria-current', String(chapter.dataset.section === id));
             }
         }
         const zoom = 'Z' + (section.zoom ?? 12) + (section.scale > 1 ? '   /   ×' + section.scale : '');
