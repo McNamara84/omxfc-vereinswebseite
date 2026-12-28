@@ -16,10 +16,10 @@ beforeEach(function (): void {
     config(['app.testing_minimal_layout' => true, 'app.testing_minimal_belohnungen_admin' => true]);
 });
 
-// Läuft in der CI getrennt und ohne Xdebug, das die 524.288 Durchläufe um ein Mehrfaches
+// Läuft in der CI getrennt und ohne Xdebug, das die 1.048.576 Durchläufe um ein Mehrfaches
 // verlangsamt. Dieselben Zeilen messen die übrigen Kartentests.
 test('all masks grant exactly their countries and the corresponding places', function (): void {
-    $counts = ['suizza' => 5, 'doyzland' => 55, 'beljeq' => 4, 'fraace' => 17, 'britana' => 46, 'sveedi' => 13, 'thul-izela' => 3, 'new-york' => 7, 'new-jersey' => 3, 'sylvaania' => 12, 'district-of-columbia' => 7, 'maryland' => 8, 'floydaa' => 8, 'virginia' => 19, 'tennessee' => 5, 'north-carolina' => 6, 'south-carolina' => 2, 'georgia' => 4, 'texx' => 10];
+    $counts = ['suizza' => 5, 'doyzland' => 55, 'beljeq' => 4, 'fraace' => 17, 'britana' => 46, 'sveedi' => 13, 'thul-izela' => 3, 'new-york' => 7, 'new-jersey' => 3, 'sylvaania' => 12, 'district-of-columbia' => 7, 'maryland' => 8, 'floydaa' => 8, 'virginia' => 19, 'tennessee' => 5, 'north-carolina' => 6, 'south-carolina' => 2, 'georgia' => 4, 'texx' => 10, 'arkansas' => 2];
     $combinations = 1 << count($counts);
     $places = json_decode(file_get_contents(resource_path('maps/maddraxiversum/places.json')), true, flags: JSON_THROW_ON_ERROR);
     // Die Ländergrenzen und die Lage der Orte bleiben gleich. Die Rechte und

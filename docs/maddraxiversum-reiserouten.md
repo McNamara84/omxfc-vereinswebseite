@@ -72,7 +72,7 @@ Mit aktivem Kartennebel bleibt der Seeweg zwischen den Häfen sichtbar. Der Etap
 
 ## MX 42 im Panhandle
 
-Die [Stationen in Texx](maddraxiversum-texx.md) verbinden Fort Woodsboro, das Nachtlager im Waldhain, die Siedlung der Biisonjäger und das Medical Science Center. Die Reise beginnt in Memvess. Die Lage der drei Prärieorte folgt den Richtungen im Roman. Die Verbindungslinien sind geschätzt. Die Weiterreise in MX 44 und der Besuch in MX 53 verwenden denselben Standort in Amarillo.
+Die [Stationen in Texx](maddraxiversum-texx.md) verbinden Fort Woodsboro, das Nachtlager im Waldhain, die Siedlung der Biisonjäger und das Medical Science Center. Der [Ritt durch Arkansas](maddraxiversum-arkansas.md#der-ritt-in-mx-42) führt von Memvess zunächst auf der alten Interstate 40 nach Westen und dann in die Prärie südlich der Straße. Die Lage der drei Prärieorte folgt den Richtungen im Roman. Die Verbindungslinien sind geschätzt. Die Weiterreise in MX 44 und der Besuch in MX 53 verwenden denselben Standort in Amarillo.
 
 ## Expedition und Kratersee
 

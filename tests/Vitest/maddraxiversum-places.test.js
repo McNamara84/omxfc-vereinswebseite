@@ -10,6 +10,8 @@ import northCarolina from '../../resources/maps/maddraxiversum/north-carolina.js
 import southCarolina from '../../resources/maps/maddraxiversum/south-carolina.json';
 import texx from '../../resources/maps/maddraxiversum/texx.json';
 import texxPlans from '../../resources/views/maddraxiversum/texx-plans.blade.php?raw';
+import arkansas from '../../resources/maps/maddraxiversum/arkansas.json';
+import arkansasPlans from '../../resources/views/maddraxiversum/arkansas-plans.blade.php?raw';
 import georgia from '../../resources/maps/maddraxiversum/georgia.json';
 import georgiaPlans from '../../resources/views/maddraxiversum/georgia-plans.blade.php?raw';
 import tennessee from '../../resources/maps/maddraxiversum/tennessee.json';
@@ -858,7 +860,8 @@ function openCityPlan(name = 'Waashton', admin = true, fog = true) {
     const dialog = find('[data-city-plan]');
     const atlas = places.find(p => p.name === name).planAtlas ?? 'waashton';
     dialog.dataset.atlas = atlas;
-    const catalogue = { maryland, waashton, floydaa, virginia, tennessee, 'north-carolina': northCarolina, 'south-carolina': southCarolina, georgia, texx }[atlas];
+    const catalogue = { maryland, waashton, floydaa, virginia, tennessee, 'north-carolina': northCarolina, 'south-carolina': southCarolina, georgia, texx, arkansas }[atlas];
+    if (atlas === 'arkansas') dialog.querySelector('[data-plan-lines]').insertAdjacentHTML('beforebegin', arkansasPlans);
     if (atlas === 'texx') dialog.querySelector('[data-plan-lines]').insertAdjacentHTML('beforebegin', texxPlans);
     if (atlas === 'georgia') dialog.querySelector('[data-plan-lines]').insertAdjacentHTML('beforebegin', georgiaPlans);
     dialog.dataset.cityPlan = JSON.stringify(catalogue);
@@ -905,6 +908,36 @@ function openCityPlan(name = 'Waashton', admin = true, fog = true) {
     expect(dialog.showModal).toHaveBeenCalledOnce();
     return dialog;
 }
+
+it('links the Arkansas rail crossing, the train and the elevation profile without drawing the paid ride', () => {
+    const dialog = openCityPlan('Steinviadukt');
+    const select = selector => dialog.querySelector(selector);
+    const next = () => select('[data-plan-next]').click();
+    const terrain = select('.city-plan-map img');
+    expect(terrain.getAttribute('src')).toContain('/ittalya/arkansas/viadukt');
+    expect(select('.plan-name-track').style.rotate).toBe('24deg');
+    expect(select('[data-plan-art="viadukt"]').style.display).toBe('');
+    next();
+    expect(select('[data-plan-art="viadukt"]').style.display).toBe('none');
+    expect(select('[data-plan-points]').querySelectorAll('button')).toHaveLength(3);
+    select('[data-site="mitte"]').click();
+    expect(select('[data-plan-description]').textContent).toContain('Kupplung');
+    next();
+    expect(select('[data-plan-title]').textContent).toBe('Die Kupplung');
+    next();
+    expect(select('[data-plan-profile]').hidden).toBe(false);
+    expect(select('.city-plan-map').hidden).toBe(true);
+    select('[data-section="interstate"]').click();
+    expect(select('[data-plan-profile]').hidden).toBe(true);
+    expect(select('[data-plan-art="interstate"]')).toBeNull();
+    expect(dialog.dataset.cityPlan).not.toContain('Rhiffalos');
+    select('[data-section="osten"]').click();
+    select('[data-section="westufer"]').click();
+    expect(select('[data-site="westufer"]').getAttribute('aria-description')).toContain('westlich des Miispii');
+    expect(select('[data-site="memvess"]')).toBeNull();
+    select('[data-plan-fog]').click();
+    expect(terrain.getAttribute('src')).toBe('/karte/welt/arkansas/westufer');
+});
 
 it('opens the Texx city sites, cutaways and historical plans without mixing their time periods', () => {
     const dialog = openCityPlan('Saan’tono');

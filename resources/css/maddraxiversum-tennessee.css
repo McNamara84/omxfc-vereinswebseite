@@ -4,18 +4,18 @@
     --gold: #ffca78;
     --teal: #066965;
 }
-.city-plan:is([data-atlas="tennessee"], [data-atlas="georgia"], [data-atlas="texx"]) .city-plan-map button:not(.plan-marker) {
+.city-plan:is([data-atlas="tennessee"], [data-atlas="georgia"], [data-atlas="texx"], [data-atlas="arkansas"]) .city-plan-map button:not(.plan-marker) {
     width: 1cqw;
     border-radius: 50%;
 }
-.city-plan:is([data-atlas="tennessee"], [data-atlas="georgia"], [data-atlas="texx"]) .city-plan-map button:not(.plan-marker) .place-symbol {
+.city-plan:is([data-atlas="tennessee"], [data-atlas="georgia"], [data-atlas="texx"], [data-atlas="arkansas"]) .city-plan-map button:not(.plan-marker) .place-symbol {
     width: 100%;
     height: 100%;
     border: .17cqw solid var(--ink);
     background: var(--gold);
 }
-.city-plan:is([data-atlas="tennessee"], [data-atlas="georgia"], [data-atlas="texx"]) button:not(.plan-marker) .place-symbol::before,
-.city-plan:is([data-atlas="tennessee"], [data-atlas="georgia"], [data-atlas="texx"]) button:not(.plan-marker) .place-symbol::after { display: none; }
+.city-plan:is([data-atlas="tennessee"], [data-atlas="georgia"], [data-atlas="texx"], [data-atlas="arkansas"]) button:not(.plan-marker) .place-symbol::before,
+.city-plan:is([data-atlas="tennessee"], [data-atlas="georgia"], [data-atlas="texx"], [data-atlas="arkansas"]) button:not(.plan-marker) .place-symbol::after { display: none; }
 /* Eng benachbarte Ziele behalten ihre Koordinate. Die Trefferflächen öffnen sich nach außen. */
 .city-plan[data-atlas="tennessee"] .city-plan-map button:not(.plan-marker)::before {
     content: "";
@@ -31,7 +31,7 @@
 .city-plan[data-atlas="tennessee"] [data-site="friedhof"]::before { translate: -9px -13px; }
 .city-plan[data-atlas="tennessee"] [data-site="lynchburg"]:not(.plan-marker)::before { translate: -9px 10px; }
 .city-plan[data-atlas="tennessee"] .city-plan-label { z-index: 1; }
-.city-plan:is([data-atlas="tennessee"], [data-atlas="north-carolina"], [data-atlas="south-carolina"], [data-atlas="georgia"], [data-atlas="texx"]) .plan-marker .city-plan-label,
+.city-plan:is([data-atlas="tennessee"], [data-atlas="north-carolina"], [data-atlas="south-carolina"], [data-atlas="georgia"], [data-atlas="texx"], [data-atlas="arkansas"]) .plan-marker .city-plan-label,
 .plan-name {
     font: 600 1.8cqw/1.2 'Source Serif 4', Georgia, serif;
     color: var(--paper);
