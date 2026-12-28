@@ -1071,6 +1071,10 @@ Korrekturen für PHP 8.6, `spatie/robots-txt` 2.7.3 und
 `pestphp/pest-plugin-profanity` 5.0.3. Pest 5.5.0 begrenzt PHPUnit weiterhin auf
 13.4.7 und damit ParaTest auf 7.29.0. maryUI 2.9.11 benötigt Diff 6.x und
 darüber Sequence Matcher 4.x. Laravel benötigt `voku/portable-ascii` 2.x.
+Am **28. Dezember 2026** folgten wegen neuer Sicherheitshinweise
+`league/commonmark` 2.12.0 ([GHSA-5gh6-chcf-gvwv](https://github.com/thephpleague/commonmark/security/advisories/GHSA-5gh6-chcf-gvwv)),
+`php-http/client-common` 2.8.1 ([GHSA-c864-42vw-6fh2](https://github.com/php-http/client-common/security/advisories/GHSA-c864-42vw-6fh2)) und
+`php-http/message` 1.17.0 ([GHSA-3586-q26c-8wh6](https://github.com/php-http/message/security/advisories/GHSA-3586-q26c-8wh6)).
 Die Audits aller drei Lockfiles melden keine bekannten Sicherheitslücken.
 
 Die [offizielle Laravel-Supporttabelle](https://laravel.com/php/docs/13.x/releases#support-policy)
