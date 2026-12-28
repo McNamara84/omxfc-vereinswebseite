@@ -58,7 +58,7 @@ MX 24 endet bei den Dreizehn Inseln. Die Fahrt mit der [TWILIGHT OF THE GODS](ht
 
 Mit Meeraka und [Thul’Izela](maddraxiversum-laender.md) lassen sich die Überfahrt und drei örtliche Etappen aufrufen. Ohne Sveedi heißt die Überfahrt „Über See nach Thul’Izela“. Erst mit Sveedi nennt der Bericht auch die Dreizehn Inseln als Ausgangspunkt.
 
-Aruula geht vom vereisten Delta zum Lager der Izekos, fährt mit dem Luftkissenboot vom Ankerplatz nach Thul’reygavee und erreicht die Eiskuppel zu Fuß. Die Überfahrt in MX 38 beginnt vor der Stadt am selben Ankerplatz wie der Fußweg durch die Ruinen. Für verdeckte Teilstrecken gelten die üblichen Nebelregeln.
+2517 geht Aruula vom damals vereisten Delta zum Lager der Izekos, fährt mit dem Luftkissenboot vom Ankerplatz nach Thul’reygavee und erreicht die Eiskuppel zu Fuß. Die [Karte von 2556](maddraxiversum-orte.md#thulizela) zeigt das Delta eisfrei. Die Überfahrt in MX 38 beginnt vor der Stadt am selben Ankerplatz wie der Fußweg durch die Ruinen. Für verdeckte Teilstrecken gelten die üblichen Nebelregeln.
 
 Die [Detailkarte](plans/maddraxiversum-thul-izela-2556.md#sichtlinien-und-reiseplan) erläutert die angenäherten Positionen und Sichtlinien. Das Lager liegt innerhalb der Toleranz des [Reiseplans](plans/reiserouten/2-Meeraka.md). Hauptschauplatz und Stadtzeichen nutzen dieselbe Koordinate.
 

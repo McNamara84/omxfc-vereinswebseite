@@ -275,7 +275,7 @@ test('all six detail levels return the right 256 pixel crop under the fog', func
         [12, 3947, 3461, 211, 174], [12, 2843, 2695, 5, 133], [12, 2809, 1757, 248, 108],
         [12, 2872, 2131, 9, 190], [12, 2884, 2000, 114, 131],
     ]],
-    'Thul’Izela, Lager, Vulkan, Eisfeld und Eiskuppel' => ['thul-izela', [
+    'Thul’Izela, Lager, Vulkan, Delta und Eiskuppel' => ['thul-izela', [
         [7, 57, 33, 75, 83], [8, 112, 68, 103, 7], [9, 224, 136, 90, 132],
         [10, 448, 273, 238, 121], [11, 897, 545, 191, 251], [12, 1799, 1089, 214, 18],
         [12, 1798, 1088, 114, 120], [12, 1794, 1092, 213, 39], [12, 1862, 1078, 80, 192],
@@ -292,6 +292,54 @@ test('all six detail levels return the right 256 pixel crop under the fog', func
         [10, 381, 438, 247, 97], [11, 763, 876, 239, 195], [12, 1527, 1753, 222, 134],
         [12, 2290, 2479, 152, 81], [12, 1032, 1694, 135, 232], [12, 1174, 1840, 68, 22],
     ]],
+]);
+
+test('Thul’Izela keeps the partial ice cover of Z7 at every overview zoom', function (): void {
+    $maps = resource_path('maps/maddraxiversum');
+    $detail = imagecreatefromwebp($maps.'/thul-izela/7/14/8.webp');
+    $sample = imagecreatetruecolor(1, 1);
+
+    // Weltpixel auf Z7 im Norden, Zentrum, Osten und Süden. Auch auf Z0
+    // liegt die gesamte Fläche dieser vier Pixel innerhalb der Insel.
+    foreach ([[14763, 8370], [14800, 8484], [14907, 8559], [14622, 8676]] as [$px, $py]) {
+        foreach (range(0, 6) as $zoom) {
+            $scale = 1 << (7 - $zoom);
+            $x = intdiv($px, $scale);
+            $y = intdiv($py, $scale);
+            $path = $zoom.'/'.intdiv($x, 256).'/'.intdiv($y, 256).'.png';
+            $tile = imagecreatefrompng($maps.'/'.$path);
+            $actual = imagecolorat($tile, $x % 256, $y % 256);
+
+            // Den entsprechenden Ausschnitt im 1024er-Block auf ein Pixel mitteln.
+            imagecopyresampled($sample, $detail, 0, 0, ($x * $scale) % 1024, ($y * $scale) % 1024, 1, 1, $scale, $scale);
+            $expected = imagecolorat($sample, 0, 0);
+            foreach ([0, 8, 16] as $shift) {
+                $this->assertEqualsWithDelta(($expected >> $shift) & 255, ($actual >> $shift) & 255, 2, $path);
+            }
+        }
+    }
+});
+
+test('Thul’Izela keeps the lowlands open and the glaciers frozen across detail zooms', function (float $lat, float $lon, bool $ice): void {
+    foreach (range(7, 12) as $zoom) {
+        $size = 256 << $zoom;
+        $x = (int) (($lon + 180) / 360 * $size);
+        $y = (int) ((1 - asinh(tan(deg2rad($lat))) / M_PI) / 2 * $size);
+        $path = "maps/maddraxiversum/thul-izela/{$zoom}/".intdiv($x, 1024).'/'.intdiv($y, 1024).'.webp';
+        $block = imagecreatefromwebp(resource_path($path));
+        $color = imagecolorsforindex($block, imagecolorat($block, $x % 1024, $y % 1024));
+
+        // Schnee und Eis bleiben deutlich heller als Tundra, Fels und Flusswasser.
+        $this->assertSame(0, $color['alpha'], $path);
+        $this->assertSame($ice, min($color['green'], $color['blue']) > 170, $path);
+    }
+})->with([
+    'Tal im Norden' => [65.72, -17.8, false],
+    'Vatnajökull' => [64.45, -16.8, true],
+    'Lager der Izekos' => [64.0085, -22.251, false],
+    'Delta' => [64.016, -22.193, false],
+    'frühere Gletscherzunge östlich des Deltas' => [63.985, -22.14, false],
+    'Eiskuppel neben der Öffnung' => [64.127, -21.806, true],
 ]);
 
 test('Nordmeer terrain and fog stay aligned across overview zooms', function (float $lat, float $lon, bool $land, bool $visible): void {

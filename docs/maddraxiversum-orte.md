@@ -176,7 +176,11 @@ Die Ortsblätter von Kalskroona und Upsalaa führen zu den beiden Schutzräumen.
 | Z9 | Lager der Izekos | Kleines Siedlungszeichen im Talkessel. Das Ortsblatt beschreibt auch den Kampf am Delta und den Weg zum Vulkan. |
 | Z11 | Eiskuppel | Eigenes Zeichen am Ostrand von Thul’reygavee. Vom Ortsblatt der Stadt führt ein Sprung auf Z12 zur Kuppel. |
 
-Die [Detailkarte](plans/maddraxiversum-thul-izela-2556.md) zeigt Delta, Eisfeld, Gletscher und Wasserfall im Gelände. Die Eiskuppel nutzt den Filter **Ruinenstadt** (`type` = `ruin`) und ein eigenes Zeichen (`symbol` = `dome`). In `offsets` verschiebt `[0, -34]` auf Z11 und `[0, -50]` auf Z12 den Marker über die Kuppel. So bleibt ihre Öffnung sichtbar. Der Kartenpunkt der Route bleibt am Scheitel. Alle drei Namen folgen dem Schalter **Beschriftungen**.
+Die Ortsblätter und die [Reise aus MX 28](maddraxiversum-reiserouten.md#meeraka-auf-thulizela) beschreiben [Thul’Izela im Jahr 2517](https://de.maddraxikon.com/index.php?title=Thul%27Izela&oldid=124818). Für 2555 ist an der Ostküste [Meerakas](https://de.maddraxikon.com/index.php?title=Meeraka&oldid=124432) ein deutlicher Eisrückgang belegt. Die Eisgrenze auf Thul’Izela im Kartenjahr 2556 ist eine Annäherung. Das Delta bei den Izekos liegt jetzt offen. Die frühere Gletscherzunge ist im Ortsblatt des Lagers beschrieben. Wasserfall und Eiskuppel bleiben im Gelände sichtbar.
+
+Z7 bis Z12 folgen demselben [Höhenmodell](plans/maddraxiversum-thul-izela-2556.md#kartendaten). Die Schneegrenze orientiert sich an rund 560 m im Inselinneren und sinkt nach Nordwesten. Gletscher und hohe Kämme bleiben weiß, in den Tälern und an der Küste liegen Vulkangestein und Tundra frei. Bei Änderungen am Relief die Insel in den Übersichten Z0 bis Z6 aus der zusammengesetzten Z7-Karte flächentreu verkleinern, damit die Eisgrenze beim Zoomen erhalten bleibt.
+
+Die Eiskuppel nutzt den Filter **Ruinenstadt** (`type` = `ruin`) und ein eigenes Zeichen (`symbol` = `dome`). In `offsets` verschiebt `[0, -34]` auf Z11 und `[0, -50]` auf Z12 den Marker über die Kuppel. So bleibt ihre Öffnung sichtbar. Der Kartenpunkt der Route bleibt am Scheitel. Alle drei Namen folgen dem Schalter **Beschriftungen**.
 
 ## New York
 
