@@ -5,8 +5,10 @@ declare(strict_types=1);
 namespace Tests\Feature;
 
 use App\Enums\Role;
+use App\Livewire\BaxxPaketeAdmin;
 use App\Livewire\BelohnungenAdmin;
 use App\Models\BaxxEarningRule;
+use App\Models\BaxxPackage;
 use App\Models\Download;
 use App\Models\MaddraxikonRewardEvent;
 use App\Models\MaddraxiversumBaxxSpecialOffer;
@@ -54,7 +56,21 @@ test('tab badges summarize admin sections', function (): void {
     RomantauschBaxxSpecialOffer::create(['action_key' => 'romantausch_offer', 'points' => 4, 'every_count' => 1, 'ends_at' => now()->addDay(), 'is_active' => true]);
     $component = Livewire::test(BelohnungenAdmin::class);
     $expectedRulesBadge = BaxxEarningRule::count() + ReviewBaxxSpecialOffer::count() + MaddraxiversumBaxxSpecialOffer::count() + RomantauschBaxxSpecialOffer::count();
-    expect($component->instance()->tabBadges())->toBe(['rewards' => Reward::count(), 'rules' => $expectedRulesBadge, 'purchases' => RewardPurchase::count(), 'statistics' => Reward::count(), 'downloads' => Download::count()]);
+    expect($component->instance()->tabBadges())->toBe(['rewards' => Reward::count(), 'rules' => $expectedRulesBadge, 'packages' => BaxxPackage::count(), 'purchases' => RewardPurchase::count(), 'statistics' => Reward::count(), 'downloads' => Download::count()]);
+});
+
+test('the packages tab embeds the package administration and refreshes its badge', function (): void {
+    $this->actingAdmin();
+    Config::set('app.testing_minimal_belohnungen_admin', false);
+    $this->get(route('rewards.admin', ['activeTab' => 'packages']))->assertOk()
+        ->assertSeeLivewire(BaxxPaketeAdmin::class)->assertSee('Baxx-Pakete')->assertSee('5 Baxx für 20,00 €');
+
+    $component = Livewire::test(BelohnungenAdmin::class);
+    // maryUI schreibt HTML-Kommentare vor den Badge-Wert.
+    $badge = '/Baxx-Pakete\s.{0,400}?badge-accent[^>]*>(?:\s|<!--.*?-->)*%d\s/s';
+    expect($component->html())->toMatch(sprintf($badge, 2));
+    BaxxPackage::factory()->create();
+    expect($component->dispatch('baxx-packages-changed')->html())->toMatch(sprintf($badge, 3));
 });
 
 test('purchase tab badge counts all filtered purchases beyond table limit', function (): void {

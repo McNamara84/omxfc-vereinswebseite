@@ -4,6 +4,7 @@ namespace App\Livewire;
 
 use App\Enums\Role;
 use App\Models\BaxxEarningRule;
+use App\Models\BaxxPackage;
 use App\Models\Download;
 use App\Models\MaddraxikonRewardEvent;
 use App\Models\MaddraxiversumBaxxSpecialOffer;
@@ -26,6 +27,7 @@ use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\ValidationException;
 use Livewire\Attributes\Computed;
+use Livewire\Attributes\On;
 use Livewire\Attributes\Url;
 use Livewire\Component;
 use Livewire\WithFileUploads;
@@ -387,7 +389,7 @@ class BelohnungenAdmin extends Component
     }
 
     /**
-     * @return array{rewards: int, rules: int, purchases: int, statistics: int, downloads: int}
+     * @return array{rewards: int, rules: int, packages: int, purchases: int, statistics: int, downloads: int}
      */
     public function tabBadges(): array
     {
@@ -399,10 +401,17 @@ class BelohnungenAdmin extends Component
         return [
             'rewards' => $rewardsCount,
             'rules' => BaxxEarningRule::query()->count() + $specialOffersCount,
+            'packages' => BaxxPackage::query()->count(),
             'purchases' => $this->purchasesCount,
             'statistics' => $rewardsCount,
             'downloads' => Download::query()->count(),
         ];
+    }
+
+    #[On('baxx-packages-changed')]
+    public function refreshPackagesBadge(): void
+    {
+        // Das Ereignis rendert die Seite neu, dabei zählt tabBadges() erneut.
     }
 
     // =====================================================

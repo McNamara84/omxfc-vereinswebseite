@@ -22,7 +22,7 @@
     </div>
 
     <x-table :headers="[
-        ['key' => 'label', 'label' => 'Paket'],
+        ['key' => 'label', 'label' => 'Paket', 'class' => 'whitespace-nowrap'],
         ['key' => 'baxx', 'label' => 'Baxx'],
         ['key' => 'price_cents', 'label' => 'Betrag'],
         ['key' => 'is_active', 'label' => 'Status'],
