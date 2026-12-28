@@ -32,3 +32,9 @@ Die 29 Ziele sind über die Punkte und die Namen im jeweiligen Plan erreichbar. 
 Die [Abdeckung](../resources/maps/maddraxiversum/maryland/coverage.json) umfasst 937 Kacheln von Z7 bis Z12 in 96 WebP-Blöcken. Ein Block enthält bis zu 4 × 4 Kacheln. Die Alphamaske spart den Distrikt aus. Die [Landesgrenze](../resources/maps/maddraxiversum/fog/maryland.json) beruht auf TIGERweb, Staat 24. Die [Ufermaske](../tools/maps/maryland-ufer.json) folgt den mit der Bucht verbundenen Wasserflächen auf Z12. Die Insel bleibt bei der Erzeugung des [Kartennebels](maddraxiversum-laender.md) frei. Zusätzliche kreisförmige Aussparungen um die acht Punkte würden die Ufer verfälschen.
 
 Die [Zugriffstests](../tests/Feature/MaddraxiversumMarylandTest.php) vergleichen unter anderem Pixel am Hafen und auf der Insel vor und nach dem Kauf. Sie prüfen auch die Lage der 29 Ziele anhand von Ursprung, Maßstab und Bildkoordinaten der Pläne.
+
+## Gelände an den Grenzen
+
+Zwischen Sylvaania und Maryland folgen die Bergrücken auf Z7 bis Z12 einem gemeinsamen Höhenmodell (Terrarium). Die Schummerung wird aus der Hangneigung beiderseits der Grenze berechnet. In den Randbereichen gehen die Farben der Vegetation allmählich ineinander über. Auf Z7 bis Z9 gilt das auch für die angrenzenden Karten entlang der Ostküste bis Floydaa. Auf See gehen die Farben am äußeren Rand der Küstenblöcke in die Tiefenkarte der Alanta-See über. Die WebP-Blöcke enthalten den Übergang bereits. Die Alphakanäle und die Freischaltflächen bleiben unverändert.
+
+Der [Kacheltest](../tests/Feature/MaddraxiversumTilesTest.php) vergleicht auf jeder Detailstufe benachbarte Pixelzeilen entlang der Grenze bei 39,72° N und 78,18° W. Er prüft die zusammengesetzte Karte bei freigeschaltetem Sylvaania und Maryland.

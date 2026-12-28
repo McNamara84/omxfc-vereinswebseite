@@ -52,7 +52,7 @@ test('Georgia costs 10 Baxx and grants all four places and the atlas only once',
 test('Georgia and its neighbours keep their land separate while the Atlantic stays free', function (): void {
     $other = new MaddraxiversumFog(['south-carolina', 'north-carolina', 'tennessee', 'floydaa']);
     $georgia = new MaddraxiversumFog(['georgia']);
-    foreach ([[33.756944, -84.390278], [33.7908, -84.1917], [34.875, -83.812], [30.821, -82.285], [31.444737, -81.409936]] as $point) {
+    foreach ([[33.756944, -84.390278], [33.7908, -84.1917], [34.875, -83.812], [30.821, -82.285], [30.94, -82.17], [31.444737, -81.409936]] as $point) {
         expect($other->regionAt(...$point))->toBeNull()
             ->and($georgia->regionAt(...$point))->toBe('georgia');
     }

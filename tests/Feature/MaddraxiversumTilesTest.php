@@ -374,6 +374,39 @@ test('a shared Alpine tile preserves both regions and blends the transparent bor
         ->and($edge)->not->toBe(imagecolorat($ittalya, 512 + 244, 768 + 128) & 0xFFFFFF);
 });
 
+test('the ridges between Sylvaania and Maryland continue across the state line at every detail zoom', function (): void {
+    $this->actingAs($this->unlockedMapMember(['sylvaania', 'maryland']));
+
+    // Jeweils ein 100 Pixel breiter Ausschnitt um 39,72° N und 78,18° W.
+    // Die Grenze verläuft je nach Rundung über eine oder zwei Pixelzeilen.
+    foreach ([
+        ['7/36/48', 0, 150],
+        ['8/72/97', 52, 44],
+        ['9/144/194', 156, 89],
+        ['10/289/388', 107, 177],
+        ['11/579/777', 10, 99],
+        ['12/1158/1554', 72, 198],
+    ] as [$path, $left, $row]) {
+        $response = $this->get("/maddraxiversum/karte/ittalya/{$path}")->assertOk();
+        $tile = imagecreatefromstring($response->streamedContent());
+        foreach ([$row, $row + 1] as $y) {
+            $delta = 0;
+            for ($x = $left; $x < $left + 100; $x++) {
+                $above = imagecolorat($tile, $x, $y - 1);
+                $below = imagecolorat($tile, $x, $y);
+                $this->assertNotSame(0, $above, $path);
+                $this->assertNotSame(0, $below, $path);
+                foreach ([0, 8, 16] as $shift) {
+                    $delta += abs((($above >> $shift) & 255) - (($below >> $shift) & 255));
+                }
+            }
+
+            // Natürliche Helligkeitsunterschiede zulassen. Die alte Kante lag bei 41 bis 60 pro Farbkanal.
+            $this->assertLessThan(25, $delta / 300, $path);
+        }
+    }
+});
+
 test('the Midmeer fills the transition from the Ittalya detail layer to open water', function (): void {
     $admin = $this->actingMember('Admin');
     $this->purchaseMaddraxiversumReward($admin);
@@ -576,6 +609,9 @@ test('the fog reveals the mapped regions and covers the surrounding map at every
         ['4/7/9', [], [], [[116, 199]]],
         // Mit Texx ist das Landesinnere sichtbar. Südlich des Rio Grande bleibt der Nebel.
         ['5/7/13', [[210, 180], [16, 16]], [[18, 139]], []],
+        // Die Pazifa-Grenze darf auch zwischen den Stützpunkten kein Land in Mexiko freilegen.
+        ['6/12/26', [], [[197, 45], [197, 46], [244, 82]], []],
+        ['6/13/26', [], [[55, 135], [55, 136]], []],
         ['6/16/27', [[0, 53]], [], []],
         // Aoona, Sylvaania, Maryland und Virginia sind freigeschaltet.
         ['6/18/24', [[193, 58], [209, 124], [16, 16], [16, 28], [111, 102], [16, 110]], [], []],

@@ -62,6 +62,19 @@ Aruula geht vom vereisten Delta zum Lager der Izekos, fährt mit dem Luftkissenb
 
 Die [Detailkarte](plans/maddraxiversum-thul-izela-2556.md#sichtlinien-und-reiseplan) erläutert die angenäherten Positionen und Sichtlinien. Das Lager liegt innerhalb der Toleranz des [Reiseplans](plans/reiserouten/2-Meeraka.md). Hauptschauplatz und Stadtzeichen nutzen dieselbe Koordinate.
 
+## MX 32 und 33 von Waashton zur KIEW
+
+In [MX 32](https://de.maddraxikon.com/index.php?title=Seelentr%C3%A4ger&oldid=122450) bringen die Hydriten Matt vom Hafen nach [Hykton](https://de.maddraxikon.com/index.php?title=Hykton&oldid=124698). Der eingezeichnete Kurs folgt dem Potomac und der [Chesapeake Bay](https://de.maddraxikon.com/index.php?title=Chesapeake_Bay&oldid=125012) bis zur südlichen Ausfahrt. Erst vor der Küste dreht er nach Norden. So bleibt die Halbinsel zwischen Bucht und Alanta-See unberührt.
+
+[MX 33](https://de.maddraxikon.com/index.php?title=Lautlose_Bedrohung&oldid=122500) führt über [Drytor](https://de.maddraxikon.com/index.php?title=Drytor_%28Stadt%29&oldid=123681) zur [KIEW](https://de.maddraxikon.com/index.php?title=KIEW&oldid=90534). Die beiden Hydritenstädte behalten ihre Ortskoordinaten. Die Lage des Wracks und die Kurse dazwischen sind Schätzungen. Auch die Rückkehr über die Bucht ist angenähert. Für diese Etappe bleibt das Verkehrsmittel offen. Der letzte Abschnitt führt an Land zum Pentagon-Bunker.
+
+## MX 36 und 37 zwischen Waashton und Floydaa
+
+Für den [3-MAT](https://de.maddraxikon.com/index.php?title=3-MAT&oldid=121077) ist keine vollständige Straßenfolge überliefert. Die Karte verwendet auf Hin- und Rückfahrt denselben angenäherten Landweg durch Virginia, die Carolinas und Georgia. Er folgt trockenem Gelände auf der Karte von 2556. Kurze Flussquerungen sind möglich. Auf gemeinsamen Teilstücken kann man beide Etappenberichte über die Auswahl an der Linie öffnen.
+
+- In [MX 36](https://de.maddraxikon.com/index.php?title=Die_S%C3%B6hne_des_Himmels&oldid=122427) wechseln Matt und seine Begleiter vom Laster zum Fußmarsch und schließlich aufs Floß. Der Mangrovenhain bei 29,284° N und 81,699° W und der Floßbauplatz bei 28,55° N und 80,7941° W liegen innerhalb der Toleranzen des [Reiseplans](plans/reiserouten/2-Meeraka.md). Die Floßfahrt endet am Ufer der Insel. Der Romanmarker bleibt bei Canaral.
+- Für [MX 37](https://de.maddraxikon.com/index.php?title=Enth%C3%BCllungen&oldid=122694) zweigt die Rückfahrt in Virginia nach Westen ab. Der letzte Abschnitt folgt dem ehemaligen Highway 66 über die [Theodore Roosevelt Bridge](https://de.maddraxikon.com/index.php?title=Theodore_Roosevelt_Bridge&oldid=124851) zum Haupttor von Waashton.
+
 ## MX 38 von Thul’Izela nach Waashton
 
 Für die [TWILIGHT OF THE GODS](https://de.maddraxikon.com/index.php?title=TWILIGHT_OF_THE_GODS) sind die Fahrt von Island nach Nuu’ork und die Weiterfahrt nach Waashton belegt. Der [Artikel über Aruula](https://de.maddraxikon.com/index.php?title=Aruula) nennt unterwegs die Begegnung mit Mulays Stamm. [MX 38](https://de.maddraxikon.com/index.php?title=In_den_F%C3%A4ngen_des_Weltrats_%28Heftroman%29) beschreibt, wie der Weltrat das Boot vor der Stadtmauer abfängt.
