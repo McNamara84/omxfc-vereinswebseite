@@ -150,7 +150,7 @@ test('MX 46 reunites both paths in Freemont and MX 47 continues through the sout
         ->and($walk['path'])->toContain([35.887, -115.224444], [35.607192, -115.39136])
         ->and($walk['estimated'])->toBeTrue()
         ->and($walk['mode'])->toBe('foot')
-        ->and(array_last($walk['path']))->toBe([34.3, -117.15]);
+        ->and(array_last($walk['path']))->toBe([34.318, -117.183]);
 
     $url = route('maddraxiversum.journeys', 'ittalya');
     $this->actingAs($this->unlockedMapMember(['nevada']))->getJson($url)->assertOk()->assertDontSee('Freemont');

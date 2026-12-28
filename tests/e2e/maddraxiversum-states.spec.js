@@ -706,3 +706,36 @@ test('Nevada unlocks for 20 Baxx and connects Las Vegas to the Strip and the his
     await expect(dialog.locator('.city-plan-label').first()).toBeHidden();
     await expect(dialog.locator('[data-site="homey-airport"]').first()).toBeVisible();
 });
+
+test('Calfoonien unlocks for 50 Baxx and links the El’ay map to its interactive historical plan', async ({ page }) => {
+    test.setTimeout(210_000);
+    await page.setViewportSize({ width: 1440, height: 980 });
+    await login(page, fixture('district-admin').email);
+    await visitFogMap(page, 37.08, -119.68, 10);
+    const map = page.locator('#map');
+    const visible = () => map.evaluate(element =>
+        JSON.parse(element.dataset.places).find(place => place.name === 'El’ay')?.visibleWithFog
+    );
+    expect(await visible()).toBe(false);
+    await map.getByRole('button', { name: /Calfoonien .*50 Baxx freischalten/ }).click();
+    const purchase = page.waitForResponse('**/laender/calfoonien/freischalten');
+    await page.locator('[data-country-confirm]').click();
+    expect((await purchase).status()).toBe(201);
+    await expect.poll(visible, { timeout: 30_000 }).toBe(true);
+    await ready(page, '[data-maddraxiversum-map]');
+    await visitFogMap(page, 34.052222, -118.243611);
+    await expectDetailTiles(page, '702/1635', 12, 60_000);
+    await map.getByRole('button', { name: 'El’ay · Stadt', exact: true }).click();
+    await page.getByRole('button', { name: 'Zum Atlas von Calfoonien' }).click();
+    const dialog = page.getByRole('dialog', { name: 'Schauplätze von Calfoonien' });
+    await expect(dialog.locator('.city-plan-map img')).toHaveJSProperty('naturalWidth', 1152);
+    await dialog.locator('[data-plan-next]').press('Enter');
+    const plan = dialog.locator('[data-plan-for="stadtplan"]');
+    await expect(plan).toBeVisible();
+    await expect(plan.getByText('Tempel der Lady', { exact: true })).toBeVisible();
+    await page.setViewportSize({ width: 390, height: 844 });
+    await plan.locator('[data-section="arco-plaza"]').press('Space');
+    await expect(plan).toBeHidden();
+    await expect(dialog.locator('[data-plan-year]')).toHaveText('2517–2521');
+    await expect(dialog.locator('[data-plan-scale]')).toBeVisible();
+});

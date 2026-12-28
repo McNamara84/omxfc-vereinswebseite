@@ -6,6 +6,7 @@ import '../css/maddraxiversum-north-carolina.css';
 import '../css/maddraxiversum-texx.css';
 import '../css/maddraxiversum-new-mexico.css';
 import '../css/maddraxiversum-oklahoma.css';
+import '../css/maddraxiversum-calfoonien.css';
 
 const kinds = {
     town: 'Stadtviertel', other: 'Schauplatz', ruin: 'Ruine', old: 'Früherer Ort',
@@ -105,6 +106,7 @@ export function mountCityPlan(dialog, labelsToggle, fogToggle, signal) {
     const details = find('details');
     const summary = details.querySelector('summary');
     const defaultSummary = summary.textContent;
+    const inserts = dialog.querySelectorAll('[data-plan-for]');
     const entries = Object.entries(sections);
     let current, selected, fog, selectedButton;
 
@@ -171,6 +173,7 @@ export function mountCityPlan(dialog, labelsToggle, fogToggle, signal) {
             seen.add(group);
             if (group === section.group) views.append(navButton(key, name, key === id));
         }
+        for (const insert of inserts) insert.hidden = insert.dataset.planFor !== id;
         if (year) year.textContent = section.year ?? '2556';
         if (profile) {
             profile.hidden = !section.profile;
@@ -185,7 +188,7 @@ export function mountCityPlan(dialog, labelsToggle, fogToggle, signal) {
         const zoom = section.diagramImage ? 'Schema' : 'Z' + (section.zoom ?? 12) + (section.scale > 1 ? '   /   ×' + section.scale : '');
         find('[data-plan-zoom]').textContent = name + '   /   ' + (section.profile ? section.name : zoom);
         const scale = find('[data-plan-scale]');
-        scale.hidden = Boolean(section.diagramImage);
+        scale.hidden = Boolean(section.diagramImage || section.schema);
         dialog.classList.toggle('city-plan-diagram', Boolean(section.diagramImage));
         scale.textContent = section.distance ?? (section.scale === 4 ? '500 m' : '250 m');
         scale.dataset.zoom = section.zoom ?? 12;
@@ -233,8 +236,8 @@ export function mountCityPlan(dialog, labelsToggle, fogToggle, signal) {
         const point = section.points.find(p => p.site === siteId);
         select(point);
         loadImage();
-        scroll.scrollLeft = (point?.x ?? 576) / 1152 * scroll.scrollWidth - scroll.clientWidth / 2;
-        scroll.scrollTop = section.profile ? 0 : (point?.y ?? 406) / 812 * scroll.scrollHeight - scroll.clientHeight / 2;
+        scroll.scrollLeft = section.schema ? 0 : (point?.x ?? 576) / 1152 * scroll.scrollWidth - scroll.clientWidth / 2;
+        scroll.scrollTop = section.profile || section.schema ? 0 : (point?.y ?? 406) / 812 * scroll.scrollHeight - scroll.clientHeight / 2;
     }
 
     function navigate(id) {

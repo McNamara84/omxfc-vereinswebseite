@@ -99,6 +99,12 @@ Der [Absturz im Grenzgebiet](maddraxiversum-arizona.md#mx-46-am-dam) bleibt bei 
 
 Nach dem Wiedersehen kehren beide zur Residenz zurück. Hier beginnt [der Fußweg durch die Mojave](maddraxiversum-nevada.md#mx-46-und-47) über einen geschätzten Pass im Korridor der früheren Interstate 15. Die Romanmarke von MX 46 liegt am Stadtpunkt von Las Vegas. Nevada, Arizona und der Zyklus Meeraka haben getrennte Freischaltungen. Ohne Arizona nennt die Kurzfassung nur die Stationen in Nevada.
 
+## In Calfoonien
+
+In MX 47 führt der angenäherte Fußweg vom Pass an der Grenze zu Nevada über das Nachtlager und den Teich zum Lager der Drakullen. Die Biisonkarren fahren über den Cajon Pass auf den früheren Flugplatz von Riverside. An diesen Punkt schließen der Aufstieg und der Flug auf Bellits in MX 48 an. MX 49 beginnt am Arco Plaza und endet in Takeos Enklave.
+
+In MX 57 führt der geschätzte Weg über den Tejon-Pass und die Felsenbucht zum früheren Dead End bei Fresno. MX 58 setzt in Fresno an und endet über Rayys Dorf und die Schädellinie an der Pfahlbausiedlung. Die hellblaue Linie im [Vergleich des Atlas](maddraxiversum-calfoonien.md) ordnet die Türme von Sub’Sisco räumlich zu. Sie gehört zu keiner Flugstrecke. Die Romanmarken 58 und 59 bleiben am freien Meeresort. Für die landseitigen Details braucht man Calfoonien und den jeweiligen Zyklus.
+
 ## Expedition und Kratersee
 
 Grundlage für die 50 Romane und 41 Etappen sind die korrigierten Pläne `docs/plans/reiserouten/3-Expedition.md` und `docs/plans/reiserouten/4-Kratersee.md`. Der [Figma-Entwurf](https://www.figma.com/design/6Tau95fWdKDKxEzYjIWRUk/Maddraxiversum?node-id=271-230) und das [Prüfblatt](https://www.figma.com/design/6Tau95fWdKDKxEzYjIWRUk/Maddraxiversum?node-id=272-205) zeigen die Umsetzung am Kratersee.

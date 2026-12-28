@@ -13,6 +13,7 @@ import texxPlans from '../../resources/views/maddraxiversum/texx-plans.blade.php
 import newMexico from '../../resources/maps/maddraxiversum/new-mexico.json';
 import arizona from '../../resources/maps/maddraxiversum/arizona.json';
 import nevada from '../../resources/maps/maddraxiversum/nevada.json';
+import calfoonien from '../../resources/maps/maddraxiversum/calfoonien.json';
 import oklahoma from '../../resources/maps/maddraxiversum/oklahoma.json';
 import arkansas from '../../resources/maps/maddraxiversum/arkansas.json';
 import arkansasPlans from '../../resources/views/maddraxiversum/arkansas-plans.blade.php?raw';
@@ -864,11 +865,17 @@ function openCityPlan(name = 'Waashton', admin = true, fog = true) {
     const dialog = find('[data-city-plan]');
     const atlas = places.find(p => p.name === name).planAtlas ?? 'waashton';
     dialog.dataset.atlas = atlas;
-    const catalogue = { maryland, waashton, floydaa, virginia, tennessee, 'north-carolina': northCarolina, 'south-carolina': southCarolina, georgia, texx, arkansas, 'new-mexico': newMexico, oklahoma, arizona, nevada }[atlas];
+    const catalogue = { maryland, waashton, floydaa, virginia, tennessee, 'north-carolina': northCarolina, 'south-carolina': southCarolina, georgia, texx, arkansas, 'new-mexico': newMexico, oklahoma, arizona, nevada, calfoonien }[atlas];
     if (atlas === 'arkansas') dialog.querySelector('[data-plan-lines]').insertAdjacentHTML('beforebegin', arkansasPlans);
     if (atlas === 'texx') dialog.querySelector('[data-plan-lines]').insertAdjacentHTML('beforebegin', texxPlans);
     if (atlas === 'georgia') dialog.querySelector('[data-plan-lines]').insertAdjacentHTML('beforebegin', georgiaPlans);
     dialog.dataset.cityPlan = JSON.stringify(catalogue);
+    if (atlas === 'calfoonien') {
+        dialog.querySelector('.city-plan-map').insertAdjacentHTML('beforeend', `
+            <button data-plan-for="san-jose" data-section="san-jose-plan" hidden>Detailplan öffnen</button>
+            <section data-plan-for="san-jose-plan" hidden><button data-section="san-jose">Plan schließen</button></section>
+        `);
+    }
     const profiles = Object.entries(catalogue.sections).filter(([, section]) => section.profile);
     if (profiles.length) {
         const profile = document.createElement('section');
@@ -950,6 +957,23 @@ it('links the Strip before the explosion to the crater and keeps the water tunne
     select('[data-site="schacht"]').click();
     select('[data-plan-next]').click();
     expect(select('.city-plan-map img').getAttribute('src')).toBe('/karte/ittalya/nevada/freemont?review=token');
+});
+
+it('opens and closes the San José inset without leaving its paid atlas', () => {
+    const dialog = openCityPlan('San José', false);
+    const open = dialog.querySelector('[data-plan-for="san-jose"]');
+    const inset = dialog.querySelector('[data-plan-for="san-jose-plan"]');
+    expect(open.hidden).toBe(false);
+    expect(inset.hidden).toBe(true);
+    open.click();
+    expect(open.hidden).toBe(true);
+    expect(inset.hidden).toBe(false);
+    expect(dialog.querySelector('[data-plan-scale]').hidden).toBe(true);
+    expect(dialog.querySelector('img').getAttribute('src')).toBe('/karte/ittalya/calfoonien/san-jose-plan?review=token');
+    inset.querySelector('button').click();
+    expect(inset.hidden).toBe(true);
+    expect(dialog.querySelector('[data-plan-scale]').hidden).toBe(false);
+    expect(document.activeElement.dataset.section).toBe('san-jose');
 });
 
 it('connects the Graancan map to the refuge and restores its scale on the way back', () => {

@@ -56,7 +56,7 @@ test('each detail catalogue covers every zoom through 12 and references private 
             $this->assertSame([1024, 1024, IMAGETYPE_WEBP], array_slice(getimagesize($path), 0, 3), $path);
         }
     }
-})->with(['ittalya', 'suizza', 'doyzland', 'beljeq', 'fraace', 'britana', 'alanta', 'sveedi', 'thul-izela', 'new-york', 'new-jersey', 'sylvaania', 'district-of-columbia', 'maryland', 'floydaa', 'virginia', 'tennessee', 'north-carolina', 'south-carolina', 'georgia', 'texx', 'arkansas', 'new-mexico', 'oklahoma', 'arizona', 'nevada', 'nordmeer', 'pazifa', 'midaa', 'randmeere']);
+})->with(['ittalya', 'suizza', 'doyzland', 'beljeq', 'fraace', 'britana', 'alanta', 'sveedi', 'thul-izela', 'new-york', 'new-jersey', 'sylvaania', 'district-of-columbia', 'maryland', 'floydaa', 'virginia', 'tennessee', 'north-carolina', 'south-carolina', 'georgia', 'texx', 'arkansas', 'new-mexico', 'oklahoma', 'arizona', 'nevada', 'calfoonien', 'nordmeer', 'pazifa', 'midaa', 'randmeere']);
 
 test('low zoom tiles reuse the rendered PNG only after authorization and for matching source, coordinates and fog', function (): void {
     $owner = $this->unlockedMapMember(['doyzland']);
@@ -214,6 +214,14 @@ test('all six detail levels return the right 256 pixel crop under the fog', func
         [12, 902, 1619, 153, 233], [12, 898, 1618, 224, 12], [12, 891, 1614, 50, 77],
         [12, 927, 1697, 93, 100], [12, 962, 1693, 192, 5], [12, 972, 1689, 104, 163],
         [12, 939, 1719, 200, 61], [12, 889, 1619, 50, 214], [12, 887, 1619, 113, 216],
+    ]],
+    'Calfoonien von Heerlon bis Borrego Springs' => ['calfoonien', [
+        [7, 21, 51, 245, 28], [8, 43, 102, 234, 56], [9, 87, 204, 212, 112],
+        [10, 175, 408, 169, 224], [11, 351, 817, 83, 192], [12, 702, 1635, 166, 129],
+        [12, 655, 1585, 165, 110], [12, 661, 1589, 40, 124], [12, 663, 1592, 246, 191],
+        [12, 685, 1598, 30, 133], [12, 684, 1611, 48, 139], [12, 680, 1548, 239, 129],
+        [12, 665, 1571, 193, 154], [12, 696, 1600, 161, 120], [12, 695, 1584, 92, 7],
+        [12, 711, 1636, 188, 226], [12, 703, 1626, 171, 193], [12, 723, 1646, 233, 99],
     ]],
     'Nevada von Las Vegas über die Mojave bis nach Reeno' => ['nevada', [
         [7, 23, 50, 16, 47], [8, 46, 100, 32, 95], [9, 92, 200, 64, 191],

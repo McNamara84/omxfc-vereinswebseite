@@ -1,0 +1,76 @@
+.city-plan-map:has(.ca-schema:not([hidden])) {
+    min-width: 0;
+    height: 100%;
+    aspect-ratio: auto;
+}
+.city-plan-map .ca-schema:not([hidden]) {
+    position: relative;
+    min-height: 100%;
+    display: grid;
+    place-items: center;
+    padding: 3% 5% max(4%, 35px);
+    background: #041622a6;
+    color: #fff9ef;
+}
+.ca-panel {
+    display: grid;
+    gap: clamp(8px, 1cqw, 12px);
+    width: 100%;
+    max-width: 1036px;
+    background: #0c2534;
+    border-radius: 18px;
+    padding: clamp(14px, 2cqw, 24px);
+}
+.ca-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+.ca-heading h3 { font: 700 clamp(20px, 2.6cqw, 30px)/1.2 'Source Serif 4', serif; }
+.ca-heading p, .ca-row h4 span {
+    display: block;
+    font: 600 clamp(11px, 1.15cqw, 14px)/1.6 'IBM Plex Mono', monospace;
+    letter-spacing: .06em;
+    color: var(--gold);
+}
+.ca-row {
+    display: grid;
+    grid-template-columns: 1.6fr repeat(3, 3fr);
+    gap: 8px;
+}
+.city-plan-map .ca-schema button, .city-plan-map .ca-open {
+    position: static;
+    transform: none;
+    aspect-ratio: auto;
+    width: auto;
+    color: #fff9ef;
+    background: #116667;
+    border-radius: 9px;
+    padding: .6em 1em;
+}
+.city-plan-map .ca-open { position: absolute; top: 3%; right: 3%; }
+.ca-row h4, .city-plan-map .ca-row :is(a, button) {
+    display: block;
+    border-radius: 9px;
+    padding: clamp(10px, 1.1cqw, 14px);
+    text-align: left;
+    background: #fff8eb;
+    color: #133242;
+    font: 500 clamp(14px, 1.4cqw, 16px)/1.3 'Figtree', sans-serif;
+    overflow-wrap: anywhere;
+}
+.ca-row h4 { background: #203d4b; color: #fff9ef; font-weight: 700; }
+.city-plan-map .ca-row button { background: #c9efdf; }
+.ca-row strong { display: block; font-size: 1.12em; margin-bottom: .3em; }
+.ca-panel > p { font-size: 14px; color: #c6dce1; }
+.city-plan-map :is(.ca-open, .ca-schema a, .ca-schema button):is(:hover, :focus-visible) {
+    outline: 3px solid var(--gold);
+    outline-offset: 1px;
+    text-decoration: underline;
+}
+@container (max-width: 760px) {
+    .ca-row { grid-template-columns: 1fr; }
+    .ca-row h4 span { display: inline; margin-right: 1em; }
+    .ca-heading { flex-wrap: wrap; }
+}

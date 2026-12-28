@@ -43,6 +43,9 @@
                     <g data-plan-lines></g>
                 </svg>
                 <div data-plan-points role="group" aria-label="Schauplätze"></div>
+                @if ($atlas === 'calfoonien')
+                    @include('maddraxiversum.calfoonien-plans')
+                @endif
                 <span data-plan-scale></span>
                 <small>Maddraxikon ·
                     @if (in_array($atlas, ['south-carolina', 'georgia', 'texx', 'arkansas'], true)) USGS 3DEP · @endif
