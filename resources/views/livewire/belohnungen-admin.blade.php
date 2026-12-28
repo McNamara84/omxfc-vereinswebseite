@@ -3,7 +3,7 @@
         <x-ui.page-header
             eyebrow="Adminbereich"
             title="Belohnungen - Admin"
-            description="Verwalte Belohnungen, Vergaberegeln, Downloads und Freischaltungen in einer zentralen Administrationsansicht."
+            description="Verwalte Belohnungen, Vergaberegeln, Baxx-Pakete, Downloads und Freischaltungen in einer zentralen Administrationsansicht."
         >
             <x-slot:actions>
                 <x-button label="Maddraxikon-Baxx" link="{{ route('rewards.admin.maddraxikon') }}" wire:navigate icon="o-book-open" class="btn-primary" />
@@ -406,6 +406,10 @@
                     @endscope
                 </x-table>
 
+            </x-tab>
+
+            <x-tab name="packages" label="Baxx-Pakete" icon="o-banknotes" :badge="$tabBadges['packages']" badge-class="badge-accent">
+                <livewire:baxx-pakete-admin />
             </x-tab>
 
             <x-tab name="purchases" label="Freischaltungen" icon="o-shopping-cart" :badge="$tabBadges['purchases']" badge-class="badge-info">

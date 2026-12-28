@@ -25,6 +25,7 @@ Offizielle Laravel-13-Anwendung für die Vereinswebseite des **Offizieller MADDR
     - [Entwicklungsumgebung starten](#entwicklungsumgebung-starten)
     - [Datenbank seeden](#datenbank-seeden)
   - [Maddrax-Charakter-Editor und Regelquellen](#maddrax-charakter-editor-und-regelquellen)
+  - [Baxx-Pakete verwalten](#baxx-pakete-verwalten)
   - [Maddraxikon-Baxx-Regeln verwalten](#maddraxikon-baxx-regeln-verwalten)
   - [Maddraxikon-Bewertungen in Rezensionen](#maddraxikon-bewertungen-in-rezensionen)
   - [Cover-Bewertungen](#cover-bewertungen)
@@ -607,6 +608,15 @@ Regelbezug, Testnachweise und Betriebsgrenzen stehen im
 4. `php artisan test --filter Rpg`,
    `npm run test:vitest -- tests/Vitest/char-editor.test.js` und
    `npm run test:e2e:docker -- tests/e2e/char-editor.spec.js --project=chromium` ausführen.
+
+## Baxx-Pakete verwalten
+
+Admins legen unter `/belohnungen/admin` im Tab „Baxx-Pakete“ fest, wie viele Baxx es
+für welchen Euro-Betrag gibt. Zum Start gibt es 1 Baxx für 5 € und 5 Baxx für 20 €.
+Pakete lassen sich bearbeiten und deaktivieren, aber nicht löschen.
+
+Der Schalter für die Seite `/baxx-kaufen` ist standardmäßig aus. Die Seite selbst folgt
+mit einem späteren Update. Bleibt der Schalter an, ist sie danach sofort sichtbar.
 
 ## Maddraxikon-Baxx-Regeln verwalten
 
