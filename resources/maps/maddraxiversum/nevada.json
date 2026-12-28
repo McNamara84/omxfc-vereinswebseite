@@ -1,0 +1,4285 @@
+{
+    "name": "Nevada",
+    "sections": {
+        "uebersicht": {
+            "group": "Karte",
+            "name": "Z7 · Übersicht",
+            "title": "Nevada",
+            "category": "Meeraka",
+            "description": "Zwischen den Bergrücken des Nordens liegt trockenes Grasland. Im Westen handeln die Bewohner von Reeno. Südlich der kahlen Berge um Las Vegas beginnt die Mojave. Wähle eine Stadt oder zoome ins Tal.",
+            "note": "Reeno liegt im Westen, Las Vegas im Süden. Der frühere Stausee liegt östlich von Las Vegas.",
+            "url": "https://de.maddraxikon.com/index.php?title=Nevada&oldid=125073",
+            "next": "sueden",
+            "mapImage": "karte-uebersicht",
+            "zoom": 7,
+            "origin": [
+                5160,
+                12166
+            ],
+            "scale": 1,
+            "scaleWidth": 105,
+            "distance": "100 km",
+            "points": [
+                {
+                    "site": "las-vegas",
+                    "x": 744,
+                    "y": 682,
+                    "labelX": 681,
+                    "labelY": 621,
+                    "width": 111,
+                    "direction": "Im Süden des Ausschnitts",
+                    "next": "las-vegas",
+                    "marker": true
+                },
+                {
+                    "site": "reeno",
+                    "x": 318,
+                    "y": 295,
+                    "labelX": 348,
+                    "labelY": 295,
+                    "width": 70,
+                    "direction": "Im Westen des Ausschnitts",
+                    "next": "reeno",
+                    "marker": true
+                },
+                {
+                    "site": "nevada-state-prison",
+                    "x": 325,
+                    "y": 339,
+                    "labelX": 355,
+                    "labelY": 339,
+                    "width": 215,
+                    "direction": "Im Westen des Ausschnitts",
+                    "next": "prison",
+                    "marker": true
+                }
+            ],
+            "labels": [
+                {
+                    "name": "NEVADA",
+                    "x": 558,
+                    "y": 393,
+                    "kind": "state"
+                }
+            ],
+            "worldLabels": [
+                {
+                    "name": "Mojave-Wüste",
+                    "x": 711,
+                    "y": 757,
+                    "kind": "range"
+                },
+                {
+                    "name": "Sierra Nevada",
+                    "x": 295,
+                    "y": 552,
+                    "kind": "range"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Orientierung",
+                    "text": "Las Vegas im Süden des Ausschnitts · Reeno im Westen des Ausschnitts · Nevada State Prison im Westen des Ausschnitts."
+                },
+                {
+                    "heading": "Maddraxikon",
+                    "text": "Nevada · Fassung 125073"
+                }
+            ]
+        },
+        "sueden": {
+            "group": "Karte",
+            "name": "Z8 · Süden",
+            "title": "Der Süden Nevadas",
+            "category": "Nevada",
+            "description": "Im Süden laufen die Bergketten auf das Tal von Las Vegas zu. Im Felsland östlich der Stadt verraten einzelne Tümpel den früheren Lake Mead. Der Colorado zieht nach Süden weiter.",
+            "note": "Die Mojave beginnt südlich der Bergketten bei Las Vegas.",
+            "url": "https://de.maddraxikon.com/index.php?title=Nevada&oldid=125073",
+            "next": "talkessel",
+            "mapImage": "karte-sueden",
+            "zoom": 8,
+            "origin": [
+                11093,
+                25164
+            ],
+            "scale": 1,
+            "scaleWidth": 102,
+            "distance": "50 km",
+            "points": [
+                {
+                    "site": "las-vegas",
+                    "x": 715,
+                    "y": 532,
+                    "labelX": 574,
+                    "labelY": 532,
+                    "width": 111,
+                    "direction": "In der Mitte des Ausschnitts",
+                    "next": "las-vegas",
+                    "marker": true
+                }
+            ],
+            "labels": [
+                {
+                    "name": "Mojave-Wüste",
+                    "x": 710,
+                    "y": 601,
+                    "kind": "range"
+                },
+                {
+                    "name": "Lake Mead",
+                    "x": 840,
+                    "y": 522,
+                    "kind": "water"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Orientierung",
+                    "text": "Las Vegas in der Mitte des Ausschnitts."
+                },
+                {
+                    "heading": "Maddraxikon",
+                    "text": "Nevada · Fassung 125073"
+                }
+            ]
+        },
+        "talkessel": {
+            "group": "Karte",
+            "name": "Z9 · Talkessel",
+            "title": "Las Vegas",
+            "category": "Stadt",
+            "description": "Die Stadt füllt das Becken fast bis zu den kahlen Hängen. Wer von Osten kommt, überquert erst die staubige Ebene. 2554 fliegen Luftschiffe Bier aus Las Vegas nach Lancaster.",
+            "note": "Das Tal öffnet sich nach Süden. Im Osten trennen die Berge die Stadt vom früheren See.",
+            "url": "https://de.maddraxikon.com/index.php?title=Las_Vegas&oldid=125078",
+            "next": "becken",
+            "mapImage": "karte-talkessel",
+            "zoom": 9,
+            "origin": [
+                23011,
+                50976
+            ],
+            "scale": 1,
+            "scaleWidth": 101,
+            "distance": "25 km",
+            "points": [
+                {
+                    "site": "las-vegas",
+                    "x": 605,
+                    "y": 415,
+                    "labelX": 464,
+                    "labelY": 415,
+                    "width": 111,
+                    "direction": "In der Mitte des Ausschnitts",
+                    "next": "las-vegas",
+                    "marker": true
+                }
+            ],
+            "labels": [
+                {
+                    "name": "Mojave-Wüste",
+                    "x": 678,
+                    "y": 616,
+                    "kind": "range"
+                },
+                {
+                    "name": "Lake Mead",
+                    "x": 807,
+                    "y": 390,
+                    "kind": "water"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Orientierung",
+                    "text": "Las Vegas in der Mitte des Ausschnitts."
+                },
+                {
+                    "heading": "Maddraxikon",
+                    "text": "Las Vegas · Fassung 125078"
+                }
+            ]
+        },
+        "becken": {
+            "group": "Karte",
+            "name": "Z10 · Becken",
+            "title": "Stadt und See",
+            "category": "Nevada",
+            "description": "Zwischen dem Tal von Vegas und dem Colorado liegt eine Kette schroffer Bergrücken. Im früheren Stausee blieben nur flache Restgewässer. Am Südende steht der Dam auf der Grenze zu Arizona.",
+            "note": "Die Staumauer und ihr Innenplan gehören zur Freischaltung von Arizona.",
+            "url": "https://de.maddraxikon.com/index.php?title=Nevada&oldid=125073",
+            "next": "stadtrand",
+            "mapImage": "karte-becken",
+            "zoom": 10,
+            "origin": [
+                46789,
+                102405
+            ],
+            "scale": 1,
+            "scaleWidth": 81,
+            "distance": "10 km",
+            "points": [
+                {
+                    "site": "las-vegas",
+                    "x": 443,
+                    "y": 377,
+                    "labelX": 302,
+                    "labelY": 377,
+                    "width": 111,
+                    "direction": "In der Mitte des Ausschnitts",
+                    "next": "las-vegas",
+                    "marker": true
+                },
+                {
+                    "site": "lake-mead",
+                    "x": 725,
+                    "y": 490,
+                    "labelX": 585,
+                    "labelY": 445,
+                    "width": 116,
+                    "direction": "In der Mitte des Ausschnitts",
+                    "next": "lake-mead",
+                    "marker": true
+                }
+            ],
+            "worldLabels": [
+                {
+                    "name": "Colorado",
+                    "x": 697,
+                    "y": 659,
+                    "kind": "water"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Orientierung",
+                    "text": "Las Vegas in der Mitte des Ausschnitts · Lake Mead in der Mitte des Ausschnitts."
+                },
+                {
+                    "heading": "Maddraxikon",
+                    "text": "Nevada · Fassung 125073"
+                }
+            ]
+        },
+        "stadtrand": {
+            "group": "Karte",
+            "name": "Z11 · Stadtrand",
+            "title": "Am Rand des Tals",
+            "category": "Las Vegas",
+            "description": "Vom Rand der Ebene führt der Blick auf die dicht bebaute Stadt. Freemont liegt nördlich der Glücksmeile. Der frühere Vorposten und die Handelsstationen sind im Rückblick von 2517 zu sehen.",
+            "note": "Die Lage des Vorpostens am östlichen Zugang ist geschätzt.",
+            "url": "https://de.maddraxikon.com/index.php?title=Las_Vegas&oldid=125078",
+            "next": "zentrum",
+            "mapImage": "karte-stadtrand",
+            "zoom": 11,
+            "origin": [
+                93904,
+                205253
+            ],
+            "scale": 1,
+            "scaleWidth": 81,
+            "distance": "5 km",
+            "points": [
+                {
+                    "site": "las-vegas",
+                    "x": 561,
+                    "y": 312,
+                    "labelX": 591,
+                    "labelY": 312,
+                    "width": 111,
+                    "direction": "In der Mitte des Ausschnitts",
+                    "next": "las-vegas",
+                    "marker": true
+                },
+                {
+                    "site": "madalayay",
+                    "x": 505,
+                    "y": 462,
+                    "labelX": 535,
+                    "labelY": 462,
+                    "width": 133,
+                    "direction": "In der Mitte des Ausschnitts",
+                    "next": "madalayay",
+                    "marker": true
+                },
+                {
+                    "site": "vorposten",
+                    "x": 780,
+                    "y": 518,
+                    "labelX": 687,
+                    "labelY": 469,
+                    "width": 186,
+                    "direction": "Im Osten des Ausschnitts",
+                    "next": "vorposten",
+                    "marker": true
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Orientierung",
+                    "text": "Las Vegas in der Mitte des Ausschnitts · MA’DALAY’AY in der Mitte des Ausschnitts · Vorposten · 2517 im Osten des Ausschnitts."
+                },
+                {
+                    "heading": "Maddraxikon",
+                    "text": "Las Vegas · Fassung 125078"
+                }
+            ]
+        },
+        "zentrum": {
+            "group": "Karte",
+            "name": "Z12 · Zentrum",
+            "title": "Die Glücksmeile",
+            "category": "Las Vegas",
+            "description": "Ein heller Streifen verbindet die großen Spielhäuser. Zwischen ihnen klafft der Krater des SEESAWS PALLAS. Am Südende der Meile liegt das MA’DALAY’AY. Der Stadtplan trennt die einzelnen Häuser voneinander.",
+            "note": "Im Rückblick von 2517 ist das SEESAWS PALLAS noch erhalten.",
+            "url": "https://de.maddraxikon.com/index.php?title=Las_Vegas&oldid=125078",
+            "next": "spielhaeuser",
+            "mapImage": "karte-zentrum",
+            "zoom": 12,
+            "origin": [
+                188258,
+                410890
+            ],
+            "scale": 1,
+            "scaleWidth": 97,
+            "distance": "3 km",
+            "points": [
+                {
+                    "site": "las-vegas",
+                    "x": 671,
+                    "y": 240,
+                    "labelX": 701,
+                    "labelY": 240,
+                    "width": 111,
+                    "direction": "Im Norden des Ausschnitts",
+                    "next": "las-vegas",
+                    "marker": true
+                },
+                {
+                    "site": "madalayay",
+                    "x": 559,
+                    "y": 539,
+                    "labelX": 589,
+                    "labelY": 539,
+                    "width": 133,
+                    "direction": "In der Mitte des Ausschnitts",
+                    "next": "madalayay",
+                    "marker": true
+                },
+                {
+                    "site": "seesaws-pallas",
+                    "x": 556,
+                    "y": 453,
+                    "labelX": 352,
+                    "labelY": 453,
+                    "width": 174,
+                    "direction": "In der Mitte des Ausschnitts",
+                    "next": "krater",
+                    "marker": true
+                }
+            ],
+            "labels": [
+                {
+                    "name": "Glücksmeile",
+                    "x": 678,
+                    "y": 379,
+                    "kind": "range"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Orientierung",
+                    "text": "Las Vegas im Norden des Ausschnitts · MA’DALAY’AY in der Mitte des Ausschnitts · SEESAWS PALLAS in der Mitte des Ausschnitts."
+                },
+                {
+                    "heading": "Maddraxikon",
+                    "text": "Las Vegas · Fassung 125078"
+                }
+            ]
+        },
+        "las-vegas": {
+            "group": "Las Vegas",
+            "name": "Stadtort",
+            "title": "Las Vegas",
+            "category": "Stadt",
+            "description": "Die Stadt hat ihren alten Namen behalten. Glanz und Reichtum konzentrierten sich auf die Prachtbauten, während an den Rändern einfache Herbergen und dunkle Kneipen lagen. Der letzte Handelsbeleg stammt aus dem Jahr 2554.",
+            "note": "Im Norden liegt Freemont. Die Glücksmeile zieht sich von dort nach Süden.",
+            "url": "https://de.maddraxikon.com/index.php?title=Las_Vegas&oldid=125078",
+            "next": "freemont",
+            "mapImage": "karte-zentrum",
+            "zoom": 12,
+            "origin": [
+                188258,
+                410890
+            ],
+            "scale": 1,
+            "scaleWidth": 97,
+            "distance": "3 km",
+            "points": [
+                {
+                    "site": "las-vegas",
+                    "x": 671,
+                    "y": 240,
+                    "labelX": 701,
+                    "labelY": 240,
+                    "width": 111,
+                    "direction": "Im Norden des Ausschnitts",
+                    "next": "freemont",
+                    "marker": true
+                },
+                {
+                    "site": "madalayay",
+                    "x": 559,
+                    "y": 539,
+                    "labelX": 589,
+                    "labelY": 539,
+                    "width": 133,
+                    "direction": "In der Mitte des Ausschnitts",
+                    "next": "madalayay",
+                    "marker": true
+                },
+                {
+                    "site": "seesaws-pallas",
+                    "x": 556,
+                    "y": 453,
+                    "labelX": 352,
+                    "labelY": 453,
+                    "width": 174,
+                    "direction": "In der Mitte des Ausschnitts",
+                    "next": "krater",
+                    "marker": true
+                }
+            ],
+            "labels": [
+                {
+                    "name": "Glücksmeile",
+                    "x": 678,
+                    "y": 379,
+                    "kind": "range"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Orientierung",
+                    "text": "Las Vegas im Norden des Ausschnitts · MA’DALAY’AY in der Mitte des Ausschnitts · SEESAWS PALLAS in der Mitte des Ausschnitts."
+                },
+                {
+                    "heading": "Maddraxikon",
+                    "text": "Las Vegas · Fassung 125078"
+                }
+            ]
+        },
+        "freemont": {
+            "group": "Las Vegas",
+            "name": "Freemont",
+            "title": "Freemont",
+            "category": "Stadtviertel",
+            "description": "Jethro bringt Hedge aus Bensons Unterkunft in ein aufgegebenes Kasino in Freemont. Hier liegt sein Versteck. Im Kampf gegen die Männer des Gudfaddas gewinnt Matt sein Gedächtnis zurück.",
+            "note": "Die Lage des Viertels folgt der historischen Fremont Street. Das Kasino ist nicht genau verortet.",
+            "url": "https://de.maddraxikon.com/index.php?title=Freemont&oldid=125079",
+            "next": "zwischenetage",
+            "year": "2517",
+            "mapImage": "karte-freemont",
+            "zoom": 12,
+            "origin": [
+                188337,
+                410742
+            ],
+            "scale": 1,
+            "scaleWidth": 97,
+            "distance": "3 km",
+            "points": [
+                {
+                    "site": "freemont",
+                    "x": 573,
+                    "y": 406,
+                    "labelX": 433,
+                    "labelY": 406,
+                    "width": 110,
+                    "direction": "In der Mitte des Ausschnitts",
+                    "next": "zwischenetage",
+                    "marker": true
+                },
+                {
+                    "site": "madalayay",
+                    "x": 480,
+                    "y": 687,
+                    "labelX": 510,
+                    "labelY": 687,
+                    "width": 133,
+                    "direction": "Im Süden des Ausschnitts",
+                    "next": "madalayay",
+                    "marker": true
+                },
+                {
+                    "site": "gluecksmeile",
+                    "x": 478,
+                    "y": 600,
+                    "labelX": 508,
+                    "labelY": 600,
+                    "width": 128,
+                    "direction": "Im Süden des Ausschnitts",
+                    "next": "spielhaeuser",
+                    "marker": true
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Orientierung",
+                    "text": "Freemont in der Mitte des Ausschnitts · MA’DALAY’AY im Süden des Ausschnitts · Glücksmeile im Süden des Ausschnitts."
+                },
+                {
+                    "heading": "Maddraxikon",
+                    "text": "Freemont · Fassung 125079"
+                }
+            ]
+        },
+        "zwischenetage": {
+            "group": "Las Vegas",
+            "name": "Zwischenetage",
+            "title": "Das leere Kasino",
+            "category": "Freemont",
+            "description": "Jethro verbirgt sich in einer schwer erreichbaren Zwischenetage. Als die Männer des Gudfaddas eindringen, zerbrechen Öllampen. Das alte Holz fängt Feuer. Unter dem Viertel endet der Stollen vom Dam.",
+            "note": "Im Schema liegt die Zwischenetage über dem Schacht nach Freemont.",
+            "url": "https://de.maddraxikon.com/index.php?title=Freemont&oldid=125079",
+            "next": "wasserstollen",
+            "year": "2517",
+            "diagramImage": "wasserstollen",
+            "points": [
+                {
+                    "site": "stolleneingang",
+                    "x": 258,
+                    "y": 297,
+                    "labelX": 292,
+                    "labelY": 297,
+                    "width": 73,
+                    "direction": "Links im Plan",
+                    "next": "freemont"
+                },
+                {
+                    "site": "pipe-kart",
+                    "x": 548,
+                    "y": 626,
+                    "labelX": 482,
+                    "labelY": 675,
+                    "width": 132,
+                    "direction": "Unten in der Mitte im Plan",
+                    "next": "wasserstollen"
+                },
+                {
+                    "site": "schacht",
+                    "x": 918,
+                    "y": 467,
+                    "labelX": 770,
+                    "labelY": 467,
+                    "width": 114,
+                    "direction": "Rechts im Plan",
+                    "next": "freemont"
+                },
+                {
+                    "site": "zwischenetage",
+                    "x": 821,
+                    "y": 185,
+                    "labelX": 604,
+                    "labelY": 185,
+                    "width": 183,
+                    "direction": "Oben rechts im Plan",
+                    "next": "wasserstollen"
+                }
+            ],
+            "labels": [
+                {
+                    "name": "FREEMONT",
+                    "x": 938,
+                    "y": 70,
+                    "kind": "schema"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Orientierung",
+                    "text": "Dam links im Plan · Pipe-Kart unten in der Mitte im Plan · Schacht rechts im Plan · Zwischenetage oben rechts im Plan."
+                },
+                {
+                    "heading": "Maddraxikon",
+                    "text": "Freemont · Fassung 125079"
+                }
+            ]
+        },
+        "vorposten": {
+            "group": "Las Vegas",
+            "name": "Vorposten",
+            "title": "Eintritt ins Tal",
+            "category": "Las Vegas",
+            "description": "Am Rand des Tals weist ein Vorposten Reisenden je eine Tradee Station zu. Im Atlas liegt er am Zugang vom früheren Lake Mead. Der Roman nennt keine Himmelsrichtung.",
+            "note": "Die angenommene Lage liegt im Südosten des Talkessels.",
+            "url": "https://de.maddraxikon.com/index.php?title=Las_Vegas&oldid=125078",
+            "next": "tradee-stations",
+            "year": "2517",
+            "mapImage": "karte-vorposten",
+            "zoom": 12,
+            "origin": [
+                188797,
+                411117
+            ],
+            "scale": 1,
+            "scaleWidth": 97,
+            "distance": "3 km",
+            "points": [
+                {
+                    "site": "vorposten",
+                    "x": 570,
+                    "y": 424,
+                    "labelX": 512,
+                    "labelY": 375,
+                    "width": 116,
+                    "direction": "In der Mitte des Ausschnitts",
+                    "next": "tradee-stations",
+                    "marker": true
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Orientierung",
+                    "text": "Vorposten · 2517 in der Mitte des Ausschnitts."
+                },
+                {
+                    "heading": "Maddraxikon",
+                    "text": "Las Vegas · Fassung 125078"
+                }
+            ]
+        },
+        "tradee-stations": {
+            "group": "Las Vegas",
+            "name": "Tradee Stations",
+            "title": "Tradee Stations",
+            "category": "Las Vegas",
+            "description": "An der zugewiesenen Station bewerten zwei Uniformierte den Besitz der Reisenden. Dafür zahlen sie Tzipps aus. Die Plastikmünzen gelten nur in Las Vegas. Für die Stationen fehlen genaue Adressen.",
+            "note": "Der Stadtpunkt steht für das gesamte Netz der Stationen.",
+            "url": "https://de.maddraxikon.com/index.php?title=Las_Vegas&oldid=125078",
+            "next": "cooking-stations",
+            "year": "2517",
+            "mapImage": "karte-tradee-stations",
+            "zoom": 12,
+            "origin": [
+                188258,
+                410890
+            ],
+            "scale": 1,
+            "scaleWidth": 97,
+            "distance": "3 km",
+            "points": [
+                {
+                    "site": "las-vegas",
+                    "x": 671,
+                    "y": 240,
+                    "labelX": 701,
+                    "labelY": 240,
+                    "width": 111,
+                    "direction": "Im Norden des Ausschnitts",
+                    "next": "las-vegas",
+                    "marker": true
+                },
+                {
+                    "site": "madalayay",
+                    "x": 559,
+                    "y": 539,
+                    "labelX": 589,
+                    "labelY": 539,
+                    "width": 133,
+                    "direction": "In der Mitte des Ausschnitts",
+                    "next": "madalayay",
+                    "marker": true
+                },
+                {
+                    "site": "seesaws-pallas-vorher",
+                    "x": 556,
+                    "y": 453,
+                    "labelX": 352,
+                    "labelY": 453,
+                    "width": 174,
+                    "direction": "In der Mitte des Ausschnitts",
+                    "next": "spielhaeuser",
+                    "marker": true
+                }
+            ],
+            "labels": [
+                {
+                    "name": "Glücksmeile",
+                    "x": 678,
+                    "y": 379,
+                    "kind": "range"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Orientierung",
+                    "text": "Las Vegas im Norden des Ausschnitts · MA’DALAY’AY in der Mitte des Ausschnitts · SEESAWS PALLAS in der Mitte des Ausschnitts."
+                },
+                {
+                    "heading": "Maddraxikon",
+                    "text": "Las Vegas · Fassung 125078"
+                }
+            ]
+        },
+        "cooking-stations": {
+            "group": "Las Vegas",
+            "name": "Cooking Stations",
+            "title": "Cooking Stations",
+            "category": "Las Vegas",
+            "description": "In den Großküchen entstehen täglich Mahlzeiten für Tausende. Sie versorgen die Stadt der Glücksspieler. Die Küche der Residenz hat dagegen einen eigenen Lieferzugang.",
+            "note": "Im Ortsplan der Residenz liegt die Küche im oberen rechten Bereich.",
+            "url": "https://de.maddraxikon.com/index.php?title=Las_Vegas&oldid=125078",
+            "next": "madalayay",
+            "year": "2517",
+            "mapImage": "karte-tradee-stations",
+            "zoom": 12,
+            "origin": [
+                188258,
+                410890
+            ],
+            "scale": 1,
+            "scaleWidth": 97,
+            "distance": "3 km",
+            "points": [
+                {
+                    "site": "las-vegas",
+                    "x": 671,
+                    "y": 240,
+                    "labelX": 701,
+                    "labelY": 240,
+                    "width": 111,
+                    "direction": "Im Norden des Ausschnitts",
+                    "next": "las-vegas",
+                    "marker": true
+                },
+                {
+                    "site": "madalayay",
+                    "x": 559,
+                    "y": 539,
+                    "labelX": 589,
+                    "labelY": 539,
+                    "width": 133,
+                    "direction": "In der Mitte des Ausschnitts",
+                    "next": "madalayay",
+                    "marker": true
+                },
+                {
+                    "site": "seesaws-pallas-vorher",
+                    "x": 556,
+                    "y": 453,
+                    "labelX": 352,
+                    "labelY": 453,
+                    "width": 174,
+                    "direction": "In der Mitte des Ausschnitts",
+                    "next": "spielhaeuser",
+                    "marker": true
+                }
+            ],
+            "labels": [
+                {
+                    "name": "Glücksmeile",
+                    "x": 678,
+                    "y": 379,
+                    "kind": "range"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Orientierung",
+                    "text": "Las Vegas im Norden des Ausschnitts · MA’DALAY’AY in der Mitte des Ausschnitts · SEESAWS PALLAS in der Mitte des Ausschnitts."
+                },
+                {
+                    "heading": "Maddraxikon",
+                    "text": "Las Vegas · Fassung 125078"
+                }
+            ]
+        },
+        "luftschiffe": {
+            "group": "Las Vegas",
+            "name": "Luftschiffe",
+            "title": "Fracht für Lancaster",
+            "category": "Las Vegas",
+            "description": "Die LUCKY LIFTER befördert Bierfässer der Brauer aus Vegas nach Lancaster. Der Eintrag belegt den Handel der Stadt. Einen genauen Landeplatz nennt die Quelle nicht.",
+            "note": "Das Stadtzeichen verweist auf den Herkunftsort der Fracht.",
+            "url": "https://de.maddraxikon.com/index.php?title=Las_Vegas&oldid=125078",
+            "next": "las-vegas",
+            "year": "2554",
+            "mapImage": "karte-stadtrand",
+            "zoom": 11,
+            "origin": [
+                93904,
+                205253
+            ],
+            "scale": 1,
+            "scaleWidth": 81,
+            "distance": "5 km",
+            "points": [
+                {
+                    "site": "las-vegas",
+                    "x": 561,
+                    "y": 312,
+                    "labelX": 591,
+                    "labelY": 312,
+                    "width": 111,
+                    "direction": "In der Mitte des Ausschnitts",
+                    "next": "las-vegas",
+                    "marker": true
+                },
+                {
+                    "site": "madalayay",
+                    "x": 505,
+                    "y": 462,
+                    "labelX": 535,
+                    "labelY": 462,
+                    "width": 133,
+                    "direction": "In der Mitte des Ausschnitts",
+                    "next": "madalayay",
+                    "marker": true
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Orientierung",
+                    "text": "Las Vegas in der Mitte des Ausschnitts · MA’DALAY’AY in der Mitte des Ausschnitts."
+                },
+                {
+                    "heading": "Maddraxikon",
+                    "text": "Las Vegas · Fassung 125078"
+                }
+            ]
+        },
+        "spielhaeuser": {
+            "group": "Glücksmeile",
+            "name": "Stadtplan",
+            "title": "Die Spielhäuser",
+            "category": "Las Vegas",
+            "description": "Die Namen der Häuser stehen hoch an den Fassaden. Die Meile endet im Süden am MA’DALAY’AY. Im Plan stehen die Bauten sinngemäß bei ihren historischen Vorbildern. Wähle ein Haus für den Ortsvergleich.",
+            "note": "Freemont liegt nördlich der Meile. Das MA’DALAY’AY schließt sie nach Süden ab.",
+            "url": "https://de.maddraxikon.com/index.php?title=Las_Vegas&oldid=125078",
+            "next": "prachtbauten",
+            "year": "2517",
+            "diagramImage": "gluecksmeile",
+            "points": [
+                {
+                    "site": "hilon",
+                    "x": 864,
+                    "y": 130,
+                    "labelX": 898,
+                    "labelY": 130,
+                    "width": 91,
+                    "direction": "Oben rechts im Plan",
+                    "next": "prachtbauten"
+                },
+                {
+                    "site": "mirge",
+                    "x": 475,
+                    "y": 190,
+                    "labelX": 345,
+                    "labelY": 190,
+                    "width": 96,
+                    "direction": "Oben in der Mitte im Plan",
+                    "next": "prachtbauten"
+                },
+                {
+                    "site": "ventin",
+                    "x": 749,
+                    "y": 246,
+                    "labelX": 783,
+                    "labelY": 246,
+                    "width": 109,
+                    "direction": "Oben in der Mitte im Plan",
+                    "next": "prachtbauten"
+                },
+                {
+                    "site": "seesaws-pallas-vorher",
+                    "x": 420,
+                    "y": 300,
+                    "labelX": 191,
+                    "labelY": 300,
+                    "width": 195,
+                    "direction": "In der Mitte im Plan",
+                    "next": "krater"
+                },
+                {
+                    "site": "bellago",
+                    "x": 390,
+                    "y": 410,
+                    "labelX": 236,
+                    "labelY": 410,
+                    "width": 120,
+                    "direction": "In der Mitte im Plan",
+                    "next": "suedende"
+                },
+                {
+                    "site": "ecalbu",
+                    "x": 648,
+                    "y": 551,
+                    "labelX": 682,
+                    "labelY": 551,
+                    "width": 120,
+                    "direction": "Unten in der Mitte im Plan",
+                    "next": "suedende"
+                },
+                {
+                    "site": "lxor",
+                    "x": 451,
+                    "y": 642,
+                    "labelX": 332,
+                    "labelY": 642,
+                    "width": 85,
+                    "direction": "Unten in der Mitte im Plan",
+                    "next": "suedende"
+                },
+                {
+                    "site": "madalayay",
+                    "x": 475,
+                    "y": 721,
+                    "labelX": 509,
+                    "labelY": 721,
+                    "width": 154,
+                    "direction": "Unten in der Mitte im Plan",
+                    "next": "madalayay"
+                }
+            ],
+            "labels": [
+                {
+                    "name": "Freemont  ↑",
+                    "x": 827,
+                    "y": 44,
+                    "kind": "schema"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Orientierung",
+                    "text": "HIL’ON oben rechts im Plan · MIR’GE oben in der Mitte im Plan · VEN’TI’N oben in der Mitte im Plan · SEESAWS PALLAS in der Mitte im Plan · BELLAG’O in der Mitte im Plan · E’CAL’BU’ unten in der Mitte im Plan · L’XOR unten in der Mitte im Plan · MA’DALAY’AY unten in der Mitte im Plan."
+                },
+                {
+                    "heading": "Maddraxikon",
+                    "text": "Las Vegas · Fassung 125078"
+                }
+            ]
+        },
+        "prachtbauten": {
+            "group": "Glücksmeile",
+            "name": "Prachtbauten",
+            "title": "Nördliche Häuser",
+            "category": "Glücksmeile",
+            "description": "HIL’ON, VEN’TI’N und MIR’GE gehören zum Lichtermeer des Zentrums. Wer gewinnt, kann hier für wenige Tzipps essen und übernachten. Die Abstände im Plan sind zugunsten der Lesbarkeit vergrößert.",
+            "note": "Die einzelnen Hauspositionen orientieren sich an den früheren Hotels.",
+            "url": "https://de.maddraxikon.com/index.php?title=Las_Vegas&oldid=125078",
+            "next": "suedende",
+            "year": "2517",
+            "diagramImage": "gluecksmeile",
+            "points": [
+                {
+                    "site": "hilon",
+                    "x": 864,
+                    "y": 130,
+                    "labelX": 898,
+                    "labelY": 130,
+                    "width": 91,
+                    "direction": "Oben rechts im Plan",
+                    "next": "suedende"
+                },
+                {
+                    "site": "mirge",
+                    "x": 475,
+                    "y": 190,
+                    "labelX": 345,
+                    "labelY": 190,
+                    "width": 96,
+                    "direction": "Oben in der Mitte im Plan",
+                    "next": "suedende"
+                },
+                {
+                    "site": "ventin",
+                    "x": 749,
+                    "y": 246,
+                    "labelX": 783,
+                    "labelY": 246,
+                    "width": 109,
+                    "direction": "Oben in der Mitte im Plan",
+                    "next": "suedende"
+                },
+                {
+                    "site": "seesaws-pallas-vorher",
+                    "x": 420,
+                    "y": 300,
+                    "labelX": 191,
+                    "labelY": 300,
+                    "width": 195,
+                    "direction": "In der Mitte im Plan",
+                    "next": "krater"
+                },
+                {
+                    "site": "bellago",
+                    "x": 390,
+                    "y": 410,
+                    "labelX": 236,
+                    "labelY": 410,
+                    "width": 120,
+                    "direction": "In der Mitte im Plan",
+                    "next": "suedende"
+                },
+                {
+                    "site": "ecalbu",
+                    "x": 648,
+                    "y": 551,
+                    "labelX": 682,
+                    "labelY": 551,
+                    "width": 120,
+                    "direction": "Unten in der Mitte im Plan",
+                    "next": "suedende"
+                },
+                {
+                    "site": "lxor",
+                    "x": 451,
+                    "y": 642,
+                    "labelX": 332,
+                    "labelY": 642,
+                    "width": 85,
+                    "direction": "Unten in der Mitte im Plan",
+                    "next": "suedende"
+                },
+                {
+                    "site": "madalayay",
+                    "x": 475,
+                    "y": 721,
+                    "labelX": 509,
+                    "labelY": 721,
+                    "width": 154,
+                    "direction": "Unten in der Mitte im Plan",
+                    "next": "madalayay"
+                }
+            ],
+            "labels": [
+                {
+                    "name": "Freemont  ↑",
+                    "x": 827,
+                    "y": 44,
+                    "kind": "schema"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Orientierung",
+                    "text": "HIL’ON oben rechts im Plan · MIR’GE oben in der Mitte im Plan · VEN’TI’N oben in der Mitte im Plan · SEESAWS PALLAS in der Mitte im Plan · BELLAG’O in der Mitte im Plan · E’CAL’BU’ unten in der Mitte im Plan · L’XOR unten in der Mitte im Plan · MA’DALAY’AY unten in der Mitte im Plan."
+                },
+                {
+                    "heading": "Maddraxikon",
+                    "text": "Las Vegas · Fassung 125078"
+                }
+            ]
+        },
+        "suedende": {
+            "group": "Glücksmeile",
+            "name": "Am Südende",
+            "title": "Südliche Häuser",
+            "category": "Glücksmeile",
+            "description": "BELLAG’O, E’CAL’BU’ und L’XOR prägen das Bild der Meile. Das pyramidenförmige Luxor ist schon für 1993 belegt. Den Abschluss bildet die goldene Residenz des Gudfaddas.",
+            "note": "Im Plan liegt BELLAG’O nördlich von E’CAL’BU’ und L’XOR.",
+            "url": "https://de.maddraxikon.com/index.php?title=Las_Vegas&oldid=125078",
+            "next": "madalayay",
+            "year": "2517",
+            "diagramImage": "gluecksmeile",
+            "points": [
+                {
+                    "site": "hilon",
+                    "x": 864,
+                    "y": 130,
+                    "labelX": 898,
+                    "labelY": 130,
+                    "width": 91,
+                    "direction": "Oben rechts im Plan",
+                    "next": "prachtbauten"
+                },
+                {
+                    "site": "mirge",
+                    "x": 475,
+                    "y": 190,
+                    "labelX": 345,
+                    "labelY": 190,
+                    "width": 96,
+                    "direction": "Oben in der Mitte im Plan",
+                    "next": "prachtbauten"
+                },
+                {
+                    "site": "ventin",
+                    "x": 749,
+                    "y": 246,
+                    "labelX": 783,
+                    "labelY": 246,
+                    "width": 109,
+                    "direction": "Oben in der Mitte im Plan",
+                    "next": "prachtbauten"
+                },
+                {
+                    "site": "seesaws-pallas-vorher",
+                    "x": 420,
+                    "y": 300,
+                    "labelX": 191,
+                    "labelY": 300,
+                    "width": 195,
+                    "direction": "In der Mitte im Plan",
+                    "next": "krater"
+                },
+                {
+                    "site": "bellago",
+                    "x": 390,
+                    "y": 410,
+                    "labelX": 236,
+                    "labelY": 410,
+                    "width": 120,
+                    "direction": "In der Mitte im Plan",
+                    "next": "madalayay"
+                },
+                {
+                    "site": "ecalbu",
+                    "x": 648,
+                    "y": 551,
+                    "labelX": 682,
+                    "labelY": 551,
+                    "width": 120,
+                    "direction": "Unten in der Mitte im Plan",
+                    "next": "madalayay"
+                },
+                {
+                    "site": "lxor",
+                    "x": 451,
+                    "y": 642,
+                    "labelX": 332,
+                    "labelY": 642,
+                    "width": 85,
+                    "direction": "Unten in der Mitte im Plan",
+                    "next": "madalayay"
+                },
+                {
+                    "site": "madalayay",
+                    "x": 475,
+                    "y": 721,
+                    "labelX": 509,
+                    "labelY": 721,
+                    "width": 154,
+                    "direction": "Unten in der Mitte im Plan",
+                    "next": "madalayay"
+                }
+            ],
+            "labels": [
+                {
+                    "name": "Freemont  ↑",
+                    "x": 827,
+                    "y": 44,
+                    "kind": "schema"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Orientierung",
+                    "text": "HIL’ON oben rechts im Plan · MIR’GE oben in der Mitte im Plan · VEN’TI’N oben in der Mitte im Plan · SEESAWS PALLAS in der Mitte im Plan · BELLAG’O in der Mitte im Plan · E’CAL’BU’ unten in der Mitte im Plan · L’XOR unten in der Mitte im Plan · MA’DALAY’AY unten in der Mitte im Plan."
+                },
+                {
+                    "heading": "Maddraxikon",
+                    "text": "Las Vegas · Fassung 125078"
+                }
+            ]
+        },
+        "madalayay": {
+            "group": "Glücksmeile",
+            "name": "MA’DALAY’AY",
+            "title": "MA’DALAY’AY",
+            "category": "Glücksmeile",
+            "description": "Das ehemalige Mandalay Bay steht am Südende der Meile. Don Vegas residierte hier im Jahr 2517. Vor den goldgefassten Türen lagen künstliche Felsen und Tempelreste zwischen exotischen Pflanzen.",
+            "note": "Das MA’DALAY’AY liegt knapp zehn Kilometer südlich des Stadtpunkts.",
+            "url": "https://de.maddraxikon.com/index.php?title=MA%27DALAY%27AY&oldid=125081",
+            "next": "festsaal",
+            "mapImage": "karte-madalayay",
+            "zoom": 12,
+            "origin": [
+                188240,
+                411005
+            ],
+            "scale": 1,
+            "scaleWidth": 97,
+            "distance": "3 km",
+            "points": [
+                {
+                    "site": "seesaws-pallas",
+                    "x": 574,
+                    "y": 337,
+                    "labelX": 370,
+                    "labelY": 337,
+                    "width": 174,
+                    "direction": "In der Mitte des Ausschnitts",
+                    "next": "krater",
+                    "marker": true
+                },
+                {
+                    "site": "madalayay",
+                    "x": 576,
+                    "y": 423,
+                    "labelX": 606,
+                    "labelY": 423,
+                    "width": 133,
+                    "direction": "In der Mitte des Ausschnitts",
+                    "next": "festsaal",
+                    "marker": true
+                }
+            ],
+            "labels": [
+                {
+                    "name": "Glücksmeile",
+                    "x": 690,
+                    "y": 251,
+                    "kind": "range"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Orientierung",
+                    "text": "SEESAWS PALLAS in der Mitte des Ausschnitts · MA’DALAY’AY in der Mitte des Ausschnitts."
+                },
+                {
+                    "heading": "Maddraxikon",
+                    "text": "MA'DALAY'AY · Fassung 125081"
+                }
+            ]
+        },
+        "festsaal": {
+            "group": "Glücksmeile",
+            "name": "Festsaal",
+            "title": "Der goldene Saal",
+            "category": "MA’DALAY’AY",
+            "description": "Sänger und Musiker schweben in Gittergehäusen über dem Saal. Die privaten Zimmer und die Gästezimmer liegen abseits. Über den Hintereingang erreichen Lieferanten die Küchen.",
+            "note": "Der Saal liegt im Plan links oben, die Privaträume und die Küche rechts.",
+            "url": "https://de.maddraxikon.com/index.php?title=MA%27DALAY%27AY&oldid=125081",
+            "next": "shark-reef",
+            "year": "2517",
+            "diagramImage": "residenz",
+            "points": [
+                {
+                    "site": "festsaal",
+                    "x": 335,
+                    "y": 289,
+                    "labelX": 369,
+                    "labelY": 289,
+                    "width": 120,
+                    "direction": "Links im Plan",
+                    "next": "shark-reef"
+                },
+                {
+                    "site": "privatgemaecher",
+                    "x": 907,
+                    "y": 209,
+                    "labelX": 678,
+                    "labelY": 209,
+                    "width": 195,
+                    "direction": "Oben rechts im Plan",
+                    "next": "madalayay"
+                },
+                {
+                    "site": "kuechen",
+                    "x": 898,
+                    "y": 332,
+                    "labelX": 761,
+                    "labelY": 332,
+                    "width": 103,
+                    "direction": "Rechts im Plan",
+                    "next": "cooking-stations"
+                },
+                {
+                    "site": "stege",
+                    "x": 272,
+                    "y": 520,
+                    "labelX": 227,
+                    "labelY": 471,
+                    "width": 91,
+                    "direction": "Links im Plan",
+                    "next": "shark-reef"
+                },
+                {
+                    "site": "shark-reef",
+                    "x": 577,
+                    "y": 620,
+                    "labelX": 611,
+                    "labelY": 620,
+                    "width": 138,
+                    "direction": "Unten in der Mitte im Plan",
+                    "next": "shark-reef"
+                }
+            ],
+            "labels": [
+                {
+                    "name": "Hintereingang",
+                    "x": 928,
+                    "y": 118,
+                    "kind": "schema"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Orientierung",
+                    "text": "Festsaal links im Plan · Privatgemächer oben rechts im Plan · Küchen rechts im Plan · Stege links im Plan · Shark Reef unten in der Mitte im Plan."
+                },
+                {
+                    "heading": "Maddraxikon",
+                    "text": "MA'DALAY'AY · Fassung 125081"
+                }
+            ]
+        },
+        "shark-reef": {
+            "group": "Glücksmeile",
+            "name": "Shark Reef",
+            "title": "Über dem Wasser",
+            "category": "MA’DALAY’AY",
+            "description": "Weit vom Festsaal entfernt spannt sich ein Netz aus Stegen über das Becken. Darunter kreisen Shargatoren. Matt kennt den Ort noch als Shark Reef. Die Zeichnung stellt beide Hallen im Schnitt gegenüber.",
+            "note": "Der Schnitt zeigt die Stege unterhalb des Festsaals.",
+            "url": "https://de.maddraxikon.com/index.php?title=MA%27DALAY%27AY&oldid=125081",
+            "next": "grosses-spiel",
+            "year": "2517",
+            "diagramImage": "residenz",
+            "points": [
+                {
+                    "site": "festsaal",
+                    "x": 335,
+                    "y": 289,
+                    "labelX": 369,
+                    "labelY": 289,
+                    "width": 120,
+                    "direction": "Links im Plan",
+                    "next": "festsaal"
+                },
+                {
+                    "site": "privatgemaecher",
+                    "x": 907,
+                    "y": 209,
+                    "labelX": 678,
+                    "labelY": 209,
+                    "width": 195,
+                    "direction": "Oben rechts im Plan",
+                    "next": "madalayay"
+                },
+                {
+                    "site": "kuechen",
+                    "x": 898,
+                    "y": 332,
+                    "labelX": 761,
+                    "labelY": 332,
+                    "width": 103,
+                    "direction": "Rechts im Plan",
+                    "next": "cooking-stations"
+                },
+                {
+                    "site": "stege",
+                    "x": 272,
+                    "y": 520,
+                    "labelX": 227,
+                    "labelY": 471,
+                    "width": 91,
+                    "direction": "Links im Plan",
+                    "next": "grosses-spiel"
+                },
+                {
+                    "site": "shark-reef",
+                    "x": 577,
+                    "y": 620,
+                    "labelX": 611,
+                    "labelY": 620,
+                    "width": 138,
+                    "direction": "Unten in der Mitte im Plan",
+                    "next": "grosses-spiel"
+                }
+            ],
+            "labels": [
+                {
+                    "name": "Hintereingang",
+                    "x": 928,
+                    "y": 118,
+                    "kind": "schema"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Orientierung",
+                    "text": "Festsaal links im Plan · Privatgemächer oben rechts im Plan · Küchen rechts im Plan · Stege links im Plan · Shark Reef unten in der Mitte im Plan."
+                },
+                {
+                    "heading": "Maddraxikon",
+                    "text": "MA'DALAY'AY · Fassung 125081"
+                }
+            ]
+        },
+        "grosses-spiel": {
+            "group": "Glücksmeile",
+            "name": "Großes Spiel",
+            "title": "Die letzten Einsätze",
+            "category": "Las Vegas",
+            "description": "In der Halle mit den Shargatoren zwingen Matt und Aruula den Don, seine Verstecke zu verraten. Mit Jethro und Hedge sprengen sie den Operationssaal und verteilen den Vorrat aus dem Tzipp-Lager.",
+            "note": "Für Operationssaal und Tzipp-Lager sind keine Einzelpositionen belegt.",
+            "url": "https://de.maddraxikon.com/index.php?title=Jethro&oldid=120149",
+            "next": "krater",
+            "year": "2517",
+            "diagramImage": "residenz",
+            "points": [
+                {
+                    "site": "festsaal",
+                    "x": 335,
+                    "y": 289,
+                    "labelX": 369,
+                    "labelY": 289,
+                    "width": 120,
+                    "direction": "Links im Plan",
+                    "next": "festsaal"
+                },
+                {
+                    "site": "privatgemaecher",
+                    "x": 907,
+                    "y": 209,
+                    "labelX": 678,
+                    "labelY": 209,
+                    "width": 195,
+                    "direction": "Oben rechts im Plan",
+                    "next": "madalayay"
+                },
+                {
+                    "site": "kuechen",
+                    "x": 898,
+                    "y": 332,
+                    "labelX": 761,
+                    "labelY": 332,
+                    "width": 103,
+                    "direction": "Rechts im Plan",
+                    "next": "cooking-stations"
+                },
+                {
+                    "site": "stege",
+                    "x": 272,
+                    "y": 520,
+                    "labelX": 227,
+                    "labelY": 471,
+                    "width": 91,
+                    "direction": "Links im Plan",
+                    "next": "shark-reef"
+                },
+                {
+                    "site": "shark-reef",
+                    "x": 577,
+                    "y": 620,
+                    "labelX": 611,
+                    "labelY": 620,
+                    "width": 138,
+                    "direction": "Unten in der Mitte im Plan",
+                    "next": "shark-reef"
+                }
+            ],
+            "labels": [
+                {
+                    "name": "Hintereingang",
+                    "x": 928,
+                    "y": 118,
+                    "kind": "schema"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Orientierung",
+                    "text": "Festsaal links im Plan · Privatgemächer oben rechts im Plan · Küchen rechts im Plan · Stege links im Plan · Shark Reef unten in der Mitte im Plan."
+                },
+                {
+                    "heading": "Maddraxikon",
+                    "text": "Jethro · Fassung 120149"
+                }
+            ]
+        },
+        "krater": {
+            "group": "Glücksmeile",
+            "name": "Krater",
+            "title": "SEESAWS PALLAS",
+            "category": "Früherer Ort",
+            "description": "Während eines Auftritts explodiert Seliin. Vom Veranstaltungshaus bleibt ein tiefer Krater. Für den Atlas liegt er am früheren Caesars Palace. Im Collosium war eine Galerie alter Künstler zu sehen.",
+            "note": "Die Explosion fand 2527 statt. Lage und Größe des Kraters sind angenähert.",
+            "url": "https://de.maddraxikon.com/index.php?title=Las_Vegas&oldid=125078",
+            "next": "spielhaeuser",
+            "year": "2527",
+            "mapImage": "karte-madalayay",
+            "zoom": 12,
+            "origin": [
+                188240,
+                411005
+            ],
+            "scale": 1,
+            "scaleWidth": 97,
+            "distance": "3 km",
+            "points": [
+                {
+                    "site": "seesaws-pallas",
+                    "x": 574,
+                    "y": 337,
+                    "labelX": 370,
+                    "labelY": 337,
+                    "width": 174,
+                    "direction": "In der Mitte des Ausschnitts",
+                    "next": "spielhaeuser",
+                    "marker": true
+                },
+                {
+                    "site": "madalayay",
+                    "x": 576,
+                    "y": 423,
+                    "labelX": 606,
+                    "labelY": 423,
+                    "width": 133,
+                    "direction": "In der Mitte des Ausschnitts",
+                    "next": "madalayay",
+                    "marker": true
+                }
+            ],
+            "labels": [
+                {
+                    "name": "Glücksmeile",
+                    "x": 690,
+                    "y": 251,
+                    "kind": "range"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Orientierung",
+                    "text": "SEESAWS PALLAS in der Mitte des Ausschnitts · MA’DALAY’AY in der Mitte des Ausschnitts."
+                },
+                {
+                    "heading": "Maddraxikon",
+                    "text": "Las Vegas · Fassung 125078"
+                }
+            ]
+        },
+        "lake-mead": {
+            "group": "Lake Mead",
+            "name": "Das Becken",
+            "title": "Der frühere See",
+            "category": "Colorado",
+            "description": "Vom aufgestauten Lake Mead sind nur Restgewässer übrig. Das Flussbett zieht zwischen Felswänden zum Dam. Das Wasserbild schließt nahtlos an die Arizona-Seite an.",
+            "note": "Im Westen liegt Las Vegas. Die Grenze zu Arizona verläuft durch das Seebecken.",
+            "url": "https://de.maddraxikon.com/index.php?title=Nevada&oldid=125073",
+            "next": "tuempel",
+            "mapImage": "karte-lake-mead",
+            "zoom": 11,
+            "origin": [
+                94397,
+                205357
+            ],
+            "scale": 1,
+            "scaleWidth": 81,
+            "distance": "5 km",
+            "points": [
+                {
+                    "site": "frueherer-lake-mead",
+                    "x": 630,
+                    "y": 433,
+                    "labelX": 414,
+                    "labelY": 373,
+                    "width": 214,
+                    "direction": "In der Mitte des Ausschnitts",
+                    "next": "tuempel",
+                    "marker": true
+                },
+                {
+                    "site": "las-vegas",
+                    "x": 67,
+                    "y": 208,
+                    "labelX": 97,
+                    "labelY": 208,
+                    "width": 111,
+                    "direction": "Im Nordwesten des Ausschnitts",
+                    "next": "las-vegas",
+                    "marker": true
+                }
+            ],
+            "worldLabels": [
+                {
+                    "name": "Colorado",
+                    "x": 580,
+                    "y": 718,
+                    "kind": "water"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Orientierung",
+                    "text": "Früherer Lake Mead in der Mitte des Ausschnitts · Las Vegas im Nordwesten des Ausschnitts."
+                },
+                {
+                    "heading": "Maddraxikon",
+                    "text": "Nevada · Fassung 125073"
+                }
+            ]
+        },
+        "tuempel": {
+            "group": "Lake Mead",
+            "name": "Tümpel",
+            "title": "Im alten Seebett",
+            "category": "Lake Mead",
+            "description": "Zwischen trocken gefallenen Ufern liegen flache Tümpel. Schwärme von Zwerg-Frekkeuschern sind in dieser Gegend belegt. Die verbliebenen Wasserflächen folgen der Senke vor der Staumauer.",
+            "note": "Am südlichen Ende des Beckens liegt die Grenze zu Arizona.",
+            "url": "https://de.maddraxikon.com/index.php?title=Nevada&oldid=125073",
+            "next": "wasserstollen",
+            "mapImage": "karte-tuempel",
+            "zoom": 12,
+            "origin": [
+                189478,
+                411200
+            ],
+            "scale": 1,
+            "scaleWidth": 97,
+            "distance": "3 km",
+            "points": [
+                {
+                    "site": "restgewaesser",
+                    "x": 576,
+                    "y": 381,
+                    "labelX": 390,
+                    "labelY": 381,
+                    "width": 156,
+                    "direction": "In der Mitte des Ausschnitts",
+                    "next": "wasserstollen",
+                    "marker": true
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Orientierung",
+                    "text": "Restgewässer in der Mitte des Ausschnitts."
+                },
+                {
+                    "heading": "Maddraxikon",
+                    "text": "Nevada · Fassung 125073"
+                }
+            ]
+        },
+        "absturz": {
+            "group": "Lake Mead",
+            "name": "Absturz",
+            "title": "Der verlorene Gleiter",
+            "category": "MX 46",
+            "description": "Ein Schwarm bringt den Gleiter über dem früheren Stausee zum Absturz. Der geschätzte Punkt liegt 3,9 Kilometer nordwestlich des Dam. Die Überlebenden werden getrennt.",
+            "note": "Cyan zeigt Matts Weg, Rosa den von Aruula. Der Gleiter kommt aus Südosten.",
+            "url": "https://de.maddraxikon.com/index.php?title=Viva_Las_Vegas%21&oldid=122833",
+            "next": "wiedersehen",
+            "cycle": 2,
+            "year": "2517",
+            "mapImage": "karte-absturz",
+            "zoom": 12,
+            "origin": [
+                189478,
+                411200
+            ],
+            "scale": 1,
+            "scaleWidth": 97,
+            "distance": "3 km",
+            "points": [
+                {
+                    "site": "reise-absturz-mx",
+                    "x": 576,
+                    "y": 381,
+                    "labelX": 375,
+                    "labelY": 372,
+                    "width": 174,
+                    "direction": "In der Mitte des Ausschnitts",
+                    "next": "wiedersehen",
+                    "marker": true
+                }
+            ],
+            "worldLabels": [
+                {
+                    "name": "Dam · Arizona",
+                    "kind": "track",
+                    "x": 612,
+                    "y": 503
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Orientierung",
+                    "text": "Absturz · MX 46 in der Mitte des Ausschnitts."
+                },
+                {
+                    "heading": "Maddraxikon",
+                    "text": "Viva Las Vegas! · Fassung 122833"
+                }
+            ]
+        },
+        "wasserstollen": {
+            "group": "Lake Mead",
+            "name": "Wasserstollen",
+            "title": "Unter der Wüste",
+            "category": "Dam und Freemont",
+            "description": "Im alten Wasserstollen läuft eine Schiene auf einem Sims. Auf ihr fährt das Pipe-Kart vom Dam nach Freemont. Dort führen Metallsprossen ins Viertel. Die beiden Enden sind belegt, der Schnitt ist schematisch.",
+            "note": "Der Zugang am Dam liegt links, der Schacht nach Freemont rechts.",
+            "url": "https://de.maddraxikon.com/index.php?title=Pipe-Kart&oldid=121268",
+            "next": "zwischenetage",
+            "year": "2517",
+            "diagramImage": "wasserstollen",
+            "points": [
+                {
+                    "site": "stolleneingang",
+                    "x": 258,
+                    "y": 297,
+                    "labelX": 292,
+                    "labelY": 297,
+                    "width": 73,
+                    "direction": "Links im Plan",
+                    "next": "freemont"
+                },
+                {
+                    "site": "pipe-kart",
+                    "x": 548,
+                    "y": 626,
+                    "labelX": 482,
+                    "labelY": 675,
+                    "width": 132,
+                    "direction": "Unten in der Mitte im Plan",
+                    "next": "zwischenetage"
+                },
+                {
+                    "site": "schacht",
+                    "x": 918,
+                    "y": 467,
+                    "labelX": 770,
+                    "labelY": 467,
+                    "width": 114,
+                    "direction": "Rechts im Plan",
+                    "next": "freemont"
+                },
+                {
+                    "site": "zwischenetage",
+                    "x": 821,
+                    "y": 185,
+                    "labelX": 604,
+                    "labelY": 185,
+                    "width": 183,
+                    "direction": "Oben rechts im Plan",
+                    "next": "zwischenetage"
+                }
+            ],
+            "labels": [
+                {
+                    "name": "FREEMONT",
+                    "x": 938,
+                    "y": 70,
+                    "kind": "schema"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Orientierung",
+                    "text": "Dam links im Plan · Pipe-Kart unten in der Mitte im Plan · Schacht rechts im Plan · Zwischenetage oben rechts im Plan."
+                },
+                {
+                    "heading": "Maddraxikon",
+                    "text": "Pipe-Kart · Fassung 121268"
+                }
+            ]
+        },
+        "wiedersehen": {
+            "group": "Reise",
+            "name": "MX 46",
+            "title": "Die getrennten Wege",
+            "category": "Meeraka",
+            "description": "Matt gelangt nach Las Vegas. Aruula erwacht im Dam und fährt mit Ezekiel im Pipe-Kart nach Freemont. Dort treffen sich Matt und Aruula wieder. Gemeinsam dringen sie ins MA’DALAY’AY ein.",
+            "note": "Matts Weg ist cyan, Aruulas Weg rosa und der gemeinsame Abschnitt goldfarben. Die Wege sind angenähert.",
+            "url": "https://de.maddraxikon.com/index.php?title=Viva_Las_Vegas%21&oldid=122833",
+            "next": "matt",
+            "cycle": 2,
+            "year": "2517",
+            "mapImage": "karte-wiedersehen",
+            "zoom": 11,
+            "origin": [
+                94166,
+                205289
+            ],
+            "scale": 1,
+            "scaleWidth": 81,
+            "distance": "5 km",
+            "points": [
+                {
+                    "site": "reise-absturz",
+                    "x": 861,
+                    "y": 502,
+                    "labelX": 752,
+                    "labelY": 448,
+                    "width": 93,
+                    "direction": "Im Osten des Ausschnitts",
+                    "next": "absturz",
+                    "marker": true
+                },
+                {
+                    "site": "reise-freemont",
+                    "x": 289,
+                    "y": 285,
+                    "labelX": 234,
+                    "labelY": 236,
+                    "width": 110,
+                    "direction": "Im Westen des Ausschnitts",
+                    "next": "gemeinsam",
+                    "marker": true
+                },
+                {
+                    "site": "madalayay",
+                    "x": 243,
+                    "y": 426,
+                    "labelX": 177,
+                    "labelY": 475,
+                    "width": 133,
+                    "direction": "Im Westen des Ausschnitts",
+                    "next": "madalayay",
+                    "marker": true
+                }
+            ],
+            "worldLabels": [
+                {
+                    "name": "Dam · Arizona",
+                    "kind": "track",
+                    "x": 879,
+                    "y": 563
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Orientierung",
+                    "text": "Absturz im Osten des Ausschnitts · Freemont im Westen des Ausschnitts · MA’DALAY’AY im Westen des Ausschnitts."
+                },
+                {
+                    "heading": "Maddraxikon",
+                    "text": "Viva Las Vegas! · Fassung 122833"
+                }
+            ]
+        },
+        "matt": {
+            "group": "Reise",
+            "name": "Matt",
+            "title": "Ein Mann ohne Namen",
+            "category": "Matt",
+            "description": "Matt verliert sein Gedächtnis. Vor dem MA’DALAY’AY rettet er Don Vegas und arbeitet fortan als Buster für ihn. Vom früheren See bis zur Residenz lässt sich kein bestimmtes Verkehrsmittel belegen.",
+            "note": "Cyan verbindet das frühere Seebecken im Osten über die Residenz mit Freemont im Norden.",
+            "url": "https://de.maddraxikon.com/index.php?title=Las_Vegas&oldid=125078",
+            "next": "aruula",
+            "cycle": 2,
+            "year": "2517",
+            "mapImage": "karte-matt",
+            "zoom": 11,
+            "origin": [
+                94166,
+                205289
+            ],
+            "scale": 1,
+            "scaleWidth": 81,
+            "distance": "5 km",
+            "points": [
+                {
+                    "site": "reise-absturz",
+                    "x": 861,
+                    "y": 502,
+                    "labelX": 752,
+                    "labelY": 448,
+                    "width": 93,
+                    "direction": "Im Osten des Ausschnitts",
+                    "next": "absturz",
+                    "marker": true
+                },
+                {
+                    "site": "freemont",
+                    "x": 289,
+                    "y": 285,
+                    "labelX": 234,
+                    "labelY": 236,
+                    "width": 110,
+                    "direction": "Im Westen des Ausschnitts",
+                    "next": "freemont",
+                    "marker": true
+                },
+                {
+                    "site": "madalayay",
+                    "x": 243,
+                    "y": 426,
+                    "labelX": 177,
+                    "labelY": 475,
+                    "width": 133,
+                    "direction": "Im Westen des Ausschnitts",
+                    "next": "madalayay",
+                    "marker": true
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Orientierung",
+                    "text": "Absturz im Osten des Ausschnitts · Freemont im Westen des Ausschnitts · MA’DALAY’AY im Westen des Ausschnitts."
+                },
+                {
+                    "heading": "Maddraxikon",
+                    "text": "Las Vegas · Fassung 125078"
+                }
+            ]
+        },
+        "aruula": {
+            "group": "Reise",
+            "name": "Aruula",
+            "title": "Vom Dam in die Stadt",
+            "category": "Aruula",
+            "description": "Ezekiel gibt Aruula ihr Schwert und Matts Driller zurück. Dann bringt er sie mit dem Pipe-Kart nach Freemont. Die Fahrt und ihr Ziel sind belegt. Nur die genaue Trasse des Wasserstollens ist angenähert.",
+            "note": "Im Schnitt führt die Schiene von links nach rechts bis zum Schacht in Freemont.",
+            "url": "https://de.maddraxikon.com/index.php?title=Ezekiel&oldid=121196",
+            "next": "gemeinsam",
+            "cycle": 2,
+            "year": "2517",
+            "diagramImage": "wasserstollen",
+            "points": [
+                {
+                    "site": "stolleneingang",
+                    "x": 258,
+                    "y": 297,
+                    "labelX": 292,
+                    "labelY": 297,
+                    "width": 73,
+                    "direction": "Links im Plan",
+                    "next": "freemont"
+                },
+                {
+                    "site": "pipe-kart",
+                    "x": 548,
+                    "y": 626,
+                    "labelX": 482,
+                    "labelY": 675,
+                    "width": 132,
+                    "direction": "Unten in der Mitte im Plan",
+                    "next": "wasserstollen"
+                },
+                {
+                    "site": "schacht",
+                    "x": 918,
+                    "y": 467,
+                    "labelX": 770,
+                    "labelY": 467,
+                    "width": 114,
+                    "direction": "Rechts im Plan",
+                    "next": "freemont"
+                },
+                {
+                    "site": "zwischenetage",
+                    "x": 821,
+                    "y": 185,
+                    "labelX": 604,
+                    "labelY": 185,
+                    "width": 183,
+                    "direction": "Oben rechts im Plan",
+                    "next": "zwischenetage"
+                }
+            ],
+            "labels": [
+                {
+                    "name": "FREEMONT",
+                    "x": 938,
+                    "y": 70,
+                    "kind": "schema"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Orientierung",
+                    "text": "Dam links im Plan · Pipe-Kart unten in der Mitte im Plan · Schacht rechts im Plan · Zwischenetage oben rechts im Plan."
+                },
+                {
+                    "heading": "Maddraxikon",
+                    "text": "Ezekiel · Fassung 121196"
+                }
+            ]
+        },
+        "gemeinsam": {
+            "group": "Reise",
+            "name": "Gemeinsam",
+            "title": "Wieder in Freemont",
+            "category": "Matt und Aruula",
+            "description": "Im Kampf in Freemont erinnert sich Matt wieder. Zusammen mit Jethro und Hedge verschaffen sie sich Zugang zur Residenz. Danach verlassen Matt und Aruula Las Vegas in Richtung Calfoonien.",
+            "note": "Die goldene Linie verläuft vom Viertel im Norden zur Residenz im Süden.",
+            "url": "https://de.maddraxikon.com/index.php?title=Jethro&oldid=120149",
+            "next": "mojave",
+            "cycle": 2,
+            "year": "2517",
+            "mapImage": "karte-gemeinsam",
+            "zoom": 12,
+            "origin": [
+                188337,
+                410742
+            ],
+            "scale": 1,
+            "scaleWidth": 97,
+            "distance": "3 km",
+            "points": [
+                {
+                    "site": "freemont",
+                    "x": 573,
+                    "y": 406,
+                    "labelX": 433,
+                    "labelY": 406,
+                    "width": 110,
+                    "direction": "In der Mitte des Ausschnitts",
+                    "next": "freemont",
+                    "marker": true
+                },
+                {
+                    "site": "madalayay",
+                    "x": 480,
+                    "y": 687,
+                    "labelX": 510,
+                    "labelY": 687,
+                    "width": 133,
+                    "direction": "Im Süden des Ausschnitts",
+                    "next": "madalayay",
+                    "marker": true
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Orientierung",
+                    "text": "Freemont in der Mitte des Ausschnitts · MA’DALAY’AY im Süden des Ausschnitts."
+                },
+                {
+                    "heading": "Maddraxikon",
+                    "text": "Jethro · Fassung 120149"
+                }
+            ]
+        },
+        "mojave": {
+            "group": "Reise",
+            "name": "MX 47",
+            "title": "Durch die Mojave",
+            "category": "Meeraka",
+            "description": "Die beiden gehen zunächst südwärts. Der angenäherte Fußweg folgt einem niedrigen Übergang im Korridor der alten Interstate 15. Jenseits der Grenze geht es weiter nach Westen zum Nachtlager.",
+            "note": "Der Weg bis zur Grenze ist rund 59 km lang. Der genaue Verlauf ist geschätzt.",
+            "url": "https://de.maddraxikon.com/index.php?title=Die_letzten_Tage_von_Riverside&oldid=122642",
+            "next": "suedpass",
+            "cycle": 2,
+            "year": "2517",
+            "mapImage": "karte-mojave",
+            "zoom": 9,
+            "origin": [
+                22842,
+                51293
+            ],
+            "scale": 1,
+            "scaleWidth": 100,
+            "distance": "25 km",
+            "points": [
+                {
+                    "site": "madalayay",
+                    "x": 760,
+                    "y": 136,
+                    "labelX": 596,
+                    "labelY": 136,
+                    "width": 133,
+                    "direction": "Im Norden des Ausschnitts",
+                    "next": "madalayay",
+                    "marker": true
+                },
+                {
+                    "site": "reise-pass-m",
+                    "x": 736,
+                    "y": 234,
+                    "labelX": 766,
+                    "labelY": 234,
+                    "width": 139,
+                    "direction": "Im Norden des Ausschnitts",
+                    "next": "suedpass",
+                    "marker": true
+                },
+                {
+                    "site": "reise-grenze",
+                    "x": 681,
+                    "y": 354,
+                    "labelX": 711,
+                    "labelY": 354,
+                    "width": 82,
+                    "direction": "In der Mitte des Ausschnitts",
+                    "next": "wuestenboden",
+                    "marker": true
+                }
+            ],
+            "labels": [
+                {
+                    "name": "Mojave-Wüste",
+                    "x": 809,
+                    "y": 305,
+                    "kind": "range"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Orientierung",
+                    "text": "MA’DALAY’AY im Norden des Ausschnitts · Pass · 960 m im Norden des Ausschnitts · Grenze in der Mitte des Ausschnitts."
+                },
+                {
+                    "heading": "Maddraxikon",
+                    "text": "Die letzten Tage von Riverside · Fassung 122642"
+                }
+            ]
+        },
+        "suedpass": {
+            "group": "Reise",
+            "name": "Südpass",
+            "title": "Zwischen den Kämmen",
+            "category": "MX 47",
+            "description": "Südlich der Stadt schiebt sich ein Bergrücken vor die Wüste. Die Linie folgt dem Gelände durch den Pass und weicht dann in die Ebene aus. Das frühere Straßenbett dient zur Orientierung.",
+            "note": "Im Höhenmodell erreicht der angenäherte Übergang rund 960 m.",
+            "url": "https://de.maddraxikon.com/index.php?title=Mojave-W%C3%BCste&oldid=125082",
+            "next": "wuestenboden",
+            "cycle": 2,
+            "year": "2517",
+            "mapImage": "karte-suedpass",
+            "zoom": 11,
+            "origin": [
+                93666,
+                205798
+            ],
+            "scale": 1,
+            "scaleWidth": 81,
+            "distance": "5 km",
+            "points": [
+                {
+                    "site": "reise-pass-nach-sueden",
+                    "x": 647,
+                    "y": 311,
+                    "labelX": 677,
+                    "labelY": 311,
+                    "width": 175,
+                    "direction": "In der Mitte des Ausschnitts",
+                    "next": "wuestenboden",
+                    "marker": true
+                }
+            ],
+            "labels": [
+                {
+                    "name": "Mojave-Wüste",
+                    "x": 798,
+                    "y": 523,
+                    "kind": "range"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Orientierung",
+                    "text": "Pass nach Süden in der Mitte des Ausschnitts."
+                },
+                {
+                    "heading": "Maddraxikon",
+                    "text": "Mojave-Wüste · Fassung 125082"
+                }
+            ]
+        },
+        "wuestenboden": {
+            "group": "Reise",
+            "name": "Wüstenboden",
+            "title": "Dornbüsche und Geröll",
+            "category": "Mojave",
+            "description": "Bräunliche Flechten und gelbes Gras liegen zwischen Geröll und Dornbüschen. In der Nacht wird es kalt. Das Wasser der hohlen Kakteen schmeckt bitter. Der Teich mit den Riesenkondoren liegt weiter westlich in Calfoonien.",
+            "note": "Der Ausschnitt liegt zwischen dem südlichen Pass und der Grenze zu Calfoonien.",
+            "url": "https://de.maddraxikon.com/index.php?title=Mojave-W%C3%BCste&oldid=125082",
+            "next": "wiedersehen",
+            "cycle": 2,
+            "mapImage": "karte-wuestenboden",
+            "zoom": 12,
+            "origin": [
+                187710,
+                412411
+            ],
+            "scale": 1,
+            "scaleWidth": 97,
+            "distance": "3 km",
+            "points": [
+                {
+                    "site": "reise-fu-weg-durch-die-mojave",
+                    "x": 544,
+                    "y": 381,
+                    "labelX": 574,
+                    "labelY": 381,
+                    "width": 260,
+                    "direction": "In der Mitte des Ausschnitts",
+                    "next": "suedpass",
+                    "marker": true
+                }
+            ],
+            "labels": [
+                {
+                    "name": "Mojave-Wüste",
+                    "x": 767,
+                    "y": 168,
+                    "kind": "range"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Orientierung",
+                    "text": "Fußweg durch die Mojave in der Mitte des Ausschnitts."
+                },
+                {
+                    "heading": "Maddraxikon",
+                    "text": "Mojave-Wüste · Fassung 125082"
+                }
+            ]
+        },
+        "westen": {
+            "group": "Reeno",
+            "name": "Westen",
+            "title": "Westlich der Ebene",
+            "category": "Nevada",
+            "description": "Am Fuß der Sierra Nevada liegen Reeno und das kleine Eden’s Hollow. Weiter südlich steht das frühere Gefängnis. Die Händler aus dem Norden schlagen ihre Zelte am Rand von Reeno auf.",
+            "note": "Die Burbs liegen im Atlas östlich von Reeno und Eden’s Hollow westlich davon.",
+            "url": "https://de.maddraxikon.com/index.php?title=Reeno&oldid=122143",
+            "next": "reeno",
+            "mapImage": "karte-westen",
+            "zoom": 9,
+            "origin": [
+                21435,
+                49414
+            ],
+            "scale": 1,
+            "scaleWidth": 106,
+            "distance": "25 km",
+            "points": [
+                {
+                    "site": "reeno",
+                    "x": 478,
+                    "y": 430,
+                    "labelX": 443,
+                    "labelY": 381,
+                    "width": 70,
+                    "direction": "In der Mitte des Ausschnitts",
+                    "next": "reeno",
+                    "marker": true
+                },
+                {
+                    "site": "edens-hollow",
+                    "x": 424,
+                    "y": 435,
+                    "labelX": 427,
+                    "labelY": 487,
+                    "width": 145,
+                    "direction": "In der Mitte des Ausschnitts",
+                    "next": "eden",
+                    "marker": true
+                },
+                {
+                    "site": "nevada-state-prison",
+                    "x": 506,
+                    "y": 604,
+                    "labelX": 536,
+                    "labelY": 604,
+                    "width": 215,
+                    "direction": "Im Süden des Ausschnitts",
+                    "next": "prison",
+                    "marker": true
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Orientierung",
+                    "text": "Reeno in der Mitte des Ausschnitts · Eden’s Hollow in der Mitte des Ausschnitts · Nevada State Prison im Süden des Ausschnitts."
+                },
+                {
+                    "heading": "Maddraxikon",
+                    "text": "Reeno · Fassung 122143"
+                }
+            ]
+        },
+        "reeno": {
+            "group": "Reeno",
+            "name": "Reeno",
+            "title": "Reeno",
+            "category": "Stadt",
+            "description": "Rexx Snapper erreicht die Außenbezirke mit seinem Hamvii. Als er nach dem Weg zum Depot fragt, trifft er auf Radd Radical. Der Verbannte hat sich in einer alten Lagerhalle eingerichtet.",
+            "note": "Reeno ist das frühere Reno am Fuß der Sierra Nevada.",
+            "url": "https://de.maddraxikon.com/index.php?title=Reeno&oldid=122143",
+            "next": "burbs",
+            "mapImage": "karte-reeno",
+            "zoom": 12,
+            "origin": [
+                174758,
+                398340
+            ],
+            "scale": 1,
+            "scaleWidth": 102,
+            "distance": "3 km",
+            "points": [
+                {
+                    "site": "reeno",
+                    "x": 546,
+                    "y": 410,
+                    "labelX": 511,
+                    "labelY": 361,
+                    "width": 70,
+                    "direction": "In der Mitte des Ausschnitts",
+                    "next": "burbs",
+                    "marker": true
+                },
+                {
+                    "site": "edens-hollow",
+                    "x": 116,
+                    "y": 455,
+                    "labelX": 146,
+                    "labelY": 455,
+                    "width": 145,
+                    "direction": "Im Westen des Ausschnitts",
+                    "next": "eden",
+                    "marker": true
+                },
+                {
+                    "site": "burbs",
+                    "x": 781,
+                    "y": 418,
+                    "labelX": 811,
+                    "labelY": 418,
+                    "width": 70,
+                    "direction": "Im Osten des Ausschnitts",
+                    "next": "burbs",
+                    "marker": true
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Orientierung",
+                    "text": "Reeno in der Mitte des Ausschnitts · Eden’s Hollow im Westen des Ausschnitts · Burbs im Osten des Ausschnitts."
+                },
+                {
+                    "heading": "Maddraxikon",
+                    "text": "Reeno · Fassung 122143"
+                }
+            ]
+        },
+        "burbs": {
+            "group": "Reeno",
+            "name": "Burbs",
+            "title": "Burbs",
+            "category": "Reeno",
+            "description": "Zwischen den alten Hallen liegt das Nest von Radd Radical. Waffenhändler, die in Heerlon eingekauft haben, lagern bei Reeno. Die Zeichnung nimmt ihre Zelte am Rand des Viertels an.",
+            "note": "Der Atlas ordnet die Hallen dem östlichen Stadtrand von Reeno zu.",
+            "url": "https://de.maddraxikon.com/index.php?title=Reeno&oldid=122143",
+            "next": "nest",
+            "diagramImage": "burbs",
+            "points": [
+                {
+                    "site": "radds-lagerhalle",
+                    "x": 683,
+                    "y": 385,
+                    "labelX": 717,
+                    "labelY": 385,
+                    "width": 202,
+                    "direction": "In der Mitte im Plan",
+                    "next": "nest"
+                },
+                {
+                    "site": "zelte-der-haendler",
+                    "x": 225,
+                    "y": 298,
+                    "labelX": 122,
+                    "labelY": 347,
+                    "width": 207,
+                    "direction": "Links im Plan",
+                    "next": "haendler"
+                },
+                {
+                    "site": "nach-heerlon",
+                    "x": 470,
+                    "y": 186,
+                    "labelX": 390,
+                    "labelY": 137,
+                    "width": 161,
+                    "direction": "Oben in der Mitte im Plan",
+                    "next": "grenzvergleich"
+                },
+                {
+                    "site": "nach-reeno",
+                    "x": 489,
+                    "y": 606,
+                    "labelX": 418,
+                    "labelY": 655,
+                    "width": 143,
+                    "direction": "Unten in der Mitte im Plan",
+                    "next": "reeno"
+                }
+            ],
+            "labels": [
+                {
+                    "name": "BURBS",
+                    "x": 799,
+                    "y": 156,
+                    "kind": "schema"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Orientierung",
+                    "text": "Radds Lagerhalle in der Mitte im Plan · Zelte der Händler links im Plan · Nach Heerlon oben in der Mitte im Plan · Nach Reeno unten in der Mitte im Plan."
+                },
+                {
+                    "heading": "Maddraxikon",
+                    "text": "Reeno · Fassung 122143"
+                }
+            ]
+        },
+        "nest": {
+            "group": "Reeno",
+            "name": "Das Nest",
+            "title": "Das Nest",
+            "category": "Burbs",
+            "description": "Radds Männer nennen sein Quartier in einer alten Lagerhalle „das Nest“. Radd hat Gestelle für Fahrerplatz und Turm eines Em-Won gebaut. An diesen Simulatoren übt Rexx Snapper vor dem Aufbruch nach Heerlon.",
+            "note": "Im Plan steht die Lagerhalle östlich der Zelte.",
+            "url": "https://de.maddraxikon.com/index.php?title=Radd_Radical&oldid=122084",
+            "next": "haendler",
+            "diagramImage": "burbs",
+            "points": [
+                {
+                    "site": "radds-lagerhalle",
+                    "x": 683,
+                    "y": 385,
+                    "labelX": 717,
+                    "labelY": 385,
+                    "width": 202,
+                    "direction": "In der Mitte im Plan",
+                    "next": "haendler"
+                },
+                {
+                    "site": "zelte-der-haendler",
+                    "x": 225,
+                    "y": 298,
+                    "labelX": 122,
+                    "labelY": 347,
+                    "width": 207,
+                    "direction": "Links im Plan",
+                    "next": "haendler"
+                },
+                {
+                    "site": "nach-heerlon",
+                    "x": 470,
+                    "y": 186,
+                    "labelX": 390,
+                    "labelY": 137,
+                    "width": 161,
+                    "direction": "Oben in der Mitte im Plan",
+                    "next": "grenzvergleich"
+                },
+                {
+                    "site": "nach-reeno",
+                    "x": 489,
+                    "y": 606,
+                    "labelX": 418,
+                    "labelY": 655,
+                    "width": 143,
+                    "direction": "Unten in der Mitte im Plan",
+                    "next": "reeno"
+                }
+            ],
+            "labels": [
+                {
+                    "name": "BURBS",
+                    "x": 799,
+                    "y": 156,
+                    "kind": "schema"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Orientierung",
+                    "text": "Radds Lagerhalle in der Mitte im Plan · Zelte der Händler links im Plan · Nach Heerlon oben in der Mitte im Plan · Nach Reeno unten in der Mitte im Plan."
+                },
+                {
+                    "heading": "Maddraxikon",
+                    "text": "Radd Radical · Fassung 122084"
+                }
+            ]
+        },
+        "haendler": {
+            "group": "Reeno",
+            "name": "Händler",
+            "title": "Die Händler von Reeno",
+            "category": "Burbs",
+            "description": "Die Händler schlagen ihre Zelte meist bei Reeno auf. Der Plan setzt ihr Lager an den Rand des Hallenviertels. Ein dauerhaftes zweites Dorf lässt sich daraus nicht ableiten.",
+            "note": "Die genaue Lage des Lagers ist unbekannt. Die Zelte stehen hier links oberhalb des Nests.",
+            "url": "https://de.maddraxikon.com/index.php?title=Reeno&oldid=122143",
+            "next": "grenzvergleich",
+            "diagramImage": "burbs",
+            "points": [
+                {
+                    "site": "radds-lagerhalle",
+                    "x": 683,
+                    "y": 385,
+                    "labelX": 717,
+                    "labelY": 385,
+                    "width": 202,
+                    "direction": "In der Mitte im Plan",
+                    "next": "nest"
+                },
+                {
+                    "site": "zelte-der-haendler",
+                    "x": 225,
+                    "y": 298,
+                    "labelX": 122,
+                    "labelY": 347,
+                    "width": 207,
+                    "direction": "Links im Plan",
+                    "next": "grenzvergleich"
+                },
+                {
+                    "site": "nach-heerlon",
+                    "x": 470,
+                    "y": 186,
+                    "labelX": 390,
+                    "labelY": 137,
+                    "width": 161,
+                    "direction": "Oben in der Mitte im Plan",
+                    "next": "grenzvergleich"
+                },
+                {
+                    "site": "nach-reeno",
+                    "x": 489,
+                    "y": 606,
+                    "labelX": 418,
+                    "labelY": 655,
+                    "width": 143,
+                    "direction": "Unten in der Mitte im Plan",
+                    "next": "reeno"
+                }
+            ],
+            "labels": [
+                {
+                    "name": "BURBS",
+                    "x": 799,
+                    "y": 156,
+                    "kind": "schema"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Orientierung",
+                    "text": "Radds Lagerhalle in der Mitte im Plan · Zelte der Händler links im Plan · Nach Heerlon oben in der Mitte im Plan · Nach Reeno unten in der Mitte im Plan."
+                },
+                {
+                    "heading": "Maddraxikon",
+                    "text": "Reeno · Fassung 122143"
+                }
+            ]
+        },
+        "grenzvergleich": {
+            "group": "Reeno",
+            "name": "Grenze",
+            "title": "Bis nach Heerlon",
+            "category": "Grenzvergleich",
+            "description": "Heerlon liegt am Honee Leek in Calfoonien. Die Wiki-Punkte liegen 74 Kilometer auseinander. Der Roman nennt rund 50 Meilen, also gut 80 Kilometer. Die höhere Wegstrecke passt zum Gelände.",
+            "note": "Der Vergleich zeigt den Westen Nevadas. Heerlon gehört zu Calfoonien.",
+            "url": "https://de.maddraxikon.com/index.php?title=Heerlon&oldid=122088",
+            "next": "huegelland",
+            "mapImage": "karte-grenzvergleich",
+            "zoom": 10,
+            "origin": [
+                43146,
+                99026
+            ],
+            "scale": 1,
+            "scaleWidth": 85,
+            "distance": "10 km",
+            "points": [
+                {
+                    "site": "reeno",
+                    "x": 680,
+                    "y": 661,
+                    "labelX": 710,
+                    "labelY": 661,
+                    "width": 70,
+                    "direction": "Im Süden des Ausschnitts",
+                    "next": "reeno",
+                    "marker": true
+                },
+                {
+                    "site": "edens-hollow",
+                    "x": 572,
+                    "y": 673,
+                    "labelX": 567,
+                    "labelY": 724,
+                    "width": 145,
+                    "direction": "Im Süden des Ausschnitts",
+                    "next": "eden",
+                    "marker": true
+                }
+            ],
+            "worldLabels": [
+                {
+                    "name": "Heerlon",
+                    "x": 434,
+                    "y": 78,
+                    "kind": "range"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Orientierung",
+                    "text": "Reeno im Süden des Ausschnitts · Eden’s Hollow im Süden des Ausschnitts."
+                },
+                {
+                    "heading": "Maddraxikon",
+                    "text": "Heerlon · Fassung 122088"
+                }
+            ]
+        },
+        "hochland": {
+            "group": "Reeno",
+            "name": "Hochland",
+            "title": "Nördliche Becken",
+            "category": "Nevada",
+            "description": "Lange Bergrücken trennen die offenen Becken. Das Relief folgt dem Höhenmodell. Landschaft und Gewässer bleiben erkennbar, auch wo für das Jahr 2556 kein Siedlungsname belegt ist.",
+            "note": "Die Trockentäler im Norden verlaufen überwiegend von Nord nach Süd.",
+            "url": "https://de.maddraxikon.com/index.php?title=Nevada&oldid=125073",
+            "next": "steppe",
+            "mapImage": "karte-hochland",
+            "zoom": 9,
+            "origin": [
+                22434,
+                48727
+            ],
+            "scale": 1,
+            "scaleWidth": 108,
+            "distance": "25 km",
+            "points": [],
+            "labels": [
+                {
+                    "name": "NEVADA",
+                    "x": 576,
+                    "y": 405,
+                    "kind": "state"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Maddraxikon",
+                    "text": "Nevada · Fassung 125073"
+                }
+            ]
+        },
+        "steppe": {
+            "group": "Reeno",
+            "name": "Steppenland",
+            "title": "Das Herz Nevadas",
+            "category": "Landschaft",
+            "description": "Die Steppe nimmt weite Teile der flachen Becken ein. Früher lagen hier Felder. Heute zeichnen sich zwischen gelbem Gestrüpp Gräben ab. Verfallene Höfe, alte Silos und geknickte Masten prägen das Bild.",
+            "note": "Für die alten Höfe, Silos und Endlager fehlen einzelne Standorte.",
+            "url": "https://de.maddraxikon.com/index.php?title=Nevada&oldid=125073",
+            "next": "oststrasse",
+            "mapImage": "karte-steppe",
+            "zoom": 10,
+            "origin": [
+                45205,
+                99421
+            ],
+            "scale": 1,
+            "scaleWidth": 85,
+            "distance": "10 km",
+            "points": [
+                {
+                    "site": "ebene-im-herzen-nevadas",
+                    "x": 672,
+                    "y": 462,
+                    "labelX": 542,
+                    "labelY": 413,
+                    "width": 261,
+                    "direction": "In der Mitte des Ausschnitts",
+                    "next": "oststrasse",
+                    "marker": true
+                }
+            ],
+            "labels": [
+                {
+                    "name": "NEVADA",
+                    "x": 560,
+                    "y": 221,
+                    "kind": "state"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Orientierung",
+                    "text": "Ebene im Herzen Nevadas in der Mitte des Ausschnitts."
+                },
+                {
+                    "heading": "Maddraxikon",
+                    "text": "Nevada · Fassung 125073"
+                }
+            ]
+        },
+        "huegelland": {
+            "group": "Eden’s Hollow",
+            "name": "Hügelland",
+            "title": "Westlich von Reeno",
+            "category": "Nevada",
+            "description": "Hinter einem Hügel liegt Eden’s Hollow. Der Ort im trockenen Land besteht nur aus einigen verstreuten Häusern. Im Atlas liegt er westlich von Reeno, kurz vor der Grenze zu Calfoonien.",
+            "note": "Die Zuordnung zur Seite Nevadas ist eine Annäherung.",
+            "url": "https://de.maddraxikon.com/index.php?title=Eden%27s_Hollow&oldid=125076",
+            "next": "eden",
+            "mapImage": "karte-huegelland",
+            "zoom": 11,
+            "origin": [
+                87003,
+                199018
+            ],
+            "scale": 1,
+            "scaleWidth": 85,
+            "distance": "5 km",
+            "points": [
+                {
+                    "site": "reeno",
+                    "x": 648,
+                    "y": 357,
+                    "labelX": 613,
+                    "labelY": 308,
+                    "width": 70,
+                    "direction": "In der Mitte des Ausschnitts",
+                    "next": "reeno",
+                    "marker": true
+                },
+                {
+                    "site": "edens-hollow",
+                    "x": 433,
+                    "y": 380,
+                    "labelX": 463,
+                    "labelY": 393,
+                    "width": 145,
+                    "direction": "In der Mitte des Ausschnitts",
+                    "next": "eden",
+                    "marker": true
+                },
+                {
+                    "site": "burbs",
+                    "x": 766,
+                    "y": 361,
+                    "labelX": 796,
+                    "labelY": 361,
+                    "width": 70,
+                    "direction": "In der Mitte des Ausschnitts",
+                    "next": "burbs",
+                    "marker": true
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Orientierung",
+                    "text": "Reeno in der Mitte des Ausschnitts · Eden’s Hollow in der Mitte des Ausschnitts · Burbs in der Mitte des Ausschnitts."
+                },
+                {
+                    "heading": "Maddraxikon",
+                    "text": "Eden's Hollow · Fassung 125076"
+                }
+            ]
+        },
+        "eden": {
+            "group": "Eden’s Hollow",
+            "name": "Der Ort",
+            "title": "Eden’s Hollow",
+            "category": "Siedlung",
+            "description": "Wo am Abend die Neon-Kathedrale leuchtete, liegen seit 2555 die Reste des Gerüsts. Aus dem Ort führt nur eine Straße nach Osten. Die Letzte Meile lag am Weg der Reisenden.",
+            "note": "Der Atlas verortet den Ort rund 13 km westlich von Reeno auf der Seite Nevadas.",
+            "url": "https://de.maddraxikon.com/index.php?title=Eden%27s_Hollow&oldid=125076",
+            "next": "kathedrale",
+            "mapImage": "karte-eden",
+            "zoom": 12,
+            "origin": [
+                174309,
+                398374
+            ],
+            "scale": 1,
+            "scaleWidth": 102,
+            "distance": "3 km",
+            "points": [
+                {
+                    "site": "edens-hollow",
+                    "x": 564,
+                    "y": 421,
+                    "labelX": 492,
+                    "labelY": 470,
+                    "width": 145,
+                    "direction": "In der Mitte des Ausschnitts",
+                    "next": "kathedrale",
+                    "marker": true
+                },
+                {
+                    "site": "siedlung-in-den-huegeln",
+                    "x": 521,
+                    "y": 308,
+                    "labelX": 551,
+                    "labelY": 308,
+                    "width": 227,
+                    "direction": "In der Mitte des Ausschnitts",
+                    "next": "clan",
+                    "marker": true
+                },
+                {
+                    "site": "reeno",
+                    "x": 995,
+                    "y": 376,
+                    "labelX": 960,
+                    "labelY": 327,
+                    "width": 70,
+                    "direction": "Im Osten des Ausschnitts",
+                    "next": "reeno",
+                    "marker": true
+                },
+                {
+                    "site": "nach-osten",
+                    "x": 707,
+                    "y": 444,
+                    "labelX": 678,
+                    "labelY": 493,
+                    "width": 122,
+                    "direction": "In der Mitte des Ausschnitts",
+                    "next": "oststrasse",
+                    "marker": true
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Orientierung",
+                    "text": "Eden’s Hollow in der Mitte des Ausschnitts · Siedlung in den Hügeln in der Mitte des Ausschnitts · Reeno im Osten des Ausschnitts · Nach Osten in der Mitte des Ausschnitts."
+                },
+                {
+                    "heading": "Maddraxikon",
+                    "text": "Eden's Hollow · Fassung 125076"
+                }
+            ]
+        },
+        "kathedrale": {
+            "group": "Eden’s Hollow",
+            "name": "Kathedrale",
+            "title": "Logans Kathedrale",
+            "category": "Rückblick",
+            "description": "Hunderte Röhren und Lampen überziehen das mehr als zwanzig Meter hohe Gerüst. In der Mitte steht ein Turm aus Straßenlaternen. Pilger hinterlassen Gaben vor der leuchtenden Pyramide.",
+            "note": "Das Gerüst steht im Plan zwischen Diner und Generatoren.",
+            "url": "https://de.maddraxikon.com/index.php?title=Eden%27s_Hollow&oldid=125076",
+            "next": "strom",
+            "year": "2555",
+            "diagramImage": "kathedrale",
+            "points": [
+                {
+                    "site": "neon-kathedrale",
+                    "x": 536,
+                    "y": 254,
+                    "labelX": 570,
+                    "labelY": 254,
+                    "width": 201,
+                    "direction": "Oben in der Mitte im Plan",
+                    "next": "strom"
+                },
+                {
+                    "site": "letzte-meile",
+                    "x": 192,
+                    "y": 501,
+                    "labelX": 112,
+                    "labelY": 452,
+                    "width": 160,
+                    "direction": "Links im Plan",
+                    "next": "letzte-meile"
+                },
+                {
+                    "site": "generatoren",
+                    "x": 885,
+                    "y": 524,
+                    "labelX": 805,
+                    "labelY": 475,
+                    "width": 161,
+                    "direction": "Rechts im Plan",
+                    "next": "strom"
+                },
+                {
+                    "site": "wellblechhuette",
+                    "x": 1046,
+                    "y": 531,
+                    "labelX": 955,
+                    "labelY": 580,
+                    "width": 183,
+                    "direction": "Rechts im Plan",
+                    "next": "strom"
+                },
+                {
+                    "site": "fundament-von",
+                    "x": 553,
+                    "y": 633,
+                    "labelX": 435,
+                    "labelY": 682,
+                    "width": 236,
+                    "direction": "Unten in der Mitte im Plan",
+                    "next": "truemmer"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Orientierung",
+                    "text": "Neon-Kathedrale oben in der Mitte im Plan · Letzte Meile links im Plan · Generatoren rechts im Plan · Wellblechhütte rechts im Plan · Fundament von 2555 unten in der Mitte im Plan."
+                },
+                {
+                    "heading": "Maddraxikon",
+                    "text": "Eden's Hollow · Fassung 125076"
+                }
+            ]
+        },
+        "strom": {
+            "group": "Eden’s Hollow",
+            "name": "Generatoren",
+            "title": "Strom für die Lichter",
+            "category": "Eden’s Hollow",
+            "description": "Die Generatoren laufen in einem Schuppen. Die Schalter und die Hauptsicherung sind in der Wellblechhütte daneben untergebracht. Logan kauft Kabel und Transformatoren vom Schrottsammler Garrick.",
+            "note": "Im Plan steht die Wellblechhütte rechts vom Generatorenschuppen.",
+            "url": "https://de.maddraxikon.com/index.php?title=Eden%27s_Hollow&oldid=125076",
+            "next": "letzte-meile",
+            "year": "2555",
+            "diagramImage": "kathedrale",
+            "points": [
+                {
+                    "site": "neon-kathedrale",
+                    "x": 536,
+                    "y": 254,
+                    "labelX": 570,
+                    "labelY": 254,
+                    "width": 201,
+                    "direction": "Oben in der Mitte im Plan",
+                    "next": "kathedrale"
+                },
+                {
+                    "site": "letzte-meile",
+                    "x": 192,
+                    "y": 501,
+                    "labelX": 112,
+                    "labelY": 452,
+                    "width": 160,
+                    "direction": "Links im Plan",
+                    "next": "letzte-meile"
+                },
+                {
+                    "site": "generatoren",
+                    "x": 885,
+                    "y": 524,
+                    "labelX": 805,
+                    "labelY": 475,
+                    "width": 161,
+                    "direction": "Rechts im Plan",
+                    "next": "letzte-meile"
+                },
+                {
+                    "site": "wellblechhuette",
+                    "x": 1046,
+                    "y": 531,
+                    "labelX": 955,
+                    "labelY": 580,
+                    "width": 183,
+                    "direction": "Rechts im Plan",
+                    "next": "letzte-meile"
+                },
+                {
+                    "site": "fundament-von",
+                    "x": 553,
+                    "y": 633,
+                    "labelX": 435,
+                    "labelY": 682,
+                    "width": 236,
+                    "direction": "Unten in der Mitte im Plan",
+                    "next": "truemmer"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Orientierung",
+                    "text": "Neon-Kathedrale oben in der Mitte im Plan · Letzte Meile links im Plan · Generatoren rechts im Plan · Wellblechhütte rechts im Plan · Fundament von 2555 unten in der Mitte im Plan."
+                },
+                {
+                    "heading": "Maddraxikon",
+                    "text": "Eden's Hollow · Fassung 125076"
+                }
+            ]
+        },
+        "letzte-meile": {
+            "group": "Eden’s Hollow",
+            "name": "Letzte Meile",
+            "title": "Die Letzte Meile",
+            "category": "Eden’s Hollow",
+            "description": "Im Diner mit Glasfront isst die Söldnerin Venya. Laan’hal’bakor wechselt in ihr Radio, als die Kathedrale explodiert. Noch in derselben Nacht fährt sie mit ihrem Motorrad weiter nach Osten.",
+            "note": "Der Plan zeigt das Diner links unterhalb der Kathedrale.",
+            "url": "https://de.maddraxikon.com/index.php?title=Eden%27s_Hollow&oldid=125076",
+            "next": "truemmer",
+            "year": "2555",
+            "diagramImage": "kathedrale",
+            "points": [
+                {
+                    "site": "neon-kathedrale",
+                    "x": 536,
+                    "y": 254,
+                    "labelX": 570,
+                    "labelY": 254,
+                    "width": 201,
+                    "direction": "Oben in der Mitte im Plan",
+                    "next": "kathedrale"
+                },
+                {
+                    "site": "letzte-meile",
+                    "x": 192,
+                    "y": 501,
+                    "labelX": 112,
+                    "labelY": 452,
+                    "width": 160,
+                    "direction": "Links im Plan",
+                    "next": "truemmer"
+                },
+                {
+                    "site": "generatoren",
+                    "x": 885,
+                    "y": 524,
+                    "labelX": 805,
+                    "labelY": 475,
+                    "width": 161,
+                    "direction": "Rechts im Plan",
+                    "next": "strom"
+                },
+                {
+                    "site": "wellblechhuette",
+                    "x": 1046,
+                    "y": 531,
+                    "labelX": 955,
+                    "labelY": 580,
+                    "width": 183,
+                    "direction": "Rechts im Plan",
+                    "next": "strom"
+                },
+                {
+                    "site": "fundament-von",
+                    "x": 553,
+                    "y": 633,
+                    "labelX": 435,
+                    "labelY": 682,
+                    "width": 236,
+                    "direction": "Unten in der Mitte im Plan",
+                    "next": "truemmer"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Orientierung",
+                    "text": "Neon-Kathedrale oben in der Mitte im Plan · Letzte Meile links im Plan · Generatoren rechts im Plan · Wellblechhütte rechts im Plan · Fundament von 2555 unten in der Mitte im Plan."
+                },
+                {
+                    "heading": "Maddraxikon",
+                    "text": "Eden's Hollow · Fassung 125076"
+                }
+            ]
+        },
+        "truemmer": {
+            "group": "Eden’s Hollow",
+            "name": "Trümmer",
+            "title": "Nach der Explosion",
+            "category": "Früherer Ort",
+            "description": "Das leuchtende Bauwerk stürzt 2555 ein. Im Ortsplan von 2556 markiert der Trümmerplatz seine frühere Lage. Was aus Logan wurde, ist offen. Der Sender Radio Wasteland war hier zu empfangen.",
+            "note": "Der schematische Rückblick zeigt das Bauwerk vor der Explosion.",
+            "url": "https://de.maddraxikon.com/index.php?title=Eden%27s_Hollow&oldid=125076",
+            "next": "clan",
+            "mapImage": "karte-eden",
+            "zoom": 12,
+            "origin": [
+                174309,
+                398374
+            ],
+            "scale": 1,
+            "scaleWidth": 102,
+            "distance": "3 km",
+            "points": [
+                {
+                    "site": "truemmer-der-kathedrale",
+                    "x": 564,
+                    "y": 421,
+                    "labelX": 487,
+                    "labelY": 470,
+                    "width": 260,
+                    "direction": "In der Mitte des Ausschnitts",
+                    "next": "kathedrale",
+                    "marker": true
+                },
+                {
+                    "site": "siedlung-in-den-huegeln",
+                    "x": 521,
+                    "y": 308,
+                    "labelX": 551,
+                    "labelY": 308,
+                    "width": 227,
+                    "direction": "In der Mitte des Ausschnitts",
+                    "next": "clan",
+                    "marker": true
+                },
+                {
+                    "site": "reeno",
+                    "x": 995,
+                    "y": 376,
+                    "labelX": 960,
+                    "labelY": 327,
+                    "width": 70,
+                    "direction": "Im Osten des Ausschnitts",
+                    "next": "reeno",
+                    "marker": true
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Orientierung",
+                    "text": "Trümmer der Kathedrale in der Mitte des Ausschnitts · Siedlung in den Hügeln in der Mitte des Ausschnitts · Reeno im Osten des Ausschnitts."
+                },
+                {
+                    "heading": "Maddraxikon",
+                    "text": "Eden's Hollow · Fassung 125076"
+                }
+            ]
+        },
+        "clan": {
+            "group": "Eden’s Hollow",
+            "name": "Hügelsiedlung",
+            "title": "Die Siedlung des Clans",
+            "category": "Umland",
+            "description": "In den Hügeln lebt ein Clan nach eigenen Gesetzen. Der Plan zeigt ein mögliches Gelände oberhalb des Orts. Die Siedlung hat keinen überlieferten Eigennamen. Nach Einbruch der Dunkelheit sind die Wege gefährlich.",
+            "note": "Die Siedlung liegt im Atlas nordwestlich von Eden’s Hollow.",
+            "url": "https://de.maddraxikon.com/index.php?title=Eden%27s_Hollow&oldid=125076",
+            "next": "oststrasse",
+            "mapImage": "karte-eden",
+            "zoom": 12,
+            "origin": [
+                174309,
+                398374
+            ],
+            "scale": 1,
+            "scaleWidth": 102,
+            "distance": "3 km",
+            "points": [
+                {
+                    "site": "edens-hollow",
+                    "x": 564,
+                    "y": 421,
+                    "labelX": 492,
+                    "labelY": 470,
+                    "width": 145,
+                    "direction": "In der Mitte des Ausschnitts",
+                    "next": "eden",
+                    "marker": true
+                },
+                {
+                    "site": "siedlung-in-den-huegeln",
+                    "x": 521,
+                    "y": 308,
+                    "labelX": 551,
+                    "labelY": 308,
+                    "width": 227,
+                    "direction": "In der Mitte des Ausschnitts",
+                    "next": "oststrasse",
+                    "marker": true
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Orientierung",
+                    "text": "Eden’s Hollow in der Mitte des Ausschnitts · Siedlung in den Hügeln in der Mitte des Ausschnitts."
+                },
+                {
+                    "heading": "Maddraxikon",
+                    "text": "Eden's Hollow · Fassung 125076"
+                }
+            ]
+        },
+        "oststrasse": {
+            "group": "Eden’s Hollow",
+            "name": "Oststraße",
+            "title": "Die spröde Straße",
+            "category": "Nevada",
+            "description": "Auf ihrer Fahrt nach Osten gerät Venya am nächsten Morgen in einen Überfall. Der Ausschnitt steht für einen möglichen Abschnitt im flachen Grasland. Der genaue Tatort und der weitere Straßenverlauf sind offen.",
+            "note": "Der Kartenausschnitt veranschaulicht das Gelände entlang der Oststraße.",
+            "url": "https://de.maddraxikon.com/index.php?title=Geist_in_der_Maschine&oldid=122368",
+            "next": "huegelland",
+            "year": "2555",
+            "mapImage": "karte-oststrasse",
+            "zoom": 12,
+            "origin": [
+                182931,
+                399125
+            ],
+            "scale": 1,
+            "scaleWidth": 101,
+            "distance": "3 km",
+            "points": [
+                {
+                    "site": "oststra-e",
+                    "x": 542,
+                    "y": 412,
+                    "labelX": 484,
+                    "labelY": 461,
+                    "width": 116,
+                    "direction": "In der Mitte des Ausschnitts",
+                    "next": "steppe",
+                    "marker": true
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Orientierung",
+                    "text": "Oststraße in der Mitte des Ausschnitts."
+                },
+                {
+                    "heading": "Maddraxikon",
+                    "text": "Geist in der Maschine · Fassung 122368"
+                }
+            ]
+        },
+        "prison": {
+            "group": "Zeitfenster",
+            "name": "Gefängnis",
+            "title": "Nevada State Prison",
+            "category": "Früherer Ort",
+            "description": "In der Geröllwüste führt eine gerade Straße auf ein Tor zu. Kharnov nutzte das frühere Gefängnis von 2508 bis 2511 für seine Versuche. Eine spätere Belegung ist nicht bekannt.",
+            "note": "Das Gefängnis südlich von Reeno ist zuletzt für 2511 belegt.",
+            "url": "https://de.maddraxikon.com/index.php?title=Nevada_State_Prison&oldid=125083",
+            "next": "mauern",
+            "mapImage": "karte-prison",
+            "zoom": 12,
+            "origin": [
+                174947,
+                399738
+            ],
+            "scale": 1,
+            "scaleWidth": 101,
+            "distance": "3 km",
+            "points": [
+                {
+                    "site": "nevada-state-prison",
+                    "x": 580,
+                    "y": 405,
+                    "labelX": 473,
+                    "labelY": 356,
+                    "width": 215,
+                    "direction": "In der Mitte des Ausschnitts",
+                    "next": "mauern",
+                    "marker": true
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Orientierung",
+                    "text": "Nevada State Prison in der Mitte des Ausschnitts."
+                },
+                {
+                    "heading": "Maddraxikon",
+                    "text": "Nevada State Prison · Fassung 125083"
+                }
+            ]
+        },
+        "mauern": {
+            "group": "Zeitfenster",
+            "name": "Mauern",
+            "title": "Hinter hohen Mauern",
+            "category": "Nevada State Prison",
+            "description": "Wachtürme stehen an den Ecken des Karrees. Hinter dem Metalltor liegen nüchterne Bauten mit vergitterten Zellen und Stegen aus Rosten. In den Türmen nisten große Vögel.",
+            "note": "Im Plan führt der Weg vom Tor in der Mitte nach Norden zu den Zellen.",
+            "url": "https://de.maddraxikon.com/index.php?title=Nevada_State_Prison&oldid=125083",
+            "next": "labor",
+            "year": "2511",
+            "diagramImage": "gefaengnis",
+            "points": [
+                {
+                    "site": "eckturm",
+                    "x": 135,
+                    "y": 154,
+                    "labelX": 169,
+                    "labelY": 154,
+                    "width": 119,
+                    "direction": "Oben links im Plan",
+                    "next": "labor"
+                },
+                {
+                    "site": "zellen-und-stege",
+                    "x": 611,
+                    "y": 252,
+                    "labelX": 645,
+                    "labelY": 252,
+                    "width": 196,
+                    "direction": "Oben in der Mitte im Plan",
+                    "next": "labor"
+                },
+                {
+                    "site": "metalltor",
+                    "x": 558,
+                    "y": 418,
+                    "labelX": 393,
+                    "labelY": 418,
+                    "width": 131,
+                    "direction": "In der Mitte im Plan",
+                    "next": "prison"
+                },
+                {
+                    "site": "kharnovs-labor",
+                    "x": 555,
+                    "y": 626,
+                    "labelX": 589,
+                    "labelY": 626,
+                    "width": 190,
+                    "direction": "Unten in der Mitte im Plan",
+                    "next": "labor"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Orientierung",
+                    "text": "Eckturm oben links im Plan · Zellen und Stege oben in der Mitte im Plan · Metalltor in der Mitte im Plan · Kharnovs Labor unten in der Mitte im Plan."
+                },
+                {
+                    "heading": "Maddraxikon",
+                    "text": "Nevada State Prison · Fassung 125083"
+                }
+            ]
+        },
+        "labor": {
+            "group": "Zeitfenster",
+            "name": "Untergeschoss",
+            "title": "Das frühere Labor",
+            "category": "Rückblick",
+            "description": "Unter dem Gefängnis arbeitete Kharnov an künstlichem Blut für die Nosfera. Rhian nannte das Labor die Hölle. 2511 zerstört ein Rev’rend das Labor und befreit zwölf Kinder.",
+            "note": "Der Schnitt zeigt das frühere Labor unterhalb des Metalltors.",
+            "url": "https://de.maddraxikon.com/index.php?title=Nevada_State_Prison&oldid=125083",
+            "next": "prison",
+            "year": "2508–2511",
+            "diagramImage": "gefaengnis",
+            "points": [
+                {
+                    "site": "eckturm",
+                    "x": 135,
+                    "y": 154,
+                    "labelX": 169,
+                    "labelY": 154,
+                    "width": 119,
+                    "direction": "Oben links im Plan",
+                    "next": "mauern"
+                },
+                {
+                    "site": "zellen-und-stege",
+                    "x": 611,
+                    "y": 252,
+                    "labelX": 645,
+                    "labelY": 252,
+                    "width": 196,
+                    "direction": "Oben in der Mitte im Plan",
+                    "next": "mauern"
+                },
+                {
+                    "site": "metalltor",
+                    "x": 558,
+                    "y": 418,
+                    "labelX": 393,
+                    "labelY": 418,
+                    "width": 131,
+                    "direction": "In der Mitte im Plan",
+                    "next": "prison"
+                },
+                {
+                    "site": "kharnovs-labor",
+                    "x": 555,
+                    "y": 626,
+                    "labelX": 589,
+                    "labelY": 626,
+                    "width": 190,
+                    "direction": "Unten in der Mitte im Plan",
+                    "next": "prison"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Orientierung",
+                    "text": "Eckturm oben links im Plan · Zellen und Stege oben in der Mitte im Plan · Metalltor in der Mitte im Plan · Kharnovs Labor unten in der Mitte im Plan."
+                },
+                {
+                    "heading": "Maddraxikon",
+                    "text": "Nevada State Prison · Fassung 125083"
+                }
+            ]
+        },
+        "glendale": {
+            "group": "Zeitfenster",
+            "name": "Glendale",
+            "title": "Glendale",
+            "category": "Rückblick",
+            "description": "An der kleinen Stadt führt ein Highway vorbei. Am Rand wohnen Billy-Jo Dunsee und ihr Vater. Für die Zeit nach dem Einschlag liegt kein Stadtbild vor. Die Position folgt der Infobox zu Glendale in Nevada.",
+            "note": "Die Ansicht zeigt den historischen Ort im September 2011.",
+            "url": "https://de.maddraxikon.com/index.php?title=Glendale_%28Nevada%29&oldid=125077",
+            "next": "wohnviertel",
+            "year": "2011",
+            "mapImage": "karte-glendale",
+            "zoom": 12,
+            "origin": [
+                190012,
+                408949
+            ],
+            "scale": 1,
+            "scaleWidth": 98,
+            "distance": "3 km",
+            "points": [
+                {
+                    "site": "glendale",
+                    "x": 576,
+                    "y": 406,
+                    "labelX": 495,
+                    "labelY": 357,
+                    "width": 163,
+                    "direction": "In der Mitte des Ausschnitts",
+                    "next": "wohnviertel",
+                    "marker": true
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Orientierung",
+                    "text": "Glendale · 2011 in der Mitte des Ausschnitts."
+                },
+                {
+                    "heading": "Maddraxikon",
+                    "text": "Glendale (Nevada) · Fassung 125077"
+                }
+            ]
+        },
+        "wohnviertel": {
+            "group": "Zeitfenster",
+            "name": "Heartthrob",
+            "title": "Glendale am Highway",
+            "category": "Glendale",
+            "description": "Im Heartthrob mit Theke und Speiseraum arbeitet Billy-Jo in den Ferien. Im Ort gibt es eine High School. In der Wohnsiedlung am Rand stehen das Haus der Dunsees und das von Chubby McLaughlin.",
+            "note": "Die Schule liegt im Plan links vom Heartthrob, die Häuser der Familien rechts davon.",
+            "url": "https://de.maddraxikon.com/index.php?title=Glendale_%28Nevada%29&oldid=125077",
+            "next": "homey",
+            "year": "2011",
+            "diagramImage": "glendale",
+            "points": [
+                {
+                    "site": "high-school",
+                    "x": 213,
+                    "y": 225,
+                    "labelX": 141,
+                    "labelY": 274,
+                    "width": 144,
+                    "direction": "Oben links im Plan",
+                    "next": "glendale"
+                },
+                {
+                    "site": "heartthrob",
+                    "x": 686,
+                    "y": 355,
+                    "labelX": 503,
+                    "labelY": 355,
+                    "width": 149,
+                    "direction": "In der Mitte im Plan",
+                    "next": "glendale"
+                },
+                {
+                    "site": "haus-der-dunsees",
+                    "x": 850,
+                    "y": 205,
+                    "labelX": 747,
+                    "labelY": 254,
+                    "width": 207,
+                    "direction": "Oben rechts im Plan",
+                    "next": "glendale"
+                },
+                {
+                    "site": "mclaughlin",
+                    "x": 1004,
+                    "y": 208,
+                    "labelX": 933,
+                    "labelY": 159,
+                    "width": 143,
+                    "direction": "Oben rechts im Plan",
+                    "next": "glendale"
+                }
+            ],
+            "labels": [
+                {
+                    "name": "HIGHWAY",
+                    "x": 312,
+                    "y": 538,
+                    "kind": "schema"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Orientierung",
+                    "text": "High School oben links im Plan · Heartthrob in der Mitte im Plan · Haus der Dunsees oben rechts im Plan · McLaughlin oben rechts im Plan."
+                },
+                {
+                    "heading": "Maddraxikon",
+                    "text": "Glendale (Nevada) · Fassung 125077"
+                }
+            ]
+        },
+        "homey": {
+            "group": "Zeitfenster",
+            "name": "Area 51",
+            "title": "Homey Airport",
+            "category": "Rückblick",
+            "description": "Die Hauptwelt führt die Anlage unter Area 51. MX 659 nennt sie Homey Airport. Anfang September erfährt die Führung dort von Christopher-Floyd. Über den Zustand im Jahr 2556 gibt es keine Ortsangabe.",
+            "note": "Die Anlage ist für 2011 belegt. Der Lagevergleich zeigt die Entfernung zu Glendale.",
+            "url": "https://de.maddraxikon.com/index.php?title=Area_51&oldid=125074",
+            "next": "tiefenplan",
+            "year": "2011",
+            "mapImage": "karte-homey",
+            "zoom": 12,
+            "origin": [
+                186388,
+                406873
+            ],
+            "scale": 1,
+            "scaleWidth": 99,
+            "distance": "3 km",
+            "points": [
+                {
+                    "site": "homey-airport",
+                    "x": 576,
+                    "y": 406,
+                    "labelX": 463,
+                    "labelY": 357,
+                    "width": 226,
+                    "direction": "In der Mitte des Ausschnitts",
+                    "next": "tiefenplan",
+                    "marker": true
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Orientierung",
+                    "text": "Homey Airport · 2011 in der Mitte des Ausschnitts."
+                },
+                {
+                    "heading": "Maddraxikon",
+                    "text": "Area 51 · Fassung 125074"
+                }
+            ]
+        },
+        "tiefenplan": {
+            "group": "Zeitfenster",
+            "name": "Tiefenplan",
+            "title": "Unter der Mojave",
+            "category": "Homey Airport",
+            "description": "Ein langer Gang und ein Fahrstuhl verbinden die Gebäude im Roman mit den tieferen Geschossen. Unten liegt ein Konferenzraum mit rundem Tisch. Der Schnitt folgt den Romanmotiven und ist schematisch.",
+            "note": "Im Schema führt der Gang zum Fahrstuhl und weiter nach rechts zum Konferenzraum.",
+            "url": "https://de.maddraxikon.com/index.php?title=Area_51&oldid=125074",
+            "next": "lagevergleich",
+            "year": "2011",
+            "diagramImage": "homey",
+            "points": [
+                {
+                    "site": "kontrollpunkt",
+                    "x": 186,
+                    "y": 261,
+                    "labelX": 100,
+                    "labelY": 212,
+                    "width": 172,
+                    "direction": "Oben links im Plan",
+                    "next": "homey"
+                },
+                {
+                    "site": "homey-airport",
+                    "x": 530,
+                    "y": 231,
+                    "labelX": 441,
+                    "labelY": 182,
+                    "width": 178,
+                    "direction": "Oben in der Mitte im Plan",
+                    "next": "homey"
+                },
+                {
+                    "site": "unterirdischer-gang",
+                    "x": 382,
+                    "y": 380,
+                    "labelX": 264,
+                    "labelY": 429,
+                    "width": 236,
+                    "direction": "Links im Plan",
+                    "next": "lagevergleich"
+                },
+                {
+                    "site": "fahrstuhl",
+                    "x": 642,
+                    "y": 518,
+                    "labelX": 476,
+                    "labelY": 518,
+                    "width": 132,
+                    "direction": "In der Mitte im Plan",
+                    "next": "homey"
+                },
+                {
+                    "site": "konferenzraum",
+                    "x": 896,
+                    "y": 605,
+                    "labelX": 805,
+                    "labelY": 556,
+                    "width": 183,
+                    "direction": "Unten rechts im Plan",
+                    "next": "homey"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Orientierung",
+                    "text": "Kontrollpunkt oben links im Plan · Homey Airport · 2011 oben in der Mitte im Plan · Unterirdischer Gang links im Plan · Fahrstuhl in der Mitte im Plan · Konferenzraum unten rechts im Plan."
+                },
+                {
+                    "heading": "Maddraxikon",
+                    "text": "Area 51 · Fassung 125074"
+                }
+            ]
+        },
+        "lagevergleich": {
+            "group": "Zeitfenster",
+            "name": "Lagevergleich",
+            "title": "Zwei Wiki-Punkte",
+            "category": "Glendale",
+            "description": "Zwischen Glendale und Homey Airport liegen 127 Kilometer Luftlinie. Die Erzählung rückt sie näher zusammen. Auch der zum Baden erwähnte Papoose-See lässt sich bei Glendale nicht sicher verorten. Er erhält keinen Kartenpunkt.",
+            "note": "Homey Airport liegt nordwestlich von Glendale. Beide Punkte bleiben an den Wiki-Koordinaten.",
+            "url": "https://de.maddraxikon.com/index.php?title=Glendale_%28Nevada%29&oldid=125077",
+            "next": "glendale",
+            "year": "2011",
+            "mapImage": "karte-lagevergleich",
+            "zoom": 10,
+            "origin": [
+                46584,
+                101699
+            ],
+            "scale": 1,
+            "scaleWidth": 82,
+            "distance": "10 km",
+            "points": [
+                {
+                    "site": "glendale",
+                    "x": 1063,
+                    "y": 639,
+                    "labelX": 940,
+                    "labelY": 639,
+                    "width": 93,
+                    "direction": "Im Südosten des Ausschnitts",
+                    "next": "glendale",
+                    "marker": true
+                },
+                {
+                    "site": "homey-airport",
+                    "x": 156,
+                    "y": 120,
+                    "labelX": 186,
+                    "labelY": 120,
+                    "width": 156,
+                    "direction": "Im Nordwesten des Ausschnitts",
+                    "next": "homey",
+                    "marker": true
+                }
+            ],
+            "labels": [
+                {
+                    "name": "127,4 km",
+                    "x": 606,
+                    "y": 326,
+                    "kind": "range"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Orientierung",
+                    "text": "Glendale · 2011 im Südosten des Ausschnitts · Homey Airport · 2011 im Nordwesten des Ausschnitts."
+                },
+                {
+                    "heading": "Maddraxikon",
+                    "text": "Glendale (Nevada) · Fassung 125077"
+                }
+            ]
+        }
+    },
+    "sites": {
+        "las-vegas": {
+            "name": "Las Vegas",
+            "kind": "town",
+            "title": "Las Vegas",
+            "category": "Stadt",
+            "description": "Die Stadt hat ihren alten Namen behalten. Glanz und Reichtum konzentrierten sich auf die Prachtbauten, während an den Rändern einfache Herbergen und dunkle Kneipen lagen. Der letzte Handelsbeleg stammt aus dem Jahr 2554.",
+            "note": "Im Norden liegt Freemont. Die Glücksmeile zieht sich von dort nach Süden.",
+            "url": "https://de.maddraxikon.com/index.php?title=Las_Vegas&oldid=125078"
+        },
+        "reeno": {
+            "name": "Reeno",
+            "kind": "town",
+            "title": "Reeno",
+            "category": "Stadt",
+            "description": "Rexx Snapper erreicht die Außenbezirke mit seinem Hamvii. Als er nach dem Weg zum Depot fragt, trifft er auf Radd Radical. Der Verbannte hat sich in einer alten Lagerhalle eingerichtet.",
+            "note": "Reeno ist das frühere Reno am Fuß der Sierra Nevada.",
+            "url": "https://de.maddraxikon.com/index.php?title=Reeno&oldid=122143"
+        },
+        "nevada-state-prison": {
+            "name": "Nevada State Prison",
+            "kind": "old",
+            "title": "Nevada State Prison",
+            "category": "Früherer Ort",
+            "description": "In der Geröllwüste führt eine gerade Straße auf ein Tor zu. Kharnov nutzte das frühere Gefängnis von 2508 bis 2511 für seine Versuche. Eine spätere Belegung ist nicht bekannt.",
+            "note": "Das Gefängnis südlich von Reeno ist zuletzt für 2511 belegt.",
+            "url": "https://de.maddraxikon.com/index.php?title=Nevada_State_Prison&oldid=125083"
+        },
+        "lake-mead": {
+            "name": "Lake Mead",
+            "kind": "port",
+            "title": "Lake Mead",
+            "category": "Colorado",
+            "description": "Vom aufgestauten Lake Mead sind nur Restgewässer übrig. Das Flussbett zieht zwischen Felswänden zum Dam. Das Wasserbild schließt nahtlos an die Arizona-Seite an.",
+            "note": "Im Westen liegt Las Vegas. Die Grenze zu Arizona verläuft durch das Seebecken.",
+            "url": "https://de.maddraxikon.com/index.php?title=Nevada&oldid=125073"
+        },
+        "madalayay": {
+            "name": "MA’DALAY’AY",
+            "kind": "facility",
+            "title": "MA’DALAY’AY",
+            "category": "Glücksmeile",
+            "description": "Das ehemalige Mandalay Bay steht am Südende der Meile. Don Vegas residierte hier im Jahr 2517. Vor den goldgefassten Türen lagen künstliche Felsen und Tempelreste zwischen exotischen Pflanzen.",
+            "note": "Das MA’DALAY’AY liegt knapp zehn Kilometer südlich des Stadtpunkts.",
+            "url": "https://de.maddraxikon.com/index.php?title=MA%27DALAY%27AY&oldid=125081"
+        },
+        "vorposten": {
+            "name": "Vorposten · 2517",
+            "kind": "facility",
+            "title": "Vorposten · 2517",
+            "category": "Las Vegas",
+            "description": "Am Rand des Tals weist ein Vorposten Reisenden je eine Tradee Station zu. Im Atlas liegt er am Zugang vom früheren Lake Mead. Der Roman nennt keine Himmelsrichtung.",
+            "note": "Die angenommene Lage liegt im Südosten des Talkessels.",
+            "url": "https://de.maddraxikon.com/index.php?title=Las_Vegas&oldid=125078"
+        },
+        "seesaws-pallas": {
+            "name": "SEESAWS PALLAS",
+            "kind": "old",
+            "title": "SEESAWS PALLAS",
+            "category": "Früherer Ort",
+            "description": "Während eines Auftritts explodiert Seliin. Vom Veranstaltungshaus bleibt ein tiefer Krater. Für den Atlas liegt er am früheren Caesars Palace. Im Collosium war eine Galerie alter Künstler zu sehen.",
+            "note": "Die Explosion fand 2527 statt. Lage und Größe des Kraters sind angenähert.",
+            "url": "https://de.maddraxikon.com/index.php?title=Las_Vegas&oldid=125078"
+        },
+        "freemont": {
+            "name": "Freemont",
+            "kind": "facility",
+            "title": "Freemont",
+            "category": "Stadtviertel",
+            "description": "Jethro bringt Hedge aus Bensons Unterkunft in ein aufgegebenes Kasino in Freemont. Hier liegt sein Versteck. Im Kampf gegen die Männer des Gudfaddas gewinnt Matt sein Gedächtnis zurück.",
+            "note": "Die Lage des Viertels folgt der historischen Fremont Street. Das Kasino ist nicht genau verortet.",
+            "url": "https://de.maddraxikon.com/index.php?title=Freemont&oldid=125079"
+        },
+        "gluecksmeile": {
+            "name": "Glücksmeile",
+            "kind": "facility",
+            "title": "Glücksmeile",
+            "category": "Las Vegas",
+            "description": "Die Namen der Häuser stehen hoch an den Fassaden. Die Meile endet im Süden am MA’DALAY’AY. Im Plan stehen die Bauten sinngemäß bei ihren historischen Vorbildern. Wähle ein Haus für den Ortsvergleich.",
+            "note": "Freemont liegt nördlich der Meile. Das MA’DALAY’AY schließt sie nach Süden ab.",
+            "url": "https://de.maddraxikon.com/index.php?title=Las_Vegas&oldid=125078"
+        },
+        "stolleneingang": {
+            "name": "Dam",
+            "kind": "facility",
+            "title": "Dam",
+            "category": "Dam und Freemont",
+            "description": "Am Dam beginnt der frühere Wasserstollen. Der Innenplan der Staumauer gehört zu Arizona.",
+            "note": "Der Zugang am Dam liegt links, der Schacht nach Freemont rechts.",
+            "url": "https://de.maddraxikon.com/index.php?title=Pipe-Kart&oldid=121268"
+        },
+        "pipe-kart": {
+            "name": "Pipe-Kart",
+            "kind": "facility",
+            "title": "Pipe-Kart",
+            "category": "Dam und Freemont",
+            "description": "Im alten Wasserstollen läuft eine Schiene auf einem Sims. Auf ihr fährt das Pipe-Kart vom Dam nach Freemont. Dort führen Metallsprossen ins Viertel. Die beiden Enden sind belegt, der Schnitt ist schematisch.",
+            "note": "Der Zugang am Dam liegt links, der Schacht nach Freemont rechts.",
+            "url": "https://de.maddraxikon.com/index.php?title=Pipe-Kart&oldid=121268"
+        },
+        "schacht": {
+            "name": "Schacht",
+            "kind": "facility",
+            "title": "Schacht",
+            "category": "Dam und Freemont",
+            "description": "Über Metallsprossen führt der Schacht vom Ende der Schiene nach Freemont.",
+            "note": "Der Zugang am Dam liegt links, der Schacht nach Freemont rechts.",
+            "url": "https://de.maddraxikon.com/index.php?title=Pipe-Kart&oldid=121268"
+        },
+        "zwischenetage": {
+            "name": "Zwischenetage",
+            "kind": "facility",
+            "title": "Zwischenetage",
+            "category": "Freemont",
+            "description": "Jethro verbirgt sich in einer schwer erreichbaren Zwischenetage. Als die Männer des Gudfaddas eindringen, zerbrechen Öllampen. Das alte Holz fängt Feuer. Unter dem Viertel endet der Stollen vom Dam.",
+            "note": "Im Schema liegt die Zwischenetage über dem Schacht nach Freemont.",
+            "url": "https://de.maddraxikon.com/index.php?title=Freemont&oldid=125079"
+        },
+        "seesaws-pallas-vorher": {
+            "name": "SEESAWS PALLAS",
+            "kind": "facility",
+            "title": "SEESAWS PALLAS",
+            "category": "Las Vegas",
+            "description": "2517 gehört das SEESAWS PALLAS zu den Spielhäusern der Glücksmeile. Der Krater entsteht erst 2527.",
+            "note": "Der Lageplan orientiert sich am früheren Caesars Palace.",
+            "url": "https://de.maddraxikon.com/index.php?title=Las_Vegas&oldid=125078"
+        },
+        "hilon": {
+            "name": "HIL’ON",
+            "kind": "facility",
+            "title": "HIL’ON",
+            "category": "Spielhaus",
+            "description": "HIL’ON, VEN’TI’N und MIR’GE gehören zum Lichtermeer des Zentrums. Wer gewinnt, kann hier für wenige Tzipps essen und übernachten. Die Abstände im Plan sind zugunsten der Lesbarkeit vergrößert.",
+            "note": "Die einzelnen Hauspositionen orientieren sich an den früheren Hotels.",
+            "url": "https://de.maddraxikon.com/index.php?title=Las_Vegas&oldid=125078"
+        },
+        "mirge": {
+            "name": "MIR’GE",
+            "kind": "facility",
+            "title": "MIR’GE",
+            "category": "Spielhaus",
+            "description": "HIL’ON, VEN’TI’N und MIR’GE gehören zum Lichtermeer des Zentrums. Wer gewinnt, kann hier für wenige Tzipps essen und übernachten. Die Abstände im Plan sind zugunsten der Lesbarkeit vergrößert.",
+            "note": "Die einzelnen Hauspositionen orientieren sich an den früheren Hotels.",
+            "url": "https://de.maddraxikon.com/index.php?title=Las_Vegas&oldid=125078"
+        },
+        "ventin": {
+            "name": "VEN’TI’N",
+            "kind": "facility",
+            "title": "VEN’TI’N",
+            "category": "Spielhaus",
+            "description": "HIL’ON, VEN’TI’N und MIR’GE gehören zum Lichtermeer des Zentrums. Wer gewinnt, kann hier für wenige Tzipps essen und übernachten. Die Abstände im Plan sind zugunsten der Lesbarkeit vergrößert.",
+            "note": "Die einzelnen Hauspositionen orientieren sich an den früheren Hotels.",
+            "url": "https://de.maddraxikon.com/index.php?title=Las_Vegas&oldid=125078"
+        },
+        "bellago": {
+            "name": "BELLAG’O",
+            "kind": "facility",
+            "title": "BELLAG’O",
+            "category": "Spielhaus",
+            "description": "BELLAG’O, E’CAL’BU’ und L’XOR prägen das Bild der Meile. Das pyramidenförmige Luxor ist schon für 1993 belegt. Den Abschluss bildet die goldene Residenz des Gudfaddas.",
+            "note": "Im Plan liegt BELLAG’O nördlich von E’CAL’BU’ und L’XOR.",
+            "url": "https://de.maddraxikon.com/index.php?title=Las_Vegas&oldid=125078"
+        },
+        "ecalbu": {
+            "name": "E’CAL’BU’",
+            "kind": "facility",
+            "title": "E’CAL’BU’",
+            "category": "Spielhaus",
+            "description": "BELLAG’O, E’CAL’BU’ und L’XOR prägen das Bild der Meile. Das pyramidenförmige Luxor ist schon für 1993 belegt. Den Abschluss bildet die goldene Residenz des Gudfaddas.",
+            "note": "Im Plan liegt BELLAG’O nördlich von E’CAL’BU’ und L’XOR.",
+            "url": "https://de.maddraxikon.com/index.php?title=Las_Vegas&oldid=125078"
+        },
+        "lxor": {
+            "name": "L’XOR",
+            "kind": "facility",
+            "title": "L’XOR",
+            "category": "Spielhaus",
+            "description": "BELLAG’O, E’CAL’BU’ und L’XOR prägen das Bild der Meile. Das pyramidenförmige Luxor ist schon für 1993 belegt. Den Abschluss bildet die goldene Residenz des Gudfaddas.",
+            "note": "Im Plan liegt BELLAG’O nördlich von E’CAL’BU’ und L’XOR.",
+            "url": "https://de.maddraxikon.com/index.php?title=Las_Vegas&oldid=125078"
+        },
+        "festsaal": {
+            "name": "Festsaal",
+            "kind": "facility",
+            "title": "Festsaal",
+            "category": "MA’DALAY’AY",
+            "description": "Sänger und Musiker schweben in Gittergehäusen über dem Saal. Die privaten Zimmer und die Gästezimmer liegen abseits. Über den Hintereingang erreichen Lieferanten die Küchen.",
+            "note": "Der Saal liegt im Plan links oben, die Privaträume und die Küche rechts.",
+            "url": "https://de.maddraxikon.com/index.php?title=MA%27DALAY%27AY&oldid=125081"
+        },
+        "privatgemaecher": {
+            "name": "Privatgemächer",
+            "kind": "facility",
+            "title": "Privatgemächer",
+            "category": "MA’DALAY’AY",
+            "description": "Abseits vom Festsaal liegen die Zimmer des Gudfaddas und seiner Gäste.",
+            "note": "Der Saal liegt im Plan links oben, die Privaträume und die Küche rechts.",
+            "url": "https://de.maddraxikon.com/index.php?title=MA%27DALAY%27AY&oldid=125081"
+        },
+        "kuechen": {
+            "name": "Küchen",
+            "kind": "facility",
+            "title": "Küchen",
+            "category": "MA’DALAY’AY",
+            "description": "Die Küchen der Residenz haben einen eigenen Lieferzugang auf der Rückseite.",
+            "note": "Der Saal liegt im Plan links oben, die Privaträume und die Küche rechts.",
+            "url": "https://de.maddraxikon.com/index.php?title=MA%27DALAY%27AY&oldid=125081"
+        },
+        "stege": {
+            "name": "Stege",
+            "kind": "facility",
+            "title": "Stege",
+            "category": "MA’DALAY’AY",
+            "description": "Über den Shargatoren spannen sich Stege von einer Seite der Halle zur anderen.",
+            "note": "Der Schnitt zeigt die Stege unterhalb des Festsaals.",
+            "url": "https://de.maddraxikon.com/index.php?title=MA%27DALAY%27AY&oldid=125081"
+        },
+        "shark-reef": {
+            "name": "Shark Reef",
+            "kind": "facility",
+            "title": "Shark Reef",
+            "category": "MA’DALAY’AY",
+            "description": "Weit vom Festsaal entfernt spannt sich ein Netz aus Stegen über das Becken. Darunter kreisen Shargatoren. Matt kennt den Ort noch als Shark Reef. Die Zeichnung stellt beide Hallen im Schnitt gegenüber.",
+            "note": "Der Schnitt zeigt die Stege unterhalb des Festsaals.",
+            "url": "https://de.maddraxikon.com/index.php?title=MA%27DALAY%27AY&oldid=125081"
+        },
+        "frueherer-lake-mead": {
+            "name": "Früherer Lake Mead",
+            "kind": "port",
+            "title": "Früherer Lake Mead",
+            "category": "Lake Mead",
+            "description": "Zwischen trocken gefallenen Ufern liegen flache Tümpel. Schwärme von Zwerg-Frekkeuschern sind in dieser Gegend belegt. Die verbliebenen Wasserflächen folgen der Senke vor der Staumauer.",
+            "note": "Am südlichen Ende des Beckens liegt die Grenze zu Arizona.",
+            "url": "https://de.maddraxikon.com/index.php?title=Nevada&oldid=125073"
+        },
+        "restgewaesser": {
+            "name": "Restgewässer",
+            "kind": "port",
+            "title": "Restgewässer",
+            "category": "Colorado",
+            "description": "Vom aufgestauten Lake Mead sind nur Restgewässer übrig. Das Flussbett zieht zwischen Felswänden zum Dam. Das Wasserbild schließt nahtlos an die Arizona-Seite an.",
+            "note": "Im Westen liegt Las Vegas. Die Grenze zu Arizona verläuft durch das Seebecken.",
+            "url": "https://de.maddraxikon.com/index.php?title=Nevada&oldid=125073"
+        },
+        "reise-absturz-mx": {
+            "name": "Absturz · MX 46",
+            "kind": "facility",
+            "title": "Absturz · MX 46",
+            "category": "MX 46",
+            "description": "Ein Schwarm bringt den Gleiter über dem früheren Stausee zum Absturz. Der geschätzte Punkt liegt 3,9 Kilometer nordwestlich des Dam. Die Überlebenden werden getrennt.",
+            "note": "Cyan zeigt Matts Weg, Rosa den von Aruula. Der Gleiter kommt aus Südosten.",
+            "url": "https://de.maddraxikon.com/index.php?title=Viva_Las_Vegas%21&oldid=122833",
+            "cycle": 2
+        },
+        "reise-absturz": {
+            "name": "Absturz",
+            "kind": "facility",
+            "title": "Absturz",
+            "category": "MX 46",
+            "description": "Ein Schwarm bringt den Gleiter über dem früheren Stausee zum Absturz. Der geschätzte Punkt liegt 3,9 Kilometer nordwestlich des Dam. Die Überlebenden werden getrennt.",
+            "note": "Cyan zeigt Matts Weg, Rosa den von Aruula. Der Gleiter kommt aus Südosten.",
+            "url": "https://de.maddraxikon.com/index.php?title=Viva_Las_Vegas%21&oldid=122833",
+            "cycle": 2
+        },
+        "reise-freemont": {
+            "name": "Freemont",
+            "kind": "facility",
+            "title": "Freemont",
+            "category": "Matt und Aruula",
+            "description": "Im Kampf in Freemont erinnert sich Matt wieder. Zusammen mit Jethro und Hedge verschaffen sie sich Zugang zur Residenz. Danach verlassen Matt und Aruula Las Vegas in Richtung Calfoonien.",
+            "note": "Die goldene Linie verläuft vom Viertel im Norden zur Residenz im Süden.",
+            "url": "https://de.maddraxikon.com/index.php?title=Jethro&oldid=120149",
+            "cycle": 2
+        },
+        "reise-pass-m": {
+            "name": "Pass · 960 m",
+            "kind": "facility",
+            "title": "Pass · 960 m",
+            "category": "MX 47",
+            "description": "Südlich der Stadt schiebt sich ein Bergrücken vor die Wüste. Die Linie folgt dem Gelände durch den Pass und weicht dann in die Ebene aus. Das frühere Straßenbett dient zur Orientierung.",
+            "note": "Im Höhenmodell erreicht der angenäherte Übergang rund 960 m.",
+            "url": "https://de.maddraxikon.com/index.php?title=Mojave-W%C3%BCste&oldid=125082",
+            "cycle": 2
+        },
+        "reise-grenze": {
+            "name": "Grenze",
+            "kind": "facility",
+            "title": "Grenze",
+            "category": "Mojave",
+            "description": "Bräunliche Flechten und gelbes Gras liegen zwischen Geröll und Dornbüschen. In der Nacht wird es kalt. Das Wasser der hohlen Kakteen schmeckt bitter. Der Teich mit den Riesenkondoren liegt weiter westlich in Calfoonien.",
+            "note": "Der Ausschnitt liegt zwischen dem südlichen Pass und der Grenze zu Calfoonien.",
+            "url": "https://de.maddraxikon.com/index.php?title=Mojave-W%C3%BCste&oldid=125082",
+            "cycle": 2
+        },
+        "reise-pass-nach-sueden": {
+            "name": "Pass nach Süden",
+            "kind": "facility",
+            "title": "Pass nach Süden",
+            "category": "MX 47",
+            "description": "Südlich der Stadt schiebt sich ein Bergrücken vor die Wüste. Die Linie folgt dem Gelände durch den Pass und weicht dann in die Ebene aus. Das frühere Straßenbett dient zur Orientierung.",
+            "note": "Die Höhe ist dem Geländemodell entnommen.",
+            "url": "https://de.maddraxikon.com/index.php?title=Mojave-W%C3%BCste&oldid=125082",
+            "cycle": 2
+        },
+        "reise-fu-weg-durch-die-mojave": {
+            "name": "Fußweg durch die Mojave",
+            "kind": "facility",
+            "title": "Fußweg durch die Mojave",
+            "category": "Mojave",
+            "description": "Bräunliche Flechten und gelbes Gras liegen zwischen Geröll und Dornbüschen. In der Nacht wird es kalt. Das Wasser der hohlen Kakteen schmeckt bitter. Der Teich mit den Riesenkondoren liegt weiter westlich in Calfoonien.",
+            "note": "Der Ausschnitt liegt zwischen dem südlichen Pass und der Grenze zu Calfoonien.",
+            "url": "https://de.maddraxikon.com/index.php?title=Mojave-W%C3%BCste&oldid=125082",
+            "cycle": 2
+        },
+        "edens-hollow": {
+            "name": "Eden’s Hollow",
+            "kind": "town",
+            "title": "Eden’s Hollow",
+            "category": "Siedlung",
+            "description": "Wo am Abend die Neon-Kathedrale leuchtete, liegen seit 2555 die Reste des Gerüsts. Aus dem Ort führt nur eine Straße nach Osten. Die Letzte Meile lag am Weg der Reisenden.",
+            "note": "Der Atlas verortet den Ort rund 13 km westlich von Reeno auf der Seite Nevadas.",
+            "url": "https://de.maddraxikon.com/index.php?title=Eden%27s_Hollow&oldid=125076"
+        },
+        "burbs": {
+            "name": "Burbs",
+            "kind": "facility",
+            "title": "Burbs",
+            "category": "Reeno",
+            "description": "Zwischen den alten Hallen liegt das Nest von Radd Radical. Waffenhändler, die in Heerlon eingekauft haben, lagern bei Reeno. Die Zeichnung nimmt ihre Zelte am Rand des Viertels an.",
+            "note": "Der Atlas ordnet die Hallen dem östlichen Stadtrand von Reeno zu.",
+            "url": "https://de.maddraxikon.com/index.php?title=Reeno&oldid=122143"
+        },
+        "radds-lagerhalle": {
+            "name": "Radds Lagerhalle",
+            "kind": "facility",
+            "title": "Radds Lagerhalle",
+            "category": "Burbs",
+            "description": "Radds Männer nennen sein Quartier in einer alten Lagerhalle „das Nest“. Radd hat Gestelle für Fahrerplatz und Turm eines Em-Won gebaut. An diesen Simulatoren übt Rexx Snapper vor dem Aufbruch nach Heerlon.",
+            "note": "Im Plan steht die Lagerhalle östlich der Zelte.",
+            "url": "https://de.maddraxikon.com/index.php?title=Radd_Radical&oldid=122084"
+        },
+        "zelte-der-haendler": {
+            "name": "Zelte der Händler",
+            "kind": "facility",
+            "title": "Zelte der Händler",
+            "category": "Burbs",
+            "description": "Die Händler schlagen ihre Zelte meist bei Reeno auf. Der Plan setzt ihr Lager an den Rand des Hallenviertels. Ein dauerhaftes zweites Dorf lässt sich daraus nicht ableiten.",
+            "note": "Die genaue Lage des Lagers ist unbekannt. Die Zelte stehen hier links oberhalb des Nests.",
+            "url": "https://de.maddraxikon.com/index.php?title=Reeno&oldid=122143"
+        },
+        "nach-heerlon": {
+            "name": "Nach Heerlon",
+            "kind": "facility",
+            "title": "Nach Heerlon",
+            "category": "Grenzvergleich",
+            "description": "Heerlon liegt am Honee Leek in Calfoonien. Die Wiki-Punkte liegen 74 Kilometer auseinander. Der Roman nennt rund 50 Meilen, also gut 80 Kilometer. Die höhere Wegstrecke passt zum Gelände.",
+            "note": "Der Vergleich zeigt den Westen Nevadas. Heerlon gehört zu Calfoonien.",
+            "url": "https://de.maddraxikon.com/index.php?title=Heerlon&oldid=122088"
+        },
+        "nach-reeno": {
+            "name": "Nach Reeno",
+            "kind": "facility",
+            "title": "Nach Reeno",
+            "category": "Stadt",
+            "description": "Rexx Snapper erreicht die Außenbezirke mit seinem Hamvii. Als er nach dem Weg zum Depot fragt, trifft er auf Radd Radical. Der Verbannte hat sich in einer alten Lagerhalle eingerichtet.",
+            "note": "Reeno ist das frühere Reno am Fuß der Sierra Nevada.",
+            "url": "https://de.maddraxikon.com/index.php?title=Reeno&oldid=122143"
+        },
+        "ebene-im-herzen-nevadas": {
+            "name": "Ebene im Herzen Nevadas",
+            "kind": "facility",
+            "title": "Ebene im Herzen Nevadas",
+            "category": "Nevada",
+            "description": "Auf ihrer Fahrt nach Osten gerät Venya am nächsten Morgen in einen Überfall. Der Ausschnitt steht für einen möglichen Abschnitt im flachen Grasland. Der genaue Tatort und der weitere Straßenverlauf sind offen.",
+            "note": "Der Kartenausschnitt veranschaulicht das Gelände entlang der Oststraße.",
+            "url": "https://de.maddraxikon.com/index.php?title=Geist_in_der_Maschine&oldid=122368"
+        },
+        "siedlung-in-den-huegeln": {
+            "name": "Siedlung in den Hügeln",
+            "kind": "facility",
+            "title": "Siedlung in den Hügeln",
+            "category": "Umland",
+            "description": "In den Hügeln lebt ein Clan nach eigenen Gesetzen. Der Plan zeigt ein mögliches Gelände oberhalb des Orts. Die Siedlung hat keinen überlieferten Eigennamen. Nach Einbruch der Dunkelheit sind die Wege gefährlich.",
+            "note": "Die Siedlung liegt im Atlas nordwestlich von Eden’s Hollow.",
+            "url": "https://de.maddraxikon.com/index.php?title=Eden%27s_Hollow&oldid=125076"
+        },
+        "nach-osten": {
+            "name": "Nach Osten",
+            "kind": "facility",
+            "title": "Nach Osten",
+            "category": "Nevada",
+            "description": "Auf ihrer Fahrt nach Osten gerät Venya am nächsten Morgen in einen Überfall. Der Ausschnitt steht für einen möglichen Abschnitt im flachen Grasland. Der genaue Tatort und der weitere Straßenverlauf sind offen.",
+            "note": "Der Kartenausschnitt veranschaulicht das Gelände entlang der Oststraße.",
+            "url": "https://de.maddraxikon.com/index.php?title=Geist_in_der_Maschine&oldid=122368"
+        },
+        "neon-kathedrale": {
+            "name": "Neon-Kathedrale",
+            "kind": "facility",
+            "title": "Neon-Kathedrale",
+            "category": "Rückblick",
+            "description": "Hunderte Röhren und Lampen überziehen das mehr als zwanzig Meter hohe Gerüst. In der Mitte steht ein Turm aus Straßenlaternen. Pilger hinterlassen Gaben vor der leuchtenden Pyramide.",
+            "note": "Das Gerüst steht im Plan zwischen Diner und Generatoren.",
+            "url": "https://de.maddraxikon.com/index.php?title=Eden%27s_Hollow&oldid=125076"
+        },
+        "letzte-meile": {
+            "name": "Letzte Meile",
+            "kind": "facility",
+            "title": "Letzte Meile",
+            "category": "Eden’s Hollow",
+            "description": "Im Diner mit Glasfront isst die Söldnerin Venya. Laan’hal’bakor wechselt in ihr Radio, als die Kathedrale explodiert. Noch in derselben Nacht fährt sie mit ihrem Motorrad weiter nach Osten.",
+            "note": "Der Plan zeigt das Diner links unterhalb der Kathedrale.",
+            "url": "https://de.maddraxikon.com/index.php?title=Eden%27s_Hollow&oldid=125076"
+        },
+        "generatoren": {
+            "name": "Generatoren",
+            "kind": "facility",
+            "title": "Generatoren",
+            "category": "Eden’s Hollow",
+            "description": "Die Generatoren laufen in einem Schuppen. Die Schalter und die Hauptsicherung sind in der Wellblechhütte daneben untergebracht. Logan kauft Kabel und Transformatoren vom Schrottsammler Garrick.",
+            "note": "Im Plan steht die Wellblechhütte rechts vom Generatorenschuppen.",
+            "url": "https://de.maddraxikon.com/index.php?title=Eden%27s_Hollow&oldid=125076"
+        },
+        "wellblechhuette": {
+            "name": "Wellblechhütte",
+            "kind": "facility",
+            "title": "Wellblechhütte",
+            "category": "Eden’s Hollow",
+            "description": "In der Hütte neben dem Generatorenschuppen befinden sich die Schalter und die Hauptsicherung.",
+            "note": "Im Plan steht die Wellblechhütte rechts vom Generatorenschuppen.",
+            "url": "https://de.maddraxikon.com/index.php?title=Eden%27s_Hollow&oldid=125076"
+        },
+        "fundament-von": {
+            "name": "Fundament von 2555",
+            "kind": "ruin",
+            "title": "Fundament von 2555",
+            "category": "Früherer Ort",
+            "description": "Das leuchtende Bauwerk stürzt 2555 ein. Im Ortsplan von 2556 markiert der Trümmerplatz seine frühere Lage. Was aus Logan wurde, ist offen. Der Sender Radio Wasteland war hier zu empfangen.",
+            "note": "Der schematische Rückblick zeigt das Bauwerk vor der Explosion.",
+            "url": "https://de.maddraxikon.com/index.php?title=Eden%27s_Hollow&oldid=125076"
+        },
+        "truemmer-der-kathedrale": {
+            "name": "Trümmer der Kathedrale",
+            "kind": "old",
+            "title": "Trümmer der Kathedrale",
+            "category": "Früherer Ort",
+            "description": "Das leuchtende Bauwerk stürzt 2555 ein. Im Ortsplan von 2556 markiert der Trümmerplatz seine frühere Lage. Was aus Logan wurde, ist offen. Der Sender Radio Wasteland war hier zu empfangen.",
+            "note": "Der schematische Rückblick zeigt das Bauwerk vor der Explosion.",
+            "url": "https://de.maddraxikon.com/index.php?title=Eden%27s_Hollow&oldid=125076"
+        },
+        "oststra-e": {
+            "name": "Oststraße",
+            "kind": "facility",
+            "title": "Oststraße",
+            "category": "Landschaft",
+            "description": "Die Steppe nimmt weite Teile der flachen Becken ein. Früher lagen hier Felder. Heute zeichnen sich zwischen gelbem Gestrüpp Gräben ab. Verfallene Höfe, alte Silos und geknickte Masten prägen das Bild.",
+            "note": "Für die alten Höfe, Silos und Endlager fehlen einzelne Standorte.",
+            "url": "https://de.maddraxikon.com/index.php?title=Nevada&oldid=125073"
+        },
+        "eckturm": {
+            "name": "Eckturm",
+            "kind": "facility",
+            "title": "Eckturm",
+            "category": "Nevada State Prison",
+            "description": "An den vier Ecken der Anlage stehen Wachtürme, in denen große Vögel nisten.",
+            "note": "Im Plan führt der Weg vom Tor in der Mitte nach Norden zu den Zellen.",
+            "url": "https://de.maddraxikon.com/index.php?title=Nevada_State_Prison&oldid=125083"
+        },
+        "zellen-und-stege": {
+            "name": "Zellen und Stege",
+            "kind": "facility",
+            "title": "Zellen und Stege",
+            "category": "Nevada State Prison",
+            "description": "Hinter den Mauern verbinden Stege aus Gitterrosten die Zellen.",
+            "note": "Im Plan führt der Weg vom Tor in der Mitte nach Norden zu den Zellen.",
+            "url": "https://de.maddraxikon.com/index.php?title=Nevada_State_Prison&oldid=125083"
+        },
+        "metalltor": {
+            "name": "Metalltor",
+            "kind": "facility",
+            "title": "Metalltor",
+            "category": "Nevada State Prison",
+            "description": "Die gerade Straße endet am Tor in der Gefängnismauer.",
+            "note": "Im Plan führt der Weg vom Tor in der Mitte nach Norden zu den Zellen.",
+            "url": "https://de.maddraxikon.com/index.php?title=Nevada_State_Prison&oldid=125083"
+        },
+        "kharnovs-labor": {
+            "name": "Kharnovs Labor",
+            "kind": "facility",
+            "title": "Kharnovs Labor",
+            "category": "Rückblick",
+            "description": "Unter dem Gefängnis arbeitete Kharnov an künstlichem Blut für die Nosfera. Rhian nannte das Labor die Hölle. 2511 zerstört ein Rev’rend das Labor und befreit zwölf Kinder.",
+            "note": "Der Schnitt zeigt das frühere Labor unterhalb des Metalltors.",
+            "url": "https://de.maddraxikon.com/index.php?title=Nevada_State_Prison&oldid=125083"
+        },
+        "glendale": {
+            "name": "Glendale · 2011",
+            "kind": "old",
+            "title": "Glendale · 2011",
+            "category": "Rückblick",
+            "description": "An der kleinen Stadt führt ein Highway vorbei. Am Rand wohnen Billy-Jo Dunsee und ihr Vater. Für die Zeit nach dem Einschlag liegt kein Stadtbild vor. Die Position folgt der Infobox zu Glendale in Nevada.",
+            "note": "Die Ansicht zeigt den historischen Ort im September 2011.",
+            "url": "https://de.maddraxikon.com/index.php?title=Glendale_%28Nevada%29&oldid=125077"
+        },
+        "high-school": {
+            "name": "High School",
+            "kind": "facility",
+            "title": "High School",
+            "category": "Glendale",
+            "description": "Die High School gehört zum Glendale von 2011.",
+            "note": "Die Schule liegt im Plan links vom Heartthrob, die Häuser der Familien rechts davon.",
+            "url": "https://de.maddraxikon.com/index.php?title=Glendale_%28Nevada%29&oldid=125077"
+        },
+        "heartthrob": {
+            "name": "Heartthrob",
+            "kind": "facility",
+            "title": "Heartthrob",
+            "category": "Glendale",
+            "description": "Billy-Jo Dunsee arbeitet in den Ferien im Heartthrob. Zum Lokal gehören eine Theke und ein Speiseraum.",
+            "note": "Die Schule liegt im Plan links vom Heartthrob, die Häuser der Familien rechts davon.",
+            "url": "https://de.maddraxikon.com/index.php?title=Glendale_%28Nevada%29&oldid=125077"
+        },
+        "haus-der-dunsees": {
+            "name": "Haus der Dunsees",
+            "kind": "facility",
+            "title": "Haus der Dunsees",
+            "category": "Glendale",
+            "description": "Billy-Jo und ihr Vater wohnen in der Siedlung am Ortsrand.",
+            "note": "Die Schule liegt im Plan links vom Heartthrob, die Häuser der Familien rechts davon.",
+            "url": "https://de.maddraxikon.com/index.php?title=Glendale_%28Nevada%29&oldid=125077"
+        },
+        "mclaughlin": {
+            "name": "McLaughlin",
+            "kind": "facility",
+            "title": "McLaughlin",
+            "category": "Glendale",
+            "description": "In der Wohnsiedlung steht auch das Haus von Chubby McLaughlin.",
+            "note": "Die Schule liegt im Plan links vom Heartthrob, die Häuser der Familien rechts davon.",
+            "url": "https://de.maddraxikon.com/index.php?title=Glendale_%28Nevada%29&oldid=125077"
+        },
+        "homey-airport": {
+            "name": "Homey Airport · 2011",
+            "kind": "old",
+            "title": "Homey Airport · 2011",
+            "category": "Rückblick",
+            "description": "Die Hauptwelt führt die Anlage unter Area 51. MX 659 nennt sie Homey Airport. Anfang September erfährt die Führung dort von Christopher-Floyd. Über den Zustand im Jahr 2556 gibt es keine Ortsangabe.",
+            "note": "Die Anlage ist für 2011 belegt. Der Lagevergleich zeigt die Entfernung zu Glendale.",
+            "url": "https://de.maddraxikon.com/index.php?title=Area_51&oldid=125074"
+        },
+        "kontrollpunkt": {
+            "name": "Kontrollpunkt",
+            "kind": "facility",
+            "title": "Kontrollpunkt",
+            "category": "Homey Airport",
+            "description": "Im Schema liegt der Kontrollpunkt vor den Gebäuden des Flughafens.",
+            "note": "Im Schema führt der Gang zum Fahrstuhl und weiter nach rechts zum Konferenzraum.",
+            "url": "https://de.maddraxikon.com/index.php?title=Area_51&oldid=125074"
+        },
+        "unterirdischer-gang": {
+            "name": "Unterirdischer Gang",
+            "kind": "facility",
+            "title": "Unterirdischer Gang",
+            "category": "Homey Airport",
+            "description": "Der lange Gang führt unter der Anlage zum Fahrstuhl.",
+            "note": "Im Schema führt der Gang zum Fahrstuhl und weiter nach rechts zum Konferenzraum.",
+            "url": "https://de.maddraxikon.com/index.php?title=Area_51&oldid=125074"
+        },
+        "fahrstuhl": {
+            "name": "Fahrstuhl",
+            "kind": "facility",
+            "title": "Fahrstuhl",
+            "category": "Homey Airport",
+            "description": "Der Fahrstuhl verbindet den Gang mit den tieferen Geschossen der Anlage.",
+            "note": "Im Schema führt der Gang zum Fahrstuhl und weiter nach rechts zum Konferenzraum.",
+            "url": "https://de.maddraxikon.com/index.php?title=Area_51&oldid=125074"
+        },
+        "konferenzraum": {
+            "name": "Konferenzraum",
+            "kind": "facility",
+            "title": "Konferenzraum",
+            "category": "Homey Airport",
+            "description": "Im Konferenzraum unter dem Flughafen steht ein runder Tisch.",
+            "note": "Im Schema führt der Gang zum Fahrstuhl und weiter nach rechts zum Konferenzraum.",
+            "url": "https://de.maddraxikon.com/index.php?title=Area_51&oldid=125074"
+        }
+    }
+}

@@ -93,9 +93,11 @@ Der [Abschnitt durch Oklahoma](maddraxiversum-oklahoma.md#ritt-aus-mx-42) ersetz
 
 Die [Etappen in New Mexico](maddraxiversum-new-mexico.md#der-flug-zum-iskatán) führen von Amarillo zum Nachtlager, zu Fuß durch den Felsspalt zum Quadranten und wieder zurück zum Gleiter. In MX 45 folgt der geschätzte Flug dem Vulkanland nach Süden. Das Romanzeichen liegt bei Sipapu am Iskatán, der Landeplatz in der Schlucht daneben. MX 46 startet am selben Landeplatz. Erst mit Texx und New Mexico ist die gesamte Anreise zum Nachtlager sichtbar. Der Zyklus Meeraka bleibt separat freischaltbar.
 
-## MX 46 am Lake Mead
+## MX 46 und 47 am Lake Mead und in Nevada
 
-Der [Absturz im Grenzgebiet](maddraxiversum-arizona.md#mx-46-am-dam) bleibt bei 36,05° N und 114,75° W im früheren Seebecken auf der Nevada-Seite. Beide getrennten Abschnitte beginnen am gemeinsamen Endpunkt des Flugs. Matt gelangt nach Las Vegas. Bewohner des Dam finden Aruula in einem Tümpel und bringen sie zur Halle des Heilens. Ihr Weg endet am selben Punkt wie der Dam auf der Karte. Das Transportmittel bleibt unbekannt. Die Freischaltung von Arizona öffnet das Bauwerk. Der Zyklus Meeraka und die Nachbarstaaten bleiben separat.
+Der [Absturz im Grenzgebiet](maddraxiversum-arizona.md#mx-46-am-dam) bleibt bei 36,05° N und 114,75° W im früheren Seebecken auf der Nevada-Seite. Beide getrennten Abschnitte beginnen am gemeinsamen Endpunkt des Flugs. Matt gelangt über das MA’DALAY’AY nach Freemont. Bewohner des Dam finden Aruula in einem Tümpel. Wie sie Aruula zur Halle des Heilens bringen, bleibt offen. Danach fährt sie mit Ezekiel im Pipe-Kart nach Freemont. Die Schienenfahrt ist belegt, der Stollenverlauf schematisch.
+
+Nach dem Wiedersehen kehren beide zur Residenz zurück. Hier beginnt [der Fußweg durch die Mojave](maddraxiversum-nevada.md#mx-46-und-47) über einen geschätzten Pass im Korridor der früheren Interstate 15. Die Romanmarke von MX 46 liegt am Stadtpunkt von Las Vegas. Nevada, Arizona und der Zyklus Meeraka haben getrennte Freischaltungen. Ohne Arizona nennt die Kurzfassung nur die Stationen in Nevada.
 
 ## Expedition und Kratersee
 

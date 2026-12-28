@@ -12,6 +12,7 @@ import texx from '../../resources/maps/maddraxiversum/texx.json';
 import texxPlans from '../../resources/views/maddraxiversum/texx-plans.blade.php?raw';
 import newMexico from '../../resources/maps/maddraxiversum/new-mexico.json';
 import arizona from '../../resources/maps/maddraxiversum/arizona.json';
+import nevada from '../../resources/maps/maddraxiversum/nevada.json';
 import oklahoma from '../../resources/maps/maddraxiversum/oklahoma.json';
 import arkansas from '../../resources/maps/maddraxiversum/arkansas.json';
 import arkansasPlans from '../../resources/views/maddraxiversum/arkansas-plans.blade.php?raw';
@@ -863,7 +864,7 @@ function openCityPlan(name = 'Waashton', admin = true, fog = true) {
     const dialog = find('[data-city-plan]');
     const atlas = places.find(p => p.name === name).planAtlas ?? 'waashton';
     dialog.dataset.atlas = atlas;
-    const catalogue = { maryland, waashton, floydaa, virginia, tennessee, 'north-carolina': northCarolina, 'south-carolina': southCarolina, georgia, texx, arkansas, 'new-mexico': newMexico, oklahoma, arizona }[atlas];
+    const catalogue = { maryland, waashton, floydaa, virginia, tennessee, 'north-carolina': northCarolina, 'south-carolina': southCarolina, georgia, texx, arkansas, 'new-mexico': newMexico, oklahoma, arizona, nevada }[atlas];
     if (atlas === 'arkansas') dialog.querySelector('[data-plan-lines]').insertAdjacentHTML('beforebegin', arkansasPlans);
     if (atlas === 'texx') dialog.querySelector('[data-plan-lines]').insertAdjacentHTML('beforebegin', texxPlans);
     if (atlas === 'georgia') dialog.querySelector('[data-plan-lines]').insertAdjacentHTML('beforebegin', georgiaPlans);
@@ -929,6 +930,27 @@ function openCityPlan(name = 'Waashton', admin = true, fog = true) {
     expect(dialog.showModal).toHaveBeenCalledOnce();
     return dialog;
 }
+
+it('links the Strip before the explosion to the crater and keeps the water tunnel schematic', () => {
+    const dialog = openCityPlan('Las Vegas', false);
+    const select = selector => dialog.querySelector(selector);
+    const jump = (nav, section) => select('[data-plan-' + nav + '] [data-section="' + section + '"]').click();
+    expect(select('[data-plan-zoom]').textContent).toContain('Z12');
+    jump('groups', 'spielhaeuser');
+    expect(select('[data-plan-year]').textContent).toBe('2517');
+    expect(select('[data-plan-scale]').hidden).toBe(true);
+    select('[data-site="seesaws-pallas-vorher"]').click();
+    select('[data-plan-next]').click();
+    expect(select('[data-plan-year]').textContent).toBe('2527');
+    expect(select('[data-plan-scale]').hidden).toBe(false);
+    jump('groups', 'lake-mead');
+    jump('sections', 'wasserstollen');
+    expect(select('[data-plan-zoom]').textContent).toContain('Schema');
+    expect(select('[data-site="schacht"]').getAttribute('aria-description')).toBe('Rechts im Plan');
+    select('[data-site="schacht"]').click();
+    select('[data-plan-next]').click();
+    expect(select('.city-plan-map img').getAttribute('src')).toBe('/karte/ittalya/nevada/freemont?review=token');
+});
 
 it('connects the Graancan map to the refuge and restores its scale on the way back', () => {
     const dialog = openCityPlan('Zuflucht der Kinder', false);

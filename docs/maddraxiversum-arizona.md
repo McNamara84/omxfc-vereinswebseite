@@ -42,7 +42,7 @@ Der [Dam](https://de.maddraxikon.com/index.php?title=Dam&oldid=126107) steht bei
 
 Der [Reiseplan](plans/reiserouten/2-Meeraka.md) setzt den Absturz bei 36,05° N und 114,75° W an. Diese Schätzung liegt im früheren Becken des Lake Mead, 3,9 km nordwestlich des Dam auf der Seite von Nevada. Der Punkt bleibt der gemeinsame Anschluss beider Routen. Die Tümpel im früheren See sind für 2556 aus dem Befund in [MX 46](https://de.maddraxikon.com/index.php?title=Viva_Las_Vegas%21&oldid=122833) und dem niedrigen Wasserstand in MX 692 abgeleitet.
 
-Aruulas Abschnitt endet am genauen Ortszeichen des Dam. Die Bewohner fanden sie in einem Tümpel und pflegten sie gesund. Das Transportmittel bleibt unbekannt. Matts Abschnitt führt nach Las Vegas. Der Kartennebel verbirgt die Absturzstelle und Las Vegas auch nach dem Kauf von Arizona. Die Lage des gemeinsamen Absturzes erscheint im Vergleich für Admins bei ausgeschaltetem Nebel und freigeschaltetem Zyklus.
+Aruulas erster Abschnitt endet am genauen Ortszeichen des Dam. Die Bewohner fanden sie in einem Tümpel und pflegten sie gesund. Wie sie dorthin kam, bleibt offen. Anschließend brachte Ezekiel sie im Pipe-Kart nach [Freemont](maddraxiversum-nevada.md#mx-46-und-47). Matt gelangte über das MA’DALAY’AY ins Viertel. Der Kartennebel verbirgt die Absturzstelle und Las Vegas auch nach dem Kauf von Arizona. Die Lage des gemeinsamen Absturzes erscheint im Vergleich für Admins bei ausgeschaltetem Nebel und freigeschaltetem Zyklus.
 
 ## Gelände und Prüfung
 

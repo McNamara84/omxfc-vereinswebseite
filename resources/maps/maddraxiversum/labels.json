@@ -335,6 +335,7 @@
         {"name": "Werchojansker Gebirge", "region": "world", "kind": "range", "lat": 65.55, "lon": 140.36, "width": 282, "size": 17, "spacing": 2.5, "angle": 22}
     ],
     "7": [
+        {"name": "Nevada", "region": "nevada", "kind": "region", "lat": 38.62, "lon": -117.13, "width": 106, "size": 17, "spacing": 1.5, "focus": {"lat": 39.323, "lon": -116.998, "zoom": 12}},
         {"name": "Arizona", "region": "arizona", "kind": "region", "lat": 34.86, "lon": -111.865, "width": 122, "size": 17, "spacing": 1.5, "focus": {"lat": 33.962, "lon": -112.747, "zoom": 12}},
         {"name": "Oklahoma", "region": "oklahoma", "kind": "region", "lat": 35.02, "lon": -98.9, "width": 150, "size": 17, "spacing": 1.5, "focus": {"lat": 35.4688, "lon": -97.516417, "zoom": 12}},
         {"name": "New Mexico", "region": "new-mexico", "kind": "region", "lat": 34.45, "lon": -105.76, "width": 195, "size": 20, "spacing": 1.5, "focus": {"lat": 35.110556, "lon": -106.609722, "zoom": 12}},
@@ -496,6 +497,7 @@
         {"name": "Finnischer Meerbusen", "kind": "sea", "lat": 59.922, "lon": 26.059, "width": 181, "size": 19}
     ],
     "8": [
+        {"name": "Nevada", "region": "nevada", "kind": "region", "lat": 38.62, "lon": -117.13, "width": 122, "size": 20, "spacing": 1.5, "focus": {"lat": 39.323, "lon": -116.998, "zoom": 12}},
         {"name": "Arizona", "region": "arizona", "kind": "region", "lat": 34.86, "lon": -111.865, "width": 152, "size": 20, "spacing": 1.5, "focus": {"lat": 33.962, "lon": -112.747, "zoom": 12}},
         {"name": "Graancan", "region": "arizona", "kind": "landscape", "lat": 36.146, "lon": -112.86, "width": 119, "size": 17, "angle": -8, "focus": {"lat": 36.048266, "lon": -111.923904, "zoom": 12}},
         {"name": "Sonoora-Wüste", "region": "arizona", "kind": "landscape", "lat": 33.71, "lon": -113.112, "width": 146, "size": 16, "angle": -9, "focus": {"lat": 33.887802, "lon": -113.171883, "zoom": 12}},
@@ -687,6 +689,7 @@
         {"name": "Kuba", "region": "world", "kind": "island", "lat": 21.54319, "lon": -79.65751, "width": 60, "size": 23}
     ],
     "9": [
+        {"name": "Mojave-Wüste", "region": "nevada", "kind": "landscape", "lat": 35.81, "lon": -115.055, "width": 142, "size": 16, "angle": -8, "focus": {"lat": 35.706, "lon": -115.357, "zoom": 12}},
         {"name": "Graancan", "region": "arizona", "kind": "landscape", "lat": 36.146, "lon": -112.86, "width": 119, "size": 17, "angle": -8, "focus": {"lat": 36.048266, "lon": -111.923904, "zoom": 12}},
         {"name": "Sonoora-Wüste", "region": "arizona", "kind": "landscape", "lat": 33.71, "lon": -113.45, "width": 146, "size": 16, "angle": -9, "focus": {"lat": 33.887802, "lon": -113.171883, "zoom": 12}},
         {"name": "Colorado River", "region": "arizona", "kind": "sea", "lat": 36.114, "lon": -112.25, "width": 131, "size": 17, "angle": 12, "focus": {"lat": 36.048266, "lon": -111.923904, "zoom": 12}},
@@ -856,6 +859,8 @@
         {"name": "Männerinsel", "region": "sea", "kind": "island", "lat": 55.127, "lon": 14.95, "width": 138, "size": 23, "scene": {"title": "Die Insel der Lauscher", "body": "Zwischen Doyzland und den Dreizehn Inseln liegt die Männerinsel. Das Meer verschlang Teile von Gudhjem und etwa die Hälfte der Häuser von Rønne.", "source": "MX 656", "url": "https://de.maddraxikon.com/index.php?title=M%C3%A4nnerinsel&oldid=124354"}, "focus": {"lat": 55.102, "lon": 14.703, "zoom": 12}}
     ],
     "10": [
+        {"name": "Mojave-Wüste", "region": "nevada", "kind": "landscape", "lat": 35.72, "lon": -115.21, "width": 142, "size": 16, "angle": -8, "focus": {"lat": 35.706, "lon": -115.357, "zoom": 12}},
+        {"name": "Lake Mead", "region": "nevada", "kind": "sea", "lat": 36.202, "lon": -114.804, "width": 116, "size": 16, "angle": -7, "focus": {"lat": 36.05, "lon": -114.75, "zoom": 12}},
         {"name": "Graancan", "region": "arizona", "kind": "landscape", "lat": 36.146, "lon": -112.113, "width": 119, "size": 17, "angle": -8, "focus": {"lat": 36.048266, "lon": -111.923904, "zoom": 12}},
         {"name": "Sonoora-Wüste", "region": "arizona", "kind": "landscape", "lat": 33.71, "lon": -113.45, "width": 146, "size": 16, "angle": -9, "focus": {"lat": 33.887802, "lon": -113.171883, "zoom": 12}},
         {"name": "Colorado River", "region": "arizona", "kind": "sea", "lat": 36.065, "lon": -111.994, "width": 131, "size": 17, "angle": 12, "focus": {"lat": 36.048266, "lon": -111.923904, "zoom": 12}},
@@ -1031,6 +1036,8 @@
         {"name": "Eisiger Sund", "region": "sveedi", "kind": "sea", "lat": 56.0122401, "lon": 15.7151669, "width": 145, "size": 27}
     ],
     "11": [
+        {"name": "Mojave-Wüste", "region": "nevada", "kind": "landscape", "lat": 35.72, "lon": -115.21, "width": 142, "size": 16, "angle": -8, "focus": {"lat": 35.706, "lon": -115.357, "zoom": 12}},
+        {"name": "Lake Mead", "region": "nevada", "kind": "sea", "lat": 36.11, "lon": -114.798, "width": 116, "size": 16, "angle": -7, "focus": {"lat": 36.05, "lon": -114.75, "zoom": 12}},
         {"name": "Graancan", "region": "arizona", "kind": "landscape", "lat": 36.146, "lon": -112.113, "width": 119, "size": 17, "angle": -8, "focus": {"lat": 36.048266, "lon": -111.923904, "zoom": 12}},
         {"name": "Sonoora-Wüste", "region": "arizona", "kind": "landscape", "lat": 33.71, "lon": -113.45, "width": 146, "size": 16, "angle": -9, "focus": {"lat": 33.887802, "lon": -113.171883, "zoom": 12}},
         {"name": "Colorado River", "region": "arizona", "kind": "sea", "lat": 36.065, "lon": -111.994, "width": 131, "size": 17, "angle": 12, "focus": {"lat": 36.048266, "lon": -111.923904, "zoom": 12}},
@@ -1191,6 +1198,9 @@
         {"name": "Marsh Island", "region": "world", "kind": "island", "lat": 29.58615, "lon": -91.82773, "width": 141, "size": 23}
     ],
     "12": [
+        {"name": "Mojave-Wüste", "region": "nevada", "kind": "landscape", "lat": 35.72, "lon": -115.21, "width": 142, "size": 16, "angle": -8, "focus": {"lat": 35.706, "lon": -115.357, "zoom": 12}},
+        {"name": "Lake Mead", "region": "nevada", "kind": "sea", "lat": 36.11, "lon": -114.798, "width": 116, "size": 16, "angle": -7, "focus": {"lat": 36.05, "lon": -114.75, "zoom": 12}},
+        {"name": "Glücksmeile", "region": "nevada", "kind": "landscape", "lat": 36.132, "lon": -115.173, "width": 120, "size": 15, "angle": -80, "focus": {"lat": 36.1155, "lon": -115.173, "zoom": 12}},
         {"name": "Graancan", "region": "arizona", "kind": "landscape", "lat": 36.146, "lon": -112.113, "width": 119, "size": 17, "angle": -8, "focus": {"lat": 36.048266, "lon": -111.923904, "zoom": 12}},
         {"name": "Sonoora-Wüste", "region": "arizona", "kind": "landscape", "lat": 33.71, "lon": -113.45, "width": 146, "size": 16, "angle": -9, "focus": {"lat": 33.887802, "lon": -113.171883, "zoom": 12}},
         {"name": "Colorado River", "region": "arizona", "kind": "sea", "lat": 36.065, "lon": -111.994, "width": 131, "size": 17, "angle": 12, "focus": {"lat": 36.048266, "lon": -111.923904, "zoom": 12}},

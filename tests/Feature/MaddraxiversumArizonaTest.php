@@ -129,10 +129,11 @@ test('MX 46 keeps the estimated crash in Nevada and takes only Aruula to the Dam
     $legs = collect(File::json(resource_path('maps/maddraxiversum/journeys.json'))['legs'])->where('book', 46);
     $crash = [36.05, -114.75];
     $dam = [36.015996, -114.737797];
-    $vegas = [36.175, -115.136];
-    expect(array_last($legs->sole('who', 'both')['path']))->toBe($crash)
-        ->and($legs->sole('who', 'aruula')['path'])->toBe([$crash, $dam])
-        ->and($legs->sole('who', 'matt')['path'])->toBe([$crash, $vegas]);
+    $vegas = [36.175, -115.136389];
+    expect(array_last($legs->sole('mode', 'air')['path']))->toBe($crash)
+        ->and($legs->sole('title', 'Bei den Ausgestoßenen')['path'])->toBe([$crash, [36.042, -114.744], [36.033, -114.739], $dam])
+        ->and($legs->sole('mode', 'rail')['path'][0])->toBe($dam)
+        ->and($legs->where('who', 'matt')->pluck('path')->collapse()->all())->not->toContain($dam);
     $fog = new MaddraxiversumFog(['arizona']);
     expect($fog->contains(...$dam))->toBeTrue()
         ->and($fog->contains(...$crash))->toBeFalse()

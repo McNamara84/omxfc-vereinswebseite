@@ -56,7 +56,7 @@ test('each detail catalogue covers every zoom through 12 and references private 
             $this->assertSame([1024, 1024, IMAGETYPE_WEBP], array_slice(getimagesize($path), 0, 3), $path);
         }
     }
-})->with(['ittalya', 'suizza', 'doyzland', 'beljeq', 'fraace', 'britana', 'alanta', 'sveedi', 'thul-izela', 'new-york', 'new-jersey', 'sylvaania', 'district-of-columbia', 'maryland', 'floydaa', 'virginia', 'tennessee', 'north-carolina', 'south-carolina', 'georgia', 'texx', 'arkansas', 'new-mexico', 'oklahoma', 'arizona', 'nordmeer', 'pazifa', 'midaa', 'randmeere']);
+})->with(['ittalya', 'suizza', 'doyzland', 'beljeq', 'fraace', 'britana', 'alanta', 'sveedi', 'thul-izela', 'new-york', 'new-jersey', 'sylvaania', 'district-of-columbia', 'maryland', 'floydaa', 'virginia', 'tennessee', 'north-carolina', 'south-carolina', 'georgia', 'texx', 'arkansas', 'new-mexico', 'oklahoma', 'arizona', 'nevada', 'nordmeer', 'pazifa', 'midaa', 'randmeere']);
 
 test('low zoom tiles reuse the rendered PNG only after authorization and for matching source, coordinates and fog', function (): void {
     $owner = $this->unlockedMapMember(['doyzland']);
@@ -214,6 +214,14 @@ test('all six detail levels return the right 256 pixel crop under the fog', func
         [12, 902, 1619, 153, 233], [12, 898, 1618, 224, 12], [12, 891, 1614, 50, 77],
         [12, 927, 1697, 93, 100], [12, 962, 1693, 192, 5], [12, 972, 1689, 104, 163],
         [12, 939, 1719, 200, 61], [12, 889, 1619, 50, 214], [12, 887, 1619, 113, 216],
+    ]],
+    'Nevada von Las Vegas über die Mojave bis nach Reeno' => ['nevada', [
+        [7, 23, 50, 16, 47], [8, 46, 100, 32, 95], [9, 92, 200, 64, 191],
+        [10, 184, 401, 128, 126], [11, 369, 802, 0, 253], [12, 738, 1605, 0, 250],
+        [12, 684, 1557, 199, 158], [12, 683, 1557, 25, 203], [12, 685, 1557, 178, 165],
+        [12, 685, 1563, 167, 14], [12, 737, 1607, 144, 36], [12, 737, 1606, 142, 206],
+        [12, 744, 1599, 124, 11], [12, 730, 1590, 83, 238], [12, 716, 1560, 210, 170],
+        [12, 742, 1607, 102, 188], [12, 735, 1612, 126, 145], [12, 682, 1557, 237, 90],
     ]],
     'Arizona vom Graancan über Mandaluz bis zum Dam' => ['arizona', [
         [7, 24, 50, 52, 62], [8, 48, 100, 104, 124], [9, 96, 200, 209, 248],
