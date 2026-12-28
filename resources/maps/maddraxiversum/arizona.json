@@ -1,0 +1,4721 @@
+{
+    "name": "Arizona",
+    "sections": {
+        "uebersicht": {
+            "group": "Karte",
+            "name": "Z7 · Übersicht",
+            "title": "Arizona",
+            "category": "Bundesstaat",
+            "description": "Vom Graancan im Norden bis zur Sonoora im Südwesten erstreckt sich Arizona. Am Westrand folgt die Staatsgrenze dem Colorado.",
+            "note": "New Mexico und die anderen Nachbarstaaten behalten ihre eigenen Freischaltungen.",
+            "url": "https://de.maddraxikon.com/index.php?title=Arizona&oldid=126105",
+            "next": "arizona",
+            "zoom": 7,
+            "origin": [
+                5620,
+                12645
+            ],
+            "scale": 1,
+            "scaleWidth": 99,
+            "distance": "100 km",
+            "points": [
+                {
+                    "site": "dam",
+                    "x": 320,
+                    "y": 221,
+                    "labelX": 342,
+                    "labelY": 243,
+                    "width": 52,
+                    "direction": "Im Nordwesten des Ausschnitts",
+                    "next": "dam",
+                    "marker": true
+                },
+                {
+                    "site": "jourlain",
+                    "x": 644,
+                    "y": 137,
+                    "labelX": 529,
+                    "labelY": 137,
+                    "width": 93,
+                    "direction": "Im Norden des Ausschnitts",
+                    "next": "jourlain",
+                    "marker": true
+                },
+                {
+                    "site": "mandaluz",
+                    "x": 502,
+                    "y": 449,
+                    "labelX": 524,
+                    "labelY": 449,
+                    "width": 104,
+                    "direction": "In der Mitte des Ausschnitts",
+                    "next": "mandaluz",
+                    "marker": true
+                },
+                {
+                    "site": "lageplan",
+                    "x": 576,
+                    "y": 217,
+                    "labelX": 598,
+                    "labelY": 217,
+                    "width": 93,
+                    "direction": "Im Norden des Ausschnitts",
+                    "next": "lageplan",
+                    "marker": true,
+                    "label": "Zuflucht"
+                },
+                {
+                    "site": "pueblo",
+                    "x": 381,
+                    "y": 500,
+                    "labelX": 403,
+                    "labelY": 500,
+                    "width": 186,
+                    "direction": "Im Westen des Ausschnitts",
+                    "next": "pueblo",
+                    "marker": true
+                },
+                {
+                    "site": "dorf",
+                    "x": 467,
+                    "y": 552,
+                    "labelX": 489,
+                    "labelY": 552,
+                    "width": 128,
+                    "direction": "Im Süden des Ausschnitts",
+                    "next": "dorf",
+                    "marker": true
+                }
+            ],
+            "labels": [
+                {
+                    "name": "ARIZONA",
+                    "kind": "state",
+                    "x": 581,
+                    "y": 352
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Orientierung",
+                    "text": "Dam im Nordwesten des Ausschnitts · Jourlain im Norden des Ausschnitts · Mandaluz in der Mitte des Ausschnitts · Zuflucht im Norden des Ausschnitts · Pueblo der Koman im Westen des Ausschnitts · Dorf am Gila im Süden des Ausschnitts."
+                },
+                {
+                    "heading": "Maddraxikon",
+                    "text": "Arizona · Fassung 126105"
+                }
+            ]
+        },
+        "arizona": {
+            "group": "Karte",
+            "name": "Z8 · Arizona",
+            "title": "Arizona",
+            "category": "Meeraka",
+            "description": "Am Grund des Graancan leben die Kinder aus Jourlain. Weiter südlich treffen die roten Dünen der Sonoora bei Mandaluz auf einen Waldgürtel. Wähle einen Ort oder folge dem Colorado in die Schlucht.",
+            "note": "Der Colorado fließt vom Nordosten zum westlichen Rand Arizonas.",
+            "url": "https://de.maddraxikon.com/index.php?title=Arizona&oldid=126105",
+            "next": "nordrand",
+            "zoom": 8,
+            "origin": [
+                11810,
+                25634
+            ],
+            "scale": 1,
+            "scaleWidth": 99,
+            "distance": "50 km",
+            "points": [
+                {
+                    "site": "dam",
+                    "x": 71,
+                    "y": 97,
+                    "labelX": 93,
+                    "labelY": 97,
+                    "width": 52,
+                    "direction": "Im Nordwesten des Ausschnitts",
+                    "next": "dam",
+                    "marker": true
+                },
+                {
+                    "site": "lageplan",
+                    "x": 583,
+                    "y": 90,
+                    "labelX": 605,
+                    "labelY": 90,
+                    "width": 204,
+                    "direction": "Im Norden des Ausschnitts",
+                    "next": "lageplan",
+                    "marker": true
+                },
+                {
+                    "site": "mandaluz",
+                    "x": 433,
+                    "y": 554,
+                    "labelX": 455,
+                    "labelY": 554,
+                    "width": 104,
+                    "direction": "Im Süden des Ausschnitts",
+                    "next": "mandaluz",
+                    "marker": true
+                },
+                {
+                    "site": "pueblo",
+                    "x": 193,
+                    "y": 655,
+                    "labelX": 215,
+                    "labelY": 655,
+                    "width": 186,
+                    "direction": "Im Südwesten des Ausschnitts",
+                    "next": "pueblo",
+                    "marker": true
+                },
+                {
+                    "site": "barringer",
+                    "x": 747,
+                    "y": 319,
+                    "labelX": 769,
+                    "labelY": 319,
+                    "width": 192,
+                    "direction": "In der Mitte des Ausschnitts",
+                    "next": "barringer",
+                    "marker": true
+                },
+                {
+                    "site": "dorf",
+                    "x": 364,
+                    "y": 760,
+                    "labelX": 386,
+                    "labelY": 760,
+                    "width": 128,
+                    "direction": "Im Südwesten des Ausschnitts",
+                    "next": "dorf",
+                    "marker": true
+                }
+            ],
+            "labels": [
+                {
+                    "name": "Graancan",
+                    "kind": "range",
+                    "x": 332,
+                    "y": 109
+                },
+                {
+                    "name": "ARIZONA",
+                    "kind": "state",
+                    "x": 580,
+                    "y": 342
+                },
+                {
+                    "name": "Sonoora-Wüste",
+                    "kind": "range",
+                    "x": 251,
+                    "y": 522
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Orientierung",
+                    "text": "Dam im Nordwesten des Ausschnitts · Zuflucht der Kinder im Norden des Ausschnitts · Mandaluz im Süden des Ausschnitts · Pueblo der Koman im Südwesten des Ausschnitts · Barringer-Krater in der Mitte des Ausschnitts · Dorf am Gila im Südwesten des Ausschnitts."
+                },
+                {
+                    "heading": "Maddraxikon",
+                    "text": "Arizona · Fassung 126105"
+                }
+            ]
+        },
+        "nordrand": {
+            "group": "Karte",
+            "name": "Z9 · Nordrand",
+            "title": "Am Rand des Graancan",
+            "category": "Norden",
+            "description": "Nordöstlich der Schlucht liegt Jourlain. Von dort verschleppten fünf Nosfera die Kinder in einem von Wakudas gezogenen Schulbus. Nach etwa hundert Kilometern endete die Fahrt in einer Kurve.",
+            "note": "Die Unfallstelle liegt südwestlich des Dorfs.",
+            "url": "https://de.maddraxikon.com/index.php?title=Jourlain&oldid=125095",
+            "next": "schlucht",
+            "zoom": 9,
+            "origin": [
+                24087,
+                51051
+            ],
+            "scale": 1,
+            "scaleWidth": 101,
+            "distance": "25 km",
+            "points": [
+                {
+                    "site": "jourlain",
+                    "x": 969,
+                    "y": 77,
+                    "labelX": 854,
+                    "labelY": 77,
+                    "width": 93,
+                    "direction": "Im Nordosten des Ausschnitts",
+                    "next": "jourlain",
+                    "marker": true
+                },
+                {
+                    "site": "lageplan",
+                    "x": 699,
+                    "y": 397,
+                    "labelX": 721,
+                    "labelY": 397,
+                    "width": 204,
+                    "direction": "In der Mitte des Ausschnitts",
+                    "next": "lageplan",
+                    "marker": true
+                }
+            ],
+            "labels": [
+                {
+                    "name": "Graancan",
+                    "kind": "state",
+                    "x": 437,
+                    "y": 303
+                },
+                {
+                    "name": "Colorado River",
+                    "kind": "water",
+                    "x": 430,
+                    "y": 526
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Orientierung",
+                    "text": "Jourlain im Nordosten des Ausschnitts · Zuflucht der Kinder in der Mitte des Ausschnitts."
+                },
+                {
+                    "heading": "Maddraxikon",
+                    "text": "Jourlain · Fassung 125095"
+                }
+            ]
+        },
+        "schlucht": {
+            "group": "Karte",
+            "name": "Z10 · Schlucht",
+            "title": "Der Abstieg",
+            "category": "Graancan",
+            "description": "Die schmalen Pfade an den Wänden führen hinunter zum Colorado. Livsom brachte die Überlebenden noch am Abend des Unfalls bis zum Fluss. Dort fanden sie Schutz in den Höhlen.",
+            "note": "Der Weg führte von der Kehre nach Westen zum Talgrund.",
+            "url": "https://de.maddraxikon.com/index.php?title=Graancan&oldid=126109",
+            "next": "colorado",
+            "year": "2554",
+            "zoom": 10,
+            "origin": [
+                48926,
+                102372
+            ],
+            "scale": 1,
+            "scaleWidth": 81,
+            "distance": "10 km",
+            "points": [
+                {
+                    "site": "lageplan",
+                    "x": 646,
+                    "y": 525,
+                    "labelX": 420,
+                    "labelY": 525,
+                    "width": 204,
+                    "direction": "In der Mitte des Ausschnitts",
+                    "next": "lageplan",
+                    "marker": true
+                },
+                {
+                    "site": "serpentine",
+                    "x": 696,
+                    "y": 535,
+                    "labelX": 718,
+                    "labelY": 535,
+                    "width": 152,
+                    "direction": "In der Mitte des Ausschnitts",
+                    "next": "serpentine",
+                    "marker": true,
+                    "label": "Busunfall 2554"
+                }
+            ],
+            "labels": [
+                {
+                    "name": "Graancan",
+                    "kind": "range",
+                    "x": 431,
+                    "y": 292
+                },
+                {
+                    "name": "Colorado River",
+                    "kind": "water",
+                    "x": 776,
+                    "y": 395
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Orientierung",
+                    "text": "Zuflucht der Kinder in der Mitte des Ausschnitts · Busunfall 2554 in der Mitte des Ausschnitts."
+                },
+                {
+                    "heading": "Maddraxikon",
+                    "text": "Graancan · Fassung 126109"
+                }
+            ]
+        },
+        "colorado": {
+            "group": "Karte",
+            "name": "Z11 · Colorado",
+            "title": "Colorado River",
+            "category": "Graancan",
+            "description": "Der Colorado führt wenig Wasser. Zwischen Steilwänden und Felstürmen öffnen sich Seitentäler. Nahe der beiden Wohnhöhlen fällt ein Bach über mehrere Stufen in ein Becken.",
+            "note": "Die Zuflucht liegt am Nordufer des Colorado.",
+            "url": "https://de.maddraxikon.com/index.php?title=Colorado_River&oldid=126106",
+            "next": "zuflucht",
+            "zoom": 11,
+            "origin": [
+                98538,
+                205298
+            ],
+            "scale": 1,
+            "scaleWidth": 81,
+            "distance": "5 km",
+            "points": [
+                {
+                    "site": "lageplan",
+                    "x": 605,
+                    "y": 496,
+                    "labelX": 379,
+                    "labelY": 496,
+                    "width": 204,
+                    "direction": "In der Mitte des Ausschnitts",
+                    "next": "lageplan",
+                    "marker": true
+                },
+                {
+                    "site": "serpentine",
+                    "x": 705,
+                    "y": 516,
+                    "labelX": 727,
+                    "labelY": 516,
+                    "width": 122,
+                    "direction": "In der Mitte des Ausschnitts",
+                    "next": "serpentine",
+                    "marker": true
+                },
+                {
+                    "site": "oase",
+                    "x": 714,
+                    "y": 424,
+                    "labelX": 736,
+                    "labelY": 424,
+                    "width": 122,
+                    "direction": "In der Mitte des Ausschnitts",
+                    "next": "oase",
+                    "marker": true
+                }
+            ],
+            "labels": [
+                {
+                    "name": "Colorado River",
+                    "kind": "water",
+                    "x": 363,
+                    "y": 342
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Orientierung",
+                    "text": "Zuflucht der Kinder in der Mitte des Ausschnitts · Serpentine in der Mitte des Ausschnitts · Kleine Oase in der Mitte des Ausschnitts."
+                },
+                {
+                    "heading": "Maddraxikon",
+                    "text": "Colorado River · Fassung 126106"
+                }
+            ]
+        },
+        "zuflucht": {
+            "group": "Karte",
+            "name": "Z12 · Zuflucht",
+            "title": "Zuflucht der Kinder",
+            "category": "Graancan",
+            "description": "Am Bach liegen die Ruinen einer früheren Anlage. Oberhalb des Kiesufers öffnen sich die beiden Höhlen. In der größeren essen die Kinder zusammen und schauen weit nach Westen.",
+            "note": "Ein eigener Lageplan zeigt die Wohnhöhlen und den Sandplatz.",
+            "url": "https://de.maddraxikon.com/index.php?title=Graancan&oldid=126109",
+            "next": "lageplan",
+            "zoom": 12,
+            "origin": [
+                197692,
+                411178
+            ],
+            "scale": 1,
+            "scaleWidth": 97,
+            "distance": "3 km",
+            "points": [
+                {
+                    "site": "lageplan",
+                    "x": 594,
+                    "y": 409,
+                    "labelX": 368,
+                    "labelY": 409,
+                    "width": 204,
+                    "direction": "In der Mitte des Ausschnitts",
+                    "next": "lageplan",
+                    "marker": true
+                },
+                {
+                    "site": "oase",
+                    "x": 812,
+                    "y": 265,
+                    "labelX": 834,
+                    "labelY": 265,
+                    "width": 122,
+                    "direction": "Im Nordosten des Ausschnitts",
+                    "next": "oase",
+                    "marker": true
+                },
+                {
+                    "site": "serpentine",
+                    "x": 795,
+                    "y": 450,
+                    "labelX": 817,
+                    "labelY": 450,
+                    "width": 122,
+                    "direction": "Im Osten des Ausschnitts",
+                    "next": "serpentine",
+                    "marker": true
+                },
+                {
+                    "site": "felder",
+                    "x": 637,
+                    "y": 540,
+                    "labelX": 453,
+                    "labelY": 540,
+                    "width": 162,
+                    "direction": "In der Mitte des Ausschnitts",
+                    "next": "felder",
+                    "marker": true,
+                    "label": "Felder am Rand"
+                }
+            ],
+            "labels": [
+                {
+                    "name": "Colorado River",
+                    "kind": "water",
+                    "x": 303,
+                    "y": 287
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Orientierung",
+                    "text": "Zuflucht der Kinder in der Mitte des Ausschnitts · Kleine Oase im Nordosten des Ausschnitts · Serpentine im Osten des Ausschnitts · Felder am Rand in der Mitte des Ausschnitts."
+                },
+                {
+                    "heading": "Maddraxikon",
+                    "text": "Graancan · Fassung 126109"
+                }
+            ]
+        },
+        "graancan": {
+            "group": "Graancan",
+            "name": "Flusslauf",
+            "title": "Graancan",
+            "category": "Schlucht",
+            "description": "Der Colorado hat sich bis zu zwei Kilometer tief in das Gestein geschnitten. Auf den Höhen wachsen Wacholder, Eichen und Nadelbäume. Im Osten erschweren die Felswände jeden Abstieg.",
+            "note": "Jourlain liegt im Nordosten, die Zuflucht am Colorado.",
+            "url": "https://de.maddraxikon.com/index.php?title=Graancan&oldid=126109",
+            "next": "jourlain",
+            "zoom": 9,
+            "origin": [
+                23894,
+                51008
+            ],
+            "scale": 1,
+            "scaleWidth": 101,
+            "distance": "25 km",
+            "points": [
+                {
+                    "site": "lageplan",
+                    "x": 892,
+                    "y": 440,
+                    "labelX": 666,
+                    "labelY": 440,
+                    "width": 204,
+                    "direction": "Im Osten des Ausschnitts",
+                    "next": "lageplan",
+                    "marker": true
+                }
+            ],
+            "labels": [
+                {
+                    "name": "Graancan",
+                    "kind": "state",
+                    "x": 492,
+                    "y": 325
+                },
+                {
+                    "name": "Colorado River",
+                    "kind": "water",
+                    "x": 604,
+                    "y": 545
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Orientierung",
+                    "text": "Zuflucht der Kinder im Osten des Ausschnitts."
+                },
+                {
+                    "heading": "Maddraxikon",
+                    "text": "Graancan · Fassung 126109"
+                }
+            ]
+        },
+        "jourlain": {
+            "group": "Graancan",
+            "name": "Jourlain",
+            "title": "Jourlain",
+            "category": "Dorf",
+            "description": "Die Nosfera bestellen nachts ihre Felder und arbeiten in der Mühle. Artvin, Livsoms Vater, führte bis 2556 die Taverne. Nach der Entführung suchte das Dorf monatelang nach den Kindern.",
+            "note": "Von Jourlain bis zur Serpentine sind es rund hundert Kilometer.",
+            "url": "https://de.maddraxikon.com/index.php?title=Jourlain&oldid=125095",
+            "next": "dorfplan",
+            "zoom": 12,
+            "origin": [
+                199868,
+                408620
+            ],
+            "scale": 1,
+            "scaleWidth": 98,
+            "distance": "3 km",
+            "points": [
+                {
+                    "site": "jourlain",
+                    "x": 576,
+                    "y": 406,
+                    "labelX": 598,
+                    "labelY": 406,
+                    "width": 93,
+                    "direction": "In der Mitte des Ausschnitts",
+                    "next": "dorfplan",
+                    "marker": true
+                }
+            ],
+            "labels": [
+                {
+                    "name": "Zum Graancan  ↙",
+                    "kind": "range",
+                    "x": 208,
+                    "y": 633
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Orientierung",
+                    "text": "Jourlain in der Mitte des Ausschnitts."
+                },
+                {
+                    "heading": "Maddraxikon",
+                    "text": "Jourlain · Fassung 125095"
+                }
+            ]
+        },
+        "dorfplan": {
+            "group": "Graancan",
+            "name": "Dorfplan",
+            "title": "Die Schule",
+            "category": "Jourlain",
+            "description": "Die Bewohner verweigerten Clauzers Leuten die Gefolgschaft. In der folgenden Nacht drangen die Soldaten in die Schule ein. Sie nahmen die Kinder und den alten Wasilov mit.",
+            "note": "Die Mühle steht im Plan nordöstlich der Schule. Die Taverne liegt südöstlich, die Felder südwestlich davon.",
+            "url": "https://de.maddraxikon.com/index.php?title=Jourlain&oldid=125095",
+            "next": "serpentine",
+            "year": "2554",
+            "diagramImage": "dorfplan",
+            "points": [
+                {
+                    "site": "muehle",
+                    "x": 760,
+                    "y": 214,
+                    "labelX": 638,
+                    "labelY": 214,
+                    "width": 90,
+                    "direction": "Oben in der Mitte im Plan",
+                    "next": "jourlain"
+                },
+                {
+                    "site": "dorfplan",
+                    "x": 550,
+                    "y": 364,
+                    "labelX": 421,
+                    "labelY": 364,
+                    "width": 97,
+                    "direction": "In der Mitte im Plan",
+                    "next": "serpentine",
+                    "label": "Schule"
+                },
+                {
+                    "site": "taverne",
+                    "x": 770,
+                    "y": 527,
+                    "labelX": 802,
+                    "labelY": 527,
+                    "width": 196,
+                    "direction": "Rechts im Plan",
+                    "next": "jourlain"
+                },
+                {
+                    "site": "aecker",
+                    "x": 240,
+                    "y": 540,
+                    "labelX": 272,
+                    "labelY": 540,
+                    "width": 97,
+                    "direction": "Links im Plan",
+                    "next": "jourlain"
+                },
+                {
+                    "site": "serpentine",
+                    "x": 179,
+                    "y": 699,
+                    "labelX": 211,
+                    "labelY": 699,
+                    "width": 202,
+                    "direction": "Unten links im Plan",
+                    "next": "serpentine",
+                    "label": "Zur Serpentine ↙"
+                }
+            ],
+            "labels": [
+                {
+                    "name": "NACHTARBEIT",
+                    "kind": "schema",
+                    "x": 305,
+                    "y": 178
+                },
+                {
+                    "name": "DORFKERN",
+                    "kind": "schema",
+                    "x": 547,
+                    "y": 578
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Orientierung",
+                    "text": "Mühle oben in der Mitte im Plan · Schule in der Mitte im Plan · Artvins Taverne rechts im Plan · Felder links im Plan · Zur Serpentine ↙ unten links im Plan."
+                },
+                {
+                    "heading": "Maddraxikon",
+                    "text": "Jourlain · Fassung 125095"
+                }
+            ]
+        },
+        "serpentine": {
+            "group": "Graancan",
+            "name": "Serpentine",
+            "title": "An der Serpentine",
+            "category": "Früherer ort",
+            "description": "Der Schulbus stürzte in einer Kehre am Rand des Graancan ab und geriet in Brand. Später fanden die Suchtrupps das Wrack. Über den heutigen Zustand gibt es keine Nachricht.",
+            "note": "Jourlain liegt nordöstlich der Unfallstelle.",
+            "url": "https://de.maddraxikon.com/index.php?title=Die_in_die_Sonne_gehen&oldid=123749",
+            "next": "abstieg",
+            "year": "2554",
+            "zoom": 12,
+            "origin": [
+                197884,
+                411214
+            ],
+            "scale": 1,
+            "scaleWidth": 97,
+            "distance": "3 km",
+            "points": [
+                {
+                    "site": "lageplan",
+                    "x": 402,
+                    "y": 373,
+                    "labelX": 176,
+                    "labelY": 373,
+                    "width": 204,
+                    "direction": "In der Mitte des Ausschnitts",
+                    "next": "lageplan",
+                    "marker": true
+                },
+                {
+                    "site": "oase",
+                    "x": 620,
+                    "y": 229,
+                    "labelX": 642,
+                    "labelY": 229,
+                    "width": 122,
+                    "direction": "Im Norden des Ausschnitts",
+                    "next": "oase",
+                    "marker": true
+                },
+                {
+                    "site": "serpentine",
+                    "x": 603,
+                    "y": 414,
+                    "labelX": 625,
+                    "labelY": 414,
+                    "width": 122,
+                    "direction": "In der Mitte des Ausschnitts",
+                    "next": "abstieg",
+                    "marker": true
+                },
+                {
+                    "site": "felder",
+                    "x": 445,
+                    "y": 504,
+                    "labelX": 261,
+                    "labelY": 504,
+                    "width": 162,
+                    "direction": "In der Mitte des Ausschnitts",
+                    "next": "lageplan",
+                    "marker": true,
+                    "label": "Felder am Rand"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Orientierung",
+                    "text": "Zuflucht der Kinder in der Mitte des Ausschnitts · Kleine Oase im Norden des Ausschnitts · Serpentine in der Mitte des Ausschnitts · Felder am Rand in der Mitte des Ausschnitts."
+                },
+                {
+                    "heading": "Maddraxikon",
+                    "text": "MX 692 · Die in die Sonne gehen · Fassung 123749"
+                }
+            ]
+        },
+        "abstieg": {
+            "group": "Graancan",
+            "name": "Abstieg",
+            "title": "Zwischen den Felsen",
+            "category": "Graancan",
+            "description": "Schmale Pfade verbinden die Höhe mit dem Talgrund. Auch Matt, Aruula und Artvin mussten 2556 zu Fuß hinunter, nachdem ein Vultuur ihren Gleiter beschädigt hatte.",
+            "note": "Die Felder liegen hoch über dem Bach.",
+            "url": "https://de.maddraxikon.com/index.php?title=Graancan&oldid=126109",
+            "next": "oase",
+            "zoom": 12,
+            "origin": [
+                197785,
+                411157
+            ],
+            "scale": 1,
+            "scaleWidth": 97,
+            "distance": "3 km",
+            "points": [
+                {
+                    "site": "lageplan",
+                    "x": 501,
+                    "y": 430,
+                    "labelX": 275,
+                    "labelY": 430,
+                    "width": 204,
+                    "direction": "In der Mitte des Ausschnitts",
+                    "next": "lageplan",
+                    "marker": true
+                },
+                {
+                    "site": "oase",
+                    "x": 719,
+                    "y": 286,
+                    "labelX": 741,
+                    "labelY": 286,
+                    "width": 122,
+                    "direction": "In der Mitte des Ausschnitts",
+                    "next": "oase",
+                    "marker": true
+                },
+                {
+                    "site": "serpentine",
+                    "x": 702,
+                    "y": 471,
+                    "labelX": 724,
+                    "labelY": 471,
+                    "width": 122,
+                    "direction": "In der Mitte des Ausschnitts",
+                    "next": "oase",
+                    "marker": true
+                },
+                {
+                    "site": "felder",
+                    "x": 544,
+                    "y": 561,
+                    "labelX": 360,
+                    "labelY": 561,
+                    "width": 162,
+                    "direction": "Im Süden des Ausschnitts",
+                    "next": "lageplan",
+                    "marker": true,
+                    "label": "Felder am Rand"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Orientierung",
+                    "text": "Zuflucht der Kinder in der Mitte des Ausschnitts · Kleine Oase in der Mitte des Ausschnitts · Serpentine in der Mitte des Ausschnitts · Felder am Rand im Süden des Ausschnitts."
+                },
+                {
+                    "heading": "Maddraxikon",
+                    "text": "Graancan · Fassung 126109"
+                }
+            ]
+        },
+        "oase": {
+            "group": "Graancan",
+            "name": "Kleine Oase",
+            "title": "Kleine Oase",
+            "category": "Graancan",
+            "description": "Krach wartete hier auf Artvin. Ein Rudel Scorpocs kam ihm zuvor. Die kleine Oase ist ein eigener Schauplatz abseits des Wasserfalls bei der Zuflucht.",
+            "note": "Im Westen liegt der Zugang zu den Wohnhöhlen.",
+            "url": "https://de.maddraxikon.com/index.php?title=Graancan&oldid=126109",
+            "next": "felder",
+            "zoom": 12,
+            "origin": [
+                197893,
+                411016
+            ],
+            "scale": 1,
+            "scaleWidth": 97,
+            "distance": "3 km",
+            "points": [
+                {
+                    "site": "lageplan",
+                    "x": 393,
+                    "y": 571,
+                    "labelX": 167,
+                    "labelY": 571,
+                    "width": 204,
+                    "direction": "Im Süden des Ausschnitts",
+                    "next": "lageplan",
+                    "marker": true
+                },
+                {
+                    "site": "oase",
+                    "x": 611,
+                    "y": 427,
+                    "labelX": 633,
+                    "labelY": 427,
+                    "width": 122,
+                    "direction": "In der Mitte des Ausschnitts",
+                    "next": "felder",
+                    "marker": true
+                },
+                {
+                    "site": "serpentine",
+                    "x": 594,
+                    "y": 612,
+                    "labelX": 616,
+                    "labelY": 612,
+                    "width": 122,
+                    "direction": "Im Süden des Ausschnitts",
+                    "next": "abstieg",
+                    "marker": true
+                },
+                {
+                    "site": "felder",
+                    "x": 436,
+                    "y": 702,
+                    "labelX": 252,
+                    "labelY": 702,
+                    "width": 162,
+                    "direction": "Im Süden des Ausschnitts",
+                    "next": "lageplan",
+                    "marker": true,
+                    "label": "Felder am Rand"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Orientierung",
+                    "text": "Zuflucht der Kinder im Süden des Ausschnitts · Kleine Oase in der Mitte des Ausschnitts · Serpentine im Süden des Ausschnitts · Felder am Rand im Süden des Ausschnitts."
+                },
+                {
+                    "heading": "Maddraxikon",
+                    "text": "Graancan · Fassung 126109"
+                }
+            ]
+        },
+        "felder": {
+            "group": "Graancan",
+            "name": "Felder am Rand",
+            "title": "Felder am Felsrand",
+            "category": "Graancan",
+            "description": "Hoch über dem Wasser bewirtschaften die Kinder Felder. Zu ihren Feldfrüchten gehört Weizen. Unten am Bach fangen sie Fische und jagen Rattler.",
+            "note": "Die Kinder steigen zur Arbeit vom Fluss hinauf.",
+            "url": "https://de.maddraxikon.com/index.php?title=Graancan&oldid=126109",
+            "next": "lageplan",
+            "zoom": 12,
+            "origin": [
+                197742,
+                411283
+            ],
+            "scale": 1,
+            "scaleWidth": 97,
+            "distance": "3 km",
+            "points": [
+                {
+                    "site": "lageplan",
+                    "x": 544,
+                    "y": 304,
+                    "labelX": 318,
+                    "labelY": 304,
+                    "width": 204,
+                    "direction": "In der Mitte des Ausschnitts",
+                    "next": "lageplan",
+                    "marker": true
+                },
+                {
+                    "site": "oase",
+                    "x": 762,
+                    "y": 160,
+                    "labelX": 784,
+                    "labelY": 160,
+                    "width": 122,
+                    "direction": "Im Norden des Ausschnitts",
+                    "next": "oase",
+                    "marker": true
+                },
+                {
+                    "site": "serpentine",
+                    "x": 745,
+                    "y": 345,
+                    "labelX": 767,
+                    "labelY": 345,
+                    "width": 122,
+                    "direction": "In der Mitte des Ausschnitts",
+                    "next": "abstieg",
+                    "marker": true
+                },
+                {
+                    "site": "felder",
+                    "x": 587,
+                    "y": 435,
+                    "labelX": 403,
+                    "labelY": 435,
+                    "width": 162,
+                    "direction": "In der Mitte des Ausschnitts",
+                    "next": "lageplan",
+                    "marker": true,
+                    "label": "Felder am Rand"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Orientierung",
+                    "text": "Zuflucht der Kinder in der Mitte des Ausschnitts · Kleine Oase im Norden des Ausschnitts · Serpentine in der Mitte des Ausschnitts · Felder am Rand in der Mitte des Ausschnitts."
+                },
+                {
+                    "heading": "Maddraxikon",
+                    "text": "Graancan · Fassung 126109"
+                }
+            ]
+        },
+        "lageplan": {
+            "group": "Zuflucht",
+            "name": "Lageplan",
+            "title": "Am Grund der Schlucht",
+            "category": "Lageplan",
+            "description": "Die Kinder aus Jourlain bleiben auch nach ihrer Rettung im Graancan. Der Bach trennt die Ruinen im Westen vom Sandplatz und den Wohnhöhlen im Osten.",
+            "note": "Der Wasserfall speist den Bach, der über das Kiesufer zum Colorado im Süden fließt.",
+            "url": "https://de.maddraxikon.com/index.php?title=Graancan&oldid=126109",
+            "next": "wasserfall",
+            "diagramImage": "hoehlenplan",
+            "points": [
+                {
+                    "site": "wasserfall",
+                    "x": 419,
+                    "y": 196,
+                    "labelX": 250,
+                    "labelY": 196,
+                    "width": 137,
+                    "direction": "Oben in der Mitte im Plan",
+                    "next": "wasserfall"
+                },
+                {
+                    "site": "saal",
+                    "x": 226,
+                    "y": 330,
+                    "labelX": 258,
+                    "labelY": 330,
+                    "width": 219,
+                    "direction": "Links im Plan",
+                    "next": "saal"
+                },
+                {
+                    "site": "kiesufer",
+                    "x": 522,
+                    "y": 519,
+                    "labelX": 376,
+                    "labelY": 519,
+                    "width": 114,
+                    "direction": "In der Mitte im Plan",
+                    "next": "kiesufer",
+                    "label": "Kiesufer"
+                },
+                {
+                    "site": "wohnhoehlen",
+                    "x": 947,
+                    "y": 307,
+                    "labelX": 686,
+                    "labelY": 307,
+                    "width": 229,
+                    "direction": "Rechts im Plan",
+                    "next": "wohnhoehlen",
+                    "label": "Versammlungshöhle"
+                },
+                {
+                    "site": "ort-des-gebens",
+                    "x": 950,
+                    "y": 467,
+                    "labelX": 734,
+                    "labelY": 467,
+                    "width": 184,
+                    "direction": "Rechts im Plan",
+                    "next": "ort-des-gebens"
+                },
+                {
+                    "site": "pfahl",
+                    "x": 723,
+                    "y": 402,
+                    "labelX": 501,
+                    "labelY": 402,
+                    "width": 190,
+                    "direction": "In der Mitte im Plan",
+                    "next": "pfahl"
+                },
+                {
+                    "site": "colorado",
+                    "x": 819,
+                    "y": 708,
+                    "labelX": 609,
+                    "labelY": 708,
+                    "width": 178,
+                    "direction": "Unten rechts im Plan",
+                    "next": "zuflucht"
+                },
+                {
+                    "site": "felder",
+                    "x": 906,
+                    "y": 120,
+                    "labelX": 673,
+                    "labelY": 120,
+                    "width": 201,
+                    "direction": "Oben rechts im Plan",
+                    "next": "felder",
+                    "label": "Felder am Rand ↗"
+                }
+            ],
+            "labels": [
+                {
+                    "name": "FELSRAND",
+                    "kind": "schema",
+                    "x": 563,
+                    "y": 117
+                },
+                {
+                    "name": "RUINEN",
+                    "kind": "schema",
+                    "x": 242,
+                    "y": 483
+                },
+                {
+                    "name": "SANDPLATZ",
+                    "kind": "schema",
+                    "x": 676,
+                    "y": 552
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Orientierung",
+                    "text": "Wasserfall oben in der Mitte im Plan · Saal des Abschieds links im Plan · Kiesufer in der Mitte im Plan · Versammlungshöhle rechts im Plan · Ort des Gebens rechts im Plan · Pfahl des Elends in der Mitte im Plan · Colorado River unten rechts im Plan · Felder am Rand ↗ oben rechts im Plan."
+                },
+                {
+                    "heading": "Maddraxikon",
+                    "text": "Graancan · Fassung 126109"
+                }
+            ]
+        },
+        "wasserfall": {
+            "group": "Zuflucht",
+            "name": "Wasserfall",
+            "title": "Wasserfall",
+            "category": "Zuflucht",
+            "description": "Das Wasser fällt in Stufen in ein Becken. Gräser und Schilf wachsen am Rand. Daneben entdeckte Matt Mauern, die er für Reste einer Ferienanlage hielt.",
+            "note": "Die Ruinen liegen südwestlich des Beckens.",
+            "url": "https://de.maddraxikon.com/index.php?title=Graancan&oldid=126109",
+            "next": "saal",
+            "diagramImage": "hoehlenplan",
+            "points": [
+                {
+                    "site": "wasserfall",
+                    "x": 419,
+                    "y": 196,
+                    "labelX": 250,
+                    "labelY": 196,
+                    "width": 137,
+                    "direction": "Oben in der Mitte im Plan",
+                    "next": "saal"
+                },
+                {
+                    "site": "saal",
+                    "x": 226,
+                    "y": 330,
+                    "labelX": 258,
+                    "labelY": 330,
+                    "width": 219,
+                    "direction": "Links im Plan",
+                    "next": "saal"
+                },
+                {
+                    "site": "kiesufer",
+                    "x": 522,
+                    "y": 519,
+                    "labelX": 376,
+                    "labelY": 519,
+                    "width": 114,
+                    "direction": "In der Mitte im Plan",
+                    "next": "kiesufer",
+                    "label": "Kiesufer"
+                },
+                {
+                    "site": "wohnhoehlen",
+                    "x": 947,
+                    "y": 307,
+                    "labelX": 686,
+                    "labelY": 307,
+                    "width": 229,
+                    "direction": "Rechts im Plan",
+                    "next": "wohnhoehlen",
+                    "label": "Versammlungshöhle"
+                },
+                {
+                    "site": "ort-des-gebens",
+                    "x": 950,
+                    "y": 467,
+                    "labelX": 734,
+                    "labelY": 467,
+                    "width": 184,
+                    "direction": "Rechts im Plan",
+                    "next": "ort-des-gebens"
+                },
+                {
+                    "site": "pfahl",
+                    "x": 723,
+                    "y": 402,
+                    "labelX": 501,
+                    "labelY": 402,
+                    "width": 190,
+                    "direction": "In der Mitte im Plan",
+                    "next": "pfahl"
+                },
+                {
+                    "site": "colorado",
+                    "x": 819,
+                    "y": 708,
+                    "labelX": 609,
+                    "labelY": 708,
+                    "width": 178,
+                    "direction": "Unten rechts im Plan",
+                    "next": "zuflucht"
+                },
+                {
+                    "site": "felder",
+                    "x": 906,
+                    "y": 120,
+                    "labelX": 673,
+                    "labelY": 120,
+                    "width": 201,
+                    "direction": "Oben rechts im Plan",
+                    "next": "felder",
+                    "label": "Felder am Rand ↗"
+                }
+            ],
+            "labels": [
+                {
+                    "name": "FELSRAND",
+                    "kind": "schema",
+                    "x": 563,
+                    "y": 117
+                },
+                {
+                    "name": "RUINEN",
+                    "kind": "schema",
+                    "x": 242,
+                    "y": 483
+                },
+                {
+                    "name": "SANDPLATZ",
+                    "kind": "schema",
+                    "x": 676,
+                    "y": 552
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Orientierung",
+                    "text": "Wasserfall oben in der Mitte im Plan · Saal des Abschieds links im Plan · Kiesufer in der Mitte im Plan · Versammlungshöhle rechts im Plan · Ort des Gebens rechts im Plan · Pfahl des Elends in der Mitte im Plan · Colorado River unten rechts im Plan · Felder am Rand ↗ oben rechts im Plan."
+                },
+                {
+                    "heading": "Maddraxikon",
+                    "text": "Graancan · Fassung 126109"
+                }
+            ]
+        },
+        "saal": {
+            "group": "Zuflucht",
+            "name": "Saal des Abschieds",
+            "title": "Saal des Abschieds",
+            "category": "Ruine",
+            "description": "In einem der alten Häuser neben dem Wasserfall bahren die Kinder ihre Toten auf. Sie nennen die Ruine den Saal des Abschieds. Die Gräber liegen hinter dem Pfahl auf dem Sandplatz.",
+            "note": "Vom Haus aus liegt der Sandplatz jenseits des Bachs.",
+            "url": "https://de.maddraxikon.com/index.php?title=Graancan&oldid=126109",
+            "next": "wohnhoehlen",
+            "diagramImage": "hoehlenplan",
+            "points": [
+                {
+                    "site": "wasserfall",
+                    "x": 419,
+                    "y": 196,
+                    "labelX": 250,
+                    "labelY": 196,
+                    "width": 137,
+                    "direction": "Oben in der Mitte im Plan",
+                    "next": "wasserfall"
+                },
+                {
+                    "site": "saal",
+                    "x": 226,
+                    "y": 330,
+                    "labelX": 258,
+                    "labelY": 330,
+                    "width": 219,
+                    "direction": "Links im Plan",
+                    "next": "wohnhoehlen"
+                },
+                {
+                    "site": "kiesufer",
+                    "x": 522,
+                    "y": 519,
+                    "labelX": 376,
+                    "labelY": 519,
+                    "width": 114,
+                    "direction": "In der Mitte im Plan",
+                    "next": "kiesufer",
+                    "label": "Kiesufer"
+                },
+                {
+                    "site": "wohnhoehlen",
+                    "x": 947,
+                    "y": 307,
+                    "labelX": 686,
+                    "labelY": 307,
+                    "width": 229,
+                    "direction": "Rechts im Plan",
+                    "next": "wohnhoehlen",
+                    "label": "Versammlungshöhle"
+                },
+                {
+                    "site": "ort-des-gebens",
+                    "x": 950,
+                    "y": 467,
+                    "labelX": 734,
+                    "labelY": 467,
+                    "width": 184,
+                    "direction": "Rechts im Plan",
+                    "next": "ort-des-gebens"
+                },
+                {
+                    "site": "pfahl",
+                    "x": 723,
+                    "y": 402,
+                    "labelX": 501,
+                    "labelY": 402,
+                    "width": 190,
+                    "direction": "In der Mitte im Plan",
+                    "next": "pfahl"
+                },
+                {
+                    "site": "colorado",
+                    "x": 819,
+                    "y": 708,
+                    "labelX": 609,
+                    "labelY": 708,
+                    "width": 178,
+                    "direction": "Unten rechts im Plan",
+                    "next": "zuflucht"
+                },
+                {
+                    "site": "felder",
+                    "x": 906,
+                    "y": 120,
+                    "labelX": 673,
+                    "labelY": 120,
+                    "width": 201,
+                    "direction": "Oben rechts im Plan",
+                    "next": "felder",
+                    "label": "Felder am Rand ↗"
+                }
+            ],
+            "labels": [
+                {
+                    "name": "FELSRAND",
+                    "kind": "schema",
+                    "x": 563,
+                    "y": 117
+                },
+                {
+                    "name": "RUINEN",
+                    "kind": "schema",
+                    "x": 242,
+                    "y": 483
+                },
+                {
+                    "name": "SANDPLATZ",
+                    "kind": "schema",
+                    "x": 676,
+                    "y": 552
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Orientierung",
+                    "text": "Wasserfall oben in der Mitte im Plan · Saal des Abschieds links im Plan · Kiesufer in der Mitte im Plan · Versammlungshöhle rechts im Plan · Ort des Gebens rechts im Plan · Pfahl des Elends in der Mitte im Plan · Colorado River unten rechts im Plan · Felder am Rand ↗ oben rechts im Plan."
+                },
+                {
+                    "heading": "Maddraxikon",
+                    "text": "Graancan · Fassung 126109"
+                }
+            ]
+        },
+        "wohnhoehlen": {
+            "group": "Zuflucht",
+            "name": "Zwei Höhlen",
+            "title": "Die Wohnhöhlen",
+            "category": "Zuflucht",
+            "description": "Die größere Höhle dient als Versammlungsraum. Von ihrem Eingang reicht der Blick weit nach Westen. Die Gemeinschaft nutzt insgesamt zwei Höhlen.",
+            "note": "Zwischen dem Pfahl und den Höhlen liegt der östliche Teil des Sandplatzes.",
+            "url": "https://de.maddraxikon.com/index.php?title=Graancan&oldid=126109",
+            "next": "ort-des-gebens",
+            "diagramImage": "hoehlenplan",
+            "points": [
+                {
+                    "site": "wasserfall",
+                    "x": 419,
+                    "y": 196,
+                    "labelX": 250,
+                    "labelY": 196,
+                    "width": 137,
+                    "direction": "Oben in der Mitte im Plan",
+                    "next": "wasserfall"
+                },
+                {
+                    "site": "saal",
+                    "x": 226,
+                    "y": 330,
+                    "labelX": 258,
+                    "labelY": 330,
+                    "width": 219,
+                    "direction": "Links im Plan",
+                    "next": "saal"
+                },
+                {
+                    "site": "kiesufer",
+                    "x": 522,
+                    "y": 519,
+                    "labelX": 376,
+                    "labelY": 519,
+                    "width": 114,
+                    "direction": "In der Mitte im Plan",
+                    "next": "kiesufer",
+                    "label": "Kiesufer"
+                },
+                {
+                    "site": "wohnhoehlen",
+                    "x": 947,
+                    "y": 307,
+                    "labelX": 686,
+                    "labelY": 307,
+                    "width": 229,
+                    "direction": "Rechts im Plan",
+                    "next": "ort-des-gebens",
+                    "label": "Versammlungshöhle"
+                },
+                {
+                    "site": "ort-des-gebens",
+                    "x": 950,
+                    "y": 467,
+                    "labelX": 734,
+                    "labelY": 467,
+                    "width": 184,
+                    "direction": "Rechts im Plan",
+                    "next": "ort-des-gebens"
+                },
+                {
+                    "site": "pfahl",
+                    "x": 723,
+                    "y": 402,
+                    "labelX": 501,
+                    "labelY": 402,
+                    "width": 190,
+                    "direction": "In der Mitte im Plan",
+                    "next": "pfahl"
+                },
+                {
+                    "site": "colorado",
+                    "x": 819,
+                    "y": 708,
+                    "labelX": 609,
+                    "labelY": 708,
+                    "width": 178,
+                    "direction": "Unten rechts im Plan",
+                    "next": "zuflucht"
+                },
+                {
+                    "site": "felder",
+                    "x": 906,
+                    "y": 120,
+                    "labelX": 673,
+                    "labelY": 120,
+                    "width": 201,
+                    "direction": "Oben rechts im Plan",
+                    "next": "felder",
+                    "label": "Felder am Rand ↗"
+                }
+            ],
+            "labels": [
+                {
+                    "name": "FELSRAND",
+                    "kind": "schema",
+                    "x": 563,
+                    "y": 117
+                },
+                {
+                    "name": "RUINEN",
+                    "kind": "schema",
+                    "x": 242,
+                    "y": 483
+                },
+                {
+                    "name": "SANDPLATZ",
+                    "kind": "schema",
+                    "x": 676,
+                    "y": 552
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Orientierung",
+                    "text": "Wasserfall oben in der Mitte im Plan · Saal des Abschieds links im Plan · Kiesufer in der Mitte im Plan · Versammlungshöhle rechts im Plan · Ort des Gebens rechts im Plan · Pfahl des Elends in der Mitte im Plan · Colorado River unten rechts im Plan · Felder am Rand ↗ oben rechts im Plan."
+                },
+                {
+                    "heading": "Maddraxikon",
+                    "text": "Graancan · Fassung 126109"
+                }
+            ]
+        },
+        "ort-des-gebens": {
+            "group": "Zuflucht",
+            "name": "Ort des Gebens",
+            "title": "Ort des Gebens",
+            "category": "Rückblick",
+            "description": "In der kühlsten Höhle gab Livsom Blut für erkrankte Kinder. Berka wollte so die Folgen des Sonnenfluchs mildern. Der Ort des Gebens liegt im Plan südlich der Versammlungshöhle.",
+            "note": "Der Sandplatz liegt vor der Höhle.",
+            "url": "https://de.maddraxikon.com/index.php?title=Graancan&oldid=126109",
+            "next": "pfahl",
+            "diagramImage": "hoehlenplan",
+            "points": [
+                {
+                    "site": "wasserfall",
+                    "x": 419,
+                    "y": 196,
+                    "labelX": 250,
+                    "labelY": 196,
+                    "width": 137,
+                    "direction": "Oben in der Mitte im Plan",
+                    "next": "wasserfall"
+                },
+                {
+                    "site": "saal",
+                    "x": 226,
+                    "y": 330,
+                    "labelX": 258,
+                    "labelY": 330,
+                    "width": 219,
+                    "direction": "Links im Plan",
+                    "next": "saal"
+                },
+                {
+                    "site": "kiesufer",
+                    "x": 522,
+                    "y": 519,
+                    "labelX": 376,
+                    "labelY": 519,
+                    "width": 114,
+                    "direction": "In der Mitte im Plan",
+                    "next": "kiesufer",
+                    "label": "Kiesufer"
+                },
+                {
+                    "site": "wohnhoehlen",
+                    "x": 947,
+                    "y": 307,
+                    "labelX": 686,
+                    "labelY": 307,
+                    "width": 229,
+                    "direction": "Rechts im Plan",
+                    "next": "wohnhoehlen",
+                    "label": "Versammlungshöhle"
+                },
+                {
+                    "site": "ort-des-gebens",
+                    "x": 950,
+                    "y": 467,
+                    "labelX": 734,
+                    "labelY": 467,
+                    "width": 184,
+                    "direction": "Rechts im Plan",
+                    "next": "pfahl"
+                },
+                {
+                    "site": "pfahl",
+                    "x": 723,
+                    "y": 402,
+                    "labelX": 501,
+                    "labelY": 402,
+                    "width": 190,
+                    "direction": "In der Mitte im Plan",
+                    "next": "pfahl"
+                },
+                {
+                    "site": "colorado",
+                    "x": 819,
+                    "y": 708,
+                    "labelX": 609,
+                    "labelY": 708,
+                    "width": 178,
+                    "direction": "Unten rechts im Plan",
+                    "next": "zuflucht"
+                },
+                {
+                    "site": "felder",
+                    "x": 906,
+                    "y": 120,
+                    "labelX": 673,
+                    "labelY": 120,
+                    "width": 201,
+                    "direction": "Oben rechts im Plan",
+                    "next": "felder",
+                    "label": "Felder am Rand ↗"
+                }
+            ],
+            "labels": [
+                {
+                    "name": "FELSRAND",
+                    "kind": "schema",
+                    "x": 563,
+                    "y": 117
+                },
+                {
+                    "name": "RUINEN",
+                    "kind": "schema",
+                    "x": 242,
+                    "y": 483
+                },
+                {
+                    "name": "SANDPLATZ",
+                    "kind": "schema",
+                    "x": 676,
+                    "y": 552
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Orientierung",
+                    "text": "Wasserfall oben in der Mitte im Plan · Saal des Abschieds links im Plan · Kiesufer in der Mitte im Plan · Versammlungshöhle rechts im Plan · Ort des Gebens rechts im Plan · Pfahl des Elends in der Mitte im Plan · Colorado River unten rechts im Plan · Felder am Rand ↗ oben rechts im Plan."
+                },
+                {
+                    "heading": "Maddraxikon",
+                    "text": "Graancan · Fassung 126109"
+                }
+            ]
+        },
+        "pfahl": {
+            "group": "Zuflucht",
+            "name": "Pfahl des Elends",
+            "title": "Pfahl des Elends",
+            "category": "Rückblick",
+            "description": "Vor den Höhlen liegt der Sandplatz fast den ganzen Tag in der Sonne. Dort fanden Matt und Aruula Elkoras am Pfahl. Hinter ihm liegen die Gräber.",
+            "note": "Der Pfahl steht im Plan östlich des Bachlaufs.",
+            "url": "https://de.maddraxikon.com/index.php?title=Graancan&oldid=126109",
+            "next": "kiesufer",
+            "diagramImage": "hoehlenplan",
+            "points": [
+                {
+                    "site": "wasserfall",
+                    "x": 419,
+                    "y": 196,
+                    "labelX": 250,
+                    "labelY": 196,
+                    "width": 137,
+                    "direction": "Oben in der Mitte im Plan",
+                    "next": "wasserfall"
+                },
+                {
+                    "site": "saal",
+                    "x": 226,
+                    "y": 330,
+                    "labelX": 258,
+                    "labelY": 330,
+                    "width": 219,
+                    "direction": "Links im Plan",
+                    "next": "saal"
+                },
+                {
+                    "site": "kiesufer",
+                    "x": 522,
+                    "y": 519,
+                    "labelX": 376,
+                    "labelY": 519,
+                    "width": 114,
+                    "direction": "In der Mitte im Plan",
+                    "next": "kiesufer",
+                    "label": "Kiesufer"
+                },
+                {
+                    "site": "wohnhoehlen",
+                    "x": 947,
+                    "y": 307,
+                    "labelX": 686,
+                    "labelY": 307,
+                    "width": 229,
+                    "direction": "Rechts im Plan",
+                    "next": "wohnhoehlen",
+                    "label": "Versammlungshöhle"
+                },
+                {
+                    "site": "ort-des-gebens",
+                    "x": 950,
+                    "y": 467,
+                    "labelX": 734,
+                    "labelY": 467,
+                    "width": 184,
+                    "direction": "Rechts im Plan",
+                    "next": "ort-des-gebens"
+                },
+                {
+                    "site": "pfahl",
+                    "x": 723,
+                    "y": 402,
+                    "labelX": 501,
+                    "labelY": 402,
+                    "width": 190,
+                    "direction": "In der Mitte im Plan",
+                    "next": "kiesufer"
+                },
+                {
+                    "site": "colorado",
+                    "x": 819,
+                    "y": 708,
+                    "labelX": 609,
+                    "labelY": 708,
+                    "width": 178,
+                    "direction": "Unten rechts im Plan",
+                    "next": "zuflucht"
+                },
+                {
+                    "site": "felder",
+                    "x": 906,
+                    "y": 120,
+                    "labelX": 673,
+                    "labelY": 120,
+                    "width": 201,
+                    "direction": "Oben rechts im Plan",
+                    "next": "felder",
+                    "label": "Felder am Rand ↗"
+                }
+            ],
+            "labels": [
+                {
+                    "name": "FELSRAND",
+                    "kind": "schema",
+                    "x": 563,
+                    "y": 117
+                },
+                {
+                    "name": "RUINEN",
+                    "kind": "schema",
+                    "x": 242,
+                    "y": 483
+                },
+                {
+                    "name": "SANDPLATZ",
+                    "kind": "schema",
+                    "x": 676,
+                    "y": 552
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Orientierung",
+                    "text": "Wasserfall oben in der Mitte im Plan · Saal des Abschieds links im Plan · Kiesufer in der Mitte im Plan · Versammlungshöhle rechts im Plan · Ort des Gebens rechts im Plan · Pfahl des Elends in der Mitte im Plan · Colorado River unten rechts im Plan · Felder am Rand ↗ oben rechts im Plan."
+                },
+                {
+                    "heading": "Maddraxikon",
+                    "text": "Graancan · Fassung 126109"
+                }
+            ]
+        },
+        "kiesufer": {
+            "group": "Zuflucht",
+            "name": "Kiesufer",
+            "title": "Am Kiesufer",
+            "category": "Zuflucht",
+            "description": "Ein heller Kiesstreifen säumt den Bach, in dem die Kinder fischen. Von hier liegen das Wasserbecken und die Ruinen bachaufwärts.",
+            "note": "Flussabwärts mündet der Bach in den Colorado.",
+            "url": "https://de.maddraxikon.com/index.php?title=Graancan&oldid=126109",
+            "next": "zuflucht",
+            "diagramImage": "hoehlenplan",
+            "points": [
+                {
+                    "site": "wasserfall",
+                    "x": 419,
+                    "y": 196,
+                    "labelX": 250,
+                    "labelY": 196,
+                    "width": 137,
+                    "direction": "Oben in der Mitte im Plan",
+                    "next": "wasserfall"
+                },
+                {
+                    "site": "saal",
+                    "x": 226,
+                    "y": 330,
+                    "labelX": 258,
+                    "labelY": 330,
+                    "width": 219,
+                    "direction": "Links im Plan",
+                    "next": "saal"
+                },
+                {
+                    "site": "kiesufer",
+                    "x": 522,
+                    "y": 519,
+                    "labelX": 376,
+                    "labelY": 519,
+                    "width": 114,
+                    "direction": "In der Mitte im Plan",
+                    "next": "zuflucht",
+                    "label": "Kiesufer"
+                },
+                {
+                    "site": "wohnhoehlen",
+                    "x": 947,
+                    "y": 307,
+                    "labelX": 686,
+                    "labelY": 307,
+                    "width": 229,
+                    "direction": "Rechts im Plan",
+                    "next": "wohnhoehlen",
+                    "label": "Versammlungshöhle"
+                },
+                {
+                    "site": "ort-des-gebens",
+                    "x": 950,
+                    "y": 467,
+                    "labelX": 734,
+                    "labelY": 467,
+                    "width": 184,
+                    "direction": "Rechts im Plan",
+                    "next": "ort-des-gebens"
+                },
+                {
+                    "site": "pfahl",
+                    "x": 723,
+                    "y": 402,
+                    "labelX": 501,
+                    "labelY": 402,
+                    "width": 190,
+                    "direction": "In der Mitte im Plan",
+                    "next": "pfahl"
+                },
+                {
+                    "site": "colorado",
+                    "x": 819,
+                    "y": 708,
+                    "labelX": 609,
+                    "labelY": 708,
+                    "width": 178,
+                    "direction": "Unten rechts im Plan",
+                    "next": "zuflucht"
+                },
+                {
+                    "site": "felder",
+                    "x": 906,
+                    "y": 120,
+                    "labelX": 673,
+                    "labelY": 120,
+                    "width": 201,
+                    "direction": "Oben rechts im Plan",
+                    "next": "felder",
+                    "label": "Felder am Rand ↗"
+                }
+            ],
+            "labels": [
+                {
+                    "name": "FELSRAND",
+                    "kind": "schema",
+                    "x": 563,
+                    "y": 117
+                },
+                {
+                    "name": "RUINEN",
+                    "kind": "schema",
+                    "x": 242,
+                    "y": 483
+                },
+                {
+                    "name": "SANDPLATZ",
+                    "kind": "schema",
+                    "x": 676,
+                    "y": 552
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Orientierung",
+                    "text": "Wasserfall oben in der Mitte im Plan · Saal des Abschieds links im Plan · Kiesufer in der Mitte im Plan · Versammlungshöhle rechts im Plan · Ort des Gebens rechts im Plan · Pfahl des Elends in der Mitte im Plan · Colorado River unten rechts im Plan · Felder am Rand ↗ oben rechts im Plan."
+                },
+                {
+                    "heading": "Maddraxikon",
+                    "text": "Graancan · Fassung 126109"
+                }
+            ]
+        },
+        "sonoora": {
+            "group": "Sonoora",
+            "name": "Rote Dünen",
+            "title": "Sonoora-Wüste",
+            "category": "Südwesten",
+            "description": "Rote Dünen und einzelne Felstürme prägen das Land zwischen den Hügelzügen. In der Mitte gibt der Sand unter den Füßen nach. Am östlichen Waldsaum liegt Mandaluz.",
+            "note": "In der westlichen Hügelkette liegt das Pueblo der Koman.",
+            "url": "https://de.maddraxikon.com/index.php?title=Sonoora-W%C3%BCste&oldid=126114",
+            "next": "narrenpfad",
+            "zoom": 10,
+            "origin": [
+                47938,
+                104610
+            ],
+            "scale": 1,
+            "scaleWidth": 79,
+            "distance": "10 km",
+            "points": [
+                {
+                    "site": "pueblo",
+                    "x": 73,
+                    "y": 547,
+                    "labelX": 95,
+                    "labelY": 547,
+                    "width": 186,
+                    "direction": "Im Südwesten des Ausschnitts",
+                    "next": "pueblo",
+                    "marker": true
+                },
+                {
+                    "site": "mandaluz",
+                    "x": 1034,
+                    "y": 142,
+                    "labelX": 908,
+                    "labelY": 142,
+                    "width": 104,
+                    "direction": "Im Nordosten des Ausschnitts",
+                    "next": "mandaluz",
+                    "marker": true
+                },
+                {
+                    "site": "kayluun",
+                    "x": 725,
+                    "y": 207,
+                    "labelX": 615,
+                    "labelY": 207,
+                    "width": 88,
+                    "direction": "Im Norden des Ausschnitts",
+                    "next": "kayluun",
+                    "marker": true
+                }
+            ],
+            "labels": [
+                {
+                    "name": "Sonoora",
+                    "kind": "state",
+                    "x": 531,
+                    "y": 382
+                },
+                {
+                    "name": "Gila River",
+                    "kind": "water",
+                    "x": 763,
+                    "y": 717
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Orientierung",
+                    "text": "Pueblo der Koman im Südwesten des Ausschnitts · Mandaluz im Nordosten des Ausschnitts · Kayluun im Norden des Ausschnitts."
+                },
+                {
+                    "heading": "Maddraxikon",
+                    "text": "Sonoora-Wüste · Fassung 126114"
+                }
+            ]
+        },
+        "narrenpfad": {
+            "group": "Sonoora",
+            "name": "Narrenpfad",
+            "title": "Narrenpfad",
+            "category": "Sonoora",
+            "description": "Pfeiler weisen aus Mandaluz hinaus. Weiter draußen orientieren sich die Jäger an Lanzen mit Wimpeln. Die übliche Strecke für Unerfahrene heißt Narrenpfad.",
+            "note": "Westlich von Mandaluz liegt der Rastplatz Kayluun.",
+            "url": "https://de.maddraxikon.com/index.php?title=Sonoora-W%C3%BCste&oldid=126114",
+            "next": "kayluun",
+            "zoom": 11,
+            "origin": [
+                97109,
+                209136
+            ],
+            "scale": 1,
+            "scaleWidth": 79,
+            "distance": "5 km",
+            "points": [
+                {
+                    "site": "mandaluz",
+                    "x": 835,
+                    "y": 367,
+                    "labelX": 857,
+                    "labelY": 367,
+                    "width": 104,
+                    "direction": "Im Osten des Ausschnitts",
+                    "next": "mandaluz",
+                    "marker": true
+                },
+                {
+                    "site": "kayluun",
+                    "x": 216,
+                    "y": 498,
+                    "labelX": 106,
+                    "labelY": 498,
+                    "width": 88,
+                    "direction": "Im Westen des Ausschnitts",
+                    "next": "kayluun",
+                    "marker": true
+                }
+            ],
+            "labels": [
+                {
+                    "name": "Narrenpfad",
+                    "kind": "range",
+                    "x": 544,
+                    "y": 346
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Orientierung",
+                    "text": "Mandaluz im Osten des Ausschnitts · Kayluun im Westen des Ausschnitts."
+                },
+                {
+                    "heading": "Maddraxikon",
+                    "text": "Sonoora-Wüste · Fassung 126114"
+                }
+            ]
+        },
+        "kayluun": {
+            "group": "Sonoora",
+            "name": "Kayluun",
+            "title": "Kayluun",
+            "category": "Oase",
+            "description": "Mehr als zwanzig Meter hohe Felsen umgeben den Rastplatz fast vollständig. Hier übernachtete Innochin mit den Jägern. Matt und Aruula fanden später die Reste ihres Feuers.",
+            "note": "Mandaluz liegt etwa vierzig Kilometer ostnordöstlich der Oase.",
+            "url": "https://de.maddraxikon.com/index.php?title=Kayluun&oldid=126111",
+            "next": "quelle",
+            "zoom": 12,
+            "origin": [
+                194075,
+                418861
+            ],
+            "scale": 1,
+            "scaleWidth": 95,
+            "distance": "3 km",
+            "points": [
+                {
+                    "site": "kayluun",
+                    "x": 576,
+                    "y": 406,
+                    "labelX": 598,
+                    "labelY": 406,
+                    "width": 88,
+                    "direction": "In der Mitte des Ausschnitts",
+                    "next": "quelle",
+                    "marker": true
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Orientierung",
+                    "text": "Kayluun in der Mitte des Ausschnitts."
+                },
+                {
+                    "heading": "Maddraxikon",
+                    "text": "Kayluun · Fassung 126111"
+                }
+            ]
+        },
+        "quelle": {
+            "group": "Sonoora",
+            "name": "Quelle",
+            "title": "Die Quelle",
+            "category": "Kayluun",
+            "description": "Zwischen Palmen und festem Kiesboden tritt Wasser aus einer artesischen Quelle aus. Manchmal fließt nur wenig. Frühere Besucher ließen einfache Hütten aus Palmblättern und Schilf zurück.",
+            "note": "Der Felsring öffnet sich nach Südwesten. Östlich der Quelle stehen die Hütten.",
+            "url": "https://de.maddraxikon.com/index.php?title=Kayluun&oldid=126111",
+            "next": "sandgrube",
+            "diagramImage": "quellplan",
+            "points": [
+                {
+                    "site": "quelle",
+                    "x": 548,
+                    "y": 411,
+                    "labelX": 425,
+                    "labelY": 411,
+                    "width": 91,
+                    "direction": "In der Mitte im Plan",
+                    "next": "sandgrube",
+                    "label": "Quelle"
+                },
+                {
+                    "site": "huetten",
+                    "x": 827,
+                    "y": 427,
+                    "labelX": 859,
+                    "labelY": 427,
+                    "width": 155,
+                    "direction": "Rechts im Plan",
+                    "next": "kayluun"
+                },
+                {
+                    "site": "sandgrube",
+                    "x": 284,
+                    "y": 625,
+                    "labelX": 316,
+                    "labelY": 625,
+                    "width": 236,
+                    "direction": "Unten links im Plan",
+                    "next": "sandgrube",
+                    "label": "Richtung Südwesten"
+                },
+                {
+                    "site": "felsring",
+                    "x": 710,
+                    "y": 174,
+                    "labelX": 742,
+                    "labelY": 174,
+                    "width": 114,
+                    "direction": "Oben in der Mitte im Plan",
+                    "next": "kayluun"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Orientierung",
+                    "text": "Quelle in der Mitte im Plan · Schilfhütten rechts im Plan · Richtung Südwesten unten links im Plan · Felsring oben in der Mitte im Plan."
+                },
+                {
+                    "heading": "Maddraxikon",
+                    "text": "Kayluun · Fassung 126111"
+                }
+            ]
+        },
+        "sandgrube": {
+            "group": "Sonoora",
+            "name": "Sandgrube",
+            "title": "In der Sandgrube",
+            "category": "Spurensuche",
+            "description": "Reifenspuren führten von Kayluun nach Südwesten. Im Sturm blieb PROTO in einer Grube stecken. Matt wurde von einem Gräbber gebissen. Der Ausschnitt zeigt das Dünenfeld entlang der Suchrichtung.",
+            "note": "Die Spuren weisen von der Oase weg in die Dünen.",
+            "url": "https://de.maddraxikon.com/index.php?title=Die_Gr%C3%A4bber_von_Sonoora&oldid=122553",
+            "next": "pueblo",
+            "zoom": 12,
+            "origin": [
+                193341,
+                419456
+            ],
+            "scale": 1,
+            "scaleWidth": 94,
+            "distance": "3 km",
+            "points": [],
+            "labels": [
+                {
+                    "name": "Suchgebiet im Südwesten",
+                    "kind": "range",
+                    "x": 480,
+                    "y": 537
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Maddraxikon",
+                    "text": "MX 682 · Die Gräbber von Sonoora · Fassung 122553"
+                }
+            ]
+        },
+        "pueblo": {
+            "group": "Sonoora",
+            "name": "Pueblo",
+            "title": "Pueblo der Koman",
+            "category": "Höhlendorf",
+            "description": "In der westlichen Hügelkette wohnen sechzig Koman. Sie haben ihre Höhlen auf vier Ebenen in die rötliche Felswand gegraben. Am Fuß liegen die Wasserstelle und der Unterstand für die Dromaare.",
+            "note": "Im Schnitt sind die vier Wohnebenen und die Pfade zwischen ihnen zu sehen.",
+            "url": "https://de.maddraxikon.com/index.php?title=Pueblo_der_Koman&oldid=126113",
+            "next": "felswand",
+            "zoom": 12,
+            "origin": [
+                191459,
+                420219
+            ],
+            "scale": 1,
+            "scaleWidth": 94,
+            "distance": "3 km",
+            "points": [
+                {
+                    "site": "pueblo",
+                    "x": 584,
+                    "y": 409,
+                    "labelX": 606,
+                    "labelY": 409,
+                    "width": 186,
+                    "direction": "In der Mitte des Ausschnitts",
+                    "next": "felswand",
+                    "marker": true
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Orientierung",
+                    "text": "Pueblo der Koman in der Mitte des Ausschnitts."
+                },
+                {
+                    "heading": "Maddraxikon",
+                    "text": "Pueblo der Koman · Fassung 126113"
+                }
+            ]
+        },
+        "felswand": {
+            "group": "Sonoora",
+            "name": "Vier Etagen",
+            "title": "Vier Etagen",
+            "category": "Pueblo",
+            "description": "Die Wand aus Sandstein ist rund 120 Meter hoch. Pfade im Fels und Leitern aus Holz verbinden die offenen Höhlen. Die Ebenen im Schnitt zeigen ihre Anordnung übereinander.",
+            "note": "Am Fuß der Wand liegt links die Wasserstelle, rechts der Unterstand.",
+            "url": "https://de.maddraxikon.com/index.php?title=Pueblo_der_Koman&oldid=126113",
+            "next": "wasserstelle",
+            "diagramImage": "pueblo-schnitt",
+            "points": [
+                {
+                    "site": "felswand",
+                    "x": 785,
+                    "y": 152,
+                    "labelX": 817,
+                    "labelY": 152,
+                    "width": 201,
+                    "direction": "Oben rechts im Plan",
+                    "next": "wasserstelle",
+                    "label": "Vier Wohnebenen"
+                },
+                {
+                    "site": "leitern",
+                    "x": 755,
+                    "y": 429,
+                    "labelX": 516,
+                    "labelY": 429,
+                    "width": 207,
+                    "direction": "In der Mitte im Plan",
+                    "next": "pueblo"
+                },
+                {
+                    "site": "wasserstelle",
+                    "x": 356,
+                    "y": 675,
+                    "labelX": 388,
+                    "labelY": 675,
+                    "width": 166,
+                    "direction": "Unten links im Plan",
+                    "next": "wasserstelle",
+                    "label": "Wasserstelle"
+                },
+                {
+                    "site": "unterstand",
+                    "x": 1004,
+                    "y": 643,
+                    "labelX": 823,
+                    "labelY": 643,
+                    "width": 149,
+                    "direction": "Unten rechts im Plan",
+                    "next": "pueblo"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Orientierung",
+                    "text": "Vier Wohnebenen oben rechts im Plan · Leitern und Pfade in der Mitte im Plan · Wasserstelle unten links im Plan · Unterstand unten rechts im Plan."
+                },
+                {
+                    "heading": "Maddraxikon",
+                    "text": "Pueblo der Koman · Fassung 126113"
+                }
+            ]
+        },
+        "wasserstelle": {
+            "group": "Sonoora",
+            "name": "Wasserstelle",
+            "title": "Unter den Palmen",
+            "category": "Pueblo",
+            "description": "Eine Senke vor dem Haupteingang sammelt Wasser. Neben den Palmen finden die Dromaare Schatten. Die Koman ziehen in Tropfenfängerzelten Feldfrüchte und handeln in Mandaluz.",
+            "note": "Über dem Wasser führen Leitern zu den Wohnhöhlen hinauf.",
+            "url": "https://de.maddraxikon.com/index.php?title=Pueblo_der_Koman&oldid=126113",
+            "next": "mandaluz",
+            "diagramImage": "pueblo-schnitt",
+            "points": [
+                {
+                    "site": "felswand",
+                    "x": 785,
+                    "y": 152,
+                    "labelX": 817,
+                    "labelY": 152,
+                    "width": 201,
+                    "direction": "Oben rechts im Plan",
+                    "next": "felswand",
+                    "label": "Vier Wohnebenen"
+                },
+                {
+                    "site": "leitern",
+                    "x": 755,
+                    "y": 429,
+                    "labelX": 516,
+                    "labelY": 429,
+                    "width": 207,
+                    "direction": "In der Mitte im Plan",
+                    "next": "pueblo"
+                },
+                {
+                    "site": "wasserstelle",
+                    "x": 356,
+                    "y": 675,
+                    "labelX": 388,
+                    "labelY": 675,
+                    "width": 166,
+                    "direction": "Unten links im Plan",
+                    "next": "mandaluz",
+                    "label": "Wasserstelle"
+                },
+                {
+                    "site": "unterstand",
+                    "x": 1004,
+                    "y": 643,
+                    "labelX": 823,
+                    "labelY": 643,
+                    "width": 149,
+                    "direction": "Unten rechts im Plan",
+                    "next": "pueblo"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Orientierung",
+                    "text": "Vier Wohnebenen oben rechts im Plan · Leitern und Pfade in der Mitte im Plan · Wasserstelle unten links im Plan · Unterstand unten rechts im Plan."
+                },
+                {
+                    "heading": "Maddraxikon",
+                    "text": "Pueblo der Koman · Fassung 126113"
+                }
+            ]
+        },
+        "mandaluz": {
+            "group": "Mandaluz",
+            "name": "Handelsposten",
+            "title": "Mandaluz",
+            "category": "Handelsposten",
+            "description": "Aus wenigen Baracken entstand in zwei Jahren eine Kleinstadt am Waldsaum. Hier endet die Sonoora. Sheriff Annika Stillebror sorgt für Ordnung. Die WCA aus Waashton hat hier keine Befugnisse.",
+            "note": "Östlich des Handelspostens folgen der Markt und die Bahnstation.",
+            "url": "https://de.maddraxikon.com/index.php?title=Mandaluz&oldid=126112",
+            "next": "stadtplan",
+            "zoom": 12,
+            "origin": [
+                195313,
+                418604
+            ],
+            "scale": 1,
+            "scaleWidth": 95,
+            "distance": "3 km",
+            "points": [
+                {
+                    "site": "mandaluz",
+                    "x": 576,
+                    "y": 403,
+                    "labelX": 450,
+                    "labelY": 403,
+                    "width": 104,
+                    "direction": "In der Mitte des Ausschnitts",
+                    "next": "stadtplan",
+                    "marker": true
+                },
+                {
+                    "site": "bahnhof",
+                    "x": 640,
+                    "y": 427,
+                    "labelX": 662,
+                    "labelY": 427,
+                    "width": 88,
+                    "direction": "In der Mitte des Ausschnitts",
+                    "next": "gleise",
+                    "marker": true,
+                    "label": "Bahnhof"
+                }
+            ],
+            "labels": [
+                {
+                    "name": "Narrenpfad",
+                    "kind": "range",
+                    "x": 179,
+                    "y": 524
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Orientierung",
+                    "text": "Mandaluz in der Mitte des Ausschnitts · Bahnhof in der Mitte des Ausschnitts."
+                },
+                {
+                    "heading": "Maddraxikon",
+                    "text": "Mandaluz · Fassung 126112"
+                }
+            ]
+        },
+        "stadtplan": {
+            "group": "Mandaluz",
+            "name": "Stadtplan",
+            "title": "Zwischen Posten und Bahn",
+            "category": "Mandaluz",
+            "description": "Zwischen dem Handelsposten im Westen und dem Bahnhof breitet sich der Markt aus. Im Ort treffen sich Händler, Jäger und Gäste aus Waashton. Südlich des Marktes steht das Zelt der Blubba-Lounge.",
+            "note": "Der Narrenpfad führt am Posten vorbei in die Wüste.",
+            "url": "https://de.maddraxikon.com/index.php?title=Mandaluz&oldid=126112",
+            "next": "aussicht",
+            "diagramImage": "marktplan",
+            "points": [
+                {
+                    "site": "aussicht",
+                    "x": 163,
+                    "y": 328,
+                    "labelX": 195,
+                    "labelY": 328,
+                    "width": 178,
+                    "direction": "Links im Plan",
+                    "next": "aussicht",
+                    "label": "Handelsposten"
+                },
+                {
+                    "site": "markt",
+                    "x": 547,
+                    "y": 283,
+                    "labelX": 579,
+                    "labelY": 283,
+                    "width": 96,
+                    "direction": "In der Mitte im Plan",
+                    "next": "markt",
+                    "label": "Markt"
+                },
+                {
+                    "site": "blubba-lounge",
+                    "x": 626,
+                    "y": 503,
+                    "labelX": 416,
+                    "labelY": 503,
+                    "width": 178,
+                    "direction": "In der Mitte im Plan",
+                    "next": "blubba-lounge"
+                },
+                {
+                    "site": "bahnhof",
+                    "x": 1008,
+                    "y": 467,
+                    "labelX": 868,
+                    "labelY": 467,
+                    "width": 108,
+                    "direction": "Rechts im Plan",
+                    "next": "bahnhof",
+                    "label": "Bahnhof"
+                },
+                {
+                    "site": "gleise",
+                    "x": 949,
+                    "y": 598,
+                    "labelX": 721,
+                    "labelY": 598,
+                    "width": 196,
+                    "direction": "Unten rechts im Plan",
+                    "next": "gleise"
+                },
+                {
+                    "site": "narrenpfad",
+                    "x": 98,
+                    "y": 555,
+                    "labelX": 130,
+                    "labelY": 555,
+                    "width": 143,
+                    "direction": "Unten links im Plan",
+                    "next": "narrenpfad"
+                },
+                {
+                    "site": "bahnende",
+                    "x": 959,
+                    "y": 709,
+                    "labelX": 738,
+                    "labelY": 709,
+                    "width": 189,
+                    "direction": "Unten rechts im Plan",
+                    "next": "bahnende",
+                    "label": "Zum Bahnende ↘"
+                }
+            ],
+            "labels": [
+                {
+                    "name": "ZELTE UND LAGER",
+                    "kind": "schema",
+                    "x": 573,
+                    "y": 150
+                },
+                {
+                    "name": "AUSSICHT",
+                    "kind": "schema",
+                    "x": 224,
+                    "y": 198
+                },
+                {
+                    "name": "VORPLATZ",
+                    "kind": "schema",
+                    "x": 917,
+                    "y": 244
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Orientierung",
+                    "text": "Handelsposten links im Plan · Markt in der Mitte im Plan · Blubba-Lounge in der Mitte im Plan · Bahnhof rechts im Plan · Drei Nebengleise unten rechts im Plan · Narrenpfad unten links im Plan · Zum Bahnende ↘ unten rechts im Plan."
+                },
+                {
+                    "heading": "Maddraxikon",
+                    "text": "Mandaluz · Fassung 126112"
+                }
+            ]
+        },
+        "aussicht": {
+            "group": "Mandaluz",
+            "name": "Aussicht",
+            "title": "Überwachungszentrum",
+            "category": "Mandaluz",
+            "description": "Von der erhöhten Warte aus überblickt man die Wüste. Hier melden Jäger ihre Fahrten an und leihen Peilsender mit etwa 60 km Reichweite. Der Posten bietet Zimmer, Verpflegung und eine Krankenstation.",
+            "note": "Die Warte liegt am Westrand des Ortes.",
+            "url": "https://de.maddraxikon.com/index.php?title=Mandaluz&oldid=126112",
+            "next": "markt",
+            "diagramImage": "marktplan",
+            "points": [
+                {
+                    "site": "aussicht",
+                    "x": 163,
+                    "y": 328,
+                    "labelX": 195,
+                    "labelY": 328,
+                    "width": 178,
+                    "direction": "Links im Plan",
+                    "next": "markt",
+                    "label": "Handelsposten"
+                },
+                {
+                    "site": "markt",
+                    "x": 547,
+                    "y": 283,
+                    "labelX": 579,
+                    "labelY": 283,
+                    "width": 96,
+                    "direction": "In der Mitte im Plan",
+                    "next": "markt",
+                    "label": "Markt"
+                },
+                {
+                    "site": "blubba-lounge",
+                    "x": 626,
+                    "y": 503,
+                    "labelX": 416,
+                    "labelY": 503,
+                    "width": 178,
+                    "direction": "In der Mitte im Plan",
+                    "next": "blubba-lounge"
+                },
+                {
+                    "site": "bahnhof",
+                    "x": 1008,
+                    "y": 467,
+                    "labelX": 868,
+                    "labelY": 467,
+                    "width": 108,
+                    "direction": "Rechts im Plan",
+                    "next": "bahnhof",
+                    "label": "Bahnhof"
+                },
+                {
+                    "site": "gleise",
+                    "x": 949,
+                    "y": 598,
+                    "labelX": 721,
+                    "labelY": 598,
+                    "width": 196,
+                    "direction": "Unten rechts im Plan",
+                    "next": "gleise"
+                },
+                {
+                    "site": "narrenpfad",
+                    "x": 98,
+                    "y": 555,
+                    "labelX": 130,
+                    "labelY": 555,
+                    "width": 143,
+                    "direction": "Unten links im Plan",
+                    "next": "narrenpfad"
+                },
+                {
+                    "site": "bahnende",
+                    "x": 959,
+                    "y": 709,
+                    "labelX": 738,
+                    "labelY": 709,
+                    "width": 189,
+                    "direction": "Unten rechts im Plan",
+                    "next": "bahnende",
+                    "label": "Zum Bahnende ↘"
+                }
+            ],
+            "labels": [
+                {
+                    "name": "ZELTE UND LAGER",
+                    "kind": "schema",
+                    "x": 573,
+                    "y": 150
+                },
+                {
+                    "name": "AUSSICHT",
+                    "kind": "schema",
+                    "x": 224,
+                    "y": 198
+                },
+                {
+                    "name": "VORPLATZ",
+                    "kind": "schema",
+                    "x": 917,
+                    "y": 244
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Orientierung",
+                    "text": "Handelsposten links im Plan · Markt in der Mitte im Plan · Blubba-Lounge in der Mitte im Plan · Bahnhof rechts im Plan · Drei Nebengleise unten rechts im Plan · Narrenpfad unten links im Plan · Zum Bahnende ↘ unten rechts im Plan."
+                },
+                {
+                    "heading": "Maddraxikon",
+                    "text": "Mandaluz · Fassung 126112"
+                }
+            ]
+        },
+        "markt": {
+            "group": "Mandaluz",
+            "name": "Markt",
+            "title": "Auf dem Markt",
+            "category": "Mandaluz",
+            "description": "Zelte, Hütten und Lagerhallen bedecken rund einen Quadratkilometer. Zwischen Garküchen und Ställen wechseln Dromaare, Waffen und die begehrten Gaumenblasen der Gräbber den Besitzer.",
+            "note": "Östlich der Zelte beginnt der Bahnhofsvorplatz.",
+            "url": "https://de.maddraxikon.com/index.php?title=Mandaluz&oldid=126112",
+            "next": "blubba-lounge",
+            "diagramImage": "marktplan",
+            "points": [
+                {
+                    "site": "aussicht",
+                    "x": 163,
+                    "y": 328,
+                    "labelX": 195,
+                    "labelY": 328,
+                    "width": 178,
+                    "direction": "Links im Plan",
+                    "next": "aussicht",
+                    "label": "Handelsposten"
+                },
+                {
+                    "site": "markt",
+                    "x": 547,
+                    "y": 283,
+                    "labelX": 579,
+                    "labelY": 283,
+                    "width": 96,
+                    "direction": "In der Mitte im Plan",
+                    "next": "blubba-lounge",
+                    "label": "Markt"
+                },
+                {
+                    "site": "blubba-lounge",
+                    "x": 626,
+                    "y": 503,
+                    "labelX": 416,
+                    "labelY": 503,
+                    "width": 178,
+                    "direction": "In der Mitte im Plan",
+                    "next": "blubba-lounge"
+                },
+                {
+                    "site": "bahnhof",
+                    "x": 1008,
+                    "y": 467,
+                    "labelX": 868,
+                    "labelY": 467,
+                    "width": 108,
+                    "direction": "Rechts im Plan",
+                    "next": "bahnhof",
+                    "label": "Bahnhof"
+                },
+                {
+                    "site": "gleise",
+                    "x": 949,
+                    "y": 598,
+                    "labelX": 721,
+                    "labelY": 598,
+                    "width": 196,
+                    "direction": "Unten rechts im Plan",
+                    "next": "gleise"
+                },
+                {
+                    "site": "narrenpfad",
+                    "x": 98,
+                    "y": 555,
+                    "labelX": 130,
+                    "labelY": 555,
+                    "width": 143,
+                    "direction": "Unten links im Plan",
+                    "next": "narrenpfad"
+                },
+                {
+                    "site": "bahnende",
+                    "x": 959,
+                    "y": 709,
+                    "labelX": 738,
+                    "labelY": 709,
+                    "width": 189,
+                    "direction": "Unten rechts im Plan",
+                    "next": "bahnende",
+                    "label": "Zum Bahnende ↘"
+                }
+            ],
+            "labels": [
+                {
+                    "name": "ZELTE UND LAGER",
+                    "kind": "schema",
+                    "x": 573,
+                    "y": 150
+                },
+                {
+                    "name": "AUSSICHT",
+                    "kind": "schema",
+                    "x": 224,
+                    "y": 198
+                },
+                {
+                    "name": "VORPLATZ",
+                    "kind": "schema",
+                    "x": 917,
+                    "y": 244
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Orientierung",
+                    "text": "Handelsposten links im Plan · Markt in der Mitte im Plan · Blubba-Lounge in der Mitte im Plan · Bahnhof rechts im Plan · Drei Nebengleise unten rechts im Plan · Narrenpfad unten links im Plan · Zum Bahnende ↘ unten rechts im Plan."
+                },
+                {
+                    "heading": "Maddraxikon",
+                    "text": "Mandaluz · Fassung 126112"
+                }
+            ]
+        },
+        "blubba-lounge": {
+            "group": "Mandaluz",
+            "name": "Blubba-Lounge",
+            "title": "Blubba-Lounge",
+            "category": "Mandaluz",
+            "description": "Im großen Zelt stehen Polster um die Bühne. Die Gäste rauchen aus gläsernen Wasserpfeifen. Hier trat die Schlangentänzerin Madame Sharfouz auf.",
+            "note": "Vom Zelt aus liegt der Markt im Norden.",
+            "url": "https://de.maddraxikon.com/index.php?title=Mandaluz&oldid=126112",
+            "next": "bahnhof",
+            "diagramImage": "marktplan",
+            "points": [
+                {
+                    "site": "aussicht",
+                    "x": 163,
+                    "y": 328,
+                    "labelX": 195,
+                    "labelY": 328,
+                    "width": 178,
+                    "direction": "Links im Plan",
+                    "next": "aussicht",
+                    "label": "Handelsposten"
+                },
+                {
+                    "site": "markt",
+                    "x": 547,
+                    "y": 283,
+                    "labelX": 579,
+                    "labelY": 283,
+                    "width": 96,
+                    "direction": "In der Mitte im Plan",
+                    "next": "markt",
+                    "label": "Markt"
+                },
+                {
+                    "site": "blubba-lounge",
+                    "x": 626,
+                    "y": 503,
+                    "labelX": 416,
+                    "labelY": 503,
+                    "width": 178,
+                    "direction": "In der Mitte im Plan",
+                    "next": "bahnhof"
+                },
+                {
+                    "site": "bahnhof",
+                    "x": 1008,
+                    "y": 467,
+                    "labelX": 868,
+                    "labelY": 467,
+                    "width": 108,
+                    "direction": "Rechts im Plan",
+                    "next": "bahnhof",
+                    "label": "Bahnhof"
+                },
+                {
+                    "site": "gleise",
+                    "x": 949,
+                    "y": 598,
+                    "labelX": 721,
+                    "labelY": 598,
+                    "width": 196,
+                    "direction": "Unten rechts im Plan",
+                    "next": "gleise"
+                },
+                {
+                    "site": "narrenpfad",
+                    "x": 98,
+                    "y": 555,
+                    "labelX": 130,
+                    "labelY": 555,
+                    "width": 143,
+                    "direction": "Unten links im Plan",
+                    "next": "narrenpfad"
+                },
+                {
+                    "site": "bahnende",
+                    "x": 959,
+                    "y": 709,
+                    "labelX": 738,
+                    "labelY": 709,
+                    "width": 189,
+                    "direction": "Unten rechts im Plan",
+                    "next": "bahnende",
+                    "label": "Zum Bahnende ↘"
+                }
+            ],
+            "labels": [
+                {
+                    "name": "ZELTE UND LAGER",
+                    "kind": "schema",
+                    "x": 573,
+                    "y": 150
+                },
+                {
+                    "name": "AUSSICHT",
+                    "kind": "schema",
+                    "x": 224,
+                    "y": 198
+                },
+                {
+                    "name": "VORPLATZ",
+                    "kind": "schema",
+                    "x": 917,
+                    "y": 244
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Orientierung",
+                    "text": "Handelsposten links im Plan · Markt in der Mitte im Plan · Blubba-Lounge in der Mitte im Plan · Bahnhof rechts im Plan · Drei Nebengleise unten rechts im Plan · Narrenpfad unten links im Plan · Zum Bahnende ↘ unten rechts im Plan."
+                },
+                {
+                    "heading": "Maddraxikon",
+                    "text": "Mandaluz · Fassung 126112"
+                }
+            ]
+        },
+        "bahnhof": {
+            "group": "Mandaluz",
+            "name": "Bahnhof",
+            "title": "Bahnhof Mandaluz",
+            "category": "Mandaluz",
+            "description": "Über Dallas geht es mit dem Zug bis Waashton. Auf dem Bahnhofsvorplatz landete Miki Takeo. Er holte Matt und Aruula mit dem Gleiter ab. PROTO blieb in einem Schuppen unter Aufsicht des Sheriffs.",
+            "note": "Unweit der Bahnsteige zweigt die unvollendete Strecke ab.",
+            "url": "https://de.maddraxikon.com/index.php?title=Mandaluz&oldid=126112",
+            "next": "gleise",
+            "zoom": 12,
+            "origin": [
+                195461,
+                418625
+            ],
+            "scale": 1,
+            "scaleWidth": 95,
+            "distance": "3 km",
+            "points": [
+                {
+                    "site": "mandaluz",
+                    "x": 428,
+                    "y": 382,
+                    "labelX": 302,
+                    "labelY": 382,
+                    "width": 104,
+                    "direction": "In der Mitte des Ausschnitts",
+                    "next": "stadtplan",
+                    "marker": true
+                },
+                {
+                    "site": "bahnhof",
+                    "x": 492,
+                    "y": 406,
+                    "labelX": 514,
+                    "labelY": 406,
+                    "width": 88,
+                    "direction": "In der Mitte des Ausschnitts",
+                    "next": "gleise",
+                    "marker": true,
+                    "label": "Bahnhof"
+                },
+                {
+                    "site": "bahnende",
+                    "x": 1072,
+                    "y": 579,
+                    "labelX": 945,
+                    "labelY": 579,
+                    "width": 105,
+                    "direction": "Im Südosten des Ausschnitts",
+                    "next": "bahnende",
+                    "marker": true,
+                    "label": "Bahnende"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Orientierung",
+                    "text": "Mandaluz in der Mitte des Ausschnitts · Bahnhof in der Mitte des Ausschnitts · Bahnende im Südosten des Ausschnitts."
+                },
+                {
+                    "heading": "Maddraxikon",
+                    "text": "Mandaluz · Fassung 126112"
+                }
+            ]
+        },
+        "gleise": {
+            "group": "Mandaluz",
+            "name": "Nebengleise",
+            "title": "Drei Nebengleise",
+            "category": "Bahnplan",
+            "description": "Anfangs stieg man auf ein Holzpodest aus. Inzwischen gibt es Dächer über den Bahnsteigen und drei Nebengleise. Ein zweiter Streckenast weist nach Südosten.",
+            "note": "Der Vorplatz liegt zwischen Markt und Bahnsteigen. Die Nebengleise liegen im Plan südlich davon.",
+            "url": "https://de.maddraxikon.com/index.php?title=Mandaluz&oldid=126112",
+            "next": "bahnende",
+            "diagramImage": "gleisplan",
+            "points": [
+                {
+                    "site": "stadtplan",
+                    "x": 148,
+                    "y": 177,
+                    "labelX": 180,
+                    "labelY": 177,
+                    "width": 142,
+                    "direction": "Oben links im Plan",
+                    "next": "stadtplan",
+                    "label": "Zum Markt"
+                },
+                {
+                    "site": "vorplatz",
+                    "x": 445,
+                    "y": 214,
+                    "labelX": 477,
+                    "labelY": 214,
+                    "width": 120,
+                    "direction": "Oben in der Mitte im Plan",
+                    "next": "bahnhof"
+                },
+                {
+                    "site": "bahnsteige",
+                    "x": 533,
+                    "y": 377,
+                    "labelX": 236,
+                    "labelY": 377,
+                    "width": 265,
+                    "direction": "In der Mitte im Plan",
+                    "next": "bahnhof"
+                },
+                {
+                    "site": "bahnende",
+                    "x": 922,
+                    "y": 710,
+                    "labelX": 694,
+                    "labelY": 710,
+                    "width": 196,
+                    "direction": "Unten rechts im Plan",
+                    "next": "bahnende",
+                    "label": "Nach Südosten ↘"
+                }
+            ],
+            "labels": [
+                {
+                    "name": "RICHTUNG DALLAS↗",
+                    "kind": "schema",
+                    "x": 773,
+                    "y": 101
+                },
+                {
+                    "name": "DREI NEBENGLEISE",
+                    "kind": "schema",
+                    "x": 521,
+                    "y": 602
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Orientierung",
+                    "text": "Zum Markt oben links im Plan · Vorplatz oben in der Mitte im Plan · Überdachte Bahnsteige in der Mitte im Plan · Nach Südosten ↘ unten rechts im Plan."
+                },
+                {
+                    "heading": "Maddraxikon",
+                    "text": "Mandaluz · Fassung 126112"
+                }
+            ]
+        },
+        "bahnende": {
+            "group": "Mandaluz",
+            "name": "Bahnende",
+            "title": "Die fehlende Brücke",
+            "category": "Bahnstrecke",
+            "description": "Rund zwanzig Kilometer südöstlich des Bahnhofs endet der Streckenbau vor einem Canyon. Für die Weiterfahrt fehlt die Brücke.",
+            "note": "Der Bahnhof liegt im Nordwesten.",
+            "url": "https://de.maddraxikon.com/index.php?title=Mandaluz&oldid=126112",
+            "next": "mandaluz",
+            "zoom": 12,
+            "origin": [
+                195749,
+                418790
+            ],
+            "scale": 1,
+            "scaleWidth": 95,
+            "distance": "3 km",
+            "points": [
+                {
+                    "site": "mandaluz",
+                    "x": 140,
+                    "y": 217,
+                    "labelX": 14,
+                    "labelY": 217,
+                    "width": 104,
+                    "direction": "Im Nordwesten des Ausschnitts",
+                    "next": "stadtplan",
+                    "marker": true
+                },
+                {
+                    "site": "bahnhof",
+                    "x": 204,
+                    "y": 241,
+                    "labelX": 226,
+                    "labelY": 241,
+                    "width": 88,
+                    "direction": "Im Nordwesten des Ausschnitts",
+                    "next": "gleise",
+                    "marker": true,
+                    "label": "Bahnhof"
+                },
+                {
+                    "site": "bahnende",
+                    "x": 784,
+                    "y": 414,
+                    "labelX": 806,
+                    "labelY": 414,
+                    "width": 105,
+                    "direction": "Im Osten des Ausschnitts",
+                    "next": "bahnhof",
+                    "marker": true,
+                    "label": "Bahnende"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Orientierung",
+                    "text": "Mandaluz im Nordwesten des Ausschnitts · Bahnhof im Nordwesten des Ausschnitts · Bahnende im Osten des Ausschnitts."
+                },
+                {
+                    "heading": "Maddraxikon",
+                    "text": "Mandaluz · Fassung 126112"
+                }
+            ]
+        },
+        "gila": {
+            "group": "Gila River",
+            "name": "Flussbogen",
+            "title": "Gila River",
+            "category": "Flussland",
+            "description": "In weiten Windungen durchzieht der blaugrüne Fluss den Süden. Roter Sand liegt an den steilen Ufern. Zwischen den großen Felsen schwenkt das Wasser nach Westen.",
+            "note": "Am Fluss liegen die Furt und weiter östlich das Dorf der Keli Akimel O’Odham.",
+            "url": "https://de.maddraxikon.com/index.php?title=Gila_River&oldid=126108",
+            "next": "furt",
+            "zoom": 10,
+            "origin": [
+                48052,
+                105142
+            ],
+            "scale": 1,
+            "scaleWidth": 78,
+            "distance": "10 km",
+            "points": [
+                {
+                    "site": "furt",
+                    "x": 606,
+                    "y": 448,
+                    "labelX": 526,
+                    "labelY": 448,
+                    "width": 58,
+                    "direction": "In der Mitte des Ausschnitts",
+                    "next": "furt",
+                    "marker": true
+                },
+                {
+                    "site": "dorf",
+                    "x": 642,
+                    "y": 436,
+                    "labelX": 664,
+                    "labelY": 436,
+                    "width": 128,
+                    "direction": "In der Mitte des Ausschnitts",
+                    "next": "dorf",
+                    "marker": true
+                }
+            ],
+            "labels": [
+                {
+                    "name": "Gila River",
+                    "kind": "water",
+                    "x": 819,
+                    "y": 314
+                },
+                {
+                    "name": "Heiliges Land",
+                    "kind": "range",
+                    "x": 401,
+                    "y": 274
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Orientierung",
+                    "text": "Furt in der Mitte des Ausschnitts · Dorf am Gila in der Mitte des Ausschnitts."
+                },
+                {
+                    "heading": "Maddraxikon",
+                    "text": "Gila River · Fassung 126108"
+                }
+            ]
+        },
+        "furt": {
+            "group": "Gila River",
+            "name": "Furt",
+            "title": "Im roten Canyon",
+            "category": "Gila River",
+            "description": "Im engen Canyon ist die Strömung schwächer. Als Matt, Xij und Tom hier mit ihren Trikes übersetzen wollten, versperrten ihnen Baumstämme den Weg. Sechs Krieger nahmen sie gefangen.",
+            "note": "Nach der Gefangennahme wurden die Reisenden ins Dorf gebracht.",
+            "url": "https://de.maddraxikon.com/index.php?title=Gila_River&oldid=126108",
+            "next": "dorf",
+            "year": "2548",
+            "zoom": 12,
+            "origin": [
+                194069,
+                421960
+            ],
+            "scale": 1,
+            "scaleWidth": 94,
+            "distance": "3 km",
+            "points": [
+                {
+                    "site": "furt",
+                    "x": 565,
+                    "y": 400,
+                    "labelX": 485,
+                    "labelY": 400,
+                    "width": 58,
+                    "direction": "In der Mitte des Ausschnitts",
+                    "next": "gila",
+                    "marker": true
+                },
+                {
+                    "site": "dorf",
+                    "x": 709,
+                    "y": 352,
+                    "labelX": 731,
+                    "labelY": 352,
+                    "width": 128,
+                    "direction": "In der Mitte des Ausschnitts",
+                    "next": "dorf",
+                    "marker": true
+                }
+            ],
+            "labels": [
+                {
+                    "name": "Gila River",
+                    "kind": "water",
+                    "x": 308,
+                    "y": 318
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Orientierung",
+                    "text": "Furt in der Mitte des Ausschnitts · Dorf am Gila in der Mitte des Ausschnitts."
+                },
+                {
+                    "heading": "Maddraxikon",
+                    "text": "Gila River · Fassung 126108"
+                }
+            ]
+        },
+        "dorf": {
+            "group": "Gila River",
+            "name": "Dorf am Gila",
+            "title": "Am Gila River",
+            "category": "Keli Akimel O’Odham",
+            "description": "Das Beben verschüttete die Siedlung am Hang. Etwa zwei Dutzend Menschen überlebten und bauten am Ufer provisorische Hütten. Das Ortsblatt zeigt den letzten überlieferten Stand.",
+            "note": "Der Schnitt durch den Hang zeigt die Lage der Hütten unterhalb der Felsnische.",
+            "url": "https://de.maddraxikon.com/index.php?title=Heiliges_Land_der_Keli_Akimel_O%27Odham&oldid=126110",
+            "next": "plateau",
+            "year": "2548",
+            "zoom": 12,
+            "origin": [
+                194182,
+                421901
+            ],
+            "scale": 1,
+            "scaleWidth": 94,
+            "distance": "3 km",
+            "points": [
+                {
+                    "site": "furt",
+                    "x": 452,
+                    "y": 459,
+                    "labelX": 372,
+                    "labelY": 459,
+                    "width": 58,
+                    "direction": "In der Mitte des Ausschnitts",
+                    "next": "furt",
+                    "marker": true
+                },
+                {
+                    "site": "dorf",
+                    "x": 596,
+                    "y": 411,
+                    "labelX": 618,
+                    "labelY": 411,
+                    "width": 128,
+                    "direction": "In der Mitte des Ausschnitts",
+                    "next": "felsnische",
+                    "marker": true
+                }
+            ],
+            "labels": [
+                {
+                    "name": "Felsplateau",
+                    "kind": "range",
+                    "x": 630,
+                    "y": 495
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Orientierung",
+                    "text": "Furt in der Mitte des Ausschnitts · Dorf am Gila in der Mitte des Ausschnitts."
+                },
+                {
+                    "heading": "Maddraxikon",
+                    "text": "Heiliges Land der Keli Akimel O'Odham · Fassung 126110"
+                }
+            ]
+        },
+        "plateau": {
+            "group": "Gila River",
+            "name": "Felsplateau",
+            "title": "Das helle Plateau",
+            "category": "Gila River",
+            "description": "Am Fuß des hellgrauen Plateaus sind die Folgen des Bebens zu sehen. Weiter oben liegt eine geschützte Nische. Von dort reicht der Blick über den Fluss.",
+            "note": "Das frühere Dorf lag zwischen dem Gestein und dem Flussufer.",
+            "url": "https://de.maddraxikon.com/index.php?title=Heiliges_Land_der_Keli_Akimel_O%27Odham&oldid=126110",
+            "next": "felsnische",
+            "year": "2548",
+            "zoom": 12,
+            "origin": [
+                194209,
+                421936
+            ],
+            "scale": 1,
+            "scaleWidth": 94,
+            "distance": "3 km",
+            "points": [
+                {
+                    "site": "furt",
+                    "x": 425,
+                    "y": 424,
+                    "labelX": 345,
+                    "labelY": 424,
+                    "width": 58,
+                    "direction": "In der Mitte des Ausschnitts",
+                    "next": "furt",
+                    "marker": true
+                },
+                {
+                    "site": "dorf",
+                    "x": 569,
+                    "y": 376,
+                    "labelX": 591,
+                    "labelY": 376,
+                    "width": 128,
+                    "direction": "In der Mitte des Ausschnitts",
+                    "next": "dorf",
+                    "marker": true
+                }
+            ],
+            "labels": [
+                {
+                    "name": "Felsnische",
+                    "kind": "range",
+                    "x": 566,
+                    "y": 461
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Orientierung",
+                    "text": "Furt in der Mitte des Ausschnitts · Dorf am Gila in der Mitte des Ausschnitts."
+                },
+                {
+                    "heading": "Maddraxikon",
+                    "text": "Heiliges Land der Keli Akimel O'Odham · Fassung 126110"
+                }
+            ]
+        },
+        "felsnische": {
+            "group": "Gila River",
+            "name": "Felsnische",
+            "title": "Ort der Schamanen",
+            "category": "Keli Akimel O’Odham",
+            "description": "Nur die Schamanen betreten die Nische mit den alten Wandmalereien. Keeva befragte auf ihrer Geistreise die Götter und erlaubte Matt und seinen Begleitern die Durchfahrt.",
+            "note": "Unterhalb der Nische liegen die neuen Hütten. Oberhalb davon klafft der Erdspalt.",
+            "url": "https://de.maddraxikon.com/index.php?title=Heiliges_Land_der_Keli_Akimel_O%27Odham&oldid=126110",
+            "next": "heiliges-land",
+            "year": "2548",
+            "diagramImage": "plateau-schnitt",
+            "points": [
+                {
+                    "site": "felsnische",
+                    "x": 656,
+                    "y": 263,
+                    "labelX": 486,
+                    "labelY": 263,
+                    "width": 138,
+                    "direction": "Oben in der Mitte im Plan",
+                    "next": "heiliges-land",
+                    "label": "Felsnische"
+                },
+                {
+                    "site": "beben",
+                    "x": 800,
+                    "y": 185,
+                    "labelX": 832,
+                    "labelY": 185,
+                    "width": 120,
+                    "direction": "Oben rechts im Plan",
+                    "next": "beben",
+                    "label": "Erdspalt"
+                },
+                {
+                    "site": "dorf",
+                    "x": 594,
+                    "y": 599,
+                    "labelX": 459,
+                    "labelY": 599,
+                    "width": 103,
+                    "direction": "Unten in der Mitte im Plan",
+                    "next": "dorf",
+                    "label": "Hütten"
+                },
+                {
+                    "site": "gila",
+                    "x": 255,
+                    "y": 347,
+                    "labelX": 97,
+                    "labelY": 347,
+                    "width": 126,
+                    "direction": "Links im Plan",
+                    "next": "gila"
+                },
+                {
+                    "site": "geroell",
+                    "x": 868,
+                    "y": 517,
+                    "labelX": 900,
+                    "labelY": 517,
+                    "width": 91,
+                    "direction": "Rechts im Plan",
+                    "next": "plateau"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Orientierung",
+                    "text": "Felsnische oben in der Mitte im Plan · Erdspalt oben rechts im Plan · Hütten unten in der Mitte im Plan · Gila River links im Plan · Geröll rechts im Plan."
+                },
+                {
+                    "heading": "Maddraxikon",
+                    "text": "Heiliges Land der Keli Akimel O'Odham · Fassung 126110"
+                }
+            ]
+        },
+        "heiliges-land": {
+            "group": "Gila River",
+            "name": "Heiliges Land",
+            "title": "Heiliges Land",
+            "category": "Westen",
+            "description": "Am anderen Ufer beginnt das Heilige Land der Keli Akimel O’Odham. Es reicht über den Colorado hinaus bis zu einem großen Salzsee. Reste alter Straßen geben Orientierung.",
+            "note": "Der Colorado bildet die Westgrenze des hier sichtbaren Gebiets.",
+            "url": "https://de.maddraxikon.com/index.php?title=Heiliges_Land_der_Keli_Akimel_O%27Odham&oldid=126110",
+            "next": "westufer",
+            "year": "2548",
+            "zoom": 9,
+            "origin": [
+                23727,
+                52379
+            ],
+            "scale": 1,
+            "scaleWidth": 98,
+            "distance": "25 km",
+            "points": [
+                {
+                    "site": "pueblo",
+                    "x": 278,
+                    "y": 200,
+                    "labelX": 300,
+                    "labelY": 200,
+                    "width": 186,
+                    "direction": "Im Nordwesten des Ausschnitts",
+                    "next": "pueblo",
+                    "marker": true
+                },
+                {
+                    "site": "dorf",
+                    "x": 620,
+                    "y": 410,
+                    "labelX": 642,
+                    "labelY": 410,
+                    "width": 128,
+                    "direction": "In der Mitte des Ausschnitts",
+                    "next": "dorf",
+                    "marker": true
+                }
+            ],
+            "labels": [
+                {
+                    "name": "Heiliges Land",
+                    "kind": "range",
+                    "x": 397,
+                    "y": 333
+                },
+                {
+                    "name": "Gila River",
+                    "kind": "water",
+                    "x": 486,
+                    "y": 490
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Orientierung",
+                    "text": "Pueblo der Koman im Nordwesten des Ausschnitts · Dorf am Gila in der Mitte des Ausschnitts."
+                },
+                {
+                    "heading": "Maddraxikon",
+                    "text": "Heiliges Land der Keli Akimel O'Odham · Fassung 126110"
+                }
+            ]
+        },
+        "westufer": {
+            "group": "Gila River",
+            "name": "Am Colorado",
+            "title": "Jenseits des Colorado",
+            "category": "Landesgrenze",
+            "description": "Die Überlieferung reicht weiter nach Calfoonien. Bei Borrego Springs stehen mächtige Stahlfiguren im Sand. Besonders verehren die Keli Akimel O’Odham den Seedrachen.",
+            "note": "Der Salzsee gehört bereits zu Calfoonien.",
+            "url": "https://de.maddraxikon.com/index.php?title=Heiliges_Land_der_Keli_Akimel_O%27Odham&oldid=126110",
+            "next": "dam",
+            "year": "2548",
+            "zoom": 12,
+            "origin": [
+                190003,
+                422896
+            ],
+            "scale": 1,
+            "scaleWidth": 93,
+            "distance": "3 km",
+            "points": [],
+            "labels": [
+                {
+                    "name": "Colorado River",
+                    "kind": "water",
+                    "x": 628,
+                    "y": 415
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Maddraxikon",
+                    "text": "Heiliges Land der Keli Akimel O'Odham · Fassung 126110"
+                }
+            ]
+        },
+        "dam": {
+            "group": "Dam",
+            "name": "Am Dam",
+            "title": "Dam",
+            "category": "Grenzbauwerk",
+            "description": "In einer Schlucht zwischen Arizona und Nevada steigt die gebogene Betonwand über dem schmalen Wasserlauf auf. 2517 lebten hier Ausgestoßene aus Las Vegas. Der Innenplan zeigt diese Zeit.",
+            "note": "Der frühere Hoover-Damm markiert die Grenze zwischen Arizona und Nevada.",
+            "url": "https://de.maddraxikon.com/index.php?title=Dam&oldid=126107",
+            "next": "innenplan",
+            "zoom": 12,
+            "origin": [
+                189513,
+                411290
+            ],
+            "scale": 1,
+            "scaleWidth": 97,
+            "distance": "3 km",
+            "points": [
+                {
+                    "site": "dam",
+                    "x": 577,
+                    "y": 413,
+                    "labelX": 599,
+                    "labelY": 413,
+                    "width": 52,
+                    "direction": "In der Mitte des Ausschnitts",
+                    "next": "innenplan",
+                    "marker": true
+                }
+            ],
+            "labels": [
+                {
+                    "name": "Colorado River",
+                    "kind": "water",
+                    "x": 752,
+                    "y": 627
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Orientierung",
+                    "text": "Dam in der Mitte des Ausschnitts."
+                },
+                {
+                    "heading": "Maddraxikon",
+                    "text": "Dam · Fassung 126107"
+                }
+            ]
+        },
+        "becken": {
+            "group": "Dam",
+            "name": "Restgewässer",
+            "title": "Der frühere Lake Mead",
+            "category": "Colorado",
+            "description": "Vom Stausee blieben bis 2517 nur einzelne Tümpel. Der niedrige Wasserstand im Graancan ist 2556 erneut belegt. Die hellen Flächen zeigen das ausgetrocknete Becken.",
+            "note": "Die Staumauer steht am südwestlichen Ende des Beckens.",
+            "url": "https://de.maddraxikon.com/index.php?title=Colorado_River&oldid=126106",
+            "next": "innenplan",
+            "zoom": 10,
+            "origin": [
+                47112,
+                102377
+            ],
+            "scale": 1,
+            "scaleWidth": 81,
+            "distance": "10 km",
+            "points": [
+                {
+                    "site": "dam",
+                    "x": 410,
+                    "y": 549,
+                    "labelX": 432,
+                    "labelY": 549,
+                    "width": 52,
+                    "direction": "Im Süden des Ausschnitts",
+                    "next": "dam",
+                    "marker": true
+                }
+            ],
+            "worldLabels": [
+                {
+                    "name": "Früheres Seebecken",
+                    "kind": "range",
+                    "x": 625,
+                    "y": 369
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Orientierung",
+                    "text": "Dam im Süden des Ausschnitts."
+                },
+                {
+                    "heading": "Maddraxikon",
+                    "text": "Colorado River · Fassung 126106"
+                }
+            ]
+        },
+        "fundort": {
+            "group": "Dam",
+            "name": "MX 46 · Fundort",
+            "title": "Am Lake Mead",
+            "category": "Reisevergleich",
+            "description": "Ein Heuschreckenschwarm brachte den Gleiter zum Absturz. Bewohner des Dam fanden Aruula in einem Tümpel im früheren Seebecken, nordwestlich der Staumauer.",
+            "note": "Die Staumauer liegt im Südosten. Die Grenze zu Nevada verläuft im Seebecken.",
+            "url": "https://de.maddraxikon.com/index.php?title=Viva_Las_Vegas%21&oldid=122833",
+            "next": "grenze",
+            "year": "2517",
+            "cycle": 2,
+            "zoom": 12,
+            "origin": [
+                189499,
+                411189
+            ],
+            "scale": 1,
+            "scaleWidth": 97,
+            "distance": "3 km",
+            "points": [
+                {
+                    "site": "dam",
+                    "x": 591,
+                    "y": 514,
+                    "labelX": 613,
+                    "labelY": 514,
+                    "width": 52,
+                    "direction": "In der Mitte des Ausschnitts",
+                    "next": "dam",
+                    "marker": true
+                }
+            ],
+            "worldLabels": [
+                {
+                    "name": "◆ MX 46",
+                    "kind": "track",
+                    "x": 555,
+                    "y": 392
+                },
+                {
+                    "name": "Lake Mead",
+                    "kind": "water",
+                    "x": 304,
+                    "y": 252
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Orientierung",
+                    "text": "Dam in der Mitte des Ausschnitts."
+                },
+                {
+                    "heading": "Maddraxikon",
+                    "text": "MX 46 · Viva Las Vegas! · Fassung 122833"
+                }
+            ]
+        },
+        "innenplan": {
+            "group": "Dam",
+            "name": "Innenplan 2517",
+            "title": "Im Inneren des Dam",
+            "category": "Schnitt",
+            "description": "Hinter der gebogenen Mauer verzweigen sich Betonstollen. Fackeln erhellen die Räume, in denen noch alte Maschinen stehen. Ein breiter Sims führt hoch über dem Wasser nach draußen.",
+            "note": "Der Sims liegt über der Halle des Heilens. Unterhalb der Maschinen verläuft der Wasserstollen.",
+            "url": "https://de.maddraxikon.com/index.php?title=Dam&oldid=126107",
+            "next": "halle",
+            "year": "2517",
+            "diagramImage": "dam-schnitt",
+            "points": [
+                {
+                    "site": "sims",
+                    "x": 354,
+                    "y": 288,
+                    "labelX": 243,
+                    "labelY": 288,
+                    "width": 79,
+                    "direction": "Links im Plan",
+                    "next": "dam"
+                },
+                {
+                    "site": "halle",
+                    "x": 671,
+                    "y": 387,
+                    "labelX": 703,
+                    "labelY": 387,
+                    "width": 196,
+                    "direction": "In der Mitte im Plan",
+                    "next": "halle"
+                },
+                {
+                    "site": "maschinen",
+                    "x": 831,
+                    "y": 530,
+                    "labelX": 662,
+                    "labelY": 530,
+                    "width": 137,
+                    "direction": "Rechts im Plan",
+                    "next": "halle"
+                },
+                {
+                    "site": "stollen",
+                    "x": 771,
+                    "y": 633,
+                    "labelX": 607,
+                    "labelY": 633,
+                    "width": 132,
+                    "direction": "Unten rechts im Plan",
+                    "next": "stollen",
+                    "label": "Pipe-Kart"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Orientierung",
+                    "text": "Sims links im Plan · Halle des Heilens in der Mitte im Plan · Maschinen rechts im Plan · Pipe-Kart unten rechts im Plan."
+                },
+                {
+                    "heading": "Maddraxikon",
+                    "text": "Dam · Fassung 126107"
+                }
+            ]
+        },
+        "halle": {
+            "group": "Dam",
+            "name": "Halle des Heilens",
+            "title": "Halle des Heilens",
+            "category": "Dam",
+            "description": "Als Aruula zu sich kam, lagen hier fünfzehn Verletzte auf harten Lagern. Ezekiel und die anderen kümmerten sich um Menschen, die im Großen Spiel in Las Vegas verloren hatten.",
+            "note": "Der Zugang über den Sims liegt eine Ebene höher.",
+            "url": "https://de.maddraxikon.com/index.php?title=Dam&oldid=126107",
+            "next": "stollen",
+            "year": "2517",
+            "diagramImage": "dam-schnitt",
+            "points": [
+                {
+                    "site": "sims",
+                    "x": 354,
+                    "y": 288,
+                    "labelX": 243,
+                    "labelY": 288,
+                    "width": 79,
+                    "direction": "Links im Plan",
+                    "next": "dam"
+                },
+                {
+                    "site": "halle",
+                    "x": 671,
+                    "y": 387,
+                    "labelX": 703,
+                    "labelY": 387,
+                    "width": 196,
+                    "direction": "In der Mitte im Plan",
+                    "next": "stollen"
+                },
+                {
+                    "site": "maschinen",
+                    "x": 831,
+                    "y": 530,
+                    "labelX": 662,
+                    "labelY": 530,
+                    "width": 137,
+                    "direction": "Rechts im Plan",
+                    "next": "innenplan"
+                },
+                {
+                    "site": "stollen",
+                    "x": 771,
+                    "y": 633,
+                    "labelX": 607,
+                    "labelY": 633,
+                    "width": 132,
+                    "direction": "Unten rechts im Plan",
+                    "next": "stollen",
+                    "label": "Pipe-Kart"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Orientierung",
+                    "text": "Sims links im Plan · Halle des Heilens in der Mitte im Plan · Maschinen rechts im Plan · Pipe-Kart unten rechts im Plan."
+                },
+                {
+                    "heading": "Maddraxikon",
+                    "text": "Dam · Fassung 126107"
+                }
+            ]
+        },
+        "stollen": {
+            "group": "Dam",
+            "name": "Wasserstollen",
+            "title": "Der Wasserstollen",
+            "category": "Dam",
+            "description": "Ezekiel gelangte mit einem alten Pipe-Kart heimlich nach Las Vegas. Über diesen Zugang versorgte er die Gemeinschaft. Der Verlauf außerhalb des Dam ist offen.",
+            "note": "Der Stollen verläuft unterhalb der Maschinenräume.",
+            "url": "https://de.maddraxikon.com/index.php?title=Dam&oldid=126107",
+            "next": "dam",
+            "year": "2517",
+            "diagramImage": "dam-schnitt",
+            "points": [
+                {
+                    "site": "sims",
+                    "x": 354,
+                    "y": 288,
+                    "labelX": 243,
+                    "labelY": 288,
+                    "width": 79,
+                    "direction": "Links im Plan",
+                    "next": "dam"
+                },
+                {
+                    "site": "halle",
+                    "x": 671,
+                    "y": 387,
+                    "labelX": 703,
+                    "labelY": 387,
+                    "width": 196,
+                    "direction": "In der Mitte im Plan",
+                    "next": "halle"
+                },
+                {
+                    "site": "maschinen",
+                    "x": 831,
+                    "y": 530,
+                    "labelX": 662,
+                    "labelY": 530,
+                    "width": 137,
+                    "direction": "Rechts im Plan",
+                    "next": "innenplan"
+                },
+                {
+                    "site": "stollen",
+                    "x": 771,
+                    "y": 633,
+                    "labelX": 607,
+                    "labelY": 633,
+                    "width": 132,
+                    "direction": "Unten rechts im Plan",
+                    "next": "dam",
+                    "label": "Pipe-Kart"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Orientierung",
+                    "text": "Sims links im Plan · Halle des Heilens in der Mitte im Plan · Maschinen rechts im Plan · Pipe-Kart unten rechts im Plan."
+                },
+                {
+                    "heading": "Maddraxikon",
+                    "text": "Dam · Fassung 126107"
+                }
+            ]
+        },
+        "grenze": {
+            "group": "Dam",
+            "name": "Grenzvergleich",
+            "title": "Arizona und Nevada",
+            "category": "Grenzvergleich",
+            "description": "Der Dam gehört als einzelnes Bauwerk zu Arizona. Am gegenüberliegenden Ufer liegt Nevada. Las Vegas bleibt separat.",
+            "note": "Der frühere Stausee erstreckte sich auf beiden Seiten der Grenze.",
+            "url": "https://de.maddraxikon.com/index.php?title=Dam&oldid=126107",
+            "next": "dam",
+            "year": "2517",
+            "cycle": 2,
+            "zoom": 11,
+            "origin": [
+                94422,
+                205384
+            ],
+            "scale": 1,
+            "scaleWidth": 81,
+            "distance": "5 km",
+            "points": [
+                {
+                    "site": "dam",
+                    "x": 623,
+                    "y": 468,
+                    "labelX": 645,
+                    "labelY": 468,
+                    "width": 52,
+                    "direction": "In der Mitte des Ausschnitts",
+                    "next": "dam",
+                    "marker": true
+                }
+            ],
+            "labels": [
+                {
+                    "name": "ARIZONA",
+                    "kind": "state",
+                    "x": 864,
+                    "y": 546
+                }
+            ],
+            "worldLabels": [
+                {
+                    "name": "◆ MX 46",
+                    "kind": "track",
+                    "x": 605,
+                    "y": 403
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Orientierung",
+                    "text": "Dam in der Mitte des Ausschnitts."
+                },
+                {
+                    "heading": "Maddraxikon",
+                    "text": "Dam · Fassung 126107"
+                }
+            ]
+        },
+        "barringer": {
+            "group": "Zeitfenster",
+            "name": "Barringer",
+            "title": "Barringer-Krater",
+            "category": "Erinnerung",
+            "description": "Der runde Einschlagkrater liegt östlich des früheren Flagstaff. Matt besuchte ihn als Junge mit seinen Eltern. Die Geländeform bleibt auf der Karte von 2556 sichtbar.",
+            "note": "Weiter nordwestlich liegt der Graancan.",
+            "url": "https://de.maddraxikon.com/index.php?title=Das_Pulsarium&oldid=122548",
+            "next": "peach-springs",
+            "zoom": 12,
+            "origin": [
+                200337,
+                414833
+            ],
+            "scale": 1,
+            "scaleWidth": 96,
+            "distance": "3 km",
+            "points": [
+                {
+                    "site": "barringer",
+                    "x": 575,
+                    "y": 409,
+                    "labelX": 597,
+                    "labelY": 409,
+                    "width": 192,
+                    "direction": "In der Mitte des Ausschnitts",
+                    "next": "arizona",
+                    "marker": true
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Orientierung",
+                    "text": "Barringer-Krater in der Mitte des Ausschnitts."
+                },
+                {
+                    "heading": "Maddraxikon",
+                    "text": "MX 444 · Das Pulsarium · Fassung 122548"
+                }
+            ]
+        },
+        "peach-springs": {
+            "group": "Zeitfenster",
+            "name": "Peach Springs",
+            "title": "Peach Springs",
+            "category": "Reise 1999",
+            "description": "Matt und Liz fuhren 1999 auf der Route 66 durch Arizona. Im März 2526 erlebte Matt diese Reise an Bord der CARTER IV im Traum erneut. Peach Springs gehört zu dieser früheren Landschaft.",
+            "note": "In der Nähe liegt das frühere Gebiet der Hualapai.",
+            "url": "https://de.maddraxikon.com/index.php?title=Route_66&oldid=122459",
+            "next": "hualapai",
+            "year": "1999 / 2526",
+            "zoom": 12,
+            "origin": [
+                193341,
+                413042
+            ],
+            "scale": 1,
+            "scaleWidth": 96,
+            "distance": "3 km",
+            "points": [
+                {
+                    "site": "peach-springs",
+                    "x": 574,
+                    "y": 410,
+                    "labelX": 596,
+                    "labelY": 410,
+                    "width": 151,
+                    "direction": "In der Mitte des Ausschnitts",
+                    "next": "hualapai",
+                    "marker": true
+                }
+            ],
+            "labels": [
+                {
+                    "name": "Route 66",
+                    "kind": "range",
+                    "x": 373,
+                    "y": 505
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Orientierung",
+                    "text": "Peach Springs in der Mitte des Ausschnitts."
+                },
+                {
+                    "heading": "Maddraxikon",
+                    "text": "MX 262 · Route 66 · Fassung 122459"
+                }
+            ]
+        },
+        "hualapai": {
+            "group": "Zeitfenster",
+            "name": "Hualapai",
+            "title": "Land der Hualapai",
+            "category": "Vor dem einschlag",
+            "description": "Am Grand Canyon lag das Reservat der Hualapai. Der Ausschnitt zeigt die Gegend am Südrand der Schlucht. Die früheren Grenzen sind hier ausgespart.",
+            "note": "Peach Springs liegt südlich der Schlucht.",
+            "url": "https://de.maddraxikon.com/index.php?title=Route_66&oldid=122459",
+            "next": "phoenix",
+            "year": "1999",
+            "zoom": 12,
+            "origin": [
+                193527,
+                412218
+            ],
+            "scale": 1,
+            "scaleWidth": 97,
+            "distance": "3 km",
+            "points": [],
+            "labels": [
+                {
+                    "name": "Gebiet der Hualapai",
+                    "kind": "range",
+                    "x": 545,
+                    "y": 409
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Maddraxikon",
+                    "text": "MX 262 · Route 66 · Fassung 122459"
+                }
+            ]
+        },
+        "phoenix": {
+            "group": "Zeitfenster",
+            "name": "Phoenix",
+            "title": "Phoenix",
+            "category": "Frühere hauptstadt",
+            "description": "Das historische Phoenix dient als Bezugspunkt für die Radiomeldung im Traum. Zum Zustand der Stadt im Jahr 2556 liegt kein Beleg vor.",
+            "note": "Das Kernkraftwerk Palo Verde liegt westlich von Phoenix.",
+            "url": "https://de.maddraxikon.com/index.php?title=Route_66&oldid=122459",
+            "next": "palo-verde",
+            "year": "2526",
+            "zoom": 12,
+            "origin": [
+                197276,
+                420400
+            ],
+            "scale": 1,
+            "scaleWidth": 94,
+            "distance": "3 km",
+            "points": [
+                {
+                    "site": "phoenix",
+                    "x": 573,
+                    "y": 405,
+                    "labelX": 595,
+                    "labelY": 405,
+                    "width": 88,
+                    "direction": "In der Mitte des Ausschnitts",
+                    "next": "palo-verde",
+                    "marker": true
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Orientierung",
+                    "text": "Phoenix in der Mitte des Ausschnitts."
+                },
+                {
+                    "heading": "Maddraxikon",
+                    "text": "MX 262 · Route 66 · Fassung 122459"
+                }
+            ]
+        },
+        "palo-verde": {
+            "group": "Zeitfenster",
+            "name": "Palo Verde",
+            "title": "Palo Verde",
+            "category": "Traum",
+            "description": "Im Radio täuschte Marlyn Derkar einen Anschlag auf das Kraftwerk vor. Sie wollte Matt im Traum halten. Die Nachricht beschreibt kein Ereignis der realen Zeitlinie.",
+            "note": "Die frühere Hauptstadt liegt östlich des Kraftwerks.",
+            "url": "https://de.maddraxikon.com/index.php?title=Route_66&oldid=122459",
+            "next": "hopi",
+            "year": "2526",
+            "zoom": 12,
+            "origin": [
+                194972,
+                420606
+            ],
+            "scale": 1,
+            "scaleWidth": 94,
+            "distance": "3 km",
+            "points": [
+                {
+                    "site": "palo-verde",
+                    "x": 573,
+                    "y": 406,
+                    "labelX": 595,
+                    "labelY": 406,
+                    "width": 117,
+                    "direction": "In der Mitte des Ausschnitts",
+                    "next": "phoenix",
+                    "marker": true
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Orientierung",
+                    "text": "Palo Verde in der Mitte des Ausschnitts."
+                },
+                {
+                    "heading": "Maddraxikon",
+                    "text": "MX 262 · Route 66 · Fassung 122459"
+                }
+            ]
+        },
+        "hopi": {
+            "group": "Zeitfenster",
+            "name": "Hopi",
+            "title": "Reservat der Hopi",
+            "category": "Apokalypse-2012-Welt",
+            "description": "Ein Dokumentarfilmer besuchte die Hopi im Nordosten Arizonas. Er erkundete ihre Überlieferung vom Wechsel der Welten. Die Ansicht zeigt die Gegend in der alternativen Zeitlinie.",
+            "note": "Die Begegnung gehört zur Apokalypse-2012-Welt.",
+            "url": "https://de.maddraxikon.com/index.php?title=Im_Bann_der_Loge&oldid=122700",
+            "next": "tor",
+            "year": "2011",
+            "zoom": 12,
+            "origin": [
+                201520,
+                411751
+            ],
+            "scale": 1,
+            "scaleWidth": 97,
+            "distance": "3 km",
+            "points": [],
+            "labels": [
+                {
+                    "name": "Gebiet der Hopi",
+                    "kind": "range",
+                    "x": 571,
+                    "y": 402
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Maddraxikon",
+                    "text": "JdA 10 · Im Bann der Loge · Fassung 122700"
+                }
+            ]
+        },
+        "tor": {
+            "group": "Zeitfenster",
+            "name": "Zeitloser Raum",
+            "title": "Tor im Grand Canyon",
+            "category": "Parallelwelt",
+            "description": "In der Apokalypse-2012-Welt lag in einer Felswand am Grund der Schlucht ein Tor zum zeitlosen Raum. In seiner Nähe schienen sich die Wände nach innen zu neigen. Der genaue Abschnitt ist offen.",
+            "note": "Der Ausschnitt zeigt die Schlucht ohne Ortszeichen für das Tor.",
+            "url": "https://de.maddraxikon.com/index.php?title=In_80_Welten_durch_den_Tag&oldid=122758",
+            "next": "beben",
+            "year": "2528",
+            "zoom": 12,
+            "origin": [
+                197197,
+                411023
+            ],
+            "scale": 1,
+            "scaleWidth": 97,
+            "distance": "3 km",
+            "points": [],
+            "labels": [
+                {
+                    "name": "Graancan",
+                    "kind": "range",
+                    "x": 530,
+                    "y": 366
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Maddraxikon",
+                    "text": "MX 321 · In 80 Welten durch den Tag · Fassung 122758"
+                }
+            ]
+        },
+        "beben": {
+            "group": "Zeitfenster",
+            "name": "Beben 2548",
+            "title": "Das Erdbeben",
+            "category": "Gila River",
+            "description": "Mehr als fünfhundert Menschen hatten an den Hängen des Plateaus gelebt. Ein Teil des Dorfes versank im Spalt, den Rest begrub Geröll. Die Überlebenden errichteten Hütten am Fluss.",
+            "note": "Die Felsnische war oberhalb der Hütten am Fluss zugänglich.",
+            "url": "https://de.maddraxikon.com/index.php?title=Heiliges_Land_der_Keli_Akimel_O%27Odham&oldid=126110",
+            "next": "dorf",
+            "year": "2548",
+            "zoom": 12,
+            "origin": [
+                194258,
+                421880
+            ],
+            "scale": 1,
+            "scaleWidth": 94,
+            "distance": "3 km",
+            "points": [
+                {
+                    "site": "altes-dorf",
+                    "x": 522,
+                    "y": 446,
+                    "labelX": 544,
+                    "labelY": 446,
+                    "width": 111,
+                    "direction": "In der Mitte des Ausschnitts",
+                    "next": "plateau",
+                    "marker": true
+                },
+                {
+                    "site": "furt",
+                    "x": 376,
+                    "y": 480,
+                    "labelX": 296,
+                    "labelY": 480,
+                    "width": 58,
+                    "direction": "Im Westen des Ausschnitts",
+                    "next": "furt",
+                    "marker": true
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Orientierung",
+                    "text": "Altes Dorf in der Mitte des Ausschnitts · Furt im Westen des Ausschnitts."
+                },
+                {
+                    "heading": "Maddraxikon",
+                    "text": "Heiliges Land der Keli Akimel O'Odham · Fassung 126110"
+                }
+            ]
+        }
+    },
+    "sites": {
+        "dam": {
+            "name": "Dam",
+            "kind": "facility",
+            "title": "Dam",
+            "category": "Grenzbauwerk",
+            "description": "In einer Schlucht zwischen Arizona und Nevada steigt die gebogene Betonwand über dem schmalen Wasserlauf auf. 2517 lebten hier Ausgestoßene aus Las Vegas. Der Innenplan zeigt diese Zeit.",
+            "note": "Der frühere Hoover-Damm markiert die Grenze zwischen Arizona und Nevada.",
+            "url": "https://de.maddraxikon.com/index.php?title=Dam&oldid=126107"
+        },
+        "jourlain": {
+            "name": "Jourlain",
+            "kind": "town",
+            "title": "Jourlain",
+            "category": "Dorf",
+            "description": "Die Nosfera bestellen nachts ihre Felder und arbeiten in der Mühle. Artvin, Livsoms Vater, führte bis 2556 die Taverne. Nach der Entführung suchte das Dorf monatelang nach den Kindern.",
+            "note": "Von Jourlain bis zur Serpentine sind es rund hundert Kilometer.",
+            "url": "https://de.maddraxikon.com/index.php?title=Jourlain&oldid=125095"
+        },
+        "mandaluz": {
+            "name": "Mandaluz",
+            "kind": "town",
+            "title": "Mandaluz",
+            "category": "Handelsposten",
+            "description": "Aus wenigen Baracken entstand in zwei Jahren eine Kleinstadt am Waldsaum. Hier endet die Sonoora. Sheriff Annika Stillebror sorgt für Ordnung. Die WCA aus Waashton hat hier keine Befugnisse.",
+            "note": "Östlich des Handelspostens folgen der Markt und die Bahnstation.",
+            "url": "https://de.maddraxikon.com/index.php?title=Mandaluz&oldid=126112"
+        },
+        "lageplan": {
+            "name": "Zuflucht der Kinder",
+            "kind": "facility",
+            "title": "Am Grund der Schlucht",
+            "category": "Lageplan",
+            "description": "Die Kinder aus Jourlain bleiben auch nach ihrer Rettung im Graancan. Der Bach trennt die Ruinen im Westen vom Sandplatz und den Wohnhöhlen im Osten.",
+            "note": "Der Wasserfall speist den Bach, der über das Kiesufer zum Colorado im Süden fließt.",
+            "url": "https://de.maddraxikon.com/index.php?title=Graancan&oldid=126109"
+        },
+        "pueblo": {
+            "name": "Pueblo der Koman",
+            "kind": "town",
+            "title": "Pueblo der Koman",
+            "category": "Höhlendorf",
+            "description": "In der westlichen Hügelkette wohnen sechzig Koman. Sie haben ihre Höhlen auf vier Ebenen in die rötliche Felswand gegraben. Am Fuß liegen die Wasserstelle und der Unterstand für die Dromaare.",
+            "note": "Im Schnitt sind die vier Wohnebenen und die Pfade zwischen ihnen zu sehen.",
+            "url": "https://de.maddraxikon.com/index.php?title=Pueblo_der_Koman&oldid=126113"
+        },
+        "dorf": {
+            "name": "Dorf am Gila",
+            "kind": "town",
+            "title": "Am Gila River",
+            "category": "Keli Akimel O’Odham",
+            "description": "Das Beben verschüttete die Siedlung am Hang. Etwa zwei Dutzend Menschen überlebten und bauten am Ufer provisorische Hütten. Das Ortsblatt zeigt den letzten überlieferten Stand.",
+            "note": "Der Schnitt durch den Hang zeigt die Lage der Hütten unterhalb der Felsnische.",
+            "url": "https://de.maddraxikon.com/index.php?title=Heiliges_Land_der_Keli_Akimel_O%27Odham&oldid=126110"
+        },
+        "barringer": {
+            "name": "Barringer-Krater",
+            "kind": "park",
+            "title": "Barringer-Krater",
+            "category": "Erinnerung",
+            "description": "Der runde Einschlagkrater liegt östlich des früheren Flagstaff. Matt besuchte ihn als Junge mit seinen Eltern. Die Geländeform bleibt auf der Karte von 2556 sichtbar.",
+            "note": "Weiter nordwestlich liegt der Graancan.",
+            "url": "https://de.maddraxikon.com/index.php?title=Das_Pulsarium&oldid=122548"
+        },
+        "serpentine": {
+            "name": "Serpentine",
+            "kind": "old",
+            "title": "An der Serpentine",
+            "category": "Früherer ort",
+            "description": "Der Schulbus stürzte in einer Kehre am Rand des Graancan ab und geriet in Brand. Später fanden die Suchtrupps das Wrack. Über den heutigen Zustand gibt es keine Nachricht.",
+            "note": "Jourlain liegt nordöstlich der Unfallstelle.",
+            "url": "https://de.maddraxikon.com/index.php?title=Die_in_die_Sonne_gehen&oldid=123749"
+        },
+        "oase": {
+            "name": "Kleine Oase",
+            "kind": "park",
+            "title": "Kleine Oase",
+            "category": "Graancan",
+            "description": "Krach wartete hier auf Artvin. Ein Rudel Scorpocs kam ihm zuvor. Die kleine Oase ist ein eigener Schauplatz abseits des Wasserfalls bei der Zuflucht.",
+            "note": "Im Westen liegt der Zugang zu den Wohnhöhlen.",
+            "url": "https://de.maddraxikon.com/index.php?title=Graancan&oldid=126109"
+        },
+        "felder": {
+            "name": "Felder am Felsrand",
+            "kind": "park",
+            "title": "Felder am Felsrand",
+            "category": "Graancan",
+            "description": "Hoch über dem Wasser bewirtschaften die Kinder Felder. Zu ihren Feldfrüchten gehört Weizen. Unten am Bach fangen sie Fische und jagen Rattler.",
+            "note": "Die Kinder steigen zur Arbeit vom Fluss hinauf.",
+            "url": "https://de.maddraxikon.com/index.php?title=Graancan&oldid=126109"
+        },
+        "muehle": {
+            "name": "Mühle",
+            "kind": "facility",
+            "title": "Mühle",
+            "category": "Dorf",
+            "description": "Nachts verarbeiten die Bewohner von Jourlain hier das Getreide von ihren Feldern.",
+            "note": "Von Jourlain bis zur Serpentine sind es rund hundert Kilometer.",
+            "url": "https://de.maddraxikon.com/index.php?title=Jourlain&oldid=125095"
+        },
+        "dorfplan": {
+            "name": "Die Schule",
+            "kind": "facility",
+            "title": "Die Schule",
+            "category": "Jourlain",
+            "description": "Die Bewohner verweigerten Clauzers Leuten die Gefolgschaft. In der folgenden Nacht drangen die Soldaten in die Schule ein. Sie nahmen die Kinder und den alten Wasilov mit.",
+            "note": "Die Mühle steht im Plan nordöstlich der Schule. Die Taverne liegt südöstlich, die Felder südwestlich davon.",
+            "url": "https://de.maddraxikon.com/index.php?title=Jourlain&oldid=125095"
+        },
+        "taverne": {
+            "name": "Artvins Taverne",
+            "kind": "facility",
+            "title": "Artvins Taverne",
+            "category": "Dorf",
+            "description": "Artvin, der Vater von Livsom, führte die Taverne bis 2556.",
+            "note": "Von Jourlain bis zur Serpentine sind es rund hundert Kilometer.",
+            "url": "https://de.maddraxikon.com/index.php?title=Jourlain&oldid=125095"
+        },
+        "aecker": {
+            "name": "Felder",
+            "kind": "facility",
+            "title": "Felder",
+            "category": "Dorf",
+            "description": "Die Nosfera bestellen ihre Felder in der Nacht.",
+            "note": "Von Jourlain bis zur Serpentine sind es rund hundert Kilometer.",
+            "url": "https://de.maddraxikon.com/index.php?title=Jourlain&oldid=125095"
+        },
+        "wasserfall": {
+            "name": "Wasserfall",
+            "kind": "port",
+            "title": "Wasserfall",
+            "category": "Zuflucht",
+            "description": "Das Wasser fällt in Stufen in ein Becken. Gräser und Schilf wachsen am Rand. Daneben entdeckte Matt Mauern, die er für Reste einer Ferienanlage hielt.",
+            "note": "Die Ruinen liegen südwestlich des Beckens.",
+            "url": "https://de.maddraxikon.com/index.php?title=Graancan&oldid=126109"
+        },
+        "saal": {
+            "name": "Saal des Abschieds",
+            "kind": "ruin",
+            "title": "Saal des Abschieds",
+            "category": "Ruine",
+            "description": "In einem der alten Häuser neben dem Wasserfall bahren die Kinder ihre Toten auf. Sie nennen die Ruine den Saal des Abschieds. Die Gräber liegen hinter dem Pfahl auf dem Sandplatz.",
+            "note": "Vom Haus aus liegt der Sandplatz jenseits des Bachs.",
+            "url": "https://de.maddraxikon.com/index.php?title=Graancan&oldid=126109"
+        },
+        "kiesufer": {
+            "name": "Am Kiesufer",
+            "kind": "port",
+            "title": "Am Kiesufer",
+            "category": "Zuflucht",
+            "description": "Ein heller Kiesstreifen säumt den Bach, in dem die Kinder fischen. Von hier liegen das Wasserbecken und die Ruinen bachaufwärts.",
+            "note": "Flussabwärts mündet der Bach in den Colorado.",
+            "url": "https://de.maddraxikon.com/index.php?title=Graancan&oldid=126109"
+        },
+        "wohnhoehlen": {
+            "name": "Die Wohnhöhlen",
+            "kind": "facility",
+            "title": "Die Wohnhöhlen",
+            "category": "Zuflucht",
+            "description": "Die größere Höhle dient als Versammlungsraum. Von ihrem Eingang reicht der Blick weit nach Westen. Die Gemeinschaft nutzt insgesamt zwei Höhlen.",
+            "note": "Zwischen dem Pfahl und den Höhlen liegt der östliche Teil des Sandplatzes.",
+            "url": "https://de.maddraxikon.com/index.php?title=Graancan&oldid=126109"
+        },
+        "ort-des-gebens": {
+            "name": "Ort des Gebens",
+            "kind": "facility",
+            "title": "Ort des Gebens",
+            "category": "Rückblick",
+            "description": "In der kühlsten Höhle gab Livsom Blut für erkrankte Kinder. Berka wollte so die Folgen des Sonnenfluchs mildern. Der Ort des Gebens liegt im Plan südlich der Versammlungshöhle.",
+            "note": "Der Sandplatz liegt vor der Höhle.",
+            "url": "https://de.maddraxikon.com/index.php?title=Graancan&oldid=126109"
+        },
+        "pfahl": {
+            "name": "Pfahl des Elends",
+            "kind": "facility",
+            "title": "Pfahl des Elends",
+            "category": "Rückblick",
+            "description": "Vor den Höhlen liegt der Sandplatz fast den ganzen Tag in der Sonne. Dort fanden Matt und Aruula Elkoras am Pfahl. Hinter ihm liegen die Gräber.",
+            "note": "Der Pfahl steht im Plan östlich des Bachlaufs.",
+            "url": "https://de.maddraxikon.com/index.php?title=Graancan&oldid=126109"
+        },
+        "kayluun": {
+            "name": "Kayluun",
+            "kind": "park",
+            "title": "Kayluun",
+            "category": "Oase",
+            "description": "Mehr als zwanzig Meter hohe Felsen umgeben den Rastplatz fast vollständig. Hier übernachtete Innochin mit den Jägern. Matt und Aruula fanden später die Reste ihres Feuers.",
+            "note": "Mandaluz liegt etwa vierzig Kilometer ostnordöstlich der Oase.",
+            "url": "https://de.maddraxikon.com/index.php?title=Kayluun&oldid=126111"
+        },
+        "quelle": {
+            "name": "Die Quelle",
+            "kind": "port",
+            "title": "Die Quelle",
+            "category": "Kayluun",
+            "description": "Zwischen Palmen und festem Kiesboden tritt Wasser aus einer artesischen Quelle aus. Manchmal fließt nur wenig. Frühere Besucher ließen einfache Hütten aus Palmblättern und Schilf zurück.",
+            "note": "Der Felsring öffnet sich nach Südwesten. Östlich der Quelle stehen die Hütten.",
+            "url": "https://de.maddraxikon.com/index.php?title=Kayluun&oldid=126111"
+        },
+        "huetten": {
+            "name": "Schilfhütten",
+            "kind": "park",
+            "title": "Schilfhütten",
+            "category": "Oase",
+            "description": "Frühere Besucher bauten die Hütten am Rastplatz aus Schilf und Palmblättern.",
+            "note": "Mandaluz liegt etwa vierzig Kilometer ostnordöstlich der Oase.",
+            "url": "https://de.maddraxikon.com/index.php?title=Kayluun&oldid=126111"
+        },
+        "sandgrube": {
+            "name": "In der Sandgrube",
+            "kind": "facility",
+            "title": "In der Sandgrube",
+            "category": "Spurensuche",
+            "description": "Reifenspuren führten von Kayluun nach Südwesten. Im Sturm blieb PROTO in einer Grube stecken. Matt wurde von einem Gräbber gebissen. Der Ausschnitt zeigt das Dünenfeld entlang der Suchrichtung.",
+            "note": "Die Spuren weisen von der Oase weg in die Dünen.",
+            "url": "https://de.maddraxikon.com/index.php?title=Die_Gr%C3%A4bber_von_Sonoora&oldid=122553"
+        },
+        "felsring": {
+            "name": "Felsring",
+            "kind": "park",
+            "title": "Felsring",
+            "category": "Oase",
+            "description": "Der Ring aus über zwanzig Meter hohen Felsen schirmt die Quelle bis auf eine Öffnung ab.",
+            "note": "Mandaluz liegt etwa vierzig Kilometer ostnordöstlich der Oase.",
+            "url": "https://de.maddraxikon.com/index.php?title=Kayluun&oldid=126111"
+        },
+        "felswand": {
+            "name": "Vier Etagen",
+            "kind": "facility",
+            "title": "Vier Etagen",
+            "category": "Pueblo",
+            "description": "Die Wand aus Sandstein ist rund 120 Meter hoch. Pfade im Fels und Leitern aus Holz verbinden die offenen Höhlen. Die Ebenen im Schnitt zeigen ihre Anordnung übereinander.",
+            "note": "Am Fuß der Wand liegt links die Wasserstelle, rechts der Unterstand.",
+            "url": "https://de.maddraxikon.com/index.php?title=Pueblo_der_Koman&oldid=126113"
+        },
+        "leitern": {
+            "name": "Leitern und Pfade",
+            "kind": "facility",
+            "title": "Leitern und Pfade",
+            "category": "Höhlendorf",
+            "description": "Holzleitern und Pfade verbinden die vier Etagen der Felswohnungen.",
+            "note": "Im Schnitt sind die vier Wohnebenen und die Pfade zwischen ihnen zu sehen.",
+            "url": "https://de.maddraxikon.com/index.php?title=Pueblo_der_Koman&oldid=126113"
+        },
+        "wasserstelle": {
+            "name": "Unter den Palmen",
+            "kind": "port",
+            "title": "Unter den Palmen",
+            "category": "Pueblo",
+            "description": "Eine Senke vor dem Haupteingang sammelt Wasser. Neben den Palmen finden die Dromaare Schatten. Die Koman ziehen in Tropfenfängerzelten Feldfrüchte und handeln in Mandaluz.",
+            "note": "Über dem Wasser führen Leitern zu den Wohnhöhlen hinauf.",
+            "url": "https://de.maddraxikon.com/index.php?title=Pueblo_der_Koman&oldid=126113"
+        },
+        "unterstand": {
+            "name": "Unterstand",
+            "kind": "facility",
+            "title": "Unterstand",
+            "category": "Höhlendorf",
+            "description": "Am Fuß der Felswand finden die Dromaare im Unterstand Schatten.",
+            "note": "Im Schnitt sind die vier Wohnebenen und die Pfade zwischen ihnen zu sehen.",
+            "url": "https://de.maddraxikon.com/index.php?title=Pueblo_der_Koman&oldid=126113"
+        },
+        "bahnhof": {
+            "name": "Bahnhof Mandaluz",
+            "kind": "facility",
+            "title": "Bahnhof Mandaluz",
+            "category": "Mandaluz",
+            "description": "Über Dallas geht es mit dem Zug bis Waashton. Auf dem Bahnhofsvorplatz landete Miki Takeo. Er holte Matt und Aruula mit dem Gleiter ab. PROTO blieb in einem Schuppen unter Aufsicht des Sheriffs.",
+            "note": "Unweit der Bahnsteige zweigt die unvollendete Strecke ab.",
+            "url": "https://de.maddraxikon.com/index.php?title=Mandaluz&oldid=126112"
+        },
+        "aussicht": {
+            "name": "Überwachungszentrum",
+            "kind": "facility",
+            "title": "Überwachungszentrum",
+            "category": "Mandaluz",
+            "description": "Von der erhöhten Warte aus überblickt man die Wüste. Hier melden Jäger ihre Fahrten an und leihen Peilsender mit etwa 60 km Reichweite. Der Posten bietet Zimmer, Verpflegung und eine Krankenstation.",
+            "note": "Die Warte liegt am Westrand des Ortes.",
+            "url": "https://de.maddraxikon.com/index.php?title=Mandaluz&oldid=126112"
+        },
+        "markt": {
+            "name": "Auf dem Markt",
+            "kind": "facility",
+            "title": "Auf dem Markt",
+            "category": "Mandaluz",
+            "description": "Zelte, Hütten und Lagerhallen bedecken rund einen Quadratkilometer. Zwischen Garküchen und Ställen wechseln Dromaare, Waffen und die begehrten Gaumenblasen der Gräbber den Besitzer.",
+            "note": "Östlich der Zelte beginnt der Bahnhofsvorplatz.",
+            "url": "https://de.maddraxikon.com/index.php?title=Mandaluz&oldid=126112"
+        },
+        "blubba-lounge": {
+            "name": "Blubba-Lounge",
+            "kind": "facility",
+            "title": "Blubba-Lounge",
+            "category": "Mandaluz",
+            "description": "Im großen Zelt stehen Polster um die Bühne. Die Gäste rauchen aus gläsernen Wasserpfeifen. Hier trat die Schlangentänzerin Madame Sharfouz auf.",
+            "note": "Vom Zelt aus liegt der Markt im Norden.",
+            "url": "https://de.maddraxikon.com/index.php?title=Mandaluz&oldid=126112"
+        },
+        "gleise": {
+            "name": "Drei Nebengleise",
+            "kind": "facility",
+            "title": "Drei Nebengleise",
+            "category": "Bahnplan",
+            "description": "Anfangs stieg man auf ein Holzpodest aus. Inzwischen gibt es Dächer über den Bahnsteigen und drei Nebengleise. Ein zweiter Streckenast weist nach Südosten.",
+            "note": "Der Vorplatz liegt zwischen Markt und Bahnsteigen. Die Nebengleise liegen im Plan südlich davon.",
+            "url": "https://de.maddraxikon.com/index.php?title=Mandaluz&oldid=126112"
+        },
+        "narrenpfad": {
+            "name": "Narrenpfad",
+            "kind": "facility",
+            "title": "Narrenpfad",
+            "category": "Sonoora",
+            "description": "Pfeiler weisen aus Mandaluz hinaus. Weiter draußen orientieren sich die Jäger an Lanzen mit Wimpeln. Die übliche Strecke für Unerfahrene heißt Narrenpfad.",
+            "note": "Westlich von Mandaluz liegt der Rastplatz Kayluun.",
+            "url": "https://de.maddraxikon.com/index.php?title=Sonoora-W%C3%BCste&oldid=126114"
+        },
+        "bahnende": {
+            "name": "Die fehlende Brücke",
+            "kind": "facility",
+            "title": "Die fehlende Brücke",
+            "category": "Bahnstrecke",
+            "description": "Rund zwanzig Kilometer südöstlich des Bahnhofs endet der Streckenbau vor einem Canyon. Für die Weiterfahrt fehlt die Brücke.",
+            "note": "Der Bahnhof liegt im Nordwesten.",
+            "url": "https://de.maddraxikon.com/index.php?title=Mandaluz&oldid=126112"
+        },
+        "stadtplan": {
+            "name": "Zwischen Posten und Bahn",
+            "kind": "facility",
+            "title": "Zwischen Posten und Bahn",
+            "category": "Mandaluz",
+            "description": "Zwischen dem Handelsposten im Westen und dem Bahnhof breitet sich der Markt aus. Im Ort treffen sich Händler, Jäger und Gäste aus Waashton. Südlich des Marktes steht das Zelt der Blubba-Lounge.",
+            "note": "Der Narrenpfad führt am Posten vorbei in die Wüste.",
+            "url": "https://de.maddraxikon.com/index.php?title=Mandaluz&oldid=126112"
+        },
+        "vorplatz": {
+            "name": "Vorplatz",
+            "kind": "facility",
+            "title": "Vorplatz",
+            "category": "Mandaluz",
+            "description": "Auf dem Bahnhofsvorplatz landete Miki Takeo mit dem Gleiter.",
+            "note": "Unweit der Bahnsteige zweigt die unvollendete Strecke ab.",
+            "url": "https://de.maddraxikon.com/index.php?title=Mandaluz&oldid=126112"
+        },
+        "bahnsteige": {
+            "name": "Überdachte Bahnsteige",
+            "kind": "facility",
+            "title": "Überdachte Bahnsteige",
+            "category": "Mandaluz",
+            "description": "Die überdachten Bahnsteige ersetzten das frühere Holzpodest.",
+            "note": "Unweit der Bahnsteige zweigt die unvollendete Strecke ab.",
+            "url": "https://de.maddraxikon.com/index.php?title=Mandaluz&oldid=126112"
+        },
+        "furt": {
+            "name": "Furt",
+            "kind": "facility",
+            "title": "Im roten Canyon",
+            "category": "Gila River",
+            "description": "Im engen Canyon ist die Strömung schwächer. Als Matt, Xij und Tom hier mit ihren Trikes übersetzen wollten, versperrten ihnen Baumstämme den Weg. Sechs Krieger nahmen sie gefangen.",
+            "note": "Nach der Gefangennahme wurden die Reisenden ins Dorf gebracht.",
+            "url": "https://de.maddraxikon.com/index.php?title=Gila_River&oldid=126108"
+        },
+        "felsnische": {
+            "name": "Ort der Schamanen",
+            "kind": "facility",
+            "title": "Ort der Schamanen",
+            "category": "Keli Akimel O’Odham",
+            "description": "Nur die Schamanen betreten die Nische mit den alten Wandmalereien. Keeva befragte auf ihrer Geistreise die Götter und erlaubte Matt und seinen Begleitern die Durchfahrt.",
+            "note": "Unterhalb der Nische liegen die neuen Hütten. Oberhalb davon klafft der Erdspalt.",
+            "url": "https://de.maddraxikon.com/index.php?title=Heiliges_Land_der_Keli_Akimel_O%27Odham&oldid=126110"
+        },
+        "beben": {
+            "name": "Das Erdbeben",
+            "kind": "facility",
+            "title": "Das Erdbeben",
+            "category": "Gila River",
+            "description": "Mehr als fünfhundert Menschen hatten an den Hängen des Plateaus gelebt. Ein Teil des Dorfes versank im Spalt, den Rest begrub Geröll. Die Überlebenden errichteten Hütten am Fluss.",
+            "note": "Die Felsnische war oberhalb der Hütten am Fluss zugänglich.",
+            "url": "https://de.maddraxikon.com/index.php?title=Heiliges_Land_der_Keli_Akimel_O%27Odham&oldid=126110"
+        },
+        "gila": {
+            "name": "Gila River",
+            "kind": "port",
+            "title": "Gila River",
+            "category": "Flussland",
+            "description": "In weiten Windungen durchzieht der blaugrüne Fluss den Süden. Roter Sand liegt an den steilen Ufern. Zwischen den großen Felsen schwenkt das Wasser nach Westen.",
+            "note": "Am Fluss liegen die Furt und weiter östlich das Dorf der Keli Akimel O’Odham.",
+            "url": "https://de.maddraxikon.com/index.php?title=Gila_River&oldid=126108"
+        },
+        "geroell": {
+            "name": "Geröll",
+            "kind": "facility",
+            "title": "Geröll",
+            "category": "Gila River",
+            "description": "Ein Teil des Dorfes wurde beim Erdbeben unter herabstürzendem Gestein begraben.",
+            "note": "Das frühere Dorf lag zwischen dem Gestein und dem Flussufer.",
+            "url": "https://de.maddraxikon.com/index.php?title=Heiliges_Land_der_Keli_Akimel_O%27Odham&oldid=126110"
+        },
+        "sims": {
+            "name": "Sims",
+            "kind": "facility",
+            "title": "Sims",
+            "category": "Grenzbauwerk",
+            "description": "Ein breiter Sims führt von den Stollen der Staumauer hoch über dem Wasser nach draußen.",
+            "note": "Der frühere Hoover-Damm markiert die Grenze zwischen Arizona und Nevada.",
+            "url": "https://de.maddraxikon.com/index.php?title=Dam&oldid=126107"
+        },
+        "halle": {
+            "name": "Halle des Heilens",
+            "kind": "facility",
+            "title": "Halle des Heilens",
+            "category": "Dam",
+            "description": "Als Aruula zu sich kam, lagen hier fünfzehn Verletzte auf harten Lagern. Ezekiel und die anderen kümmerten sich um Menschen, die im Großen Spiel in Las Vegas verloren hatten.",
+            "note": "Der Zugang über den Sims liegt eine Ebene höher.",
+            "url": "https://de.maddraxikon.com/index.php?title=Dam&oldid=126107"
+        },
+        "maschinen": {
+            "name": "Maschinen",
+            "kind": "facility",
+            "title": "Maschinen",
+            "category": "Schnitt",
+            "description": "Die alten Maschinen stehen hinter der Mauer in den mit Fackeln beleuchteten Räumen.",
+            "note": "Der Sims liegt über der Halle des Heilens. Unterhalb der Maschinen verläuft der Wasserstollen.",
+            "url": "https://de.maddraxikon.com/index.php?title=Dam&oldid=126107"
+        },
+        "stollen": {
+            "name": "Der Wasserstollen",
+            "kind": "facility",
+            "title": "Der Wasserstollen",
+            "category": "Dam",
+            "description": "Ezekiel gelangte mit einem alten Pipe-Kart heimlich nach Las Vegas. Über diesen Zugang versorgte er die Gemeinschaft. Der Verlauf außerhalb des Dam ist offen.",
+            "note": "Der Stollen verläuft unterhalb der Maschinenräume.",
+            "url": "https://de.maddraxikon.com/index.php?title=Dam&oldid=126107"
+        },
+        "peach-springs": {
+            "name": "Peach Springs",
+            "kind": "old",
+            "title": "Peach Springs",
+            "category": "Reise 1999",
+            "description": "Matt und Liz fuhren 1999 auf der Route 66 durch Arizona. Im März 2526 erlebte Matt diese Reise an Bord der CARTER IV im Traum erneut. Peach Springs gehört zu dieser früheren Landschaft.",
+            "note": "In der Nähe liegt das frühere Gebiet der Hualapai.",
+            "url": "https://de.maddraxikon.com/index.php?title=Route_66&oldid=122459"
+        },
+        "phoenix": {
+            "name": "Phoenix",
+            "kind": "old",
+            "title": "Phoenix",
+            "category": "Frühere hauptstadt",
+            "description": "Das historische Phoenix dient als Bezugspunkt für die Radiomeldung im Traum. Zum Zustand der Stadt im Jahr 2556 liegt kein Beleg vor.",
+            "note": "Das Kernkraftwerk Palo Verde liegt westlich von Phoenix.",
+            "url": "https://de.maddraxikon.com/index.php?title=Route_66&oldid=122459"
+        },
+        "palo-verde": {
+            "name": "Palo Verde",
+            "kind": "old",
+            "title": "Palo Verde",
+            "category": "Traum",
+            "description": "Im Radio täuschte Marlyn Derkar einen Anschlag auf das Kraftwerk vor. Sie wollte Matt im Traum halten. Die Nachricht beschreibt kein Ereignis der realen Zeitlinie.",
+            "note": "Die frühere Hauptstadt liegt östlich des Kraftwerks.",
+            "url": "https://de.maddraxikon.com/index.php?title=Route_66&oldid=122459"
+        },
+        "altes-dorf": {
+            "name": "Altes Dorf",
+            "kind": "old",
+            "title": "Altes Dorf",
+            "category": "Gila River",
+            "description": "Mehr als fünfhundert Menschen hatten an den Hängen des Plateaus gelebt. Ein Teil des Dorfes versank im Spalt, den Rest begrub Geröll. Die Überlebenden errichteten Hütten am Fluss.",
+            "note": "Die Felsnische war oberhalb der Hütten am Fluss zugänglich.",
+            "url": "https://de.maddraxikon.com/index.php?title=Heiliges_Land_der_Keli_Akimel_O%27Odham&oldid=126110"
+        },
+        "colorado": {
+            "name": "Colorado River",
+            "title": "Colorado River",
+            "category": "Graancan",
+            "description": "Der Colorado führt wenig Wasser. Zwischen Steilwänden und Felstürmen öffnen sich Seitentäler. Nahe der beiden Wohnhöhlen fällt ein Bach über mehrere Stufen in ein Becken.",
+            "note": "Die Zuflucht liegt am Nordufer des Colorado.",
+            "url": "https://de.maddraxikon.com/index.php?title=Colorado_River&oldid=126106",
+            "kind": "port"
+        }
+    }
+}

@@ -11,6 +11,7 @@ import southCarolina from '../../resources/maps/maddraxiversum/south-carolina.js
 import texx from '../../resources/maps/maddraxiversum/texx.json';
 import texxPlans from '../../resources/views/maddraxiversum/texx-plans.blade.php?raw';
 import newMexico from '../../resources/maps/maddraxiversum/new-mexico.json';
+import arizona from '../../resources/maps/maddraxiversum/arizona.json';
 import oklahoma from '../../resources/maps/maddraxiversum/oklahoma.json';
 import arkansas from '../../resources/maps/maddraxiversum/arkansas.json';
 import arkansasPlans from '../../resources/views/maddraxiversum/arkansas-plans.blade.php?raw';
@@ -862,7 +863,7 @@ function openCityPlan(name = 'Waashton', admin = true, fog = true) {
     const dialog = find('[data-city-plan]');
     const atlas = places.find(p => p.name === name).planAtlas ?? 'waashton';
     dialog.dataset.atlas = atlas;
-    const catalogue = { maryland, waashton, floydaa, virginia, tennessee, 'north-carolina': northCarolina, 'south-carolina': southCarolina, georgia, texx, arkansas, 'new-mexico': newMexico, oklahoma }[atlas];
+    const catalogue = { maryland, waashton, floydaa, virginia, tennessee, 'north-carolina': northCarolina, 'south-carolina': southCarolina, georgia, texx, arkansas, 'new-mexico': newMexico, oklahoma, arizona }[atlas];
     if (atlas === 'arkansas') dialog.querySelector('[data-plan-lines]').insertAdjacentHTML('beforebegin', arkansasPlans);
     if (atlas === 'texx') dialog.querySelector('[data-plan-lines]').insertAdjacentHTML('beforebegin', texxPlans);
     if (atlas === 'georgia') dialog.querySelector('[data-plan-lines]').insertAdjacentHTML('beforebegin', georgiaPlans);
@@ -928,6 +929,41 @@ function openCityPlan(name = 'Waashton', admin = true, fog = true) {
     expect(dialog.showModal).toHaveBeenCalledOnce();
     return dialog;
 }
+
+it('connects the Graancan map to the refuge and restores its scale on the way back', () => {
+    const dialog = openCityPlan('Zuflucht der Kinder', false);
+    const select = selector => dialog.querySelector(selector);
+    expect(select('[data-plan-scale]').hidden).toBe(true);
+    expect(select('[data-plan-zoom]').textContent).toContain('Schema');
+    expect(select('[data-site="wasserfall"]').getAttribute('aria-description')).toBe('Oben in der Mitte im Plan');
+    select('[data-site="wasserfall"]').click();
+    expect(select('[data-plan-title]').textContent).toBe('Wasserfall');
+    select('[data-plan-next]').click();
+    expect(select('.city-plan-map img').getAttribute('src')).toBe('/karte/ittalya/arizona/wasserfall?review=token');
+    select('[data-site="colorado"]').click();
+    select('[data-plan-next]').click();
+    expect(select('[data-plan-scale]').hidden).toBe(false);
+    expect(select('[data-plan-scale]').textContent).toBe('3 km');
+    expect(select('[data-plan-zoom]').textContent).toContain('Z12');
+});
+
+it('keeps the Lake Mead comparison tied to the fog and the interior at 2517', () => {
+    const dialog = openCityPlan('Dam');
+    const select = selector => dialog.querySelector(selector);
+    select('[data-plan-sections] [data-section="fundort"]').click();
+    expect(select('.plan-world').textContent).toContain('MX 46');
+    expect(dialog.classList.contains('city-plan-fog')).toBe(true);
+    select('[data-plan-fog]').click();
+    expect(dialog.classList.contains('city-plan-fog')).toBe(false);
+    expect(select('.city-plan-map img').getAttribute('src')).toBe('/karte/welt/arizona/fundort');
+    select('[data-plan-sections] [data-section="innenplan"]').click();
+    expect(select('[data-plan-year]').textContent).toBe('2517');
+    select('[data-site="halle"]').click();
+    expect(select('[data-plan-title]').textContent).toBe('Halle des Heilens');
+    select('[data-plan-fog]').click();
+    expect(dialog.classList.contains('city-plan-fog')).toBe(true);
+    expect(select('[data-site="halle"]').getAttribute('aria-pressed')).toBe('true');
+});
 
 it('keeps the Oklahoma City station tied to its real position and separates the 2528 workshop', () => {
     const dialog = openCityPlan('Oklahoma City', false);

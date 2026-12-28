@@ -93,6 +93,10 @@ Der [Abschnitt durch Oklahoma](maddraxiversum-oklahoma.md#ritt-aus-mx-42) ersetz
 
 Die [Etappen in New Mexico](maddraxiversum-new-mexico.md#der-flug-zum-iskatán) führen von Amarillo zum Nachtlager, zu Fuß durch den Felsspalt zum Quadranten und wieder zurück zum Gleiter. In MX 45 folgt der geschätzte Flug dem Vulkanland nach Süden. Das Romanzeichen liegt bei Sipapu am Iskatán, der Landeplatz in der Schlucht daneben. MX 46 startet am selben Landeplatz. Erst mit Texx und New Mexico ist die gesamte Anreise zum Nachtlager sichtbar. Der Zyklus Meeraka bleibt separat freischaltbar.
 
+## MX 46 am Lake Mead
+
+Der [Absturz im Grenzgebiet](maddraxiversum-arizona.md#mx-46-am-dam) bleibt bei 36,05° N und 114,75° W im früheren Seebecken auf der Nevada-Seite. Beide getrennten Abschnitte beginnen am gemeinsamen Endpunkt des Flugs. Matt gelangt nach Las Vegas. Bewohner des Dam finden Aruula in einem Tümpel und bringen sie zur Halle des Heilens. Ihr Weg endet am selben Punkt wie der Dam auf der Karte. Das Transportmittel bleibt unbekannt. Die Freischaltung von Arizona öffnet das Bauwerk. Der Zyklus Meeraka und die Nachbarstaaten bleiben separat.
+
 ## Expedition und Kratersee
 
 Grundlage für die 50 Romane und 41 Etappen sind die korrigierten Pläne `docs/plans/reiserouten/3-Expedition.md` und `docs/plans/reiserouten/4-Kratersee.md`. Der [Figma-Entwurf](https://www.figma.com/design/6Tau95fWdKDKxEzYjIWRUk/Maddraxiversum?node-id=271-230) und das [Prüfblatt](https://www.figma.com/design/6Tau95fWdKDKxEzYjIWRUk/Maddraxiversum?node-id=272-205) zeigen die Umsetzung am Kratersee.

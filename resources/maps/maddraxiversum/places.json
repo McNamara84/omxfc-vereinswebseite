@@ -6805,5 +6805,367 @@
             "Santa Fe Depot",
             "Bahnhof Oklahoma City"
         ]
+    },
+    {
+        "name": "Dam",
+        "region": "arizona",
+        "type": "site",
+        "lat": 36.015996,
+        "lon": -114.737797,
+        "minZoom": 7,
+        "side": "right",
+        "width": 65,
+        "category": "Grenzbauwerk",
+        "heading": "Dam",
+        "description": "In einer Schlucht zwischen Arizona und Nevada steigt die gebogene Betonwand über dem schmalen Wasserlauf auf. 2517 lebten hier Ausgestoßene aus Las Vegas. Der Innenplan zeigt diese Zeit.",
+        "note": "Der frühere Hoover-Damm markiert die Grenze zwischen Arizona und Nevada.",
+        "source": "MX 46",
+        "url": "https://de.maddraxikon.com/index.php?title=Dam&oldid=126107",
+        "cityPlan": "dam",
+        "planAtlas": "arizona",
+        "planTitle": "Zum Dam und seinen Stollen",
+        "searchNames": [
+            "Hoover-Damm",
+            "Hoover Dam"
+        ],
+        "labelAnchors": {
+            "7": [
+                [
+                    -24,
+                    -12
+                ],
+                [
+                    -24,
+                    -28
+                ],
+                [
+                    -36,
+                    -40
+                ]
+            ],
+            "8": [
+                [
+                    -24,
+                    -12
+                ],
+                [
+                    -24,
+                    -28
+                ],
+                [
+                    -36,
+                    -40
+                ]
+            ],
+            "9": [
+                [
+                    -24,
+                    -12
+                ],
+                [
+                    -24,
+                    -28
+                ],
+                [
+                    -36,
+                    -40
+                ]
+            ],
+            "10": [
+                [
+                    -24,
+                    -12
+                ],
+                [
+                    -24,
+                    -28
+                ],
+                [
+                    -36,
+                    -40
+                ]
+            ],
+            "11": [
+                [
+                    -24,
+                    -12
+                ],
+                [
+                    -24,
+                    -28
+                ],
+                [
+                    -36,
+                    -40
+                ]
+            ],
+            "12": [
+                [
+                    -24,
+                    -12
+                ],
+                [
+                    -24,
+                    -28
+                ],
+                [
+                    -36,
+                    -40
+                ]
+            ]
+        }
+    },
+    {
+        "name": "Jourlain",
+        "region": "arizona",
+        "type": "city",
+        "lat": 36.756,
+        "lon": -111.183,
+        "minZoom": 7,
+        "side": "left",
+        "width": 88,
+        "category": "Dorf",
+        "heading": "Jourlain",
+        "description": "Die Nosfera bestellen nachts ihre Felder und arbeiten in der Mühle. Artvin, Livsoms Vater, führte bis 2556 die Taverne. Nach der Entführung suchte das Dorf monatelang nach den Kindern.",
+        "note": "Von Jourlain bis zur Serpentine sind es rund hundert Kilometer.",
+        "source": "MX 692",
+        "url": "https://de.maddraxikon.com/index.php?title=Jourlain&oldid=125095",
+        "cityPlan": "dorfplan",
+        "planAtlas": "arizona",
+        "planTitle": "Zum Dorfplan von Jourlain"
+    },
+    {
+        "name": "Mandaluz",
+        "region": "arizona",
+        "type": "city",
+        "lat": 33.962,
+        "lon": -112.747,
+        "minZoom": 7,
+        "side": "right",
+        "width": 111,
+        "category": "Handelsposten",
+        "heading": "Mandaluz",
+        "description": "Aus wenigen Baracken entstand in zwei Jahren eine Kleinstadt am Waldsaum. Hier endet die Sonoora. Sheriff Annika Stillebror sorgt für Ordnung. Die WCA aus Waashton hat hier keine Befugnisse.",
+        "note": "Östlich des Handelspostens folgen der Markt und die Bahnstation.",
+        "source": "MX 682, 683",
+        "url": "https://de.maddraxikon.com/index.php?title=Mandaluz&oldid=126112",
+        "cityPlan": "stadtplan",
+        "planAtlas": "arizona",
+        "planTitle": "Zum Stadtplan von Mandaluz",
+        "labelAnchors": {
+            "12": [
+                [
+                    135,
+                    14
+                ]
+            ]
+        }
+    },
+    {
+        "name": "Zuflucht der Kinder",
+        "region": "arizona",
+        "type": "site",
+        "lat": 36.048266,
+        "lon": -111.923904,
+        "minZoom": 7,
+        "side": "right",
+        "width": 211,
+        "category": "Wohnhöhlen",
+        "heading": "Zuflucht der Kinder",
+        "description": "Am Bach liegen die Ruinen einer früheren Anlage. Oberhalb des Kiesufers öffnen sich die beiden Höhlen. In der größeren essen die Kinder zusammen und schauen weit nach Westen.",
+        "note": "Die Kinder aus Jourlain bleiben auch nach ihrer Rettung im Graancan.",
+        "source": "MX 692",
+        "url": "https://de.maddraxikon.com/index.php?title=Graancan&oldid=126109",
+        "cityPlan": "lageplan",
+        "planAtlas": "arizona",
+        "planTitle": "Zum Lageplan der Zuflucht"
+    },
+    {
+        "name": "Pueblo der Koman",
+        "region": "arizona",
+        "type": "city",
+        "lat": 33.499033,
+        "lon": -114.067268,
+        "minZoom": 7,
+        "side": "right",
+        "width": 193,
+        "category": "Höhlendorf",
+        "heading": "Pueblo der Koman",
+        "description": "In der westlichen Hügelkette wohnen sechzig Koman. Sie haben ihre Höhlen auf vier Ebenen in die rötliche Felswand gegraben. Am Fuß liegen die Wasserstelle und der Unterstand für die Dromaare.",
+        "note": "Im Schnitt sind die vier Wohnebenen und die Pfade zwischen ihnen zu sehen.",
+        "source": "MX 682",
+        "url": "https://de.maddraxikon.com/index.php?title=Pueblo_der_Koman&oldid=126113",
+        "cityPlan": "felswand",
+        "planAtlas": "arizona",
+        "planTitle": "Zu den vier Wohnebenen",
+        "labelAnchors": {
+            "7": [
+                [
+                    -24,
+                    -5
+                ]
+            ]
+        }
+    },
+    {
+        "name": "Dorf am Gila",
+        "region": "arizona",
+        "type": "city",
+        "lat": 33.015573,
+        "lon": -113.128281,
+        "minZoom": 7,
+        "side": "right",
+        "width": 144,
+        "category": "Keli Akimel O’Odham · 2548",
+        "heading": "Am Gila River",
+        "description": "Das Beben verschüttete die Siedlung am Hang. Etwa zwei Dutzend Menschen überlebten und bauten am Ufer provisorische Hütten. Das Ortsblatt zeigt den letzten überlieferten Stand.",
+        "note": "Der Schnitt durch den Hang zeigt die Lage der Hütten unterhalb der Felsnische.",
+        "source": "MX 474",
+        "url": "https://de.maddraxikon.com/index.php?title=Heiliges_Land_der_Keli_Akimel_O%27Odham&oldid=126110",
+        "cityPlan": "dorf",
+        "planAtlas": "arizona",
+        "planTitle": "Zum Gila River",
+        "aliases": [
+            "Dorf der Keli Akimel O’Odham"
+        ]
+    },
+    {
+        "name": "Barringer-Krater",
+        "region": "arizona",
+        "type": "site",
+        "lat": 35.0272,
+        "lon": -111.0225,
+        "minZoom": 8,
+        "side": "right",
+        "width": 175,
+        "category": "Einschlagkrater",
+        "heading": "Barringer-Krater",
+        "description": "Der runde Einschlagkrater liegt östlich des früheren Flagstaff. Matt besuchte ihn als Junge mit seinen Eltern. Die Geländeform bleibt auf der Karte von 2556 sichtbar.",
+        "note": "Weiter nordwestlich liegt der Graancan.",
+        "source": "MX 444",
+        "url": "https://de.maddraxikon.com/index.php?title=Das_Pulsarium&oldid=122548",
+        "cityPlan": "barringer",
+        "planAtlas": "arizona",
+        "planTitle": "Zum Barringer-Krater"
+    },
+    {
+        "name": "Serpentine",
+        "region": "arizona",
+        "type": "history",
+        "lat": 36.037,
+        "lon": -111.855,
+        "minZoom": 10,
+        "side": "right",
+        "width": 123,
+        "category": "Früherer Ort · 2554",
+        "heading": "An der Serpentine",
+        "description": "Der Schulbus stürzte in einer Kehre am Rand des Graancan ab und geriet in Brand. Später fanden die Suchtrupps das Wrack. Über den heutigen Zustand gibt es keine Nachricht.",
+        "note": "Jourlain liegt nordöstlich der Unfallstelle.",
+        "source": "MX 692",
+        "url": "https://de.maddraxikon.com/index.php?title=Die_in_die_Sonne_gehen&oldid=123749",
+        "cityPlan": "serpentine",
+        "planAtlas": "arizona",
+        "planTitle": "Zur Unfallstelle",
+        "aliases": [
+            "Unfallstelle am Graancan"
+        ]
+    },
+    {
+        "name": "Kayluun",
+        "region": "arizona",
+        "type": "site",
+        "lat": 33.887802,
+        "lon": -113.171883,
+        "minZoom": 10,
+        "side": "left",
+        "width": 95,
+        "category": "Oase",
+        "heading": "Kayluun",
+        "description": "Mehr als zwanzig Meter hohe Felsen umgeben den Rastplatz fast vollständig. Hier übernachtete Innochin mit den Jägern. Matt und Aruula fanden später die Reste ihres Feuers.",
+        "note": "Mandaluz liegt etwa vierzig Kilometer ostnordöstlich der Oase.",
+        "source": "MX 682",
+        "url": "https://de.maddraxikon.com/index.php?title=Kayluun&oldid=126111",
+        "cityPlan": "quelle",
+        "planAtlas": "arizona",
+        "planTitle": "Zur Quelle von Kayluun"
+    },
+    {
+        "name": "Furt am Gila",
+        "region": "arizona",
+        "type": "site",
+        "lat": 33.00171,
+        "lon": -113.17778,
+        "minZoom": 10,
+        "side": "left",
+        "width": 138,
+        "category": "Flussübergang · 2548",
+        "heading": "Furt am Gila River",
+        "description": "Im engen Canyon ist die Strömung schwächer. Als Matt, Xij und Tom hier mit ihren Trikes übersetzen wollten, versperrten ihnen Baumstämme den Weg. Sechs Krieger nahmen sie gefangen.",
+        "note": "Nach der Gefangennahme wurden die Reisenden ins Dorf gebracht.",
+        "source": "MX 474",
+        "url": "https://de.maddraxikon.com/index.php?title=Gila_River&oldid=126108",
+        "cityPlan": "furt",
+        "planAtlas": "arizona",
+        "planTitle": "Zur Furt"
+    },
+    {
+        "name": "Kleine Oase",
+        "region": "arizona",
+        "type": "site",
+        "lat": 36.088228,
+        "lon": -111.84906,
+        "minZoom": 11,
+        "side": "right",
+        "width": 133,
+        "category": "Oase",
+        "heading": "Kleine Oase",
+        "description": "Krach wartete hier auf Artvin. Ein Rudel Scorpocs kam ihm zuvor. Die kleine Oase ist ein eigener Schauplatz abseits des Wasserfalls bei der Zuflucht.",
+        "note": "Im Westen liegt der Zugang zu den Wohnhöhlen.",
+        "source": "MX 692",
+        "url": "https://de.maddraxikon.com/index.php?title=Graancan&oldid=126109",
+        "cityPlan": "oase",
+        "planAtlas": "arizona",
+        "planTitle": "Zur kleinen Oase"
+    },
+    {
+        "name": "Felder am Rand",
+        "region": "arizona",
+        "type": "site",
+        "lat": 36.0119,
+        "lon": -111.909,
+        "minZoom": 12,
+        "side": "left",
+        "width": 171,
+        "category": "Ackerland",
+        "heading": "Felder am Felsrand",
+        "description": "Hoch über dem Wasser bewirtschaften die Kinder Felder. Zu ihren Feldfrüchten gehört Weizen. Unten am Bach fangen sie Fische und jagen Rattler.",
+        "note": "Die Kinder steigen zur Arbeit vom Fluss hinauf.",
+        "source": "MX 692",
+        "url": "https://de.maddraxikon.com/index.php?title=Graancan&oldid=126109",
+        "cityPlan": "felder",
+        "planAtlas": "arizona",
+        "planTitle": "Zu den Feldern"
+    },
+    {
+        "name": "Bahnhof Mandaluz",
+        "region": "arizona",
+        "type": "site",
+        "lat": 33.955,
+        "lon": -112.725,
+        "minZoom": 12,
+        "side": "right",
+        "width": 204,
+        "category": "Bahnhof",
+        "heading": "Bahnhof Mandaluz",
+        "description": "Über Dallas geht es mit dem Zug bis Waashton. Auf dem Bahnhofsvorplatz landete Miki Takeo. Er holte Matt und Aruula mit dem Gleiter ab. PROTO blieb in einem Schuppen unter Aufsicht des Sheriffs.",
+        "note": "Unweit der Bahnsteige zweigt die unvollendete Strecke ab.",
+        "source": "MX 682",
+        "url": "https://de.maddraxikon.com/index.php?title=Mandaluz&oldid=126112",
+        "cityPlan": "gleise",
+        "planAtlas": "arizona",
+        "planTitle": "Zum Gleisplan",
+        "aliases": [
+            "Bahnhof von Mandaluz"
+        ]
     }
 ]

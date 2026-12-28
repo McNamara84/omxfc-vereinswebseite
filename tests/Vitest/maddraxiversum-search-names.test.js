@@ -14,7 +14,8 @@ it('keeps present-day place names apart from the aliases that reveal wiki cities
     expect(place('Westufer').aliases).toEqual(['Westufer des Miispii']);
     expect(place('Tal der Nebel').searchNames).toEqual(['Canton Lake']);
     expect(place('Bahnhof').searchNames).toEqual(['Santa Fe Depot', 'Bahnhof Oklahoma City']);
-    expect(places.filter(item => item.searchNames)).toHaveLength(76);
+    expect(place('Dam').searchNames).toEqual(['Hoover-Damm', 'Hoover Dam']);
+    expect(places.filter(item => item.searchNames)).toHaveLength(77);
     for (const { name, aliases = [], searchNames: today = [] } of places) {
         expect(today.filter(value => [name, ...aliases].includes(value))).toEqual([]);
     }
@@ -22,7 +23,9 @@ it('keeps present-day place names apart from the aliases that reveal wiki cities
 
 it('lists present-day names only for free-standing map names', () => {
     expect(Object.keys(searchNames).filter(name => !free.some(label => label.name === name))).toEqual([]);
-    expect(Object.keys(searchNames)).toHaveLength(87);
+    expect(searchNames.Graancan).toEqual(['Grand Canyon']);
+    expect(searchNames['Sonoora-Wüste']).toEqual(['Sonora-Wüste']);
+    expect(Object.keys(searchNames)).toHaveLength(89);
     expect(searchNames['Greet Playns']).toEqual(['Great Plains']);
     expect(searchNames).toMatchObject({ Eisgebirge: ['Alpen'], 'Midaa-See': ['Indischer Ozean'], Midmeer: ['Mittelmeer'] });
 });
