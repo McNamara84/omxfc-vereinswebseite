@@ -179,6 +179,70 @@ test('the MX 20 slave caravan stays on land past the coastal cave all the way to
         ->and($sea->contains($lat + 0.002, $lon))->toBeTrue();
 });
 
+test('MX 32 and 33 reach the shelf by water through the mouth of Chesapeake Bay', function (): void {
+    $url = route('maddraxiversum.journeys', 'ittalya');
+    $this->actingAs($this->unlockedMapMember([], [2]));
+    $open = $this->getJson($url)->assertOk()->assertDontSee('Waashton')->json();
+    $books = array_column($open['books'], null, 'number');
+    $dive = collect($open['legs'])->sole('title', 'Unter Wasser zur KIEW');
+    $path = $dive['path'];
+    $drytor = array_search($books[33]['point'], $path, true);
+
+    expect($dive['mode'])->toBe('sub')
+        ->and($path[0])->toBe($books[32]['point'])
+        ->and($drytor)->toBeInt()->toBeGreaterThan(1)->toBeLessThan(count($path) - 2)
+        ->and(array_last($path))->toBe([39, -72.9])
+        ->and((new MaddraxiversumFog)->visiblePaths($path))->toBe([$path]);
+
+    $this->actingAs($this->unlockedMapMember(['district-of-columbia'], [2]));
+    $legs = collect($this->getJson($url)->assertOk()->json('legs'));
+    $out = $legs->sole('title', 'Man’tan');
+    $back = $legs->sole('title', 'Zurück in Waashton');
+    expect($out['mode'])->toBe('sub')
+        ->and(array_last($out['path']))->toBe($path[0])
+        ->and($back['mode'])->toBe('mixed')
+        ->and($back['path'][0])->toBe(array_last($path));
+
+    foreach ([$out, $back] as $leg) {
+        // Der direkte Weg würde die Halbinsel zwischen Bucht und Alanta-See schneiden.
+        expect(array_any($leg['path'], fn ($p) => $p[0] < 37.1 && $p[1] > -76.2 && $p[1] < -75.5))->toBeTrue();
+    }
+});
+
+test('both 3-MAT journeys stay inland and meet the hike to the raft in Floydaa', function (): void {
+    $states = ['district-of-columbia', 'virginia', 'north-carolina', 'south-carolina', 'georgia', 'floydaa'];
+    $this->actingAs($this->unlockedMapMember($states, [2]));
+    $data = $this->getJson(route('maddraxiversum.journeys', 'ittalya'))->assertOk()->json();
+    $books = array_column($data['books'], null, 'number');
+    $legs = collect($data['legs']);
+    $out = $legs->sole('place', 'Waashton → Floydaa')['path'];
+    $back = $legs->sole('place', 'Floydaa → Waashton')['path'];
+    $walk = $legs->sole('title', 'Durch den Sumpf')['path'];
+    $raft = $legs->sole('title', 'Mit dem Floß zur Insel')['path'];
+    $sea = new MaddraxiversumFog;
+
+    expect($out[0])->toBe($books[30]['point'])
+        ->and(array_last($out))->toBe($walk[0])
+        ->and($back[0])->toBe($walk[0])
+        ->and($back)->toContain([38.89224, -77.0594])
+        ->and(array_last($back))->toBe($books[37]['point'])
+        ->and(array_last($walk))->toBe($raft[0])
+        ->and($sea->visiblePaths($raft))->toBe([$raft]);
+
+    // Auch zwischen den Stützpunkten sind nur kurze Gewässerquerungen plausibel.
+    foreach ([$out, $back, $walk] as $path) {
+        foreach ($sea->visiblePaths($path) as $crossing) {
+            $km = 0;
+            for ($i = 1; $i < count($crossing); $i++) {
+                [$lat, $lon] = $crossing[$i - 1];
+                [$nextLat, $nextLon] = $crossing[$i];
+                $km += 111.32 * hypot($nextLat - $lat, ($nextLon - $lon) * cos(deg2rad($lat)));
+            }
+            $this->assertLessThan(0.5, $km, json_encode($crossing, JSON_THROW_ON_ERROR));
+        }
+    }
+});
+
 test('changing a journey or a fog polygon invalidates the filtered journeys and suppresses partial reports', function (): void {
     $this->actingAs($this->actingMember('Ehrenmitglied'));
     $url = route('maddraxiversum.journeys', 'ittalya');

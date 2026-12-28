@@ -74,6 +74,11 @@ test('Texx keeps its cities on land, the bay open and its neighbours separate', 
     }
     expect($texx->contains(35.15, -103.25))->toBeFalse()
         ->and($texx->contains(31.67, -106.46))->toBeFalse();
+
+    // Ein Querschnitt durch die ehemalige diagonale Lücke der projizierten Pazifa-Grenze.
+    $mexico = [[29.3, -105.77], [29.3, -105.22]];
+    expect($sea->visiblePaths($mexico))->toBe([])
+        ->and($texx->visiblePaths($mexico))->toBe([]);
 });
 
 test('Texx labels and their modern names follow fog and search permissions', function (): void {

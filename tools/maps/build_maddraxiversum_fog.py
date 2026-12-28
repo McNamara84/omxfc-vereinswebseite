@@ -371,7 +371,7 @@ def main():
     for lon, lat, dx, dy in [
         (2.65, 60.84, .25, .085), (7.884, 54.182, .028, .02), (1.47, 51.466, .022, .011),
         (-47.77, -.032, .01, .01),
-        # Thul’Izela, MX 28. The frozen delta and glacier toe extend into the old sea polygon.
+        # Thul’Izela, MX 28. The delta and former glacier bed extend into the old sea polygon.
         (-22.194, 64.013, .031, .0096), (-22.143, 64.013, .021, .009),
     ]:
         pins.append(scale(Point(lon, lat).buffer(1), dx, dy))
