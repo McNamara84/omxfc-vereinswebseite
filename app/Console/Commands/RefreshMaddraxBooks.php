@@ -5,11 +5,14 @@ namespace App\Console\Commands;
 use App\Enums\BookType;
 use App\Exceptions\MaddraxikonCrawlException;
 use App\Services\Maddraxikon\MaddraxikonCandidateStore;
+use App\Services\Maddraxikon\MaddraxikonCrawlDeadline;
 use App\Services\Maddraxikon\MaddraxikonCrawler;
 use App\Services\Maddraxikon\MaddraxikonRefreshCoordinator;
+use App\Services\Maddraxikon\MaddraxikonRefreshFailureNotifier;
 use App\Services\Maddraxikon\MaddraxikonRefreshLock;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Str;
 
 class RefreshMaddraxBooks extends Command
 {
@@ -27,8 +30,9 @@ class RefreshMaddraxBooks extends Command
         MaddraxikonCandidateStore $candidates,
         MaddraxikonRefreshCoordinator $coordinator,
         MaddraxikonRefreshLock $refreshLock,
+        MaddraxikonRefreshFailureNotifier $failureNotifier,
     ): int {
-        set_time_limit($refreshLock->runtimeLimitSeconds());
+        set_time_limit($refreshLock->executionTimeLimitSeconds());
 
         $promoteRequested = $this->input->hasParameterOption('--promote');
         $promote = $this->option('promote');
@@ -61,52 +65,106 @@ class RefreshMaddraxBooks extends Command
             }
 
             $types = $this->selectedTypes((string) $this->option('series'));
-            $bars = [];
-            $datasets = $crawler->crawl(
-                $types,
-                function (BookType $type, int $total) use (&$bars): void {
-                    $this->info("Crawle {$type->label()} ({$total} Artikel) …");
-                    $bars[$type->key()] = $this->output->createProgressBar($total);
-                    $bars[$type->key()]->start();
-                },
-                function (BookType $type) use (&$bars): void {
-                    $bars[$type->key()]?->advance();
-                },
-            );
+            $deadline = MaddraxikonCrawlDeadline::afterSeconds($refreshLock->runtimeLimitSeconds());
+            $failures = [];
+            $updated = [];
 
-            foreach ($bars as $bar) {
-                $bar->finish();
-                $this->newLine();
+            // Jede Serie wird für sich freigegeben, damit ein Fehler die übrigen nicht aufhält.
+            foreach ($types as $type) {
+                try {
+                    $this->refreshSeries($type, $crawler, $candidates, $coordinator, $deadline);
+                    $updated[] = $type->label();
+                } catch (\Throwable $exception) {
+                    $this->reportFailure($exception, $type->label());
+                    $failures[$type->label()] = Str::limit($exception->getMessage(), 500, '…');
+                }
             }
 
-            $candidate = $candidates->stage($datasets);
-            $this->info("Kandidat: {$candidate['id']}");
-            $this->line("SHA-256: {$candidate['hash']}");
-
-            if ($this->option('dry-run')) {
-                $this->info('Dry-Run erfolgreich: Aktiver Datenbank-Snapshot, Buchdaten und Cache blieben unverändert.');
-
+            if ($failures === []) {
                 return self::SUCCESS;
             }
 
-            return $this->promote($coordinator, $candidate['id']);
-        } catch (MaddraxikonCrawlException $exception) {
-            Log::error('Maddraxikon-Romandaten-Refresh abgelehnt.', [
-                'message' => $exception->getMessage(),
-                'url' => $exception->url,
-                'status' => $exception->statusCode,
-            ]);
-            $this->error($exception->getMessage());
+            if (! $this->option('dry-run')) {
+                $failureNotifier->notify($failures, $updated);
+            }
 
             return self::FAILURE;
         } catch (\Throwable $exception) {
-            report($exception);
-            $this->error('Maddraxikon-Romandaten konnten nicht sicher aktualisiert werden: '.$exception->getMessage());
+            $this->reportFailure($exception);
 
             return self::FAILURE;
         } finally {
             $lock?->release();
         }
+    }
+
+    private function refreshSeries(
+        BookType $type,
+        MaddraxikonCrawler $crawler,
+        MaddraxikonCandidateStore $candidates,
+        MaddraxikonRefreshCoordinator $coordinator,
+        MaddraxikonCrawlDeadline $deadline,
+    ): void {
+        $bar = null;
+        $skipped = [];
+
+        try {
+            $datasets = $crawler->crawl(
+                [$type],
+                function (BookType $type, int $total) use (&$bar): void {
+                    $this->info("Crawle {$type->label()} ({$total} Artikel) …");
+                    $bar = $this->output->createProgressBar($total);
+                    $bar->start();
+                },
+                function () use (&$bar): void {
+                    $bar?->advance();
+                },
+                $deadline,
+                function (BookType $type, string $message) use (&$skipped): void {
+                    $skipped[] = $message;
+                },
+            );
+        } finally {
+            if ($bar !== null) {
+                $this->newLine();
+            }
+
+            foreach ($skipped as $message) {
+                $this->warn("Übersprungen: {$message}");
+            }
+        }
+
+        $candidate = $candidates->stage($datasets);
+        $this->info("Kandidat: {$candidate['id']}");
+        $this->line("SHA-256: {$candidate['hash']}");
+
+        if ($this->option('dry-run')) {
+            $this->info('Dry-Run erfolgreich: Aktiver Datenbank-Snapshot, Buchdaten und Cache blieben unverändert.');
+
+            return;
+        }
+
+        $this->promote($coordinator, $candidate['id']);
+    }
+
+    private function reportFailure(\Throwable $exception, ?string $series = null): void
+    {
+        $prefix = $series !== null ? "{$series}: " : '';
+
+        if ($exception instanceof MaddraxikonCrawlException) {
+            Log::error('Maddraxikon-Romandaten-Refresh abgelehnt.', [
+                'series' => $series,
+                'message' => $exception->getMessage(),
+                'url' => $exception->url,
+                'status' => $exception->statusCode,
+            ]);
+            $this->error($prefix.$exception->getMessage());
+
+            return;
+        }
+
+        report($exception);
+        $this->error("{$prefix}Maddraxikon-Romandaten konnten nicht sicher aktualisiert werden: {$exception->getMessage()}");
     }
 
     /** @return list<BookType> */

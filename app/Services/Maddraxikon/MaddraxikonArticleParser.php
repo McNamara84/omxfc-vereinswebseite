@@ -5,10 +5,10 @@ namespace App\Services\Maddraxikon;
 use App\Data\Maddraxikon\CrawledBook;
 use App\Enums\BookType;
 use App\Exceptions\MaddraxikonCrawlException;
+use App\Exceptions\MaddraxikonNotANovelException;
 use App\Support\MaddraxikonPageTitle;
 use DOMDocument;
 use DOMElement;
-use DOMNode;
 use DOMXPath;
 
 class MaddraxikonArticleParser
@@ -16,6 +16,14 @@ class MaddraxikonArticleParser
     public function parse(string $html, string $url, BookType $type): CrawledBook
     {
         $xpath = $this->xpath($html, $url);
+
+        if (! $this->hasNovelInfobox($xpath)) {
+            throw new MaddraxikonNotANovelException(
+                "Seite {$url} steht in der Kategorie {$type->label()}, ist aber kein Roman.",
+                $url,
+            );
+        }
+
         $number = $this->number($xpath, $type);
         $title = $type === BookType::MaddraxHardcover
             ? $this->textAt($xpath, "//td[contains(., 'Titel:')]/following-sibling::th[1]//b[1]")
@@ -64,6 +72,12 @@ class MaddraxikonArticleParser
                 (string) config('maddraxikon.base_url', 'https://de.maddraxikon.com'),
             ),
         );
+    }
+
+    private function hasNovelInfobox(DOMXPath $xpath): bool
+    {
+        return $this->labelCell($xpath, 'Titel:') instanceof DOMElement
+            || $this->labelCell($xpath, 'Erstmals erschienen:') instanceof DOMElement;
     }
 
     private function xpath(string $html, string $url): DOMXPath
@@ -127,6 +141,20 @@ class MaddraxikonArticleParser
 
     private function siblingValue(DOMXPath $xpath, string $label): ?string
     {
+        $sibling = $this->labelCell($xpath, $label)?->nextElementSibling;
+
+        if (! $sibling instanceof DOMElement) {
+            return null;
+        }
+
+        $value = trim((string) preg_replace('/\s+/u', ' ', $sibling->textContent));
+
+        return $value !== '' ? $value : null;
+    }
+
+    /** Erste Zelle mit dieser Beschriftung, der eine Wertzelle folgt. */
+    private function labelCell(DOMXPath $xpath, string $label): ?DOMElement
+    {
         $cells = $xpath->query('//td');
 
         if ($cells === false) {
@@ -134,20 +162,12 @@ class MaddraxikonArticleParser
         }
 
         foreach ($cells as $cell) {
-            if (! $cell instanceof DOMElement || $this->normalizeLabel($cell->textContent) !== $label) {
-                continue;
-            }
-
-            $sibling = $cell->nextSibling;
-
-            while ($sibling instanceof DOMNode && ! $sibling instanceof DOMElement) {
-                $sibling = $sibling->nextSibling;
-            }
-
-            if ($sibling instanceof DOMElement) {
-                $value = trim((string) preg_replace('/\s+/u', ' ', $sibling->textContent));
-
-                return $value !== '' ? $value : null;
+            if (
+                $cell instanceof DOMElement
+                && $cell->nextElementSibling instanceof DOMElement
+                && $this->normalizeLabel($cell->textContent) === $label
+            ) {
+                return $cell;
             }
         }
 

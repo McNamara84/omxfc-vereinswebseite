@@ -5,12 +5,18 @@ declare(strict_types=1);
 namespace Tests\Feature;
 
 use App\Enums\BookType;
+use App\Enums\Role;
 use App\Exceptions\MaddraxikonCrawlException;
+use App\Mail\MaddraxikonRefreshFailed;
 use App\Models\Book;
+use App\Models\Team;
+use App\Models\User;
 use App\Services\KompendiumService;
 use App\Services\MaddraxDataService;
 use App\Services\Maddraxikon\MaddraxikonBookImporter;
 use App\Services\Maddraxikon\MaddraxikonCandidateStore;
+use App\Services\Maddraxikon\MaddraxikonCrawlDeadline;
+use App\Services\Maddraxikon\MaddraxikonCrawler;
 use App\Services\Maddraxikon\MaddraxikonRefreshCoordinator;
 use App\Services\Maddraxikon\MaddraxikonSnapshotRepository;
 use Carbon\CarbonImmutable;
@@ -19,6 +25,8 @@ use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Storage;
 use Mockery;
 use Tests\TestCase;
@@ -55,7 +63,7 @@ test('explicit empty promote option is rejected without starting a crawl', funct
 
 test('dry run creates immutable candidate without changing active state', function (): void {
     $category = 'https://de.maddraxikon.com/index.php?title=Kategorie:Maddrax-Heftromane';
-    Http::fake([$category => Http::response('<div id="mw-pages"><a href="/wiki/MX_1">MX 1</a></div>'), 'https://de.maddraxikon.com/wiki/MX_1' => Http::response($this->articleHtml(1, 'Euree'))]);
+    Http::fake([$category => Http::response('<div id="mw-pages"><a href="/wiki/MX_1">MX 1</a></div>'), 'https://de.maddraxikon.com/wiki/MX_1?action=render' => Http::response($this->articleHtml(1, 'Euree'))]);
     Cache::put('maddrax_series_maddrax', ['old']);
     $this->artisan('books:refresh', ['--series' => 'maddrax', '--dry-run' => true])->expectsOutputToContain('Dry-Run erfolgreich')->assertSuccessful();
     expect(Storage::disk('private')->exists('maddrax.json'))->toBeFalse()
@@ -73,7 +81,7 @@ test('dry run creates immutable candidate without changing active state', functi
 test('numeric 2012 series key survives manifest load and promotion', function (): void {
     $category = 'https://de.maddraxikon.com/index.php?title=Kategorie:2012-Heftromane';
     $article = 'https://de.maddraxikon.com/wiki/2012_1';
-    Http::fake([$category => Http::response('<div id="mw-pages"><a href="/wiki/2012_1">2012 1</a></div>'), $article => Http::response('<html><body>
+    Http::fake([$category => Http::response('<div id="mw-pages"><a href="/wiki/2012_1">2012 1</a></div>'), $article.'?action=render' => Http::response('<html><body>
                 <table><tr><td><b>2012</b></td></tr></table>
                 <div class="heftartikel-navigationsleiste-anfang">
                     <table><tr><td align="center"><i><b>1</b></i></td></tr></table>
@@ -100,7 +108,7 @@ test('refresh uses the configured origin for category and page title', function 
     $category = $origin.'/index.php?title=Kategorie:Maddrax-Heftromane';
     $article = $origin.'/wiki/MX_1';
     config(['maddraxikon.base_url' => $origin]);
-    Http::fake([$category => Http::response('<div id="mw-pages"><a href="/wiki/MX_1">MX 1</a></div>'), $article => Http::response($this->articleHtml(1, 'Euree'))]);
+    Http::fake([$category => Http::response('<div id="mw-pages"><a href="/wiki/MX_1">MX 1</a></div>'), $article.'?action=render' => Http::response($this->articleHtml(1, 'Euree'))]);
     $this->artisan('books:refresh', ['--series' => 'maddrax', '--dry-run' => true])->assertSuccessful();
     $candidateFiles = File::glob(Storage::disk('private')->path('maddrax-candidates/*/maddrax.json'));
     expect($candidateFiles)->toHaveCount(1);
@@ -340,8 +348,8 @@ test('refresh imports published new cycles into books snapshots and kompendium m
     Http::fake([
         $category => Http::response('<meta charset="UTF-8"><div id="mw-pages"><a href="'.htmlspecialchars($article).'">'.$title.'</a><a href="'.htmlspecialchars($page2).'">nächste Seite</a></div>'),
         $page2 => Http::response('<div id="mw-pages"><a href="/index.php?title=Weltrat_Ende">Weltrat Ende</a></div>'),
-        $article => Http::response($newArticleHtml),
-        'https://de.maddraxikon.com/index.php?title=Weltrat_Ende' => Http::response($this->articleHtml(699, 'Weltrat', 'Weltrat Ende')),
+        $article.'&action=render' => Http::response($newArticleHtml),
+        'https://de.maddraxikon.com/index.php?title=Weltrat_Ende&action=render' => Http::response($this->articleHtml(699, 'Weltrat', 'Weltrat Ende')),
         '*' => Http::response('', 404),
     ]);
 
@@ -374,8 +382,8 @@ test('nightly refresh discovers later articles and publishes them on their berli
     $laterPage = '<div id="mw-pages"><a href="/wiki/Blackout">Blackout</a><a href="/wiki/Naechster_Roman">Nächster Roman</a></div>';
     Http::fake([
         $category => Http::sequence()->push($firstPage)->push($laterPage)->push($laterPage),
-        'https://de.maddraxikon.com/wiki/Blackout' => Http::response($this->articleHtml(700, 'Blackout', 'Blackout', '14.11.2026')),
-        'https://de.maddraxikon.com/wiki/Naechster_Roman' => Http::response($this->articleHtml(701, 'Blackout', 'Nächster Roman', '28.11.2026')),
+        'https://de.maddraxikon.com/wiki/Blackout?action=render' => Http::response($this->articleHtml(700, 'Blackout', 'Blackout', '14.11.2026')),
+        'https://de.maddraxikon.com/wiki/Naechster_Roman?action=render' => Http::response($this->articleHtml(701, 'Blackout', 'Nächster Roman', '28.11.2026')),
         '*' => Http::response('', 404),
     ]);
     $data = app(MaddraxDataService::class);
@@ -394,4 +402,81 @@ test('nightly refresh discovers later articles and publishes them on their berli
     expect($data->getMaddraxRomane()->pluck('nummer')->all())->toBe([700, 701]);
     $this->assertDatabaseHas('books', ['roman_number' => 701, 'cycle' => 'Blackout']);
     Http::assertSentCount(8);
+});
+
+test('stray article in a side series is skipped with a warning and blocks nothing', function (): void {
+    Mail::fake();
+    Log::spy();
+    $this->fakeAllSeries(['missionmars' => ['Mars_1' => $this->seriesArticleHtml(1), 'Trilithium' => '<div><p><b>Trilithium</b> ist ein kristallines Material.</p></div>']]);
+    $this->artisan('books:refresh')->expectsOutputToContain('Trilithium')->assertSuccessful();
+    foreach (BookType::cases() as $type) {
+        $this->assertDatabaseHas('books', ['type' => $type->value, 'roman_number' => 1]);
+    }
+    expect(Book::query()->where('type', BookType::MissionMars)->count())->toBe(1);
+    Log::shouldHaveReceived('warning')->withArgs(fn (string $message, array $context = []): bool => str_contains($message, 'kein Roman') && ($context['series'] ?? null) === 'missionmars' && str_contains((string) ($context['url'] ?? ''), 'Trilithium'))->once();
+    Mail::assertNothingOutgoing();
+});
+
+test('failing side series keeps the other series and is reported to the admins', function (): void {
+    Mail::fake();
+    $admin = User::factory()->create();
+    Team::membersTeam()->users()->attach($admin, ['role' => Role::Admin->value]);
+    $this->fakeAllSeries(['hardcovers' => null]);
+    $this->artisan('books:refresh')->assertFailed();
+    foreach (BookType::cases() as $type) {
+        expect(Book::query()->where('type', $type)->count())->toBe($type === BookType::MaddraxHardcover ? 0 : 1);
+    }
+    Mail::assertQueued(MaddraxikonRefreshFailed::class, function (MaddraxikonRefreshFailed $mail) use ($admin): bool {
+        $html = $mail->render();
+
+        return $mail->hasTo($admin->email)
+            && array_keys($mail->failures) === ['Maddrax-Hardcover']
+            && $mail->updatedSeries === ['Maddrax', 'Mission Mars', 'Das Volk der Tiefe', '2012 – Das Jahr der Apokalypse', 'Die Abenteurer']
+            && str_contains($html, 'Maddrax-Hardcover')
+            && str_contains($html, 'HTTP 500');
+    });
+});
+
+test('unexpected error in one series is reported without stopping the others', function (): void {
+    Mail::fake();
+    $this->fakeAllSeries();
+    $importer = Mockery::mock(MaddraxikonBookImporter::class)->makePartial();
+    $importer->shouldReceive('import')->withArgs(fn (array $datasets): bool => array_key_exists('maddrax', $datasets))->once()->andThrow(new \RuntimeException('Datenbank kurz weg'.str_repeat(' SQL', 5000)));
+    $this->app->instance(MaddraxikonBookImporter::class, $importer);
+    $this->artisan('books:refresh')->assertFailed();
+    expect(Book::query()->where('type', BookType::MaddraxDieDunkleZukunftDerErde)->exists())->toBeFalse()
+        ->and(Book::query()->where('type', BookType::DieAbenteurer)->exists())->toBeTrue();
+    Mail::assertQueued(MaddraxikonRefreshFailed::class, fn (MaddraxikonRefreshFailed $mail): bool => array_keys($mail->failures) === ['Maddrax'] && str_starts_with($mail->failures['Maddrax'], 'Datenbank kurz weg') && mb_strlen($mail->failures['Maddrax']) <= 501);
+});
+
+test('known novel that lost its infobox still protects its series', function (): void {
+    Mail::fake();
+    $this->activateSnapshot('44444444-4444-4444-8444-444444444444', ['missionmars' => [['zyklus' => null] + $this->row(1, '', 'Roman 1'), ['zyklus' => null] + $this->row(2, '', 'Roman 2')]]);
+    $this->fakeAllSeries(['missionmars' => ['Mars_1' => $this->seriesArticleHtml(1), 'Mars_2' => '<p>Seite ohne Infobox</p>']]);
+    $this->artisan('books:refresh', ['--series' => 'missionmars'])->assertFailed();
+    expect(app(MaddraxikonSnapshotRepository::class)->activeId(BookType::MissionMars))->toBe('44444444-4444-4444-8444-444444444444');
+    Mail::assertQueued(MaddraxikonRefreshFailed::class, fn (MaddraxikonRefreshFailed $mail): bool => str_contains($mail->failures['Mission Mars'], 'verliert'));
+});
+
+test('failed dry run does not notify the admins', function (): void {
+    Mail::fake();
+    $this->fakeAllSeries(['missionmars' => null]);
+    $this->artisan('books:refresh', ['--series' => 'missionmars', '--dry-run' => true])->assertFailed();
+    Mail::assertNothingOutgoing();
+});
+
+test('all series share one deadline that ends before php aborts the process', function (): void {
+    Mail::fake();
+    config(['maddraxikon.crawler.max_runtime_seconds' => 1800]);
+    $deadlines = [];
+    $crawler = Mockery::mock(MaddraxikonCrawler::class);
+    $crawler->shouldReceive('crawl')->times(count(BookType::cases()))->andReturnUsing(function (array $types, ...$arguments) use (&$deadlines): array {
+        $deadlines[] = collect($arguments)->first(fn (mixed $argument): bool => $argument instanceof MaddraxikonCrawlDeadline);
+        throw new MaddraxikonCrawlException('Maximale Maddraxikon-Crawl-Laufzeit wurde überschritten.');
+    });
+    $this->app->instance(MaddraxikonCrawler::class, $crawler);
+    $this->artisan('books:refresh')->assertFailed();
+    expect($deadlines[0])->toBeInstanceOf(MaddraxikonCrawlDeadline::class)
+        ->and(array_unique(array_map(spl_object_id(...), $deadlines)))->toHaveCount(1)
+        ->and((int) ini_get('max_execution_time'))->toBeGreaterThan(1800)->toBeLessThan(2100);
 });

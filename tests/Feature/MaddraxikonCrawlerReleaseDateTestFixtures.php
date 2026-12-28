@@ -25,7 +25,7 @@ trait MaddraxikonCrawlerReleaseDateTestFixtures
         $paginator = Mockery::mock(MaddraxikonCategoryPaginator::class);
         $paginator->shouldReceive('articleUrls')->once()->andReturn($urls);
         $http = Mockery::mock(MaddraxikonCrawlerHttpClient::class);
-        $http->shouldReceive('get')->times(count($books))->andReturn('<html></html>');
+        $http->shouldReceive('article')->times(count($books))->andReturn('<html></html>');
         $parser = Mockery::mock(MaddraxikonArticleParser::class);
         foreach ($books as $index => $book) {
             $parser->shouldReceive('parse')->once()->with('<html></html>', $urls[$index], BookType::MaddraxHardcover)->andReturn($book);

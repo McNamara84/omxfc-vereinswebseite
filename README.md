@@ -1979,6 +1979,22 @@ angekündigte neue Romane mit künftigem Erscheinungsdatum werden ab ihrem
 Erscheinungstag in `Europe/Berlin` übernommen. Bewertungen sind dafür nicht
 erforderlich. Die Rezensionen ordnen Zyklen nach ihren Bandnummern, neueste zuerst.
 
+Jede Serie wird einzeln geprüft und freigegeben, die Hauptserie zuerst. Scheitert
+eine Serie, behält nur sie ihren bisherigen Stand. Das Kommando endet dann mit
+einem Fehler, und die Admins erhalten eine E-Mail mit den betroffenen Serien; bei
+`--dry-run` entfällt sie. Der Versand läuft über die Queue und ist unabhängig von
+`ERROR_REPORTING_ENABLED`.
+
+Seiten ohne Roman-Infobox (weder „Titel:“ noch „Erstmals erschienen:“) werden mit
+einer Warnung im Log übersprungen. Verliert ein bereits bekannter Roman seine
+Infobox oder ist sie beschädigt, wird die Serie weiterhin abgelehnt.
+
+Der Abruf nutzt die schlanke Artikelausgabe `action=render`. Das Maddraxikon
+erlaubt sie nur freigegebenen Adressen wie dem Produktionsserver. Andernorts
+wechselt der Lauf nach der ersten Ablehnung auf die vollständigen, deutlich
+langsameren Seiten. Alle Serien teilen sich die Laufzeit aus
+`MADDRAXIKON_CRAWLER_MAX_RUNTIME_SECONDS` (Standard: 1800 Sekunden).
+
 Zur Diagnose kann ein Kandidat ohne Änderung des aktiven Datenstands erzeugt
 werden:
 
@@ -1986,7 +2002,7 @@ werden:
 php artisan books:refresh --series=maddrax --dry-run
 ```
 
-Die Ausgabe nennt die Kandidaten-ID. Unter
+Die Ausgabe nennt die Kandidaten-ID, bei `--series=all` eine je Serie. Unter
 `storage/app/private/maddrax-candidates/KANDIDATEN-ID/` enthalten `manifest.json`
 die Anzahl und höchste Bandnummer sowie `maddrax.json` die geprüften Metadaten.
 Bei fehlgeschlagenen Abrufen oder Validierungen nennt das Anwendungslog den Fehler;

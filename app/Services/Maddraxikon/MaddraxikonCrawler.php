@@ -3,6 +3,7 @@
 namespace App\Services\Maddraxikon;
 
 use App\Enums\BookType;
+use App\Exceptions\MaddraxikonNotANovelException;
 use App\Models\Book;
 use Carbon\CarbonImmutable;
 use Illuminate\Support\Facades\Log;
@@ -20,6 +21,7 @@ class MaddraxikonCrawler
      * @param  list<BookType>  $types
      * @param  callable(BookType, int): void|null  $onSeriesStarted
      * @param  callable(BookType, int, int): void|null  $onArticleProcessed
+     * @param  callable(BookType, string): void|null  $onArticleSkipped
      * @return array<string, array<int, array<string, mixed>>>
      */
     public function crawl(
@@ -27,6 +29,7 @@ class MaddraxikonCrawler
         ?callable $onSeriesStarted = null,
         ?callable $onArticleProcessed = null,
         ?MaddraxikonCrawlDeadline $deadline = null,
+        ?callable $onArticleSkipped = null,
     ): array {
         $deadline ??= MaddraxikonCrawlDeadline::afterSeconds(max(
             60,
@@ -56,15 +59,23 @@ class MaddraxikonCrawler
 
             foreach ($urls as $index => $url) {
                 $deadline->ensureNotExpired($url);
-                $book = $this->parser->parse(
-                    $this->http->get($url, $deadline),
-                    $url,
-                    $type,
-                );
-                $deadline->ensureNotExpired($url);
+                $html = $this->http->article($url, $deadline);
 
-                if (! $this->isUnpublishedFutureBook($book->releasedAt, $book->number, $existingNumbers)) {
-                    $rows[] = $book->toArray();
+                try {
+                    $book = $this->parser->parse($html, $url, $type);
+
+                    if (! $this->isUnpublishedFutureBook($book->releasedAt, $book->number, $existingNumbers)) {
+                        $rows[] = $book->toArray();
+                    }
+                } catch (MaddraxikonNotANovelException $exception) {
+                    Log::warning('Maddraxikon-Seite in einer Romankategorie ist kein Roman und wurde übersprungen.', [
+                        'series' => $type->key(),
+                        'url' => $url,
+                    ]);
+
+                    if ($onArticleSkipped !== null) {
+                        $onArticleSkipped($type, $exception->getMessage());
+                    }
                 }
 
                 $deadline->ensureNotExpired($url);
