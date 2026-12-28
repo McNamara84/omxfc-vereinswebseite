@@ -4,12 +4,15 @@ declare(strict_types=1);
 
 namespace Tests\Integration;
 
+use App\Enums\BookType;
 use App\Exceptions\MaddraxikonCrawlException;
+use App\Services\Maddraxikon\MaddraxikonArticleParser;
 use App\Services\Maddraxikon\MaddraxikonCrawlDeadline;
 use App\Services\Maddraxikon\MaddraxikonCrawlerHttpClient;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\Client\Request;
 use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Log;
 use Tests\TestCase;
 
 pest()->extend(TestCase::class)->use(RefreshDatabase::class);
@@ -101,4 +104,35 @@ test('expired crawl deadline aborts before sending a request', function (): void
             ->and($exception->url)->toBe('https://de.maddraxikon.com/wiki/Test');
     }
     Http::assertNothingSent();
+});
+
+test('articles are requested as content only and keep their umlauts', function (string $url, string $requestedUrl): void {
+    Http::fake([$requestedUrl => Http::response('<b>12</b><table><tr><td>Titel:</td><th>Rückkehr</th></tr></table>'), '*' => Http::response('', 404)]);
+    $html = app(MaddraxikonCrawlerHttpClient::class)->article($url);
+    expect(app(MaddraxikonArticleParser::class)->parse($html, $url, BookType::MissionMars)->title)->toBe('Rückkehr');
+    Http::assertSentCount(1);
+})->with([
+    'index.php url' => ['https://de.maddraxikon.com/index.php?title=R%C3%BCckkehr', 'https://de.maddraxikon.com/index.php?title=R%C3%BCckkehr&action=render'],
+    'wiki path' => ['https://de.maddraxikon.com/wiki/R%C3%BCckkehr', 'https://de.maddraxikon.com/wiki/R%C3%BCckkehr?action=render'],
+    'url with fragment' => ['https://de.maddraxikon.com/wiki/R%C3%BCckkehr#Handlung', 'https://de.maddraxikon.com/wiki/R%C3%BCckkehr?action=render'],
+]);
+
+test('forbidden content only output falls back to full pages for the whole run', function (): void {
+    Log::spy();
+    Http::fake(['*action=render' => Http::response('Zugriff verweigert', 403), '*' => Http::response('<html>volle Seite</html>')]);
+    $client = app(MaddraxikonCrawlerHttpClient::class);
+    expect($client->article('https://de.maddraxikon.com/index.php?title=Eins'))->toBe('<html>volle Seite</html>')
+        ->and($client->article('https://de.maddraxikon.com/index.php?title=Zwei'))->toBe('<html>volle Seite</html>')
+        ->and(Http::recorded()->map(fn (array $pair): string => $pair[0]->url())->all())->toBe([
+            'https://de.maddraxikon.com/index.php?title=Eins&action=render',
+            'https://de.maddraxikon.com/index.php?title=Eins',
+            'https://de.maddraxikon.com/index.php?title=Zwei',
+        ]);
+    Log::shouldHaveReceived('warning')->withArgs(fn (string $message): bool => str_contains($message, 'vollständige Seiten'))->once();
+});
+
+test('other article errors do not fall back to the full page', function (): void {
+    Http::fake(['*' => Http::response('not found', 404)]);
+    expect(fn () => app(MaddraxikonCrawlerHttpClient::class)->article('https://de.maddraxikon.com/index.php?title=Fehlt'))->toThrow(MaddraxikonCrawlException::class, 'HTTP 404');
+    Http::assertSentCount(1);
 });

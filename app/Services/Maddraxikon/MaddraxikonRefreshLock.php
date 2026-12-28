@@ -11,9 +11,17 @@ final class MaddraxikonRefreshLock
 
     private const int LEASE_SAFETY_MARGIN_SECONDS = 300;
 
+    private const int SHUTDOWN_MARGIN_SECONDS = 120;
+
     public function runtimeLimitSeconds(): int
     {
         return max(60, (int) config('maddraxikon.crawler.max_runtime_seconds', 1800));
+    }
+
+    /** PHP bricht erst nach der Crawl-Frist ab, damit der Lauf Fehler noch melden und den Lock freigeben kann. */
+    public function executionTimeLimitSeconds(): int
+    {
+        return $this->runtimeLimitSeconds() + self::SHUTDOWN_MARGIN_SECONDS;
     }
 
     public function acquire(): ?Lock

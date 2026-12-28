@@ -1071,6 +1071,10 @@ Korrekturen für PHP 8.6, `spatie/robots-txt` 2.7.3 und
 `pestphp/pest-plugin-profanity` 5.0.3. Pest 5.5.0 begrenzt PHPUnit weiterhin auf
 13.4.7 und damit ParaTest auf 7.29.0. maryUI 2.9.11 benötigt Diff 6.x und
 darüber Sequence Matcher 4.x. Laravel benötigt `voku/portable-ascii` 2.x.
+Am **28. Dezember 2026** folgten wegen neuer Sicherheitshinweise
+`league/commonmark` 2.12.0 ([GHSA-5gh6-chcf-gvwv](https://github.com/thephpleague/commonmark/security/advisories/GHSA-5gh6-chcf-gvwv)),
+`php-http/client-common` 2.8.1 ([GHSA-c864-42vw-6fh2](https://github.com/php-http/client-common/security/advisories/GHSA-c864-42vw-6fh2)) und
+`php-http/message` 1.17.0 ([GHSA-3586-q26c-8wh6](https://github.com/php-http/message/security/advisories/GHSA-3586-q26c-8wh6)).
 Die Audits aller drei Lockfiles melden keine bekannten Sicherheitslücken.
 
 Die [offizielle Laravel-Supporttabelle](https://laravel.com/php/docs/13.x/releases#support-policy)
@@ -1979,6 +1983,22 @@ angekündigte neue Romane mit künftigem Erscheinungsdatum werden ab ihrem
 Erscheinungstag in `Europe/Berlin` übernommen. Bewertungen sind dafür nicht
 erforderlich. Die Rezensionen ordnen Zyklen nach ihren Bandnummern, neueste zuerst.
 
+Jede Serie wird einzeln geprüft und freigegeben, die Hauptserie zuerst. Scheitert
+eine Serie, behält nur sie ihren bisherigen Stand. Das Kommando endet dann mit
+einem Fehler, und die Admins erhalten eine E-Mail mit den betroffenen Serien; bei
+`--dry-run` entfällt sie. Der Versand läuft über die Queue und ist unabhängig von
+`ERROR_REPORTING_ENABLED`.
+
+Seiten ohne Roman-Infobox (weder „Titel:“ noch „Erstmals erschienen:“) werden mit
+einer Warnung im Log übersprungen. Verliert ein bereits bekannter Roman seine
+Infobox oder ist sie beschädigt, wird die Serie weiterhin abgelehnt.
+
+Der Abruf nutzt die schlanke Artikelausgabe `action=render`. Das Maddraxikon
+erlaubt sie nur freigegebenen Adressen wie dem Produktionsserver. Andernorts
+wechselt der Lauf nach der ersten Ablehnung auf die vollständigen, deutlich
+langsameren Seiten. Alle Serien teilen sich die Laufzeit aus
+`MADDRAXIKON_CRAWLER_MAX_RUNTIME_SECONDS` (Standard: 1800 Sekunden).
+
 Zur Diagnose kann ein Kandidat ohne Änderung des aktiven Datenstands erzeugt
 werden:
 
@@ -1986,7 +2006,7 @@ werden:
 php artisan books:refresh --series=maddrax --dry-run
 ```
 
-Die Ausgabe nennt die Kandidaten-ID. Unter
+Die Ausgabe nennt die Kandidaten-ID, bei `--series=all` eine je Serie. Unter
 `storage/app/private/maddrax-candidates/KANDIDATEN-ID/` enthalten `manifest.json`
 die Anzahl und höchste Bandnummer sowie `maddrax.json` die geprüften Metadaten.
 Bei fehlgeschlagenen Abrufen oder Validierungen nennt das Anwendungslog den Fehler;

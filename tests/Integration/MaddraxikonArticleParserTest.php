@@ -6,6 +6,7 @@ namespace Tests\Integration;
 
 use App\Enums\BookType;
 use App\Exceptions\MaddraxikonCrawlException;
+use App\Exceptions\MaddraxikonNotANovelException;
 use App\Services\Maddraxikon\MaddraxikonArticleParser;
 use Tests\TestCase;
 
@@ -59,6 +60,23 @@ test('2012 series uses navigation number instead of series year', function (): v
 test('rejects article without number or title', function (): void {
     expect(fn () => app(MaddraxikonArticleParser::class)->parse('<html><body>unvollständig</body></html>', 'https://de.maddraxikon.com/wiki/Kaputt', BookType::MaddraxDieDunkleZukunftDerErde))->toThrow(MaddraxikonCrawlException::class);
 });
+test('article without any novel infobox field is recognised as not being a novel', function (): void {
+    $html = '<div class="mw-parser-output"><p><b>Trilithium</b> ist ein kristallines Material.</p><p>Erstmals erwähnt in Band <b>8</b>.</p></div>';
+    expect(fn () => app(MaddraxikonArticleParser::class)->parse($html, 'https://de.maddraxikon.com/index.php?title=Trilithium', BookType::MissionMars))->toThrow(MaddraxikonNotANovelException::class, 'title=Trilithium');
+});
+test('damaged novel infobox stays a hard crawl error', function (string $infobox): void {
+    try {
+        app(MaddraxikonArticleParser::class)->parse('<html><body><table>'.$infobox.'</table></body></html>', 'https://de.maddraxikon.com/wiki/Kaputt', BookType::MissionMars);
+        $this->fail('Expected a damaged novel page to be rejected.');
+    } catch (MaddraxikonCrawlException $exception) {
+        expect($exception)->not->toBeInstanceOf(MaddraxikonNotANovelException::class)
+            ->and($exception->getMessage())->toContain('keine gültige Nummer');
+    }
+})->with([
+    'title without number' => '<tr><td>Titel:</td><th>Roman ohne Nummer</th></tr>',
+    'empty title' => '<tr><td>Titel:</td><th></th></tr>',
+    'release date only' => '<tr><td>Erstmals&nbsp;erschienen:</td><td>24.12.2026</td></tr>',
+]);
 test('page title uses the configured maddraxikon origin', function (): void {
     config(['maddraxikon.base_url' => 'https://wiki.example.test:8443']);
     $book = app(MaddraxikonArticleParser::class)->parse($this->articleHtml('<b>1</b>', '<th>Alternativer Ursprung</th>'), 'https://wiki.example.test:8443/wiki/MX_1', BookType::MaddraxDieDunkleZukunftDerErde);

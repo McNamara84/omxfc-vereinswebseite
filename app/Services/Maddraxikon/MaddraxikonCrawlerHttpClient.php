@@ -8,9 +8,43 @@ use Illuminate\Http\Client\ConnectionException;
 use Illuminate\Http\Client\Response;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Str;
 
 class MaddraxikonCrawlerHttpClient
 {
+    private bool $contentOnlyForbidden = false;
+
+    /**
+     * Lädt nur den Artikelinhalt ohne die im Wiki langsam erzeugte Seitenhülle.
+     *
+     * Das Maddraxikon erlaubt diese Ausgabe nur freigegebenen Adressen. Lehnt es
+     * sie ab, nutzt der restliche Lauf die öffentlichen vollständigen Seiten.
+     */
+    public function article(
+        string $url,
+        ?MaddraxikonCrawlDeadline $deadline = null,
+    ): string {
+        if (! $this->contentOnlyForbidden) {
+            try {
+                // Der Ausgabe fehlt der Zeichensatz, den DOMDocument für Umlaute braucht.
+                return '<!DOCTYPE html><html><head><meta charset="UTF-8"></head><body>'
+                    .$this->get($this->contentOnlyUrl($url), $deadline)
+                    .'</body></html>';
+            } catch (MaddraxikonCrawlException $exception) {
+                if ($exception->statusCode !== 403) {
+                    throw $exception;
+                }
+
+                $this->contentOnlyForbidden = true;
+                Log::warning('Maddraxikon verweigert die reine Artikelausgabe; der Crawl nutzt vollständige Seiten.', [
+                    'url' => $url,
+                ]);
+            }
+        }
+
+        return $this->get($url, $deadline);
+    }
+
     public function get(
         string $url,
         ?MaddraxikonCrawlDeadline $deadline = null,
@@ -84,6 +118,13 @@ class MaddraxikonCrawlerHttpClient
             ($lastException?->getMessage() ?? 'unbekannter Netzwerkfehler'),
             $url,
         );
+    }
+
+    private function contentOnlyUrl(string $url): string
+    {
+        $page = Str::before($url, '#');
+
+        return $page.(str_contains($page, '?') ? '&' : '?').'action=render';
     }
 
     private function assertTrustedUrl(string $url): void
