@@ -102,6 +102,30 @@ test('low zoom tiles reuse the rendered PNG only after authorization and for mat
         ->and($hits)->toHaveCount(1);
 });
 
+test('the free Pazifa sites use the same Calfoonien coastline before and after purchase', function (): void {
+    // Die beiden Länder- und Meereskarten überlappen sich hier. Die neue Küste
+    // bestimmt das Gelände, die Freischaltung ausschließlich den Kartennebel.
+    foreach ([[], ['calfoonien']] as $countries) {
+        $this->actingAs($this->unlockedMapMember($countries));
+        foreach ([1582 => [241, 'Sub’Sisco'], 1585 => [14, 'Sisco South']] as $y => [$v, $name]) {
+            $response = $this->get("/maddraxiversum/karte/ittalya/12/655/{$y}")->assertOk()
+                ->assertHeader('Content-Type', 'image/png');
+            expect($response->headers->get('Cache-Control'))->toContain('private', 'no-store');
+            $tile = imagecreatefromstring($response->streamedContent());
+            $block = imagecreatefromwebp(resource_path('maps/maddraxiversum/calfoonien/12/163/'.intdiv($y, 4).'.webp'));
+            $pixel = imagecolorat($tile, 80, $v);
+            $this->assertSame(imagecolorat($block, 3 * 256 + 80, ($y % 4) * 256 + $v), $pixel, $name);
+            expect([imagesx($tile), imagesy($tile)])->toBe([256, 256])
+                ->and($pixel)->toBeGreaterThan(0)->toBeLessThan(1 << 24);
+            if ($y === 1585) {
+                // Die Oase der Hundert liegt auf derselben Kachel wie Sisco South.
+                $oasis = imagecolorat($tile, 165, 110);
+                expect($oasis)->toBe($countries ? imagecolorat($block, 3 * 256 + 165, 256 + 110) : 0);
+            }
+        }
+    }
+});
+
 test('all six detail levels return the right 256 pixel crop under the fog', function (string $region, array $samples): void {
     $this->actingAs($this->unlockedMapMember(isset(MaddraxiversumAccess::COUNTRIES[$region]) ? [$region] : []));
     foreach ($samples as [$z, $x, $y, $u, $v]) {
@@ -293,8 +317,8 @@ test('all six detail levels return the right 256 pixel crop under the fog', func
     ]],
     'Pazifa-See, Marianengraben, Küsten, Inseln und versunkene Schauplätze' => ['pazifa', [
         [7, 114, 59, 179, 238], [8, 229, 119, 103, 221], [9, 458, 239, 206, 186],
-        [10, 917, 479, 157, 116], [11, 1835, 958, 59, 232], [12, 655, 1582, 80, 241],
-        [12, 655, 1585, 80, 14], [12, 3670, 1917, 119, 209], [12, 3670, 1918, 155, 17],
+        [10, 917, 479, 157, 116], [11, 1835, 958, 59, 232],
+        [12, 3670, 1917, 119, 209], [12, 3670, 1918, 155, 17],
         [12, 251, 1799, 231, 172], [12, 4017, 2475, 35, 57], [12, 3379, 2112, 255, 254],
         [12, 3994, 1612, 142, 37], [12, 3655, 1972, 179, 148], [12, 358, 2185, 218, 118],
         [12, 3552, 1987, 94, 39], [12, 1012, 2058, 188, 247], [12, 1050, 2050, 104, 227],
