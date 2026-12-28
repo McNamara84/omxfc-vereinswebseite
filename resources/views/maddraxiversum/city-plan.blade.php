@@ -27,6 +27,8 @@
                 @include('maddraxiversum.arkansas-profile')
             @elseif ($atlas === 'new-mexico')
                 @include('maddraxiversum.new-mexico-sections')
+            @elseif ($atlas === 'oklahoma')
+                @include('maddraxiversum.oklahoma-caves')
             @endif
             <div class="city-plan-map place-marker place-z12 place-compact">
                 <img alt="" width="1152" height="812">

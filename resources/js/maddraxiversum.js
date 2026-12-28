@@ -34,6 +34,7 @@ import georgia from '../maps/maddraxiversum/georgia/coverage.json';
 import texx from '../maps/maddraxiversum/texx/coverage.json';
 import arkansas from '../maps/maddraxiversum/arkansas/coverage.json';
 import newMexico from '../maps/maddraxiversum/new-mexico/coverage.json';
+import oklahoma from '../maps/maddraxiversum/oklahoma/coverage.json';
 import alanta from '../maps/maddraxiversum/alanta/coverage.json';
 import nordmeer from '../maps/maddraxiversum/nordmeer/coverage.json';
 import pazifa from '../maps/maddraxiversum/pazifa/coverage.json';
@@ -72,7 +73,7 @@ function terrain(url, options, worldZoom, seaZoom) {
                 return createTile(coords, done);
             }
         }
-        for (const region of [ittalya, suizza, doyzland, beljeq, fraace, britana, sveedi, thulIzela, newYork, newJersey, sylvaania, districtOfColumbia, maryland, floydaa, virginia, tennessee, northCarolina, southCarolina, georgia, texx, arkansas, newMexico]) {
+        for (const region of [ittalya, suizza, doyzland, beljeq, fraace, britana, sveedi, thulIzela, newYork, newJersey, sylvaania, districtOfColumbia, maryland, floydaa, virginia, tennessee, northCarolina, southCarolina, georgia, texx, arkansas, newMexico, oklahoma]) {
             if (covered(region, x, y, z)) return createTile(coords, done);
         }
         // Leaflet behandelt seine eigene Leerbild-URL als abgebrochenen Download.

@@ -11,6 +11,7 @@ import southCarolina from '../../resources/maps/maddraxiversum/south-carolina.js
 import texx from '../../resources/maps/maddraxiversum/texx.json';
 import texxPlans from '../../resources/views/maddraxiversum/texx-plans.blade.php?raw';
 import newMexico from '../../resources/maps/maddraxiversum/new-mexico.json';
+import oklahoma from '../../resources/maps/maddraxiversum/oklahoma.json';
 import arkansas from '../../resources/maps/maddraxiversum/arkansas.json';
 import arkansasPlans from '../../resources/views/maddraxiversum/arkansas-plans.blade.php?raw';
 import georgia from '../../resources/maps/maddraxiversum/georgia.json';
@@ -861,7 +862,7 @@ function openCityPlan(name = 'Waashton', admin = true, fog = true) {
     const dialog = find('[data-city-plan]');
     const atlas = places.find(p => p.name === name).planAtlas ?? 'waashton';
     dialog.dataset.atlas = atlas;
-    const catalogue = { maryland, waashton, floydaa, virginia, tennessee, 'north-carolina': northCarolina, 'south-carolina': southCarolina, georgia, texx, arkansas, 'new-mexico': newMexico }[atlas];
+    const catalogue = { maryland, waashton, floydaa, virginia, tennessee, 'north-carolina': northCarolina, 'south-carolina': southCarolina, georgia, texx, arkansas, 'new-mexico': newMexico, oklahoma }[atlas];
     if (atlas === 'arkansas') dialog.querySelector('[data-plan-lines]').insertAdjacentHTML('beforebegin', arkansasPlans);
     if (atlas === 'texx') dialog.querySelector('[data-plan-lines]').insertAdjacentHTML('beforebegin', texxPlans);
     if (atlas === 'georgia') dialog.querySelector('[data-plan-lines]').insertAdjacentHTML('beforebegin', georgiaPlans);
@@ -871,6 +872,15 @@ function openCityPlan(name = 'Waashton', admin = true, fog = true) {
         const profile = document.createElement('section');
         profile.dataset.planProfile = '';
         if (atlas === 'virginia') profile.innerHTML = '<img data-plan-surface="armystan" alt="">';
+        if (atlas === 'oklahoma') {
+            profile.innerHTML = '<img data-plan-surface="hoehlen" alt=""><section data-plan-chapters></section>';
+            for (const [id, chapter] of Object.entries(oklahoma.chapters)) {
+                const button = document.createElement('button');
+                button.dataset.section = id;
+                button.textContent = chapter.name;
+                profile.querySelector('section').append(button);
+            }
+        }
         for (const [id, section] of profiles) {
             const sheet = section.drawing || section.diagram ? document.createElement('section') : profile;
             if (section.drawing || section.diagram) {
@@ -918,6 +928,41 @@ function openCityPlan(name = 'Waashton', admin = true, fog = true) {
     expect(dialog.showModal).toHaveBeenCalledOnce();
     return dialog;
 }
+
+it('keeps the Oklahoma City station tied to its real position and separates the 2528 workshop', () => {
+    const dialog = openCityPlan('Oklahoma City', false);
+    const select = selector => dialog.querySelector(selector);
+    select('[data-plan-groups] [data-section="uebersicht"]').click();
+    select('[data-plan-sections] [data-section="stadt"]').click();
+    const line = select('[data-plan-lines] line');
+    expect(['x1', 'y1', 'x2', 'y2'].map(key => Number(line.getAttribute(key)))).toEqual([509, 439, 471, 388]);
+    select('[data-site="bahnhof"]').click();
+    select('[data-plan-next]').click();
+    expect(select('.city-plan-map img').getAttribute('src')).toBe('/karte/ittalya/oklahoma/bahnhof?review=token');
+    select('[data-plan-groups] [data-section="canton-lake"]').click();
+    select('[data-plan-sections] [data-section="retrologen"]').click();
+    expect(select('[data-plan-year]').textContent).toBe('2528');
+    expect(select('[data-plan-points]').textContent).toContain('Werkstatt von Bob');
+    expect(select('[data-plan-points]').textContent).toContain('Orginali Street');
+});
+
+it('opens the cave chapters at the spring lake, switching fog without losing the current chapter', () => {
+    const dialog = openCityPlan('Tal der Nebel');
+    const select = selector => dialog.querySelector(selector);
+    select('[data-plan-groups] [data-section="hoehlen"]').click();
+    select('[data-site="hoehlen-kleinere-hoehle"]').click();
+    select('[data-plan-next]').click();
+    const active = () => select('[data-plan-chapters] [aria-current="true"]').dataset.section;
+    expect(active()).toBe('erinnerungen');
+    expect(select('[data-plan-surface]').getAttribute('src')).toBe('/karte/ittalya/oklahoma/hoehlen?review=token');
+    select('[data-plan-chapters] [data-section="heiliger-ort"]').click();
+    select('[data-plan-fog]').click();
+    expect(select('[data-plan-surface]').getAttribute('src')).toBe('/karte/welt/oklahoma/hoehlen');
+    expect(active()).toBe('heiliger-ort');
+    select('[data-plan-next]').click();
+    expect(select('[data-plan-profile]').hidden).toBe(true);
+    expect(select('.city-plan-map img').getAttribute('src')).toBe('/karte/welt/oklahoma/quellsee');
+});
 
 it('navigates from the single Eden entrance to the chambers and back to the surface', () => {
     const dialog = openCityPlan('Zugang zum Zweiten Eden', false);

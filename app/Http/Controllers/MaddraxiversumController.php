@@ -129,6 +129,8 @@ class MaddraxiversumController extends Controller
                 ? File::json(resource_path('maps/maddraxiversum/arkansas.json')) : null,
             'newMexico' => $fog && ($fog->allows('new-mexico') || $context['canRevealWorld'])
                 ? File::json(resource_path('maps/maddraxiversum/new-mexico.json')) : null,
+            'oklahoma' => $fog && ($fog->allows('oklahoma') || $context['canRevealWorld'])
+                ? $this->oklahomaPlan($context['cycles']) : null,
             'offers' => $offers,
             'cycleOffers' => $context['access']?->cycleOffers() ?? [],
             'searchOffer' => $context['access']?->searchOffer(),
@@ -400,11 +402,27 @@ class MaddraxiversumController extends Controller
         return $this->placePlan($request, $layer, $section, 'new-mexico', 'new-mexico');
     }
 
+    public function oklahoma(Request $request, string $layer, string $section): Response
+    {
+        return $this->placePlan($request, $layer, $section, 'oklahoma', 'oklahoma');
+    }
+
+    /** @param list<int> $cycles */
+    private function oklahomaPlan(array $cycles): array
+    {
+        $atlas = File::json(resource_path('maps/maddraxiversum/oklahoma.json'));
+        // Die Rittkarten zeigen MX 42 und gehören zur separaten Freischaltung von Meeraka.
+        $atlas['sections'] = array_filter($atlas['sections'], static fn (array $section): bool => ! isset($section['cycle']) || in_array($section['cycle'], $cycles, true));
+
+        return $atlas;
+    }
+
     private function placePlan(Request $request, string $layer, string $section, string $atlas, string $country): Response
     {
-        $fog = $this->authorizeLayer($request, $layer)['fog'];
+        ['fog' => $fog, 'cycles' => $cycles] = $this->authorizeLayer($request, $layer);
         abort_unless($layer === 'welt' || $fog->allows($country), 403);
-        $plan = File::json(resource_path("maps/maddraxiversum/{$atlas}.json"))['sections'][$section] ?? null;
+        $catalog = $atlas === 'oklahoma' ? $this->oklahomaPlan($cycles) : File::json(resource_path("maps/maddraxiversum/{$atlas}.json"));
+        $plan = $catalog['sections'][$section] ?? null;
         abort_unless(isset($plan['origin']), 404);
 
         $path = resource_path("maps/maddraxiversum/{$atlas}/{$section}.webp");
@@ -703,6 +721,7 @@ class MaddraxiversumController extends Controller
         $tile = $this->overlayBlock($tile, 'texx', $z, $x, $y);
         $tile = $this->overlayBlock($tile, 'arkansas', $z, $x, $y);
         $tile = $this->overlayBlock($tile, 'new-mexico', $z, $x, $y);
+        $tile = $this->overlayBlock($tile, 'oklahoma', $z, $x, $y);
 
         return $this->overlayBlock($tile, 'floydaa', $z, $x, $y) ?? abort(404);
     }

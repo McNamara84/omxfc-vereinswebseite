@@ -1,0 +1,2873 @@
+{
+    "name": "Oklahoma",
+    "sections": {
+        "uebersicht": {
+            "group": "Karte",
+            "name": "Z7 · Übersicht",
+            "title": "Oklahoma",
+            "category": "Bundesstaat",
+            "description": "Im Westen erstreckt sich der schmale Panhandle. Oklahoma City und das Tal der Nebel liegen im mittleren Teil des Bundesstaats.",
+            "note": "Die Nachbarstaaten werden einzeln freigeschaltet.",
+            "url": "https://de.maddraxikon.com/index.php?title=Oklahoma&oldid=126100",
+            "next": "oklahoma",
+            "zoom": 7,
+            "origin": [
+                6834,
+                12542
+            ],
+            "scale": 1,
+            "scaleWidth": 100,
+            "distance": "100 km",
+            "points": [
+                {
+                    "site": "oklahoma-city",
+                    "x": 674,
+                    "y": 385,
+                    "labelX": 702,
+                    "labelY": 385,
+                    "width": 143,
+                    "next": "stadt",
+                    "marker": true,
+                    "direction": "Lage in der Mitte des Ausschnitts."
+                },
+                {
+                    "site": "tal-der-nebel",
+                    "x": 575,
+                    "y": 313,
+                    "labelX": 603,
+                    "labelY": 313,
+                    "width": 128,
+                    "next": "tal-der-nebel",
+                    "marker": true,
+                    "direction": "Lage in der Mitte des Ausschnitts."
+                }
+            ],
+            "labels": [
+                {
+                    "name": "Oklahoma",
+                    "x": 548,
+                    "y": 414,
+                    "kind": "state"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Oklahoma City",
+                    "text": "Lage in der Mitte des Ausschnitts."
+                },
+                {
+                    "heading": "Tal der Nebel",
+                    "text": "Lage in der Mitte des Ausschnitts."
+                }
+            ]
+        },
+        "oklahoma": {
+            "group": "Karte",
+            "name": "Z8 · Oklahoma",
+            "title": "Oklahoma",
+            "category": "Freigeschaltet",
+            "description": "Zwischen den Wäldern im Osten und der offenen Prärie liegt Oklahoma City. Nordwestlich der Stadt schließt eine neue Bergkette das Tal der Nebel ein. Wähle einen Ort oder folge der Prärie nach Westen.",
+            "note": "Im Nordwesten liegt der frühere Canton Lake. Heute umschließen dort Berge das Tal der Nebel.",
+            "url": "https://de.maddraxikon.com/index.php?title=Oklahoma&oldid=126100",
+            "next": "nordwesten",
+            "zoom": 8,
+            "origin": [
+                14355,
+                25468
+            ],
+            "scale": 1,
+            "scaleWidth": 100,
+            "distance": "50 km",
+            "points": [
+                {
+                    "site": "oklahoma-city",
+                    "x": 661,
+                    "y": 386,
+                    "labelX": 689,
+                    "labelY": 386,
+                    "width": 143,
+                    "next": "stadt",
+                    "marker": true,
+                    "direction": "Lage in der Mitte des Ausschnitts."
+                },
+                {
+                    "site": "tal-der-nebel",
+                    "x": 463,
+                    "y": 242,
+                    "labelX": 307,
+                    "labelY": 242,
+                    "width": 128,
+                    "next": "tal-der-nebel",
+                    "marker": true,
+                    "direction": "Lage im Norden des Ausschnitts."
+                }
+            ],
+            "labels": [
+                {
+                    "name": "Oklahoma",
+                    "x": 545,
+                    "y": 487,
+                    "kind": "state"
+                },
+                {
+                    "name": "Ozark Mountains",
+                    "x": 1002,
+                    "y": 283,
+                    "kind": "range"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Oklahoma City",
+                    "text": "Lage in der Mitte des Ausschnitts."
+                },
+                {
+                    "heading": "Tal der Nebel",
+                    "text": "Lage im Norden des Ausschnitts."
+                }
+            ]
+        },
+        "nordwesten": {
+            "group": "Karte",
+            "name": "Z9 · Nordwesten",
+            "title": "Nordwesten",
+            "category": "Bergkette",
+            "description": "Der alte Stausee ist verschwunden. Über seinem Becken zeichnen sich die Kämme eines neuen Gebirges ab. Dahinter liegt einer der fünf heiligen Orte des Volkes der Ebenen.",
+            "note": "Der Highway 40 führt durch die Stadt. Das alte Flugfeld liegt weiter östlich.",
+            "url": "https://de.maddraxikon.com/index.php?title=Tal_der_Nebel&oldid=126102",
+            "next": "bergland",
+            "zoom": 9,
+            "origin": [
+                29254,
+                51172
+            ],
+            "scale": 1,
+            "scaleWidth": 101,
+            "distance": "25 km",
+            "points": [
+                {
+                    "site": "oklahoma-city",
+                    "x": 777,
+                    "y": 536,
+                    "labelX": 805,
+                    "labelY": 536,
+                    "width": 143,
+                    "next": "stadt",
+                    "marker": true,
+                    "direction": "Lage im Osten des Ausschnitts."
+                },
+                {
+                    "site": "tal-der-nebel",
+                    "x": 381,
+                    "y": 248,
+                    "labelX": 225,
+                    "labelY": 248,
+                    "width": 128,
+                    "next": "tal-der-nebel",
+                    "marker": true,
+                    "direction": "Lage im Nordwesten des Ausschnitts."
+                }
+            ],
+            "labels": [
+                {
+                    "name": "Highway 40",
+                    "x": 710,
+                    "y": 628,
+                    "kind": "road"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Oklahoma City",
+                    "text": "Lage im Osten des Ausschnitts."
+                },
+                {
+                    "heading": "Tal der Nebel",
+                    "text": "Lage im Nordwesten des Ausschnitts."
+                }
+            ]
+        },
+        "praerie": {
+            "group": "Karte",
+            "name": "Z10 · Prärie",
+            "title": "Hügel der Prärie",
+            "category": "Landschaft",
+            "description": "Westlich der Stadt wechseln Grasland und kleine Wälder einander ab. Biisons ziehen über die Hügel. Auf manchen Flächen wachsen niedrige rote Blumen.",
+            "note": "Die offenen Flächen reichen bis an die ersten Hügel westlich der Stadt.",
+            "url": "https://de.maddraxikon.com/index.php?title=Oklahoma&oldid=126100",
+            "next": "grasland",
+            "zoom": 10,
+            "origin": [
+                59092,
+                102840
+            ],
+            "scale": 1,
+            "scaleWidth": 81,
+            "distance": "10 km",
+            "points": [
+                {
+                    "site": "oklahoma-city",
+                    "x": 971,
+                    "y": 577,
+                    "labelX": 800,
+                    "labelY": 577,
+                    "width": 143,
+                    "next": "stadt",
+                    "marker": true,
+                    "direction": "Lage im Südosten des Ausschnitts."
+                },
+                {
+                    "site": "tinker-air-force-base",
+                    "x": 1065,
+                    "y": 632,
+                    "labelX": 828,
+                    "labelY": 632,
+                    "width": 209,
+                    "next": "tinker",
+                    "marker": true,
+                    "direction": "Lage im Südosten des Ausschnitts."
+                }
+            ],
+            "labels": [
+                {
+                    "name": "Tal der Nebel  ↑",
+                    "x": 188,
+                    "y": 94,
+                    "kind": "range"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Oklahoma City",
+                    "text": "Lage im Südosten des Ausschnitts."
+                },
+                {
+                    "heading": "Tinker Air Force Base",
+                    "text": "Lage im Südosten des Ausschnitts."
+                }
+            ]
+        },
+        "stadtgebiet": {
+            "group": "Karte",
+            "name": "Z11 · Stadt",
+            "title": "Oklahoma City",
+            "category": "Stadt und Umland",
+            "description": "Im Zentrum stehen die unteren Geschosse der alten Hochhäuser. Östlich der Stadt finden Gleiter auf dem Gelände von Tinker eine ebene Landefläche. Der Highway verbindet beide Orte.",
+            "note": "Die frühere Tinker Air Force Base liegt rund 13 km ostsüdöstlich der Stadt.",
+            "url": "https://de.maddraxikon.com/index.php?title=Oklahoma_City&oldid=126101",
+            "next": "stadt",
+            "zoom": 11,
+            "origin": [
+                119632,
+                206434
+            ],
+            "scale": 1,
+            "scaleWidth": 80,
+            "distance": "5 km",
+            "points": [
+                {
+                    "site": "oklahoma-city",
+                    "x": 493,
+                    "y": 399,
+                    "labelX": 322,
+                    "labelY": 399,
+                    "width": 143,
+                    "next": "stadt",
+                    "marker": true,
+                    "direction": "Lage in der Mitte des Ausschnitts."
+                },
+                {
+                    "site": "tinker-air-force-base",
+                    "x": 682,
+                    "y": 496,
+                    "labelX": 710,
+                    "labelY": 496,
+                    "width": 209,
+                    "next": "tinker",
+                    "marker": true,
+                    "direction": "Lage in der Mitte des Ausschnitts."
+                }
+            ],
+            "labels": [
+                {
+                    "name": "Highway 40",
+                    "x": 607,
+                    "y": 366,
+                    "kind": "road"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Oklahoma City",
+                    "text": "Lage in der Mitte des Ausschnitts."
+                },
+                {
+                    "heading": "Tinker Air Force Base",
+                    "text": "Lage in der Mitte des Ausschnitts."
+                }
+            ]
+        },
+        "stadt": {
+            "group": "Karte",
+            "name": "Z12 · Stadt",
+            "title": "Oklahoma City",
+            "category": "Stadt",
+            "description": "Seit die Bahn die Stadt erreicht hat, entstehen neue Hotels und Fabriken. Vom Zentrum aus liegt der Bahnhof nur wenige Hundert Meter südöstlich.",
+            "note": "Der Bahnhofsmarker ist nach Südosten versetzt. Seine Bezugslinie zeigt die Lage nahe dem Stadtzentrum.",
+            "url": "https://de.maddraxikon.com/index.php?title=Oklahoma_City&oldid=126101",
+            "next": "stadtplan",
+            "zoom": 12,
+            "origin": [
+                239791,
+                413292
+            ],
+            "scale": 1,
+            "scaleWidth": 96,
+            "distance": "3 km",
+            "points": [
+                {
+                    "site": "oklahoma-city",
+                    "x": 460,
+                    "y": 375,
+                    "labelX": 289,
+                    "labelY": 375,
+                    "width": 143,
+                    "next": "stadtplan",
+                    "marker": true,
+                    "direction": "Lage in der Mitte des Ausschnitts."
+                },
+                {
+                    "site": "tinker-air-force-base",
+                    "x": 838,
+                    "y": 568,
+                    "labelX": 866,
+                    "labelY": 568,
+                    "width": 209,
+                    "next": "tinker",
+                    "marker": true,
+                    "direction": "Lage im Südosten des Ausschnitts."
+                },
+                {
+                    "site": "bahnhof",
+                    "x": 509,
+                    "y": 439,
+                    "labelX": 537,
+                    "labelY": 439,
+                    "width": 84,
+                    "next": "bahnhof",
+                    "marker": true,
+                    "origin": [
+                        471,
+                        388
+                    ],
+                    "direction": "Lage in der Mitte des Ausschnitts."
+                }
+            ],
+            "labels": [
+                {
+                    "name": "Highway 40",
+                    "x": 753,
+                    "y": 413,
+                    "kind": "road"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Oklahoma City",
+                    "text": "Lage in der Mitte des Ausschnitts."
+                },
+                {
+                    "heading": "Tinker Air Force Base",
+                    "text": "Lage im Südosten des Ausschnitts."
+                },
+                {
+                    "heading": "Bahnhof",
+                    "text": "Lage in der Mitte des Ausschnitts."
+                }
+            ]
+        },
+        "stadtplan": {
+            "group": "Oklahoma City",
+            "name": "Stadtplan",
+            "title": "An der Endstation",
+            "category": "Stadtplan",
+            "description": "Der Trans-Meeraka-Express endet hier. Händler und Reisende kommen mit der Bahn, Waren verlassen die Stadt nach Osten. Die Ortszeichen führen zu den Schauplätzen im Zentrum und am Stadtrand.",
+            "note": "Der Plan ordnet die Endstation dem historischen Santa Fe Depot zu. Die übrigen Positionen innerhalb der Stadt sind angenähert.",
+            "url": "https://de.maddraxikon.com/index.php?title=Oklahoma_City&oldid=126101",
+            "next": "zentrum",
+            "zoom": 12,
+            "origin": [
+                768260,
+                1323372
+            ],
+            "scale": 3.2,
+            "scaleWidth": 103,
+            "distance": "1 km",
+            "points": [
+                {
+                    "site": "stadtplan-oklahoma-city",
+                    "x": 543,
+                    "y": 362,
+                    "labelX": 88,
+                    "labelY": 256,
+                    "width": 271,
+                    "next": "zentrum",
+                    "subtitle": "Kern der alten Stadt",
+                    "direction": "Kern der alten Stadt. Lage in der Mitte des Ausschnitts."
+                },
+                {
+                    "site": "stadtplan-bahnhof",
+                    "x": 576,
+                    "y": 402,
+                    "labelX": 74,
+                    "labelY": 539,
+                    "width": 292,
+                    "next": "bahnhof",
+                    "subtitle": "Endstation des Express",
+                    "direction": "Endstation des Express. Lage in der Mitte des Ausschnitts."
+                },
+                {
+                    "site": "stadtplan-hotels-und-gasthaeuser",
+                    "x": 590,
+                    "y": 351,
+                    "labelX": 776,
+                    "labelY": 203,
+                    "width": 306,
+                    "next": "zentrum",
+                    "subtitle": "Seit Eröffnung der Bahn",
+                    "direction": "Seit Eröffnung der Bahn. Lage in der Mitte des Ausschnitts."
+                },
+                {
+                    "site": "stadtplan-fabriken-am-stadtrand",
+                    "x": 1111,
+                    "y": 532,
+                    "labelX": 729,
+                    "labelY": 628,
+                    "width": 300,
+                    "next": "fabriken",
+                    "subtitle": "Waren für den Osten",
+                    "direction": "Waren für den Osten. Lage im Osten des Ausschnitts."
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Oklahoma City",
+                    "text": "Kern der alten Stadt. Lage in der Mitte des Ausschnitts."
+                },
+                {
+                    "heading": "Bahnhof",
+                    "text": "Endstation des Express. Lage in der Mitte des Ausschnitts."
+                },
+                {
+                    "heading": "Hotels und Gasthäuser",
+                    "text": "Seit Eröffnung der Bahn. Lage in der Mitte des Ausschnitts."
+                },
+                {
+                    "heading": "Fabriken am Stadtrand",
+                    "text": "Waren für den Osten. Lage im Osten des Ausschnitts."
+                }
+            ]
+        },
+        "zentrum": {
+            "group": "Oklahoma City",
+            "name": "Zentrum",
+            "title": "Zwischen den Ruinen",
+            "category": "Stadtplan",
+            "description": "Cafés und Saloons säumen die Straßen. Zwischen Lastwagen und Kutschen wächst der Verkehr. Greev besaß hier ein Haus. Vom Handel mit alter Militärtechnik berichtet Varrgo Tenn.",
+            "note": "Die frühere Orginali Street und Bobs Werkstatt zeigt der Rückblick auf 2528.",
+            "url": "https://de.maddraxikon.com/index.php?title=Oklahoma_City&oldid=126101",
+            "next": "hochhaeuser",
+            "zoom": 12,
+            "origin": [
+                1008470,
+                1736954
+            ],
+            "scale": 4.2,
+            "scaleWidth": 67,
+            "distance": "500 m",
+            "points": [
+                {
+                    "site": "zentrum-zentrum",
+                    "x": 584,
+                    "y": 446,
+                    "labelX": 67,
+                    "labelY": 460,
+                    "width": 316,
+                    "next": "hochhaeuser",
+                    "subtitle": "Untere Geschosse der Türme",
+                    "direction": "Untere Geschosse der Türme. Lage in der Mitte des Ausschnitts."
+                },
+                {
+                    "site": "zentrum-domizil-von-greev",
+                    "x": 698,
+                    "y": 320,
+                    "labelX": 722,
+                    "labelY": 151,
+                    "width": 344,
+                    "next": "hochhaeuser",
+                    "subtitle": "Leiter der Schienenallianz",
+                    "direction": "Leiter der Schienenallianz. Lage in der Mitte des Ausschnitts."
+                },
+                {
+                    "site": "zentrum-caf-s-und-saloons",
+                    "x": 748,
+                    "y": 412,
+                    "labelX": 824,
+                    "labelY": 364,
+                    "width": 288,
+                    "next": "hochhaeuser",
+                    "subtitle": "An den Straßen",
+                    "direction": "An den Straßen. Lage in der Mitte des Ausschnitts."
+                },
+                {
+                    "site": "zentrum-schwarzmarkt",
+                    "x": 419,
+                    "y": 360,
+                    "labelX": 41,
+                    "labelY": 215,
+                    "width": 320,
+                    "next": "hochhaeuser",
+                    "subtitle": "Bericht von Varrgo Tenn",
+                    "direction": "Bericht von Varrgo Tenn. Lage in der Mitte des Ausschnitts."
+                },
+                {
+                    "site": "zentrum-neue-unterkuenfte",
+                    "x": 646,
+                    "y": 431,
+                    "labelX": 801,
+                    "labelY": 535,
+                    "width": 292,
+                    "next": "stadtplan",
+                    "subtitle": "Hotels für Bahnreisende",
+                    "direction": "Hotels für Bahnreisende. Lage in der Mitte des Ausschnitts."
+                },
+                {
+                    "site": "zentrum-bahnhof",
+                    "x": 628,
+                    "y": 499,
+                    "labelX": 386,
+                    "labelY": 657,
+                    "width": 296,
+                    "next": "bahnhof",
+                    "subtitle": "Ankunft aus Waashton",
+                    "direction": "Ankunft aus Waashton. Lage in der Mitte des Ausschnitts."
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Zentrum",
+                    "text": "Untere Geschosse der Türme. Lage in der Mitte des Ausschnitts."
+                },
+                {
+                    "heading": "Domizil von Greev",
+                    "text": "Leiter der Schienenallianz. Lage in der Mitte des Ausschnitts."
+                },
+                {
+                    "heading": "Cafés und Saloons",
+                    "text": "An den Straßen. Lage in der Mitte des Ausschnitts."
+                },
+                {
+                    "heading": "Schwarzmarkt",
+                    "text": "Bericht von Varrgo Tenn. Lage in der Mitte des Ausschnitts."
+                },
+                {
+                    "heading": "Neue Unterkünfte",
+                    "text": "Hotels für Bahnreisende. Lage in der Mitte des Ausschnitts."
+                },
+                {
+                    "heading": "Bahnhof",
+                    "text": "Ankunft aus Waashton. Lage in der Mitte des Ausschnitts."
+                }
+            ]
+        },
+        "bahnhof": {
+            "group": "Oklahoma City",
+            "name": "Bahnhof",
+            "title": "Der Bahnhof",
+            "category": "Trans-Meeraka-Linie",
+            "description": "Am vierten Tag erreicht der erste Express die Endstation. Hier übergeben die Reisenden Greevs Leichnam den Behörden. Der Zug soll zweimal in der Woche zwischen Oklahoma und Waashton verkehren.",
+            "note": "Die Endstation liegt hier am historischen Santa Fe Depot. Der genaue Standort ist nicht überliefert.",
+            "url": "https://de.maddraxikon.com/index.php?title=Trans-Meeraka-Express_(Zug)&oldid=121222",
+            "next": "bahntrasse",
+            "zoom": 12,
+            "origin": [
+                1440992,
+                2481671
+            ],
+            "scale": 6,
+            "scaleWidth": 96,
+            "distance": "500 m",
+            "points": [
+                {
+                    "site": "bahnhof-endstation",
+                    "x": 576,
+                    "y": 406,
+                    "labelX": 124,
+                    "labelY": 264,
+                    "width": 324,
+                    "next": "bahntrasse",
+                    "subtitle": "Trans-Meeraka-Express",
+                    "direction": "Trans-Meeraka-Express. Lage in der Mitte des Ausschnitts."
+                },
+                {
+                    "site": "bahnhof-zufahrt",
+                    "x": 585,
+                    "y": 530,
+                    "labelX": 733,
+                    "labelY": 639,
+                    "width": 310,
+                    "next": "bahntrasse",
+                    "subtitle": "Letzter Abschnitt der Bahn",
+                    "direction": "Letzter Abschnitt der Bahn. Lage in der Mitte des Ausschnitts."
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Endstation",
+                    "text": "Trans-Meeraka-Express. Lage in der Mitte des Ausschnitts."
+                },
+                {
+                    "heading": "Zufahrt",
+                    "text": "Letzter Abschnitt der Bahn. Lage in der Mitte des Ausschnitts."
+                }
+            ]
+        },
+        "bahntrasse": {
+            "group": "Oklahoma City",
+            "name": "Bahntrasse",
+            "title": "Anfahrt aus Osten",
+            "category": "Eisenbahn",
+            "description": "Die Trasse erreicht die Endstation von Osten her. Die Schienenallianz hat eine Verlängerung nach Westen vermessen. Noch enden die Gleise hier.",
+            "note": "Die Bahnzufahrt ist angenähert. Westlich der Endstation gibt es erst eine Vermessung. Nur der Highway folgt der wiederhergestellten Trasse durch die Stadt.",
+            "url": "https://de.maddraxikon.com/index.php?title=Trans-Meeraka-Linie&oldid=126078",
+            "next": "fabriken",
+            "zoom": 11,
+            "origin": [
+                120047,
+                206488
+            ],
+            "scale": 1,
+            "scaleWidth": 80,
+            "distance": "5 km",
+            "points": [
+                {
+                    "site": "oklahoma-city",
+                    "x": 78,
+                    "y": 345,
+                    "labelX": 106,
+                    "labelY": 345,
+                    "width": 143,
+                    "next": "stadtplan",
+                    "marker": true,
+                    "direction": "Lage im Westen des Ausschnitts."
+                },
+                {
+                    "site": "tinker-air-force-base",
+                    "x": 267,
+                    "y": 442,
+                    "labelX": 30,
+                    "labelY": 442,
+                    "width": 209,
+                    "next": "tinker",
+                    "marker": true,
+                    "direction": "Lage im Westen des Ausschnitts."
+                }
+            ],
+            "labels": [
+                {
+                    "name": "Trans-Meeraka-Linie",
+                    "x": 740,
+                    "y": 397,
+                    "kind": "road"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Oklahoma City",
+                    "text": "Lage im Westen des Ausschnitts."
+                },
+                {
+                    "heading": "Tinker Air Force Base",
+                    "text": "Lage im Westen des Ausschnitts."
+                }
+            ]
+        },
+        "fabriken": {
+            "group": "Oklahoma City",
+            "name": "Fabriken",
+            "title": "Die neuen Fabriken",
+            "category": "Stadtrand",
+            "description": "In den Ruinen entstehen Fabriken. Die Bahn ermöglicht den Transport der Waren in den Osten Meerakas. Schon 2555 kam ein mobiler Bohrturm auf dem Schienenweg in die Stadt.",
+            "note": "Die Fabriken liegen am Stadtrand. Der östliche Bereich ist wegen der Güterverbindung gewählt. Weder Werksnamen noch genaue Gleispläne sind belegt.",
+            "url": "https://de.maddraxikon.com/index.php?title=Oklahoma_City&oldid=126101",
+            "next": "highway",
+            "zoom": 12,
+            "origin": [
+                913101,
+                1571743
+            ],
+            "scale": 3.8,
+            "scaleWidth": 61,
+            "distance": "500 m",
+            "points": [
+                {
+                    "site": "fabriken-fabriken-in-den-ruinen",
+                    "x": 528,
+                    "y": 392,
+                    "labelX": 702,
+                    "labelY": 210,
+                    "width": 353,
+                    "next": "bahntrasse",
+                    "subtitle": "Warenversand per Bahn",
+                    "direction": "Warenversand per Bahn. Lage in der Mitte des Ausschnitts."
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Fabriken in den Ruinen",
+                    "text": "Warenversand per Bahn. Lage in der Mitte des Ausschnitts."
+                }
+            ]
+        },
+        "highway": {
+            "group": "Oklahoma City",
+            "name": "Highway 40",
+            "title": "Highway 40",
+            "category": "Verkehrsweg",
+            "description": "Rund um die Stadt ist die alte Interstate wieder befahrbar. Sanders fuhr mit Matt und Aruula in PROTO von Tinker durch die Stadt und weiter zum Tal der Nebel.",
+            "note": "Die Karte zeigt die Trasse im Stadtgebiet. Der genaue Fahrweg von PROTO ist nicht überliefert.",
+            "url": "https://de.maddraxikon.com/index.php?title=Interstate_40&oldid=126077",
+            "next": "tinker",
+            "zoom": 12,
+            "origin": [
+                239996,
+                413360
+            ],
+            "scale": 1,
+            "scaleWidth": 96,
+            "distance": "3 km",
+            "points": [
+                {
+                    "site": "oklahoma-city",
+                    "x": 255,
+                    "y": 307,
+                    "labelX": 84,
+                    "labelY": 307,
+                    "width": 143,
+                    "next": "stadtplan",
+                    "marker": true,
+                    "direction": "Lage im Westen des Ausschnitts."
+                },
+                {
+                    "site": "tinker-air-force-base",
+                    "x": 633,
+                    "y": 500,
+                    "labelX": 661,
+                    "labelY": 500,
+                    "width": 209,
+                    "next": "tinker",
+                    "marker": true,
+                    "direction": "Lage in der Mitte des Ausschnitts."
+                },
+                {
+                    "site": "bahnhof",
+                    "x": 304,
+                    "y": 371,
+                    "labelX": 332,
+                    "labelY": 371,
+                    "width": 84,
+                    "next": "bahnhof",
+                    "marker": true,
+                    "origin": [
+                        266,
+                        320
+                    ],
+                    "direction": "Lage im Westen des Ausschnitts."
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Oklahoma City",
+                    "text": "Lage im Westen des Ausschnitts."
+                },
+                {
+                    "heading": "Tinker Air Force Base",
+                    "text": "Lage in der Mitte des Ausschnitts."
+                },
+                {
+                    "heading": "Bahnhof",
+                    "text": "Lage im Westen des Ausschnitts."
+                }
+            ]
+        },
+        "tinker": {
+            "group": "Oklahoma City",
+            "name": "Tinker",
+            "title": "Tinker Air Force Base",
+            "category": "Früherer Ort",
+            "description": "Die Rollbahnen sind verschwunden. Die ebene Fläche ist nur dünn bewachsen. Hier setzte die DARK FORCE FIVE im Mai 2555 Matt, Aruula und PROTO ab. Leroii Sanders erwartete sie schon.",
+            "note": "Rund 13 km trennen das Gelände vom Stadtzentrum.",
+            "url": "https://de.maddraxikon.com/index.php?title=Tinker_Air_Force_Base&oldid=126103",
+            "next": "bergland",
+            "zoom": 12,
+            "origin": [
+                913813,
+                1572263
+            ],
+            "scale": 3.8,
+            "scaleWidth": 61,
+            "distance": "500 m",
+            "points": [
+                {
+                    "site": "tinker-tinker-air-force-base",
+                    "x": 576,
+                    "y": 406,
+                    "labelX": 98,
+                    "labelY": 262,
+                    "width": 357,
+                    "next": "bergland",
+                    "subtitle": "Gelände ohne Rollbahnen",
+                    "direction": "Gelände ohne Rollbahnen. Lage in der Mitte des Ausschnitts."
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Tinker Air Force Base",
+                    "text": "Gelände ohne Rollbahnen. Lage in der Mitte des Ausschnitts."
+                }
+            ]
+        },
+        "bergland": {
+            "group": "Tal der Nebel",
+            "name": "Z10 · Bergland",
+            "title": "Der neue Gebirgszug",
+            "category": "Nordwesten",
+            "description": "Erdbeben formten nach dem Einschlag das Land um. Wo früher der Canton Lake lag, schirmt eine Kette von Bergen heute den Talgrund vom Wind ab.",
+            "note": "Der Vergleich mit dem früheren Stausee zeigt denselben Ausschnitt wie die Detailkarte des Tals.",
+            "url": "https://de.maddraxikon.com/index.php?title=Oklahoma&oldid=126100",
+            "next": "talkessel",
+            "zoom": 10,
+            "origin": [
+                58709,
+                102450
+            ],
+            "scale": 1,
+            "scaleWidth": 81,
+            "distance": "10 km",
+            "points": [
+                {
+                    "site": "tal-der-nebel",
+                    "x": 562,
+                    "y": 391,
+                    "labelX": 590,
+                    "labelY": 391,
+                    "width": 128,
+                    "next": "tal-der-nebel",
+                    "marker": true,
+                    "direction": "Lage in der Mitte des Ausschnitts."
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Tal der Nebel",
+                    "text": "Lage in der Mitte des Ausschnitts."
+                }
+            ]
+        },
+        "talkessel": {
+            "group": "Tal der Nebel",
+            "name": "Z11 · Talkessel",
+            "title": "Tal der Nebel",
+            "category": "Heiliger Ort",
+            "description": "Die Ohiyesa ziehen seit 2528 als Nomaden umher. Sie bleiben nur für einige Monate im Tal. Über die Berge führen schmale Pfade. Für Fahrzeuge ist der Zugang versperrt.",
+            "note": "Der Quellsee liegt gegenüber der früheren Einfahrt. Im Norden erstrecken sich die Erdspalten.",
+            "url": "https://de.maddraxikon.com/index.php?title=Ohiyesa&oldid=121236",
+            "next": "tal-der-nebel",
+            "zoom": 11,
+            "origin": [
+                117977,
+                205282
+            ],
+            "scale": 1,
+            "scaleWidth": 81,
+            "distance": "5 km",
+            "points": [
+                {
+                    "site": "tal-der-nebel",
+                    "x": 565,
+                    "y": 400,
+                    "labelX": 593,
+                    "labelY": 400,
+                    "width": 128,
+                    "next": "tal-der-nebel",
+                    "marker": true,
+                    "direction": "Lage in der Mitte des Ausschnitts."
+                },
+                {
+                    "site": "verschuettete-kluft",
+                    "x": 643,
+                    "y": 490,
+                    "labelX": 671,
+                    "labelY": 490,
+                    "width": 175,
+                    "next": "suedosthang",
+                    "marker": true,
+                    "direction": "Lage in der Mitte des Ausschnitts."
+                },
+                {
+                    "site": "quellsee",
+                    "x": 512,
+                    "y": 341,
+                    "labelX": 401,
+                    "labelY": 341,
+                    "width": 83,
+                    "next": "quellsee",
+                    "marker": true,
+                    "direction": "Lage in der Mitte des Ausschnitts."
+                },
+                {
+                    "site": "erdspalten",
+                    "x": 528,
+                    "y": 240,
+                    "labelX": 394,
+                    "labelY": 240,
+                    "width": 106,
+                    "next": "erdspalten",
+                    "marker": true,
+                    "direction": "Lage im Norden des Ausschnitts."
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Tal der Nebel",
+                    "text": "Lage in der Mitte des Ausschnitts."
+                },
+                {
+                    "heading": "Verschüttete Kluft",
+                    "text": "Lage in der Mitte des Ausschnitts."
+                },
+                {
+                    "heading": "Quellsee",
+                    "text": "Lage in der Mitte des Ausschnitts."
+                },
+                {
+                    "heading": "Erdspalten",
+                    "text": "Lage im Norden des Ausschnitts."
+                }
+            ]
+        },
+        "tal-der-nebel": {
+            "group": "Tal der Nebel",
+            "name": "Z12 · Tal",
+            "title": "Tal der Nebel",
+            "category": "Heiliger Ort",
+            "description": "Über dem Grasland und den Nadelwäldern ragen die Kämme auf. Gegenüber der verschütteten Kluft liegt der kleine See. Heiße Quellen speisen ihn. An seinen Hängen öffnen sich die Höhlen der Vorfahren.",
+            "note": "Das Tal liegt im früheren Becken des Canton Lake. Der einzige mit Fahrzeugen befahrbare Zugang ist verschüttet.",
+            "url": "https://de.maddraxikon.com/index.php?title=Tal_der_Nebel&oldid=126102",
+            "next": "talboden",
+            "zoom": 12,
+            "origin": [
+                236522,
+                410955
+            ],
+            "scale": 1,
+            "scaleWidth": 97,
+            "distance": "3 km",
+            "points": [
+                {
+                    "site": "verschuettete-kluft",
+                    "x": 718,
+                    "y": 590,
+                    "labelX": 746,
+                    "labelY": 590,
+                    "width": 175,
+                    "next": "suedosthang",
+                    "marker": true,
+                    "direction": "Lage im Süden des Ausschnitts."
+                },
+                {
+                    "site": "quellsee",
+                    "x": 456,
+                    "y": 291,
+                    "labelX": 345,
+                    "labelY": 291,
+                    "width": 83,
+                    "next": "quellsee",
+                    "marker": true,
+                    "direction": "Lage in der Mitte des Ausschnitts."
+                },
+                {
+                    "site": "erdspalten",
+                    "x": 488,
+                    "y": 88,
+                    "labelX": 516,
+                    "labelY": 88,
+                    "width": 106,
+                    "next": "erdspalten",
+                    "marker": true,
+                    "direction": "Lage im Norden des Ausschnitts."
+                }
+            ],
+            "labels": [
+                {
+                    "name": "Tal der Nebel",
+                    "x": 557,
+                    "y": 411,
+                    "kind": "range"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Verschüttete Kluft",
+                    "text": "Lage im Süden des Ausschnitts."
+                },
+                {
+                    "heading": "Quellsee",
+                    "text": "Lage in der Mitte des Ausschnitts."
+                },
+                {
+                    "heading": "Erdspalten",
+                    "text": "Lage im Norden des Ausschnitts."
+                }
+            ]
+        },
+        "talboden": {
+            "group": "Tal der Nebel",
+            "name": "Talboden",
+            "title": "Zwischen den Hängen",
+            "category": "Talboden",
+            "description": "Im windgeschützten Tal wächst Gras zwischen Nadelwäldern. Die Ohiyesa verehren hier das Wakan Tanka. Der Legende nach wacht der Skinwalker über das Tal.",
+            "note": "Der Kamm schirmt die tiefe Senke vom Wind ab. Gras und Nadelwald bedecken den Talboden. Eine genaue Höhe ist nicht überliefert.",
+            "url": "https://de.maddraxikon.com/index.php?title=Tal_der_Nebel&oldid=126102",
+            "next": "quellsee",
+            "zoom": 12,
+            "origin": [
+                395319,
+                686531
+            ],
+            "scale": 1.67,
+            "scaleWidth": 108,
+            "distance": "2 km",
+            "points": [
+                {
+                    "site": "talboden-kleiner-quellsee",
+                    "x": 434,
+                    "y": 249,
+                    "labelX": 66,
+                    "labelY": 165,
+                    "width": 286,
+                    "next": "quellsee",
+                    "subtitle": "Nebel in kalten Nächten",
+                    "direction": "Nebel in kalten Nächten. Lage im Norden des Ausschnitts."
+                },
+                {
+                    "site": "talboden-talboden",
+                    "x": 611,
+                    "y": 447,
+                    "labelX": 731,
+                    "labelY": 391,
+                    "width": 283,
+                    "next": "tal-der-nebel",
+                    "subtitle": "Gras und Nadelwälder",
+                    "direction": "Gras und Nadelwälder. Lage in der Mitte des Ausschnitts."
+                },
+                {
+                    "site": "talboden-oel-am-hang",
+                    "x": 834,
+                    "y": 678,
+                    "labelX": 447,
+                    "labelY": 664,
+                    "width": 297,
+                    "next": "suedosthang",
+                    "subtitle": "Im Schiefer nahe der Kluft",
+                    "direction": "Im Schiefer nahe der Kluft. Lage im Südosten des Ausschnitts."
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Kleiner Quellsee",
+                    "text": "Nebel in kalten Nächten. Lage im Norden des Ausschnitts."
+                },
+                {
+                    "heading": "Talboden",
+                    "text": "Gras und Nadelwälder. Lage in der Mitte des Ausschnitts."
+                },
+                {
+                    "heading": "Öl am Hang",
+                    "text": "Im Schiefer nahe der Kluft. Lage im Südosten des Ausschnitts."
+                }
+            ]
+        },
+        "quellsee": {
+            "group": "Tal der Nebel",
+            "name": "Quellsee",
+            "title": "Nebel über dem See",
+            "category": "Heiße Quellen",
+            "description": "In kalten Nächten steigt Nebel vom kleinen See auf und zieht zwischen die Bäume. Unter den Hügeln erwärmt das Quellwasser den Fels. Die Höhlen boten in der langen Kälte Schutz.",
+            "note": "Kleiner See gegenüber dem früheren Zugang. Die Lage der Quellen, der Uferverlauf und die Ausdehnung des Nebels sind geschätzt.",
+            "url": "https://de.maddraxikon.com/index.php?title=Tal_der_Nebel&oldid=126102",
+            "next": "hoehlen",
+            "zoom": 12,
+            "origin": [
+                947337,
+                1644576
+            ],
+            "scale": 4,
+            "scaleWidth": 65,
+            "distance": "500 m",
+            "points": [
+                {
+                    "site": "quellsee-heisse-quellen",
+                    "x": 540,
+                    "y": 337,
+                    "labelX": 702,
+                    "labelY": 171,
+                    "width": 334,
+                    "next": "heiliger-ort",
+                    "subtitle": "Sie speisen den kleinen See",
+                    "direction": "Sie speisen den kleinen See. Lage in der Mitte des Ausschnitts."
+                },
+                {
+                    "site": "quellsee-hoehlen-der-vorfahren",
+                    "x": 455,
+                    "y": 366,
+                    "labelX": 70,
+                    "labelY": 273,
+                    "width": 332,
+                    "next": "hoehlen",
+                    "subtitle": "Im warmen Fels",
+                    "direction": "Im warmen Fels. Lage in der Mitte des Ausschnitts."
+                },
+                {
+                    "site": "quellsee-quellsee",
+                    "x": 573,
+                    "y": 406,
+                    "labelX": 708,
+                    "labelY": 547,
+                    "width": 337,
+                    "next": "talboden",
+                    "subtitle": "Warmes Wasser im Kessel",
+                    "direction": "Warmes Wasser im Kessel. Lage in der Mitte des Ausschnitts."
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Heiße Quellen",
+                    "text": "Sie speisen den kleinen See. Lage in der Mitte des Ausschnitts."
+                },
+                {
+                    "heading": "Höhlen der Vorfahren",
+                    "text": "Im warmen Fels. Lage in der Mitte des Ausschnitts."
+                },
+                {
+                    "heading": "Quellsee",
+                    "text": "Warmes Wasser im Kessel. Lage in der Mitte des Ausschnitts."
+                }
+            ]
+        },
+        "suedosthang": {
+            "group": "Tal der Nebel",
+            "name": "Südosthang",
+            "title": "Am Schieferhang",
+            "category": "Südosthang",
+            "description": "Nahe dem früheren Zugang tritt Öl aus dem Fels. 2555 kamen die ersten Prospektoren. Die Ohiyesa vertrieben sie. Die Firma richtete ihr Lager vor dem Tal ein.",
+            "note": "Die Kluft liegt im Entwurf im Südosten. Einfahrt vor der Sprengung etwa 10 m breit. Die beiden Hänge und der Ölaustritt sind angenähert.",
+            "url": "https://de.maddraxikon.com/index.php?title=Devopeake_Oil%26Gas&oldid=116703",
+            "next": "schieferkluft",
+            "zoom": 12,
+            "origin": [
+                900893,
+                1563450
+            ],
+            "scale": 3.8,
+            "scaleWidth": 61,
+            "distance": "500 m",
+            "points": [
+                {
+                    "site": "suedosthang-verschuettete-kluft",
+                    "x": 620,
+                    "y": 420,
+                    "labelX": 127,
+                    "labelY": 518,
+                    "width": 334,
+                    "next": "schieferkluft",
+                    "subtitle": "Einzige frühere Zufahrt",
+                    "direction": "Einzige frühere Zufahrt. Lage in der Mitte des Ausschnitts."
+                },
+                {
+                    "site": "suedosthang-oelaustritt",
+                    "x": 534,
+                    "y": 260,
+                    "labelX": 115,
+                    "labelY": 208,
+                    "width": 304,
+                    "next": "schieferkluft",
+                    "subtitle": "Im Schiefer am Hang",
+                    "direction": "Im Schiefer am Hang. Lage im Norden des Ausschnitts."
+                },
+                {
+                    "site": "suedosthang-bergpfade",
+                    "x": 897,
+                    "y": 146,
+                    "labelX": 833,
+                    "labelY": 320,
+                    "width": 276,
+                    "next": "talkessel",
+                    "subtitle": "Nur schmale Wege",
+                    "direction": "Nur schmale Wege. Lage im Nordosten des Ausschnitts."
+                },
+                {
+                    "site": "suedosthang-frueheres-lager",
+                    "x": 808,
+                    "y": 591,
+                    "labelX": 480,
+                    "labelY": 686,
+                    "width": 302,
+                    "next": "lager",
+                    "subtitle": "Devopeake im Mai 2555",
+                    "direction": "Devopeake im Mai 2555. Lage im Südosten des Ausschnitts."
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Verschüttete Kluft",
+                    "text": "Einzige frühere Zufahrt. Lage in der Mitte des Ausschnitts."
+                },
+                {
+                    "heading": "Ölaustritt",
+                    "text": "Im Schiefer am Hang. Lage im Norden des Ausschnitts."
+                },
+                {
+                    "heading": "Bergpfade",
+                    "text": "Nur schmale Wege. Lage im Nordosten des Ausschnitts."
+                },
+                {
+                    "heading": "Früheres Lager",
+                    "text": "Devopeake im Mai 2555. Lage im Südosten des Ausschnitts."
+                }
+            ]
+        },
+        "schieferkluft": {
+            "group": "Tal der Nebel",
+            "name": "Schieferkluft",
+            "title": "Die verschüttete Kluft",
+            "category": "Versperrter Zugang",
+            "description": "Die Einfahrt war nur etwa zehn Meter breit. Im Mai 2555 stürzte sie bei einer Sprengung ein. Eine Räumung hätte Jahrzehnte gedauert. Devopeake gab das Vorhaben auf.",
+            "note": "Im Rückblick von 2555 ist die Zufahrt noch offen.",
+            "url": "https://de.maddraxikon.com/index.php?title=Tal_der_Nebel&oldid=126102",
+            "next": "lager",
+            "zoom": 12,
+            "origin": [
+                2134587,
+                3703497
+            ],
+            "scale": 9,
+            "scaleWidth": 73,
+            "distance": "250 m",
+            "points": [
+                {
+                    "site": "schieferkluft-die-sprengstelle",
+                    "x": 576,
+                    "y": 406,
+                    "labelX": 79,
+                    "labelY": 252,
+                    "width": 297,
+                    "next": "lager",
+                    "subtitle": "Seit Mai 2555 verschüttet",
+                    "direction": "Seit Mai 2555 verschüttet. Lage in der Mitte des Ausschnitts."
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Die Sprengstelle",
+                    "text": "Seit Mai 2555 verschüttet. Lage in der Mitte des Ausschnitts."
+                }
+            ]
+        },
+        "erdspalten": {
+            "group": "Tal der Nebel",
+            "name": "Erdspalten",
+            "title": "Erdspalten",
+            "category": "Nördlich des Tals",
+            "description": "2199 verschwanden Chaska und Palaiti nach einem Streit über die Öffnung des Tals. Im folgenden Juni fanden Jäger ihre Körper nördlich des Tals in den Spalten.",
+            "note": "Die Spalten sind nördlich des Tals belegt. Ihre Gestalt und die Lage des Fundgebiets im Jahr 2200 folgen dem Gelände im Entwurf.",
+            "url": "https://de.maddraxikon.com/index.php?title=Tal_der_Nebel&oldid=126102",
+            "next": "tal-der-nebel",
+            "zoom": 12,
+            "origin": [
+                497146,
+                862801
+            ],
+            "scale": 2.1,
+            "scaleWidth": 68,
+            "distance": "1 km",
+            "points": [
+                {
+                    "site": "erdspalten-erdspalten-im-norden",
+                    "x": 576,
+                    "y": 391,
+                    "labelX": 694,
+                    "labelY": 230,
+                    "width": 316,
+                    "next": "tal-der-nebel",
+                    "subtitle": "Fundort im Jahr 2200",
+                    "direction": "Fundort im Jahr 2200. Lage in der Mitte des Ausschnitts."
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Erdspalten im Norden",
+                    "text": "Fundort im Jahr 2200. Lage in der Mitte des Ausschnitts."
+                }
+            ]
+        },
+        "hoehlen": {
+            "group": "Höhlen",
+            "name": "Am Hang",
+            "title": "Die Höhlen",
+            "category": "Hügel am See",
+            "description": "Warmes Wasser fließt im Gestein. In der langen Kälteperiode lebten die Vorfahren der Ohiyesa in diesem verzweigten System. In einer kleineren Höhle bewahren sie ihre Erinnerungsstücke auf.",
+            "note": "Der Punkt am Ufer markiert den Hang. Wie die Räume im Fels zueinander liegen, ist nicht überliefert.",
+            "url": "https://de.maddraxikon.com/index.php?title=Tal_der_Nebel&oldid=126102",
+            "next": "wohnhoehlen",
+            "zoom": 12,
+            "origin": [
+                947337,
+                1644576
+            ],
+            "scale": 4,
+            "scaleWidth": 65,
+            "distance": "500 m",
+            "points": [
+                {
+                    "site": "hoehlen-heisse-quellen",
+                    "x": 540,
+                    "y": 337,
+                    "labelX": 702,
+                    "labelY": 171,
+                    "width": 334,
+                    "next": "heiliger-ort",
+                    "subtitle": "Sie speisen den kleinen See",
+                    "direction": "Sie speisen den kleinen See. Lage in der Mitte des Ausschnitts."
+                },
+                {
+                    "site": "hoehlen-hoehlen-der-vorfahren",
+                    "x": 455,
+                    "y": 366,
+                    "labelX": 70,
+                    "labelY": 273,
+                    "width": 332,
+                    "next": "wohnhoehlen",
+                    "subtitle": "Im warmen Fels",
+                    "direction": "Im warmen Fels. Lage in der Mitte des Ausschnitts."
+                },
+                {
+                    "site": "hoehlen-quellsee",
+                    "x": 573,
+                    "y": 406,
+                    "labelX": 708,
+                    "labelY": 547,
+                    "width": 337,
+                    "next": "talboden",
+                    "subtitle": "Warmes Wasser im Kessel",
+                    "direction": "Warmes Wasser im Kessel. Lage in der Mitte des Ausschnitts."
+                },
+                {
+                    "site": "hoehlen-kleinere-hoehle",
+                    "x": 450,
+                    "y": 332,
+                    "labelX": 166,
+                    "labelY": 112,
+                    "width": 289,
+                    "next": "erinnerungen",
+                    "subtitle": "Erinnerungsstücke",
+                    "direction": "Erinnerungsstücke. Lage in der Mitte des Ausschnitts."
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Heiße Quellen",
+                    "text": "Sie speisen den kleinen See. Lage in der Mitte des Ausschnitts."
+                },
+                {
+                    "heading": "Höhlen der Vorfahren",
+                    "text": "Im warmen Fels. Lage in der Mitte des Ausschnitts."
+                },
+                {
+                    "heading": "Quellsee",
+                    "text": "Warmes Wasser im Kessel. Lage in der Mitte des Ausschnitts."
+                },
+                {
+                    "heading": "Kleinere Höhle",
+                    "text": "Erinnerungsstücke. Lage in der Mitte des Ausschnitts."
+                }
+            ]
+        },
+        "wohnhoehlen": {
+            "group": "Höhlen",
+            "name": "Wohnhöhlen",
+            "title": "Zuflucht im Fels",
+            "category": "Wohnhöhlen",
+            "description": "Betten, Regale und Kisten sind in den Höhlen erhalten. 2057 brachten die Ohiyesa hier drei Kinder unter, die nach einem Überfall zu ihnen gelangt waren.",
+            "note": "Die Höhlen liegen am Hang über dem Quellsee. Seine heißen Quellen wärmen das Gestein.",
+            "url": "https://de.maddraxikon.com/index.php?title=Tal_der_Nebel&oldid=126102",
+            "next": "erinnerungen",
+            "profile": true,
+            "points": [],
+            "more": [
+                {
+                    "heading": "Lage im Fels",
+                    "text": "Der Punkt am Ufer markiert den Hang. Wie die Räume im Fels zueinander liegen, ist nicht überliefert."
+                }
+            ]
+        },
+        "erinnerungen": {
+            "group": "Höhlen",
+            "name": "Erinnerungen",
+            "title": "Das Gedächtnis des Tals",
+            "category": "Erinnerungsstücke",
+            "description": "In der kleineren Höhle liegen Fotos und Zeichnungen neben einem Funkgerät. Die Aufzeichnungen der Vorfahren bewahrt der Stamm in einem Schrank auf.",
+            "note": "Eine Zeichnung aus der Frühzeit der Ohiyesa hilft Matt und Aruula, Howahkans Bericht einzuordnen.",
+            "url": "https://de.maddraxikon.com/index.php?title=Tal_der_Nebel&oldid=126102",
+            "next": "heiliger-ort",
+            "profile": true,
+            "points": [],
+            "more": [
+                {
+                    "heading": "Lage im Fels",
+                    "text": "Der Punkt am Ufer markiert den Hang. Wie die Räume im Fels zueinander liegen, ist nicht überliefert."
+                }
+            ]
+        },
+        "heiliger-ort": {
+            "group": "Höhlen",
+            "name": "Heiliger Ort",
+            "title": "Heiliger Ort",
+            "category": "Überlieferung",
+            "description": "Für Howahkan sind die Höhlen der heiligste Ort im Tal. Eine Zeichnung aus der Frühzeit hilft Matt und Aruula, die Erzählungen über den Skinwalker zu verstehen.",
+            "note": "Das Wissen der Ohiyesa verbindet Howahkans Bericht mit den Erinnerungsstücken aus der Kältezeit.",
+            "url": "https://de.maddraxikon.com/index.php?title=Skinwalker&oldid=122422",
+            "next": "quellsee",
+            "profile": true,
+            "points": [],
+            "more": [
+                {
+                    "heading": "Lage im Fels",
+                    "text": "Der Punkt am Ufer markiert den Hang. Wie die Räume im Fels zueinander liegen, ist nicht überliefert."
+                }
+            ]
+        },
+        "panhandle": {
+            "group": "Landschaft",
+            "name": "Panhandle",
+            "title": "Der Panhandle",
+            "category": "Westen",
+            "description": "Der Panhandle reicht im Westen bis New Mexico. Südlich der schmalen Landzunge schließt sich Texx an.",
+            "note": "Zum Panhandle gehört der schmale Streifen nördlich von Texx zwischen dem 36. und dem 37. Breitengrad.",
+            "url": "https://de.maddraxikon.com/index.php?title=Oklahoma&oldid=126100",
+            "next": "westen",
+            "zoom": 9,
+            "origin": [
+                27962,
+                50779
+            ],
+            "scale": 1,
+            "scaleWidth": 102,
+            "distance": "25 km",
+            "points": [],
+            "labels": [
+                {
+                    "name": "Oklahoma",
+                    "x": 591,
+                    "y": 371,
+                    "kind": "state"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Offenes Land",
+                    "text": "Zwischen den vereinzelten Wäldern grasen Biisons. Hier im Westen führt die alte Interstate von Amarillo nach Oklahoma City. Auf dem Weg dorthin durchquerte Miki Takeo 2528 das Gebiet."
+                }
+            ]
+        },
+        "westen": {
+            "group": "Landschaft",
+            "name": "Westen",
+            "title": "Offenes Land",
+            "category": "Westen",
+            "description": "Zwischen den vereinzelten Wäldern grasen Biisons. Hier im Westen führt die alte Interstate von Amarillo nach Oklahoma City. Auf dem Weg dorthin durchquerte Miki Takeo 2528 das Gebiet.",
+            "note": "Westlich der Stadt wechseln sich trockene Hänge und bewaldete Flusstäler ab.",
+            "url": "https://de.maddraxikon.com/index.php?title=Interstate_40&oldid=126077",
+            "next": "grasland",
+            "zoom": 10,
+            "origin": [
+                58319,
+                102974
+            ],
+            "scale": 1,
+            "scaleWidth": 80,
+            "distance": "10 km",
+            "points": [],
+            "labels": [
+                {
+                    "name": "Highway 40",
+                    "x": 575,
+                    "y": 552,
+                    "kind": "road"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Gräser und Blüten",
+                    "text": "Niedrige rote Blüten durchsetzen stellenweise das Gras. Farmer und nomadische Gruppen des Volkes der Ebenen teilen sich die Ebenen. Die Herden ziehen weiter."
+                }
+            ]
+        },
+        "grasland": {
+            "group": "Landschaft",
+            "name": "Grasland",
+            "title": "Gräser und Blüten",
+            "category": "Vegetation",
+            "description": "Niedrige rote Blüten durchsetzen stellenweise das Gras. Farmer und nomadische Gruppen des Volkes der Ebenen teilen sich die Ebenen. Die Herden ziehen weiter.",
+            "note": "Die Blütenflächen veranschaulichen die in MX 665 beschriebene Vegetation. Ihre Verteilung ist geschätzt.",
+            "url": "https://de.maddraxikon.com/index.php?title=Oklahoma&oldid=126100",
+            "next": "ohiyesa",
+            "zoom": 12,
+            "origin": [
+                236949,
+                412232
+            ],
+            "scale": 1,
+            "scaleWidth": 97,
+            "distance": "3 km",
+            "points": [
+                {
+                    "site": "grasland-blueten-in-der-praerie",
+                    "x": 576,
+                    "y": 406,
+                    "labelX": 130,
+                    "labelY": 232,
+                    "width": 354,
+                    "next": "westen",
+                    "subtitle": "Vegetation westlich der Stadt",
+                    "direction": "Vegetation westlich der Stadt. Lage in der Mitte des Ausschnitts."
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Blüten in der Prärie",
+                    "text": "Vegetation westlich der Stadt. Lage in der Mitte des Ausschnitts."
+                }
+            ]
+        },
+        "sueden": {
+            "group": "Landschaft",
+            "name": "Süden",
+            "title": "Am Fuß der Höhen",
+            "category": "Süden",
+            "description": "Zwischen der offenen Prärie und den Flussniederungen erheben sich im Süden felsige Höhen. In den Senken sammelt sich Wasser.",
+            "note": "Nach Osten geht das Hügelland in stärker bewaldete Höhenzüge über.",
+            "url": "https://de.maddraxikon.com/index.php?title=Oklahoma&oldid=126100",
+            "next": "flussland",
+            "zoom": 11,
+            "origin": [
+                117919,
+                207578
+            ],
+            "scale": 1,
+            "scaleWidth": 80,
+            "distance": "5 km",
+            "points": [],
+            "more": [
+                {
+                    "heading": "Arkansas River",
+                    "text": "Das Flusstal im Osten gehört zu Oklahoma. Der bekannte Steinviadukt aus der Jungfernfahrt des Express liegt weiter flussabwärts im Nachbarstaat Arkansas."
+                }
+            ]
+        },
+        "osten": {
+            "group": "Landschaft",
+            "name": "Osten",
+            "title": "Ozark Mountains",
+            "category": "Osten",
+            "description": "Die bewaldeten Höhen setzen sich nach Arkansas fort. Die Trans-Meeraka-Linie führt an der Bergkette vorbei. Am Arkansas River überquert sie auf einem Steinviadukt eine Schlucht jenseits der Grenze.",
+            "note": "Die östlichen Wälder bilden einen deutlichen Gegensatz zum trockenen Panhandle.",
+            "url": "https://de.maddraxikon.com/index.php?title=Ozark_Mountains&oldid=126080",
+            "next": "flussland",
+            "zoom": 10,
+            "origin": [
+                61399,
+                102744
+            ],
+            "scale": 1,
+            "scaleWidth": 81,
+            "distance": "10 km",
+            "points": [],
+            "labels": [
+                {
+                    "name": "Ozark Mountains",
+                    "x": 516,
+                    "y": 320,
+                    "kind": "range"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Arkansas River",
+                    "text": "Das Flusstal im Osten gehört zu Oklahoma. Der bekannte Steinviadukt aus der Jungfernfahrt des Express liegt weiter flussabwärts im Nachbarstaat Arkansas."
+                }
+            ]
+        },
+        "flussland": {
+            "group": "Landschaft",
+            "name": "Flussland",
+            "title": "Arkansas River",
+            "category": "Flussland",
+            "description": "Das Flusstal im Osten gehört zu Oklahoma. Der bekannte Steinviadukt aus der Jungfernfahrt des Express liegt weiter flussabwärts im Nachbarstaat Arkansas.",
+            "note": "Die Flussschlingen ziehen sich durch den bewaldeten Osten des Bundesstaats.",
+            "url": "https://de.maddraxikon.com/index.php?title=Arkansas_River&oldid=126079",
+            "next": "bahntrasse",
+            "zoom": 11,
+            "origin": [
+                123039,
+                206452
+            ],
+            "scale": 1,
+            "scaleWidth": 80,
+            "distance": "5 km",
+            "points": [],
+            "labels": [
+                {
+                    "name": "Arkansas River",
+                    "x": 610,
+                    "y": 334,
+                    "kind": "water"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Anfahrt aus Osten",
+                    "text": "Die Trasse erreicht die Endstation von Osten her. Die Schienenallianz hat eine Verlängerung nach Westen vermessen. Noch enden die Gleise hier."
+                }
+            ]
+        },
+        "grenzkaemme": {
+            "group": "Landschaft",
+            "name": "Grenzkämme",
+            "title": "Wald und Fels",
+            "category": "Grenzland",
+            "description": "Im Südosten von Oklahoma ziehen sich bewaldete Höhenzüge bis zur Grenze zu Arkansas. Zwischen den Kämmen öffnen sich schmale Täler.",
+            "note": "Die Gebirgskämme setzen sich jenseits der Staatsgrenze fort.",
+            "url": "https://de.maddraxikon.com/index.php?title=Oklahoma&oldid=126100",
+            "next": "osten",
+            "zoom": 11,
+            "origin": [
+                123581,
+                208226
+            ],
+            "scale": 1,
+            "scaleWidth": 79,
+            "distance": "5 km",
+            "points": [
+                {
+                    "site": "grenzkaemme-grenze-zu-arkansas",
+                    "x": 993,
+                    "y": 494,
+                    "labelX": 490,
+                    "labelY": 305,
+                    "width": 338,
+                    "next": "osten",
+                    "subtitle": "Waldkämme im Südosten",
+                    "direction": "Waldkämme im Südosten. Lage im Osten des Ausschnitts."
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Grenze zu Arkansas",
+                    "text": "Waldkämme im Südosten. Lage im Osten des Ausschnitts."
+                }
+            ]
+        },
+        "ritt": {
+            "group": "MX 42",
+            "name": "Gesamtstrecke",
+            "title": "Auf zwei Rhiffalos",
+            "category": "Zyklus Meeraka",
+            "description": "Matt und Aruula verlassen die alte Interstate und reiten weiter südlich durch die Prärie. Erst die Rauchsäulen am Ende des Ritts führen sie zum Fort.",
+            "note": "Der Abschnitt misst rund 574 km. MX 44 bestätigt die Durchquerung des Bundesstaats.",
+            "url": "https://de.maddraxikon.com/index.php?title=Nach_eigenen_Regeln&oldid=122676",
+            "next": "aus-arkansas",
+            "cycle": 2,
+            "year": "2517",
+            "zoom": 8,
+            "origin": [
+                14451,
+                25606
+            ],
+            "scale": 1,
+            "scaleWidth": 100,
+            "distance": "50 km",
+            "points": [],
+            "labels": [
+                {
+                    "name": "←  Nach Texx",
+                    "x": 218,
+                    "y": 293,
+                    "kind": "range"
+                },
+                {
+                    "name": "Aus Arkansas",
+                    "x": 1022.5,
+                    "y": 539,
+                    "kind": "range"
+                },
+                {
+                    "name": "Oklahoma City",
+                    "x": 565,
+                    "y": 193,
+                    "kind": "range"
+                },
+                {
+                    "name": "Interstate 40",
+                    "x": 311,
+                    "y": 248,
+                    "kind": "road"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Aus Arkansas",
+                    "text": "Der Weg aus dem Osten folgt den flacheren Passagen zwischen den bewaldeten Rücken. Die Zwischenpunkte sind dem Relief angenähert."
+                }
+            ]
+        },
+        "aus-arkansas": {
+            "group": "MX 42",
+            "name": "Aus Arkansas",
+            "title": "Aus Arkansas",
+            "category": "Ritt nach Westen",
+            "description": "Der Weg aus dem Osten folgt den flacheren Passagen zwischen den bewaldeten Rücken. Die Zwischenpunkte sind dem Relief angenähert.",
+            "note": "MX 44 bestätigt den Ritt durch Oklahoma. Einzelne Zwischenstationen nennt der Rückblick nicht.",
+            "url": "https://de.maddraxikon.com/index.php?title=Arkansas&oldid=126075",
+            "next": "niederungen",
+            "cycle": 2,
+            "year": "2517",
+            "zoom": 10,
+            "origin": [
+                61337,
+                103856
+            ],
+            "scale": 1,
+            "scaleWidth": 79,
+            "distance": "10 km",
+            "points": [],
+            "labels": [
+                {
+                    "name": "Aus Osten",
+                    "x": 866,
+                    "y": 549,
+                    "kind": "range"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Flussniederungen",
+                    "text": "Im Südosten liegen ausgedehnte Wasserflächen zwischen den Hügeln. Die geschätzte Strecke führt über trockenes Gelände und quert Fließgewässer an schmalen Stellen."
+                }
+            ]
+        },
+        "niederungen": {
+            "group": "MX 42",
+            "name": "Südosten",
+            "title": "Flussniederungen",
+            "category": "Ritt nach Westen",
+            "description": "Im Südosten liegen ausgedehnte Wasserflächen zwischen den Hügeln. Die geschätzte Strecke führt über trockenes Gelände und quert Fließgewässer an schmalen Stellen.",
+            "note": "Die gelbe Linie zeigt den geschätzten Ritt in Richtung Westen.",
+            "url": "https://de.maddraxikon.com/index.php?title=Oklahoma&oldid=126100",
+            "next": "am-wasser",
+            "cycle": 2,
+            "year": "2517",
+            "zoom": 10,
+            "origin": [
+                60332,
+                103742
+            ],
+            "scale": 1,
+            "scaleWidth": 80,
+            "distance": "10 km",
+            "points": [],
+            "more": [
+                {
+                    "heading": "Zwischen den Ufern",
+                    "text": "Für die Flussquerungen gibt es keine genauen Ortsangaben. Diese Ansicht zeigt den geschätzten Verlauf zum Abgleich mit den Ufern. Auch der Lagerplatz am namenlosen Fluss bleibt offen."
+                }
+            ]
+        },
+        "am-wasser": {
+            "group": "MX 42",
+            "name": "Z12 · Am Wasser",
+            "title": "Zwischen den Ufern",
+            "category": "Ritt nach Westen",
+            "description": "Für die Flussquerungen gibt es keine genauen Ortsangaben. Diese Ansicht zeigt den geschätzten Verlauf zum Abgleich mit den Ufern. Auch der Lagerplatz am namenlosen Fluss bleibt offen.",
+            "note": "Der Kartenausschnitt legt keinen Rastplatz fest.",
+            "url": "https://de.maddraxikon.com/index.php?title=Oklahoma&oldid=126100",
+            "next": "nach-westen",
+            "cycle": 2,
+            "year": "2517",
+            "zoom": 12,
+            "origin": [
+                240713,
+                415934
+            ],
+            "scale": 1,
+            "scaleWidth": 95,
+            "distance": "3 km",
+            "points": [],
+            "labels": [
+                {
+                    "name": "Ritt nach Westen",
+                    "x": 356,
+                    "y": 595,
+                    "kind": "range"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Südlich der Straße",
+                    "text": "Der geschätzte Weg umgeht größere Seen. Er erreicht weder die Hauptstadt noch das Tal der Nebel. Die Reise durch den Bundesstaat erwähnt Matt rückblickend in MX 44."
+                }
+            ]
+        },
+        "nach-westen": {
+            "group": "MX 42",
+            "name": "Prärie",
+            "title": "Südlich der Straße",
+            "category": "Ritt nach Westen",
+            "description": "Der geschätzte Weg umgeht größere Seen. Er erreicht weder die Hauptstadt noch das Tal der Nebel. Die Reise durch den Bundesstaat erwähnt Matt rückblickend in MX 44.",
+            "note": "Die Linie zeigt einen möglichen Weg durch die Prärie im Jahr 2517.",
+            "url": "https://de.maddraxikon.com/index.php?title=Nach_eigenen_Regeln&oldid=122676",
+            "next": "nach-texx",
+            "cycle": 2,
+            "year": "2517",
+            "zoom": 10,
+            "origin": [
+                59507,
+                103647
+            ],
+            "scale": 1,
+            "scaleWidth": 80,
+            "distance": "10 km",
+            "points": [],
+            "labels": [
+                {
+                    "name": "Prärie",
+                    "x": 573,
+                    "y": 610,
+                    "kind": "range"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Richtung Texx",
+                    "text": "Der Weg führt nach Westen in den Panhandle von Texx. An der Grenze endet der sichtbare Abschnitt, solange das Nachbarland noch nicht freigeschaltet ist."
+                }
+            ]
+        },
+        "nach-texx": {
+            "group": "MX 42",
+            "name": "Nach Texx",
+            "title": "Richtung Texx",
+            "category": "Ritt nach Westen",
+            "description": "Der Weg führt nach Westen in den Panhandle von Texx. An der Grenze endet der sichtbare Abschnitt, solange das Nachbarland noch nicht freigeschaltet ist.",
+            "note": "Von hier aus geht es nach Westen. Der Vergleich zeigt die ursprüngliche Gerade und den geschätzten Weg.",
+            "url": "https://de.maddraxikon.com/index.php?title=Nach_eigenen_Regeln&oldid=122676",
+            "next": "vergleich",
+            "cycle": 2,
+            "year": "2517",
+            "zoom": 10,
+            "origin": [
+                58071,
+                103464
+            ],
+            "scale": 1,
+            "scaleWidth": 80,
+            "distance": "10 km",
+            "points": [],
+            "labels": [
+                {
+                    "name": "←  Nach Texx",
+                    "x": 293.5,
+                    "y": 249,
+                    "kind": "range"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "MX 42 im Vergleich",
+                    "text": "Die frühere Gerade in Rosa schneidet mehrere Seen. Die gelbe Strecke folgt dem Gelände südlich der Interstate. Beide Linien haben dieselben Anschlüsse. Die Zwischenpunkte sind geschätzt."
+                }
+            ]
+        },
+        "vergleich": {
+            "group": "MX 42",
+            "name": "Vergleich",
+            "title": "MX 42 im Vergleich",
+            "category": "Prüfkarte",
+            "description": "Die frühere Gerade in Rosa schneidet mehrere Seen. Die gelbe Strecke folgt dem Gelände südlich der Interstate. Beide Linien haben dieselben Anschlüsse. Die Zwischenpunkte sind geschätzt.",
+            "note": "Die Strecke wächst von 554 auf rund 574 km. Die Anschlüsse im Osten und Westen bleiben erhalten.",
+            "url": "https://de.maddraxikon.com/index.php?title=Nach_eigenen_Regeln&oldid=122676",
+            "next": "ritt",
+            "cycle": 2,
+            "year": "2517",
+            "zoom": 8,
+            "origin": [
+                14451,
+                25606
+            ],
+            "scale": 1,
+            "scaleWidth": 100,
+            "distance": "50 km",
+            "points": [],
+            "labels": [
+                {
+                    "name": "←  Nach Texx",
+                    "x": 218,
+                    "y": 293,
+                    "kind": "range"
+                },
+                {
+                    "name": "Aus Arkansas",
+                    "x": 1022.5,
+                    "y": 539,
+                    "kind": "range"
+                },
+                {
+                    "name": "Oklahoma City",
+                    "x": 565,
+                    "y": 193,
+                    "kind": "range"
+                },
+                {
+                    "name": "Interstate 40",
+                    "x": 311,
+                    "y": 248,
+                    "kind": "road"
+                }
+            ],
+            "annotation": {
+                "heading": "Gelb · 574 km",
+                "text": "Rosa · bisher 554 km",
+                "x": 335,
+                "y": 654,
+                "width": 302
+            },
+            "more": [
+                {
+                    "heading": "Zur Lage",
+                    "text": "Anschlüsse in Arkansas und Texx beibehalten. Der Weg südlich der Interstate weicht Seen und starken Steigungen aus. MX 44 bestätigt den Bundesstaat."
+                }
+            ]
+        },
+        "canton-lake": {
+            "group": "Zeitfenster",
+            "name": "Canton Lake",
+            "title": "Canton Lake",
+            "category": "Vor dem Einschlag",
+            "description": "An dieser Stelle lag der Stausee. Er verschwand, als Erdbeben das Gebiet umformten. Der kleine warme See im heutigen Talkessel wird von Quellen gespeist.",
+            "note": "Der Vergleich zeigt denselben Ausschnitt wie die Karte des Tals im Jahr 2556.",
+            "url": "https://de.maddraxikon.com/index.php?title=Tal_der_Nebel&oldid=126102",
+            "next": "tal-der-nebel",
+            "year": "vor 2012",
+            "zoom": 12,
+            "origin": [
+                236522,
+                410955
+            ],
+            "scale": 1,
+            "scaleWidth": 97,
+            "distance": "3 km",
+            "points": [
+                {
+                    "site": "canton-lake-canton-lake",
+                    "x": 584,
+                    "y": 355,
+                    "labelX": 116,
+                    "labelY": 189,
+                    "width": 310,
+                    "next": "tal-der-nebel",
+                    "subtitle": "Stausee vor dem Einschlag",
+                    "direction": "Stausee vor dem Einschlag. Lage in der Mitte des Ausschnitts."
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Canton Lake",
+                    "text": "Stausee vor dem Einschlag. Lage in der Mitte des Ausschnitts."
+                }
+            ]
+        },
+        "eisenkarawane": {
+            "group": "Zeitfenster",
+            "name": "2030 · Ebene",
+            "title": "Die Eisenkarawane",
+            "category": "Juni 2030",
+            "description": "Östlich des Tals griffen Jäger eine Karawane aus sieben eisernen Wagen an. Unter den vier Befreiten war die Hydritin Ui’gati. Die Ebene zeigt die überlieferte Richtung des Überfalls.",
+            "note": "Die Lage auf der Ebene östlich des Talkessels ist angenähert.",
+            "url": "https://de.maddraxikon.com/index.php?title=Tal_der_Nebel&oldid=126102",
+            "next": "hoehlen",
+            "year": "2030",
+            "zoom": 12,
+            "origin": [
+                237133,
+                411041
+            ],
+            "scale": 1,
+            "scaleWidth": 97,
+            "distance": "3 km",
+            "points": [
+                {
+                    "site": "eisenkarawane-ebene-oestlich-des-tals",
+                    "x": 576,
+                    "y": 406,
+                    "labelX": 722,
+                    "labelY": 211,
+                    "width": 353,
+                    "next": "hoehlen",
+                    "subtitle": "Überfall auf sieben Wagen",
+                    "direction": "Überfall auf sieben Wagen. Lage in der Mitte des Ausschnitts."
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Ebene östlich des Tals",
+                    "text": "Überfall auf sieben Wagen. Lage in der Mitte des Ausschnitts."
+                }
+            ]
+        },
+        "huetten": {
+            "group": "Zeitfenster",
+            "name": "2199 · Hütten",
+            "title": "Hütten am See",
+            "category": "Sommer 2199",
+            "description": "Sieben große Familien lebten damals im Tal. Einige waren aus den Höhlen in Hütten am See gezogen. Sie hielten Biisons und Hühner und bauten Mais, Gemüse und Kräuter an.",
+            "note": "Die Häuser, Gärten und Tierhaltung stammen aus der Zeit der sieben Familien. Seit 2528 ziehen die Ohiyesa umher. Der Hüttenplatz bleibt im Rückblick.",
+            "url": "https://de.maddraxikon.com/index.php?title=Tal_der_Nebel&oldid=126102",
+            "next": "quellsee",
+            "year": "2199",
+            "zoom": 12,
+            "origin": [
+                947337,
+                1644576
+            ],
+            "scale": 4,
+            "scaleWidth": 65,
+            "distance": "500 m",
+            "points": [
+                {
+                    "site": "huetten-warme-hoehlen",
+                    "x": 455,
+                    "y": 366,
+                    "labelX": 72,
+                    "labelY": 244,
+                    "width": 300,
+                    "next": "wohnhoehlen",
+                    "subtitle": "Zuflucht während der Kälte",
+                    "direction": "Zuflucht während der Kälte. Lage in der Mitte des Ausschnitts."
+                },
+                {
+                    "site": "huetten-huetten-am-see",
+                    "x": 640,
+                    "y": 481,
+                    "labelX": 175,
+                    "labelY": 599,
+                    "width": 323,
+                    "next": "quellsee",
+                    "subtitle": "Wohnplätze einiger Familien",
+                    "direction": "Wohnplätze einiger Familien. Lage in der Mitte des Ausschnitts."
+                },
+                {
+                    "site": "huetten-gaerten",
+                    "x": 695,
+                    "y": 493,
+                    "labelX": 778,
+                    "labelY": 624,
+                    "width": 306,
+                    "next": "quellsee",
+                    "subtitle": "Mais, Gemüse und Kräuter",
+                    "direction": "Mais, Gemüse und Kräuter. Lage in der Mitte des Ausschnitts."
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Warme Höhlen",
+                    "text": "Zuflucht während der Kälte. Lage in der Mitte des Ausschnitts."
+                },
+                {
+                    "heading": "Hütten am See",
+                    "text": "Wohnplätze einiger Familien. Lage in der Mitte des Ausschnitts."
+                },
+                {
+                    "heading": "Gärten",
+                    "text": "Mais, Gemüse und Kräuter. Lage in der Mitte des Ausschnitts."
+                }
+            ]
+        },
+        "hochhaeuser": {
+            "group": "Zeitfenster",
+            "name": "2528 · Stadt",
+            "title": "Die alte Skyline",
+            "category": "Juni 2528",
+            "description": "Hohe, von Pflanzen überwachsene Türme prägten das Zentrum. Bei einigen fehlten ganze Wände oder die Spitze. Miki Takeo suchte hier jemanden, der seinen Gedächtnischip reparieren konnte.",
+            "note": "Die damaligen Orte sind im Stadtgebiet angenähert.",
+            "url": "https://de.maddraxikon.com/index.php?title=Oklahoma_City&oldid=126101",
+            "next": "retrologen",
+            "year": "2528",
+            "zoom": 12,
+            "origin": [
+                1008470,
+                1736954
+            ],
+            "scale": 4.2,
+            "scaleWidth": 67,
+            "distance": "500 m",
+            "points": [
+                {
+                    "site": "hochhaeuser-unternehmen",
+                    "x": 488,
+                    "y": 323,
+                    "labelX": 93,
+                    "labelY": 159,
+                    "width": 309,
+                    "next": "retrologen",
+                    "subtitle": "Sammelstelle für alte Technik",
+                    "direction": "Sammelstelle für alte Technik. Lage in der Mitte des Ausschnitts."
+                },
+                {
+                    "site": "hochhaeuser-orginali-street",
+                    "x": 503,
+                    "y": 377,
+                    "labelX": 746,
+                    "labelY": 290,
+                    "width": 319,
+                    "next": "retrologen",
+                    "subtitle": "Zum Unternehmen von Jim",
+                    "direction": "Zum Unternehmen von Jim. Lage in der Mitte des Ausschnitts."
+                },
+                {
+                    "site": "hochhaeuser-werkstatt-von-bob",
+                    "x": 411,
+                    "y": 518,
+                    "labelX": 78,
+                    "labelY": 605,
+                    "width": 314,
+                    "next": "retrologen",
+                    "subtitle": "Retrologen und Monitore",
+                    "direction": "Retrologen und Monitore. Lage in der Mitte des Ausschnitts."
+                },
+                {
+                    "site": "hochhaeuser-ueberwucherte-tuerme",
+                    "x": 584,
+                    "y": 446,
+                    "labelX": 768,
+                    "labelY": 583,
+                    "width": 322,
+                    "next": "zentrum",
+                    "subtitle": "Schäden an den Fassaden",
+                    "direction": "Schäden an den Fassaden. Lage in der Mitte des Ausschnitts."
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Unternehmen",
+                    "text": "Sammelstelle für alte Technik. Lage in der Mitte des Ausschnitts."
+                },
+                {
+                    "heading": "Orginali Street",
+                    "text": "Zum Unternehmen von Jim. Lage in der Mitte des Ausschnitts."
+                },
+                {
+                    "heading": "Werkstatt von Bob",
+                    "text": "Retrologen und Monitore. Lage in der Mitte des Ausschnitts."
+                },
+                {
+                    "heading": "Überwucherte Türme",
+                    "text": "Schäden an den Fassaden. Lage in der Mitte des Ausschnitts."
+                }
+            ]
+        },
+        "retrologen": {
+            "group": "Zeitfenster",
+            "name": "Retrologen",
+            "title": "Die Retrologen",
+            "category": "Juni 2528",
+            "description": "Bob reparierte den Chip in seiner Werkstatt mit Monitoren und feinen Werkzeugen. Am Ende der Orginali Street sammelte ein Unternehmen alte Technik.",
+            "note": "Bobs Werkstatt und Jims Betrieb sind getrennte Schauplätze. Der Betrieb liegt am Ende der Straße. Ihr Fortbestand bis 2556 ist offen.",
+            "url": "https://de.maddraxikon.com/index.php?title=Ein_zweites_Leben&oldid=122620",
+            "next": "zentrum",
+            "year": "2528",
+            "zoom": 12,
+            "origin": [
+                1008470,
+                1736954
+            ],
+            "scale": 4.2,
+            "scaleWidth": 67,
+            "distance": "500 m",
+            "points": [
+                {
+                    "site": "retrologen-unternehmen",
+                    "x": 488,
+                    "y": 323,
+                    "labelX": 93,
+                    "labelY": 159,
+                    "width": 309,
+                    "next": "zentrum",
+                    "subtitle": "Sammelstelle für alte Technik",
+                    "direction": "Sammelstelle für alte Technik. Lage in der Mitte des Ausschnitts."
+                },
+                {
+                    "site": "retrologen-orginali-street",
+                    "x": 503,
+                    "y": 377,
+                    "labelX": 746,
+                    "labelY": 290,
+                    "width": 319,
+                    "next": "hochhaeuser",
+                    "subtitle": "Zum Unternehmen von Jim",
+                    "direction": "Zum Unternehmen von Jim. Lage in der Mitte des Ausschnitts."
+                },
+                {
+                    "site": "retrologen-werkstatt-von-bob",
+                    "x": 411,
+                    "y": 518,
+                    "labelX": 78,
+                    "labelY": 605,
+                    "width": 314,
+                    "next": "zentrum",
+                    "subtitle": "Retrologen und Monitore",
+                    "direction": "Retrologen und Monitore. Lage in der Mitte des Ausschnitts."
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Unternehmen",
+                    "text": "Sammelstelle für alte Technik. Lage in der Mitte des Ausschnitts."
+                },
+                {
+                    "heading": "Orginali Street",
+                    "text": "Zum Unternehmen von Jim. Lage in der Mitte des Ausschnitts."
+                },
+                {
+                    "heading": "Werkstatt von Bob",
+                    "text": "Retrologen und Monitore. Lage in der Mitte des Ausschnitts."
+                }
+            ]
+        },
+        "lager": {
+            "group": "Zeitfenster",
+            "name": "2555 · Lager",
+            "title": "Lager vor der Kluft",
+            "category": "Mai 2555",
+            "description": "Devopeake brachte einen mobilen Bohrturm. Nach Sabotageakten und dem Einsturz des Zugangs zog die Firma ab. Das Lager gehört zur Vorgeschichte der verschütteten Kluft.",
+            "note": "Die Rückblende zeigt die offene Kluft vor der Sprengung.",
+            "url": "https://de.maddraxikon.com/index.php?title=Devopeake_Oil%26Gas&oldid=116703",
+            "next": "schieferkluft",
+            "year": "2555",
+            "zoom": 12,
+            "origin": [
+                663778,
+                1152040
+            ],
+            "scale": 2.8,
+            "scaleWidth": 91,
+            "distance": "1 km",
+            "points": [
+                {
+                    "site": "lager-lager-von-devopeake",
+                    "x": 634,
+                    "y": 411,
+                    "labelX": 752,
+                    "labelY": 579,
+                    "width": 353,
+                    "next": "schieferkluft",
+                    "subtitle": "Mobiler Bohrturm und Wachen",
+                    "direction": "Mobiler Bohrturm und Wachen. Lage in der Mitte des Ausschnitts."
+                },
+                {
+                    "site": "lager-zufahrt-im-schiefer",
+                    "x": 495,
+                    "y": 285,
+                    "labelX": 697,
+                    "labelY": 164,
+                    "width": 335,
+                    "next": "schieferkluft",
+                    "subtitle": "Vor der Sprengung",
+                    "direction": "Vor der Sprengung. Lage in der Mitte des Ausschnitts."
+                },
+                {
+                    "site": "lager-im-tal",
+                    "x": 307,
+                    "y": 114,
+                    "labelX": 32,
+                    "labelY": 313,
+                    "width": 339,
+                    "next": "ohiyesa",
+                    "subtitle": "Begegnung mit dem Voraustrupp",
+                    "direction": "Begegnung mit dem Voraustrupp. Lage im Nordwesten des Ausschnitts."
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Lager von Devopeake",
+                    "text": "Mobiler Bohrturm und Wachen. Lage in der Mitte des Ausschnitts."
+                },
+                {
+                    "heading": "Zufahrt im Schiefer",
+                    "text": "Vor der Sprengung. Lage in der Mitte des Ausschnitts."
+                },
+                {
+                    "heading": "Im Tal",
+                    "text": "Begegnung mit dem Voraustrupp. Lage im Nordwesten des Ausschnitts."
+                }
+            ]
+        },
+        "ohiyesa": {
+            "group": "Zeitfenster",
+            "name": "Ohiyesa",
+            "title": "Bei den Ohiyesa",
+            "category": "Mai 2555",
+            "description": "Mit Wambli erreichen Matt und Aruula den Treck der Ohiyesa. Sie gehen mit Chief Mahpiya auf die Jagd. Abends erzählt Howahkan am Lagerfeuer vom Skinwalker. Der Treck hatte keinen festen Standort.",
+            "note": "Der Ausschnitt zeigt die Landschaft westlich der Stadt. Einen festen Lagerplatz gab es hier nicht.",
+            "url": "https://de.maddraxikon.com/index.php?title=Skinwalker&oldid=122422",
+            "next": "heiliger-ort",
+            "year": "2555",
+            "zoom": 12,
+            "origin": [
+                236949,
+                412232
+            ],
+            "scale": 1,
+            "scaleWidth": 97,
+            "distance": "3 km",
+            "points": [],
+            "annotation": {
+                "heading": "Ein Lager auf Zeit",
+                "text": "Treck, Jagd und Lagerfeuer im Mai 2555",
+                "x": 362,
+                "y": 601,
+                "width": 428
+            },
+            "more": [
+                {
+                    "heading": "Zur Lage",
+                    "text": "Das Gespräch mit Chief Mahpiya und Howahkans Bericht gehören zum Treck. Sein Standort ist nicht sicher genug für einen festen Marker."
+                }
+            ]
+        }
+    },
+    "sites": {
+        "oklahoma-city": {
+            "name": "Oklahoma City",
+            "title": "Oklahoma City",
+            "category": "Stadt",
+            "kind": "town",
+            "description": "Seit die Bahn die Stadt erreicht hat, entstehen neue Hotels und Fabriken. Vom Zentrum aus liegt der Bahnhof nur wenige Hundert Meter südöstlich.",
+            "note": "Der Bahnhofsmarker ist nach Südosten versetzt. Seine Bezugslinie zeigt die Lage nahe dem Stadtzentrum.",
+            "url": "https://de.maddraxikon.com/index.php?title=Oklahoma_City&oldid=126101"
+        },
+        "tal-der-nebel": {
+            "name": "Tal der Nebel",
+            "title": "Tal der Nebel",
+            "category": "Heiliger Ort",
+            "kind": "facility",
+            "description": "Über dem Grasland und den Nadelwäldern ragen die Kämme auf. Gegenüber der verschütteten Kluft liegt der kleine See. Heiße Quellen speisen ihn. An seinen Hängen öffnen sich die Höhlen der Vorfahren.",
+            "note": "Das Tal liegt im früheren Becken des Canton Lake. Der einzige mit Fahrzeugen befahrbare Zugang ist verschüttet.",
+            "url": "https://de.maddraxikon.com/index.php?title=Tal_der_Nebel&oldid=126102"
+        },
+        "tinker-air-force-base": {
+            "name": "Tinker Air Force Base",
+            "title": "Tinker Air Force Base",
+            "category": "Früherer Ort",
+            "kind": "old",
+            "description": "Die Rollbahnen sind verschwunden. Die ebene Fläche ist nur dünn bewachsen. Hier setzte die DARK FORCE FIVE im Mai 2555 Matt, Aruula und PROTO ab. Leroii Sanders erwartete sie schon.",
+            "note": "Rund 13 km trennen das Gelände vom Stadtzentrum.",
+            "url": "https://de.maddraxikon.com/index.php?title=Tinker_Air_Force_Base&oldid=126103"
+        },
+        "bahnhof": {
+            "name": "Bahnhof",
+            "title": "Bahnhof",
+            "category": "Trans-Meeraka-Linie",
+            "kind": "facility",
+            "description": "Am vierten Tag erreicht der erste Express die Endstation. Hier übergeben die Reisenden Greevs Leichnam den Behörden. Der Zug soll zweimal in der Woche zwischen Oklahoma und Waashton verkehren.",
+            "note": "Die Endstation liegt hier am historischen Santa Fe Depot. Der genaue Standort ist nicht überliefert.",
+            "url": "https://de.maddraxikon.com/index.php?title=Trans-Meeraka-Express_(Zug)&oldid=121222"
+        },
+        "stadtplan-oklahoma-city": {
+            "name": "Oklahoma City",
+            "title": "Oklahoma City",
+            "category": "Stadtplan",
+            "kind": "town",
+            "description": "Cafés und Saloons säumen die Straßen. Zwischen Lastwagen und Kutschen wächst der Verkehr. Greev besaß hier ein Haus. Vom Handel mit alter Militärtechnik berichtet Varrgo Tenn.",
+            "note": "Kern der alten Stadt.",
+            "url": "https://de.maddraxikon.com/index.php?title=Oklahoma_City&oldid=126101"
+        },
+        "stadtplan-bahnhof": {
+            "name": "Bahnhof",
+            "title": "Bahnhof",
+            "category": "Trans-Meeraka-Linie",
+            "kind": "facility",
+            "description": "Am vierten Tag erreicht der erste Express die Endstation. Hier übergeben die Reisenden Greevs Leichnam den Behörden. Der Zug soll zweimal in der Woche zwischen Oklahoma und Waashton verkehren.",
+            "note": "Endstation des Express.",
+            "url": "https://de.maddraxikon.com/index.php?title=Trans-Meeraka-Express_(Zug)&oldid=121222"
+        },
+        "stadtplan-hotels-und-gasthaeuser": {
+            "name": "Hotels und Gasthäuser",
+            "title": "Hotels und Gasthäuser",
+            "category": "Stadtplan",
+            "kind": "facility",
+            "description": "Cafés und Saloons säumen die Straßen. Zwischen Lastwagen und Kutschen wächst der Verkehr. Greev besaß hier ein Haus. Vom Handel mit alter Militärtechnik berichtet Varrgo Tenn.",
+            "note": "Seit Eröffnung der Bahn.",
+            "url": "https://de.maddraxikon.com/index.php?title=Oklahoma_City&oldid=126101"
+        },
+        "stadtplan-fabriken-am-stadtrand": {
+            "name": "Fabriken am Stadtrand",
+            "title": "Fabriken am Stadtrand",
+            "category": "Stadtrand",
+            "kind": "facility",
+            "description": "In den Ruinen entstehen Fabriken. Die Bahn ermöglicht den Transport der Waren in den Osten Meerakas. Schon 2555 kam ein mobiler Bohrturm auf dem Schienenweg in die Stadt.",
+            "note": "Waren für den Osten.",
+            "url": "https://de.maddraxikon.com/index.php?title=Oklahoma_City&oldid=126101"
+        },
+        "zentrum-zentrum": {
+            "name": "Zentrum",
+            "title": "Zentrum",
+            "category": "Juni 2528",
+            "kind": "facility",
+            "description": "Hohe, von Pflanzen überwachsene Türme prägten das Zentrum. Bei einigen fehlten ganze Wände oder die Spitze. Miki Takeo suchte hier jemanden, der seinen Gedächtnischip reparieren konnte.",
+            "note": "Untere Geschosse der Türme.",
+            "url": "https://de.maddraxikon.com/index.php?title=Oklahoma_City&oldid=126101"
+        },
+        "zentrum-domizil-von-greev": {
+            "name": "Domizil von Greev",
+            "title": "Domizil von Greev",
+            "category": "Stadtplan",
+            "kind": "facility",
+            "description": "Cafés und Saloons säumen die Straßen. Zwischen Lastwagen und Kutschen wächst der Verkehr. Greev besaß hier ein Haus. Vom Handel mit alter Militärtechnik berichtet Varrgo Tenn.",
+            "note": "Leiter der Schienenallianz.",
+            "url": "https://de.maddraxikon.com/index.php?title=Toorman_Greev&oldid=121201"
+        },
+        "zentrum-caf-s-und-saloons": {
+            "name": "Cafés und Saloons",
+            "title": "Cafés und Saloons",
+            "category": "Stadtplan",
+            "kind": "facility",
+            "description": "Cafés und Saloons säumen die Straßen. Zwischen Lastwagen und Kutschen wächst der Verkehr. Greev besaß hier ein Haus. Vom Handel mit alter Militärtechnik berichtet Varrgo Tenn.",
+            "note": "An den Straßen.",
+            "url": "https://de.maddraxikon.com/index.php?title=Oklahoma_City&oldid=126101"
+        },
+        "zentrum-schwarzmarkt": {
+            "name": "Schwarzmarkt",
+            "title": "Schwarzmarkt",
+            "category": "Stadtplan",
+            "kind": "facility",
+            "description": "Cafés und Saloons säumen die Straßen. Zwischen Lastwagen und Kutschen wächst der Verkehr. Greev besaß hier ein Haus. Vom Handel mit alter Militärtechnik berichtet Varrgo Tenn.",
+            "note": "Bericht von Varrgo Tenn.",
+            "url": "https://de.maddraxikon.com/index.php?title=Varrgo_Tenn&oldid=121209"
+        },
+        "zentrum-neue-unterkuenfte": {
+            "name": "Neue Unterkünfte",
+            "title": "Neue Unterkünfte",
+            "category": "Stadtplan",
+            "kind": "facility",
+            "description": "Der Trans-Meeraka-Express endet hier. Händler und Reisende kommen mit der Bahn, Waren verlassen die Stadt nach Osten. Die Ortszeichen führen zu den Schauplätzen im Zentrum und am Stadtrand.",
+            "note": "Hotels für Bahnreisende.",
+            "url": "https://de.maddraxikon.com/index.php?title=Oklahoma_City&oldid=126101"
+        },
+        "zentrum-bahnhof": {
+            "name": "Bahnhof",
+            "title": "Bahnhof",
+            "category": "Trans-Meeraka-Linie",
+            "kind": "facility",
+            "description": "Am vierten Tag erreicht der erste Express die Endstation. Hier übergeben die Reisenden Greevs Leichnam den Behörden. Der Zug soll zweimal in der Woche zwischen Oklahoma und Waashton verkehren.",
+            "note": "Ankunft aus Waashton.",
+            "url": "https://de.maddraxikon.com/index.php?title=Trans-Meeraka-Express_(Zug)&oldid=121222"
+        },
+        "bahnhof-endstation": {
+            "name": "Endstation",
+            "title": "Endstation",
+            "category": "Trans-Meeraka-Linie",
+            "kind": "facility",
+            "description": "Am vierten Tag erreicht der erste Express die Endstation. Hier übergeben die Reisenden Greevs Leichnam den Behörden. Der Zug soll zweimal in der Woche zwischen Oklahoma und Waashton verkehren.",
+            "note": "Trans-Meeraka-Express.",
+            "url": "https://de.maddraxikon.com/index.php?title=Trans-Meeraka-Express&oldid=122893"
+        },
+        "bahnhof-zufahrt": {
+            "name": "Zufahrt",
+            "title": "Zufahrt",
+            "category": "Eisenbahn",
+            "kind": "facility",
+            "description": "Die Trasse erreicht die Endstation von Osten her. Die Schienenallianz hat eine Verlängerung nach Westen vermessen. Noch enden die Gleise hier.",
+            "note": "Letzter Abschnitt der Bahn.",
+            "url": "https://de.maddraxikon.com/index.php?title=Trans-Meeraka-Linie&oldid=126078"
+        },
+        "fabriken-fabriken-in-den-ruinen": {
+            "name": "Fabriken in den Ruinen",
+            "title": "Fabriken in den Ruinen",
+            "category": "Eisenbahn",
+            "kind": "facility",
+            "description": "Die Trasse erreicht die Endstation von Osten her. Die Schienenallianz hat eine Verlängerung nach Westen vermessen. Noch enden die Gleise hier.",
+            "note": "Warenversand per Bahn.",
+            "url": "https://de.maddraxikon.com/index.php?title=Trans-Meeraka-Linie&oldid=126078"
+        },
+        "tinker-tinker-air-force-base": {
+            "name": "Tinker Air Force Base",
+            "title": "Tinker Air Force Base",
+            "category": "Früherer Ort",
+            "kind": "old",
+            "description": "Die Rollbahnen sind verschwunden. Die ebene Fläche ist nur dünn bewachsen. Hier setzte die DARK FORCE FIVE im Mai 2555 Matt, Aruula und PROTO ab. Leroii Sanders erwartete sie schon.",
+            "note": "Gelände ohne Rollbahnen.",
+            "url": "https://de.maddraxikon.com/index.php?title=Tinker_Air_Force_Base&oldid=126103"
+        },
+        "verschuettete-kluft": {
+            "name": "Verschüttete Kluft",
+            "title": "Verschüttete Kluft",
+            "category": "Südosthang",
+            "kind": "facility",
+            "description": "Nahe dem früheren Zugang tritt Öl aus dem Fels. 2555 kamen die ersten Prospektoren. Die Ohiyesa vertrieben sie. Die Firma richtete ihr Lager vor dem Tal ein.",
+            "note": "Die Kluft liegt im Entwurf im Südosten. Einfahrt vor der Sprengung etwa 10 m breit. Die beiden Hänge und der Ölaustritt sind angenähert.",
+            "url": "https://de.maddraxikon.com/index.php?title=Devopeake_Oil%26Gas&oldid=116703"
+        },
+        "quellsee": {
+            "name": "Quellsee",
+            "title": "Quellsee",
+            "category": "Heiße Quellen",
+            "kind": "facility",
+            "description": "In kalten Nächten steigt Nebel vom kleinen See auf und zieht zwischen die Bäume. Unter den Hügeln erwärmt das Quellwasser den Fels. Die Höhlen boten in der langen Kälte Schutz.",
+            "note": "Kleiner See gegenüber dem früheren Zugang. Die Lage der Quellen, der Uferverlauf und die Ausdehnung des Nebels sind geschätzt.",
+            "url": "https://de.maddraxikon.com/index.php?title=Tal_der_Nebel&oldid=126102"
+        },
+        "erdspalten": {
+            "name": "Erdspalten",
+            "title": "Erdspalten",
+            "category": "Nördlich des Tals",
+            "kind": "facility",
+            "description": "2199 verschwanden Chaska und Palaiti nach einem Streit über die Öffnung des Tals. Im folgenden Juni fanden Jäger ihre Körper nördlich des Tals in den Spalten.",
+            "note": "Die Spalten sind nördlich des Tals belegt. Ihre Gestalt und die Lage des Fundgebiets im Jahr 2200 folgen dem Gelände im Entwurf.",
+            "url": "https://de.maddraxikon.com/index.php?title=Tal_der_Nebel&oldid=126102"
+        },
+        "talboden-kleiner-quellsee": {
+            "name": "Kleiner Quellsee",
+            "title": "Kleiner Quellsee",
+            "category": "Heiße Quellen",
+            "kind": "facility",
+            "description": "In kalten Nächten steigt Nebel vom kleinen See auf und zieht zwischen die Bäume. Unter den Hügeln erwärmt das Quellwasser den Fels. Die Höhlen boten in der langen Kälte Schutz.",
+            "note": "Nebel in kalten Nächten.",
+            "url": "https://de.maddraxikon.com/index.php?title=Tal_der_Nebel&oldid=126102"
+        },
+        "talboden-talboden": {
+            "name": "Talboden",
+            "title": "Talboden",
+            "category": "Heiliger Ort",
+            "kind": "facility",
+            "description": "Über dem Grasland und den Nadelwäldern ragen die Kämme auf. Gegenüber der verschütteten Kluft liegt der kleine See. Heiße Quellen speisen ihn. An seinen Hängen öffnen sich die Höhlen der Vorfahren.",
+            "note": "Gras und Nadelwälder.",
+            "url": "https://de.maddraxikon.com/index.php?title=Tal_der_Nebel&oldid=126102"
+        },
+        "talboden-oel-am-hang": {
+            "name": "Öl am Hang",
+            "title": "Öl am Hang",
+            "category": "Südosthang",
+            "kind": "facility",
+            "description": "Nahe dem früheren Zugang tritt Öl aus dem Fels. 2555 kamen die ersten Prospektoren. Die Ohiyesa vertrieben sie. Die Firma richtete ihr Lager vor dem Tal ein.",
+            "note": "Im Schiefer nahe der Kluft.",
+            "url": "https://de.maddraxikon.com/index.php?title=Devopeake_Oil%26Gas&oldid=116703"
+        },
+        "quellsee-heisse-quellen": {
+            "name": "Heiße Quellen",
+            "title": "Heiße Quellen",
+            "category": "Überlieferung",
+            "kind": "facility",
+            "description": "Für Howahkan sind die Höhlen der heiligste Ort im Tal. Eine Zeichnung aus der Frühzeit hilft Matt und Aruula, die Erzählungen über den Skinwalker zu verstehen.",
+            "note": "Sie speisen den kleinen See.",
+            "url": "https://de.maddraxikon.com/index.php?title=Skinwalker&oldid=122422"
+        },
+        "quellsee-hoehlen-der-vorfahren": {
+            "name": "Höhlen der Vorfahren",
+            "title": "Höhlen der Vorfahren",
+            "category": "Hügel am See",
+            "kind": "facility",
+            "description": "Warmes Wasser fließt im Gestein. In der langen Kälteperiode lebten die Vorfahren der Ohiyesa in diesem verzweigten System. In einer kleineren Höhle bewahren sie ihre Erinnerungsstücke auf.",
+            "note": "Im warmen Fels.",
+            "url": "https://de.maddraxikon.com/index.php?title=Tal_der_Nebel&oldid=126102"
+        },
+        "quellsee-quellsee": {
+            "name": "Quellsee",
+            "title": "Quellsee",
+            "category": "Talboden",
+            "kind": "facility",
+            "description": "Im windgeschützten Tal wächst Gras zwischen Nadelwäldern. Die Ohiyesa verehren hier das Wakan Tanka. Der Legende nach wacht der Skinwalker über das Tal.",
+            "note": "Warmes Wasser im Kessel.",
+            "url": "https://de.maddraxikon.com/index.php?title=Tal_der_Nebel&oldid=126102"
+        },
+        "suedosthang-verschuettete-kluft": {
+            "name": "Verschüttete Kluft",
+            "title": "Verschüttete Kluft",
+            "category": "Versperrter Zugang",
+            "kind": "facility",
+            "description": "Die Einfahrt war nur etwa zehn Meter breit. Im Mai 2555 stürzte sie bei einer Sprengung ein. Eine Räumung hätte Jahrzehnte gedauert. Devopeake gab das Vorhaben auf.",
+            "note": "Einzige frühere Zufahrt.",
+            "url": "https://de.maddraxikon.com/index.php?title=Tal_der_Nebel&oldid=126102"
+        },
+        "suedosthang-oelaustritt": {
+            "name": "Ölaustritt",
+            "title": "Ölaustritt",
+            "category": "Südosthang",
+            "kind": "facility",
+            "description": "Nahe dem früheren Zugang tritt Öl aus dem Fels. 2555 kamen die ersten Prospektoren. Die Ohiyesa vertrieben sie. Die Firma richtete ihr Lager vor dem Tal ein.",
+            "note": "Im Schiefer am Hang.",
+            "url": "https://de.maddraxikon.com/index.php?title=Devopeake_Oil%26Gas&oldid=116703"
+        },
+        "suedosthang-bergpfade": {
+            "name": "Bergpfade",
+            "title": "Bergpfade",
+            "category": "Heiliger Ort",
+            "kind": "facility",
+            "description": "Die Ohiyesa ziehen seit 2528 als Nomaden umher. Sie bleiben nur für einige Monate im Tal. Über die Berge führen schmale Pfade. Für Fahrzeuge ist der Zugang versperrt.",
+            "note": "Nur schmale Wege.",
+            "url": "https://de.maddraxikon.com/index.php?title=Ohiyesa&oldid=121236"
+        },
+        "suedosthang-frueheres-lager": {
+            "name": "Früheres Lager",
+            "title": "Früheres Lager",
+            "category": "Mai 2555",
+            "kind": "facility",
+            "description": "Devopeake brachte einen mobilen Bohrturm. Nach Sabotageakten und dem Einsturz des Zugangs zog die Firma ab. Das Lager gehört zur Vorgeschichte der verschütteten Kluft.",
+            "note": "Devopeake im Mai 2555.",
+            "url": "https://de.maddraxikon.com/index.php?title=Devopeake_Oil%26Gas&oldid=116703"
+        },
+        "schieferkluft-die-sprengstelle": {
+            "name": "Die Sprengstelle",
+            "title": "Die Sprengstelle",
+            "category": "Mai 2555",
+            "kind": "facility",
+            "description": "Devopeake brachte einen mobilen Bohrturm. Nach Sabotageakten und dem Einsturz des Zugangs zog die Firma ab. Das Lager gehört zur Vorgeschichte der verschütteten Kluft.",
+            "note": "Seit Mai 2555 verschüttet.",
+            "url": "https://de.maddraxikon.com/index.php?title=Devopeake_Oil%26Gas&oldid=116703"
+        },
+        "erdspalten-erdspalten-im-norden": {
+            "name": "Erdspalten im Norden",
+            "title": "Erdspalten im Norden",
+            "category": "Nördlich des Tals",
+            "kind": "facility",
+            "description": "2199 verschwanden Chaska und Palaiti nach einem Streit über die Öffnung des Tals. Im folgenden Juni fanden Jäger ihre Körper nördlich des Tals in den Spalten.",
+            "note": "Fundort im Jahr 2200.",
+            "url": "https://de.maddraxikon.com/index.php?title=Tal_der_Nebel&oldid=126102"
+        },
+        "hoehlen-heisse-quellen": {
+            "name": "Heiße Quellen",
+            "title": "Heiße Quellen",
+            "category": "Überlieferung",
+            "kind": "facility",
+            "description": "Für Howahkan sind die Höhlen der heiligste Ort im Tal. Eine Zeichnung aus der Frühzeit hilft Matt und Aruula, die Erzählungen über den Skinwalker zu verstehen.",
+            "note": "Sie speisen den kleinen See.",
+            "url": "https://de.maddraxikon.com/index.php?title=Skinwalker&oldid=122422"
+        },
+        "hoehlen-hoehlen-der-vorfahren": {
+            "name": "Höhlen der Vorfahren",
+            "title": "Höhlen der Vorfahren",
+            "category": "Wohnhöhlen",
+            "kind": "facility",
+            "description": "Betten, Regale und Kisten sind in den Höhlen erhalten. 2057 brachten die Ohiyesa hier drei Kinder unter, die nach einem Überfall zu ihnen gelangt waren.",
+            "note": "Im warmen Fels.",
+            "url": "https://de.maddraxikon.com/index.php?title=Tal_der_Nebel&oldid=126102"
+        },
+        "hoehlen-quellsee": {
+            "name": "Quellsee",
+            "title": "Quellsee",
+            "category": "Talboden",
+            "kind": "facility",
+            "description": "Im windgeschützten Tal wächst Gras zwischen Nadelwäldern. Die Ohiyesa verehren hier das Wakan Tanka. Der Legende nach wacht der Skinwalker über das Tal.",
+            "note": "Warmes Wasser im Kessel.",
+            "url": "https://de.maddraxikon.com/index.php?title=Tal_der_Nebel&oldid=126102"
+        },
+        "hoehlen-kleinere-hoehle": {
+            "name": "Kleinere Höhle",
+            "title": "Kleinere Höhle",
+            "category": "Erinnerungsstücke",
+            "kind": "facility",
+            "description": "In der kleineren Höhle liegen Fotos und Zeichnungen neben einem Funkgerät. Die Aufzeichnungen der Vorfahren bewahrt der Stamm in einem Schrank auf.",
+            "note": "Erinnerungsstücke.",
+            "url": "https://de.maddraxikon.com/index.php?title=Tal_der_Nebel&oldid=126102"
+        },
+        "grasland-blueten-in-der-praerie": {
+            "name": "Blüten in der Prärie",
+            "title": "Blüten in der Prärie",
+            "category": "Westen",
+            "kind": "facility",
+            "description": "Zwischen den vereinzelten Wäldern grasen Biisons. Hier im Westen führt die alte Interstate von Amarillo nach Oklahoma City. Auf dem Weg dorthin durchquerte Miki Takeo 2528 das Gebiet.",
+            "note": "Vegetation westlich der Stadt.",
+            "url": "https://de.maddraxikon.com/index.php?title=Interstate_40&oldid=126077"
+        },
+        "grenzkaemme-grenze-zu-arkansas": {
+            "name": "Grenze zu Arkansas",
+            "title": "Grenze zu Arkansas",
+            "category": "Osten",
+            "kind": "facility",
+            "description": "Die bewaldeten Höhen setzen sich nach Arkansas fort. Die Trans-Meeraka-Linie führt an der Bergkette vorbei. Am Arkansas River überquert sie auf einem Steinviadukt eine Schlucht jenseits der Grenze.",
+            "note": "Waldkämme im Südosten.",
+            "url": "https://de.maddraxikon.com/index.php?title=Ozark_Mountains&oldid=126080"
+        },
+        "canton-lake-canton-lake": {
+            "name": "Canton Lake",
+            "title": "Canton Lake",
+            "category": "Heiliger Ort",
+            "kind": "old",
+            "description": "Über dem Grasland und den Nadelwäldern ragen die Kämme auf. Gegenüber der verschütteten Kluft liegt der kleine See. Heiße Quellen speisen ihn. An seinen Hängen öffnen sich die Höhlen der Vorfahren.",
+            "note": "Stausee vor dem Einschlag.",
+            "url": "https://de.maddraxikon.com/index.php?title=Tal_der_Nebel&oldid=126102"
+        },
+        "eisenkarawane-ebene-oestlich-des-tals": {
+            "name": "Ebene östlich des Tals",
+            "title": "Ebene östlich des Tals",
+            "category": "Hügel am See",
+            "kind": "old",
+            "description": "Warmes Wasser fließt im Gestein. In der langen Kälteperiode lebten die Vorfahren der Ohiyesa in diesem verzweigten System. In einer kleineren Höhle bewahren sie ihre Erinnerungsstücke auf.",
+            "note": "Überfall auf sieben Wagen.",
+            "url": "https://de.maddraxikon.com/index.php?title=Tal_der_Nebel&oldid=126102"
+        },
+        "huetten-warme-hoehlen": {
+            "name": "Warme Höhlen",
+            "title": "Warme Höhlen",
+            "category": "Wohnhöhlen",
+            "kind": "old",
+            "description": "Betten, Regale und Kisten sind in den Höhlen erhalten. 2057 brachten die Ohiyesa hier drei Kinder unter, die nach einem Überfall zu ihnen gelangt waren.",
+            "note": "Zuflucht während der Kälte.",
+            "url": "https://de.maddraxikon.com/index.php?title=Tal_der_Nebel&oldid=126102"
+        },
+        "huetten-huetten-am-see": {
+            "name": "Hütten am See",
+            "title": "Hütten am See",
+            "category": "Sommer 2199",
+            "kind": "old",
+            "description": "Sieben große Familien lebten damals im Tal. Einige waren aus den Höhlen in Hütten am See gezogen. Sie hielten Biisons und Hühner und bauten Mais, Gemüse und Kräuter an.",
+            "note": "Wohnplätze einiger Familien.",
+            "url": "https://de.maddraxikon.com/index.php?title=Tal_der_Nebel&oldid=126102"
+        },
+        "huetten-gaerten": {
+            "name": "Gärten",
+            "title": "Gärten",
+            "category": "Sommer 2199",
+            "kind": "old",
+            "description": "Sieben große Familien lebten damals im Tal. Einige waren aus den Höhlen in Hütten am See gezogen. Sie hielten Biisons und Hühner und bauten Mais, Gemüse und Kräuter an.",
+            "note": "Mais, Gemüse und Kräuter.",
+            "url": "https://de.maddraxikon.com/index.php?title=Tal_der_Nebel&oldid=126102"
+        },
+        "hochhaeuser-unternehmen": {
+            "name": "Unternehmen",
+            "title": "Unternehmen",
+            "category": "Juni 2528",
+            "kind": "old",
+            "description": "Hohe, von Pflanzen überwachsene Türme prägten das Zentrum. Bei einigen fehlten ganze Wände oder die Spitze. Miki Takeo suchte hier jemanden, der seinen Gedächtnischip reparieren konnte.",
+            "note": "Sammelstelle für alte Technik.",
+            "url": "https://de.maddraxikon.com/index.php?title=Oklahoma_City&oldid=126101"
+        },
+        "hochhaeuser-orginali-street": {
+            "name": "Orginali Street",
+            "title": "Orginali Street",
+            "category": "Juni 2528",
+            "kind": "old",
+            "description": "Bob reparierte den Chip in seiner Werkstatt mit Monitoren und feinen Werkzeugen. Am Ende der Orginali Street sammelte ein Unternehmen alte Technik.",
+            "note": "Zum Unternehmen von Jim.",
+            "url": "https://de.maddraxikon.com/index.php?title=Ein_zweites_Leben&oldid=122620"
+        },
+        "hochhaeuser-werkstatt-von-bob": {
+            "name": "Werkstatt von Bob",
+            "title": "Werkstatt von Bob",
+            "category": "Juni 2528",
+            "kind": "old",
+            "description": "Bob reparierte den Chip in seiner Werkstatt mit Monitoren und feinen Werkzeugen. Am Ende der Orginali Street sammelte ein Unternehmen alte Technik.",
+            "note": "Retrologen und Monitore.",
+            "url": "https://de.maddraxikon.com/index.php?title=Ein_zweites_Leben&oldid=122620"
+        },
+        "hochhaeuser-ueberwucherte-tuerme": {
+            "name": "Überwucherte Türme",
+            "title": "Überwucherte Türme",
+            "category": "Stadtplan",
+            "kind": "old",
+            "description": "Cafés und Saloons säumen die Straßen. Zwischen Lastwagen und Kutschen wächst der Verkehr. Greev besaß hier ein Haus. Vom Handel mit alter Militärtechnik berichtet Varrgo Tenn.",
+            "note": "Schäden an den Fassaden.",
+            "url": "https://de.maddraxikon.com/index.php?title=Oklahoma_City&oldid=126101"
+        },
+        "retrologen-unternehmen": {
+            "name": "Unternehmen",
+            "title": "Unternehmen",
+            "category": "Juni 2528",
+            "kind": "old",
+            "description": "Bob reparierte den Chip in seiner Werkstatt mit Monitoren und feinen Werkzeugen. Am Ende der Orginali Street sammelte ein Unternehmen alte Technik.",
+            "note": "Sammelstelle für alte Technik.",
+            "url": "https://de.maddraxikon.com/index.php?title=Oklahoma_City&oldid=126101"
+        },
+        "retrologen-orginali-street": {
+            "name": "Orginali Street",
+            "title": "Orginali Street",
+            "category": "Juni 2528",
+            "kind": "old",
+            "description": "Hohe, von Pflanzen überwachsene Türme prägten das Zentrum. Bei einigen fehlten ganze Wände oder die Spitze. Miki Takeo suchte hier jemanden, der seinen Gedächtnischip reparieren konnte.",
+            "note": "Zum Unternehmen von Jim.",
+            "url": "https://de.maddraxikon.com/index.php?title=Oklahoma_City&oldid=126101"
+        },
+        "retrologen-werkstatt-von-bob": {
+            "name": "Werkstatt von Bob",
+            "title": "Werkstatt von Bob",
+            "category": "Juni 2528",
+            "kind": "old",
+            "description": "Bob reparierte den Chip in seiner Werkstatt mit Monitoren und feinen Werkzeugen. Am Ende der Orginali Street sammelte ein Unternehmen alte Technik.",
+            "note": "Retrologen und Monitore.",
+            "url": "https://de.maddraxikon.com/index.php?title=Bob&oldid=117014"
+        },
+        "lager-lager-von-devopeake": {
+            "name": "Lager von Devopeake",
+            "title": "Lager von Devopeake",
+            "category": "Mai 2555",
+            "kind": "old",
+            "description": "Devopeake brachte einen mobilen Bohrturm. Nach Sabotageakten und dem Einsturz des Zugangs zog die Firma ab. Das Lager gehört zur Vorgeschichte der verschütteten Kluft.",
+            "note": "Mobiler Bohrturm und Wachen.",
+            "url": "https://de.maddraxikon.com/index.php?title=Devopeake_Oil%26Gas&oldid=116703"
+        },
+        "lager-zufahrt-im-schiefer": {
+            "name": "Zufahrt im Schiefer",
+            "title": "Zufahrt im Schiefer",
+            "category": "Versperrter Zugang",
+            "kind": "old",
+            "description": "Die Einfahrt war nur etwa zehn Meter breit. Im Mai 2555 stürzte sie bei einer Sprengung ein. Eine Räumung hätte Jahrzehnte gedauert. Devopeake gab das Vorhaben auf.",
+            "note": "Vor der Sprengung.",
+            "url": "https://de.maddraxikon.com/index.php?title=Tal_der_Nebel&oldid=126102"
+        },
+        "lager-im-tal": {
+            "name": "Im Tal",
+            "title": "Im Tal",
+            "category": "Mai 2555",
+            "kind": "old",
+            "description": "Mit Wambli erreichen Matt und Aruula den Treck der Ohiyesa. Sie gehen mit Chief Mahpiya auf die Jagd. Abends erzählt Howahkan am Lagerfeuer vom Skinwalker. Der Treck hatte keinen festen Standort.",
+            "note": "Begegnung mit dem Voraustrupp.",
+            "url": "https://de.maddraxikon.com/index.php?title=Skinwalker&oldid=122422"
+        }
+    },
+    "chapters": {
+        "wohnhoehlen": {
+            "name": "Wohnhöhlen",
+            "title": "DIE LANGE KÄLTE",
+            "text": "Betten, Regale und Kisten blieben im verzweigten System erhalten. Die Wärme des Wassers machte den Fels bewohnbar."
+        },
+        "erinnerungen": {
+            "name": "Kleinere Höhle",
+            "title": "ERINNERUNGEN DER OHIYESA",
+            "text": "Ein Schrank schützt die Aufzeichnungen der Vorfahren. Fotos, Zeichnungen und ein Funkgerät erinnern an die Zeit nach dem Einschlag."
+        },
+        "heiliger-ort": {
+            "name": "Überlieferung",
+            "title": "HOWAHKANS BERICHT",
+            "text": "Die Medizinfrau erzählt vom Hüter der heiligen Orte. In den alten Höhlen fällt Matt und Aruula eine Zeichnung auf."
+        }
+    }
+}

@@ -1,0 +1,90 @@
+.oklahoma-caves:not([hidden]) {
+    display: grid;
+    grid-template-columns: 42.2% 1fr;
+    min-height: 100%;
+    background: var(--ink);
+    color: var(--paper);
+    container-type: inline-size;
+}
+.oklahoma-shore {
+    position: relative;
+    overflow: hidden;
+    container-type: inline-size;
+}
+.oklahoma-shore img {
+    position: absolute;
+    width: 237%;
+    max-width: none;
+    height: auto;
+    left: -58.6%;
+    top: 50%;
+    transform: translateY(-50%);
+}
+.oklahoma-shore button {
+    position: absolute;
+    top: calc(50% - 15.2cqw);
+    left: 35%;
+    transform: translate(-50%, -50%);
+    width: 32px;
+    height: 32px;
+}
+.oklahoma-shore .place-symbol {
+    display: block;
+    width: 100%;
+    height: 100%;
+    font-size: 32px;
+    --place-dot: #fff9eb;
+}
+.oklahoma-shore .plan-name {
+    color: white;
+    font: bold max(14px, 4.3cqw) Georgia, serif;
+    text-shadow: 0 1px 3px #001318, 0 0 3px #001318;
+}
+.oklahoma-shore button .plan-name { left: 50%; top: -14px; }
+.oklahoma-shore > .plan-name { left: 66%; top: calc(50% + 10cqw); }
+.oklahoma-shore > div {
+    position: absolute;
+    bottom: 0;
+    padding: 5%;
+    background: #0d2939ef;
+    font-size: max(14px, 3.5cqw);
+}
+.oklahoma-shore small { display: block; margin-top: 1em; color: #b7e3ea; }
+.oklahoma-caves strong {
+    display: block;
+    color: var(--gold);
+    text-transform: uppercase;
+    font: 600 .85em/1.5 ui-monospace, monospace;
+    margin-bottom: .6em;
+}
+.oklahoma-caves section {
+    display: grid;
+    gap: 1.3cqw;
+    grid-template-rows: auto auto auto repeat(3, 1fr);
+    padding: 2.8cqw;
+    font-size: max(14px, 1.45cqw);
+}
+.oklahoma-caves h3 { font: bold 1.85em Georgia, serif; }
+.oklahoma-caves section p { color: #b7e3ea; }
+.oklahoma-caves section button {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 1.45em;
+    background: #194b5b;
+    border-radius: .8em;
+    padding: 1.1em;
+    font-weight: 500;
+    text-align: left;
+    line-height: 1.4;
+}
+.oklahoma-caves section b { display: block; font: bold 1.42em/1.35 Georgia, serif; }
+.oklahoma-caves section button::after { content: '→'; color: var(--gold); }
+.oklahoma-caves section button:hover { outline: 2px solid var(--gold); }
+.oklahoma-caves section [aria-current="true"] { background: var(--mint); color: var(--ink); }
+.oklahoma-caves section [aria-current="true"]::after { content: '●'; color: var(--teal); }
+.oklahoma-caves [aria-current="true"] strong { color: var(--teal); }
+@media (max-width: 760px) {
+    .oklahoma-caves:not([hidden]) { grid-template-columns: 1fr; }
+    .oklahoma-shore { height: max(370px, 105cqw); }
+    .oklahoma-caves section { gap: 10px; padding: 16px; grid-template-rows: auto; }
+}
