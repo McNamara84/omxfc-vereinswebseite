@@ -734,6 +734,11 @@ test('Calfoonien unlocks for 50 Baxx and links the El’ay map to its interactiv
     await expect(plan).toBeVisible();
     await expect(plan.getByText('Tempel der Lady', { exact: true })).toBeVisible();
     await page.setViewportSize({ width: 390, height: 844 });
+    const scan = await new AxeBuilder({ page })
+        .include('dialog[data-atlas="calfoonien"]')
+        .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
+        .analyze();
+    expect(scan.violations.map(({ id, nodes }) => [id, nodes.map(node => node.target)])).toEqual([]);
     await plan.locator('[data-section="arco-plaza"]').press('Space');
     await expect(plan).toBeHidden();
     await expect(dialog.locator('[data-plan-year]')).toHaveText('2517–2521');
