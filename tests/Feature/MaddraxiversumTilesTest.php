@@ -56,7 +56,7 @@ test('each detail catalogue covers every zoom through 12 and references private 
             $this->assertSame([1024, 1024, IMAGETYPE_WEBP], array_slice(getimagesize($path), 0, 3), $path);
         }
     }
-})->with(['ittalya', 'suizza', 'doyzland', 'beljeq', 'fraace', 'britana', 'alanta', 'sveedi', 'thul-izela', 'new-york', 'new-jersey', 'sylvaania', 'district-of-columbia', 'maryland', 'floydaa', 'virginia', 'tennessee', 'north-carolina', 'south-carolina', 'georgia', 'texx', 'arkansas', 'new-mexico', 'oklahoma', 'arizona', 'nevada', 'calfoonien', 'nordmeer', 'pazifa', 'midaa', 'randmeere']);
+})->with(['ittalya', 'suizza', 'doyzland', 'beljeq', 'fraace', 'britana', 'alanta', 'sveedi', 'thul-izela', 'new-york', 'new-jersey', 'sylvaania', 'district-of-columbia', 'maryland', 'floydaa', 'virginia', 'tennessee', 'north-carolina', 'south-carolina', 'georgia', 'texx', 'arkansas', 'new-mexico', 'oklahoma', 'arizona', 'nevada', 'calfoonien', 'oregon', 'nordmeer', 'pazifa', 'midaa', 'randmeere']);
 
 test('low zoom tiles reuse the rendered PNG only after authorization and for matching source, coordinates and fog', function (): void {
     $owner = $this->unlockedMapMember(['doyzland']);
@@ -238,6 +238,12 @@ test('all six detail levels return the right 256 pixel crop under the fog', func
         [12, 902, 1619, 153, 233], [12, 898, 1618, 224, 12], [12, 891, 1614, 50, 77],
         [12, 927, 1697, 93, 100], [12, 962, 1693, 192, 5], [12, 972, 1689, 104, 163],
         [12, 939, 1719, 200, 61], [12, 889, 1619, 50, 214], [12, 887, 1619, 113, 216],
+    ]],
+    'Oregon von der Küste bis ins Hochland' => ['oregon', [
+        [7, 20, 45, 97, 200], [8, 40, 91, 194, 144], [9, 81, 183, 132, 32],
+        [10, 163, 366, 9, 65], [11, 326, 732, 19, 131], [12, 652, 1465, 38, 7],
+        [12, 652, 1464, 99, 221], [12, 663, 1467, 83, 117], [12, 632, 1500, 212, 20],
+        [12, 677, 1489, 52, 58],
     ]],
     'Calfoonien von Heerlon bis Borrego Springs' => ['calfoonien', [
         [7, 21, 51, 245, 28], [8, 43, 102, 234, 56], [9, 87, 204, 212, 112],

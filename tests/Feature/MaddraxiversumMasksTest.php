@@ -16,10 +16,10 @@ beforeEach(function (): void {
     config(['app.testing_minimal_layout' => true, 'app.testing_minimal_belohnungen_admin' => true]);
 });
 
-// Läuft in der CI getrennt und ohne Xdebug, das die 33.554.432 Durchläufe um ein Mehrfaches
+// Läuft in der CI getrennt und ohne Xdebug, das die 67.108.864 Durchläufe um ein Mehrfaches
 // verlangsamt. Dieselben Zeilen messen die übrigen Kartentests.
 test('all masks grant exactly their countries and the corresponding places', function (): void {
-    $counts = ['suizza' => 5, 'doyzland' => 55, 'beljeq' => 4, 'fraace' => 17, 'britana' => 46, 'sveedi' => 13, 'thul-izela' => 3, 'new-york' => 7, 'new-jersey' => 3, 'sylvaania' => 12, 'district-of-columbia' => 7, 'maryland' => 8, 'floydaa' => 8, 'virginia' => 19, 'tennessee' => 5, 'north-carolina' => 6, 'south-carolina' => 2, 'georgia' => 4, 'texx' => 10, 'arkansas' => 2, 'new-mexico' => 22, 'oklahoma' => 7, 'arizona' => 13, 'nevada' => 7, 'calfoonien' => 45];
+    $counts = ['suizza' => 5, 'doyzland' => 55, 'beljeq' => 4, 'fraace' => 17, 'britana' => 46, 'sveedi' => 13, 'thul-izela' => 3, 'new-york' => 7, 'new-jersey' => 3, 'sylvaania' => 12, 'district-of-columbia' => 7, 'maryland' => 8, 'floydaa' => 8, 'virginia' => 19, 'tennessee' => 5, 'north-carolina' => 6, 'south-carolina' => 2, 'georgia' => 4, 'texx' => 10, 'arkansas' => 2, 'new-mexico' => 22, 'oklahoma' => 7, 'arizona' => 13, 'nevada' => 7, 'calfoonien' => 45, 'oregon' => 1];
     $combinations = 1 << count($counts);
     $places = json_decode(file_get_contents(resource_path('maps/maddraxiversum/places.json')), true, flags: JSON_THROW_ON_ERROR);
     $geometry = new MaddraxiversumGeometry;
@@ -30,9 +30,9 @@ test('all masks grant exactly their countries and the corresponding places', fun
     // Jede Kombination hat eigene Rechte und einen eigenen Cache-Schlüssel.
     // Nach dem ersten Byte gruppieren. So bleiben alle Kombinationen prüfbar,
     // ohne Millionen Hash-Tabelleneinträge gleichzeitig im Speicher zu halten.
-    // Schon eindeutige 16-Byte-Präfixe belegen eindeutige vollständige Schlüssel.
-    // Bei 25 Ländern würden allein die 32-Byte-Schlüssel das 1-GiB-Testlimit füllen.
-    $prefixBytes = 16;
+    // Schon eindeutige 10-Byte-Präfixe belegen eindeutige vollständige Schlüssel.
+    // Bei 26 Ländern belegen 10 Bytes pro Kombination 640 MiB vor dem Aufteilen der Buckets.
+    $prefixBytes = 10;
     $buckets = array_fill(0, 256, '');
     for ($mask = 0; $mask < $combinations; $mask++) {
         $countries = [];

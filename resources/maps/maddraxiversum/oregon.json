@@ -1,0 +1,1777 @@
+{
+    "name": "Oregon",
+    "sections": {
+        "meeraka": {
+            "group": "Karte",
+            "name": "Z6 · Meeraka",
+            "title": "Oregon",
+            "category": "Meeraka",
+            "year": "2556",
+            "description": "Zwischen den Felsstränden der Pazifa-See und den Schneebergen zieht sich ein Streifen Tundra nach Norden. Dort öffnet sich die Bucht von Pootland.",
+            "note": "",
+            "url": "https://de.maddraxikon.com/index.php?title=Oregon&oldid=125173",
+            "next": "oregon",
+            "points": [
+                {
+                    "site": "pootland",
+                    "x": 494,
+                    "y": 314,
+                    "width": 104,
+                    "direction": "Am Westufer der U-förmigen Bucht.",
+                    "next": "pootland",
+                    "marker": true,
+                    "labelX": 519,
+                    "labelY": 314
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Pootland",
+                    "text": "Die Stadt liegt am Fuß des westlichen Höhenzugs. Die Zufahrt zur Pazifa-See öffnet sich nach Norden."
+                }
+            ],
+            "mapImage": "karte-meeraka",
+            "zoom": 6,
+            "origin": [
+                2115,
+                5546
+            ],
+            "scale": 1,
+            "scaleWidth": 114,
+            "distance": "200 km",
+            "labels": [
+                {
+                    "name": "Oregon",
+                    "kind": "state",
+                    "x": 596,
+                    "y": 420
+                },
+                {
+                    "name": "Pazifa-See",
+                    "kind": "water",
+                    "x": 239,
+                    "y": 439
+                }
+            ]
+        },
+        "oregon": {
+            "group": "Karte",
+            "name": "Z7 · Oregon",
+            "title": "Vom Meer ins Hochland",
+            "category": "Meeraka",
+            "year": "2556",
+            "description": "Im Nordwesten liegt Pootland am Ende einer langen Wasserstraße. Jenseits des Küstensaums weichen die niedrigen Hügel einem verschneiten Kamm. Im Osten wird das Land trockener.",
+            "note": "",
+            "url": "https://de.maddraxikon.com/index.php?title=Oregon&oldid=125173",
+            "next": "norden",
+            "points": [
+                {
+                    "site": "pootland",
+                    "x": 391,
+                    "y": 219,
+                    "width": 104,
+                    "direction": "Am Westufer der U-förmigen Bucht.",
+                    "next": "pootland",
+                    "marker": true,
+                    "labelX": 416,
+                    "labelY": 219
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Pootland",
+                    "text": "Die Stadt liegt am Fuß des westlichen Höhenzugs. Die Zufahrt zur Pazifa-See öffnet sich nach Norden."
+                }
+            ],
+            "mapImage": "karte-oregon",
+            "zoom": 7,
+            "origin": [
+                4826,
+                11501
+            ],
+            "scale": 1,
+            "scaleWidth": 114,
+            "distance": "100 km",
+            "labels": [
+                {
+                    "name": "Oregon",
+                    "kind": "state",
+                    "x": 596,
+                    "y": 431
+                },
+                {
+                    "name": "Pazifa-See",
+                    "kind": "water",
+                    "x": 106,
+                    "y": 456
+                }
+            ]
+        },
+        "norden": {
+            "group": "Karte",
+            "name": "Z8 · Norden",
+            "title": "Vor dem Eis",
+            "category": "Meeraka",
+            "year": "2556",
+            "description": "Nördlich von Pootland lag das ewige Eis. Noch 2545 reichte weiter nördlich ein Gletscher fast bis an ein Turmfundament heran. Wie weit das Eis 2556 zurückgewichen ist, bleibt offen.",
+            "note": "",
+            "url": "https://de.maddraxikon.com/index.php?title=Sjettle&oldid=121085",
+            "next": "zufahrt",
+            "points": [
+                {
+                    "site": "pootland",
+                    "x": 541,
+                    "y": 325,
+                    "width": 104,
+                    "direction": "Am Westufer der U-förmigen Bucht.",
+                    "next": "pootland",
+                    "marker": true,
+                    "labelX": 566,
+                    "labelY": 325
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Pootland",
+                    "text": "Die Stadt liegt am Fuß des westlichen Höhenzugs. Die Zufahrt zur Pazifa-See öffnet sich nach Norden."
+                }
+            ],
+            "mapImage": "karte-norden",
+            "zoom": 8,
+            "origin": [
+                9893,
+                23115
+            ],
+            "scale": 1,
+            "scaleWidth": 116,
+            "distance": "50 km",
+            "labels": [
+                {
+                    "name": "Pazifa-See",
+                    "kind": "water",
+                    "x": 120,
+                    "y": 501
+                }
+            ]
+        },
+        "zufahrt": {
+            "group": "Karte",
+            "name": "Z9 · Zufahrt",
+            "title": "Bis nach Pootland",
+            "category": "Meeraka",
+            "year": "2556",
+            "description": "Vom Pazifik aus führt der Seeweg zwischen den Höhenzügen hindurch. Er folgt der gefluteten Niederung nach Osten und biegt dann nach Süden in Richtung Pootland ab.",
+            "note": "",
+            "url": "https://de.maddraxikon.com/index.php?title=Oregon&oldid=125173",
+            "next": "bucht",
+            "points": [
+                {
+                    "site": "pootland",
+                    "x": 892,
+                    "y": 609,
+                    "width": 104,
+                    "direction": "Am Westufer der U-förmigen Bucht.",
+                    "next": "pootland",
+                    "marker": true,
+                    "labelX": 917,
+                    "labelY": 609
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Pootland",
+                    "text": "Die Stadt liegt am Fuß des westlichen Höhenzugs. Die Zufahrt zur Pazifa-See öffnet sich nach Norden."
+                }
+            ],
+            "mapImage": "karte-zufahrt",
+            "zoom": 9,
+            "origin": [
+                19977,
+                46272
+            ],
+            "scale": 1,
+            "scaleWidth": 118,
+            "distance": "25 km",
+            "labels": [
+                {
+                    "name": "Pazifa-See",
+                    "kind": "water",
+                    "x": 120,
+                    "y": 526
+                }
+            ]
+        },
+        "bucht": {
+            "group": "Karte",
+            "name": "Z10 · Bucht",
+            "title": "Am Ende der Bucht",
+            "category": "Meeraka",
+            "year": "2556",
+            "description": "Das frühere Portland lag landeinwärts. Seit der Kometenkatastrophe reicht das Meer bis vor die Stadt. Am Westufer der U-förmigen Bucht liegen die Landestellen.",
+            "note": "",
+            "url": "https://de.maddraxikon.com/index.php?title=Pootland&oldid=125174",
+            "next": "ufer",
+            "points": [
+                {
+                    "site": "pootland",
+                    "x": 589,
+                    "y": 570,
+                    "width": 104,
+                    "direction": "Am Westufer der U-förmigen Bucht.",
+                    "next": "pootland",
+                    "marker": true,
+                    "labelX": 614,
+                    "labelY": 570
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Pootland",
+                    "text": "Die Stadt liegt am Fuß des westlichen Höhenzugs. Die Zufahrt zur Pazifa-See öffnet sich nach Norden."
+                }
+            ],
+            "mapImage": "karte-bucht",
+            "zoom": 10,
+            "origin": [
+                41149,
+                93192
+            ],
+            "scale": 1,
+            "scaleWidth": 94,
+            "distance": "10 km"
+        },
+        "ufer": {
+            "group": "Karte",
+            "name": "Z11 · Ufer",
+            "title": "Das Westufer",
+            "category": "Meeraka",
+            "year": "2556",
+            "description": "Am Fuß des Höhenzugs drängen sich die Holzhäuser zwischen Hang und Wasser. Wenn der Boden auftaut, überqueren die Bewohner die schlammigen Straßen auf hölzernen Stegen.",
+            "note": "",
+            "url": "https://de.maddraxikon.com/index.php?title=Pootland&oldid=125174",
+            "next": "hafen",
+            "points": [
+                {
+                    "site": "pootland",
+                    "x": 571,
+                    "y": 519,
+                    "width": 104,
+                    "direction": "Am Westufer der U-förmigen Bucht.",
+                    "next": "pootland",
+                    "marker": true,
+                    "labelX": 596,
+                    "labelY": 519
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Pootland",
+                    "text": "Die Stadt liegt am Fuß des westlichen Höhenzugs. Die Zufahrt zur Pazifa-See öffnet sich nach Norden."
+                }
+            ],
+            "mapImage": "karte-ufer",
+            "zoom": 11,
+            "origin": [
+                82904,
+                187005
+            ],
+            "scale": 1,
+            "scaleWidth": 93,
+            "distance": "5 km"
+        },
+        "hafen": {
+            "group": "Karte",
+            "name": "Z12 · Stadt",
+            "title": "Pootland",
+            "category": "Meeraka",
+            "year": "2556",
+            "description": "Im Mai 2518 erreichten Matt, Aruula und Aiko den Hafen. Sie suchten ein Schiff nach Norden, doch bis zum Herbst war alles ausgebucht.",
+            "note": "",
+            "url": "https://de.maddraxikon.com/index.php?title=Pootland&oldid=125174",
+            "next": "pootland",
+            "points": [
+                {
+                    "site": "pootland",
+                    "x": 550,
+                    "y": 460,
+                    "width": 104,
+                    "direction": "Am Westufer der U-förmigen Bucht.",
+                    "next": "pootland",
+                    "marker": true,
+                    "labelX": 421,
+                    "labelY": 460
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Pootland",
+                    "text": "Die Stadt liegt am Fuß des westlichen Höhenzugs. Die Zufahrt zur Pazifa-See öffnet sich nach Norden."
+                }
+            ],
+            "mapImage": "karte-hafen",
+            "zoom": 12,
+            "origin": [
+                166401,
+                374587
+            ],
+            "scale": 1,
+            "scaleWidth": 112,
+            "distance": "3 km"
+        },
+        "suedgrenze": {
+            "group": "Landschaft",
+            "name": "Z8 · Südgrenze",
+            "title": "An Calfooniens Grenze",
+            "category": "Meeraka",
+            "year": "2556",
+            "description": "Der Küstenstreifen setzt sich nach Norden fort. Südlich der Grenze beginnt Calfoonien, das eine eigene Freischaltung hat.",
+            "note": "",
+            "url": "https://de.maddraxikon.com/index.php?title=Oregon&oldid=125173",
+            "next": "felsstrand",
+            "points": [],
+            "more": [
+                {
+                    "heading": "Orientierung",
+                    "text": "Der Kamm liegt östlich der Küstentundra. Westlich des Küstenstreifens erstreckt sich die Pazifa-See."
+                }
+            ],
+            "mapImage": "karte-suedgrenze",
+            "zoom": 8,
+            "origin": [
+                9755,
+                23782
+            ],
+            "scale": 1,
+            "scaleWidth": 111,
+            "distance": "50 km",
+            "labels": [
+                {
+                    "name": "Pazifa-See",
+                    "kind": "water",
+                    "x": 170,
+                    "y": 442
+                }
+            ]
+        },
+        "felsstrand": {
+            "group": "Landschaft",
+            "name": "Z12 · Felsstrand",
+            "title": "Wo die Wellen brechen",
+            "category": "Meeraka",
+            "year": "2556",
+            "description": "Entlang der felsigen Küste trifft die Brandung der Pazifa-See auf die Tundra. Helle Säume zeichnen flache Buchten nach. Die zerklüfteten Hänge am Meer bleiben steinig.",
+            "note": "",
+            "url": "https://de.maddraxikon.com/index.php?title=Oregon&oldid=125173",
+            "next": "praerie",
+            "points": [],
+            "more": [
+                {
+                    "heading": "Orientierung",
+                    "text": "Der Kamm liegt östlich der Küstentundra. Westlich des Küstenstreifens erstreckt sich die Pazifa-See."
+                }
+            ],
+            "mapImage": "karte-felsstrand",
+            "zoom": 12,
+            "origin": [
+                161429,
+                383615
+            ],
+            "scale": 1,
+            "scaleWidth": 108,
+            "distance": "3 km",
+            "labels": [
+                {
+                    "name": "Pazifa-See",
+                    "kind": "water",
+                    "x": 172,
+                    "y": 429
+                }
+            ]
+        },
+        "praerie": {
+            "group": "Landschaft",
+            "name": "Z12 · Prärie",
+            "title": "Die Prärie",
+            "category": "Meeraka",
+            "year": "2556",
+            "description": "In den kurzen Sommernächten jagen die Mols im Grasland. Sucher spüren für sie die Beute auf. Wenn die Dunkelheit zu kurz für die Jagd wird, dringen die Tiere bis in die Stadt vor.",
+            "note": "",
+            "url": "https://de.maddraxikon.com/index.php?title=Mol&oldid=122874",
+            "next": "schneekamm",
+            "points": [],
+            "more": [
+                {
+                    "heading": "Orientierung",
+                    "text": "Der Kamm liegt östlich der Küstentundra. Westlich des Küstenstreifens erstreckt sich die Pazifa-See."
+                }
+            ],
+            "mapImage": "karte-praerie",
+            "zoom": 12,
+            "origin": [
+                167371,
+                374533
+            ],
+            "scale": 1,
+            "scaleWidth": 112,
+            "distance": "3 km"
+        },
+        "schneekamm": {
+            "group": "Landschaft",
+            "name": "Z12 · Schneekamm",
+            "title": "Berge im Osten",
+            "category": "Meeraka",
+            "year": "2556",
+            "description": "Auf dem Weg nach Norden hatten die Reisenden das Meer links und Schneeberge rechts. Hier folgt die Schneedecke den Gipfeln und den hohen Flanken der Kaskaden.",
+            "note": "",
+            "url": "https://de.maddraxikon.com/index.php?title=Oregon&oldid=125173",
+            "next": "binnenland",
+            "points": [],
+            "more": [
+                {
+                    "heading": "Orientierung",
+                    "text": "Der Kamm liegt östlich der Küstentundra. Westlich des Küstenstreifens erstreckt sich die Pazifa-See."
+                }
+            ],
+            "mapImage": "karte-schneekamm",
+            "zoom": 12,
+            "origin": [
+                169235,
+                375264
+            ],
+            "scale": 1,
+            "scaleWidth": 112,
+            "distance": "3 km"
+        },
+        "binnenland": {
+            "group": "Landschaft",
+            "name": "Z9 · Binnenland",
+            "title": "Hinter den Gipfeln",
+            "category": "Meeraka",
+            "year": "2556",
+            "description": "Östlich der Schneekette zeichnen Höhenrücken, Täler und Wasserläufe das Binnenland. Für diesen Teil Oregons verzeichnet das Maddraxikon keine weiteren benannten Siedlungen.",
+            "note": "",
+            "url": "https://de.maddraxikon.com/index.php?title=Oregon&oldid=125173",
+            "next": "muendung",
+            "points": [],
+            "more": [
+                {
+                    "heading": "Orientierung",
+                    "text": "Der Kamm liegt östlich der Küstentundra. Westlich des Küstenstreifens erstreckt sich die Pazifa-See."
+                }
+            ],
+            "mapImage": "karte-binnenland",
+            "zoom": 9,
+            "origin": [
+                21095,
+                47249
+            ],
+            "scale": 1,
+            "scaleWidth": 114,
+            "distance": "25 km"
+        },
+        "muendung": {
+            "group": "Landschaft",
+            "name": "Z10 · Mündung",
+            "title": "Zur offenen See",
+            "category": "Meeraka",
+            "year": "2556",
+            "description": "Zwischen Inseln und flachen Ufern öffnet sich die Mündung zur Pazifa-See. Hier beginnt die Fahrt auf offener See.",
+            "note": "",
+            "url": "https://de.maddraxikon.com/index.php?title=Pootland&oldid=125174",
+            "next": "hafen",
+            "points": [],
+            "more": [
+                {
+                    "heading": "Orientierung",
+                    "text": "Der Kamm liegt östlich der Küstentundra. Westlich des Küstenstreifens erstreckt sich die Pazifa-See."
+                }
+            ],
+            "mapImage": "karte-muendung",
+            "zoom": 10,
+            "origin": [
+                40229,
+                92620
+            ],
+            "scale": 1,
+            "scaleWidth": 95,
+            "distance": "10 km",
+            "labels": [
+                {
+                    "name": "Pazifa-See",
+                    "kind": "water",
+                    "x": 137,
+                    "y": 538
+                }
+            ]
+        },
+        "pootland": {
+            "group": "Pootland",
+            "name": "Pootland",
+            "title": "Pootland",
+            "category": "Hafenstadt",
+            "year": "2556",
+            "description": "Die Schiffbauer der Stadt sind weit über die Bucht hinaus bekannt. 2518 flohen die Menschen vor den Mols auf die Schiffe. Der Plan zeigt den Hafen und die Gassen in dieser Zeit.",
+            "note": "",
+            "url": "https://de.maddraxikon.com/index.php?title=Pootland&oldid=125174",
+            "next": "hafenplan",
+            "points": [
+                {
+                    "site": "pootland",
+                    "x": 550,
+                    "y": 460,
+                    "width": 104,
+                    "direction": "Am Westufer der U-förmigen Bucht.",
+                    "next": "hafenplan",
+                    "marker": true,
+                    "labelX": 421,
+                    "labelY": 460
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Pootland",
+                    "text": "Die Stadt liegt am Fuß des westlichen Höhenzugs. Die Zufahrt zur Pazifa-See öffnet sich nach Norden."
+                }
+            ],
+            "mapImage": "karte-hafen",
+            "zoom": 12,
+            "origin": [
+                166401,
+                374587
+            ],
+            "scale": 1,
+            "scaleWidth": 112,
+            "distance": "3 km"
+        },
+        "hafenplan": {
+            "group": "Pootland",
+            "name": "Stadtplan",
+            "title": "Zwischen den Stegen",
+            "category": "Rückblick",
+            "year": "2518",
+            "description": "Die Markierungen führen zu den Schauplätzen aus MX 60. Im Hafen suchen die Gefährten eine Passage nach Norden. Als die Crooches fliehen, läuft die Stadt zu den Schiffen.",
+            "note": "Schematischer Plan von 2518. Lage und Abstände sind angenähert.",
+            "url": "https://de.maddraxikon.com/index.php?title=Pootland&oldid=125174",
+            "next": "mol-gaenge",
+            "points": [
+                {
+                    "site": "kai",
+                    "x": 843,
+                    "y": 404,
+                    "width": 136,
+                    "direction": "Am mittleren Kai im Osten der Stadt, direkt an der Bucht.",
+                    "next": "mol-gaenge",
+                    "marker": true,
+                    "labelX": 868,
+                    "labelY": 404,
+                    "pinNumber": 1
+                },
+                {
+                    "site": "werften",
+                    "x": 559,
+                    "y": 118,
+                    "width": 98,
+                    "direction": "Nördlich der Landestellen am Ufer.",
+                    "next": "mol-gaenge",
+                    "marker": true,
+                    "labelX": 436,
+                    "labelY": 118,
+                    "pinNumber": 2
+                },
+                {
+                    "site": "holzhaeuser",
+                    "x": 318,
+                    "y": 299,
+                    "width": 116,
+                    "direction": "Im Zentrum, westlich von Markt und Hafen.",
+                    "next": "mol-gaenge",
+                    "marker": true,
+                    "labelX": 177,
+                    "labelY": 299,
+                    "pinNumber": 3
+                },
+                {
+                    "site": "markt",
+                    "x": 598,
+                    "y": 449,
+                    "width": 79,
+                    "direction": "Zwischen den Holzhäusern und dem Hafen.",
+                    "next": "mol-gaenge",
+                    "marker": true,
+                    "labelX": 623,
+                    "labelY": 449,
+                    "pinNumber": 4
+                },
+                {
+                    "site": "tavernen",
+                    "x": 729,
+                    "y": 592,
+                    "width": 109,
+                    "direction": "Südlich der Landestellen am Rand der Häuserzeilen.",
+                    "next": "mol-gaenge",
+                    "marker": true,
+                    "labelX": 754,
+                    "labelY": 592,
+                    "pinNumber": 5
+                },
+                {
+                    "site": "bach",
+                    "x": 390,
+                    "y": 669,
+                    "width": 69,
+                    "direction": "Am südlichen Stadtrand, südöstlich der Villa.",
+                    "next": "mol-gaenge",
+                    "marker": true,
+                    "labelX": 415,
+                    "labelY": 669,
+                    "pinNumber": 6
+                },
+                {
+                    "site": "villa",
+                    "x": 195,
+                    "y": 603,
+                    "width": 117,
+                    "direction": "Südwestlich des Zentrums, nördlich des Bachs.",
+                    "next": "mol-gaenge",
+                    "marker": true,
+                    "labelX": 53,
+                    "labelY": 603,
+                    "pinNumber": 7
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Landestellen",
+                    "text": "Am mittleren Kai im Osten der Stadt, direkt an der Bucht."
+                },
+                {
+                    "heading": "Werften",
+                    "text": "Nördlich der Landestellen am Ufer."
+                },
+                {
+                    "heading": "Holzhäuser",
+                    "text": "Im Zentrum, westlich von Markt und Hafen."
+                },
+                {
+                    "heading": "Markt",
+                    "text": "Zwischen den Holzhäusern und dem Hafen."
+                },
+                {
+                    "heading": "Tavernen",
+                    "text": "Südlich der Landestellen am Rand der Häuserzeilen."
+                },
+                {
+                    "heading": "Bach",
+                    "text": "Am südlichen Stadtrand, südöstlich der Villa."
+                },
+                {
+                    "heading": "Maadis Villa",
+                    "text": "Südwestlich des Zentrums, nördlich des Bachs."
+                }
+            ],
+            "diagramImage": "hafenplan"
+        },
+        "mol-gaenge": {
+            "group": "Unter der Stadt",
+            "name": "Mol-Gänge",
+            "title": "Der Einstieg",
+            "category": "Rückblick",
+            "year": "2518",
+            "description": "Unter der Treppe von Maadis Villa gelangen Maadi und Aruula in die Gänge. Der Schnitt zeigt den Weg zur Höhle vor der Explosion des Dampfkessels.",
+            "note": "Schematischer Schnitt vor der Explosion. Tiefe und Abstände sind angenähert.",
+            "url": "https://de.maddraxikon.com/index.php?title=Ishmaal&oldid=122862",
+            "next": "danach",
+            "points": [
+                {
+                    "site": "einstieg",
+                    "x": 314,
+                    "y": 257,
+                    "width": 109,
+                    "direction": "Links unter der Treppe von Maadis Villa.",
+                    "next": "danach",
+                    "marker": true,
+                    "labelX": 339,
+                    "labelY": 257,
+                    "pinNumber": 1
+                },
+                {
+                    "site": "gaenge",
+                    "x": 398,
+                    "y": 438,
+                    "width": 109,
+                    "direction": "Unter der Villa verzweigen sich die Gänge nach rechts in die Tiefe.",
+                    "next": "danach",
+                    "marker": true,
+                    "labelX": 264,
+                    "labelY": 438,
+                    "pinNumber": 2
+                },
+                {
+                    "site": "hoehle",
+                    "x": 683,
+                    "y": 559,
+                    "width": 80,
+                    "direction": "Rechts unter der Stadt, am Ende des Hauptgangs.",
+                    "next": "danach",
+                    "marker": true,
+                    "labelX": 578,
+                    "labelY": 559,
+                    "pinNumber": 3
+                },
+                {
+                    "site": "dampflok",
+                    "x": 800,
+                    "y": 660,
+                    "width": 109,
+                    "direction": "Auf dem Boden der Höhle, links vom Tender und Waggon.",
+                    "next": "danach",
+                    "marker": true,
+                    "labelX": 825,
+                    "labelY": 660,
+                    "pinNumber": 4
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Einstieg",
+                    "text": "Links unter der Treppe von Maadis Villa."
+                },
+                {
+                    "heading": "Mol-Gänge",
+                    "text": "Unter der Villa verzweigen sich die Gänge nach rechts in die Tiefe."
+                },
+                {
+                    "heading": "Höhle",
+                    "text": "Rechts unter der Stadt, am Ende des Hauptgangs."
+                },
+                {
+                    "heading": "Dampflok",
+                    "text": "Auf dem Boden der Höhle, links vom Tender und Waggon."
+                }
+            ],
+            "diagramImage": "mol-gaenge"
+        },
+        "danach": {
+            "group": "Unter der Stadt",
+            "name": "Danach",
+            "title": "Zurück ans Licht",
+            "category": "Meeraka",
+            "year": "2518",
+            "description": "Der Kessel reißt die Höhlendecke auf. Tageslicht vertreibt die Mols. Maadi beginnt später, ihr Haus zu renovieren. Über den Zustand der Höhle im Jahr 2556 ist nichts überliefert.",
+            "note": "",
+            "url": "https://de.maddraxikon.com/index.php?title=Maadlin&oldid=122859",
+            "next": "pootland",
+            "points": [
+                {
+                    "site": "pootland",
+                    "x": 550,
+                    "y": 460,
+                    "width": 104,
+                    "direction": "Am Westufer der U-förmigen Bucht.",
+                    "next": "pootland",
+                    "marker": true,
+                    "labelX": 421,
+                    "labelY": 460
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Pootland",
+                    "text": "Die Stadt liegt am Fuß des westlichen Höhenzugs. Die Zufahrt zur Pazifa-See öffnet sich nach Norden."
+                }
+            ],
+            "mapImage": "karte-hafen",
+            "zoom": 12,
+            "origin": [
+                166401,
+                374587
+            ],
+            "scale": 1,
+            "scaleWidth": 112,
+            "distance": "3 km"
+        },
+        "reise": {
+            "group": "Expedition",
+            "name": "Gesamtroute",
+            "title": "Die Expedition",
+            "category": "Zyklus 3",
+            "year": "2518",
+            "description": "Von Sub’Sisco fliegen Matt, Aruula und Aiko nach Norden. In Pootland tauschen sie die Magnetgleiter gegen ein Schiff. Die gestrichelte Linie zeigt den Flug, die Wellenlinie die Schiffsreise.",
+            "note": "Der Verlauf zwischen den belegten Stationen ist geschätzt.",
+            "url": "https://de.maddraxikon.com/index.php?title=Jenseits_der_D%C3%A4mmerung&oldid=122882",
+            "next": "kuestenflug",
+            "points": [
+                {
+                    "site": "pootland",
+                    "x": 604,
+                    "y": 279,
+                    "width": 104,
+                    "direction": "Am Westufer der U-förmigen Bucht.",
+                    "next": "pootland",
+                    "marker": true,
+                    "labelX": 629,
+                    "labelY": 279
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Pootland",
+                    "text": "Die Stadt liegt am Fuß des westlichen Höhenzugs. Die Zufahrt zur Pazifa-See öffnet sich nach Norden."
+                }
+            ],
+            "cycle": 3,
+            "mapImage": "karte-reise",
+            "zoom": 6,
+            "origin": [
+                2005,
+                5581
+            ],
+            "scale": 1,
+            "scaleWidth": 113,
+            "distance": "200 km",
+            "labels": [
+                {
+                    "name": "Pazifa-See",
+                    "kind": "water",
+                    "x": 311,
+                    "y": 416
+                }
+            ],
+            "worldLabels": [
+                {
+                    "name": "Sub’Sisco",
+                    "kind": "track",
+                    "x": 688,
+                    "y": 751
+                },
+                {
+                    "name": "Eisgrenze 2518",
+                    "kind": "track",
+                    "x": 668,
+                    "y": 87
+                }
+            ]
+        },
+        "kuestenflug": {
+            "group": "Expedition",
+            "name": "MX 60 · Flug",
+            "title": "Zwei Wochen nordwärts",
+            "category": "Zyklus 3",
+            "year": "2518",
+            "description": "Über der Pazifikküste verlieren die beiden Magnetgleiter immer mehr an Leistung. Die drei Reisenden haben das Meer zur Linken und die Schneeberge zur Rechten.",
+            "note": "Der Verlauf zwischen den belegten Stationen ist geschätzt.",
+            "url": "https://de.maddraxikon.com/index.php?title=Oregon&oldid=125173",
+            "next": "tundra",
+            "points": [],
+            "more": [
+                {
+                    "heading": "Orientierung",
+                    "text": "Die Reisenden gelangen mit zwei Magnetgleitern an die Bucht von Pootland. Von dort geht es per Schiff Richtung Eisgrenze."
+                }
+            ],
+            "cycle": 3,
+            "mapImage": "karte-kuestenflug",
+            "zoom": 7,
+            "origin": [
+                4538,
+                11985
+            ],
+            "scale": 1,
+            "scaleWidth": 107,
+            "distance": "100 km",
+            "labels": [
+                {
+                    "name": "Pazifa-See",
+                    "kind": "water",
+                    "x": 197,
+                    "y": 434
+                }
+            ],
+            "worldLabels": [
+                {
+                    "name": "Sub’Sisco",
+                    "kind": "track",
+                    "x": 777,
+                    "y": 679
+                }
+            ]
+        },
+        "tundra": {
+            "group": "Expedition",
+            "name": "Tundra",
+            "title": "Über der Tundra",
+            "category": "Zyklus 3",
+            "year": "2518",
+            "description": "Zwei Gleiter folgen der Küste. Die Nähe zum neuen Nordpol schwächt den Antrieb. Kurz vor Pootland kommen die Gefährten nur noch mit zwanzig Stundenkilometern voran.",
+            "note": "Der Verlauf zwischen den belegten Stationen ist geschätzt.",
+            "url": "https://de.maddraxikon.com/index.php?title=Oregon&oldid=125173",
+            "next": "anflug",
+            "points": [],
+            "more": [
+                {
+                    "heading": "Orientierung",
+                    "text": "Die Reisenden gelangen mit zwei Magnetgleitern an die Bucht von Pootland. Von dort geht es per Schiff Richtung Eisgrenze."
+                }
+            ],
+            "cycle": 3,
+            "mapImage": "karte-tundra",
+            "zoom": 8,
+            "origin": [
+                9755,
+                23782
+            ],
+            "scale": 1,
+            "scaleWidth": 111,
+            "distance": "50 km",
+            "labels": [
+                {
+                    "name": "Pazifa-See",
+                    "kind": "water",
+                    "x": 170,
+                    "y": 442
+                }
+            ]
+        },
+        "anflug": {
+            "group": "Expedition",
+            "name": "Anflug",
+            "title": "Der letzte Bogen",
+            "category": "Zyklus 3",
+            "year": "2518",
+            "description": "Nur fünf Meter über dem Boden erreichen sie Pootland. Für den Anflug führt der Flug durch einen niedrigeren Abschnitt des Küstengebirges in die Prärie.",
+            "note": "Der Verlauf zwischen den belegten Stationen ist geschätzt.",
+            "url": "https://de.maddraxikon.com/index.php?title=Oregon&oldid=125173",
+            "next": "umstieg",
+            "points": [
+                {
+                    "site": "pootland",
+                    "x": 541,
+                    "y": 325,
+                    "width": 104,
+                    "direction": "Am Westufer der U-förmigen Bucht.",
+                    "next": "pootland",
+                    "marker": true,
+                    "labelX": 566,
+                    "labelY": 325
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Pootland",
+                    "text": "Die Stadt liegt am Fuß des westlichen Höhenzugs. Die Zufahrt zur Pazifa-See öffnet sich nach Norden."
+                }
+            ],
+            "cycle": 3,
+            "mapImage": "karte-anflug",
+            "zoom": 8,
+            "origin": [
+                9893,
+                23115
+            ],
+            "scale": 1,
+            "scaleWidth": 116,
+            "distance": "50 km",
+            "labels": [
+                {
+                    "name": "Pazifa-See",
+                    "kind": "water",
+                    "x": 120,
+                    "y": 501
+                }
+            ]
+        },
+        "umstieg": {
+            "group": "Expedition",
+            "name": "Im Hafen",
+            "title": "Vom Gleiter aufs Schiff",
+            "category": "Zyklus 3",
+            "year": "2518",
+            "description": "Im Hafen bleiben die Gleiter zurück. Erst nach der Mol-Nacht kann Peck den dreien eine Passage nach Norden verschaffen. Die Wellenlinie beginnt vor der Landestelle.",
+            "note": "Der Verlauf zwischen den belegten Stationen ist geschätzt.",
+            "url": "https://de.maddraxikon.com/index.php?title=Pootland&oldid=125174",
+            "next": "ausfahrt",
+            "points": [
+                {
+                    "site": "pootland",
+                    "x": 550,
+                    "y": 460,
+                    "width": 104,
+                    "direction": "Am Westufer der U-förmigen Bucht.",
+                    "next": "pootland",
+                    "marker": true,
+                    "labelX": 421,
+                    "labelY": 484
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Pootland",
+                    "text": "Die Stadt liegt am Fuß des westlichen Höhenzugs. Die Zufahrt zur Pazifa-See öffnet sich nach Norden."
+                }
+            ],
+            "cycle": 3,
+            "mapImage": "karte-umstieg",
+            "zoom": 12,
+            "origin": [
+                166401,
+                374587
+            ],
+            "scale": 1,
+            "scaleWidth": 112,
+            "distance": "3 km"
+        },
+        "ausfahrt": {
+            "group": "Expedition",
+            "name": "Ausfahrt",
+            "title": "Das Tal hinab",
+            "category": "Zyklus 3",
+            "year": "2518",
+            "description": "Das Schiff verlässt die Bucht nach Norden und folgt dem Flusstal bis zur Pazifa-See. Der Wasserweg meidet den Landrücken, den die bisherige Linie durchschnitten hat.",
+            "note": "Der Verlauf zwischen den belegten Stationen ist geschätzt.",
+            "url": "https://de.maddraxikon.com/index.php?title=Pootland&oldid=125174",
+            "next": "schiff",
+            "points": [
+                {
+                    "site": "pootland",
+                    "x": 892,
+                    "y": 609,
+                    "width": 104,
+                    "direction": "Am Westufer der U-förmigen Bucht.",
+                    "next": "pootland",
+                    "marker": true,
+                    "labelX": 917,
+                    "labelY": 609
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Pootland",
+                    "text": "Die Stadt liegt am Fuß des westlichen Höhenzugs. Die Zufahrt zur Pazifa-See öffnet sich nach Norden."
+                }
+            ],
+            "cycle": 3,
+            "mapImage": "karte-ausfahrt",
+            "zoom": 9,
+            "origin": [
+                19977,
+                46272
+            ],
+            "scale": 1,
+            "scaleWidth": 118,
+            "distance": "25 km",
+            "labels": [
+                {
+                    "name": "Pazifa-See",
+                    "kind": "water",
+                    "x": 120,
+                    "y": 526
+                }
+            ]
+        },
+        "schiff": {
+            "group": "Expedition",
+            "name": "MX 61 · Schiff",
+            "title": "Um die Halbinsel",
+            "category": "Zyklus 3",
+            "year": "2518",
+            "description": "Über die Pazifa-See führt der Kurs westlich an der Olympic-Halbinsel vorbei. Von dort biegt er nach Osten in die Meerenge vor Vancouver Island ein. Am Eis wechselt die Gruppe auf den Eissegler.",
+            "note": "Der Verlauf zwischen den belegten Stationen ist geschätzt.",
+            "url": "https://de.maddraxikon.com/index.php?title=Im_Reich_der_Tausend&oldid=122948",
+            "next": "seevergleich",
+            "points": [],
+            "more": [
+                {
+                    "heading": "Orientierung",
+                    "text": "Die Reisenden gelangen mit zwei Magnetgleitern an die Bucht von Pootland. Von dort geht es per Schiff Richtung Eisgrenze."
+                }
+            ],
+            "cycle": 3,
+            "mapImage": "karte-schiff",
+            "zoom": 8,
+            "origin": [
+                9578,
+                22645
+            ],
+            "scale": 1,
+            "scaleWidth": 120,
+            "distance": "50 km",
+            "labels": [
+                {
+                    "name": "Pazifa-See",
+                    "kind": "water",
+                    "x": 188,
+                    "y": 426
+                },
+                {
+                    "name": "Pootland",
+                    "kind": "track",
+                    "x": 925,
+                    "y": 765
+                }
+            ],
+            "worldLabels": [
+                {
+                    "name": "Eisgrenze 2518",
+                    "kind": "track",
+                    "x": 837,
+                    "y": 27
+                }
+            ]
+        },
+        "zugang": {
+            "group": "Kartenvergleich",
+            "name": "Zugang",
+            "title": "20 Baxx für Oregon",
+            "category": "Meeraka",
+            "year": "2556",
+            "description": "Oregon kostet bei Einführung 20 Baxx. Die Pazifa-See bleibt frei. Die Zufahrt führt zwischen den Ufern von Oregon und Washington hindurch. Benachbarte Landflächen behalten ihre eigenen Freischaltungen.",
+            "note": "",
+            "url": "https://de.maddraxikon.com/index.php?title=Oregon&oldid=125173",
+            "next": "hoehenmodell",
+            "points": [
+                {
+                    "site": "pootland",
+                    "x": 391,
+                    "y": 219,
+                    "width": 104,
+                    "direction": "Am Westufer der U-förmigen Bucht.",
+                    "next": "pootland",
+                    "marker": true,
+                    "labelX": 416,
+                    "labelY": 219
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Pootland",
+                    "text": "Die Stadt liegt am Fuß des westlichen Höhenzugs. Die Zufahrt zur Pazifa-See öffnet sich nach Norden."
+                }
+            ],
+            "mapImage": "karte-oregon",
+            "zoom": 7,
+            "origin": [
+                4826,
+                11501
+            ],
+            "scale": 1,
+            "scaleWidth": 114,
+            "distance": "100 km",
+            "labels": [
+                {
+                    "name": "Oregon",
+                    "kind": "state",
+                    "x": 596,
+                    "y": 431
+                },
+                {
+                    "name": "Pazifa-See",
+                    "kind": "water",
+                    "x": 106,
+                    "y": 456
+                }
+            ]
+        },
+        "hoehenmodell": {
+            "group": "Kartenvergleich",
+            "name": "+8 m",
+            "title": "Nur der Meeresspiegel",
+            "category": "Meeraka",
+            "year": "2556",
+            "description": "Bei einem Anstieg um acht Meter reicht der Fluss bis vor Pootland. Am Westufer entsteht dabei keine ausgeprägte U-Bucht. Der nächste Ausschnitt zeigt die lokale Anpassung.",
+            "note": "",
+            "url": "https://de.maddraxikon.com/index.php?title=Pootland&oldid=125174",
+            "next": "meeresbucht",
+            "points": [
+                {
+                    "site": "pootland",
+                    "x": 550,
+                    "y": 460,
+                    "width": 104,
+                    "direction": "Am Westufer der U-förmigen Bucht.",
+                    "next": "pootland",
+                    "marker": true,
+                    "labelX": 421,
+                    "labelY": 460
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Pootland",
+                    "text": "Die Stadt liegt am Fuß des westlichen Höhenzugs. Die Zufahrt zur Pazifa-See öffnet sich nach Norden."
+                }
+            ],
+            "mapImage": "karte-hoehenmodell",
+            "zoom": 12,
+            "origin": [
+                166401,
+                374587
+            ],
+            "scale": 1,
+            "scaleWidth": 112,
+            "distance": "3 km"
+        },
+        "meeresbucht": {
+            "group": "Kartenvergleich",
+            "name": "U-Bucht",
+            "title": "Lokale Anpassung",
+            "category": "Meeraka",
+            "year": "2556",
+            "description": "Der Ortspunkt bleibt an Land. Für die beschriebene U-Bucht ist das Flussbett nach Osten hin aufgeweitet. Form, Breite und Ausdehnung sind Schätzungen. Der Zugang folgt Willamette und Columbia.",
+            "note": "",
+            "url": "https://de.maddraxikon.com/index.php?title=Pootland&oldid=125174",
+            "next": "hoehenmodell",
+            "points": [
+                {
+                    "site": "pootland",
+                    "x": 550,
+                    "y": 460,
+                    "width": 104,
+                    "direction": "Am Westufer der U-förmigen Bucht.",
+                    "next": "pootland",
+                    "marker": true,
+                    "labelX": 421,
+                    "labelY": 460
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Pootland",
+                    "text": "Die Stadt liegt am Fuß des westlichen Höhenzugs. Die Zufahrt zur Pazifa-See öffnet sich nach Norden."
+                }
+            ],
+            "mapImage": "karte-hafen",
+            "zoom": 12,
+            "origin": [
+                166401,
+                374587
+            ],
+            "scale": 1,
+            "scaleWidth": 112,
+            "distance": "3 km"
+        },
+        "ortslagen": {
+            "group": "Kartenvergleich",
+            "name": "Ortslagen",
+            "title": "Was ist verortet?",
+            "category": "Rückblick",
+            "year": "2518",
+            "description": "Das Wiki verortet die Stadt. Die Verteilung der Werften, der Marktstände, der Tavernen und des Bachs ist geschätzt. Die abseits stehende Villa und der Zugang unter ihrer Treppe sind belegt.",
+            "note": "Schematischer Plan von 2518. Lage und Abstände sind angenähert.",
+            "url": "https://de.maddraxikon.com/index.php?title=Pootland&oldid=125174",
+            "next": "untergrund",
+            "points": [
+                {
+                    "site": "kai",
+                    "x": 843,
+                    "y": 404,
+                    "width": 136,
+                    "direction": "Am mittleren Kai im Osten der Stadt, direkt an der Bucht.",
+                    "next": "mol-gaenge",
+                    "marker": true,
+                    "labelX": 868,
+                    "labelY": 404,
+                    "pinNumber": 1
+                },
+                {
+                    "site": "werften",
+                    "x": 559,
+                    "y": 118,
+                    "width": 98,
+                    "direction": "Nördlich der Landestellen am Ufer.",
+                    "next": "mol-gaenge",
+                    "marker": true,
+                    "labelX": 436,
+                    "labelY": 118,
+                    "pinNumber": 2
+                },
+                {
+                    "site": "holzhaeuser",
+                    "x": 318,
+                    "y": 299,
+                    "width": 116,
+                    "direction": "Im Zentrum, westlich von Markt und Hafen.",
+                    "next": "mol-gaenge",
+                    "marker": true,
+                    "labelX": 177,
+                    "labelY": 299,
+                    "pinNumber": 3
+                },
+                {
+                    "site": "markt",
+                    "x": 598,
+                    "y": 449,
+                    "width": 79,
+                    "direction": "Zwischen den Holzhäusern und dem Hafen.",
+                    "next": "mol-gaenge",
+                    "marker": true,
+                    "labelX": 623,
+                    "labelY": 449,
+                    "pinNumber": 4
+                },
+                {
+                    "site": "tavernen",
+                    "x": 729,
+                    "y": 592,
+                    "width": 109,
+                    "direction": "Südlich der Landestellen am Rand der Häuserzeilen.",
+                    "next": "mol-gaenge",
+                    "marker": true,
+                    "labelX": 754,
+                    "labelY": 592,
+                    "pinNumber": 5
+                },
+                {
+                    "site": "bach",
+                    "x": 390,
+                    "y": 669,
+                    "width": 69,
+                    "direction": "Am südlichen Stadtrand, südöstlich der Villa.",
+                    "next": "mol-gaenge",
+                    "marker": true,
+                    "labelX": 415,
+                    "labelY": 669,
+                    "pinNumber": 6
+                },
+                {
+                    "site": "villa",
+                    "x": 195,
+                    "y": 603,
+                    "width": 117,
+                    "direction": "Südwestlich des Zentrums, nördlich des Bachs.",
+                    "next": "mol-gaenge",
+                    "marker": true,
+                    "labelX": 53,
+                    "labelY": 603,
+                    "pinNumber": 7
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Landestellen",
+                    "text": "Am mittleren Kai im Osten der Stadt, direkt an der Bucht."
+                },
+                {
+                    "heading": "Werften",
+                    "text": "Nördlich der Landestellen am Ufer."
+                },
+                {
+                    "heading": "Holzhäuser",
+                    "text": "Im Zentrum, westlich von Markt und Hafen."
+                },
+                {
+                    "heading": "Markt",
+                    "text": "Zwischen den Holzhäusern und dem Hafen."
+                },
+                {
+                    "heading": "Tavernen",
+                    "text": "Südlich der Landestellen am Rand der Häuserzeilen."
+                },
+                {
+                    "heading": "Bach",
+                    "text": "Am südlichen Stadtrand, südöstlich der Villa."
+                },
+                {
+                    "heading": "Maadis Villa",
+                    "text": "Südwestlich des Zentrums, nördlich des Bachs."
+                }
+            ],
+            "diagramImage": "hafenplan"
+        },
+        "untergrund": {
+            "group": "Kartenvergleich",
+            "name": "Untergrund",
+            "title": "Was bleibt vom Zug?",
+            "category": "Rückblick",
+            "year": "2518",
+            "description": "Der Schnitt zeigt die Zeit vor der Explosion. Tiefe, Abstände und Verzweigungen sind schematisch. Das Museum ist Matts Vermutung. Für 2556 gibt es hier keinen eigenen Oberflächenmarker.",
+            "note": "Schematischer Schnitt vor der Explosion. Tiefe und Abstände sind angenähert.",
+            "url": "https://de.maddraxikon.com/index.php?title=Maadlin&oldid=122859",
+            "next": "zeitstaende",
+            "points": [
+                {
+                    "site": "einstieg",
+                    "x": 314,
+                    "y": 257,
+                    "width": 109,
+                    "direction": "Links unter der Treppe von Maadis Villa.",
+                    "next": "danach",
+                    "marker": true,
+                    "labelX": 339,
+                    "labelY": 257,
+                    "pinNumber": 1
+                },
+                {
+                    "site": "gaenge",
+                    "x": 398,
+                    "y": 438,
+                    "width": 109,
+                    "direction": "Unter der Villa verzweigen sich die Gänge nach rechts in die Tiefe.",
+                    "next": "danach",
+                    "marker": true,
+                    "labelX": 264,
+                    "labelY": 438,
+                    "pinNumber": 2
+                },
+                {
+                    "site": "hoehle",
+                    "x": 683,
+                    "y": 559,
+                    "width": 80,
+                    "direction": "Rechts unter der Stadt, am Ende des Hauptgangs.",
+                    "next": "danach",
+                    "marker": true,
+                    "labelX": 578,
+                    "labelY": 559,
+                    "pinNumber": 3
+                },
+                {
+                    "site": "dampflok",
+                    "x": 800,
+                    "y": 660,
+                    "width": 109,
+                    "direction": "Auf dem Boden der Höhle, links vom Tender und Waggon.",
+                    "next": "danach",
+                    "marker": true,
+                    "labelX": 825,
+                    "labelY": 660,
+                    "pinNumber": 4
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Einstieg",
+                    "text": "Links unter der Treppe von Maadis Villa."
+                },
+                {
+                    "heading": "Mol-Gänge",
+                    "text": "Unter der Villa verzweigen sich die Gänge nach rechts in die Tiefe."
+                },
+                {
+                    "heading": "Höhle",
+                    "text": "Rechts unter der Stadt, am Ende des Hauptgangs."
+                },
+                {
+                    "heading": "Dampflok",
+                    "text": "Auf dem Boden der Höhle, links vom Tender und Waggon."
+                }
+            ],
+            "diagramImage": "mol-gaenge"
+        },
+        "flugvergleich": {
+            "group": "Kartenvergleich",
+            "name": "MX 60",
+            "title": "An der Küste entlang",
+            "category": "Zyklus 3",
+            "year": "2518",
+            "description": "Der gerade Anflug schneidet weit ins Binnenland. Die neue Linie folgt der felsigen Küste und wendet sich erst im Norden ins Tal. Küstenflug und Ziel sind belegt, die Zwischenpunkte geschätzt.",
+            "note": "Rosa markiert die frühere Luftlinie, Gold die angenäherte Route.",
+            "url": "https://de.maddraxikon.com/index.php?title=Oregon&oldid=125173",
+            "next": "seevergleich",
+            "points": [
+                {
+                    "site": "pootland",
+                    "x": 604,
+                    "y": 279,
+                    "width": 104,
+                    "direction": "Am Westufer der U-förmigen Bucht.",
+                    "next": "pootland",
+                    "marker": true,
+                    "labelX": 629,
+                    "labelY": 279
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Pootland",
+                    "text": "Die Stadt liegt am Fuß des westlichen Höhenzugs. Die Zufahrt zur Pazifa-See öffnet sich nach Norden."
+                }
+            ],
+            "cycle": 3,
+            "mapImage": "karte-flugvergleich",
+            "zoom": 6,
+            "origin": [
+                2005,
+                5581
+            ],
+            "scale": 1,
+            "scaleWidth": 113,
+            "distance": "200 km",
+            "labels": [
+                {
+                    "name": "Pazifa-See",
+                    "kind": "water",
+                    "x": 311,
+                    "y": 416
+                }
+            ],
+            "worldLabels": [
+                {
+                    "name": "Sub’Sisco",
+                    "kind": "track",
+                    "x": 688,
+                    "y": 751
+                }
+            ]
+        },
+        "seevergleich": {
+            "group": "Kartenvergleich",
+            "name": "MX 61",
+            "title": "Der Umweg auf See",
+            "category": "Zyklus 3",
+            "year": "2518",
+            "description": "Die alte Gerade läuft über Land. Der neue Vorschlag folgt dem Wasser. Die Eisgrenze bei 48,4° N und 123,3° W bleibt der Schätzwert des Reiseplans für 2518. Der anschließende Eissegler startet am selben Punkt.",
+            "note": "Rosa markiert die frühere Luftlinie, Gold die angenäherte Route.",
+            "url": "https://de.maddraxikon.com/index.php?title=Im_Reich_der_Tausend&oldid=122948",
+            "next": "zeitstaende",
+            "points": [],
+            "more": [
+                {
+                    "heading": "Orientierung",
+                    "text": "Die Reisenden gelangen mit zwei Magnetgleitern an die Bucht von Pootland. Von dort geht es per Schiff Richtung Eisgrenze."
+                }
+            ],
+            "cycle": 3,
+            "mapImage": "karte-seevergleich",
+            "zoom": 8,
+            "origin": [
+                9578,
+                22645
+            ],
+            "scale": 1,
+            "scaleWidth": 120,
+            "distance": "50 km",
+            "labels": [
+                {
+                    "name": "Pazifa-See",
+                    "kind": "water",
+                    "x": 188,
+                    "y": 426
+                },
+                {
+                    "name": "Pootland",
+                    "kind": "track",
+                    "x": 925,
+                    "y": 765
+                }
+            ],
+            "worldLabels": [
+                {
+                    "name": "Eisgrenze 2518",
+                    "kind": "track",
+                    "x": 837,
+                    "y": 27
+                }
+            ]
+        },
+        "zeitstaende": {
+            "group": "Kartenvergleich",
+            "name": "Zeitstände",
+            "title": "Eis und Tauwetter",
+            "category": "Meeraka",
+            "year": "2556",
+            "description": "MX 60 beschreibt im Mai 2518 eine kurze Nacht, weichen Boden und Schneeberge. Noch 2545 ist weiter nördlich ein Gletscher belegt. Die Höhenlage der Schneefelder für 2556 ist angenähert.",
+            "note": "",
+            "url": "https://de.maddraxikon.com/index.php?title=Sjettle&oldid=121085",
+            "next": "quellen",
+            "points": [
+                {
+                    "site": "pootland",
+                    "x": 541,
+                    "y": 325,
+                    "width": 104,
+                    "direction": "Am Westufer der U-förmigen Bucht.",
+                    "next": "pootland",
+                    "marker": true,
+                    "labelX": 566,
+                    "labelY": 325
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Pootland",
+                    "text": "Die Stadt liegt am Fuß des westlichen Höhenzugs. Die Zufahrt zur Pazifa-See öffnet sich nach Norden."
+                }
+            ],
+            "mapImage": "karte-norden",
+            "zoom": 8,
+            "origin": [
+                9893,
+                23115
+            ],
+            "scale": 1,
+            "scaleWidth": 116,
+            "distance": "50 km",
+            "labels": [
+                {
+                    "name": "Pazifa-See",
+                    "kind": "water",
+                    "x": 120,
+                    "y": 501
+                }
+            ]
+        },
+        "quellen": {
+            "group": "Kartenvergleich",
+            "name": "Quellen",
+            "title": "Orte und Belege",
+            "category": "Meeraka",
+            "year": "2556",
+            "description": "Das Ortsportal verzeichnet für Oregon die Stadt Pootland. Das frühere Portland und Pootland teilen sich einen Punkt. Das Höhenmodell liefert das Gelände zwischen den Schauplätzen.",
+            "note": "",
+            "url": "https://de.maddraxikon.com/index.php?title=Portal%3ASchaupl%C3%A4tze&oldid=125266",
+            "next": "oregon",
+            "points": [
+                {
+                    "site": "pootland",
+                    "x": 391,
+                    "y": 219,
+                    "width": 104,
+                    "direction": "Am Westufer der U-förmigen Bucht.",
+                    "next": "pootland",
+                    "marker": true,
+                    "labelX": 416,
+                    "labelY": 219
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Pootland",
+                    "text": "Die Stadt liegt am Fuß des westlichen Höhenzugs. Die Zufahrt zur Pazifa-See öffnet sich nach Norden."
+                }
+            ],
+            "mapImage": "karte-oregon",
+            "zoom": 7,
+            "origin": [
+                4826,
+                11501
+            ],
+            "scale": 1,
+            "scaleWidth": 114,
+            "distance": "100 km",
+            "labels": [
+                {
+                    "name": "Oregon",
+                    "kind": "state",
+                    "x": 596,
+                    "y": 431
+                },
+                {
+                    "name": "Pazifa-See",
+                    "kind": "water",
+                    "x": 106,
+                    "y": 456
+                }
+            ]
+        }
+    },
+    "sites": {
+        "pootland": {
+            "name": "Pootland",
+            "title": "Pootland",
+            "kind": "town",
+            "category": "Hafenstadt",
+            "description": "Die Schiffbauer der Stadt sind weit über die Bucht hinaus bekannt. 2518 flohen die Menschen vor den Mols auf die Schiffe. Der Plan zeigt den Hafen und die Gassen in dieser Zeit.",
+            "note": "Der Hafenplan zeigt die Stadt im Mai 2518.",
+            "url": "https://de.maddraxikon.com/index.php?title=Pootland&oldid=125174"
+        },
+        "kai": {
+            "name": "Landestellen",
+            "title": "Steinerne Landestellen",
+            "kind": "other",
+            "category": "Pootland",
+            "description": "Hier vermitteln die Schiffseigner Plätze. Galeeren, Transportflöße und ein Schaufelraddampfer liegen im Hafen. Aiko trägt Hooard auf das Schiff von Selmaas Neffen. Später besorgt Peck ein Schiff für die Weiterreise.",
+            "note": "Am mittleren Kai im Osten der Stadt, direkt an der Bucht.",
+            "url": "https://de.maddraxikon.com/index.php?title=Hooard&oldid=122866"
+        },
+        "werften": {
+            "name": "Werften",
+            "title": "Maadis Familie",
+            "kind": "other",
+            "category": "Pootland",
+            "description": "Zwei der größten Werften gehören Maadis Familie. Die Heirat mit dem Flottenbesitzer Benn verband beide Geschäfte. Benn war selbst einst Molunter.",
+            "note": "Nördlich der Landestellen am Ufer.",
+            "url": "https://de.maddraxikon.com/index.php?title=Benn_%28Pootland%29&oldid=122878"
+        },
+        "holzhaeuser": {
+            "name": "Holzhäuser",
+            "title": "Über die Dächer",
+            "kind": "other",
+            "category": "Pootland",
+            "description": "Die Holzhäuser stehen so dicht, dass sich die Bewohner von Dach zu Dach retten können. Wer keine Bax für die Überfahrt hat, sucht hier oben oder in den Bergen Schutz.",
+            "note": "Im Zentrum, westlich von Markt und Hafen.",
+            "url": "https://de.maddraxikon.com/index.php?title=Pootland&oldid=125174"
+        },
+        "markt": {
+            "name": "Markt",
+            "title": "Handel und Schulen",
+            "kind": "other",
+            "category": "Pootland",
+            "description": "Geschäfte und Marktstände prägen die Stadt. Aus dem Fell der Mols fertigen die Menschen Kleidung, aus Knochen entstehen Kämme. In Pootland gibt es auch öffentliche Schulen.",
+            "note": "Zwischen den Holzhäusern und dem Hafen.",
+            "url": "https://de.maddraxikon.com/index.php?title=Pootland&oldid=125174"
+        },
+        "tavernen": {
+            "name": "Tavernen",
+            "title": "Plattformen auf Stelzen",
+            "kind": "other",
+            "category": "Pootland",
+            "description": "Vor manchen Tavernen sitzen die Gäste auf erhöhten Plattformen. Peck beobachtet in einer Taverne, wie Matt und Aruula sich gegen eine Übermacht wehren. Als Matt eine Crooch tötet, müssen die beiden die Stadt verlassen.",
+            "note": "Südlich der Landestellen am Rand der Häuserzeilen.",
+            "url": "https://de.maddraxikon.com/index.php?title=Peck&oldid=122847"
+        },
+        "bach": {
+            "name": "Bach",
+            "title": "Die Nacht von 2517",
+            "kind": "other",
+            "category": "Pootland",
+            "description": "2517 geht Maadi schon zum Hafen. Benn will die Zwillinge Vincenn und Rodnee am Bach abholen. Die drei erreichen das Schiff nicht mehr. Die Mols töten sie.",
+            "note": "Am südlichen Stadtrand, südöstlich der Villa.",
+            "url": "https://de.maddraxikon.com/index.php?title=Benn_%28Pootland%29&oldid=122878"
+        },
+        "villa": {
+            "name": "Maadis Villa",
+            "title": "Maadis Villa",
+            "kind": "other",
+            "category": "Pootland",
+            "description": "Abseits der Häuserzeilen steht das dreistöckige Holzhaus. Im Mai 2518 führt die Witwe Aruula auf der Suche nach ihrer Familie dorthin. Unter der Treppe öffnet sich ein Loch im Boden.",
+            "note": "Südwestlich des Zentrums, nördlich des Bachs.",
+            "url": "https://de.maddraxikon.com/index.php?title=Maadlin&oldid=122859"
+        },
+        "einstieg": {
+            "name": "Einstieg",
+            "title": "Der Einstieg",
+            "kind": "other",
+            "category": "Unter der Stadt",
+            "description": "Maadi und Aruula steigen unter der Treppe in das Gangsystem. Ishmaal folgt Aruulas Zeichen bis zum Haus. Aus Angst vor Maadis Fluch will er es nicht betreten.",
+            "note": "Links unter der Treppe von Maadis Villa.",
+            "url": "https://de.maddraxikon.com/index.php?title=Ishmaal&oldid=122862"
+        },
+        "gaenge": {
+            "name": "Mol-Gänge",
+            "title": "Im verzweigten Netz",
+            "kind": "other",
+            "category": "Unter der Stadt",
+            "description": "Matt und Aiko steigen mit Peck und Quee in die Gänge hinab. Ein Teil stürzt ein. Peck verliert ein Bein, und Aiko trägt ihn bis in die Höhle.",
+            "note": "Unter der Villa verzweigen sich die Gänge nach rechts in die Tiefe.",
+            "url": "https://de.maddraxikon.com/index.php?title=Peck&oldid=122847"
+        },
+        "hoehle": {
+            "name": "Höhle",
+            "title": "Eine Lok unter der Stadt",
+            "kind": "other",
+            "category": "Unter der Stadt",
+            "description": "Dampflok, Tender und Waggon stehen in einer Höhle. Die Plakette weist den Zug als Leihgabe der Northwestern American Railway Association aus. Matt vermutet über der Höhle ein früheres Eisenbahnmuseum.",
+            "note": "Rechts unter der Stadt, am Ende des Hauptgangs.",
+            "url": "https://de.maddraxikon.com/index.php?title=Pootland&oldid=125174"
+        },
+        "dampflok": {
+            "name": "Dampflok",
+            "title": "Der Weiße Mol",
+            "kind": "other",
+            "category": "Unter der Stadt",
+            "description": "Die Mols schließen die Gruppe ein. Matt und seine Gefährten bringen den Kessel der Lok zur Explosion. Quee greift den Weißen Mol mit der Harpune an und kommt dabei ums Leben.",
+            "note": "Auf dem Boden der Höhle, links vom Tender und Waggon.",
+            "url": "https://de.maddraxikon.com/index.php?title=Quee&oldid=122852"
+        }
+    }
+}

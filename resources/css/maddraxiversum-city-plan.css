@@ -165,9 +165,9 @@
 .city-plan[data-atlas="virginia"] [data-plan-scale]:is([data-zoom="10"], [data-zoom="11"])::after { width: 7.1cqw; }
 .city-plan[data-atlas="virginia"] [data-plan-scale]:is([data-zoom="7"], [data-zoom="8"], [data-zoom="9"])::after { width: 8.95cqw; }
 .city-plan[data-atlas="maryland"] [data-plan-scale]::after { width: 4.67cqw; }
-.city-plan:is([data-atlas="georgia"], [data-atlas="texx"], [data-atlas="arkansas"], [data-atlas="new-mexico"], [data-atlas="oklahoma"], [data-atlas="arizona"], [data-atlas="nevada"], [data-atlas="calfoonien"]) [data-plan-scale]::after { width: var(--scale-width); }
-.city-plan:is([data-atlas="georgia"], [data-atlas="texx"], [data-atlas="arkansas"], [data-atlas="new-mexico"], [data-atlas="oklahoma"], [data-atlas="arizona"], [data-atlas="nevada"], [data-atlas="calfoonien"]) .plan-name-range { color: #ffe8bc; letter-spacing: .1cqw; }
-.city-plan:is([data-atlas="georgia"], [data-atlas="texx"], [data-atlas="arkansas"], [data-atlas="new-mexico"], [data-atlas="oklahoma"], [data-atlas="arizona"], [data-atlas="nevada"], [data-atlas="calfoonien"]) .city-plan-map line { stroke: #ffe5ad; }
+.city-plan:is([data-atlas="georgia"], [data-atlas="texx"], [data-atlas="arkansas"], [data-atlas="new-mexico"], [data-atlas="oklahoma"], [data-atlas="arizona"], [data-atlas="nevada"], [data-atlas="calfoonien"], [data-atlas="oregon"]) [data-plan-scale]::after { width: var(--scale-width); }
+.city-plan:is([data-atlas="georgia"], [data-atlas="texx"], [data-atlas="arkansas"], [data-atlas="new-mexico"], [data-atlas="oklahoma"], [data-atlas="arizona"], [data-atlas="nevada"], [data-atlas="calfoonien"], [data-atlas="oregon"]) .plan-name-range { color: #ffe8bc; letter-spacing: .1cqw; }
+.city-plan:is([data-atlas="georgia"], [data-atlas="texx"], [data-atlas="arkansas"], [data-atlas="new-mexico"], [data-atlas="oklahoma"], [data-atlas="arizona"], [data-atlas="nevada"], [data-atlas="calfoonien"], [data-atlas="oregon"]) .city-plan-map line { stroke: #ffe5ad; }
 .city-plan-map p.plan-annotation {
     position: absolute;
     padding: 1.1cqw 1.56cqw;
@@ -234,7 +234,7 @@
 .city-plan footer button { background: var(--teal); color: #fff; padding: 12px; border-radius: 8px; }
 .city-plan footer [data-plan-back] { background: var(--mint); color: var(--teal); }
 @media (min-width: 1151px) and (min-height: 616px) {
-    .city-plan:is([data-atlas="south-carolina"], [data-atlas="georgia"], [data-atlas="texx"], [data-atlas="arkansas"], [data-atlas="new-mexico"], [data-atlas="oklahoma"], [data-atlas="arizona"], [data-atlas="nevada"], [data-atlas="calfoonien"]) .city-plan-body { position: relative; }
+    .city-plan:is([data-atlas="south-carolina"], [data-atlas="georgia"], [data-atlas="texx"], [data-atlas="arkansas"], [data-atlas="new-mexico"], [data-atlas="oklahoma"], [data-atlas="arizona"], [data-atlas="nevada"], [data-atlas="calfoonien"], [data-atlas="oregon"]) .city-plan-body { position: relative; }
     .city-plan .city-plan-story[open] {
         position: absolute;
         inset: 9% auto auto 2%;
@@ -271,9 +271,9 @@
     .city-plan header h2 { font-size: 22px; padding: 6px 12px; flex: 1; }
     .city-plan header button { padding: 0 10px; min-height: 44px; }
     .city-plan [data-plan-groups] { order: 1; flex-basis: 100%; }
-    .city-plan:is([data-atlas="virginia"], [data-atlas="south-carolina"], [data-atlas="georgia"], [data-atlas="texx"], [data-atlas="arkansas"], [data-atlas="new-mexico"], [data-atlas="oklahoma"], [data-atlas="arizona"], [data-atlas="nevada"], [data-atlas="calfoonien"]) nav { flex-wrap: wrap; }
-    .city-plan:is([data-atlas="virginia"], [data-atlas="south-carolina"], [data-atlas="georgia"], [data-atlas="texx"], [data-atlas="arkansas"], [data-atlas="new-mexico"], [data-atlas="oklahoma"], [data-atlas="arizona"], [data-atlas="nevada"], [data-atlas="calfoonien"]) nav button { flex-basis: 24%; min-height: 40px; }
-    .city-plan:is([data-atlas="arizona"], [data-atlas="nevada"], [data-atlas="calfoonien"]) [data-plan-sections] button { flex-basis: max(24%, 118px); }
+    .city-plan:is([data-atlas="virginia"], [data-atlas="south-carolina"], [data-atlas="georgia"], [data-atlas="texx"], [data-atlas="arkansas"], [data-atlas="new-mexico"], [data-atlas="oklahoma"], [data-atlas="arizona"], [data-atlas="nevada"], [data-atlas="calfoonien"], [data-atlas="oregon"]) nav { flex-wrap: wrap; }
+    .city-plan:is([data-atlas="virginia"], [data-atlas="south-carolina"], [data-atlas="georgia"], [data-atlas="texx"], [data-atlas="arkansas"], [data-atlas="new-mexico"], [data-atlas="oklahoma"], [data-atlas="arizona"], [data-atlas="nevada"], [data-atlas="calfoonien"], [data-atlas="oregon"]) nav button { flex-basis: 24%; min-height: 40px; }
+    .city-plan:is([data-atlas="arizona"], [data-atlas="nevada"], [data-atlas="calfoonien"], [data-atlas="oregon"]) [data-plan-sections] button { flex-basis: max(24%, 118px); }
     .city-plan nav button { font-size: 14px; padding-inline: 4px; overflow-wrap: anywhere; }
     .city-plan-body { display: block; }
     .city-plan-scroll { max-height: 43dvh; }
@@ -291,7 +291,65 @@
 }
 .city-plan-diagram .city-plan-map line { stroke: var(--gold); stroke-width: 2; }
 .city-plan-diagram .plan-name { font: 700 1.2cqw 'Figtree', sans-serif; letter-spacing: .2cqw; }
-.city-plan:is([data-atlas="arizona"], [data-atlas="nevada"], [data-atlas="calfoonien"]) .plan-marker:is([aria-pressed=true], :focus-visible, :hover) .city-plan-label {
+.city-plan:is([data-atlas="arizona"], [data-atlas="nevada"], [data-atlas="calfoonien"], [data-atlas="oregon"]) .plan-marker:is([aria-pressed=true], :focus-visible, :hover) .city-plan-label {
     color: var(--gold);
     background: transparent;
+}
+
+/* Die Ziffern in den historischen Plänen bleiben bei ausgeschalteten Ortsnamen anwählbar. */
+.city-plan .plan-pin-number {
+    display: grid;
+    place-items: center;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    translate: -50% -50%;
+    width: 3.47cqw;
+    aspect-ratio: 1;
+    color: var(--paper);
+    background: var(--ink);
+    border: 2px solid currentColor;
+    border-radius: 50%;
+    font: 700 1.65cqw/1 'Figtree', sans-serif;
+}
+.city-plan[data-atlas="oregon"].city-plan-diagram .city-plan-map button .city-plan-label {
+    color: var(--paper);
+    background: var(--ink);
+    font: 700 1.4cqw/1.2 'Figtree', sans-serif;
+    height: 2.8cqw;
+    -webkit-text-stroke: 0;
+}
+.city-plan[data-atlas="oregon"].city-plan-diagram .city-plan-map button:is([aria-pressed=true], :focus-visible, :hover) :is(.plan-pin-number, .city-plan-label) {
+    background: var(--gold);
+    color: var(--ink);
+}
+.city-plan [data-plan-landmarks]:not([hidden]) {
+    display: grid;
+    gap: 5px;
+    padding: 8px 24px 16px;
+}
+.city-plan [data-plan-landmarks] button {
+    background: #f2e8d5;
+    color: var(--ink);
+    text-align: left;
+    border-radius: 7px;
+    padding: 8px 13px;
+    font-weight: 700;
+}
+.city-plan [data-plan-landmarks] button::before {
+    content: attr(data-number);
+    margin-right: 1em;
+    font: 500 14px 'IBM Plex Mono', monospace;
+}
+.city-plan [data-plan-landmarks] button:is([aria-pressed=true], :hover, :focus-visible) {
+    background: var(--teal);
+    color: white;
+}
+@media (max-width: 720px) {
+    .city-plan [data-plan-landmarks]:not([hidden]) {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        padding: 6px 12px;
+    }
+    .city-plan [data-plan-landmarks] button { padding: 7px; font-size: 14px; }
+    .city-plan [data-plan-landmarks] button::before { margin-right: .4em; }
 }

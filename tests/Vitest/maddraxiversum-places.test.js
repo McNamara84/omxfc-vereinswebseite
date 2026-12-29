@@ -14,6 +14,7 @@ import newMexico from '../../resources/maps/maddraxiversum/new-mexico.json';
 import arizona from '../../resources/maps/maddraxiversum/arizona.json';
 import nevada from '../../resources/maps/maddraxiversum/nevada.json';
 import calfoonien from '../../resources/maps/maddraxiversum/calfoonien.json';
+import oregon from '../../resources/maps/maddraxiversum/oregon.json';
 import oklahoma from '../../resources/maps/maddraxiversum/oklahoma.json';
 import arkansas from '../../resources/maps/maddraxiversum/arkansas.json';
 import arkansasPlans from '../../resources/views/maddraxiversum/arkansas-plans.blade.php?raw';
@@ -865,7 +866,7 @@ function openCityPlan(name = 'Waashton', admin = true, fog = true) {
     const dialog = find('[data-city-plan]');
     const atlas = places.find(p => p.name === name).planAtlas ?? 'waashton';
     dialog.dataset.atlas = atlas;
-    const catalogue = { maryland, waashton, floydaa, virginia, tennessee, 'north-carolina': northCarolina, 'south-carolina': southCarolina, georgia, texx, arkansas, 'new-mexico': newMexico, oklahoma, arizona, nevada, calfoonien }[atlas];
+    const catalogue = { maryland, waashton, floydaa, virginia, tennessee, 'north-carolina': northCarolina, 'south-carolina': southCarolina, georgia, texx, arkansas, 'new-mexico': newMexico, oklahoma, arizona, nevada, calfoonien, oregon }[atlas];
     if (atlas === 'arkansas') dialog.querySelector('[data-plan-lines]').insertAdjacentHTML('beforebegin', arkansasPlans);
     if (atlas === 'texx') dialog.querySelector('[data-plan-lines]').insertAdjacentHTML('beforebegin', texxPlans);
     if (atlas === 'georgia') dialog.querySelector('[data-plan-lines]').insertAdjacentHTML('beforebegin', georgiaPlans);
@@ -937,6 +938,45 @@ function openCityPlan(name = 'Waashton', admin = true, fog = true) {
     expect(dialog.showModal).toHaveBeenCalledOnce();
     return dialog;
 }
+
+it('links the numbered harbour and Mol tunnel landmarks, including keyboard focus and the shared labels toggle', () => {
+    const dialog = openCityPlan('Pootland', false);
+    const select = selector => dialog.querySelector(selector);
+    const list = select('[data-plan-landmarks]');
+    const next = select('[data-plan-next]');
+    expect(list.hidden).toBe(true);
+    next.click();
+    expect(select('img').getAttribute('src')).toBe('/karte/ittalya/oregon/hafenplan?review=token');
+    expect(select('[data-plan-year]').textContent).toBe('2518');
+    expect(select('[data-plan-scale]').hidden).toBe(true);
+    expect(list.hidden).toBe(false);
+    expect(list.children).toHaveLength(7);
+    const villa = list.querySelector('[data-site="villa"]');
+    const pin = select('[data-plan-points] [data-site="villa"]');
+    expect(villa.getAttribute('aria-description')).toBe(pin.getAttribute('aria-description'));
+    expect(pin.querySelector('.plan-pin-number').textContent).toBe('7');
+    expect(pin.getAttribute('aria-label')).toBe('7 Maadis Villa');
+    villa.click();
+    expect(pin.getAttribute('aria-pressed')).toBe('true');
+    expect(select('[data-plan-title]').textContent).toBe('Maadis Villa');
+    select('[data-plan-back]').click();
+    expect(document.activeElement).toBe(villa);
+    select('[data-plan-labels]').click();
+    expect(dialog.classList.contains('city-plan-unlabelled')).toBe(true);
+    pin.click();
+    expect(villa.getAttribute('aria-pressed')).toBe('true');
+    next.click();
+    expect(select('img').getAttribute('src')).toContain('/oregon/mol-gaenge');
+    expect(list.children).toHaveLength(4);
+    expect(list.contains(villa)).toBe(false);
+    select('[data-plan-points] [data-site="dampflok"]').click();
+    expect(select('[data-plan-title]').textContent).toBe('Der Weiße Mol');
+    expect(list.querySelector('[data-site="dampflok"]').getAttribute('aria-pressed')).toBe('true');
+    next.click();
+    expect(list.hidden).toBe(true);
+    expect(list.children).toHaveLength(0);
+    expect(select('[data-plan-scale]').hidden).toBe(false);
+});
 
 it('links the Strip before the explosion to the crater and keeps the water tunnel schematic', () => {
     const dialog = openCityPlan('Las Vegas', false);

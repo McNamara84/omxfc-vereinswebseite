@@ -744,3 +744,54 @@ test('Calfoonien unlocks for 50 Baxx and links the El’ay map to its interactiv
     await expect(dialog.locator('[data-plan-year]')).toHaveText('2517–2521');
     await expect(dialog.locator('[data-plan-scale]')).toBeVisible();
 });
+
+test('Oregon unlocks for 20 Baxx and connects Pootland to its historical harbour and Mol tunnels', async ({ page }) => {
+    test.setTimeout(210_000);
+    await page.setViewportSize({ width: 1440, height: 980 });
+    await login(page, fixture('district-admin').email);
+    await visitFogMap(page, 43.935833, -120.575, 10);
+    const map = page.locator('#map');
+    const visible = () => map.evaluate(element =>
+        JSON.parse(element.dataset.places).find(place => place.name === 'Pootland')?.visibleWithFog
+    );
+    expect(await visible()).toBe(false);
+    await map.getByRole('button', { name: /Oregon .*20 Baxx freischalten/ }).click();
+    const purchase = page.waitForResponse('**/laender/oregon/freischalten');
+    await page.locator('[data-country-confirm]').click();
+    expect((await purchase).status()).toBe(201);
+    await expect.poll(visible, { timeout: 30_000 }).toBe(true);
+    await ready(page, '[data-maddraxiversum-map]');
+    await visitFogMap(page, 45.52, -122.681944);
+    await expectDetailTiles(page, '652/1465', 12, 60_000);
+    await map.getByRole('button', { name: 'Pootland · Hafenstadt', exact: true }).click();
+    await page.getByRole('button', { name: 'Zum Atlas von Oregon' }).click();
+    const dialog = page.getByRole('dialog', { name: 'Schauplätze von Oregon' });
+    const terrain = dialog.locator('.city-plan-map img');
+    const next = dialog.locator('[data-plan-next]');
+    const list = dialog.locator('[data-plan-landmarks]');
+    await expect(terrain).toHaveJSProperty('naturalWidth', 1152);
+    await next.press('Enter');
+    await expect(list.getByRole('button')).toHaveCount(7);
+    const checkPlan = async () => {
+        const scan = await new AxeBuilder({ page })
+            .include('dialog[data-atlas="oregon"]')
+            .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
+            .analyze();
+        expect(scan.violations.map(({ id, nodes }) => [id, nodes.map(node => node.target)])).toEqual([]);
+    };
+    await checkPlan();
+    await list.locator('[data-site="villa"]').press('Space');
+    await expect(dialog.locator('[data-plan-title]')).toHaveText('Maadis Villa');
+    await expect(dialog.locator('[data-plan-points] [data-site="villa"]')).toHaveAttribute('aria-pressed', 'true');
+    await page.setViewportSize({ width: 390, height: 844 });
+    await next.press('Enter');
+    await expect(list.getByRole('button')).toHaveCount(4);
+    await expect(terrain).toHaveAttribute('src', /\/oregon\/mol-gaenge/);
+    await expect(terrain).toHaveJSProperty('naturalWidth', 1152);
+    await dialog.getByLabel('Beschriftungen').uncheck();
+    await expect(dialog.locator('.city-plan-label').first()).toBeHidden();
+    await expect(dialog.locator('.plan-pin-number').last()).toBeVisible();
+    await list.locator('[data-site="dampflok"]').click();
+    await expect(dialog.locator('[data-plan-title]')).toHaveText('Der Weiße Mol');
+    await checkPlan();
+});

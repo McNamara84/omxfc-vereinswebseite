@@ -227,11 +227,11 @@
         {"name": "Gomex-See", "kind": "sea", "lat": 25.95804, "lon": -91.14258, "width": 162, "size": 32, "spacing": 2.25},
         {"name": "Nordsee", "kind": "sea", "lat": 53.78767, "lon": 3.27393, "width": 113, "size": 30, "spacing": 2.5},
         {"name": "Calfoonien", "region": "calfoonien", "kind": "region", "lat": 39.84, "lon": -122.04, "width": 121, "size": 15, "spacing": 1.5, "focus": {"lat": 39.84, "lon": -122.04, "zoom": 8}},
+        {"name": "Oregon", "region": "oregon", "kind": "region", "lat": 43.86622, "lon": -120.43213, "width": 78, "size": 16, "spacing": 1.5, "focus": {"lat": 45.52, "lon": -122.681944, "zoom": 8}},
         {"name": "Doyzland", "region": "doyzland", "kind": "country", "lat": 50.62507, "lon": 10.26123, "width": 134, "size": 28, "spacing": 2.2},
         {"name": "Fraace", "region": "fraace", "kind": "country", "lat": 47.5617, "lon": 1.62598, "width": 96, "size": 28, "spacing": 2.1},
         {"name": "Kansas", "region": "world", "kind": "region", "lat": 38.56535, "lon": -98.52539, "width": 100, "size": 28, "spacing": 2.1},
         {"name": "Montana", "region": "world", "kind": "region", "lat": 47.02521, "lon": -108.63281, "width": 125, "size": 28, "spacing": 2.1},
-        {"name": "Oregon", "region": "world", "kind": "region", "lat": 43.86622, "lon": -120.43213, "width": 106, "size": 28, "spacing": 1.8},
         {"name": "Arizona", "region": "world", "kind": "region", "lat": 35.012, "lon": -111.97266, "width": 103, "size": 27, "spacing": 1.5},
         {"name": "Colorado", "region": "world", "kind": "region", "lat": 38.99357, "lon": -105.73242, "width": 125, "size": 27, "spacing": 1.6},
         {"name": "Poolen", "region": "world", "kind": "country", "lat": 51.97135, "lon": 18.06152, "width": 93, "size": 27, "spacing": 1.85},
@@ -336,6 +336,7 @@
     ],
     "7": [
         {"name": "Calfoonien", "region": "calfoonien", "kind": "region", "lat": 39.84, "lon": -122.04, "width": 161, "size": 21, "spacing": 1.5, "focus": {"lat": 39.84, "lon": -122.04, "zoom": 8}},
+        {"name": "Oregon", "region": "oregon", "kind": "region", "lat": 43.86622, "lon": -120.43213, "width": 99, "size": 21, "spacing": 1.5, "focus": {"lat": 45.52, "lon": -122.681944, "zoom": 12}},
         {"name": "Sierra Nevada", "region": "calfoonien", "kind": "range", "lat": 38.125, "lon": -119.514, "width": 128, "size": 16, "angle": 57, "focus": {"lat": 38.125, "lon": -119.514, "zoom": 12}},
         {"name": "Nevada", "region": "nevada", "kind": "region", "lat": 38.62, "lon": -117.13, "width": 106, "size": 17, "spacing": 1.5, "focus": {"lat": 39.323, "lon": -116.998, "zoom": 12}},
         {"name": "Arizona", "region": "arizona", "kind": "region", "lat": 34.86, "lon": -111.865, "width": 122, "size": 17, "spacing": 1.5, "focus": {"lat": 33.962, "lon": -112.747, "zoom": 12}},
@@ -500,6 +501,7 @@
     ],
     "8": [
         {"name": "Calfoonien", "region": "calfoonien", "kind": "region", "lat": 39.84, "lon": -122.04, "width": 185, "size": 24, "spacing": 1.5, "focus": {"lat": 39.84, "lon": -122.04, "zoom": 8}},
+        {"name": "Oregon", "region": "oregon", "kind": "region", "lat": 43.86622, "lon": -120.43213, "width": 115, "size": 24, "spacing": 1.5, "focus": {"lat": 45.52, "lon": -122.681944, "zoom": 12}},
         {"name": "Sierra Nevada", "region": "calfoonien", "kind": "range", "lat": 38.125, "lon": -119.514, "width": 128, "size": 16, "angle": 57, "focus": {"lat": 38.125, "lon": -119.514, "zoom": 12}},
         {"name": "San Joaquin Valley", "region": "calfoonien", "kind": "landscape", "lat": 36.35, "lon": -119.64, "width": 160, "size": 16, "angle": 48, "focus": {"lat": 36.35, "lon": -119.64, "zoom": 12}},
         {"name": "Long’Val Caldee", "region": "calfoonien", "kind": "range", "lat": 37.716599, "lon": -118.884302, "width": 137, "size": 16, "focus": {"lat": 37.716599, "lon": -118.884302, "zoom": 12}},

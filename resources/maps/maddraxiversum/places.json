@@ -8238,5 +8238,27 @@
         "cityPlan": "riverside",
         "planAtlas": "calfoonien",
         "planTitle": "Zum Atlas von Calfoonien"
+    },
+    {
+        "name": "Pootland",
+        "region": "oregon",
+        "type": "city",
+        "lat": 45.52,
+        "lon": -122.681944,
+        "minZoom": 6,
+        "side": "right",
+        "width": 99,
+        "category": "Hafenstadt",
+        "heading": "Pootland",
+        "description": "Der Meeresspiegel stieg bis vor das frühere Portland. An der U-förmigen Bucht bauten die Bewohner steinerne Landestellen und hölzerne Stege. Die Stadt ist für ihre Schiffbauer bekannt.",
+        "note": "Der historische Hafenplan und der Schnitt durch die Mol-Gänge zeigen die Schauplätze im Mai 2518.",
+        "source": "MX 60",
+        "url": "https://de.maddraxikon.com/index.php?title=Pootland&oldid=125174",
+        "cityPlan": "pootland",
+        "planAtlas": "oregon",
+        "planTitle": "Zum Atlas von Oregon",
+        "searchNames": [
+            "Portland"
+        ]
     }
 ]

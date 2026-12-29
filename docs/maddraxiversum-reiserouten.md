@@ -107,6 +107,8 @@ In MX 57 führt der geschätzte Weg über den Tejon-Pass und die Felsenbucht zum
 
 ## Expedition und Kratersee
 
+Im [Atlas von Oregon](maddraxiversum-oregon.md) setzt die Reisegruppe in MX 60 den Flug von Sub’Sisco entlang der Küste bis nach Pootland fort. In MX 61 legt das Schiff vor dem Hafen ab, folgt Willamette und Columbia zur Pazifa-See und umrundet die Olympic-Halbinsel bis zur Eisgrenze. Beide Verläufe sind geschätzt. Die neun Reiseansichten des Atlas erfordern Oregon und den dritten Zyklus.
+
 Grundlage für die 50 Romane und 41 Etappen sind die korrigierten Pläne `docs/plans/reiserouten/3-Expedition.md` und `docs/plans/reiserouten/4-Kratersee.md`. Der [Figma-Entwurf](https://www.figma.com/design/6Tau95fWdKDKxEzYjIWRUk/Maddraxiversum?node-id=271-230) und das [Prüfblatt](https://www.figma.com/design/6Tau95fWdKDKxEzYjIWRUk/Maddraxiversum?node-id=272-205) zeigen die Umsetzung am Kratersee.
 
 Beim Wechsel zu Expedition oder Kratersee passt die Karte den Ausschnitt automatisch an die sichtbaren Routen an. Ohne Nebel zeigt sie bei gemeinsamer Auswahl den Weg beider Zyklen über die Datumsgrenze. Einzelne Schauplätze und Reiseabschnitte lassen sich über „Romanliste“ und „Etappen“ aufrufen.
