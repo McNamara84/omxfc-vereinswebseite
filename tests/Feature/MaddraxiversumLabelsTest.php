@@ -25,14 +25,14 @@ test('each mapped place has one marker and safe label positions at every detail 
     $fog = new MaddraxiversumFog(array_keys(MaddraxiversumAccess::COUNTRIES));
     $service = new MaddraxiversumPlaces($fog);
     $places = collect($service->catalog(true));
-    expect($places)->toHaveCount(429)
-        ->and($places->where('visibleWithFog', true))->toHaveCount(390)
-        ->and($places->unique('name'))->toHaveCount(429)
+    expect($places)->toHaveCount(432)
+        ->and($places->where('visibleWithFog', true))->toHaveCount(393)
+        ->and($places->unique('name'))->toHaveCount(432)
         ->and($places->countBy('type')->all())->toMatchArray([
-            'city' => 180, 'ruin' => 80, 'history' => 51, 'site' => 52, 'water' => 3, 'cave' => 1, 'bunker' => 35, 'tech' => 1,
+            'city' => 181, 'ruin' => 80, 'history' => 51, 'site' => 54, 'water' => 3, 'cave' => 1, 'bunker' => 35, 'tech' => 1,
             'hydrit' => 15, 'abandoned' => 3, 'station' => 8,
         ])
-        ->and($places->countBy('minZoom')->all())->toMatchArray([6 => 7, 7 => 88, 8 => 86, 9 => 61, 10 => 88, 11 => 30, 12 => 69])
+        ->and($places->countBy('minZoom')->all())->toMatchArray([6 => 8, 7 => 88, 8 => 86, 9 => 61, 10 => 89, 11 => 31, 12 => 69])
         ->and($places->firstWhere('name', 'Neu-Drytor'))->toMatchArray(['type' => 'hydrit', 'lat' => 25.04375, 'lon' => -45.71458])
         ->and($places->firstWhere('name', 'En’jak'))->toMatchArray(['type' => 'station', 'minZoom' => 9])
         ->and($places->firstWhere('name', 'Amerdaam'))->toMatchArray(['type' => 'water'])
@@ -204,9 +204,9 @@ test('labels with fog must fit completely including their margins', function ():
         ->not->toHaveKey('compact')
         ->and($mountains)->not->toHaveKey('Blue Mountain Peak');
     $regionalNames = [
-        6 => ['Texx', 'Calfoonien', 'Oregon'],
-        7 => ['Sylvaania', 'New Jersey', 'Maryland', 'Floydaa', 'Virginia', 'Tennessee', 'North Carolina', 'South Carolina', 'Georgia', 'Texx', 'Arkansas', 'New Mexico', 'Oklahoma', 'Arizona', 'Nevada', 'Calfoonien', 'Oregon'],
-        8 => ['Sylvaania', 'New Jersey', 'Maryland', 'Floydaa', 'Virginia', 'Tennessee', 'North Carolina', 'South Carolina', 'Georgia', 'Texx', 'Arkansas', 'New Mexico', 'Oklahoma', 'Arizona', 'Nevada', 'Calfoonien', 'Oregon'],
+        6 => ['Texx', 'Calfoonien', 'Oregon', 'Washington'],
+        7 => ['Sylvaania', 'New Jersey', 'Maryland', 'Floydaa', 'Virginia', 'Tennessee', 'North Carolina', 'South Carolina', 'Georgia', 'Texx', 'Arkansas', 'New Mexico', 'Oklahoma', 'Arizona', 'Nevada', 'Calfoonien', 'Oregon', 'Washington'],
+        8 => ['Sylvaania', 'New Jersey', 'Maryland', 'Floydaa', 'Virginia', 'Tennessee', 'North Carolina', 'South Carolina', 'Georgia', 'Texx', 'Arkansas', 'New Mexico', 'Oklahoma', 'Arizona', 'Nevada', 'Calfoonien', 'Oregon', 'Washington'],
         9 => ['New Jersey', 'Maryland', 'Floydaa', 'Virginia', 'Tennessee', 'North Carolina', 'South Carolina', 'Georgia', 'Texx', 'Arkansas', 'New Mexico'],
     ];
     foreach ($levels as $zoom => $labels) {

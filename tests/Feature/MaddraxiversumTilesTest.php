@@ -56,7 +56,7 @@ test('each detail catalogue covers every zoom through 12 and references private 
             $this->assertSame([1024, 1024, IMAGETYPE_WEBP], array_slice(getimagesize($path), 0, 3), $path);
         }
     }
-})->with(['ittalya', 'suizza', 'doyzland', 'beljeq', 'fraace', 'britana', 'alanta', 'sveedi', 'thul-izela', 'new-york', 'new-jersey', 'sylvaania', 'district-of-columbia', 'maryland', 'floydaa', 'virginia', 'tennessee', 'north-carolina', 'south-carolina', 'georgia', 'texx', 'arkansas', 'new-mexico', 'oklahoma', 'arizona', 'nevada', 'calfoonien', 'oregon', 'nordmeer', 'pazifa', 'midaa', 'randmeere']);
+})->with(['ittalya', 'suizza', 'doyzland', 'beljeq', 'fraace', 'britana', 'alanta', 'sveedi', 'thul-izela', 'new-york', 'new-jersey', 'sylvaania', 'district-of-columbia', 'maryland', 'floydaa', 'virginia', 'tennessee', 'north-carolina', 'south-carolina', 'georgia', 'texx', 'arkansas', 'new-mexico', 'oklahoma', 'arizona', 'nevada', 'calfoonien', 'oregon', 'washington', 'nordmeer', 'pazifa', 'midaa', 'randmeere']);
 
 test('low zoom tiles reuse the rendered PNG only after authorization and for matching source, coordinates and fog', function (): void {
     $owner = $this->unlockedMapMember(['doyzland']);
@@ -238,6 +238,12 @@ test('all six detail levels return the right 256 pixel crop under the fog', func
         [12, 902, 1619, 153, 233], [12, 898, 1618, 224, 12], [12, 891, 1614, 50, 77],
         [12, 927, 1697, 93, 100], [12, 962, 1693, 192, 5], [12, 972, 1689, 104, 163],
         [12, 939, 1719, 200, 61], [12, 889, 1619, 50, 214], [12, 887, 1619, 113, 216],
+    ]],
+    'Washington von Sjettle bis zum Wind River' => ['washington', [
+        [7, 20, 44, 129, 180], [8, 41, 89, 2, 104], [9, 82, 178, 4, 208],
+        [10, 164, 357, 8, 160], [11, 328, 715, 17, 64], [12, 656, 1430, 34, 128],
+        [12, 656, 1429, 90, 157], [12, 655, 1430, 240, 66], [12, 660, 1460, 223, 49],
+        [12, 686, 1440, 183, 0], [12, 668, 1417, 26, 57], [12, 641, 1425, 52, 87],
     ]],
     'Oregon von der Küste bis ins Hochland' => ['oregon', [
         [7, 20, 45, 97, 200], [8, 40, 91, 194, 144], [9, 81, 183, 132, 32],

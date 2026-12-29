@@ -80,6 +80,20 @@ function geographicName({ name, x, y, kind, angle }) {
     return text;
 }
 
+function addMeasurement(lines, points, { start, end, label, offset = 0 }) {
+    const line = document.createElementNS(lines.namespaceURI, 'line');
+    line.setAttribute('x1', start[0]);
+    line.setAttribute('y1', start[1]);
+    line.setAttribute('x2', end[0]);
+    line.setAttribute('y2', end[1]);
+    line.classList.add('plan-measure');
+    lines.append(line);
+    points.append(geographicName({
+        name: label, kind: 'measure',
+        x: (start[0] + end[0]) / 2 + offset, y: (start[1] + end[1]) / 2,
+    }));
+}
+
 function planNote({ heading, text, x, y, width }) {
     const note = document.createElement('p');
     note.className = 'plan-annotation';
@@ -152,7 +166,10 @@ export function mountCityPlan(dialog, labelsToggle, fogToggle, signal) {
         find('[data-plan-description]').textContent = item.description;
         find('[data-plan-note]').textContent = item.note;
         find('footer a').href = item.url;
-        next.textContent = 'Zum Ausschnitt · ' + sections[(point ?? section).next].name;
+        const target = point ?? section;
+        next.textContent = target.nextSite
+            ? 'Weiter · ' + sites[target.nextSite].name
+            : 'Zum Ausschnitt · ' + sections[target.next].name;
         back.textContent = point ? 'Ortsblatt schließen' : 'Zur Karte';
         const story = point && section.story;
         details.classList.toggle('city-plan-story', Boolean(story));
@@ -238,6 +255,7 @@ export function mountCityPlan(dialog, labelsToggle, fogToggle, signal) {
             lines.append(route);
         }
         if (!section.profile) {
+            if (section.measure) addMeasurement(lines, points, section.measure);
             if (section.annotation) points.append(planNote(section.annotation));
             for (const label of section.labels ?? []) points.append(geographicName(label));
             for (const label of section.worldLabels ?? []) {
@@ -261,8 +279,8 @@ export function mountCityPlan(dialog, labelsToggle, fogToggle, signal) {
         scroll.scrollTop = section.profile || section.schema ? 0 : (point?.y ?? 406) / 812 * scroll.scrollHeight - scroll.clientHeight / 2;
     }
 
-    function navigate(id) {
-        show(id);
+    function navigate(id, siteId) {
+        show(id, siteId);
         views.querySelector('[aria-current]').focus({ preventScroll: true });
         dialog.scrollTop = 0;
     }
@@ -293,7 +311,10 @@ export function mountCityPlan(dialog, labelsToggle, fogToggle, signal) {
         (selectedButton ?? scroll.querySelector('[data-site][aria-pressed="true"]')).focus();
         select();
     }, { signal });
-    next.addEventListener('click', () => navigate((selected ?? sections[current]).next), { signal });
+    next.addEventListener('click', () => {
+        const target = selected ?? sections[current];
+        navigate(target.next, target.nextSite);
+    }, { signal });
     find('[data-plan-map]').addEventListener('click', () => dialog.close(), { signal });
     labels.addEventListener('change', () => labelsToggle.click(), { signal });
     labelsToggle.addEventListener('change', syncLabels, { signal });

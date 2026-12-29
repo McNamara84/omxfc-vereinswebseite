@@ -79,7 +79,7 @@ test('fog omits unlocated novels and keeps the crossing of the date line out of 
         ->and(collect($more->json('books'))->whereIn('cycle', [3, 4])->pluck('number')->all())
         ->toBe([50, 52, 53, 54, 57, 58, 59, 60, 63, 74, 93, 95, 97, 98, 99]);
     $map = $this->get('/maddraxiversum')->assertOk()->assertDontSee('data-country-offers')->assertDontSee('data-country-dialog');
-    expect($map->viewData('places'))->toHaveCount(390)->and($map->viewData('offers'))->toBe([]);
+    expect($map->viewData('places'))->toHaveCount(393)->and($map->viewData('offers'))->toBe([]);
     $bering = [];
     foreach (collect($response->json('legs'))->where('cycle', 3) as $leg) {
         expect($leg)->not->toHaveKey('book');

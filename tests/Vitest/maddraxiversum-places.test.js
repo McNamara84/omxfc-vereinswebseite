@@ -15,6 +15,7 @@ import arizona from '../../resources/maps/maddraxiversum/arizona.json';
 import nevada from '../../resources/maps/maddraxiversum/nevada.json';
 import calfoonien from '../../resources/maps/maddraxiversum/calfoonien.json';
 import oregon from '../../resources/maps/maddraxiversum/oregon.json';
+import washington from '../../resources/maps/maddraxiversum/washington.json';
 import oklahoma from '../../resources/maps/maddraxiversum/oklahoma.json';
 import arkansas from '../../resources/maps/maddraxiversum/arkansas.json';
 import arkansasPlans from '../../resources/views/maddraxiversum/arkansas-plans.blade.php?raw';
@@ -866,7 +867,7 @@ function openCityPlan(name = 'Waashton', admin = true, fog = true) {
     const dialog = find('[data-city-plan]');
     const atlas = places.find(p => p.name === name).planAtlas ?? 'waashton';
     dialog.dataset.atlas = atlas;
-    const catalogue = { maryland, waashton, floydaa, virginia, tennessee, 'north-carolina': northCarolina, 'south-carolina': southCarolina, georgia, texx, arkansas, 'new-mexico': newMexico, oklahoma, arizona, nevada, calfoonien, oregon }[atlas];
+    const catalogue = { maryland, waashton, floydaa, virginia, tennessee, 'north-carolina': northCarolina, 'south-carolina': southCarolina, georgia, texx, arkansas, 'new-mexico': newMexico, oklahoma, arizona, nevada, calfoonien, oregon, washington }[atlas];
     if (atlas === 'arkansas') dialog.querySelector('[data-plan-lines]').insertAdjacentHTML('beforebegin', arkansasPlans);
     if (atlas === 'texx') dialog.querySelector('[data-plan-lines]').insertAdjacentHTML('beforebegin', texxPlans);
     if (atlas === 'georgia') dialog.querySelector('[data-plan-lines]').insertAdjacentHTML('beforebegin', georgiaPlans);
@@ -938,6 +939,73 @@ function openCityPlan(name = 'Waashton', admin = true, fog = true) {
     expect(dialog.showModal).toHaveBeenCalledOnce();
     return dialog;
 }
+
+it('follows Washington landmarks through the guarded tunnel and keeps the slide separate', () => {
+    const dialog = openCityPlan('Sjettle', false);
+    const select = selector => dialog.querySelector(selector);
+    const next = select('[data-plan-next]');
+    const list = select('[data-plan-landmarks]');
+    const url = section => expect(select('img').getAttribute('src')).toBe('/karte/ittalya/washington/' + section + '?review=token');
+    url('sjettle');
+    expect(list.hidden).toBe(true);
+    next.click();
+    url('stadtplan');
+    expect(list.children).toHaveLength(7);
+    expect(select('[data-plan-year]').textContent).toBe('2545');
+    next.click();
+    expect(select('[data-plan-title]').textContent).toBe('Die Talennsho');
+    const temple = list.querySelector('[data-site="hool"]');
+    temple.click();
+    const pin = select('[data-plan-points] [data-site="hool"]');
+    expect(pin.getAttribute('aria-description')).toBe(temple.getAttribute('aria-description'));
+    expect(pin.getAttribute('aria-label')).toBe('3 Hool-Futs-Tempel');
+    expect(pin.getAttribute('aria-pressed')).toBe('true');
+    next.click();
+    url('eiswand');
+    expect(list.children).toHaveLength(6);
+    expect(select('[data-plan-title]').textContent).toBe('Der bewachte Tunnel');
+    expect(select('.plan-measure').getAttribute('x1')).toBe('265');
+    expect(select('.plan-name-measure').textContent).toBe('50 m am Boden');
+    next.click();
+    url('nihwana');
+    expect(select('[data-plan-title]').textContent).toBe('Aus Sjettle');
+    expect(list.querySelector('[aria-pressed=true]').dataset.site).toBe('talweg');
+    next.click();
+    url('eiswand');
+    expect(select('[data-plan-title]').textContent).toBe('Das Loch in der Wand');
+    select('[data-plan-back]').click();
+    expect(document.activeElement).toBe(select('[data-plan-points] [data-site="rutsche"]'));
+    select('[data-plan-labels]').click();
+    expect(dialog.classList.contains('city-plan-unlabelled')).toBe(true);
+    expect(select('[data-site="rutsche"] .plan-pin-number').textContent).toBe('4');
+    controller.abort();
+    expect(dialog.open).toBe(false);
+});
+
+it('keeps Deer Meadow and the northern stop in the 1992 chapter with separate directions', () => {
+    const dialog = openCityPlan('Nih’wana', false);
+    const select = selector => dialog.querySelector(selector);
+    const jump = id => select('[data-section="' + id + '"]').click();
+    expect(select('img').getAttribute('src')).toContain('/washington/nihwana');
+    jump('rueckblick');
+    expect(select('[data-plan-year]').textContent).toBe('1992');
+    expect(select('[data-site="inn"]').getAttribute('aria-description')).toContain('Highway 2');
+    select('[data-site="deer"]').click();
+    select('[data-plan-next]').click();
+    expect(select('img').getAttribute('src')).toContain('/washington/ortsplan');
+    expect(select('[data-plan-landmarks]').children).toHaveLength(8);
+    select('[data-plan-landmarks] [data-site="sheriff"]').click();
+    select('[data-plan-next]').click();
+    expect(select('[data-plan-title]').textContent).toBe('Im Wald');
+    expect(select('[data-plan-landmarks]').hidden).toBe(true);
+    jump('zugang');
+    jump('flusslage');
+    expect(select('.plan-name-measure').textContent).toContain('200 km');
+    expect(select('.plan-measure').getAttribute('y2')).toBe('654');
+    jump('eisgrenze');
+    expect(select('.plan-measure')).toBeNull();
+    expect(select('.plan-annotation').textContent).toContain('50 m');
+});
 
 it('links the numbered harbour and Mol tunnel landmarks, including keyboard focus and the shared labels toggle', () => {
     const dialog = openCityPlan('Pootland', false);

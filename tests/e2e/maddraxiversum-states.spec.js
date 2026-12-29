@@ -795,3 +795,57 @@ test('Oregon unlocks for 20 Baxx and connects Pootland to its historical harbour
     await expect(dialog.locator('[data-plan-title]')).toHaveText('Der Weiße Mol');
     await checkPlan();
 });
+
+test('Washington unlocks Sjettle, the ice wall and the valley separately from the Expedition', async ({ page }) => {
+    test.setTimeout(210_000);
+    await page.setViewportSize({ width: 1440, height: 980 });
+    await login(page, fixture('district-admin').email);
+    await visitFogMap(page, 47.504596, -120.504539, 10);
+    const map = page.locator('#map');
+    const visible = () => map.evaluate(element =>
+        JSON.parse(element.dataset.places).find(place => place.name === 'Sjettle')?.visibleWithFog
+    );
+    expect(await visible()).toBe(false);
+    await map.getByRole('button', { name: /Washington .*20 Baxx freischalten/ }).click();
+    const purchase = page.waitForResponse('**/laender/washington/freischalten');
+    await page.locator('[data-country-confirm]').click();
+    expect((await purchase).status()).toBe(201);
+    await expect.poll(visible, { timeout: 30_000 }).toBe(true);
+    await ready(page, '[data-maddraxiversum-map]');
+    await visitFogMap(page, 47.62, -122.326);
+    await expectDetailTiles(page, '656/1430', 12, 60_000);
+    await expect(map.getByRole('button', { name: 'Spees’Nhidl · Aussichtsturm', exact: true })).toBeVisible();
+    await expect(map.getByRole('button', { name: 'Nih’wana · Tal im Gletscher', exact: true })).toBeVisible();
+    await map.getByRole('button', { name: 'Sjettle · Stadt', exact: true }).click();
+    await page.getByRole('button', { name: 'Zum Atlas von Washington' }).click();
+    const dialog = page.getByRole('dialog', { name: 'Schauplätze von Washington' });
+    const terrain = dialog.locator('.city-plan-map img');
+    const next = dialog.locator('[data-plan-next]');
+    const list = dialog.locator('[data-plan-landmarks]');
+    await expect(dialog.locator('[data-plan-groups]')).not.toContainText('Expedition');
+    await expect(terrain).toHaveJSProperty('naturalWidth', 1152);
+    await next.press('Enter');
+    await expect(list.getByRole('button')).toHaveCount(7);
+    await list.locator('[data-site="hool"]').press('Space');
+    await next.press('Enter');
+    await expect(dialog.locator('[data-plan-title]')).toHaveText('Der bewachte Tunnel');
+    await expect(terrain).toHaveAttribute('src', /\/washington\/eiswand/);
+    await expect(terrain).toHaveJSProperty('naturalWidth', 1152);
+    await expect(dialog.locator('.plan-name-measure')).toHaveText('50 m am Boden');
+    const scan = await new AxeBuilder({ page })
+        .include('dialog[data-atlas="washington"]')
+        .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
+        .analyze();
+    expect(scan.violations.map(({ id, nodes }) => [id, nodes.map(node => node.target)])).toEqual([]);
+    await page.setViewportSize({ width: 390, height: 844 });
+    await next.press('Enter');
+    await expect(terrain).toHaveAttribute('src', /\/washington\/nihwana/);
+    await expect(list.locator('[data-site="talweg"]')).toHaveAttribute('aria-pressed', 'true');
+    await dialog.getByLabel('Beschriftungen').uncheck();
+    await list.locator('[data-site="hof"]').click();
+    await expect(dialog.locator('[data-plan-title]')).toHaveText('Die Gasflamme');
+    await dialog.locator('[data-plan-groups] [data-section="ortsplan"]').click();
+    await expect(dialog.locator('[data-plan-year]')).toHaveText('1992');
+    await expect(list.getByRole('button')).toHaveCount(8);
+    await expect(terrain).toHaveJSProperty('naturalWidth', 1152);
+});

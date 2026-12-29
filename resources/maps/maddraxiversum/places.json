@@ -8260,5 +8260,68 @@
         "searchNames": [
             "Portland"
         ]
+    },
+    {
+        "name": "Sjettle",
+        "region": "washington",
+        "type": "city",
+        "lat": 47.606111,
+        "lon": -122.331944,
+        "minZoom": 6,
+        "side": "right",
+        "width": 76,
+        "category": "Stadt",
+        "heading": "Sjettle",
+        "description": "Zwischen Bucht und See liegt die Stadt am Gletscher. Im Oktober 2545 leben hier nach Matts Schätzung knapp 3.000 Menschen. Auf dem Platz am Turm findet die Talennsho statt.",
+        "note": "Der Stadtplan zeigt die Manege, den Markt, den Hool-Futs-Tempel und die Wohnviertel beim Besuch von Matt und Aruula.",
+        "source": "MX 385",
+        "url": "https://de.maddraxikon.com/index.php?title=Sjettle&oldid=126123",
+        "cityPlan": "sjettle",
+        "planAtlas": "washington",
+        "planTitle": "Zum Atlas von Washington",
+        "searchNames": [
+            "Seattle"
+        ]
+    },
+    {
+        "name": "Spees’Nhidl",
+        "region": "washington",
+        "type": "site",
+        "lat": 47.6204,
+        "lon": -122.3491,
+        "minZoom": 11,
+        "side": "left",
+        "width": 128,
+        "category": "Aussichtsturm",
+        "heading": "Spees’Nhidl",
+        "description": "Die Spitze des verrußten Turms ist abgeknickt. Eine hölzerne Wendeltreppe führt zur Plattform. Von dort spannt sich 2545 ein Stahlseil bis zum Eingang der Eisrutsche.",
+        "note": "Die Eiswand beginnt 2545 etwa 50 Meter hinter dem Turmfuß. Für 2556 ist keine neue lokale Eisgrenze überliefert.",
+        "source": "MX 385",
+        "url": "https://de.maddraxikon.com/index.php?title=Spees%27Nhidl&oldid=126124",
+        "cityPlan": "eiswand",
+        "planAtlas": "washington",
+        "planTitle": "Zum Schnitt durch die Eiswand",
+        "searchNames": [
+            "Space Needle"
+        ]
+    },
+    {
+        "name": "Nih’wana",
+        "region": "washington",
+        "type": "site",
+        "lat": 47.6586,
+        "lon": -122.3128,
+        "minZoom": 10,
+        "side": "right",
+        "width": 102,
+        "category": "Tal im Gletscher",
+        "heading": "Nih’wana",
+        "description": "Eine Gasquelle wärmt das Tal. Zwischen den Eiswänden wachsen Obstbäume. Über dem Dorf steht der weiße Tempel von Rumees.",
+        "note": "Die Lage nordöstlich von Sjettle ist geschätzt. Der Talplan zeigt die Zugänge und den Weg von PROTO im Oktober 2545.",
+        "source": "MX 385",
+        "url": "https://de.maddraxikon.com/index.php?title=Nih%27wana&oldid=126125",
+        "cityPlan": "nihwana",
+        "planAtlas": "washington",
+        "planTitle": "Zum Talplan von Nih’wana"
     }
 ]
