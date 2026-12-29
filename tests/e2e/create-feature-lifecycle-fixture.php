@@ -73,8 +73,13 @@ if (in_array($argv[1] ?? '', ['country-admin', 'country-buyer', 'district-admin'
     $rewards = $argv[1] === 'country-buyer' ? [] : [Reward::where('slug', MaddraxiversumAccess::BASE)->sole()];
 } else {
     $slugs = MaddraxiversumAccess::slugs();
-    if (($argv[1] ?? '') === 'without-nevada') {
-        $slugs = array_diff($slugs, [MaddraxiversumAccess::slug('nevada')]);
+    $lockedCountry = match ($argv[1] ?? '') {
+        'without-nevada' => 'nevada',
+        'without-alaska' => 'alaska',
+        default => null,
+    };
+    if ($lockedCountry !== null) {
+        $slugs = array_diff($slugs, [MaddraxiversumAccess::slug($lockedCountry)]);
     }
     $rewards = Reward::where('category', 'Statistiken')->orWhereIn('slug', ['mitgliederkarte', ...$slugs])->get();
 }
