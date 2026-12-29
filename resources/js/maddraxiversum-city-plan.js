@@ -65,6 +65,8 @@ function landmark(point, site, lines) {
     label.style.top = 'calc(50% + ' + (labelY - y) / 11.52 + 'cqw)';
     label.style.width = width / 11.52 + 'cqw';
     button.append(pin, label);
+    // Absolut positionierte Nummer und Name brauchen auch im Text eine Wortgrenze.
+    if (point.pinNumber) pin.after(' ');
     return button;
 }
 

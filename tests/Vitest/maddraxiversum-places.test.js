@@ -956,6 +956,7 @@ it('links the numbered harbour and Mol tunnel landmarks, including keyboard focu
     expect(villa.getAttribute('aria-description')).toBe(pin.getAttribute('aria-description'));
     expect(pin.querySelector('.plan-pin-number').textContent).toBe('7');
     expect(pin.getAttribute('aria-label')).toBe('7 Maadis Villa');
+    expect(pin.textContent).toBe(pin.getAttribute('aria-label'));
     villa.click();
     expect(pin.getAttribute('aria-pressed')).toBe('true');
     expect(select('[data-plan-title]').textContent).toBe('Maadis Villa');
