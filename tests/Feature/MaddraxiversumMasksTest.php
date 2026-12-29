@@ -28,11 +28,10 @@ test('all masks grant exactly their countries and the corresponding places', fun
     expect($regions)->toBe(array_keys(MaddraxiversumAccess::COUNTRIES));
 
     // Jede Kombination hat eigene Rechte und einen eigenen Cache-Schlüssel.
-    // Nach dem ersten Byte gruppieren. So bleiben alle Kombinationen prüfbar,
-    // ohne Millionen Hash-Tabelleneinträge gleichzeitig im Speicher zu halten.
-    // Schon eindeutige 10-Byte-Präfixe belegen eindeutige vollständige Schlüssel.
-    // Bei 26 Ländern belegen 10 Bytes pro Kombination 640 MiB vor dem Aufteilen der Buckets.
-    $prefixBytes = 10;
+    // Eindeutige 8-Byte-Präfixe belegen eindeutige vollständige Schlüssel.
+    // Das erste Byte ist bereits der Index. Mit den übrigen sieben Bytes
+    // bleiben die 256 Zeichenketten bei 26 Ländern unter je 2 MiB.
+    $prefixBytes = 8;
     $buckets = array_fill(0, 256, '');
     for ($mask = 0; $mask < $combinations; $mask++) {
         $countries = [];
@@ -43,12 +42,12 @@ test('all masks grant exactly their countries and the corresponding places', fun
         }
         $fog = new MaddraxiversumFog($countries, $coasts, $geometry);
         $key = hex2bin(substr($fog->fingerprint(), 0, 2 * $prefixBytes));
-        $buckets[ord($key[0])] .= $key;
+        $buckets[ord($key[0])] .= substr($key, 1);
         $this->assertSame($countries, array_values(array_filter($regions, $fog->allows(...))));
     }
     $unique = 0;
     foreach ($buckets as $bucket) {
-        $unique += count(array_unique(str_split($bucket, $prefixBytes)));
+        $unique += count(array_unique(str_split($bucket, $prefixBytes - 1)));
     }
     expect($unique)->toBe($combinations);
     unset($buckets);
