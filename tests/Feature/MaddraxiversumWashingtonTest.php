@@ -45,7 +45,8 @@ test('Washington costs 20 Baxx and grants three markers independently of Oregon 
     /** @var array<int, list<array{name: string, focus?: array<string, int|float>}>> $labels */
     $labels = $this->getJson(route('maddraxiversum.labels', 'ittalya'))->assertOk()->json('levels');
     foreach ([6, 7, 8] as $zoom) {
-        expect(collect($labels[$zoom])->sole('name', 'Washington')['focus'])
+        $label = collect($labels[$zoom])->sole('name', 'Washington');
+        expect($label['focus'] ?? null)
             ->toBe(['lat' => 47.606111, 'lon' => -122.331944, 'zoom' => $zoom === 6 ? 8 : 12]);
     }
 });
@@ -73,7 +74,8 @@ test('the Washington atlas keeps its plans, links and historical images usable w
             $this->get(route('maddraxiversum.washington', ['ittalya', $id]))->assertOk()->assertHeader('Content-Type', 'image/webp');
         }
         foreach ($sections as $section) {
-            $image = $section['diagramImage'] ?? $section['mapImage'];
+            $image = $section['diagramImage'] ?? $section['mapImage'] ?? null;
+            $this->assertIsString($image);
             $file = resource_path("maps/maddraxiversum/washington/{$image}.webp");
             $size = getimagesize($file);
             $this->assertNotFalse($size, $file);
