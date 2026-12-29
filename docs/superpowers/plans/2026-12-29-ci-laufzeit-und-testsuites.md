@@ -75,13 +75,13 @@ Befund: `resources/maps` ist mit 4,3 GB versioniert und macht den Checkout aus. 
 
 ### Task 4: PHP-Tests auf mehr Shards verteilen
 
-Befund: `.pest/shards.json` ist nicht versioniert, obwohl `tests/README.md` es voraussetzt; die Shards sind also nicht nach Laufzeit verteilt.
+Befund: `tests/.pest/shards.json` ist versioniert, aber veraltet – Pest meldet in der CI „out of date“ (221 von 453 Dateien in Shard 1).
 
 **Files:**
-- Create: `.pest/shards.json`
+- Modify: `tests/.pest/shards.json`
 - Modify: `.github/workflows/phpunit.yml` (Matrix, Coverage-Merge), `.github/required-status-checks.json`, `tests/Unit/TiaWorkflowCommandTest.php` falls betroffen, `tests/README.md`, `README.md`
 
-- [ ] **Step 1:** Im schnellen Testcontainer `vendor/bin/pest --parallel --exclude-group=ohne-coverage --update-shards` ausführen und `.pest/shards.json` versionieren.
+- [ ] **Step 1:** Im schnellen Testcontainer `vendor/bin/pest --parallel --exclude-group=ohne-coverage --update-shards` ausführen und `tests/.pest/shards.json` erneuern.
 - [ ] **Step 2:** Die zehn längsten Dateien aus `shards.json` auflisten. Dateien über 60 s nach Themen in zwei Dateien teilen (Fixtures über die vorhandenen `*TestFixtures.php`), `tests/pest-migration-map.json` und `npm run test:inventory` mitführen.
 - [ ] **Step 3:** Matrix `shard: [1, 2, 3, 4]`, Jobname `PHP Tests (shard N/4)`, `--shard=N/4`. Im Job `coverage` die Eingabedateien per Glob `coverage/shards/php-*.php` übergeben und mit `test "$(ls coverage/shards/php-*.php | wc -l)" = 4` absichern.
 - [ ] **Step 4:** `.github/required-status-checks.json` auf vier Shard-Namen umstellen; `npm run test:deployment` und `vendor/bin/pest tests/Unit` grün.
