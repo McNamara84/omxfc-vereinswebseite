@@ -56,7 +56,7 @@ test('each detail catalogue covers every zoom through 12 and references private 
             $this->assertSame([1024, 1024, IMAGETYPE_WEBP], array_slice(getimagesize($path), 0, 3), $path);
         }
     }
-})->with(['ittalya', 'suizza', 'doyzland', 'beljeq', 'fraace', 'britana', 'alanta', 'sveedi', 'thul-izela', 'new-york', 'new-jersey', 'sylvaania', 'district-of-columbia', 'maryland', 'floydaa', 'virginia', 'tennessee', 'north-carolina', 'south-carolina', 'georgia', 'texx', 'arkansas', 'new-mexico', 'oklahoma', 'arizona', 'nevada', 'nordmeer', 'pazifa', 'midaa', 'randmeere']);
+})->with(['ittalya', 'suizza', 'doyzland', 'beljeq', 'fraace', 'britana', 'alanta', 'sveedi', 'thul-izela', 'new-york', 'new-jersey', 'sylvaania', 'district-of-columbia', 'maryland', 'floydaa', 'virginia', 'tennessee', 'north-carolina', 'south-carolina', 'georgia', 'texx', 'arkansas', 'new-mexico', 'oklahoma', 'arizona', 'nevada', 'calfoonien', 'nordmeer', 'pazifa', 'midaa', 'randmeere']);
 
 test('low zoom tiles reuse the rendered PNG only after authorization and for matching source, coordinates and fog', function (): void {
     $owner = $this->unlockedMapMember(['doyzland']);
@@ -100,6 +100,30 @@ test('low zoom tiles reuse the rendered PNG only after authorization and for mat
     expect($changed)->not->toBe($png)
         ->and(array_unique($writes))->toHaveCount(5)
         ->and($hits)->toHaveCount(1);
+});
+
+test('the free Pazifa sites use the same Calfoonien coastline before and after purchase', function (): void {
+    // Die beiden Länder- und Meereskarten überlappen sich hier. Die neue Küste
+    // bestimmt das Gelände, die Freischaltung ausschließlich den Kartennebel.
+    foreach ([[], ['calfoonien']] as $countries) {
+        $this->actingAs($this->unlockedMapMember($countries));
+        foreach ([1582 => [241, 'Sub’Sisco'], 1585 => [14, 'Sisco South']] as $y => [$v, $name]) {
+            $response = $this->get("/maddraxiversum/karte/ittalya/12/655/{$y}")->assertOk()
+                ->assertHeader('Content-Type', 'image/png');
+            expect($response->headers->get('Cache-Control'))->toContain('private', 'no-store');
+            $tile = imagecreatefromstring($response->streamedContent());
+            $block = imagecreatefromwebp(resource_path('maps/maddraxiversum/calfoonien/12/163/'.intdiv($y, 4).'.webp'));
+            $pixel = imagecolorat($tile, 80, $v);
+            $this->assertSame(imagecolorat($block, 3 * 256 + 80, ($y % 4) * 256 + $v), $pixel, $name);
+            expect([imagesx($tile), imagesy($tile)])->toBe([256, 256])
+                ->and($pixel)->toBeGreaterThan(0)->toBeLessThan(1 << 24);
+            if ($y === 1585) {
+                // Die Oase der Hundert liegt auf derselben Kachel wie Sisco South.
+                $oasis = imagecolorat($tile, 165, 110);
+                expect($oasis)->toBe($countries ? imagecolorat($block, 3 * 256 + 165, 256 + 110) : 0);
+            }
+        }
+    }
 });
 
 test('all six detail levels return the right 256 pixel crop under the fog', function (string $region, array $samples): void {
@@ -215,6 +239,14 @@ test('all six detail levels return the right 256 pixel crop under the fog', func
         [12, 927, 1697, 93, 100], [12, 962, 1693, 192, 5], [12, 972, 1689, 104, 163],
         [12, 939, 1719, 200, 61], [12, 889, 1619, 50, 214], [12, 887, 1619, 113, 216],
     ]],
+    'Calfoonien von Heerlon bis Borrego Springs' => ['calfoonien', [
+        [7, 21, 51, 245, 28], [8, 43, 102, 234, 56], [9, 87, 204, 212, 112],
+        [10, 175, 408, 169, 224], [11, 351, 817, 83, 192], [12, 702, 1635, 166, 129],
+        [12, 655, 1585, 165, 110], [12, 661, 1589, 40, 124], [12, 663, 1592, 246, 191],
+        [12, 685, 1598, 30, 133], [12, 684, 1611, 48, 139], [12, 680, 1548, 239, 129],
+        [12, 665, 1571, 193, 154], [12, 696, 1600, 161, 120], [12, 695, 1584, 92, 7],
+        [12, 711, 1636, 188, 226], [12, 703, 1626, 171, 193], [12, 723, 1646, 233, 99],
+    ]],
     'Nevada von Las Vegas über die Mojave bis nach Reeno' => ['nevada', [
         [7, 23, 50, 16, 47], [8, 46, 100, 32, 95], [9, 92, 200, 64, 191],
         [10, 184, 401, 128, 126], [11, 369, 802, 0, 253], [12, 738, 1605, 0, 250],
@@ -285,8 +317,8 @@ test('all six detail levels return the right 256 pixel crop under the fog', func
     ]],
     'Pazifa-See, Marianengraben, Küsten, Inseln und versunkene Schauplätze' => ['pazifa', [
         [7, 114, 59, 179, 238], [8, 229, 119, 103, 221], [9, 458, 239, 206, 186],
-        [10, 917, 479, 157, 116], [11, 1835, 958, 59, 232], [12, 655, 1582, 80, 241],
-        [12, 655, 1585, 80, 14], [12, 3670, 1917, 119, 209], [12, 3670, 1918, 155, 17],
+        [10, 917, 479, 157, 116], [11, 1835, 958, 59, 232],
+        [12, 3670, 1917, 119, 209], [12, 3670, 1918, 155, 17],
         [12, 251, 1799, 231, 172], [12, 4017, 2475, 35, 57], [12, 3379, 2112, 255, 254],
         [12, 3994, 1612, 142, 37], [12, 3655, 1972, 179, 148], [12, 358, 2185, 218, 118],
         [12, 3552, 1987, 94, 39], [12, 1012, 2058, 188, 247], [12, 1050, 2050, 104, 227],

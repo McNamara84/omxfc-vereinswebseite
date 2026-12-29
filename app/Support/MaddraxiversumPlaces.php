@@ -82,7 +82,7 @@ final readonly class MaddraxiversumPlaces
                 $preview = isset($place['previewFor']) && $region === 'sea';
                 unset($place['region']);
                 $sizes = match (true) {
-                    isset($place['cityPlan']) => self::CITY_PLAN_SIZES,
+                    isset($place['cityPlan']) && ! isset($place['planRequires']) => self::CITY_PLAN_SIZES,
                     $place['compact'] ?? false => self::COMPACT_SIZES,
                     default => self::SIZES,
                 };
@@ -170,6 +170,13 @@ final readonly class MaddraxiversumPlaces
         $visible = $admin ? $places : array_values(array_filter($places, static fn (array $place): bool => $place['visibleWithFog']));
         $names = array_column($visible, 'name');
         foreach ($visible as &$place) {
+            // Die Bucht bleibt frei. Erst das zugehörige Land schaltet den Atlas frei.
+            if (is_string($place['planRequires'] ?? null)) {
+                if (! $admin && ! $this->fog->allows($place['planRequires'])) {
+                    unset($place['cityPlan'], $place['planAtlas'], $place['planTitle']);
+                }
+                unset($place['planRequires']);
+            }
             $text = $place['fogText'] ?? null;
             unset($place['fogText'], $place['previewFor']);
             if ($text && ! $this->fog->allows($text['requires'])) {
