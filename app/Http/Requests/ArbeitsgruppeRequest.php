@@ -6,6 +6,7 @@ use App\Enums\Role;
 use App\Models\Team;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
 /**
  * Form Request für Arbeitsgruppen-Erstellung und -Bearbeitung.
@@ -48,8 +49,15 @@ class ArbeitsgruppeRequest extends FormRequest
      */
     public function rules(): array
     {
+        $team = $this->route('team');
+
         return [
-            'name' => 'required|string|max:255',
+            'name' => [
+                'required',
+                'string',
+                'max:255',
+                Rule::when($team instanceof Team && $team->isMembersTeam(), Rule::in(['Mitglieder'])),
+            ],
             'leader_id' => 'required|exists:users,id',
             'description' => 'nullable|string',
             'email' => 'nullable|email|max:255',
@@ -68,6 +76,7 @@ class ArbeitsgruppeRequest extends FormRequest
         return [
             'name.required' => 'Bitte gib einen Namen für die Arbeitsgruppe an.',
             'name.max' => 'Der Name darf maximal 255 Zeichen lang sein.',
+            'name.in' => 'Das Team „Mitglieder“ kann nicht umbenannt werden.',
             'leader_id.required' => 'Bitte wähle einen Leiter aus.',
             'leader_id.exists' => 'Der ausgewählte Leiter existiert nicht.',
             'email.email' => 'Bitte gib eine gültige E-Mail-Adresse an.',

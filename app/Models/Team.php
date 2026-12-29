@@ -17,6 +17,7 @@ use Laravel\Jetstream\Events\TeamCreated;
 use Laravel\Jetstream\Events\TeamDeleted;
 use Laravel\Jetstream\Events\TeamUpdated;
 use Laravel\Jetstream\Team as JetstreamTeam;
+use LogicException;
 
 /**
  * @property int $id
@@ -86,6 +87,40 @@ class Team extends JetstreamTeam
     public function hasUserWithRole(User $user, string $role): bool
     {
         return app(MembershipContext::class)->hasRawRole($user, $this, $role);
+    }
+
+    /**
+     * Prüft, ob es sich um das Vereinsteam handelt, an dem Mitgliedschaften,
+     * Rollen und das Kassenbuch hängen.
+     */
+    public function isMembersTeam(): bool
+    {
+        return $this->name === 'Mitglieder';
+    }
+
+    /**
+     * Löscht das Team samt Zuordnungen.
+     *
+     * Jetstream leert dabei users.current_team_id. Die Spalte ist NOT NULL,
+     * deshalb wechseln alle Betroffenen zum Team "Mitglieder". Dieses selbst
+     * darf nie gelöscht werden, weil Kassenbuch, Punkte und Rezensionen mit
+     * ihm verschwinden würden.
+     */
+    #[\Override]
+    public function purge(): void
+    {
+        if ($this->isMembersTeam()) {
+            throw new LogicException('Das Team „Mitglieder“ darf nicht gelöscht werden.');
+        }
+
+        $membersTeam = self::membersTeam();
+
+        if ($membersTeam) {
+            User::query()->where('current_team_id', $this->id)->update(['current_team_id' => $membersTeam->id]);
+        }
+
+        $this->users()->detach();
+        $this->delete();
     }
 
     /**
