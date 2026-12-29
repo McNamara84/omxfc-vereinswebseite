@@ -92,7 +92,7 @@
     <x-modal wire:model="showRefundModal" title="Kauf erstatten">
         @if($this->selectedPurchase)
             <p>{{ $this->selectedPurchase->number }}: {{ $this->selectedPurchase->label }}</p>
-            <p class="mt-3">Sende zuerst die {{ \App\Support\Euro::format($this->selectedPurchase->price_cents) }} in PayPal zurück. Danach ziehen wir die {{ $this->selectedPurchase->baxx }} Baxx ab und buchen die Erstattung ins Kassenbuch.</p>
+            <p class="mt-3">Wir ziehen die {{ $this->selectedPurchase->baxx }} Baxx ab und buchen die Erstattung ins Kassenbuch. Sende das Geld erst danach in PayPal zurück.</p>
         @endif
 
         <x-slot:actions>

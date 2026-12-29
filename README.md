@@ -634,7 +634,7 @@ bleiben dabei erhalten, der Tab nennt ihre Anzahl.
 Mit der Bestätigung bucht die Website die Einnahme und eine eingetragene PayPal-Gebühr ins
 Kassenbuch. Eine Erstattung ist nur ganz möglich und nur, solange das Guthaben die
 gekauften Baxx deckt. Sie bucht den vollen Betrag als Ausgabe, die Gebühr bleibt gebucht.
-Das Geld sendet der Kassenwart selbst in PayPal zurück.
+Das Geld sendet der Kassenwart erst danach in PayPal zurück.
 
 Gekaufte Baxx stehen in `baxx_purchases` und nicht in `user_points`. Sie zählen beim
 Ausgeben, aber nicht für Rangliste, Meilensteine und Abzeichen.

@@ -68,7 +68,7 @@
                 <p>Mitglieder können dann sofort diese Pakete kaufen:</p>
                 <ul class="mt-2 list-disc pl-5">
                     @foreach($this->packages->where('is_active', true) as $package)
-                        <li wire:key="activate-{{ $package->id }}">{{ $package->label }} für {{ \App\Support\Euro::format($package->price_cents) }}</li>
+                        <li wire:key="activate-{{ $package->id }}">{{ $package->label }}</li>
                     @endforeach
                 </ul>
             @else

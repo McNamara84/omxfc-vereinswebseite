@@ -144,9 +144,10 @@ test('the confirmation lists only active packages', function (): void {
     $this->actingAdmin();
     BaxxPackage::firstWhere('baxx', 1)->update(['is_active' => false]);
     $dialog = fn ($component): string => new Crawler($component->html())->filter('[data-testid="baxx-shop-activate"]')->text();
+    $offers = fn ($component): array => new Crawler($component->html())->filter('[data-testid="baxx-shop-activate"] li')->each(fn (Crawler $item): string => trim($item->text()));
 
     $component = Livewire::test(BaxxPaketeAdmin::class)->set('pageActive', true);
-    expect($dialog($component))->toContain('5 Baxx für 20,00 €')->not->toContain('1 Baxx für 5,00 €');
+    expect($offers($component))->toBe(['5 Baxx für 20,00 €']);
 
     BaxxPackage::query()->update(['is_active' => false]);
     $component = Livewire::test(BaxxPaketeAdmin::class)->set('pageActive', true);

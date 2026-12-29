@@ -92,6 +92,7 @@ use App\Livewire\TodoIndex;
 use App\Livewire\TodoShow;
 use App\Livewire\Umfragen\UmfrageVerwaltung;
 use App\Livewire\Umfragen\UmfrageVote;
+use App\Models\BaxxPurchase;
 use App\Models\Poll;
 use App\Models\TeamInvitation;
 use App\Models\Veranstaltung;
@@ -375,7 +376,7 @@ Route::middleware(['auth', 'verified', 'redirect.if.anwaerter'])->group(function
         ->name('baxx-kaufen');
     Route::livewire('/admin/baxx-kaeufe', BaxxKaeufeAdmin::class)
         ->name('admin.baxx-kaeufe.index')
-        ->middleware('vorstand-or-kassenwart');
+        ->middleware('can:manage,'.BaxxPurchase::class);
 
     Route::livewire('/belohnungen/admin', BelohnungenAdmin::class)
         ->name('rewards.admin')

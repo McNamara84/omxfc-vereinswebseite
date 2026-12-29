@@ -32,6 +32,15 @@ test('only treasurer, board and admins open the list', function (Role $role, int
     $this->actingAs($this->createUserWithRole($role))->get('/admin/baxx-kaeufe')->assertStatus($status);
 })->with([[Role::Kassenwart, 200], [Role::Vorstand, 200], [Role::Admin, 200], [Role::Mitglied, 403], [Role::Ehrenmitglied, 403]]);
 
+test('mail and dashboard links work while a working group is the active team', function (): void {
+    $group = Team::factory()->create(['personal_team' => false]);
+    $group->users()->attach($this->treasurer, ['role' => Role::Mitglied->value]);
+    $this->treasurer->forceFill(['current_team_id' => $group->id])->save();
+
+    $this->actingAs($this->treasurer->fresh())->get(route('admin.baxx-kaeufe.index'))->assertOk()
+        ->assertSee('data-tour-key="board-baxx-purchases"', false);
+});
+
 test('losing the role ends every action on an open page', function (string $method): void {
     $purchase = BaxxPurchase::factory()->reported()->for($this->member)->create();
     $page = Livewire::actingAs($this->treasurer)->test(BaxxKaeufeAdmin::class)->call('openConfirm', $purchase->id);
@@ -117,8 +126,9 @@ test('a refund is explained, confirmed and booked', function (): void {
     $purchase = BaxxPurchase::factory()->confirmed()->for($this->member)->create();
     Livewire::actingAs($this->treasurer)->withQueryParams(['filter' => 'alle'])->test(BaxxKaeufeAdmin::class)
         ->call('openRefund', $purchase->id)->assertSet('showRefundModal', true)
-        ->assertSee('Sende zuerst die 20,00 € in PayPal zurück. Danach ziehen wir die 5 Baxx ab und buchen die Erstattung ins Kassenbuch.')
-        ->call('refund')->assertSet('showRefundModal', false)->assertSee('Erstattet');
+        ->assertSee('Wir ziehen die 5 Baxx ab und buchen die Erstattung ins Kassenbuch. Sende das Geld erst danach in PayPal zurück.')
+        ->call('refund')->assertSet('showRefundModal', false)->assertSee('Erstattet')
+        ->assertDispatched('toast', type: 'success', title: 'Erstattung gebucht. Sende jetzt 20,00 € in PayPal zurück.');
 
     expect($purchase->fresh()->status)->toBe(BaxxPurchaseStatus::Refunded)
         ->and(KassenbuchEntry::sole()->betrag)->toBe('-20.00');

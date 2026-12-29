@@ -121,7 +121,10 @@ class BaxxKaeufeAdmin extends Component
     public function refund(BaxxPurchaseService $purchases): void
     {
         $purchase = BaxxPurchase::query()->findOrFail($this->purchaseId);
-        $this->attempt(fn (): BaxxPurchase => $purchases->refund($purchase, Auth::user()), 'Kauf erstattet');
+        $this->attempt(
+            fn (): BaxxPurchase => $purchases->refund($purchase, Auth::user()),
+            'Erstattung gebucht. Sende jetzt '.Euro::format($purchase->price_cents).' in PayPal zurück.',
+        );
     }
 
     public function render(): View
