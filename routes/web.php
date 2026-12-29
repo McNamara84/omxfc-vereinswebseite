@@ -55,6 +55,7 @@ use App\Http\Middleware\LogPageVisit;
 use App\Http\Middleware\RedirectAuthenticatedMemberHome;
 use App\Http\Middleware\RedirectIfAnwaerter;
 use App\Http\Middleware\SecureMaddraxikonOAuthCallbackResponse;
+use App\Livewire\BaxxKaufen;
 use App\Livewire\BelohnungenAdmin;
 use App\Livewire\BelohnungenIndex;
 use App\Livewire\Bildersuche;
@@ -369,6 +370,8 @@ Route::middleware(['auth', 'verified', 'redirect.if.anwaerter'])->group(function
 
     Route::livewire('/belohnungen', BelohnungenIndex::class)
         ->name('rewards.index');
+    Route::livewire('/baxx-kaufen', BaxxKaufen::class)
+        ->name('baxx-kaufen');
 
     Route::livewire('/belohnungen/admin', BelohnungenAdmin::class)
         ->name('rewards.admin')

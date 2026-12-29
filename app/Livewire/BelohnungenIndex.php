@@ -2,7 +2,10 @@
 
 namespace App\Livewire;
 
+use App\Enums\BaxxPurchaseStatus;
 use App\Enums\Role;
+use App\Models\BaxxPurchase;
+use App\Models\BaxxShopSetting;
 use App\Models\Reward;
 use App\Models\Team;
 use App\Services\BildersucheAccessService;
@@ -51,7 +54,15 @@ class BelohnungenIndex extends Component
             'at' => $entry->refunded_at, 'label' => 'Erstattung · '.($entry->reward?->title ?? 'Freischaltung'), 'amount' => $entry->cost_baxx,
         ]);
 
-        return $credits->concat($debits)->concat($refunds)->sortByDesc('at')->take(20)->values();
+        $bought = BaxxPurchase::query()->where('user_id', $user->id)->whereNotNull('confirmed_at');
+        $boughtCredits = (clone $bought)->latest('confirmed_at')->limit(20)->get()->map(fn (BaxxPurchase $entry) => [
+            'at' => $entry->confirmed_at, 'label' => 'Baxx-Kauf '.$entry->number, 'amount' => $entry->baxx,
+        ]);
+        $boughtRefunds = $bought->where('status', BaxxPurchaseStatus::Refunded)->latest('closed_at')->limit(20)->get()->map(fn (BaxxPurchase $entry) => [
+            'at' => $entry->closed_at, 'label' => 'Erstattung · Baxx-Kauf '.$entry->number, 'amount' => -$entry->baxx,
+        ]);
+
+        return $credits->concat($debits)->concat($refunds)->concat($boughtCredits)->concat($boughtRefunds)->sortByDesc('at')->take(20)->values();
     }
 
     #[Computed]
@@ -70,6 +81,18 @@ class BelohnungenIndex extends Component
     public function earnedBaxx(): int
     {
         return $this->walletState['earnedBaxx'];
+    }
+
+    #[Computed]
+    public function purchasedBaxx(): int
+    {
+        return $this->walletState['purchasedBaxx'];
+    }
+
+    #[Computed]
+    public function shopIsActive(): bool
+    {
+        return BaxxShopSetting::pageIsActive();
     }
 
     #[Computed]

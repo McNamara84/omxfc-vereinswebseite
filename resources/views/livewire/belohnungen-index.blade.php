@@ -18,6 +18,9 @@
                     {{ $this->hasAvailableWallet ? $this->availableBaxx.' Baxx verfügbar' : 'Guthaben wird geprüft' }}
                 </div>
                 <p class="my-3">{{ $this->earnedBaxx }} Baxx verdient
+                    @if ($this->purchasedBaxx > 0)
+                        · {{ $this->purchasedBaxx }} Baxx gekauft
+                    @endif
                     @if ($this->hasAvailableWallet)
                         · {{ $this->spentBaxx }} Baxx ausgegeben
                     @endif
@@ -45,6 +48,9 @@
                     @endif
                 </div>
                 <a class="mx-row-link" href="{{ route('todos.index') }}" wire:navigate>Baxx verdienen</a>
+                @if ($this->shopIsActive)
+                    <a class="mx-row-link" href="{{ route('baxx-kaufen') }}" wire:navigate>Baxx kaufen</a>
+                @endif
             </section>
             <details class="mx-sheet">
                 <summary class="cursor-pointer font-semibold">So funktioniert das Belohnungssystem</summary>
