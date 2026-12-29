@@ -162,7 +162,9 @@ export function mountCityPlan(dialog, labelsToggle, fogToggle, signal) {
             mark.setAttribute('aria-pressed', String(mark.dataset.site === point?.site));
         }
         find('[data-plan-title]').textContent = item.title;
-        find('[data-plan-kind]').textContent = (item.category ?? (point ? kinds[item.kind] : 'Stadtplan')) + '   /   ' + (section.year ?? '2556');
+        const date = item.year ?? section.year ?? '2556';
+        if (year) year.textContent = date;
+        find('[data-plan-kind]').textContent = (item.category ?? (point ? kinds[item.kind] : 'Stadtplan')) + '   /   ' + date;
         find('[data-plan-description]').textContent = item.description;
         find('[data-plan-note]').textContent = item.note;
         find('footer a').href = item.url;
@@ -199,7 +201,6 @@ export function mountCityPlan(dialog, labelsToggle, fogToggle, signal) {
             if (group === section.group) views.append(navButton(key, name, key === id));
         }
         for (const insert of inserts) insert.hidden = insert.dataset.planFor !== id;
-        if (year) year.textContent = section.year ?? '2556';
         if (profile) {
             profile.hidden = !section.profile;
             find('.city-plan-map').hidden = !!section.profile;

@@ -16,6 +16,7 @@ import nevada from '../../resources/maps/maddraxiversum/nevada.json';
 import calfoonien from '../../resources/maps/maddraxiversum/calfoonien.json';
 import oregon from '../../resources/maps/maddraxiversum/oregon.json';
 import washington from '../../resources/maps/maddraxiversum/washington.json';
+import britischKolumbien from '../../resources/maps/maddraxiversum/britisch-kolumbien.json';
 import oklahoma from '../../resources/maps/maddraxiversum/oklahoma.json';
 import arkansas from '../../resources/maps/maddraxiversum/arkansas.json';
 import arkansasPlans from '../../resources/views/maddraxiversum/arkansas-plans.blade.php?raw';
@@ -867,7 +868,7 @@ function openCityPlan(name = 'Waashton', admin = true, fog = true) {
     const dialog = find('[data-city-plan]');
     const atlas = places.find(p => p.name === name).planAtlas ?? 'waashton';
     dialog.dataset.atlas = atlas;
-    const catalogue = { maryland, waashton, floydaa, virginia, tennessee, 'north-carolina': northCarolina, 'south-carolina': southCarolina, georgia, texx, arkansas, 'new-mexico': newMexico, oklahoma, arizona, nevada, calfoonien, oregon, washington }[atlas];
+    const catalogue = { maryland, waashton, floydaa, virginia, tennessee, 'north-carolina': northCarolina, 'south-carolina': southCarolina, georgia, texx, arkansas, 'new-mexico': newMexico, oklahoma, arizona, nevada, calfoonien, oregon, washington, 'britisch-kolumbien': britischKolumbien }[atlas];
     if (atlas === 'arkansas') dialog.querySelector('[data-plan-lines]').insertAdjacentHTML('beforebegin', arkansasPlans);
     if (atlas === 'texx') dialog.querySelector('[data-plan-lines]').insertAdjacentHTML('beforebegin', texxPlans);
     if (atlas === 'georgia') dialog.querySelector('[data-plan-lines]').insertAdjacentHTML('beforebegin', georgiaPlans);
@@ -939,6 +940,51 @@ function openCityPlan(name = 'Waashton', admin = true, fog = true) {
     expect(dialog.showModal).toHaveBeenCalledOnce();
     return dialog;
 }
+
+it('links the Vancouver street plan to the three historical interiors without losing the label setting', () => {
+    const dialog = openCityPlan('Wenkuuwa', false);
+    const select = selector => dialog.querySelector(selector);
+    const sites = select('[data-plan-landmarks]');
+    const step = (site, view, count) => {
+        sites.querySelector('[data-site="' + site + '"]').click();
+        select('[data-plan-next]').click();
+        expect(select('img').getAttribute('src')).toBe('/karte/ittalya/britisch-kolumbien/' + view + '?review=token');
+        expect(sites.children).toHaveLength(count);
+    };
+    expect(select('[data-plan-year]').textContent).toBe('2518');
+    expect(sites.children).toHaveLength(4);
+    expect(select('[data-plan-points] [data-site="ankunft"]').getAttribute('aria-description')).toContain('Südwesten');
+    select('[data-plan-labels]').click();
+    step('amturm', 'turm', 8);
+    step('schleuse', 'bahn', 7);
+    step('geroell', 'buch', 7);
+    expect(dialog.classList.contains('city-plan-unlabelled')).toBe(true);
+    expect(select('[data-site="flucht"] .plan-pin-number').textContent).toBe('7');
+    sites.querySelector('[data-site="lesesaal"]').click();
+    expect(select('[data-plan-title]').textContent).toBe('Ein Saal ohne Bücher');
+});
+
+it('shows the fortress only in the island flashback and returns to the cave', () => {
+    const dialog = openCityPlan('Felseninsel', false);
+    const select = selector => dialog.querySelector(selector);
+    const next = select('[data-plan-next]');
+    expect(select('[data-plan-year]').textContent).toBe('2556');
+    next.click();
+    expect(select('[data-plan-year]').textContent).toBe('2518');
+    select('[data-plan-landmarks] [data-site="baum"]').click();
+    expect(select('[data-plan-year]').textContent).toBe('um 2218');
+    select('[data-plan-landmarks] [data-site="trug"]').click();
+    expect(select('[data-plan-year]').textContent).toBe('2518');
+    next.click();
+    expect(select('img').getAttribute('src')).toContain('/britisch-kolumbien/trug');
+    next.click();
+    expect(select('[data-plan-title]').textContent).toBe('Eine Burg aus Gedanken');
+    next.click();
+    expect(select('[data-plan-title]').textContent).toBe('Was im Fels bleibt');
+    expect(select('[data-plan-landmarks] [aria-pressed=true]').dataset.site).toBe('stasis');
+    next.click();
+    expect(select('[data-plan-year]').textContent).toBe('2556');
+});
 
 it('follows Washington landmarks through the guarded tunnel and keeps the slide separate', () => {
     const dialog = openCityPlan('Sjettle', false);

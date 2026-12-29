@@ -31,6 +31,7 @@ Unter `/belohnungen` öffnet der Grundzugang für **100 Baxx** die Karte unter `
 | [Calfoonien](maddraxiversum-calfoonien.md) | 50 Baxx | 45 | `calfoonien` |
 | [Oregon](maddraxiversum-oregon.md) | 20 Baxx | 1 | `oregon` |
 | [Washington](maddraxiversum-washington.md) | 20 Baxx | 3 | `washington` |
+| [Britisch-Kolumbien](maddraxiversum-britisch-kolumbien.md) | 20 Baxx | 3 | `britisch-kolumbien` |
 
 Die [Ortssuche](maddraxiversum-orte.md#ortssuche) ist unabhängig von den Ländern für **50 Baxx** erhältlich und trägt die Kennung `ortssuche`. Auch sie setzt den Grundzugang voraus. Ehrenmitglieder und Admins schalten sie wie alle anderen frei.
 

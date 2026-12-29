@@ -147,6 +147,8 @@ class MaddraxiversumController extends Controller
                 ? $this->planCatalog('oregon', $context['cycles'], $context['canRevealWorld']) : null,
             'washington' => $fog && ($fog->allows('washington') || $context['canRevealWorld'])
                 ? $this->planCatalog('washington', $context['cycles'], $context['canRevealWorld']) : null,
+            'britischKolumbien' => $fog && ($fog->allows('britisch-kolumbien') || $context['canRevealWorld'])
+                ? $this->planCatalog('britisch-kolumbien', $context['cycles'], $context['canRevealWorld']) : null,
             'offers' => $offers,
             'cycleOffers' => $context['access']?->cycleOffers() ?? [],
             'searchOffer' => $context['access']?->searchOffer(),
@@ -446,6 +448,11 @@ class MaddraxiversumController extends Controller
     public function washington(Request $request, string $layer, string $section): Response
     {
         return $this->placePlan($request, $layer, $section, 'washington', 'washington');
+    }
+
+    public function britischKolumbien(Request $request, string $layer, string $section): Response
+    {
+        return $this->placePlan($request, $layer, $section, 'britisch-kolumbien', 'britisch-kolumbien');
     }
 
     /**
@@ -788,6 +795,7 @@ class MaddraxiversumController extends Controller
         $tile = $this->overlayBlock($tile, 'arkansas', $z, $x, $y);
         $tile = $this->overlayBlock($tile, 'new-mexico', $z, $x, $y);
         $tile = $this->overlayBlock($tile, 'oklahoma', $z, $x, $y);
+        $tile = $this->overlayBlock($tile, 'britisch-kolumbien', $z, $x, $y);
         $tile = $this->overlayBlock($tile, 'washington', $z, $x, $y);
         $tile = $this->overlayBlock($tile, 'oregon', $z, $x, $y);
         $tile = $this->overlayBlock($tile, 'calfoonien', $z, $x, $y);

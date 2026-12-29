@@ -109,7 +109,9 @@ In MX 57 führt der geschätzte Weg über den Tejon-Pass und die Felsenbucht zum
 
 Im [Atlas von Oregon](maddraxiversum-oregon.md) setzt die Reisegruppe in MX 60 den Flug von Sub’Sisco entlang der Küste bis nach Pootland fort. In MX 61 legt das Schiff vor dem Hafen ab, folgt Willamette und Columbia zur Pazifa-See und erreicht nach der Umrundung der Olympic-Halbinsel über den Puget Sound die Bucht von Sjettle. Beide Verläufe sind geschätzt. Die neun Reiseansichten des Atlas erfordern Oregon und den dritten Zyklus.
 
-Der [Atlas von Washington](maddraxiversum-washington.md) zeigt den Umstieg auf den Eissegler bei 47,609° N und 122,3585° W. MX 63 belegt die Schiffspassage bis zum Eis, MX 69 die Weiterfahrt von Seattle nach Norden. Beide Etappen teilen sich den geschätzten Übergangspunkt. Der Eissegler folgt den Meerengen zwischen den Inseln. Vancouver bleibt der Hauptschauplatz von MX 61. Die acht Reiseansichten erfordern Washington und den dritten Zyklus.
+Der [Atlas von Washington](maddraxiversum-washington.md) zeigt den Umstieg auf den Eissegler bei 47,609° N und 122,3585° W. MX 63 belegt die Schiffspassage bis zum Eis, MX 69 die Weiterfahrt von Seattle nach Norden. Beide Etappen teilen sich den geschätzten Übergangspunkt. Der Eissegler folgt den Meerengen zwischen den Inseln. Wenkuuwa (Vancouver) ist der Hauptschauplatz von MX 61. Die acht Reiseansichten erfordern Washington und den dritten Zyklus.
+
+[Britisch-Kolumbien](maddraxiversum-britisch-kolumbien.md) schaltet mit Zyklus 3 die beiden Romanmarker für Wenkuuwa (MX 61) und die Felseninsel (MX 63) frei. Der alte Anker von MX 63 lag auf offener See. Die beiden Eissegleretappen treffen sich am Ostufer der Insel. Vom Landepunkt geht die Reise über die Inselpassagen vor Alaska, die Missionsstation und Skagway zum Lake Lindeman und weiter zum Bennett Lake. Der Grenzübergang am Chilkoot Pass und der Weg über das Eis sind Schätzungen. Der Atlas stellt die frühere Luftlinie und den rekonstruierten Kurs gegenüber.
 
 Grundlage für die 50 Romane und 41 Etappen sind die korrigierten Pläne `docs/plans/reiserouten/3-Expedition.md` und `docs/plans/reiserouten/4-Kratersee.md`. Der [Figma-Entwurf](https://www.figma.com/design/6Tau95fWdKDKxEzYjIWRUk/Maddraxiversum?node-id=271-230) und das [Prüfblatt](https://www.figma.com/design/6Tau95fWdKDKxEzYjIWRUk/Maddraxiversum?node-id=272-205) zeigen die Umsetzung am Kratersee.
 
@@ -128,7 +130,7 @@ Beim Wechsel zu Expedition oder Kratersee passt die Karte den Ausschnitt automat
 
 Mit dem [Nordmeer](plans/maddraxiversum-nordmeer-2556.md) sind die Abschnitte der Expedition in der Beringsee im Grundzugang sichtbar. Der Nebel schneidet die Wege am Ufer ab. Ein sichtbarer Wasserabschnitt gibt weder die Angaben zu verdeckten Etappen noch den Küstenort Berbow frei. Beim Überqueren der Datumsgrenze zählen die Schnittpunkte beider Kartenränder entlang derselben Strecke.
 
-Die [Pazifa-See](plans/maddraxiversum-pazifa-2556.md) ergänzt im Grundzugang MX 58 und 59 in Sub’Sisco sowie MX 63 an der geschätzten Inselfestung. Die Kurzfassung von MX 58 spart den Weg durch die verdeckten Teile Calfooniens aus. Ab Z7 übernimmt das Ortszeichen den gemeinsamen Namen von MX 58 und 59. Die beiden Romanzeichen bleiben einzeln erreichbar.
+Die [Pazifa-See](plans/maddraxiversum-pazifa-2556.md) ergänzt im Grundzugang MX 58 und 59 in Sub’Sisco. Die Kurzfassung von MX 58 spart den Weg durch die verdeckten Teile Calfooniens aus. Ab Z7 übernimmt das Ortszeichen den gemeinsamen Namen von MX 58 und 59. Die beiden Romanzeichen bleiben einzeln erreichbar.
 
 ## Leseschlüssel
 

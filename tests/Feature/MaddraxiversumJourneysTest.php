@@ -70,16 +70,16 @@ test('fog omits unlocated novels and keeps the crossing of the date line out of 
         ->assertDontSee('Amarillo')->assertDontSee('Sibirische Taiga')->assertDontSee('Mont Reyy');
 
     $books = collect($response->json('books'))->whereIn('cycle', [3, 4]);
-    expect($books->pluck('number')->all())->toBe([58, 59, 63, 98]);
+    expect($books->pluck('number')->all())->toBe([58, 59, 98]);
     $response->assertDontSee('Leeds')->assertDontSee('Amerdaam');
     $member = $this->unlockedMapMember(null, [2, 3, 4]);
     $this->grantMapSearch($member);
     $more = $this->actingAs($member)->getJson(route('maddraxiversum.journeys', 'ittalya'))->assertOk();
     expect(collect($more->json('books'))->where('cycle', 1)->pluck('number')->all())->toBe(range(1, 24))
         ->and(collect($more->json('books'))->whereIn('cycle', [3, 4])->pluck('number')->all())
-        ->toBe([50, 52, 53, 54, 57, 58, 59, 60, 63, 74, 93, 95, 97, 98, 99]);
+        ->toBe([50, 52, 53, 54, 57, 58, 59, 60, 61, 63, 74, 93, 95, 97, 98, 99]);
     $map = $this->get('/maddraxiversum')->assertOk()->assertDontSee('data-country-offers')->assertDontSee('data-country-dialog');
-    expect($map->viewData('places'))->toHaveCount(393)->and($map->viewData('offers'))->toBe([]);
+    expect($map->viewData('places'))->toHaveCount(396)->and($map->viewData('offers'))->toBe([]);
     $bering = [];
     foreach (collect($response->json('legs'))->where('cycle', 3) as $leg) {
         expect($leg)->not->toHaveKey('book');
@@ -111,7 +111,7 @@ test('fog filters journeys and the novel list before sharing the catalogue', fun
         expect($books[$number]['body'])->not->toBeEmpty();
     }
     $route->assertDontSee('Caalaj')->assertDontSee('Plymeth')->assertDontSee('Amerdaam');
-    expect(array_keys($books))->toBe([1, 2, 3, 4, 5, 16, 23, 32, 33, 58, 59, 63, 98])
+    expect(array_keys($books))->toBe([1, 2, 3, 4, 5, 16, 23, 32, 33, 58, 59, 98])
         ->and($route->headers->get('Cache-Control'))->toContain('private', 'no-store')
         ->and(array_column($route->json('books'), 'number'))->not->toContain(21, 22, 24, 35, 38, 42, 46, 49);
     $hits = 0;

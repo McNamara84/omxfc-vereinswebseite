@@ -23,7 +23,9 @@ it('keeps present-day place names apart from the aliases that reveal wiki cities
     expect(place('Pootland').searchNames).toEqual(['Portland']);
     expect(place('Sjettle').searchNames).toEqual(['Seattle']);
     expect(place('Spees’Nhidl').searchNames).toEqual(['Space Needle']);
-    expect(places.filter(item => item.searchNames)).toHaveLength(95);
+    expect(place('Wenkuuwa').searchNames).toEqual(['Vancouver']);
+    expect(place('Merril Building').searchNames).toEqual(['Stadthaus', 'Reich der Tausend']);
+    expect(places.filter(item => item.searchNames)).toHaveLength(97);
     for (const { name, aliases = [], searchNames: today = [] } of places) {
         expect(today.filter(value => [name, ...aliases].includes(value))).toEqual([]);
     }

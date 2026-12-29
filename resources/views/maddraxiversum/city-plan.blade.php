@@ -64,7 +64,7 @@
                     <label>Kartennebel <input type="checkbox" class="toggle" data-plan-fog></label>
                 @endif
             </div>
-            @if (in_array($atlas, ['oregon', 'washington'], true))
+            @if (in_array($atlas, ['oregon', 'washington', 'britisch-kolumbien'], true))
                 <div data-plan-landmarks role="group" aria-label="Schauplätze im historischen Plan" hidden></div>
             @endif
             <article aria-live="polite" aria-atomic="true">

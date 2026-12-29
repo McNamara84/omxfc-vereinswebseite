@@ -351,7 +351,7 @@ def main():
     # position of a town differs slightly from the original elevation sample.
     sites = {p["name"]: Point(p["lon"], p["lat"]).buffer(.006, quad_segs=3)
              for p in load(ROOT / "places.json")
-             if p["region"] not in ("sea", "district-of-columbia", "maryland", "floydaa", "virginia", "tennessee", "north-carolina", "south-carolina", "georgia", "texx", "arkansas", "new-mexico", "oklahoma", "arizona", "nevada", "calfoonien", "oregon", "washington")
+             if p["region"] not in ("sea", "district-of-columbia", "maryland", "floydaa", "virginia", "tennessee", "north-carolina", "south-carolina", "georgia", "texx", "arkansas", "new-mexico", "oklahoma", "arizona", "nevada", "calfoonien", "oregon", "washington", "britisch-kolumbien")
              and p["type"] not in ("hydrit", "abandoned", "station", "water")}
     new_york = write_new_york(sites["La’berty"])
     new_jersey = write_new_jersey(new_york)
@@ -458,6 +458,8 @@ def main():
     # Reserve its whole footprint instead of placing individual coastal pins.
     for i, ring in enumerate(load(ROOT / "fog/district-of-columbia.json").values()):
         land[f"coast,dc,{i}"] = ring
+    # The small rock from MX 63 is absent from the coarse Pacific land mask.
+    land["coast,bc,rock"] = load(ROOT / "fog/britisch-kolumbien.json")["Felseninsel"]
     write_coasts(land)
 
 

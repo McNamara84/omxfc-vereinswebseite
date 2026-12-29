@@ -1,0 +1,3419 @@
+{
+    "name": "Britisch-Kolumbien",
+    "sections": {
+        "weit": {
+            "group": "Karte",
+            "name": "Z6 · Meeraka",
+            "title": "Kanda am Pazifik",
+            "category": "Meeraka",
+            "year": "2556",
+            "description": "Von der Südspitze von Vancouver Island bis zum Gebirge im Norden erstreckt sich die ehemalige Provinz British Columbia. An der Küste liegt Wenkuuwa, das frühere Vancouver.",
+            "note": "",
+            "url": "https://de.maddraxikon.com/index.php?title=Kanda&oldid=125184",
+            "next": "land",
+            "points": [
+                {
+                    "site": "felsen",
+                    "x": 345,
+                    "y": 508,
+                    "width": 125,
+                    "direction": "Östlich der Königin-Charlotte-Inseln im Eis der Pazifa-See.",
+                    "marker": true,
+                    "labelX": 371,
+                    "labelY": 508,
+                    "next": "felsen"
+                },
+                {
+                    "site": "plan",
+                    "x": 730,
+                    "y": 762,
+                    "width": 97,
+                    "direction": "Im Südwesten des Festlands an der Bucht, südlich des Merril Building.",
+                    "marker": true,
+                    "labelX": 682,
+                    "labelY": 725,
+                    "next": "stadt"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Felseninsel",
+                    "text": "Östlich der Königin-Charlotte-Inseln im Eis der Pazifa-See."
+                },
+                {
+                    "heading": "Wenkuuwa",
+                    "text": "Im Südwesten des Festlands an der Bucht, südlich des Merril Building."
+                }
+            ],
+            "mapImage": "karte-weit",
+            "zoom": 6,
+            "origin": [
+                1859,
+                4847
+            ],
+            "scale": 1,
+            "scaleWidth": 139,
+            "distance": "200 km",
+            "labels": [
+                {
+                    "name": "BRITISH COLUMBIA",
+                    "kind": "state",
+                    "x": 602,
+                    "y": 444
+                },
+                {
+                    "name": "Pazifa-See",
+                    "kind": "water",
+                    "x": 259,
+                    "y": 633
+                }
+            ]
+        },
+        "land": {
+            "group": "Karte",
+            "name": "Z7 · Provinz",
+            "title": "British Columbia",
+            "category": "Kanda",
+            "year": "2556",
+            "description": "Tiefe Fjorde durchziehen das Küstengebirge. Östlich der Kämme liegen Hochflächen, im Nordwesten ragen Inseln aus der Pazifa-See. Der Weg nach Wenkuuwa führt nach Südosten.",
+            "note": "",
+            "url": "https://de.maddraxikon.com/index.php?title=British_Columbia&oldid=125175",
+            "next": "insel",
+            "points": [
+                {
+                    "site": "felsen",
+                    "x": 87,
+                    "y": 495,
+                    "width": 125,
+                    "direction": "Östlich der Königin-Charlotte-Inseln im Eis der Pazifa-See.",
+                    "marker": true,
+                    "labelX": 113,
+                    "labelY": 495,
+                    "next": "felsen"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Felseninsel",
+                    "text": "Östlich der Königin-Charlotte-Inseln im Eis der Pazifa-See."
+                }
+            ],
+            "mapImage": "karte-land",
+            "zoom": 7,
+            "origin": [
+                4321,
+                10215
+            ],
+            "scale": 1,
+            "scaleWidth": 137,
+            "distance": "100 km",
+            "labels": [
+                {
+                    "name": "BRITISH COLUMBIA",
+                    "kind": "state",
+                    "x": 646,
+                    "y": 335
+                },
+                {
+                    "name": "Pazifa-See",
+                    "kind": "water",
+                    "x": 203,
+                    "y": 664
+                }
+            ]
+        },
+        "insel": {
+            "group": "Karte",
+            "name": "Z8 · Inseln",
+            "title": "Vancouver Island",
+            "category": "Insel",
+            "year": "2556",
+            "description": "Eine Kette kleiner Inseln trennt die Ostseite vom Festland. Im Mai 2518 bildete das Eis hier die Fahrbahn für Matt, Aruula und Aiko. Die Karte von 2556 zeigt wieder offenes Wasser.",
+            "note": "",
+            "url": "https://de.maddraxikon.com/index.php?title=Vancouver_Island&oldid=125177",
+            "next": "sund",
+            "points": [
+                {
+                    "site": "plan",
+                    "x": 976,
+                    "y": 736,
+                    "width": 97,
+                    "direction": "Im Südwesten des Festlands an der Bucht, südlich des Merril Building.",
+                    "marker": true,
+                    "labelX": 853,
+                    "labelY": 736,
+                    "next": "plan"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Wenkuuwa",
+                    "text": "Im Südwesten des Festlands an der Bucht, südlich des Merril Building."
+                }
+            ],
+            "mapImage": "karte-insel",
+            "zoom": 8,
+            "origin": [
+                9380,
+                21698
+            ],
+            "scale": 1,
+            "scaleWidth": 128,
+            "distance": "50 km",
+            "labels": [
+                {
+                    "name": "Vancouver Island",
+                    "kind": "island",
+                    "x": 527,
+                    "y": 549
+                },
+                {
+                    "name": "Pazifa-See",
+                    "kind": "water",
+                    "x": 232,
+                    "y": 603
+                }
+            ]
+        },
+        "sund": {
+            "group": "Karte",
+            "name": "Z9 · Meerenge",
+            "title": "Zwischen den Schollen",
+            "category": "Küste",
+            "year": "2556",
+            "description": "Vom breiten Sund ziehen schmale Arme bis in die Berge. Das Eis bricht über den tieferen Rinnen auf. Im Vergleich mit 2518 lässt sich dieselbe Passage als durchgehende Eisfläche ansehen.",
+            "note": "",
+            "url": "https://de.maddraxikon.com/index.php?title=British_Columbia&oldid=125175",
+            "next": "delta",
+            "points": [
+                {
+                    "site": "plan",
+                    "x": 811,
+                    "y": 450,
+                    "width": 97,
+                    "direction": "Im Südwesten des Festlands an der Bucht, südlich des Merril Building.",
+                    "marker": true,
+                    "labelX": 837,
+                    "labelY": 450,
+                    "next": "plan"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Wenkuuwa",
+                    "text": "Im Südwesten des Festlands an der Bucht, südlich des Merril Building."
+                }
+            ],
+            "mapImage": "karte-sund",
+            "zoom": 9,
+            "origin": [
+                19900,
+                44418
+            ],
+            "scale": 1,
+            "scaleWidth": 100,
+            "distance": "20 km",
+            "labels": [
+                {
+                    "name": "Vancouver Island",
+                    "kind": "island",
+                    "x": 214,
+                    "y": 425
+                }
+            ]
+        },
+        "delta": {
+            "group": "Karte",
+            "name": "Z10 · Delta",
+            "title": "Die Mündung im Süden",
+            "category": "Küste",
+            "year": "2556",
+            "description": "Östlich der Inseln verzweigt sich der Fluss vor der Stadt. Wasser bedeckt große Teile des flachen Deltas. Die erhöhten Ufer und der Stadtkern bleiben über dem neuen Meeresspiegel.",
+            "note": "",
+            "url": "https://de.maddraxikon.com/index.php?title=Vancouver&oldid=125176",
+            "next": "hafen",
+            "points": [
+                {
+                    "site": "plan",
+                    "x": 595,
+                    "y": 360,
+                    "width": 97,
+                    "direction": "Im Südwesten des Festlands an der Bucht, südlich des Merril Building.",
+                    "marker": true,
+                    "labelX": 621,
+                    "labelY": 360,
+                    "next": "plan"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Wenkuuwa",
+                    "text": "Im Südwesten des Festlands an der Bucht, südlich des Merril Building."
+                }
+            ],
+            "mapImage": "karte-delta",
+            "zoom": 10,
+            "origin": [
+                40828,
+                89375
+            ],
+            "scale": 1,
+            "scaleWidth": 100,
+            "distance": "10 km"
+        },
+        "hafen": {
+            "group": "Karte",
+            "name": "Z11 · Hafen",
+            "title": "Hafen im Eis",
+            "category": "Wenkuuwa",
+            "year": "2556",
+            "description": "Die Stadt liegt zwischen den Buchten und dem schneebedeckten Gebirge. Über dem alten Hafen steht das Stadthaus. Dort lebt im Mai 2518 die Gemeinschaft, die sich Reich der Tausend nennt.",
+            "note": "",
+            "url": "https://de.maddraxikon.com/index.php?title=Vancouver&oldid=125176",
+            "next": "stadt",
+            "points": [
+                {
+                    "site": "plan",
+                    "x": 611,
+                    "y": 422,
+                    "width": 97,
+                    "direction": "Im Südwesten des Festlands an der Bucht, südlich des Merril Building.",
+                    "marker": true,
+                    "labelX": 637,
+                    "labelY": 422,
+                    "next": "plan"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Wenkuuwa",
+                    "text": "Im Südwesten des Festlands an der Bucht, südlich des Merril Building."
+                }
+            ],
+            "mapImage": "karte-hafen",
+            "zoom": 11,
+            "origin": [
+                82235,
+                179050
+            ],
+            "scale": 1,
+            "scaleWidth": 100,
+            "distance": "5 km"
+        },
+        "stadt": {
+            "group": "Karte",
+            "name": "Z12 · Stadt",
+            "title": "Wenkuuwa",
+            "category": "Ruinenstadt",
+            "year": "2556",
+            "description": "Unter dem Schnee sind die Straßenzüge noch zu erkennen. Im Norden steht das Merril Building. Wähle die Ruinenstadt für den Ortsplan oder das Hochhaus für den Schnitt durch das Reich der Tausend.",
+            "note": "",
+            "url": "https://de.maddraxikon.com/index.php?title=Vancouver&oldid=125176",
+            "next": "plan",
+            "points": [
+                {
+                    "site": "plan",
+                    "x": 599,
+                    "y": 474,
+                    "width": 97,
+                    "direction": "Im Südwesten des Festlands an der Bucht, südlich des Merril Building.",
+                    "marker": true,
+                    "labelX": 625,
+                    "labelY": 474,
+                    "next": "plan"
+                },
+                {
+                    "site": "turm",
+                    "x": 591,
+                    "y": 355,
+                    "width": 163,
+                    "direction": "Am Hafen nördlich des Stadtpunkts, oberhalb des Zugangs zur U-Bahn.",
+                    "marker": true,
+                    "labelX": 617,
+                    "labelY": 355,
+                    "next": "turm"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Wenkuuwa",
+                    "text": "Im Südwesten des Festlands an der Bucht, südlich des Merril Building."
+                },
+                {
+                    "heading": "Merril Building",
+                    "text": "Am Hafen nördlich des Stadtpunkts, oberhalb des Zugangs zur U-Bahn."
+                }
+            ],
+            "mapImage": "karte-stadt",
+            "zoom": 12,
+            "origin": [
+                165093,
+                358469
+            ],
+            "scale": 1,
+            "scaleWidth": 120,
+            "distance": "3 km"
+        },
+        "west": {
+            "group": "Landschaft",
+            "name": "Westküste",
+            "title": "Am offenen Meer",
+            "category": "Vancouver island",
+            "year": "2556",
+            "description": "Schmale Landzungen, Felsinseln und freigespülte Buchten säumen die Westseite. Zwischen dem Küsteneis öffnen sich breite Rinnen. Ein heutiger Siedlungsstand ist hier nicht überliefert.",
+            "note": "",
+            "url": "https://de.maddraxikon.com/index.php?title=Vancouver_Island&oldid=125177",
+            "next": "vani",
+            "points": [],
+            "more": [
+                {
+                    "heading": "Gelände",
+                    "text": "Das Relief folgt dem Höhenmodell von Mapzen. Die Karte von 2556 berücksichtigt acht Meter Meeresspiegelanstieg. Die Schnee- und Eisverteilung ist geschätzt."
+                }
+            ],
+            "mapImage": "karte-west",
+            "zoom": 12,
+            "origin": [
+                157005,
+                359156
+            ],
+            "scale": 1,
+            "scaleWidth": 120,
+            "distance": "3 km",
+            "labels": [
+                {
+                    "name": "Pazifa-See",
+                    "kind": "water",
+                    "x": 298,
+                    "y": 565
+                }
+            ]
+        },
+        "vani": {
+            "group": "Landschaft",
+            "name": "Inselinneres",
+            "title": "Rücken unter Schnee",
+            "category": "Vancouver island",
+            "year": "2556",
+            "description": "Das Relief folgt der Bergkette im Inselinneren. Der Blick liegt am Kartenpunkt des Maddraxikons. Schnee füllt die Täler, an den Steilhängen tritt dunkler Fels hervor.",
+            "note": "",
+            "url": "https://de.maddraxikon.com/index.php?title=Vancouver_Island&oldid=125177",
+            "next": "gulf",
+            "points": [],
+            "more": [
+                {
+                    "heading": "Gelände",
+                    "text": "Das Relief folgt dem Höhenmodell von Mapzen. Die Karte von 2556 berücksichtigt acht Meter Meeresspiegelanstieg. Die Schnee- und Eisverteilung ist geschätzt."
+                }
+            ],
+            "mapImage": "karte-vani",
+            "zoom": 12,
+            "origin": [
+                157577,
+                357050
+            ],
+            "scale": 1,
+            "scaleWidth": 121,
+            "distance": "3 km",
+            "labels": [
+                {
+                    "name": "Vancouver Island",
+                    "kind": "island",
+                    "x": 576,
+                    "y": 373
+                }
+            ]
+        },
+        "gulf": {
+            "group": "Landschaft",
+            "name": "Schären",
+            "title": "Die Inselpassagen",
+            "category": "Meerenge",
+            "year": "2556",
+            "description": "Von Sjettle kommend müssen die Reisenden zwischen den kleinen Inseln hindurch. Diese Ansicht zeigt die aufgebrochenen Eisfelder von 2556. Im Reiseatlas lässt sich die frühere Eisfahrt verfolgen.",
+            "note": "",
+            "url": "https://de.maddraxikon.com/index.php?title=Vancouver_Island&oldid=125177",
+            "next": "fjorde",
+            "points": [],
+            "more": [
+                {
+                    "heading": "Gelände",
+                    "text": "Das Relief folgt dem Höhenmodell von Mapzen. Die Karte von 2556 berücksichtigt acht Meter Meeresspiegelanstieg. Die Schnee- und Eisverteilung ist geschätzt."
+                }
+            ],
+            "mapImage": "karte-gulf",
+            "zoom": 12,
+            "origin": [
+                164452,
+                360252
+            ],
+            "scale": 1,
+            "scaleWidth": 119,
+            "distance": "3 km",
+            "labels": [
+                {
+                    "name": "Pazifa-See",
+                    "kind": "water",
+                    "x": 256,
+                    "y": 544
+                }
+            ]
+        },
+        "fjorde": {
+            "group": "Landschaft",
+            "name": "Fjorde",
+            "title": "Einschnitte im Gebirge",
+            "category": "Küste",
+            "year": "2556",
+            "description": "Das Küstengebirge fällt steil zur Pazifa-See ab. Schnee, blanker Fels und zurückweichendes Eis geben den eingeschnittenen Tälern ihre Form. Die Ufer folgen dem Gelände bei acht Metern höherem Meeresspiegel.",
+            "note": "",
+            "url": "https://de.maddraxikon.com/index.php?title=British_Columbia&oldid=125175",
+            "next": "rocky",
+            "points": [],
+            "more": [
+                {
+                    "heading": "Gelände",
+                    "text": "Das Relief folgt dem Höhenmodell von Mapzen. Die Karte von 2556 berücksichtigt acht Meter Meeresspiegelanstieg. Die Schnee- und Eisverteilung ist geschätzt."
+                }
+            ],
+            "mapImage": "karte-kuste",
+            "zoom": 12,
+            "origin": [
+                154031,
+                343910
+            ],
+            "scale": 1,
+            "scaleWidth": 129,
+            "distance": "3 km"
+        },
+        "rocky": {
+            "group": "Landschaft",
+            "name": "Hochlagen",
+            "title": "Kämme am Ostrand",
+            "category": "Gebirge",
+            "year": "2556",
+            "description": "Hinter der kargen Binnenlandschaft steigt das Land wieder an. Die Gipfel tragen eine geschlossene Schneehaube. Die Provinzgrenze folgt im Süden langen Abschnitten des Gebirges.",
+            "note": "",
+            "url": "https://de.maddraxikon.com/index.php?title=British_Columbia&oldid=125175",
+            "next": "hai",
+            "points": [],
+            "more": [
+                {
+                    "heading": "Gelände",
+                    "text": "Das Relief folgt dem Höhenmodell von Mapzen. Die Karte von 2556 berücksichtigt acht Meter Meeresspiegelanstieg. Die Schnee- und Eisverteilung ist geschätzt."
+                }
+            ],
+            "mapImage": "karte-berg",
+            "zoom": 12,
+            "origin": [
+                185284,
+                349473
+            ],
+            "scale": 1,
+            "scaleWidth": 125,
+            "distance": "3 km"
+        },
+        "hai": {
+            "group": "Landschaft",
+            "name": "Archipel",
+            "title": "Vor der Nordwestküste",
+            "category": "Pazifa-see",
+            "year": "2556",
+            "description": "Als sich vor dem Eissegler Land abzeichnet, denkt Matt an die Königin-Charlotte-Inseln. Der einzelne Berg, den die drei erreichen, ist der Schauplatz von MX 63.",
+            "note": "",
+            "url": "https://de.maddraxikon.com/index.php?title=Vancouver_Island&oldid=125177",
+            "next": "felsen",
+            "points": [],
+            "more": [
+                {
+                    "heading": "Gelände",
+                    "text": "Das Relief folgt dem Höhenmodell von Mapzen. Die Karte von 2556 berücksichtigt acht Meter Meeresspiegelanstieg. Die Schnee- und Eisverteilung ist geschätzt."
+                }
+            ],
+            "mapImage": "karte-hai",
+            "zoom": 12,
+            "origin": [
+                141623,
+                345258
+            ],
+            "scale": 1,
+            "scaleWidth": 128,
+            "distance": "3 km",
+            "labels": [
+                {
+                    "name": "Königin-Charlotte-Inseln",
+                    "kind": "island",
+                    "x": 584,
+                    "y": 390
+                }
+            ]
+        },
+        "nord": {
+            "group": "Landschaft",
+            "name": "Nordgrenze",
+            "title": "Am Rand des Eislands",
+            "category": "Kanda",
+            "year": "2556",
+            "description": "Die Gebirgszüge im Norden liegen unter Schnee und Gletschern. Das Yukon-Territorium schließt sich jenseits der Provinzgrenze an. Zum Quellgebiet des Yukon führt der Nordpass.",
+            "note": "",
+            "url": "https://de.maddraxikon.com/index.php?title=Kanda&oldid=125184",
+            "next": "rot",
+            "points": [],
+            "more": [
+                {
+                    "heading": "Gelände",
+                    "text": "Das Relief folgt dem Höhenmodell von Mapzen. Die Karte von 2556 berücksichtigt acht Meter Meeresspiegelanstieg. Die Schnee- und Eisverteilung ist geschätzt."
+                }
+            ],
+            "mapImage": "karte-nord",
+            "zoom": 12,
+            "origin": [
+                146807,
+                305955
+            ],
+            "scale": 1,
+            "scaleWidth": 104,
+            "distance": "2 km"
+        },
+        "rot": {
+            "group": "Landschaft",
+            "name": "Sandstein",
+            "title": "Rote Felswände",
+            "category": "Rückblick",
+            "year": "2436",
+            "description": "2436 durchquert Despair mit dem geraubten GRÜN das Landesinnere. Zwischen roten Felsen öffnen sich sandige Ebenen. Die Landschaft rekonstruiert einen möglichen Abschnitt seiner Flucht aus Idaho.",
+            "note": "",
+            "url": "https://de.maddraxikon.com/index.php?title=British_Columbia&oldid=125175",
+            "next": "kult",
+            "points": [],
+            "more": [
+                {
+                    "heading": "Despairs Flucht",
+                    "text": "Die Schauplätze von 2436 lassen sich nur einer Landschaft zuordnen. Die Ansichten zeigen mögliche Geländeformen in der Provinz."
+                }
+            ],
+            "mapImage": "karte-red",
+            "zoom": 12,
+            "origin": [
+                170255,
+                351847
+            ],
+            "scale": 1,
+            "scaleWidth": 124,
+            "distance": "3 km"
+        },
+        "kult": {
+            "group": "Landschaft",
+            "name": "Kultstätten",
+            "title": "Zeichen am Fels",
+            "category": "Rückblick",
+            "year": "2436",
+            "description": "Vor den Felszeichnungen lagen Steinhaufen und Tierknochen. Despair zerstörte die Kultstätten und hinterließ Kreuze. Die Ansicht zeigt den Gebirgsraum stellvertretend. Die einzelnen Felswände sind nicht verortet.",
+            "note": "",
+            "url": "https://de.maddraxikon.com/index.php?title=Melcemm&oldid=123019",
+            "next": "eisland",
+            "points": [],
+            "more": [
+                {
+                    "heading": "Despairs Flucht",
+                    "text": "Die Schauplätze von 2436 lassen sich nur einer Landschaft zuordnen. Die Ansichten zeigen mögliche Geländeformen in der Provinz."
+                }
+            ],
+            "mapImage": "karte-high",
+            "zoom": 12,
+            "origin": [
+                171658,
+                347016
+            ],
+            "scale": 1,
+            "scaleWidth": 127,
+            "distance": "3 km"
+        },
+        "eisland": {
+            "group": "Landschaft",
+            "name": "Eisgrenze",
+            "title": "Hinter dem Kamm",
+            "category": "Rückblick",
+            "year": "2436",
+            "description": "Eine weitere Gebirgskette trennte 2436 das trockene Land vom ewigen Eis. Melcemm und seine Gefährten verfolgten Despair über die Grenze nach Alaska. Die genaue Strecke ist offen.",
+            "note": "",
+            "url": "https://de.maddraxikon.com/index.php?title=British_Columbia&oldid=125175",
+            "next": "stadt",
+            "points": [],
+            "more": [
+                {
+                    "heading": "Despairs Flucht",
+                    "text": "Die Schauplätze von 2436 lassen sich nur einer Landschaft zuordnen. Die Ansichten zeigen mögliche Geländeformen in der Provinz."
+                }
+            ],
+            "mapImage": "karte-mines",
+            "zoom": 12,
+            "origin": [
+                154546,
+                310489
+            ],
+            "scale": 1,
+            "scaleWidth": 101,
+            "distance": "2 km"
+        },
+        "plan": {
+            "group": "Wenkuuwa",
+            "name": "Stadtplan",
+            "title": "Wenkuuwa im Mai",
+            "category": "Stadtplan",
+            "year": "2518",
+            "description": "Der Weststurm treibt die drei über eine frühere Hauptstraße in die Stadt. Wähle eine Nummer, um zwischen dem Untergrund, dem Stadthaus und dem Lager der Soldaten zu wechseln.",
+            "note": "Die Positionen von Hauptstraße, Baanhof und Bibloteek sind angenähert. Der Strich am Baanhof weist zum vermuteten Zugang.",
+            "url": "https://de.maddraxikon.com/index.php?title=Vancouver&oldid=125176",
+            "next": "plan",
+            "nextSite": "ankunft",
+            "points": [
+                {
+                    "site": "ankunft",
+                    "x": 321,
+                    "y": 737,
+                    "width": 125,
+                    "direction": "Die Hauptstraße im Südwesten führt vom Eis in die Stadt. Nördlich davon liegen der Baanhof und das Stadthaus.",
+                    "marker": true,
+                    "labelX": 347,
+                    "labelY": 737,
+                    "next": "plan",
+                    "nextSite": "amzugang",
+                    "pinNumber": 1
+                },
+                {
+                    "site": "amzugang",
+                    "x": 470,
+                    "y": 349,
+                    "width": 88,
+                    "direction": "Der Treppenabgang ist westlich des Stadthauses markiert. Die gestrichelte Linie endet an der geschätzten Position südwestlich des Hauses.",
+                    "marker": true,
+                    "labelX": 356,
+                    "labelY": 349,
+                    "next": "bahn",
+                    "pinNumber": 2
+                },
+                {
+                    "site": "amturm",
+                    "x": 578,
+                    "y": 306,
+                    "width": 163,
+                    "direction": "Nördlich der Bibliothek und östlich des Stationszeichens, nahe der Bucht.",
+                    "marker": true,
+                    "labelX": 604,
+                    "labelY": 306,
+                    "next": "turm",
+                    "pinNumber": 3
+                },
+                {
+                    "site": "ambuch",
+                    "x": 593,
+                    "y": 445,
+                    "width": 107,
+                    "direction": "Östlich der Hauptstraße und südlich des Stadthauses, um einen großen Innenhof.",
+                    "marker": true,
+                    "labelX": 619,
+                    "labelY": 445,
+                    "next": "buch",
+                    "pinNumber": 4
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Hauptstraße",
+                    "text": "Die Hauptstraße im Südwesten führt vom Eis in die Stadt. Nördlich davon liegen der Baanhof und das Stadthaus."
+                },
+                {
+                    "heading": "Baanhof",
+                    "text": "Der Treppenabgang ist westlich des Stadthauses markiert. Die gestrichelte Linie endet an der geschätzten Position südwestlich des Hauses."
+                },
+                {
+                    "heading": "Merril Building",
+                    "text": "Nördlich der Bibliothek und östlich des Stationszeichens, nahe der Bucht."
+                },
+                {
+                    "heading": "Bibloteek",
+                    "text": "Östlich der Hauptstraße und südlich des Stadthauses, um einen großen Innenhof."
+                }
+            ],
+            "diagramImage": "stadtplan"
+        },
+        "getrennt": {
+            "group": "Wenkuuwa",
+            "name": "Getrennt",
+            "title": "Zwei Wege",
+            "category": "Matt und aruula",
+            "year": "2518",
+            "description": "Späher bringen Matt ins Reich. Aruula und Aiko geraten in die Gewalt der Soldaten und kommen in die Bibliothek. Die Verbindungen im Plan zeigen die Ziele beider Gruppen schematisch.",
+            "note": "Türkis führt Matt zum Stadthaus, Rosa Aruula und Aiko zur Bibloteek.",
+            "url": "https://de.maddraxikon.com/index.php?title=Im_Reich_der_Tausend&oldid=122948",
+            "next": "vereint",
+            "points": [
+                {
+                    "site": "ankunft",
+                    "x": 321,
+                    "y": 737,
+                    "width": 125,
+                    "direction": "Die Hauptstraße im Südwesten führt vom Eis in die Stadt. Nördlich davon liegen der Baanhof und das Stadthaus.",
+                    "marker": true,
+                    "labelX": 347,
+                    "labelY": 737,
+                    "next": "haupt",
+                    "pinNumber": 1
+                },
+                {
+                    "site": "amzugang",
+                    "x": 470,
+                    "y": 349,
+                    "width": 88,
+                    "direction": "Der Treppenabgang ist westlich des Stadthauses markiert. Die gestrichelte Linie endet an der geschätzten Position südwestlich des Hauses.",
+                    "marker": true,
+                    "labelX": 356,
+                    "labelY": 349,
+                    "next": "bahn",
+                    "pinNumber": 2
+                },
+                {
+                    "site": "amturm",
+                    "x": 578,
+                    "y": 306,
+                    "width": 163,
+                    "direction": "Nördlich der Bibliothek und östlich des Stationszeichens, nahe der Bucht.",
+                    "marker": true,
+                    "labelX": 604,
+                    "labelY": 306,
+                    "next": "turm",
+                    "pinNumber": 3
+                },
+                {
+                    "site": "ambuch",
+                    "x": 593,
+                    "y": 445,
+                    "width": 107,
+                    "direction": "Östlich der Hauptstraße und südlich des Stadthauses, um einen großen Innenhof.",
+                    "marker": true,
+                    "labelX": 619,
+                    "labelY": 445,
+                    "next": "buch",
+                    "pinNumber": 4
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Hauptstraße",
+                    "text": "Die Hauptstraße im Südwesten führt vom Eis in die Stadt. Nördlich davon liegen der Baanhof und das Stadthaus."
+                },
+                {
+                    "heading": "Baanhof",
+                    "text": "Der Treppenabgang ist westlich des Stadthauses markiert. Die gestrichelte Linie endet an der geschätzten Position südwestlich des Hauses."
+                },
+                {
+                    "heading": "Merril Building",
+                    "text": "Nördlich der Bibliothek und östlich des Stationszeichens, nahe der Bucht."
+                },
+                {
+                    "heading": "Bibloteek",
+                    "text": "Östlich der Hauptstraße und südlich des Stadthauses, um einen großen Innenhof."
+                }
+            ],
+            "cycle": 3,
+            "diagramImage": "stadtplan-getrennt"
+        },
+        "vereint": {
+            "group": "Wenkuuwa",
+            "name": "Wiedersehen",
+            "title": "Zurück im Reich",
+            "category": "Vermittlung",
+            "year": "2518",
+            "description": "Nach den Kämpfen vermittelt Matt zwischen den Gruppen. Die Soldaten finden im Stadthaus Aufnahme. Die Gefährten setzen ihre Fahrt gemeinsam nach Norden fort.",
+            "note": "Türkis führt Matt zum Stadthaus, Rosa Aruula und Aiko zur Bibloteek. Gold zeigt die Rückkehr zum Stadthaus.",
+            "url": "https://de.maddraxikon.com/index.php?title=Kevin_Hartwig&oldid=122911",
+            "next": "etappe",
+            "points": [
+                {
+                    "site": "ankunft",
+                    "x": 321,
+                    "y": 737,
+                    "width": 125,
+                    "direction": "Die Hauptstraße im Südwesten führt vom Eis in die Stadt. Nördlich davon liegen der Baanhof und das Stadthaus.",
+                    "marker": true,
+                    "labelX": 347,
+                    "labelY": 737,
+                    "next": "haupt",
+                    "pinNumber": 1
+                },
+                {
+                    "site": "amzugang",
+                    "x": 470,
+                    "y": 349,
+                    "width": 88,
+                    "direction": "Der Treppenabgang ist westlich des Stadthauses markiert. Die gestrichelte Linie endet an der geschätzten Position südwestlich des Hauses.",
+                    "marker": true,
+                    "labelX": 356,
+                    "labelY": 349,
+                    "next": "bahn",
+                    "pinNumber": 2
+                },
+                {
+                    "site": "amturm",
+                    "x": 578,
+                    "y": 306,
+                    "width": 163,
+                    "direction": "Nördlich der Bibliothek und östlich des Stationszeichens, nahe der Bucht.",
+                    "marker": true,
+                    "labelX": 604,
+                    "labelY": 306,
+                    "next": "turm",
+                    "pinNumber": 3
+                },
+                {
+                    "site": "ambuch",
+                    "x": 593,
+                    "y": 445,
+                    "width": 107,
+                    "direction": "Östlich der Hauptstraße und südlich des Stadthauses, um einen großen Innenhof.",
+                    "marker": true,
+                    "labelX": 619,
+                    "labelY": 445,
+                    "next": "buch",
+                    "pinNumber": 4
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Hauptstraße",
+                    "text": "Die Hauptstraße im Südwesten führt vom Eis in die Stadt. Nördlich davon liegen der Baanhof und das Stadthaus."
+                },
+                {
+                    "heading": "Baanhof",
+                    "text": "Der Treppenabgang ist westlich des Stadthauses markiert. Die gestrichelte Linie endet an der geschätzten Position südwestlich des Hauses."
+                },
+                {
+                    "heading": "Merril Building",
+                    "text": "Nördlich der Bibliothek und östlich des Stationszeichens, nahe der Bucht."
+                },
+                {
+                    "heading": "Bibloteek",
+                    "text": "Östlich der Hauptstraße und südlich des Stadthauses, um einen großen Innenhof."
+                }
+            ],
+            "cycle": 3,
+            "diagramImage": "stadtplan-vereint"
+        },
+        "gefecht": {
+            "group": "Wenkuuwa",
+            "name": "2517",
+            "title": "Nördlich der Stadt",
+            "category": "Rückblick",
+            "year": "2517",
+            "description": "Späher des Reiches zerstören ein Kettenfahrzeug aus Camp Bismarck. Ein Jahr später findet Hartwigs Trupp das Wrack. Die Ansicht zeigt einen möglichen Suchraum nördlich der Stadt.",
+            "note": "",
+            "url": "https://de.maddraxikon.com/index.php?title=Vancouver&oldid=125176",
+            "next": "prstadt",
+            "points": [
+                {
+                    "site": "suchraum",
+                    "x": 483,
+                    "y": 312,
+                    "width": 144,
+                    "direction": "Nördlich der Stadt, etwa einen Tagesmarsch entfernt.",
+                    "marker": true,
+                    "labelX": 509,
+                    "labelY": 312,
+                    "next": "prstadt"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Suchraum 2517",
+                    "text": "Nördlich der Stadt, etwa einen Tagesmarsch entfernt."
+                }
+            ],
+            "mapImage": "karte-kamp",
+            "zoom": 12,
+            "origin": [
+                165204,
+                357642
+            ],
+            "scale": 1,
+            "scaleWidth": 121,
+            "distance": "3 km"
+        },
+        "haupt": {
+            "group": "Wenkuuwa",
+            "name": "Ankunft 2518",
+            "title": "Am Rand des Eises",
+            "category": "Ankunft",
+            "year": "2518",
+            "description": "Der Reiseplan setzt die Ankunft auf eine alte Hauptstraße. Die kurze Strecke vom Ufer zum Stadtpunkt ist geschätzt. Den Weg vom Bahnhof zur Bibliothek zeigt der vergrößerte Ortsplan.",
+            "note": "Gold zeigt den geschätzten Eiskurs von 2518. Der Kartennebel folgt den freigeschalteten Gebieten.",
+            "url": "https://de.maddraxikon.com/index.php?title=Im_Reich_der_Tausend&oldid=122948",
+            "next": "plan",
+            "points": [
+                {
+                    "site": "plan",
+                    "x": 800,
+                    "y": 384,
+                    "width": 97,
+                    "direction": "Im Südwesten des Festlands an der Bucht, südlich des Merril Building.",
+                    "marker": true,
+                    "labelX": 826,
+                    "labelY": 384,
+                    "next": "plan"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Wenkuuwa",
+                    "text": "Im Südwesten des Festlands an der Bucht, südlich des Merril Building."
+                }
+            ],
+            "cycle": 3,
+            "mapImage": "verlauf-haupt",
+            "zoom": 12,
+            "origin": [
+                164892,
+                358559
+            ],
+            "scale": 1,
+            "scaleWidth": 120,
+            "distance": "3 km"
+        },
+        "turm": {
+            "group": "Stadthaus",
+            "name": "Schnitt",
+            "title": "Merril Building",
+            "category": "Stadthaus",
+            "year": "2518",
+            "description": "Das Reich der Tausend bewohnt zehn Geschosse über und zehn unter der Erde. Die beschädigten oberen Stockwerke liegen darüber. Die Nummern führen zu den beschriebenen Bereichen.",
+            "note": "Schematischer Gebäudeschnitt. Die Abstände und Räume innerhalb der Stockwerke sind angenähert.",
+            "url": "https://de.maddraxikon.com/index.php?title=Merril_Building&oldid=125178",
+            "next": "turm",
+            "nextSite": "thron",
+            "points": [
+                {
+                    "site": "thron",
+                    "x": 548,
+                    "y": 237,
+                    "width": 172,
+                    "direction": "Im zehnten Obergeschoss unter den beschädigten Stockwerken.",
+                    "marker": true,
+                    "labelX": 574,
+                    "labelY": 237,
+                    "next": "turm",
+                    "nextSite": "fenster",
+                    "pinNumber": 1
+                },
+                {
+                    "site": "fenster",
+                    "x": 667,
+                    "y": 377,
+                    "width": 191,
+                    "direction": "Rechts an der Fassade, oberhalb des Museums.",
+                    "marker": true,
+                    "labelX": 693,
+                    "labelY": 377,
+                    "next": "turm",
+                    "nextSite": "halle",
+                    "pinNumber": 2
+                },
+                {
+                    "site": "halle",
+                    "x": 524,
+                    "y": 417,
+                    "width": 144,
+                    "direction": "Über dem Wachlokal und links neben dem Reichsmuseum.",
+                    "marker": true,
+                    "labelX": 354,
+                    "labelY": 417,
+                    "next": "turm",
+                    "nextSite": "museum",
+                    "pinNumber": 3
+                },
+                {
+                    "site": "museum",
+                    "x": 622,
+                    "y": 416,
+                    "width": 135,
+                    "direction": "An der rechten Seite des Empfangsgeschosses.",
+                    "marker": true,
+                    "labelX": 648,
+                    "labelY": 416,
+                    "next": "turm",
+                    "nextSite": "wache",
+                    "pinNumber": 4
+                },
+                {
+                    "site": "wache",
+                    "x": 487,
+                    "y": 475,
+                    "width": 163,
+                    "direction": "Im ersten Untergeschoss unter dem Empfang.",
+                    "marker": true,
+                    "labelX": 298,
+                    "labelY": 475,
+                    "next": "turm",
+                    "nextSite": "garten",
+                    "pinNumber": 5
+                },
+                {
+                    "site": "garten",
+                    "x": 610,
+                    "y": 530,
+                    "width": 229,
+                    "direction": "Unterhalb des Wachlokals und über den technischen Anlagen.",
+                    "marker": true,
+                    "labelX": 636,
+                    "labelY": 530,
+                    "next": "turm",
+                    "nextSite": "strom",
+                    "pinNumber": 6
+                },
+                {
+                    "site": "strom",
+                    "x": 492,
+                    "y": 685,
+                    "width": 191,
+                    "direction": "Im unteren Teil des Gebäudes, rechts von der Schleuse.",
+                    "marker": true,
+                    "labelX": 518,
+                    "labelY": 685,
+                    "next": "turm",
+                    "nextSite": "schleuse",
+                    "pinNumber": 7
+                },
+                {
+                    "site": "schleuse",
+                    "x": 379,
+                    "y": 677,
+                    "width": 201,
+                    "direction": "Unten links an der Verbindung von der U-Bahn zum Stadthaus.",
+                    "marker": true,
+                    "labelX": 152,
+                    "labelY": 677,
+                    "next": "bahn",
+                    "pinNumber": 8
+                }
+            ],
+            "more": [
+                {
+                    "heading": "O-10 · Thronsaal",
+                    "text": "Im zehnten Obergeschoss unter den beschädigten Stockwerken."
+                },
+                {
+                    "heading": "Vermauerte Fenster",
+                    "text": "Rechts an der Fassade, oberhalb des Museums."
+                },
+                {
+                    "heading": "O-1 · Empfang",
+                    "text": "Über dem Wachlokal und links neben dem Reichsmuseum."
+                },
+                {
+                    "heading": "Reichsmuseum",
+                    "text": "An der rechten Seite des Empfangsgeschosses."
+                },
+                {
+                    "heading": "U-1 · Wachlokal",
+                    "text": "Im ersten Untergeschoss unter dem Empfang."
+                },
+                {
+                    "heading": "Hydroponik und Nahrung",
+                    "text": "Unterhalb des Wachlokals und über den technischen Anlagen."
+                },
+                {
+                    "heading": "Versorgungstechnik",
+                    "text": "Im unteren Teil des Gebäudes, rechts von der Schleuse."
+                },
+                {
+                    "heading": "Schleuse zur U-Bahn",
+                    "text": "Unten links an der Verbindung von der U-Bahn zum Stadthaus."
+                }
+            ],
+            "diagramImage": "stadthaus"
+        },
+        "bahn": {
+            "group": "Baanhof",
+            "name": "Schnitt",
+            "title": "Harbour Ferry Dock",
+            "category": "Baanhof",
+            "year": "2518",
+            "description": "Die frühere Station der Vancouver Transit Authority ist der Zugang zum Reich. Die Späher nennen sie Baanhof. Unterhalb des Treppenabgangs teilen sich die Wege von Matt und Aruula.",
+            "note": "Schnitt durch die ehemalige U-Bahn. Die Lage der Verbindung zum Stadthaus ist geschätzt.",
+            "url": "https://de.maddraxikon.com/index.php?title=Harbour_Ferry_Dock&oldid=125179",
+            "next": "bahn",
+            "nextSite": "treppe",
+            "points": [
+                {
+                    "site": "treppe",
+                    "x": 190,
+                    "y": 155,
+                    "width": 144,
+                    "direction": "Oben links führt eine Treppe von der Straße zur Station.",
+                    "marker": true,
+                    "labelX": 216,
+                    "labelY": 155,
+                    "next": "bahn",
+                    "nextSite": "gleis",
+                    "pinNumber": 1
+                },
+                {
+                    "site": "gleis",
+                    "x": 524,
+                    "y": 406,
+                    "width": 107,
+                    "direction": "In der Mitte zwischen dem Prellbock links und den Eisentüren rechts.",
+                    "marker": true,
+                    "labelX": 550,
+                    "labelY": 406,
+                    "next": "bahn",
+                    "nextSite": "stopp",
+                    "pinNumber": 2
+                },
+                {
+                    "site": "stopp",
+                    "x": 141,
+                    "y": 517,
+                    "width": 107,
+                    "direction": "Links am Ende der Gleise, unterhalb der Zugangstreppe.",
+                    "marker": true,
+                    "labelX": 167,
+                    "labelY": 517,
+                    "next": "bahn",
+                    "nextSite": "grube",
+                    "pinNumber": 3
+                },
+                {
+                    "site": "grube",
+                    "x": 346,
+                    "y": 655,
+                    "width": 82,
+                    "direction": "Unter den Schienen, links des Bahnsteigs.",
+                    "marker": true,
+                    "labelX": 372,
+                    "labelY": 655,
+                    "next": "bahn",
+                    "nextSite": "portal",
+                    "pinNumber": 4
+                },
+                {
+                    "site": "portal",
+                    "x": 803,
+                    "y": 316,
+                    "width": 116,
+                    "direction": "Rechts oberhalb des Bahnsteigs liegt der Zugang zum Stadthaus.",
+                    "marker": true,
+                    "labelX": 661,
+                    "labelY": 299,
+                    "next": "turm",
+                    "pinNumber": 5
+                },
+                {
+                    "site": "tunnel",
+                    "x": 954,
+                    "y": 325,
+                    "width": 182,
+                    "direction": "Hinter den Eisentüren führt der Tunnel nach rechts weiter.",
+                    "marker": true,
+                    "labelX": 746,
+                    "labelY": 347,
+                    "next": "bahn",
+                    "nextSite": "geroell",
+                    "pinNumber": 6
+                },
+                {
+                    "site": "geroell",
+                    "x": 1071,
+                    "y": 282,
+                    "width": 154,
+                    "direction": "Rechts am Ende des Tunnels blockiert Geröll den Durchgang.",
+                    "marker": true,
+                    "labelX": 891,
+                    "labelY": 282,
+                    "next": "buch",
+                    "pinNumber": 7
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Zugangstreppe",
+                    "text": "Oben links führt eine Treppe von der Straße zur Station."
+                },
+                {
+                    "heading": "Bahnsteig",
+                    "text": "In der Mitte zwischen dem Prellbock links und den Eisentüren rechts."
+                },
+                {
+                    "heading": "Prellbock",
+                    "text": "Links am Ende der Gleise, unterhalb der Zugangstreppe."
+                },
+                {
+                    "heading": "Grube",
+                    "text": "Unter den Schienen, links des Bahnsteigs."
+                },
+                {
+                    "heading": "Eisentüren",
+                    "text": "Rechts oberhalb des Bahnsteigs liegt der Zugang zum Stadthaus."
+                },
+                {
+                    "heading": "Verbindungstunnel",
+                    "text": "Hinter den Eisentüren führt der Tunnel nach rechts weiter."
+                },
+                {
+                    "heading": "Zweite Station",
+                    "text": "Rechts am Ende des Tunnels blockiert Geröll den Durchgang."
+                }
+            ],
+            "diagramImage": "baanhof"
+        },
+        "buch": {
+            "group": "Bibloteek",
+            "name": "Übersicht",
+            "title": "Die Bibloteek",
+            "category": "Stadtbibliothek",
+            "year": "2518",
+            "description": "Hinter einer langen Mauer liegt ein großer Hof. Im Mai 2518 nutzt Hartwigs Trupp die Bibliothek als Lager. Aruula und Aiko werden hier gefangen gehalten.",
+            "note": "Der Plan zeigt den Gebäudekomplex im Mai 2518. Die Anordnung der Räume ist angenähert.",
+            "url": "https://de.maddraxikon.com/index.php?title=Stadtbibliothek_von_Vancouver&oldid=125180",
+            "next": "buch",
+            "nextSite": "bogen",
+            "points": [
+                {
+                    "site": "bogen",
+                    "x": 531,
+                    "y": 580,
+                    "width": 97,
+                    "direction": "Unten im Plan führt der Weg von der Straße in den Innenhof.",
+                    "marker": true,
+                    "labelX": 557,
+                    "labelY": 580,
+                    "next": "buch",
+                    "nextSite": "hof",
+                    "pinNumber": 1
+                },
+                {
+                    "site": "hof",
+                    "x": 509,
+                    "y": 429,
+                    "width": 210,
+                    "direction": "Im Hof zwischen Torbogen und Eingang.",
+                    "marker": true,
+                    "labelX": 273,
+                    "labelY": 429,
+                    "next": "buch",
+                    "nextSite": "eingang",
+                    "pinNumber": 2
+                },
+                {
+                    "site": "eingang",
+                    "x": 556,
+                    "y": 282,
+                    "width": 88,
+                    "direction": "An der dem Torbogen gegenüberliegenden Seite des Hofes.",
+                    "marker": true,
+                    "labelX": 582,
+                    "labelY": 282,
+                    "next": "buch",
+                    "nextSite": "flur",
+                    "pinNumber": 3
+                },
+                {
+                    "site": "flur",
+                    "x": 407,
+                    "y": 214,
+                    "width": 97,
+                    "direction": "Vom Eingang aus links, unterhalb der Büros.",
+                    "marker": true,
+                    "labelX": 284,
+                    "labelY": 214,
+                    "next": "buch",
+                    "nextSite": "bueros",
+                    "pinNumber": 4
+                },
+                {
+                    "site": "bueros",
+                    "x": 330,
+                    "y": 141,
+                    "width": 116,
+                    "direction": "Oben links, am Ende des Korridors.",
+                    "marker": true,
+                    "labelX": 188,
+                    "labelY": 141,
+                    "next": "buch",
+                    "nextSite": "lesesaal",
+                    "pinNumber": 5
+                },
+                {
+                    "site": "lesesaal",
+                    "x": 811,
+                    "y": 179,
+                    "width": 97,
+                    "direction": "Im oberen rechten Gebäudeflügel gegenüber den Büros.",
+                    "marker": true,
+                    "labelX": 837,
+                    "labelY": 179,
+                    "next": "buch",
+                    "nextSite": "flucht",
+                    "pinNumber": 6
+                },
+                {
+                    "site": "flucht",
+                    "x": 951,
+                    "y": 334,
+                    "width": 144,
+                    "direction": "An der rechten Außenwand unterhalb des Lesesaals.",
+                    "marker": true,
+                    "labelX": 781,
+                    "labelY": 334,
+                    "next": "plan",
+                    "pinNumber": 7
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Torbogen",
+                    "text": "Unten im Plan führt der Weg von der Straße in den Innenhof."
+                },
+                {
+                    "heading": "Drei Kettenfahrzeuge",
+                    "text": "Im Hof zwischen Torbogen und Eingang."
+                },
+                {
+                    "heading": "Eingang",
+                    "text": "An der dem Torbogen gegenüberliegenden Seite des Hofes."
+                },
+                {
+                    "heading": "Korridor",
+                    "text": "Vom Eingang aus links, unterhalb der Büros."
+                },
+                {
+                    "heading": "Drei Büros",
+                    "text": "Oben links, am Ende des Korridors."
+                },
+                {
+                    "heading": "Lesesaal",
+                    "text": "Im oberen rechten Gebäudeflügel gegenüber den Büros."
+                },
+                {
+                    "heading": "Fluchtfenster",
+                    "text": "An der rechten Außenwand unterhalb des Lesesaals."
+                }
+            ],
+            "diagramImage": "bibloteek"
+        },
+        "felsen": {
+            "group": "Insel",
+            "name": "Z12 · Insel",
+            "title": "Die namenlose Insel",
+            "category": "Felseninsel",
+            "year": "2556",
+            "description": "Ein einzelner Gipfel ragt aus der Pazifa-See. Zwischen den Ufern im Westen und der offenen Meerenge im Osten liegt die Insel des Traumkraken. Die Festung gehörte zu einer Scheinwelt.",
+            "note": "",
+            "url": "https://de.maddraxikon.com/index.php?title=British_Columbia&oldid=125175",
+            "next": "fels",
+            "points": [
+                {
+                    "site": "felsen",
+                    "x": 577,
+                    "y": 405,
+                    "width": 125,
+                    "direction": "Östlich der Königin-Charlotte-Inseln im Eis der Pazifa-See.",
+                    "marker": true,
+                    "labelX": 603,
+                    "labelY": 405,
+                    "next": "fels"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Felseninsel",
+                    "text": "Östlich der Königin-Charlotte-Inseln im Eis der Pazifa-See."
+                }
+            ],
+            "mapImage": "karte-stone",
+            "zoom": 12,
+            "origin": [
+                140466,
+                342332
+            ],
+            "scale": 1,
+            "scaleWidth": 130,
+            "distance": "3 km"
+        },
+        "fels": {
+            "group": "Insel",
+            "name": "Schnitt",
+            "title": "Unter dem Berg",
+            "category": "Geologischer schnitt",
+            "year": "2518",
+            "description": "Der Querschnitt zeigt die Höhle im Felsen. Das Leuchten im Inneren stammt von dem Wesen, das Kanghai Khan rund drei Jahrhunderte lang an sich band.",
+            "note": "Der Schnitt durch den Berg ist schematisch. Der erste Baum gehört in die Zeit um 2218.",
+            "url": "https://de.maddraxikon.com/index.php?title=Traumkrake&oldid=123005",
+            "next": "fels",
+            "nextSite": "baum",
+            "points": [
+                {
+                    "site": "baum",
+                    "x": 638,
+                    "y": 223,
+                    "width": 154,
+                    "direction": "Am oberen Hang rechts vom Gipfel.",
+                    "marker": true,
+                    "labelX": 664,
+                    "labelY": 223,
+                    "next": "fels",
+                    "nextSite": "hoehle",
+                    "pinNumber": 1
+                },
+                {
+                    "site": "hoehle",
+                    "x": 499,
+                    "y": 409,
+                    "width": 172,
+                    "direction": "In der linken Flanke des Berges, oberhalb der Höhle.",
+                    "marker": true,
+                    "labelX": 301,
+                    "labelY": 409,
+                    "next": "trug",
+                    "pinNumber": 2
+                },
+                {
+                    "site": "stasis",
+                    "x": 583,
+                    "y": 535,
+                    "width": 210,
+                    "direction": "In der tiefen Kammer unterhalb des Zugangs.",
+                    "marker": true,
+                    "labelX": 609,
+                    "labelY": 535,
+                    "next": "felsen",
+                    "pinNumber": 3
+                },
+                {
+                    "site": "trug",
+                    "x": 428,
+                    "y": 244,
+                    "width": 219,
+                    "direction": "Oben links am Berg, über dem Eingang zur Höhle.",
+                    "marker": true,
+                    "labelX": 183,
+                    "labelY": 244,
+                    "next": "trug",
+                    "pinNumber": 4
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Der erste Baum",
+                    "text": "Am oberen Hang rechts vom Gipfel."
+                },
+                {
+                    "heading": "Zugang zur Höhle",
+                    "text": "In der linken Flanke des Berges, oberhalb der Höhle."
+                },
+                {
+                    "heading": "Traumkrake in Stasis",
+                    "text": "In der tiefen Kammer unterhalb des Zugangs."
+                },
+                {
+                    "heading": "Das Trugbild von 2518",
+                    "text": "Oben links am Berg, über dem Eingang zur Höhle."
+                }
+            ],
+            "diagramImage": "fels"
+        },
+        "trug": {
+            "group": "Insel",
+            "name": "Trugbild",
+            "title": "Die grüne Insel",
+            "category": "Scheinwelt",
+            "year": "2518",
+            "description": "Mitten im Eis sehen Matt, Aruula und Aiko Grün, blühende Bäume und eine prachtvolle Festung. Die Reisenden verlassen ihren Eissegler und steigen auf den Berg.",
+            "note": "Die Festung ist nur im Trugbild von 2518 zu sehen.",
+            "url": "https://de.maddraxikon.com/index.php?title=Das_R%C3%A4tsel_der_Insel&oldid=123016",
+            "next": "trug",
+            "nextSite": "festung",
+            "points": [
+                {
+                    "site": "ankunft-fels",
+                    "x": 148,
+                    "y": 688,
+                    "width": 182,
+                    "direction": "Am linken Ufer unterhalb des grünen Hangs.",
+                    "marker": true,
+                    "labelX": 174,
+                    "labelY": 688,
+                    "next": "trug",
+                    "nextSite": "festung",
+                    "pinNumber": 1
+                },
+                {
+                    "site": "festung",
+                    "x": 552,
+                    "y": 211,
+                    "width": 182,
+                    "direction": "Auf dem Gipfel über der Höhle des Traumkraken.",
+                    "marker": true,
+                    "labelX": 578,
+                    "labelY": 211,
+                    "next": "fels",
+                    "nextSite": "stasis",
+                    "pinNumber": 2
+                },
+                {
+                    "site": "im-fels",
+                    "x": 607,
+                    "y": 529,
+                    "width": 88,
+                    "direction": "Unter der Festung im Inneren des Berges.",
+                    "marker": true,
+                    "labelX": 633,
+                    "labelY": 529,
+                    "next": "fels",
+                    "nextSite": "stasis",
+                    "pinNumber": 3
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Ankunft am Felsen",
+                    "text": "Am linken Ufer unterhalb des grünen Hangs."
+                },
+                {
+                    "heading": "Festung des Khans",
+                    "text": "Auf dem Gipfel über der Höhle des Traumkraken."
+                },
+                {
+                    "heading": "Im Fels",
+                    "text": "Unter der Festung im Inneren des Berges."
+                }
+            ],
+            "diagramImage": "trugbild"
+        },
+        "lage": {
+            "group": "Insel",
+            "name": "Lagevergleich",
+            "title": "78 km vom Planpunkt",
+            "category": "Prüfblatt",
+            "year": "2518",
+            "description": "Der alte Punkt liegt im Wasser. Der gewählte Fels bei 52,7593° N und 131,5769° W besitzt einen markanten Gipfel. Mit rund 78 km Abstand bleibt er innerhalb der Toleranz von 100 km. Die Zuordnung ist geschätzt.",
+            "note": "",
+            "url": "https://de.maddraxikon.com/index.php?title=British_Columbia&oldid=125175",
+            "next": "felsen",
+            "points": [
+                {
+                    "site": "felsen",
+                    "x": 332,
+                    "y": 236,
+                    "width": 135,
+                    "direction": "Östlich der Königin-Charlotte-Inseln im Eis der Pazifa-See.",
+                    "marker": true,
+                    "labelX": 265,
+                    "labelY": 199,
+                    "next": "felsen",
+                    "label": "Fels · 423 m"
+                },
+                {
+                    "site": "schatzpunkt",
+                    "x": 724,
+                    "y": 391,
+                    "width": 172,
+                    "direction": "Der frühere Zielpunkt liegt östlich des heute gewählten Ziels.",
+                    "marker": true,
+                    "labelX": 750,
+                    "labelY": 391,
+                    "next": "felsen"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Fels · 423 m",
+                    "text": "Östlich der Königin-Charlotte-Inseln im Eis der Pazifa-See."
+                },
+                {
+                    "heading": "Bisheriger Punkt",
+                    "text": "Der frühere Zielpunkt liegt östlich des heute gewählten Ziels."
+                }
+            ],
+            "mapImage": "verlauf-lage",
+            "zoom": 9,
+            "origin": [
+                17298,
+                42607
+            ],
+            "scale": 1,
+            "scaleWidth": 107,
+            "distance": "20 km",
+            "labels": [
+                {
+                    "name": "≈ 78 km",
+                    "x": 523,
+                    "y": 234,
+                    "kind": "track"
+                }
+            ]
+        },
+        "etappe": {
+            "group": "Expedition",
+            "name": "Gesamtkurs",
+            "title": "Nach Norden über Eis",
+            "category": "Zyklus 3",
+            "year": "2518",
+            "description": "Von Wenkuuwa folgt der Eissegler der früheren Küste. Die goldene Linie führt durch die Inselpassagen zur namenlosen Insel. Der genaue Kurs ist eine Rekonstruktion.",
+            "note": "Gold zeigt den geschätzten Eiskurs von 2518. Der Kartennebel folgt den freigeschalteten Gebieten.",
+            "url": "https://de.maddraxikon.com/index.php?title=Kratersee-Expedition&oldid=122994",
+            "next": "anreise",
+            "points": [
+                {
+                    "site": "felsen",
+                    "x": 189,
+                    "y": 168,
+                    "width": 144,
+                    "direction": "Östlich der Königin-Charlotte-Inseln im Eis der Pazifa-See.",
+                    "marker": true,
+                    "labelX": 117,
+                    "labelY": 131,
+                    "next": "landung",
+                    "label": "Insel · MX 63"
+                },
+                {
+                    "site": "plan",
+                    "x": 959,
+                    "y": 675,
+                    "width": 97,
+                    "direction": "Im Südwesten des Festlands an der Bucht, südlich des Merril Building.",
+                    "marker": true,
+                    "labelX": 836,
+                    "labelY": 675,
+                    "next": "plan"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Insel · MX 63",
+                    "text": "Östlich der Königin-Charlotte-Inseln im Eis der Pazifa-See."
+                },
+                {
+                    "heading": "Wenkuuwa",
+                    "text": "Im Südwesten des Festlands an der Bucht, südlich des Merril Building."
+                }
+            ],
+            "cycle": 3,
+            "mapImage": "verlauf-etappe",
+            "zoom": 7,
+            "origin": [
+                4219,
+                10542
+            ],
+            "scale": 1,
+            "scaleWidth": 130,
+            "distance": "100 km",
+            "labels": [
+                {
+                    "name": "Vancouver Island",
+                    "kind": "island",
+                    "x": 670,
+                    "y": 548
+                }
+            ]
+        },
+        "anreise": {
+            "group": "Expedition",
+            "name": "Von Sjettle",
+            "title": "Auf dem Eissegler",
+            "category": "Mx 61",
+            "year": "2518",
+            "description": "Die Reise schließt an den Umstieg vor Sjettle an. Matt, Aruula und Aiko fahren zwischen den kleinen Inseln durch die zugefrorene Meerenge.",
+            "note": "Gold zeigt den geschätzten Eiskurs von 2518. Der Kartennebel folgt den freigeschalteten Gebieten.",
+            "url": "https://de.maddraxikon.com/index.php?title=Die_Heimsuchung&oldid=122308",
+            "next": "sturm",
+            "points": [
+                {
+                    "site": "plan",
+                    "x": 693,
+                    "y": 345,
+                    "width": 97,
+                    "direction": "Im Südwesten des Festlands an der Bucht, südlich des Merril Building.",
+                    "marker": true,
+                    "labelX": 719,
+                    "labelY": 345,
+                    "next": "plan"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Wenkuuwa",
+                    "text": "Im Südwesten des Festlands an der Bucht, südlich des Merril Building."
+                }
+            ],
+            "cycle": 3,
+            "mapImage": "verlauf-anreise",
+            "zoom": 8,
+            "origin": [
+                9663,
+                22089
+            ],
+            "scale": 1,
+            "scaleWidth": 125,
+            "distance": "50 km",
+            "labels": [
+                {
+                    "name": "Vancouver Island",
+                    "kind": "island",
+                    "x": 230,
+                    "y": 248
+                }
+            ]
+        },
+        "sturm": {
+            "group": "Expedition",
+            "name": "Weststurm",
+            "title": "In die Ruinen",
+            "category": "Mx 61",
+            "year": "2518",
+            "description": "Ein Weststurm treibt die drei vom Eis bis zur früheren Hauptstraße. Der Zielpunkt bleibt bei Wenkuuwa. Die örtliche Trennung und das Wiedersehen sind im Stadtplan dargestellt.",
+            "note": "Gold zeigt den geschätzten Eiskurs von 2518. Der Kartennebel folgt den freigeschalteten Gebieten.",
+            "url": "https://de.maddraxikon.com/index.php?title=Im_Reich_der_Tausend&oldid=122948",
+            "next": "plan",
+            "points": [
+                {
+                    "site": "plan",
+                    "x": 754,
+                    "y": 402,
+                    "width": 97,
+                    "direction": "Im Südwesten des Festlands an der Bucht, südlich des Merril Building.",
+                    "marker": true,
+                    "labelX": 780,
+                    "labelY": 402,
+                    "next": "plan"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Wenkuuwa",
+                    "text": "Im Südwesten des Festlands an der Bucht, südlich des Merril Building."
+                }
+            ],
+            "cycle": 3,
+            "mapImage": "verlauf-sturm",
+            "zoom": 11,
+            "origin": [
+                82093,
+                179070
+            ],
+            "scale": 1,
+            "scaleWidth": 100,
+            "distance": "5 km"
+        },
+        "glatt": {
+            "group": "Expedition",
+            "name": "Eisbahn",
+            "title": "Eine geschlossene Fläche",
+            "category": "Mx 61",
+            "year": "2518",
+            "description": "Die damals spiegelglatte Eisfläche trägt den Eissegler. Auf der Fahrt nach Norden müssen die drei zwischen Inseln und Festland hindurch. Die Karte von 2556 zeigt den gleichen Ausschnitt nach dem Eisrückgang.",
+            "note": "Gold zeigt den geschätzten Eiskurs von 2518. Der Kartennebel folgt den freigeschalteten Gebieten.",
+            "url": "https://de.maddraxikon.com/index.php?title=Vancouver_Island&oldid=125177",
+            "next": "enge",
+            "points": [
+                {
+                    "site": "plan",
+                    "x": 811,
+                    "y": 450,
+                    "width": 97,
+                    "direction": "Im Südwesten des Festlands an der Bucht, südlich des Merril Building.",
+                    "marker": true,
+                    "labelX": 837,
+                    "labelY": 450,
+                    "next": "plan"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Wenkuuwa",
+                    "text": "Im Südwesten des Festlands an der Bucht, südlich des Merril Building."
+                }
+            ],
+            "cycle": 3,
+            "mapImage": "verlauf-glatt",
+            "zoom": 9,
+            "origin": [
+                19900,
+                44418
+            ],
+            "scale": 1,
+            "scaleWidth": 100,
+            "distance": "20 km"
+        },
+        "enge": {
+            "group": "Expedition",
+            "name": "Engstelle",
+            "title": "Kurs zwischen Schären",
+            "category": "Mx 63",
+            "year": "2518",
+            "description": "Wo die Inseln dicht zusammenrücken, folgt der Kurs den schmalen Meeresarmen. Er ist an den realen Ufern ausgerichtet. Für diese Passage nennt der Roman keine einzelnen Stationen.",
+            "note": "Gold zeigt den geschätzten Eiskurs von 2518. Der Kartennebel folgt den freigeschalteten Gebieten.",
+            "url": "https://de.maddraxikon.com/index.php?title=Vancouver_Island&oldid=125177",
+            "next": "meer",
+            "points": [],
+            "more": [
+                {
+                    "heading": "Eisfahrt von 2518",
+                    "text": "Die Fahrt folgt den beschriebenen Stationen. Die Wege zwischen ihnen sind aus Küstenverlauf, Geländehöhen und Gewässern rekonstruiert."
+                }
+            ],
+            "cycle": 3,
+            "mapImage": "verlauf-enge",
+            "zoom": 11,
+            "origin": [
+                77996,
+                176427
+            ],
+            "scale": 1,
+            "scaleWidth": 103,
+            "distance": "5 km"
+        },
+        "meer": {
+            "group": "Expedition",
+            "name": "Nordspitze",
+            "title": "Hinter Vancouver Island",
+            "category": "Mx 63",
+            "year": "2518",
+            "description": "Nördlich der großen Insel weitet sich die Passage. Vor den Gefährten liegt die zugefrorene Pazifa-See mit ihren tiefen Spalten.",
+            "note": "Gold zeigt den geschätzten Eiskurs von 2518. Der Kartennebel folgt den freigeschalteten Gebieten.",
+            "url": "https://de.maddraxikon.com/index.php?title=British_Columbia&oldid=125175",
+            "next": "dawn",
+            "points": [],
+            "more": [
+                {
+                    "heading": "Eisfahrt von 2518",
+                    "text": "Die Fahrt folgt den beschriebenen Stationen. Die Wege zwischen ihnen sind aus Küstenverlauf, Geländehöhen und Gewässern rekonstruiert."
+                }
+            ],
+            "cycle": 3,
+            "mapImage": "verlauf-meer",
+            "zoom": 9,
+            "origin": [
+                18548,
+                43632
+            ],
+            "scale": 1,
+            "scaleWidth": 103,
+            "distance": "20 km"
+        },
+        "dawn": {
+            "group": "Expedition",
+            "name": "Nordwest",
+            "title": "Die Küste öffnet sich",
+            "category": "Mx 63",
+            "year": "2518",
+            "description": "Nach der letzten großen Landzunge kann der Eissegler nach Nordwesten abfallen. Im Eis liegen jetzt nur noch wenige vorgelagerte Felsen.",
+            "note": "Gold zeigt den geschätzten Eiskurs von 2518. Der Kartennebel folgt den freigeschalteten Gebieten.",
+            "url": "https://de.maddraxikon.com/index.php?title=Vancouver_Island&oldid=125177",
+            "next": "risse",
+            "points": [],
+            "more": [
+                {
+                    "heading": "Eisfahrt von 2518",
+                    "text": "Die Fahrt folgt den beschriebenen Stationen. Die Wege zwischen ihnen sind aus Küstenverlauf, Geländehöhen und Gewässern rekonstruiert."
+                }
+            ],
+            "cycle": 3,
+            "mapImage": "verlauf-dawn",
+            "zoom": 9,
+            "origin": [
+                18086,
+                43402
+            ],
+            "scale": 1,
+            "scaleWidth": 104,
+            "distance": "20 km"
+        },
+        "risse": {
+            "group": "Expedition",
+            "name": "Spalten",
+            "title": "Risse im Meereis",
+            "category": "Mx 63",
+            "year": "2518",
+            "description": "Immer wieder klaffen Spalten im meterdicken Eis. Dieser Ausschnitt veranschaulicht die Gefahren der Fahrt. Für einzelne Risse sind weder feste Positionen noch Breiten belegt.",
+            "note": "Gold zeigt den geschätzten Eiskurs von 2518. Der Kartennebel folgt den freigeschalteten Gebieten.",
+            "url": "https://de.maddraxikon.com/index.php?title=British_Columbia&oldid=125175",
+            "next": "landung",
+            "points": [],
+            "more": [
+                {
+                    "heading": "Eisfahrt von 2518",
+                    "text": "Die Fahrt folgt den beschriebenen Stationen. Die Wege zwischen ihnen sind aus Küstenverlauf, Geländehöhen und Gewässern rekonstruiert."
+                }
+            ],
+            "cycle": 3,
+            "mapImage": "karte-crack",
+            "zoom": 12,
+            "origin": [
+                146970,
+                349054
+            ],
+            "scale": 1,
+            "scaleWidth": 126,
+            "distance": "3 km"
+        },
+        "landung": {
+            "group": "Expedition",
+            "name": "Landung",
+            "title": "Am Fuß des Berges",
+            "category": "Mx 63",
+            "year": "2518",
+            "description": "Der angenäherte Kurs endet am Ostufer. Vom Eis aus sehen die Reisenden die Insel zunächst so, wie der Traumkrake sie erscheinen lässt. Die historische Ansicht zeigt die Täuschung.",
+            "note": "Gold zeigt den geschätzten Eiskurs von 2518. Der Kartennebel folgt den freigeschalteten Gebieten.",
+            "url": "https://de.maddraxikon.com/index.php?title=Das_R%C3%A4tsel_der_Insel&oldid=123016",
+            "next": "trug",
+            "points": [
+                {
+                    "site": "felsen",
+                    "x": 577,
+                    "y": 405,
+                    "width": 219,
+                    "direction": "Östlich der Königin-Charlotte-Inseln im Eis der Pazifa-See.",
+                    "marker": true,
+                    "labelX": 332,
+                    "labelY": 405,
+                    "next": "trug",
+                    "label": "Insel des Traumkraken"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Insel des Traumkraken",
+                    "text": "Östlich der Königin-Charlotte-Inseln im Eis der Pazifa-See."
+                }
+            ],
+            "cycle": 3,
+            "mapImage": "verlauf-landung",
+            "zoom": 12,
+            "origin": [
+                140466,
+                342332
+            ],
+            "scale": 1,
+            "scaleWidth": 130,
+            "distance": "3 km"
+        },
+        "weiter": {
+            "group": "Expedition",
+            "name": "Nach Alaska",
+            "title": "Hinter der Insel",
+            "category": "Mx 64",
+            "year": "2518",
+            "description": "Die drei setzen ihre Reise über das Eis nach Norden fort. Bis zur Missionsstation vergehen etwa anderthalb Wochen. Die Station liegt in Alaska und gehört nicht zur Provinzfreischaltung.",
+            "note": "Gold zeigt den geschätzten Eiskurs von 2518. Der Kartennebel folgt den freigeschalteten Gebieten.",
+            "url": "https://de.maddraxikon.com/index.php?title=Missionsstation_(Alaska)&oldid=125197",
+            "next": "quer",
+            "points": [],
+            "more": [
+                {
+                    "heading": "Eisfahrt von 2518",
+                    "text": "Die Fahrt folgt den beschriebenen Stationen. Die Wege zwischen ihnen sind aus Küstenverlauf, Geländehöhen und Gewässern rekonstruiert."
+                }
+            ],
+            "cycle": 3,
+            "mapImage": "verlauf-weiter",
+            "zoom": 8,
+            "origin": [
+                8180,
+                20367
+            ],
+            "scale": 1,
+            "scaleWidth": 142,
+            "distance": "50 km"
+        },
+        "quer": {
+            "group": "Nordpass",
+            "name": "Küstenbogen",
+            "title": "Über die Grenze",
+            "category": "Mx 64",
+            "year": "2518",
+            "description": "Von der Felseninsel biegt der Eiskurs um die Inseln vor Alaska. Die Missionsstation ist an der Küste Alaskas angenähert.",
+            "note": "Gold zeigt den geschätzten Eiskurs von 2518. Der Kartennebel folgt den freigeschalteten Gebieten.",
+            "url": "https://de.maddraxikon.com/index.php?title=Missionsstation_(Alaska)&oldid=125197",
+            "next": "dixon",
+            "points": [],
+            "more": [
+                {
+                    "heading": "Eisfahrt von 2518",
+                    "text": "Die Fahrt folgt den beschriebenen Stationen. Die Wege zwischen ihnen sind aus Küstenverlauf, Geländehöhen und Gewässern rekonstruiert."
+                }
+            ],
+            "cycle": 3,
+            "mapImage": "verlauf-quer",
+            "zoom": 7,
+            "origin": [
+                3910,
+                9839
+            ],
+            "scale": 1,
+            "scaleWidth": 145,
+            "distance": "100 km",
+            "worldLabels": [
+                {
+                    "name": "Missionsstation",
+                    "kind": "track",
+                    "x": 413,
+                    "y": 283
+                }
+            ]
+        },
+        "dixon": {
+            "group": "Nordpass",
+            "name": "Meerenge",
+            "title": "Vor der Grenze",
+            "category": "Mx 64",
+            "year": "2518",
+            "description": "Die frühere Meerenge trennt den Norden der Provinz von den Inseln Alaskas. Die Fahrt nähert sich dem Verlauf des gefrorenen Wassers an.",
+            "note": "Gold zeigt den geschätzten Eiskurs von 2518. Der Kartennebel folgt den freigeschalteten Gebieten.",
+            "url": "https://de.maddraxikon.com/index.php?title=Missionsstation_(Alaska)&oldid=125197",
+            "next": "nordkurs",
+            "points": [],
+            "more": [
+                {
+                    "heading": "Eisfahrt von 2518",
+                    "text": "Die Fahrt folgt den beschriebenen Stationen. Die Wege zwischen ihnen sind aus Küstenverlauf, Geländehöhen und Gewässern rekonstruiert."
+                }
+            ],
+            "cycle": 3,
+            "mapImage": "verlauf-dixon",
+            "zoom": 9,
+            "origin": [
+                17111,
+                41373
+            ],
+            "scale": 1,
+            "scaleWidth": 113,
+            "distance": "20 km"
+        },
+        "nordkurs": {
+            "group": "Nordpass",
+            "name": "Grenzvergleich",
+            "title": "Von Alaska zum Yukon",
+            "category": "Mx 64–65",
+            "year": "2518",
+            "description": "Von der Missionsstation führt der Eiskurs an Juneau und Skagway vorbei. Bei eingeschaltetem Kartennebel bleiben die Orte Alaskas verdeckt. Jenseits des Kamms liegt der Lake Lindeman in Britisch-Kolumbien.",
+            "note": "Die gestrichelte Linie zeigt den angenommenen Übergang vom Fjord ins Seengebiet. Jenseits der Grenze verdeckt der Nebel das Land.",
+            "url": "https://de.maddraxikon.com/index.php?title=Missionsstation_(Alaska)&oldid=125197",
+            "next": "skag",
+            "points": [
+                {
+                    "site": "seepunkt",
+                    "x": 522,
+                    "y": 160,
+                    "width": 144,
+                    "direction": "Nordöstlich des Chilkoot Passes und südwestlich des Bennett Lake.",
+                    "marker": true,
+                    "labelX": 548,
+                    "labelY": 160,
+                    "next": "lin"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Lake Lindeman",
+                    "text": "Nordöstlich des Chilkoot Passes und südwestlich des Bennett Lake."
+                }
+            ],
+            "cycle": 3,
+            "mapImage": "verlauf-nordkurs",
+            "zoom": 7,
+            "origin": [
+                3566,
+                9394
+            ],
+            "scale": 1,
+            "scaleWidth": 78,
+            "distance": "50 km",
+            "worldLabels": [
+                {
+                    "name": "Missionsstation",
+                    "kind": "track",
+                    "x": 758,
+                    "y": 728
+                },
+                {
+                    "name": "Juneau",
+                    "kind": "track",
+                    "x": 583,
+                    "y": 423
+                },
+                {
+                    "name": "Skagway",
+                    "kind": "track",
+                    "x": 502,
+                    "y": 219
+                }
+            ]
+        },
+        "skag": {
+            "group": "Nordpass",
+            "name": "Skagway",
+            "title": "Das Ende der Küstenfahrt",
+            "category": "Mx 65",
+            "year": "2518",
+            "description": "Skagway ist als Etappe der Kratersee-Expedition belegt. Vom Ende des Fjords muss der Eissegler zum Seengebiet gelangen. Der Reiseplan nennt dafür zwei mögliche Pässe.",
+            "note": "Die gestrichelte Linie zeigt den angenommenen Übergang vom Fjord ins Seengebiet. Jenseits der Grenze verdeckt der Nebel das Land.",
+            "url": "https://de.maddraxikon.com/index.php?title=Skagway&oldid=125194",
+            "next": "pass",
+            "points": [],
+            "more": [
+                {
+                    "heading": "Eisfahrt von 2518",
+                    "text": "Die Fahrt folgt den beschriebenen Stationen. Die Wege zwischen ihnen sind aus Küstenverlauf, Geländehöhen und Gewässern rekonstruiert."
+                }
+            ],
+            "cycle": 3,
+            "mapImage": "verlauf-skag",
+            "zoom": 10,
+            "origin": [
+                31944,
+                76485
+            ],
+            "scale": 1,
+            "scaleWidth": 129,
+            "distance": "10 km",
+            "worldLabels": [
+                {
+                    "name": "Skagway",
+                    "kind": "track",
+                    "x": 596,
+                    "y": 424
+                }
+            ]
+        },
+        "pass": {
+            "group": "Nordpass",
+            "name": "Übergang",
+            "title": "Über die Wasserscheide",
+            "category": "Mx 65",
+            "year": "2518",
+            "description": "Der geschätzte Übergang folgt dem Tal bei Dyea und dem Chilkoot Pass. Von hier führt die Seenkette zum Lake Lindeman. Der weiter östlich liegende White Pass ist eine zweite Möglichkeit.",
+            "note": "Die gestrichelte Linie zeigt den angenommenen Übergang vom Fjord ins Seengebiet. Jenseits der Grenze verdeckt der Nebel das Land.",
+            "url": "https://de.maddraxikon.com/index.php?title=Yukon_River&oldid=125198",
+            "next": "gate",
+            "points": [
+                {
+                    "site": "seepunkt",
+                    "x": 662,
+                    "y": 239,
+                    "width": 144,
+                    "direction": "Nordöstlich des Chilkoot Passes und südwestlich des Bennett Lake.",
+                    "marker": true,
+                    "labelX": 688,
+                    "labelY": 239,
+                    "next": "lin"
+                },
+                {
+                    "site": "grenzkamm",
+                    "x": 556,
+                    "y": 370,
+                    "width": 144,
+                    "direction": "Auf dem Grenzkamm südwestlich des Lake Lindeman.",
+                    "marker": true,
+                    "labelX": 386,
+                    "labelY": 370,
+                    "next": "gate"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Lake Lindeman",
+                    "text": "Nordöstlich des Chilkoot Passes und südwestlich des Bennett Lake."
+                },
+                {
+                    "heading": "Chilkoot Pass",
+                    "text": "Auf dem Grenzkamm südwestlich des Lake Lindeman."
+                }
+            ],
+            "cycle": 3,
+            "mapImage": "verlauf-pass",
+            "zoom": 10,
+            "origin": [
+                32040,
+                76197
+            ],
+            "scale": 1,
+            "scaleWidth": 130,
+            "distance": "10 km",
+            "worldLabels": [
+                {
+                    "name": "Skagway",
+                    "kind": "track",
+                    "x": 500,
+                    "y": 712
+                },
+                {
+                    "name": "White Pass",
+                    "kind": "track",
+                    "x": 627,
+                    "y": 471
+                }
+            ]
+        },
+        "gate": {
+            "group": "Nordpass",
+            "name": "Z12 · Pass",
+            "title": "Die Passhöhe",
+            "category": "Relief",
+            "year": "2518",
+            "description": "Der Übergang ist eine Annäherung an das Gelände. Die Goldlinie verläuft hier über Land. Das Gelände allein belegt weder eine Fahrt unter Segel noch den genauen Weg über den Kamm.",
+            "note": "Die gestrichelte Linie zeigt den angenommenen Übergang vom Fjord ins Seengebiet. Jenseits der Grenze verdeckt der Nebel das Land.",
+            "url": "https://de.maddraxikon.com/index.php?title=Yukon_River&oldid=125198",
+            "next": "lin",
+            "points": [
+                {
+                    "site": "grenzkamm",
+                    "x": 579,
+                    "y": 400,
+                    "width": 144,
+                    "direction": "Auf dem Grenzkamm südwestlich des Lake Lindeman.",
+                    "marker": true,
+                    "labelX": 409,
+                    "labelY": 400,
+                    "next": "pass"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Chilkoot Pass",
+                    "text": "Auf dem Grenzkamm südwestlich des Lake Lindeman."
+                }
+            ],
+            "cycle": 3,
+            "mapImage": "verlauf-gate",
+            "zoom": 12,
+            "origin": [
+                129803,
+                305869
+            ],
+            "scale": 1,
+            "scaleWidth": 104,
+            "distance": "2 km"
+        },
+        "lin": {
+            "group": "Nordpass",
+            "name": "Z12 · See",
+            "title": "Lake Lindeman",
+            "category": "Quellgebiet",
+            "year": "2518",
+            "description": "Hinter dem Pass führt das Tal an den langgestreckten See. Im Roman beginnt der Yukon kurz dahinter. Der geschätzte Kurs folgt der Seenkette zum Bennett Lake.",
+            "note": "Die gestrichelte Linie zeigt den angenommenen Übergang vom Fjord ins Seengebiet. Jenseits der Grenze verdeckt der Nebel das Land.",
+            "url": "https://de.maddraxikon.com/index.php?title=Yukon_River&oldid=125198",
+            "next": "linn",
+            "points": [
+                {
+                    "site": "seepunkt",
+                    "x": 603,
+                    "y": 430,
+                    "width": 144,
+                    "direction": "Nordöstlich des Chilkoot Passes und südwestlich des Bennett Lake.",
+                    "marker": true,
+                    "labelX": 629,
+                    "labelY": 430,
+                    "next": "linn"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Lake Lindeman",
+                    "text": "Nordöstlich des Chilkoot Passes und südwestlich des Bennett Lake."
+                }
+            ],
+            "cycle": 3,
+            "mapImage": "verlauf-lin",
+            "zoom": 12,
+            "origin": [
+                130202,
+                305314
+            ],
+            "scale": 1,
+            "scaleWidth": 104,
+            "distance": "2 km"
+        },
+        "linn": {
+            "group": "Nordpass",
+            "name": "Zum Yukon",
+            "title": "Aus der Provinz hinaus",
+            "category": "Kanda",
+            "year": "2518",
+            "description": "Über den Bennett Lake führt der Weg in Richtung Whitehorse. Camp Bismarck und die Citysphere 01 liegen im Yukon-Territorium und bleiben außerhalb der Provinz.",
+            "note": "Die gestrichelte Linie zeigt den angenommenen Übergang vom Fjord ins Seengebiet. Jenseits der Grenze verdeckt der Nebel das Land.",
+            "url": "https://de.maddraxikon.com/index.php?title=Camp_Bismarck&oldid=125211",
+            "next": "prsee",
+            "points": [
+                {
+                    "site": "seepunkt",
+                    "x": 572,
+                    "y": 394,
+                    "width": 144,
+                    "direction": "Nordöstlich des Chilkoot Passes und südwestlich des Bennett Lake.",
+                    "marker": true,
+                    "labelX": 598,
+                    "labelY": 394,
+                    "next": "lin"
+                },
+                {
+                    "site": "bennett",
+                    "x": 604,
+                    "y": 348,
+                    "width": 135,
+                    "direction": "Nördlich des Lake Lindeman an der Grenze zum Yukon-Territorium.",
+                    "marker": true,
+                    "labelX": 537,
+                    "labelY": 311,
+                    "next": "nordkurs"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Lake Lindeman",
+                    "text": "Nordöstlich des Chilkoot Passes und südwestlich des Bennett Lake."
+                },
+                {
+                    "heading": "Bennett Lake",
+                    "text": "Nördlich des Lake Lindeman an der Grenze zum Yukon-Territorium."
+                }
+            ],
+            "cycle": 3,
+            "mapImage": "verlauf-linn",
+            "zoom": 9,
+            "origin": [
+                15779,
+                37824
+            ],
+            "scale": 1,
+            "scaleWidth": 130,
+            "distance": "20 km",
+            "worldLabels": [
+                {
+                    "name": "Skagway",
+                    "kind": "track",
+                    "x": 491,
+                    "y": 630
+                }
+            ]
+        },
+        "passheute": {
+            "group": "Nordpass",
+            "name": "Pass 2556",
+            "title": "Der Grenzkamm",
+            "category": "Hochgebirge",
+            "year": "2556",
+            "description": "Die Eisfelder an der Grenze zu Alaska reichen bis in die Passmulde. Mit der Nebelprobe kannst du prüfen, wie die Provinz am Kamm endet. Die historische Ansicht zeigt den geschätzten Übergang im Juli 2518.",
+            "note": "",
+            "url": "https://de.maddraxikon.com/index.php?title=British_Columbia&oldid=125175",
+            "next": "linheute",
+            "points": [],
+            "more": [
+                {
+                    "heading": "Gelände",
+                    "text": "Das Relief folgt dem Höhenmodell von Mapzen. Die Karte von 2556 berücksichtigt acht Meter Meeresspiegelanstieg. Die Schnee- und Eisverteilung ist geschätzt."
+                }
+            ],
+            "mapImage": "karte-passheute",
+            "zoom": 12,
+            "origin": [
+                129803,
+                305869
+            ],
+            "scale": 1,
+            "scaleWidth": 104,
+            "distance": "2 km"
+        },
+        "linheute": {
+            "group": "Nordpass",
+            "name": "See 2556",
+            "title": "Lake Lindeman",
+            "category": "Quellgebiet",
+            "year": "2556",
+            "description": "Der See füllt das schmale Tal nordöstlich des Grenzkamms. Im Norden schließt sich der Bennett Lake an. Die Verteilung der Schollen im Sommer 2556 ist eine Annäherung.",
+            "note": "",
+            "url": "https://de.maddraxikon.com/index.php?title=Yukon_River&oldid=125198",
+            "next": "passheute",
+            "points": [],
+            "more": [
+                {
+                    "heading": "Gelände",
+                    "text": "Das Relief folgt dem Höhenmodell von Mapzen. Die Karte von 2556 berücksichtigt acht Meter Meeresspiegelanstieg. Die Schnee- und Eisverteilung ist geschätzt."
+                }
+            ],
+            "mapImage": "karte-linheute",
+            "zoom": 12,
+            "origin": [
+                130202,
+                305314
+            ],
+            "scale": 1,
+            "scaleWidth": 104,
+            "distance": "2 km",
+            "labels": [
+                {
+                    "name": "Lake Lindeman",
+                    "kind": "island",
+                    "x": 603,
+                    "y": 430
+                }
+            ]
+        },
+        "zugang": {
+            "group": "Prüfblätter",
+            "name": "Zugang",
+            "title": "20 Baxx für die Provinz",
+            "category": "Prüfblatt",
+            "year": "2556",
+            "description": "Britisch-Kolumbien kostet regulär 20 Baxx. Dazu gehören die Provinz, Vancouver Island und die vorgelagerten Schären. Die Pazifa-See bleibt frei. Die Expeditionsansichten erfordern zusätzlich Zyklus 3.",
+            "note": "",
+            "url": "https://de.maddraxikon.com/index.php?title=British_Columbia&oldid=125175",
+            "next": "land",
+            "points": [
+                {
+                    "site": "felsen",
+                    "x": 345,
+                    "y": 508,
+                    "width": 125,
+                    "direction": "Östlich der Königin-Charlotte-Inseln im Eis der Pazifa-See.",
+                    "marker": true,
+                    "labelX": 371,
+                    "labelY": 508,
+                    "next": "felsen"
+                },
+                {
+                    "site": "plan",
+                    "x": 730,
+                    "y": 762,
+                    "width": 97,
+                    "direction": "Im Südwesten des Festlands an der Bucht, südlich des Merril Building.",
+                    "marker": true,
+                    "labelX": 682,
+                    "labelY": 725,
+                    "next": "stadt"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Felseninsel",
+                    "text": "Östlich der Königin-Charlotte-Inseln im Eis der Pazifa-See."
+                },
+                {
+                    "heading": "Wenkuuwa",
+                    "text": "Im Südwesten des Festlands an der Bucht, südlich des Merril Building."
+                }
+            ],
+            "mapImage": "karte-weit",
+            "zoom": 6,
+            "origin": [
+                1859,
+                4847
+            ],
+            "scale": 1,
+            "scaleWidth": 139,
+            "distance": "200 km",
+            "labels": [
+                {
+                    "name": "BRITISH COLUMBIA",
+                    "kind": "state",
+                    "x": 602,
+                    "y": 444
+                },
+                {
+                    "name": "Pazifa-See",
+                    "kind": "water",
+                    "x": 259,
+                    "y": 633
+                }
+            ]
+        },
+        "eisalt": {
+            "group": "Prüfblätter",
+            "name": "Eis 2518",
+            "title": "Die Eisfahrt von 2518",
+            "category": "Prüfblatt",
+            "year": "2518",
+            "description": "Im Mai überqueren die drei mit dem Eissegler die zugefrorene Meerenge. Beim Umschalten bleibt der Ausschnitt unverändert. Damit lässt sich der Zustand der Wasserfläche vergleichen.",
+            "note": "Ein zweiter Ausschnitt zeigt denselben Sund im Jahr 2556.",
+            "url": "https://de.maddraxikon.com/index.php?title=Vancouver_Island&oldid=125177",
+            "next": "eisneu",
+            "points": [],
+            "more": [
+                {
+                    "heading": "Gelände",
+                    "text": "Das Relief folgt dem Höhenmodell von Mapzen. Die Karte von 2556 berücksichtigt acht Meter Meeresspiegelanstieg. Die Schnee- und Eisverteilung ist geschätzt."
+                }
+            ],
+            "mapImage": "karte-glatt",
+            "zoom": 9,
+            "origin": [
+                19900,
+                44418
+            ],
+            "scale": 1,
+            "scaleWidth": 100,
+            "distance": "20 km"
+        },
+        "eisneu": {
+            "group": "Prüfblätter",
+            "name": "Eis 2556",
+            "title": "Eisrückgang im Sund",
+            "category": "Prüfblatt",
+            "year": "2556",
+            "description": "Die Lage der Eiskante im Jahr 2556 ist unbekannt. Die Karte zeigt die Hochlagen vereist und die Stadt verschneit. Offene Rinnen durchziehen das Meereis.",
+            "note": "",
+            "url": "https://de.maddraxikon.com/index.php?title=British_Columbia&oldid=125175",
+            "next": "eisalt",
+            "points": [
+                {
+                    "site": "plan",
+                    "x": 811,
+                    "y": 450,
+                    "width": 97,
+                    "direction": "Im Südwesten des Festlands an der Bucht, südlich des Merril Building.",
+                    "marker": true,
+                    "labelX": 837,
+                    "labelY": 450,
+                    "next": "plan"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Wenkuuwa",
+                    "text": "Im Südwesten des Festlands an der Bucht, südlich des Merril Building."
+                }
+            ],
+            "mapImage": "karte-sund",
+            "zoom": 9,
+            "origin": [
+                19900,
+                44418
+            ],
+            "scale": 1,
+            "scaleWidth": 100,
+            "distance": "20 km",
+            "labels": [
+                {
+                    "name": "Vancouver Island",
+                    "kind": "island",
+                    "x": 214,
+                    "y": 425
+                }
+            ]
+        },
+        "prstadt": {
+            "group": "Prüfblätter",
+            "name": "Stadtorte",
+            "title": "Zwei feste Punkte",
+            "category": "Prüfblatt",
+            "year": "2556",
+            "description": "Stadt und Stadthaus folgen den Wiki-Koordinaten. Für die Bibloteek dient die heutige Zentralbibliothek als Anhaltspunkt. Der Zugang zur U-Bahn ist beim Stadthaus angenähert. Das Gefecht von 2517 bleibt ein Suchraum.",
+            "note": "",
+            "url": "https://de.maddraxikon.com/index.php?title=Vancouver&oldid=125176",
+            "next": "plan",
+            "points": [
+                {
+                    "site": "plan",
+                    "x": 599,
+                    "y": 474,
+                    "width": 97,
+                    "direction": "Im Südwesten des Festlands an der Bucht, südlich des Merril Building.",
+                    "marker": true,
+                    "labelX": 625,
+                    "labelY": 474,
+                    "next": "plan"
+                },
+                {
+                    "site": "turm",
+                    "x": 591,
+                    "y": 355,
+                    "width": 163,
+                    "direction": "Am Hafen nördlich des Stadtpunkts, oberhalb des Zugangs zur U-Bahn.",
+                    "marker": true,
+                    "labelX": 617,
+                    "labelY": 355,
+                    "next": "turm"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Wenkuuwa",
+                    "text": "Im Südwesten des Festlands an der Bucht, südlich des Merril Building."
+                },
+                {
+                    "heading": "Merril Building",
+                    "text": "Am Hafen nördlich des Stadtpunkts, oberhalb des Zugangs zur U-Bahn."
+                }
+            ],
+            "mapImage": "karte-stadt",
+            "zoom": 12,
+            "origin": [
+                165093,
+                358469
+            ],
+            "scale": 1,
+            "scaleWidth": 120,
+            "distance": "3 km"
+        },
+        "alt": {
+            "group": "Prüfblätter",
+            "name": "Alter Kurs",
+            "title": "Die bisherige Luftlinie",
+            "category": "Prüfblatt",
+            "year": "2518",
+            "description": "Die bisherige Verbindung schneidet Land und endet im Meer bei 52,5° N und 130,5° W. Der nächste Ausschnitt zeigt denselben Maßstab mit dem korrigierten Verlauf.",
+            "note": "Die rosa Linie zeigt die frühere Schätzung.",
+            "url": "https://de.maddraxikon.com/index.php?title=Das_R%C3%A4tsel_der_Insel&oldid=123016",
+            "next": "neu",
+            "points": [
+                {
+                    "site": "alter-fels",
+                    "x": 287,
+                    "y": 207,
+                    "width": 163,
+                    "direction": "Der frühere Zielpunkt liegt im Meer östlich des Felsens.",
+                    "marker": true,
+                    "labelX": 313,
+                    "labelY": 207,
+                    "next": "lage"
+                },
+                {
+                    "site": "plan",
+                    "x": 959,
+                    "y": 675,
+                    "width": 97,
+                    "direction": "Im Südwesten des Festlands an der Bucht, südlich des Merril Building.",
+                    "marker": true,
+                    "labelX": 836,
+                    "labelY": 675,
+                    "next": "plan"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Alter Zielpunkt",
+                    "text": "Der frühere Zielpunkt liegt im Meer östlich des Felsens."
+                },
+                {
+                    "heading": "Wenkuuwa",
+                    "text": "Im Südwesten des Festlands an der Bucht, südlich des Merril Building."
+                }
+            ],
+            "cycle": 3,
+            "mapImage": "verlauf-alt",
+            "zoom": 7,
+            "origin": [
+                4219,
+                10542
+            ],
+            "scale": 1,
+            "scaleWidth": 130,
+            "distance": "100 km",
+            "labels": [
+                {
+                    "name": "Vancouver Island",
+                    "kind": "island",
+                    "x": 670,
+                    "y": 548
+                }
+            ]
+        },
+        "neu": {
+            "group": "Prüfblätter",
+            "name": "Neuer Kurs",
+            "title": "Um die Inseln herum",
+            "category": "Prüfblatt",
+            "year": "2518",
+            "description": "Gold zeigt den Weg auf gefrorenem Wasser. Die gestrichelte Vergleichslinie markiert die frühere Luftlinie. Die nördliche Fortsetzung schließt am selben Ufer der ausgewählten Felseninsel an.",
+            "note": "Der goldene Eiskurs umgeht die Inseln. Rosa markiert die frühere Luftlinie.",
+            "url": "https://de.maddraxikon.com/index.php?title=British_Columbia&oldid=125175",
+            "next": "lage",
+            "points": [
+                {
+                    "site": "alter-fels",
+                    "x": 287,
+                    "y": 207,
+                    "width": 163,
+                    "direction": "Der frühere Zielpunkt liegt im Meer östlich des Felsens.",
+                    "marker": true,
+                    "labelX": 313,
+                    "labelY": 207,
+                    "next": "lage"
+                },
+                {
+                    "site": "felsen",
+                    "x": 189,
+                    "y": 168,
+                    "width": 144,
+                    "direction": "Östlich der Königin-Charlotte-Inseln im Eis der Pazifa-See.",
+                    "marker": true,
+                    "labelX": 117,
+                    "labelY": 131,
+                    "next": "landung",
+                    "label": "Insel · MX 63"
+                },
+                {
+                    "site": "plan",
+                    "x": 959,
+                    "y": 675,
+                    "width": 97,
+                    "direction": "Im Südwesten des Festlands an der Bucht, südlich des Merril Building.",
+                    "marker": true,
+                    "labelX": 836,
+                    "labelY": 675,
+                    "next": "plan"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Alter Zielpunkt",
+                    "text": "Der frühere Zielpunkt liegt im Meer östlich des Felsens."
+                },
+                {
+                    "heading": "Insel · MX 63",
+                    "text": "Östlich der Königin-Charlotte-Inseln im Eis der Pazifa-See."
+                },
+                {
+                    "heading": "Wenkuuwa",
+                    "text": "Im Südwesten des Festlands an der Bucht, südlich des Merril Building."
+                }
+            ],
+            "cycle": 3,
+            "mapImage": "verlauf-neu",
+            "zoom": 7,
+            "origin": [
+                4219,
+                10542
+            ],
+            "scale": 1,
+            "scaleWidth": 130,
+            "distance": "100 km",
+            "labels": [
+                {
+                    "name": "Vancouver Island",
+                    "kind": "island",
+                    "x": 670,
+                    "y": 548
+                }
+            ]
+        },
+        "prsee": {
+            "group": "Prüfblätter",
+            "name": "Lake Lindeman",
+            "title": "Rund 5 km nach Westen",
+            "category": "Prüfblatt",
+            "year": "2518",
+            "description": "Der frühere Schätzwert bei 59,8° N und 135° W liegt östlich des Lake Lindeman. Der Eiskurs führt über den See in Richtung Bennett Lake. Die Wahl des Chilkoot Passes bleibt eine Schätzung.",
+            "note": "Im Osten ist der frühere Zielpunkt markiert. Gold zeigt die rekonstruierte Passage durch den See.",
+            "url": "https://de.maddraxikon.com/index.php?title=Yukon_River&oldid=125198",
+            "next": "lin",
+            "points": [
+                {
+                    "site": "seepunkt",
+                    "x": 513,
+                    "y": 447,
+                    "width": 144,
+                    "direction": "Nordöstlich des Chilkoot Passes und südwestlich des Bennett Lake.",
+                    "marker": true,
+                    "labelX": 343,
+                    "labelY": 447,
+                    "next": "lin"
+                },
+                {
+                    "site": "alter-see",
+                    "x": 646,
+                    "y": 409,
+                    "width": 172,
+                    "direction": "Der frühere Zielpunkt liegt östlich des heute gewählten Ziels.",
+                    "marker": true,
+                    "labelX": 672,
+                    "labelY": 409,
+                    "next": "linn"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Lake Lindeman",
+                    "text": "Nordöstlich des Chilkoot Passes und südwestlich des Bennett Lake."
+                },
+                {
+                    "heading": "Bisheriger Punkt",
+                    "text": "Der frühere Zielpunkt liegt östlich des heute gewählten Ziels."
+                }
+            ],
+            "cycle": 3,
+            "mapImage": "verlauf-prsee",
+            "zoom": 11,
+            "origin": [
+                64890,
+                152425
+            ],
+            "scale": 1,
+            "scaleWidth": 130,
+            "distance": "5 km",
+            "labels": [
+                {
+                    "name": "≈ 5,3 km",
+                    "x": 559,
+                    "y": 346,
+                    "kind": "track"
+                }
+            ]
+        },
+        "zeit": {
+            "group": "Prüfblätter",
+            "name": "Zeitlinien",
+            "title": "Eine andere Zeitlinie",
+            "category": "Prüfblatt",
+            "year": "2556",
+            "description": "Die Explosion des Trilithiums um 2521 gehört zur Apokalypse-2012-Welt. Die Karte der Hauptzeitlinie zeigt daher keine Explosionszone. Auch das Grab aus der Kalter-Krieg-Welt bleibt außerhalb der Karte.",
+            "note": "",
+            "url": "https://de.maddraxikon.com/index.php?title=Vancouver&oldid=125176",
+            "next": "quellen",
+            "points": [
+                {
+                    "site": "plan",
+                    "x": 599,
+                    "y": 474,
+                    "width": 97,
+                    "direction": "Im Südwesten des Festlands an der Bucht, südlich des Merril Building.",
+                    "marker": true,
+                    "labelX": 625,
+                    "labelY": 474,
+                    "next": "plan"
+                },
+                {
+                    "site": "turm",
+                    "x": 591,
+                    "y": 355,
+                    "width": 163,
+                    "direction": "Am Hafen nördlich des Stadtpunkts, oberhalb des Zugangs zur U-Bahn.",
+                    "marker": true,
+                    "labelX": 617,
+                    "labelY": 355,
+                    "next": "turm"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Wenkuuwa",
+                    "text": "Im Südwesten des Festlands an der Bucht, südlich des Merril Building."
+                },
+                {
+                    "heading": "Merril Building",
+                    "text": "Am Hafen nördlich des Stadtpunkts, oberhalb des Zugangs zur U-Bahn."
+                }
+            ],
+            "mapImage": "karte-stadt",
+            "zoom": 12,
+            "origin": [
+                165093,
+                358469
+            ],
+            "scale": 1,
+            "scaleWidth": 120,
+            "distance": "3 km"
+        },
+        "quellen": {
+            "group": "Prüfblätter",
+            "name": "Quellen",
+            "title": "Quellen und Maßstab",
+            "category": "Prüfblatt",
+            "year": "2556",
+            "description": "Jedes Ortsblatt führt zur verwendeten Wiki-Fassung. Gelände und Gewässer basieren auf Mapzen Terrain und OpenFreeMap. Die Grenze folgt Natural Earth. Die Pläne sind schematisch und zeigen den jeweils angegebenen Zeitstand.",
+            "note": "",
+            "url": "https://de.maddraxikon.com/index.php?title=British_Columbia&oldid=125175",
+            "next": "land",
+            "points": [
+                {
+                    "site": "felsen",
+                    "x": 87,
+                    "y": 495,
+                    "width": 125,
+                    "direction": "Östlich der Königin-Charlotte-Inseln im Eis der Pazifa-See.",
+                    "marker": true,
+                    "labelX": 113,
+                    "labelY": 495,
+                    "next": "felsen"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Felseninsel",
+                    "text": "Östlich der Königin-Charlotte-Inseln im Eis der Pazifa-See."
+                }
+            ],
+            "mapImage": "karte-land",
+            "zoom": 7,
+            "origin": [
+                4321,
+                10215
+            ],
+            "scale": 1,
+            "scaleWidth": 137,
+            "distance": "100 km",
+            "labels": [
+                {
+                    "name": "BRITISH COLUMBIA",
+                    "kind": "state",
+                    "x": 646,
+                    "y": 335
+                },
+                {
+                    "name": "Pazifa-See",
+                    "kind": "water",
+                    "x": 203,
+                    "y": 664
+                }
+            ]
+        },
+        "nebel": {
+            "group": "Prüfblätter",
+            "name": "Inseln",
+            "title": "Zugang zum Inselraum",
+            "category": "Prüfblatt",
+            "year": "2556",
+            "description": "Vancouver Island und die kleinen Inseln im Sund sind Teil der Provinzansicht. Die Meerenge trennt sie vom Festland. Für das südlich gelegene Washington gibt es eine eigene Freischaltung.",
+            "note": "",
+            "url": "https://de.maddraxikon.com/index.php?title=Vancouver_Island&oldid=125177",
+            "next": "gulf",
+            "points": [
+                {
+                    "site": "plan",
+                    "x": 976,
+                    "y": 736,
+                    "width": 97,
+                    "direction": "Im Südwesten des Festlands an der Bucht, südlich des Merril Building.",
+                    "marker": true,
+                    "labelX": 853,
+                    "labelY": 736,
+                    "next": "plan"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Wenkuuwa",
+                    "text": "Im Südwesten des Festlands an der Bucht, südlich des Merril Building."
+                }
+            ],
+            "mapImage": "karte-insel",
+            "zoom": 8,
+            "origin": [
+                9380,
+                21698
+            ],
+            "scale": 1,
+            "scaleWidth": 128,
+            "distance": "50 km",
+            "labels": [
+                {
+                    "name": "Vancouver Island",
+                    "kind": "island",
+                    "x": 527,
+                    "y": 549
+                },
+                {
+                    "name": "Pazifa-See",
+                    "kind": "water",
+                    "x": 232,
+                    "y": 603
+                }
+            ]
+        }
+    },
+    "sites": {
+        "plan": {
+            "name": "Wenkuuwa",
+            "title": "Wenkuuwa",
+            "kind": "ruin",
+            "category": "Ruinenstadt",
+            "description": "Schnee bedeckt die Straßen des früheren Vancouver. Ein Weststurm treibt Matt, Aruula und Aiko im Mai 2518 über die zugefrorene Meerenge bis in die Stadt.",
+            "note": "Der Stadtplan verbindet die Hauptstraße mit der Station Harbour Ferry Dock, dem Merril Building und der Bibloteek. Die Lage der Station und der Bibliothek ist angenähert.",
+            "url": "https://de.maddraxikon.com/index.php?title=Vancouver&oldid=125176"
+        },
+        "turm": {
+            "name": "Merril Building",
+            "title": "Merril Building",
+            "kind": "facility",
+            "category": "Stadthaus",
+            "description": "Das Reich der Tausend bewohnt 2518 zehn oberirdische und zehn unterirdische Geschosse. Über dem Thronsaal ragen die beschädigten oberen Stockwerke auf.",
+            "note": "Der Schnitt zeigt die Verteilung der Räume und den Zugang zur U-Bahn. Die Station hat einen eigenen Plan.",
+            "url": "https://de.maddraxikon.com/index.php?title=Merril_Building&oldid=125178"
+        },
+        "felsen": {
+            "name": "Felseninsel",
+            "title": "Felseninsel",
+            "kind": "park",
+            "category": "Insel des Traumkraken",
+            "description": "Im Eis der Pazifa-See erreichen die Reisenden 2518 eine Insel mit einem einzigen Berg. Die grüne Landschaft und die Festung des Khans zerfallen, als das Trugbild endet.",
+            "note": "Die namenlose Insel ist vor der Küste Britisch-Kolumbiens angenähert. Der Schnitt zeigt die Höhle im Fels und der Rückblick die Scheinwelt.",
+            "url": "https://de.maddraxikon.com/index.php?title=Das_Rätsel_der_Insel&oldid=123016"
+        },
+        "ankunft": {
+            "name": "Hauptstraße",
+            "title": "Auf die Straße geweht",
+            "kind": "other",
+            "category": "Wenkuuwa",
+            "description": "Von Westen erreicht der Eissegler die Ruinen. Der Punkt steht für den Übergang vom Eis auf das alte Straßennetz. Welche Straße der Sturm die drei hinauftreibt, ist offen.",
+            "note": "Die Hauptstraße im Südwesten führt vom Eis in die Stadt. Nördlich davon liegen der Baanhof und das Stadthaus.",
+            "url": "https://de.maddraxikon.com/index.php?title=Im_Reich_der_Tausend&oldid=122948"
+        },
+        "amzugang": {
+            "name": "Baanhof",
+            "title": "Harbour Ferry Dock",
+            "kind": "other",
+            "category": "Wenkuuwa",
+            "description": "Die Treppe führt unter die Stadt. Hier trennen sich die Wege der Gefährten. Eine Schleuse verbindet die Station mit dem Stadthaus. Ihr Zeichen ist im Plan nach links herausgezogen.",
+            "note": "Der Treppenabgang ist westlich des Stadthauses markiert. Die gestrichelte Linie endet an der geschätzten Position südwestlich des Hauses.",
+            "url": "https://de.maddraxikon.com/index.php?title=Harbour_Ferry_Dock&oldid=125179"
+        },
+        "amturm": {
+            "name": "Merril Building",
+            "title": "Das Stadthaus",
+            "kind": "other",
+            "category": "Wenkuuwa",
+            "description": "Die Hauptpforte ist zugemauert. Der tatsächliche Zugang zum Sitz des Zaren liegt unter der Erde. Matt gelangt durch die Station in das Reich der Tausend.",
+            "note": "Nördlich der Bibliothek und östlich des Stationszeichens, nahe der Bucht.",
+            "url": "https://de.maddraxikon.com/index.php?title=Merril_Building&oldid=125178"
+        },
+        "ambuch": {
+            "name": "Bibloteek",
+            "title": "Die Stadtbibliothek",
+            "kind": "other",
+            "category": "Wenkuuwa",
+            "description": "In einem Haus mit großem Innenhof richten die Soldaten aus Camp Bismarck ihr Lager ein. Die heutige Zentralbibliothek dient als geografischer Bezugspunkt.",
+            "note": "Östlich der Hauptstraße und südlich des Stadthauses, um einen großen Innenhof.",
+            "url": "https://de.maddraxikon.com/index.php?title=Stadtbibliothek_von_Vancouver&oldid=125180"
+        },
+        "suchraum": {
+            "name": "Suchraum 2517",
+            "title": "Nördlich der Stadt",
+            "kind": "old",
+            "category": "Rückblick",
+            "description": "Späher des Reiches zerstören ein Kettenfahrzeug aus Camp Bismarck. Ein Jahr später findet Hartwigs Trupp das Wrack. Die Ansicht zeigt einen möglichen Suchraum nördlich der Stadt.",
+            "note": "",
+            "url": "https://de.maddraxikon.com/index.php?title=Vancouver&oldid=125176"
+        },
+        "thron": {
+            "name": "O-10 · Thronsaal",
+            "title": "Der Thronsaal",
+            "kind": "other",
+            "category": "Stadthaus",
+            "description": "Im zehnten bewohnten Obergeschoss empfängt Zar Fjodoor der Gütige seine Besucher. Darüber beginnt der beschädigte Teil des Hauses.",
+            "note": "Im zehnten Obergeschoss unter den beschädigten Stockwerken.",
+            "url": "https://de.maddraxikon.com/index.php?title=Reich_der_Tausend&oldid=122924"
+        },
+        "fenster": {
+            "name": "Vermauerte Fenster",
+            "title": "Eine verschlossene Front",
+            "kind": "other",
+            "category": "Stadthaus",
+            "description": "Fenster in den fünf untersten Etagen sind vermauert. Hinter den Fenstern darüber wohnen die Bürger. Stepaan erklärt Matt, weshalb das Gebäude einer Festung gleicht.",
+            "note": "Rechts an der Fassade, oberhalb des Museums.",
+            "url": "https://de.maddraxikon.com/index.php?title=Merril_Building&oldid=125178"
+        },
+        "halle": {
+            "name": "O-1 · Empfang",
+            "title": "Empfang und Werkstatt",
+            "kind": "other",
+            "category": "Stadthaus",
+            "description": "Über dem verschlossenen Portal stehen der Gebäudename und das Baujahr 2010. In der früheren Empfangshalle nennt eine Bronzetafel die Mieter. Hier bereiten Handwerker Möbel aus den Ruinen auf.",
+            "note": "Über dem Wachlokal und links neben dem Reichsmuseum.",
+            "url": "https://de.maddraxikon.com/index.php?title=Merril_Building&oldid=125178"
+        },
+        "museum": {
+            "name": "Reichsmuseum",
+            "title": "Reichsmuseum",
+            "kind": "other",
+            "category": "Stadthaus",
+            "description": "Zum Reichsmuseum gehört ein altes Schneemobil. Die räumliche Trennung von Museum, Werkstatt und Halle in diesem Geschoss ist schematisch.",
+            "note": "An der rechten Seite des Empfangsgeschosses.",
+            "url": "https://de.maddraxikon.com/index.php?title=Merril_Building&oldid=125178"
+        },
+        "wache": {
+            "name": "U-1 · Wachlokal",
+            "title": "Wache und Kasino",
+            "kind": "other",
+            "category": "Stadthaus",
+            "description": "Das Wachlokal der Späher und das Kasino liegen eine Ebene unter dem Eingang. Eine Schleuse mit zwei Eisentüren verbindet die Keller mit dem Bahnhof.",
+            "note": "Im ersten Untergeschoss unter dem Empfang.",
+            "url": "https://de.maddraxikon.com/index.php?title=Merril_Building&oldid=125178"
+        },
+        "garten": {
+            "name": "Hydroponik und Nahrung",
+            "title": "Nahrung unter der Erde",
+            "kind": "other",
+            "category": "Stadthaus",
+            "description": "In den Hydroponik-Gärten wächst Gemüse. In der Schnitzelklonerei entstehen Lebensmittel mit Geräten der früheren Mieter. Ihre genaue Etage innerhalb der zehn Untergeschosse ist unbekannt.",
+            "note": "Unterhalb des Wachlokals und über den technischen Anlagen.",
+            "url": "https://de.maddraxikon.com/index.php?title=Merril_Building&oldid=125178"
+        },
+        "strom": {
+            "name": "Versorgungstechnik",
+            "title": "Luft, Wärme und Licht",
+            "kind": "other",
+            "category": "Stadthaus",
+            "description": "Wiederverwertung und Lufterzeugung sichern den Betrieb. Trilithium liefert Energie und Wärme. Nach ihrer Aufnahme reparieren die Ingenieure des Camps unter anderem Lüftung und Aufzug.",
+            "note": "Im unteren Teil des Gebäudes, rechts von der Schleuse.",
+            "url": "https://de.maddraxikon.com/index.php?title=Merril_Building&oldid=125178"
+        },
+        "schleuse": {
+            "name": "Schleuse zur U-Bahn",
+            "title": "Zwei Türen aus Eisen",
+            "kind": "other",
+            "category": "Stadthaus",
+            "description": "Hinter der Doppeltür erreichen die Bewohner die U-Bahn. Als Hartwig später den Zaren aus dem Haus ausschließt, bleibt dieser auf der Seite des Bahnhofs zurück.",
+            "note": "Unten links an der Verbindung von der U-Bahn zum Stadthaus.",
+            "url": "https://de.maddraxikon.com/index.php?title=Harbour_Ferry_Dock&oldid=125179"
+        },
+        "treppe": {
+            "name": "Zugangstreppe",
+            "title": "Von der Oberfläche",
+            "kind": "other",
+            "category": "Baanhof",
+            "description": "Eine Messingtafel weist den Zugang als Subway-Section 001 aus. Vor der Treppe liegen Knochen. Im Mai 2518 greift hier ein verletzter Izeekepir die drei Reisenden an.",
+            "note": "Oben links führt eine Treppe von der Straße zur Station.",
+            "url": "https://de.maddraxikon.com/index.php?title=Harbour_Ferry_Dock&oldid=125179"
+        },
+        "gleis": {
+            "name": "Bahnsteig",
+            "title": "Vier rostige Schienen",
+            "kind": "other",
+            "category": "Baanhof",
+            "description": "Auf dem Bahnsteig überwältigen Soldaten aus Camp Bismarck Aruula und Aiko. Matt kann sich zunächst absetzen. Vier rostige Schienen führen durch den Bahnhof.",
+            "note": "In der Mitte zwischen dem Prellbock links und den Eisentüren rechts.",
+            "url": "https://de.maddraxikon.com/index.php?title=Harbour_Ferry_Dock&oldid=125179"
+        },
+        "stopp": {
+            "name": "Prellbock",
+            "title": "Nach hundert Metern",
+            "kind": "other",
+            "category": "Baanhof",
+            "description": "In einer Richtung enden die Schienen nach etwa hundert Metern an einem Prellbock. Die Ansicht verkürzt diese Strecke zugunsten des gesamten Bahnhofs.",
+            "note": "Links am Ende der Gleise, unterhalb der Zugangstreppe.",
+            "url": "https://de.maddraxikon.com/index.php?title=Harbour_Ferry_Dock&oldid=125179"
+        },
+        "grube": {
+            "name": "Grube",
+            "title": "Zwei Meter tief",
+            "kind": "other",
+            "category": "Baanhof",
+            "description": "Matt stürzt in die Grube und stellt sich tot. Als die Soldaten weg sind, nehmen ihn Nikolaai und seine Späher gefangen. Auch junge Späher sind hier schon hineingefallen.",
+            "note": "Unter den Schienen, links des Bahnsteigs.",
+            "url": "https://de.maddraxikon.com/index.php?title=Harbour_Ferry_Dock&oldid=125179"
+        },
+        "portal": {
+            "name": "Eisentüren",
+            "title": "Ins Stadthaus",
+            "kind": "other",
+            "category": "Baanhof",
+            "description": "Zwei aufeinanderfolgende Eisentüren trennen Station und Keller. Der oberirdische Haupteingang des Merril Building bleibt vermauert.",
+            "note": "Rechts oberhalb des Bahnsteigs liegt der Zugang zum Stadthaus.",
+            "url": "https://de.maddraxikon.com/index.php?title=Harbour_Ferry_Dock&oldid=125179"
+        },
+        "tunnel": {
+            "name": "Verbindungstunnel",
+            "title": "Noch eine Station",
+            "kind": "other",
+            "category": "Baanhof",
+            "description": "Auf der anderen Seite der Gleise führt ein dunkler Tunnel zu einer weiteren Station. Stepaan hat ihn mit Rekruten erkundet. Nikolaai war dabei.",
+            "note": "Hinter den Eisentüren führt der Tunnel nach rechts weiter.",
+            "url": "https://de.maddraxikon.com/index.php?title=Harbour_Ferry_Dock&oldid=125179"
+        },
+        "geroell": {
+            "name": "Zweite Station",
+            "title": "Der verschüttete Weg",
+            "kind": "other",
+            "category": "Baanhof",
+            "description": "Kurz hinter der zweiten Station endet der erkundbare Tunnel an einer Geröllhalde. Seine Richtung und Länge sind im Schnitt schematisch dargestellt.",
+            "note": "Rechts am Ende des Tunnels blockiert Geröll den Durchgang.",
+            "url": "https://de.maddraxikon.com/index.php?title=Harbour_Ferry_Dock&oldid=125179"
+        },
+        "bogen": {
+            "name": "Torbogen",
+            "title": "Von der Straße zum Hof",
+            "kind": "other",
+            "category": "Bibloteek",
+            "description": "Eine Mauer schirmt den Innenhof von der Straße ab. Durch den Torbogen gelangen die Soldaten mit ihren drei Kettenfahrzeugen hinein.",
+            "note": "Unten im Plan führt der Weg von der Straße in den Innenhof.",
+            "url": "https://de.maddraxikon.com/index.php?title=Stadtbibliothek_von_Vancouver&oldid=125180"
+        },
+        "hof": {
+            "name": "Drei Kettenfahrzeuge",
+            "title": "Drei Kettenfahrzeuge",
+            "kind": "other",
+            "category": "Bibloteek",
+            "description": "Nikolaai entdeckt die Fahrzeuge und meldet sie Iwaan. Später schleicht Matt auf den Hof und durchsucht in einem der Fahrzeuge die Datenbank.",
+            "note": "Im Hof zwischen Torbogen und Eingang.",
+            "url": "https://de.maddraxikon.com/index.php?title=Stadtbibliothek_von_Vancouver&oldid=125180"
+        },
+        "eingang": {
+            "name": "Eingang",
+            "title": "Public Library",
+            "kind": "other",
+            "category": "Bibloteek",
+            "description": "Der Name der Bibliothek ist über dem Zugang in Stein gehauen. Die Soldaten verschließen Fenster und Eingang mit Folie, um die Wärme im Inneren zu halten.",
+            "note": "An der dem Torbogen gegenüberliegenden Seite des Hofes.",
+            "url": "https://de.maddraxikon.com/index.php?title=Stadtbibliothek_von_Vancouver&oldid=125180"
+        },
+        "flur": {
+            "name": "Korridor",
+            "title": "Der lange Gang",
+            "kind": "other",
+            "category": "Bibloteek",
+            "description": "Vom Korridor gehen die Büros und der Lesesaal ab. Türen und Täfelungen wurden lange zuvor als Brennmaterial verbraucht.",
+            "note": "Vom Eingang aus links, unterhalb der Büros.",
+            "url": "https://de.maddraxikon.com/index.php?title=Stadtbibliothek_von_Vancouver&oldid=125180"
+        },
+        "bueros": {
+            "name": "Drei Büros",
+            "title": "Ein Lager im Gebäude",
+            "kind": "other",
+            "category": "Bibloteek",
+            "description": "In drei Büros hängen Hängematten. Heizöfen wärmen den Trupp. Hartwig lässt Aruula entkommen, damit sie ihn zum Reich der Tausend führt.",
+            "note": "Oben links, am Ende des Korridors.",
+            "url": "https://de.maddraxikon.com/index.php?title=Stadtbibliothek_von_Vancouver&oldid=125180"
+        },
+        "lesesaal": {
+            "name": "Lesesaal",
+            "title": "Ein Saal ohne Bücher",
+            "kind": "other",
+            "category": "Bibloteek",
+            "description": "Viktoor ordnete an, die Bibliotheksbestände zu verheizen. Von den Regalen ist ebenso wenig geblieben wie von den Büchern.",
+            "note": "Im oberen rechten Gebäudeflügel gegenüber den Büros.",
+            "url": "https://de.maddraxikon.com/index.php?title=Stadtbibliothek_von_Vancouver&oldid=125180"
+        },
+        "flucht": {
+            "name": "Fluchtfenster",
+            "title": "Durch das Fenster",
+            "kind": "other",
+            "category": "Bibloteek",
+            "description": "Matt wird bei seiner Suche gefasst. Zusammen mit Aiko entkommt er durch ein Fenster. Welches Fenster sie benutzten, ist im Plan angenähert.",
+            "note": "An der rechten Außenwand unterhalb des Lesesaals.",
+            "url": "https://de.maddraxikon.com/index.php?title=Stadtbibliothek_von_Vancouver&oldid=125180"
+        },
+        "baum": {
+            "name": "Der erste Baum",
+            "title": "Das erste Leuchten",
+            "kind": "other",
+            "category": "Felseninsel",
+            "description": "Ein blühender Baum und grünes Licht locken Kanghai Khan in die Höhle. Als Einziger seines Zuges durch das Eis erreicht er die Insel. Seine Gedanken nähren den Traumkraken.",
+            "note": "Am oberen Hang rechts vom Gipfel.",
+            "url": "https://de.maddraxikon.com/index.php?title=Kanghai_Khan&oldid=123000",
+            "year": "um 2218"
+        },
+        "hoehle": {
+            "name": "Zugang zur Höhle",
+            "title": "Kanghai Khans Höhle",
+            "kind": "other",
+            "category": "Felseninsel",
+            "description": "Tief im Fels gibt der Traumkrake dem Khan eine Heimat aus seinen Erinnerungen. Der genaue Höhlenverlauf und die Tiefe der Kammer sind im Schnitt frei angeordnet.",
+            "note": "In der linken Flanke des Berges, oberhalb der Höhle.",
+            "url": "https://de.maddraxikon.com/index.php?title=Kanghai_Khan&oldid=123000"
+        },
+        "stasis": {
+            "name": "Traumkrake in Stasis",
+            "title": "Was im Fels bleibt",
+            "kind": "other",
+            "category": "Felseninsel",
+            "description": "Die Masse sammelt sich erneut im Fels. Der Traumkrake verfällt in Stasis. Oben beginnt ein neuer Baum zu wachsen. Ein späterer Zustand des Baumes ist nicht überliefert.",
+            "note": "In der tiefen Kammer unterhalb des Zugangs.",
+            "url": "https://de.maddraxikon.com/index.php?title=Traumkrake&oldid=123005"
+        },
+        "trug": {
+            "name": "Das Trugbild von 2518",
+            "title": "Die grüne Insel",
+            "kind": "other",
+            "category": "Felseninsel",
+            "description": "Mitten im Eis sehen Matt, Aruula und Aiko Grün, blühende Bäume und eine prachtvolle Festung. Die Reisenden verlassen ihren Eissegler und steigen auf den Berg.",
+            "note": "Oben links am Berg, über dem Eingang zur Höhle.",
+            "url": "https://de.maddraxikon.com/index.php?title=Das_R%C3%A4tsel_der_Insel&oldid=123016"
+        },
+        "ankunft-fels": {
+            "name": "Ankunft am Felsen",
+            "title": "Die grüne Insel",
+            "kind": "other",
+            "category": "Scheinwelt",
+            "description": "Mitten im Eis sehen Matt, Aruula und Aiko Grün, blühende Bäume und eine prachtvolle Festung. Die Reisenden verlassen ihren Eissegler und steigen auf den Berg.",
+            "note": "Am linken Ufer unterhalb des grünen Hangs.",
+            "url": "https://de.maddraxikon.com/index.php?title=Das_R%C3%A4tsel_der_Insel&oldid=123016"
+        },
+        "festung": {
+            "name": "Festung des Khans",
+            "title": "Eine Burg aus Gedanken",
+            "kind": "other",
+            "category": "Scheinwelt",
+            "description": "Die Festung besteht nur im Trugbild. Der Traumkrake will den geschwächten Khan durch Matt ersetzen. Als Aiko den Khan tötet, zerfällt die Scheinwelt.",
+            "note": "Auf dem Gipfel über der Höhle des Traumkraken.",
+            "url": "https://de.maddraxikon.com/index.php?title=Traumkrake&oldid=123005"
+        },
+        "im-fels": {
+            "name": "Im Fels",
+            "title": "Was im Fels bleibt",
+            "kind": "other",
+            "category": "Traumkrake",
+            "description": "Die Masse sammelt sich erneut im Fels. Der Traumkrake verfällt in Stasis. Oben beginnt ein neuer Baum zu wachsen. Ein späterer Zustand des Baumes ist nicht überliefert.",
+            "note": "Unter der Festung im Inneren des Berges.",
+            "url": "https://de.maddraxikon.com/index.php?title=Traumkrake&oldid=123005"
+        },
+        "schatzpunkt": {
+            "name": "Bisheriger Punkt",
+            "title": "78 km vom Planpunkt",
+            "kind": "old",
+            "category": "Prüfblatt",
+            "description": "Der alte Punkt liegt im Wasser. Der gewählte Fels bei 52,7593° N und 131,5769° W besitzt einen markanten Gipfel. Mit rund 78 km Abstand bleibt er innerhalb der Toleranz von 100 km. Die Zuordnung ist geschätzt.",
+            "note": "Der frühere Zielpunkt lag im Meer.",
+            "url": "https://de.maddraxikon.com/index.php?title=British_Columbia&oldid=125175"
+        },
+        "seepunkt": {
+            "name": "Lake Lindeman",
+            "title": "Lake Lindeman",
+            "kind": "park",
+            "category": "Mx 64–65",
+            "description": "Hinter dem Pass führt das Tal an den langgestreckten See. Im Roman beginnt der Yukon kurz dahinter. Der geschätzte Kurs folgt der Seenkette zum Bennett Lake.",
+            "note": "",
+            "url": "https://de.maddraxikon.com/index.php?title=Yukon_River&oldid=125198",
+            "cycle": 3
+        },
+        "grenzkamm": {
+            "name": "Chilkoot Pass",
+            "title": "Die Passhöhe",
+            "kind": "old",
+            "category": "Mx 65",
+            "description": "Der Übergang ist eine Annäherung an das Gelände. Die Goldlinie verläuft hier über Land. Das Gelände allein belegt weder eine Fahrt unter Segel noch den genauen Weg über den Kamm.",
+            "note": "",
+            "url": "https://de.maddraxikon.com/index.php?title=Yukon_River&oldid=125198",
+            "cycle": 3
+        },
+        "bennett": {
+            "name": "Bennett Lake",
+            "title": "Aus der Provinz hinaus",
+            "kind": "old",
+            "category": "Kanda",
+            "description": "Über den Bennett Lake führt der Weg in Richtung Whitehorse. Camp Bismarck und die Citysphere 01 liegen im Yukon-Territorium und bleiben außerhalb der Provinz.",
+            "note": "",
+            "url": "https://de.maddraxikon.com/index.php?title=Camp_Bismarck&oldid=125211",
+            "cycle": 3
+        },
+        "alter-fels": {
+            "name": "Alter Zielpunkt",
+            "title": "Die bisherige Luftlinie",
+            "kind": "old",
+            "category": "Prüfblatt",
+            "description": "Die bisherige Verbindung schneidet Land und endet im Meer bei 52,5° N und 130,5° W. Der nächste Ausschnitt zeigt denselben Maßstab mit dem korrigierten Verlauf.",
+            "note": "",
+            "url": "https://de.maddraxikon.com/index.php?title=Das_R%C3%A4tsel_der_Insel&oldid=123016",
+            "cycle": 3
+        },
+        "alter-see": {
+            "name": "Bisheriger Punkt",
+            "title": "Rund 5 km nach Westen",
+            "kind": "old",
+            "category": "Prüfblatt",
+            "description": "Der frühere Schätzwert bei 59,8° N und 135° W liegt östlich des Lake Lindeman. Der Eiskurs führt über den See in Richtung Bennett Lake. Die Wahl des Chilkoot Passes bleibt eine Schätzung.",
+            "note": "",
+            "url": "https://de.maddraxikon.com/index.php?title=Yukon_River&oldid=125198",
+            "cycle": 3
+        }
+    }
+}
