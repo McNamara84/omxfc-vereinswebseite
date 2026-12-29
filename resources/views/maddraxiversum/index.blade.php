@@ -160,6 +160,9 @@
             @if ($britischKolumbien)
                 @include('maddraxiversum.city-plan', ['plan' => $britischKolumbien, 'atlas' => 'britisch-kolumbien', 'name' => 'Britisch-Kolumbien', 'title' => 'Schauplätze von Britisch-Kolumbien'])
             @endif
+            @if ($yukon)
+                @include('maddraxiversum.city-plan', ['plan' => $yukon, 'atlas' => 'yukon', 'name' => 'Yukon-Territorium', 'title' => 'Schauplätze im Yukon-Territorium'])
+            @endif
             @include('maddraxiversum.feedback')
             @if ($offers || $cycleOffers || $searchOffer)
                 @include('maddraxiversum.countries')

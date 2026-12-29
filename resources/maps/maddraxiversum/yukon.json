@@ -1,0 +1,4367 @@
+{
+    "name": "Yukon-Territorium",
+    "sections": {
+        "gebiet": {
+            "group": "Karte",
+            "name": "Z5 · Gebiet",
+            "title": "Yukon-Territorium",
+            "category": "Territorium",
+            "year": "2556",
+            "description": "Am Porcupine wechselt das Weiß des Yukon-Beckens zu brauner Tundra. Wähle eine Zoomstufe für den Weg nach Mayo oder öffne direkt die Ruinen von Whitehorse.",
+            "note": "",
+            "url": "https://de.maddraxikon.com/index.php?title=Yukon-Territorium&oldid=125207",
+            "next": "whitehorse",
+            "points": [
+                {
+                    "site": "whitehorse",
+                    "x": 594,
+                    "y": 620,
+                    "width": 124,
+                    "direction": "Am Westufer des Yukon im Süden des Territoriums.",
+                    "marker": true,
+                    "labelX": 619,
+                    "labelY": 620,
+                    "next": "whitehorse"
+                },
+                {
+                    "site": "citysphere",
+                    "x": 574,
+                    "y": 480,
+                    "width": 154,
+                    "direction": "Am Stewart, unmittelbar westlich des früheren Mayo.",
+                    "marker": true,
+                    "labelX": 599,
+                    "labelY": 480,
+                    "next": "mayo"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Whitehorse",
+                    "text": "Am Westufer des Yukon im Süden des Territoriums."
+                },
+                {
+                    "heading": "Citysphere 01",
+                    "text": "Am Stewart, unmittelbar westlich des früheren Mayo."
+                }
+            ],
+            "mapImage": "karte-gebiet",
+            "zoom": 5,
+            "origin": [
+                429,
+                1726
+            ],
+            "scale": 1,
+            "scaleWidth": 97,
+            "distance": "200 km"
+        },
+        "becken": {
+            "group": "Karte",
+            "name": "Z6 · Becken",
+            "title": "Das Yukon-Becken",
+            "category": "Eiswüste",
+            "year": "2556",
+            "description": "Die Wälder aus Matts Jugend sind verschwunden. Schnee, Fels und Eis bestimmen das ehemalige Waldland. Weiter nördlich fließt der Porcupine zwischen baumlosen Ufern.",
+            "note": "",
+            "url": "https://de.maddraxikon.com/index.php?title=Eisw%C3%BCste_(Meeraka)&oldid=123787",
+            "next": "sued",
+            "points": [
+                {
+                    "site": "citysphere",
+                    "x": 581,
+                    "y": 522,
+                    "width": 154,
+                    "direction": "Am Stewart, unmittelbar westlich des früheren Mayo.",
+                    "marker": true,
+                    "labelX": 606,
+                    "labelY": 522,
+                    "next": "mayo"
+                },
+                {
+                    "site": "dawson",
+                    "x": 420,
+                    "y": 473,
+                    "width": 82,
+                    "direction": "Am Yukon nördlich der Stewart-Mündung.",
+                    "marker": true,
+                    "labelX": 445,
+                    "labelY": 473,
+                    "next": "dawson"
+                },
+                {
+                    "site": "autofriedhof",
+                    "x": 401,
+                    "y": 84,
+                    "width": 144,
+                    "direction": "Am Südufer, etwa 1,6 Kilometer südwestlich von Old Crow.",
+                    "marker": true,
+                    "labelX": 232,
+                    "labelY": 84,
+                    "next": "wracks"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Citysphere 01",
+                    "text": "Am Stewart, unmittelbar westlich des früheren Mayo."
+                },
+                {
+                    "heading": "Dawson",
+                    "text": "Am Yukon nördlich der Stewart-Mündung."
+                },
+                {
+                    "heading": "Autofriedhof",
+                    "text": "Am Südufer, etwa 1,6 Kilometer südwestlich von Old Crow."
+                }
+            ],
+            "mapImage": "karte-becken",
+            "zoom": 6,
+            "origin": [
+                1426,
+                3890
+            ],
+            "scale": 1,
+            "scaleWidth": 96,
+            "distance": "100 km"
+        },
+        "sued": {
+            "group": "Karte",
+            "name": "Z7 · Süden",
+            "title": "Im Süden des Yukon",
+            "category": "Kanda",
+            "year": "2556",
+            "description": "Westlich der Berge liegt Whitehorse am Yukon. Östlich davon führt ein eigener Bunkermarker zu Camp Bismarck. Die Schätzung zum Standort findest du im Prüfblatt.",
+            "note": "",
+            "url": "https://de.maddraxikon.com/index.php?title=Whitehorse&oldid=125213",
+            "next": "camp",
+            "points": [
+                {
+                    "site": "whitehorse",
+                    "x": 633,
+                    "y": 597,
+                    "width": 124,
+                    "direction": "Am Westufer des Yukon im Süden des Territoriums.",
+                    "marker": true,
+                    "labelX": 658,
+                    "labelY": 597,
+                    "next": "whitehorse"
+                },
+                {
+                    "site": "camp",
+                    "x": 841,
+                    "y": 636,
+                    "width": 154,
+                    "direction": "Östlich von Whitehorse, an einem Hang im südlichen Bergland.",
+                    "marker": true,
+                    "labelX": 866,
+                    "labelY": 636,
+                    "next": "camp"
+                },
+                {
+                    "site": "carmacks",
+                    "x": 521,
+                    "y": 337,
+                    "width": 103,
+                    "direction": "Am Yukon nördlich von Whitehorse und südlich der Stewart-Mündung.",
+                    "marker": true,
+                    "labelX": 546,
+                    "labelY": 337,
+                    "next": "carmacks"
+                },
+                {
+                    "site": "fuerstenburg",
+                    "x": 427,
+                    "y": 196,
+                    "width": 134,
+                    "direction": "Auf einem Hügel rund 1,1 Kilometer nördlich des Dorfes.",
+                    "marker": true,
+                    "labelX": 452,
+                    "labelY": 196,
+                    "next": "dorf",
+                    "nextSite": "burg"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Whitehorse",
+                    "text": "Am Westufer des Yukon im Süden des Territoriums."
+                },
+                {
+                    "heading": "Camp Bismarck",
+                    "text": "Östlich von Whitehorse, an einem Hang im südlichen Bergland."
+                },
+                {
+                    "heading": "Carmacks",
+                    "text": "Am Yukon nördlich von Whitehorse und südlich der Stewart-Mündung."
+                },
+                {
+                    "heading": "Fürstenburg",
+                    "text": "Auf einem Hügel rund 1,1 Kilometer nördlich des Dorfes."
+                }
+            ],
+            "mapImage": "karte-sued",
+            "zoom": 7,
+            "origin": [
+                3458,
+                8786
+            ],
+            "scale": 1,
+            "scaleWidth": 86,
+            "distance": "50 km"
+        },
+        "fluesse": {
+            "group": "Karte",
+            "name": "Z8 · Flüsse",
+            "title": "Am Zusammenfluss",
+            "category": "Yukon",
+            "year": "2556",
+            "description": "Der Stewart mündet südlich von Dawson in den Yukon. Matt, Aruula und Aiko bogen hier im Juli 2518 ab und fuhren flussaufwärts zur Citysphere.",
+            "note": "",
+            "url": "https://de.maddraxikon.com/index.php?title=Yukon_River&oldid=125198",
+            "next": "muendung",
+            "points": [
+                {
+                    "site": "dawson",
+                    "x": 211,
+                    "y": 171,
+                    "width": 82,
+                    "direction": "Am Yukon nördlich der Stewart-Mündung.",
+                    "marker": true,
+                    "labelX": 236,
+                    "labelY": 171,
+                    "next": "dawson"
+                },
+                {
+                    "site": "muendung",
+                    "x": 211,
+                    "y": 481,
+                    "width": 175,
+                    "direction": "Am Yukon südlich von Dawson. Der Stewart kommt von Osten.",
+                    "marker": true,
+                    "labelX": 11,
+                    "labelY": 481,
+                    "next": "muendung"
+                },
+                {
+                    "site": "citysphere",
+                    "x": 853,
+                    "y": 364,
+                    "width": 154,
+                    "direction": "Am Stewart, unmittelbar westlich des früheren Mayo.",
+                    "marker": true,
+                    "labelX": 878,
+                    "labelY": 364,
+                    "next": "mayo"
+                },
+                {
+                    "site": "fuerstenburg",
+                    "x": 596,
+                    "y": 682,
+                    "width": 134,
+                    "direction": "Auf einem Hügel rund 1,1 Kilometer nördlich des Dorfes.",
+                    "marker": true,
+                    "labelX": 621,
+                    "labelY": 682,
+                    "next": "dorf",
+                    "nextSite": "burg"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Dawson",
+                    "text": "Am Yukon nördlich der Stewart-Mündung."
+                },
+                {
+                    "heading": "Stewart-Mündung",
+                    "text": "Am Yukon südlich von Dawson. Der Stewart kommt von Osten."
+                },
+                {
+                    "heading": "Citysphere 01",
+                    "text": "Am Stewart, unmittelbar westlich des früheren Mayo."
+                },
+                {
+                    "heading": "Fürstenburg",
+                    "text": "Auf einem Hügel rund 1,1 Kilometer nördlich des Dorfes."
+                }
+            ],
+            "mapImage": "karte-fluesse",
+            "zoom": 8,
+            "origin": [
+                7174,
+                17282
+            ],
+            "scale": 1,
+            "scaleWidth": 110,
+            "distance": "30 km"
+        },
+        "orte": {
+            "group": "Karte",
+            "name": "Z9 · Orte",
+            "title": "Mayo, Elsa und Keno",
+            "category": "Bergland",
+            "year": "2556",
+            "description": "Mayo lag neben der späteren Kuppelstadt. Keno und Elsa lagen weiter nordöstlich. Matt erinnerte sich an die Beeren, die er in dieser Gegend gesammelt hatte.",
+            "note": "",
+            "url": "https://de.maddraxikon.com/index.php?title=Mayo&oldid=124112",
+            "next": "elsa",
+            "points": [
+                {
+                    "site": "elsa",
+                    "x": 797,
+                    "y": 129,
+                    "width": 76,
+                    "direction": "Im Bergland nordöstlich von Mayo, westlich von Keno.",
+                    "marker": true,
+                    "labelX": 696,
+                    "labelY": 129,
+                    "next": "elsa"
+                },
+                {
+                    "site": "keno",
+                    "x": 862,
+                    "y": 135,
+                    "width": 76,
+                    "direction": "Östlich von Elsa und nordöstlich von Mayo.",
+                    "marker": true,
+                    "labelX": 887,
+                    "labelY": 135,
+                    "next": "keno"
+                },
+                {
+                    "site": "citysphere",
+                    "x": 644,
+                    "y": 397,
+                    "width": 154,
+                    "direction": "Am Stewart, unmittelbar westlich des früheren Mayo.",
+                    "marker": true,
+                    "labelX": 669,
+                    "labelY": 397,
+                    "next": "mayo"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Elsa",
+                    "text": "Im Bergland nordöstlich von Mayo, westlich von Keno."
+                },
+                {
+                    "heading": "Keno",
+                    "text": "Östlich von Elsa und nordöstlich von Mayo."
+                },
+                {
+                    "heading": "Citysphere 01",
+                    "text": "Am Stewart, unmittelbar westlich des früheren Mayo."
+                }
+            ],
+            "mapImage": "karte-orte",
+            "zoom": 9,
+            "origin": [
+                15411,
+                34896
+            ],
+            "scale": 1,
+            "scaleWidth": 147,
+            "distance": "20 km"
+        },
+        "stewart": {
+            "group": "Karte",
+            "name": "Z10 · Stewart",
+            "title": "Am Stewart River",
+            "category": "Stewart river",
+            "year": "2556",
+            "description": "Die Felseninsel ist vom Ufer nur wenige Meter entfernt. Erst der vergrößerte Ausschnitt zeigt, wie die Rast am Fluss und die Zuflucht in der Grotte zusammenhängen.",
+            "note": "",
+            "url": "https://de.maddraxikon.com/index.php?title=Stewart_River&oldid=125216",
+            "next": "insel",
+            "points": [
+                {
+                    "site": "citysphere",
+                    "x": 558,
+                    "y": 435,
+                    "width": 154,
+                    "direction": "Am Stewart, unmittelbar westlich des früheren Mayo.",
+                    "marker": true,
+                    "labelX": 583,
+                    "labelY": 435,
+                    "next": "mayo"
+                },
+                {
+                    "site": "grotte",
+                    "x": 459,
+                    "y": 519,
+                    "width": 82,
+                    "direction": "Am Hang rund zwei Kilometer östlich des Ufers.",
+                    "marker": true,
+                    "labelX": 484,
+                    "labelY": 519,
+                    "next": "grotte"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Citysphere 01",
+                    "text": "Am Stewart, unmittelbar westlich des früheren Mayo."
+                },
+                {
+                    "heading": "Grotte",
+                    "text": "Am Hang rund zwei Kilometer östlich des Ufers."
+                }
+            ],
+            "mapImage": "karte-stewart",
+            "zoom": 10,
+            "origin": [
+                31551,
+                70151
+            ],
+            "scale": 1,
+            "scaleWidth": 147,
+            "distance": "10 km"
+        },
+        "tal": {
+            "group": "Karte",
+            "name": "Z11 · Tal",
+            "title": "Im Tal von Mayo",
+            "category": "Ehemalige kuppelstadt",
+            "year": "2556",
+            "description": "Die Inspektorin Jodee Blackfeather wusste aus dem Unterricht, dass nahe der Schleuse einmal ein Dorf gestanden hatte. Heute führt ein gemeinsames Ortsblatt zu beiden Zeitebenen.",
+            "note": "",
+            "url": "https://de.maddraxikon.com/index.php?title=Mayo&oldid=124112",
+            "next": "mayo",
+            "points": [
+                {
+                    "site": "citysphere",
+                    "x": 576,
+                    "y": 406,
+                    "width": 154,
+                    "direction": "Am Stewart, unmittelbar westlich des früheren Mayo.",
+                    "marker": true,
+                    "labelX": 601,
+                    "labelY": 406,
+                    "next": "mayo"
+                },
+                {
+                    "site": "grotte",
+                    "x": 378,
+                    "y": 574,
+                    "width": 82,
+                    "direction": "Am Hang rund zwei Kilometer östlich des Ufers.",
+                    "marker": true,
+                    "labelX": 403,
+                    "labelY": 574,
+                    "next": "grotte"
+                },
+                {
+                    "site": "insel",
+                    "x": 474,
+                    "y": 425,
+                    "width": 134,
+                    "direction": "Im Stewart westlich der Citysphere, flussaufwärts von der Grotte.",
+                    "marker": true,
+                    "labelX": 315,
+                    "labelY": 425,
+                    "next": "insel"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Citysphere 01",
+                    "text": "Am Stewart, unmittelbar westlich des früheren Mayo."
+                },
+                {
+                    "heading": "Grotte",
+                    "text": "Am Hang rund zwei Kilometer östlich des Ufers."
+                },
+                {
+                    "heading": "Felseninsel",
+                    "text": "Im Stewart westlich der Citysphere, flussaufwärts von der Grotte."
+                }
+            ],
+            "mapImage": "karte-tal",
+            "zoom": 11,
+            "origin": [
+                63643,
+                140766
+            ],
+            "scale": 1,
+            "scaleWidth": 88,
+            "distance": "3 km"
+        },
+        "mayo": {
+            "group": "Karte",
+            "name": "Z12 · Mayo",
+            "title": "Citysphere 01",
+            "category": "Früherer ort",
+            "year": "2556",
+            "description": "Im Juli 2518 versank die Kuppelstadt in Lava. Am Stewart blieb ein rauchender See zurück. Für 2556 liegt hier schneebedecktes Lavagestein. Der Rückblick zeigt die Stadt vor dem Untergang.",
+            "note": "",
+            "url": "https://de.maddraxikon.com/index.php?title=Citysphere_01&oldid=125209",
+            "next": "kuppel",
+            "points": [
+                {
+                    "site": "citysphere",
+                    "x": 576,
+                    "y": 406,
+                    "width": 154,
+                    "direction": "Am Stewart, unmittelbar westlich des früheren Mayo.",
+                    "marker": true,
+                    "labelX": 601,
+                    "labelY": 406,
+                    "next": "kuppel"
+                },
+                {
+                    "site": "insel",
+                    "x": 372,
+                    "y": 444,
+                    "width": 134,
+                    "direction": "Im Stewart westlich der Citysphere, flussaufwärts von der Grotte.",
+                    "marker": true,
+                    "labelX": 213,
+                    "labelY": 444,
+                    "next": "insel"
+                },
+                {
+                    "site": "grotte",
+                    "x": 180,
+                    "y": 742,
+                    "width": 82,
+                    "direction": "Am Hang rund zwei Kilometer östlich des Ufers.",
+                    "marker": true,
+                    "labelX": 205,
+                    "labelY": 742,
+                    "next": "grotte"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Citysphere 01",
+                    "text": "Am Stewart, unmittelbar westlich des früheren Mayo."
+                },
+                {
+                    "heading": "Felseninsel",
+                    "text": "Im Stewart westlich der Citysphere, flussaufwärts von der Grotte."
+                },
+                {
+                    "heading": "Grotte",
+                    "text": "Am Hang rund zwei Kilometer östlich des Ufers."
+                }
+            ],
+            "mapImage": "karte-mayo",
+            "zoom": 12,
+            "origin": [
+                127862,
+                281938
+            ],
+            "scale": 1,
+            "scaleWidth": 118,
+            "distance": "2 km"
+        },
+        "whitehorse": {
+            "group": "Yukon",
+            "name": "Whitehorse",
+            "title": "Whitehorse",
+            "category": "Ruinenstadt",
+            "year": "2556",
+            "description": "Trümmer und verrostete Busse und Autos säumten 2518 die ehemalige Hauptstadt. Die Soldaten aus Camp Bismarck erzählten von einem Bunker. Sein Bestehen ist nur als Legende überliefert.",
+            "note": "",
+            "url": "https://de.maddraxikon.com/index.php?title=Whitehorse&oldid=125213",
+            "next": "carmacks",
+            "points": [
+                {
+                    "site": "whitehorse",
+                    "x": 576,
+                    "y": 406,
+                    "width": 124,
+                    "direction": "Am Westufer des Yukon im Süden des Territoriums.",
+                    "marker": true,
+                    "labelX": 601,
+                    "labelY": 406,
+                    "next": "carmacks"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Whitehorse",
+                    "text": "Am Westufer des Yukon im Süden des Territoriums."
+                }
+            ],
+            "mapImage": "karte-whitehorse",
+            "zoom": 12,
+            "origin": [
+                130330,
+                299853
+            ],
+            "scale": 1,
+            "scaleWidth": 107,
+            "distance": "2 km"
+        },
+        "eisfahrt": {
+            "group": "Yukon",
+            "name": "Juli 2518",
+            "title": "Vorbei an der Stadt",
+            "category": "Expedition",
+            "year": "2518",
+            "description": "Der Eissegler folgt dem Flussbett östlich des Stadtpunkts. Der neue Kurs führt an Whitehorse vorbei. Eine Landung zwischen den Wracks ist nicht überliefert.",
+            "note": "Gold zeigt den geschätzten Eiskurs von 2518. Der Kartennebel folgt den freigeschalteten Gebieten.",
+            "url": "https://de.maddraxikon.com/index.php?title=Whitehorse&oldid=125213",
+            "next": "carmacks",
+            "points": [
+                {
+                    "site": "whitehorse",
+                    "x": 576,
+                    "y": 406,
+                    "width": 124,
+                    "direction": "Am Westufer des Yukon im Süden des Territoriums.",
+                    "marker": true,
+                    "labelX": 601,
+                    "labelY": 406,
+                    "next": "whitehorse"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Whitehorse",
+                    "text": "Am Westufer des Yukon im Süden des Territoriums."
+                }
+            ],
+            "cycle": 3,
+            "mapImage": "weg-eisfahrt",
+            "zoom": 12,
+            "origin": [
+                130330,
+                299853
+            ],
+            "scale": 1,
+            "scaleWidth": 107,
+            "distance": "2 km"
+        },
+        "carmacks": {
+            "group": "Yukon",
+            "name": "Carmacks",
+            "title": "Carmacks",
+            "category": "Früherer ort",
+            "year": "2556",
+            "description": "Hier hielten früher Elchjäger und Reisende. Matt rechnete allenfalls mit Brettern, Balken und rostigen Fässern. Er bestätigte keine erhaltenen Gebäude.",
+            "note": "",
+            "url": "https://de.maddraxikon.com/index.php?title=Carmacks&oldid=125208",
+            "next": "muendung",
+            "points": [
+                {
+                    "site": "carmacks",
+                    "x": 576,
+                    "y": 406,
+                    "width": 103,
+                    "direction": "Am Yukon nördlich von Whitehorse und südlich der Stewart-Mündung.",
+                    "marker": true,
+                    "labelX": 601,
+                    "labelY": 406,
+                    "next": "muendung"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Carmacks",
+                    "text": "Am Yukon nördlich von Whitehorse und südlich der Stewart-Mündung."
+                }
+            ],
+            "mapImage": "karte-carmacks",
+            "zoom": 12,
+            "origin": [
+                126739,
+                291529
+            ],
+            "scale": 1,
+            "scaleWidth": 112,
+            "distance": "2 km"
+        },
+        "muendung": {
+            "group": "Yukon",
+            "name": "Stewart-Mündung",
+            "title": "Stewart-Mündung",
+            "category": "Flussmündung",
+            "year": "2556",
+            "description": "Südlich von Dawson fließt der Stewart aus dem Osten in den Yukon. Weiter flussaufwärts liegen die Felseninsel und der frühere Stadtort der Citysphere.",
+            "note": "",
+            "url": "https://de.maddraxikon.com/index.php?title=Stewart_River&oldid=125216",
+            "next": "insel",
+            "points": [
+                {
+                    "site": "muendung",
+                    "x": 576,
+                    "y": 406,
+                    "width": 175,
+                    "direction": "Am Yukon südlich von Dawson. Der Stewart kommt von Osten.",
+                    "marker": true,
+                    "labelX": 376,
+                    "labelY": 406,
+                    "next": "insel"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Stewart-Mündung",
+                    "text": "Am Yukon südlich von Dawson. Der Stewart kommt von Osten."
+                }
+            ],
+            "mapImage": "karte-muendung",
+            "zoom": 12,
+            "origin": [
+                117591,
+                283804
+            ],
+            "scale": 1,
+            "scaleWidth": 116,
+            "distance": "2 km"
+        },
+        "abzweig": {
+            "group": "Yukon",
+            "name": "Eissegler",
+            "title": "Der Abzweig",
+            "category": "Flussmündung",
+            "year": "2518",
+            "description": "Die Besatzung der N08 sah die Reisenden schon vor der Mündung. Von hier fuhr der Eissegler den Stewart hinauf. Der Central Tower stand unter der Kuppel bei Mayo.",
+            "note": "Gold zeigt den geschätzten Eiskurs von 2518. Der Kartennebel folgt den freigeschalteten Gebieten.",
+            "url": "https://de.maddraxikon.com/index.php?title=Stewart_River&oldid=125216",
+            "next": "insel",
+            "points": [
+                {
+                    "site": "muendung",
+                    "x": 576,
+                    "y": 406,
+                    "width": 175,
+                    "direction": "Am Yukon südlich von Dawson. Der Stewart kommt von Osten.",
+                    "marker": true,
+                    "labelX": 376,
+                    "labelY": 406,
+                    "next": "muendung"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Stewart-Mündung",
+                    "text": "Am Yukon südlich von Dawson. Der Stewart kommt von Osten."
+                }
+            ],
+            "cycle": 3,
+            "mapImage": "weg-abzweig",
+            "zoom": 12,
+            "origin": [
+                117591,
+                283804
+            ],
+            "scale": 1,
+            "scaleWidth": 116,
+            "distance": "2 km"
+        },
+        "elsa": {
+            "group": "Yukon",
+            "name": "Elsa",
+            "title": "Elsa",
+            "category": "Früherer ort",
+            "year": "2556",
+            "description": "Die Gegend um Elsa, Keno und Mayo kannte Matt aus der Zeit vor dem Einschlag. Was 2518 in Elsa geblieben war, vermutete er nur. Das Zeichen verortet den früheren Ort.",
+            "note": "",
+            "url": "https://de.maddraxikon.com/index.php?title=Elsa&oldid=124116",
+            "next": "keno",
+            "points": [
+                {
+                    "site": "elsa",
+                    "x": 576,
+                    "y": 406,
+                    "width": 76,
+                    "direction": "Im Bergland nordöstlich von Mayo, westlich von Keno.",
+                    "marker": true,
+                    "labelX": 475,
+                    "labelY": 406,
+                    "next": "keno"
+                },
+                {
+                    "site": "keno",
+                    "x": 1098,
+                    "y": 452,
+                    "width": 76,
+                    "direction": "Östlich von Elsa und nordöstlich von Mayo.",
+                    "marker": true,
+                    "labelX": 997,
+                    "labelY": 452,
+                    "next": "keno"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Elsa",
+                    "text": "Im Bergland nordöstlich von Mayo, westlich von Keno."
+                },
+                {
+                    "heading": "Keno",
+                    "text": "Östlich von Elsa und nordöstlich von Mayo."
+                }
+            ],
+            "mapImage": "karte-elsa",
+            "zoom": 12,
+            "origin": [
+                129088,
+                279795
+            ],
+            "scale": 1,
+            "scaleWidth": 119,
+            "distance": "2 km"
+        },
+        "keno": {
+            "group": "Yukon",
+            "name": "Keno",
+            "title": "Keno",
+            "category": "Früherer ort",
+            "year": "2556",
+            "description": "Bei der Fahrt zur Kuppelstadt war von den früheren Häusern nichts mehr zu sehen. Der Ort behält seinen Kartenpunkt im Bergland nordöstlich von Mayo.",
+            "note": "",
+            "url": "https://de.maddraxikon.com/index.php?title=Keno&oldid=124114",
+            "next": "mayo",
+            "points": [
+                {
+                    "site": "keno",
+                    "x": 576,
+                    "y": 406,
+                    "width": 76,
+                    "direction": "Östlich von Elsa und nordöstlich von Mayo.",
+                    "marker": true,
+                    "labelX": 601,
+                    "labelY": 406,
+                    "next": "mayo"
+                },
+                {
+                    "site": "elsa",
+                    "x": 54,
+                    "y": 360,
+                    "width": 76,
+                    "direction": "Im Bergland nordöstlich von Mayo, westlich von Keno.",
+                    "marker": true,
+                    "labelX": 79,
+                    "labelY": 360,
+                    "next": "elsa"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Keno",
+                    "text": "Östlich von Elsa und nordöstlich von Mayo."
+                },
+                {
+                    "heading": "Elsa",
+                    "text": "Im Bergland nordöstlich von Mayo, westlich von Keno."
+                }
+            ],
+            "mapImage": "karte-keno",
+            "zoom": 12,
+            "origin": [
+                129610,
+                279841
+            ],
+            "scale": 1,
+            "scaleWidth": 119,
+            "distance": "2 km"
+        },
+        "dawson": {
+            "group": "Yukon",
+            "name": "Dawson",
+            "title": "Dawson",
+            "category": "Stadtort",
+            "year": "2556",
+            "description": "Matt besuchte die frühere Goldgräberstadt 2001 und zweifelte 2517, ob hier noch jemand leben konnte. Der historische Plan zeigt das Labor, aus dem Amber Floyd im Juli 2011 floh.",
+            "note": "",
+            "url": "https://de.maddraxikon.com/index.php?title=Dawson&oldid=125212",
+            "next": "flucht",
+            "points": [
+                {
+                    "site": "dawson",
+                    "x": 576,
+                    "y": 406,
+                    "width": 82,
+                    "direction": "Am Yukon nördlich der Stewart-Mündung.",
+                    "marker": true,
+                    "labelX": 601,
+                    "labelY": 406,
+                    "next": "flucht"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Dawson",
+                    "text": "Am Yukon nördlich der Stewart-Mündung."
+                }
+            ],
+            "mapImage": "karte-dawson",
+            "zoom": 12,
+            "origin": [
+                117587,
+                278843
+            ],
+            "scale": 1,
+            "scaleWidth": 120,
+            "distance": "2 km"
+        },
+        "flucht": {
+            "group": "Yukon",
+            "name": "Juli 2011",
+            "title": "Die Nacht der Flucht",
+            "category": "Dawson",
+            "year": "2011",
+            "description": "Am 19. Juli entdeckte Amber Floyd die Sabotage an ihrer Arbeit. Mit Tornats Hilfe brachte sie Kryo 3 aus dem Labor und floh zu Jack Nooga nach Fort McPherson.",
+            "note": "",
+            "url": "https://de.maddraxikon.com/index.php?title=Amber_Floyd&oldid=112127",
+            "next": "labor",
+            "points": [
+                {
+                    "site": "dawson",
+                    "x": 576,
+                    "y": 406,
+                    "width": 82,
+                    "direction": "Am Yukon nördlich der Stewart-Mündung.",
+                    "marker": true,
+                    "labelX": 601,
+                    "labelY": 406,
+                    "next": "dawson"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Dawson",
+                    "text": "Am Yukon nördlich der Stewart-Mündung."
+                }
+            ],
+            "mapImage": "karte-flucht",
+            "zoom": 12,
+            "origin": [
+                117587,
+                278843
+            ],
+            "scale": 1,
+            "scaleWidth": 120,
+            "distance": "2 km"
+        },
+        "insel": {
+            "group": "Stewart",
+            "name": "Felseninsel",
+            "title": "Die Felseninsel",
+            "category": "Stewart",
+            "year": "2556",
+            "description": "Am rechten Ufer des Stewart ragte der Felsen etwa zwanzig Meter aus dem Eis. Als die Gefährten ihn erreichten, konnten sie bereits die Kuppel sehen.",
+            "note": "",
+            "url": "https://de.maddraxikon.com/index.php?title=Stewart_River&oldid=125216",
+            "next": "grotte",
+            "points": [
+                {
+                    "site": "insel",
+                    "x": 502,
+                    "y": 402,
+                    "width": 134,
+                    "direction": "Im Stewart westlich der Citysphere, flussaufwärts von der Grotte.",
+                    "marker": true,
+                    "labelX": 343,
+                    "labelY": 402,
+                    "next": "grotte"
+                },
+                {
+                    "site": "citysphere",
+                    "x": 706,
+                    "y": 364,
+                    "width": 154,
+                    "direction": "Am Stewart, unmittelbar westlich des früheren Mayo.",
+                    "marker": true,
+                    "labelX": 731,
+                    "labelY": 364,
+                    "next": "mayo"
+                },
+                {
+                    "site": "grotte",
+                    "x": 310,
+                    "y": 700,
+                    "width": 82,
+                    "direction": "Am Hang rund zwei Kilometer östlich des Ufers.",
+                    "marker": true,
+                    "labelX": 335,
+                    "labelY": 700,
+                    "next": "grotte"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Felseninsel",
+                    "text": "Im Stewart westlich der Citysphere, flussaufwärts von der Grotte."
+                },
+                {
+                    "heading": "Citysphere 01",
+                    "text": "Am Stewart, unmittelbar westlich des früheren Mayo."
+                },
+                {
+                    "heading": "Grotte",
+                    "text": "Am Hang rund zwei Kilometer östlich des Ufers."
+                }
+            ],
+            "mapImage": "karte-insel",
+            "zoom": 12,
+            "origin": [
+                127732,
+                281980
+            ],
+            "scale": 1,
+            "scaleWidth": 118,
+            "distance": "2 km"
+        },
+        "ueberfall": {
+            "group": "Stewart",
+            "name": "Überfall",
+            "title": "Auf dem Eis",
+            "category": "Stewart",
+            "year": "2518",
+            "description": "Pascal und Luc fingen Jodees Snowcart ab. Das Fahrzeug prallte gegen einen Felsen. Matt, Aruula und Aiko kamen ihr zu Hilfe. Der Kampfplatz liegt auf der Karte bei der Raststelle.",
+            "note": "Gold zeigt die Eisfahrt. Der blau gestrichelte Abstecher führt zu Fuß vom Ufer zur Grotte.",
+            "url": "https://de.maddraxikon.com/index.php?title=Snowcart&oldid=123693",
+            "next": "grotte",
+            "points": [
+                {
+                    "site": "insel",
+                    "x": 502,
+                    "y": 402,
+                    "width": 134,
+                    "direction": "Im Stewart westlich der Citysphere, flussaufwärts von der Grotte.",
+                    "marker": true,
+                    "labelX": 343,
+                    "labelY": 402,
+                    "next": "insel"
+                },
+                {
+                    "site": "ostufer",
+                    "x": 282,
+                    "y": 539,
+                    "width": 93,
+                    "direction": "Am östlichen Flussufer, nordwestlich der Zuflucht.",
+                    "marker": true,
+                    "labelX": 164,
+                    "labelY": 539,
+                    "next": "ostufer"
+                },
+                {
+                    "site": "grotte",
+                    "x": 310,
+                    "y": 700,
+                    "width": 82,
+                    "direction": "Am Hang rund zwei Kilometer östlich des Ufers.",
+                    "marker": true,
+                    "labelX": 335,
+                    "labelY": 700,
+                    "next": "grotte"
+                },
+                {
+                    "site": "citysphere",
+                    "x": 706,
+                    "y": 364,
+                    "width": 154,
+                    "direction": "Am Stewart, unmittelbar westlich des früheren Mayo.",
+                    "marker": true,
+                    "labelX": 731,
+                    "labelY": 364,
+                    "next": "mayo"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Felseninsel",
+                    "text": "Im Stewart westlich der Citysphere, flussaufwärts von der Grotte."
+                },
+                {
+                    "heading": "Ostufer",
+                    "text": "Am östlichen Flussufer, nordwestlich der Zuflucht."
+                },
+                {
+                    "heading": "Grotte",
+                    "text": "Am Hang rund zwei Kilometer östlich des Ufers."
+                },
+                {
+                    "heading": "Citysphere 01",
+                    "text": "Am Stewart, unmittelbar westlich des früheren Mayo."
+                }
+            ],
+            "cycle": 3,
+            "mapImage": "weg-ueberfall",
+            "zoom": 12,
+            "origin": [
+                127732,
+                281980
+            ],
+            "scale": 1,
+            "scaleWidth": 118,
+            "distance": "2 km"
+        },
+        "grotte": {
+            "group": "Stewart",
+            "name": "Grotte",
+            "title": "Der schmale Spalt",
+            "category": "Stewart",
+            "year": "2556",
+            "description": "Zwei Kilometer vom Ostufer entfernt öffnet sich ein nur etwa einen Meter breiter Spalt. In der Grotte fanden die vier Schutz vor dem Schneesturm. Jodee berichtete ihnen von der Gefahr für die Stadt.",
+            "note": "",
+            "url": "https://de.maddraxikon.com/index.php?title=Stewart_River&oldid=125216",
+            "next": "dorf-mayo",
+            "points": [
+                {
+                    "site": "grotte",
+                    "x": 618,
+                    "y": 486,
+                    "width": 82,
+                    "direction": "Am Hang rund zwei Kilometer östlich des Ufers.",
+                    "marker": true,
+                    "labelX": 643,
+                    "labelY": 486,
+                    "next": "dorf-mayo"
+                },
+                {
+                    "site": "ostufer",
+                    "x": 591,
+                    "y": 324,
+                    "width": 93,
+                    "direction": "Am östlichen Flussufer, nordwestlich der Zuflucht.",
+                    "marker": true,
+                    "labelX": 473,
+                    "labelY": 324,
+                    "next": "ostufer"
+                },
+                {
+                    "site": "insel",
+                    "x": 811,
+                    "y": 187,
+                    "width": 134,
+                    "direction": "Im Stewart westlich der Citysphere, flussaufwärts von der Grotte.",
+                    "marker": true,
+                    "labelX": 652,
+                    "labelY": 187,
+                    "next": "insel"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Grotte",
+                    "text": "Am Hang rund zwei Kilometer östlich des Ufers."
+                },
+                {
+                    "heading": "Ostufer",
+                    "text": "Am östlichen Flussufer, nordwestlich der Zuflucht."
+                },
+                {
+                    "heading": "Felseninsel",
+                    "text": "Im Stewart westlich der Citysphere, flussaufwärts von der Grotte."
+                }
+            ],
+            "mapImage": "karte-grotte",
+            "zoom": 12,
+            "origin": [
+                127423,
+                282195
+            ],
+            "scale": 1,
+            "scaleWidth": 117,
+            "distance": "2 km"
+        },
+        "fussweg": {
+            "group": "Stewart",
+            "name": "Landweg",
+            "title": "Vom Ufer zur Grotte",
+            "category": "Zu fuss",
+            "year": "2518",
+            "description": "Die gestrichelte Linie führt vom östlichen Ufer zu der Grotte, in der die vier Schutz suchten. Nach dem Sturm kehrten sie auf das Eis zurück.",
+            "note": "Gold zeigt die Eisfahrt. Der blau gestrichelte Abstecher führt zu Fuß vom Ufer zur Grotte.",
+            "url": "https://de.maddraxikon.com/index.php?title=Jodee_Blackfeather&oldid=123057",
+            "next": "dorf-mayo",
+            "points": [
+                {
+                    "site": "ostufer",
+                    "x": 591,
+                    "y": 324,
+                    "width": 93,
+                    "direction": "Am östlichen Flussufer, nordwestlich der Zuflucht.",
+                    "marker": true,
+                    "labelX": 473,
+                    "labelY": 324,
+                    "next": "ostufer"
+                },
+                {
+                    "site": "grotte",
+                    "x": 618,
+                    "y": 486,
+                    "width": 82,
+                    "direction": "Am Hang rund zwei Kilometer östlich des Ufers.",
+                    "marker": true,
+                    "labelX": 643,
+                    "labelY": 486,
+                    "next": "grotte"
+                },
+                {
+                    "site": "insel",
+                    "x": 811,
+                    "y": 187,
+                    "width": 134,
+                    "direction": "Im Stewart westlich der Citysphere, flussaufwärts von der Grotte.",
+                    "marker": true,
+                    "labelX": 652,
+                    "labelY": 187,
+                    "next": "insel"
+                },
+                {
+                    "site": "citysphere",
+                    "x": 1015,
+                    "y": 149,
+                    "width": 154,
+                    "direction": "Am Stewart, unmittelbar westlich des früheren Mayo.",
+                    "marker": true,
+                    "labelX": 836,
+                    "labelY": 149,
+                    "next": "mayo"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Ostufer",
+                    "text": "Am östlichen Flussufer, nordwestlich der Zuflucht."
+                },
+                {
+                    "heading": "Grotte",
+                    "text": "Am Hang rund zwei Kilometer östlich des Ufers."
+                },
+                {
+                    "heading": "Felseninsel",
+                    "text": "Im Stewart westlich der Citysphere, flussaufwärts von der Grotte."
+                },
+                {
+                    "heading": "Citysphere 01",
+                    "text": "Am Stewart, unmittelbar westlich des früheren Mayo."
+                }
+            ],
+            "cycle": 3,
+            "mapImage": "weg-fussweg",
+            "zoom": 12,
+            "origin": [
+                127423,
+                282195
+            ],
+            "scale": 1,
+            "scaleWidth": 117,
+            "distance": "2 km"
+        },
+        "dorf-mayo": {
+            "group": "Stewart",
+            "name": "Mayo",
+            "title": "Das frühere Mayo",
+            "category": "Dorf",
+            "year": "vor 2012",
+            "description": "Nur wenige Dutzend Holzhäuser mit ein oder zwei Geschossen standen in Mayo. Zwischen dem Dorfpunkt und der Mitte der späteren Kuppel liegen rund 430 Meter.",
+            "note": "",
+            "url": "https://de.maddraxikon.com/index.php?title=Mayo&oldid=124112",
+            "next": "feuerteiche",
+            "points": [
+                {
+                    "site": "mayo",
+                    "x": 616,
+                    "y": 401,
+                    "width": 76,
+                    "direction": "Rund 430 Meter östlich der späteren Kuppelmitte.",
+                    "marker": true,
+                    "labelX": 641,
+                    "labelY": 401,
+                    "next": "feuerteiche"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Mayo",
+                    "text": "Rund 430 Meter östlich der späteren Kuppelmitte."
+                }
+            ],
+            "mapImage": "karte-dorf-mayo",
+            "zoom": 12,
+            "origin": [
+                127845,
+                281934
+            ],
+            "scale": 1,
+            "scaleWidth": 118,
+            "distance": "2 km"
+        },
+        "feuerteiche": {
+            "group": "Stewart",
+            "name": "Feuerteiche",
+            "title": "Die Spur der Lava",
+            "category": "Lavastrom",
+            "year": "2516–18",
+            "description": "Der Sicherheitsdienst zählte sieben Feuerteiche. Der Abstand zur Stadt halbierte sich von Ausbruch zu Ausbruch. Ein Teich maß meist 300 Meter und erlosch nach vier oder fünf Tagen.",
+            "note": "Die dunklen Punkte markieren frühere Ausbrüche. Ihre Richtung ist geschätzt.",
+            "url": "https://de.maddraxikon.com/index.php?title=Citysphere_01&oldid=125209",
+            "next": "ausbruch",
+            "points": [
+                {
+                    "site": "citysphere",
+                    "x": 492,
+                    "y": 551,
+                    "width": 154,
+                    "direction": "Am Stewart, unmittelbar westlich des früheren Mayo.",
+                    "marker": true,
+                    "labelX": 517,
+                    "labelY": 551,
+                    "next": "mayo"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Citysphere 01",
+                    "text": "Am Stewart, unmittelbar westlich des früheren Mayo."
+                }
+            ],
+            "mapImage": "weg-feuerteiche",
+            "zoom": 10,
+            "origin": [
+                31617,
+                70035
+            ],
+            "scale": 1,
+            "scaleWidth": 148,
+            "distance": "10 km"
+        },
+        "ausbruch": {
+            "group": "Stewart",
+            "name": "Malenkov",
+            "title": "Vor der Kuppel",
+            "category": "Juli 2518",
+            "year": "2518",
+            "description": "Knapp einen Kilometer vor der Kuppel brach ein weiterer Feuerteich auf. Ein geflügeltes Wesen riss den Constable Malenkov fort. Im aufgetauten Boden keimten für kurze Zeit Pflanzen.",
+            "note": "",
+            "url": "https://de.maddraxikon.com/index.php?title=Malenkov&oldid=123694",
+            "next": "kuppel",
+            "points": [
+                {
+                    "site": "ausbruch",
+                    "x": 626,
+                    "y": 336,
+                    "width": 124,
+                    "direction": "Nordöstlich der Kuppel, knapp einen Kilometer von der Außenwand entfernt.",
+                    "marker": true,
+                    "labelX": 651,
+                    "labelY": 336,
+                    "next": "kuppel"
+                },
+                {
+                    "site": "citysphere",
+                    "x": 593,
+                    "y": 410,
+                    "width": 154,
+                    "direction": "Am Stewart, unmittelbar westlich des früheren Mayo.",
+                    "marker": true,
+                    "labelX": 618,
+                    "labelY": 410,
+                    "next": "mayo"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Feuerteich",
+                    "text": "Nordöstlich der Kuppel, knapp einen Kilometer von der Außenwand entfernt."
+                },
+                {
+                    "heading": "Citysphere 01",
+                    "text": "Am Stewart, unmittelbar westlich des früheren Mayo."
+                }
+            ],
+            "mapImage": "karte-ausbruch",
+            "zoom": 12,
+            "origin": [
+                127845,
+                281934
+            ],
+            "scale": 1,
+            "scaleWidth": 118,
+            "distance": "2 km"
+        },
+        "stadtpark": {
+            "group": "Stewart",
+            "name": "Stadtpark",
+            "title": "Der letzte Ausbruch",
+            "category": "Ende juli 2518",
+            "year": "2518",
+            "description": "Im Stadtpark riss der Boden auf. Der Feuerteich wuchs auf den Central Tower zu. Ein Teil der Bewohner entkam durch die Schleuse. Kurz danach stürzte die Kuppel ein.",
+            "note": "",
+            "url": "https://de.maddraxikon.com/index.php?title=Central_Tower&oldid=125210",
+            "next": "lavasee",
+            "points": [
+                {
+                    "site": "stadtpark",
+                    "x": 566,
+                    "y": 403,
+                    "width": 113,
+                    "direction": "Im Stadtpark nordwestlich des Central Tower.",
+                    "marker": true,
+                    "labelX": 591,
+                    "labelY": 403,
+                    "next": "lavasee"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Stadtpark",
+                    "text": "Im Stadtpark nordwestlich des Central Tower."
+                }
+            ],
+            "mapImage": "karte-stadtpark",
+            "zoom": 12,
+            "origin": [
+                127862,
+                281938
+            ],
+            "scale": 1,
+            "scaleWidth": 118,
+            "distance": "2 km"
+        },
+        "lavasee": {
+            "group": "Stewart",
+            "name": "Lavasee",
+            "title": "Nach dem Einsturz",
+            "category": "Rückblick",
+            "year": "2518",
+            "description": "Ein rauchender Lavasee blieb zurück. Von der N08 aus erkannte Aruula die Linie der älteren Ausbrüche. Der Lavadrache trug Matt in Richtung Großer Bärensee.",
+            "note": "",
+            "url": "https://de.maddraxikon.com/index.php?title=Citysphere_01&oldid=125209",
+            "next": "mayo",
+            "points": [
+                {
+                    "site": "citysphere",
+                    "x": 576,
+                    "y": 406,
+                    "width": 154,
+                    "direction": "Am Stewart, unmittelbar westlich des früheren Mayo.",
+                    "marker": true,
+                    "labelX": 601,
+                    "labelY": 406,
+                    "next": "mayo"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Citysphere 01",
+                    "text": "Am Stewart, unmittelbar westlich des früheren Mayo."
+                }
+            ],
+            "mapImage": "karte-lavasee",
+            "zoom": 12,
+            "origin": [
+                127862,
+                281938
+            ],
+            "scale": 1,
+            "scaleWidth": 118,
+            "distance": "2 km"
+        },
+        "kuppel": {
+            "group": "Innenpläne",
+            "name": "Kuppel",
+            "title": "Citysphere 01",
+            "category": "MX 65",
+            "year": "2518",
+            "description": "Ein Kilometer Durchmesser und geschätzt 180 bis 200 Meter Höhe. Tausende Glassitfacetten bildeten eine zugleich harte und nachgiebige Hülle. Wähle einen Punkt für den Blick ins Innere.",
+            "note": "Schematischer Schnitt durch die Kuppelstadt vor dem Einsturz.",
+            "url": "https://de.maddraxikon.com/index.php?title=Citysphere_01&oldid=125209",
+            "next": "kuppel",
+            "nextSite": "schleuse",
+            "points": [
+                {
+                    "site": "huelle",
+                    "x": 396,
+                    "y": 200,
+                    "width": 82,
+                    "direction": "Oben links am Scheitel der Kuppel, westlich des Hangars.",
+                    "marker": true,
+                    "labelX": 289,
+                    "labelY": 200,
+                    "next": "kuppel",
+                    "nextSite": "schleuse",
+                    "pinNumber": 1
+                },
+                {
+                    "site": "schleuse",
+                    "x": 1023,
+                    "y": 660,
+                    "width": 103,
+                    "direction": "Rechts unten führt die Schleuse durch die Außenhaut.",
+                    "marker": true,
+                    "labelX": 895,
+                    "labelY": 660,
+                    "next": "kuppel",
+                    "nextSite": "plaza",
+                    "pinNumber": 2
+                },
+                {
+                    "site": "plaza",
+                    "x": 590,
+                    "y": 466,
+                    "width": 154,
+                    "direction": "In der Mitte am Fuß des Turms.",
+                    "marker": true,
+                    "labelX": 615,
+                    "labelY": 466,
+                    "next": "kuppel",
+                    "nextSite": "hochhaeuser",
+                    "pinNumber": 3
+                },
+                {
+                    "site": "hochhaeuser",
+                    "x": 752,
+                    "y": 371,
+                    "width": 124,
+                    "direction": "Rechts vom Turm und oberhalb der Treibhäuser.",
+                    "marker": true,
+                    "labelX": 777,
+                    "labelY": 371,
+                    "next": "kuppel",
+                    "nextSite": "park",
+                    "pinNumber": 4
+                },
+                {
+                    "site": "park",
+                    "x": 372,
+                    "y": 480,
+                    "width": 113,
+                    "direction": "Links von der Plaza zwischen den Hochhäusern.",
+                    "marker": true,
+                    "labelX": 397,
+                    "labelY": 480,
+                    "next": "kuppel",
+                    "nextSite": "treibhaeuser",
+                    "pinNumber": 5
+                },
+                {
+                    "site": "treibhaeuser",
+                    "x": 795,
+                    "y": 532,
+                    "width": 134,
+                    "direction": "Unten rechts zwischen Plaza und Schleuse.",
+                    "marker": true,
+                    "labelX": 820,
+                    "labelY": 532,
+                    "next": "kuppel",
+                    "nextSite": "hangar",
+                    "pinNumber": 6
+                },
+                {
+                    "site": "hangar",
+                    "x": 571,
+                    "y": 105,
+                    "width": 76,
+                    "direction": "Ganz oben auf der Kuppel, über dem Turmdach.",
+                    "marker": true,
+                    "labelX": 596,
+                    "labelY": 105,
+                    "next": "kuppel",
+                    "nextSite": "turm",
+                    "pinNumber": 7
+                },
+                {
+                    "site": "turm",
+                    "x": 576,
+                    "y": 333,
+                    "width": 76,
+                    "direction": "Über der Plaza, direkt unter dem Luftschiffhangar.",
+                    "marker": true,
+                    "labelX": 601,
+                    "labelY": 333,
+                    "next": "turm",
+                    "pinNumber": 8
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Kuppel",
+                    "text": "Oben links am Scheitel der Kuppel, westlich des Hangars."
+                },
+                {
+                    "heading": "Schleuse",
+                    "text": "Rechts unten führt die Schleuse durch die Außenhaut."
+                },
+                {
+                    "heading": "Central Plaza",
+                    "text": "In der Mitte am Fuß des Turms."
+                },
+                {
+                    "heading": "Hochhäuser",
+                    "text": "Rechts vom Turm und oberhalb der Treibhäuser."
+                },
+                {
+                    "heading": "Stadtpark",
+                    "text": "Links von der Plaza zwischen den Hochhäusern."
+                },
+                {
+                    "heading": "Treibhäuser",
+                    "text": "Unten rechts zwischen Plaza und Schleuse."
+                },
+                {
+                    "heading": "N08",
+                    "text": "Ganz oben auf der Kuppel, über dem Turmdach."
+                },
+                {
+                    "heading": "Turm",
+                    "text": "Über der Plaza, direkt unter dem Luftschiffhangar."
+                }
+            ],
+            "diagramImage": "schnitt-kuppel"
+        },
+        "turm": {
+            "group": "Innenpläne",
+            "name": "Central Tower",
+            "title": "Central Tower",
+            "category": "MX 65",
+            "year": "2518",
+            "description": "Über die Freitreppe ging es durch die Glasfront in die Halle. Neben dem Empfang standen Fichten in einem Steinkübel. Hinter den Aufzügen führte ein zweiter Ausgang ins Freie.",
+            "note": "Der Schnitt verkürzt die Geschosse zwischen dem Empfang und den Wohnungen.",
+            "url": "https://de.maddraxikon.com/index.php?title=Central_Tower&oldid=125210",
+            "next": "turm",
+            "nextSite": "wache",
+            "points": [
+                {
+                    "site": "empfang",
+                    "x": 400,
+                    "y": 575,
+                    "width": 93,
+                    "direction": "Links im Erdgeschoss an der Freitreppe.",
+                    "marker": true,
+                    "labelX": 282,
+                    "labelY": 575,
+                    "next": "turm",
+                    "nextSite": "wache",
+                    "pinNumber": 1
+                },
+                {
+                    "site": "wache",
+                    "x": 752,
+                    "y": 561,
+                    "width": 76,
+                    "direction": "Im Erdgeschoss rechts vom Empfang.",
+                    "marker": true,
+                    "labelX": 651,
+                    "labelY": 561,
+                    "next": "turm",
+                    "nextSite": "zellen",
+                    "pinNumber": 2
+                },
+                {
+                    "site": "zellen",
+                    "x": 505,
+                    "y": 694,
+                    "width": 82,
+                    "direction": "Im Untergeschoss unter Empfang und Wachbereich.",
+                    "marker": true,
+                    "labelX": 398,
+                    "labelY": 694,
+                    "next": "turm",
+                    "nextSite": "wohnungen",
+                    "pinNumber": 3
+                },
+                {
+                    "site": "wohnungen",
+                    "x": 410,
+                    "y": 290,
+                    "width": 113,
+                    "direction": "Im 29. Stock, links unter dem Sekretariat.",
+                    "marker": true,
+                    "labelX": 435,
+                    "labelY": 290,
+                    "next": "turm",
+                    "nextSite": "sekretariat",
+                    "pinNumber": 4
+                },
+                {
+                    "site": "sekretariat",
+                    "x": 372,
+                    "y": 185,
+                    "width": 134,
+                    "direction": "Links im obersten Geschoss vor den Räumen der Maa’oress.",
+                    "marker": true,
+                    "labelX": 213,
+                    "labelY": 185,
+                    "next": "turm",
+                    "nextSite": "maa-oress",
+                    "pinNumber": 5
+                },
+                {
+                    "site": "maa-oress",
+                    "x": 576,
+                    "y": 185,
+                    "width": 113,
+                    "direction": "In der Mitte des 30. Stocks, neben dem Sekretariat.",
+                    "marker": true,
+                    "labelX": 438,
+                    "labelY": 185,
+                    "next": "turm",
+                    "nextSite": "neero",
+                    "pinNumber": 6
+                },
+                {
+                    "site": "neero",
+                    "x": 799,
+                    "y": 190,
+                    "width": 76,
+                    "direction": "Rechts neben den Räumen der Maa’oress.",
+                    "marker": true,
+                    "labelX": 698,
+                    "labelY": 190,
+                    "next": "turm",
+                    "nextSite": "lastenkorb",
+                    "pinNumber": 7
+                },
+                {
+                    "site": "lastenkorb",
+                    "x": 576,
+                    "y": 62,
+                    "width": 124,
+                    "direction": "Über dem Dach auf dem Weg zum Hangar.",
+                    "marker": true,
+                    "labelX": 427,
+                    "labelY": 62,
+                    "next": "stadtpark",
+                    "pinNumber": 8
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Empfang",
+                    "text": "Links im Erdgeschoss an der Freitreppe."
+                },
+                {
+                    "heading": "Wache",
+                    "text": "Im Erdgeschoss rechts vom Empfang."
+                },
+                {
+                    "heading": "Zellen",
+                    "text": "Im Untergeschoss unter Empfang und Wachbereich."
+                },
+                {
+                    "heading": "29. Stock",
+                    "text": "Im 29. Stock, links unter dem Sekretariat."
+                },
+                {
+                    "heading": "Sekretariat",
+                    "text": "Links im obersten Geschoss vor den Räumen der Maa’oress."
+                },
+                {
+                    "heading": "Maa’oress",
+                    "text": "In der Mitte des 30. Stocks, neben dem Sekretariat."
+                },
+                {
+                    "heading": "Neero",
+                    "text": "Rechts neben den Räumen der Maa’oress."
+                },
+                {
+                    "heading": "Lastenkorb",
+                    "text": "Über dem Dach auf dem Weg zum Hangar."
+                }
+            ],
+            "diagramImage": "schnitt-turm"
+        },
+        "labor": {
+            "group": "Innenpläne",
+            "name": "De Broglie Enterprises",
+            "title": "Das Labor in Dawson",
+            "category": "MX 67",
+            "year": "2011",
+            "description": "Amber Floyd arbeitete hier für De Broglie Enterprises. Der Schnitt ordnet die überlieferten Räume zueinander an. Der genaue Grundriss und die Adresse sind unbekannt.",
+            "note": "Die Raumaufteilung und die Lage des Labors innerhalb von Dawson sind geschätzt.",
+            "url": "https://de.maddraxikon.com/index.php?title=Dawson&oldid=125212",
+            "next": "labor",
+            "nextSite": "kryo",
+            "points": [
+                {
+                    "site": "kuehlkammern",
+                    "x": 220,
+                    "y": 266,
+                    "width": 134,
+                    "direction": "Links im oberen Labortrakt.",
+                    "marker": true,
+                    "labelX": 61,
+                    "labelY": 266,
+                    "next": "labor",
+                    "nextSite": "kryo",
+                    "pinNumber": 1
+                },
+                {
+                    "site": "kryo",
+                    "x": 400,
+                    "y": 285,
+                    "width": 82,
+                    "direction": "Im Labor rechts neben den Kühlkammern.",
+                    "marker": true,
+                    "labelX": 425,
+                    "labelY": 285,
+                    "next": "labor",
+                    "nextSite": "apartment",
+                    "pinNumber": 2
+                },
+                {
+                    "site": "apartment",
+                    "x": 742,
+                    "y": 271,
+                    "width": 113,
+                    "direction": "Oben rechts über der Garage.",
+                    "marker": true,
+                    "labelX": 767,
+                    "labelY": 271,
+                    "next": "labor",
+                    "nextSite": "poststelle",
+                    "pinNumber": 3
+                },
+                {
+                    "site": "poststelle",
+                    "x": 206,
+                    "y": 437,
+                    "width": 124,
+                    "direction": "Links unterhalb der Kühlkammern.",
+                    "marker": true,
+                    "labelX": 57,
+                    "labelY": 437,
+                    "next": "labor",
+                    "nextSite": "brennofen",
+                    "pinNumber": 4
+                },
+                {
+                    "site": "brennofen",
+                    "x": 258,
+                    "y": 641,
+                    "width": 113,
+                    "direction": "Im linken Keller unterhalb der Poststelle.",
+                    "marker": true,
+                    "labelX": 283,
+                    "labelY": 641,
+                    "next": "labor",
+                    "nextSite": "garage",
+                    "pinNumber": 5
+                },
+                {
+                    "site": "garage",
+                    "x": 681,
+                    "y": 641,
+                    "width": 124,
+                    "direction": "Im Untergeschoss rechts vom Brennofen.",
+                    "marker": true,
+                    "labelX": 706,
+                    "labelY": 641,
+                    "next": "labor",
+                    "nextSite": "pfoertner",
+                    "pinNumber": 6
+                },
+                {
+                    "site": "pfoertner",
+                    "x": 1023,
+                    "y": 328,
+                    "width": 144,
+                    "direction": "Rechts außen am oberen Ende der Rampe.",
+                    "marker": true,
+                    "labelX": 854,
+                    "labelY": 328,
+                    "next": "dawson",
+                    "pinNumber": 7
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Kühlkammern",
+                    "text": "Links im oberen Labortrakt."
+                },
+                {
+                    "heading": "Kryo 3",
+                    "text": "Im Labor rechts neben den Kühlkammern."
+                },
+                {
+                    "heading": "Apartment",
+                    "text": "Oben rechts über der Garage."
+                },
+                {
+                    "heading": "Poststelle",
+                    "text": "Links unterhalb der Kühlkammern."
+                },
+                {
+                    "heading": "Brennofen",
+                    "text": "Im linken Keller unterhalb der Poststelle."
+                },
+                {
+                    "heading": "Tiefgarage",
+                    "text": "Im Untergeschoss rechts vom Brennofen."
+                },
+                {
+                    "heading": "Pförtnerhaus",
+                    "text": "Rechts außen am oberen Ende der Rampe."
+                }
+            ],
+            "diagramImage": "schnitt-labor"
+        },
+        "camp": {
+            "group": "Bergland",
+            "name": "Camp Bismarck",
+            "title": "Camp Bismarck",
+            "category": "Bunker",
+            "year": "2556",
+            "description": "Der Standort des ehemaligen Ausbildungslagers ist unbekannt. Die Karte zeigt einen möglichen Zugang an einem Hang im Süden des Territoriums.",
+            "note": "",
+            "url": "https://de.maddraxikon.com/index.php?title=Camp_Bismarck&oldid=125211",
+            "next": "bunker",
+            "points": [
+                {
+                    "site": "camp",
+                    "x": 576,
+                    "y": 406,
+                    "width": 154,
+                    "direction": "Östlich von Whitehorse, an einem Hang im südlichen Bergland.",
+                    "marker": true,
+                    "labelX": 601,
+                    "labelY": 406,
+                    "next": "bunker"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Camp Bismarck",
+                    "text": "Östlich von Whitehorse, an einem Hang im südlichen Bergland."
+                }
+            ],
+            "mapImage": "karte-camp",
+            "zoom": 12,
+            "origin": [
+                136998,
+                301093
+            ],
+            "scale": 1,
+            "scaleWidth": 106,
+            "distance": "2 km"
+        },
+        "bunker": {
+            "group": "Bergland",
+            "name": "Versorgung",
+            "title": "Camp Bismarck",
+            "category": "MX 61",
+            "year": "2518",
+            "description": "Die unterirdische Anlage ging auf ein Ausbildungslager von 2005 zurück. Nachfahren deutscher Soldaten und ihrer einheimischen Mitarbeiter überlebten hier den Einschlag.",
+            "note": "Schematischer Schnitt. Die Trasse der Pipeline ist unbekannt.",
+            "url": "https://de.maddraxikon.com/index.php?title=Camp_Bismarck&oldid=125211",
+            "next": "bunker",
+            "nextSite": "pipeline",
+            "points": [
+                {
+                    "site": "anlage",
+                    "x": 818,
+                    "y": 323,
+                    "width": 82,
+                    "direction": "Rechts am Hang über den Fahrzeugen.",
+                    "marker": true,
+                    "labelX": 843,
+                    "labelY": 323,
+                    "next": "bunker",
+                    "nextSite": "pipeline",
+                    "pinNumber": 1
+                },
+                {
+                    "site": "pipeline",
+                    "x": 215,
+                    "y": 333,
+                    "width": 103,
+                    "direction": "Links im Hang, vor den Vorratstanks.",
+                    "marker": true,
+                    "labelX": 240,
+                    "labelY": 333,
+                    "next": "bunker",
+                    "nextSite": "vorraete",
+                    "pinNumber": 2
+                },
+                {
+                    "site": "vorraete",
+                    "x": 476,
+                    "y": 333,
+                    "width": 93,
+                    "direction": "Zwischen Leitung und Lager im Berg.",
+                    "marker": true,
+                    "labelX": 501,
+                    "labelY": 333,
+                    "next": "bunker",
+                    "nextSite": "fahrzeug",
+                    "pinNumber": 3
+                },
+                {
+                    "site": "fahrzeug",
+                    "x": 529,
+                    "y": 537,
+                    "width": 164,
+                    "direction": "Unter den Vorräten an der Ausfahrt.",
+                    "marker": true,
+                    "labelX": 554,
+                    "labelY": 537,
+                    "next": "standort",
+                    "pinNumber": 4
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Anlage",
+                    "text": "Rechts am Hang über den Fahrzeugen."
+                },
+                {
+                    "heading": "Pipeline",
+                    "text": "Links im Hang, vor den Vorratstanks."
+                },
+                {
+                    "heading": "Vorräte",
+                    "text": "Zwischen Leitung und Lager im Berg."
+                },
+                {
+                    "heading": "Kettenfahrzeug",
+                    "text": "Unter den Vorräten an der Ausfahrt."
+                }
+            ],
+            "diagramImage": "schnitt-bunker"
+        },
+        "huegel": {
+            "group": "Bergland",
+            "name": "Fürstenhaus",
+            "title": "Dorf und Fürstenburg",
+            "category": "Früherer ort",
+            "year": "2556",
+            "description": "Ein eigenes Fürstenhaus herrschte über das Dorf. Der Höhenunterschied zwischen den beiden Stellen macht den Blick von der hölzernen Burg ins Tal nachvollziehbar. Beide Standorte sind geschätzt.",
+            "note": "",
+            "url": "https://de.maddraxikon.com/index.php?title=Yukon-Territorium&oldid=125207",
+            "next": "dorf",
+            "points": [
+                {
+                    "site": "fuerstenburg",
+                    "x": 574,
+                    "y": 378,
+                    "width": 134,
+                    "direction": "Auf einem Hügel rund 1,1 Kilometer nördlich des Dorfes.",
+                    "marker": true,
+                    "labelX": 599,
+                    "labelY": 378,
+                    "next": "dorf",
+                    "nextSite": "burg"
+                },
+                {
+                    "site": "marcels-dorf",
+                    "x": 566,
+                    "y": 442,
+                    "width": 144,
+                    "direction": "Im Tal südlich der Burg, westlich der Citysphere.",
+                    "marker": true,
+                    "labelX": 397,
+                    "labelY": 442,
+                    "next": "dorf"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Fürstenburg",
+                    "text": "Auf einem Hügel rund 1,1 Kilometer nördlich des Dorfes."
+                },
+                {
+                    "heading": "Marcels Dorf",
+                    "text": "Im Tal südlich der Burg, westlich der Citysphere."
+                }
+            ],
+            "mapImage": "karte-huegel",
+            "zoom": 12,
+            "origin": [
+                123739,
+                287050
+            ],
+            "scale": 1,
+            "scaleWidth": 114,
+            "distance": "2 km"
+        },
+        "dorf": {
+            "group": "Bergland",
+            "name": "Dorf und Burg",
+            "title": "Marcels Dorf",
+            "category": "MX 43 · 152",
+            "year": "vor 2517",
+            "description": "Die Dorfbevölkerung lebte von Gras und Flechtenfusel, während der Fürst Karibufleisch aß. Marcel beteiligte sich schon in jungen Jahren an der Rebellion.",
+            "note": "Die Lagen von Dorf und Burg sind Schätzungen. Der Rückblick zeigt die Burg vor dem Brand.",
+            "url": "https://de.maddraxikon.com/index.php?title=Yukon-Territorium&oldid=125207",
+            "next": "dorf",
+            "nextSite": "burg",
+            "points": [
+                {
+                    "site": "dorf",
+                    "x": 267,
+                    "y": 599,
+                    "width": 76,
+                    "direction": "Unten links im Tal, südlich des Burghügels.",
+                    "marker": true,
+                    "labelX": 292,
+                    "labelY": 599,
+                    "next": "dorf",
+                    "nextSite": "burg",
+                    "pinNumber": 1
+                },
+                {
+                    "site": "burg",
+                    "x": 823,
+                    "y": 228,
+                    "width": 76,
+                    "direction": "Oben rechts auf dem Hügel, rund 1,1 km nördlich des Dorfes.",
+                    "marker": true,
+                    "labelX": 848,
+                    "labelY": 228,
+                    "next": "burg",
+                    "pinNumber": 2
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Dorf",
+                    "text": "Unten links im Tal, südlich des Burghügels."
+                },
+                {
+                    "heading": "Burg",
+                    "text": "Oben rechts auf dem Hügel, rund 1,1 km nördlich des Dorfes."
+                }
+            ],
+            "diagramImage": "schnitt-dorf"
+        },
+        "kueste": {
+            "group": "Bergland",
+            "name": "Nordküste",
+            "title": "Bis an die Küste",
+            "category": "Nordpolarmeer",
+            "year": "2556",
+            "description": "Das Bergland reicht bis zur schmalen Küstenebene. Das Nordpolarmeer bleibt Teil des Grundzugangs. Die Freischaltung endet im Westen an der Grenze zu Alaska.",
+            "note": "",
+            "url": "https://de.maddraxikon.com/index.php?title=Yukon-Territorium&oldid=125207",
+            "next": "richardson",
+            "points": [],
+            "more": [
+                {
+                    "heading": "Kartengrundlage",
+                    "text": "Die Verteilung von Schnee und Eis ist eine Annäherung anhand des Höhenmodells von Mapzen."
+                }
+            ],
+            "mapImage": "karte-kueste",
+            "zoom": 9,
+            "origin": [
+                14369,
+                29602
+            ],
+            "scale": 1,
+            "scaleWidth": 93,
+            "distance": "10 km"
+        },
+        "richardson": {
+            "group": "Bergland",
+            "name": "Richardson",
+            "title": "Richardson Mountains",
+            "category": "Gebirge",
+            "year": "2556",
+            "description": "Die Grenze zu den Nordwest-Territorien folgt dem Gebirge. Matt schätzte die Höhen anhand seiner Karte auf bis zu 1.200 Meter. Der markierte Übergang im Gelände ist eine Annäherung.",
+            "note": "",
+            "url": "https://de.maddraxikon.com/index.php?title=Richardson_Mountains&oldid=125235",
+            "next": "tundra",
+            "points": [
+                {
+                    "site": "pass",
+                    "x": 521,
+                    "y": 251,
+                    "width": 226,
+                    "direction": "Im Gebirge an der Ostgrenze, rund 124 Kilometer östlich des Autofriedhofs.",
+                    "marker": true,
+                    "labelX": 546,
+                    "labelY": 251,
+                    "next": "tundra"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Richardson Mountains",
+                    "text": "Im Gebirge an der Ostgrenze, rund 124 Kilometer östlich des Autofriedhofs."
+                }
+            ],
+            "mapImage": "karte-richardson",
+            "zoom": 12,
+            "origin": [
+                124947,
+                253785
+            ],
+            "scale": 1,
+            "scaleWidth": 137,
+            "distance": "2 km"
+        },
+        "tundra": {
+            "group": "Porcupine",
+            "name": "Tundra",
+            "title": "Am Porcupine",
+            "category": "Norden",
+            "year": "2556",
+            "description": "Der Fluss zieht durch nahezu baumlose Tundra. Gras, Kiesbänke, einzelne Sträucher und angeschwemmtes Holz säumen die Ufer. Im Westen wird das Tal enger und felsiger.",
+            "note": "",
+            "url": "https://de.maddraxikon.com/index.php?title=Porcupine_River&oldid=124129",
+            "next": "old-crow",
+            "points": [
+                {
+                    "site": "autofriedhof",
+                    "x": 371,
+                    "y": 473,
+                    "width": 144,
+                    "direction": "Am Südufer, etwa 1,6 Kilometer südwestlich von Old Crow.",
+                    "marker": true,
+                    "labelX": 202,
+                    "labelY": 473,
+                    "next": "wracks"
+                },
+                {
+                    "site": "pass",
+                    "x": 638,
+                    "y": 464,
+                    "width": 226,
+                    "direction": "Im Gebirge an der Ostgrenze, rund 124 Kilometer östlich des Autofriedhofs.",
+                    "marker": true,
+                    "labelX": 663,
+                    "labelY": 464,
+                    "next": "richardson"
+                },
+                {
+                    "site": "wasserfall",
+                    "x": 273,
+                    "y": 507,
+                    "width": 124,
+                    "direction": "Flussabwärts der Furt, östlich der Grenze zu Alaska.",
+                    "marker": true,
+                    "labelX": 124,
+                    "labelY": 507,
+                    "next": "fallkante"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Autofriedhof",
+                    "text": "Am Südufer, etwa 1,6 Kilometer südwestlich von Old Crow."
+                },
+                {
+                    "heading": "Richardson Mountains",
+                    "text": "Im Gebirge an der Ostgrenze, rund 124 Kilometer östlich des Autofriedhofs."
+                },
+                {
+                    "heading": "Wasserfall",
+                    "text": "Flussabwärts der Furt, östlich der Grenze zu Alaska."
+                }
+            ],
+            "mapImage": "karte-tundra",
+            "zoom": 7,
+            "origin": [
+                3283,
+                7475
+            ],
+            "scale": 1,
+            "scaleWidth": 108,
+            "distance": "50 km"
+        },
+        "old-crow": {
+            "group": "Porcupine",
+            "name": "Old Crow",
+            "title": "Old Crow",
+            "category": "Früherer ort",
+            "year": "2556",
+            "description": "Die Reisenden fanden 2518 den Fluss, aber keine Stadtruinen. Die hohen Halden aus Fahrzeugwracks in der Nähe bilden einen eigenen Schauplatz am Südufer.",
+            "note": "",
+            "url": "https://de.maddraxikon.com/index.php?title=Old_Crow&oldid=125214",
+            "next": "wracks",
+            "points": [
+                {
+                    "site": "old-crow",
+                    "x": 576,
+                    "y": 406,
+                    "width": 103,
+                    "direction": "Am Porcupine nordöstlich des Autofriedhofs.",
+                    "marker": true,
+                    "labelX": 601,
+                    "labelY": 406,
+                    "next": "wracks"
+                },
+                {
+                    "site": "autofriedhof",
+                    "x": 496,
+                    "y": 482,
+                    "width": 144,
+                    "direction": "Am Südufer, etwa 1,6 Kilometer südwestlich von Old Crow.",
+                    "marker": true,
+                    "labelX": 327,
+                    "labelY": 482,
+                    "next": "wracks"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Old Crow",
+                    "text": "Am Porcupine nordöstlich des Autofriedhofs."
+                },
+                {
+                    "heading": "Autofriedhof",
+                    "text": "Am Südufer, etwa 1,6 Kilometer südwestlich von Old Crow."
+                }
+            ],
+            "mapImage": "karte-old-crow",
+            "zoom": 12,
+            "origin": [
+                116434,
+                253848
+            ],
+            "scale": 1,
+            "scaleWidth": 137,
+            "distance": "2 km"
+        },
+        "wracks": {
+            "group": "Porcupine",
+            "name": "Autofriedhof",
+            "title": "Autofriedhof",
+            "category": "Schätzung",
+            "year": "2556",
+            "description": "Durch die dicht gestapelten Wracks führte ein schmaler Gang. Auf den Autodächern wuchs Gras, auf Reifenresten Moos. Nachts griffen die Nachtwürger an. Kanga nutzte die Unruhe zur Flucht.",
+            "note": "",
+            "url": "https://de.maddraxikon.com/index.php?title=Old_Crow&oldid=125214",
+            "next": "furt",
+            "points": [
+                {
+                    "site": "autofriedhof",
+                    "x": 496,
+                    "y": 482,
+                    "width": 144,
+                    "direction": "Am Südufer, etwa 1,6 Kilometer südwestlich von Old Crow.",
+                    "marker": true,
+                    "labelX": 327,
+                    "labelY": 482,
+                    "next": "furt"
+                },
+                {
+                    "site": "old-crow",
+                    "x": 576,
+                    "y": 406,
+                    "width": 103,
+                    "direction": "Am Porcupine nordöstlich des Autofriedhofs.",
+                    "marker": true,
+                    "labelX": 601,
+                    "labelY": 406,
+                    "next": "old-crow"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Autofriedhof",
+                    "text": "Am Südufer, etwa 1,6 Kilometer südwestlich von Old Crow."
+                },
+                {
+                    "heading": "Old Crow",
+                    "text": "Am Porcupine nordöstlich des Autofriedhofs."
+                }
+            ],
+            "mapImage": "karte-old-crow",
+            "zoom": 12,
+            "origin": [
+                116434,
+                253848
+            ],
+            "scale": 1,
+            "scaleWidth": 137,
+            "distance": "2 km"
+        },
+        "lager": {
+            "group": "Porcupine",
+            "name": "Aufbruch",
+            "title": "Der Autofriedhof",
+            "category": "Lager",
+            "year": "2518",
+            "description": "Durch die dicht gestapelten Wracks führte ein schmaler Gang. Auf den Autodächern wuchs Gras, auf Reifenresten Moos. Nachts griffen die Nachtwürger an. Kanga nutzte die Unruhe zur Flucht.",
+            "note": "Gold zeigt die Anfahrt mit dem Panzer. Rosa folgt dem Floß. Die Positionen sind angenähert.",
+            "url": "https://de.maddraxikon.com/index.php?title=Old_Crow&oldid=125214",
+            "next": "floss",
+            "points": [
+                {
+                    "site": "autofriedhof",
+                    "x": 496,
+                    "y": 482,
+                    "width": 144,
+                    "direction": "Am Südufer, etwa 1,6 Kilometer südwestlich von Old Crow.",
+                    "marker": true,
+                    "labelX": 327,
+                    "labelY": 482,
+                    "next": "wracks"
+                },
+                {
+                    "site": "floss",
+                    "x": 449,
+                    "y": 429,
+                    "width": 103,
+                    "direction": "Am Fluss gleich nördlich des Autofriedhofs.",
+                    "marker": true,
+                    "labelX": 321,
+                    "labelY": 429,
+                    "next": "floss",
+                    "origin": [
+                        474,
+                        451
+                    ]
+                },
+                {
+                    "site": "old-crow",
+                    "x": 576,
+                    "y": 406,
+                    "width": 103,
+                    "direction": "Am Porcupine nordöstlich des Autofriedhofs.",
+                    "marker": true,
+                    "labelX": 601,
+                    "labelY": 406,
+                    "next": "old-crow"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Autofriedhof",
+                    "text": "Am Südufer, etwa 1,6 Kilometer südwestlich von Old Crow."
+                },
+                {
+                    "heading": "Floß",
+                    "text": "Am Fluss gleich nördlich des Autofriedhofs."
+                },
+                {
+                    "heading": "Old Crow",
+                    "text": "Am Porcupine nordöstlich des Autofriedhofs."
+                }
+            ],
+            "cycle": 3,
+            "mapImage": "weg-lager",
+            "zoom": 12,
+            "origin": [
+                116434,
+                253848
+            ],
+            "scale": 1,
+            "scaleWidth": 137,
+            "distance": "2 km"
+        },
+        "floss": {
+            "group": "Porcupine",
+            "name": "Floß",
+            "title": "Auf dem Floß",
+            "category": "Aruula",
+            "year": "2518",
+            "description": "Kanga nahm Karyaana und Aruula als Geiseln. Auf einer Kunststoffplatte mit Autoreifen trieben sie flussabwärts. Die rosa Linie folgt den Biegungen des Porcupine.",
+            "note": "Rosa folgt dem Floß. Die Positionen sind angenähert.",
+            "url": "https://de.maddraxikon.com/index.php?title=Porcupine_River&oldid=124129",
+            "next": "panzer",
+            "points": [
+                {
+                    "site": "autofriedhof",
+                    "x": 537,
+                    "y": 396,
+                    "width": 144,
+                    "direction": "Am Südufer, etwa 1,6 Kilometer südwestlich von Old Crow.",
+                    "marker": true,
+                    "labelX": 368,
+                    "labelY": 396,
+                    "next": "wracks"
+                },
+                {
+                    "site": "wasserfall",
+                    "x": 144,
+                    "y": 533,
+                    "width": 124,
+                    "direction": "Flussabwärts der Furt, östlich der Grenze zu Alaska.",
+                    "marker": true,
+                    "labelX": 169,
+                    "labelY": 533,
+                    "next": "fallkante"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Autofriedhof",
+                    "text": "Am Südufer, etwa 1,6 Kilometer südwestlich von Old Crow."
+                },
+                {
+                    "heading": "Wasserfall",
+                    "text": "Flussabwärts der Furt, östlich der Grenze zu Alaska."
+                }
+            ],
+            "cycle": 3,
+            "mapImage": "weg-floss",
+            "zoom": 9,
+            "origin": [
+                14079,
+                31395
+            ],
+            "scale": 1,
+            "scaleWidth": 86,
+            "distance": "10 km"
+        },
+        "panzer": {
+            "group": "Porcupine",
+            "name": "Panzer",
+            "title": "Am Ufer entlang",
+            "category": "Matt",
+            "year": "2518",
+            "description": "Der Nixon-Panzer blieb am Ufer. Das Gelände wird westwärts felsiger und die Ufer steigen an. Wo das Fahrzeug tatsächlich gefahren ist, ist nur annähernd bestimmbar.",
+            "note": "Blau markiert die Verfolgung am Ufer. Die Positionen sind angenähert.",
+            "url": "https://de.maddraxikon.com/index.php?title=Porcupine_River&oldid=124129",
+            "next": "uferwechsel",
+            "points": [
+                {
+                    "site": "furt",
+                    "x": 398,
+                    "y": 418,
+                    "width": 76,
+                    "direction": "Zwischen Autofriedhof und Wasserfall, an einer Biegung des Porcupine.",
+                    "marker": true,
+                    "labelX": 423,
+                    "labelY": 418,
+                    "next": "furt"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Furt",
+                    "text": "Zwischen Autofriedhof und Wasserfall, an einer Biegung des Porcupine."
+                }
+            ],
+            "cycle": 3,
+            "mapImage": "weg-panzer",
+            "zoom": 10,
+            "origin": [
+                28391,
+                63347
+            ],
+            "scale": 1,
+            "scaleWidth": 85,
+            "distance": "5 km"
+        },
+        "furt": {
+            "group": "Porcupine",
+            "name": "Furt",
+            "title": "Furt",
+            "category": "Schätzung",
+            "year": "2556",
+            "description": "Der Nixon-Panzer konnte den Porcupine nur an einer Furt durchqueren. Die angenäherte Stelle liegt westlich des Autofriedhofs.",
+            "note": "",
+            "url": "https://de.maddraxikon.com/index.php?title=Porcupine_River&oldid=124129",
+            "next": "fallkante",
+            "points": [
+                {
+                    "site": "furt",
+                    "x": 582,
+                    "y": 384,
+                    "width": 76,
+                    "direction": "Zwischen Autofriedhof und Wasserfall, an einer Biegung des Porcupine.",
+                    "marker": true,
+                    "labelX": 607,
+                    "labelY": 384,
+                    "next": "fallkante"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Furt",
+                    "text": "Zwischen Autofriedhof und Wasserfall, an einer Biegung des Porcupine."
+                }
+            ],
+            "mapImage": "karte-furt",
+            "zoom": 12,
+            "origin": [
+                114575,
+                254676
+            ],
+            "scale": 1,
+            "scaleWidth": 137,
+            "distance": "2 km"
+        },
+        "uferwechsel": {
+            "group": "Porcupine",
+            "name": "Uferwechsel",
+            "title": "Die Furt",
+            "category": "Übergang",
+            "year": "2518",
+            "description": "Der Nixon-Panzer konnte den Porcupine nur an einer Furt durchqueren. Die angenäherte Stelle liegt westlich des Autofriedhofs.",
+            "note": "Blau markiert die Verfolgung am Ufer. Rosa folgt dem Floß. Die Positionen sind angenähert.",
+            "url": "https://de.maddraxikon.com/index.php?title=Porcupine_River&oldid=124129",
+            "next": "seil",
+            "points": [
+                {
+                    "site": "furt",
+                    "x": 582,
+                    "y": 384,
+                    "width": 76,
+                    "direction": "Zwischen Autofriedhof und Wasserfall, an einer Biegung des Porcupine.",
+                    "marker": true,
+                    "labelX": 607,
+                    "labelY": 384,
+                    "next": "furt"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Furt",
+                    "text": "Zwischen Autofriedhof und Wasserfall, an einer Biegung des Porcupine."
+                }
+            ],
+            "cycle": 3,
+            "mapImage": "weg-uferwechsel",
+            "zoom": 12,
+            "origin": [
+                114575,
+                254676
+            ],
+            "scale": 1,
+            "scaleWidth": 137,
+            "distance": "2 km"
+        },
+        "fallkante": {
+            "group": "Porcupine",
+            "name": "Fallkante",
+            "title": "Fallkante",
+            "category": "Schätzung",
+            "year": "2556",
+            "description": "Am Wasserfall verengt sich das Tal. Ein Kilometer flussaufwärts spannte Mr. Black 2518 ein Seil über den Porcupine.",
+            "note": "",
+            "url": "https://de.maddraxikon.com/index.php?title=Porcupine_River&oldid=124129",
+            "next": "wasserfall",
+            "points": [
+                {
+                    "site": "wasserfall",
+                    "x": 556,
+                    "y": 413,
+                    "width": 124,
+                    "direction": "Flussabwärts der Furt, östlich der Grenze zu Alaska.",
+                    "marker": true,
+                    "labelX": 407,
+                    "labelY": 413,
+                    "next": "wasserfall"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Wasserfall",
+                    "text": "Flussabwärts der Furt, östlich der Grenze zu Alaska."
+                }
+            ],
+            "mapImage": "karte-fallkante",
+            "zoom": 12,
+            "origin": [
+                113229,
+                255010
+            ],
+            "scale": 1,
+            "scaleWidth": 136,
+            "distance": "2 km"
+        },
+        "seil": {
+            "group": "Porcupine",
+            "name": "Seil",
+            "title": "Ein Kilometer davor",
+            "category": "Porcupine",
+            "year": "2518",
+            "description": "Mr. Black schwamm durch den Fluss und spannte ein Seil über das Wasser. Am Floß kam es zum Kampf. Karyaana wurde getötet. Matt geriet in die Strömung.",
+            "note": "Blau markiert die Verfolgung am Ufer. Rosa folgt dem Floß. Am Seil gerät Matt in die Strömung. Die Positionen sind angenähert.",
+            "url": "https://de.maddraxikon.com/index.php?title=Porcupine_River&oldid=124129",
+            "next": "wasserfall",
+            "points": [
+                {
+                    "site": "seil",
+                    "x": 621,
+                    "y": 392,
+                    "width": 144,
+                    "direction": "Rund einen Flusskilometer oberhalb des Wasserfalls.",
+                    "marker": true,
+                    "labelX": 646,
+                    "labelY": 392,
+                    "next": "wasserfall"
+                },
+                {
+                    "site": "wasserfall",
+                    "x": 556,
+                    "y": 413,
+                    "width": 124,
+                    "direction": "Flussabwärts der Furt, östlich der Grenze zu Alaska.",
+                    "marker": true,
+                    "labelX": 407,
+                    "labelY": 413,
+                    "next": "fallkante"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Seil",
+                    "text": "Rund einen Flusskilometer oberhalb des Wasserfalls."
+                },
+                {
+                    "heading": "Wasserfall",
+                    "text": "Flussabwärts der Furt, östlich der Grenze zu Alaska."
+                }
+            ],
+            "cycle": 3,
+            "mapImage": "weg-seil",
+            "zoom": 12,
+            "origin": [
+                113229,
+                255010
+            ],
+            "scale": 1,
+            "scaleWidth": 136,
+            "distance": "2 km"
+        },
+        "wasserfall": {
+            "group": "Porcupine",
+            "name": "Wasserfall",
+            "title": "Über die Kante",
+            "category": "MX 68",
+            "year": "2518",
+            "description": "Matt trieb auf den Wasserfall zu. Mr. Black sprang ihm nach und erreichte ihn noch vor dem Absturz. Der Fluss war an der Fallkante rund 250 Meter breit.",
+            "note": "Der Schnitt zeigt die Rettung hinter dem Wasserfall von 2518. Die Lage der Fallkante ist geschätzt.",
+            "url": "https://de.maddraxikon.com/index.php?title=Porcupine_River&oldid=124129",
+            "next": "wasserfall",
+            "nextSite": "felswand",
+            "points": [
+                {
+                    "site": "fallkante",
+                    "x": 628,
+                    "y": 375,
+                    "width": 113,
+                    "direction": "In der Bildmitte, wo der Fluss über die Kante stürzt.",
+                    "marker": true,
+                    "labelX": 653,
+                    "labelY": 375,
+                    "next": "wasserfall",
+                    "nextSite": "felswand",
+                    "pinNumber": 1
+                },
+                {
+                    "site": "felswand",
+                    "x": 904,
+                    "y": 527,
+                    "width": 103,
+                    "direction": "Rechts unter der Kante hinter dem Wasservorhang.",
+                    "marker": true,
+                    "labelX": 929,
+                    "labelY": 527,
+                    "next": "kueste",
+                    "pinNumber": 2
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Fallkante",
+                    "text": "In der Bildmitte, wo der Fluss über die Kante stürzt."
+                },
+                {
+                    "heading": "Felswand",
+                    "text": "Rechts unter der Kante hinter dem Wasservorhang."
+                }
+            ],
+            "diagramImage": "schnitt-wasserfall"
+        },
+        "grab": {
+            "group": "Porcupine",
+            "name": "Alaska",
+            "title": "Karyaanas Grab",
+            "category": "Grenzvergleich",
+            "year": "2518",
+            "description": "Anfang September bestatteten die Gefährten Karyaana am Flussufer in Alaska und legten Steine auf ihr Grab. Der geschätzte Punkt gehört nur in den Grenzvergleich. Alaska bleibt separat.",
+            "note": "Die Fortsetzung im Nachbargebiet liegt hinter dem Kartennebel. Die Strecke zwischen den beschriebenen Stationen ist geschätzt.",
+            "url": "https://de.maddraxikon.com/index.php?title=Porcupine_River&oldid=124129",
+            "next": "grenze",
+            "points": [],
+            "more": [
+                {
+                    "heading": "Kartengrundlage",
+                    "text": "Die Strecke ist anhand der beschriebenen Stationen, Gewässer und Höhenzüge angenähert."
+                }
+            ],
+            "cycle": 3,
+            "mapImage": "weg-grab",
+            "zoom": 12,
+            "origin": [
+                112463,
+                255366
+            ],
+            "scale": 1,
+            "scaleWidth": 136,
+            "distance": "2 km",
+            "worldLabels": [
+                {
+                    "name": "Karyaanas Grab",
+                    "x": 625,
+                    "y": 419,
+                    "kind": "track"
+                }
+            ]
+        },
+        "luftlinie": {
+            "group": "Expedition",
+            "name": "Bisher",
+            "title": "Von Punkt zu Punkt",
+            "category": "MX 65",
+            "year": "2518",
+            "description": "Bisher liefen lange Geraden vom Bennett Lake über Whitehorse und Carmacks zur Stewart-Mündung und dann zur Kuppelstadt. Sie schneiden die Bögen des Yukon ab.",
+            "note": "Die rosa Linie zeigt die frühere Schätzung.",
+            "url": "https://de.maddraxikon.com/index.php?title=Yukon_River&oldid=125198",
+            "next": "flusskurs",
+            "points": [
+                {
+                    "site": "citysphere",
+                    "x": 581,
+                    "y": 522,
+                    "width": 154,
+                    "direction": "Am Stewart, unmittelbar westlich des früheren Mayo.",
+                    "marker": true,
+                    "labelX": 606,
+                    "labelY": 522,
+                    "next": "mayo"
+                },
+                {
+                    "site": "muendung",
+                    "x": 420,
+                    "y": 551,
+                    "width": 175,
+                    "direction": "Am Yukon südlich von Dawson. Der Stewart kommt von Osten.",
+                    "marker": true,
+                    "labelX": 220,
+                    "labelY": 551,
+                    "next": "muendung"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Citysphere 01",
+                    "text": "Am Stewart, unmittelbar westlich des früheren Mayo."
+                },
+                {
+                    "heading": "Stewart-Mündung",
+                    "text": "Am Yukon südlich von Dawson. Der Stewart kommt von Osten."
+                }
+            ],
+            "cycle": 3,
+            "mapImage": "weg-luftlinie",
+            "zoom": 6,
+            "origin": [
+                1426,
+                3890
+            ],
+            "scale": 1,
+            "scaleWidth": 96,
+            "distance": "100 km"
+        },
+        "flusskurs": {
+            "group": "Expedition",
+            "name": "Flusskurs",
+            "title": "Auf dem Eis",
+            "category": "MX 65",
+            "year": "2518",
+            "description": "Vom Bennett Lake führt der Weg über die schmalen Verbindungen der Seen zum Yukon. Bei der Mündung biegt die Fahrt in den Stewart ein und folgt ihm bis zur Kuppelstadt.",
+            "note": "Gold zeigt den geschätzten Eiskurs von 2518. Der Kartennebel folgt den freigeschalteten Gebieten.",
+            "url": "https://de.maddraxikon.com/index.php?title=Yukon_River&oldid=125198",
+            "next": "bennett",
+            "points": [
+                {
+                    "site": "citysphere",
+                    "x": 581,
+                    "y": 522,
+                    "width": 154,
+                    "direction": "Am Stewart, unmittelbar westlich des früheren Mayo.",
+                    "marker": true,
+                    "labelX": 606,
+                    "labelY": 522,
+                    "next": "mayo"
+                },
+                {
+                    "site": "muendung",
+                    "x": 420,
+                    "y": 551,
+                    "width": 175,
+                    "direction": "Am Yukon südlich von Dawson. Der Stewart kommt von Osten.",
+                    "marker": true,
+                    "labelX": 220,
+                    "labelY": 551,
+                    "next": "muendung"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Citysphere 01",
+                    "text": "Am Stewart, unmittelbar westlich des früheren Mayo."
+                },
+                {
+                    "heading": "Stewart-Mündung",
+                    "text": "Am Yukon südlich von Dawson. Der Stewart kommt von Osten."
+                }
+            ],
+            "cycle": 3,
+            "mapImage": "weg-flusskurs",
+            "zoom": 6,
+            "origin": [
+                1426,
+                3890
+            ],
+            "scale": 1,
+            "scaleWidth": 96,
+            "distance": "100 km"
+        },
+        "bennett": {
+            "group": "Expedition",
+            "name": "Bennett",
+            "title": "Aus dem Süden",
+            "category": "Grenzvergleich",
+            "year": "2518",
+            "description": "Vom Lake Lindeman führt die angenäherte Fahrt über die Seenkette zum Bennett Lake und weiter über die Gebietsgrenze. Britisch-Kolumbien bleibt separat freischaltbar.",
+            "note": "Die Fortsetzung im Nachbargebiet liegt hinter dem Kartennebel. Die Strecke zwischen den beschriebenen Stationen ist geschätzt.",
+            "url": "https://de.maddraxikon.com/index.php?title=Yukon_River&oldid=125198",
+            "next": "seen",
+            "points": [],
+            "more": [
+                {
+                    "heading": "Kartengrundlage",
+                    "text": "Die Strecke ist anhand der beschriebenen Stationen, Gewässer und Höhenzüge angenähert."
+                }
+            ],
+            "cycle": 3,
+            "mapImage": "weg-bennett",
+            "zoom": 9,
+            "origin": [
+                15827,
+                37614
+            ],
+            "scale": 1,
+            "scaleWidth": 131,
+            "distance": "20 km"
+        },
+        "seen": {
+            "group": "Expedition",
+            "name": "Seenkette",
+            "title": "Zwischen den Seen",
+            "category": "MX 65",
+            "year": "2518",
+            "description": "Die Seen und ihre schmalen Verbindungen geben die Richtung vor. Die einzelnen Durchfahrten sind aus den Gewässerumrissen abgeleitet. Whitehorse liegt weiter nördlich.",
+            "note": "Gold zeigt den geschätzten Eiskurs von 2518. Der Kartennebel folgt den freigeschalteten Gebieten.",
+            "url": "https://de.maddraxikon.com/index.php?title=Yukon_River&oldid=125198",
+            "next": "yukon",
+            "points": [],
+            "more": [
+                {
+                    "heading": "Kartengrundlage",
+                    "text": "Die Strecke ist anhand der beschriebenen Stationen, Gewässer und Höhenzüge angenähert."
+                }
+            ],
+            "cycle": 3,
+            "mapImage": "weg-seen",
+            "zoom": 10,
+            "origin": [
+                32323,
+                75127
+            ],
+            "scale": 1,
+            "scaleWidth": 132,
+            "distance": "10 km"
+        },
+        "yukon": {
+            "group": "Expedition",
+            "name": "Yukon",
+            "title": "Zu den Felseninseln",
+            "category": "MX 65",
+            "year": "2518",
+            "description": "Nur die Spitzen der felsigen Inseln ragten aus dem Eis. Vom früheren Klondike Highway war nichts mehr zu sehen. Die alte Straßentrasse gehört deshalb nicht auf die Karte von 2556.",
+            "note": "Gold zeigt den geschätzten Eiskurs von 2518. Der Kartennebel folgt den freigeschalteten Gebieten.",
+            "url": "https://de.maddraxikon.com/index.php?title=Yukon_River&oldid=125198",
+            "next": "windungen",
+            "points": [],
+            "more": [
+                {
+                    "heading": "Kartengrundlage",
+                    "text": "Die Strecke ist anhand der beschriebenen Stationen, Gewässer und Höhenzüge angenähert."
+                }
+            ],
+            "cycle": 3,
+            "mapImage": "weg-yukon",
+            "zoom": 10,
+            "origin": [
+                32119,
+                74007
+            ],
+            "scale": 1,
+            "scaleWidth": 136,
+            "distance": "10 km"
+        },
+        "windungen": {
+            "group": "Expedition",
+            "name": "Carmacks",
+            "title": "Unterwegs nach Mayo",
+            "category": "MX 65",
+            "year": "2518",
+            "description": "Die vielen Windungen machen den Unterschied zum bisherigen Kurs besonders gut sichtbar. Nördlich von Carmacks fuhr die Gruppe zur Mündung des Stewart.",
+            "note": "Gold zeigt den geschätzten Eiskurs von 2518. Der Kartennebel folgt den freigeschalteten Gebieten.",
+            "url": "https://de.maddraxikon.com/index.php?title=Carmacks&oldid=125208",
+            "next": "abzweig",
+            "points": [
+                {
+                    "site": "carmacks",
+                    "x": 614,
+                    "y": 352,
+                    "width": 103,
+                    "direction": "Am Yukon nördlich von Whitehorse und südlich der Stewart-Mündung.",
+                    "marker": true,
+                    "labelX": 639,
+                    "labelY": 352,
+                    "next": "carmacks"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Carmacks",
+                    "text": "Am Yukon nördlich von Whitehorse und südlich der Stewart-Mündung."
+                }
+            ],
+            "cycle": 3,
+            "mapImage": "weg-windungen",
+            "zoom": 8,
+            "origin": [
+                7343,
+                17894
+            ],
+            "scale": 1,
+            "scaleWidth": 104,
+            "distance": "30 km"
+        },
+        "luftweg": {
+            "group": "Expedition",
+            "name": "Luftweg",
+            "title": "Richtung Bärensee",
+            "category": "MX 66",
+            "year": "2518",
+            "description": "Ein Lavadrache trug Matt fort. Aruula und Aiko folgten ihm mit der N08. Die gestrichelte Linie gibt nur die Richtung des Fluges wieder. Der See liegt außerhalb des Yukon-Territoriums.",
+            "note": "Die Fortsetzung im Nachbargebiet liegt hinter dem Kartennebel. Die Strecke zwischen den beschriebenen Stationen ist geschätzt.",
+            "url": "https://de.maddraxikon.com/index.php?title=Der_Preis_des_%C3%9Cberlebens&oldid=123818",
+            "next": "absturz",
+            "points": [
+                {
+                    "site": "citysphere",
+                    "x": 35,
+                    "y": 628,
+                    "width": 154,
+                    "direction": "Am Stewart, unmittelbar westlich des früheren Mayo.",
+                    "marker": true,
+                    "labelX": 59,
+                    "labelY": 628,
+                    "next": "mayo",
+                    "origin": [
+                        18,
+                        628
+                    ]
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Citysphere 01",
+                    "text": "Am Stewart, unmittelbar westlich des früheren Mayo."
+                }
+            ],
+            "cycle": 3,
+            "mapImage": "weg-luftweg",
+            "zoom": 8,
+            "origin": [
+                8009,
+                17018
+            ],
+            "scale": 1,
+            "scaleWidth": 112,
+            "distance": "30 km"
+        },
+        "absturz": {
+            "group": "Expedition",
+            "name": "N08",
+            "title": "In der Schlucht",
+            "category": "MX 67",
+            "year": "2518",
+            "description": "Am 3. August 2518 verkeilte sich die N08 in der Schlucht. Der frühere Schätzpunkt am Osthang bleibt zum Vergleich erhalten. Er und Fort McPherson liegen außerhalb der Yukon-Freigabe.",
+            "note": "Die Fortsetzung im Nachbargebiet liegt hinter dem Kartennebel. Die Strecke zwischen den beschriebenen Stationen ist geschätzt.",
+            "url": "https://de.maddraxikon.com/index.php?title=Richardson_Mountains&oldid=125235",
+            "next": "pass",
+            "points": [],
+            "more": [
+                {
+                    "heading": "Kartengrundlage",
+                    "text": "Die Strecke ist anhand der beschriebenen Stationen, Gewässer und Höhenzüge angenähert."
+                }
+            ],
+            "cycle": 3,
+            "mapImage": "weg-absturz",
+            "zoom": 10,
+            "origin": [
+                31755,
+                63480
+            ],
+            "scale": 1,
+            "scaleWidth": 85,
+            "distance": "5 km",
+            "worldLabels": [
+                {
+                    "name": "Absturzstelle",
+                    "x": 576,
+                    "y": 406,
+                    "kind": "track"
+                }
+            ]
+        },
+        "pass": {
+            "group": "Expedition",
+            "name": "MX 68",
+            "title": "Über das Gebirge",
+            "category": "MX 68",
+            "year": "2518",
+            "description": "Im August überquerte die Gruppe die Richardson Mountains im Panzer. Der geschätzte Übergang liegt rund 124 Kilometer vom Autofriedhof entfernt. Überliefert sind etwa 120 Kilometer.",
+            "note": "Die Fortsetzung im Nachbargebiet liegt hinter dem Kartennebel. Die Strecke zwischen den beschriebenen Stationen ist geschätzt.",
+            "url": "https://de.maddraxikon.com/index.php?title=Richardson_Mountains&oldid=125235",
+            "next": "verfolgung",
+            "points": [
+                {
+                    "site": "pass",
+                    "x": 824,
+                    "y": 372,
+                    "width": 226,
+                    "direction": "Im Gebirge an der Ostgrenze, rund 124 Kilometer östlich des Autofriedhofs.",
+                    "marker": true,
+                    "labelX": 849,
+                    "labelY": 372,
+                    "next": "richardson"
+                },
+                {
+                    "site": "autofriedhof",
+                    "x": 290,
+                    "y": 391,
+                    "width": 144,
+                    "direction": "Am Südufer, etwa 1,6 Kilometer südwestlich von Old Crow.",
+                    "marker": true,
+                    "labelX": 121,
+                    "labelY": 391,
+                    "next": "wracks"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Richardson Mountains",
+                    "text": "Im Gebirge an der Ostgrenze, rund 124 Kilometer östlich des Autofriedhofs."
+                },
+                {
+                    "heading": "Autofriedhof",
+                    "text": "Am Südufer, etwa 1,6 Kilometer südwestlich von Old Crow."
+                }
+            ],
+            "cycle": 3,
+            "mapImage": "weg-pass",
+            "zoom": 8,
+            "origin": [
+                7018,
+                15505
+            ],
+            "scale": 1,
+            "scaleWidth": 128,
+            "distance": "30 km"
+        },
+        "verfolgung": {
+            "group": "Expedition",
+            "name": "Verfolgung",
+            "title": "Auf dem Fluss und an Land",
+            "category": "MX 68",
+            "year": "2518",
+            "description": "Rosa folgt Aruula auf dem Floß, Blau den Verfolgern am Ufer. Die Spuren trennen sich beim Autofriedhof. An der Furt wechselt die geschätzte Uferroute die Seite.",
+            "note": "Blau markiert die Verfolgung am Ufer. Rosa folgt dem Floß. Die Positionen sind angenähert.",
+            "url": "https://de.maddraxikon.com/index.php?title=Die_Allianz&oldid=124130",
+            "next": "uferwechsel",
+            "points": [
+                {
+                    "site": "autofriedhof",
+                    "x": 537,
+                    "y": 396,
+                    "width": 144,
+                    "direction": "Am Südufer, etwa 1,6 Kilometer südwestlich von Old Crow.",
+                    "marker": true,
+                    "labelX": 368,
+                    "labelY": 396,
+                    "next": "wracks"
+                },
+                {
+                    "site": "furt",
+                    "x": 316,
+                    "y": 488,
+                    "width": 76,
+                    "direction": "Zwischen Autofriedhof und Wasserfall, an einer Biegung des Porcupine.",
+                    "marker": true,
+                    "labelX": 341,
+                    "labelY": 488,
+                    "next": "furt"
+                },
+                {
+                    "site": "wasserfall",
+                    "x": 144,
+                    "y": 533,
+                    "width": 124,
+                    "direction": "Flussabwärts der Furt, östlich der Grenze zu Alaska.",
+                    "marker": true,
+                    "labelX": 169,
+                    "labelY": 533,
+                    "next": "fallkante"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Autofriedhof",
+                    "text": "Am Südufer, etwa 1,6 Kilometer südwestlich von Old Crow."
+                },
+                {
+                    "heading": "Furt",
+                    "text": "Zwischen Autofriedhof und Wasserfall, an einer Biegung des Porcupine."
+                },
+                {
+                    "heading": "Wasserfall",
+                    "text": "Flussabwärts der Furt, östlich der Grenze zu Alaska."
+                }
+            ],
+            "cycle": 3,
+            "mapImage": "weg-verfolgung",
+            "zoom": 9,
+            "origin": [
+                14079,
+                31395
+            ],
+            "scale": 1,
+            "scaleWidth": 86,
+            "distance": "10 km"
+        },
+        "zugang": {
+            "group": "Prüfblätter",
+            "name": "Freigabe",
+            "title": "Was zum Kauf gehört",
+            "category": "Freischaltung",
+            "year": "2556",
+            "description": "Mit dem Yukon-Territorium werden die Ortsblätter und historischen Pläne zugänglich. Die Reiserouten gehören zu Zyklus 3. Alaska, die Nordwest-Territorien und Britisch-Kolumbien haben eigene Grenzen.",
+            "note": "",
+            "url": "https://de.maddraxikon.com/index.php?title=Yukon-Territorium&oldid=125207",
+            "next": "gebiet",
+            "points": [
+                {
+                    "site": "whitehorse",
+                    "x": 594,
+                    "y": 620,
+                    "width": 124,
+                    "direction": "Am Westufer des Yukon im Süden des Territoriums.",
+                    "marker": true,
+                    "labelX": 619,
+                    "labelY": 620,
+                    "next": "whitehorse"
+                },
+                {
+                    "site": "citysphere",
+                    "x": 574,
+                    "y": 480,
+                    "width": 154,
+                    "direction": "Am Stewart, unmittelbar westlich des früheren Mayo.",
+                    "marker": true,
+                    "labelX": 599,
+                    "labelY": 480,
+                    "next": "mayo"
+                },
+                {
+                    "site": "autofriedhof",
+                    "x": 484,
+                    "y": 261,
+                    "width": 144,
+                    "direction": "Am Südufer, etwa 1,6 Kilometer südwestlich von Old Crow.",
+                    "marker": true,
+                    "labelX": 315,
+                    "labelY": 261,
+                    "next": "wracks"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Whitehorse",
+                    "text": "Am Westufer des Yukon im Süden des Territoriums."
+                },
+                {
+                    "heading": "Citysphere 01",
+                    "text": "Am Stewart, unmittelbar westlich des früheren Mayo."
+                },
+                {
+                    "heading": "Autofriedhof",
+                    "text": "Am Südufer, etwa 1,6 Kilometer südwestlich von Old Crow."
+                }
+            ],
+            "mapImage": "karte-zugang",
+            "zoom": 5,
+            "origin": [
+                429,
+                1726
+            ],
+            "scale": 1,
+            "scaleWidth": 97,
+            "distance": "200 km"
+        },
+        "standort": {
+            "group": "Prüfblätter",
+            "name": "Camp",
+            "title": "Camp Bismarck",
+            "category": "Schätzung",
+            "year": "2556",
+            "description": "Der Hang liegt auf rund 864 Metern im Süden und lässt einen Aufbruch Richtung Vancouver zu. Die Pipeline belegt die Versorgung, aber keine Trasse. Das Fürstentum Yukonia war ein Tarnname.",
+            "note": "",
+            "url": "https://de.maddraxikon.com/index.php?title=Camp_Bismarck&oldid=125211",
+            "next": "bunker",
+            "points": [
+                {
+                    "site": "camp",
+                    "x": 576,
+                    "y": 406,
+                    "width": 154,
+                    "direction": "Östlich von Whitehorse, an einem Hang im südlichen Bergland.",
+                    "marker": true,
+                    "labelX": 601,
+                    "labelY": 406,
+                    "next": "camp"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Camp Bismarck",
+                    "text": "Östlich von Whitehorse, an einem Hang im südlichen Bergland."
+                }
+            ],
+            "mapImage": "karte-camp",
+            "zoom": 12,
+            "origin": [
+                136998,
+                301093
+            ],
+            "scale": 1,
+            "scaleWidth": 106,
+            "distance": "2 km"
+        },
+        "burg": {
+            "group": "Prüfblätter",
+            "name": "Burg",
+            "title": "Die beiden Höhen",
+            "category": "Schätzung",
+            "year": "2556",
+            "description": "Der Burghügel liegt bei 62,8043° N, 137,3203° W auf rund 831 Metern. Der Talboden liegt 1,1 Kilometer südlich bei 62,7942° N, 137,3231° W. Das Wiki bestätigt nur die Lage auf einem Hügel.",
+            "note": "",
+            "url": "https://de.maddraxikon.com/index.php?title=Yukon-Territorium&oldid=125207",
+            "next": "huegel",
+            "points": [
+                {
+                    "site": "fuerstenburg",
+                    "x": 574,
+                    "y": 378,
+                    "width": 134,
+                    "direction": "Auf einem Hügel rund 1,1 Kilometer nördlich des Dorfes.",
+                    "marker": true,
+                    "labelX": 599,
+                    "labelY": 378,
+                    "next": "dorf",
+                    "nextSite": "burg"
+                },
+                {
+                    "site": "marcels-dorf",
+                    "x": 566,
+                    "y": 442,
+                    "width": 144,
+                    "direction": "Im Tal südlich der Burg, westlich der Citysphere.",
+                    "marker": true,
+                    "labelX": 397,
+                    "labelY": 442,
+                    "next": "dorf"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Fürstenburg",
+                    "text": "Auf einem Hügel rund 1,1 Kilometer nördlich des Dorfes."
+                },
+                {
+                    "heading": "Marcels Dorf",
+                    "text": "Im Tal südlich der Burg, westlich der Citysphere."
+                }
+            ],
+            "mapImage": "karte-huegel",
+            "zoom": 12,
+            "origin": [
+                123739,
+                287050
+            ],
+            "scale": 1,
+            "scaleWidth": 114,
+            "distance": "2 km"
+        },
+        "turmlage": {
+            "group": "Prüfblätter",
+            "name": "Turm",
+            "title": "Ein Turm bei Mayo",
+            "category": "MX 65 · 237",
+            "year": "2518",
+            "description": "Der alte Plan setzte den Turm an die Mündung. Laut den aktuellen Ortsartikeln steht er genau im Zentrum der Kuppel bei Mayo. Die Erinnerung an Alaska in MX 102 weicht davon ab.",
+            "note": "Die rosa Verbindung vergleicht die beiden Positionen des Turms.",
+            "url": "https://de.maddraxikon.com/index.php?title=Central_Tower&oldid=125210",
+            "next": "turm",
+            "points": [
+                {
+                    "site": "turmpunkt",
+                    "x": 212,
+                    "y": 475,
+                    "width": 175,
+                    "direction": "Der frühere Schätzpunkt am Yukon lag weit westlich der Citysphere.",
+                    "marker": true,
+                    "labelX": 12,
+                    "labelY": 475,
+                    "next": "turm"
+                },
+                {
+                    "site": "citysphere",
+                    "x": 853,
+                    "y": 364,
+                    "width": 154,
+                    "direction": "Am Stewart, unmittelbar westlich des früheren Mayo.",
+                    "marker": true,
+                    "labelX": 878,
+                    "labelY": 364,
+                    "next": "mayo"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Alter Turmpunkt",
+                    "text": "Der frühere Schätzpunkt am Yukon lag weit westlich der Citysphere."
+                },
+                {
+                    "heading": "Citysphere 01",
+                    "text": "Am Stewart, unmittelbar westlich des früheren Mayo."
+                }
+            ],
+            "mapImage": "weg-turmlage",
+            "zoom": 8,
+            "origin": [
+                7174,
+                17282
+            ],
+            "scale": 1,
+            "scaleWidth": 110,
+            "distance": "30 km"
+        },
+        "ostufer": {
+            "group": "Prüfblätter",
+            "name": "Grotte",
+            "title": "Am östlichen Hang",
+            "category": "Schätzung",
+            "year": "2518",
+            "description": "Die Grotte ist am Hang etwa zwei Kilometer vom östlichen Ufer entfernt angesetzt. Der meterbreite Spalt ist bei Z12 schmaler als ein Pixel.",
+            "note": "Der gestrichelte Weg führt vom Ostufer an den Hang.",
+            "url": "https://de.maddraxikon.com/index.php?title=Stewart_River&oldid=125216",
+            "next": "dorf-mayo",
+            "points": [
+                {
+                    "site": "grotte",
+                    "x": 618,
+                    "y": 486,
+                    "width": 82,
+                    "direction": "Am Hang rund zwei Kilometer östlich des Ufers.",
+                    "marker": true,
+                    "labelX": 643,
+                    "labelY": 486,
+                    "next": "grotte"
+                },
+                {
+                    "site": "ostufer",
+                    "x": 591,
+                    "y": 324,
+                    "width": 93,
+                    "direction": "Am östlichen Flussufer, nordwestlich der Zuflucht.",
+                    "marker": true,
+                    "labelX": 473,
+                    "labelY": 324,
+                    "next": "dorf-mayo"
+                },
+                {
+                    "site": "insel",
+                    "x": 811,
+                    "y": 187,
+                    "width": 134,
+                    "direction": "Im Stewart westlich der Citysphere, flussaufwärts von der Grotte.",
+                    "marker": true,
+                    "labelX": 652,
+                    "labelY": 187,
+                    "next": "insel"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Grotte",
+                    "text": "Am Hang rund zwei Kilometer östlich des Ufers."
+                },
+                {
+                    "heading": "Ostufer",
+                    "text": "Am östlichen Flussufer, nordwestlich der Zuflucht."
+                },
+                {
+                    "heading": "Felseninsel",
+                    "text": "Im Stewart westlich der Citysphere, flussaufwärts von der Grotte."
+                }
+            ],
+            "mapImage": "weg-ostufer",
+            "zoom": 12,
+            "origin": [
+                127423,
+                282195
+            ],
+            "scale": 1,
+            "scaleWidth": 117,
+            "distance": "2 km"
+        },
+        "lava": {
+            "group": "Prüfblätter",
+            "name": "Lava",
+            "title": "Die Linie der Ausbrüche",
+            "category": "Schätzung",
+            "year": "2518",
+            "description": "Die geradlinige Folge und die abnehmenden Abstände sind überliefert. Die Richtung der Reihe ist geschätzt. Die dunklen Punkte zeigen frühere Öffnungen, kein dauerhaft aktives Vulkanfeld.",
+            "note": "Sieben Öffnungen liegen auf der angenommenen Achse nordöstlich der Kuppel.",
+            "url": "https://de.maddraxikon.com/index.php?title=Citysphere_01&oldid=125209",
+            "next": "feuerteiche",
+            "points": [
+                {
+                    "site": "citysphere",
+                    "x": 436,
+                    "y": 716,
+                    "width": 154,
+                    "direction": "Am Stewart, unmittelbar westlich des früheren Mayo.",
+                    "marker": true,
+                    "labelX": 461,
+                    "labelY": 716,
+                    "next": "mayo"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Citysphere 01",
+                    "text": "Am Stewart, unmittelbar westlich des früheren Mayo."
+                }
+            ],
+            "mapImage": "weg-lava",
+            "zoom": 9,
+            "origin": [
+                15619,
+                34577
+            ],
+            "scale": 1,
+            "scaleWidth": 149,
+            "distance": "20 km"
+        },
+        "alt": {
+            "group": "Prüfblätter",
+            "name": "Bisher MX 68",
+            "title": "Die alte Gerade",
+            "category": "MX 68",
+            "year": "2518",
+            "description": "Der alte Punkt für den Autofriedhof lag deutlich östlich von Old Crow. Von dort führte eine Gerade direkt nach Alaska. Sie verband mehrere Schauplätze und beide Transportmittel.",
+            "note": "Die rosa Linie zeigt die frühere Schätzung.",
+            "url": "https://de.maddraxikon.com/index.php?title=Old_Crow&oldid=125214",
+            "next": "neu",
+            "points": [
+                {
+                    "site": "lagerpunkt",
+                    "x": 758,
+                    "y": 368,
+                    "width": 164,
+                    "direction": "Frühere Schätzung östlich des Autofriedhofs.",
+                    "marker": true,
+                    "labelX": 783,
+                    "labelY": 368,
+                    "next": "neu"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Alter Lagerpunkt",
+                    "text": "Frühere Schätzung östlich des Autofriedhofs."
+                }
+            ],
+            "cycle": 3,
+            "mapImage": "weg-alt",
+            "zoom": 9,
+            "origin": [
+                13988,
+                31480
+            ],
+            "scale": 1,
+            "scaleWidth": 85,
+            "distance": "10 km",
+            "worldLabels": [
+                {
+                    "name": "Alter Punkt",
+                    "x": 29,
+                    "y": 558,
+                    "kind": "track"
+                }
+            ]
+        },
+        "neu": {
+            "group": "Prüfblätter",
+            "name": "Neu MX 68",
+            "title": "Von Old Crow nach Westen",
+            "category": "Schätzung",
+            "year": "2518",
+            "description": "Der Autofriedhof liegt rund 1,6 Kilometer vom verschwundenen Old Crow entfernt. Die Furt und der Wasserfall haben getrennte Punkte. Die Verfolgung bleibt nah am Fluss.",
+            "note": "Gold zeigt die Anfahrt mit dem Panzer. Blau markiert die Verfolgung am Ufer. Rosa folgt dem Floß. Die Positionen sind angenähert.",
+            "url": "https://de.maddraxikon.com/index.php?title=Porcupine_River&oldid=124129",
+            "next": "grenze",
+            "points": [
+                {
+                    "site": "autofriedhof",
+                    "x": 628,
+                    "y": 311,
+                    "width": 144,
+                    "direction": "Am Südufer, etwa 1,6 Kilometer südwestlich von Old Crow.",
+                    "marker": true,
+                    "labelX": 459,
+                    "labelY": 311,
+                    "next": "wracks"
+                },
+                {
+                    "site": "wasserfall",
+                    "x": 235,
+                    "y": 448,
+                    "width": 124,
+                    "direction": "Flussabwärts der Furt, östlich der Grenze zu Alaska.",
+                    "marker": true,
+                    "labelX": 86,
+                    "labelY": 448,
+                    "next": "fallkante"
+                },
+                {
+                    "site": "furt",
+                    "x": 407,
+                    "y": 402,
+                    "width": 76,
+                    "direction": "Zwischen Autofriedhof und Wasserfall, an einer Biegung des Porcupine.",
+                    "marker": true,
+                    "labelX": 432,
+                    "labelY": 402,
+                    "next": "furt"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Autofriedhof",
+                    "text": "Am Südufer, etwa 1,6 Kilometer südwestlich von Old Crow."
+                },
+                {
+                    "heading": "Wasserfall",
+                    "text": "Flussabwärts der Furt, östlich der Grenze zu Alaska."
+                },
+                {
+                    "heading": "Furt",
+                    "text": "Zwischen Autofriedhof und Wasserfall, an einer Biegung des Porcupine."
+                }
+            ],
+            "cycle": 3,
+            "mapImage": "weg-neu",
+            "zoom": 9,
+            "origin": [
+                13988,
+                31480
+            ],
+            "scale": 1,
+            "scaleWidth": 85,
+            "distance": "10 km"
+        },
+        "grenze": {
+            "group": "Prüfblätter",
+            "name": "Grenze",
+            "title": "Vor der Grenze",
+            "category": "Schätzung",
+            "year": "2518",
+            "description": "Die geschätzte Fallkante liegt rund 27 Kilometer vom alten Sammelpunkt entfernt. Auf der anderen Seite der Grenze folgt die Bestattung am Ufer. Das Grab und der Weg nach Fort Yukon bleiben bei Alaska.",
+            "note": "Die Fortsetzung im Nachbargebiet liegt hinter dem Kartennebel. Die Strecke zwischen den beschriebenen Stationen ist geschätzt.",
+            "url": "https://de.maddraxikon.com/index.php?title=Porcupine_River&oldid=124129",
+            "next": "grab",
+            "points": [
+                {
+                    "site": "wasserfall",
+                    "x": 849,
+                    "y": 230,
+                    "width": 124,
+                    "direction": "Flussabwärts der Furt, östlich der Grenze zu Alaska.",
+                    "marker": true,
+                    "labelX": 700,
+                    "labelY": 230,
+                    "next": "fallkante"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Wasserfall",
+                    "text": "Flussabwärts der Furt, östlich der Grenze zu Alaska."
+                }
+            ],
+            "cycle": 3,
+            "mapImage": "weg-grenze",
+            "zoom": 10,
+            "origin": [
+                27597,
+                63626
+            ],
+            "scale": 1,
+            "scaleWidth": 85,
+            "distance": "5 km",
+            "worldLabels": [
+                {
+                    "name": "Alter Punkt",
+                    "x": 438,
+                    "y": 449,
+                    "kind": "track"
+                },
+                {
+                    "name": "Karyaanas Grab",
+                    "x": 675,
+                    "y": 320,
+                    "kind": "track"
+                }
+            ]
+        },
+        "quellen": {
+            "group": "Prüfblätter",
+            "name": "Quellen",
+            "title": "Yukon-Territorium",
+            "category": "Quellen",
+            "year": "2556",
+            "description": "Die Ortsblätter verlinken die ausgewerteten Artikel. Maßgeblich sind MX 61 und MX 65 bis 68. Höhen und Flüsse stammen aus Mapzen Terrain und OpenFreeMap, die Grenze aus Natural Earth.",
+            "note": "",
+            "url": "https://de.maddraxikon.com/index.php?title=Yukon-Territorium&oldid=125207",
+            "next": "gebiet",
+            "points": [
+                {
+                    "site": "whitehorse",
+                    "x": 594,
+                    "y": 620,
+                    "width": 124,
+                    "direction": "Am Westufer des Yukon im Süden des Territoriums.",
+                    "marker": true,
+                    "labelX": 619,
+                    "labelY": 620,
+                    "next": "whitehorse"
+                },
+                {
+                    "site": "citysphere",
+                    "x": 574,
+                    "y": 480,
+                    "width": 154,
+                    "direction": "Am Stewart, unmittelbar westlich des früheren Mayo.",
+                    "marker": true,
+                    "labelX": 599,
+                    "labelY": 480,
+                    "next": "mayo"
+                },
+                {
+                    "site": "autofriedhof",
+                    "x": 484,
+                    "y": 261,
+                    "width": 144,
+                    "direction": "Am Südufer, etwa 1,6 Kilometer südwestlich von Old Crow.",
+                    "marker": true,
+                    "labelX": 315,
+                    "labelY": 261,
+                    "next": "wracks"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Whitehorse",
+                    "text": "Am Westufer des Yukon im Süden des Territoriums."
+                },
+                {
+                    "heading": "Citysphere 01",
+                    "text": "Am Stewart, unmittelbar westlich des früheren Mayo."
+                },
+                {
+                    "heading": "Autofriedhof",
+                    "text": "Am Südufer, etwa 1,6 Kilometer südwestlich von Old Crow."
+                }
+            ],
+            "mapImage": "karte-quellen",
+            "zoom": 5,
+            "origin": [
+                429,
+                1726
+            ],
+            "scale": 1,
+            "scaleWidth": 97,
+            "distance": "200 km"
+        }
+    },
+    "sites": {
+        "whitehorse": {
+            "name": "Whitehorse",
+            "title": "Whitehorse",
+            "kind": "ruin",
+            "category": "Ruinenstadt",
+            "description": "Trümmer und verrostete Busse und Autos säumten 2518 die ehemalige Hauptstadt. Die Soldaten aus Camp Bismarck erzählten von einem Bunker. Sein Bestehen ist nur als Legende überliefert.",
+            "note": "Am Westufer des Yukon im Süden des Territoriums.",
+            "url": "https://de.maddraxikon.com/index.php?title=Whitehorse&oldid=125213",
+            "year": "2556"
+        },
+        "citysphere": {
+            "name": "Citysphere 01",
+            "title": "Citysphere 01",
+            "kind": "old",
+            "category": "Früherer ort",
+            "description": "Im Juli 2518 versank die Kuppelstadt in Lava. Am Stewart blieb ein rauchender See zurück. Für 2556 liegt hier schneebedecktes Lavagestein. Der Rückblick zeigt die Stadt vor dem Untergang.",
+            "note": "Am Stewart, unmittelbar westlich des früheren Mayo.",
+            "url": "https://de.maddraxikon.com/index.php?title=Citysphere_01&oldid=125209",
+            "year": "2556"
+        },
+        "dawson": {
+            "name": "Dawson",
+            "title": "Dawson",
+            "kind": "old",
+            "category": "Stadtort",
+            "description": "Matt besuchte die frühere Goldgräberstadt 2001 und zweifelte 2517, ob hier noch jemand leben konnte. Der historische Plan zeigt das Labor, aus dem Amber Floyd im Juli 2011 floh.",
+            "note": "Am Yukon nördlich der Stewart-Mündung.",
+            "url": "https://de.maddraxikon.com/index.php?title=Dawson&oldid=125212",
+            "year": "2556"
+        },
+        "autofriedhof": {
+            "name": "Autofriedhof",
+            "title": "Autofriedhof",
+            "kind": "park",
+            "category": "Schätzung",
+            "description": "Durch die dicht gestapelten Wracks führte ein schmaler Gang. Auf den Autodächern wuchs Gras, auf Reifenresten Moos. Nachts griffen die Nachtwürger an. Kanga nutzte die Unruhe zur Flucht.",
+            "note": "Am Südufer, etwa 1,6 Kilometer südwestlich von Old Crow.",
+            "url": "https://de.maddraxikon.com/index.php?title=Old_Crow&oldid=125214",
+            "year": "2518"
+        },
+        "camp": {
+            "name": "Camp Bismarck",
+            "title": "Camp Bismarck",
+            "kind": "bunker",
+            "category": "Bunker",
+            "description": "Der Standort des ehemaligen Ausbildungslagers ist unbekannt. Die Karte zeigt einen möglichen Zugang an einem Hang im Süden des Territoriums.",
+            "note": "Östlich von Whitehorse, an einem Hang im südlichen Bergland.",
+            "url": "https://de.maddraxikon.com/index.php?title=Camp_Bismarck&oldid=125211",
+            "year": "2556"
+        },
+        "carmacks": {
+            "name": "Carmacks",
+            "title": "Carmacks",
+            "kind": "old",
+            "category": "Früherer ort",
+            "description": "Hier hielten früher Elchjäger und Reisende. Matt rechnete allenfalls mit Brettern, Balken und rostigen Fässern. Er bestätigte keine erhaltenen Gebäude.",
+            "note": "Am Yukon nördlich von Whitehorse und südlich der Stewart-Mündung.",
+            "url": "https://de.maddraxikon.com/index.php?title=Carmacks&oldid=125208",
+            "year": "2556"
+        },
+        "fuerstenburg": {
+            "name": "Fürstenburg",
+            "title": "Die hölzerne Burg",
+            "kind": "old",
+            "category": "Mx 43 · 152",
+            "description": "Beim Aufstand brannte die Burg auf dem Hügel. Der Fürst überlebte. Marcel und andere Aufständische flohen nach Süden. Die Überlieferung unterscheidet dieses Fürstenhaus von der Täuschung der Soldaten.",
+            "note": "Auf einem Hügel rund 1,1 Kilometer nördlich des Dorfes.",
+            "url": "https://de.maddraxikon.com/index.php?title=Yukon-Territorium&oldid=125207",
+            "year": "vor 2517"
+        },
+        "muendung": {
+            "name": "Stewart-Mündung",
+            "title": "Stewart-Mündung",
+            "kind": "park",
+            "category": "Flussmündung",
+            "description": "Südlich von Dawson fließt der Stewart aus dem Osten in den Yukon. Weiter flussaufwärts liegen die Felseninsel und der frühere Stadtort der Citysphere.",
+            "note": "Am Yukon südlich von Dawson. Der Stewart kommt von Osten.",
+            "url": "https://de.maddraxikon.com/index.php?title=Stewart_River&oldid=125216",
+            "year": "2556"
+        },
+        "elsa": {
+            "name": "Elsa",
+            "title": "Elsa",
+            "kind": "old",
+            "category": "Früherer ort",
+            "description": "Die Gegend um Elsa, Keno und Mayo kannte Matt aus der Zeit vor dem Einschlag. Was 2518 in Elsa geblieben war, vermutete er nur. Das Zeichen verortet den früheren Ort.",
+            "note": "Im Bergland nordöstlich von Mayo, westlich von Keno.",
+            "url": "https://de.maddraxikon.com/index.php?title=Elsa&oldid=124116",
+            "year": "2556"
+        },
+        "keno": {
+            "name": "Keno",
+            "title": "Keno",
+            "kind": "old",
+            "category": "Früherer ort",
+            "description": "Bei der Fahrt zur Kuppelstadt war von den früheren Häusern nichts mehr zu sehen. Der Ort behält seinen Kartenpunkt im Bergland nordöstlich von Mayo.",
+            "note": "Östlich von Elsa und nordöstlich von Mayo.",
+            "url": "https://de.maddraxikon.com/index.php?title=Keno&oldid=124114",
+            "year": "2556"
+        },
+        "grotte": {
+            "name": "Grotte",
+            "title": "Der schmale Spalt",
+            "kind": "park",
+            "category": "Stewart",
+            "description": "Zwei Kilometer vom Ostufer entfernt öffnet sich ein nur etwa einen Meter breiter Spalt. In der Grotte fanden die vier Schutz vor dem Schneesturm. Jodee berichtete ihnen von der Gefahr für die Stadt.",
+            "note": "Am Hang rund zwei Kilometer östlich des Ufers.",
+            "url": "https://de.maddraxikon.com/index.php?title=Stewart_River&oldid=125216",
+            "year": "2556"
+        },
+        "insel": {
+            "name": "Felseninsel",
+            "title": "Die Felseninsel",
+            "kind": "park",
+            "category": "Stewart",
+            "description": "Am rechten Ufer des Stewart ragte der Felsen etwa zwanzig Meter aus dem Eis. Als die Gefährten ihn erreichten, konnten sie bereits die Kuppel sehen.",
+            "note": "Im Stewart westlich der Citysphere, flussaufwärts von der Grotte.",
+            "url": "https://de.maddraxikon.com/index.php?title=Stewart_River&oldid=125216",
+            "year": "2556"
+        },
+        "ostufer": {
+            "name": "Ostufer",
+            "title": "Am östlichen Hang",
+            "kind": "park",
+            "category": "Schätzung",
+            "description": "Die Grotte ist am Hang etwa zwei Kilometer vom östlichen Ufer entfernt angesetzt. Der meterbreite Spalt ist bei Z12 schmaler als ein Pixel.",
+            "note": "Am östlichen Flussufer, nordwestlich der Zuflucht.",
+            "url": "https://de.maddraxikon.com/index.php?title=Stewart_River&oldid=125216",
+            "year": "2518"
+        },
+        "mayo": {
+            "name": "Mayo",
+            "title": "Das frühere Mayo",
+            "kind": "old",
+            "category": "Dorf",
+            "description": "Nur wenige Dutzend Holzhäuser mit ein oder zwei Geschossen standen in Mayo. Zwischen dem Dorfpunkt und der Mitte der späteren Kuppel liegen rund 430 Meter.",
+            "note": "Rund 430 Meter östlich der späteren Kuppelmitte.",
+            "url": "https://de.maddraxikon.com/index.php?title=Mayo&oldid=124112",
+            "year": "vor 2012"
+        },
+        "ausbruch": {
+            "name": "Feuerteich",
+            "title": "Vor der Kuppel",
+            "kind": "park",
+            "category": "Juli 2518",
+            "description": "Knapp einen Kilometer vor der Kuppel brach ein weiterer Feuerteich auf. Ein geflügeltes Wesen riss den Constable Malenkov fort. Im aufgetauten Boden keimten für kurze Zeit Pflanzen.",
+            "note": "Nordöstlich der Kuppel, knapp einen Kilometer von der Außenwand entfernt.",
+            "url": "https://de.maddraxikon.com/index.php?title=Malenkov&oldid=123694",
+            "year": "2518"
+        },
+        "stadtpark": {
+            "name": "Stadtpark",
+            "title": "Der letzte Ausbruch",
+            "kind": "park",
+            "category": "Ende juli 2518",
+            "description": "Im Stadtpark riss der Boden auf. Der Feuerteich wuchs auf den Central Tower zu. Ein Teil der Bewohner entkam durch die Schleuse. Kurz danach stürzte die Kuppel ein.",
+            "note": "Im Stadtpark nordwestlich des Central Tower.",
+            "url": "https://de.maddraxikon.com/index.php?title=Central_Tower&oldid=125210",
+            "year": "2518"
+        },
+        "huelle": {
+            "name": "Kuppel",
+            "title": "Citysphere 01",
+            "kind": "other",
+            "category": "Citysphere 01",
+            "description": "Ein Kilometer Durchmesser und geschätzt 180 bis 200 Meter Höhe. Tausende Glassitfacetten bildeten eine zugleich harte und nachgiebige Hülle. Wähle einen Punkt für den Blick ins Innere.",
+            "note": "Oben links am Scheitel der Kuppel, westlich des Hangars.",
+            "url": "https://de.maddraxikon.com/index.php?title=Citysphere_01&oldid=125209",
+            "year": "2518"
+        },
+        "schleuse": {
+            "name": "Schleuse",
+            "title": "Die Schleuse",
+            "kind": "other",
+            "category": "Citysphere 01",
+            "description": "Wie ein Rüssel ragte der Zugang aus der Kuppel. Das Tor war etwa vier Meter hoch. Hier ließ Neero Jodee nach ihrer Rückkehr verhaften.",
+            "note": "Rechts unten führt die Schleuse durch die Außenhaut.",
+            "url": "https://de.maddraxikon.com/index.php?title=Citysphere_01&oldid=125209",
+            "year": "2518"
+        },
+        "plaza": {
+            "name": "Central Plaza",
+            "title": "Die Central Plaza",
+            "kind": "other",
+            "category": "Citysphere 01",
+            "description": "Im Zentrum der Kuppel erhob sich der Central Tower. Vierzig Hochhäuser umgaben die Plaza. Viele waren ursprünglich nur Fassaden und 2518 weitgehend leer.",
+            "note": "In der Mitte am Fuß des Turms.",
+            "url": "https://de.maddraxikon.com/index.php?title=Citysphere_01&oldid=125209",
+            "year": "2518"
+        },
+        "hochhaeuser": {
+            "name": "Hochhäuser",
+            "title": "Zwischen den Häusern",
+            "kind": "other",
+            "category": "Citysphere 01",
+            "description": "Die Hochhäuser nahmen Wohnungen und Produktionsstätten auf. Einige der oberen Etagen der nachträglich ausgebauten Fassaden waren baufällig.",
+            "note": "Rechts vom Turm und oberhalb der Treibhäuser.",
+            "url": "https://de.maddraxikon.com/index.php?title=Citysphere_01&oldid=125209",
+            "year": "2518"
+        },
+        "park": {
+            "name": "Stadtpark",
+            "title": "Der Stadtpark",
+            "kind": "other",
+            "category": "Citysphere 01",
+            "description": "Der Park lag im Inneren der Kuppel. Hier öffnete sich Ende Juli 2518 der letzte Feuerteich und breitete sich zum Turm hin aus.",
+            "note": "Links von der Plaza zwischen den Hochhäusern.",
+            "url": "https://de.maddraxikon.com/index.php?title=Citysphere_01&oldid=125209",
+            "year": "2518"
+        },
+        "treibhaeuser": {
+            "name": "Treibhäuser",
+            "title": "Die Versorgung",
+            "kind": "other",
+            "category": "Citysphere 01",
+            "description": "Unter Halogenlampen wuchsen Obst, Getreide und Gemüse. Viehställe, Werkstätten und eine Anlage zur Wiederverwertung halfen der Stadt, sich selbst zu versorgen.",
+            "note": "Unten rechts zwischen Plaza und Schleuse.",
+            "url": "https://de.maddraxikon.com/index.php?title=Citysphere_01&oldid=125209",
+            "year": "2518"
+        },
+        "hangar": {
+            "name": "N08",
+            "title": "Der Hangar der N08",
+            "kind": "other",
+            "category": "Citysphere 01",
+            "description": "Auf der Kuppel stand ein mit Glassit verkleideter Hangar. Die Treppe in einer durchsichtigen Röhre an der Kuppelinnenseite führte zu einer gesicherten Stahltür.",
+            "note": "Ganz oben auf der Kuppel, über dem Turmdach.",
+            "url": "https://de.maddraxikon.com/index.php?title=Citysphere_01&oldid=125209",
+            "year": "2518"
+        },
+        "turm": {
+            "name": "Turm",
+            "title": "Hoch über der Plaza",
+            "kind": "other",
+            "category": "Citysphere 01",
+            "description": "Dreißig Geschosse trennen die Zellen unter dem Sicherheitsbüro von den Räumen der Maa’oress. Der Gebäudeschnitt zeigt, wie die Ebenen zusammenhingen.",
+            "note": "Über der Plaza, direkt unter dem Luftschiffhangar.",
+            "url": "https://de.maddraxikon.com/index.php?title=Citysphere_01&oldid=125209",
+            "year": "2518"
+        },
+        "empfang": {
+            "name": "Empfang",
+            "title": "Central Tower",
+            "kind": "other",
+            "category": "Central Tower",
+            "description": "Über die Freitreppe ging es durch die Glasfront in die Halle. Neben dem Empfang standen Fichten in einem Steinkübel. Hinter den Aufzügen führte ein zweiter Ausgang ins Freie.",
+            "note": "Links im Erdgeschoss an der Freitreppe.",
+            "url": "https://de.maddraxikon.com/index.php?title=Central_Tower&oldid=125210",
+            "year": "2518"
+        },
+        "wache": {
+            "name": "Wache",
+            "title": "Das Sicherheitsbüro",
+            "kind": "other",
+            "category": "Central Tower",
+            "description": "Das Büro lag im Erdgeschoss. Über einen kleinen Lift konnten die Wachen die vier Zellen darunter versorgen.",
+            "note": "Im Erdgeschoss rechts vom Empfang.",
+            "url": "https://de.maddraxikon.com/index.php?title=Central_Tower&oldid=125210",
+            "year": "2518"
+        },
+        "zellen": {
+            "name": "Zellen",
+            "title": "Unter der Wache",
+            "kind": "other",
+            "category": "Central Tower",
+            "description": "Eine Gitterwand teilte Jodees Zelle. Matt, Aiko und Xaavir befreiten sie. Aruula und Xaavirs Freunde sicherten die Halle. Die Flucht gelang durch den Hinterausgang.",
+            "note": "Im Untergeschoss unter Empfang und Wachbereich.",
+            "url": "https://de.maddraxikon.com/index.php?title=Central_Tower&oldid=125210",
+            "year": "2518"
+        },
+        "wohnungen": {
+            "name": "29. Stock",
+            "title": "Die Wohnungen",
+            "kind": "other",
+            "category": "Central Tower",
+            "description": "Jodee und Raoul wohnten im 29. Stock. Der Schnitt verkürzt die dazwischenliegenden Geschosse. Für das Kasino ist kein genaues Stockwerk genannt.",
+            "note": "Im 29. Stock, links unter dem Sekretariat.",
+            "url": "https://de.maddraxikon.com/index.php?title=Central_Tower&oldid=125210",
+            "year": "2518"
+        },
+        "sekretariat": {
+            "name": "Sekretariat",
+            "title": "Vor der Audienz",
+            "kind": "other",
+            "category": "Central Tower",
+            "description": "Im obersten Stock führte der Aufzug in einen holzgetäfelten Empfangsraum. Die Sekretärin konnte vom Schreibtisch aus den Zugang zur Halle verriegeln.",
+            "note": "Links im obersten Geschoss vor den Räumen der Maa’oress.",
+            "url": "https://de.maddraxikon.com/index.php?title=Central_Tower&oldid=125210",
+            "year": "2518"
+        },
+        "maa-oress": {
+            "name": "Maa’oress",
+            "title": "Das 30. Stockwerk",
+            "kind": "other",
+            "category": "Central Tower",
+            "description": "Hier wohnte Arelle De Broglie. Beim letzten Ausbruch holte sie noch ihren Schmuck und ließ sich vom Dach zum Hangar hinaufziehen.",
+            "note": "In der Mitte des 30. Stocks, neben dem Sekretariat.",
+            "url": "https://de.maddraxikon.com/index.php?title=Central_Tower&oldid=125210",
+            "year": "2518"
+        },
+        "neero": {
+            "name": "Neero",
+            "title": "Neeros Zimmer",
+            "kind": "other",
+            "category": "Central Tower",
+            "description": "Neeros Räume grenzten an die seiner Mutter. Auf seinen Monitoren konnte er den Empfangsbereich und die Audienzkammer beobachten.",
+            "note": "Rechts neben den Räumen der Maa’oress.",
+            "url": "https://de.maddraxikon.com/index.php?title=Central_Tower&oldid=125210",
+            "year": "2518"
+        },
+        "lastenkorb": {
+            "name": "Lastenkorb",
+            "title": "Vom Dach zum Hangar",
+            "kind": "other",
+            "category": "Central Tower",
+            "description": "Rund hundert Meter freier Raum lagen über dem Turmdach. Ein Korb am Flaschenzug überbrückte die Strecke zum Hangar auf der Kuppel.",
+            "note": "Über dem Dach auf dem Weg zum Hangar.",
+            "url": "https://de.maddraxikon.com/index.php?title=Central_Tower&oldid=125210",
+            "year": "2518"
+        },
+        "kuehlkammern": {
+            "name": "Kühlkammern",
+            "title": "Das Labor in Dawson",
+            "kind": "other",
+            "category": "Das Labor in Dawson",
+            "description": "Amber Floyd arbeitete hier für De Broglie Enterprises. Der Schnitt ordnet die überlieferten Räume zueinander an. Der genaue Grundriss und die Adresse sind unbekannt.",
+            "note": "Links im oberen Labortrakt.",
+            "url": "https://de.maddraxikon.com/index.php?title=Dawson&oldid=125212",
+            "year": "2011"
+        },
+        "kryo": {
+            "name": "Kryo 3",
+            "title": "Kryo 3",
+            "kind": "other",
+            "category": "Das Labor in Dawson",
+            "description": "Die Kälteschlafkammer war Floyds Forschungsprojekt. Als sie von der Sabotage ihres Assistenten erfuhr, musste sie mit der Kammer fliehen.",
+            "note": "Im Labor rechts neben den Kühlkammern.",
+            "url": "https://de.maddraxikon.com/index.php?title=Kryo_3&oldid=87195",
+            "year": "2011"
+        },
+        "apartment": {
+            "name": "Apartment",
+            "title": "Floyds Apartment",
+            "kind": "other",
+            "category": "Das Labor in Dawson",
+            "description": "Zum Komplex gehörte auch ein kleines Apartment für die Wissenschaftlerin. Der Schnitt legt es neben das Labor.",
+            "note": "Oben rechts über der Garage.",
+            "url": "https://de.maddraxikon.com/index.php?title=Dawson&oldid=125212",
+            "year": "2011"
+        },
+        "poststelle": {
+            "name": "Poststelle",
+            "title": "Die Poststelle",
+            "kind": "other",
+            "category": "Das Labor in Dawson",
+            "description": "Die Poststelle gehörte zum Gebäudekomplex. Ihre Lage am Gang zur Garage ist eine räumliche Annäherung.",
+            "note": "Links unterhalb der Kühlkammern.",
+            "url": "https://de.maddraxikon.com/index.php?title=Dawson&oldid=125212",
+            "year": "2011"
+        },
+        "brennofen": {
+            "name": "Brennofen",
+            "title": "Der Keller",
+            "kind": "other",
+            "category": "Das Labor in Dawson",
+            "description": "Im Keller befand sich ein Brennofen. Tornat war für die Entsorgung der Tierkadaver zuständig und half Floyd später bei der Flucht.",
+            "note": "Im linken Keller unterhalb der Poststelle.",
+            "url": "https://de.maddraxikon.com/index.php?title=Dawson&oldid=125212",
+            "year": "2011"
+        },
+        "garage": {
+            "name": "Tiefgarage",
+            "title": "Die Tiefgarage",
+            "kind": "other",
+            "category": "Das Labor in Dawson",
+            "description": "Von der unterirdischen Garage führt die Rampe im Schnitt zum Pförtnerhaus. Noch in der Nacht brachte Floyd die Kammer aus dem Komplex.",
+            "note": "Im Untergeschoss rechts vom Brennofen.",
+            "url": "https://de.maddraxikon.com/index.php?title=Dawson&oldid=125212",
+            "year": "2011"
+        },
+        "pfoertner": {
+            "name": "Pförtnerhaus",
+            "title": "Am Ausgang",
+            "kind": "other",
+            "category": "Das Labor in Dawson",
+            "description": "Stuart Wycliff war Nachtpförtner der Tiefgarage. Floyd floh nach Norden zu Jack Nooga. Fort McPherson liegt jenseits der Grenze des Yukon-Territoriums.",
+            "note": "Rechts außen am oberen Ende der Rampe.",
+            "url": "https://de.maddraxikon.com/index.php?title=Dawson&oldid=125212",
+            "year": "2011"
+        },
+        "anlage": {
+            "name": "Anlage",
+            "title": "Camp Bismarck",
+            "kind": "other",
+            "category": "Camp Bismarck",
+            "description": "Die unterirdische Anlage ging auf ein Ausbildungslager von 2005 zurück. Nachfahren deutscher Soldaten und ihrer einheimischen Mitarbeiter überlebten hier den Einschlag.",
+            "note": "Rechts am Hang über den Fahrzeugen.",
+            "url": "https://de.maddraxikon.com/index.php?title=Camp_Bismarck&oldid=125211",
+            "year": "2518"
+        },
+        "pipeline": {
+            "name": "Pipeline",
+            "title": "Die Pipeline",
+            "kind": "other",
+            "category": "Camp Bismarck",
+            "description": "Etwa anderthalb Jahre vor 2518 versiegte die angezapfte Leitung. Der genaue Verlauf im Gelände ist unbekannt. Der Schnitt zeigt nur den Zusammenhang mit der Versorgung.",
+            "note": "Links im Hang, vor den Vorratstanks.",
+            "url": "https://de.maddraxikon.com/index.php?title=Camp_Bismarck&oldid=125211",
+            "year": "2518"
+        },
+        "vorraete": {
+            "name": "Vorräte",
+            "title": "Die letzten Vorräte",
+            "kind": "other",
+            "category": "Camp Bismarck",
+            "description": "Die Ölvorräte sollten 2518 noch zwei bis drei Jahre für die Herstellung synthetischer Nahrung reichen. Wie lange das Camp danach noch bewohnt war, ist offen.",
+            "note": "Zwischen Leitung und Lager im Berg.",
+            "url": "https://de.maddraxikon.com/index.php?title=Camp_Bismarck&oldid=125211",
+            "year": "2518"
+        },
+        "fahrzeug": {
+            "name": "Kettenfahrzeug",
+            "title": "Der Weg nach Süden",
+            "kind": "other",
+            "category": "Camp Bismarck",
+            "description": "Der zweite Trupp zog 2518 mit drei Kettenfahrzeugen nach Vancouver. Gegenüber Fremden gaben sich die Soldaten als Gesandte des erfundenen Fürstentums Yukonia aus.",
+            "note": "Unter den Vorräten an der Ausfahrt.",
+            "url": "https://de.maddraxikon.com/index.php?title=Camp_Bismarck&oldid=125211",
+            "year": "2518"
+        },
+        "marcels-dorf": {
+            "name": "Marcels Dorf",
+            "title": "Marcels Dorf",
+            "kind": "old",
+            "category": "Mx 43 · 152",
+            "description": "Die Dorfbevölkerung lebte von Gras und Flechtenfusel, während der Fürst Karibufleisch aß. Marcel beteiligte sich schon in jungen Jahren an der Rebellion.",
+            "note": "Im Tal südlich der Burg, westlich der Citysphere.",
+            "url": "https://de.maddraxikon.com/index.php?title=Yukon-Territorium&oldid=125207",
+            "year": "vor 2517"
+        },
+        "dorf": {
+            "name": "Dorf",
+            "title": "Marcels Dorf",
+            "kind": "other",
+            "category": "Marcels Dorf",
+            "description": "Die Dorfbevölkerung lebte von Gras und Flechtenfusel, während der Fürst Karibufleisch aß. Marcel beteiligte sich schon in jungen Jahren an der Rebellion.",
+            "note": "Unten links im Tal, südlich des Burghügels.",
+            "url": "https://de.maddraxikon.com/index.php?title=Yukon-Territorium&oldid=125207",
+            "year": "vor 2517"
+        },
+        "burg": {
+            "name": "Burg",
+            "title": "Die hölzerne Burg",
+            "kind": "other",
+            "category": "Marcels Dorf",
+            "description": "Beim Aufstand brannte die Burg auf dem Hügel. Der Fürst überlebte. Marcel und andere Aufständische flohen nach Süden. Die Überlieferung unterscheidet dieses Fürstenhaus von der Täuschung der Soldaten.",
+            "note": "Oben rechts auf dem Hügel, rund 1,1 km nördlich des Dorfes.",
+            "url": "https://de.maddraxikon.com/index.php?title=Yukon-Territorium&oldid=125207",
+            "year": "vor 2517"
+        },
+        "pass": {
+            "name": "Richardson Mountains",
+            "title": "Richardson Mountains",
+            "kind": "park",
+            "category": "Gebirge",
+            "description": "Die Grenze zu den Nordwest-Territorien folgt dem Gebirge. Matt schätzte die Höhen anhand seiner Karte auf bis zu 1.200 Meter. Der markierte Übergang im Gelände ist eine Annäherung.",
+            "note": "Im Gebirge an der Ostgrenze, rund 124 Kilometer östlich des Autofriedhofs.",
+            "url": "https://de.maddraxikon.com/index.php?title=Richardson_Mountains&oldid=125235",
+            "year": "2556"
+        },
+        "wasserfall": {
+            "name": "Wasserfall",
+            "title": "Fallkante",
+            "kind": "park",
+            "category": "Schätzung",
+            "description": "Am Wasserfall verengt sich das Tal. Ein Kilometer flussaufwärts spannte Mr. Black 2518 ein Seil über den Porcupine.",
+            "note": "Flussabwärts der Furt, östlich der Grenze zu Alaska.",
+            "url": "https://de.maddraxikon.com/index.php?title=Porcupine_River&oldid=124129",
+            "year": "2556"
+        },
+        "old-crow": {
+            "name": "Old Crow",
+            "title": "Old Crow",
+            "kind": "old",
+            "category": "Früherer ort",
+            "description": "Die Reisenden fanden 2518 den Fluss, aber keine Stadtruinen. Die hohen Halden aus Fahrzeugwracks in der Nähe bilden einen eigenen Schauplatz am Südufer.",
+            "note": "Am Porcupine nordöstlich des Autofriedhofs.",
+            "url": "https://de.maddraxikon.com/index.php?title=Old_Crow&oldid=125214",
+            "year": "2556"
+        },
+        "floss": {
+            "name": "Aufbruch",
+            "title": "Auf dem Floß",
+            "kind": "park",
+            "category": "Aruula",
+            "description": "Kanga nahm Karyaana und Aruula als Geiseln. Auf einer Kunststoffplatte mit Autoreifen trieben sie flussabwärts. Die rosa Linie folgt den Biegungen des Porcupine.",
+            "note": "Am Fluss gleich nördlich des Autofriedhofs.",
+            "url": "https://de.maddraxikon.com/index.php?title=Porcupine_River&oldid=124129",
+            "year": "2518",
+            "cycle": 3
+        },
+        "furt": {
+            "name": "Furt",
+            "title": "Furt",
+            "kind": "park",
+            "category": "Schätzung",
+            "description": "Der Nixon-Panzer konnte den Porcupine nur an einer Furt durchqueren. Die angenäherte Stelle liegt westlich des Autofriedhofs.",
+            "note": "Zwischen Autofriedhof und Wasserfall, an einer Biegung des Porcupine.",
+            "url": "https://de.maddraxikon.com/index.php?title=Porcupine_River&oldid=124129",
+            "year": "2556"
+        },
+        "seil": {
+            "name": "Rettungsseil",
+            "title": "Das Rettungsseil",
+            "kind": "park",
+            "category": "Porcupine",
+            "description": "Mr. Black schwamm durch den Fluss und spannte ein Seil über das Wasser. Am Floß kam es zum Kampf. Karyaana wurde getötet. Matt geriet in die Strömung.",
+            "note": "Rund einen Flusskilometer oberhalb des Wasserfalls.",
+            "url": "https://de.maddraxikon.com/index.php?title=Porcupine_River&oldid=124129",
+            "year": "2518"
+        },
+        "fallkante": {
+            "name": "Fallkante",
+            "title": "Über die Kante",
+            "kind": "other",
+            "category": "Über die Kante",
+            "description": "Matt trieb auf den Wasserfall zu. Mr. Black sprang ihm nach und erreichte ihn noch vor dem Absturz. Der Fluss war an der Fallkante rund 250 Meter breit.",
+            "note": "In der Bildmitte, wo der Fluss über die Kante stürzt.",
+            "url": "https://de.maddraxikon.com/index.php?title=Porcupine_River&oldid=124129",
+            "year": "2518"
+        },
+        "felswand": {
+            "name": "Felswand",
+            "title": "Hinter dem Wasser",
+            "kind": "other",
+            "category": "Über die Kante",
+            "description": "Beide Männer blieben am Seil hinter dem Wasservorhang hängen. Über die zerklüftete Wand und die steilen Ufer konnten sie sich mühsam hinaufarbeiten.",
+            "note": "Rechts unter der Kante hinter dem Wasservorhang.",
+            "url": "https://de.maddraxikon.com/index.php?title=Porcupine_River&oldid=124129",
+            "year": "2518"
+        },
+        "turmpunkt": {
+            "name": "Alter Turmpunkt",
+            "title": "Die alte Zuordnung",
+            "kind": "old",
+            "category": "Mx 65 · 237",
+            "description": "Der alte Plan setzte den Turm an die Mündung. Laut den aktuellen Ortsartikeln steht er genau im Zentrum der Kuppel bei Mayo. Die Erinnerung an Alaska in MX 102 weicht davon ab.",
+            "note": "Der frühere Schätzpunkt am Yukon lag weit westlich der Citysphere.",
+            "url": "https://de.maddraxikon.com/index.php?title=Central_Tower&oldid=125210",
+            "year": "2518"
+        },
+        "lagerpunkt": {
+            "name": "Früheres Lager",
+            "title": "Die alte Gerade",
+            "kind": "old",
+            "category": "Mx 68",
+            "description": "Der alte Punkt für den Autofriedhof lag deutlich östlich von Old Crow. Von dort führte eine Gerade direkt nach Alaska. Sie verband mehrere Schauplätze und beide Transportmittel.",
+            "note": "Frühere Schätzung östlich des Autofriedhofs.",
+            "url": "https://de.maddraxikon.com/index.php?title=Old_Crow&oldid=125214",
+            "year": "2518",
+            "cycle": 3
+        }
+    }
+}

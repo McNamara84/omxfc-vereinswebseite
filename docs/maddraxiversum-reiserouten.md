@@ -113,7 +113,9 @@ Der [Atlas von Washington](maddraxiversum-washington.md) zeigt den Umstieg auf d
 
 [Britisch-Kolumbien](maddraxiversum-britisch-kolumbien.md) schaltet mit Zyklus 3 die beiden Romanmarker für Wenkuuwa (MX 61) und die Felseninsel (MX 63) frei. Der alte Anker von MX 63 lag auf offener See. Die beiden Eissegleretappen treffen sich am Ostufer der Insel. Vom Landepunkt geht die Reise über die Inselpassagen vor Alaska, die Missionsstation und Skagway zum Lake Lindeman und weiter zum Bennett Lake. Der Grenzübergang am Chilkoot Pass und der Weg über das Eis sind Schätzungen. Der Atlas stellt die frühere Luftlinie und den rekonstruierten Kurs gegenüber.
 
-Grundlage für die 50 Romane und 41 Etappen sind die korrigierten Pläne `docs/plans/reiserouten/3-Expedition.md` und `docs/plans/reiserouten/4-Kratersee.md`. Der [Figma-Entwurf](https://www.figma.com/design/6Tau95fWdKDKxEzYjIWRUk/Maddraxiversum?node-id=271-230) und das [Prüfblatt](https://www.figma.com/design/6Tau95fWdKDKxEzYjIWRUk/Maddraxiversum?node-id=272-205) zeigen die Umsetzung am Kratersee.
+Im [Yukon-Territorium](maddraxiversum-yukon.md) sind die Romanmarker für MX 65 bei Mayo und MX 68 am Autofriedhof mit Zyklus 3 sichtbar. Der Eissegler folgt den Flüssen und der Abstecher zur Grotte ist als Fußweg erfasst. Am Porcupine trennen sich die Wege von Matt und Aruula in die Verfolgung am Ufer und die Fahrt auf dem Floß.
+
+Grundlage für die 50 Romane und 48 Etappen sind die korrigierten Pläne `docs/plans/reiserouten/3-Expedition.md` und `docs/plans/reiserouten/4-Kratersee.md`. Der [Figma-Entwurf](https://www.figma.com/design/6Tau95fWdKDKxEzYjIWRUk/Maddraxiversum?node-id=271-230) und das [Prüfblatt](https://www.figma.com/design/6Tau95fWdKDKxEzYjIWRUk/Maddraxiversum?node-id=272-205) zeigen die Umsetzung am Kratersee.
 
 Beim Wechsel zu Expedition oder Kratersee passt die Karte den Ausschnitt automatisch an die sichtbaren Routen an. Ohne Nebel zeigt sie bei gemeinsamer Auswahl den Weg beider Zyklen über die Datumsgrenze. Einzelne Schauplätze und Reiseabschnitte lassen sich über „Romanliste“ und „Etappen“ aufrufen.
 

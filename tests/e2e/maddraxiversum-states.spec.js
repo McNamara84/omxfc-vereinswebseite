@@ -899,3 +899,55 @@ test('British Columbia unlocks Wenkuuwa and the three historical interiors indep
     await list.locator('[data-site="lesesaal"]').click();
     await expect(dialog.locator('[data-plan-title]')).toHaveText('Ein Saal ohne Bücher');
 });
+
+test('Yukon unlocks the historical Citysphere and Central Tower independently of the Expedition', async ({ page }) => {
+    test.setTimeout(210_000);
+    await page.setViewportSize({ width: 1440, height: 980 });
+    await login(page, fixture('district-admin').email);
+    await visitFogMap(page, 64.282327, -135, 10);
+    const map = page.locator('#map');
+    const visible = () => map.evaluate(element =>
+        JSON.parse(element.dataset.places).find(place => place.name === 'Citysphere 01')?.visibleWithFog
+    );
+    expect(await visible()).toBe(false);
+    await map.getByRole('button', { name: /Yukon-Territorium .*20 Baxx freischalten/ }).click();
+    const purchase = page.waitForResponse('**/laender/yukon/freischalten');
+    await page.locator('[data-country-confirm]').click();
+    expect((await purchase).status()).toBe(201);
+    await expect.poll(visible, { timeout: 30_000 }).toBe(true);
+    await ready(page, '[data-maddraxiversum-map]');
+    await visitFogMap(page, 63.59137, -135.9044);
+    await expectDetailTiles(page, '501/1102', 12, 60_000);
+    await map.getByRole('button', { name: 'Citysphere 01 · Früherer Ort', exact: true }).press('Enter');
+    await page.getByRole('button', { name: 'Zur Citysphere bei Mayo' }).click();
+    const dialog = page.getByRole('dialog', { name: 'Schauplätze im Yukon-Territorium' });
+    const terrain = dialog.locator('.city-plan-map img');
+    const next = dialog.locator('[data-plan-next]');
+    const list = dialog.locator('[data-plan-landmarks]');
+    await expect(dialog.locator('[data-plan-groups]')).not.toContainText('Expedition');
+    await expect(dialog.locator('[data-plan-year]')).toHaveText('2556');
+    await expect(terrain).toHaveJSProperty('naturalWidth', 1152);
+    await next.press('Enter');
+    await expect(dialog.locator('[data-plan-year]')).toHaveText('2518');
+    await expect(list.getByRole('button')).toHaveCount(8);
+    await list.locator('[data-site="turm"]').press('Space');
+    await next.press('Enter');
+    await expect(terrain).toHaveAttribute('src', /\/yukon\/turm/);
+    await expect(terrain).toHaveJSProperty('naturalWidth', 1152);
+    await expect(list.getByRole('button')).toHaveCount(8);
+    await list.locator('[data-site="zellen"]').press('Enter');
+    await expect(dialog.locator('[data-plan-title]')).toHaveText('Unter der Wache');
+    const scan = await new AxeBuilder({ page })
+        .include('dialog[data-atlas="yukon"]')
+        .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
+        .analyze();
+    expect(scan.violations.map(({ id, nodes }) => [id, nodes.map(node => node.target)])).toEqual([]);
+    await page.setViewportSize({ width: 390, height: 844 });
+    await dialog.getByLabel('Beschriftungen').uncheck();
+    await list.locator('[data-site="lastenkorb"]').click();
+    await next.press('Enter');
+    await expect(terrain).toHaveAttribute('src', /\/yukon\/stadtpark/);
+    await expect(terrain).toHaveJSProperty('naturalWidth', 1152);
+    await expect(dialog.getByLabel('Beschriftungen')).not.toBeChecked();
+    await expect(dialog.locator('[data-plan-title]')).toHaveText('Der letzte Ausbruch');
+});
