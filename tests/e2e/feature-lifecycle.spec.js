@@ -87,7 +87,7 @@ countryTest('a member unlocks the map, Sveedi in the fog and Suizza in the table
     await expect(table.locator('caption')).toContainText('Südpolarmeer');
     const countries = [
         'suizza', 'doyzland', 'beljeq', 'fraace', 'britana', 'sveedi', 'thul-izela', 'new-york',
-        'new-jersey', 'sylvaania', 'district-of-columbia', 'maryland', 'floydaa', 'virginia', 'tennessee', 'north-carolina', 'south-carolina', 'georgia', 'texx', 'arkansas', 'new-mexico', 'oklahoma', 'arizona', 'nevada', 'calfoonien', 'oregon',
+        'new-jersey', 'sylvaania', 'district-of-columbia', 'maryland', 'floydaa', 'virginia', 'tennessee', 'north-carolina', 'south-carolina', 'georgia', 'texx', 'arkansas', 'new-mexico', 'oklahoma', 'arizona', 'nevada', 'calfoonien', 'oregon', 'washington',
     ];
     const cycles = ['Meeraka', 'Expedition', 'Kratersee'];
     await expect(table.getByText('Zuerst Maddraxiversum freischalten')).toHaveCount(countries.length + cycles.length + 1);
@@ -107,6 +107,7 @@ countryTest('a member unlocks the map, Sveedi in the fog and Suizza in the table
     await expect(table.getByRole('row').filter({ hasText: 'Nevada' })).toContainText('20 Baxx');
     await expect(table.getByRole('row').filter({ hasText: 'Calfoonien' })).toContainText('50 Baxx');
     await expect(table.getByRole('row').filter({ hasText: 'Oregon' })).toContainText('20 Baxx');
+    await expect(table.getByRole('row').filter({ hasText: 'Washington' })).toContainText('20 Baxx');
     await expect(table.getByRole('row').filter({ hasText: 'Virginia' })).toContainText('30 Baxx');
     await expect(table.getByRole('row').filter({ hasText: 'Floydaa' })).toContainText('30 Baxx');
     await expect(table.getByRole('row').filter({ hasText: 'Maryland' })).toContainText('30 Baxx');

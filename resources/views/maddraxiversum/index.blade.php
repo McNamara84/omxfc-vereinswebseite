@@ -154,6 +154,9 @@
             @if ($oregon)
                 @include('maddraxiversum.city-plan', ['plan' => $oregon, 'atlas' => 'oregon', 'name' => 'Oregon', 'title' => 'Schauplätze von Oregon'])
             @endif
+            @if ($washington)
+                @include('maddraxiversum.city-plan', ['plan' => $washington, 'atlas' => 'washington', 'name' => 'Washington', 'title' => 'Schauplätze von Washington'])
+            @endif
             @include('maddraxiversum.feedback')
             @if ($offers || $cycleOffers || $searchOffer)
                 @include('maddraxiversum.countries')

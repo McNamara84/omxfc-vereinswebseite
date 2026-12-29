@@ -845,10 +845,10 @@
                     "y": 751
                 },
                 {
-                    "name": "Eisgrenze 2518",
+                    "name": "Sjettle",
                     "kind": "track",
-                    "x": 668,
-                    "y": 87
+                    "x": 661,
+                    "y": 141
                 }
             ]
         },
@@ -1074,9 +1074,9 @@
             "title": "Um die Halbinsel",
             "category": "Zyklus 3",
             "year": "2518",
-            "description": "Über die Pazifa-See führt der Kurs westlich an der Olympic-Halbinsel vorbei. Von dort biegt er nach Osten in die Meerenge vor Vancouver Island ein. Am Eis wechselt die Gruppe auf den Eissegler.",
+            "description": "Das Schiff umrundet die Olympic-Halbinsel und fährt durch den Puget Sound nach Süden. Erst vor Seattle wechselt die Gruppe auf den Eissegler. Der genaue Kurs ist geschätzt.",
             "note": "Der Verlauf zwischen den belegten Stationen ist geschätzt.",
-            "url": "https://de.maddraxikon.com/index.php?title=Im_Reich_der_Tausend&oldid=122948",
+            "url": "https://de.maddraxikon.com/index.php?title=Washington_(Bundesstaat)&oldid=126122",
             "next": "seevergleich",
             "points": [],
             "more": [
@@ -1111,10 +1111,10 @@
             ],
             "worldLabels": [
                 {
-                    "name": "Eisgrenze 2518",
+                    "name": "Sjettle",
                     "kind": "track",
-                    "x": 837,
-                    "y": 27
+                    "x": 958,
+                    "y": 242
                 }
             ]
         },
@@ -1519,9 +1519,9 @@
             "title": "Der Umweg auf See",
             "category": "Zyklus 3",
             "year": "2518",
-            "description": "Die alte Gerade läuft über Land. Der neue Vorschlag folgt dem Wasser. Die Eisgrenze bei 48,4° N und 123,3° W bleibt der Schätzwert des Reiseplans für 2518. Der anschließende Eissegler startet am selben Punkt.",
-            "note": "Rosa markiert die frühere Luftlinie, Gold die angenäherte Route.",
-            "url": "https://de.maddraxikon.com/index.php?title=Im_Reich_der_Tausend&oldid=122948",
+            "description": "Die frühere Schätzung endete vor Vancouver Island. MX 69 nennt Seattle als Ausgangspunkt des Eisseglers. Der Schiffskurs führt deshalb weiter durch den Puget Sound bis an die Stadt.",
+            "note": "Rosa zeigt das frühere Ende der Schiffsetappe. Die goldene Wellenlinie folgt dem korrigierten Kurs.",
+            "url": "https://de.maddraxikon.com/index.php?title=Washington_(Bundesstaat)&oldid=126122",
             "next": "zeitstaende",
             "points": [],
             "more": [
@@ -1556,10 +1556,10 @@
             ],
             "worldLabels": [
                 {
-                    "name": "Eisgrenze 2518",
+                    "name": "Sjettle",
                     "kind": "track",
-                    "x": 837,
-                    "y": 27
+                    "x": 958,
+                    "y": 242
                 }
             ]
         },

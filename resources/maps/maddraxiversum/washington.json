@@ -1,0 +1,2791 @@
+{
+    "name": "Washington",
+    "sections": {
+        "meeraka": {
+            "group": "Karte",
+            "name": "Z6 · Meeraka",
+            "title": "An der Pazifa-See",
+            "category": "Meeraka",
+            "year": "2556",
+            "description": "Washington liegt an der Westküste Meerakas, zwischen Oregon und Kanda. Vom Meer zieht sich ein Netz aus Buchten weit ins Land. Sjettle liegt dort, wo die Eiswand das Wasser fast erreicht.",
+            "note": "",
+            "url": "https://de.maddraxikon.com/index.php?title=Washington_(Bundesstaat)&oldid=126122",
+            "next": "washington",
+            "points": [
+                {
+                    "site": "sjettle",
+                    "x": 491,
+                    "y": 393,
+                    "width": 96,
+                    "direction": "Stadt am Ostufer der Bucht, südöstlich der Spees’Nhidl.",
+                    "marker": true,
+                    "labelX": 369,
+                    "labelY": 393,
+                    "next": "stadtplan"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Sjettle",
+                    "text": "Stadt am Ostufer der Bucht, südöstlich der Spees’Nhidl."
+                }
+            ],
+            "mapImage": "karte-meeraka",
+            "zoom": 6,
+            "origin": [
+                2134,
+                5329
+            ],
+            "scale": 1,
+            "scaleWidth": 121,
+            "distance": "200 km",
+            "labels": [
+                {
+                    "name": "WASHINGTON",
+                    "kind": "state",
+                    "x": 614,
+                    "y": 430
+                },
+                {
+                    "name": "Pazifa-See",
+                    "kind": "water",
+                    "x": 255,
+                    "y": 384
+                }
+            ]
+        },
+        "washington": {
+            "group": "Karte",
+            "name": "Z7 · Staat",
+            "title": "Am Rand des Eises",
+            "category": "Washington",
+            "year": "2556",
+            "description": "Südlich von Sjettle wachsen Gras und einzelne Nadelbäume zwischen Felsen. Nördlich der Stadt schiebt sich das Eis fast bis an den Turm. Die Landschaftsausschnitte zeigen die Gegensätze im Bundesstaat.",
+            "note": "",
+            "url": "https://de.maddraxikon.com/index.php?title=Washington_(Bundesstaat)&oldid=126122",
+            "next": "kueste",
+            "points": [
+                {
+                    "site": "sjettle",
+                    "x": 426,
+                    "y": 372,
+                    "width": 96,
+                    "direction": "Stadt am Ostufer der Bucht, südöstlich der Spees’Nhidl.",
+                    "marker": true,
+                    "labelX": 304,
+                    "labelY": 372,
+                    "next": "stadtplan"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Sjettle",
+                    "text": "Stadt am Ostufer der Bucht, südöstlich der Spees’Nhidl."
+                }
+            ],
+            "mapImage": "karte-washington",
+            "zoom": 7,
+            "origin": [
+                4823,
+                11072
+            ],
+            "scale": 1,
+            "scaleWidth": 121,
+            "distance": "100 km",
+            "labels": [
+                {
+                    "name": "WASHINGTON",
+                    "kind": "state",
+                    "x": 629,
+                    "y": 420
+                },
+                {
+                    "name": "Pazifa-See",
+                    "kind": "water",
+                    "x": 125,
+                    "y": 388
+                }
+            ]
+        },
+        "kueste": {
+            "group": "Karte",
+            "name": "Z8 · Küste",
+            "title": "Meer und Berge",
+            "category": "Washington",
+            "year": "2556",
+            "description": "Die Halbinsel schirmt Sjettle vom offenen Meer ab. Wer aus Pootland mit dem Schiff kommt, muss weit nach Norden fahren, bevor sich der Weg nach Süden in die Bucht öffnet.",
+            "note": "",
+            "url": "https://de.maddraxikon.com/index.php?title=Washington_(Bundesstaat)&oldid=126122",
+            "next": "sund",
+            "points": [
+                {
+                    "site": "sjettle",
+                    "x": 497,
+                    "y": 350,
+                    "width": 96,
+                    "direction": "Stadt am Ostufer der Bucht, südöstlich der Spees’Nhidl.",
+                    "marker": true,
+                    "labelX": 375,
+                    "labelY": 350,
+                    "next": "stadtplan"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Sjettle",
+                    "text": "Stadt am Ostufer der Bucht, südöstlich der Spees’Nhidl."
+                }
+            ],
+            "mapImage": "karte-kueste",
+            "zoom": 8,
+            "origin": [
+                10001,
+                22538
+            ],
+            "scale": 1,
+            "scaleWidth": 121,
+            "distance": "50 km",
+            "labels": [
+                {
+                    "name": "WASHINGTON",
+                    "kind": "state",
+                    "x": 903,
+                    "y": 446
+                }
+            ]
+        },
+        "sund": {
+            "group": "Karte",
+            "name": "Z9 · Sund",
+            "title": "Die Meeresarme",
+            "category": "Washington",
+            "year": "2556",
+            "description": "Zwischen den Inseln verzweigt sich die Zufahrt nach Sjettle. Jenseits des Wassers steigt im Westen ein Gebirge auf. Im Osten reicht eine Zunge des Gletschers bis an die Stadt.",
+            "note": "",
+            "url": "https://de.maddraxikon.com/index.php?title=Sjettle&oldid=126123",
+            "next": "ufer",
+            "points": [
+                {
+                    "site": "sjettle",
+                    "x": 626,
+                    "y": 449,
+                    "width": 96,
+                    "direction": "Stadt am Ostufer der Bucht, südöstlich der Spees’Nhidl.",
+                    "marker": true,
+                    "labelX": 652,
+                    "labelY": 449,
+                    "next": "stadtplan"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Sjettle",
+                    "text": "Stadt am Ostufer der Bucht, südöstlich der Spees’Nhidl."
+                }
+            ],
+            "mapImage": "karte-sund",
+            "zoom": 9,
+            "origin": [
+                20370,
+                45327
+            ],
+            "scale": 1,
+            "scaleWidth": 121,
+            "distance": "25 km"
+        },
+        "ufer": {
+            "group": "Karte",
+            "name": "Z10 · Tal",
+            "title": "Zwischen zwei Ufern",
+            "category": "Sjettle",
+            "year": "2556",
+            "description": "Die Stadt liegt im Tal zwischen Meer und See. Von oben ist nordöstlich des Zentrums ein grüner Fleck im Eis zu erkennen. Dort liegt das abgeschlossene Tal Nih’wana.",
+            "note": "",
+            "url": "https://de.maddraxikon.com/index.php?title=Sjettle&oldid=126123",
+            "next": "turm",
+            "points": [
+                {
+                    "site": "sjettle",
+                    "x": 623,
+                    "y": 402,
+                    "width": 96,
+                    "direction": "Stadt am Ostufer der Bucht, südöstlich der Spees’Nhidl.",
+                    "marker": true,
+                    "labelX": 649,
+                    "labelY": 402,
+                    "next": "stadtplan"
+                },
+                {
+                    "site": "nihwana",
+                    "x": 637,
+                    "y": 345,
+                    "width": 96,
+                    "direction": "Im Eis nordöstlich des Turms.",
+                    "marker": true,
+                    "labelX": 663,
+                    "labelY": 345,
+                    "next": "nihwana"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Sjettle",
+                    "text": "Stadt am Ostufer der Bucht, südöstlich der Spees’Nhidl."
+                },
+                {
+                    "heading": "Nih’wana",
+                    "text": "Im Eis nordöstlich des Turms."
+                }
+            ],
+            "mapImage": "karte-ufer",
+            "zoom": 10,
+            "origin": [
+                41370,
+                91150
+            ],
+            "scale": 1,
+            "scaleWidth": 116,
+            "distance": "12 km"
+        },
+        "turm": {
+            "group": "Karte",
+            "name": "Z11 · Eis",
+            "title": "Die Spees’Nhidl",
+            "category": "Wahrzeichen",
+            "year": "2556",
+            "description": "Die frühere Space Needle hat eine abgeknickte Spitze. Als Matt und Aruula im Oktober 2545 ankamen, begann der Gletscher nur etwa 50 Meter hinter ihrem Fundament.",
+            "note": "",
+            "url": "https://de.maddraxikon.com/index.php?title=Spees%27Nhidl&oldid=126124",
+            "next": "sjettle",
+            "points": [
+                {
+                    "site": "sjettle",
+                    "x": 588,
+                    "y": 436,
+                    "width": 96,
+                    "direction": "Stadt am Ostufer der Bucht, südöstlich der Spees’Nhidl.",
+                    "marker": true,
+                    "labelX": 614,
+                    "labelY": 443,
+                    "next": "stadtplan"
+                },
+                {
+                    "site": "eiswand",
+                    "x": 563,
+                    "y": 405,
+                    "width": 123,
+                    "direction": "Zwischen Stadtkern und Gletscher, südwestlich des Tals.",
+                    "marker": true,
+                    "labelX": 414,
+                    "labelY": 398,
+                    "next": "eiswand"
+                },
+                {
+                    "site": "nihwana",
+                    "x": 616,
+                    "y": 323,
+                    "width": 96,
+                    "direction": "Im Eis nordöstlich des Turms.",
+                    "marker": true,
+                    "labelX": 642,
+                    "labelY": 323,
+                    "next": "nihwana"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Sjettle",
+                    "text": "Stadt am Ostufer der Bucht, südöstlich der Spees’Nhidl."
+                },
+                {
+                    "heading": "Spees’Nhidl",
+                    "text": "Zwischen Stadtkern und Gletscher, südwestlich des Tals."
+                },
+                {
+                    "heading": "Nih’wana",
+                    "text": "Im Eis nordöstlich des Turms."
+                }
+            ],
+            "mapImage": "karte-turm",
+            "zoom": 11,
+            "origin": [
+                83397,
+                182668
+            ],
+            "scale": 1,
+            "scaleWidth": 116,
+            "distance": "6 km"
+        },
+        "sjettle": {
+            "group": "Karte",
+            "name": "Z12 · Sjettle",
+            "title": "Sjettle und Nih’wana",
+            "category": "Ortsblätter",
+            "year": "2556",
+            "description": "Über Sjettle erreichst du die Talennsho, über die Spees’Nhidl den Schnitt durch die Eiswand und über Nih’wana den Talplan. Die Pläne zeigen den Besuch von Matt und Aruula im Oktober 2545.",
+            "note": "",
+            "url": "https://de.maddraxikon.com/index.php?title=Sjettle&oldid=126123",
+            "next": "stadtplan",
+            "points": [
+                {
+                    "site": "sjettle",
+                    "x": 558,
+                    "y": 466,
+                    "width": 96,
+                    "direction": "Stadt am Ostufer der Bucht, südöstlich der Spees’Nhidl.",
+                    "marker": true,
+                    "labelX": 584,
+                    "labelY": 466,
+                    "next": "stadtplan"
+                },
+                {
+                    "site": "eiswand",
+                    "x": 508,
+                    "y": 404,
+                    "width": 123,
+                    "direction": "Zwischen Stadtkern und Gletscher, südwestlich des Tals.",
+                    "marker": true,
+                    "labelX": 359,
+                    "labelY": 404,
+                    "next": "eiswand"
+                },
+                {
+                    "site": "nihwana",
+                    "x": 614,
+                    "y": 239,
+                    "width": 96,
+                    "direction": "Im Eis nordöstlich des Turms.",
+                    "marker": true,
+                    "labelX": 640,
+                    "labelY": 239,
+                    "next": "nihwana"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Sjettle",
+                    "text": "Stadt am Ostufer der Bucht, südöstlich der Spees’Nhidl."
+                },
+                {
+                    "heading": "Spees’Nhidl",
+                    "text": "Zwischen Stadtkern und Gletscher, südwestlich des Tals."
+                },
+                {
+                    "heading": "Nih’wana",
+                    "text": "Im Eis nordöstlich des Turms."
+                }
+            ],
+            "mapImage": "karte-sjettle",
+            "zoom": 12,
+            "origin": [
+                167412,
+                365742
+            ],
+            "scale": 1,
+            "scaleWidth": 116,
+            "distance": "3 km"
+        },
+        "westkueste": {
+            "group": "Landschaft",
+            "name": "Westküste",
+            "title": "Die Nordwestspitze",
+            "category": "Pazifa-see",
+            "year": "2556",
+            "description": "Die Meerenge führt von der offenen See in die verzweigten Binnengewässer. Ihr südliches Ufer gehört zu Washington. Für den Küstenverlauf gilt das Höhenmodell mit acht Metern höherem Meeresspiegel.",
+            "note": "",
+            "url": "https://de.maddraxikon.com/index.php?title=Washington_(Bundesstaat)&oldid=126122",
+            "next": "kuestengebirge",
+            "points": [],
+            "more": [
+                {
+                    "heading": "Landschaft",
+                    "text": "Hinter Sjettle erstreckt sich ein großer Gletscher. Die nördliche Ausdehnung und die Schneehöhen der Gebirge sind aus Relief und Beschreibungen angenähert."
+                }
+            ],
+            "mapImage": "karte-westkueste",
+            "zoom": 12,
+            "origin": [
+                160876,
+                362535
+            ],
+            "scale": 1,
+            "scaleWidth": 118,
+            "distance": "3 km"
+        },
+        "kuestengebirge": {
+            "group": "Landschaft",
+            "name": "Küstengipfel",
+            "title": "Über den Fjorden",
+            "category": "Relief",
+            "year": "2556",
+            "description": "Schroffe Kämme trennen den offenen Pazifik vom Sund. Der Schnee auf den höheren Rücken folgt dem Gelände. Für einzelne Gipfel ist hier kein eigener Name aus dem Jahr 2556 belegt.",
+            "note": "",
+            "url": "https://de.maddraxikon.com/index.php?title=Washington_(Bundesstaat)&oldid=126122",
+            "next": "huegelland",
+            "points": [],
+            "more": [
+                {
+                    "heading": "Landschaft",
+                    "text": "Hinter Sjettle erstreckt sich ein großer Gletscher. Die nördliche Ausdehnung und die Schneehöhen der Gebirge sind aus Relief und Beschreibungen angenähert."
+                }
+            ],
+            "mapImage": "karte-kuestengebirge",
+            "zoom": 12,
+            "origin": [
+                163573,
+                364481
+            ],
+            "scale": 1,
+            "scaleWidth": 117,
+            "distance": "3 km"
+        },
+        "huegelland": {
+            "group": "Landschaft",
+            "name": "Hügelland",
+            "title": "Bäume zwischen Felsen",
+            "category": "Südlich von sjettle",
+            "year": "2556",
+            "description": "Wo Matt sich an Regenwald erinnert, sieht er 2545 karge Hänge, Gras und vereinzelte Nadelbäume. Südlich der Stadt sind mehrere Dörfer erwähnt. Ihre Zahl und ihre Lagen sind unbekannt.",
+            "note": "",
+            "url": "https://de.maddraxikon.com/index.php?title=Washington_(Bundesstaat)&oldid=126122",
+            "next": "jagdhuette",
+            "points": [],
+            "more": [
+                {
+                    "heading": "Landschaft",
+                    "text": "Hinter Sjettle erstreckt sich ein großer Gletscher. Die nördliche Ausdehnung und die Schneehöhen der Gebirge sind aus Relief und Beschreibungen angenähert."
+                }
+            ],
+            "mapImage": "karte-huegelland",
+            "zoom": 12,
+            "origin": [
+                167910,
+                367035
+            ],
+            "scale": 1,
+            "scaleWidth": 116,
+            "distance": "3 km"
+        },
+        "schneekamm": {
+            "group": "Landschaft",
+            "name": "Schneekamm",
+            "title": "Die hohen Rücken",
+            "category": "Relief",
+            "year": "2556",
+            "description": "Am Gebirgskamm wechseln steile Flanken mit langen, verschneiten Rücken. Die Form folgt dem heutigen Relief. Die Schneegrenze ist eine Annäherung für das Kartenjahr.",
+            "note": "",
+            "url": "https://de.maddraxikon.com/index.php?title=Washington_(Bundesstaat)&oldid=126122",
+            "next": "binnenland",
+            "points": [],
+            "more": [
+                {
+                    "heading": "Landschaft",
+                    "text": "Hinter Sjettle erstreckt sich ein großer Gletscher. Die nördliche Ausdehnung und die Schneehöhen der Gebirge sind aus Relief und Beschreibungen angenähert."
+                }
+            ],
+            "mapImage": "karte-schneekamm",
+            "zoom": 12,
+            "origin": [
+                169052,
+                369067
+            ],
+            "scale": 1,
+            "scaleWidth": 115,
+            "distance": "3 km"
+        },
+        "binnenland": {
+            "group": "Landschaft",
+            "name": "Binnenland",
+            "title": "Jenseits der Berge",
+            "category": "Relief",
+            "year": "2556",
+            "description": "Im Osten liegen breite Flusstäler und offene Hochflächen. Das Relief folgt dem Höhenmodell. Die trockeneren Farben sind eine Entscheidung für den Entwurf.",
+            "note": "",
+            "url": "https://de.maddraxikon.com/index.php?title=Washington_(Bundesstaat)&oldid=126122",
+            "next": "suedeingang",
+            "points": [],
+            "more": [
+                {
+                    "heading": "Landschaft",
+                    "text": "Hinter Sjettle erstreckt sich ein großer Gletscher. Die nördliche Ausdehnung und die Schneehöhen der Gebirge sind aus Relief und Beschreibungen angenähert."
+                }
+            ],
+            "mapImage": "karte-binnenland",
+            "zoom": 10,
+            "origin": [
+                43374,
+                91754
+            ],
+            "scale": 1,
+            "scaleWidth": 115,
+            "distance": "12 km"
+        },
+        "suedeingang": {
+            "group": "Landschaft",
+            "name": "Südgrenze",
+            "title": "An der Grenze",
+            "category": "Oregon und washington",
+            "year": "2556",
+            "description": "Hier erreicht die Wasserstraße von der Bucht bei Pootland die offene See. Die schmale Fahrrinne im Grenzfluss bleibt auch bei einzeln freigeschaltetem Oregon befahrbar.",
+            "note": "",
+            "url": "https://de.maddraxikon.com/index.php?title=Pootland&oldid=125174",
+            "next": "eiswueste",
+            "points": [],
+            "more": [
+                {
+                    "heading": "Landschaft",
+                    "text": "Hinter Sjettle erstreckt sich ein großer Gletscher. Die nördliche Ausdehnung und die Schneehöhen der Gebirge sind aus Relief und Beschreibungen angenähert."
+                }
+            ],
+            "mapImage": "karte-suedeingang",
+            "zoom": 10,
+            "origin": [
+                40669,
+                92716
+            ],
+            "scale": 1,
+            "scaleWidth": 113,
+            "distance": "12 km"
+        },
+        "eiswueste": {
+            "group": "Landschaft",
+            "name": "Eiswüste",
+            "title": "Nördlich des Tals",
+            "category": "Eiswüste",
+            "year": "2556",
+            "description": "Hinter Nih’wana beginnt eine Eiswüste. Matt und Aruula verlassen das Tal 2545 mit PROTO nach Norden. Wie weit der Gletscher 2556 reicht, lässt sich aus dieser Fahrt nicht genau ableiten.",
+            "note": "",
+            "url": "https://de.maddraxikon.com/index.php?title=Eisw%C3%BCste_(Meeraka)&oldid=123787",
+            "next": "talmitte",
+            "points": [],
+            "more": [
+                {
+                    "heading": "Landschaft",
+                    "text": "Hinter Sjettle erstreckt sich ein großer Gletscher. Die nördliche Ausdehnung und die Schneehöhen der Gebirge sind aus Relief und Beschreibungen angenähert."
+                }
+            ],
+            "mapImage": "karte-eiswueste",
+            "zoom": 11,
+            "origin": [
+                84941,
+                180999
+            ],
+            "scale": 1,
+            "scaleWidth": 118,
+            "distance": "6 km"
+        },
+        "talmitte": {
+            "group": "Landschaft",
+            "name": "Tal im Eis",
+            "title": "Eine grüne Insel",
+            "category": "Nih’wana",
+            "year": "2556",
+            "description": "Eiswände schließen den Talkessel ringsum ein. Aus dem Nordtunnel gelangt man in die Eiswüste. Das letzte Stück der Flucht ist nur im Talplan verzeichnet, da die Mündung im Eis keinen gesicherten Kartenpunkt hat.",
+            "note": "",
+            "url": "https://de.maddraxikon.com/index.php?title=Nih%27wana&oldid=126125",
+            "next": "nihwana",
+            "points": [
+                {
+                    "site": "sjettle",
+                    "x": 518,
+                    "y": 717,
+                    "width": 96,
+                    "direction": "Stadt am Ostufer der Bucht, südöstlich der Spees’Nhidl.",
+                    "marker": true,
+                    "labelX": 544,
+                    "labelY": 717,
+                    "next": "stadtplan"
+                },
+                {
+                    "site": "eiswand",
+                    "x": 468,
+                    "y": 655,
+                    "width": 123,
+                    "direction": "Zwischen Stadtkern und Gletscher, südwestlich des Tals.",
+                    "marker": true,
+                    "labelX": 319,
+                    "labelY": 655,
+                    "next": "eiswand"
+                },
+                {
+                    "site": "nihwana",
+                    "x": 574,
+                    "y": 490,
+                    "width": 96,
+                    "direction": "Im Eis nordöstlich des Turms.",
+                    "marker": true,
+                    "labelX": 600,
+                    "labelY": 490,
+                    "next": "nihwana"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Sjettle",
+                    "text": "Stadt am Ostufer der Bucht, südöstlich der Spees’Nhidl."
+                },
+                {
+                    "heading": "Spees’Nhidl",
+                    "text": "Zwischen Stadtkern und Gletscher, südwestlich des Tals."
+                },
+                {
+                    "heading": "Nih’wana",
+                    "text": "Im Eis nordöstlich des Turms."
+                }
+            ],
+            "mapImage": "karte-talmitte",
+            "zoom": 12,
+            "origin": [
+                167452,
+                365491
+            ],
+            "scale": 1,
+            "scaleWidth": 117,
+            "distance": "3 km"
+        },
+        "stadtplan": {
+            "group": "Sjettle",
+            "name": "Stadtplan",
+            "title": "Sjettle",
+            "category": "Stadtplan",
+            "year": "2545",
+            "description": "Knapp 3.000 Menschen leben in der Stadt, als Matt und Aruula Schutz vor dem Schneesturm suchen. Mittelpunkt der Talennsho ist ein großes Zelt am Turm. Die Nummern führen zu den Schauplätzen.",
+            "note": "Die Anordnung der Schauplätze ist angenähert.",
+            "url": "https://de.maddraxikon.com/index.php?title=Sjettle&oldid=126123",
+            "next": "stadtplan",
+            "nextSite": "zelt",
+            "points": [
+                {
+                    "site": "zelt",
+                    "x": 442,
+                    "y": 325,
+                    "width": 96,
+                    "direction": "Am Turmfuß, rechts vom Tempel und links vom Markt.",
+                    "marker": true,
+                    "labelX": 468,
+                    "labelY": 325,
+                    "next": "stadtplan",
+                    "nextSite": "markt",
+                    "pinNumber": 1
+                },
+                {
+                    "site": "markt",
+                    "x": 519,
+                    "y": 347,
+                    "width": 96,
+                    "direction": "An der Ostseite des Zelts, zwischen Manege und Wohnviertel.",
+                    "marker": true,
+                    "labelX": 545,
+                    "labelY": 375,
+                    "next": "stadtplan",
+                    "nextSite": "hool",
+                    "pinNumber": 2
+                },
+                {
+                    "site": "hool",
+                    "x": 331,
+                    "y": 494,
+                    "width": 169,
+                    "direction": "Am Wasser links unterhalb der Manege.",
+                    "marker": true,
+                    "labelX": 136,
+                    "labelY": 494,
+                    "next": "eiswand",
+                    "nextSite": "tempelweg",
+                    "pinNumber": 3
+                },
+                {
+                    "site": "gilde",
+                    "x": 936,
+                    "y": 628,
+                    "width": 178,
+                    "direction": "Im ummauerten Viertel rechts unten, östlich der Hochhäuser.",
+                    "marker": true,
+                    "labelX": 732,
+                    "labelY": 628,
+                    "next": "stadtplan",
+                    "nextSite": "ruinen",
+                    "pinNumber": 4
+                },
+                {
+                    "site": "ruinen",
+                    "x": 601,
+                    "y": 366,
+                    "width": 123,
+                    "direction": "Hinter den Marktständen, zwischen Zelt und Gildenhaus.",
+                    "marker": true,
+                    "labelX": 627,
+                    "labelY": 338,
+                    "next": "stadtplan",
+                    "nextSite": "rand",
+                    "pinNumber": 5
+                },
+                {
+                    "site": "rand",
+                    "x": 306,
+                    "y": 671,
+                    "width": 105,
+                    "direction": "Am unteren Stadtrand, südlich des Tempels.",
+                    "marker": true,
+                    "labelX": 175,
+                    "labelY": 671,
+                    "next": "stadtplan",
+                    "nextSite": "turm",
+                    "pinNumber": 6
+                },
+                {
+                    "site": "turm",
+                    "x": 426,
+                    "y": 122,
+                    "width": 123,
+                    "direction": "Am Eis hinter der Manege, gegenüber der Plattform in der Eiswand.",
+                    "marker": true,
+                    "labelX": 452,
+                    "labelY": 122,
+                    "next": "eiswand",
+                    "pinNumber": 7
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Manege",
+                    "text": "Am Turmfuß, rechts vom Tempel und links vom Markt."
+                },
+                {
+                    "heading": "Markt",
+                    "text": "An der Ostseite des Zelts, zwischen Manege und Wohnviertel."
+                },
+                {
+                    "heading": "Hool-Futs-Tempel",
+                    "text": "Am Wasser links unterhalb der Manege."
+                },
+                {
+                    "heading": "Anwesen der Gilde",
+                    "text": "Im ummauerten Viertel rechts unten, östlich der Hochhäuser."
+                },
+                {
+                    "heading": "Wohnviertel",
+                    "text": "Hinter den Marktständen, zwischen Zelt und Gildenhaus."
+                },
+                {
+                    "heading": "Stadtrand",
+                    "text": "Am unteren Stadtrand, südlich des Tempels."
+                },
+                {
+                    "heading": "Spees’Nhidl",
+                    "text": "Am Eis hinter der Manege, gegenüber der Plattform in der Eiswand."
+                }
+            ],
+            "diagramImage": "stadtplan"
+        },
+        "eiswand": {
+            "group": "Eiswand",
+            "name": "Schnitt",
+            "title": "50 Meter bis zum Eis",
+            "category": "Sjettle",
+            "year": "2545",
+            "description": "Zwischen Turmfuß und Gletscher liegen etwa 50 Meter. Der Turm ist fast 200 Meter hoch. Der Schnitt zieht den Abstand in die Breite, damit Seil, Netz und die getrennten Zugänge erkennbar bleiben.",
+            "note": "Schematischer Schnitt mit gestrecktem Abstand zwischen Turm und Eiswand.",
+            "url": "https://de.maddraxikon.com/index.php?title=Spees%27Nhidl&oldid=126124",
+            "next": "eiswand",
+            "nextSite": "deck",
+            "points": [
+                {
+                    "site": "deck",
+                    "x": 260,
+                    "y": 250,
+                    "width": 105,
+                    "direction": "Links am Turm, gegenüber der Öffnung im Gletscher.",
+                    "marker": true,
+                    "labelX": 129,
+                    "labelY": 250,
+                    "next": "eiswand",
+                    "nextSite": "seil",
+                    "pinNumber": 1
+                },
+                {
+                    "site": "seil",
+                    "x": 550,
+                    "y": 280,
+                    "width": 105,
+                    "direction": "Zwischen der Plattform links und dem Zugang in der Eiswand rechts.",
+                    "marker": true,
+                    "labelX": 576,
+                    "labelY": 280,
+                    "next": "eiswand",
+                    "nextSite": "netz",
+                    "pinNumber": 2
+                },
+                {
+                    "site": "netz",
+                    "x": 560,
+                    "y": 389,
+                    "width": 96,
+                    "direction": "Unter dem Seil zwischen Turm und Gletscher.",
+                    "marker": true,
+                    "labelX": 586,
+                    "labelY": 389,
+                    "next": "eiswand",
+                    "nextSite": "rutsche",
+                    "pinNumber": 3
+                },
+                {
+                    "site": "rutsche",
+                    "x": 833,
+                    "y": 303,
+                    "width": 114,
+                    "direction": "Rechts am Ende des Seils, hoch über dem unteren Tunnel.",
+                    "marker": true,
+                    "labelX": 859,
+                    "labelY": 303,
+                    "next": "nihwana",
+                    "pinNumber": 4
+                },
+                {
+                    "site": "wache",
+                    "x": 789,
+                    "y": 731,
+                    "width": 114,
+                    "direction": "Unten am Eisfuß, unterhalb des Tempeltunnels.",
+                    "marker": true,
+                    "labelX": 649,
+                    "labelY": 731,
+                    "next": "eiswand",
+                    "nextSite": "tempelweg",
+                    "pinNumber": 5
+                },
+                {
+                    "site": "tempelweg",
+                    "x": 932,
+                    "y": 677,
+                    "width": 132,
+                    "direction": "Durch die untere Öffnung rechts, über den Wachhöhlen.",
+                    "marker": true,
+                    "labelX": 958,
+                    "labelY": 677,
+                    "next": "nihwana",
+                    "nextSite": "talweg",
+                    "pinNumber": 6
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Plattform",
+                    "text": "Links am Turm, gegenüber der Öffnung im Gletscher."
+                },
+                {
+                    "heading": "Stahlseil",
+                    "text": "Zwischen der Plattform links und dem Zugang in der Eiswand rechts."
+                },
+                {
+                    "heading": "Fangnetz",
+                    "text": "Unter dem Seil zwischen Turm und Gletscher."
+                },
+                {
+                    "heading": "Eisrutsche",
+                    "text": "Rechts am Ende des Seils, hoch über dem unteren Tunnel."
+                },
+                {
+                    "heading": "Wachhöhlen",
+                    "text": "Unten am Eisfuß, unterhalb des Tempeltunnels."
+                },
+                {
+                    "heading": "Tempeltunnel",
+                    "text": "Durch die untere Öffnung rechts, über den Wachhöhlen."
+                }
+            ],
+            "diagramImage": "eiswand",
+            "measure": {
+                "start": [
+                    265,
+                    105
+                ],
+                "end": [
+                    815,
+                    105
+                ],
+                "label": "50 m am Boden"
+            }
+        },
+        "nihwana": {
+            "group": "Nih’wana",
+            "name": "Talplan",
+            "title": "Nih’wana",
+            "category": "Warmes tal",
+            "year": "2545",
+            "description": "Matt schätzt die Lufttemperatur auf fast 20 Grad. Eine Gasquelle unter dem Tal liefert die Wärme. Die steilen Eiswände ringsum verbergen ein Dorf, Obstgärten und einen weißen Tempel.",
+            "note": "Die Anordnung der Schauplätze ist angenähert.",
+            "url": "https://de.maddraxikon.com/index.php?title=Nih%27wana&oldid=126125",
+            "next": "nihwana",
+            "nextSite": "feld",
+            "points": [
+                {
+                    "site": "feld",
+                    "x": 464,
+                    "y": 372,
+                    "width": 178,
+                    "direction": "Links vom Dorf, oberhalb der Brücke.",
+                    "marker": true,
+                    "labelX": 260,
+                    "labelY": 344,
+                    "next": "nihwana",
+                    "nextSite": "bach",
+                    "pinNumber": 1
+                },
+                {
+                    "site": "bach",
+                    "x": 467,
+                    "y": 565,
+                    "width": 96,
+                    "direction": "Am Bach zwischen Obstgarten und Talzugang.",
+                    "marker": true,
+                    "labelX": 345,
+                    "labelY": 593,
+                    "next": "nihwana",
+                    "nextSite": "dorf",
+                    "pinNumber": 2
+                },
+                {
+                    "site": "dorf",
+                    "x": 770,
+                    "y": 497,
+                    "width": 96,
+                    "direction": "Rechts des Bachs, am Fuß der Tempeltreppe.",
+                    "marker": true,
+                    "labelX": 796,
+                    "labelY": 497,
+                    "next": "nihwana",
+                    "nextSite": "tempel",
+                    "pinNumber": 3
+                },
+                {
+                    "site": "tempel",
+                    "x": 767,
+                    "y": 235,
+                    "width": 141,
+                    "direction": "Oberhalb des Dorfes auf der rechten Talseite.",
+                    "marker": true,
+                    "labelX": 793,
+                    "labelY": 207,
+                    "next": "nihwana",
+                    "nextSite": "hof",
+                    "pinNumber": 4
+                },
+                {
+                    "site": "hof",
+                    "x": 837,
+                    "y": 358,
+                    "width": 178,
+                    "direction": "Rechts unterhalb des Tempels, neben der Freitreppe.",
+                    "marker": true,
+                    "labelX": 863,
+                    "labelY": 386,
+                    "next": "nihwana",
+                    "nextSite": "norden",
+                    "pinNumber": 5
+                },
+                {
+                    "site": "talweg",
+                    "x": 598,
+                    "y": 695,
+                    "width": 105,
+                    "direction": "Am unteren Talrand, südöstlich der Brücke.",
+                    "marker": true,
+                    "labelX": 467,
+                    "labelY": 695,
+                    "next": "eiswand",
+                    "nextSite": "rutsche",
+                    "pinNumber": 6
+                },
+                {
+                    "site": "norden",
+                    "x": 555,
+                    "y": 235,
+                    "width": 114,
+                    "direction": "Am oberen Talrand zwischen Tempel und Obstgarten.",
+                    "marker": true,
+                    "labelX": 415,
+                    "labelY": 235,
+                    "next": "eiswueste",
+                    "pinNumber": 7
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Gärten und Felder",
+                    "text": "Links vom Dorf, oberhalb der Brücke."
+                },
+                {
+                    "heading": "Brücke",
+                    "text": "Am Bach zwischen Obstgarten und Talzugang."
+                },
+                {
+                    "heading": "Dorf",
+                    "text": "Rechts des Bachs, am Fuß der Tempeltreppe."
+                },
+                {
+                    "heading": "Weißer Tempel",
+                    "text": "Oberhalb des Dorfes auf der rechten Talseite."
+                },
+                {
+                    "heading": "Hof und Gasflamme",
+                    "text": "Rechts unterhalb des Tempels, neben der Freitreppe."
+                },
+                {
+                    "heading": "Südzugang",
+                    "text": "Am unteren Talrand, südöstlich der Brücke."
+                },
+                {
+                    "heading": "Nordtunnel",
+                    "text": "Am oberen Talrand zwischen Tempel und Obstgarten."
+                }
+            ],
+            "diagramImage": "nihwana"
+        },
+        "rueckblick": {
+            "group": "1992",
+            "name": "Überblick",
+            "title": "Zwei Täler",
+            "category": "Washington",
+            "year": "1992",
+            "description": "Deer Meadow liegt im Rückblick am Wind River im Süden. Viel weiter nördlich verläuft der Highway 2. Die räumliche Trennung ist gewollt. Eine durchgehende Fahrstrecke lässt sich daraus nicht ableiten.",
+            "note": "",
+            "url": "https://de.maddraxikon.com/index.php?title=Washington_(Bundesstaat)&oldid=126122",
+            "next": "wind-river",
+            "points": [
+                {
+                    "site": "deer",
+                    "x": 582,
+                    "y": 676,
+                    "width": 123,
+                    "direction": "Am Westufer des Wind River im Süden von Washington.",
+                    "marker": true,
+                    "labelX": 608,
+                    "labelY": 676,
+                    "next": "ortsplan"
+                },
+                {
+                    "site": "ev",
+                    "x": 529,
+                    "y": 100,
+                    "width": 96,
+                    "direction": "Nördlich von Seattle, westlich der Rast am Highway 2.",
+                    "marker": true,
+                    "labelX": 407,
+                    "labelY": 100,
+                    "next": "highway"
+                },
+                {
+                    "site": "inn",
+                    "x": 681,
+                    "y": 172,
+                    "width": 160,
+                    "direction": "Östlich von Everett im Tal am Highway 2.",
+                    "marker": true,
+                    "labelX": 707,
+                    "labelY": 172,
+                    "next": "gasthaus"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Deer Meadow",
+                    "text": "Am Westufer des Wind River im Süden von Washington."
+                },
+                {
+                    "heading": "Everett",
+                    "text": "Nördlich von Seattle, westlich der Rast am Highway 2."
+                },
+                {
+                    "heading": "Lamplighter Inn",
+                    "text": "Östlich von Everett im Tal am Highway 2."
+                }
+            ],
+            "mapImage": "karte-rueckblick",
+            "zoom": 8,
+            "origin": [
+                9992,
+                22687
+            ],
+            "scale": 1,
+            "scaleWidth": 120,
+            "distance": "50 km"
+        },
+        "wind-river": {
+            "group": "1992",
+            "name": "Wind River",
+            "title": "Im Süden",
+            "category": "Wind river",
+            "year": "1992",
+            "description": "Das Maddraxikon nennt den Wind River und die Umgebung Seattles. Der reale Fluss liegt weit im Süden. Der Entwurf folgt dem Gewässer und zeigt den Ortskern am bewaldeten Westufer.",
+            "note": "",
+            "url": "https://de.maddraxikon.com/index.php?title=Deer_Meadow&oldid=126127",
+            "next": "deer-meadow",
+            "points": [
+                {
+                    "site": "deer",
+                    "x": 578,
+                    "y": 340,
+                    "width": 123,
+                    "direction": "Am Westufer des Wind River im Süden von Washington.",
+                    "marker": true,
+                    "labelX": 604,
+                    "labelY": 340,
+                    "next": "ortsplan"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Deer Meadow",
+                    "text": "Am Westufer des Wind River im Süden von Washington."
+                }
+            ],
+            "mapImage": "karte-wind-river",
+            "zoom": 12,
+            "origin": [
+                168606,
+                373470
+            ],
+            "scale": 1,
+            "scaleWidth": 113,
+            "distance": "3 km"
+        },
+        "deer-meadow": {
+            "group": "1992",
+            "name": "Kleinstadt",
+            "title": "Deer Meadow",
+            "category": "Rückblick",
+            "year": "1992",
+            "description": "Zwischen Douglasien, Ponderosa-Kiefern und Laubbäumen liegt eine kleine Holzfällerstadt. Im Winter 1992 wird sie zum Schauplatz einer Reihe rätselhafter Gewalttaten.",
+            "note": "",
+            "url": "https://de.maddraxikon.com/index.php?title=Deer_Meadow&oldid=126127",
+            "next": "ortsplan",
+            "points": [
+                {
+                    "site": "deer",
+                    "x": 587,
+                    "y": 411,
+                    "width": 123,
+                    "direction": "Am Westufer des Wind River im Süden von Washington.",
+                    "marker": true,
+                    "labelX": 613,
+                    "labelY": 411,
+                    "next": "ortsplan"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Deer Meadow",
+                    "text": "Am Westufer des Wind River im Süden von Washington."
+                }
+            ],
+            "mapImage": "karte-deer-meadow",
+            "zoom": 12,
+            "origin": [
+                168597,
+                373399
+            ],
+            "scale": 1,
+            "scaleWidth": 113,
+            "distance": "3 km"
+        },
+        "lichtung": {
+            "group": "1992",
+            "name": "Lichtung",
+            "title": "Im Wald",
+            "category": "Nächtlicher weg",
+            "year": "1992",
+            "description": "An einer Lichtung mit gestürzten Bäumen beginnt ein Pfad, der sich nur nachts öffnet. Nokina kennt ihn. Lage und Abstand zum Ort sind geschätzt. Den Weg gibt es nur in diesem Rückblick.",
+            "note": "",
+            "url": "https://de.maddraxikon.com/index.php?title=Deer_Meadow&oldid=126127",
+            "next": "grotte",
+            "points": [
+                {
+                    "site": "deer",
+                    "x": 680,
+                    "y": 398,
+                    "width": 123,
+                    "direction": "Am Westufer des Wind River im Süden von Washington.",
+                    "marker": true,
+                    "labelX": 706,
+                    "labelY": 398,
+                    "next": "ortsplan"
+                },
+                {
+                    "site": "licht",
+                    "x": 515,
+                    "y": 322,
+                    "width": 96,
+                    "direction": "Im Wald nordwestlich von Deer Meadow.",
+                    "marker": true,
+                    "labelX": 541,
+                    "labelY": 322,
+                    "next": "grotte"
+                },
+                {
+                    "site": "hoehle",
+                    "x": 454,
+                    "y": 284,
+                    "width": 96,
+                    "direction": "Nordwestlich der Lichtung im Wald.",
+                    "marker": true,
+                    "labelX": 332,
+                    "labelY": 284,
+                    "next": "grotte"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Deer Meadow",
+                    "text": "Am Westufer des Wind River im Süden von Washington."
+                },
+                {
+                    "heading": "Lichtung",
+                    "text": "Im Wald nordwestlich von Deer Meadow."
+                },
+                {
+                    "heading": "Grotte",
+                    "text": "Nordwestlich der Lichtung im Wald."
+                }
+            ],
+            "mapImage": "karte-lichtung",
+            "zoom": 12,
+            "origin": [
+                168504,
+                373412
+            ],
+            "scale": 1,
+            "scaleWidth": 113,
+            "distance": "3 km"
+        },
+        "grotte": {
+            "group": "1992",
+            "name": "Grotte",
+            "title": "Auge der Weisheit",
+            "category": "Heiligabend",
+            "year": "1992",
+            "description": "Hinter eingeritzten Zeichen liegt eine Grotte. Auf einer Säule leuchtet ein violetter Kristall. Er öffnet den Zugang zum Tal der steinernen Götter. Nach Davids Heilung verschwinden Kristall und Zugang.",
+            "note": "",
+            "url": "https://de.maddraxikon.com/index.php?title=Deer_Meadow&oldid=126127",
+            "next": "gasthaus",
+            "points": [
+                {
+                    "site": "deer",
+                    "x": 680,
+                    "y": 398,
+                    "width": 123,
+                    "direction": "Am Westufer des Wind River im Süden von Washington.",
+                    "marker": true,
+                    "labelX": 706,
+                    "labelY": 398,
+                    "next": "ortsplan"
+                },
+                {
+                    "site": "licht",
+                    "x": 515,
+                    "y": 322,
+                    "width": 96,
+                    "direction": "Im Wald nordwestlich von Deer Meadow.",
+                    "marker": true,
+                    "labelX": 541,
+                    "labelY": 322,
+                    "next": "lichtung"
+                },
+                {
+                    "site": "hoehle",
+                    "x": 454,
+                    "y": 284,
+                    "width": 96,
+                    "direction": "Nordwestlich der Lichtung im Wald.",
+                    "marker": true,
+                    "labelX": 332,
+                    "labelY": 284,
+                    "next": "lichtung"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Deer Meadow",
+                    "text": "Am Westufer des Wind River im Süden von Washington."
+                },
+                {
+                    "heading": "Lichtung",
+                    "text": "Im Wald nordwestlich von Deer Meadow."
+                },
+                {
+                    "heading": "Grotte",
+                    "text": "Nordwestlich der Lichtung im Wald."
+                }
+            ],
+            "mapImage": "karte-lichtung",
+            "zoom": 12,
+            "origin": [
+                168504,
+                373412
+            ],
+            "scale": 1,
+            "scaleWidth": 113,
+            "distance": "3 km"
+        },
+        "gasthaus": {
+            "group": "1992",
+            "name": "Gasthaus",
+            "title": "Lamplighter Inn",
+            "category": "Highway 2",
+            "year": "1992",
+            "description": "Das Gasthaus hinter Louisforke ist für seinen Kirschkuchen bekannt. Der Entwurf setzt die Rast an einen bewaldeten Abschnitt des Highway 2. Ort und Hausnummer sind ungesichert.",
+            "note": "",
+            "url": "https://de.maddraxikon.com/index.php?title=Die_steinernen_G%C3%B6tter&oldid=122362",
+            "next": "everett",
+            "points": [
+                {
+                    "site": "inn",
+                    "x": 628,
+                    "y": 416,
+                    "width": 160,
+                    "direction": "Östlich von Everett im Tal am Highway 2.",
+                    "marker": true,
+                    "labelX": 654,
+                    "labelY": 416,
+                    "next": "highway"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Lamplighter Inn",
+                    "text": "Östlich von Everett im Tal am Highway 2."
+                }
+            ],
+            "mapImage": "karte-gasthaus",
+            "zoom": 12,
+            "origin": [
+                170144,
+                365323
+            ],
+            "scale": 1,
+            "scaleWidth": 117,
+            "distance": "3 km"
+        },
+        "everett": {
+            "group": "1992",
+            "name": "Everett",
+            "title": "Everett",
+            "category": "Nördlich von seattle",
+            "year": "1992",
+            "description": "Everett liegt nördlich von Seattle. Auf dem Rückweg geraten Thomas Ericson und Gudrun Heber in einen Blizzard. Rund 30 Stunden sitzen sie im Wagen fest. Die Stelle ist nicht genau beschrieben.",
+            "note": "",
+            "url": "https://de.maddraxikon.com/index.php?title=Washington_(Bundesstaat)&oldid=126122",
+            "next": "highway",
+            "points": [
+                {
+                    "site": "ev",
+                    "x": 576,
+                    "y": 406,
+                    "width": 96,
+                    "direction": "Nördlich von Seattle, westlich der Rast am Highway 2.",
+                    "marker": true,
+                    "labelX": 454,
+                    "labelY": 406,
+                    "next": "highway"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Everett",
+                    "text": "Nördlich von Seattle, westlich der Rast am Highway 2."
+                }
+            ],
+            "mapImage": "karte-everett",
+            "zoom": 12,
+            "origin": [
+                167756,
+                364186
+            ],
+            "scale": 1,
+            "scaleWidth": 117,
+            "distance": "3 km"
+        },
+        "highway": {
+            "group": "1992",
+            "name": "Highway 2",
+            "title": "Die Fahrt nach Westen",
+            "category": "Zeitvergleich",
+            "year": "1992",
+            "description": "Die Ansicht verbindet die Orientierungspunkte Everett und den Abschnitt am Highway 2. Louisforke und der Ort des Blizzards haben keine belegten Koordinaten. Die Karte zeichnet keine feste Strecke ein.",
+            "note": "",
+            "url": "https://de.maddraxikon.com/index.php?title=Washington_(Bundesstaat)&oldid=126122",
+            "next": "jagdhuette",
+            "points": [
+                {
+                    "site": "ev",
+                    "x": 264,
+                    "y": 282,
+                    "width": 96,
+                    "direction": "Nördlich von Seattle, westlich der Rast am Highway 2.",
+                    "marker": true,
+                    "labelX": 142,
+                    "labelY": 282,
+                    "next": "highway"
+                },
+                {
+                    "site": "inn",
+                    "x": 874,
+                    "y": 569,
+                    "width": 160,
+                    "direction": "Östlich von Everett im Tal am Highway 2.",
+                    "marker": true,
+                    "labelX": 900,
+                    "labelY": 569,
+                    "next": "gasthaus"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Everett",
+                    "text": "Nördlich von Seattle, westlich der Rast am Highway 2."
+                },
+                {
+                    "heading": "Lamplighter Inn",
+                    "text": "Östlich von Everett im Tal am Highway 2."
+                }
+            ],
+            "mapImage": "karte-highway",
+            "zoom": 10,
+            "origin": [
+                41819,
+                90866
+            ],
+            "scale": 1,
+            "scaleWidth": 117,
+            "distance": "12 km"
+        },
+        "jagdhuette": {
+            "group": "1992",
+            "name": "Jagdhütte",
+            "title": "Der Wald im Süden",
+            "category": "Vor dem einschlag",
+            "year": "früher",
+            "description": "In den Wäldern südlich von Seattle besaß Matts Großvater eine Jagdhütte. Ihr genauer Standort ist unbekannt. Der Ausschnitt zeigt die Gegend vor dem Einschlag. Heute beschreibt Matt hier karges Hügelland.",
+            "note": "",
+            "url": "https://de.maddraxikon.com/index.php?title=Washington_(Bundesstaat)&oldid=126122",
+            "next": "huegelland",
+            "points": [],
+            "more": [
+                {
+                    "heading": "Zeitliche Einordnung",
+                    "text": "Die Jagdhütte gehört in die Zeit vor dem Einschlag. Der Rückblick rekonstruiert den früheren Wald ohne einen erfundenen Standort für die Hütte."
+                }
+            ],
+            "mapImage": "karte-jagdhuette",
+            "zoom": 12,
+            "origin": [
+                167889,
+                366949
+            ],
+            "scale": 1,
+            "scaleWidth": 116,
+            "distance": "3 km"
+        },
+        "ortsplan": {
+            "group": "Deer Meadow",
+            "name": "Ortsplan",
+            "title": "Deer Meadow",
+            "category": "Ortsplan",
+            "year": "1992",
+            "description": "Die Stadt lebt vom Holzfällen. Nördlich des Zentrums liegt im Plan die Sägemühle am Fluss. Sämtliche Straßen und Gebäudepositionen sind angenähert. Alle acht Orte sind einzeln anwählbar.",
+            "note": "Die Anordnung der Schauplätze ist angenähert.",
+            "url": "https://de.maddraxikon.com/index.php?title=Deer_Meadow&oldid=126127",
+            "next": "ortsplan",
+            "nextSite": "muehle",
+            "points": [
+                {
+                    "site": "muehle",
+                    "x": 618,
+                    "y": 109,
+                    "width": 105,
+                    "direction": "Oben in der Flussbiegung, nördlich des Diners.",
+                    "marker": true,
+                    "labelX": 644,
+                    "labelY": 109,
+                    "next": "ortsplan",
+                    "nextSite": "park",
+                    "pinNumber": 1
+                },
+                {
+                    "site": "park",
+                    "x": 132,
+                    "y": 282,
+                    "width": 223,
+                    "direction": "Im Westen, südlich der Klinik.",
+                    "marker": true,
+                    "labelX": 158,
+                    "labelY": 282,
+                    "next": "ortsplan",
+                    "nextSite": "harp",
+                    "pinNumber": 2
+                },
+                {
+                    "site": "harp",
+                    "x": 478,
+                    "y": 293,
+                    "width": 96,
+                    "direction": "An der Straße zwischen Wohnwagensiedlung und Hotel.",
+                    "marker": true,
+                    "labelX": 504,
+                    "labelY": 293,
+                    "next": "ortsplan",
+                    "nextSite": "frost",
+                    "pinNumber": 3
+                },
+                {
+                    "site": "frost",
+                    "x": 223,
+                    "y": 604,
+                    "width": 141,
+                    "direction": "Im Südwesten, zwischen Waldrand und Sportplatz.",
+                    "marker": true,
+                    "labelX": 56,
+                    "labelY": 632,
+                    "next": "ortsplan",
+                    "nextSite": "klinik",
+                    "pinNumber": 4
+                },
+                {
+                    "site": "klinik",
+                    "x": 213,
+                    "y": 172,
+                    "width": 123,
+                    "direction": "Im Nordwesten, oberhalb der Wohnwagensiedlung.",
+                    "marker": true,
+                    "labelX": 64,
+                    "labelY": 172,
+                    "next": "ortsplan",
+                    "nextSite": "lodge",
+                    "pinNumber": 5
+                },
+                {
+                    "site": "lodge",
+                    "x": 796,
+                    "y": 319,
+                    "width": 178,
+                    "direction": "Östlich des Diners am Flussufer.",
+                    "marker": true,
+                    "labelX": 822,
+                    "labelY": 319,
+                    "next": "ortsplan",
+                    "nextSite": "schule",
+                    "pinNumber": 6
+                },
+                {
+                    "site": "schule",
+                    "x": 485,
+                    "y": 436,
+                    "width": 123,
+                    "direction": "Im Zentrum südlich des Diners, oberhalb des Sportplatzes.",
+                    "marker": true,
+                    "labelX": 511,
+                    "labelY": 436,
+                    "next": "ortsplan",
+                    "nextSite": "sheriff",
+                    "pinNumber": 7
+                },
+                {
+                    "site": "sheriff",
+                    "x": 774,
+                    "y": 724,
+                    "width": 169,
+                    "direction": "An der Straße rechts unten, südlich des Hotels.",
+                    "marker": true,
+                    "labelX": 800,
+                    "labelY": 724,
+                    "next": "lichtung",
+                    "pinNumber": 8
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Sägemühle",
+                    "text": "Oben in der Flussbiegung, nördlich des Diners."
+                },
+                {
+                    "heading": "Fat Trout Trailer Park",
+                    "text": "Im Westen, südlich der Klinik."
+                },
+                {
+                    "heading": "Harp’s",
+                    "text": "An der Straße zwischen Wohnwagensiedlung und Hotel."
+                },
+                {
+                    "heading": "Lynch-Road 31",
+                    "text": "Im Südwesten, zwischen Waldrand und Sportplatz."
+                },
+                {
+                    "heading": "Krankenhaus",
+                    "text": "Im Nordwesten, oberhalb der Wohnwagensiedlung."
+                },
+                {
+                    "heading": "White Lodge Hotel",
+                    "text": "Östlich des Diners am Flussufer."
+                },
+                {
+                    "heading": "High School",
+                    "text": "Im Zentrum südlich des Diners, oberhalb des Sportplatzes."
+                },
+                {
+                    "heading": "Sheriff’s Office",
+                    "text": "An der Straße rechts unten, südlich des Hotels."
+                }
+            ],
+            "diagramImage": "ortsplan"
+        },
+        "reise": {
+            "group": "Expedition",
+            "name": "Gesamtkurs",
+            "title": "Von Pootland zum Eis",
+            "category": "Expedition",
+            "year": "2518",
+            "description": "MX 63 belegt die Schiffspassage bis zum Eis. MX 69 nennt Seattle für die Weiterfahrt. Beide Spuren treffen sich vor Sjettle. Gold zeigt das Schiff, die helle Strichlinie den Eissegler.",
+            "note": "Die geschätzte Route von 2518 liegt auf der Karte von 2556. Gold zeigt das Schiff, die helle Strichlinie den Eissegler.",
+            "url": "https://de.maddraxikon.com/index.php?title=Washington_(Bundesstaat)&oldid=126122",
+            "next": "ums-kap",
+            "points": [
+                {
+                    "site": "umstieg",
+                    "x": 424,
+                    "y": 372,
+                    "width": 96,
+                    "direction": "Im Wasser unmittelbar westlich von Sjettle treffen sich beide Routen.",
+                    "marker": true,
+                    "labelX": 450,
+                    "labelY": 372,
+                    "next": "umstieg"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Sjettle",
+                    "text": "Im Wasser unmittelbar westlich von Sjettle treffen sich beide Routen."
+                }
+            ],
+            "mapImage": "karte-reise",
+            "zoom": 7,
+            "origin": [
+                4823,
+                11072
+            ],
+            "scale": 1,
+            "scaleWidth": 121,
+            "distance": "100 km",
+            "cycle": 3,
+            "worldLabels": [
+                {
+                    "name": "Pootland",
+                    "kind": "track",
+                    "x": 475,
+                    "y": 648
+                },
+                {
+                    "name": "Vancouver",
+                    "kind": "track",
+                    "x": 435,
+                    "y": 145
+                }
+            ]
+        },
+        "ums-kap": {
+            "group": "Expedition",
+            "name": "Westküste",
+            "title": "Um die Halbinsel",
+            "category": "Expedition",
+            "year": "2518",
+            "description": "Nach der Abfahrt aus Pootland umrundet das Schiff die Halbinsel im Westen. Es biegt in die Meerenge vor Vancouver Island ein und läuft nach Osten. Die Spur ist geschätzt.",
+            "note": "Die geschätzte Route von 2518 liegt auf der Karte von 2556. Gold zeigt das Schiff, die helle Strichlinie den Eissegler.",
+            "url": "https://de.maddraxikon.com/index.php?title=Pootland&oldid=125174",
+            "next": "einfahrt",
+            "points": [],
+            "more": [
+                {
+                    "heading": "Reiseverlauf",
+                    "text": "Auf dem Wasserweg geht es um die Olympic-Halbinsel und durch den Puget Sound nach Sjettle. Von dort fahren die drei übers Eis nach Norden."
+                }
+            ],
+            "mapImage": "karte-ums-kap",
+            "zoom": 9,
+            "origin": [
+                19795,
+                45050
+            ],
+            "scale": 1,
+            "scaleWidth": 123,
+            "distance": "25 km",
+            "cycle": 3
+        },
+        "einfahrt": {
+            "group": "Expedition",
+            "name": "Im Sund",
+            "title": "Zwei Fahrtrichtungen",
+            "category": "Expedition",
+            "year": "2518",
+            "description": "Die goldene Wellenlinie folgt dem Schiff nach Süden. Die helle Strichlinie zeigt die Rückfahrt auf dem Eissegler nach Norden. Beide nutzen die Wasserstraße zwischen Inseln und Festland.",
+            "note": "Die geschätzte Route von 2518 liegt auf der Karte von 2556. Gold zeigt das Schiff, die helle Strichlinie den Eissegler.",
+            "url": "https://de.maddraxikon.com/index.php?title=Sjettle&oldid=126123",
+            "next": "umstieg",
+            "points": [
+                {
+                    "site": "umstieg",
+                    "x": 724,
+                    "y": 765,
+                    "width": 96,
+                    "direction": "Im Wasser unmittelbar westlich von Sjettle treffen sich beide Routen.",
+                    "marker": true,
+                    "labelX": 750,
+                    "labelY": 765,
+                    "next": "umstieg"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Sjettle",
+                    "text": "Im Wasser unmittelbar westlich von Sjettle treffen sich beide Routen."
+                }
+            ],
+            "mapImage": "karte-einfahrt",
+            "zoom": 10,
+            "origin": [
+                41249,
+                90784
+            ],
+            "scale": 1,
+            "scaleWidth": 117,
+            "distance": "12 km",
+            "cycle": 3
+        },
+        "umstieg": {
+            "group": "Expedition",
+            "name": "Umstieg",
+            "title": "Am Ufer von Sjettle",
+            "category": "Expedition",
+            "year": "2518",
+            "description": "Vor der Stadt endet die Schiffsreise. Matt, Aruula und Aiko setzen den Eissegler zusammen. Beide Linien teilen sich einen Punkt in der Bucht. Die Position der Eiskante ist geschätzt.",
+            "note": "Die geschätzte Route von 2518 liegt auf der Karte von 2556. Gold zeigt das Schiff, die helle Strichlinie den Eissegler.",
+            "url": "https://de.maddraxikon.com/index.php?title=Washington_(Bundesstaat)&oldid=126122",
+            "next": "eissegler",
+            "points": [
+                {
+                    "site": "umstieg",
+                    "x": 639,
+                    "y": 488,
+                    "width": 96,
+                    "direction": "Im Wasser unmittelbar westlich von Sjettle treffen sich beide Routen.",
+                    "marker": true,
+                    "labelX": 665,
+                    "labelY": 488,
+                    "next": "eissegler"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Sjettle",
+                    "text": "Im Wasser unmittelbar westlich von Sjettle treffen sich beide Routen."
+                }
+            ],
+            "mapImage": "karte-umstieg",
+            "zoom": 12,
+            "origin": [
+                167254,
+                365708
+            ],
+            "scale": 1,
+            "scaleWidth": 116,
+            "distance": "3 km",
+            "cycle": 3
+        },
+        "eissegler": {
+            "group": "Expedition",
+            "name": "Inseln",
+            "title": "Zwischen den Inseln",
+            "category": "Expedition",
+            "year": "2518",
+            "description": "Auf dem Weg nach Norden folgt der Eissegler der zugefrorenen Meerenge. Der Kurs weicht den Inseln aus. Für die damalige Eisdecke ist nur die Meerenge als Ganzes belegt.",
+            "note": "Die geschätzte Route von 2518 liegt auf der Karte von 2556. Gold zeigt das Schiff, die helle Strichlinie den Eissegler.",
+            "url": "https://de.maddraxikon.com/index.php?title=Erde&oldid=124235",
+            "next": "kanda",
+            "points": [],
+            "more": [
+                {
+                    "heading": "Reiseverlauf",
+                    "text": "Auf dem Wasserweg geht es um die Olympic-Halbinsel und durch den Puget Sound nach Sjettle. Von dort fahren die drei übers Eis nach Norden."
+                }
+            ],
+            "mapImage": "karte-eissegler",
+            "zoom": 9,
+            "origin": [
+                20278,
+                44940
+            ],
+            "scale": 1,
+            "scaleWidth": 123,
+            "distance": "25 km",
+            "cycle": 3
+        },
+        "kanda": {
+            "group": "Expedition",
+            "name": "Kanda",
+            "title": "Vor Vancouver",
+            "category": "Expedition",
+            "year": "2518",
+            "description": "Ein Weststurm treibt die drei von der zugefrorenen Meerenge in eine Stadt an der Küste Kandas. Die Freischaltung von Washington endet an der Grenze. Die Reise geht im Norden weiter.",
+            "note": "Die geschätzte Route von 2518 liegt auf der Karte von 2556. Gold zeigt das Schiff, die helle Strichlinie den Eissegler.",
+            "url": "https://de.maddraxikon.com/index.php?title=Vancouver&oldid=125176",
+            "next": "alter-kurs",
+            "points": [],
+            "more": [
+                {
+                    "heading": "Reiseverlauf",
+                    "text": "Auf dem Wasserweg geht es um die Olympic-Halbinsel und durch den Puget Sound nach Sjettle. Von dort fahren die drei übers Eis nach Norden."
+                }
+            ],
+            "mapImage": "karte-kanda",
+            "zoom": 10,
+            "origin": [
+                40720,
+                89797
+            ],
+            "scale": 1,
+            "scaleWidth": 119,
+            "distance": "12 km",
+            "cycle": 3
+        },
+        "alter-kurs": {
+            "group": "Expedition",
+            "name": "Bisher",
+            "title": "Bisheriger Umstieg",
+            "category": "Expedition",
+            "year": "2518",
+            "description": "Der alte Schätzwert lag bei 48,4° N und 123,3° W vor Vancouver Island. Dort begann die Luftlinie nach Vancouver. Auf diesem Kurs fehlt die in MX 69 erwähnte Abfahrt von Seattle.",
+            "note": "Frühere Schätzung vor Vancouver Island. Wähle „Entwurf“ für den korrigierten Verlauf bei gleichem Maßstab.",
+            "url": "https://de.maddraxikon.com/index.php?title=Washington_(Bundesstaat)&oldid=126122",
+            "next": "neuer-kurs",
+            "points": [
+                {
+                    "site": "sjettle",
+                    "x": 755,
+                    "y": 410,
+                    "width": 96,
+                    "direction": "Stadt am Ostufer der Bucht, südöstlich der Spees’Nhidl.",
+                    "marker": true,
+                    "labelX": 781,
+                    "labelY": 410,
+                    "next": "neuer-kurs"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Sjettle",
+                    "text": "Stadt am Ostufer der Bucht, südöstlich der Spees’Nhidl."
+                }
+            ],
+            "mapImage": "karte-alter-kurs",
+            "zoom": 8,
+            "origin": [
+                9743,
+                22478
+            ],
+            "scale": 1,
+            "scaleWidth": 121,
+            "distance": "50 km",
+            "cycle": 3,
+            "worldLabels": [
+                {
+                    "name": "Bisherige Eisgrenze",
+                    "kind": "track",
+                    "x": 659,
+                    "y": 194
+                }
+            ]
+        },
+        "neuer-kurs": {
+            "group": "Expedition",
+            "name": "Entwurf",
+            "title": "Weiter ab Sjettle",
+            "category": "Expedition",
+            "year": "2518",
+            "description": "Der neue Wechselpunkt liegt rund 113 Kilometer südöstlich des bisherigen Punkts. Das Schiff erreicht Sjettle durch den Puget Sound. Der Eissegler verlässt die Bucht wieder nach Norden.",
+            "note": "Die geschätzte Route von 2518 liegt auf der Karte von 2556. Gold zeigt das Schiff, die helle Strichlinie den Eissegler.",
+            "url": "https://de.maddraxikon.com/index.php?title=Sjettle&oldid=126123",
+            "next": "alter-kurs",
+            "points": [
+                {
+                    "site": "umstieg",
+                    "x": 750,
+                    "y": 409,
+                    "width": 96,
+                    "direction": "Im Wasser unmittelbar westlich von Sjettle treffen sich beide Routen.",
+                    "marker": true,
+                    "labelX": 776,
+                    "labelY": 409,
+                    "next": "umstieg"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Sjettle",
+                    "text": "Im Wasser unmittelbar westlich von Sjettle treffen sich beide Routen."
+                }
+            ],
+            "mapImage": "karte-neuer-kurs",
+            "zoom": 8,
+            "origin": [
+                9743,
+                22478
+            ],
+            "scale": 1,
+            "scaleWidth": 121,
+            "distance": "50 km",
+            "cycle": 3
+        },
+        "zugang": {
+            "group": "Prüfblätter",
+            "name": "Zugang",
+            "title": "20 Baxx für den Staat",
+            "category": "Prüfblatt",
+            "year": "2556",
+            "description": "Washington kostet regulär 20 Baxx. Der Zugang zur Pazifa-See ist im Grundzugang enthalten. Oregon und der District of Columbia bleiben eigenständige Gebiete. Für die Reiseansichten muss Zyklus 3 freigeschaltet sein.",
+            "note": "",
+            "url": "https://de.maddraxikon.com/index.php?title=Washington_(Bundesstaat)&oldid=126122",
+            "next": "washington",
+            "points": [
+                {
+                    "site": "sjettle",
+                    "x": 426,
+                    "y": 372,
+                    "width": 96,
+                    "direction": "Stadt am Ostufer der Bucht, südöstlich der Spees’Nhidl.",
+                    "marker": true,
+                    "labelX": 304,
+                    "labelY": 372,
+                    "next": "stadtplan"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Sjettle",
+                    "text": "Stadt am Ostufer der Bucht, südöstlich der Spees’Nhidl."
+                }
+            ],
+            "mapImage": "karte-washington",
+            "zoom": 7,
+            "origin": [
+                4823,
+                11072
+            ],
+            "scale": 1,
+            "scaleWidth": 121,
+            "distance": "100 km",
+            "labels": [
+                {
+                    "name": "WASHINGTON",
+                    "kind": "state",
+                    "x": 629,
+                    "y": 420
+                },
+                {
+                    "name": "Pazifa-See",
+                    "kind": "water",
+                    "x": 125,
+                    "y": 388
+                }
+            ]
+        },
+        "eisgrenze": {
+            "group": "Prüfblätter",
+            "name": "Eisgrenze",
+            "title": "Der Abstand am Turm",
+            "category": "Prüfblatt",
+            "year": "2556",
+            "description": "Der Wiki-Punkt der Spees’Nhidl liegt bei 47,6204° N und 122,3491° W. Der Eisrand 50 Meter nördlich davon folgt dem Stand von 2545. Trotz weltweiter Schmelze fehlt für 2556 ein genauerer lokaler Beleg.",
+            "note": "",
+            "url": "https://de.maddraxikon.com/index.php?title=Spees%27Nhidl&oldid=126124",
+            "next": "eiswand",
+            "points": [
+                {
+                    "site": "sjettle",
+                    "x": 657,
+                    "y": 509,
+                    "width": 96,
+                    "direction": "Stadt am Ostufer der Bucht, südöstlich der Spees’Nhidl.",
+                    "marker": true,
+                    "labelX": 683,
+                    "labelY": 509,
+                    "next": "stadtplan"
+                },
+                {
+                    "site": "eiswand",
+                    "x": 607,
+                    "y": 447,
+                    "width": 123,
+                    "direction": "Zwischen Stadtkern und Gletscher, südwestlich des Tals.",
+                    "marker": true,
+                    "labelX": 458,
+                    "labelY": 447,
+                    "next": "eiswand"
+                },
+                {
+                    "site": "nihwana",
+                    "x": 713,
+                    "y": 282,
+                    "width": 96,
+                    "direction": "Im Eis nordöstlich des Turms.",
+                    "marker": true,
+                    "labelX": 739,
+                    "labelY": 282,
+                    "next": "nihwana"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Sjettle",
+                    "text": "Stadt am Ostufer der Bucht, südöstlich der Spees’Nhidl."
+                },
+                {
+                    "heading": "Spees’Nhidl",
+                    "text": "Zwischen Stadtkern und Gletscher, südwestlich des Tals."
+                },
+                {
+                    "heading": "Nih’wana",
+                    "text": "Im Eis nordöstlich des Turms."
+                }
+            ],
+            "mapImage": "karte-eisgrenze",
+            "zoom": 12,
+            "origin": [
+                167313,
+                365699
+            ],
+            "scale": 1,
+            "scaleWidth": 116,
+            "distance": "3 km",
+            "annotation": {
+                "x": 670,
+                "y": 409,
+                "width": 328,
+                "heading": "50 m bis zur Eiswand",
+                "text": "Auf Z12 sind das hier rund 2 Pixel."
+            }
+        },
+        "talposition": {
+            "group": "Prüfblätter",
+            "name": "Talposition",
+            "title": "Wo liegt Nih’wana?",
+            "category": "Prüfblatt",
+            "year": "2556",
+            "description": "Der Entwurf legt die Talmitte bei 47,659° N und 122,313° W an, rund fünf Kilometer nordöstlich des Turms. Die 15 Minuten auf der Rutsche belegen weder diese Strecke noch die Richtung.",
+            "note": "",
+            "url": "https://de.maddraxikon.com/index.php?title=Nih%27wana&oldid=126125",
+            "next": "nihwana",
+            "points": [
+                {
+                    "site": "sjettle",
+                    "x": 518,
+                    "y": 717,
+                    "width": 96,
+                    "direction": "Stadt am Ostufer der Bucht, südöstlich der Spees’Nhidl.",
+                    "marker": true,
+                    "labelX": 544,
+                    "labelY": 717,
+                    "next": "stadtplan"
+                },
+                {
+                    "site": "eiswand",
+                    "x": 468,
+                    "y": 655,
+                    "width": 123,
+                    "direction": "Zwischen Stadtkern und Gletscher, südwestlich des Tals.",
+                    "marker": true,
+                    "labelX": 319,
+                    "labelY": 655,
+                    "next": "eiswand"
+                },
+                {
+                    "site": "nihwana",
+                    "x": 574,
+                    "y": 490,
+                    "width": 96,
+                    "direction": "Im Eis nordöstlich des Turms.",
+                    "marker": true,
+                    "labelX": 600,
+                    "labelY": 490,
+                    "next": "nihwana"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Sjettle",
+                    "text": "Stadt am Ostufer der Bucht, südöstlich der Spees’Nhidl."
+                },
+                {
+                    "heading": "Spees’Nhidl",
+                    "text": "Zwischen Stadtkern und Gletscher, südwestlich des Tals."
+                },
+                {
+                    "heading": "Nih’wana",
+                    "text": "Im Eis nordöstlich des Turms."
+                }
+            ],
+            "mapImage": "karte-talmitte",
+            "zoom": 12,
+            "origin": [
+                167452,
+                365491
+            ],
+            "scale": 1,
+            "scaleWidth": 117,
+            "distance": "3 km",
+            "measure": {
+                "start": [
+                    476,
+                    642
+                ],
+                "end": [
+                    566,
+                    503
+                ],
+                "label": "ca. 5 km Luftlinie",
+                "offset": 120
+            }
+        },
+        "stadtbild": {
+            "group": "Prüfblätter",
+            "name": "Stadtbild",
+            "title": "Zwei feste Punkte",
+            "category": "Prüfblatt",
+            "year": "2556",
+            "description": "Stadt und Turm folgen den Wiki-Koordinaten. Der Markt um das Zelt am Turm ist belegt. Die Lage des Hool-Futs-Tempels, des Gildenanwesens und der Hütten ist für den Stadtplan geschätzt.",
+            "note": "",
+            "url": "https://de.maddraxikon.com/index.php?title=Sjettle&oldid=126123",
+            "next": "stadtplan",
+            "points": [
+                {
+                    "site": "sjettle",
+                    "x": 558,
+                    "y": 466,
+                    "width": 96,
+                    "direction": "Stadt am Ostufer der Bucht, südöstlich der Spees’Nhidl.",
+                    "marker": true,
+                    "labelX": 584,
+                    "labelY": 466,
+                    "next": "stadtplan"
+                },
+                {
+                    "site": "eiswand",
+                    "x": 508,
+                    "y": 404,
+                    "width": 123,
+                    "direction": "Zwischen Stadtkern und Gletscher, südwestlich des Tals.",
+                    "marker": true,
+                    "labelX": 359,
+                    "labelY": 404,
+                    "next": "eiswand"
+                },
+                {
+                    "site": "nihwana",
+                    "x": 614,
+                    "y": 239,
+                    "width": 96,
+                    "direction": "Im Eis nordöstlich des Turms.",
+                    "marker": true,
+                    "labelX": 640,
+                    "labelY": 239,
+                    "next": "nihwana"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Sjettle",
+                    "text": "Stadt am Ostufer der Bucht, südöstlich der Spees’Nhidl."
+                },
+                {
+                    "heading": "Spees’Nhidl",
+                    "text": "Zwischen Stadtkern und Gletscher, südwestlich des Tals."
+                },
+                {
+                    "heading": "Nih’wana",
+                    "text": "Im Eis nordöstlich des Turms."
+                }
+            ],
+            "mapImage": "karte-sjettle",
+            "zoom": 12,
+            "origin": [
+                167412,
+                365742
+            ],
+            "scale": 1,
+            "scaleWidth": 116,
+            "distance": "3 km"
+        },
+        "flusslage": {
+            "group": "Prüfblätter",
+            "name": "Wind River",
+            "title": "Der Fluss hat Vorrang",
+            "category": "Prüfblatt",
+            "year": "1992",
+            "description": "Vom gewählten Westufer des Wind River bis Seattle sind es rund 200 Kilometer. Das widerspricht der Angabe „bei Seattle“. Ausschlaggebend für die Rekonstruktion ist der im Roman genannte Fluss.",
+            "note": "",
+            "url": "https://de.maddraxikon.com/index.php?title=Deer_Meadow&oldid=126127",
+            "next": "wind-river",
+            "points": [
+                {
+                    "site": "deer",
+                    "x": 582,
+                    "y": 676,
+                    "width": 123,
+                    "direction": "Am Westufer des Wind River im Süden von Washington.",
+                    "marker": true,
+                    "labelX": 608,
+                    "labelY": 676,
+                    "next": "ortsplan"
+                },
+                {
+                    "site": "ev",
+                    "x": 529,
+                    "y": 100,
+                    "width": 96,
+                    "direction": "Nördlich von Seattle, westlich der Rast am Highway 2.",
+                    "marker": true,
+                    "labelX": 407,
+                    "labelY": 100,
+                    "next": "highway"
+                },
+                {
+                    "site": "inn",
+                    "x": 681,
+                    "y": 172,
+                    "width": 160,
+                    "direction": "Östlich von Everett im Tal am Highway 2.",
+                    "marker": true,
+                    "labelX": 707,
+                    "labelY": 172,
+                    "next": "gasthaus"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Deer Meadow",
+                    "text": "Am Westufer des Wind River im Süden von Washington."
+                },
+                {
+                    "heading": "Everett",
+                    "text": "Nördlich von Seattle, westlich der Rast am Highway 2."
+                },
+                {
+                    "heading": "Lamplighter Inn",
+                    "text": "Östlich von Everett im Tal am Highway 2."
+                }
+            ],
+            "mapImage": "karte-rueckblick",
+            "zoom": 8,
+            "origin": [
+                9992,
+                22687
+            ],
+            "scale": 1,
+            "scaleWidth": 120,
+            "distance": "50 km",
+            "measure": {
+                "start": [
+                    506,
+                    201
+                ],
+                "end": [
+                    579,
+                    654
+                ],
+                "label": "ca. 200 km Luftlinie",
+                "offset": 126
+            },
+            "labels": [
+                {
+                    "name": "Seattle",
+                    "kind": "track",
+                    "x": 458,
+                    "y": 201
+                }
+            ]
+        },
+        "rast": {
+            "group": "Prüfblätter",
+            "name": "Highway 2",
+            "title": "Die Rast bei Louisforke",
+            "category": "Prüfblatt",
+            "year": "1992",
+            "description": "Im Begleittext von DA 24 steht „Lampliner Inn“. Die Ortsliste und der Artikel Washington nennen „Lamplighter Inn“. Der Entwurf folgt dieser Schreibweise und setzt das Gasthaus nur einmal an.",
+            "note": "",
+            "url": "https://de.maddraxikon.com/index.php?title=Washington_(Bundesstaat)&oldid=126122",
+            "next": "gasthaus",
+            "points": [
+                {
+                    "site": "inn",
+                    "x": 628,
+                    "y": 416,
+                    "width": 160,
+                    "direction": "Östlich von Everett im Tal am Highway 2.",
+                    "marker": true,
+                    "labelX": 654,
+                    "labelY": 416,
+                    "next": "gasthaus"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Lamplighter Inn",
+                    "text": "Östlich von Everett im Tal am Highway 2."
+                }
+            ],
+            "mapImage": "karte-gasthaus",
+            "zoom": 12,
+            "origin": [
+                170144,
+                365323
+            ],
+            "scale": 1,
+            "scaleWidth": 117,
+            "distance": "3 km"
+        },
+        "zeitstaende": {
+            "group": "Prüfblätter",
+            "name": "Zeitstände",
+            "title": "Vier Zeitstände",
+            "category": "Prüfblatt",
+            "year": "2556",
+            "description": "1992 gehört zu Deer Meadow, 2518 zur Expedition und 2545 zur Talennsho. Die Hauptkarte zeigt 2556. Auch die Sichtung von 1947 über Washington hat keinen genauen Punkt im Maddraxikon.",
+            "note": "",
+            "url": "https://de.maddraxikon.com/index.php?title=Washington_(Bundesstaat)&oldid=126122",
+            "next": "quellen",
+            "points": [
+                {
+                    "site": "sjettle",
+                    "x": 497,
+                    "y": 350,
+                    "width": 96,
+                    "direction": "Stadt am Ostufer der Bucht, südöstlich der Spees’Nhidl.",
+                    "marker": true,
+                    "labelX": 375,
+                    "labelY": 350,
+                    "next": "stadtplan"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Sjettle",
+                    "text": "Stadt am Ostufer der Bucht, südöstlich der Spees’Nhidl."
+                }
+            ],
+            "mapImage": "karte-kueste",
+            "zoom": 8,
+            "origin": [
+                10001,
+                22538
+            ],
+            "scale": 1,
+            "scaleWidth": 121,
+            "distance": "50 km",
+            "labels": [
+                {
+                    "name": "WASHINGTON",
+                    "kind": "state",
+                    "x": 903,
+                    "y": 446
+                }
+            ]
+        },
+        "quellen": {
+            "group": "Prüfblätter",
+            "name": "Quellen",
+            "title": "Im Maddraxikon",
+            "category": "Prüfblatt",
+            "year": "2556",
+            "description": "Jedes Ortsblatt führt zur verwendeten Fassung im Maddraxikon. Das Gelände folgt dem Höhenmodell von Mapzen und den Gewässerdaten von OpenStreetMap. Der Eisrand und die Lage des Tals sind Annäherungen.",
+            "note": "",
+            "url": "https://de.maddraxikon.com/index.php?title=Washington_(Bundesstaat)&oldid=126122",
+            "next": "washington",
+            "points": [
+                {
+                    "site": "sjettle",
+                    "x": 426,
+                    "y": 372,
+                    "width": 96,
+                    "direction": "Stadt am Ostufer der Bucht, südöstlich der Spees’Nhidl.",
+                    "marker": true,
+                    "labelX": 304,
+                    "labelY": 372,
+                    "next": "stadtplan"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Sjettle",
+                    "text": "Stadt am Ostufer der Bucht, südöstlich der Spees’Nhidl."
+                }
+            ],
+            "mapImage": "karte-washington",
+            "zoom": 7,
+            "origin": [
+                4823,
+                11072
+            ],
+            "scale": 1,
+            "scaleWidth": 121,
+            "distance": "100 km",
+            "labels": [
+                {
+                    "name": "WASHINGTON",
+                    "kind": "state",
+                    "x": 629,
+                    "y": 420
+                },
+                {
+                    "name": "Pazifa-See",
+                    "kind": "water",
+                    "x": 125,
+                    "y": 388
+                }
+            ]
+        }
+    },
+    "sites": {
+        "sjettle": {
+            "name": "Sjettle",
+            "title": "Sjettle",
+            "kind": "town",
+            "category": "Stadt",
+            "description": "Zwischen Bucht und See liegt die Stadt am Gletscher. Im Oktober 2545 leben hier nach Matts Schätzung knapp 3.000 Menschen. Auf dem Platz am Turm findet die Talennsho statt.",
+            "note": "Der Stadtplan zeigt die Manege, den Markt, den Hool-Futs-Tempel und die Wohnviertel beim Besuch von Matt und Aruula.",
+            "url": "https://de.maddraxikon.com/index.php?title=Sjettle&oldid=126123"
+        },
+        "eiswand": {
+            "name": "Spees’Nhidl",
+            "title": "Spees’Nhidl",
+            "kind": "facility",
+            "category": "Aussichtsturm",
+            "description": "Die Spitze des verrußten Turms ist abgeknickt. Eine hölzerne Wendeltreppe führt zur Plattform. Von dort spannt sich 2545 ein Stahlseil bis zum Eingang der Eisrutsche.",
+            "note": "Die Eiswand beginnt 2545 etwa 50 Meter hinter dem Turmfuß. Für 2556 ist keine neue lokale Eisgrenze überliefert.",
+            "url": "https://de.maddraxikon.com/index.php?title=Spees%27Nhidl&oldid=126124"
+        },
+        "nihwana": {
+            "name": "Nih’wana",
+            "title": "Nih’wana",
+            "kind": "park",
+            "category": "Tal im Gletscher",
+            "description": "Eine Gasquelle wärmt das Tal. Zwischen den Eiswänden wachsen Obstbäume. Über dem Dorf steht der weiße Tempel von Rumees.",
+            "note": "Die Lage nordöstlich von Sjettle ist geschätzt. Der Talplan zeigt die Zugänge und den Weg von PROTO im Oktober 2545.",
+            "url": "https://de.maddraxikon.com/index.php?title=Nih%27wana&oldid=126125"
+        },
+        "deer": {
+            "name": "Deer Meadow",
+            "title": "Deer Meadow",
+            "kind": "old",
+            "category": "Rückblick",
+            "description": "Zwischen Douglasien, Ponderosa-Kiefern und Laubbäumen liegt eine kleine Holzfällerstadt. Im Winter 1992 wird sie zum Schauplatz einer Reihe rätselhafter Gewalttaten.",
+            "note": "Historischer Rückblick auf den Winter 1992.",
+            "url": "https://de.maddraxikon.com/index.php?title=Deer_Meadow&oldid=126127"
+        },
+        "ev": {
+            "name": "Everett",
+            "title": "Everett",
+            "kind": "old",
+            "category": "Rückblick",
+            "description": "Everett liegt nördlich von Seattle. Auf dem Rückweg geraten Thomas Ericson und Gudrun Heber in einen Blizzard. Rund 30 Stunden sitzen sie im Wagen fest. Die Stelle ist nicht genau beschrieben.",
+            "note": "Historischer Rückblick auf den Winter 1992.",
+            "url": "https://de.maddraxikon.com/index.php?title=Washington_(Bundesstaat)&oldid=126122"
+        },
+        "inn": {
+            "name": "Lamplighter Inn",
+            "title": "Lamplighter Inn",
+            "kind": "old",
+            "category": "Rückblick",
+            "description": "Das Gasthaus hinter Louisforke ist für seinen Kirschkuchen bekannt. Der Entwurf setzt die Rast an einen bewaldeten Abschnitt des Highway 2. Ort und Hausnummer sind ungesichert.",
+            "note": "Historischer Rückblick auf den Winter 1992.",
+            "url": "https://de.maddraxikon.com/index.php?title=Die_steinernen_G%C3%B6tter&oldid=122362"
+        },
+        "licht": {
+            "name": "Lichtung",
+            "title": "Lichtung",
+            "kind": "old",
+            "category": "Rückblick",
+            "description": "An einer Lichtung mit gestürzten Bäumen beginnt ein Pfad, der sich nur nachts öffnet. Nokina kennt ihn. Lage und Abstand zum Ort sind geschätzt. Den Weg gibt es nur in diesem Rückblick.",
+            "note": "Historischer Rückblick auf den Winter 1992.",
+            "url": "https://de.maddraxikon.com/index.php?title=Deer_Meadow&oldid=126127"
+        },
+        "hoehle": {
+            "name": "Grotte",
+            "title": "Grotte",
+            "kind": "old",
+            "category": "Rückblick",
+            "description": "Hinter eingeritzten Zeichen liegt eine Grotte. Auf einer Säule leuchtet ein violetter Kristall. Er öffnet den Zugang zum Tal der steinernen Götter. Nach Davids Heilung verschwinden Kristall und Zugang.",
+            "note": "Historischer Rückblick auf den Winter 1992.",
+            "url": "https://de.maddraxikon.com/index.php?title=Deer_Meadow&oldid=126127"
+        },
+        "umstieg": {
+            "name": "Sjettle",
+            "title": "Sjettle",
+            "kind": "port",
+            "category": "Umstieg auf den Eissegler",
+            "description": "Vor der Stadt endet die Schiffsreise. Matt, Aruula und Aiko setzen den Eissegler zusammen. Beide Linien teilen sich einen Punkt in der Bucht. Die Position der Eiskante ist geschätzt.",
+            "note": "Der Verlauf auf dem Wasser ist angenähert.",
+            "url": "https://de.maddraxikon.com/index.php?title=Washington_(Bundesstaat)&oldid=126122",
+            "cycle": 3
+        },
+        "zelt": {
+            "name": "Manege",
+            "title": "Die Talennsho",
+            "kind": "other",
+            "category": "Sjettle",
+            "description": "Aus vielen Stoffbahnen besteht das Zelt am Fuß der Spees’Nhidl. Vor dem Hintereingang warten die Künstler auf einem umzäunten Platz. Matt tritt als Kunstschütze an, Aruula als Klhaun.",
+            "note": "Am Turmfuß, rechts vom Tempel und links vom Markt.",
+            "url": "https://de.maddraxikon.com/index.php?title=Spees%27Nhidl&oldid=126124"
+        },
+        "markt": {
+            "name": "Markt",
+            "title": "Rund um das Zelt",
+            "kind": "other",
+            "category": "Sjettle",
+            "description": "An den Ständen rund um die Manege werden Schminke, Perücken und Kostüme angeboten. Die Teilnehmer haben pro Auftritt höchstens drei Minuten. Eine maskierte Juree urteilt.",
+            "note": "An der Ostseite des Zelts, zwischen Manege und Wohnviertel.",
+            "url": "https://de.maddraxikon.com/index.php?title=Sjettle&oldid=126123"
+        },
+        "hool": {
+            "name": "Hool-Futs-Tempel",
+            "title": "Hool-Futs-Tempel",
+            "kind": "other",
+            "category": "Sjettle",
+            "description": "Priester in grünweißen Gewändern verkaufen Obst und Gemüse aus Nih’wana. Bhobross schenkt Matt und Aruula eine riesige Oranhee. Ein bewachter Tunnel verbindet den Tempel mit dem Tal.",
+            "note": "Am Wasser links unterhalb der Manege.",
+            "url": "https://de.maddraxikon.com/index.php?title=Hool-Futs-Tempel&oldid=126126"
+        },
+        "gilde": {
+            "name": "Anwesen der Gilde",
+            "title": "Das Haus der Gilde",
+            "kind": "other",
+            "category": "Sjettle",
+            "description": "Hinter einer hohen Mauer liegen Haupthaus, Lagerhäuser und Ställe für Andronen. Hafpor bedroht im Auftrag der Gilde die Juree. Nach der dritten Runde ziehen Soldaten zum Anwesen.",
+            "note": "Im ummauerten Viertel rechts unten, östlich der Hochhäuser.",
+            "url": "https://de.maddraxikon.com/index.php?title=Sjettle&oldid=126123"
+        },
+        "ruinen": {
+            "name": "Wohnviertel",
+            "title": "Zwischen den Ruinen",
+            "kind": "other",
+            "category": "Sjettle",
+            "description": "Moos bedeckt die ausgebrannten Hochhäuser. Dazwischen stehen Hütten. Im Zentrum gibt es auch zweistöckige Häuser. Die ärmeren Familien wohnen am Stadtrand.",
+            "note": "Hinter den Marktständen, zwischen Zelt und Gildenhaus.",
+            "url": "https://de.maddraxikon.com/index.php?title=Sjettle&oldid=126123"
+        },
+        "rand": {
+            "name": "Stadtrand",
+            "title": "Hilfe für Bhobross",
+            "kind": "other",
+            "category": "Sjettle",
+            "description": "Matt und Aruula helfen dem Maler Bhobross vor der Stadt. Hafpor will ihn zwingen, sich der Gilde anzuschließen. Die Lage der Begegnung ist nur schematisch am Stadtrand angedeutet.",
+            "note": "Am unteren Stadtrand, südlich des Tempels.",
+            "url": "https://de.maddraxikon.com/index.php?title=Sjettle&oldid=126123"
+        },
+        "turm": {
+            "name": "Spees’Nhidl",
+            "title": "Die Spees’Nhidl",
+            "kind": "other",
+            "category": "Sjettle",
+            "description": "Der Turm steht am belegten Standort der Space Needle. Ruß hat ihn grau gefärbt. Auf den Verstrebungen wachsen Kletterpflanzen. Eine hölzerne Wendeltreppe führt zur Aussichtsplattform.",
+            "note": "Am Eis hinter der Manege, gegenüber der Plattform in der Eiswand.",
+            "url": "https://de.maddraxikon.com/index.php?title=Spees%27Nhidl&oldid=126124"
+        },
+        "deck": {
+            "name": "Plattform",
+            "title": "Hoch über dem Zelt",
+            "kind": "other",
+            "category": "Spees’Nhidl",
+            "description": "Auf der runden Plattform befand sich früher ein Restaurant. Die Spitze darüber ist abgeknickt. Die Sieger der Talennsho erreichen von hier den Zugang in der Eiswand.",
+            "note": "Links am Turm, gegenüber der Öffnung im Gletscher.",
+            "url": "https://de.maddraxikon.com/index.php?title=Spees%27Nhidl&oldid=126124"
+        },
+        "seil": {
+            "name": "Stahlseil",
+            "title": "Der Balanceakt",
+            "kind": "other",
+            "category": "Spees’Nhidl",
+            "description": "Mit einer Stange balancieren die Sieger auf einem Stahlseil zum Gletscher. Vier schaffen die Überquerung. Das Loch im Eis liegt hoch über der Stadt.",
+            "note": "Zwischen der Plattform links und dem Zugang in der Eiswand rechts.",
+            "url": "https://de.maddraxikon.com/index.php?title=Spees%27Nhidl&oldid=126124"
+        },
+        "netz": {
+            "name": "Fangnetz",
+            "title": "Unter dem Seil",
+            "kind": "other",
+            "category": "Spees’Nhidl",
+            "description": "Unter der Verbindung zwischen Plattform und Eiswand hängt ein Netz. Es fängt den fünften Sieger, einen Artisten, auf. Matt und Aruula erreichen den Eingang.",
+            "note": "Unter dem Seil zwischen Turm und Gletscher.",
+            "url": "https://de.maddraxikon.com/index.php?title=Spees%27Nhidl&oldid=126124"
+        },
+        "rutsche": {
+            "name": "Eisrutsche",
+            "title": "Das Loch in der Wand",
+            "kind": "other",
+            "category": "Spees’Nhidl",
+            "description": "Die Öffnung misst etwa zwei Meter. Dahinter beginnt eine Eisrutsche. Rund eine Viertelstunde dauert die Fahrt nach Nih’wana. Aus der Fahrzeit allein folgt keine genaue Länge.",
+            "note": "Rechts am Ende des Seils, hoch über dem unteren Tunnel.",
+            "url": "https://de.maddraxikon.com/index.php?title=Nih%27wana&oldid=126125"
+        },
+        "wache": {
+            "name": "Wachhöhlen",
+            "title": "Wachen am Eis",
+            "kind": "other",
+            "category": "Spees’Nhidl",
+            "description": "Soldaten bewachen den Gletscher. Kleine Höhlen im Eis dienen ihnen als Unterstand. Anzahl und Lage der Höhlen sind im Schnitt beispielhaft dargestellt.",
+            "note": "Unten am Eisfuß, unterhalb des Tempeltunnels.",
+            "url": "https://de.maddraxikon.com/index.php?title=Sjettle&oldid=126123"
+        },
+        "tempelweg": {
+            "name": "Tempeltunnel",
+            "title": "Der bewachte Tunnel",
+            "kind": "other",
+            "category": "Spees’Nhidl",
+            "description": "Ein eigener Tunnel führt vom Tempel in Sjettle ins Tal. Eelus berichtet davon. Seine genaue Tiefe und der Verlauf unter dem Eis sind unbekannt. Der Weg der Sieger beginnt weiter oben.",
+            "note": "Durch die untere Öffnung rechts, über den Wachhöhlen.",
+            "url": "https://de.maddraxikon.com/index.php?title=Hool-Futs-Tempel&oldid=126126"
+        },
+        "feld": {
+            "name": "Gärten und Felder",
+            "title": "Die Gärten",
+            "kind": "other",
+            "category": "Nih’wana",
+            "description": "Obstbäume und Felder versorgen das Tal. Ein Teil der Ernte gelangt zu den Herren von Sjettle und von dort zu den Priestern im Hool-Futs-Tempel.",
+            "note": "Links vom Dorf, oberhalb der Brücke.",
+            "url": "https://de.maddraxikon.com/index.php?title=Nih%27wana&oldid=126125"
+        },
+        "bach": {
+            "name": "Brücke",
+            "title": "Der Bach",
+            "kind": "other",
+            "category": "Nih’wana",
+            "description": "Eine Brücke überspannt den Bach im Tal. Ihr Platz zwischen Feldern und Dorf ist angenähert. Der Wasserlauf setzt sich im Entwurf bis an den Eisrand fort.",
+            "note": "Am Bach zwischen Obstgarten und Talzugang.",
+            "url": "https://de.maddraxikon.com/index.php?title=Nih%27wana&oldid=126125"
+        },
+        "dorf": {
+            "name": "Dorf",
+            "title": "Unter dem Tempel",
+            "kind": "other",
+            "category": "Nih’wana",
+            "description": "Die Bewohner leben in einem kleinen Dorf aus Hütten. Über ihnen erhebt sich das weiße Gebäude des Herrschers. Eelus begrüßt die Neuankömmlinge im Tal.",
+            "note": "Rechts des Bachs, am Fuß der Tempeltreppe.",
+            "url": "https://de.maddraxikon.com/index.php?title=Nih%27wana&oldid=126125"
+        },
+        "tempel": {
+            "name": "Weißer Tempel",
+            "title": "Der weiße Tempel",
+            "kind": "other",
+            "category": "Nih’wana",
+            "description": "Eine breite Treppe führt zum mehrstöckigen Tempel mit Balkon. Im großen Saal steht der Thron von Rumees. Dieser Tempel ist vom Verkaufsort der Priester in Sjettle zu unterscheiden.",
+            "note": "Oberhalb des Dorfes auf der rechten Talseite.",
+            "url": "https://de.maddraxikon.com/index.php?title=Nih%27wana&oldid=126125"
+        },
+        "hof": {
+            "name": "Hof und Gasflamme",
+            "title": "Die Gasflamme",
+            "kind": "other",
+            "category": "Nih’wana",
+            "description": "Ein Gong warnt die Wachen, bevor eine etwa zwölf Meter hohe Flamme aus dem Steinblock schießt. Im ummauerten Hof entdecken Matt und Aruula den gestohlenen PROTO.",
+            "note": "Rechts unterhalb des Tempels, neben der Freitreppe.",
+            "url": "https://de.maddraxikon.com/index.php?title=Nih%27wana&oldid=126125"
+        },
+        "talweg": {
+            "name": "Südzugang",
+            "title": "Aus Sjettle",
+            "kind": "other",
+            "category": "Nih’wana",
+            "description": "Das Portal am unteren Eisrand steht für den Weg aus dem Hool-Futs-Tempel. Die Eisrutsche führt auf einem eigenen Weg ins Tal. Wo genau die beiden Zugänge münden, ist offen.",
+            "note": "Am unteren Talrand, südöstlich der Brücke.",
+            "url": "https://de.maddraxikon.com/index.php?title=Hool-Futs-Tempel&oldid=126126"
+        },
+        "norden": {
+            "name": "Nordtunnel",
+            "title": "Hinaus ins Eis",
+            "kind": "other",
+            "category": "Nih’wana",
+            "description": "Im Norden ist der Tunnel breit genug für PROTO. Matt und Aruula holen den Panzer in der ersten Nacht zurück und fahren durch den Tunnel in die Eiswüste.",
+            "note": "Am oberen Talrand zwischen Tempel und Obstgarten.",
+            "url": "https://de.maddraxikon.com/index.php?title=Nih%27wana&oldid=126125"
+        },
+        "muehle": {
+            "name": "Sägemühle",
+            "title": "Brannagan-Sägemühle",
+            "kind": "other",
+            "category": "Deer Meadow",
+            "description": "John Brannagan betreibt die Sägemühle. Zu ihren Angestellten zählt Ray Talbott. Im Plan liegt der Betrieb mit seinem Holzlager am Wind River.",
+            "note": "Oben in der Flussbiegung, nördlich des Diners.",
+            "url": "https://de.maddraxikon.com/index.php?title=Deer_Meadow&oldid=126127"
+        },
+        "park": {
+            "name": "Fat Trout Trailer Park",
+            "title": "Fat Trout Trailer Park",
+            "kind": "other",
+            "category": "Deer Meadow",
+            "description": "Die Wohnwagensiedlung ist als eigener Ort in Deer Meadow überliefert. Die Lage am westlichen Waldrand dient der Orientierung im historischen Plan.",
+            "note": "Im Westen, südlich der Klinik.",
+            "url": "https://de.maddraxikon.com/index.php?title=Deer_Meadow&oldid=126127"
+        },
+        "harp": {
+            "name": "Harp’s",
+            "title": "Harp’s",
+            "kind": "other",
+            "category": "Deer Meadow",
+            "description": "Das Diner von Irene Harp hat Tag und Nacht geöffnet. Hier arbeitet Eileen Frost, die Mutter von David. Das Gasthaus am Highway 2 ist ein anderer Schauplatz.",
+            "note": "An der Straße zwischen Wohnwagensiedlung und Hotel.",
+            "url": "https://de.maddraxikon.com/index.php?title=Deer_Meadow&oldid=126127"
+        },
+        "frost": {
+            "name": "Lynch-Road 31",
+            "title": "Lynch-Road 31",
+            "kind": "other",
+            "category": "Deer Meadow",
+            "description": "In diesem Haus lebt David Frost mit seiner Mutter. Im November kehrt der Jugendliche zu einer Höhle im Wald zurück. Nach dem Kontakt mit dem Kristall ist er schwer verwirrt.",
+            "note": "Im Südwesten, zwischen Waldrand und Sportplatz.",
+            "url": "https://de.maddraxikon.com/index.php?title=Deer_Meadow&oldid=126127"
+        },
+        "klinik": {
+            "name": "Krankenhaus",
+            "title": "Das Krankenhaus",
+            "kind": "other",
+            "category": "Deer Meadow",
+            "description": "Am 24. Dezember entführt Richard Dean Karney David aus dem Krankenhaus. Er will mit dem Jungen in die Höhle im Wald gelangen.",
+            "note": "Im Nordwesten, oberhalb der Wohnwagensiedlung.",
+            "url": "https://de.maddraxikon.com/index.php?title=Deer_Meadow&oldid=126127"
+        },
+        "lodge": {
+            "name": "White Lodge Hotel",
+            "title": "White Lodge Hotel",
+            "kind": "other",
+            "category": "Deer Meadow",
+            "description": "Das Hotel gehört Jeremy Storm, einem der reichsten Einwohner der Stadt. Carol Porlet arbeitet an der Rezeption. Der Plan setzt das Gebäude ans Ufer.",
+            "note": "Östlich des Diners am Flussufer.",
+            "url": "https://de.maddraxikon.com/index.php?title=Deer_Meadow&oldid=126127"
+        },
+        "schule": {
+            "name": "High School",
+            "title": "High School",
+            "kind": "other",
+            "category": "Deer Meadow",
+            "description": "Zur Kleinstadt gehört eine High School. David Frost ist im November 1992 siebzehn Jahre alt. Das Schulgelände ist im Ortsplan südlich des Diners angeordnet.",
+            "note": "Im Zentrum südlich des Diners, oberhalb des Sportplatzes.",
+            "url": "https://de.maddraxikon.com/index.php?title=Deer_Meadow&oldid=126127"
+        },
+        "sheriff": {
+            "name": "Sheriff’s Office",
+            "title": "Sheriff’s Office",
+            "kind": "other",
+            "category": "Deer Meadow",
+            "description": "Wilbur Cable ist Sheriff von Deer Meadow, Cliff Howard sein Deputy. Vor den Ereignissen im Winter 1992 sind Gewalttaten in der kleinen Stadt selten.",
+            "note": "An der Straße rechts unten, südlich des Hotels.",
+            "url": "https://de.maddraxikon.com/index.php?title=Deer_Meadow&oldid=126127"
+        }
+    }
+}
