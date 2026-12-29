@@ -72,8 +72,8 @@ test('British Columbia links the historical sections without exposing locked rou
         $sections = $atlas['sections'];
         expect($sections)->toHaveCount($cycles ? 59 : 35)
             ->and(array_column($sections, 'worldLabels'))->toBeEmpty()
-            ->and(isset($atlas['sites']['seepunkt']))->toBe((bool) $cycles);
-        expect($sections['passheute']['year'])->toBe('2556')
+            ->and(isset($atlas['sites']['seepunkt']))->toBe((bool) $cycles)
+            ->and($sections['passheute']['year'])->toBe('2556')
             ->and($sections['linheute']['year'])->toBe('2556')
             ->and(isset($sections['neu']))->toBe((bool) $cycles);
         foreach (['plan' => 4, 'turm' => 8, 'bahn' => 7, 'buch' => 7, 'fels' => 4, 'trug' => 3] as $id => $count) {
