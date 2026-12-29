@@ -32,6 +32,7 @@ test('privacy notice covers the actual services, contacts and retention periods'
         ->assertSeeText('weder Suchtexte noch Konto-IDs')->assertDontSeeText('Suchanfragen nach Mitglied filtern')
         ->assertSeeText('Postleitzahl und Land')->assertSeeText('OpenStreetMap')
         ->assertSeeText('Arbeitsgruppe')->assertSeeText('Veranstaltungen')->assertSeeText('PayPal')
+        ->assertSeeText('Wenn du Baxx kaufst')->assertSeeText('Im Kassenbuch steht die Kaufnummer und nicht dein Name.')
         ->assertSeeText('Google Kalender')->assertSeeText('Zoom')->assertSeeText('Vereinsnewsletter')
         ->assertSeeText('Cookies')->assertSeeText('IP-Hash')->assertSeeText('Konto-ID mit der Antwort')
         ->assertSeeText('Maddraxikon')->assertSeeText('Feedback zur Vereinswebsite')
