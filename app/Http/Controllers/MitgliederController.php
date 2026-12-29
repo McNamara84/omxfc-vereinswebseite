@@ -12,6 +12,7 @@ use Illuminate\Http\Request;
 use Illuminate\Routing\Attributes\Controllers\Authorize;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Validation\Rule;
+use Laravel\Jetstream\Contracts\DeletesUsers;
 use Symfony\Component\HttpFoundation\StreamedResponse;
 
 #[Authorize('manage', User::class)]
@@ -21,6 +22,7 @@ class MitgliederController extends Controller
         private readonly UserRoleService $userRoleService,
         private readonly MembersTeamProvider $membersTeamProvider,
         private readonly MembersTeamMembershipLock $membershipLock,
+        private readonly DeletesUsers $deletesUsers,
     ) {}
 
     public function changeRole(Request $request, User $user)
@@ -135,7 +137,7 @@ class MitgliederController extends Controller
             return back()->with('error', 'Du kannst deine eigene Mitgliedschaft nicht beenden.');
         }
 
-        // Mitglied aus Team entfernen
+        // Konto löschen; eigene Teams gehen dabei an die Nachfolge
         $lockedError = $this->membershipLock->run(
             [$currentUser->id, $user->id],
             function (LockedMembersTeamMemberships $memberships) use (
@@ -157,8 +159,7 @@ class MitgliederController extends Controller
                     return 'Du hast keine Berechtigung, dieses Mitglied zu entfernen.';
                 }
 
-                $memberships->team->users()->detach($user->id);
-                $memberships->user($user->id)->delete();
+                $this->deletesUsers->delete($memberships->user($user->id));
 
                 return null;
             },

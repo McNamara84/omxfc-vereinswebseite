@@ -17,6 +17,7 @@ use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Mail;
+use Laravel\Jetstream\Contracts\DeletesUsers;
 
 class DashboardController extends Controller
 {
@@ -27,6 +28,7 @@ class DashboardController extends Controller
         private readonly DashboardMetricsService $dashboardMetricsService,
         private readonly TourAssignmentService $tourAssignmentService,
         private readonly MembersTeamMembershipLock $membershipLock,
+        private readonly DeletesUsers $deletesUsers,
     ) {}
 
     public function index()
@@ -184,8 +186,7 @@ class DashboardController extends Controller
                     return null;
                 }
 
-                $memberships->team->users()->detach($user->id);
-                $memberships->user($user->id)->delete();
+                $this->deletesUsers->delete($memberships->user($user->id));
 
                 return $memberships->team;
             },
