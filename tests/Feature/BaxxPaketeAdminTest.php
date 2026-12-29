@@ -124,12 +124,10 @@ test('switching on needs a confirmation, switching off does not', function (): v
     expect(BaxxShopSetting::pageIsActive())->toBeFalse();
 
     $tab->call('activatePage')->assertSet('pageActive', true)->assertSet('showActivateModal', false)
-        ->assertSee('Die Seite ist für alle Mitglieder sichtbar.')
-        ->assertDispatched('refresh-navigation-menu');
+        ->assertSee('Die Seite ist für alle Mitglieder sichtbar.');
     expect(BaxxShopSetting::pageIsActive())->toBeTrue();
 
-    $tab->set('pageActive', false)->assertSet('showActivateModal', false)
-        ->assertDispatched('refresh-navigation-menu');
+    $tab->set('pageActive', false)->assertSet('showActivateModal', false);
     expect(BaxxShopSetting::pageIsActive())->toBeFalse();
 });
 

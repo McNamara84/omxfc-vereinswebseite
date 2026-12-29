@@ -177,7 +177,6 @@ class BaxxPaketeAdmin extends Component
     {
         BaxxShopSetting::setPageActive($active);
         $this->pageActive = $active;
-        $this->dispatch('refresh-navigation-menu');
         $this->dispatch('toast', type: 'success', title: $active ? 'Seite aktiviert' : 'Seite deaktiviert');
     }
 

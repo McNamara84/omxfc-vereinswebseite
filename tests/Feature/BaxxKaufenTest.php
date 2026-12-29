@@ -41,6 +41,7 @@ test('members see only active packages', function (): void {
     BaxxPackage::factory()->inactive()->create(['baxx' => 10, 'price_cents' => 3500]);
 
     $this->actingAs($this->member)->get('/baxx-kaufen')->assertOk()
+        ->assertSee('data-art="archiv"', false)
         ->assertSee('1 Baxx')->assertSee('5,00 €')
         ->assertSee('5 Baxx')->assertSee('20,00 €')
         ->assertDontSee('35,00 €')
