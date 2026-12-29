@@ -55,6 +55,19 @@ test('csv export roundtrips quotes backslashes multiline text and empty fields',
         ->and($matched['Hausnummer'])->toBe('');
 });
 
+test('export csv contains the payment date and leaves it empty when unpaid', function (): void {
+    $this->actingKassenwart();
+    $paid = User::factory()->create(['nachname' => 'Bezahlt', 'bezahlt_bis' => '2027-01-31']);
+    $unpaid = User::factory()->create(['nachname' => 'Offen', 'bezahlt_bis' => null]);
+    Team::membersTeam()->users()->attach([$paid->id, $unpaid->id], ['role' => Role::Mitglied->value]);
+
+    $csv = $this->post('/mitglieder/export-csv', ['export_fields' => ['email', 'bezahlt_bis']])->assertOk()->streamedContent();
+
+    expect($csv)->toContain('E-Mail,"Bezahlt bis"')
+        ->toContain($paid->email.',31.01.2027')
+        ->toContain($unpaid->email.",\n");
+});
+
 test('get all emails returns only for privileged roles', function (): void {
     $team = Team::membersTeam();
     $team->users()->attach(User::factory()->create(['email' => 'a@a.de']), ['role' => Role::Mitglied->value]);
@@ -99,6 +112,17 @@ test('member cannot change member role', function (): void {
     $team->users()->attach($target, ['role' => Role::Mitglied->value]);
     $response = $this->from('/mitglieder')->put("/mitglieder/{$target->id}/role", ['role' => Role::Ehrenmitglied->value]);
     $response->assertStatus(403);
+});
+
+test('board member cannot change the role of an equal', function (): void {
+    $equal = $this->createUserWithRole(Role::Vorstand);
+    $this->actingVorstand();
+
+    $this->from('/mitglieder')->put("/mitglieder/{$equal->id}/role", ['role' => Role::Mitglied->value])
+        ->assertRedirect('/mitglieder')
+        ->assertSessionHas('error', 'Du hast keine Berechtigung, die Rolle dieses Mitglieds zu ändern.');
+
+    $this->assertDatabaseHas('team_user', ['user_id' => $equal->id, 'role' => Role::Vorstand->value]);
 });
 
 test('cannot assign role higher than own', function (): void {

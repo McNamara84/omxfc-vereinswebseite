@@ -3856,6 +3856,20 @@
     "seeders": []
   },
   {
+    "file": "tests/Feature/MembersTeamProtectionTest.php",
+    "runner": "php-feature",
+    "laravel": true,
+    "database": true,
+    "methods": [
+      "the owner cannot delete the members team on the team page",
+      "purging the members team is refused even when nobody has it selected",
+      "the members team keeps its name on the team page",
+      "the members team keeps its name in the working group form",
+      "deleting a working group moves everyone who had it selected to the members team"
+    ],
+    "seeders": []
+  },
+  {
     "file": "tests/Feature/MembershipContextLifecycleTest.php",
     "runner": "php-feature",
     "laravel": true,
@@ -3966,10 +3980,12 @@
       "export csv requires proper role",
       "export csv returns csv for kassenwart",
       "csv export roundtrips quotes backslashes multiline text and empty fields",
+      "export csv contains the payment date and leaves it empty when unpaid",
       "get all emails returns only for privileged roles",
       "index renders copy email button only for privileged roles",
       "higher rank user can change member role",
       "member cannot change member role",
+      "board member cannot change the role of an equal",
       "cannot assign role higher than own",
       "user cannot remove self",
       "member cannot remove member",
@@ -5896,6 +5912,23 @@
     "database": true,
     "methods": [
       "permissions depend on team ownership"
+    ],
+    "seeders": []
+  },
+  {
+    "file": "tests/Feature/TeamSuccessionTest.php",
+    "runner": "php-feature",
+    "laravel": true,
+    "database": true,
+    "methods": [
+      "the members team and its cash book pass to the longest serving board member",
+      "the account stays while nobody could take over the members team",
+      "a working group passes to its longest serving member",
+      "applicants and leftovers of deleted accounts do not take over a working group",
+      "a working group without another member passes to the club admin",
+      "the role playing group keeps its item types and gets a working leader",
+      "a selected personal team disappears together with its owner",
+      "removing or rejecting someone hands over their working group"
     ],
     "seeders": []
   },

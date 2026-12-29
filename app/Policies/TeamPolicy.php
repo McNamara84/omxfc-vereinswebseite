@@ -40,10 +40,12 @@ class TeamPolicy
 
     /**
      * Determine whether the user can update the model.
+     *
+     * The "Mitglieder" team is resolved by its name and must keep it.
      */
     public function update(User $user, Team $team): bool
     {
-        return $user->ownsTeam($team);
+        return $user->ownsTeam($team) && ! $team->isMembersTeam();
     }
 
     /**
@@ -72,9 +74,11 @@ class TeamPolicy
 
     /**
      * Determine whether the user can delete the model.
+     *
+     * Nobody may delete the "Mitglieder" team, not even its owner.
      */
     public function delete(User $user, Team $team): bool
     {
-        return $user->ownsTeam($team);
+        return $user->ownsTeam($team) && ! $team->isMembersTeam();
     }
 }

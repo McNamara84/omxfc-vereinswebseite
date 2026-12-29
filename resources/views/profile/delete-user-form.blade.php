@@ -24,6 +24,9 @@
             @error('password')
                 <p class="text-error text-sm mt-1">{{ $message }}</p>
             @enderror
+            @error('account')
+                <p class="text-error text-sm mt-1" role="alert">{{ $message }}</p>
+            @enderror
         </div>
 
         <x-slot:actions>
