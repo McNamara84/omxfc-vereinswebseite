@@ -21,7 +21,7 @@ beforeEach(function (): void {
 // Läuft in der CI getrennt und ohne Xdebug, das die vielen Punktproben um ein Mehrfaches
 // verlangsamt. Dieselben Zeilen messen die übrigen Kartentests.
 test('selections grant exactly their countries and the corresponding places', function (): void {
-    $counts = ['suizza' => 5, 'doyzland' => 55, 'beljeq' => 4, 'fraace' => 17, 'britana' => 46, 'sveedi' => 13, 'thul-izela' => 3, 'new-york' => 7, 'new-jersey' => 3, 'sylvaania' => 12, 'district-of-columbia' => 7, 'maryland' => 8, 'floydaa' => 8, 'virginia' => 19, 'tennessee' => 5, 'north-carolina' => 6, 'south-carolina' => 2, 'georgia' => 4, 'texx' => 10, 'arkansas' => 2, 'new-mexico' => 22, 'oklahoma' => 7, 'arizona' => 13, 'nevada' => 7, 'calfoonien' => 45];
+    $counts = ['suizza' => 5, 'doyzland' => 55, 'beljeq' => 4, 'fraace' => 17, 'britana' => 46, 'sveedi' => 13, 'thul-izela' => 3, 'new-york' => 7, 'new-jersey' => 3, 'sylvaania' => 12, 'district-of-columbia' => 7, 'maryland' => 8, 'floydaa' => 8, 'virginia' => 19, 'tennessee' => 5, 'north-carolina' => 6, 'south-carolina' => 2, 'georgia' => 4, 'texx' => 10, 'arkansas' => 2, 'new-mexico' => 22, 'oklahoma' => 7, 'arizona' => 13, 'nevada' => 7, 'calfoonien' => 45, 'oregon' => 1];
     $places = json_decode(file_get_contents(resource_path('maps/maddraxiversum/places.json')), true, flags: JSON_THROW_ON_ERROR);
     $geometry = new MaddraxiversumGeometry;
     $coasts = new MaddraxiversumCoasts;

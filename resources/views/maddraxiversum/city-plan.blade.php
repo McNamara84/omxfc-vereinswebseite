@@ -64,6 +64,9 @@
                     <label>Kartennebel <input type="checkbox" class="toggle" data-plan-fog></label>
                 @endif
             </div>
+            @if ($atlas === 'oregon')
+                <div data-plan-landmarks role="group" aria-label="Schauplätze im historischen Plan" hidden></div>
+            @endif
             <article aria-live="polite" aria-atomic="true">
                 <div class="city-plan-heading">
                     <p data-plan-zoom></p>

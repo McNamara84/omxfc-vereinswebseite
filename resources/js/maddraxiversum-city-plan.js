@@ -42,14 +42,19 @@ function landmark(point, site, lines) {
     button.dataset.site = point.site;
     button.style.left = x / 1152 * 100 + '%';
     button.style.top = y / 812 * 100 + '%';
-    button.setAttribute('aria-label', point.label ?? site.name);
+    const name = point.label ?? site.name;
+    button.setAttribute('aria-label', point.pinNumber ? point.pinNumber + ' ' + name : name);
     if (point.marker) button.classList.add('plan-marker');
     button.setAttribute('aria-description', point.direction ?? (kinds[site.kind] + ' ' + direction(point) + ' des Ausschnitts'));
     const pin = document.createElement('span');
     pin.className = 'place-symbol place-' + (symbols[site.kind] ?? 'site') + ' plan-' + site.kind;
+    if (point.pinNumber) {
+        pin.className = 'plan-pin-number';
+        pin.textContent = point.pinNumber;
+    }
     const label = document.createElement('span');
     label.className = 'city-plan-label';
-    label.textContent = point.label ?? site.name;
+    label.textContent = name;
     if (point.subtitle) {
         const subtitle = document.createElement('small');
         subtitle.textContent = point.subtitle;
@@ -60,6 +65,8 @@ function landmark(point, site, lines) {
     label.style.top = 'calc(50% + ' + (labelY - y) / 11.52 + 'cqw)';
     label.style.width = width / 11.52 + 'cqw';
     button.append(pin, label);
+    // Absolut positionierte Nummer und Name brauchen auch im Text eine Wortgrenze.
+    if (point.pinNumber) pin.after(' ');
     return button;
 }
 
@@ -91,6 +98,7 @@ export function mountCityPlan(dialog, labelsToggle, fogToggle, signal) {
     const groups = find('[data-plan-groups]');
     const views = find('[data-plan-sections]');
     const points = find('[data-plan-points]');
+    const landmarks = find('[data-plan-landmarks]');
     const lines = find('[data-plan-lines]');
     const drawings = dialog.querySelectorAll('[data-plan-art]');
     const image = find('.city-plan-map img');
@@ -136,7 +144,7 @@ export function mountCityPlan(dialog, labelsToggle, fogToggle, signal) {
         const item = point ? sites[point.site] : section;
         const caption = profile?.querySelector('[data-plan-diagram]:not([hidden]) [data-plan-caption]');
         if (caption) caption.textContent = point ? item.description : section.drawing.hint;
-        for (const mark of scroll.querySelectorAll('[data-site]')) {
+        for (const mark of dialog.querySelectorAll('[data-site]')) {
             mark.setAttribute('aria-pressed', String(mark.dataset.site === point?.site));
         }
         find('[data-plan-title]').textContent = item.title;
@@ -150,7 +158,7 @@ export function mountCityPlan(dialog, labelsToggle, fogToggle, signal) {
         details.classList.toggle('city-plan-story', Boolean(story));
         summary.textContent = story || defaultSummary;
         details.open = Boolean(story);
-        find('aside').scrollTop = 0;
+        if (!landmarks?.contains(button)) find('aside').scrollTop = 0;
     }
 
     function navButton(id, title, active) {
@@ -199,6 +207,19 @@ export function mountCityPlan(dialog, labelsToggle, fogToggle, signal) {
         }
         lines.replaceChildren();
         points.replaceChildren();
+        if (landmarks) {
+            const buttons = section.points.filter(point => point.pinNumber).map(point => {
+                const button = document.createElement('button');
+                button.type = 'button';
+                button.dataset.site = point.site;
+                button.dataset.number = point.pinNumber;
+                button.textContent = sites[point.site].name;
+                button.setAttribute('aria-description', point.direction);
+                return button;
+            });
+            landmarks.replaceChildren(...buttons);
+            landmarks.hidden = !buttons.length;
+        }
         if (section.exclusionRadius) {
             const circle = document.createElementNS(lines.namespaceURI, 'circle');
             circle.setAttribute('cx', 576);
@@ -258,6 +279,14 @@ export function mountCityPlan(dialog, labelsToggle, fogToggle, signal) {
         if (event.target.closest('[data-plan-reset]')) return select();
         const button = event.target.closest('button[data-site]');
         if (button) select(sections[current].points.find(p => p.site === button.dataset.site), button);
+    }, { signal });
+    landmarks?.addEventListener('click', event => {
+        const button = event.target.closest('[data-site]');
+        if (!button) return;
+        const point = sections[current].points.find(p => p.site === button.dataset.site);
+        select(point, button);
+        scroll.scrollLeft = point.x / 1152 * scroll.scrollWidth - scroll.clientWidth / 2;
+        scroll.scrollTop = point.y / 812 * scroll.scrollHeight - scroll.clientHeight / 2;
     }, { signal });
     back.addEventListener('click', () => {
         if (!selected) return dialog.close();
