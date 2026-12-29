@@ -25,6 +25,8 @@ class NavigationBuilder
         }
         $entries = config($scope === 'member' ? 'navigation.auth' : 'navigation.guest', []);
         $context['hasCurrentEvent'] = app(NavigationContext::class)->hasCurrentEvent();
+        // Der Menüpunkt steht nur im Mitgliederbereich, öffentliche Seiten sparen die Abfrage.
+        $context['baxxShopActive'] = $scope === 'member' && app(NavigationContext::class)->baxxShopIsActive();
         $visibilityState = $this->buildVisibilityState($user);
 
         $resolvedEntries = $this->resolveEntries($entries, $user, $context, $visibilityState);

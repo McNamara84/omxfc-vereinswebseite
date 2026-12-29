@@ -4,8 +4,11 @@ declare(strict_types=1);
 
 namespace Tests\Feature;
 
+use App\Enums\BaxxPurchaseStatus;
 use App\Enums\Role;
 use App\Livewire\BelohnungenIndex;
+use App\Models\BaxxPurchase;
+use App\Models\BaxxShopSetting;
 use App\Models\ReviewBaxxSpecialOffer;
 use App\Models\Reward;
 use App\Models\RewardPurchase;
@@ -210,4 +213,36 @@ test('the wallet shows its own credits, purchases and refunds and refreshes the 
 
     $user->rewardPurchases()->where('reward_id', $reward->id)->update(['refunded_at' => now()]);
     $component->call('$refresh')->assertSee('Erstattung · Kartenarchiv')->assertSee('+10')->assertSee('15 Baxx verfügbar');
+});
+
+test('the wallet names bought baxx separately', function (): void {
+    $user = $this->actingMemberWithPoints(3);
+    $component = Livewire::test(BelohnungenIndex::class)->assertDontSee('Baxx gekauft');
+    BaxxPurchase::factory()->confirmed()->for($user)->create();
+
+    $component->call('$refresh')
+        ->assertSee('8 Baxx verfügbar')->assertSee('3 Baxx verdient')
+        ->assertSee('5 Baxx gekauft')->assertSee('0 Baxx ausgegeben');
+});
+
+test('the wallet history lists credited and refunded purchases', function (): void {
+    $user = $this->actingMember();
+    BaxxPurchase::factory()->reported()->for($user)->create(['baxx' => 99]);
+    $purchase = BaxxPurchase::factory()->confirmed()->for($user)->create();
+    $component = Livewire::test(BelohnungenIndex::class)
+        ->set('showHistory', true)
+        ->assertSee("Baxx-Kauf {$purchase->number}")->assertSee('+5')
+        ->assertDontSee('+99')->assertDontSee('Erstattung');
+
+    $purchase->update(['status' => BaxxPurchaseStatus::Refunded, 'closed_at' => now()]);
+    $component->call('$refresh')
+        ->assertSee("Erstattung · Baxx-Kauf {$purchase->number}")->assertSee('-5')->assertSee('+5');
+});
+
+test('the wallet links to the shop only while it is active', function (): void {
+    $this->actingMember();
+    $this->get('/belohnungen')->assertOk()->assertDontSee('/baxx-kaufen');
+
+    BaxxShopSetting::setPageActive(true);
+    $this->get('/belohnungen')->assertOk()->assertSeeHtml('class="mx-row-link" href="'.route('baxx-kaufen').'"');
 });

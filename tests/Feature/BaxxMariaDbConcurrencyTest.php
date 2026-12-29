@@ -4,12 +4,17 @@ declare(strict_types=1);
 
 namespace Tests\Feature;
 
+use App\Enums\BaxxPurchaseStatus;
 use App\Enums\FanfictionStatus;
 use App\Enums\Role;
 use App\Enums\TodoStatus;
 use App\Models\Activity;
+use App\Models\BaxxPackage;
+use App\Models\BaxxPurchase;
 use App\Models\Book;
 use App\Models\Fanfiction;
+use App\Models\KassenbuchEntry;
+use App\Models\Kassenstand;
 use App\Models\Mission;
 use App\Models\Review;
 use App\Models\ReviewBaxxSpecialOffer;
@@ -96,6 +101,41 @@ test('parallel map and table purchases cannot spend the same 20 Baxx twice', fun
         ->and(Activity::where('user_id', $member->id)->where('action', 'reward_unlocked')->count())->toBe(1)
         ->and(app(RewardService::class)->getAvailableBaxx($member))->toBe(0);
 })->with(['suizza', 'fraace']);
+
+test('parallel purchases leave one pending purchase', function (): void {
+    $member = $this->createUserWithRole(Role::Mitglied);
+    $package = BaxxPackage::where('baxx', 5)->sole();
+    $result = $this->race([['baxx-start', $member->id, $package->id], ['baxx-start', $member->id, $package->id]]);
+    sort($result);
+    expect($result)->toBe(['ok', 'rejected'])
+        ->and(BaxxPurchase::pending()->count())->toBe(1);
+});
+
+test('parallel confirmation credits and books once', function (): void {
+    $member = $this->createUserWithRole(Role::Mitglied);
+    $treasurer = $this->createUserWithRole(Role::Kassenwart);
+    $purchase = BaxxPurchase::factory()->reported()->for($member)->create();
+    $result = $this->race([['baxx-confirm', $treasurer->id, $purchase->id], ['baxx-confirm', $treasurer->id, $purchase->id]]);
+    sort($result);
+    expect($result)->toBe(['ok', 'rejected'])
+        ->and(app(RewardService::class)->getAvailableBaxx($member))->toBe(5)
+        ->and(KassenbuchEntry::orderBy('id')->pluck('betrag')->all())->toBe(['20.00', '-0.85'])
+        ->and(Kassenstand::sole()->betrag)->toBe('19.15');
+});
+
+test('a refund racing a reward purchase never overdraws the wallet', function (): void {
+    $member = $this->createUserWithRole(Role::Ehrenmitglied);
+    $treasurer = $this->createUserWithRole(Role::Kassenwart);
+    $purchase = BaxxPurchase::factory()->confirmed()->for($member)->create(['baxx' => 20]);
+    $suizza = Reward::where('slug', 'maddraxiversum-suizza')->sole();
+    $result = $this->race([['baxx-refund', $treasurer->id, $purchase->id], ['purchase-country', $member->id, $suizza->id]]);
+    $refunded = $purchase->fresh()->status === BaxxPurchaseStatus::Refunded;
+    sort($result);
+    expect($result)->toBe(['ok', 'rejected'])
+        ->and(RewardPurchase::where('user_id', $member->id)->count())->toBe($refunded ? 0 : 1)
+        ->and(KassenbuchEntry::count())->toBe($refunded ? 1 : 0)
+        ->and(app(RewardService::class)->getAvailableBaxx($member))->toBe(0);
+});
 
 test('parallel mission completion books once', function (): void {
     $member = $this->createUserWithRole(Role::Mitglied);

@@ -103,6 +103,7 @@ return [
             'items' => [
                 ['title' => 'Challenges & Baxx', 'route' => 'todos.index', 'active_patterns' => ['todos.*'], 'search_aliases' => ['Baxx verdienen', 'Aufgaben', 'Challenges'], 'tour_key' => 'baxx-todos', 'icon' => 'o-credit-card'],
                 ['title' => 'Belohnungen einlösen', 'route' => 'rewards.index', 'active_patterns' => ['rewards.index'], 'tour_key' => 'baxx-rewards', 'icon' => 'o-gift'],
+                ['title' => 'Baxx kaufen', 'route' => 'baxx-kaufen', 'search_aliases' => ['Baxx-Pakete', 'PayPal'], 'tour_key' => 'baxx-buy', 'icon' => 'o-shopping-cart', 'visibility_flag' => 'baxxShopActive'],
                 [
                     'visible_all' => [['visible_any' => [['vorstand' => true], ['has_non_personal_team' => true]]]],
                     'title' => 'Fanhörbücher (EARDRAX)',
@@ -170,6 +171,7 @@ return [
             'items' => [
                 ['title' => 'Kassenbuch', 'route' => 'kassenbuch.index', 'active_patterns' => ['kassenbuch.*'], 'tour_key' => 'board-ledger', 'icon' => 'o-banknotes', 'roles_any' => [Role::Admin, Role::Vorstand, Role::Kassenwart]],
                 ['title' => 'Auktionen verwalten', 'route' => 'admin.auktionen.index', 'active_patterns' => ['admin.auktionen.*'], 'tour_key' => 'board-auctions', 'icon' => 'o-scale', 'roles_any' => [Role::Admin, Role::Vorstand, Role::Kassenwart]],
+                ['title' => 'Baxx-Käufe', 'route' => 'admin.baxx-kaeufe.index', 'tour_key' => 'board-baxx-purchases', 'icon' => 'o-credit-card', 'mitglieder_roles_any' => [Role::Admin, Role::Vorstand, Role::Kassenwart]],
                 ['title' => 'Verwaltungsstatistik', 'route' => 'admin.statistiken.index', 'active_patterns' => ['admin.statistiken.*'], 'tour_key' => 'board-stats', 'icon' => 'o-chart-bar-square', 'roles_any' => [Role::Admin, Role::Vorstand, Role::Kassenwart]],
                 ['title' => 'Veranstaltungen verwalten', 'route' => 'admin.veranstaltungen.index', 'active_patterns' => ['admin.veranstaltungen.*'], 'tour_key' => 'board-events', 'icon' => 'o-calendar-days', 'veranstaltungsverwaltung' => true],
                 ['title' => 'Fanfiction verwalten', 'route' => 'admin.fanfiction.index', 'active_patterns' => ['admin.fanfiction.*'], 'tour_key' => 'board-fanfiction', 'icon' => 'o-pencil-square', 'roles_any' => [Role::Admin, Role::Vorstand, Role::Kassenwart]],

@@ -16,7 +16,7 @@
     };
     $memberArt = $managementArt ?? match (true) {
         request()->routeIs('todos.*', 'romantausch.*', 'ag.*', '3d-modelle.*') => 'projekte',
-        request()->routeIs('rewards.index', 'kompendium.index', 'statistik.*', 'newsletter.archiv.index', 'newsletter.archiv.show', 'protokolle', 'kassenstand.*') => 'archiv',
+        request()->routeIs('rewards.index', 'baxx-kaufen', 'kompendium.index', 'statistik.*', 'newsletter.archiv.index', 'newsletter.archiv.show', 'protokolle', 'kassenstand.*') => 'archiv',
         request()->routeIs('profile.view', 'profile.view.self', 'mitglieder.*') => 'fest',
         request()->routeIs('profile.show', 'auktionen.*') => 'studio',
         request()->routeIs('reviews.*') => 'schreibtisch',

@@ -615,8 +615,37 @@ Admins legen unter `/belohnungen/admin` im Tab „Baxx-Pakete“ fest, wie viele
 für welchen Euro-Betrag gibt. Zum Start gibt es 1 Baxx für 5 € und 5 Baxx für 20 €.
 Pakete lassen sich bearbeiten und deaktivieren, aber nicht löschen.
 
-Der Schalter für die Seite `/baxx-kaufen` ist standardmäßig aus. Die Seite selbst folgt
-mit einem späteren Update. Bleibt der Schalter an, ist sie danach sofort sichtbar.
+Der Schalter für die Seite `/baxx-kaufen` ist standardmäßig aus. Dann liefert sie 404 und
+steht weder im Menü noch in der Menüsuche. Vor dem Einschalten zeigt ein Dialog die
+Pakete, die Mitglieder danach kaufen können. Ausschalten wirkt sofort. Offene Käufe
+bleiben dabei erhalten, der Tab nennt ihre Anzahl.
+
+### Baxx kaufen
+
+1. Das Mitglied wählt unter `/baxx-kaufen` ein aktives Paket. Der Kauf bekommt eine Nummer
+   wie `BX-0012` und behält Baxx-Menge und Betrag, auch wenn sich das Paket später ändert.
+   Je Mitglied gibt es höchstens einen offenen Kauf.
+2. Es zahlt über den angezeigten PayPal.me-Link und klickt auf „Ich habe bezahlt“. Der
+   Kassenwart bekommt eine Mail, auf dem Dashboard erscheint eine Aufgabe.
+3. Admin, Vorstand oder Kassenwart prüfen den Eingang in PayPal und bestätigen ihn unter
+   `/admin/baxx-kaeufe`. Erst dann kommen die Baxx aufs Guthaben und das Mitglied bekommt
+   eine Mail.
+
+Mit der Bestätigung bucht die Website die Einnahme und eine eingetragene PayPal-Gebühr ins
+Kassenbuch. Eine Erstattung ist nur ganz möglich und nur, solange das Guthaben die
+gekauften Baxx deckt. Sie bucht den vollen Betrag als Ausgabe, die Gebühr bleibt gebucht.
+Das Geld sendet der Kassenwart erst danach in PayPal zurück.
+
+Gekaufte Baxx stehen in `baxx_purchases` und nicht in `user_points`. Sie zählen beim
+Ausgeben, aber nicht für Rangliste, Meilensteine und Abzeichen.
+
+```env
+PAYPAL_ME_USERNAME=OfficialMaddraxFanclub
+PAYPAL_BAXX_EMAIL=kassenwart@maddrax-fanclub.de
+```
+
+`PAYPAL_ME_USERNAME` gilt auch für das Fantreffen. An `PAYPAL_BAXX_EMAIL` gehen die
+gemeldeten Zahlungen, die Adresse steht auch als Kontakt auf der Seite.
 
 ## Maddraxikon-Baxx-Regeln verwalten
 

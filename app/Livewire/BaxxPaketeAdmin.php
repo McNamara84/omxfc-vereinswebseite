@@ -4,6 +4,7 @@ namespace App\Livewire;
 
 use App\Enums\Role;
 use App\Models\BaxxPackage;
+use App\Models\BaxxPurchase;
 use App\Models\BaxxShopSetting;
 use App\Support\Euro;
 use Closure;
@@ -23,6 +24,8 @@ class BaxxPaketeAdmin extends Component
     private const int MAX_PRICE_CENTS = 100_000;
 
     public bool $pageActive = false;
+
+    public bool $showActivateModal = false;
 
     public bool $showModal = false;
 
@@ -54,10 +57,32 @@ class BaxxPaketeAdmin extends Component
         return BaxxPackage::query()->orderBy('baxx')->get();
     }
 
+    #[Computed]
+    public function pendingPurchases(): int
+    {
+        return BaxxPurchase::query()->pending()->count();
+    }
+
+    /**
+     * Ausschalten wirkt sofort. Beim Einschalten springt der Schalter zurück,
+     * bis der Dialog bestätigt ist.
+     */
     public function updatedPageActive(bool $active): void
     {
-        BaxxShopSetting::setPageActive($active);
-        $this->dispatch('toast', type: 'success', title: $active ? 'Seite aktiviert' : 'Seite deaktiviert');
+        if ($active) {
+            $this->pageActive = false;
+            $this->showActivateModal = true;
+
+            return;
+        }
+
+        $this->storePageActive(false);
+    }
+
+    public function activatePage(): void
+    {
+        $this->storePageActive(true);
+        $this->showActivateModal = false;
     }
 
     public function openCreate(): void
@@ -146,6 +171,13 @@ class BaxxPaketeAdmin extends Component
             'betrag.max' => self::AMOUNT_FORMAT_MESSAGE,
             'betrag.regex' => self::AMOUNT_FORMAT_MESSAGE,
         ];
+    }
+
+    private function storePageActive(bool $active): void
+    {
+        BaxxShopSetting::setPageActive($active);
+        $this->pageActive = $active;
+        $this->dispatch('toast', type: 'success', title: $active ? 'Seite aktiviert' : 'Seite deaktiviert');
     }
 
     private function resetForm(): void

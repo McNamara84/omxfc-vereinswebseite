@@ -2,9 +2,11 @@
 
 namespace App\Services\Dashboard;
 
+use App\Enums\BaxxPurchaseStatus;
 use App\Enums\Role;
 use App\Enums\TodoStatus;
 use App\Models\Activity;
+use App\Models\BaxxPurchase;
 use App\Models\BookOffer;
 use App\Models\BookSwap;
 use App\Models\Fanfiction;
@@ -290,6 +292,7 @@ class DashboardMetricsService
                 $isGovernance,
                 $applicantCount,
                 $pendingVerification,
+                $isGovernance ? BaxxPurchase::query()->where('status', BaxxPurchaseStatus::Reported)->count() : 0,
             ),
         ];
     }
@@ -351,6 +354,7 @@ class DashboardMetricsService
         bool $isGovernance,
         int $applicantCount,
         int $pendingVerification,
+        int $reportedBaxxPurchases,
     ): array {
         $tasks = [];
 
@@ -392,6 +396,17 @@ class DashboardMetricsService
                 'href' => route('todos.index', ['filter' => 'pending']),
                 'icon' => 'o-shield-check',
                 'count' => $pendingVerification,
+            ];
+        }
+
+        if ($reportedBaxxPurchases > 0) {
+            $tasks[] = [
+                'key' => 'baxx-purchases',
+                'title' => trans_choice(':count Baxx-Kauf prüfen|:count Baxx-Käufe prüfen', $reportedBaxxPurchases, ['count' => $reportedBaxxPurchases]),
+                'description' => 'Mitglieder haben eine Zahlung gemeldet.',
+                'href' => route('admin.baxx-kaeufe.index'),
+                'icon' => 'o-credit-card',
+                'count' => $reportedBaxxPurchases,
             ];
         }
 

@@ -4,6 +4,7 @@ namespace App\Support\Navigation;
 
 use App\Enums\PollVisibility;
 use App\Enums\Role;
+use App\Models\BaxxShopSetting;
 use App\Models\User;
 use App\Models\Veranstaltung;
 use App\Services\Polls\ActivePollResolver;
@@ -45,6 +46,16 @@ class NavigationContext
         }
 
         return $attributes->get('hasCurrentEvent');
+    }
+
+    public function baxxShopIsActive(): bool
+    {
+        $attributes = request()->attributes;
+        if (! $attributes->has('baxxShopActive')) {
+            $attributes->set('baxxShopActive', BaxxShopSetting::pageIsActive());
+        }
+
+        return $attributes->get('baxxShopActive');
     }
 
     /** @return array<string, mixed> */

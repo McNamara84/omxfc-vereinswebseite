@@ -20,6 +20,7 @@ use App\Services\MembersTeamProvider;
 use App\Services\UserRoleService;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Attributes\Controllers\Middleware;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Mail;
@@ -75,33 +76,14 @@ class KassenbuchController extends Controller
     {
         $data = $request->validated();
 
-        $user = Auth::user();
-        $team = $this->membersTeamProvider->getMembersTeamOrAbort();
-
-        // Betrag anpassen (positiv für Einnahmen, negativ für Ausgaben)
-        $amount = abs($data['betrag']);
-        if ($data['typ'] === KassenbuchEntryType::Ausgabe->value) {
-            $amount = -$amount;
-        }
-
-        // Neuen Eintrag erstellen
-        DB::transaction(function () use ($team, $user, $data, $amount) {
-            // Kassenbucheintrag erstellen
-            KassenbuchEntry::create([
-                'team_id' => $team->id,
-                'created_by' => $user->id,
-                'buchungsdatum' => $data['buchungsdatum'],
-                'betrag' => $amount,
-                'beschreibung' => $data['beschreibung'],
-                'typ' => $data['typ'],
-            ]);
-
-            // Kassenstand atomar aktualisieren
-            $kassenstand = Kassenstand::where('team_id', $team->id)->lockForUpdate()->first()
-                ?? $this->kassenbuchService->getOrCreateKassenstand($team);
-            $kassenstand->increment('betrag', $amount);
-            $kassenstand->update(['letzte_aktualisierung' => now()]);
-        });
+        $this->kassenbuchService->book(
+            $this->membersTeamProvider->getMembersTeamOrAbort(),
+            Auth::user(),
+            KassenbuchEntryType::from($data['typ']),
+            (int) round(abs((float) $data['betrag']) * 100),
+            $data['beschreibung'],
+            Carbon::parse($data['buchungsdatum']),
+        );
 
         return back()->with('status', 'Kassenbucheintrag wurde hinzugefügt.');
     }

@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Tests\Feature;
 
 use App\Enums\Role;
+use App\Models\BaxxShopSetting;
 use App\Models\Team;
 use App\Models\User;
 use App\Support\Navigation\NavigationBuilder;
@@ -43,6 +44,15 @@ test('members find existing and new names', function (string $query, string $tit
     $this->actingMember();
     $this->getJson(route('mary.spotlight', ['search' => $query]))->assertOk()->assertJsonPath('0.name', $title);
 })->with([['Baxx verdienen', 'Challenges &amp; Baxx'], ['AUFGABEN', 'Challenges &amp; Baxx'], ['  Challenges   Baxx ', 'Challenges &amp; Baxx'], ['Zoom', 'Online-Treffen'], ['rezensionen', 'Rezensionen']]);
+
+test('members find the baxx shop only while it is switched on', function (string $query): void {
+    $this->actingMember();
+    $names = fn (): array => $this->getJson(route('mary.spotlight', ['search' => $query]))->assertOk()->json('*.name');
+    expect($names())->not->toContain('Baxx kaufen');
+
+    BaxxShopSetting::setPageActive(true);
+    expect($names())->toContain('Baxx kaufen');
+})->with(['Baxx kaufen', 'Baxx-Pakete', 'PayPal']);
 
 test('empty short or unknown queries have no results', function (string $query): void {
     $this->getJson(route('mary.spotlight', ['search' => $query]))->assertOk()->assertExactJson([]);

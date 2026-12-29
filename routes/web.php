@@ -55,6 +55,8 @@ use App\Http\Middleware\LogPageVisit;
 use App\Http\Middleware\RedirectAuthenticatedMemberHome;
 use App\Http\Middleware\RedirectIfAnwaerter;
 use App\Http\Middleware\SecureMaddraxikonOAuthCallbackResponse;
+use App\Livewire\BaxxKaeufeAdmin;
+use App\Livewire\BaxxKaufen;
 use App\Livewire\BelohnungenAdmin;
 use App\Livewire\BelohnungenIndex;
 use App\Livewire\Bildersuche;
@@ -90,6 +92,7 @@ use App\Livewire\TodoIndex;
 use App\Livewire\TodoShow;
 use App\Livewire\Umfragen\UmfrageVerwaltung;
 use App\Livewire\Umfragen\UmfrageVote;
+use App\Models\BaxxPurchase;
 use App\Models\Poll;
 use App\Models\TeamInvitation;
 use App\Models\Veranstaltung;
@@ -369,6 +372,11 @@ Route::middleware(['auth', 'verified', 'redirect.if.anwaerter'])->group(function
 
     Route::livewire('/belohnungen', BelohnungenIndex::class)
         ->name('rewards.index');
+    Route::livewire('/baxx-kaufen', BaxxKaufen::class)
+        ->name('baxx-kaufen');
+    Route::livewire('/admin/baxx-kaeufe', BaxxKaeufeAdmin::class)
+        ->name('admin.baxx-kaeufe.index')
+        ->middleware('can:manage,'.BaxxPurchase::class);
 
     Route::livewire('/belohnungen/admin', BelohnungenAdmin::class)
         ->name('rewards.admin')
