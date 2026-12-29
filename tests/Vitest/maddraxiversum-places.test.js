@@ -17,6 +17,7 @@ import calfoonien from '../../resources/maps/maddraxiversum/calfoonien.json';
 import oregon from '../../resources/maps/maddraxiversum/oregon.json';
 import washington from '../../resources/maps/maddraxiversum/washington.json';
 import britischKolumbien from '../../resources/maps/maddraxiversum/britisch-kolumbien.json';
+import yukon from '../../resources/maps/maddraxiversum/yukon.json';
 import oklahoma from '../../resources/maps/maddraxiversum/oklahoma.json';
 import arkansas from '../../resources/maps/maddraxiversum/arkansas.json';
 import arkansasPlans from '../../resources/views/maddraxiversum/arkansas-plans.blade.php?raw';
@@ -868,7 +869,7 @@ function openCityPlan(name = 'Waashton', admin = true, fog = true) {
     const dialog = find('[data-city-plan]');
     const atlas = places.find(p => p.name === name).planAtlas ?? 'waashton';
     dialog.dataset.atlas = atlas;
-    const catalogue = { maryland, waashton, floydaa, virginia, tennessee, 'north-carolina': northCarolina, 'south-carolina': southCarolina, georgia, texx, arkansas, 'new-mexico': newMexico, oklahoma, arizona, nevada, calfoonien, oregon, washington, 'britisch-kolumbien': britischKolumbien }[atlas];
+    const catalogue = { maryland, waashton, floydaa, virginia, tennessee, 'north-carolina': northCarolina, 'south-carolina': southCarolina, georgia, texx, arkansas, 'new-mexico': newMexico, oklahoma, arizona, nevada, calfoonien, oregon, washington, 'britisch-kolumbien': britischKolumbien, yukon }[atlas];
     if (atlas === 'arkansas') dialog.querySelector('[data-plan-lines]').insertAdjacentHTML('beforebegin', arkansasPlans);
     if (atlas === 'texx') dialog.querySelector('[data-plan-lines]').insertAdjacentHTML('beforebegin', texxPlans);
     if (atlas === 'georgia') dialog.querySelector('[data-plan-lines]').insertAdjacentHTML('beforebegin', georgiaPlans);
@@ -940,6 +941,36 @@ function openCityPlan(name = 'Waashton', admin = true, fog = true) {
     expect(dialog.showModal).toHaveBeenCalledOnce();
     return dialog;
 }
+
+it('opens the historical Yukon sections from one Citysphere marker and preserves the label setting', () => {
+    const dialog = openCityPlan('Citysphere 01', false);
+    const select = selector => dialog.querySelector(selector);
+    const next = select('[data-plan-next]');
+    const landmarks = select('[data-plan-landmarks]');
+    const plan = view => expect(select('img').getAttribute('src')).toBe('/karte/ittalya/yukon/' + view + '?review=token');
+    plan('mayo');
+    expect(select('[data-plan-year]').textContent).toBe('2556');
+    select('[data-plan-labels]').click();
+    next.click();
+    plan('kuppel');
+    expect(select('[data-plan-year]').textContent).toBe('2518');
+    expect(landmarks.children).toHaveLength(8);
+    const tower = landmarks.querySelector('[data-site="turm"]');
+    expect(tower.getAttribute('aria-description')).toContain('Plaza');
+    tower.click();
+    next.click();
+    plan('turm');
+    expect(landmarks.children).toHaveLength(8);
+    expect(dialog.classList.contains('city-plan-unlabelled')).toBe(true);
+    landmarks.querySelector('[data-site="lastenkorb"]').click();
+    next.click();
+    plan('stadtpark');
+    expect(landmarks.hidden).toBe(true);
+    next.click();
+    plan('lavasee');
+    next.click();
+    plan('mayo');
+});
 
 it('links the Vancouver street plan to the three historical interiors without losing the label setting', () => {
     const dialog = openCityPlan('Wenkuuwa', false);

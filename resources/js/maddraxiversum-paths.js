@@ -309,13 +309,18 @@ export function createJourneyLayer(map, icons, select, chooseStages, signal) {
             occupied.push({ x: box.left - origin.left + box.width / 2, y: box.top - origin.top + box.height / 2,
                 w: box.width / 2, h: box.height / 2 });
         }
-        const fits = (p, width, height) => p.x > width / 2 && p.y > height / 2
-            && p.x < size.x - width / 2 && p.y < size.y - height / 2 && reserve(p, width, height);
+        const inView = (p, width, height) => p.x > width / 2 && p.y > height / 2
+            && p.x < size.x - width / 2 && p.y < size.y - height / 2;
+        const fits = (p, width, height) => inView(p, width, height) && reserve(p, width, height);
+        // Lange Flussetappen haben tausende Stützpunkte. Nur nahe Wege segmentweise prüfen.
+        const obstacles = paths.map(points => ({ points, bounds: L.bounds(points) }));
         const fitsBesideRoute = (point, width, height) => {
+            if (!inView(point, width, height)) return false;
             const padding = [width / 2 + 5, height / 2 + 5];
             const area = L.bounds(point.subtract(padding), point.add(padding));
-            return !paths.some(path => path.some((end, i) => i && L.LineUtil.clipSegment(path[i - 1], end, area)))
-                && fits(point, width, height);
+            return !obstacles.some(({ points, bounds }) => bounds.intersects(area)
+                && points.some((end, i) => i && L.LineUtil.clipSegment(points[i - 1], end, area)))
+                && reserve(point, width, height);
         };
         for (const { route, leg, mode } of badges) {
             if (leg.estimated) {

@@ -55,6 +55,7 @@ final readonly class MaddraxiversumAccess
         'oregon' => [43.935833, -120.575],
         'washington' => [47.504596, -120.504539],
         'britisch-kolumbien' => [53.726669, -127.647621],
+        'yukon' => [64.282327, -135.0],
     ];
 
     public bool $hasAccess;

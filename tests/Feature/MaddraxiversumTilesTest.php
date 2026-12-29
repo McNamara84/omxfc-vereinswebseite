@@ -56,7 +56,7 @@ test('each detail catalogue covers every zoom through 12 and references private 
             $this->assertSame([1024, 1024, IMAGETYPE_WEBP], array_slice(getimagesize($path), 0, 3), $path);
         }
     }
-})->with(['ittalya', 'suizza', 'doyzland', 'beljeq', 'fraace', 'britana', 'alanta', 'sveedi', 'thul-izela', 'new-york', 'new-jersey', 'sylvaania', 'district-of-columbia', 'maryland', 'floydaa', 'virginia', 'tennessee', 'north-carolina', 'south-carolina', 'georgia', 'texx', 'arkansas', 'new-mexico', 'oklahoma', 'arizona', 'nevada', 'calfoonien', 'oregon', 'washington', 'britisch-kolumbien', 'nordmeer', 'pazifa', 'midaa', 'randmeere']);
+})->with(['ittalya', 'suizza', 'doyzland', 'beljeq', 'fraace', 'britana', 'alanta', 'sveedi', 'thul-izela', 'new-york', 'new-jersey', 'sylvaania', 'district-of-columbia', 'maryland', 'floydaa', 'virginia', 'tennessee', 'north-carolina', 'south-carolina', 'georgia', 'texx', 'arkansas', 'new-mexico', 'oklahoma', 'arizona', 'nevada', 'calfoonien', 'oregon', 'washington', 'britisch-kolumbien', 'yukon', 'nordmeer', 'pazifa', 'midaa', 'randmeere']);
 
 test('low zoom tiles reuse the rendered PNG only after authorization and for matching source, coordinates and fog', function (): void {
     $owner = $this->unlockedMapMember(['doyzland']);
@@ -245,6 +245,12 @@ test('all six detail levels return the right 256 pixel crop under the fog', func
         [12, 647, 1401, 51, 168], [12, 550, 1338, 242, 209], [12, 510, 1194, 245, 79],
         [12, 617, 1396, 200, 79], [12, 509, 1196, 77, 92], [12, 605, 1214, 242, 110],
     ]],
+    'Yukon von Whitehorse bis zum Porcupine' => ['yukon', [
+        [7, 15, 34, 173, 119], [8, 31, 68, 91, 238], [9, 62, 137, 182, 220],
+        [10, 125, 275, 109, 185], [11, 250, 551, 218, 115], [12, 501, 1102, 181, 231],
+        [12, 511, 1172, 90, 226], [12, 461, 1090, 147, 209], [12, 537, 1177, 102, 187],
+        [12, 485, 1122, 153, 196], [12, 456, 993, 193, 121], [12, 444, 997, 121, 190],
+    ]],
     'Washington von Sjettle bis zum Wind River' => ['washington', [
         [7, 20, 44, 129, 180], [8, 41, 89, 2, 104], [9, 82, 178, 4, 208],
         [10, 164, 357, 8, 160], [11, 328, 715, 17, 64], [12, 656, 1430, 34, 128],
@@ -397,6 +403,7 @@ test('overview tiles keep the Z7 relief and ice cover at every zoom', function (
     }
 })->with([
     'Thul’Izela' => ['thul-izela', [[14763, 8370], [14800, 8484], [14907, 8559], [14622, 8676]]],
+    'Yukon' => ['yukon', [[4013, 8823], [3884, 8982], [3654, 7947], [4090, 9383]]],
     'Britisch-Kolumbien' => ['britisch-kolumbien', [[5015, 10490], [5382, 10856], [4847, 9715], [5077, 10758]]],
 ]);
 

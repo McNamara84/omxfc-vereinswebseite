@@ -2,7 +2,7 @@ import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import L from 'leaflet';
 import http from '../../resources/js/http/client';
 import { filterJourneys, mountMapJourneys } from '../../resources/js/maddraxiversum-journeys';
-import { journeyPosition, unwrapPath } from '../../resources/js/maddraxiversum-paths';
+import { createJourneyLayer, journeyPosition, unwrapPath } from '../../resources/js/maddraxiversum-paths';
 import world from '../../resources/maps/maddraxiversum/journeys.json';
 
 vi.mock('../../resources/js/http/client', () => ({ default: { get: vi.fn() } }));
@@ -299,6 +299,28 @@ it('separates the two flights to the bear lake only in the combined figure view'
     expect(hits()).toEqual([matt]);
 });
 
+it('moves estimates clear of crossing paths without checking distant river segments', () => {
+    const draw = createJourneyLayer(map, '', vi.fn(), vi.fn(), controller.signal);
+    const clip = vi.spyOn(L.LineUtil, 'clipSegment');
+    const leg = { who: 'both', book: 1, estimated: true, path: [[0, -40], [0, 40]] };
+    const crossing = { who: 'both', path: [[11, -40], [11, 40]] };
+    const river = { who: 'both', path: Array.from({ length: 200 }, (_, i) => [63, -140 + i / 20]) };
+    const render = legs => draw({ books: [], legs, figure: 'both', transport: false });
+    render([leg]);
+    const middle = map.latLngToContainerPoint([0, 0]).y;
+    expect(parseFloat(find('.journey-estimate').style.top)).toBeLessThan(middle);
+    clip.mockClear();
+    render([leg, crossing]);
+    const below = find('.journey-estimate').style.top;
+    expect(parseFloat(below)).toBeGreaterThan(middle);
+    const checks = clip.mock.calls.length;
+    expect(checks).toBeGreaterThan(0);
+    clip.mockClear();
+    render([river, leg, crossing]);
+    expect(clip).toHaveBeenCalledTimes(checks);
+    expect(find('.journey-estimate').style.top).toBe(below);
+});
+
 it('keeps MX 84 visibly estimated even with the transport legend disabled', async () => {
     localStorage.setItem('omxfc.maddraxiversum.journeys', '{"cycles":[4],"transport":false}');
     const fog = mount();
@@ -398,12 +420,12 @@ it('keeps every complete filtered stage accessible even without transport icons 
     stages.click();
     expect(stages.getAttribute('aria-expanded')).toBe('true');
     expect(find('[data-journey-list]').getAttribute('aria-expanded')).toBe('false');
-    const options = () => [...document.querySelectorAll('[data-journey-books] button')];
-    expect(options()).toHaveLength(world.legs.length);
-    for (const leg of world.legs) {
-        expect(options().some(button => button.getAttribute('aria-label').includes(leg.title))).toBe(true);
+    const options = [...find('[data-journey-books]').querySelectorAll('button')];
+    expect(options).toHaveLength(world.legs.length);
+    for (const [index, leg] of world.legs.entries()) {
+        expect(options[index].getAttribute('aria-label')).toContain(leg.title);
     }
-    options().find(button => button.textContent.includes('Unter Wasser zur KIEW')).click();
+    options.find(button => button.textContent.includes('Unter Wasser zur KIEW')).click();
     expect(document.activeElement.textContent).toBe('Unter Wasser zur KIEW');
     expect(map.getZoom()).toBe(5);
     find('[value="aruula"]').click();
