@@ -7,9 +7,11 @@ namespace Tests\Feature;
 use App\Enums\Role;
 use App\Livewire\BaxxPaketeAdmin;
 use App\Models\BaxxPackage;
+use App\Models\BaxxPurchase;
 use App\Models\BaxxShopSetting;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Livewire\Livewire;
+use Symfony\Component\DomCrawler\Crawler;
 use Tests\Concerns\CreatesUserWithRole;
 use Tests\TestCase;
 
@@ -113,19 +115,65 @@ test('packages can be taken out of the offer and put back', function (): void {
     expect($package->refresh()->is_active)->toBeTrue();
 });
 
-test('the switch is stored and warns when nothing is on offer', function (): void {
+test('switching on needs a confirmation, switching off does not', function (): void {
     $this->actingAdmin();
-    $warning = 'Kein Paket ist aktiv.';
-    Livewire::test(BaxxPaketeAdmin::class)->assertSet('pageActive', false)
-        ->assertSee('Die Seite folgt mit einem späteren Update.')
-        ->set('pageActive', true)->assertDontSee($warning);
+    $tab = Livewire::test(BaxxPaketeAdmin::class)
+        ->assertSee('Die Seite ist aus. Mitglieder sehen weder den Menüpunkt noch die Seite.')
+        ->set('pageActive', true)->assertSet('showActivateModal', true)->assertSet('pageActive', false)
+        ->assertSee('Mitglieder können dann sofort diese Pakete kaufen:');
+    expect(BaxxShopSetting::pageIsActive())->toBeFalse();
+
+    $tab->call('activatePage')->assertSet('pageActive', true)->assertSet('showActivateModal', false)
+        ->assertSee('Die Seite ist für alle Mitglieder sichtbar.')
+        ->assertDispatched('refresh-navigation-menu');
     expect(BaxxShopSetting::pageIsActive())->toBeTrue();
 
-    BaxxPackage::query()->update(['is_active' => false]);
-    Livewire::test(BaxxPaketeAdmin::class)->assertSet('pageActive', true)->assertSee($warning)
-        ->set('pageActive', false)->assertDontSee($warning);
+    $tab->set('pageActive', false)->assertSet('showActivateModal', false)
+        ->assertDispatched('refresh-navigation-menu');
     expect(BaxxShopSetting::pageIsActive())->toBeFalse();
 });
+
+test('a cancelled confirmation leaves the page off', function (): void {
+    $this->actingAdmin();
+    Livewire::test(BaxxPaketeAdmin::class)->set('pageActive', true)
+        ->set('showActivateModal', false)->assertSet('pageActive', false);
+    expect(BaxxShopSetting::pageIsActive())->toBeFalse();
+});
+
+test('the confirmation lists only active packages', function (): void {
+    $this->actingAdmin();
+    BaxxPackage::firstWhere('baxx', 1)->update(['is_active' => false]);
+    $dialog = fn ($component): string => new Crawler($component->html())->filter('[data-testid="baxx-shop-activate"]')->text();
+
+    $component = Livewire::test(BaxxPaketeAdmin::class)->set('pageActive', true);
+    expect($dialog($component))->toContain('5 Baxx für 20,00 €')->not->toContain('1 Baxx für 5,00 €');
+
+    BaxxPackage::query()->update(['is_active' => false]);
+    $component = Livewire::test(BaxxPaketeAdmin::class)->set('pageActive', true);
+    expect($dialog($component))->toContain('Kein Paket ist aktiv.');
+});
+
+test('the tab warns when the page is on without any offer', function (): void {
+    $this->actingAdmin();
+    $warning = 'data-testid="baxx-shop-no-offer"';
+    BaxxShopSetting::setPageActive(true);
+    Livewire::test(BaxxPaketeAdmin::class)->assertDontSeeHtml($warning);
+
+    BaxxPackage::query()->update(['is_active' => false]);
+    Livewire::test(BaxxPaketeAdmin::class)->assertSeeHtml($warning)
+        ->set('pageActive', false)->assertDontSeeHtml($warning);
+});
+
+test('the tab names pending purchases', function (int $count, ?string $text): void {
+    $this->actingAdmin();
+    BaxxPurchase::factory()->count($count)->create();
+    BaxxPurchase::factory()->confirmed()->create();
+    $component = Livewire::test(BaxxPaketeAdmin::class);
+
+    $text === null
+        ? $component->assertDontSee('Zu den Baxx-Käufen')
+        : $component->assertSee($text)->assertSeeHtml(route('admin.baxx-kaeufe.index'));
+})->with([[0, null], [1, '1 Kauf ist noch offen.'], [2, '2 Käufe sind noch offen.']]);
 
 test('other roles are rejected', function (Role $role): void {
     $this->actingMember($role);
@@ -141,5 +189,6 @@ test('an open tab stops working once the admin role is gone', function (string $
 })->with([
     'saving' => ['save', []],
     'taking a package out' => ['toggleActive', [1]],
-    'switching the page on' => ['$set', ['pageActive', true]],
+    'asking to switch the page on' => ['$set', ['pageActive', true]],
+    'switching the page on' => ['activatePage', []],
 ]);

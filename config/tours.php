@@ -2,7 +2,7 @@
 
 $tours = [
     'hauptmenue' => [
-        'version' => 8,
+        'version' => 9,
         'title' => 'Hauptmenü entdecken',
         'description' => 'Führt neue Mitglieder durch Navbar, Sidebar, aktuelle Hinweise und das Profilmenü.',
         'self_service_enabled' => true,
@@ -331,6 +331,19 @@ $tours = [
                 'selectors' => [
                     'desktop' => '[data-tour-device="desktop"][data-tour-key="baxx-rewards"]',
                     'mobile' => '[data-tour-device="mobile"][data-tour-key="baxx-rewards"]',
+                ],
+                'reveal' => [
+                    'desktop' => ['[data-tour-device="desktop"][data-tour-key="section-projects"]'],
+                    'mobile' => ['[data-tour-device="mobile"][data-tour-key="mobile-menu-toggle"]', '[data-tour-device="mobile"][data-tour-key="section-projects"]'],
+                ],
+            ],
+            [
+                'key' => 'baxx-buy',
+                'title' => 'Baxx kaufen',
+                'description' => 'Fehlen dir Baxx für eine Belohnung, kaufst du hier ein Paket dazu.',
+                'selectors' => [
+                    'desktop' => '[data-tour-device="desktop"][data-tour-key="baxx-buy"]',
+                    'mobile' => '[data-tour-device="mobile"][data-tour-key="baxx-buy"]',
                 ],
                 'reveal' => [
                     'desktop' => ['[data-tour-device="desktop"][data-tour-key="section-projects"]'],

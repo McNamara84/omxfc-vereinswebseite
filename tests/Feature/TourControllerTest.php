@@ -63,7 +63,7 @@ test('current conditionally includes cover ratings navigation step', function ()
     config(['cover-ratings.enabled' => true]);
     $member = $this->createMember();
     $assignment = $this->createPendingAssignment($member);
-    $response = $this->actingAs($member)->getJson(route('touren.current'))->assertOk()->assertJsonPath('tour.assignment_id', $assignment->id)->assertJsonCount(37, 'tour.steps');
+    $response = $this->actingAs($member)->getJson(route('touren.current'))->assertOk()->assertJsonPath('tour.assignment_id', $assignment->id)->assertJsonCount(38, 'tour.steps');
     $coverStep = collect($response->json('tour.steps'))->firstWhere('key', 'community-cover-ratings');
     expect($coverStep['title'] ?? null)->toBe('Cover-Bewertungen')
         ->and($coverStep ?? [])->not->toHaveKey('config_enabled');
@@ -83,9 +83,9 @@ test('current upgrades outdated assignment before returning payload', function (
 test('bildersuche step is available only when enabled after upgrading the previous tour', function (bool $enabled): void {
     config(['bildersuche.enabled' => $enabled, 'cover-ratings.enabled' => true]);
     $member = $this->createMember();
-    $previous = $this->createPendingAssignment($member, 7);
-    $response = $this->actingAs($member)->getJson(route('touren.current'))->assertOk()->assertJsonPath('tour.version', 8)->assertJsonCount($enabled ? 38 : 37, 'tour.steps');
-    expect($previous->fresh()->metadata['superseded_by_version'])->toBe(8);
+    $previous = $this->createPendingAssignment($member, 8);
+    $response = $this->actingAs($member)->getJson(route('touren.current'))->assertOk()->assertJsonPath('tour.version', 9)->assertJsonCount($enabled ? 39 : 38, 'tour.steps');
+    expect($previous->fresh()->metadata['superseded_by_version'])->toBe(9);
     $steps = collect($response->json('tour.steps'));
     expect($steps->contains('key', 'content-bildersuche'))->toBe($enabled);
     $progress = $this->postJson(route('touren.progress', $response->json('tour.assignment_id')), ['step_key' => 'content-bildersuche']);
@@ -110,10 +110,10 @@ test('previous navigation tour upgrades and accepts character step progress', fu
     $rpg = Team::factory()->create(['name' => 'AG Rollenspiel', 'personal_team' => false]);
     $rpg->users()->attach($member, ['role' => Role::Mitglied->value]);
     $previous = $this->createPendingAssignment($member, 5);
-    $response = $this->actingAs($member)->getJson(route('touren.current'))->assertOk()->assertJsonPath('tour.version', 8);
+    $response = $this->actingAs($member)->getJson(route('touren.current'))->assertOk()->assertJsonPath('tour.version', 9);
     $steps = collect($response->json('tour.steps'));
     expect($steps->where('key', 'teams-characters')->count())->toBe(1)
-        ->and($previous->fresh()->metadata['superseded_by_version'])->toBe(8)
+        ->and($previous->fresh()->metadata['superseded_by_version'])->toBe(9)
         ->and($response->json('tour.assignment_id'))->not->toBe($previous->id);
     $this->postJson(route('touren.progress', $response->json('tour.assignment_id')), ['step_key' => 'teams-characters'])->assertOk()->assertJsonPath('tour.current_step_key', 'teams-characters')->assertJsonPath('tour.current_step_index', $steps->search(fn ($step) => $step['key'] === 'teams-characters'));
 });

@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Tests\Feature;
 
 use App\Enums\Role;
+use App\Models\BaxxShopSetting;
 use App\Models\Team;
 use App\Models\User;
 use App\Services\TourRegistry;
@@ -27,9 +28,9 @@ test('member navigation renders tour runner and navigation anchors', function ()
         ->and($crawler->filter('[data-tour-key="section-community"]')->attr('x-bind:data-tour-open'))->toBe('show ? \'true\' : \'false\'');
 });
 
-test('main navigation tour uses version eight and shared sidebar selectors', function (): void {
+test('main navigation tour uses version nine and shared sidebar selectors', function (): void {
     $tour = config('tours.hauptmenue');
-    expect($tour['version'])->toBe(8)
+    expect($tour['version'])->toBe(9)
         ->and($tour['description'])->toContain('Sidebar');
     foreach ($tour['steps'] as $step) {
         expect($step['selectors'] ?? [])->each->not->toContain('data-tour-device')->and($step['reveal'] ?? [])->each->each->not->toContain('data-tour-device');
@@ -55,6 +56,28 @@ test('bildersuche tour step matches its navigation anchor and feature flag', fun
         expect($anchor)->toHaveCount($enabled ? 1 : 0);
         if ($enabled) {
             expect($anchor->attr('href'))->toBe(route('bildersuche.index'));
+            foreach ($step['reveal'][$device] as $selector) {
+                expect($crawler->filter($selector))->toHaveCount(1);
+            }
+        }
+    }
+})->with([[true], [false]]);
+
+test('baxx shop tour step follows the rewards and matches its navigation anchor', function (bool $active): void {
+    BaxxShopSetting::setPageActive($active);
+    $crawler = new Crawler($this->actingAs($this->createUserWithRole(Role::Mitglied))->get(route('dashboard'))->assertOk()->getContent());
+    $steps = collect(config('tours.hauptmenue.steps'));
+    $step = $steps->firstWhere('key', 'baxx-buy');
+    $keys = $steps->pluck('key')->all();
+    expect($step)->not->toBeNull()
+        ->and($step['title'])->toBe('Baxx kaufen')
+        ->and(array_search('baxx-buy', $keys, true))->toBe(array_search('baxx-rewards', $keys, true) + 1);
+    foreach (['desktop', 'mobile'] as $device) {
+        // Ohne sichtbaren Anker überspringt der Tour-Ablauf den Schritt.
+        $anchor = $crawler->filter($step['selectors'][$device]);
+        expect($anchor)->toHaveCount($active ? 1 : 0);
+        if ($active) {
+            expect($anchor->attr('href'))->toBe(route('baxx-kaufen'));
             foreach ($step['reveal'][$device] as $selector) {
                 expect($crawler->filter($selector))->toHaveCount(1);
             }

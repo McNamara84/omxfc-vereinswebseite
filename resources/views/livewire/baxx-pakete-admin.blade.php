@@ -7,11 +7,18 @@
             data-testid="baxx-shop-toggle"
         />
         <p id="baxx-shop-hint" class="mt-2 text-sm text-base-content/75">
-            Die Seite folgt mit einem späteren Update. Bleibt der Schalter an, ist sie danach sofort für die Mitglieder sichtbar.
+            {{ $pageActive ? 'Die Seite ist für alle Mitglieder sichtbar.' : 'Die Seite ist aus. Mitglieder sehen weder den Menüpunkt noch die Seite.' }}
         </p>
 
+        @if($this->pendingPurchases > 0)
+            <p class="mt-2 text-sm">
+                {{ $this->pendingPurchases === 1 ? '1 Kauf ist noch offen.' : $this->pendingPurchases.' Käufe sind noch offen.' }}
+                <a class="link link-primary" href="{{ route('admin.baxx-kaeufe.index') }}" wire:navigate>Zu den Baxx-Käufen</a>
+            </p>
+        @endif
+
         @if($pageActive && ! $this->packages->contains('is_active', true))
-            <x-alert icon="o-exclamation-triangle" class="alert-warning mt-4">
+            <x-alert icon="o-exclamation-triangle" class="alert-warning mt-4" data-testid="baxx-shop-no-offer">
                 Kein Paket ist aktiv. Auf der Seite gäbe es nichts zu kaufen.
             </x-alert>
         @endif
@@ -54,6 +61,26 @@
             </div>
         @endscope
     </x-table>
+
+    <x-modal wire:model="showActivateModal" title="Seite einschalten?">
+        <div data-testid="baxx-shop-activate">
+            @if($this->packages->contains('is_active', true))
+                <p>Mitglieder können dann sofort diese Pakete kaufen:</p>
+                <ul class="mt-2 list-disc pl-5">
+                    @foreach($this->packages->where('is_active', true) as $package)
+                        <li wire:key="activate-{{ $package->id }}">{{ $package->label }} für {{ \App\Support\Euro::format($package->price_cents) }}</li>
+                    @endforeach
+                </ul>
+            @else
+                <p>Kein Paket ist aktiv. Mitglieder fänden auf der Seite nichts zu kaufen.</p>
+            @endif
+        </div>
+
+        <x-slot:actions>
+            <x-button label="Abbrechen" wire:click="$set('showActivateModal', false)" />
+            <x-button label="Einschalten" class="btn-primary" wire:click="activatePage" spinner="activatePage" data-testid="baxx-shop-activate-confirm" />
+        </x-slot:actions>
+    </x-modal>
 
     <x-modal wire:model="showModal" title="{{ $editingId ? 'Paket bearbeiten' : 'Neues Paket' }}">
         <div class="space-y-4">

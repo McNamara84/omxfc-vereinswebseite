@@ -6,6 +6,7 @@ namespace Tests\Feature;
 
 use App\Enums\Role;
 use App\Livewire\NavigationMenu;
+use App\Models\BaxxShopSetting;
 use App\Models\Team;
 use App\Models\User;
 use App\Support\Navigation\NavigationBuilder;
@@ -158,8 +159,9 @@ test('navigation builder has bounded queries with fresh transactional role reads
         ->and(array_column($teamsSection['items'], 'title'))->toBe(['Challenges & Baxx', 'Belohnungen einlösen', 'Fanhörbücher (EARDRAX)', 'AG verwalten']);
     // RefreshDatabase keeps this build in a transaction: the fresh role read
     // also clears relations, so authorization must reload its team data.
-    // Eine Existenzabfrage entscheidet über den Veranstaltungshinweis.
-    expect(count($queries))->toBeLessThanOrEqual(7);
+    // Eine Existenzabfrage entscheidet über den Veranstaltungshinweis,
+    // eine weitere liest den Schalter der Seite „Baxx kaufen“.
+    expect(count($queries))->toBeLessThanOrEqual(8);
 });
 test('member sidebar entries have explicit icons', function (): void {
     $member = $this->createUserWithRole(Role::Mitglied)->load('teams', 'ownedTeams');
@@ -363,3 +365,15 @@ test('guests see current event link in navigation', function (): void {
     $response->assertSee('/veranstaltungen/aktuell', false);
     $response->assertSee('Aktuelle Veranstaltung');
 });
+test('the menu entry for buying baxx follows the switch', function (bool $active): void {
+    BaxxShopSetting::setPageActive($active);
+    $html = $this->actingAs($this->createUserWithRole(Role::Mitglied))->get(route('dashboard'))->assertOk()->getContent();
+    expect(str_contains($html, 'data-tour-key="baxx-buy"'))->toBe($active)
+        ->and(str_contains($html, '/baxx-kaufen'))->toBe($active)
+        ->and($html)->not->toContain('data-tour-key="board-baxx-purchases"');
+})->with([[true], [false]]);
+test('board roles always reach the purchases, right after the auctions', function (Role $role): void {
+    $navigation = app(NavigationBuilder::class)->build($this->createUserWithRole($role));
+    $titles = array_column(collect($navigation['sections'])->firstWhere('title', 'Vorstand')['items'], 'title');
+    expect(array_search('Baxx-Käufe', $titles, true))->toBe(array_search('Auktionen verwalten', $titles, true) + 1);
+})->with([[Role::Admin], [Role::Vorstand], [Role::Kassenwart]]);
