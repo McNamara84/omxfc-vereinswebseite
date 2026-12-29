@@ -56,7 +56,7 @@ test('each detail catalogue covers every zoom through 12 and references private 
             $this->assertSame([1024, 1024, IMAGETYPE_WEBP], array_slice(getimagesize($path), 0, 3), $path);
         }
     }
-})->with(['ittalya', 'suizza', 'doyzland', 'beljeq', 'fraace', 'britana', 'alanta', 'sveedi', 'thul-izela', 'new-york', 'new-jersey', 'sylvaania', 'district-of-columbia', 'maryland', 'floydaa', 'virginia', 'tennessee', 'north-carolina', 'south-carolina', 'georgia', 'texx', 'arkansas', 'new-mexico', 'oklahoma', 'arizona', 'nevada', 'calfoonien', 'oregon', 'washington', 'nordmeer', 'pazifa', 'midaa', 'randmeere']);
+})->with(['ittalya', 'suizza', 'doyzland', 'beljeq', 'fraace', 'britana', 'alanta', 'sveedi', 'thul-izela', 'new-york', 'new-jersey', 'sylvaania', 'district-of-columbia', 'maryland', 'floydaa', 'virginia', 'tennessee', 'north-carolina', 'south-carolina', 'georgia', 'texx', 'arkansas', 'new-mexico', 'oklahoma', 'arizona', 'nevada', 'calfoonien', 'oregon', 'washington', 'britisch-kolumbien', 'nordmeer', 'pazifa', 'midaa', 'randmeere']);
 
 test('low zoom tiles reuse the rendered PNG only after authorization and for matching source, coordinates and fog', function (): void {
     $owner = $this->unlockedMapMember(['doyzland']);
@@ -239,6 +239,12 @@ test('all six detail levels return the right 256 pixel crop under the fog', func
         [12, 927, 1697, 93, 100], [12, 962, 1693, 192, 5], [12, 972, 1689, 104, 163],
         [12, 939, 1719, 200, 61], [12, 889, 1619, 50, 214], [12, 887, 1619, 113, 216],
     ]],
+    'Britisch-Kolumbien von Wenkuuwa bis zum Lake Lindeman' => ['britisch-kolumbien', [
+        [7, 20, 43, 57, 208], [8, 40, 87, 115, 161], [9, 80, 175, 231, 67],
+        [10, 161, 350, 207, 135], [11, 323, 701, 158, 15], [12, 647, 1402, 60, 30],
+        [12, 647, 1401, 51, 168], [12, 550, 1338, 242, 209], [12, 510, 1194, 245, 79],
+        [12, 617, 1396, 200, 79], [12, 509, 1196, 77, 92], [12, 605, 1214, 242, 110],
+    ]],
     'Washington von Sjettle bis zum Wind River' => ['washington', [
         [7, 20, 44, 129, 180], [8, 41, 89, 2, 104], [9, 82, 178, 4, 208],
         [10, 164, 357, 8, 160], [11, 328, 715, 17, 64], [12, 656, 1430, 34, 128],
@@ -366,14 +372,13 @@ test('all six detail levels return the right 256 pixel crop under the fog', func
     ]],
 ]);
 
-test('Thul’Izela keeps the partial ice cover of Z7 at every overview zoom', function (): void {
+test('overview tiles keep the Z7 relief and ice cover at every zoom', function (string $region, array $samples): void {
     $maps = resource_path('maps/maddraxiversum');
-    $detail = imagecreatefromwebp($maps.'/thul-izela/7/14/8.webp');
     $sample = imagecreatetruecolor(1, 1);
 
-    // Weltpixel auf Z7 im Norden, Zentrum, Osten und Süden. Auch auf Z0
-    // liegt die gesamte Fläche dieser vier Pixel innerhalb der Insel.
-    foreach ([[14763, 8370], [14800, 8484], [14907, 8559], [14622, 8676]] as [$px, $py]) {
+    // Weltpixel auf Z7, deren gesamte Fläche auch auf Z0 innerhalb der Region liegt.
+    foreach ($samples as [$px, $py]) {
+        $detail = imagecreatefromwebp($maps.'/'.$region.'/7/'.intdiv($px, 1024).'/'.intdiv($py, 1024).'.webp');
         foreach (range(0, 6) as $zoom) {
             $scale = 1 << (7 - $zoom);
             $x = intdiv($px, $scale);
@@ -390,7 +395,10 @@ test('Thul’Izela keeps the partial ice cover of Z7 at every overview zoom', fu
             }
         }
     }
-});
+})->with([
+    'Thul’Izela' => ['thul-izela', [[14763, 8370], [14800, 8484], [14907, 8559], [14622, 8676]]],
+    'Britisch-Kolumbien' => ['britisch-kolumbien', [[5015, 10490], [5382, 10856], [4847, 9715], [5077, 10758]]],
+]);
 
 test('Thul’Izela keeps the lowlands open and the glaciers frozen across detail zooms', function (float $lat, float $lon, bool $ice): void {
     foreach (range(7, 12) as $zoom) {

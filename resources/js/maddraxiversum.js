@@ -40,6 +40,7 @@ import nevada from '../maps/maddraxiversum/nevada/coverage.json';
 import calfoonien from '../maps/maddraxiversum/calfoonien/coverage.json';
 import oregon from '../maps/maddraxiversum/oregon/coverage.json';
 import washington from '../maps/maddraxiversum/washington/coverage.json';
+import britischKolumbien from '../maps/maddraxiversum/britisch-kolumbien/coverage.json';
 import alanta from '../maps/maddraxiversum/alanta/coverage.json';
 import nordmeer from '../maps/maddraxiversum/nordmeer/coverage.json';
 import pazifa from '../maps/maddraxiversum/pazifa/coverage.json';
@@ -78,7 +79,7 @@ function terrain(url, options, worldZoom, seaZoom) {
                 return createTile(coords, done);
             }
         }
-        for (const region of [ittalya, suizza, doyzland, beljeq, fraace, britana, sveedi, thulIzela, newYork, newJersey, sylvaania, districtOfColumbia, maryland, floydaa, virginia, tennessee, northCarolina, southCarolina, georgia, texx, arkansas, newMexico, oklahoma, arizona, nevada, calfoonien, oregon, washington]) {
+        for (const region of [ittalya, suizza, doyzland, beljeq, fraace, britana, sveedi, thulIzela, newYork, newJersey, sylvaania, districtOfColumbia, maryland, floydaa, virginia, tennessee, northCarolina, southCarolina, georgia, texx, arkansas, newMexico, oklahoma, arizona, nevada, calfoonien, oregon, washington, britischKolumbien]) {
             if (covered(region, x, y, z)) return createTile(coords, done);
         }
         // Leaflet behandelt seine eigene Leerbild-URL als abgebrochenen Download.

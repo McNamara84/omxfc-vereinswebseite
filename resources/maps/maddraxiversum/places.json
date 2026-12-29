@@ -8323,5 +8323,72 @@
         "cityPlan": "nihwana",
         "planAtlas": "washington",
         "planTitle": "Zum Talplan von Nih’wana"
+    },
+    {
+        "name": "Wenkuuwa",
+        "region": "britisch-kolumbien",
+        "type": "ruin",
+        "lat": 49.260872,
+        "lon": -123.113952,
+        "minZoom": 6,
+        "side": "right",
+        "width": 111,
+        "labelAnchors": {
+            "7": [[-19, 58]]
+        },
+        "category": "Ruinenstadt",
+        "heading": "Wenkuuwa",
+        "description": "Schnee bedeckt die Straßen des früheren Vancouver. Ein Weststurm treibt Matt, Aruula und Aiko im Mai 2518 über die zugefrorene Meerenge bis in die Stadt.",
+        "note": "Der Stadtplan verbindet die Hauptstraße mit der Station Harbour Ferry Dock, dem Merril Building und der Bibloteek. Die Lage der Station und der Bibliothek ist angenähert.",
+        "source": "MX 61",
+        "url": "https://de.maddraxikon.com/index.php?title=Vancouver&oldid=125176",
+        "cityPlan": "plan",
+        "planAtlas": "britisch-kolumbien",
+        "planTitle": "Zum Stadtplan von Wenkuuwa",
+        "searchNames": [
+            "Vancouver"
+        ]
+    },
+    {
+        "name": "Merril Building",
+        "region": "britisch-kolumbien",
+        "type": "site",
+        "lat": 49.2875,
+        "lon": -123.116944,
+        "minZoom": 12,
+        "side": "right",
+        "width": 143,
+        "category": "Stadthaus",
+        "heading": "Merril Building",
+        "description": "Das Reich der Tausend bewohnt 2518 zehn oberirdische und zehn unterirdische Geschosse. Über dem Thronsaal ragen die beschädigten oberen Stockwerke auf.",
+        "note": "Der Schnitt zeigt die Verteilung der Räume und den Zugang zur U-Bahn. Die Station hat einen eigenen Plan.",
+        "source": "MX 61",
+        "url": "https://de.maddraxikon.com/index.php?title=Merril_Building&oldid=125178",
+        "cityPlan": "turm",
+        "planAtlas": "britisch-kolumbien",
+        "planTitle": "Zum Schnitt durch das Stadthaus",
+        "searchNames": [
+            "Stadthaus",
+            "Reich der Tausend"
+        ]
+    },
+    {
+        "name": "Felseninsel",
+        "region": "britisch-kolumbien",
+        "type": "site",
+        "lat": 52.759256,
+        "lon": -131.5769,
+        "minZoom": 6,
+        "side": "right",
+        "width": 110,
+        "category": "Insel des Traumkraken",
+        "heading": "Felseninsel",
+        "description": "Im Eis der Pazifa-See erreichen die Reisenden 2518 eine Insel mit einem einzigen Berg. Die grüne Landschaft und die Festung des Khans zerfallen, als das Trugbild endet.",
+        "note": "Die namenlose Insel ist vor der Küste Britisch-Kolumbiens angenähert. Der Schnitt zeigt die Höhle im Fels und der Rückblick die Scheinwelt.",
+        "source": "MX 63",
+        "url": "https://de.maddraxikon.com/index.php?title=Das_Rätsel_der_Insel&oldid=123016",
+        "cityPlan": "felsen",
+        "planAtlas": "britisch-kolumbien",
+        "planTitle": "Zur Insel des Traumkraken"
     }
 ]

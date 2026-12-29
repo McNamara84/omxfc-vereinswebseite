@@ -849,3 +849,53 @@ test('Washington unlocks Sjettle, the ice wall and the valley separately from th
     await expect(list.getByRole('button')).toHaveCount(8);
     await expect(terrain).toHaveJSProperty('naturalWidth', 1152);
 });
+
+test('British Columbia unlocks Wenkuuwa and the three historical interiors independently of the Expedition', async ({ page }) => {
+    test.setTimeout(210_000);
+    await page.setViewportSize({ width: 1440, height: 980 });
+    await login(page, fixture('district-admin').email);
+    await visitFogMap(page, 53.726669, -127.647621, 10);
+    const map = page.locator('#map');
+    const visible = () => map.evaluate(element =>
+        JSON.parse(element.dataset.places).find(place => place.name === 'Wenkuuwa')?.visibleWithFog
+    );
+    expect(await visible()).toBe(false);
+    await map.getByRole('button', { name: /Britisch-Kolumbien .*20 Baxx freischalten/ }).click();
+    const purchase = page.waitForResponse('**/laender/britisch-kolumbien/freischalten');
+    await page.locator('[data-country-confirm]').click();
+    expect((await purchase).status()).toBe(201);
+    await expect.poll(visible, { timeout: 30_000 }).toBe(true);
+    await ready(page, '[data-maddraxiversum-map]');
+    await visitFogMap(page, 49.273, -123.12);
+    await expectDetailTiles(page, '647/1402', 12, 60_000);
+    await expect(map.getByRole('button', { name: 'Merril Building · Stadthaus', exact: true })).toBeVisible();
+    await map.getByRole('button', { name: 'Wenkuuwa · Ruinenstadt', exact: true }).click();
+    await page.getByRole('button', { name: 'Zum Stadtplan von Wenkuuwa' }).click();
+    const dialog = page.getByRole('dialog', { name: 'Schauplätze von Britisch-Kolumbien' });
+    const terrain = dialog.locator('.city-plan-map img');
+    const next = dialog.locator('[data-plan-next]');
+    const list = dialog.locator('[data-plan-landmarks]');
+    await expect(dialog.locator('[data-plan-groups]')).not.toContainText('Expedition');
+    await expect(terrain).toHaveJSProperty('naturalWidth', 1152);
+    await expect(list.getByRole('button')).toHaveCount(4);
+    await list.locator('[data-site="amturm"]').press('Space');
+    await next.press('Enter');
+    await expect(terrain).toHaveAttribute('src', /\/britisch-kolumbien\/turm/);
+    await expect(list.getByRole('button')).toHaveCount(8);
+    const scan = await new AxeBuilder({ page })
+        .include('dialog[data-atlas="britisch-kolumbien"]')
+        .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
+        .analyze();
+    expect(scan.violations.map(({ id, nodes }) => [id, nodes.map(node => node.target)])).toEqual([]);
+    await page.setViewportSize({ width: 390, height: 844 });
+    await dialog.getByLabel('Beschriftungen').uncheck();
+    await list.locator('[data-site="schleuse"]').click();
+    await next.press('Enter');
+    await expect(terrain).toHaveAttribute('src', /\/britisch-kolumbien\/bahn/);
+    await list.locator('[data-site="geroell"]').click();
+    await next.press('Enter');
+    await expect(terrain).toHaveAttribute('src', /\/britisch-kolumbien\/buch/);
+    await expect(terrain).toHaveJSProperty('naturalWidth', 1152);
+    await list.locator('[data-site="lesesaal"]').click();
+    await expect(dialog.locator('[data-plan-title]')).toHaveText('Ein Saal ohne Bücher');
+});
