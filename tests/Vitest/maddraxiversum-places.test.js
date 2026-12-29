@@ -18,6 +18,7 @@ import oregon from '../../resources/maps/maddraxiversum/oregon.json';
 import washington from '../../resources/maps/maddraxiversum/washington.json';
 import britischKolumbien from '../../resources/maps/maddraxiversum/britisch-kolumbien.json';
 import yukon from '../../resources/maps/maddraxiversum/yukon.json';
+import alaska from '../../resources/maps/maddraxiversum/alaska.json';
 import oklahoma from '../../resources/maps/maddraxiversum/oklahoma.json';
 import arkansas from '../../resources/maps/maddraxiversum/arkansas.json';
 import arkansasPlans from '../../resources/views/maddraxiversum/arkansas-plans.blade.php?raw';
@@ -869,7 +870,7 @@ function openCityPlan(name = 'Waashton', admin = true, fog = true) {
     const dialog = find('[data-city-plan]');
     const atlas = places.find(p => p.name === name).planAtlas ?? 'waashton';
     dialog.dataset.atlas = atlas;
-    const catalogue = { maryland, waashton, floydaa, virginia, tennessee, 'north-carolina': northCarolina, 'south-carolina': southCarolina, georgia, texx, arkansas, 'new-mexico': newMexico, oklahoma, arizona, nevada, calfoonien, oregon, washington, 'britisch-kolumbien': britischKolumbien, yukon }[atlas];
+    const catalogue = { maryland, waashton, floydaa, virginia, tennessee, 'north-carolina': northCarolina, 'south-carolina': southCarolina, georgia, texx, arkansas, 'new-mexico': newMexico, oklahoma, arizona, nevada, calfoonien, oregon, washington, 'britisch-kolumbien': britischKolumbien, yukon, alaska }[atlas];
     if (atlas === 'arkansas') dialog.querySelector('[data-plan-lines]').insertAdjacentHTML('beforebegin', arkansasPlans);
     if (atlas === 'texx') dialog.querySelector('[data-plan-lines]').insertAdjacentHTML('beforebegin', texxPlans);
     if (atlas === 'georgia') dialog.querySelector('[data-plan-lines]').insertAdjacentHTML('beforebegin', georgiaPlans);
@@ -941,6 +942,47 @@ function openCityPlan(name = 'Waashton', admin = true, fog = true) {
     expect(dialog.showModal).toHaveBeenCalledOnce();
     return dialog;
 }
+
+it('opens Berbow once, follows its harbour to the tavern cellar and keeps labels off', () => {
+    expect(places.filter(place => place.name === 'Berbow')).toHaveLength(1);
+    const dialog = openCityPlan('Berbow', false);
+    const select = selector => dialog.querySelector(selector);
+    const next = select('[data-plan-next]');
+    const landmarks = select('[data-plan-landmarks]');
+    const plan = view => expect(select('img').getAttribute('src')).toBe('/karte/ittalya/alaska/' + view + '?review=token');
+    plan('berbow');
+    expect(select('[data-plan-year]').textContent).toBe('2556');
+    select('[data-plan-labels]').click();
+    next.click();
+    plan('hafen');
+    expect(select('[data-plan-year]').textContent).toBe('2518');
+    expect(landmarks.children).toHaveLength(8);
+    const tavern = landmarks.querySelector('[data-site="schenke"]');
+    expect(tavern.getAttribute('aria-description')).toContain('Stege');
+    tavern.click();
+    next.click();
+    plan('schenke');
+    expect(landmarks.children).toHaveLength(6);
+    landmarks.querySelector('[data-site="geheimraum"]').click();
+    expect(select('[data-plan-title]').textContent).toBe('Unter dem Keller');
+    next.click();
+    plan('hafen');
+    expect(select('[data-plan-title]').textContent).toBe('Das Ende der Fahrt');
+    expect(dialog.classList.contains('city-plan-unlabelled')).toBe(true);
+});
+
+it.each([
+    ['Fort Yukon', 'stadt', 'bresche', 'Aikos Manöver'],
+    ['Missionsstation', 'kapelle', 'versteck', 'GRÜNs Versteck'],
+])('opens the eight historical landmarks of %s without changing the map layer', (name, plan, target, title) => {
+    const dialog = openCityPlan(name, false);
+    dialog.querySelector('[data-plan-next]').click();
+    expect(dialog.querySelector('img').getAttribute('src')).toBe('/karte/ittalya/alaska/' + plan + '?review=token');
+    const list = dialog.querySelector('[data-plan-landmarks]');
+    expect(list.children).toHaveLength(8);
+    list.querySelector('[data-site="' + target + '"]').click();
+    expect(dialog.querySelector('[data-plan-title]').textContent).toBe(title);
+});
 
 it('opens the historical Yukon sections from one Citysphere marker and preserves the label setting', () => {
     const dialog = openCityPlan('Citysphere 01', false);

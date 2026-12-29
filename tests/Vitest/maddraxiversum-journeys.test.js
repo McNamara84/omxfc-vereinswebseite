@@ -282,6 +282,16 @@ it.each([936, 1440])('keeps the return to Britana beside Eurasia in the %ipx wor
     expect(paths.at(-1).at(-1).x).toBeCloseTo(Math.min(...xs), -1);
 });
 
+it('keeps the separate walks at Fort Yukon and the shared crossing in the selected Expedition', () => {
+    const travels = (cycles, figure) => filterJourneys(world, cycles, figure).legs
+        .filter(leg => [69, 70].includes(leg.book)).map(leg => leg.title);
+    const common = ['Quer durch Alaska', 'Von der Schmiede zu den Stegen', 'Über die Beringstraße', 'Im Beiboot zum Strand'];
+    expect(travels([1, 2, 4], 'both')).toEqual([]);
+    expect(travels([3], 'both')).toEqual(['Nach Fort Yukon', 'Ersatzteile in den Ruinen', 'Hinter dem Hügel', ...common]);
+    expect(travels([3], 'matt')).toEqual(['Nach Fort Yukon', 'Ersatzteile in den Ruinen', ...common]);
+    expect(travels([3], 'aruula')).toEqual(['Nach Fort Yukon', 'Hinter dem Hügel', ...common]);
+});
+
 it('separates the two flights to the bear lake only in the combined figure view', async () => {
     const legs = world.legs.filter(leg => leg.book === 66);
     http.get.mockResolvedValue({ data: { ...world, legs } });

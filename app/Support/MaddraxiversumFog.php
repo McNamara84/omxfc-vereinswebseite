@@ -51,7 +51,7 @@ final readonly class MaddraxiversumFog
 
     public static function maskPath(string $region): string
     {
-        $prefix = in_array($region, ['sveedi', 'thul-izela', 'new-york', 'new-jersey', 'sylvaania', 'district-of-columbia', 'maryland', 'floydaa', 'virginia', 'tennessee', 'north-carolina', 'south-carolina', 'georgia', 'texx', 'arkansas', 'new-mexico', 'oklahoma', 'arizona', 'nevada', 'calfoonien', 'oregon', 'washington', 'britisch-kolumbien', 'yukon'], true) ? 'fog/' : '';
+        $prefix = in_array($region, ['sveedi', 'thul-izela', 'new-york', 'new-jersey', 'sylvaania', 'district-of-columbia', 'maryland', 'floydaa', 'virginia', 'tennessee', 'north-carolina', 'south-carolina', 'georgia', 'texx', 'arkansas', 'new-mexico', 'oklahoma', 'arizona', 'nevada', 'calfoonien', 'oregon', 'washington', 'britisch-kolumbien', 'yukon', 'alaska'], true) ? 'fog/' : '';
 
         return resource_path("maps/maddraxiversum/{$prefix}{$region}.json");
     }
@@ -281,7 +281,25 @@ final readonly class MaddraxiversumFog
     /** Der Ursprung liegt im Weltraster der jeweiligen Planstufe. */
     public function applyCityPlan(GdImage $plan, float $scale, int $left, int $top, int $zoom = 12): void
     {
-        $this->applyAt($plan, (int) round((256 << $zoom) * $scale), $left, $top);
+        $world = (int) round((256 << $zoom) * $scale);
+        $left = (($left % $world) + $world) % $world;
+        if ($left + imagesx($plan) <= $world) {
+            $this->applyAt($plan, $world, $left, $top);
+
+            return;
+        }
+
+        // Für einen Ausschnitt über den Aleuten gehört jede Seite der
+        // Datumsgrenze zum eigenen Bereich im kanonischen Weltraster.
+        $offset = 0;
+        while ($offset < imagesx($plan)) {
+            $width = min($world - $left, imagesx($plan) - $offset);
+            $part = imagecrop($plan, ['x' => $offset, 'y' => 0, 'width' => $width, 'height' => imagesy($plan)]) ?: abort(500);
+            $this->applyAt($part, $world, $left, $top);
+            imagecopy($plan, $part, $offset, 0, 0, 0, $width, imagesy($plan));
+            $offset += $width;
+            $left = 0;
+        }
     }
 
     public function revealsLabel(float $lat, float $lon, int $zoom, int $width, int $height, ?int $anchorX = null, ?int $anchorY = null): bool
