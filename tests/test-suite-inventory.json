@@ -2454,6 +2454,20 @@
     "seeders": []
   },
   {
+    "file": "tests/Feature/KassenbuchAccountDeletionTest.php",
+    "runner": "php-feature",
+    "laravel": true,
+    "database": true,
+    "methods": [
+      "bookings and balance survive the account deletion of their creator",
+      "soft deleted bookings survive the account deletion of their creator",
+      "bookings survive when an admin removes their creator from the club",
+      "kassenbuch names a deleted creator without linking to a profile",
+      "rolling back refuses to run while bookings of deleted accounts exist"
+    ],
+    "seeders": []
+  },
+  {
     "file": "tests/Feature/KassenbuchControllerKassenstandTest.php",
     "runner": "php-feature",
     "laravel": true,
