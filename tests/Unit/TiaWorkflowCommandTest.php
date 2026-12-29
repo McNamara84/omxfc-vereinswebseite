@@ -35,6 +35,12 @@ test('tia baseline workflow records a fresh graph with the canonical composer sc
     foreach (glob($root.'/tests/Feature/*MariaDb*Test.php') as $workerTest) {
         expect($excluded)->toContain('tests/Feature/'.basename($workerTest));
     }
+    // Unter Xdebug sprengen diese Tests das Speicherlimit. Die CI führt sie getrennt aus.
+    $shards = file_get_contents($root.'/.github/workflows/phpunit.yml');
+    expect($shards)->toBeString()
+        ->and(preg_match_all('/--exclude-group=(\S+)/', $shards, $shardExclusions))->toBeGreaterThan(0);
+    $excludedGroups = array_map(static fn (\DOMNode $node): string => $node->textContent, iterator_to_array($xpath->query('/phpunit/groups/exclude/group')));
+    expect($excludedGroups)->toBe(array_values(array_unique($shardExclusions[1])));
     $replayCommand = $composer['scripts']['test:tia'] ?? null;
     expect($replayCommand)->toBeString()
         ->toContain('--tia')->not->toContain('--fresh')
