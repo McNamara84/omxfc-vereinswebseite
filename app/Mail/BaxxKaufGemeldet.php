@@ -29,7 +29,10 @@ class BaxxKaufGemeldet extends Mailable implements ShouldQueue
     {
         return new Content(
             markdown: 'emails.baxx.gemeldet',
-            with: ['memberName' => $this->memberName($this->purchase->user)],
+            with: [
+                'memberName' => $this->memberName($this->purchase->user),
+                'purchasesUrl' => route('admin.baxx-kaeufe.index'),
+            ],
         );
     }
 

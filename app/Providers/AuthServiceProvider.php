@@ -4,6 +4,7 @@ namespace App\Providers;
 
 use App\Enums\Role;
 use App\Models\Auktion;
+use App\Models\BaxxPurchase;
 use App\Models\BookOffer;
 use App\Models\BookRequest;
 use App\Models\CoverRating;
@@ -20,6 +21,7 @@ use App\Models\Todo;
 use App\Models\User;
 use App\Models\Veranstaltung;
 use App\Policies\AuktionPolicy;
+use App\Policies\BaxxPurchasePolicy;
 use App\Policies\BookOfferPolicy;
 use App\Policies\BookRequestPolicy;
 use App\Policies\CoverRatingPolicy;
@@ -49,6 +51,7 @@ class AuthServiceProvider extends ServiceProvider
     #[\Override]
     protected $policies = [
         Team::class => TeamPolicy::class,
+        BaxxPurchase::class => BaxxPurchasePolicy::class,
         BookOffer::class => BookOfferPolicy::class,
         BookRequest::class => BookRequestPolicy::class,
         CoverRating::class => CoverRatingPolicy::class,

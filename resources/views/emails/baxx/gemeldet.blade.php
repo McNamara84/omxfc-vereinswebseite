@@ -8,4 +8,8 @@ Ein Mitglied hat gemeldet, dass es bezahlt hat.
 - **Paket:** {{ $purchase->label }}
 
 Prüfe in PayPal, ob das Geld eingegangen ist. Die Baxx werden erst nach deiner Bestätigung gutgeschrieben.
+
+<x-mail::button :url="$purchasesUrl">
+Zu den Baxx-Käufen
+</x-mail::button>
 </x-mail::message>

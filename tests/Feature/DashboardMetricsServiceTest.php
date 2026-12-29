@@ -7,6 +7,7 @@ namespace Tests\Feature;
 use App\Enums\PollStatus;
 use App\Enums\PollVisibility;
 use App\Enums\Role;
+use App\Models\BaxxPurchase;
 use App\Models\Book;
 use App\Models\Fanfiction;
 use App\Models\FanfictionComment;
@@ -154,3 +155,17 @@ test('next appointment compares active recurring meetings with published events 
     $this->travelTo('2027-01-02');
     expect($next()['description'])->toContain('AG Maddraxikon');
 });
+
+test('reported baxx payments become a task for the governance roles only', function (Role $role, bool $visible): void {
+    [$user, $team] = $this->member($role);
+    $task = fn (): ?array => collect($this->build($user, $team, $role)['tasks'])->firstWhere('key', 'baxx-purchases');
+    BaxxPurchase::factory()->create();
+    expect($task())->toBeNull();
+
+    BaxxPurchase::factory()->reported()->create();
+    expect($task()['title'] ?? null)->toBe($visible ? '1 Baxx-Kauf prüfen' : null);
+
+    BaxxPurchase::factory()->reported()->create();
+    expect($task()['title'] ?? null)->toBe($visible ? '2 Baxx-Käufe prüfen' : null)
+        ->and($task()['href'] ?? null)->toBe($visible ? route('admin.baxx-kaeufe.index') : null);
+})->with([[Role::Kassenwart, true], [Role::Vorstand, true], [Role::Admin, true], [Role::Mitglied, false]]);
