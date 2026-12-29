@@ -3661,7 +3661,7 @@
     "laravel": true,
     "database": true,
     "methods": [
-      "all masks grant exactly their countries and the corresponding places"
+      "selections grant exactly their countries and the corresponding places"
     ],
     "seeders": []
   },
