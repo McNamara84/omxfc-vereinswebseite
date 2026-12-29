@@ -99,7 +99,8 @@ behalten eigene Aufrufe. TIA ersetzt keinen vollständigen CI-/Coverage-Lauf.
 Änderungen an gemeinsamen Fixtures, Seedern und Testwerkzeugen führen zu einer
 breiteren Neuausführung.
 
-Der Baseline-Workflow verwendet den exakt fixierten Xdebug-3.6.0alpha1-Testtreiber
+Der Baseline-Workflow läuft nachts um 02:47 UTC und bei manuellem Start, nicht bei
+jedem Push auf `main`. Er verwendet den exakt fixierten Xdebug-3.6.0alpha1-Testtreiber
 für den vollständigen Graphaufbau. Für PHP 8.6 ist diese Ausnahme nötig, bis ein
 passender stabiler Treiber erscheint. Der Docker-Service `php-coverage` und die CI
 verwenden denselben Quellstand mit SHA-256-Prüfung; Produktion bleibt ohne Xdebug.

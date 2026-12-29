@@ -1,12 +1,17 @@
 name: Test Impact Baseline
 
 on:
-  push:
-    branches: [ main ]
+  # Der ungeteilte Xdebug-Lauf dauert über 40 Minuten. Er läuft nachts statt bei jedem Merge.
+  schedule:
+    - cron: '47 2 * * *'
   workflow_dispatch:
 
 permissions:
   contents: read
+
+concurrency:
+  group: tia-baseline
+  cancel-in-progress: true
 
 jobs:
   baseline:
