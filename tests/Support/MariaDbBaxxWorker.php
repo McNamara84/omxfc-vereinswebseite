@@ -11,6 +11,7 @@ use App\Models\Fanfiction;
 use App\Models\Reward;
 use App\Models\TourAssignment;
 use App\Models\User;
+use App\Services\Baxx\BaxxPurchaseService;
 use App\Services\Baxx\BaxxSpecialOfferManager;
 use App\Services\MembersTeamMembershipLock;
 use App\Services\MissionCompletionService;
@@ -47,6 +48,7 @@ try {
             'assign', 'verify', 'delete' => app(TodoWorkflow::class)->{$operation}($user, (int) $targetId),
             'review' => app(RecordReview::class)->execute($user, $user->current_team_id, (int) $targetId, ['title' => 'Parallel', 'content' => 'Inhalt']),
             'purchase-country' => app(RewardService::class)->purchaseReward($user, Reward::findOrFail((int) $targetId), 20),
+            'baxx-start' => app(BaxxPurchaseService::class)->start($user, (int) $targetId),
             'mission' => app(MissionCompletionService::class)->status($user),
             'publish' => app(PublishFanfiction::class)->execute(Fanfiction::findOrFail((int) $targetId)),
             'offer' => app(BaxxSpecialOfferManager::class)->save($user, 'rezension', [
