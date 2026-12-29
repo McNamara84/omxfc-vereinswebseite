@@ -147,7 +147,7 @@ SQLite-Datenbank sind bereits getrennt.
 
 `Support/MaddraxiversumPlacesCache.php` behält den Ortskatalog der Karte innerhalb
 eines Prozesses. Seine Schlüssel hängen vom Inhalt der Kartendaten ab. Der
-Masken-Test mit allen Länderkombinationen gehört zur Gruppe `ohne-coverage`.
+Masken-Test mit seinen vielen Punktproben gehört zur Gruppe `ohne-coverage`.
 Die CI lässt diese Gruppe in den Shards aus und führt sie im Job „PHP Static
 Analysis and Architecture“ ohne Xdebug aus. Auch `phpunit.tia.xml` schließt sie aus;
 `composer test:tia` startet diese Tests deshalb nicht. In die Gruppe gehören nur
