@@ -15,7 +15,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 /**
  * @property int $id
  * @property int $team_id
- * @property int $created_by
+ * @property int|null $created_by
  * @property Carbon $buchungsdatum
  * @property float $betrag
  * @property string $beschreibung
@@ -27,7 +27,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  * @property Carbon|null $created_at
  * @property Carbon|null $updated_at
  * @property-read Team $team
- * @property-read User $creator
+ * @property-read User|null $creator
  * @property-read User|null $lastEditor
  * @property-read KassenbuchEditRequest|null $pendingRequest
  * @property-read KassenbuchEditRequest|null $approvedRequest

@@ -291,7 +291,11 @@
                                         @endif
                                     </td>
                                     <td data-label="Erstellt von">
-                                        <a href="{{ route('profile.view', $entry->creator->id) }}" wire:navigate class="text-primary hover:underline">{{ $entry->creator->name }}</a>
+                                        @if($entry->creator)
+                                            <a href="{{ route('profile.view', $entry->creator->id) }}" wire:navigate class="text-primary hover:underline">{{ $entry->creator->name }}</a>
+                                        @else
+                                            Gelöschtes Konto
+                                        @endif
                                     </td>
                                     @if($this->canManageKassenbuch)
                                         <td data-label="Aktionen">
