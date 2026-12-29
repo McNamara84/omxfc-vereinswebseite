@@ -14,6 +14,13 @@ const playwrightViteDevServerUrl = process.env.VITE_DEV_SERVER_URL
   ?? process.env.DOCKER_DEV_VITE_DEV_SERVER_URL
   ?? `http://localhost:${vitePort}`;
 process.env.PLAYWRIGHT_RUN_TOKEN = playwrightRunToken;
+// Die Kartentests brauchen zwei Drittel der Laufzeit. Die CI lässt sie deshalb als eigene
+// Gruppe laufen und verteilt sie testweise statt dateiweise auf die Shards.
+const mapTestFiles = ['**/feature-lifecycle.spec.js', '**/maddraxiversum-states.spec.js'];
+const playwrightSuite = process.env.PLAYWRIGHT_SUITE ?? '';
+if (!['', 'maps', 'other'].includes(playwrightSuite)) {
+  throw new Error(`PLAYWRIGHT_SUITE must be "maps" or "other", got "${playwrightSuite}".`);
+}
 const playwrightApplicationKey = process.env.APP_KEY ?? `base64:${randomBytes(32).toString('base64')}`;
 // Setup, web server and test workers must share the same key for this run.
 process.env.APP_KEY = playwrightApplicationKey;
@@ -90,6 +97,8 @@ const playwrightTrace = isCI
 export default defineConfig({
   testDir: 'tests/e2e',
   globalSetup: './tests/e2e/global-setup.js',
+  ...(playwrightSuite === 'maps' ? { testMatch: mapTestFiles, fullyParallel: true } : {}),
+  ...(playwrightSuite === 'other' ? { testIgnore: mapTestFiles } : {}),
   // The Docker harness serves the app through a single PHP dev server instance
   // backed by one shared SQLite file. Default to one worker there to avoid
   // request queueing and cross-test interference; allow explicit override.

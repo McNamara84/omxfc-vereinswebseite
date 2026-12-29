@@ -9,8 +9,16 @@
     { "context": "Modal Preview Regression", "integration_id": 15368 },
     { "context": "PHP Coverage", "integration_id": 15368 },
     { "context": "JavaScript Unit, Browser and Tooling Tests", "integration_id": 15368 },
-    { "context": "Browser Tests (chromium, shard 1/2)", "integration_id": 15368 },
-    { "context": "Browser Tests (chromium, shard 2/2)", "integration_id": 15368 },
-    { "context": "Browser Tests (firefox, shard 1/2)", "integration_id": 15368 },
-    { "context": "Browser Tests (firefox, shard 2/2)", "integration_id": 15368 }
+    { "context": "Browser Tests (chromium, maps 1/4)", "integration_id": 15368 },
+    { "context": "Browser Tests (chromium, maps 2/4)", "integration_id": 15368 },
+    { "context": "Browser Tests (chromium, maps 3/4)", "integration_id": 15368 },
+    { "context": "Browser Tests (chromium, maps 4/4)", "integration_id": 15368 },
+    { "context": "Browser Tests (chromium, other 1/2)", "integration_id": 15368 },
+    { "context": "Browser Tests (chromium, other 2/2)", "integration_id": 15368 },
+    { "context": "Browser Tests (firefox, maps 1/4)", "integration_id": 15368 },
+    { "context": "Browser Tests (firefox, maps 2/4)", "integration_id": 15368 },
+    { "context": "Browser Tests (firefox, maps 3/4)", "integration_id": 15368 },
+    { "context": "Browser Tests (firefox, maps 4/4)", "integration_id": 15368 },
+    { "context": "Browser Tests (firefox, other 1/2)", "integration_id": 15368 },
+    { "context": "Browser Tests (firefox, other 2/2)", "integration_id": 15368 }
 ]

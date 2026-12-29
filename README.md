@@ -1547,12 +1547,12 @@ Performance-Messungen und die TIA-Graph-Erzeugung bleiben erhalten.
 
 Das GitHub-Ruleset
 [Secure main](https://github.com/McNamara84/omxfc-vereinswebseite/settings/rules/4508779)
-verlangt zusätzlich zu **CI erforderlich** alle 13 zugrunde liegenden PHP-,
+verlangt zusätzlich zu **CI erforderlich** alle 21 zugrunde liegenden PHP-,
 JavaScript- und Browser-Jobkontexte. Damit blockiert auch eine Wiederholung
 einzelner Tests den Merge unmittelbar, wenn der Sammelcheck bereits erfolgreich
 abgeschlossen ist. Die acht PHP-Jobs umfassen beide Shards, statische Analyse,
 die drei Datenbankprüfungen, Modal-Vorschau und Coverage; hinzu kommen der
-JavaScript-Job und die vier Chromium-/Firefox-Shards.
+JavaScript-Job und die zwölf Chromium-/Firefox-Jobs.
 Die vollständigen Namen und ihre Bindung an die GitHub-Actions-App stehen in
 [required-status-checks.json](.github/required-status-checks.json). Änderungen an
 Jobnamen oder der Matrix müssen diese Liste und das aktive Ruleset gemeinsam
@@ -1759,7 +1759,10 @@ Badge-Publisher übernimmt Bericht und Badge ausschließlich aus dem erfolgreich
 Vitest-Push-Lauf derselben main-Revision; ein zweiter Vitest-Lauf entfällt.
 Die beiden Badges werden weiterhin gemeinsam veröffentlicht. Mutation und
 Leckdiagnosen laufen auf main oder regelmäßig. Die Browsermatrix umfasst weiterhin Chromium und Firefox, nun
-mit zwei getrennten Shards pro Browser und jeweils einem Worker. Neue PR-Pushes
+mit sechs getrennten Jobs pro Browser und jeweils einem Worker: Die Kartentests
+(`feature-lifecycle.spec.js`, `maddraxiversum-states.spec.js`) brauchen zwei Drittel
+der Laufzeit und werden über `PLAYWRIGHT_SUITE=maps` testweise auf vier Jobs verteilt,
+alle übrigen Dateien über `PLAYWRIGHT_SUITE=other` auf zwei. Neue PR-Pushes
 brechen veraltete Prüfungen ab; main-Läufe werden nicht auf diese Weise abgebrochen.
 
 Im lokalen Docker-Vergleich mit PHP 8.5.11, denselben Abhängigkeiten und
