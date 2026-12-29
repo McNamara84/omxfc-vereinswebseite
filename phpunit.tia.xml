@@ -25,6 +25,12 @@
             <exclude>tests/Feature/VeranstaltungsBaxxMariaDbConcurrencyTest.php</exclude>
         </testsuite>
     </testsuites>
+    <!-- Wie in den Coverage-Shards: Unter Xdebug sprengen diese Tests das Speicherlimit. -->
+    <groups>
+        <exclude>
+            <group>ohne-coverage</group>
+        </exclude>
+    </groups>
     <source ignoreSuppressionOfDeprecations="true" ignoreSuppressionOfPhpDeprecations="true">
         <include>
             <directory suffix=".php">app</directory>
