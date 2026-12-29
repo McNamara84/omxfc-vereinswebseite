@@ -8,6 +8,7 @@ use App\Enums\KassenbuchEditReasonType;
 use App\Enums\KassenbuchEditRequestType;
 use App\Enums\KassenbuchEntryType;
 use App\Enums\Role;
+use App\Http\Controllers\KassenbuchController;
 use App\Models\KassenbuchEditRequest;
 use App\Models\KassenbuchEntry;
 use App\Models\Kassenstand;
@@ -17,7 +18,7 @@ use Tests\TestCase;
 
 pest()->extend(TestCase::class)->use(KassenbuchEditRequestTestFixtures::class);
 
-covers(KassenbuchEditRequest::class);
+covers(KassenbuchController::class, KassenbuchEditRequest::class);
 
 beforeEach(function (): void {
     $this->team = Team::membersTeam();
