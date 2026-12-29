@@ -3,20 +3,31 @@
 namespace App\Services\Baxx;
 
 use App\Enums\BaxxPurchaseStatus;
+use App\Enums\KassenbuchEntryType;
 use App\Models\BaxxPackage;
 use App\Models\BaxxPurchase;
 use App\Models\User;
+use App\Services\KassenbuchService;
+use App\Services\MembersTeamProvider;
+use App\Services\RewardService;
+use Carbon\CarbonInterface;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
 
 /**
  * Alle Statuswechsel eines Baxx-Kaufs.
  *
- * Jede Methode sperrt zuerst das Mitglied und danach den Kauf, in derselben
- * Reihenfolge wie das Ausgeben von Baxx im RewardService.
+ * Jede Methode sperrt zuerst das Mitglied, dann den Kauf und zuletzt den
+ * Kassenstand. Auch das Ausgeben von Baxx im RewardService beginnt mit dem Mitglied.
  */
 class BaxxPurchaseService
 {
+    public function __construct(
+        private readonly RewardService $rewardService,
+        private readonly KassenbuchService $kassenbuchService,
+        private readonly MembersTeamProvider $membersTeamProvider,
+    ) {}
+
     /**
      * @throws ValidationException
      */
@@ -79,6 +90,94 @@ class BaxxPurchaseService
         });
     }
 
+    /**
+     * Zahlung bestätigen: Baxx gutschreiben und Einnahme samt Gebühr buchen.
+     *
+     * @throws ValidationException
+     */
+    public function confirm(BaxxPurchase $purchase, User $actor, CarbonInterface $paidOn, int $feeCents = 0): BaxxPurchase
+    {
+        return DB::transaction(function () use ($purchase, $actor, $paidOn, $feeCents): BaxxPurchase {
+            $purchase = $this->lockPending($purchase);
+
+            if ($purchase->user_id === null) {
+                $this->reject('Das Mitgliedskonto gibt es nicht mehr. Bitte storniere den Kauf.');
+            }
+
+            $purchase->update([
+                'status' => BaxxPurchaseStatus::Confirmed,
+                'fee_cents' => $feeCents,
+                'paid_on' => $paidOn,
+                'confirmed_at' => now(),
+                'confirmed_by' => $actor->id,
+            ]);
+
+            $this->book($actor, KassenbuchEntryType::Einnahme, $purchase->price_cents, "Baxx-Kauf {$purchase->number} ({$purchase->baxx} Baxx)", $paidOn);
+
+            if ($feeCents > 0) {
+                $this->book($actor, KassenbuchEntryType::Ausgabe, $feeCents, "PayPal-Gebühr zu Baxx-Kauf {$purchase->number}", $paidOn);
+            }
+
+            return $purchase;
+        });
+    }
+
+    /**
+     * Die Verwaltung storniert einen Kauf, zu dem kein Geld eingegangen ist.
+     *
+     * @throws ValidationException
+     */
+    public function cancel(BaxxPurchase $purchase, User $actor): BaxxPurchase
+    {
+        return DB::transaction(fn (): BaxxPurchase => $this->close($this->lockPending($purchase), BaxxPurchaseStatus::Cancelled, $actor));
+    }
+
+    /**
+     * Gutgeschriebene Baxx vollständig zurücknehmen und die Erstattung buchen.
+     *
+     * @throws ValidationException
+     */
+    public function refund(BaxxPurchase $purchase, User $actor): BaxxPurchase
+    {
+        return DB::transaction(function () use ($purchase, $actor): BaxxPurchase {
+            $purchase = $this->lock($purchase);
+
+            match ($purchase->status) {
+                BaxxPurchaseStatus::Confirmed => null,
+                BaxxPurchaseStatus::Open, BaxxPurchaseStatus::Reported => $this->reject('Dieser Kauf ist noch nicht gutgeschrieben.'),
+                BaxxPurchaseStatus::Cancelled, BaxxPurchaseStatus::Refunded => $this->rejectClosed(),
+            };
+
+            if ($purchase->user instanceof User) {
+                $this->assertStillAvailable($purchase->user, $purchase->baxx);
+            }
+
+            $this->close($purchase, BaxxPurchaseStatus::Refunded, $actor);
+            $this->book($actor, KassenbuchEntryType::Ausgabe, $purchase->price_cents, "Erstattung Baxx-Kauf {$purchase->number} ({$purchase->baxx} Baxx)", today());
+
+            return $purchase;
+        });
+    }
+
+    private function assertStillAvailable(User $member, int $baxx): void
+    {
+        $wallet = $this->rewardService->getWalletState($member);
+        $available = $wallet['availableBaxx'];
+
+        if ($available === null) {
+            $this->reject($wallet['warning'] ?? 'Das Baxx-Guthaben ist aktuell nicht verfügbar.');
+        }
+
+        if ($available < $baxx) {
+            $this->reject("Von den {$baxx} Baxx sind nur noch {$available} verfügbar. Ein Admin muss zuerst eine Freischaltung zurücknehmen.");
+        }
+    }
+
+    private function book(User $actor, KassenbuchEntryType $type, int $amountCents, string $description, CarbonInterface $date): void
+    {
+        $this->kassenbuchService->book($this->membersTeamProvider->getMembersTeamOrAbort(), $actor, $type, $amountCents, $description, $date);
+    }
+
     private function close(BaxxPurchase $purchase, BaxxPurchaseStatus $status, User $actor): BaxxPurchase
     {
         $purchase->update(['status' => $status, 'closed_at' => now(), 'closed_by' => $actor->id]);
@@ -93,9 +192,36 @@ class BaxxPurchaseService
         return BaxxPurchase::query()->whereBelongsTo($user)->pending()->lockForUpdate()->first();
     }
 
+    private function lockPending(BaxxPurchase $purchase): BaxxPurchase
+    {
+        $purchase = $this->lock($purchase);
+
+        if (! in_array($purchase->status, [BaxxPurchaseStatus::Open, BaxxPurchaseStatus::Reported], true)) {
+            $this->rejectClosed();
+        }
+
+        return $purchase;
+    }
+
+    private function lock(BaxxPurchase $purchase): BaxxPurchase
+    {
+        // Das Konto kann inzwischen gelöscht sein, der Kauf bleibt trotzdem bearbeitbar.
+        User::query()->whereKey($purchase->user_id)->lockForUpdate()->first();
+
+        return BaxxPurchase::query()->lockForUpdate()->findOrFail($purchase->id);
+    }
+
     private function lockMember(int $userId): User
     {
         return User::query()->lockForUpdate()->findOrFail($userId);
+    }
+
+    /**
+     * @throws ValidationException
+     */
+    private function rejectClosed(): never
+    {
+        $this->reject('Dieser Kauf ist schon abgeschlossen.');
     }
 
     /**

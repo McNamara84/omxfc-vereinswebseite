@@ -2,7 +2,9 @@
 
 namespace App\Services;
 
+use App\Enums\BaxxPurchaseStatus;
 use App\Models\Activity;
+use App\Models\BaxxPurchase;
 use App\Models\Reward;
 use App\Models\RewardPurchase;
 use App\Models\Team;
@@ -38,6 +40,7 @@ class RewardService
      * @return array{
      *     status: 'ok'|'ambiguous-legacy'|'missing-members-team',
      *     earnedBaxx: int,
+     *     purchasedBaxx: int,
      *     spentBaxx: ?int,
      *     availableBaxx: ?int,
      *     warning: ?string
@@ -51,6 +54,7 @@ class RewardService
             return [
                 'status' => 'missing-members-team',
                 'earnedBaxx' => 0,
+                'purchasedBaxx' => 0,
                 'spentBaxx' => null,
                 'availableBaxx' => null,
                 'warning' => $this->missingMembersTeamWarning(),
@@ -58,11 +62,17 @@ class RewardService
         }
 
         $earnedBaxx = $this->teamPointService->getUserPointsForTeam($user, $walletTeam);
+        // Gekaufte Baxx stehen nicht in user_points, damit sie weder Rangliste noch Meilensteine verändern.
+        $purchasedBaxx = (int) BaxxPurchase::query()
+            ->where('user_id', $user->id)
+            ->where('status', BaxxPurchaseStatus::Confirmed)
+            ->sum('baxx');
 
         if ($this->hasAmbiguousLegacyPurchases($user)) {
             return [
                 'status' => 'ambiguous-legacy',
                 'earnedBaxx' => $earnedBaxx,
+                'purchasedBaxx' => $purchasedBaxx,
                 'spentBaxx' => null,
                 'availableBaxx' => null,
                 'warning' => $this->ambiguousLegacyWarning(),
@@ -74,8 +84,9 @@ class RewardService
         return [
             'status' => 'ok',
             'earnedBaxx' => $earnedBaxx,
+            'purchasedBaxx' => $purchasedBaxx,
             'spentBaxx' => $spentBaxx,
-            'availableBaxx' => max(0, $earnedBaxx - $spentBaxx),
+            'availableBaxx' => max(0, $earnedBaxx + $purchasedBaxx - $spentBaxx),
             'warning' => null,
         ];
     }

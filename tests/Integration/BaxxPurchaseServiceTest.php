@@ -5,10 +5,20 @@ declare(strict_types=1);
 namespace Tests\Integration;
 
 use App\Enums\BaxxPurchaseStatus;
+use App\Enums\KassenbuchEntryType;
 use App\Enums\Role;
+use App\Models\Activity;
 use App\Models\BaxxPackage;
 use App\Models\BaxxPurchase;
+use App\Models\KassenbuchEntry;
+use App\Models\Kassenstand;
+use App\Models\Reward;
+use App\Models\RewardPurchase;
+use App\Models\Team;
+use App\Models\UserPoint;
 use App\Services\Baxx\BaxxPurchaseService;
+use App\Services\RewardService;
+use App\Services\TeamPointService;
 use App\Support\PayPalMe;
 use Illuminate\Validation\ValidationException;
 use Tests\TestCase;
@@ -17,7 +27,9 @@ pest()->extend(TestCase::class)->use(BaxxPurchaseServiceTestFixtures::class);
 
 beforeEach(function (): void {
     $this->service = app(BaxxPurchaseService::class);
+    $this->rewards = app(RewardService::class);
     $this->member = $this->createUserWithRole(Role::Mitglied);
+    $this->treasurer = $this->createUserWithRole(Role::Kassenwart);
     // Die Migration legt dieses Paket mit 5 Baxx für 20,00 € an.
     $this->package = BaxxPackage::where('baxx', 5)->sole();
 });
@@ -99,3 +111,153 @@ test('each status has a german label', function (BaxxPurchaseStatus $status, str
     [BaxxPurchaseStatus::Cancelled, 'Storniert'],
     [BaxxPurchaseStatus::Refunded, 'Erstattet'],
 ]);
+
+test('confirming credits once and books income and fee', function (): void {
+    $purchase = BaxxPurchase::factory()->reported()->for($this->member)->create();
+    $this->service->confirm($purchase, $this->treasurer, today()->subDays(2), 85);
+    expect(fn () => $this->service->confirm($purchase, $this->treasurer, today(), 85))
+        ->toThrow(ValidationException::class, 'Dieser Kauf ist schon abgeschlossen.');
+
+    $purchase->refresh();
+    [$income, $fee] = KassenbuchEntry::orderBy('id')->get()->all();
+    expect($this->rewards->getAvailableBaxx($this->member))->toBe(5)
+        ->and(KassenbuchEntry::count())->toBe(2)
+        ->and($income->only(['betrag', 'beschreibung', 'created_by']))->toBe([
+            'betrag' => '20.00',
+            'beschreibung' => "Baxx-Kauf {$purchase->number} (5 Baxx)",
+            'created_by' => $this->treasurer->id,
+        ])
+        ->and($income->typ)->toBe(KassenbuchEntryType::Einnahme)
+        ->and($income->buchungsdatum->isSameDay(today()->subDays(2)))->toBeTrue()
+        ->and($fee->only(['betrag', 'beschreibung']))->toBe([
+            'betrag' => '-0.85',
+            'beschreibung' => "PayPal-Gebühr zu Baxx-Kauf {$purchase->number}",
+        ])
+        ->and($fee->typ)->toBe(KassenbuchEntryType::Ausgabe)
+        ->and($fee->buchungsdatum->isSameDay(today()->subDays(2)))->toBeTrue()
+        ->and(Kassenstand::sole()->betrag)->toBe('19.15')
+        ->and($purchase->only(['confirmed_by', 'fee_cents']))->toBe(['confirmed_by' => $this->treasurer->id, 'fee_cents' => 85])
+        ->and($purchase->paid_on->isSameDay(today()->subDays(2)))->toBeTrue()
+        ->and($purchase->confirmed_at)->not->toBeNull();
+});
+
+test('confirming without a fee books only the income', function (): void {
+    $purchase = BaxxPurchase::factory()->for($this->member)->create();
+    $this->service->confirm($purchase, $this->treasurer, today());
+
+    expect(KassenbuchEntry::sole()->betrag)->toBe('20.00')
+        ->and(Kassenstand::sole()->betrag)->toBe('20.00');
+});
+
+test('purchased baxx leave ranking, milestones and earned total untouched', function (): void {
+    $purchase = BaxxPurchase::factory()->reported()->for($this->member)->create(['baxx' => 100]);
+    $this->service->confirm($purchase, $this->treasurer, today());
+
+    $wallet = $this->rewards->getWalletState($this->member);
+    expect($wallet['earnedBaxx'])->toBe(0)
+        ->and($wallet['purchasedBaxx'])->toBe(100)
+        ->and($wallet['availableBaxx'])->toBe(100)
+        ->and(UserPoint::count())->toBe(0)
+        ->and(Activity::where('action', 'like', 'baxx_milestone_reached_%')->count())->toBe(0)
+        ->and(app(TeamPointService::class)->getUserRank($this->member, Team::membersTeam()))->toBeNull();
+});
+
+test('only confirmed purchases of the member count as purchased baxx', function (): void {
+    foreach (['reported', 'cancelled', 'refunded'] as $state) {
+        BaxxPurchase::factory()->{$state}()->for($this->member)->create();
+    }
+    BaxxPurchase::factory()->confirmed()->for($this->treasurer)->create();
+    expect($this->rewards->getWalletState($this->member)['purchasedBaxx'])->toBe(0);
+
+    BaxxPurchase::factory()->confirmed()->for($this->member)->count(2)->create();
+    expect($this->rewards->getWalletState($this->member)['purchasedBaxx'])->toBe(10);
+});
+
+test('purchased baxx can unlock a reward', function (): void {
+    BaxxPurchase::factory()->confirmed()->for($this->member)->create();
+    $this->rewards->purchaseReward($this->member, Reward::factory()->create(['cost_baxx' => 4]));
+
+    expect($this->rewards->getAvailableBaxx($this->member))->toBe(1);
+});
+
+test('a refund takes the baxx back once and books the money out', function (): void {
+    $purchase = BaxxPurchase::factory()->reported()->for($this->member)->create();
+    $this->service->confirm($purchase, $this->treasurer, today()->subMonth());
+    $this->service->refund($purchase, $this->treasurer);
+    expect(fn () => $this->service->refund($purchase, $this->treasurer))
+        ->toThrow(ValidationException::class, 'Dieser Kauf ist schon abgeschlossen.');
+
+    $entry = KassenbuchEntry::orderByDesc('id')->first();
+    expect($this->rewards->getAvailableBaxx($this->member))->toBe(0)
+        ->and(KassenbuchEntry::count())->toBe(2)
+        ->and($entry->only(['betrag', 'beschreibung']))->toBe([
+            'betrag' => '-20.00',
+            'beschreibung' => "Erstattung Baxx-Kauf {$purchase->number} (5 Baxx)",
+        ])
+        ->and($entry->buchungsdatum->isToday())->toBeTrue()
+        ->and(Kassenstand::sole()->betrag)->toBe('0.00')
+        ->and($purchase->fresh()->status)->toBe(BaxxPurchaseStatus::Refunded)
+        ->and($purchase->fresh()->closed_by)->toBe($this->treasurer->id);
+});
+
+test('spent baxx block a refund without any booking', function (): void {
+    $purchase = BaxxPurchase::factory()->confirmed()->for($this->member)->create();
+    $this->rewards->purchaseReward($this->member, Reward::factory()->create(['cost_baxx' => 3]));
+
+    expect(fn () => $this->service->refund($purchase, $this->treasurer))->toThrow(
+        ValidationException::class,
+        'Von den 5 Baxx sind nur noch 2 verfügbar. Ein Admin muss zuerst eine Freischaltung zurücknehmen.',
+    )
+        ->and($purchase->fresh()->status)->toBe(BaxxPurchaseStatus::Confirmed)
+        ->and(KassenbuchEntry::count())->toBe(0);
+});
+
+test('an unclear wallet blocks a refund with its own warning', function (): void {
+    $purchase = BaxxPurchase::factory()->confirmed()->for($this->member)->create();
+    RewardPurchase::factory()->create(['user_id' => $this->member->id, 'wallet_team_id' => null]);
+
+    expect(fn () => $this->service->refund($purchase, $this->treasurer))
+        ->toThrow(ValidationException::class, $this->rewards->getWalletState($this->member)['warning'])
+        ->and($purchase->fresh()->status)->toBe(BaxxPurchaseStatus::Confirmed);
+});
+
+test('closed purchases cannot change again', function (string $state, string $action): void {
+    $purchase = BaxxPurchase::factory()->{$state}()->for($this->member)->create();
+    $before = $purchase->fresh()->status;
+    $run = fn () => $action === 'confirm'
+        ? $this->service->confirm($purchase, $this->treasurer, today())
+        : $this->service->{$action}($purchase, $this->treasurer);
+
+    expect($run)->toThrow(ValidationException::class, 'Dieser Kauf ist schon abgeschlossen.')
+        ->and($purchase->fresh()->status)->toBe($before)
+        ->and(KassenbuchEntry::count())->toBe(0);
+})->with([
+    ['cancelled', 'confirm'], ['cancelled', 'cancel'], ['cancelled', 'refund'],
+    ['confirmed', 'confirm'], ['confirmed', 'cancel'],
+    ['refunded', 'confirm'], ['refunded', 'cancel'], ['refunded', 'refund'],
+]);
+
+test('an unpaid purchase cannot be refunded', function (): void {
+    $purchase = BaxxPurchase::factory()->reported()->for($this->member)->create();
+
+    expect(fn () => $this->service->refund($purchase, $this->treasurer))
+        ->toThrow(ValidationException::class, 'Dieser Kauf ist noch nicht gutgeschrieben.');
+});
+
+test('a purchase of a deleted account can be cancelled but not confirmed', function (): void {
+    $purchase = BaxxPurchase::factory()->reported()->for($this->member)->create();
+    $this->member->delete();
+
+    expect($purchase->fresh()->user_id)->toBeNull()
+        ->and(fn () => $this->service->confirm($purchase, $this->treasurer, today()))
+        ->toThrow(ValidationException::class, 'Das Mitgliedskonto gibt es nicht mehr. Bitte storniere den Kauf.')
+        ->and($this->service->cancel($purchase, $this->treasurer)->status)->toBe(BaxxPurchaseStatus::Cancelled);
+});
+
+test('a confirmed purchase of a deleted account can still be refunded', function (): void {
+    $purchase = BaxxPurchase::factory()->confirmed()->create(['user_id' => null]);
+    $this->service->refund($purchase, $this->treasurer);
+
+    expect($purchase->fresh()->status)->toBe(BaxxPurchaseStatus::Refunded)
+        ->and(KassenbuchEntry::sole()->betrag)->toBe('-20.00');
+});
