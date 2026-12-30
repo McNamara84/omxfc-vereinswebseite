@@ -89,6 +89,22 @@ test('search returns all serien when no filter', function (): void {
     expect($data)->toHaveCount(2);
 });
 
+test('search finds a name made of symbols that the index cannot contain', function (): void {
+    $user = $this->actingMemberWithPoints(150);
+    $this->purchaseKompendiumForUser($user);
+    Storage::fake('private');
+    $this->createIndexedSearchRoman($user, 'romane/maddrax/002 - Zweiter.txt', 'Er nannte sich │┼╟║│▌┤│.', 'maddrax', 2, 'Zweiter');
+    $this->createIndexedSearchRoman($user, 'romane/maddrax/001 - Erster.txt', 'Mein Name ist │┼╟║│▌┤│!', 'maddrax', 1, 'Erster');
+    $this->createIndexedSearchRoman($user, 'romane/maddrax/003 - Dritter.txt', 'Ein anderer Name: │┼╟║.', 'maddrax', 3, 'Dritter');
+    $this->partialMock(KompendiumSearchService::class, function ($mock) {
+        $mock->shouldReceive('search')->never();
+    });
+    $response = $this->getJson('/kompendium/suche?q='.urlencode('│┼╟║│▌┤│'))->assertOk();
+    expect($response->json('data.*.romanNr'))->toBe(['001', '002'])
+        ->and($response->json('data.0.snippets'))->toBe(['Mein Name ist <mark>│┼╟║│▌┤│</mark>!'])
+        ->and($response->json('serienCounts'))->toBe(['maddrax' => 2]);
+});
+
 test('search validates invalid serien parameter', function (): void {
     $user = $this->actingMemberWithPoints(150);
     $this->purchaseKompendiumForUser($user);

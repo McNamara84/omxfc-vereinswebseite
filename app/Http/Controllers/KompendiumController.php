@@ -182,9 +182,11 @@ class KompendiumController extends Controller
         /* ------------------------------------------------------------------ */
         /*  SCOUT-SUCHAUFRUF  (RAW) */
         /* ------------------------------------------------------------------ */
-        $raw = config('kompendium.search.mode', 'lexical') === 'hybrid'
-            ? $this->searchService->searchWithContext($tntQuery, $parsed)
-            : $this->searchService->search($tntQuery);
+        $raw = match (true) {
+            $parsed['requiresFullTextScan'] => ['paths' => $this->searchService->allIndexedPaths()],
+            config('kompendium.search.mode', 'lexical') === 'hybrid' => $this->searchService->searchWithContext($tntQuery, $parsed),
+            default => $this->searchService->search($tntQuery),
+        };
 
         $ids = $raw['paths'] ?? $raw['ids'] ?? [];              // normalisierte Pfad-Treffer
         $ids = array_values($ids);                              // re-indexieren
@@ -206,7 +208,8 @@ class KompendiumController extends Controller
         $scannedCandidates = 0;
         $selectedSerienLookup = array_fill_keys($selectedSerien, true);
 
-        $requiresPostFilter = $parsed['usesOrOperator']
+        $requiresPostFilter = $parsed['requiresFullTextScan']
+            || $parsed['usesOrOperator']
             || $parsed['usesNotOperator']
             || $parsed['isPhraseSearch']
             || count($parsed['terms']) > 1;

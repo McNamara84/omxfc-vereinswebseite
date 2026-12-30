@@ -146,3 +146,23 @@ test('load more haltet last page mindestens auf der aktuellen seite bei trunkier
     $this->setupSearchMock($files, $searchResultPaths);
     Livewire::test(KompendiumSuche::class)->set('selectedSerien', ['maddrax'])->set('query', '"Aruula"')->set('lastPage', 2)->call('loadMore')->assertSet('page', 2)->assertSet('candidatesTruncated', true)->assertSet('lastPage', 2);
 });
+
+test('a name made of symbols is found in the original texts of indexed novels', function (string $query): void {
+    $user = User::factory()->create();
+    $this->setupSearchMock([
+        'romane/maddrax/001 - Erster.txt' => 'Mein Name ist │┼╟║│▌┤│!',
+        'romane/maddrax/002 - Zweiter.txt' => 'Hier kommt er nicht vor.',
+        'romane/maddrax/003 - Dritter.txt' => 'Noch nicht freigegeben: │┼╟║│▌┤│',
+    ], ['romane/maddrax/002 - Zweiter.txt']);
+    foreach (['001 - Erster' => 'indexiert', '002 - Zweiter' => 'indexiert', '003 - Dritter' => 'hochgeladen'] as $name => $status) {
+        KompendiumRoman::create(['dateiname' => "{$name}.txt", 'dateipfad' => "romane/maddrax/{$name}.txt", 'serie' => 'maddrax', 'roman_nr' => (int) $name, 'titel' => $name, 'hochgeladen_am' => now(), 'hochgeladen_von' => $user->id, 'status' => $status]);
+    }
+    $results = Livewire::test(KompendiumSuche::class)->set('query', $query)->call('performSearch')->assertSet('error', null)->assertSet('lastPage', 1)->get('results');
+    expect($results)->toHaveCount(1)
+        ->and($results[0]['romanNr'])->toBe('001')
+        ->and($results[0]['snippets'])->toBe(['Mein Name ist <mark>│┼╟║│▌┤│</mark>!']);
+})->with([
+    'einzeln' => ['│┼╟║│▌┤│'],
+    'als Phrase' => ['„│┼╟║│▌┤│“'],
+    'als Alternative' => ['Samugaar OR │┼╟║│▌┤│'],
+]);

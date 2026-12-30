@@ -298,6 +298,30 @@ test('post filter result paths zaehlt nur passende treffer fuer das required mat
         ->and($result['candidatesTruncated'])->toBeFalse();
 });
 
+test('gruppen ohne buchstaben und ziffern brauchen die suche in den originaltexten', function (string $query, bool $expected): void {
+    expect($this->service->parseSearchQuery($query)['requiresFullTextScan'])->toBe($expected);
+})->with([
+    'Zeichenname' => ['│┼╟║│▌┤│', true],
+    'Zeichenname als Phrase' => ['„│┼╟║│▌┤│“', true],
+    'Zeichenname als Alternative' => ['Samugaar OR │┼╟║│▌┤│', true],
+    'nur Satzzeichen' => ['***', true],
+    'Zeichenname neben einem Wort' => ['│┼╟║│▌┤│ Samugaar', false],
+    'Zeichenname als Ausschluss' => ['Samugaar NOT │┼╟║│▌┤│', false],
+    'nur ein Ausschluss' => ['NOT │┼╟║│▌┤│', false],
+    'Wort mit Bindestrich' => ['Hydree-Stadt', false],
+    'Umlaute' => ['Öl', false],
+    'Zahl' => ['42', false],
+]);
+
+test('post filter result paths haelt bei vielen treffern nur wenige texte im speicher', function (): void {
+    $parsed = $this->service->parseSearchQuery('***');
+    $paths = array_map(static fn (int $number): string => sprintf('romane/maddrax/%03d - Test.txt', $number), range(1, 200));
+    $result = $this->service->postFilterResultPaths($paths, $parsed, static fn (string $path): string => $path.' ***', PHP_INT_MAX);
+    expect($result['matchedPaths'])->toBe($paths)
+        ->and($result['textCache'])->toHaveCount(KompendiumSearchService::MAX_CACHED_TEXTS)
+        ->and($result['textCache'][$paths[0]])->toBe($paths[0].' ***');
+});
+
 PhpunitMetadata::onFile(__FILE__, CoversMethod::class, KompendiumSearchService::class, 'parseSearchQuery');
 
 PhpunitMetadata::onFile(__FILE__, CoversMethod::class, KompendiumSearchService::class, 'buildTntSearchQuery');
