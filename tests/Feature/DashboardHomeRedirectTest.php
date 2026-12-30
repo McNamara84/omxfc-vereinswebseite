@@ -8,13 +8,14 @@ use App\Enums\Role;
 use App\Http\Middleware\UpdateLastActivity;
 use App\Models\Team;
 use App\Models\User;
+use App\Support\StoryYear;
 use Symfony\Component\DomCrawler\Crawler;
 use Tests\TestCase;
 
 pest()->extend(TestCase::class)->use(DashboardHomeRedirectTestFixtures::class);
 
 test('guest still sees public homepage', function (): void {
-    $this->withoutVite()->get('/')->assertOk()->assertSeeText('Willkommen im Jahr 2557');
+    $this->withoutVite()->get('/')->assertOk()->assertSeeText('Willkommen im Jahr '.StoryYear::current());
 });
 
 test('verified member is redirected from homepage to dashboard', function (): void {
@@ -26,13 +27,13 @@ test('member without email confirmation can enter dashboard and explicitly visit
     $member = $this->member(Role::Mitglied, verified: false);
     $this->withoutVite()->actingAs($member)->get('/')->assertRedirect(route('dashboard'));
     $this->get('/dashboard')->assertOk();
-    $this->get('/?ansicht=oeffentlich')->assertOk()->assertSeeText('Willkommen im Jahr 2557');
+    $this->get('/?ansicht=oeffentlich')->assertOk()->assertSeeText('Willkommen im Jahr '.StoryYear::current());
     expect($member->fresh()->email_verified_at)->toBeNull();
 });
 
 test('applicant is not redirected into protected dashboard', function (): void {
     $applicant = $this->member(Role::Anwaerter);
-    $this->withoutVite()->actingAs($applicant)->get('/')->assertOk()->assertSeeText('Willkommen im Jahr 2557');
+    $this->withoutVite()->actingAs($applicant)->get('/')->assertOk()->assertSeeText('Willkommen im Jahr '.StoryYear::current());
 });
 
 test('user without current team is not redirected', function (): void {
@@ -53,7 +54,7 @@ test('user without members team membership cannot enter a redirect loop', functi
     $otherTeam = Team::factory()->create();
     $user = User::factory()->create(['current_team_id' => $otherTeam->id]);
     $otherTeam->users()->attach($user, ['role' => Role::Mitglied->value]);
-    $this->withoutVite()->actingAs($user)->get('/')->assertOk()->assertSeeText('Willkommen im Jahr 2557');
+    $this->withoutVite()->actingAs($user)->get('/')->assertOk()->assertSeeText('Willkommen im Jahr '.StoryYear::current());
     $this->actingAs($user)->get('/dashboard')->assertRedirect(route('home'));
 });
 

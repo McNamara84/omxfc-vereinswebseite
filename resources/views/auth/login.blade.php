@@ -6,7 +6,7 @@
                 <img alt="Maddrax" src="{{ asset('images/einschlag/LogoMX14.png') }}" width="158" height="63">
             </a>
             <div class="mx-welcome">
-                <span class="mx-label">Waashton &nbsp; / &nbsp; 2557</span>
+                <span class="mx-label">Waashton &nbsp; / &nbsp; {{ \App\Support\StoryYear::current() }}</span>
                 <strong>Wudan zum Gruße!</strong>
                 <p>Schön, dass du wieder da bist.</p>
             </div>
