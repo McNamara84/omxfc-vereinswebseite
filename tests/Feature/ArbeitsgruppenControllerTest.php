@@ -8,7 +8,9 @@ use App\Enums\Role;
 use App\Mail\ArbeitsgruppenKontaktNachricht;
 use App\Models\Team;
 use App\Models\User;
+use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Facades\Storage;
 use Symfony\Component\DomCrawler\Crawler;
 use Tests\TestCase;
 
@@ -174,4 +176,47 @@ test('public contact form is rate limited after five requests', function (): voi
     $this->withServerVariables($server)->post(route('arbeitsgruppen.kontakt.senden', $ag), ['name' => 'Geblockter Interessent', 'email' => 'blocked@example.com', 'message' => 'Ich sollte wegen des Rate-Limits nicht mehr durchkommen.', 'website' => ''])->assertStatus(429);
     Mail::assertQueuedCount(5);
     Mail::assertNotQueued(ArbeitsgruppenKontaktNachricht::class, fn (ArbeitsgruppenKontaktNachricht $mail) => $mail->absenderEmail === 'blocked@example.com');
+});
+test('uploaded logos get a variant that both public pages show', function (): void {
+    Storage::fake('public');
+    $admin = $this->createMemberWithRole('Admin');
+    $this->actingAs($admin);
+    $data = ['name' => 'AG Logo', 'leader_id' => $admin->id, 'email' => 'ag-logo@example.com'];
+    $this->post(route('arbeitsgruppen.store'), [...$data, 'logo' => UploadedFile::fake()->image('logo.png', 1600, 1200)])
+        ->assertSessionHasNoErrors()->assertRedirect(route('arbeitsgruppen.index'));
+    $ag = Team::query()->where('name', 'AG Logo')->sole();
+    $created = $ag->logo_path;
+    $this->put(route('arbeitsgruppen.update', $ag), [...$data, 'logo' => UploadedFile::fake()->image('neu.png', 1600, 1200)])
+        ->assertSessionHasNoErrors();
+    $updated = $ag->refresh()->logo_path;
+    expect($updated)->not->toBe($created);
+    foreach ([$created, $updated] as $path) {
+        $variantPath = str_replace('.png', '-medium.webp', $path);
+        Storage::disk('public')->assertExists($variantPath);
+        $size = getimagesizefromstring((string) Storage::disk('public')->get($variantPath));
+        expect([$size[0], $size[1], $size['mime']])->toBe([640, 480, 'image/webp']);
+    }
+    $variant = 'src="'.asset('storage/'.str_replace('.png', '-medium.webp', $updated)).'"';
+    $this->get('/arbeitsgruppen')->assertOk()->assertSee($variant, false);
+    $this->get(route('arbeitsgruppen.kontakt', $ag))->assertOk()->assertSee($variant, false);
+});
+test('an unreadable logo creates no working group', function (): void {
+    Storage::fake('public');
+    $admin = $this->createMemberWithRole('Admin');
+    $this->actingAs($admin)->from(route('arbeitsgruppen.create'))
+        ->post(route('arbeitsgruppen.store'), ['name' => 'AG Defekt', 'leader_id' => $admin->id, 'logo' => UploadedFile::fake()->createWithContent('defekt.jpg', $this->brokenJpeg())])
+        ->assertRedirect(route('arbeitsgruppen.create'))->assertSessionHasErrors('logo');
+    $this->assertDatabaseMissing('teams', ['name' => 'AG Defekt']);
+    expect(Storage::disk('public')->allFiles())->toBe([]);
+});
+test('an unreadable logo leaves the working group unchanged', function (): void {
+    Storage::fake('public');
+    $path = UploadedFile::fake()->image('alt.png')->store('ag-logos', 'public');
+    $admin = $this->createMemberWithRole('Admin');
+    $ag = Team::factory()->create(['user_id' => $admin->id, 'personal_team' => false, 'name' => 'AG Alt', 'logo_path' => $path]);
+    $this->actingAs($admin)
+        ->put(route('arbeitsgruppen.update', $ag), ['name' => 'AG Neu', 'leader_id' => $admin->id, 'logo' => UploadedFile::fake()->createWithContent('defekt.jpg', $this->brokenJpeg())])
+        ->assertSessionHasErrors('logo');
+    expect($ag->refresh()->only(['name', 'logo_path']))->toBe(['name' => 'AG Alt', 'logo_path' => $path])
+        ->and(Storage::disk('public')->allFiles())->toBe([$path]);
 });

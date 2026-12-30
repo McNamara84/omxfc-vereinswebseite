@@ -29,7 +29,7 @@
                                         <img
                                             loading="lazy"
                                             decoding="async"
-                                            src="{{ asset('storage/' . $ag->logo_path) }}"
+                                            src="{{ $ag->logoUrl() }}"
                                             alt="Logo der {{ $ag->name }}"
                                             class="max-h-36 max-w-full object-contain sm:max-h-44 lg:max-h-52"
                                             data-testid="ag-logo-image"
