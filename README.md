@@ -1424,8 +1424,8 @@ Playwright-Dockerfile unter `docker/` und die Compose-Service-Images.
 Auch npm 12.2.3 selbst erhält über `docker/patch-npm-security.sh` überprüfte
 Sicherheitskorrekturen für seine gebündelten Abhängigkeiten. Deren eigenes Lockfile
 unter `docker/npm-security/` wird separat auditiert und durch Dependabot überwacht.
-Der Patch installiert `glob` 15.0.10, `ip-address` 10.7.8, `minimatch` 11.0.22
-und `tar` 8.2.0 mit exakten Versionen und Lockfile-Integrität. Die notwendigen
+Der Patch installiert `glob` 15.0.10, `ip-address` 10.7.8, `minimatch` 11.0.31
+und `tar` 8.2.3 mit exakten Versionen und Lockfile-Integrität. Die notwendigen
 Major-Updates schließen Befunde, deren Korrekturen in neueren Versionsreihen
 liegen. Deshalb meldet `npm ls --global --all` im gepatchten Image für
 `glob`, `minimatch` und `tar` Versionskonflikte mit den ursprünglichen
