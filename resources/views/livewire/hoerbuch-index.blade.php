@@ -265,7 +265,14 @@
                                         </a>
                                     </td>
                                     <td data-label="Titel" class="px-4 py-2">{{ $episode->title }}</td>
-                                    <td data-label="Ziel-EVT" class="px-4 py-2">{{ $episode->planned_release_date }}</td>
+                                    <td data-label="Ziel-EVT" class="px-4 py-2">
+                                        {{ $episode->planned_release_date }}
+                                        @can('access-dashboard')
+                                            @if($episode->isOverdue())
+                                                <x-badge value="überfällig" class="badge-warning badge-outline badge-sm" icon="o-clock" data-testid="episode-overdue" />
+                                            @endif
+                                        @endcan
+                                    </td>
                                     <td data-label="Status" class="px-4 py-2">
                                         <x-ui.progress-meter
                                             :label="$episode->status->value"
