@@ -70,7 +70,7 @@
                         }
                         if (this.showFilled && d.rolesFilled !== '1') return false;
                         if (this.showUnfilled && d.rolesFilled === '1') return false;
-                        if (this.hideReleased && d.plannedReleaseDate && new Date(d.plannedReleaseDate).getTime() < this.todayMs) return false;
+                        if (this.hideReleased && d.plannedReleaseEnd && new Date(d.plannedReleaseEnd).getTime() < this.todayMs) return false;
                         return true;
                     },
 
@@ -110,9 +110,23 @@
                         class="cursor-pointer"
                         @click="filterNextEvent('{{ $this->nextEpisode?->id }}')"
                     >
-                        @if($this->nextEpisode)
+                        @if($this->nextEpisode && $this->daysUntilNextEvt === null)
                             <x-stat
-                                title="Tage bis {{ $this->nextEpisode->title }} veröffentlicht wird ({{ $this->nextEpisode->planned_release_date_parsed->format('d.m.Y') }})"
+                                :title="'Geplant für „'.$this->nextEpisode->title.'“'"
+                                :value="$this->nextEpisode->plannedReleasePeriodLabel()"
+                                icon="o-calendar"
+                                class="hover:bg-base-200"
+                            />
+                        @elseif($this->daysUntilNextEvt === 0)
+                            <x-stat
+                                :title="$this->nextEpisode->title.' wird veröffentlicht ('.$this->nextEpisode->planned_release_date_parsed->format('d.m.Y').')'"
+                                value="Heute"
+                                icon="o-calendar"
+                                class="hover:bg-base-200"
+                            />
+                        @elseif($this->nextEpisode)
+                            <x-stat
+                                :title="'Tage bis '.$this->nextEpisode->title.' veröffentlicht wird ('.$this->nextEpisode->planned_release_date_parsed->format('d.m.Y').')'"
                                 :value="$this->daysUntilNextEvt"
                                 icon="o-calendar"
                                 class="hover:bg-base-200"
@@ -233,7 +247,7 @@
                                     data-roles-filled="{{ $episode->all_roles_filled ? '1' : '0' }}"
                                     data-year="{{ $episode->release_year ?? '' }}"
                                     data-episode-id="{{ $episode->id }}"
-                                    data-planned-release-date="{{ optional($episode->planned_release_date_parsed)->toDateString() }}"
+                                    data-planned-release-end="{{ $episode->planned_release_end?->toDateString() }}"
                                     data-role-names='@json($episode->roles->pluck('name')->filter()->values())'
                                     x-show="isVisible($el)"
                                 >
