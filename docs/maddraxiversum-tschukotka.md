@@ -2,6 +2,8 @@
 
 Mit dem Grundzugang lässt sich [Tschukotka](https://de.maddraxikon.com/index.php?title=Tschukotka&oldid=125237) auf der Karte und unter Belohnungen für anfänglich 20 Baxx freischalten. Der Preis ist in der Verwaltung änderbar. Alaska und der dritte Zyklus „Expedition“ bleiben eigene Käufe. Der Hafen von Tscherskij und der Lagerplan setzen keinen Zyklus voraus.
 
+Der Kaufpunkt liegt bei 66,66667° N und 171° O. Von Alaska aus zeigt die Karte denselben Punkt bei −189° Länge. Liegt er außerhalb des Ausschnitts, erscheint das Angebot ersatzweise auf der sichtbaren Ostspitze bei 66,7° N und 175,2° W. Beide Positionen gehören zu derselben Freischaltung.
+
 ## Karte von 2556
 
 Die [Gebietsmaske](../resources/maps/maddraxiversum/fog/tschukotka.json) folgt der Grenze des Autonomen Kreises und schließt westlich einen Teil des Mündungsgebiets mit Tscherskij ein. Der [Ko’yma](https://de.maddraxikon.com/index.php?title=Ko%27yma&oldid=125274) bleibt oberhalb der Mündung verdeckt. [Torkur](https://de.maddraxikon.com/index.php?title=Torkur&oldid=124825) gehört zum freien Nordmeer.

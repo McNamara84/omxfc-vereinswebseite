@@ -1,6 +1,6 @@
 import L from 'leaflet';
 import http from './http/client';
-import { fogBounds } from './maddraxiversum-coordinates';
+import { fogBounds, mapLongitude } from './maddraxiversum-coordinates';
 import { positionZoom } from './maddraxiversum-millan-bounds';
 import '../css/maddraxiversum-countries.css';
 
@@ -134,7 +134,16 @@ export function mountCountryOffers(root, map, signal, fog, refresh = refreshMap)
         const origin = root.getBoundingClientRect();
         const obstacles = [...root.parentElement.querySelectorAll('.journey-panel:not([hidden]), .leaflet-control, .map-feedback-trigger')]
             .map(el => el.getBoundingClientRect()).filter(box => box.width && box.height);
-        const inView = offers.filter(offer => map.getBounds().contains(offer.point));
+        const bounds = map.getBounds();
+        const center = map.getCenter().lng;
+        // Wie die Ortsmarker in die sichtbare Weltkopie projizieren. Pro Land
+        // nur einen Punkt gruppieren, auch wenn beide Seiten im Bild sind.
+        const inView = offers.flatMap(offer => {
+            const point = [offer.point, offer.fallbackPoint].filter(Boolean)
+                .map(([lat, lon]) => [lat, mapLongitude(lon, center, fog)])
+                .find(position => bounds.contains(position));
+            return point ? [{ ...offer, point }] : [];
+        });
         const margin = inView.some(offer => offer.notice) ? 37 : 27;
         const groups = groupCountries(inView, point => {
             const { x, y } = map.latLngToContainerPoint(point);

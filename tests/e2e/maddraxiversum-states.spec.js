@@ -1008,7 +1008,11 @@ test('Tschukotka opens the ruined port and the arena across the date line withou
     await login(page, fixture('district-admin').email);
     await visitFogMap(page, 66.66667, 171, 10);
     const map = page.locator('#map');
-    await map.getByRole('button', { name: /Tschukotka .*20 Baxx freischalten/ }).click();
+    const offer = map.getByRole('button', { name: /Tschukotka .*20 Baxx freischalten/ });
+    await expect(offer).toBeInViewport();
+    // Von Berbow aus ist nur die Ostspitze sichtbar. Der Hauptpunkt bei −189° liegt außerhalb.
+    await visitFogMap(page, 65.64, -168.09, 6);
+    await offer.click();
     const purchase = page.waitForResponse('**/laender/tschukotka/freischalten');
     await page.locator('[data-country-confirm]').click();
     expect((await purchase).status()).toBe(201);
@@ -1016,6 +1020,7 @@ test('Tschukotka opens the ruined port and the arena across the date line withou
         JSON.parse(element.dataset.places).filter(place => place.planAtlas === 'tschukotka' && place.visibleWithFog).length
     ), { timeout: 30_000 }).toBe(2);
     await ready(page, '[data-maddraxiversum-map]');
+    await expect(offer).toHaveCount(0);
     for (const [lat, lon, tile, place, action, year, site, title] of [
         [68.75, 161.329167, '3883/957', 'Tscherskij · Ruinenort', 'Zum Hafen von 2521', '2521', 'wiese', 'Die Ballonwiese'],
         [66.02735, -173.9582, '68/1037', 'Platz der metallenen Skelette · Früherer Ort', 'Zum Lagerplan von 2518', '2518', 'flugzeug', 'Golkhans Plattform'],
