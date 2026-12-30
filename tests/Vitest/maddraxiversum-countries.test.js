@@ -8,6 +8,10 @@ vi.mock('../../resources/js/http/client', () => ({ default: { post: vi.fn() } })
 const suizza = { title: 'Suizza', point: [200, 150], country: 'suizza', cost: 20 };
 const beljeq = { title: 'Beljeq', point: [210, 160], country: 'beljeq', cost: 10 };
 const sveedi = { title: 'Sveedi und die Dreizehn Inseln', point: [450, 90], country: 'sveedi', cost: 25 };
+const tschukotka = {
+    title: 'Tschukotka', country: 'tschukotka', cost: 20,
+    point: [66.66667, 171], fallbackPoint: [66.7, -175.2],
+};
 const find = selector => document.querySelector(selector);
 const offer = () => find('.country-unlock');
 const confirm = () => find('[data-country-confirm]');
@@ -31,6 +35,7 @@ beforeEach(() => {
     controller = new AbortController();
     root = find('#map');
     map = Object.assign(new L.Evented(), {
+        getCenter: () => L.latLng(0, 0),
         getSize: () => L.point(640, 480),
         getBounds: () => ({ contains: point => point[0] < 640 }),
         latLngToContainerPoint: point => L.point(...point),
@@ -46,6 +51,76 @@ afterEach(() => {
     document.body.replaceChildren();
     vi.resetAllMocks();
     sessionStorage.clear();
+});
+
+function view(lat, lng, zoom) {
+    const center = L.latLng(lat, lng);
+    const size = L.point(1152, 812);
+    const crs = L.CRS.EPSG3857;
+    const origin = crs.latLngToPoint(center, zoom).subtract(size.divideBy(2)).round();
+    const bounds = L.latLngBounds(crs.pointToLatLng(origin, zoom), crs.pointToLatLng(origin.add(size), zoom));
+    Object.assign(map, {
+        getCenter: () => center,
+        getZoom: () => zoom,
+        getSize: () => size,
+        getBounds: () => bounds,
+        latLngToContainerPoint: point => crs.latLngToPoint(L.latLng(point), zoom).round().subtract(origin),
+    });
+    map.fire('moveend');
+}
+
+it('keeps one focusable offer across the date line and falls back to the visible peninsula', () => {
+    view(62.76, -158.22, 4);
+    mount([tschukotka]);
+    const button = offer();
+    expect(button.style.left).toBe('226px');
+    expect(button.style.top).toBe('302px');
+    button.focus();
+    view(63.69, -153.78, 5);
+    expect(document.activeElement).toBe(button);
+    expect(button.style.left).toBe('88px');
+    expect(button.style.top).toBe('242px');
+    view(66.4, 174, 5);
+    expect(document.querySelectorAll('.country-unlock')).toHaveLength(1);
+    expect(button.style.left).toBe('508px');
+    expect(button.style.top).toBe('391px');
+    expect(button.getAttribute('aria-label')).toBe('Tschukotka für 20 Baxx freischalten');
+    view(66.7, 184.8, 7);
+    expect(button.style.left).toBe('576px');
+    view(50, 10, 5);
+    expect(offer()).toBeNull();
+});
+
+it('buys the same country from the peninsula and keeps the Alaska viewport', async () => {
+    view(63.69, -153.78, 5);
+    const reload = vi.fn();
+    refresh = undefined;
+    http.post.mockResolvedValueOnce({ status: 201 });
+    mount([tschukotka]);
+    offer().click();
+    find('[data-country-dismiss]').click();
+    expect(http.post).not.toHaveBeenCalled();
+    offer().click();
+    vi.stubGlobal('window', { location: { reload } });
+    try {
+        confirm().click();
+        await Promise.resolve();
+        expect(http.post).toHaveBeenCalledExactlyOnceWith('/laender/tschukotka/freischalten', { cost: 20 }, expect.anything());
+        expect(reload).toHaveBeenCalledOnce();
+        expect(purchaseViewport()).toEqual({ lat: 63.69, lng: -153.78, zoom: 5 });
+    } finally {
+        vi.unstubAllGlobals();
+    }
+});
+
+it('shows a disabled offer in the western copy without enabling a purchase', () => {
+    const notice = 'Erscheint mit dem nächsten Update';
+    view(66.66667, -189, 10);
+    mount([{ ...tschukotka, notice }]);
+    expect(offer().textContent).toContain(notice);
+    offer().click();
+    expect(confirm().hidden).toBe(true);
+    expect(http.post).not.toHaveBeenCalled();
 });
 
 it('opens the current Maryland offer from the free island only when the offer is available', () => {

@@ -21,15 +21,20 @@ test('Tschukotka costs 20 Baxx and grants one set of places independently of the
     $member = $this->actingMember('Ehrenmitglied', 20);
     $this->actingAs($member);
     $map = $this->get('/maddraxiversum')->assertOk()->assertDontSee('data-atlas="tschukotka"', false);
-    /** @var list<array{country: string, title: string, cost: int}> $offers */
+    /** @var list<array{country: string, title: string, cost: int, point: array{float, float}, fallbackPoint?: array{float, float}}> $offers */
     $offers = $map->viewData('offers');
-    expect(collect($offers)->sole('country', 'tschukotka'))->toMatchArray(['title' => 'Tschukotka', 'cost' => 20]);
+    $offer = collect($offers)->sole('country', 'tschukotka');
+    expect($offer)->toMatchArray([
+        'title' => 'Tschukotka', 'cost' => 20,
+        'point' => [66.66667, 171.0], 'fallbackPoint' => [66.7, -175.2],
+    ]);
 
     $plan = route('maddraxiversum.tschukotka', ['ittalya', 'tscherskij']);
     $this->get($plan)->assertForbidden();
     $this->get(route('maddraxiversum.tschukotka', ['ittalya', 'arena']))->assertForbidden();
     $purchase = route('maddraxiversum.purchase', 'tschukotka');
-    $this->postJson($purchase, ['cost' => 10])->assertUnprocessable();
+    $this->postJson($purchase, ['cost' => 10])->assertUnprocessable()
+        ->assertJsonFragment(['fallbackPoint' => [66.7, -175.2]]);
     $this->postJson($purchase, ['cost' => 20])->assertCreated()->assertExactJson(['cost' => 20]);
     $this->postJson($purchase, ['cost' => 20])->assertUnprocessable();
     expect(app(RewardService::class)->getAvailableBaxx($member))->toBe(0);
@@ -129,6 +134,18 @@ test('the mouth of the Ko’yma has a local extension without revealing a river 
     }
     expect($sea->regionAt(61.932837, -175.472616))->toBe('sea')
         ->and($sea->regionAt(66.0541, -169.5723))->toBe('sea');
+});
+
+test('the projected Pazifa boundary keeps the mainland southwest of Tschukotka covered', function (): void {
+    foreach ([[], ['tschukotka']] as $countries) {
+        $fog = new MaddraxiversumFog($countries);
+        foreach ([[66.66667, 171.0], [66.7, -175.2]] as $point) {
+            expect($fog->regionAt(...$point))->toBe($countries ? 'tschukotka' : null);
+        }
+        // Die frühere Diagonale kreuzte das Festland auf beiden Seiten von 156° Ost.
+        expect($fog->visiblePaths([[60.7, 150.6], [60.7, 151.6]]))->toBe([])
+            ->and($fog->visiblePaths([[62.3, 157.5], [62.3, 158.1]]))->toBe([]);
+    }
 });
 
 test('the comparison with neighbouring regions requires the admin world layer even for schematic plans', function (): void {

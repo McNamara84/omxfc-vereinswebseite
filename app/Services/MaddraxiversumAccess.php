@@ -159,15 +159,21 @@ final readonly class MaddraxiversumAccess
         return $pending;
     }
 
-    /** @return list<array{country: string, title: string, cost: int, point: array{float, float}, notice: ?string}> */
+    /** @return list<array{country: string, title: string, cost: int, point: array{float, float}, fallbackPoint?: array{float, float}, notice: ?string}> */
     public function offers(): array
     {
         $pending = $this->pendingOffers(array_keys(self::COUNTRIES));
         $offers = [];
         foreach (self::COUNTRIES as $key => $point) {
-            if (isset($pending[self::slug($key)])) {
-                $offers[] = ['country' => $key, 'point' => $point, ...$pending[self::slug($key)]];
+            if (! isset($pending[self::slug($key)])) {
+                continue;
             }
+            $offer = ['country' => $key, 'point' => $point, ...$pending[self::slug($key)]];
+            if ($key === 'tschukotka') {
+                // Von Alaska aus ist oft nur die Ostspitze der Halbinsel im Bild.
+                $offer['fallbackPoint'] = [66.7, -175.2];
+            }
+            $offers[] = $offer;
         }
 
         return $offers;
