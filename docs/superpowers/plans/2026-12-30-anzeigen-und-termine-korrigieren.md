@@ -41,7 +41,7 @@ Am Code gelesen, den Google-Kalender am 30.12.2026 abgerufen. Die Fehler sind no
 2. **Ausfälle:** Die Verwaltung kann einzelne Termine nicht absagen. Ein Ausfall wäre wie bisher auf `/treffen` weiter zu sehen, jetzt auch auf `/termine`.
 3. **Jahreszahlen:** Die Bildunterschrift der Startseite sowie die Schriftzüge „Waashton / 2557“ auf Login und Kommandozentrale ziehen mit. Sonst widersprächen sie ab 2028 der Überschrift. Die Zeitleiste bleibt bei 2557, weil dort Inhalte dahinterstehen. Vor Neujahr zeigt die Startseite 2026 und 2556.
 4. **Version:** Quelle ist der neueste Eintrag in `public/changelog.json`. `APP_VERSION` und die Ermittlung über Git entfallen.
-5. **Aufruf per GET auf reine POST-Adressen:** Die Fallback-Route macht daraus 404 statt 405. Unbekannte Adressen per POST liefern umgekehrt 405 statt 404. Der Test zu den Admin-Exporten wird angepasst, abgewiesen wird weiterhin.
+5. **Aufruf per GET auf reine POST-Adressen:** Die Fallback-Route macht daraus 404 statt 405. Unbekannte Adressen liefern bei jeder Methode 404. Der Test zu den Admin-Exporten wird angepasst, abgewiesen wird weiterhin.
 6. **Gleiche Fehler daneben** werden mitbehoben: „Erstveroeffentlicht“ in Kompendium-Suche und -Verwaltung, das zweite Status-Badge der Umfragen, „Reward-Status“.
 7. **Attributionszeilen:** Dein letzter Plan schloss sie in Commits und Pull Request aus. In diesem Projekt sind sie Standard. Sag Bescheid, wenn sie auch hier fehlen sollen.
 
@@ -114,7 +114,7 @@ Am Code gelesen, den Google-Kalender am 30.12.2026 abgerufen. Die Fehler sind no
   - Google-Termin weglassen, wenn er nicht ganztägig ist, am selben Berliner Tag wie ein Treffen beginnt und die Titel zusammenpassen: beide klein geschrieben, gleich oder einer beginnt mit dem anderen plus Leerzeichen.
   - Danach wie bisher filtern, sortieren und nach Monat gruppieren.
 - [ ] **Schritt 6: Vorlage anpassen.** Der Hinweis „nicht verfügbar“ ersetzt die Liste nicht mehr, sondern steht darüber. „Zuletzt aktualisiert“ wird zu „Google-Termine zuletzt aktualisiert am …“. „Keine öffentlichen Termine“ erscheint nur, wenn beide Quellen leer sind und Google geladen wurde. Unter dem Einleitungssatz ergänzen: „Die regelmäßigen Online-Treffen stehen vollständig nur in dieser Liste.“
-- [ ] **Schritt 7: Verwaltungshinweis und README.** In „Treffen verwalten“: „Titel und Zeiten aktiver Treffen erscheinen auch öffentlich unter /termine.“ Im README: Die Tabelle `meetings` führt für Online-Treffen, Google für alles andere, samt Regel für doppelte Termine.
+- [ ] **Schritt 7: Verwaltungshinweis und README.** In „Treffen verwalten“: „Titel und Zeiten aktiver Treffen erscheinen auch öffentlich unter /termine, außer beim Rhythmus „Nur als Hinweistext“.“ Im README: Die Tabelle `meetings` führt für Online-Treffen, Google für alles andere, samt Regel für doppelte Termine.
 - [ ] **Schritt 8: Bestehende Tests anpassen.** In `TerminePageTest.php` die vorbelegten Treffen per `beforeEach` löschen, damit Zählungen und „keine öffentlichen Termine“ weiter gelten.
 - [ ] **Schritt 9: Tests grün.** Befehl aus Schritt 3 und `npx playwright test tests/e2e/termine.spec.js --project=chromium --trace off` → PASS.
 - [ ] **Schritt 10: Commit** „Fix: Online-Treffen aus der Verwaltung in der Terminliste zeigen“.
@@ -134,7 +134,7 @@ Am Code gelesen, den Google-Kalender am 30.12.2026 abgerufen. Die Fehler sind no
   - `getJson()`: 404 mit JSON.
   - Nach dem Aufruf als Mitglied ist `visit_counters` leer.
 - [ ] **Schritt 2: Fehlschlag prüfen.** `vendor/bin/pest tests/Feature/NotFoundPageTest.php` → FAIL, das Mitglied sieht „Zum Login“.
-- [ ] **Schritt 3: Umsetzen.** Außerhalb aller Gruppen `Route::fallback(fn () => abort(404));`. Die Vorlagen bleiben unverändert.
+- [ ] **Schritt 3: Umsetzen.** Außerhalb aller Gruppen eine Fallback-Route mit `abort(404)` für GET, POST, PUT, PATCH und DELETE ohne CSRF-Prüfung. Ein reiner GET-Fallback machte bei der Umsetzung aus 404 per POST ein 405. Die Vorlagen bleiben unverändert.
 - [ ] **Schritt 4: Test zu den Exporten anpassen.** `assertStatus(405)` wird `assertNotFound()`. Die übrigen Prüfungen dort bleiben.
 - [ ] **Schritt 5: Tests grün.** `vendor/bin/pest tests/Feature/NotFoundPageTest.php tests/Feature/AdminSecurityTest.php` und `php artisan route:cache && php artisan route:clear` → PASS, kein Fehler.
 - [ ] **Schritt 6: Commit** „Fix: 404-Seite erkennt angemeldete Mitglieder“.
@@ -254,4 +254,4 @@ Am Code gelesen, den Google-Kalender am 30.12.2026 abgerufen. Die Fehler sind no
 **Treffen verwalten (#948), vor dem Release.**
 
 - [ ] CHATDRAX: Der Rhythmus muss „Alle X Wochen ab Startdatum“ sein, 2 Wochen ab 13.01.2026, 20 Uhr. Das entspricht der bisherigen Google-Serie, der nächste Termin ist dann der 12.01.2027. Steht dort noch „Nur als Hinweistext“ wie bei der Ersteinrichtung, kann die Website keine Termine berechnen.
-- [ ] AG Maddraxikon: Uhrzeit prüfen. Google nennt 19 Uhr, die Ersteinrichtung der Website 20 Uhr.
+- [ ] AG Maddraxikon: Uhrzeit prüfen. Google nennt 19 Uhr, die Ersteinrichtung der Website 20 Uhr. Prüfe auch den Rhythmus: Google nennt den 3. jedes Monats, die Ersteinrichtung den dritten Montag. Weichen die Tage ab, erscheinen beide Termine.
