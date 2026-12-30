@@ -1,8 +1,43 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from './test-support.js';
 import { expectDetailTiles, fixture, login, preparePage, ready, visitFogMap } from './utils/feature-lifecycle.js';
+import { expectReadableText, iconContrast } from './utils/readability.js';
 
 test.beforeEach(preparePage);
+
+test('map controls stay readable at every zoom level', async ({ page }) => {
+    test.setTimeout(150_000);
+    await page.setViewportSize({ width: 1440, height: 1000 });
+    await login(page);
+    const controls = page.locator('[data-map-controls]');
+    for (const zoom of [5, 12]) {
+        await visitFogMap(page, 38.59, -74.84, zoom);
+        // From 861 px on, the groups with the place types are unfolded as soon as places are in view.
+        if (zoom === 12) await expect(controls.getByText('Verlassene Städte')).toBeVisible();
+        await expectReadableText(page, '[data-map-controls]');
+    }
+
+    const contrasts = {};
+    await page.locator('#map').getByRole('button', { name: 'Hykton · Hydritenstadt' }).press('Enter');
+    const closePlace = page.locator('[data-place-close]');
+    contrasts.place = await iconContrast(closePlace.locator('img'));
+    await closePlace.hover();
+    contrasts.placeHover = await iconContrast(closePlace.locator('img'));
+    await closePlace.click();
+    // Opening a place folds the route filters.
+    await controls.getByRole('button', { name: 'Routenfilter' }).click();
+    for (const [name, panel] of [['Romanliste', '#journey-list'], ['Etappen', '#journey-list'], ['Alle Zyklen', '#journey-chooser']]) {
+        await controls.getByRole('button', { name }).click();
+        const close = page.locator(`${panel} header [data-journey-close]`);
+        contrasts[name] = await iconContrast(close.locator('img'));
+        await close.click();
+        await expect(close).toBeHidden();
+    }
+    await controls.getByRole('button', { name: 'Romanliste' }).click();
+    await page.locator('[data-journey-books] button').first().click();
+    contrasts.novel = await iconContrast(page.locator('[data-journey-card] [data-journey-close] img'));
+    expect(Object.entries(contrasts).filter(([, contrast]) => contrast < 3)).toEqual([]);
+});
 
 test('New Jersey unlocks its coastal places separately from New York', async ({ page }) => {
     test.setTimeout(150_000);

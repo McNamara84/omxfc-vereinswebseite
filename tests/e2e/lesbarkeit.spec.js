@@ -1,5 +1,6 @@
 import AxeBuilder from '@axe-core/playwright';
 import { login } from './utils/login.js';
+import { expectReadableText } from './utils/readability.js';
 import { test, expect } from './test-support.js';
 
 const wcagTags = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'];
@@ -17,18 +18,6 @@ const expectNoAxeViolations = async page => {
         .exclude('#nprogress [role="bar"]').analyze();
 
     expect(violations, violations.map(({ id, nodes }) => `${id}: ${nodes.map(node => node.target).join(', ')}`).join('\n')).toEqual([]);
-};
-
-// Decorative pseudo elements make axe rate text as "incomplete" instead of measuring it.
-const expectReadableText = async (page, selector) => {
-    const { violations, incomplete, passes } = await new AxeBuilder({ page })
-        .options({ checks: { 'color-contrast': { options: { ignorePseudo: true } } } })
-        .withRules(['color-contrast']).include(selector).analyze();
-    const unreadable = [...violations, ...incomplete].flatMap(({ nodes }) => nodes)
-        .map(({ html, any }) => `${html} ${JSON.stringify(any[0]?.data)}`);
-
-    expect(unreadable).toEqual([]);
-    expect(passes.flatMap(({ nodes }) => nodes)).not.toHaveLength(0);
 };
 
 test.describe('EARDRAX progress meters', () => {
