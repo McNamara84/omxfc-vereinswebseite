@@ -14,6 +14,13 @@ function openWorldMap(page) {
     // Avoid restarting the same navigation after the default eight seconds.
     return page.goto('/maddraxiversum', { timeout: 30_000 });
 }
+async function loadFogJourneys(page, action) {
+    const [journeysLoaded] = await Promise.all([
+        page.waitForResponse('**/karte/ittalya/reiserouten'),
+        action(),
+    ]);
+    expect(journeysLoaded.ok()).toBe(true);
+}
 async function zoomToMax(page) {
     const zoomIn = page.locator('#map .leaflet-control-zoom-in');
     await expect.poll(async () => {
@@ -1381,11 +1388,7 @@ test('journeys filter figures, transport and cycles and remove hidden novels imm
     test.setTimeout(120_000);
     await page.setViewportSize({ width: 1440, height: 900 });
     await login(page, fixture('without-nevada').email);
-    const [journeysLoaded] = await Promise.all([
-        page.waitForResponse('**/karte/ittalya/reiserouten'),
-        openWorldMap(page),
-    ]);
-    expect(journeysLoaded.ok()).toBe(true);
+    await loadFogJourneys(page, () => openWorldMap(page));
     const controls = page.locator('[data-map-controls]');
     const detail = page.locator('[data-journey-card]');
     const marker = number => page.locator(`[data-novel="${number}"]`);
@@ -1406,7 +1409,11 @@ test('journeys filter figures, transport and cycles and remove hidden novels imm
     const modes = controls.getByRole('checkbox', { name: 'Transportmittel anzeigen' });
     await expect(page.locator('.journey-badge').first()).toBeVisible();
     await modes.uncheck();
-    await expect(page.locator('.journey-badge, .leaflet-journeys-pane [stroke-dasharray]')).toHaveCount(0);
+    await expect(page.locator('.journey-badge')).toHaveCount(0);
+    // Die geschätzten Abschnitte von MX 8 und 9 bleiben auch ohne Transportmittel gestrichelt.
+    const patterns = page.locator('.leaflet-journeys-pane [stroke-dasharray]');
+    await expect.poll(() => patterns.evaluateAll(paths => paths.map(path => path.getAttribute('stroke-dasharray'))))
+        .toEqual(['7 5', '7 5']);
     await expect(marker(21)).toHaveCount(1);
     await controls.getByRole('button', { name: 'Alle Zyklen' }).click();
     const chooser = page.getByRole('dialog', { name: 'Zyklen' });
@@ -1440,16 +1447,16 @@ test('journeys filter figures, transport and cycles and remove hidden novels imm
     await ready(page, '[data-maddraxiversum-map]');
     await expect(journeys).not.toBeChecked();
     await expect(page.locator('.journey-marker')).toHaveCount(0);
-    await journeys.check();
+    await loadFogJourneys(page, () => journeys.check());
     await expect(modes).not.toBeChecked();
-    await expect(controls.getByRole('checkbox', { name: /Meeraka/ })).toBeChecked({ timeout: 15_000 });
+    await expect(controls.getByRole('checkbox', { name: /Meeraka/ })).toBeChecked();
 });
 
 test('Expedition and Kratersee switch independently and clear private route details when fog returns', async ({ page }) => {
     test.setTimeout(60_000);
     await page.setViewportSize({ width: 1440, height: 900 });
     await login(page);
-    await openWorldMap(page);
+    await loadFogJourneys(page, () => openWorldMap(page));
     const controls = page.locator('[data-map-controls]');
     const cycle = name => controls.getByRole('checkbox', { name });
     const openBook = async name => {
@@ -1457,7 +1464,10 @@ test('Expedition and Kratersee switch independently and clear private route deta
         await page.locator('#journey-list').getByRole('button', { name }).click();
     };
     const card = page.locator('[data-journey-card]');
-    await cycle(/Expedition/).check();
+    const expedition = cycle(/Expedition/);
+    await expect(expedition).not.toBeChecked();
+    await expedition.press('Space');
+    await expect(expedition).toBeChecked();
     await cycle(/Euree/).uncheck();
     await cycle('Kartennebel').uncheck();
     await page.locator('[data-novel="50"]').click({ trial: true });
@@ -1470,16 +1480,16 @@ test('Expedition and Kratersee switch independently and clear private route deta
     await openBook(/Der Preis des Überlebens/);
     await expect(page.locator('[data-novel="66"]')).toHaveAttribute('aria-pressed', 'true');
     await expect(card).toContainText('Der Preis des Überlebens');
-    await cycle(/Expedition/).uncheck();
+    await expedition.uncheck();
     await expect(page.locator('[data-novel="66"]')).toHaveCount(0);
-    await page.locator('.journey-estimate').click();
+    await page.getByRole('button', { name: 'MX 84 · Flucht durch die Taiga · geschätzt', exact: true }).click();
     await expect(card).toContainText('Flucht durch die Taiga');
     await expect(page.locator('[data-novel="84"]')).toHaveCount(0);
     await openBook(/Das Geheimnis der Kristalle/);
     await expect(page.locator('[data-novel="82"]')).toHaveAttribute('aria-pressed', 'true');
     await expect(card).toContainText('Transportqualle');
     await controls.getByRole('button', { name: 'Etappen' }).click();
-    await page.getByRole('button', { name: /Flucht durch die Taiga/ }).press('Enter');
+    await page.locator('#journey-list').getByRole('button', { name: /Flucht durch die Taiga/ }).press('Enter');
     await expect(card).toContainText('grobe Schätzung');
     await cycle('Kartennebel').check();
     await expect(card).toBeHidden();
