@@ -800,6 +800,10 @@ class MaddraxiversumController extends Controller
             $tile = $this->overlayBlock($tile, 'nordmeer', $level, $x, $y, $scale);
             // Am Übergang zur Nordsee die modellierten Inseln wie Doggarland erhalten.
             $tile = $this->overlayBlock($tile, 'alanta', $level, $x, $y, $scale);
+            if ($level === self::SEA_ZOOM && $level < $z && $tile !== null) {
+                // Die hochskalierte Tiefenkarte muss ihre korrigierten Blockränder behalten.
+                $tile = $this->overlayBlock($tile, 'uebergaenge', $level, $x, $y, $scale);
+            }
         }
         // Der New Yorker Kartenausschnitt reicht bis Perth Amboy. Die neuere
         // Küste von New Jersey spart das New Yorker Gebiet in der Bucht aus.
@@ -836,7 +840,11 @@ class MaddraxiversumController extends Controller
         $tile = $this->overlayBlock($tile, 'nevada', $z, $x, $y);
         $tile = $this->overlayBlock($tile, 'arizona', $z, $x, $y);
 
-        return $this->overlayBlock($tile, 'floydaa', $z, $x, $y) ?? abort(404);
+        $tile = $this->overlayBlock($tile, 'floydaa', $z, $x, $y) ?? abort(404);
+
+        // Nur vorhandenes Gelände angleichen. Der Nebel wird anschließend auf
+        // das fertige Bild angewendet, auch bei nur einseitiger Freischaltung.
+        return $this->overlayBlock($tile, 'uebergaenge', $z, $x, $y) ?? $tile;
     }
 
     private function overlayBlock(?GdImage $tile, string $region, int $level, int $x, int $y, int $scale = 1): ?GdImage

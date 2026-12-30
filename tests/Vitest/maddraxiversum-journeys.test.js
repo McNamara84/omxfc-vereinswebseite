@@ -115,7 +115,9 @@ it('renders individual novel markers, the transport key and clickable stages at 
     find('[data-journey-transport]').click();
     expect(find('#journey-legend').hidden).toBe(true);
     expect(find('.journey-badge')).toBeNull();
-    expect(find('path[stroke-dasharray]')).toBeNull();
+    // Die gestrichelte Kennzeichnung der Schätzungen bleibt unabhängig von der Legende.
+    const patterns = [...document.querySelectorAll('path[stroke-dasharray]')].map(path => path.getAttribute('stroke-dasharray'));
+    expect(new Set(patterns)).toEqual(new Set(['7 5']));
     find('[value="matt"]').click();
     expect(markers()).toContain(23);
     expect(markers()).not.toContain(22);
@@ -339,13 +341,24 @@ it('moves estimates clear of crossing paths without checking distant river segme
     expect(find('.journey-estimate').style.top).toBe(below);
 });
 
+it('shows a single estimate per novel without dropping the separate click targets', () => {
+    const legs = world.legs.filter(leg => leg.book === 39);
+    map.setView([37.5, -79.5], 8);
+    const draw = createJourneyLayer(map, '', vi.fn(), vi.fn(), controller.signal);
+    draw({ books: [], legs, figure: 'both', transport: true });
+    expect(document.querySelectorAll('.journey-hit')).toHaveLength(3);
+    expect(document.querySelectorAll('.journey-estimate')).toHaveLength(1);
+    expect(find('.journey-estimate').textContent).toContain('MX 39');
+});
+
 it('keeps MX 84 visibly estimated even with the transport legend disabled', async () => {
     localStorage.setItem('omxfc.maddraxiversum.journeys', '{"cycles":[4],"transport":false}');
     const fog = mount();
     fog(false);
     await tick();
-    expect(find('.journey-estimate').textContent).toContain('geschätzt');
-    find('.journey-estimate').click();
+    const note = find('.journey-estimate[aria-label^="MX 84 "]');
+    expect(note.textContent).toContain('geschätzt');
+    note.click();
     expect(find('[data-field="title"]').textContent).toBe('Flucht durch die Taiga');
     expect(find('[data-novel="84"]')).toBeNull();
     fog(true);
@@ -361,7 +374,7 @@ it('keeps the estimated Taiga route above its mobile report without zooming in',
     fog(false);
     await tick();
     const zoom = map.getZoom();
-    find('.journey-estimate').click();
+    find('.journey-estimate[aria-label^="MX 84 "]').click();
     const leg = world.legs.find(item => item.book === 84);
     const middle = map.unproject(journeyPosition(map, leg, zoom), zoom);
     expect(map.getZoom()).toBe(zoom);

@@ -57,6 +57,21 @@ Die [Migration der Ortssuche](../database/migrations/2026_12_27_150000_add_maddr
 
 Die Kartenebene `ittalya` verwendet die persönliche Auswahl, die Ebene `welt` die vollständige Karte. [Orte](maddraxiversum-orte.md), [Beschriftungen](plans/maddraxiversum-beschriftungen-2556.md) sowie [Romane und Routen](maddraxiversum-reiserouten.md) werden mit derselben Freigabe geprüft. Nur Admins des Mitglieder-Teams können zusätzlich die alten Wiki-Städte einblenden. Bei den Katalogen teilen sich nur identische Gebietskombinationen einen Cache-Eintrag. Für Zoom 0 bis 6 speichert der Server fertig maskierte PNG-Kacheln für eine Woche. Der Schlüssel berücksichtigt Zoom, Kachelkoordinaten, Inhalt der Quellkachel sowie die Freischaltungen, Nebelpolygone und Küstenmaske. Bei Änderungen des Zeichenverfahrens die Schlüsselversion in `MaddraxiversumController::tile` erhöhen. Der Server prüft die Berechtigung vor jedem Abruf. Der Browser erhält private Antworten mit `no-store`.
 
+## Geländeübergänge
+
+Auf Z0–6 enthalten die PNGs der Weltkarte die angeglichenen Ränder. Auf Z7–12 liegen die Korrekturen als transparente WebP-Blöcke unter `resources/maps/maddraxiversum/uebergaenge/{z}/{x}/{y}.webp`. Jeder Block deckt wie die Quelldaten 4 × 4 Kacheln ab. Er ergänzt vorhandenes Gelände und begründet keine eigene Freischaltung. Der Server legt den Kartennebel zuletzt auf. Bei offenen Meeresflächen übernimmt die hochskalierte Tiefenkarte die Korrekturen von Z9.
+
+Der [Generator](../tools/maps/build_terrain_transitions.py) gleicht die überlappenden Masken in Alaska, Yukon, den Nordwest-Territorien, Britisch-Kolumbien und Washington an. Transparente Ränder lassen sonst die ältere Schneedecke durchscheinen. Die kleineren Zoomstufen verwenden auch das Relief der jeweils feineren Stufe. Die [weltweite Kantenprüfung](../tools/maps/terrain_edges.py) vergleicht benachbarte Blöcke in Abschnitten von 128 Pixeln mit dem Farbverlauf beiderseits der Grenze. Sie bearbeitet nur anhaltende Sprünge auf ausreichend deckenden Flächen.
+
+Zur Neuberechnung Python ab 3.10 mit NumPy, SciPy ab 1.11 und Pillow mit WebP-Unterstützung verwenden. Der Eingabeordner enthält die ursprünglichen PNG-Verzeichnisse `0` bis `6` vor dem Angleich. Für diesen Stand liegen sie unter `resources/maps/maddraxiversum` in Git-Revision `9a1d2315a`. Die regionalen Detailblöcke stammen aus dem aktuellen Projekt. Bereits angeglichene PNGs würden die Randkorrektur doppelt erhalten.
+
+```sh
+python tools/maps/build_terrain_transitions.py .tmp/terrain-neu --overview .tmp/welt-original
+php artisan test tests/Feature/MaddraxiversumTilesTest.php
+```
+
+Der Generator schreibt in einen neuen Ordner. Vor dem Test die geänderten PNGs an denselben relativen Pfaden übernehmen und den Bestand unter `uebergaenge` mit der neu erstellten Ausgabe abgleichen. Beim Hinzufügen einer Region die Zeichenreihenfolge in `terrain_edges.py` und `MaddraxiversumController::detailTile` synchron halten. Für die Sichtprüfung bieten sich der Porcupine bei 67,56° N und 141° W sowie die Übergänge an 60° N und 49° N an. Jeweils mit beiden Freischaltungen, einer Freischaltung und ohne Nebel prüfen.
+
 ## Küstenmaske für das Kartenjahr 2556
 
 Der [Kartennebel](../app/Support/MaddraxiversumFog.php) zeichnet zuerst die bisherigen Meerespolygone, spart anschließend die Landflächen aus und fügt zuletzt Ittalya und gekaufte Länder hinzu. Die [privaten Kartendaten](../resources/maps/maddraxiversum/fog/) gehören zum Deployment. PHP mit GD und zlib reicht für die Maskierung. Das große Rasterarchiv wird nur zum Neuerzeugen benötigt.

@@ -105,6 +105,6 @@ test('Canaral book locations require both Floydaa and the corresponding journey 
     $books = array_column($response->json('books'), null, 'number');
     expect($books)->toHaveKeys([36, 43, 50]);
     foreach ([36, 43, 50] as $number) {
-        expect($books[$number]['body'].$books[$number]['sub'])->not->toContain('Waashton');
+        expect($books[$number]['body'].$books[$number]['sub'])->not->toContain('Waashton', 'Takeos Enklave');
     }
 });

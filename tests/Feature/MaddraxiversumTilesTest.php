@@ -530,6 +530,77 @@ test('a shared Alpine tile preserves both regions and blends the transparent bor
         ->and($edge)->not->toBe(imagecolorat($ittalya, 512 + 244, 768 + 128) & 0xFFFFFF);
 });
 
+test('northern ice and tundra stay opaque across regional seams in overview and detail tiles', function (): void {
+    $this->actingAs($this->unlockedMapMember(['alaska', 'yukon', 'nordwest-territorien', 'britisch-kolumbien', 'washington']));
+
+    // An der Grenze bei MX 68 schien früher die weiße Eiskarte durch.
+    foreach ([[67.56, -141, true], [67, -135.2, false], [60, -130, false], [49, -119, false]] as [$lat, $lon, $vertical]) {
+        foreach (range(6, 12) as $z) {
+            $size = 256 << $z;
+            $x = (int) round(($lon + 180) / 360 * $size);
+            $y = (int) round((1 - asinh(tan(deg2rad($lat))) / M_PI) / 2 * $size);
+            $path = $z.'/'.intdiv($x, 256).'/'.intdiv($y, 256);
+            $tile = imagecreatefromstring($this->get("/maddraxiversum/karte/ittalya/{$path}")->assertOk()->streamedContent());
+            $u = $x % 256;
+            $v = $y % 256;
+            $delta = 0;
+            for ($i = 0; $i < 256; $i++) {
+                $a = $vertical ? imagecolorat($tile, $u - 1, $i) : imagecolorat($tile, $i, $v - 1);
+                $b = $vertical ? imagecolorat($tile, $u, $i) : imagecolorat($tile, $i, $v);
+                $this->assertSame(0, ($a | $b) >> 24, $path);
+                $this->assertGreaterThan(0, min($a, $b), $path);
+                foreach ([0, 8, 16] as $shift) {
+                    $delta += abs((($a >> $shift) & 255) - (($b >> $shift) & 255));
+                }
+            }
+            $this->assertLessThan(20, $delta / (256 * 3), $path);
+            if ($vertical) {
+                $this->assertLessThan(175, imagecolorat($tile, $u, $v) & 255, $path);
+            }
+        }
+    }
+});
+
+test('the terrain correction never reveals the unpaid side of the Porcupine', function (): void {
+    $this->actingAs($this->unlockedMapMember(['alaska']));
+    $tile = imagecreatefromstring($this->get('/maddraxiversum/karte/ittalya/8/27/62')->assertOk()->streamedContent());
+    expect(imagecolorat($tile, 164, 23))->toBeGreaterThan(0)
+        ->and(imagecolorat($tile, 212, 23))->toBe(0);
+});
+
+test('the world layer matches the colours of adjacent blocks at both horizontal and vertical seams', function (): void {
+    $admin = $this->actingMember('Admin');
+    $this->purchaseMaddraxiversumReward($admin);
+    $this->actingAs($admin);
+    $get = fn (int $z, int $x, int $y) => imagecreatefromstring(
+        $this->get("/maddraxiversum/karte/welt/{$z}/{$x}/{$y}")->assertOk()->streamedContent()
+    );
+
+    foreach ([
+        [8, 208, 193, true, 128],   // Südpolarmeer
+        [9, 128, 235, true, 128],   // Meerenge von Paan’ma
+        [10, 544, 368, false, 0],   // Ittalya
+        [11, 560, 844, true, 128],  // Floydaa
+        [12, 716, 868, false, 0],   // Arktis
+        [12, 0, 965, true, 0],      // Tschukotka über die Datumsgrenze
+        [12, 3310, 3104, false, 0], // Südpolarmeer, ausschließlich aus Z9 hochskaliert
+    ] as [$z, $x, $y, $vertical, $start]) {
+        $west = $x === 0 ? (1 << $z) - 1 : $x - 1;
+        $a = $get($z, $vertical ? $west : $x, $vertical ? $y : $y - 1);
+        $b = $get($z, $x, $y);
+        $delta = 0;
+        for ($i = $start; $i < $start + 128; $i++) {
+            $left = $vertical ? imagecolorat($a, 255, $i) : imagecolorat($a, $i, 255);
+            $right = $vertical ? imagecolorat($b, 0, $i) : imagecolorat($b, $i, 0);
+            $this->assertGreaterThan(0, min($left, $right), "{$z}/{$x}/{$y}");
+            foreach ([0, 8, 16] as $shift) {
+                $delta += abs((($left >> $shift) & 255) - (($right >> $shift) & 255));
+            }
+        }
+        $this->assertLessThan(10, $delta / (128 * 3), "{$z}/{$x}/{$y}");
+    }
+});
+
 test('the ridges between Sylvaania and Maryland continue across the state line at every detail zoom', function (): void {
     $this->actingAs($this->unlockedMapMember(['sylvaania', 'maryland']));
 

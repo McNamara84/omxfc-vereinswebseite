@@ -19,7 +19,7 @@ Die 19 Ortsblätter öffnen den [Atlas](../resources/maps/maddraxiversum/virgini
 
 Das [Nebelreich](https://de.maddraxikon.com/index.php?title=Nebelreich&oldid=124958) liegt am Wiki-Punkt von Armystan bei 36,63115° N und 80,732017° W. Insel, Talkessel und die Lage der Garnison von [Fort Clark](https://de.maddraxikon.com/index.php?title=Fort_Clark&oldid=124960) sind angenähert. Der Schnitt zeigt den Zugang durch die Bohlentür und die Luke im Computersaal über der Grotte. Die technischen Räume und der Schacht sind schematisch dargestellt.
 
-Der Romanort von MX 39 erfordert Virginia und [Zyklus 2](maddraxiversum-reiserouten.md). Das Floß folgt einem geschätzten Abschnitt des Roanoke ab District Visa. Der Fluss bleibt in seinem heutigen Tal. Der Weg vom Fluss ins Sumpfgebiet ist nicht genauer bekannt und bleibt als Lücke sichtbar.
+Der Romanort von MX 39 erfordert Virginia und [Zyklus 2](maddraxiversum-reiserouten.md). Das Floß folgt dem Roanoke ab District Visa. Der Fluss bleibt in seinem heutigen Tal. Zwischen dem geschätzten Ausstieg am Grasufer und Armystan zeigt die Karte einen eigenen, am Relief orientierten Fußweg. Er endet genau am Romanmarker, an dem auch die Reise durch die Appalachen in MX 40 beginnt.
 
 | Schauplatz | Angenäherte Position | Grundlage |
 | --- | --- | --- |

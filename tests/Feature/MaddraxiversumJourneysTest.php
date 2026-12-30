@@ -42,6 +42,53 @@ test('journeys cover four cycles without inventing journeys for side stories', f
     }
 });
 
+test('each traveller has a connected network within each cycle without a ground leg for the orbital flight', function (): void {
+    $legs = File::json(resource_path('maps/maddraxiversum/journeys.json'))['legs'];
+
+    // Zuerst verlassen sie die Enklave Richtung Canaral. Nach dem Raumflug
+    // schließt die Rückreise aus Texx wieder an derselben Enklave an.
+    $flight = collect($legs)->sole('book', 50);
+    $return = collect($legs)->sole('book', 53);
+    expect(array_column($legs, 'book'))->not->toContain(51)
+        ->and($flight['path'][0])->toBe(array_last($return['path']))
+        ->and(array_last($flight['path']))->not->toBe($return['path'][0]);
+
+    foreach (['matt', 'aruula'] as $figure) {
+        foreach (range(1, 4) as $cycle) {
+            $tracks = [];
+            foreach ($legs as $index => $leg) {
+                if ($leg['cycle'] !== $cycle || ! in_array($leg['who'], [$figure, 'both'], true)) {
+                    continue;
+                }
+
+                // Abstecher können in der Mitte einer bereits gezeichneten Etappe ansetzen.
+                $points = array_fill_keys(array_map(static fn (array $p) => implode(',', $p), $leg['path']), true);
+                foreach ($tracks as $key => $track) {
+                    if (array_intersect_key($points, $track)) {
+                        $points += $track;
+                        unset($tracks[$key]);
+                    }
+                }
+                $tracks[$index] = $points;
+            }
+            $titles = array_column(array_intersect_key($legs, $tracks), 'title');
+            $this->assertCount(1, $tracks, $figure.' / '.$cycle.' / '.implode(', ', $titles));
+        }
+    }
+});
+
+test('successive cycles share their transfer points for both travellers', function (): void {
+    $legs = collect(File::json(resource_path('maps/maddraxiversum/journeys.json'))['legs']);
+    foreach (['matt', 'aruula'] as $figure) {
+        $journey = $legs->whereIn('who', [$figure, 'both']);
+        foreach (range(1, 3) as $cycle) {
+            $end = $journey->where('cycle', $cycle)->last();
+            $start = $journey->firstWhere('cycle', $cycle + 1);
+            expect(array_last($end['path']))->toBe($start['path'][0]);
+        }
+    }
+});
+
 test('the Kratersee route follows the two coastal estimates and links the caves to the railway', function (): void {
     $admin = $this->actingMember('Admin');
     $this->purchaseMaddraxiversumReward($admin);
@@ -50,7 +97,7 @@ test('the Kratersee route follows the two coastal estimates and links the caves 
     $books = array_column($world->json('books'), null, 'number');
     $legs = collect($world->json('legs'))->whereIn('cycle', [3, 4]);
     $taiga = $legs->sole('book', 84);
-    expect($legs)->toHaveCount(60)
+    expect($legs)->toHaveCount(64)
         ->and($books[51]['point'])->toBeNull()
         ->and($books[75]['point'])->toBe([63.3, 132.7])
         ->and($books[79]['point'])->toBe([62, 129.7])
