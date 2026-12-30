@@ -1982,7 +1982,7 @@ php artisan images:create-variants
 
 Das Deployment führt ihn nach dem Ende des Wartungsmodus aus. Bis eine Fassung
 existiert, zeigen die Seiten das Original. Schlägt ein Bild fehl, nennt das
-Protokoll Art, ID und Pfad, und das Deployment läuft weiter.
+Protokoll Art, ID, Pfad und Ursache, und das Deployment läuft weiter.
 
 `deploy/nginx/laravel.conf` liefert die Fassungen mit einem Jahr Browser-Cache
 aus. Das Deployment ersetzt diese Datei nicht: Nach Änderungen muss sie in
