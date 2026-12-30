@@ -83,6 +83,10 @@ Der eingezeichnete Seeweg ist eine Annäherung an die Küsten der Karte von 2556
 
 Mit aktivem Kartennebel bleibt der Seeweg zwischen den Häfen sichtbar. Der Etappenbericht nennt die Zwischenhalte erst, wenn New York und New Jersey beide freigeschaltet sind.
 
+## MX 39 und 40 bei Armystan
+
+Auf die Fahrt mit Wagen und Kanu folgt am Anleger von District Visa der Wechsel auf das Floß. Der [Reiseplan](plans/reiserouten/2-Meeraka.md) nennt eine lange Fahrt flussabwärts. Der heutige Roanoke führt jedoch von [Armystan](maddraxiversum-virginia.md) weg. Die Karte zeigt deshalb nur den kurzen Flussabschnitt bei District Visa. Der Ausstieg, der anschließende Fußweg zum Sumpf und der Ritt zum Steinbruch sind Schätzungen anhand des Geländes. Das Romanzeichen von MX 39 steht am gemeinsamen End- und Startpunkt in Armystan.
+
 ## MX 42 im Panhandle
 
 Die [Stationen in Texx](maddraxiversum-texx.md) verbinden Fort Woodsboro, das Nachtlager im Waldhain, die Siedlung der Biisonjäger und das Medical Science Center. Der [Ritt durch Arkansas](maddraxiversum-arkansas.md#der-ritt-in-mx-42) führt von Memvess zunächst auf der alten Interstate 40 nach Westen und dann in die Prärie südlich der Straße. Die Lage der drei Prärieorte folgt den Richtungen im Roman. Die Verbindungslinien sind geschätzt. Die Weiterreise in MX 44 und der Besuch in MX 53 verwenden denselben Standort in Amarillo.
@@ -119,10 +123,11 @@ Mit [Alaska](maddraxiversum-alaska.md) und dem dritten Zyklus erscheinen die Rom
 
 [Tschukotka](maddraxiversum-tschukotka.md) zeigt mit Zyklus 3 die Landung am Steinstrand, den rund 180 km langen Marsch, die geschätzte Erkundung und die Flucht mit der Planierraupe. Der Marker von MX 72 liegt auf der Arena. An den Koppeln beginnt der Yakk-Ritt aus MX 73. Mit Nebel endet die Linie an der Westgrenze. Die Furt und der Romanmarker an den Sireenen-Felsen bleiben außerhalb der Freigabe.
 
-Grundlage für die 50 Romane und 52 Etappen sind die korrigierten Pläne `docs/plans/reiserouten/3-Expedition.md` und `docs/plans/reiserouten/4-Kratersee.md`. Der [Figma-Entwurf](https://www.figma.com/design/6Tau95fWdKDKxEzYjIWRUk/Maddraxiversum?node-id=271-230) und das [Prüfblatt](https://www.figma.com/design/6Tau95fWdKDKxEzYjIWRUk/Maddraxiversum?node-id=272-205) zeigen die Umsetzung am Kratersee.
+Grundlage für die 50 Romane und 64 Etappen sind die korrigierten Pläne `docs/plans/reiserouten/3-Expedition.md` und `docs/plans/reiserouten/4-Kratersee.md`. Der [Figma-Entwurf](https://www.figma.com/design/6Tau95fWdKDKxEzYjIWRUk/Maddraxiversum?node-id=271-230) und das [Prüfblatt](https://www.figma.com/design/6Tau95fWdKDKxEzYjIWRUk/Maddraxiversum?node-id=272-205) zeigen die Umsetzung am Kratersee.
 
 Beim Wechsel zu Expedition oder Kratersee passt die Karte den Ausschnitt automatisch an die sichtbaren Routen an. Ohne Nebel zeigt sie bei gemeinsamer Auswahl den Weg beider Zyklen über die Datumsgrenze. Einzelne Schauplätze und Reiseabschnitte lassen sich über „Romanliste“ und „Etappen“ aufrufen.
 
+- **MX 49 und 50** teilen sich den Abflugpunkt in Takeos Enklave. Am Ende des [zweiten Reiseplans](plans/reiserouten/2-Meeraka.md) fliegen die beiden zunächst Richtung Waashton und bei Sonnenaufgang nach Südosten. Der [dritte Plan](plans/reiserouten/3-Expedition.md) nennt Waashton als Ausgangspunkt. Die Berichte über [Matt](https://de.maddraxikon.com/index.php?title=Matthew_Drax) und [Aruula](https://de.maddraxikon.com/index.php?title=Aruula) bestätigen Canaral als Ziel. Die Karte schätzt den Kurswechsel auf dem Weg dorthin. Ein Aufenthalt in Waashton bleibt offen.
 - **MX 51** bleibt im Orbit. Der Bericht in der Romanliste zeigt den Flug Canaral → ISS → Amarillo. Es gibt keine Verbindungslinie auf der Erde.
 - **MX 66 und 67** führen in die [Nordwest-Territorien](maddraxiversum-nordwest-territorien.md). Matt und Aruula haben getrennte Fluglinien und treffen vor dem Uferlager aufeinander. Auf den Flug über Fort Good Hope folgen zwei Fußwege, erst ins Dorf der Inuit und dann nach Fort McPherson. Hier beginnt die Panzerfahrt von MX 68.
 - **MX 95** zeigt die Wege von Matt und Aruula in der gemeinsamen Ansicht leicht versetzt. Die Endpunkte bleiben erhalten. Bei der Auswahl einer einzelnen Figur entfällt der Versatz.
@@ -163,6 +168,14 @@ Treffen mehrere Etappen auf derselben Stelle zusammen, öffnet sich die Auswahl 
 | Flug | Lange Striche | `air` |
 
 Bei unbekannten oder wechselnden Transportmitteln ohne belegbaren Wechselpunkt bleibt die Linie dezent und durchgehend (`mixed`). Für unterschiedliche Fortbewegung auf demselben Weg kann `modes` die Einzeldarstellung festlegen. So geht Matt auf dem Weg nach Bryssels zu Fuß, während Aruula auf einem Frekkeuscher liegt.
+
+## Anschlüsse prüfen
+
+Eine neue Etappe beginnt am selben Koordinatenpaar, an dem die vorherige endet. Für Abstecher kann der gemeinsame Punkt auch mitten auf dem Weg liegen. Die Prüfung in `MaddraxiversumJourneysTest` vergleicht die Wege von Matt und Aruula einzeln, einschließlich der gemeinsamen Etappen und der Übergänge zwischen Zyklen. Geprüft wird der vollständige Katalog vor dem Zuschnitt durch den Kartennebel.
+
+Geschätzte Anschlüsse verbinden den Steg und das Westufer bei Züri, die Königsinsel und die Ausfahrt durch die Schären, die Wege in Waashton, die Pfahlbauten in Sub’Sisco, die Stege in Pootland und die Kristallfestung mit dem Ufer am Kratersee. Bei MX 68 erhält Aruula einen eigenen Weg vom Floß zur Gruppe am Ufer. Matts Rettung bleibt eine eigene Etappe.
+
+Pro Roman erscheint höchstens ein anklickbarer Hinweis „geschätzt“. Die Karte sucht zuerst an der längsten Etappe nach Platz. Weitere Abschnitte bleiben über ihre Linien und die Etappenliste erreichbar. Die gestrichelte Kennzeichnung der Schätzungen bleibt beim Ausblenden der Transportmittel erhalten.
 
 ## Daten ergänzen
 

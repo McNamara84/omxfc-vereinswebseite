@@ -102,7 +102,7 @@ test('the Virginia atlas serves private plans at all six levels and a separate A
     expect($ids)->toHaveCount(29)->toEqualCanonicalizing(array_keys($data['sites']));
 });
 
-test('MX 39 requires Virginia and cycle two and stops the estimated raft track at the river', function (): void {
+test('MX 39 joins the raft to the walk to Armystan and the next ride without extending the river', function (): void {
     $url = route('maddraxiversum.journeys', 'ittalya');
     foreach ([[[], [2]], [['virginia'], []]] as [$countries, $cycles]) {
         $books = $this->actingAs($this->unlockedMapMember($countries, $cycles))->getJson($url)->assertOk()->json('books');
@@ -110,8 +110,18 @@ test('MX 39 requires Virginia and cycle two and stops the estimated raft track a
     }
     $response = $this->actingAs($this->unlockedMapMember(['virginia'], [2]))->getJson($url)->assertOk();
     $book = collect($response->json('books'))->firstWhere('number', 39);
-    $raft = collect($response->json('legs'))->firstWhere('title', 'Floß auf dem Roanoke');
+    $legs = collect($response->json('legs'));
+    $raft = $legs->sole('title', 'Floß auf dem Roanoke');
+    $walk = $legs->sole('title', 'Zu Fuß ins Nebelreich');
     expect($book['point'])->toBe([36.63115, -80.732017])
         ->and($raft['estimated'])->toBeTrue()
-        ->and($raft['path'])->toHaveCount(28)->not->toContain($book['point']);
+        ->and($raft['path'])->toHaveCount(28)->not->toContain($book['point'])
+        ->and($walk)->toMatchArray(['book' => 39, 'who' => 'both', 'mode' => 'foot', 'estimated' => true])
+        ->and($walk['path'][0])->toBe(array_last($raft['path']))
+        ->and(count($walk['path']))->toBeGreaterThan(10)
+        ->and(array_last($walk['path']))->toBe($book['point']);
+
+    $data = collect(File::json(resource_path('maps/maddraxiversum/journeys.json'))['legs']);
+    expect(array_last($data->sole('title', 'Wagen und Kanu')['path']))->toBe($raft['path'][0])
+        ->and($data->sole('title', 'Durch die Appalachen')['path'][0])->toBe($book['point']);
 });

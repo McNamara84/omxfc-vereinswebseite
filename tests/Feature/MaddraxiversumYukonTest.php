@@ -160,9 +160,10 @@ test('MX 65 follows the Stewart to Mayo and MX 68 separates the raft from its pu
     }
     $route = $legs->where('book', 68);
     $tank = $route->sole('who', 'both');
-    $raft = $route->sole('who', 'aruula');
+    $raft = $route->sole('mode', 'sea');
+    $return = $route->sole('title', 'Zurück zur Gruppe am Porcupine');
     $bank = $route->sole('title', 'Verfolgung am Ufer');
-    $rescue = $route->sole('mode', 'mixed');
+    $rescue = $route->sole('title', 'Am Rettungsseil');
     expect($tank['path'][0])->toBe($books[67])
         ->and(array_last($tank['path']))->toBe($books[68])
         ->and($raft['path'][0])->toBe($books[68])
@@ -172,6 +173,9 @@ test('MX 65 follows the Stewart to Mayo and MX 68 separates the raft from its pu
         ->and($bank['path'])->toContain([67.463872, -140.463896])
         ->and(array_last($bank['path']))->toBe($rescue['path'][0])
         ->and(array_last($raft['path']))->toBe($rescue['path'][1])
+        ->and($return['who'])->toBe('aruula')
+        ->and($return['path'][0])->toBe(array_last($raft['path']))
+        ->and(array_last($return['path']))->toBe(array_last($rescue['path']))
         ->and($rescue['path'])->toContain([67.416092, -140.93502])
         ->and(array_last($rescue['path']))->toBe($legs->where('book', 69)->sole('mode', 'land')['path'][0]);
 
@@ -185,5 +189,5 @@ test('MX 65 follows the Stewart to Mayo and MX 68 separates the raft from its pu
     /** @var list<array{book?: int, via?: string}> $visibleLegs */
     $visibleLegs = $json->json('legs');
     expect(collect($visibleBooks)->whereBetween('number', [65, 69])->pluck('number')->all())->toBe([65, 68])
-        ->and(collect($visibleLegs)->where('book', 68)->pluck('via')->all())->toBe(['Floß', 'Nixon-Panzer', 'Seil und Strömung']);
+        ->and(collect($visibleLegs)->where('book', 68)->pluck('via')->all())->toBe(['Floß', 'Nixon-Panzer', 'Seil und Strömung', 'Weg am Ufer']);
 });

@@ -322,12 +322,18 @@ export function createJourneyLayer(map, icons, select, chooseStages, signal) {
                 && points.some((end, i) => i && L.LineUtil.clipSegment(points[i - 1], end, area)))
                 && reserve(point, width, height);
         };
+        // Mehrere geschätzte Etappen desselben Romans teilen sich den Hinweis.
+        // Die längste sichtbare Strecke bekommt Vorrang. Alle Wege bleiben anwählbar.
+        const estimates = new Set();
+        badges.sort((a, b) => (b.leg.estimated ? b.route.length : 0) - (a.leg.estimated ? a.route.length : 0));
         for (const { route, leg, mode } of badges) {
             if (leg.estimated) {
+                if (estimates.has(leg.book)) continue;
                 const p = [0.5, 0.35, 0.65, 0.2, 0.8].flatMap(t =>
                     [-32, 32, -52, 52].map(y => route.at(t * route.length).add([0, y])))
                     .find(point => fitsBesideRoute(point, 147, 34));
                 if (p) {
+                    estimates.add(leg.book);
                     const note = buttonAt(p, leg.tag + ' · ' + leg.title + ' · geschätzt', () => select(leg));
                     note.classList.add('journey-estimate');
                     const tag = document.createElement('span');
