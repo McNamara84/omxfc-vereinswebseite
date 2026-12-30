@@ -97,7 +97,7 @@ test('purchase unlocks immediately and does not allow a second charge', function
 });
 test('general rewards purchase also unlocks the search', function (): void {
     $user = $this->actingMemberWithPoints(100);
-    Livewire::test(BelohnungenIndex::class)->call('purchase', Reward::where('slug', 'bildersuche')->value('id'));
+    Livewire::test(BelohnungenIndex::class)->call('purchase', Reward::where('slug', 'bildersuche')->value('id'), 100);
     expect(app(BildersucheAccessService::class)->hasAccess($user))->toBeTrue();
     Livewire::test(BelohnungenIndex::class)->assertSee('Zur Bildersuche');
 });
@@ -106,7 +106,7 @@ test('ag members cannot be charged through either purchase path', function (): v
     $this->joinAg($user);
     $reward = Reward::where('slug', 'bildersuche')->firstOrFail();
     Livewire::test(Bildersuche::class)->call('purchase')->assertHasErrors('reward');
-    Livewire::test(BelohnungenIndex::class)->assertSee('Zugang durch AG-Mitgliedschaft')->call('purchase', $reward->id);
+    Livewire::test(BelohnungenIndex::class)->assertSee('Zugang durch AG-Mitgliedschaft')->call('purchase', $reward->id, $reward->cost_baxx);
     expect(app(RewardService::class)->getAvailableBaxx($user))->toBe(200);
     $this->assertDatabaseCount('reward_purchases', 0);
 });
@@ -131,7 +131,7 @@ test('same name and personal teams do not grant free access', function (bool $pe
     Livewire::test(Bildersuche::class)->assertSee('100 Baxx')->call('performSearch')->assertForbidden();
     Livewire::test(BelohnungenIndex::class)->assertDontSee('Zugang durch AG-Mitgliedschaft')->assertDontSee('Zur Bildersuche');
     if ($purchasePath === 'rewards') {
-        Livewire::test(BelohnungenIndex::class)->call('purchase', Reward::where('slug', 'bildersuche')->value('id'))->assertSee('Zur Bildersuche')->assertDontSee('Zugang durch AG-Mitgliedschaft');
+        Livewire::test(BelohnungenIndex::class)->call('purchase', Reward::where('slug', 'bildersuche')->value('id'), 100)->assertSee('Zur Bildersuche')->assertDontSee('Zugang durch AG-Mitgliedschaft');
     } else {
         Livewire::test(Bildersuche::class)->call('purchase')->assertHasNoErrors()->assertSee('bildersuche-query', false);
     }
@@ -272,7 +272,7 @@ test('menu is available for eligible members and feature switch is respected', f
     config(['bildersuche.enabled' => false]);
     expect(json_encode($builder->build($user)))->not->toContain('bildersuche');
     $this->get(route('bildersuche.index'))->assertNotFound();
-    Livewire::test(BelohnungenIndex::class)->call('purchase', Reward::where('slug', 'bildersuche')->value('id'));
+    Livewire::test(BelohnungenIndex::class)->call('purchase', Reward::where('slug', 'bildersuche')->value('id'), 100);
     $this->assertDatabaseCount('reward_purchases', 0);
 });
 test('reward migration reapplication restores availability and keeps customizations and purchases', function (): void {

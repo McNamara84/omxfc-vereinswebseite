@@ -63,7 +63,7 @@
                             </div>
                             <div><strong class="mx-value">{{ $dashboard['user_rank'] ?? '–' }}</strong>Rang im Verein</div>
                         </div>
-                        <a class="mx-row-link" href="{{ route('rewards.index') }}#bilanz" wire:navigate>Zur Bilanz</a>
+                        <a class="mx-row-link" href="{{ route('rewards.index', ['konto' => 1]) }}" wire:navigate>Zur Bilanz</a>
                         <a class="mx-row-link" href="{{ route('rewards.index') }}" wire:navigate>Belohnungen ansehen</a>
                     </section>
                     <livewire:maddraxikon-streak-panel />

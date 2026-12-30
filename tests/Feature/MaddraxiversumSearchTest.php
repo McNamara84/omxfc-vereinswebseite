@@ -52,9 +52,9 @@ test('the search costs 50 baxx, needs the base and is charged once across the ma
 test('the rewards page sells the search next to the countries and cycles', function (): void {
     $member = $this->actingMember('Ehrenmitglied', 60);
     $search = Reward::where('slug', 'maddraxiversum-ortssuche')->sole();
-    $this->actingAs($member)->get('/belohnungen')->assertOk()
+    $this->actingAs($member)->get('/belohnungen?bereich=maddraxiversum')->assertOk()
         ->assertSeeInOrder(['Maddraxiversum · Länder, Reiserouten und Suche', 'Reiserouten · Kratersee', 'Ortssuche', '50 Baxx']);
-    Livewire::test(BelohnungenIndex::class)->call('purchase', $search->id, 50)->assertSee('Freigeschaltet');
+    Livewire::test(BelohnungenIndex::class)->set('area', 'maddraxiversum')->call('purchase', $search->id, 50)->assertSee('Freigeschaltet');
     expect(RewardPurchase::where('user_id', $member->id)->sole()->reward_id)->toBe($search->id)
         ->and(app(RewardService::class)->getAvailableBaxx($member))->toBe(10);
 });

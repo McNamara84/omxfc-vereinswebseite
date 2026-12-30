@@ -3,21 +3,25 @@
 namespace App\Livewire;
 
 use App\Enums\BaxxPurchaseStatus;
+use App\Enums\FanfictionStatus;
 use App\Enums\Role;
 use App\Models\BaxxPurchase;
 use App\Models\BaxxShopSetting;
 use App\Models\Reward;
 use App\Models\Team;
 use App\Services\BildersucheAccessService;
+use App\Services\FanfictionAccessService;
 use App\Services\MaddraxiversumAccess;
 use App\Services\ReviewBaxxService;
 use App\Services\RewardService;
 use App\Services\Timeline\TimelineAccess;
+use App\Support\RewardCatalogue;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Validation\ValidationException;
 use Livewire\Attributes\Computed;
+use Livewire\Attributes\Locked;
 use Livewire\Attributes\Url;
 use Livewire\Component;
 
@@ -29,7 +33,23 @@ class BelohnungenIndex extends Component
     #[Url(except: 'alle')]
     public string $categoryFilter = 'alle';
 
+    #[Url(as: 'suche', except: '')]
+    public string $search = '';
+
+    #[Url(as: 'bereich', except: 'katalog')]
+    public string $area = 'katalog';
+
+    #[Url(as: 'konto', except: false)]
     public bool $showHistory = false;
+
+    #[Locked]
+    public ?int $reviewId = null;
+
+    #[Locked]
+    public ?int $paid = null;
+
+    #[Locked]
+    public ?string $purchaseError = null;
 
     /** @return Collection<int, array{at: mixed, label: string, amount: int}> */
     #[Computed]
@@ -114,7 +134,7 @@ class BelohnungenIndex extends Component
     }
 
     #[Computed]
-    public function rewards(): array
+    public function offers(): Collection
     {
         $user = Auth::user();
         $rewardService = app(RewardService::class);
@@ -122,17 +142,20 @@ class BelohnungenIndex extends Component
         $map = new MaddraxiversumAccess($user, $unlockedRewardSlugs);
         $walletAvailableBaxx = $this->hasAvailableWallet ? $this->availableBaxx : null;
 
-        $query = $this->visibleRewardsQuery()->orderBy('sort_order')->orderBy('cost_baxx');
+        $membersTeamId = Team::membersTeam()?->id;
+        $rewards = $this->visibleRewardsQuery()
+            ->with(['download:id,title,slug,is_active', 'fanfiction:id,team_id,user_id,reward_id,status', 'threeDModel:id,reward_id'])
+            ->orderBy('sort_order')->orderBy('cost_baxx')->orderBy('id')->get()
+            ->filter(fn (Reward $reward) => (! $reward->download || $reward->download->is_active)
+                && (! $reward->fanfiction || ($reward->fanfiction->team_id === $membersTeamId && $reward->fanfiction->status === FanfictionStatus::Published)));
 
-        if ($this->categoryFilter !== 'alle') {
-            $query->byCategory($this->categoryFilter);
-        }
-
-        $rewards = $query->get()->map(function (Reward $reward) use ($unlockedRewardSlugs, $walletAvailableBaxx, $user, $map) {
+        return $rewards->keyBy('id')->map(function (Reward $reward) use ($unlockedRewardSlugs, $walletAvailableBaxx, $user, $map) {
             $mapOrder = array_search($reward->slug, MaddraxiversumAccess::slugs(), true);
             $honorary = ($mapOrder === 0 || $reward->slug === 'zeitleiste') && $map->honorary;
             $agAccess = in_array($reward->slug, ['bildersuche', 'zeitleiste'], true) && app(BildersucheAccessService::class)->isAgMember($user);
-            $purchased = $agAccess || $honorary || in_array($reward->slug, $unlockedRewardSlugs, true);
+            $ownStory = $reward->fanfiction && app(FanfictionAccessService::class)->isOwnContribution($user, $reward->fanfiction);
+            $purchased = $agAccess || $honorary || $ownStory || in_array($reward->slug, $unlockedRewardSlugs, true);
+            $requiresMap = $mapOrder !== false && $mapOrder > 0 && ! $map->hasAccess;
             $canAfford = $walletAvailableBaxx !== null && $walletAvailableBaxx >= $reward->cost_baxx;
             $missingBaxx = $walletAvailableBaxx !== null && ! $canAfford
                 ? $reward->cost_baxx - $walletAvailableBaxx
@@ -140,7 +163,13 @@ class BelohnungenIndex extends Component
 
             return [
                 'id' => $reward->id,
+                'slug' => $reward->slug,
                 'title' => $reward->title,
+                'label' => $reward->download?->title ?? $reward->title,
+                'summary' => RewardCatalogue::summary($reward),
+                'image' => RewardCatalogue::image($reward->slug),
+                'section' => RewardCatalogue::section($reward),
+                'download' => (bool) $reward->download?->is_active,
                 'description' => $reward->description,
                 'category' => $reward->category,
                 'cost_baxx' => $reward->cost_baxx,
@@ -148,34 +177,104 @@ class BelohnungenIndex extends Component
                 'upcoming' => ! $reward->is_active && ! $purchased,
                 'map_order' => $mapOrder,
                 'honorary' => $honorary,
-                'requires_map' => $mapOrder !== false && $mapOrder > 0 && ! $map->hasAccess,
+                'requires_map' => $requiresMap,
                 'ag_access' => $agAccess,
-                'feature_url' => $purchased && in_array($reward->slug, ['bildersuche', 'zeitleiste'], true) ? route($reward->slug.'.index') : null,
-                'can_afford' => $canAfford,
+                'own_story' => $ownStory,
+                'feature_url' => $purchased && ! $requiresMap ? RewardCatalogue::destination($reward) : null,
+                'redeemable' => ! $purchased && ! $requiresMap && $reward->is_active && $canAfford,
                 'wallet_unavailable' => $walletAvailableBaxx === null,
                 'missing_baxx' => $missingBaxx,
             ];
         });
+    }
 
-        // Apply status filter
-        if ($this->filter === 'freigeschaltet') {
-            $rewards = $rewards->where('purchased', true);
-        } elseif ($this->filter === 'nicht_freigeschaltet') {
-            $rewards = $rewards->where('purchased', false);
-        }
+    #[Computed]
+    public function matches(): Collection
+    {
+        $query = trim($this->search);
 
-        return $rewards->groupBy('category')->toArray();
+        return $this->offers->filter(function (array $offer) use ($query) {
+            if ($this->categoryFilter !== 'alle' && $offer['category'] !== $this->categoryFilter) {
+                return false;
+            }
+            if ($query !== '' && ! RewardCatalogue::matches($offer, $query)) {
+                return false;
+            }
+
+            return match ($this->filter) {
+                'einloesbar' => $offer['redeemable'],
+                'freigeschaltet' => $offer['purchased'],
+                'nicht_freigeschaltet' => ! $offer['purchased'],
+                default => true,
+            };
+        });
     }
 
     #[Computed]
     public function categories(): array
     {
-        return $this->visibleRewardsQuery()
-            ->select('category')
-            ->distinct()
-            ->orderBy('category')
-            ->pluck('category')
-            ->toArray();
+        return $this->offers->pluck('category')->unique()->sort()->values()->all();
+    }
+
+    #[Computed]
+    public function mapBase(): ?array
+    {
+        return $this->offers->firstWhere('slug', MaddraxiversumAccess::BASE);
+    }
+
+    #[Computed]
+    public function catalogue(): Collection
+    {
+        // Bei einer gezielten Suche direkt zur einzelnen Freischaltung führen.
+        $search = mb_strtolower(trim($this->search));
+        $cards = $this->matches->whereNull('section')->values();
+        foreach (['maddraxiversum', 'statistiken'] as $section) {
+            $entries = $this->matches->where('section', $section);
+            if ($entries->isEmpty()) {
+                continue;
+            }
+
+            $map = $section === 'maddraxiversum';
+            $base = $map ? $this->mapBase : null;
+            $isGroupSearch = $search === $section || ($map && $search === 'weltkarte');
+            if ($search !== '' && ! $isGroupSearch && ! ($map && $entries->contains('slug', MaddraxiversumAccess::BASE))) {
+                $cards = $cards->concat($entries);
+
+                continue;
+            }
+
+            $cards->push([
+                'group' => $section,
+                'slug' => $section,
+                'label' => $map ? 'Maddraxiversum' : 'Statistiken',
+                'summary' => $map
+                    ? 'Erkunde die Weltkarte und ergänze Länder, Reiserouten und Ortssuche.'
+                    : 'Vergleiche Bewertungen, Figuren und die Werke der Autorinnen und Autoren.',
+                'image' => $map ? 'einschlag/mapdrax' : 'einschlag/papier',
+                'owned' => $entries->where('purchased', true)->count(),
+                'price' => $map ? ($base['cost_baxx'] ?? null) : $entries->min('cost_baxx'),
+            ]);
+        }
+
+        return $cards->sortBy(RewardCatalogue::priority(...))->values();
+    }
+
+    public function resetFilters(): void
+    {
+        $this->reset('filter', 'categoryFilter', 'search');
+    }
+
+    public function reviewPurchase(int $rewardId, int $displayedCost): void
+    {
+        $offer = $this->offers->get($rewardId);
+        $this->reviewId = $rewardId;
+        $this->paid = null;
+        $this->purchaseError = match (true) {
+            ! $offer => 'Diese Belohnung ist derzeit nicht verfügbar.',
+            $offer['cost_baxx'] !== $displayedCost => 'Der Preis hat sich geändert. Prüfe bitte den neuen Preis und dein Restguthaben.',
+            default => null,
+        };
+        $this->dispatch('review-reward');
     }
 
     private function visibleRewardsQuery(): Builder
@@ -211,36 +310,40 @@ class BelohnungenIndex extends Component
 
     public function purchase(int $rewardId, ?int $confirmedCost = null): void
     {
-        $reward = Reward::findOrFail($rewardId);
+        $reward = Reward::find($rewardId);
+        $inDialog = $this->reviewId === $rewardId && $this->paid === null;
         $service = app(RewardService::class);
 
         try {
-            if ($confirmedCost === null && in_array($reward->slug, MaddraxiversumAccess::slugs(), true)) {
+            if (! $reward) {
+                throw ValidationException::withMessages(['reward' => 'Diese Belohnung ist derzeit nicht verfügbar.']);
+            }
+            if ($confirmedCost === null) {
                 throw ValidationException::withMessages(['reward' => 'Bitte bestätige zuerst den angezeigten Preis.']);
             }
             $purchase = $service->purchaseReward(Auth::user(), $reward, $confirmedCost);
-            $this->dispatch('toast', type: 'success', title: e($reward->title).' freigeschaltet!', description: "{$purchase->cost_baxx} Baxx wurden abgezogen.");
+            if ($inDialog) {
+                $this->paid = $purchase->cost_baxx;
+                $this->purchaseError = null;
+                $this->dispatch('reward-unlocked');
+            } else {
+                $this->dispatch('toast', type: 'success', title: e($reward->title).' freigeschaltet!', description: "{$purchase->cost_baxx} Baxx wurden abgezogen.");
+            }
         } catch (ValidationException $e) {
             $message = collect($e->errors())->flatten()->first();
-            $this->dispatch('toast', type: 'error', title: 'Fehler', description: $message);
+            if ($inDialog) {
+                $this->purchaseError = $message;
+            } else {
+                $this->dispatch('toast', type: 'error', title: 'Fehler', description: $message);
+            }
         }
 
         // Invalidate computed caches (earnedBaxx bleibt – ein Kauf ändert nicht die verdienten Baxx)
-        unset($this->walletState, $this->availableBaxx, $this->spentBaxx, $this->walletWarning, $this->hasAvailableWallet, $this->rewards, $this->movements);
+        unset($this->walletState, $this->availableBaxx, $this->spentBaxx, $this->walletWarning, $this->hasAvailableWallet, $this->offers, $this->matches, $this->mapBase, $this->catalogue, $this->movements);
         $this->dispatch('baxx-updated', balance: $this->walletState['availableBaxx']);
         if (isset($purchase)) {
             $this->dispatch('refresh-navigation-menu');
         }
-    }
-
-    public function updatedFilter(): void
-    {
-        unset($this->rewards);
-    }
-
-    public function updatedCategoryFilter(): void
-    {
-        unset($this->rewards);
     }
 
     public function placeholder()
@@ -250,7 +353,22 @@ class BelohnungenIndex extends Component
 
     public function render()
     {
-        return view('livewire.belohnungen-index')
-            ->layout('layouts.member', ['title' => 'Belohnungen']);
+        $area = in_array($this->area, ['maddraxiversum', 'statistiken'], true) ? $this->area : 'katalog';
+        $filters = array_filter([
+            'filter' => $this->filter !== 'alle' ? $this->filter : null,
+            'categoryFilter' => $this->categoryFilter !== 'alle' ? $this->categoryFilter : null,
+            'suche' => trim($this->search),
+        ], fn ($value) => $value !== null && $value !== '');
+        $parameters = $area === 'katalog' ? $filters : ['bereich' => $area] + $filters;
+        $section = $this->showHistory ? 'konto' : $area;
+        $heading = match ($section) {
+            'konto' => 'Mein Baxx-Konto',
+            'maddraxiversum' => 'Maddraxiversum',
+            'statistiken' => 'Statistiken',
+            default => 'Belohnungen',
+        };
+
+        return view('livewire.belohnungen-index', compact('section', 'heading', 'filters', 'parameters'))
+            ->layout('layouts.member', ['title' => $section === 'katalog' ? 'Belohnungen einlösen' : $heading]);
     }
 }

@@ -8,6 +8,11 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Support\Str;
 
+/**
+ * @property string $title
+ * @property string $slug
+ * @property bool $is_active
+ */
 class Download extends Model
 {
     use HasFactory;

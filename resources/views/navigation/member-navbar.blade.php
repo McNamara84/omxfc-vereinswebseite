@@ -41,11 +41,11 @@
         </a>
         @auth
             @php($balance = app(\App\Services\RewardService::class)->getWalletState(auth()->user())['availableBaxx'])
-            <a class="mx-wallet-link" href="{{ route('rewards.index') }}" wire:navigate
+            <a class="mx-wallet-link" href="{{ route('rewards.index', ['konto' => 1]) }}" wire:navigate
                x-data="{ balance: @js($balance) }"
                x-on:baxx-updated.window="balance = $event.detail.balance"
-               x-bind:aria-label="(balance === null ? 'Baxx-Guthaben wird geprüft' : balance + ' Baxx verfügbar') + ' · Belohnungen'"
-               aria-label="{{ $balance === null ? 'Baxx-Guthaben wird geprüft' : $balance.' Baxx verfügbar' }} · Belohnungen">
+               x-bind:aria-label="(balance === null ? 'Baxx-Guthaben wird geprüft' : balance + ' Baxx verfügbar') + ' · Mein Baxx-Konto'"
+               aria-label="{{ $balance === null ? 'Baxx-Guthaben wird geprüft' : $balance.' Baxx verfügbar' }} · Mein Baxx-Konto">
                 <img alt="" src="{{ asset('images/einschlag/icons/credit.svg') }}">
                 <span x-text="(balance ?? '–') + ' Baxx'">{{ $balance ?? '–' }} Baxx</span>
             </a>

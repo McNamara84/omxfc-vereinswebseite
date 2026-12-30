@@ -40,7 +40,7 @@ test('Euree is included and each later cycle is a separate purchase across the m
     Livewire::test(BelohnungenIndex::class)->call('purchase', $expedition->id, 10);
     expect($shop->getAvailableBaxx($member))->toBe(130);
     $shop->purchaseReward($member, Reward::where('slug', MaddraxiversumAccess::BASE)->sole());
-    $this->get('/belohnungen')->assertSeeInOrder(['Reiserouten · Meeraka', 'Reiserouten · Expedition', 'Reiserouten · Kratersee']);
+    $this->get('/belohnungen?bereich=maddraxiversum')->assertSeeInOrder(['Reiserouten · Meeraka', 'Reiserouten · Expedition', 'Reiserouten · Kratersee']);
     $free = $this->getJson($catalog)->assertOk()->json();
     expect(array_unique(array_column($free['books'], 'cycle')))->toBe([1])
         ->and(array_unique(array_column($free['legs'], 'cycle')))->toBe([1])
@@ -77,14 +77,14 @@ test('a sales stop announces a country and a cycle, preserves ownership and bloc
     $map = $this->actingAs($buyer)->get('/maddraxiversum')->assertSee($notice);
     expect($map->viewData('cycleOffers')[2]['notice'])->toBe($notice)
         ->and($map->viewData('offers')[2]['notice'])->toBe($notice);
-    $this->get('/belohnungen')->assertSeeInOrder(['Beljeq', $notice, 'Reiserouten · Meeraka', $notice])
-        ->assertDontSee("purchase({$reward->id}, 10)", false)->assertDontSee("purchase({$country->id}, 10)", false);
+    $this->get('/belohnungen?bereich=maddraxiversum')->assertSeeInOrder(['Beljeq', $notice, 'Reiserouten · Meeraka', $notice])
+        ->assertDontSee("reviewPurchase({$reward->id}, 10)", false)->assertDontSee("reviewPurchase({$country->id}, 10)", false);
     $url = route('maddraxiversum.purchase-cycle', 2);
     $this->postJson($url, ['cost' => 10])->assertUnprocessable()->assertJsonPath('cycleOffers.2.notice', $notice);
     $this->postJson(route('maddraxiversum.purchase', 'beljeq'), ['cost' => 10])->assertUnprocessable();
     Livewire::test(BelohnungenIndex::class)->call('purchase', $reward->id, 10)->call('purchase', $country->id, 10);
     expect(RewardPurchase::where('user_id', $buyer->id)->exists())->toBeFalse();
-    $this->actingAs($owner)->get('/belohnungen')->assertDontSee($notice);
+    $this->actingAs($owner)->get('/belohnungen?bereich=maddraxiversum')->assertDontSee($notice);
     $catalog = route('maddraxiversum.journeys', 'ittalya');
     $this->getJson($catalog)->assertJsonPath('cycles.1.available', true);
     $shop->refundPurchase($purchase, $admin);
@@ -128,7 +128,7 @@ test('journey migration restores rolled back offers while preserving admin decis
     $reward = Reward::where('slug', 'maddraxiversum-reiserouten-meeraka')->sole();
     $reward->update(['is_active' => false, 'cost_baxx' => 17]);
     $migration->down();
-    $this->actingAs($member)->get('/belohnungen')->assertDontSee('Reiserouten · Expedition')->assertSee('Reiserouten · Kratersee');
+    $this->actingAs($member)->get('/belohnungen?bereich=maddraxiversum')->assertDontSee('Reiserouten · Expedition')->assertSee('Reiserouten · Kratersee');
     expect(array_keys(MaddraxiversumAccess::forUser($member)->cycleOffers()))->toBe([2]);
     $migration->up();
     $migration->up();

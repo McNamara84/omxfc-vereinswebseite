@@ -1,7 +1,6 @@
-@if (($variant ?? 'public-navbar') === 'member-sidebar')
-    @include('navigation.member-sidebar')
-@elseif (($variant ?? 'public-navbar') === 'member-profile')
-    @include('navigation.profile-menu')
-@else
-    @include('navigation.public-navbar')
-@endif
+{{-- Livewire muss die Attribute beim Aktualisieren am Wurzelelement der jeweiligen Navigation setzen. --}}
+@include(match ($variant ?? 'public-navbar') {
+    'member-sidebar' => 'navigation.member-sidebar',
+    'member-profile' => 'navigation.profile-menu',
+    default => 'navigation.public-navbar',
+})

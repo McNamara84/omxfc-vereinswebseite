@@ -21,6 +21,25 @@ async function loadFogJourneys(page, action) {
     ]);
     expect(journeysLoaded.ok()).toBe(true);
 }
+
+async function openMapRewards(page) {
+    await page.goto('/belohnungen');
+    await page.getByRole('article').filter({ has: page.getByRole('heading', { name: 'Maddraxiversum', exact: true }) })
+        .getByRole('link').click();
+    const catalogue = page.getByRole('region', { name: /Maddraxiversum/ });
+    await expect(catalogue).toBeVisible();
+    return catalogue;
+}
+
+async function unlockReward(page, name) {
+    await page.getByRole('button', { name: 'Freischalten für ' + name, exact: true }).click();
+    const review = page.getByRole('dialog');
+    await expect(review).toContainText('Danach verfügbar');
+    await review.getByRole('button', { name: 'Jetzt freischalten' }).click();
+    await expect(review).toContainText('Neues Guthaben');
+    await review.getByRole('button', { name: 'Weiterstöbern' }).click();
+}
+
 async function zoomToMax(page) {
     const zoomIn = page.locator('#map .leaflet-control-zoom-in');
     await expect.poll(async () => {
@@ -67,17 +86,17 @@ test('a cycle purchased in the map chooser is selected and shares ownership with
     await dialog.getByRole('button', { name: 'Für 10 Baxx freischalten' }).click();
     await expect(controls.getByRole('checkbox', { name: /Meeraka/ })).toBeChecked({ timeout: 30_000 });
     await expect(controls.getByRole('checkbox', { name: /Euree/ })).toBeChecked();
-    await page.goto('/belohnungen');
-    const table = page.getByRole('table', { name: /Maddraxiversum/ });
-    await expect(table.getByRole('row').filter({ hasText: 'Reiserouten · Meeraka' })).toContainText('Freigeschaltet');
-    await table.getByRole('button', { name: 'Freischalten für Reiserouten · Kratersee' }).click();
-    await expect(table.getByRole('row').filter({ hasText: 'Reiserouten · Kratersee' })).toContainText('Freigeschaltet');
+    const catalogue = await openMapRewards(page);
+    await catalogue.getByRole('button', { name: 'Reiserouten' }).click();
+    await expect(catalogue.getByRole('article').filter({ hasText: 'Reiserouten · Meeraka' })).toContainText('Freigeschaltet');
+    await unlockReward(page, 'Reiserouten · Kratersee');
+    await expect(catalogue.getByRole('article').filter({ hasText: 'Reiserouten · Kratersee' })).toContainText('Freigeschaltet');
     await openWorldMap(page);
     await expect(controls.getByRole('checkbox', { name: /Kratersee/ })).toBeVisible();
     await expect(controls.getByRole('button', { name: /Expedition für 10 Baxx/ })).toBeVisible();
 });
 
-countryTest('a member unlocks the map, Sveedi in the fog and Suizza in the table', async ({ page }) => {
+countryTest('a member unlocks the map, Sveedi in the fog and Suizza in the catalogue', async ({ page }) => {
     test.setTimeout(150_000);
     const email = fixture('country-buyer').email;
     await page.setViewportSize({ width: 1440, height: 1180 });
@@ -87,50 +106,55 @@ countryTest('a member unlocks the map, Sveedi in the fog and Suizza in the table
     page.on('request', request => {
         if (new URL(request.url()).pathname === '/maddraxikon-staedte') wikiRequests.push(request.url());
     });
-    await page.goto('/belohnungen');
-    const table = page.getByRole('table', { name: /Maddraxiversum/ });
-    await expect(table.locator('caption')).toContainText('Pazifa-See');
-    await expect(table.locator('caption')).toContainText('Midaa-See');
-    await expect(table.locator('caption')).toContainText('Südpolarmeer');
+    const catalogue = await openMapRewards(page);
+    await page.getByRole('button', { name: 'Was ist dabei?' }).click();
+    const included = page.getByRole('dialog', { name: 'Dein Grundzugang' });
+    await expect(included).toContainText('Pazifa-See');
+    await expect(included).toContainText('Midaa-See');
+    await expect(included).toContainText('Südpolarmeer');
+    await included.getByRole('button', { name: 'Zurück zur Auswahl' }).click();
     const countries = [
         'suizza', 'doyzland', 'beljeq', 'fraace', 'britana', 'sveedi', 'thul-izela', 'new-york',
         'new-jersey', 'sylvaania', 'district-of-columbia', 'maryland', 'floydaa', 'virginia', 'tennessee', 'north-carolina', 'south-carolina', 'georgia', 'texx', 'arkansas', 'new-mexico', 'oklahoma', 'arizona', 'nevada', 'calfoonien', 'oregon', 'washington', 'britisch-kolumbien', 'yukon', 'alaska', 'tschukotka', 'nordwest-territorien',
     ];
     const cycles = ['Meeraka', 'Expedition', 'Kratersee'];
-    await expect(table.getByText('Zuerst Maddraxiversum freischalten')).toHaveCount(countries.length + cycles.length + 1);
+    await expect(catalogue.getByText('Zuerst Maddraxiversum freischalten')).toHaveCount(countries.length + cycles.length + 1);
+    await catalogue.getByRole('button', { name: 'Reiserouten' }).click();
     for (const name of cycles) {
-        await expect(table.getByRole('row').filter({ hasText: 'Reiserouten · ' + name })).toContainText('10 Baxx');
+        await expect(catalogue.getByRole('article').filter({ hasText: 'Reiserouten · ' + name })).toContainText('10 Baxx');
     }
-    await expect(table.getByRole('row').filter({ hasText: 'Ortssuche' })).toContainText('50 Baxx');
-    await expect(table.getByRole('row').filter({ hasText: 'Tennessee' })).toContainText('20 Baxx');
-    await expect(table.getByRole('row').filter({ hasText: 'North Carolina' })).toContainText('15 Baxx');
-    await expect(table.getByRole('row').filter({ hasText: 'South Carolina' })).toContainText('10 Baxx');
-    await expect(table.getByRole('row').filter({ hasText: 'Georgia' })).toContainText('10 Baxx');
-    await expect(table.getByRole('row').filter({ hasText: 'Texx' })).toContainText('10 Baxx');
-    await expect(table.getByRole('row').filter({ hasText: 'Arkansas' })).toContainText('10 Baxx');
-    await expect(table.getByRole('row').filter({ hasText: 'New Mexico' })).toContainText('30 Baxx');
-    await expect(table.getByRole('row').filter({ hasText: 'Oklahoma' })).toContainText('30 Baxx');
-    await expect(table.getByRole('row').filter({ hasText: 'Arizona' })).toContainText('20 Baxx');
-    await expect(table.getByRole('row').filter({ hasText: 'Nevada' })).toContainText('20 Baxx');
-    await expect(table.getByRole('row').filter({ hasText: 'Calfoonien' })).toContainText('50 Baxx');
-    await expect(table.getByRole('row').filter({ hasText: 'Oregon' })).toContainText('20 Baxx');
-    await expect(table.getByRole('row').filter({ hasText: 'Washington' })).toContainText('20 Baxx');
-    await expect(table.getByRole('row').filter({ hasText: 'Britisch-Kolumbien' })).toContainText('20 Baxx');
-    await expect(table.getByRole('row').filter({ hasText: 'Yukon-Territorium' })).toContainText('20 Baxx');
-    await expect(table.getByRole('row').filter({ hasText: 'Alaska' })).toContainText('20 Baxx');
-    await expect(table.getByRole('row').filter({ hasText: 'Tschukotka' })).toContainText('20 Baxx');
-    await expect(table.getByRole('row').filter({ hasText: 'Nordwest-Territorien' })).toContainText('20 Baxx');
-    await expect(table.getByRole('row').filter({ hasText: 'Virginia' })).toContainText('30 Baxx');
-    await expect(table.getByRole('row').filter({ hasText: 'Floydaa' })).toContainText('30 Baxx');
-    await expect(table.getByRole('row').filter({ hasText: 'Maryland' })).toContainText('30 Baxx');
-    await expect(table.getByRole('row').filter({ hasText: 'District of Columbia' })).toContainText('50 Baxx');
-    await expect(table.getByRole('row').filter({ hasText: 'New York (Bundesstaat)' })).toContainText('10 Baxx');
-    await expect(table.getByRole('row').filter({ hasText: 'Sylvaania' })).toContainText('10 Baxx');
-    await expect(table.getByRole('row').filter({ hasText: 'New Jersey' })).toContainText('10 Baxx');
-    await expect(table.getByRole('row').filter({ hasText: 'Thul’Izela' })).toContainText('10 Baxx');
-    await table.getByRole('button', { name: 'Freischalten für Maddraxiversum', exact: true }).click();
-    await expect(table.getByText('Freigeschaltet', { exact: true })).toHaveCount(1);
-    await table.getByRole('link', { name: 'Zur Karte' }).click();
+    await catalogue.getByRole('button', { name: 'Ortssuche' }).click();
+    await expect(catalogue.getByRole('article').filter({ hasText: 'Ortssuche' })).toContainText('50 Baxx');
+    await catalogue.getByRole('button', { name: 'Länder' }).click();
+    await expect(catalogue.getByRole('article').filter({ hasText: 'Tennessee' })).toContainText('20 Baxx');
+    await expect(catalogue.getByRole('article').filter({ hasText: 'North Carolina' })).toContainText('15 Baxx');
+    await expect(catalogue.getByRole('article').filter({ hasText: 'South Carolina' })).toContainText('10 Baxx');
+    await expect(catalogue.getByRole('article').filter({ hasText: 'Georgia' })).toContainText('10 Baxx');
+    await expect(catalogue.getByRole('article').filter({ hasText: 'Texx' })).toContainText('10 Baxx');
+    await expect(catalogue.getByRole('article').filter({ hasText: 'Arkansas' })).toContainText('10 Baxx');
+    await expect(catalogue.getByRole('article').filter({ hasText: 'New Mexico' })).toContainText('30 Baxx');
+    await expect(catalogue.getByRole('article').filter({ hasText: 'Oklahoma' })).toContainText('30 Baxx');
+    await expect(catalogue.getByRole('article').filter({ hasText: 'Arizona' })).toContainText('20 Baxx');
+    await expect(catalogue.getByRole('article').filter({ hasText: 'Nevada' })).toContainText('20 Baxx');
+    await expect(catalogue.getByRole('article').filter({ hasText: 'Calfoonien' })).toContainText('50 Baxx');
+    await expect(catalogue.getByRole('article').filter({ hasText: 'Oregon' })).toContainText('20 Baxx');
+    await expect(catalogue.getByRole('article').filter({ hasText: 'Washington' })).toContainText('20 Baxx');
+    await expect(catalogue.getByRole('article').filter({ hasText: 'Britisch-Kolumbien' })).toContainText('20 Baxx');
+    await expect(catalogue.getByRole('article').filter({ hasText: 'Yukon-Territorium' })).toContainText('20 Baxx');
+    await expect(catalogue.getByRole('article').filter({ hasText: 'Alaska' })).toContainText('20 Baxx');
+    await expect(catalogue.getByRole('article').filter({ hasText: 'Tschukotka' })).toContainText('20 Baxx');
+    await expect(catalogue.getByRole('article').filter({ hasText: 'Nordwest-Territorien' })).toContainText('20 Baxx');
+    await expect(catalogue.getByRole('article').filter({ hasText: 'Virginia' })).toContainText('30 Baxx');
+    await expect(catalogue.getByRole('article').filter({ hasText: 'Floydaa' })).toContainText('30 Baxx');
+    await expect(catalogue.getByRole('article').filter({ hasText: 'Maryland' })).toContainText('30 Baxx');
+    await expect(catalogue.getByRole('article').filter({ hasText: 'District of Columbia' })).toContainText('50 Baxx');
+    await expect(catalogue.getByRole('article').filter({ hasText: 'New York (Bundesstaat)' })).toContainText('10 Baxx');
+    await expect(catalogue.getByRole('article').filter({ hasText: 'Sylvaania' })).toContainText('10 Baxx');
+    await expect(catalogue.getByRole('article').filter({ hasText: 'New Jersey' })).toContainText('10 Baxx');
+    await expect(catalogue.getByRole('article').filter({ hasText: 'Thul’Izela' })).toContainText('10 Baxx');
+    await unlockReward(page, 'Maddraxiversum');
+    await expect(page.getByText('Grundzugang freigeschaltet')).toBeVisible();
+    await page.getByRole('link', { name: 'Zur Karte', exact: true }).click();
     const map = page.locator('#map');
     const catalog = JSON.parse(readFileSync(new URL('../../resources/maps/maddraxiversum/places.json', import.meta.url), 'utf8'));
     const expectPlaces = async (...countries) => {
@@ -162,9 +186,10 @@ countryTest('a member unlocks the map, Sveedi in the fog and Suizza in the table
     await expect(offer).toHaveCount(0);
     await expectPlaces('sveedi');
     await page.setViewportSize({ width: 390, height: 840 });
-    await page.goto('/belohnungen');
-    await table.getByRole('button', { name: 'Freischalten für Suizza' }).click();
-    await expect(table.getByText('Freigeschaltet', { exact: true })).toHaveCount(3);
+    await openMapRewards(page);
+    await unlockReward(page, 'Suizza');
+    await expect(page.getByText('Grundzugang freigeschaltet')).toBeVisible();
+    await expect(catalogue.getByText('Freigeschaltet', { exact: true })).toHaveCount(2);
     await page.context().clearCookies();
     await login(page, email);
     await openWorldMap(page);
@@ -1706,7 +1731,8 @@ test('the map search costs 50 Baxx on the map and is open after the reload', asy
     await input.fill('Köln');
     await expect(page.getByRole('option').filter({ hasText: 'Coellen' })).toHaveCount(0);
 
-    await page.goto('/belohnungen');
-    const row = page.getByRole('table', { name: /Maddraxiversum/ }).getByRole('row').filter({ hasText: 'Ortssuche' });
+    const catalogue = await openMapRewards(page);
+    await catalogue.getByRole('button', { name: 'Ortssuche' }).click();
+    const row = catalogue.getByRole('article').filter({ hasText: 'Ortssuche' });
     await expect(row).toContainText('Freigeschaltet');
 });

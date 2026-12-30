@@ -207,13 +207,6 @@
 
 /* Aufgaben und Belohnungen. Auf schmalen Seiten stehen die Aktionen vor der Bilanz. */
 .mx-columns-internal > aside:first-child { grid-column: 2; grid-row: 1; }
-.mx-benefits-list { display: grid; gap: .75rem; }
-.mx-benefits-list .omxfc-panel { padding: 1.125rem; }
-.mx-benefits-list .omxfc-panel > div { gap: .75rem; }
-.mx-rewards .mx-value img { vertical-align: -.1em; }
-.mx-rewards .mx-value { font-size: 1.5rem; }
-.mx-rewards .table :is(td, th) { min-width: 6rem; }
-.mx-rewards .table td:first-child { min-width: 10rem; }
 .mx-challenges aside .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .mx-challenges aside .grid:has(svg) { grid-template-columns: minmax(0, 1fr); }
 .mx-challenges aside progress { max-width: 100%; }

@@ -120,11 +120,11 @@ class RewardService
             }
             if (in_array($reward->slug, MaddraxiversumAccess::slugs(), true)) {
                 MaddraxiversumAccess::forUser($user)->assertPurchasable($reward->slug);
-                if ($confirmedCost !== null && $reward->cost_baxx !== $confirmedCost) {
-                    throw ValidationException::withMessages([
-                        'reward' => "Der Preis hat sich auf {$reward->cost_baxx} Baxx geändert. Bitte bestätige den Kauf erneut.",
-                    ]);
-                }
+            }
+            if ($confirmedCost !== null && $reward->cost_baxx !== $confirmedCost) {
+                throw ValidationException::withMessages([
+                    'reward' => "Der Preis hat sich auf {$reward->cost_baxx} Baxx geändert. Bitte bestätige den Kauf erneut.",
+                ]);
             }
 
             $existingPurchase = RewardPurchase::where('user_id', $user->id)
