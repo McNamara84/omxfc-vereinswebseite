@@ -415,6 +415,13 @@ jobs:
             docker exec "$APP_CONTAINER" php artisan up
             trap - EXIT INT TERM
 
+            # Existing uploads keep showing their originals until this finishes, so it
+            # runs after maintenance ends and never fails an otherwise good release.
+            echo "=== Creating missing image variants ==="
+            if ! timeout 600 docker exec -u www-data "$APP_CONTAINER" php artisan images:create-variants --no-ansi; then
+              echo "⚠️ Some image variants are missing; originals stay in use until the next run"
+            fi
+
             # Cleanup is best effort after a successful release. Retain seven
             # days of complete rollback sets, plus the newest set and all
             # volumes/images still referenced by containers or retained sets.

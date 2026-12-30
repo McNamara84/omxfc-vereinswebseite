@@ -264,6 +264,16 @@ class Fanfiction extends Model
         return $this->renderFormattedContent($markdown);
     }
 
+    /** Der nächste Abruf baut den Text neu auf, etwa nach dem Verkleinern der Bilder. */
+    public function forgetFormattedContent(): void
+    {
+        $cacheKey = $this->formattedContentCacheKey();
+
+        if ($cacheKey !== null) {
+            Cache::forget($cacheKey);
+        }
+    }
+
     /**
      * Render Markdown to sanitized HTML with defense-in-depth escaping.
      *

@@ -303,6 +303,22 @@ test('queues are paused before the worker stops and released once before mainten
     } finally { fs.rmSync(root, { recursive: true }); }
 });
 
+test('missing image variants are created after maintenance and never fail the release', () => {
+    for (const extra of [{}, { FAIL_OPERATION: 'image-variants' }]) {
+        const root = fixture();
+        try {
+            const result = runWorkflow(root, extra);
+            assert.equal(result.status, 0, result.stderr);
+            const commands = calls(root).map(args => args.join(' '));
+            const up = commands.findIndex(command => command.endsWith('php artisan up'));
+            const variants = commands.findIndex(command => /^exec -u www-data \S+ php artisan images:create-variants\b/.test(command));
+            assert.ok(up >= 0 && variants > up);
+            assert.equal(result.stdout.includes('Some image variants are missing'), Boolean(extra.FAIL_OPERATION));
+            assert.equal(JSON.parse(fs.readFileSync(root + '/state.json')).maintenance, false);
+        } finally { fs.rmSync(root, { recursive: true }); }
+    }
+});
+
 test('each unscanned service image is rejected before changing the active configuration or stopping services', () => {
     for (const service of ['app', 'queue', 'scheduler', 'typesense', 'nginx', 'db']) {
         const root = fixture();
