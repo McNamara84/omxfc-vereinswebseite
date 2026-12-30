@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Tests\Feature;
 
 use App\Actions\Fortify\UpdateUserProfileInformation;
+use App\Actions\Jetstream\DeleteUser;
 use App\Enums\MaddraxikonAccountLinkStatus;
 use App\Enums\Role;
 use App\Livewire\Profile\UpdateProfileInformationForm;
@@ -13,6 +14,7 @@ use App\Models\MaddraxikonAccountLink;
 use App\Models\Team;
 use App\Models\User;
 use App\Services\MemberMapCacheService;
+use Closure;
 use Illuminate\Database\QueryException;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Carbon;
@@ -20,6 +22,7 @@ use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
 use Laravel\Fortify\Contracts\UpdatesUserProfileInformation;
 use Livewire\Features\SupportFileUploads\TemporaryUploadedFile;
 use Livewire\Livewire;
@@ -99,6 +102,50 @@ test('profile photo replacement is committed with profile update', function (): 
     Storage::disk('public')->assertExists($newPhotoPath);
     Storage::disk('public')->assertMissing($oldPhotoPath);
 });
+test('replacing the profile photo also replaces its small variants', function (): void {
+    Mail::fake();
+    Storage::fake('public');
+    $user = $this->createUser();
+    $updater = app(UpdateUserProfileInformation::class);
+    $updater->update($user, $this->profileFormData(['email' => $user->email, 'photo' => UploadedFile::fake()->image('erstes.jpg', 900, 600)]));
+    $firstPath = $user->refresh()->profile_photo_path;
+    $updater->update($user, $this->profileFormData(['email' => $user->email, 'photo' => UploadedFile::fake()->image('zweites.jpg', 900, 600)]));
+    $secondPath = $user->refresh()->profile_photo_path;
+    $base = Str::beforeLast($secondPath, '.');
+    expect($secondPath)->not->toBe($firstPath)
+        ->and(Storage::disk('public')->allFiles('profile-photos'))
+        ->toEqualCanonicalizing([$secondPath, "{$base}-large.webp", "{$base}-medium.webp", "{$base}-small.webp"]);
+});
+test('unreadable profile photo is rejected at the photo field', function (): void {
+    Mail::fake();
+    Storage::fake('public');
+    $oldPhotoPath = UploadedFile::fake()->image('old-photo.jpg')->store('profile-photos', 'public');
+    $user = $this->createUser();
+    $user->forceFill(['profile_photo_path' => $oldPhotoPath])->save();
+    $this->actingAs($user);
+    Livewire::test(UpdateProfileInformationForm::class)
+        ->set('state.vorname', 'Nicht gespeichert')
+        ->set('photo', UploadedFile::fake()->createWithContent('defekt.jpg', $this->brokenJpeg()))
+        ->call('updateProfileInformation')
+        ->assertHasErrors('photo')
+        ->assertSee('Das Bild konnte nicht verarbeitet werden.');
+    $user->refresh();
+    expect($user->vorname)->toBe('Max')
+        ->and($user->profile_photo_path)->toBe($oldPhotoPath)
+        ->and(Storage::disk('public')->allFiles('profile-photos'))->toBe([$oldPhotoPath]);
+});
+test('removing a profile photo removes every variant', function (Closure $remove): void {
+    Mail::fake();
+    Storage::fake('public');
+    $user = $this->createUser();
+    app(UpdateUserProfileInformation::class)->update($user, $this->profileFormData(['email' => $user->email, 'photo' => UploadedFile::fake()->image('foto.jpg', 900, 600)]));
+    expect(Storage::disk('public')->allFiles('profile-photos'))->toHaveCount(4);
+    $remove($user->refresh());
+    expect(Storage::disk('public')->allFiles('profile-photos'))->toBe([]);
+})->with([
+    'by the member' => [fn (User $user) => $user->deleteProfilePhoto()],
+    'with the account' => [fn (User $user) => app(DeleteUser::class)->delete($user)],
+]);
 test('failed profile update rolls back photo replacement', function (): void {
     Mail::fake();
     Storage::fake('public');

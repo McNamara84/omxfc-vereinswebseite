@@ -14,7 +14,7 @@
                 <label class="fieldset-legend">{{ __('Foto') }}</label>
 
                 <div class="mt-2" x-show="! photoPreview">
-                    <img loading="lazy" src="{{ $this->user->profile_photo_url }}" alt="{{ $this->user->name }}"
+                    <img loading="lazy" src="{{ $this->user->profilePhotoVariantUrl(App\Enums\ImageVariant::Medium) }}" alt="{{ $this->user->name }}"
                         class="rounded-full size-20 object-cover">
                 </div>
 

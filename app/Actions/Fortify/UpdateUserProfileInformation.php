@@ -3,16 +3,19 @@
 namespace App\Actions\Fortify;
 
 use App\Enums\Role;
+use App\Enums\UploadImageType;
+use App\Exceptions\UploadImageException;
 use App\Models\Team;
 use App\Models\User;
+use App\Services\Images\UploadImageVariants;
 use App\Services\MemberMapCacheService;
 use App\Services\ProfileContactUpdateNotifier;
 use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\Rule;
+use Illuminate\Validation\ValidationException;
 use Laravel\Fortify\Contracts\UpdatesUserProfileInformation;
 use RuntimeException;
 use Throwable;
@@ -31,6 +34,7 @@ class UpdateUserProfileInformation implements UpdatesUserProfileInformation
     public function __construct(
         private readonly MemberMapCacheService $memberMapCacheService,
         private readonly ProfileContactUpdateNotifier $profileContactUpdateNotifier,
+        private readonly UploadImageVariants $uploadImageVariants,
     ) {}
 
     /**
@@ -118,6 +122,15 @@ class UpdateUserProfileInformation implements UpdatesUserProfileInformation
 
             if (! is_string($storedPath)) {
                 throw new RuntimeException('Das Profilbild konnte nicht gespeichert werden.');
+            }
+
+            try {
+                $this->uploadImageVariants->create($profilePhotoDisk, $storedPath, UploadImageType::ProfilePhoto);
+            } catch (UploadImageException $exception) {
+                $this->deleteStoredProfilePhoto($profilePhotoDisk, $storedPath);
+
+                throw ValidationException::withMessages(['photo' => $exception->getMessage()])
+                    ->errorBag('updateProfileInformation');
             }
 
             $stagedProfilePhotoPath = $storedPath;
@@ -216,7 +229,7 @@ class UpdateUserProfileInformation implements UpdatesUserProfileInformation
         }
 
         try {
-            Storage::disk($disk)->delete($path);
+            $this->uploadImageVariants->delete($disk, $path, UploadImageType::ProfilePhoto);
         } catch (Throwable $exception) {
             report($exception);
         }

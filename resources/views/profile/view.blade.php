@@ -58,13 +58,13 @@
                             <button
                                 type="button"
                                 class="group absolute left-6 bottom-0 flex h-28 w-28 translate-y-1/2 items-center justify-center overflow-hidden rounded-full border-4 border-base-100 bg-base-100 shadow-xl transition-transform hover:scale-[1.02] focus:outline-none focus:ring-2 focus:ring-primary/40 sm:left-8 sm:h-36 sm:w-36"
-                                onclick="openProfilePhotoModal(@js($user->profile_photo_url), @js($user->name))"
+                                onclick="openProfilePhotoModal(@js($user->profilePhotoVariantUrl(App\Enums\ImageVariant::Large)), @js($user->name))"
                                 aria-label="Profilbild von {{ $user->name }} vergrößern"
                             >
                                 <img
                                     loading="lazy"
                                     class="h-full w-full object-cover"
-                                    src="{{ $user->profile_photo_url }}"
+                                    src="{{ $user->profilePhotoVariantUrl(App\Enums\ImageVariant::Medium) }}"
                                     alt="{{ $user->name }}"
                                 >
                             </button>
