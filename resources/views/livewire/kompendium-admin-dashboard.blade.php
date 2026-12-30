@@ -418,7 +418,7 @@
                     label="Erstveröffentlicht am"
                     type="date"
                     wire:model="editErstveroeffentlichtAm"
-                    hint="Leer lassen, um das Datum aus den Serien-Metadaten zu uebernehmen, falls vorhanden."
+                    hint="Leer lassen, um das Datum aus den Serien-Metadaten zu übernehmen, falls vorhanden."
                     data-testid="edit-erstveroeffentlicht-am" />
 
                 @error('editTitel')

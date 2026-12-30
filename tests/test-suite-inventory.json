@@ -3852,6 +3852,7 @@
     "database": true,
     "methods": [
       "admin page loads for admin",
+      "admin page explains which meetings are public",
       "admin page loads for vorstand",
       "admin page forbidden for regular member",
       "admin page redirects unauthenticated",
@@ -4357,6 +4358,7 @@
     "methods": [
       "an unknown address shows members their own navigation without counting as a visit",
       "an unknown address offers guests the login",
+      "unknown addresses answer every request method as not found",
       "an unknown address does not bypass the required two factor setup"
     ],
     "seeders": []

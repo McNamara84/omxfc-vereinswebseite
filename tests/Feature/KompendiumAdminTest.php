@@ -159,7 +159,8 @@ test('filter nach status funktioniert', function (): void {
 
 test('die verwaltung beschriftet das datum der erstveröffentlichung mit umlauten', function (): void {
     Livewire::actingAs($this->admin)->test(KompendiumAdminDashboard::class)
-        ->assertSee('Erstveröffentlicht am')->assertDontSeeText('Erstveroeffentlicht');
+        ->assertSee('Erstveröffentlicht am')->assertDontSeeText('Erstveroeffentlicht')
+        ->assertSee('aus den Serien-Metadaten zu übernehmen');
 });
 
 test('statistiken werden korrekt angezeigt', function (): void {

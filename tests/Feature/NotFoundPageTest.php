@@ -35,6 +35,12 @@ test('an unknown address offers guests the login', function (): void {
     $this->getJson('/gibt-es-nicht/unterseite')->assertNotFound()->assertJsonStructure(['message']);
 });
 
+test('unknown addresses answer every request method as not found', function (): void {
+    foreach (['POST', 'PUT', 'PATCH', 'DELETE'] as $method) {
+        $this->call($method, '/gibt-es-nicht/unterseite')->assertNotFound();
+    }
+});
+
 test('an unknown address does not bypass the required two factor setup', function (): void {
     $this->actingAdmin()->forceFill(['two_factor_confirmed_at' => null])->save();
     $this->get('/gibt-es-nicht/unterseite')->assertRedirect(route('admin.two-factor.setup'));
