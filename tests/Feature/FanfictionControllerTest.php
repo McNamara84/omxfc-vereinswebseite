@@ -11,6 +11,7 @@ use App\Models\Reward;
 use App\Models\RewardPurchase;
 use App\Models\Team;
 use App\Models\User;
+use Symfony\Component\DomCrawler\Crawler;
 use Tests\TestCase;
 
 pest()->extend(TestCase::class)->use(FanfictionControllerTestFixtures::class);
@@ -258,3 +259,18 @@ test('purchase unpublished fanfiction returns 404', function (): void {
     $response = $this->actingAs($this->member)->post(route('fanfiction.purchase', $fanfiction));
     $response->assertNotFound();
 });
+
+test('public teaser shows the small variant', function (): void {
+    $this->fanfictionWithPhotos();
+    $image = new Crawler($this->get('/fanfiction-teaser')->assertOk()->getContent())->filter('img[alt="Bildergeschichte"]');
+    expect($image->attr('src'))->toBe('/storage/fanfiction/erstes-small.webp');
+});
+
+test('story text uses the large variant and tiles link to the original', function (string $route): void {
+    $fanfiction = $this->fanfictionWithPhotos();
+    $page = new Crawler($this->actingAs($this->member)->get(route($route, $route === 'fanfiction.show' ? $fanfiction : []))->assertOk()->getContent());
+    $tile = $page->filter('a[href="/storage/fanfiction/zweites.jpg"]');
+    expect($page->filter('figure.fanfiction-bild img')->attr('src'))->toBe('/storage/fanfiction/erstes-large.webp')
+        ->and($tile->attr('target'))->toBe('_blank')
+        ->and($tile->filter('img')->attr('src'))->toBe('/storage/fanfiction/zweites-small.webp');
+})->with(['fanfiction.show', 'fanfiction.index']);

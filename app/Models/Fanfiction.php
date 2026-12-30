@@ -3,6 +3,8 @@
 namespace App\Models;
 
 use App\Enums\FanfictionStatus;
+use App\Enums\ImageVariant;
+use App\Services\Images\UploadImageVariants;
 use App\Support\UriSupport;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Builder;
@@ -182,6 +184,12 @@ class Fanfiction extends Model
         }
 
         $this->attributes['photos'] = json_encode($this->sanitizePhotoPaths($value));
+    }
+
+    /** Bild in der angegebenen Fassung, oder das Original, solange die Fassung fehlt. */
+    public static function photoUrl(string $path, ImageVariant $variant): string
+    {
+        return Storage::url(app(UploadImageVariants::class)->resolve('public', $path, $variant));
     }
 
     /**
@@ -425,7 +433,7 @@ class Fanfiction extends Model
         $photoPath = $photos[$index];
         $url = ($allowExternalUrls && preg_match('#^https?://#i', $photoPath))
             ? $photoPath
-            : Storage::url($photoPath);
+            : self::photoUrl($photoPath, ImageVariant::Large);
         $escapedUrl = e($url);
         $escapedCaption = e($caption);
         $altText = $escapedCaption ?: e($this->title ?: 'Fanfiction-Bild');

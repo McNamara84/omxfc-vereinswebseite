@@ -106,7 +106,7 @@
                                         @foreach ($unreferencedPhotos as $photo)
                                             <a href="{{ Storage::url($photo) }}" target="_blank"
                                                 class="block aspect-square overflow-hidden rounded-lg hover:opacity-90 transition-opacity">
-                                                <img src="{{ Storage::url($photo) }}"
+                                                <img src="{{ App\Models\Fanfiction::photoUrl($photo, App\Enums\ImageVariant::Small) }}"
                                                     alt="{{ $fanfiction->title }} – Bild {{ $loop->iteration }}"
                                                     class="w-full h-full object-cover">
                                             </a>
