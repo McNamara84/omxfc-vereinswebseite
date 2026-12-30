@@ -143,4 +143,26 @@ test('a mismatching total keeps the source records and a retry does not double c
     $this->assertDatabaseHas('visit_counters', ['metric' => 'legacy_browser', 'bucket' => 'Mozilla Firefox', 'total' => 1]);
 });
 
+test('the cleanup removes only visit totals of technical routes', function (): void {
+    $kept = [
+        ['metric' => 'day', 'bucket' => '2026-12-21', 'total' => 90],
+        ['metric' => 'legacy_browser', 'bucket' => '/mary', 'total' => 1],
+        ['metric' => 'section', 'bucket' => '/rezensionen', 'total' => 7],
+        ['metric' => 'section', 'bucket' => '/sonstige', 'total' => 3],
+    ];
+    DB::table('visit_counters')->insert([
+        ...$kept,
+        ['metric' => 'section', 'bucket' => '/livewire', 'total' => 20],
+        ['metric' => 'section', 'bucket' => '/livewire-1a2b3c4d', 'total' => 50],
+        ['metric' => 'section', 'bucket' => '/mary', 'total' => 10],
+    ]);
+    $migration = require database_path('migrations/2026_12_31_180000_remove_technical_visit_sections.php');
+    $migration->up();
+    $migration->up();
+
+    $rows = DB::table('visit_counters')->orderBy('metric')->orderBy('bucket')->get(['metric', 'bucket', 'total'])
+        ->map(fn ($row) => (array) $row)->all();
+    expect($rows)->toBe($kept);
+});
+
 PhpunitMetadata::onFile(__FILE__, Large::class);
