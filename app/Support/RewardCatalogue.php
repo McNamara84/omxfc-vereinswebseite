@@ -11,7 +11,7 @@ use Illuminate\Support\Str;
 final class RewardCatalogue
 {
     /** Reihenfolge der Einstiege. Weitere Angebote folgen in der Reihenfolge der Verwaltung. */
-    private const ORDER = ['kompendium', 'maddraxiversum', 'zeitleiste', 'downloads-kurzgeschichte-1', 'bildersuche', 'statistiken'];
+    private const array ORDER = ['kompendium', 'maddraxiversum', 'zeitleiste', 'downloads-kurzgeschichte-1', 'bildersuche', 'statistiken'];
 
     /** @param  array{slug: string}  $offer */
     public static function priority(array $offer): int
