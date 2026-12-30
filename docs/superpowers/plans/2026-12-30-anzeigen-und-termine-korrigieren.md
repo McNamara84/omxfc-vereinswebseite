@@ -20,6 +20,7 @@
 | #948: Welche Treffen stehen öffentlich in `/termine`? | Alle aktiven, nur mit Titel und Uhrzeit. Zoom-Links bleiben im Mitgliederbereich |
 | #931: Altwerte löschen oder ausblenden? | Einmalig per Migration löschen |
 | #929: Jahreszahlen auf der Startseite? | Beide automatisch: aktuelles Jahr und aktuelles Jahr plus 530 |
+| Version auf der Testinstanz? | 2.0.0 vom 31.12.2026, als neuer Eintrag in `public/changelog.json` |
 | #928: Texte aus der Verwaltung? | Du korrigierst sie mit der Checkliste am Ende dieser Datei |
 
 ## Geprüfte Ursachen
@@ -49,7 +50,6 @@ Am Code gelesen, den Google-Kalender am 30.12.2026 abgerufen. Die Fehler sind no
 - Titel und Beschreibungen der Statistik-Belohnungen in `config/rewards.php` und in der Datenbank („Bewertungen der Die Abenteurer-Heftromane“). #929 nennt nur `/statistiken`.
 - API-Meldungen mit „Kompendium-Rewards“.
 - Verlängern der Serien im Google-Kalender. Wer den externen Link öffnet, sieht dort weiter nur Googles Stand.
-- `public/changelog.json`. Einträge kommen wie bisher mit dem Release.
 
 ## Global Constraints
 
