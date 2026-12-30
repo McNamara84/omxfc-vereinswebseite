@@ -147,8 +147,8 @@ final readonly class CombatService
                         $npc = $participant->participant_kind === 'npc';
                         $table = $npc ? 'rpg_combat_npc_locks' : 'rpg_combat_character_locks';
                         $field = $npc ? 'rpg_npc_id' : 'rpg_character_id';
-                        $this->ensure(! DB::table($table)->where($field, $participant->$field)->exists(), 'Ein Teilnehmer kämpft bereits.');
-                        DB::table($table)->insert([$field => $participant->$field, 'rpg_combat_id' => $combat->id]);
+                        $this->ensure(! DB::table($table)->where($field, $participant->{$field})->exists(), 'Ein Teilnehmer kämpft bereits.');
+                        DB::table($table)->insert([$field => $participant->{$field}, 'rpg_combat_id' => $combat->id]);
                     }
                     $combat->accepted_at = now('UTC');
                     $this->persist($combat, $this->engine->start($combat->participants->pluck('snapshot')->all(), $combat->distance, $combat->round_limit), $user);

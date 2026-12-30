@@ -144,7 +144,7 @@ function compatibilityIssues(string $code): array
             }
         }
         foreach ($node->getSubNodeNames() as $property) {
-            foreach (is_array($node->$property) ? $node->$property : [$node->$property] as $child) {
+            foreach (is_array($node->{$property}) ? $node->{$property} : [$node->{$property}] as $child) {
                 if ($child instanceof Node) {
                     $visit($child, $finally, $method);
                 }

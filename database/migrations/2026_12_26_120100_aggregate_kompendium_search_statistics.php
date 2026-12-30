@@ -64,7 +64,7 @@ return new class extends Migration
         foreach ($stored->orderBy('day')->orderBy('source')->orderBy('outcome')->lazy(1000) as $row) {
             $key = $row->day.'|'.$row->source.'|'.$row->outcome;
             foreach (['total', 'hybrid', 'slow'] as $metric) {
-                if (($counters[$key][$metric] ?? null) !== (int) $row->$metric) {
+                if (($counters[$key][$metric] ?? null) !== (int) $row->{$metric}) {
                     throw new RuntimeException('Abweichende Suchstatistik. Die Suchprotokolle bleiben erhalten.');
                 }
             }
