@@ -202,6 +202,7 @@ describe('playwright config smoke import', () => {
         vi.stubEnv('PLAYWRIGHT_REUSE_EXISTING_SERVER', undefined);
         vi.stubEnv('PLAYWRIGHT_RUN_TOKEN', undefined);
         vi.stubEnv('PLAYWRIGHT_USE_VITE_HOT', undefined);
+        vi.stubEnv('PLAYWRIGHT_SUITE', undefined);
         vi.resetModules();
     });
 
@@ -228,6 +229,9 @@ describe('playwright config smoke import', () => {
         expect(config.forbidOnly).toBe(false);
         expect(config.webServer.reuseExistingServer).toBe(true);
         expect(config.use.trace).toBe('retain-on-failure-and-retries');
+        expect(config.testMatch).toBeUndefined();
+        expect(config.testIgnore).toBeUndefined();
+        expect(config.fullyParallel).toBeUndefined();
     });
 
     it('reicht PLAYWRIGHT_USE_VITE_HOT explizit an den Webserver weiter', async () => {
@@ -256,5 +260,30 @@ describe('playwright config smoke import', () => {
             mode: 'on-first-retry',
             snapshots: { dom: true, aria: true, screen: true },
         });
+    });
+
+    it('teilt die Kartentests als eigene, testweise verteilte Gruppe ab', async () => {
+        const mapTestFiles = ['**/feature-lifecycle.spec.js', '**/maddraxiversum-states.spec.js'];
+        vi.stubEnv('PLAYWRIGHT_SUITE', 'maps');
+        const maps = (await import('../../playwright.config.js')).default;
+
+        expect(maps.testMatch).toEqual(mapTestFiles);
+        expect(maps.fullyParallel).toBe(true);
+        expect(maps.testIgnore).toBeUndefined();
+
+        vi.resetModules();
+        vi.stubEnv('PLAYWRIGHT_SUITE', 'other');
+        const other = (await import('../../playwright.config.js')).default;
+
+        // Beide Gruppen zusammen ergeben die ganze Suite: dieselbe Dateiliste, einmal ein-, einmal ausgeschlossen.
+        expect(other.testIgnore).toEqual(mapTestFiles);
+        expect(other.testMatch).toBeUndefined();
+        expect(other.fullyParallel).toBeUndefined();
+    });
+
+    it('lehnt eine unbekannte Testgruppe ab, statt stillschweigend alles auszufuehren', async () => {
+        vi.stubEnv('PLAYWRIGHT_SUITE', 'karten');
+
+        await expect(import('../../playwright.config.js')).rejects.toThrow('PLAYWRIGHT_SUITE must be "maps" or "other", got "karten".');
     });
 });
