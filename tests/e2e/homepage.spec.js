@@ -5,10 +5,13 @@ test('homepage shows MADDRAX Fanclub title', async ({ page }) => {
   await expect(page).toHaveTitle(/MADDRAX Fanclub/);
 });
 
+const currentYear = Number(new Intl.DateTimeFormat('en', { timeZone: 'Europe/Berlin', year: 'numeric' }).format(new Date()));
+const storyYear = String(currentYear + 530);
+
 test('the hero switches years without moving its call to action and respects reduced motion', async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'no-preference' });
     await page.goto('/');
-    const hero = page.getByRole('heading', { name: 'Willkommen im Jahr 2557', level: 1 });
+    const hero = page.getByRole('heading', { name: 'Willkommen im Jahr ' + storyYear, level: 1 });
     const year = hero.locator('.mx-year');
     const pause = hero.getByRole('checkbox', { name: 'Jahreswechsel anhalten' });
     const measure = time => year.evaluate((element, milliseconds) => {
@@ -28,8 +31,8 @@ test('the hero switches years without moving its call to action and respects red
     await page.locator('#playwright-disable-motion').evaluate(style => style.remove());
     await page.evaluate(() => document.fonts.ready);
     const start = await measure(1000);
-    expect(start.visible).toBe('2557');
-    expect(await measure(5000)).toEqual({ visible: '2027', top: start.top });
+    expect(start.visible).toBe(storyYear);
+    expect(await measure(5000)).toEqual({ visible: String(currentYear), top: start.top });
     expect(await measure(9000)).toEqual(start);
     await pause.focus();
     await page.keyboard.press('Space');

@@ -20,7 +20,7 @@ afterEach(function (): void {
 });
 
 test('component renders', function (): void {
-    Livewire::test(KompendiumSuche::class)->assertSee('Suchbegriff')->assertSeeHtml('data-testid="kompendium-search-help-button"')->assertSeeHtml('data-testid="kompendium-sort-field"')->assertSeeHtml('data-testid="kompendium-sort-direction"')->assertSet('sort', 'relevance')->assertSet('direction', 'desc')->assertOk();
+    Livewire::test(KompendiumSuche::class)->assertSee('Suchbegriff')->assertSeeHtml('data-testid="kompendium-search-help-button"')->assertSeeHtml('data-testid="kompendium-sort-field"')->assertSeeHtml('data-testid="kompendium-sort-direction"')->assertSee('Erstveröffentlichung')->assertSet('sort', 'relevance')->assertSet('direction', 'desc')->assertOk();
 });
 
 test('the search input explains the daily statistics and links to the privacy notice', function (): void {
@@ -108,7 +108,7 @@ test('component sortiert nach erstveroeffentlichungsdatum', function (): void {
     $user = User::factory()->create();
     KompendiumRoman::create(['dateiname' => '002 - Neuer Treffer.txt', 'dateipfad' => 'romane/maddrax/002 - Neuer Treffer.txt', 'serie' => 'maddrax', 'roman_nr' => 2, 'titel' => 'Neuer Treffer', 'erstveroeffentlicht_am' => '2024-01-01', 'hochgeladen_am' => now(), 'hochgeladen_von' => $user->id, 'status' => 'indexiert']);
     KompendiumRoman::create(['dateiname' => '001 - Alter Treffer.txt', 'dateipfad' => 'romane/maddrax/001 - Alter Treffer.txt', 'serie' => 'maddrax', 'roman_nr' => 1, 'titel' => 'Alter Treffer', 'erstveroeffentlicht_am' => '2020-01-01', 'hochgeladen_am' => now(), 'hochgeladen_von' => $user->id, 'status' => 'indexiert']);
-    Livewire::test(KompendiumSuche::class)->set('sort', 'first_published')->set('query', 'Aruula')->call('performSearch')->assertSeeInOrder(['Alter Treffer', 'Neuer Treffer'])->assertSee('Erstveroeffentlicht: 01.01.2020');
+    Livewire::test(KompendiumSuche::class)->set('sort', 'first_published')->set('query', 'Aruula')->call('performSearch')->assertSeeInOrder(['Alter Treffer', 'Neuer Treffer'])->assertSee('Erstveröffentlicht: 01.01.2020');
 });
 
 test('component serienfilter fuellt die seite mit spaeteren treffern aus der ausgewaehlten serie', function (): void {

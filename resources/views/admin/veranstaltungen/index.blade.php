@@ -25,7 +25,7 @@
                             <p class="mb-4">{{ $veranstaltung->untertitel }}</p>
                         @endif
                         <div class="mb-4 flex flex-wrap gap-2 text-sm">
-                            <x-badge :value="ucfirst($veranstaltung->status)" class="badge-outline" />
+                            <x-badge :value="\App\Models\Veranstaltung::STATUS_LABELS[$veranstaltung->status] ?? $veranstaltung->status" class="badge-outline" />
                             @if ($veranstaltung->ist_highlight && $veranstaltung->status === 'veroeffentlicht' && ! $veranstaltung->isPubliclyArchived() && $veranstaltung->datum_von)
                                 <x-badge value="Aktuelle Hauptveranstaltung" class="badge-primary" icon="o-star" />
                             @endif

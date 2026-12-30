@@ -67,8 +67,8 @@ final readonly class MaddraxikonStreakSummary
             'total' => (int) (clone $query)->sum('settled_points'), 'next' => $next,
             'pending' => $hasPending, 'today_pending' => $todayPending, 'today_status' => $todayStatus,
             'delayed' => $delayed, 'recalculating' => (bool) $recalculating,
-            'last_sync' => $sync?->last_succeeded_at?->setTimezone($this->settings->timezone())->format('d.m.Y. H:i'),
-            'last_confirmed' => $latest?->activity_date->format('d.m.Y.'),
+            'last_sync' => $sync?->last_succeeded_at?->setTimezone($this->settings->timezone())->format('d.m.Y, H:i'),
+            'last_confirmed' => $latest?->activity_date->format('d.m.Y'),
             'week' => array_slice($timeline, -7), 'month' => $timeline,
             'delay_hours' => max(1, (int) config('maddraxikon.evaluation_delay_hours', 24)),
         ];

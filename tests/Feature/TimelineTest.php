@@ -18,6 +18,7 @@ use App\Services\Timeline\TimelineExpansion2516;
 use App\Services\Timeline\TimelineExpansion2556;
 use App\Services\Timeline\TimelineParser;
 use App\Services\Timeline\TimelineWindow;
+use Carbon\CarbonImmutable;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\File;
@@ -243,7 +244,8 @@ test('AG edits are versioned and publication is explicit and restricted to the c
     $ag->users()->attach($user, ['role' => Role::Mitglied->value]);
     $this->get('/verwaltung/zeitleiste')->assertForbidden();
     config(['bildersuche.ag_team_id' => $ag->id]);
-    $this->get('/verwaltung/zeitleiste')->assertOk()->assertSee('Entwurf öffnen')->assertSee('3. Jahrhundert')->assertSee('25 ohne Heftangabe');
+    $created = CarbonImmutable::parse(app(TimelineEditions::class)->latest()->created_at);
+    $this->get('/verwaltung/zeitleiste')->assertOk()->assertSeeText('vom '.$created->format('d.m.Y, H:i').' Uhr')->assertSee('Entwurf öffnen')->assertSee('3. Jahrhundert')->assertSee('25 ohne Heftangabe');
     $this->get('/verwaltung/zeitleiste?ohne_heft=1')->assertOk()->assertSee('Amoz Roots')->assertDontSee('Kristall trifft den Mars');
     $this->get('/zeitleiste?entwurf=1')->assertSee('Spoiler')->assertDontSee('Der Blackout');
     $this->post('/zeitleiste/spoiler-bestaetigen?entwurf=1')->assertRedirect('/zeitleiste?entwurf=1');

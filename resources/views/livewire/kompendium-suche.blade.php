@@ -68,7 +68,7 @@
                     data-testid="kompendium-sort-field"
                 >
                     <option value="relevance">Relevanz</option>
-                    <option value="first_published">Erstveroeffentlichung</option>
+                    <option value="first_published">Erstveröffentlichung</option>
                 </select>
             </label>
 
@@ -222,7 +222,7 @@
                 </h3>
                 @if(!empty($hit['erstveroeffentlichtAmFormatted']))
                     <p class="mb-2 text-xs font-semibold uppercase tracking-[0.18em] text-base-content/75">
-                        Erstveroeffentlicht: {{ $hit['erstveroeffentlichtAmFormatted'] }}
+                        Erstveröffentlicht: {{ $hit['erstveroeffentlichtAmFormatted'] }}
                     </p>
                 @endif
                 {{-- Snippet-HTML ist sicher: Segmente werden mit e() escaped,

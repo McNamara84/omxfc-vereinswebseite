@@ -536,8 +536,8 @@ test('volk der tiefe chart visible when purchased', function (): void {
     $this->actingAs($user);
     $response = $this->get('/statistiken');
     $response->assertOk();
-    $response->assertSee('Bewertungen der Das Volk der Tiefe-Heftromane');
-    $response->assertSee('Das Volk der Tiefe-Heftromane je Autor:in');
+    $response->assertSee('Bewertungen der Heftromane „Das Volk der Tiefe“');
+    $response->assertSee('Heftromane „Das Volk der Tiefe“ je Autor:in');
     $response->assertSee('Volk der Tiefe Autor 1');
     $response->assertSee('Volk der Tiefe Co-Autor');
 });
@@ -549,8 +549,8 @@ test('volk der tiefe ratings chart locked when not purchased', function (): void
     $this->actingAs($user);
     $response = $this->get('/statistiken');
     $response->assertOk();
-    $response->assertSee('Bewertungen der Das Volk der Tiefe-Heftromane');
-    $response->assertSee('Das Volk der Tiefe-Heftromane je Autor:in');
+    $response->assertSee('Bewertungen der Heftromane „Das Volk der Tiefe“');
+    $response->assertSee('Heftromane „Das Volk der Tiefe“ je Autor:in');
     $response->assertSee($this->expectedBaxxLabel('volk-der-tiefe-bewertungen'));
 });
 
@@ -561,8 +561,8 @@ test('volk der tiefe author chart locked when not purchased', function (): void 
     $this->actingAs($user);
     $response = $this->get('/statistiken');
     $response->assertOk();
-    $response->assertSee('Bewertungen der Das Volk der Tiefe-Heftromane');
-    $response->assertSee('Das Volk der Tiefe-Heftromane je Autor:in');
+    $response->assertSee('Bewertungen der Heftromane „Das Volk der Tiefe“');
+    $response->assertSee('Heftromane „Das Volk der Tiefe“ je Autor:in');
     $response->assertSee($this->expectedBaxxLabel('volk-der-tiefe-autoren'));
 });
 
@@ -612,8 +612,8 @@ test('abenteurer charts visible when purchased', function (): void {
     $this->actingAs($user);
     $response = $this->get('/statistiken');
     $response->assertOk();
-    $response->assertSee('Bewertungen der Die Abenteurer-Heftromane');
-    $response->assertSee('Die Abenteurer-Heftromane je Autor:in');
+    $response->assertSee('Bewertungen der Heftromane „Die Abenteurer“');
+    $response->assertSee('Heftromane „Die Abenteurer“ je Autor:in');
     $response->assertSee('Abenteurer Autor 1');
     $response->assertSee('Abenteurer Co-Autor');
 });
@@ -625,8 +625,8 @@ test('abenteurer ratings chart locked when not purchased', function (): void {
     $this->actingAs($user);
     $response = $this->get('/statistiken');
     $response->assertOk();
-    $response->assertSee('Bewertungen der Die Abenteurer-Heftromane');
-    $response->assertSee('Die Abenteurer-Heftromane je Autor:in');
+    $response->assertSee('Bewertungen der Heftromane „Die Abenteurer“');
+    $response->assertSee('Heftromane „Die Abenteurer“ je Autor:in');
     $response->assertSee($this->expectedBaxxLabel('abenteurer-bewertungen'));
 });
 
@@ -637,8 +637,8 @@ test('abenteurer author chart locked when not purchased', function (): void {
     $this->actingAs($user);
     $response = $this->get('/statistiken');
     $response->assertOk();
-    $response->assertSee('Bewertungen der Die Abenteurer-Heftromane');
-    $response->assertSee('Die Abenteurer-Heftromane je Autor:in');
+    $response->assertSee('Bewertungen der Heftromane „Die Abenteurer“');
+    $response->assertSee('Heftromane „Die Abenteurer“ je Autor:in');
     $response->assertSee($this->expectedBaxxLabel('abenteurer-autoren'));
 });
 

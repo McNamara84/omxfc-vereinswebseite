@@ -46,9 +46,16 @@
                                             in_array($type, ['improved', 'changed']) => 'badge-info badge-soft',
                                             default => 'badge-neutral badge-soft',
                                         };
+                                        $label = match ($type) {
+                                            'new', 'added' => 'Neu',
+                                            'improved' => 'Verbessert',
+                                            'changed' => 'Geändert',
+                                            'fixed' => 'Behoben',
+                                            default => $matches[1],
+                                        };
                                     @endphp
                                     <span class="badge min-w-28 justify-center rounded-full px-3 py-3 text-center text-xs font-bold {{ $badgeClass }}">
-                                        {{ $matches[1] }}
+                                        {{ $label }}
                                     </span>
                                     <span class="flex-1 text-sm leading-relaxed text-base-content/76 sm:text-base">{{ $matches[2] }}</span>
                                 @else

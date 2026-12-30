@@ -9,7 +9,7 @@
     <header class="mx-command-hero">
         <p class="mx-kicker">Kommandozentrale</p>
         <h1>{{ $greeting }}@if($name), <span>{{ $name }}</span>@endif</h1>
-        <span class="mx-label">Waashton &nbsp; / &nbsp; 2557</span>
+        <span class="mx-label">Waashton &nbsp; / &nbsp; {{ \App\Support\StoryYear::current() }}</span>
     </header>
 
     <div class="mx-command-grid">

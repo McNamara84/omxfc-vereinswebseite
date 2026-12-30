@@ -17,7 +17,7 @@ class MeetingScheduleService
                 $this->ordinalLabel($meeting->week_of_month),
                 $this->weekdayLabel($meeting->weekday),
             ),
-            MeetingRhythmType::MonthlyDayOfMonth => sprintf('Monatlich jeden %d.', $meeting->day_of_month),
+            MeetingRhythmType::MonthlyDayOfMonth => sprintf('Monatlich am %d.', $meeting->day_of_month),
             MeetingRhythmType::EveryNWeeks => $this->everyNWeeksLabel($meeting),
             MeetingRhythmType::NoteOnly => $meeting->rhythm_note ?: 'Termin nach Hinweis',
         };
@@ -35,6 +35,20 @@ class MeetingScheduleService
             MeetingRhythmType::EveryNWeeks => $this->nextEveryNWeeks($meeting, $referenceDate),
             MeetingRhythmType::NoteOnly => null,
         };
+    }
+
+    /** @return list<CarbonImmutable> */
+    public function occurrencesBetween(Meeting $meeting, CarbonImmutable $from, CarbonImmutable $until): array
+    {
+        $occurrences = [];
+        $occurrence = $this->nextOccurrence($meeting, $from);
+
+        while ($occurrence && $occurrence <= $until) {
+            $occurrences[] = $occurrence;
+            $occurrence = $this->nextOccurrence($meeting, $occurrence->addMinute());
+        }
+
+        return $occurrences;
     }
 
     private function nextMonthlyNthWeekday(Meeting $meeting, CarbonImmutable $reference): ?CarbonImmutable

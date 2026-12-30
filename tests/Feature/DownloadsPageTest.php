@@ -22,3 +22,11 @@ test('downloads page shows member context and category sections', function (): v
     $response->assertSeeText('Was du hier findest');
     $response->assertSeeText('Klemmbaustein-Anleitungen');
 });
+
+test('downloads page counts files in German', function (): void {
+    $this->actingMember();
+    Download::factory()->create(['category' => 'Einzeln']);
+    Download::factory()->count(2)->create(['category' => 'Doppelt']);
+    $this->withoutVite()->get('/downloads')->assertOk()
+        ->assertSeeText('1 Datei in diesem Bereich')->assertSeeText('2 Dateien in diesem Bereich');
+});

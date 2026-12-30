@@ -60,7 +60,7 @@
         </x-chronik-entry>
 
         <x-chronik-entry date="22. November 2024">
-            <p>Von der Mitgliederversammlung wird Tanja zur 1. Vorsitzenden und Arndt zum 2. Vorsitznden gewählt. Zum Kassenwart wird Markus berufen.</p>
+            <p>Von der Mitgliederversammlung wird Tanja zur 1. Vorsitzenden und Arndt zum 2. Vorsitzenden gewählt. Zum Kassenwart wird Markus berufen.</p>
         </x-chronik-entry>
 
         <h2 id="jahr-2025">2025</h2>

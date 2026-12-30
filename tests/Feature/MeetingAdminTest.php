@@ -24,6 +24,11 @@ test('admin page loads for admin', function (): void {
     $this->get('/admin/treffen')->assertOk()->assertSee('Treffen - Admin');
 });
 
+test('admin page explains which meetings are public', function (): void {
+    $this->actingAdmin();
+    $this->get('/admin/treffen')->assertOk()->assertSeeText('erscheinen auch öffentlich unter /termine, außer beim Rhythmus „Nur als Hinweistext“.');
+});
+
 test('admin page loads for vorstand', function (): void {
     $this->actingVorstand();
     $this->get('/admin/treffen')->assertOk()->assertSee('Treffen - Admin');

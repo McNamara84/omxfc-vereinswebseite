@@ -38,7 +38,7 @@
                     placeholder="(Neue Umfrage)"
                     :options="$this->polls->map(fn($poll) => [
                         'id' => $poll->id,
-                        'name' => '#' . $poll->id . ' – ' . \Illuminate\Support\Str::limit($poll->question, 60) . ' (' . $poll->status->value . ')'
+                        'name' => '#' . $poll->id . ' – ' . \Illuminate\Support\Str::limit($poll->question, 60) . ' (' . $poll->status->label() . ')'
                     ])"
                     option-value="id"
                     option-label="name"
@@ -93,7 +93,7 @@
                     <div class="label">
                         <span class="label-text font-medium">Status</span>
                     </div>
-                    <x-badge class="mt-2" :value="$status" icon="o-clipboard-document-list" />
+                    <x-badge class="mt-2" :value="\App\Enums\PollStatus::tryFrom($status)?->label() ?? $status" icon="o-clipboard-document-list" />
                 </div>
             </div>
 

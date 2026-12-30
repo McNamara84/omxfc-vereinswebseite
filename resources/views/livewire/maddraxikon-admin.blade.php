@@ -51,7 +51,7 @@
             @endif
             <ul class="mt-4 divide-y divide-base-content/10">
                 @forelse($streakBookings as $booking)
-                    <li class="flex flex-wrap justify-between gap-2 py-2 text-sm"><span>{{ $booking->user->name }} · {{ $booking->day->activity_date->format('d.m.Y.') }} · {{ $booking->reason === 'daily_bonus' ? 'Serienbonus' : 'Neuberechnung' }} ({{ $booking->previous_points }} → {{ $booking->target_points }})</span><strong>{{ $booking->points_delta > 0 ? '+' : '' }}{{ $booking->points_delta }} Baxx</strong></li>
+                    <li class="flex flex-wrap justify-between gap-2 py-2 text-sm"><span>{{ $booking->user->name }} · {{ $booking->day->activity_date->format('d.m.Y') }} · {{ $booking->reason === 'daily_bonus' ? 'Serienbonus' : 'Neuberechnung' }} ({{ $booking->previous_points }} → {{ $booking->target_points }})</span><strong>{{ $booking->points_delta > 0 ? '+' : '' }}{{ $booking->points_delta }} Baxx</strong></li>
                 @empty<li class="text-sm text-base-content/75">Noch keine Bonusbuchungen.</li>@endforelse
             </ul>
         </x-ui.panel>

@@ -2026,7 +2026,15 @@ Weitere Befehle stehen über `php artisan list` zur Verfügung.
 
 ### Vereinskalender und Nutzungsstatistik
 
-`/termine` liest die nächsten sechs Monate ausschließlich aus dem Cache. Der
+`/termine` zeigt die nächsten sechs Monate aus zwei Quellen. Für Online-Treffen
+führt die Tabelle `meetings`, die auch `/treffen` und die Kommandozentrale nutzen.
+Gepflegt wird sie unter „Treffen verwalten“. Öffentlich erscheinen nur Titel und
+Zeiten aktiver Treffen. Alle anderen Termine kommen aus dem Google-Kalender. Ein
+Google-Termin entfällt, wenn am selben Tag ein Treffen mit passendem Titel
+stattfindet. Dafür muss ein Titel mit dem anderen beginnen („CHATDRAX“ und
+„CHATDRAX 2.0“).
+
+Google-Termine liest die Seite ausschließlich aus dem Cache. Der
 Scheduler lädt den öffentlichen iCalendar-Feed alle 15 Minuten. Webserver und
 Scheduler müssen denselben persistenten Cache nutzen. Nach der ersten
 Installation oder nach dem Leeren des Caches kann `php artisan calendar:refresh`

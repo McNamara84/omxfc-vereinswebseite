@@ -55,7 +55,7 @@
                     <label class="form-control w-full">
                         <span class="label-text mb-1 block text-sm font-medium">Status</span>
                         <select name="status" x-model="status" class="select select-bordered w-full">
-                            @foreach (['entwurf' => 'Entwurf', 'veroeffentlicht' => 'Veröffentlicht', 'archiviert' => 'Archiviert'] as $value => $label)
+                            @foreach (\App\Models\Veranstaltung::STATUS_LABELS as $value => $label)
                                 @if ($value !== 'archiviert' || $veranstaltung->status === 'archiviert' || auth()->user()->can('archive', $veranstaltung))
                                     <option value="{{ $value }}" @selected(old('status', $veranstaltung->status) === $value)>{{ $label }}</option>
                                 @endif

@@ -246,3 +246,12 @@ test('the wallet links to the shop only while it is active', function (): void {
     BaxxShopSetting::setPageActive(true);
     $this->get('/belohnungen')->assertOk()->assertSeeHtml('class="mx-row-link" href="'.route('baxx-kaufen').'"');
 });
+
+test('categories count their rewards in German', function (): void {
+    $this->actingMember();
+    Reward::factory()->create(['category' => 'Einzeln']);
+    Reward::factory()->count(2)->create(['category' => 'Doppelt']);
+    Livewire::test(BelohnungenIndex::class)->set('categoryFilter', 'Einzeln')
+        ->assertSeeText('1 Belohnung')->assertDontSeeText('1 Belohnungen')->assertDontSeeText('Features')
+        ->set('categoryFilter', 'Doppelt')->assertSeeText('2 Belohnungen');
+});

@@ -4,22 +4,27 @@ declare(strict_types=1);
 
 namespace App\Services;
 
+use App\Models\Meeting;
 use Carbon\CarbonImmutable;
 use DateTimeZone;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Str;
 use RuntimeException;
 use Sabre\VObject\Component\VCalendar;
 use Sabre\VObject\DateTimeParser;
 use Sabre\VObject\Reader;
 
-final class PublicCalendar
+final readonly class PublicCalendar
 {
     private const string ID = '799a3f454cceabef883bba88ebc124552a7131ad769069bcd2b62dbfdc711c0f@group.calendar.google.com';
 
     private const string CACHE_KEY = 'public-calendar:v1';
 
     private const int MAX_BYTES = 2_000_000;
+
+    public function __construct(private MeetingScheduleService $schedule) {}
 
     public function refresh(): int
     {
@@ -84,7 +89,10 @@ final class PublicCalendar
         $now = CarbonImmutable::now('Europe/Berlin')->locale('de');
         $updated = isset($data['updated']) ? $now->setTimestamp($data['updated']) : null;
 
+        $meetings = $this->meetings($now);
         $months = collect($data['events'] ?? [])
+            ->reject(fn (array $event) => $this->isManagedMeeting($event, $meetings))
+            ->concat($meetings)
             ->filter(fn (array $event) => $event['end'] > $now->timestamp || $event['start'] >= $now->timestamp)
             ->sortBy('start')
             ->map(function (array $event) use ($now): array {
@@ -105,5 +113,57 @@ final class PublicCalendar
             'updated' => $updated,
             'stale' => $updated && $updated->lt($now->subMinutes(30)),
         ];
+    }
+
+    /**
+     * The managed meetings are the leading source, Google only adds other events.
+     *
+     * @return Collection<int, array{title: string, location: string, start: int, end: int, allDay: bool}>
+     */
+    private function meetings(CarbonImmutable $now): Collection
+    {
+        // Starting yesterday keeps meetings listed that run past midnight.
+        $from = $now->subDay()->startOfDay();
+        $until = $now->addMonthsNoOverflow(6);
+
+        return Meeting::query()->active()->ordered()->get()->toBase()
+            ->flatMap(fn (Meeting $meeting): array => array_map(fn (CarbonImmutable $start): array => [
+                'title' => $meeting->title,
+                'location' => '',
+                'start' => $start->getTimestamp(),
+                'end' => $this->meetingEnd($meeting, $start)->getTimestamp(),
+                'allDay' => false,
+            ], $this->schedule->occurrencesBetween($meeting, $from, $until)));
+    }
+
+    private function meetingEnd(Meeting $meeting, CarbonImmutable $start): CarbonImmutable
+    {
+        if (blank($meeting->time_to)) {
+            return $start;
+        }
+
+        $end = $start->setTimeFromTimeString($meeting->time_to);
+
+        return $end < $start ? $end->addDay() : $end;
+    }
+
+    /**
+     * Only the same day counts as a duplicate, so moved and special events stay visible.
+     *
+     * @param  array{title: string, start: int, allDay: bool}  $event
+     * @param  Collection<int, array{title: string, location: string, start: int, end: int, allDay: bool}>  $meetings
+     */
+    private function isManagedMeeting(array $event, Collection $meetings): bool
+    {
+        if ($event['allDay']) {
+            return false;
+        }
+
+        $day = fn (int $timestamp): string => CarbonImmutable::createFromTimestamp($timestamp, 'Europe/Berlin')->toDateString();
+        $words = fn (string $title): string => Str::lower(Str::squish($title)).' ';
+        $title = $words($event['title']);
+
+        return $meetings->contains(fn (array $meeting): bool => $day($meeting['start']) === $day($event['start'])
+            && (str_starts_with($title, $words($meeting['title'])) || str_starts_with($words($meeting['title']), $title)));
     }
 }

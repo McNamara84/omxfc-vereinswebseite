@@ -1,5 +1,24 @@
 [
   {
+    "version": "2.0.0",
+    "pub_date": "2026-12-31",
+    "notes": [
+      "[New] Die ganze Website hat ein neues Design. Startseite, Vereinsseiten, Kommandozentrale, Mitgliederbereich und Verwaltung sind einheitlich gestaltet und auf dem Handy besser bedienbar.",
+      "[New] Die Maddrax-Zeitleiste ordnet die Ereignisse der Serie nach Jahren, mit Suche, vier Zoomstufen und Quellenangaben. Der Zugang kostet einmalig 100 Baxx. Ehrenmitglieder und die AG Maddraxikon haben freien Zugang.",
+      "[New] Auf der Maddraxiversum-Karte lassen sich 21 weitere Gebiete einzeln für 10 bis 50 Baxx freischalten, von Maryland, Floydaa und Texx über Calfoonien und Alaska bis Tschukotka und in die Nordwest-Territorien.",
+      "[New] Die Karte hat eine Suche nach Orten und Landschaften. Sie versteht auch heutige Namen und lässt sich für 50 Baxx freischalten.",
+      "[Improved] Die Terminseite zeigt Vereinskalender und Online-Treffen in einer gemeinsamen Liste. Dein Browser verbindet sich erst mit Google, wenn du den Kalender dort öffnest.",
+      "[Improved] Die Statistiken für Seitenaufrufe und die Kompendium-Suche kommen ohne Bezug zu einzelnen Mitgliedern aus.",
+      "[Improved] Bilder in der Fotogalerie, bei Ehrenmitgliedern, Profilen und Fanfictions laden in passender Größe und damit deutlich schneller.",
+      "[Improved] Reiserouten, Kartennebel und Übergänge auf der Maddraxiversum-Karte sind an vielen Stellen genauer.",
+      "[Improved] Fortschrittsbalken, Datumszeilen und Kommentarfelder sind besser lesbar und leichter zu bedienen.",
+      "[Fixed] Die Seite für unbekannte Adressen erkennt, ob du angemeldet bist, und führt dich zurück zur Kommandozentrale.",
+      "[Fixed] Das Kompendium findet auch Namen, die nur aus Sonderzeichen bestehen.",
+      "[Fixed] Beim Löschen eines Kontos bleiben Buchungen im Kassenbuch erhalten, und Arbeitsgruppen gehen an ein anderes Mitglied über.",
+      "[Fixed] Tippfehler, falsche Mehrzahlformen und englische Bezeichnungen auf vielen Seiten sind korrigiert."
+    ]
+  },
+  {
     "version": "1.22.0",
     "pub_date": "2026-12-24",
     "notes": [

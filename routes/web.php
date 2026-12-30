@@ -97,6 +97,7 @@ use App\Models\Poll;
 use App\Models\TeamInvitation;
 use App\Models\Veranstaltung;
 use App\Services\MaddraxiversumAccess;
+use Illuminate\Foundation\Http\Middleware\PreventRequestForgery;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 
@@ -768,3 +769,10 @@ Route::middleware(['auth', 'verified', 'redirect.if.anwaerter'])->group(function
         Route::delete('/kommentar/{comment}', [ReviewCommentController::class, 'destroy'])->name('comments.destroy');
     });
 });
+
+// Runs the web group for unknown addresses, so the 404 page knows who is signed in.
+// Covers all methods: a GET-only fallback would turn 404 into 405 for the others.
+Route::match(['GET', 'POST', 'PUT', 'PATCH', 'DELETE'], '{fallbackPlaceholder}', fn () => abort(404))
+    ->where('fallbackPlaceholder', '.*')
+    ->withoutMiddleware(PreventRequestForgery::class)
+    ->fallback();

@@ -79,15 +79,15 @@ class StatistikController extends Controller
             ['id' => 'zyklus-weltenriss', 'label' => 'Bewertungen des Weltenriss-Zyklus'],
             ['id' => 'zyklus-amraka', 'label' => 'Bewertungen des Amraka-Zyklus'],
             ['id' => 'zyklus-weltrat', 'label' => 'Bewertungen des Weltrat-Zyklus'],
-            ['id' => 'abenteurer-bewertungen', 'label' => 'Bewertungen der Die Abenteurer-Heftromane'],
-            ['id' => 'abenteurer-autoren', 'label' => 'Die Abenteurer-Heftromane je Autor:in'],
+            ['id' => 'abenteurer-bewertungen', 'label' => 'Bewertungen der Heftromane „Die Abenteurer“'],
+            ['id' => 'abenteurer-autoren', 'label' => 'Heftromane „Die Abenteurer“ je Autor:in'],
             ['id' => 'hardcover-bewertungen', 'label' => 'Bewertungen der Hardcover'],
             ['id' => 'hardcover-autoren', 'label' => 'Maddrax-Hardcover je Autor:in'],
             ['id' => 'top-themen', 'label' => 'TOP20 Maddrax-Themen'],
             ['id' => 'mission-mars-bewertungen', 'label' => 'Bewertungen der Mission Mars-Heftromane'],
             ['id' => 'mission-mars-autoren', 'label' => 'Mission Mars-Heftromane je Autor:in'],
-            ['id' => 'volk-der-tiefe-bewertungen', 'label' => 'Bewertungen der Das Volk der Tiefe-Heftromane'],
-            ['id' => 'volk-der-tiefe-autoren', 'label' => 'Das Volk der Tiefe-Heftromane je Autor:in'],
+            ['id' => 'volk-der-tiefe-bewertungen', 'label' => 'Bewertungen der Heftromane „Das Volk der Tiefe“'],
+            ['id' => 'volk-der-tiefe-autoren', 'label' => 'Heftromane „Das Volk der Tiefe“ je Autor:in'],
             ['id' => 'zweitausendzwoelf-bewertungen', 'label' => 'Bewertungen der 2012-Heftromane'],
             ['id' => 'zweitausendzwoelf-autoren', 'label' => '2012-Heftromane je Autor:in'],
             ['id' => 'lieblingsthemen', 'label' => 'TOP10 Lieblingsthemen'],
@@ -417,7 +417,7 @@ class StatistikController extends Controller
         $missionMarsLabels = $missionMarsCycle->pluck('nummer');
         $missionMarsValues = $missionMarsCycle->pluck('bewertung');
 
-        // ── Card 32 – Bewertungen der Das Volk der Tiefe-Heftromane ──────────────
+        // ── Card 32 – Bewertungen der Heftromane „Das Volk der Tiefe“ ──────────────
         $volkDerTiefeCycle = $volkDerTiefeNovels->sortBy('nummer');
         $volkDerTiefeLabels = $volkDerTiefeCycle->pluck('nummer');
         $volkDerTiefeValues = $volkDerTiefeCycle->pluck('bewertung');
@@ -426,7 +426,7 @@ class StatistikController extends Controller
         $zweitausendzwoelfLabels = $zweitausendzwoelfCycle->pluck('nummer');
         $zweitausendzwoelfValues = $zweitausendzwoelfCycle->pluck('bewertung');
 
-        // ── Card 34 – Bewertungen der Die Abenteurer-Heftromane ──────────
+        // ── Card 34 – Bewertungen der Heftromane „Die Abenteurer“ ──────────
         $abenteurerCycle = $abenteurerNovels->sortBy('nummer');
         $abenteurerLabels = $abenteurerCycle->pluck('nummer');
         $abenteurerValues = $abenteurerCycle->pluck('bewertung');

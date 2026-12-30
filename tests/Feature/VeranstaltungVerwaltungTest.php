@@ -10,6 +10,7 @@ use App\Models\Veranstaltung;
 use App\Models\VeranstaltungsAbschnitt;
 use App\Models\VeranstaltungsMerchartikel;
 use Illuminate\Support\Facades\Config;
+use Symfony\Component\DomCrawler\Crawler;
 use Tests\TestCase;
 
 pest()->extend(TestCase::class)->use(VeranstaltungVerwaltungTestFixtures::class);
@@ -127,3 +128,11 @@ test('admin can add and update markdown section', function (): void {
         ->and($abschnitt->sort_order)->toBe(3)
         ->and($abschnitt->markdown_inhalt)->toContain('Neue Antwort');
 });
+
+test('event management index shows the status in German', function (string $status, string $label): void {
+    $admin = $this->createUserWithRole(Role::Admin);
+    Veranstaltung::query()->update(['status' => $status]);
+    $html = $this->withoutVite()->actingAs($admin)->get(route('admin.veranstaltungen.index'))->assertOk()->getContent();
+    $badges = (new Crawler($html))->filter('.badge-outline')->each(fn (Crawler $badge): string => trim($badge->text()));
+    expect($badges)->toContain($label)->not->toContain(ucfirst($status) === $label ? '' : ucfirst($status));
+})->with([['entwurf', 'Entwurf'], ['veroeffentlicht', 'Veröffentlicht'], ['archiviert', 'Archiviert']]);

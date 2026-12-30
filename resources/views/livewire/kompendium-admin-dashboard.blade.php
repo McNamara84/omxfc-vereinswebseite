@@ -245,7 +245,7 @@
                             <th>Nr.</th>
                             <th>Titel</th>
                             <th>Zyklus</th>
-                            <th>Erstveroeffentlicht</th>
+                            <th>Erstveröffentlicht</th>
                             <th>Status</th>
                             <th>Hochgeladen</th>
                             <th class="text-right">Aktionen</th>
@@ -415,10 +415,10 @@
                     data-testid="edit-titel" />
 
                 <x-input
-                    label="Erstveroeffentlicht am"
+                    label="Erstveröffentlicht am"
                     type="date"
                     wire:model="editErstveroeffentlichtAm"
-                    hint="Leer lassen, um das Datum aus den Serien-Metadaten zu uebernehmen, falls vorhanden."
+                    hint="Leer lassen, um das Datum aus den Serien-Metadaten zu übernehmen, falls vorhanden."
                     data-testid="edit-erstveroeffentlicht-am" />
 
                 @error('editTitel')

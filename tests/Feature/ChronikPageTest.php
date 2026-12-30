@@ -22,6 +22,7 @@ test('chronik page shows timeline sections and single main heading', function ()
     $response->assertSee('aria-label="Meilensteine des Vereins"', false);
     $response->assertSee('aria-label="Nächstes Bild"', false);
     $response->assertSeeText('Heute');
+    $response->assertSeeText('Arndt zum 2. Vorsitzenden gewählt');
     $response->assertSee('alt="Gründungsversammlung in Berlin 2023"', false);
     $response->assertSee('width="1600"', false);
     $response->assertSee('height="900"', false);

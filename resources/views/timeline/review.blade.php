@@ -4,7 +4,7 @@
         <h1>Zeitleiste prüfen</h1>
         @if($errors->any())<p role="alert">{{ $errors->first() }}</p>@endif
         @if(session('timeline'))<p role="status">{{ session('timeline') }}</p>@endif
-        <p>Ausgabe {{ $edition->id }} vom {{ $edition->created_at }} · {{ count($draft['pages']) }} Artikel · {{ count($draft['events']) }} Ereignisse</p>
+        <p>Ausgabe {{ $edition->id }} vom {{ \Illuminate\Support\Carbon::parse($edition->created_at)->format('d.m.Y, H:i') }} Uhr · {{ count($draft['pages']) }} Artikel · {{ count($draft['events']) }} Ereignisse</p>
         <details>
             <summary>{{ count($gaps) }} Zeitartikel ohne Inhalt im Import</summary>
             <ul>@foreach($gaps as $gap)<li>{{ $gap }}</li>@endforeach</ul>
