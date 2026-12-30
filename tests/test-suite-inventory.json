@@ -473,6 +473,21 @@
     "seeders": []
   },
   {
+    "file": "tests/e2e/lesbarkeit.spec.js",
+    "runner": "playwright",
+    "laravel": false,
+    "database": false,
+    "methods": [
+      "overview and details are readable and have no axe violations",
+      "longest status and highest value fit into their cells at ${width} px",
+      "header badges on ${path} are opaque and readable",
+      "activity date lines cover the scrolling feed across its full width",
+      "shrinks to its icon and keeps its accessible name",
+      "covers nothing at the end of ${path}"
+    ],
+    "seeders": []
+  },
+  {
     "file": "tests/e2e/maddraxikon-streak.spec.js",
     "runner": "playwright",
     "laravel": false,
@@ -922,9 +937,10 @@
     "database": false,
     "methods": [
       "membership validation preserves values and focuses linked server errors",
+      "profile keeps password fields aligned and confirms a password change",
       "review editing protects unsaved text and saves without an extra leave prompt",
       "governance can reach pending challenges and confirm a completion",
-      "mobile dashboard quick actions precede statistics and anchor opens governance details"
+      "mobile dashboard tasks precede statistics and anchor opens governance details"
     ],
     "seeders": []
   },
@@ -1163,7 +1179,9 @@
       "all roles filled accessor",
       "release year accessor",
       "release year accessor handles invalid date",
-      "release year accessor handles nonexistent date"
+      "release year accessor handles nonexistent date",
+      "planned release period ignores the current time",
+      "planned release period is empty for unusable dates"
     ],
     "seeders": []
   },
@@ -2221,6 +2239,15 @@
       "index uses compact role filter labels",
       "index sorts by planned release date",
       "index displays statistics cards",
+      "next episode countdown counts calendar days at any time of day",
+      "next episode countdown matches the calendar while the clock is running",
+      "next episode shows today on the release day",
+      "next episode names the planned period instead of a day",
+      "next episode is empty once the planned month is over",
+      "next episode prefers the more precise date",
+      "next episode shows special characters in the title once",
+      "progress meters show their values as text outside of the bar",
+      "index names the select filters",
       "index counts unique unfilled role names",
       "admin can view episode details",
       "episode show displays previous speaker hint",
@@ -4681,6 +4708,19 @@
       "author can delete own comment",
       "vorstand can delete any comment",
       "comment forms have unique ids"
+    ],
+    "seeders": []
+  },
+  {
+    "file": "tests/Feature/ReviewCommentFormTest.php",
+    "runner": "php-feature",
+    "laravel": true,
+    "database": true,
+    "methods": [
+      "review page has unique ids and a label for every comment field",
+      "blank comment marks only the submitted field",
+      "comment fields submit their own id",
+      "failed edit keeps the edit form open"
     ],
     "seeders": []
   },
