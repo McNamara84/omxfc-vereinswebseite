@@ -236,8 +236,8 @@ test('rejected upload keeps photos marked for removal', function (): void {
         ->set('newPhotos', [$this->brokenPhoto()])
         ->call('save')
         ->assertHasErrors('newPhotos');
-    expect(substr_count($form->html(), '„defekt.jpg“: Das Bild konnte nicht verarbeitet werden.'))->toBe(1);
-    expect($fanfiction->refresh()->photos)->toBe([$path])
+    expect(substr_count($form->html(), '„defekt.jpg“: Das Bild konnte nicht verarbeitet werden.'))->toBe(1)
+        ->and($fanfiction->refresh()->photos)->toBe([$path])
         ->and(Storage::disk('public')->allFiles('fanfiction'))->toBe([$path]);
 });
 
