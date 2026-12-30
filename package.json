@@ -14,7 +14,7 @@
         "docker:dev:up": "docker compose --env-file .env.docker.dev.local -f docker-compose.dev.yml up -d --build",
         "docker:dev:down": "docker compose --env-file .env.docker.dev.local -f docker-compose.dev.yml down --remove-orphans",
         "docker:dev:logs": "docker compose --env-file .env.docker.dev.local -f docker-compose.dev.yml logs -f --tail=200",
-        "docker:dev:test:php": "docker compose --env-file .env.docker.dev.local -f docker-compose.dev.yml exec -T -e APP_ENV=testing -e DB_CONNECTION=sqlite -e DB_DATABASE=:memory: -e CACHE_STORE=array -e SESSION_DRIVER=array -e QUEUE_CONNECTION=sync -e SCOUT_DRIVER=null -e MADDRAXIKON_IDENTITY_HMAC_PEPPERS=test-v1:0123456789abcdef0123456789abcdef app php artisan test",
+        "docker:dev:test:php": "docker compose --env-file .env.docker.dev.local -f docker-compose.dev.yml exec -T -e APP_ENV=testing -e MADDRAXIKON_STREAKS_ENABLED=false -e VIEW_COMPILED_PATH=/tmp/omxfc-testing-views -e DB_CONNECTION=sqlite -e DB_DATABASE=:memory: -e CACHE_STORE=array -e SESSION_DRIVER=array -e QUEUE_CONNECTION=sync -e SCOUT_DRIVER=null -e MADDRAXIKON_IDENTITY_HMAC_PEPPERS=test-v1:0123456789abcdef0123456789abcdef app php artisan test",
         "docker:dev:test:vitest": "docker compose --env-file .env.docker.dev.local -f docker-compose.dev.yml exec -T vite npm run test:vitest",
         "test": "vitest run --config vitest.config.js",
         "test:coverage": "vitest run --config vitest.config.js --coverage",

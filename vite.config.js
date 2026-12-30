@@ -29,6 +29,8 @@ export default defineConfig(({ command }) => ({
     resolve: {
         alias: {
             '@': path.resolve(currentDir, 'resources/js'),
+            // Dev CSS resolves /images against Vite, while Nginx serves it in production.
+            ...(command === 'serve' ? { '/images': path.resolve(currentDir, 'public/images') } : {}),
             // Fuer @plugin "daisyui" in resources/css/app.css den JS-Package-Entry erzwingen.
             'daisyui/theme': require.resolve('daisyui/theme'),
             daisyui: daisyuiEntry,
@@ -41,6 +43,10 @@ export default defineConfig(({ command }) => ({
             port: vitePort,
             strictPort: true,
             origin: viteOrigin,
+            // Laravel otherwise uses the asset server's origin for CORS as well.
+            cors: process.env.APP_URL
+                ? { origin: [new URL(process.env.APP_URL).origin, viteOrigin] }
+                : undefined,
             hmr: {
                 host: viteHmrHost,
                 port: vitePort,

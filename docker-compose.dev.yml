@@ -34,7 +34,7 @@ x-app-environment: &app-environment
   TYPESENSE_PORT: 8108
   TYPESENSE_PROTOCOL: http
   TYPESENSE_API_KEY: ${DOCKER_DEV_TYPESENSE_API_KEY:-local-dev-typesense-key}
-  TRUSTED_PROXIES: ${DOCKER_DEV_TRUSTED_PROXIES:-*}
+  TRUSTED_PROXIES: ${DOCKER_DEV_TRUSTED_PROXIES:-127.0.0.1}
   VITE_PORT: ${DOCKER_DEV_VITE_PORT:-5173}
   VITE_HMR_HOST: ${DOCKER_DEV_VITE_HMR_HOST:-localhost}
   VITE_DEV_SERVER_URL: ${DOCKER_DEV_VITE_DEV_SERVER_URL:-http://localhost:5173}
@@ -197,6 +197,8 @@ services:
     volumes:
       - .:/workspace
       - node-modules:/workspace/node_modules
+      # Tailwind scans the Composer templates listed in resources/css/app.css.
+      - vendor:/workspace/vendor:ro
     networks:
       - omxfc-dev-network
 
