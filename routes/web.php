@@ -768,3 +768,6 @@ Route::middleware(['auth', 'verified', 'redirect.if.anwaerter'])->group(function
         Route::delete('/kommentar/{comment}', [ReviewCommentController::class, 'destroy'])->name('comments.destroy');
     });
 });
+
+// Runs the web group for unknown addresses, so the 404 page knows who is signed in.
+Route::fallback(fn () => abort(404));

@@ -48,7 +48,7 @@ test('both bulk exports reject links, missing two factor and stale credentials',
     Log::spy();
     $url = route($route);
     $admin = $this->actingAdmin();
-    $this->get($url)->assertStatus(405);
+    $this->get($url)->assertNotFound();
     $this->withSession(['auth.password_confirmed_at' => time()])->post($url)->assertSessionHasErrors('password');
     $failure = $this->post($url, ['password' => 'not-the-password'])->assertSessionHasErrors('password');
     if ($route === 'kompendium.admin.romane.download-all') {
