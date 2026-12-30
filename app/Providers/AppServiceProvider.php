@@ -44,7 +44,6 @@ use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\Context;
 use Illuminate\Support\Facades\Event;
-use Illuminate\Support\Facades\Process;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Schema;
@@ -170,32 +169,7 @@ class AppServiceProvider extends ServiceProvider
 
         RateLimiter::for('maddraxikon-oauth-disconnect', fn ($request) => Limit::perMinute(3)->by(($request->user()?->id ?? 'guest').'|'.$request->ip()));
 
-        $version = Config::get('app.version');
-
-        if ($version === null || $version === '0.0.0') {
-            $version = '0.0.0';
-
-            try {
-                $commit = '';
-                $revList = Process::run(['git', 'rev-list', '--tags', '--max-count=1']);
-
-                if ($revList->successful()) {
-                    $commit = trim($revList->output());
-                }
-
-                if ($commit !== '') {
-                    $describe = Process::run(['git', 'describe', '--tags', $commit]);
-
-                    if ($describe->successful()) {
-                        $version = trim($describe->output());
-                    }
-                }
-            } catch (\Throwable) {
-                // use default version
-            }
-        }
-
-        View::share('appVersion', $version);
+        View::share('appVersion', Config::get('app.version'));
 
         View::composer(['layouts.app', 'layouts.guest', 'layouts.member'], function ($view) {
             try {

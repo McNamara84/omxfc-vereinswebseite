@@ -1,5 +1,7 @@
 <?php
 
+use App\Support\ReleaseNotes;
+
 return [
 
     /*
@@ -21,12 +23,12 @@ return [
     |--------------------------------------------------------------------------
     |
     | This value represents the version of your application and will be
-    | displayed in the application's footer. It can be set via the
-    | APP_VERSION environment variable.
+    | displayed in the application's footer. It is the newest release in
+    | public/changelog.json, so a release needs no second change here.
     |
     */
 
-    'version' => env('APP_VERSION', '1.21.0'),
+    'version' => ReleaseNotes::currentVersion(dirname(__DIR__).'/public/changelog.json'),
 
     /*
     |--------------------------------------------------------------------------
