@@ -25,22 +25,22 @@
                     <div><span class="font-medium">Autor:</span> {{ $this->episode->author }}</div>
                     <div><span class="font-medium">Ziel-EVT:</span> {{ $this->episode->planned_release_date }}</div>
                     <div><span class="font-medium">Status:</span> {{ $this->episode->status->value }}</div>
-                    <div class="md:col-span-2">
-                        <span class="font-medium">Fortschritt:</span>
-                        <div class="w-full bg-base-200 rounded-full h-4 mt-1">
-                            <div class="h-4 rounded-full text-xs font-medium text-center leading-none text-white" style="width: {{ $this->episode->progress }}%; background-color: hsl({{ $this->episode->progressHue() }}, 100%, 40%);">
-                                {{ $this->episode->progress }}%
-                            </div>
-                        </div>
-                    </div>
-                    <div class="md:col-span-2">
-                        <span class="font-medium">Rollen besetzt:</span>
-                        <div class="w-full bg-base-200 rounded-full h-4 mt-1">
-                            <div class="h-4 rounded-full text-xs font-medium text-center leading-none text-white" style="width: {{ $this->episode->rolesFilledPercent() }}%; background-color: hsl({{ $this->episode->rolesHue() }}, 100%, 40%);">
-                                {{ $this->episode->roles_filled }}/{{ $this->episode->roles_total }}
-                            </div>
-                        </div>
-                    </div>
+                    <x-ui.progress-meter
+                        class="md:col-span-2"
+                        label="Fortschritt"
+                        :value="$this->episode->progress.' %'"
+                        :percent="$this->episode->progress"
+                        :hue="$this->episode->progressHue()"
+                        :description="'Fortschritt der Folge: '.$this->episode->status->value.', '.$this->episode->progress.' % abgeschlossen'"
+                    />
+                    <x-ui.progress-meter
+                        class="md:col-span-2"
+                        label="Rollen besetzt"
+                        :value="$this->episode->roles_filled.'/'.$this->episode->roles_total"
+                        :percent="$this->episode->rolesFilledPercent()"
+                        :hue="$this->episode->rolesHue()"
+                        :description="'Rollenbesetzung: '.$this->episode->roles_filled.' von '.$this->episode->roles_total"
+                    />
                     @if($this->episode->roles->isNotEmpty())
                     <div class="md:col-span-2">
                         <span class="font-medium">Rollen:</span>

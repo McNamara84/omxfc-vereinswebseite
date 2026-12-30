@@ -25,7 +25,7 @@ afterEach(function (): void {
 test('admin can view index and episodes', function (): void {
     $user = $this->actingMember('Admin');
     $episode = AudiobookEpisode::create(['episode_number' => 'F1', 'title' => 'Erste Folge', 'author' => 'Autor', 'planned_release_date' => '2025', 'status' => 'Skripterstellung', 'responsible_user_id' => null, 'progress' => 50, 'roles_total' => 10, 'roles_filled' => 5, 'notes' => 'Bemerkung']);
-    $response = $this->actingAs($user)->get(route('hoerbuecher.index'))->assertOk()->assertSee('Erste Folge')->assertSee($episode->planned_release_date)->assertSee('Bemerkung')->assertSee('50%')->assertSee('5/10')->assertSee(route('hoerbuecher.create'))->assertSee('id="episode-select-filters"', false)->assertSee('<fieldset', false)->assertSee('id="episode-checkbox-filters"', false)->assertSee('<legend class="text-sm font-semibold text-base-content w-full mb-2">Checkbox-Filter</legend>', false)->assertSee('href="'.route('hoerbuecher.show', $episode).'"', false)->assertSee('wire:navigate', false)->assertSee('Unveröffentlicht')->assertSee('Unveröffentlichte Folgen werden angezeigt, solange der Filter aktiv ist. Deaktiviere den Filter, um bereits veröffentlichte Folgen einzublenden.', false)->assertDontSee('onclick="window.location', false)->assertDontSee('onkeydown', false)->assertDontSee('role="button"', false);
+    $response = $this->actingAs($user)->get(route('hoerbuecher.index'))->assertOk()->assertSee('Erste Folge')->assertSee($episode->planned_release_date)->assertSee('Bemerkung')->assertSee('50 %')->assertSee('5/10')->assertSee(route('hoerbuecher.create'))->assertSee('id="episode-select-filters"', false)->assertSee('<fieldset', false)->assertSee('id="episode-checkbox-filters"', false)->assertSee('<legend class="text-sm font-semibold text-base-content w-full mb-2">Checkbox-Filter</legend>', false)->assertSee('href="'.route('hoerbuecher.show', $episode).'"', false)->assertSee('wire:navigate', false)->assertSee('Unveröffentlicht')->assertSee('Unveröffentlichte Folgen werden angezeigt, solange der Filter aktiv ist. Deaktiviere den Filter, um bereits veröffentlichte Folgen einzublenden.', false)->assertDontSee('onclick="window.location', false)->assertDontSee('onkeydown', false)->assertDontSee('role="button"', false);
 
     // Die geführte Tour liegt außerhalb des Inhalts und benötigt selbst einen Tastaturfokus.
     $content = (new Crawler($response->getContent()))->filter('#main-content');
@@ -180,6 +180,32 @@ test('next episode shows special characters in the title once', function (string
     $card = (new Crawler($this->actingAs($user)->get(route('hoerbuecher.index'))->getContent()))->filter('#card-next-event');
     expect($card->text())->toContain('Feuer & Eis');
 })->with(['day' => '14.01.2027', 'today' => '02.01.2027', 'month' => '01.2027']);
+
+test('progress meters show their values as text outside of the bar', function (int $progress, int $filled, int $total, string $percent, string $roles, string $routeName): void {
+    $user = $this->actingMember('Admin');
+    $episode = AudiobookEpisode::create(['episode_number' => 'F1', 'title' => 'Erste', 'author' => 'Autor', 'planned_release_date' => '2030', 'status' => 'Skripterstellung', 'progress' => $progress, 'roles_total' => $total, 'roles_filled' => $filled]);
+    $page = new Crawler($this->actingAs($user)->get(route($routeName, $routeName === 'hoerbuecher.show' ? $episode : []))->assertOk()->getContent());
+    $bars = $page->filter('[role="progressbar"]');
+    expect($bars->each(fn (Crawler $bar): string => trim($bar->text())))->toBe(['', ''])
+        ->and($bars->eq(0)->attr('aria-valuenow'))->toBe((string) $progress)
+        ->and($bars->eq(0)->attr('aria-label'))->toBe('Fortschritt der Folge: Skripterstellung, '.$percent.' abgeschlossen')
+        ->and($bars->eq(1)->attr('aria-valuenow'))->toBe($total === 0 ? '0' : (string) round($filled / $total * 100))
+        ->and($bars->eq(1)->attr('aria-label'))->toBe('Rollenbesetzung: '.$filled.' von '.$total)
+        ->and($bars->eq(0)->ancestors()->first()->text())->toContain($percent)
+        ->and($bars->eq(1)->ancestors()->first()->text())->toContain($roles);
+})->with([
+    'empty' => [0, 0, 0, '0 %', '0/0'],
+    'barely started' => [5, 1, 20, '5 %', '1/20'],
+    'complete' => [100, 12, 12, '100 %', '12/12'],
+])->with(['index' => 'hoerbuecher.index', 'details' => 'hoerbuecher.show']);
+
+test('index names the select filters', function (): void {
+    $user = $this->actingMember('Admin');
+    $page = new Crawler($this->actingAs($user)->get(route('hoerbuecher.index'))->getContent());
+    expect($page->filter('#status-filter')->attr('aria-label'))->toBe('Nach Status filtern')
+        ->and($page->filter('#type-filter')->attr('aria-label'))->toBe('Nach Typ filtern')
+        ->and($page->filter('#year-filter')->attr('aria-label'))->toBe('Nach Jahr filtern');
+});
 
 test('index counts unique unfilled role names', function (): void {
     Carbon::setTestNow(null);
