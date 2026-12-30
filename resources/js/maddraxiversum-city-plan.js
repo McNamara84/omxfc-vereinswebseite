@@ -195,7 +195,8 @@ export function mountCityPlan(dialog, labelsToggle, fogToggle, signal) {
         const seen = new Set();
         groups.replaceChildren();
         views.replaceChildren();
-        for (const [key, { group, name }] of entries) {
+        for (const [key, { group, name, worldOnly }] of entries) {
+            if (fog && worldOnly) continue;
             if (!seen.has(group)) groups.append(navButton(key, group, group === section.group));
             seen.add(group);
             if (group === section.group) views.append(navButton(key, name, key === id));
@@ -264,7 +265,9 @@ export function mountCityPlan(dialog, labelsToggle, fogToggle, signal) {
                 mark.classList.add('plan-world');
                 points.append(mark);
             }
-            for (const point of section.points) points.append(landmark(point, sites[point.site], lines));
+            for (const point of section.points) {
+                if (!point.listOnly) points.append(landmark(point, sites[point.site], lines));
+            }
         }
         find('dl').replaceChildren(...section.more.flatMap(({ heading, text }) => {
             const term = document.createElement('dt');
@@ -309,7 +312,7 @@ export function mountCityPlan(dialog, labelsToggle, fogToggle, signal) {
     }, { signal });
     back.addEventListener('click', () => {
         if (!selected) return dialog.close();
-        (selectedButton ?? scroll.querySelector('[data-site][aria-pressed="true"]')).focus();
+        (selectedButton ?? dialog.querySelector('[data-site][aria-pressed="true"]')).focus();
         select();
     }, { signal });
     next.addEventListener('click', () => {
@@ -336,7 +339,12 @@ export function mountCityPlan(dialog, labelsToggle, fogToggle, signal) {
         },
         setFog(active) {
             fog = active;
-            if (dialog.open) loadImage();
+            if (!dialog.open) return;
+            if (entries.some(([, section]) => section.worldOnly)) {
+                // Im Nachbargebiet gibt es mit Nebel keinen sichtbaren Ausschnitt.
+                if (fog && sections[current].worldOnly) show(entries[0][0]);
+                else show(current, selected?.site);
+            } else loadImage();
         },
     };
 }

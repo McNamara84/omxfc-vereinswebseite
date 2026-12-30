@@ -8832,5 +8832,50 @@
         "cityPlan": "grab",
         "planAtlas": "alaska",
         "planTitle": "Zum Ufer des Porcupine"
+    },
+    {
+        "name": "Platz der metallenen Skelette",
+        "region": "tschukotka",
+        "type": "history",
+        "lat": 66.02735,
+        "lon": -173.9582,
+        "minZoom": 8,
+        "side": "left",
+        "width": 275,
+        "category": "Früherer Ort",
+        "heading": "Platz der metallenen Skelette",
+        "description": "In einer Flusssenke lagen die Reste einer Stadt. Zwischen Wracks und Stahlträgern traten Matt und Barrn im November 2518 zum Opferkampf an. Südlich der Arena lag das Lager der Ostmänner.",
+        "note": "Die Lage am Fluss ist geschätzt. Der Lagerplan zeigt die Arena, die Zeltstadt und die Koppeln im Jahr 2518.",
+        "source": "MX 72",
+        "url": "https://de.maddraxikon.com/index.php?title=Platz_der_metallenen_Skelette&oldid=125239",
+        "cityPlan": "platz",
+        "planAtlas": "tschukotka",
+        "planTitle": "Zum Lagerplan von 2518",
+        "searchNames": [
+            "Lager der Ostmänner",
+            "Lager der Mogoolen"
+        ]
+    },
+    {
+        "name": "Tscherskij",
+        "region": "tschukotka",
+        "type": "ruin",
+        "lat": 68.75,
+        "lon": 161.329167,
+        "minZoom": 7,
+        "side": "right",
+        "width": 105,
+        "category": "Ruinenort",
+        "heading": "Hafen am Ko’yma",
+        "description": "Im Juli 2521 legten noch Segelschiffe an den Stegen von Tscherskij an. Ein Erdbeben zerstörte die Hafenstadt vor Mai 2522. Die Überlebenden flohen nach Westen.",
+        "note": "Der Stadtplan zeigt den Hafen vor der Zerstörung. Die Lage der einzelnen Gebäude ist geschätzt.",
+        "source": "MX 141, 164, 277",
+        "url": "https://de.maddraxikon.com/index.php?title=Tscherskij&oldid=125244",
+        "cityPlan": "tscherskij",
+        "planAtlas": "tschukotka",
+        "planTitle": "Zum Hafen von 2521",
+        "searchNames": [
+            "Tscherski"
+        ]
     }
 ]

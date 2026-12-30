@@ -1,0 +1,3550 @@
+{
+    "name": "Tschukotka",
+    "sections": {
+        "lage": {
+            "group": "Karte",
+            "name": "Z4 · Lage",
+            "title": "Am Rand der Anderswelt",
+            "category": "Ruland",
+            "year": "2556",
+            "description": "Die Fischer aus Berbow nennen das gegenüberliegende Ufer Anderswelt. Hier grenzt der äußerste Osten Rulands an die Beringstraße.",
+            "note": "",
+            "url": "https://de.maddraxikon.com/index.php?title=Tschukotka&oldid=125237",
+            "next": "tschukotka",
+            "points": [],
+            "more": [
+                {
+                    "heading": "Kartengrundlage",
+                    "text": "Das Relief folgt dem Höhenmodell. Ufer und Vegetation sind angenähert."
+                }
+            ],
+            "mapImage": "karte-lage",
+            "zoom": 4,
+            "origin": [
+                3452,
+                633
+            ],
+            "scale": 1,
+            "scaleWidth": 75,
+            "distance": "300 km",
+            "labels": [
+                {
+                    "name": "Nordmeer",
+                    "x": 613,
+                    "y": 226,
+                    "kind": "sea"
+                }
+            ]
+        },
+        "tschukotka": {
+            "group": "Karte",
+            "name": "Z5 · Gebiet",
+            "title": "Tschukotka",
+            "category": "Ruland",
+            "year": "2556",
+            "description": "Hinter dem schmalen Felsstrand im Norden beginnt dichter Urwald. Im Landesinneren wachsen gelbe Gräser und niedrige Sträucher. Am Westrand liegt Tscherskij an der Mündung des Ko’yma.",
+            "note": "",
+            "url": "https://de.maddraxikon.com/index.php?title=Tschukotka&oldid=125237",
+            "next": "relief",
+            "points": [],
+            "more": [
+                {
+                    "heading": "Kartengrundlage",
+                    "text": "Das Relief folgt dem Höhenmodell. Ufer und Vegetation sind angenähert."
+                }
+            ],
+            "mapImage": "karte-tschukotka",
+            "zoom": 5,
+            "origin": [
+                7479,
+                1648
+            ],
+            "scale": 1,
+            "scaleWidth": 77,
+            "distance": "150 km",
+            "labels": [
+                {
+                    "name": "TSCHUKOTKA",
+                    "x": 566,
+                    "y": 380,
+                    "kind": "track"
+                },
+                {
+                    "name": "Nordmeer",
+                    "x": 574,
+                    "y": 120,
+                    "kind": "sea"
+                }
+            ]
+        },
+        "relief": {
+            "group": "Karte",
+            "name": "Z6 · Relief",
+            "title": "Zwischen zwei Meeren",
+            "category": "Landschaft",
+            "year": "2556",
+            "description": "Von den Bergkämmen der Halbinsel reichen Flusstäler bis zu den flachen Lagunen. Der Nordküste folgt ein Gürtel aus dichtem Urwald.",
+            "note": "",
+            "url": "https://de.maddraxikon.com/index.php?title=Tschukotka&oldid=125237",
+            "next": "kueste",
+            "points": [],
+            "more": [
+                {
+                    "heading": "Kartengrundlage",
+                    "text": "Das Relief folgt dem Höhenmodell. Ufer und Vegetation sind angenähert."
+                }
+            ],
+            "mapImage": "karte-relief",
+            "zoom": 6,
+            "origin": [
+                15808,
+                3748
+            ],
+            "scale": 1,
+            "scaleWidth": 75,
+            "distance": "75 km",
+            "labels": [
+                {
+                    "name": "TSCHUKOTKA",
+                    "x": 298,
+                    "y": 425,
+                    "kind": "track"
+                },
+                {
+                    "name": "Nordmeer",
+                    "x": 760,
+                    "y": 134,
+                    "kind": "sea"
+                }
+            ]
+        },
+        "kueste": {
+            "group": "Karte",
+            "name": "Z7 · Küste",
+            "title": "Hinter den Felsen",
+            "category": "Nordküste",
+            "year": "2556",
+            "description": "Der schmale Strand lässt kaum Platz zwischen Wasser und Wald. Lynne Crows Panzer kamen hier 2518 nicht weiter. Ihre Expedition musste wieder aufs Wasser.",
+            "note": "",
+            "url": "https://de.maddraxikon.com/index.php?title=Tschukotka&oldid=125237",
+            "next": "huegel",
+            "points": [],
+            "more": [
+                {
+                    "heading": "Kartengrundlage",
+                    "text": "Das Relief folgt dem Höhenmodell. Ufer und Vegetation sind angenähert."
+                }
+            ],
+            "mapImage": "karte-kueste",
+            "zoom": 7,
+            "origin": [
+                32829,
+                7778
+            ],
+            "scale": 1,
+            "scaleWidth": 82,
+            "distance": "40 km",
+            "labels": [
+                {
+                    "name": "Nordmeer",
+                    "x": 694,
+                    "y": 164,
+                    "kind": "sea"
+                }
+            ]
+        },
+        "huegel": {
+            "group": "Karte",
+            "name": "Z8 · Hügel",
+            "title": "Hügel der Steppe",
+            "category": "Osten",
+            "year": "2556",
+            "description": "Zwischen dem Küstenwald und der weiten Flusssenke liegen gelbe Grasflächen. Yakks dienen den Stämmen der Steppe als Reittiere.",
+            "note": "",
+            "url": "https://de.maddraxikon.com/index.php?title=Tschukotka&oldid=125237",
+            "next": "senke",
+            "points": [
+                {
+                    "site": "kampfplatz",
+                    "x": 149,
+                    "y": 556,
+                    "width": 317,
+                    "direction": "Am Ostufer in der Flusssenke, nördlich des Lagers der Ostmänner.",
+                    "marker": true,
+                    "labelX": 176,
+                    "labelY": 556,
+                    "next": "platz"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Platz der metallenen Skelette",
+                    "text": "Am Ostufer in der Flusssenke, nördlich des Lagers der Ostmänner."
+                }
+            ],
+            "mapImage": "karte-huegel",
+            "zoom": 8,
+            "origin": [
+                66487,
+                16048
+            ],
+            "scale": 1,
+            "scaleWidth": 82,
+            "distance": "20 km"
+        },
+        "senke": {
+            "group": "Karte",
+            "name": "Z9 · Senke",
+            "title": "Die weite Senke",
+            "category": "Osten",
+            "year": "2556",
+            "description": "Sanfte Hügel fassen das Tal ein. Am breiten Fluss lagen das Kriegslager der Ostmänner und die Zelte der Mogoolen.",
+            "note": "",
+            "url": "https://de.maddraxikon.com/index.php?title=Platz_der_metallenen_Skelette&oldid=125239",
+            "next": "fluss",
+            "points": [
+                {
+                    "site": "kampfplatz",
+                    "x": 439,
+                    "y": 670,
+                    "width": 317,
+                    "direction": "Am Ostufer in der Flusssenke, nördlich des Lagers der Ostmänner.",
+                    "marker": true,
+                    "labelX": 466,
+                    "labelY": 670,
+                    "next": "platz"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Platz der metallenen Skelette",
+                    "text": "Am Ostufer in der Flusssenke, nördlich des Lagers der Ostmänner."
+                }
+            ],
+            "mapImage": "karte-senke",
+            "zoom": 9,
+            "origin": [
+                132833,
+                32538
+            ],
+            "scale": 1,
+            "scaleWidth": 81,
+            "distance": "10 km"
+        },
+        "fluss": {
+            "group": "Karte",
+            "name": "Z10 · Fluss",
+            "title": "Am breiten Fluss",
+            "category": "Früherer ort",
+            "year": "2556",
+            "description": "Das Trümmerfeld reichte bis ans Wasser. Matt erkannte zwischen Schrott, Autowracks und Stahlträgern die Reste einer Stadt.",
+            "note": "",
+            "url": "https://de.maddraxikon.com/index.php?title=Platz_der_metallenen_Skelette&oldid=125239",
+            "next": "ufer",
+            "points": [
+                {
+                    "site": "kampfplatz",
+                    "x": 584,
+                    "y": 428,
+                    "width": 317,
+                    "direction": "Am Ostufer in der Flusssenke, nördlich des Lagers der Ostmänner.",
+                    "marker": true,
+                    "labelX": 611,
+                    "labelY": 428,
+                    "next": "platz"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Platz der metallenen Skelette",
+                    "text": "Am Ostufer in der Flusssenke, nördlich des Lagers der Ostmänner."
+                }
+            ],
+            "mapImage": "karte-fluss",
+            "zoom": 10,
+            "origin": [
+                265959,
+                65987
+            ],
+            "scale": 1,
+            "scaleWidth": 81,
+            "distance": "5 km"
+        },
+        "ufer": {
+            "group": "Karte",
+            "name": "Z11 · Ufer",
+            "title": "Das Trümmerfeld",
+            "category": "Früherer ort",
+            "year": "2556",
+            "description": "Nördlich des befestigten Lagers lag der Kampfplatz. Der Fluss begrenzte die Arena auf einer Seite. Die anderen drei schloss ein rostiger Zaun ab.",
+            "note": "",
+            "url": "https://de.maddraxikon.com/index.php?title=Platz_der_metallenen_Skelette&oldid=125239",
+            "next": "platz",
+            "points": [
+                {
+                    "site": "kampfplatz",
+                    "x": 593,
+                    "y": 377,
+                    "width": 317,
+                    "direction": "Am Ostufer in der Flusssenke, nördlich des Lagers der Ostmänner.",
+                    "marker": true,
+                    "labelX": 620,
+                    "labelY": 377,
+                    "next": "platz"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Platz der metallenen Skelette",
+                    "text": "Am Ostufer in der Flusssenke, nördlich des Lagers der Ostmänner."
+                }
+            ],
+            "mapImage": "karte-ufer",
+            "zoom": 11,
+            "origin": [
+                532494,
+                132454
+            ],
+            "scale": 1,
+            "scaleWidth": 97,
+            "distance": "3 km"
+        },
+        "platz": {
+            "group": "Karte",
+            "name": "Z12 · Platz",
+            "title": "Platz der metallenen Skelette",
+            "category": "Früherer ort",
+            "year": "2556",
+            "description": "Im November 2518 sollte der Kampf die Herrschaft über beide Stämme entscheiden. Nach Golkhans Tod griffen die Mogoolen an. Die Ostmänner gingen im Kampf unter.",
+            "note": "Die Lage ist anhand der Ortsbeschreibung und des Geländes geschätzt.",
+            "url": "https://de.maddraxikon.com/index.php?title=Platz_der_metallenen_Skelette&oldid=125239",
+            "next": "arena",
+            "points": [
+                {
+                    "site": "kampfplatz",
+                    "x": 581,
+                    "y": 432,
+                    "width": 317,
+                    "direction": "Am Ostufer in der Flusssenke, nördlich des Lagers der Ostmänner.",
+                    "marker": true,
+                    "labelX": 608,
+                    "labelY": 432,
+                    "next": "arena"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Platz der metallenen Skelette",
+                    "text": "Am Ostufer in der Flusssenke, nördlich des Lagers der Ostmänner."
+                }
+            ],
+            "mapImage": "karte-platz",
+            "zoom": 12,
+            "origin": [
+                1065593,
+                265229
+            ],
+            "scale": 1,
+            "scaleWidth": 129,
+            "distance": "2 km"
+        },
+        "strand": {
+            "group": "Küste",
+            "name": "Steinstrand",
+            "title": "Die Landestelle",
+            "category": "Beringstrasse",
+            "year": "2556",
+            "description": "Ein Beiboot brachte Matt, Aruula, Aiko, Mr. Black und Honeybutt an diesen steinigen Strand. Von hier ging es zu Fuß ins Landesinnere.",
+            "note": "Die Lage ist anhand der Ortsbeschreibung und des Geländes geschätzt.",
+            "url": "https://de.maddraxikon.com/index.php?title=Tschukotka&oldid=125237",
+            "next": "beringstrasse",
+            "points": [
+                {
+                    "site": "landung",
+                    "x": 652,
+                    "y": 412,
+                    "width": 135,
+                    "direction": "Am Steinstrand westlich des Umstiegs ins Beiboot.",
+                    "marker": true,
+                    "labelX": 679,
+                    "labelY": 412,
+                    "next": "beringstrasse"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Steinstrand",
+                    "text": "Am Steinstrand westlich des Umstiegs ins Beiboot."
+                }
+            ],
+            "mapImage": "karte-strand",
+            "zoom": 12,
+            "origin": [
+                1078030,
+                264734
+            ],
+            "scale": 1,
+            "scaleWidth": 129,
+            "distance": "2 km"
+        },
+        "urwald": {
+            "group": "Küste",
+            "name": "Urwald",
+            "title": "Ein schmaler Felsstrand",
+            "category": "Nordküste",
+            "year": "2556",
+            "description": "Hinter dem Felsstreifen beginnt fast unmittelbar der Urwald. Seine Ausläufer reichen weit ins Landesinnere. Die Waldgrenze folgt der Küste und dem Relief.",
+            "note": "",
+            "url": "https://de.maddraxikon.com/index.php?title=Tschukotka&oldid=125237",
+            "next": "fischer",
+            "points": [],
+            "more": [
+                {
+                    "heading": "Kartengrundlage",
+                    "text": "Das Relief folgt dem Höhenmodell. Ufer und Vegetation sind angenähert."
+                }
+            ],
+            "mapImage": "karte-urwald",
+            "zoom": 12,
+            "origin": [
+                1072350,
+                258971
+            ],
+            "scale": 1,
+            "scaleWidth": 133,
+            "distance": "2 km"
+        },
+        "fischer": {
+            "group": "Küste",
+            "name": "Fischer",
+            "title": "To’ob und Hoo’pa",
+            "category": "Rückblick",
+            "year": "2518",
+            "description": "Die Fischer jagten mit Speeren von einem ausgehöhlten Baumstamm aus. Jed Stuart lernte ihre Sprache. Der Ausschnitt zeigt einen möglichen Treffpunkt an der Nordküste.",
+            "note": "Die Lage ist anhand der Ortsbeschreibung und des Geländes geschätzt.",
+            "url": "https://de.maddraxikon.com/index.php?title=Tschukotka&oldid=125237",
+            "next": "panzer",
+            "points": [
+                {
+                    "site": "fischerboot",
+                    "x": 614,
+                    "y": 354,
+                    "width": 95,
+                    "direction": "Am Felsufer unterhalb des Urwalds im Nordosten.",
+                    "marker": true,
+                    "labelX": 641,
+                    "labelY": 354,
+                    "next": "panzer"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Einbaum",
+                    "text": "Am Felsufer unterhalb des Urwalds im Nordosten."
+                }
+            ],
+            "mapImage": "karte-urwald",
+            "zoom": 12,
+            "origin": [
+                1072350,
+                258971
+            ],
+            "scale": 1,
+            "scaleWidth": 133,
+            "distance": "2 km"
+        },
+        "panzer": {
+            "group": "Küste",
+            "name": "Lynne Crow",
+            "title": "Zurück aufs Wasser",
+            "category": "Rückblick",
+            "year": "2518",
+            "description": "Der Wald versperrte den Panzern den Weg. Lynne Crow setzte die Reise auf dem Wasser fort und sandte eine programmierte Libelle nach Kamtschatka.",
+            "note": "",
+            "url": "https://de.maddraxikon.com/index.php?title=Tschukotka&oldid=125237",
+            "next": "strasse",
+            "points": [
+                {
+                    "site": "waldrand",
+                    "x": 578,
+                    "y": 317,
+                    "width": 115,
+                    "direction": "Unmittelbar hinter dem Felsstreifen an der Nordküste.",
+                    "marker": true,
+                    "labelX": 605,
+                    "labelY": 317,
+                    "next": "urwald"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Nordküste",
+                    "text": "Unmittelbar hinter dem Felsstreifen an der Nordküste."
+                }
+            ],
+            "mapImage": "karte-panzer",
+            "zoom": 8,
+            "origin": [
+                66475,
+                15892
+            ],
+            "scale": 1,
+            "scaleWidth": 83,
+            "distance": "20 km"
+        },
+        "strasse": {
+            "group": "Küste",
+            "name": "Betonplatten",
+            "title": "Die alte Plattenstraße",
+            "category": "Hinterland",
+            "year": "2556",
+            "description": "Große Betonplatten, Risse und Moos prägten 2545 den selten genutzten Weg. Matt vermutete, die Straße stamme noch aus der Sowjetzeit.",
+            "note": "Die Lage ist anhand der Ortsbeschreibung und des Geländes geschätzt.",
+            "url": "https://de.maddraxikon.com/index.php?title=Tschukotka&oldid=125237",
+            "next": "proto",
+            "points": [
+                {
+                    "site": "platten",
+                    "x": 524,
+                    "y": 443,
+                    "width": 155,
+                    "direction": "Das erhaltene Straßenstück liegt im Hinterland westlich der Beringstraße.",
+                    "marker": true,
+                    "labelX": 551,
+                    "labelY": 443,
+                    "next": "proto"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Plattenstraße",
+                    "text": "Das erhaltene Straßenstück liegt im Hinterland westlich der Beringstraße."
+                }
+            ],
+            "mapImage": "karte-strasse",
+            "zoom": 12,
+            "origin": [
+                1077651,
+                264985
+            ],
+            "scale": 1,
+            "scaleWidth": 129,
+            "distance": "2 km"
+        },
+        "beringstrasse": {
+            "group": "Küste",
+            "name": "Beringstraße",
+            "title": "Offenes Wasser",
+            "category": "Nordmeer",
+            "year": "2556",
+            "description": "Einzelne Schollen treiben in der Meerenge. Der Zugang zur See bleibt kostenlos. Der Landepunkt des Beiboots liegt am Ufer von Tschukotka.",
+            "note": "",
+            "url": "https://de.maddraxikon.com/index.php?title=Beringstra%C3%9Fe&oldid=125240",
+            "next": "wasser",
+            "points": [
+                {
+                    "site": "landung",
+                    "x": 492,
+                    "y": 317,
+                    "width": 135,
+                    "direction": "Am Steinstrand westlich des Umstiegs ins Beiboot.",
+                    "marker": true,
+                    "labelX": 519,
+                    "labelY": 317,
+                    "next": "strand"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Steinstrand",
+                    "text": "Am Steinstrand westlich des Umstiegs ins Beiboot."
+                }
+            ],
+            "mapImage": "karte-beringstrasse",
+            "zoom": 8,
+            "origin": [
+                66926,
+                16255
+            ],
+            "scale": 1,
+            "scaleWidth": 80,
+            "distance": "20 km",
+            "labels": [
+                {
+                    "name": "Beringstraße",
+                    "x": 670,
+                    "y": 423,
+                    "kind": "sea"
+                }
+            ]
+        },
+        "nordmeer": {
+            "group": "Küste",
+            "name": "Torkur",
+            "title": "Torkur",
+            "category": "Hydritenstadt",
+            "year": "2556",
+            "description": "Die Hydriten rechnen die Gewässer zum Nordmeer. Jugendliche aus Torkur retteten Matt bei dem Überfall auf die PUUTIN. Die Stadt bleibt Teil der freien Gewässer.",
+            "note": "",
+            "url": "https://de.maddraxikon.com/index.php?title=Beringstra%C3%9Fe&oldid=125240",
+            "next": "torkur",
+            "points": [
+                {
+                    "site": "hydriten",
+                    "x": 816,
+                    "y": 640,
+                    "width": 85,
+                    "direction": "Am Meeresboden südlich der Halbinsel.",
+                    "marker": true,
+                    "labelX": 843,
+                    "labelY": 640,
+                    "next": "torkur"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Torkur",
+                    "text": "Am Meeresboden südlich der Halbinsel."
+                }
+            ],
+            "mapImage": "karte-tschukotka",
+            "zoom": 5,
+            "origin": [
+                7479,
+                1648
+            ],
+            "scale": 1,
+            "scaleWidth": 77,
+            "distance": "150 km"
+        },
+        "torkur": {
+            "group": "Küste",
+            "name": "Kuppeln",
+            "title": "Unter den Kuppeln",
+            "category": "Hydritenstadt",
+            "year": "2556",
+            "description": "In der Zentralkuppel von Torkur liegen Palast, Kaserne und Forschungseinrichtungen. Daneben steht das Hydrosseum. Eine Transportröhre verbindet die Stadt mit dem Netz der Hydriten.",
+            "note": "",
+            "url": "https://de.maddraxikon.com/index.php?title=Torkur&oldid=124825",
+            "next": "beringstrasse",
+            "points": [
+                {
+                    "site": "hydriten",
+                    "x": 576,
+                    "y": 406,
+                    "width": 85,
+                    "direction": "Am Meeresboden südlich der Halbinsel.",
+                    "marker": true,
+                    "labelX": 603,
+                    "labelY": 406,
+                    "next": "nordmeer"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Torkur",
+                    "text": "Am Meeresboden südlich der Halbinsel."
+                }
+            ],
+            "mapImage": "karte-torkur",
+            "zoom": 12,
+            "origin": [
+                1061187,
+                292496
+            ],
+            "scale": 1,
+            "scaleWidth": 111,
+            "distance": "2 km"
+        },
+        "lager": {
+            "group": "Steppe",
+            "name": "Senke",
+            "title": "Auf beiden Ufern",
+            "category": "Landschaft",
+            "year": "2556",
+            "description": "Am Fluss lag das Kriegslager. Vor seinen Mauern schlugen die Mogoolen ihre Zelte auf und hielten ihre Yakks in Koppeln.",
+            "note": "Die Lage ist anhand der Ortsbeschreibung und des Geländes geschätzt.",
+            "url": "https://de.maddraxikon.com/index.php?title=Platz_der_metallenen_Skelette&oldid=125239",
+            "next": "grasland",
+            "points": [
+                {
+                    "site": "kampfplatz",
+                    "x": 584,
+                    "y": 428,
+                    "width": 317,
+                    "direction": "Am Ostufer in der Flusssenke, nördlich des Lagers der Ostmänner.",
+                    "marker": true,
+                    "labelX": 611,
+                    "labelY": 428,
+                    "next": "platz"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Platz der metallenen Skelette",
+                    "text": "Am Ostufer in der Flusssenke, nördlich des Lagers der Ostmänner."
+                }
+            ],
+            "mapImage": "karte-fluss",
+            "zoom": 10,
+            "origin": [
+                265959,
+                65987
+            ],
+            "scale": 1,
+            "scaleWidth": 81,
+            "distance": "5 km"
+        },
+        "grasland": {
+            "group": "Steppe",
+            "name": "Grasland",
+            "title": "Gelbes Gras",
+            "category": "Landschaft",
+            "year": "2556",
+            "description": "Weitläufige Täler und sanfte, von Gras bedeckte Hügel prägen das Hinterland. Das mildere Klima ließ Schnee und Eis 2518 nur wenige Wochen bestehen.",
+            "note": "Die Lage ist anhand der Ortsbeschreibung und des Geländes geschätzt.",
+            "url": "https://de.maddraxikon.com/index.php?title=Tschukotka&oldid=125237",
+            "next": "aufbruch",
+            "points": [],
+            "more": [
+                {
+                    "heading": "Kartengrundlage",
+                    "text": "Das Relief folgt dem Höhenmodell. Ufer und Vegetation sind angenähert."
+                }
+            ],
+            "mapImage": "karte-grasland",
+            "zoom": 12,
+            "origin": [
+                1052660,
+                257398
+            ],
+            "scale": 1,
+            "scaleWidth": 134,
+            "distance": "2 km"
+        },
+        "aufbruch": {
+            "group": "Steppe",
+            "name": "Erkundung",
+            "title": "Der Aufbruch zur Suche",
+            "category": "Landschaft",
+            "year": "2556",
+            "description": "Nach rund 180 Kilometern trennten sich die fünf Reisenden, um Reittiere oder Fahrzeuge zu suchen. Die Erkundung führte sie in den Machtkampf der Stämme.",
+            "note": "Die Lage ist anhand der Ortsbeschreibung und des Geländes geschätzt.",
+            "url": "https://de.maddraxikon.com/index.php?title=Tschukotka&oldid=125237",
+            "next": "truemmer",
+            "points": [
+                {
+                    "site": "teilung",
+                    "x": 577,
+                    "y": 406,
+                    "width": 115,
+                    "direction": "Im Hügelland östlich der Arena, etwa 80 km hinter der ersten Wegmarke.",
+                    "marker": true,
+                    "labelX": 604,
+                    "labelY": 406,
+                    "next": "truemmer"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Erkundung",
+                    "text": "Im Hügelland östlich der Arena, etwa 80 km hinter der ersten Wegmarke."
+                }
+            ],
+            "mapImage": "karte-aufbruch",
+            "zoom": 12,
+            "origin": [
+                1067908,
+                264085
+            ],
+            "scale": 1,
+            "scaleWidth": 130,
+            "distance": "2 km"
+        },
+        "truemmer": {
+            "group": "Steppe",
+            "name": "Trümmer",
+            "title": "Zwischen den Wracks",
+            "category": "Rückblick",
+            "year": "2518",
+            "description": "Autowracks und Häuserreste bildeten schmale Gassen. Zwischen den Schrottbergen ragten noch Ampeln und Reklametafeln auf.",
+            "note": "",
+            "url": "https://de.maddraxikon.com/index.php?title=Platz_der_metallenen_Skelette&oldid=125239",
+            "next": "arena",
+            "points": [
+                {
+                    "site": "kampfplatz",
+                    "x": 581,
+                    "y": 432,
+                    "width": 317,
+                    "direction": "Am Ostufer in der Flusssenke, nördlich des Lagers der Ostmänner.",
+                    "marker": true,
+                    "labelX": 608,
+                    "labelY": 432,
+                    "next": "arena"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Platz der metallenen Skelette",
+                    "text": "Am Ostufer in der Flusssenke, nördlich des Lagers der Ostmänner."
+                }
+            ],
+            "mapImage": "karte-platz",
+            "zoom": 12,
+            "origin": [
+                1065593,
+                265229
+            ],
+            "scale": 1,
+            "scaleWidth": 129,
+            "distance": "2 km"
+        },
+        "koppeln": {
+            "group": "Steppe",
+            "name": "Koppeln",
+            "title": "Der Wechsel auf Yakks",
+            "category": "Rückblick",
+            "year": "2518",
+            "description": "Die Koppeln lagen am Rand des Lagers. Hier wechselten die Gefährten nach ihrer Flucht mit der Planierraupe auf Yakks.",
+            "note": "",
+            "url": "https://de.maddraxikon.com/index.php?title=Platz_der_metallenen_Skelette&oldid=125239",
+            "next": "grasland",
+            "points": [
+                {
+                    "site": "weide",
+                    "x": 629,
+                    "y": 353,
+                    "width": 95,
+                    "direction": "Südöstlich der Arena am Rand des Lagers.",
+                    "marker": true,
+                    "labelX": 656,
+                    "labelY": 353,
+                    "next": "arena",
+                    "nextSite": "pferche"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Koppeln",
+                    "text": "Südöstlich der Arena am Rand des Lagers."
+                }
+            ],
+            "mapImage": "karte-koppeln",
+            "zoom": 12,
+            "origin": [
+                1065555,
+                265344
+            ],
+            "scale": 1,
+            "scaleWidth": 129,
+            "distance": "2 km"
+        },
+        "arena": {
+            "group": "Steppe",
+            "name": "Lagerplan",
+            "title": "Lager und Arena",
+            "category": "Ortsplan",
+            "year": "2518",
+            "description": "Der Kampfplatz maß rund 200 mal 200 Meter. Der Fluss begrenzte ihn im Westen dieses Plans. Matt trat im Opferkampf an der Seite von Barrn für die Mogoolen an.",
+            "note": "Die Uferseite und die Anordnung der beiden Lager sind schematisch. Der Kampfplatz maß etwa 200 mal 200 Meter.",
+            "url": "https://de.maddraxikon.com/index.php?title=Platz_der_metallenen_Skelette&oldid=125239",
+            "next": "arena",
+            "nextSite": "zaun",
+            "points": [
+                {
+                    "site": "kampf",
+                    "x": 461,
+                    "y": 242,
+                    "width": 72,
+                    "direction": "Nördlich des Lagers zwischen dem Fluss links und den beiden Logen rechts.",
+                    "marker": true,
+                    "labelX": 425,
+                    "labelY": 281,
+                    "next": "arena",
+                    "nextSite": "zaun",
+                    "pinNumber": 1
+                },
+                {
+                    "site": "zaun",
+                    "x": 630,
+                    "y": 130,
+                    "width": 72,
+                    "direction": "Am oberen Rand der Arena. Nur die Flussseite blieb offen.",
+                    "marker": true,
+                    "labelX": 594,
+                    "labelY": 169,
+                    "next": "arena",
+                    "nextSite": "gassen",
+                    "pinNumber": 2
+                },
+                {
+                    "site": "gassen",
+                    "x": 332,
+                    "y": 339,
+                    "width": 80,
+                    "direction": "Im Westen der Arena zwischen den Wracks am Fluss.",
+                    "marker": true,
+                    "labelX": 292,
+                    "labelY": 378,
+                    "next": "arena",
+                    "nextSite": "ruine",
+                    "pinNumber": 3
+                },
+                {
+                    "site": "ruine",
+                    "x": 799,
+                    "y": 199,
+                    "width": 109,
+                    "direction": "Östlich der Arena, links vom aufragenden Flugzeug.",
+                    "marker": true,
+                    "labelX": 745,
+                    "labelY": 238,
+                    "next": "arena",
+                    "nextSite": "flugzeug",
+                    "pinNumber": 4
+                },
+                {
+                    "site": "flugzeug",
+                    "x": 944,
+                    "y": 194,
+                    "width": 99,
+                    "direction": "Rund 50 Meter rechts von der Hausruine.",
+                    "marker": true,
+                    "labelX": 895,
+                    "labelY": 233,
+                    "next": "arena",
+                    "nextSite": "ostmaenner",
+                    "pinNumber": 5
+                },
+                {
+                    "site": "ostmaenner",
+                    "x": 508,
+                    "y": 590,
+                    "width": 72,
+                    "direction": "Südlich der Arena zwischen Fluss und Zeltstadt.",
+                    "marker": true,
+                    "labelX": 472,
+                    "labelY": 629,
+                    "next": "arena",
+                    "nextSite": "zeltstadt",
+                    "pinNumber": 6
+                },
+                {
+                    "site": "zeltstadt",
+                    "x": 827,
+                    "y": 492,
+                    "width": 109,
+                    "direction": "Rechts vom Lager der Ostmänner unterhalb der Logen.",
+                    "marker": true,
+                    "labelX": 773,
+                    "labelY": 531,
+                    "next": "arena",
+                    "nextSite": "hauptzelt",
+                    "pinNumber": 7
+                },
+                {
+                    "site": "hauptzelt",
+                    "x": 938,
+                    "y": 502,
+                    "width": 109,
+                    "direction": "Am rechten Rand der Zeltstadt, oberhalb der Koppeln.",
+                    "marker": true,
+                    "labelX": 884,
+                    "labelY": 463,
+                    "next": "arena",
+                    "nextSite": "pferche",
+                    "pinNumber": 8
+                },
+                {
+                    "site": "pferche",
+                    "x": 1036,
+                    "y": 684,
+                    "width": 90,
+                    "direction": "Unten rechts, südöstlich der Zeltstadt.",
+                    "marker": true,
+                    "labelX": 991,
+                    "labelY": 723,
+                    "next": "koppeln",
+                    "pinNumber": 9
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Arena",
+                    "text": "Nördlich des Lagers zwischen dem Fluss links und den beiden Logen rechts."
+                },
+                {
+                    "heading": "Zaun",
+                    "text": "Am oberen Rand der Arena. Nur die Flussseite blieb offen."
+                },
+                {
+                    "heading": "Gassen",
+                    "text": "Im Westen der Arena zwischen den Wracks am Fluss."
+                },
+                {
+                    "heading": "Hausruine",
+                    "text": "Östlich der Arena, links vom aufragenden Flugzeug."
+                },
+                {
+                    "heading": "Flugzeug",
+                    "text": "Rund 50 Meter rechts von der Hausruine."
+                },
+                {
+                    "heading": "Lager",
+                    "text": "Südlich der Arena zwischen Fluss und Zeltstadt."
+                },
+                {
+                    "heading": "Zeltstadt",
+                    "text": "Rechts vom Lager der Ostmänner unterhalb der Logen."
+                },
+                {
+                    "heading": "Hauptzelt",
+                    "text": "Am rechten Rand der Zeltstadt, oberhalb der Koppeln."
+                },
+                {
+                    "heading": "Koppeln",
+                    "text": "Unten rechts, südöstlich der Zeltstadt."
+                }
+            ],
+            "diagramImage": "plan-arena"
+        },
+        "koyma": {
+            "group": "Ko’yma",
+            "name": "Strom",
+            "title": "Am Rand des Nordmeers",
+            "category": "Ko’yma",
+            "year": "2556",
+            "description": "Westlich von Tschukotka öffnet sich die Küste zum Mündungsgebiet des Ko’yma. Zwischen seinen bewaldeten Flussarmen liegt der zerstörte Hafen von Tscherskij.",
+            "note": "",
+            "url": "https://de.maddraxikon.com/index.php?title=Ko%27yma&oldid=125274",
+            "next": "muendung",
+            "points": [
+                {
+                    "site": "hafenstadt",
+                    "x": 177,
+                    "y": 171,
+                    "width": 125,
+                    "direction": "Östlich der Mündungsarme des Ko’yma am Nordmeer.",
+                    "marker": true,
+                    "labelX": 204,
+                    "labelY": 171,
+                    "next": "tscherskij"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Tscherskij",
+                    "text": "Östlich der Mündungsarme des Ko’yma am Nordmeer."
+                }
+            ],
+            "mapImage": "karte-koyma",
+            "zoom": 6,
+            "origin": [
+                15357,
+                3657
+            ],
+            "scale": 1,
+            "scaleWidth": 78,
+            "distance": "75 km"
+        },
+        "muendung": {
+            "group": "Ko’yma",
+            "name": "Mündung",
+            "title": "Die Mündung",
+            "category": "Nordmeer",
+            "year": "2556",
+            "description": "An den Mündungsarmen des Ko’yma lag die Hafenstadt Tscherskij. Noch im Juli 2521 verkehrten hier Segler und ein Raddampfer.",
+            "note": "",
+            "url": "https://de.maddraxikon.com/index.php?title=Tscherskij&oldid=125244",
+            "next": "tscherskij",
+            "points": [
+                {
+                    "site": "hafenstadt",
+                    "x": 576,
+                    "y": 406,
+                    "width": 125,
+                    "direction": "Östlich der Mündungsarme des Ko’yma am Nordmeer.",
+                    "marker": true,
+                    "labelX": 603,
+                    "labelY": 406,
+                    "next": "tscherskij"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Tscherskij",
+                    "text": "Östlich der Mündungsarme des Ko’yma am Nordmeer."
+                }
+            ],
+            "mapImage": "karte-muendung",
+            "zoom": 8,
+            "origin": [
+                61561,
+                14907
+            ],
+            "scale": 1,
+            "scaleWidth": 90,
+            "distance": "20 km"
+        },
+        "tscherskij": {
+            "group": "Ko’yma",
+            "name": "Tscherskij",
+            "title": "Tscherskij",
+            "category": "Ruinenort",
+            "year": "2556",
+            "description": "Ein Erdbeben zerstörte die Hafenstadt vor Mai 2522. Die Überlebenden flohen nach Westen. Der Rückblick zeigt das Hafenviertel vor der Zerstörung.",
+            "note": "",
+            "url": "https://de.maddraxikon.com/index.php?title=Tscherskij&oldid=125244",
+            "next": "hafen",
+            "points": [
+                {
+                    "site": "hafenstadt",
+                    "x": 576,
+                    "y": 406,
+                    "width": 125,
+                    "direction": "Östlich der Mündungsarme des Ko’yma am Nordmeer.",
+                    "marker": true,
+                    "labelX": 603,
+                    "labelY": 406,
+                    "next": "hafen"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Tscherskij",
+                    "text": "Östlich der Mündungsarme des Ko’yma am Nordmeer."
+                }
+            ],
+            "mapImage": "karte-tscherskij",
+            "zoom": 12,
+            "origin": [
+                993617,
+                244605
+            ],
+            "scale": 1,
+            "scaleWidth": 72,
+            "distance": "1 km",
+            "labels": [
+                {
+                    "name": "Ko’yma",
+                    "x": 385,
+                    "y": 280,
+                    "kind": "sea"
+                }
+            ]
+        },
+        "hafen": {
+            "group": "Ko’yma",
+            "name": "Hafenplan",
+            "title": "Hafen von Tscherskij",
+            "category": "Ortsplan",
+            "year": "2521",
+            "description": "Im Juli 2521 machten Segler aus dem Westen an den Stegen von Tscherskij fest. Im Hafenviertel trafen sich Seeleute, Diebe und Bauernfänger.",
+            "note": "Anordnung und Grundrisse sind geschätzt. Das Hafenviertel ist im Zustand vor dem Erdbeben dargestellt.",
+            "url": "https://de.maddraxikon.com/index.php?title=Tscherskij&oldid=125244",
+            "next": "hafen",
+            "nextSite": "wanja",
+            "points": [
+                {
+                    "site": "steg",
+                    "x": 687,
+                    "y": 604,
+                    "width": 72,
+                    "direction": "Am unteren Stadtrand zwischen den Stegen und der Schenke.",
+                    "marker": true,
+                    "labelX": 651,
+                    "labelY": 643,
+                    "next": "hafen",
+                    "nextSite": "wanja",
+                    "pinNumber": 1
+                },
+                {
+                    "site": "wanja",
+                    "x": 557,
+                    "y": 713,
+                    "width": 72,
+                    "direction": "Am mittleren Steg, links unterhalb des Hafens.",
+                    "marker": true,
+                    "labelX": 521,
+                    "labelY": 752,
+                    "next": "hafen",
+                    "nextSite": "dampfer",
+                    "pinNumber": 2
+                },
+                {
+                    "site": "dampfer",
+                    "x": 235,
+                    "y": 695,
+                    "width": 90,
+                    "direction": "Am linken Steg vor dem Textilkombinat.",
+                    "marker": true,
+                    "labelX": 190,
+                    "labelY": 734,
+                    "next": "hafen",
+                    "nextSite": "schankraum",
+                    "pinNumber": 3
+                },
+                {
+                    "site": "schankraum",
+                    "x": 761,
+                    "y": 528,
+                    "width": 118,
+                    "direction": "Oberhalb des Hafens zwischen Bibliothek und Turm.",
+                    "marker": true,
+                    "labelX": 702,
+                    "labelY": 489,
+                    "next": "hafen",
+                    "nextSite": "turm",
+                    "pinNumber": 4
+                },
+                {
+                    "site": "turm",
+                    "x": 1000,
+                    "y": 534,
+                    "width": 72,
+                    "direction": "Am rechten Ende der Uferstraße.",
+                    "marker": true,
+                    "labelX": 964,
+                    "labelY": 573,
+                    "next": "hafen",
+                    "nextSite": "bibliothek",
+                    "pinNumber": 5
+                },
+                {
+                    "site": "bibliothek",
+                    "x": 581,
+                    "y": 386,
+                    "width": 118,
+                    "direction": "Im Stadtinneren, links oberhalb der Schenke.",
+                    "marker": true,
+                    "labelX": 522,
+                    "labelY": 425,
+                    "next": "hafen",
+                    "nextSite": "gewoelbe",
+                    "pinNumber": 6
+                },
+                {
+                    "site": "gewoelbe",
+                    "x": 129,
+                    "y": 450,
+                    "width": 90,
+                    "direction": "Links über dem Anleger des Dampfers unter dem Textilkombinat.",
+                    "marker": true,
+                    "labelX": 84,
+                    "labelY": 489,
+                    "next": "hafen",
+                    "nextSite": "pflaster",
+                    "pinNumber": 7
+                },
+                {
+                    "site": "pflaster",
+                    "x": 373,
+                    "y": 330,
+                    "width": 80,
+                    "direction": "Zwischen dem Kombinat und der Bibliothek.",
+                    "marker": true,
+                    "labelX": 333,
+                    "labelY": 369,
+                    "next": "hafen",
+                    "nextSite": "wiese",
+                    "pinNumber": 8
+                },
+                {
+                    "site": "wiese",
+                    "x": 198,
+                    "y": 124,
+                    "width": 72,
+                    "direction": "Hinter der Bebauung oben links am Waldrand.",
+                    "marker": true,
+                    "labelX": 162,
+                    "labelY": 163,
+                    "next": "tscherskij",
+                    "pinNumber": 9
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Hafen",
+                    "text": "Am unteren Stadtrand zwischen den Stegen und der Schenke."
+                },
+                {
+                    "heading": "WANJA",
+                    "text": "Am mittleren Steg, links unterhalb des Hafens."
+                },
+                {
+                    "heading": "Dampfer",
+                    "text": "Am linken Steg vor dem Textilkombinat."
+                },
+                {
+                    "heading": "Krummsäbel",
+                    "text": "Oberhalb des Hafens zwischen Bibliothek und Turm."
+                },
+                {
+                    "heading": "Turm",
+                    "text": "Am rechten Ende der Uferstraße."
+                },
+                {
+                    "heading": "Bibliothek",
+                    "text": "Im Stadtinneren, links oberhalb der Schenke."
+                },
+                {
+                    "heading": "Gewölbe",
+                    "text": "Links über dem Anleger des Dampfers unter dem Textilkombinat."
+                },
+                {
+                    "heading": "Gassen",
+                    "text": "Zwischen dem Kombinat und der Bibliothek."
+                },
+                {
+                    "heading": "Wiese",
+                    "text": "Hinter der Bebauung oben links am Waldrand."
+                }
+            ],
+            "diagramImage": "plan-hafen"
+        },
+        "furt": {
+            "group": "Nachbargebiete",
+            "name": "Furt",
+            "title": "Die Furt",
+            "category": "Ko’yma",
+            "year": "2556",
+            "description": "Auf dem Weg nach Westen überquerten die Reisenden den Ko’yma. Zwei ihrer Yakks riss die Strömung fort. Der Übergang liegt hier zwischen mehreren Flussarmen.",
+            "note": "",
+            "url": "https://de.maddraxikon.com/index.php?title=Ko%27yma&oldid=125274",
+            "next": "zuechterhof",
+            "points": [
+                {
+                    "site": "querung",
+                    "x": 486,
+                    "y": 392,
+                    "width": 72,
+                    "direction": "An den Armen des Ko’yma, südlich des Züchterhofs.",
+                    "marker": true,
+                    "labelX": 513,
+                    "labelY": 392,
+                    "next": "zuechterhof"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Furt",
+                    "text": "An den Armen des Ko’yma, südlich des Züchterhofs."
+                }
+            ],
+            "worldOnly": true,
+            "mapImage": "karte-furt",
+            "zoom": 12,
+            "origin": [
+                966520,
+                272428
+            ],
+            "scale": 1,
+            "scaleWidth": 124,
+            "distance": "2 km"
+        },
+        "zuechterhof": {
+            "group": "Nachbargebiete",
+            "name": "Züchterhof",
+            "title": "Der Züchterhof",
+            "category": "Beispielstandort",
+            "year": "2521",
+            "description": "Einer der Murometz-Züchter befestigte sein Anwesen am Ko’yma mit Palisaden. Die Tiere ähneln zottigen Elchen. Der Plan zeigt ein mögliches Ufer, die genaue Lage ist nicht überliefert.",
+            "note": "",
+            "url": "https://de.maddraxikon.com/index.php?title=Ko%27yma&oldid=125274",
+            "next": "oberlauf",
+            "points": [
+                {
+                    "site": "hof",
+                    "x": 800,
+                    "y": 384,
+                    "width": 125,
+                    "direction": "Am Ko’yma nördlich der Furt.",
+                    "marker": true,
+                    "labelX": 827,
+                    "labelY": 384,
+                    "next": "oberlauf"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Züchterhof",
+                    "text": "Am Ko’yma nördlich der Furt."
+                }
+            ],
+            "worldOnly": true,
+            "mapImage": "karte-zuechterhof",
+            "zoom": 12,
+            "origin": [
+                965844,
+                262673
+            ],
+            "scale": 1,
+            "scaleWidth": 131,
+            "distance": "2 km"
+        },
+        "oberlauf": {
+            "group": "Nachbargebiete",
+            "name": "Oberlauf",
+            "title": "Schleifen im Wald",
+            "category": "Ko’yma",
+            "year": "2556",
+            "description": "Am Ko’yma lebten auch Murometz-Züchter. Ein Anwesen war wie ein Fort von Palisaden umgeben. Urla und Mr. Black ritten auf den zottigen Tieren vom Fünffingerfelsen weiter.",
+            "note": "",
+            "url": "https://de.maddraxikon.com/index.php?title=F%C3%BCnffingerfelsen&oldid=125272",
+            "next": "felsen",
+            "points": [
+                {
+                    "site": "finger",
+                    "x": 815,
+                    "y": 419,
+                    "width": 186,
+                    "direction": "Am Fluss östlich des spitzen Felsens.",
+                    "marker": true,
+                    "labelX": 842,
+                    "labelY": 419,
+                    "next": "felsen"
+                },
+                {
+                    "site": "burg",
+                    "x": 614,
+                    "y": 385,
+                    "width": 176,
+                    "direction": "Am östlichen Ende des Hohlwegs im Wald.",
+                    "marker": true,
+                    "labelX": 411,
+                    "labelY": 385,
+                    "next": "stadt"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Fünffingerfelsen",
+                    "text": "Am Fluss östlich des spitzen Felsens."
+                },
+                {
+                    "heading": "Namenlose Stadt",
+                    "text": "Am östlichen Ende des Hohlwegs im Wald."
+                }
+            ],
+            "worldOnly": true,
+            "mapImage": "karte-oberlauf",
+            "zoom": 10,
+            "origin": [
+                240931,
+                71886
+            ],
+            "scale": 1,
+            "scaleWidth": 142,
+            "distance": "10 km"
+        },
+        "felsen": {
+            "group": "Nachbargebiete",
+            "name": "Fünf Finger",
+            "title": "Fünffingerfelsen",
+            "category": "Felsen",
+            "year": "2556",
+            "description": "Wie eine aufgereckte Hand ragt der Fels am linken Ufer auf. Nach zwei Tagen Fahrt ankerte hier der Raddampfer. Ein schmaler Reitweg führte am Waldrand weiter.",
+            "note": "",
+            "url": "https://de.maddraxikon.com/index.php?title=F%C3%BCnffingerfelsen&oldid=125272",
+            "next": "hohlweg",
+            "points": [
+                {
+                    "site": "finger",
+                    "x": 513,
+                    "y": 393,
+                    "width": 186,
+                    "direction": "Am Fluss östlich des spitzen Felsens.",
+                    "marker": true,
+                    "labelX": 300,
+                    "labelY": 393,
+                    "next": "hohlweg"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Fünffingerfelsen",
+                    "text": "Am Fluss östlich des spitzen Felsens."
+                }
+            ],
+            "worldOnly": true,
+            "mapImage": "karte-felsen",
+            "zoom": 12,
+            "origin": [
+                966473,
+                288826
+            ],
+            "scale": 1,
+            "scaleWidth": 113,
+            "distance": "2 km",
+            "labels": [
+                {
+                    "name": "Ko’yma",
+                    "x": 603,
+                    "y": 223,
+                    "kind": "sea"
+                }
+            ]
+        },
+        "hohlweg": {
+            "group": "Nachbargebiete",
+            "name": "Abzweig",
+            "title": "Der spitze Felsen",
+            "category": "Wegmarke",
+            "year": "2556",
+            "description": "Gut einen Tagesritt flussaufwärts ragt ein spitzer Felsen über die Bäume. Hier verlässt der Hohlweg den Strom und führt nach Osten in den Urwald.",
+            "note": "",
+            "url": "https://de.maddraxikon.com/index.php?title=Ko%27yma&oldid=125274",
+            "next": "stadt",
+            "points": [
+                {
+                    "site": "spitze",
+                    "x": 404,
+                    "y": 394,
+                    "width": 165,
+                    "direction": "Westlich der Festungsstadt am Abzweig des Hohlwegs.",
+                    "marker": true,
+                    "labelX": 212,
+                    "labelY": 394,
+                    "next": "stadt"
+                },
+                {
+                    "site": "burg",
+                    "x": 570,
+                    "y": 365,
+                    "width": 176,
+                    "direction": "Am östlichen Ende des Hohlwegs im Wald.",
+                    "marker": true,
+                    "labelX": 597,
+                    "labelY": 365,
+                    "next": "stadt"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Spitzer Felsen",
+                    "text": "Westlich der Festungsstadt am Abzweig des Hohlwegs."
+                },
+                {
+                    "heading": "Namenlose Stadt",
+                    "text": "Am östlichen Ende des Hohlwegs im Wald."
+                }
+            ],
+            "worldOnly": true,
+            "mapImage": "weg-hohlweg",
+            "zoom": 12,
+            "origin": [
+                965611,
+                288718
+            ],
+            "scale": 1,
+            "scaleWidth": 113,
+            "distance": "2 km"
+        },
+        "stadt": {
+            "group": "Nachbargebiete",
+            "name": "Festungsstadt",
+            "title": "Namenlose Stadt",
+            "category": "Festungsstadt",
+            "year": "2556",
+            "description": "Urwald überwuchert die Mauern der verborgenen Stadt. Als Urla und Hacker 2521 hier ankamen, waren die Gassen leer und alle Türen verschlossen.",
+            "note": "",
+            "url": "https://de.maddraxikon.com/index.php?title=Namenlose_Stadt&oldid=125273",
+            "next": "festung",
+            "points": [
+                {
+                    "site": "burg",
+                    "x": 570,
+                    "y": 365,
+                    "width": 176,
+                    "direction": "Am östlichen Ende des Hohlwegs im Wald.",
+                    "marker": true,
+                    "labelX": 597,
+                    "labelY": 365,
+                    "next": "festung"
+                },
+                {
+                    "site": "spitze",
+                    "x": 404,
+                    "y": 394,
+                    "width": 165,
+                    "direction": "Westlich der Festungsstadt am Abzweig des Hohlwegs.",
+                    "marker": true,
+                    "labelX": 212,
+                    "labelY": 394,
+                    "next": "hohlweg"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Namenlose Stadt",
+                    "text": "Am östlichen Ende des Hohlwegs im Wald."
+                },
+                {
+                    "heading": "Spitzer Felsen",
+                    "text": "Westlich der Festungsstadt am Abzweig des Hohlwegs."
+                }
+            ],
+            "worldOnly": true,
+            "mapImage": "karte-stadt",
+            "zoom": 12,
+            "origin": [
+                965611,
+                288718
+            ],
+            "scale": 1,
+            "scaleWidth": 113,
+            "distance": "2 km"
+        },
+        "festung": {
+            "group": "Nachbargebiete",
+            "name": "Stadtplan",
+            "title": "Namenlose Stadt",
+            "category": "Ortsplan",
+            "year": "2521",
+            "description": "Am spitzen Felsen zweigt der Weg nach Osten ab. Es gibt keine Straße zur Festung. Auf den alten Landkarten war die Stadt nicht eingetragen.",
+            "note": "Die Anordnung der Gebäude ist geschätzt. Die drei Geschosse gehören zu Stapletons Haus in der Mitte des Plans.",
+            "url": "https://de.maddraxikon.com/index.php?title=Namenlose_Stadt&oldid=125273",
+            "next": "festung",
+            "nextSite": "tor",
+            "points": [
+                {
+                    "site": "weg",
+                    "x": 135,
+                    "y": 638,
+                    "width": 90,
+                    "direction": "Unten links im Wald vor dem Tor.",
+                    "marker": true,
+                    "labelX": 90,
+                    "labelY": 677,
+                    "next": "festung",
+                    "nextSite": "tor",
+                    "pinNumber": 1
+                },
+                {
+                    "site": "tor",
+                    "x": 214,
+                    "y": 593,
+                    "width": 99,
+                    "direction": "Am unteren Ende der Mauer, rechts vom Hohlweg.",
+                    "marker": true,
+                    "labelX": 165,
+                    "labelY": 554,
+                    "next": "festung",
+                    "nextSite": "mauer",
+                    "pinNumber": 2
+                },
+                {
+                    "site": "mauer",
+                    "x": 539,
+                    "y": 96,
+                    "width": 72,
+                    "direction": "Am oberen Stadtrand zwischen Häusern und Wald.",
+                    "marker": true,
+                    "labelX": 503,
+                    "labelY": 135,
+                    "next": "festung",
+                    "nextSite": "strassen",
+                    "pinNumber": 3
+                },
+                {
+                    "site": "strassen",
+                    "x": 427,
+                    "y": 414,
+                    "width": 80,
+                    "direction": "Zwischen dem Tor und Stapletons Haus.",
+                    "marker": true,
+                    "labelX": 387,
+                    "labelY": 453,
+                    "next": "festung",
+                    "nextSite": "tuerme",
+                    "pinNumber": 4
+                },
+                {
+                    "site": "tuerme",
+                    "x": 747,
+                    "y": 224,
+                    "width": 72,
+                    "direction": "Rechts oberhalb von Stapletons Haus.",
+                    "marker": true,
+                    "labelX": 711,
+                    "labelY": 263,
+                    "next": "festung",
+                    "nextSite": "oel",
+                    "pinNumber": 5
+                },
+                {
+                    "site": "oel",
+                    "x": 951,
+                    "y": 404,
+                    "width": 72,
+                    "direction": "Rechts am inneren Mauerring.",
+                    "marker": true,
+                    "labelX": 915,
+                    "labelY": 443,
+                    "next": "festung",
+                    "nextSite": "haus",
+                    "pinNumber": 6
+                },
+                {
+                    "site": "haus",
+                    "x": 566,
+                    "y": 387,
+                    "width": 72,
+                    "direction": "Im Zentrum der Festung.",
+                    "marker": true,
+                    "labelX": 530,
+                    "labelY": 426,
+                    "next": "festung",
+                    "nextSite": "arbeitszimmer",
+                    "pinNumber": 7
+                },
+                {
+                    "site": "arbeitszimmer",
+                    "x": 566,
+                    "y": 387,
+                    "width": 146,
+                    "direction": "Im zweiten Stock von Stapletons Haus unterhalb der Zelle.",
+                    "marker": true,
+                    "labelX": 493,
+                    "labelY": 426,
+                    "next": "festung",
+                    "nextSite": "zelle",
+                    "pinNumber": 8,
+                    "listOnly": true
+                },
+                {
+                    "site": "zelle",
+                    "x": 566,
+                    "y": 387,
+                    "width": 72,
+                    "direction": "Im dritten Stock über dem Arbeitszimmer.",
+                    "marker": true,
+                    "labelX": 530,
+                    "labelY": 426,
+                    "next": "festung",
+                    "nextSite": "labor",
+                    "pinNumber": 9,
+                    "listOnly": true
+                },
+                {
+                    "site": "labor",
+                    "x": 566,
+                    "y": 387,
+                    "width": 72,
+                    "direction": "Über der Zelle im obersten Bereich des Hauses.",
+                    "marker": true,
+                    "labelX": 530,
+                    "labelY": 426,
+                    "next": "stadt",
+                    "pinNumber": 10,
+                    "listOnly": true
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Hohlweg",
+                    "text": "Unten links im Wald vor dem Tor."
+                },
+                {
+                    "heading": "Stadttor",
+                    "text": "Am unteren Ende der Mauer, rechts vom Hohlweg."
+                },
+                {
+                    "heading": "Mauer",
+                    "text": "Am oberen Stadtrand zwischen Häusern und Wald."
+                },
+                {
+                    "heading": "Gassen",
+                    "text": "Zwischen dem Tor und Stapletons Haus."
+                },
+                {
+                    "heading": "Türme",
+                    "text": "Rechts oberhalb von Stapletons Haus."
+                },
+                {
+                    "heading": "Erdöl",
+                    "text": "Rechts am inneren Mauerring."
+                },
+                {
+                    "heading": "Haus",
+                    "text": "Im Zentrum der Festung."
+                },
+                {
+                    "heading": "Arbeitszimmer",
+                    "text": "Im zweiten Stock von Stapletons Haus unterhalb der Zelle."
+                },
+                {
+                    "heading": "Zelle",
+                    "text": "Im dritten Stock über dem Arbeitszimmer."
+                },
+                {
+                    "heading": "Labor",
+                    "text": "Über der Zelle im obersten Bereich des Hauses."
+                }
+            ],
+            "worldOnly": true,
+            "diagramImage": "plan-festung"
+        },
+        "puutin": {
+            "group": "Expedition",
+            "name": "PUUTIN",
+            "title": "Von Berbow zur Küste",
+            "category": "MX 70",
+            "year": "2518",
+            "description": "Im Herbst 2518 sticht die PUUTIN in Berbow in See. Die Gruppe wechselt vor dem Steinstrand ins Beiboot. Wo die Piraten angriffen, ist unbekannt.",
+            "note": "Gold zeigt die PUUTIN, Blau das Beiboot. Die Landestelle und der Umstieg sind geschätzt.",
+            "url": "https://de.maddraxikon.com/index.php?title=Beringstra%C3%9Fe&oldid=125240",
+            "next": "beiboot",
+            "points": [
+                {
+                    "site": "boot",
+                    "x": 597,
+                    "y": 257,
+                    "width": 95,
+                    "direction": "Südöstlich der Landestelle wechselt die Gruppe von der PUUTIN ins Boot.",
+                    "marker": true,
+                    "labelX": 624,
+                    "labelY": 257,
+                    "next": "strand"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Beiboot",
+                    "text": "Südöstlich der Landestelle wechselt die Gruppe von der PUUTIN ins Boot."
+                }
+            ],
+            "cycle": 3,
+            "mapImage": "weg-puutin",
+            "zoom": 8,
+            "origin": [
+                66837,
+                16335
+            ],
+            "scale": 1,
+            "scaleWidth": 80,
+            "distance": "20 km"
+        },
+        "beiboot": {
+            "group": "Expedition",
+            "name": "Beiboot",
+            "title": "Bis an den Strand",
+            "category": "MX 70",
+            "year": "2518",
+            "description": "Das Beiboot setzt die Gruppe am steinigen Ufer ab. Der gemeinsame Marsch von Matt und Aruula beginnt genau am Endpunkt der Bootsfahrt.",
+            "note": "Gold zeigt die PUUTIN, Blau das Beiboot. Die Landestelle und der Umstieg sind geschätzt.",
+            "url": "https://de.maddraxikon.com/index.php?title=Tschukotka&oldid=125237",
+            "next": "marsch",
+            "points": [
+                {
+                    "site": "landung",
+                    "x": 652,
+                    "y": 412,
+                    "width": 135,
+                    "direction": "Am Steinstrand westlich des Umstiegs ins Beiboot.",
+                    "marker": true,
+                    "labelX": 679,
+                    "labelY": 412,
+                    "next": "strand"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Steinstrand",
+                    "text": "Am Steinstrand westlich des Umstiegs ins Beiboot."
+                }
+            ],
+            "cycle": 3,
+            "mapImage": "weg-beiboot",
+            "zoom": 12,
+            "origin": [
+                1078030,
+                264734
+            ],
+            "scale": 1,
+            "scaleWidth": 129,
+            "distance": "2 km"
+        },
+        "marsch": {
+            "group": "Expedition",
+            "name": "Fußmarsch",
+            "title": "Durch die Steppe",
+            "category": "MX 72",
+            "year": "2518",
+            "description": "Nach etwa 100 Kilometern liegen noch rund 80 Kilometer bis zur Aufteilung der Gruppe vor ihnen. Die Strecke führt zwischen den Hügeln hindurch.",
+            "note": "Die goldene Linie zeigt den angenäherten Verlauf. Der Kartennebel folgt der Freischaltung.",
+            "url": "https://de.maddraxikon.com/index.php?title=Tschukotka&oldid=125237",
+            "next": "etappe",
+            "points": [
+                {
+                    "site": "landung",
+                    "x": 931,
+                    "y": 524,
+                    "width": 135,
+                    "direction": "Am Steinstrand westlich des Umstiegs ins Beiboot.",
+                    "marker": true,
+                    "labelX": 958,
+                    "labelY": 524,
+                    "next": "strand"
+                },
+                {
+                    "site": "marschziel",
+                    "x": 293,
+                    "y": 483,
+                    "width": 85,
+                    "direction": "Im Hügelland östlich der Arena, etwa 80 km hinter der ersten Wegmarke.",
+                    "marker": true,
+                    "labelX": 320,
+                    "labelY": 483,
+                    "next": "erkundung"
+                },
+                {
+                    "site": "hundert",
+                    "x": 587,
+                    "y": 512,
+                    "width": 85,
+                    "direction": "Auf dem Marsch zwischen dem Steinstrand und dem Ausgangspunkt der Erkundung.",
+                    "marker": true,
+                    "labelX": 614,
+                    "labelY": 512,
+                    "next": "marsch"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Steinstrand",
+                    "text": "Am Steinstrand westlich des Umstiegs ins Beiboot."
+                },
+                {
+                    "heading": "180 km",
+                    "text": "Im Hügelland östlich der Arena, etwa 80 km hinter der ersten Wegmarke."
+                },
+                {
+                    "heading": "100 km",
+                    "text": "Auf dem Marsch zwischen dem Steinstrand und dem Ausgangspunkt der Erkundung."
+                }
+            ],
+            "cycle": 3,
+            "mapImage": "weg-marsch",
+            "zoom": 8,
+            "origin": [
+                66487,
+                16048
+            ],
+            "scale": 1,
+            "scaleWidth": 82,
+            "distance": "20 km"
+        },
+        "etappe": {
+            "group": "Expedition",
+            "name": "100 km",
+            "title": "Nach 100 Kilometern",
+            "category": "MX 72",
+            "year": "2518",
+            "description": "Die ersten hundert Kilometer des Marschs liegen hinter den fünf Gefährten. Rund achtzig weitere trennen sie von dem Punkt, an dem sie sich zur Erkundung aufteilen.",
+            "note": "Die goldene Linie zeigt den angenäherten Verlauf. Der Kartennebel folgt der Freischaltung.",
+            "url": "https://de.maddraxikon.com/index.php?title=Tschukotka&oldid=125237",
+            "next": "erkundung",
+            "points": [
+                {
+                    "site": "hundert",
+                    "x": 576,
+                    "y": 405,
+                    "width": 85,
+                    "direction": "Auf dem Marsch zwischen dem Steinstrand und dem Ausgangspunkt der Erkundung.",
+                    "marker": true,
+                    "labelX": 603,
+                    "labelY": 405,
+                    "next": "marsch"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "100 km",
+                    "text": "Auf dem Marsch zwischen dem Steinstrand und dem Ausgangspunkt der Erkundung."
+                }
+            ],
+            "cycle": 3,
+            "mapImage": "weg-etappe",
+            "zoom": 12,
+            "origin": [
+                1072604,
+                264547
+            ],
+            "scale": 1,
+            "scaleWidth": 129,
+            "distance": "2 km"
+        },
+        "erkundung": {
+            "group": "Expedition",
+            "name": "Erkundung",
+            "title": "Auf der Suche",
+            "category": "MX 72",
+            "year": "2518",
+            "description": "Die Gruppe teilt sich auf. Der eingezeichnete Weg verbindet die Suche von Matt und Aruula mit dem Flusstal. Wo sie an jedem einzelnen Tag suchten, bleibt offen.",
+            "note": "Blau zeigt die Erkundung oder den Ritt, Rosa die Flucht mit der Planierraupe. Der genaue Weg ist geschätzt.",
+            "url": "https://de.maddraxikon.com/index.php?title=Tschukotka&oldid=125237",
+            "next": "raupe",
+            "points": [
+                {
+                    "site": "kampfplatz",
+                    "x": 439,
+                    "y": 670,
+                    "width": 317,
+                    "direction": "Am Ostufer in der Flusssenke, nördlich des Lagers der Ostmänner.",
+                    "marker": true,
+                    "labelX": 466,
+                    "labelY": 670,
+                    "next": "platz"
+                },
+                {
+                    "site": "marschziel",
+                    "x": 728,
+                    "y": 523,
+                    "width": 85,
+                    "direction": "Im Hügelland östlich der Arena, etwa 80 km hinter der ersten Wegmarke.",
+                    "marker": true,
+                    "labelX": 755,
+                    "labelY": 523,
+                    "next": "erkundung"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Platz der metallenen Skelette",
+                    "text": "Am Ostufer in der Flusssenke, nördlich des Lagers der Ostmänner."
+                },
+                {
+                    "heading": "180 km",
+                    "text": "Im Hügelland östlich der Arena, etwa 80 km hinter der ersten Wegmarke."
+                }
+            ],
+            "cycle": 3,
+            "mapImage": "weg-erkundung",
+            "zoom": 9,
+            "origin": [
+                132833,
+                32538
+            ],
+            "scale": 1,
+            "scaleWidth": 81,
+            "distance": "10 km"
+        },
+        "raupe": {
+            "group": "Expedition",
+            "name": "Raupe",
+            "title": "Aus der Arena",
+            "category": "MX 72",
+            "year": "2518",
+            "description": "Aiko und Honeybutt rammen mit der Planierraupe das Flugzeugwrack. Die Raupe durchbricht den Zaun. Bei den Koppeln steigt die Gruppe auf Yakks um.",
+            "note": "Blau zeigt die Erkundung oder den Ritt, Rosa die Flucht mit der Planierraupe. Der genaue Weg ist geschätzt.",
+            "url": "https://de.maddraxikon.com/index.php?title=Platz_der_metallenen_Skelette&oldid=125239",
+            "next": "yakks",
+            "points": [
+                {
+                    "site": "arenapunkt",
+                    "x": 619,
+                    "y": 302,
+                    "width": 74,
+                    "direction": "Am Ostufer in der Flusssenke, nördlich des Lagers der Ostmänner.",
+                    "marker": true,
+                    "labelX": 518,
+                    "labelY": 302,
+                    "next": "arena",
+                    "origin": [
+                        619,
+                        317
+                    ]
+                },
+                {
+                    "site": "weide",
+                    "x": 629,
+                    "y": 368,
+                    "width": 95,
+                    "direction": "Südöstlich der Arena am Rand des Lagers.",
+                    "marker": true,
+                    "labelX": 656,
+                    "labelY": 368,
+                    "next": "koppeln",
+                    "origin": [
+                        629,
+                        353
+                    ]
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Arena",
+                    "text": "Am Ostufer in der Flusssenke, nördlich des Lagers der Ostmänner."
+                },
+                {
+                    "heading": "Koppeln",
+                    "text": "Südöstlich der Arena am Rand des Lagers."
+                }
+            ],
+            "cycle": 3,
+            "mapImage": "weg-raupe",
+            "zoom": 12,
+            "origin": [
+                1065555,
+                265344
+            ],
+            "scale": 1,
+            "scaleWidth": 129,
+            "distance": "2 km"
+        },
+        "yakks": {
+            "group": "Expedition",
+            "name": "Yakks",
+            "title": "Durch Tschukotka",
+            "category": "MX 73",
+            "year": "2518",
+            "description": "Auf Yakks ziehen Matt und Aruula durch Täler und über Pässe nach Westen. Der genaue Ritt ist geschätzt. Die Linie endet am Rand des freigeschalteten Gebiets.",
+            "note": "Blau zeigt die Erkundung oder den Ritt, Rosa die Flucht mit der Planierraupe. Der genaue Weg ist geschätzt.",
+            "url": "https://de.maddraxikon.com/index.php?title=Ko%27yma&oldid=125274",
+            "next": "westgrenze",
+            "points": [],
+            "more": [
+                {
+                    "heading": "Kartengrundlage",
+                    "text": "Der Verlauf zwischen den belegten Stationen ist geschätzt."
+                }
+            ],
+            "cycle": 3,
+            "mapImage": "weg-yakks",
+            "zoom": 6,
+            "origin": [
+                15357,
+                3657
+            ],
+            "scale": 1,
+            "scaleWidth": 78,
+            "distance": "75 km"
+        },
+        "westgrenze": {
+            "group": "Expedition",
+            "name": "Westgrenze",
+            "title": "Die Westgrenze",
+            "category": "MX 73",
+            "year": "2518",
+            "description": "Matt und Aruula reiten weiter nach Westen. Am Rand von Tschukotka endet der sichtbare Teil der Route.",
+            "note": "Blau zeigt die Erkundung oder den Ritt, Rosa die Flucht mit der Planierraupe. Der genaue Weg ist geschätzt.",
+            "url": "https://de.maddraxikon.com/index.php?title=Ko%27yma&oldid=125274",
+            "next": "tschukotka",
+            "points": [],
+            "more": [
+                {
+                    "heading": "Kartengrundlage",
+                    "text": "Der Verlauf zwischen den belegten Stationen ist geschätzt."
+                }
+            ],
+            "cycle": 3,
+            "mapImage": "weg-westgrenze",
+            "zoom": 9,
+            "origin": [
+                122930,
+                33031
+            ],
+            "scale": 1,
+            "scaleWidth": 80,
+            "distance": "10 km"
+        },
+        "querung": {
+            "group": "Ritt im Westen",
+            "name": "Ko’yma",
+            "title": "Durch die Furt",
+            "category": "Jakutien",
+            "year": "2518",
+            "description": "Die Gefährten queren mehrere Flussarme. Die Strömung reißt zwei Yakks mit. Diese Etappe liegt in Jakutien und wird erst mit der Region auf der Karte sichtbar.",
+            "note": "Blau zeigt die Erkundung oder den Ritt, Rosa die Flucht mit der Planierraupe. Der genaue Weg ist geschätzt.",
+            "url": "https://de.maddraxikon.com/index.php?title=Ko%27yma&oldid=125274",
+            "next": "anschluss",
+            "points": [
+                {
+                    "site": "querung",
+                    "x": 486,
+                    "y": 392,
+                    "width": 72,
+                    "direction": "An den Armen des Ko’yma, südlich des Züchterhofs.",
+                    "marker": true,
+                    "labelX": 513,
+                    "labelY": 392,
+                    "next": "furt"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Furt",
+                    "text": "An den Armen des Ko’yma, südlich des Züchterhofs."
+                }
+            ],
+            "cycle": 3,
+            "worldOnly": true,
+            "mapImage": "weg-querung",
+            "zoom": 12,
+            "origin": [
+                966520,
+                272428
+            ],
+            "scale": 1,
+            "scaleWidth": 124,
+            "distance": "2 km"
+        },
+        "anschluss": {
+            "group": "Ritt im Westen",
+            "name": "Anschluss",
+            "title": "Westlich des Ko’yma",
+            "category": "MX 73",
+            "year": "2518",
+            "description": "Fünf Tagesritte nach der Furt geraten die Gefährten in die Falle der Sireenen. Dieser Vergleich zeigt auch das anschließende Gebiet außerhalb der Freigabe.",
+            "note": "Blau zeigt die Erkundung oder den Ritt, Rosa die Flucht mit der Planierraupe. Der genaue Weg ist geschätzt.",
+            "url": "https://de.maddraxikon.com/index.php?title=Die_Ostm%C3%A4nner&oldid=122276",
+            "next": "ritt",
+            "points": [
+                {
+                    "site": "querung",
+                    "x": 612,
+                    "y": 373,
+                    "width": 72,
+                    "direction": "An den Armen des Ko’yma, südlich des Züchterhofs.",
+                    "marker": true,
+                    "labelX": 639,
+                    "labelY": 373,
+                    "next": "furt"
+                },
+                {
+                    "site": "falle",
+                    "x": 362,
+                    "y": 427,
+                    "width": 176,
+                    "direction": "Westlich der Furt am Ko’yma.",
+                    "marker": true,
+                    "labelX": 389,
+                    "labelY": 427,
+                    "next": "uebergang"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Furt",
+                    "text": "An den Armen des Ko’yma, südlich des Züchterhofs."
+                },
+                {
+                    "heading": "Sireenen-Felsen",
+                    "text": "Westlich der Furt am Ko’yma."
+                }
+            ],
+            "cycle": 3,
+            "worldOnly": true,
+            "mapImage": "weg-anschluss",
+            "zoom": 6,
+            "origin": [
+                14497,
+                3890
+            ],
+            "scale": 1,
+            "scaleWidth": 96,
+            "distance": "100 km"
+        },
+        "wasser": {
+            "group": "Zeitreise",
+            "name": "Offenes Wasser",
+            "title": "Die schiffbare Meerenge",
+            "category": "Rückblick",
+            "year": "2518",
+            "description": "Das Packeis war geschmolzen. Fischer konnten mit einfachen Booten übersetzen. An der Küste Kandas erzählte man sich Geschichten über die Anderswelt.",
+            "note": "",
+            "url": "https://de.maddraxikon.com/index.php?title=Beringstra%C3%9Fe&oldid=125240",
+            "next": "winter",
+            "points": [],
+            "more": [
+                {
+                    "heading": "Kartengrundlage",
+                    "text": "Das Relief folgt dem Höhenmodell. Ufer und Vegetation sind angenähert."
+                }
+            ],
+            "mapImage": "karte-wasser",
+            "zoom": 8,
+            "origin": [
+                66837,
+                16335
+            ],
+            "scale": 1,
+            "scaleWidth": 80,
+            "distance": "20 km"
+        },
+        "winter": {
+            "group": "Zeitreise",
+            "name": "2520 / 21",
+            "title": "Garcias Kommando",
+            "category": "Rückblick",
+            "year": "2520 / 21",
+            "description": "Zwölf Angehörige des Weltrats zogen über die Beringstraße, um Lynne Crow aus der Gefangenschaft zu befreien. Die Überlieferung nennt für diesen Küstenabschnitt keine Einzelstationen.",
+            "note": "",
+            "url": "https://de.maddraxikon.com/index.php?title=Tschukotka&oldid=125237",
+            "next": "schollen",
+            "points": [],
+            "more": [
+                {
+                    "heading": "Kartengrundlage",
+                    "text": "Das Relief folgt dem Höhenmodell. Ufer und Vegetation sind angenähert."
+                }
+            ],
+            "mapImage": "karte-lage",
+            "zoom": 4,
+            "origin": [
+                3452,
+                633
+            ],
+            "scale": 1,
+            "scaleWidth": 75,
+            "distance": "300 km",
+            "labels": [
+                {
+                    "name": "Nordmeer",
+                    "x": 613,
+                    "y": 226,
+                    "kind": "sea"
+                }
+            ]
+        },
+        "schollen": {
+            "group": "Zeitreise",
+            "name": "Schollen",
+            "title": "Von Scholle zu Scholle",
+            "category": "Rückblick",
+            "year": "2521",
+            "description": "Im Oktober 2521 liefen die U-Men über die lückenhafte Eisfläche. Wo das Eis nicht trug, schwammen die Roboter weiter.",
+            "note": "",
+            "url": "https://de.maddraxikon.com/index.php?title=Beringstra%C3%9Fe&oldid=125240",
+            "next": "armee",
+            "points": [],
+            "more": [
+                {
+                    "heading": "Kartengrundlage",
+                    "text": "Das Relief folgt dem Höhenmodell. Ufer und Vegetation sind angenähert."
+                }
+            ],
+            "mapImage": "karte-schollen",
+            "zoom": 8,
+            "origin": [
+                66837,
+                16335
+            ],
+            "scale": 1,
+            "scaleWidth": 80,
+            "distance": "20 km"
+        },
+        "armee": {
+            "group": "Zeitreise",
+            "name": "U-Men",
+            "title": "Arthur Crows Vorstoß",
+            "category": "Rückblick",
+            "year": "2521",
+            "description": "Im Oktober 2521 erreichten Arthur Crows U-Men die sibirische Küste. Von dort ging es auf dem Landweg nach Westen. Der genaue Weg durch Tschukotka ist nicht überliefert.",
+            "note": "",
+            "url": "https://de.maddraxikon.com/index.php?title=Ko%27yma&oldid=125274",
+            "next": "bruecke",
+            "points": [],
+            "more": [
+                {
+                    "heading": "Kartengrundlage",
+                    "text": "Das Relief folgt dem Höhenmodell. Ufer und Vegetation sind angenähert."
+                }
+            ],
+            "mapImage": "karte-tschukotka",
+            "zoom": 5,
+            "origin": [
+                7479,
+                1648
+            ],
+            "scale": 1,
+            "scaleWidth": 77,
+            "distance": "150 km"
+        },
+        "bruecke": {
+            "group": "Zeitreise",
+            "name": "Eisbrücke",
+            "title": "Die Eisbrücke",
+            "category": "Rückblick",
+            "year": "2545",
+            "description": "Im November 2545 trug eine Brücke aus Land und dickem Eis den PROTO über die Meerenge. Am 15. November erreichten Matt und Aruula die Küste Rulands.",
+            "note": "",
+            "url": "https://de.maddraxikon.com/index.php?title=Beringstra%C3%9Fe&oldid=125240",
+            "next": "proto",
+            "points": [],
+            "more": [
+                {
+                    "heading": "Kartengrundlage",
+                    "text": "Das Relief folgt dem Höhenmodell. Ufer und Vegetation sind angenähert."
+                }
+            ],
+            "mapImage": "weg-bruecke",
+            "zoom": 8,
+            "origin": [
+                66837,
+                16335
+            ],
+            "scale": 1,
+            "scaleWidth": 80,
+            "distance": "20 km"
+        },
+        "proto": {
+            "group": "Zeitreise",
+            "name": "PROTO",
+            "title": "Hinter der Eisbrücke",
+            "category": "Rückblick",
+            "year": "2545",
+            "description": "Schlamm, Eis und karges Grasland prägten das Ufer. Nach etwa einer Fahrstunde sahen Matt und Aruula niedrige Büsche. Auf der alten Straße fuhren sie weiter nach Jakutsk.",
+            "note": "",
+            "url": "https://de.maddraxikon.com/index.php?title=Tschukotka&oldid=125237",
+            "next": "heute",
+            "points": [],
+            "more": [
+                {
+                    "heading": "Kartengrundlage",
+                    "text": "Das Relief folgt dem Höhenmodell. Ufer und Vegetation sind angenähert."
+                }
+            ],
+            "mapImage": "weg-proto",
+            "zoom": 12,
+            "origin": [
+                1077651,
+                264985
+            ],
+            "scale": 1,
+            "scaleWidth": 129,
+            "distance": "2 km"
+        },
+        "heute": {
+            "group": "Zeitreise",
+            "name": "2556",
+            "title": "Wieder offenes Wasser",
+            "category": "Zeitvergleich",
+            "year": "2556",
+            "description": "Zwischen den Ufern treiben einzelne Schollen. Die Land- und Eisbrücke ist für 2545 belegt. Für 2556 ist die Ausdehnung des Eises geschätzt.",
+            "note": "",
+            "url": "https://de.maddraxikon.com/index.php?title=Beringstra%C3%9Fe&oldid=125240",
+            "next": "beringstrasse",
+            "points": [],
+            "more": [
+                {
+                    "heading": "Kartengrundlage",
+                    "text": "Das Relief folgt dem Höhenmodell. Ufer und Vegetation sind angenähert."
+                }
+            ],
+            "mapImage": "karte-heute",
+            "zoom": 8,
+            "origin": [
+                66837,
+                16335
+            ],
+            "scale": 1,
+            "scaleWidth": 80,
+            "distance": "20 km",
+            "labels": [
+                {
+                    "name": "Beringstraße",
+                    "x": 612,
+                    "y": 490,
+                    "kind": "sea"
+                }
+            ]
+        },
+        "zugang": {
+            "group": "Vergleich",
+            "name": "Zugang",
+            "title": "Tschukotka mit Hafen",
+            "category": "Prüfblatt",
+            "year": "2556",
+            "description": "Tschukotka schließt an der Mündung des Ko’yma den Hafen von Tscherskij ein. Der weitere Flusslauf liegt jenseits der Gebietsgrenze. Die Reiseetappen gehören zum dritten Zyklus „Expedition“.",
+            "note": "",
+            "url": "https://de.maddraxikon.com/index.php?title=Tschukotka&oldid=125237",
+            "next": "hafenlage",
+            "points": [
+                {
+                    "site": "hafenstadt",
+                    "x": 288,
+                    "y": 266,
+                    "width": 125,
+                    "direction": "Östlich der Mündungsarme des Ko’yma am Nordmeer.",
+                    "marker": true,
+                    "labelX": 315,
+                    "labelY": 266,
+                    "next": "tscherskij"
+                },
+                {
+                    "site": "kampfplatz",
+                    "x": 850,
+                    "y": 428,
+                    "width": 317,
+                    "direction": "Am Ostufer in der Flusssenke, nördlich des Lagers der Ostmänner.",
+                    "marker": true,
+                    "labelX": 506,
+                    "labelY": 428,
+                    "next": "platz"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Tscherskij",
+                    "text": "Östlich der Mündungsarme des Ko’yma am Nordmeer."
+                },
+                {
+                    "heading": "Platz der metallenen Skelette",
+                    "text": "Am Ostufer in der Flusssenke, nördlich des Lagers der Ostmänner."
+                }
+            ],
+            "mapImage": "karte-tschukotka",
+            "zoom": 5,
+            "origin": [
+                7479,
+                1648
+            ],
+            "scale": 1,
+            "scaleWidth": 77,
+            "distance": "150 km"
+        },
+        "nachbarn": {
+            "group": "Nachbargebiete",
+            "name": "Nachbarn",
+            "title": "Spätere Freischaltungen",
+            "category": "Prüfblatt",
+            "year": "2556",
+            "description": "Die Furt und der Züchterhof liegen in Jakutien. Fünffingerfelsen und Namenlose Stadt sind in der Oblast Magadan angesetzt. Die geschätzten Standorte liegen außerhalb des Zugangs zu Tschukotka.",
+            "note": "",
+            "url": "https://de.maddraxikon.com/index.php?title=Jakutien&oldid=125246",
+            "next": "furt",
+            "points": [
+                {
+                    "site": "hafenstadt",
+                    "x": 288,
+                    "y": 266,
+                    "width": 125,
+                    "direction": "Östlich der Mündungsarme des Ko’yma am Nordmeer.",
+                    "marker": true,
+                    "labelX": 315,
+                    "labelY": 266,
+                    "next": "tscherskij"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Tscherskij",
+                    "text": "Östlich der Mündungsarme des Ko’yma am Nordmeer."
+                }
+            ],
+            "worldOnly": true,
+            "mapImage": "karte-tschukotka",
+            "zoom": 5,
+            "origin": [
+                7479,
+                1648
+            ],
+            "scale": 1,
+            "scaleWidth": 77,
+            "distance": "150 km",
+            "labels": [
+                {
+                    "name": "TSCHUKOTKA",
+                    "x": 560,
+                    "y": 351,
+                    "kind": "track"
+                }
+            ]
+        },
+        "fussweg": {
+            "group": "Vergleich",
+            "name": "Fußweg",
+            "title": "180 km bis zur Teilung",
+            "category": "Prüfblatt",
+            "year": "2556",
+            "description": "Die frühere Linie führte vom Küstenaufstieg direkt zum alten Punkt. Nun folgen die zwei Abschnitte von rund 100 und 80 km dem Gelände. Anschließend beginnt die etwa 46 km lange Erkundung.",
+            "note": "Die lachsfarbene Linie zeigt den früheren Verlauf. Stationen zwischen den belegten Orten sind geschätzt.",
+            "url": "https://de.maddraxikon.com/index.php?title=Tschukotka&oldid=125237",
+            "next": "lagerplatz",
+            "points": [
+                {
+                    "site": "hundert",
+                    "x": 587,
+                    "y": 512,
+                    "width": 85,
+                    "direction": "Auf dem Marsch zwischen dem Steinstrand und dem Ausgangspunkt der Erkundung.",
+                    "marker": true,
+                    "labelX": 614,
+                    "labelY": 512,
+                    "next": "marsch"
+                },
+                {
+                    "site": "marschziel",
+                    "x": 293,
+                    "y": 483,
+                    "width": 85,
+                    "direction": "Im Hügelland östlich der Arena, etwa 80 km hinter der ersten Wegmarke.",
+                    "marker": true,
+                    "labelX": 320,
+                    "labelY": 483,
+                    "next": "erkundung"
+                },
+                {
+                    "site": "landung",
+                    "x": 931,
+                    "y": 524,
+                    "width": 135,
+                    "direction": "Am Steinstrand westlich des Umstiegs ins Beiboot.",
+                    "marker": true,
+                    "labelX": 958,
+                    "labelY": 524,
+                    "next": "strand"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "100 km",
+                    "text": "Auf dem Marsch zwischen dem Steinstrand und dem Ausgangspunkt der Erkundung."
+                },
+                {
+                    "heading": "180 km",
+                    "text": "Im Hügelland östlich der Arena, etwa 80 km hinter der ersten Wegmarke."
+                },
+                {
+                    "heading": "Steinstrand",
+                    "text": "Am Steinstrand westlich des Umstiegs ins Beiboot."
+                }
+            ],
+            "cycle": 3,
+            "mapImage": "weg-fussweg",
+            "zoom": 8,
+            "origin": [
+                66487,
+                16048
+            ],
+            "scale": 1,
+            "scaleWidth": 82,
+            "distance": "20 km"
+        },
+        "lagerplatz": {
+            "group": "Vergleich",
+            "name": "Lager",
+            "title": "3,6 km zum alten Punkt",
+            "category": "Prüfblatt",
+            "year": "2556",
+            "description": "Der alte Punkt liegt bei 66° N und 174° W. Die Arena ist auf 66,027° N und 173,958° W geschätzt. Das Ostufer lässt Platz für die Senke und das Lager südlich der Arena.",
+            "note": "Die lachsfarbene Linie zeigt den früheren Verlauf. Stationen zwischen den belegten Orten sind geschätzt.",
+            "url": "https://de.maddraxikon.com/index.php?title=Platz_der_metallenen_Skelette&oldid=125239",
+            "next": "westgrenze",
+            "points": [
+                {
+                    "site": "lageplatz",
+                    "x": 581,
+                    "y": 432,
+                    "width": 115,
+                    "direction": "Am Ostufer in der Flusssenke, nördlich des Lagers der Ostmänner.",
+                    "marker": true,
+                    "labelX": 608,
+                    "labelY": 432,
+                    "next": "arena"
+                },
+                {
+                    "site": "alt",
+                    "x": 459,
+                    "y": 628,
+                    "width": 186,
+                    "direction": "Rund 3,6 km südwestlich des neuen Schätzpunkts in der Flusssenke.",
+                    "marker": true,
+                    "labelX": 486,
+                    "labelY": 628,
+                    "next": "fussweg"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Flussufer",
+                    "text": "Am Ostufer in der Flusssenke, nördlich des Lagers der Ostmänner."
+                },
+                {
+                    "heading": "Bisheriger Punkt",
+                    "text": "Rund 3,6 km südwestlich des neuen Schätzpunkts in der Flusssenke."
+                }
+            ],
+            "cycle": 3,
+            "mapImage": "weg-lagerplatz",
+            "zoom": 12,
+            "origin": [
+                1065593,
+                265229
+            ],
+            "scale": 1,
+            "scaleWidth": 129,
+            "distance": "2 km"
+        },
+        "ritt": {
+            "group": "Ritt im Westen",
+            "name": "Ritt",
+            "title": "Westwärts zur Furt",
+            "category": "Prüfblatt",
+            "year": "2556",
+            "description": "Der Vergleich zeigt den geschätzten Ritt und den alten Kurs ohne Nebel. Mit Tschukotka allein endet die sichtbare Route an der Westgrenze, deutlich vor der Furt am Ko’yma.",
+            "note": "Die lachsfarbene Linie zeigt den früheren Verlauf. Stationen zwischen den belegten Orten sind geschätzt.",
+            "url": "https://de.maddraxikon.com/index.php?title=Ko%27yma&oldid=125274",
+            "next": "uebergang",
+            "points": [
+                {
+                    "site": "kampfplatz",
+                    "x": 980,
+                    "y": 372,
+                    "width": 317,
+                    "direction": "Am Ostufer in der Flusssenke, nördlich des Lagers der Ostmänner.",
+                    "marker": true,
+                    "labelX": 636,
+                    "labelY": 372,
+                    "next": "lager"
+                },
+                {
+                    "site": "querung",
+                    "x": 206,
+                    "y": 427,
+                    "width": 72,
+                    "direction": "An den Armen des Ko’yma, südlich des Züchterhofs.",
+                    "marker": true,
+                    "labelX": 233,
+                    "labelY": 427,
+                    "next": "furt"
+                },
+                {
+                    "site": "falle",
+                    "x": 81,
+                    "y": 455,
+                    "width": 176,
+                    "direction": "Westlich der Furt am Ko’yma.",
+                    "marker": true,
+                    "labelX": 108,
+                    "labelY": 455,
+                    "next": "uebergang"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Platz der metallenen Skelette",
+                    "text": "Am Ostufer in der Flusssenke, nördlich des Lagers der Ostmänner."
+                },
+                {
+                    "heading": "Furt",
+                    "text": "An den Armen des Ko’yma, südlich des Züchterhofs."
+                },
+                {
+                    "heading": "Sireenen-Felsen",
+                    "text": "Westlich der Furt am Ko’yma."
+                }
+            ],
+            "cycle": 3,
+            "worldOnly": true,
+            "mapImage": "weg-ritt",
+            "zoom": 5,
+            "origin": [
+                7349,
+                1704
+            ],
+            "scale": 1,
+            "scaleWidth": 74,
+            "distance": "150 km"
+        },
+        "uebergang": {
+            "group": "Ritt im Westen",
+            "name": "Furt",
+            "title": "Eine Furt in Teilarmen",
+            "category": "Prüfblatt",
+            "year": "2556",
+            "description": "Der geschätzte Übergang liegt in Jakutien, rund einen Kilometer vom alten Schätzpunkt entfernt. Mehrere Flussarme machen die Querung plausibel. Historische Wassertiefen fehlen.",
+            "note": "Die lachsfarbene Linie zeigt den früheren Verlauf. Stationen zwischen den belegten Orten sind geschätzt.",
+            "url": "https://de.maddraxikon.com/index.php?title=Ko%27yma&oldid=125274",
+            "next": "distanz",
+            "points": [
+                {
+                    "site": "querung",
+                    "x": 486,
+                    "y": 392,
+                    "width": 72,
+                    "direction": "An den Armen des Ko’yma, südlich des Züchterhofs.",
+                    "marker": true,
+                    "labelX": 513,
+                    "labelY": 392,
+                    "next": "furt"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Furt",
+                    "text": "An den Armen des Ko’yma, südlich des Züchterhofs."
+                }
+            ],
+            "cycle": 3,
+            "worldOnly": true,
+            "mapImage": "weg-uebergang",
+            "zoom": 12,
+            "origin": [
+                966520,
+                272428
+            ],
+            "scale": 1,
+            "scaleWidth": 124,
+            "distance": "2 km"
+        },
+        "distanz": {
+            "group": "Nachbargebiete",
+            "name": "Distanz",
+            "title": "Zwei Drittel des Stroms",
+            "category": "Prüfblatt",
+            "year": "2556",
+            "description": "Die vereinfachte Flusslinie misst rund 2.130 km. Bei Kilometer 1.419 liegt der Fünffingerfelsen am linken Ufer. Rund 46 km weiter stromaufwärts beginnt der Hohlweg.",
+            "note": "",
+            "url": "https://de.maddraxikon.com/index.php?title=F%C3%BCnffingerfelsen&oldid=125272",
+            "next": "rekonstruktion",
+            "points": [
+                {
+                    "site": "finger",
+                    "x": 815,
+                    "y": 419,
+                    "width": 186,
+                    "direction": "Am Fluss östlich des spitzen Felsens.",
+                    "marker": true,
+                    "labelX": 842,
+                    "labelY": 419,
+                    "next": "felsen"
+                },
+                {
+                    "site": "spitze",
+                    "x": 573,
+                    "y": 392,
+                    "width": 165,
+                    "direction": "Westlich der Festungsstadt am Abzweig des Hohlwegs.",
+                    "marker": true,
+                    "labelX": 381,
+                    "labelY": 392,
+                    "next": "hohlweg"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Fünffingerfelsen",
+                    "text": "Am Fluss östlich des spitzen Felsens."
+                },
+                {
+                    "heading": "Spitzer Felsen",
+                    "text": "Westlich der Festungsstadt am Abzweig des Hohlwegs."
+                }
+            ],
+            "worldOnly": true,
+            "mapImage": "karte-oberlauf",
+            "zoom": 10,
+            "origin": [
+                240931,
+                71886
+            ],
+            "scale": 1,
+            "scaleWidth": 142,
+            "distance": "10 km"
+        },
+        "rekonstruktion": {
+            "group": "Nachbargebiete",
+            "name": "Schätzungen",
+            "title": "Die versteckte Stadt",
+            "category": "Prüfblatt",
+            "year": "2556",
+            "description": "Fels und Hohlweg sind rekonstruiert. Die Festung liegt der Schätzung nach knapp drei Kilometer östlich des Abzweigs. Die letzten Angaben zum Stadtinneren stammen aus dem Juli 2521.",
+            "note": "",
+            "url": "https://de.maddraxikon.com/index.php?title=Namenlose_Stadt&oldid=125273",
+            "next": "hafenlage",
+            "points": [
+                {
+                    "site": "spitze",
+                    "x": 404,
+                    "y": 394,
+                    "width": 165,
+                    "direction": "Westlich der Festungsstadt am Abzweig des Hohlwegs.",
+                    "marker": true,
+                    "labelX": 212,
+                    "labelY": 394,
+                    "next": "hohlweg"
+                },
+                {
+                    "site": "burg",
+                    "x": 570,
+                    "y": 365,
+                    "width": 176,
+                    "direction": "Am östlichen Ende des Hohlwegs im Wald.",
+                    "marker": true,
+                    "labelX": 597,
+                    "labelY": 365,
+                    "next": "stadt"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Spitzer Felsen",
+                    "text": "Westlich der Festungsstadt am Abzweig des Hohlwegs."
+                },
+                {
+                    "heading": "Namenlose Stadt",
+                    "text": "Am östlichen Ende des Hohlwegs im Wald."
+                }
+            ],
+            "worldOnly": true,
+            "mapImage": "weg-rekonstruktion",
+            "zoom": 12,
+            "origin": [
+                965611,
+                288718
+            ],
+            "scale": 1,
+            "scaleWidth": 113,
+            "distance": "2 km"
+        },
+        "hafenlage": {
+            "group": "Vergleich",
+            "name": "Ortspläne",
+            "title": "Beleg und Rekonstruktion",
+            "category": "Prüfblatt",
+            "year": "2556",
+            "description": "Tscherskij liegt bei 68,750° N und 161,329° O. Die Hafenerweiterung verbindet den Wiki-Punkt mit Tschukotka. Der Stadtplan von 2521 zeigt die Gebäude mit geschätzten Grundrissen.",
+            "note": "",
+            "url": "https://de.maddraxikon.com/index.php?title=Tscherskij&oldid=125244",
+            "next": "nordkueste",
+            "points": [
+                {
+                    "site": "hafenstadt",
+                    "x": 576,
+                    "y": 406,
+                    "width": 125,
+                    "direction": "Östlich der Mündungsarme des Ko’yma am Nordmeer.",
+                    "marker": true,
+                    "labelX": 603,
+                    "labelY": 406,
+                    "next": "tscherskij"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Tscherskij",
+                    "text": "Östlich der Mündungsarme des Ko’yma am Nordmeer."
+                }
+            ],
+            "mapImage": "karte-tscherskij",
+            "zoom": 12,
+            "origin": [
+                993617,
+                244605
+            ],
+            "scale": 1,
+            "scaleWidth": 72,
+            "distance": "1 km"
+        },
+        "nordkueste": {
+            "group": "Vergleich",
+            "name": "Küste",
+            "title": "Was sich verorten lässt",
+            "category": "Prüfblatt",
+            "year": "2556",
+            "description": "Fischerufer und Straßenstück sind Beispiele im passenden Gelände. Für Atorrns Landung und Deerks Piratennester fehlt eine genaue Lage. Deshalb erhalten sie keine festen Ortszeichen.",
+            "note": "",
+            "url": "https://de.maddraxikon.com/index.php?title=Tschukotka&oldid=125237",
+            "next": "zeiten",
+            "points": [
+                {
+                    "site": "landung",
+                    "x": 880,
+                    "y": 508,
+                    "width": 135,
+                    "direction": "Am Steinstrand westlich des Umstiegs ins Beiboot.",
+                    "marker": true,
+                    "labelX": 907,
+                    "labelY": 508,
+                    "next": "strand"
+                },
+                {
+                    "site": "waldrand",
+                    "x": 698,
+                    "y": 326,
+                    "width": 115,
+                    "direction": "Unmittelbar hinter dem Felsstreifen an der Nordküste.",
+                    "marker": true,
+                    "labelX": 725,
+                    "labelY": 326,
+                    "next": "urwald"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Steinstrand",
+                    "text": "Am Steinstrand westlich des Umstiegs ins Beiboot."
+                },
+                {
+                    "heading": "Nordküste",
+                    "text": "Unmittelbar hinter dem Felsstreifen an der Nordküste."
+                }
+            ],
+            "mapImage": "karte-kueste",
+            "zoom": 7,
+            "origin": [
+                32829,
+                7778
+            ],
+            "scale": 1,
+            "scaleWidth": 82,
+            "distance": "40 km"
+        },
+        "zeiten": {
+            "group": "Vergleich",
+            "name": "Zeiten",
+            "title": "November 2518",
+            "category": "Prüfblatt",
+            "year": "2556",
+            "description": "Die kurze Heftzusammenfassung nennt Oktober. Der Artikel zum Kampfplatz und die Chronik von Tschukotka nennen November. Diesen Monat übernimmt der Rückblick.",
+            "note": "",
+            "url": "https://de.maddraxikon.com/index.php?title=Platz_der_metallenen_Skelette&oldid=125239",
+            "next": "tschukotka",
+            "points": [
+                {
+                    "site": "kampfplatz",
+                    "x": 581,
+                    "y": 432,
+                    "width": 317,
+                    "direction": "Am Ostufer in der Flusssenke, nördlich des Lagers der Ostmänner.",
+                    "marker": true,
+                    "labelX": 608,
+                    "labelY": 432,
+                    "next": "platz"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Platz der metallenen Skelette",
+                    "text": "Am Ostufer in der Flusssenke, nördlich des Lagers der Ostmänner."
+                }
+            ],
+            "mapImage": "karte-platz",
+            "zoom": 12,
+            "origin": [
+                1065593,
+                265229
+            ],
+            "scale": 1,
+            "scaleWidth": 129,
+            "distance": "2 km"
+        }
+    },
+    "sites": {
+        "kampfplatz": {
+            "name": "Platz der metallenen Skelette",
+            "title": "Platz der metallenen Skelette",
+            "kind": "old",
+            "category": "Früherer ort",
+            "description": "Im November 2518 sollte der Kampf die Herrschaft über beide Stämme entscheiden. Nach Golkhans Tod griffen die Mogoolen an. Die Ostmänner gingen im Kampf unter.",
+            "note": "Am Ostufer in der Flusssenke, nördlich des Lagers der Ostmänner.",
+            "url": "https://de.maddraxikon.com/index.php?title=Platz_der_metallenen_Skelette&oldid=125239",
+            "year": "2556"
+        },
+        "landung": {
+            "name": "Steinstrand",
+            "title": "Die Landestelle",
+            "kind": "port",
+            "category": "Beringstrasse",
+            "description": "Ein Beiboot brachte Matt, Aruula, Aiko, Mr. Black und Honeybutt an diesen steinigen Strand. Von hier ging es zu Fuß ins Landesinnere.",
+            "note": "Am Steinstrand westlich des Umstiegs ins Beiboot.",
+            "url": "https://de.maddraxikon.com/index.php?title=Tschukotka&oldid=125237",
+            "year": "2556"
+        },
+        "fischerboot": {
+            "name": "Einbaum",
+            "title": "To’ob und Hoo’pa",
+            "kind": "port",
+            "category": "Rückblick",
+            "description": "Die Fischer jagten mit Speeren von einem ausgehöhlten Baumstamm aus. Jed Stuart lernte ihre Sprache. Der Ausschnitt zeigt einen möglichen Treffpunkt an der Nordküste.",
+            "note": "Am Felsufer unterhalb des Urwalds im Nordosten.",
+            "url": "https://de.maddraxikon.com/index.php?title=Tschukotka&oldid=125237",
+            "year": "2518"
+        },
+        "waldrand": {
+            "name": "Nordküste",
+            "title": "Ein schmaler Felsstrand",
+            "kind": "park",
+            "category": "Nordküste",
+            "description": "Hinter dem Felsstreifen beginnt fast unmittelbar der Urwald. Seine Ausläufer reichen weit ins Landesinnere. Die Waldgrenze folgt der Küste und dem Relief.",
+            "note": "Unmittelbar hinter dem Felsstreifen an der Nordküste.",
+            "url": "https://de.maddraxikon.com/index.php?title=Tschukotka&oldid=125237",
+            "year": "2556"
+        },
+        "platten": {
+            "name": "Plattenstraße",
+            "title": "Die alte Plattenstraße",
+            "kind": "old",
+            "category": "Hinterland",
+            "description": "Große Betonplatten, Risse und Moos prägten 2545 den selten genutzten Weg. Matt vermutete, die Straße stamme noch aus der Sowjetzeit.",
+            "note": "Das erhaltene Straßenstück liegt im Hinterland westlich der Beringstraße.",
+            "url": "https://de.maddraxikon.com/index.php?title=Tschukotka&oldid=125237",
+            "year": "2556"
+        },
+        "hydriten": {
+            "name": "Torkur",
+            "title": "Unter den Kuppeln",
+            "kind": "post",
+            "category": "Hydritenstadt",
+            "description": "In der Zentralkuppel von Torkur liegen Palast, Kaserne und Forschungseinrichtungen. Daneben steht das Hydrosseum. Eine Transportröhre verbindet die Stadt mit dem Netz der Hydriten.",
+            "note": "Am Meeresboden südlich der Halbinsel.",
+            "url": "https://de.maddraxikon.com/index.php?title=Torkur&oldid=124825",
+            "year": "2556"
+        },
+        "teilung": {
+            "name": "Erkundung",
+            "title": "Der Aufbruch zur Suche",
+            "kind": "other",
+            "category": "Landschaft",
+            "description": "Nach rund 180 Kilometern trennten sich die fünf Reisenden, um Reittiere oder Fahrzeuge zu suchen. Die Erkundung führte sie in den Machtkampf der Stämme.",
+            "note": "Im Hügelland östlich der Arena, etwa 80 km hinter der ersten Wegmarke.",
+            "url": "https://de.maddraxikon.com/index.php?title=Tschukotka&oldid=125237",
+            "year": "2556"
+        },
+        "weide": {
+            "name": "Koppeln",
+            "title": "Der Wechsel auf Yakks",
+            "kind": "other",
+            "category": "Rückblick",
+            "description": "Die Koppeln lagen am Rand des Lagers. Hier wechselten die Gefährten nach ihrer Flucht mit der Planierraupe auf Yakks.",
+            "note": "Südöstlich der Arena am Rand des Lagers.",
+            "url": "https://de.maddraxikon.com/index.php?title=Platz_der_metallenen_Skelette&oldid=125239",
+            "year": "2518"
+        },
+        "kampf": {
+            "name": "Arena",
+            "title": "Platz der metallenen Skelette",
+            "kind": "other",
+            "category": "Lager und Arena",
+            "description": "Der Kampfplatz maß rund 200 mal 200 Meter. Der Fluss begrenzte ihn im Westen dieses Plans. Matt trat im Opferkampf an der Seite von Barrn für die Mogoolen an.",
+            "note": "Nördlich des Lagers zwischen dem Fluss links und den beiden Logen rechts.",
+            "url": "https://de.maddraxikon.com/index.php?title=Platz_der_metallenen_Skelette&oldid=125239",
+            "year": "2518"
+        },
+        "zaun": {
+            "name": "Zaun",
+            "title": "Drei Seiten aus Draht",
+            "kind": "other",
+            "category": "Lager und Arena",
+            "description": "An drei Seiten begrenzte ein fünf Meter hoher Maschendrahtzaun den Platz. Die Zuschauer kletterten daran hoch, um das Duell zu verfolgen.",
+            "note": "Am oberen Rand der Arena. Nur die Flussseite blieb offen.",
+            "url": "https://de.maddraxikon.com/index.php?title=Platz_der_metallenen_Skelette&oldid=125239",
+            "year": "2518"
+        },
+        "gassen": {
+            "name": "Gassen",
+            "title": "Gassen im Schrott",
+            "kind": "other",
+            "category": "Lager und Arena",
+            "description": "Zwischen Autowracks und Stahlträgern führten schmale Gassen durch den Schrott. Die Ostmänner versteckten eine Signalpistole und eine Motorsäge auf dem Platz.",
+            "note": "Im Westen der Arena zwischen den Wracks am Fluss.",
+            "url": "https://de.maddraxikon.com/index.php?title=Platz_der_metallenen_Skelette&oldid=125239",
+            "year": "2518"
+        },
+        "ruine": {
+            "name": "Hausruine",
+            "title": "Koruuns Loge",
+            "kind": "other",
+            "category": "Lager und Arena",
+            "description": "Aus dem ersten Stock einer Hausruine verfolgte Kublai Koruun die Kämpfe. Bei seinem Sieg sollten die Ostmänner ihm folgen.",
+            "note": "Östlich der Arena, links vom aufragenden Flugzeug.",
+            "url": "https://de.maddraxikon.com/index.php?title=Platz_der_metallenen_Skelette&oldid=125239",
+            "year": "2518"
+        },
+        "flugzeug": {
+            "name": "Flugzeug",
+            "title": "Golkhans Plattform",
+            "kind": "other",
+            "category": "Lager und Arena",
+            "description": "Etwa 50 Meter von der Ruine entfernt ragte ein Transportflugzeug senkrecht auf. Golkhan saß oben auf einer hölzernen Plattform. Mr. Black gelangte verkleidet zu ihm.",
+            "note": "Rund 50 Meter rechts von der Hausruine.",
+            "url": "https://de.maddraxikon.com/index.php?title=Platz_der_metallenen_Skelette&oldid=125239",
+            "year": "2518"
+        },
+        "ostmaenner": {
+            "name": "Lager",
+            "title": "Lager der Ostmänner",
+            "kind": "other",
+            "category": "Lager und Arena",
+            "description": "Steinmauern, Palisaden und hölzerne Wachtürme schützten das Lager am Fluss. Innerhalb der Mauern standen runde Zelte aus Tierhäuten und niedrige Lehmhäuser.",
+            "note": "Südlich der Arena zwischen Fluss und Zeltstadt.",
+            "url": "https://de.maddraxikon.com/index.php?title=Platz_der_metallenen_Skelette&oldid=125239",
+            "year": "2518"
+        },
+        "zeltstadt": {
+            "name": "Zeltstadt",
+            "title": "Die Mogoolen",
+            "kind": "other",
+            "category": "Lager und Arena",
+            "description": "Außerhalb der Befestigung schlugen die Mogoolen ihre Zelte auf. Matt schätzte die Stärke beider Heere zusammen auf rund tausend Krieger.",
+            "note": "Rechts vom Lager der Ostmänner unterhalb der Logen.",
+            "url": "https://de.maddraxikon.com/index.php?title=Platz_der_metallenen_Skelette&oldid=125239",
+            "year": "2518"
+        },
+        "hauptzelt": {
+            "name": "Hauptzelt",
+            "title": "Koruuns Zeltpalast",
+            "kind": "other",
+            "category": "Lager und Arena",
+            "description": "An das lang gestreckte Hauptzelt des Häuptlings schlossen sich mehrere Nebenzelte an. Während der Waffenruhe durfte niemand im Lager eine Waffe ziehen.",
+            "note": "Am rechten Rand der Zeltstadt, oberhalb der Koppeln.",
+            "url": "https://de.maddraxikon.com/index.php?title=Platz_der_metallenen_Skelette&oldid=125239",
+            "year": "2518"
+        },
+        "pferche": {
+            "name": "Koppeln",
+            "title": "Flucht auf Yakks",
+            "kind": "other",
+            "category": "Lager und Arena",
+            "description": "Aiko und Honeybutt rammten das Wrack und durchbrachen den Zaun mit der Planierraupe. Bei den Koppeln wechselten die Gefährten auf Yakks.",
+            "note": "Unten rechts, südöstlich der Zeltstadt.",
+            "url": "https://de.maddraxikon.com/index.php?title=Platz_der_metallenen_Skelette&oldid=125239",
+            "year": "2518"
+        },
+        "hafenstadt": {
+            "name": "Tscherskij",
+            "title": "Tscherskij",
+            "kind": "ruin",
+            "category": "Ruinenort",
+            "description": "Ein Erdbeben zerstörte die Hafenstadt vor Mai 2522. Die Überlebenden flohen nach Westen. Der Rückblick zeigt das Hafenviertel vor der Zerstörung.",
+            "note": "Östlich der Mündungsarme des Ko’yma am Nordmeer.",
+            "url": "https://de.maddraxikon.com/index.php?title=Tscherskij&oldid=125244",
+            "year": "2556"
+        },
+        "steg": {
+            "name": "Hafen",
+            "title": "Am Nordmeer",
+            "kind": "other",
+            "category": "Hafen von Tscherskij",
+            "description": "Im Juli 2521 machten Segler aus dem Westen an den Stegen von Tscherskij fest. Im Hafenviertel trafen sich Seeleute, Diebe und Bauernfänger.",
+            "note": "Am unteren Stadtrand zwischen den Stegen und der Schenke.",
+            "url": "https://de.maddraxikon.com/index.php?title=Tscherskij&oldid=125244",
+            "year": "2521"
+        },
+        "wanja": {
+            "name": "WANJA",
+            "title": "Der Dreimaster",
+            "kind": "other",
+            "category": "Hafen von Tscherskij",
+            "description": "Die WANJA war einer der Segler der Reederei Saljakin. Flussaufwärts setzten Urla und Mr. Black ihre Reise mit einem Raddampfer fort.",
+            "note": "Am mittleren Steg, links unterhalb des Hafens.",
+            "url": "https://de.maddraxikon.com/index.php?title=Tscherskij&oldid=125244",
+            "year": "2521"
+        },
+        "dampfer": {
+            "name": "Dampfer",
+            "title": "Auf dem Ko’yma",
+            "kind": "other",
+            "category": "Hafen von Tscherskij",
+            "description": "Der etwa 30 Meter lange Raddampfer fuhr mit Kapitän Abram und drei weiteren Männern. Ygoor, Wadim und zwei Komplizen versteckten sich im Rettungsboot.",
+            "note": "Am linken Steg vor dem Textilkombinat.",
+            "url": "https://de.maddraxikon.com/index.php?title=Tscherskij&oldid=125244",
+            "year": "2521"
+        },
+        "schankraum": {
+            "name": "Krummsäbel",
+            "title": "Zum Krummsäbel",
+            "kind": "other",
+            "category": "Hafen von Tscherskij",
+            "description": "Ossip führte das Gasthaus Zum Krummsäbel. Sein niedriger Schankraum zog sich in die Länge. Gäste konnten hier übernachten.",
+            "note": "Oberhalb des Hafens zwischen Bibliothek und Turm.",
+            "url": "https://de.maddraxikon.com/index.php?title=Tscherskij&oldid=125244",
+            "year": "2521"
+        },
+        "turm": {
+            "name": "Turm",
+            "title": "Nadias Turm",
+            "kind": "other",
+            "category": "Hafen von Tscherskij",
+            "description": "Die Reederin Nadia Saljakin wohnte mit ihrem Neffen Ygoor in einem baufällig wirkenden Turm an der Küste. Von ihr erhielt Urla den Auftrag zur Suche nach der Stadt.",
+            "note": "Am rechten Ende der Uferstraße.",
+            "url": "https://de.maddraxikon.com/index.php?title=Tscherskij&oldid=125244",
+            "year": "2521"
+        },
+        "bibliothek": {
+            "name": "Bibliothek",
+            "title": "Die Alte Bibliothek",
+            "kind": "other",
+            "category": "Hafen von Tscherskij",
+            "description": "In der Bibliothek gab es Zeichnungen von vierarmigen Mutanten. Auch in einem Keller der Stadt hinterließ die Kagebee Bücher und Schriften.",
+            "note": "Im Stadtinneren, links oberhalb der Schenke.",
+            "url": "https://de.maddraxikon.com/index.php?title=Tscherskij&oldid=125244",
+            "year": "2521"
+        },
+        "gewoelbe": {
+            "name": "Gewölbe",
+            "title": "Das Textilkombinat",
+            "kind": "other",
+            "category": "Hafen von Tscherskij",
+            "description": "Im Gewölbe des ehemaligen Textilkombinats stieß Alexander Pofski auf luftdicht verpackten Stoff. Daraus fertigte er die Hüllen für seine Ballons.",
+            "note": "Links über dem Anleger des Dampfers unter dem Textilkombinat.",
+            "url": "https://de.maddraxikon.com/index.php?title=Tscherskij&oldid=125244",
+            "year": "2521"
+        },
+        "pflaster": {
+            "name": "Gassen",
+            "title": "Quader und Pflaster",
+            "kind": "other",
+            "category": "Hafen von Tscherskij",
+            "description": "Geduckte Häuser aus groben Quadersteinen standen an den schief gepflasterten Gassen der Hafenstadt. Hinter der Bebauung begann das Waldland.",
+            "note": "Zwischen dem Kombinat und der Bibliothek.",
+            "url": "https://de.maddraxikon.com/index.php?title=Tscherskij&oldid=125244",
+            "year": "2521"
+        },
+        "wiese": {
+            "name": "Wiese",
+            "title": "Die Ballonwiese",
+            "kind": "other",
+            "category": "Hafen von Tscherskij",
+            "description": "Hinter der Stadt verankerte Pofski seinen Ballon auf einer Wiese. Collyn Hacker folgte mit ihm dem Dampfer flussaufwärts.",
+            "note": "Hinter der Bebauung oben links am Waldrand.",
+            "url": "https://de.maddraxikon.com/index.php?title=Tscherskij&oldid=125244",
+            "year": "2521"
+        },
+        "querung": {
+            "name": "Furt",
+            "title": "Die Furt",
+            "kind": "port",
+            "category": "Ko’yma",
+            "description": "Auf dem Weg nach Westen überquerten die Reisenden den Ko’yma. Zwei ihrer Yakks riss die Strömung fort. Der Übergang liegt hier zwischen mehreren Flussarmen.",
+            "note": "An den Armen des Ko’yma, südlich des Züchterhofs.",
+            "url": "https://de.maddraxikon.com/index.php?title=Ko%27yma&oldid=125274",
+            "year": "2556",
+            "worldOnly": true
+        },
+        "hof": {
+            "name": "Züchterhof",
+            "title": "Der Züchterhof",
+            "kind": "other",
+            "category": "Beispielstandort",
+            "description": "Einer der Murometz-Züchter befestigte sein Anwesen am Ko’yma mit Palisaden. Die Tiere ähneln zottigen Elchen. Der Plan zeigt ein mögliches Ufer, die genaue Lage ist nicht überliefert.",
+            "note": "Am Ko’yma nördlich der Furt.",
+            "url": "https://de.maddraxikon.com/index.php?title=Ko%27yma&oldid=125274",
+            "year": "2521",
+            "worldOnly": true
+        },
+        "finger": {
+            "name": "Fünffingerfelsen",
+            "title": "Fünffingerfelsen",
+            "kind": "other",
+            "category": "Felsen",
+            "description": "Wie eine aufgereckte Hand ragt der Fels am linken Ufer auf. Nach zwei Tagen Fahrt ankerte hier der Raddampfer. Ein schmaler Reitweg führte am Waldrand weiter.",
+            "note": "Am Fluss östlich des spitzen Felsens.",
+            "url": "https://de.maddraxikon.com/index.php?title=F%C3%BCnffingerfelsen&oldid=125272",
+            "year": "2556",
+            "worldOnly": true
+        },
+        "burg": {
+            "name": "Namenlose Stadt",
+            "title": "Namenlose Stadt",
+            "kind": "town",
+            "category": "Festungsstadt",
+            "description": "Urwald überwuchert die Mauern der verborgenen Stadt. Als Urla und Hacker 2521 hier ankamen, waren die Gassen leer und alle Türen verschlossen.",
+            "note": "Am östlichen Ende des Hohlwegs im Wald.",
+            "url": "https://de.maddraxikon.com/index.php?title=Namenlose_Stadt&oldid=125273",
+            "year": "2556",
+            "worldOnly": true
+        },
+        "spitze": {
+            "name": "Spitzer Felsen",
+            "title": "Der spitze Felsen",
+            "kind": "other",
+            "category": "Wegmarke",
+            "description": "Gut einen Tagesritt flussaufwärts ragt ein spitzer Felsen über die Bäume. Hier verlässt der Hohlweg den Strom und führt nach Osten in den Urwald.",
+            "note": "Westlich der Festungsstadt am Abzweig des Hohlwegs.",
+            "url": "https://de.maddraxikon.com/index.php?title=Ko%27yma&oldid=125274",
+            "year": "2556",
+            "worldOnly": true
+        },
+        "weg": {
+            "name": "Hohlweg",
+            "title": "Versteckter Zugang",
+            "kind": "other",
+            "category": "Namenlose Stadt",
+            "description": "Am spitzen Felsen zweigt der Weg nach Osten ab. Es gibt keine Straße zur Festung. Auf den alten Landkarten war die Stadt nicht eingetragen.",
+            "note": "Unten links im Wald vor dem Tor.",
+            "url": "https://de.maddraxikon.com/index.php?title=Namenlose_Stadt&oldid=125273",
+            "year": "2521",
+            "worldOnly": true
+        },
+        "tor": {
+            "name": "Stadttor",
+            "title": "Am Stadttor",
+            "kind": "other",
+            "category": "Namenlose Stadt",
+            "description": "Urla und Collyn Hacker wurden am Tor überwältigt. Ygoor Saljakin war mit Wadim und zwei weiteren Räubern vor ihnen eingetroffen.",
+            "note": "Am unteren Ende der Mauer, rechts vom Hohlweg.",
+            "url": "https://de.maddraxikon.com/index.php?title=Namenlose_Stadt&oldid=125273",
+            "year": "2521",
+            "worldOnly": true
+        },
+        "mauer": {
+            "name": "Mauer",
+            "title": "Eine glatte Mauer",
+            "kind": "other",
+            "category": "Namenlose Stadt",
+            "description": "Mindestens zwölf Meter hoch ist die Mauer. Die Bäume des Urwalds stehen so dicht an der Stadt, dass sie Teile der Anlage fast vollständig überwuchern.",
+            "note": "Am oberen Stadtrand zwischen Häusern und Wald.",
+            "url": "https://de.maddraxikon.com/index.php?title=Namenlose_Stadt&oldid=125273",
+            "year": "2521",
+            "worldOnly": true
+        },
+        "strassen": {
+            "name": "Gassen",
+            "title": "Unter dem Blätterdach",
+            "kind": "other",
+            "category": "Namenlose Stadt",
+            "description": "Bäume brechen durch den Straßenbelag. Die Gebäude aus Stahlbeton sind noch gut erhalten. 2521 waren Türen und Fensterläden fest verschlossen.",
+            "note": "Zwischen dem Tor und Stapletons Haus.",
+            "url": "https://de.maddraxikon.com/index.php?title=Namenlose_Stadt&oldid=125273",
+            "year": "2521",
+            "worldOnly": true
+        },
+        "tuerme": {
+            "name": "Türme",
+            "title": "Zwiebeltürme",
+            "kind": "other",
+            "category": "Namenlose Stadt",
+            "description": "Über den Gebäuden erheben sich Zwiebeltürme. Die Ufologen trugen graue Kapuzenkutten, um ihre lichtempfindlichen Augen zu schützen.",
+            "note": "Rechts oberhalb von Stapletons Haus.",
+            "url": "https://de.maddraxikon.com/index.php?title=Namenlose_Stadt&oldid=125273",
+            "year": "2521",
+            "worldOnly": true
+        },
+        "oel": {
+            "name": "Erdöl",
+            "title": "Das Erdöllager",
+            "kind": "other",
+            "category": "Namenlose Stadt",
+            "description": "Die Stadt war für die Selbstversorgung angelegt. Ein riesiges Lager mit Erdöl lieferte Wärme. Seine Lage am östlichen Rand ist im Plan angenähert.",
+            "note": "Rechts am inneren Mauerring.",
+            "url": "https://de.maddraxikon.com/index.php?title=Namenlose_Stadt&oldid=125273",
+            "year": "2521",
+            "worldOnly": true
+        },
+        "haus": {
+            "name": "Haus",
+            "title": "Stapletons Haus",
+            "kind": "other",
+            "category": "Namenlose Stadt",
+            "description": "In der Mitte steht das Haus des Anführers. Eine eisenbeschlagene Tür sichert den Eingang. In den oberen Stockwerken zeigen sich Risse und abgebröckelter Putz.",
+            "note": "Im Zentrum der Festung.",
+            "url": "https://de.maddraxikon.com/index.php?title=Namenlose_Stadt&oldid=125273",
+            "year": "2521",
+            "worldOnly": true
+        },
+        "arbeitszimmer": {
+            "name": "Arbeitszimmer",
+            "title": "Im zweiten Stock",
+            "kind": "other",
+            "category": "Namenlose Stadt",
+            "description": "Das Arbeitszimmer des Chemikers J. N. Stapleton hat einen Kamin. An den Wänden stehen Regale voller Bücher.",
+            "note": "Im zweiten Stock von Stapletons Haus unterhalb der Zelle.",
+            "url": "https://de.maddraxikon.com/index.php?title=Namenlose_Stadt&oldid=125273",
+            "year": "2521",
+            "worldOnly": true
+        },
+        "zelle": {
+            "name": "Zelle",
+            "title": "Im dritten Stock",
+            "kind": "other",
+            "category": "Namenlose Stadt",
+            "description": "Über dem Arbeitszimmer liegt eine Zelle mit vergittertem Fenster. In dem Haus hielt Stapleton seine Gefangenen fest.",
+            "note": "Im dritten Stock über dem Arbeitszimmer.",
+            "url": "https://de.maddraxikon.com/index.php?title=Namenlose_Stadt&oldid=125273",
+            "year": "2521",
+            "worldOnly": true
+        },
+        "labor": {
+            "name": "Labor",
+            "title": "Über der Zelle",
+            "kind": "other",
+            "category": "Namenlose Stadt",
+            "description": "Im Labor experimentierte Stapleton mit seinem Serum. Black warf den Versuchsaufbau um. Er entkam zusammen mit Urla und Hacker durch ein Fenster in Pofskis Ballon.",
+            "note": "Über der Zelle im obersten Bereich des Hauses.",
+            "url": "https://de.maddraxikon.com/index.php?title=Namenlose_Stadt&oldid=125273",
+            "year": "2521",
+            "worldOnly": true
+        },
+        "boot": {
+            "name": "Beiboot",
+            "title": "Bis an den Strand",
+            "kind": "port",
+            "category": "Mx 70",
+            "description": "Das Beiboot setzt die Gruppe am steinigen Ufer ab. Der gemeinsame Marsch von Matt und Aruula beginnt genau am Endpunkt der Bootsfahrt.",
+            "note": "Südöstlich der Landestelle wechselt die Gruppe von der PUUTIN ins Boot.",
+            "url": "https://de.maddraxikon.com/index.php?title=Tschukotka&oldid=125237",
+            "year": "2518",
+            "cycle": 3
+        },
+        "marschziel": {
+            "name": "180 km",
+            "title": "Auf der Suche",
+            "kind": "other",
+            "category": "Mx 72",
+            "description": "Die Gruppe teilt sich auf. Der eingezeichnete Weg verbindet die Suche von Matt und Aruula mit dem Flusstal. Wo sie an jedem einzelnen Tag suchten, bleibt offen.",
+            "note": "Im Hügelland östlich der Arena, etwa 80 km hinter der ersten Wegmarke.",
+            "url": "https://de.maddraxikon.com/index.php?title=Tschukotka&oldid=125237",
+            "year": "2518",
+            "cycle": 3
+        },
+        "hundert": {
+            "name": "100 km",
+            "title": "Nach 100 Kilometern",
+            "kind": "other",
+            "category": "Mx 72",
+            "description": "Die ersten hundert Kilometer des Marschs liegen hinter den fünf Gefährten. Rund achtzig weitere trennen sie von dem Punkt, an dem sie sich zur Erkundung aufteilen.",
+            "note": "Auf dem Marsch zwischen dem Steinstrand und dem Ausgangspunkt der Erkundung.",
+            "url": "https://de.maddraxikon.com/index.php?title=Tschukotka&oldid=125237",
+            "year": "2518",
+            "cycle": 3
+        },
+        "arenapunkt": {
+            "name": "Arena",
+            "title": "Platz der metallenen Skelette",
+            "kind": "old",
+            "category": "Früherer ort",
+            "description": "Im November 2518 sollte der Kampf die Herrschaft über beide Stämme entscheiden. Nach Golkhans Tod griffen die Mogoolen an. Die Ostmänner gingen im Kampf unter.",
+            "note": "Am Ostufer in der Flusssenke, nördlich des Lagers der Ostmänner.",
+            "url": "https://de.maddraxikon.com/index.php?title=Platz_der_metallenen_Skelette&oldid=125239",
+            "year": "2556"
+        },
+        "falle": {
+            "name": "Sireenen-Felsen",
+            "title": "Westlich des Ko’yma",
+            "kind": "other",
+            "category": "Mx 73",
+            "description": "Fünf Tagesritte nach der Furt geraten die Gefährten in die Falle der Sireenen. Dieser Vergleich zeigt auch das anschließende Gebiet außerhalb der Freigabe.",
+            "note": "Westlich der Furt am Ko’yma.",
+            "url": "https://de.maddraxikon.com/index.php?title=Die_Ostm%C3%A4nner&oldid=122276",
+            "year": "2518",
+            "cycle": 3,
+            "worldOnly": true
+        },
+        "lageplatz": {
+            "name": "Flussufer",
+            "title": "Platz der metallenen Skelette",
+            "kind": "old",
+            "category": "Früherer ort",
+            "description": "Im November 2518 sollte der Kampf die Herrschaft über beide Stämme entscheiden. Nach Golkhans Tod griffen die Mogoolen an. Die Ostmänner gingen im Kampf unter.",
+            "note": "Am Ostufer in der Flusssenke, nördlich des Lagers der Ostmänner.",
+            "url": "https://de.maddraxikon.com/index.php?title=Platz_der_metallenen_Skelette&oldid=125239",
+            "year": "2556"
+        },
+        "alt": {
+            "name": "Bisheriger Punkt",
+            "title": "3,6 km zum alten Punkt",
+            "kind": "old",
+            "category": "Prüfblatt",
+            "description": "Der alte Punkt liegt bei 66° N und 174° W. Die Arena ist auf 66,027° N und 173,958° W geschätzt. Das Ostufer lässt Platz für die Senke und das Lager südlich der Arena.",
+            "note": "Rund 3,6 km südwestlich des neuen Schätzpunkts in der Flusssenke.",
+            "url": "https://de.maddraxikon.com/index.php?title=Platz_der_metallenen_Skelette&oldid=125239",
+            "year": "2556",
+            "cycle": 3
+        }
+    }
+}

@@ -228,8 +228,16 @@ it('shows only the selected cycles and keeps novels without a map point in the l
 
 it('uses the short crossing for MX 73 in the world view and when locating the stage', async () => {
     const leg = world.legs.find(item => item.book === 73);
-    expect(unwrapPath(leg.path)).toEqual([[66, -174], [65, -208], [64.5, -213.5]]);
-    expect(unwrapPath(leg.path, 170)).toEqual([[66, 186], [65, 152], [64.5, 146.5]]);
+    const west = unwrapPath(leg.path);
+    const east = unwrapPath(leg.path, 170);
+    expect(west[0]).toEqual([66.0224, -173.95488]);
+    expect(west.at(-1)).toEqual([64.5, -213.5]);
+    expect(east.at(-1)).toEqual([64.5, 146.5]);
+    expect(east).toContainEqual([65.009, 151.995]);
+    for (let i = 1; i < west.length; i++) {
+        expect(east[i][1] - west[i][1]).toBeCloseTo(360);
+        expect(Math.abs(west[i][1] - west[i - 1][1])).toBeLessThan(2);
+    }
     localStorage.setItem('omxfc.maddraxiversum.journeys', '{"cycles":[3,4]}');
     const fog = mount();
     fog(false);

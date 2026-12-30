@@ -33,9 +33,9 @@ use Symfony\Component\HttpFoundation\Response;
 
 /**
  * @phpstan-type PlanCatalog array{sections: array<string, array{
- *     cycle?: int, diagramImage?: string, mapImage?: string,
+ *     cycle?: int, worldOnly?: bool, diagramImage?: string, mapImage?: string,
  *     origin?: array{int, int}, zoom?: int, scale?: float, ...
- * }>, sites?: array<string, array{cycle?: int, ...}>, ...}
+ * }>, sites?: array<string, array{cycle?: int, worldOnly?: bool, ...}>, ...}
  */
 class MaddraxiversumController extends Controller
 {
@@ -153,6 +153,8 @@ class MaddraxiversumController extends Controller
                 ? $this->planCatalog('yukon', $context['cycles'], $context['canRevealWorld']) : null,
             'alaska' => $fog && ($fog->allows('alaska') || $context['canRevealWorld'])
                 ? $this->planCatalog('alaska', $context['cycles'], $context['canRevealWorld']) : null,
+            'tschukotka' => $fog && ($fog->allows('tschukotka') || $context['canRevealWorld'])
+                ? $this->planCatalog('tschukotka', $context['cycles'], $context['canRevealWorld']) : null,
             'offers' => $offers,
             'cycleOffers' => $context['access']?->cycleOffers() ?? [],
             'searchOffer' => $context['access']?->searchOffer(),
@@ -469,6 +471,11 @@ class MaddraxiversumController extends Controller
         return $this->placePlan($request, $layer, $section, 'alaska', 'alaska');
     }
 
+    public function tschukotka(Request $request, string $layer, string $section): Response
+    {
+        return $this->placePlan($request, $layer, $section, 'tschukotka', 'tschukotka');
+    }
+
     /**
      * @param  list<int>  $cycles
      * @return PlanCatalog
@@ -477,9 +484,11 @@ class MaddraxiversumController extends Controller
     {
         /** @var PlanCatalog $catalog */
         $catalog = File::json(resource_path("maps/maddraxiversum/{$atlas}.json"));
-        // Reisevergleiche benötigen den jeweiligen Zyklus auch bei direktem Bildabruf.
+        // Auch beim direkten Bildabruf gelten die Freigaben für Zyklen und Nachbargebiete.
+        $locked = static fn (array $item): bool => (! $canRevealWorld && ($item['worldOnly'] ?? false))
+            || (isset($item['cycle']) && ! in_array($item['cycle'], $cycles, true));
         foreach ($catalog['sections'] as $id => $section) {
-            if (isset($section['cycle']) && ! in_array($section['cycle'], $cycles, true)) {
+            if ($locked($section)) {
                 unset($catalog['sections'][$id]);
             } elseif (! $canRevealWorld && isset($section['worldLabels'])) {
                 unset($catalog['sections'][$id]['worldLabels']);
@@ -488,7 +497,7 @@ class MaddraxiversumController extends Controller
 
         // Die Ortsblätter werden separat von den Abschnitten an den Browser übergeben.
         foreach ($catalog['sites'] ?? [] as $id => $site) {
-            if (isset($site['cycle']) && ! in_array($site['cycle'], $cycles, true)) {
+            if ($locked($site)) {
                 unset($catalog['sites'][$id]);
             }
         }
@@ -500,7 +509,7 @@ class MaddraxiversumController extends Controller
     {
         ['fog' => $fog, 'cycles' => $cycles] = $this->authorizeLayer($request, $layer);
         abort_unless($layer === 'welt' || $fog->allows($country), 403);
-        $catalog = $this->planCatalog($atlas, $cycles);
+        $catalog = $this->planCatalog($atlas, $cycles, $layer === 'welt');
         $plan = $catalog['sections'][$section] ?? null;
         $headers = ['Content-Type' => 'image/webp', 'Cache-Control' => 'private, no-store'];
         $directory = resource_path("maps/maddraxiversum/{$atlas}");
@@ -809,6 +818,7 @@ class MaddraxiversumController extends Controller
         $tile = $this->overlayBlock($tile, 'arkansas', $z, $x, $y);
         $tile = $this->overlayBlock($tile, 'new-mexico', $z, $x, $y);
         $tile = $this->overlayBlock($tile, 'oklahoma', $z, $x, $y);
+        $tile = $this->overlayBlock($tile, 'tschukotka', $z, $x, $y);
         $tile = $this->overlayBlock($tile, 'alaska', $z, $x, $y);
         $tile = $this->overlayBlock($tile, 'yukon', $z, $x, $y);
         $tile = $this->overlayBlock($tile, 'britisch-kolumbien', $z, $x, $y);

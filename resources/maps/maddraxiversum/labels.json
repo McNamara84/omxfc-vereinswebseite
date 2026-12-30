@@ -109,6 +109,7 @@
     "5": [
         {"name": "Yukon-Territorium", "region": "yukon", "kind": "region", "lat": 62.07, "lon": -133.73, "width": 174, "size": 14, "spacing": 1.3, "focus": {"lat": 63.5913732, "lon": -135.90439545, "zoom": 8}},
         {"name": "Alaska", "region": "alaska", "kind": "region", "lat": 64.48, "lon": -153.65, "width": 81, "size": 16, "spacing": 1.3, "focus": {"lat": 66.5675, "lon": -145.256389, "zoom": 8}},
+        {"name": "Tschukotka", "region": "tschukotka", "kind": "region", "lat": 66.58, "lon": 172.32, "width": 132, "size": 15, "spacing": 1.3, "focus": {"lat": 66.02735, "lon": -173.9582, "zoom": 8}},
         {"name": "Nordpolarmeer", "region": "sea", "kind": "sea", "lat": 84.28, "lon": 7.5, "width": 240, "size": 31, "scene": {"title": "Nordpolarmeer", "body": "Auf der Weltkarte endet die Projektion bei 85,05° Nord. Die Polansicht zeigt auch das Meer jenseits dieser Grenze. Ihr Mittelpunkt ist der geografische Nordpol des bisherigen Gradnetzes.", "source": "MX 51", "url": "https://de.maddraxikon.com/index.php?title=Erde&oldid=124235", "polar": true}, "alternatives": [
             {"lon": 102},
             {"lon": -109},
@@ -234,6 +235,7 @@
         {"name": "British Columbia", "region": "britisch-kolumbien", "kind": "region", "lat": 54.2, "lon": -124.9, "width": 207, "size": 16, "spacing": 1.5, "focus": {"lat": 49.260872, "lon": -123.113952, "zoom": 8}},
         {"name": "Yukon-Territorium", "region": "yukon", "kind": "region", "lat": 62.07, "lon": -133.73, "width": 204, "size": 16, "spacing": 1.3, "focus": {"lat": 63.5913732, "lon": -135.90439545, "zoom": 8}},
         {"name": "Alaska", "region": "alaska", "kind": "region", "lat": 64.48, "lon": -153.65, "width": 100, "size": 20, "spacing": 1.3, "focus": {"lat": 66.5675, "lon": -145.256389, "zoom": 8}},
+        {"name": "Tschukotka", "region": "tschukotka", "kind": "region", "lat": 66.58, "lon": 172.32, "width": 156, "size": 18, "spacing": 1.3, "focus": {"lat": 66.02735, "lon": -173.9582, "zoom": 8}},
         {"name": "Doyzland", "region": "doyzland", "kind": "country", "lat": 50.62507, "lon": 10.26123, "width": 134, "size": 28, "spacing": 2.2},
         {"name": "Fraace", "region": "fraace", "kind": "country", "lat": 47.5617, "lon": 1.62598, "width": 96, "size": 28, "spacing": 2.1},
         {"name": "Kansas", "region": "world", "kind": "region", "lat": 38.56535, "lon": -98.52539, "width": 100, "size": 28, "spacing": 2.1},
@@ -345,6 +347,7 @@
         {"name": "British Columbia", "region": "britisch-kolumbien", "kind": "region", "lat": 54.2, "lon": -124.9, "width": 261, "size": 21, "spacing": 1.5, "focus": {"lat": 49.260872, "lon": -123.113952, "zoom": 12}},
         {"name": "Yukon-Territorium", "region": "yukon", "kind": "region", "lat": 62.07, "lon": -133.73, "width": 265, "size": 21, "spacing": 1.3, "focus": {"lat": 63.5913732, "lon": -135.90439545, "zoom": 12}},
         {"name": "Alaska", "region": "alaska", "kind": "region", "lat": 64.48, "lon": -153.65, "width": 112, "size": 23, "spacing": 1.3, "focus": {"lat": 66.5675, "lon": -145.256389, "zoom": 12}},
+        {"name": "Tschukotka", "region": "tschukotka", "kind": "region", "lat": 66.58, "lon": 172.32, "width": 174, "size": 20, "spacing": 1.3, "focus": {"lat": 66.02735, "lon": -173.9582, "zoom": 12}},
         {"name": "Sierra Nevada", "region": "calfoonien", "kind": "range", "lat": 38.125, "lon": -119.514, "width": 128, "size": 16, "angle": 57, "focus": {"lat": 38.125, "lon": -119.514, "zoom": 12}},
         {"name": "Nevada", "region": "nevada", "kind": "region", "lat": 38.62, "lon": -117.13, "width": 106, "size": 17, "spacing": 1.5, "focus": {"lat": 39.323, "lon": -116.998, "zoom": 12}},
         {"name": "Arizona", "region": "arizona", "kind": "region", "lat": 34.86, "lon": -111.865, "width": 122, "size": 17, "spacing": 1.5, "focus": {"lat": 33.962, "lon": -112.747, "zoom": 12}},
@@ -514,6 +517,7 @@
         {"name": "British Columbia", "region": "britisch-kolumbien", "kind": "region", "lat": 54.2, "lon": -124.9, "width": 296, "size": 24, "spacing": 1.5, "focus": {"lat": 49.260872, "lon": -123.113952, "zoom": 12}},
         {"name": "Yukon-Territorium", "region": "yukon", "kind": "region", "lat": 62.07, "lon": -133.73, "width": 294, "size": 24, "spacing": 1.3, "focus": {"lat": 63.5913732, "lon": -135.90439545, "zoom": 12}},
         {"name": "Alaska", "region": "alaska", "kind": "region", "lat": 64.48, "lon": -153.65, "width": 126, "size": 25, "spacing": 1.3, "focus": {"lat": 66.5675, "lon": -145.256389, "zoom": 12}},
+        {"name": "Tschukotka", "region": "tschukotka", "kind": "region", "lat": 66.58, "lon": 172.32, "width": 189, "size": 22, "spacing": 1.3, "focus": {"lat": 66.02735, "lon": -173.9582, "zoom": 12}},
         {"name": "Sierra Nevada", "region": "calfoonien", "kind": "range", "lat": 38.125, "lon": -119.514, "width": 128, "size": 16, "angle": 57, "focus": {"lat": 38.125, "lon": -119.514, "zoom": 12}},
         {"name": "San Joaquin Valley", "region": "calfoonien", "kind": "landscape", "lat": 36.35, "lon": -119.64, "width": 160, "size": 16, "angle": 48, "focus": {"lat": 36.35, "lon": -119.64, "zoom": 12}},
         {"name": "Long’Val Caldee", "region": "calfoonien", "kind": "range", "lat": 37.716599, "lon": -118.884302, "width": 137, "size": 16, "focus": {"lat": 37.716599, "lon": -118.884302, "zoom": 12}},
