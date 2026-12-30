@@ -44,14 +44,13 @@ class CreateUploadImageVariants extends Command
             fn (Team $team) => $this->process($variants, "AG-Logo {$team->id}", 'public', (string) $team->logo_path, UploadImageType::TeamLogo),
         );
         Fanfiction::query()->whereNotNull('photos')->lazyById(100)->each(function (Fanfiction $fanfiction) use ($variants): void {
-            $createdBefore = $this->created;
-
             foreach ($fanfiction->photos as $path) {
                 $this->process($variants, "Fanfiction {$fanfiction->id}", 'public', $path, UploadImageType::Fanfiction);
             }
 
-            // Der gespeicherte Text zeigt sonst weiter auf das Original.
-            if ($this->created > $createdBefore && ! $this->option('dry-run')) {
+            // Der gespeicherte Text zeigt sonst weiter auf das Original, auch wenn
+            // ein früherer Lauf nach dem Erzeugen der Fassungen abgebrochen ist.
+            if (! $this->option('dry-run')) {
                 $fanfiction->forgetFormattedContent();
             }
         });
@@ -93,7 +92,8 @@ class CreateUploadImageVariants extends Command
             $this->created++;
         } catch (UploadImageException $exception) {
             $this->failed++;
-            $this->warn("Fehlgeschlagen: {$label}: {$path} ({$exception->getMessage()})");
+            $cause = $exception->getPrevious()?->getMessage() ?? $exception->getMessage();
+            $this->warn("Fehlgeschlagen: {$label}: {$path} ({$cause})");
         }
     }
 }

@@ -217,11 +217,11 @@ test('fanfiction photos get small and large variants', function (): void {
 test('unreadable photo is rejected and earlier uploads are removed', function (): void {
     Storage::fake('public');
     $this->actingAs($this->vorstand);
-    Livewire::test(FanfictionCreate::class)
+    $form = Livewire::test(FanfictionCreate::class)
         ->set($this->fanfictionForm(['photos' => [UploadedFile::fake()->image('gut.jpg', 800, 600), $this->brokenPhoto()]]))
         ->call('save')
-        ->assertHasErrors('photos')
-        ->assertSee('„defekt.jpg“: Das Bild konnte nicht verarbeitet werden.');
+        ->assertHasErrors('photos');
+    expect(substr_count($form->html(), '„defekt.jpg“: Das Bild konnte nicht verarbeitet werden.'))->toBe(1);
     $this->assertDatabaseMissing('fanfictions', ['title' => 'Bildergeschichte']);
     expect(Storage::disk('public')->allFiles('fanfiction'))->toBe([]);
 });
@@ -231,12 +231,12 @@ test('rejected upload keeps photos marked for removal', function (): void {
     $path = UploadedFile::fake()->image('alt.jpg', 400, 300)->store('fanfiction', 'public');
     $fanfiction = Fanfiction::factory()->create(['team_id' => $this->memberTeam->id, 'created_by' => $this->vorstand->id, 'photos' => [$path]]);
     $this->actingAs($this->vorstand);
-    Livewire::test(FanfictionEdit::class, ['fanfiction' => $fanfiction])
+    $form = Livewire::test(FanfictionEdit::class, ['fanfiction' => $fanfiction])
         ->call('togglePhotoRemoval', $path)
         ->set('newPhotos', [$this->brokenPhoto()])
         ->call('save')
-        ->assertHasErrors('newPhotos')
-        ->assertSee('„defekt.jpg“: Das Bild konnte nicht verarbeitet werden.');
+        ->assertHasErrors('newPhotos');
+    expect(substr_count($form->html(), '„defekt.jpg“: Das Bild konnte nicht verarbeitet werden.'))->toBe(1);
     expect($fanfiction->refresh()->photos)->toBe([$path])
         ->and(Storage::disk('public')->allFiles('fanfiction'))->toBe([$path]);
 });

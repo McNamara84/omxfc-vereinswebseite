@@ -143,12 +143,6 @@
                 hint="Erlaubte Formate: JPG, PNG, WebP. Max. 2 MB pro Bild. Insgesamt max. 10 Bilder."
                 multiple
             />
-            @error('newPhotos')
-                <p class="text-sm text-error mt-1" role="alert">{{ $message }}</p>
-            @enderror
-            @error('newPhotos.*')
-                <p class="text-sm text-error mt-1" role="alert">{{ $message }}</p>
-            @enderror
 
             <x-alert icon="o-information-circle">
                 <strong>Status:</strong>

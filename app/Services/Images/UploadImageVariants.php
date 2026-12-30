@@ -25,8 +25,8 @@ class UploadImageVariants
 
     private const int WEBP_QUALITY = 82;
 
-    /** Reicht für 40 Megapixel (gemessen: 188 MB) neben der übrigen Anwendung. */
-    private const string MEMORY_LIMIT = '320M';
+    /** Reicht für 40 Megapixel. Am meisten brauchen transparente PNG: Allein das Dekodieren belegt 321 MB. */
+    private const string MEMORY_LIMIT = '400M';
 
     private const int SECONDS_PER_IMAGE = 30;
 
@@ -56,12 +56,17 @@ class UploadImageVariants
         } catch (Throwable $exception) {
             Storage::disk($disk)->delete($written);
 
-            throw $exception instanceof UploadImageException
-                ? $exception
-                : new UploadImageException(
-                    'Das Bild konnte nicht verarbeitet werden. Bitte wähle eine andere Datei.',
-                    previous: $exception,
-                );
+            if ($exception instanceof UploadImageException) {
+                throw $exception;
+            }
+
+            // Die Meldung am Feld verrät nicht, ob die Datei defekt oder die Platte voll ist.
+            report($exception);
+
+            throw new UploadImageException(
+                'Das Bild konnte nicht verarbeitet werden. Bitte wähle eine andere Datei.',
+                previous: $exception,
+            );
         }
     }
 

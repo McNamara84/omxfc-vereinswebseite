@@ -8,7 +8,10 @@ use App\Enums\ImageVariant;
 use App\Enums\UploadImageType;
 use App\Exceptions\UploadImageException;
 use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Exceptions;
 use Illuminate\Support\Facades\Storage;
+use RuntimeException;
+use Symfony\Component\Process\Process;
 use Tests\TestCase;
 
 pest()->extend(TestCase::class)->use(UploadImageVariantsTestFixtures::class);
@@ -84,6 +87,38 @@ test('unusable images are rejected without leftovers', function (string $fixture
     'damaged file' => ['brokenJpeg', 'konnte nicht verarbeitet werden'],
     'more than 40 megapixels' => ['oversizedPng', 'höchstens 40 Megapixel'],
 ]);
+
+test('a failed write is logged with its cause and leaves no variant behind', function (): void {
+    Exceptions::fake();
+    $path = UploadedFile::fake()->image('foto.jpg', 300, 300)->storeAs('profile-photos', 'foto.jpg', 'public');
+    // Ein Verzeichnis unter dem Namen der zweiten Fassung lässt deren Speichern scheitern.
+    Storage::disk('public')->makeDirectory('profile-photos/foto-medium.webp');
+    expect(fn () => $this->variants()->create('public', $path, UploadImageType::ProfilePhoto))
+        ->toThrow(UploadImageException::class, 'konnte nicht verarbeitet werden')
+        ->and(Storage::disk('public')->allFiles())->toBe([$path]);
+    Exceptions::assertReported(
+        fn (RuntimeException $exception): bool => str_contains($exception->getMessage(), 'foto-medium.webp konnte nicht gespeichert werden'),
+    );
+});
+
+test('an image over the pixel limit is no server problem and stays out of the log', function (): void {
+    Exceptions::fake();
+    Storage::disk('public')->put('fanfiction/riesig.png', $this->oversizedPng());
+    expect(fn () => $this->variants()->create('public', 'fanfiction/riesig.png', UploadImageType::Fanfiction))
+        ->toThrow(UploadImageException::class);
+    Exceptions::assertNothingReported();
+});
+
+test('the largest allowed transparent png fits into the memory limit', function (): void {
+    Storage::disk('public')->put('ag-logos/riesig.png', $this->transparentPngOfSize(6300, 6300));
+    $process = new Process(
+        [PHP_BINARY, '-d', 'memory_limit=128M', base_path('tests/Support/UploadImageVariantsWorker.php'), Storage::disk('public')->path(''), 'ag-logos/riesig.png'],
+        base_path(),
+    );
+    $process->setTimeout(60)->run();
+    expect($process->getExitCode())->toBe(0, $process->getOutput().$process->getErrorOutput())
+        ->and($this->storedSize('ag-logos/riesig-medium.webp'))->toBe([480, 480, 'image/webp']);
+});
 
 test('a missing original is reported as unusable', function (): void {
     expect(fn () => $this->variants()->create('public', 'fanfiction/fehlt.jpg', UploadImageType::Fanfiction))

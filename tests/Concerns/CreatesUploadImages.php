@@ -59,6 +59,21 @@ trait CreatesUploadImages
         return $this->encodedImage($image, 'png');
     }
 
+    /** Vollständig transparentes RGBA-PNG, zeilenweise erzeugt, damit der Test selbst keinen Bildspeicher braucht. */
+    private function transparentPngOfSize(int $width, int $height): string
+    {
+        $chunk = fn (string $type, string $data): string => pack('N', strlen($data)).$type.$data.pack('N', crc32($type.$data));
+        $deflate = deflate_init(ZLIB_ENCODING_DEFLATE, ['level' => 1]);
+        $row = str_repeat("\0", 1 + 4 * $width);
+        $data = '';
+        for ($line = 0; $line < $height; $line++) {
+            $data .= deflate_add($deflate, $row, ZLIB_NO_FLUSH);
+        }
+        $data .= deflate_add($deflate, '', ZLIB_FINISH);
+
+        return "\x89PNG\r\n\x1a\n".$chunk('IHDR', pack('NNCCCCC', $width, $height, 8, 6, 0, 0, 0)).$chunk('IDAT', $data).$chunk('IEND', '');
+    }
+
     private function encodedImage(GdImage $image, string $format): string
     {
         ob_start();

@@ -112,12 +112,6 @@
                 hint="Erlaubte Formate: JPG, PNG, WebP. Max. 2 MB pro Bild. Insgesamt max. 10 Bilder."
                 multiple
             />
-            @error('photos')
-                <p class="text-sm text-error mt-1" role="alert">{{ $message }}</p>
-            @enderror
-            @error('photos.*')
-                <p class="text-sm text-error mt-1" role="alert">{{ $message }}</p>
-            @enderror
 
             <div class="form-control w-full">
                 <label class="label">

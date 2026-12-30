@@ -4,9 +4,11 @@ declare(strict_types=1);
 
 namespace Tests\Feature;
 
+use App\Enums\UploadImageType;
 use App\Models\Fanfiction;
 use App\Models\Team;
 use App\Models\User;
+use App\Services\Images\UploadImageVariants;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
@@ -78,4 +80,22 @@ test('cached stories switch to the new variant', function (): void {
     $this->artisan('images:create-variants')->assertSuccessful();
     expect($fanfiction->fresh()->formatted_content)->toContain('/storage/fanfiction/bild-large.webp')
         ->not->toContain('/storage/fanfiction/bild.jpg');
+});
+
+test('stories switch to the variants even if an earlier run stopped before clearing the text', function (): void {
+    $path = UploadedFile::fake()->image('bild.jpg', 1500, 1000)->storeAs('fanfiction', 'bild.jpg', 'public');
+    $fanfiction = Fanfiction::factory()->create(['content' => 'Geschichte mit [bild:1] im Text.', 'photos' => [$path]]);
+    expect($fanfiction->fresh()->formatted_content)->toContain('/storage/fanfiction/bild.jpg');
+    app(UploadImageVariants::class)->create('public', $path, UploadImageType::Fanfiction);
+    $this->artisan('images:create-variants')->assertSuccessful();
+    expect($fanfiction->fresh()->formatted_content)->toContain('/storage/fanfiction/bild-large.webp');
+});
+
+test('the deployment log names the cause of a failure', function (): void {
+    $photo = UploadedFile::fake()->image('foto.jpg', 300, 300)->storeAs('profile-photos', 'foto.jpg', 'public');
+    User::factory()->create(['profile_photo_path' => $photo]);
+    Storage::disk('public')->makeDirectory('profile-photos/foto-medium.webp');
+    $this->artisan('images:create-variants')
+        ->expectsOutputToContain('Bildfassung profile-photos/foto-medium.webp konnte nicht gespeichert werden.')
+        ->assertFailed();
 });
