@@ -65,7 +65,7 @@
                         <ul class="mt-3 divide-y divide-base-content/10">
                             @forelse($bookings as $booking)
                                 <li class="flex flex-wrap justify-between gap-2 py-3" wire:key="streak-booking-{{ $booking->id }}">
-                                    <div><p class="text-sm font-medium">{{ $booking->reason === 'daily_bonus' ? 'Serienbonus' : 'Serienkorrektur' }} für {{ $booking->day->activity_date->format('d.m.Y.') }}</p>
+                                    <div><p class="text-sm font-medium">{{ $booking->reason === 'daily_bonus' ? 'Serienbonus' : 'Serienkorrektur' }} für {{ $booking->day->activity_date->format('d.m.Y') }}</p>
                                         <p class="text-xs text-base-content/75">{{ $booking->reason === 'daily_bonus' ? 'Gültiger Aktivitätstag bestätigt.' : 'Die gültige Tagesfolge wurde neu geprüft.' }} Anspruch: {{ $booking->previous_points }} → {{ $booking->target_points }} Baxx.</p></div>
                                     <span class="font-semibold tabular-nums">{{ $booking->points_delta > 0 ? '+' : '' }}{{ $booking->points_delta }} Baxx</span>
                                 </li>

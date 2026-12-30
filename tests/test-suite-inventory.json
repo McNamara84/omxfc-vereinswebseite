@@ -412,7 +412,8 @@
     "laravel": false,
     "database": false,
     "methods": [
-      "homepage shows MADDRAX Fanclub title"
+      "homepage shows MADDRAX Fanclub title",
+      "the hero switches years without moving its call to action and respects reduced motion"
     ],
     "seeders": []
   },
@@ -1059,14 +1060,27 @@
     "laravel": true,
     "database": true,
     "methods": [
-      "an empty legacy visit path is counted as a homepage visit",
       "admin route denied for unauthorized roles",
       "admin route allows vorstand and kassenwart",
-      "page visit logged and admin can view",
       "statistik charts render with accessible wrapper",
-      "homepage visits are separated and routes are grouped",
-      "browser usage statistics visible for admins",
-      "daily active users card displays unique logins"
+      "successful page views increment separate counters without identifiable data",
+      "counts include repeated views while homepage and distinct members stay out of route charts",
+      "migration verifies totals, separates old browser counts and removes identifying records",
+      "a mismatching total keeps the source records and a retry does not double count them",
+      "the cleanup removes only visit totals of technical routes"
+    ],
+    "seeders": []
+  },
+  {
+    "file": "tests/Feature/AdminSecurityTest.php",
+    "runner": "php-feature",
+    "laravel": true,
+    "database": true,
+    "methods": [
+      "admins must finish enrollment even when another team is active",
+      "both bulk exports reject links, missing two factor and stale credentials",
+      "exports reject cross-site posts without a CSRF token",
+      "both exports share the attempt limit"
     ],
     "seeders": []
   },
@@ -1385,7 +1399,15 @@
       "purchase inactive reward fails",
       "purchased rewards shown as unlocked",
       "legacy kompendium purchase marks current reward as unlocked",
-      "belohnungen shows prominent review special offer"
+      "belohnungen shows prominent review special offer",
+      "wallet history stays empty when the members team is unavailable",
+      "reward filters track purchases within the selected category",
+      "unconfirmed map purchases leave the wallet and navigation unchanged",
+      "the wallet shows its own credits, purchases and refunds and refreshes the header after a purchase",
+      "the wallet names bought baxx separately",
+      "the wallet history lists credited and refunded purchases",
+      "the wallet links to the shop only while it is active",
+      "categories count their rewards in German"
     ],
     "seeders": [
       "RewardSeeder"
@@ -1629,7 +1651,8 @@
       "component renders on page",
       "releases are loaded from changelog json",
       "version 1 16 1 explains the cycle assignment fix",
-      "renders without error when changelog missing"
+      "renders without error when changelog missing",
+      "note types are shown in German"
     ],
     "seeders": []
   },
@@ -1905,7 +1928,8 @@
     "laravel": true,
     "database": true,
     "methods": [
-      "downloads page shows member context and category sections"
+      "downloads page shows member context and category sections",
+      "downloads page counts files in German"
     ],
     "seeders": []
   },
@@ -1944,7 +1968,9 @@
     "laravel": true,
     "database": true,
     "methods": [
-      "ehrenmitglieder page shows single main heading and context panels"
+      "ehrenmitglieder page shows single main heading and context panels",
+      "honorary member images stay below 200 KB and use portable file names",
+      "every honorary member image exists and declares its real size"
     ],
     "seeders": []
   },
@@ -2223,7 +2249,8 @@
     "laravel": true,
     "database": true,
     "methods": [
-      "footer displays version and changelog link"
+      "footer and member sidebar show the newest changelog version",
+      "the version follows the publication date and survives missing or broken files"
     ],
     "seeders": []
   },
@@ -2365,7 +2392,9 @@
     "database": true,
     "methods": [
       "home page renders single main heading and primary sections",
-      "home page shows key metrics and gallery"
+      "home page shows key metrics and gallery",
+      "the hero follows the current year and the story year 530 years later",
+      "login and dashboard use the same story year"
     ],
     "seeders": []
   },
@@ -2660,6 +2689,7 @@
       "alle indexieren dispatched jobs fuer alle hochgeladenen",
       "filter nach serie funktioniert",
       "filter nach status funktioniert",
+      "die verwaltung beschriftet das datum der erstveröffentlichung mit umlauten",
       "statistiken werden korrekt angezeigt",
       "retry fehler setzt status zurueck und dispatched job",
       "bearbeiten oeffnet modal mit daten",
@@ -2864,6 +2894,7 @@
     "database": true,
     "methods": [
       "component renders",
+      "the search input explains the daily statistics and links to the privacy notice",
       "component renders filter help when multiple serien exist",
       "search too short does nothing",
       "perform search sets has searched",
@@ -2878,7 +2909,8 @@
       "sort wechsel auf erstveroeffentlichung setzt richtung auf aufsteigend",
       "component sortiert nach erstveroeffentlichungsdatum",
       "component serienfilter fuellt die seite mit spaeteren treffern aus der ausgewaehlten serie",
-      "load more haltet last page mindestens auf der aktuellen seite bei trunkierung nach serienfilter"
+      "load more haltet last page mindestens auf der aktuellen seite bei trunkierung nach serienfilter",
+      "a name made of symbols is found in the original texts of indexed novels"
     ],
     "seeders": []
   },
@@ -3555,6 +3587,7 @@
       "unlinked member sees call to action in all three entry points",
       "disabled and ineligible states hide the panel",
       "linked panel shows record next bonus and only own data",
+      "bonus bookings show their date without a trailing dot",
       "stale sync does not claim a broken series",
       "fresh import before midnight displays delayed instead of a new series",
       "valid evidence awaiting reconciliation displays pending activity",
@@ -4317,6 +4350,18 @@
     "seeders": []
   },
   {
+    "file": "tests/Feature/NotFoundPageTest.php",
+    "runner": "php-feature",
+    "laravel": true,
+    "database": true,
+    "methods": [
+      "an unknown address shows members their own navigation without counting as a visit",
+      "an unknown address offers guests the login",
+      "an unknown address does not bypass the required two factor setup"
+    ],
+    "seeders": []
+  },
+  {
     "file": "tests/Feature/PageAccessibilityTest.php",
     "runner": "php-feature",
     "laravel": true,
@@ -4458,7 +4503,8 @@
       "activation fails for already ended poll",
       "rate limiter blocks repeated public vote attempts",
       "active poll without options is not votable",
-      "admin results chart data is populated"
+      "admin results chart data is populated",
+      "poll management shows the status in German"
     ],
     "seeders": []
   },
@@ -5980,7 +6026,13 @@
     "laravel": true,
     "database": true,
     "methods": [
-      "termine page shows calendar sections and single main heading"
+      "termine page shows calendar sections and single main heading",
+      "only the scheduler fetches the public feed and the agenda respects exceptions, times and privacy",
+      "failed updates preserve the last good agenda for at most 24 hours",
+      "an empty calendar is distinguished from a failed fetch",
+      "online meetings stay visible when Google is unavailable and expose no internal details",
+      "the managed meeting replaces its Google entry on the same day only",
+      "a meeting past midnight stays listed until it ends"
     ],
     "seeders": []
   },
@@ -6520,7 +6572,8 @@
       "admin can add merchandise article without description",
       "admin can add update and delete merchandise article with variants",
       "invalid merch update does not repopulate all article forms with old values",
-      "admin can add and update markdown section"
+      "admin can add and update markdown section",
+      "event management index shows the status in German"
     ],
     "seeders": []
   },
@@ -7356,7 +7409,8 @@
       "it calculates next occurrence for every n weeks",
       "it keeps local wall clock time across dst for weekly meetings",
       "it returns null for calculable meeting without start time",
-      "it returns null for note only meetings"
+      "it returns null for note only meetings",
+      "it lists every occurrence within a period"
     ],
     "seeders": []
   },

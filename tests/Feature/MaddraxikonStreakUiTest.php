@@ -10,6 +10,7 @@ use App\Livewire\MaddraxikonAdmin;
 use App\Livewire\MaddraxikonStreakPanel;
 use App\Models\MaddraxikonAccountLink;
 use App\Models\MaddraxikonContribution;
+use App\Models\MaddraxikonStreakBooking;
 use App\Models\MaddraxikonStreakDay;
 use App\Models\MaddraxikonSyncState;
 use App\Models\Team;
@@ -49,6 +50,15 @@ test('linked panel shows record next bonus and only own data', function (): void
     $other = User::factory()->create();
     MaddraxikonStreakDay::query()->create(['wiki_key' => config('maddraxikon.wiki_key'), 'user_id' => $other->id, 'activity_date' => '2026-10-19', 'streak_length' => 999, 'settled_points' => 999, 'starts_at_epoch' => 1]);
     Livewire::test(MaddraxikonStreakPanel::class, ['detailed' => true])->assertSee('4 Tage')->assertSee('+5 Bonus-Baxx')->assertSee('Persönlicher Rekord')->assertSee('Die letzten 31 Tage')->assertSeeText('Letzter Import: 20.10.2026, 12:00 Uhr')->assertSeeText('Letzte Bestätigung: 19.10.2026')->assertDontSeeText('2026.')->assertDontSee('999');
+});
+test('bonus bookings show their date without a trailing dot', function (): void {
+    MaddraxikonAccountLink::factory()->create(['user_id' => $this->member->id]);
+    MaddraxikonSyncState::factory()->create(['initial_watermark_at' => '2026-09-01T00:00:00Z', 'last_succeeded_at' => now(), 'watermark_at' => now()]);
+    $day = MaddraxikonStreakDay::query()->create(['wiki_key' => config('maddraxikon.wiki_key'), 'user_id' => $this->member->id, 'activity_date' => '2026-10-19', 'status' => 'valid', 'streak_length' => 4, 'target_points' => 4, 'settled_points' => 4, 'starts_at_epoch' => 1]);
+    MaddraxikonStreakBooking::query()->create(['streak_day_id' => $day->id, 'user_id' => $this->member->id, 'team_id' => Team::membersTeam()->id, 'points_delta' => 4, 'previous_points' => 0, 'target_points' => 4, 'calculation_version' => 1, 'reason' => 'daily_bonus', 'source_revision_ids' => []]);
+    Livewire::test(MaddraxikonStreakPanel::class, ['detailed' => true])->assertSeeText('Serienbonus für 19.10.2026')->assertDontSeeText('19.10.2026.');
+    Team::membersTeam()->users()->updateExistingPivot($this->member->id, ['role' => Role::Admin->value]);
+    Livewire::test(MaddraxikonAdmin::class)->assertSeeText('· 19.10.2026 · Serienbonus');
 });
 test('stale sync does not claim a broken series', function (): void {
     MaddraxikonAccountLink::factory()->create(['user_id' => $this->member->id]);

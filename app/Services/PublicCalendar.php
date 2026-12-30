@@ -16,7 +16,7 @@ use Sabre\VObject\Component\VCalendar;
 use Sabre\VObject\DateTimeParser;
 use Sabre\VObject\Reader;
 
-final class PublicCalendar
+final readonly class PublicCalendar
 {
     private const string ID = '799a3f454cceabef883bba88ebc124552a7131ad769069bcd2b62dbfdc711c0f@group.calendar.google.com';
 
@@ -24,7 +24,7 @@ final class PublicCalendar
 
     private const int MAX_BYTES = 2_000_000;
 
-    public function __construct(private readonly MeetingScheduleService $schedule) {}
+    public function __construct(private MeetingScheduleService $schedule) {}
 
     public function refresh(): int
     {
