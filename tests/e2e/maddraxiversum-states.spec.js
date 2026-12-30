@@ -93,7 +93,7 @@ test('unlock signs show the whole region name on small screens', async ({ page }
     await page.setViewportSize({ width: 375, height: 720 });
     const sign = page.locator('#map').getByRole('button', { name: /^Tschukotka für/ });
     await expect(sign).toBeInViewport();
-    const cutOff = await sign.evaluate(button => {
+    const cutOff = await sign.evaluate(async button => {
         const name = button.querySelector('span');
         const measure = (region, limit) => {
             name.textContent = region;
@@ -105,6 +105,8 @@ test('unlock signs show the whole region name on small screens', async ({ page }
         const offers = regions.flatMap(region => measure(region, 62));
         button.querySelector('strong').className = 'country-notice';
         button.querySelector('strong').textContent = 'Erscheint mit dem nächsten Update';
+        // Firefox still reports the old padding and font size until the next frame.
+        await new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done)));
 
         // The map reserves 41 px above and below the centre of a sign with a notice.
         return [...offers, ...regions.flatMap(region => measure(region, 76))];

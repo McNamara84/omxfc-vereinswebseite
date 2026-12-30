@@ -2,7 +2,7 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Projektstand 30.12.2026** · `main` bei `3c5f3ca4d` · Status: wartet auf Freigabe
+**Projektstand 30.12.2026** · `main` bei `3c5f3ca4d` · Status: umgesetzt
 
 **Goal:** Fünf Bugs aus dem Nachtest vom 30.12.2026 in einem Pull Request beheben: [#977](https://github.com/McNamara84/omxfc-vereinswebseite/issues/977) und [#976](https://github.com/McNamara84/omxfc-vereinswebseite/issues/976) (P1) sowie [#971](https://github.com/McNamara84/omxfc-vereinswebseite/issues/971), [#970](https://github.com/McNamara84/omxfc-vereinswebseite/issues/970) und [#969](https://github.com/McNamara84/omxfc-vereinswebseite/issues/969) (P2).
 
