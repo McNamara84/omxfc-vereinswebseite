@@ -50,6 +50,26 @@ test.describe('EARDRAX progress meters', () => {
         await expectNoAxeViolations(page);
     });
 
+    test('tiles list exactly the episodes they count and released episodes stay hidden', async ({ page }) => {
+        const links = page.locator('.mx-records tbody tr').getByRole('link', { name: /^Hörbuchfolge/ });
+        const expectEpisodes = numbers => expect.poll(async () => (await links.allTextContents())
+            .map(text => text.trim()).sort()).toEqual(numbers);
+        await expectEpisodes(['F996', 'F998', 'F999']);
+
+        await expect(page.locator('[data-open-episodes]')).toHaveAttribute('data-open-episodes', '2');
+        for (const tile of ['[data-unfilled-roles]', '[data-open-episodes]']) {
+            await page.getByLabel('Nach Typ filtern').selectOption('se');
+            await expectEpisodes([]);
+            await page.locator(tile).click();
+            await expectEpisodes(['F998', 'F999']);
+        }
+
+        await page.getByLabel('Unbesetzt', { exact: true }).uncheck();
+        await expectEpisodes(['F996', 'F998', 'F999']);
+        await page.getByLabel('Unveröffentlicht', { exact: true }).uncheck();
+        await expectEpisodes(['F996', 'F997', 'F998', 'F999']);
+    });
+
     for (const width of [768, 1024]) {
         test(`next release tile shows its whole text at ${width} px`, async ({ page }) => {
             await page.setViewportSize({ width, height: 900 });

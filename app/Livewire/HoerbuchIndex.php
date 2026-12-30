@@ -48,6 +48,7 @@ class HoerbuchIndex extends Component
     public function totalUnfilledRoles(): int
     {
         return $this->episodes
+            ->reject->isReleased()
             ->flatMap->roles
             ->map(fn ($role) => [
                 'normalized' => Str::lower(trim((string) $role->name)),
@@ -63,9 +64,7 @@ class HoerbuchIndex extends Component
     public function episodesWithUnassignedRoles(): int
     {
         return $this->episodes
-            ->filter(fn ($episode) => $episode->roles->contains(
-                fn ($role) => blank($role->user_id) && blank($role->speaker_name)
-            ))
+            ->filter(fn ($episode) => ! $episode->isReleased() && $episode->hasOpenRoles())
             ->count();
     }
 
@@ -73,9 +72,14 @@ class HoerbuchIndex extends Component
     public function nextEpisode()
     {
         return $this->episodes
-            ->filter(fn ($episode) => $episode->planned_release_end?->gte(today()))
-            // A month or year counts until its last day, so that a more precise date comes first.
-            ->sortBy(fn ($episode) => [$episode->planned_release_end->getTimestamp(), ! $episode->hasExactReleaseDate()])
+            ->filter(fn ($episode) => ! $episode->isReleased() && $episode->planned_release_end?->gte(today()))
+            // A bare year is only a rough plan and comes last. A month counts until its last day,
+            // so that a day within this month comes first.
+            ->sortBy(fn ($episode) => [
+                $episode->hasYearOnlyReleaseDate(),
+                $episode->planned_release_end->getTimestamp(),
+                ! $episode->hasExactReleaseDate(),
+            ])
             ->first();
     }
 

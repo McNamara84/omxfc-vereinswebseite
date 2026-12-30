@@ -56,7 +56,6 @@
                     showUnfilled: false,
                     hideReleased: true,
                     onlyEpisodeId: null,
-                    todayMs: new Date().setHours(0, 0, 0, 0),
 
                     isVisible(el) {
                         const d = el.dataset;
@@ -69,17 +68,20 @@
                             catch { return false; }
                         }
                         if (this.showFilled && d.rolesFilled !== '1') return false;
-                        if (this.showUnfilled && d.rolesFilled === '1') return false;
-                        if (this.hideReleased && d.plannedReleaseEnd && new Date(d.plannedReleaseEnd).getTime() < this.todayMs) return false;
+                        if (this.showUnfilled && d.rolesOpen !== '1') return false;
+                        if (this.hideReleased && d.released === '1') return false;
                         return true;
                     },
 
-                    filterUnfilled(status = '') {
+                    filterUnfilled() {
                         this.onlyEpisodeId = null;
-                        this.statusFilter = status;
+                        this.statusFilter = '';
+                        this.typeFilter = '';
+                        this.yearFilter = '';
                         this.roleNameFilter = '';
                         this.showFilled = false;
                         this.showUnfilled = true;
+                        this.hideReleased = true;
                     },
 
                     filterNextEvent(episodeId) {
@@ -88,6 +90,8 @@
                         this.showFilled = false;
                         this.showUnfilled = false;
                         this.statusFilter = '';
+                        this.typeFilter = '';
+                        this.yearFilter = '';
                         this.roleNameFilter = '';
                     },
                 }"
@@ -147,7 +151,7 @@
                         :value="$this->episodesWithUnassignedRoles"
                         icon="o-microphone"
                         class="cursor-pointer hover:bg-base-200"
-                        @click="filterUnfilled('Rollenbesetzung')"
+                        @click="filterUnfilled()"
                     />
                 </div>
             </x-ui.panel>
@@ -245,9 +249,10 @@
                                     data-status="{{ $episode->status->value }}"
                                     data-type="{{ $episode->episode_type }}"
                                     data-roles-filled="{{ $episode->all_roles_filled ? '1' : '0' }}"
+                                    data-roles-open="{{ $episode->hasOpenRoles() ? '1' : '0' }}"
                                     data-year="{{ $episode->release_year ?? '' }}"
                                     data-episode-id="{{ $episode->id }}"
-                                    data-planned-release-end="{{ $episode->planned_release_end?->toDateString() }}"
+                                    data-released="{{ $episode->isReleased() ? '1' : '0' }}"
                                     data-role-names='@json($episode->roles->pluck('name')->filter()->values())'
                                     x-show="isVisible($el)"
                                 >

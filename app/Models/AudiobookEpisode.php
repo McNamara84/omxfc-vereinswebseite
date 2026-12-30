@@ -81,6 +81,32 @@ class AudiobookEpisode extends Model
     }
 
     /**
+     * Whether at least one role has neither a member nor a named speaker.
+     */
+    public function hasOpenRoles(): bool
+    {
+        return $this->roles->contains(
+            fn (AudiobookRole $role): bool => blank($role->user_id) && blank($role->speaker_name)
+        );
+    }
+
+    /**
+     * Only the status tells whether an episode is out, the planned date may have passed without a release.
+     */
+    public function isReleased(): bool
+    {
+        return $this->status === AudiobookEpisodeStatus::Veroeffentlichung;
+    }
+
+    /**
+     * Whether the planned release period has passed without a release.
+     */
+    public function isOverdue(): bool
+    {
+        return ! $this->isReleased() && $this->planned_release_end?->lt(today()) === true;
+    }
+
+    /**
      * Determine if the episode is a special edition.
      */
     public function isSpecialEdition(): bool
@@ -125,6 +151,14 @@ class AudiobookEpisode extends Model
     public function hasExactReleaseDate(): bool
     {
         return ($this->parsePlannedRelease()['format'] ?? null) === 'd.m.Y';
+    }
+
+    /**
+     * Whether only a year is planned, without a month or a day.
+     */
+    public function hasYearOnlyReleaseDate(): bool
+    {
+        return ($this->parsePlannedRelease()['format'] ?? null) === 'Y';
     }
 
     /**

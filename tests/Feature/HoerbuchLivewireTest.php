@@ -135,20 +135,18 @@ test('next episode shows today on the release day', function (): void {
         ->and($card->text())->toContain('Erste wird veröffentlicht (14.01.2027)')->toContain('Heute');
 });
 
-test('next episode names the planned period instead of a day', function (string $now, string $date, string $label, string $end): void {
+test('next episode names the planned period instead of a day', function (string $now, string $date, string $label): void {
     Carbon::setTestNow($now);
     $user = $this->actingMember('Admin');
     AudiobookEpisode::create(['episode_number' => 'F1', 'title' => 'Erste', 'author' => 'Autor', 'planned_release_date' => $date, 'status' => 'Skripterstellung', 'progress' => 0, 'roles_total' => 0, 'roles_filled' => 0]);
     $response = $this->actingAs($user)->get(route('hoerbuecher.index'))->assertOk()->assertDontSee('01.01.2027');
-    $crawler = new Crawler($response->getContent());
-    $card = $crawler->filter('#card-next-event');
+    $card = (new Crawler($response->getContent()))->filter('#card-next-event');
     expect($card->attr('data-days-left'))->toBe('')
-        ->and($card->text())->toContain('Geplant für „Erste“')->toContain($label)->not->toContain('Tage bis')
-        ->and($crawler->filter('tbody tr')->attr('data-planned-release-end'))->toBe($end);
+        ->and($card->text())->toContain('Geplant für „Erste“')->toContain($label)->not->toContain('Tage bis');
 })->with([
-    'month ahead' => ['2026-12-29 09:30:00', '01.2027', 'Januar 2027', '2027-01-31'],
-    'running month' => ['2027-01-15 09:30:00', '01.2027', 'Januar 2027', '2027-01-31'],
-    'running year' => ['2027-06-15 09:30:00', '2027', '2027', '2027-12-31'],
+    'month ahead' => ['2026-12-29 09:30:00', '01.2027', 'Januar 2027'],
+    'running month' => ['2027-01-15 09:30:00', '01.2027', 'Januar 2027'],
+    'running year' => ['2027-06-15 09:30:00', '2027', '2027'],
 ]);
 
 test('next episode is empty once the planned month is over', function (): void {
@@ -171,7 +169,32 @@ test('next episode prefers the more precise date', function (string $now, array 
     'day before month and year' => ['2027-01-02 09:30:00', ['2027', '01.2027', '14.01.2027'], '14.01.2027'],
     'later day before running year' => ['2027-01-02 09:30:00', ['2027', '14.02.2027'], '14.02.2027'],
     'last day before its month' => ['2027-01-31 09:30:00', ['01.2027', '31.01.2027'], '31.01.2027'],
+    'next month before the ending year' => ['2026-12-30 09:30:00', ['2026', '01.2027'], '01.2027'],
+    'only a year is planned' => ['2026-12-30 09:30:00', ['2026'], '2026'],
 ]);
+
+test('next episode skips released episodes', function (): void {
+    Carbon::setTestNow('2027-01-02 09:30:00');
+    $user = $this->actingMember('Admin');
+    AudiobookEpisode::create(['episode_number' => 'F1', 'title' => 'Erschienen', 'author' => 'Autor', 'planned_release_date' => '14.01.2027', 'status' => 'Veröffentlichung', 'progress' => 100, 'roles_total' => 0, 'roles_filled' => 0]);
+    AudiobookEpisode::create(['episode_number' => 'F2', 'title' => 'In Arbeit', 'author' => 'Autor', 'planned_release_date' => '02.2027', 'status' => 'Rollenbesetzung', 'progress' => 0, 'roles_total' => 0, 'roles_filled' => 0]);
+    $card = (new Crawler($this->actingAs($user)->get(route('hoerbuecher.index'))->getContent()))->filter('#card-next-event');
+    expect($card->text())->toContain('Geplant für „In Arbeit“')->toContain('Februar 2027')->not->toContain('Erschienen');
+});
+
+test('tiles and rows follow the status instead of the planned date', function (): void {
+    Carbon::setTestNow('2027-01-01 00:00:00');
+    $user = $this->actingMember('Admin');
+    foreach ([['F1', '11.2026', 'Korrekturlesung', 1], ['F2', '2026', 'Skripterstellung', 0], ['F3', '09.09.2025', 'Veröffentlichung', 1]] as [$number, $date, $status, $roles]) {
+        $episode = AudiobookEpisode::create(['episode_number' => $number, 'title' => 'Folge '.$number, 'author' => 'Autor', 'planned_release_date' => $date, 'status' => $status, 'progress' => 0, 'roles_total' => $roles, 'roles_filled' => 0]);
+        $episode->roles()->createMany($roles === 0 ? [] : [['name' => 'Rolle aus '.$number]]);
+    }
+    $page = new Crawler($this->actingAs($user)->get(route('hoerbuecher.index'))->assertOk()->getContent());
+    expect($page->filter('[data-open-episodes]')->attr('data-open-episodes'))->toBe('1')
+        ->and($page->filter('[data-unfilled-roles]')->attr('data-unfilled-roles'))->toBe('1')
+        ->and($page->filter('tbody tr')->each(fn (Crawler $row): array => [trim($row->filter('td')->first()->text()), $row->attr('data-released'), $row->attr('data-roles-open')]))
+        ->toBe([['F3', '1', '1'], ['F2', '0', '0'], ['F1', '0', '1']]);
+});
 
 test('next episode shows special characters in the title once', function (string $date): void {
     Carbon::setTestNow('2027-01-02 09:30:00');
@@ -295,7 +318,8 @@ test('ag member cannot delete episode', function (): void {
 
 test('admin can view create form', function (): void {
     $user = $this->actingMember('Admin');
-    $this->actingAs($user)->get(route('hoerbuecher.create'))->assertOk()->assertSee('Neue Hörbuchfolge');
+    $this->actingAs($user)->get(route('hoerbuecher.create'))->assertOk()->assertSee('Neue Hörbuchfolge')
+        ->assertSee('Erst mit „Veröffentlichung“ gilt die Folge als erschienen.');
 });
 
 test('vorstand can view create form', function (): void {
