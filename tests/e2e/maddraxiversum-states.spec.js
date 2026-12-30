@@ -1036,3 +1036,41 @@ test('Tschukotka opens the ruined port and the arena across the date line withou
         await expect(dialog.locator('[data-plan-title]')).toHaveText(title);
     }
 });
+
+test('the Northwest Territories purchase opens Fort McPherson, the Inuit village and the camp without the Expedition', async ({ page }) => {
+    test.setTimeout(210_000);
+    await page.setViewportSize({ width: 1440, height: 980 });
+    await login(page, fixture('district-admin').email);
+    await visitFogMap(page, 65.016667, -117.95, 10);
+    const map = page.locator('#map');
+    await map.getByRole('button', { name: /Nordwest-Territorien .*20 Baxx freischalten/ }).click();
+    const purchase = page.waitForResponse('**/laender/nordwest-territorien/freischalten');
+    await page.locator('[data-country-confirm]').click();
+    expect((await purchase).status()).toBe(201);
+    await expect.poll(() => map.evaluate(element =>
+        JSON.parse(element.dataset.places).filter(place => place.planAtlas === 'nordwest-territorien' && place.visibleWithFog).length
+    ), { timeout: 30_000 }).toBe(8);
+    await ready(page, '[data-maddraxiversum-map]');
+    // Beide Ufer des Peel River sind im selben Z12-Ausschnitt zu sehen.
+    await visitFogMap(page, 67.433333, -134.883333);
+    for (const [tile, place, action, count, site, title] of [
+        ['513/997', 'Fort McPherson · Ruinenort', 'Zum Fort und zur NWTPC', 10, 'kryo', 'Kryo 3'],
+        ['512/997', 'Dorf der Inuit · Dorf', 'Zum Dorfplan von 2518', 5, 'qasgig', 'Das Qasgig'],
+        ['655/1048', 'Lager der Eisherrscher · Zeltlager', 'Zum Lagerplan von 2518', 7, 'roehren', 'Röhren aus Knochen'],
+    ]) {
+        if (site === 'roehren') await visitFogMap(page, 65.65, -122.345);
+        await expectDetailTiles(page, tile, 12, 60_000);
+        await map.getByRole('button', { name: place, exact: true }).press('Enter');
+        await page.getByRole('button', { name: action }).click();
+        const dialog = page.getByRole('dialog', { name: 'Schauplätze in den Nordwest-Territorien' });
+        await expect(dialog.locator('[data-plan-groups]')).not.toContainText('MX 66');
+        if (site === 'kryo') await dialog.locator('[data-plan-next]').press('Enter');
+        await expect(dialog.locator('[data-plan-year]')).toHaveText('2518');
+        await expect(dialog.locator('.city-plan-map img')).toHaveJSProperty('naturalWidth', 1152);
+        const list = dialog.locator('[data-plan-landmarks]');
+        await expect(list.getByRole('button')).toHaveCount(count);
+        await list.locator('[data-site="' + site + '"]').press('Space');
+        await expect(dialog.locator('[data-plan-title]')).toHaveText(title);
+        await dialog.getByRole('button', { name: 'Plan schließen' }).click();
+    }
+});

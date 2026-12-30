@@ -527,6 +527,10 @@ Route::middleware(['auth', 'verified', 'redirect.if.anwaerter'])->group(function
             ->whereIn('layer', ['ittalya', 'welt'])
             ->where('section', '[a-z-]+')
             ->name('maddraxiversum.tschukotka');
+        Route::get('/maddraxiversum/karte/{layer}/nordwest-territorien/{section}', 'nordwestTerritorien')
+            ->whereIn('layer', ['ittalya', 'welt'])
+            ->where('section', '[a-z-]+')
+            ->name('maddraxiversum.nordwest-territorien');
         Route::get('/maddraxiversum/karte/{layer}/beschriftungen', 'labels')
             ->whereIn('layer', ['ittalya', 'welt'])
             ->name('maddraxiversum.labels');

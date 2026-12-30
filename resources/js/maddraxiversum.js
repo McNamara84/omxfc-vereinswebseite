@@ -44,6 +44,7 @@ import britischKolumbien from '../maps/maddraxiversum/britisch-kolumbien/coverag
 import yukon from '../maps/maddraxiversum/yukon/coverage.json';
 import alaska from '../maps/maddraxiversum/alaska/coverage.json';
 import tschukotka from '../maps/maddraxiversum/tschukotka/coverage.json';
+import nordwestTerritorien from '../maps/maddraxiversum/nordwest-territorien/coverage.json';
 import alanta from '../maps/maddraxiversum/alanta/coverage.json';
 import nordmeer from '../maps/maddraxiversum/nordmeer/coverage.json';
 import pazifa from '../maps/maddraxiversum/pazifa/coverage.json';
@@ -82,7 +83,7 @@ function terrain(url, options, worldZoom, seaZoom) {
                 return createTile(coords, done);
             }
         }
-        for (const region of [ittalya, suizza, doyzland, beljeq, fraace, britana, sveedi, thulIzela, newYork, newJersey, sylvaania, districtOfColumbia, maryland, floydaa, virginia, tennessee, northCarolina, southCarolina, georgia, texx, arkansas, newMexico, oklahoma, arizona, nevada, calfoonien, oregon, washington, britischKolumbien, yukon, alaska, tschukotka]) {
+        for (const region of [ittalya, suizza, doyzland, beljeq, fraace, britana, sveedi, thulIzela, newYork, newJersey, sylvaania, districtOfColumbia, maryland, floydaa, virginia, tennessee, northCarolina, southCarolina, georgia, texx, arkansas, newMexico, oklahoma, arizona, nevada, calfoonien, oregon, washington, britischKolumbien, yukon, alaska, tschukotka, nordwestTerritorien]) {
             if (covered(region, x, y, z)) return createTile(coords, done);
         }
         // Leaflet behandelt seine eigene Leerbild-URL als abgebrochenen Download.

@@ -20,6 +20,7 @@ import britischKolumbien from '../../resources/maps/maddraxiversum/britisch-kolu
 import yukon from '../../resources/maps/maddraxiversum/yukon.json';
 import alaska from '../../resources/maps/maddraxiversum/alaska.json';
 import tschukotka from '../../resources/maps/maddraxiversum/tschukotka.json';
+import nordwestTerritorien from '../../resources/maps/maddraxiversum/nordwest-territorien.json';
 import oklahoma from '../../resources/maps/maddraxiversum/oklahoma.json';
 import arkansas from '../../resources/maps/maddraxiversum/arkansas.json';
 import arkansasPlans from '../../resources/views/maddraxiversum/arkansas-plans.blade.php?raw';
@@ -871,7 +872,7 @@ function openCityPlan(name = 'Waashton', admin = true, fog = true) {
     const dialog = find('[data-city-plan]');
     const atlas = places.find(p => p.name === name).planAtlas ?? 'waashton';
     dialog.dataset.atlas = atlas;
-    const catalogue = { maryland, waashton, floydaa, virginia, tennessee, 'north-carolina': northCarolina, 'south-carolina': southCarolina, georgia, texx, arkansas, 'new-mexico': newMexico, oklahoma, arizona, nevada, calfoonien, oregon, washington, 'britisch-kolumbien': britischKolumbien, yukon, alaska, tschukotka }[atlas];
+    const catalogue = { maryland, waashton, floydaa, virginia, tennessee, 'north-carolina': northCarolina, 'south-carolina': southCarolina, georgia, texx, arkansas, 'new-mexico': newMexico, oklahoma, arizona, nevada, calfoonien, oregon, washington, 'britisch-kolumbien': britischKolumbien, yukon, alaska, tschukotka, 'nordwest-territorien': nordwestTerritorien }[atlas];
     if (atlas === 'arkansas') dialog.querySelector('[data-plan-lines]').insertAdjacentHTML('beforebegin', arkansasPlans);
     if (atlas === 'texx') dialog.querySelector('[data-plan-lines]').insertAdjacentHTML('beforebegin', texxPlans);
     if (atlas === 'georgia') dialog.querySelector('[data-plan-lines]').insertAdjacentHTML('beforebegin', georgiaPlans);
@@ -943,6 +944,37 @@ function openCityPlan(name = 'Waashton', admin = true, fog = true) {
     expect(dialog.showModal).toHaveBeenCalledOnce();
     return dialog;
 }
+
+it.each([
+    ['Fort McPherson', 'nwtpc', 10, 'kryo', 'Kryo 3'],
+    ['Dorf der Inuit', 'dorfplan', 5, 'qasgig', 'Das Qasgig'],
+    ['Lager der Eisherrscher', 'zeltlager', 7, 'roehren', 'Röhren aus Knochen'],
+])('opens the historical plan at %s and describes each landmark', (name, plan, count, site, title) => {
+    const dialog = openCityPlan(name, false);
+    const select = selector => dialog.querySelector(selector);
+    if (name === 'Fort McPherson') select('[data-plan-next]').click();
+    expect(select('img').getAttribute('src')).toBe('/karte/ittalya/nordwest-territorien/' + plan + '?review=token');
+    expect(select('[data-plan-year]').textContent).toBe('2518');
+    const list = select('[data-plan-landmarks]');
+    expect(list.children).toHaveLength(count);
+    for (const button of list.children) expect(button.getAttribute('aria-description')).toBeTruthy();
+    list.querySelector('[data-site="' + site + '"]').click();
+    expect(select('[data-plan-title]').textContent).toBe(title);
+    expect(select('[data-section="yukon"]')).toBeNull();
+});
+
+it('returns from the western pass to a local map when the fog is restored', () => {
+    const dialog = openCityPlan('Fort McPherson');
+    const select = selector => dialog.querySelector(selector);
+    expect(select('[data-section="pass"]')).toBeNull();
+    select('[data-plan-fog]').click();
+    select('[data-section="weiterflug"]').click();
+    select('[data-section="pass"]').click();
+    expect(select('img').getAttribute('src')).toBe('/karte/welt/nordwest-territorien/pass');
+    select('[data-plan-fog]').click();
+    expect(select('[data-section="pass"]')).toBeNull();
+    expect(select('img').getAttribute('src')).toBe('/karte/ittalya/nordwest-territorien/lage?review=token');
+});
 
 it.each([
     ['Tscherskij', 'hafen', '2521', 'wiese', 'Die Ballonwiese'],

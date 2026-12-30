@@ -50,7 +50,7 @@ test('the Kratersee route follows the two coastal estimates and links the caves 
     $books = array_column($world->json('books'), null, 'number');
     $legs = collect($world->json('legs'))->whereIn('cycle', [3, 4]);
     $taiga = $legs->sole('book', 84);
-    expect($legs)->toHaveCount(54)
+    expect($legs)->toHaveCount(60)
         ->and($books[51]['point'])->toBeNull()
         ->and($books[75]['point'])->toBe([63.3, 132.7])
         ->and($books[79]['point'])->toBe([62, 129.7])
@@ -77,9 +77,9 @@ test('fog omits unlocated novels and keeps the crossing of the date line out of 
     $more = $this->actingAs($member)->getJson(route('maddraxiversum.journeys', 'ittalya'))->assertOk();
     expect(collect($more->json('books'))->where('cycle', 1)->pluck('number')->all())->toBe(range(1, 24))
         ->and(collect($more->json('books'))->whereIn('cycle', [3, 4])->pluck('number')->all())
-        ->toBe([50, 52, 53, 54, 57, 58, 59, 60, 61, 63, 64, 65, 68, 69, 70, 72, 74, 93, 95, 97, 98, 99]);
+        ->toBe([50, 52, 53, 54, 57, 58, 59, 60, 61, 63, 64, 65, 66, 67, 68, 69, 70, 72, 74, 93, 95, 97, 98, 99]);
     $map = $this->get('/maddraxiversum')->assertOk()->assertDontSee('data-country-offers')->assertDontSee('data-country-dialog');
-    expect($map->viewData('places'))->toHaveCount(421)->and($map->viewData('offers'))->toBe([]);
+    expect($map->viewData('places'))->toHaveCount(429)->and($map->viewData('offers'))->toBe([]);
     $bering = [];
     foreach (collect($response->json('legs'))->where('cycle', 3) as $leg) {
         expect($leg)->not->toHaveKey('book');

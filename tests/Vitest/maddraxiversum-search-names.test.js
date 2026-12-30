@@ -29,7 +29,9 @@ it('keeps present-day place names apart from the aliases that reveal wiki cities
     expect(place('Dawson').searchNames).toEqual(['Dawson City', 'De Broglie Enterprises']);
     expect(place('Berbow').searchNames).toEqual(['Blauer Fishmanta’kan', 'Horn von Kanda']);
     expect(place('GRÜNs Wald').searchNames).toEqual(['Wald bei Fort Yukon']);
-    expect(places.filter(item => item.searchNames)).toHaveLength(104);
+    expect(place('Fort McPherson').searchNames).toEqual(['Teet’lit Zhen', 'NWTPC', 'Kryo 3']);
+    expect(place('Dorf der Inuit').searchNames).toContain('Qasgig');
+    expect(places.filter(item => item.searchNames)).toHaveLength(107);
     for (const { name, aliases = [], searchNames: today = [] } of places) {
         expect(today.filter(value => [name, ...aliases].includes(value))).toEqual([]);
     }
@@ -40,7 +42,9 @@ it('lists present-day names only for free-standing map names', () => {
     expect(searchNames.Graancan).toEqual(['Grand Canyon']);
     expect(searchNames['Sonoora-Wüste']).toEqual(['Sonora-Wüste']);
     expect(searchNames['Glücksmeile']).toEqual(['Las Vegas Strip']);
-    expect(Object.keys(searchNames)).toHaveLength(90);
+    expect(searchNames['Nordwest-Territorium']).toEqual(['Nordwest-Territorien', 'Northwest Territories']);
+    expect(searchNames['Großer Bärensee']).toEqual(['Great Bear Lake']);
+    expect(Object.keys(searchNames)).toHaveLength(92);
     expect(searchNames['Greet Playns']).toEqual(['Great Plains']);
     expect(searchNames).toMatchObject({ Eisgebirge: ['Alpen'], 'Midaa-See': ['Indischer Ozean'], Midmeer: ['Mittelmeer'] });
 });
