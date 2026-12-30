@@ -105,3 +105,16 @@ test('photo urls reject doctype responses and do not cache them', function (): v
         ->and($service->photoUrls('https://cloud.maddrax-fanclub.de/s/shareToken'))->toBe(['https://cloud.maddrax-fanclub.de/public.php/dav/files/shareToken/Foto1.jpg']);
     Http::assertSentCount(2);
 });
+
+test('preview urls encode umlauts, spaces and ampersands', function (): void {
+    $url = app(NextcloudGalleryService::class)->previewUrl('https://cloud.maddrax-fanclub.de/public.php/dav/files/abc/Ordner/K%C3%B6ln%20%26%20Bonn.jpg', 256);
+    expect($url)->toBe('https://cloud.maddrax-fanclub.de/index.php/apps/files_sharing/publicpreview/abc?file=%2FOrdner%2FK%C3%B6ln%20%26%20Bonn.jpg&x=256&y=256&a=true');
+});
+
+test('photos outside a public share have no preview', function (string $url): void {
+    expect(app(NextcloudGalleryService::class)->previewUrl($url, 256))->toBeNull();
+})->with([
+    'other path' => 'https://cloud.maddrax-fanclub.de/bilder/foto.jpg',
+    'share without file' => 'https://cloud.maddrax-fanclub.de/public.php/dav/files/abc/',
+    'no url' => 'data:image/svg+xml;charset=UTF-8,',
+]);
