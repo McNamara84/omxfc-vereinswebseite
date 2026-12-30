@@ -79,6 +79,8 @@
 }
 .mx-workspace .omxfc-header-actions { flex: 0 1 auto; min-width: 0; max-width: 100%; text-shadow: none; }
 .mx-workspace .omxfc-header-actions > * { max-width: 100%; }
+/* Outlined badges sit on the header photo and need their own background to stay readable. */
+.mx-workspace .omxfc-header-actions .badge-outline { background: var(--color-base-200); }
 .mx-workspace :is(.omxfc-panel, .card, .rounded-xl, .rounded-2xl, .rounded-lg) {
     border-radius: .2rem;
     box-shadow: none;

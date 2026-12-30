@@ -5,10 +5,15 @@ declare(strict_types=1);
 namespace Tests\Feature;
 
 use App\Models\AudiobookEpisode;
+use Carbon\Carbon;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
 pest()->extend(TestCase::class)->use(RefreshDatabase::class);
+
+afterEach(function (): void {
+    Carbon::setTestNow();
+});
 
 test('episode type accessor', function (): void {
     $special = AudiobookEpisode::create(['episode_number' => 'SE1', 'title' => 'Special', 'author' => 'Author', 'planned_release_date' => '2025-01-01', 'status' => 'Skripterstellung', 'responsible_user_id' => null, 'progress' => 0, 'roles_total' => 0, 'roles_filled' => 0, 'notes' => null]);
@@ -45,4 +50,31 @@ test('release year accessor handles nonexistent date', function (): void {
     $invalid = AudiobookEpisode::create(['episode_number' => 'F8', 'title' => 'Invalid', 'author' => 'Author', 'planned_release_date' => '31.02.2024', 'status' => 'Skripterstellung', 'responsible_user_id' => null, 'progress' => 0, 'roles_total' => 0, 'roles_filled' => 0, 'notes' => null]);
     expect($invalid->planned_release_date_parsed)->toBeNull()
         ->and($invalid->release_year)->toBeNull();
+});
+
+test('planned release period ignores the current time', function (string $date, string $start, string $end, bool $exact, ?string $label): void {
+    Carbon::setTestNow('2026-12-29 09:30:00');
+    $episode = new AudiobookEpisode(['planned_release_date' => $date]);
+    expect($episode->planned_release_date_parsed->toDateTimeString())->toBe($start)
+        ->and($episode->planned_release_end->toDateTimeString())->toBe($end)
+        ->and($episode->hasExactReleaseDate())->toBe($exact)
+        ->and($episode->plannedReleasePeriodLabel())->toBe($label);
+})->with([
+    'day' => ['14.01.2027', '2027-01-14 00:00:00', '2027-01-14 00:00:00', true, null],
+    'month' => ['01.2027', '2027-01-01 00:00:00', '2027-01-31 00:00:00', false, 'Januar 2027'],
+    'leap month' => ['02.2028', '2028-02-01 00:00:00', '2028-02-29 00:00:00', false, 'Februar 2028'],
+    'year' => ['2027', '2027-01-01 00:00:00', '2027-12-31 00:00:00', false, '2027'],
+]);
+
+test('planned release period is empty for unusable dates', function (?string $date): void {
+    $episode = new AudiobookEpisode(['planned_release_date' => $date]);
+    expect($episode->planned_release_date_parsed)->toBeNull()
+        ->and($episode->planned_release_end)->toBeNull()
+        ->and($episode->hasExactReleaseDate())->toBeFalse()
+        ->and($episode->plannedReleasePeriodLabel())->toBeNull();
+})->with(['text' => 'not-a-date', 'missing' => null, 'nonexistent day' => '31.02.2027']);
+
+test('planned month is named in german regardless of the application locale', function (): void {
+    app()->setLocale('en');
+    expect((new AudiobookEpisode(['planned_release_date' => '12.2027']))->plannedReleasePeriodLabel())->toBe('Dezember 2027');
 });

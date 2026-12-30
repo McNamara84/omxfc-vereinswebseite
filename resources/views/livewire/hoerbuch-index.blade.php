@@ -70,7 +70,7 @@
                         }
                         if (this.showFilled && d.rolesFilled !== '1') return false;
                         if (this.showUnfilled && d.rolesFilled === '1') return false;
-                        if (this.hideReleased && d.plannedReleaseDate && new Date(d.plannedReleaseDate).getTime() < this.todayMs) return false;
+                        if (this.hideReleased && d.plannedReleaseEnd && new Date(d.plannedReleaseEnd).getTime() < this.todayMs) return false;
                         return true;
                     },
 
@@ -107,12 +107,26 @@
                         id="card-next-event"
                         data-episode-id="{{ $this->nextEpisode?->id }}"
                         data-days-left="{{ $this->daysUntilNextEvt }}"
-                        class="cursor-pointer"
+                        class="cursor-pointer [&_.truncate_*]:whitespace-normal"
                         @click="filterNextEvent('{{ $this->nextEpisode?->id }}')"
                     >
-                        @if($this->nextEpisode)
+                        @if($this->nextEpisode && $this->daysUntilNextEvt === null)
                             <x-stat
-                                title="Tage bis {{ $this->nextEpisode->title }} veröffentlicht wird ({{ $this->nextEpisode->planned_release_date_parsed->format('d.m.Y') }})"
+                                :title="'Geplant für „'.$this->nextEpisode->title.'“'"
+                                :value="$this->nextEpisode->plannedReleasePeriodLabel()"
+                                icon="o-calendar"
+                                class="hover:bg-base-200"
+                            />
+                        @elseif($this->daysUntilNextEvt === 0)
+                            <x-stat
+                                :title="$this->nextEpisode->title.' wird veröffentlicht ('.$this->nextEpisode->planned_release_date_parsed->format('d.m.Y').')'"
+                                value="Heute"
+                                icon="o-calendar"
+                                class="hover:bg-base-200"
+                            />
+                        @elseif($this->nextEpisode)
+                            <x-stat
+                                :title="'Tage bis '.$this->nextEpisode->title.' veröffentlicht wird ('.$this->nextEpisode->planned_release_date_parsed->format('d.m.Y').')'"
                                 :value="$this->daysUntilNextEvt"
                                 icon="o-calendar"
                                 class="hover:bg-base-200"
@@ -145,18 +159,18 @@
                         role="group"
                         aria-label="Auswahlfilter"
                     >
-                        <select id="status-filter" x-model="statusFilter" class="select select-bordered select-sm">
+                        <select id="status-filter" aria-label="Nach Status filtern" x-model="statusFilter" class="select select-bordered select-sm">
                             <option value="">Alle Status</option>
                             @foreach($this->statuses as $status)
                                 <option value="{{ $status }}">{{ $status }}</option>
                             @endforeach
                         </select>
-                        <select id="type-filter" x-model="typeFilter" class="select select-bordered select-sm">
+                        <select id="type-filter" aria-label="Nach Typ filtern" x-model="typeFilter" class="select select-bordered select-sm">
                             <option value="">Alle Typen</option>
                             <option value="regular">Reguläre Folge</option>
                             <option value="se">Sonderedition</option>
                         </select>
-                        <select id="year-filter" x-model="yearFilter" class="select select-bordered select-sm">
+                        <select id="year-filter" aria-label="Nach Jahr filtern" x-model="yearFilter" class="select select-bordered select-sm">
                             <option value="">Alle Jahre</option>
                             @foreach($this->years as $year)
                                 <option value="{{ $year }}">{{ $year }}</option>
@@ -233,7 +247,7 @@
                                     data-roles-filled="{{ $episode->all_roles_filled ? '1' : '0' }}"
                                     data-year="{{ $episode->release_year ?? '' }}"
                                     data-episode-id="{{ $episode->id }}"
-                                    data-planned-release-date="{{ optional($episode->planned_release_date_parsed)->toDateString() }}"
+                                    data-planned-release-end="{{ $episode->planned_release_end?->toDateString() }}"
                                     data-role-names='@json($episode->roles->pluck('name')->filter()->values())'
                                     x-show="isVisible($el)"
                                 >
@@ -248,25 +262,22 @@
                                     <td data-label="Titel" class="px-4 py-2">{{ $episode->title }}</td>
                                     <td data-label="Ziel-EVT" class="px-4 py-2">{{ $episode->planned_release_date }}</td>
                                     <td data-label="Status" class="px-4 py-2">
-                                        <span>{{ $episode->status->value }}</span>
-                                        <div
-                                            class="mt-1 w-full bg-base-200 rounded-full h-4"
-                                            role="progressbar"
-                                            aria-valuenow="{{ $episode->progress }}"
-                                            aria-valuemin="0"
-                                            aria-valuemax="100"
-                                            aria-label="Fortschritt der Folge: {{ $episode->status->value }}, {{ $episode->progress }}% abgeschlossen">
-                                            <div class="h-4 rounded-full text-xs font-medium text-center leading-none text-white" style="width: {{ $episode->progress }}%; background-color: hsl({{ $episode->progressHue() }}, 100%, 40%);">
-                                                {{ $episode->progress }}%
-                                            </div>
-                                        </div>
+                                        <x-ui.progress-meter
+                                            :label="$episode->status->value"
+                                            :value="$episode->progress.' %'"
+                                            :percent="$episode->progress"
+                                            :hue="$episode->progressHue()"
+                                            :description="'Fortschritt der Folge: '.$episode->status->value.', '.$episode->progress.' % abgeschlossen'"
+                                        />
                                     </td>
                                     <td data-label="Rollen" class="px-4 py-2">
-                                        <div class="w-full bg-base-200 rounded-full h-4">
-                                            <div class="h-4 rounded-full text-xs font-medium text-center leading-none text-white" style="width: {{ $episode->rolesFilledPercent() }}%; background-color: hsl({{ $episode->rolesHue() }}, 100%, 40%);">
-                                                {{ $episode->roles_filled }}/{{ $episode->roles_total }}
-                                            </div>
-                                        </div>
+                                        <x-ui.progress-meter
+                                            label="Besetzt"
+                                            :value="$episode->roles_filled.'/'.$episode->roles_total"
+                                            :percent="$episode->rolesFilledPercent()"
+                                            :hue="$episode->rolesHue()"
+                                            :description="'Rollenbesetzung: '.$episode->roles_filled.' von '.$episode->roles_total"
+                                        />
                                     </td>
                                     @if(auth()->user()?->hasVorstandRole() || auth()->user()?->isMemberOfTeam('AG Fanhörbücher'))
                                         <td data-label="Bemerkungen" class="px-4 py-2">{{ $episode->notes }}</td>

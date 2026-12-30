@@ -25,8 +25,8 @@
                 $activityDateLabel = $activity->dashboard_date_label;
             @endphp
             @if($activityDate !== $currentActivityDate)
-                <li class="sticky top-16 z-10 py-1" data-testid="activity-day-heading">
-                    <h3 class="inline-flex rounded-full bg-base-100/95 px-3 py-1 text-xs font-bold uppercase tracking-wider text-base-content/75 shadow-sm ring-1 ring-base-200">
+                <li class="sticky top-16 z-10 bg-base-200 py-1" data-testid="activity-day-heading">
+                    <h3 class="inline-flex rounded-full bg-base-100 px-3 py-1 text-xs font-bold uppercase tracking-wider text-base-content/75 shadow-sm ring-1 ring-base-200">
                         {{ $activityDateLabel }}
                     </h3>
                 </li>

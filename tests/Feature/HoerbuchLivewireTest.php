@@ -25,7 +25,7 @@ afterEach(function (): void {
 test('admin can view index and episodes', function (): void {
     $user = $this->actingMember('Admin');
     $episode = AudiobookEpisode::create(['episode_number' => 'F1', 'title' => 'Erste Folge', 'author' => 'Autor', 'planned_release_date' => '2025', 'status' => 'Skripterstellung', 'responsible_user_id' => null, 'progress' => 50, 'roles_total' => 10, 'roles_filled' => 5, 'notes' => 'Bemerkung']);
-    $response = $this->actingAs($user)->get(route('hoerbuecher.index'))->assertOk()->assertSee('Erste Folge')->assertSee($episode->planned_release_date)->assertSee('Bemerkung')->assertSee('50%')->assertSee('5/10')->assertSee(route('hoerbuecher.create'))->assertSee('id="episode-select-filters"', false)->assertSee('<fieldset', false)->assertSee('id="episode-checkbox-filters"', false)->assertSee('<legend class="text-sm font-semibold text-base-content w-full mb-2">Checkbox-Filter</legend>', false)->assertSee('href="'.route('hoerbuecher.show', $episode).'"', false)->assertSee('wire:navigate', false)->assertSee('Unveröffentlicht')->assertSee('Unveröffentlichte Folgen werden angezeigt, solange der Filter aktiv ist. Deaktiviere den Filter, um bereits veröffentlichte Folgen einzublenden.', false)->assertDontSee('onclick="window.location', false)->assertDontSee('onkeydown', false)->assertDontSee('role="button"', false);
+    $response = $this->actingAs($user)->get(route('hoerbuecher.index'))->assertOk()->assertSee('Erste Folge')->assertSee($episode->planned_release_date)->assertSee('Bemerkung')->assertSee('50 %')->assertSee('5/10')->assertSee(route('hoerbuecher.create'))->assertSee('id="episode-select-filters"', false)->assertSee('<fieldset', false)->assertSee('id="episode-checkbox-filters"', false)->assertSee('<legend class="text-sm font-semibold text-base-content w-full mb-2">Checkbox-Filter</legend>', false)->assertSee('href="'.route('hoerbuecher.show', $episode).'"', false)->assertSee('wire:navigate', false)->assertSee('Unveröffentlicht')->assertSee('Unveröffentlichte Folgen werden angezeigt, solange der Filter aktiv ist. Deaktiviere den Filter, um bereits veröffentlichte Folgen einzublenden.', false)->assertDontSee('onclick="window.location', false)->assertDontSee('onkeydown', false)->assertDontSee('role="button"', false);
 
     // Die geführte Tour liegt außerhalb des Inhalts und benötigt selbst einen Tastaturfokus.
     $content = (new Crawler($response->getContent()))->filter('#main-content');
@@ -102,6 +102,109 @@ test('index displays statistics cards', function (): void {
     $episodeWithoutOpenRoles->roles()->createMany([['name' => 'Zeta', 'speaker_name' => 'Sprecher Zeta'], ['name' => 'Eta', 'speaker_name' => 'Sprecher Eta'], ['name' => 'Theta', 'speaker_name' => 'Sprecher Theta']]);
     $response = $this->actingAs($user)->get(route('hoerbuecher.index'));
     $response->assertSee('data-unfilled-roles="3"', false)->assertSee('data-open-episodes="1"', false)->assertSee('data-days-left="1"', false)->assertSee('Tage bis Erste veröffentlicht wird (02.01.2025)', false);
+});
+
+test('next episode countdown counts calendar days at any time of day', function (string $now, string $date, int $days): void {
+    Carbon::setTestNow($now);
+    $user = $this->actingMember('Admin');
+    AudiobookEpisode::create(['episode_number' => 'F1', 'title' => 'Erste', 'author' => 'Autor', 'planned_release_date' => $date, 'status' => 'Skripterstellung', 'progress' => 0, 'roles_total' => 0, 'roles_filled' => 0]);
+    $this->actingAs($user)->get(route('hoerbuecher.index'))->assertOk()
+        ->assertSee('data-days-left="'.$days.'"', false)
+        ->assertSee('Tage bis Erste veröffentlicht wird ('.$date.')');
+})->with([
+    'midnight' => ['2026-12-29 00:00:00', '01.01.2027', 3],
+    'morning' => ['2026-12-29 09:30:00', '01.01.2027', 3],
+    'last second' => ['2026-12-29 23:59:59', '01.01.2027', 3],
+    'start of summer time' => ['2027-03-20 12:00:00', '02.04.2027', 13],
+    'end of summer time' => ['2027-10-25 12:00:00', '05.11.2027', 11],
+]);
+
+test('next episode countdown matches the calendar while the clock is running', function (): void {
+    $user = $this->actingMember('Admin');
+    $date = Carbon::now()->addDays(3)->format('d.m.Y');
+    AudiobookEpisode::create(['episode_number' => 'F1', 'title' => 'Erste', 'author' => 'Autor', 'planned_release_date' => $date, 'status' => 'Skripterstellung', 'progress' => 0, 'roles_total' => 0, 'roles_filled' => 0]);
+    $this->actingAs($user)->get(route('hoerbuecher.index'))->assertSee('data-days-left="3"', false);
+});
+
+test('next episode shows today on the release day', function (): void {
+    Carbon::setTestNow('2027-01-14 18:00:00');
+    $user = $this->actingMember('Admin');
+    AudiobookEpisode::create(['episode_number' => 'F1', 'title' => 'Erste', 'author' => 'Autor', 'planned_release_date' => '14.01.2027', 'status' => 'Skripterstellung', 'progress' => 0, 'roles_total' => 0, 'roles_filled' => 0]);
+    $card = (new Crawler($this->actingAs($user)->get(route('hoerbuecher.index'))->getContent()))->filter('#card-next-event');
+    expect($card->attr('data-days-left'))->toBe('0')
+        ->and($card->text())->toContain('Erste wird veröffentlicht (14.01.2027)')->toContain('Heute');
+});
+
+test('next episode names the planned period instead of a day', function (string $now, string $date, string $label, string $end): void {
+    Carbon::setTestNow($now);
+    $user = $this->actingMember('Admin');
+    AudiobookEpisode::create(['episode_number' => 'F1', 'title' => 'Erste', 'author' => 'Autor', 'planned_release_date' => $date, 'status' => 'Skripterstellung', 'progress' => 0, 'roles_total' => 0, 'roles_filled' => 0]);
+    $response = $this->actingAs($user)->get(route('hoerbuecher.index'))->assertOk()->assertDontSee('01.01.2027');
+    $crawler = new Crawler($response->getContent());
+    $card = $crawler->filter('#card-next-event');
+    expect($card->attr('data-days-left'))->toBe('')
+        ->and($card->text())->toContain('Geplant für „Erste“')->toContain($label)->not->toContain('Tage bis')
+        ->and($crawler->filter('tbody tr')->attr('data-planned-release-end'))->toBe($end);
+})->with([
+    'month ahead' => ['2026-12-29 09:30:00', '01.2027', 'Januar 2027', '2027-01-31'],
+    'running month' => ['2027-01-15 09:30:00', '01.2027', 'Januar 2027', '2027-01-31'],
+    'running year' => ['2027-06-15 09:30:00', '2027', '2027', '2027-12-31'],
+]);
+
+test('next episode is empty once the planned month is over', function (): void {
+    Carbon::setTestNow('2027-02-01 00:00:00');
+    $user = $this->actingMember('Admin');
+    AudiobookEpisode::create(['episode_number' => 'F1', 'title' => 'Erste', 'author' => 'Autor', 'planned_release_date' => '01.2027', 'status' => 'Skripterstellung', 'progress' => 0, 'roles_total' => 0, 'roles_filled' => 0]);
+    $card = (new Crawler($this->actingAs($user)->get(route('hoerbuecher.index'))->getContent()))->filter('#card-next-event');
+    expect($card->text())->toContain('Kein Termin');
+});
+
+test('next episode prefers the more precise date', function (string $now, array $dates, string $expected): void {
+    Carbon::setTestNow($now);
+    $user = $this->actingMember('Admin');
+    foreach ($dates as $index => $date) {
+        AudiobookEpisode::create(['episode_number' => 'F'.$index, 'title' => 'Folge '.$date, 'author' => 'Autor', 'planned_release_date' => $date, 'status' => 'Skripterstellung', 'progress' => 0, 'roles_total' => 0, 'roles_filled' => 0]);
+    }
+    $card = (new Crawler($this->actingAs($user)->get(route('hoerbuecher.index'))->getContent()))->filter('#card-next-event');
+    expect($card->attr('data-episode-id'))->toBe((string) AudiobookEpisode::where('planned_release_date', $expected)->value('id'));
+})->with([
+    'day before month and year' => ['2027-01-02 09:30:00', ['2027', '01.2027', '14.01.2027'], '14.01.2027'],
+    'later day before running year' => ['2027-01-02 09:30:00', ['2027', '14.02.2027'], '14.02.2027'],
+    'last day before its month' => ['2027-01-31 09:30:00', ['01.2027', '31.01.2027'], '31.01.2027'],
+]);
+
+test('next episode shows special characters in the title once', function (string $date): void {
+    Carbon::setTestNow('2027-01-02 09:30:00');
+    $user = $this->actingMember('Admin');
+    AudiobookEpisode::create(['episode_number' => 'F1', 'title' => 'Feuer & Eis', 'author' => 'Autor', 'planned_release_date' => $date, 'status' => 'Skripterstellung', 'progress' => 0, 'roles_total' => 0, 'roles_filled' => 0]);
+    $card = (new Crawler($this->actingAs($user)->get(route('hoerbuecher.index'))->getContent()))->filter('#card-next-event');
+    expect($card->text())->toContain('Feuer & Eis');
+})->with(['day' => '14.01.2027', 'today' => '02.01.2027', 'month' => '01.2027']);
+
+test('progress meters show their values as text outside of the bar', function (int $progress, int $filled, int $total, string $percent, string $roles, string $routeName): void {
+    $user = $this->actingMember('Admin');
+    $episode = AudiobookEpisode::create(['episode_number' => 'F1', 'title' => 'Erste', 'author' => 'Autor', 'planned_release_date' => '2030', 'status' => 'Skripterstellung', 'progress' => $progress, 'roles_total' => $total, 'roles_filled' => $filled]);
+    $page = new Crawler($this->actingAs($user)->get(route($routeName, $routeName === 'hoerbuecher.show' ? $episode : []))->assertOk()->getContent());
+    $bars = $page->filter('[role="progressbar"]');
+    expect($bars->each(fn (Crawler $bar): string => trim($bar->text())))->toBe(['', ''])
+        ->and($bars->eq(0)->attr('aria-valuenow'))->toBe((string) $progress)
+        ->and($bars->eq(0)->attr('aria-label'))->toBe('Fortschritt der Folge: Skripterstellung, '.$percent.' abgeschlossen')
+        ->and($bars->eq(1)->attr('aria-valuenow'))->toBe($total === 0 ? '0' : (string) round($filled / $total * 100))
+        ->and($bars->eq(1)->attr('aria-label'))->toBe('Rollenbesetzung: '.$filled.' von '.$total)
+        ->and($bars->eq(0)->ancestors()->first()->text())->toContain($percent)
+        ->and($bars->eq(1)->ancestors()->first()->text())->toContain($roles);
+})->with([
+    'empty' => [0, 0, 0, '0 %', '0/0'],
+    'barely started' => [5, 1, 20, '5 %', '1/20'],
+    'complete' => [100, 12, 12, '100 %', '12/12'],
+])->with(['index' => 'hoerbuecher.index', 'details' => 'hoerbuecher.show']);
+
+test('index names the select filters', function (): void {
+    $user = $this->actingMember('Admin');
+    $page = new Crawler($this->actingAs($user)->get(route('hoerbuecher.index'))->getContent());
+    expect($page->filter('#status-filter')->attr('aria-label'))->toBe('Nach Status filtern')
+        ->and($page->filter('#type-filter')->attr('aria-label'))->toBe('Nach Typ filtern')
+        ->and($page->filter('#year-filter')->attr('aria-label'))->toBe('Nach Jahr filtern');
 });
 
 test('index counts unique unfilled role names', function (): void {

@@ -130,13 +130,13 @@ test('show has noindex meta tag', function (): void {
 test('guest sees episode data on show', function (): void {
     $episode = $this->createEpisodeWithRoles();
     $response = $this->get(route('hoerbuecher.show', $episode));
-    $response->assertOk()->assertSee('Testfolge Öffentlich')->assertSee('Testautor')->assertSee('F1')->assertSee('42%')->assertSee('Matthew Drax')->assertSee('Aruula');
+    $response->assertOk()->assertSee('Testfolge Öffentlich')->assertSee('Testautor')->assertSee('F1')->assertSee('42 %')->assertSee('Matthew Drax')->assertSee('Aruula');
 });
 
 test('guest sees episode data on index', function (): void {
     $episode = $this->createEpisodeWithRoles();
     $response = $this->get(route('hoerbuecher.index'));
-    $response->assertOk()->assertSee('Testfolge Öffentlich')->assertSee('F1')->assertSee('42%');
+    $response->assertOk()->assertSee('Testfolge Öffentlich')->assertSee('F1')->assertSee('42 %');
 });
 
 test('guest does not see eardrax in navigation', function (): void {

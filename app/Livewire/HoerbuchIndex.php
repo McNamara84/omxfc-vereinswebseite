@@ -73,21 +73,20 @@ class HoerbuchIndex extends Component
     public function nextEpisode()
     {
         return $this->episodes
-            ->filter(fn ($e) => $e->planned_release_date_parsed?->isFuture())
-            ->sortBy('planned_release_date_parsed')
+            ->filter(fn ($episode) => $episode->planned_release_end?->gte(today()))
+            // A month or year counts until its last day, so that a more precise date comes first.
+            ->sortBy(fn ($episode) => [$episode->planned_release_end->getTimestamp(), ! $episode->hasExactReleaseDate()])
             ->first();
     }
 
     #[Computed]
     public function daysUntilNextEvt(): ?int
     {
-        if (! $this->nextEpisode?->planned_release_date_parsed) {
+        if (! $this->nextEpisode?->hasExactReleaseDate()) {
             return null;
         }
 
-        $diff = Carbon::now()->diffInDays($this->nextEpisode->planned_release_date_parsed, false);
-
-        return (int) max(0, $diff);
+        return (int) today()->diffInDays($this->nextEpisode->planned_release_date_parsed);
     }
 
     public function placeholder()

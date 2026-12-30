@@ -236,6 +236,12 @@ html {
     }
 }
 
+/* The floating feedback button must not cover the end of a page on small screens. */
+@media (width < 40rem) {
+    body:has(.website-feedback-root) .mx-footer { padding-bottom: calc(5rem + env(safe-area-inset-bottom)); }
+    body.mx-member:has(.website-feedback-root) .omxfc-app-shell { padding-bottom: calc(1rem + env(safe-area-inset-bottom)); }
+}
+
 /* Cover-Bewertungen: Ein einziges Brina-Asset bildet alle Zustände ab. */
 body.cover-rating-session-open {
     overflow: hidden !important;

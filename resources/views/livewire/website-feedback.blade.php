@@ -20,13 +20,13 @@
             x-ref="feedbackTrigger"
             x-on:click="$wire.openFeedback(window.location.href, document.title)"
             x-on:website-feedback-closed.window="$nextTick(() => $refs.feedbackTrigger?.focus())"
-            class="btn btn-primary fixed z-40 min-h-11 rounded-full border border-primary-content/15 px-4 shadow-xl shadow-base-content/20 transition duration-150 hover:-translate-y-0.5 hover:shadow-2xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary motion-reduce:transform-none motion-reduce:transition-none"
+            class="btn btn-primary fixed z-40 min-h-11 rounded-full border border-primary-content/15 px-4 shadow-xl shadow-base-content/20 transition duration-150 max-sm:size-12 max-sm:p-0 hover:-translate-y-0.5 hover:shadow-2xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary motion-reduce:transform-none motion-reduce:transition-none"
             style="right: max(1rem, env(safe-area-inset-right)); bottom: max(1rem, env(safe-area-inset-bottom));"
             aria-label="Feedback zur Vereinswebsite geben"
             data-testid="website-feedback-trigger"
         >
             <x-icon name="o-chat-bubble-left-ellipsis" class="h-5 w-5" aria-hidden="true" />
-            <span>Feedback</span>
+            <span class="max-sm:hidden">Feedback</span>
         </button>
 
         <dialog

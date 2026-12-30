@@ -102,6 +102,8 @@ test('review editing protects unsaved text and saves without an extra leave prom
     await expect(page).toHaveURL(new RegExp(`/rezensionen/${fixture.bookId}$`));
     await expect(page.getByText('Eine Reise durch die Welt von Maddrax', { exact: true })).toBeVisible();
     expect(dialogs).toEqual([]);
+    await page.locator('label[for^="comment-content-"]').click();
+    await expect(page.locator('textarea[id^="comment-content-"]')).toBeFocused();
 });
 
 test('governance can reach pending challenges and confirm a completion', async ({ page }) => {

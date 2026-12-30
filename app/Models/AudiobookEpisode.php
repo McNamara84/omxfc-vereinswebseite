@@ -97,39 +97,71 @@ class AudiobookEpisode extends Model
     }
 
     /**
-     * Parse the planned release date into a Carbon instance.
+     * First day of the planned release period, always at midnight.
      */
     public function getPlannedReleaseDateParsedAttribute(): ?Carbon
+    {
+        return $this->parsePlannedRelease()['date'] ?? null;
+    }
+
+    /**
+     * Last day on which the planned release period has not passed yet.
+     */
+    public function getPlannedReleaseEndAttribute(): ?Carbon
+    {
+        $release = $this->parsePlannedRelease();
+
+        return match ($release['format'] ?? null) {
+            'd.m.Y' => $release['date'],
+            'm.Y' => $release['date']->endOfMonth()->startOfDay(),
+            'Y' => $release['date']->endOfYear()->startOfDay(),
+            default => null,
+        };
+    }
+
+    /**
+     * Whether a specific day is planned, not just a month or a year.
+     */
+    public function hasExactReleaseDate(): bool
+    {
+        return ($this->parsePlannedRelease()['format'] ?? null) === 'd.m.Y';
+    }
+
+    /**
+     * Name of the planned month or year, null for a specific day.
+     */
+    public function plannedReleasePeriodLabel(): ?string
+    {
+        $release = $this->parsePlannedRelease();
+
+        return match ($release['format'] ?? null) {
+            'm.Y' => $release['date']->locale('de')->translatedFormat('F Y'),
+            'Y' => $release['date']->format('Y'),
+            default => null,
+        };
+    }
+
+    /**
+     * @return array{date: Carbon, format: string}|null
+     */
+    private function parsePlannedRelease(): ?array
     {
         if (! $this->planned_release_date) {
             return null;
         }
 
-        $formats = ['d.m.Y', 'm.Y', 'Y'];
-
-        foreach ($formats as $format) {
+        foreach (['d.m.Y', 'm.Y', 'Y'] as $format) {
             try {
-                if ($format === 'm.Y') {
-                    $date = Carbon::createFromFormat('!m.Y', $this->planned_release_date);
-                } else {
-                    $date = Carbon::createFromFormat($format, $this->planned_release_date);
-                }
+                // Without "!" missing parts are filled with the current time,
+                // which makes day counts depend on when they are calculated.
+                $date = Carbon::createFromFormat('!'.$format, $this->planned_release_date);
             } catch (InvalidArgumentException|InvalidFormatException) {
                 continue;
             }
 
-            if ($date->format($format) !== $this->planned_release_date) {
-                continue;
+            if ($date?->format($format) === $this->planned_release_date) {
+                return ['date' => $date, 'format' => $format];
             }
-
-            if ($format === 'm.Y') {
-                $date->day = 1;
-            } elseif ($format === 'Y') {
-                $date->month = 1;
-                $date->day = 1;
-            }
-
-            return $date;
         }
 
         return null;
