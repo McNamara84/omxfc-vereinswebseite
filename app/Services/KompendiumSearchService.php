@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use App\Models\KompendiumRoman;
 use App\Models\RomanExcerpt;
 use Illuminate\Support\Facades\Log;
 use Laravel\Scout\EngineManager;
@@ -16,6 +17,9 @@ use Typesense\Exceptions\ObjectNotFound;
 class KompendiumSearchService
 {
     public const int MAX_QUERY_LENGTH = 255;
+
+    /** So viele Volltexte behält der Nachfilter höchstens im Speicher; weitere werden bei Bedarf neu gelesen. */
+    public const int MAX_CACHED_TEXTS = 50;
 
     /**
      * @return array{requiredTerms: list<string>, requiredPhrases: list<string>, excludedTerms: list<string>, excludedPhrases: list<string>}
@@ -87,6 +91,7 @@ class KompendiumSearchService
             || ! empty($parsed['isPhraseSearch'])
             || ! empty($parsed['usesOrOperator'])
             || ! empty($parsed['usesNotOperator'])
+            || ! empty($parsed['requiresFullTextScan'])
             || $hasExclusions
         ) {
             return 'lexical';
@@ -123,6 +128,22 @@ class KompendiumSearchService
     }
 
     /**
+     * Kandidaten für Anfragen, die der Index nicht eingrenzen kann (requiresFullTextScan).
+     * Die Pfade sind noch keine Treffer und müssen durch postFilterResultPaths() laufen.
+     *
+     * @return list<string>
+     */
+    public function allIndexedPaths(): array
+    {
+        return array_values(KompendiumRoman::query()
+            ->indexiert()
+            ->orderBy('serie')
+            ->orderBy('roman_nr')
+            ->pluck('dateipfad')
+            ->all());
+    }
+
+    /**
      * Zerlegt den Suchbegriff in Phrasen (in Anführungszeichen) und freie Begriffe.
      *
      * Beispiel: '"Matthew Drax" OR Abenteuer NOT Mutation'
@@ -138,7 +159,8 @@ class KompendiumSearchService
      *     isPhraseSearch: bool,
      *     usesOrOperator: bool,
      *     usesNotOperator: bool,
-     *     hasPositiveOperands: bool
+     *     hasPositiveOperands: bool,
+     *     requiresFullTextScan: bool
      * }
      */
     public function parseSearchQuery(string $query): array
@@ -257,6 +279,7 @@ class KompendiumSearchService
                 'phrases' => $phrases,
                 'terms' => $terms,
             ]),
+            'requiresFullTextScan' => array_any($groups, fn (array $group): bool => ! $this->groupHasIndexableOperand($group)),
         ];
     }
 
@@ -384,7 +407,10 @@ class KompendiumSearchService
                 }
 
                 $matchedPaths[] = $path;
-                $textCache[$path] = $text;
+
+                if (count($textCache) < self::MAX_CACHED_TEXTS) {
+                    $textCache[$path] = $text;
+                }
 
                 if ($countsTowardRequiredMatches === null || $countsTowardRequiredMatches($path)) {
                     $countedMatches++;
@@ -549,6 +575,20 @@ class KompendiumSearchService
     {
         return $group['requiredTerms'] !== []
             || $group['requiredPhrases'] !== [];
+    }
+
+    /**
+     * Der Index enthält nur Buchstaben und Ziffern (siehe RomanExcerpt::searchableBody()).
+     * Eine Gruppe aus reinen Sonderzeichen wie „│┼╟║│▌┤│“ kann er daher nie finden.
+     *
+     * @param  array{requiredTerms: list<string>, requiredPhrases: list<string>, excludedTerms: list<string>, excludedPhrases: list<string>}  $group
+     */
+    private function groupHasIndexableOperand(array $group): bool
+    {
+        return array_any(
+            [...$group['requiredTerms'], ...$group['requiredPhrases']],
+            static fn (string $operand): bool => preg_match('/[\p{L}\p{N}]/u', $operand) === 1,
+        );
     }
 
     /**

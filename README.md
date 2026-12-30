@@ -1070,6 +1070,11 @@ Suchzugriffe und Index-Jobs wieder freigegeben. Erst dann wird
 Indexierungs- und Löschvorgänge weiter auf dieselbe aktive Hybrid-Collection
 zeigen.
 
+Der Index enthält nur Buchstaben und Ziffern. Besteht ein Suchbegriff (oder eine
+`OR`-Alternative) nur aus Sonderzeichen, etwa der Name `│┼╟║│▌┤│`, prüft die
+Suche deshalb die Originaltexte aller indexierten Romane, begrenzt durch
+`kompendium.post_filter.max_candidates_per_request`.
+
 Phrasen, `OR`, `NOT` und Ausschlüsse bleiben absichtlich lexikal, damit deren
 bestehende Semantik erhalten bleibt. `KOMPENDIUM_SEARCH_MODE=lexical` ist der
 sofortige Kill-Switch: Er deaktiviert nur die Vektorsuche und fragt dieselbe,

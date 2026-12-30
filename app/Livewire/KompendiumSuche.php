@@ -184,9 +184,13 @@ class KompendiumSuche extends Component
             $tntQuery = $searchService->buildTntSearchQuery($parsed);
             $searchMode = $searchService->searchModeFor($parsed);
 
-            $raw = $searchMode === 'hybrid'
-                ? $searchService->searchWithContext($tntQuery, $parsed)
-                : $searchService->search($tntQuery);
+            $requiresFullTextScan = $parsed['requiresFullTextScan'] ?? false;
+
+            $raw = match (true) {
+                $requiresFullTextScan => ['paths' => $searchService->allIndexedPaths()],
+                $searchMode === 'hybrid' => $searchService->searchWithContext($tntQuery, $parsed),
+                default => $searchService->search($tntQuery),
+            };
             $searchMode = $raw['mode'] ?? 'lexical';
             $searchDurationMs = isset($raw['duration_ms']) ? (int) $raw['duration_ms'] : null;
             $ids = array_values($raw['paths'] ?? $raw['ids'] ?? []);
@@ -199,7 +203,8 @@ class KompendiumSuche extends Component
             $postFilterBudget = $searchService->postFilterBudget();
             $selectedSerienLookup = array_fill_keys($this->selectedSerien, true);
 
-            $requiresPostFilter = $parsed['usesOrOperator']
+            $requiresPostFilter = $requiresFullTextScan
+                || $parsed['usesOrOperator']
                 || $parsed['usesNotOperator']
                 || $parsed['isPhraseSearch']
                 || count($parsed['terms']) > 1;
