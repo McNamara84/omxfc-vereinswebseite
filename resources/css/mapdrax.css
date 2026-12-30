@@ -67,7 +67,7 @@
 .mx-atlas .journey-lists { gap: .5rem; padding-block: .75rem; }
 .mx-atlas .journey-lists button { min-height: 40px; flex: 1; justify-content: center; }
 .mx-atlas :is(.journey-fold, .journey-lists button, .map-feedback-position, .journey-place > span),
-.mx-atlas .journey-panel > header button:hover,
+.mx-atlas :is(.journey-panel > header, .map-sources header) button:hover,
 .mx-atlas [data-journey-books] button:hover,
 .mx-atlas [data-journey-cycles] input:not(:checked) { background: #302d28; }
 .mx-atlas :is(.journey-key, .journey-figures, #journey-legend, .map-feedback-form textarea) {

@@ -24,6 +24,12 @@ test('map controls stay readable at every zoom level', async ({ page }) => {
     await closePlace.hover();
     contrasts.placeHover = await iconContrast(closePlace.locator('img'));
     await closePlace.click();
+    await page.getByRole('button', { name: 'Alle Kartenquellen anzeigen' }).click();
+    const closeSources = page.getByRole('button', { name: 'Kartenquellen schließen' });
+    contrasts.sources = await iconContrast(closeSources.locator('svg'));
+    await closeSources.hover();
+    contrasts.sourcesHover = await iconContrast(closeSources.locator('svg'));
+    await closeSources.click();
     // Opening a place folds the route filters.
     await controls.getByRole('button', { name: 'Routenfilter' }).click();
     for (const [name, panel] of [['Romanliste', '#journey-list'], ['Etappen', '#journey-list'], ['Alle Zyklen', '#journey-chooser']]) {
