@@ -47,3 +47,15 @@ test('tia baseline workflow records a fresh graph with the canonical composer sc
         ->toContain('--configuration phpunit.tia.xml')
         ->and(strstr($replayCommand, 'vendor/bin/pest '))->toBeString()->not->toContain('tests/');
 });
+
+test('tia baseline workflow runs nightly and on demand, never on push', function (): void {
+    $workflow = file_get_contents(dirname(__DIR__, 2).'/.github/workflows/tia-baseline.yml');
+    expect($workflow)->toBeString();
+    $triggers = strstr(strstr(str_replace("\r\n", "\n", $workflow), "\non:\n"), "\npermissions:\n", true);
+    // Der ungeteilte Xdebug-Lauf dauert über 40 Minuten und belegt sonst bei jedem Merge einen Runner.
+    expect($triggers)->toBeString()
+        ->toMatch("/^  schedule:\n    - cron: '47 2 \* \* \*'$/m")
+        ->toMatch('/^  workflow_dispatch:$/m')
+        ->not->toMatch('/^  (push|pull_request|merge_group):/m');
+    expect($workflow)->toMatch("/^concurrency:\n  group: tia-baseline\n  cancel-in-progress: true$/m");
+});

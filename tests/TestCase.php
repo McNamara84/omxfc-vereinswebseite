@@ -11,6 +11,7 @@ use Illuminate\Support\Facades\Http;
 use Illuminate\Testing\TestResponse;
 use Illuminate\Testing\TestView;
 use Livewire\Component;
+use Livewire\Features\SupportDisablingBackButtonCache\SupportDisablingBackButtonCache;
 use PHPUnit\Framework\Assert;
 
 abstract class TestCase extends BaseTestCase
@@ -76,6 +77,11 @@ abstract class TestCase extends BaseTestCase
         config(['app.testing_skip_vite_assets' => true]);
 
         $this->ensureBladeIconsManifest();
+
+        // Livewire merkt sich statisch, dass die nächste Antwort nicht gecacht werden darf.
+        // Ein Komponententest ohne HTTP-Antwort würde sonst die Cache-Control-Header des
+        // folgenden Tests im selben Prozess überschreiben.
+        SupportDisablingBackButtonCache::$disableBackButtonCache = false;
 
         // Cache leeren, um sicherzustellen, dass Tests isoliert laufen
         Cache::flush();

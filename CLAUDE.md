@@ -1295,7 +1295,7 @@ response()->view('view', $data)
 - `dependency-review.yml` - Dependency Security: dependency changes and lockfile audits
 - `service-image-scan.yml` - Container Security: rebuilt image stages and database upgrade checks
 - `mutation.yml` - Mutation Tests: verify monetary, progression and application assertions
-- `tia-baseline.yml` - Test Impact Baseline: record the full test dependency graph
+- `tia-baseline.yml` - Test Impact Baseline: record the full test dependency graph nightly and on demand (not on push)
 - `performance-benchmark.yml` - Homepage Performance: isolated loading-time measurements
 - `deploy.yml` - Deployment: build and scan images; pushes to `main` deploy test.maddrax-fanclub.de, published (non-pre)releases deploy maddrax-fanclub.de
 
