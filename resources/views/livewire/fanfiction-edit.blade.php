@@ -114,7 +114,7 @@
                     <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-4">
                         @foreach($existingPhotos as $photo)
                             <div class="relative group cursor-pointer" wire:click="togglePhotoRemoval('{{ $photo }}')">
-                                <img src="{{ Storage::url($photo) }}" alt="Fanfiction Bild"
+                                <img src="{{ App\Models\Fanfiction::photoUrl($photo, App\Enums\ImageVariant::Small) }}" alt="Fanfiction Bild"
                                      class="w-full h-24 object-cover rounded border transition-all
                                             {{ in_array($photo, $photosToRemove) ? 'opacity-50 border-error border-2' : 'border-base-200' }}">
                                 <div class="absolute inset-0 bg-black/50 flex items-center justify-center opacity-0 group-hover:opacity-100 transition rounded

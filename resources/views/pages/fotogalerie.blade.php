@@ -49,17 +49,29 @@
                             if (!container) return;
                             const thumbs = container.querySelectorAll('.thumbnail');
                             const main = container.querySelector('.main-image');
-                            if (main && thumbs[this.currentGallery.index]) {
-                                main.src = thumbs[this.currentGallery.index].src;
+                            const current = thumbs[this.currentGallery.index];
+                            if (main && current) {
+                                main.dataset.original = current.dataset.original;
+                                main.src = current.dataset.large;
+                                container.querySelector('.original-link')?.setAttribute('href', current.dataset.original);
                             }
                             thumbs.forEach((thumb, index) => {
                                 thumb.classList.toggle('ring-2', index === this.currentGallery.index);
                                 thumb.classList.toggle('ring-primary', index === this.currentGallery.index);
                             });
                             thumbs[this.currentGallery.index]?.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+                        },
+                        showOriginal(image) {
+                            const original = image.dataset.original;
+                            if (original && image.getAttribute('src') !== original) image.src = original;
+                        },
+                        repairFailedImages() {
+                            this.$root.querySelectorAll('.thumbnail').forEach((image) => {
+                                if (image.complete && image.naturalWidth === 0) this.showOriginal(image);
+                            });
                         }
                     }"
-                    x-init="$nextTick(() => updateMainImage())"
+                    x-init="$nextTick(() => { updateMainImage(); repairFailedImages(); })"
                     class="space-y-6"
                 >
                     <div class="flex flex-wrap gap-3" role="tablist" aria-label="Fotogalerie nach Jahrgängen">
@@ -102,7 +114,7 @@
 
                                 <div class="main-image-container flex h-64 items-center justify-center overflow-hidden rounded-[1.35rem] bg-slate-950/8 sm:h-80 md:h-[28rem] lg:h-[34rem]">
                                     @if(isset($photos[$year]) && count($photos[$year]) > 0)
-                                        <img src="{{ $photos[$year][0] }}" alt="Foto aus {{ $year }}" class="main-image max-h-full max-w-full rounded-[1.1rem] object-contain shadow-2xl shadow-slate-950/15">
+                                        <img src="{{ $photos[$year][0]['large'] }}" data-original="{{ $photos[$year][0]['original'] }}" x-on:error="showOriginal($el)" alt="Foto aus {{ $year }}" class="main-image max-h-full max-w-full rounded-[1.1rem] object-contain shadow-2xl shadow-slate-950/15">
                                     @else
                                         <div class="text-base-content">Keine Fotos für {{ $year }} verfügbar</div>
                                     @endif
@@ -115,11 +127,29 @@
                                 </button>
                             </div>
 
+                            @if($photos[$year][0]['original'] ?? null)
+                                <div class="flex justify-end">
+                                    <a
+                                        href="{{ $photos[$year][0]['original'] }}"
+                                        target="_blank"
+                                        rel="noopener"
+                                        class="original-link inline-flex items-center gap-2 text-sm font-medium text-primary underline-offset-4 hover:underline"
+                                        data-testid="gallery-original-link"
+                                    >
+                                        <x-icon name="o-arrow-down-tray" class="h-4 w-4" />
+                                        Original herunterladen
+                                    </a>
+                                </div>
+                            @endif
+
                             <div class="thumbnails-container flex overflow-x-auto gap-3 pb-2">
                                 @if(isset($photos[$year]))
-                                    @foreach($photos[$year] as $index => $photoUrl)
+                                    @foreach($photos[$year] as $index => $photo)
                                         <img @if($index > 0) loading="lazy" @endif
-                                            src="{{ $photoUrl }}"
+                                            src="{{ $photo['thumbnail'] }}"
+                                            data-large="{{ $photo['large'] }}"
+                                            data-original="{{ $photo['original'] }}"
+                                            x-on:error="showOriginal($el)"
                                             alt="Vorschaubild {{ $index + 1 }} aus {{ $year }}"
                                             class="thumbnail h-24 w-auto cursor-pointer rounded-[1rem] border border-white/20 object-cover shadow-lg shadow-slate-950/10 transition hover:-translate-y-0.5 {{ $index === 0 ? 'ring-2 ring-primary' : '' }}"
                                             @click="goTo({{ $index }})"

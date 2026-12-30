@@ -1963,6 +1963,37 @@ Compose-Eingaben und referenzierte Ressourcen werden geschützt. Zusätzlich wer
 alte, unreferenzierte Images dieses Repositories entfernt. Datenbank-, Typesense-
 und Storage-Volumes werden durch diese Bereinigung nicht entfernt.
 
+### Hochgeladene Bilder
+
+Beim Upload legt die Anwendung kleinere WebP-Fassungen neben das Original. Die
+Datenbank enthält weiterhin nur den Pfad des Originals:
+
+| Upload | Fassungen |
+|--------|-----------|
+| Profilfoto | `-large` (höchstens 1200 px), `-medium` (320 × 320), `-small` (128 × 128) |
+| AG-Logo | `-medium` (höchstens 800 × 480) |
+| Fanfiction-Bild | `-large` (1280 px breit), `-small` (640 px breit) |
+
+Bilder über 40 Megapixel und Dateien, die sich nicht verkleinern lassen, lehnt
+das Formular mit einer Meldung ab. Von animierten GIFs zeigen die Fassungen das
+erste Einzelbild.
+
+Fehlende Fassungen, etwa von älteren Uploads, ergänzt dieser Befehl. Mit
+`--dry-run` zählt er nur:
+
+```bash
+php artisan images:create-variants
+```
+
+Das Deployment führt ihn nach dem Ende des Wartungsmodus aus. Bis eine Fassung
+existiert, zeigen die Seiten das Original. Schlägt ein Bild fehl, nennt das
+Protokoll Art, ID, Pfad und Ursache, und das Deployment läuft weiter.
+
+`deploy/nginx/laravel.conf` liefert die Fassungen mit einem Jahr Browser-Cache
+aus. Das Deployment ersetzt diese Datei nicht: Nach Änderungen muss sie in
+`/opt/stacks/omxfc-test` und `/opt/stacks/omxfc` von Hand kopiert und Nginx neu
+geladen werden.
+
 ## Nützliche Artisan-Befehle
 
 | Zweck | Befehl |

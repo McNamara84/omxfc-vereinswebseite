@@ -12,7 +12,7 @@
         <div class="flex items-start justify-between mb-2">
             <div class="flex items-center gap-2">
                 @if($comment->user && $comment->user->profile_photo_path)
-                    <img src="{{ $comment->user->profile_photo_url }}" alt="{{ $commentAuthorName }}" class="w-8 h-8 rounded-full">
+                    <img src="{{ $comment->user->profilePhotoVariantUrl(App\Enums\ImageVariant::Small) }}" alt="{{ $commentAuthorName }}" class="w-8 h-8 rounded-full">
                 @else
                     <div class="w-8 h-8 rounded-full bg-indigo-500 flex items-center justify-center text-white text-sm font-medium">
                         {{ $commentAuthorName ? \Illuminate\Support\Str::substr($commentAuthorName, 0, 1) : '?' }}

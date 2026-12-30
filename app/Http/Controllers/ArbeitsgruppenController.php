@@ -4,21 +4,28 @@ namespace App\Http\Controllers;
 
 use App\Actions\Jetstream\AddTeamMember;
 use App\Enums\Role;
+use App\Enums\UploadImageType;
+use App\Exceptions\UploadImageException;
 use App\Http\Requests\ArbeitsgruppeRequest;
 use App\Mail\ArbeitsgruppenKontaktNachricht;
 use App\Models\Team;
 use App\Models\User;
+use App\Services\Images\UploadImageVariants;
 use App\Services\UserRoleService;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\ValidationException;
 
 class ArbeitsgruppenController extends Controller
 {
-    public function __construct(private readonly UserRoleService $userRoleService) {}
+    public function __construct(
+        private readonly UserRoleService $userRoleService,
+        private readonly UploadImageVariants $uploadImageVariants,
+    ) {}
 
     /**
      * Base query for all AG listings.
@@ -173,7 +180,7 @@ class ArbeitsgruppenController extends Controller
     {
         $validated = $request->validated();
 
-        $logoPath = $request->file('logo')?->store('ag-logos', 'public');
+        $logoPath = $this->storeLogo($request);
 
         $team = Team::create([
             'user_id' => $validated['leader_id'],
@@ -201,6 +208,26 @@ class ArbeitsgruppenController extends Controller
 
         return redirect()->route('arbeitsgruppen.index')
             ->with('status', 'Arbeitsgruppe wurde erstellt.');
+    }
+
+    /** Speichert ein hochgeladenes Logo samt verkleinerter Fassung. */
+    private function storeLogo(ArbeitsgruppeRequest $request): ?string
+    {
+        $path = $request->file('logo')?->store('ag-logos', 'public');
+
+        if (! is_string($path)) {
+            return null;
+        }
+
+        try {
+            $this->uploadImageVariants->create('public', $path, UploadImageType::TeamLogo);
+        } catch (UploadImageException $exception) {
+            Storage::disk('public')->delete($path);
+
+            throw ValidationException::withMessages(['logo' => $exception->getMessage()]);
+        }
+
+        return $path;
     }
 
     /**
@@ -246,7 +273,7 @@ class ArbeitsgruppenController extends Controller
             $validated['name'] = $team->name;
         }
 
-        $logoPath = $request->file('logo')?->store('ag-logos', 'public') ?? $team->logo_path;
+        $logoPath = $this->storeLogo($request) ?? $team->logo_path;
 
         $team->update([
             'user_id' => $validated['leader_id'],

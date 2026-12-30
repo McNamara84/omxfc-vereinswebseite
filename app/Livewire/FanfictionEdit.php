@@ -2,12 +2,11 @@
 
 namespace App\Livewire;
 
+use App\Livewire\Concerns\StoresFanfictionPhotos;
 use App\Models\Fanfiction;
 use App\Models\Team;
 use App\Models\User;
 use App\Services\FanfictionService;
-use Illuminate\Support\Facades\Storage;
-use Illuminate\Support\Str;
 use Livewire\Attributes\Computed;
 use Livewire\Attributes\Locked;
 use Livewire\Component;
@@ -15,6 +14,7 @@ use Livewire\WithFileUploads;
 
 class FanfictionEdit extends Component
 {
+    use StoresFanfictionPhotos;
     use WithFileUploads;
 
     public const ALLOWED_PHOTO_EXTENSIONS = ['jpg', 'jpeg', 'png', 'webp'];
@@ -160,13 +160,8 @@ class FanfictionEdit extends Component
             ->reject(fn ($path) => in_array($path, $this->photosToRemove, true))
             ->values();
 
-        // Delete removed photos from storage
-        foreach ($this->photosToRemove as $path) {
-            Storage::disk('public')->delete($path);
-        }
-
-        // Upload new photos
-        $newPhotoPaths = $this->uploadPhotos();
+        // Ein abgelehnter Upload bricht hier ab, bevor etwas gelöscht wird.
+        $newPhotoPaths = $this->storeFanfictionPhotos($this->newPhotos, 'newPhotos');
 
         // Merge existing and new photos
         $allPhotos = $photosToKeep->merge($newPhotoPaths)->take(self::MAX_PHOTOS)->values()->toArray();
@@ -179,6 +174,8 @@ class FanfictionEdit extends Component
             'photos' => $allPhotos ?: null,
         ]);
 
+        $this->deleteFanfictionPhotos($this->photosToRemove);
+
         // Titel und Beschreibung der Belohnung folgen der Geschichte, der Preis bleibt.
         if ($fanfiction->reward) {
             app(FanfictionService::class)->updateRewardForFanfiction($fanfiction, $fanfiction->reward->cost_baxx);
@@ -186,35 +183,6 @@ class FanfictionEdit extends Component
 
         session()->flash('success', 'Fanfiction erfolgreich aktualisiert.');
         $this->redirect(route('admin.fanfiction.index'), navigate: true);
-    }
-
-    private function uploadPhotos(): array
-    {
-        $photoPaths = [];
-
-        foreach ($this->newPhotos as $photo) {
-            if (! $photo) {
-                continue;
-            }
-
-            try {
-                $extension = strtolower($photo->getClientOriginalExtension());
-                $name = Str::slug(pathinfo($photo->getClientOriginalName(), PATHINFO_FILENAME));
-                if ($name === '') {
-                    $name = 'photo';
-                }
-                $filename = $name.'-'.Str::uuid().'.'.$extension;
-                $photoPaths[] = $photo->storeAs(self::PHOTO_STORAGE_PATH, $filename, 'public');
-            } catch (\Throwable $e) {
-                foreach ($photoPaths as $path) {
-                    Storage::disk('public')->delete($path);
-                }
-
-                throw $e;
-            }
-        }
-
-        return $photoPaths;
     }
 
     public function placeholder()

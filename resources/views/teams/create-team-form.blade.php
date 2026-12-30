@@ -1,6 +1,6 @@
 <div>
     <div class="flex items-center mb-6">
-        <x-avatar :image="$this->user->profile_photo_url" class="!w-12 !h-12" />
+        <x-avatar :image="$this->user->profilePhotoVariantUrl(App\Enums\ImageVariant::Small)" class="!w-12 !h-12" />
         <div class="ms-4 leading-tight">
             <div class="text-base-content font-medium">{{ $this->user->name }}</div>
             <div class="text-base-content/70 text-sm">{{ $this->user->email }}</div>

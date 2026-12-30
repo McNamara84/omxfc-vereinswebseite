@@ -1,7 +1,7 @@
 <x-app-layout :title="'Kontakt zu '.$ag->name.' – Offizieller MADDRAX Fanclub e. V.'" description="Öffentliche Kontaktmöglichkeit zu einer Arbeitsgruppe des OMXFC, ohne die Zieladresse im Seitenquelltext offenzulegen.">
     <x-einschlag.banner :title="$ag->name" back="arbeitsgruppen" label="Alle Arbeitsgruppen" art="kontakt-ag">
         @if ($ag->logo_path)
-            <img class="mx-ag-mark" src="{{ asset('storage/'.$ag->logo_path) }}" alt="Logo der {{ $ag->name }}">
+            <img class="mx-ag-mark" src="{{ $ag->logoUrl() }}" alt="Logo der {{ $ag->name }}">
         @endif
     </x-einschlag.banner>
 

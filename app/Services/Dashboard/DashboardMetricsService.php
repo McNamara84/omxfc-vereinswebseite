@@ -3,6 +3,7 @@
 namespace App\Services\Dashboard;
 
 use App\Enums\BaxxPurchaseStatus;
+use App\Enums\ImageVariant;
 use App\Enums\Role;
 use App\Enums\TodoStatus;
 use App\Models\Activity;
@@ -436,7 +437,7 @@ class DashboardMetricsService
                 ->map(fn (User $rankedUser): array => [
                     'id' => $rankedUser->id,
                     'name' => $rankedUser->nicknameOrName(),
-                    'profile_photo_url' => $rankedUser->profile_photo_url,
+                    'profile_photo_url' => $rankedUser->profilePhotoVariantUrl(ImageVariant::Small),
                     'points' => (int) $rankedUser->getAttribute('total_points'),
                 ])
                 ->values()

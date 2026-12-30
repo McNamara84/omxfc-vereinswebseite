@@ -8,9 +8,11 @@ use App\Enums\Role;
 use App\Models\Team;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\Concerns\CreatesUploadImages;
 
 trait UpdateProfileInformationFormTestFixtures
 {
+    use CreatesUploadImages;
     use RefreshDatabase;
 
     private function createUser(): User
