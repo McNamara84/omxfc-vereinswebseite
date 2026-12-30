@@ -19,6 +19,7 @@ import washington from '../../resources/maps/maddraxiversum/washington.json';
 import britischKolumbien from '../../resources/maps/maddraxiversum/britisch-kolumbien.json';
 import yukon from '../../resources/maps/maddraxiversum/yukon.json';
 import alaska from '../../resources/maps/maddraxiversum/alaska.json';
+import tschukotka from '../../resources/maps/maddraxiversum/tschukotka.json';
 import oklahoma from '../../resources/maps/maddraxiversum/oklahoma.json';
 import arkansas from '../../resources/maps/maddraxiversum/arkansas.json';
 import arkansasPlans from '../../resources/views/maddraxiversum/arkansas-plans.blade.php?raw';
@@ -870,7 +871,7 @@ function openCityPlan(name = 'Waashton', admin = true, fog = true) {
     const dialog = find('[data-city-plan]');
     const atlas = places.find(p => p.name === name).planAtlas ?? 'waashton';
     dialog.dataset.atlas = atlas;
-    const catalogue = { maryland, waashton, floydaa, virginia, tennessee, 'north-carolina': northCarolina, 'south-carolina': southCarolina, georgia, texx, arkansas, 'new-mexico': newMexico, oklahoma, arizona, nevada, calfoonien, oregon, washington, 'britisch-kolumbien': britischKolumbien, yukon, alaska }[atlas];
+    const catalogue = { maryland, waashton, floydaa, virginia, tennessee, 'north-carolina': northCarolina, 'south-carolina': southCarolina, georgia, texx, arkansas, 'new-mexico': newMexico, oklahoma, arizona, nevada, calfoonien, oregon, washington, 'britisch-kolumbien': britischKolumbien, yukon, alaska, tschukotka }[atlas];
     if (atlas === 'arkansas') dialog.querySelector('[data-plan-lines]').insertAdjacentHTML('beforebegin', arkansasPlans);
     if (atlas === 'texx') dialog.querySelector('[data-plan-lines]').insertAdjacentHTML('beforebegin', texxPlans);
     if (atlas === 'georgia') dialog.querySelector('[data-plan-lines]').insertAdjacentHTML('beforebegin', georgiaPlans);
@@ -942,6 +943,43 @@ function openCityPlan(name = 'Waashton', admin = true, fog = true) {
     expect(dialog.showModal).toHaveBeenCalledOnce();
     return dialog;
 }
+
+it.each([
+    ['Tscherskij', 'hafen', '2521', 'wiese', 'Die Ballonwiese'],
+    ['Platz der metallenen Skelette', 'arena', '2518', 'flugzeug', 'Golkhans Plattform'],
+])('opens the historical plan from %s and offers nine keyboard-accessible landmarks', (name, plan, year, site, title) => {
+    const dialog = openCityPlan(name, false);
+    dialog.querySelector('[data-plan-next]').click();
+    expect(dialog.querySelector('img').getAttribute('src')).toBe('/karte/ittalya/tschukotka/' + plan + '?review=token');
+    expect(dialog.querySelector('[data-plan-year]').textContent).toBe(year);
+    const list = dialog.querySelector('[data-plan-landmarks]');
+    expect(list.children).toHaveLength(9);
+    const button = list.querySelector('[data-site="' + site + '"]');
+    expect(button.getAttribute('aria-description')).toBeTruthy();
+    button.click();
+    expect(dialog.querySelector('[data-plan-title]').textContent).toBe(title);
+    expect(dialog.querySelector('[data-section="festung"]')).toBeNull();
+});
+
+it('keeps the preview of the fortress outside the fogged Tschukotka atlas', () => {
+    const dialog = openCityPlan('Tscherskij');
+    const select = selector => dialog.querySelector(selector);
+    expect(select('[data-section="furt"]')).toBeNull();
+    select('[data-plan-fog]').click();
+    select('[data-section="furt"]').click();
+    select('[data-section="festung"]').click();
+    expect(select('img').getAttribute('src')).toBe('/karte/welt/tschukotka/festung');
+    expect(select('[data-plan-landmarks]').children).toHaveLength(10);
+    expect(select('[data-plan-points]').querySelectorAll('[data-site]')).toHaveLength(7);
+    select('[data-plan-landmarks] [data-site="arbeitszimmer"]').click();
+    select('[data-plan-next]').click();
+    expect(select('[data-plan-title]').textContent).toBe('Im dritten Stock');
+    select('[data-plan-back]').click();
+    expect(document.activeElement.dataset.site).toBe('zelle');
+    select('[data-plan-fog]').click();
+    expect(select('[data-section="furt"]')).toBeNull();
+    expect(select('img').getAttribute('src')).toBe('/karte/ittalya/tschukotka/lage?review=token');
+});
 
 it('opens Berbow once, follows its harbour to the tavern cellar and keeps labels off', () => {
     expect(places.filter(place => place.name === 'Berbow')).toHaveLength(1);

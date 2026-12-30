@@ -56,7 +56,7 @@ test('each detail catalogue covers every zoom through 12 and references private 
             $this->assertSame([1024, 1024, IMAGETYPE_WEBP], array_slice(getimagesize($path), 0, 3), $path);
         }
     }
-})->with(['ittalya', 'suizza', 'doyzland', 'beljeq', 'fraace', 'britana', 'alanta', 'sveedi', 'thul-izela', 'new-york', 'new-jersey', 'sylvaania', 'district-of-columbia', 'maryland', 'floydaa', 'virginia', 'tennessee', 'north-carolina', 'south-carolina', 'georgia', 'texx', 'arkansas', 'new-mexico', 'oklahoma', 'arizona', 'nevada', 'calfoonien', 'oregon', 'washington', 'britisch-kolumbien', 'yukon', 'alaska', 'nordmeer', 'pazifa', 'midaa', 'randmeere']);
+})->with(['ittalya', 'suizza', 'doyzland', 'beljeq', 'fraace', 'britana', 'alanta', 'sveedi', 'thul-izela', 'new-york', 'new-jersey', 'sylvaania', 'district-of-columbia', 'maryland', 'floydaa', 'virginia', 'tennessee', 'north-carolina', 'south-carolina', 'georgia', 'texx', 'arkansas', 'new-mexico', 'oklahoma', 'arizona', 'nevada', 'calfoonien', 'oregon', 'washington', 'britisch-kolumbien', 'yukon', 'alaska', 'tschukotka', 'nordmeer', 'pazifa', 'midaa', 'randmeere']);
 
 test('low zoom tiles reuse the rendered PNG only after authorization and for matching source, coordinates and fog', function (): void {
     $owner = $this->unlockedMapMember(['doyzland']);
@@ -245,6 +245,12 @@ test('all six detail levels return the right 256 pixel crop under the fog', func
         [12, 647, 1401, 51, 168], [12, 550, 1338, 242, 209], [12, 510, 1194, 245, 79],
         [12, 617, 1396, 200, 79], [12, 509, 1196, 77, 92], [12, 605, 1214, 242, 110],
     ]],
+    'Tschukotka von der Beringstraße bis Tscherskij' => ['tschukotka', [
+        [7, 2, 32, 37, 109], [8, 4, 64, 75, 219], [9, 8, 129, 151, 183],
+        [10, 17, 259, 47, 111], [11, 34, 518, 95, 222], [12, 68, 1037, 190, 189],
+        [12, 3883, 957, 145, 18], [12, 68, 1037, 189, 208], [12, 115, 1036, 158, 212],
+        [12, 68, 1037, 199, 224], [12, 3993, 1019, 153, 155],
+    ]],
     'Alaska von der Missionsstation bis Berbow' => ['alaska', [
         [7, 12, 31, 90, 243], [8, 24, 63, 180, 231], [9, 49, 127, 105, 206],
         [10, 98, 255, 211, 156], [11, 197, 511, 167, 57], [12, 395, 1022, 78, 115],
@@ -409,6 +415,7 @@ test('overview tiles keep the Z7 relief and ice cover at every zoom', function (
     }
 })->with([
     'Thul’Izela' => ['thul-izela', [[14763, 8370], [14800, 8484], [14907, 8559], [14622, 8676]]],
+    'Tschukotka' => ['tschukotka', [[273, 8102], [32312, 7890], [31584, 8079], [32130, 7841], [32039, 8527]]],
     'Alaska' => ['alaska', [[3162, 8179], [2093, 8739], [2730, 7841], [2275, 7333], [3003, 8943]]],
     'Yukon' => ['yukon', [[4013, 8823], [3884, 8982], [3654, 7947], [4090, 9383]]],
     'Britisch-Kolumbien' => ['britisch-kolumbien', [[5015, 10490], [5382, 10856], [4847, 9715], [5077, 10758]]],

@@ -34,6 +34,7 @@ Unter `/belohnungen` öffnet der Grundzugang für **100 Baxx** die Karte unter `
 | [Britisch-Kolumbien](maddraxiversum-britisch-kolumbien.md) | 20 Baxx | 3 | `britisch-kolumbien` |
 | [Yukon-Territorium](maddraxiversum-yukon.md) | 20 Baxx | 16 | `yukon` |
 | [Alaska](maddraxiversum-alaska.md) | 20 Baxx | 7 | `alaska` |
+| [Tschukotka](maddraxiversum-tschukotka.md) | 20 Baxx | 2 | `tschukotka` |
 
 Die [Ortssuche](maddraxiversum-orte.md#ortssuche) ist unabhängig von den Ländern für **50 Baxx** erhältlich und trägt die Kennung `ortssuche`. Auch sie setzt den Grundzugang voraus. Ehrenmitglieder und Admins schalten sie wie alle anderen frei.
 

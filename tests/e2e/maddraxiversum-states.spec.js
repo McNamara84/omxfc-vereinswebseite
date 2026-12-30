@@ -1001,3 +1001,38 @@ test('Alaska opens Berbow and the historical tavern without buying the Expeditio
     await expect(dialog.getByLabel('Beschriftungen')).not.toBeChecked();
     await expect(dialog.locator('[data-plan-title]')).toHaveText('Das Ende der Fahrt');
 });
+
+test('Tschukotka opens the ruined port and the arena across the date line without a cycle purchase', async ({ page }) => {
+    test.setTimeout(210_000);
+    await page.setViewportSize({ width: 1440, height: 980 });
+    await login(page, fixture('district-admin').email);
+    await visitFogMap(page, 66.66667, 171, 10);
+    const map = page.locator('#map');
+    await map.getByRole('button', { name: /Tschukotka .*20 Baxx freischalten/ }).click();
+    const purchase = page.waitForResponse('**/laender/tschukotka/freischalten');
+    await page.locator('[data-country-confirm]').click();
+    expect((await purchase).status()).toBe(201);
+    await expect.poll(() => map.evaluate(element =>
+        JSON.parse(element.dataset.places).filter(place => place.planAtlas === 'tschukotka' && place.visibleWithFog).length
+    ), { timeout: 30_000 }).toBe(2);
+    await ready(page, '[data-maddraxiversum-map]');
+    for (const [lat, lon, tile, place, action, year, site, title] of [
+        [68.75, 161.329167, '3883/957', 'Tscherskij · Ruinenort', 'Zum Hafen von 2521', '2521', 'wiese', 'Die Ballonwiese'],
+        [66.02735, -173.9582, '68/1037', 'Platz der metallenen Skelette · Früherer Ort', 'Zum Lagerplan von 2518', '2518', 'flugzeug', 'Golkhans Plattform'],
+    ]) {
+        await visitFogMap(page, lat, lon);
+        await expectDetailTiles(page, tile, 12, 60_000);
+        await map.getByRole('button', { name: place, exact: true }).press('Enter');
+        await page.getByRole('button', { name: action }).click();
+        const dialog = page.getByRole('dialog', { name: 'Schauplätze in Tschukotka' });
+        await expect(dialog.locator('[data-plan-groups]')).not.toContainText('Expedition');
+        await expect(dialog.locator('[data-plan-groups]')).not.toContainText('Nachbargebiete');
+        await dialog.locator('[data-plan-next]').press('Enter');
+        await expect(dialog.locator('[data-plan-year]')).toHaveText(year);
+        await expect(dialog.locator('.city-plan-map img')).toHaveJSProperty('naturalWidth', 1152);
+        const list = dialog.locator('[data-plan-landmarks]');
+        await expect(list.getByRole('button')).toHaveCount(9);
+        await list.locator('[data-site="' + site + '"]').press('Space');
+        await expect(dialog.locator('[data-plan-title]')).toHaveText(title);
+    }
+});

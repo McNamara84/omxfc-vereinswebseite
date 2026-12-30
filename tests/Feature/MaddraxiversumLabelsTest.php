@@ -25,14 +25,14 @@ test('each mapped place has one marker and safe label positions at every detail 
     $fog = new MaddraxiversumFog(array_keys(MaddraxiversumAccess::COUNTRIES));
     $service = new MaddraxiversumPlaces($fog);
     $places = collect($service->catalog(true));
-    expect($places)->toHaveCount(457)
-        ->and($places->where('visibleWithFog', true))->toHaveCount(419)
-        ->and($places->unique('name'))->toHaveCount(457)
+    expect($places)->toHaveCount(459)
+        ->and($places->where('visibleWithFog', true))->toHaveCount(421)
+        ->and($places->unique('name'))->toHaveCount(459)
         ->and($places->countBy('type')->all())->toMatchArray([
-            'city' => 182, 'ruin' => 84, 'history' => 60, 'site' => 64, 'water' => 3, 'cave' => 1, 'bunker' => 36, 'tech' => 1,
+            'city' => 182, 'ruin' => 85, 'history' => 61, 'site' => 64, 'water' => 3, 'cave' => 1, 'bunker' => 36, 'tech' => 1,
             'hydrit' => 15, 'abandoned' => 3, 'station' => 8,
         ])
-        ->and($places->countBy('minZoom')->all())->toMatchArray([6 => 13, 7 => 93, 8 => 87, 9 => 67, 10 => 89, 11 => 37, 12 => 71])
+        ->and($places->countBy('minZoom')->all())->toMatchArray([6 => 13, 7 => 94, 8 => 88, 9 => 67, 10 => 89, 11 => 37, 12 => 71])
         ->and($places->firstWhere('name', 'Neu-Drytor'))->toMatchArray(['type' => 'hydrit', 'lat' => 25.04375, 'lon' => -45.71458])
         ->and($places->firstWhere('name', 'En’jak'))->toMatchArray(['type' => 'station', 'minZoom' => 9])
         ->and($places->firstWhere('name', 'Amerdaam'))->toMatchArray(['type' => 'water'])
@@ -152,7 +152,8 @@ test('the world label catalogue follows the approved zoom ranges and Meeraka sel
             ->and(in_array('Doyzland', $names, true))->toBe($zoom >= 4)
             ->and(in_array('Britana', $names, true))->toBe($zoom >= 5);
         $regions = array_column(array_filter($labels, static fn (array $label) => $label['kind'] === 'region'), 'name');
-        expect($regions)->toHaveCount([5 => 2, 6 => 40][$zoom] ?? 0);
+        expect($regions)->toHaveCount([5 => 3, 6 => 41][$zoom] ?? 0)
+            ->and(in_array('Tschukotka', $regions, true))->toBe($zoom >= 5);
         if ($zoom === 6) {
             expect($regions)->toContain('Calfoonien', 'Floydaa', 'Kentky', 'Looisa', 'Maiin', 'Sylvaania', 'Texx', 'Utaa', 'Wooming', 'Alaska', 'British Columbia', 'Yukon-Territorium')
                 ->not->toContain('Missouri', 'Michigan', 'New York');
@@ -204,10 +205,10 @@ test('labels with fog must fit completely including their margins', function ():
         ->not->toHaveKey('compact')
         ->and($mountains)->not->toHaveKey('Blue Mountain Peak');
     $regionalNames = [
-        5 => ['Yukon-Territorium', 'Alaska'],
-        6 => ['Texx', 'Calfoonien', 'Oregon', 'Washington', 'British Columbia', 'Yukon-Territorium', 'Alaska'],
-        7 => ['Sylvaania', 'New Jersey', 'Maryland', 'Floydaa', 'Virginia', 'Tennessee', 'North Carolina', 'South Carolina', 'Georgia', 'Texx', 'Arkansas', 'New Mexico', 'Oklahoma', 'Arizona', 'Nevada', 'Calfoonien', 'Oregon', 'Washington', 'British Columbia', 'Yukon-Territorium', 'Alaska'],
-        8 => ['Sylvaania', 'New Jersey', 'Maryland', 'Floydaa', 'Virginia', 'Tennessee', 'North Carolina', 'South Carolina', 'Georgia', 'Texx', 'Arkansas', 'New Mexico', 'Oklahoma', 'Arizona', 'Nevada', 'Calfoonien', 'Oregon', 'Washington', 'British Columbia', 'Yukon-Territorium', 'Alaska'],
+        5 => ['Yukon-Territorium', 'Alaska', 'Tschukotka'],
+        6 => ['Texx', 'Calfoonien', 'Oregon', 'Washington', 'British Columbia', 'Yukon-Territorium', 'Alaska', 'Tschukotka'],
+        7 => ['Sylvaania', 'New Jersey', 'Maryland', 'Floydaa', 'Virginia', 'Tennessee', 'North Carolina', 'South Carolina', 'Georgia', 'Texx', 'Arkansas', 'New Mexico', 'Oklahoma', 'Arizona', 'Nevada', 'Calfoonien', 'Oregon', 'Washington', 'British Columbia', 'Yukon-Territorium', 'Alaska', 'Tschukotka'],
+        8 => ['Sylvaania', 'New Jersey', 'Maryland', 'Floydaa', 'Virginia', 'Tennessee', 'North Carolina', 'South Carolina', 'Georgia', 'Texx', 'Arkansas', 'New Mexico', 'Oklahoma', 'Arizona', 'Nevada', 'Calfoonien', 'Oregon', 'Washington', 'British Columbia', 'Yukon-Territorium', 'Alaska', 'Tschukotka'],
         9 => ['New Jersey', 'Maryland', 'Floydaa', 'Virginia', 'Tennessee', 'North Carolina', 'South Carolina', 'Georgia', 'Texx', 'Arkansas', 'New Mexico'],
     ];
     foreach ($levels as $zoom => $labels) {

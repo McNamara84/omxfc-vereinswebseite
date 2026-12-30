@@ -192,7 +192,7 @@ test('MX 64 to 72 connect across the mission, the forest, the harbour and the co
         }
     }
     expect(array_last($stages[3]['path']))->toBe([66.099034, -169.663754])
-        ->and($legs->sole('book', 72)['path'][0])->toBe(array_last($stages[3]['path']));
+        ->and($legs->where('book', 72)->firstOrFail()['path'][0])->toBe(array_last($stages[3]['path']));
 
     $url = route('maddraxiversum.journeys', 'ittalya');
     $this->actingAs($this->unlockedMapMember([], [3]))->getJson($url)
