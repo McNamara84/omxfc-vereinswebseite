@@ -2,7 +2,9 @@
 
 namespace App\Models;
 
+use App\Enums\ImageVariant;
 use App\Enums\Role;
+use App\Services\Images\UploadImageVariants;
 use App\Services\Memberships\MembershipContext;
 use App\Services\RpgCheckLifecycle;
 use App\Services\RpgCombat\CombatLifecycle;
@@ -87,6 +89,16 @@ class Team extends JetstreamTeam
     public function hasUserWithRole(User $user, string $role): bool
     {
         return app(MembershipContext::class)->hasRawRole($user, $this, $role);
+    }
+
+    /** Logo in Anzeigegröße, oder das Original, solange die Fassung fehlt. */
+    public function logoUrl(): ?string
+    {
+        if (blank($this->logo_path)) {
+            return null;
+        }
+
+        return asset('storage/'.app(UploadImageVariants::class)->resolve('public', $this->logo_path, ImageVariant::Medium));
     }
 
     /**

@@ -4,13 +4,14 @@ namespace App\Http\Controllers;
 
 use App\Actions\Fanfiction\PublishFanfiction;
 use App\Enums\FanfictionStatus;
+use App\Enums\UploadImageType;
 use App\Http\Controllers\Concerns\MembersTeamAware;
 use App\Models\Fanfiction;
 use App\Services\FanfictionService;
+use App\Services\Images\UploadImageVariants;
 use App\Services\UserRoleService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\Cache;
-use Illuminate\Support\Facades\Storage;
 use Illuminate\View\View;
 
 class FanfictionAdminController extends Controller
@@ -20,6 +21,7 @@ class FanfictionAdminController extends Controller
     public function __construct(
         private readonly UserRoleService $userRoleService,
         private readonly FanfictionService $fanfictionService,
+        private readonly UploadImageVariants $uploadImageVariants,
     ) {}
 
     protected function getUserRoleService(): UserRoleService
@@ -49,7 +51,7 @@ class FanfictionAdminController extends Controller
     {
         // Delete photos from storage
         foreach ($fanfiction->photos ?? [] as $path) {
-            Storage::disk('public')->delete($path);
+            $this->uploadImageVariants->delete('public', $path, UploadImageType::Fanfiction);
         }
 
         $wasPublished = $fanfiction->status === FanfictionStatus::Published;

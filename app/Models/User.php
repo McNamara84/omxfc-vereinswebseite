@@ -2,9 +2,12 @@
 
 namespace App\Models;
 
+use App\Enums\ImageVariant;
 use App\Enums\Role;
+use App\Enums\UploadImageType;
 use App\Jobs\GeocodeUser;
 use App\Services\Baxx\BaxxBookingWriter;
+use App\Services\Images\UploadImageVariants;
 use App\Services\Memberships\MembershipContext;
 use App\Services\RewardService;
 use App\Services\RpgCheckLifecycle;
@@ -18,6 +21,7 @@ use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Support\Facades\Schema;
+use Illuminate\Support\Facades\Storage;
 use Laravel\Fortify\TwoFactorAuthenticatable;
 use Laravel\Jetstream\HasProfilePhoto;
 use Laravel\Jetstream\HasTeams;
@@ -53,7 +57,9 @@ class User extends Authenticatable
     /** @use HasFactory<UserFactory> */
     use HasFactory;
 
-    use HasProfilePhoto;
+    use HasProfilePhoto {
+        deleteProfilePhoto as private deleteOriginalProfilePhoto;
+    }
     use HasTeams;
     use Notifiable;
     use TwoFactorAuthenticatable;
@@ -548,6 +554,30 @@ class User extends Authenticatable
         }
 
         return null;
+    }
+
+    /** Foto in der angegebenen Fassung, ohne Foto das Bild mit den Initialen. */
+    public function profilePhotoVariantUrl(ImageVariant $variant): string
+    {
+        if (blank($this->profile_photo_path)) {
+            return $this->profile_photo_url;
+        }
+
+        $disk = $this->profilePhotoStorageDisk();
+
+        return Storage::disk($disk)->url(
+            app(UploadImageVariants::class)->resolve($disk, $this->profile_photo_path, $variant),
+        );
+    }
+
+    public function deleteProfilePhoto(): void
+    {
+        $path = $this->profile_photo_path;
+        $this->deleteOriginalProfilePhoto();
+
+        if (filled($path) && $this->profile_photo_path === null) {
+            app(UploadImageVariants::class)->delete($this->profilePhotoStorageDisk(), $path, UploadImageType::ProfilePhoto);
+        }
     }
 
     public function profilePhotoStorageDisk(): string

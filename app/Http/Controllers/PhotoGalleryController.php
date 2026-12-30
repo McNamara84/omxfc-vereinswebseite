@@ -8,6 +8,10 @@ use Illuminate\Support\Facades\Log;
 
 class PhotoGalleryController extends Controller
 {
+    private const int THUMBNAIL_SIZE = 256;
+
+    private const int LARGE_SIZE = 1024;
+
     public function __construct(
         private readonly NextcloudGalleryService $galleryService,
     ) {}
@@ -26,6 +30,8 @@ class PhotoGalleryController extends Controller
 
     /**
      * Lädt Fotos für ein bestimmtes Jahr
+     *
+     * @return list<array{thumbnail: string, large: string, original: ?string}>
      */
     private function getPhotosForYear(string $year, ?string $baseUrl = null): array
     {
@@ -41,18 +47,25 @@ class PhotoGalleryController extends Controller
             return $this->getFallbackPhotos($year);
         }
 
-        return $photoUrls;
+        return array_map(fn (string $url): array => [
+            'thumbnail' => $this->galleryService->previewUrl($url, self::THUMBNAIL_SIZE) ?? $url,
+            'large' => $this->galleryService->previewUrl($url, self::LARGE_SIZE) ?? $url,
+            'original' => $url,
+        ], array_values($photoUrls));
     }
 
     /**
      * Gibt Fallback-Fotos zurück, falls keine Nextcloud-Fotos gefunden wurden
+     *
+     * @return list<array{thumbnail: string, large: string, original: null}>
      */
-    private function getFallbackPhotos($year)
+    private function getFallbackPhotos(string $year): array
     {
-        return [
-            $this->placeholderDataUrl($year, 1),
-            $this->placeholderDataUrl($year, 2),
-        ];
+        return array_map(function (int $index) use ($year): array {
+            $placeholder = $this->placeholderDataUrl($year, $index);
+
+            return ['thumbnail' => $placeholder, 'large' => $placeholder, 'original' => null];
+        }, [1, 2]);
     }
 
     private function placeholderDataUrl(string $year, int $index): string

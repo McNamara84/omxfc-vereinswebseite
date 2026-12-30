@@ -42,10 +42,10 @@ test('index loads photos for years', function (): void {
     $response->assertViewHas('activeYear', '2026');
     $response->assertViewHas('years', ['2026', '2025', '2024', '2023']);
     $photos = $response->viewData('photos');
-    expect($photos['2026'])->sequence(fn ($e) => $e->toEqual('https://cloud.maddrax-fanclub.de/public.php/dav/files/fotos2026Token/Foto1.jpg'), fn ($e) => $e->toEqual('https://cloud.maddrax-fanclub.de/public.php/dav/files/fotos2026Token/Foto2.jpg'), fn ($e) => $e->toEqual('https://cloud.maddrax-fanclub.de/public.php/dav/files/fotos2026Token/Foto10.jpg'))
-        ->and($photos['2025'][0])->toEqual('https://cloud.maddrax-fanclub.de/public.php/dav/files/jnGa6sEecKa3fiX/Foto1.jpg')
-        ->and($photos['2024'][0])->toEqual('https://cloud.maddrax-fanclub.de/public.php/dav/files/tztWY5ML5XMRWPw/Foto1.jpg')
-        ->and($photos['2023'][0])->toEqual('https://cloud.maddrax-fanclub.de/public.php/dav/files/jjpfnJbgStE8LcQ/Foto1.jpg');
+    expect($photos['2026'])->sequence(fn ($e) => $e->original->toEqual('https://cloud.maddrax-fanclub.de/public.php/dav/files/fotos2026Token/Foto1.jpg'), fn ($e) => $e->original->toEqual('https://cloud.maddrax-fanclub.de/public.php/dav/files/fotos2026Token/Foto2.jpg'), fn ($e) => $e->original->toEqual('https://cloud.maddrax-fanclub.de/public.php/dav/files/fotos2026Token/Foto10.jpg'))
+        ->and($photos['2025'][0]['original'])->toEqual('https://cloud.maddrax-fanclub.de/public.php/dav/files/jnGa6sEecKa3fiX/Foto1.jpg')
+        ->and($photos['2024'][0]['original'])->toEqual('https://cloud.maddrax-fanclub.de/public.php/dav/files/tztWY5ML5XMRWPw/Foto1.jpg')
+        ->and($photos['2023'][0]['original'])->toEqual('https://cloud.maddrax-fanclub.de/public.php/dav/files/jjpfnJbgStE8LcQ/Foto1.jpg');
 });
 
 test('index uses fallback when no photos found', function (): void {
@@ -54,11 +54,13 @@ test('index uses fallback when no photos found', function (): void {
     $response = $this->get('/fotogalerie');
     $response->assertOk();
     $photos = $response->viewData('photos');
-    expect($photos['2026'][0])->toStartWith('data:image/svg+xml;charset=UTF-8,')
-        ->and($photos['2025'][0])->toStartWith('data:image/svg+xml;charset=UTF-8,')
-        ->and($photos['2024'][0])->toStartWith('data:image/svg+xml;charset=UTF-8,')
-        ->and($photos['2023'][0])->toStartWith('data:image/svg+xml;charset=UTF-8,')
-        ->and(rawurldecode(explode(',', $photos['2026'][0], 2)[1]))->toContain('2026');
+    expect($photos['2026'][0]['large'])->toStartWith('data:image/svg+xml;charset=UTF-8,')
+        ->and($photos['2025'][0]['large'])->toStartWith('data:image/svg+xml;charset=UTF-8,')
+        ->and($photos['2024'][0]['large'])->toStartWith('data:image/svg+xml;charset=UTF-8,')
+        ->and($photos['2023'][0]['large'])->toStartWith('data:image/svg+xml;charset=UTF-8,')
+        ->and(rawurldecode(explode(',', $photos['2026'][0]['large'], 2)[1]))->toContain('2026')
+        ->and($photos['2026'][0]['thumbnail'])->toBe($photos['2026'][0]['large'])
+        ->and($photos['2026'][0]['original'])->toBeNull();
 });
 
 test('index filters years without configured links', function (): void {

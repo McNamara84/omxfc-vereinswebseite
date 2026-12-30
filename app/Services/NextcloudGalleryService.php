@@ -73,6 +73,28 @@ XML;
         return $this->photoUrls($galleryLink)[$index - 1] ?? null;
     }
 
+    /**
+     * Verkleinertes Vorschaubild, das Nextcloud für öffentliche Freigaben bereitstellt.
+     *
+     * Größen über 1024 Pixel liefert die Instanz fast in Originalgröße aus.
+     */
+    public function previewUrl(string $photoUrl, int $size): ?string
+    {
+        if (preg_match('#^(https?://[^/]+)/public\.php/dav/files/([^/?]+)/([^?]+)$#', $photoUrl, $matches) !== 1) {
+            return null;
+        }
+
+        [, $origin, $token, $path] = $matches;
+        $query = http_build_query([
+            'file' => '/'.rawurldecode($path),
+            'x' => $size,
+            'y' => $size,
+            'a' => 'true',
+        ], encoding_type: PHP_QUERY_RFC3986);
+
+        return "{$origin}/index.php/apps/files_sharing/publicpreview/{$token}?{$query}";
+    }
+
     public function normalizeAllowedImageContentType(string $contentType): ?string
     {
         $normalizedContentType = $this->normalizeContentType($contentType);

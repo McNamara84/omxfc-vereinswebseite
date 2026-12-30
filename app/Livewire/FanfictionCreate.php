@@ -4,13 +4,12 @@ namespace App\Livewire;
 
 use App\Actions\Fanfiction\PublishFanfiction;
 use App\Enums\FanfictionStatus;
+use App\Livewire\Concerns\StoresFanfictionPhotos;
 use App\Models\Fanfiction;
 use App\Models\Team;
 use App\Models\User;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Storage;
-use Illuminate\Support\Str;
 use Livewire\Attributes\Computed;
 use Livewire\Attributes\Locked;
 use Livewire\Attributes\Validate;
@@ -19,6 +18,7 @@ use Livewire\WithFileUploads;
 
 class FanfictionCreate extends Component
 {
+    use StoresFanfictionPhotos;
     use WithFileUploads;
 
     public const ALLOWED_PHOTO_EXTENSIONS = ['jpg', 'jpeg', 'png', 'webp'];
@@ -132,7 +132,7 @@ class FanfictionCreate extends Component
         ]);
 
         $membersTeam = Team::membersTeam();
-        $photoPaths = $this->uploadPhotos();
+        $photoPaths = $this->storeFanfictionPhotos($this->photos, 'photos');
 
         DB::transaction(function () use ($membersTeam, $photoPaths): void {
             $fanfiction = Fanfiction::create([
@@ -154,35 +154,6 @@ class FanfictionCreate extends Component
 
         session()->flash('success', 'Fanfiction erfolgreich erstellt.');
         $this->redirect(route('admin.fanfiction.index'), navigate: true);
-    }
-
-    private function uploadPhotos(): array
-    {
-        $photoPaths = [];
-
-        foreach ($this->photos as $photo) {
-            if (! $photo) {
-                continue;
-            }
-
-            try {
-                $extension = strtolower($photo->getClientOriginalExtension());
-                $name = Str::slug(pathinfo($photo->getClientOriginalName(), PATHINFO_FILENAME));
-                if ($name === '') {
-                    $name = 'photo';
-                }
-                $filename = $name.'-'.Str::uuid().'.'.$extension;
-                $photoPaths[] = $photo->storeAs(self::PHOTO_STORAGE_PATH, $filename, 'public');
-            } catch (\Throwable $e) {
-                foreach ($photoPaths as $path) {
-                    Storage::disk('public')->delete($path);
-                }
-
-                throw $e;
-            }
-        }
-
-        return $photoPaths;
     }
 
     public function placeholder()

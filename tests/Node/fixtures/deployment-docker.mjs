@@ -181,4 +181,5 @@ function artisan(joined) {
     if (joined.includes('config:cache')) fail('cache');
     if (joined.includes('kompendium:rebuild-index')) fail('index');
     if (joined.includes('app:verify-schedule')) fail('schedule');
+    if (joined.includes('images:create-variants')) fail('image-variants');
 }

@@ -7,11 +7,13 @@ namespace Tests\Feature;
 use App\Actions\Fanfiction\PublishFanfiction;
 use App\Enums\FanfictionStatus;
 use App\Enums\Role;
+use App\Enums\UploadImageType;
 use App\Livewire\FanfictionCreate;
 use App\Livewire\FanfictionEdit;
 use App\Models\Fanfiction;
 use App\Models\Team;
 use App\Models\User;
+use App\Services\Images\UploadImageVariants;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
 use Livewire\Livewire;
@@ -194,4 +196,71 @@ test('deleting published fanfiction removes reward', function (): void {
     $this->actingAs($this->vorstand)->delete(route('admin.fanfiction.destroy', $fanfiction));
     $this->assertSoftDeleted('fanfictions', ['id' => $fanfiction->id]);
     $this->assertDatabaseMissing('rewards', ['id' => $rewardId]);
+});
+
+test('fanfiction photos get small and large variants', function (): void {
+    Storage::fake('public');
+    $this->actingAs($this->vorstand);
+    Livewire::test(FanfictionCreate::class)->set($this->fanfictionForm(['photos' => [UploadedFile::fake()->image('erstes.jpg', 1500, 1000)]]))
+        ->call('save')->assertHasNoErrors();
+    $fanfiction = Fanfiction::query()->where('title', 'Bildergeschichte')->sole();
+    [$first] = $fanfiction->photos;
+    expect(Storage::disk('public')->allFiles())->toEqualCanonicalizing($this->filesOfPhoto($first));
+    Livewire::test(FanfictionEdit::class, ['fanfiction' => $fanfiction])
+        ->set('newPhotos', [UploadedFile::fake()->image('zweites.png', 1500, 1000)])
+        ->call('save')->assertHasNoErrors();
+    [$kept, $second] = $fanfiction->refresh()->photos;
+    expect($kept)->toBe($first)
+        ->and(Storage::disk('public')->allFiles())->toEqualCanonicalizing([...$this->filesOfPhoto($first), ...$this->filesOfPhoto($second)]);
+});
+
+test('unreadable photo is rejected and earlier uploads are removed', function (): void {
+    Storage::fake('public');
+    $this->actingAs($this->vorstand);
+    $form = Livewire::test(FanfictionCreate::class)
+        ->set($this->fanfictionForm(['photos' => [UploadedFile::fake()->image('gut.jpg', 800, 600), $this->brokenPhoto()]]))
+        ->call('save')
+        ->assertHasErrors('photos');
+    expect(substr_count($form->html(), '„defekt.jpg“: Das Bild konnte nicht verarbeitet werden.'))->toBe(1);
+    $this->assertDatabaseMissing('fanfictions', ['title' => 'Bildergeschichte']);
+    expect(Storage::disk('public')->allFiles('fanfiction'))->toBe([]);
+});
+
+test('rejected upload keeps photos marked for removal', function (): void {
+    Storage::fake('public');
+    $path = UploadedFile::fake()->image('alt.jpg', 400, 300)->store('fanfiction', 'public');
+    $fanfiction = Fanfiction::factory()->create(['team_id' => $this->memberTeam->id, 'created_by' => $this->vorstand->id, 'photos' => [$path]]);
+    $this->actingAs($this->vorstand);
+    $form = Livewire::test(FanfictionEdit::class, ['fanfiction' => $fanfiction])
+        ->call('togglePhotoRemoval', $path)
+        ->set('newPhotos', [$this->brokenPhoto()])
+        ->call('save')
+        ->assertHasErrors('newPhotos');
+    expect(substr_count($form->html(), '„defekt.jpg“: Das Bild konnte nicht verarbeitet werden.'))->toBe(1)
+        ->and($fanfiction->refresh()->photos)->toBe([$path])
+        ->and(Storage::disk('public')->allFiles('fanfiction'))->toBe([$path]);
+});
+
+test('removing a photo or deleting the fanfiction removes every variant', function (): void {
+    Storage::fake('public');
+    $this->actingAs($this->vorstand);
+    Livewire::test(FanfictionCreate::class)
+        ->set($this->fanfictionForm(['photos' => [UploadedFile::fake()->image('erstes.jpg', 800, 600), UploadedFile::fake()->image('zweites.jpg', 800, 600)]]))
+        ->call('save')->assertHasNoErrors();
+    $fanfiction = Fanfiction::query()->where('title', 'Bildergeschichte')->sole();
+    [$first, $second] = $fanfiction->photos;
+    expect(Storage::disk('public')->allFiles('fanfiction'))->toHaveCount(6);
+    Livewire::test(FanfictionEdit::class, ['fanfiction' => $fanfiction])->call('togglePhotoRemoval', $first)->call('save')->assertHasNoErrors();
+    expect(Storage::disk('public')->allFiles('fanfiction'))->toEqualCanonicalizing($this->filesOfPhoto($second));
+    $this->delete(route('admin.fanfiction.destroy', $fanfiction))->assertRedirect(route('admin.fanfiction.index'));
+    expect(Storage::disk('public')->allFiles('fanfiction'))->toBe([]);
+});
+
+test('edit form shows existing photos in the small variant', function (): void {
+    Storage::fake('public');
+    $path = UploadedFile::fake()->image('bild.jpg', 800, 600)->storeAs('fanfiction', 'bild.jpg', 'public');
+    app(UploadImageVariants::class)->create('public', $path, UploadImageType::Fanfiction);
+    $fanfiction = Fanfiction::factory()->create(['team_id' => $this->memberTeam->id, 'created_by' => $this->vorstand->id, 'photos' => [$path]]);
+    $this->actingAs($this->vorstand);
+    Livewire::test(FanfictionEdit::class, ['fanfiction' => $fanfiction])->assertSeeHtml('src="/storage/fanfiction/bild-small.webp"');
 });

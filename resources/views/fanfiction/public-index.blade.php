@@ -9,7 +9,7 @@
                 <article class="mx-teaser"
                     x-data="{ expanded: localStorage.getItem('fanfiction_{{ $fanfiction->id }}_expanded') === 'true' }">
                     @if ($fanfiction->photos && count($fanfiction->photos) > 0)
-                        <img src="{{ Storage::url($fanfiction->photos[0]) }}" alt="{{ $fanfiction->title }}" loading="lazy">
+                        <img src="{{ App\Models\Fanfiction::photoUrl($fanfiction->photos[0], App\Enums\ImageVariant::Small) }}" alt="{{ $fanfiction->title }}" loading="lazy">
                     @endif
                     <div class="grow">
                         <span class="mx-label">

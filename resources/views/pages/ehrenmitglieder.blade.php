@@ -2,7 +2,9 @@
     $ehrenmitglieder = collect([
         [
             'name' => 'Michael Edelbrock',
-            'image' => asset('images/ehrenmitglieder/michael-edelbrock.jpg'),
+            'image' => asset('images/ehrenmitglieder/michael-edelbrock.webp'),
+            'width' => 800,
+            'height' => 1067,
             'url' => 'https://de.maddraxikon.com/index.php?title=Michael_Edelbrock',
             'cta' => 'Mehr über Michael erfahren',
             'paragraphs' => [
@@ -13,7 +15,9 @@
         ],
         [
             'name' => 'Lucy Guth',
-            'image' => asset('images/ehrenmitglieder/lucy-guth.jpg'),
+            'image' => asset('images/ehrenmitglieder/lucy-guth.webp'),
+            'width' => 800,
+            'height' => 1202,
             'url' => 'https://de.maddraxikon.com/index.php?title=Lucy_Guth',
             'cta' => 'Mehr über Lucy erfahren',
             'paragraphs' => [
@@ -23,7 +27,9 @@
         ],
         [
             'name' => 'Ian Rolf Hill',
-            'image' => asset('images/ehrenmitglieder/ian-rolf-hill.jpg'),
+            'image' => asset('images/ehrenmitglieder/ian-rolf-hill.webp'),
+            'width' => 400,
+            'height' => 400,
             'url' => 'https://de.maddraxikon.com/index.php?title=Ian_Rolf_Hill',
             'cta' => 'Mehr über Ian Rolf erfahren',
             'paragraphs' => [
@@ -33,7 +39,9 @@
         ],
         [
             'name' => 'Oliver Müller',
-            'image' => asset('images/ehrenmitglieder/oliver-mueller.jpg'),
+            'image' => asset('images/ehrenmitglieder/oliver-mueller.webp'),
+            'width' => 450,
+            'height' => 300,
             'url' => 'https://de.maddraxikon.com/index.php?title=Oliver_Müller',
             'cta' => 'Mehr über Oliver erfahren',
             'paragraphs' => [
@@ -43,7 +51,9 @@
         ],
         [
             'name' => 'Michael Schönenbröcher',
-            'image' => asset('images/ehrenmitglieder/michael-schoenenbröcher.jpg'),
+            'image' => asset('images/ehrenmitglieder/michael-schoenenbroecher.webp'),
+            'width' => 800,
+            'height' => 1291,
             'url' => 'https://de.maddraxikon.com/index.php?title=Michael_Schönenbröcher',
             'cta' => 'Mehr über Mike erfahren',
             'paragraphs' => [
@@ -53,7 +63,9 @@
         ],
         [
             'name' => 'Jo Zybell',
-            'image' => asset('images/ehrenmitglieder/jo-zybell.jpg'),
+            'image' => asset('images/ehrenmitglieder/jo-zybell.webp'),
+            'width' => 177,
+            'height' => 236,
             'url' => 'https://de.maddraxikon.com/index.php?title=Jo_Zybell',
             'cta' => 'Mehr über Jo erfahren',
             'paragraphs' => [
@@ -83,8 +95,8 @@
                                 loading="lazy"
                                 src="{{ $mitglied['image'] }}"
                                 alt="{{ $mitglied['name'] }}"
-                                width="1200"
-                                height="1600"
+                                width="{{ $mitglied['width'] }}"
+                                height="{{ $mitglied['height'] }}"
                                 class="h-full w-full object-cover transition duration-300 group-hover:scale-[1.02]"
                             >
                         </div>
