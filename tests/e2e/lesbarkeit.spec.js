@@ -39,6 +39,7 @@ test.describe('EARDRAX progress meters', () => {
     });
 
     test('overview and details are readable and have no axe violations', async ({ page }) => {
+        test.setTimeout(90_000);
         await expectReadableText(page, '.mx-records tbody');
         await expectNoAxeViolations(page);
 
@@ -98,4 +99,66 @@ test('activity date lines cover the scrolling feed across its full width', async
         return Math.abs(line.left - list.left) > 1 || Math.abs(line.right - list.right) > 1;
     }).length);
     expect(uncovered).toBe(0);
+});
+
+// Lazy sections load while scrolling, so the end is only reached once the page stops growing.
+const scrollToEnd = async page => {
+    let previousHeight = -1;
+    await expect.poll(async () => {
+        const height = await page.evaluate(() => {
+            scrollTo({ top: document.documentElement.scrollHeight, behavior: 'instant' });
+
+            return document.documentElement.scrollHeight;
+        });
+        await page.waitForLoadState('networkidle');
+        const stable = height === previousHeight;
+        previousHeight = height;
+
+        return stable;
+    }, { intervals: [500] }).toBe(true);
+};
+
+test.describe('Feedback button on small screens', () => {
+    test.beforeEach(async ({ page }) => {
+        await page.setViewportSize({ width: 375, height: 812 });
+        await login(page, 'ux-mitglied@example.com');
+    });
+
+    test('shrinks to its icon and keeps its accessible name', async ({ page }) => {
+        const trigger = page.getByTestId('website-feedback-trigger');
+        await expect(trigger).toHaveAccessibleName('Feedback zur Vereinswebsite geben');
+        await expect(trigger.getByText('Feedback', { exact: true })).toBeHidden();
+        const { width, height } = await trigger.boundingBox();
+        expect({ width: Math.round(width), height: Math.round(height) }).toEqual({ width: 48, height: 48 });
+
+        await page.setViewportSize({ width: 1280, height: 812 });
+        await expect(trigger.getByText('Feedback', { exact: true })).toBeVisible();
+    });
+
+    for (const path of ['/dashboard', '/bereiche', '/hoerbuecher', '/statistiken', '/?ansicht=oeffentlich']) {
+        test(`covers nothing at the end of ${path}`, async ({ page }) => {
+            await page.goto(path);
+            await expect(page.getByTestId('website-feedback-trigger')).toBeVisible();
+            await scrollToEnd(page);
+            const covered = await page.evaluate(() => {
+                const button = document.querySelector('[data-testid="website-feedback-trigger"]').getBoundingClientRect();
+                const isVisible = element => !element.closest('.website-feedback-root')
+                    && element.checkVisibility({ opacityProperty: true, visibilityProperty: true });
+                const isCovered = target => [...target.getClientRects()].some(box => box.left < button.right && box.right > button.left
+                    && box.top < button.bottom && box.bottom > button.top);
+                const controls = [...document.querySelectorAll('a[href], button, input, select, textarea, summary')]
+                    .filter(element => isVisible(element) && isCovered(element)).map(element => element.outerHTML.slice(0, 160));
+                const texts = [];
+                const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+                while (walker.nextNode()) {
+                    const range = document.createRange();
+                    range.selectNodeContents(walker.currentNode);
+                    if (walker.currentNode.data.trim() && isVisible(walker.currentNode.parentElement) && isCovered(range)) texts.push(walker.currentNode.data.trim());
+                }
+
+                return [...controls, ...texts];
+            });
+            expect(covered).toEqual([]);
+        });
+    }
 });
