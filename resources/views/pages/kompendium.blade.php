@@ -103,7 +103,7 @@
             </div>
 
             <div class="space-y-6 xl:sticky xl:top-6">
-                <x-ui.panel title="Aktueller Stand" description="Der Schnellüberblick zu Zugang, Inhalt und Reward-Status.">
+                <x-ui.panel title="Aktueller Stand" description="Der Schnellüberblick zu Zugang, Inhalt und Freischaltungsstatus.">
                     <div class="grid gap-3 text-sm leading-relaxed text-base-content/76 sm:text-base">
                         <div class="rounded-xl border border-base-content/10 bg-base-100/72 px-4 py-3">
                             <p class="font-medium text-base-content">Indexierte Serien</p>
@@ -114,8 +114,8 @@
                             <p class="mt-1">{{ $showSearch ? 'Die Volltextsuche ist freigeschaltet.' : 'Die Volltextsuche ist aktuell noch gesperrt.' }}</p>
                         </div>
                         <div class="rounded-xl border border-base-content/10 bg-base-100/72 px-4 py-3">
-                            <p class="font-medium text-base-content">Reward-Status</p>
-                            <p class="mt-1">{{ ($kompendiumReward && $kompendiumReward->is_active) ? 'Das Kompendium-Reward kann aktuell verwendet werden.' : 'Das Kompendium-Reward ist derzeit nicht aktiv.' }}</p>
+                            <p class="font-medium text-base-content">Freischaltungsstatus</p>
+                            <p class="mt-1">{{ ($kompendiumReward && $kompendiumReward->is_active) ? 'Die Kompendium-Belohnung kann aktuell verwendet werden.' : 'Die Kompendium-Belohnung ist derzeit nicht aktiv.' }}</p>
                         </div>
                     </div>
                 </x-ui.panel>
@@ -125,7 +125,7 @@
         <x-mary-modal id="kompendium-access-help-modal" title="So funktioniert der Zugang" separator without-trap-focus>
             <div class="space-y-3 text-sm leading-relaxed text-base-content/80 sm:text-base">
                 <p>Das Kompendium ist ein Volltextwerkzeug für Mitglieder. Der Zugang wird bewusst separat gesteuert, damit nur freigeschaltete Konten suchen können.</p>
-                <p>Es gibt zwei Wege zur Freischaltung: über das Kompendium-Reward im Bereich Belohnungen einlösen oder über die Mitgliedschaft in der AG Maddraxikon.</p>
+                <p>Es gibt zwei Wege zur Freischaltung: über die Kompendium-Belohnung im Bereich Belohnungen oder über die Mitgliedschaft in der AG Maddraxikon.</p>
                 <p>Admins sehen zusätzlich den direkten Einstieg in die Verwaltungsoberfläche, wenn die Suche freigeschaltet ist.</p>
             </div>
 

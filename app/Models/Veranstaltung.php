@@ -11,6 +11,12 @@ use Illuminate\Support\Str;
 
 class Veranstaltung extends Model
 {
+    public const array STATUS_LABELS = [
+        'entwurf' => 'Entwurf',
+        'veroeffentlicht' => 'Veröffentlicht',
+        'archiviert' => 'Archiviert',
+    ];
+
     use HasFactory;
 
     #[\Override]

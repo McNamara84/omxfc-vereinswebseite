@@ -157,6 +157,11 @@ test('filter nach status funktioniert', function (): void {
     Livewire::actingAs($this->admin)->test(KompendiumAdminDashboard::class)->set('filterStatus', 'indexiert')->assertSee('NurIndexiert')->assertDontSee('NurHochgeladen');
 });
 
+test('die verwaltung beschriftet das datum der erstveröffentlichung mit umlauten', function (): void {
+    Livewire::actingAs($this->admin)->test(KompendiumAdminDashboard::class)
+        ->assertSee('Erstveröffentlicht am')->assertDontSeeText('Erstveroeffentlicht');
+});
+
 test('statistiken werden korrekt angezeigt', function (): void {
     KompendiumRoman::create(['dateiname' => '001 - Test.txt', 'dateipfad' => 'romane/maddrax/001 - Test.txt', 'serie' => 'maddrax', 'roman_nr' => 1, 'titel' => 'Test', 'hochgeladen_am' => now(), 'hochgeladen_von' => $this->admin->id, 'status' => 'indexiert']);
     Livewire::actingAs($this->admin)->test(KompendiumAdminDashboard::class)->assertSee('1')->assertSee('Indexiert');

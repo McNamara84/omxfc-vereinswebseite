@@ -36,7 +36,7 @@ test('it calculates next occurrence for monthly day of month', function (): void
     $next = $this->service->nextOccurrence($meeting);
     expect($next)->not->toBeNull()
         ->and($next->equalTo(Carbon::parse('2026-06-03 19:30')))->toBeTrue()
-        ->and($this->service->describe($meeting))->toBe('Monatlich jeden 3.');
+        ->and($this->service->describe($meeting))->toBe('Monatlich am 3.');
 });
 
 test('it calculates next occurrence for every n weeks', function (): void {

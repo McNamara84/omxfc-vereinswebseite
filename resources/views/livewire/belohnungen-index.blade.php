@@ -90,7 +90,7 @@
                 <section aria-labelledby="reward-category-{{ \Illuminate\Support\Str::slug($category) }}">
                     <div class="mb-4 flex flex-wrap items-center justify-between gap-3">
                         <h2 id="reward-category-{{ \Illuminate\Support\Str::slug($category) }}" class="mx-subhead">{{ $category }}</h2>
-                        <x-badge :value="count($categoryRewards) . ' Features'" class="badge-ghost" icon="o-squares-2x2" />
+                        <x-badge :value="trans_choice(':count Belohnung|:count Belohnungen', count($categoryRewards))" class="badge-ghost" icon="o-squares-2x2" />
                     </div>
 
                     @php($mapRewards = collect($categoryRewards)->where('map_order', '!==', false)->sortBy('map_order'))

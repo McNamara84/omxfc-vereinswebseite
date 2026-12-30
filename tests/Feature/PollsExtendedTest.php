@@ -162,3 +162,15 @@ test('admin results chart data is populated', function (): void {
     PollVote::query()->create(['poll_id' => $poll->id, 'poll_option_id' => $b->id, 'user_id' => null, 'ip_hash' => hash_hmac('sha256', '203.0.113.2', (string) config('app.key')), 'voter_type' => 'guest', 'created_at' => now(), 'updated_at' => now()]);
     Livewire::actingAs($admin)->test(UmfrageVerwaltung::class)->call('selectPoll', $poll->id)->assertSet('chartData.totals.totalVotes', 2)->assertSet('chartData.options.total.0', 1)->assertSet('chartData.options.total.1', 1);
 });
+
+test('poll management shows the status in German', function (PollStatus $status, string $label): void {
+    $admin = $this->createUserWithRole(Role::Admin);
+    $poll = Poll::query()->create(['question' => 'Status?', 'menu_label' => 'Status', 'visibility' => PollVisibility::Public, 'status' => $status, 'starts_at' => now()->subDay(), 'ends_at' => now()->addDay(), 'created_by_user_id' => $admin->id]);
+    $html = Livewire::actingAs($admin)->test(UmfrageVerwaltung::class)->call('selectPoll', $poll->id)->assertSeeText("Status? ({$label})")->html();
+    expect(substr_count(strip_tags($html), $label))->toBeGreaterThanOrEqual(2)
+        ->and(strip_tags($html))->not->toContain("({$status->value})");
+})->with([
+    'draft' => [PollStatus::Draft, 'Entwurf'],
+    'active' => [PollStatus::Active, 'Aktiv'],
+    'archived' => [PollStatus::Archived, 'Archiviert'],
+]);

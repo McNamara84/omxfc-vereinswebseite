@@ -17,7 +17,7 @@ class MeetingScheduleService
                 $this->ordinalLabel($meeting->week_of_month),
                 $this->weekdayLabel($meeting->weekday),
             ),
-            MeetingRhythmType::MonthlyDayOfMonth => sprintf('Monatlich jeden %d.', $meeting->day_of_month),
+            MeetingRhythmType::MonthlyDayOfMonth => sprintf('Monatlich am %d.', $meeting->day_of_month),
             MeetingRhythmType::EveryNWeeks => $this->everyNWeeksLabel($meeting),
             MeetingRhythmType::NoteOnly => $meeting->rhythm_note ?: 'Termin nach Hinweis',
         };

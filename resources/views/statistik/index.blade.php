@@ -766,7 +766,7 @@
 
 
 
-            {{-- Card 32 – Bewertungen der Das Volk der Tiefe-Heftromane (≥ 45 Baxx) --}}
+            {{-- Card 32 – Bewertungen der Heftromane „Das Volk der Tiefe“ (≥ 45 Baxx) --}}
                 @php($section = $statisticSectionLookup->get('volk-der-tiefe-bewertungen'))
                 @php($sectionUnlocked = in_array('statistik-' . $section['id'], $unlockedSlugs, true))
                 <x-ui.panel
@@ -775,7 +775,7 @@
                     tabindex="-1"
                     class="relative">
                     <h2 id="volkDerTiefeChartTitle" class="text-xl font-semibold text-primary mb-4 text-center">
-                        Bewertungen der Das Volk der Tiefe-Heftromane
+                        Bewertungen der Heftromane „Das Volk der Tiefe“
                     </h2>
                     @if($sectionUnlocked)
                     <x-einschlag.chart id="volkDerTiefeChart" type="cycle" :labels="$volkDerTiefeLabels" :values="$volkDerTiefeValues" heading="volkDerTiefeChartTitle" />
@@ -785,7 +785,7 @@
 
 
 
-            {{-- Card 32b – Das Volk der Tiefe-Heftromane je Autor:in (≥ 46 Baxx) --}}
+            {{-- Card 32b – Heftromane „Das Volk der Tiefe“ je Autor:in (≥ 46 Baxx) --}}
                 @php($section = $statisticSectionLookup->get('volk-der-tiefe-autoren'))
                 @php($sectionUnlocked = in_array('statistik-' . $section['id'], $unlockedSlugs, true))
                 <x-ui.panel
@@ -794,7 +794,7 @@
                     tabindex="-1"
                     class="relative">
                     <h2 id="volkDerTiefeAuthorChartTitle" class="text-xl font-semibold text-primary mb-4 text-center">
-                        Das Volk der Tiefe-Heftromane je Autor:in
+                        Heftromane „Das Volk der Tiefe“ je Autor:in
                     </h2>
                     @if($sectionUnlocked)
                     <x-einschlag.chart id="volkDerTiefeAuthorChart" type="author" :labels="$volkDerTiefeAuthorCounts->keys()" :values="$volkDerTiefeAuthorCounts->values()" heading="volkDerTiefeAuthorChartTitle" />
@@ -842,7 +842,7 @@
 
 
 
-            {{-- Card 34 – Bewertungen der Die Abenteurer-Heftromane (≥ 33 Baxx) --}}
+            {{-- Card 34 – Bewertungen der Heftromane „Die Abenteurer“ (≥ 33 Baxx) --}}
                 @php($section = $statisticSectionLookup->get('abenteurer-bewertungen'))
                 @php($sectionUnlocked = in_array('statistik-' . $section['id'], $unlockedSlugs, true))
                 <x-ui.panel
@@ -851,7 +851,7 @@
                     tabindex="-1"
                     class="relative">
                     <h2 id="abenteurerChartTitle" class="text-xl font-semibold text-primary mb-4 text-center">
-                        Bewertungen der Die Abenteurer-Heftromane
+                        Bewertungen der Heftromane „Die Abenteurer“
                     </h2>
                     @if($sectionUnlocked)
                     <x-einschlag.chart id="abenteurerChart" type="cycle" :labels="$abenteurerLabels" :values="$abenteurerValues" heading="abenteurerChartTitle" />
@@ -861,7 +861,7 @@
 
 
 
-            {{-- Card 34b – Die Abenteurer-Heftromane je Autor:in (≥ 34 Baxx) --}}
+            {{-- Card 34b – Heftromane „Die Abenteurer“ je Autor:in (≥ 34 Baxx) --}}
                 @php($section = $statisticSectionLookup->get('abenteurer-autoren'))
                 @php($sectionUnlocked = in_array('statistik-' . $section['id'], $unlockedSlugs, true))
                 <x-ui.panel
@@ -870,7 +870,7 @@
                     tabindex="-1"
                     class="relative">
                     <h2 id="abenteurerAuthorChartTitle" class="text-xl font-semibold text-primary mb-4 text-center">
-                        Die Abenteurer-Heftromane je Autor:in
+                        Heftromane „Die Abenteurer“ je Autor:in
                     </h2>
                     @if($sectionUnlocked)
                     <x-einschlag.chart id="abenteurerAuthorChart" type="author" :labels="$abenteurerAuthorCounts->keys()" :values="$abenteurerAuthorCounts->values()" heading="abenteurerAuthorChartTitle" />

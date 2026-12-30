@@ -88,6 +88,8 @@ test('non ag member without reward cannot see search', function (): void {
     $response->assertOk();
     $response->assertViewHas('showSearch', false);
     $response->assertSee('Belohnungen einlösen');
+    $response->assertSeeText('Freischaltungsstatus')->assertSeeText('Die Kompendium-Belohnung kann aktuell verwendet werden.');
+    $response->assertDontSeeText('Kompendium-Reward')->assertDontSeeText('Reward-Status');
 });
 
 test('user with purchased reward but no ag can still search', function (): void {

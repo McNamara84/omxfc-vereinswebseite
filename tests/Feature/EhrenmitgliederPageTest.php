@@ -23,6 +23,7 @@ test('ehrenmitglieder page shows single main heading and context panels', functi
     $response->assertSeeText('Bezug zur Community');
     $response->assertSeeText('Michael Edelbrock');
     $response->assertSeeText('Lucy Guth');
+    $response->assertSeeText('2021 erhielt er den Leserpreis „Goldene Taratze“');
     $response->assertSee('alt="Michael Edelbrock"', false);
     $crawler = new Crawler($response->getContent());
     expect($crawler->filter('h1'))->toHaveCount(1);

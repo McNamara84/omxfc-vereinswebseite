@@ -40,7 +40,7 @@
                                 <summary class="flex cursor-pointer flex-wrap items-center justify-between gap-4 px-5 py-4 text-left">
                                     <div class="space-y-1">
                                         <h2 class="font-display text-xl font-semibold tracking-tight text-base-content">{{ $kategorie }}</h2>
-                                        <p class="text-sm leading-relaxed text-base-content/75">{{ $files->count() }} {{ \Illuminate\Support\Str::plural('Datei', $files->count()) }} in diesem Bereich</p>
+                                        <p class="text-sm leading-relaxed text-base-content/75">{{ trans_choice(':count Datei|:count Dateien', $files->count()) }} in diesem Bereich</p>
                                     </div>
 
                                     <div class="flex items-center gap-3">

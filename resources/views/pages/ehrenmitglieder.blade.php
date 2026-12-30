@@ -46,7 +46,7 @@
             'cta' => 'Mehr über Oliver erfahren',
             'paragraphs' => [
                 'Oliver Müller wurde 1983 geboren und gab seinen Einstand bei Maddrax im Jahr 2014 mit Ein Käfig aus Zeit (MX 365). Neben seinem Hauptberuf veröffentlicht er viele Kurzgeschichten und schreibt Romane, auch für Professor Zamorra und John Sinclair.',
-                '2021 erhielt er den Leserpreis „Goldenen Taratze“ für seinen Roman Der Giftplanet (MX 540).',
+                '2021 erhielt er den Leserpreis „Goldene Taratze“ für seinen Roman Der Giftplanet (MX 540).',
             ],
         ],
         [

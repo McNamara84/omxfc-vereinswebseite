@@ -48,7 +48,7 @@ test('linked panel shows record next bonus and only own data', function (): void
     MaddraxikonStreakDay::query()->create(['wiki_key' => config('maddraxikon.wiki_key'), 'user_id' => $this->member->id, 'activity_date' => '2026-10-19', 'status' => 'valid', 'streak_length' => 4, 'target_points' => 4, 'settled_points' => 4, 'starts_at_epoch' => 1]);
     $other = User::factory()->create();
     MaddraxikonStreakDay::query()->create(['wiki_key' => config('maddraxikon.wiki_key'), 'user_id' => $other->id, 'activity_date' => '2026-10-19', 'streak_length' => 999, 'settled_points' => 999, 'starts_at_epoch' => 1]);
-    Livewire::test(MaddraxikonStreakPanel::class, ['detailed' => true])->assertSee('4 Tage')->assertSee('+5 Bonus-Baxx')->assertSee('Persönlicher Rekord')->assertSee('Die letzten 31 Tage')->assertDontSee('999');
+    Livewire::test(MaddraxikonStreakPanel::class, ['detailed' => true])->assertSee('4 Tage')->assertSee('+5 Bonus-Baxx')->assertSee('Persönlicher Rekord')->assertSee('Die letzten 31 Tage')->assertSeeText('Letzter Import: 20.10.2026, 12:00 Uhr')->assertSeeText('Letzte Bestätigung: 19.10.2026')->assertDontSeeText('2026.')->assertDontSee('999');
 });
 test('stale sync does not claim a broken series', function (): void {
     MaddraxikonAccountLink::factory()->create(['user_id' => $this->member->id]);
