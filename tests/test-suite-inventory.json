@@ -479,6 +479,7 @@
     "database": false,
     "methods": [
       "overview and details are readable and have no axe violations",
+      "next release tile shows its whole text at ${width} px",
       "longest status and highest value fit into their cells at ${width} px",
       "header badges on ${path} are opaque and readable",
       "activity date lines cover the scrolling feed across its full width",
@@ -1181,7 +1182,8 @@
       "release year accessor handles invalid date",
       "release year accessor handles nonexistent date",
       "planned release period ignores the current time",
-      "planned release period is empty for unusable dates"
+      "planned release period is empty for unusable dates",
+      "planned month is named in german regardless of the application locale"
     ],
     "seeders": []
   },

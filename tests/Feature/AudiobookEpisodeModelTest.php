@@ -73,3 +73,8 @@ test('planned release period is empty for unusable dates', function (?string $da
         ->and($episode->hasExactReleaseDate())->toBeFalse()
         ->and($episode->plannedReleasePeriodLabel())->toBeNull();
 })->with(['text' => 'not-a-date', 'missing' => null, 'nonexistent day' => '31.02.2027']);
+
+test('planned month is named in german regardless of the application locale', function (): void {
+    app()->setLocale('en');
+    expect((new AudiobookEpisode(['planned_release_date' => '12.2027']))->plannedReleasePeriodLabel())->toBe('Dezember 2027');
+});

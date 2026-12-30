@@ -107,7 +107,7 @@
                         id="card-next-event"
                         data-episode-id="{{ $this->nextEpisode?->id }}"
                         data-days-left="{{ $this->daysUntilNextEvt }}"
-                        class="cursor-pointer"
+                        class="cursor-pointer [&_.truncate_*]:whitespace-normal"
                         @click="filterNextEvent('{{ $this->nextEpisode?->id }}')"
                     >
                         @if($this->nextEpisode && $this->daysUntilNextEvt === null)

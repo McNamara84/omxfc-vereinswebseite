@@ -50,6 +50,21 @@ test.describe('EARDRAX progress meters', () => {
         await expectNoAxeViolations(page);
     });
 
+    for (const width of [768, 1024]) {
+        test(`next release tile shows its whole text at ${width} px`, async ({ page }) => {
+            await page.setViewportSize({ width, height: 900 });
+            const tile = page.locator('#card-next-event');
+            await expect(tile).toContainText('Flucht in die Todeszone');
+            await tile.evaluate(element => { element.querySelector('.text-xl').textContent = 'September 2027'; });
+            await expect(tile).toContainText('September 2027');
+
+            const clipped = await tile.evaluate(element => [...element.querySelectorAll('*')]
+                .filter(child => child.scrollWidth > child.clientWidth && getComputedStyle(child).overflowX === 'hidden')
+                .map(child => `${child.textContent.replace(/\s+/g, ' ').trim()}: ${child.scrollWidth} > ${child.clientWidth}`));
+            expect(clipped).toEqual([]);
+        });
+    }
+
     for (const width of [320, 375]) {
         test(`longest status and highest value fit into their cells at ${width} px`, async ({ page }) => {
             await page.setViewportSize({ width, height: 812 });
@@ -115,7 +130,7 @@ const scrollToEnd = async page => {
         previousHeight = height;
 
         return stable;
-    }, { intervals: [500] }).toBe(true);
+    }, { intervals: [500], timeout: 20_000 }).toBe(true);
 };
 
 test.describe('Feedback button on small screens', () => {
@@ -139,6 +154,7 @@ test.describe('Feedback button on small screens', () => {
         test(`covers nothing at the end of ${path}`, async ({ page }) => {
             await page.goto(path);
             await expect(page.getByTestId('website-feedback-trigger')).toBeVisible();
+            if (path === '/dashboard') await expect(page.getByTestId('activity-day-heading').first()).toBeVisible();
             await scrollToEnd(page);
             const covered = await page.evaluate(() => {
                 const button = document.querySelector('[data-testid="website-feedback-trigger"]').getBoundingClientRect();

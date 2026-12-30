@@ -135,7 +135,7 @@ class AudiobookEpisode extends Model
         $release = $this->parsePlannedRelease();
 
         return match ($release['format'] ?? null) {
-            'm.Y' => $release['date']->translatedFormat('F Y'),
+            'm.Y' => $release['date']->locale('de')->translatedFormat('F Y'),
             'Y' => $release['date']->format('Y'),
             default => null,
         };
