@@ -16,7 +16,7 @@ use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
 use Illuminate\View\View;
 
-#[Middleware('can:manage,App\Models\Veranstaltung')]
+#[Middleware('can:manage,'.Veranstaltung::class)]
 #[Authorize('manage', Veranstaltung::class)]
 class VeranstaltungVerwaltungController extends Controller
 {

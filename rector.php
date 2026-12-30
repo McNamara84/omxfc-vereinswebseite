@@ -51,6 +51,10 @@ return RectorConfig::configure()
         // output; ::class would drop the backslash and weaken the assertion.
         StringClassNameToClassConstantRector::class => [
             __DIR__.'/tests/Feature/AppServiceProviderTest.php',
+            // These strings hold PHP source code, not class references.
+            __DIR__.'/tests/Integration/PhpDeprecationGuardTest.php',
+            __DIR__.'/tests/Unit/PhpCompatibilityAuditTest.php',
+            __DIR__.'/tools/testing/prepare-pest-browser.php',
         ],
     ])
     ->withRules([

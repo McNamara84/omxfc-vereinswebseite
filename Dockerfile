@@ -69,7 +69,9 @@ COPY package.json package-lock.json* .npmrc ./
 
 RUN npm ci
 
-COPY . .
+# Vite imports only the JSON metadata of the maps. Leaving the tiles out keeps
+# several gigabytes from being duplicated in this stage.
+COPY --exclude=resources/maps/**/*.webp --exclude=resources/maps/**/*.png --exclude=resources/maps/**/*.bin . .
 COPY --from=production-vendor /var/www/html/vendor ./vendor
 
 RUN npm run build
@@ -83,11 +85,12 @@ WORKDIR /workspace
 # PHP Production Stage
 FROM production-vendor AS production
 
-# Copy project files
-COPY . .
+# Copy project files with their final ownership and mode. Changing either in a
+# later instruction would store all map tiles in a second image layer.
+COPY --chown=www-data:www-data --chmod=755 . .
 
 # Copy built assets from node stage
-COPY --from=node-builder /app/public/build /var/www/html/public/build
+COPY --chown=www-data:www-data --chmod=755 --from=node-builder /app/public/build /var/www/html/public/build
 
 # CRITICAL: Remove any cached config files that might contain old provider references
 RUN rm -rf bootstrap/cache/*.php \
@@ -102,8 +105,8 @@ RUN composer dump-autoload --optimize
 RUN mkdir -p public/vendor/livewire \
     && cp -r vendor/livewire/livewire/dist/* public/vendor/livewire/
 
-# Create storage directories and set permissions once. Repeating the recursive
-# ownership pass needlessly copies the same vendor tree into another layer.
+# Create storage directories and correct only paths that still differ, such as
+# vendor and generated files. Unchanged map tiles stay in their original layer.
 RUN mkdir -p storage/app/public \
     && mkdir -p storage/framework/sessions \
     && mkdir -p storage/framework/views \
@@ -112,8 +115,8 @@ RUN mkdir -p storage/app/public \
     && mkdir -p storage/logs \
     && touch storage/logs/laravel.log \
     && mkdir -p bootstrap/cache \
-    && chown -R www-data:www-data /var/www/html \
-    && chmod -R 755 /var/www/html \
+    && find /var/www/html \( ! -user www-data -o ! -group www-data \) -exec chown -h www-data:www-data {} + \
+    && find /var/www/html ! -type l ! -perm 755 -exec chmod 755 {} + \
     && chmod -R 775 storage bootstrap/cache
 
 EXPOSE 9000

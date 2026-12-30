@@ -1100,7 +1100,7 @@ synchronisiert oder neu aufgebaut werden.
 
 ## Abhängigkeiten und Supply-Chain-Prüfungen
 
-Geprüft am **24. Dezember 2026**. Produktion, Entwicklung und
+Geprüft am **30. Dezember 2026**. Produktion, Entwicklung und
 Browser-Testserver verwenden ausschließlich das stabile PHP 8.6.1 auf Debian
 Trixie. Composer verlangt `~8.6.0`. Die Laufzeitprüfung
 [verify-php86.php](tools/ci/verify-php86.php) weist andere PHP-Reihen und
@@ -1119,6 +1119,14 @@ Am **28. Dezember 2026** folgten wegen neuer Sicherheitshinweise
 `league/commonmark` 2.12.0 ([GHSA-5gh6-chcf-gvwv](https://github.com/thephpleague/commonmark/security/advisories/GHSA-5gh6-chcf-gvwv)),
 `php-http/client-common` 2.8.1 ([GHSA-c864-42vw-6fh2](https://github.com/php-http/client-common/security/advisories/GHSA-c864-42vw-6fh2)) und
 `php-http/message` 1.17.0 ([GHSA-3586-q26c-8wh6](https://github.com/php-http/message/security/advisories/GHSA-3586-q26c-8wh6)).
+Am **30. Dezember 2026** folgten 40 weitere Pakete, darunter
+[Laravel 13.50.0](https://github.com/laravel/framework/releases/tag/v13.50.0),
+[Guzzle 8.9.1](https://github.com/guzzle/guzzle/releases/tag/8.9.1),
+[`league/commonmark` 2.13.0](https://github.com/thephpleague/commonmark/releases/tag/2.13.0),
+`masterminds/html5` 2.15.1, `phpunit/php-code-coverage` 14.7.3, Rector 2.9.8 und
+die Symfony-Komponenten 8.2.3. `laravel/passkeys` 0.3.1 begrenzt
+`web-auth/webauthn-lib` auf 5.3.x. Das Composer-Lockfile wird mit Composer 2.11.4
+erzeugt, weil ältere Versionen die Angaben `published-time` entfernen.
 Die Audits aller drei Lockfiles melden keine bekannten Sicherheitslücken.
 
 Die [offizielle Laravel-Supporttabelle](https://laravel.com/php/docs/13.x/releases#support-policy)
@@ -1153,8 +1161,10 @@ verfügbaren Ubuntu-Sicherheitsupdates.
 
 Das npm-Lockfile enthält `laravel-vite-plugin` 3.2.2, Playwright 1.66.1,
 Three.js 0.188.0, [jsdom 31.3.0](https://github.com/jsdom/jsdom/releases/tag/v31.3.0)
-und [Vite 8.4.5](https://github.com/vitejs/vite/releases/tag/v8.4.5). Die ARIA-Regressionstests bestehen mit Playwright
-1.66.1 in Chromium, Firefox und WebKit. Die Playwright-Overrides halten Runner
+und [Vite 8.4.6](https://github.com/vitejs/vite/releases/tag/v8.4.6). Die
+Fontsource-Schriften liegen in Version 6 vor und werden nur noch als WOFF2
+ausgeliefert. Die ARIA-Regressionstests bestehen mit Playwright 1.66.1 in
+Chromium, Firefox und WebKit. Die Playwright-Overrides halten Runner
 und Browser-Core auf derselben Version. Die Navigationssuche blendet den
 geschlossenen Dialog über `display` aus, damit Firefox das Suchfeld auch beim
 erneuten Öffnen per Strg+K fokussiert.
@@ -1236,6 +1246,7 @@ Verbleibende Bindungen werden unter folgenden Bedingungen aufgehoben:
 | --- | --- |
 | PHPUnit 13.4.7 und ParaTest 7.29.0 | Ein stabiles Pest-Release erlaubt neuere Versionen im gemeinsamen Test- und Plugin-Graphen. |
 | Diff 6.x und Sequence Matcher 4.x | maryUI hebt seine transitiven Anforderungen an; Composer löst den Graphen regulär auf. |
+| WebAuthn 5.3.x | `laravel/passkeys` erlaubt `web-auth/webauthn-lib` 6.x. |
 | Portable ASCII 2.x | Laravel unterstützt die nächste Hauptversion von `voku/portable-ascii`. |
 | Selector-Parser-Override 7.2.1 | Typography löst regulär einen aktuellen kompatiblen Parser auf; npm-Auflösung, Audit und Tests bestehen ohne Override. |
 | npm-interne Sicherheitspatches | Ein stabiles npm bündelt entsprechend korrigierte Versionen von `glob`, `ip-address`, `minimatch` und `tar`. |
@@ -1429,7 +1440,7 @@ Playwright-Dockerfile unter `docker/` und die Compose-Service-Images.
 Auch npm 12.2.3 selbst erhält über `docker/patch-npm-security.sh` überprüfte
 Sicherheitskorrekturen für seine gebündelten Abhängigkeiten. Deren eigenes Lockfile
 unter `docker/npm-security/` wird separat auditiert und durch Dependabot überwacht.
-Der Patch installiert `glob` 15.0.10, `ip-address` 10.7.8, `minimatch` 11.0.31
+Der Patch installiert `glob` 15.0.20, `ip-address` 10.7.8, `minimatch` 11.0.31
 und `tar` 8.2.3 mit exakten Versionen und Lockfile-Integrität. Die notwendigen
 Major-Updates schließen Befunde, deren Korrekturen in neueren Versionsreihen
 liegen. Deshalb meldet `npm ls --global --all` im gepatchten Image für
@@ -1878,6 +1889,10 @@ Für das Deployment steht ein mehrstufiger Dockerfile bereit:
 1. **Node-Build-Stage** kompiliert die Vite-Assets mit Node 26.15.1 und gepatchtem npm 12.2.3 (`npm ci` + `npm run build`).
 2. **Gemeinsame PHP-Basis** installiert die produktions- und testrelevanten PHP-Extensions.
 3. **Production-Target** installiert Composer-Abhängigkeiten ohne Dev-Pakete, kopiert die Anwendung sowie die vorgerenderten Assets und setzt korrekte Dateiberechtigungen.
+   Besitzer und Modus werden schon beim Kopieren gesetzt: Ein späteres `chown -R` oder `chmod -R`
+   über die Anwendung würde die rund 7 GB Kartenkacheln als zweiten Layer speichern. Die
+   Node-Build-Stage lässt die Kacheln aus, und der Produktionsscan liest das Image direkt aus
+   der Registry, damit der Speicherplatz des CI-Runners reicht.
 4. **Development-Target** installiert zusätzlich Dev-Abhängigkeiten und dient als Basis für `docker-compose.dev.yml`.
 
 Bei klassischen Deployments sollten Sie mindestens folgende Schritte automatisieren:
