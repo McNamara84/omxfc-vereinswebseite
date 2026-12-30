@@ -15,6 +15,11 @@ final class TimelineWindow
         return number_format(abs($year), 0, ',', abs($year) > 9999 ? '.' : '').($year < 0 ? ' v. Chr.' : '');
     }
 
+    public static function endLabel(?int $throughYear): string
+    {
+        return $throughYear === null ? '10. Jahrhundert' : self::year($throughYear);
+    }
+
     /** @param array<string,mixed> $event */
     public static function anchor(array $event): int
     {
@@ -38,7 +43,7 @@ final class TimelineWindow
      * @param  array<string,mixed>  $input
      * @return array<string,mixed>
      */
-    public function build(array $events, array $input): array
+    public function build(array $events, array $input, ?int $throughYear = null): array
     {
         $level = $input['stufe'] ?? 'epoche';
         // A dated alternative may be listed above January. Keep the narrative order within each day.
@@ -74,7 +79,8 @@ final class TimelineWindow
         $index = (int) array_search($selected, array_keys($cards), true);
         $focus = $cards[$selected ?? ''] ?? null;
         $from = $century < 0 ? $century * 100 : $century * 100 - 99;
-        $until = min(TimelineParser::END, $from + 99);
+        $lastYear = $throughYear !== null && $throughYear >= $from ? $throughYear : TimelineParser::END;
+        $until = min($lastYear, $from + 99);
         $heading = match ($level) {
             'epoche' => 'Alle Epochen',
             'jahrhundert' => abs($century).'. Jahrhundert'.($century < 0 ? ' v. Chr.' : ''),
@@ -82,7 +88,7 @@ final class TimelineWindow
             'monat' => TimelineParser::MONTHS[$month].' '.self::year($year),
         };
         $range = match ($level) {
-            'epoche' => '3,5 Mrd. Jahre v. Chr. – 2557',
+            'epoche' => '3,5 Mrd. Jahre v. Chr. – '.self::endLabel($throughYear),
             'jahrhundert' => self::year($from).' – '.self::year($until),
             default => $total.' '.($total === 1 ? 'Ereignis' : 'Ereignisse'),
         };

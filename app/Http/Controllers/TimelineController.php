@@ -57,6 +57,9 @@ final class TimelineController extends Controller
             return $this->privateView('timeline.access', $data);
         }
 
+        $snapshot = $this->editions->snapshot($draft ? 'pending' : 'published');
+        $throughYear = $this->throughYear($snapshot['pages']);
+        $lastYear = $throughYear ?? 1000;
         $validator = Validator::make($request->query(), [
             'stufe' => ['sometimes', Rule::in(array_keys(TimelineWindow::LEVELS))],
             'jahr' => ['sometimes', 'integer', 'between:'.TimelineParser::START.','.TimelineParser::END, 'not_in:0'],
@@ -67,12 +70,11 @@ final class TimelineController extends Controller
             'liste' => ['boolean'], 'entwurf' => ['boolean'],
         ]);
         if ($validator->fails()) {
-            return to_route('zeitleiste.index')->withErrors(['timeline' => 'Bitte prüfe deine Auswahl. Das Jahr muss zwischen 3,5 Mrd. v. Chr. und 2557 liegen. Ein Jahr null gibt es nicht.']);
+            return to_route('zeitleiste.index')->withErrors(['timeline' => 'Bitte prüfe deine Auswahl. Das Jahr muss zwischen 3,5 Mrd. v. Chr. und '.$lastYear.' liegen. Ein Jahr null gibt es nicht.']);
         }
-        $snapshot = $this->editions->snapshot($draft ? 'pending' : 'published');
         abort_if($snapshot['events'] === [], 404);
-        $data += $window->build($snapshot['events'], $validator->validated());
-        $data['throughYear'] = $this->throughYear($snapshot['pages']);
+        $data += $window->build($snapshot['events'], $validator->validated(), $throughYear);
+        $data += ['throughYear' => $throughYear, 'lastYear' => $lastYear, 'endLabel' => TimelineWindow::endLabel($throughYear)];
         $data['impact'] = isset($snapshot['events'][TimelineExpansion2012::IMPACT]) ? TimelineExpansion2012::IMPACT : null;
         $data['landing'] = isset($snapshot['events'][TimelineExpansion2516::LANDING]) ? TimelineExpansion2516::LANDING : null;
         $data['blackout'] = isset($snapshot['events'][TimelineExpansion2556::BLACKOUT]) ? TimelineExpansion2556::BLACKOUT : null;
