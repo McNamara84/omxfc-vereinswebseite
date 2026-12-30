@@ -167,7 +167,7 @@ test('the march, search, bulldozer and Yakk ride connect the dinghy to MX 75 and
     expect($fog->visiblePaths($landing))->toBe([$landing]);
     foreach ($stages as $leg) {
         expect($leg['path'][0])->toBe($end)
-            ->and($leg['estimated'])->toBeTrue()
+            ->and($leg['estimated'] ?? false)->toBeTrue()
             ->and($fog->visiblePaths($leg['path']))->toBe([$leg['path']]);
         $end = array_last($leg['path']);
     }
@@ -177,11 +177,15 @@ test('the march, search, bulldozer and Yakk ride connect the dinghy to MX 75 and
         ->and(array_last($ride['path']))->toBe($legs->where('book', 75)->firstOrFail()['path'][0])
         ->and($visible)->toHaveCount(1)
         ->and($visible[0][0])->toBe($end)
-        ->and(array_last($visible[0])[1])->toBeBetween(158.89, 158.90);
+        ->and(array_last($visible[0])[1] ?? null)->toBeBetween(158.89, 158.90);
 
     $url = route('maddraxiversum.journeys', 'ittalya');
     $this->actingAs($this->unlockedMapMember(['tschukotka'], [3]));
     $response = $this->getJson($url)->assertOk()->assertDontSee('Sireenen-Felsen')->assertDontSee('Berbow');
-    expect(collect($response->json('legs'))->where('book', 72)->pluck('mode')->all())->toBe(['foot', 'foot', 'land'])
-        ->and(collect($response->json('books'))->pluck('number')->all())->toContain(72)->not->toContain(73);
+    /** @var list<array{book?: int, mode: string}> $reports */
+    $reports = $response->json('legs');
+    /** @var list<array{number: int}> $novels */
+    $novels = $response->json('books');
+    expect(collect($reports)->where('book', 72)->pluck('mode')->all())->toBe(['foot', 'foot', 'land'])
+        ->and(array_column($novels, 'number'))->toContain(72)->not->toContain(73);
 });

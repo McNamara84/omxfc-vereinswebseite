@@ -31,6 +31,6 @@ Die [Landmaske](../resources/maps/maddraxiversum/fog/alaska.json) umfasst auch d
 - **MX 64 und 65** teilen sich den neuen Uferpunkt der Mission. Von dort führt der Eissegler über Juneau und Skagway zum geschätzten Übergang am Chilkoot Pass. Der Anschluss an die Seenkette in Kanada bleibt erhalten.
 - **MX 69** setzt die Rettung aus MX 68 am Porcupine fort. Der Nixon-Panzer folgt dem Tal am Grab vorbei nach Fort Yukon. Am gemeinsamen Halt verzweigen sich die Fußwege zu Matts Ersatzteilsuche und zu Aruulas Begegnung mit GRÜN.
 - **MX 70** belegt die wochenlange Fahrt nach Berbow ohne einzelne Zwischenorte. Die angenäherte Strecke durch Täler und über niedrigere Übergänge ist rund 1.160 Kilometer lang. Der höchste Punkt im Modell liegt bei etwa 525 Metern. Ab der Schmiede folgen der Fußweg zu den Stegen, die Überfahrt auf der PUUTIN und die Landung im Beiboot als getrennte Etappen.
-- **MX 72** beginnt am selben Strand in Ruland, an dem das Beiboot anlegt. Der Vergleich im Atlas zeigt die frühere Anlandung im Landesinneren. Mit Nebel endet die freie Sicht am Ufer.
+- **MX 72** beginnt am selben Strand in Ruland, an dem das Beiboot anlegt. Der Vergleich im Atlas zeigt die frühere Anlandung im Landesinneren. Mit [Tschukotka](maddraxiversum-tschukotka.md) ist auch der Fußweg ab dem Steinstrand sichtbar.
 
 [Freigegebener Entwurf in Figma](https://www.figma.com/design/6Tau95fWdKDKxEzYjIWRUk/Maddraxiversum?node-id=1225-10118) · [Länder](maddraxiversum-laender.md) · [Orte](maddraxiversum-orte.md) · [Reiserouten](maddraxiversum-reiserouten.md)

@@ -152,7 +152,8 @@ test('the world label catalogue follows the approved zoom ranges and Meeraka sel
             ->and(in_array('Doyzland', $names, true))->toBe($zoom >= 4)
             ->and(in_array('Britana', $names, true))->toBe($zoom >= 5);
         $regions = array_column(array_filter($labels, static fn (array $label) => $label['kind'] === 'region'), 'name');
-        expect($regions)->toHaveCount([5 => 2, 6 => 40][$zoom] ?? 0);
+        expect($regions)->toHaveCount([5 => 3, 6 => 41][$zoom] ?? 0)
+            ->and(in_array('Tschukotka', $regions, true))->toBe($zoom >= 5);
         if ($zoom === 6) {
             expect($regions)->toContain('Calfoonien', 'Floydaa', 'Kentky', 'Looisa', 'Maiin', 'Sylvaania', 'Texx', 'Utaa', 'Wooming', 'Alaska', 'British Columbia', 'Yukon-Territorium')
                 ->not->toContain('Missouri', 'Michigan', 'New York');
