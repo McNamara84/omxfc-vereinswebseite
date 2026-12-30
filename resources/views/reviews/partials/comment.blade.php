@@ -16,13 +16,13 @@
 
     @if(auth()->id() === $comment->user_id)
         @php $editId = 'edit-content-' . $comment->id; @endphp
-        <div x-data="{ editing: false }" class="mt-2">
+        <div x-data="{ editing: {{ old('comment_form') === $editId ? 'true' : 'false' }} }" class="mt-2">
             <x-button label="Bearbeiten" @click="editing = !editing" class="btn-info btn-sm" />
 
             <form x-show="editing" method="POST" action="{{ route('reviews.comments.update', $comment) }}" class="mt-2">
                 @csrf
                 @method('PUT')
-                <x-textarea label="Kommentar" name="content" :id="$editId" rows="2" required>{{ old('content', $comment->content) }}</x-textarea>
+                <x-reviews.comment-field :id="$editId" :value="$comment->content" />
                 <div class="mt-2 flex flex-col sm:flex-row gap-2">
                     <x-button label="Speichern" type="submit" class="btn-info btn-sm" />
                     <x-button label="Abbrechen" @click="editing = false" class="btn-ghost btn-sm" />
@@ -63,7 +63,7 @@
     <form method="POST" action="{{ route('reviews.comments.store', $comment->review) }}" class="mt-2">
         @csrf
         <input type="hidden" name="parent_id" value="{{ $comment->id }}">
-        <x-textarea label="Kommentar" name="content" :id="$replyId" rows="2" required />
+        <x-reviews.comment-field :id="$replyId" />
         <x-button label="Antworten" type="submit" class="btn-info btn-sm mt-2" />
     </form>
 </div>

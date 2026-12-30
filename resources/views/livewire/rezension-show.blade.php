@@ -41,7 +41,7 @@
 
                 <form method="POST" action="{{ route('reviews.comments.store', $review) }}" class="mt-4">
                     @csrf
-                    <x-textarea label="Kommentar" name="content" rows="2" placeholder="Kommentieren..." required />
+                    <x-reviews.comment-field :id="'comment-content-'.$review->id" placeholder="Kommentieren..." />
                     <x-button label="Kommentar hinzufügen" type="submit" class="btn-info btn-sm mt-2" />
                 </form>
             </div>
