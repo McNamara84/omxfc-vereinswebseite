@@ -68,3 +68,34 @@ test.describe('EARDRAX progress meters', () => {
         });
     }
 });
+
+const pageBackground = 'rgb(17, 17, 16)';
+const backgrounds = locator => locator.evaluateAll(elements => elements.map(element => getComputedStyle(element).backgroundColor));
+
+for (const path of ['/statistiken', '/kompendium', '/downloads']) {
+    test(`header badges on ${path} are opaque and readable`, async ({ page }) => {
+        await login(page, 'playwright-reader@example.com');
+        await page.goto(path);
+        const badges = page.locator('.omxfc-header-actions .badge-outline');
+        await expect(badges.first()).toBeVisible();
+
+        expect([...new Set(await backgrounds(badges))]).toEqual([pageBackground]);
+        await expectReadableText(page, '.omxfc-header-actions');
+    });
+}
+
+test('activity date lines cover the scrolling feed across its full width', async ({ page }) => {
+    await login(page, 'ux-mitglied@example.com');
+    const headings = page.getByTestId('activity-day-heading');
+    await headings.first().scrollIntoViewIfNeeded();
+    await expect(headings.first()).toBeVisible();
+
+    expect([...new Set(await backgrounds(headings))]).toEqual([pageBackground]);
+    const uncovered = await headings.evaluateAll(elements => elements.filter(element => {
+        const line = element.getBoundingClientRect();
+        const list = element.parentElement.getBoundingClientRect();
+
+        return Math.abs(line.left - list.left) > 1 || Math.abs(line.right - list.right) > 1;
+    }).length);
+    expect(uncovered).toBe(0);
+});
