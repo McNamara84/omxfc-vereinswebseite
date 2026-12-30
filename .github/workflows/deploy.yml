@@ -139,7 +139,9 @@ jobs:
       - name: Scan pushed image for fixable high and critical vulnerabilities
         uses: anchore/scan-action@11983a512817154c80a9db660c1a184be7513ed6 # v7.4.3
         with:
-          image: ghcr.io/mcnamara84/omxfc-vereinswebseite@${{ steps.build-and-push.outputs.digest }}
+          # Read the layers directly from GHCR. Going through the Docker daemon
+          # keeps several extra copies of this large image and fills the disk.
+          image: registry:ghcr.io/mcnamara84/omxfc-vereinswebseite@${{ steps.build-and-push.outputs.digest }}
           grype-version: v0.124.0
           fail-build: true
           severity-cutoff: high

@@ -1889,6 +1889,10 @@ npm ci && npm run build
 php artisan config:cache
 php artisan route:cache
 php artisan view:cache
+   Besitzer und Modus werden schon beim Kopieren gesetzt: Ein späteres `chown -R` oder `chmod -R`
+   über die Anwendung würde die rund 7 GB Kartenkacheln als zweiten Layer speichern. Die
+   Node-Build-Stage lässt die Kacheln aus, und der Produktionsscan liest das Image direkt aus
+   der Registry, damit der Speicherplatz des CI-Runners reicht.
 ```
 
 Stellen Sie sicher, dass `APP_URL` in der `.env` auf die öffentlich erreichbare URL zeigt und dass ein Queue-Worker für zeitkritische Prozesse aktiv ist.
