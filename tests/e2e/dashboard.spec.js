@@ -1,4 +1,5 @@
 import { login } from './utils/login.js';
+import { iconContrast } from './utils/readability.js';
 import { test, expect } from './test-support.js';
 
 test.describe('Dashboard overview', () => {
@@ -41,6 +42,21 @@ test.describe('Dashboard overview', () => {
 
         await expectDashboardMetrics(page);
         await expect(page.locator('[data-dashboard-top-summary]')).toContainText(/Top 3 Baxx-Sammler/i);
+    });
+
+    test('task links end with a visible arrow at the right edge', async ({ page }) => {
+        await login(page, 'info@maddraxikon.com');
+
+        const links = page.getByTestId('dashboard-tasks').locator('a.mx-task');
+        await expect(links.first()).toBeVisible();
+        for (const link of await links.all()) {
+            const arrow = link.locator(':scope > :last-child');
+            expect(await iconContrast(arrow)).toBeGreaterThanOrEqual(3);
+
+            const row = await link.boundingBox();
+            const bounds = await arrow.boundingBox();
+            expect(Math.abs(row.x + row.width - bounds.x - bounds.width)).toBeLessThanOrEqual(1);
+        }
     });
 
     test('mobile task cards keep their text and links inside the dashboard panel', async ({ page }) => {

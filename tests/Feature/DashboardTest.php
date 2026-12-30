@@ -76,7 +76,10 @@ test('dashboard shows pending verification task', function (Role $role): void {
     $crawler = new Crawler($response->getContent());
     $verificationTask = $crawler->filter('[data-testid="dashboard-task-verification"]');
     expect($verificationTask)->toHaveCount(1)
-        ->and($verificationTask->attr('href'))->toBe(route('todos.index', ['filter' => 'pending']));
+        ->and($verificationTask->attr('href'))->toBe(route('todos.index', ['filter' => 'pending']))
+        // An img cannot take on the text colour and left a black arrow on the dark tile.
+        ->and($verificationTask->filter('img'))->toHaveCount(0)
+        ->and($verificationTask->children()->last()->attr('data-icon-name'))->toBe('o-arrow-right');
 })->with([[Role::Admin], [Role::Vorstand], [Role::Kassenwart]]);
 
 test('dashboard hides pending verification card for members', function (): void {

@@ -17,7 +17,7 @@
                     <span>{{ $task['description'] }}</span>
                 </span>
                 @if ($task['href'])
-                    <img src="{{ asset('images/einschlag/icons/arrow.svg') }}" alt="">
+                    <x-icon name="o-arrow-right" class="size-5" />
                 @endif
             </{{ $tag }}>
         @empty
