@@ -39,6 +39,73 @@ test('map controls stay readable at every zoom level', async ({ page }) => {
     expect(Object.entries(contrasts).filter(([, contrast]) => contrast < 3)).toEqual([]);
 });
 
+test('map switches stand next to their own label on small screens', async ({ page }) => {
+    test.setTimeout(120_000);
+    await page.setViewportSize({ width: 1440, height: 1000 });
+    await login(page, fixture('country-admin').email);
+    await visitFogMap(page, 50.5, 5, 5);
+    for (const [width, columns] of [[375, 2], [320, 1]]) {
+        await page.setViewportSize({ width, height: 720 });
+        const settings = page.getByRole('button', { name: 'Kartensteuerung' });
+        if (await settings.getAttribute('aria-expanded') === 'false') await settings.click();
+        await expect(page.getByRole('checkbox', { name: 'Kartennebel' })).toBeVisible();
+        const labels = await page.locator('.place-switches').evaluate(group => {
+            const rows = [...group.querySelectorAll('label')].map(label => {
+                const range = document.createRange();
+                range.selectNodeContents(label.lastChild);
+
+                return { name: label.textContent.trim(), text: range.getBoundingClientRect(), toggle: label.querySelector('input').getBoundingClientRect() };
+            });
+            const middle = box => (box.top + box.bottom) / 2;
+            const distance = (a, b) => Math.hypot(
+                Math.max(0, a.left - b.right, b.left - a.right), Math.max(0, a.top - b.bottom, b.top - a.bottom),
+            );
+
+            return rows.map(({ name, text, toggle }) => ({
+                name,
+                offset: Math.abs(middle(text) - middle(toggle)),
+                lineHeight: text.height,
+                nearest: rows.toSorted((a, b) => distance(text, a.toggle) - distance(text, b.toggle))[0].name,
+                column: Math.round(toggle.left),
+            }));
+        });
+        expect(labels.map(({ name }) => name)).toEqual(['Beschriftungen', 'Städte', 'Kartennebel', 'Wiki-Städte']);
+        for (const { name, offset, lineHeight, nearest } of labels) {
+            expect(offset, `${name}, ${width} px`).toBeLessThanOrEqual(4);
+            expect(lineHeight, `${name}, ${width} px`).toBeLessThan(24);
+            expect(nearest, `${width} px`).toBe(name);
+        }
+        expect(new Set(labels.map(({ column }) => column)).size, `${width} px`).toBe(columns);
+    }
+});
+
+test('unlock signs show the whole region name on small screens', async ({ page }) => {
+    test.setTimeout(120_000);
+    await page.setViewportSize({ width: 1440, height: 1000 });
+    await login(page, fixture('country-admin').email);
+    await visitFogMap(page, 66.66667, 171, 5);
+    await page.setViewportSize({ width: 375, height: 720 });
+    const sign = page.locator('#map').getByRole('button', { name: /^Tschukotka für/ });
+    await expect(sign).toBeInViewport();
+    const cutOff = await sign.evaluate(button => {
+        const name = button.querySelector('span');
+        const measure = (region, limit) => {
+            name.textContent = region;
+            const { height } = button.getBoundingClientRect();
+
+            return name.scrollWidth <= name.clientWidth && height <= limit ? [] : [[region, name.scrollWidth, name.clientWidth, height]];
+        };
+        const regions = ['Tschukotka', 'Nordwest-Territorien', 'New York (Bundesstaat)', 'District of Columbia', 'Washington'];
+        const offers = regions.flatMap(region => measure(region, 62));
+        button.querySelector('strong').className = 'country-notice';
+        button.querySelector('strong').textContent = 'Erscheint mit dem nächsten Update';
+
+        // The map reserves 41 px above and below the centre of a sign with a notice.
+        return [...offers, ...regions.flatMap(region => measure(region, 76))];
+    });
+    expect(cutOff).toEqual([]);
+});
+
 test('New Jersey unlocks its coastal places separately from New York', async ({ page }) => {
     test.setTimeout(150_000);
     await page.setViewportSize({ width: 1440, height: 1000 });

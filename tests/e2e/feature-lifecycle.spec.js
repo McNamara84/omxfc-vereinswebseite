@@ -202,6 +202,8 @@ countryTest('admin world view hides offers and a price change requires a fresh c
     await fog.uncheck();
     await expect(buttons).toHaveCount(0);
     await fog.check();
+    // At the initial zoom level, Beljeq and Doyzland share one sign.
+    await page.locator('#map .leaflet-control-zoom-in').click();
     await page.getByRole('button', { name: 'Beljeq für 10 Baxx freischalten' }).click();
     const dialog = page.locator('[data-country-dialog]');
     const editor = await page.context().newPage();
