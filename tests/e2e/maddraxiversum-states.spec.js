@@ -951,3 +951,53 @@ test('Yukon unlocks the historical Citysphere and Central Tower independently of
     await expect(dialog.getByLabel('Beschriftungen')).not.toBeChecked();
     await expect(dialog.locator('[data-plan-title]')).toHaveText('Der letzte Ausbruch');
 });
+
+test('Alaska opens Berbow and the historical tavern without buying the Expedition', async ({ page }) => {
+    test.setTimeout(210_000);
+    await page.setViewportSize({ width: 1440, height: 980 });
+    await login(page, fixture('district-admin').email);
+    await visitFogMap(page, 64.5, -153.8, 10);
+    const map = page.locator('#map');
+    const berbow = () => map.evaluate(element =>
+        JSON.parse(element.dataset.places).filter(place => place.name === 'Berbow' && place.visibleWithFog).length
+    );
+    expect(await berbow()).toBe(0);
+    await map.getByRole('button', { name: /Alaska .*20 Baxx freischalten/ }).click();
+    const purchase = page.waitForResponse('**/laender/alaska/freischalten');
+    await page.locator('[data-country-confirm]').click();
+    expect((await purchase).status()).toBe(201);
+    await expect.poll(berbow, { timeout: 30_000 }).toBe(1);
+    await ready(page, '[data-maddraxiversum-map]');
+    await visitFogMap(page, 65.636793, -168.090287);
+    await expectDetailTiles(page, '135/1048', 12, 60_000);
+    await map.getByRole('button', { name: 'Berbow · Fischerdorf', exact: true }).press('Enter');
+    await page.getByRole('button', { name: 'Zum Hafen von Berbow' }).click();
+    const dialog = page.getByRole('dialog', { name: 'Schauplätze in Alaska' });
+    const terrain = dialog.locator('.city-plan-map img');
+    const next = dialog.locator('[data-plan-next]');
+    const list = dialog.locator('[data-plan-landmarks]');
+    await expect(dialog.locator('[data-plan-groups]')).not.toContainText('Expedition');
+    await expect(dialog.locator('[data-plan-year]')).toHaveText('2556');
+    await expect(terrain).toHaveJSProperty('naturalWidth', 1152);
+    await next.press('Enter');
+    await expect(dialog.locator('[data-plan-year]')).toHaveText('2518');
+    await expect(list.getByRole('button')).toHaveCount(8);
+    await list.locator('[data-site="schenke"]').press('Space');
+    await next.press('Enter');
+    await expect(terrain).toHaveAttribute('src', /\/alaska\/schenke/);
+    await expect(terrain).toHaveJSProperty('naturalWidth', 1152);
+    await expect(list.getByRole('button')).toHaveCount(6);
+    const scan = await new AxeBuilder({ page })
+        .include('dialog[data-atlas="alaska"]')
+        .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
+        .analyze();
+    expect(scan.violations.map(({ id, nodes }) => [id, nodes.map(node => node.target)])).toEqual([]);
+    await page.setViewportSize({ width: 390, height: 844 });
+    await dialog.getByLabel('Beschriftungen').uncheck();
+    await list.locator('[data-site="geheimraum"]').click();
+    await expect(dialog.locator('[data-plan-title]')).toHaveText('Unter dem Keller');
+    await next.press('Enter');
+    await expect(terrain).toHaveAttribute('src', /\/alaska\/hafen/);
+    await expect(dialog.getByLabel('Beschriftungen')).not.toBeChecked();
+    await expect(dialog.locator('[data-plan-title]')).toHaveText('Das Ende der Fahrt');
+});

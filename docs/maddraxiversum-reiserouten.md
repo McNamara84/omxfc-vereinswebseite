@@ -115,7 +115,9 @@ Der [Atlas von Washington](maddraxiversum-washington.md) zeigt den Umstieg auf d
 
 Im [Yukon-Territorium](maddraxiversum-yukon.md) sind die Romanmarker für MX 65 bei Mayo und MX 68 am Autofriedhof mit Zyklus 3 sichtbar. Der Eissegler folgt den Flüssen und der Abstecher zur Grotte ist als Fußweg erfasst. Am Porcupine trennen sich die Wege von Matt und Aruula in die Verfolgung am Ufer und die Fahrt auf dem Floß.
 
-Grundlage für die 50 Romane und 48 Etappen sind die korrigierten Pläne `docs/plans/reiserouten/3-Expedition.md` und `docs/plans/reiserouten/4-Kratersee.md`. Der [Figma-Entwurf](https://www.figma.com/design/6Tau95fWdKDKxEzYjIWRUk/Maddraxiversum?node-id=271-230) und das [Prüfblatt](https://www.figma.com/design/6Tau95fWdKDKxEzYjIWRUk/Maddraxiversum?node-id=272-205) zeigen die Umsetzung am Kratersee.
+Mit [Alaska](maddraxiversum-alaska.md) und dem dritten Zyklus erscheinen die Romanmarker für MX 64, 69 und 70. Die Missionsstation teilt ihren neuen Uferpunkt mit dem Übergang zu MX 65. Am Porcupine folgt der Panzer ab der Rettung dem Tal bis Fort Yukon. Matt und Aruula gehen dort getrennt auf die Suche. Die geschätzte Fahrt nach Berbow folgt Tälern und Pässen. Ein Fußweg verbindet die Schmiede mit dem Hafen. Die PUUTIN und das Beiboot haben eigene Etappen. Am Strand beginnt der Fußweg aus MX 72.
+
+Grundlage für die 50 Romane und 52 Etappen sind die korrigierten Pläne `docs/plans/reiserouten/3-Expedition.md` und `docs/plans/reiserouten/4-Kratersee.md`. Der [Figma-Entwurf](https://www.figma.com/design/6Tau95fWdKDKxEzYjIWRUk/Maddraxiversum?node-id=271-230) und das [Prüfblatt](https://www.figma.com/design/6Tau95fWdKDKxEzYjIWRUk/Maddraxiversum?node-id=272-205) zeigen die Umsetzung am Kratersee.
 
 Beim Wechsel zu Expedition oder Kratersee passt die Karte den Ausschnitt automatisch an die sichtbaren Routen an. Ohne Nebel zeigt sie bei gemeinsamer Auswahl den Weg beider Zyklen über die Datumsgrenze. Einzelne Schauplätze und Reiseabschnitte lassen sich über „Romanliste“ und „Etappen“ aufrufen.
 
@@ -130,7 +132,7 @@ Beim Wechsel zu Expedition oder Kratersee passt die Karte den Ausschnitt automat
 | Bergwerk der Narod’kratow | 61,8° N, 133,5° O | 63,3° N, 132,7° O | rund 172 km | 200 km |
 | Bruthöhlen | 61,3° N, 127,0° O | 61,7° N, 129,5° O | rund 140 km | 150 km |
 
-Mit dem [Nordmeer](plans/maddraxiversum-nordmeer-2556.md) sind die Abschnitte der Expedition in der Beringsee im Grundzugang sichtbar. Der Nebel schneidet die Wege am Ufer ab. Ein sichtbarer Wasserabschnitt gibt weder die Angaben zu verdeckten Etappen noch den Küstenort Berbow frei. Beim Überqueren der Datumsgrenze zählen die Schnittpunkte beider Kartenränder entlang derselben Strecke.
+Mit dem [Nordmeer](plans/maddraxiversum-nordmeer-2556.md) sind die Abschnitte der Expedition in der Beringsee im Grundzugang sichtbar. Der Nebel schneidet die Wege am Ufer ab. Ein sichtbarer Wasserabschnitt gibt weder die Angaben zu verdeckten Etappen noch den Küstenort Berbow frei. Für das Fischerdorf ist Alaska erforderlich. Beim Überqueren der Datumsgrenze zählen die Schnittpunkte beider Kartenränder entlang derselben Strecke.
 
 Die [Pazifa-See](plans/maddraxiversum-pazifa-2556.md) ergänzt im Grundzugang MX 58 und 59 in Sub’Sisco. Die Kurzfassung von MX 58 spart den Weg durch die verdeckten Teile Calfooniens aus. Ab Z7 übernimmt das Ortszeichen den gemeinsamen Namen von MX 58 und 59. Die beiden Romanzeichen bleiben einzeln erreichbar.
 

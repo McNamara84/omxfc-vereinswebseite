@@ -49,7 +49,7 @@
                 <span data-plan-scale></span>
                 <small>Maddraxikon ·
                     @if (in_array($atlas, ['south-carolina', 'georgia', 'texx', 'arkansas'], true)) USGS 3DEP · @endif
-                    {{ $atlas === 'waashton' ? 'Copernicus DEM · NOAA' : 'Mapzen Terrain' }} · {{ $atlas === 'yukon' ? 'Natural Earth' : 'TIGERweb' }} · OpenFreeMap ·
+                    {{ $atlas === 'waashton' ? 'Copernicus DEM · NOAA' : 'Mapzen Terrain' }} · {{ in_array($atlas, ['yukon', 'alaska'], true) ? 'Natural Earth' : 'TIGERweb' }} · OpenFreeMap ·
                     <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap-Mitwirkende</a>
                 </small>
             </div>
@@ -64,7 +64,7 @@
                     <label>Kartennebel <input type="checkbox" class="toggle" data-plan-fog></label>
                 @endif
             </div>
-            @if (in_array($atlas, ['oregon', 'washington', 'britisch-kolumbien', 'yukon'], true))
+            @if (in_array($atlas, ['oregon', 'washington', 'britisch-kolumbien', 'yukon', 'alaska'], true))
                 <div data-plan-landmarks role="group" aria-label="Schauplätze im historischen Plan" hidden></div>
             @endif
             <article aria-live="polite" aria-atomic="true">

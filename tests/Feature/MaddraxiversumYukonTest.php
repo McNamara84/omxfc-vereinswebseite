@@ -173,7 +173,7 @@ test('MX 65 follows the Stewart to Mayo and MX 68 separates the raft from its pu
         ->and(array_last($bank['path']))->toBe($rescue['path'][0])
         ->and(array_last($raft['path']))->toBe($rescue['path'][1])
         ->and($rescue['path'])->toContain([67.416092, -140.93502])
-        ->and(array_last($rescue['path']))->toBe($legs->sole('book', 69)['path'][0]);
+        ->and(array_last($rescue['path']))->toBe($legs->where('book', 69)->sole('mode', 'land')['path'][0]);
 
     $url = route('maddraxiversum.journeys', 'ittalya');
     $this->actingAs($this->unlockedMapMember(['britisch-kolumbien'], [3]))->getJson($url)

@@ -87,7 +87,7 @@ countryTest('a member unlocks the map, Sveedi in the fog and Suizza in the table
     await expect(table.locator('caption')).toContainText('Südpolarmeer');
     const countries = [
         'suizza', 'doyzland', 'beljeq', 'fraace', 'britana', 'sveedi', 'thul-izela', 'new-york',
-        'new-jersey', 'sylvaania', 'district-of-columbia', 'maryland', 'floydaa', 'virginia', 'tennessee', 'north-carolina', 'south-carolina', 'georgia', 'texx', 'arkansas', 'new-mexico', 'oklahoma', 'arizona', 'nevada', 'calfoonien', 'oregon', 'washington', 'britisch-kolumbien', 'yukon',
+        'new-jersey', 'sylvaania', 'district-of-columbia', 'maryland', 'floydaa', 'virginia', 'tennessee', 'north-carolina', 'south-carolina', 'georgia', 'texx', 'arkansas', 'new-mexico', 'oklahoma', 'arizona', 'nevada', 'calfoonien', 'oregon', 'washington', 'britisch-kolumbien', 'yukon', 'alaska',
     ];
     const cycles = ['Meeraka', 'Expedition', 'Kratersee'];
     await expect(table.getByText('Zuerst Maddraxiversum freischalten')).toHaveCount(countries.length + cycles.length + 1);
@@ -110,6 +110,7 @@ countryTest('a member unlocks the map, Sveedi in the fog and Suizza in the table
     await expect(table.getByRole('row').filter({ hasText: 'Washington' })).toContainText('20 Baxx');
     await expect(table.getByRole('row').filter({ hasText: 'Britisch-Kolumbien' })).toContainText('20 Baxx');
     await expect(table.getByRole('row').filter({ hasText: 'Yukon-Territorium' })).toContainText('20 Baxx');
+    await expect(table.getByRole('row').filter({ hasText: 'Alaska' })).toContainText('20 Baxx');
     await expect(table.getByRole('row').filter({ hasText: 'Virginia' })).toContainText('30 Baxx');
     await expect(table.getByRole('row').filter({ hasText: 'Floydaa' })).toContainText('30 Baxx');
     await expect(table.getByRole('row').filter({ hasText: 'Maryland' })).toContainText('30 Baxx');
@@ -1614,9 +1615,10 @@ test('retry reloads a failed stylesheet for the Maddraxiversum map', async ({ pa
 });
 
 test('map search finds present-day names, respects the fog and works on a phone', async ({ page }) => {
-    test.setTimeout(90_000);
+    test.setTimeout(180_000);
     await page.setViewportSize({ width: 1440, height: 900 });
-    await login(page);
+    // Berbow belongs to Alaska. Keep that purchase out of this admin's map.
+    await login(page, fixture('without-alaska').email);
     await visitFogMap(page, 41.9, 12.5, 6);
     const open = page.getByRole('button', { name: 'Orte suchen' });
     const input = page.getByRole('combobox', { name: 'Ort oder Landschaft suchen' });
@@ -1631,10 +1633,13 @@ test('map search finds present-day names, respects the fog and works on a phone'
 
     await open.click();
     await input.fill('Berbow');
+    // An empty list is also possible while the landscape catalogue is loading.
+    const status = panel.getByRole('status');
+    await expect(status).toHaveText('Nichts gefunden. Orte in gesperrten Gebieten erscheinen erst nach der Freischaltung.', { timeout: 60_000 });
+    await expect(status).toBeVisible();
     await expect(panel.getByRole('option')).toHaveCount(0);
-    await expect(panel.getByText('Orte in gesperrten Gebieten erscheinen erst nach der Freischaltung.')).toBeVisible();
     await page.getByRole('checkbox', { name: 'Kartennebel' }).uncheck();
-    await expect(panel.getByRole('option')).toHaveCount(1);
+    await expect(panel.getByRole('option')).toHaveText([/Berbow/]);
 
     // Im Querformat bleiben Trefferzahl und Treffer neben dem Feedback-Knopf erreichbar.
     await page.setViewportSize({ width: 844, height: 390 });

@@ -1,0 +1,3905 @@
+{
+    "name": "Alaska",
+    "sections": {
+        "lage": {
+            "group": "Karte",
+            "name": "Z4 · Lage",
+            "title": "Am Rand der Pazifa-See",
+            "category": "Meeraka",
+            "year": "2556",
+            "description": "Die Inselkette im Südwesten reicht über die Datumsgrenze. Im Norden grenzt Alaska an das Polarmeer. Die Küste lässt sich mit und ohne Kartennebel prüfen.",
+            "note": "",
+            "url": "https://de.maddraxikon.com/index.php?title=Alaska&oldid=125188",
+            "next": "alaska",
+            "points": [],
+            "more": [
+                {
+                    "heading": "Kartengrundlage",
+                    "text": "Höhen und Gewässer folgen dem Gelände. Die Ausdehnung von Schnee und Eis für 2556 ist angenähert."
+                }
+            ],
+            "mapImage": "karte-lage",
+            "zoom": 4,
+            "origin": [
+                -328,
+                718
+            ],
+            "scale": 1,
+            "scaleWidth": 89,
+            "distance": "400 km",
+            "labels": [
+                {
+                    "name": "Alaska",
+                    "x": 629,
+                    "y": 419,
+                    "kind": "track"
+                }
+            ]
+        },
+        "alaska": {
+            "group": "Karte",
+            "name": "Z5 · Gebiet",
+            "title": "Alaska",
+            "category": "Kanda",
+            "year": "2556",
+            "description": "Zwischen den verschneiten Kämmen liegt das mildere Tal des Yukon. Ganz im Westen wachsen Gräser und Büsche an den Felsen der Beringstraße.",
+            "note": "",
+            "url": "https://de.maddraxikon.com/index.php?title=Alaska&oldid=125188",
+            "next": "tal",
+            "points": [],
+            "more": [
+                {
+                    "heading": "Kartengrundlage",
+                    "text": "Höhen und Gewässer folgen dem Gelände. Die Ausdehnung von Schnee und Eis für 2556 ist angenähert."
+                }
+            ],
+            "mapImage": "karte-alaska",
+            "zoom": 5,
+            "origin": [
+                21,
+                1795
+            ],
+            "scale": 1,
+            "scaleWidth": 92,
+            "distance": "200 km",
+            "labels": [
+                {
+                    "name": "Alaska",
+                    "x": 590,
+                    "y": 403,
+                    "kind": "track"
+                }
+            ]
+        },
+        "tal": {
+            "group": "Karte",
+            "name": "Z6 · Tal",
+            "title": "Über das Gebirge",
+            "category": "Yukon",
+            "year": "2556",
+            "description": "Im Osten liegt Fort Yukon am breiten Fluss. Im Westen ragt das Horn von Kanda in die Beringstraße. Für die Fahrt zwischen beiden brauchte die Gruppe Wochen.",
+            "note": "",
+            "url": "https://de.maddraxikon.com/index.php?title=Alaska&oldid=125188",
+            "next": "sueden",
+            "points": [
+                {
+                    "site": "fort-yukon",
+                    "x": 1077,
+                    "y": 296,
+                    "width": 125,
+                    "direction": "Am Yukon südwestlich des Waldes, nahe der Mündung des Porcupine.",
+                    "marker": true,
+                    "labelX": 926,
+                    "labelY": 296,
+                    "next": "fort-yukon"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Fort Yukon",
+                    "text": "Am Yukon südwestlich des Waldes, nahe der Mündung des Porcupine."
+                }
+            ],
+            "mapImage": "karte-tal",
+            "zoom": 6,
+            "origin": [
+                504,
+                3794
+            ],
+            "scale": 1,
+            "scaleWidth": 74,
+            "distance": "75 km",
+            "labels": [
+                {
+                    "name": "Alaska",
+                    "x": 528,
+                    "y": 279,
+                    "kind": "track"
+                }
+            ]
+        },
+        "sueden": {
+            "group": "Karte",
+            "name": "Z7 · Süden",
+            "title": "Im Eis der Fjorde",
+            "category": "Südosten",
+            "year": "2556",
+            "description": "Die Küste ist in Inseln und tiefe Meeresarme gegliedert. In diesen Passagen waren Matt, Aruula und Aiko im Juli 2518 mit ihrem Eissegler unterwegs.",
+            "note": "",
+            "url": "https://de.maddraxikon.com/index.php?title=Eisw%C3%BCste_(Meeraka)&oldid=123787",
+            "next": "fluesse",
+            "points": [
+                {
+                    "site": "juneau",
+                    "x": 747,
+                    "y": 482,
+                    "width": 85,
+                    "direction": "An der Küste zwischen der Mission im Süden und Skagway im Norden.",
+                    "marker": true,
+                    "labelX": 773,
+                    "labelY": 482,
+                    "next": "juneau"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Juneau",
+                    "text": "An der Küste zwischen der Mission im Süden und Skagway im Norden."
+                }
+            ],
+            "mapImage": "karte-sueden",
+            "zoom": 7,
+            "origin": [
+                3402,
+                9335
+            ],
+            "scale": 1,
+            "scaleWidth": 79,
+            "distance": "50 km"
+        },
+        "fluesse": {
+            "group": "Karte",
+            "name": "Z8 · Flüsse",
+            "title": "Zwei Flüsse",
+            "category": "Binnenland",
+            "year": "2556",
+            "description": "Der Porcupine nähert sich von Nordosten dem Yukon. Wo sich die Flussarme im weiten Becken auffächern, liegen die Trümmer von Fort Yukon.",
+            "note": "",
+            "url": "https://de.maddraxikon.com/index.php?title=Porcupine_River&oldid=124129",
+            "next": "becken",
+            "points": [
+                {
+                    "site": "fort-yukon",
+                    "x": 551,
+                    "y": 412,
+                    "width": 125,
+                    "direction": "Am Yukon südwestlich des Waldes, nahe der Mündung des Porcupine.",
+                    "marker": true,
+                    "labelX": 400,
+                    "labelY": 412,
+                    "next": "fort-yukon"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Fort Yukon",
+                    "text": "Am Yukon südwestlich des Waldes, nahe der Mündung des Porcupine."
+                }
+            ],
+            "mapImage": "karte-fluesse",
+            "zoom": 8,
+            "origin": [
+                5774,
+                15947
+            ],
+            "scale": 1,
+            "scaleWidth": 82,
+            "distance": "20 km"
+        },
+        "becken": {
+            "group": "Karte",
+            "name": "Z9 · Becken",
+            "title": "Ein Tal ohne Eis",
+            "category": "MX 69",
+            "year": "2556",
+            "description": "Schon im September 2518 herrschten hier zwanzig Grad. Das Gras und die Büsche im Tal heben sich vom kahleren Hochland ab.",
+            "note": "",
+            "url": "https://de.maddraxikon.com/index.php?title=Fort_Yukon&oldid=125189",
+            "next": "ufer",
+            "points": [
+                {
+                    "site": "fort-yukon",
+                    "x": 563,
+                    "y": 417,
+                    "width": 125,
+                    "direction": "Am Yukon südwestlich des Waldes, nahe der Mündung des Porcupine.",
+                    "marker": true,
+                    "labelX": 412,
+                    "labelY": 417,
+                    "next": "fort-yukon"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Fort Yukon",
+                    "text": "Am Yukon südwestlich des Waldes, nahe der Mündung des Porcupine."
+                }
+            ],
+            "mapImage": "karte-becken",
+            "zoom": 9,
+            "origin": [
+                12087,
+                32301
+            ],
+            "scale": 1,
+            "scaleWidth": 82,
+            "distance": "10 km"
+        },
+        "ufer": {
+            "group": "Karte",
+            "name": "Z10 · Ufer",
+            "title": "Der breite Yukon",
+            "category": "MX 69",
+            "year": "2556",
+            "description": "Im Talkessel wirkte der Fluss auf Matt wie ein See. Die Ruinen liegen am Ufer zwischen den Seitenarmen, vor einem grasbewachsenen Hügel.",
+            "note": "",
+            "url": "https://de.maddraxikon.com/index.php?title=Fort_Yukon&oldid=125189",
+            "next": "wald",
+            "points": [
+                {
+                    "site": "fort-yukon",
+                    "x": 550,
+                    "y": 429,
+                    "width": 125,
+                    "direction": "Am Yukon südwestlich des Waldes, nahe der Mündung des Porcupine.",
+                    "marker": true,
+                    "labelX": 399,
+                    "labelY": 429,
+                    "next": "fort-yukon"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Fort Yukon",
+                    "text": "Am Yukon südwestlich des Waldes, nahe der Mündung des Porcupine."
+                }
+            ],
+            "mapImage": "karte-ufer",
+            "zoom": 10,
+            "origin": [
+                24750,
+                65008
+            ],
+            "scale": 1,
+            "scaleWidth": 82,
+            "distance": "5 km"
+        },
+        "wald": {
+            "group": "Karte",
+            "name": "Z11 · Wald",
+            "title": "Hinter dem Hügel",
+            "category": "Fort yukon",
+            "year": "2556",
+            "description": "Birken und Fichten bilden hinter der Stadt einen Wald. Dort fand GRÜN nach der Reise im Körper Aruulas eine neue Heimat.",
+            "note": "",
+            "url": "https://de.maddraxikon.com/index.php?title=GR%C3%9CN_(Mutation)&oldid=123052",
+            "next": "fort-yukon",
+            "points": [
+                {
+                    "site": "fort-yukon",
+                    "x": 576,
+                    "y": 406,
+                    "width": 125,
+                    "direction": "Am Yukon südwestlich des Waldes, nahe der Mündung des Porcupine.",
+                    "marker": true,
+                    "labelX": 425,
+                    "labelY": 406,
+                    "next": "fort-yukon"
+                },
+                {
+                    "site": "gruen",
+                    "x": 621,
+                    "y": 350,
+                    "width": 125,
+                    "direction": "Nordöstlich der Ruinen von Fort Yukon hinter dem Grashügel.",
+                    "marker": true,
+                    "labelX": 647,
+                    "labelY": 350,
+                    "next": "gruen"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Fort Yukon",
+                    "text": "Am Yukon südwestlich des Waldes, nahe der Mündung des Porcupine."
+                },
+                {
+                    "heading": "GRÜNs Wald",
+                    "text": "Nordöstlich der Ruinen von Fort Yukon hinter dem Grashügel."
+                }
+            ],
+            "mapImage": "karte-wald",
+            "zoom": 11,
+            "origin": [
+                50023,
+                130468
+            ],
+            "scale": 1,
+            "scaleWidth": 99,
+            "distance": "3 km"
+        },
+        "fort-yukon": {
+            "group": "Karte",
+            "name": "Z12 · Stadt",
+            "title": "Fort Yukon",
+            "category": "Ruinenstadt",
+            "year": "2556",
+            "description": "Gras und Gestrüpp überwuchern die geraden Straßen. Nur wenige mehrstöckige Häuser blieben erhalten. Im Ortsplan von 2518 führen die Nummern zu den Schauplätzen.",
+            "note": "",
+            "url": "https://de.maddraxikon.com/index.php?title=Fort_Yukon&oldid=125189",
+            "next": "stadt",
+            "points": [
+                {
+                    "site": "fort-yukon",
+                    "x": 576,
+                    "y": 406,
+                    "width": 125,
+                    "direction": "Am Yukon südwestlich des Waldes, nahe der Mündung des Porcupine.",
+                    "marker": true,
+                    "labelX": 425,
+                    "labelY": 406,
+                    "next": "stadt"
+                },
+                {
+                    "site": "gruen",
+                    "x": 666,
+                    "y": 295,
+                    "width": 125,
+                    "direction": "Nordöstlich der Ruinen von Fort Yukon hinter dem Grashügel.",
+                    "marker": true,
+                    "labelX": 692,
+                    "labelY": 295,
+                    "next": "gruen"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Fort Yukon",
+                    "text": "Am Yukon südwestlich des Waldes, nahe der Mündung des Porcupine."
+                },
+                {
+                    "heading": "GRÜNs Wald",
+                    "text": "Nordöstlich der Ruinen von Fort Yukon hinter dem Grashügel."
+                }
+            ],
+            "mapImage": "karte-fort-yukon",
+            "zoom": 12,
+            "origin": [
+                100622,
+                261341
+            ],
+            "scale": 1,
+            "scaleWidth": 132,
+            "distance": "2 km"
+        },
+        "nordkueste": {
+            "group": "Landschaft",
+            "name": "Nordküste",
+            "title": "Am nördlichen Rand",
+            "category": "Polarmeer",
+            "year": "2556",
+            "description": "Niedrige Küstenflächen und Lagunen prägen den Übergang zum Polarmeer. Die Ausdehnung von Schnee und Treibeis ist aus dem Gelände und den Klimahinweisen abgeleitet.",
+            "note": "",
+            "url": "https://de.maddraxikon.com/index.php?title=Eisw%C3%BCste_(Meeraka)&oldid=123787",
+            "next": "delta",
+            "points": [],
+            "more": [
+                {
+                    "heading": "Kartengrundlage",
+                    "text": "Höhen und Gewässer folgen dem Gelände. Die Ausdehnung von Schnee und Eis für 2556 ist angenähert."
+                }
+            ],
+            "mapImage": "karte-nordkueste",
+            "zoom": 7,
+            "origin": [
+                2004,
+                6796
+            ],
+            "scale": 1,
+            "scaleWidth": 73,
+            "distance": "30 km"
+        },
+        "delta": {
+            "group": "Landschaft",
+            "name": "Yukon-Delta",
+            "title": "Das Delta",
+            "category": "Westküste",
+            "year": "2556",
+            "description": "An der Westküste verzweigt sich der Yukon in mehrere Arme. Für die Flussmündung folgt die Karte dem tatsächlichen Delta am Beringmeer. Berbow liegt weiter nördlich.",
+            "note": "",
+            "url": "https://de.maddraxikon.com/index.php?title=Yukon_River&oldid=125198",
+            "next": "aleuten",
+            "points": [],
+            "more": [
+                {
+                    "heading": "Kartengrundlage",
+                    "text": "Höhen und Gewässer folgen dem Gelände. Die Ausdehnung von Schnee und Eis für 2556 ist angenähert."
+                }
+            ],
+            "mapImage": "karte-delta",
+            "zoom": 9,
+            "origin": [
+                5115,
+                35374
+            ],
+            "scale": 1,
+            "scaleWidth": 72,
+            "distance": "10 km"
+        },
+        "aleuten": {
+            "group": "Landschaft",
+            "name": "Inselkette",
+            "title": "Über den Kartenrand",
+            "category": "Datumsgrenze",
+            "year": "2556",
+            "description": "Die westlichen Inseln Alaskas reichen über den 180. Längengrad. Ihre Lage und Höhe folgen dem Geländemodell. Für die Orte gibt es keine zusätzlichen Romanbelege.",
+            "note": "",
+            "url": "https://de.maddraxikon.com/index.php?title=Alaska&oldid=125188",
+            "next": "steppe",
+            "points": [],
+            "more": [
+                {
+                    "heading": "Kartengrundlage",
+                    "text": "Höhen und Gewässer folgen dem Gelände. Die Ausdehnung von Schnee und Eis für 2556 ist angenähert."
+                }
+            ],
+            "mapImage": "karte-aleuten",
+            "zoom": 8,
+            "origin": [
+                -576,
+                21292
+            ],
+            "scale": 1,
+            "scaleWidth": 81,
+            "distance": "30 km"
+        },
+        "steppe": {
+            "group": "Landschaft",
+            "name": "Fels und Steppe",
+            "title": "Pflanzen zwischen Felsen",
+            "category": "Westküste",
+            "year": "2556",
+            "description": "Steter Wind hat Sand abgetragen. Steppengras, Schlingkraut und Brabeelenbüsche fassen Fuß. Unweit der Felsküste schützt die Bucht von Berbow die Boote.",
+            "note": "",
+            "url": "https://de.maddraxikon.com/index.php?title=Horn_von_Kanda&oldid=125192",
+            "next": "inseln",
+            "points": [
+                {
+                    "site": "berbow",
+                    "x": 573,
+                    "y": 383,
+                    "width": 85,
+                    "direction": "Am Ostrand der nach Westen geöffneten Hafenbucht nördlich von Wales.",
+                    "marker": true,
+                    "labelX": 599,
+                    "labelY": 383,
+                    "next": "berbow"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Berbow",
+                    "text": "Am Ostrand der nach Westen geöffneten Hafenbucht nördlich von Wales."
+                }
+            ],
+            "mapImage": "karte-steppe",
+            "zoom": 11,
+            "origin": [
+                16772,
+                133837
+            ],
+            "scale": 1,
+            "scaleWidth": 95,
+            "distance": "3 km",
+            "labels": [
+                {
+                    "name": "Horn von Kanda",
+                    "x": 807,
+                    "y": 550,
+                    "kind": "track"
+                }
+            ]
+        },
+        "inseln": {
+            "group": "Südosten",
+            "name": "Küste",
+            "title": "Die Inselpassagen",
+            "category": "MX 64–65",
+            "year": "2556",
+            "description": "Vor Juneau verbrachten die Reisenden eine Nacht in einer alten Mission. Der Punkt an der geschützten Küste verknüpft die Ankunft und die Weiterfahrt nach Norden.",
+            "note": "",
+            "url": "https://de.maddraxikon.com/index.php?title=Quell_der_Tr%C3%A4ume&oldid=123055",
+            "next": "mission",
+            "points": [
+                {
+                    "site": "mission",
+                    "x": 698,
+                    "y": 373,
+                    "width": 176,
+                    "direction": "Am Ufer einer Insel in der südöstlichen Passage, südlich von Juneau.",
+                    "marker": true,
+                    "labelX": 724,
+                    "labelY": 373,
+                    "next": "mission"
+                },
+                {
+                    "site": "juneau",
+                    "x": 523,
+                    "y": 68,
+                    "width": 85,
+                    "direction": "An der Küste zwischen der Mission im Süden und Skagway im Norden.",
+                    "marker": true,
+                    "labelX": 549,
+                    "labelY": 68,
+                    "next": "juneau"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Missionsstation",
+                    "text": "Am Ufer einer Insel in der südöstlichen Passage, südlich von Juneau."
+                },
+                {
+                    "heading": "Juneau",
+                    "text": "An der Küste zwischen der Mission im Süden und Skagway im Norden."
+                }
+            ],
+            "mapImage": "karte-inseln",
+            "zoom": 7,
+            "origin": [
+                3626,
+                9749
+            ],
+            "scale": 1,
+            "scaleWidth": 74,
+            "distance": "50 km"
+        },
+        "mission": {
+            "group": "Südosten",
+            "name": "Mission",
+            "title": "Missionsstation",
+            "category": "Früherer ort",
+            "year": "2556",
+            "description": "Am 10. Juli 2518 erschienen Traumbilder über dem Holzbau. Der Pflanzengott GRÜN hatte unter dem steinernen Altar auf Hilfe gewartet.",
+            "note": "",
+            "url": "https://de.maddraxikon.com/index.php?title=Missionsstation_(Alaska)&oldid=125197",
+            "next": "kapelle",
+            "points": [
+                {
+                    "site": "mission",
+                    "x": 608,
+                    "y": 404,
+                    "width": 176,
+                    "direction": "Am Ufer einer Insel in der südöstlichen Passage, südlich von Juneau.",
+                    "marker": true,
+                    "labelX": 634,
+                    "labelY": 404,
+                    "next": "kapelle"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Missionsstation",
+                    "text": "Am Ufer einer Insel in der südöstlichen Passage, südlich von Juneau."
+                }
+            ],
+            "mapImage": "karte-mission",
+            "zoom": 12,
+            "origin": [
+                137778,
+                323492
+            ],
+            "scale": 1,
+            "scaleWidth": 95,
+            "distance": "2 km"
+        },
+        "juneau": {
+            "group": "Südosten",
+            "name": "Juneau",
+            "title": "Juneau",
+            "category": "Stadtort",
+            "year": "2556",
+            "description": "Von Alaskas früherer Hauptstadt segelte die Gruppe weiter. Aruula schmolz auffallend viel Schnee für ihren Durst. Über heutige Bewohner ist nichts überliefert.",
+            "note": "",
+            "url": "https://de.maddraxikon.com/index.php?title=Juneau&oldid=125196",
+            "next": "skagway",
+            "points": [
+                {
+                    "site": "juneau",
+                    "x": 576,
+                    "y": 406,
+                    "width": 85,
+                    "direction": "An der Küste zwischen der Mission im Süden und Skagway im Norden.",
+                    "marker": true,
+                    "labelX": 602,
+                    "labelY": 406,
+                    "next": "skagway"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Juneau",
+                    "text": "An der Küste zwischen der Mission im Süden und Skagway im Norden."
+                }
+            ],
+            "mapImage": "karte-juneau",
+            "zoom": 12,
+            "origin": [
+                132186,
+                313748
+            ],
+            "scale": 1,
+            "scaleWidth": 100,
+            "distance": "2 km"
+        },
+        "ausfahrt": {
+            "group": "Südosten",
+            "name": "Eissegler",
+            "title": "Kurs nach Norden",
+            "category": "Juli 2518",
+            "year": "2518",
+            "description": "Die Meerengen geben dem Eissegler seinen Weg vor. Nach der Abfahrt von Juneau liegt Skagway auf der Strecke zu den Quellseen des Yukon.",
+            "note": "Der goldene Kurs ist geschätzt. Der Kartennebel folgt den freigeschalteten Gebieten.",
+            "url": "https://de.maddraxikon.com/index.php?title=Die_gl%C3%A4serne_Oase&oldid=123708",
+            "next": "skagway",
+            "points": [
+                {
+                    "site": "juneau",
+                    "x": 653,
+                    "y": 532,
+                    "width": 85,
+                    "direction": "An der Küste zwischen der Mission im Süden und Skagway im Norden.",
+                    "marker": true,
+                    "labelX": 679,
+                    "labelY": 532,
+                    "next": "juneau"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Juneau",
+                    "text": "An der Küste zwischen der Mission im Süden und Skagway im Norden."
+                }
+            ],
+            "cycle": 3,
+            "mapImage": "weg-ausfahrt",
+            "zoom": 10,
+            "origin": [
+                32538,
+                78006
+            ],
+            "scale": 1,
+            "scaleWidth": 125,
+            "distance": "10 km"
+        },
+        "skagway": {
+            "group": "Südosten",
+            "name": "Skagway",
+            "title": "Skagway",
+            "category": "Ruinenort",
+            "year": "2556",
+            "description": "Als die Expedition hier vorbeikam, stand nur noch die Ruine des steinernen Rathauses. Sie ist der Bezugspunkt des Ortsblatts. Eine bewohnte Stadt ist nicht belegt.",
+            "note": "",
+            "url": "https://de.maddraxikon.com/index.php?title=Skagway&oldid=125194",
+            "next": "dyea",
+            "points": [
+                {
+                    "site": "skagway",
+                    "x": 576,
+                    "y": 406,
+                    "width": 95,
+                    "direction": "Am Kopf des östlichen Fjordarms südöstlich von Dyea.",
+                    "marker": true,
+                    "labelX": 602,
+                    "labelY": 406,
+                    "next": "dyea"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Skagway",
+                    "text": "Am Kopf des östlichen Fjordarms südöstlich von Dyea."
+                }
+            ],
+            "mapImage": "karte-skagway",
+            "zoom": 12,
+            "origin": [
+                129582,
+                307230
+            ],
+            "scale": 1,
+            "scaleWidth": 103,
+            "distance": "2 km"
+        },
+        "dyea": {
+            "group": "Südosten",
+            "name": "Dyea",
+            "title": "Dyea am Taiya",
+            "category": "Rückblick",
+            "year": "1898",
+            "description": "Der zweite Ausgangsort der Goldsucher lag am benachbarten Fjordarm. Schon vor der Kometenkatastrophe war Dyea aufgegeben. Die Markierung gilt nur für den Rückblick.",
+            "note": "",
+            "url": "https://de.maddraxikon.com/index.php?title=Skagway&oldid=125194",
+            "next": "chilkoot",
+            "points": [
+                {
+                    "site": "dyea",
+                    "x": 572,
+                    "y": 439,
+                    "width": 72,
+                    "direction": "Am westlichen Fjordarm nordwestlich von Skagway.",
+                    "marker": true,
+                    "labelX": 474,
+                    "labelY": 439,
+                    "next": "chilkoot"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Dyea",
+                    "text": "Am westlichen Fjordarm nordwestlich von Skagway."
+                }
+            ],
+            "mapImage": "karte-dyea",
+            "zoom": 12,
+            "origin": [
+                129474,
+                306945
+            ],
+            "scale": 1,
+            "scaleWidth": 103,
+            "distance": "2 km"
+        },
+        "chilkoot": {
+            "group": "Südosten",
+            "name": "Chilkoot Pass",
+            "title": "Chilkoot Pass",
+            "category": "Grenze",
+            "year": "2556",
+            "description": "Die Passhöhe markiert die Grenze zu Britisch-Kolumbien. Von der Küste bei Skagway führt der Anstieg zu den Seen auf der anderen Seite des Gebirges.",
+            "note": "",
+            "url": "https://de.maddraxikon.com/index.php?title=Skagway&oldid=125194",
+            "next": "highway",
+            "points": [],
+            "more": [
+                {
+                    "heading": "Kartengrundlage",
+                    "text": "Höhen und Gewässer folgen dem Gelände. Die Ausdehnung von Schnee und Eis für 2556 ist angenähert."
+                }
+            ],
+            "mapImage": "karte-chilkoot",
+            "zoom": 12,
+            "origin": [
+                129803,
+                305869
+            ],
+            "scale": 1,
+            "scaleWidth": 104,
+            "distance": "2 km",
+            "worldLabels": [
+                {
+                    "name": "Chilkoot Pass",
+                    "x": 576,
+                    "y": 406,
+                    "kind": "track"
+                }
+            ]
+        },
+        "pass": {
+            "group": "Südosten",
+            "name": "Passquerung",
+            "title": "Am Chilkoot Pass",
+            "category": "Grenze",
+            "year": "2518",
+            "description": "Von Skagway aus führt die angenäherte Querung zum Lake Lindeman in Britisch-Kolumbien. Wie die Gruppe den Eissegler über den Kamm brachte, bleibt offen.",
+            "note": "Die Passhöhe liegt an der Grenze zu Britisch-Kolumbien. Der angenäherte Verlauf setzt sich im Nachbargebiet fort.",
+            "url": "https://de.maddraxikon.com/index.php?title=Skagway&oldid=125194",
+            "next": "highway",
+            "points": [],
+            "more": [
+                {
+                    "heading": "Kartengrundlage",
+                    "text": "Der Kurs zwischen den belegten Stationen ist geschätzt."
+                }
+            ],
+            "cycle": 3,
+            "mapImage": "weg-pass",
+            "zoom": 12,
+            "origin": [
+                129803,
+                305869
+            ],
+            "scale": 1,
+            "scaleWidth": 104,
+            "distance": "2 km",
+            "worldLabels": [
+                {
+                    "name": "Chilkoot Pass",
+                    "x": 576,
+                    "y": 406,
+                    "kind": "track"
+                }
+            ]
+        },
+        "highway": {
+            "group": "Südosten",
+            "name": "1999",
+            "title": "Alaska Highway",
+            "category": "Rückblick",
+            "year": "1999",
+            "description": "1999 reiste Matt mit einem Wohnmobil durch die Wälder. Schneeberge und wilde Flüsse blieben ihm in Erinnerung. Das Kartenfenster zeigt ein Stück des Korridors.",
+            "note": "",
+            "url": "https://de.maddraxikon.com/index.php?title=Alaska_Highway&oldid=122946",
+            "next": "eiswueste",
+            "points": [
+                {
+                    "site": "highway",
+                    "x": 986,
+                    "y": 462,
+                    "width": 165,
+                    "direction": "Im Osten Alaskas im Korridor des früheren Alaska Highway.",
+                    "marker": true,
+                    "labelX": 795,
+                    "labelY": 462,
+                    "next": "eiswueste"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Alaska Highway",
+                    "text": "Im Osten Alaskas im Korridor des früheren Alaska Highway."
+                }
+            ],
+            "mapImage": "karte-highway",
+            "zoom": 12,
+            "origin": [
+                107241,
+                283616
+            ],
+            "scale": 1,
+            "scaleWidth": 117,
+            "distance": "2 km"
+        },
+        "eiswueste": {
+            "group": "Südosten",
+            "name": "Eiswüste",
+            "title": "Unter Schnee",
+            "category": "Zeitvergleich",
+            "year": "2556",
+            "description": "Auf der Reise von 2518 prägten Eis, tote Bäume und gefrorene Flüsse die Landschaft. Die einstige Fernstraße ist auf der Karte von 2556 kein befahrbarer Weg.",
+            "note": "",
+            "url": "https://de.maddraxikon.com/index.php?title=Alaska_Highway&oldid=122946",
+            "next": "highway",
+            "points": [],
+            "more": [
+                {
+                    "heading": "Kartengrundlage",
+                    "text": "Höhen und Gewässer folgen dem Gelände. Die Ausdehnung von Schnee und Eis für 2556 ist angenähert."
+                }
+            ],
+            "mapImage": "karte-eiswueste",
+            "zoom": 12,
+            "origin": [
+                107241,
+                283616
+            ],
+            "scale": 1,
+            "scaleWidth": 117,
+            "distance": "2 km"
+        },
+        "kapelle": {
+            "group": "Südosten",
+            "name": "Kapelle",
+            "title": "Die Missionskapelle",
+            "category": "Schnitt",
+            "year": "2518",
+            "description": "Der breite Holzbau trägt ein Kreuz am Giebel. Hinter den vernagelten oder blinden Fenstern lag ein fast leerer Gebetsraum. Wähle eine Nummer im Schnitt.",
+            "note": "Schematischer Schnitt durch die Missionsstation. Der unterirdische Gang und die Raumaufteilung sind angenähert.",
+            "url": "https://de.maddraxikon.com/index.php?title=Missionsstation_(Alaska)&oldid=125197",
+            "next": "kapelle",
+            "nextSite": "glas",
+            "points": [
+                {
+                    "site": "holzbau",
+                    "x": 325,
+                    "y": 310,
+                    "width": 90,
+                    "direction": "Links im Schnitt unter dem schneebedeckten Dach.",
+                    "marker": true,
+                    "labelX": 280,
+                    "labelY": 349,
+                    "next": "kapelle",
+                    "nextSite": "glas",
+                    "pinNumber": 1
+                },
+                {
+                    "site": "glas",
+                    "x": 567,
+                    "y": 249,
+                    "width": 72,
+                    "direction": "In der Mitte des oberen Giebels über dem Altar.",
+                    "marker": true,
+                    "labelX": 531,
+                    "labelY": 288,
+                    "next": "kapelle",
+                    "nextSite": "anbau",
+                    "pinNumber": 2
+                },
+                {
+                    "site": "anbau",
+                    "x": 917,
+                    "y": 426,
+                    "width": 72,
+                    "direction": "Rechts außen unter dem offenen Seitendach.",
+                    "marker": true,
+                    "labelX": 881,
+                    "labelY": 465,
+                    "next": "kapelle",
+                    "nextSite": "oefen",
+                    "pinNumber": 3
+                },
+                {
+                    "site": "oefen",
+                    "x": 419,
+                    "y": 423,
+                    "width": 72,
+                    "direction": "Im linken Teil der Kapelle, westlich des Altars.",
+                    "marker": true,
+                    "labelX": 383,
+                    "labelY": 462,
+                    "next": "kapelle",
+                    "nextSite": "altar",
+                    "pinNumber": 4
+                },
+                {
+                    "site": "altar",
+                    "x": 567,
+                    "y": 389,
+                    "width": 72,
+                    "direction": "Mittig unter dem Fenster, direkt über dem Versteck.",
+                    "marker": true,
+                    "labelX": 531,
+                    "labelY": 350,
+                    "next": "kapelle",
+                    "nextSite": "versteck",
+                    "pinNumber": 5
+                },
+                {
+                    "site": "versteck",
+                    "x": 578,
+                    "y": 516,
+                    "width": 99,
+                    "direction": "Unter dem steinernen Altar, am oberen Ende des Gangs.",
+                    "marker": true,
+                    "labelX": 529,
+                    "labelY": 555,
+                    "next": "kapelle",
+                    "nextSite": "gang",
+                    "pinNumber": 6
+                },
+                {
+                    "site": "gang",
+                    "x": 386,
+                    "y": 592,
+                    "width": 72,
+                    "direction": "Links unten führt der Gang vom Hohlraum nach außen.",
+                    "marker": true,
+                    "labelX": 350,
+                    "labelY": 631,
+                    "next": "kapelle",
+                    "nextSite": "aufbruch",
+                    "pinNumber": 7
+                },
+                {
+                    "site": "aufbruch",
+                    "x": 712,
+                    "y": 380,
+                    "width": 99,
+                    "direction": "Im Gebetsraum rechts vom Altar, vor dem Anbau.",
+                    "marker": true,
+                    "labelX": 663,
+                    "labelY": 419,
+                    "next": "gruen",
+                    "pinNumber": 8
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Holzbau",
+                    "text": "Links im Schnitt unter dem schneebedeckten Dach."
+                },
+                {
+                    "heading": "Glas",
+                    "text": "In der Mitte des oberen Giebels über dem Altar."
+                },
+                {
+                    "heading": "Anbau",
+                    "text": "Rechts außen unter dem offenen Seitendach."
+                },
+                {
+                    "heading": "Ofen",
+                    "text": "Im linken Teil der Kapelle, westlich des Altars."
+                },
+                {
+                    "heading": "Altar",
+                    "text": "Mittig unter dem Fenster, direkt über dem Versteck."
+                },
+                {
+                    "heading": "Hohlraum",
+                    "text": "Unter dem steinernen Altar, am oberen Ende des Gangs."
+                },
+                {
+                    "heading": "Gang",
+                    "text": "Links unten führt der Gang vom Hohlraum nach außen."
+                },
+                {
+                    "heading": "Aufbruch",
+                    "text": "Im Gebetsraum rechts vom Altar, vor dem Anbau."
+                }
+            ],
+            "diagramImage": "plan-kapelle"
+        },
+        "grenze": {
+            "group": "Porcupine",
+            "name": "Grenze",
+            "title": "Hinter der Grenze",
+            "category": "MX 68–69",
+            "year": "2518",
+            "description": "Die Rettung am Wasserfall liegt im Yukon-Territorium. Erst jenseits der Grenze zu Alaska hielten die Reisenden am Ufer an, um Karyaana zu begraben.",
+            "note": "Der goldene Kurs ist geschätzt. Der Kartennebel folgt den freigeschalteten Gebieten.",
+            "url": "https://de.maddraxikon.com/index.php?title=Porcupine_River&oldid=124129",
+            "next": "grab",
+            "points": [
+                {
+                    "site": "grab",
+                    "x": 478,
+                    "y": 504,
+                    "width": 165,
+                    "direction": "Am Südufer des Porcupine westlich der Grenze zum Yukon-Territorium.",
+                    "marker": true,
+                    "labelX": 504,
+                    "labelY": 504,
+                    "next": "grab"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Karyaanas Grab",
+                    "text": "Am Südufer des Porcupine westlich der Grenze zum Yukon-Territorium."
+                }
+            ],
+            "cycle": 3,
+            "mapImage": "weg-grenze",
+            "zoom": 10,
+            "origin": [
+                27794,
+                63442
+            ],
+            "scale": 1,
+            "scaleWidth": 85,
+            "distance": "5 km"
+        },
+        "grab": {
+            "group": "Porcupine",
+            "name": "Karyaanas Grab",
+            "title": "Karyaanas Grab",
+            "category": "Gedenkort",
+            "year": "2556",
+            "description": "Anfang September 2518 deckten die Gefährten Karyaanas Grab mit Steinen ab, um es vor Tieren zu schützen. Die angenäherte Stelle liegt am Südufer des Porcupine.",
+            "note": "",
+            "url": "https://de.maddraxikon.com/index.php?title=Porcupine_River&oldid=124129",
+            "next": "flusstal",
+            "points": [
+                {
+                    "site": "grab",
+                    "x": 576,
+                    "y": 406,
+                    "width": 165,
+                    "direction": "Am Südufer des Porcupine westlich der Grenze zum Yukon-Territorium.",
+                    "marker": true,
+                    "labelX": 602,
+                    "labelY": 406,
+                    "next": "flusstal"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Karyaanas Grab",
+                    "text": "Am Südufer des Porcupine westlich der Grenze zum Yukon-Territorium."
+                }
+            ],
+            "mapImage": "karte-grab",
+            "zoom": 12,
+            "origin": [
+                112512,
+                255379
+            ],
+            "scale": 1,
+            "scaleWidth": 136,
+            "distance": "2 km"
+        },
+        "flusstal": {
+            "group": "Porcupine",
+            "name": "Flusstal",
+            "title": "Das Tal des Porcupine",
+            "category": "September 2518",
+            "year": "2556",
+            "description": "Der Porcupine windet sich aus dem Yukon-Territorium über die Grenze nach Alaska. Bei Fort Yukon mündet er in den Yukon River.",
+            "note": "",
+            "url": "https://de.maddraxikon.com/index.php?title=Porcupine_River&oldid=124129",
+            "next": "muendung",
+            "points": [
+                {
+                    "site": "grab",
+                    "x": 1048,
+                    "y": 191,
+                    "width": 165,
+                    "direction": "Am Südufer des Porcupine westlich der Grenze zum Yukon-Territorium.",
+                    "marker": true,
+                    "labelX": 857,
+                    "labelY": 191,
+                    "next": "grab"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Karyaanas Grab",
+                    "text": "Am Südufer des Porcupine westlich der Grenze zum Yukon-Territorium."
+                }
+            ],
+            "mapImage": "karte-flusstal",
+            "zoom": 9,
+            "origin": [
+                13088,
+                31782
+            ],
+            "scale": 1,
+            "scaleWidth": 84,
+            "distance": "10 km"
+        },
+        "porcupine": {
+            "group": "Porcupine",
+            "name": "Fahrt",
+            "title": "Dem Fluss entlang",
+            "category": "September 2518",
+            "year": "2518",
+            "description": "Vom Grab aus zog die Gruppe mit dem Nixon-Panzer nach Westen. Der Porcupine durchschneidet die Höhen, bevor er sich in die Ebene von Fort Yukon öffnet.",
+            "note": "Der goldene Kurs ist geschätzt. Der Kartennebel folgt den freigeschalteten Gebieten.",
+            "url": "https://de.maddraxikon.com/index.php?title=Porcupine_River&oldid=124129",
+            "next": "muendung",
+            "points": [
+                {
+                    "site": "grab",
+                    "x": 1048,
+                    "y": 191,
+                    "width": 165,
+                    "direction": "Am Südufer des Porcupine westlich der Grenze zum Yukon-Territorium.",
+                    "marker": true,
+                    "labelX": 857,
+                    "labelY": 191,
+                    "next": "grab"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Karyaanas Grab",
+                    "text": "Am Südufer des Porcupine westlich der Grenze zum Yukon-Territorium."
+                }
+            ],
+            "cycle": 3,
+            "mapImage": "weg-porcupine",
+            "zoom": 9,
+            "origin": [
+                13088,
+                31782
+            ],
+            "scale": 1,
+            "scaleWidth": 84,
+            "distance": "10 km"
+        },
+        "muendung": {
+            "group": "Porcupine",
+            "name": "Mündung",
+            "title": "Kurz vor der Mündung",
+            "category": "Talbecken",
+            "year": "2556",
+            "description": "Der Yukon fächert sich in zahlreiche Arme auf. Auf der Stadtseite erheben sich ein grüner Rücken und dahinter der Wald. Die Flussbreite ist an den Roman angelehnt.",
+            "note": "",
+            "url": "https://de.maddraxikon.com/index.php?title=Yukon_River&oldid=125198",
+            "next": "fernsehteam",
+            "points": [
+                {
+                    "site": "fort-yukon",
+                    "x": 613,
+                    "y": 285,
+                    "width": 125,
+                    "direction": "Am Yukon südwestlich des Waldes, nahe der Mündung des Porcupine.",
+                    "marker": true,
+                    "labelX": 462,
+                    "labelY": 285,
+                    "next": "fort-yukon"
+                },
+                {
+                    "site": "gruen",
+                    "x": 703,
+                    "y": 174,
+                    "width": 125,
+                    "direction": "Nordöstlich der Ruinen von Fort Yukon hinter dem Grashügel.",
+                    "marker": true,
+                    "labelX": 729,
+                    "labelY": 174,
+                    "next": "gruen"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Fort Yukon",
+                    "text": "Am Yukon südwestlich des Waldes, nahe der Mündung des Porcupine."
+                },
+                {
+                    "heading": "GRÜNs Wald",
+                    "text": "Nordöstlich der Ruinen von Fort Yukon hinter dem Grashügel."
+                }
+            ],
+            "mapImage": "karte-muendung",
+            "zoom": 12,
+            "origin": [
+                100585,
+                261462
+            ],
+            "scale": 1,
+            "scaleWidth": 132,
+            "distance": "2 km"
+        },
+        "fernsehteam": {
+            "group": "Porcupine",
+            "name": "Lager 2008",
+            "title": "Das Fernsehteam",
+            "category": "Zeitzeuge",
+            "year": "2008",
+            "description": "Rick Brodys Team schlug bei Fort Yukon ein Lager auf. Nach dem Trinken von Flusswasser starben die Männer. Die letzten beiden hinterließen im Übertragungswagen eine Warnung.",
+            "note": "",
+            "url": "https://de.maddraxikon.com/index.php?title=Rick_Brody&oldid=121886",
+            "next": "stadt",
+            "nextSite": "uebertragungswagen",
+            "points": [
+                {
+                    "site": "team",
+                    "x": 556,
+                    "y": 336,
+                    "width": 125,
+                    "direction": "Am Fluss südwestlich der Stadt, abseits des späteren Fundorts in einem Hinterhof.",
+                    "marker": true,
+                    "labelX": 405,
+                    "labelY": 336,
+                    "next": "stadt",
+                    "nextSite": "uebertragungswagen"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Lager 2008",
+                    "text": "Am Fluss südwestlich der Stadt, abseits des späteren Fundorts in einem Hinterhof."
+                }
+            ],
+            "mapImage": "karte-fernsehteam",
+            "zoom": 12,
+            "origin": [
+                100585,
+                261462
+            ],
+            "scale": 1,
+            "scaleWidth": 132,
+            "distance": "2 km"
+        },
+        "gruen": {
+            "group": "Porcupine",
+            "name": "GRÜNs Wald",
+            "title": "GRÜNs Wald",
+            "category": "Schauplatz",
+            "year": "2556",
+            "description": "Hinter dem grasbewachsenen Hügel erreichte Aruula einen Wald aus Birken und Fichten. GRÜN wechselte auf einen Baum. Hier kam der Pflanzengott wieder zu Kräften.",
+            "note": "",
+            "url": "https://de.maddraxikon.com/index.php?title=GR%C3%9CN_(Mutation)&oldid=123052",
+            "next": "stadt",
+            "points": [
+                {
+                    "site": "gruen",
+                    "x": 576,
+                    "y": 406,
+                    "width": 125,
+                    "direction": "Nordöstlich der Ruinen von Fort Yukon hinter dem Grashügel.",
+                    "marker": true,
+                    "labelX": 602,
+                    "labelY": 406,
+                    "next": "stadt"
+                },
+                {
+                    "site": "fort-yukon",
+                    "x": 486,
+                    "y": 517,
+                    "width": 125,
+                    "direction": "Am Yukon südwestlich des Waldes, nahe der Mündung des Porcupine.",
+                    "marker": true,
+                    "labelX": 335,
+                    "labelY": 517,
+                    "next": "fort-yukon"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "GRÜNs Wald",
+                    "text": "Nordöstlich der Ruinen von Fort Yukon hinter dem Grashügel."
+                },
+                {
+                    "heading": "Fort Yukon",
+                    "text": "Am Yukon südwestlich des Waldes, nahe der Mündung des Porcupine."
+                }
+            ],
+            "mapImage": "karte-gruen",
+            "zoom": 12,
+            "origin": [
+                100712,
+                261230
+            ],
+            "scale": 1,
+            "scaleWidth": 132,
+            "distance": "2 km"
+        },
+        "suche": {
+            "group": "Porcupine",
+            "name": "Wege",
+            "title": "Auf der Suche",
+            "category": "September 2518",
+            "year": "2518",
+            "description": "Der Panzer blieb nahe der Stadt liegen. Aruula zog es zum Wald. Die anderen suchten in den Ruinen ein Ersatzteil. Die farbigen Wege zeigen die kurze Trennung.",
+            "note": "Matt geht in die Ruinen, Aruula in den Wald. Die beiden Fußwege sind angenähert.",
+            "url": "https://de.maddraxikon.com/index.php?title=Fort_Yukon&oldid=125189",
+            "next": "stadt",
+            "points": [
+                {
+                    "site": "fort-yukon",
+                    "x": 576,
+                    "y": 406,
+                    "width": 125,
+                    "direction": "Am Yukon südwestlich des Waldes, nahe der Mündung des Porcupine.",
+                    "marker": true,
+                    "labelX": 425,
+                    "labelY": 406,
+                    "next": "fort-yukon"
+                },
+                {
+                    "site": "gruen",
+                    "x": 666,
+                    "y": 295,
+                    "width": 125,
+                    "direction": "Nordöstlich der Ruinen von Fort Yukon hinter dem Grashügel.",
+                    "marker": true,
+                    "labelX": 692,
+                    "labelY": 295,
+                    "next": "gruen"
+                },
+                {
+                    "site": "panzer",
+                    "x": 668,
+                    "y": 396,
+                    "width": 85,
+                    "direction": "Östlich der Ruinen und südlich des Waldes trennen sich die Wege.",
+                    "marker": true,
+                    "labelX": 694,
+                    "labelY": 396,
+                    "next": "wege"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Fort Yukon",
+                    "text": "Am Yukon südwestlich des Waldes, nahe der Mündung des Porcupine."
+                },
+                {
+                    "heading": "GRÜNs Wald",
+                    "text": "Nordöstlich der Ruinen von Fort Yukon hinter dem Grashügel."
+                },
+                {
+                    "heading": "Panzer",
+                    "text": "Östlich der Ruinen und südlich des Waldes trennen sich die Wege."
+                }
+            ],
+            "cycle": 3,
+            "mapImage": "weg-suche",
+            "zoom": 12,
+            "origin": [
+                100622,
+                261341
+            ],
+            "scale": 1,
+            "scaleWidth": 132,
+            "distance": "2 km"
+        },
+        "stadt": {
+            "group": "Porcupine",
+            "name": "Stadtplan",
+            "title": "Fort Yukon",
+            "category": "Ortsplan",
+            "year": "2518",
+            "description": "Der Mauerring war bis zu vier Meter hoch. Am Fluss verschwand er beinahe im Boden. Die Lücken im Mauerwerk fallen schon beim Blick vom Ufer her auf.",
+            "note": "Die Anordnung der Häuserblocks, des Hinterhofs und der Bresche ist geschätzt.",
+            "url": "https://de.maddraxikon.com/index.php?title=Fort_Yukon&oldid=125189",
+            "next": "stadt",
+            "nextSite": "strassen",
+            "points": [
+                {
+                    "site": "mauer",
+                    "x": 211,
+                    "y": 258,
+                    "width": 72,
+                    "direction": "Am linken oberen Rand des Ortsplans. Die Mauer umgibt die Häuserblocks.",
+                    "marker": true,
+                    "labelX": 175,
+                    "labelY": 297,
+                    "next": "stadt",
+                    "nextSite": "strassen",
+                    "pinNumber": 1
+                },
+                {
+                    "site": "strassen",
+                    "x": 435,
+                    "y": 310,
+                    "width": 90,
+                    "direction": "Links oberhalb der Stadtmitte, zwischen Mauer und Hinterhof.",
+                    "marker": true,
+                    "labelX": 390,
+                    "labelY": 349,
+                    "next": "stadt",
+                    "nextSite": "uebertragungswagen",
+                    "pinNumber": 2
+                },
+                {
+                    "site": "uebertragungswagen",
+                    "x": 577,
+                    "y": 419,
+                    "width": 90,
+                    "direction": "In einem Hinterhof in der Mitte der Ruinen.",
+                    "marker": true,
+                    "labelX": 532,
+                    "labelY": 458,
+                    "next": "stadt",
+                    "nextSite": "kellerfund",
+                    "pinNumber": 3
+                },
+                {
+                    "site": "kellerfund",
+                    "x": 705,
+                    "y": 504,
+                    "width": 80,
+                    "direction": "Südöstlich des Wagens und nördlich des Yukon.",
+                    "marker": true,
+                    "labelX": 665,
+                    "labelY": 543,
+                    "next": "stadt",
+                    "nextSite": "truemmer",
+                    "pinNumber": 4
+                },
+                {
+                    "site": "truemmer",
+                    "x": 349,
+                    "y": 492,
+                    "width": 90,
+                    "direction": "Im Südwesten der Stadt zwischen den Häusern und dem Fluss.",
+                    "marker": true,
+                    "labelX": 304,
+                    "labelY": 531,
+                    "next": "stadt",
+                    "nextSite": "yukon",
+                    "pinNumber": 5
+                },
+                {
+                    "site": "yukon",
+                    "x": 805,
+                    "y": 676,
+                    "width": 72,
+                    "direction": "Unten vor der südlichen Stadtmauer.",
+                    "marker": true,
+                    "labelX": 769,
+                    "labelY": 715,
+                    "next": "stadt",
+                    "nextSite": "bresche",
+                    "pinNumber": 6
+                },
+                {
+                    "site": "bresche",
+                    "x": 946,
+                    "y": 411,
+                    "width": 90,
+                    "direction": "Östliche Lücke im Mauerring, rechts vom Stadtkern.",
+                    "marker": true,
+                    "labelX": 901,
+                    "labelY": 450,
+                    "next": "stadt",
+                    "nextSite": "huegel",
+                    "pinNumber": 7
+                },
+                {
+                    "site": "huegel",
+                    "x": 564,
+                    "y": 171,
+                    "width": 72,
+                    "direction": "Hinter der nördlichen Mauer, zwischen Ruinen und Wald.",
+                    "marker": true,
+                    "labelX": 528,
+                    "labelY": 210,
+                    "next": "gruen",
+                    "pinNumber": 8
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Mauer",
+                    "text": "Am linken oberen Rand des Ortsplans. Die Mauer umgibt die Häuserblocks."
+                },
+                {
+                    "heading": "Straßen",
+                    "text": "Links oberhalb der Stadtmitte, zwischen Mauer und Hinterhof."
+                },
+                {
+                    "heading": "Ü-Wagen",
+                    "text": "In einem Hinterhof in der Mitte der Ruinen."
+                },
+                {
+                    "heading": "Keller",
+                    "text": "Südöstlich des Wagens und nördlich des Yukon."
+                },
+                {
+                    "heading": "Trümmer",
+                    "text": "Im Südwesten der Stadt zwischen den Häusern und dem Fluss."
+                },
+                {
+                    "heading": "Yukon",
+                    "text": "Unten vor der südlichen Stadtmauer."
+                },
+                {
+                    "heading": "Bresche",
+                    "text": "Östliche Lücke im Mauerring, rechts vom Stadtkern."
+                },
+                {
+                    "heading": "Hügel",
+                    "text": "Hinter der nördlichen Mauer, zwischen Ruinen und Wald."
+                }
+            ],
+            "diagramImage": "plan-stadt"
+        },
+        "horn": {
+            "group": "Berbow",
+            "name": "Horn",
+            "title": "Horn von Kanda",
+            "category": "Landschaft",
+            "year": "2556",
+            "description": "Am westlichen Kap haben Winde den Sand abgetragen. Zwischen schroffen Felsen und grobem Geröll wachsen Steppengras, Schlingkraut und Brabeelenbüsche.",
+            "note": "",
+            "url": "https://de.maddraxikon.com/index.php?title=Horn_von_Kanda&oldid=125192",
+            "next": "berbow",
+            "points": [
+                {
+                    "site": "berbow",
+                    "x": 532,
+                    "y": 406,
+                    "width": 85,
+                    "direction": "Am Ostrand der nach Westen geöffneten Hafenbucht nördlich von Wales.",
+                    "marker": true,
+                    "labelX": 558,
+                    "labelY": 406,
+                    "next": "berbow"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Berbow",
+                    "text": "Am Ostrand der nach Westen geöffneten Hafenbucht nördlich von Wales."
+                }
+            ],
+            "mapImage": "karte-horn",
+            "zoom": 10,
+            "origin": [
+                8140,
+                66704
+            ],
+            "scale": 1,
+            "scaleWidth": 79,
+            "distance": "5 km",
+            "labels": [
+                {
+                    "name": "Horn von Kanda",
+                    "x": 887,
+                    "y": 530,
+                    "kind": "track"
+                }
+            ]
+        },
+        "berbow": {
+            "group": "Berbow",
+            "name": "Fischerdorf",
+            "title": "Berbow",
+            "category": "Fischerdorf",
+            "year": "2556",
+            "description": "In der natürlichen Bucht liegt der größte Hafen der Beringstraße. Fischer, Händler und Bauern lebten hier. Das gegenüberliegende Ufer nannten sie Anderswelt.",
+            "note": "",
+            "url": "https://de.maddraxikon.com/index.php?title=Berbow&oldid=125190",
+            "next": "hafen",
+            "points": [
+                {
+                    "site": "berbow",
+                    "x": 576,
+                    "y": 406,
+                    "width": 85,
+                    "direction": "Am Ostrand der nach Westen geöffneten Hafenbucht nördlich von Wales.",
+                    "marker": true,
+                    "labelX": 602,
+                    "labelY": 406,
+                    "next": "hafen"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Berbow",
+                    "text": "Am Ostrand der nach Westen geöffneten Hafenbucht nördlich von Wales."
+                }
+            ],
+            "mapImage": "karte-berbow",
+            "zoom": 12,
+            "origin": [
+                34114,
+                268034
+            ],
+            "scale": 1,
+            "scaleWidth": 127,
+            "distance": "2 km"
+        },
+        "hafen": {
+            "group": "Berbow",
+            "name": "Hafenplan",
+            "title": "Der Hafen von Berbow",
+            "category": "Hafenplan",
+            "year": "2518",
+            "description": "Eine schwere Kette sperrte die Hafeneinfahrt. Erst nach der Durchsuchung des ankommenden Schiffs ließ die Wache sie hinab.",
+            "note": "Die Hafeneinfahrt liegt links, das landseitige Tor rechts. Die Lage der einzelnen Gebäude ist angenähert.",
+            "url": "https://de.maddraxikon.com/index.php?title=Berbow&oldid=125190",
+            "next": "hafen",
+            "nextSite": "stege",
+            "points": [
+                {
+                    "site": "kette",
+                    "x": 208,
+                    "y": 408,
+                    "width": 72,
+                    "direction": "Ganz links sperrt die Kette den Zugang vom Meer zur Bucht.",
+                    "marker": true,
+                    "labelX": 172,
+                    "labelY": 447,
+                    "next": "hafen",
+                    "nextSite": "stege",
+                    "pinNumber": 1
+                },
+                {
+                    "site": "stege",
+                    "x": 421,
+                    "y": 436,
+                    "width": 72,
+                    "direction": "Am inneren Ufer zwischen der Hafenkette und der Schenke.",
+                    "marker": true,
+                    "labelX": 385,
+                    "labelY": 475,
+                    "next": "hafen",
+                    "nextSite": "promenade",
+                    "pinNumber": 2
+                },
+                {
+                    "site": "promenade",
+                    "x": 451,
+                    "y": 530,
+                    "width": 109,
+                    "direction": "Am Südrand der Bucht, unterhalb der Stege.",
+                    "marker": true,
+                    "labelX": 397,
+                    "labelY": 569,
+                    "next": "hafen",
+                    "nextSite": "schenke",
+                    "pinNumber": 3
+                },
+                {
+                    "site": "schenke",
+                    "x": 555,
+                    "y": 434,
+                    "width": 90,
+                    "direction": "Am Ufer rechts der Stege, zwischen Hafen und Schmiede.",
+                    "marker": true,
+                    "labelX": 510,
+                    "labelY": 473,
+                    "next": "schenke",
+                    "pinNumber": 4
+                },
+                {
+                    "site": "schmiede",
+                    "x": 770,
+                    "y": 367,
+                    "width": 99,
+                    "direction": "Östlich der Schenke, vor dem landseitigen Tor.",
+                    "marker": true,
+                    "labelX": 721,
+                    "labelY": 406,
+                    "next": "hafen",
+                    "nextSite": "tor",
+                    "pinNumber": 5
+                },
+                {
+                    "site": "tor",
+                    "x": 972,
+                    "y": 422,
+                    "width": 109,
+                    "direction": "Rechts außen am Ende der Straße zur Schmiede.",
+                    "marker": true,
+                    "labelX": 918,
+                    "labelY": 461,
+                    "next": "hafen",
+                    "nextSite": "wall",
+                    "pinNumber": 6
+                },
+                {
+                    "site": "wall",
+                    "x": 640,
+                    "y": 150,
+                    "width": 90,
+                    "direction": "Oben im Plan verläuft der Wall nördlich der Häuser.",
+                    "marker": true,
+                    "labelX": 595,
+                    "labelY": 189,
+                    "next": "hafen",
+                    "nextSite": "turm",
+                    "pinNumber": 7
+                },
+                {
+                    "site": "turm",
+                    "x": 849,
+                    "y": 252,
+                    "width": 72,
+                    "direction": "Nordöstlich der Schmiede, auf dem Wall links oberhalb des Tors.",
+                    "marker": true,
+                    "labelX": 813,
+                    "labelY": 291,
+                    "next": "schenke",
+                    "pinNumber": 8
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Kette",
+                    "text": "Ganz links sperrt die Kette den Zugang vom Meer zur Bucht."
+                },
+                {
+                    "heading": "Stege",
+                    "text": "Am inneren Ufer zwischen der Hafenkette und der Schenke."
+                },
+                {
+                    "heading": "Promenade",
+                    "text": "Am Südrand der Bucht, unterhalb der Stege."
+                },
+                {
+                    "heading": "Schenke",
+                    "text": "Am Ufer rechts der Stege, zwischen Hafen und Schmiede."
+                },
+                {
+                    "heading": "Schmiede",
+                    "text": "Östlich der Schenke, vor dem landseitigen Tor."
+                },
+                {
+                    "heading": "Flügeltor",
+                    "text": "Rechts außen am Ende der Straße zur Schmiede."
+                },
+                {
+                    "heading": "Erdwall",
+                    "text": "Oben im Plan verläuft der Wall nördlich der Häuser."
+                },
+                {
+                    "heading": "Turm",
+                    "text": "Nordöstlich der Schmiede, auf dem Wall links oberhalb des Tors."
+                }
+            ],
+            "diagramImage": "plan-hafen"
+        },
+        "schenke": {
+            "group": "Berbow",
+            "name": "Schenke",
+            "title": "Blauer Fishmanta’kan",
+            "category": "Schnitt",
+            "year": "2518",
+            "description": "Der Schankraum im Erdgeschoss war groß genug für die Besatzungen dreier Schiffe. Hier einigte sich Matt mit Deerk auf die Fahrt nach Ruland.",
+            "note": "Schematischer Schnitt durch den Blauen Fishmanta’kan. Die Raumaufteilung ist geschätzt.",
+            "url": "https://de.maddraxikon.com/index.php?title=Blauer_Fishmanta%27kan&oldid=125191",
+            "next": "schenke",
+            "nextSite": "podeste",
+            "points": [
+                {
+                    "site": "saal",
+                    "x": 621,
+                    "y": 449,
+                    "width": 72,
+                    "direction": "In der Mitte des Erdgeschosses, zwischen Podesten und Theke.",
+                    "marker": true,
+                    "labelX": 585,
+                    "labelY": 488,
+                    "next": "schenke",
+                    "nextSite": "podeste",
+                    "pinNumber": 1
+                },
+                {
+                    "site": "podeste",
+                    "x": 365,
+                    "y": 412,
+                    "width": 90,
+                    "direction": "Links im Saal, gegenüber der Theke.",
+                    "marker": true,
+                    "labelX": 320,
+                    "labelY": 451,
+                    "next": "schenke",
+                    "nextSite": "zimmer",
+                    "pinNumber": 2
+                },
+                {
+                    "site": "zimmer",
+                    "x": 489,
+                    "y": 274,
+                    "width": 80,
+                    "direction": "Im oberen Stockwerk über den Podesten.",
+                    "marker": true,
+                    "labelX": 449,
+                    "labelY": 313,
+                    "next": "schenke",
+                    "nextSite": "theke",
+                    "pinNumber": 3
+                },
+                {
+                    "site": "theke",
+                    "x": 763,
+                    "y": 451,
+                    "width": 72,
+                    "direction": "Rechts vom Saal beim Zugang zum Keller.",
+                    "marker": true,
+                    "labelX": 727,
+                    "labelY": 412,
+                    "next": "schenke",
+                    "nextSite": "keller",
+                    "pinNumber": 4
+                },
+                {
+                    "site": "keller",
+                    "x": 562,
+                    "y": 590,
+                    "width": 80,
+                    "direction": "Unter der Gaststube, über dem Geheimraum.",
+                    "marker": true,
+                    "labelX": 522,
+                    "labelY": 629,
+                    "next": "schenke",
+                    "nextSite": "geheimraum",
+                    "pinNumber": 5
+                },
+                {
+                    "site": "geheimraum",
+                    "x": 632,
+                    "y": 698,
+                    "width": 118,
+                    "direction": "Ganz unten, unter dem Boden des Vorratskellers.",
+                    "marker": true,
+                    "labelX": 573,
+                    "labelY": 737,
+                    "next": "hafen",
+                    "nextSite": "schmiede",
+                    "pinNumber": 6
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Saal",
+                    "text": "In der Mitte des Erdgeschosses, zwischen Podesten und Theke."
+                },
+                {
+                    "heading": "Podeste",
+                    "text": "Links im Saal, gegenüber der Theke."
+                },
+                {
+                    "heading": "Zimmer",
+                    "text": "Im oberen Stockwerk über den Podesten."
+                },
+                {
+                    "heading": "Theke",
+                    "text": "Rechts vom Saal beim Zugang zum Keller."
+                },
+                {
+                    "heading": "Keller",
+                    "text": "Unter der Gaststube, über dem Geheimraum."
+                },
+                {
+                    "heading": "Geheimraum",
+                    "text": "Ganz unten, unter dem Boden des Vorratskellers."
+                }
+            ],
+            "diagramImage": "plan-schenke"
+        },
+        "beringstrasse": {
+            "group": "Beringsee",
+            "name": "Schollen",
+            "title": "Die Beringstraße",
+            "category": "Meerenge",
+            "year": "2556",
+            "description": "Zwischen den Kaps treiben Schollen auf offenem Wasser. Die Meerenge bleibt in dieser Darstellung befahrbar. Der Vergleich zeigt drei frühere Zustände.",
+            "note": "",
+            "url": "https://de.maddraxikon.com/index.php?title=Beringstra%C3%9Fe&oldid=125240",
+            "next": "wasser",
+            "points": [
+                {
+                    "site": "berbow",
+                    "x": 743,
+                    "y": 518,
+                    "width": 85,
+                    "direction": "Am Ostrand der nach Westen geöffneten Hafenbucht nördlich von Wales.",
+                    "marker": true,
+                    "labelX": 769,
+                    "labelY": 518,
+                    "next": "berbow"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Berbow",
+                    "text": "Am Ostrand der nach Westen geöffneten Hafenbucht nördlich von Wales."
+                }
+            ],
+            "mapImage": "karte-beringstrasse",
+            "zoom": 8,
+            "origin": [
+                1425,
+                16259
+            ],
+            "scale": 1,
+            "scaleWidth": 80,
+            "distance": "20 km",
+            "labels": [
+                {
+                    "name": "Beringstraße",
+                    "x": 456,
+                    "y": 195,
+                    "kind": "sea"
+                }
+            ]
+        },
+        "wasser": {
+            "group": "Beringsee",
+            "name": "2518",
+            "title": "Offenes Wasser",
+            "category": "Rückblick",
+            "year": "2518",
+            "description": "2518 war das Packeis geschmolzen. Die Fischer konnten mit einfachen Booten hinausfahren. Die Überfahrt nach Ruland fürchteten sie aus anderen Gründen.",
+            "note": "",
+            "url": "https://de.maddraxikon.com/index.php?title=Beringstra%C3%9Fe&oldid=125240",
+            "next": "schollen",
+            "points": [
+                {
+                    "site": "berbow",
+                    "x": 743,
+                    "y": 518,
+                    "width": 85,
+                    "direction": "Am Ostrand der nach Westen geöffneten Hafenbucht nördlich von Wales.",
+                    "marker": true,
+                    "labelX": 769,
+                    "labelY": 518,
+                    "next": "berbow"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Berbow",
+                    "text": "Am Ostrand der nach Westen geöffneten Hafenbucht nördlich von Wales."
+                }
+            ],
+            "mapImage": "karte-wasser",
+            "zoom": 8,
+            "origin": [
+                1425,
+                16259
+            ],
+            "scale": 1,
+            "scaleWidth": 80,
+            "distance": "20 km",
+            "labels": [
+                {
+                    "name": "Beringstraße",
+                    "x": 456,
+                    "y": 195,
+                    "kind": "sea"
+                }
+            ]
+        },
+        "schollen": {
+            "group": "Beringsee",
+            "name": "2521",
+            "title": "Lücken im Eis",
+            "category": "Rückblick",
+            "year": "2521",
+            "description": "Anfang Oktober überquerten Arthur Crows U-Men die Meerenge. Wo die Schollen zu weit auseinanderlagen, schwammen die Roboter durch die Lücken.",
+            "note": "",
+            "url": "https://de.maddraxikon.com/index.php?title=Beringstra%C3%9Fe&oldid=125240",
+            "next": "eisbruecke",
+            "points": [],
+            "more": [
+                {
+                    "heading": "Kartengrundlage",
+                    "text": "Höhen und Gewässer folgen dem Gelände. Die Ausdehnung von Schnee und Eis für 2556 ist angenähert."
+                }
+            ],
+            "mapImage": "karte-schollen",
+            "zoom": 8,
+            "origin": [
+                1425,
+                16259
+            ],
+            "scale": 1,
+            "scaleWidth": 80,
+            "distance": "20 km",
+            "labels": [
+                {
+                    "name": "Beringstraße",
+                    "x": 456,
+                    "y": 195,
+                    "kind": "sea"
+                }
+            ]
+        },
+        "eisbruecke": {
+            "group": "Beringsee",
+            "name": "2545",
+            "title": "Die Eisbrücke",
+            "category": "Rückblick",
+            "year": "2545",
+            "description": "Im November trug eine Brücke aus Land und dickem Eis den Amphibienpanzer PROTO. Matt und Aruula erreichten damit Ruland. Ihre genaue Spur ist nicht bekannt.",
+            "note": "",
+            "url": "https://de.maddraxikon.com/index.php?title=Beringstra%C3%9Fe&oldid=125240",
+            "next": "beringstrasse",
+            "points": [],
+            "more": [
+                {
+                    "heading": "Kartengrundlage",
+                    "text": "Höhen und Gewässer folgen dem Gelände. Die Ausdehnung von Schnee und Eis für 2556 ist angenähert."
+                }
+            ],
+            "mapImage": "karte-eisbruecke",
+            "zoom": 8,
+            "origin": [
+                1425,
+                16259
+            ],
+            "scale": 1,
+            "scaleWidth": 80,
+            "distance": "20 km",
+            "labels": [
+                {
+                    "name": "Beringstraße",
+                    "x": 456,
+                    "y": 195,
+                    "kind": "sea"
+                }
+            ]
+        },
+        "kap": {
+            "group": "Beringsee",
+            "name": "Kap",
+            "title": "Die Felsenküste",
+            "category": "MX 70",
+            "year": "2556",
+            "description": "Steppengras und Sträucher reichen fast bis an die Felsen. Das Dorf Berbow liegt nördlich des früheren Wales an der Bucht.",
+            "note": "",
+            "url": "https://de.maddraxikon.com/index.php?title=Horn_von_Kanda&oldid=125192",
+            "next": "wales",
+            "points": [
+                {
+                    "site": "berbow",
+                    "x": 592,
+                    "y": 89,
+                    "width": 85,
+                    "direction": "Am Ostrand der nach Westen geöffneten Hafenbucht nördlich von Wales.",
+                    "marker": true,
+                    "labelX": 618,
+                    "labelY": 89,
+                    "next": "berbow"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Berbow",
+                    "text": "Am Ostrand der nach Westen geöffneten Hafenbucht nördlich von Wales."
+                }
+            ],
+            "mapImage": "karte-kap",
+            "zoom": 12,
+            "origin": [
+                34097,
+                268351
+            ],
+            "scale": 1,
+            "scaleWidth": 127,
+            "distance": "2 km"
+        },
+        "wales": {
+            "group": "Beringsee",
+            "name": "Wales",
+            "title": "Die verschwundene Stadt",
+            "category": "Rückblick",
+            "year": "2518",
+            "description": "Matt konnte Wales auf den Satellitenbildern nicht mehr erkennen. Der frühere Standort liegt rund drei Kilometer südlich von Berbow. Die Ursache des Verschwindens bleibt offen.",
+            "note": "",
+            "url": "https://de.maddraxikon.com/index.php?title=Wales_(Alaska)&oldid=125195",
+            "next": "kap",
+            "points": [
+                {
+                    "site": "berbow",
+                    "x": 568,
+                    "y": 211,
+                    "width": 85,
+                    "direction": "Am Ostrand der nach Westen geöffneten Hafenbucht nördlich von Wales.",
+                    "marker": true,
+                    "labelX": 594,
+                    "labelY": 211,
+                    "next": "berbow"
+                },
+                {
+                    "site": "wales",
+                    "x": 576,
+                    "y": 406,
+                    "width": 74,
+                    "direction": "Etwa drei Kilometer südlich des Hafens von Berbow.",
+                    "marker": true,
+                    "labelX": 602,
+                    "labelY": 406,
+                    "next": "kap"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Berbow",
+                    "text": "Am Ostrand der nach Westen geöffneten Hafenbucht nördlich von Wales."
+                },
+                {
+                    "heading": "Wales",
+                    "text": "Etwa drei Kilometer südlich des Hafens von Berbow."
+                }
+            ],
+            "mapImage": "karte-wales",
+            "zoom": 12,
+            "origin": [
+                34122,
+                268229
+            ],
+            "scale": 1,
+            "scaleWidth": 127,
+            "distance": "2 km"
+        },
+        "lager": {
+            "group": "Beringsee",
+            "name": "Weltrat",
+            "title": "Lager am Kap",
+            "category": "Rückblick",
+            "year": "2518",
+            "description": "Die Expedition des Weltrats lagerte über eine Woche an der Spitze Alaskas und baute Flöße. Der Lagerplatz oberhalb der Bucht ist geschätzt. Ihre Route war unabhängig von Matts Reise.",
+            "note": "",
+            "url": "https://de.maddraxikon.com/index.php?title=Die_Menschenfalle&oldid=122460",
+            "next": "kuestendoerfer",
+            "points": [
+                {
+                    "site": "lager",
+                    "x": 576,
+                    "y": 406,
+                    "width": 206,
+                    "direction": "Nahe der Küste südöstlich von Berbow und nordöstlich des verschwundenen Wales.",
+                    "marker": true,
+                    "labelX": 602,
+                    "labelY": 406,
+                    "next": "kuestendoerfer"
+                },
+                {
+                    "site": "berbow",
+                    "x": 491,
+                    "y": 253,
+                    "width": 85,
+                    "direction": "Am Ostrand der nach Westen geöffneten Hafenbucht nördlich von Wales.",
+                    "marker": true,
+                    "labelX": 517,
+                    "labelY": 253,
+                    "next": "berbow"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Lager des Weltrats",
+                    "text": "Nahe der Küste südöstlich von Berbow und nordöstlich des verschwundenen Wales."
+                },
+                {
+                    "heading": "Berbow",
+                    "text": "Am Ostrand der nach Westen geöffneten Hafenbucht nördlich von Wales."
+                }
+            ],
+            "mapImage": "karte-lager",
+            "zoom": 12,
+            "origin": [
+                34199,
+                268187
+            ],
+            "scale": 1,
+            "scaleWidth": 127,
+            "distance": "2 km"
+        },
+        "kuestendoerfer": {
+            "group": "Beringsee",
+            "name": "Dörfer",
+            "title": "Die Küstendörfer",
+            "category": "Rückblick",
+            "year": "2518",
+            "description": "Die Reisenden sahen Palisaden und Häuser, die auf Stelzen ins Meer ragten. Einzelne Dorfstandorte nennt der Bericht nicht. Die Küstenansicht gibt ihren Landschaftsraum wieder.",
+            "note": "",
+            "url": "https://de.maddraxikon.com/index.php?title=Alaska&oldid=125188",
+            "next": "torkur",
+            "points": [
+                {
+                    "site": "berbow",
+                    "x": 496,
+                    "y": 435,
+                    "width": 85,
+                    "direction": "Am Ostrand der nach Westen geöffneten Hafenbucht nördlich von Wales.",
+                    "marker": true,
+                    "labelX": 522,
+                    "labelY": 435,
+                    "next": "berbow"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Berbow",
+                    "text": "Am Ostrand der nach Westen geöffneten Hafenbucht nördlich von Wales."
+                }
+            ],
+            "mapImage": "karte-kuestendoerfer",
+            "zoom": 9,
+            "origin": [
+                3840,
+                33120
+            ],
+            "scale": 1,
+            "scaleWidth": 79,
+            "distance": "10 km",
+            "labels": [
+                {
+                    "name": "Horn von Kanda",
+                    "x": 777,
+                    "y": 559,
+                    "kind": "track"
+                }
+            ]
+        },
+        "torkur": {
+            "group": "Beringsee",
+            "name": "Torkur",
+            "title": "Torkur",
+            "category": "Hydritenstadt",
+            "year": "2556",
+            "description": "Junge Hydriten aus der Kuppelstadt halfen Matt im Kampf gegen die Piraten. Torkur behält seinen bisherigen Ort und bleibt mit dem Meer kostenlos zugänglich.",
+            "note": "",
+            "url": "https://de.maddraxikon.com/index.php?title=Torkur&oldid=124825",
+            "next": "beringsee",
+            "points": [
+                {
+                    "site": "torkur",
+                    "x": 576,
+                    "y": 406,
+                    "width": 85,
+                    "direction": "Am Grund der Beringsee, südwestlich von Berbow.",
+                    "marker": true,
+                    "labelX": 602,
+                    "labelY": 406,
+                    "next": "beringsee"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Torkur",
+                    "text": "Am Grund der Beringsee, südwestlich von Berbow."
+                }
+            ],
+            "mapImage": "karte-torkur",
+            "zoom": 12,
+            "origin": [
+                12611,
+                292496
+            ],
+            "scale": 1,
+            "scaleWidth": 111,
+            "distance": "2 km"
+        },
+        "beringsee": {
+            "group": "Beringsee",
+            "name": "Grundzugang",
+            "title": "Meer und Festland",
+            "category": "Grenzvergleich",
+            "year": "2556",
+            "description": "Torkur gehört zum freien Nordmeer. Berbow gehört zu Alaska. Britisch-Kolumbien und das Yukon-Territorium bleiben eigenständige Gebiete. Die gegenüberliegende Küste zählt zu Ruland.",
+            "note": "",
+            "url": "https://de.maddraxikon.com/index.php?title=Beringstra%C3%9Fe&oldid=125240",
+            "next": "beringstrasse",
+            "points": [
+                {
+                    "site": "torkur",
+                    "x": 386,
+                    "y": 741,
+                    "width": 85,
+                    "direction": "Am Grund der Beringsee, südwestlich von Berbow.",
+                    "marker": true,
+                    "labelX": 412,
+                    "labelY": 741,
+                    "next": "torkur"
+                },
+                {
+                    "site": "berbow",
+                    "x": 722,
+                    "y": 358,
+                    "width": 85,
+                    "direction": "Am Ostrand der nach Westen geöffneten Hafenbucht nördlich von Wales.",
+                    "marker": true,
+                    "labelX": 748,
+                    "labelY": 358,
+                    "next": "berbow"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Torkur",
+                    "text": "Am Grund der Beringsee, südwestlich von Berbow."
+                },
+                {
+                    "heading": "Berbow",
+                    "text": "Am Ostrand der nach Westen geöffneten Hafenbucht nördlich von Wales."
+                }
+            ],
+            "mapImage": "karte-beringsee",
+            "zoom": 6,
+            "origin": [
+                -180,
+                3836
+            ],
+            "scale": 1,
+            "scaleWidth": 73,
+            "distance": "75 km",
+            "labels": [
+                {
+                    "name": "Beringstraße",
+                    "x": 666,
+                    "y": 261,
+                    "kind": "sea"
+                }
+            ]
+        },
+        "eissegler": {
+            "group": "Expedition",
+            "name": "MX 64",
+            "title": "Die Fahrt zur Mission",
+            "category": "Eissegler",
+            "year": "2518",
+            "description": "Von der Felseninsel vor Britisch-Kolumbien erreicht der Eissegler die Inselpassagen Alaskas. Die Fahrt endet am Ufer unterhalb der Mission. Ihr genauer Verlauf ist geschätzt.",
+            "note": "Der goldene Kurs ist geschätzt. Der Kartennebel folgt den freigeschalteten Gebieten.",
+            "url": "https://de.maddraxikon.com/index.php?title=Quell_der_Tr%C3%A4ume&oldid=123055",
+            "next": "fjorde",
+            "points": [
+                {
+                    "site": "mission",
+                    "x": 698,
+                    "y": 373,
+                    "width": 176,
+                    "direction": "Am Ufer einer Insel in der südöstlichen Passage, südlich von Juneau.",
+                    "marker": true,
+                    "labelX": 724,
+                    "labelY": 373,
+                    "next": "mission"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Missionsstation",
+                    "text": "Am Ufer einer Insel in der südöstlichen Passage, südlich von Juneau."
+                }
+            ],
+            "cycle": 3,
+            "mapImage": "weg-eissegler",
+            "zoom": 7,
+            "origin": [
+                3626,
+                9749
+            ],
+            "scale": 1,
+            "scaleWidth": 74,
+            "distance": "50 km"
+        },
+        "fjorde": {
+            "group": "Expedition",
+            "name": "MX 65",
+            "title": "Juneau und Skagway",
+            "category": "Eissegler",
+            "year": "2518",
+            "description": "Der Kurs bleibt in den Fjorden, bevor die Expedition bei Skagway die Küste verlässt. Das anschließende Stück über den Pass bleibt eine Annäherung an den Weg zum Quellsee.",
+            "note": "Der goldene Kurs ist geschätzt. Der Kartennebel folgt den freigeschalteten Gebieten.",
+            "url": "https://de.maddraxikon.com/index.php?title=Skagway&oldid=125194",
+            "next": "pass",
+            "points": [
+                {
+                    "site": "juneau",
+                    "x": 718,
+                    "y": 580,
+                    "width": 85,
+                    "direction": "An der Küste zwischen der Mission im Süden und Skagway im Norden.",
+                    "marker": true,
+                    "labelX": 744,
+                    "labelY": 580,
+                    "next": "juneau"
+                },
+                {
+                    "site": "skagway",
+                    "x": 555,
+                    "y": 172,
+                    "width": 95,
+                    "direction": "Am Kopf des östlichen Fjordarms südöstlich von Dyea.",
+                    "marker": true,
+                    "labelX": 581,
+                    "labelY": 172,
+                    "next": "skagway"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Juneau",
+                    "text": "An der Küste zwischen der Mission im Süden und Skagway im Norden."
+                },
+                {
+                    "heading": "Skagway",
+                    "text": "Am Kopf des östlichen Fjordarms südöstlich von Dyea."
+                }
+            ],
+            "cycle": 3,
+            "mapImage": "weg-fjorde",
+            "zoom": 8,
+            "origin": [
+                7580,
+                19055
+            ],
+            "scale": 1,
+            "scaleWidth": 79,
+            "distance": "25 km"
+        },
+        "rueckkehr": {
+            "group": "Expedition",
+            "name": "MX 68–69",
+            "title": "Wieder in Alaska",
+            "category": "Nixon-panzer",
+            "year": "2518",
+            "description": "Vom Rettungsseil im Yukon-Territorium geht es zum Grab am Porcupine. Das Flusstal verbindet die Stelle mit der verlassenen Stadt Fort Yukon.",
+            "note": "Der goldene Kurs ist geschätzt. Der Kartennebel folgt den freigeschalteten Gebieten.",
+            "url": "https://de.maddraxikon.com/index.php?title=Porcupine_River&oldid=124129",
+            "next": "wege",
+            "points": [
+                {
+                    "site": "grab",
+                    "x": 1048,
+                    "y": 191,
+                    "width": 165,
+                    "direction": "Am Südufer des Porcupine westlich der Grenze zum Yukon-Territorium.",
+                    "marker": true,
+                    "labelX": 857,
+                    "labelY": 191,
+                    "next": "grab"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Karyaanas Grab",
+                    "text": "Am Südufer des Porcupine westlich der Grenze zum Yukon-Territorium."
+                }
+            ],
+            "cycle": 3,
+            "mapImage": "weg-rueckkehr",
+            "zoom": 9,
+            "origin": [
+                13088,
+                31782
+            ],
+            "scale": 1,
+            "scaleWidth": 84,
+            "distance": "10 km"
+        },
+        "wege": {
+            "group": "Expedition",
+            "name": "MX 69",
+            "title": "Aruula und Matt",
+            "category": "Zu fuss",
+            "year": "2518",
+            "description": "Rosa führt Aruula vom liegen gebliebenen Panzer in den Wald. Matt und die anderen suchen zwischen den Trümmern ein Ersatzteil. Die einzelnen Wege im Becken sind geschätzt.",
+            "note": "Matt geht in die Ruinen, Aruula in den Wald. Die beiden Fußwege sind angenähert.",
+            "url": "https://de.maddraxikon.com/index.php?title=Fort_Yukon&oldid=125189",
+            "next": "luftlinie",
+            "points": [
+                {
+                    "site": "fort-yukon",
+                    "x": 576,
+                    "y": 406,
+                    "width": 125,
+                    "direction": "Am Yukon südwestlich des Waldes, nahe der Mündung des Porcupine.",
+                    "marker": true,
+                    "labelX": 425,
+                    "labelY": 406,
+                    "next": "fort-yukon"
+                },
+                {
+                    "site": "gruen",
+                    "x": 666,
+                    "y": 295,
+                    "width": 125,
+                    "direction": "Nordöstlich der Ruinen von Fort Yukon hinter dem Grashügel.",
+                    "marker": true,
+                    "labelX": 692,
+                    "labelY": 295,
+                    "next": "gruen"
+                },
+                {
+                    "site": "panzer",
+                    "x": 668,
+                    "y": 396,
+                    "width": 85,
+                    "direction": "Östlich der Ruinen und südlich des Waldes trennen sich die Wege.",
+                    "marker": true,
+                    "labelX": 694,
+                    "labelY": 396,
+                    "next": "luftlinie"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Fort Yukon",
+                    "text": "Am Yukon südwestlich des Waldes, nahe der Mündung des Porcupine."
+                },
+                {
+                    "heading": "GRÜNs Wald",
+                    "text": "Nordöstlich der Ruinen von Fort Yukon hinter dem Grashügel."
+                },
+                {
+                    "heading": "Panzer",
+                    "text": "Östlich der Ruinen und südlich des Waldes trennen sich die Wege."
+                }
+            ],
+            "cycle": 3,
+            "mapImage": "weg-wege",
+            "zoom": 12,
+            "origin": [
+                100622,
+                261341
+            ],
+            "scale": 1,
+            "scaleWidth": 132,
+            "distance": "2 km"
+        },
+        "luftlinie": {
+            "group": "Expedition",
+            "name": "MX 70 · alt",
+            "title": "Die Luftlinie",
+            "category": "Bisher",
+            "year": "2518",
+            "description": "Die bisherige Linie verbindet Fort Yukon und Berbow über rund 1.035 km. Sie schneidet Höhenzüge bis auf knapp 990 m und quert breite Wasserflächen.",
+            "note": "Die lachsfarbene Linie zeigt die frühere Schätzung.",
+            "url": "https://de.maddraxikon.com/index.php?title=Alaska&oldid=125188",
+            "next": "panzer",
+            "points": [
+                {
+                    "site": "fort-yukon",
+                    "x": 1077,
+                    "y": 296,
+                    "width": 125,
+                    "direction": "Am Yukon südwestlich des Waldes, nahe der Mündung des Porcupine.",
+                    "marker": true,
+                    "labelX": 926,
+                    "labelY": 296,
+                    "next": "fort-yukon"
+                },
+                {
+                    "site": "berbow",
+                    "x": 38,
+                    "y": 400,
+                    "width": 85,
+                    "direction": "Am Ostrand der nach Westen geöffneten Hafenbucht nördlich von Wales.",
+                    "marker": true,
+                    "labelX": 64,
+                    "labelY": 400,
+                    "next": "berbow"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Fort Yukon",
+                    "text": "Am Yukon südwestlich des Waldes, nahe der Mündung des Porcupine."
+                },
+                {
+                    "heading": "Berbow",
+                    "text": "Am Ostrand der nach Westen geöffneten Hafenbucht nördlich von Wales."
+                }
+            ],
+            "cycle": 3,
+            "mapImage": "weg-luftlinie",
+            "zoom": 6,
+            "origin": [
+                504,
+                3794
+            ],
+            "scale": 1,
+            "scaleWidth": 74,
+            "distance": "75 km"
+        },
+        "panzer": {
+            "group": "Expedition",
+            "name": "MX 70 · neu",
+            "title": "Durch die Täler",
+            "category": "Nixon-panzer",
+            "year": "2518",
+            "description": "Rund 1.160 km durch Täler und über niedrigere Übergänge. Der höchste Punkt liegt im Modell bei etwa 525 m. Die wochenlange Fahrt ist belegt, der Kurs ist geschätzt.",
+            "note": "Der goldene Kurs ist geschätzt. Der Kartennebel folgt den freigeschalteten Gebieten.",
+            "url": "https://de.maddraxikon.com/index.php?title=Alaska&oldid=125188",
+            "next": "ankunft",
+            "points": [
+                {
+                    "site": "fort-yukon",
+                    "x": 1077,
+                    "y": 296,
+                    "width": 125,
+                    "direction": "Am Yukon südwestlich des Waldes, nahe der Mündung des Porcupine.",
+                    "marker": true,
+                    "labelX": 926,
+                    "labelY": 296,
+                    "next": "fort-yukon"
+                },
+                {
+                    "site": "berbow",
+                    "x": 38,
+                    "y": 400,
+                    "width": 85,
+                    "direction": "Am Ostrand der nach Westen geöffneten Hafenbucht nördlich von Wales.",
+                    "marker": true,
+                    "labelX": 64,
+                    "labelY": 400,
+                    "next": "berbow"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Fort Yukon",
+                    "text": "Am Yukon südwestlich des Waldes, nahe der Mündung des Porcupine."
+                },
+                {
+                    "heading": "Berbow",
+                    "text": "Am Ostrand der nach Westen geöffneten Hafenbucht nördlich von Wales."
+                }
+            ],
+            "cycle": 3,
+            "mapImage": "weg-panzer",
+            "zoom": 6,
+            "origin": [
+                504,
+                3794
+            ],
+            "scale": 1,
+            "scaleWidth": 74,
+            "distance": "75 km"
+        },
+        "ankunft": {
+            "group": "Expedition",
+            "name": "Hafen",
+            "title": "Vom Panzer aufs Schiff",
+            "category": "Wechsel",
+            "year": "2518",
+            "description": "Die Fahrt endet im Hof der Schmiede. Zu Fuß geht es an die Stege. Von dort läuft die PUUTIN nach Westen aus. Das Dorf und der Anlegeplatz bleiben getrennt.",
+            "note": "Der goldene Kurs ist geschätzt. Der Kartennebel folgt den freigeschalteten Gebieten.",
+            "url": "https://de.maddraxikon.com/index.php?title=Berbow&oldid=125190",
+            "next": "puutin",
+            "points": [
+                {
+                    "site": "berbow",
+                    "x": 576,
+                    "y": 406,
+                    "width": 85,
+                    "direction": "Am Ostrand der nach Westen geöffneten Hafenbucht nördlich von Wales.",
+                    "marker": true,
+                    "labelX": 602,
+                    "labelY": 406,
+                    "next": "berbow"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Berbow",
+                    "text": "Am Ostrand der nach Westen geöffneten Hafenbucht nördlich von Wales."
+                }
+            ],
+            "cycle": 3,
+            "mapImage": "weg-ankunft",
+            "zoom": 12,
+            "origin": [
+                34114,
+                268034
+            ],
+            "scale": 1,
+            "scaleWidth": 127,
+            "distance": "2 km"
+        },
+        "puutin": {
+            "group": "Expedition",
+            "name": "PUUTIN",
+            "title": "Der Verrat auf See",
+            "category": "Dreimaster",
+            "year": "2518",
+            "description": "Deerk verriet die Fischer. Bei den Kämpfen mit der Bruderschaft starb Merlin Roots. Die Hydriten halfen Matt. Westlich der Inseln setzt die Gruppe im Beiboot über.",
+            "note": "Gold zeigt die PUUTIN, Blau das Beiboot. Die Kurse und der Umstieg sind geschätzt.",
+            "url": "https://de.maddraxikon.com/index.php?title=Dorf_der_Legenden&oldid=122480",
+            "next": "angriff",
+            "points": [
+                {
+                    "site": "berbow",
+                    "x": 743,
+                    "y": 518,
+                    "width": 85,
+                    "direction": "Am Ostrand der nach Westen geöffneten Hafenbucht nördlich von Wales.",
+                    "marker": true,
+                    "labelX": 769,
+                    "labelY": 518,
+                    "next": "berbow"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Berbow",
+                    "text": "Am Ostrand der nach Westen geöffneten Hafenbucht nördlich von Wales."
+                }
+            ],
+            "cycle": 3,
+            "mapImage": "weg-puutin",
+            "zoom": 8,
+            "origin": [
+                1425,
+                16259
+            ],
+            "scale": 1,
+            "scaleWidth": 80,
+            "distance": "20 km",
+            "worldLabels": [
+                {
+                    "name": "Strand",
+                    "x": 457,
+                    "y": 313,
+                    "kind": "track"
+                }
+            ]
+        },
+        "angriff": {
+            "group": "Expedition",
+            "name": "Auf See",
+            "title": "Zwischen den Kaps",
+            "category": "Gefecht",
+            "year": "2518",
+            "description": "Der Schiffskurs hält Abstand zu den Inseln. Für den Piratenangriff nennt der Roman keine Koordinaten. Die Linie bezeichnet daher nur einen denkbaren Fahrweg.",
+            "note": "Der goldene Kurs ist geschätzt. Der Kartennebel folgt den freigeschalteten Gebieten.",
+            "url": "https://de.maddraxikon.com/index.php?title=PUUTIN&oldid=90665",
+            "next": "beiboot",
+            "points": [],
+            "more": [
+                {
+                    "heading": "Kartengrundlage",
+                    "text": "Der Kurs zwischen den belegten Stationen ist geschätzt."
+                }
+            ],
+            "cycle": 3,
+            "mapImage": "weg-angriff",
+            "zoom": 10,
+            "origin": [
+                7432,
+                66418
+            ],
+            "scale": 1,
+            "scaleWidth": 80,
+            "distance": "5 km"
+        },
+        "beiboot": {
+            "group": "Expedition",
+            "name": "Beiboot",
+            "title": "Am steinigen Strand",
+            "category": "Anlandung",
+            "year": "2518",
+            "description": "Auf dem letzten Stück bis zum Strand bringt ein Beiboot die Reisenden an Land. Der Anschluss an MX 72 beginnt am Ufer. Nur der Grenzvergleich zeigt das Festland von Ruland.",
+            "note": "Gold zeigt die PUUTIN, Blau das Beiboot. Die Kurse und der Umstieg sind geschätzt.",
+            "url": "https://de.maddraxikon.com/index.php?title=Tschukotka&oldid=125237",
+            "next": "strand",
+            "points": [
+                {
+                    "site": "boot",
+                    "x": 828,
+                    "y": 725,
+                    "width": 95,
+                    "direction": "Vor dem Strand, südöstlich der angenommenen Landestelle.",
+                    "marker": true,
+                    "labelX": 854,
+                    "labelY": 725,
+                    "next": "strand"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Beiboot",
+                    "text": "Vor dem Strand, südöstlich der angenommenen Landestelle."
+                }
+            ],
+            "cycle": 3,
+            "mapImage": "weg-beiboot",
+            "zoom": 12,
+            "origin": [
+                29545,
+                264744
+            ],
+            "scale": 1,
+            "scaleWidth": 129,
+            "distance": "2 km",
+            "worldLabels": [
+                {
+                    "name": "Strand",
+                    "x": 562,
+                    "y": 402,
+                    "kind": "track"
+                }
+            ]
+        },
+        "freigabe": {
+            "group": "Vergleich",
+            "name": "Zugänge",
+            "title": "Freigaben in Alaska",
+            "category": "Prüfblatt",
+            "year": "2556",
+            "description": "Der Zugang zu Alaska umfasst die Landschaft, die Ortsblätter und ihre historischen Pläne. Die Reiserouten und die zugehörigen Vergleiche gehören zum dritten Zyklus „Expedition“.",
+            "note": "",
+            "url": "https://de.maddraxikon.com/index.php?title=Alaska&oldid=125188",
+            "next": "missionsufer",
+            "points": [],
+            "more": [
+                {
+                    "heading": "Kartengrundlage",
+                    "text": "Höhen und Gewässer folgen dem Gelände. Die Ausdehnung von Schnee und Eis für 2556 ist angenähert."
+                }
+            ],
+            "mapImage": "karte-alaska",
+            "zoom": 5,
+            "origin": [
+                21,
+                1795
+            ],
+            "scale": 1,
+            "scaleWidth": 92,
+            "distance": "200 km",
+            "labels": [
+                {
+                    "name": "Alaska",
+                    "x": 590,
+                    "y": 403,
+                    "kind": "track"
+                }
+            ]
+        },
+        "missionsufer": {
+            "group": "Vergleich",
+            "name": "Missionsufer",
+            "title": "Vom Eis ans Ufer",
+            "category": "Schätzung",
+            "year": "2556",
+            "description": "Der erste Schätzpunkt lag im Wasser. Etwa 550 Meter weiter östlich beginnt das Ufer. Für die Missionsstation ist ein Standort auf rund 31 Metern Höhe angenommen.",
+            "note": "",
+            "url": "https://de.maddraxikon.com/index.php?title=Missionsstation_(Alaska)&oldid=125197",
+            "next": "meeresspiegel",
+            "points": [
+                {
+                    "site": "eis",
+                    "x": 556,
+                    "y": 406,
+                    "width": 176,
+                    "direction": "Der bisherige Schätzpunkt im Eis liegt westlich der angenommenen Missionsstation.",
+                    "marker": true,
+                    "labelX": 354,
+                    "labelY": 406,
+                    "next": "meeresspiegel",
+                    "origin": [
+                        576,
+                        406
+                    ]
+                },
+                {
+                    "site": "mission",
+                    "x": 628,
+                    "y": 404,
+                    "width": 176,
+                    "direction": "Am Ufer einer Insel in der südöstlichen Passage, südlich von Juneau.",
+                    "marker": true,
+                    "labelX": 654,
+                    "labelY": 404,
+                    "next": "mission",
+                    "origin": [
+                        608,
+                        404
+                    ]
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Alter Planpunkt",
+                    "text": "Der bisherige Schätzpunkt im Eis liegt westlich der angenommenen Missionsstation."
+                },
+                {
+                    "heading": "Missionsstation",
+                    "text": "Am Ufer einer Insel in der südöstlichen Passage, südlich von Juneau."
+                }
+            ],
+            "mapImage": "karte-mission",
+            "zoom": 12,
+            "origin": [
+                137778,
+                323492
+            ],
+            "scale": 1,
+            "scaleWidth": 95,
+            "distance": "2 km"
+        },
+        "uferlage": {
+            "group": "Vergleich",
+            "name": "Eiskurs",
+            "title": "Vom Eis ans Ufer",
+            "category": "Schätzung",
+            "year": "2556",
+            "description": "Der alte Punkt liegt im Wasser. Ein Uferstreifen beginnt 550 m östlich. Der Bau liegt 670 m vom Planpunkt entfernt auf rund 31 m Höhe. Beide Etappen treffen hier zusammen.",
+            "note": "Der goldene Kurs ist geschätzt. Der Kartennebel folgt den freigeschalteten Gebieten.",
+            "url": "https://de.maddraxikon.com/index.php?title=Missionsstation_(Alaska)&oldid=125197",
+            "next": "meeresspiegel",
+            "points": [
+                {
+                    "site": "eis",
+                    "x": 556,
+                    "y": 406,
+                    "width": 176,
+                    "direction": "Der bisherige Schätzpunkt im Eis liegt westlich der angenommenen Missionsstation.",
+                    "marker": true,
+                    "labelX": 354,
+                    "labelY": 406,
+                    "next": "missionsufer",
+                    "origin": [
+                        576,
+                        406
+                    ]
+                },
+                {
+                    "site": "mission",
+                    "x": 628,
+                    "y": 404,
+                    "width": 176,
+                    "direction": "Am Ufer einer Insel in der südöstlichen Passage, südlich von Juneau.",
+                    "marker": true,
+                    "labelX": 654,
+                    "labelY": 404,
+                    "next": "mission",
+                    "origin": [
+                        608,
+                        404
+                    ]
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Alter Planpunkt",
+                    "text": "Der bisherige Schätzpunkt im Eis liegt westlich der angenommenen Missionsstation."
+                },
+                {
+                    "heading": "Missionsstation",
+                    "text": "Am Ufer einer Insel in der südöstlichen Passage, südlich von Juneau."
+                }
+            ],
+            "cycle": 3,
+            "mapImage": "weg-uferlage",
+            "zoom": 12,
+            "origin": [
+                137778,
+                323492
+            ],
+            "scale": 1,
+            "scaleWidth": 95,
+            "distance": "2 km"
+        },
+        "meeresspiegel": {
+            "group": "Vergleich",
+            "name": "+8 Meter",
+            "title": "Vor der Anpassung",
+            "category": "Höhenmodell",
+            "year": "2556",
+            "description": "Mit acht Metern Meeresspiegelanstieg fällt der Wiki-Punkt von Berbow ins Flachwasser. Im Geländemodell liegt er auf rund 7,4 m. Der Punkt selbst bleibt erhalten.",
+            "note": "",
+            "url": "https://de.maddraxikon.com/index.php?title=Berbow&oldid=125190",
+            "next": "landzugabe",
+            "points": [
+                {
+                    "site": "punkt",
+                    "x": 576,
+                    "y": 406,
+                    "width": 125,
+                    "direction": "Am westlichen Ende der Halbinsel liegt der Wiki-Punkt bei acht Metern Meeresspiegelanstieg im Wasser.",
+                    "marker": true,
+                    "labelX": 602,
+                    "labelY": 406,
+                    "next": "landzugabe"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Wiki-Punkt",
+                    "text": "Am westlichen Ende der Halbinsel liegt der Wiki-Punkt bei acht Metern Meeresspiegelanstieg im Wasser."
+                }
+            ],
+            "mapImage": "karte-meeresspiegel",
+            "zoom": 12,
+            "origin": [
+                34114,
+                268034
+            ],
+            "scale": 1,
+            "scaleWidth": 127,
+            "distance": "2 km"
+        },
+        "landzugabe": {
+            "group": "Vergleich",
+            "name": "Bucht",
+            "title": "Die Landzugabe",
+            "category": "Schätzung",
+            "year": "2556",
+            "description": "Am Felsrücken liegt eine schmale Landzunge mit einer nach Westen offenen Bucht. Form, Stege und Wall sind angenähert. Das verschwundene Wales wird nicht wieder aufgebaut.",
+            "note": "",
+            "url": "https://de.maddraxikon.com/index.php?title=Berbow&oldid=125190",
+            "next": "meeresspiegel",
+            "points": [
+                {
+                    "site": "berbow",
+                    "x": 576,
+                    "y": 406,
+                    "width": 85,
+                    "direction": "Am Ostrand der nach Westen geöffneten Hafenbucht nördlich von Wales.",
+                    "marker": true,
+                    "labelX": 602,
+                    "labelY": 406,
+                    "next": "berbow"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Berbow",
+                    "text": "Am Ostrand der nach Westen geöffneten Hafenbucht nördlich von Wales."
+                }
+            ],
+            "mapImage": "karte-berbow",
+            "zoom": 12,
+            "origin": [
+                34114,
+                268034
+            ],
+            "scale": 1,
+            "scaleWidth": 127,
+            "distance": "2 km"
+        },
+        "gedenkort": {
+            "group": "Vergleich",
+            "name": "Gedenkort",
+            "title": "Westlich der Grenze",
+            "category": "Schätzung",
+            "year": "2556",
+            "description": "Die Bestattung am Porcupine ist für die Seite Alaskas überliefert. Die genaue Position am Südufer ist geschätzt.",
+            "note": "",
+            "url": "https://de.maddraxikon.com/index.php?title=Porcupine_River&oldid=124129",
+            "next": "stadtlage",
+            "points": [
+                {
+                    "site": "grab",
+                    "x": 576,
+                    "y": 406,
+                    "width": 165,
+                    "direction": "Am Südufer des Porcupine westlich der Grenze zum Yukon-Territorium.",
+                    "marker": true,
+                    "labelX": 602,
+                    "labelY": 406,
+                    "next": "grab"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Karyaanas Grab",
+                    "text": "Am Südufer des Porcupine westlich der Grenze zum Yukon-Territorium."
+                }
+            ],
+            "mapImage": "karte-grab",
+            "zoom": 12,
+            "origin": [
+                112512,
+                255379
+            ],
+            "scale": 1,
+            "scaleWidth": 136,
+            "distance": "2 km"
+        },
+        "grablage": {
+            "group": "Vergleich",
+            "name": "Halt",
+            "title": "Westlich der Grenze",
+            "category": "Schätzung",
+            "year": "2556",
+            "description": "Die Bestattung am Porcupine ist für die Seite Alaskas überliefert. Die genaue Position am Südufer ist geschätzt.",
+            "note": "Der goldene Kurs ist geschätzt. Der Kartennebel folgt den freigeschalteten Gebieten.",
+            "url": "https://de.maddraxikon.com/index.php?title=Porcupine_River&oldid=124129",
+            "next": "stadtlage",
+            "points": [
+                {
+                    "site": "grab",
+                    "x": 576,
+                    "y": 406,
+                    "width": 165,
+                    "direction": "Am Südufer des Porcupine westlich der Grenze zum Yukon-Territorium.",
+                    "marker": true,
+                    "labelX": 602,
+                    "labelY": 406,
+                    "next": "grab"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Karyaanas Grab",
+                    "text": "Am Südufer des Porcupine westlich der Grenze zum Yukon-Territorium."
+                }
+            ],
+            "cycle": 3,
+            "mapImage": "weg-grablage",
+            "zoom": 12,
+            "origin": [
+                112512,
+                255379
+            ],
+            "scale": 1,
+            "scaleWidth": 136,
+            "distance": "2 km"
+        },
+        "stadtlage": {
+            "group": "Vergleich",
+            "name": "Wald",
+            "title": "Die Stadt und der Wald",
+            "category": "Schätzung",
+            "year": "2556",
+            "description": "Der Wiki-Punkt bleibt in der Ruinenstadt. Hügel und Wald liegen dahinter. Das ehemalige Lager am Ufer und der spätere Fundort des Wagens im Ort sind getrennte Schauplätze.",
+            "note": "",
+            "url": "https://de.maddraxikon.com/index.php?title=Fort_Yukon&oldid=125189",
+            "next": "eisstand",
+            "points": [
+                {
+                    "site": "fort-yukon",
+                    "x": 576,
+                    "y": 406,
+                    "width": 125,
+                    "direction": "Am Yukon südwestlich des Waldes, nahe der Mündung des Porcupine.",
+                    "marker": true,
+                    "labelX": 425,
+                    "labelY": 406,
+                    "next": "fort-yukon"
+                },
+                {
+                    "site": "gruen",
+                    "x": 666,
+                    "y": 295,
+                    "width": 125,
+                    "direction": "Nordöstlich der Ruinen von Fort Yukon hinter dem Grashügel.",
+                    "marker": true,
+                    "labelX": 692,
+                    "labelY": 295,
+                    "next": "gruen"
+                },
+                {
+                    "site": "team",
+                    "x": 520,
+                    "y": 458,
+                    "width": 125,
+                    "direction": "Am Fluss südwestlich der Stadt, abseits des späteren Fundorts in einem Hinterhof.",
+                    "marker": true,
+                    "labelX": 369,
+                    "labelY": 458,
+                    "next": "stadt",
+                    "nextSite": "uebertragungswagen"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Fort Yukon",
+                    "text": "Am Yukon südwestlich des Waldes, nahe der Mündung des Porcupine."
+                },
+                {
+                    "heading": "GRÜNs Wald",
+                    "text": "Nordöstlich der Ruinen von Fort Yukon hinter dem Grashügel."
+                },
+                {
+                    "heading": "Lager 2008",
+                    "text": "Am Fluss südwestlich der Stadt, abseits des späteren Fundorts in einem Hinterhof."
+                }
+            ],
+            "mapImage": "karte-fort-yukon",
+            "zoom": 12,
+            "origin": [
+                100622,
+                261341
+            ],
+            "scale": 1,
+            "scaleWidth": 132,
+            "distance": "2 km"
+        },
+        "kursvergleich": {
+            "group": "Vergleich",
+            "name": "Kurs",
+            "title": "Kursvergleich",
+            "category": "Alt und neu",
+            "year": "2518",
+            "description": "Die korallenrote Linie ist der alte Direktkurs. Der Vorschlag führt auf offenem Wasser an den Inseln vorbei. Weder der Ort des Gefechts noch der Wechsel ins Beiboot sind genau belegt.",
+            "note": "Die lachsfarbene Linie zeigt die frühere Schätzung. Gold zeigt die PUUTIN und Blau das Beiboot.",
+            "url": "https://de.maddraxikon.com/index.php?title=Dorf_der_Legenden&oldid=122480",
+            "next": "strand",
+            "points": [
+                {
+                    "site": "berbow",
+                    "x": 743,
+                    "y": 518,
+                    "width": 85,
+                    "direction": "Am Ostrand der nach Westen geöffneten Hafenbucht nördlich von Wales.",
+                    "marker": true,
+                    "labelX": 769,
+                    "labelY": 518,
+                    "next": "berbow"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Berbow",
+                    "text": "Am Ostrand der nach Westen geöffneten Hafenbucht nördlich von Wales."
+                }
+            ],
+            "cycle": 3,
+            "mapImage": "weg-kursvergleich",
+            "zoom": 8,
+            "origin": [
+                1425,
+                16259
+            ],
+            "scale": 1,
+            "scaleWidth": 80,
+            "distance": "20 km"
+        },
+        "strand": {
+            "group": "Vergleich",
+            "name": "Strand",
+            "title": "Vom Hang ans Ufer",
+            "category": "Grenzvergleich",
+            "year": "2518",
+            "description": "Der bisherige Punkt liegt auf rund 530 m Höhe. Der neue Strandpunkt liegt etwa 1,6 km östlich davon. Die Landung beendet die Bootsfahrt. Der Weiterweg gehört zu Ruland.",
+            "note": "Gold zeigt die PUUTIN, Blau das Beiboot. Die Kurse und der Umstieg sind geschätzt.",
+            "url": "https://de.maddraxikon.com/index.php?title=Tschukotka&oldid=125237",
+            "next": "eisstand",
+            "points": [],
+            "more": [
+                {
+                    "heading": "Kartengrundlage",
+                    "text": "Der Kurs zwischen den belegten Stationen ist geschätzt."
+                }
+            ],
+            "cycle": 3,
+            "mapImage": "weg-strand",
+            "zoom": 12,
+            "origin": [
+                29545,
+                264744
+            ],
+            "scale": 1,
+            "scaleWidth": 129,
+            "distance": "2 km",
+            "worldLabels": [
+                {
+                    "name": "Bisheriger Punkt",
+                    "x": 456,
+                    "y": 396,
+                    "kind": "track"
+                },
+                {
+                    "name": "Strand",
+                    "x": 562,
+                    "y": 402,
+                    "kind": "track"
+                }
+            ]
+        },
+        "eisstand": {
+            "group": "Vergleich",
+            "name": "Eisstand",
+            "title": "Wasser mit Schollen",
+            "category": "Schätzung",
+            "year": "2556",
+            "description": "2518 offen, 2521 lückenhaft vereist, 2545 von einer Eisbrücke überspannt. Für 2556 ist die Auflockerung eine gestalterische Festlegung. Die Brücke erscheint nur im Rückblick.",
+            "note": "",
+            "url": "https://de.maddraxikon.com/index.php?title=Beringstra%C3%9Fe&oldid=125240",
+            "next": "quellen",
+            "points": [
+                {
+                    "site": "berbow",
+                    "x": 681,
+                    "y": 378,
+                    "width": 85,
+                    "direction": "Am Ostrand der nach Westen geöffneten Hafenbucht nördlich von Wales.",
+                    "marker": true,
+                    "labelX": 707,
+                    "labelY": 378,
+                    "next": "berbow"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Berbow",
+                    "text": "Am Ostrand der nach Westen geöffneten Hafenbucht nördlich von Wales."
+                }
+            ],
+            "mapImage": "karte-eisstand",
+            "zoom": 7,
+            "origin": [
+                403,
+                8011
+            ],
+            "scale": 1,
+            "scaleWidth": 79,
+            "distance": "40 km",
+            "labels": [
+                {
+                    "name": "Beringstraße",
+                    "x": 618,
+                    "y": 219,
+                    "kind": "sea"
+                }
+            ]
+        },
+        "quellen": {
+            "group": "Vergleich",
+            "name": "Quellen",
+            "title": "Was bleibt offen?",
+            "category": "Prüfblatt",
+            "year": "2556",
+            "description": "Die Ortsblätter verlinken die zugrunde liegenden Artikel. Die vier Pläne geben Lagebeziehungen wieder. Die Citysphere bleibt trotz Matts Erinnerung in MX 102 im Yukon-Territorium.",
+            "note": "",
+            "url": "https://de.maddraxikon.com/index.php?title=Alaska&oldid=125188",
+            "next": "alaska",
+            "points": [
+                {
+                    "site": "berbow",
+                    "x": 573,
+                    "y": 383,
+                    "width": 85,
+                    "direction": "Am Ostrand der nach Westen geöffneten Hafenbucht nördlich von Wales.",
+                    "marker": true,
+                    "labelX": 599,
+                    "labelY": 383,
+                    "next": "berbow"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Berbow",
+                    "text": "Am Ostrand der nach Westen geöffneten Hafenbucht nördlich von Wales."
+                }
+            ],
+            "mapImage": "karte-steppe",
+            "zoom": 11,
+            "origin": [
+                16772,
+                133837
+            ],
+            "scale": 1,
+            "scaleWidth": 95,
+            "distance": "3 km"
+        }
+    },
+    "sites": {
+        "fort-yukon": {
+            "name": "Fort Yukon",
+            "title": "Fort Yukon",
+            "kind": "ruin",
+            "category": "Ruinenstadt",
+            "description": "Gras und Gestrüpp überwuchern die geraden Straßen. Nur wenige mehrstöckige Häuser blieben erhalten. Im Ortsplan von 2518 führen die Nummern zu den Schauplätzen.",
+            "note": "Am Yukon südwestlich des Waldes, nahe der Mündung des Porcupine.",
+            "url": "https://de.maddraxikon.com/index.php?title=Fort_Yukon&oldid=125189",
+            "year": "2556"
+        },
+        "juneau": {
+            "name": "Juneau",
+            "title": "Juneau",
+            "kind": "town",
+            "category": "Stadtort",
+            "description": "Von Alaskas früherer Hauptstadt segelte die Gruppe weiter. Aruula schmolz auffallend viel Schnee für ihren Durst. Über heutige Bewohner ist nichts überliefert.",
+            "note": "An der Küste zwischen der Mission im Süden und Skagway im Norden.",
+            "url": "https://de.maddraxikon.com/index.php?title=Juneau&oldid=125196",
+            "year": "2556"
+        },
+        "gruen": {
+            "name": "GRÜNs Wald",
+            "title": "GRÜNs Wald",
+            "kind": "park",
+            "category": "Schauplatz",
+            "description": "Hinter dem grasbewachsenen Hügel erreichte Aruula einen Wald aus Birken und Fichten. GRÜN wechselte auf einen Baum. Hier kam der Pflanzengott wieder zu Kräften.",
+            "note": "Nordöstlich der Ruinen von Fort Yukon hinter dem Grashügel.",
+            "url": "https://de.maddraxikon.com/index.php?title=GR%C3%9CN_(Mutation)&oldid=123052",
+            "year": "2556"
+        },
+        "berbow": {
+            "name": "Berbow",
+            "title": "Berbow",
+            "kind": "town",
+            "category": "Fischerdorf",
+            "description": "In der natürlichen Bucht liegt der größte Hafen der Beringstraße. Fischer, Händler und Bauern lebten hier. Das gegenüberliegende Ufer nannten sie Anderswelt.",
+            "note": "Am Ostrand der nach Westen geöffneten Hafenbucht nördlich von Wales.",
+            "url": "https://de.maddraxikon.com/index.php?title=Berbow&oldid=125190",
+            "year": "2556"
+        },
+        "mission": {
+            "name": "Missionsstation",
+            "title": "Missionsstation",
+            "kind": "old",
+            "category": "Früherer ort",
+            "description": "Am 10. Juli 2518 erschienen Traumbilder über dem Holzbau. Der Pflanzengott GRÜN hatte unter dem steinernen Altar auf Hilfe gewartet.",
+            "note": "Am Ufer einer Insel in der südöstlichen Passage, südlich von Juneau.",
+            "url": "https://de.maddraxikon.com/index.php?title=Missionsstation_(Alaska)&oldid=125197",
+            "year": "2556"
+        },
+        "skagway": {
+            "name": "Skagway",
+            "title": "Skagway",
+            "kind": "ruin",
+            "category": "Ruinenort",
+            "description": "Als die Expedition hier vorbeikam, stand nur noch die Ruine des steinernen Rathauses. Sie ist der Bezugspunkt des Ortsblatts. Eine bewohnte Stadt ist nicht belegt.",
+            "note": "Am Kopf des östlichen Fjordarms südöstlich von Dyea.",
+            "url": "https://de.maddraxikon.com/index.php?title=Skagway&oldid=125194",
+            "year": "2556"
+        },
+        "dyea": {
+            "name": "Dyea",
+            "title": "Dyea am Taiya",
+            "kind": "old",
+            "category": "Rückblick",
+            "description": "Der zweite Ausgangsort der Goldsucher lag am benachbarten Fjordarm. Schon vor der Kometenkatastrophe war Dyea aufgegeben. Die Markierung gilt nur für den Rückblick.",
+            "note": "Am westlichen Fjordarm nordwestlich von Skagway.",
+            "url": "https://de.maddraxikon.com/index.php?title=Skagway&oldid=125194",
+            "year": "1898"
+        },
+        "highway": {
+            "name": "Alaska Highway",
+            "title": "Unter Schnee",
+            "kind": "park",
+            "category": "Zeitvergleich",
+            "description": "Auf der Reise von 2518 prägten Eis, tote Bäume und gefrorene Flüsse die Landschaft. Die einstige Fernstraße ist auf der Karte von 2556 kein befahrbarer Weg.",
+            "note": "Im Osten Alaskas im Korridor des früheren Alaska Highway.",
+            "url": "https://de.maddraxikon.com/index.php?title=Alaska_Highway&oldid=122946",
+            "year": "2556"
+        },
+        "holzbau": {
+            "name": "Holzbau",
+            "title": "Die Missionskapelle",
+            "kind": "other",
+            "category": "Die Missionskapelle",
+            "description": "Der breite Holzbau trägt ein Kreuz am Giebel. Hinter den vernagelten oder blinden Fenstern lag ein fast leerer Gebetsraum. Wähle eine Nummer im Schnitt.",
+            "note": "Links im Schnitt unter dem schneebedeckten Dach.",
+            "url": "https://de.maddraxikon.com/index.php?title=Missionsstation_(Alaska)&oldid=125197",
+            "year": "2518"
+        },
+        "glas": {
+            "name": "Glas",
+            "title": "Das Buntglasfenster",
+            "kind": "other",
+            "category": "Die Missionskapelle",
+            "description": "In der Vorderwand war ein farbiges Fenster erhalten. Wie das Glas zusammengesetzt war, ist nicht beschrieben. Das Dach hatte Despair notdürftig abgedichtet.",
+            "note": "In der Mitte des oberen Giebels über dem Altar.",
+            "url": "https://de.maddraxikon.com/index.php?title=Missionsstation_(Alaska)&oldid=125197",
+            "year": "2518"
+        },
+        "anbau": {
+            "name": "Anbau",
+            "title": "Das Eluu-Nest",
+            "kind": "other",
+            "category": "Die Missionskapelle",
+            "description": "Unter dem offenen Seitendach könnten früher Pferde oder Fahrzeuge gestanden haben. Die Reisenden entdeckten dort ein Eluu-Nest und Teerspuren am Boden.",
+            "note": "Rechts außen unter dem offenen Seitendach.",
+            "url": "https://de.maddraxikon.com/index.php?title=Missionsstation_(Alaska)&oldid=125197",
+            "year": "2518"
+        },
+        "oefen": {
+            "name": "Ofen",
+            "title": "Die Kohleöfen",
+            "kind": "other",
+            "category": "Die Missionskapelle",
+            "description": "Auf jeder Seite des Altars stand ein eiserner Ofen. Spuren regelmäßiger Nutzung ließen die Gruppe vermuten, dass jemand nach der Mission sah. Die Bänke fehlten.",
+            "note": "Im linken Teil der Kapelle, westlich des Altars.",
+            "url": "https://de.maddraxikon.com/index.php?title=Missionsstation_(Alaska)&oldid=125197",
+            "year": "2518"
+        },
+        "altar": {
+            "name": "Altar",
+            "title": "Der Altar",
+            "kind": "other",
+            "category": "Die Missionskapelle",
+            "description": "Steinblöcke bildeten den Altar. An seinen Seiten waren biblische Szenen zu sehen. Wer am eingelassenen Metallkreuz zog, verschob die Deckplatte.",
+            "note": "Mittig unter dem Fenster, direkt über dem Versteck.",
+            "url": "https://de.maddraxikon.com/index.php?title=Missionsstation_(Alaska)&oldid=125197",
+            "year": "2518"
+        },
+        "versteck": {
+            "name": "Hohlraum",
+            "title": "GRÜNs Versteck",
+            "kind": "other",
+            "category": "Die Missionskapelle",
+            "description": "Auf der Flucht vor seinen Verfolgern warf Despair den Behälter mit GRÜN in den Hohlraum. In der Gegend entstand später ein Kult um die Mission.",
+            "note": "Unter dem steinernen Altar, am oberen Ende des Gangs.",
+            "url": "https://de.maddraxikon.com/index.php?title=Missionsstation_(Alaska)&oldid=125197",
+            "year": "2436"
+        },
+        "gang": {
+            "name": "Gang",
+            "title": "Der schmale Gang",
+            "kind": "other",
+            "category": "Die Missionskapelle",
+            "description": "Unter dem Altar führte ein enger Gang fort. Nur in Aruulas Traum endete er in einem alten Brunnen. Der Schnitt lässt das tatsächliche Ende offen.",
+            "note": "Links unten führt der Gang vom Hohlraum nach außen.",
+            "url": "https://de.maddraxikon.com/index.php?title=Missionsstation_(Alaska)&oldid=125197",
+            "year": "2518"
+        },
+        "aufbruch": {
+            "name": "Aufbruch",
+            "title": "Aruulas Traum",
+            "kind": "other",
+            "category": "Die Missionskapelle",
+            "description": "GRÜN warnte Aruula im Traum. Vor dem Aufbruch kehrte sie zum Altar zurück. Durch einen Schnitt am Finger gelangte sein Keimling in ihren Körper.",
+            "note": "Im Gebetsraum rechts vom Altar, vor dem Anbau.",
+            "url": "https://de.maddraxikon.com/index.php?title=GR%C3%9CN_(Mutation)&oldid=123052",
+            "year": "2518"
+        },
+        "grab": {
+            "name": "Karyaanas Grab",
+            "title": "Karyaanas Grab",
+            "kind": "park",
+            "category": "Gedenkort",
+            "description": "Anfang September 2518 deckten die Gefährten Karyaanas Grab mit Steinen ab, um es vor Tieren zu schützen. Die angenäherte Stelle liegt am Südufer des Porcupine.",
+            "note": "Am Südufer des Porcupine westlich der Grenze zum Yukon-Territorium.",
+            "url": "https://de.maddraxikon.com/index.php?title=Porcupine_River&oldid=124129",
+            "year": "2556"
+        },
+        "team": {
+            "name": "Lager 2008",
+            "title": "Das Fernsehteam",
+            "kind": "park",
+            "category": "Zeitzeuge",
+            "description": "Rick Brodys Team schlug bei Fort Yukon ein Lager auf. Nach dem Trinken von Flusswasser starben die Männer. Die letzten beiden hinterließen im Übertragungswagen eine Warnung.",
+            "note": "Am Fluss südwestlich der Stadt, abseits des späteren Fundorts in einem Hinterhof.",
+            "url": "https://de.maddraxikon.com/index.php?title=Rick_Brody&oldid=121886",
+            "year": "2008"
+        },
+        "panzer": {
+            "name": "Panzer",
+            "title": "Der liegen gebliebene Panzer",
+            "kind": "park",
+            "category": "Zu fuss",
+            "description": "Rosa führt Aruula vom liegen gebliebenen Panzer in den Wald. Matt und die anderen suchen zwischen den Trümmern ein Ersatzteil. Die einzelnen Wege im Becken sind geschätzt.",
+            "note": "Östlich der Ruinen und südlich des Waldes trennen sich die Wege.",
+            "url": "https://de.maddraxikon.com/index.php?title=Fort_Yukon&oldid=125189",
+            "year": "2518",
+            "cycle": 3
+        },
+        "mauer": {
+            "name": "Mauer",
+            "title": "Die Stadtmauer",
+            "kind": "other",
+            "category": "Fort Yukon",
+            "description": "Der Mauerring war bis zu vier Meter hoch. Am Fluss verschwand er beinahe im Boden. Die Lücken im Mauerwerk fallen schon beim Blick vom Ufer her auf.",
+            "note": "Am linken oberen Rand des Ortsplans. Die Mauer umgibt die Häuserblocks.",
+            "url": "https://de.maddraxikon.com/index.php?title=Fort_Yukon&oldid=125189",
+            "year": "2518"
+        },
+        "strassen": {
+            "name": "Straßen",
+            "title": "Die Häuserblocks",
+            "kind": "other",
+            "category": "Fort Yukon",
+            "description": "Die Straßen verliefen fast schnurgerade zwischen quadratischen Blocks. Auf den unbefestigten Wegen wuchsen Gräser, Büsche und junge Bäume.",
+            "note": "Links oberhalb der Stadtmitte, zwischen Mauer und Hinterhof.",
+            "url": "https://de.maddraxikon.com/index.php?title=Fort_Yukon&oldid=125189",
+            "year": "2518"
+        },
+        "uebertragungswagen": {
+            "name": "Ü-Wagen",
+            "title": "Der Übertragungswagen",
+            "kind": "other",
+            "category": "Fort Yukon",
+            "description": "In einem Hinterhof fanden die Gefährten den alten Wagen des Fernsehteams. Eine Aufnahme berichtete von der Gefahr im Fluss. Wie der Wagen hierherkam, bleibt offen.",
+            "note": "In einem Hinterhof in der Mitte der Ruinen.",
+            "url": "https://de.maddraxikon.com/index.php?title=Fort_Yukon&oldid=125189",
+            "year": "2518"
+        },
+        "kellerfund": {
+            "name": "Keller",
+            "title": "Kareens Fund",
+            "kind": "other",
+            "category": "Fort Yukon",
+            "description": "Kareen Hardy berührte in einem Keller eine Schote. Aruula erfuhr von GRÜN, welches Heilkraut die Brut in Kareens Körper abtöten konnte.",
+            "note": "Südöstlich des Wagens und nördlich des Yukon.",
+            "url": "https://de.maddraxikon.com/index.php?title=Fort_Yukon&oldid=125189",
+            "year": "2518"
+        },
+        "truemmer": {
+            "name": "Trümmer",
+            "title": "Die verlassene Stadt",
+            "kind": "other",
+            "category": "Fort Yukon",
+            "description": "Waffenreste und verletzte Schädel zeugten von Kämpfen. Ein Knochenberg ließ Matt an eine Hinrichtung denken. Wann die Bewohner verschwanden, ist unbekannt.",
+            "note": "Im Südwesten der Stadt zwischen den Häusern und dem Fluss.",
+            "url": "https://de.maddraxikon.com/index.php?title=Fort_Yukon&oldid=125189",
+            "year": "2518"
+        },
+        "yukon": {
+            "name": "Yukon",
+            "title": "Das Quallenkollektiv",
+            "kind": "other",
+            "category": "Fort Yukon",
+            "description": "Aus dem Fluss stieg das Kollektiv empor, als die Brut in Kareen starb. Die Masse umschloss den Panzer und drohte ihn zu zerdrücken.",
+            "note": "Unten vor der südlichen Stadtmauer.",
+            "url": "https://de.maddraxikon.com/index.php?title=Quallenkollektiv&oldid=100940",
+            "year": "2518"
+        },
+        "bresche": {
+            "name": "Bresche",
+            "title": "Aikos Manöver",
+            "kind": "other",
+            "category": "Fort Yukon",
+            "description": "Aiko streifte einen Teil der Masse an der Stadtmauer ab. Ein langer Mauerabschnitt brach dabei zusammen. Die Lage der Bresche ist im Plan angenähert.",
+            "note": "Östliche Lücke im Mauerring, rechts vom Stadtkern.",
+            "url": "https://de.maddraxikon.com/index.php?title=Fort_Yukon&oldid=125189",
+            "year": "2518"
+        },
+        "huegel": {
+            "name": "Hügel",
+            "title": "Hinter der Stadt",
+            "kind": "other",
+            "category": "Fort Yukon",
+            "description": "Ein grasiger Hügel trennt die Ruinen von den Bäumen. Jenseits des Hügels zerriss GRÜN das Kollektiv mit Ästen und Schlingpflanzen.",
+            "note": "Hinter der nördlichen Mauer, zwischen Ruinen und Wald.",
+            "url": "https://de.maddraxikon.com/index.php?title=Fort_Yukon&oldid=125189",
+            "year": "2518"
+        },
+        "kette": {
+            "name": "Kette",
+            "title": "Die eiserne Kette",
+            "kind": "other",
+            "category": "Der Hafen von Berbow",
+            "description": "Eine schwere Kette sperrte die Hafeneinfahrt. Erst nach der Durchsuchung des ankommenden Schiffs ließ die Wache sie hinab.",
+            "note": "Ganz links sperrt die Kette den Zugang vom Meer zur Bucht.",
+            "url": "https://de.maddraxikon.com/index.php?title=Berbow&oldid=125190",
+            "year": "2518"
+        },
+        "stege": {
+            "name": "Stege",
+            "title": "Die Anlegestege",
+            "kind": "other",
+            "category": "Der Hafen von Berbow",
+            "description": "Holzstege säumten die Bucht. Nach dem Sieg über Skaranga suchten Handelsschiffe hier Schutz. Auch Fischer aus anderen Teilen Kandas sammelten sich im Hafen.",
+            "note": "Am inneren Ufer zwischen der Hafenkette und der Schenke.",
+            "url": "https://de.maddraxikon.com/index.php?title=Berbow&oldid=125190",
+            "year": "2518"
+        },
+        "promenade": {
+            "name": "Promenade",
+            "title": "Am Wasser",
+            "kind": "other",
+            "category": "Der Hafen von Berbow",
+            "description": "Hinter den Stegen zog sich eine mit Feldsteinen gepflasterte Promenade am Ufer entlang. Von hier war es nur ein kurzer Weg zur Schenke.",
+            "note": "Am Südrand der Bucht, unterhalb der Stege.",
+            "url": "https://de.maddraxikon.com/index.php?title=Berbow&oldid=125190",
+            "year": "2518"
+        },
+        "schenke": {
+            "name": "Schenke",
+            "title": "Blauer Fishmanta’kan",
+            "kind": "other",
+            "category": "Der Hafen von Berbow",
+            "description": "Über der Tür zeigte ein Holzschild ein Seemonster hinter einem Schwimmer. In Nuuks Gaststube fanden Matt und die anderen einen Kapitän für die Überfahrt.",
+            "note": "Am Ufer rechts der Stege, zwischen Hafen und Schmiede.",
+            "url": "https://de.maddraxikon.com/index.php?title=Blauer_Fishmanta%27kan&oldid=125191",
+            "year": "2518"
+        },
+        "schmiede": {
+            "name": "Schmiede",
+            "title": "Das Ende der Fahrt",
+            "kind": "other",
+            "category": "Der Hafen von Berbow",
+            "description": "Die Gruppe ließ den Nixon-Panzer im Hof einer Schmiede zurück. Den Trilithium-Kristall nahmen die Reisenden vorher heraus.",
+            "note": "Östlich der Schenke, vor dem landseitigen Tor.",
+            "url": "https://de.maddraxikon.com/index.php?title=Berbow&oldid=125190",
+            "year": "2518"
+        },
+        "tor": {
+            "name": "Flügeltor",
+            "title": "Das Flügeltor",
+            "kind": "other",
+            "category": "Der Hafen von Berbow",
+            "description": "Die Stadtwache verglich die Zeichen der Fremden mit bemalten Lederhäuten. Das Abzeichen des Weltrats am Panzer war hier schon bekannt.",
+            "note": "Rechts außen am Ende der Straße zur Schmiede.",
+            "url": "https://de.maddraxikon.com/index.php?title=Berbow&oldid=125190",
+            "year": "2518"
+        },
+        "wall": {
+            "name": "Erdwall",
+            "title": "Die Kanonen",
+            "kind": "other",
+            "category": "Der Hafen von Berbow",
+            "description": "Auf dem hohen Erdwall standen erbeutete Kanonen. Die Bewohner hatten sie nach dem Sieg über Skarangas Piraten aufgestellt.",
+            "note": "Oben im Plan verläuft der Wall nördlich der Häuser.",
+            "url": "https://de.maddraxikon.com/index.php?title=Berbow&oldid=125190",
+            "year": "2518"
+        },
+        "turm": {
+            "name": "Turm",
+            "title": "Der steinerne Turm",
+            "kind": "other",
+            "category": "Der Hafen von Berbow",
+            "description": "Eine Glocke warnte vor Gefahr. Auf den Hügeln außerhalb des Ortes standen Galgen zur Abschreckung. Ihre genaue Lage ist nicht überliefert.",
+            "note": "Nordöstlich der Schmiede, auf dem Wall links oberhalb des Tors.",
+            "url": "https://de.maddraxikon.com/index.php?title=Berbow&oldid=125190",
+            "year": "2518"
+        },
+        "saal": {
+            "name": "Saal",
+            "title": "Bei Nuuk",
+            "kind": "other",
+            "category": "Blauer Fishmanta’kan",
+            "description": "Der Schankraum im Erdgeschoss war groß genug für die Besatzungen dreier Schiffe. Hier einigte sich Matt mit Deerk auf die Fahrt nach Ruland.",
+            "note": "In der Mitte des Erdgeschosses, zwischen Podesten und Theke.",
+            "url": "https://de.maddraxikon.com/index.php?title=Blauer_Fishmanta%27kan&oldid=125191",
+            "year": "2518"
+        },
+        "podeste": {
+            "name": "Podeste",
+            "title": "Unter weißen Bögen",
+            "kind": "other",
+            "category": "Blauer Fishmanta’kan",
+            "description": "An der linken Seite des Raums standen erhöhte Podeste. Weiß getünchte Rundbögen und halbhohe Geländer gliederten diesen Bereich.",
+            "note": "Links im Saal, gegenüber der Theke.",
+            "url": "https://de.maddraxikon.com/index.php?title=Blauer_Fishmanta%27kan&oldid=125191",
+            "year": "2518"
+        },
+        "zimmer": {
+            "name": "Zimmer",
+            "title": "Über der Gaststube",
+            "kind": "other",
+            "category": "Blauer Fishmanta’kan",
+            "description": "Im oberen Stockwerk lagen die Gästezimmer. Die Zahl und Anordnung der Betten im Schnitt dienen der Orientierung.",
+            "note": "Im oberen Stockwerk über den Podesten.",
+            "url": "https://de.maddraxikon.com/index.php?title=Blauer_Fishmanta%27kan&oldid=125191",
+            "year": "2518"
+        },
+        "theke": {
+            "name": "Theke",
+            "title": "Hinter der Theke",
+            "kind": "other",
+            "category": "Blauer Fishmanta’kan",
+            "description": "Der Zugang zum Keller lag hinter Nuuks Theke. Die erste Falltür führte hinunter zu den Vorräten der Schenke.",
+            "note": "Rechts vom Saal beim Zugang zum Keller.",
+            "url": "https://de.maddraxikon.com/index.php?title=Blauer_Fishmanta%27kan&oldid=125191",
+            "year": "2518"
+        },
+        "keller": {
+            "name": "Keller",
+            "title": "Die Aelfässer",
+            "kind": "other",
+            "category": "Blauer Fishmanta’kan",
+            "description": "Vor dem Angriff hatte Nuuk Schlafkräuter in drei Fässer Ael gemischt. Unter dem Vorratskeller lag ein zweiter Raum, erreichbar durch eine weitere Falltür.",
+            "note": "Unter der Gaststube, über dem Geheimraum.",
+            "url": "https://de.maddraxikon.com/index.php?title=Blauer_Fishmanta%27kan&oldid=125191",
+            "year": "2518"
+        },
+        "geheimraum": {
+            "name": "Geheimraum",
+            "title": "Unter dem Keller",
+            "kind": "other",
+            "category": "Blauer Fishmanta’kan",
+            "description": "Nuuk, Iisi und ihre Helfer warteten hier, bis die Piraten eingeschlafen waren. Dann legten sie ihre Gegner in Ketten.",
+            "note": "Ganz unten, unter dem Boden des Vorratskellers.",
+            "url": "https://de.maddraxikon.com/index.php?title=Blauer_Fishmanta%27kan&oldid=125191",
+            "year": "2518"
+        },
+        "wales": {
+            "name": "Wales",
+            "title": "Die verschwundene Stadt",
+            "kind": "old",
+            "category": "Rückblick",
+            "description": "Matt konnte Wales auf den Satellitenbildern nicht mehr erkennen. Der frühere Standort liegt rund drei Kilometer südlich von Berbow. Die Ursache des Verschwindens bleibt offen.",
+            "note": "Etwa drei Kilometer südlich des Hafens von Berbow.",
+            "url": "https://de.maddraxikon.com/index.php?title=Wales_(Alaska)&oldid=125195",
+            "year": "2518"
+        },
+        "lager": {
+            "name": "Lager des Weltrats",
+            "title": "Lager am Kap",
+            "kind": "park",
+            "category": "Rückblick",
+            "description": "Die Expedition des Weltrats lagerte über eine Woche an der Spitze Alaskas und baute Flöße. Der Lagerplatz oberhalb der Bucht ist geschätzt. Ihre Route war unabhängig von Matts Reise.",
+            "note": "Nahe der Küste südöstlich von Berbow und nordöstlich des verschwundenen Wales.",
+            "url": "https://de.maddraxikon.com/index.php?title=Die_Menschenfalle&oldid=122460",
+            "year": "2518"
+        },
+        "torkur": {
+            "name": "Torkur",
+            "title": "Torkur",
+            "kind": "station",
+            "category": "Hydritenstadt",
+            "description": "Junge Hydriten aus der Kuppelstadt halfen Matt im Kampf gegen die Piraten. Torkur behält seinen bisherigen Ort und bleibt mit dem Meer kostenlos zugänglich.",
+            "note": "Am Grund der Beringsee, südwestlich von Berbow.",
+            "url": "https://de.maddraxikon.com/index.php?title=Torkur&oldid=124825",
+            "year": "2556"
+        },
+        "boot": {
+            "name": "Beiboot",
+            "title": "Am steinigen Strand",
+            "kind": "park",
+            "category": "Anlandung",
+            "description": "Auf dem letzten Stück bis zum Strand bringt ein Beiboot die Reisenden an Land. Der Anschluss an MX 72 beginnt am Ufer. Nur der Grenzvergleich zeigt das Festland von Ruland.",
+            "note": "Vor dem Strand, südöstlich der angenommenen Landestelle.",
+            "url": "https://de.maddraxikon.com/index.php?title=Tschukotka&oldid=125237",
+            "year": "2518",
+            "cycle": 3
+        },
+        "eis": {
+            "name": "Alter Planpunkt",
+            "title": "Bisheriger Schätzpunkt",
+            "kind": "other",
+            "category": "Schätzung",
+            "description": "Der erste Schätzpunkt lag im Wasser. Etwa 550 Meter weiter östlich beginnt das Ufer. Für die Missionsstation ist ein Standort auf rund 31 Metern Höhe angenommen.",
+            "note": "Der bisherige Schätzpunkt im Eis liegt westlich der angenommenen Missionsstation.",
+            "url": "https://de.maddraxikon.com/index.php?title=Missionsstation_(Alaska)&oldid=125197",
+            "year": "2518"
+        },
+        "punkt": {
+            "name": "Wiki-Punkt",
+            "title": "Vor der Anpassung",
+            "kind": "other",
+            "category": "Höhenmodell",
+            "description": "Mit acht Metern Meeresspiegelanstieg fällt der Wiki-Punkt von Berbow ins Flachwasser. Im Geländemodell liegt er auf rund 7,4 m. Der Punkt selbst bleibt erhalten.",
+            "note": "Am westlichen Ende der Halbinsel liegt der Wiki-Punkt bei acht Metern Meeresspiegelanstieg im Wasser.",
+            "url": "https://de.maddraxikon.com/index.php?title=Berbow&oldid=125190",
+            "year": "2556"
+        }
+    }
+}

@@ -351,7 +351,7 @@ def main():
     # position of a town differs slightly from the original elevation sample.
     sites = {p["name"]: Point(p["lon"], p["lat"]).buffer(.006, quad_segs=3)
              for p in load(ROOT / "places.json")
-             if p["region"] not in ("sea", "district-of-columbia", "maryland", "floydaa", "virginia", "tennessee", "north-carolina", "south-carolina", "georgia", "texx", "arkansas", "new-mexico", "oklahoma", "arizona", "nevada", "calfoonien", "oregon", "washington", "britisch-kolumbien", "yukon")
+             if p["region"] not in ("sea", "district-of-columbia", "maryland", "floydaa", "virginia", "tennessee", "north-carolina", "south-carolina", "georgia", "texx", "arkansas", "new-mexico", "oklahoma", "arizona", "nevada", "calfoonien", "oregon", "washington", "britisch-kolumbien", "yukon", "alaska")
              and p["type"] not in ("hydrit", "abandoned", "station", "water")}
     new_york = write_new_york(sites["La’berty"])
     new_jersey = write_new_jersey(new_york)
@@ -460,6 +460,9 @@ def main():
         land[f"coast,dc,{i}"] = ring
     # The small rock from MX 63 is absent from the coarse Pacific land mask.
     land["coast,bc,rock"] = load(ROOT / "fog/britisch-kolumbien.json")["Felseninsel"]
+    # Keep the open harbour and protect the +8 m shore at the Alaska sites.
+    alaska = union_all([Polygon(r) for r in load(ROOT / "fog/alaska.json").values()])
+    replace_shores(land, load(Path(__file__).with_name("alaska-ufer.json")), "alaska", alaska)
     write_coasts(land)
 
 
