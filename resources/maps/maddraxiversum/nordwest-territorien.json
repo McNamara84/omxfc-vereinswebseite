@@ -1,0 +1,3803 @@
+{
+    "name": "Nordwest-Territorien",
+    "sections": {
+        "lage": {
+            "group": "Karte",
+            "name": "Z4 · Lage",
+            "title": "Norden Kandas",
+            "category": "Meeraka",
+            "year": "2556",
+            "description": "Vom südlichen Festland bis weit in die arktischen Inseln reicht das Nordwest-Territorium. Im Westen grenzt es an das Yukon-Territorium.",
+            "note": "",
+            "url": "https://de.maddraxikon.com/index.php?title=Kanda&oldid=125184",
+            "next": "gebiet",
+            "points": [],
+            "more": [
+                {
+                    "heading": "Kartengrundlage",
+                    "text": "Das Relief folgt dem Höhenmodell. Ufer und Vegetation sind angenähert."
+                }
+            ],
+            "mapImage": "karte-lage",
+            "zoom": 4,
+            "origin": [
+                112,
+                483
+            ],
+            "scale": 1,
+            "scaleWidth": 78,
+            "distance": "250 km",
+            "labels": [
+                {
+                    "name": "Kanda",
+                    "x": 606,
+                    "y": 640,
+                    "kind": "track"
+                }
+            ]
+        },
+        "gebiet": {
+            "group": "Karte",
+            "name": "Z5 · Gebiet",
+            "title": "Nordwest-Territorien",
+            "category": "Kanda",
+            "year": "2556",
+            "description": "Über der weißen Ebene leuchtet der dunkle Saum des Großen Bärensees. Im Westen wird die Schneedecke dünner. Am Fuß der Richardson Mountains liegt Fort McPherson.",
+            "note": "",
+            "url": "https://de.maddraxikon.com/index.php?title=Nordwest-Territorium&oldid=125230",
+            "next": "seen",
+            "points": [],
+            "more": [
+                {
+                    "heading": "Kartengrundlage",
+                    "text": "Das Relief folgt dem Höhenmodell. Ufer und Vegetation sind angenähert."
+                }
+            ],
+            "mapImage": "karte-gebiet",
+            "zoom": 5,
+            "origin": [
+                806,
+                1640
+            ],
+            "scale": 1,
+            "scaleWidth": 77,
+            "distance": "150 km",
+            "labels": [
+                {
+                    "name": "Nordwest-Territorium",
+                    "x": 618,
+                    "y": 603,
+                    "kind": "track"
+                }
+            ]
+        },
+        "seen": {
+            "group": "Karte",
+            "name": "Z6 · Seen",
+            "title": "Im Eis Kandas",
+            "category": "Landschaft",
+            "year": "2556",
+            "description": "Am Großen Bärensee halten heiße Quellen einen breiten Streifen am Ufer offen. Weiter westlich liegen die verstreuten Ruinen von Fort Good Hope.",
+            "note": "",
+            "url": "https://de.maddraxikon.com/index.php?title=Gro%C3%9Fer_B%C3%A4rensee&oldid=125233",
+            "next": "forts",
+            "points": [
+                {
+                    "site": "good-hope",
+                    "x": 274,
+                    "y": 485,
+                    "width": 165,
+                    "direction": "Im Schnee zwischen dem Bärensee im Südosten und Fort McPherson im Nordwesten.",
+                    "marker": true,
+                    "labelX": 301,
+                    "labelY": 485,
+                    "next": "fort-good-hope"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Fort Good Hope",
+                    "text": "Im Schnee zwischen dem Bärensee im Südosten und Fort McPherson im Nordwesten."
+                }
+            ],
+            "mapImage": "karte-seen",
+            "zoom": 6,
+            "origin": [
+                2064,
+                3640
+            ],
+            "scale": 1,
+            "scaleWidth": 78,
+            "distance": "75 km",
+            "labels": [
+                {
+                    "name": "Großer Bärensee",
+                    "x": 656,
+                    "y": 512,
+                    "kind": "sea"
+                }
+            ]
+        },
+        "forts": {
+            "group": "Karte",
+            "name": "Z7 · Forts",
+            "title": "Die beiden Forts",
+            "category": "Westen",
+            "year": "2556",
+            "description": "Fort Good Hope und Fort McPherson liegen weit auseinander. Am 3. August 2518 überflogen Matt, Aruula und Aiko beide Orte mit der N08.",
+            "note": "",
+            "url": "https://de.maddraxikon.com/index.php?title=Fort_Good_Hope&oldid=125234",
+            "next": "tundra",
+            "points": [
+                {
+                    "site": "good-hope",
+                    "x": 698,
+                    "y": 502,
+                    "width": 165,
+                    "direction": "Im Schnee zwischen dem Bärensee im Südosten und Fort McPherson im Nordwesten.",
+                    "marker": true,
+                    "labelX": 725,
+                    "labelY": 502,
+                    "next": "fort-good-hope"
+                },
+                {
+                    "site": "fort",
+                    "x": 129,
+                    "y": 230,
+                    "width": 165,
+                    "direction": "Am Ostufer des Peel River, östlich des Dorfes und südwestlich der heißen Quellen.",
+                    "marker": true,
+                    "labelX": 156,
+                    "labelY": 230,
+                    "next": "fort-mcpherson"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Fort Good Hope",
+                    "text": "Im Schnee zwischen dem Bärensee im Südosten und Fort McPherson im Nordwesten."
+                },
+                {
+                    "heading": "Fort McPherson",
+                    "text": "Am Ostufer des Peel River, östlich des Dorfes und südwestlich der heißen Quellen."
+                }
+            ],
+            "mapImage": "karte-forts",
+            "zoom": 7,
+            "origin": [
+                3978,
+                7748
+            ],
+            "scale": 1,
+            "scaleWidth": 83,
+            "distance": "40 km"
+        },
+        "tundra": {
+            "group": "Karte",
+            "name": "Z8 · Eisrand",
+            "title": "Wo der Schnee weicht",
+            "category": "Tundra",
+            "year": "2556",
+            "description": "Die Schneedecke reißt vor dem Gebirge auf. Zwischen den Wasserläufen wachsen Moose, niedrige Pflanzen und einzelne Büsche. Bäume fehlen hier.",
+            "note": "",
+            "url": "https://de.maddraxikon.com/index.php?title=Nordwest-Territorium&oldid=125230",
+            "next": "peel",
+            "points": [
+                {
+                    "site": "fort",
+                    "x": 215,
+                    "y": 287,
+                    "width": 165,
+                    "direction": "Am Ostufer des Peel River, östlich des Dorfes und südwestlich der heißen Quellen.",
+                    "marker": true,
+                    "labelX": 242,
+                    "labelY": 287,
+                    "next": "fort-mcpherson"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Fort McPherson",
+                    "text": "Am Ostufer des Peel River, östlich des Dorfes und südwestlich der heißen Quellen."
+                }
+            ],
+            "mapImage": "karte-tundra",
+            "zoom": 8,
+            "origin": [
+                7998,
+                15669
+            ],
+            "scale": 1,
+            "scaleWidth": 84,
+            "distance": "20 km"
+        },
+        "peel": {
+            "group": "Karte",
+            "name": "Z9 · Peel",
+            "title": "Am Fuß der Berge",
+            "category": "Flussland",
+            "year": "2556",
+            "description": "Vor den Richardson Mountains fließt der Peel River. Die Schlucht, in der die N08 abstürzte, liegt westlich des Flusses. Im Osten ist der Boden von kleinen Wasserflächen durchzogen.",
+            "note": "",
+            "url": "https://de.maddraxikon.com/index.php?title=Richardson_Mountains&oldid=125235",
+            "next": "dorf",
+            "points": [
+                {
+                    "site": "fort",
+                    "x": 746,
+                    "y": 402,
+                    "width": 165,
+                    "direction": "Am Ostufer des Peel River, östlich des Dorfes und südwestlich der heißen Quellen.",
+                    "marker": true,
+                    "labelX": 773,
+                    "labelY": 402,
+                    "next": "fort-mcpherson"
+                },
+                {
+                    "site": "schlucht",
+                    "x": 308,
+                    "y": 476,
+                    "width": 176,
+                    "direction": "An der Engstelle der Schlucht, westlich von Dorf und Fort.",
+                    "marker": true,
+                    "labelX": 335,
+                    "labelY": 476,
+                    "next": "schlucht"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Fort McPherson",
+                    "text": "Am Ostufer des Peel River, östlich des Dorfes und südwestlich der heißen Quellen."
+                },
+                {
+                    "heading": "Absturzschlucht",
+                    "text": "An der Engstelle der Schlucht, westlich von Dorf und Fort."
+                }
+            ],
+            "mapImage": "karte-peel",
+            "zoom": 9,
+            "origin": [
+                15681,
+                31509
+            ],
+            "scale": 1,
+            "scaleWidth": 85,
+            "distance": "10 km",
+            "labels": [
+                {
+                    "name": "Peel River",
+                    "x": 797,
+                    "y": 584,
+                    "kind": "sea"
+                }
+            ]
+        },
+        "dorf": {
+            "group": "Karte",
+            "name": "Z10 · Dorf",
+            "title": "Verbotenes Dorf",
+            "category": "Siedlungen",
+            "year": "2556",
+            "description": "Am Ostufer liegt das verfallene Fort. Einige Kilometer entfernt hatten die Inuit ihre Zelte aufgeschlagen. Für sie war Teet’lit Zhen ein verbotener Ort.",
+            "note": "",
+            "url": "https://de.maddraxikon.com/index.php?title=Fort_McPherson&oldid=125231",
+            "next": "quellen",
+            "points": [
+                {
+                    "site": "fort",
+                    "x": 676,
+                    "y": 405,
+                    "width": 165,
+                    "direction": "Am Ostufer des Peel River, östlich des Dorfes und südwestlich der heißen Quellen.",
+                    "marker": true,
+                    "labelX": 703,
+                    "labelY": 405,
+                    "next": "fort-mcpherson"
+                },
+                {
+                    "site": "dorf",
+                    "x": 606,
+                    "y": 423,
+                    "width": 165,
+                    "direction": "Am Westufer des Peel River, rund 4,25 Kilometer westsüdwestlich des Forts.",
+                    "marker": true,
+                    "labelX": 414,
+                    "labelY": 423,
+                    "next": "inuit"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Fort McPherson",
+                    "text": "Am Ostufer des Peel River, östlich des Dorfes und südwestlich der heißen Quellen."
+                },
+                {
+                    "heading": "Dorf der Inuit",
+                    "text": "Am Westufer des Peel River, rund 4,25 Kilometer westsüdwestlich des Forts."
+                }
+            ],
+            "mapImage": "karte-dorf",
+            "zoom": 10,
+            "origin": [
+                32177,
+                63418
+            ],
+            "scale": 1,
+            "scaleWidth": 85,
+            "distance": "5 km"
+        },
+        "quellen": {
+            "group": "Karte",
+            "name": "Z11 · Quellen",
+            "title": "Nebel über dem Sumpf",
+            "category": "Tundra",
+            "year": "2556",
+            "description": "Rund fünf Kilometer vom Fort entfernt steigen Nebelschwaden aus dem Sumpf. Hier sah Matt vom Luftschiff aus die heißen Quellen.",
+            "note": "",
+            "url": "https://de.maddraxikon.com/index.php?title=Fort_McPherson&oldid=125231",
+            "next": "fort-mcpherson",
+            "points": [
+                {
+                    "site": "fort",
+                    "x": 634,
+                    "y": 439,
+                    "width": 165,
+                    "direction": "Am Ostufer des Peel River, östlich des Dorfes und südwestlich der heißen Quellen.",
+                    "marker": true,
+                    "labelX": 661,
+                    "labelY": 439,
+                    "next": "fort-mcpherson"
+                },
+                {
+                    "site": "dorf",
+                    "x": 493,
+                    "y": 474,
+                    "width": 165,
+                    "direction": "Am Westufer des Peel River, rund 4,25 Kilometer westsüdwestlich des Forts.",
+                    "marker": true,
+                    "labelX": 301,
+                    "labelY": 474,
+                    "next": "inuit"
+                },
+                {
+                    "site": "quellen",
+                    "x": 719,
+                    "y": 293,
+                    "width": 155,
+                    "direction": "Im Sumpf knapp fünf Kilometer nordöstlich von Fort McPherson.",
+                    "marker": true,
+                    "labelX": 746,
+                    "labelY": 293,
+                    "next": "sumpf"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Fort McPherson",
+                    "text": "Am Ostufer des Peel River, östlich des Dorfes und südwestlich der heißen Quellen."
+                },
+                {
+                    "heading": "Dorf der Inuit",
+                    "text": "Am Westufer des Peel River, rund 4,25 Kilometer westsüdwestlich des Forts."
+                },
+                {
+                    "heading": "Heiße Quellen",
+                    "text": "Im Sumpf knapp fünf Kilometer nordöstlich von Fort McPherson."
+                }
+            ],
+            "mapImage": "karte-quellen",
+            "zoom": 11,
+            "origin": [
+                65072,
+                127207
+            ],
+            "scale": 1,
+            "scaleWidth": 102,
+            "distance": "3 km",
+            "labels": [
+                {
+                    "name": "Peel River",
+                    "x": 578,
+                    "y": 286,
+                    "kind": "sea"
+                }
+            ]
+        },
+        "fort-mcpherson": {
+            "group": "Karte",
+            "name": "Z12 · Fort",
+            "title": "Fort McPherson",
+            "category": "Ruinenort",
+            "year": "2556",
+            "description": "Das Eis zerdrückte die meisten Häuser. Einige Stein- und Betonbauten überstanden die Jahrhunderte. Im größten Gebäude, der Zweigstelle der NWTPC, fanden die Reisenden 2518 die Eisfrau.",
+            "note": "",
+            "url": "https://de.maddraxikon.com/index.php?title=Fort_McPherson&oldid=125231",
+            "next": "nwtpc",
+            "points": [
+                {
+                    "site": "fort",
+                    "x": 674,
+                    "y": 472,
+                    "width": 165,
+                    "direction": "Am Ostufer des Peel River, östlich des Dorfes und südwestlich der heißen Quellen.",
+                    "marker": true,
+                    "labelX": 701,
+                    "labelY": 472,
+                    "next": "nwtpc"
+                },
+                {
+                    "site": "dorf",
+                    "x": 392,
+                    "y": 543,
+                    "width": 165,
+                    "direction": "Am Westufer des Peel River, rund 4,25 Kilometer westsüdwestlich des Forts.",
+                    "marker": true,
+                    "labelX": 200,
+                    "labelY": 543,
+                    "next": "inuit"
+                },
+                {
+                    "site": "quellen",
+                    "x": 844,
+                    "y": 180,
+                    "width": 155,
+                    "direction": "Im Sumpf knapp fünf Kilometer nordöstlich von Fort McPherson.",
+                    "marker": true,
+                    "labelX": 871,
+                    "labelY": 180,
+                    "next": "sumpf"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Fort McPherson",
+                    "text": "Am Ostufer des Peel River, östlich des Dorfes und südwestlich der heißen Quellen."
+                },
+                {
+                    "heading": "Dorf der Inuit",
+                    "text": "Am Westufer des Peel River, rund 4,25 Kilometer westsüdwestlich des Forts."
+                },
+                {
+                    "heading": "Heiße Quellen",
+                    "text": "Im Sumpf knapp fünf Kilometer nordöstlich von Fort McPherson."
+                }
+            ],
+            "mapImage": "karte-fort-mcpherson",
+            "zoom": 12,
+            "origin": [
+                130738,
+                254820
+            ],
+            "scale": 1,
+            "scaleWidth": 136,
+            "distance": "2 km",
+            "labels": [
+                {
+                    "name": "Peel River",
+                    "x": 562,
+                    "y": 324,
+                    "kind": "sea"
+                }
+            ]
+        },
+        "inseln": {
+            "group": "Landschaft",
+            "name": "Inseln",
+            "title": "Arktische Inseln",
+            "category": "Norden",
+            "year": "2556",
+            "description": "Auch die zum Territorium gehörenden Inseln liegen unter einer Schneedecke. Zwischen ihnen ist das Meer weiterhin frei zugänglich. Die Karte folgt hier der Küstenform des Höhenmodells.",
+            "note": "",
+            "url": "https://de.maddraxikon.com/index.php?title=Nordwest-Territorium&oldid=125230",
+            "next": "relief",
+            "points": [],
+            "more": [
+                {
+                    "heading": "Kartengrundlage",
+                    "text": "Das Relief folgt dem Höhenmodell. Ufer und Vegetation sind angenähert."
+                }
+            ],
+            "mapImage": "karte-inseln",
+            "zoom": 6,
+            "origin": [
+                2200,
+                2710
+            ],
+            "scale": 1,
+            "scaleWidth": 73,
+            "distance": "50 km"
+        },
+        "relief": {
+            "group": "Landschaft",
+            "name": "Inselrelief",
+            "title": "Unter dem Schnee",
+            "category": "Inseln",
+            "year": "2556",
+            "description": "Flache Buchten, Kämme und Schmelzwasserrinnen gliedern die Inseln. Für diesen Ausschnitt ist im Maddraxikon kein eigener Schauplatz beschrieben.",
+            "note": "",
+            "url": "https://de.maddraxikon.com/index.php?title=Nordwest-Territorium&oldid=125230",
+            "next": "sueden",
+            "points": [],
+            "more": [
+                {
+                    "heading": "Kartengrundlage",
+                    "text": "Das Relief folgt dem Höhenmodell. Ufer und Vegetation sind angenähert."
+                }
+            ],
+            "mapImage": "karte-relief",
+            "zoom": 8,
+            "origin": [
+                10529,
+                12059
+            ],
+            "scale": 1,
+            "scaleWidth": 88,
+            "distance": "15 km"
+        },
+        "sueden": {
+            "group": "Landschaft",
+            "name": "Süden",
+            "title": "Eiswüste",
+            "category": "Süden",
+            "year": "2556",
+            "description": "Die verschobene Erdachse hat den Norden Kandas verändert. Im Süden des Territoriums ragen einzelne Bergmassive aus der Eiswüste.",
+            "note": "",
+            "url": "https://de.maddraxikon.com/index.php?title=Eisw%C3%BCste_(Meeraka)&oldid=123787",
+            "next": "eiswueste",
+            "points": [],
+            "more": [
+                {
+                    "heading": "Kartengrundlage",
+                    "text": "Das Relief folgt dem Höhenmodell. Ufer und Vegetation sind angenähert."
+                }
+            ],
+            "mapImage": "karte-sueden",
+            "zoom": 6,
+            "origin": [
+                2350,
+                4172
+            ],
+            "scale": 1,
+            "scaleWidth": 87,
+            "distance": "100 km"
+        },
+        "eiswueste": {
+            "group": "Landschaft",
+            "name": "Eiswüste",
+            "title": "Über der weißen Ebene",
+            "category": "Kanda",
+            "year": "2556",
+            "description": "Anfang August 2518 maß die Besatzung der N08 draußen minus elf Grad. Im Sommer werden die Nächte hier kaum dunkel. Von November bis Januar bleibt es finster.",
+            "note": "",
+            "url": "https://de.maddraxikon.com/index.php?title=Nordwest-Territorium&oldid=125230",
+            "next": "fort-good-hope",
+            "points": [],
+            "more": [
+                {
+                    "heading": "Kartengrundlage",
+                    "text": "Das Relief folgt dem Höhenmodell. Ufer und Vegetation sind angenähert."
+                }
+            ],
+            "mapImage": "karte-eiswueste",
+            "zoom": 7,
+            "origin": [
+                3996,
+                8143
+            ],
+            "scale": 1,
+            "scaleWidth": 77,
+            "distance": "40 km",
+            "labels": [
+                {
+                    "name": "Eiswüste",
+                    "x": 636,
+                    "y": 322,
+                    "kind": "track"
+                }
+            ]
+        },
+        "fort-good-hope": {
+            "group": "Landschaft",
+            "name": "Good Hope",
+            "title": "Fort Good Hope",
+            "category": "Ruinenort",
+            "year": "2556",
+            "description": "Verstreute Gebäude heben sich dunkel vom Schnee ab. Aus der Luft konnte Aiko keine Bewohner erkennen. In den Ruinen hatten sich jedoch zwei Jäger vor der N08 versteckt.",
+            "note": "",
+            "url": "https://de.maddraxikon.com/index.php?title=Fort_Good_Hope&oldid=125234",
+            "next": "peel-river",
+            "points": [
+                {
+                    "site": "good-hope",
+                    "x": 576,
+                    "y": 406,
+                    "width": 165,
+                    "direction": "Im Schnee zwischen dem Bärensee im Südosten und Fort McPherson im Nordwesten.",
+                    "marker": true,
+                    "labelX": 603,
+                    "labelY": 406,
+                    "next": "peel-river"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Fort Good Hope",
+                    "text": "Im Schnee zwischen dem Bärensee im Südosten und Fort McPherson im Nordwesten."
+                }
+            ],
+            "mapImage": "karte-fort-good-hope",
+            "zoom": 12,
+            "origin": [
+                149048,
+                263602
+            ],
+            "scale": 1,
+            "scaleWidth": 130,
+            "distance": "2 km"
+        },
+        "peel-river": {
+            "group": "Landschaft",
+            "name": "Peel River",
+            "title": "Peel River",
+            "category": "Fluss",
+            "year": "2556",
+            "description": "Der Fluss zieht an Fort McPherson vorbei. Westlich des Wassers steigt die Tundra allmählich zu den Richardson Mountains an. Das Dorf der Inuit liegt der Schätzung nach am Westufer.",
+            "note": "Die Lage ist anhand der Ortsbeschreibung und des Geländes geschätzt.",
+            "url": "https://de.maddraxikon.com/index.php?title=Fort_McPherson&oldid=125231",
+            "next": "sumpf",
+            "points": [
+                {
+                    "site": "fort",
+                    "x": 633,
+                    "y": 373,
+                    "width": 165,
+                    "direction": "Am Ostufer des Peel River, östlich des Dorfes und südwestlich der heißen Quellen.",
+                    "marker": true,
+                    "labelX": 660,
+                    "labelY": 373,
+                    "next": "fort-mcpherson"
+                },
+                {
+                    "site": "dorf",
+                    "x": 351,
+                    "y": 444,
+                    "width": 165,
+                    "direction": "Am Westufer des Peel River, rund 4,25 Kilometer westsüdwestlich des Forts.",
+                    "marker": true,
+                    "labelX": 159,
+                    "labelY": 444,
+                    "next": "inuit"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Fort McPherson",
+                    "text": "Am Ostufer des Peel River, östlich des Dorfes und südwestlich der heißen Quellen."
+                },
+                {
+                    "heading": "Dorf der Inuit",
+                    "text": "Am Westufer des Peel River, rund 4,25 Kilometer westsüdwestlich des Forts."
+                }
+            ],
+            "mapImage": "karte-peel-river",
+            "zoom": 12,
+            "origin": [
+                130779,
+                254919
+            ],
+            "scale": 1,
+            "scaleWidth": 136,
+            "distance": "2 km",
+            "labels": [
+                {
+                    "name": "Peel River",
+                    "x": 521,
+                    "y": 293,
+                    "kind": "sea"
+                }
+            ]
+        },
+        "sumpf": {
+            "group": "Landschaft",
+            "name": "Sumpf",
+            "title": "Heiße Quellen",
+            "category": "Quellgebiet",
+            "year": "2556",
+            "description": "Nebel steigt aus dem sumpfigen Gelände nahe Fort McPherson auf. Vom Luftschiff aus erinnerte der Anblick Matt an das warme Uferwasser des Großen Bärensees.",
+            "note": "Die Lage ist anhand der Ortsbeschreibung und des Geländes geschätzt.",
+            "url": "https://de.maddraxikon.com/index.php?title=Fort_McPherson&oldid=125231",
+            "next": "gebirge",
+            "points": [
+                {
+                    "site": "quellen",
+                    "x": 585,
+                    "y": 400,
+                    "width": 155,
+                    "direction": "Im Sumpf knapp fünf Kilometer nordöstlich von Fort McPherson.",
+                    "marker": true,
+                    "labelX": 612,
+                    "labelY": 400,
+                    "next": "quellen"
+                },
+                {
+                    "site": "fort",
+                    "x": 415,
+                    "y": 692,
+                    "width": 165,
+                    "direction": "Am Ostufer des Peel River, östlich des Dorfes und südwestlich der heißen Quellen.",
+                    "marker": true,
+                    "labelX": 442,
+                    "labelY": 692,
+                    "next": "fort-mcpherson"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Heiße Quellen",
+                    "text": "Im Sumpf knapp fünf Kilometer nordöstlich von Fort McPherson."
+                },
+                {
+                    "heading": "Fort McPherson",
+                    "text": "Am Ostufer des Peel River, östlich des Dorfes und südwestlich der heißen Quellen."
+                }
+            ],
+            "mapImage": "karte-sumpf",
+            "zoom": 12,
+            "origin": [
+                130997,
+                254600
+            ],
+            "scale": 1,
+            "scaleWidth": 137,
+            "distance": "2 km",
+            "labels": [
+                {
+                    "name": "Sumpfgebiet",
+                    "x": 508,
+                    "y": 517,
+                    "kind": "track"
+                }
+            ]
+        },
+        "gebirge": {
+            "group": "Landschaft",
+            "name": "Gebirge",
+            "title": "Richardson Mountains",
+            "category": "Gebirge",
+            "year": "2556",
+            "description": "Auf Matts Karte sind die Berge bis zu 1.200 Meter hoch. Als die N08 Helium verliert, reicht die Flughöhe nicht mehr für den Kamm. Matt steuert in eine Schlucht.",
+            "note": "Die Lage ist anhand der Ortsbeschreibung und des Geländes geschätzt.",
+            "url": "https://de.maddraxikon.com/index.php?title=Richardson_Mountains&oldid=125235",
+            "next": "schlucht",
+            "points": [
+                {
+                    "site": "schlucht",
+                    "x": 259,
+                    "y": 509,
+                    "width": 176,
+                    "direction": "An der Engstelle der Schlucht, westlich von Dorf und Fort.",
+                    "marker": true,
+                    "labelX": 286,
+                    "labelY": 509,
+                    "next": "schlucht"
+                },
+                {
+                    "site": "tal",
+                    "x": 460,
+                    "y": 518,
+                    "width": 125,
+                    "direction": "Zwischen dem Peel River im Osten und der Absturzstelle im Westen.",
+                    "marker": true,
+                    "labelX": 487,
+                    "labelY": 518,
+                    "next": "schlucht"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Absturzschlucht",
+                    "text": "An der Engstelle der Schlucht, westlich von Dorf und Fort."
+                },
+                {
+                    "heading": "Taleingang",
+                    "text": "Zwischen dem Peel River im Osten und der Absturzstelle im Westen."
+                }
+            ],
+            "mapImage": "karte-gebirge",
+            "zoom": 10,
+            "origin": [
+                31719,
+                63461
+            ],
+            "scale": 1,
+            "scaleWidth": 85,
+            "distance": "5 km"
+        },
+        "schlucht": {
+            "group": "Landschaft",
+            "name": "Schlucht",
+            "title": "Die letzte Engstelle",
+            "category": "Schlucht",
+            "year": "2556",
+            "description": "Vor dem Ausgang trieb ein Sturm die N08 zurück. Die Hülle riss zwischen den Felswänden. Aiko legte ein Stahlseil um einen Vorsprung und bremste so den Fall der Gondel.",
+            "note": "Die Lage ist anhand der Ortsbeschreibung und des Geländes geschätzt.",
+            "url": "https://de.maddraxikon.com/index.php?title=Richardson_Mountains&oldid=125235",
+            "next": "baerensee",
+            "points": [
+                {
+                    "site": "schlucht",
+                    "x": 536,
+                    "y": 453,
+                    "width": 176,
+                    "direction": "An der Engstelle der Schlucht, westlich von Dorf und Fort.",
+                    "marker": true,
+                    "labelX": 563,
+                    "labelY": 453,
+                    "next": "baerensee"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Absturzschlucht",
+                    "text": "An der Engstelle der Schlucht, westlich von Dorf und Fort."
+                }
+            ],
+            "mapImage": "karte-schlucht",
+            "zoom": 12,
+            "origin": [
+                127376,
+                255427
+            ],
+            "scale": 1,
+            "scaleWidth": 136,
+            "distance": "2 km"
+        },
+        "baerensee": {
+            "group": "Bärensee",
+            "name": "See",
+            "title": "Großer Bärensee",
+            "category": "Gewässer",
+            "year": "2556",
+            "description": "Eine geschlossene Eisdecke bedeckt weite Teile des leicht salzigen Sees. Heiße Quellen halten an den Ufern mindestens fünf Kilometer Wasser offen. Am Eisrand treiben Schollen.",
+            "note": "Für 2556 ist keine neue lokale Eisgrenze überliefert. Die Karte behält die Verteilung von 2518 bei.",
+            "url": "https://de.maddraxikon.com/index.php?title=Gro%C3%9Fer_B%C3%A4rensee&oldid=125233",
+            "next": "westarm",
+            "points": [
+                {
+                    "site": "sandbank",
+                    "x": 336,
+                    "y": 546,
+                    "width": 115,
+                    "direction": "Am Westende des Sees, zwischen Sandzunge und Eisrand.",
+                    "marker": true,
+                    "labelX": 363,
+                    "labelY": 546,
+                    "next": "sandbaenke"
+                },
+                {
+                    "site": "lager",
+                    "x": 419,
+                    "y": 439,
+                    "width": 246,
+                    "direction": "Am mittleren Ufer des Großen Bärensees, nordöstlich der Sandbänke.",
+                    "marker": true,
+                    "labelX": 446,
+                    "labelY": 439,
+                    "next": "uferlager"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Sandbänke",
+                    "text": "Am Westende des Sees, zwischen Sandzunge und Eisrand."
+                },
+                {
+                    "heading": "Lager der Eisherrscher",
+                    "text": "Am mittleren Ufer des Großen Bärensees, nordöstlich der Sandbänke."
+                }
+            ],
+            "mapImage": "karte-baerensee",
+            "zoom": 7,
+            "origin": [
+                4829,
+                7947
+            ],
+            "scale": 1,
+            "scaleWidth": 80,
+            "distance": "40 km",
+            "labels": [
+                {
+                    "name": "Großer Bärensee",
+                    "x": 598,
+                    "y": 360,
+                    "kind": "sea"
+                }
+            ]
+        },
+        "westarm": {
+            "group": "Bärensee",
+            "name": "Westende",
+            "title": "Sand und Eis",
+            "category": "Westen",
+            "year": "2556",
+            "description": "Im westlichen Arm ragen eine schmale Sandzunge und niedrige Sandbänke aus dem Wasser. Ayritzen ziehen vom Nordmeer hierher und fangen Waale mit Netzen.",
+            "note": "",
+            "url": "https://de.maddraxikon.com/index.php?title=Gro%C3%9Fer_B%C3%A4rensee&oldid=125233",
+            "next": "sandzunge",
+            "points": [
+                {
+                    "site": "sandzunge",
+                    "x": 383,
+                    "y": 499,
+                    "width": 115,
+                    "direction": "Westnordwestlich der Sandbänke ragt eine Landzunge in den See.",
+                    "marker": true,
+                    "labelX": 241,
+                    "labelY": 499,
+                    "next": "sandzunge"
+                },
+                {
+                    "site": "sandbank",
+                    "x": 520,
+                    "y": 538,
+                    "width": 115,
+                    "direction": "Am Westende des Sees, zwischen Sandzunge und Eisrand.",
+                    "marker": true,
+                    "labelX": 547,
+                    "labelY": 538,
+                    "next": "sandbaenke"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Sandzunge",
+                    "text": "Westnordwestlich der Sandbänke ragt eine Landzunge in den See."
+                },
+                {
+                    "heading": "Sandbänke",
+                    "text": "Am Westende des Sees, zwischen Sandzunge und Eisrand."
+                }
+            ],
+            "mapImage": "karte-westarm",
+            "zoom": 10,
+            "origin": [
+                40799,
+                67408
+            ],
+            "scale": 1,
+            "scaleWidth": 78,
+            "distance": "5 km",
+            "labels": [
+                {
+                    "name": "Großer Bärensee",
+                    "x": 796,
+                    "y": 615,
+                    "kind": "sea"
+                }
+            ]
+        },
+        "sandzunge": {
+            "group": "Bärensee",
+            "name": "Sandzunge",
+            "title": "Sandzunge",
+            "category": "Ufer",
+            "year": "2556",
+            "description": "Das flache Ufer läuft in einen schmalen Sandhaken aus. Weiter draußen liegen die Bänke, auf denen Matt Zuflucht vor der Kälte fand.",
+            "note": "Die Lage ist anhand der Ortsbeschreibung und des Geländes geschätzt.",
+            "url": "https://de.maddraxikon.com/index.php?title=Gro%C3%9Fer_B%C3%A4rensee&oldid=125233",
+            "next": "sandbaenke",
+            "points": [
+                {
+                    "site": "sandzunge",
+                    "x": 471,
+                    "y": 426,
+                    "width": 115,
+                    "direction": "Westnordwestlich der Sandbänke ragt eine Landzunge in den See.",
+                    "marker": true,
+                    "labelX": 498,
+                    "labelY": 426,
+                    "next": "westarm"
+                },
+                {
+                    "site": "sandbank",
+                    "x": 1017,
+                    "y": 581,
+                    "width": 115,
+                    "direction": "Am Westende des Sees, zwischen Sandzunge und Eisrand.",
+                    "marker": true,
+                    "labelX": 875,
+                    "labelY": 581,
+                    "next": "sandbaenke"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Sandzunge",
+                    "text": "Westnordwestlich der Sandbänke ragt eine Landzunge in den See."
+                },
+                {
+                    "heading": "Sandbänke",
+                    "text": "Am Westende des Sees, zwischen Sandzunge und Eisrand."
+                }
+            ],
+            "mapImage": "karte-sandzunge",
+            "zoom": 12,
+            "origin": [
+                164257,
+                271203
+            ],
+            "scale": 1,
+            "scaleWidth": 125,
+            "distance": "2 km"
+        },
+        "sandbaenke": {
+            "group": "Bärensee",
+            "name": "Sandbänke",
+            "title": "Bei den Sandbänken",
+            "category": "Westen",
+            "year": "2556",
+            "description": "Auf der Sandbank lagen die getöteten Waale Gilesh und Hanulesh. Im Rachen von Gilesh fand Matt Schutz. Hier teilte er sein Feuer mit den Ayritzen.",
+            "note": "Die Lage ist anhand der Ortsbeschreibung und des Geländes geschätzt.",
+            "url": "https://de.maddraxikon.com/index.php?title=Gilesh&oldid=123817",
+            "next": "schollen",
+            "points": [
+                {
+                    "site": "sandbank",
+                    "x": 600,
+                    "y": 407,
+                    "width": 115,
+                    "direction": "Am Westende des Sees, zwischen Sandzunge und Eisrand.",
+                    "marker": true,
+                    "labelX": 627,
+                    "labelY": 407,
+                    "next": "schollen"
+                },
+                {
+                    "site": "sandzunge",
+                    "x": 54,
+                    "y": 252,
+                    "width": 115,
+                    "direction": "Westnordwestlich der Sandbänke ragt eine Landzunge in den See.",
+                    "marker": true,
+                    "labelX": 81,
+                    "labelY": 252,
+                    "next": "sandzunge"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Sandbänke",
+                    "text": "Am Westende des Sees, zwischen Sandzunge und Eisrand."
+                },
+                {
+                    "heading": "Sandzunge",
+                    "text": "Westnordwestlich der Sandbänke ragt eine Landzunge in den See."
+                }
+            ],
+            "mapImage": "karte-sandbaenke",
+            "zoom": 12,
+            "origin": [
+                164674,
+                271377
+            ],
+            "scale": 1,
+            "scaleWidth": 125,
+            "distance": "2 km"
+        },
+        "schollen": {
+            "group": "Bärensee",
+            "name": "Eisrand",
+            "title": "Zwischen den Schollen",
+            "category": "Gewässer",
+            "year": "2556",
+            "description": "Am Rand des geschlossenen Eises treiben einzelne Schollen. Als der Lavadrache ins Wasser sank, zerbrach die Decke ringsum. Matt erreichte über die Schollen eine Sandbank.",
+            "note": "",
+            "url": "https://de.maddraxikon.com/index.php?title=Gro%C3%9Fer_B%C3%A4rensee&oldid=125233",
+            "next": "quellwasser",
+            "points": [
+                {
+                    "site": "sandbank",
+                    "x": 219,
+                    "y": 179,
+                    "width": 115,
+                    "direction": "Am Westende des Sees, zwischen Sandzunge und Eisrand.",
+                    "marker": true,
+                    "labelX": 246,
+                    "labelY": 179,
+                    "next": "sandbaenke"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Sandbänke",
+                    "text": "Am Westende des Sees, zwischen Sandzunge und Eisrand."
+                }
+            ],
+            "mapImage": "karte-schollen",
+            "zoom": 12,
+            "origin": [
+                165055,
+                271605
+            ],
+            "scale": 1,
+            "scaleWidth": 124,
+            "distance": "2 km",
+            "labels": [
+                {
+                    "name": "Großer Bärensee",
+                    "x": 648,
+                    "y": 471,
+                    "kind": "sea"
+                }
+            ]
+        },
+        "quellwasser": {
+            "group": "Bärensee",
+            "name": "Quellwasser",
+            "title": "Offenes Wasser",
+            "category": "Mittleres ufer",
+            "year": "2556",
+            "description": "Am warmen Ufer liegt Nebel über dem Wasser. Mit Röhren leiteten die Eisherrscher an vielen Stellen zusätzlich Quellwasser in den See.",
+            "note": "Die Lage ist anhand der Ortsbeschreibung und des Geländes geschätzt.",
+            "url": "https://de.maddraxikon.com/index.php?title=Gro%C3%9Fer_B%C3%A4rensee&oldid=125233",
+            "next": "uferlager",
+            "points": [
+                {
+                    "site": "lager",
+                    "x": 651,
+                    "y": 390,
+                    "width": 246,
+                    "direction": "Am mittleren Ufer des Großen Bärensees, nordöstlich der Sandbänke.",
+                    "marker": true,
+                    "labelX": 378,
+                    "labelY": 390,
+                    "next": "uferlager"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Lager der Eisherrscher",
+                    "text": "Am mittleren Ufer des Großen Bärensees, nordöstlich der Sandbänke."
+                }
+            ],
+            "mapImage": "karte-quellwasser",
+            "zoom": 10,
+            "origin": [
+                41332,
+                66697
+            ],
+            "scale": 1,
+            "scaleWidth": 79,
+            "distance": "5 km",
+            "labels": [
+                {
+                    "name": "Großer Bärensee",
+                    "x": 829,
+                    "y": 582,
+                    "kind": "sea"
+                }
+            ]
+        },
+        "uferlager": {
+            "group": "Bärensee",
+            "name": "Lagerplatz",
+            "title": "Lager der Eisherrscher",
+            "category": "Siedlungsplatz",
+            "year": "2556",
+            "description": "Am mittleren Ufer lebten 2518 rund vierhundert Angehörige dreier Stämme. Ihre Zelte bestanden aus Fellen oder Waalhaut über gebogenen Knochen. Elyshee führte einen der Stämme.",
+            "note": "Die Lage ist anhand der Ortsbeschreibung und des Geländes geschätzt.",
+            "url": "https://de.maddraxikon.com/index.php?title=Gro%C3%9Fer_B%C3%A4rensee&oldid=125233",
+            "next": "zeltlager",
+            "points": [
+                {
+                    "site": "lager",
+                    "x": 549,
+                    "y": 420,
+                    "width": 246,
+                    "direction": "Am mittleren Ufer des Großen Bärensees, nordöstlich der Sandbänke.",
+                    "marker": true,
+                    "labelX": 276,
+                    "labelY": 420,
+                    "next": "zeltlager"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Lager der Eisherrscher",
+                    "text": "Am mittleren Ufer des Großen Bärensees, nordöstlich der Sandbänke."
+                }
+            ],
+            "mapImage": "karte-uferlager",
+            "zoom": 12,
+            "origin": [
+                167383,
+                267926
+            ],
+            "scale": 1,
+            "scaleWidth": 127,
+            "distance": "2 km"
+        },
+        "bucht": {
+            "group": "Bärensee",
+            "name": "Bucht",
+            "title": "Vor dem Lager",
+            "category": "Mittleres ufer",
+            "year": "2556",
+            "description": "Draußen vor dem Lager tauchte der Potter auf, dem Matt ausgeliefert werden sollte. Cyleste schnitt heimlich die Fesseln des Gefangenen durch.",
+            "note": "Die Lage ist anhand der Ortsbeschreibung und des Geländes geschätzt.",
+            "url": "https://de.maddraxikon.com/index.php?title=Potterosh&oldid=123716",
+            "next": "zeltlager",
+            "points": [
+                {
+                    "site": "lager",
+                    "x": 516,
+                    "y": 416,
+                    "width": 246,
+                    "direction": "Am mittleren Ufer des Großen Bärensees, nordöstlich der Sandbänke.",
+                    "marker": true,
+                    "labelX": 243,
+                    "labelY": 416,
+                    "next": "uferlager"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Lager der Eisherrscher",
+                    "text": "Am mittleren Ufer des Großen Bärensees, nordöstlich der Sandbänke."
+                }
+            ],
+            "mapImage": "karte-bucht",
+            "zoom": 11,
+            "origin": [
+                83450,
+                133757
+            ],
+            "scale": 1,
+            "scaleWidth": 95,
+            "distance": "3 km"
+        },
+        "zeltlager": {
+            "group": "Uferlager",
+            "name": "Lagerplan",
+            "title": "Zeltlager am Großen Bärensee",
+            "category": "Uferlager",
+            "year": "2518",
+            "description": "Im Sommer 2518 lebten die Eisherrscher mit den Seeherrschern in enger Gemeinschaft. Da Bauholz fehlte, spannten sie Waalhaut oder Fell über gebogene Waalknochen.",
+            "note": "Die Lage der Zelte am Ufer ist schematisch. Der Plan zeigt das Lager im Sommer 2518.",
+            "url": "https://de.maddraxikon.com/index.php?title=Gro%C3%9Fer_B%C3%A4rensee&oldid=125233",
+            "next": "zeltlager",
+            "nextSite": "saengerinnen",
+            "points": [
+                {
+                    "site": "zeltlager",
+                    "x": 347,
+                    "y": 551,
+                    "width": 109,
+                    "direction": "Auf der Düne links vom Ufer, unterhalb des Rats.",
+                    "marker": true,
+                    "labelX": 293,
+                    "labelY": 590,
+                    "next": "zeltlager",
+                    "nextSite": "saengerinnen",
+                    "pinNumber": 1
+                },
+                {
+                    "site": "saengerinnen",
+                    "x": 343,
+                    "y": 212,
+                    "width": 127,
+                    "direction": "Im oberen Bereich der Düne, über dem Rat.",
+                    "marker": true,
+                    "labelX": 280,
+                    "labelY": 173,
+                    "next": "zeltlager",
+                    "nextSite": "rat",
+                    "pinNumber": 2
+                },
+                {
+                    "site": "rat",
+                    "x": 377,
+                    "y": 353,
+                    "width": 72,
+                    "direction": "Zwischen dem Zelt der Sängerinnen und dem übrigen Lager.",
+                    "marker": true,
+                    "labelX": 341,
+                    "labelY": 392,
+                    "next": "zeltlager",
+                    "nextSite": "quelle",
+                    "pinNumber": 3
+                },
+                {
+                    "site": "quelle",
+                    "x": 575,
+                    "y": 330,
+                    "width": 90,
+                    "direction": "Am Ufer rechts vom Rat.",
+                    "marker": true,
+                    "labelX": 530,
+                    "labelY": 291,
+                    "next": "zeltlager",
+                    "nextSite": "roehren",
+                    "pinNumber": 4
+                },
+                {
+                    "site": "roehren",
+                    "x": 689,
+                    "y": 418,
+                    "width": 80,
+                    "direction": "Vom Ufer nach rechts ins Wasser, unterhalb der Quellen.",
+                    "marker": true,
+                    "labelX": 649,
+                    "labelY": 457,
+                    "next": "zeltlager",
+                    "nextSite": "katamaran",
+                    "pinNumber": 5
+                },
+                {
+                    "site": "katamaran",
+                    "x": 856,
+                    "y": 308,
+                    "width": 109,
+                    "direction": "Im Wasser rechts der Quellen.",
+                    "marker": true,
+                    "labelX": 802,
+                    "labelY": 269,
+                    "next": "zeltlager",
+                    "nextSite": "seeherrscher",
+                    "pinNumber": 6
+                },
+                {
+                    "site": "seeherrscher",
+                    "x": 912,
+                    "y": 535,
+                    "width": 137,
+                    "direction": "Unterhalb des Katamarans, östlich der Röhren.",
+                    "marker": true,
+                    "labelX": 844,
+                    "labelY": 574,
+                    "next": "bucht",
+                    "pinNumber": 7
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Zeltlager",
+                    "text": "Auf der Düne links vom Ufer, unterhalb des Rats."
+                },
+                {
+                    "heading": "Sängerinnen",
+                    "text": "Im oberen Bereich der Düne, über dem Rat."
+                },
+                {
+                    "heading": "Rat",
+                    "text": "Zwischen dem Zelt der Sängerinnen und dem übrigen Lager."
+                },
+                {
+                    "heading": "Quellen",
+                    "text": "Am Ufer rechts vom Rat."
+                },
+                {
+                    "heading": "Röhren",
+                    "text": "Vom Ufer nach rechts ins Wasser, unterhalb der Quellen."
+                },
+                {
+                    "heading": "Katamaran",
+                    "text": "Im Wasser rechts der Quellen."
+                },
+                {
+                    "heading": "Seeherrscher",
+                    "text": "Unterhalb des Katamarans, östlich der Röhren."
+                }
+            ],
+            "diagramImage": "plan-zeltlager"
+        },
+        "inuit": {
+            "group": "Inuitdorf",
+            "name": "Lage",
+            "title": "Dorf der Inuit",
+            "category": "Dorf",
+            "year": "2556",
+            "description": "Die Überlebenden der N08 kamen zuerst hierher. Einige Kilometer entfernt lag Teet’lit Zhen, das verbotene Dorf. Die Bewohner verehrten dort die Ruhestatt der Eisfrau.",
+            "note": "Die Lage ist anhand der Ortsbeschreibung und des Geländes geschätzt.",
+            "url": "https://de.maddraxikon.com/index.php?title=Fort_McPherson&oldid=125231",
+            "next": "dorfplan",
+            "points": [
+                {
+                    "site": "dorf",
+                    "x": 590,
+                    "y": 429,
+                    "width": 165,
+                    "direction": "Am Westufer des Peel River, rund 4,25 Kilometer westsüdwestlich des Forts.",
+                    "marker": true,
+                    "labelX": 398,
+                    "labelY": 429,
+                    "next": "dorfplan"
+                },
+                {
+                    "site": "fort",
+                    "x": 872,
+                    "y": 358,
+                    "width": 165,
+                    "direction": "Am Ostufer des Peel River, östlich des Dorfes und südwestlich der heißen Quellen.",
+                    "marker": true,
+                    "labelX": 899,
+                    "labelY": 358,
+                    "next": "fort-mcpherson"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Dorf der Inuit",
+                    "text": "Am Westufer des Peel River, rund 4,25 Kilometer westsüdwestlich des Forts."
+                },
+                {
+                    "heading": "Fort McPherson",
+                    "text": "Am Ostufer des Peel River, östlich des Dorfes und südwestlich der heißen Quellen."
+                }
+            ],
+            "mapImage": "karte-inuit",
+            "zoom": 12,
+            "origin": [
+                130540,
+                254934
+            ],
+            "scale": 1,
+            "scaleWidth": 136,
+            "distance": "2 km"
+        },
+        "dorfplan": {
+            "group": "Inuitdorf",
+            "name": "Dorfplan",
+            "title": "Dorf der Inuit",
+            "category": "Dorfplan",
+            "year": "2518",
+            "description": "Ein gutes Dutzend große Kuppelzelte gruppierte sich um den Platz. 2518 lebten hier etwa dreißig Menschen. Häuptling Tanuuq und der Schamane Uimag stritten über die Zukunft des Dorfes.",
+            "note": "Die Anordnung der Zelte rund um den Platz ist geschätzt. Das Qasgig ist der einzige Holzbau.",
+            "url": "https://de.maddraxikon.com/index.php?title=Fort_McPherson&oldid=125231",
+            "next": "dorfplan",
+            "nextSite": "zelte",
+            "points": [
+                {
+                    "site": "platz",
+                    "x": 547,
+                    "y": 422,
+                    "width": 109,
+                    "direction": "Mitten zwischen den Kuppelzelten.",
+                    "marker": true,
+                    "labelX": 493,
+                    "labelY": 461,
+                    "next": "dorfplan",
+                    "nextSite": "zelte",
+                    "pinNumber": 1
+                },
+                {
+                    "site": "zelte",
+                    "x": 531,
+                    "y": 191,
+                    "width": 127,
+                    "direction": "Am oberen Rand des Dorfplatzes.",
+                    "marker": true,
+                    "labelX": 468,
+                    "labelY": 152,
+                    "next": "dorfplan",
+                    "nextSite": "uimag",
+                    "pinNumber": 2
+                },
+                {
+                    "site": "uimag",
+                    "x": 211,
+                    "y": 379,
+                    "width": 127,
+                    "direction": "Links vom Dorfplatz, gegenüber dem Qasgig.",
+                    "marker": true,
+                    "labelX": 148,
+                    "labelY": 340,
+                    "next": "dorfplan",
+                    "nextSite": "qasgig",
+                    "pinNumber": 3
+                },
+                {
+                    "site": "qasgig",
+                    "x": 945,
+                    "y": 192,
+                    "width": 80,
+                    "direction": "Rechts oberhalb des Dorfplatzes, etwas abseits der Zelte.",
+                    "marker": true,
+                    "labelX": 905,
+                    "labelY": 231,
+                    "next": "dorfplan",
+                    "nextSite": "aufbruch",
+                    "pinNumber": 4
+                },
+                {
+                    "site": "aufbruch",
+                    "x": 693,
+                    "y": 591,
+                    "width": 99,
+                    "direction": "Am unteren rechten Rand des Dorfplatzes in Richtung des Forts.",
+                    "marker": true,
+                    "labelX": 644,
+                    "labelY": 630,
+                    "next": "fort-mcpherson",
+                    "pinNumber": 5
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Dorfplatz",
+                    "text": "Mitten zwischen den Kuppelzelten."
+                },
+                {
+                    "heading": "Kuppelzelte",
+                    "text": "Am oberen Rand des Dorfplatzes."
+                },
+                {
+                    "heading": "Uimags Zelt",
+                    "text": "Links vom Dorfplatz, gegenüber dem Qasgig."
+                },
+                {
+                    "heading": "Qasgig",
+                    "text": "Rechts oberhalb des Dorfplatzes, etwas abseits der Zelte."
+                },
+                {
+                    "heading": "Aufbruch",
+                    "text": "Am unteren rechten Rand des Dorfplatzes in Richtung des Forts."
+                }
+            ],
+            "diagramImage": "plan-dorfplan"
+        },
+        "nwtpc": {
+            "group": "NWTPC",
+            "name": "Gebäudeschnitt",
+            "title": "Zweigstelle der NWTPC",
+            "category": "Gebäudeschnitt",
+            "year": "2518",
+            "description": "Laternenpfähle standen vor dem größten erhaltenen Gebäude von Fort McPherson. An einer Wand waren noch die verblichenen Buchstaben des früheren Energieversorgers zu erkennen.",
+            "note": "Der Schnitt zeigt die Zweigstelle in Fort McPherson im August 2518. Größe und Lage der Räume sind schematisch.",
+            "url": "https://de.maddraxikon.com/index.php?title=NWTPC&oldid=125232",
+            "next": "nwtpc",
+            "nextSite": "halle",
+            "points": [
+                {
+                    "site": "vorplatz",
+                    "x": 168,
+                    "y": 356,
+                    "width": 99,
+                    "direction": "Links vor dem Haupteingang, auf Höhe der Halle.",
+                    "marker": true,
+                    "labelX": 119,
+                    "labelY": 395,
+                    "next": "nwtpc",
+                    "nextSite": "halle",
+                    "pinNumber": 1
+                },
+                {
+                    "site": "halle",
+                    "x": 408,
+                    "y": 329,
+                    "width": 90,
+                    "direction": "In der Mitte zwischen dem Vorplatz und den Quartieren.",
+                    "marker": true,
+                    "labelX": 363,
+                    "labelY": 368,
+                    "next": "nwtpc",
+                    "nextSite": "quartiere",
+                    "pinNumber": 2
+                },
+                {
+                    "site": "quartiere",
+                    "x": 645,
+                    "y": 342,
+                    "width": 109,
+                    "direction": "Rechts gegenüber dem Besucherzimmer, unterhalb der Büros.",
+                    "marker": true,
+                    "labelX": 591,
+                    "labelY": 381,
+                    "next": "nwtpc",
+                    "nextSite": "dach",
+                    "pinNumber": 3
+                },
+                {
+                    "site": "dach",
+                    "x": 497,
+                    "y": 180,
+                    "width": 72,
+                    "direction": "Über der Halle, über die Stahltreppe erreichbar.",
+                    "marker": true,
+                    "labelX": 461,
+                    "labelY": 141,
+                    "next": "nwtpc",
+                    "nextSite": "bueros",
+                    "pinNumber": 4
+                },
+                {
+                    "site": "bueros",
+                    "x": 740,
+                    "y": 236,
+                    "width": 72,
+                    "direction": "Rechts oberhalb der Halle, vor der Treppe zum Keller.",
+                    "marker": true,
+                    "labelX": 704,
+                    "labelY": 197,
+                    "next": "nwtpc",
+                    "nextSite": "treppe",
+                    "pinNumber": 5
+                },
+                {
+                    "site": "treppe",
+                    "x": 895,
+                    "y": 322,
+                    "width": 137,
+                    "direction": "Rechts hinter den Büros. Die Treppe führt hinunter zum Umspannraum.",
+                    "marker": true,
+                    "labelX": 827,
+                    "labelY": 361,
+                    "next": "nwtpc",
+                    "nextSite": "umspannraum",
+                    "pinNumber": 6
+                },
+                {
+                    "site": "umspannraum",
+                    "x": 377,
+                    "y": 609,
+                    "width": 127,
+                    "direction": "Links im Untergeschoss, unter der Halle.",
+                    "marker": true,
+                    "labelX": 314,
+                    "labelY": 648,
+                    "next": "nwtpc",
+                    "nextSite": "laufstege",
+                    "pinNumber": 7
+                },
+                {
+                    "site": "laufstege",
+                    "x": 668,
+                    "y": 497,
+                    "width": 109,
+                    "direction": "Unter der Kellerdecke über den Transformatoren.",
+                    "marker": true,
+                    "labelX": 614,
+                    "labelY": 458,
+                    "next": "nwtpc",
+                    "nextSite": "schleuse",
+                    "pinNumber": 8
+                },
+                {
+                    "site": "schleuse",
+                    "x": 915,
+                    "y": 659,
+                    "width": 146,
+                    "direction": "Am rechten Ende des Kellers vor dem Labor.",
+                    "marker": true,
+                    "labelX": 842,
+                    "labelY": 698,
+                    "next": "nwtpc",
+                    "nextSite": "kryo",
+                    "pinNumber": 9
+                },
+                {
+                    "site": "kryo",
+                    "x": 995,
+                    "y": 637,
+                    "width": 80,
+                    "direction": "Im Labor ganz rechts hinter der Druckschleuse.",
+                    "marker": true,
+                    "labelX": 955,
+                    "labelY": 598,
+                    "next": "labor",
+                    "pinNumber": 10
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Vorplatz",
+                    "text": "Links vor dem Haupteingang, auf Höhe der Halle."
+                },
+                {
+                    "heading": "Empfang",
+                    "text": "In der Mitte zwischen dem Vorplatz und den Quartieren."
+                },
+                {
+                    "heading": "Quartiere",
+                    "text": "Rechts gegenüber dem Besucherzimmer, unterhalb der Büros."
+                },
+                {
+                    "heading": "Dach",
+                    "text": "Über der Halle, über die Stahltreppe erreichbar."
+                },
+                {
+                    "heading": "Büros",
+                    "text": "Rechts oberhalb der Halle, vor der Treppe zum Keller."
+                },
+                {
+                    "heading": "Kellertreppe",
+                    "text": "Rechts hinter den Büros. Die Treppe führt hinunter zum Umspannraum."
+                },
+                {
+                    "heading": "Umspannraum",
+                    "text": "Links im Untergeschoss, unter der Halle."
+                },
+                {
+                    "heading": "Laufstege",
+                    "text": "Unter der Kellerdecke über den Transformatoren."
+                },
+                {
+                    "heading": "Druckschleuse",
+                    "text": "Am rechten Ende des Kellers vor dem Labor."
+                },
+                {
+                    "heading": "Kryo 3",
+                    "text": "Im Labor ganz rechts hinter der Druckschleuse."
+                }
+            ],
+            "diagramImage": "plan-nwtpc"
+        },
+        "start": {
+            "group": "MX 66",
+            "name": "Start",
+            "title": "Zwei Wege an den Bärensee",
+            "category": "MX 66",
+            "year": "2518",
+            "description": "Ein Lavadrache trug Matt über die Eiswüste. Aruula und Aiko folgten im Luftschiff N08. Beide Flüge endeten am Großen Bärensee an unterschiedlichen Stellen.",
+            "note": "Die Linien zwischen den belegten Stationen sind geschätzt. Türkis zeigt Matt, Rosa Aruula und Gold die gemeinsame Strecke.",
+            "url": "https://de.maddraxikon.com/index.php?title=Der_Preis_des_%C3%9Cberlebens&oldid=123818",
+            "next": "matt",
+            "points": [
+                {
+                    "site": "landung",
+                    "x": 800,
+                    "y": 439,
+                    "width": 155,
+                    "direction": "Auf dem Eis südöstlich der Sandbank und etwa 300 Meter westlich vom Einschlag des Drachen.",
+                    "marker": true,
+                    "labelX": 827,
+                    "labelY": 439,
+                    "next": "landung"
+                },
+                {
+                    "site": "rettung",
+                    "x": 843,
+                    "y": 386,
+                    "width": 236,
+                    "direction": "Östlich des Lagers, zwischen dem Katamaran und dem Ufer.",
+                    "marker": true,
+                    "labelX": 580,
+                    "labelY": 386,
+                    "next": "rettung"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Matts Landung",
+                    "text": "Auf dem Eis südöstlich der Sandbank und etwa 300 Meter westlich vom Einschlag des Drachen."
+                },
+                {
+                    "heading": "Rettung durch die N08",
+                    "text": "Östlich des Lagers, zwischen dem Katamaran und dem Ufer."
+                }
+            ],
+            "cycle": 3,
+            "mapImage": "weg-start",
+            "zoom": 6,
+            "origin": [
+                1783,
+                3808
+            ],
+            "scale": 1,
+            "scaleWidth": 74,
+            "distance": "75 km"
+        },
+        "matt": {
+            "group": "MX 66",
+            "name": "Matt",
+            "title": "Über der Eiswüste",
+            "category": "MX 66",
+            "year": "2518",
+            "description": "Der Lavadrache trug Matt nach Nordosten. Bergmassive ragten aus den weißen Flächen. Über dem Westende des Sees ging dem Tier in der Kälte die Kraft aus.",
+            "note": "Die Linien zwischen den belegten Stationen sind geschätzt. Türkis zeigt Matt, Rosa Aruula und Gold die gemeinsame Strecke.",
+            "url": "https://de.maddraxikon.com/index.php?title=Eisw%C3%BCste_(Meeraka)&oldid=123787",
+            "next": "landung",
+            "points": [
+                {
+                    "site": "landung",
+                    "x": 800,
+                    "y": 439,
+                    "width": 155,
+                    "direction": "Auf dem Eis südöstlich der Sandbank und etwa 300 Meter westlich vom Einschlag des Drachen.",
+                    "marker": true,
+                    "labelX": 827,
+                    "labelY": 439,
+                    "next": "landung"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Matts Landung",
+                    "text": "Auf dem Eis südöstlich der Sandbank und etwa 300 Meter westlich vom Einschlag des Drachen."
+                }
+            ],
+            "cycle": 3,
+            "mapImage": "weg-matt",
+            "zoom": 6,
+            "origin": [
+                1783,
+                3808
+            ],
+            "scale": 1,
+            "scaleWidth": 74,
+            "distance": "75 km"
+        },
+        "landung": {
+            "group": "MX 66",
+            "name": "Landung",
+            "title": "Zwei Aufschläge",
+            "category": "MX 66",
+            "year": "2518",
+            "description": "Matt fiel zuerst auf das Eis. Rund 300 Meter weiter stürzte der Lavadrache ab und schmolz sich durch die Decke. Die kleineren Schollen ermöglichten Matt den Weg zur Sandbank.",
+            "note": "Türkis zeigt Matts Flug. Die helle Linie führt zum Einschlag des Lavadrachen.",
+            "url": "https://de.maddraxikon.com/index.php?title=Gro%C3%9Fer_B%C3%A4rensee&oldid=125233",
+            "next": "eisrand",
+            "points": [
+                {
+                    "site": "landung",
+                    "x": 619,
+                    "y": 454,
+                    "width": 155,
+                    "direction": "Auf dem Eis südöstlich der Sandbank und etwa 300 Meter westlich vom Einschlag des Drachen.",
+                    "marker": true,
+                    "labelX": 437,
+                    "labelY": 454,
+                    "next": "eisrand"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Matts Landung",
+                    "text": "Auf dem Eis südöstlich der Sandbank und etwa 300 Meter westlich vom Einschlag des Drachen."
+                }
+            ],
+            "cycle": 3,
+            "mapImage": "weg-landung",
+            "zoom": 12,
+            "origin": [
+                164674,
+                271377
+            ],
+            "scale": 1,
+            "scaleWidth": 125,
+            "distance": "2 km",
+            "labels": [
+                {
+                    "name": "Lavadrache",
+                    "x": 745,
+                    "y": 403,
+                    "kind": "track"
+                }
+            ]
+        },
+        "eisrand": {
+            "group": "MX 66",
+            "name": "Schollen",
+            "title": "Zuflucht bei Gilesh",
+            "category": "MX 66",
+            "year": "2518",
+            "description": "Matt erreichte über die Schollen die Sandbank. Er kroch in den Rachen der getöteten Gilesh und teilte dort sein Feuer mit den Ayritzen. Die Jäger hielten ihn für deren Verbündeten.",
+            "note": "Die Linien zwischen den belegten Stationen sind geschätzt. Türkis zeigt Matt, Rosa Aruula und Gold die gemeinsame Strecke.",
+            "url": "https://de.maddraxikon.com/index.php?title=Gilesh&oldid=123817",
+            "next": "gefangenschaft",
+            "points": [
+                {
+                    "site": "landung",
+                    "x": 619,
+                    "y": 454,
+                    "width": 155,
+                    "direction": "Auf dem Eis südöstlich der Sandbank und etwa 300 Meter westlich vom Einschlag des Drachen.",
+                    "marker": true,
+                    "labelX": 646,
+                    "labelY": 454,
+                    "next": "landung"
+                },
+                {
+                    "site": "sandbank",
+                    "x": 600,
+                    "y": 407,
+                    "width": 115,
+                    "direction": "Am Westende des Sees, zwischen Sandzunge und Eisrand.",
+                    "marker": true,
+                    "labelX": 458,
+                    "labelY": 407,
+                    "next": "sandbaenke"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Matts Landung",
+                    "text": "Auf dem Eis südöstlich der Sandbank und etwa 300 Meter westlich vom Einschlag des Drachen."
+                },
+                {
+                    "heading": "Sandbänke",
+                    "text": "Am Westende des Sees, zwischen Sandzunge und Eisrand."
+                }
+            ],
+            "cycle": 3,
+            "mapImage": "weg-eisrand",
+            "zoom": 12,
+            "origin": [
+                164674,
+                271377
+            ],
+            "scale": 1,
+            "scaleWidth": 125,
+            "distance": "2 km"
+        },
+        "gefangenschaft": {
+            "group": "MX 66",
+            "name": "Gefangener",
+            "title": "Zum mittleren Ufer",
+            "category": "MX 66",
+            "year": "2518",
+            "description": "Die Eisherrscher nahmen Matt gefangen. Die blaue Linie am offenen Ufer zeigt einen möglichen Rückweg zum Lager. Dort versuchte Cyleste, den Rat von seiner Unschuld zu überzeugen.",
+            "note": "Die Linien zwischen den belegten Stationen sind geschätzt. Türkis zeigt Matt, Rosa Aruula und Gold die gemeinsame Strecke.",
+            "url": "https://de.maddraxikon.com/index.php?title=Cyleste&oldid=123784",
+            "next": "boot",
+            "points": [
+                {
+                    "site": "sandbank",
+                    "x": 431,
+                    "y": 633,
+                    "width": 115,
+                    "direction": "Am Westende des Sees, zwischen Sandzunge und Eisrand.",
+                    "marker": true,
+                    "labelX": 289,
+                    "labelY": 633,
+                    "next": "sandbaenke"
+                },
+                {
+                    "site": "lager",
+                    "x": 764,
+                    "y": 203,
+                    "width": 246,
+                    "direction": "Am mittleren Ufer des Großen Bärensees, nordöstlich der Sandbänke.",
+                    "marker": true,
+                    "labelX": 791,
+                    "labelY": 203,
+                    "next": "uferlager"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Sandbänke",
+                    "text": "Am Westende des Sees, zwischen Sandzunge und Eisrand."
+                },
+                {
+                    "heading": "Lager der Eisherrscher",
+                    "text": "Am mittleren Ufer des Großen Bärensees, nordöstlich der Sandbänke."
+                }
+            ],
+            "cycle": 3,
+            "mapImage": "weg-gefangenschaft",
+            "zoom": 9,
+            "origin": [
+                20228,
+                33340
+            ],
+            "scale": 1,
+            "scaleWidth": 79,
+            "distance": "10 km"
+        },
+        "boot": {
+            "group": "MX 66",
+            "name": "Boot",
+            "title": "Von Bord des Katamarans",
+            "category": "MX 66",
+            "year": "2518",
+            "description": "Die Jäger setzten Matt in ein kleines Boot. Cyleste hatte seine Fesseln gelöst. Mit dem Speerschaft überwältigte Matt Nyoto und zwang ihn, zum Ufer zu paddeln.",
+            "note": "Türkis zeigt den Katamaran, Gold das kleinere Boot. Die beiden Kurse sind geschätzt.",
+            "url": "https://de.maddraxikon.com/index.php?title=Nyoto&oldid=123800",
+            "next": "aruula",
+            "points": [
+                {
+                    "site": "lager",
+                    "x": 549,
+                    "y": 420,
+                    "width": 246,
+                    "direction": "Am mittleren Ufer des Großen Bärensees, nordöstlich der Sandbänke.",
+                    "marker": true,
+                    "labelX": 276,
+                    "labelY": 420,
+                    "next": "uferlager"
+                },
+                {
+                    "site": "boot",
+                    "x": 730,
+                    "y": 413,
+                    "width": 145,
+                    "direction": "Östlich des warmen Uferstreifens vor dem Lager.",
+                    "marker": true,
+                    "labelX": 757,
+                    "labelY": 413,
+                    "next": "rettung"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Lager der Eisherrscher",
+                    "text": "Am mittleren Ufer des Großen Bärensees, nordöstlich der Sandbänke."
+                },
+                {
+                    "heading": "Kleines Boot",
+                    "text": "Östlich des warmen Uferstreifens vor dem Lager."
+                }
+            ],
+            "cycle": 3,
+            "mapImage": "weg-boot",
+            "zoom": 12,
+            "origin": [
+                167383,
+                267926
+            ],
+            "scale": 1,
+            "scaleWidth": 127,
+            "distance": "2 km"
+        },
+        "aruula": {
+            "group": "MX 66",
+            "name": "Aruula",
+            "title": "Suche mit der N08",
+            "category": "MX 66",
+            "year": "2518",
+            "description": "Aiko verlängerte auf der Karte die Flugrichtung des Lavadrachen. Der Kurs führte über den Bärensee in Richtung Küste. Mit Aruula fand er Matt schließlich im Wasser.",
+            "note": "Die Linien zwischen den belegten Stationen sind geschätzt. Türkis zeigt Matt, Rosa Aruula und Gold die gemeinsame Strecke.",
+            "url": "https://de.maddraxikon.com/index.php?title=Gro%C3%9Fer_B%C3%A4rensee&oldid=125233",
+            "next": "rettung",
+            "points": [
+                {
+                    "site": "rettung",
+                    "x": 843,
+                    "y": 386,
+                    "width": 236,
+                    "direction": "Östlich des Lagers, zwischen dem Katamaran und dem Ufer.",
+                    "marker": true,
+                    "labelX": 870,
+                    "labelY": 386,
+                    "next": "rettung"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Rettung durch die N08",
+                    "text": "Östlich des Lagers, zwischen dem Katamaran und dem Ufer."
+                }
+            ],
+            "cycle": 3,
+            "mapImage": "weg-aruula",
+            "zoom": 6,
+            "origin": [
+                1783,
+                3808
+            ],
+            "scale": 1,
+            "scaleWidth": 74,
+            "distance": "75 km"
+        },
+        "rettung": {
+            "group": "MX 66",
+            "name": "Rettung",
+            "title": "Rettung aus dem Wasser",
+            "category": "MX 66",
+            "year": "2518",
+            "description": "Potterosh hob das Boot aus dem Wasser. Matt verkeilte einen Speer im Maul des Waals und sprang frei. Aruula und Aiko töteten Potterosh und zogen Matt an Bord der N08.",
+            "note": "Rosa zeigt die N08, Türkis den Katamaran und Gold das kleinere Boot.",
+            "url": "https://de.maddraxikon.com/index.php?title=Potterosh&oldid=123716",
+            "next": "weiterflug",
+            "points": [
+                {
+                    "site": "lager",
+                    "x": 549,
+                    "y": 420,
+                    "width": 246,
+                    "direction": "Am mittleren Ufer des Großen Bärensees, nordöstlich der Sandbänke.",
+                    "marker": true,
+                    "labelX": 276,
+                    "labelY": 420,
+                    "next": "uferlager"
+                },
+                {
+                    "site": "rettung",
+                    "x": 683,
+                    "y": 459,
+                    "width": 236,
+                    "direction": "Östlich des Lagers, zwischen dem Katamaran und dem Ufer.",
+                    "marker": true,
+                    "labelX": 710,
+                    "labelY": 459,
+                    "next": "weiterflug"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Lager der Eisherrscher",
+                    "text": "Am mittleren Ufer des Großen Bärensees, nordöstlich der Sandbänke."
+                },
+                {
+                    "heading": "Rettung durch die N08",
+                    "text": "Östlich des Lagers, zwischen dem Katamaran und dem Ufer."
+                }
+            ],
+            "cycle": 3,
+            "mapImage": "weg-rettung",
+            "zoom": 12,
+            "origin": [
+                167383,
+                267926
+            ],
+            "scale": 1,
+            "scaleWidth": 127,
+            "distance": "2 km"
+        },
+        "weiterflug": {
+            "group": "MX 67–68",
+            "name": "Nordwesten",
+            "title": "Gemeinsam in der N08",
+            "category": "MX 67",
+            "year": "2518",
+            "description": "Vom Bärensee ging es nach Nordwesten. Aiko erkannte Fort Good Hope mit Hilfe alter Karten. Die N08 flog weiter zum Peel River und auf die Richardson Mountains zu.",
+            "note": "Gold zeigt die gemeinsame Reise. Die Linien zwischen den belegten Stationen sind geschätzt.",
+            "url": "https://de.maddraxikon.com/index.php?title=Spielball_der_G%C3%B6tter&oldid=124107",
+            "next": "ueberflug",
+            "points": [
+                {
+                    "site": "rettung",
+                    "x": 843,
+                    "y": 386,
+                    "width": 236,
+                    "direction": "Östlich des Lagers, zwischen dem Katamaran und dem Ufer.",
+                    "marker": true,
+                    "labelX": 870,
+                    "labelY": 386,
+                    "next": "rettung"
+                },
+                {
+                    "site": "good-hope",
+                    "x": 555,
+                    "y": 317,
+                    "width": 165,
+                    "direction": "Im Schnee zwischen dem Bärensee im Südosten und Fort McPherson im Nordwesten.",
+                    "marker": true,
+                    "labelX": 582,
+                    "labelY": 317,
+                    "next": "fort-good-hope"
+                },
+                {
+                    "site": "fort",
+                    "x": 270,
+                    "y": 181,
+                    "width": 165,
+                    "direction": "Am Ostufer des Peel River, östlich des Dorfes und südwestlich der heißen Quellen.",
+                    "marker": true,
+                    "labelX": 297,
+                    "labelY": 181,
+                    "next": "fort-mcpherson"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Rettung durch die N08",
+                    "text": "Östlich des Lagers, zwischen dem Katamaran und dem Ufer."
+                },
+                {
+                    "heading": "Fort Good Hope",
+                    "text": "Im Schnee zwischen dem Bärensee im Südosten und Fort McPherson im Nordwesten."
+                },
+                {
+                    "heading": "Fort McPherson",
+                    "text": "Am Ostufer des Peel River, östlich des Dorfes und südwestlich der heißen Quellen."
+                }
+            ],
+            "cycle": 3,
+            "mapImage": "weg-weiterflug",
+            "zoom": 6,
+            "origin": [
+                1783,
+                3808
+            ],
+            "scale": 1,
+            "scaleWidth": 74,
+            "distance": "75 km"
+        },
+        "ueberflug": {
+            "group": "MX 67–68",
+            "name": "Überflug",
+            "title": "Keine Landung",
+            "category": "MX 67",
+            "year": "2518",
+            "description": "Die Gruppe setzte den Flug fort. Zwei verborgene Jäger hielten das Luftschiff für einen Götterwagen. Mit ihren Lupaschlitten eilten sie los, um Tanuuq zu unterrichten.",
+            "note": "Gold zeigt die gemeinsame Reise. Die Linien zwischen den belegten Stationen sind geschätzt.",
+            "url": "https://de.maddraxikon.com/index.php?title=Fort_Good_Hope&oldid=125234",
+            "next": "ballast",
+            "points": [
+                {
+                    "site": "good-hope",
+                    "x": 576,
+                    "y": 406,
+                    "width": 165,
+                    "direction": "Im Schnee zwischen dem Bärensee im Südosten und Fort McPherson im Nordwesten.",
+                    "marker": true,
+                    "labelX": 603,
+                    "labelY": 406,
+                    "next": "fort-good-hope"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Fort Good Hope",
+                    "text": "Im Schnee zwischen dem Bärensee im Südosten und Fort McPherson im Nordwesten."
+                }
+            ],
+            "cycle": 3,
+            "mapImage": "weg-ueberflug",
+            "zoom": 12,
+            "origin": [
+                149048,
+                263602
+            ],
+            "scale": 1,
+            "scaleWidth": 130,
+            "distance": "2 km"
+        },
+        "ballast": {
+            "group": "MX 67–68",
+            "name": "Ballast",
+            "title": "Über dem Peel",
+            "category": "MX 67",
+            "year": "2518",
+            "description": "Durch einen Riss entwich Helium. Die Reisenden warfen Sessel, Werkzeug und die Minibar ab. Die Sessel wiesen den Running Men später die Richtung zum Gebirge.",
+            "note": "Gold zeigt die gemeinsame Reise. Die Linien zwischen den belegten Stationen sind geschätzt.",
+            "url": "https://de.maddraxikon.com/index.php?title=Richardson_Mountains&oldid=125235",
+            "next": "absturz",
+            "points": [
+                {
+                    "site": "ballast",
+                    "x": 598,
+                    "y": 440,
+                    "width": 155,
+                    "direction": "Über dem Peel River westlich des Forts.",
+                    "marker": true,
+                    "labelX": 416,
+                    "labelY": 440,
+                    "next": "absturz"
+                },
+                {
+                    "site": "quellen",
+                    "x": 719,
+                    "y": 293,
+                    "width": 155,
+                    "direction": "Im Sumpf knapp fünf Kilometer nordöstlich von Fort McPherson.",
+                    "marker": true,
+                    "labelX": 746,
+                    "labelY": 293,
+                    "next": "sumpf"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Ballastabwurf",
+                    "text": "Über dem Peel River westlich des Forts."
+                },
+                {
+                    "heading": "Heiße Quellen",
+                    "text": "Im Sumpf knapp fünf Kilometer nordöstlich von Fort McPherson."
+                }
+            ],
+            "cycle": 3,
+            "mapImage": "weg-ballast",
+            "zoom": 11,
+            "origin": [
+                65072,
+                127207
+            ],
+            "scale": 1,
+            "scaleWidth": 102,
+            "distance": "3 km"
+        },
+        "absturz": {
+            "group": "MX 67–68",
+            "name": "Absturz",
+            "title": "Im Gewitter",
+            "category": "MX 67",
+            "year": "2518",
+            "description": "Kurz vor dem Ausgang warf der Sturm das Luftschiff zurück. Ein Motor fiel aus. Aiko fing die stürzende Gondel mit einem Stahlseil ab. Die Männer aus dem Dorf fanden die Reisenden in den Trümmern.",
+            "note": "Gold zeigt die gemeinsame Reise. Die Linien zwischen den belegten Stationen sind geschätzt.",
+            "url": "https://de.maddraxikon.com/index.php?title=Richardson_Mountains&oldid=125235",
+            "next": "rueckweg",
+            "points": [
+                {
+                    "site": "schlucht",
+                    "x": 536,
+                    "y": 453,
+                    "width": 176,
+                    "direction": "An der Engstelle der Schlucht, westlich von Dorf und Fort.",
+                    "marker": true,
+                    "labelX": 333,
+                    "labelY": 453,
+                    "next": "schlucht"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Absturzschlucht",
+                    "text": "An der Engstelle der Schlucht, westlich von Dorf und Fort."
+                }
+            ],
+            "cycle": 3,
+            "mapImage": "weg-absturz",
+            "zoom": 12,
+            "origin": [
+                127376,
+                255427
+            ],
+            "scale": 1,
+            "scaleWidth": 136,
+            "distance": "2 km"
+        },
+        "rueckweg": {
+            "group": "MX 67–68",
+            "name": "Zu Fuß",
+            "title": "Von der Schlucht ins Dorf",
+            "category": "MX 67",
+            "year": "2518",
+            "description": "Tanuuq, Uimag und sechs Männer hatten die Spur des Luftschiffs verfolgt. Sie brachten die Überlebenden zuerst in ihr Dorf. Die gepunktete Linie folgt den Tälern zurück zum Peel.",
+            "note": "Gold zeigt die gemeinsame Reise. Die Linien zwischen den belegten Stationen sind geschätzt.",
+            "url": "https://de.maddraxikon.com/index.php?title=Richardson_Mountains&oldid=125235",
+            "next": "eisfrau",
+            "points": [
+                {
+                    "site": "schlucht",
+                    "x": 352,
+                    "y": 472,
+                    "width": 176,
+                    "direction": "An der Engstelle der Schlucht, westlich von Dorf und Fort.",
+                    "marker": true,
+                    "labelX": 379,
+                    "labelY": 472,
+                    "next": "schlucht"
+                },
+                {
+                    "site": "dorf",
+                    "x": 754,
+                    "y": 407,
+                    "width": 165,
+                    "direction": "Am Westufer des Peel River, rund 4,25 Kilometer westsüdwestlich des Forts.",
+                    "marker": true,
+                    "labelX": 781,
+                    "labelY": 407,
+                    "next": "inuit"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Absturzschlucht",
+                    "text": "An der Engstelle der Schlucht, westlich von Dorf und Fort."
+                },
+                {
+                    "heading": "Dorf der Inuit",
+                    "text": "Am Westufer des Peel River, rund 4,25 Kilometer westsüdwestlich des Forts."
+                }
+            ],
+            "cycle": 3,
+            "mapImage": "weg-rueckweg",
+            "zoom": 9,
+            "origin": [
+                15637,
+                31513
+            ],
+            "scale": 1,
+            "scaleWidth": 85,
+            "distance": "10 km"
+        },
+        "eisfrau": {
+            "group": "MX 67–68",
+            "name": "Zum Fort",
+            "title": "Mit Uimag zur Eisfrau",
+            "category": "MX 67",
+            "year": "2518",
+            "description": "Am folgenden Tag führte Uimag die drei zur Zweigstelle der NWTPC. Dort fanden sie im Keller die Kammer Kryo 3. Erst nach dem Kampf schlossen sie sich den Running Men an.",
+            "note": "Gold zeigt die gemeinsame Reise. Die Linien zwischen den belegten Stationen sind geschätzt.",
+            "url": "https://de.maddraxikon.com/index.php?title=Fort_McPherson&oldid=125231",
+            "next": "panzer",
+            "points": [
+                {
+                    "site": "dorf",
+                    "x": 590,
+                    "y": 429,
+                    "width": 165,
+                    "direction": "Am Westufer des Peel River, rund 4,25 Kilometer westsüdwestlich des Forts.",
+                    "marker": true,
+                    "labelX": 398,
+                    "labelY": 429,
+                    "next": "inuit"
+                },
+                {
+                    "site": "fort",
+                    "x": 872,
+                    "y": 358,
+                    "width": 165,
+                    "direction": "Am Ostufer des Peel River, östlich des Dorfes und südwestlich der heißen Quellen.",
+                    "marker": true,
+                    "labelX": 899,
+                    "labelY": 358,
+                    "next": "fort-mcpherson"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Dorf der Inuit",
+                    "text": "Am Westufer des Peel River, rund 4,25 Kilometer westsüdwestlich des Forts."
+                },
+                {
+                    "heading": "Fort McPherson",
+                    "text": "Am Ostufer des Peel River, östlich des Dorfes und südwestlich der heißen Quellen."
+                }
+            ],
+            "cycle": 3,
+            "mapImage": "weg-eisfrau",
+            "zoom": 12,
+            "origin": [
+                130540,
+                254934
+            ],
+            "scale": 1,
+            "scaleWidth": 136,
+            "distance": "2 km"
+        },
+        "panzer": {
+            "group": "MX 67–68",
+            "name": "Panzer",
+            "title": "Im Nixon-Panzer",
+            "category": "MX 68",
+            "year": "2518",
+            "description": "Die Reisenden fahren im Nixon-Panzer der Running Men von Fort McPherson über die Richardson Mountains in Richtung Porcupine.",
+            "note": "Gold zeigt die gemeinsame Reise. Die Linien zwischen den belegten Stationen sind geschätzt.",
+            "url": "https://de.maddraxikon.com/index.php?title=Die_Allianz&oldid=124130",
+            "next": "zugang",
+            "points": [
+                {
+                    "site": "fort",
+                    "x": 1018,
+                    "y": 499,
+                    "width": 165,
+                    "direction": "Am Ostufer des Peel River, östlich des Dorfes und südwestlich der heißen Quellen.",
+                    "marker": true,
+                    "labelX": 826,
+                    "labelY": 499,
+                    "next": "fort-mcpherson"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Fort McPherson",
+                    "text": "Am Ostufer des Peel River, östlich des Dorfes und südwestlich der heißen Quellen."
+                }
+            ],
+            "cycle": 3,
+            "mapImage": "weg-panzer",
+            "zoom": 8,
+            "origin": [
+                7195,
+                15457
+            ],
+            "scale": 1,
+            "scaleWidth": 86,
+            "distance": "20 km"
+        },
+        "pass": {
+            "group": "MX 67–68",
+            "name": "Yukon",
+            "title": "Zum Porcupine",
+            "category": "MX 68",
+            "year": "2518",
+            "description": "Vom gewählten westlichen Übergang sind es auf dem bestehenden Panzerkurs rund 120 Kilometer bis zum Autofriedhof. Der genaue Pass ist in der Geschichte nicht benannt.",
+            "note": "Gold zeigt die gemeinsame Reise. Die Linien zwischen den belegten Stationen sind geschätzt.",
+            "url": "https://de.maddraxikon.com/index.php?title=Old_Crow&oldid=125214",
+            "next": "yukon",
+            "points": [
+                {
+                    "site": "uebergang",
+                    "x": 474,
+                    "y": 349,
+                    "width": 216,
+                    "direction": "Im Yukon, westlich der Absturzschlucht auf dem Weg zum Porcupine.",
+                    "marker": true,
+                    "labelX": 501,
+                    "labelY": 349,
+                    "next": "panzer"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Westlicher Übergang",
+                    "text": "Im Yukon, westlich der Absturzschlucht auf dem Weg zum Porcupine."
+                }
+            ],
+            "cycle": 3,
+            "worldOnly": true,
+            "mapImage": "weg-pass",
+            "zoom": 11,
+            "origin": [
+                61788,
+                126701
+            ],
+            "scale": 1,
+            "scaleWidth": 103,
+            "distance": "3 km"
+        },
+        "labor": {
+            "group": "Rückblick",
+            "name": "2011",
+            "title": "Amber Floyds Labor",
+            "category": "Fort mcpherson",
+            "year": "2011",
+            "description": "Nach ihrer Flucht aus Dawson kam Amber Floyd zu ihrem früheren Mann Jack Nooga. Er leitete die Zweigstelle und richtete ihr ein Labor ein, in dem sie an Kryo 3 weiterarbeitete.",
+            "note": "",
+            "url": "https://de.maddraxikon.com/index.php?title=NWTPC&oldid=125232",
+            "next": "kammer",
+            "points": [
+                {
+                    "site": "kryo",
+                    "x": 995,
+                    "y": 637,
+                    "width": 80,
+                    "direction": "Im Labor ganz rechts hinter der Druckschleuse.",
+                    "marker": true,
+                    "labelX": 955,
+                    "labelY": 598,
+                    "next": "nwtpc",
+                    "nextSite": "kryo",
+                    "pinNumber": 10
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Kryo 3",
+                    "text": "Im Labor ganz rechts hinter der Druckschleuse."
+                }
+            ],
+            "diagramImage": "plan-nwtpc"
+        },
+        "kammer": {
+            "group": "Rückblick",
+            "name": "2012",
+            "title": "Ein letzter Platz",
+            "category": "2. februar 2012",
+            "year": "2012",
+            "description": "Für eine zweite Kammer reichten Zeit und Material nicht. Jack Nooga betäubte Amber und fror sie allein ein. Er hinterließ den späteren Findern eine Videoaufzeichnung.",
+            "note": "",
+            "url": "https://de.maddraxikon.com/index.php?title=Kryo_3&oldid=87195",
+            "next": "nebel",
+            "points": [
+                {
+                    "site": "kryo",
+                    "x": 995,
+                    "y": 637,
+                    "width": 80,
+                    "direction": "Im Labor ganz rechts hinter der Druckschleuse.",
+                    "marker": true,
+                    "labelX": 955,
+                    "labelY": 598,
+                    "next": "nwtpc",
+                    "nextSite": "kryo",
+                    "pinNumber": 10
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Kryo 3",
+                    "text": "Im Labor ganz rechts hinter der Druckschleuse."
+                }
+            ],
+            "diagramImage": "plan-nwtpc"
+        },
+        "nebel": {
+            "group": "Rückblick",
+            "name": "Juli 2518",
+            "title": "Angriff im Nebel",
+            "category": "MX 66",
+            "year": "2518",
+            "description": "Ikoreis landete mit fünf Katamaranen auf der Sandbank. Cyleste und Nyoto näherten sich mit Jägern über das Eis. Im Schutz der toten Gilesh trafen sie auf den Fremden.",
+            "note": "",
+            "url": "https://de.maddraxikon.com/index.php?title=Ikoreis&oldid=123801",
+            "next": "gesang",
+            "points": [
+                {
+                    "site": "sandbank",
+                    "x": 600,
+                    "y": 407,
+                    "width": 115,
+                    "direction": "Am Westende des Sees, zwischen Sandzunge und Eisrand.",
+                    "marker": true,
+                    "labelX": 627,
+                    "labelY": 407,
+                    "next": "sandbaenke"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Sandbänke",
+                    "text": "Am Westende des Sees, zwischen Sandzunge und Eisrand."
+                }
+            ],
+            "mapImage": "karte-sandbaenke",
+            "zoom": 12,
+            "origin": [
+                164674,
+                271377
+            ],
+            "scale": 1,
+            "scaleWidth": 125,
+            "distance": "2 km"
+        },
+        "gesang": {
+            "group": "Rückblick",
+            "name": "Cyleste",
+            "title": "Cylestes Flucht",
+            "category": "MX 66",
+            "year": "2518",
+            "description": "Nach Potteroshs Tod machte Elyshee ihre Tochter für seinen Tod verantwortlich. In der dritten Nacht entkam Cyleste mit ihren Töchtern. Ihr Ziel war ein Stamm an der Küste des Nordmeers.",
+            "note": "",
+            "url": "https://de.maddraxikon.com/index.php?title=Cyleste&oldid=123784",
+            "next": "empfang",
+            "points": [
+                {
+                    "site": "rat",
+                    "x": 377,
+                    "y": 353,
+                    "width": 72,
+                    "direction": "Zwischen dem Zelt der Sängerinnen und dem übrigen Lager.",
+                    "marker": true,
+                    "labelX": 341,
+                    "labelY": 392,
+                    "next": "zeltlager",
+                    "nextSite": "rat",
+                    "pinNumber": 3
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Rat",
+                    "text": "Zwischen dem Zelt der Sängerinnen und dem übrigen Lager."
+                }
+            ],
+            "diagramImage": "plan-zeltlager"
+        },
+        "empfang": {
+            "group": "Rückblick",
+            "name": "3. August",
+            "title": "Der Bote im Zelt",
+            "category": "MX 67",
+            "year": "2518",
+            "description": "Als Uimag die Reisenden im Zelt empfing, wollte er wissen, ob Aiko von der Großen Mutter geschickt war. Der Schamane kannte die Legende der Eisfrau.",
+            "note": "",
+            "url": "https://de.maddraxikon.com/index.php?title=Uimag&oldid=124091",
+            "next": "opferzelt",
+            "points": [
+                {
+                    "site": "uimag",
+                    "x": 211,
+                    "y": 379,
+                    "width": 127,
+                    "direction": "Links vom Dorfplatz, gegenüber dem Qasgig.",
+                    "marker": true,
+                    "labelX": 148,
+                    "labelY": 340,
+                    "next": "dorfplan",
+                    "nextSite": "uimag",
+                    "pinNumber": 3
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Uimags Zelt",
+                    "text": "Links vom Dorfplatz, gegenüber dem Qasgig."
+                }
+            ],
+            "diagramImage": "plan-dorfplan"
+        },
+        "opferzelt": {
+            "group": "Rückblick",
+            "name": "Opferzelt",
+            "title": "Vor dem Gebäude",
+            "category": "MX 67",
+            "year": "2518",
+            "description": "Tanuuq ließ die Gefangenen zum Opfer vorbereiten. Er hatte das Zelt mitgebracht. Aruula entkam durch einen Riss in der Rückwand. Kurz darauf fanden die Wachen den Häuptling tot.",
+            "note": "",
+            "url": "https://de.maddraxikon.com/index.php?title=Tanuuq&oldid=124092",
+            "next": "erwachen",
+            "points": [
+                {
+                    "site": "vorplatz",
+                    "x": 168,
+                    "y": 356,
+                    "width": 99,
+                    "direction": "Links vor dem Haupteingang, auf Höhe der Halle.",
+                    "marker": true,
+                    "labelX": 119,
+                    "labelY": 395,
+                    "next": "nwtpc",
+                    "pinNumber": 1
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Vorplatz",
+                    "text": "Links vor dem Haupteingang, auf Höhe der Halle."
+                }
+            ],
+            "diagramImage": "plan-nwtpc"
+        },
+        "erwachen": {
+            "group": "Rückblick",
+            "name": "Eisfrau",
+            "title": "Amber tritt ins Freie",
+            "category": "MX 67",
+            "year": "2518",
+            "description": "Als Amber vor die Inuit trat, warfen sie sich zu Boden. Uimag reichte ihr seinen Mantel. Die Männer kehrten ins Dorf zurück. Amber alterte in wenigen Stunden.",
+            "note": "",
+            "url": "https://de.maddraxikon.com/index.php?title=Fort_McPherson&oldid=125231",
+            "next": "angriff",
+            "points": [
+                {
+                    "site": "halle",
+                    "x": 408,
+                    "y": 329,
+                    "width": 90,
+                    "direction": "In der Mitte zwischen dem Vorplatz und den Quartieren.",
+                    "marker": true,
+                    "labelX": 363,
+                    "labelY": 368,
+                    "next": "nwtpc",
+                    "nextSite": "halle",
+                    "pinNumber": 2
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Empfang",
+                    "text": "In der Mitte zwischen dem Vorplatz und den Quartieren."
+                }
+            ],
+            "diagramImage": "plan-nwtpc"
+        },
+        "angriff": {
+            "group": "Rückblick",
+            "name": "Angriff",
+            "title": "Verteidigung der NWTPC",
+            "category": "MX 67",
+            "year": "2518",
+            "description": "Die Running Men erreichten das Fort. Rund sechzig Ostmänner griffen an. Mr. Eddie, Philipp Hollyday und Quill starben. Im Labor erlag Amber den Folgen des Kälteschlafs.",
+            "note": "",
+            "url": "https://de.maddraxikon.com/index.php?title=NWTPC&oldid=125232",
+            "next": "zugang",
+            "points": [
+                {
+                    "site": "laufstege",
+                    "x": 668,
+                    "y": 497,
+                    "width": 109,
+                    "direction": "Unter der Kellerdecke über den Transformatoren.",
+                    "marker": true,
+                    "labelX": 614,
+                    "labelY": 458,
+                    "next": "nwtpc",
+                    "nextSite": "laufstege",
+                    "pinNumber": 8
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Laufstege",
+                    "text": "Unter der Kellerdecke über den Transformatoren."
+                }
+            ],
+            "diagramImage": "plan-nwtpc"
+        },
+        "zugang": {
+            "group": "Vergleich",
+            "name": "Freigabe",
+            "title": "20 Baxx für das Gebiet",
+            "category": "Prüfblatt",
+            "year": "2556",
+            "description": "Die Gebietsgrenze umfasst Festland und vorgelagerte Inseln. Das Polarmeer bleibt frei zugänglich. Yukon und der dritte Zyklus „Expedition“ werden gesondert freigeschaltet.",
+            "note": "",
+            "url": "https://de.maddraxikon.com/index.php?title=Nordwest-Territorium&oldid=125230",
+            "next": "eisdecke",
+            "points": [],
+            "more": [
+                {
+                    "heading": "Kartengrundlage",
+                    "text": "Das Relief folgt dem Höhenmodell. Ufer und Vegetation sind angenähert."
+                }
+            ],
+            "mapImage": "karte-gebiet",
+            "zoom": 5,
+            "origin": [
+                806,
+                1640
+            ],
+            "scale": 1,
+            "scaleWidth": 77,
+            "distance": "150 km"
+        },
+        "archipel": {
+            "group": "Vergleich",
+            "name": "Inseln",
+            "title": "Grenze im Norden",
+            "category": "Prüfblatt",
+            "year": "2556",
+            "description": "Der Vergleich ohne Nebel zeigt auch die Nachbarinseln. Die Freigabe umfasst Banks Island und den zugehörigen Teil von Victoria Island. Heutige Inselnamen dienen nur der Orientierung im Prüfblatt.",
+            "note": "",
+            "url": "https://de.maddraxikon.com/index.php?title=Nordwest-Territorium&oldid=125230",
+            "next": "eisdecke",
+            "points": [],
+            "more": [
+                {
+                    "heading": "Kartengrundlage",
+                    "text": "Das Relief folgt dem Höhenmodell. Ufer und Vegetation sind angenähert."
+                }
+            ],
+            "worldOnly": true,
+            "mapImage": "karte-inseln",
+            "zoom": 6,
+            "origin": [
+                2200,
+                2710
+            ],
+            "scale": 1,
+            "scaleWidth": 73,
+            "distance": "50 km"
+        },
+        "eisdecke": {
+            "group": "Vergleich",
+            "name": "Eisrand",
+            "title": "Fünf Kilometer offen",
+            "category": "Prüfblatt",
+            "year": "2556",
+            "description": "Die Messlinie verläuft vom Ufer zum Eisrand. Die offene Zone folgt der Küste des gesamten Sees. Für 2556 zeigt die Karte den in MX 66 beschriebenen Zustand von 2518.",
+            "note": "Die gelbe Messlinie reicht fünf Kilometer ins offene Wasser.",
+            "url": "https://de.maddraxikon.com/index.php?title=Gro%C3%9Fer_B%C3%A4rensee&oldid=125233",
+            "next": "baerensee",
+            "points": [],
+            "more": [
+                {
+                    "heading": "Kartengrundlage",
+                    "text": "Das Relief folgt dem Höhenmodell. Ufer und Vegetation sind angenähert."
+                }
+            ],
+            "mapImage": "weg-eisdecke",
+            "zoom": 10,
+            "origin": [
+                41332,
+                66697
+            ],
+            "scale": 1,
+            "scaleWidth": 79,
+            "distance": "5 km"
+        },
+        "sandbank": {
+            "group": "Vergleich",
+            "name": "Sandbank",
+            "title": "Landung auf dem Eis",
+            "category": "Prüfblatt",
+            "year": "2556",
+            "description": "Der alte Punkt bei 65,2° N und 123,2° W liegt im Uferwasser. Matts Landung liegt 5,8 km davon entfernt auf dem Eis. Der Drache fällt rund 300 Meter weiter. Sandbänke und Sandzunge sind angenähert.",
+            "note": "Die lachsfarbene Linie zeigt den früheren Kurs.",
+            "url": "https://de.maddraxikon.com/index.php?title=Gro%C3%9Fer_B%C3%A4rensee&oldid=125233",
+            "next": "lager",
+            "points": [
+                {
+                    "site": "see-alt",
+                    "x": 768,
+                    "y": 121,
+                    "width": 186,
+                    "direction": "Im Wasser nordöstlich des neuen Schätzpunkts auf dem Eis.",
+                    "marker": true,
+                    "labelX": 795,
+                    "labelY": 121,
+                    "next": "lager"
+                },
+                {
+                    "site": "sandbank",
+                    "x": 600,
+                    "y": 407,
+                    "width": 115,
+                    "direction": "Am Westende des Sees, zwischen Sandzunge und Eisrand.",
+                    "marker": true,
+                    "labelX": 458,
+                    "labelY": 407,
+                    "next": "sandbaenke"
+                },
+                {
+                    "site": "landung",
+                    "x": 619,
+                    "y": 454,
+                    "width": 155,
+                    "direction": "Auf dem Eis südöstlich der Sandbank und etwa 300 Meter westlich vom Einschlag des Drachen.",
+                    "marker": true,
+                    "labelX": 646,
+                    "labelY": 454,
+                    "next": "landung"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Bisheriger Punkt",
+                    "text": "Im Wasser nordöstlich des neuen Schätzpunkts auf dem Eis."
+                },
+                {
+                    "heading": "Sandbänke",
+                    "text": "Am Westende des Sees, zwischen Sandzunge und Eisrand."
+                },
+                {
+                    "heading": "Matts Landung",
+                    "text": "Auf dem Eis südöstlich der Sandbank und etwa 300 Meter westlich vom Einschlag des Drachen."
+                }
+            ],
+            "cycle": 3,
+            "mapImage": "weg-sandbank",
+            "zoom": 12,
+            "origin": [
+                164674,
+                271377
+            ],
+            "scale": 1,
+            "scaleWidth": 125,
+            "distance": "2 km"
+        },
+        "lager": {
+            "group": "Vergleich",
+            "name": "Uferlager",
+            "title": "Drei Stämme, ein Plan",
+            "category": "Prüfblatt",
+            "year": "2556",
+            "description": "Das mittlere Seeufer ist belegt. Der Plan bündelt die Stämme an einem geeigneten Uferabschnitt bei 65,65° N, 122,35° W. Die Rückfahrt folgt dem offenen Wasser. Ihr Verlauf ist geschätzt.",
+            "note": "Der Verlauf zwischen den belegten Stationen ist geschätzt.",
+            "url": "https://de.maddraxikon.com/index.php?title=Elyshee&oldid=123786",
+            "next": "luftschiff",
+            "points": [
+                {
+                    "site": "lager",
+                    "x": 764,
+                    "y": 203,
+                    "width": 246,
+                    "direction": "Am mittleren Ufer des Großen Bärensees, nordöstlich der Sandbänke.",
+                    "marker": true,
+                    "labelX": 791,
+                    "labelY": 203,
+                    "next": "uferlager"
+                },
+                {
+                    "site": "sandbank",
+                    "x": 431,
+                    "y": 633,
+                    "width": 115,
+                    "direction": "Am Westende des Sees, zwischen Sandzunge und Eisrand.",
+                    "marker": true,
+                    "labelX": 289,
+                    "labelY": 633,
+                    "next": "sandbaenke"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Lager der Eisherrscher",
+                    "text": "Am mittleren Ufer des Großen Bärensees, nordöstlich der Sandbänke."
+                },
+                {
+                    "heading": "Sandbänke",
+                    "text": "Am Westende des Sees, zwischen Sandzunge und Eisrand."
+                }
+            ],
+            "cycle": 3,
+            "mapImage": "weg-lager",
+            "zoom": 9,
+            "origin": [
+                20228,
+                33340
+            ],
+            "scale": 1,
+            "scaleWidth": 79,
+            "distance": "10 km"
+        },
+        "fluege": {
+            "group": "Vergleich",
+            "name": "Flüge",
+            "title": "Vom Yukon an den See",
+            "category": "Prüfblatt",
+            "year": "2556",
+            "description": "Bisher endeten beide Flüge am selben Punkt. Der Schätzung nach fällt Matt auf das Eis, die N08 findet ihn vor dem Lager. Der Abstand der Fluglinien verdeutlicht die getrennten Reisen.",
+            "note": "Die lachsfarbene Linie zeigt den früheren Kurs.",
+            "url": "https://de.maddraxikon.com/index.php?title=Der_Preis_des_%C3%9Cberlebens&oldid=123818",
+            "next": "luftschiff",
+            "points": [
+                {
+                    "site": "citysphere",
+                    "x": 224,
+                    "y": 604,
+                    "width": 155,
+                    "direction": "Im Yukon, südwestlich des Großen Bärensees.",
+                    "marker": true,
+                    "labelX": 251,
+                    "labelY": 604,
+                    "next": "start"
+                },
+                {
+                    "site": "landung",
+                    "x": 800,
+                    "y": 439,
+                    "width": 155,
+                    "direction": "Auf dem Eis südöstlich der Sandbank und etwa 300 Meter westlich vom Einschlag des Drachen.",
+                    "marker": true,
+                    "labelX": 827,
+                    "labelY": 439,
+                    "next": "landung"
+                },
+                {
+                    "site": "rettung",
+                    "x": 843,
+                    "y": 386,
+                    "width": 236,
+                    "direction": "Östlich des Lagers, zwischen dem Katamaran und dem Ufer.",
+                    "marker": true,
+                    "labelX": 580,
+                    "labelY": 386,
+                    "next": "rettung"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Citysphere 01",
+                    "text": "Im Yukon, südwestlich des Großen Bärensees."
+                },
+                {
+                    "heading": "Matts Landung",
+                    "text": "Auf dem Eis südöstlich der Sandbank und etwa 300 Meter westlich vom Einschlag des Drachen."
+                },
+                {
+                    "heading": "Rettung durch die N08",
+                    "text": "Östlich des Lagers, zwischen dem Katamaran und dem Ufer."
+                }
+            ],
+            "cycle": 3,
+            "worldOnly": true,
+            "mapImage": "weg-fluege",
+            "zoom": 6,
+            "origin": [
+                1783,
+                3808
+            ],
+            "scale": 1,
+            "scaleWidth": 74,
+            "distance": "75 km"
+        },
+        "luftschiff": {
+            "group": "Vergleich",
+            "name": "N08",
+            "title": "Fort Good Hope",
+            "category": "Prüfblatt",
+            "year": "2556",
+            "description": "Die frühere Gerade ging am Ort vorbei. Der neue Kurs berührt den Wiki-Punkt bei 66,256944° N, 128,630556° W. Die Jäger am Boden erklären den scheinbaren Widerspruch zu Aikos Beobachtung.",
+            "note": "Die lachsfarbene Linie zeigt den früheren Kurs.",
+            "url": "https://de.maddraxikon.com/index.php?title=Fort_Good_Hope&oldid=125234",
+            "next": "engstelle",
+            "points": [
+                {
+                    "site": "good-hope",
+                    "x": 576,
+                    "y": 364,
+                    "width": 165,
+                    "direction": "Im Schnee zwischen dem Bärensee im Südosten und Fort McPherson im Nordwesten.",
+                    "marker": true,
+                    "labelX": 603,
+                    "labelY": 364,
+                    "next": "fort-good-hope"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Fort Good Hope",
+                    "text": "Im Schnee zwischen dem Bärensee im Südosten und Fort McPherson im Nordwesten."
+                }
+            ],
+            "cycle": 3,
+            "mapImage": "weg-luftschiff",
+            "zoom": 9,
+            "origin": [
+                18127,
+                32637
+            ],
+            "scale": 1,
+            "scaleWidth": 81,
+            "distance": "10 km"
+        },
+        "engstelle": {
+            "group": "Vergleich",
+            "name": "Schlucht",
+            "title": "Absturzstelle",
+            "category": "Prüfblatt",
+            "year": "2556",
+            "description": "Die Schlucht liegt der Schätzung nach bei 67,356° N, 136,085° W. Das sind 21,3 km vom alten Punkt. Der Wiki-Punkt bezeichnet das Gebirge. Der genaue Flug bis zur Engstelle bleibt eine Annäherung.",
+            "note": "Die lachsfarbene Linie zeigt den früheren Kurs.",
+            "url": "https://de.maddraxikon.com/index.php?title=Richardson_Mountains&oldid=125235",
+            "next": "abstaende",
+            "points": [
+                {
+                    "site": "schlucht",
+                    "x": 259,
+                    "y": 509,
+                    "width": 176,
+                    "direction": "An der Engstelle der Schlucht, westlich von Dorf und Fort.",
+                    "marker": true,
+                    "labelX": 286,
+                    "labelY": 509,
+                    "next": "schlucht"
+                },
+                {
+                    "site": "schlucht-alt",
+                    "x": 612,
+                    "y": 425,
+                    "width": 186,
+                    "direction": "Rund 21 Kilometer östlich des neuen Schätzpunkts in der Schlucht.",
+                    "marker": true,
+                    "labelX": 639,
+                    "labelY": 425,
+                    "next": "gebirge"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Absturzschlucht",
+                    "text": "An der Engstelle der Schlucht, westlich von Dorf und Fort."
+                },
+                {
+                    "heading": "Bisheriger Punkt",
+                    "text": "Rund 21 Kilometer östlich des neuen Schätzpunkts in der Schlucht."
+                }
+            ],
+            "cycle": 3,
+            "mapImage": "weg-engstelle",
+            "zoom": 10,
+            "origin": [
+                31719,
+                63461
+            ],
+            "scale": 1,
+            "scaleWidth": 85,
+            "distance": "5 km"
+        },
+        "abstaende": {
+            "group": "Vergleich",
+            "name": "Dorf",
+            "title": "Abstände am Peel",
+            "category": "Prüfblatt",
+            "year": "2556",
+            "description": "Das Dorf liegt der Schätzung nach 4,25 km vom Fort entfernt, die Quellen 4,95 km. Lage und Flussquerung sind geschätzt. Uimags Empfangszelt heißt im Roman auch Häuptlingszelt. Der Plan zeigt es nur einmal.",
+            "note": "Der Verlauf zwischen den belegten Stationen ist geschätzt.",
+            "url": "https://de.maddraxikon.com/index.php?title=Uimag&oldid=124091",
+            "next": "fussweg",
+            "points": [
+                {
+                    "site": "dorf",
+                    "x": 351,
+                    "y": 444,
+                    "width": 165,
+                    "direction": "Am Westufer des Peel River, rund 4,25 Kilometer westsüdwestlich des Forts.",
+                    "marker": true,
+                    "labelX": 159,
+                    "labelY": 444,
+                    "next": "inuit"
+                },
+                {
+                    "site": "fort",
+                    "x": 633,
+                    "y": 373,
+                    "width": 165,
+                    "direction": "Am Ostufer des Peel River, östlich des Dorfes und südwestlich der heißen Quellen.",
+                    "marker": true,
+                    "labelX": 660,
+                    "labelY": 373,
+                    "next": "fort-mcpherson"
+                },
+                {
+                    "site": "quellen",
+                    "x": 803,
+                    "y": 81,
+                    "width": 155,
+                    "direction": "Im Sumpf knapp fünf Kilometer nordöstlich von Fort McPherson.",
+                    "marker": true,
+                    "labelX": 621,
+                    "labelY": 81,
+                    "next": "sumpf"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Dorf der Inuit",
+                    "text": "Am Westufer des Peel River, rund 4,25 Kilometer westsüdwestlich des Forts."
+                },
+                {
+                    "heading": "Fort McPherson",
+                    "text": "Am Ostufer des Peel River, östlich des Dorfes und südwestlich der heißen Quellen."
+                },
+                {
+                    "heading": "Heiße Quellen",
+                    "text": "Im Sumpf knapp fünf Kilometer nordöstlich von Fort McPherson."
+                }
+            ],
+            "cycle": 3,
+            "mapImage": "weg-abstaende",
+            "zoom": 12,
+            "origin": [
+                130779,
+                254919
+            ],
+            "scale": 1,
+            "scaleWidth": 136,
+            "distance": "2 km"
+        },
+        "fussweg": {
+            "group": "Vergleich",
+            "name": "Fußweg",
+            "title": "Zuerst ins Dorf",
+            "category": "Prüfblatt",
+            "year": "2556",
+            "description": "Die bisherige Strecke führte direkt ins Fort. Die längere Schätzung führt durch das Tal bis zum Dorf. Der Besuch bei der Eisfrau folgt erst am 4. August. Die Gehzeit ist nicht überliefert.",
+            "note": "Die lachsfarbene Linie zeigt den früheren Kurs.",
+            "url": "https://de.maddraxikon.com/index.php?title=Richardson_Mountains&oldid=125235",
+            "next": "zugang",
+            "points": [
+                {
+                    "site": "schlucht-alt",
+                    "x": 528,
+                    "y": 430,
+                    "width": 186,
+                    "direction": "Rund 21 Kilometer östlich des neuen Schätzpunkts in der Schlucht.",
+                    "marker": true,
+                    "labelX": 555,
+                    "labelY": 430,
+                    "next": "engstelle"
+                },
+                {
+                    "site": "schlucht",
+                    "x": 352,
+                    "y": 472,
+                    "width": 176,
+                    "direction": "An der Engstelle der Schlucht, westlich von Dorf und Fort.",
+                    "marker": true,
+                    "labelX": 149,
+                    "labelY": 472,
+                    "next": "schlucht"
+                },
+                {
+                    "site": "dorf",
+                    "x": 754,
+                    "y": 407,
+                    "width": 165,
+                    "direction": "Am Westufer des Peel River, rund 4,25 Kilometer westsüdwestlich des Forts.",
+                    "marker": true,
+                    "labelX": 781,
+                    "labelY": 407,
+                    "next": "inuit"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Bisheriger Punkt",
+                    "text": "Rund 21 Kilometer östlich des neuen Schätzpunkts in der Schlucht."
+                },
+                {
+                    "heading": "Absturzschlucht",
+                    "text": "An der Engstelle der Schlucht, westlich von Dorf und Fort."
+                },
+                {
+                    "heading": "Dorf der Inuit",
+                    "text": "Am Westufer des Peel River, rund 4,25 Kilometer westsüdwestlich des Forts."
+                }
+            ],
+            "cycle": 3,
+            "mapImage": "weg-fussweg",
+            "zoom": 9,
+            "origin": [
+                15637,
+                31513
+            ],
+            "scale": 1,
+            "scaleWidth": 85,
+            "distance": "10 km"
+        },
+        "yukon": {
+            "group": "Vergleich",
+            "name": "Yukon",
+            "title": "Anschluss an Yukon",
+            "category": "Prüfblatt",
+            "year": "2556",
+            "description": "Der Panzerkurs bleibt erhalten. Ab dem gewählten Übergang sind es 119,6 km bis zum Autofriedhof. Der Porcupine liegt hier vor allem westlich. Die Angabe „südlich“ passt nicht zum Flussverlauf.",
+            "note": "Der Verlauf zwischen den belegten Stationen ist geschätzt.",
+            "url": "https://de.maddraxikon.com/index.php?title=Richardson_Mountains&oldid=125235",
+            "next": "zugang",
+            "points": [
+                {
+                    "site": "uebergang",
+                    "x": 588,
+                    "y": 424,
+                    "width": 216,
+                    "direction": "Im Yukon, westlich der Absturzschlucht auf dem Weg zum Porcupine.",
+                    "marker": true,
+                    "labelX": 615,
+                    "labelY": 424,
+                    "next": "pass"
+                },
+                {
+                    "site": "friedhof",
+                    "x": 113,
+                    "y": 439,
+                    "width": 145,
+                    "direction": "Am Porcupine westlich des Gebirgsübergangs.",
+                    "marker": true,
+                    "labelX": 140,
+                    "labelY": 439,
+                    "next": "panzer"
+                },
+                {
+                    "site": "fort",
+                    "x": 1018,
+                    "y": 499,
+                    "width": 165,
+                    "direction": "Am Ostufer des Peel River, östlich des Dorfes und südwestlich der heißen Quellen.",
+                    "marker": true,
+                    "labelX": 826,
+                    "labelY": 499,
+                    "next": "fort-mcpherson"
+                }
+            ],
+            "more": [
+                {
+                    "heading": "Westlicher Übergang",
+                    "text": "Im Yukon, westlich der Absturzschlucht auf dem Weg zum Porcupine."
+                },
+                {
+                    "heading": "Autofriedhof",
+                    "text": "Am Porcupine westlich des Gebirgsübergangs."
+                },
+                {
+                    "heading": "Fort McPherson",
+                    "text": "Am Ostufer des Peel River, östlich des Dorfes und südwestlich der heißen Quellen."
+                }
+            ],
+            "cycle": 3,
+            "worldOnly": true,
+            "mapImage": "weg-yukon",
+            "zoom": 8,
+            "origin": [
+                7195,
+                15457
+            ],
+            "scale": 1,
+            "scaleWidth": 86,
+            "distance": "20 km"
+        }
+    },
+    "sites": {
+        "good-hope": {
+            "name": "Fort Good Hope",
+            "title": "Fort Good Hope",
+            "kind": "ruin",
+            "category": "Ruinenort",
+            "description": "Verstreute Gebäude heben sich dunkel vom Schnee ab. Aus der Luft konnte Aiko keine Bewohner erkennen. In den Ruinen hatten sich jedoch zwei Jäger vor der N08 versteckt.",
+            "note": "Im Schnee zwischen dem Bärensee im Südosten und Fort McPherson im Nordwesten.",
+            "url": "https://de.maddraxikon.com/index.php?title=Fort_Good_Hope&oldid=125234",
+            "year": "2556"
+        },
+        "fort": {
+            "name": "Fort McPherson",
+            "title": "Fort McPherson",
+            "kind": "ruin",
+            "category": "Ruinenort",
+            "description": "Das Eis zerdrückte die meisten Häuser. Einige Stein- und Betonbauten überstanden die Jahrhunderte. Im größten Gebäude, der Zweigstelle der NWTPC, fanden die Reisenden 2518 die Eisfrau.",
+            "note": "Am Ostufer des Peel River, östlich des Dorfes und südwestlich der heißen Quellen.",
+            "url": "https://de.maddraxikon.com/index.php?title=Fort_McPherson&oldid=125231",
+            "year": "2556"
+        },
+        "schlucht": {
+            "name": "Absturzschlucht",
+            "title": "Die letzte Engstelle",
+            "kind": "park",
+            "category": "Schlucht",
+            "description": "Vor dem Ausgang trieb ein Sturm die N08 zurück. Die Hülle riss zwischen den Felswänden. Aiko legte ein Stahlseil um einen Vorsprung und bremste so den Fall der Gondel.",
+            "note": "An der Engstelle der Schlucht, westlich von Dorf und Fort.",
+            "url": "https://de.maddraxikon.com/index.php?title=Richardson_Mountains&oldid=125235",
+            "year": "2556"
+        },
+        "dorf": {
+            "name": "Dorf der Inuit",
+            "title": "Dorf der Inuit",
+            "kind": "town",
+            "category": "Dorf",
+            "description": "Die Überlebenden der N08 kamen zuerst hierher. Einige Kilometer entfernt lag Teet’lit Zhen, das verbotene Dorf. Die Bewohner verehrten dort die Ruhestatt der Eisfrau.",
+            "note": "Am Westufer des Peel River, rund 4,25 Kilometer westsüdwestlich des Forts.",
+            "url": "https://de.maddraxikon.com/index.php?title=Fort_McPherson&oldid=125231",
+            "year": "2556"
+        },
+        "quellen": {
+            "name": "Heiße Quellen",
+            "title": "Heiße Quellen",
+            "kind": "park",
+            "category": "Quellgebiet",
+            "description": "Nebel steigt aus dem sumpfigen Gelände nahe Fort McPherson auf. Vom Luftschiff aus erinnerte der Anblick Matt an das warme Uferwasser des Großen Bärensees.",
+            "note": "Im Sumpf knapp fünf Kilometer nordöstlich von Fort McPherson.",
+            "url": "https://de.maddraxikon.com/index.php?title=Fort_McPherson&oldid=125231",
+            "year": "2556"
+        },
+        "tal": {
+            "name": "Taleingang",
+            "title": "Richardson Mountains",
+            "kind": "park",
+            "category": "Gebirge",
+            "description": "Auf Matts Karte sind die Berge bis zu 1.200 Meter hoch. Als die N08 Helium verliert, reicht die Flughöhe nicht mehr für den Kamm. Matt steuert in eine Schlucht.",
+            "note": "Zwischen dem Peel River im Osten und der Absturzstelle im Westen.",
+            "url": "https://de.maddraxikon.com/index.php?title=Richardson_Mountains&oldid=125235",
+            "year": "2556"
+        },
+        "sandbank": {
+            "name": "Sandbänke",
+            "title": "Bei den Sandbänken",
+            "kind": "park",
+            "category": "Westen",
+            "description": "Auf der Sandbank lagen die getöteten Waale Gilesh und Hanulesh. Im Rachen von Gilesh fand Matt Schutz. Hier teilte er sein Feuer mit den Ayritzen.",
+            "note": "Am Westende des Sees, zwischen Sandzunge und Eisrand.",
+            "url": "https://de.maddraxikon.com/index.php?title=Gilesh&oldid=123817",
+            "year": "2556"
+        },
+        "lager": {
+            "name": "Lager der Eisherrscher",
+            "title": "Lager der Eisherrscher",
+            "kind": "town",
+            "category": "Siedlungsplatz",
+            "description": "Am mittleren Ufer lebten 2518 rund vierhundert Angehörige dreier Stämme. Ihre Zelte bestanden aus Fellen oder Waalhaut über gebogenen Knochen. Elyshee führte einen der Stämme.",
+            "note": "Am mittleren Ufer des Großen Bärensees, nordöstlich der Sandbänke.",
+            "url": "https://de.maddraxikon.com/index.php?title=Gro%C3%9Fer_B%C3%A4rensee&oldid=125233",
+            "year": "2556"
+        },
+        "sandzunge": {
+            "name": "Sandzunge",
+            "title": "Sandzunge",
+            "kind": "park",
+            "category": "Ufer",
+            "description": "Das flache Ufer läuft in einen schmalen Sandhaken aus. Weiter draußen liegen die Bänke, auf denen Matt Zuflucht vor der Kälte fand.",
+            "note": "Westnordwestlich der Sandbänke ragt eine Landzunge in den See.",
+            "url": "https://de.maddraxikon.com/index.php?title=Gro%C3%9Fer_B%C3%A4rensee&oldid=125233",
+            "year": "2556"
+        },
+        "zeltlager": {
+            "name": "Zeltlager",
+            "title": "Zelte am Bärensee",
+            "kind": "other",
+            "category": "Zeltlager am Großen Bärensee",
+            "description": "Im Sommer 2518 lebten die Eisherrscher mit den Seeherrschern in enger Gemeinschaft. Da Bauholz fehlte, spannten sie Waalhaut oder Fell über gebogene Waalknochen.",
+            "note": "Auf der Düne links vom Ufer, unterhalb des Rats.",
+            "url": "https://de.maddraxikon.com/index.php?title=Gro%C3%9Fer_B%C3%A4rensee&oldid=125233",
+            "year": "2518"
+        },
+        "saengerinnen": {
+            "name": "Sängerinnen",
+            "title": "Auf der höchsten Düne",
+            "kind": "other",
+            "category": "Zeltlager am Großen Bärensee",
+            "description": "Elyshee zog sich mit vier älteren Sängerinnen in ein Zelt aus Reenafellen zurück. Dort warteten sie betend bei geschmolzenem Schnee auf die Rückkehr der Jäger.",
+            "note": "Im oberen Bereich der Düne, über dem Rat.",
+            "url": "https://de.maddraxikon.com/index.php?title=Elyshee&oldid=123786",
+            "year": "2518"
+        },
+        "rat": {
+            "name": "Rat",
+            "title": "Der Rat der Stämme",
+            "kind": "other",
+            "category": "Zeltlager am Großen Bärensee",
+            "description": "Die Jäger hielten Matt für einen Verbündeten der Ayritzen. Nur Cyleste sprach sich im Rat für ihn aus. Gegen ihre Stimme beschlossen die anderen, ihn Potterosh zu überlassen.",
+            "note": "Zwischen dem Zelt der Sängerinnen und dem übrigen Lager.",
+            "url": "https://de.maddraxikon.com/index.php?title=Cyleste&oldid=123784",
+            "year": "2518"
+        },
+        "quelle": {
+            "name": "Quellen",
+            "title": "Warmes Uferwasser",
+            "kind": "other",
+            "category": "Zeltlager am Großen Bärensee",
+            "description": "Über dem warmen Wasser lag Nebel. Die heißen Quellen hielten einen breiten Streifen am Ufer offen, während sich über dem übrigen See eine Eisdecke spannte.",
+            "note": "Am Ufer rechts vom Rat.",
+            "url": "https://de.maddraxikon.com/index.php?title=Gro%C3%9Fer_B%C3%A4rensee&oldid=125233",
+            "year": "2518"
+        },
+        "roehren": {
+            "name": "Röhren",
+            "title": "Röhren aus Knochen",
+            "kind": "other",
+            "category": "Zeltlager am Großen Bärensee",
+            "description": "Die Eisherrscher bespannten Brustkörbe von Delfis mit gegerbter Waalhaut. Durch diese Röhren leiteten sie heißes Quellwasser in den See.",
+            "note": "Vom Ufer nach rechts ins Wasser, unterhalb der Quellen.",
+            "url": "https://de.maddraxikon.com/index.php?title=Gro%C3%9Fer_B%C3%A4rensee&oldid=125233",
+            "year": "2518"
+        },
+        "katamaran": {
+            "name": "Katamaran",
+            "title": "Die Katamarane",
+            "kind": "other",
+            "category": "Zeltlager am Großen Bärensee",
+            "description": "Waale zogen die Katamarane an Tauen. Im Nebel griffen die Jäger die Ayritzen vom Eis und vom Wasser aus an. Ikoreis landete mit fünf Booten auf der Sandbank.",
+            "note": "Im Wasser rechts der Quellen.",
+            "url": "https://de.maddraxikon.com/index.php?title=Ikoreis&oldid=123801",
+            "year": "2518"
+        },
+        "seeherrscher": {
+            "name": "Seeherrscher",
+            "title": "Gesang der Waale",
+            "kind": "other",
+            "category": "Zeltlager am Großen Bärensee",
+            "description": "Sängerinnen wie Cyleste vermittelten zwischen den Eisherrschern und den Waalen. Vor dem Winter und nach der Schneeschmelze versammelten sich die beiden Gemeinschaften.",
+            "note": "Unterhalb des Katamarans, östlich der Röhren.",
+            "url": "https://de.maddraxikon.com/index.php?title=Cyleste&oldid=123784",
+            "year": "2518"
+        },
+        "platz": {
+            "name": "Dorfplatz",
+            "title": "Der Dorfplatz",
+            "kind": "other",
+            "category": "Dorf der Inuit",
+            "description": "Ein gutes Dutzend große Kuppelzelte gruppierte sich um den Platz. 2518 lebten hier etwa dreißig Menschen. Häuptling Tanuuq und der Schamane Uimag stritten über die Zukunft des Dorfes.",
+            "note": "Mitten zwischen den Kuppelzelten.",
+            "url": "https://de.maddraxikon.com/index.php?title=Fort_McPherson&oldid=125231",
+            "year": "2518"
+        },
+        "zelte": {
+            "name": "Kuppelzelte",
+            "title": "Bei den Familien",
+            "kind": "other",
+            "category": "Dorf der Inuit",
+            "description": "Die Bewohner sprachen Gwich’in. Zwei Jäger hatten die N08 über Fort Good Hope gesehen und waren ihr mit Lupaschlitten bis in die Richtung der Berge gefolgt.",
+            "note": "Am oberen Rand des Dorfplatzes.",
+            "url": "https://de.maddraxikon.com/index.php?title=Nordwest-Territorium&oldid=125230",
+            "year": "2518"
+        },
+        "uimag": {
+            "name": "Uimags Zelt",
+            "title": "Uimags Zelt",
+            "kind": "other",
+            "category": "Dorf der Inuit",
+            "description": "Zündkerzen, Besteck, Münzen, Glas und Porzellan schmückten das Zelt, in dem Uimag die Reisenden empfing. Hier bewahrte er die Fernbedienung der Kryokammer auf.",
+            "note": "Links vom Dorfplatz, gegenüber dem Qasgig.",
+            "url": "https://de.maddraxikon.com/index.php?title=Uimag&oldid=124091",
+            "year": "2518"
+        },
+        "qasgig": {
+            "name": "Qasgig",
+            "title": "Das Qasgig",
+            "kind": "other",
+            "category": "Dorf der Inuit",
+            "description": "Etwas abseits stand der einzige Holzbau des Dorfes. Auf Uimags Anweisung brachte der junge Quill Matt, Aruula und Aiko in das Qasgig, das Männerhaus der Inuit.",
+            "note": "Rechts oberhalb des Dorfplatzes, etwas abseits der Zelte.",
+            "url": "https://de.maddraxikon.com/index.php?title=Quill&oldid=124093",
+            "year": "2518"
+        },
+        "aufbruch": {
+            "name": "Aufbruch",
+            "title": "Zum verbotenen Dorf",
+            "kind": "other",
+            "category": "Dorf der Inuit",
+            "description": "Tanuuq wollte in die Ruinen ziehen und die Hinterlassenschaften der Alten nutzen. Uimag fürchtete den Zorn der Götter. Am 4. August begleitete er die Reisenden dennoch zum Fort.",
+            "note": "Am unteren rechten Rand des Dorfplatzes in Richtung des Forts.",
+            "url": "https://de.maddraxikon.com/index.php?title=Tanuuq&oldid=124092",
+            "year": "2518"
+        },
+        "vorplatz": {
+            "name": "Vorplatz",
+            "title": "Vor der NWTPC",
+            "kind": "other",
+            "category": "Zweigstelle der NWTPC",
+            "description": "Laternenpfähle standen vor dem größten erhaltenen Gebäude von Fort McPherson. An einer Wand waren noch die verblichenen Buchstaben des früheren Energieversorgers zu erkennen.",
+            "note": "Links vor dem Haupteingang, auf Höhe der Halle.",
+            "url": "https://de.maddraxikon.com/index.php?title=NWTPC&oldid=125232",
+            "year": "2518"
+        },
+        "halle": {
+            "name": "Empfang",
+            "title": "Die Eingangshalle",
+            "kind": "other",
+            "category": "Zweigstelle der NWTPC",
+            "description": "Die Halle reichte über beide Stockwerke. Hinter dem Empfangstresen lag das Besucherzimmer. Durch den Staub zog sich ein oft begangener Pfad hinab in den Keller.",
+            "note": "In der Mitte zwischen dem Vorplatz und den Quartieren.",
+            "url": "https://de.maddraxikon.com/index.php?title=NWTPC&oldid=125232",
+            "year": "2518"
+        },
+        "quartiere": {
+            "name": "Quartiere",
+            "title": "Die Quartiere",
+            "kind": "other",
+            "category": "Zweigstelle der NWTPC",
+            "description": "Dem Besucherzimmer gegenüber führte eine Flügeltür zu den Quartieren der Belegschaft. Jack Nooga hatte die Niederlassung vor dem Einschlag geleitet.",
+            "note": "Rechts gegenüber dem Besucherzimmer, unterhalb der Büros.",
+            "url": "https://de.maddraxikon.com/index.php?title=NWTPC&oldid=125232",
+            "year": "2518"
+        },
+        "dach": {
+            "name": "Dach",
+            "title": "Das Flachdach",
+            "kind": "other",
+            "category": "Zweigstelle der NWTPC",
+            "description": "Von der Halle aus führte eine Stahltreppe auf das Dach. Im Kampf um die Zweigstelle drangen Ostmänner von oben und durch eine aufgerammte Tür ein.",
+            "note": "Über der Halle, über die Stahltreppe erreichbar.",
+            "url": "https://de.maddraxikon.com/index.php?title=NWTPC&oldid=125232",
+            "year": "2518"
+        },
+        "bueros": {
+            "name": "Büros",
+            "title": "Fensterlose Büros",
+            "kind": "other",
+            "category": "Zweigstelle der NWTPC",
+            "description": "Hinter der Halle begann eine Folge fensterloser Büros. An der Treppe dahinter gelangten die Gefährten tiefer in das Gebäude.",
+            "note": "Rechts oberhalb der Halle, vor der Treppe zum Keller.",
+            "url": "https://de.maddraxikon.com/index.php?title=NWTPC&oldid=125232",
+            "year": "2518"
+        },
+        "treppe": {
+            "name": "Kellertreppe",
+            "title": "Abstieg zum Strom",
+            "kind": "other",
+            "category": "Zweigstelle der NWTPC",
+            "description": "Die hintere Treppe führte in den Umspannraum. Den Zugang zum Dach erreichte man dagegen über die Stahltreppe direkt in der Eingangshalle.",
+            "note": "Rechts hinter den Büros. Die Treppe führt hinunter zum Umspannraum.",
+            "url": "https://de.maddraxikon.com/index.php?title=NWTPC&oldid=125232",
+            "year": "2518"
+        },
+        "umspannraum": {
+            "name": "Umspannraum",
+            "title": "Die Transformatoren",
+            "kind": "other",
+            "category": "Zweigstelle der NWTPC",
+            "description": "Der Umspannraum maß 30 mal 50 Meter. Auch fünfhundert Jahre nach der Katastrophe stand mindestens ein Transformator unter Strom.",
+            "note": "Links im Untergeschoss, unter der Halle.",
+            "url": "https://de.maddraxikon.com/index.php?title=NWTPC&oldid=125232",
+            "year": "2518"
+        },
+        "laufstege": {
+            "name": "Laufstege",
+            "title": "Über den Maschinen",
+            "kind": "other",
+            "category": "Zweigstelle der NWTPC",
+            "description": "Verrostete Laufstege hingen unter der Decke. Matt setzte sie im Kampf gegen die Ostmänner unter Strom, um die Verfolger aufzuhalten.",
+            "note": "Unter der Kellerdecke über den Transformatoren.",
+            "url": "https://de.maddraxikon.com/index.php?title=NWTPC&oldid=125232",
+            "year": "2518"
+        },
+        "schleuse": {
+            "name": "Druckschleuse",
+            "title": "Hinter der Schleuse",
+            "kind": "other",
+            "category": "Zweigstelle der NWTPC",
+            "description": "Die Druckschleuse trennte das fünf mal fünf Meter große Labor vom übrigen Keller. Selbst 2518 flackerten dort noch einige Lampen.",
+            "note": "Am rechten Ende des Kellers vor dem Labor.",
+            "url": "https://de.maddraxikon.com/index.php?title=NWTPC&oldid=125232",
+            "year": "2518"
+        },
+        "kryo": {
+            "name": "Kryo 3",
+            "title": "Kryo 3",
+            "kind": "other",
+            "category": "Zweigstelle der NWTPC",
+            "description": "Ein Trilithium-Kristall hielt die Kammer in Betrieb. Aiko leitete das Aufwecken von Amber Floyd ein. Die Eisfrau trat lebend vor die Inuit und starb wenige Stunden später im Labor.",
+            "note": "Im Labor ganz rechts hinter der Druckschleuse.",
+            "url": "https://de.maddraxikon.com/index.php?title=NWTPC&oldid=125232",
+            "year": "2518"
+        },
+        "landung": {
+            "name": "Matts Landung",
+            "title": "Zwei Aufschläge",
+            "kind": "other",
+            "category": "MX 66",
+            "description": "Matt fiel zuerst auf das Eis. Rund 300 Meter weiter stürzte der Lavadrache ab und schmolz sich durch die Decke. Die kleineren Schollen ermöglichten Matt den Weg zur Sandbank.",
+            "note": "Auf dem Eis südöstlich der Sandbank und etwa 300 Meter westlich vom Einschlag des Drachen.",
+            "url": "https://de.maddraxikon.com/index.php?title=Gro%C3%9Fer_B%C3%A4rensee&oldid=125233",
+            "year": "2518",
+            "cycle": 3
+        },
+        "rettung": {
+            "name": "Rettung durch die N08",
+            "title": "Rettung aus dem Wasser",
+            "kind": "port",
+            "category": "MX 66",
+            "description": "Potterosh hob das Boot aus dem Wasser. Matt verkeilte einen Speer im Maul des Waals und sprang frei. Aruula und Aiko töteten Potterosh und zogen Matt an Bord der N08.",
+            "note": "Östlich des Lagers, zwischen dem Katamaran und dem Ufer.",
+            "url": "https://de.maddraxikon.com/index.php?title=Potterosh&oldid=123716",
+            "year": "2518",
+            "cycle": 3
+        },
+        "boot": {
+            "name": "Kleines Boot",
+            "title": "Von Bord des Katamarans",
+            "kind": "port",
+            "category": "MX 66",
+            "description": "Die Jäger setzten Matt in ein kleines Boot. Cyleste hatte seine Fesseln gelöst. Mit dem Speerschaft überwältigte Matt Nyoto und zwang ihn, zum Ufer zu paddeln.",
+            "note": "Östlich des warmen Uferstreifens vor dem Lager.",
+            "url": "https://de.maddraxikon.com/index.php?title=Nyoto&oldid=123800",
+            "year": "2518",
+            "cycle": 3
+        },
+        "ballast": {
+            "name": "Ballastabwurf",
+            "title": "Über dem Peel",
+            "kind": "other",
+            "category": "MX 67",
+            "description": "Durch einen Riss entwich Helium. Die Reisenden warfen Sessel, Werkzeug und die Minibar ab. Die Sessel wiesen den Running Men später die Richtung zum Gebirge.",
+            "note": "Über dem Peel River westlich des Forts.",
+            "url": "https://de.maddraxikon.com/index.php?title=Richardson_Mountains&oldid=125235",
+            "year": "2518",
+            "cycle": 3
+        },
+        "uebergang": {
+            "name": "Westlicher Übergang",
+            "title": "Zum Porcupine",
+            "kind": "other",
+            "category": "MX 68",
+            "description": "Vom gewählten westlichen Übergang sind es auf dem bestehenden Panzerkurs rund 120 Kilometer bis zum Autofriedhof. Der genaue Pass ist in der Geschichte nicht benannt.",
+            "note": "Im Yukon, westlich der Absturzschlucht auf dem Weg zum Porcupine.",
+            "url": "https://de.maddraxikon.com/index.php?title=Old_Crow&oldid=125214",
+            "year": "2518",
+            "cycle": 3,
+            "worldOnly": true
+        },
+        "see-alt": {
+            "name": "Bisheriger Punkt",
+            "title": "Landung auf dem Eis",
+            "kind": "old",
+            "category": "Prüfblatt",
+            "description": "Der alte Punkt bei 65,2° N und 123,2° W liegt im Uferwasser. Matts Landung liegt 5,8 km davon entfernt auf dem Eis. Der Drache fällt rund 300 Meter weiter. Sandbänke und Sandzunge sind angenähert.",
+            "note": "Im Wasser nordöstlich des neuen Schätzpunkts auf dem Eis.",
+            "url": "https://de.maddraxikon.com/index.php?title=Gro%C3%9Fer_B%C3%A4rensee&oldid=125233",
+            "year": "2556",
+            "cycle": 3
+        },
+        "citysphere": {
+            "name": "Citysphere 01",
+            "title": "Vom Yukon an den See",
+            "kind": "old",
+            "category": "Prüfblatt",
+            "description": "Bisher endeten beide Flüge am selben Punkt. Der Schätzung nach fällt Matt auf das Eis, die N08 findet ihn vor dem Lager. Der Abstand der Fluglinien verdeutlicht die getrennten Reisen.",
+            "note": "Im Yukon, südwestlich des Großen Bärensees.",
+            "url": "https://de.maddraxikon.com/index.php?title=Der_Preis_des_%C3%9Cberlebens&oldid=123818",
+            "year": "2556",
+            "cycle": 3,
+            "worldOnly": true
+        },
+        "schlucht-alt": {
+            "name": "Bisheriger Punkt",
+            "title": "Absturzstelle",
+            "kind": "old",
+            "category": "Prüfblatt",
+            "description": "Die Schlucht liegt der Schätzung nach bei 67,356° N, 136,085° W. Das sind 21,3 km vom alten Punkt. Der Wiki-Punkt bezeichnet das Gebirge. Der genaue Flug bis zur Engstelle bleibt eine Annäherung.",
+            "note": "Rund 21 Kilometer östlich des neuen Schätzpunkts in der Schlucht.",
+            "url": "https://de.maddraxikon.com/index.php?title=Richardson_Mountains&oldid=125235",
+            "year": "2556",
+            "cycle": 3
+        },
+        "friedhof": {
+            "name": "Autofriedhof",
+            "title": "Anschluss an Yukon",
+            "kind": "old",
+            "category": "Prüfblatt",
+            "description": "Der Panzerkurs bleibt erhalten. Ab dem gewählten Übergang sind es 119,6 km bis zum Autofriedhof. Der Porcupine liegt hier vor allem westlich. Die Angabe „südlich“ passt nicht zum Flussverlauf.",
+            "note": "Am Porcupine westlich des Gebirgsübergangs.",
+            "url": "https://de.maddraxikon.com/index.php?title=Richardson_Mountains&oldid=125235",
+            "year": "2556",
+            "cycle": 3,
+            "worldOnly": true
+        }
+    }
+}

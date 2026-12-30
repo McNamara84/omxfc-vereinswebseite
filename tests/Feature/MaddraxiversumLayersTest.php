@@ -6,6 +6,7 @@ namespace Tests\Feature;
 
 use App\Support\MaddraxiversumFog;
 use App\Support\MaddraxiversumPlaces;
+use Illuminate\Support\Facades\File;
 use Tests\Support\MaddraxiversumPlacesCache;
 use Tests\TestCase;
 
@@ -35,8 +36,10 @@ test('personal map layers do not leak through identical URLs or the admin world 
         expect(imagecolorat(imagecreatefromstring($tile->streamedContent()), 212, 250) !== 0)->toBe($visible);
     }
     $world = $this->actingAs($admin)->get('/maddraxiversum')->assertViewHas('canRevealWorld', true);
-    expect($world->viewData('places'))->toHaveCount(459)
-        ->and(array_filter($world->viewData('places'), fn ($place) => $place['visibleWithFog']))->toHaveCount(59);
+    $places = $world->viewData('places');
+    $catalog = File::json(resource_path('maps/maddraxiversum/places.json'));
+    expect(array_column($places, 'name'))->toEqualCanonicalizing(array_column($catalog, 'name'))
+        ->and(array_filter($places, fn ($place) => $place['visibleWithFog']))->toHaveCount(59);
     $this->getJson(route('maddraxiversum.labels', 'welt'))->assertOk()->assertSee('Doggarland');
     $this->actingAs($start)->getJson(route('maddraxiversum.labels', 'welt'))->assertForbidden();
 });

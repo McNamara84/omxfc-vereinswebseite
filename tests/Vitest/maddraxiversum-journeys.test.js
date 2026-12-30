@@ -300,8 +300,8 @@ it('keeps the separate walks at Fort Yukon and the shared crossing in the select
     expect(travels([3], 'aruula')).toEqual(['Nach Fort Yukon', 'Hinter dem Hügel', ...common]);
 });
 
-it('separates the two flights to the bear lake only in the combined figure view', async () => {
-    const legs = world.legs.filter(leg => leg.book === 66);
+it('keeps the distinct flights to the bear lake in the combined and individual views', async () => {
+    const legs = world.legs.filter(leg => leg.book === 66 && leg.mode === 'air');
     http.get.mockResolvedValue({ data: { ...world, legs } });
     localStorage.setItem('omxfc.maddraxiversum.journeys', '{"cycles":[3]}');
     const fog = mount();
@@ -309,12 +309,12 @@ it('separates the two flights to the bear lake only in the combined figure view'
     await tick();
     const hits = () => [...document.querySelectorAll('.journey-hit')].map(n => n.getAttribute('d'));
     expect(hits()).toHaveLength(2);
-    expect(hits()[0]).not.toEqual(hits()[1]);
+    const [matt, aruula] = hits();
+    expect(matt).not.toEqual(aruula);
     find('[value="matt"]').click();
-    expect(hits()).toHaveLength(1);
-    const matt = hits()[0];
-    find('[value="aruula"]').click();
     expect(hits()).toEqual([matt]);
+    find('[value="aruula"]').click();
+    expect(hits()).toEqual([aruula]);
 });
 
 it('moves estimates clear of crossing paths without checking distant river segments', () => {

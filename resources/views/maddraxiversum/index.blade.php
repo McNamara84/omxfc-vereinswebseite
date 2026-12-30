@@ -169,6 +169,9 @@
             @if ($tschukotka)
                 @include('maddraxiversum.city-plan', ['plan' => $tschukotka, 'atlas' => 'tschukotka', 'name' => 'Tschukotka', 'title' => 'Schauplätze in Tschukotka'])
             @endif
+            @if ($nordwestTerritorien)
+                @include('maddraxiversum.city-plan', ['plan' => $nordwestTerritorien, 'atlas' => 'nordwest-territorien', 'name' => 'Nordwest-Territorien', 'title' => 'Schauplätze in den Nordwest-Territorien'])
+            @endif
             @include('maddraxiversum.feedback')
             @if ($offers || $cycleOffers || $searchOffer)
                 @include('maddraxiversum.countries')

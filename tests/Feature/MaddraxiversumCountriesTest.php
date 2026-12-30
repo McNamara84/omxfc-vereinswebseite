@@ -25,7 +25,7 @@ const MADDRAXIVERSUM_COUNTRY_PRICES = [
     ['floydaa', 30], ['virginia', 30], ['tennessee', 20], ['north-carolina', 15],
     ['south-carolina', 10], ['georgia', 10], ['texx', 10], ['arkansas', 10],
     ['new-mexico', 30], ['oklahoma', 30], ['arizona', 20], ['nevada', 20],
-    ['calfoonien', 50], ['oregon', 20], ['washington', 20], ['britisch-kolumbien', 20], ['yukon', 20], ['alaska', 20], ['tschukotka', 20],
+    ['calfoonien', 50], ['oregon', 20], ['washington', 20], ['britisch-kolumbien', 20], ['yukon', 20], ['alaska', 20], ['tschukotka', 20], ['nordwest-territorien', 20],
 ];
 
 pest()->extend(TestCase::class)->use(MaddraxiversumControllerTestFixtures::class);
@@ -262,6 +262,7 @@ test('a migration and seeding preserve old purchases, country prices and manual 
     ['yukon', '2026_12_31_140000_add_maddraxiversum_yukon.php'],
     ['alaska', '2026_12_31_150000_add_maddraxiversum_alaska.php'],
     ['tschukotka', '2026_12_31_160000_add_maddraxiversum_tschukotka.php'],
+    ['nordwest-territorien', '2026_12_31_170000_add_maddraxiversum_nordwest_territorien.php'],
 ]);
 
 test('each country can be purchased first from the map at its own price', function (string $country, int $price): void {

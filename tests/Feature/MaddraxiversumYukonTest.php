@@ -155,7 +155,7 @@ test('MX 65 follows the Stewart to Mayo and MX 68 separates the raft from its pu
     foreach (range(1, 4) as $index) {
         expect(array_last($stages[$index - 1]['path']))->toBe($stages[$index]['path'][0]);
     }
-    foreach ($legs->where('book', 66) as $flight) {
+    foreach ($legs->where('book', 66)->where('mode', 'air') as $flight) {
         expect($flight['path'][0])->toBe($books[65]);
     }
     $route = $legs->where('book', 68);
