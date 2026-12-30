@@ -37,6 +37,20 @@ class MeetingScheduleService
         };
     }
 
+    /** @return list<CarbonImmutable> */
+    public function occurrencesBetween(Meeting $meeting, CarbonImmutable $from, CarbonImmutable $until): array
+    {
+        $occurrences = [];
+        $occurrence = $this->nextOccurrence($meeting, $from);
+
+        while ($occurrence && $occurrence <= $until) {
+            $occurrences[] = $occurrence;
+            $occurrence = $this->nextOccurrence($meeting, $occurrence->addMinute());
+        }
+
+        return $occurrences;
+    }
+
     private function nextMonthlyNthWeekday(Meeting $meeting, CarbonImmutable $reference): ?CarbonImmutable
     {
         if (! $meeting->weekday || ! $meeting->week_of_month) {

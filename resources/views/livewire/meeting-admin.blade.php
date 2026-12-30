@@ -2,7 +2,7 @@
     <x-ui.page-header
         eyebrow="Adminbereich"
         title="Treffen verwalten"
-        description="Pflege hier Zoom-Links, Rhythmus und Sichtbarkeit aller Vereins-Meetings. Die öffentliche Seite /treffen liest diese Daten direkt aus."
+        description="Pflege hier Zoom-Links, Rhythmus und Sichtbarkeit aller Vereins-Meetings. Die Mitgliederseite /treffen liest diese Daten direkt aus. Titel und Zeiten aktiver Treffen erscheinen auch öffentlich unter /termine."
     >
         <x-slot:actions>
             <div class="flex flex-wrap gap-2">
