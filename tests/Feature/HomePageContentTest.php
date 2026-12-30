@@ -23,7 +23,7 @@ test('home page displays all sections and projects', function (): void {
         ->assertSee('<title>Startseite – Offizieller MADDRAX Fanclub e. V.</title>', false)
         ->assertSee('0 Community-Rezensionen zu MADDRAX-Romanen')
         ->assertSeeTextInOrder([
-            'Willkommen im Jahr 2557', 'Ab 12 € pro Jahr', 'Deine Vorteile als Mitglied',
+            'Willkommen im Jahr 2556', 'Ab 12 € pro Jahr', 'Deine Vorteile als Mitglied',
             'alle zwei Wochen', 'Autoren kennenlernen', 'Fantreffen besuchen', 'Cover bewerten',
             'Interaktive Weltkarte', 'Kompendium', '800 Veröffentlichungen', 'Statistiken', 'Cover-Bildersuche',
             'Unsere Fanprojekte', 'Maddraxikon', 'EARDRAX', 'MAPDRAX',
