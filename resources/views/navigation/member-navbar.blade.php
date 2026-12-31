@@ -24,7 +24,7 @@
                 data-testid="member-navigation-brand-link"
             >
                 <img src="{{ asset('images/einschlag/omxfc-logo.png') }}" width="46" height="46" alt="OMXFC Mitgliederbereich">
-                <img src="{{ asset('images/einschlag/LogoMX14.png') }}" width="120" height="46" class="hidden lg:block" alt="Maddrax">
+                <img src="{{ asset('images/einschlag/logo-mx14.webp') }}" width="120" height="46" class="hidden lg:block" alt="Maddrax">
             </a>
         </div>
 

@@ -20,7 +20,7 @@
     <nav aria-label="Hauptnavigation" class="mx-navbar" x-trap.inert.noscroll.noautofocus="mobileOpen">
         <a href="{{ $publicHome }}" wire:navigate class="mx-brand" aria-label="Öffentliche Startseite" data-testid="navigation-brand-link">
             <img src="{{ asset('images/einschlag/omxfc-logo.png') }}" width="66" height="61" alt="OMXFC">
-            <img src="{{ asset('images/einschlag/LogoMX14.png') }}" width="145" height="57" alt="MADDRAX">
+            <img src="{{ asset('images/einschlag/logo-mx14.webp') }}" width="145" height="57" alt="MADDRAX">
         </a>
         <div class="mx-navlinks" data-testid="nav-sections">
             @foreach($links as $href => $label)
