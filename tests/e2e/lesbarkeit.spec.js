@@ -1,5 +1,6 @@
 import AxeBuilder from '@axe-core/playwright';
 import { login } from './utils/login.js';
+import { expectReadableText } from './utils/readability.js';
 import { test, expect } from './test-support.js';
 
 const wcagTags = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'];
@@ -19,18 +20,6 @@ const expectNoAxeViolations = async page => {
     expect(violations, violations.map(({ id, nodes }) => `${id}: ${nodes.map(node => node.target).join(', ')}`).join('\n')).toEqual([]);
 };
 
-// Decorative pseudo elements make axe rate text as "incomplete" instead of measuring it.
-const expectReadableText = async (page, selector) => {
-    const { violations, incomplete, passes } = await new AxeBuilder({ page })
-        .options({ checks: { 'color-contrast': { options: { ignorePseudo: true } } } })
-        .withRules(['color-contrast']).include(selector).analyze();
-    const unreadable = [...violations, ...incomplete].flatMap(({ nodes }) => nodes)
-        .map(({ html, any }) => `${html} ${JSON.stringify(any[0]?.data)}`);
-
-    expect(unreadable).toEqual([]);
-    expect(passes.flatMap(({ nodes }) => nodes)).not.toHaveLength(0);
-};
-
 test.describe('EARDRAX progress meters', () => {
     test.beforeEach(async ({ page }) => {
         await login(page, 'playwright-reader@example.com');
@@ -48,6 +37,26 @@ test.describe('EARDRAX progress meters', () => {
         await expect(page.getByRole('progressbar', { name: 'Rollenbesetzung: 1 von 2' })).toBeVisible();
         await expectReadableText(page, '.mx-episode-detail');
         await expectNoAxeViolations(page);
+    });
+
+    test('tiles list exactly the episodes they count and released episodes stay hidden', async ({ page }) => {
+        const links = page.locator('.mx-records tbody tr').getByRole('link', { name: /^Hörbuchfolge/ });
+        const expectEpisodes = numbers => expect.poll(async () => (await links.allTextContents())
+            .map(text => text.trim()).sort()).toEqual(numbers);
+        await expectEpisodes(['F996', 'F998', 'F999']);
+
+        await expect(page.locator('[data-open-episodes]')).toHaveAttribute('data-open-episodes', '2');
+        for (const tile of ['[data-unfilled-roles]', '[data-open-episodes]']) {
+            await page.getByLabel('Nach Typ filtern').selectOption('se');
+            await expectEpisodes([]);
+            await page.locator(tile).click();
+            await expectEpisodes(['F998', 'F999']);
+        }
+
+        await page.getByLabel('Unbesetzt', { exact: true }).uncheck();
+        await expectEpisodes(['F996', 'F998', 'F999']);
+        await page.getByLabel('Unveröffentlicht', { exact: true }).uncheck();
+        await expectEpisodes(['F996', 'F997', 'F998', 'F999']);
     });
 
     for (const width of [768, 1024]) {

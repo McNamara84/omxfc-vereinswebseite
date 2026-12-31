@@ -132,8 +132,8 @@
 .mx-task:first-child { padding-top: 0; }
 .mx-task:last-child { padding-bottom: 0; }
 .mx-task + .mx-task, .mx-areas .mx-tile > * + * { border-top: 1px solid var(--omxfc-line); }
-.mx-task :is(img,svg), .mx-areas svg { flex: none; color: var(--color-primary); }
-.mx-task img { margin-left: auto; }
+.mx-task svg, .mx-areas svg { flex: none; color: var(--color-primary); }
+.mx-task > svg:last-child { margin-left: auto; }
 .mx-task strong, .mx-areas summary, .mx-areas .mx-tile > a {
     display: block;
     font: 700 1.5rem/1.18 var(--font-condensed);

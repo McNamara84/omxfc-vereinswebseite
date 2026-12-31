@@ -50,11 +50,22 @@ class PlaywrightSuiteSeeder extends Seeder
             $reader->incrementTeamPoints($reward->cost_baxx);
             app(RewardService::class)->purchaseReward($reader, $reward);
         }
-        AudiobookEpisode::create([
-            'episode_number' => 'F999', 'title' => 'Flucht in die Todeszone', 'author' => 'Schönenbröcher',
-            'planned_release_date' => now()->addMonth()->format('d.m.Y'), 'status' => 'Aufnahmensammlung',
-            'progress' => 50, 'roles_total' => 2, 'roles_filled' => 1,
-        ]);
+        $lastMonth = now()->subMonthNoOverflow()->format('m.Y');
+        foreach ([
+            ['F999', 'Flucht in die Todeszone', now()->addMonth()->format('d.m.Y'), 'Aufnahmensammlung', 50, 1, 2],
+            ['F998', 'Überfällige Folge', $lastMonth, 'Korrekturlesung', 20, 1, 2],
+            ['F997', 'Erschienene Folge', $lastMonth, 'Veröffentlichung', 100, 2, 2],
+            ['F996', 'Folge ohne Rollen', now()->addYear()->format('Y'), 'Skripterstellung', 0, 0, 0],
+        ] as [$number, $title, $date, $status, $progress, $filled, $total]) {
+            $episode = AudiobookEpisode::create([
+                'episode_number' => $number, 'title' => $title, 'author' => 'Schönenbröcher',
+                'planned_release_date' => $date, 'status' => $status,
+                'progress' => $progress, 'roles_total' => $total, 'roles_filled' => $filled,
+            ]);
+            for ($role = 1; $role <= $total; $role++) {
+                $episode->roles()->create(['name' => 'Rolle '.$role, 'speaker_name' => $role <= $filled ? 'Testsprecher' : null]);
+            }
+        }
 
         // Für Testadressen keine externe Geokodierung beim Öffnen der Karte auslösen.
         User::query()->whereNull('lat')->orWhereNull('lon')->update(['lat' => 52.4, 'lon' => 13.1]);

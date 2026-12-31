@@ -213,7 +213,8 @@
     "methods": [
       "admin sees dashboard insights, applicants and verification task",
       "member sees dashboard without applicant management",
-      "mobile task cards keep their text and badges inside the dashboard panel"
+      "task links end with a visible arrow at the right edge",
+      "mobile task cards keep their text and links inside the dashboard panel"
     ],
     "seeders": []
   },
@@ -322,17 +323,30 @@
     "laravel": false,
     "database": false,
     "methods": [
-      "a member unlocks the map, Sveedi in the fog and Suizza in the table",
-      "admin world view hides offers and a price change requires a fresh confirmation",
+      "a cycle purchased in the map chooser is selected and shares ownership with rewards",
       "ordinary pages and locked feature pages exclude heavy modules",
       "maps, charts and RPG survive Livewire navigation and browser history",
       "map feedback follows the expanded sidebar and keeps the selected location and suggestion",
       "map feedback review centers the pin on the authorized ${layer} layer without the map reward",
+      "a board member can inspect the reported Suizza tile, label and place card only through the review link",
+      "Millan opens on the world map, keeps the full viewport covered and restores the world controls",
+      "MAPDRAX fills the space below the header and folds its controls on narrow screens",
       "the map starts without wiki markers or a selected novel and remembers the folded controls",
       "map labels remember their own switch and never reveal hidden names with fog",
       "map labels switch ranges and summits together while the same relief tiles stay loaded",
       "Bolluna labels the city once and keeps MX 2 clear of the city name",
       "Rooma has a single interactive marker and shares its label switch with the map",
+      "the Nordmeer shows Byornia and Torkur on the detailed map with fog",
+      "Sub’Sisco keeps a single name clear of both Expedition markers under fog",
+      "the Pazifa-See opens the atoll profile and the two separate Mariana sites under fog",
+      "the two Midaa-See labels off Ausala zoom to Orbargol and the Ashmore islands",
+      "the Midaa-See opens Orbargol and the offshore Schelfland islands with fog",
+      "Dreizehn Inseln open from Sveedi and keep the map under the sections on desktop and mobile",
+      "Parii opens from the Fraace ruin, keeps the map under both sections and reaches all four breaches",
+      "Landán opens from both world markers and preserves the map under the plates",
+      "Bryssels opens at the Atomium and keeps the map under both illustrations",
+      "Coellen opens the transferred city with its historical wall, sewers and two riverbanks",
+      "Züri opens on the same map with the vault, both shores, historical paths and the steppe",
       "Suizza loads the Zürichsee detail tiles at zoom 12 with and without fog",
       "${region} loads west of 5°E and shares the ${name} name with MX ${novel}",
       "journeys filter figures, transport and cycles and remove hidden novels immediately",
@@ -342,7 +356,9 @@
       "mobile route filters leave room for the map and navigate to individual novels",
       "navigation cancels a delayed RPG import and the next visit initializes once",
       "failed feature imports offer a working retry",
-      "retry reloads a failed stylesheet for the Maddraxiversum map"
+      "retry reloads a failed stylesheet for the Maddraxiversum map",
+      "map search finds present-day names, respects the fog and works on a phone",
+      "the map search costs 50 Baxx on the map and is open after the reload"
     ],
     "seeders": []
   },
@@ -480,6 +496,7 @@
     "database": false,
     "methods": [
       "overview and details are readable and have no axe violations",
+      "tiles list exactly the episodes they count and released episodes stay hidden",
       "next release tile shows its whole text at ${width} px",
       "longest status and highest value fit into their cells at ${width} px",
       "header badges on ${path} are opaque and readable",
@@ -504,6 +521,42 @@
     "seeders": [
       "MaddraxikonStreakPlaywrightSeeder"
     ]
+  },
+  {
+    "file": "tests/e2e/maddraxiversum-states.spec.js",
+    "runner": "playwright",
+    "laravel": false,
+    "database": false,
+    "methods": [
+      "map controls stay readable at every zoom level",
+      "map switches stand next to their own label on small screens",
+      "unlock signs show the whole region name on small screens",
+      "New Jersey unlocks its coastal places separately from New York",
+      "the free island opens the Maryland offer and the purchase restores its Z12 plan",
+      "South Carolina unlocks both cities and keeps Chaalston at the same point in the coastal comparison",
+      "Arizona unlocks for 20 Baxx and links the Graancan to the refuge and the Dam",
+      "Oklahoma unlocks for 30 Baxx and links the station, the 2528 workshop and the caves",
+      "New Mexico unlocks independently for 30 Baxx and links the entrance to the depth plan",
+      "Arkansas unlocks the stone viaduct and the western bank for 10 Baxx",
+      "Texx unlocks the Panhandle and links the city plans and historical cutaways",
+      "Georgia unlocks Alentaa, the farm and the historical plans for 10 Baxx",
+      "North Carolina unlocks Roanoke and the XL-339 plans for 15 Baxx",
+      "Tennessee unlocks Godswill, the 2517 bridges and Greaseland for 20 Baxx",
+      "Virginia unlocks Armystan and the historical Norfolk base for 30 Baxx",
+      "Floydaa unlocks Tor’is and the historical plans for 30 Baxx",
+      "Waashton unlocks for 50 Baxx and shares labels and fog with its city plan",
+      "Sylvaania opens the three sites around Oorvisto without unlocking the neighbouring states",
+      "Nevada unlocks for 20 Baxx and connects Las Vegas to the Strip and the historical plans",
+      "Calfoonien unlocks for 50 Baxx and links the El’ay map to its interactive historical plan",
+      "Oregon unlocks for 20 Baxx and connects Pootland to its historical harbour and Mol tunnels",
+      "Washington unlocks Sjettle, the ice wall and the valley separately from the Expedition",
+      "British Columbia unlocks Wenkuuwa and the three historical interiors independently of the Expedition",
+      "Yukon unlocks the historical Citysphere and Central Tower independently of the Expedition",
+      "Alaska opens Berbow and the historical tavern without buying the Expedition",
+      "Tschukotka opens the ruined port and the arena across the date line without a cycle purchase",
+      "the Northwest Territories purchase opens Fort McPherson, the Inuit village and the camp without the Expedition"
+    ],
+    "seeders": []
   },
   {
     "file": "tests/e2e/member-navigation.spec.js",
@@ -1197,7 +1250,10 @@
       "release year accessor handles nonexistent date",
       "planned release period ignores the current time",
       "planned release period is empty for unusable dates",
-      "planned month is named in german regardless of the application locale"
+      "planned month is named in german regardless of the application locale",
+      "only unreleased episodes become overdue after their planned period",
+      "episode has open roles while a role has neither member nor speaker",
+      "only a bare year counts as year only release date"
     ],
     "seeders": []
   },
@@ -1862,7 +1918,7 @@
     "laravel": true,
     "database": true,
     "methods": [
-      "dashboard prioritizes quick actions and keeps all twelve metrics",
+      "dashboard prioritizes tasks and shows the wallet without a savings target",
       "dashboard shows applicants for privileged roles",
       "dashboard hides applicants for regular members",
       "dashboard shows pending verification task",
@@ -2274,6 +2330,8 @@
       "next episode names the planned period instead of a day",
       "next episode is empty once the planned month is over",
       "next episode prefers the more precise date",
+      "next episode skips released episodes",
+      "tiles and rows follow the status instead of the planned date",
       "next episode shows special characters in the title once",
       "progress meters show their values as text outside of the bar",
       "index names the select filters",
@@ -2355,6 +2413,7 @@
       "regular member does not see notes on index",
       "vorstand sees notes on index",
       "ag member sees notes on index",
+      "only members see that an episode is overdue",
       "guest does not see responsible person on show",
       "vorstand sees notes on show",
       "ag member sees notes on show",
@@ -3919,20 +3978,6 @@
     "seeders": []
   },
   {
-    "file": "tests/Feature/MembersTeamProtectionTest.php",
-    "runner": "php-feature",
-    "laravel": true,
-    "database": true,
-    "methods": [
-      "the owner cannot delete the members team on the team page",
-      "purging the members team is refused even when nobody has it selected",
-      "the members team keeps its name on the team page",
-      "the members team keeps its name in the working group form",
-      "deleting a working group moves everyone who had it selected to the members team"
-    ],
-    "seeders": []
-  },
-  {
     "file": "tests/Feature/MembershipContextLifecycleTest.php",
     "runner": "php-feature",
     "laravel": true,
@@ -4005,6 +4050,20 @@
       "applicant is not active inside the locked snapshot",
       "regular member cannot approve or reject applicants",
       "stale applicant action cannot change an active member"
+    ],
+    "seeders": []
+  },
+  {
+    "file": "tests/Feature/MembersTeamProtectionTest.php",
+    "runner": "php-feature",
+    "laravel": true,
+    "database": true,
+    "methods": [
+      "the owner cannot delete the members team on the team page",
+      "purging the members team is refused even when nobody has it selected",
+      "the members team keeps its name on the team page",
+      "the members team keeps its name in the working group form",
+      "deleting a working group moves everyone who had it selected to the members team"
     ],
     "seeders": []
   },
@@ -6109,6 +6168,9 @@
       "AG edits are versioned and publication is explicit and restricted to the configured team",
       "one confirmed purchase unlocks all levels and refund immediately removes access",
       "honorary access respects precision, search, paginated lists, details and empty months",
+      "the shown period ends with the last available year",
+      "the timeline offers no year without entries but keeps old links to it working",
+      "a new year appears everywhere as soon as its article is published",
       "the impact opens on the correct page and every month card has a known day",
       "year articles separate regions, exact dates, alternatives and unspecific periods",
       "later calendar articles distinguish time branches and reset the day for relative periods",
@@ -9343,19 +9405,31 @@
     "laravel": false,
     "database": false,
     "methods": [
+      "keeps one focusable offer across the date line and falls back to the visible peninsula",
+      "buys the same country from the peninsula and keeps the Alaska viewport",
+      "shows a disabled offer in the western copy without enabling a purchase",
+      "opens the current Maryland offer from the free island only when the offer is available",
       "only mounts for active offers and groups overlapping buttons in the visible area",
       "hides offers in the world view, while navigating and during feedback, then cleans up",
       "prevents purchases with insufficient or unavailable credit",
       "sends one confirmed price and waits for the booking before refreshing",
+      "shows the update notice on single and grouped countries without a purchase action",
+      "buys a cycle from the filter even after every country was purchased",
       "requires a new confirmation after an admin price change and uses the updated wallet",
       "reloads instead of repeating an uncertain or already completed purchase",
       "does not refresh another page when navigating away during a purchase",
       "restores a valid purchase viewport once",
+      "groups offers whose signs would overlap (notice: %s, distance: %j)",
+      "keeps signs completely inside the map",
       "repositions edge groups and frees space for the controls after closing the dialog",
       "reloads and stores the viewport when the server responds without a confirmed purchase",
       "ignores a rejected request after navigation and does not retry",
       "ignores invalid storage and drops unrelated state from a saved location",
-      "moves focus to cancel when a changed price exceeds the balance"
+      "moves focus to cancel when a changed price exceeds the balance",
+      "buys the search from its button in either view and reopens it after the reload",
+      "explains a missing balance and a stopped sale of the search without a purchase button",
+      "reloads without a second booking when the search was bought in another window",
+      "remembers to reopen the search only for exactly that value"
     ],
     "seeders": []
   },

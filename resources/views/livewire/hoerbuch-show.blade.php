@@ -23,7 +23,14 @@
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div><span class="font-medium">Folge:</span> {{ $this->episode->episode_number }}</div>
                     <div><span class="font-medium">Autor:</span> {{ $this->episode->author }}</div>
-                    <div><span class="font-medium">Ziel-EVT:</span> {{ $this->episode->planned_release_date }}</div>
+                    <div>
+                        <span class="font-medium">Ziel-EVT:</span> {{ $this->episode->planned_release_date }}
+                        @can('access-dashboard')
+                            @if($this->episode->isOverdue())
+                                <x-badge value="überfällig" class="badge-warning badge-outline badge-sm" icon="o-clock" data-testid="episode-overdue" />
+                            @endif
+                        @endcan
+                    </div>
                     <div><span class="font-medium">Status:</span> {{ $this->episode->status->value }}</div>
                     <x-ui.progress-meter
                         class="md:col-span-2"

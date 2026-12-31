@@ -38,8 +38,8 @@ export function groupCountries(offers, project) {
     const groups = [];
     for (const offer of offers) {
         const { x, y } = project(offer.point);
-        const match = groups.find(group => Math.abs(x - group.x) < 126
-            && Math.abs(y - group.y) < (offer.notice || group.offers[0].notice ? 76 : 58));
+        const match = groups.find(group => Math.abs(x - group.x) < 142
+            && Math.abs(y - group.y) < (offer.notice || group.offers[0].notice ? 85 : 71));
         if (match) match.offers.push(offer);
         else groups.push({ x, y, offers: [offer] });
     }
@@ -144,14 +144,14 @@ export function mountCountryOffers(root, map, signal, fog, refresh = refreshMap)
                 .find(position => bounds.contains(position));
             return point ? [{ ...offer, point }] : [];
         });
-        const margin = inView.some(offer => offer.notice) ? 37 : 27;
+        const margin = inView.some(offer => offer.notice) ? 41 : 34;
         const groups = groupCountries(inView, point => {
             const { x, y } = map.latLngToContainerPoint(point);
-            return { x: Math.max(61, Math.min(width - 61, x)), y: Math.max(margin, Math.min(height - margin, y)) };
+            return { x: Math.max(69, Math.min(width - 69, x)), y: Math.max(margin, Math.min(height - margin, y)) };
         });
         for (const group of groups) {
             const { x, y } = group;
-            if (obstacles.some(rect => x + origin.left + 58 > rect.left && x + origin.left - 58 < rect.right
+            if (obstacles.some(rect => x + origin.left + 66 > rect.left && x + origin.left - 66 < rect.right
                 && y + origin.top + margin > rect.top && y + origin.top - margin < rect.bottom)) continue;
 
             const offer = group.offers[0];
@@ -165,7 +165,6 @@ export function mountCountryOffers(root, map, signal, fog, refresh = refreshMap)
             button.style.top = y + 'px';
             button.setAttribute('aria-haspopup', 'dialog');
             const name = document.createElement('span');
-            if (!multiple && offer.country === 'district-of-columbia') name.className = 'country-long-name';
             name.textContent = multiple ? group.offers.length + ' Länder'
                 : offer.country === 'sveedi' ? 'Sveedi' : offer.title;
             const price = document.createElement('strong');

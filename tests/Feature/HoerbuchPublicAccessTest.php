@@ -6,9 +6,14 @@ namespace Tests\Feature;
 
 use App\Models\AudiobookEpisode;
 use App\Models\User;
+use Carbon\Carbon;
 use Tests\TestCase;
 
 pest()->extend(TestCase::class)->use(HoerbuchPublicAccessTestFixtures::class);
+
+afterEach(function (): void {
+    Carbon::setTestNow();
+});
 
 test('guest can view index', function (): void {
     $episode = $this->createEpisodeWithRoles();
@@ -171,6 +176,17 @@ test('ag member sees notes on index', function (): void {
     $this->createAgFanhoerbuchTeam($leader);
     $this->get(route('hoerbuecher.index'))->assertOk()->assertSee('Bemerkungen')->assertSee('Interne Anmerkung');
 });
+
+test('only members see that an episode is overdue', function (string $routeName): void {
+    Carbon::setTestNow('2027-01-01 00:00:00');
+    $episode = AudiobookEpisode::create(['episode_number' => 'F30', 'title' => 'Verspätete Folge', 'author' => 'Autor', 'planned_release_date' => '2026', 'status' => 'Rollenbesetzung', 'progress' => 10, 'roles_total' => 0, 'roles_filled' => 0]);
+    $url = route($routeName, $routeName === 'hoerbuecher.show' ? $episode : []);
+    $this->get($url)->assertOk()->assertSee('Verspätete Folge')->assertDontSee('überfällig')->assertDontSee('episode-overdue');
+    $this->actingMember('Mitglied');
+    $this->get($url)->assertOk()->assertSee('überfällig')->assertSee('data-testid="episode-overdue"', false);
+    $episode->update(['status' => 'Veröffentlichung']);
+    $this->get($url)->assertOk()->assertSee('Verspätete Folge')->assertDontSee('überfällig');
+})->with(['index' => 'hoerbuecher.index', 'details' => 'hoerbuecher.show']);
 
 test('guest does not see responsible person on show', function (): void {
     $episode = $this->createEpisodeWithRoles();

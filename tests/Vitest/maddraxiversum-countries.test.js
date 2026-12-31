@@ -312,10 +312,29 @@ it('restores a valid purchase viewport once', () => {
     }
 });
 
+it.each([
+    [undefined, [141, 0], 1],
+    [undefined, [142, 0], 2],
+    [undefined, [0, 70], 1],
+    [undefined, [0, 71], 2],
+    ['Erscheint mit dem nächsten Update', [0, 84], 1],
+    ['Erscheint mit dem nächsten Update', [0, 85], 2],
+])('groups offers whose signs would overlap (notice: %s, distance: %j)', (notice, [x, y], groups) => {
+    const offers = [{ ...suizza, point: [200, 150] }, { ...beljeq, point: [200 + x, 150 + y], notice }];
+    expect(groupCountries(offers, p => L.point(...p))).toHaveLength(groups);
+});
+
+it('keeps signs completely inside the map', () => {
+    map.getSize = () => L.point(640, 160);
+    mount([{ ...suizza, point: [0, 0] }, { ...beljeq, point: [639, 159] }]);
+    expect([...document.querySelectorAll('.country-unlock')].map(({ style }) => [style.left, style.top]))
+        .toEqual([['69px', '34px'], ['571px', '126px']]);
+});
+
 it('repositions edge groups and frees space for the controls after closing the dialog', () => {
     mount([{ ...suizza, point: [0, 0] }, { ...beljeq, point: [150, 40] }]);
     expect(offer().textContent).toContain('2 Länder');
-    expect(offer().style.left).toBe('61px');
+    expect(offer().style.left).toBe('69px');
     offer().click();
     const controls = document.createElement('div');
     controls.className = 'leaflet-control';

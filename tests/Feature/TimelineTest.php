@@ -26,6 +26,7 @@ use Illuminate\Support\Facades\Http;
 use Illuminate\Validation\ValidationException;
 use Livewire\Livewire;
 use RuntimeException;
+use Symfony\Component\DomCrawler\Crawler;
 use Tests\Concerns\CreatesUserWithRole;
 use Tests\TestCase;
 use UnexpectedValueException;
@@ -315,12 +316,54 @@ test('honorary access respects precision, search, paginated lists, details and e
     }
 });
 
+test('the shown period ends with the last available year', function (?int $throughYear, array $input, string $range): void {
+    $events = app(TimelineEditions::class)->snapshot('pending')['events'];
+    expect((new TimelineWindow)->build($events, $input, $throughYear)['range'])->toBe($range);
+})->with([
+    'all epochs' => [2556, [], '3,5 Mrd. Jahre v. Chr. – 2556'],
+    'without annual articles' => [null, [], '3,5 Mrd. Jahre v. Chr. – 10. Jahrhundert'],
+    'last century' => [2556, ['stufe' => 'jahrhundert', 'jahr' => 2501], '2501 – 2556'],
+    'earlier century' => [2556, ['stufe' => 'jahrhundert', 'jahr' => 2401], '2401 – 2500'],
+    'century after the last year' => [2012, ['stufe' => 'jahrhundert', 'jahr' => 2501], '2501 – 2557'],
+]);
+
+test('the timeline offers no year without entries but keeps old links to it working', function (): void {
+    DB::table('timeline_editions')->update(['status' => 'published']);
+    $this->actingMember(Role::Ehrenmitglied);
+    $this->post('/zeitleiste/spoiler-bestaetigen')->assertRedirect();
+    $page = $this->get('/zeitleiste')->assertOk()->assertDontSee('2557')
+        ->assertSee('Ende  /  2556')->assertSee('Stand bis 2556')->assertSee('max="2556"', false);
+    $jumps = (new Crawler($page->getContent()))->filter('.zt-jumps a[href*="stufe="]:not([href*="liste="])')->each(fn (Crawler $link) => $link->attr('href'));
+    expect($jumps)->toHaveCount(7);
+    foreach ($jumps as $jump) {
+        expect($this->get($jump)->assertOk()->viewData('total'))->toBeGreaterThan(0, $jump);
+    }
+    $this->get('/zeitleiste?stufe=jahr&jahr=2557')->assertOk()->assertSee('noch keine Einträge');
+    $this->get('/zeitleiste?jahr=2558')->assertRedirect('/zeitleiste')->assertSessionHasErrors([
+        'timeline' => 'Bitte prüfe deine Auswahl. Das Jahr muss zwischen 3,5 Mrd. v. Chr. und 2556 liegen. Ein Jahr null gibt es nicht.',
+    ]);
+});
+
+test('a new year appears everywhere as soon as its article is published', function (): void {
+    $snapshot = app(TimelineEditions::class)->snapshot('pending');
+    $event = collect($snapshot['events'])->firstOrFail(fn (array $event): bool => $event['year'] === 2556 && $event['level'] === 3);
+    $snapshot['pages'][] = ['title' => '2557'] + $snapshot['pages'][$event['page']];
+    $snapshot['events'][str_repeat('a', 20)] = ['title' => 'Neues Jahr', 'year' => 2557, 'page' => array_key_last($snapshot['pages'])]
+        + array_diff_key($event, ['sortYear' => true]);
+    DB::table('timeline_editions')->update(['status' => 'published', 'snapshot' => json_encode($snapshot, JSON_THROW_ON_ERROR)]);
+    $this->actingMember(Role::Ehrenmitglied);
+    $this->post('/zeitleiste/spoiler-bestaetigen')->assertRedirect();
+    $page = $this->get('/zeitleiste')->assertOk()->assertSee('Stand bis 2557')->assertSee('Ende  /  2557');
+    $link = (new Crawler($page->getContent()))->filterXPath('//nav[@aria-label="Direkt zu"]/a[normalize-space()="2557"]');
+    $this->get($link->attr('href'))->assertOk()->assertViewHas('total', 1)->assertSee('Neues Jahr');
+});
+
 test('the impact opens on the correct page and every month card has a known day', function (): void {
     DB::table('timeline_editions')->update(['status' => 'published']);
     $this->actingMember(Role::Ehrenmitglied);
     $this->post('/zeitleiste/spoiler-bestaetigen')->assertRedirect();
     $id = TimelineExpansion2012::IMPACT;
-    $this->get('/zeitleiste')->assertOk()->assertSee('Einschlag · 2012')->assertSee('#karte-'.$id)->assertSee('jahr=2557');
+    $this->get('/zeitleiste')->assertOk()->assertSee('Einschlag · 2012')->assertSee('#karte-'.$id)->assertDontSee('jahr=2557');
     $this->get('/zeitleiste?stufe=jahr&jahr=2012&auswahl='.$id)->assertOk()->assertViewHas('page', 3)
         ->assertViewHas('selected', $id)->assertSee('Der Einschlag von Christopher-Floyd');
     $this->get('/zeitleiste?stufe=monat&jahr=2012&monat=2&auswahl='.$id)->assertOk()->assertViewHas('total', 80)

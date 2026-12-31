@@ -78,3 +78,37 @@ test('planned month is named in german regardless of the application locale', fu
     app()->setLocale('en');
     expect((new AudiobookEpisode(['planned_release_date' => '12.2027']))->plannedReleasePeriodLabel())->toBe('Dezember 2027');
 });
+
+test('only unreleased episodes become overdue after their planned period', function (string $now, string $date, string $status, bool $overdue): void {
+    Carbon::setTestNow($now);
+    $episode = new AudiobookEpisode(['planned_release_date' => $date, 'status' => $status]);
+    expect($episode->isOverdue())->toBe($overdue)
+        ->and($episode->isReleased())->toBe($status === 'Veröffentlichung');
+})->with([
+    'last second of the year' => ['2026-12-31 23:59:59', '2026', 'Rollenbesetzung', false],
+    'new year' => ['2027-01-01 00:00:00', '2026', 'Rollenbesetzung', true],
+    'released before new year' => ['2027-01-01 00:00:00', '2026', 'Veröffentlichung', false],
+    'past month' => ['2026-12-30 09:30:00', '11.2026', 'Audiobearbeitung', true],
+    'planning is not released' => ['2026-12-30 09:30:00', '09.09.2025', 'Veröffentlichungsplanung', true],
+    'release day' => ['2026-12-30 09:30:00', '30.12.2026', 'Grafiken', false],
+    'invalid date' => ['2026-12-30 09:30:00', 'not-a-date', 'Grafiken', false],
+]);
+
+test('episode has open roles while a role has neither member nor speaker', function (array $roles, bool $open): void {
+    $episode = AudiobookEpisode::create(['episode_number' => 'F9', 'title' => 'Rollen', 'author' => 'Author', 'planned_release_date' => '2027', 'status' => 'Rollenbesetzung', 'progress' => 0, 'roles_total' => 0, 'roles_filled' => 0]);
+    $episode->roles()->createMany($roles);
+    expect($episode->hasOpenRoles())->toBe($open);
+})->with([
+    'without roles' => [[], false],
+    'guest speaker only' => [[['name' => 'Matthew Drax', 'speaker_name' => 'Gastsprecher']], false],
+    'one of two free' => [[['name' => 'Matthew Drax', 'speaker_name' => 'Gastsprecher'], ['name' => 'Aruula']], true],
+]);
+
+test('only a bare year counts as year only release date', function (?string $date, bool $yearOnly): void {
+    expect((new AudiobookEpisode(['planned_release_date' => $date]))->hasYearOnlyReleaseDate())->toBe($yearOnly);
+})->with([
+    'year' => ['2027', true],
+    'month' => ['01.2027', false],
+    'day' => ['14.01.2027', false],
+    'missing' => [null, false],
+]);

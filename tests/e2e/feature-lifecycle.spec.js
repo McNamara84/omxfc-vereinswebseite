@@ -42,11 +42,24 @@ async function unlockReward(page, name) {
 
 async function zoomToMax(page) {
     const zoomIn = page.locator('#map .leaflet-control-zoom-in');
+    // Firefox can stand still for several seconds while it draws a new zoom level.
     await expect.poll(async () => {
         if (await zoomIn.getAttribute('aria-disabled') === 'true') return true;
         await zoomIn.click({ modifiers: ['Shift'] });
         return false;
-    }, { intervals: [500] }).toBe(true);
+    }, { intervals: [500], timeout: 30_000 }).toBe(true);
+}
+async function openNovel(page, name) {
+    const list = page.locator('#journey-list');
+    const card = page.locator('[data-journey-card]');
+    // Firefox can drop a click while the map is still being drawn, so check what each click has opened.
+    await expect(async () => {
+        if (await card.isVisible()) return;
+        if (await list.isHidden()) await page.getByRole('button', { name: 'Romanliste' }).click();
+        await expect(list).toBeVisible({ timeout: 2_000 });
+        await list.getByRole('button', { name }).click();
+        await expect(card).toBeVisible({ timeout: 2_000 });
+    }).toPass({ timeout: 60_000 });
 }
 async function expectMapLayer(page, active) {
     // Leaflet requests different tiles as the bounds of the revealed regions change.
@@ -227,6 +240,8 @@ countryTest('admin world view hides offers and a price change requires a fresh c
     await fog.uncheck();
     await expect(buttons).toHaveCount(0);
     await fog.check();
+    // At the initial zoom level, Beljeq and Doyzland share one sign.
+    await page.locator('#map .leaflet-control-zoom-in').click();
     await page.getByRole('button', { name: 'Beljeq für 10 Baxx freischalten' }).click();
     const dialog = page.locator('[data-country-dialog]');
     const editor = await page.context().newPage();
@@ -1340,8 +1355,7 @@ test('Suizza loads the Zürichsee detail tiles at zoom 12 with and without fog',
     await ready(page, '[data-maddraxiversum-map]');
     await zoomToMax(page);
 
-    await page.getByRole('button', { name: 'Romanliste' }).click();
-    await page.locator('#journey-list').getByRole('button', { name: /Der schlafende König/ }).click();
+    await openNovel(page, /Der schlafende König/);
     const tile = layer => page.locator(`#map .leaflet-tile-loaded[src$="/karte/${layer}/12/2145/1435"]`);
     // The test server serves the whole viewport's tile requests sequentially.
     await expect(tile('ittalya')).toHaveJSProperty('naturalWidth', 256, { timeout: 90_000 });

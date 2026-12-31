@@ -86,7 +86,7 @@
 [data-place-controls] summary span::after { content: "Einblenden  +"; }
 [data-place-controls] [open] summary span::after { content: "Ausblenden  −"; }
 
-.hydritenorte { position: relative; color: #0e3040; }
+.hydritenorte { position: relative; color: var(--ink); }
 .hydritenorte summary { padding-right: 61px; font-weight: 700; }
 .hydritenorte summary span { font-weight: 500; }
 .hydritenorte-switch {
@@ -246,8 +246,8 @@
     .place-switches { font-size: 13px; }
     [data-map-controls] .place-switches .toggle { width: 30px; height: 20px; }
 }
-@media (max-width: 385px) {
-    .place-switches label { flex-direction: column-reverse; gap: 2px; min-height: 48px; justify-content: center; }
+@container map (width < 360px) {
+    .place-switches { grid-template-columns: 1fr; }
 }
 
 .place-plan {

@@ -35,6 +35,7 @@
                         :options="$statusOptions"
                         placeholder="-- Status wählen --"
                         required
+                        hint="Erst mit „Veröffentlichung“ gilt die Folge als erschienen."
                     />
 
                     <x-input

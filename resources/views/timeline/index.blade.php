@@ -62,7 +62,7 @@
             @keydown.enter.self.prevent="$refs.current?.click()" tabindex="0" role="region" aria-label="Ereignisse">
             <div class="zt-caption">
                 <span>{{ $query !== '' ? 'Suche in allen Zeiträumen' : ($level === 'epoche' ? 'Anfang  /  Vorzeit' : $levels[$level]) }}</span>
-                <span>{{ $level === 'epoche' && $query === '' ? 'Ende  /  2557' : $total.' Treffer' }}</span>
+                <span>{{ $level === 'epoche' && $query === '' ? 'Ende  /  '.$endLabel : $total.' Treffer' }}</span>
             </div>
             @if(!$list)
                 @include('timeline.arrow', ['direction' => 'prev'])
@@ -127,7 +127,9 @@
             @if($throughYear >= 2556)
                 <a class="zt-btn" href="{{ $entry(['stufe' => 'jahr', 'jahr' => 2556, 'auswahl' => $blackout]) }}{{ $blackout ? '#karte-'.$blackout : '' }}" wire:navigate>{{ $blackout ? 'Blackout · 2556' : '2556' }}</a>
             @endif
-            <a class="zt-btn" href="{{ $entry(['stufe' => 'jahr', 'jahr' => 2557]) }}" wire:navigate>2557</a>
+            @if($throughYear >= 2557)
+                <a class="zt-btn" href="{{ $entry(['stufe' => 'jahr', 'jahr' => 2557]) }}" wire:navigate>2557</a>
+            @endif
             @if($query === '')
                 <a class="zt-btn" href="{{ $entry(['liste' => (int) !$list] + $state) }}" wire:navigate><x-mary-icon :name="$list ? 'o-clock' : 'o-list-bullet'" />{{ $list ? 'Zeitstrahl' : 'Als Liste öffnen' }}</a>
             @endif
@@ -151,8 +153,8 @@
             <form method="get" action="{{ route('zeitleiste.index') }}" x-data="{ stufe: '{{ $level === 'epoche' ? 'jahrhundert' : $level }}' }">
                 <h2>Zeitraum wählen</h2>
                 @foreach($persistent as $field => $value)<input type="hidden" name="{{ $field }}" value="{{ $value }}">@endforeach
-                <label>Jahr von −3500000000 bis 2557
-                    <input type="number" name="jahr" min="-3500000000" max="2557" required value="{{ $params['jahr'] }}" autofocus>
+                <label>Jahr von −3500000000 bis {{ $lastYear }}
+                    <input type="number" name="jahr" min="-3500000000" max="{{ $lastYear }}" required value="{{ min($params['jahr'], $lastYear) }}" autofocus>
                 </label>
                 <p>Für Jahre vor Christus ein Minus voranstellen. Ein Jahr null gibt es nicht.</p>
                 <label>Zoomstufe
