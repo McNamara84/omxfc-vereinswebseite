@@ -25,7 +25,7 @@ test('New York unlocks Nuu’ork, both falls and MX 25–26 while the Kanda bank
     $falls = '/maddraxiversum/karte/ittalya/12/1148/1503';
     $harbour = '/maddraxiversum/karte/ittalya/12/1205/1540';
     $this->actingAs($member)->get('/maddraxiversum')->assertDontSee('Grancentation')->assertDontSee('Calypso');
-    $this->get('/maddraxiversum/orte')->assertOk()->assertDontSee(['Grancentation', 'Calypso']);
+    $base = $this->getJson('/maddraxiversum/orte')->assertOk()->assertDontSee(['Grancentation', 'Calypso'])->json();
     $this->getJson($labels)->assertOk()->assertDontSee('Nigaara Falls')->assertDontSee('Long Island');
     $initial = $this->getJson($journeys)->assertOk()->json();
     expect(array_column($initial['books'], 'number'))->not->toContain(25, 26)
@@ -43,7 +43,10 @@ test('New York unlocks Nuu’ork, both falls and MX 25–26 while the Kanda bank
         ->and(imagecolorat($bay, 137, 94))->toBeGreaterThan(0)
         ->and(imagecolorat($bay, 124, 94))->toBeGreaterThan(0);
     $places = collect($this->mapPlaces())->keyBy('name');
-    expect($places)->toHaveCount(66)
+    expect($places->keys()->all())->toEqualCanonicalizing([
+        ...array_column($base, 'name'), 'Nuu’ork', 'New City Hall', 'Grancentation', 'Calypso',
+        'La’berty', 'World Trade Center', 'Central Park Zoo',
+    ])
         ->and($places['Nuu’ork']['minZoom'])->toBe(7)
         ->and($places['Nuu’ork']['nearby'])->toHaveCount(6)
         ->and($places['Grancentation']['description'])->toContain('Gran’tral')
