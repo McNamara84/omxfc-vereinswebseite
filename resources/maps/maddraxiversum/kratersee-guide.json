@@ -1,0 +1,1000 @@
+{
+    "sea": {
+        "label": "Kratersee",
+        "steps": [
+            {
+                "zoom": 4,
+                "lat": 55,
+                "lon": 117,
+                "title": "Kratersee",
+                "text": "Der Kratersee ist im Grundzugang enthalten. Über die Leiste erreichst du alle zwölf Landgebiete. Jedes lässt sich einzeln freischalten.",
+                "url": "https://de.maddraxikon.com/index.php?title=Kratersee&oldid=125858"
+            },
+            {
+                "zoom": 5,
+                "lat": 56.9,
+                "lon": 117.8,
+                "title": "Kratersee",
+                "text": "Ab 2550 füllte blaues Wasser das Becken wieder. Der See ist mit dem Grundzugang frei. Am Rand liegen zwölf einzeln freischaltbare Gebiete.",
+                "url": "https://de.maddraxikon.com/index.php?title=Kratersee&oldid=125858"
+            },
+            {
+                "zoom": 6,
+                "lat": 59.9,
+                "lon": 123.3,
+                "title": "Nordufer",
+                "text": "Die Landzunge teilt das Nordufer. Weiter im Südwesten liegt das geschätzte Ziel der Tauchfahrt zum Wandler.",
+                "url": "https://de.maddraxikon.com/index.php?title=Kratersee&oldid=125858"
+            },
+            {
+                "zoom": 7,
+                "lat": 62,
+                "lon": 129.2,
+                "title": "Lena und Kratersee",
+                "text": "Die Lena mündet am Nordufer in den See. Von hier aus führte die Tauchfahrt nach Südwesten.",
+                "url": "https://de.maddraxikon.com/index.php?title=Kratersee&oldid=125858"
+            },
+            {
+                "zoom": 8,
+                "lat": 62.044,
+                "lon": 129.375,
+                "title": "Lena und Kratersee",
+                "text": "Am Fuß der Landzunge öffnet sich die Bucht zur Seemitte. Von hier fuhr die Gruppe 2519 in einer Transportqualle unter Wasser weiter.",
+                "url": "https://de.maddraxikon.com/index.php?title=Kratersee&oldid=125858"
+            },
+            {
+                "zoom": 9,
+                "lat": 62.024,
+                "lon": 129.39,
+                "title": "Am Ufer",
+                "text": "Die Uferlinie folgt der Karte von 2556. Auf der Landseite beginnen die Ausläufer des Ringgebirges. Die frühere Wärmequelle des Sees ist verschwunden.",
+                "url": "https://de.maddraxikon.com/index.php?title=Kratersee&oldid=125858"
+            },
+            {
+                "zoom": 10,
+                "lat": 62.018,
+                "lon": 129.399,
+                "title": "Am Fuß der Klippen",
+                "text": "Am Westhang der Landzunge wuchsen zwischen Ufer und Festung Birken und Eichen. Das grüne Leuchten des Wandlers gehört zur Vergangenheit.",
+                "url": "https://de.maddraxikon.com/index.php?title=Kratersee&oldid=125858"
+            },
+            {
+                "zoom": 11,
+                "lat": 62.017,
+                "lon": 129.397,
+                "title": "Am Fuß der Klippen",
+                "text": "Unterhalb der Klippen trafen Bach und Kratersee aufeinander. Die Mündung ist aus der Beschreibung des Ufers abgeleitet.",
+                "url": "https://de.maddraxikon.com/index.php?title=Kratersee&oldid=125858"
+            }
+        ],
+        "sites": [
+            "Am Fuß der Klippen",
+            "Standort des Wandlers",
+            "Sprenggerüste",
+            "Einstieg der Expedition",
+            "Aruulas Flucht",
+            "Astaana im Becken",
+            "Wrack am Seegrund",
+            "Tiefe im Süden",
+            "Kraterseewall",
+            "Bruch der Dammkrone",
+            "Am Fuß des Walls",
+            "Wall vor Kore"
+        ]
+    },
+    "jakutien": {
+        "label": "Jakutien",
+        "steps": [
+            {
+                "zoom": 4,
+                "lat": 66,
+                "lon": 133,
+                "title": "Jakutien",
+                "text": "Die Lena verbindet den See mit dem Nordmeer. Auf der Landzunge lag die Kristallfestung. Am Ko’yma schließen die Furt und der Züchterhof an die Karte von Tschukotka an.",
+                "url": "https://de.maddraxikon.com/index.php?title=Jakutien&oldid=125246"
+            },
+            {
+                "zoom": 5,
+                "lat": 66,
+                "lon": 133,
+                "title": "Jakutien",
+                "text": "Das ehemalige Jakutien liegt zwischen Polarmeer und Kratersee. Sein Süden ging in den Fluten unter. Weiter östlich fließt der Ko’yma nach Norden.",
+                "url": "https://de.maddraxikon.com/index.php?title=Jakutien&oldid=125246"
+            },
+            {
+                "zoom": 6,
+                "lat": 62.033333,
+                "lon": 129.733333,
+                "title": "Jakutsk",
+                "text": "Drei Wege führen durch die Region. Die WCA kam über die Lena, die Reiter über das Gebirge und Mr. Black über den Ko’yma. Die Ortsblätter zeigen die Stationen.",
+                "url": "https://de.maddraxikon.com/index.php?title=Jakutien&oldid=125246"
+            },
+            {
+                "zoom": 7,
+                "lat": 62.033333,
+                "lon": 129.733333,
+                "title": "Lena-Becken",
+                "text": "Die frühere Hauptstadt liegt auf der schmalen Landzunge. Der südlichste Ausläufer des Werchojansker Gebirges trennt das Bergwerksdorf vom Binnenland.",
+                "url": "https://de.maddraxikon.com/index.php?title=Jakutsk&oldid=125248"
+            },
+            {
+                "zoom": 8,
+                "lat": 62.033333,
+                "lon": 129.733333,
+                "title": "Lena-Becken",
+                "text": "Die salzige Lena mündet hier in den See. Nahe der Stadt öffnete sich 2521 zwischen den Gebirgen ein Tal, das auch mit einem Gleiter passierbar war.",
+                "url": "https://de.maddraxikon.com/index.php?title=Kristallfestung&oldid=125251"
+            },
+            {
+                "zoom": 9,
+                "lat": 62.033333,
+                "lon": 129.733333,
+                "title": "Siedlung",
+                "text": "Im Westen der Landzunge lag die Kristallfestung. Die Entfernung zum alten Stadtgebiet von Jakutsk ist geschätzt. Die abweichenden Reisepunkte bleiben in der Reiseansicht erhalten.",
+                "url": "https://de.maddraxikon.com/index.php?title=Jakutsk&oldid=125248"
+            },
+            {
+                "zoom": 10,
+                "lat": 62.033333,
+                "lon": 129.733333,
+                "title": "Jakutsk",
+                "text": "Die alte Stadt nutzte den Fluss für den Handel. Ein Hafen, die Universität und der Bahnhof gehörten zum Stadtbild vor dem Einschlag.",
+                "url": "https://de.maddraxikon.com/index.php?title=Jakutsk&oldid=125248"
+            },
+            {
+                "zoom": 11,
+                "lat": 62.033333,
+                "lon": 129.733333,
+                "title": "Jakutsk",
+                "text": "Die Überlebenden fanden Wege zwischen den Fundamenten. An den ehemaligen Straßen standen die Hütten der neuen Siedlung.",
+                "url": "https://de.maddraxikon.com/index.php?title=Jakutsk&oldid=125248"
+            }
+        ],
+        "sites": [
+            "Jakutsk",
+            "Kristallfestung",
+            "Kristallbrücke",
+            "Lager der WCA",
+            "Aruulas Ufer",
+            "Aruulas Lager",
+            "Klatkos Bergwerk",
+            "Dorf der Narod’kratow",
+            "Werchojansker Pass",
+            "Yebo’kraad",
+            "Bucht der Flüsterfelsen",
+            "Östliche Sandbank",
+            "Stadt der Woiin’metcha",
+            "Tempel der Winterseelen",
+            "Vulkanschlucht",
+            "Bruthöhlen",
+            "Der salzige Kanal",
+            "Tiksi",
+            "Lena-Delta",
+            "Land der Sireenen",
+            "Furt am Ko’yma",
+            "Murometz-Züchterhof",
+            "Alter Friedhof"
+        ]
+    },
+    "krasnojarsk": {
+        "label": "Krasnojarsk",
+        "steps": [
+            {
+                "zoom": 4,
+                "lat": 62.45,
+                "lon": 96.3,
+                "title": "Region Krasnojarsk",
+                "text": "Im Nordwesten trennt das Ringgebirge den See von der sibirischen Tundra. Birkenhaine wachsen am äußeren Hang. Drei Höhenlagen zeigen den Weg vom Markt zur Lun-Feste.",
+                "url": "https://de.maddraxikon.com/index.php?title=Ringgebirge&oldid=125860"
+            },
+            {
+                "zoom": 5,
+                "lat": 62.45,
+                "lon": 96.3,
+                "title": "Region Krasnojarsk",
+                "text": "Krasnojarsk reicht vom hohen Norden bis ans Ringgebirge. Der Jenissei durchzieht das Hinterland. An der Nordwestküste liegt die vermutete Marktbucht.",
+                "url": "https://de.maddraxikon.com/index.php?title=Ringgebirge&oldid=125860"
+            },
+            {
+                "zoom": 6,
+                "lat": 59.2,
+                "lon": 98.9,
+                "title": "Westufer",
+                "text": "Der See schneidet die Südostseite der Region ab. Das lang gezogene Landstück westlich des Kraters öffnet sich zur Tundra.",
+                "url": "https://de.maddraxikon.com/index.php?title=Ringgebirge&oldid=125860"
+            },
+            {
+                "zoom": 7,
+                "lat": 59.2,
+                "lon": 98.9,
+                "title": "Marktbucht",
+                "text": "Am inneren Rand liegen bewaldete Hänge, dahinter ragt das zerklüftete Ringgebirge auf. In seinen Felsen versteckten sich die Daa’muren.",
+                "url": "https://de.maddraxikon.com/index.php?title=Ringgebirge&oldid=125860"
+            },
+            {
+                "zoom": 8,
+                "lat": 59.064,
+                "lon": 98.829,
+                "title": "Marktbucht",
+                "text": "Die Lun-Feste und die Höhle des Sol stehen für zwei überlieferte Orte in der Gebirgskette. Ihre Nachbarschaft ist rekonstruiert.",
+                "url": "https://de.maddraxikon.com/index.php?title=Lun-Feste&oldid=125865"
+            },
+            {
+                "zoom": 9,
+                "lat": 59.064,
+                "lon": 98.829,
+                "title": "Markt",
+                "text": "Die Rriba’low lebten vom Fischfang. Zur Zeit des großen Markts brachten sie ihre geräucherten Fische an den Handelsplatz.",
+                "url": "https://de.maddraxikon.com/index.php?title=Ma%27an%27tschech&oldid=125868"
+            },
+            {
+                "zoom": 10,
+                "lat": 59.064,
+                "lon": 98.829,
+                "title": "Ma’an’tschech",
+                "text": "Die Siedlung am Westufer ist im Maddraxikon Ruland zugeordnet. Ihre genaue Lage lässt sich aus dem Artikel nicht mit der Kartenküste vereinbaren.",
+                "url": "https://de.maddraxikon.com/index.php?title=Ma%27an%27tschech&oldid=125868"
+            },
+            {
+                "zoom": 11,
+                "lat": 59.064,
+                "lon": 98.829,
+                "title": "Ma’an’tschech",
+                "text": "Die Woiin’metcha boten Klingen an, die Mastr’ducha Leder und Stoffe. Aus den Bergwerken kamen Metallbarren.",
+                "url": "https://de.maddraxikon.com/index.php?title=Ma%27an%27tschech&oldid=125868"
+            }
+        ],
+        "sites": [
+            "Ma’an’tschech",
+            "Lun-Feste",
+            "Höhle des Sol",
+            "Ebene der Yakks"
+        ]
+    },
+    "irkutsk": {
+        "label": "Irkutsk",
+        "steps": [
+            {
+                "zoom": 4,
+                "lat": 55.8,
+                "lon": 98.2,
+                "title": "Oblast Irkutsk",
+                "text": "Zwei getrennte Landreste erreichen den Kratersee. Ein schmaler Streifen liegt am Westufer, die zweite Spitze zwischen Krasnojarsk und Jakutien. Die Freischaltung umfasst beide.",
+                "url": "https://de.maddraxikon.com/index.php?title=Ruland&oldid=125887"
+            },
+            {
+                "zoom": 5,
+                "lat": 55.8,
+                "lon": 98.2,
+                "title": "Oblast Irkutsk",
+                "text": "Am Krater blieb von der früheren Oblast ein westlicher Hang und im Norden eine kleine Halbinsel erhalten. Das Wasser dazwischen ist frei.",
+                "url": "https://de.maddraxikon.com/index.php?title=Ruland&oldid=125887"
+            },
+            {
+                "zoom": 6,
+                "lat": 55.8,
+                "lon": 98.2,
+                "title": "Westklippen",
+                "text": "Die Karte fasst beide Teile in einem Kauf zusammen. Die Ortsblätter führen vom Westen über die Klippen zur nördlichen Landspitze.",
+                "url": "https://de.maddraxikon.com/index.php?title=Ruland&oldid=125887"
+            },
+            {
+                "zoom": 7,
+                "lat": 55.8,
+                "lon": 98.2,
+                "title": "Am Waldrand",
+                "text": "Im Westen blieb ein schmaler Streifen zwischen der alten Gebietsgrenze und dem neuen Ufer. Im Süden schließt Tuwa an.",
+                "url": "https://de.maddraxikon.com/index.php?title=Ruland&oldid=125887"
+            },
+            {
+                "zoom": 8,
+                "lat": 56.73,
+                "lon": 98.843,
+                "title": "Am Waldrand",
+                "text": "Am Ufer lebten Fischer und Schwertmeister. Die historischen Ansichten zeigen, wie Dörfer und Befestigungen zueinander gelegen haben könnten.",
+                "url": "https://de.maddraxikon.com/index.php?title=Bluterde&oldid=125866"
+            },
+            {
+                "zoom": 9,
+                "lat": 56.73,
+                "lon": 98.843,
+                "title": "Kampfplatz",
+                "text": "An den Klippen lag einer von drei rituellen Kampfplätzen. Die übrigen beiden waren jeweils viele Tagesreisen entfernt.",
+                "url": "https://de.maddraxikon.com/index.php?title=Bluterde&oldid=125866"
+            },
+            {
+                "zoom": 10,
+                "lat": 56.73,
+                "lon": 98.843,
+                "title": "Bluterde",
+                "text": "Die Kämpfer versammelten sich außerhalb der Mulde. Erst um Mitternacht betraten sie den Kampfplatz.",
+                "url": "https://de.maddraxikon.com/index.php?title=Bluterde&oldid=125866"
+            },
+            {
+                "zoom": 11,
+                "lat": 56.73,
+                "lon": 98.843,
+                "title": "Bluterde",
+                "text": "Niedrige Birken und kniehohes Gras bedeckten den Boden. Zwei abgebrochene Klingen markierten die Grenzen der Bluterde.",
+                "url": "https://de.maddraxikon.com/index.php?title=Bluterde&oldid=125866"
+            }
+        ],
+        "sites": [
+            "Bluterde",
+            "Lager der Woiin’metcha",
+            "Elf verlassene Hütten",
+            "Zweiter Landrest",
+            "Riilos Fischerdorf",
+            "Fort der Woiin’metcha"
+        ]
+    },
+    "tuwa": {
+        "label": "Tuwa",
+        "steps": [
+            {
+                "zoom": 4,
+                "lat": 52.3,
+                "lon": 94.8,
+                "title": "Republik Tuwa",
+                "text": "Im Südwesten fällt der Hochlandrand zum See ab. Die letzten Züge des Altai und ein tiefer Einschnitt im Gebirge bestimmen den Zugang. Die Grenzen folgen dem erhaltenen Land.",
+                "url": "https://de.maddraxikon.com/index.php?title=Ringgebirge&oldid=125860"
+            },
+            {
+                "zoom": 5,
+                "lat": 52.3,
+                "lon": 94.8,
+                "title": "Republik Tuwa",
+                "text": "Am Südwestbogen erreicht der Krater die frühere Republik Tuwa. Die Verbindung zum Altai bleibt westlich der Uferlinie sichtbar.",
+                "url": "https://de.maddraxikon.com/index.php?title=Ringgebirge&oldid=125860"
+            },
+            {
+                "zoom": 6,
+                "lat": 52.3,
+                "lon": 94.8,
+                "title": "Südwestufer",
+                "text": "Die Gipfel des Ringgebirges wechseln zwischen niedrigen Übergängen und schroffen Gebirgsketten. Der Weg zum Ufer führt durch diese Höhen.",
+                "url": "https://de.maddraxikon.com/index.php?title=Ringgebirge&oldid=125860"
+            },
+            {
+                "zoom": 7,
+                "lat": 52.3,
+                "lon": 94.8,
+                "title": "Ringgebirge",
+                "text": "Der Blick folgt den Höhen hinunter zum See. Außerhalb des Rings war es deutlich kälter als an den früheren Uferwäldern.",
+                "url": "https://de.maddraxikon.com/index.php?title=Ringgebirge&oldid=125860"
+            },
+            {
+                "zoom": 8,
+                "lat": 52.95,
+                "lon": 97.2371,
+                "title": "Ringgebirge",
+                "text": "Ein Einschnitt erleichtert den Abstieg. Die Ortsblätter zeigen eine mögliche Passlage und den gelben Fluss am Fuß des Gebirges.",
+                "url": "https://de.maddraxikon.com/index.php?title=Kratersee&oldid=125858"
+            },
+            {
+                "zoom": 9,
+                "lat": 52.95,
+                "lon": 97.2371,
+                "title": "Sandstrand",
+                "text": "Seit dem Abflug des Wandlers hat sich die Vegetation verändert. Einheimische Bäume dringen wieder auf die Hänge vor.",
+                "url": "https://de.maddraxikon.com/index.php?title=Kratersee&oldid=125858"
+            },
+            {
+                "zoom": 10,
+                "lat": 52.95,
+                "lon": 97.2371,
+                "title": "Weststrand",
+                "text": "Am Ufer stehen Zwergsträucher und Flechten. Vom früheren Tropenklima blieb kaum eine Spur.",
+                "url": "https://de.maddraxikon.com/index.php?title=Kratersee&oldid=125858"
+            },
+            {
+                "zoom": 11,
+                "lat": 52.95,
+                "lon": 97.2371,
+                "title": "Weststrand",
+                "text": "Der Wasserstand lag bei Matts Besuch 2551 mindestens drei Meter unter dem des früheren Besuchs. Die Breite des Strandes ist angenähert.",
+                "url": "https://de.maddraxikon.com/index.php?title=Kratersee&oldid=125858"
+            }
+        ],
+        "sites": [
+            "Weststrand",
+            "Durch das Ringgebirge",
+            "Fluss am Gebirgsfuß"
+        ]
+    },
+    "chabarowsk": {
+        "label": "Chabarowsk",
+        "steps": [
+            {
+                "zoom": 4,
+                "lat": 56.43,
+                "lon": 137.05,
+                "title": "Region Chabarowsk",
+                "text": "Zwischen Kratersee und Ochotskischem Meer bleibt ein schmaler Landstreifen. Dichte Wälder, alte Stollen und die Klippen prägen hier den Zugang zum Wall bei Rula.",
+                "url": "https://de.maddraxikon.com/index.php?title=Magadan&oldid=125271"
+            },
+            {
+                "zoom": 5,
+                "lat": 56.43,
+                "lon": 137.05,
+                "title": "Region Chabarowsk",
+                "text": "Der Nordostrand des Beckens trifft auf einen Landstreifen vor der Pazifa-See. Hier schließt der durch Lava aufgeworfene Wall ans Festland an.",
+                "url": "https://de.maddraxikon.com/index.php?title=Magadan&oldid=125271"
+            },
+            {
+                "zoom": 6,
+                "lat": 56.43,
+                "lon": 137.05,
+                "title": "Steilküste",
+                "text": "Magadan selbst liegt außerhalb dieser Uferregion. Die Beschreibung von Mr. Blacks Weg am Ko’yma hilft, den Übergang zum Krater einzugrenzen.",
+                "url": "https://de.maddraxikon.com/index.php?title=Magadan&oldid=125271"
+            },
+            {
+                "zoom": 7,
+                "lat": 56.43,
+                "lon": 137.05,
+                "title": "Ostklippen",
+                "text": "Hinter der Quelle des Ko’yma erhob sich eine Kette graubrauner Hügel. Auf der anderen Seite führte ein Wald bis zum Krater.",
+                "url": "https://de.maddraxikon.com/index.php?title=Magadan&oldid=125271"
+            },
+            {
+                "zoom": 8,
+                "lat": 55.25,
+                "lon": 134.568,
+                "title": "Ostklippen",
+                "text": "Der Felsriegel bei Rula trennt die Seeseite von der offenen See. Die Ausdehnung folgt dem Umriss der Weltkarte.",
+                "url": "https://de.maddraxikon.com/index.php?title=Magadan&oldid=125271"
+            },
+            {
+                "zoom": 9,
+                "lat": 55.25,
+                "lon": 134.568,
+                "title": "Ausguck",
+                "text": "Zwischen Küstenwald und Klippen verliefen Stollen der Narod’kratow. Einzelne Minen blieben den Daa’muren nach 2521 als Zuflucht.",
+                "url": "https://de.maddraxikon.com/index.php?title=Magadan&oldid=125271"
+            },
+            {
+                "zoom": 10,
+                "lat": 55.25,
+                "lon": 134.568,
+                "title": "Klippe von Mr. Black",
+                "text": "Der Weg durch den Wald endete an einem steinigen Küstenabschnitt. Die Höhlen im Hang boten Deckung.",
+                "url": "https://de.maddraxikon.com/index.php?title=Magadan&oldid=125271"
+            },
+            {
+                "zoom": 11,
+                "lat": 55.25,
+                "lon": 134.568,
+                "title": "Klippe von Mr. Black",
+                "text": "Mr. Black konnte von der Steilkante bis zum Lavabogen sehen. Die Position berücksichtigt diese Blickrichtung.",
+                "url": "https://de.maddraxikon.com/index.php?title=Magadan&oldid=125271"
+            }
+        ],
+        "sites": [
+            "Klippe von Mr. Black",
+            "Höhlen der Narod’kratow",
+            "Vermauerter Stollen",
+            "Weg zu den Klippen"
+        ]
+    },
+    "amur": {
+        "label": "Amur",
+        "steps": [
+            {
+                "zoom": 4,
+                "lat": 52.22,
+                "lon": 132.32,
+                "title": "Oblast Amur",
+                "text": "Ein kleiner Teil der ehemaligen Oblast bleibt am östlichen Kraterrand erhalten. Der See reicht weit ins frühere Hinterland. Das Landstück ist getrennt von Chabarowsk zugänglich.",
+                "url": "https://de.maddraxikon.com/index.php?title=Ruland&oldid=125887"
+            },
+            {
+                "zoom": 5,
+                "lat": 52.22,
+                "lon": 132.32,
+                "title": "Oblast Amur",
+                "text": "Vom Amurgebiet ragt noch ein schmaler Rest an den Kratersee. Jenseits des aktuellen Ufers liegen die früheren Landesflächen im Wasser.",
+                "url": "https://de.maddraxikon.com/index.php?title=Ruland&oldid=125887"
+            },
+            {
+                "zoom": 6,
+                "lat": 52.22,
+                "lon": 132.32,
+                "title": "Am Ostufer",
+                "text": "Der Kauf öffnet die verbliebene Landfläche. Die größere Region Chabarowsk umschließt sie auf der Landseite.",
+                "url": "https://de.maddraxikon.com/index.php?title=Ruland&oldid=125887"
+            },
+            {
+                "zoom": 7,
+                "lat": 52.22,
+                "lon": 132.32,
+                "title": "Rest der Oblast",
+                "text": "Die alte Amurgrenze trifft in einem Bogen auf das neue Ufer. Ihr Schnitt mit dem Relief bestimmt die sichtbare Küstenlänge.",
+                "url": "https://de.maddraxikon.com/index.php?title=Ruland&oldid=125887"
+            },
+            {
+                "zoom": 8,
+                "lat": 52.22,
+                "lon": 132.32,
+                "title": "Rest der Oblast",
+                "text": "Die ehemalige Flusslandschaft endet an einer neu entstandenen Bucht. Die Höhen nehmen landeinwärts zu.",
+                "url": "https://de.maddraxikon.com/index.php?title=Ruland&oldid=125887"
+            },
+            {
+                "zoom": 9,
+                "lat": 52.421,
+                "lon": 131.493,
+                "title": "Uferhöhe",
+                "text": "Die Küstenlinie folgt dem Kratermodell. Ein Hafen oder eine erhaltene Stadt ist für diesen Abschnitt nicht belegt.",
+                "url": "https://de.maddraxikon.com/index.php?title=Ruland&oldid=125887"
+            },
+            {
+                "zoom": 10,
+                "lat": 52.421,
+                "lon": 131.493,
+                "title": "Amurufer",
+                "text": "Am westlichen Vorsprung fällt der Hang zum Wasser hin ab. Der Kartenausschnitt zeigt den Übergang vom Ufer zum Binnenland.",
+                "url": "https://de.maddraxikon.com/index.php?title=Ruland&oldid=125887"
+            },
+            {
+                "zoom": 11,
+                "lat": 52.421,
+                "lon": 131.493,
+                "title": "Amurufer",
+                "text": "Die Baumgrenze ist im Modell an die Höhe angepasst. Die Ufervegetation folgt den jüngeren Berichten vom See.",
+                "url": "https://de.maddraxikon.com/index.php?title=Ruland&oldid=125887"
+            }
+        ],
+        "sites": [
+            "Amurufer"
+        ]
+    },
+    "juedische-autonome-oblast": {
+        "label": "Jüd. AO",
+        "steps": [
+            {
+                "zoom": 4,
+                "lat": 48.554,
+                "lon": 134.46,
+                "title": "Jüdische Autonome Oblast",
+                "text": "Am Ostufer liegt zwischen Chabarowsk und Cinna ein kleiner Rest der früheren Oblast. Die Landspitze hat eine eigene Freischaltung. Die Wasserfläche davor gehört zum Kratersee.",
+                "url": "https://de.maddraxikon.com/index.php?title=Ruland&oldid=125887"
+            },
+            {
+                "zoom": 5,
+                "lat": 48.554,
+                "lon": 134.46,
+                "title": "Jüdische Autonome Oblast",
+                "text": "Nur eine schmale Fläche der früheren Oblast grenzt an den See. Der Kartenmaßstab lässt sie in der Übersicht kaum erkennen.",
+                "url": "https://de.maddraxikon.com/index.php?title=Ruland&oldid=125887"
+            },
+            {
+                "zoom": 6,
+                "lat": 48.554,
+                "lon": 134.46,
+                "title": "Landspitze",
+                "text": "Der Landrest liegt zwischen dem Amurgebiet und Primorje. Die Freigabe endet an der modellierten Uferlinie.",
+                "url": "https://de.maddraxikon.com/index.php?title=Ruland&oldid=125887"
+            },
+            {
+                "zoom": 7,
+                "lat": 48.554,
+                "lon": 134.46,
+                "title": "Östliche Bucht",
+                "text": "Die frühere Grenze verläuft durch die überflutete Fläche. Kaufbar ist ausschließlich der erhaltene Teil an Land.",
+                "url": "https://de.maddraxikon.com/index.php?title=Ruland&oldid=125887"
+            },
+            {
+                "zoom": 8,
+                "lat": 48.554,
+                "lon": 134.46,
+                "title": "Östliche Bucht",
+                "text": "Der schmale Hang ist das kleinste der russischen Ufergebiete. Die tieferen Teile des früheren Landes liegen im See.",
+                "url": "https://de.maddraxikon.com/index.php?title=Ruland&oldid=125887"
+            },
+            {
+                "zoom": 9,
+                "lat": 48.554,
+                "lon": 134.46,
+                "title": "Ufersaum",
+                "text": "Von Norden her springt die Küste weit vor. Hier bleibt zwischen dem Wasser und der alten Grenze noch Festland.",
+                "url": "https://de.maddraxikon.com/index.php?title=Ruland&oldid=125887"
+            },
+            {
+                "zoom": 10,
+                "lat": 48.52,
+                "lon": 134.146,
+                "title": "Am Rand der Bucht",
+                "text": "Die Uferlinie schneidet die ehemalige Oblast an ihrer Ostseite. Die Darstellung folgt dem Gelände und den historischen Grenzen.",
+                "url": "https://de.maddraxikon.com/index.php?title=Ruland&oldid=125887"
+            },
+            {
+                "zoom": 11,
+                "lat": 48.52,
+                "lon": 134.146,
+                "title": "Am Rand der Bucht",
+                "text": "Die Landspitze fällt zum Krater hin ab. Für diesen Abschnitt gibt es keine überlieferte Siedlung.",
+                "url": "https://de.maddraxikon.com/index.php?title=Ruland&oldid=125887"
+            }
+        ],
+        "sites": [
+            "Bucht der Jüdischen Autonomen Oblast"
+        ]
+    },
+    "primorje": {
+        "label": "Primorje",
+        "steps": [
+            {
+                "zoom": 4,
+                "lat": 45.46,
+                "lon": 135.2,
+                "title": "Primorje",
+                "text": "Die russische Küste ging zum Teil im See unter. Im Modell gehört der erhaltene Südteil der Felseninsel Rula zu Primorje. Die Nordspitze und der Inselgürtel zeigen die Verbindung zum Wall.",
+                "url": "https://de.maddraxikon.com/index.php?title=Rula&oldid=125867"
+            },
+            {
+                "zoom": 5,
+                "lat": 45.46,
+                "lon": 135.2,
+                "title": "Primorje",
+                "text": "An der Ostseite des Kraters blieb Rula als Insel erhalten. Die natürliche Küste und die späteren Lavaverbindungen bilden gemeinsam den östlichen Abschluss.",
+                "url": "https://de.maddraxikon.com/index.php?title=Rula&oldid=125867"
+            },
+            {
+                "zoom": 6,
+                "lat": 45.46,
+                "lon": 135.2,
+                "title": "Rula",
+                "text": "Rula liegt in Sichtweite des Festlands. Eine schmale Wasserstraße trennt die Insel von den Resten Sachalins.",
+                "url": "https://de.maddraxikon.com/index.php?title=Rula&oldid=125867"
+            },
+            {
+                "zoom": 7,
+                "lat": 45.46,
+                "lon": 135.2,
+                "title": "Felsenküste",
+                "text": "Der nördliche Wall trifft auf das Festland. Nach Süden reihen sich zwischen Rula und Kore Inseln und Atolle aneinander.",
+                "url": "https://de.maddraxikon.com/index.php?title=Rula&oldid=125867"
+            },
+            {
+                "zoom": 8,
+                "lat": 44.94,
+                "lon": 132.347,
+                "title": "Felsenküste",
+                "text": "Über die Klippen lief der Wall bis zur Felseninsel. Den genauen Übergang zwischen Felsen und Lava kennt man nicht.",
+                "url": "https://de.maddraxikon.com/index.php?title=Rula&oldid=125867"
+            },
+            {
+                "zoom": 9,
+                "lat": 44.94,
+                "lon": 132.347,
+                "title": "Inselhang",
+                "text": "Im Gegensatz zu den kahlen Felsen von Kore war Rula bewachsen. Die Karte legt die Pflanzen vor allem in geschützte Senken.",
+                "url": "https://de.maddraxikon.com/index.php?title=Rula&oldid=125867"
+            },
+            {
+                "zoom": 10,
+                "lat": 44.94,
+                "lon": 132.347,
+                "title": "Rula",
+                "text": "Vom Hang ist die Wasserfläche des Kratersees zu sehen. Jenseits des Inselrückens liegt die Pazifa-See.",
+                "url": "https://de.maddraxikon.com/index.php?title=Rula&oldid=125867"
+            },
+            {
+                "zoom": 11,
+                "lat": 44.94,
+                "lon": 132.347,
+                "title": "Rula",
+                "text": "Auf der Seeseite säumen schmale Buchten das Ufer. Die Ausdehnung dieser Buchten beruht auf dem Küstenmodell.",
+                "url": "https://de.maddraxikon.com/index.php?title=Rula&oldid=125867"
+            }
+        ],
+        "sites": [
+            "Rula",
+            "Wall vor Rula",
+            "Inselkette nach Kore"
+        ]
+    },
+    "kore": {
+        "label": "Kore",
+        "steps": [
+            {
+                "zoom": 4,
+                "lat": 41.43,
+                "lon": 127.45,
+                "title": "Kore",
+                "text": "Der Rest der koreanischen Küste bildet eine Insel vor Nipoo. Die Lavadrachen bezogen sie in den Wall ein. Der Kartenpunkt für das alte Korea liegt südlich der erhaltenen Insel.",
+                "url": "https://de.maddraxikon.com/index.php?title=Kore&oldid=125869"
+            },
+            {
+                "zoom": 5,
+                "lat": 41.43,
+                "lon": 127.45,
+                "title": "Kore",
+                "text": "Zwischen Cinna und Nipoo liegen die Überreste Kores. Der Wall schließt im Osten an die Atolle vor Rula an.",
+                "url": "https://de.maddraxikon.com/index.php?title=Kore&oldid=125869"
+            },
+            {
+                "zoom": 6,
+                "lat": 41.43,
+                "lon": 127.45,
+                "title": "Felseninsel",
+                "text": "Die Kartenposition berücksichtigt den in den Randmeeren bereits festgelegten Inselumriss. Das ältere Festland ist weitgehend verschwunden.",
+                "url": "https://de.maddraxikon.com/index.php?title=Kore&oldid=125869"
+            },
+            {
+                "zoom": 7,
+                "lat": 41.43,
+                "lon": 127.45,
+                "title": "Kore im Wall",
+                "text": "Die Lavadrachen bauten hier den Wall auf. Die beiden Wasserflächen haben seither unterschiedliche Geschichten.",
+                "url": "https://de.maddraxikon.com/index.php?title=Kore&oldid=125869"
+            },
+            {
+                "zoom": 8,
+                "lat": 40.05,
+                "lon": 125.501,
+                "title": "Kore im Wall",
+                "text": "Auf dem Weg nach Kore entdeckten Matt und Aiko Nebel über dem Inselgürtel. Ein Lavadrache brachte ihren Gleiter zum Absturz.",
+                "url": "https://de.maddraxikon.com/index.php?title=Kore&oldid=125869"
+            },
+            {
+                "zoom": 9,
+                "lat": 40.05,
+                "lon": 125.501,
+                "title": "Westspitze",
+                "text": "Die Felsinsel war kahl. Vor der Küste fischten noch kurz vor der Abriegelung Boote aus Nipoo.",
+                "url": "https://de.maddraxikon.com/index.php?title=Kore&oldid=125869"
+            },
+            {
+                "zoom": 10,
+                "lat": 40.05,
+                "lon": 125.501,
+                "title": "Westspitze von Kore",
+                "text": "Im Westen der Insel beobachtete ein Kundschafter das Aufsteigen von Gestein. Über die Wasserfläche wachten Todesrochen.",
+                "url": "https://de.maddraxikon.com/index.php?title=Kore&oldid=125869"
+            },
+            {
+                "zoom": 11,
+                "lat": 40.05,
+                "lon": 125.501,
+                "title": "Westspitze von Kore",
+                "text": "Von hier aus führt das Ortsblatt auf die Wasserseite des Walls. Die westliche Beobachtungsstelle liegt ungefähr zehn Kilometer vor der Spitze.",
+                "url": "https://de.maddraxikon.com/index.php?title=Kore&oldid=125869"
+            }
+        ],
+        "sites": [
+            "Westspitze von Kore",
+            "Vor der Westspitze",
+            "Die Insel im Wall"
+        ]
+    },
+    "mongolei": {
+        "label": "Mongolei",
+        "steps": [
+            {
+                "zoom": 4,
+                "lat": 47.54,
+                "lon": 99.45,
+                "title": "Mongolei",
+                "text": "Vom früheren Land ist im Kartenmodell vor allem die westliche Steppe erhalten. Die Ortsblätter folgen den Berichten über Makand, Karachoto und Lagtai sowie dem Dorf nördlich der Gobi.",
+                "url": "https://de.maddraxikon.com/index.php?title=Mongolei&oldid=118386"
+            },
+            {
+                "zoom": 5,
+                "lat": 47.54,
+                "lon": 99.45,
+                "title": "Mongolei",
+                "text": "Der Einschlag verschlang einen großen Teil der Mongolei. Im Westen blieb Steppe mit weit auseinanderliegenden Siedlungen.",
+                "url": "https://de.maddraxikon.com/index.php?title=Mongolei&oldid=118386"
+            },
+            {
+                "zoom": 6,
+                "lat": 47.54,
+                "lon": 99.45,
+                "title": "Lagtai",
+                "text": "Alte Handelswege verbanden die Orte. In Makand trafen sich die Reiter zum Naa’dam. Lagtai lag weiter östlich am Rand des Kraters.",
+                "url": "https://de.maddraxikon.com/index.php?title=Mongolei&oldid=118386"
+            },
+            {
+                "zoom": 7,
+                "lat": 47.338823,
+                "lon": 104.282227,
+                "title": "Steppe am See",
+                "text": "Das Hochland der westlichen Mongolei fällt zur Bucht von Lagtai ab. Nördlich der Gobi lag das Dorf der Drakullen.",
+                "url": "https://de.maddraxikon.com/index.php?title=Mongolei&oldid=118386"
+            },
+            {
+                "zoom": 8,
+                "lat": 47.338823,
+                "lon": 104.282227,
+                "title": "Steppe am See",
+                "text": "Der alte Ort und die vermutete Lage des Dorfes sind getrennt markiert. Die Küste folgt der Weltkarte von 2556.",
+                "url": "https://de.maddraxikon.com/index.php?title=Lagtai&oldid=107559"
+            },
+            {
+                "zoom": 9,
+                "lat": 47.338823,
+                "lon": 104.282227,
+                "title": "Ruinen",
+                "text": "Auf den Anhöhen rund um Lagtai hielten Familien Tiere in Koppeln. Die Menschen nutzten das Umland für den Ackerbau.",
+                "url": "https://de.maddraxikon.com/index.php?title=Lagtai&oldid=107559"
+            },
+            {
+                "zoom": 10,
+                "lat": 47.338823,
+                "lon": 104.282227,
+                "title": "Lagtai",
+                "text": "Die große Buddha-Statue blieb erhalten. Für ihre genaue Position in der Umgebung der Stadt gibt es keine Koordinate.",
+                "url": "https://de.maddraxikon.com/index.php?title=Lagtai&oldid=107559"
+            },
+            {
+                "zoom": 11,
+                "lat": 47.338823,
+                "lon": 104.282227,
+                "title": "Lagtai",
+                "text": "Am Feldrand und zwischen den Scheunen lagen die alten Ruinen. Die Markierung bezeichnet den überlieferten Ort.",
+                "url": "https://de.maddraxikon.com/index.php?title=Lagtai&oldid=107559"
+            }
+        ],
+        "sites": [
+            "Lagtai",
+            "Dorf der Drakullen",
+            "Höhle der Maschda",
+            "Makand",
+            "Karachoto",
+            "Austauschgebiet",
+            "Ausläufer des Altai"
+        ]
+    },
+    "cinna": {
+        "label": "Cinna",
+        "steps": [
+            {
+                "zoom": 4,
+                "lat": 36.81,
+                "lon": 112,
+                "title": "Cinna",
+                "text": "Der See überflutete Teile des alten China. Am Rand des Beckens türmte sich das Ringgebirge auf. Im Süden schlugen die Überlebenden von Miao City einen anderen Weg ein.",
+                "url": "https://de.maddraxikon.com/index.php?title=Cinna&oldid=118514"
+            },
+            {
+                "zoom": 5,
+                "lat": 36.81,
+                "lon": 112,
+                "title": "Cinna",
+                "text": "Das alte Kernland wurde stark verwüstet. Südlich des Kraters überstanden Teile einer Ebene die Katastrophe. Der Fluss Jiangtsekiang versorgt die Siedlungen.",
+                "url": "https://de.maddraxikon.com/index.php?title=Cinna&oldid=118514"
+            },
+            {
+                "zoom": 6,
+                "lat": 43.809,
+                "lon": 112.019,
+                "title": "Südrand",
+                "text": "Hinter dem Ringgebirge liegen die Schauplätze Peking, Grimm-Land, Guijang und Miao City. Ihre Ortsblätter führen zu den jeweiligen Kartenausschnitten.",
+                "url": "https://de.maddraxikon.com/index.php?title=Cinna&oldid=118514"
+            },
+            {
+                "zoom": 7,
+                "lat": 43.809,
+                "lon": 112.019,
+                "title": "Dünengürtel",
+                "text": "Am südlichen Kraterrand treffen die Ausläufer des Gebirges auf die Uferlandschaft. Die Küstenform ist dem bestehenden Weltbild entnommen.",
+                "url": "https://de.maddraxikon.com/index.php?title=Cinna&oldid=118514"
+            },
+            {
+                "zoom": 8,
+                "lat": 43.809,
+                "lon": 112.019,
+                "title": "Dünengürtel",
+                "text": "Im Süden traten im trockenen Becken Dampf und Hitze aus Erdspalten aus. Die Uferkarte zeigt den späteren Wasserstand.",
+                "url": "https://de.maddraxikon.com/index.php?title=Kratersee&oldid=125858"
+            },
+            {
+                "zoom": 9,
+                "lat": 43.809,
+                "lon": 112.019,
+                "title": "Dünen",
+                "text": "Zwischen den Höhen und dem Wasser lag ein Dünenstreifen. Sein Verlauf ist im Modell angenähert.",
+                "url": "https://de.maddraxikon.com/index.php?title=Kratersee&oldid=125858"
+            },
+            {
+                "zoom": 10,
+                "lat": 43.809,
+                "lon": 112.019,
+                "title": "Südstrand",
+                "text": "Die frühere tropische Vegetation wich Bäumen und niedrigem Bewuchs. Wo genau Dünen erhalten blieben, ist offen.",
+                "url": "https://de.maddraxikon.com/index.php?title=Kratersee&oldid=125858"
+            },
+            {
+                "zoom": 11,
+                "lat": 43.809,
+                "lon": 112.019,
+                "title": "Südstrand",
+                "text": "Wind verfrachtete den Sand entlang des offenen Ufers. Die heutige Lage des Küstensaums ist rekonstruiert.",
+                "url": "https://de.maddraxikon.com/index.php?title=Kratersee&oldid=125858"
+            }
+        ],
+        "sites": [
+            "Südstrand",
+            "Peking",
+            "Grimm-Land",
+            "Miao City",
+            "Guijang"
+        ]
+    },
+    "kasachstan": {
+        "label": "Kasachstan",
+        "steps": [
+            {
+                "zoom": 4,
+                "lat": 49,
+                "lon": 69.4,
+                "title": "Kasachstan",
+                "text": "Der Krater reichte laut Maddraxikon bis ins frühere Kasachstan. Auf der Weltkarte endet das Wasser weiter östlich. Hier bleiben die ursprünglichen Koordinaten zum Vergleich erhalten.",
+                "url": "https://de.maddraxikon.com/index.php?title=Kasachstan&oldid=117703"
+            },
+            {
+                "zoom": 5,
+                "lat": 49,
+                "lon": 69.4,
+                "title": "Kasachstan",
+                "text": "Kasachstan bildet den westlichen Bezugspunkt mehrerer Kratersee-Artikel. Das erhaltene Ufer der Weltkarte verläuft weit östlich dieser Koordinaten.",
+                "url": "https://de.maddraxikon.com/index.php?title=Kasachstan&oldid=117703"
+            },
+            {
+                "zoom": 6,
+                "lat": 51.166667,
+                "lon": 71.416667,
+                "title": "Esil",
+                "text": "Die ursprünglichen Punkte für Astaana, Ma’an’tschech und das Ringgebirge werden getrennt von den rekonstruierten Schauplätzen am See gezeigt.",
+                "url": "https://de.maddraxikon.com/index.php?title=Kasachstan&oldid=117703"
+            },
+            {
+                "zoom": 7,
+                "lat": 51.166667,
+                "lon": 71.416667,
+                "title": "Aqmola",
+                "text": "Am Esil entstand die Stadt, die später den Namen Weiße Stadt trug. Die ursprüngliche Position ist als Vergleich erhalten.",
+                "url": "https://de.maddraxikon.com/index.php?title=Kasachstan&oldid=117703"
+            },
+            {
+                "zoom": 8,
+                "lat": 51.166667,
+                "lon": 71.416667,
+                "title": "Aqmola",
+                "text": "Aus der Stadt stammte der Schutzanstrich, der das alte Astana nach dem Einschlag rekonstruieren konnte.",
+                "url": "https://de.maddraxikon.com/index.php?title=Astaana&oldid=125859"
+            },
+            {
+                "zoom": 9,
+                "lat": 51.166667,
+                "lon": 71.416667,
+                "title": "Stadtpunkt",
+                "text": "Die Mauern der wiederaufgebauten Stadt bestanden wie die Gebäude selbst aus winzigen Assemblern. Eine Mauer umgab das Zentrum.",
+                "url": "https://de.maddraxikon.com/index.php?title=Astaana&oldid=125859"
+            },
+            {
+                "zoom": 10,
+                "lat": 51.166667,
+                "lon": 71.416667,
+                "title": "Astaana am Esil",
+                "text": "Im Bajterek-Turm konnte man mit der Stadt in Kontakt treten. Die goldene Kugel des Turmes stellte das Ei des Vogels Samruk dar.",
+                "url": "https://de.maddraxikon.com/index.php?title=Astaana&oldid=125859"
+            },
+            {
+                "zoom": 11,
+                "lat": 51.166667,
+                "lon": 71.416667,
+                "title": "Astaana am Esil",
+                "text": "Die Pyramide des Friedens beherbergte eine Oper. Von den hohen Bauten des alten Astana ragte der goldene Astana Tower besonders heraus.",
+                "url": "https://de.maddraxikon.com/index.php?title=Astaana&oldid=125859"
+            }
+        ],
+        "sites": [
+            "Astaana am Esil",
+            "Ma’an’tschech in Kasachstan",
+            "Ringgebirge"
+        ]
+    }
+}

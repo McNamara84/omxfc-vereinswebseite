@@ -1,0 +1,124 @@
+/* Das Relief bleibt in Leaflet. Die Führung stellt ihm die zwei
+   Navigationszeilen und dieselbe Kartensteuerung zur Seite. */
+.mx-atlas[data-kratersee-active] {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr) clamp(304px, 24%, 360px);
+    min-height: 0;
+}
+[data-kratersee-active] #map {
+    grid-area: 2 / 1;
+    min-height: 0;
+    height: 100%;
+}
+.mx-atlas[data-kratersee-active] .journey-panel.journey-controls {
+    grid-area: 2 / 2;
+    position: relative;
+    inset: auto;
+    width: 100%;
+    max-width: none;
+    max-height: 100%;
+    border: 0;
+    border-radius: 0;
+}
+[data-kratersee-active] .journey-controls:has(.kratersee-card:not([hidden])) {
+    display: flex;
+    flex-direction: column;
+}
+[data-kratersee-active] .journey-controls > :not([hidden]) { flex-shrink: 0; }
+.mx-atlas[data-kratersee-active] :is(.map-feedback, .journey-overlay) { grid-area: 2 / 1 / 3 / 2; }
+.mx-atlas[data-kratersee-active] .country-unlock {
+    color: #fff9eb;
+    background: #0d2939;
+    border-color: #34717d;
+}
+.mx-atlas[data-kratersee-active] .country-unlock strong { color: #ffd080; }
+.kratersee-nav {
+    grid-column: 1 / -1;
+    background: #0d2939;
+    color: #fff9eb;
+    font: 650 15px/1.2 var(--font-sans);
+}
+.kratersee-nav > div, .kratersee-nav [role="group"] {
+    display: flex;
+    min-width: 0;
+}
+.kratersee-nav [role="group"] {
+    position: relative;
+    flex: 1;
+    overflow-x: auto;
+    scrollbar-width: thin;
+    scrollbar-color: #749fa8 transparent;
+}
+.kratersee-nav button {
+    flex: 1 0 auto;
+    padding: .8rem 1rem;
+    min-height: 46px;
+    cursor: pointer;
+}
+.kratersee-nav [data-close-guide] {
+    flex: none;
+    border-left: 1px solid #47707e;
+}
+.kratersee-nav [data-shores] button:first-child {
+    font: 700 20px/1.2 'Source Serif 4', serif;
+}
+@container map (min-width: 1080px) {
+    .kratersee-nav [data-shores] button { padding-inline: .5cqw; font-size: clamp(13px, 1.12cqw, 16px); }
+}
+.kratersee-nav [data-locked]::after {
+    content: "";
+    display: inline-block;
+    margin-left: .5em;
+    width: .44em;
+    height: .44em;
+    border: 1.5px solid #ffd080;
+    border-radius: 50%;
+    vertical-align: middle;
+}
+.kratersee-nav [data-stages] { background: #194654; }
+.kratersee-nav button:hover, .kratersee-nav [aria-pressed="true"] {
+    background: #28626c;
+    box-shadow: inset 0 -3px #ffd080;
+}
+.kratersee-nav [data-shores] [aria-pressed="true"] {
+    color: #0d2939;
+    background: #ffd080;
+}
+.kratersee-nav button:focus-visible { outline: 3px solid white; outline-offset: -4px; }
+.kratersee-nav [data-shores] [aria-pressed="true"]:focus-visible { outline-color: #0d2939; }
+.journey-panel [data-open-guide] {
+    width: 100%;
+    min-height: 44px;
+    justify-content: center;
+    border-block: 1px solid var(--rule);
+    color: var(--color-primary);
+}
+.kratersee-card { padding-bottom: 1rem; margin-top: auto; }
+.journey-panel .kratersee-card header {
+    display: block;
+    margin-inline: -16px;
+    padding: 1rem;
+    background: #dfeee9;
+    color: #0d2939;
+}
+.journey-panel .kratersee-card small { text-transform: uppercase; letter-spacing: .06em; color: #194654; }
+.kratersee-card h2 { font: 700 24px/1.2 'Source Serif 4', serif; margin-top: .5rem; }
+.kratersee-card p { margin: 1rem 0; font-weight: 450; line-height: 1.45; }
+.kratersee-card a { color: var(--color-primary); display: inline-block; padding-block: .8rem; }
+.kratersee-card button { width: 100%; }
+
+@container map (max-width: 900px) {
+    [data-kratersee-active] #map { grid-column: 1 / -1; }
+    .mx-atlas[data-kratersee-active] :is(.map-feedback, .journey-overlay) { grid-column: 1 / -1; }
+    .mx-atlas[data-kratersee-active] .map-feedback { bottom: 5rem; }
+    .mx-atlas[data-kratersee-active] .journey-panel.journey-controls {
+        grid-area: 3 / 1 / 4 / -1;
+        height: min(34dvh, 300px);
+        padding-inline: 16px;
+    }
+    .kratersee-nav button { padding: .6rem .8rem; }
+    .kratersee-nav [data-close-guide] { font-size: .85rem; }
+    .journey-panel .kratersee-card header { padding-block: .6rem; }
+    .kratersee-card p { margin: .6rem 0; }
+}

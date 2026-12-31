@@ -26,7 +26,7 @@ final readonly class MaddraxiversumFog
         private MaddraxiversumGeometry $geometry = new MaddraxiversumGeometry,
     ) {
         $this->countries = array_values(array_intersect(array_keys(MaddraxiversumAccess::COUNTRIES), $countries));
-        $this->sources = ['ittalya', ...$this->countries, ...self::SEAS];
+        $this->sources = ['ittalya', ...$this->countries, 'kratersee', ...self::SEAS];
     }
 
     public function allows(string $region): bool
@@ -51,7 +51,9 @@ final readonly class MaddraxiversumFog
 
     public static function maskPath(string $region): string
     {
-        $prefix = in_array($region, ['sveedi', 'thul-izela', 'new-york', 'new-jersey', 'sylvaania', 'district-of-columbia', 'maryland', 'floydaa', 'virginia', 'tennessee', 'north-carolina', 'south-carolina', 'georgia', 'texx', 'arkansas', 'new-mexico', 'oklahoma', 'arizona', 'nevada', 'calfoonien', 'oregon', 'washington', 'britisch-kolumbien', 'yukon', 'alaska', 'tschukotka', 'nordwest-territorien'], true) ? 'fog/' : '';
+        $separateMask = isset(MaddraxiversumAccess::COUNTRIES[$region])
+            && ! in_array($region, ['suizza', 'doyzland', 'beljeq', 'fraace', 'britana'], true);
+        $prefix = $separateMask ? 'fog/' : '';
 
         return resource_path("maps/maddraxiversum/{$prefix}{$region}.json");
     }
@@ -110,7 +112,13 @@ final readonly class MaddraxiversumFog
     {
         $region = $this->containingRegion($lat, $lon);
 
-        return $region === null ? null : explode('.', $region, 2)[0];
+        if ($region === null) {
+            return null;
+        }
+
+        // Der Kratersee hat sein eigenes Ufer. Wie freigeschaltetes Land
+        // überzeichnet es die alte Pazifikküste, gehört aber zum freien Wasser.
+        return str_starts_with($region, 'kratersee.') ? 'sea' : explode('.', $region, 2)[0];
     }
 
     public function contains(float $lat, float $lon): bool

@@ -11,23 +11,24 @@ export function purchaseViewport() {
         const saved = sessionStorage.getItem(viewportKey);
         if (!saved) return null;
         sessionStorage.removeItem(viewportKey);
-        const { lat, lng, zoom, cycle, search } = JSON.parse(saved);
+        const { lat, lng, zoom, cycle, search, kratersee } = JSON.parse(saved);
         if (Number.isFinite(lat) && Number.isFinite(lng) && L.latLngBounds(fogBounds).contains([lat, lng])
             && Number.isInteger(zoom) && zoom >= 0 && positionZoom({ lat, lng }, zoom) === zoom) {
             return {
                 lat, lng, zoom,
                 ...(Number.isInteger(cycle) && { cycle }),
                 ...(search === true && { search }),
+                ...(typeof kratersee === 'string' && { kratersee }),
             };
         }
     } catch { /* Die Karte funktioniert auch ohne Sitzungsspeicher. */ }
     return null;
 }
 
-function refreshMap(map, cycle, search) {
+function refreshMap(map, cycle, search, kratersee) {
     const { lat, lng } = map.getCenter();
     try {
-        sessionStorage.setItem(viewportKey, JSON.stringify({ lat, lng, zoom: map.getZoom(), cycle, search }));
+        sessionStorage.setItem(viewportKey, JSON.stringify({ lat, lng, zoom: map.getZoom(), cycle, search, kratersee }));
     } catch { /* Im privaten Modus ggf. mit dem Standardausschnitt starten. */ }
     // Auch eingebettete Ortsblätter und bereits geladene Kataloge erneuern.
     window.location.reload();
@@ -199,6 +200,7 @@ export function mountCountryOffers(root, map, signal, fog, refresh = refreshMap)
             if (status !== 201) throw new Error('Buchung nicht bestätigt.');
             if (selected.search) refresh(map, undefined, true);
             else if (selected.cycle) refresh(map, selected.cycle);
+            else if (root.parentElement.hasAttribute('data-kratersee-active')) refresh(map, undefined, undefined, selected.country);
             else refresh(map);
         } catch (failure) {
             if (signal.aborted) return;
@@ -206,6 +208,8 @@ export function mountCountryOffers(root, map, signal, fog, refresh = refreshMap)
             if (failure.response?.status === 422 && Array.isArray(data?.offers) && data.wallet) {
                 wallet = data.wallet;
                 offers = data.offers;
+                root.dataset.countryOffers = JSON.stringify(offers);
+                root.dispatchEvent(new Event('countryofferschange'));
                 redrawPending = true;
                 if (data.cycleOffers) {
                     root.dataset.cycleOffers = JSON.stringify(data.cycleOffers);

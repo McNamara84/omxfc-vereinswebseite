@@ -39,7 +39,7 @@ test('personal map layers do not leak through identical URLs or the admin world 
     $places = $this->mapPlaces();
     $catalog = File::json(resource_path('maps/maddraxiversum/places.json'));
     expect(array_column($places, 'name'))->toEqualCanonicalizing(array_column($catalog, 'name'))
-        ->and(array_filter($places, fn ($place) => $place['visibleWithFog']))->toHaveCount(59);
+        ->and(array_filter($places, fn ($place) => $place['visibleWithFog']))->toHaveCount(71);
     $this->getJson(route('maddraxiversum.labels', 'welt'))->assertOk()->assertSee('Doggarland');
     $this->actingAs($start)->getJson(route('maddraxiversum.labels', 'welt'))->assertForbidden();
 });

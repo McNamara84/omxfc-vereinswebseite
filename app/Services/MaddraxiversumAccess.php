@@ -59,6 +59,18 @@ final readonly class MaddraxiversumAccess
         'alaska' => [64.5, -153.8],
         'tschukotka' => [66.66667, 171.0],
         'nordwest-territorien' => [65.016667, -117.95],
+        'jakutien' => [66.0, 133.0],
+        'krasnojarsk' => [62.45, 96.3],
+        'irkutsk' => [55.8, 98.2],
+        'tuwa' => [52.3, 94.8],
+        'chabarowsk' => [56.43, 137.05],
+        'amur' => [52.22, 132.32],
+        'juedische-autonome-oblast' => [48.554, 134.46],
+        'primorje' => [45.46, 135.2],
+        'kore' => [41.43, 127.45],
+        'mongolei' => [47.54, 99.45],
+        'cinna' => [36.81, 112.0],
+        'kasachstan' => [49.0, 69.4],
     ];
 
     public bool $hasAccess;

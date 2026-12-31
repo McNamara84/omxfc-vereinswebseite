@@ -60,7 +60,7 @@
         <section>
             <img src="{{ asset('images/belohnungen/karte.svg') }}" alt="">
             <h3>Karte und Gewässer</h3>
-            <p>Ittalya und Unterwasserorte sowie Alanta-See, Nordmeer, Pazifa-See, Midaa-See und Südpolarmeer sind enthalten.</p>
+            <p>Ittalya und Unterwasserorte sowie Kratersee, Alanta-See, Nordmeer, Pazifa-See, Midaa-See und Südpolarmeer sind enthalten.</p>
         </section>
         <section>
             <img src="{{ asset('images/belohnungen/ort.svg') }}" alt="">

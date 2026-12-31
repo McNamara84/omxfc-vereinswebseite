@@ -91,6 +91,26 @@ it('keeps one focusable offer across the date line and falls back to the visible
     expect(offer()).toBeNull();
 });
 
+it('resumes the Kratersee guide only after confirming the individual purchase', async () => {
+    view(55, 117, 4);
+    root.parentElement.setAttribute('data-kratersee-active', '');
+    refresh = undefined;
+    const reload = vi.fn();
+    mount([{ country: 'jakutien', point: [66, 133], title: 'Jakutien', cost: 20 }]);
+    root.dispatchEvent(new CustomEvent('countryrequest', { detail: 'jakutien' }));
+    expect(http.post).not.toHaveBeenCalled();
+    vi.stubGlobal('window', { location: { reload } });
+    try {
+        http.post.mockResolvedValueOnce({ status: 201 });
+        confirm().click();
+        await Promise.resolve();
+        expect(reload).toHaveBeenCalledOnce();
+        expect(purchaseViewport()).toEqual({ lat: 55, lng: 117, zoom: 4, kratersee: 'jakutien' });
+    } finally {
+        vi.unstubAllGlobals();
+    }
+});
+
 it('buys the same country from the peninsula and keeps the Alaska viewport', async () => {
     view(63.69, -153.78, 5);
     const reload = vi.fn();

@@ -26,6 +26,9 @@ const MADDRAXIVERSUM_COUNTRY_PRICES = [
     ['south-carolina', 10], ['georgia', 10], ['texx', 10], ['arkansas', 10],
     ['new-mexico', 30], ['oklahoma', 30], ['arizona', 20], ['nevada', 20],
     ['calfoonien', 50], ['oregon', 20], ['washington', 20], ['britisch-kolumbien', 20], ['yukon', 20], ['alaska', 20], ['tschukotka', 20], ['nordwest-territorien', 20],
+    ['jakutien', 20], ['krasnojarsk', 20], ['irkutsk', 20], ['tuwa', 20],
+    ['chabarowsk', 20], ['amur', 20], ['juedische-autonome-oblast', 20], ['primorje', 20],
+    ['kore', 20], ['mongolei', 20], ['cinna', 20], ['kasachstan', 20],
 ];
 
 pest()->extend(TestCase::class)->use(MaddraxiversumControllerTestFixtures::class);
@@ -87,7 +90,7 @@ test('the catalogue and fog charge the same wallet only once in any order', func
         ->assertDontSee(['Kalskroona', 'Züri', 'Amerdaam', 'Plymeth']);
     $initial = $this->get('/maddraxiversum')->assertOk()->assertDontSee(['Kalskroona', 'Züri', 'Amerdaam', 'Plymeth']);
     expect($initial->headers->get('Cache-Control'))->toContain('private', 'no-store')
-        ->and($this->mapPlaces())->toHaveCount(59)
+        ->and($this->mapPlaces())->toHaveCount(71)
         ->and(array_column($initial->viewData('offers'), 'cost'))->toBe($countryPrices)
         ->and(array_column($initial->viewData('cycleOffers'), 'cost'))->toBe([10, 10, 10]);
     $url = route('maddraxiversum.purchase', 'sveedi');
@@ -97,14 +100,14 @@ test('the catalogue and fog charge the same wallet only once in any order', func
     expect($service->getAvailableBaxx($user))->toBe(20);
     $this->get('/maddraxiversum/orte')->assertOk()->assertSee('Kalskroona')->assertDontSee(['Züri', 'Kobenhachen']);
     $map = $this->get('/maddraxiversum')->assertOk()->assertDontSee(['Züri', 'Kobenhachen']);
-    expect($this->mapPlaces())->toHaveCount(72)
+    expect($this->mapPlaces())->toHaveCount(84)
         ->and(array_column($map->viewData('offers'), 'country'))->not->toContain('sveedi');
     Livewire::test(BelohnungenIndex::class)->set('area', 'maddraxiversum')->call('purchase', $suizza->id, 20)
         ->set('filter', 'freigeschaltet')->assertSee('Suizza')->assertSee('Sveedi')->assertDontSee('Doyzland');
     $this->postJson(route('maddraxiversum.purchase', 'suizza'), ['cost' => 20])->assertUnprocessable();
     $map = $this->actingAs($user->fresh())->get('/maddraxiversum')->assertOk();
     $this->get('/maddraxiversum/orte')->assertOk()->assertSee(['Kalskroona', 'Züri']);
-    expect($this->mapPlaces())->toHaveCount(77)
+    expect($this->mapPlaces())->toHaveCount(89)
         ->and($map->viewData('offers'))->toHaveCount(count(MaddraxiversumAccess::COUNTRIES) - 2)
         ->and($service->getAvailableBaxx($user))->toBe(0)
         ->and(RewardPurchase::where('user_id', $user->id)->count())->toBe(3)
@@ -123,7 +126,7 @@ test('honorary membership grants only the base and country purchases survive los
     $this->postJson(route('maddraxiversum.purchase', 'britana'), ['cost' => 50])->assertCreated();
     $this->get('/maddraxiversum/orte')->assertOk()->assertSee(['Plymeth', 'Subplymouth II'])->assertDontSee(['Caalaj', 'Le Havre']);
     $this->get('/maddraxiversum')->assertOk()->assertDontSee(['Caalaj', 'Le Havre']);
-    expect($this->mapPlaces())->toHaveCount(105)->and($service->getAvailableBaxx($user))->toBe(100);
+    expect($this->mapPlaces())->toHaveCount(117)->and($service->getAvailableBaxx($user))->toBe(100);
     Team::membersTeam()->users()->updateExistingPivot($user->id, ['role' => 'Mitglied']);
     $this->actingAs($user->fresh())->get('/maddraxiversum')->assertViewHas('showMap', false);
     Livewire::test(BelohnungenIndex::class)->set('area', 'maddraxiversum')->assertSee('Gekauft · Grundzugang fehlt')->call('purchase', $base->id, 100);
@@ -235,7 +238,7 @@ test('a migration and seeding preserve old purchases, country prices and manual 
         ->and(Reward::active()->whereIn('slug', MaddraxiversumAccess::slugs())->count())->toBe(count(MaddraxiversumAccess::slugs()) - 1)
         ->and(app(RewardService::class)->getAvailableBaxx($user))->toBe(0);
     $map = $this->actingAs($user)->get('/maddraxiversum')->assertOk();
-    expect($this->mapPlaces())->toHaveCount(59)->and($map->viewData('offers'))->toHaveCount(count(MaddraxiversumAccess::COUNTRIES))
+    expect($this->mapPlaces())->toHaveCount(71)->and($map->viewData('offers'))->toHaveCount(count(MaddraxiversumAccess::COUNTRIES))
         ->and($map->viewData('offers')[2]['notice'])->toBe('Erscheint mit dem nächsten Update');
     $region->update(['is_active' => false]);
     $extension->down();
@@ -268,6 +271,7 @@ test('a migration and seeding preserve old purchases, country prices and manual 
     ['alaska', '2026_12_31_150000_add_maddraxiversum_alaska.php'],
     ['tschukotka', '2026_12_31_160000_add_maddraxiversum_tschukotka.php'],
     ['nordwest-territorien', '2026_12_31_170000_add_maddraxiversum_nordwest_territorien.php'],
+    ['jakutien', '2026_12_31_190000_add_maddraxiversum_kratersee_anrainer.php'],
 ]);
 
 test('each country can be purchased first from the map at its own price', function (string $country, int $price): void {
