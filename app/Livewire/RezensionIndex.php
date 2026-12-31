@@ -17,7 +17,9 @@ use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Str;
 use Livewire\Attributes\Computed;
+use Livewire\Attributes\Locked;
 use Livewire\Attributes\Url;
 use Livewire\Component;
 
@@ -34,6 +36,10 @@ class RezensionIndex extends Component
 
     #[Url]
     public string $review_status = '';
+
+    /** @var list<string> Abschnitte, deren Bände schon in der Seite stehen. */
+    #[Locked]
+    public array $loadedSections = [];
 
     public function mount(): void
     {
@@ -54,6 +60,22 @@ class RezensionIndex extends Component
         $this->title_filter = '';
         $this->author = '';
         $this->review_status = '';
+        unset($this->library);
+    }
+
+    /** Lädt die Bände eines Abschnitts, sobald er zum ersten Mal aufgeklappt wird. */
+    public function loadSection(string $id): void
+    {
+        if (in_array($id, array_column($this->library['sections'], 'id'), true)) {
+            $this->markLoaded($id);
+        }
+    }
+
+    private function markLoaded(string $id): void
+    {
+        if (! in_array($id, $this->loadedSections, true)) {
+            $this->loadedSections[] = $id;
+        }
     }
 
     #[Computed]
@@ -106,7 +128,13 @@ class RezensionIndex extends Component
             ->get();
     }
 
-    public function render()
+    /**
+     * Romane der Hauptserie und alle Abschnitte in der Reihenfolge der Seite.
+     *
+     * @return array{novels: Collection<int, Book>, sections: list<array{id: string, title: string, books: Collection<int, Book>, open: bool}>}
+     */
+    #[Computed]
+    public function library(): array
     {
         $user = Auth::user();
         $teamId = app(MembersTeamProvider::class)->getMembersTeamOrAbort()->id;
@@ -155,6 +183,46 @@ class RezensionIndex extends Component
                 : (int) $cycleBooks->max('roman_number'))
             ->map(fn (Collection $cycleBooks): Collection => $cycleBooks->sortByDesc('roman_number'));
 
+        // Die Nebenreihen stehen hinter dem Zyklus, in dessen Zeit sie erschienen sind, sonst am Ende.
+        $spinOffs = [
+            ['id' => 'die-abenteurer', 'title' => 'Die Abenteurer', 'books' => $abenteurer, 'after' => ['Ursprung', 'Streiter']],
+            ['id' => 'mini-serie-2012', 'title' => 'Mini-Serie 2012', 'books' => $miniSeries2012, 'after' => ['Ursprung', 'Streiter']],
+            ['id' => 'mission-mars', 'title' => 'Mission Mars-Heftromane', 'books' => $missionMars, 'after' => ['Mars']],
+            ['id' => 'das-volk-der-tiefe', 'title' => 'Das Volk der Tiefe', 'books' => $volkDerTiefe, 'after' => ['Afra']],
+        ];
+        $sections = [];
+        foreach ($booksByCycle as $cycle => $cycleBooks) {
+            $sections[] = ['id' => Str::slug((string) $cycle), 'title' => $cycle.'-Zyklus', 'books' => $cycleBooks, 'open' => $sections === []];
+            foreach ($spinOffs as $key => $spinOff) {
+                if (in_array($cycle, $spinOff['after'], true)) {
+                    $sections[] = $spinOff;
+                    unset($spinOffs[$key]);
+                }
+            }
+        }
+        $sections = [...$sections, ...$spinOffs, ['id' => 'maddrax-hardcover', 'title' => 'Maddrax-Hardcover', 'books' => $hardcovers]];
+
+        return [
+            'novels' => $books,
+            'sections' => collect($sections)
+                ->filter(fn (array $section): bool => $section['books']->isNotEmpty())
+                ->map(fn (array $section): array => [
+                    'id' => $section['id'], 'title' => $section['title'], 'books' => $section['books'], 'open' => $section['open'] ?? false,
+                ])->values()->all(),
+        ];
+    }
+
+    public function render()
+    {
+        $user = Auth::user();
+        ['novels' => $books, 'sections' => $sections] = $this->library;
+        foreach ($sections as $section) {
+            // Der Browser merkt sich aufgeklappte Abschnitte. Sie dürfen nach einem Filterwechsel nicht leer sein.
+            if ($section['open']) {
+                $this->markLoaded($section['id']);
+            }
+        }
+
         // Die Cover-Suche hat eigene Rechte. Das Regal verwendet nur freigegebene Bewertungsbilder.
         $shelf = collect();
         $canRateCovers = config('cover-ratings.enabled') && app(CoverRatingAccessService::class)->hasMemberRole($user);
@@ -168,12 +236,7 @@ class RezensionIndex extends Component
         return view('livewire.rezension-index', [
             'shelf' => $shelf,
             'canRateCovers' => $canRateCovers,
-            'booksByCycle' => $booksByCycle,
-            'hardcovers' => $hardcovers,
-            'missionMars' => $missionMars,
-            'miniSeries2012' => $miniSeries2012,
-            'volkDerTiefe' => $volkDerTiefe,
-            'abenteurer' => $abenteurer,
+            'sections' => $sections,
         ])->layout('layouts.member', [
             'title' => 'Rezensionen – Offizieller MADDRAX Fanclub e. V.',
             'description' => 'Alle Vereinsrezensionen zu den Maddrax-Romanen im Überblick.',
