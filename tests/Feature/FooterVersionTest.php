@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Tests\Feature;
 
 use App\Support\ReleaseNotes;
+use Dom\HTMLDocument;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\Concerns\CreatesUserWithRole;
 use Tests\TestCase;
@@ -15,9 +16,17 @@ test('footer and member sidebar show the newest changelog version', function ():
     $version = ReleaseNotes::currentVersion(public_path('changelog.json'));
     expect($version)->not->toBe('0.0.0')->and(config('app.version'))->toBe($version);
 
-    $this->withoutVite()->get('/')->assertOk()->assertSeeText("Version {$version}")->assertSee('/changelog');
+    $public = $this->withoutVite()->get('/')->assertOk();
     $this->actingMember();
-    $this->get('/dashboard')->assertOk()->assertSeeText("OMXFC · Version {$version}");
+    $member = $this->get('/dashboard')->assertOk()->assertSeeText("OMXFC · Version {$version}");
+
+    foreach (['.mx-footer' => $public, '.mx-sidebar-footer' => $member] as $area => $response) {
+        $links = HTMLDocument::createFromString($response->getContent(), LIBXML_NOERROR)
+            ->querySelectorAll($area.' a[href="'.route('changelog').'"]');
+        expect($links->length)->toBe(1)
+            ->and(trim($links->item(0)->textContent))->toBe("Version {$version}")
+            ->and($links->item(0)->getAttribute('aria-label'))->toBe("Version {$version} – Changelog");
+    }
 });
 
 test('the version follows the publication date and survives missing or broken files', function (): void {

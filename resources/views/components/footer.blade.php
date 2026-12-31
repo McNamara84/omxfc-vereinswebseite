@@ -8,6 +8,6 @@
             <a href="{{ route('impressum') }}" wire:navigate>Impressum</a>
             <a href="{{ route('datenschutz') }}" wire:navigate>Datenschutz</a>
         </div>
-        <small>© {{ date('Y') }} OMXFC e. V. · <a href="{{ route('changelog') }}" wire:navigate>Changelog</a> · Version {{ $appVersion }}</small>
+        <small>© {{ date('Y') }} OMXFC e. V. · <a href="{{ route('changelog') }}" wire:navigate aria-label="Version {{ $appVersion }} – Changelog">Version {{ $appVersion }}</a></small>
     </div>
 </footer>
