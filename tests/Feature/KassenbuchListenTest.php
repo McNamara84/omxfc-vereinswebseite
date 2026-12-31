@@ -134,8 +134,8 @@ test('a page beyond the end shows the last page', function (): void {
     expect($page->get('members'))->toHaveCount(1);
     $this->kassenwart->currentTeam->users()->detach($members[0]);
     $page->call('$refresh');
-    expect($page->get('members'))->toHaveCount(25)->and($page->get('members')->currentPage())->toBe(1);
-    expect(Livewire::withQueryParams(['mitglieder' => 99])->test(KassenbuchIndex::class)->get('members'))->toHaveCount(25);
+    expect($page->get('members'))->toHaveCount(25)->and($page->get('members')->currentPage())->toBe(1)
+        ->and(Livewire::withQueryParams(['mitglieder' => 99])->test(KassenbuchIndex::class)->get('members'))->toHaveCount(25);
 });
 
 test('saving a payment returns to the same page', function (): void {
