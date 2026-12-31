@@ -91,6 +91,7 @@ class MaddraxiversumController extends Controller
 
         return response()->view('maddraxiversum.index', [
             'showMap' => $fog !== null,
+            'kratersee' => $fog ? $this->kraterseeGuide($fog, array_column($offers, 'country')) : [],
             'millan' => $fog && MaddraxiversumAtlas::Millan->available(),
             'zueri' => $fog && ($fog->allows('suizza') || $context['canRevealWorld']) && MaddraxiversumAtlas::Zueri->available(),
             'personalZueri' => $fog?->allows('suizza'),
@@ -121,6 +122,24 @@ class MaddraxiversumController extends Controller
             'canRevealWorld' => $context['canRevealWorld'],
             'rewardConfiguration' => $this->maddraxiversumBaxxService->getMemberConfiguration(),
         ], 200, ['Cache-Control' => 'private, no-store']);
+    }
+
+    /** @param list<string> $offers */
+    private function kraterseeGuide(MaddraxiversumFog $fog, array $offers): array
+    {
+        $guide = File::json(resource_path('maps/maddraxiversum/kratersee-guide.json'));
+        foreach ($guide as $key => $region) {
+            if ($fog->allows($key)) {
+                continue;
+            }
+            if (in_array($key, $offers, true)) {
+                $guide[$key] = ['label' => $region['label']];
+            } else {
+                unset($guide[$key]);
+            }
+        }
+
+        return $guide;
     }
 
     /** Die Orte dürfen im Browser liegen bleiben, werden aber bei jedem Aufruf neu bestätigt. */
@@ -823,6 +842,9 @@ class MaddraxiversumController extends Controller
             $tile = $this->overlayBlock($tile, 'nordmeer', $level, $x, $y, $scale);
             // Am Übergang zur Nordsee die modellierten Inseln wie Doggarland erhalten.
             $tile = $this->overlayBlock($tile, 'alanta', $level, $x, $y, $scale);
+            // Ein gemeinsames Relief für das Becken und alle Anrainer. Die
+            // persönlichen Grenzen werden erst in der Zielauflösung maskiert.
+            $tile = $this->overlayBlock($tile, 'kratersee', $level, $x, $y, $scale);
             if ($level === self::SEA_ZOOM && $level < $z && $tile !== null) {
                 // Die hochskalierte Tiefenkarte muss ihre korrigierten Blockränder behalten.
                 $tile = $this->overlayBlock($tile, 'uebergaenge', $level, $x, $y, $scale);

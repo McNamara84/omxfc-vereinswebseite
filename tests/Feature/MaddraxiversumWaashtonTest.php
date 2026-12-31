@@ -35,13 +35,15 @@ test('Thul’Izela unlocks the three island sites and the local stages of MX 28 
 
     $buyer = $this->actingMember('Ehrenmitglied', 10);
     $this->grantJourneyCycles($buyer, [2]);
-    $this->actingAs($buyer)->postJson(route('maddraxiversum.purchase', 'thul-izela'), ['cost' => 10])
+    $this->actingAs($buyer);
+    $base = array_column($this->mapPlaces(), 'name');
+    $this->postJson(route('maddraxiversum.purchase', 'thul-izela'), ['cost' => 10])
         ->assertCreated()->assertExactJson(['cost' => 10]);
     expect(app(RewardService::class)->getAvailableBaxx($buyer))->toBe(0);
     $visible = imagecreatefromstring($this->get($tile)->assertOk()->streamedContent());
     expect(imagecolorat($visible, 214, 18))->toBeGreaterThan(0);
     $places = collect($this->mapPlaces())->keyBy('name');
-    expect($places)->toHaveCount(62)
+    expect($places->keys()->all())->toEqualCanonicalizing([...$base, 'Thul’reygavee', 'Lager der Izekos', 'Eiskuppel'])
         ->and($places['Thul’reygavee']['nearby'])->toBe(['Eiskuppel'])
         ->and($places['Lager der Izekos'])->toMatchArray(['minZoom' => 9, 'lat' => 64.0085, 'lon' => -22.251])
         ->and($places['Eiskuppel']['layouts'][11]['offset'])->toBe([0, -34])

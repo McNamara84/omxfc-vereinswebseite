@@ -296,10 +296,13 @@ export function mountMapPlaces(root, catalog, map, cityToggle, signal, fog = tru
         panel.scrollTop = card.offsetTop + card.offsetHeight > panel.clientHeight ? card.offsetTop : 0;
         find('#place-title').focus({ preventScroll: true });
         const compact = mobile.matches;
-        map.panInside(marker.getLatLng(), {
-            paddingTopLeft: [40, compact ? panel.offsetHeight + 40 : 40],
-            paddingBottomRight: [compact ? 44 : panel.offsetWidth + 44, 64], animate: false,
-        });
+        // In der Kratersee-Führung liegt die Seitenleiste außerhalb der Karte.
+        if (!root.parentElement.hasAttribute('data-kratersee-active')) {
+            map.panInside(marker.getLatLng(), {
+                paddingTopLeft: [40, compact ? panel.offsetHeight + 40 : 40],
+                paddingBottomRight: [compact ? 44 : panel.offsetWidth + 44, 64], animate: false,
+            });
+        }
         map.fire('placepanelchange', { place: place.name });
     }
 
@@ -467,6 +470,7 @@ export function mountMapPlaces(root, catalog, map, cityToggle, signal, fog = tru
     }, { once: true });
     render();
     return {
+        close,
         replaces: name => byName.has(name) || aliases.has(name) || replaced.has(name),
         setFog(active) {
             fog = active;

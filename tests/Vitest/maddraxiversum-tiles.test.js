@@ -4,6 +4,11 @@ import { mountMaddraxiversum } from '../../resources/js/maddraxiversum';
 
 // Use Leaflet's grid here. Calling createTile directly skips its bounds check and wrapping.
 it.each([
+    ['Kratersee, open water', 55, 117, 3379, 1295],
+    ['Standort des Wandlers', 57.5, 120, 3413, 1244],
+    ['Kristallfestung', 62.028, 129.4173, 3520, 1141],
+    ['Lagtai', 47.338823, 104.282227, 3234, 1434],
+    ['Bucht der Jüdischen Autonomen Oblast', 48.52, 134.146, 3574, 1414],
     ['Torkur', 61.932837, -175.472616, 51, 1144],
     ['Torkur east of 180°', 61.932837, 184.527384, 51, 1144],
     ['Bering Sea west of −180°', 62.1655, -183.0322, 4061, 1138],

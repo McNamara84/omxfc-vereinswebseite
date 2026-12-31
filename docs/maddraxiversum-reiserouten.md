@@ -121,7 +121,9 @@ Im [Yukon-Territorium](maddraxiversum-yukon.md) sind die Romanmarker für MX 65 
 
 Mit [Alaska](maddraxiversum-alaska.md) und dem dritten Zyklus erscheinen die Romanmarker für MX 64, 69 und 70. Die Missionsstation teilt ihren neuen Uferpunkt mit dem Übergang zu MX 65. Am Porcupine folgt der Panzer ab der Rettung dem Tal bis Fort Yukon. Matt und Aruula gehen dort getrennt auf die Suche. Die geschätzte Fahrt nach Berbow folgt Tälern und Pässen. Ein Fußweg verbindet die Schmiede mit dem Hafen. Die PUUTIN und das Beiboot haben eigene Etappen. Am Strand beginnt der Fußweg aus MX 72.
 
-[Tschukotka](maddraxiversum-tschukotka.md) zeigt mit Zyklus 3 die Landung am Steinstrand, den rund 180 km langen Marsch, die geschätzte Erkundung und die Flucht mit der Planierraupe. Der Marker von MX 72 liegt auf der Arena. An den Koppeln beginnt der Yakk-Ritt aus MX 73. Mit Nebel endet die Linie an der Westgrenze. Die Furt und der Romanmarker an den Sireenen-Felsen bleiben außerhalb der Freigabe.
+[Tschukotka](maddraxiversum-tschukotka.md) zeigt mit Zyklus 3 die Landung am Steinstrand, den rund 180 km langen Marsch, die geschätzte Erkundung und die Flucht mit der Planierraupe. Der Marker von MX 72 liegt auf der Arena. An den Koppeln beginnt der Yakk-Ritt aus MX 73. Wer von den beiden Gebieten nur Tschukotka besitzt, sieht den Ritt bis zur Westgrenze.
+
+[Jakutien am Kratersee](plans/maddraxiversum-kratersee-2556.md) ergänzt mit Zyklus 3 die Furt und den Romanmarker an den Sireenen-Felsen (MX 73). Mit Zyklus 4 kommen dort die Marker von MX 75, 79 und 83 hinzu. Für den Tauchgang von MX 82 genügt neben Zyklus 4 der Grundzugang zum See.
 
 Grundlage für die 50 Romane und 64 Etappen sind die korrigierten Pläne `docs/plans/reiserouten/3-Expedition.md` und `docs/plans/reiserouten/4-Kratersee.md`. Der [Figma-Entwurf](https://www.figma.com/design/6Tau95fWdKDKxEzYjIWRUk/Maddraxiversum?node-id=271-230) und das [Prüfblatt](https://www.figma.com/design/6Tau95fWdKDKxEzYjIWRUk/Maddraxiversum?node-id=272-205) zeigen die Umsetzung am Kratersee.
 

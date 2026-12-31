@@ -108,6 +108,7 @@ test('a map feedback link grants its recipients only the reported layer without 
     $query = '?'.parse_url($url, PHP_URL_QUERY);
     $this->actingAs($recipient)->get('/maddraxiversum')->assertViewHas('showMap', false);
     $this->get($url)->assertOk()->assertViewHas('review', $position)->assertViewHas('showMap', true)
+        ->assertViewHas('kratersee', fn (array $regions) => array_keys($regions) === ['sea'])
         ->assertSee('data-feedback-position')->assertDontSee('data-map-feedback')->assertDontSee('data-world-tile-url')
         ->assertDontSee('data-country-offers')->assertDontSee('data-country-dialog')->assertDontSee('Züri')
         ->assertSee(route('maddraxiversum.labels', 'ittalya').$query, false);

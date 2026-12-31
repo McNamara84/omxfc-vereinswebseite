@@ -50,7 +50,8 @@
         {"name": "Anden", "region": "world", "kind": "range", "lat": -4.03962, "lon": -76.11328, "width": 61, "size": 14, "spacing": 2.1, "angle": 63},
         {"name": "Ural", "region": "world", "kind": "range", "lat": 59.44508, "lon": 59.41406, "width": 44, "size": 13, "spacing": 2.3, "angle": -82},
         {"name": "Transantarktisches Gebirge", "region": "world", "kind": "range", "lat": -82.40242, "lon": 152.57813, "width": 267, "size": 14, "spacing": 1.65, "angle": 44},
-        {"name": "Rocky Mountains", "region": "world", "kind": "range", "lat": 41, "lon": -113, "width": 137, "size": 12, "spacing": 1.3, "angle": 51}
+        {"name": "Rocky Mountains", "region": "world", "kind": "range", "lat": 41, "lon": -113, "width": 137, "size": 12, "spacing": 1.3, "angle": 51},
+        {"name": "Kratersee", "region": "sea", "kind": "sea", "lat": 55, "lon": 117, "width": 98, "size": 17, "spacing": 1.5, "focus": {"lat": 57.5, "lon": 120, "zoom": 9}}
     ],
     "4": [
         {"name": "Nordpolarmeer", "region": "sea", "kind": "sea", "lat": 82.8, "lon": 7.5, "width": 208, "size": 27, "scene": {"title": "Nordpolarmeer", "body": "Auf der Weltkarte endet die Projektion bei 85,05° Nord. Die Polansicht zeigt auch das Meer jenseits dieser Grenze. Ihr Mittelpunkt ist der geografische Nordpol des bisherigen Gradnetzes.", "source": "MX 51", "url": "https://de.maddraxikon.com/index.php?title=Erde&oldid=124235", "polar": true}, "alternatives": [
@@ -97,14 +98,17 @@
         {"name": "Ural", "region": "world", "kind": "range", "lat": 56.60789, "lon": 59.85352, "width": 47, "size": 14, "spacing": 2.6, "angle": -79},
         {"name": "Pyrenäen", "region": "fraace", "kind": "range", "lat": 42.94034, "lon": -1.14258, "width": 80, "size": 13, "spacing": 1.3, "angle": 5},
         {"name": "Altai", "region": "world", "kind": "range", "lat": 48.74895, "lon": 86.30859, "width": 58, "size": 15, "spacing": 3.5, "angle": 17},
-        {"name": "Ringgebirge", "region": "world", "kind": "range", "lat": 59.57885, "lon": 98.08594, "width": 171, "size": 18, "spacing": 4.6, "angle": -77},
+        {"name": "Ringgebirge", "region": "krasnojarsk", "kind": "range", "lat": 59.57885, "lon": 98.08594, "width": 171, "size": 18, "spacing": 4.6, "angle": -77},
         {"name": "Werchojansker Gebirge", "region": "world", "kind": "range", "lat": 65.54937, "lon": 140.36133, "width": 196, "size": 12.5, "spacing": 1.3, "angle": 22},
         {"name": "Rocky Mountains", "region": "world", "kind": "range", "lat": 44.8, "lon": -111.5, "width": 178, "size": 15, "spacing": 2.1, "angle": 50},
         {"name": "Appalachen", "region": "world", "kind": "range", "lat": 38, "lon": -80.6, "width": 113, "size": 14, "spacing": 1.9, "angle": -48},
         {"name": "Anden", "region": "world", "kind": "range", "lat": -14.5, "lon": -72.6, "width": 75, "size": 17, "spacing": 2.8, "angle": 57},
         {"name": "Transantarktisches Gebirge", "region": "world", "kind": "range", "lat": -82.8, "lon": 158, "width": 292, "size": 15, "spacing": 2, "angle": 44},
         {"name": "Hindukusch", "region": "world", "kind": "range", "lat": 36.22, "lon": 68.65, "width": 102, "size": 13, "spacing": 1.5, "angle": -32},
-        {"name": "Himalaya", "region": "world", "kind": "range", "lat": 28.8, "lon": 86.1, "width": 104, "size": 16, "spacing": 2.6, "angle": 14}
+        {"name": "Himalaya", "region": "world", "kind": "range", "lat": 28.8, "lon": 86.1, "width": 104, "size": 16, "spacing": 2.6, "angle": 14},
+        {"name": "Kratersee", "region": "sea", "kind": "sea", "lat": 55, "lon": 117, "width": 185, "size": 32, "spacing": 1.5, "focus": {"lat": 57.5, "lon": 120, "zoom": 9}},
+        {"name": "Cinna", "region": "cinna", "kind": "country", "lat": 36.81, "lon": 112, "width": 59, "size": 14, "spacing": 1.0, "focus": {"lat": 43.809, "lon": 112.019, "zoom": 12}},
+        {"name": "Kasachstan", "region": "kasachstan", "kind": "country", "lat": 49, "lon": 69.4, "width": 107, "size": 14, "spacing": 1.0, "focus": {"lat": 51.166667, "lon": 71.416667, "zoom": 12}}
     ],
     "5": [
         {"name": "Nordwest-Territorium", "region": "nordwest-territorien", "kind": "region", "lat": 62.93, "lon": -117.4, "width": 212, "size": 14, "spacing": 1.3, "focus": {"lat": 67.433333, "lon": -134.883333, "zoom": 8}},
@@ -183,11 +187,17 @@
         {"name": "Himalaya", "region": "world", "kind": "range", "lat": 29.7, "lon": 85.4, "width": 126, "size": 18, "spacing": 4, "angle": 14},
         {"name": "Ural", "region": "world", "kind": "range", "lat": 58.58544, "lon": 58.97461, "width": 64, "size": 17, "spacing": 4.7, "angle": -83},
         {"name": "Altai", "region": "world", "kind": "range", "lat": 48.75, "lon": 86.31, "width": 61, "size": 16, "spacing": 3.5, "angle": 17},
-        {"name": "Ringgebirge", "region": "world", "kind": "range", "lat": 59.58, "lon": 98.09, "width": 190, "size": 20, "spacing": 5.1, "angle": -77},
+        {"name": "Ringgebirge", "region": "krasnojarsk", "kind": "range", "lat": 59.58, "lon": 98.09, "width": 190, "size": 20, "spacing": 5.1, "angle": -77},
         {"name": "Werchojansker Gebirge", "region": "world", "kind": "range", "lat": 65.55, "lon": 140.36, "width": 245, "size": 15, "spacing": 2, "angle": 22},
         {"name": "Richardson Mountains", "region": "world", "kind": "range", "lat": 67.583333, "lon": -136.9, "width": 211, "size": 14, "spacing": 1.5, "angle": 53},
         {"name": "Sierra Nevada", "region": "world", "kind": "range", "lat": 37.64, "lon": -119.55, "width": 131, "size": 14, "spacing": 1.6, "angle": 59},
-        {"name": "Ozark Mountains", "region": "world", "kind": "range", "lat": 37.182202, "lon": -92.515869, "width": 169, "size": 14, "spacing": 2.2, "angle": -14}
+        {"name": "Ozark Mountains", "region": "world", "kind": "range", "lat": 37.182202, "lon": -92.515869, "width": 169, "size": 14, "spacing": 2.2, "angle": -14},
+        {"name": "Kratersee", "region": "sea", "kind": "sea", "lat": 55, "lon": 117, "width": 208, "size": 36, "spacing": 1.5, "focus": {"lat": 57.5, "lon": 120, "zoom": 9}},
+        {"name": "Jakutien", "region": "jakutien", "kind": "region", "lat": 66, "lon": 133, "width": 88, "size": 14, "spacing": 1.0, "focus": {"lat": 62.033333, "lon": 129.733333, "zoom": 12}},
+        {"name": "Krasnojarsk", "region": "krasnojarsk", "kind": "region", "lat": 62.45, "lon": 96.3, "width": 116, "size": 14, "spacing": 1.0, "focus": {"lat": 59.064, "lon": 98.829, "zoom": 12}},
+        {"name": "Mongolei", "region": "mongolei", "kind": "country", "lat": 47.54, "lon": 99.45, "width": 88, "size": 14, "spacing": 1.0, "focus": {"lat": 47.338823, "lon": 104.282227, "zoom": 12}},
+        {"name": "Cinna", "region": "cinna", "kind": "country", "lat": 36.81, "lon": 112, "width": 69, "size": 17, "spacing": 1.0, "focus": {"lat": 43.809, "lon": 112.019, "zoom": 12}},
+        {"name": "Kasachstan", "region": "kasachstan", "kind": "country", "lat": 49, "lon": 69.4, "width": 127, "size": 17, "spacing": 1.0, "focus": {"lat": 51.166667, "lon": 71.416667, "zoom": 12}}
     ],
     "6": [
         {"name": "Nordwest-Territorium", "region": "nordwest-territorien", "kind": "region", "lat": 62.93, "lon": -117.4, "width": 244, "size": 16, "spacing": 1.3, "focus": {"lat": 67.433333, "lon": -134.883333, "zoom": 8}},
@@ -340,8 +350,16 @@
         {"name": "Taurusgebirge", "region": "world", "kind": "range", "lat": 37, "lon": 33.5, "width": 177, "size": 17, "spacing": 3, "angle": -3},
         {"name": "Ural", "region": "world", "kind": "range", "lat": 58.58544, "lon": 58.97461, "width": 71, "size": 19, "spacing": 5.3, "angle": -83},
         {"name": "Altai", "region": "world", "kind": "range", "lat": 48.75, "lon": 86.31, "width": 69, "size": 17, "spacing": 4.5, "angle": 17},
-        {"name": "Ringgebirge", "region": "world", "kind": "range", "lat": 59.58, "lon": 98.09, "width": 207, "size": 21, "spacing": 6.1, "angle": -77},
-        {"name": "Werchojansker Gebirge", "region": "world", "kind": "range", "lat": 65.55, "lon": 140.36, "width": 282, "size": 17, "spacing": 2.5, "angle": 22}
+        {"name": "Ringgebirge", "region": "krasnojarsk", "kind": "range", "lat": 59.58, "lon": 98.09, "width": 207, "size": 21, "spacing": 6.1, "angle": -77},
+        {"name": "Werchojansker Gebirge", "region": "world", "kind": "range", "lat": 65.55, "lon": 140.36, "width": 282, "size": 17, "spacing": 2.5, "angle": 22},
+        {"name": "Kratersee", "region": "sea", "kind": "sea", "lat": 55, "lon": 117, "width": 185, "size": 32, "spacing": 1.5, "focus": {"lat": 57.5, "lon": 120, "zoom": 9}},
+        {"name": "Jakutien", "region": "jakutien", "kind": "region", "lat": 66, "lon": 133, "width": 104, "size": 17, "spacing": 1.0, "focus": {"lat": 62.033333, "lon": 129.733333, "zoom": 12}},
+        {"name": "Krasnojarsk", "region": "krasnojarsk", "kind": "region", "lat": 62.45, "lon": 96.3, "width": 139, "size": 17, "spacing": 1.0, "focus": {"lat": 59.064, "lon": 98.829, "zoom": 12}},
+        {"name": "Tuwa", "region": "tuwa", "kind": "region", "lat": 52.3, "lon": 94.8, "width": 50, "size": 14, "spacing": 1.0, "focus": {"lat": 52.95, "lon": 97.2371, "zoom": 12}},
+        {"name": "Kore", "region": "kore", "kind": "country", "lat": 41.43, "lon": 127.45, "width": 50, "size": 14, "spacing": 1.0, "focus": {"lat": 40.05, "lon": 125.501, "zoom": 12}},
+        {"name": "Mongolei", "region": "mongolei", "kind": "country", "lat": 47.54, "lon": 99.45, "width": 104, "size": 17, "spacing": 1.0, "focus": {"lat": 47.338823, "lon": 104.282227, "zoom": 12}},
+        {"name": "Cinna", "region": "cinna", "kind": "country", "lat": 36.81, "lon": 112, "width": 80, "size": 20, "spacing": 1.0, "focus": {"lat": 43.809, "lon": 112.019, "zoom": 12}},
+        {"name": "Kasachstan", "region": "kasachstan", "kind": "country", "lat": 49, "lon": 69.4, "width": 148, "size": 20, "spacing": 1.0, "focus": {"lat": 51.166667, "lon": 71.416667, "zoom": 12}}
     ],
     "7": [
         {"name": "Nordwest-Territorium", "region": "nordwest-territorien", "kind": "region", "lat": 62.93, "lon": -117.4, "width": 313, "size": 21, "spacing": 1.3, "focus": {"lat": 67.433333, "lon": -134.883333, "zoom": 12}},
@@ -513,7 +531,23 @@
         {"name": "Azoren", "region": "world", "kind": "island", "lat": 39.19794, "lon": -27.64329, "width": 81, "size": 23},
         {"name": "São Miguel", "region": "world", "kind": "island", "lat": 37.51816, "lon": -25.43504, "width": 120, "size": 23},
         {"name": "Kattegat", "kind": "sea", "lat": 57.13624, "lon": 11.39282, "width": 109, "size": 27},
-        {"name": "Finnischer Meerbusen", "kind": "sea", "lat": 59.922, "lon": 26.059, "width": 181, "size": 19}
+        {"name": "Finnischer Meerbusen", "kind": "sea", "lat": 59.922, "lon": 26.059, "width": 181, "size": 19},
+        {"name": "Kratersee", "region": "sea", "kind": "sea", "lat": 55, "lon": 117, "width": 150, "size": 26, "spacing": 1.5, "focus": {"lat": 57.5, "lon": 120, "zoom": 9}},
+        {"name": "Jakutien", "region": "jakutien", "kind": "region", "lat": 66, "lon": 133, "width": 120, "size": 20, "spacing": 1.0, "focus": {"lat": 62.033333, "lon": 129.733333, "zoom": 12}},
+        {"name": "Krasnojarsk", "region": "krasnojarsk", "kind": "region", "lat": 62.45, "lon": 96.3, "width": 161, "size": 20, "spacing": 1.0, "focus": {"lat": 59.064, "lon": 98.829, "zoom": 12}},
+        {"name": "Irkutsk", "region": "irkutsk", "kind": "region", "lat": 55.8, "lon": 98.2, "width": 78, "size": 14, "spacing": 1.0, "focus": {"lat": 56.73, "lon": 98.843, "zoom": 12}},
+        {"name": "Tuwa", "region": "tuwa", "kind": "region", "lat": 52.3, "lon": 94.8, "width": 58, "size": 17, "spacing": 1.0, "focus": {"lat": 52.95, "lon": 97.2371, "zoom": 12}},
+        {"name": "Chabarowsk", "region": "chabarowsk", "kind": "region", "lat": 56.43, "lon": 137.05, "width": 107, "size": 14, "spacing": 1.0, "focus": {"lat": 55.25, "lon": 134.568, "zoom": 12}},
+        {"name": "Primorje", "region": "primorje", "kind": "region", "lat": 45.46, "lon": 135.2, "width": 88, "size": 14, "spacing": 1.0, "focus": {"lat": 44.94, "lon": 132.347, "zoom": 12}},
+        {"name": "Kore", "region": "kore", "kind": "country", "lat": 41.43, "lon": 127.45, "width": 58, "size": 17, "spacing": 1.0, "focus": {"lat": 40.05, "lon": 125.501, "zoom": 12}},
+        {"name": "Mongolei", "region": "mongolei", "kind": "country", "lat": 47.54, "lon": 99.45, "width": 120, "size": 20, "spacing": 1.0, "focus": {"lat": 47.338823, "lon": 104.282227, "zoom": 12}},
+        {"name": "Cinna", "region": "cinna", "kind": "country", "lat": 36.81, "lon": 112, "width": 90, "size": 23, "spacing": 1.0, "focus": {"lat": 43.809, "lon": 112.019, "zoom": 12}},
+        {"name": "Kasachstan", "region": "kasachstan", "kind": "country", "lat": 49, "lon": 69.4, "width": 168, "size": 23, "spacing": 1.0, "focus": {"lat": 51.166667, "lon": 71.416667, "zoom": 12}},
+        {"name": "Lena", "region": "jakutien", "kind": "river", "lat": 63.51, "lon": 129.51, "width": 57, "size": 16, "angle": -74, "focus": {"lat": 64.45, "lon": 129.67, "zoom": 12}},
+        {"name": "Ko’yma", "region": "jakutien", "kind": "river", "lat": 65.55, "lon": 151.91, "width": 81, "size": 16, "angle": -86},
+        {"name": "Gobi", "region": "mongolei", "kind": "landscape", "lat": 43.8, "lon": 100.66, "width": 60, "size": 17, "spacing": 2.1},
+        {"name": "Ringgebirge", "region": "krasnojarsk", "kind": "range", "lat": 59.58, "lon": 98.09, "width": 170, "size": 19, "spacing": 2.1, "angle": -77},
+        {"name": "Werchojansker Gebirge", "region": "jakutien", "kind": "range", "lat": 64.25, "lon": 133.7, "width": 236, "size": 17, "angle": -41}
     ],
     "8": [
         {"name": "Nordwest-Territorium", "region": "nordwest-territorien", "kind": "region", "lat": 62.93, "lon": -117.4, "width": 350, "size": 24, "spacing": 1.3, "focus": {"lat": 67.433333, "lon": -134.883333, "zoom": 12}},
@@ -724,7 +758,24 @@
         {"name": "Männerinsel", "region": "sea", "kind": "island", "lat": 55.015, "lon": 14.975, "width": 138, "size": 23, "scene": {"title": "Die Insel der Lauscher", "body": "Zwischen Doyzland und den Dreizehn Inseln liegt die Männerinsel. Das Meer verschlang Teile von Gudhjem und etwa die Hälfte der Häuser von Rønne.", "source": "MX 656", "url": "https://de.maddraxikon.com/index.php?title=M%C3%A4nnerinsel&oldid=124354"}, "focus": {"lat": 55.102, "lon": 14.703, "zoom": 12}},
         {"name": "Jamaika", "region": "world", "kind": "island", "lat": 18.3109, "lon": -77.26249, "width": 91, "size": 23},
         {"name": "Puerto Rico", "region": "world", "kind": "island", "lat": 18.24761, "lon": -66.46944, "width": 128, "size": 23},
-        {"name": "Kuba", "region": "world", "kind": "island", "lat": 21.54319, "lon": -79.65751, "width": 60, "size": 23}
+        {"name": "Kuba", "region": "world", "kind": "island", "lat": 21.54319, "lon": -79.65751, "width": 60, "size": 23},
+        {"name": "Kratersee", "region": "sea", "kind": "sea", "lat": 55, "lon": 117, "width": 150, "size": 26, "spacing": 1.5, "focus": {"lat": 57.5, "lon": 120, "zoom": 9}},
+        {"name": "Jakutien", "region": "jakutien", "kind": "region", "lat": 66, "lon": 133, "width": 137, "size": 23, "spacing": 1.0, "focus": {"lat": 62.033333, "lon": 129.733333, "zoom": 12}},
+        {"name": "Krasnojarsk", "region": "krasnojarsk", "kind": "region", "lat": 62.45, "lon": 96.3, "width": 184, "size": 23, "spacing": 1.0, "focus": {"lat": 59.064, "lon": 98.829, "zoom": 12}},
+        {"name": "Irkutsk", "region": "irkutsk", "kind": "region", "lat": 55.8, "lon": 98.2, "width": 92, "size": 17, "spacing": 1.0, "focus": {"lat": 56.73, "lon": 98.843, "zoom": 12}},
+        {"name": "Tuwa", "region": "tuwa", "kind": "region", "lat": 52.3, "lon": 94.8, "width": 66, "size": 20, "spacing": 1.0, "focus": {"lat": 52.95, "lon": 97.2371, "zoom": 12}},
+        {"name": "Chabarowsk", "region": "chabarowsk", "kind": "region", "lat": 56.43, "lon": 137.05, "width": 127, "size": 17, "spacing": 1.0, "focus": {"lat": 55.25, "lon": 134.568, "zoom": 12}},
+        {"name": "Amur", "region": "amur", "kind": "region", "lat": 52.22, "lon": 132.32, "width": 50, "size": 14, "spacing": 1.0, "focus": {"lat": 52.421, "lon": 131.493, "zoom": 12}},
+        {"name": "Primorje", "region": "primorje", "kind": "region", "lat": 45.46, "lon": 135.2, "width": 104, "size": 17, "spacing": 1.0, "focus": {"lat": 44.94, "lon": 132.347, "zoom": 12}},
+        {"name": "Kore", "region": "kore", "kind": "country", "lat": 41.43, "lon": 127.45, "width": 66, "size": 20, "spacing": 1.0, "focus": {"lat": 40.05, "lon": 125.501, "zoom": 12}},
+        {"name": "Mongolei", "region": "mongolei", "kind": "country", "lat": 47.54, "lon": 99.45, "width": 137, "size": 23, "spacing": 1.0, "focus": {"lat": 47.338823, "lon": 104.282227, "zoom": 12}},
+        {"name": "Cinna", "region": "cinna", "kind": "country", "lat": 36.81, "lon": 112, "width": 90, "size": 23, "spacing": 1.0, "focus": {"lat": 43.809, "lon": 112.019, "zoom": 12}},
+        {"name": "Kasachstan", "region": "kasachstan", "kind": "country", "lat": 49, "lon": 69.4, "width": 168, "size": 23, "spacing": 1.0, "focus": {"lat": 51.166667, "lon": 71.416667, "zoom": 12}},
+        {"name": "Lena", "region": "jakutien", "kind": "river", "lat": 63.51, "lon": 129.51, "width": 57, "size": 16, "angle": -74, "focus": {"lat": 64.45, "lon": 129.67, "zoom": 12}},
+        {"name": "Ko’yma", "region": "jakutien", "kind": "river", "lat": 65.55, "lon": 151.91, "width": 81, "size": 16, "angle": -86},
+        {"name": "Gobi", "region": "mongolei", "kind": "landscape", "lat": 43.8, "lon": 100.66, "width": 60, "size": 17, "spacing": 2.1},
+        {"name": "Ringgebirge", "region": "krasnojarsk", "kind": "range", "lat": 59.58, "lon": 98.09, "width": 170, "size": 19, "spacing": 2.1, "angle": -77},
+        {"name": "Werchojansker Gebirge", "region": "jakutien", "kind": "range", "lat": 64.25, "lon": 133.7, "width": 236, "size": 17, "angle": -41}
     ],
     "9": [
         {"name": "Großer Bärensee", "region": "nordwest-territorien", "kind": "sea", "lat": 65.126, "lon": -123.114, "width": 164, "size": 17, "spacing": 0.6, "focus": {"lat": 65.159, "lon": -123.266, "zoom": 12}},
@@ -913,7 +964,19 @@
         {"name": "Kattegat", "kind": "sea", "lat": 57.3695, "lon": 10.9259, "width": 109, "size": 27},
         {"name": "Ilha de Maracá", "region": "world", "kind": "island", "lat": 2.07884, "lon": -50.41317, "width": 160, "size": 23},
         {"name": "Brasiil", "region": "world", "kind": "country", "lat": 1.32387, "lon": -51.30581, "width": 111, "size": 23, "uppercase": true, "spacing": 3},
-        {"name": "Männerinsel", "region": "sea", "kind": "island", "lat": 55.127, "lon": 14.95, "width": 138, "size": 23, "scene": {"title": "Die Insel der Lauscher", "body": "Zwischen Doyzland und den Dreizehn Inseln liegt die Männerinsel. Das Meer verschlang Teile von Gudhjem und etwa die Hälfte der Häuser von Rønne.", "source": "MX 656", "url": "https://de.maddraxikon.com/index.php?title=M%C3%A4nnerinsel&oldid=124354"}, "focus": {"lat": 55.102, "lon": 14.703, "zoom": 12}}
+        {"name": "Männerinsel", "region": "sea", "kind": "island", "lat": 55.127, "lon": 14.95, "width": 138, "size": 23, "scene": {"title": "Die Insel der Lauscher", "body": "Zwischen Doyzland und den Dreizehn Inseln liegt die Männerinsel. Das Meer verschlang Teile von Gudhjem und etwa die Hälfte der Häuser von Rønne.", "source": "MX 656", "url": "https://de.maddraxikon.com/index.php?title=M%C3%A4nnerinsel&oldid=124354"}, "focus": {"lat": 55.102, "lon": 14.703, "zoom": 12}},
+        {"name": "Kratersee", "region": "sea", "kind": "sea", "lat": 55, "lon": 117, "width": 150, "size": 26, "spacing": 1.5, "focus": {"lat": 57.5, "lon": 120, "zoom": 12}},
+        {"name": "Irkutsk", "region": "irkutsk", "kind": "region", "lat": 55.8, "lon": 98.2, "width": 107, "size": 20, "spacing": 1.0, "focus": {"lat": 56.73, "lon": 98.843, "zoom": 12}},
+        {"name": "Tuwa", "region": "tuwa", "kind": "region", "lat": 52.3, "lon": 94.8, "width": 74, "size": 23, "spacing": 1.0, "focus": {"lat": 52.95, "lon": 97.2371, "zoom": 12}},
+        {"name": "Chabarowsk", "region": "chabarowsk", "kind": "region", "lat": 56.43, "lon": 137.05, "width": 148, "size": 20, "spacing": 1.0, "focus": {"lat": 55.25, "lon": 134.568, "zoom": 12}},
+        {"name": "Amur", "region": "amur", "kind": "region", "lat": 52.22, "lon": 132.32, "width": 58, "size": 17, "spacing": 1.0, "focus": {"lat": 52.421, "lon": 131.493, "zoom": 12}},
+        {"name": "Primorje", "region": "primorje", "kind": "region", "lat": 45.46, "lon": 135.2, "width": 120, "size": 20, "spacing": 1.0, "focus": {"lat": 44.94, "lon": 132.347, "zoom": 12}},
+        {"name": "Kore", "region": "kore", "kind": "country", "lat": 41.43, "lon": 127.45, "width": 74, "size": 23, "spacing": 1.0, "focus": {"lat": 40.05, "lon": 125.501, "zoom": 12}},
+        {"name": "Lena", "region": "jakutien", "kind": "river", "lat": 63.51, "lon": 129.51, "width": 57, "size": 16, "angle": -74, "focus": {"lat": 64.45, "lon": 129.67, "zoom": 12}},
+        {"name": "Ko’yma", "region": "jakutien", "kind": "river", "lat": 65.55, "lon": 151.91, "width": 81, "size": 16, "angle": -86},
+        {"name": "Gobi", "region": "mongolei", "kind": "landscape", "lat": 43.8, "lon": 100.66, "width": 60, "size": 17, "spacing": 2.1},
+        {"name": "Ringgebirge", "region": "krasnojarsk", "kind": "range", "lat": 59.58, "lon": 98.09, "width": 170, "size": 19, "spacing": 2.1, "angle": -77},
+        {"name": "Werchojansker Gebirge", "region": "jakutien", "kind": "range", "lat": 64.25, "lon": 133.7, "width": 236, "size": 17, "angle": -41}
     ],
     "10": [
         {"name": "Großer Bärensee", "region": "nordwest-territorien", "kind": "sea", "lat": 65.126, "lon": -123.114, "width": 164, "size": 17, "spacing": 0.6, "focus": {"lat": 65.159, "lon": -123.266, "zoom": 12}},
@@ -1117,7 +1180,15 @@
         {"name": "Faial", "region": "world", "kind": "island", "lat": 38.58593, "lon": -28.72483, "width": 56, "size": 23},
         {"name": "Brasiil", "region": "world", "kind": "country", "lat": 0.41197, "lon": -51.25713, "width": 111, "size": 23, "uppercase": true, "spacing": 3},
         {"name": "Sylt", "region": "doyzland", "kind": "island", "lat": 54.9129, "lon": 8.33743, "width": 44, "size": 23},
-        {"name": "Eisiger Sund", "region": "sveedi", "kind": "sea", "lat": 56.0122401, "lon": 15.7151669, "width": 145, "size": 27}
+        {"name": "Eisiger Sund", "region": "sveedi", "kind": "sea", "lat": 56.0122401, "lon": 15.7151669, "width": 145, "size": 27},
+        {"name": "Kratersee", "region": "sea", "kind": "sea", "lat": 55, "lon": 117, "width": 150, "size": 26, "spacing": 1.5, "focus": {"lat": 57.5, "lon": 120, "zoom": 12}},
+        {"name": "Amur", "region": "amur", "kind": "region", "lat": 52.22, "lon": 132.32, "width": 66, "size": 20, "spacing": 1.0, "focus": {"lat": 52.421, "lon": 131.493, "zoom": 12}},
+        {"name": "Jüdische Autonome Oblast", "region": "juedische-autonome-oblast", "kind": "region", "lat": 48.554, "lon": 134.46, "width": 240, "size": 14, "spacing": 1.0, "focus": {"lat": 48.52, "lon": 134.146, "zoom": 12}},
+        {"name": "Lena", "region": "jakutien", "kind": "river", "lat": 63.51, "lon": 129.51, "width": 57, "size": 16, "angle": -74, "focus": {"lat": 64.45, "lon": 129.67, "zoom": 12}},
+        {"name": "Ko’yma", "region": "jakutien", "kind": "river", "lat": 65.55, "lon": 151.91, "width": 81, "size": 16, "angle": -86},
+        {"name": "Gobi", "region": "mongolei", "kind": "landscape", "lat": 43.8, "lon": 100.66, "width": 60, "size": 17, "spacing": 2.1},
+        {"name": "Ringgebirge", "region": "krasnojarsk", "kind": "range", "lat": 59.58, "lon": 98.09, "width": 170, "size": 19, "spacing": 2.1, "angle": -77},
+        {"name": "Werchojansker Gebirge", "region": "jakutien", "kind": "range", "lat": 64.25, "lon": 133.7, "width": 236, "size": 17, "angle": -41}
     ],
     "11": [
         {"name": "Großer Bärensee", "region": "nordwest-territorien", "kind": "sea", "lat": 65.126, "lon": -123.114, "width": 164, "size": 17, "spacing": 0.6, "focus": {"lat": 65.159, "lon": -123.266, "zoom": 12}},
@@ -1314,7 +1385,14 @@
             {"lat": 55.991, "lon": 15.878},
             {"lat": 55.91491, "lon": 16.10428}
         ]},
-        {"name": "Marsh Island", "region": "world", "kind": "island", "lat": 29.58615, "lon": -91.82773, "width": 141, "size": 23}
+        {"name": "Marsh Island", "region": "world", "kind": "island", "lat": 29.58615, "lon": -91.82773, "width": 141, "size": 23},
+        {"name": "Kratersee", "region": "sea", "kind": "sea", "lat": 55, "lon": 117, "width": 150, "size": 26, "spacing": 1.5, "focus": {"lat": 57.5, "lon": 120, "zoom": 12}},
+        {"name": "Jüdische Autonome Oblast", "region": "juedische-autonome-oblast", "kind": "region", "lat": 48.554, "lon": 134.46, "width": 289, "size": 17, "spacing": 1.0, "focus": {"lat": 48.52, "lon": 134.146, "zoom": 12}},
+        {"name": "Lena", "region": "jakutien", "kind": "river", "lat": 63.51, "lon": 129.51, "width": 57, "size": 16, "angle": -74, "focus": {"lat": 64.45, "lon": 129.67, "zoom": 12}},
+        {"name": "Ko’yma", "region": "jakutien", "kind": "river", "lat": 65.55, "lon": 151.91, "width": 81, "size": 16, "angle": -86},
+        {"name": "Gobi", "region": "mongolei", "kind": "landscape", "lat": 43.8, "lon": 100.66, "width": 60, "size": 17, "spacing": 2.1},
+        {"name": "Ringgebirge", "region": "krasnojarsk", "kind": "range", "lat": 59.58, "lon": 98.09, "width": 170, "size": 19, "spacing": 2.1, "angle": -77},
+        {"name": "Werchojansker Gebirge", "region": "jakutien", "kind": "range", "lat": 64.25, "lon": 133.7, "width": 236, "size": 17, "angle": -41}
     ],
     "12": [
         {"name": "Großer Bärensee", "region": "nordwest-territorien", "kind": "sea", "lat": 65.126, "lon": -123.114, "width": 164, "size": 17, "spacing": 0.6, "focus": {"lat": 65.159, "lon": -123.266, "zoom": 12}},
@@ -1610,6 +1688,12 @@
         {"name": "Picoo", "region": "world", "kind": "island", "lat": 38.50241, "lon": -28.31148, "width": 64, "size": 23},
         {"name": "Faial", "region": "world", "kind": "island", "lat": 38.58205, "lon": -28.72358, "width": 56, "size": 23},
         {"name": "Alto de Pico", "region": "world", "kind": "peak", "lat": 38.469, "lon": -28.398, "width": 121, "size": 19, "volcano": true, "elevation": "2.335 m"},
-        {"name": "Doggarland", "region": "world", "kind": "island", "lat": 60.84, "lon": 2.65, "width": 126, "size": 23}
+        {"name": "Doggarland", "region": "world", "kind": "island", "lat": 60.84, "lon": 2.65, "width": 126, "size": 23},
+        {"name": "Kratersee", "region": "sea", "kind": "sea", "lat": 55, "lon": 117, "width": 150, "size": 26, "spacing": 1.5, "focus": {"lat": 57.5, "lon": 120, "zoom": 12}},
+        {"name": "Lena", "region": "jakutien", "kind": "river", "lat": 63.51, "lon": 129.51, "width": 57, "size": 16, "angle": -74, "focus": {"lat": 64.45, "lon": 129.67, "zoom": 12}},
+        {"name": "Ko’yma", "region": "jakutien", "kind": "river", "lat": 65.55, "lon": 151.91, "width": 81, "size": 16, "angle": -86},
+        {"name": "Gobi", "region": "mongolei", "kind": "landscape", "lat": 43.8, "lon": 100.66, "width": 60, "size": 17, "spacing": 2.1},
+        {"name": "Ringgebirge", "region": "krasnojarsk", "kind": "range", "lat": 59.58, "lon": 98.09, "width": 170, "size": 19, "spacing": 2.1, "angle": -77},
+        {"name": "Werchojansker Gebirge", "region": "jakutien", "kind": "range", "lat": 64.25, "lon": 133.7, "width": 236, "size": 17, "angle": -41}
     ]
 }
