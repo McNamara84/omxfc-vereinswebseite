@@ -217,9 +217,10 @@
                             @if(count($bundle->photos ?? []) > 0)
                                 <div class="p-4 bg-base-200 flex gap-3 overflow-x-auto">
                                     @foreach($bundle->photos as $photo)
-                                        <img src="{{ Storage::disk('public')->url($photo) }}"
+                                        <img src="{{ \App\Models\BookOffer::photoUrl($photo, \App\Enums\ImageVariant::Small) }}"
                                             alt="Foto des Stapel-Angebots"
-                                            class="w-24 h-24 object-cover rounded flex-shrink-0">
+                                            class="w-24 h-24 object-cover rounded flex-shrink-0"
+                                            loading="lazy">
                                     @endforeach
                                 </div>
                             @endif
@@ -285,9 +286,9 @@
                                 @if($hasPhotos)
                                 x-data="{
                                     isOpen: false,
-                                    idx: 0,
+                                    idx: null,
                                     photos: @js(collect($photos)->map(fn($p, $i) => [
-                                        'src' => Storage::disk('public')->url($p),
+                                        'src' => \App\Models\BookOffer::photoUrl($p, \App\Enums\ImageVariant::Large),
                                         'label' => 'Foto ' . ($i + 1) . ' von ' . $bookDescription,
                                     ])->values()),
                                     open(i) { this.idx = i; this.isOpen = true; },
@@ -301,7 +302,7 @@
                                     <ul class="grid grid-cols-3 gap-2 sm:grid-cols-2">
                                         @foreach($photos as $photoIndex => $photoPath)
                                             @php
-                                                $thumbnailSrc = Storage::disk('public')->url($photoPath);
+                                                $thumbnailSrc = \App\Models\BookOffer::photoUrl($photoPath, \App\Enums\ImageVariant::Small);
                                                 $photoNumber = $photoIndex + 1;
                                                 $thumbnailLabel = "Foto {$photoNumber} von {$bookDescription}";
                                             @endphp

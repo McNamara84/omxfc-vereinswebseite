@@ -25,6 +25,7 @@ test('New York unlocks Nuu’ork, both falls and MX 25–26 while the Kanda bank
     $falls = '/maddraxiversum/karte/ittalya/12/1148/1503';
     $harbour = '/maddraxiversum/karte/ittalya/12/1205/1540';
     $this->actingAs($member)->get('/maddraxiversum')->assertDontSee('Grancentation')->assertDontSee('Calypso');
+    $this->get('/maddraxiversum/orte')->assertOk()->assertDontSee(['Grancentation', 'Calypso']);
     $this->getJson($labels)->assertOk()->assertDontSee('Nigaara Falls')->assertDontSee('Long Island');
     $initial = $this->getJson($journeys)->assertOk()->json();
     expect(array_column($initial['books'], 'number'))->not->toContain(25, 26)
@@ -41,7 +42,7 @@ test('New York unlocks Nuu’ork, both falls and MX 25–26 while the Kanda bank
     expect(imagecolorat($bay, 250, 4))->toBeGreaterThan(0)
         ->and(imagecolorat($bay, 137, 94))->toBeGreaterThan(0)
         ->and(imagecolorat($bay, 124, 94))->toBeGreaterThan(0);
-    $places = collect($this->get('/maddraxiversum')->assertOk()->viewData('places'))->keyBy('name');
+    $places = collect($this->mapPlaces())->keyBy('name');
     expect($places)->toHaveCount(66)
         ->and($places['Nuu’ork']['minZoom'])->toBe(7)
         ->and($places['Nuu’ork']['nearby'])->toHaveCount(6)
@@ -73,7 +74,9 @@ test('Sylvaania unlocks twelve places, its terrain and MX 27 without the neighbo
     $labels = route('maddraxiversum.labels', 'ittalya');
     $journeys = route('maddraxiversum.journeys', 'ittalya');
     $valley = '/maddraxiversum/karte/ittalya/12/1153/1550';
-    $initial = $this->get('/maddraxiversum')->assertOk()->assertDontSee('Millers Crossing')->viewData('places');
+    $this->get('/maddraxiversum/orte')->assertOk()->assertDontSee('Millers Crossing');
+    $this->get('/maddraxiversum')->assertOk()->assertDontSee('Millers Crossing');
+    $initial = $this->mapPlaces();
     $this->getJson($labels)->assertOk()->assertDontSee('Sylvaania');
     $this->getJson($journeys)->assertOk()->assertDontSee('Phillia');
     $hidden = imagecreatefromstring($this->get($valley)->assertOk()->streamedContent());
@@ -81,8 +84,9 @@ test('Sylvaania unlocks twelve places, its terrain and MX 27 without the neighbo
 
     $this->postJson(route('maddraxiversum.purchase', 'sylvaania'), ['cost' => 10])
         ->assertCreated()->assertExactJson(['cost' => 10]);
-    $map = $this->get('/maddraxiversum')->assertOk()->assertSee('data-place-plan="Oorvisto"', false)->assertSee('Millers Crossing');
-    $places = collect($map->viewData('places'))->keyBy('name');
+    $map = $this->get('/maddraxiversum')->assertOk()->assertSee('data-place-plan="Oorvisto"', false);
+    $this->get('/maddraxiversum/orte')->assertOk()->assertSee('Millers Crossing');
+    $places = collect($this->mapPlaces())->keyBy('name');
     expect(app(RewardService::class)->getAvailableBaxx($user))->toBe(0)
         ->and(array_column($map->viewData('offers'), 'country'))->toContain('new-york', 'new-jersey')->not->toContain('sylvaania')
         ->and($places->keys()->diff(array_column($initial, 'name'))->values()->all())->toEqualCanonicalizing([
@@ -125,7 +129,7 @@ test('New Jersey costs 10 Baxx independently of New York and the free Alanta-See
     $labels = route('maddraxiversum.labels', 'ittalya');
     $avalon = '/maddraxiversum/karte/ittalya/12/1198/1563';
     $this->actingAs($member);
-    $before = $this->get('/maddraxiversum')->assertOk()->viewData('places');
+    $before = $this->mapPlaces();
     expect(array_column($before, 'name'))->toContain('Drytor', 'Hykton', 'Bunker der Keloids')
         ->not->toContain('Atlantic City', 'Avalon', 'Perth Amboy');
     $this->getJson($labels)->assertOk()->assertDontSee('New Jersey')->assertDontSee('Raritan River');
@@ -138,7 +142,8 @@ test('New Jersey costs 10 Baxx independently of New York and the free Alanta-See
         ->assertCreated()->assertExactJson(['cost' => 10]);
     expect(app(RewardService::class)->getAvailableBaxx($member))->toBe(0);
     $map = $this->get('/maddraxiversum')->assertOk()->assertDontSee('Grancentation');
-    $places = collect($map->viewData('places'))->keyBy('name');
+    $this->get('/maddraxiversum/orte')->assertOk()->assertDontSee('Grancentation');
+    $places = collect($this->mapPlaces())->keyBy('name');
     expect($places->keys()->diff(array_column($before, 'name'))->values()->all())
         ->toEqualCanonicalizing(['Atlantic City', 'Avalon', 'Perth Amboy'])
         ->and($places['Atlantic City'])->toMatchArray(['type' => 'city', 'minZoom' => 7])

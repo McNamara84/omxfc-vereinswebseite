@@ -3,6 +3,7 @@
 namespace App\Livewire;
 
 use App\Enums\Role;
+use App\Livewire\Concerns\PaginatesLists;
 use App\Models\BaxxEarningRule;
 use App\Models\BaxxPackage;
 use App\Models\Download;
@@ -19,8 +20,9 @@ use App\Services\ReviewBaxxService;
 use App\Services\RewardService;
 use App\Services\Romantausch\RomantauschBaxxService;
 use Carbon\Carbon;
+use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Database\Eloquent\Builder;
-use Illuminate\Support\Collection;
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
@@ -34,7 +36,10 @@ use Livewire\WithFileUploads;
 
 class BelohnungenAdmin extends Component
 {
+    use PaginatesLists;
     use WithFileUploads;
+
+    private const array TABS = ['rewards', 'rules', 'packages', 'purchases', 'statistics', 'downloads'];
 
     private const array PURCHASE_SORT_COLUMNS = [
         'cost_baxx' => 'cost_baxx',
@@ -170,14 +175,35 @@ class BelohnungenAdmin extends Component
         abort_unless(Auth::user()?->hasRole(Role::Admin), 403);
     }
 
-    #[Computed]
-    public function rewards(): \Illuminate\Database\Eloquent\Collection
+    public function updated(string $property): void
     {
-        return Reward::orderBy('sort_order')
-            ->orderBy('cost_baxx')
-            ->withCount(['activePurchases as purchase_count'])
-            ->with(['threeDModel:id,name,reward_id', 'fanfiction:id,title,reward_id', 'download:id,title'])
-            ->get();
+        if (str_starts_with($property, 'purchase')) {
+            $this->resetPage('freischaltungen');
+        }
+    }
+
+    /** All rewards, for the filter and the map offers. */
+    #[Computed]
+    public function rewards(): Collection
+    {
+        return $this->rewardQuery()->get();
+    }
+
+    #[Computed]
+    public function rewardRows(): LengthAwarePaginator
+    {
+        return $this->pageOf(
+            $this->rewardQuery()
+                ->withCount(['activePurchases as purchase_count'])
+                ->with(['threeDModel:id,name,reward_id', 'fanfiction:id,title,reward_id', 'download:id,title']),
+            'belohnungen',
+        );
+    }
+
+    /** @return Builder<Reward> */
+    private function rewardQuery(): Builder
+    {
+        return Reward::query()->orderBy('sort_order')->orderBy('cost_baxx')->orderBy('id');
     }
 
     #[Computed]
@@ -187,7 +213,7 @@ class BelohnungenAdmin extends Component
     }
 
     #[Computed]
-    public function earningRules(): \Illuminate\Database\Eloquent\Collection
+    public function earningRules(): Collection
     {
         return BaxxEarningRule::query()
             ->whereNotIn('action_key', $this->managedMaddraxikonActionKeys())
@@ -196,7 +222,7 @@ class BelohnungenAdmin extends Component
     }
 
     #[Computed]
-    public function reviewSpecialOffers(): \Illuminate\Database\Eloquent\Collection
+    public function reviewSpecialOffers(): Collection
     {
         return ReviewBaxxSpecialOffer::query()
             ->orderByDesc('is_active')
@@ -217,7 +243,7 @@ class BelohnungenAdmin extends Component
     }
 
     #[Computed]
-    public function maddraxiversumSpecialOffers(): \Illuminate\Database\Eloquent\Collection
+    public function maddraxiversumSpecialOffers(): Collection
     {
         return MaddraxiversumBaxxSpecialOffer::query()
             ->orderByDesc('is_active')
@@ -238,7 +264,7 @@ class BelohnungenAdmin extends Component
     }
 
     #[Computed]
-    public function romantauschSpecialOffers(): \Illuminate\Database\Eloquent\Collection
+    public function romantauschSpecialOffers(): Collection
     {
         return RomantauschBaxxSpecialOffer::query()
             ->orderBy('action_key')
@@ -260,7 +286,7 @@ class BelohnungenAdmin extends Component
     }
 
     #[Computed]
-    public function purchases(): Collection
+    public function purchases(): LengthAwarePaginator
     {
         $sort = $this->normalizedSort(
             $this->purchaseSortBy,
@@ -268,12 +294,13 @@ class BelohnungenAdmin extends Component
             ['column' => 'purchased_at', 'direction' => 'desc'],
         );
 
-        return $this->purchaseQuery()
-            ->with(['user', 'reward', 'refundedByUser'])
-            ->orderBy($sort['column'], $sort['direction'])
-            ->orderByDesc('id')
-            ->limit(100)
-            ->get();
+        return $this->pageOf(
+            $this->purchaseQuery()
+                ->with(['user', 'reward', 'refundedByUser'])
+                ->orderBy($sort['column'], $sort['direction'])
+                ->orderByDesc('id'),
+            'freischaltungen',
+        );
     }
 
     #[Computed]
@@ -320,7 +347,7 @@ class BelohnungenAdmin extends Component
     }
 
     #[Computed]
-    public function downloads(): \Illuminate\Database\Eloquent\Collection
+    public function downloads(): Collection
     {
         $sort = $this->normalizedSort(
             $this->downloadSortBy,
@@ -375,7 +402,7 @@ class BelohnungenAdmin extends Component
      * + der aktuell verknüpfte Download beim Bearbeiten.
      */
     #[Computed]
-    public function availableDownloadsForReward(): \Illuminate\Database\Eloquent\Collection
+    public function availableDownloadsForReward(): Collection
     {
         return Download::where(function ($query) {
             $query->whereDoesntHave('reward');
@@ -1012,6 +1039,11 @@ class BelohnungenAdmin extends Component
 
     public function render()
     {
+        // The address may name a tab that does not exist.
+        if (! in_array($this->activeTab, self::TABS, true)) {
+            $this->activeTab = 'rewards';
+        }
+
         $view = app()->runningUnitTests() && config('app.testing_minimal_belohnungen_admin', false)
             ? 'testing.livewire.belohnungen-admin'
             : 'livewire.belohnungen-admin';

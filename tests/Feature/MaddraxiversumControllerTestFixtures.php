@@ -10,6 +10,7 @@ use App\Models\Team;
 use App\Models\User;
 use App\Services\MaddraxiversumAccess;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Testing\TestResponse;
 use Tests\Concerns\CreatesUserWithRole;
 
 trait MaddraxiversumControllerTestFixtures
@@ -71,6 +72,25 @@ trait MaddraxiversumControllerTestFixtures
         }
 
         return $user;
+    }
+
+    /** Alle Orte der Karte, wie sie der Browser nach dem Öffnen nachlädt. */
+    private function mapPlaces(): array
+    {
+        return $this->getJson('/maddraxiversum/orte')->assertOk()->json();
+    }
+
+    /** Katalog eines Regionsplans, wie ihn der Browser beim Öffnen des Plans erhält. */
+    private function regionPlan(string $atlas, string $query = ''): array
+    {
+        return $this->get(route('maddraxiversum.region-plan', $atlas).$query)->assertOk()->viewData('plan');
+    }
+
+    /** Ein gesperrter Plan fehlt in der Karte und bleibt auch über die direkte Adresse zu. */
+    private function assertRegionPlanLocked(TestResponse $page, string $atlas): void
+    {
+        $this->assertNotContains($atlas, $page->viewData('regionPlans'));
+        $this->get(route('maddraxiversum.region-plan', $atlas))->assertForbidden();
     }
 
     private function startMission(User $user): void

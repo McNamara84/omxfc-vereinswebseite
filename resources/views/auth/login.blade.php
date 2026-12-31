@@ -3,7 +3,7 @@
         <div class="mx-waashton">
             <a href="{{ route('home') }}" wire:navigate aria-label="Zur Startseite" class="mx-access-brand">
                 <img alt="OMXFC" src="{{ asset('images/einschlag/omxfc-logo.png') }}" width="66" height="66">
-                <img alt="Maddrax" src="{{ asset('images/einschlag/LogoMX14.png') }}" width="158" height="63">
+                <img alt="Maddrax" src="{{ asset('images/einschlag/logo-mx14.webp') }}" width="158" height="63">
             </a>
             <div class="mx-welcome">
                 <span class="mx-label">Waashton &nbsp; / &nbsp; {{ \App\Support\StoryYear::current() }}</span>

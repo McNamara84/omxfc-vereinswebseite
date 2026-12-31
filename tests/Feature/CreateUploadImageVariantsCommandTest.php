@@ -4,7 +4,9 @@ declare(strict_types=1);
 
 namespace Tests\Feature;
 
+use App\Enums\BookType;
 use App\Enums\UploadImageType;
+use App\Models\BookOffer;
 use App\Models\Fanfiction;
 use App\Models\Team;
 use App\Models\User;
@@ -45,6 +47,29 @@ test('existing uploads get their variants once', function (): void {
     foreach ($variants as $variant) {
         expect($disk->get($variant))->toBe('unverändert');
     }
+});
+
+test('existing offer photos get variants once', function (): void {
+    $path = UploadedFile::fake()->image('foto.jpg', 1000, 700)->storeAs('book-offers', 'foto.jpg', 'public');
+    $user = User::factory()->create();
+    foreach ([1, 2] as $number) {
+        BookOffer::create(['user_id' => $user->id, 'bundle_id' => 'stapel', 'series' => BookType::MaddraxDieDunkleZukunftDerErde->value, 'book_number' => $number, 'book_title' => "Roman{$number}", 'condition' => 'Z1', 'photos' => [$path]]);
+    }
+    $this->artisan('images:create-variants')
+        ->expectsTable(['Ergebnis', 'Anzahl'], [['erstellt', 1], ['vollständig', 0], ['übersprungen', 0], ['fehlgeschlagen', 0]])
+        ->assertSuccessful();
+    expect(Storage::disk('public')->allFiles())->toEqualCanonicalizing([$path, 'book-offers/foto-large.webp', 'book-offers/foto-medium.webp', 'book-offers/foto-small.webp']);
+    $this->artisan('images:create-variants')
+        ->expectsTable(['Ergebnis', 'Anzahl'], [['erstellt', 0], ['vollständig', 1], ['übersprungen', 0], ['fehlgeschlagen', 0]])
+        ->assertSuccessful();
+});
+
+test('a broken offer photo is reported by offer number', function (): void {
+    Storage::disk('public')->put('book-offers/defekt.jpg', $this->brokenJpeg());
+    $offer = BookOffer::create(['user_id' => User::factory()->create()->id, 'series' => BookType::MaddraxDieDunkleZukunftDerErde->value, 'book_number' => 1, 'book_title' => 'Roman', 'condition' => 'Z1', 'photos' => ['book-offers/defekt.jpg']]);
+    $this->artisan('images:create-variants')
+        ->expectsOutputToContain("Tauschangebot {$offer->id}: book-offers/defekt.jpg")
+        ->assertFailed();
 });
 
 test('one broken upload does not stop the others', function (): void {

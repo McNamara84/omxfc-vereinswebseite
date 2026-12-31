@@ -11,6 +11,8 @@
             <div data-tour-profile-key="profile-field-{{ $field }}" wire:key="series-field-{{ $field }}">
                 @if ($field === 'lieblingsmutation')
                     <x-input id="{{ $field }}" label="{{ $label }} (optional)" wire:model="state.{{ $field }}" maxlength="255" hint="Trage den konkreten Namen deiner Lieblingsmutation ein." />
+                @elseif (in_array($field, \App\Services\Profile\SeriesProfileOptions::SEARCHABLE, true))
+                    <x-forms.search-select id="{{ $field }}" label="{{ $label }} (optional)" :value="$state[$field] ?? null" wire-field="state.{{ $field }}" search-method="searchOptions" />
                 @else
                     @php
                         $options = collect($fieldOptions[$field])->map(fn ($value) => ['id' => $value, 'name' => $field === 'lieblingszyklus' ? $value . '-Zyklus' : $value])->all();

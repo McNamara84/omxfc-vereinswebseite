@@ -13,8 +13,9 @@
         {{-- Tabs --}}
         @php($tabBadges = $this->tabBadges())
 
-        <x-tabs wire:model="activeTab" active-class="font-semibold text-primary" label-class="min-h-12" content-class="px-0 sm:px-3">
+        <x-tabs wire:model.live="activeTab" active-class="font-semibold text-primary" label-class="min-h-12" content-class="px-0 sm:px-3">
             <x-tab name="rewards" label="Belohnungen" icon="o-gift" :badge="$tabBadges['rewards']" badge-class="badge-primary">
+                @if ($activeTab === 'rewards')
 
                 <x-ui.panel class="mb-6 border border-primary/15 bg-base-100">
                     <div class="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
@@ -76,7 +77,7 @@
                     @endif
                 </x-ui.panel>
 
-                <div class="flex justify-end mb-4">
+                <div id="belohnungen-liste" class="flex justify-end mb-4">
                     <x-button label="Neue Belohnung" icon="o-plus" class="btn-primary" wire:click="openCreateReward" />
                 </div>
 
@@ -89,7 +90,7 @@
                     ['key' => 'linked_content', 'label' => 'Verknüpft mit'],
                     ['key' => 'is_active', 'label' => 'Status'],
                     ['key' => 'actions', 'label' => 'Aktionen'],
-                ]" :rows="$this->rewards" striped>
+                ]" :rows="$this->rewardRows" striped>
 
                     @scope('cell_linked_content', $reward)
                         @if($reward->threeDModel)
@@ -125,9 +126,14 @@
                     @endscope
                 </x-table>
 
+                <div class="pt-4">{{ $this->rewardRows->links(data: ['scrollTo' => '#belohnungen-liste']) }}</div>
+                @else
+                    <p role="status">Wird geladen …</p>
+                @endif
             </x-tab>
 
             <x-tab name="rules" label="Vergaberegeln" icon="o-cog-6-tooth" :badge="$tabBadges['rules']" badge-class="badge-secondary">
+                @if ($activeTab === 'rules')
 
                 <x-alert icon="o-information-circle" class="mb-4 alert-info">
                     Hier kannst du festlegen, wie viele Baxx Mitglieder für bestimmte Aktionen erhalten.
@@ -405,17 +411,24 @@
                         </div>
                     @endscope
                 </x-table>
-
+                @else
+                    <p role="status">Wird geladen …</p>
+                @endif
             </x-tab>
 
             <x-tab name="packages" label="Baxx-Pakete" icon="o-banknotes" :badge="$tabBadges['packages']" badge-class="badge-accent">
+                @if ($activeTab === 'packages')
                 <livewire:baxx-pakete-admin />
+                @else
+                    <p role="status">Wird geladen …</p>
+                @endif
             </x-tab>
 
             <x-tab name="purchases" label="Freischaltungen" icon="o-shopping-cart" :badge="$tabBadges['purchases']" badge-class="badge-info">
+                @if ($activeTab === 'purchases')
 
                 {{-- Filter --}}
-                <div class="flex flex-wrap gap-4 mb-4">
+                <div id="freischaltungen-liste" class="flex flex-wrap gap-4 mb-4">
                     <x-input
                         wire:model.live.debounce.300ms="purchaseSearch"
                         placeholder="Mitglied suchen..."
@@ -479,9 +492,14 @@
                     @endscope
                 </x-table>
 
+                <div class="pt-4">{{ $this->purchases->links(data: ['scrollTo' => '#freischaltungen-liste']) }}</div>
+                @else
+                    <p role="status">Wird geladen …</p>
+                @endif
             </x-tab>
 
             <x-tab name="statistics" label="Statistiken" icon="o-chart-bar" :badge="$tabBadges['statistics']" badge-class="badge-accent">
+                @if ($activeTab === 'statistics')
 
                 {{-- Gesamtstatistiken --}}
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
@@ -542,10 +560,13 @@
                         @endforeach
                     </div>
                 @endif
-
+                @else
+                    <p role="status">Wird geladen …</p>
+                @endif
             </x-tab>
 
             <x-tab name="downloads" label="Downloads" icon="o-arrow-down-tray" :badge="$tabBadges['downloads']" badge-class="badge-warning">
+                @if ($activeTab === 'downloads')
 
                 <div class="flex justify-end mb-4">
                     <x-button label="Neuer Download" icon="o-plus" class="btn-primary" wire:click="openCreateDownload" />
@@ -599,7 +620,9 @@
                         </div>
                     @endscope
                 </x-table>
-
+                @else
+                    <p role="status">Wird geladen …</p>
+                @endif
             </x-tab>
         </x-tabs>
 

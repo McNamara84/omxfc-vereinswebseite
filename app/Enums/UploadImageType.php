@@ -8,6 +8,7 @@ enum UploadImageType
     case ProfilePhoto;
     case TeamLogo;
     case Fanfiction;
+    case BookOffer;
 
     /**
      * Größte Fassung zuerst, weil jede Fassung aus der vorherigen entsteht.
@@ -28,6 +29,11 @@ enum UploadImageType
             self::Fanfiction => [
                 ['variant' => ImageVariant::Large, 'width' => 1280, 'height' => null, 'crop' => false],
                 ['variant' => ImageVariant::Small, 'width' => 640, 'height' => null, 'crop' => false],
+            ],
+            self::BookOffer => [
+                ['variant' => ImageVariant::Large, 'width' => 1600, 'height' => 1600, 'crop' => false],
+                ['variant' => ImageVariant::Medium, 'width' => 800, 'height' => 800, 'crop' => false],
+                ['variant' => ImageVariant::Small, 'width' => 320, 'height' => 320, 'crop' => true],
             ],
         };
     }

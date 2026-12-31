@@ -18,6 +18,7 @@ import { scheduleInitAlpine } from './alpine-init';
 scheduleInitAlpine(Alpine, [anchor, focus, persist, collapse]);
 
 import './alpine/hoerbuch-role-repeater';
+import './alpine/search-select';
 import { registerMarkdownEditorLifecycle } from './reviews/markdown-editor';
 import './todos';
 import './dashboard';

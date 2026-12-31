@@ -9,6 +9,7 @@ use App\Enums\Role;
 use App\Livewire\DashboardActivityFeed;
 use App\Livewire\RomantauschBundleForm;
 use App\Livewire\RomantauschIndex;
+use App\Livewire\RomantauschOfferForm;
 use App\Models\Activity;
 use App\Models\Book;
 use App\Models\BookOffer;
@@ -21,9 +22,10 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Storage;
 use Livewire\Livewire;
+use Tests\Concerns\CreatesUploadImages;
 use Tests\TestCase;
 
-pest()->extend(TestCase::class)->use(RomantauschPhotoAndSwapIntegrityTestFixtures::class);
+pest()->extend(TestCase::class)->use(CreatesUploadImages::class, RomantauschPhotoAndSwapIntegrityTestFixtures::class);
 dataset('RomantauschPhotoAndSwapIntegrityTest.missingSources', static fn (): array => [['offer', false], ['request', false], ['offer', true], ['request', true]]);
 dataset('RomantauschPhotoAndSwapIntegrityTest.historySizes', static fn (): array => [[0], [200]]);
 dataset('RomantauschPhotoAndSwapIntegrityTest.cancelledSources', static fn (): array => [['offer', false], ['request', false], ['bundle', false], ['offer', true], ['request', true], ['bundle', true]]);
@@ -144,3 +146,16 @@ test('deleting a matched source displays a cancellation in the dashboard', funct
     $this->actingAs($affected->user);
     Livewire::test(DashboardActivityFeed::class)->assertSeeText('Tauschzuordnung aufgehoben: Roman1')->assertSeeText($kind === 'request' ? 'Das zugeordnete Gesuch wurde entfernt.' : 'Das zugeordnete Angebot wurde entfernt.')->assertDontSeeText('Neues Angebot:')->assertDontSeeText('Neues Gesuch:');
 })->with('RomantauschPhotoAndSwapIntegrityTest.cancelledSources');
+test('unreadable photo names the file and keeps existing photos', function (int $bytes): void {
+    $owner = $this->actingMember();
+    $existing = UploadedFile::fake()->image('vorhanden.jpg')->storeAs('book-offers', 'vorhanden.jpg', 'public');
+    $offer = BookOffer::create($this->data($owner, ['photos' => [$existing]]));
+    $form = Livewire::test(RomantauschOfferForm::class, ['offer' => $offer])
+        ->set('remove_photos', [$existing])
+        ->set('photos', [UploadedFile::fake()->image('gut.jpg'), UploadedFile::fake()->createWithContent('defekt.jpg', substr($this->encodedImage(imagecreatetruecolor(400, 300), 'jpeg'), 0, $bytes))])
+        ->call('save')
+        ->assertNoRedirect();
+    expect($form->errors()->get('photos'))->toBe(['„defekt.jpg“: Das Bild konnte nicht verarbeitet werden. Bitte wähle eine andere Datei.'])
+        ->and($offer->fresh()->photos)->toBe([$existing])
+        ->and(Storage::disk('public')->allFiles('book-offers'))->toBe([$existing]);
+})->with(['Dateikopf unvollständig' => [200], 'Bilddaten fehlen' => [400]]);

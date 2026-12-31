@@ -4,6 +4,7 @@ namespace App\Console\Commands;
 
 use App\Enums\UploadImageType;
 use App\Exceptions\UploadImageException;
+use App\Models\BookOffer;
 use App\Models\Fanfiction;
 use App\Models\Team;
 use App\Models\User;
@@ -52,6 +53,17 @@ class CreateUploadImageVariants extends Command
             // ein früherer Lauf nach dem Erzeugen der Fassungen abgebrochen ist.
             if (! $this->option('dry-run')) {
                 $fanfiction->forgetFormattedContent();
+            }
+        });
+
+        // Alle Angebote eines Stapels teilen sich dieselben Fotos.
+        $offerPhotos = [];
+        BookOffer::query()->whereNotNull('photos')->lazyById(100)->each(function (BookOffer $offer) use ($variants, &$offerPhotos): void {
+            foreach ($offer->photos as $path) {
+                if (! isset($offerPhotos[$path])) {
+                    $offerPhotos[$path] = true;
+                    $this->process($variants, "Tauschangebot {$offer->id}", 'public', $path, UploadImageType::BookOffer);
+                }
             }
         });
 

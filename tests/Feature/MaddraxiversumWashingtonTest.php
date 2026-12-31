@@ -20,7 +20,8 @@ beforeEach(function (): void {
 test('Washington costs 20 Baxx and grants three markers independently of Oregon and the District of Columbia', function (): void {
     $member = $this->actingMember('Ehrenmitglied', 20);
     $this->actingAs($member);
-    $map = $this->get('/maddraxiversum')->assertOk()->assertDontSee('data-atlas="washington"', false);
+    $map = $this->get('/maddraxiversum')->assertOk();
+    $this->assertRegionPlanLocked($map, 'washington');
     /** @var list<array{country: string, title: string, cost: int}> $offers */
     $offers = $map->viewData('offers');
     expect(collect($offers)->sole('country', 'washington'))
@@ -32,9 +33,10 @@ test('Washington costs 20 Baxx and grants three markers independently of Oregon 
     $this->postJson($purchase, ['cost' => 20])->assertCreated()->assertExactJson(['cost' => 20]);
     $this->postJson($purchase, ['cost' => 20])->assertUnprocessable();
     expect(app(RewardService::class)->getAvailableBaxx($member))->toBe(0);
-    $map = $this->get('/maddraxiversum')->assertOk()->assertSee('data-atlas="washington"', false);
+    $map = $this->get('/maddraxiversum')->assertOk();
+    expect($map->viewData('regionPlans'))->toBe(['washington']);
     /** @var list<array{name: string, minZoom: int, planAtlas?: string, cityPlan?: string}> $allPlaces */
-    $allPlaces = $map->viewData('places');
+    $allPlaces = $this->mapPlaces();
     $places = collect($allPlaces)->where('planAtlas', 'washington');
     expect($places->pluck('minZoom', 'name')->all())->toBe(['Sjettle' => 6, 'Spees’Nhidl' => 11, 'Nih’wana' => 10])
         ->and($places->pluck('cityPlan')->all())->toBe(['sjettle', 'eiswand', 'nihwana'])
@@ -63,7 +65,7 @@ test('the Washington atlas keeps its plans, links and historical images usable w
          *     points: list<array{site: string, next: string, nextSite?: string, direction: string, labelX: int, width: int}>
          * }>} $atlas
          */
-        $atlas = $this->get('/maddraxiversum')->assertOk()->viewData('washington');
+        $atlas = $this->regionPlan('washington');
         $sections = $atlas['sections'];
         expect($sections)->toHaveCount($cycles ? 44 : 36)
             ->and(array_column($sections, 'worldLabels'))->toBeEmpty()

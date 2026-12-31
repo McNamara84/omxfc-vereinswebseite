@@ -9,6 +9,7 @@ use App\Livewire\RomantauschBundleForm;
 use App\Livewire\RomantauschIndex;
 use App\Livewire\RomantauschOfferForm;
 use App\Livewire\RomantauschRequestForm;
+use App\Livewire\RomantauschShowOffer;
 use App\Models\BaxxEarningRule;
 use App\Models\BookOffer;
 use App\Models\BookRequest;
@@ -94,6 +95,41 @@ test('index displays offer photo thumbnails', function (): void {
     $user = $this->actingMember();
     BookOffer::create(['user_id' => $user->id, 'series' => BookType::MaddraxDieDunkleZukunftDerErde->value, 'book_number' => 1, 'book_title' => 'Roman1', 'condition' => 'gebraucht', 'photos' => ['offers/test-one.jpg', 'offers/test-two.jpg']]);
     Livewire::test(RomantauschIndex::class)->assertSee('storage/offers/test-one.jpg', false)->assertSee('storage/offers/test-two.jpg', false)->assertSee('@click="open(0)"', false)->assertSee('role="dialog"', false);
+});
+test('offer list uses small previews and large enlargements', function (): void {
+    $this->seedBooksForRomantausch();
+    Storage::fake('public');
+    $user = $this->actingMember();
+    [$single, $bundled] = app(BookPhotoService::class)->uploadPhotos([UploadedFile::fake()->image('einzeln.jpg', 900, 600), UploadedFile::fake()->image('stapel.jpg', 900, 600)]);
+    $offer = ['user_id' => $user->id, 'series' => BookType::MaddraxDieDunkleZukunftDerErde->value, 'book_title' => 'Roman', 'condition' => 'Z1'];
+    BookOffer::create([...$offer, 'book_number' => 1, 'photos' => [$single]]);
+    foreach ([1, 2] as $number) {
+        BookOffer::create([...$offer, 'book_number' => $number, 'bundle_id' => 'stapel', 'photos' => [$bundled]]);
+    }
+    $html = Livewire::test(RomantauschIndex::class)->html();
+    $variant = fn (string $path, string $name): string => substr($path, 0, -4)."-{$name}.webp";
+    preg_match_all('/<img[^>]*?\ssrc="([^"]+)"/', $html, $sources);
+    expect($sources[1])->toContain(Storage::url($variant($single, 'small')), Storage::url($variant($bundled, 'small')))
+        ->and($html)->toContain(basename($variant($single, 'large')))
+        // Ohne gewähltes Foto hat die Vergrößerung keine Adresse und lädt nichts.
+        ->toContain('idx: null')
+        ->not->toContain(basename($single))
+        ->not->toContain(basename($bundled));
+});
+test('offer page and forms use medium photos', function (): void {
+    $this->seedBooksForRomantausch();
+    Storage::fake('public');
+    $user = $this->actingMember();
+    [$single, $bundled] = app(BookPhotoService::class)->uploadPhotos([UploadedFile::fake()->image('einzeln.jpg', 900, 600), UploadedFile::fake()->image('stapel.jpg', 900, 600)]);
+    $data = ['user_id' => $user->id, 'series' => BookType::MaddraxDieDunkleZukunftDerErde->value, 'book_title' => 'Roman', 'condition' => 'Z1'];
+    $offer = BookOffer::create([...$data, 'book_number' => 1, 'photos' => [$single]]);
+    foreach ([1, 2] as $number) {
+        BookOffer::create([...$data, 'book_number' => $number, 'bundle_id' => 'stapel', 'photos' => [$bundled]]);
+    }
+    $medium = fn (string $path): string => 'src="'.Storage::url(substr($path, 0, -4).'-medium.webp').'"';
+    Livewire::test(RomantauschShowOffer::class, ['offer' => $offer])->assertSeeHtml($medium($single));
+    Livewire::test(RomantauschOfferForm::class, ['offer' => $offer])->assertSeeHtml($medium($single));
+    Livewire::test(RomantauschBundleForm::class, ['bundleId' => 'stapel'])->assertSeeHtml($medium($bundled));
 });
 test('index renders placeholder for offer without photo', function (): void {
     $this->seedBooksForRomantausch();

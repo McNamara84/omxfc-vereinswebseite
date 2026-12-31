@@ -23,8 +23,9 @@ test('Oklahoma costs 30 Baxx separately from Meeraka and the adjacent states', f
     $purchase = route('maddraxiversum.purchase', 'oklahoma');
     $plan = route('maddraxiversum.oklahoma', ['ittalya', 'stadtplan']);
     $world = route('maddraxiversum.oklahoma', ['welt', 'stadtplan']);
-    $locked = $this->get('/maddraxiversum')->assertOk()->assertDontSee('data-atlas="oklahoma"', false)
-        ->assertDontSee('Orginali Street')->assertDontSee('Tal der Nebel');
+    $locked = $this->get('/maddraxiversum')->assertOk()->assertDontSee('Orginali Street')->assertDontSee('Tal der Nebel');
+    $this->get('/maddraxiversum/orte')->assertOk()->assertDontSee(['Orginali Street', 'Tal der Nebel']);
+    $this->assertRegionPlanLocked($locked, 'oklahoma');
     expect(collect($locked->viewData('offers'))->sole('country', 'oklahoma'))
         ->toMatchArray(['title' => 'Oklahoma', 'cost' => 30]);
     $this->get($plan)->assertForbidden();
@@ -33,17 +34,17 @@ test('Oklahoma costs 30 Baxx separately from Meeraka and the adjacent states', f
     $this->postJson($purchase, ['cost' => 30])->assertCreated()->assertExactJson(['cost' => 30]);
     $this->postJson($purchase, ['cost' => 30])->assertUnprocessable();
     expect(app(RewardService::class)->getAvailableBaxx($member))->toBe(0);
-    $map = $this->get('/maddraxiversum')->assertOk()->assertSee('data-atlas="oklahoma"', false)
-        ->assertSee('Orginali Street')->assertSee('HOWAHKANS BERICHT')
-        ->assertDontSee('data-atlas="texx"', false)->assertDontSee('data-atlas="arkansas"', false);
-    $places = collect($map->viewData('places'))->where('planAtlas', 'oklahoma')->keyBy('name');
+    $map = $this->get('/maddraxiversum')->assertOk();
+    expect($map->viewData('regionPlans'))->toBe(['oklahoma']);
+    $this->get('/maddraxiversum/plan/oklahoma')->assertOk()->assertSee('Orginali Street')->assertSee('HOWAHKANS BERICHT');
+    $places = collect($this->mapPlaces())->where('planAtlas', 'oklahoma')->keyBy('name');
     expect($places)->toHaveCount(7)
         ->and($places['Bahnhof']['layouts'][12]['offset'])->toBe([38, 51])
         ->and($places['Tinker Air Force Base'])->toMatchArray(['minZoom' => 10, 'type' => 'history'])
         ->and($places['Tal der Nebel'])->toMatchArray(['lat' => 36.1102, 'lon' => -98.6038])
         ->and($places['Verschüttete Kluft']['lat'])->toBeLessThan($places['Quellsee']['lat'])
         ->and($places['Verschüttete Kluft']['lon'])->toBeGreaterThan($places['Quellsee']['lon']);
-    $sections = $map->viewData('oklahoma')['sections'];
+    $sections = $this->regionPlan('oklahoma')['sections'];
     expect($sections)->toHaveCount(39)->not->toHaveKeys(['ritt', 'vergleich']);
     foreach ($places as $place) {
         expect($sections)->toHaveKey($place['cityPlan']);
@@ -66,7 +67,7 @@ test('Oklahoma costs 30 Baxx separately from Meeraka and the adjacent states', f
 
 test('Oklahoma maps use local scales, the same fog and separate time periods', function (): void {
     $this->actingAs($this->unlockedMapMember(['oklahoma'], [2]));
-    $catalog = $this->get('/maddraxiversum')->assertOk()->viewData('oklahoma');
+    $catalog = $this->regionPlan('oklahoma');
     $sections = $catalog['sections'];
     expect($sections)->toHaveCount(46)
         ->and($sections['canton-lake']['origin'])->toBe($sections['tal-der-nebel']['origin'])

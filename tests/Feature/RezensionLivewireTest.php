@@ -138,7 +138,10 @@ test('new cycles appear first by book number and missing cycles appear last', fu
 
     $user = $this->actingMember();
     $this->actingAs($user)->get('/rezensionen')->assertOk()
-        ->assertSeeInOrder(['Neuer Zyklus-Zyklus', 'Blackout-Zyklus', 'Blackout Ende', 'Blackout Auftakt', 'Weltrat-Zyklus', 'Datenfehler-Zyklus']);
+        ->assertSeeInOrder(['Neuer Zyklus-Zyklus', 'Blackout-Zyklus', 'Weltrat-Zyklus', 'Datenfehler-Zyklus']);
+
+    Livewire::actingAs($user)->test(RezensionIndex::class)->call('loadSection', 'blackout')
+        ->assertSeeInOrder(['Blackout-Zyklus', 'Blackout Ende', 'Blackout Auftakt', 'Weltrat-Zyklus']);
 
     Livewire::actingAs($user)->test(RezensionIndex::class)
         ->set('roman_number', 700)->assertSee('Blackout-Zyklus')->assertSee('Blackout Auftakt')->assertDontSee('Weltrat-Zyklus');
@@ -161,7 +164,8 @@ test('index shows hardcover books', function (): void {
     $book = Book::create(['roman_number' => 1, 'title' => 'Alpha', 'author' => 'A']);
     Book::create(['roman_number' => 2, 'title' => 'Hardcover Beta', 'author' => 'B', 'type' => BookType::MaddraxHardcover]);
     $user = $this->actingMember();
-    Livewire::actingAs($user)->test(RezensionIndex::class)->assertSee($book->title)->assertSee('Hardcover Beta');
+    Livewire::actingAs($user)->test(RezensionIndex::class)->assertSee($book->title)->assertDontSee('Hardcover Beta')
+        ->call('loadSection', 'maddrax-hardcover')->assertSee($book->title)->assertSee('Hardcover Beta');
 });
 
 test('index shows mission mars books', function (): void {
@@ -172,7 +176,8 @@ test('index shows mission mars books', function (): void {
         $book = Book::create(['roman_number' => 1, 'title' => 'Alpha', 'author' => 'A']);
         Book::create(['roman_number' => 2, 'title' => 'Mission Mars Beta', 'author' => 'B', 'type' => BookType::MissionMars]);
         $user = $this->actingMember();
-        Livewire::actingAs($user)->test(RezensionIndex::class)->assertSee($book->title)->assertSee('Mission Mars Beta');
+        Livewire::actingAs($user)->test(RezensionIndex::class)->assertSee($book->title)->assertDontSee('Mission Mars Beta')
+            ->call('loadSection', 'mission-mars')->assertSee('Mission Mars Beta');
     } finally {
         file_put_contents($path, $original);
     }
@@ -186,7 +191,8 @@ test('index shows 2012 books', function (): void {
         $book = Book::create(['roman_number' => 1, 'title' => 'Alpha', 'author' => 'A']);
         Book::create(['roman_number' => 3, 'title' => '2012 Roman', 'author' => 'C', 'type' => BookType::ZweiTausendZwölfDasJahrDerApokalypse]);
         $user = $this->actingMember();
-        Livewire::actingAs($user)->test(RezensionIndex::class)->assertSee($book->title)->assertSee('2012 Roman')->assertSee('Mini-Serie 2012');
+        Livewire::actingAs($user)->test(RezensionIndex::class)->assertSee($book->title)->assertSee('Mini-Serie 2012')->assertDontSee('2012 Roman')
+            ->call('loadSection', 'mini-serie-2012')->assertSee('2012 Roman');
     } finally {
         file_put_contents($path, $original);
     }
@@ -200,7 +206,8 @@ test('index shows volk der tiefe books', function (): void {
         $book = Book::create(['roman_number' => 1, 'title' => 'Alpha', 'author' => 'A']);
         Book::create(['roman_number' => 3, 'title' => 'Volk Roman', 'author' => 'C', 'type' => BookType::DasVolkDerTiefe]);
         $user = $this->actingMember();
-        Livewire::actingAs($user)->test(RezensionIndex::class)->assertSee($book->title)->assertSee('Volk Roman');
+        Livewire::actingAs($user)->test(RezensionIndex::class)->assertSee($book->title)->assertDontSee('Volk Roman')
+            ->call('loadSection', 'das-volk-der-tiefe')->assertSee('Volk Roman');
     } finally {
         file_put_contents($path, $original);
     }
@@ -214,7 +221,8 @@ test('index shows abenteurer books', function (): void {
         $book = Book::create(['roman_number' => 1, 'title' => 'Alpha', 'author' => 'A']);
         Book::create(['roman_number' => 3, 'title' => 'Abenteurer Roman', 'author' => 'C', 'type' => BookType::DieAbenteurer]);
         $user = $this->actingMember();
-        Livewire::actingAs($user)->test(RezensionIndex::class)->assertSee($book->title)->assertSee('Abenteurer Roman')->assertSee('Die Abenteurer');
+        Livewire::actingAs($user)->test(RezensionIndex::class)->assertSee($book->title)->assertSee('Die Abenteurer')->assertDontSee('Abenteurer Roman')
+            ->call('loadSection', 'die-abenteurer')->assertSee('Abenteurer Roman');
     } finally {
         file_put_contents($path, $original);
     }
@@ -504,6 +512,63 @@ test('reviews index marks reviewed books as vorhanden', function (): void {
     $response->assertOk();
     $response->assertSee('Roman mit Rezension');
     $response->assertSee('Vorhanden');
+});
+
+test('only the newest cycle is rendered at first', function (): void {
+    Book::create(['roman_number' => 700, 'title' => 'Neuer Band', 'author' => 'Autor', 'cycle' => 'Blackout']);
+    $old = Book::create(['roman_number' => 1, 'title' => 'Alter Band', 'author' => 'Autor', 'cycle' => 'Euree']);
+    Review::create(['team_id' => Team::membersTeam()->id, 'user_id' => User::factory()->create()->id, 'book_id' => $old->id, 'title' => 'R', 'content' => str_repeat('A', 140)]);
+    Livewire::actingAs($this->actingMember())->test(RezensionIndex::class)
+        ->assertSee('Blackout-Zyklus (0 Rezensionen)')->assertSee('Neuer Band')
+        ->assertSee('Euree-Zyklus (1 Rezension)')->assertSee('Wird geladen …')->assertDontSee('Alter Band');
+});
+
+test('opening a section renders its books and keeps the others', function (): void {
+    Book::create(['roman_number' => 700, 'title' => 'Neuer Band', 'author' => 'Autor', 'cycle' => 'Blackout']);
+    Book::create(['roman_number' => 1, 'title' => 'Alter Band', 'author' => 'Autor', 'cycle' => 'Euree']);
+    Book::create(['roman_number' => 2, 'title' => 'Marsflug', 'author' => 'Autor', 'type' => BookType::MissionMars]);
+    Livewire::actingAs($this->actingMember())->test(RezensionIndex::class)
+        ->call('loadSection', 'mission-mars')->assertSee('Marsflug')->assertDontSee('Alter Band')
+        ->call('loadSection', 'euree')->assertSee('Alter Band')->assertSee('Marsflug')->assertSee('Neuer Band')
+        ->assertDontSee('Wird geladen …');
+});
+
+test('unknown sections are ignored', function (): void {
+    Book::create(['roman_number' => 700, 'title' => 'Neuer Band', 'author' => 'Autor', 'cycle' => 'Blackout']);
+    Book::create(['roman_number' => 1, 'title' => 'Alter Band', 'author' => 'Autor', 'cycle' => 'Euree']);
+    $page = Livewire::actingAs($this->actingMember())->test(RezensionIndex::class);
+    $before = $page->get('loadedSections');
+    $page->call('loadSection', 'gibt-es-nicht')->assertSet('loadedSections', $before)
+        ->call('loadSection', 'euree')->call('loadSection', 'euree')->assertSet('loadedSections', [...$before, 'euree']);
+});
+
+test('opened sections follow the filters', function (): void {
+    Book::create(['roman_number' => 700, 'title' => 'Neuer Band', 'author' => 'Anna', 'cycle' => 'Blackout']);
+    Book::create(['roman_number' => 2, 'title' => 'Zweiter Band', 'author' => 'Bert', 'cycle' => 'Euree']);
+    Book::create(['roman_number' => 1, 'title' => 'Erster Band', 'author' => 'Anna', 'cycle' => 'Euree']);
+    Livewire::actingAs($this->actingMember())->test(RezensionIndex::class)
+        ->call('loadSection', 'euree')->assertSee('Zweiter Band')->assertSee('Erster Band')
+        ->set('author', 'Anna')->assertSee('Neuer Band')->assertSee('Erster Band')->assertDontSee('Zweiter Band');
+});
+
+test('a section that was first under a filter keeps its books afterwards', function (): void {
+    Book::create(['roman_number' => 700, 'title' => 'Neuer Band', 'author' => 'Anna', 'cycle' => 'Blackout']);
+    Book::create(['roman_number' => 1, 'title' => 'Alter Band', 'author' => 'Bert', 'cycle' => 'Euree']);
+    // Der Abschnitt ist im Browser schon aufgeklappt und lädt deshalb nicht noch einmal nach.
+    Livewire::actingAs($this->actingMember())->test(RezensionIndex::class)
+        ->set('author', 'Bert')->assertSee('Alter Band')
+        ->call('resetFilters')->assertSee('Neuer Band')->assertSee('Alter Band');
+});
+
+test('the review index stays below 500 KB', function (): void {
+    $books = [];
+    foreach (range(1, 700) as $number) {
+        $books[] = ['roman_number' => $number, 'title' => "Ein ganz gewöhnlicher Romantitel {$number}", 'author' => 'Vorname Nachname', 'cycle' => 'Zyklus '.intdiv($number - 1, 25), 'type' => BookType::MaddraxDieDunkleZukunftDerErde->value];
+    }
+    Book::insert($books);
+    $html = $this->actingAs($this->actingMember())->withoutVite()->get('/rezensionen')->assertOk()
+        ->assertSee('Zyklus 27-Zyklus')->assertSee('Zyklus 0-Zyklus')->getContent();
+    expect(strlen($html))->toBeLessThan(512_000);
 });
 
 PhpunitMetadata::onFile(__FILE__, Large::class);

@@ -42,5 +42,7 @@ test('retryable database failure does not repeat the upload', function (): void 
     expect($attempts)->toBe(2);
     $this->assertDatabaseCount('book_offers', 1);
     $this->assertDatabaseCount('user_points', 1);
-    expect(Storage::disk('public')->allFiles('book-offers'))->toBe($result->model->photos);
+    [$photo] = $result->model->photos;
+    $base = substr($photo, 0, -4);
+    expect(Storage::disk('public')->allFiles('book-offers'))->toEqualCanonicalizing([$photo, "{$base}-large.webp", "{$base}-medium.webp", "{$base}-small.webp"]);
 });

@@ -16,6 +16,8 @@ use App\Models\ReviewBaxxSpecialOffer;
 use App\Models\Reward;
 use App\Models\RewardPurchase;
 use App\Models\RomantauschBaxxSpecialOffer;
+use App\Models\User;
+use App\Services\ReviewBaxxService;
 use App\Services\RewardService;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
@@ -73,15 +75,18 @@ test('the packages tab embeds the package administration and refreshes its badge
     expect($component->dispatch('baxx-packages-changed')->html())->toMatch(sprintf($badge, 3));
 });
 
-test('purchase tab badge counts all filtered purchases beyond table limit', function (): void {
+test('every purchase is reachable', function (): void {
     $this->actingAdmin();
     $reward = Reward::factory()->create(['slug' => 'badge-counted-reward']);
     $otherReward = Reward::factory()->create(['slug' => 'badge-filtered-out-reward']);
-    RewardPurchase::factory()->count(101)->create(['reward_id' => $reward->id]);
+    RewardPurchase::factory()->count(100)->create(['reward_id' => $reward->id, 'purchased_at' => '2026-05-01']);
+    $oldest = RewardPurchase::factory()->create(['reward_id' => $reward->id, 'purchased_at' => '2020-01-01']);
     RewardPurchase::factory()->count(3)->create(['reward_id' => $otherReward->id]);
     $component = Livewire::test(BelohnungenAdmin::class)->set('purchaseRewardFilter', (string) $reward->id);
-    expect($component->instance()->purchases()->count())->toBe(100)
-        ->and($component->instance()->tabBadges()['purchases'])->toBe(101);
+    expect($component->get('purchases'))->toHaveCount(25)
+        ->and($component->get('purchases')->total())->toBe(101)
+        ->and($component->instance()->tabBadges()['purchases'])->toBe(101)
+        ->and($component->call('gotoPage', 5, 'freischaltungen')->get('purchases')->pluck('id')->all())->toBe([$oldest->id]);
 });
 
 test('tab badges do not load admin statistics', function (): void {
@@ -401,3 +406,62 @@ test('table sorting falls back for untrusted columns and directions', function (
     expect($component->instance()->purchases()->pluck('id')->all())->toBe([$newer->id, $older->id])
         ->and(RewardPurchase::query()->whereKey($older->id)->exists())->toBeTrue();
 });
+
+test('only the active tab is rendered', function (): void {
+    $this->actingAdmin();
+    Config::set('app.testing_minimal_belohnungen_admin', false);
+    Reward::factory()->create(['title' => 'Bekannte Belohnung', 'sort_order' => -1]);
+    // Den Titel nennt auch der Belohnungsdialog, den Dateinamen nur der Reiter.
+    Download::factory()->create(['original_filename' => 'bekannte-datei.pdf']);
+    $component = Livewire::test(BelohnungenAdmin::class)->assertSee('Bekannte Belohnung')->assertDontSee('bekannte-datei.pdf');
+    $component->set('activeTab', 'downloads')->assertSee('bekannte-datei.pdf')->assertDontSee('Bekannte Belohnung');
+    $component->set('activeTab', 'purchases')->assertSee('Kaufdatum')->assertDontSee('bekannte-datei.pdf');
+    foreach (['Belohnungen', 'Vergaberegeln', 'Baxx-Pakete', 'Freischaltungen', 'Statistiken', 'Downloads'] as $label) {
+        $component->assertSeeHtml($label);
+    }
+});
+
+test('the tab in the url opens directly', function (string $tab, string $expected, string $content): void {
+    $this->actingAdmin();
+    Config::set('app.testing_minimal_belohnungen_admin', false);
+    Livewire::withQueryParams(['activeTab' => $tab])->test(BelohnungenAdmin::class)->assertSet('activeTab', $expected)->assertSee($content);
+})->with([['statistics', 'statistics', 'Gesamt ausgegebene Baxx'], ['gibt-es-nicht', 'rewards', 'Neue Belohnung']]);
+
+test('the rules tab shows the base rule of reviews next to the running offer', function (): void {
+    $this->actingAdmin();
+    Config::set('app.testing_minimal_belohnungen_admin', false);
+    app(ReviewBaxxService::class)->getBaseRule()->update(['points' => 4, 'every_count' => 7]);
+    ReviewBaxxSpecialOffer::create(['points' => 9, 'every_count' => 1, 'ends_at' => now()->addDay(), 'is_active' => true]);
+    Livewire::test(BelohnungenAdmin::class)->set('activeTab', 'rules')
+        ->assertSee('4 Baxx pro 7 Rezensionen')->assertSee('9 Baxx pro Rezension')->assertSee('Prominent sichtbar');
+});
+
+test('the reward table has pages while the map offers stay complete', function (): void {
+    $this->actingAdmin();
+    Reward::query()->delete();
+    Reward::factory()->count(26)->sequence(fn ($sequence) => ['title' => 'Belohnung Nr. '.$sequence->index, 'sort_order' => $sequence->index])->create();
+    $component = Livewire::test(BelohnungenAdmin::class);
+    expect($component->get('rewardRows'))->toHaveCount(25)
+        ->and($component->get('rewardRows')->total())->toBe(Reward::count())
+        ->and($component->get('rewards'))->toHaveCount(Reward::count())
+        ->and($component->call('nextPage', 'belohnungen')->get('rewardRows')->pluck('title')->all())->toContain('Belohnung Nr. 25');
+});
+
+test('search, filter and sorting return to the first page', function (string $property, mixed $value): void {
+    $this->actingAdmin();
+    $reward = Reward::factory()->create();
+    // Alle Zeilen passen weiter zur Eingabe, Seite 2 gäbe es also noch.
+    RewardPurchase::factory()->count(60)->create(['reward_id' => $reward->id, 'user_id' => User::factory()->create(['name' => 'Suchname'])->id]);
+    $component = Livewire::test(BelohnungenAdmin::class)->set('activeTab', 'purchases')->call('gotoPage', 2, 'freischaltungen');
+    expect($component->get('purchases')->currentPage())->toBe(2)
+        ->and($component->set($property, $value ?? (string) $reward->id)->get('purchases')->currentPage())->toBe(1);
+})->with([['purchaseSearch', 'Such'], ['purchaseRewardFilter', null], ['purchaseSortBy', ['column' => 'cost_baxx', 'direction' => 'asc']]]);
+
+test('page links jump back to the start of their list', function (string $tab, string $anchor): void {
+    $this->actingAdmin();
+    Config::set('app.testing_minimal_belohnungen_admin', false);
+    RewardPurchase::factory()->count(26)->recycle(Reward::factory()->count(26)->create())->create();
+    // Die echte maryUI-Tabelle gibt keine id aus, anders als ihr Ersatz in den Tests.
+    Livewire::test(BelohnungenAdmin::class)->set('activeTab', $tab)
+        ->assertSee("document.querySelector('#{$anchor}')")->assertSeeHtml('<div id="'.$anchor.'"');
+})->with([['rewards', 'belohnungen-liste'], ['purchases', 'freischaltungen-liste']]);

@@ -3,13 +3,6 @@ import { spawnSync } from 'node:child_process';
 import { test, expect, clickAndWaitForLivewireUpdate } from './test-support.js';
 import { createPhpProcess } from './utils/php.js';
 
-if (process.env.CI) {
-    // Rebuilding the accessibility tree for 13,000 options around each action
-    // can time out a Firefox click before it reaches the button. Keep the DOM,
-    // screenshots and the explicit axe checks for the profile tour.
-    test.use({ trace: { mode: 'on-first-retry', snapshots: { dom: true, screen: true, aria: false } } });
-}
-
 test.afterEach(async ({ page }, testInfo) => {
     if (testInfo.status !== testInfo.expectedStatus) {
         const logs = await page.evaluate(() => window.__OMXFC_TOUR_DEBUG_LOGS__ ?? []).catch(() => []);
@@ -75,9 +68,24 @@ async function submitTourForm(page, button) {
         button.click(),
     ]);
     expect(payload.tour.key).toBe('profilpflege');
-    // Hydrating the full catalog and Livewire's second initialization can finish
-    // after the first tour response, especially in Firefox.
+    // Livewire's second initialization can finish after the first tour response,
+    // especially in Firefox.
     await expect(page.locator('#tour-runner-panel')).toBeVisible({ timeout: 30_000 });
+}
+
+async function searchValue(page, field, value) {
+    const input = page.locator(`#${field}`);
+    const list = page.locator(`#${field}-options`);
+    await input.fill(value);
+    const option = list.getByRole('option', { name: value, exact: true });
+    await expect(option).toBeVisible({ timeout: 15_000 });
+    if (field === 'lieblingsfigur') {
+        const result = await new AxeBuilder({ page }).include('[data-profile-series-form]').withTags(['wcag2a', 'wcag2aa', 'wcag21aa']).analyze();
+        expect(result.violations).toEqual([]);
+    }
+    await option.click();
+    await expect(input).toHaveValue(value);
+    await expect(list).toBeHidden();
 }
 
 async function dismissMenuTour(page) {
@@ -93,8 +101,7 @@ async function dismissMenuTour(page) {
 for (const mobile of [false, true]) {
     test(`profile tour guides real saved input and rewards once (${mobile ? 'mobile' : 'desktop'})`, async ({ page }) => {
         // This scenario completes the tour twice, including all eleven real
-        // inputs and an accessibility audit. CI's retry records the large
-        // profile catalogue in its trace and exhausted the old 120s budget.
+        // inputs and accessibility audits.
         test.setTimeout(240_000);
         if (mobile) await page.setViewportSize({ width: 390, height: 844 });
         const member = fixture('empty');
@@ -108,6 +115,7 @@ for (const mobile of [false, true]) {
             const input = page.locator(`#${field}`);
             await input.scrollIntoViewIfNeeded();
             if (field === 'lieblingsmutation') await input.fill(value);
+            else if (await input.getAttribute('role') === 'combobox') await searchValue(page, field, value);
             else await input.selectOption(value);
         }
         await advanceTo(page, 'Angaben speichern');
@@ -163,6 +171,27 @@ test('incomplete tour remains open and Later can be resumed', async ({ page }) =
     expect(fixture('inspect', String(member.userId))).toMatchObject({ points: 0, grants: 0, completed: 'in_progress' });
 });
 
+test('saving right after typing keeps the new value on a slow connection', async ({ page }) => {
+    test.setTimeout(90_000);
+    const member = fixture('empty');
+    await login(page, member.email);
+    await page.locator('#tour-runner-skip').click();
+    await expect(page.locator('#tour-runner-panel')).toBeHidden();
+    await page.goto('/user/profile');
+    await dismissMenuTour(page);
+    await page.route(/\/livewire[^/]*\/update/, async route => {
+        await new Promise(resolve => setTimeout(resolve, 700));
+        await route.continue();
+    });
+    const figure = page.locator('#lieblingsfigur');
+    await figure.fill(member.values.lieblingsfigur);
+    await page.locator('[data-tour-profile-key="profile-series-save"]').click();
+    await expect(page.locator('[data-profile-series-completion]')).toContainText('1 von 11', { timeout: 15_000 });
+    await expect(figure).toHaveValue(member.values.lieblingsfigur);
+    await page.reload();
+    await expect(figure).toHaveValue(member.values.lieblingsfigur);
+});
+
 test('an already complete profile with old tour completion earns the new bonus', async ({ page }) => {
     test.setTimeout(90_000);
     const member = fixture('complete');
@@ -177,8 +206,7 @@ test('an already complete profile with old tour completion earns the new bonus',
 
 test('completion recovers after the final progress request fails', async ({ page }) => {
     test.setTimeout(90_000);
-    // The full tours above cover every step. Resume just before the failure so a
-    // traced retry needn't snapshot the entire profile catalogue for every click.
+    // The full tours above cover every step. Resume just before the failure.
     const member = fixture('complete', 'profile-browser-sessions');
     await login(page, member.email);
     await clickTourAction(page, 'start', 'starten');

@@ -20,10 +20,11 @@ beforeEach(function (): void {
 test('Calfoonien costs 50 Baxx and adds plans to both free coastal sites without replacing them', function (): void {
     $member = $this->actingMember('Ehrenmitglied', 50);
     $this->actingAs($member);
-    $map = $this->get('/maddraxiversum')->assertOk()->assertDontSee('data-atlas="calfoonien"', false);
+    $map = $this->get('/maddraxiversum')->assertOk();
+    $this->assertRegionPlanLocked($map, 'calfoonien');
     expect(collect($map->viewData('offers'))->sole('country', 'calfoonien'))
         ->toMatchArray(['title' => 'Calfoonien', 'cost' => 50]);
-    $free = collect($map->viewData('places'));
+    $free = collect($this->mapPlaces());
     expect($free->pluck('name'))->not->toContain('Oase der Hundert', 'El’ay');
     foreach (['Sub’Sisco', 'Sisco South'] as $name) {
         expect($free->sole('name', $name))->not->toHaveKeys(['cityPlan', 'planAtlas', 'planTitle', 'planRequires']);
@@ -38,13 +39,14 @@ test('Calfoonien costs 50 Baxx and adds plans to both free coastal sites without
     $this->postJson($purchase, ['cost' => 50])->assertCreated()->assertExactJson(['cost' => 50]);
     $this->postJson($purchase, ['cost' => 50])->assertUnprocessable();
     expect(app(RewardService::class)->getAvailableBaxx($member))->toBe(0);
-    $map = $this->get('/maddraxiversum')->assertOk()->assertSee('data-atlas="calfoonien"', false)
-        ->assertSee('Plan schließen')->assertSee('Hydrosseum')->assertDontSee('data-atlas="nevada"', false);
-    $places = collect($map->viewData('places'));
+    $map = $this->get('/maddraxiversum')->assertOk();
+    expect($map->viewData('regionPlans'))->toBe(['calfoonien']);
+    $this->get('/maddraxiversum/plan/calfoonien')->assertOk()->assertSee('Plan schließen')->assertSee('Hydrosseum');
+    $places = collect($this->mapPlaces());
     foreach (['Sub’Sisco', 'Sisco South'] as $name) {
         expect($places->sole('name', $name)['planAtlas'])->toBe('calfoonien');
     }
-    $atlas = $map->viewData('calfoonien');
+    $atlas = $this->regionPlan('calfoonien');
     expect($atlas['sections'])->toHaveCount(95)->not->toHaveKeys(['mojave', 'todeszone'])
         ->and(array_column($atlas['sections'], 'worldLabels'))->toBeEmpty()
         ->and($atlas['sites'])->not->toHaveKeys(['drakullen', 'schaedellinie'])
@@ -68,7 +70,7 @@ test('Calfoonien costs 50 Baxx and adds plans to both free coastal sites without
 
 test('each Calfoonien route comparison needs its own cycle and has working links', function (array $cycles, int $count): void {
     $this->actingAs($this->unlockedMapMember(['calfoonien'], $cycles));
-    $atlas = $this->get('/maddraxiversum')->assertOk()->viewData('calfoonien');
+    $atlas = $this->regionPlan('calfoonien');
     $sections = $atlas['sections'];
     expect($sections)->toHaveCount($count)
         ->and(array_column($sections, 'schema'))->toHaveCount(12)

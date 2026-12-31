@@ -20,6 +20,7 @@ use App\Services\WebsiteFeedback\MapFeedbackLink;
 use App\Support\MaddraxiversumAtlas;
 use App\Support\MaddraxiversumFog;
 use App\Support\MaddraxiversumPlaces;
+use App\Support\MaddraxiversumRegionPlan;
 use Carbon\Carbon;
 use Carbon\CarbonImmutable;
 use GdImage;
@@ -87,11 +88,6 @@ class MaddraxiversumController extends Controller
         $fog = $context['fog'];
         $places = $fog ? new MaddraxiversumPlaces($fog) : null;
         $offers = $context['access']?->offers() ?? [];
-        $catalog = $places?->catalog($context['canRevealWorld']) ?? [];
-        if (! $context['search']) {
-            // Heutige Namen gehören zur freigeschalteten Ortssuche.
-            $catalog = array_map(static fn (array $place): array => array_diff_key($place, ['searchNames' => true]), $catalog);
-        }
 
         return response()->view('maddraxiversum.index', [
             'showMap' => $fog !== null,
@@ -109,54 +105,11 @@ class MaddraxiversumController extends Controller
             'inseln' => $fog && ($fog->allows('sveedi') || $context['canRevealWorld']) && MaddraxiversumAtlas::Inseln->available(),
             'personalInseln' => $fog?->allows('sveedi'),
             'review' => $review,
-            'reviewQuery' => $review === null ? '' : '?'.http_build_query(['review' => $request->query('review')]),
+            'reviewQuery' => $this->reviewQuery($request, $review),
             'canSearch' => $context['search'],
-            'places' => $catalog,
+            'placePlans' => $places?->plans($context['canRevealWorld']) ?? [],
             'placePreviews' => $places?->previews(array_column($offers, 'country')) ?? [],
-            'waashton' => $fog && ($fog->allows('district-of-columbia') || $context['canRevealWorld'])
-                ? File::json(resource_path('maps/maddraxiversum/waashton.json')) : null,
-            'maryland' => $fog && ($fog->allows('maryland') || $context['canRevealWorld'])
-                ? File::json(resource_path('maps/maddraxiversum/maryland.json')) : null,
-            'floydaa' => $fog && ($fog->allows('floydaa') || $context['canRevealWorld'])
-                ? File::json(resource_path('maps/maddraxiversum/floydaa.json')) : null,
-            'virginia' => $fog && ($fog->allows('virginia') || $context['canRevealWorld'])
-                ? File::json(resource_path('maps/maddraxiversum/virginia.json')) : null,
-            'tennessee' => $fog && ($fog->allows('tennessee') || $context['canRevealWorld'])
-                ? File::json(resource_path('maps/maddraxiversum/tennessee.json')) : null,
-            'northCarolina' => $fog && ($fog->allows('north-carolina') || $context['canRevealWorld'])
-                ? File::json(resource_path('maps/maddraxiversum/north-carolina.json')) : null,
-            'southCarolina' => $fog && ($fog->allows('south-carolina') || $context['canRevealWorld'])
-                ? File::json(resource_path('maps/maddraxiversum/south-carolina.json')) : null,
-            'georgia' => $fog && ($fog->allows('georgia') || $context['canRevealWorld'])
-                ? File::json(resource_path('maps/maddraxiversum/georgia.json')) : null,
-            'texx' => $fog && ($fog->allows('texx') || $context['canRevealWorld'])
-                ? File::json(resource_path('maps/maddraxiversum/texx.json')) : null,
-            'arkansas' => $fog && ($fog->allows('arkansas') || $context['canRevealWorld'])
-                ? File::json(resource_path('maps/maddraxiversum/arkansas.json')) : null,
-            'newMexico' => $fog && ($fog->allows('new-mexico') || $context['canRevealWorld'])
-                ? File::json(resource_path('maps/maddraxiversum/new-mexico.json')) : null,
-            'oklahoma' => $fog && ($fog->allows('oklahoma') || $context['canRevealWorld'])
-                ? $this->planCatalog('oklahoma', $context['cycles']) : null,
-            'arizona' => $fog && ($fog->allows('arizona') || $context['canRevealWorld'])
-                ? $this->planCatalog('arizona', $context['cycles'], $context['canRevealWorld']) : null,
-            'nevada' => $fog && ($fog->allows('nevada') || $context['canRevealWorld'])
-                ? $this->planCatalog('nevada', $context['cycles'], $context['canRevealWorld']) : null,
-            'calfoonien' => $fog && ($fog->allows('calfoonien') || $context['canRevealWorld'])
-                ? $this->planCatalog('calfoonien', $context['cycles'], $context['canRevealWorld']) : null,
-            'oregon' => $fog && ($fog->allows('oregon') || $context['canRevealWorld'])
-                ? $this->planCatalog('oregon', $context['cycles'], $context['canRevealWorld']) : null,
-            'washington' => $fog && ($fog->allows('washington') || $context['canRevealWorld'])
-                ? $this->planCatalog('washington', $context['cycles'], $context['canRevealWorld']) : null,
-            'britischKolumbien' => $fog && ($fog->allows('britisch-kolumbien') || $context['canRevealWorld'])
-                ? $this->planCatalog('britisch-kolumbien', $context['cycles'], $context['canRevealWorld']) : null,
-            'yukon' => $fog && ($fog->allows('yukon') || $context['canRevealWorld'])
-                ? $this->planCatalog('yukon', $context['cycles'], $context['canRevealWorld']) : null,
-            'alaska' => $fog && ($fog->allows('alaska') || $context['canRevealWorld'])
-                ? $this->planCatalog('alaska', $context['cycles'], $context['canRevealWorld']) : null,
-            'tschukotka' => $fog && ($fog->allows('tschukotka') || $context['canRevealWorld'])
-                ? $this->planCatalog('tschukotka', $context['cycles'], $context['canRevealWorld']) : null,
-            'nordwestTerritorien' => $fog && ($fog->allows('nordwest-territorien') || $context['canRevealWorld'])
-                ? $this->planCatalog('nordwest-territorien', $context['cycles'], $context['canRevealWorld']) : null,
+            'regionPlans' => $this->regionPlans($fog, $context['canRevealWorld']),
             'offers' => $offers,
             'cycleOffers' => $context['access']?->cycleOffers() ?? [],
             'searchOffer' => $context['access']?->searchOffer(),
@@ -168,6 +121,76 @@ class MaddraxiversumController extends Controller
             'canRevealWorld' => $context['canRevealWorld'],
             'rewardConfiguration' => $this->maddraxiversumBaxxService->getMemberConfiguration(),
         ], 200, ['Cache-Control' => 'private, no-store']);
+    }
+
+    /** Die Orte dürfen im Browser liegen bleiben, werden aber bei jedem Aufruf neu bestätigt. */
+    public function places(Request $request): JsonResponse
+    {
+        $context = $this->mapContext($request);
+        abort_if($context['fog'] === null, 403);
+
+        $places = new MaddraxiversumPlaces($context['fog'])->catalog($context['canRevealWorld']);
+        if (! $context['search']) {
+            // Heutige Namen gehören zur freigeschalteten Ortssuche.
+            $places = array_map(static fn (array $place): array => array_diff_key($place, ['searchNames' => true]), $places);
+        }
+
+        $response = response()->json($places, 200, ['Cache-Control' => 'private, no-cache'],
+            JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+        $response->setEtag(hash('xxh128', (string) $response->getContent()));
+        $response->isNotModified($request);
+
+        return $response;
+    }
+
+    /** Ortsatlas einer Region als fertiges HTML, das der Browser beim Öffnen in die Karte einsetzt. */
+    public function regionPlan(Request $request, MaddraxiversumRegionPlan $atlas): Response
+    {
+        $context = $this->authorizeRegionPlan($request, $atlas);
+
+        return response()->view('maddraxiversum.city-plan', [
+            'plan' => $this->planCatalog($atlas->value, $context['cycles'], $context['canRevealWorld']),
+            'atlas' => $atlas->value,
+            'name' => $atlas->label(),
+            'title' => $atlas->title(),
+            'review' => $context['review'],
+            'reviewQuery' => $this->reviewQuery($request, $context['review']),
+            'canRevealWorld' => $context['canRevealWorld'],
+        ], 200, ['Cache-Control' => 'private, no-store']);
+    }
+
+    public function regionPlanDrawing(Request $request, MaddraxiversumRegionPlan $atlas, string $drawing): Response
+    {
+        $this->authorizeRegionPlan($request, $atlas);
+        abort_unless(is_file($atlas->drawing($drawing)), 404);
+
+        return response()->file($atlas->drawing($drawing), [
+            'Content-Type' => 'image/svg+xml', 'Cache-Control' => 'private, no-store',
+        ])->setPrivate();
+    }
+
+    /** @return list<string> */
+    private function regionPlans(?MaddraxiversumFog $fog, bool $canRevealWorld): array
+    {
+        $plans = $fog === null ? [] : array_filter(MaddraxiversumRegionPlan::cases(),
+            static fn (MaddraxiversumRegionPlan $plan): bool => $canRevealWorld || $fog->allows($plan->country()));
+
+        return array_column($plans, 'value');
+    }
+
+    /** @return array{review: ?array, canRevealWorld: bool, cycles: list<int>} */
+    private function authorizeRegionPlan(Request $request, MaddraxiversumRegionPlan $atlas): array
+    {
+        $context = $this->mapContext($request);
+        abort_unless(in_array($atlas->value, $this->regionPlans($context['fog'], $context['canRevealWorld']), true), 403);
+
+        return ['review' => $context['review'], 'canRevealWorld' => $context['canRevealWorld'], 'cycles' => $context['cycles']];
+    }
+
+    /** Nachgeladene Kartendaten brauchen denselben Rückmeldungs-Link wie die Seite. */
+    private function reviewQuery(Request $request, ?array $review): string
+    {
+        return $review === null ? '' : '?'.http_build_query(['review' => $request->query('review')]);
     }
 
     public function purchaseCountry(Request $request, string $country): JsonResponse

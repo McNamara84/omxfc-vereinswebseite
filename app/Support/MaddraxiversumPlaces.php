@@ -4,9 +4,18 @@ declare(strict_types=1);
 
 namespace App\Support;
 
+use Closure;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\File;
 
+/**
+ * @phpstan-type Place array{
+ *     name: string, region: string, lat: float, lon: float, minZoom: int, side: string, width: int,
+ *     compact?: bool, wrapAfter?: int, offset?: array{int, int}, offsetZoom?: int,
+ *     offsets?: array<int, array{int, int}>, labelAnchors?: array<int, list<array{int, int}>>,
+ *     layouts?: array<int, array<string, mixed>>, ...
+ * }
+ */
 final readonly class MaddraxiversumPlaces
 {
     // Schriftgröße und Durchmesser des Zeichens in CSS-Pixeln.
@@ -32,6 +41,9 @@ final readonly class MaddraxiversumPlaces
 
     private array $layouts;
 
+    /** @var list<Place> */
+    private array $places;
+
     public function __construct(private MaddraxiversumFog $fog) {}
 
     public function revealsCity(string $name, float $lat, float $lon): bool
@@ -42,8 +54,7 @@ final readonly class MaddraxiversumPlaces
         }
         if (! isset($this->cityRegions)) {
             $regions = array_fill_keys(['Dreizehn Inseln', 'Königinneninsel', 'Lou’fer-Rin’go', 'Eluu-Insel'], 'sveedi');
-            $json = File::get(resource_path('maps/maddraxiversum/places.json'));
-            foreach (json_decode($json, true, flags: JSON_THROW_ON_ERROR) as $place) {
+            foreach ($this->places() as $place) {
                 foreach ([$place['name'], ...($place['aliases'] ?? [])] as $alias) {
                     $regions[$alias] = $place['region'];
                 }
@@ -59,83 +70,95 @@ final readonly class MaddraxiversumPlaces
     /** @return list<array<string, mixed>> */
     private function layouts(): array
     {
-        if (isset($this->layouts)) {
-            return $this->layouts;
-        }
+        return $this->layouts ??= $this->remember('places', fn (): array => array_map($this->layout(...), $this->places()));
+    }
+
+    /**
+     * Der Schlüssel enthält alles, wovon Sichtbarkeit und Namenspositionen abhängen.
+     *
+     * @param  Closure(): list<array<string, mixed>>  $compute
+     * @return list<array<string, mixed>>
+     */
+    private function remember(string $name, Closure $compute): array
+    {
         $json = File::get(resource_path('maps/maddraxiversum/places.json'));
         $sizeKey = json_encode([self::SIZES, self::COMPACT_SIZES, self::CITY_PLAN_SIZES], JSON_THROW_ON_ERROR);
         $key = hash('sha256', $json.$this->fog->fingerprint().$sizeKey.MaddraxiversumFog::LABEL_MARGIN);
 
-        return $this->layouts = Cache::remember('maddraxiversum.places.v8.'.$key, now()->addWeek(), function () use ($json): array {
-            /**
-             * @var list<array{
-             *     name: string, region: string, lat: float, lon: float, minZoom: int, side: string, width: int,
-             *     compact?: bool, wrapAfter?: int, offset?: array{int, int}, offsetZoom?: int,
-             *     offsets?: array<int, array{int, int}>, labelAnchors?: array<int, list<array{int, int}>>,
-             *     layouts?: array<int, array<string, mixed>>, ...
-             * }> $places
-             */
-            $places = json_decode($json, true, flags: JSON_THROW_ON_ERROR);
-            foreach ($places as &$place) {
-                $region = $this->fog->regionAt($place['lat'], $place['lon']);
-                $place['visibleWithFog'] = $this->fog->allows($place['region']) && $region !== null;
-                $preview = isset($place['previewFor']) && $region === 'sea';
-                unset($place['region']);
-                $sizes = match (true) {
-                    isset($place['cityPlan']) && ! isset($place['planRequires']) => self::CITY_PLAN_SIZES,
-                    $place['compact'] ?? false => self::COMPACT_SIZES,
-                    default => self::SIZES,
-                };
-                foreach ($sizes as $zoom => [$size, $diameter]) {
-                    if ($zoom < $place['minZoom']) {
-                        continue;
-                    }
-                    // Die Vorlage gibt die Namensbreite bei 20 px vor.
-                    $width = (int) ceil($place['width'] * $size / 20);
-                    $lines = isset($place['wrapAfter']) ? 2 : 1;
-                    $height = (int) ceil($size * 1.25 * $lines);
-                    $gap = intdiv($diameter, 2) + 7;
-                    $anchors = [[-$gap, intdiv($height, 2)], [$width + $gap, intdiv($height, 2)]];
-                    if ($place['side'] === 'left') {
-                        $anchors = array_reverse($anchors);
-                    }
-                    // Auf schmalen Karten passen längere Namen wie „Schutzraum Russin“
-                    // auch bei freier Sicht oft nur über oder unter den Marker.
-                    $anchors[] = [intdiv($width, 2), $height + $gap];
-                    $anchors[] = [intdiv($width, 2), -$gap];
-                    // In dicht belegten Ausschnitten zuerst die abgestimmten Positionen prüfen.
-                    if (isset($place['labelAnchors'][$zoom])) {
-                        $anchors = array_values(array_unique(array_merge($place['labelAnchors'][$zoom], $anchors), SORT_REGULAR));
-                    }
-                    // Über einem Geländedetail wie der Eiskuppel wächst der Abstand mit dem Maßstab.
-                    $offset = $place['offsets'][$zoom] ?? (
-                        $zoom === ($place['offsetZoom'] ?? $place['minZoom']) ? ($place['offset'] ?? null) : null
-                    );
-                    [$dx, $dy] = $offset ?? [0, 0];
-                    /** @param array{int, int} $anchor */
-                    $visible = fn (array $anchor): bool => ($place['visibleWithFog'] || $preview) && $this->fog->revealsLabel(
-                        $place['lat'], $place['lon'], $zoom, $width, $height, $anchor[0] - $dx, $anchor[1] - $dy,
-                    );
-                    $fogAnchors = array_values(array_filter($anchors, $visible));
-                    // An schmalen Küsten wie bei Holyhead passt der Name teils nur schräg neben das Zeichen.
-                    if (! $fogAnchors) {
-                        $inset = MaddraxiversumFog::LABEL_MARGIN;
-                        $corners = [[-$gap, -$inset], [$width + $gap, -$inset], [-$gap, $height + $inset], [$width + $gap, $height + $inset]];
-                        $fogAnchors = array_values(array_filter($corners, $visible));
-                    }
-                    $place['layouts'][$zoom] = compact('size', 'diameter', 'width', 'height', 'anchors', 'fogAnchors');
-                    if (isset($place['wrapAfter'])) {
-                        $place['layouts'][$zoom]['wrapAfter'] = $place['wrapAfter'];
-                    }
-                    if ($offset !== null) {
-                        $place['layouts'][$zoom]['offset'] = $offset;
-                    }
-                }
-                unset($place['width'], $place['side'], $place['offset'], $place['offsetZoom'], $place['offsets'], $place['wrapAfter'], $place['labelAnchors']);
-            }
+        return Cache::remember("maddraxiversum.{$name}.v8.{$key}", now()->addWeek(), $compute);
+    }
 
-            return $places;
-        });
+    /** @return list<Place> */
+    private function places(): array
+    {
+        return $this->places ??= json_decode(File::get(resource_path('maps/maddraxiversum/places.json')), true, flags: JSON_THROW_ON_ERROR);
+    }
+
+    /**
+     * Sichtbarkeit und mögliche Namenspositionen. Für alle Orte zusammen dauert das Sekunden.
+     *
+     * @param  Place  $place
+     * @return array<string, mixed>
+     */
+    private function layout(array $place): array
+    {
+        $region = $this->fog->regionAt($place['lat'], $place['lon']);
+        $place['visibleWithFog'] = $this->fog->allows($place['region']) && $region !== null;
+        $preview = isset($place['previewFor']) && $region === 'sea';
+        unset($place['region']);
+        $sizes = match (true) {
+            isset($place['cityPlan']) && ! isset($place['planRequires']) => self::CITY_PLAN_SIZES,
+            $place['compact'] ?? false => self::COMPACT_SIZES,
+            default => self::SIZES,
+        };
+        foreach ($sizes as $zoom => [$size, $diameter]) {
+            if ($zoom < $place['minZoom']) {
+                continue;
+            }
+            // Die Vorlage gibt die Namensbreite bei 20 px vor.
+            $width = (int) ceil($place['width'] * $size / 20);
+            $lines = isset($place['wrapAfter']) ? 2 : 1;
+            $height = (int) ceil($size * 1.25 * $lines);
+            $gap = intdiv($diameter, 2) + 7;
+            $anchors = [[-$gap, intdiv($height, 2)], [$width + $gap, intdiv($height, 2)]];
+            if ($place['side'] === 'left') {
+                $anchors = array_reverse($anchors);
+            }
+            // Auf schmalen Karten passen längere Namen wie „Schutzraum Russin“
+            // auch bei freier Sicht oft nur über oder unter den Marker.
+            $anchors[] = [intdiv($width, 2), $height + $gap];
+            $anchors[] = [intdiv($width, 2), -$gap];
+            // In dicht belegten Ausschnitten zuerst die abgestimmten Positionen prüfen.
+            if (isset($place['labelAnchors'][$zoom])) {
+                $anchors = array_values(array_unique(array_merge($place['labelAnchors'][$zoom], $anchors), SORT_REGULAR));
+            }
+            // Über einem Geländedetail wie der Eiskuppel wächst der Abstand mit dem Maßstab.
+            $offset = $place['offsets'][$zoom] ?? (
+                $zoom === ($place['offsetZoom'] ?? $place['minZoom']) ? ($place['offset'] ?? null) : null
+            );
+            [$dx, $dy] = $offset ?? [0, 0];
+            /** @param array{int, int} $anchor */
+            $visible = fn (array $anchor): bool => ($place['visibleWithFog'] || $preview) && $this->fog->revealsLabel(
+                $place['lat'], $place['lon'], $zoom, $width, $height, $anchor[0] - $dx, $anchor[1] - $dy,
+            );
+            $fogAnchors = array_values(array_filter($anchors, $visible));
+            // An schmalen Küsten wie bei Holyhead passt der Name teils nur schräg neben das Zeichen.
+            if (! $fogAnchors) {
+                $inset = MaddraxiversumFog::LABEL_MARGIN;
+                $corners = [[-$gap, -$inset], [$width + $gap, -$inset], [-$gap, $height + $inset], [$width + $gap, $height + $inset]];
+                $fogAnchors = array_values(array_filter($corners, $visible));
+            }
+            $place['layouts'][$zoom] = compact('size', 'diameter', 'width', 'height', 'anchors', 'fogAnchors');
+            if (isset($place['wrapAfter'])) {
+                $place['layouts'][$zoom]['wrapAfter'] = $place['wrapAfter'];
+            }
+            if ($offset !== null) {
+                $place['layouts'][$zoom]['offset'] = $offset;
+            }
+        }
+        unset($place['width'], $place['side'], $place['offset'], $place['offsetZoom'], $place['offsets'], $place['wrapAfter'], $place['labelAnchors']);
+
+        return $place;
     }
 
     /**
@@ -150,17 +173,39 @@ final readonly class MaddraxiversumPlaces
             return [];
         }
 
-        $markers = [];
-        foreach ($this->layouts() as $place) {
-            if (isset($place['previewFor']) && in_array($place['previewFor'], $countries, true)
-                && $this->fog->regionAt($place['lat'], $place['lon']) === 'sea') {
-                $markers[] = array_intersect_key($place, array_flip([
-                    'name', 'type', 'lat', 'lon', 'minZoom', 'compact', 'layouts', 'previewFor',
-                ]));
+        // Eigener Eintrag, damit die Seite nicht auf die Namenspositionen aller Orte wartet.
+        $markers = $this->remember('place-previews', function (): array {
+            $markers = [];
+            foreach ($this->places() as $place) {
+                if (isset($place['previewFor']) && $this->fog->regionAt($place['lat'], $place['lon']) === 'sea') {
+                    $markers[] = array_intersect_key($this->layout($place), array_flip([
+                        'name', 'type', 'lat', 'lon', 'minZoom', 'compact', 'layouts', 'previewFor',
+                    ]));
+                }
+            }
+
+            return $markers;
+        });
+
+        return array_values(array_filter($markers, static fn (array $marker): bool => in_array($marker['previewFor'], $countries, true)));
+    }
+
+    /**
+     * Die Ortspläne stehen fertig in der Seite und brauchen keine Namenspositionen.
+     *
+     * @return list<array<string, mixed>>
+     */
+    public function plans(bool $admin): array
+    {
+        $plans = [];
+        foreach ($this->places() as $place) {
+            if (isset($place['plan'])
+                && ($admin || ($this->fog->allows($place['region']) && $this->fog->regionAt($place['lat'], $place['lon']) !== null))) {
+                $plans[] = array_intersect_key($place, ['name' => true, 'source' => true, 'plan' => true]);
             }
         }
 
-        return $markers;
+        return $plans;
     }
 
     /** @return list<array<string, mixed>> */

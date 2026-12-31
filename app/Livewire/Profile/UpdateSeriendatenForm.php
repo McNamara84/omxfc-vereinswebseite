@@ -8,6 +8,7 @@ use App\Actions\Fortify\UpdateUserSeriendaten;
 use App\Services\Profile\SeriesProfileCompletion;
 use App\Services\Profile\SeriesProfileOptions;
 use Illuminate\Support\Facades\Auth;
+use Livewire\Attributes\Renderless;
 use Livewire\Component;
 use Mary\Traits\Toast;
 
@@ -37,15 +38,24 @@ class UpdateSeriendatenForm extends Component
         );
     }
 
+    /** @return array{options: list<string>, total: int} */
+    #[Renderless]
+    public function searchOptions(string $field, string $term): array
+    {
+        return app(SeriesProfileOptions::class)->search($field, $term);
+    }
+
     public function render()
     {
         $options = app(SeriesProfileOptions::class)->all();
         $user = Auth::user()->fresh();
-        $unavailable = [];
+        $unavailable = array_values(array_intersect_key(
+            SeriesProfileCompletion::FIELDS,
+            array_filter($options, static fn (array $values): bool => $values === []),
+        ));
+        // Long lists stay on the server. Their fields look values up via searchOptions().
+        $options = array_diff_key($options, array_flip(SeriesProfileOptions::SEARCHABLE));
         foreach ($options as $field => &$values) {
-            if ($values === []) {
-                $unavailable[] = SeriesProfileCompletion::FIELDS[$field];
-            }
             // Keep historical choices visible even if the current catalog lacks them.
             $existing = $user->getAttribute($field);
             if (filled($existing) && ! in_array($existing, $values, true)) {

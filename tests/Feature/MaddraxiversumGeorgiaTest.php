@@ -23,8 +23,9 @@ test('Georgia costs 10 Baxx and grants all four places and the atlas only once',
     $url = route('maddraxiversum.georgia', ['ittalya', 'alentaa']);
     $world = route('maddraxiversum.georgia', ['welt', 'alentaa']);
     $purchase = route('maddraxiversum.purchase', 'georgia');
-    $start = $this->get('/maddraxiversum')->assertOk()->assertDontSee('data-atlas="georgia"', false)
-        ->assertDontSee('Sutton-Farm')->assertDontSee('Hardins Haus');
+    $start = $this->get('/maddraxiversum')->assertOk()->assertDontSee('Sutton-Farm')->assertDontSee('Hardins Haus');
+    $this->get('/maddraxiversum/orte')->assertOk()->assertDontSee(['Sutton-Farm', 'Hardins Haus']);
+    $this->assertRegionPlanLocked($start, 'georgia');
     expect(collect($start->viewData('offers'))->firstWhere('country', 'georgia'))
         ->toMatchArray(['title' => 'Georgia', 'cost' => 10]);
     $this->get($url)->assertForbidden();
@@ -33,14 +34,16 @@ test('Georgia costs 10 Baxx and grants all four places and the atlas only once',
     $this->postJson($purchase, ['cost' => 10])->assertCreated()->assertExactJson(['cost' => 10]);
     $this->postJson($purchase, ['cost' => 10])->assertUnprocessable();
     expect(app(RewardService::class)->getAvailableBaxx($member))->toBe(0);
-    $page = $this->get('/maddraxiversum')->assertOk()->assertSee('data-atlas="georgia"', false)
-        ->assertSee('Hardins Haus')->assertDontSee('data-atlas="south-carolina"', false);
-    $places = collect($page->viewData('places'))->where('planAtlas', 'georgia');
+    $page = $this->get('/maddraxiversum')->assertOk();
+    expect($page->viewData('regionPlans'))->toBe(['georgia']);
+    $this->get('/maddraxiversum/plan/georgia')->assertOk()->assertSee('Hardins Haus');
+    $places = collect($this->mapPlaces())->where('planAtlas', 'georgia');
     expect($places->pluck('minZoom', 'name')->all())->toBe([
         'Alentaa' => 7, 'Alter Flughafen' => 10, 'Sutton-Farm' => 10, 'Dorf bei der Farm' => 12,
     ]);
+    $planSections = $this->regionPlan('georgia')['sections'];
     foreach ($places as $place) {
-        $section = $page->viewData('georgia')['sections'][$place['cityPlan']];
+        $section = $planSections[$place['cityPlan']];
         expect(array_column($section['points'], 'site'))->toContain($place['cityPlanSite']);
     }
     $this->get($url)->assertOk();

@@ -137,6 +137,9 @@ export function mountMaddraxiversum(root, { signal: parentSignal } = {}) {
         Salem: [42.5195, -70.8967]
     };
 
+    // Die Orte schon vor dem Kartenaufbau anfordern, damit sie nicht später erscheinen als nötig.
+    const requestPlaces = () => http.get(root.dataset.placesUrl, { signal });
+    const firstPlaces = root.dataset.placesUrl && requestPlaces();
     const fogToggle = root.parentElement.querySelector('[data-maddraxiversum-fog]');
     const startBounds = L.latLngBounds([[-60.25, -98.25], [69.25, 30.5]]);
     const maxZoom = Number(root.dataset.maxZoom);
@@ -192,8 +195,12 @@ export function mountMaddraxiversum(root, { signal: parentSignal } = {}) {
     const worldLayer = root.dataset.worldTileUrl && terrain(root.dataset.worldTileUrl, tileOptions, worldZoom, seaZoom);
     const atlas = root.parentElement.querySelector('[data-millan]') && mountAtlas(root, map, scale, signal, initial,
         () => (fogActive ? fogLayer : worldLayer).getLayers()[1]);
-    const places = root.dataset.places && mountMapPlaces(root, map, cityToggle, signal, fogActive, atlas);
-    const search = places && mountMapSearch(root, map, { places, labels, signal, fog: fogActive, open: initial?.search });
+    let places;
+    let search;
+    let placesPending = false;
+    if (firstPlaces) loadPlaces(firstPlaces);
+    // Das Kaufangebot der Suche braucht keine Orte.
+    if (root.dataset.searchOffer) mountMapSearch(root, map, { signal });
     const gliders = L.layerGroup();
     if (fogActive) fogLayer.addTo(map);
     else {
@@ -273,7 +280,7 @@ export function mountMaddraxiversum(root, { signal: parentSignal } = {}) {
             setJourneyFog?.(fogActive);
             places?.setFog(fogActive);
             search?.setFog(fogActive);
-            if (cities) renderCities();
+            renderCities();
         }, { signal });
     }
 
@@ -290,6 +297,41 @@ export function mountMaddraxiversum(root, { signal: parentSignal } = {}) {
             }
         ]
     };
+
+    async function loadPlaces(request) {
+        const status = root.parentElement.querySelector('[data-places-status]');
+        placesPending = true;
+        let catalog;
+        try {
+            catalog = (await request).data;
+            if (!signal.aborted && !Array.isArray(catalog)) throw new Error('Ungültige Ortsdaten.');
+        } catch (error) {
+            if (signal.aborted) return;
+            console.error(error);
+            const retry = document.createElement('button');
+            retry.type = 'button';
+            retry.textContent = 'Erneut versuchen';
+            retry.addEventListener('click', () => {
+                // Der Knopf verschwindet gleich und kann den Fokus nicht behalten.
+                root.focus({ preventScroll: true });
+                status.replaceChildren();
+                loadPlaces(requestPlaces());
+            }, { once: true, signal });
+            status.replaceChildren('Die Orte konnten nicht geladen werden. ', retry);
+            catalog = undefined;
+        }
+        if (signal.aborted) return;
+        placesPending = false;
+        if (catalog) {
+            places = mountMapPlaces(root, catalog, map, cityToggle, signal, fogActive, atlas);
+            if (!root.dataset.searchOffer) {
+                search = mountMapSearch(root, map, { places, labels, signal, fog: fogActive, open: initial?.search });
+            }
+            root.dataset.placesReady = '';
+        }
+        renderCities();
+    }
+    signal.addEventListener('abort', () => { delete root.dataset.placesReady; }, { once: true });
 
     // Die alten Wiki-Marker sind unabhängig von den Ortszeichen und starten ausgeblendet.
     async function loadCities() {
@@ -309,6 +351,8 @@ export function mountMaddraxiversum(root, { signal: parentSignal } = {}) {
     }
 
     function renderCities() {
+        // Solange die Orte fehlen, ist offen, welche Wiki-Städte sie ersetzen.
+        if (!cities || placesPending) return;
         if (cityMarkers) map.removeLayer(cityMarkers);
         cityMarkers = new MarkerClusterGroup({
             maxClusterRadius: fogActive ? 26 : 50,

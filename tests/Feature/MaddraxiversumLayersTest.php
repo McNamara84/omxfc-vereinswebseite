@@ -35,8 +35,8 @@ test('personal map layers do not leak through identical URLs or the admin world 
         $tile = $this->get('/maddraxiversum/karte/ittalya/12/2224/1277')->assertOk();
         expect(imagecolorat(imagecreatefromstring($tile->streamedContent()), 212, 250) !== 0)->toBe($visible);
     }
-    $world = $this->actingAs($admin)->get('/maddraxiversum')->assertViewHas('canRevealWorld', true);
-    $places = $world->viewData('places');
+    $this->actingAs($admin)->get('/maddraxiversum')->assertViewHas('canRevealWorld', true);
+    $places = $this->mapPlaces();
     $catalog = File::json(resource_path('maps/maddraxiversum/places.json'));
     expect(array_column($places, 'name'))->toEqualCanonicalizing(array_column($catalog, 'name'))
         ->and(array_filter($places, fn ($place) => $place['visibleWithFog']))->toHaveCount(59);
@@ -70,8 +70,9 @@ test('Sylt and the MX 9 leg respect Doyzland and Suizza independently', function
 
 test('both Sveedi cards mention Beelinn only with Doyzland unlocked', function (): void {
     foreach ([['sveedi'], ['sveedi', 'doyzland']] as $countries) {
-        $map = $this->actingAs($this->unlockedMapMember($countries))->get('/maddraxiversum')->assertOk()->assertDontSee('fogText');
-        $places = collect($map->viewData('places'));
+        $this->actingAs($this->unlockedMapMember($countries))->get('/maddraxiversum')->assertOk()->assertDontSee('fogText');
+        $this->get('/maddraxiversum/orte')->assertOk()->assertDontSee('fogText');
+        $places = collect($this->mapPlaces());
         $world = collect((new MaddraxiversumPlaces(new MaddraxiversumFog($countries)))->catalog(true));
         foreach (['Upsalaa', 'Gustaavs-Bunker'] as $name) {
             $description = $places->sole('name', $name)['description'];
@@ -99,8 +100,10 @@ test('journey text and cross-border details respect the purchased end points', f
     expect($books->sole('number', 16)['sub'])->toBe('Zwischen Caalaj und Folkestone')
         ->and($books->sole('number', 98)['place'])->toBe('Vernon und Leeds');
 
-    $this->actingAs($this->unlockedMapMember(['suizza']))->get('/maddraxiversum')
+    $this->actingAs($this->unlockedMapMember(['suizza']))->get('/maddraxiversum/orte')
         ->assertSee('Baasel')->assertDontSee('Berlin')->assertDontSee('Beelinn');
-    $this->actingAs($this->unlockedMapMember(['sveedi']))->get('/maddraxiversum')
+    $this->get('/maddraxiversum')->assertOk()->assertDontSee('Berlin')->assertDontSee('Beelinn');
+    $this->actingAs($this->unlockedMapMember(['sveedi']))->get('/maddraxiversum/orte')
         ->assertSee('Stockholm')->assertDontSee('Landán')->assertDontSee('Kobenhachen');
+    $this->get('/maddraxiversum')->assertOk()->assertDontSee('Landán')->assertDontSee('Kobenhachen');
 });

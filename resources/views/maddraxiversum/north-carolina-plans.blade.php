@@ -1,11 +1,7 @@
-{{-- Die Pläne sind nur Teil der autorisierten Kartenantwort. --}}
 <div data-plan-profile hidden class="nc-plans">
     @foreach ($plan['sections'] as $key => $sheet)
         @continue(!isset($sheet['drawing']))
-        @php
-            $drawing = $sheet['drawing'];
-            $artwork = base64_encode(file_get_contents(resource_path("maps/maddraxiversum/north-carolina/{$key}.svg")));
-        @endphp
+        @php($drawing = $sheet['drawing'])
         <section data-plan-diagram="{{ $key }}" hidden aria-label="{{ $drawing['title'] }}">
             <div class="nc-title">
                 <div>
@@ -16,7 +12,7 @@
             </div>
             <div class="nc-schematic">
                 <div class="nc-figure" aria-hidden="true">
-                    <img alt="" src="data:image/svg+xml;base64,{{ $artwork }}"
+                    <img alt="" loading="lazy" src="{{ route('maddraxiversum.region-plan-drawing', [$atlas, $key]).$reviewQuery }}"
                          style="width: {{ $drawing['width'] / 11.52 }}cqw; height: {{ $drawing['height'] / 11.52 }}cqw">
                     @foreach ($sheet['labels'] ?? [] as $label)
                         <span class="nc-{{ $label['kind'] }}"

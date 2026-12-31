@@ -2,10 +2,13 @@
 
 namespace App\Models;
 
+use App\Enums\ImageVariant;
+use App\Services\Images\UploadImageVariants;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\Storage;
 
 /**
  * @property int $id
@@ -77,6 +80,12 @@ class BookOffer extends Model
         }
 
         $this->attributes['photos'] = json_encode($this->sanitizePhotoPaths($value));
+    }
+
+    /** Foto in der angegebenen Fassung, oder das Original, solange die Fassung fehlt. */
+    public static function photoUrl(string $path, ImageVariant $variant): string
+    {
+        return Storage::disk('public')->url(app(UploadImageVariants::class)->resolve('public', $path, $variant));
     }
 
     /**

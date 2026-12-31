@@ -1,6 +1,6 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from './test-support.js';
-import { expectDetailTiles, fixture, login, preparePage, ready, visitFogMap } from './utils/feature-lifecycle.js';
+import { expectDetailTiles, fixture, login, mapPlaces, preparePage, purchased, ready, visitFogMap } from './utils/feature-lifecycle.js';
 import { expectReadableText, iconContrast } from './utils/readability.js';
 
 test.beforeEach(preparePage);
@@ -129,8 +129,8 @@ test('New Jersey unlocks its coastal places separately from New York', async ({ 
     const purchase = page.waitForResponse('**/laender/new-jersey/freischalten');
     await page.locator('[data-country-dialog]').getByRole('button', { name: 'Für 10 Baxx freischalten' }).click();
     expect((await purchase).status()).toBe(201);
-    await expect(map).toHaveAttribute('data-places', /Atlantic City/, { timeout: 30_000 });
-    await ready(page, '[data-maddraxiversum-map]');
+    await purchased(page, 'new-jersey');
+    expect((await mapPlaces(page)).map(place => place.name)).toContain('Atlantic City');
     await expectDetailTiles(page, '75/97', 8);
     await expect(map.locator('.maddraxiversum-label--region').filter({ hasText: /^New Jersey$/ })).toBeInViewport();
     await expect(harbour).toBeInViewport();
@@ -209,8 +209,8 @@ test('South Carolina unlocks both cities and keeps Chaalston at the same point i
     const purchase = page.waitForResponse('**/laender/south-carolina/freischalten');
     await page.getByRole('button', { name: 'Für 10 Baxx freischalten', exact: true }).click();
     expect((await purchase).status()).toBe(201);
-    await expect(map).toHaveAttribute('data-places', /Coolamba/, { timeout: 30_000 });
-    await ready(page, '[data-maddraxiversum-map]');
+    await purchased(page, 'south-carolina');
+    expect((await mapPlaces(page)).map(place => place.name)).toContain('Coolamba');
     await expectDetailTiles(page, '281/409', 10, 60_000);
     await visitFogMap(page, 32.776475, -79.931051);
     await expectDetailTiles(page, '1138/1652', 12, 60_000);
@@ -254,16 +254,14 @@ test('Arizona unlocks for 20 Baxx and links the Graancan to the refuge and the D
     await login(page, fixture('country-admin').email);
     await visitFogMap(page, 34.286667, -111.656944, 10);
     const map = page.locator('#map');
-    const visible = () => map.evaluate(element =>
-        JSON.parse(element.dataset.places).find(place => place.name === 'Jourlain')?.visibleWithFog
-    );
+    const visible = () => mapPlaces(page).then(places => places.find(place => place.name === 'Jourlain')?.visibleWithFog);
     expect(await visible()).toBe(false);
     await map.getByRole('button', { name: /Arizona .*20 Baxx freischalten/ }).click();
     const purchase = page.waitForResponse('**/laender/arizona/freischalten');
     await page.getByRole('button', { name: 'Für 20 Baxx freischalten', exact: true }).click();
     expect((await purchase).status()).toBe(201);
-    await expect.poll(visible, { timeout: 30_000 }).toBe(true);
-    await ready(page, '[data-maddraxiversum-map]');
+    await purchased(page, 'arizona');
+    expect(await visible()).toBe(true);
     await visitFogMap(page, 36.048266, -111.923904);
     await expectDetailTiles(page, '774/1607', 12, 60_000);
     await map.getByRole('button', { name: /^Zuflucht der Kinder ·/ }).click();
@@ -294,16 +292,14 @@ test('Oklahoma unlocks for 30 Baxx and links the station, the 2528 workshop and 
     await login(page, fixture('country-admin').email);
     await visitFogMap(page, 35.4, -97.8, 10);
     const map = page.locator('#map');
-    const visible = () => map.evaluate(element =>
-        JSON.parse(element.dataset.places).find(place => place.name === 'Tal der Nebel')?.visibleWithFog
-    );
+    const visible = () => mapPlaces(page).then(places => places.find(place => place.name === 'Tal der Nebel')?.visibleWithFog);
     expect(await visible()).toBe(false);
     await map.getByRole('button', { name: /Oklahoma .*30 Baxx freischalten/ }).click();
     const purchase = page.waitForResponse('**/laender/oklahoma/freischalten');
     await page.getByRole('button', { name: 'Für 30 Baxx freischalten', exact: true }).click();
     expect((await purchase).status()).toBe(201);
-    await expect.poll(visible, { timeout: 30_000 }).toBe(true);
-    await ready(page, '[data-maddraxiversum-map]');
+    await purchased(page, 'oklahoma');
+    expect(await visible()).toBe(true);
     await visitFogMap(page, 35.4688, -97.516417);
     await expectDetailTiles(page, '938/1615', 12, 60_000);
     await expect(map.getByRole('button', { name: /^Oklahoma City ·/ })).toBeVisible();
@@ -340,16 +336,14 @@ test('New Mexico unlocks independently for 30 Baxx and links the entrance to the
     await login(page, fixture('country-admin').email);
     await visitFogMap(page, 34.35, -106.14, 10);
     const map = page.locator('#map');
-    const visible = () => map.evaluate(element =>
-        JSON.parse(element.dataset.places).find(place => place.name === 'Zugang zum Zweiten Eden')?.visibleWithFog
-    );
+    const visible = () => mapPlaces(page).then(places => places.find(place => place.name === 'Zugang zum Zweiten Eden')?.visibleWithFog);
     expect(await visible()).toBe(false);
     await map.getByRole('button', { name: /New Mexico .*30 Baxx freischalten/ }).click();
     const purchase = page.waitForResponse('**/laender/new-mexico/freischalten');
     await page.getByRole('button', { name: 'Für 30 Baxx freischalten', exact: true }).click();
     expect((await purchase).status()).toBe(201);
-    await expect.poll(visible, { timeout: 30_000 }).toBe(true);
-    await ready(page, '[data-maddraxiversum-map]');
+    await purchased(page, 'new-mexico');
+    expect(await visible()).toBe(true);
     await visitFogMap(page, 36.2701, -107.7225);
     await expectDetailTiles(page, '822/1604', 12, 60_000);
     await map.getByRole('button', { name: /^Zugang zum Zweiten Eden ·/ }).click();
@@ -379,16 +373,14 @@ test('Arkansas unlocks the stone viaduct and the western bank for 10 Baxx', asyn
     await login(page, fixture('country-admin').email);
     await visitFogMap(page, 34.904722, -92.438889, 10);
     const map = page.locator('#map');
-    const visible = () => map.evaluate(element =>
-        JSON.parse(element.dataset.places).find(place => place.name === 'Steinviadukt')?.visibleWithFog
-    );
+    const visible = () => mapPlaces(page).then(places => places.find(place => place.name === 'Steinviadukt')?.visibleWithFog);
     expect(await visible()).toBe(false);
     await map.getByRole('button', { name: /Arkansas .*10 Baxx freischalten/ }).click();
     const purchase = page.waitForResponse('**/laender/arkansas/freischalten');
     await page.getByRole('button', { name: 'Für 10 Baxx freischalten', exact: true }).click();
     expect((await purchase).status()).toBe(201);
-    await expect.poll(visible, { timeout: 30_000 }).toBe(true);
-    await ready(page, '[data-maddraxiversum-map]');
+    await purchased(page, 'arkansas');
+    expect(await visible()).toBe(true);
     await visitFogMap(page, 35.456892, -93.907642);
     await expectDetailTiles(page, '979/1616', 12, 60_000);
     await map.getByRole('button', { name: /^Steinviadukt ·/ }).click();
@@ -420,16 +412,14 @@ test('Texx unlocks the Panhandle and links the city plans and historical cutaway
     await login(page, fixture('country-admin').email);
     await visitFogMap(page, 31.666667, -99.45, 10);
     const map = page.locator('#map');
-    const visible = () => map.evaluate(element =>
-        JSON.parse(element.dataset.places).find(place => place.name === 'Fort Woodsboro')?.visibleWithFog
-    );
+    const visible = () => mapPlaces(page).then(places => places.find(place => place.name === 'Fort Woodsboro')?.visibleWithFog);
     expect(await visible()).toBe(false);
     await map.getByRole('button', { name: /Texx .*10 Baxx freischalten/ }).click();
     const purchase = page.waitForResponse('**/laender/texx/freischalten');
     await page.getByRole('button', { name: 'Für 10 Baxx freischalten', exact: true }).click();
     expect((await purchase).status()).toBe(201);
-    await expect.poll(visible, { timeout: 30_000 }).toBe(true);
-    await ready(page, '[data-maddraxiversum-map]');
+    await purchased(page, 'texx');
+    expect(await visible()).toBe(true);
     await visitFogMap(page, 35.199167, -101.845);
     await expectDetailTiles(page, '889/1619', 12, 60_000);
     await map.getByRole('button', { name: /^Amarillo ·/ }).click();
@@ -465,16 +455,14 @@ test('Georgia unlocks Alentaa, the farm and the historical plans for 10 Baxx', a
     await visitFogMap(page, 32.683333, -83.416667, 10);
     const map = page.locator('#map');
     // Admins may also see the world catalogue. Only the personal fog flag changes on purchase.
-    const farmVisible = () => map.evaluate(element =>
-        JSON.parse(element.dataset.places).find(place => place.name === 'Sutton-Farm')?.visibleWithFog
-    );
+    const farmVisible = () => mapPlaces(page).then(places => places.find(place => place.name === 'Sutton-Farm')?.visibleWithFog);
     expect(await farmVisible()).toBe(false);
     await map.getByRole('button', { name: /Georgia .*10 Baxx freischalten/ }).click();
     const purchase = page.waitForResponse('**/laender/georgia/freischalten');
     await page.getByRole('button', { name: 'Für 10 Baxx freischalten', exact: true }).click();
     expect((await purchase).status()).toBe(201);
-    await expect.poll(farmVisible, { timeout: 30_000 }).toBe(true);
-    await ready(page, '[data-maddraxiversum-map]');
+    await purchased(page, 'georgia');
+    expect(await farmVisible()).toBe(true);
     await expectDetailTiles(page, '274/413', 10, 60_000);
     await visitFogMap(page, 33.756944, -84.390278);
     await expectDetailTiles(page, '1087/1639', 12, 60_000);
@@ -536,8 +524,8 @@ test('North Carolina unlocks Roanoke and the XL-339 plans for 15 Baxx', async ({
     const purchase = page.waitForResponse('**/laender/north-carolina/freischalten');
     await page.getByRole('button', { name: 'Für 15 Baxx freischalten', exact: true }).click();
     expect((await purchase).status()).toBe(201);
-    await expect(map).toHaveAttribute('data-places', /XL-339/, { timeout: 30_000 });
-    await ready(page, '[data-maddraxiversum-map]');
+    await purchased(page, 'north-carolina');
+    expect((await mapPlaces(page)).map(place => place.name)).toContain('XL-339');
     await expectDetailTiles(page, '284/403', 10, 60_000);
     await visitFogMap(page, 35.938333, -75.709722);
     await expectDetailTiles(page, '1186/1609', 12, 60_000);
@@ -546,10 +534,12 @@ test('North Carolina unlocks Roanoke and the XL-339 plans for 15 Baxx', async ({
     const dialog = page.getByRole('dialog', { name: 'Schauplätze von North Carolina' });
     const plans = dialog.locator('.nc-figure img');
     await expect(plans).toHaveCount(7);
-    await expect.poll(() => plans.evaluateAll(images => images.every(image => image.naturalWidth > 0))).toBe(true);
+    // Drawings load once their plan becomes visible, but all of them have to be available.
+    expect(await plans.evaluateAll(images => Promise.all(images.map(async image => (await fetch(image.src)).ok)))).toEqual(Array(7).fill(true));
     await expect(dialog.locator('.city-plan-map img')).toHaveJSProperty('naturalWidth', 1152, { timeout: 15_000 });
     const next = dialog.locator('[data-plan-next]');
     await next.click();
+    await expect(dialog.locator('[data-plan-diagram="klippe"] .nc-figure img')).not.toHaveJSProperty('naturalWidth', 0, { timeout: 15_000 });
     const tunnel = dialog.getByRole('button', { name: '3 · Tunnel' });
     await tunnel.locator('.nc-pin').click();
     await expect(dialog.locator('[data-plan-title]')).toHaveText('Tunnel');
@@ -588,8 +578,8 @@ test('Tennessee unlocks Godswill, the 2517 bridges and Greaseland for 20 Baxx', 
     const purchase = page.waitForResponse('**/laender/tennessee/freischalten');
     await page.getByRole('button', { name: 'Für 20 Baxx freischalten', exact: true }).click();
     expect((await purchase).status()).toBe(201);
-    await expect(map).toHaveAttribute('data-places', /Godswill/, { timeout: 30_000 });
-    await ready(page, '[data-maddraxiversum-map]');
+    await purchased(page, 'tennessee');
+    expect((await mapPlaces(page)).map(place => place.name)).toContain('Godswill');
     await expectDetailTiles(page, '267/402', 10, 60_000);
     await visitFogMap(page, 35.972778, -83.942222);
     await expectDetailTiles(page, '1092/1608', 12, 60_000);
@@ -629,8 +619,8 @@ test('Virginia unlocks Armystan and the historical Norfolk base for 30 Baxx', as
     const purchase = page.waitForResponse('**/laender/virginia/freischalten');
     await page.getByRole('button', { name: 'Für 30 Baxx freischalten', exact: true }).click();
     expect((await purchase).status()).toBe(201);
-    await expect(map).toHaveAttribute('data-places', /Armystan/, { timeout: 30_000 });
-    await ready(page, '[data-maddraxiversum-map]');
+    await purchased(page, 'virginia');
+    expect((await mapPlaces(page)).map(place => place.name)).toContain('Armystan');
     await expectDetailTiles(page, '288/396', 10, 60_000);
     await visitFogMap(page, 36.63115, -80.732017);
     await expectDetailTiles(page, '1129/1599', 12, 60_000);
@@ -667,8 +657,8 @@ test('Floydaa unlocks Tor’is and the historical plans for 30 Baxx', async ({ p
     const purchase = page.waitForResponse('**/laender/floydaa/freischalten');
     await page.getByRole('button', { name: 'Für 30 Baxx freischalten', exact: true }).click();
     expect((await purchase).status()).toBe(201);
-    await expect(map).toHaveAttribute('data-places', /Tor’is/, { timeout: 30_000 });
-    await ready(page, '[data-maddraxiversum-map]');
+    await purchased(page, 'floydaa');
+    expect((await mapPlaces(page)).map(place => place.name)).toContain('Tor’is');
     await expectDetailTiles(page, '140/213', 9, 30_000);
     await visitFogMap(page, 26.94945, -80.78872);
     await expectDetailTiles(page, '1128/1729', 12, 30_000);
@@ -782,16 +772,14 @@ test('Nevada unlocks for 20 Baxx and connects Las Vegas to the Strip and the his
     await login(page, fixture('country-admin').email);
     await visitFogMap(page, 38.585, -116.98, 10);
     const map = page.locator('#map');
-    const visible = () => map.evaluate(element =>
-        JSON.parse(element.dataset.places).find(place => place.name === 'Las Vegas')?.visibleWithFog
-    );
+    const visible = () => mapPlaces(page).then(places => places.find(place => place.name === 'Las Vegas')?.visibleWithFog);
     expect(await visible()).toBe(false);
     await map.getByRole('button', { name: /Nevada .*20 Baxx freischalten/ }).click();
     const purchase = page.waitForResponse('**/laender/nevada/freischalten');
     await page.getByRole('button', { name: 'Für 20 Baxx freischalten', exact: true }).click();
     expect((await purchase).status()).toBe(201);
-    await expect.poll(visible, { timeout: 30_000 }).toBe(true);
-    await ready(page, '[data-maddraxiversum-map]');
+    await purchased(page, 'nevada');
+    expect(await visible()).toBe(true);
     await visitFogMap(page, 36.175, -115.136389);
     await expectDetailTiles(page, '738/1605', 12, 60_000);
     await map.getByRole('button', { name: 'Las Vegas · Stadt', exact: true }).click();
@@ -823,16 +811,14 @@ test('Calfoonien unlocks for 50 Baxx and links the El’ay map to its interactiv
     await login(page, fixture('district-admin').email);
     await visitFogMap(page, 37.08, -119.68, 10);
     const map = page.locator('#map');
-    const visible = () => map.evaluate(element =>
-        JSON.parse(element.dataset.places).find(place => place.name === 'El’ay')?.visibleWithFog
-    );
+    const visible = () => mapPlaces(page).then(places => places.find(place => place.name === 'El’ay')?.visibleWithFog);
     expect(await visible()).toBe(false);
     await map.getByRole('button', { name: /Calfoonien .*50 Baxx freischalten/ }).click();
     const purchase = page.waitForResponse('**/laender/calfoonien/freischalten');
     await page.locator('[data-country-confirm]').click();
     expect((await purchase).status()).toBe(201);
-    await expect.poll(visible, { timeout: 30_000 }).toBe(true);
-    await ready(page, '[data-maddraxiversum-map]');
+    await purchased(page, 'calfoonien');
+    expect(await visible()).toBe(true);
     await visitFogMap(page, 34.052222, -118.243611);
     await expectDetailTiles(page, '702/1635', 12, 60_000);
     await map.getByRole('button', { name: 'El’ay · Stadt', exact: true }).click();
@@ -861,16 +847,14 @@ test('Oregon unlocks for 20 Baxx and connects Pootland to its historical harbour
     await login(page, fixture('district-admin').email);
     await visitFogMap(page, 43.935833, -120.575, 10);
     const map = page.locator('#map');
-    const visible = () => map.evaluate(element =>
-        JSON.parse(element.dataset.places).find(place => place.name === 'Pootland')?.visibleWithFog
-    );
+    const visible = () => mapPlaces(page).then(places => places.find(place => place.name === 'Pootland')?.visibleWithFog);
     expect(await visible()).toBe(false);
     await map.getByRole('button', { name: /Oregon .*20 Baxx freischalten/ }).click();
     const purchase = page.waitForResponse('**/laender/oregon/freischalten');
     await page.locator('[data-country-confirm]').click();
     expect((await purchase).status()).toBe(201);
-    await expect.poll(visible, { timeout: 30_000 }).toBe(true);
-    await ready(page, '[data-maddraxiversum-map]');
+    await purchased(page, 'oregon');
+    expect(await visible()).toBe(true);
     await visitFogMap(page, 45.52, -122.681944);
     await expectDetailTiles(page, '652/1465', 12, 60_000);
     await map.getByRole('button', { name: 'Pootland · Hafenstadt', exact: true }).click();
@@ -912,16 +896,14 @@ test('Washington unlocks Sjettle, the ice wall and the valley separately from th
     await login(page, fixture('district-admin').email);
     await visitFogMap(page, 47.504596, -120.504539, 10);
     const map = page.locator('#map');
-    const visible = () => map.evaluate(element =>
-        JSON.parse(element.dataset.places).find(place => place.name === 'Sjettle')?.visibleWithFog
-    );
+    const visible = () => mapPlaces(page).then(places => places.find(place => place.name === 'Sjettle')?.visibleWithFog);
     expect(await visible()).toBe(false);
     await map.getByRole('button', { name: /Washington .*20 Baxx freischalten/ }).click();
     const purchase = page.waitForResponse('**/laender/washington/freischalten');
     await page.locator('[data-country-confirm]').click();
     expect((await purchase).status()).toBe(201);
-    await expect.poll(visible, { timeout: 30_000 }).toBe(true);
-    await ready(page, '[data-maddraxiversum-map]');
+    await purchased(page, 'washington');
+    expect(await visible()).toBe(true);
     await visitFogMap(page, 47.62, -122.326);
     await expectDetailTiles(page, '656/1430', 12, 60_000);
     await expect(map.getByRole('button', { name: 'Spees’Nhidl · Aussichtsturm', exact: true })).toBeVisible();
@@ -966,16 +948,14 @@ test('British Columbia unlocks Wenkuuwa and the three historical interiors indep
     await login(page, fixture('district-admin').email);
     await visitFogMap(page, 53.726669, -127.647621, 10);
     const map = page.locator('#map');
-    const visible = () => map.evaluate(element =>
-        JSON.parse(element.dataset.places).find(place => place.name === 'Wenkuuwa')?.visibleWithFog
-    );
+    const visible = () => mapPlaces(page).then(places => places.find(place => place.name === 'Wenkuuwa')?.visibleWithFog);
     expect(await visible()).toBe(false);
     await map.getByRole('button', { name: /Britisch-Kolumbien .*20 Baxx freischalten/ }).click();
     const purchase = page.waitForResponse('**/laender/britisch-kolumbien/freischalten');
     await page.locator('[data-country-confirm]').click();
     expect((await purchase).status()).toBe(201);
-    await expect.poll(visible, { timeout: 30_000 }).toBe(true);
-    await ready(page, '[data-maddraxiversum-map]');
+    await purchased(page, 'britisch-kolumbien');
+    expect(await visible()).toBe(true);
     await visitFogMap(page, 49.273, -123.12);
     await expectDetailTiles(page, '647/1402', 12, 60_000);
     await expect(map.getByRole('button', { name: 'Merril Building · Stadthaus', exact: true })).toBeVisible();
@@ -1016,16 +996,14 @@ test('Yukon unlocks the historical Citysphere and Central Tower independently of
     await login(page, fixture('district-admin').email);
     await visitFogMap(page, 64.282327, -135, 10);
     const map = page.locator('#map');
-    const visible = () => map.evaluate(element =>
-        JSON.parse(element.dataset.places).find(place => place.name === 'Citysphere 01')?.visibleWithFog
-    );
+    const visible = () => mapPlaces(page).then(places => places.find(place => place.name === 'Citysphere 01')?.visibleWithFog);
     expect(await visible()).toBe(false);
     await map.getByRole('button', { name: /Yukon-Territorium .*20 Baxx freischalten/ }).click();
     const purchase = page.waitForResponse('**/laender/yukon/freischalten');
     await page.locator('[data-country-confirm]').click();
     expect((await purchase).status()).toBe(201);
-    await expect.poll(visible, { timeout: 30_000 }).toBe(true);
-    await ready(page, '[data-maddraxiversum-map]');
+    await purchased(page, 'yukon');
+    expect(await visible()).toBe(true);
     await visitFogMap(page, 63.59137, -135.9044);
     await expectDetailTiles(page, '501/1102', 12, 60_000);
     await map.getByRole('button', { name: 'Citysphere 01 · Früherer Ort', exact: true }).press('Enter');
@@ -1068,16 +1046,14 @@ test('Alaska opens Berbow and the historical tavern without buying the Expeditio
     await login(page, fixture('district-admin').email);
     await visitFogMap(page, 64.5, -153.8, 10);
     const map = page.locator('#map');
-    const berbow = () => map.evaluate(element =>
-        JSON.parse(element.dataset.places).filter(place => place.name === 'Berbow' && place.visibleWithFog).length
-    );
+    const berbow = () => mapPlaces(page).then(places => places.filter(place => place.name === 'Berbow' && place.visibleWithFog).length);
     expect(await berbow()).toBe(0);
     await map.getByRole('button', { name: /Alaska .*20 Baxx freischalten/ }).click();
     const purchase = page.waitForResponse('**/laender/alaska/freischalten');
     await page.locator('[data-country-confirm]').click();
     expect((await purchase).status()).toBe(201);
-    await expect.poll(berbow, { timeout: 30_000 }).toBe(1);
-    await ready(page, '[data-maddraxiversum-map]');
+    await purchased(page, 'alaska');
+    expect(await berbow()).toBe(1);
     await visitFogMap(page, 65.636793, -168.090287);
     await expectDetailTiles(page, '135/1048', 12, 60_000);
     await map.getByRole('button', { name: 'Berbow · Fischerdorf', exact: true }).press('Enter');
@@ -1126,10 +1102,8 @@ test('Tschukotka opens the ruined port and the arena across the date line withou
     const purchase = page.waitForResponse('**/laender/tschukotka/freischalten');
     await page.locator('[data-country-confirm]').click();
     expect((await purchase).status()).toBe(201);
-    await expect.poll(() => map.evaluate(element =>
-        JSON.parse(element.dataset.places).filter(place => place.planAtlas === 'tschukotka' && place.visibleWithFog).length
-    ), { timeout: 30_000 }).toBe(2);
-    await ready(page, '[data-maddraxiversum-map]');
+    await purchased(page, 'tschukotka');
+    expect(await mapPlaces(page).then(places => places.filter(place => place.planAtlas === 'tschukotka' && place.visibleWithFog).length)).toBe(2);
     await expect(offer).toHaveCount(0);
     for (const [lat, lon, tile, place, action, year, site, title] of [
         [68.75, 161.329167, '3883/957', 'Tscherskij · Ruinenort', 'Zum Hafen von 2521', '2521', 'wiese', 'Die Ballonwiese'],
@@ -1162,10 +1136,8 @@ test('the Northwest Territories purchase opens Fort McPherson, the Inuit village
     const purchase = page.waitForResponse('**/laender/nordwest-territorien/freischalten');
     await page.locator('[data-country-confirm]').click();
     expect((await purchase).status()).toBe(201);
-    await expect.poll(() => map.evaluate(element =>
-        JSON.parse(element.dataset.places).filter(place => place.planAtlas === 'nordwest-territorien' && place.visibleWithFog).length
-    ), { timeout: 30_000 }).toBe(8);
-    await ready(page, '[data-maddraxiversum-map]');
+    await purchased(page, 'nordwest-territorien');
+    expect(await mapPlaces(page).then(places => places.filter(place => place.planAtlas === 'nordwest-territorien' && place.visibleWithFog).length)).toBe(8);
     // Beide Ufer des Peel River sind im selben Z12-Ausschnitt zu sehen.
     await visitFogMap(page, 67.433333, -134.883333);
     for (const [tile, place, action, count, site, title] of [

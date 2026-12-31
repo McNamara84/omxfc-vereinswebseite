@@ -442,6 +442,17 @@ Route::middleware(['auth', 'verified', 'redirect.if.anwaerter'])->group(function
         Route::post('/maddraxiversum/feedback', 'feedback')
             ->withoutMiddleware(LogPageVisit::class)
             ->name('maddraxiversum.feedback');
+        // Orte und Pläne sind Teile der Karte und keine eigenen Seitenaufrufe.
+        Route::get('/maddraxiversum/orte', 'places')
+            ->withoutMiddleware(LogPageVisit::class)
+            ->name('maddraxiversum.places');
+        Route::get('/maddraxiversum/plan/{atlas}', 'regionPlan')
+            ->withoutMiddleware(LogPageVisit::class)
+            ->name('maddraxiversum.region-plan');
+        Route::get('/maddraxiversum/plan/{atlas}/zeichnung/{drawing}', 'regionPlanDrawing')
+            ->withoutMiddleware(LogPageVisit::class)
+            ->where('drawing', '[a-z-]+')
+            ->name('maddraxiversum.region-plan-drawing');
         Route::get('/maddraxiversum/karte/nordpolarmeer', 'polarOverview')
             ->name('maddraxiversum.polar');
         Route::get('/maddraxiversum/karte/{layer}/waashton/{section}', 'waashton')

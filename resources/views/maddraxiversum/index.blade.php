@@ -3,7 +3,7 @@
         <h1 class="sr-only">MAPDRAX</h1>
         @if ($showMap)
             <div id="map" data-maddraxiversum-map
-                 data-places="{{ json_encode($places, JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) }}"
+                 data-places-url="{{ route('maddraxiversum.places').$reviewQuery }}"
                  @if ($placePreviews)
                      data-place-previews="{{ json_encode($placePreviews, JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE) }}"
                  @endif
@@ -66,6 +66,8 @@
                  @if ($review !== null)
                      data-feedback-position="{{ json_encode($review, JSON_THROW_ON_ERROR) }}"
                  @endif
+                 data-region-plans="{{ json_encode($regionPlans, JSON_THROW_ON_ERROR) }}"
+                 data-region-plan-url="{{ route('maddraxiversum.region-plan', '__atlas__').$reviewQuery }}"
                  data-tile-url="{{ url('maddraxiversum/karte/ittalya/{z}/{x}/{y}').$reviewQuery }}"
                  data-labels-url="{{ route('maddraxiversum.labels', 'ittalya').$reviewQuery }}"
                  data-journeys-url="{{ route('maddraxiversum.journeys', 'ittalya').$reviewQuery }}"
@@ -101,77 +103,9 @@
                         In der Mitte liegt der geografische Nordpol des bisherigen Gradnetzes.</figcaption>
                 </figure>
             </dialog>
-            @foreach ($places as $place)
-                @isset($place['plan'])
-                    @include('maddraxiversum.place-plan')
-                @endisset
+            @foreach ($placePlans as $place)
+                @include('maddraxiversum.place-plan')
             @endforeach
-            @if ($waashton)
-                @include('maddraxiversum.city-plan', ['plan' => $waashton, 'atlas' => 'waashton', 'name' => 'Waashton', 'title' => 'Stadtplan von Waashton'])
-            @endif
-            @if ($maryland)
-                @include('maddraxiversum.city-plan', ['plan' => $maryland, 'atlas' => 'maryland', 'name' => 'Maryland', 'title' => 'Ortspläne von Maryland'])
-            @endif
-            @if ($floydaa)
-                @include('maddraxiversum.city-plan', ['plan' => $floydaa, 'atlas' => 'floydaa', 'name' => 'Floydaa', 'title' => 'Schauplätze von Floydaa'])
-            @endif
-            @if ($virginia)
-                @include('maddraxiversum.city-plan', ['plan' => $virginia, 'atlas' => 'virginia', 'name' => 'Virginia', 'title' => 'Schauplätze von Virginia'])
-            @endif
-            @if ($tennessee)
-                @include('maddraxiversum.city-plan', ['plan' => $tennessee, 'atlas' => 'tennessee', 'name' => 'Tennessee', 'title' => 'Schauplätze von Tennessee'])
-            @endif
-            @if ($northCarolina)
-                @include('maddraxiversum.city-plan', ['plan' => $northCarolina, 'atlas' => 'north-carolina', 'name' => 'North Carolina', 'title' => 'Schauplätze von North Carolina'])
-            @endif
-            @if ($southCarolina)
-                @include('maddraxiversum.city-plan', ['plan' => $southCarolina, 'atlas' => 'south-carolina', 'name' => 'South Carolina', 'title' => 'Schauplätze von South Carolina'])
-            @endif
-            @if ($georgia)
-                @include('maddraxiversum.city-plan', ['plan' => $georgia, 'atlas' => 'georgia', 'name' => 'Georgia', 'title' => 'Schauplätze von Georgia'])
-            @endif
-            @if ($texx)
-                @include('maddraxiversum.city-plan', ['plan' => $texx, 'atlas' => 'texx', 'name' => 'Texx', 'title' => 'Schauplätze von Texx'])
-            @endif
-            @if ($arkansas)
-                @include('maddraxiversum.city-plan', ['plan' => $arkansas, 'atlas' => 'arkansas', 'name' => 'Arkansas', 'title' => 'Schauplätze von Arkansas'])
-            @endif
-            @if ($newMexico)
-                @include('maddraxiversum.city-plan', ['plan' => $newMexico, 'atlas' => 'new-mexico', 'name' => 'New Mexico', 'title' => 'Schauplätze von New Mexico'])
-            @endif
-            @if ($oklahoma)
-                @include('maddraxiversum.city-plan', ['plan' => $oklahoma, 'atlas' => 'oklahoma', 'name' => 'Oklahoma', 'title' => 'Schauplätze von Oklahoma'])
-            @endif
-            @if ($arizona)
-                @include('maddraxiversum.city-plan', ['plan' => $arizona, 'atlas' => 'arizona', 'name' => 'Arizona', 'title' => 'Schauplätze von Arizona'])
-            @endif
-            @if ($nevada)
-                @include('maddraxiversum.city-plan', ['plan' => $nevada, 'atlas' => 'nevada', 'name' => 'Nevada', 'title' => 'Schauplätze von Nevada'])
-            @endif
-            @if ($calfoonien)
-                @include('maddraxiversum.city-plan', ['plan' => $calfoonien, 'atlas' => 'calfoonien', 'name' => 'Calfoonien', 'title' => 'Schauplätze von Calfoonien'])
-            @endif
-            @if ($oregon)
-                @include('maddraxiversum.city-plan', ['plan' => $oregon, 'atlas' => 'oregon', 'name' => 'Oregon', 'title' => 'Schauplätze von Oregon'])
-            @endif
-            @if ($washington)
-                @include('maddraxiversum.city-plan', ['plan' => $washington, 'atlas' => 'washington', 'name' => 'Washington', 'title' => 'Schauplätze von Washington'])
-            @endif
-            @if ($britischKolumbien)
-                @include('maddraxiversum.city-plan', ['plan' => $britischKolumbien, 'atlas' => 'britisch-kolumbien', 'name' => 'Britisch-Kolumbien', 'title' => 'Schauplätze von Britisch-Kolumbien'])
-            @endif
-            @if ($yukon)
-                @include('maddraxiversum.city-plan', ['plan' => $yukon, 'atlas' => 'yukon', 'name' => 'Yukon-Territorium', 'title' => 'Schauplätze im Yukon-Territorium'])
-            @endif
-            @if ($alaska)
-                @include('maddraxiversum.city-plan', ['plan' => $alaska, 'atlas' => 'alaska', 'name' => 'Alaska', 'title' => 'Schauplätze in Alaska'])
-            @endif
-            @if ($tschukotka)
-                @include('maddraxiversum.city-plan', ['plan' => $tschukotka, 'atlas' => 'tschukotka', 'name' => 'Tschukotka', 'title' => 'Schauplätze in Tschukotka'])
-            @endif
-            @if ($nordwestTerritorien)
-                @include('maddraxiversum.city-plan', ['plan' => $nordwestTerritorien, 'atlas' => 'nordwest-territorien', 'name' => 'Nordwest-Territorien', 'title' => 'Schauplätze in den Nordwest-Territorien'])
-            @endif
             @include('maddraxiversum.feedback')
             @if ($offers || $cycleOffers || $searchOffer)
                 @include('maddraxiversum.countries')

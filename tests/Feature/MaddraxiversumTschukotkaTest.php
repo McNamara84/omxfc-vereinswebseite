@@ -20,7 +20,8 @@ beforeEach(function (): void {
 test('Tschukotka costs 20 Baxx and grants one set of places independently of the Expedition', function (): void {
     $member = $this->actingMember('Ehrenmitglied', 20);
     $this->actingAs($member);
-    $map = $this->get('/maddraxiversum')->assertOk()->assertDontSee('data-atlas="tschukotka"', false);
+    $map = $this->get('/maddraxiversum')->assertOk();
+    $this->assertRegionPlanLocked($map, 'tschukotka');
     /** @var list<array{country: string, title: string, cost: int, point: array{float, float}, fallbackPoint?: array{float, float}}> $offers */
     $offers = $map->viewData('offers');
     $offer = collect($offers)->sole('country', 'tschukotka');
@@ -38,9 +39,10 @@ test('Tschukotka costs 20 Baxx and grants one set of places independently of the
     $this->postJson($purchase, ['cost' => 20])->assertCreated()->assertExactJson(['cost' => 20]);
     $this->postJson($purchase, ['cost' => 20])->assertUnprocessable();
     expect(app(RewardService::class)->getAvailableBaxx($member))->toBe(0);
-    $map = $this->get('/maddraxiversum')->assertOk()->assertSee('data-atlas="tschukotka"', false);
+    $map = $this->get('/maddraxiversum')->assertOk();
+    expect($map->viewData('regionPlans'))->toBe(['tschukotka']);
     /** @var list<array{name: string, minZoom: int, planAtlas?: string, layouts: array<int, array{fogAnchors: list<array{int, int}>}>}> $allPlaces */
-    $allPlaces = $map->viewData('places');
+    $allPlaces = $this->mapPlaces();
     $places = collect($allPlaces)->where('planAtlas', 'tschukotka');
     expect($places)->toHaveCount(2)
         ->and($places->pluck('minZoom', 'name')->all())->toMatchArray([
@@ -77,7 +79,7 @@ test('Tschukotka keeps its historical sections navigable with or without the Exp
          *     points: list<array{site: string, next: string, nextSite?: string, direction: string, labelX: int, width: int}>
          * }>} $atlas
          */
-        $atlas = $this->get('/maddraxiversum')->assertOk()->viewData('tschukotka');
+        $atlas = $this->regionPlan('tschukotka');
         $sections = $atlas['sections'];
 
         expect(array_keys($sections))->not->toContain('nachbarn', 'furt', 'festung', 'zuechterhof')

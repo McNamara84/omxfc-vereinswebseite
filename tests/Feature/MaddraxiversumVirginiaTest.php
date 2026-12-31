@@ -22,8 +22,9 @@ test('Virginia unlocks the nineteen places and terrain for 30 Baxx separately fr
     $this->actingAs($member);
     $plan = route('maddraxiversum.virginia', ['ittalya', 'armystan']);
     $world = route('maddraxiversum.virginia', ['welt', 'armystan']);
-    $this->get('/maddraxiversum')->assertOk()->assertDontSee('data-atlas="virginia"', false)
-        ->assertDontSee('Armystan')->assertDontSee('Hillside');
+    $page = $this->get('/maddraxiversum')->assertOk()->assertDontSee('Armystan')->assertDontSee('Hillside');
+    $this->get('/maddraxiversum/orte')->assertOk()->assertDontSee(['Armystan', 'Hillside']);
+    $this->assertRegionPlanLocked($page, 'virginia');
     $this->get($plan)->assertForbidden();
     $this->get($world)->assertForbidden();
     $pixel = fn (): int => imagecolorat(imagecreatefromstring($this->get('/maddraxiversum/karte/ittalya/12/1129/1599')
@@ -37,8 +38,9 @@ test('Virginia unlocks the nineteen places and terrain for 30 Baxx separately fr
         ->and($pixel())->toBeGreaterThan(0);
     $this->get($world)->assertForbidden();
     $this->get($plan)->assertOk();
-    $map = $this->get('/maddraxiversum')->assertOk()->assertSee('data-atlas="virginia"', false);
-    $names = array_column($map->viewData('places'), 'name');
+    $map = $this->get('/maddraxiversum')->assertOk();
+    expect($map->viewData('regionPlans'))->toBe(['virginia']);
+    $names = array_column($this->mapPlaces(), 'name');
     expect($names)->toContain('Armystan', 'Beverley Creek', 'Hillside', 'WCA Freedom', 'Pettigrews Bunker', 'Kleine Stadt', 'Portsmouth (Virginia)')
         ->not->toContain('Waashton', 'Pentagon-Bunker', 'Takeo Industries', 'Portsmouth');
     $levels = $this->getJson(route('maddraxiversum.labels', 'ittalya'))->assertOk()->json('levels');

@@ -20,7 +20,8 @@ beforeEach(function (): void {
 test('the Northwest Territories purchase costs 20 Baxx and grants one set of places independently of the Expedition', function (): void {
     $member = $this->actingMember('Ehrenmitglied', 20);
     $this->actingAs($member);
-    $map = $this->get('/maddraxiversum')->assertOk()->assertDontSee('data-atlas="nordwest-territorien"', false);
+    $map = $this->get('/maddraxiversum')->assertOk();
+    $this->assertRegionPlanLocked($map, 'nordwest-territorien');
     /** @var list<array{country: string, title: string, cost: int}> $offers */
     $offers = $map->viewData('offers');
     expect(collect($offers)->sole('country', 'nordwest-territorien'))->toMatchArray(['title' => 'Nordwest-Territorien', 'cost' => 20]);
@@ -33,9 +34,10 @@ test('the Northwest Territories purchase costs 20 Baxx and grants one set of pla
     $this->postJson($purchase, ['cost' => 20])->assertCreated()->assertExactJson(['cost' => 20]);
     $this->postJson($purchase, ['cost' => 20])->assertUnprocessable();
     expect(app(RewardService::class)->getAvailableBaxx($member))->toBe(0);
-    $map = $this->get('/maddraxiversum')->assertOk()->assertSee('data-atlas="nordwest-territorien"', false);
+    $map = $this->get('/maddraxiversum')->assertOk();
+    expect($map->viewData('regionPlans'))->toBe(['nordwest-territorien']);
     /** @var list<array{name: string, minZoom: int, planAtlas?: string, layouts: array<int, array{fogAnchors: list<array{int, int}>}>}> $allPlaces */
-    $allPlaces = $map->viewData('places');
+    $allPlaces = $this->mapPlaces();
     $places = collect($allPlaces)->where('planAtlas', 'nordwest-territorien');
     expect($places)->toHaveCount(8)
         ->and($places->pluck('minZoom', 'name')->all())->toMatchArray([
@@ -73,7 +75,7 @@ test('the Northwest Territories keep their historical sections navigable with or
          *     points: list<array{site: string, next: string, nextSite?: string, direction: string, labelX: int, width: int}>
          * }>} $atlas
          */
-        $atlas = $this->get('/maddraxiversum')->assertOk()->viewData('nordwestTerritorien');
+        $atlas = $this->regionPlan('nordwest-territorien');
         $sections = $atlas['sections'];
 
         expect(array_keys($sections))->not->toContain('archipel', 'fluege', 'pass', 'yukon')

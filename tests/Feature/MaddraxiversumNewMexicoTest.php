@@ -23,8 +23,9 @@ test('New Mexico costs 30 Baxx and grants its sites without Texx or Meeraka jour
     $url = route('maddraxiversum.new-mexico', ['ittalya', 'hafenplan']);
     $world = route('maddraxiversum.new-mexico', ['welt', 'hafenplan']);
     $purchase = route('maddraxiversum.purchase', 'new-mexico');
-    $start = $this->get('/maddraxiversum')->assertOk()->assertDontSee('data-atlas="new-mexico"', false)
-        ->assertDontSee('Déposito')->assertDontSee('Los Ranchos');
+    $start = $this->get('/maddraxiversum')->assertOk()->assertDontSee('Déposito')->assertDontSee('Los Ranchos');
+    $this->get('/maddraxiversum/orte')->assertOk()->assertDontSee(['Déposito', 'Los Ranchos']);
+    $this->assertRegionPlanLocked($start, 'new-mexico');
     expect(collect($start->viewData('offers'))->firstWhere('country', 'new-mexico'))
         ->toMatchArray(['title' => 'New Mexico', 'cost' => 30]);
     $this->get($url)->assertForbidden();
@@ -33,15 +34,17 @@ test('New Mexico costs 30 Baxx and grants its sites without Texx or Meeraka jour
     $this->postJson($purchase, ['cost' => 30])->assertCreated()->assertExactJson(['cost' => 30]);
     $this->postJson($purchase, ['cost' => 30])->assertUnprocessable();
     expect(app(RewardService::class)->getAvailableBaxx($member))->toBe(0);
-    $page = $this->get('/maddraxiversum')->assertOk()->assertSee('data-atlas="new-mexico"', false)
-        ->assertSee('Déposito')->assertSee('Arkosphäre')->assertDontSee('data-atlas="texx"', false);
-    $places = collect($page->viewData('places'))->where('planAtlas', 'new-mexico')->keyBy('name');
+    $page = $this->get('/maddraxiversum')->assertOk();
+    expect($page->viewData('regionPlans'))->toBe(['new-mexico']);
+    $this->get('/maddraxiversum/plan/new-mexico')->assertOk()->assertSee('Déposito')->assertSee('Arkosphäre');
+    $places = collect($this->mapPlaces())->where('planAtlas', 'new-mexico')->keyBy('name');
     expect($places)->toHaveCount(22)
         ->and($places->only(['Déposito', 'Corona', 'Silver City', 'Las Cruces', 'Elpaaso']))->toBeEmpty()
         ->and($places['Zugang zum Zweiten Eden'])->toMatchArray(['minZoom' => 12, 'cityPlan' => 'tiefenplan'])
         ->and($places['Evergreen-Bunker']['layouts'][12]['offset'])->toBe([-37, 75]);
+    $planSections = $this->regionPlan('new-mexico')['sections'];
     foreach ($places as $place) {
-        expect($page->viewData('newMexico')['sections'])->toHaveKey($place['cityPlan']);
+        expect($planSections)->toHaveKey($place['cityPlan']);
         foreach ($place['layouts'] as $zoom => $layout) {
             expect($layout['fogAnchors'])->not->toBeEmpty($place['name'].' '.$zoom);
         }

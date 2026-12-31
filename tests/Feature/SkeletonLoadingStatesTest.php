@@ -45,17 +45,16 @@ test('kassenbuch index renders skeleton for loading state', function (): void {
 test('kassenbuch index has skeleton for payment table', function (): void {
     $this->actingAs($this->actingMember(Role::Kassenwart));
     $html = Livewire::test(KassenbuchIndex::class)->html();
-    // Skeleton ohne wire:target — greift bei jedem Livewire-Request
-    expect($html)->toContain('wire:loading.delay');
-    expect($html)->toContain('wire:loading.remove');
+    // Nur die eigene Suche ersetzt die Liste, sonst springt die Seite beim Tippen.
+    expect($html)->toContain('wire:loading.delay wire:target="memberSearch"')
+        ->toContain('wire:loading.delay.remove wire:target="memberSearch"');
 });
 
 test('kassenbuch index has skeleton for entries table', function (): void {
     $this->actingAs($this->actingMember(Role::Kassenwart));
     $html = Livewire::test(KassenbuchIndex::class)->html();
-    // Beide Skeleton-Wrapper (Zahlungsstatus + Kassenbuch) ohne spezifisches Target
-    expect(substr_count($html, 'wire:loading.delay'))->toBeGreaterThanOrEqual(2);
-    expect(substr_count($html, 'wire:loading.remove'))->toBeGreaterThanOrEqual(2);
+    expect($html)->toContain('wire:loading.delay wire:target="entrySearch, onlyRequests"')
+        ->toContain('wire:loading.delay.remove wire:target="entrySearch, onlyRequests"');
 });
 
 test('fantreffen admin dashboard renders skeleton for loading state', function (): void {
