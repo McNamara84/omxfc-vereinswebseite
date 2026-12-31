@@ -286,7 +286,7 @@
                                 @if($hasPhotos)
                                 x-data="{
                                     isOpen: false,
-                                    idx: 0,
+                                    idx: null,
                                     photos: @js(collect($photos)->map(fn($p, $i) => [
                                         'src' => \App\Models\BookOffer::photoUrl($p, \App\Enums\ImageVariant::Large),
                                         'label' => 'Foto ' . ($i + 1) . ' von ' . $bookDescription,

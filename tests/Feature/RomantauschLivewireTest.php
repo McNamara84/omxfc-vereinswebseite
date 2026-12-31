@@ -111,6 +111,8 @@ test('offer list uses small previews and large enlargements', function (): void 
     preg_match_all('/<img[^>]*?\ssrc="([^"]+)"/', $html, $sources);
     expect($sources[1])->toContain(Storage::url($variant($single, 'small')), Storage::url($variant($bundled, 'small')))
         ->and($html)->toContain(basename($variant($single, 'large')))
+        // Ohne gewähltes Foto hat die Vergrößerung keine Adresse und lädt nichts.
+        ->toContain('idx: null')
         ->not->toContain(basename($single))
         ->not->toContain(basename($bundled));
 });
