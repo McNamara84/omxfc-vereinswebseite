@@ -64,7 +64,7 @@ beforeEach(() => {
              data-tile-url="/karte/ittalya/{z}/{x}/{y}?review=token"
              data-world-tile-url="/karte/welt/{z}/{x}/{y}"></div>
         <div data-map-controls>
-            <input id="labels" data-maddraxiversum-labels type="checkbox" checked><input id="cities" type="checkbox" checked>
+            <input id="labels" data-maddraxiversum-labels type="checkbox" checked><input id="cities" data-maddraxiversum-cities type="checkbox" checked>
             <div data-place-controls>
                 <details></details>
                 <div data-hydritenorte hidden><details></details></div>
@@ -977,6 +977,66 @@ function deferred() {
     result.promise = new Promise((resolve, reject) => Object.assign(result, { resolve, reject }));
     return result;
 }
+
+function regionEntry() {
+    root.insertAdjacentHTML('afterend', `
+        <p data-places-status></p>
+        <button aria-controls="map-settings">Kartensteuerung</button>
+        <div id="map-settings"><button data-open-region="magadan" data-start="z5">Magadan erkunden</button></div>`);
+    return find('[data-open-region]');
+}
+
+it('updates the locked Magadan offer without loading the plan and hides withdrawn offers', () => {
+    const entry = regionEntry();
+    const offer = { country: 'magadan', title: 'Oblast Magadan', cost: 20 };
+    const request = vi.fn();
+    root.addEventListener('countryrequest', event => request(event.detail));
+    root.dataset.countryOffers = JSON.stringify([offer]);
+    mount();
+    expect(entry.textContent).toBe('Oblast Magadan · 20 Baxx');
+    entry.click();
+    expect(request).toHaveBeenCalledExactlyOnceWith('magadan');
+    expect(planRequests()).toEqual([]);
+    root.dataset.countryOffers = JSON.stringify([{ ...offer, cost: 15 }]);
+    root.dispatchEvent(new Event('countryofferschange'));
+    expect(entry.textContent).toBe('Oblast Magadan · 15 Baxx');
+    root.dataset.countryOffers = '[]';
+    root.dispatchEvent(new Event('countryofferschange'));
+    expect(entry.hidden).toBe(true);
+});
+
+it('retries the purchased atlas and transfers map filters and focus on close', async () => {
+    const entry = regionEntry();
+    const { html } = cityPlanHtml('Magadan', false);
+    const serve = vi.fn().mockRejectedValueOnce(new Error('offline')).mockResolvedValue({
+        data: html.replace('<details data-plan-filters', '<input type="checkbox" data-plan-filter="cities"><details data-plan-filters'),
+    });
+    servePlans({ magadan: serve });
+    const layer = mount();
+    expect(entry.textContent).toBe('Magadan erkunden');
+    await layer.openRegion('tschukotka');
+    expect(serve).not.toHaveBeenCalled();
+    await layer.openRegion('magadan');
+    expect(find('[data-places-status]').textContent).toContain('erneut versuchen');
+    expect(entry.disabled).toBe(false);
+    entry.click();
+    await settle();
+    const dialog = find('[data-city-plan]');
+    expect(dialog.open).toBe(true);
+    expect(dialog.querySelector('[data-plan-stamp]').textContent).toContain('Z5');
+    expect(find('[data-places-status]').textContent).toBe('');
+    const local = find('[data-plan-filter="cities"]');
+    expect(local.checked).toBe(true);
+    local.click();
+    expect(cities.checked).toBe(true);
+    find('#map-settings').hidden = true;
+    dialog.close();
+    dialog.dispatchEvent(new Event('close'));
+    expect(cities.checked).toBe(false);
+    expect(document.activeElement).toBe(find('[aria-controls="map-settings"]'));
+    cities.click();
+    expect(local.checked).toBe(true);
+});
 
 it('links the Ko’yma mooring, the passage and the floors in the Magadan fortress', async () => {
     const dialog = await openCityPlan('Fünffingerfelsen', false);

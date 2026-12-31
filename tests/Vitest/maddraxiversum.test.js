@@ -12,7 +12,7 @@ const mocks = vi.hoisted(() => {
     const scale = { addTo: vi.fn().mockReturnThis(), getContainer: vi.fn(() => scale.container), container: {} };
     const setLabelFog = vi.fn();
     const mountMapLabels = vi.fn(() => ({ setFog: setLabelFog, catalog: vi.fn() }));
-    const places = { replaces: name => ['Rooma', 'Züri'].includes(name), setFog: vi.fn() };
+    const places = { replaces: name => ['Rooma', 'Züri'].includes(name), setFog: vi.fn(), openRegion: vi.fn() };
     return { map, marker, cluster, gliders, mountMapLabels, setLabelFog, places, mountMapPlaces: vi.fn(() => places), mountMapSearch: vi.fn(() => ({ setFog: vi.fn() })), MarkerClusterGroup: vi.fn(function MarkerClusterGroup() { return cluster; }), leaflet: {
         map: vi.fn(() => map), control: { scale: vi.fn(() => scale) },
         tileLayer: vi.fn(url => ({
@@ -22,7 +22,10 @@ const mocks = vi.hoisted(() => {
         icon: vi.fn(), marker: vi.fn(() => marker), divIcon: vi.fn(),
         latLngBounds: vi.fn(bounds => ({
             pad: vi.fn(() => bounds), getCenter: () => [4.5, -33.875],
-            contains: ({ lat, lng }) => lat >= bounds[0][0] && lat <= bounds[1][0] && lng >= bounds[0][1] && lng <= bounds[1][1],
+            contains: point => {
+                const [lat, lng] = Array.isArray(point) ? point : [point.lat, point.lng];
+                return lat >= bounds[0][0] && lat <= bounds[1][0] && lng >= bounds[0][1] && lng <= bounds[1][1];
+            },
         })),
     }, get: vi.fn(), post: vi.fn() };
 });
@@ -496,6 +499,18 @@ describe('places on demand', () => {
         expect(root.hasAttribute('data-places-ready')).toBe(true);
         cleanup();
         expect(root.hasAttribute('data-places-ready')).toBe(false);
+    });
+
+    it('opens the purchased region once the new places are ready and keeps the previous map position', async () => {
+        const key = 'omxfc.maddraxiversum.afterPurchase';
+        sessionStorage.setItem(key, JSON.stringify({ lat: 62.55, lng: 154, zoom: 5, regionPlan: 'magadan' }));
+        mount();
+        expect(sessionStorage.getItem(key)).toBeNull();
+        expect(mocks.map.setView).toHaveBeenCalledWith([62.55, 154], 5, { animate: false });
+        expect(mocks.places.openRegion).not.toHaveBeenCalled();
+        answers[0].resolve({ data: [{ name: 'Magadan', planAtlas: 'magadan' }] });
+        await tick();
+        expect(mocks.places.openRegion).toHaveBeenCalledExactlyOnceWith('magadan');
     });
 
     it('respects fog changes while places load', async () => {

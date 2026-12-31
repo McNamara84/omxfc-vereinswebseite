@@ -28,8 +28,10 @@
             @endcan
         </div>
         @include('maddraxiversum.places')
-        <button type="button" class="journey-link" data-open-guide hidden>Kratersee erkunden</button>
-        <button type="button" class="journey-link" data-open-region="magadan" data-start="z5" aria-haspopup="dialog" hidden>Magadan erkunden</button>
+        <div class="journey-regions" role="group" aria-label="Regionen erkunden">
+            <button type="button" class="journey-link" data-open-guide hidden>Kratersee erkunden</button>
+            <button type="button" class="journey-link" data-open-region="magadan" data-start="z5" aria-haspopup="dialog" hidden>Magadan erkunden</button>
+        </div>
         <div class="journey-row journey-main">
             <label><input type="checkbox" class="toggle" data-maddraxiversum-journeys checked autocomplete="off">Reiserouten</label>
             <button type="button" class="journey-fold" aria-label="Routenfilter" aria-expanded="false" aria-controls="journey-filters">
