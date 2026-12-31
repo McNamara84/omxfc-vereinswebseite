@@ -5,6 +5,7 @@ namespace App\Models;
 use App\Enums\KassenbuchEditRequestType;
 use App\Enums\KassenbuchEntryType;
 use Carbon\Carbon;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -138,6 +139,16 @@ class KassenbuchEntry extends Model
         return $this->hasOne(KassenbuchEditRequest::class)
             ->where('status', KassenbuchEditRequest::STATUS_PENDING)
             ->where('request_type', KassenbuchEditRequestType::Delete->value);
+    }
+
+    /**
+     * Entries that still need attention: a request is running or an approved edit is waiting.
+     *
+     * @param  Builder<KassenbuchEntry>  $query
+     */
+    public function scopeWithOpenRequest(Builder $query): void
+    {
+        $query->where(fn (Builder $either) => $either->has('pendingRequest')->orHas('approvedEditRequest'));
     }
 
     /**

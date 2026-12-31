@@ -1,3 +1,4 @@
+import AxeBuilder from '@axe-core/playwright';
 import { login } from './utils/login.js';
 import { expect, test } from './test-support.js';
 
@@ -184,10 +185,30 @@ test.describe('Kassenbuch Verwaltung', () => {
             timeout: 10000,
         });
 
-        const membersTable = page.getByRole('table').first();
+        // Mit dem neuen Datum kann das Mitglied auf einer anderen Seite stehen.
+        await page.getByTestId('kassenbuch-member-search').fill(editDetail.userName);
+        const membersTable = page.getByRole('region', { name: 'Mitgliedsbeiträge' }).getByRole('table');
         const memberRow = membersTable.getByRole('row', { name: new RegExp(escapedName) }).first();
         await expect(memberRow).toContainText(/50,00\s+€/);
         await expect(memberRow).toContainText('31.12.2026');
+    });
+
+    test('the member search filters the list and keeps the focus', async ({ page }) => {
+        await login(page, 'info@maddraxikon.com');
+        await page.goto('/kassenbuch');
+        const rows = page.getByRole('region', { name: 'Mitgliedsbeiträge' }).locator('tbody tr');
+        const search = page.getByTestId('kassenbuch-member-search');
+        const email = (await rows.first().getByRole('cell').nth(1).textContent()).trim();
+        await search.fill(email);
+        await expect(rows).toHaveCount(1);
+        await expect(rows).toContainText(email);
+        await expect(search).toBeFocused();
+        await search.fill('gibt es nicht');
+        await expect(rows).toContainText('Kein Mitglied gefunden.');
+        expect(new URL(page.url()).search).not.toContain('gibt');
+
+        const result = await new AxeBuilder({ page }).include('#beitraege').include('#buchungen').withTags(['wcag2a', 'wcag2aa', 'wcag21aa']).analyze();
+        expect(result.violations).toEqual([]);
     });
 
     test('kassenbuch exposes modal triggers and status badges for analytics tooling', async ({ page }) => {

@@ -42,7 +42,7 @@
                         <a href="#korrekturen">Korrekturen</a>
                     </nav>
                     <ul class="mx-ledger" aria-label="Letzte Buchungen">
-                        @forelse ($this->kassenbuchEntries->take(3) as $entry)
+                        @forelse ($this->latestEntries as $entry)
                             <li>
                                 <span>{{ \Carbon\Carbon::parse($entry->buchungsdatum)->format('d.m.y') }}</span>
                                 <span>{{ $entry->beschreibung }}</span>
@@ -146,12 +146,10 @@
             @endif
 
             <x-ui.panel title="Zahlungsstatus der Mitglieder" description="Mitglieder, Beiträge und Fälligkeiten in einer kompakten Übersicht mit direkter Pflege der Zahlungsdaten." id="beitraege">
-                {{-- Skeleton Loading State --}}
-                <div wire:loading.delay>
-                    <x-skeleton-table :columns="5" :rows="8" :hasAvatar="true" />
-                </div>
-                <div wire:loading.remove>
-                <div class="overflow-x-auto" role="region" aria-label="Mitgliedsbeiträge" tabindex="0">
+                <x-input id="mitglieder-suche" type="search" label="Mitglied suchen" placeholder="Name oder E-Mail-Adresse" icon="o-magnifying-glass"
+                    wire:model.live.debounce.300ms="memberSearch" autocomplete="off" data-testid="kassenbuch-member-search" />
+                <p class="sr-only" role="status">{{ $this->members->total() }} {{ $this->members->total() === 1 ? 'Mitglied' : 'Mitglieder' }}</p>
+                <div class="mt-4 overflow-x-auto" role="region" aria-label="Mitgliedsbeiträge" tabindex="0">
                     <table class="table mx-review-table">
                         <thead>
                             <tr>
@@ -165,7 +163,7 @@
                             </tr>
                         </thead>
                         <tbody>
-                            @foreach($this->members as $member)
+                            @forelse($this->members as $member)
                                 <tr wire:key="kb-member-{{ $member->id }}" class="hover">
                                     <td data-label="Mitglied">
                                         <a href="{{ route('profile.view', $member->id) }}" wire:navigate class="flex items-center gap-3">
@@ -228,11 +226,15 @@
                                         </td>
                                     @endif
                                 </tr>
-                            @endforeach
+                            @empty
+                                <tr>
+                                    <td colspan="5" class="py-8 text-center text-base-content">Kein Mitglied gefunden.</td>
+                                </tr>
+                            @endforelse
                         </tbody>
                     </table>
                 </div>
-                </div>{{-- wire:loading.remove --}}
+                <div class="pt-4">{{ $this->members->links(data: ['scrollTo' => '#beitraege']) }}</div>
             </x-ui.panel>
 
             <x-ui.panel id="buchungen">
@@ -246,11 +248,19 @@
                     </div>
                 </x-slot:header>
 
-                {{-- Skeleton Loading State --}}
-                <div wire:loading.delay>
-                    <x-skeleton-table :columns="6" :rows="10" />
+                <div class="flex flex-col gap-4 sm:flex-row sm:items-end">
+                    <div class="flex-1">
+                        <x-input id="buchungen-suche" type="search" label="Buchung suchen" placeholder="Beschreibung" icon="o-magnifying-glass"
+                            wire:model.live.debounce.300ms="entrySearch" autocomplete="off" data-testid="kassenbuch-entry-search" />
+                    </div>
+                    @if($this->canManageKassenbuch)
+                        <div class="sm:pb-2">
+                            <x-toggle id="nur-anfragen" label="Nur laufende Anfragen ({{ $this->openRequestCount }})" wire:model.live="onlyRequests" data-testid="kassenbuch-only-requests" />
+                        </div>
+                    @endif
                 </div>
-                <div class="overflow-x-auto" role="region" aria-label="Buchungen" tabindex="0" wire:loading.remove>
+                <p class="sr-only" role="status">{{ $this->kassenbuchEntries->total() }} {{ $this->kassenbuchEntries->total() === 1 ? 'Buchung' : 'Buchungen' }}</p>
+                <div class="mt-4 overflow-x-auto" role="region" aria-label="Buchungen" tabindex="0">
                     <table class="table mx-review-table">
                         <thead>
                             <tr>
@@ -354,13 +364,14 @@
                                 <tr>
                                     <td colspan="{{ $this->canManageKassenbuch ? 6 : 5 }}" class="text-center py-8 text-base-content">
                                         <x-icon name="o-document-text" class="w-12 h-12 mx-auto mb-2 opacity-30" />
-                                        Keine Einträge vorhanden.
+                                        {{ $entrySearch !== '' || $onlyRequests ? 'Keine Buchung gefunden.' : 'Keine Einträge vorhanden.' }}
                                     </td>
                                 </tr>
                             @endforelse
                         </tbody>
                     </table>
-                    </div>{{-- wire:loading.remove + overflow-x-auto --}}
+                </div>
+                <div class="pt-4">{{ $this->kassenbuchEntries->links(data: ['scrollTo' => '#buchungen']) }}</div>
             </x-ui.panel>
         @endif
 

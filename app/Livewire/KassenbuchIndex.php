@@ -4,12 +4,15 @@ namespace App\Livewire;
 
 use App\Enums\KassenbuchEditReasonType;
 use App\Enums\Role;
+use App\Livewire\Concerns\PaginatesLists;
 use App\Models\KassenbuchEditRequest;
 use App\Models\KassenbuchEntry;
 use App\Models\Kassenstand;
 use App\Services\KassenbuchService;
 use App\Services\MembersTeamProvider;
 use App\Services\UserRoleService;
+use Illuminate\Contracts\Pagination\LengthAwarePaginator;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Auth;
 use Livewire\Attributes\Computed;
@@ -17,6 +20,15 @@ use Livewire\Component;
 
 class KassenbuchIndex extends Component
 {
+    use PaginatesLists;
+
+    // Suchbegriffe können Namen und E-Mail-Adressen enthalten und stehen deshalb nie in der Adresse.
+    public string $memberSearch = '';
+
+    public string $entrySearch = '';
+
+    public bool $onlyRequests = false;
+
     private UserRoleService $userRoleService;
 
     private MembersTeamProvider $membersTeamProvider;
@@ -31,6 +43,21 @@ class KassenbuchIndex extends Component
         $this->userRoleService = $userRoleService;
         $this->membersTeamProvider = $membersTeamProvider;
         $this->kassenbuchService = $kassenbuchService;
+    }
+
+    public function updatedMemberSearch(): void
+    {
+        $this->resetPage('mitglieder');
+    }
+
+    public function updatedEntrySearch(): void
+    {
+        $this->resetPage('buchungen');
+    }
+
+    public function updatedOnlyRequests(): void
+    {
+        $this->resetPage('buchungen');
     }
 
     #[Computed]
@@ -68,7 +95,7 @@ class KassenbuchIndex extends Component
     }
 
     #[Computed]
-    public function members(): ?Collection
+    public function members(): ?LengthAwarePaginator
     {
         if (! $this->canViewKassenbuch) {
             return null;
@@ -76,24 +103,48 @@ class KassenbuchIndex extends Component
 
         $team = $this->membersTeamProvider->getMembersTeamOrAbort();
 
-        return $team->activeUsers()
+        $members = $team->activeUsers()
             ->orderBy('bezahlt_bis')
-            ->get();
+            ->orderBy('users.id');
+        $this->whereWords($members, ['users.name', 'users.vorname', 'users.nachname', 'users.email'], $this->memberSearch);
+
+        return $this->pageOf($members, 'mitglieder');
     }
 
     #[Computed]
-    public function kassenbuchEntries(): ?Collection
+    public function kassenbuchEntries(): ?LengthAwarePaginator
     {
         if (! $this->canViewKassenbuch) {
             return null;
         }
 
-        $team = $this->membersTeamProvider->getMembersTeamOrAbort();
-
-        return KassenbuchEntry::where('team_id', $team->id)
+        $entries = $this->entries()
             ->with(['pendingRequest', 'pendingEditRequest', 'approvedEditRequest', 'pendingDeleteRequest', 'creator', 'lastEditor'])
-            ->orderBy('buchungsdatum', 'desc')
-            ->get();
+            ->when($this->onlyRequests, fn (Builder $query) => $query->withOpenRequest());
+        $this->whereWords($entries, ['beschreibung'], $this->entrySearch);
+
+        return $this->pageOf($entries, 'buchungen');
+    }
+
+    /** Die neuesten Buchungen für die Übersicht, unabhängig von Suche und Seite. */
+    #[Computed]
+    public function latestEntries(): ?Collection
+    {
+        return $this->canViewKassenbuch ? $this->entries()->limit(3)->get() : null;
+    }
+
+    #[Computed]
+    public function openRequestCount(): int
+    {
+        return $this->canViewKassenbuch ? $this->entries()->withOpenRequest()->count() : 0;
+    }
+
+    /** @return Builder<KassenbuchEntry> */
+    private function entries(): Builder
+    {
+        return KassenbuchEntry::where('team_id', $this->membersTeamProvider->getMembersTeamOrAbort()->id)
+            ->orderByDesc('buchungsdatum')
+            ->orderByDesc('id');
     }
 
     #[Computed]
