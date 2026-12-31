@@ -14,6 +14,7 @@ function openWorldMap(page) {
     // Avoid restarting the same navigation after the default eight seconds.
     return page.goto('/maddraxiversum', { timeout: 30_000 });
 }
+// The serial PHP server answers the places first, so journeys and labels can take longer than an assertion waits.
 async function loadFogJourneys(page, action) {
     const [journeysLoaded] = await Promise.all([
         page.waitForResponse('**/karte/ittalya/reiserouten'),
@@ -591,7 +592,7 @@ test('the map starts without wiki markers or a selected novel and remembers the 
         'Wiki-Teststadt': { visibleWithFog: true, printouts: { Koordinaten: [{ lat: 47.22, lon: -1.55 }] } },
         Ambuur: { visibleWithFog: true, printouts: { Koordinaten: [{ lat: 53.55, lon: 9.99 }] } },
     } } } }));
-    await openWorldMap(page);
+    await loadFogJourneys(page, () => openWorldMap(page));
     const fold = page.getByRole('button', { name: 'Kartensteuerung' });
     const wiki = page.getByRole('checkbox', { name: 'Wiki-Städte' });
     const marker = page.locator('#map img[title="Wiki-Teststadt"]');
@@ -611,7 +612,7 @@ test('the map starts without wiki markers or a selected novel and remembers the 
     await expect(marker).toBeVisible();
     await novel.click();
     await expect(page.locator('[data-journey-card]')).toContainText('Plymeth');
-    await page.reload();
+    await loadFogJourneys(page, () => page.reload());
     await expect(novel).toHaveAttribute('aria-pressed', 'false');
     await expect(fold).toHaveAttribute('aria-expanded', 'false');
     await expect(page.locator('[data-journey-card]')).toBeHidden();
@@ -625,7 +626,7 @@ test('map labels remember their own switch and never reveal hidden names with fo
     test.setTimeout(120_000);
     await page.setViewportSize({ width: 1280, height: 900 });
     await login(page);
-    await openWorldMap(page);
+    await loadFogJourneys(page, () => openWorldMap(page));
     const labels = page.getByRole('checkbox', { name: 'Beschriftungen' });
     const fog = page.getByRole('checkbox', { name: 'Kartennebel' });
     const names = page.locator('#map .maddraxiversum-label');
@@ -641,7 +642,7 @@ test('map labels remember their own switch and never reveal hidden names with fo
     await labels.uncheck();
     await expect(names).toHaveCount(0);
     await expect(fog).not.toBeChecked();
-    await page.reload();
+    await loadFogJourneys(page, () => page.reload());
     await ready(page, '[data-maddraxiversum-map]');
     await expect(labels).not.toBeChecked();
     await expect(fog).toBeChecked();
@@ -1553,7 +1554,7 @@ test('journeys keep selected markers clear of both panels and offer overlapping 
     test.setTimeout(60_000);
     await page.setViewportSize({ width: 1016, height: 680 });
     await login(page);
-    await openWorldMap(page);
+    await loadFogJourneys(page, () => openWorldMap(page));
     const controls = page.locator('[data-map-controls]');
     const detail = page.locator('[data-journey-card]');
     const books = controls.getByRole('button', { name: 'Romanliste' });
@@ -1579,7 +1580,7 @@ test('journeys keep selected markers clear of both panels and offer overlapping 
 test('journeys expose mixed and underwater reports through the keyboard stage list', async ({ page }) => {
     test.setTimeout(60_000);
     await login(page);
-    await openWorldMap(page);
+    await loadFogJourneys(page, () => openWorldMap(page));
     const controls = page.locator('[data-map-controls]');
     const stages = controls.getByRole('button', { name: 'Etappen' });
     await expect(stages).toBeEnabled();
