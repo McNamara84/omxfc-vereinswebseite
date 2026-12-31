@@ -3754,7 +3754,8 @@
       "the shared MX 16 ride skirts the North Sea inlets and meets the walk to the Euro Tunnel at Caalaj",
       "the MX 20 slave caravan stays on land past the coastal cave all the way to Plymeth",
       "changing a journey or a fog polygon invalidates the filtered journeys and suppresses partial reports",
-      "journeys split at gaps in the fog and preserve continuous stretches across overlapping regions"
+      "journeys split at gaps in the fog and preserve continuous stretches across overlapping regions",
+      "a fully unlocked map leaves most of the production memory limit unused"
     ],
     "seeders": []
   },

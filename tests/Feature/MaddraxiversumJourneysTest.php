@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Tests\Feature;
 
+use App\Services\MaddraxiversumAccess;
 use App\Support\MaddraxiversumFog;
 use Illuminate\Cache\Events\CacheHit;
 use Illuminate\Support\Facades\Config;
@@ -317,4 +318,16 @@ test('journeys split at gaps in the fog and preserve continuous stretches across
         ->toEqual([[[0, -155], [0, -150]], [[0, -145], [0, -144], [0, -139]]])
         ->and($fog->visiblePaths([[0, -170], [0, -148]]))->toEqual([[[0, -160], [0, -150]]])
         ->and($fog->visiblePaths([[0, -148], [0, -147]]))->toBe([]);
+});
+
+test('a fully unlocked map leaves most of the production memory limit unused', function (): void {
+    // Auf dem Server gelten 128 MB je Anfrage, in der Testsuite 1 GB. Reiserouten
+    // brauchen beide Kantenverzeichnisse und daneben noch Platz für die Küsten.
+    $fog = new MaddraxiversumFog(array_keys(MaddraxiversumAccess::COUNTRIES));
+    $before = memory_get_usage();
+    memory_reset_peak_usage();
+
+    expect($fog->contains(45.46, 9.19))->toBeTrue()
+        ->and($fog->visiblePaths([[45.46, 9.19], [45.5, 9.2]]))->toBe([[[45.46, 9.19], [45.5, 9.2]]])
+        ->and(memory_get_peak_usage() - $before)->toBeLessThan(64 * 1024 ** 2);
 });

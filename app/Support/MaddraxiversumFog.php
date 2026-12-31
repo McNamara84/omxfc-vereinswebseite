@@ -43,10 +43,10 @@ final readonly class MaddraxiversumFog
     /** @var array<string, array{float, float, float, float}> */
     private array $bounds;
 
-    /** @var array<int, array<string, list<array{float, float, float, float}>>> */
+    /** @var array<int, array<string, list<float>>> */
     private array $edges;
 
-    /** @var array<int, array<string, list<array{float, float, float, float}>>> */
+    /** @var array<int, array<string, list<float>>> */
     private array $projectedEdges;
 
     public static function maskPath(string $region): string
@@ -118,7 +118,7 @@ final readonly class MaddraxiversumFog
         return $this->containingRegion($lat, $lon) !== null;
     }
 
-    /** @return array<int, array<string, list<array{float, float, float, float}>>> */
+    /** @return array<int, array<string, list<float>>> */
     private function indexEdges(bool $projected): array
     {
         $bands = [];
@@ -233,12 +233,12 @@ final readonly class MaddraxiversumFog
         $last = (int) floor(max($y, $y + $dy));
         for ($band = $first; $band <= $last; $band++) {
             foreach ($this->projectedEdges[$band] ?? [] as $edges) {
-                foreach ($edges as [$a, $b, $c, $d]) {
+                for ($i = 0, $end = count($edges); $i < $end; $i += 4) {
                     // Lange Kanten nur im ersten gemeinsamen Streifen schneiden.
-                    if ($band !== $first && min($b, $d) < $band) {
+                    if ($band !== $first && min($edges[$i + 1], $edges[$i + 3]) < $band) {
                         continue;
                     }
-                    self::cut($cuts, $x, $y, $dx, $dy, $a, $b, $c, $d);
+                    self::cut($cuts, $x, $y, $dx, $dy, $edges[$i], $edges[$i + 1], $edges[$i + 2], $edges[$i + 3]);
                 }
             }
         }
@@ -340,7 +340,12 @@ final readonly class MaddraxiversumFog
             return false;
         }
         for ($band = (int) floor($south); $band <= $north; $band++) {
-            foreach ($this->edges[$band][$region] ?? [] as [$x1, $y1, $x2, $y2]) {
+            $edges = $this->edges[$band][$region] ?? [];
+            for ($i = 0, $end = count($edges); $i < $end; $i += 4) {
+                $x1 = $edges[$i];
+                $y1 = $edges[$i + 1];
+                $x2 = $edges[$i + 2];
+                $y2 = $edges[$i + 3];
                 if (($y1 >= $south || $y2 >= $south) && ($y1 <= $north || $y2 <= $north)
                     && ($x1 >= $west || $x2 >= $west) && ($x1 <= $east || $x2 <= $east)) {
                     return false;
@@ -372,10 +377,7 @@ final readonly class MaddraxiversumFog
             $edgesInView = array_intersect_key($this->edges[$south] ?? [], $regions);
             $regions = [];
             foreach ($edgesInView as $name => $edges) {
-                foreach ($edges as [$x1, $y1, $x2, $y2]) {
-                    $regions[$name][] = [$x1, $y1];
-                    $regions[$name][] = [$x2, $y2];
-                }
+                $regions[$name] = array_chunk($edges, 2);
             }
         }
 
