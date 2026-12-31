@@ -20,6 +20,7 @@ import britischKolumbien from '../../resources/maps/maddraxiversum/britisch-kolu
 import yukon from '../../resources/maps/maddraxiversum/yukon.json';
 import alaska from '../../resources/maps/maddraxiversum/alaska.json';
 import tschukotka from '../../resources/maps/maddraxiversum/tschukotka.json';
+import magadan from '../../resources/maps/maddraxiversum/magadan.json';
 import nordwestTerritorien from '../../resources/maps/maddraxiversum/nordwest-territorien.json';
 import oklahoma from '../../resources/maps/maddraxiversum/oklahoma.json';
 import arkansas from '../../resources/maps/maddraxiversum/arkansas.json';
@@ -889,11 +890,15 @@ function cityPlanHtml(name = 'Waashton', admin = true) {
     const dialog = template.content.querySelector('[data-city-plan]');
     const atlas = places.find(p => p.name === name).planAtlas ?? 'waashton';
     dialog.dataset.atlas = atlas;
-    const catalogue = { maryland, waashton, floydaa, virginia, tennessee, 'north-carolina': northCarolina, 'south-carolina': southCarolina, georgia, texx, arkansas, 'new-mexico': newMexico, oklahoma, arizona, nevada, calfoonien, oregon, washington, 'britisch-kolumbien': britischKolumbien, yukon, alaska, tschukotka, 'nordwest-territorien': nordwestTerritorien }[atlas];
+    const catalogue = { maryland, waashton, floydaa, virginia, tennessee, 'north-carolina': northCarolina, 'south-carolina': southCarolina, georgia, texx, arkansas, 'new-mexico': newMexico, oklahoma, arizona, nevada, calfoonien, oregon, washington, 'britisch-kolumbien': britischKolumbien, yukon, alaska, tschukotka, 'nordwest-territorien': nordwestTerritorien, magadan }[atlas];
+    if (atlas === 'magadan') dialog.querySelector('[data-plan-landmarks]').remove();
+    else dialog.querySelectorAll('[data-plan-filters], [data-plan-stamp], .magadan-house, [data-plan-art="fort"]').forEach(node => node.remove());
     if (atlas === 'arkansas') dialog.querySelector('[data-plan-lines]').insertAdjacentHTML('beforebegin', arkansasPlans);
     if (atlas === 'texx') dialog.querySelector('[data-plan-lines]').insertAdjacentHTML('beforebegin', texxPlans);
     if (atlas === 'georgia') dialog.querySelector('[data-plan-lines]').insertAdjacentHTML('beforebegin', georgiaPlans);
-    dialog.dataset.cityPlan = JSON.stringify(catalogue);
+    const sections = Object.fromEntries(Object.entries(catalogue.sections).map(([id, section]) =>
+        [id, { ...catalogue.views?.[section.view], ...section }]));
+    dialog.dataset.cityPlan = JSON.stringify({ ...catalogue, sections });
     if (atlas === 'calfoonien') {
         dialog.querySelector('.city-plan-map').insertAdjacentHTML('beforeend', `
             <button data-plan-for="san-jose" data-section="san-jose-plan" hidden>Detailplan öffnen</button>
@@ -972,6 +977,24 @@ function deferred() {
     result.promise = new Promise((resolve, reject) => Object.assign(result, { resolve, reject }));
     return result;
 }
+
+it('links the Ko’yma mooring, the passage and the floors in the Magadan fortress', async () => {
+    const dialog = await openCityPlan('Fünffingerfelsen', false);
+    const plan = selector => dialog.querySelector(selector);
+    plan('[data-plan-points] [data-section="dock"]').click();
+    expect(plan('[data-plan-title]').textContent).toBe('Die WANJA');
+    expect(plan('[data-plan-year]').textContent).toBe('2521');
+    expect(plan('.magadan-house').hidden).toBe(true);
+    plan('[data-plan-groups] [data-section="p1"]').click();
+    expect(plan('.magadan-house').hidden).toBe(false);
+    plan('.magadan-house [data-section="p9"]').click();
+    expect(plan('[data-plan-title]').textContent).toBe('Im dritten Stock');
+    plan('[data-plan-next]').click();
+    expect(plan('.magadan-house [data-section="p10"]').getAttribute('aria-pressed')).toBe('true');
+    plan('[data-plan-next]').click();
+    expect(plan('.magadan-house').hidden).toBe(true);
+    expect(plan('[data-plan-sections] [aria-current]').dataset.section).toBe('voyage');
+});
 
 describe('region plans on demand', () => {
     const arizonaPlaces = places.filter(place => place.planAtlas === 'arizona' && place.cityPlan);

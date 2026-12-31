@@ -132,7 +132,7 @@ countryTest('a member unlocks the map, Sveedi in the fog and Suizza in the catal
         'suizza', 'doyzland', 'beljeq', 'fraace', 'britana', 'sveedi', 'thul-izela', 'new-york',
         'new-jersey', 'sylvaania', 'district-of-columbia', 'maryland', 'floydaa', 'virginia', 'tennessee', 'north-carolina', 'south-carolina', 'georgia', 'texx', 'arkansas', 'new-mexico', 'oklahoma', 'arizona', 'nevada', 'calfoonien', 'oregon', 'washington', 'britisch-kolumbien', 'yukon', 'alaska', 'tschukotka', 'nordwest-territorien',
         'jakutien', 'krasnojarsk', 'irkutsk', 'tuwa', 'chabarowsk', 'amur', 'juedische-autonome-oblast', 'primorje',
-        'kore', 'mongolei', 'cinna', 'kasachstan',
+        'kore', 'mongolei', 'cinna', 'kasachstan', 'magadan',
     ];
     const cycles = ['Meeraka', 'Expedition', 'Kratersee'];
     await expect(catalogue.getByText('Zuerst Maddraxiversum freischalten')).toHaveCount(countries.length + cycles.length + 1);
@@ -162,7 +162,7 @@ countryTest('a member unlocks the map, Sveedi in the fog and Suizza in the catal
     await expect(catalogue.getByRole('article').filter({ hasText: 'Tschukotka' })).toContainText('20 Baxx');
     await expect(catalogue.getByRole('article').filter({ hasText: 'Nordwest-Territorien' })).toContainText('20 Baxx');
     for (const name of ['Jakutien', 'Region Krasnojarsk', 'Oblast Irkutsk', 'Republik Tuwa', 'Region Chabarowsk', 'Oblast Amur',
-        'Jüdische Autonome Oblast', 'Primorje', 'Kore', 'Mongolei', 'Cinna', 'Kasachstan']) {
+        'Jüdische Autonome Oblast', 'Primorje', 'Kore', 'Mongolei', 'Cinna', 'Kasachstan', 'Oblast Magadan']) {
         await expect(catalogue.getByRole('article').filter({ has: page.getByRole('heading', { name, exact: true }) })).toContainText('20 Baxx');
     }
     await expect(catalogue.getByRole('article').filter({ hasText: 'Virginia' })).toContainText('30 Baxx');
@@ -233,6 +233,42 @@ countryTest('a member unlocks the map, Sveedi in the fog and Suizza in the catal
     if (await choice.isVisible()) await choice.click();
     await expect(dialog).toContainText('Dir fehlen noch');
     await expect(dialog.locator('[data-country-confirm]')).toBeHidden();
+});
+
+test('Magadan opens its coast, Ko’yma and the historic fortress with one purchase', async ({ page }) => {
+    test.setTimeout(120_000);
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await login(page, fixture('search-buyer').email);
+    await openWorldMap(page);
+    await ready(page, '[data-maddraxiversum-map]');
+    await page.getByRole('button', { name: 'Oblast Magadan · 20 Baxx' }).press('Enter');
+    const purchase = page.locator('[data-country-dialog]');
+    await expect(purchase).toContainText('50 Baxx. Danach bleiben 30 Baxx.');
+    await purchase.getByRole('button', { name: 'Für 20 Baxx freischalten' }).click();
+    await purchased(page, 'magadan');
+    const plan = page.locator('[data-city-plan][data-atlas="magadan"]');
+    const sections = plan.locator('[data-plan-sections]');
+    await expect(plan.locator('[data-plan-stamp]')).toContainText('Z5', { timeout: 30_000 });
+    await sections.locator('[data-section="z12"]').press('Enter');
+    await expect(plan.locator('[data-plan-title]')).toHaveText('Magadan');
+    await plan.locator('[data-plan-next]').click();
+    await expect(plan.locator('[data-plan-title]')).toHaveText('Der Ko’yma');
+    await sections.locator('[data-section="finger"]').click();
+    await plan.locator('[data-plan-points] [data-section="dock"]').click();
+    await expect(plan.locator('[data-plan-title]')).toHaveText('Die WANJA');
+    await plan.locator('[data-plan-groups] [data-section="p1"]').click();
+    await plan.locator('.magadan-house [data-section="p9"]').press('Enter');
+    await expect(plan.locator('[data-plan-year]')).toHaveText('2521');
+    await expect(plan.locator('.city-plan-map > img')).toHaveJSProperty('naturalWidth', 1152, { timeout: 15_000 });
+    await page.setViewportSize({ width: 390, height: 844 });
+    await plan.locator('[data-plan-next]').click();
+    await expect(plan.locator('.magadan-house [data-section="p10"]')).toBeInViewport();
+    await expect(plan.locator('[data-plan-title]')).toHaveText('Über der Zelle');
+    expect(await plan.evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true);
+    expect((await new AxeBuilder({ page }).include('[data-city-plan]').analyze()).violations).toEqual([]);
+    await plan.locator('[data-plan-map]').click();
+    await expect(plan).toBeHidden();
+    await expect(page.getByRole('button', { name: 'Kartensteuerung' })).toBeFocused();
 });
 
 test('the free Kratersee leads to one paid shore and its Z12 sites', async ({ page }) => {

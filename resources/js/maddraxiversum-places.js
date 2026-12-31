@@ -81,6 +81,7 @@ export function mountMapPlaces(root, catalog, map, cityToggle, signal, fog = tru
     signal.addEventListener('abort', () => detailButton.remove(), { once: true });
     const planError = find('[data-place-plan-error]');
     const regionPlans = mountRegionPlans(root, labelsToggle, find('[data-maddraxiversum-fog]'), signal);
+    const regionButton = find('[data-open-region]');
     const atlasOf = place => place.planAtlas ?? 'waashton';
     const hasCityPlan = place => Boolean(place.cityPlan) && regionPlans.has(atlasOf(place));
     const cityPlanDialog = () => selected && regionPlans.dialog(atlasOf(selected));
@@ -199,6 +200,55 @@ export function mountMapPlaces(root, catalog, map, cityToggle, signal, fog = tru
         updateZoomButton();
         if (failed) planError.textContent = 'Der Plan konnte nicht geladen werden.';
         else regionPlans.open(atlasOf(place), place, fog);
+    }
+
+    // Direkter Einstieg in einen Ortsatlas, auch ohne Ortssuche und Reisezyklus.
+    const region = regionButton?.dataset.openRegion;
+    const regionTitle = regionButton?.textContent;
+    const personal = region && catalog.some(place => place.planAtlas === region && place.visibleWithFog);
+    function regionAvailable() {
+        return regionPlans.has(region) && (!fog || personal);
+    }
+
+    function updateRegion() {
+        if (!regionButton) return;
+        const offer = JSON.parse(root.dataset.countryOffers ?? '[]').find(item => item.country === region);
+        const unlocked = regionAvailable();
+        regionButton.hidden = !unlocked && !(fog && offer);
+        if (!regionButton.hidden) regionButton.textContent = unlocked
+            ? regionTitle : offer.title + ' · ' + (offer.notice || offer.cost + ' Baxx');
+    }
+
+    async function openRegion(key) {
+        if (!regionButton || key !== region || regionButton.disabled || !regionAvailable()) return;
+        close();
+        regionButton.disabled = true;
+        const status = find('[data-places-status]');
+        status.textContent = '';
+        try {
+            await regionPlans.load(key);
+            if (!signal.aborted && regionAvailable() && !selected) {
+                regionPlans.dialog(key).addEventListener('close', () => {
+                    const trigger = regionButton.closest('[hidden]') ? find('[aria-controls="map-settings"]') : regionButton;
+                    trigger.focus({ preventScroll: true });
+                }, { once: true, signal });
+                regionPlans.open(key, { cityPlan: regionButton.dataset.start }, fog);
+            }
+        } catch {
+            if (!signal.aborted) status.textContent = 'Der Plan konnte nicht geladen werden. Bitte erneut versuchen.';
+        } finally {
+            regionButton.disabled = false;
+        }
+    }
+
+    if (regionButton) {
+        updateRegion();
+        regionButton.addEventListener('click', () => {
+            if (regionAvailable()) openRegion(region);
+            else root.dispatchEvent(new CustomEvent('countryrequest', { detail: region }));
+        }, { signal });
+        root.addEventListener('countryofferschange', updateRegion, { signal });
+        signal.addEventListener('abort', () => { regionButton.hidden = true; }, { once: true });
     }
 
     function openPlan(dialog) {
@@ -471,9 +521,12 @@ export function mountMapPlaces(root, catalog, map, cityToggle, signal, fog = tru
     render();
     return {
         close,
+        openRegion,
         replaces: name => byName.has(name) || aliases.has(name) || replaced.has(name),
         setFog(active) {
             fog = active;
+            updateRegion();
+            if (region && !regionAvailable()) regionPlans.dialog(region)?.close();
             render();
             regionPlans.setFog(active);
             if (selected?.fogText) showYear('2556');

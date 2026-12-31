@@ -56,7 +56,7 @@ test('each detail catalogue covers every zoom through 12 and references private 
             $this->assertSame([1024, 1024, IMAGETYPE_WEBP], array_slice(getimagesize($path), 0, 3), $path);
         }
     }
-})->with(['kratersee', 'ittalya', 'suizza', 'doyzland', 'beljeq', 'fraace', 'britana', 'alanta', 'sveedi', 'thul-izela', 'new-york', 'new-jersey', 'sylvaania', 'district-of-columbia', 'maryland', 'floydaa', 'virginia', 'tennessee', 'north-carolina', 'south-carolina', 'georgia', 'texx', 'arkansas', 'new-mexico', 'oklahoma', 'arizona', 'nevada', 'calfoonien', 'oregon', 'washington', 'britisch-kolumbien', 'yukon', 'alaska', 'tschukotka', 'nordwest-territorien', 'nordmeer', 'pazifa', 'midaa', 'randmeere']);
+})->with(['magadan', 'kratersee', 'ittalya', 'suizza', 'doyzland', 'beljeq', 'fraace', 'britana', 'alanta', 'sveedi', 'thul-izela', 'new-york', 'new-jersey', 'sylvaania', 'district-of-columbia', 'maryland', 'floydaa', 'virginia', 'tennessee', 'north-carolina', 'south-carolina', 'georgia', 'texx', 'arkansas', 'new-mexico', 'oklahoma', 'arizona', 'nevada', 'calfoonien', 'oregon', 'washington', 'britisch-kolumbien', 'yukon', 'alaska', 'tschukotka', 'nordwest-territorien', 'nordmeer', 'pazifa', 'midaa', 'randmeere']);
 
 test('low zoom tiles reuse the rendered PNG only after authorization and for matching source, coordinates and fog', function (): void {
     $owner = $this->unlockedMapMember(['doyzland']);
@@ -855,11 +855,14 @@ test('the fog reveals the mapped regions and covers the surrounding map at every
         ['6/63/14', [[233, 82]], [], []],
         ['6/0/14', [[22, 82]], [], []],
         ['6/0/17', [[206, 218]], [], []],
-        // Südwestlich von Tschukotka bleibt das Land hinter der Pazifa-Küste verdeckt.
-        ['4/14/4', [[182, 210]], [[170, 161], [193, 139]], []],
-        ['5/29/9', [[108, 165]], [[85, 66], [130, 22]], []],
-        ['6/59/18', [], [[5, 44]], []],
-        ['6/60/17', [], [[22, 196]], []],
+        // Hinter der Pazifa-Küste ist Magadan freigeschaltet. Kamtschatka bleibt verdeckt.
+        ['4/14/4', [[182, 210], [170, 161], [193, 139]], [], []],
+        ['5/29/9', [[108, 165], [85, 66], [130, 22]], [], []],
+        ['6/59/18', [[5, 44]], [], []],
+        ['6/60/17', [[22, 196]], [[250, 247]], []],
+        ['4/15/4', [], [[36, 243], [29, 224]], []],
+        ['5/30/9', [], [[72, 230], [59, 193]], []],
+        ['6/60/19', [], [[145, 205]], []],
         ['6/35/3', [[69, 137]], [], []],
         ['6/63/21', [[164, 35]], [], []],
         ['6/28/17', [[48, 16], [25, 1]], [], []],

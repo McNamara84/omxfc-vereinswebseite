@@ -132,7 +132,7 @@
 - Planierraupe, Arena. Flucht auf **Yakks** (Reittiere).
 
 ### MX 73 „Die Ostmänner“ - nach November 2518 (nicht datiert)
-- Ritt auf **Yakks** nach Westen (Sonne im Rücken), später nach Südwesten. Zwischen Lager und Kolyma liegt ein langer, nicht erzählter Ritt (über 1000 km Luftlinie).
+- Ritt auf **Yakks** nach Westen (Sonne im Rücken), später nach Südwesten. Zwischen Lager und Kolyma liegt ein langer, nicht erzählter Ritt (über 1000 km Luftlinie). Die geschätzte Verbindung führt durch den Norden der [Oblast Magadan](../maddraxiversum-magadan-2556.md) und erreicht vor der Furt Jakutien.
 - Fünf Tage vor der Haupthandlung: **Furt durch die Kolyma**, zwei Yakks gehen verloren **≈ 65.0, 152.0 (±250 km)**.
 - Gebiet **zwischen Kolyma und Werchojansker Gebirge** (Sibirische Taiga). Falle der Sireenen, Felsplateau von etwa 3 × 3 m, Aikos Ultraschallsender **≈ 64.5, 146.5 (±250 km)** (rund fünf Tagesritte westlich der Furt).
 - Am nächsten Morgen weiter auf den Yakks zur **Südspitze des Werchojansker Gebirges**, wo ein Pass zum Kratersee führt (Werchojansker Gebirge MXK 67.0, 129.0). Ende der Route in Zyklus 3.
@@ -216,7 +216,7 @@
 | Berbow | 70 | 65.6368, -168.0903 (MXK) | - | USA - Alaska | Nixon-Transportpanzer | Hafen am Horn von Kanda (Wales) |
 | Landung in Ruland | 70 | 66.1, -169.7 | 50 km | Russland - Tschukotka | Schiff PUUTIN, Beiboot | „nördlichster Zipfel Rulands“ gegenüber Kanda → Kap Deschnjow / Uelen |
 | Lager der Ostmänner | 72 | 66.0, -174.0 | 150 km | Russland - Tschukotka | zu Fuß | 100 km Steppe + 80 km + drei Tage Erkundung westlich der Landestelle, Fluss im weiten Tal |
-| Kolyma-Furt | 73 | 65.0, 152.0 | 250 km | Russland - Sacha (Jakutien) / Oblast Magadan | Yakks | Furt fünf Tage vor der Haupthandlung, mittlerer Kolyma-Lauf |
+| Kolyma-Furt | 73 | 65.0, 152.0 | 250 km | Russland - Sacha (Jakutien) | Yakks | Furt fünf Tage vor der Haupthandlung, mittlerer Kolyma-Lauf |
 | Sireenen-Felsen | 73 | 64.5, 146.5 | 250 km | Russland - Sacha (Jakutien) | Yakks | etwa fünf Tagesritte westlich/südwestlich der Furt, zwischen Kolyma und Werchojansker Gebirge |
 | Südspitze Werchojansker Gebirge (Ziel) | 73 | - | - | Russland - Sacha (Jakutien) | Yakks | Pass zum Kratersee, in Zyklus 3 nicht erreicht |
 
