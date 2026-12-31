@@ -16,7 +16,7 @@
     };
     $memberArt = $managementArt ?? match (true) {
         request()->routeIs('todos.*', 'romantausch.*', 'ag.*', '3d-modelle.*') => 'projekte',
-        request()->routeIs('rewards.index', 'baxx-kaufen', 'kompendium.index', 'statistik.*', 'newsletter.archiv.index', 'newsletter.archiv.show', 'protokolle', 'kassenstand.*') => 'archiv',
+        request()->routeIs('baxx-kaufen', 'kompendium.index', 'statistik.*', 'newsletter.archiv.index', 'newsletter.archiv.show', 'protokolle', 'kassenstand.*') => 'archiv',
         request()->routeIs('profile.view', 'profile.view.self', 'mitglieder.*') => 'fest',
         request()->routeIs('profile.show', 'auktionen.*') => 'studio',
         request()->routeIs('reviews.*') => 'schreibtisch',
@@ -115,12 +115,12 @@
                 <x-slot:content class="!p-0">
                     <div
                         id="main-content" tabindex="-1"
-                        @class(['relative w-full scroll-mt-24', 'mx-workspace' => $memberArt, 'mx-management' => $managementArt, 'pb-12 pt-3 sm:pt-5 lg:pb-16' => ! $memberArt && ! $isMaddraxiversum && ! request()->routeIs('dashboard', 'bereiche', 'zeitleiste.index')])
+                        @class(['relative w-full scroll-mt-24', 'mx-workspace' => $memberArt, 'mx-management' => $managementArt, 'pb-12 pt-3 sm:pt-5 lg:pb-16' => ! $memberArt && ! $isMaddraxiversum && ! request()->routeIs('dashboard', 'bereiche', 'zeitleiste.index', 'rewards.index')])
                         @if ($memberArt) data-art="{{ $memberArt }}" @endif
                         data-testid="member-content"
                         wire:transition.navigate="member-content"
                     >
-                        @unless ($isMaddraxiversum || request()->routeIs('dashboard', 'bereiche', 'zeitleiste.index'))
+                        @unless ($isMaddraxiversum || request()->routeIs('dashboard', 'bereiche', 'zeitleiste.index', 'rewards.index'))
                             <x-ui.breadcrumbs :items="$pageNavigation['breadcrumbs']" />
                         @endunless
                         {{ $slot }}

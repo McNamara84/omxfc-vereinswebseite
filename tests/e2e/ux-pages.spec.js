@@ -42,7 +42,8 @@ test('navigation and task labels remain readable across responsive boundaries', 
         document.querySelector('.mx-command-hero h1 span').textContent = name + '!';
         document.querySelector('[data-testid="profile-menu-trigger"] .truncate').textContent = name;
     });
-    await expect(wallet).toHaveAccessibleName('1234567890 Baxx verfügbar · Belohnungen');
+    await expect(wallet).toHaveAccessibleName('1234567890 Baxx verfügbar · Mein Baxx-Konto');
+    await expect(wallet).toHaveAttribute('href', /\/belohnungen\?konto=1$/);
     for (const width of widths) {
         await page.setViewportSize({ width, height: 900 });
         const tasks = page.getByTestId('dashboard-tasks');

@@ -11,6 +11,18 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Support\Str;
 
+/**
+ * @property int $id
+ * @property string $slug
+ * @property string $title
+ * @property string $category
+ * @property string|null $description
+ * @property int $cost_baxx
+ * @property bool $is_active
+ * @property-read Download|null $download
+ * @property-read ThreeDModel|null $threeDModel
+ * @property-read Fanfiction|null $fanfiction
+ */
 class Reward extends Model
 {
     use HasFactory;

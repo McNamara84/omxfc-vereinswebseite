@@ -166,10 +166,10 @@ npm run test:e2e:docker -- tests/e2e/ux-roles.spec.js tests/e2e/ux-workflows.spe
 
 | Komponente       | Version / Hinweis                                      |
 |------------------|---------------------------------------------------------|
-| Docker Desktop / Docker Engine | Empfohlen für die lokale Entwicklung mit `docker-compose.dev.yml` |
+| Docker Engine mit Compose v2 | Unter Windows direkt in einer WSL-2-Distribution wie Ubuntu |
 | PHP              | 8.6.0 oder neuer innerhalb der stabilen 8.6-Reihe, inklusive Extensions: `uri`, `zip`, `pdo_mysql`, `pdo_sqlite`, `mbstring`, `bcmath`, `gd`, `pcntl` |
 | Composer         | 2.11.4, nur für klassische Host-Entwicklung nötig        |
-| Node.js & npm    | Node 26.x (`.node-version`) und npm 12.2.3 (`packageManager`), nur für klassische Host-Entwicklung nötig |
+| Node.js & npm    | Node 26.x (`.node-version`) und npm 12.2.3 (`packageManager`) für die npm-Skripte und die klassische Host-Entwicklung |
 | Datenbank        | MariaDB / MySQL für Runtime, SQLite für schnelle Standardtests |
 
 > **Empfehlung:** Nutze lokal den produktionsnahen Docker-Stack aus `docker-compose.dev.yml`. Die klassische Host-Entwicklung bleibt als Fallback erhalten.
@@ -180,25 +180,61 @@ Für neue Entwickler ist der Docker-Compose-Dev-Stack der Standard-Onboarding-Pf
 
 ### Docker Compose Dev-Stack (empfohlen)
 
-1. Repository klonen und ins Projektverzeichnis wechseln.
-2. Die lokale Docker-Env-Datei anlegen:
-   ```bash
-  cp .env.docker.dev.example .env.docker.dev.local
-   ```
-3. Den Platzhalter `DOCKER_DEV_APP_KEY=base64:CHANGE_ME` in `.env.docker.dev.local` durch einen lokal generierten Schlüssel ersetzen, zum Beispiel mit:
-  ```bash
-  npm run docker:dev:key:generate
-  ```
-4. Falls du externe Test- oder Sandbox-Credentials brauchst, trage sie nur in `.env.docker.dev.local` ein.
-5. Den Stack bauen und starten:
-   ```bash
-  npm run docker:dev:up
-   ```
-6. Anwendung und HMR stehen danach standardmäßig hier bereit:
-  - App: `http://localhost:8080`
-  - Vite-HMR: `http://localhost:5173`
-  - MariaDB (optional von außen): `127.0.0.1:3307`
-  - Typesense (optional von außen): `127.0.0.1:8108`
+**Windows mit WSL 2**
+
+Klone das Repository im Linux-Dateisystem und öffne es im Ubuntu-Terminal
+mit der VS-Code-Erweiterung *WSL*. Prüfe dabei, ob `docker version` sowohl den
+Client als auch den Server anzeigt. Docker Desktop wird dafür nicht benötigt.
+
+```bash
+cd ~/src/omxfc-vereinswebseite
+docker version
+docker compose version
+code .
+```
+
+Die Statusleiste von VS Code sollte den Namen der Distribution anzeigen,
+etwa `WSL: Ubuntu-26.04`. Beim Öffnen über den Windows-Netzwerkpfad kann
+das Terminal trotz der Dateien in Ubuntu noch in PowerShell laufen.
+
+**Ersteinrichtung**
+
+1. Wechsle im Terminal in das geklonte Repository.
+2. Lege die lokale Konfiguration mit `cp .env.docker.dev.example .env.docker.dev.local`
+   an. Bei einer bestehenden Konfiguration behalte die Datei und ihren App-Schlüssel.
+3. Ersetze den Platzhalter `DOCKER_DEV_APP_KEY=base64:CHANGE_ME` in
+   `.env.docker.dev.local` durch einen Schlüssel aus `npm run docker:dev:key:generate`.
+   Hinterlege externe Test- oder Sandbox-Zugangsdaten nur in dieser lokalen Datei.
+4. Bei einem abweichenden `DOCKER_DEV_APP_PORT` wie `8081` setze
+   `DOCKER_DEV_APP_URL` und `DOCKER_DEV_ASSET_URL` auf `http://localhost:8081`.
+   Verwende beim direkten Zugriff über `localhost` den Wert
+   `DOCKER_DEV_TRUSTED_PROXIES=127.0.0.1`, damit Weiterleitungen den Port behalten.
+   Im Linux-Dateisystem erkennt Vite Änderungen direkt mit
+   `DOCKER_DEV_VITE_USE_POLLING=0` und `DOCKER_DEV_CHOKIDAR_USEPOLLING=0`.
+5. Baue und starte den Stack mit `npm run docker:dev:up`.
+
+Die Standardadressen sind `http://localhost:8080` für die App und
+`http://localhost:5173` für Vite. MariaDB ist unter `127.0.0.1:3307`
+und Typesense unter `127.0.0.1:8108` erreichbar.
+
+**Täglicher Start**
+
+Mit vorhandenen Images genügt ein Start ohne erneuten Build. Der zweite Befehl
+zeigt den Status und die tatsächlich belegten Ports.
+
+```bash
+docker compose --env-file .env.docker.dev.local -f docker-compose.dev.yml up -d
+docker compose --env-file .env.docker.dev.local -f docker-compose.dev.yml ps --all
+```
+
+Für PHP-Tests muss das Vite-Manifest vorliegen. Baue die Assets vor dem ersten
+Testlauf und nach Änderungen an den Frontend-Einstiegspunkten. Die Tests verwenden
+einen eigenen Blade-Cache, damit der Webserver seine Vorlagen selbst aktualisieren kann.
+
+```bash
+docker compose --env-file .env.docker.dev.local -f docker-compose.dev.yml exec -T vite npm run build
+npm run docker:dev:test:php -- --filter=Belohnungen
+```
 
 Die App-Container warten auf MariaDB, führen standardmäßig Migrationen aus und starten danach PHP-FPM, Queue-Worker und Vite. Das Verhalten lässt sich über `DOCKER_DEV_AUTO_MIGRATE` in `.env.docker.dev.local` steuern. Bleibt `DOCKER_DEV_APP_KEY` auf `base64:CHANGE_ME` oder leer, brechen App- und Queue-Container bewusst früh mit einer klaren Fehlermeldung ab.
 
