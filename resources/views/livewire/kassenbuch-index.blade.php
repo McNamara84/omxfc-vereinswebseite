@@ -259,7 +259,7 @@
                     </div>
                     @if($this->canManageKassenbuch)
                         <div class="sm:pb-2">
-                            <x-toggle id="nur-anfragen" label="Nur laufende Anfragen ({{ $this->openRequestCount }})" wire:model.live="onlyRequests" data-testid="kassenbuch-only-requests" />
+                            <x-toggle id="nur-anfragen" label="Nur mit Anfrage oder Freigabe ({{ $this->openRequestCount }})" wire:model.live="onlyRequests" data-testid="kassenbuch-only-requests" />
                         </div>
                     @endif
                 </div>

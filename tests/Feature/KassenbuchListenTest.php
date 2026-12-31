@@ -113,7 +113,7 @@ test('approved corrections are reachable from any page', function (): void {
     foreach ([[0, 'approved', 'edit'], [1, 'pending', 'edit'], [2, 'pending', 'delete'], [3, 'rejected', 'edit']] as [$index, $status, $type]) {
         KassenbuchEditRequest::factory()->create(['kassenbuch_entry_id' => $entries[$index]->id, 'requested_by' => $this->kassenwart->id, 'status' => $status, 'request_type' => $type]);
     }
-    $page = Livewire::test(KassenbuchIndex::class)->assertSee('Nur laufende Anfragen (3)')->call('nextPage', 'buchungen')->set('onlyRequests', true);
+    $page = Livewire::test(KassenbuchIndex::class)->assertSee('Nur mit Anfrage oder Freigabe (3)')->call('nextPage', 'buchungen')->set('onlyRequests', true);
     expect($page->get('kassenbuchEntries')->pluck('id')->all())->toBe([$entries[2]->id, $entries[1]->id, $entries[0]->id])
         ->and($page->html())->toContain("\$dispatch('edit-entry-modal', {\n                                                        id: {$entries[0]->id},");
 });
