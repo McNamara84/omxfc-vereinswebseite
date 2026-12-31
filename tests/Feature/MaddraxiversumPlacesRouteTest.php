@@ -7,6 +7,7 @@ namespace Tests\Feature;
 use App\Services\WebsiteFeedback\MapFeedbackLink;
 use App\Support\MaddraxiversumFog;
 use App\Support\MaddraxiversumPlaces;
+use App\Support\MaddraxiversumRegionPlan;
 use Illuminate\Cache\Events\CacheHit;
 use Illuminate\Cache\Events\CacheMissed;
 use Illuminate\Cache\Events\KeyWritten;
@@ -130,7 +131,7 @@ test('the map page stays below 1 MB with every region', function (): void {
     $this->purchaseMaddraxiversumReward($admin);
     $this->actingAs($admin);
     $page = $this->get('/maddraxiversum')->assertOk();
-    expect($page->viewData('regionPlans'))->toHaveCount(22)
+    expect($page->viewData('regionPlans'))->toEqualCanonicalizing(array_column(MaddraxiversumRegionPlan::cases(), 'value'))
         ->and(strlen($page->getContent()))->toBeLessThan(1_048_576);
 });
 
