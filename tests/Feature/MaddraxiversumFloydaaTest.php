@@ -22,8 +22,8 @@ test('Floydaa protects the eight sites and the inland lake separately from the f
     $this->actingAs($member);
     $plan = route('maddraxiversum.floydaa', ['ittalya', 'raumhafen']);
     $world = route('maddraxiversum.floydaa', ['welt', 'raumhafen']);
-    $this->get('/maddraxiversum')->assertOk()->assertDontSee('data-atlas="floydaa"', false)
-        ->assertDontSee('Tor’is')->assertDontSee('Bunker Canaral');
+    $page = $this->get('/maddraxiversum')->assertOk()->assertDontSee('Tor’is')->assertDontSee('Bunker Canaral');
+    $this->assertRegionPlanLocked($page, 'floydaa');
     $this->get($plan)->assertForbidden();
     $this->get($world)->assertForbidden();
     $pixel = fn (): int => imagecolorat(imagecreatefromstring($this->get('/maddraxiversum/karte/ittalya/12/1128/1729')
@@ -36,8 +36,9 @@ test('Floydaa protects the eight sites and the inland lake separately from the f
     expect(app(RewardService::class)->getAvailableBaxx($member))->toBe(0)
         ->and($pixel())->toBeGreaterThan(0);
     $this->get($world)->assertForbidden();
-    $map = $this->get('/maddraxiversum')->assertOk()->assertSee('data-atlas="floydaa"', false)
-        ->assertSee('Tor’is')->assertSee('Bunker Canaral')->assertDontSee('Bootsgrotte');
+    $map = $this->get('/maddraxiversum')->assertOk()->assertDontSee('Bootsgrotte');
+    expect($map->viewData('regionPlans'))->toBe(['floydaa']);
+    $this->get('/maddraxiversum/plan/floydaa')->assertOk()->assertSee('Tor’is')->assertSee('Bunker Canaral');
     $names = array_column($map->viewData('places'), 'name');
     expect($names)->toContain('Jacs', 'Titusville', 'Taampa', 'Laago', 'Peersburg', 'Kennedy Space Center', 'Tor’is', 'Bunker Canaral')
         ->not->toContain('Gainesville', 'Orlando', 'Miami', 'Perrine', 'Fort Lauderdale');

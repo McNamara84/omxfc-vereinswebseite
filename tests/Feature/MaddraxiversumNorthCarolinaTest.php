@@ -23,8 +23,8 @@ test('North Carolina costs 15 Baxx and grants the six places and private atlas i
     $url = route('maddraxiversum.north-carolina', ['ittalya', 'roanoke-research']);
     $world = route('maddraxiversum.north-carolina', ['welt', 'roanoke-research']);
     $purchase = route('maddraxiversum.purchase', 'north-carolina');
-    $start = $this->get('/maddraxiversum')->assertOk()->assertDontSee('data-atlas="north-carolina"', false)
-        ->assertDontSee('XL-339')->assertDontSee('Croatoan');
+    $start = $this->get('/maddraxiversum')->assertOk()->assertDontSee('XL-339')->assertDontSee('Croatoan');
+    $this->assertRegionPlanLocked($start, 'north-carolina');
     expect(collect($start->viewData('offers'))->firstWhere('country', 'north-carolina'))
         ->toMatchArray(['title' => 'North Carolina', 'cost' => 15]);
     $this->get($url)->assertForbidden();
@@ -33,8 +33,9 @@ test('North Carolina costs 15 Baxx and grants the six places and private atlas i
     $this->postJson($purchase, ['cost' => 15])->assertCreated()->assertExactJson(['cost' => 15]);
     $this->postJson($purchase, ['cost' => 15])->assertUnprocessable();
     expect(app(RewardService::class)->getAvailableBaxx($member))->toBe(0);
-    $page = $this->get('/maddraxiversum')->assertOk()->assertSee('data-atlas="north-carolina"', false)
-        ->assertSee('Croatoan')->assertDontSee('data-atlas="virginia"', false);
+    $page = $this->get('/maddraxiversum')->assertOk();
+    expect($page->viewData('regionPlans'))->toBe(['north-carolina']);
+    $this->get('/maddraxiversum/plan/north-carolina')->assertOk()->assertSee('Croatoan');
     $places = collect($page->viewData('places'))->where('planAtlas', 'north-carolina');
     expect($places->pluck('minZoom', 'name')->all())->toBe([
         'Ashville' => 7, 'Raleigh' => 7, 'Pass' => 10, 'Militärdepot' => 10, 'Roanoke' => 10, 'XL-339' => 10,

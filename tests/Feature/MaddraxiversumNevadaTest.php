@@ -22,7 +22,8 @@ test('Nevada grants seven places for 20 Baxx and keeps Arizona and the travel st
     $this->actingAs($member);
     $purchase = route('maddraxiversum.purchase', 'nevada');
     $diagram = route('maddraxiversum.nevada', ['ittalya', 'spielhaeuser']);
-    $map = $this->get('/maddraxiversum')->assertOk()->assertDontSee('data-atlas="nevada"', false);
+    $map = $this->get('/maddraxiversum')->assertOk();
+    $this->assertRegionPlanLocked($map, 'nevada');
     expect(collect($map->viewData('offers'))->sole('country', 'nevada'))
         ->toMatchArray(['title' => 'Nevada', 'cost' => 20]);
     $this->get($diagram)->assertForbidden();
@@ -31,9 +32,9 @@ test('Nevada grants seven places for 20 Baxx and keeps Arizona and the travel st
     $this->postJson($purchase, ['cost' => 20])->assertCreated()->assertExactJson(['cost' => 20]);
     $this->postJson($purchase, ['cost' => 20])->assertUnprocessable();
     expect(app(RewardService::class)->getAvailableBaxx($member))->toBe(0);
-    $map = $this->get('/maddraxiversum')->assertOk()->assertSee('data-atlas="nevada"', false)
-        ->assertDontSee('data-atlas="arizona"', false);
-    $catalog = $map->viewData('nevada');
+    $map = $this->get('/maddraxiversum')->assertOk();
+    expect($map->viewData('regionPlans'))->toBe(['nevada']);
+    $catalog = $this->regionPlan('nevada');
     $sections = $catalog['sections'];
     expect($sections)->toHaveCount(48)->not->toHaveKeys(['absturz', 'wiedersehen', 'aruula', 'mojave'])
         ->and($catalog['sites'])->not->toHaveKey('reise-absturz')
@@ -66,7 +67,7 @@ test('Nevada grants seven places for 20 Baxx and keeps Arizona and the travel st
 
 test('the Nevada atlas serves its time periods, plans and masked geography through private sections', function (): void {
     $this->actingAs($this->unlockedMapMember(['nevada'], [2]));
-    $catalog = $this->get('/maddraxiversum')->assertOk()->viewData('nevada');
+    $catalog = $this->regionPlan('nevada');
     $sections = $catalog['sections'];
     expect($sections)->toHaveCount(56)
         ->and($sections['glendale']['year'])->toBe('2011')
@@ -166,7 +167,7 @@ test('MX 46 reunites both paths in Freemont and MX 47 continues through the sout
     $admin = $this->actingMember('Admin');
     $this->purchaseMaddraxiversumReward($admin);
     $this->grantJourneyCycles($admin, [2]);
-    $atlas = $this->actingAs($admin)->get('/maddraxiversum')->assertOk()->viewData('nevada');
+    $atlas = $this->actingAs($admin)->regionPlan('nevada');
     expect($atlas['sections']['grenzvergleich']['worldLabels'][0]['name'])->toBe('Heerlon');
     $this->get(route('maddraxiversum.nevada', ['welt', 'absturz']))->assertOk();
 });

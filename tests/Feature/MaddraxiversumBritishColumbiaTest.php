@@ -20,7 +20,8 @@ beforeEach(function (): void {
 test('British Columbia costs 20 Baxx and grants three locations independently of Washington and the Expedition', function (): void {
     $member = $this->actingMember('Ehrenmitglied', 20);
     $this->actingAs($member);
-    $map = $this->get('/maddraxiversum')->assertOk()->assertDontSee('data-atlas="britisch-kolumbien"', false);
+    $map = $this->get('/maddraxiversum')->assertOk();
+    $this->assertRegionPlanLocked($map, 'britisch-kolumbien');
     /** @var list<array{country: string, title: string, cost: int}> $offers */
     $offers = $map->viewData('offers');
     expect(collect($offers)->sole('country', 'britisch-kolumbien'))
@@ -33,7 +34,8 @@ test('British Columbia costs 20 Baxx and grants three locations independently of
     $this->postJson($purchase, ['cost' => 20])->assertCreated()->assertExactJson(['cost' => 20]);
     $this->postJson($purchase, ['cost' => 20])->assertUnprocessable();
     expect(app(RewardService::class)->getAvailableBaxx($member))->toBe(0);
-    $map = $this->get('/maddraxiversum')->assertOk()->assertSee('data-atlas="britisch-kolumbien"', false);
+    $map = $this->get('/maddraxiversum')->assertOk();
+    expect($map->viewData('regionPlans'))->toBe(['britisch-kolumbien']);
     /** @var list<array{name: string, minZoom: int, planAtlas?: string, cityPlan?: string}> $allPlaces */
     $allPlaces = $map->viewData('places');
     $this->getJson(route('maddraxiversum.journeys', 'ittalya'))->assertOk()
@@ -68,7 +70,7 @@ test('British Columbia links the historical sections without exposing locked rou
          *     points: list<array{site: string, next: string, nextSite?: string, direction: string, labelX: int, width: int}>
          * }>} $atlas
          */
-        $atlas = $this->get('/maddraxiversum')->assertOk()->viewData('britischKolumbien');
+        $atlas = $this->regionPlan('britisch-kolumbien');
         $sections = $atlas['sections'];
         expect($sections)->toHaveCount($cycles ? 59 : 35)
             ->and(array_column($sections, 'worldLabels'))->toBeEmpty()

@@ -23,8 +23,8 @@ test('Arkansas costs 10 Baxx once and grants its two sites without Tennessee or 
     $url = route('maddraxiversum.arkansas', ['ittalya', 'viadukt']);
     $world = route('maddraxiversum.arkansas', ['welt', 'viadukt']);
     $purchase = route('maddraxiversum.purchase', 'arkansas');
-    $start = $this->get('/maddraxiversum')->assertOk()->assertDontSee('data-atlas="arkansas"', false)
-        ->assertDontSee('Steinviadukt')->assertDontSee('Serrak');
+    $start = $this->get('/maddraxiversum')->assertOk()->assertDontSee('Steinviadukt')->assertDontSee('Serrak');
+    $this->assertRegionPlanLocked($start, 'arkansas');
     expect(collect($start->viewData('offers'))->firstWhere('country', 'arkansas'))
         ->toMatchArray(['title' => 'Arkansas', 'cost' => 10]);
     $this->get($url)->assertForbidden();
@@ -33,13 +33,15 @@ test('Arkansas costs 10 Baxx once and grants its two sites without Tennessee or 
     $this->postJson($purchase, ['cost' => 10])->assertCreated()->assertExactJson(['cost' => 10]);
     $this->postJson($purchase, ['cost' => 10])->assertUnprocessable();
     expect(app(RewardService::class)->getAvailableBaxx($member))->toBe(0);
-    $page = $this->get('/maddraxiversum')->assertOk()->assertSee('data-atlas="arkansas"', false)
-        ->assertSee('Steinviadukt')->assertDontSee('data-atlas="tennessee"', false);
+    $page = $this->get('/maddraxiversum')->assertOk();
+    expect($page->viewData('regionPlans'))->toBe(['arkansas']);
+    $this->get('/maddraxiversum/plan/arkansas')->assertOk()->assertSee('Steinviadukt');
     $places = collect($page->viewData('places'))->where('planAtlas', 'arkansas');
     expect($places->pluck('minZoom', 'name')->all())->toBe(['Steinviadukt' => 8, 'Westufer' => 12])
         ->and($places->pluck('type', 'name')->all())->toBe(['Steinviadukt' => 'site', 'Westufer' => 'history']);
+    $planSections = $this->regionPlan('arkansas')['sections'];
     foreach ($places as $place) {
-        expect($page->viewData('arkansas')['sections'])->toHaveKey($place['cityPlan']);
+        expect($planSections)->toHaveKey($place['cityPlan']);
         foreach (range($place['minZoom'], 12) as $zoom) {
             expect($place['layouts'][$zoom]['fogAnchors'])->not->toBeEmpty($place['name'].' '.$zoom);
         }

@@ -63,6 +63,21 @@ test('admins get every region plan', function (): void {
     }
 });
 
+test('the map page contains no region plan', function (): void {
+    $admin = $this->actingMember('Admin');
+    $this->purchaseMaddraxiversumReward($admin);
+    $this->actingAs($admin);
+    $page = $this->get('/maddraxiversum')->assertOk()
+        ->assertDontSee('data-city-plan', false)->assertDontSee(';base64,', false)
+        ->assertSee('data-region-plans="'.e(json_encode(REGION_PLANS)).'"', false)
+        ->assertSee('data-region-plan-url="'.url('/maddraxiversum/plan/__atlas__').'"', false);
+    expect($page->viewData('regionPlans'))->toBe(REGION_PLANS);
+
+    $review = app(MapFeedbackLink::class)->url(['lat' => 36.1, 'lng' => -112.1, 'zoom' => 9, 'fog' => true], ['arizona']);
+    $this->get($review)->assertOk()->assertSee('data-region-plans="'.e('["arizona"]').'"', false)
+        ->assertSee(url('/maddraxiversum/plan/__atlas__').e('?'.parse_url($review, PHP_URL_QUERY)), false);
+});
+
 test('cycle locks apply to the plan route', function (string $atlas, int $cycle): void {
     $catalog = File::json(resource_path("maps/maddraxiversum/{$atlas}.json"));
     $locked = static fn (array $items): array => array_keys(array_filter($items, static fn (array $item): bool => isset($item['cycle'])));

@@ -20,7 +20,8 @@ beforeEach(function (): void {
 test('Oregon costs 20 Baxx and grants one Pootland marker and both historical plans', function (): void {
     $member = $this->actingMember('Ehrenmitglied', 20);
     $this->actingAs($member);
-    $map = $this->get('/maddraxiversum')->assertOk()->assertDontSee('data-atlas="oregon"', false);
+    $map = $this->get('/maddraxiversum')->assertOk();
+    $this->assertRegionPlanLocked($map, 'oregon');
     expect(collect($map->viewData('offers'))->sole('country', 'oregon'))
         ->toMatchArray(['title' => 'Oregon', 'cost' => 20]);
     $url = route('maddraxiversum.oregon', ['ittalya', 'hafenplan']);
@@ -30,8 +31,9 @@ test('Oregon costs 20 Baxx and grants one Pootland marker and both historical pl
     $this->postJson($purchase, ['cost' => 20])->assertCreated()->assertExactJson(['cost' => 20]);
     $this->postJson($purchase, ['cost' => 20])->assertUnprocessable();
     expect(app(RewardService::class)->getAvailableBaxx($member))->toBe(0);
-    $map = $this->get('/maddraxiversum')->assertOk()->assertSee('data-atlas="oregon"', false);
-    $atlas = $map->viewData('oregon');
+    $map = $this->get('/maddraxiversum')->assertOk();
+    expect($map->viewData('regionPlans'))->toBe(['oregon']);
+    $atlas = $this->regionPlan('oregon');
     expect(collect($map->viewData('places'))->sole('name', 'Pootland'))
         ->toMatchArray(['lat' => 45.52, 'lon' => -122.681944, 'minZoom' => 6, 'planAtlas' => 'oregon', 'cityPlan' => 'pootland'])
         ->and($atlas['sections'])->toHaveCount(24)
@@ -54,7 +56,7 @@ test('Oregon atlas links and source images resolve with and without Expedition',
     $atlas = File::json(resource_path('maps/maddraxiversum/oregon.json'));
     foreach ([[], [3]] as $cycles) {
         $this->actingAs($this->unlockedMapMember(['oregon'], $cycles));
-        $sections = $this->get('/maddraxiversum')->assertOk()->viewData('oregon')['sections'];
+        $sections = $this->regionPlan('oregon')['sections'];
         expect($sections)->toHaveCount($cycles ? 33 : 24)
             ->and(array_column($sections, 'worldLabels'))->toBeEmpty();
         foreach ($sections as $section) {

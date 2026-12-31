@@ -1,4 +1,4 @@
-import { afterEach, beforeEach, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import L from 'leaflet';
 import http from '../../resources/js/http/client';
 import journeys from '../../resources/maps/maddraxiversum/journeys.json';
@@ -40,6 +40,8 @@ const pins = () => [...document.querySelectorAll('.place-pin')];
 const pin = name => find(`.place-pin[aria-label^="${name} ·"]`);
 const names = () => [...document.querySelectorAll('.maddraxiversum-label--place')].map(node => node.textContent);
 const captions = () => [...document.querySelectorAll('.journey-name')].map(node => node.textContent);
+const jsonResponse = { data: { margin: 5, levels: {} } };
+const settle = () => vi.advanceTimersByTimeAsync(0);
 const paint = () => vi.advanceTimersByTimeAsync(30);
 const filter = type => find(`[data-place-filter="${type}"]`).click();
 const types = ['city', 'ruin', 'water', 'history', 'tech', 'bunker', 'hydritenorte', 'hydrit', 'abandoned', 'station'];
@@ -73,7 +75,7 @@ beforeEach(() => {
                 <div data-place-years>
                     ${[2516, 2549, 2556].map(year => `<button data-place-year="${year}"></button>`).join('')}
                 </div>
-                <a></a><button data-place-close></button><button data-place-zoom></button>
+                <a></a><button data-place-close></button><button data-place-zoom></button><p role="alert" data-place-plan-error></p>
             </aside>
         </div>
         <dialog data-place-plan="Oorvisto">
@@ -99,7 +101,9 @@ beforeEach(() => {
                 : place.minZoom + i === (place.offsetZoom ?? place.minZoom) && place.offset ? { ...box, offset: place.offset } : box,
         ])),
     })));
-    http.get.mockResolvedValue({ data: { margin: 5, levels: {} } });
+    http.get.mockResolvedValue(jsonResponse);
+    HTMLDialogElement.prototype.showModal = vi.fn(function () { this.open = true; });
+    HTMLDialogElement.prototype.close = vi.fn(function () { this.open = false; });
 });
 
 afterEach(() => {
@@ -867,9 +871,22 @@ it('keeps the reservoir, diner and town individually selectable under the shared
     expect(pins()).toHaveLength(0);
 });
 
-function openCityPlan(name = 'Waashton', admin = true, fog = true) {
-    document.body.insertAdjacentHTML('beforeend', cityPlanTemplate.replace(/{{.*?}}/g, ''));
-    const dialog = find('[data-city-plan]');
+// Der Server liefert den Plan erst auf Anfrage. Alle übrigen Adressen antworten wie im beforeEach.
+function servePlans(plans) {
+    root.dataset.regionPlans = JSON.stringify(Object.keys(plans));
+    root.dataset.regionPlanUrl = '/plan/__atlas__?review=token';
+    http.get.mockImplementation(url => {
+        const atlas = url.match(/^\/plan\/([a-z-]+)\?review=token$/)?.[1];
+        return atlas ? plans[atlas]() : Promise.resolve(jsonResponse);
+    });
+}
+
+const planRequests = () => http.get.mock.calls.filter(([url]) => url.startsWith('/plan/')).map(([url]) => url);
+
+function cityPlanHtml(name = 'Waashton', admin = true) {
+    const template = document.createElement('template');
+    template.innerHTML = cityPlanTemplate.replace(/{{.*?}}/g, '');
+    const dialog = template.content.querySelector('[data-city-plan]');
     const atlas = places.find(p => p.name === name).planAtlas ?? 'waashton';
     dialog.dataset.atlas = atlas;
     const catalogue = { maryland, waashton, floydaa, virginia, tennessee, 'north-carolina': northCarolina, 'south-carolina': southCarolina, georgia, texx, arkansas, 'new-mexico': newMexico, oklahoma, arizona, nevada, calfoonien, oregon, washington, 'britisch-kolumbien': britischKolumbien, yukon, alaska, tschukotka, 'nordwest-territorien': nordwestTerritorien }[atlas];
@@ -923,14 +940,17 @@ function openCityPlan(name = 'Waashton', admin = true, fog = true) {
     }
     dialog.dataset.imageUrl = '/karte/ittalya/' + atlas + '/__section__?review=token';
     dialog.dataset.worldImageUrl = '/karte/welt/' + atlas + '/__section__';
-    dialog.showModal = vi.fn(() => { dialog.open = true; });
-    dialog.close = vi.fn(() => { dialog.open = false; });
-    if (admin) {
-        document.body.insertAdjacentHTML('beforeend', '<input type="checkbox" data-maddraxiversum-fog checked>');
-    } else {
-        find('[data-plan-fog]').remove();
+    if (!admin) {
+        dialog.querySelector('[data-plan-fog]').remove();
         delete dialog.dataset.worldImageUrl;
     }
+    return { atlas, html: dialog.outerHTML };
+}
+
+async function openCityPlan(name = 'Waashton', admin = true, fog = true) {
+    const { atlas, html } = cityPlanHtml(name, admin);
+    servePlans({ [atlas]: () => Promise.resolve({ data: html }) });
+    if (admin) document.body.insertAdjacentHTML('beforeend', '<input type="checkbox" data-maddraxiversum-fog checked>');
     const place = places.find(p => p.name === name && p.cityPlan);
     map.setView([place.lat, place.lon], place.minZoom);
     const layer = mount();
@@ -941,16 +961,147 @@ function openCityPlan(name = 'Waashton', admin = true, fog = true) {
     find('[data-maddraxiversum-fog]')?.addEventListener('change', event => layer.setFog(event.target.checked));
     pin(name).click();
     find('[data-place-zoom]').click();
+    await settle();
+    const dialog = find('[data-city-plan]');
     expect(dialog.showModal).toHaveBeenCalledOnce();
     return dialog;
 }
+
+function deferred() {
+    const result = {};
+    result.promise = new Promise((resolve, reject) => Object.assign(result, { resolve, reject }));
+    return result;
+}
+
+describe('region plans on demand', () => {
+    const arizonaPlaces = places.filter(place => place.planAtlas === 'arizona' && place.cityPlan);
+    const button = () => find('[data-place-zoom]');
+    const alert = () => find('[data-place-plan-error]');
+    let response, html;
+
+    beforeEach(() => {
+        ({ html } = cityPlanHtml('Dam'));
+        response = deferred();
+        document.body.insertAdjacentHTML('beforeend', '<input type="checkbox" data-maddraxiversum-fog checked>');
+        servePlans({ arizona: () => response.promise });
+        const { lat, lon, minZoom } = places.find(place => place.name === 'Dam');
+        map.setView([lat, lon], minZoom);
+    });
+
+    it('loads a plan with its place card and opens it without another request', async () => {
+        mount();
+        expect(planRequests()).toEqual([]);
+        pin('Dam').click();
+        expect(planRequests()).toEqual(['/plan/arizona?review=token']);
+        response.resolve({ data: html });
+        await settle();
+        expect(find('[data-city-plan]').open).toBe(false);
+        button().click();
+        await settle();
+        expect(find('[data-city-plan]').open).toBe(true);
+        expect(planRequests()).toHaveLength(1);
+    });
+
+    it('tells the member while the plan is loading', async () => {
+        mount();
+        pin('Dam').click();
+        const label = button().textContent;
+        expect(button().hasAttribute('aria-busy')).toBe(false);
+        button().click();
+        expect(button().getAttribute('aria-busy')).toBe('true');
+        expect(button().textContent).toBe('Plan wird geladen …');
+        button().click();
+        response.resolve({ data: html });
+        await settle();
+        expect(find('[data-city-plan]').showModal).toHaveBeenCalledOnce();
+        expect(button().hasAttribute('aria-busy')).toBe(false);
+        expect(button().textContent).toBe(label);
+    });
+
+    it.each([
+        ['another place is chosen', () => pin(arizonaPlaces.find(place => place.name !== 'Dam' && pin(place.name)).name).click()],
+        ['the card is closed', () => find('[data-place-close]').click()],
+        ['the card is closed and opened again', () => { find('[data-place-close]').click(); pin('Dam').click(); }],
+    ])('does not open a plan after %s', async (_, leave) => {
+        mount();
+        pin('Dam').click();
+        button().click();
+        leave();
+        response.resolve({ data: html });
+        await settle();
+        expect(find('[data-city-plan]').open).toBe(false);
+        expect(button().hasAttribute('aria-busy')).toBe(false);
+    });
+
+    it('uses the current fog when the plan arrives', async () => {
+        const layer = mount();
+        pin('Dam').click();
+        button().click();
+        layer.setFog(false);
+        response.resolve({ data: html });
+        await settle();
+        expect(find('[data-city-plan]').open).toBe(true);
+        expect(find('[data-plan-fog]').checked).toBe(false);
+        expect(find('[data-city-plan] .city-plan-map img').getAttribute('src')).toContain('/karte/welt/arizona/');
+    });
+
+    it('offers a retry after a failed plan', async () => {
+        const answers = [() => Promise.reject(new Error('HTTP 500')), () => Promise.reject(new Error('HTTP 500')), () => Promise.resolve({ data: html })];
+        servePlans({ arizona: () => answers.shift()() });
+        mount();
+        pin('Dam').click();
+        const label = button().textContent;
+        await settle();
+        // Das stille Vorladen meldet nichts, solange niemand den Plan sehen will.
+        expect(alert().textContent).toBe('');
+        button().click();
+        await settle();
+        expect(alert().getAttribute('role')).toBe('alert');
+        expect(alert().textContent).toBe('Der Plan konnte nicht geladen werden.');
+        expect(button().textContent).toBe(label);
+        button().click();
+        expect(alert().textContent).toBe('');
+        await settle();
+        expect(planRequests()).toHaveLength(3);
+        expect(find('[data-city-plan]').open).toBe(true);
+    });
+
+    it('clears the message with the card', async () => {
+        servePlans({ arizona: () => Promise.reject(new Error('HTTP 500')) });
+        mount();
+        pin('Dam').click();
+        button().click();
+        await settle();
+        expect(alert().textContent).not.toBe('');
+        find('[data-place-close]').click();
+        pin('Dam').click();
+        expect(alert().textContent).toBe('');
+    });
+
+    it('reports a login page instead of a plan as a failure', async () => {
+        response.resolve({ data: '<!DOCTYPE html><html><body>Anmelden</body></html>' });
+        mount();
+        pin('Dam').click();
+        button().click();
+        await settle();
+        expect(alert().textContent).toBe('Der Plan konnte nicht geladen werden.');
+    });
+
+    it('offers no plan for regions the server did not list', () => {
+        servePlans({ nevada: () => response.promise });
+        mount();
+        pin('Dam').click();
+        expect(planRequests()).toEqual([]);
+        expect(button().textContent).not.toContain('plan');
+    });
+});
 
 it.each([
     ['Fort McPherson', 'nwtpc', 10, 'kryo', 'Kryo 3'],
     ['Dorf der Inuit', 'dorfplan', 5, 'qasgig', 'Das Qasgig'],
     ['Lager der Eisherrscher', 'zeltlager', 7, 'roehren', 'Röhren aus Knochen'],
-])('opens the historical plan at %s and describes each landmark', (name, plan, count, site, title) => {
-    const dialog = openCityPlan(name, false);
+])('opens the historical plan at %s and describes each landmark', async (name, plan, count, site, title) => {
+    const dialog = await openCityPlan(name, false);
     const select = selector => dialog.querySelector(selector);
     if (name === 'Fort McPherson') select('[data-plan-next]').click();
     expect(select('img').getAttribute('src')).toBe('/karte/ittalya/nordwest-territorien/' + plan + '?review=token');
@@ -963,8 +1114,8 @@ it.each([
     expect(select('[data-section="yukon"]')).toBeNull();
 });
 
-it('returns from the western pass to a local map when the fog is restored', () => {
-    const dialog = openCityPlan('Fort McPherson');
+it('returns from the western pass to a local map when the fog is restored', async () => {
+    const dialog = await openCityPlan('Fort McPherson');
     const select = selector => dialog.querySelector(selector);
     expect(select('[data-section="pass"]')).toBeNull();
     select('[data-plan-fog]').click();
@@ -979,8 +1130,8 @@ it('returns from the western pass to a local map when the fog is restored', () =
 it.each([
     ['Tscherskij', 'hafen', '2521', 'wiese', 'Die Ballonwiese'],
     ['Platz der metallenen Skelette', 'arena', '2518', 'flugzeug', 'Golkhans Plattform'],
-])('opens the historical plan from %s and offers nine keyboard-accessible landmarks', (name, plan, year, site, title) => {
-    const dialog = openCityPlan(name, false);
+])('opens the historical plan from %s and offers nine keyboard-accessible landmarks', async (name, plan, year, site, title) => {
+    const dialog = await openCityPlan(name, false);
     dialog.querySelector('[data-plan-next]').click();
     expect(dialog.querySelector('img').getAttribute('src')).toBe('/karte/ittalya/tschukotka/' + plan + '?review=token');
     expect(dialog.querySelector('[data-plan-year]').textContent).toBe(year);
@@ -993,8 +1144,8 @@ it.each([
     expect(dialog.querySelector('[data-section="festung"]')).toBeNull();
 });
 
-it('keeps the preview of the fortress outside the fogged Tschukotka atlas', () => {
-    const dialog = openCityPlan('Tscherskij');
+it('keeps the preview of the fortress outside the fogged Tschukotka atlas', async () => {
+    const dialog = await openCityPlan('Tscherskij');
     const select = selector => dialog.querySelector(selector);
     expect(select('[data-section="furt"]')).toBeNull();
     select('[data-plan-fog]').click();
@@ -1013,9 +1164,9 @@ it('keeps the preview of the fortress outside the fogged Tschukotka atlas', () =
     expect(select('img').getAttribute('src')).toBe('/karte/ittalya/tschukotka/lage?review=token');
 });
 
-it('opens Berbow once, follows its harbour to the tavern cellar and keeps labels off', () => {
+it('opens Berbow once, follows its harbour to the tavern cellar and keeps labels off', async () => {
     expect(places.filter(place => place.name === 'Berbow')).toHaveLength(1);
-    const dialog = openCityPlan('Berbow', false);
+    const dialog = await openCityPlan('Berbow', false);
     const select = selector => dialog.querySelector(selector);
     const next = select('[data-plan-next]');
     const landmarks = select('[data-plan-landmarks]');
@@ -1044,8 +1195,8 @@ it('opens Berbow once, follows its harbour to the tavern cellar and keeps labels
 it.each([
     ['Fort Yukon', 'stadt', 'bresche', 'Aikos Manöver'],
     ['Missionsstation', 'kapelle', 'versteck', 'GRÜNs Versteck'],
-])('opens the eight historical landmarks of %s without changing the map layer', (name, plan, target, title) => {
-    const dialog = openCityPlan(name, false);
+])('opens the eight historical landmarks of %s without changing the map layer', async (name, plan, target, title) => {
+    const dialog = await openCityPlan(name, false);
     dialog.querySelector('[data-plan-next]').click();
     expect(dialog.querySelector('img').getAttribute('src')).toBe('/karte/ittalya/alaska/' + plan + '?review=token');
     const list = dialog.querySelector('[data-plan-landmarks]');
@@ -1054,8 +1205,8 @@ it.each([
     expect(dialog.querySelector('[data-plan-title]').textContent).toBe(title);
 });
 
-it('opens the historical Yukon sections from one Citysphere marker and preserves the label setting', () => {
-    const dialog = openCityPlan('Citysphere 01', false);
+it('opens the historical Yukon sections from one Citysphere marker and preserves the label setting', async () => {
+    const dialog = await openCityPlan('Citysphere 01', false);
     const select = selector => dialog.querySelector(selector);
     const next = select('[data-plan-next]');
     const landmarks = select('[data-plan-landmarks]');
@@ -1084,8 +1235,8 @@ it('opens the historical Yukon sections from one Citysphere marker and preserves
     plan('mayo');
 });
 
-it('links the Vancouver street plan to the three historical interiors without losing the label setting', () => {
-    const dialog = openCityPlan('Wenkuuwa', false);
+it('links the Vancouver street plan to the three historical interiors without losing the label setting', async () => {
+    const dialog = await openCityPlan('Wenkuuwa', false);
     const select = selector => dialog.querySelector(selector);
     const sites = select('[data-plan-landmarks]');
     const step = (site, view, count) => {
@@ -1107,8 +1258,8 @@ it('links the Vancouver street plan to the three historical interiors without lo
     expect(select('[data-plan-title]').textContent).toBe('Ein Saal ohne Bücher');
 });
 
-it('shows the fortress only in the island flashback and returns to the cave', () => {
-    const dialog = openCityPlan('Felseninsel', false);
+it('shows the fortress only in the island flashback and returns to the cave', async () => {
+    const dialog = await openCityPlan('Felseninsel', false);
     const select = selector => dialog.querySelector(selector);
     const next = select('[data-plan-next]');
     expect(select('[data-plan-year]').textContent).toBe('2556');
@@ -1129,8 +1280,8 @@ it('shows the fortress only in the island flashback and returns to the cave', ()
     expect(select('[data-plan-year]').textContent).toBe('2556');
 });
 
-it('follows Washington landmarks through the guarded tunnel and keeps the slide separate', () => {
-    const dialog = openCityPlan('Sjettle', false);
+it('follows Washington landmarks through the guarded tunnel and keeps the slide separate', async () => {
+    const dialog = await openCityPlan('Sjettle', false);
     const select = selector => dialog.querySelector(selector);
     const next = select('[data-plan-next]');
     const list = select('[data-plan-landmarks]');
@@ -1171,8 +1322,8 @@ it('follows Washington landmarks through the guarded tunnel and keeps the slide 
     expect(dialog.open).toBe(false);
 });
 
-it('keeps Deer Meadow and the northern stop in the 1992 chapter with separate directions', () => {
-    const dialog = openCityPlan('Nih’wana', false);
+it('keeps Deer Meadow and the northern stop in the 1992 chapter with separate directions', async () => {
+    const dialog = await openCityPlan('Nih’wana', false);
     const select = selector => dialog.querySelector(selector);
     const jump = id => select('[data-section="' + id + '"]').click();
     expect(select('img').getAttribute('src')).toContain('/washington/nihwana');
@@ -1196,8 +1347,8 @@ it('keeps Deer Meadow and the northern stop in the 1992 chapter with separate di
     expect(select('.plan-annotation').textContent).toContain('50 m');
 });
 
-it('links the numbered harbour and Mol tunnel landmarks, including keyboard focus and the shared labels toggle', () => {
-    const dialog = openCityPlan('Pootland', false);
+it('links the numbered harbour and Mol tunnel landmarks, including keyboard focus and the shared labels toggle', async () => {
+    const dialog = await openCityPlan('Pootland', false);
     const select = selector => dialog.querySelector(selector);
     const list = select('[data-plan-landmarks]');
     const next = select('[data-plan-next]');
@@ -1236,8 +1387,8 @@ it('links the numbered harbour and Mol tunnel landmarks, including keyboard focu
     expect(select('[data-plan-scale]').hidden).toBe(false);
 });
 
-it('links the Strip before the explosion to the crater and keeps the water tunnel schematic', () => {
-    const dialog = openCityPlan('Las Vegas', false);
+it('links the Strip before the explosion to the crater and keeps the water tunnel schematic', async () => {
+    const dialog = await openCityPlan('Las Vegas', false);
     const select = selector => dialog.querySelector(selector);
     const jump = (nav, section) => select('[data-plan-' + nav + '] [data-section="' + section + '"]').click();
     expect(select('[data-plan-zoom]').textContent).toContain('Z12');
@@ -1257,8 +1408,8 @@ it('links the Strip before the explosion to the crater and keeps the water tunne
     expect(select('.city-plan-map img').getAttribute('src')).toBe('/karte/ittalya/nevada/freemont?review=token');
 });
 
-it('opens and closes the San José inset without leaving its paid atlas', () => {
-    const dialog = openCityPlan('San José', false);
+it('opens and closes the San José inset without leaving its paid atlas', async () => {
+    const dialog = await openCityPlan('San José', false);
     const open = dialog.querySelector('[data-plan-for="san-jose"]');
     const inset = dialog.querySelector('[data-plan-for="san-jose-plan"]');
     expect(open.hidden).toBe(false);
@@ -1274,8 +1425,8 @@ it('opens and closes the San José inset without leaving its paid atlas', () => 
     expect(document.activeElement.dataset.section).toBe('san-jose');
 });
 
-it('connects the Graancan map to the refuge and restores its scale on the way back', () => {
-    const dialog = openCityPlan('Zuflucht der Kinder', false);
+it('connects the Graancan map to the refuge and restores its scale on the way back', async () => {
+    const dialog = await openCityPlan('Zuflucht der Kinder', false);
     const select = selector => dialog.querySelector(selector);
     expect(select('[data-plan-scale]').hidden).toBe(true);
     expect(select('[data-plan-zoom]').textContent).toContain('Schema');
@@ -1291,8 +1442,8 @@ it('connects the Graancan map to the refuge and restores its scale on the way ba
     expect(select('[data-plan-zoom]').textContent).toContain('Z12');
 });
 
-it('keeps the Lake Mead comparison tied to the fog and the interior at 2517', () => {
-    const dialog = openCityPlan('Dam');
+it('keeps the Lake Mead comparison tied to the fog and the interior at 2517', async () => {
+    const dialog = await openCityPlan('Dam');
     const select = selector => dialog.querySelector(selector);
     select('[data-plan-sections] [data-section="fundort"]').click();
     expect(select('.plan-world').textContent).toContain('MX 46');
@@ -1309,8 +1460,8 @@ it('keeps the Lake Mead comparison tied to the fog and the interior at 2517', ()
     expect(select('[data-site="halle"]').getAttribute('aria-pressed')).toBe('true');
 });
 
-it('keeps the Oklahoma City station tied to its real position and separates the 2528 workshop', () => {
-    const dialog = openCityPlan('Oklahoma City', false);
+it('keeps the Oklahoma City station tied to its real position and separates the 2528 workshop', async () => {
+    const dialog = await openCityPlan('Oklahoma City', false);
     const select = selector => dialog.querySelector(selector);
     select('[data-plan-groups] [data-section="uebersicht"]').click();
     select('[data-plan-sections] [data-section="stadt"]').click();
@@ -1326,8 +1477,8 @@ it('keeps the Oklahoma City station tied to its real position and separates the 
     expect(select('[data-plan-points]').textContent).toContain('Orginali Street');
 });
 
-it('opens the cave chapters at the spring lake, switching fog without losing the current chapter', () => {
-    const dialog = openCityPlan('Tal der Nebel');
+it('opens the cave chapters at the spring lake, switching fog without losing the current chapter', async () => {
+    const dialog = await openCityPlan('Tal der Nebel');
     const select = selector => dialog.querySelector(selector);
     select('[data-plan-groups] [data-section="hoehlen"]').click();
     select('[data-site="hoehlen-kleinere-hoehle"]').click();
@@ -1344,8 +1495,8 @@ it('opens the cave chapters at the spring lake, switching fog without losing the
     expect(select('.city-plan-map img').getAttribute('src')).toBe('/karte/welt/oklahoma/quellsee');
 });
 
-it('navigates from the single Eden entrance to the chambers and back to the surface', () => {
-    const dialog = openCityPlan('Zugang zum Zweiten Eden', false);
+it('navigates from the single Eden entrance to the chambers and back to the surface', async () => {
+    const dialog = await openCityPlan('Zugang zum Zweiten Eden', false);
     const select = selector => dialog.querySelector(selector);
     const current = () => select('[data-plan-diagram]:not([hidden])')?.dataset.planDiagram;
     expect(current()).toBe('tiefenplan');
@@ -1366,8 +1517,8 @@ it('navigates from the single Eden entrance to the chambers and back to the surf
     expect(select('[data-plan-points]').textContent).not.toContain('Déposito');
 });
 
-it('shows the local details in Los Ranchos with the common map labels', () => {
-    const dialog = openCityPlan('Los Ranchos');
+it('shows the local details in Los Ranchos with the common map labels', async () => {
+    const dialog = await openCityPlan('Los Ranchos');
     expect(dialog.querySelector('.city-plan-label small').textContent).toBe('Panzerflak am Scheitel');
     dialog.querySelector('[data-site="hafenplan-hafen-und-jail"]').click();
     expect(dialog.querySelector('[data-plan-title]').textContent).toContain('Hafen und Jail');
@@ -1377,8 +1528,8 @@ it('shows the local details in Los Ranchos with the common map labels', () => {
     expect(dialog.querySelector('.city-plan-map img').getAttribute('src')).toBe('/karte/welt/new-mexico/hafenplan');
 });
 
-it('links the Arkansas rail crossing, the train and the elevation profile without drawing the paid ride', () => {
-    const dialog = openCityPlan('Steinviadukt');
+it('links the Arkansas rail crossing, the train and the elevation profile without drawing the paid ride', async () => {
+    const dialog = await openCityPlan('Steinviadukt');
     const select = selector => dialog.querySelector(selector);
     const next = () => select('[data-plan-next]').click();
     const terrain = select('.city-plan-map img');
@@ -1407,8 +1558,8 @@ it('links the Arkansas rail crossing, the train and the elevation profile withou
     expect(terrain.getAttribute('src')).toBe('/karte/welt/arkansas/westufer');
 });
 
-it('opens the Texx city sites, cutaways and historical plans without mixing their time periods', () => {
-    const dialog = openCityPlan('Saan’tono');
+it('opens the Texx city sites, cutaways and historical plans without mixing their time periods', async () => {
+    const dialog = await openCityPlan('Saan’tono');
     const select = selector => dialog.querySelector(selector);
     const goto = id => select('[data-section="' + id + '"]').click();
     const terrain = select('.city-plan-map img');
@@ -1446,8 +1597,8 @@ it('opens the Texx city sites, cutaways and historical plans without mixing thei
     expect(select('[data-site="woodsboro"]').classList.contains('plan-marker')).toBe(true);
 });
 
-it('opens one Alentaa marker with three city sites and keeps the labels linked to the map', () => {
-    const dialog = openCityPlan('Alentaa', false);
+it('opens one Alentaa marker with three city sites and keeps the labels linked to the map', async () => {
+    const dialog = await openCityPlan('Alentaa', false);
     const image = dialog.querySelector('img');
     expect(dialog.querySelectorAll('[data-site]')).toHaveLength(1);
     expect(dialog.querySelector('details').open).toBe(true);
@@ -1465,8 +1616,8 @@ it('opens one Alentaa marker with three city sites and keeps the labels linked t
     expect(dialog.querySelector('[data-site="ring"]').getAttribute('aria-description')).toContain('Südwesten');
 });
 
-it('switches Georgia drawings and scale bars with the time and detail level of the plan', () => {
-    const dialog = openCityPlan('Sutton-Farm');
+it('switches Georgia drawings and scale bars with the time and detail level of the plan', async () => {
+    const dialog = await openCityPlan('Sutton-Farm');
     const drawing = () => [...dialog.querySelectorAll('[data-plan-art]')]
         .filter(group => group.style.display !== 'none').map(group => group.dataset.planArt);
     const currentYear = () => dialog.querySelector('[data-plan-year]').textContent;
@@ -1496,8 +1647,8 @@ it('switches Georgia drawings and scale bars with the time and detail level of t
     expect(dialog.querySelector('img').getAttribute('src')).toBe('/karte/welt/georgia/flughafen');
 });
 
-it('keeps the handover and recruitment at one Chaalston marker and switches to the same bay at +8 m', () => {
-    const dialog = openCityPlan('Chaalston', false);
+it('keeps the handover and recruitment at one Chaalston marker and switches to the same bay at +8 m', async () => {
+    const dialog = await openCityPlan('Chaalston', false);
     const card = dialog.querySelector('details');
     const image = dialog.querySelector('.city-plan-map img');
     expect(image.getAttribute('src')).toBe('/karte/ittalya/south-carolina/chaalston?review=token');
@@ -1522,8 +1673,8 @@ it('keeps the handover and recruitment at one Chaalston marker and switches to t
     expect(dialog.querySelector('[data-site="chaalston"]').style.left).toBe('50%');
 });
 
-it('opens Coolamba with directions and returns focus to the city when the story closes', () => {
-    const dialog = openCityPlan('Coolamba');
+it('opens Coolamba with directions and returns focus to the city when the story closes', async () => {
+    const dialog = await openCityPlan('Coolamba');
     const marker = dialog.querySelector('[data-site="coolamba"]');
     expect(marker.getAttribute('aria-description')).toContain('Flussgabel');
     expect(dialog.querySelector('.city-plan-story').textContent).toContain('Reemont');
@@ -1536,8 +1687,8 @@ it('opens Coolamba with directions and returns focus to the city when the story 
     expect(dialog.querySelector('[data-plan-title]').textContent).toBe('Im Auwald');
 });
 
-it('navigates the projected Waashton sites and mirrors the map controls in both directions', () => {
-    const dialog = openCityPlan();
+it('navigates the projected Waashton sites and mirrors the map controls in both directions', async () => {
+    const dialog = await openCityPlan();
     const image = dialog.querySelector('img');
     expect(image.getAttribute('src')).toBe('/karte/ittalya/waashton/stadtplan?review=token');
     expect(dialog.querySelectorAll('svg line')).toHaveLength(9);
@@ -1578,8 +1729,8 @@ it('navigates the projected Waashton sites and mirrors the map controls in both 
     expect(card.hidden).toBe(false);
 });
 
-it.each(places.filter(place => place.cityPlan))('opens the local section for $name without admin controls', place => {
-    const dialog = openCityPlan(place.name, false);
+it.each(places.filter(place => place.cityPlan))('opens the local section for $name without admin controls', async place => {
+    const dialog = await openCityPlan(place.name, false);
     const url = '/karte/ittalya/' + (place.planAtlas ?? 'waashton') + '/' + place.cityPlan + '?review=token';
     const { profile } = JSON.parse(dialog.dataset.cityPlan).sections[place.cityPlan];
     expect(dialog.querySelector('.city-plan-map img').getAttribute('src')).toBe(profile ? null : url);
@@ -1591,8 +1742,8 @@ it.each(places.filter(place => place.cityPlan))('opens the local section for $na
     expect(card.hidden).toBe(true);
 });
 
-it('explores the Roanoke cliff and both XL-339 plans and resets the numbered details', () => {
-    const dialog = openCityPlan('Roanoke', false);
+it('explores the Roanoke cliff and both XL-339 plans and resets the numbered details', async () => {
+    const dialog = await openCityPlan('Roanoke', false);
     const click = key => dialog.querySelector('[data-section="' + key + '"]').click();
     const sheet = () => dialog.querySelector('[data-plan-diagram]:not([hidden])');
     const next = find('[data-plan-next]');
@@ -1620,8 +1771,8 @@ it('explores the Roanoke cliff and both XL-339 plans and resets the numbered det
     expect(sheet().querySelector('[data-plan-caption]').textContent).toBe(northCarolina.sections.klippe.drawing.hint);
 });
 
-it('keeps the 2517 bridges in the historical plan and opens both floors of Graceland without requesting tiles for them', () => {
-    const dialog = openCityPlan('Godswill', false);
+it('keeps the 2517 bridges in the historical plan and opens both floors of Graceland without requesting tiles for them', async () => {
+    const dialog = await openCityPlan('Godswill', false);
     const mapImage = dialog.querySelector('.city-plan-map img');
     const sheet = () => dialog.querySelector('[data-plan-diagram]:not([hidden])')?.dataset.planDiagram;
     expect(mapImage.getAttribute('src')).toBe('/karte/ittalya/tennessee/godswill?review=token');
@@ -1653,8 +1804,8 @@ it('keeps the 2517 bridges in the historical plan and opens both floors of Grace
     expect(dialog.open).toBe(false);
 });
 
-it('keeps the island in the Armystan profile protected and the three-mile perimeter in 2554', () => {
-    const dialog = openCityPlan('Armystan');
+it('keeps the island in the Armystan profile protected and the three-mile perimeter in 2554', async () => {
+    const dialog = await openCityPlan('Armystan');
     const surface = dialog.querySelector('[data-plan-surface]');
     expect(surface.hasAttribute('src')).toBe(false);
     find('[data-plan-next]').click();
@@ -1683,8 +1834,8 @@ it('keeps the island in the Armystan profile protected and the three-mile perime
     expect(find('circle.plan-exclusion')).toBeNull();
 });
 
-it('disposes of the open city plan on navigation', () => {
-    const dialog = openCityPlan();
+it('disposes of the open city plan on navigation', async () => {
+    const dialog = await openCityPlan();
     controller.abort();
     expect(dialog.close).toHaveBeenCalledOnce();
     expect(dialog.open).toBe(false);
@@ -1716,8 +1867,8 @@ it('keeps the island marker public and switches between the purchase prompt and 
     expect(pins()).toHaveLength(1);
 });
 
-it('opens the Tor’is profile, all four reports and the protected landscape in the same dialog', () => {
-    const dialog = openCityPlan('Tor’is');
+it('opens the Tor’is profile, all four reports and the protected landscape in the same dialog', async () => {
+    const dialog = await openCityPlan('Tor’is');
     const profile = find('[data-plan-profile]');
     expect(profile.hidden).toBe(false);
     expect(find('.city-plan-map').hidden).toBe(true);
@@ -1743,8 +1894,8 @@ it('opens the Tor’is profile, all four reports and the protected landscape in 
     expect(dialog.close).toHaveBeenCalledOnce();
 });
 
-it('separates the 2517 Canaral plans and the five older cities from the 2556 map', () => {
-    const dialog = openCityPlan('Bunker Canaral', false);
+it('separates the 2517 Canaral plans and the five older cities from the 2556 map', async () => {
+    const dialog = await openCityPlan('Bunker Canaral', false);
     expect(find('[data-plan-title]').textContent).toBe('Bunker Canaral');
     expect(find('[data-plan-year]').textContent).toBe('2517');
     expect(find('[data-plan-zoom]').textContent).toContain('Z11');
@@ -1764,8 +1915,8 @@ it('separates the 2517 Canaral plans and the five older cities from the 2556 map
     }
 });
 
-it('opens all seven Maryland plans and their numbered, labelled sites with the shared switches', () => {
-    const dialog = openCityPlan('Baltimore');
+it('opens all seven Maryland plans and their numbered, labelled sites with the shared switches', async () => {
+    const dialog = await openCityPlan('Baltimore');
     expect(find('[data-plan-zoom]').textContent).toContain('Maryland');
     expect(find('[data-plan-scale]').textContent).toBe('200 m');
     for (const [key, section] of Object.entries(maryland.sections)) {
@@ -1791,10 +1942,10 @@ it('opens all seven Maryland plans and their numbered, labelled sites with the s
     expect(dialog.querySelector('img').getAttribute('src')).toBe('/karte/welt/maryland/fort-haxter');
 });
 
-it('returns focus to the map when an admin restores fog over a locked district from the plan', () => {
+it('returns focus to the map when an admin restores fog over a locked district from the plan', async () => {
     root.dataset.places = JSON.stringify(JSON.parse(root.dataset.places).map(place =>
         place.cityPlan ? { ...place, visibleWithFog: false } : place));
-    const dialog = openCityPlan('Waashton', true, false);
+    const dialog = await openCityPlan('Waashton', true, false);
     const fog = find('[data-plan-fog]');
     expect(fog.checked).toBe(false);
     fog.focus();

@@ -20,7 +20,8 @@ beforeEach(function (): void {
 test('Yukon costs 20 Baxx independently of British Columbia and the Expedition', function (): void {
     $member = $this->actingMember('Ehrenmitglied', 20);
     $this->actingAs($member);
-    $map = $this->get('/maddraxiversum')->assertOk()->assertDontSee('data-atlas="yukon"', false);
+    $map = $this->get('/maddraxiversum')->assertOk();
+    $this->assertRegionPlanLocked($map, 'yukon');
     /** @var list<array{country: string, title: string, cost: int}> $offers */
     $offers = $map->viewData('offers');
     expect(collect($offers)->sole('country', 'yukon'))
@@ -33,7 +34,8 @@ test('Yukon costs 20 Baxx independently of British Columbia and the Expedition',
     $this->postJson($purchase, ['cost' => 20])->assertCreated()->assertExactJson(['cost' => 20]);
     $this->postJson($purchase, ['cost' => 20])->assertUnprocessable();
     expect(app(RewardService::class)->getAvailableBaxx($member))->toBe(0);
-    $map = $this->get('/maddraxiversum')->assertOk()->assertSee('data-atlas="yukon"', false);
+    $map = $this->get('/maddraxiversum')->assertOk();
+    expect($map->viewData('regionPlans'))->toBe(['yukon']);
     /** @var list<array{name: string, minZoom: int, planAtlas?: string, cityPlan?: string}> $allPlaces */
     $allPlaces = $map->viewData('places');
     $this->getJson(route('maddraxiversum.journeys', 'ittalya'))->assertOk()
@@ -70,7 +72,7 @@ test('Yukon keeps its historical sections navigable with or without the Expediti
          *     points: list<array{site: string, next: string, nextSite?: string, direction: string, labelX: int, width: int}>
          * }>} $atlas
          */
-        $atlas = $this->get('/maddraxiversum')->assertOk()->viewData('yukon');
+        $atlas = $this->regionPlan('yukon');
         $sections = $atlas['sections'];
 
         expect($sections)->toHaveCount($cycles ? 67 : 44)

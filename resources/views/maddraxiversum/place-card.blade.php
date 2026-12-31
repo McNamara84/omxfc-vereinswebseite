@@ -23,6 +23,7 @@
             <p data-place-field="note"></p>
         </div>
         <button type="button" class="journey-link" data-place-zoom hidden></button>
+        <p role="alert" data-place-plan-error></p>
         <footer>
             <a target="_blank" rel="noopener noreferrer">Maddraxikon</a>
             <span data-place-field="source"></span>

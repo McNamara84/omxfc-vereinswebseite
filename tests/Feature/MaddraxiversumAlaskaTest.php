@@ -20,7 +20,8 @@ beforeEach(function (): void {
 test('Alaska costs 20 Baxx and grants one set of places independently of the Expedition', function (): void {
     $member = $this->actingMember('Ehrenmitglied', 20);
     $this->actingAs($member);
-    $map = $this->get('/maddraxiversum')->assertOk()->assertDontSee('data-atlas="alaska"', false);
+    $map = $this->get('/maddraxiversum')->assertOk();
+    $this->assertRegionPlanLocked($map, 'alaska');
     /** @var list<array{country: string, title: string, cost: int}> $offers */
     $offers = $map->viewData('offers');
     expect(collect($offers)->sole('country', 'alaska'))->toMatchArray(['title' => 'Alaska', 'cost' => 20]);
@@ -33,7 +34,8 @@ test('Alaska costs 20 Baxx and grants one set of places independently of the Exp
     $this->postJson($purchase, ['cost' => 20])->assertCreated()->assertExactJson(['cost' => 20]);
     $this->postJson($purchase, ['cost' => 20])->assertUnprocessable();
     expect(app(RewardService::class)->getAvailableBaxx($member))->toBe(0);
-    $map = $this->get('/maddraxiversum')->assertOk()->assertSee('data-atlas="alaska"', false);
+    $map = $this->get('/maddraxiversum')->assertOk();
+    expect($map->viewData('regionPlans'))->toBe(['alaska']);
     /** @var list<array{name: string, minZoom: int, planAtlas?: string, layouts: array<int, array{fogAnchors: list<array{int, int}>}>}> $allPlaces */
     $allPlaces = $map->viewData('places');
     $places = collect($allPlaces)->where('planAtlas', 'alaska');
@@ -75,7 +77,7 @@ test('Alaska keeps its historical sections navigable with or without the Expedit
          *     points: list<array{site: string, next: string, nextSite?: string, direction: string, labelX: int, width: int}>
          * }>} $atlas
          */
-        $atlas = $this->get('/maddraxiversum')->assertOk()->viewData('alaska');
+        $atlas = $this->regionPlan('alaska');
         $sections = $atlas['sections'];
 
         expect($sections)->toHaveCount($cycles ? 69 : 50)

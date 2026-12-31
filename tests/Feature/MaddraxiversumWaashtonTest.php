@@ -73,8 +73,8 @@ test('the Potomac, Waashton and the selected west bank sites require the separat
     $world = '/maddraxiversum/karte/welt/waashton/pentagon';
     $journeys = route('maddraxiversum.journeys', 'ittalya');
     $tile = '/maddraxiversum/karte/ittalya/12/1171/1567';
-    $this->get('/maddraxiversum')->assertOk()->assertSee('District of Columbia')
-        ->assertDontSee('data-city-plan')->assertDontSee('Foggy Bottom');
+    $page = $this->get('/maddraxiversum')->assertOk()->assertSee('District of Columbia')->assertDontSee('Foggy Bottom');
+    $this->assertRegionPlanLocked($page, 'waashton');
     $this->get($plan)->assertForbidden();
     $this->get($world)->assertForbidden();
     $this->getJson($journeys)->assertDontSee('Waashton')->assertDontSee('Pentagon-Bunker');
@@ -85,7 +85,9 @@ test('the Potomac, Waashton and the selected west bank sites require the separat
     $this->postJson($purchase, ['cost' => 50])->assertUnprocessable();
     expect(app(RewardService::class)->getAvailableBaxx($member))->toBe(0);
 
-    $map = $this->get('/maddraxiversum')->assertOk()->assertSee('data-city-plan')->assertSee('Foggy Bottom');
+    $map = $this->get('/maddraxiversum')->assertOk();
+    expect($map->viewData('regionPlans'))->toBe(['waashton']);
+    $this->get('/maddraxiversum/plan/waashton')->assertOk()->assertSee('data-city-plan')->assertSee('Foggy Bottom');
     $places = collect($map->viewData('places'))->whereNotNull('cityPlan')->keyBy('name');
     expect($places->keys()->all())->toEqualCanonicalizing([
         'Waashton', 'Pentagon-Bunker', 'Hydritenstation', 'Maarina am Tidal Basin', 'Mayfair', 'Eerokaar', 'Takeo Industries',
@@ -138,11 +140,13 @@ test('Waashton plan access follows the reviewed map and the active layer', funct
     $position = ['lat' => 38.895, 'lng' => -77.036667, 'zoom' => 12, 'fog' => true];
     $link = app(MapFeedbackLink::class);
     $without = $link->url($position, []);
-    $this->get($without)->assertOk()->assertDontSee('data-city-plan');
+    expect($this->get($without)->assertOk()->viewData('regionPlans'))->toBe([]);
+    $this->get('/maddraxiversum/plan/waashton?'.parse_url($without, PHP_URL_QUERY))->assertForbidden();
     $this->get($fog.'?'.parse_url($without, PHP_URL_QUERY))->assertForbidden();
     $with = $link->url($position, ['district-of-columbia']);
     $query = '?'.parse_url($with, PHP_URL_QUERY);
-    $this->get($with)->assertOk()->assertSee('data-city-plan')->assertDontSee('data-plan-fog');
+    expect($this->get($with)->assertOk()->viewData('regionPlans'))->toBe(['waashton']);
+    $this->get('/maddraxiversum/plan/waashton'.$query)->assertOk()->assertSee('data-city-plan')->assertDontSee('data-plan-fog');
     $this->get($fog.$query)->assertOk()->assertHeader('Content-Type', 'image/webp');
     $this->get($world.$query)->assertForbidden();
     $this->get($fog)->assertForbidden();

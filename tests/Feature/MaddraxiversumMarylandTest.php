@@ -22,7 +22,9 @@ test('Maryland keeps the bay and island free but protects the island sheet and t
     $member = $this->actingMember('Ehrenmitglied', 30);
     $this->actingAs($member);
     $map = $this->get('/maddraxiversum')->assertOk()->assertSee('Insel der Höllenhunde')
-        ->assertDontSee('Bootsgrotte')->assertDontSee('Morrowhill Manor')->assertDontSee('data-city-plan');
+        ->assertDontSee('Bootsgrotte')->assertDontSee('Morrowhill Manor');
+    expect($map->viewData('regionPlans'))->toBe([]);
+    $this->assertRegionPlanLocked($map, 'maryland');
     $preview = collect($map->viewData('placePreviews'))->sole();
     expect($preview)->toMatchArray(['name' => 'Insel der Höllenhunde', 'previewFor' => 'maryland'])
         ->not->toHaveKeys(['description', 'url', 'note', 'source', 'cityPlan']);
@@ -45,10 +47,12 @@ test('Maryland keeps the bay and island free but protects the island sheet and t
     $this->postJson($purchase, ['cost' => 30])->assertUnprocessable();
     expect(app(RewardService::class)->getAvailableBaxx($member))->toBe(0)
         ->and($pixel($harbor, 74, 52))->toBeGreaterThan(0);
-    $map = $this->get('/maddraxiversum')->assertOk()->assertSee('Bootsgrotte')->assertSee('Morrowhill Manor')
-        ->assertDontSee('data-place-previews')->assertDontSee('Foggy Bottom');
+    $map = $this->get('/maddraxiversum')->assertOk()->assertDontSee('data-place-previews')->assertDontSee('Foggy Bottom');
+    expect($map->viewData('regionPlans'))->toBe(['maryland']);
+    $this->get('/maddraxiversum/plan/maryland')->assertOk()->assertSee('Bootsgrotte')->assertSee('Morrowhill Manor')
+        ->assertDontSee('Foggy Bottom');
     $sites = collect($map->viewData('places'))->where('planAtlas', 'maryland');
-    expect($sites)->toHaveCount(7)->and($sites->pluck('cityPlan')->all())->toEqualCanonicalizing(array_keys($map->viewData('maryland')['sections']))
+    expect($sites)->toHaveCount(7)->and($sites->pluck('cityPlan')->all())->toEqualCanonicalizing(array_keys($this->regionPlan('maryland')['sections']))
         ->and($fog->contains(38.895, -77.036667))->toBeFalse()
         ->and($fog->contains(40.0185, -78.618))->toBeFalse();
     $this->get($world)->assertForbidden();
@@ -104,11 +108,16 @@ test('Maryland and Waashton plans respect independent purchases and review snaps
     $position = ['lat' => 38.949, 'lng' => -76.13, 'zoom' => 12, 'fog' => true];
     $link = app(MapFeedbackLink::class);
     $without = $link->url($position, ['district-of-columbia']);
-    $this->get($without)->assertOk()->assertDontSee('Bootsgrotte');
+    $page = $this->get($without)->assertOk()->assertDontSee('Bootsgrotte');
+    expect($page->viewData('regionPlans'))->toBe(['waashton']);
+    $this->get('/maddraxiversum/plan/maryland?'.parse_url($without, PHP_URL_QUERY))->assertForbidden();
     $this->get($plan.'?'.parse_url($without, PHP_URL_QUERY))->assertForbidden();
     $with = $link->url($position, ['maryland', 'district-of-columbia']);
     $query = '?'.parse_url($with, PHP_URL_QUERY);
-    $this->get($with)->assertOk()->assertSee('Bootsgrotte')->assertSee('Foggy Bottom')->assertDontSee('data-plan-fog');
+    expect($this->get($with)->assertOk()->viewData('regionPlans'))->toBe(['waashton', 'maryland']);
+    foreach (['maryland' => 'Bootsgrotte', 'waashton' => 'Foggy Bottom'] as $atlas => $name) {
+        $this->get("/maddraxiversum/plan/{$atlas}{$query}")->assertOk()->assertSee($name)->assertDontSee('data-plan-fog');
+    }
     $this->get($plan.$query)->assertOk();
     $this->get($world.$query)->assertForbidden();
 });

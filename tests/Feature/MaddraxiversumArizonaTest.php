@@ -22,8 +22,8 @@ test('Arizona costs 20 Baxx and grants one Dam without the neighbouring states o
     $this->actingAs($member);
     $purchase = route('maddraxiversum.purchase', 'arizona');
     $plan = route('maddraxiversum.arizona', ['ittalya', 'innenplan']);
-    $map = $this->get('/maddraxiversum')->assertOk()->assertDontSee('data-atlas="arizona"', false)
-        ->assertDontSee('Jourlain')->assertDontSee('Blubba-Lounge');
+    $map = $this->get('/maddraxiversum')->assertOk()->assertDontSee('Jourlain')->assertDontSee('Blubba-Lounge');
+    $this->assertRegionPlanLocked($map, 'arizona');
     expect(collect($map->viewData('offers'))->sole('country', 'arizona'))
         ->toMatchArray(['title' => 'Arizona', 'cost' => 20]);
     $this->get($plan)->assertForbidden();
@@ -32,9 +32,10 @@ test('Arizona costs 20 Baxx and grants one Dam without the neighbouring states o
     $this->postJson($purchase, ['cost' => 20])->assertCreated()->assertExactJson(['cost' => 20]);
     $this->postJson($purchase, ['cost' => 20])->assertUnprocessable();
     expect(app(RewardService::class)->getAvailableBaxx($member))->toBe(0);
-    $map = $this->get('/maddraxiversum')->assertOk()->assertSee('data-atlas="arizona"', false)
-        ->assertSee('Jourlain')->assertSee('Halle des Heilens')->assertDontSee('data-atlas="new-mexico"', false);
-    $catalog = $map->viewData('arizona');
+    $map = $this->get('/maddraxiversum')->assertOk();
+    expect($map->viewData('regionPlans'))->toBe(['arizona']);
+    $this->get('/maddraxiversum/plan/arizona')->assertOk()->assertSee('Jourlain')->assertSee('Halle des Heilens');
+    $catalog = $this->regionPlan('arizona');
     $sections = $catalog['sections'];
     expect($sections)->toHaveCount(56)->not->toHaveKeys(['fundort', 'grenze']);
     $places = collect($map->viewData('places'))->where('planAtlas', 'arizona');
@@ -65,7 +66,7 @@ test('Arizona costs 20 Baxx and grants one Dam without the neighbouring states o
 
 test('Arizona keeps all plans addressable, private and separate from the historical and parallel worlds', function (): void {
     $this->actingAs($this->unlockedMapMember(['arizona'], [2]));
-    $catalog = $this->get('/maddraxiversum')->assertOk()->viewData('arizona');
+    $catalog = $this->regionPlan('arizona');
     $sections = $catalog['sections'];
     expect($sections)->toHaveCount(58)
         ->and($sections['dorfplan']['year'])->toBe('2554')
@@ -150,7 +151,7 @@ test('MX 46 keeps the estimated crash in Nevada and takes only Aruula to the Dam
     $admin = $this->actingMember('Admin');
     $this->purchaseMaddraxiversumReward($admin);
     $this->grantJourneyCycles($admin, [2]);
-    $atlas = $this->actingAs($admin)->get('/maddraxiversum')->assertOk()->viewData('arizona');
+    $atlas = $this->actingAs($admin)->regionPlan('arizona');
     expect($atlas['sections']['fundort']['worldLabels'][0]['name'])->toContain('MX 46');
     $this->get(route('maddraxiversum.arizona', ['welt', 'fundort']))->assertOk();
 });

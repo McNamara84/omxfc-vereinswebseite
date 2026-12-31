@@ -1,7 +1,7 @@
 import L from 'leaflet';
 import { mapLongitude } from './maddraxiversum-coordinates';
 import { depthProfile } from './maddraxiversum-depth';
-import { mountCityPlan } from './maddraxiversum-city-plan';
+import { mountRegionPlans } from './maddraxiversum-region-plans';
 import orbargol from '../images/maddraxiversum/places/orbargol.svg';
 import rymaris from '../images/maddraxiversum/places/rymaris.svg';
 import mombassa from '../images/maddraxiversum/places/mombassa.svg';
@@ -79,10 +79,11 @@ export function mountMapPlaces(root, map, cityToggle, signal, fog = true, atlas)
     zoomButton.after(detailButton);
     detailButton.addEventListener('click', () => atlas.jump(selected.detailTarget), { signal });
     signal.addEventListener('abort', () => detailButton.remove(), { once: true });
-    const cityPlans = new Map([...root.parentElement.querySelectorAll('[data-city-plan]')].map(dialog => [
-        dialog.dataset.atlas || 'waashton', mountCityPlan(dialog, labelsToggle, find('[data-maddraxiversum-fog]'), signal),
-    ]));
-    const cityPlan = () => cityPlans.get(selected?.planAtlas ?? 'waashton');
+    const planError = find('[data-place-plan-error]');
+    const regionPlans = mountRegionPlans(root, labelsToggle, find('[data-maddraxiversum-fog]'), signal);
+    const atlasOf = place => place.planAtlas ?? 'waashton';
+    const hasCityPlan = place => Boolean(place.cityPlan) && regionPlans.has(atlasOf(place));
+    const cityPlanDialog = () => selected && regionPlans.dialog(atlasOf(selected));
     const plans = new Map([...root.parentElement.querySelectorAll('[data-place-plan]')]
         .map(dialog => [dialog.dataset.placePlan, dialog]));
     const filters = Object.fromEntries([...controls.querySelectorAll('[data-place-filter]')]
@@ -92,6 +93,8 @@ export function mountMapPlaces(root, map, cityToggle, signal, fog = true, atlas)
     const markers = new Map();
     const mobile = window.matchMedia('(max-width: 860px)');
     let selected;
+    // Steht für den Klick auf „Zum vergrößerten Ortsplan“, solange der Plan noch unterwegs ist.
+    let planRequest;
     let renderedBounds;
 
     function adjustFolds() {
@@ -153,7 +156,13 @@ export function mountMapPlaces(root, map, cityToggle, signal, fog = true, atlas)
             zueri: 'Züri erkunden', temple: 'Zur Tempelruine',
             millan: 'Millan erkunden', montsaa: 'Umland von Millan',
         }[target] ?? '';
-        const showPlan = (selected.cityPlan && cityPlan()) || (map.getZoom() === 12 && plans.has(selected.name));
+        zoomButton.removeAttribute('aria-busy');
+        if (planRequest) {
+            zoomButton.setAttribute('aria-busy', 'true');
+            zoomButton.textContent = 'Plan wird geladen …';
+            return;
+        }
+        const showPlan = hasCityPlan(selected) || (map.getZoom() === 12 && plans.has(selected.name));
         if (showPlan) {
             zoomButton.hidden = false;
             zoomButton.setAttribute('aria-haspopup', 'dialog');
@@ -170,6 +179,26 @@ export function mountMapPlaces(root, map, cityToggle, signal, fog = true, atlas)
         if (zoomButton.hidden) return;
         const title = targets.length === 1 ? targets[0].name : selected.name + ' und Umgebung';
         zoomButton.textContent = title + ' · Z12';
+    }
+
+    async function openCityPlan() {
+        if (planRequest) return;
+        const place = selected;
+        const request = planRequest = {};
+        planError.textContent = '';
+        updateZoomButton();
+        let failed = false;
+        try {
+            await regionPlans.load(atlasOf(place));
+        } catch {
+            failed = true;
+        }
+        // Inzwischen kann ein anderer Ort offen oder die Karte verlassen sein.
+        if (planRequest !== request || signal.aborted) return;
+        planRequest = undefined;
+        updateZoomButton();
+        if (failed) planError.textContent = 'Der Plan konnte nicht geladen werden.';
+        else regionPlans.open(atlasOf(place), place, fog);
     }
 
     function openPlan(dialog) {
@@ -229,8 +258,11 @@ export function mountMapPlaces(root, map, cityToggle, signal, fog = true, atlas)
 
     function close(restoreFocus = false) {
         if (!selected) return;
-        const dialog = cityPlan()?.dialog;
+        const dialog = cityPlanDialog();
         if (dialog?.open) dialog.close();
+        planRequest = undefined;
+        zoomButton.removeAttribute('aria-busy');
+        planError.textContent = '';
         const plan = plans.get(selected.name);
         if (plan?.open) plan.close();
         const button = markers.get(selected)?.button;
@@ -258,6 +290,8 @@ export function mountMapPlaces(root, map, cityToggle, signal, fog = true, atlas)
         showYear('2556');
         updateZoomButton();
         updateProfile();
+        // Ein Fehler beim Vorladen fällt erst auf, wenn jemand den Plan sehen will.
+        if (hasCityPlan(place)) regionPlans.load(atlasOf(place)).catch(() => {});
         card.hidden = false;
         panel.scrollTop = card.offsetTop + card.offsetHeight > panel.clientHeight ? card.offsetTop : 0;
         find('#place-title').focus({ preventScroll: true });
@@ -275,7 +309,7 @@ export function mountMapPlaces(root, map, cityToggle, signal, fog = true, atlas)
         renderedBounds = map.getBounds().pad(0.5);
         if (selected && (!visible(selected) || zoom < selected.minZoom || zoom > 12)) {
             // Der Ortsmarker wird gleich entfernt und kann den Fokus nicht behalten.
-            const hadFocus = card.contains(document.activeElement) || cityPlan()?.dialog.contains(document.activeElement);
+            const hadFocus = card.contains(document.activeElement) || cityPlanDialog()?.contains(document.activeElement);
             close();
             if (hadFocus) root.focus({ preventScroll: true });
         }
@@ -373,11 +407,11 @@ export function mountMapPlaces(root, map, cityToggle, signal, fog = true, atlas)
     }
     find('[data-place-close]').addEventListener('click', () => close(true), { signal });
     root.parentElement.addEventListener('keydown', event => {
-        if (event.key === 'Escape' && selected && !cityPlan()?.dialog.open && !plans.get(selected.name)?.open) close(true);
+        if (event.key === 'Escape' && selected && !cityPlanDialog()?.open && !plans.get(selected.name)?.open) close(true);
     }, { signal });
     zoomButton.addEventListener('click', () => {
-        if (selected.cityPlan && cityPlan()) {
-            cityPlan().open(selected, fog);
+        if (hasCityPlan(selected)) {
+            openCityPlan();
             return;
         }
         const zoom = 12;
@@ -437,7 +471,7 @@ export function mountMapPlaces(root, map, cityToggle, signal, fog = true, atlas)
         setFog(active) {
             fog = active;
             render();
-            for (const plan of cityPlans.values()) plan.setFog(active);
+            regionPlans.setFog(active);
             if (selected?.fogText) showYear('2556');
         },
         searchable: () => [...byName.values()].filter(available).map(place => (
