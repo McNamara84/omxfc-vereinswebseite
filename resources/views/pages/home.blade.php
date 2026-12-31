@@ -18,7 +18,7 @@
     </section>
 
     <x-einschlag.benefits />
-    <x-einschlag.rewards />
+    <x-einschlag.rewards :timeline="$timeline" />
 
     <section id="fanprojekte" class="mx-projects mx-paper">
         <div class="mx-frame">

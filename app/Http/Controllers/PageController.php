@@ -6,7 +6,9 @@ use App\Models\Team;
 use App\Services\HomeStatisticsService;
 use App\Services\PublicCalendar;
 use App\Services\PublicSitemap;
+use App\Services\Timeline\TimelineEditions;
 use App\Support\Navigation\NavigationContext;
+use Illuminate\Contracts\View\View;
 use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Storage;
 
@@ -17,9 +19,10 @@ class PageController extends Controller
         return response($sitemap->xml(), 200, ['Content-Type' => 'application/xml; charset=UTF-8']);
     }
 
-    public function home(HomeStatisticsService $statistics, NavigationContext $navigation)
+    public function home(HomeStatisticsService $statistics, NavigationContext $navigation, TimelineEditions $editions): View
     {
         $homeContent = config('content.home');
+        $timeline = $editions->publicPreview();
 
         $statValues = $statistics->statistics();
         $polls = $navigation->polls();
@@ -84,6 +87,7 @@ class PageController extends Controller
 
         return view('pages.home', compact(
             'homeContent',
+            'timeline',
             'pollLabel',
             'projectContacts',
             'statValues',

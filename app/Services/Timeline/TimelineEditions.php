@@ -4,18 +4,56 @@ namespace App\Services\Timeline;
 
 use App\Models\User;
 use App\Services\Maddraxikon\MaddraxikonApiClient;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\File;
 use Illuminate\Validation\ValidationException;
 use RuntimeException;
 use stdClass;
 
+/** @phpstan-type Preview array{teasers: list<array<string, mixed>>, throughYear: ?int} */
 final class TimelineEditions
 {
-    /** @return array{pages:array,events:array} */
-    public function snapshot(string $status = 'published'): array
+    /** @return Preview */
+    public function publicPreview(): array
     {
-        $json = DB::table('timeline_editions')->where('status', $status)->value('snapshot');
+        /** @var object{id: int, version: int}|null $edition */
+        $edition = DB::table('timeline_editions')->where('status', 'published')->first(['id', 'version']);
+        if (! $edition) {
+            return ['teasers' => [], 'throughYear' => null];
+        }
+
+        // Only cache the public fields, so the homepage need not decode the entire edition.
+        /** @var Preview $preview */
+        $preview = Cache::remember("timeline.preview.{$edition->id}.{$edition->version}", now()->addHour(), function () use ($edition): array {
+            $snapshot = $this->snapshot('published', $edition->id);
+            $teasers = [];
+            foreach ($snapshot['events'] as $event) {
+                if ($event['preview']) {
+                    $teasers[] = array_intersect_key($event, array_flip(['title', 'label', 'year', 'sources', 'world']));
+                }
+            }
+
+            return ['teasers' => $teasers, 'throughYear' => $this->throughYear($snapshot['pages'])];
+        });
+
+        return $preview;
+    }
+
+    /** @param array<int,array{title:string,revision:int}> $pages */
+    public function throughYear(array $pages): ?int
+    {
+        $years = array_filter(array_column($pages, 'title'), ctype_digit(...));
+
+        return $years === [] ? null : (int) max($years);
+    }
+
+    /** @return array{pages: array<int, array{title: string, revision: int}>, events: array<string, array<string, mixed>>} */
+    public function snapshot(string $status = 'published', ?int $id = null): array
+    {
+        $json = DB::table('timeline_editions')->where('status', $status)
+            ->when($id !== null, fn ($query) => $query->where('id', $id))
+            ->value('snapshot');
 
         return $json === null ? ['pages' => [], 'events' => []] : json_decode($json, true, flags: JSON_THROW_ON_ERROR);
     }
