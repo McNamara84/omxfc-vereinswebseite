@@ -294,6 +294,22 @@ test('create download with file upload', function (): void {
     Storage::disk('private')->assertExists($download->file_path);
 });
 
+test('create download accepts files up to the size limit of the form', function (int $kilobytes): void {
+    Storage::fake('private');
+    $this->actingAdmin();
+    $file = UploadedFile::fake()->create('anleitung.pdf', $kilobytes, 'application/pdf');
+    Livewire::test(BelohnungenAdmin::class)->set('downloadTitle', 'Große Anleitung')->set('downloadCategory', 'Klemmbaustein-Anleitungen')->set('downloadFile', $file)->assertHasNoErrors()->call('saveDownload')->assertHasNoErrors();
+    Storage::disk('private')->assertExists(Download::where('title', 'Große Anleitung')->sole()->file_path);
+})->with(['Bauanleitung mit 19 MB' => 19289, 'Obergrenze von 50 MB' => 51200]);
+
+test('create download rejects files above the size limit of the form', function (): void {
+    Storage::fake('private');
+    $this->actingAdmin();
+    $file = UploadedFile::fake()->create('anleitung.pdf', 51201, 'application/pdf');
+    Livewire::test(BelohnungenAdmin::class)->set('downloadTitle', 'Zu große Anleitung')->set('downloadCategory', 'Klemmbaustein-Anleitungen')->set('downloadFile', $file)->assertHasNoErrors()->call('saveDownload')->assertHasErrors(['downloadFile' => 'max']);
+    $this->assertDatabaseMissing('downloads', ['title' => 'Zu große Anleitung']);
+});
+
 test('create download fails without file', function (): void {
     $this->actingAdmin();
     Livewire::test(BelohnungenAdmin::class)->set('downloadTitle', 'Ohne Datei')->set('downloadCategory', 'Test')->call('saveDownload')->assertHasErrors('downloadFile');
