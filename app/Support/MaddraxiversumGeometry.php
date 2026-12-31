@@ -18,10 +18,7 @@ final class MaddraxiversumGeometry
     /** @var array<string, string> */
     private array $hashes = [];
 
-    /** @var array<string, array<string, list<array{float, float}>>> */
-    private array $polygons = [];
-
-    /** @var array<string, array<int, array<string, list<array{float, float, float, float}>>>> */
+    /** @var array<string, array<int, array<string, list<float>>>> */
     private array $bands = [];
 
     /** @var array<string, bool> */
@@ -40,14 +37,19 @@ final class MaddraxiversumGeometry
     /** @return array<string, list<array{float, float}>> */
     public function polygons(string $region): array
     {
-        return $this->polygons[$region] ??= json_decode($this->source($region), true, flags: JSON_THROW_ON_ERROR);
+        // Die Rastermaske behält ihre Polygone selbst. Für Routen genügen nach
+        // dem Aufbau der beiden Kantenindizes die ursprünglichen JSON-Daten.
+        return json_decode($this->source($region), true, flags: JSON_THROW_ON_ERROR);
     }
 
     /**
      * Ein horizontaler Strahl trifft nur Kanten im selben Breitenstreifen.
      * Beide Endstreifen einschließen, auch bei ganzzahligen Breiten.
      *
-     * @return array<int, array<string, list<array{float, float, float, float}>>>
+     * Je Ring stehen x1, y1, x2, y2 fortlaufend in einer Liste. Das spart bei
+     * vollständig freigeschalteten Karten ein PHP-Array pro Kante und Projektion.
+     *
+     * @return array<int, array<string, list<float>>>
      */
     public function bands(string $region, bool $projected): array
     {
@@ -66,10 +68,10 @@ final class MaddraxiversumGeometry
                 if ($projected) {
                     $y2 = self::mercator($y2);
                 }
-                $edge = [$x1, $y1, $x2, $y2];
                 $last = (int) floor(max($y1, $y2));
                 for ($band = (int) floor(min($y1, $y2)); $band <= $last; $band++) {
-                    $bands[$band][$name][] = $edge;
+                    $bands[$band][$name] ??= [];
+                    array_push($bands[$band][$name], $x1, $y1, $x2, $y2);
                 }
                 $x1 = $x2;
                 $y1 = $y2;
@@ -84,7 +86,7 @@ final class MaddraxiversumGeometry
         return rad2deg(asinh(tan(deg2rad($y))));
     }
 
-    /** @param list<array{float, float, float, float}> $edges */
+    /** @param list<float> $edges */
     public function contains(string $ring, array $edges, float $lat, float $lon, bool $projected): bool
     {
         $key = pack('ddC', $lat, $lon, (int) $projected).$ring;
@@ -97,8 +99,14 @@ final class MaddraxiversumGeometry
         }
 
         $inside = false;
-        foreach ($edges as [$x1, $y1, $x2, $y2]) {
-            if (($y1 > $lat) !== ($y2 > $lat) && $lon < $x1 + ($x2 - $x1) * ($lat - $y1) / ($y2 - $y1)) {
+        for ($i = 0, $end = count($edges); $i < $end; $i += 4) {
+            $y1 = $edges[$i + 1];
+            $y2 = $edges[$i + 3];
+            if (($y1 > $lat) === ($y2 > $lat)) {
+                continue;
+            }
+            $x1 = $edges[$i];
+            if ($lon < $x1 + ($edges[$i + 2] - $x1) * ($lat - $y1) / ($y2 - $y1)) {
                 $inside = ! $inside;
             }
         }
