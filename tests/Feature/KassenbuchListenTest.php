@@ -10,7 +10,6 @@ use App\Models\KassenbuchEditRequest;
 use App\Models\KassenbuchEntry;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Illuminate\Support\Str;
 use Livewire\Livewire;
 use Tests\Concerns\CreatesUserWithRole;
 use Tests\TestCase;
@@ -50,7 +49,7 @@ test('lists show 25 rows per page', function (): void {
 test('page links are written in german', function (): void {
     ($this->entries)(30);
     $html = Livewire::test(KassenbuchIndex::class)->html();
-    expect(Str::squish(strip_tags($html)))->toContain('Zeige 1 bis 25 von 30 Ergebnissen')
+    expect(preg_replace('/\s+/', ' ', strip_tags($html)))->toContain('Zeige 1 bis 25 von 30 Ergebnissen')
         ->and($html)->toContain('aria-label="Gehe zu Seite 2"')->toContain('aria-label="Weiter »"');
 });
 

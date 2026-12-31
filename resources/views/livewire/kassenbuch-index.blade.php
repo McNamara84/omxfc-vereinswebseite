@@ -149,7 +149,11 @@
                 <x-input id="mitglieder-suche" type="search" label="Mitglied suchen" placeholder="Name oder E-Mail-Adresse" icon="o-magnifying-glass"
                     wire:model.live.debounce.300ms="memberSearch" autocomplete="off" data-testid="kassenbuch-member-search" />
                 <p class="sr-only" role="status">{{ $this->members->total() }} {{ $this->members->total() === 1 ? 'Mitglied' : 'Mitglieder' }}</p>
-                <div class="mt-4 overflow-x-auto" role="region" aria-label="Mitgliedsbeiträge" tabindex="0">
+                <div class="mt-4" wire:loading.delay wire:target="memberSearch">
+                    <x-skeleton-table :columns="5" :rows="8" :hasAvatar="true" />
+                </div>
+                <div class="mt-4 overflow-x-auto" role="region" aria-label="Mitgliedsbeiträge" tabindex="0"
+                    wire:loading.delay.remove wire:target="memberSearch">
                     <table class="table mx-review-table">
                         <thead>
                             <tr>
@@ -260,7 +264,11 @@
                     @endif
                 </div>
                 <p class="sr-only" role="status">{{ $this->kassenbuchEntries->total() }} {{ $this->kassenbuchEntries->total() === 1 ? 'Buchung' : 'Buchungen' }}</p>
-                <div class="mt-4 overflow-x-auto" role="region" aria-label="Buchungen" tabindex="0">
+                <div class="mt-4" wire:loading.delay wire:target="entrySearch, onlyRequests">
+                    <x-skeleton-table :columns="6" :rows="10" />
+                </div>
+                <div class="mt-4 overflow-x-auto" role="region" aria-label="Buchungen" tabindex="0"
+                    wire:loading.delay.remove wire:target="entrySearch, onlyRequests">
                     <table class="table mx-review-table">
                         <thead>
                             <tr>
