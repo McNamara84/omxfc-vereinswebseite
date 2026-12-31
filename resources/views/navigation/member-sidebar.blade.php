@@ -130,8 +130,7 @@
         <div class="flex flex-wrap gap-x-3 gap-y-1">
             <a href="{{ route('impressum') }}" wire:navigate class="link link-hover inline-flex min-h-8 items-center">Impressum</a>
             <a href="{{ route('datenschutz') }}" wire:navigate class="link link-hover inline-flex min-h-8 items-center">Datenschutz</a>
-            <a href="{{ route('changelog') }}" wire:navigate class="link link-hover inline-flex min-h-8 items-center">Changelog</a>
         </div>
-        <p class="mt-2">OMXFC · Version {{ $appVersion }}</p>
+        <p class="mt-1">OMXFC · <a href="{{ route('changelog') }}" wire:navigate class="link inline-flex min-h-8 items-center" aria-label="Version {{ $appVersion }} – Changelog">Version {{ $appVersion }}</a></p>
     </div>
 </div>
