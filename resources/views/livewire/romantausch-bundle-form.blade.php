@@ -122,7 +122,7 @@
                             <ul class="grid gap-4 sm:grid-cols-2" aria-live="polite">
                                 @foreach($displayPhotos as $index => $photo)
                                     <li class="flex flex-col rounded-lg overflow-hidden border border-base-content/10 bg-base-200">
-                                        <img src="{{ Storage::disk('public')->url($photo['path']) }}" alt="Foto {{ $loop->iteration }} des Stapels" class="h-32 w-full object-cover">
+                                        <img src="{{ \App\Models\BookOffer::photoUrl($photo['path'], \App\Enums\ImageVariant::Medium) }}" alt="Foto {{ $loop->iteration }} des Stapels" class="h-32 w-full object-cover">
                                         <label for="remove-photo-{{ $index }}" class="flex items-center gap-2 px-3 py-2 text-sm text-base-content">
                                             <input type="checkbox" id="remove-photo-{{ $index }}" wire:model.live="remove_photos" value="{{ $photo['path'] }}" @checked($photo['marked_for_removal']) class="checkbox checkbox-primary checkbox-sm">
                                             <span>Foto entfernen</span>

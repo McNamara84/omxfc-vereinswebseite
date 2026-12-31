@@ -2024,6 +2024,7 @@ Datenbank enthält weiterhin nur den Pfad des Originals:
 | Profilfoto | `-large` (höchstens 1200 px), `-medium` (320 × 320), `-small` (128 × 128) |
 | AG-Logo | `-medium` (höchstens 800 × 480) |
 | Fanfiction-Bild | `-large` (1280 px breit), `-small` (640 px breit) |
+| Romantausch-Foto | `-large` (höchstens 1600 px), `-medium` (höchstens 800 px), `-small` (320 × 320) |
 
 Bilder über 40 Megapixel und Dateien, die sich nicht verkleinern lassen, lehnt
 das Formular mit einer Meldung ab. Von animierten GIFs zeigen die Fassungen das

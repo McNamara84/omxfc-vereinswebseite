@@ -20,7 +20,7 @@
                 <div class="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                     @foreach($this->offer->photos as $photo)
                         <div class="overflow-hidden rounded-xl border border-base-content/10 bg-base-100/78 p-2">
-                            <img src="{{ Storage::disk('public')->url($photo) }}" alt="Angebotsfoto" class="h-48 w-full rounded-xl object-cover">
+                            <img src="{{ \App\Models\BookOffer::photoUrl($photo, \App\Enums\ImageVariant::Medium) }}" alt="Angebotsfoto" class="h-48 w-full rounded-xl object-cover">
                         </div>
                     @endforeach
                 </div>

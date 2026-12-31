@@ -2,12 +2,14 @@
 
 namespace App\Services\Romantausch;
 
+use App\Enums\UploadImageType;
+use App\Exceptions\UploadImageException;
 use App\Models\BookOffer;
+use App\Services\Images\UploadImageVariants;
 use App\Support\Romantausch\WorkflowFailure;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
-use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
 
@@ -15,16 +17,20 @@ use Illuminate\Validation\ValidationException;
  * Service für die Verwaltung von Buch-Fotos in der Romantauschbörse.
  *
  * Verantwortlich für:
- * - Sicherer Upload von Fotos mit MIME-Type-Validierung
- * - Löschen von Fotos aus dem Storage
+ * - Sicherer Upload von Fotos mit MIME-Type-Validierung und verkleinerten Fassungen
+ * - Löschen von Fotos samt Fassungen aus dem Storage
  * - Aktualisieren von Foto-Collections (Behalten/Entfernen/Hinzufügen)
  */
 class BookPhotoService
 {
+    public function __construct(private readonly UploadImageVariants $variants) {}
+
     public function uploadForMutation(array $files, int $actorId): array
     {
         try {
             return $this->uploadPhotos($files, $actorId);
+        } catch (UploadImageException $error) {
+            throw new WorkflowFailure($error->getMessage(), 'photos', $error);
         } catch (\Throwable $error) {
             throw new WorkflowFailure('Foto-Upload fehlgeschlagen. Bitte versuche es erneut.', 'photos', $error);
         }
@@ -114,7 +120,8 @@ class BookPhotoService
      * @param  int|null  $userId  User-ID für Logging
      * @return array<string> Array mit Storage-Pfaden
      *
-     * @throws \RuntimeException Wenn der Upload fehlschlägt
+     * @throws UploadImageException Wenn sich ein Foto nicht verkleinern lässt
+     * @throws \RuntimeException Wenn der Upload aus anderen Gründen fehlschlägt
      */
     public function uploadPhotos(array $photos, ?int $userId = null): array
     {
@@ -142,6 +149,11 @@ class BookPhotoService
                     'file' => $e->getFile(),
                     'line' => $e->getLine(),
                 ]);
+
+                if ($e instanceof UploadImageException) {
+                    // Bei mehreren Fotos muss erkennbar sein, welches ausgetauscht gehört.
+                    throw new UploadImageException("„{$photo->getClientOriginalName()}“: {$e->getMessage()}", previous: $e);
+                }
 
                 throw new \RuntimeException('Foto-Upload fehlgeschlagen.', 0, $e);
             }
@@ -175,8 +187,9 @@ class BookPhotoService
         }
 
         // Zusätzliche Sicherheitsebene: Prüfe ob Datei echtes Bild ist
+        // Stilles Überspringen würde beim Bearbeiten ein zum Ersetzen markiertes Foto kosten.
         if (! $this->isValidImage($photo, $userId)) {
-            return null;
+            throw new UploadImageException('Das Bild konnte nicht verarbeitet werden. Bitte wähle eine andere Datei.');
         }
 
         $filename = $this->generateFilename($photo, $index, $extension);
@@ -184,6 +197,14 @@ class BookPhotoService
         $path = $photo->storeAs(self::STORAGE_PATH, $filename, 'public');
         if (! is_string($path) || $path === '') {
             throw new \RuntimeException('Foto konnte nicht gespeichert werden.');
+        }
+
+        try {
+            $this->variants->create('public', $path, UploadImageType::BookOffer);
+        } catch (\Throwable $error) {
+            $this->deletePhoto($path);
+
+            throw $error;
         }
 
         return $path;
@@ -248,14 +269,14 @@ class BookPhotoService
     }
 
     /**
-     * Löscht ein einzelnes Foto aus dem Storage.
+     * Löscht ein einzelnes Foto samt seinen Fassungen aus dem Storage.
      *
      * @param  string  $path  Storage-Pfad des Fotos
      */
     public function deletePhoto(string $path): void
     {
         try {
-            Storage::disk('public')->delete($path);
+            $this->variants->delete('public', $path, UploadImageType::BookOffer);
         } catch (\Throwable $e) {
             Log::warning('Foto-Cleanup fehlgeschlagen', [
                 'path' => $path,
