@@ -1,7 +1,7 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from './test-support.js';
 import { readFileSync } from 'node:fs';
-import { expectDetailTiles, fixture, login, preparePage, ready, visitFogMap } from './utils/feature-lifecycle.js';
+import { expectDetailTiles, fixture, login, mapPlaces, preparePage, purchased, ready, visitFogMap } from './utils/feature-lifecycle.js';
 import { captureViewport } from './utils/ux-screenshots.js';
 
 const heavy = /\/(?:leaflet|chart-|charts-|karte-|maddraxiversum-|char-editor-|rpg-checks-|rpg-progression-|rpg-combats-)/;
@@ -173,7 +173,7 @@ countryTest('a member unlocks the map, Sveedi in the fog and Suizza in the catal
     const expectPlaces = async (...countries) => {
         const regions = ['ittalya', 'sea', ...countries];
         const expected = catalog.filter(place => regions.includes(place.region)).map(place => place.name);
-        const actual = await map.evaluate(element => JSON.parse(element.dataset.places).map(place => place.name));
+        const actual = (await mapPlaces(page)).map(place => place.name);
         expect(actual.sort()).toEqual(expected.sort());
     };
     await ready(page, '[data-maddraxiversum-map]');
@@ -194,8 +194,7 @@ countryTest('a member unlocks the map, Sveedi in the fog and Suizza in the catal
     const purchase = page.waitForResponse('**/laender/sveedi/freischalten');
     await dialog.getByRole('button', { name: 'Für 25 Baxx freischalten' }).click();
     expect((await purchase).status()).toBe(201);
-    await expect(map).toHaveAttribute('data-places', /Kalskroona/, { timeout: 30_000 });
-    await ready(page, '[data-maddraxiversum-map]');
+    await purchased(page, 'sveedi');
     await expect(offer).toHaveCount(0);
     await expectPlaces('sveedi');
     await page.setViewportSize({ width: 390, height: 840 });

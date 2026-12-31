@@ -13,7 +13,7 @@ const mocks = vi.hoisted(() => {
     const setLabelFog = vi.fn();
     const mountMapLabels = vi.fn(() => ({ setFog: setLabelFog, catalog: vi.fn() }));
     const places = { replaces: name => ['Rooma', 'Züri'].includes(name), setFog: vi.fn() };
-    return { map, marker, cluster, gliders, mountMapLabels, setLabelFog, places, MarkerClusterGroup: vi.fn(function MarkerClusterGroup() { return cluster; }), leaflet: {
+    return { map, marker, cluster, gliders, mountMapLabels, setLabelFog, places, mountMapPlaces: vi.fn(() => places), mountMapSearch: vi.fn(() => ({ setFog: vi.fn() })), MarkerClusterGroup: vi.fn(function MarkerClusterGroup() { return cluster; }), leaflet: {
         map: vi.fn(() => map), control: { scale: vi.fn(() => scale) },
         tileLayer: vi.fn(url => ({
             createTile: ({ z, x, y }) => url.replace('{z}', z).replace('{x}', x).replace('{y}', y),
@@ -29,7 +29,8 @@ const mocks = vi.hoisted(() => {
 vi.mock('leaflet', () => ({ default: mocks.leaflet }));
 vi.mock('leaflet.markercluster', () => ({ MarkerClusterGroup: mocks.MarkerClusterGroup }));
 vi.mock('../../resources/js/maddraxiversum-labels', () => ({ mountMapLabels: mocks.mountMapLabels }));
-vi.mock('../../resources/js/maddraxiversum-places', () => ({ mountMapPlaces: () => mocks.places }));
+vi.mock('../../resources/js/maddraxiversum-places', () => ({ mountMapPlaces: mocks.mountMapPlaces }));
+vi.mock('../../resources/js/maddraxiversum-search', () => ({ mountMapSearch: mocks.mountMapSearch }));
 vi.mock('../../resources/js/http/client', () => ({ default: { get: mocks.get, post: mocks.post } }));
 import { calculateBearing, mountMaddraxiversum } from '../../resources/js/maddraxiversum';
 let cleanup, wikiCities;
@@ -298,7 +299,8 @@ describe('Maddraxiversum lifecycle', () => {
         expect(mocks.get.mock.calls.filter(([url]) => url === '/maddraxikon-staedte')).toHaveLength(1);
     });
     it('replaces curated places before clustering and keeps the remaining wiki markers', async () => {
-        document.getElementById('map').dataset.places = '[]';
+        document.getElementById('map').dataset.placesUrl = '/orte';
+        mocks.get.mockImplementationOnce(() => Promise.resolve({ data: [] }));
         const toggle = mountAdmin();
         wikiCities.click();
         await tick();
@@ -458,5 +460,113 @@ describe('Maddraxiversum lifecycle', () => {
         mount(); wikiCities.click(); await tick();
         expect(wikiCities.checked).toBe(false);
         expect(console.error).toHaveBeenCalledTimes(2);
+    });
+});
+
+describe('places on demand', () => {
+    const url = '/maddraxiversum/orte?review=token';
+    const catalog = [{ name: 'Rooma' }];
+    const placeRequests = () => mocks.get.mock.calls.filter(([path]) => path === url).length;
+    let root, status, answers, defaultResponse;
+
+    beforeEach(() => {
+        root = document.getElementById('map');
+        root.dataset.placesUrl = url;
+        status = document.createElement('p');
+        status.dataset.placesStatus = '';
+        document.body.append(status);
+        answers = [];
+        defaultResponse = mocks.get.getMockImplementation();
+        mocks.get.mockImplementation(path => path !== url ? defaultResponse(path)
+            : new Promise((resolve, reject) => answers.push({ resolve, reject })));
+    });
+
+    it('mounts places and search after the catalog arrived', async () => {
+        mount();
+        expect(mocks.get.mock.calls[0]).toEqual([url, { signal: expect.any(AbortSignal) }]);
+        expect(mocks.get.mock.invocationCallOrder[0]).toBeLessThan(mocks.leaflet.map.mock.invocationCallOrder[0]);
+        await tick();
+        expect(mocks.mountMapPlaces).not.toHaveBeenCalled();
+        expect(mocks.mountMapSearch).not.toHaveBeenCalled();
+        expect(root.hasAttribute('data-places-ready')).toBe(false);
+        answers[0].resolve({ data: catalog });
+        await tick();
+        expect(mocks.mountMapPlaces).toHaveBeenCalledWith(root, catalog, mocks.map, null, expect.any(AbortSignal), true, null);
+        expect(mocks.mountMapSearch).toHaveBeenCalledWith(root, mocks.map, expect.objectContaining({ places: mocks.places, fog: true }));
+        expect(root.hasAttribute('data-places-ready')).toBe(true);
+        cleanup();
+        expect(root.hasAttribute('data-places-ready')).toBe(false);
+    });
+
+    it('respects fog changes while places load', async () => {
+        const toggle = mountAdmin();
+        toggle.click();
+        answers[0].resolve({ data: catalog });
+        await tick();
+        expect(mocks.mountMapPlaces.mock.calls[0][5]).toBe(false);
+        expect(mocks.mountMapSearch).toHaveBeenCalledWith(root, mocks.map, expect.objectContaining({ fog: false }));
+    });
+
+    it('lets wiki cities wait for places', async () => {
+        mount();
+        wikiCities.click();
+        await tick();
+        expect(mocks.MarkerClusterGroup).not.toHaveBeenCalled();
+        answers[0].resolve({ data: catalog });
+        await tick();
+        // Rooma und Züri stehen schon als Orte auf der Karte.
+        expect(mocks.cluster.addLayer).toHaveBeenCalledTimes(2);
+        expect(mocks.map.addLayer).toHaveBeenCalledWith(mocks.cluster);
+    });
+
+    it('lets failed places be retried', async () => {
+        mount();
+        wikiCities.click();
+        answers[0].reject(new Error('HTTP 500'));
+        await tick();
+        expect(status.textContent).toBe('Die Orte konnten nicht geladen werden. Erneut versuchen');
+        expect(mocks.mountMapPlaces).not.toHaveBeenCalled();
+        expect(mocks.cluster.addLayer).toHaveBeenCalledTimes(4);
+        mocks.cluster.addLayer.mockClear();
+        status.querySelector('button').click();
+        expect(status.textContent).toBe('');
+        expect(placeRequests()).toBe(2);
+        answers[1].resolve({ data: catalog });
+        await tick();
+        expect(mocks.mountMapPlaces).toHaveBeenCalledOnce();
+        expect(root.hasAttribute('data-places-ready')).toBe(true);
+        expect(mocks.cluster.addLayer).toHaveBeenCalledTimes(2);
+    });
+
+    it('reports a login page instead of places as a failure', async () => {
+        mount();
+        answers[0].resolve({ data: '<!DOCTYPE html>' });
+        await tick();
+        expect(status.textContent).toContain('Die Orte konnten nicht geladen werden.');
+        expect(mocks.mountMapPlaces).not.toHaveBeenCalled();
+    });
+
+    it('offers the search purchase without waiting for places', () => {
+        root.dataset.searchOffer = '{}';
+        mount();
+        expect(mocks.mountMapSearch).toHaveBeenCalledOnce();
+    });
+
+    it('mounts the search offer only once', async () => {
+        root.dataset.searchOffer = '{}';
+        mount();
+        answers[0].resolve({ data: catalog });
+        await tick();
+        expect(mocks.mountMapPlaces).toHaveBeenCalledOnce();
+        expect(mocks.mountMapSearch).toHaveBeenCalledOnce();
+    });
+
+    it('ignores places that arrive after the page was left', async () => {
+        mount();
+        cleanup();
+        answers[0].resolve({ data: catalog });
+        await tick();
+        expect(mocks.mountMapPlaces).not.toHaveBeenCalled();
+        expect(status.textContent).toBe('');
     });
 });

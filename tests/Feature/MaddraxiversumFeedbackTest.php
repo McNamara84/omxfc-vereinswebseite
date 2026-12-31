@@ -111,6 +111,7 @@ test('a map feedback link grants its recipients only the reported layer without 
         ->assertSee('data-feedback-position')->assertDontSee('data-map-feedback')->assertDontSee('data-world-tile-url')
         ->assertDontSee('data-country-offers')->assertDontSee('data-country-dialog')->assertDontSee('Züri')
         ->assertSee(route('maddraxiversum.labels', 'ittalya').$query, false);
+    $this->get('/maddraxiversum/orte'.$query)->assertOk()->assertDontSee('Züri');
     $this->get('/maddraxiversum/karte/ittalya/0/0/0'.$query)->assertOk();
     $this->getJson(route('maddraxiversum.labels', 'ittalya').$query)->assertOk();
     $this->getJson(route('maddraxiversum.journeys', 'ittalya').$query)->assertOk();
@@ -139,6 +140,7 @@ test('a report preserves the countries unlocked by the sender on every layer ind
     $query = '?'.parse_url($url, PHP_URL_QUERY).'&countries[]=suizza';
     $service->refundPurchase(RewardPurchase::where('user_id', $sender->id)->sole(), $admin);
     $this->get('/maddraxiversum')->assertDontSee('Upsalaa');
+    $this->get('/maddraxiversum/orte')->assertOk()->assertDontSee('Upsalaa');
     $this->mock(MaddraxikonApiClient::class)->shouldReceive('mapCities')->once()->andReturn([
         'Dreizehn Inseln' => ['printouts' => ['Koordinaten' => [['lat' => 56.05513, 'lon' => 15.58062]]]],
         'Züri' => ['printouts' => ['Koordinaten' => [['lat' => 47.37174, 'lon' => 8.54226]]]],
@@ -146,8 +148,9 @@ test('a report preserves the countries unlocked by the sender on every layer ind
 
     foreach ([$board, $admin] as $recipient) {
         $page = $this->actingAs($recipient)->get('/maddraxiversum'.$query)->assertOk()
-            ->assertViewHas('review', $position)->assertSee('Upsalaa')->assertDontSee('Züri')->assertDontSee('Beelinn')
+            ->assertViewHas('review', $position)->assertDontSee('Züri')->assertDontSee('Beelinn')
             ->assertDontSee('data-country-offers')->assertDontSee('data-world-tile-url')->assertDontSee('data-map-feedback');
+        $this->get('/maddraxiversum/orte'.$query)->assertOk()->assertSee('Upsalaa')->assertDontSee(['Züri', 'Beelinn']);
         $tile = $this->get('/maddraxiversum/karte/ittalya/12/2224/1277'.$query)->assertOk();
         $labels = $this->getJson(route('maddraxiversum.labels', 'ittalya').$query)->assertOk();
         $journeys = $this->getJson(route('maddraxiversum.journeys', 'ittalya').$query)->assertOk();
@@ -178,7 +181,8 @@ test('legacy feedback links show the starter map and invalid country lists are r
             'map_feedback' => ['lat' => 45, 'lng' => 10, 'zoom' => 6, 'fog' => true],
         ], JSON_THROW_ON_ERROR)),
     ]);
-    $this->get($url([]))->assertOk()->assertSee('Rooma')->assertDontSee('Züri');
+    $this->get($url([]))->assertOk()->assertDontSee('Züri');
+    $this->get('/maddraxiversum/orte?'.parse_url($url([]), PHP_URL_QUERY))->assertOk()->assertSee('Rooma')->assertDontSee('Züri');
     $this->get($url(['map_feedback' => null]))->assertForbidden();
     $this->get($url(['map_feedback' => ['lat' => 45, 'lng' => 10, 'zoom' => 6, 'fog' => 0]]))->assertForbidden();
     foreach ([null, 'suizza', ['world'], [['suizza']], ['suizza' => true]] as $countries) {

@@ -58,6 +58,7 @@ test('index shows map when user has unlocked reward', function (): void {
     $response->assertOk();
     $response->assertViewIs('maddraxiversum.index');
     $response->assertViewHas('showMap', true);
+    $this->get('/maddraxiversum/orte')->assertOk()->assertSee('Grotta Gigante');
     $response->assertSee('data-tile-url="'.url('maddraxiversum/karte/ittalya/{z}/{x}/{y}').'"', false)
         ->assertSee('data-max-zoom="12"', false)
         ->assertSee('data-world-zoom="6"', false)
@@ -73,7 +74,6 @@ test('index shows map when user has unlocked reward', function (): void {
         ->assertSee('data-place-filter="hydrit"', false)
         ->assertSee('data-place-filter="abandoned"', false)
         ->assertSee('data-place-filter="station"', false)
-        ->assertSee('Grotta Gigante')
         ->assertDontSee('Ortsregister')
         ->assertDontSee('Relief 2556')
         ->assertSee('data-maddraxiversum-journeys checked', false)
@@ -122,7 +122,8 @@ test('only club admins with map access can enable or request legacy wiki markers
     }
 
     $owner = $this->unlockedMapMember(withTwoFactor: true);
-    $this->actingAs($owner)->get('/maddraxiversum')->assertSee('Züri')->assertDontSee('Wiki-Städte');
+    $this->actingAs($owner)->get('/maddraxiversum')->assertOk()->assertDontSee('Wiki-Städte');
+    $this->get('/maddraxiversum/orte')->assertOk()->assertSee('Züri');
     $this->getJson('/maddraxikon-staedte')->assertForbidden();
     $group = Team::factory()->create(['personal_team' => false, 'name' => 'AG Karte']);
     $group->users()->attach($owner, ['role' => 'Admin']);

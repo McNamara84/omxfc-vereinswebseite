@@ -23,6 +23,7 @@ test('Maryland keeps the bay and island free but protects the island sheet and t
     $this->actingAs($member);
     $map = $this->get('/maddraxiversum')->assertOk()->assertSee('Insel der Höllenhunde')
         ->assertDontSee('Bootsgrotte')->assertDontSee('Morrowhill Manor');
+    $this->get('/maddraxiversum/orte')->assertOk()->assertDontSee(['Bootsgrotte', 'Morrowhill Manor']);
     expect($map->viewData('regionPlans'))->toBe([]);
     $this->assertRegionPlanLocked($map, 'maryland');
     $preview = collect($map->viewData('placePreviews'))->sole();
@@ -48,6 +49,7 @@ test('Maryland keeps the bay and island free but protects the island sheet and t
     expect(app(RewardService::class)->getAvailableBaxx($member))->toBe(0)
         ->and($pixel($harbor, 74, 52))->toBeGreaterThan(0);
     $map = $this->get('/maddraxiversum')->assertOk()->assertDontSee('data-place-previews')->assertDontSee('Foggy Bottom');
+    $this->get('/maddraxiversum/orte')->assertOk()->assertDontSee('Foggy Bottom');
     expect($map->viewData('regionPlans'))->toBe(['maryland']);
     $this->get('/maddraxiversum/plan/maryland')->assertOk()->assertSee('Bootsgrotte')->assertSee('Morrowhill Manor')
         ->assertDontSee('Foggy Bottom');
@@ -109,6 +111,7 @@ test('Maryland and Waashton plans respect independent purchases and review snaps
     $link = app(MapFeedbackLink::class);
     $without = $link->url($position, ['district-of-columbia']);
     $page = $this->get($without)->assertOk()->assertDontSee('Bootsgrotte');
+    $this->get('/maddraxiversum/orte?'.parse_url($without, PHP_URL_QUERY))->assertOk()->assertDontSee('Bootsgrotte');
     expect($page->viewData('regionPlans'))->toBe(['waashton']);
     $this->get('/maddraxiversum/plan/maryland?'.parse_url($without, PHP_URL_QUERY))->assertForbidden();
     $this->get($plan.'?'.parse_url($without, PHP_URL_QUERY))->assertForbidden();

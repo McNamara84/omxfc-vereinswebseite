@@ -24,6 +24,7 @@ test('Oklahoma costs 30 Baxx separately from Meeraka and the adjacent states', f
     $plan = route('maddraxiversum.oklahoma', ['ittalya', 'stadtplan']);
     $world = route('maddraxiversum.oklahoma', ['welt', 'stadtplan']);
     $locked = $this->get('/maddraxiversum')->assertOk()->assertDontSee('Orginali Street')->assertDontSee('Tal der Nebel');
+    $this->get('/maddraxiversum/orte')->assertOk()->assertDontSee(['Orginali Street', 'Tal der Nebel']);
     $this->assertRegionPlanLocked($locked, 'oklahoma');
     expect(collect($locked->viewData('offers'))->sole('country', 'oklahoma'))
         ->toMatchArray(['title' => 'Oklahoma', 'cost' => 30]);

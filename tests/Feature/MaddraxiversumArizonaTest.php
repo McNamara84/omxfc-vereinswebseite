@@ -23,6 +23,7 @@ test('Arizona costs 20 Baxx and grants one Dam without the neighbouring states o
     $purchase = route('maddraxiversum.purchase', 'arizona');
     $plan = route('maddraxiversum.arizona', ['ittalya', 'innenplan']);
     $map = $this->get('/maddraxiversum')->assertOk()->assertDontSee('Jourlain')->assertDontSee('Blubba-Lounge');
+    $this->get('/maddraxiversum/orte')->assertOk()->assertDontSee(['Jourlain', 'Blubba-Lounge']);
     $this->assertRegionPlanLocked($map, 'arizona');
     expect(collect($map->viewData('offers'))->sole('country', 'arizona'))
         ->toMatchArray(['title' => 'Arizona', 'cost' => 20]);

@@ -88,11 +88,6 @@ class MaddraxiversumController extends Controller
         $fog = $context['fog'];
         $places = $fog ? new MaddraxiversumPlaces($fog) : null;
         $offers = $context['access']?->offers() ?? [];
-        $catalog = $places?->catalog($context['canRevealWorld']) ?? [];
-        if (! $context['search']) {
-            // Heutige Namen gehören zur freigeschalteten Ortssuche.
-            $catalog = array_map(static fn (array $place): array => array_diff_key($place, ['searchNames' => true]), $catalog);
-        }
 
         return response()->view('maddraxiversum.index', [
             'showMap' => $fog !== null,
@@ -112,7 +107,7 @@ class MaddraxiversumController extends Controller
             'review' => $review,
             'reviewQuery' => $this->reviewQuery($request, $review),
             'canSearch' => $context['search'],
-            'places' => $catalog,
+            'places' => $this->placeCatalog($context),
             'placePreviews' => $places?->previews(array_column($offers, 'country')) ?? [],
             'regionPlans' => $this->regionPlans($fog, $context['canRevealWorld']),
             'offers' => $offers,
@@ -129,6 +124,37 @@ class MaddraxiversumController extends Controller
     }
 
     /** Ortsatlas einer Region als fertiges HTML, das der Browser beim Öffnen in die Karte einsetzt. */
+    /** Die Orte dürfen im Browser liegen bleiben, werden aber bei jedem Aufruf neu bestätigt. */
+    public function places(Request $request): JsonResponse
+    {
+        $context = $this->mapContext($request);
+        abort_if($context['fog'] === null, 403);
+
+        $response = response()->json($this->placeCatalog($context), 200, ['Cache-Control' => 'private, no-cache'],
+            JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+        $response->setEtag(hash('xxh128', (string) $response->getContent()));
+        $response->isNotModified($request);
+
+        return $response;
+    }
+
+    /**
+     * @param  array{fog: ?MaddraxiversumFog, canRevealWorld: bool, search: bool, ...}  $context
+     * @return list<array<string, mixed>>
+     */
+    private function placeCatalog(array $context): array
+    {
+        if ($context['fog'] === null) {
+            return [];
+        }
+
+        $catalog = new MaddraxiversumPlaces($context['fog'])->catalog($context['canRevealWorld']);
+
+        // Heutige Namen gehören zur freigeschalteten Ortssuche.
+        return $context['search'] ? $catalog
+            : array_map(static fn (array $place): array => array_diff_key($place, ['searchNames' => true]), $catalog);
+    }
+
     public function regionPlan(Request $request, MaddraxiversumRegionPlan $atlas): Response
     {
         $context = $this->authorizeRegionPlan($request, $atlas);

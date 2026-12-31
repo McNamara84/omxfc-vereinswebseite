@@ -23,6 +23,7 @@ test('Floydaa protects the eight sites and the inland lake separately from the f
     $plan = route('maddraxiversum.floydaa', ['ittalya', 'raumhafen']);
     $world = route('maddraxiversum.floydaa', ['welt', 'raumhafen']);
     $page = $this->get('/maddraxiversum')->assertOk()->assertDontSee('Tor’is')->assertDontSee('Bunker Canaral');
+    $this->get('/maddraxiversum/orte')->assertOk()->assertDontSee(['Tor’is', 'Bunker Canaral']);
     $this->assertRegionPlanLocked($page, 'floydaa');
     $this->get($plan)->assertForbidden();
     $this->get($world)->assertForbidden();
@@ -37,6 +38,7 @@ test('Floydaa protects the eight sites and the inland lake separately from the f
         ->and($pixel())->toBeGreaterThan(0);
     $this->get($world)->assertForbidden();
     $map = $this->get('/maddraxiversum')->assertOk()->assertDontSee('Bootsgrotte');
+    $this->get('/maddraxiversum/orte')->assertOk()->assertSee('Tor’is')->assertDontSee('Bootsgrotte');
     expect($map->viewData('regionPlans'))->toBe(['floydaa']);
     $this->get('/maddraxiversum/plan/floydaa')->assertOk()->assertSee('Tor’is')->assertSee('Bunker Canaral');
     $names = array_column($map->viewData('places'), 'name');

@@ -46,11 +46,11 @@ const paint = () => vi.advanceTimersByTimeAsync(30);
 const filter = type => find(`[data-place-filter="${type}"]`).click();
 const types = ['city', 'ruin', 'water', 'history', 'tech', 'bunker', 'hydritenorte', 'hydrit', 'abandoned', 'station'];
 const fields = ['name', 'category', 'heading', 'description', 'note', 'source'];
-let map, root, controller, cities, labels, card, plan, media;
+let map, root, controller, cities, labels, card, plan, media, catalog;
 
 function mount() {
     mountMapLabels(root, map, labels, controller.signal);
-    return mountMapPlaces(root, map, cities, controller.signal);
+    return mountMapPlaces(root, catalog, map, cities, controller.signal);
 }
 
 beforeEach(() => {
@@ -93,14 +93,14 @@ beforeEach(() => {
     map = L.map(root, { zoomAnimation: false, zoomControl: false, attributionControl: false }).setView([40, 13], 6);
     // Synthetische Anker für die Layoutprüfung. Den realen Nebel prüft der PHP-Test.
     const box = { width: 96, height: 24, size: 19, diameter: 28, anchors: [[-23, 12]], fogAnchors: [[119, 12], [-23, 12]] };
-    root.dataset.places = JSON.stringify(places.map(place => ({
+    catalog = places.map(place => ({
         ...place, previewFor: undefined, visibleWithFog: true,
         layouts: Object.fromEntries(Array.from({ length: 13 - place.minZoom }, (_, i) => [
             place.minZoom + i,
             place.offsets?.[place.minZoom + i] ? { ...box, offset: place.offsets[place.minZoom + i] }
                 : place.minZoom + i === (place.offsetZoom ?? place.minZoom) && place.offset ? { ...box, offset: place.offset } : box,
         ])),
-    })));
+    }));
     http.get.mockResolvedValue(jsonResponse);
     HTMLDialogElement.prototype.showModal = vi.fn(function () { this.open = true; });
     HTMLDialogElement.prototype.close = vi.fn(function () { this.open = false; });
@@ -117,7 +117,7 @@ afterEach(() => {
 
 it('offers the two Landán actions independently and respects ruin and bunker filters', async () => {
     const atlas = { canJump: vi.fn(target => target === 'landan'), jump: vi.fn() };
-    mountMapPlaces(root, map, cities, controller.signal, true, atlas);
+    mountMapPlaces(root, catalog, map, cities, controller.signal, true, atlas);
     map.setView([51.505, -0.124], 12);
     await paint();
     const action = find('[data-place-zoom] + button');
@@ -479,9 +479,9 @@ it('keeps only the refuge near Triest and draws it once for either or both indep
 });
 
 it('switches fog and world copies and keeps names in sync with filters and the visible map', async () => {
-    const data = JSON.parse(root.dataset.places);
+    const data = structuredClone(catalog);
     data.find(place => place.name === 'Paleemo').visibleWithFog = false;
-    root.dataset.places = JSON.stringify(data);
+    catalog = data;
     localStorage.setItem('omxfc.maddraxiversum.places', '{"bunker":false}');
     const layer = mount();
     map.setZoom(7);
@@ -533,10 +533,10 @@ it.each([
 });
 
 it('shows a single two-line label for the shelter outside Kalskroona', async () => {
-    const data = JSON.parse(root.dataset.places);
+    const data = structuredClone(catalog);
     const shelter = data.find(place => place.name === 'Erdhütte des Feuerrohrpriesters');
     Object.assign(shelter.layouts[12], { width: 232, height: 63, wrapAfter: shelter.wrapAfter });
-    root.dataset.places = JSON.stringify(data);
+    catalog = data;
     map.setView([shelter.lat, shelter.lon], 12);
     const layer = mount();
     await paint();
@@ -551,14 +551,14 @@ it('keeps the name of the Gustaavs-Bunker on screen after following the link fro
     media.matches = true;
     Object.defineProperty(root, 'clientWidth', { value: 366 });
     map.invalidateSize();
-    const data = JSON.parse(root.dataset.places);
+    const data = structuredClone(catalog);
     const bunker = data.find(place => place.name === 'Gustaavs-Bunker');
     // Richtige Breite und Ausweichpositionen des Z12-Katalogs auf dem schmalen Bildschirm.
     Object.assign(bunker.layouts[12], {
         width: 213, height: 32, diameter: 46, size: 25,
         fogAnchors: [[243, 16], [-30, 16], [106, 62], [106, -30]],
     });
-    root.dataset.places = JSON.stringify(data);
+    catalog = data;
     map.setView([59.859722, 17.641111], 9);
     mount();
     pin('Upsalaa').click();
@@ -1842,10 +1842,10 @@ it('disposes of the open city plan on navigation', async () => {
 });
 
 it('keeps the island marker public and switches between the purchase prompt and the admin sheet', () => {
-    const data = JSON.parse(root.dataset.places);
+    const data = structuredClone(catalog);
     const island = data.find(place => place.name === 'Insel der Höllenhunde');
     island.visibleWithFog = false;
-    root.dataset.places = JSON.stringify([island]);
+    catalog = [island];
     root.dataset.placePreviews = JSON.stringify([{ ...island, previewFor: 'maryland' }]);
     const request = vi.fn();
     root.addEventListener('countryrequest', request);
@@ -1943,8 +1943,7 @@ it('opens all seven Maryland plans and their numbered, labelled sites with the s
 });
 
 it('returns focus to the map when an admin restores fog over a locked district from the plan', async () => {
-    root.dataset.places = JSON.stringify(JSON.parse(root.dataset.places).map(place =>
-        place.cityPlan ? { ...place, visibleWithFog: false } : place));
+    catalog = catalog.map(place => place.cityPlan ? { ...place, visibleWithFog: false } : place);
     const dialog = await openCityPlan('Waashton', true, false);
     const fog = find('[data-plan-fog]');
     expect(fog.checked).toBe(false);
@@ -2114,11 +2113,11 @@ it('keeps a compact panel usable without browser storage', async () => {
 });
 
 it('lists only places the current layer may show', () => {
-    root.dataset.places = JSON.stringify(JSON.parse(root.dataset.places)
+    catalog = catalog
         .map(place => ({
             Berbow: { ...place, visibleWithFog: false },
             Coellen: { ...place, fogText: { category: 'Stadt am Strom' } },
-        })[place.name] ?? place));
+        })[place.name] ?? place);
     const layer = mount();
     const category = () => layer.searchable().find(place => place.name === 'Coellen').category;
     const names = () => layer.searchable().map(place => place.name);
@@ -2166,9 +2165,9 @@ it('takes the short way across the date line', () => {
 it('moves to a locked preview without opening the purchase dialog', () => {
     const request = vi.fn();
     root.addEventListener('countryrequest', request);
-    const all = JSON.parse(root.dataset.places);
+    const all = structuredClone(catalog);
     const island = all.find(place => place.name === 'Insel der Höllenhunde');
-    root.dataset.places = JSON.stringify(all.filter(place => place !== island));
+    catalog = all.filter(place => place !== island);
     root.dataset.placePreviews = JSON.stringify([{ ...island, previewFor: 'maryland' }]);
     expect(mount().show(island.name)).toEqual({ enabled: false });
     expect(request).not.toHaveBeenCalled();

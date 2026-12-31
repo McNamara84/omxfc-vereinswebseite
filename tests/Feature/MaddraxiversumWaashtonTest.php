@@ -24,6 +24,7 @@ test('Thul’Izela unlocks the three island sites and the local stages of MX 28 
     $tile = '/maddraxiversum/karte/ittalya/12/1799/1089';
     $this->actingAs($this->unlockedMapMember(['sveedi'], [2]));
     $this->get('/maddraxiversum')->assertDontSee('Thul’reygavee')->assertDontSee('Lager der Izekos')->assertDontSee('Eiskuppel');
+    $this->get('/maddraxiversum/orte')->assertOk()->assertDontSee(['Thul’reygavee', 'Lager der Izekos', 'Eiskuppel']);
     $this->getJson($journeys)->assertOk()->assertDontSee('Arena der Götter')->assertDontSee('Izekos');
     $this->getJson($labels)->assertOk()->assertDontSee('Hvuravellir');
     $hidden = imagecreatefromstring($this->get($tile)->assertOk()->streamedContent());
@@ -74,6 +75,7 @@ test('the Potomac, Waashton and the selected west bank sites require the separat
     $journeys = route('maddraxiversum.journeys', 'ittalya');
     $tile = '/maddraxiversum/karte/ittalya/12/1171/1567';
     $page = $this->get('/maddraxiversum')->assertOk()->assertSee('District of Columbia')->assertDontSee('Foggy Bottom');
+    $this->get('/maddraxiversum/orte')->assertOk()->assertDontSee('Foggy Bottom');
     $this->assertRegionPlanLocked($page, 'waashton');
     $this->get($plan)->assertForbidden();
     $this->get($world)->assertForbidden();

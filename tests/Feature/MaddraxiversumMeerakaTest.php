@@ -25,6 +25,7 @@ test('New York unlocks Nuu’ork, both falls and MX 25–26 while the Kanda bank
     $falls = '/maddraxiversum/karte/ittalya/12/1148/1503';
     $harbour = '/maddraxiversum/karte/ittalya/12/1205/1540';
     $this->actingAs($member)->get('/maddraxiversum')->assertDontSee('Grancentation')->assertDontSee('Calypso');
+    $this->get('/maddraxiversum/orte')->assertOk()->assertDontSee(['Grancentation', 'Calypso']);
     $this->getJson($labels)->assertOk()->assertDontSee('Nigaara Falls')->assertDontSee('Long Island');
     $initial = $this->getJson($journeys)->assertOk()->json();
     expect(array_column($initial['books'], 'number'))->not->toContain(25, 26)
@@ -73,6 +74,7 @@ test('Sylvaania unlocks twelve places, its terrain and MX 27 without the neighbo
     $labels = route('maddraxiversum.labels', 'ittalya');
     $journeys = route('maddraxiversum.journeys', 'ittalya');
     $valley = '/maddraxiversum/karte/ittalya/12/1153/1550';
+    $this->get('/maddraxiversum/orte')->assertOk()->assertDontSee('Millers Crossing');
     $initial = $this->get('/maddraxiversum')->assertOk()->assertDontSee('Millers Crossing')->viewData('places');
     $this->getJson($labels)->assertOk()->assertDontSee('Sylvaania');
     $this->getJson($journeys)->assertOk()->assertDontSee('Phillia');
@@ -81,7 +83,8 @@ test('Sylvaania unlocks twelve places, its terrain and MX 27 without the neighbo
 
     $this->postJson(route('maddraxiversum.purchase', 'sylvaania'), ['cost' => 10])
         ->assertCreated()->assertExactJson(['cost' => 10]);
-    $map = $this->get('/maddraxiversum')->assertOk()->assertSee('data-place-plan="Oorvisto"', false)->assertSee('Millers Crossing');
+    $map = $this->get('/maddraxiversum')->assertOk()->assertSee('data-place-plan="Oorvisto"', false);
+    $this->get('/maddraxiversum/orte')->assertOk()->assertSee('Millers Crossing');
     $places = collect($map->viewData('places'))->keyBy('name');
     expect(app(RewardService::class)->getAvailableBaxx($user))->toBe(0)
         ->and(array_column($map->viewData('offers'), 'country'))->toContain('new-york', 'new-jersey')->not->toContain('sylvaania')
@@ -138,6 +141,7 @@ test('New Jersey costs 10 Baxx independently of New York and the free Alanta-See
         ->assertCreated()->assertExactJson(['cost' => 10]);
     expect(app(RewardService::class)->getAvailableBaxx($member))->toBe(0);
     $map = $this->get('/maddraxiversum')->assertOk()->assertDontSee('Grancentation');
+    $this->get('/maddraxiversum/orte')->assertOk()->assertDontSee('Grancentation');
     $places = collect($map->viewData('places'))->keyBy('name');
     expect($places->keys()->diff(array_column($before, 'name'))->values()->all())
         ->toEqualCanonicalizing(['Atlantic City', 'Avalon', 'Perth Amboy'])

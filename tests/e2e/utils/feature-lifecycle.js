@@ -15,7 +15,21 @@ export async function login(page, email = fixture().email) {
     await expect(page.locator('[data-dashboard-activity-feed]:not([aria-busy="true"])')).toBeAttached();
 }
 
-export const ready = (page, selector) => expect(page.locator(selector).first()).toHaveAttribute('data-feature-state', 'ready');
+export async function ready(page, selector) {
+    const feature = page.locator(selector).first();
+    await expect(feature).toHaveAttribute('data-feature-state', 'ready');
+    // The places arrive after the map itself.
+    if (selector === '[data-maddraxiversum-map]') await expect(feature).toHaveAttribute('data-places-ready', '', { timeout: 30_000 });
+}
+
+/** The places the server sends to the open map. */
+export const mapPlaces = page => page.locator('#map').evaluate(async map => (await fetch(map.dataset.placesUrl)).json());
+
+/** After a purchase the map reloads and no longer offers the region. */
+export async function purchased(page, country) {
+    await expect(page.locator('#map')).not.toHaveAttribute('data-country-offers', new RegExp(`"${country}"`), { timeout: 30_000 });
+    await ready(page, '[data-maddraxiversum-map]');
+}
 
 export async function preparePage({ page }) {
     page.on('dialog', dialog => dialog.accept());

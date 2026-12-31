@@ -3,7 +3,7 @@
         <h1 class="sr-only">MAPDRAX</h1>
         @if ($showMap)
             <div id="map" data-maddraxiversum-map
-                 data-places="{{ json_encode($places, JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) }}"
+                 data-places-url="{{ route('maddraxiversum.places').$reviewQuery }}"
                  @if ($placePreviews)
                      data-place-previews="{{ json_encode($placePreviews, JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE) }}"
                  @endif

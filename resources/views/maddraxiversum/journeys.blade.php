@@ -12,6 +12,7 @@
         Kartensteuerung
         <img src="{{ $icons }}/down.svg" alt="" width="19" height="19">
     </button>
+    <p data-places-status role="status" aria-atomic="true"></p>
     <div id="map-settings">
         <div class="place-switches">
             <label><input type="checkbox" class="toggle" data-maddraxiversum-labels checked autocomplete="off">Beschriftungen</label>

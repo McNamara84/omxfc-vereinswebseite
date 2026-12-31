@@ -24,6 +24,7 @@ test('North Carolina costs 15 Baxx and grants the six places and private atlas i
     $world = route('maddraxiversum.north-carolina', ['welt', 'roanoke-research']);
     $purchase = route('maddraxiversum.purchase', 'north-carolina');
     $start = $this->get('/maddraxiversum')->assertOk()->assertDontSee('XL-339')->assertDontSee('Croatoan');
+    $this->get('/maddraxiversum/orte')->assertOk()->assertDontSee(['XL-339', 'Croatoan']);
     $this->assertRegionPlanLocked($start, 'north-carolina');
     expect(collect($start->viewData('offers'))->firstWhere('country', 'north-carolina'))
         ->toMatchArray(['title' => 'North Carolina', 'cost' => 15]);

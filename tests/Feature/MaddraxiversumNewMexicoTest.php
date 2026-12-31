@@ -24,6 +24,7 @@ test('New Mexico costs 30 Baxx and grants its sites without Texx or Meeraka jour
     $world = route('maddraxiversum.new-mexico', ['welt', 'hafenplan']);
     $purchase = route('maddraxiversum.purchase', 'new-mexico');
     $start = $this->get('/maddraxiversum')->assertOk()->assertDontSee('Déposito')->assertDontSee('Los Ranchos');
+    $this->get('/maddraxiversum/orte')->assertOk()->assertDontSee(['Déposito', 'Los Ranchos']);
     $this->assertRegionPlanLocked($start, 'new-mexico');
     expect(collect($start->viewData('offers'))->firstWhere('country', 'new-mexico'))
         ->toMatchArray(['title' => 'New Mexico', 'cost' => 30]);

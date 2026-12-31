@@ -24,6 +24,7 @@ test('Georgia costs 10 Baxx and grants all four places and the atlas only once',
     $world = route('maddraxiversum.georgia', ['welt', 'alentaa']);
     $purchase = route('maddraxiversum.purchase', 'georgia');
     $start = $this->get('/maddraxiversum')->assertOk()->assertDontSee('Sutton-Farm')->assertDontSee('Hardins Haus');
+    $this->get('/maddraxiversum/orte')->assertOk()->assertDontSee(['Sutton-Farm', 'Hardins Haus']);
     $this->assertRegionPlanLocked($start, 'georgia');
     expect(collect($start->viewData('offers'))->firstWhere('country', 'georgia'))
         ->toMatchArray(['title' => 'Georgia', 'cost' => 10]);

@@ -109,12 +109,12 @@
 #journey-legend li { display: flex; align-items: center; gap: 9px; min-height: 23px; }
 #journey-legend img { flex: none; }
 .journey-row h3 { margin-right: auto; }
-.journey-link, [data-journey-status] button { font-size: 14px; font-weight: 750; color: var(--rust); min-height: 36px; gap: 7px; }
-.journey-link:hover, [data-journey-status] button { text-decoration: underline; }
+.journey-link, [data-journey-status] button, [data-places-status] button { font-size: 14px; font-weight: 750; color: var(--rust); min-height: 36px; gap: 7px; }
+.journey-link:hover, [data-journey-status] button, [data-places-status] button { text-decoration: underline; }
 .journey-lists { display: flex; justify-content: space-between; margin-top: 8px; border-top: 1px solid var(--rule); }
 .journey-lists button { min-height: 51px; font-size: 15px; }
 .journey-lists button[aria-expanded="true"] { text-decoration: underline; text-underline-offset: 3px; }
-[data-journey-status]:not(:empty), #journey-chooser p { font-size: 14px; font-weight: 500; margin: 8px 0; }
+[data-journey-status]:not(:empty), [data-places-status]:not(:empty), #journey-chooser p { font-size: 14px; font-weight: 500; margin: 8px 0; }
 [data-journey-cycles] label, [data-journey-pending] > div { min-height: 41px; }
 .journey-offer {
     display: flex;

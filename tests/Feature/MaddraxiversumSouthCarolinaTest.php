@@ -24,6 +24,7 @@ test('South Carolina costs 10 Baxx and grants both cities without North Carolina
     $world = route('maddraxiversum.south-carolina', ['welt', 'chaalston']);
     $purchase = route('maddraxiversum.purchase', 'south-carolina');
     $start = $this->get('/maddraxiversum')->assertOk()->assertDontSee('Kaliils Lieferung')->assertDontSee('Coolamba');
+    $this->get('/maddraxiversum/orte')->assertOk()->assertDontSee(['Kaliils Lieferung', 'Coolamba']);
     $this->assertRegionPlanLocked($start, 'south-carolina');
     expect(collect($start->viewData('offers'))->firstWhere('country', 'south-carolina'))
         ->toMatchArray(['title' => 'South Carolina', 'cost' => 10]);

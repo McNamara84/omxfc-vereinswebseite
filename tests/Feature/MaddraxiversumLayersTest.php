@@ -71,6 +71,7 @@ test('Sylt and the MX 9 leg respect Doyzland and Suizza independently', function
 test('both Sveedi cards mention Beelinn only with Doyzland unlocked', function (): void {
     foreach ([['sveedi'], ['sveedi', 'doyzland']] as $countries) {
         $map = $this->actingAs($this->unlockedMapMember($countries))->get('/maddraxiversum')->assertOk()->assertDontSee('fogText');
+        $this->get('/maddraxiversum/orte')->assertOk()->assertDontSee('fogText');
         $places = collect($map->viewData('places'));
         $world = collect((new MaddraxiversumPlaces(new MaddraxiversumFog($countries)))->catalog(true));
         foreach (['Upsalaa', 'Gustaavs-Bunker'] as $name) {
@@ -99,8 +100,10 @@ test('journey text and cross-border details respect the purchased end points', f
     expect($books->sole('number', 16)['sub'])->toBe('Zwischen Caalaj und Folkestone')
         ->and($books->sole('number', 98)['place'])->toBe('Vernon und Leeds');
 
-    $this->actingAs($this->unlockedMapMember(['suizza']))->get('/maddraxiversum')
+    $this->actingAs($this->unlockedMapMember(['suizza']))->get('/maddraxiversum/orte')
         ->assertSee('Baasel')->assertDontSee('Berlin')->assertDontSee('Beelinn');
-    $this->actingAs($this->unlockedMapMember(['sveedi']))->get('/maddraxiversum')
+    $this->get('/maddraxiversum')->assertOk()->assertDontSee('Berlin')->assertDontSee('Beelinn');
+    $this->actingAs($this->unlockedMapMember(['sveedi']))->get('/maddraxiversum/orte')
         ->assertSee('Stockholm')->assertDontSee('Landán')->assertDontSee('Kobenhachen');
+    $this->get('/maddraxiversum')->assertOk()->assertDontSee('Landán')->assertDontSee('Kobenhachen');
 });

@@ -59,8 +59,8 @@ function markerButton(place, open, offset) {
     return button;
 }
 
-export function mountMapPlaces(root, map, cityToggle, signal, fog = true, atlas) {
-    const places = [...JSON.parse(root.dataset.placePreviews ?? '[]'), ...JSON.parse(root.dataset.places)];
+export function mountMapPlaces(root, catalog, map, cityToggle, signal, fog = true, atlas) {
+    const places = [...JSON.parse(root.dataset.placePreviews ?? '[]'), ...catalog];
     const byName = new Map(places.map(place => [place.name, place]));
     const aliases = new Set(places.flatMap(place => place.aliases ?? []));
     const find = selector => root.parentElement.querySelector(selector);

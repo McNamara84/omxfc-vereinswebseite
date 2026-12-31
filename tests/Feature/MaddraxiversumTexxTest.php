@@ -24,6 +24,7 @@ test('Texx costs 10 Baxx and grants ten places and the atlas only once', functio
     $world = route('maddraxiversum.texx', ['welt', 'amarillo']);
     $purchase = route('maddraxiversum.purchase', 'texx');
     $start = $this->get('/maddraxiversum')->assertOk()->assertDontSee('Fort Woodsboro')->assertDontSee('Die Snäkkenfarm');
+    $this->get('/maddraxiversum/orte')->assertOk()->assertDontSee(['Fort Woodsboro', 'Die Snäkkenfarm']);
     $this->assertRegionPlanLocked($start, 'texx');
     expect(collect($start->viewData('offers'))->firstWhere('country', 'texx'))
         ->toMatchArray(['title' => 'Texx', 'cost' => 10]);

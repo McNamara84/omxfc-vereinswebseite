@@ -23,6 +23,7 @@ test('Virginia unlocks the nineteen places and terrain for 30 Baxx separately fr
     $plan = route('maddraxiversum.virginia', ['ittalya', 'armystan']);
     $world = route('maddraxiversum.virginia', ['welt', 'armystan']);
     $page = $this->get('/maddraxiversum')->assertOk()->assertDontSee('Armystan')->assertDontSee('Hillside');
+    $this->get('/maddraxiversum/orte')->assertOk()->assertDontSee(['Armystan', 'Hillside']);
     $this->assertRegionPlanLocked($page, 'virginia');
     $this->get($plan)->assertForbidden();
     $this->get($world)->assertForbidden();

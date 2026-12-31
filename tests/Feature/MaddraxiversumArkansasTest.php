@@ -24,6 +24,7 @@ test('Arkansas costs 10 Baxx once and grants its two sites without Tennessee or 
     $world = route('maddraxiversum.arkansas', ['welt', 'viadukt']);
     $purchase = route('maddraxiversum.purchase', 'arkansas');
     $start = $this->get('/maddraxiversum')->assertOk()->assertDontSee('Steinviadukt')->assertDontSee('Serrak');
+    $this->get('/maddraxiversum/orte')->assertOk()->assertDontSee(['Steinviadukt', 'Serrak']);
     $this->assertRegionPlanLocked($start, 'arkansas');
     expect(collect($start->viewData('offers'))->firstWhere('country', 'arkansas'))
         ->toMatchArray(['title' => 'Arkansas', 'cost' => 10]);

@@ -24,6 +24,7 @@ test('Tennessee costs 20 Baxx and grants the five places and private atlas indep
     $world = route('maddraxiversum.tennessee', ['welt', 'memvess']);
     $purchase = route('maddraxiversum.purchase', 'tennessee');
     $start = $this->get('/maddraxiversum')->assertOk()->assertDontSee('Greaseland')->assertDontSee('Saint Therese');
+    $this->get('/maddraxiversum/orte')->assertOk()->assertDontSee(['Greaseland', 'Saint Therese']);
     $this->assertRegionPlanLocked($start, 'tennessee');
     expect(collect($start->viewData('offers'))->firstWhere('country', 'tennessee'))
         ->toMatchArray(['title' => 'Tennessee', 'cost' => 20]);
