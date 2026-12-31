@@ -81,3 +81,34 @@ test('mutation validation and whitespace normalization', function (): void {
         ->and(SeriesProfileCompletion::normalize('0'))->toBe('0')
         ->and(SeriesProfileCompletion::normalize(42))->toBe(42);
 });
+
+test('search ranks exact beginnings first', function (): void {
+    $this->catalog([
+        ['nummer' => 112, 'titel' => 'Früher Band', 'schlagworte' => ['Anti-Mars', 'Marsianer', 'Der Mars', 'Komarsee']],
+        ['nummer' => 12, 'titel' => 'Später Band'], ['nummer' => 5, 'titel' => 'Kapitel 12'],
+    ]);
+    $options = app(SeriesProfileOptions::class);
+    expect($options->search('einstiegsroman', '12'))->toBe(['options' => ['12 - Später Band', '5 - Kapitel 12', '112 - Früher Band'], 'total' => 3])
+        ->and($options->search('lieblingscover', '12')['options'])->toBe(['MX 12 Später Band', 'MX 5 Kapitel 12', 'MX 112 Früher Band'])
+        ->and($options->search('lieblingsthema', 'mars')['options'])->toBe(['Marsianer', 'Anti-Mars', 'Der Mars', 'Komarsee']);
+});
+
+test('search ignores case, umlauts and surrounding spaces', function (string $term): void {
+    $this->catalog([['nummer' => 1, 'titel' => 'Roman', 'orte' => ['Züri', 'Rooma', 'Neu  Züri']]]);
+    expect(app(SeriesProfileOptions::class)->search('lieblingsschauplatz', $term)['options'][0])->toBe('Züri');
+})->with(['zueri', 'ZÜRI', '  züri ']);
+
+test('search returns at most 20 hits and the full total', function (): void {
+    $this->catalog(array_map(static fn (int $number): array => ['nummer' => $number, 'titel' => 'Band'], range(1, 134)));
+    $options = app(SeriesProfileOptions::class);
+    $found = $options->search('lesestand', 'band');
+    expect($found['options'])->toHaveCount(20)->and($found['options'][0])->toBe('1 - Band')->and($found['total'])->toBe(134)
+        ->and($options->search('lesestand', '  '))->toBe(['options' => [], 'total' => 0])
+        ->and($options->search('lesestand', 'gibt es nicht'))->toBe(['options' => [], 'total' => 0]);
+});
+
+test('only searchable fields can be searched', function (string $field): void {
+    $this->catalog([['nummer' => 1, 'titel' => 'Roman', 'text' => ['Autor']]]);
+    $this->actingAs(User::factory()->create());
+    Livewire::test(UpdateSeriendatenForm::class)->call('searchOptions', $field, 'a')->assertNotFound();
+})->with(['lieblingsautor', 'email', 'lieblingsmutation']);

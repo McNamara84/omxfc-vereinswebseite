@@ -8,8 +8,11 @@ use App\Enums\BookType;
 use App\Livewire\Profile\UpdateSeriendatenForm;
 use App\Models\Book;
 use App\Services\MaddraxDataService;
+use App\Services\Profile\SeriesProfileOptions;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\File;
 use Livewire\Livewire;
+use Symfony\Component\DomCrawler\Crawler;
 use Tests\Support\TestStoragePath;
 use Tests\TestCase;
 
@@ -44,7 +47,8 @@ test('mount populates initial state and renders catalog options', function (): v
     $component = Livewire::test(UpdateSeriendatenForm::class)->assertSee('Einstiegsroman (optional)');
     $component->assertSet('state.einstiegsroman', '1 - Roman1')->assertSet('state.lesestand', '1 - Roman1')->assertSet('state.lieblingsroman', '2 - Roman2')->assertSet('state.lieblingsfigur', 'Figur1')->assertSet('state.lieblingsmutation', 'Mutation1')->assertSet('state.lieblingsschauplatz', 'Ort1')->assertSet('state.lieblingsautor', 'Author1')->assertSet('state.lieblingszyklus', 'Z1')->assertSet('state.lieblingsthema', 'Thema1')->assertSet('state.lieblingshardcover', '1 - Hardcover1')->assertSet('state.lieblingscover', 'MX 1 Roman1');
     $options = $component->viewData('fieldOptions');
-    foreach (['einstiegsroman' => ['1 - Roman1', '2 - Roman2'], 'lesestand' => ['1 - Roman1', '2 - Roman2'], 'lieblingsroman' => ['1 - Roman1', '2 - Roman2'], 'lieblingsautor' => ['Author1', 'Author2'], 'lieblingszyklus' => ['Z1', 'Z2'], 'lieblingsfigur' => ['Figur1', 'Figur2'], 'lieblingsschauplatz' => ['Ort1', 'Ort2'], 'lieblingsthema' => ['Thema1', 'Thema2'], 'lieblingshardcover' => ['1 - Hardcover1', '2 - Hardcover2'], 'lieblingscover' => ['MX 1 Roman1', 'MX 2 Roman2', 'HC 1 Hardcover1', 'HC 2 Hardcover2']] as $field => $values) {
+    expect(array_keys($options))->toBe(['lieblingsautor', 'lieblingshardcover', 'lieblingszyklus']);
+    foreach (['lieblingsautor' => ['Author1', 'Author2'], 'lieblingszyklus' => ['Z1', 'Z2'], 'lieblingshardcover' => ['1 - Hardcover1', '2 - Hardcover2']] as $field => $values) {
         expect($options[$field])->toBe($values);
         foreach ($values as $value) {
             $component->assertSeeHtml('value="'.$value.'"');
@@ -54,11 +58,11 @@ test('mount populates initial state and renders catalog options', function (): v
 
 test('only profile state is serialized on mount validation and save', function (): void {
     $user = $this->actingMember();
-    $component = Livewire::test(UpdateSeriendatenForm::class)->assertSee('2 - Roman2');
+    $component = Livewire::test(UpdateSeriendatenForm::class)->assertSee('2 - Hardcover2');
     expect(array_keys($component->snapshot['data']))->toBe(['state']);
-    $component->set('state.einstiegsroman', 'Unbekannter Roman')->call('updateSeriendaten')->assertHasErrors('einstiegsroman')->assertSee('2 - Roman2');
+    $component->set('state.einstiegsroman', 'Unbekannter Roman')->call('updateSeriendaten')->assertHasErrors('einstiegsroman')->assertSee('2 - Hardcover2');
     expect(array_keys($component->snapshot['data']))->toBe(['state']);
-    $component->set('state.einstiegsroman', '1 - Roman1')->call('updateSeriendaten')->assertHasNoErrors()->assertDispatched('profile-series-saved')->assertSet('state.einstiegsroman', '1 - Roman1')->assertSee('2 - Roman2');
+    $component->set('state.einstiegsroman', '1 - Roman1')->call('updateSeriendaten')->assertHasNoErrors()->assertDispatched('profile-series-saved')->assertSet('state.einstiegsroman', '1 - Roman1')->assertSee('2 - Hardcover2');
     expect(array_keys($component->snapshot['data']))->toBe(['state'])
         ->and($user->fresh()->einstiegsroman)->toBe('1 - Roman1');
 });
@@ -79,4 +83,44 @@ test('seriendaten can be updated', function (): void {
         ->and($user->lieblingsthema)->toBe('Thema2')
         ->and($user->lieblingshardcover)->toBe('2 - Hardcover2')
         ->and($user->lieblingscover)->toBe('HC 2 Hardcover2');
+});
+
+test('long lists are not part of the page', function (): void {
+    $user = $this->actingMember();
+    $user->forceFill(['einstiegsroman' => '1 - Roman1', 'lieblingsfigur' => 'Figur1', 'lieblingsautor' => 'Author1'])->save();
+    $this->actingAs($user);
+    $html = new Crawler(Livewire::test(UpdateSeriendatenForm::class)
+        ->assertDontSee('Roman2')->assertDontSee('Figur2')->assertDontSee('Ort1')->assertDontSee('Thema1')->html());
+    foreach (['einstiegsroman' => '1 - Roman1', 'lieblingsfigur' => 'Figur1', 'lesestand' => ''] as $field => $value) {
+        $input = $html->filter("input#{$field}");
+        expect($input)->toHaveCount(1)
+            ->and($input->attr('value'))->toBe($value)
+            ->and($input->attr('role'))->toBe('combobox')
+            ->and($html->filter("label[for={$field}]"))->toHaveCount(1);
+    }
+    foreach (['lieblingsautor', 'lieblingszyklus', 'lieblingshardcover'] as $field) {
+        expect($html->filter("select#{$field}"))->toHaveCount(1);
+    }
+});
+
+test('the search answers with the catalog of the field', function (): void {
+    $this->actingMember();
+    Livewire::test(UpdateSeriendatenForm::class)->call('searchOptions', 'lieblingsfigur', 'figur')
+        ->assertReturned(['options' => ['Figur1', 'Figur2'], 'total' => 2]);
+});
+
+test('the profile page stays below 500 KB', function (): void {
+    $names = static fn (string $kind, int $total, int $number): array => array_map(
+        static fn (int $index): string => "{$kind} mit einem gewöhnlichen Namen {$index}",
+        range($number, $total, 700),
+    );
+    File::put($this->testStoragePath.'/app/private/maddrax.json', json_encode(array_map(static fn (int $number): array => [
+        'nummer' => $number, 'zyklus' => 'Zyklus '.intdiv($number, 25), 'titel' => "Ein ganz gewöhnlicher Romantitel {$number}",
+        'text' => ['Autor '.$number % 40], 'personen' => $names('Figur', 5400, $number),
+        'schlagworte' => $names('Thema', 3900, $number), 'orte' => $names('Schauplatz', 2300, $number),
+    ], range(1, 700))));
+    Cache::flush();
+    $html = $this->actingAs($this->actingMember())->withoutVite()->get('/user/profile')->assertOk()->getContent();
+    expect(strlen($html))->toBeLessThan(512_000)
+        ->and(app(SeriesProfileOptions::class)->search('lieblingsfigur', 'figur')['total'])->toBe(5400);
 });
