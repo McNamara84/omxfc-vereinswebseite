@@ -70,9 +70,19 @@ test('Magadan links all map views, the ten historic stations and the separate MX
         $response = $this->get(route('maddraxiversum.magadan', ['ittalya', $id]))->assertOk();
         expect($response->headers->get('Cache-Control'))->toContain('private', 'no-store');
         if (isset($section['mapImage'])) {
-            $size = getimagesizefromstring($response->streamedContent());
+            $content = $response->streamedContent();
+            $size = getimagesizefromstring($content);
             $this->assertNotFalse($size);
             expect(array_slice($size, 0, 3))->toBe([1152, 812, IMAGETYPE_WEBP]);
+            if ($section['view'] === 'z12') {
+                // In beiden Buchten darf zwischen Land und freier See kein Nebelstreifen stehen.
+                $image = imagecreatefromstring($content);
+                $this->assertNotFalse($image);
+                foreach ([[190, 627], [944, 532]] as [$x, $y]) {
+                    $color = imagecolorsforindex($image, imagecolorat($image, $x, $y));
+                    expect($color['blue'])->toBeGreaterThan($color['red']);
+                }
+            }
         }
     }
     expect($seen)->toHaveCount(19);

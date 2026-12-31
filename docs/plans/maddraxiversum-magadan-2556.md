@@ -6,7 +6,7 @@ Auf der [Weltkarte](../maddraxiversum-laender.md) und unter `/belohnungen` koste
 
 ## Orte und Schätzungen
 
-Das Maddraxikon beschreibt [Ruland](https://de.maddraxikon.com/index.php?title=Ruland&oldid=125887) und die Region um die frühere Stadt. Als [Kaufgrenze](../../resources/maps/maddraxiversum/fog/magadan.json) dient die historische Oblast nach Natural Earth (RU-MAG). Eine politische Grenze für 2556 ist nicht überliefert.
+Das Maddraxikon beschreibt [Ruland](https://de.maddraxikon.com/index.php?title=Ruland&oldid=125887) und die Region um die frühere Stadt. Als [Kaufgrenze](../../resources/maps/maddraxiversum/fog/magadan.json) dient die historische Oblast nach Natural Earth (RU-MAG). Eine politische Grenze für 2556 ist nicht überliefert. An der Südküste schließt die Maske die schmalen Landstreifen bis zur Küstenlinie der freien Meere ein. So bleibt nach dem Kauf auch in beiden Buchten bei Magadan kein schwarzer Rand.
 
 | Weltkarte ab | Ortsblatt | Grundlage |
 | --- | --- | --- |
