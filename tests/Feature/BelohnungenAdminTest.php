@@ -446,3 +446,12 @@ test('search, filter and sorting return to the first page', function (string $pr
     expect($component->get('purchases')->currentPage())->toBe(2)
         ->and($component->set($property, $value ?? (string) $reward->id)->get('purchases')->currentPage())->toBe(1);
 })->with([['purchaseSearch', 'Such'], ['purchaseRewardFilter', null], ['purchaseSortBy', ['column' => 'cost_baxx', 'direction' => 'asc']]]);
+
+test('page links jump back to the start of their list', function (string $tab, string $anchor): void {
+    $this->actingAdmin();
+    Config::set('app.testing_minimal_belohnungen_admin', false);
+    RewardPurchase::factory()->count(26)->recycle(Reward::factory()->count(26)->create())->create();
+    // Die echte maryUI-Tabelle gibt keine id aus, anders als ihr Ersatz in den Tests.
+    Livewire::test(BelohnungenAdmin::class)->set('activeTab', $tab)
+        ->assertSee("document.querySelector('#{$anchor}')")->assertSeeHtml('<div id="'.$anchor.'"');
+})->with([['rewards', 'belohnungen-liste'], ['purchases', 'freischaltungen-liste']]);

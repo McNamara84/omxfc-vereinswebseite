@@ -77,11 +77,11 @@
                     @endif
                 </x-ui.panel>
 
-                <div class="flex justify-end mb-4">
+                <div id="belohnungen-liste" class="flex justify-end mb-4">
                     <x-button label="Neue Belohnung" icon="o-plus" class="btn-primary" wire:click="openCreateReward" />
                 </div>
 
-                <x-table id="belohnungen-liste" :headers="[
+                <x-table :headers="[
                     ['key' => 'sort_order', 'label' => '#'],
                     ['key' => 'title', 'label' => 'Titel'],
                     ['key' => 'category', 'label' => 'Kategorie'],
@@ -428,7 +428,7 @@
                 @if ($activeTab === 'purchases')
 
                 {{-- Filter --}}
-                <div class="flex flex-wrap gap-4 mb-4">
+                <div id="freischaltungen-liste" class="flex flex-wrap gap-4 mb-4">
                     <x-input
                         wire:model.live.debounce.300ms="purchaseSearch"
                         placeholder="Mitglied suchen..."
@@ -447,7 +447,7 @@
                     />
                 </div>
 
-                <x-table id="freischaltungen-liste" :headers="[
+                <x-table :headers="[
                     ['key' => 'user_name', 'label' => 'Mitglied', 'sortable' => false],
                     ['key' => 'reward_title', 'label' => 'Belohnung', 'sortable' => false],
                     ['key' => 'cost_baxx', 'label' => 'Kosten (Baxx)'],
