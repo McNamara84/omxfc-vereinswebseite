@@ -39,6 +39,7 @@
 }
 .journey-controls:has(#map-settings[hidden]):has(.place-card[hidden]) {
     width: fit-content;
+    max-width: calc(100% - 96px);
     padding-bottom: 0;
 }
 .map-controls-toggle {

@@ -567,6 +567,20 @@ test('MAPDRAX fills the space below the header and folds its controls on narrow 
     await expect(page.locator('.leaflet-control-attribution')).toBeInViewport();
 });
 
+test('missing places can be requested again and leave the zoom buttons free on a phone', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await login(page, fixture('layout').email);
+    await page.route('**/maddraxiversum/orte*', route => route.fulfill({ status: 503 }), { times: 1 });
+    await openWorldMap(page);
+    const retry = page.locator('[data-places-status]').getByRole('button', { name: 'Erneut versuchen' });
+    await expect(retry).toBeVisible({ timeout: 30_000 });
+    const [panel, zoom] = await Promise.all([page.locator('[data-map-controls]').boundingBox(), page.locator('.leaflet-control-zoom').boundingBox()]);
+    expect(panel.x).toBeGreaterThanOrEqual(zoom.x + zoom.width);
+    await retry.click();
+    await ready(page, '[data-maddraxiversum-map]');
+    await expect(page.locator('[data-places-status]')).toBeEmpty();
+});
+
 test('the map starts without wiki markers or a selected novel and remembers the folded controls', async ({ page }) => {
     test.setTimeout(120_000);
     await page.setViewportSize({ width: 1915, height: 943 });
