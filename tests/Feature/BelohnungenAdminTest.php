@@ -17,6 +17,7 @@ use App\Models\Reward;
 use App\Models\RewardPurchase;
 use App\Models\RomantauschBaxxSpecialOffer;
 use App\Models\User;
+use App\Services\ReviewBaxxService;
 use App\Services\RewardService;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
@@ -425,6 +426,15 @@ test('the tab in the url opens directly', function (string $tab, string $expecte
     Config::set('app.testing_minimal_belohnungen_admin', false);
     Livewire::withQueryParams(['activeTab' => $tab])->test(BelohnungenAdmin::class)->assertSet('activeTab', $expected)->assertSee($content);
 })->with([['statistics', 'statistics', 'Gesamt ausgegebene Baxx'], ['gibt-es-nicht', 'rewards', 'Neue Belohnung']]);
+
+test('the rules tab shows the base rule of reviews next to the running offer', function (): void {
+    $this->actingAdmin();
+    Config::set('app.testing_minimal_belohnungen_admin', false);
+    app(ReviewBaxxService::class)->getBaseRule()->update(['points' => 4, 'every_count' => 7]);
+    ReviewBaxxSpecialOffer::create(['points' => 9, 'every_count' => 1, 'ends_at' => now()->addDay(), 'is_active' => true]);
+    Livewire::test(BelohnungenAdmin::class)->set('activeTab', 'rules')
+        ->assertSee('4 Baxx pro 7 Rezensionen')->assertSee('9 Baxx pro Rezension')->assertSee('Prominent sichtbar');
+});
 
 test('the reward table has pages while the map offers stay complete', function (): void {
     $this->actingAdmin();
