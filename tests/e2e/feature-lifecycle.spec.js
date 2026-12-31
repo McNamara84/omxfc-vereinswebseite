@@ -126,10 +126,13 @@ countryTest('a member unlocks the map, Sveedi in the fog and Suizza in the catal
     await expect(included).toContainText('Pazifa-See');
     await expect(included).toContainText('Midaa-See');
     await expect(included).toContainText('Südpolarmeer');
+    await expect(included).toContainText('Kratersee');
     await included.getByRole('button', { name: 'Zurück zur Auswahl' }).click();
     const countries = [
         'suizza', 'doyzland', 'beljeq', 'fraace', 'britana', 'sveedi', 'thul-izela', 'new-york',
         'new-jersey', 'sylvaania', 'district-of-columbia', 'maryland', 'floydaa', 'virginia', 'tennessee', 'north-carolina', 'south-carolina', 'georgia', 'texx', 'arkansas', 'new-mexico', 'oklahoma', 'arizona', 'nevada', 'calfoonien', 'oregon', 'washington', 'britisch-kolumbien', 'yukon', 'alaska', 'tschukotka', 'nordwest-territorien',
+        'jakutien', 'krasnojarsk', 'irkutsk', 'tuwa', 'chabarowsk', 'amur', 'juedische-autonome-oblast', 'primorje',
+        'kore', 'mongolei', 'cinna', 'kasachstan',
     ];
     const cycles = ['Meeraka', 'Expedition', 'Kratersee'];
     await expect(catalogue.getByText('Zuerst Maddraxiversum freischalten')).toHaveCount(countries.length + cycles.length + 1);
@@ -158,6 +161,10 @@ countryTest('a member unlocks the map, Sveedi in the fog and Suizza in the catal
     await expect(catalogue.getByRole('article').filter({ hasText: 'Alaska' })).toContainText('20 Baxx');
     await expect(catalogue.getByRole('article').filter({ hasText: 'Tschukotka' })).toContainText('20 Baxx');
     await expect(catalogue.getByRole('article').filter({ hasText: 'Nordwest-Territorien' })).toContainText('20 Baxx');
+    for (const name of ['Jakutien', 'Region Krasnojarsk', 'Oblast Irkutsk', 'Republik Tuwa', 'Region Chabarowsk', 'Oblast Amur',
+        'Jüdische Autonome Oblast', 'Primorje', 'Kore', 'Mongolei', 'Cinna', 'Kasachstan']) {
+        await expect(catalogue.getByRole('article').filter({ has: page.getByRole('heading', { name, exact: true }) })).toContainText('20 Baxx');
+    }
     await expect(catalogue.getByRole('article').filter({ hasText: 'Virginia' })).toContainText('30 Baxx');
     await expect(catalogue.getByRole('article').filter({ hasText: 'Floydaa' })).toContainText('30 Baxx');
     await expect(catalogue.getByRole('article').filter({ hasText: 'Maryland' })).toContainText('30 Baxx');
@@ -226,6 +233,36 @@ countryTest('a member unlocks the map, Sveedi in the fog and Suizza in the catal
     if (await choice.isVisible()) await choice.click();
     await expect(dialog).toContainText('Dir fehlen noch');
     await expect(dialog.locator('[data-country-confirm]')).toBeHidden();
+});
+
+test('the free Kratersee leads to one paid shore and its Z12 sites', async ({ page }) => {
+    test.setTimeout(120_000);
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await login(page, fixture('search-buyer').email);
+    await openWorldMap(page);
+    await ready(page, '[data-maddraxiversum-map]');
+    const guide = page.locator('[data-kratersee]');
+    const start = page.getByRole('button', { name: 'Kratersee erkunden' });
+    await start.press('Enter');
+    await expect(page.locator('[data-guide-card]')).toContainText('Grundzugang · Kostenlos');
+    await guide.getByRole('button', { name: 'Standort des Wandlers' }).click();
+    await expect(page.locator('#place-title')).toHaveText('Standort des Wandlers');
+    await expect(guide).not.toContainText('Kristallfestung');
+    await guide.getByRole('button', { name: 'Jakutien · 20 Baxx' }).click();
+    const dialog = page.locator('[data-country-dialog]');
+    await expect(dialog).toContainText('50 Baxx. Danach bleiben 30 Baxx.');
+    await dialog.getByRole('button', { name: 'Für 20 Baxx freischalten' }).click();
+    await purchased(page, 'jakutien');
+    await expect(page.locator('[data-guide-card]')).toContainText('Z5 · Jakutien');
+    await expect(guide.getByRole('button', { name: 'Mongolei · 20 Baxx' })).toBeVisible();
+    await guide.getByRole('button', { name: 'Kristallfestung' }).click();
+    await expect(page.locator('#place-title')).toHaveText('Kristallfestung');
+    await expect(page.locator('#map .leaflet-control-zoom-in')).toHaveAttribute('aria-disabled', 'true');
+    await page.setViewportSize({ width: 390, height: 844 });
+    await expect(page.locator('#map-settings')).toBeHidden();
+    await guide.getByRole('button', { name: 'Zur Weltkarte' }).click();
+    await expect(guide).toBeHidden();
+    await expect(page.getByRole('button', { name: 'Kartensteuerung' })).toBeFocused();
 });
 
 countryTest('admin world view hides offers and a price change requires a fresh confirmation', async ({ page }) => {
@@ -1547,7 +1584,9 @@ test('Expedition and Kratersee switch independently and clear private route deta
     await cycle('Kartennebel').check();
     await expect(card).toBeHidden();
     await expect(page.locator('[data-journey-books]')).toBeEmpty();
-    await expect(page.locator('[data-novel="82"], .journey-estimate')).toHaveCount(0);
+    await expect(page.getByRole('button', { name: /Flucht durch die Taiga/ })).toHaveCount(0);
+    await openBook(/Das Geheimnis der Kristalle/);
+    await expect(page.locator('[data-novel="82"]')).toHaveAttribute('aria-pressed', 'true');
 });
 
 test('journeys keep selected markers clear of both panels and offer overlapping stages', async ({ page }) => {

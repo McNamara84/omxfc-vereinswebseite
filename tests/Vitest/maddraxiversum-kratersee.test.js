@@ -11,7 +11,8 @@ function mount(data, offers, purchased) {
     document.body.innerHTML = `<section>
         <div id="map"></div>
         <nav data-kratersee hidden><div data-shores></div><div data-stages></div><button data-close-guide></button></nav>
-        <button data-open-guide hidden></button>
+        <button aria-controls="map-settings"></button>
+        <div id="map-settings"><button data-open-guide hidden></button></div>
         <input data-maddraxiversum-fog type="checkbox" checked>
         <aside data-guide-card hidden><small></small><h2 tabindex="-1"></h2><p></p><a></a><button data-guide-next></button></aside>
     </section>`;
@@ -105,4 +106,7 @@ it('resumes an unlocked shore on Z5 after a purchase', () => {
     const { map } = mount(guide, undefined, 'jakutien');
     expect(map.setView).toHaveBeenCalledWith([66, 133], 5, { animate: false });
     expect(find('h2').textContent).toBe('Jakutien');
+    find('#map-settings').hidden = true;
+    find('[data-close-guide]').click();
+    expect(document.activeElement).toBe(find('[aria-controls="map-settings"]'));
 });

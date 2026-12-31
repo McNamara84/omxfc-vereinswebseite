@@ -121,7 +121,8 @@ export function mountKratersee(root, map, places, signal, purchased) {
         places.close();
         map.invalidateSize({ animate: false, pan: false });
         map.setView(previous.center, previous.zoom, { animate: false });
-        start.focus({ preventScroll: true });
+        const trigger = start.closest('[hidden]') ? find('[aria-controls="map-settings"]') : start;
+        trigger.focus({ preventScroll: true });
     }, { signal });
     root.addEventListener('countryofferschange', drawOffers, { signal });
     toggle?.addEventListener('change', drawOffers, { signal });
