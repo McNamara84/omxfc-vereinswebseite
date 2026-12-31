@@ -171,6 +171,27 @@ test('incomplete tour remains open and Later can be resumed', async ({ page }) =
     expect(fixture('inspect', String(member.userId))).toMatchObject({ points: 0, grants: 0, completed: 'in_progress' });
 });
 
+test('saving right after typing keeps the new value on a slow connection', async ({ page }) => {
+    test.setTimeout(90_000);
+    const member = fixture('empty');
+    await login(page, member.email);
+    await page.locator('#tour-runner-skip').click();
+    await expect(page.locator('#tour-runner-panel')).toBeHidden();
+    await page.goto('/user/profile');
+    await dismissMenuTour(page);
+    await page.route(/\/livewire[^/]*\/update/, async route => {
+        await new Promise(resolve => setTimeout(resolve, 700));
+        await route.continue();
+    });
+    const figure = page.locator('#lieblingsfigur');
+    await figure.fill(member.values.lieblingsfigur);
+    await page.locator('[data-tour-profile-key="profile-series-save"]').click();
+    await expect(page.locator('[data-profile-series-completion]')).toContainText('1 von 11', { timeout: 15_000 });
+    await expect(figure).toHaveValue(member.values.lieblingsfigur);
+    await page.reload();
+    await expect(figure).toHaveValue(member.values.lieblingsfigur);
+});
+
 test('an already complete profile with old tour completion earns the new bonus', async ({ page }) => {
     test.setTimeout(90_000);
     const member = fixture('complete');

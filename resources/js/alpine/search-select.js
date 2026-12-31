@@ -8,6 +8,9 @@ export function registerSearchSelect(Alpine) {
         let timer;
         let request = 0;
         let searched = null; // Text, zu dem die Treffer gehören
+        let settling = null;
+        let form;
+        let holdSubmit;
 
         return {
             selected: '',
@@ -17,9 +20,23 @@ export function registerSearchSelect(Alpine) {
             status: '',
 
             init() {
-                this.selected = this.$refs.input.value;
+                this.selected = this.text();
+                // Wer tippt und gleich speichert, soll den neuen Wert speichern und nicht den alten.
+                holdSubmit = async event => {
+                    if (!settling && this.text() === this.selected) return;
+                    event.preventDefault();
+                    event.stopImmediatePropagation();
+                    if (holdSubmit.waiting) return;
+                    holdSubmit.waiting = true;
+                    await (settling ?? this.finish());
+                    holdSubmit.waiting = false;
+                    form.requestSubmit();
+                };
+                form = this.$refs.input.form;
+                form?.addEventListener('submit', holdSubmit, true);
             },
             destroy() {
+                form?.removeEventListener('submit', holdSubmit, true);
                 this.forget();
             },
 
@@ -57,6 +74,7 @@ export function registerSearchSelect(Alpine) {
                     : total ? `${total} Treffer` : 'Nichts gefunden.';
             },
             select(value) {
+                value = value.trim();
                 this.forget();
                 this.$refs.input.value = value;
                 if (value === this.selected) return;
@@ -79,6 +97,13 @@ export function registerSearchSelect(Alpine) {
                 if (!hit) {
                     this.status = failed || `„${text}“ steht nicht in der Liste.${this.selected && ' Die bisherige Angabe bleibt.'}`;
                 }
+            },
+            finish() {
+                const run = this.settle().finally(() => {
+                    if (settling === run) settling = null;
+                });
+                settling = run;
+                return run;
             },
             move(step) {
                 if (!this.options.length) return this.search();
@@ -107,7 +132,7 @@ export function registerSearchSelect(Alpine) {
                 },
                 '@blur'() {
                     this.open = false;
-                    this.settle();
+                    this.finish();
                 },
                 '@keydown.down.prevent'() {
                     this.move(1);
@@ -117,7 +142,7 @@ export function registerSearchSelect(Alpine) {
                 },
                 '@keydown.enter'(event) {
                     if (this.open && this.active >= 0) this.select(this.options[this.active]);
-                    else if (this.text() !== this.selected) this.settle();
+                    else if (this.text() !== this.selected) this.finish();
                     else return;
                     event.preventDefault();
                 },

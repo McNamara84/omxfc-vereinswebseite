@@ -156,6 +156,58 @@ describe('searchSelect', () => {
         expect(submits).toBe(0);
     });
 
+    describe('saving right after typing', () => {
+        let answer;
+        const save = () => document.querySelector('button').click();
+        const enter = text => {
+            field().value = text;
+            field().dispatchEvent(new Event('input', { bubbles: true }));
+        };
+        beforeEach(() => {
+            search = vi.fn(() => new Promise((resolve, reject) => { answer = { resolve, reject }; }));
+            set = vi.fn(() => expect(submits).toBe(0));
+        });
+
+        it('waits for the running search and saves the new value once', async () => {
+            enter('Matti');
+            await leave();
+            save();
+            save();
+            await flush();
+            expect(submits).toBe(0);
+            answer.resolve({ options: ['Matti'], total: 1 });
+            await flush();
+            expect(set.mock.calls).toEqual([['state.lieblingsfigur', 'Matti', false]]);
+            expect(submits).toBe(1);
+        });
+
+        it('settles the text even if the field was never left', async () => {
+            enter('Matti');
+            document.querySelector('form').requestSubmit();
+            answer.resolve({ options: ['Matti'], total: 1 });
+            await flush();
+            expect(set).toHaveBeenCalledWith('state.lieblingsfigur', 'Matti', false);
+            expect(submits).toBe(1);
+        });
+
+        it('still saves the other fields if the search fails', async () => {
+            enter('Matti');
+            await leave();
+            save();
+            answer.reject(new Error('offline'));
+            await flush();
+            expect(submits).toBe(1);
+            expect(set).not.toHaveBeenCalled();
+            expect(field().value).toBe('Aruula');
+            expect(status()).toBe('Die Suche ist gerade nicht erreichbar.');
+        });
+
+        it('does not hold back the form without an open search', async () => {
+            save();
+            expect(submits).toBe(1);
+        });
+    });
+
     it('clearing the field clears the value', async () => {
         await type('');
         expect(search).not.toHaveBeenCalled();
