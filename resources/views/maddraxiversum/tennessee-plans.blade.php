@@ -1,8 +1,5 @@
-{{-- Die Zeichnungen bleiben zusammen mit dem Ortsatlas in der privaten Kartenantwort. --}}
 @php
-    $drawing = static fn (string $file): string => 'data:image/svg+xml;base64,'.base64_encode(
-        file_get_contents(resource_path("maps/maddraxiversum/tennessee/{$file}.svg"))
-    );
+    $drawing = static fn (string $file): string => route('maddraxiversum.region-plan-drawing', [$atlas, $file]).$reviewQuery;
 @endphp
 <div data-plan-profile hidden class="tn-plans"
      style="--tn-pin: url('{{ $drawing('nummer') }}'); --tn-history: url('{{ $drawing('nummer-alt') }}')">
@@ -17,7 +14,7 @@
             <div class="tn-sketch">
                 <div class="tn-art" aria-hidden="true">
                     @foreach ($sheet['drawing']['layers'] as $layer)
-                        <img src="{{ $drawing($layer) }}" alt="">
+                        <img src="{{ $drawing($layer) }}" alt="" loading="lazy">
                     @endforeach
                     @if ($key === 'bruecken')
                         {{-- Drei Hüttenringe mit vier freien Zugängen zum Kirchplatz im Jahr 2517. --}}

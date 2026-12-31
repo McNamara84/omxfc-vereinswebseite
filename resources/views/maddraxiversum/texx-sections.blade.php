@@ -8,8 +8,8 @@
                 <h3>{{ $drawing['title'] }}</h3>
             </div>
             <div class="texx-cutaway">
-                <img alt="" width="460" height="513"
-                     src="data:image/svg+xml;base64,{{ base64_encode(file_get_contents(resource_path("maps/maddraxiversum/texx/{$key}.svg"))) }}">
+                <img alt="" width="460" height="513" loading="lazy"
+                     src="{{ route('maddraxiversum.region-plan-drawing', [$atlas, $key]).$reviewQuery }}">
                 <div class="texx-levels">
                     @foreach ($sheet['points'] as $point)
                         @php($site = $plan['sites'][$point['site']])

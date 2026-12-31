@@ -73,6 +73,12 @@ trait MaddraxiversumControllerTestFixtures
         return $user;
     }
 
+    /** Katalog eines Regionsplans, wie ihn der Browser beim Öffnen des Plans erhält. */
+    private function regionPlan(string $atlas, string $query = ''): array
+    {
+        return $this->get(route('maddraxiversum.region-plan', $atlas).$query)->assertOk()->viewData('plan');
+    }
+
     private function startMission(User $user): void
     {
         $this->postJson('/mission/starten', ['name' => 'Testmission', 'origin' => 'A', 'destination' => 'B', 'travel_duration' => 10, 'mission_duration' => 20]);

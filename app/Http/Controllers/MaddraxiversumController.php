@@ -20,6 +20,7 @@ use App\Services\WebsiteFeedback\MapFeedbackLink;
 use App\Support\MaddraxiversumAtlas;
 use App\Support\MaddraxiversumFog;
 use App\Support\MaddraxiversumPlaces;
+use App\Support\MaddraxiversumRegionPlan;
 use Carbon\Carbon;
 use Carbon\CarbonImmutable;
 use GdImage;
@@ -109,7 +110,7 @@ class MaddraxiversumController extends Controller
             'inseln' => $fog && ($fog->allows('sveedi') || $context['canRevealWorld']) && MaddraxiversumAtlas::Inseln->available(),
             'personalInseln' => $fog?->allows('sveedi'),
             'review' => $review,
-            'reviewQuery' => $review === null ? '' : '?'.http_build_query(['review' => $request->query('review')]),
+            'reviewQuery' => $this->reviewQuery($request, $review),
             'canSearch' => $context['search'],
             'places' => $catalog,
             'placePreviews' => $places?->previews(array_column($offers, 'country')) ?? [],
@@ -168,6 +169,48 @@ class MaddraxiversumController extends Controller
             'canRevealWorld' => $context['canRevealWorld'],
             'rewardConfiguration' => $this->maddraxiversumBaxxService->getMemberConfiguration(),
         ], 200, ['Cache-Control' => 'private, no-store']);
+    }
+
+    /** Ortsatlas einer Region als fertiges HTML, das der Browser beim Öffnen in die Karte einsetzt. */
+    public function regionPlan(Request $request, MaddraxiversumRegionPlan $atlas): Response
+    {
+        $context = $this->authorizeRegionPlan($request, $atlas);
+
+        return response()->view('maddraxiversum.city-plan', [
+            'plan' => $this->planCatalog($atlas->value, $context['cycles'], $context['canRevealWorld']),
+            'atlas' => $atlas->value,
+            'name' => $atlas->label(),
+            'title' => $atlas->title(),
+            'review' => $context['review'],
+            'reviewQuery' => $this->reviewQuery($request, $context['review']),
+            'canRevealWorld' => $context['canRevealWorld'],
+        ], 200, ['Cache-Control' => 'private, no-store']);
+    }
+
+    public function regionPlanDrawing(Request $request, MaddraxiversumRegionPlan $atlas, string $drawing): Response
+    {
+        $this->authorizeRegionPlan($request, $atlas);
+        abort_unless(is_file($atlas->drawing($drawing)), 404);
+
+        return response()->file($atlas->drawing($drawing), [
+            'Content-Type' => 'image/svg+xml', 'Cache-Control' => 'private, no-store',
+        ])->setPrivate();
+    }
+
+    /** @return array{review: ?array, canRevealWorld: bool, cycles: list<int>} */
+    private function authorizeRegionPlan(Request $request, MaddraxiversumRegionPlan $atlas): array
+    {
+        $context = $this->mapContext($request);
+        $fog = $context['fog'];
+        abort_unless($fog !== null && ($context['canRevealWorld'] || $fog->allows($atlas->country())), 403);
+
+        return ['review' => $context['review'], 'canRevealWorld' => $context['canRevealWorld'], 'cycles' => $context['cycles']];
+    }
+
+    /** Nachgeladene Kartendaten brauchen denselben Rückmeldungs-Link wie die Seite. */
+    private function reviewQuery(Request $request, ?array $review): string
+    {
+        return $review === null ? '' : '?'.http_build_query(['review' => $request->query('review')]);
     }
 
     public function purchaseCountry(Request $request, string $country): JsonResponse
