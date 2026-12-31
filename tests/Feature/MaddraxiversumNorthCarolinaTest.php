@@ -37,7 +37,7 @@ test('North Carolina costs 15 Baxx and grants the six places and private atlas i
     $page = $this->get('/maddraxiversum')->assertOk();
     expect($page->viewData('regionPlans'))->toBe(['north-carolina']);
     $this->get('/maddraxiversum/plan/north-carolina')->assertOk()->assertSee('Croatoan');
-    $places = collect($page->viewData('places'))->where('planAtlas', 'north-carolina');
+    $places = collect($this->mapPlaces())->where('planAtlas', 'north-carolina');
     expect($places->pluck('minZoom', 'name')->all())->toBe([
         'Ashville' => 7, 'Raleigh' => 7, 'Pass' => 10, 'Militärdepot' => 10, 'Roanoke' => 10, 'XL-339' => 10,
     ]);

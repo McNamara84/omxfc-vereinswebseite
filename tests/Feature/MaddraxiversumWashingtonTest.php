@@ -36,7 +36,7 @@ test('Washington costs 20 Baxx and grants three markers independently of Oregon 
     $map = $this->get('/maddraxiversum')->assertOk();
     expect($map->viewData('regionPlans'))->toBe(['washington']);
     /** @var list<array{name: string, minZoom: int, planAtlas?: string, cityPlan?: string}> $allPlaces */
-    $allPlaces = $map->viewData('places');
+    $allPlaces = $this->mapPlaces();
     $places = collect($allPlaces)->where('planAtlas', 'washington');
     expect($places->pluck('minZoom', 'name')->all())->toBe(['Sjettle' => 6, 'Spees’Nhidl' => 11, 'Nih’wana' => 10])
         ->and($places->pluck('cityPlan')->all())->toBe(['sjettle', 'eiswand', 'nihwana'])

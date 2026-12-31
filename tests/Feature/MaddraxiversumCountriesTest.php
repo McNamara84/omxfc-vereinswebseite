@@ -87,7 +87,7 @@ test('the catalogue and fog charge the same wallet only once in any order', func
         ->assertDontSee(['Kalskroona', 'Züri', 'Amerdaam', 'Plymeth']);
     $initial = $this->get('/maddraxiversum')->assertOk()->assertDontSee(['Kalskroona', 'Züri', 'Amerdaam', 'Plymeth']);
     expect($initial->headers->get('Cache-Control'))->toContain('private', 'no-store')
-        ->and($initial->viewData('places'))->toHaveCount(59)
+        ->and($this->mapPlaces())->toHaveCount(59)
         ->and(array_column($initial->viewData('offers'), 'cost'))->toBe($countryPrices)
         ->and(array_column($initial->viewData('cycleOffers'), 'cost'))->toBe([10, 10, 10]);
     $url = route('maddraxiversum.purchase', 'sveedi');
@@ -97,14 +97,14 @@ test('the catalogue and fog charge the same wallet only once in any order', func
     expect($service->getAvailableBaxx($user))->toBe(20);
     $this->get('/maddraxiversum/orte')->assertOk()->assertSee('Kalskroona')->assertDontSee(['Züri', 'Kobenhachen']);
     $map = $this->get('/maddraxiversum')->assertOk()->assertDontSee(['Züri', 'Kobenhachen']);
-    expect($map->viewData('places'))->toHaveCount(72)
+    expect($this->mapPlaces())->toHaveCount(72)
         ->and(array_column($map->viewData('offers'), 'country'))->not->toContain('sveedi');
     Livewire::test(BelohnungenIndex::class)->set('area', 'maddraxiversum')->call('purchase', $suizza->id, 20)
         ->set('filter', 'freigeschaltet')->assertSee('Suizza')->assertSee('Sveedi')->assertDontSee('Doyzland');
     $this->postJson(route('maddraxiversum.purchase', 'suizza'), ['cost' => 20])->assertUnprocessable();
     $map = $this->actingAs($user->fresh())->get('/maddraxiversum')->assertOk();
     $this->get('/maddraxiversum/orte')->assertOk()->assertSee(['Kalskroona', 'Züri']);
-    expect($map->viewData('places'))->toHaveCount(77)
+    expect($this->mapPlaces())->toHaveCount(77)
         ->and($map->viewData('offers'))->toHaveCount(count(MaddraxiversumAccess::COUNTRIES) - 2)
         ->and($service->getAvailableBaxx($user))->toBe(0)
         ->and(RewardPurchase::where('user_id', $user->id)->count())->toBe(3)
@@ -122,8 +122,8 @@ test('honorary membership grants only the base and country purchases survive los
     $base->update(['is_active' => true]);
     $this->postJson(route('maddraxiversum.purchase', 'britana'), ['cost' => 50])->assertCreated();
     $this->get('/maddraxiversum/orte')->assertOk()->assertSee(['Plymeth', 'Subplymouth II'])->assertDontSee(['Caalaj', 'Le Havre']);
-    $map = $this->get('/maddraxiversum')->assertOk()->assertDontSee(['Caalaj', 'Le Havre']);
-    expect($map->viewData('places'))->toHaveCount(105)->and($service->getAvailableBaxx($user))->toBe(100);
+    $this->get('/maddraxiversum')->assertOk()->assertDontSee(['Caalaj', 'Le Havre']);
+    expect($this->mapPlaces())->toHaveCount(105)->and($service->getAvailableBaxx($user))->toBe(100);
     Team::membersTeam()->users()->updateExistingPivot($user->id, ['role' => 'Mitglied']);
     $this->actingAs($user->fresh())->get('/maddraxiversum')->assertViewHas('showMap', false);
     Livewire::test(BelohnungenIndex::class)->set('area', 'maddraxiversum')->assertSee('Gekauft · Grundzugang fehlt')->call('purchase', $base->id, 100);
@@ -235,7 +235,7 @@ test('a migration and seeding preserve old purchases, country prices and manual 
         ->and(Reward::active()->whereIn('slug', MaddraxiversumAccess::slugs())->count())->toBe(count(MaddraxiversumAccess::slugs()) - 1)
         ->and(app(RewardService::class)->getAvailableBaxx($user))->toBe(0);
     $map = $this->actingAs($user)->get('/maddraxiversum')->assertOk();
-    expect($map->viewData('places'))->toHaveCount(59)->and($map->viewData('offers'))->toHaveCount(count(MaddraxiversumAccess::COUNTRIES))
+    expect($this->mapPlaces())->toHaveCount(59)->and($map->viewData('offers'))->toHaveCount(count(MaddraxiversumAccess::COUNTRIES))
         ->and($map->viewData('offers')[2]['notice'])->toBe('Erscheint mit dem nächsten Update');
     $region->update(['is_active' => false]);
     $extension->down();

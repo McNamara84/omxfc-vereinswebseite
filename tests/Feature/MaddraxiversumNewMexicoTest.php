@@ -37,7 +37,7 @@ test('New Mexico costs 30 Baxx and grants its sites without Texx or Meeraka jour
     $page = $this->get('/maddraxiversum')->assertOk();
     expect($page->viewData('regionPlans'))->toBe(['new-mexico']);
     $this->get('/maddraxiversum/plan/new-mexico')->assertOk()->assertSee('Déposito')->assertSee('Arkosphäre');
-    $places = collect($page->viewData('places'))->where('planAtlas', 'new-mexico')->keyBy('name');
+    $places = collect($this->mapPlaces())->where('planAtlas', 'new-mexico')->keyBy('name');
     expect($places)->toHaveCount(22)
         ->and($places->only(['Déposito', 'Corona', 'Silver City', 'Las Cruces', 'Elpaaso']))->toBeEmpty()
         ->and($places['Zugang zum Zweiten Eden'])->toMatchArray(['minZoom' => 12, 'cityPlan' => 'tiefenplan'])

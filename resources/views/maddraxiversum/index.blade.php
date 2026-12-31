@@ -103,10 +103,8 @@
                         In der Mitte liegt der geografische Nordpol des bisherigen Gradnetzes.</figcaption>
                 </figure>
             </dialog>
-            @foreach ($places as $place)
-                @isset($place['plan'])
-                    @include('maddraxiversum.place-plan')
-                @endisset
+            @foreach ($placePlans as $place)
+                @include('maddraxiversum.place-plan')
             @endforeach
             @include('maddraxiversum.feedback')
             @if ($offers || $cycleOffers || $searchOffer)

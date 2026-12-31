@@ -35,8 +35,8 @@ test('personal map layers do not leak through identical URLs or the admin world 
         $tile = $this->get('/maddraxiversum/karte/ittalya/12/2224/1277')->assertOk();
         expect(imagecolorat(imagecreatefromstring($tile->streamedContent()), 212, 250) !== 0)->toBe($visible);
     }
-    $world = $this->actingAs($admin)->get('/maddraxiversum')->assertViewHas('canRevealWorld', true);
-    $places = $world->viewData('places');
+    $this->actingAs($admin)->get('/maddraxiversum')->assertViewHas('canRevealWorld', true);
+    $places = $this->mapPlaces();
     $catalog = File::json(resource_path('maps/maddraxiversum/places.json'));
     expect(array_column($places, 'name'))->toEqualCanonicalizing(array_column($catalog, 'name'))
         ->and(array_filter($places, fn ($place) => $place['visibleWithFog']))->toHaveCount(59);
@@ -70,9 +70,9 @@ test('Sylt and the MX 9 leg respect Doyzland and Suizza independently', function
 
 test('both Sveedi cards mention Beelinn only with Doyzland unlocked', function (): void {
     foreach ([['sveedi'], ['sveedi', 'doyzland']] as $countries) {
-        $map = $this->actingAs($this->unlockedMapMember($countries))->get('/maddraxiversum')->assertOk()->assertDontSee('fogText');
+        $this->actingAs($this->unlockedMapMember($countries))->get('/maddraxiversum')->assertOk()->assertDontSee('fogText');
         $this->get('/maddraxiversum/orte')->assertOk()->assertDontSee('fogText');
-        $places = collect($map->viewData('places'));
+        $places = collect($this->mapPlaces());
         $world = collect((new MaddraxiversumPlaces(new MaddraxiversumFog($countries)))->catalog(true));
         foreach (['Upsalaa', 'Gustaavs-Bunker'] as $name) {
             $description = $places->sole('name', $name)['description'];

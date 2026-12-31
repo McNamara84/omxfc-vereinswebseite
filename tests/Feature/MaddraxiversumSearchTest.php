@@ -174,9 +174,9 @@ test('present-day place names follow the search and the visibility of their plac
         ->and($base->previews(['maryland'])[0])->not->toHaveKey('searchNames');
 
     $this->actingAs($member = $this->unlockedMapMember([]));
-    expect(collect($this->get('/maddraxiversum')->viewData('places'))->pluck('searchNames')->filter()->all())->toBe([]);
+    expect(collect($this->mapPlaces())->pluck('searchNames')->filter()->all())->toBe([]);
     $this->grantMapSearch($member);
-    expect(collect($this->get('/maddraxiversum')->viewData('places'))->firstWhere('name', 'Rooma')['searchNames'])->toBe(['Rom']);
+    expect(collect($this->mapPlaces())->firstWhere('name', 'Rooma')['searchNames'])->toBe(['Rom']);
 });
 
 test('only an unlocked search puts the search field on the map', function (): void {

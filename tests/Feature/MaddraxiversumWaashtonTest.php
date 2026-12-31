@@ -40,7 +40,7 @@ test('Thul’Izela unlocks the three island sites and the local stages of MX 28 
     expect(app(RewardService::class)->getAvailableBaxx($buyer))->toBe(0);
     $visible = imagecreatefromstring($this->get($tile)->assertOk()->streamedContent());
     expect(imagecolorat($visible, 214, 18))->toBeGreaterThan(0);
-    $places = collect($this->get('/maddraxiversum')->assertOk()->viewData('places'))->keyBy('name');
+    $places = collect($this->mapPlaces())->keyBy('name');
     expect($places)->toHaveCount(62)
         ->and($places['Thul’reygavee']['nearby'])->toBe(['Eiskuppel'])
         ->and($places['Lager der Izekos'])->toMatchArray(['minZoom' => 9, 'lat' => 64.0085, 'lon' => -22.251])
@@ -90,7 +90,7 @@ test('the Potomac, Waashton and the selected west bank sites require the separat
     $map = $this->get('/maddraxiversum')->assertOk();
     expect($map->viewData('regionPlans'))->toBe(['waashton']);
     $this->get('/maddraxiversum/plan/waashton')->assertOk()->assertSee('data-city-plan')->assertSee('Foggy Bottom');
-    $places = collect($map->viewData('places'))->whereNotNull('cityPlan')->keyBy('name');
+    $places = collect($this->mapPlaces())->whereNotNull('cityPlan')->keyBy('name');
     expect($places->keys()->all())->toEqualCanonicalizing([
         'Waashton', 'Pentagon-Bunker', 'Hydritenstation', 'Maarina am Tidal Basin', 'Mayfair', 'Eerokaar', 'Takeo Industries',
     ])->and($places['Hydritenstation']['type'])->toBe('station')

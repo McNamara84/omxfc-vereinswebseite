@@ -40,7 +40,7 @@ test('Virginia unlocks the nineteen places and terrain for 30 Baxx separately fr
     $this->get($plan)->assertOk();
     $map = $this->get('/maddraxiversum')->assertOk();
     expect($map->viewData('regionPlans'))->toBe(['virginia']);
-    $names = array_column($map->viewData('places'), 'name');
+    $names = array_column($this->mapPlaces(), 'name');
     expect($names)->toContain('Armystan', 'Beverley Creek', 'Hillside', 'WCA Freedom', 'Pettigrews Bunker', 'Kleine Stadt', 'Portsmouth (Virginia)')
         ->not->toContain('Waashton', 'Pentagon-Bunker', 'Takeo Industries', 'Portsmouth');
     $levels = $this->getJson(route('maddraxiversum.labels', 'ittalya'))->assertOk()->json('levels');

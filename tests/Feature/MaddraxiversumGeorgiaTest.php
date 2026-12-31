@@ -37,7 +37,7 @@ test('Georgia costs 10 Baxx and grants all four places and the atlas only once',
     $page = $this->get('/maddraxiversum')->assertOk();
     expect($page->viewData('regionPlans'))->toBe(['georgia']);
     $this->get('/maddraxiversum/plan/georgia')->assertOk()->assertSee('Hardins Haus');
-    $places = collect($page->viewData('places'))->where('planAtlas', 'georgia');
+    $places = collect($this->mapPlaces())->where('planAtlas', 'georgia');
     expect($places->pluck('minZoom', 'name')->all())->toBe([
         'Alentaa' => 7, 'Alter Flughafen' => 10, 'Sutton-Farm' => 10, 'Dorf bei der Farm' => 12,
     ]);

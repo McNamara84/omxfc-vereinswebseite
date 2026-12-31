@@ -37,7 +37,7 @@ test('Arkansas costs 10 Baxx once and grants its two sites without Tennessee or 
     $page = $this->get('/maddraxiversum')->assertOk();
     expect($page->viewData('regionPlans'))->toBe(['arkansas']);
     $this->get('/maddraxiversum/plan/arkansas')->assertOk()->assertSee('Steinviadukt');
-    $places = collect($page->viewData('places'))->where('planAtlas', 'arkansas');
+    $places = collect($this->mapPlaces())->where('planAtlas', 'arkansas');
     expect($places->pluck('minZoom', 'name')->all())->toBe(['Steinviadukt' => 8, 'Westufer' => 12])
         ->and($places->pluck('type', 'name')->all())->toBe(['Steinviadukt' => 'site', 'Westufer' => 'history']);
     $planSections = $this->regionPlan('arkansas')['sections'];
@@ -67,8 +67,8 @@ test('the Arkansas bank and Memvess follow separate unlocks even in the same pla
         ->and($arkansas->contains(35.065, -100.46))->toBeFalse();
     $url = route('maddraxiversum.arkansas', ['ittalya', 'westufer']);
     foreach ([['arkansas'], ['arkansas', 'tennessee']] as $regions) {
-        $map = $this->actingAs($this->unlockedMapMember($regions))->get('/maddraxiversum')->assertOk();
-        $places = collect($map->viewData('places'))->pluck('name');
+        $this->actingAs($this->unlockedMapMember($regions))->get('/maddraxiversum')->assertOk();
+        $places = collect($this->mapPlaces())->pluck('name');
         expect($places->contains('Memvess'))->toBe(count($regions) === 2)
             ->and($places->filter(fn ($name) => $name === 'Westufer'))->toHaveCount(1);
         $image = imagecreatefromstring($this->get($url)->assertOk()->streamedContent());

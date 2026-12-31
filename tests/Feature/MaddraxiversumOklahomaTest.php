@@ -37,7 +37,7 @@ test('Oklahoma costs 30 Baxx separately from Meeraka and the adjacent states', f
     $map = $this->get('/maddraxiversum')->assertOk();
     expect($map->viewData('regionPlans'))->toBe(['oklahoma']);
     $this->get('/maddraxiversum/plan/oklahoma')->assertOk()->assertSee('Orginali Street')->assertSee('HOWAHKANS BERICHT');
-    $places = collect($map->viewData('places'))->where('planAtlas', 'oklahoma')->keyBy('name');
+    $places = collect($this->mapPlaces())->where('planAtlas', 'oklahoma')->keyBy('name');
     expect($places)->toHaveCount(7)
         ->and($places['Bahnhof']['layouts'][12]['offset'])->toBe([38, 51])
         ->and($places['Tinker Air Force Base'])->toMatchArray(['minZoom' => 10, 'type' => 'history'])

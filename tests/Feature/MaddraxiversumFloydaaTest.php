@@ -41,7 +41,7 @@ test('Floydaa protects the eight sites and the inland lake separately from the f
     $this->get('/maddraxiversum/orte')->assertOk()->assertSee('Tor’is')->assertDontSee('Bootsgrotte');
     expect($map->viewData('regionPlans'))->toBe(['floydaa']);
     $this->get('/maddraxiversum/plan/floydaa')->assertOk()->assertSee('Tor’is')->assertSee('Bunker Canaral');
-    $names = array_column($map->viewData('places'), 'name');
+    $names = array_column($this->mapPlaces(), 'name');
     expect($names)->toContain('Jacs', 'Titusville', 'Taampa', 'Laago', 'Peersburg', 'Kennedy Space Center', 'Tor’is', 'Bunker Canaral')
         ->not->toContain('Gainesville', 'Orlando', 'Miami', 'Perrine', 'Fort Lauderdale');
     $base = new MaddraxiversumFog;

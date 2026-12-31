@@ -53,7 +53,7 @@ test('Maryland keeps the bay and island free but protects the island sheet and t
     expect($map->viewData('regionPlans'))->toBe(['maryland']);
     $this->get('/maddraxiversum/plan/maryland')->assertOk()->assertSee('Bootsgrotte')->assertSee('Morrowhill Manor')
         ->assertDontSee('Foggy Bottom');
-    $sites = collect($map->viewData('places'))->where('planAtlas', 'maryland');
+    $sites = collect($this->mapPlaces())->where('planAtlas', 'maryland');
     expect($sites)->toHaveCount(7)->and($sites->pluck('cityPlan')->all())->toEqualCanonicalizing(array_keys($this->regionPlan('maryland')['sections']))
         ->and($fog->contains(38.895, -77.036667))->toBeFalse()
         ->and($fog->contains(40.0185, -78.618))->toBeFalse();

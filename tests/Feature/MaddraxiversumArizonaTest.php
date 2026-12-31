@@ -39,7 +39,7 @@ test('Arizona costs 20 Baxx and grants one Dam without the neighbouring states o
     $catalog = $this->regionPlan('arizona');
     $sections = $catalog['sections'];
     expect($sections)->toHaveCount(56)->not->toHaveKeys(['fundort', 'grenze']);
-    $places = collect($map->viewData('places'))->where('planAtlas', 'arizona');
+    $places = collect($this->mapPlaces())->where('planAtlas', 'arizona');
     expect($places)->toHaveCount(13)
         ->and($places->sole('name', 'Dam'))->toMatchArray(['lat' => 36.015996, 'lon' => -114.737797])
         ->and($places->sole('name', 'Serpentine'))->toMatchArray(['minZoom' => 10, 'type' => 'history'])

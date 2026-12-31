@@ -41,7 +41,7 @@ test('Texx costs 10 Baxx and grants ten places and the atlas only once', functio
     $page = $this->get('/maddraxiversum')->assertOk();
     expect($page->viewData('regionPlans'))->toBe(['texx']);
     $this->get('/maddraxiversum/plan/texx')->assertOk()->assertSee('Die Snäkkenfarm');
-    $places = collect($page->viewData('places'))->where('planAtlas', 'texx');
+    $places = collect($this->mapPlaces())->where('planAtlas', 'texx');
     expect($places->pluck('name')->all())->toEqualCanonicalizing([
         'Dallas', 'Saan’tono', 'Hoosten', 'Corpus Christi', 'Amarillo',
         'Elpaaso', 'Fort Woodsboro', 'Alibates', 'Biisonjäger', 'Paradise',

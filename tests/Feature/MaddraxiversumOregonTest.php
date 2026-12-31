@@ -34,7 +34,7 @@ test('Oregon costs 20 Baxx and grants one Pootland marker and both historical pl
     $map = $this->get('/maddraxiversum')->assertOk();
     expect($map->viewData('regionPlans'))->toBe(['oregon']);
     $atlas = $this->regionPlan('oregon');
-    expect(collect($map->viewData('places'))->sole('name', 'Pootland'))
+    expect(collect($this->mapPlaces())->sole('name', 'Pootland'))
         ->toMatchArray(['lat' => 45.52, 'lon' => -122.681944, 'minZoom' => 6, 'planAtlas' => 'oregon', 'cityPlan' => 'pootland'])
         ->and($atlas['sections'])->toHaveCount(24)
         ->and($atlas['sections']['pootland']['next'])->toBe('hafenplan')

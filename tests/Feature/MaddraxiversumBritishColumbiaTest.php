@@ -37,7 +37,7 @@ test('British Columbia costs 20 Baxx and grants three locations independently of
     $map = $this->get('/maddraxiversum')->assertOk();
     expect($map->viewData('regionPlans'))->toBe(['britisch-kolumbien']);
     /** @var list<array{name: string, minZoom: int, planAtlas?: string, cityPlan?: string}> $allPlaces */
-    $allPlaces = $map->viewData('places');
+    $allPlaces = $this->mapPlaces();
     $this->getJson(route('maddraxiversum.journeys', 'ittalya'))->assertOk()
         ->assertDontSee('Wenkuuwa')->assertDontSee('Felseninsel');
     $places = collect($allPlaces)->where('planAtlas', 'britisch-kolumbien');

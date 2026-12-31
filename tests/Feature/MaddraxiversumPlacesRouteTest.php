@@ -5,8 +5,15 @@ declare(strict_types=1);
 namespace Tests\Feature;
 
 use App\Services\WebsiteFeedback\MapFeedbackLink;
+use App\Support\MaddraxiversumFog;
+use App\Support\MaddraxiversumPlaces;
+use Illuminate\Cache\Events\CacheHit;
+use Illuminate\Cache\Events\CacheMissed;
+use Illuminate\Cache\Events\KeyWritten;
 use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Event;
+use Illuminate\Support\Str;
 use Tests\Support\MaddraxiversumPlacesCache;
 use Tests\TestCase;
 
@@ -25,16 +32,63 @@ test('places match the access of the member', function (): void {
 
     $member = $this->unlockedMapMember(['arizona']);
     $this->actingAs($member);
-    $page = $this->get('/maddraxiversum')->assertOk()->assertSee('data-places-url="'.url($url).'"', false)
+    $this->get('/maddraxiversum')->assertOk()->assertSee('data-places-url="'.url($url).'"', false)
         ->assertDontSee('data-places="', false)->assertDontSee('Jourlain');
     $places = $this->getJson($url)->assertOk()->json();
-    expect($places)->toEqual(json_decode(json_encode($page->viewData('places')), true))
-        ->and(array_column($places, 'name'))->toContain('Jourlain')->not->toContain('Sjettle')
+    expect(array_column($places, 'name'))->toContain('Jourlain')->not->toContain('Sjettle')
         ->and(array_filter($places, static fn (array $place): bool => isset($place['searchNames'])))->toBe([]);
 
     $this->grantMapSearch($member);
     expect(array_filter($this->getJson($url)->assertOk()->json(), static fn (array $place): bool => isset($place['searchNames'])))
         ->not->toBeEmpty();
+});
+
+test('opening the map leaves the label positions of all places to the places request', function (): void {
+    $asked = [];
+    Event::listen([CacheHit::class, CacheMissed::class], static function (CacheHit|CacheMissed $event) use (&$asked): void {
+        if (str_starts_with($event->key, 'maddraxiversum.places.')) {
+            $asked[] = $event->key;
+        }
+    });
+    $this->actingAs($this->unlockedMapMember(['sylvaania']));
+    // Das Vorschauzeichen vor Maryland und der Ortsplan von Oorvisto stehen weiterhin in der Seite.
+    $page = $this->get('/maddraxiversum')->assertOk()->assertSee('data-place-plan="Oorvisto"', false);
+    expect(array_column($page->viewData('placePreviews'), 'name'))->toBe(['Insel der Höllenhunde'])
+        ->and($asked)->toBe([]);
+    $this->getJson('/maddraxiversum/orte')->assertOk();
+    expect($asked)->not->toBeEmpty();
+});
+
+test('a place plan needs its region', function (): void {
+    $plan = 'data-place-plan="Oorvisto"';
+    $this->actingAs($this->unlockedMapMember(['arizona']));
+    $this->get('/maddraxiversum')->assertOk()->assertDontSee($plan, false);
+    $admin = $this->actingMember('Admin');
+    $this->purchaseMaddraxiversumReward($admin);
+    $this->actingAs($admin)->get('/maddraxiversum')->assertOk()->assertSee($plan, false);
+});
+
+test('a preview is computed only once', function (): void {
+    $this->actingAs($this->unlockedMapMember([]));
+    $preview = $this->get('/maddraxiversum')->assertOk()->viewData('placePreviews');
+    $written = [];
+    Event::listen(KeyWritten::class, static function (KeyWritten $event) use (&$written): void {
+        $written[] = $event->key;
+    });
+    $hits = [];
+    Event::listen(CacheHit::class, static function (CacheHit $event) use (&$hits): void {
+        $hits[] = Str::beforeLast($event->key, '.');
+    });
+    expect($this->get('/maddraxiversum')->assertOk()->viewData('placePreviews'))->toBe($preview)
+        ->and($hits)->toContain('maddraxiversum.place-previews.v8')
+        ->and(array_filter($written, static fn (string $key): bool => str_starts_with($key, 'maddraxiversum.place')))->toBe([]);
+});
+
+test('a preview is placed like the full place', function (): void {
+    $places = new MaddraxiversumPlaces(new MaddraxiversumFog);
+    $island = collect($places->catalog(true))->sole('name', 'Insel der Höllenhunde');
+    expect($places->previews(['maryland'])[0]['layouts'])->toBe($island['layouts'])
+        ->and($places->previews(['arizona']))->toBe([]);
 });
 
 test('unchanged places answer with 304', function (): void {

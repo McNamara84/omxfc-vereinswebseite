@@ -37,7 +37,7 @@ test('South Carolina costs 10 Baxx and grants both cities without North Carolina
     $page = $this->get('/maddraxiversum')->assertOk();
     expect($page->viewData('regionPlans'))->toBe(['south-carolina']);
     $this->get('/maddraxiversum/plan/south-carolina')->assertOk()->assertSee('Kaliils Lieferung');
-    $places = collect($page->viewData('places'))->where('planAtlas', 'south-carolina');
+    $places = collect($this->mapPlaces())->where('planAtlas', 'south-carolina');
     expect($places->pluck('minZoom', 'name')->all())->toBe(['Coolamba' => 7, 'Chaalston' => 7])
         ->and($places->pluck('cityPlanSite')->all())->toBe(['coolamba', 'chaalston']);
     $this->get($url)->assertOk();

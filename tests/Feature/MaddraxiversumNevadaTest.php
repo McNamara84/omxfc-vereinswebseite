@@ -39,7 +39,7 @@ test('Nevada grants seven places for 20 Baxx and keeps Arizona and the travel st
     expect($sections)->toHaveCount(48)->not->toHaveKeys(['absturz', 'wiedersehen', 'aruula', 'mojave'])
         ->and($catalog['sites'])->not->toHaveKey('reise-absturz')
         ->and(array_column($sections, 'worldLabels'))->toBeEmpty();
-    $places = collect($map->viewData('places'))->where('planAtlas', 'nevada');
+    $places = collect($this->mapPlaces())->where('planAtlas', 'nevada');
     expect($places->pluck('name')->all())->toEqualCanonicalizing([
         'Las Vegas', 'Reeno', 'Nevada State Prison', 'Eden’s Hollow', 'Burbs', 'MA’DALAY’AY', 'SEESAWS PALLAS',
     ])->and($places->sole('name', 'Nevada State Prison')['type'])->toBe('history')
@@ -160,7 +160,7 @@ test('MX 46 reunites both paths in Freemont and MX 47 continues through the sout
         ->and(collect($result->json('legs'))->pluck('title')->all())->toContain('Zurück zur Residenz')
         ->not->toContain('Mit dem Pipe-Kart');
     $this->actingAs($this->unlockedMapMember(['nevada', 'arizona'], [2]));
-    $places = collect($this->get('/maddraxiversum')->assertOk()->viewData('places'));
+    $places = collect($this->mapPlaces());
     expect($places->sole('name', 'Dam')['planAtlas'])->toBe('arizona');
     $result = $this->getJson($url)->assertOk();
     expect(collect($result->json('legs'))->sole('title', 'Mit dem Pipe-Kart')['path'])->toBe($pipe['path']);

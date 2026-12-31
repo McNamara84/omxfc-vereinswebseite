@@ -37,7 +37,7 @@ test('the Northwest Territories purchase costs 20 Baxx and grants one set of pla
     $map = $this->get('/maddraxiversum')->assertOk();
     expect($map->viewData('regionPlans'))->toBe(['nordwest-territorien']);
     /** @var list<array{name: string, minZoom: int, planAtlas?: string, layouts: array<int, array{fogAnchors: list<array{int, int}>}>}> $allPlaces */
-    $allPlaces = $map->viewData('places');
+    $allPlaces = $this->mapPlaces();
     $places = collect($allPlaces)->where('planAtlas', 'nordwest-territorien');
     expect($places)->toHaveCount(8)
         ->and($places->pluck('minZoom', 'name')->all())->toMatchArray([

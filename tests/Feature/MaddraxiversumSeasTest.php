@@ -22,8 +22,8 @@ beforeEach(function (): void {
 
 test('the Nordmeer includes the island settlements and Torkur without a separate purchase', function (): void {
     $user = $this->actingMember('Ehrenmitglied');
-    $map = $this->actingAs($user)->get('/maddraxiversum')->assertOk();
-    $places = collect($map->viewData('places'))->keyBy('name');
+    $this->actingAs($user)->get('/maddraxiversum')->assertOk();
+    $places = collect($this->mapPlaces())->keyBy('name');
     foreach (['Byornia' => 9, 'Skölnirziti' => 10, 'Dorf der Hoggads' => 10, 'Torkur' => 6] as $name => $zoom) {
         expect($places[$name]['minZoom'])->toBe($zoom);
     }
@@ -51,8 +51,8 @@ test('the Nordmeer includes the island settlements and Torkur without a separate
 
 test('the Pazifa-See opens with the map and keeps the adjacent countries private', function (): void {
     $member = $this->actingMember('Ehrenmitglied');
-    $map = $this->actingAs($member)->get('/maddraxiversum')->assertOk();
-    $places = collect($map->viewData('places'))->keyBy('name');
+    $this->actingAs($member)->get('/maddraxiversum')->assertOk();
+    $places = collect($this->mapPlaces())->keyBy('name');
     foreach (['Gilam’esh’gad' => 6, 'Sub’Sisco' => 7, 'Honuulu' => 7, 'Igin’dir' => 7, 'Ahipara' => 7,
         'Sisco South' => 11, 'Forschungsstation' => 12] as $name => $zoom) {
         expect($places[$name]['minZoom'])->toBe($zoom);
@@ -89,9 +89,9 @@ test('the Pazifa-See opens with the map and keeps the adjacent countries private
 
 test('the remaining seas open with the map but do not grant access to neighbouring countries', function (): void {
     $member = $this->actingMember('Ehrenmitglied');
-    $map = $this->actingAs($member)->get('/maddraxiversum')->assertOk()->assertSee('data-polar-overview', false);
+    $this->actingAs($member)->get('/maddraxiversum')->assertOk()->assertSee('data-polar-overview', false);
     /** @var list<array{name: string, nearby?: list<string>, depthProfiles?: array<int, array{centerDepth: int}>}> $markers */
-    $markers = $map->viewData('places');
+    $markers = $this->mapPlaces();
     $places = array_column($markers, null, 'name');
     $profiles = $places['Rymaris']['depthProfiles'] ?? [];
     expect(array_keys($places))
@@ -139,8 +139,8 @@ test('the polar overview requires base access even after an authorized request',
 
 test('the Midaa-See and the Southern Ocean share base access and keep mainland sites private', function (): void {
     $member = $this->actingMember('Ehrenmitglied');
-    $map = $this->actingAs($member)->get('/maddraxiversum')->assertOk();
-    $places = collect($map->viewData('places'))->keyBy('name');
+    $this->actingAs($member)->get('/maddraxiversum')->assertOk();
+    $places = collect($this->mapPlaces())->keyBy('name');
     foreach (['Orbargol' => 'hydrit', 'Arkta' => 'hydrit', 'Basis vor Mombassa' => 'station',
         'Samarco' => 'water', 'Bunker von Singapur' => 'bunker', 'Bunker der Alten' => 'bunker',
         'Schutzraum' => 'bunker'] as $name => $type) {

@@ -37,7 +37,7 @@ test('Yukon costs 20 Baxx independently of British Columbia and the Expedition',
     $map = $this->get('/maddraxiversum')->assertOk();
     expect($map->viewData('regionPlans'))->toBe(['yukon']);
     /** @var list<array{name: string, minZoom: int, planAtlas?: string, cityPlan?: string}> $allPlaces */
-    $allPlaces = $map->viewData('places');
+    $allPlaces = $this->mapPlaces();
     $this->getJson(route('maddraxiversum.journeys', 'ittalya'))->assertOk()
         ->assertDontSee('Citysphere 01')->assertDontSee('Autofriedhof');
     $places = collect($allPlaces)->where('planAtlas', 'yukon');

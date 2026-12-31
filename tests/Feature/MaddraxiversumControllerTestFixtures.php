@@ -74,6 +74,12 @@ trait MaddraxiversumControllerTestFixtures
         return $user;
     }
 
+    /** Alle Orte der Karte, wie sie der Browser nach dem Öffnen nachlädt. */
+    private function mapPlaces(): array
+    {
+        return $this->getJson('/maddraxiversum/orte')->assertOk()->json();
+    }
+
     /** Katalog eines Regionsplans, wie ihn der Browser beim Öffnen des Plans erhält. */
     private function regionPlan(string $atlas, string $query = ''): array
     {

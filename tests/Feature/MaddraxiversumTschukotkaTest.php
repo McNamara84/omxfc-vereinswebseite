@@ -42,7 +42,7 @@ test('Tschukotka costs 20 Baxx and grants one set of places independently of the
     $map = $this->get('/maddraxiversum')->assertOk();
     expect($map->viewData('regionPlans'))->toBe(['tschukotka']);
     /** @var list<array{name: string, minZoom: int, planAtlas?: string, layouts: array<int, array{fogAnchors: list<array{int, int}>}>}> $allPlaces */
-    $allPlaces = $map->viewData('places');
+    $allPlaces = $this->mapPlaces();
     $places = collect($allPlaces)->where('planAtlas', 'tschukotka');
     expect($places)->toHaveCount(2)
         ->and($places->pluck('minZoom', 'name')->all())->toMatchArray([

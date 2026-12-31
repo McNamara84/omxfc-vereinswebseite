@@ -37,7 +37,7 @@ test('Tennessee costs 20 Baxx and grants the five places and private atlas indep
     $page = $this->get('/maddraxiversum')->assertOk();
     expect($page->viewData('regionPlans'))->toBe(['tennessee']);
     $this->get('/maddraxiversum/plan/tennessee')->assertOk()->assertSee('Greaseland');
-    $places = collect($page->viewData('places'))->where('planAtlas', 'tennessee');
+    $places = collect($this->mapPlaces())->where('planAtlas', 'tennessee');
     expect($places->pluck('minZoom', 'name')->all())->toBe([
         'Godswill' => 7, 'Memvess' => 7, 'Lynchburg (Tennessee)' => 8, 'Kingsport' => 10, 'Johnson City' => 10,
     ]);

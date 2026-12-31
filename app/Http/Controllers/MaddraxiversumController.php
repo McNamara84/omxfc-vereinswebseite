@@ -107,7 +107,7 @@ class MaddraxiversumController extends Controller
             'review' => $review,
             'reviewQuery' => $this->reviewQuery($request, $review),
             'canSearch' => $context['search'],
-            'places' => $this->placeCatalog($context),
+            'placePlans' => $places?->plans($context['canRevealWorld']) ?? [],
             'placePreviews' => $places?->previews(array_column($offers, 'country')) ?? [],
             'regionPlans' => $this->regionPlans($fog, $context['canRevealWorld']),
             'offers' => $offers,
@@ -129,29 +129,18 @@ class MaddraxiversumController extends Controller
         $context = $this->mapContext($request);
         abort_if($context['fog'] === null, 403);
 
-        $response = response()->json($this->placeCatalog($context), 200, ['Cache-Control' => 'private, no-cache'],
+        $places = new MaddraxiversumPlaces($context['fog'])->catalog($context['canRevealWorld']);
+        if (! $context['search']) {
+            // Heutige Namen gehören zur freigeschalteten Ortssuche.
+            $places = array_map(static fn (array $place): array => array_diff_key($place, ['searchNames' => true]), $places);
+        }
+
+        $response = response()->json($places, 200, ['Cache-Control' => 'private, no-cache'],
             JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
         $response->setEtag(hash('xxh128', (string) $response->getContent()));
         $response->isNotModified($request);
 
         return $response;
-    }
-
-    /**
-     * @param  array{fog: ?MaddraxiversumFog, canRevealWorld: bool, search: bool, ...}  $context
-     * @return list<array<string, mixed>>
-     */
-    private function placeCatalog(array $context): array
-    {
-        if ($context['fog'] === null) {
-            return [];
-        }
-
-        $catalog = new MaddraxiversumPlaces($context['fog'])->catalog($context['canRevealWorld']);
-
-        // Heutige Namen gehören zur freigeschalteten Ortssuche.
-        return $context['search'] ? $catalog
-            : array_map(static fn (array $place): array => array_diff_key($place, ['searchNames' => true]), $catalog);
     }
 
     /** Ortsatlas einer Region als fertiges HTML, das der Browser beim Öffnen in die Karte einsetzt. */
