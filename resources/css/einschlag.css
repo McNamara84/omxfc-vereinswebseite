@@ -270,8 +270,8 @@ html:has(> body.mx-landing) { scroll-padding-top: 0; }
 .mx-preview--chart { flex-direction: column; align-items: stretch; font-size: .875rem; }
 .mx-preview--chart span { display: grid; grid-template-columns: 3.5rem 1fr; align-items: center; }
 .mx-preview--chart i { height: .75rem; background: var(--color-primary); width: 93%; }
-.mx-preview--chart span:nth-of-type(2) i { width: 77%; }
-.mx-preview--chart span:nth-of-type(3) i { width: 40%; }
+.mx-rewards--full .mx-preview--chart span:nth-of-type(2) i { width: 77%; }
+.mx-rewards--full .mx-preview--chart span:nth-of-type(3) i { width: 40%; }
 .mx-preview--chart p { margin: 0; font-size: .75rem; }
 .mx-rewards--full .mx-reward-art {
     background-image:

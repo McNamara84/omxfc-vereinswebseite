@@ -11,6 +11,7 @@ use App\Models\Team;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\DB;
 use Symfony\Component\DomCrawler\Crawler;
 use Tests\TestCase;
 
@@ -32,6 +33,30 @@ test('home page displays all sections and projects', function (): void {
         ->assertSeeLivewire('home-reviews')
         ->assertSee('Lesetipps und Eindrücke zu den Romanen unserer Lieblingsserie.', false)
         ->assertSee('aktive Mitglieder');
+});
+
+test('the six public previews include the models and only released timeline examples', function (): void {
+    $response = $this->get('/')->assertOk()
+        ->assertSeeText('Baue den PROTO aus Klemmbausteinen')
+        ->assertSeeText('Das wandelnde Haus')
+        ->assertSeeText('Die AG Maddraxikon bereitet die erste Auswahl vor.')
+        ->assertDontSeeText('Die Schlacht von Camlann')
+        ->assertSee(route('zeitleiste.preview'), false)
+        ->assertDontSee('data-maddraxiversum-map');
+
+    $home = new Crawler((string) $response->getContent());
+    expect($home->filter('#baxx article h3 a[aria-haspopup="dialog"]')->each(fn (Crawler $link) => $link->text()))
+        ->toBe(['Interaktive Weltkarte', 'Zeitleiste', 'Kompendium', 'Statistiken', 'Cover-Bildersuche', 'Modelle & Bauanleitungen']);
+
+    DB::table('timeline_editions')->where('status', 'pending')->update(['status' => 'published']);
+    $published = $this->get('/')->assertOk()->assertSeeText('bis ins Jahr 2556')
+        ->assertDontSeeText('Der Tod von König Artus');
+    $dialog = (new Crawler((string) $published->getContent()))->filter('#baxx .mx-events');
+    expect($dialog->filter('li'))->toHaveCount(3)
+        ->and($dialog->text())->toContain('Der schwarze Kristall trifft den Mars', 'Einschlag bei Yucatán', 'Die Schlacht von Camlann', 'MX 178');
+
+    DB::table('timeline_editions')->where('status', 'published')->update(['status' => 'archived']);
+    $this->get('/')->assertOk()->assertDontSeeText('Die Schlacht von Camlann');
 });
 
 test('project links use public AG forms without disclosing addresses', function (): void {

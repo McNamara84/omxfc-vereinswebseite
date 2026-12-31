@@ -11,13 +11,13 @@ use App\Services\Timeline\TimelineExpansion2516;
 use App\Services\Timeline\TimelineExpansion2556;
 use App\Services\Timeline\TimelineParser;
 use App\Services\Timeline\TimelineWindow;
+use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\Rule;
-use Illuminate\View\View;
 
 final class TimelineController extends Controller
 {
@@ -25,17 +25,8 @@ final class TimelineController extends Controller
 
     public function preview(): View
     {
-        $snapshot = $this->editions->snapshot();
-        $teasers = [];
-        foreach ($snapshot['events'] as $event) {
-            if ($event['preview']) {
-                $teasers[] = array_intersect_key($event, array_flip(['title', 'label', 'sources', 'world']));
-            }
-        }
-
-        return view('timeline.preview', [
-            'teasers' => $teasers, 'price' => $this->reward()->cost_baxx,
-            'throughYear' => $this->throughYear($snapshot['pages']),
+        return view('timeline.preview', $this->editions->publicPreview() + [
+            'price' => $this->reward()->cost_baxx,
         ]);
     }
 
@@ -58,7 +49,7 @@ final class TimelineController extends Controller
         }
 
         $snapshot = $this->editions->snapshot($draft ? 'pending' : 'published');
-        $throughYear = $this->throughYear($snapshot['pages']);
+        $throughYear = $this->editions->throughYear($snapshot['pages']);
         $lastYear = $throughYear ?? 1000;
         $validator = Validator::make($request->query(), [
             'stufe' => ['sometimes', Rule::in(array_keys(TimelineWindow::LEVELS))],
@@ -140,14 +131,6 @@ final class TimelineController extends Controller
         return to_route('verwaltung.zeitleiste', $request->query())->with('timeline', match ($input['action']) {
             'publish' => 'Die Zeitleiste ist veröffentlicht.', 'reject' => 'Entwurf abgelehnt.', 'edit' => 'Änderungen gespeichert.',
         });
-    }
-
-    /** @param array<int,array{title:string,revision:int}> $pages */
-    private function throughYear(array $pages): ?int
-    {
-        $years = array_filter(array_column($pages, 'title'), ctype_digit(...));
-
-        return $years === [] ? null : (int) max($years);
     }
 
     private function privateView(string $view, array $data): Response
