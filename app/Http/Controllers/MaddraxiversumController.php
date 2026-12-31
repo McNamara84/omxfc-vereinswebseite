@@ -123,7 +123,6 @@ class MaddraxiversumController extends Controller
         ], 200, ['Cache-Control' => 'private, no-store']);
     }
 
-    /** Ortsatlas einer Region als fertiges HTML, das der Browser beim Öffnen in die Karte einsetzt. */
     /** Die Orte dürfen im Browser liegen bleiben, werden aber bei jedem Aufruf neu bestätigt. */
     public function places(Request $request): JsonResponse
     {
@@ -155,6 +154,7 @@ class MaddraxiversumController extends Controller
             : array_map(static fn (array $place): array => array_diff_key($place, ['searchNames' => true]), $catalog);
     }
 
+    /** Ortsatlas einer Region als fertiges HTML, das der Browser beim Öffnen in die Karte einsetzt. */
     public function regionPlan(Request $request, MaddraxiversumRegionPlan $atlas): Response
     {
         $context = $this->authorizeRegionPlan($request, $atlas);
