@@ -1417,6 +1417,8 @@
       "refund already refunded purchase fails",
       "statistics tab shows data",
       "create download with file upload",
+      "create download accepts files up to the size limit of the form",
+      "create download rejects files above the size limit of the form",
       "create download fails without file",
       "update download without replacing file",
       "toggle download active",
@@ -6147,6 +6149,7 @@
       "kauf reduziert verfuegbare baxx",
       "modell ohne reward gilt als freigeschaltet",
       "3d modelle nutzen eigenes zugriffssystem",
+      "admin kann 3d modell bis zur obergrenze von 100 mb hochladen",
       "upload validierung datei zu gross",
       "upload validierung thumbnail zu gross"
     ],

@@ -9,6 +9,7 @@ use App\Livewire\ThreeDModelShow;
 use App\Models\Reward;
 use App\Models\RewardPurchase;
 use App\Models\ThreeDModel;
+use App\Services\ThreeDModelService;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
 use Livewire\Livewire;
@@ -314,6 +315,14 @@ test('3d modelle nutzen eigenes zugriffssystem', function (): void {
     $response = $this->get('/3d-modelle');
     $response->assertOk();
     $response->assertSee('Zugriffs-Modell');
+});
+
+test('admin kann 3d modell bis zur obergrenze von 100 mb hochladen', function (): void {
+    Storage::fake('private');
+    $user = $this->actingAdmin();
+    $file = UploadedFile::fake()->create('modell.stl', ThreeDModelService::MAX_FILE_SIZE_KB);
+    Livewire::actingAs($user)->test(ThreeDModelForm::class)->set('name', 'Großes Modell')->set('description', 'Test')->set('cost_baxx', 10)->set('model_file', $file)->assertHasNoErrors()->call('save')->assertHasNoErrors()->assertRedirect(route('3d-modelle.index'));
+    $this->assertDatabaseHas('three_d_models', ['name' => 'Großes Modell']);
 });
 
 test('upload validierung datei zu gross', function (): void {

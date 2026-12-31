@@ -55,10 +55,14 @@ return [
     |--------------------------------------------------------------------------
     | Temporary File Uploads
     |--------------------------------------------------------------------------
+    | Ohne eigene Regel bricht Livewire jeden Upload über 12 MB ab, bevor das
+    | Formular ihn prüft. Die Grenze entspricht dem größten Formular
+    | (3D-Modelle, 100 MB) und muss unter upload_max_filesize im Dockerfile
+    | bleiben. Kleinere Grenzen setzen die Formulare selbst.
     */
     'temporary_file_upload' => [
         'disk' => null,
-        'rules' => null,
+        'rules' => ['required', 'file', 'max:102400'],
         'directory' => null,
         'middleware' => null,
         'preview_mimes' => [
