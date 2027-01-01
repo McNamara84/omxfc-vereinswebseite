@@ -14,6 +14,7 @@ use App\Models\BaxxPurchase;
 use App\Models\BaxxShopSetting;
 use App\Models\ReviewBaxxSpecialOffer;
 use App\Models\RomantauschBaxxSpecialOffer;
+use App\Models\Veranstaltung;
 use App\Support\PayPalMe;
 use Illuminate\Support\Facades\Mail;
 use Livewire\Livewire;
@@ -109,6 +110,50 @@ test('members can go directly to open challenges, reviews and swaps to earn baxx
         ->assertSee('1 Baxx pro 10 Rezensionen')
         ->assertSeeHtml('href="'.route('romantausch.index').'"')
         ->assertSee('2 Baxx pro abgeschlossenem Tausch');
+});
+
+test('members find the wiki profile, fanfiction, fan meetings and cover ratings with their earning conditions', function (): void {
+    config([
+        'maddraxikon.features.sync_enabled' => true,
+        'maddraxikon.features.awards_enabled' => true,
+        'cover-ratings.enabled' => true,
+    ]);
+    BaxxEarningRule::where('action_key', 'fanfiction_publish')->sole()->update(['points' => 7]);
+    BaxxEarningRule::where('action_key', 'cover_rating')->update(['points' => 3, 'every_count' => 20]);
+    Veranstaltung::create([
+        'titel' => 'Fantreffen', 'slug' => 'baxx-fantreffen', 'status' => 'veroeffentlicht', 'datum_von' => now()->addMonth(),
+    ]);
+
+    Livewire::actingAs($this->member)->test(BaxxKaufen::class)
+        ->assertSeeHtml('href="'.route('profile.show').'#maddraxikon-account"')
+        ->assertSee('Maddraxikon-Artikel bearbeiten')
+        ->assertSee('welche Beiträge deines verknüpften Wiki-Kontos zählen')
+        ->assertSeeHtml('href="'.route('fanfiction.index').'"')
+        ->assertSee('Fanstory zur Veröffentlichung einreichen')
+        ->assertSee('7 Baxx bei der ersten Veröffentlichung')
+        ->assertSeeHtml('href="'.route('veranstaltungen.aktuell').'"')
+        ->assertSee('An Fantreffen teilnehmen')
+        ->assertSee('bestätigte Teilnahme')
+        ->assertSeeHtml('href="'.route('cover-ratings.index').'"')
+        ->assertSee('Cover bewerten')
+        ->assertSee('3 Baxx pro 20 erstmals bewertete Cover')
+        ->assertSee('u. v. m.');
+});
+
+test('the earning links account for unavailable activities and fall back to the calendar', function (): void {
+    config(['cover-ratings.enabled' => false, 'maddraxikon.features.awards_enabled' => false]);
+    Veranstaltung::query()->aktuell()->update(['status' => 'entwurf']);
+    BaxxEarningRule::where('action_key', 'fanfiction_publish')->sole()->update(['is_active' => false]);
+
+    $page = Livewire::actingAs($this->member)->test(BaxxKaufen::class)
+        ->assertSeeHtml('href="'.route('termine').'"')
+        ->assertSee('Die Baxx-Vergabe für Wiki-Beiträge pausiert derzeit.')
+        ->assertDontSee('Fanstory zur Veröffentlichung einreichen')
+        ->assertDontSee('Cover bewerten');
+
+    config(['cover-ratings.enabled' => true]);
+    BaxxEarningRule::where('action_key', 'cover_rating')->update(['points' => 0]);
+    $page->call('$refresh')->assertDontSee('Cover bewerten');
 });
 
 test('earning examples use current special offers and hide activities without rewards', function (): void {

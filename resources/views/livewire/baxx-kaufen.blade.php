@@ -5,7 +5,7 @@
         data-testid="page-header"
     />
 
-    <div class="grid items-start gap-6 @min-[900px]/workspace:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
+    <div class="grid items-start gap-6 @min-[900px]/workspace:grid-cols-[minmax(0,2fr)_minmax(0,1fr)] @min-[900px]/workspace:grid-rows-[auto_1fr]">
         <div class="min-w-0 space-y-6">
             @if($this->pendingPurchase)
                 @php($purchase = $this->pendingPurchase)
@@ -103,7 +103,7 @@
             @endif
         </div>
 
-        <aside class="min-w-0 space-y-4">
+        <aside class="min-w-0 @min-[900px]/workspace:row-span-2">
             <x-ui.panel data-testid="baxx-earn">
                 <h2>Baxx selbst verdienen</h2>
                 @foreach($this->earningExamples as $example)
@@ -114,15 +114,16 @@
                         </span>
                     </a>
                 @endforeach
-            </x-ui.panel>
-
-            <x-ui.panel title="Gut zu wissen">
-                <ul class="list-disc space-y-3 pl-5 text-sm">
-                    <li>Gekaufte Baxx gibst du aus wie verdiente. Für Rangliste und Meilensteine zählen sie nicht.</li>
-                    <li>Für den Kauf gibt es keine Zuwendungsbestätigung.</li>
-                    <li>Fragen? <a class="link wrap-anywhere" href="mailto:{{ config('services.paypal.baxx_email') }}">{{ config('services.paypal.baxx_email') }}</a></li>
-                </ul>
+                <p class="pt-3 text-sm text-(color:--omxfc-muted)">u. v. m.</p>
             </x-ui.panel>
         </aside>
+
+        <x-ui.panel title="Gut zu wissen">
+            <ul class="list-disc space-y-3 pl-5 text-sm">
+                <li>Gekaufte Baxx gibst du aus wie verdiente. Für Rangliste und Meilensteine zählen sie nicht.</li>
+                <li>Für den Kauf gibt es keine Zuwendungsbestätigung.</li>
+                <li>Fragen? <a class="link wrap-anywhere" href="mailto:{{ config('services.paypal.baxx_email') }}">{{ config('services.paypal.baxx_email') }}</a></li>
+            </ul>
+        </x-ui.panel>
     </div>
 </x-member-page>
