@@ -131,6 +131,40 @@
 .mx-workspace .table tbody tr:is(:hover, :focus-within) { background: #24221f; }
 .mx-workspace :where(.modal-box, dialog[open]) { border-radius: .375rem; }
 .mx-workspace .modal-box { border: 1px solid var(--omxfc-line); background: var(--paper); }
+.mx-baxx-saving {
+    --tag-shape: polygon(0 50%, .625rem 0, 100% 0, 100% 100%, .625rem 100%);
+    position: relative;
+    isolation: isolate;
+    display: inline-flex;
+    align-items: center;
+    gap: .4375rem;
+    padding: .3125rem .625rem .3125rem .6875rem;
+    clip-path: var(--tag-shape);
+    border-radius: .2rem;
+    background: #df733a;
+    color: var(--color-accent);
+    font: 700 1rem/1.15 var(--font-condensed);
+    letter-spacing: .035em;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+.mx-baxx-saving::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 1px;
+    clip-path: var(--tag-shape);
+    background: #392519;
+    border-radius: .125rem;
+}
+.mx-baxx-saving::after {
+    content: "";
+    order: -1;
+    width: .3125rem;
+    height: .3125rem;
+    border-radius: 50%;
+    background: currentColor;
+}
 .mx-workspace-links {
     display: flex;
     justify-content: space-between;

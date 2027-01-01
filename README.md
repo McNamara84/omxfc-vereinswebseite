@@ -658,6 +658,17 @@ bleiben dabei erhalten, der Tab nennt ihre Anzahl.
 
 ### Baxx kaufen
 
+Bei Paketen mit mehr als einem Baxx steht der Preis pro Baxx neben dem Paketpreis.
+Ist das 1-Baxx-Paket aktiv, vergleicht die Seite den Paketpreis mit der Summe der
+Einzelkäufe. Ab 1 % Ersparnis zeigt sie den Vorteil in abgerundeten ganzen Prozent an.
+
+„Baxx selbst verdienen“ verlinkt offene Challenges, Rezensionen, die Romantauschbörse
+und die Cover-Bewertungen, sofern diese freigeschaltet sind. Die Angaben berücksichtigen
+die aktuellen Baxx-Regeln und Sonderaktionen. Weitere Links führen zur Verknüpfung
+des Maddraxikon-Kontos im Profil, zur Fanfiction-Übersicht und zum aktuellen Fantreffen
+oder zum Terminkalender. Für Fanstorys zählt die erste Veröffentlichung, für Fantreffen
+die bestätigte Teilnahme.
+
 1. Das Mitglied wählt unter `/baxx-kaufen` ein aktives Paket. Der Kauf bekommt eine Nummer
    wie `BX-0012` und behält Baxx-Menge und Betrag, auch wenn sich das Paket später ändert.
    Je Mitglied gibt es höchstens einen offenen Kauf.

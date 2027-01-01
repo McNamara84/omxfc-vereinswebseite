@@ -42,6 +42,30 @@ class BaxxPackage extends Model
         return $query->where('is_active', true);
     }
 
+    public function savingsPercent(?int $singlePriceCents): int
+    {
+        if ($this->baxx <= 1 || $singlePriceCents === null) {
+            return 0;
+        }
+
+        $individualTotal = $this->baxx * $singlePriceCents;
+        if ($individualTotal <= $this->price_cents) {
+            return 0;
+        }
+
+        // Mit den Gesamtpreisen rechnen und erst das Ergebnis auf volle Prozent abrunden.
+        return intdiv(($individualTotal - $this->price_cents) * 100, $individualTotal);
+    }
+
+    public function formattedUnitPrice(): string
+    {
+        if ($this->price_cents < $this->baxx) {
+            return 'unter '.Euro::format(1);
+        }
+
+        return Euro::format((int) round($this->price_cents / $this->baxx));
+    }
+
     /**
      * @return Attribute<string, never>
      */

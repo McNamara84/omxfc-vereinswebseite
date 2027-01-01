@@ -3,10 +3,16 @@
 namespace App\Livewire;
 
 use App\Mail\BaxxKaufGemeldet;
+use App\Models\BaxxEarningRule;
 use App\Models\BaxxPackage;
 use App\Models\BaxxPurchase;
 use App\Models\BaxxShopSetting;
 use App\Services\Baxx\BaxxPurchaseService;
+use App\Services\Baxx\BaxxRulePresenter;
+use App\Services\Baxx\BaxxRuleResolver;
+use App\Services\CoverRatings\CoverRatingAccessService;
+use App\Services\CoverRatings\CoverRatingBaxxService;
+use App\Support\Navigation\NavigationContext;
 use Closure;
 use Illuminate\Contracts\View\View;
 use Illuminate\Database\Eloquent\Collection;
@@ -31,6 +37,67 @@ class BaxxKaufen extends Component
     public function packages(): Collection
     {
         return BaxxPackage::query()->active()->orderBy('baxx')->get();
+    }
+
+    /**
+     * @return list<array{href: string, title: string, detail: string}>
+     */
+    #[Computed]
+    public function earningExamples(): array
+    {
+        $examples = [[
+            'href' => route('todos.index', ['filter' => 'open']),
+            'title' => 'Challenge übernehmen',
+            'detail' => 'Wie viele Baxx du nach der Bestätigung bekommst, steht bei der Aufgabe.',
+        ]];
+
+        $activities = [
+            'rezension' => ['reviews.index', 'Rezensionen schreiben', 'Rezension', 'Rezensionen'],
+            'romantausch_swap_complete' => ['romantausch.index', 'Romane tauschen', 'abgeschlossenem Tausch', 'abgeschlossene Tauschvorgänge'],
+        ];
+        if (config('cover-ratings.enabled') && app(CoverRatingAccessService::class)->hasMemberRole(Auth::user())) {
+            $activities[CoverRatingBaxxService::ACTION_KEY] = [
+                'cover-ratings.index', 'Cover bewerten', 'erstmals bewertetem Cover', 'erstmals bewertete Cover',
+            ];
+        }
+
+        $rules = app(BaxxRuleResolver::class);
+        $presenter = app(BaxxRulePresenter::class);
+        foreach ($activities as $action => [$route, $title, $singular, $plural]) {
+            $rule = $rules->resolve($action);
+            if ($rule->isActive && $rule->points > 0) {
+                $examples[] = [
+                    'href' => route($route),
+                    'title' => $title,
+                    'detail' => $presenter->present($rule, $singular, $plural)['rule_label'],
+                ];
+            }
+        }
+
+        $examples[] = [
+            'href' => route('profile.show').'#maddraxikon-account',
+            'title' => 'Maddraxikon-Artikel bearbeiten',
+            'detail' => config('maddraxikon.features.awards_enabled') && config('maddraxikon.features.sync_enabled')
+                ? 'Im Profil siehst du, welche Beiträge deines verknüpften Wiki-Kontos zählen.'
+                : 'Die Baxx-Vergabe für Wiki-Beiträge pausiert derzeit.',
+        ];
+
+        $points = BaxxEarningRule::getPointsFor('fanfiction_publish');
+        if ($points > 0) {
+            $examples[] = [
+                'href' => route('fanfiction.index'),
+                'title' => 'Fanstory zur Veröffentlichung einreichen',
+                'detail' => $points.' Baxx bei der ersten Veröffentlichung.',
+            ];
+        }
+
+        $examples[] = [
+            'href' => route(app(NavigationContext::class)->hasCurrentEvent() ? 'veranstaltungen.aktuell' : 'termine'),
+            'title' => 'An Fantreffen teilnehmen',
+            'detail' => 'Vereinsmitglieder erhalten nach dem Treffen Baxx für ihre bestätigte Teilnahme.',
+        ];
+
+        return $examples;
     }
 
     #[Computed]
