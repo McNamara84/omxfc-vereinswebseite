@@ -7,6 +7,8 @@ use App\Models\BaxxPackage;
 use App\Models\BaxxPurchase;
 use App\Models\BaxxShopSetting;
 use App\Services\Baxx\BaxxPurchaseService;
+use App\Services\Baxx\BaxxRulePresenter;
+use App\Services\Baxx\BaxxRuleResolver;
 use Closure;
 use Illuminate\Contracts\View\View;
 use Illuminate\Database\Eloquent\Collection;
@@ -31,6 +33,37 @@ class BaxxKaufen extends Component
     public function packages(): Collection
     {
         return BaxxPackage::query()->active()->orderBy('baxx')->get();
+    }
+
+    /**
+     * @return list<array{href: string, title: string, detail: string}>
+     */
+    #[Computed]
+    public function earningExamples(): array
+    {
+        $examples = [[
+            'href' => route('todos.index', ['filter' => 'open']),
+            'title' => 'Challenge übernehmen',
+            'detail' => 'Wie viele Baxx du nach der Bestätigung bekommst, steht bei der Aufgabe.',
+        ]];
+
+        $rules = app(BaxxRuleResolver::class);
+        $presenter = app(BaxxRulePresenter::class);
+        foreach ([
+            'rezension' => ['reviews.index', 'Rezensionen schreiben', 'Rezension', 'Rezensionen'],
+            'romantausch_swap_complete' => ['romantausch.index', 'Romane tauschen', 'abgeschlossenem Tausch', 'abgeschlossene Tauschvorgänge'],
+        ] as $action => [$route, $title, $singular, $plural]) {
+            $rule = $rules->resolve($action);
+            if ($rule->isActive && $rule->points > 0) {
+                $examples[] = [
+                    'href' => route($route),
+                    'title' => $title,
+                    'detail' => $presenter->present($rule, $singular, $plural)['rule_label'],
+                ];
+            }
+        }
+
+        return $examples;
     }
 
     #[Computed]
