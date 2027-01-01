@@ -4,6 +4,18 @@ Der [Ortskatalog](../resources/maps/maddraxiversum/places.json) enthält 564 Ort
 
 Ab Z13 ergänzt die [illustrierte Karte von Millan und Umgebung](maddraxiversum-millan.md) die Weltkarte um 36 lokale Ortsblätter. Millan und Montsaa bleiben im bisherigen Weltkatalog enthalten.
 
+## Verbindlich für neue Kartenbereiche
+
+Geografische Inhalte erscheinen beim Verschieben und Zoomen auf der gemeinsamen Weltkarte. Eine neue Region ergänzt Gelände, Beschriftungen, Ortsmarker und die Freigabe über den Kartennebel. Die Kartensteuerung bleibt für gemeinsame Funktionen wie Ebenen und Reiserouten reserviert. Auch nach einem Gebietskauf bleiben Mittelpunkt und Zoom erhalten.
+
+- Die Zoomfolgen in Figma beschreiben den Detailgrad der Weltkarte. Prüfe jede Stufe am selben Ort und den Übergang in die Nachbarregion.
+- Ortsnamen und Marker öffnen das Ortsblatt. **Auf der Karte vergrößern** zentriert den Ort auf Z12. Die Nutzung setzt weder Ortssuche noch Reisezyklus voraus.
+- Texte und Quellen gehören ins Ortsblatt. Für mehrere Themen verweist `mapTopic` auf den passenden Eintrag eines geschützten Katalogs mit `worldMap: true` und `planAtlas` auf dessen Kennung. **Hintergrund und Quellen** lädt die Texte bei Bedarf. Der Themenwechsel lässt die Karte stehen.
+- Ein separater Plan erfordert einen Inhalt, den die Weltkarte nicht zeigt, etwa einen historischen Grundriss, einen Bunker oder einen Querschnitt. Dafür verknüpft `cityPlan` den Ortsmarker mit der Zeichnung. Der Plan öffnet sich erst nach ausdrücklicher Auswahl. Beim Schließen kehrt der Fokus ins Ortsblatt zurück.
+- Prüfe den Kauf auf der Karte, die gesperrte Nachbarregion, freie Navigation bis Z12, Filter und Tastaturbedienung auf Desktop und Mobilgeräten. Die [Browsertests](../tests/e2e/feature-lifecycle.spec.js) zeigen den Ablauf.
+
+Die älteren Stadtpläne mit eigenen Ortsmarken, historischen Ansichten oder Schnitten bleiben am jeweiligen Ort erreichbar. Bei acht früheren Landschaftsausschnitten in [Floydaa](maddraxiversum-floydaa.md) und [Virginia](maddraxiversum-virginia.md) enthält das Ortsblatt den Begleittext. Bei Millan, Züri, Landán, Parii, Coellen, Bryssels und den Dreizehn Inseln führt das Zoomen über Z12 direkt in die Detailstufen derselben Karte.
+
 ## Persönlicher Kartennebel
 
 Jeder Ort gehört über `region` zu einem Land, zum Meer (`sea`) oder zur vollständigen Weltansicht (`world`). Der [Grundzugang](maddraxiversum-laender.md) zeigt 71 Ortsblätter. Davon gehören 21 zu Ittalya und 50 zu den freien Meeren und Inseln. Unter den Meeresorten sind 14 Hydritenstädte, drei verlassene Städte und sieben Stationen. Mit Sveedi allein sind 84 Orte zugänglich, mit allen 47 Ländern 527. Weitere 37 Orte, darunter Amerdaam und die Landorte in Danmaak, bleiben der Weltansicht ohne Nebel vorbehalten.
@@ -354,19 +366,19 @@ Im [Yukon-Territorium](maddraxiversum-yukon.md) kommen 16 Ortszeichen hinzu. May
 
 ## Oblast Magadan
 
-Über **Magadan erkunden** führt die Karte zur früheren Küstenstadt und an den Ko’yma. Zu den [neun Ortsblättern](plans/maddraxiversum-magadan-2556.md) gehören der Fünffingerfelsen, der Ankerplatz der WANJA und die Namenlose Stadt. Ihr Festungsplan zeigt zehn anwählbare Stationen im Juli 2521.
+Die Weltkarte zeigt die frühere Küstenstadt und die Schauplätze am Ko’yma. Zu den [neun Ortsblättern](plans/maddraxiversum-magadan-2556.md) gehören der Fünffingerfelsen, der Ankerplatz der WANJA und die Namenlose Stadt. Ihr Festungsplan zeigt zehn anwählbare Stationen im Juli 2521.
 
 ## Oblast Tjumen
 
-Über **Tjumen erkunden** gelangt man in den Süden der Oblast sowie nach Jugra und Jamal-Nenzen. Die [acht Ortsblätter](plans/maddraxiversum-tjumen-2556.md) umfassen auch den bisherigen Marker von Nydda. Sein Stadtplan zeigt neun Stationen im Mai 2519. Die Stadtfestung und die ältere Myschkin-Ruine mit ihrem Labyrinth haben getrennte Ansichten.
+Mit Tjumen werden auch Jugra und Jamal-Nenzen auf der Weltkarte sichtbar. Die [acht Ortsblätter](plans/maddraxiversum-tjumen-2556.md) umfassen auch den bisherigen Marker von Nydda. Sein Stadtplan zeigt neun Stationen im Mai 2519. Die Stadtfestung und die ältere Myschkin-Ruine mit ihrem Labyrinth haben getrennte Ansichten.
 
 ## Republik Komi
 
-Über **Komi erkunden** führt die [Karte](plans/maddraxiversum-komi-2556.md) vom Ural zum Manaraga. Weitere Zoomfolgen zeigen die vier früheren Städte Syktywkar, Uchta, Petschora und Workuta sowie das Plateau Manpupuner. Die Ortsblätter unterscheiden die geografischen Angaben von den Romanbezügen unter **Uraal**. Alle sechs Ziele sind bis Z12 erreichbar.
+Die [Weltkarte](plans/maddraxiversum-komi-2556.md) zeigt den Manaraga im Ural, die vier früheren Städte Syktywkar, Uchta, Petschora und Workuta sowie das Plateau Manpupuner. Die Ortsblätter unterscheiden die geografischen Angaben von den Romanbezügen unter **Uraal**. Alle sechs Ziele sind bis Z12 erreichbar.
 
 ## Kratersee und Anrainer
 
-Über **Kratersee erkunden** führen dreizehn Gebietsansichten zu 75 Ortsblättern. Zwölf gehören zum freien Gewässer, etwa der Standort des Wandlers, die Sprenggerüste und der Bruch der Dammkrone. Die übrigen 63 verteilen sich auf die [zwölf Landgebiete](maddraxiversum-laender.md). Die erste Ortsansicht jeder Reihe öffnet sich über Z12. Die weiteren Orte folgen rechts daneben. Der [Kartenplan](plans/maddraxiversum-kratersee-2556.md) erläutert die Lage von Astaana und Ma’an’tschech.
+Am Kratersee führen 75 Marker zu den Ortsblättern. Zwölf gehören zum freien Gewässer, etwa der Standort des Wandlers, die Sprenggerüste und der Bruch der Dammkrone. Die übrigen 63 verteilen sich auf die [zwölf Landgebiete](maddraxiversum-laender.md). Unter **Hintergrund und Quellen** stehen die Texte zum See oder zum jeweiligen Landgebiet. Der [Kartenplan](plans/maddraxiversum-kratersee-2556.md) erläutert die Lage von Astaana und Ma’an’tschech.
 
 ## Nordwest-Territorien
 

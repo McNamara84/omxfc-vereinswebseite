@@ -37,7 +37,7 @@
     width: min(var(--controls-width), 100% - 96px);
     padding: 0 16px 3px;
 }
-.journey-controls:has(#map-settings[hidden]):has(.place-card[hidden]):has(.kratersee-card[hidden]) {
+.journey-controls:has(#map-settings[hidden]):has(.place-card[hidden]) {
     width: fit-content;
     max-width: calc(100% - 96px);
     padding-bottom: 0;
@@ -52,7 +52,7 @@
     background: var(--paper);
     font-weight: 750;
 }
-.journey-controls:has(.place-card[hidden]):has(.kratersee-card[hidden]) .map-controls-toggle {
+.journey-controls:has(.place-card[hidden]) .map-controls-toggle {
     position: sticky;
     top: 0;
     z-index: 1;

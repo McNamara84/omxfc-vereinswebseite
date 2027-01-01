@@ -28,12 +28,6 @@
             @endcan
         </div>
         @include('maddraxiversum.places')
-        <div class="journey-regions" role="group" aria-label="Regionen erkunden">
-            <button type="button" class="journey-link" data-open-guide hidden>Kratersee erkunden</button>
-            <button type="button" class="journey-link" data-open-region="magadan" data-start="z5" aria-haspopup="dialog" hidden>Magadan erkunden</button>
-            <button type="button" class="journey-link" data-open-region="tjumen" data-start="z4" aria-haspopup="dialog" hidden>Tjumen erkunden</button>
-            <button type="button" class="journey-link" data-open-region="komi" data-start="z4" aria-haspopup="dialog" hidden>Komi erkunden</button>
-        </div>
         <div class="journey-row journey-main">
             <label><input type="checkbox" class="toggle" data-maddraxiversum-journeys checked autocomplete="off">Reiserouten</label>
             <button type="button" class="journey-fold" aria-label="Routenfilter" aria-expanded="false" aria-controls="journey-filters">
@@ -90,15 +84,6 @@
             </div>
         </div>
     </div>
-    <aside class="kratersee-card" data-guide-card aria-labelledby="guide-title" hidden>
-        <header>
-            <small></small>
-            <h2 tabindex="-1" id="guide-title"></h2>
-        </header>
-        <p></p>
-        <a target="_blank" rel="noopener noreferrer">Maddraxikon ↗</a>
-        <button class="btn btn-primary" type="button" data-guide-next></button>
-    </aside>
     @include('maddraxiversum.place-card')
 </div>
 

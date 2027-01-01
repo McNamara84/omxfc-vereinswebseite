@@ -8,7 +8,6 @@ import { mountCountryOffers, purchaseViewport } from './maddraxiversum-countries
 import { mountMapLabels } from './maddraxiversum-labels';
 import { mountMapJourneys } from './maddraxiversum-journeys';
 import { mountMapPlaces } from './maddraxiversum-places';
-import { mountKratersee } from './maddraxiversum-kratersee';
 import { mountMapSearch } from './maddraxiversum-search';
 import { mountAtlas } from './maddraxiversum-millan';
 import { feedbackPosition, mountMapFeedback } from './maddraxiversum-feedback';
@@ -329,8 +328,6 @@ export function mountMaddraxiversum(root, { signal: parentSignal } = {}) {
         placesPending = false;
         if (catalog) {
             places = mountMapPlaces(root, catalog, map, cityToggle, signal, fogActive, atlas);
-            if (initial?.regionPlan) places.openRegion(initial.regionPlan);
-            mountKratersee(root, map, places, signal, initial?.kratersee);
             if (!root.dataset.searchOffer) {
                 search = mountMapSearch(root, map, { places, labels, signal, fog: fogActive, open: initial?.search });
             }

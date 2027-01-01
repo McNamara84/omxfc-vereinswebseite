@@ -501,7 +501,7 @@ describe('places on demand', () => {
         expect(root.hasAttribute('data-places-ready')).toBe(false);
     });
 
-    it('opens the purchased region once the new places are ready and keeps the previous map position', async () => {
+    it('ignores old region shortcuts after a purchase and keeps the previous map position', async () => {
         const key = 'omxfc.maddraxiversum.afterPurchase';
         sessionStorage.setItem(key, JSON.stringify({ lat: 62.55, lng: 154, zoom: 5, regionPlan: 'magadan' }));
         mount();
@@ -510,7 +510,7 @@ describe('places on demand', () => {
         expect(mocks.places.openRegion).not.toHaveBeenCalled();
         answers[0].resolve({ data: [{ name: 'Magadan', planAtlas: 'magadan' }] });
         await tick();
-        expect(mocks.places.openRegion).toHaveBeenCalledExactlyOnceWith('magadan');
+        expect(mocks.places.openRegion).not.toHaveBeenCalled();
     });
 
     it('respects fog changes while places load', async () => {

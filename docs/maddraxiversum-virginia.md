@@ -13,7 +13,7 @@ Der [freigegebene Entwurf](https://www.figma.com/design/6Tau95fWdKDKxEzYjIWRUk/M
 | 11 | Kristian-Viertel, Rip Raps Island |
 | 12 | [Portsmouth](https://de.maddraxikon.com/index.php?title=Portsmouth_(Virginia)&oldid=124970), Pettigrews Bunker, kleine Stadt südlich von Cape Henry |
 
-Die 19 Ortsblätter öffnen den [Atlas](../resources/maps/maddraxiversum/virginia.json) mit 41 Kartenausschnitten und dem Schnitt durch Armystan. Die 29 Ziele haben eine Lagebeschreibung und einen Link zur jeweiligen Artikelfassung. Die historischen Ansichten zeigen Alexandria in der Kalter-Krieg-Welt von 2008, Fort Clark im Jahr 2012 und die Marinebasis von 2554. Nur im Rückblick auf die Basis erscheint die damalige Drei-Meilen-Sperrzone. Die gemeinsame Einstellung „Beschriftungen“ gilt auch im Atlas.
+Die 19 Ortsmarker öffnen ihr Ortsblatt direkt auf der Weltkarte. Bei Reemont, Hillside, WCA Freedom, Quantico, Langley und Little Creek stehen die früheren Begleittexte unter **Hintergrund und Quellen**. Die weiteren Marker bieten zusätzliche Ortspläne an. Der [Katalog](../resources/maps/maddraxiversum/virginia.json) enthält 41 Kartenausschnitte und den Schnitt durch Armystan. Die 29 Ziele haben eine Lagebeschreibung und einen Link zur jeweiligen Artikelfassung. Die historischen Ansichten zeigen Alexandria in der Kalter-Krieg-Welt von 2008, Fort Clark im Jahr 2012 und die Marinebasis von 2554. Nur im Rückblick auf die Basis erscheint die damalige Drei-Meilen-Sperrzone. Die gemeinsame Einstellung „Beschriftungen“ gilt auch im Atlas.
 
 ## Rekonstruktionen
 

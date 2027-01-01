@@ -2,7 +2,7 @@
 
 **20 Baxx** schalten zusammen den Süden der Oblast, den Autonomen Kreis der Chanten und Mansen (Jugra) und den Autonomen Kreis der Jamal-Nenzen frei. Voraussetzung ist der [Grundzugang](../maddraxiversum-laender.md). Er enthält bereits die Wasserflächen der Ob-Bucht und des Nordmeers. Die Binnengrenzen dienen der Orientierung. Als Kaufgrenze für `tjumen` gilt die [gemeinsame Außenkontur](../../resources/maps/maddraxiversum/fog/tjumen.json) der historischen Gebiete RU-TYU, RU-KHM und RU-YAN nach Natural Earth 1:10 Mio. Das Maddraxikon ordnet die Region [Ruland](https://de.maddraxikon.com/index.php?title=Ruland) zu.
 
-Über **Tjumen erkunden** öffnet sich die [Gebietskarte](https://www.figma.com/design/6Tau95fWdKDKxEzYjIWRUk/Maddraxiversum?node-id=1379-9823) auf Z4. Die Hauptreihe führt bis Z12 nach Nydda. Die Reiter **Tjumen**, **Jugra** und **Yaamal** führen jeweils von Z6 bis Z12. Die [Ortssuche](../maddraxiversum-orte.md#ortssuche) und die [Reiserouten](../maddraxiversum-reiserouten.md) bleiben eigenständige Angebote. Für den Rundgang durch Nydda genügt der Gebietskauf.
+Die Weltkarte folgt der [Gebietskarte](https://www.figma.com/design/6Tau95fWdKDKxEzYjIWRUk/Maddraxiversum?node-id=1379-9823) auf Z4. Die Hauptreihe führt bis Z12 nach Nydda. Tjumen, Jugra und Yaamal sind ebenfalls bis Z12 sichtbar. Die Quellen stehen am jeweiligen Marker. Nydda und die Myschkin-Ruine bieten dort zusätzlich ihre historischen Pläne an. Die [Ortssuche](../maddraxiversum-orte.md#ortssuche) und die [Reiserouten](../maddraxiversum-reiserouten.md) bleiben eigenständige Angebote. Für den Rundgang durch Nydda genügt der Gebietskauf.
 
 ## Die acht Ortsblätter
 
@@ -16,7 +16,7 @@
 | Z10 | Hafen von Nydda | Möglicher Anleger am Ufer der [Ob-Bucht](https://de.maddraxikon.com/index.php?title=Ob-Bucht), gut 6 km westlich des Stadtpunkts. Dort beginnt die Reise auf der [GENOSSE TROOZKI](https://de.maddraxikon.com/index.php?title=GENOSSE_TROOZKI). |
 | Z11 | Fünf Gräber vor Nydda | Geschätzter Fundort auf dem Anfahrtsweg, knapp 8 km südlich der Stadt. |
 
-Die gestrichelten Ringe kennzeichnen geschätzte Standorte. Ihre Größe dient der Lesbarkeit. Die Texte nennen die bekannten Anhaltspunkte. Die Quellenlinks öffnen die öffentlich lesbaren Artikel. Der [Katalog](../../resources/maps/maddraxiversum/tjumen.json) speichert die verwendete Fassung separat als `oldid`, da Direktaufrufe der Revisionsseiten eine Anmeldung verlangen können.
+In der Figma-Vorlage kennzeichnen gestrichelte Ringe geschätzte Standorte. Ihre Größe dient der Lesbarkeit. Die Texte nennen die bekannten Anhaltspunkte. Die Quellenlinks öffnen die öffentlich lesbaren Artikel. Der [Katalog](../../resources/maps/maddraxiversum/tjumen.json) speichert die verwendete Fassung separat als `oldid`, da Direktaufrufe der Revisionsseiten eine Anmeldung verlangen können.
 
 ## Nydda und die Expedition
 

@@ -2,9 +2,9 @@
 
 [Einstieg in Figma](https://www.figma.com/design/6Tau95fWdKDKxEzYjIWRUk/Maddraxiversum?node-id=1327-9820) · [Prüfblatt](https://www.figma.com/design/6Tau95fWdKDKxEzYjIWRUk/Maddraxiversum?node-id=1334-45484) · [Länder und Preise](../maddraxiversum-laender.md)
 
-Unter `/maddraxiversum` öffnet **Kratersee erkunden** die Übersicht auf Z4. Die erste Leiste wechselt zwischen dem See und den zwölf Landgebieten. Die zweite führt über Z5 bis Z11 zu den [Ortsblättern](../maddraxiversum-orte.md#kratersee-und-anrainer) auf Z12. **Zur Weltkarte** stellt den vorherigen Ausschnitt wieder her.
+Unter `/maddraxiversum` sind der See und seine zwölf Anrainer Teil der Weltkarte. Die Marker öffnen die [Ortsblätter](../maddraxiversum-orte.md#kratersee-und-anrainer). **Hintergrund und Quellen** stellt die Texte des jeweiligen Gebiets direkt im Ortsblatt bereit.
 
-Der See und seine zwölf Orte sind im Grundzugang enthalten, auch bei früheren Käufen. Für jedes Landgebiet beträgt der Startpreis 20 Baxx. Der Kaufdialog zeigt den aktuellen Preis und das Restguthaben. Nach der Bestätigung öffnet sich das Gebiet auf Z5. Die 63 Ortsblätter an Land benötigen nur das jeweilige Gebiet und den Grundzugang. Die [Reiserouten](../maddraxiversum-reiserouten.md#expedition-und-kratersee) der Zyklen 3 und 4 bleiben eigene Angebote.
+Der See und seine zwölf Orte sind im Grundzugang enthalten, auch bei früheren Käufen. Für jedes Landgebiet beträgt der Startpreis 20 Baxx. Der Kaufdialog zeigt den aktuellen Preis und das Restguthaben. Nach der Bestätigung bleibt die Karte an derselben Stelle und in derselben Zoomstufe. Die 63 Ortsblätter an Land benötigen nur das jeweilige Gebiet und den Grundzugang. Die [Reiserouten](../maddraxiversum-reiserouten.md#expedition-und-kratersee) der Zyklen 3 und 4 bleiben eigene Angebote.
 
 ## Ufer und Schauplätze
 
@@ -18,7 +18,7 @@ Die [Uferlinie](../../resources/maps/maddraxiversum/kratersee.json) folgt der We
 
 ## Kacheln und Freigabe
 
-Der Server gibt aus dem [Verzeichnis der Ansichten](../../resources/maps/maddraxiversum/kratersee-guide.json) nur die freigeschalteten Schritte und Ortsnamen aus. Für kaufbare Gebiete überträgt er den Reiternamen. Die Beckenmaske hat Vorrang vor der früheren Pazifikküste. Der Server legt den persönlichen Nebel erst nach dem Zusammensetzen in der angeforderten Auflösung über das Relief. Die Kacheln bleiben privat.
+Der Server gibt aus dem [Verzeichnis der Ansichten](../../resources/maps/maddraxiversum/kratersee-guide.json) nur die freigeschalteten Schritte und Ortsnamen aus. Für kaufbare Gebiete überträgt er nur den Gebietsnamen. Die Beckenmaske hat Vorrang vor der früheren Pazifikküste. Der Server legt den persönlichen Nebel erst nach dem Zusammensetzen in der angeforderten Auflösung über das Relief. Die Kacheln bleiben privat.
 
 Die [Abdeckung](../../resources/maps/maddraxiversum/kratersee/coverage.json) führt pro Zoomstufe und XYZ-Zeile die belegten Spaltenintervalle auf. Jeder WebP-Block von 1024 × 1024 Pixeln enthält bis zu 16 Kacheln. Z7 bis Z9 decken die Fläche durchgehend ab. Z10 bis Z12 enthalten feineres Relief um alle 75 Orte. Dazwischen vergrößert die Karte den passenden Ausschnitt der übergeordneten Stufe.
 

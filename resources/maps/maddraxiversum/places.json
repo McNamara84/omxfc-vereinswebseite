@@ -4629,6 +4629,7 @@
         "source": "MX 85",
         "url": "https://de.maddraxikon.com/index.php?title=Nydda",
         "oldid": 125911,
+        "mapTopic": "z12",
         "cityPlan": "gate",
         "planAtlas": "tjumen",
         "planTitle": "Stadtplan von Nydda · Mai 2519",
@@ -4663,9 +4664,8 @@
         "source": "MX 90",
         "url": "https://de.maddraxikon.com/index.php?title=Yaamal",
         "oldid": 125913,
-        "cityPlan": "n12",
+        "mapTopic": "n12",
         "planAtlas": "tjumen",
-        "planTitle": "Zur geschätzten Lage",
         "searchNames": [
             "Jamal-Nenzen",
             "Bahnhof von Yaamal"
@@ -4687,6 +4687,7 @@
         "source": "MX 85",
         "url": "https://de.maddraxikon.com/index.php?title=Getrennte_Wege",
         "oldid": 122771,
+        "mapTopic": "north",
         "cityPlan": "ruin",
         "planAtlas": "tjumen",
         "planTitle": "Ruine und Labyrinth",
@@ -4712,9 +4713,8 @@
         "source": "MX 85",
         "url": "https://de.maddraxikon.com/index.php?title=Ob-Bucht",
         "oldid": 125912,
-        "cityPlan": "split",
+        "mapTopic": "split",
         "planAtlas": "tjumen",
-        "planTitle": "Zur Abfahrt der GENOSSE TROOZKI",
         "searchNames": [
             "Anleger in Nydda",
             "Hafenviertel von Nydda",
@@ -4737,9 +4737,8 @@
         "source": "MX 85",
         "url": "https://de.maddraxikon.com/index.php?title=Getrennte_Wege",
         "oldid": 122771,
-        "cityPlan": "graves",
-        "planAtlas": "tjumen",
-        "planTitle": "Zu den Gräbern"
+        "mapTopic": "graves",
+        "planAtlas": "tjumen"
     },
     {
         "name": "Bahnquerung in der Taiga",
@@ -4757,9 +4756,8 @@
         "source": "MX 85",
         "url": "https://de.maddraxikon.com/index.php?title=Getrennte_Wege",
         "oldid": 122771,
-        "cityPlan": "cross",
-        "planAtlas": "tjumen",
-        "planTitle": "Zur Bahnquerung"
+        "mapTopic": "cross",
+        "planAtlas": "tjumen"
     },
     {
         "name": "Tjumen",
@@ -4777,9 +4775,8 @@
         "source": "Ruland",
         "url": "https://de.maddraxikon.com/index.php?title=Ruland",
         "oldid": 125887,
-        "cityPlan": "s12",
+        "mapTopic": "s12",
         "planAtlas": "tjumen",
-        "planTitle": "Zur Tura",
         "searchNames": [
             "Tyumen"
         ]
@@ -4800,9 +4797,8 @@
         "source": "Ruland",
         "url": "https://de.maddraxikon.com/index.php?title=Ruland",
         "oldid": 125887,
-        "cityPlan": "j12",
+        "mapTopic": "j12",
         "planAtlas": "tjumen",
-        "planTitle": "Zum Irtysch",
         "searchNames": [
             "Chanten und Mansen",
             "Jugra",
@@ -4825,9 +4821,8 @@
         "source": "Ruland",
         "url": "https://de.maddraxikon.com/index.php?title=Ruland",
         "oldid": 125887,
-        "cityPlan": "s12",
+        "mapTopic": "s12",
         "planAtlas": "komi",
-        "planTitle": "Syktywkar in Z12",
         "searchNames": [
             "Syktyvkar",
             "Ust-Syssolsk",
@@ -4850,9 +4845,8 @@
         "source": "Ruland",
         "url": "https://de.maddraxikon.com/index.php?title=Ruland",
         "oldid": 125887,
-        "cityPlan": "u12",
+        "mapTopic": "u12",
         "planAtlas": "komi",
-        "planTitle": "Uchta in Z12",
         "searchNames": [
             "Ukhta",
             "Tschibju",
@@ -4875,9 +4869,8 @@
         "source": "Ruland",
         "url": "https://de.maddraxikon.com/index.php?title=Ruland",
         "oldid": 125887,
-        "cityPlan": "p12",
+        "mapTopic": "p12",
         "planAtlas": "komi",
-        "planTitle": "Petschora in Z12",
         "searchNames": [
             "Pechora",
             "Печора"
@@ -4899,9 +4892,8 @@
         "source": "Ruland",
         "url": "https://de.maddraxikon.com/index.php?title=Ruland",
         "oldid": 125887,
-        "cityPlan": "w12",
+        "mapTopic": "w12",
         "planAtlas": "komi",
-        "planTitle": "Workuta in Z12",
         "searchNames": [
             "Vorkuta",
             "Воркута"
@@ -4923,9 +4915,8 @@
         "source": "Ural",
         "url": "https://de.maddraxikon.com/index.php?title=Ural",
         "oldid": 124483,
-        "cityPlan": "z12",
+        "mapTopic": "z12",
         "planAtlas": "komi",
-        "planTitle": "Manaraga in Z12",
         "searchNames": [
             "Bärentatze",
             "Манарага"
@@ -4947,9 +4938,8 @@
         "source": "Ural",
         "url": "https://de.maddraxikon.com/index.php?title=Ural",
         "oldid": 124483,
-        "cityPlan": "f12",
+        "mapTopic": "f12",
         "planAtlas": "komi",
-        "planTitle": "Manpupuner in Z12",
         "searchNames": [
             "Man-Pupu-Njor",
             "Man-Pupu-Ner",
@@ -5333,8 +5323,7 @@
             "Jacksonville",
             "Jacksoonville"
         ],
-        "cityPlan": "zypressen",
-        "planTitle": "Zu den Zypressen",
+        "mapTopic": "zypressen",
         "note": "Hier entstand die NIXOON II. Ende 2545 reiste Jacob Smythe über Ponteveedra nach Euree.",
         "planAtlas": "floydaa"
     },
@@ -5352,8 +5341,7 @@
         "description": "Im Keller seines Hauses stellte Timothy Leary MDT her. Matt, Aruula und Worrex landeten mit der RIVERSIDE auf einem Flachdach. 2551 schloss Worrex das Portal wieder, ohne die Bewohner zu evakuieren.",
         "source": "MX 534, 535 und 548",
         "url": "https://de.maddraxikon.com/index.php?title=Titusville_(LSD-Welt)&oldid=124948",
-        "cityPlan": "dornenwall",
-        "planTitle": "Zum Dornenwall",
+        "mapTopic": "dornenwall",
         "note": "Die frühere Stadt war unbewohnt. 2550 wechselten Titusville und die Umgebung im Umkreis von 25 km in diese Welt.",
         "planAtlas": "floydaa"
     },
@@ -5502,9 +5490,8 @@
         "aliases": [
             "Richmond"
         ],
-        "cityPlan": "reemont",
-        "planAtlas": "virginia",
-        "planTitle": "Zum Ortsplan von Virginia"
+        "mapTopic": "reemont",
+        "planAtlas": "virginia"
     },
     {
         "name": "Norfolk",
@@ -5608,9 +5595,8 @@
         "note": "Die Ballyhoo haben ihre Farmen und Siedlungen in dieser Gegend vor Jahrzehnten verlassen.",
         "source": "MX 675",
         "url": "https://de.maddraxikon.com/index.php?title=Hillside&oldid=124982",
-        "cityPlan": "hillside",
-        "planAtlas": "virginia",
-        "planTitle": "Zum Ortsplan von Virginia"
+        "mapTopic": "hillside",
+        "planAtlas": "virginia"
     },
     {
         "name": "WCA Freedom",
@@ -5630,9 +5616,8 @@
         "aliases": [
             "Lager der WCA Freedom"
         ],
-        "cityPlan": "shenandoah",
+        "mapTopic": "shenandoah",
         "planAtlas": "virginia",
-        "planTitle": "Zum Ortsplan von Virginia",
         "labelAnchors": {
             "8": [
                 [
@@ -5676,9 +5661,8 @@
         "note": "2551 kamen Jacob Smythe und Haaley auf dem Potomac an der Mündung vorbei.",
         "source": "MX 37, 562",
         "url": "https://de.maddraxikon.com/index.php?title=Quantico&oldid=124984",
-        "cityPlan": "quantico",
-        "planAtlas": "virginia",
-        "planTitle": "Zum Ortsplan von Virginia"
+        "mapTopic": "quantico",
+        "planAtlas": "virginia"
     },
     {
         "name": "Langley",
@@ -5695,9 +5679,8 @@
         "note": "Die Bahn verlief unterirdisch. Die Karte zeigt die Lage des früheren Hauptquartiers.",
         "source": "MX 31 · HC 19",
         "url": "https://de.maddraxikon.com/index.php?title=SUBWAY_1&oldid=121996",
-        "cityPlan": "langley",
-        "planAtlas": "virginia",
-        "planTitle": "Zum Ortsplan von Virginia"
+        "mapTopic": "langley",
+        "planAtlas": "virginia"
     },
     {
         "name": "Naval Station Norfolk",
@@ -5736,9 +5719,8 @@
         "aliases": [
             "Naval Amphibious Base Little Creek"
         ],
-        "cityPlan": "little-creek",
+        "mapTopic": "little-creek",
         "planAtlas": "virginia",
-        "planTitle": "Zum Ortsplan von Virginia",
         "labelAnchors": {
             "10": [
                 [
@@ -10721,9 +10703,8 @@
         "description": "59,566667° N · 150,800000° O\nSchon im Juli 2521 gab es die Stadt nicht mehr. Die Wildnis zwischen Magadan und Tscherskij durchzieht der Ko’yma.",
         "source": "MX 141",
         "url": "https://de.maddraxikon.com/index.php?title=Magadan&oldid=125271",
-        "cityPlan": "z12",
-        "planAtlas": "magadan",
-        "planTitle": "Zur Küste von Magadan"
+        "mapTopic": "z12",
+        "planAtlas": "magadan"
     },
     {
         "name": "Fünffingerfelsen",
@@ -10740,9 +10721,8 @@
         "description": "Am linken Ufer erhebt sich ein Fels wie eine Hand. Nach etwa zwei Dritteln der Strecke von Tscherskij zur Quelle war diese Marke für die Schiffer das Zeichen zum Ankern.",
         "source": "MX 141",
         "url": "https://de.maddraxikon.com/index.php?title=F%C3%BCnffingerfelsen&oldid=125272",
-        "cityPlan": "finger",
+        "mapTopic": "finger",
         "planAtlas": "magadan",
-        "planTitle": "Zum Fünffingerfelsen",
         "nearby": [
             "Ankerplatz der WANJA",
             "Uferweg am Ko’yma"
@@ -10763,9 +10743,8 @@
         "description": "Hier ankerte der Raddampfer der Reederei Saljakin. Urla und Mr. Black nahmen ihre Murometze mit an Land. Der genaue Liegeplatz ist geschätzt.",
         "source": "MX 141",
         "url": "https://de.maddraxikon.com/index.php?title=F%C3%BCnffingerfelsen&oldid=125272",
-        "cityPlan": "dock",
+        "mapTopic": "dock",
         "planAtlas": "magadan",
-        "planTitle": "Zur WANJA",
         "searchNames": [
             "WANJA"
         ]
@@ -10785,9 +10764,8 @@
         "description": "Zwischen dem Wasser und dem dichten Wald blieb wenig Platz. Ein schmaler Pfad führte Urla und Black vom Fünffingerfelsen flussaufwärts.",
         "source": "MX 141",
         "url": "https://de.maddraxikon.com/index.php?title=F%C3%BCnffingerfelsen&oldid=125272",
-        "cityPlan": "path",
-        "planAtlas": "magadan",
-        "planTitle": "Zum Uferweg"
+        "mapTopic": "path",
+        "planAtlas": "magadan"
     },
     {
         "name": "Spitzer Felsen",
@@ -10804,9 +10782,8 @@
         "description": "Nach gut einem Tagesritt sahen die beiden eine Felsspitze über den Bäumen. Hier trennten sie sich. Black folgte dem Fluss, Urla wandte sich nach Osten.",
         "source": "MX 141",
         "url": "https://de.maddraxikon.com/index.php?title=Ko%27yma&oldid=125274",
-        "cityPlan": "rock",
-        "planAtlas": "magadan",
-        "planTitle": "Zum Abzweig am Ko’yma"
+        "mapTopic": "rock",
+        "planAtlas": "magadan"
     },
     {
         "name": "Hohlweg zur Festung",
@@ -10823,9 +10800,8 @@
         "description": "Vom spitzen Felsen führt ein Hohlweg durch den Wald. Eine Straße sucht man vergeblich. Auch auf den alten Landkarten fehlte die Festung.",
         "source": "MX 141",
         "url": "https://de.maddraxikon.com/index.php?title=Namenlose_Stadt&oldid=125273",
-        "cityPlan": "hollow",
+        "mapTopic": "hollow",
         "planAtlas": "magadan",
-        "planTitle": "Zum Hohlweg",
         "offset": [
             0,
             66
@@ -10846,6 +10822,7 @@
         "description": "Im Wald östlich des Ko’yma verbargen sich die Anhänger Stapletons. Der Plan zeigt den überlieferten Stand vom Juli 2521. Was bis 2556 blieb, ist offen.",
         "source": "MX 141",
         "url": "https://de.maddraxikon.com/index.php?title=Namenlose_Stadt&oldid=125273",
+        "mapTopic": "town",
         "cityPlan": "p1",
         "planAtlas": "magadan",
         "planTitle": "Zum Festungsplan von 2521",
@@ -10873,9 +10850,8 @@
         "description": "Black folgte dem schmaler werdenden Ko’yma bis zu einer feuchten Wiese. Der Punkt veranschaulicht die erzählte Quelle. Ihre genaue Lage ist unbekannt.",
         "source": "MX 141",
         "url": "https://de.maddraxikon.com/index.php?title=Ko%27yma&oldid=125274",
-        "cityPlan": "spring",
+        "mapTopic": "spring",
         "planAtlas": "magadan",
-        "planTitle": "Zur Quellwiese",
         "searchNames": [
             "Quelle der Kolyma",
             "Quellwiese"
@@ -10896,8 +10872,7 @@
         "description": "Jenseits der Quellwiese überquerte Black einen felsigen Höhenzug. Dahinter lag der Wald auf dem Weg zum Kratersee. Der Ausschnitt zeigt eine mögliche Lage.",
         "source": "MX 141",
         "url": "https://de.maddraxikon.com/index.php?title=Magadan&oldid=125271",
-        "cityPlan": "hill",
-        "planAtlas": "magadan",
-        "planTitle": "Zur Hügelkette"
+        "mapTopic": "hill",
+        "planAtlas": "magadan"
     }
 ]

@@ -15,28 +15,28 @@ export function mountRegionPlans(root, labelsToggle, fogToggle, signal) {
         // Nach einer abgelaufenen Sitzung kommt hier die Anmeldeseite an.
         const dialog = template.content.querySelector('[data-city-plan]');
         if (!dialog) throw new Error('Ungültiger Regionsplan.');
-        root.parentElement.append(dialog);
-        const filters = dialog.querySelector('[data-plan-filters]');
-        if (filters) filters.open = !matchMedia('(max-width: 1150px), (max-height: 615px)').matches;
-        // Erst beim Schließen übernehmen. Ein ausgeblendeter Kartenmarker würde
-        // sonst auch das gerade geöffnete Ortsblatt samt Dialog schließen.
-        for (const input of dialog.querySelectorAll('[data-plan-filter]')) {
-            const type = input.dataset.planFilter;
-            const selector = type === 'cities' ? '[data-maddraxiversum-cities]' : `[data-place-filter="${type}"]`;
-            const source = root.parentElement.querySelector(selector);
-            if (!source) continue;
-            input.checked = source.checked;
-            source.addEventListener('change', () => { input.checked = source.checked; }, { signal });
-            dialog.addEventListener('close', () => {
-                if (source.checked !== input.checked) source.click();
-            }, { signal });
+        const catalog = JSON.parse(dialog.dataset.cityPlan);
+        // Unbeschriftete Kartenausschnitte liefern die Texte fürs Ortsblatt.
+        // Historische Pläne besitzen eigene Zeichnungen oder zusätzliche Ortsmarken.
+        const topics = {};
+        for (const [id, section] of Object.entries(catalog.sections)) {
+            if (section.diagramImage || section.profile || section.schema || section.points?.length || section.scale > 1) continue;
+            if (id !== 'owned' && !section.worldOnly) topics[id] = section;
+            // Die älteren Ortspläne verweisen intern auch auf ihre Umgebungsbilder.
+            if (catalog.worldMap) delete catalog.sections[id];
         }
-        plans.set(atlas, mountCityPlan(dialog, labelsToggle, fogToggle, signal));
+        if (!Object.keys(catalog.sections).length) {
+            plans.set(atlas, { topics });
+            return;
+        }
+        root.parentElement.append(dialog);
+        plans.set(atlas, { topics, ...mountCityPlan(dialog, catalog, labelsToggle, fogToggle, signal) });
         signal.addEventListener('abort', () => dialog.remove(), { once: true });
     }
 
     return {
         has: atlas => available.has(atlas),
+        topics: atlas => plans.get(atlas)?.topics,
         dialog: atlas => plans.get(atlas)?.dialog,
         load(atlas) {
             if (plans.has(atlas)) return Promise.resolve();
@@ -47,7 +47,7 @@ export function mountRegionPlans(root, labelsToggle, fogToggle, signal) {
         },
         open: (atlas, place, fog) => plans.get(atlas).open(place, fog),
         setFog(active) {
-            for (const plan of plans.values()) plan.setFog(active);
+            for (const plan of plans.values()) plan.setFog?.(active);
         },
     };
 }

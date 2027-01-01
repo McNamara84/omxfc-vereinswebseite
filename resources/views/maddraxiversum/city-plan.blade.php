@@ -34,20 +34,7 @@
             <div class="city-plan-map place-marker place-z12 place-compact">
                 <img alt="" width="1152" height="812">
                 <svg viewBox="0 0 1152 812" aria-hidden="true">
-                    @if ($atlas === 'magadan')
-                        <g data-plan-art="fort">
-                            <image href="{{ route('maddraxiversum.region-plan-drawing', [$atlas, 'hohlweg-kontur']).$reviewQuery }}"
-                                   x="400.1" y="363.8" width="162.002" height="38.9009"/>
-                            <image href="{{ route('maddraxiversum.region-plan-drawing', [$atlas, 'hohlweg']).$reviewQuery }}"
-                                   x="402.1" y="365.8" width="158.001" height="34.9004"/>
-                        </g>
-                    @elseif ($atlas === 'tjumen')
-                        @foreach (['z4', 'z5', 'z6', 's6', 's7', 'j6', 'j7', 'n6', 'arrival', 'trip', 'train', 'west', 'route'] as $art)
-                            <image data-plan-art="{{ $art === 'train' ? 'train timetable' : $art }}"
-                                   href="{{ route('maddraxiversum.region-plan-drawing', [$atlas, $art]).$reviewQuery }}"
-                                   width="1152" height="812"/>
-                        @endforeach
-                    @elseif ($atlas === 'georgia')
+                    @if ($atlas === 'georgia')
                         @include('maddraxiversum.georgia-plans')
                     @elseif ($atlas === 'texx')
                         @include('maddraxiversum.texx-plans')
@@ -85,12 +72,6 @@
         <aside>
             <div @class(['city-plan-controls', 'place-switches' => $ruland])>
                 <label>Beschriftungen <input type="checkbox" class="toggle" data-plan-labels></label>
-                @if ($ruland)
-                    <details data-plan-filters open>
-                        <summary>Kartenebenen</summary>
-                        @include('maddraxiversum.region-controls')
-                    </details>
-                @endif
                 @if ($canRevealWorld && $review === null)
                     <label>Kartennebel <input type="checkbox" class="toggle" data-plan-fog></label>
                 @endif

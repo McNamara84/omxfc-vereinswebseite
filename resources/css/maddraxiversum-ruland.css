@@ -3,7 +3,6 @@
     --paper: #fff8eb;
     --gold: #ffcd78;
     --teal: #006a68;
-    --mint: #dfeee9;
 }
 .city-plan.ruland-plan [data-plan-scale]::after { width: var(--scale-width); }
 .city-plan.ruland-plan .plan-name {
@@ -45,16 +44,6 @@
 }
 .city-plan.ruland-plan .plan-marker .plan-town { --pin: var(--teal); }
 .city-plan.ruland-plan .plan-marker .plan-port { --pin: #1e6e90; }
-.city-plan.ruland-plan .plan-marker .plan-old { --pin: #865224; }
-.city-plan.ruland-plan .plan-marker .plan-park {
-    background: url('../images/maddraxiversum/places/naturraum.svg') center / contain no-repeat;
-    border: 0;
-    border-radius: 0;
-    box-shadow: none;
-}
-.city-plan.ruland-plan .plan-park + .city-plan-label {
-    font: 600 1.65cqw/1.2 'Source Serif 4', Georgia, serif;
-}
 .city-plan.ruland-plan .plan-marker .place-symbol::before,
 .city-plan.ruland-plan .plan-marker .place-symbol::after { display: none; }
 .city-plan.ruland-plan.city-plan-diagram .plan-marker .city-plan-label {
@@ -92,24 +81,12 @@
     font-size: 16px;
 }
 .city-plan.ruland-plan .city-plan-controls label { justify-content: flex-start; gap: 5px; }
-.city-plan [data-plan-filters] .place-symbol { display: block; }
 .city-plan.ruland-plan .city-plan-controls input { margin-left: auto; flex: none; }
-.city-plan.ruland-plan .city-plan-controls details { margin: 0; border-top: 1px solid #e1d8c6; }
-.city-plan.ruland-plan summary { padding-block: .6rem; }
-.city-plan.ruland-plan .place-types input { width: 30px; height: 19px; }
-.city-plan.ruland-plan .place-types { grid-template-columns: repeat(auto-fit, minmax(152px, 1fr)); }
-.city-plan.ruland-plan .place-types label { font-size: 13px; color: var(--ink); border-color: #b8caca; }
-.city-plan.ruland-plan .place-types label:has(:checked) { background: var(--mint); }
-.city-plan:has([data-plan-filter="cities"]:not(:checked)) .plan-marker:has(.plan-town, .plan-old),
-.city-plan:has([data-plan-filter="city"]:not(:checked)) .plan-marker:has(.plan-town),
-.city-plan:has([data-plan-filter="history"]:not(:checked)) .plan-marker:has(.plan-old) { display: none; }
 @media (max-width: 1150px), (max-height: 615px) {
     .city-plan.ruland-plan nav { overflow-x: auto; }
     .city-plan.ruland-plan nav button { white-space: nowrap; flex: 1 0 auto; padding: 10px 12px; }
     .city-plan.ruland-plan .city-plan-controls { display: flex; }
     .city-plan.ruland-plan .city-plan-controls > label { flex: 1 0 auto; }
-    .city-plan.ruland-plan .city-plan-controls [data-plan-filters]:not([open]) { border: 0; }
-    .city-plan.ruland-plan [data-plan-filters][open] { width: 100%; }
 }
 
 /* Der Hof nutzt denselben Stadtplan wie die neun Stationen von Nydda. */
@@ -118,14 +95,6 @@
     transform-origin: top left;
     transform: translate(-92.01389%, -36.4532%) scale(2.56);
 }
-.city-plan.ruland-plan .plan-marker .plan-estimate {
-    width: 4.7cqw;
-    aspect-ratio: 1;
-    background: #ffcd782b;
-    border: .24cqw dashed var(--gold);
-    box-shadow: 0 0 0 .18cqw var(--ink);
-}
-.city-plan.ruland-plan .plan-marker:has(.plan-estimate) .city-plan-label { color: var(--gold); }
 .city-plan.ruland-plan button.plan-name {
     transform: none;
     width: auto;
@@ -146,24 +115,4 @@
 .city-plan.ruland-plan button.plan-name-action:is(:focus-visible, :hover) {
     background: var(--gold);
     color: var(--ink);
-}
-
-.city-plan[data-atlas="komi"] .plan-name-water { font-size: 1.74cqw; }
-.city-plan[data-atlas="komi"][data-view="z4"] .plan-name-water { font-size: 2.52cqw; }
-.city-plan[data-atlas="komi"] [data-plan-description] { white-space: pre-line; }
-.city-plan[data-atlas="komi"] .city-plan-heading {
-    display: flex;
-    flex-direction: column-reverse;
-    padding-block: 16px;
-}
-.city-plan[data-atlas="komi"] .city-plan-heading h3 { margin: 4px 0 0; }
-/* Die Zoomstufe steht bereits im Kartenstempel. */
-.city-plan[data-atlas="komi"] [data-plan-zoom] { display: none; }
-.city-plan[data-atlas="komi"] .place-types {
-    grid-template-columns: repeat(auto-fit, minmax(141px, 1fr));
-}
-.city-plan[data-atlas="komi"] .place-types label { min-height: 36px; padding-inline: 3px; }
-@media (min-width: 1151px) and (min-height: 616px) {
-    /* Der Kopf bietet denselben Rückweg, auch beim Lesen längerer Ortsblätter. */
-    .city-plan[data-atlas="komi"] [data-plan-back] { display: none; }
 }

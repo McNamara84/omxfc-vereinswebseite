@@ -2,7 +2,7 @@
 
 Auf der [Weltkarte](../maddraxiversum-laender.md) und unter `/belohnungen` kostet die Oblast anfangs **20 Baxx**. Der Preis ist in der Verwaltung änderbar. Der Grundzugang genügt als Voraussetzung. Die neun Ortsblätter, die Festung und der Rückblick auf MX 141 sind enthalten. Die Ortssuche und die Reisezyklen bleiben eigene Käufe.
 
-Über **Magadan erkunden** öffnet sich die [Gebietsansicht](https://www.figma.com/design/6Tau95fWdKDKxEzYjIWRUk/Maddraxiversum?node-id=1362-9833) auf Z5. Die Küste lässt sich von Z4 bis Z12 verfolgen. Am Ko’yma führt ein zweiter Weg von Z7 bis zum Fünffingerfelsen auf Z12. Die Prüfblätter erklären die Annahmen zu Entfernungen, Grenzen und Zeitständen.
+Die Weltkarte folgt der [Figma-Vorlage](https://www.figma.com/design/6Tau95fWdKDKxEzYjIWRUk/Maddraxiversum?node-id=1362-9833) auf Z5. Die Küste lässt sich von Z4 bis Z12 verfolgen. Die Marker am Ko’yma führen bis Z12. **Hintergrund und Quellen** enthält unter anderem die Texte zu MX 141. Der Marker der Namenlosen Stadt öffnet das Ortsblatt mit dem Zugang zum Festungsplan. Die Prüfblätter erklären die Annahmen zu Entfernungen, Grenzen und Zeitständen.
 
 ## Orte und Schätzungen
 

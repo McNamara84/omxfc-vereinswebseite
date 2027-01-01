@@ -394,7 +394,7 @@ export function mountMapJourneys(root, map, cityToggle, signal, initialPosition 
             compact = nextCompact;
             settings.hidden = compact || saved.collapsed === true;
         }
-        expanded = !compact && !container.hasAttribute('data-kratersee-active');
+        expanded = !compact;
         layout();
     }
     function placeOpened() {

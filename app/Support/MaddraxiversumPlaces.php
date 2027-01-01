@@ -107,7 +107,7 @@ final readonly class MaddraxiversumPlaces
         $preview = isset($place['previewFor']) && $region === 'sea';
         unset($place['region']);
         $sizes = match (true) {
-            isset($place['cityPlan']) && ! isset($place['planRequires']) => self::CITY_PLAN_SIZES,
+            (isset($place['cityPlan']) || isset($place['mapTopic'])) && ! isset($place['planRequires']) => self::CITY_PLAN_SIZES,
             $place['compact'] ?? false => self::COMPACT_SIZES,
             default => self::SIZES,
         };
@@ -218,7 +218,7 @@ final readonly class MaddraxiversumPlaces
             // Die Bucht bleibt frei. Erst das zugehörige Land schaltet den Atlas frei.
             if (is_string($place['planRequires'] ?? null)) {
                 if (! $admin && ! $this->fog->allows($place['planRequires'])) {
-                    unset($place['cityPlan'], $place['planAtlas'], $place['planTitle']);
+                    unset($place['cityPlan'], $place['planAtlas'], $place['planTitle'], $place['mapTopic']);
                 }
                 unset($place['planRequires']);
             }

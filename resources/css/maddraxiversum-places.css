@@ -212,6 +212,32 @@
     font: 700 16px/1.3 var(--font-sans);
 }
 .place-body .journey-link { margin-top: 12px; }
+.place-notes {
+    padding-top: 8px;
+    margin-top: 8px;
+    border-top: 1px solid #ccddd2;
+}
+.place-notes summary {
+    padding-block: 10px;
+    color: #17655f;
+    cursor: pointer;
+    font-weight: 700;
+}
+.place-notes select {
+    width: 100%;
+    min-height: 44px;
+    padding: 6px 30px 6px 10px;
+    border: 1px solid #557579;
+    border-radius: 6px;
+    color: #0e3040;
+    background-color: white;
+    font-size: 16px;
+    text-overflow: ellipsis;
+}
+.place-notes a { display: inline-block; padding-block: 12px; }
+.place-notes p { white-space: pre-line; }
+.place-notes h3 { margin-top: 12px; font-weight: 700; }
+.place-notes :focus-visible { outline: 3px solid #17655f; outline-offset: 2px; }
 .place-card.place-compact footer a {
     order: 1;
     width: 100%;

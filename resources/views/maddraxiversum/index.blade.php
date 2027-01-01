@@ -2,15 +2,8 @@
     <div @class(['maddraxiversum-map relative', 'mx-atlas' => $showMap, 'mx-frame py-8' => ! $showMap])>
         <h1 class="sr-only">MAPDRAX</h1>
         @if ($showMap)
-            <nav class="kratersee-nav" aria-label="Kratersee und Anrainer" hidden
-                 data-kratersee="{{ json_encode($kratersee, JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE) }}">
-                <div>
-                    <div data-shores role="group" aria-label="Gewässer und Landgebiete"></div>
-                    <button type="button" data-close-guide>Zur Weltkarte</button>
-                </div>
-                <div data-stages role="group" aria-label="Kartenansichten"></div>
-            </nav>
             <div id="map" data-maddraxiversum-map
+                 data-shore-notes="{{ json_encode($kratersee, JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE) }}"
                  data-places-url="{{ route('maddraxiversum.places').$reviewQuery }}"
                  @if ($placePreviews)
                      data-place-previews="{{ json_encode($placePreviews, JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE) }}"
