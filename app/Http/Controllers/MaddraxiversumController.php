@@ -527,6 +527,11 @@ class MaddraxiversumController extends Controller
         return $this->placePlan($request, $layer, $section, 'magadan', 'magadan');
     }
 
+    public function tjumen(Request $request, string $layer, string $section): Response
+    {
+        return $this->placePlan($request, $layer, $section, 'tjumen', 'tjumen');
+    }
+
     public function nordwestTerritorien(Request $request, string $layer, string $section): Response
     {
         return $this->placePlan($request, $layer, $section, 'nordwest-territorien', 'nordwest-territorien');
@@ -736,7 +741,7 @@ class MaddraxiversumController extends Controller
         } else {
             $digest = hash('sha256', $catalog.$fog->fingerprint());
             $data = Cache::remember(
-                'maddraxiversum.journeys.fog.v5.'.$digest,
+                'maddraxiversum.journeys.fog.v6.'.$digest,
                 now()->addWeek(),
                 fn (): array => $this->visibleJourneys($catalog, $fog),
             );
@@ -778,7 +783,10 @@ class MaddraxiversumController extends Controller
                     $legs[] = $this->journeyText($leg, $replacement, $fog);
                 } else {
                     // Auch Titel und Reiseberichte können das verdeckte Ziel verraten.
-                    $legs[] = ['path' => $path, 'cycle' => $leg['cycle'], 'who' => $leg['who'], 'mode' => $leg['mode']];
+                    // Die Strichelung für Schätzungen gilt auch am Nebelrand.
+                    $legs[] = ['path' => $path] + array_intersect_key($leg, [
+                        'cycle' => true, 'who' => true, 'mode' => true, 'estimated' => true,
+                    ]);
                 }
             }
         }
@@ -862,6 +870,7 @@ class MaddraxiversumController extends Controller
             // persönlichen Grenzen werden erst in der Zielauflösung maskiert.
             $tile = $this->overlayBlock($tile, 'kratersee', $level, $x, $y, $scale);
             $tile = $this->overlayBlock($tile, 'magadan', $level, $x, $y, $scale);
+            $tile = $this->overlayBlock($tile, 'tjumen', $level, $x, $y, $scale);
             if ($level === self::SEA_ZOOM && $level < $z && $tile !== null) {
                 // Die hochskalierte Tiefenkarte muss ihre korrigierten Blockränder behalten.
                 $tile = $this->overlayBlock($tile, 'uebergaenge', $level, $x, $y, $scale);

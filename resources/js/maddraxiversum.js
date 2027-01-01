@@ -53,8 +53,9 @@ import midaa from '../maps/maddraxiversum/midaa/coverage.json';
 import randmeere from '../maps/maddraxiversum/randmeere/coverage.json';
 import kratersee from '../maps/maddraxiversum/kratersee/coverage.json';
 import magadan from '../maps/maddraxiversum/magadan/coverage.json';
+import tjumen from '../maps/maddraxiversum/tjumen/coverage.json';
 
-const withParentTiles = [alanta, nordmeer, pazifa, midaa, randmeere, kratersee, magadan];
+const withParentTiles = [alanta, nordmeer, pazifa, midaa, randmeere, kratersee, magadan, tjumen];
 
 function covered(region, x, y, z) {
     const ranges = region[z]?.[y] ?? [];
@@ -77,7 +78,7 @@ function terrain(url, options, worldZoom, seaZoom) {
     const createTile = details.createTile.bind(details);
     details.createTile = (coords, done) => {
         const { x, y, z } = coords;
-        // Auf See, am Kratersee und in Magadan bleibt die übergeordnete Kachel bis Z9 nutzbar.
+        // Auf See und in den großflächigen Regionen bleibt der Rückgriff auf Z9 möglich.
         // Die Anfrage selbst behält die Zielstufe für den pixelgenauen Nebel.
         for (let level = z; level >= Math.min(z, seaZoom); level--) {
             const column = x >> (z - level);

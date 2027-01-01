@@ -99,7 +99,7 @@
     text-wrap: balance;
     line-height: 1.25;
 }
-.journey-regions [data-open-guide]:not([hidden]) + [data-open-region] { border-left: 1px solid var(--rule); }
+.journey-regions .journey-link:not([hidden]) ~ [data-open-region] { border-left: 1px solid var(--rule); }
 .mx-atlas[data-kratersee-active] [data-open-region] { display: none; }
 .kratersee-card { padding-bottom: 1rem; margin-top: auto; }
 .journey-panel .kratersee-card header {

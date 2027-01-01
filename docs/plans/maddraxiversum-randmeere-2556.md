@@ -27,7 +27,7 @@ Die Freigabe erfolgt mit dem Maddraxiversum über die bestehende Region `sea`. D
 | 10 | [Kirkall-Kaverne](https://de.maddraxikon.com/index.php?title=Skoothenland&oldid=123506) | MX 491 nennt den Schelf vor Skoothenland. Der Schnitt liegt bei 55,698 und −5,37 im Kilbrannan Sound. Der Name ist anwählbar, sobald er vollständig ins freie Wasser passt. |
 | 12 | [Château d’If](https://de.maddraxikon.com/index.php?title=%C3%8Ele_d%27If&oldid=124710) | Früherer Ort bei 43,2797 und 5,325. Das Ortsblatt beschreibt Anleger, Klippen und die eingestürzten Mauerteile vor Marseii. |
 
-Die Weltansicht ohne Nebel ergänzt die Küstenorte Portpatrick, Belfast, Dabblin, Monacco, Piroos, Bodrum, Troodos, das Fischerdorf auf Zypern, Bayruut, Sewastopol, Poti, Nydda und Berbow. Der Standort des Fischerdorfs an der Südwestküste ist geschätzt. Der Zugang zum Bunker von Bodrum steht beim Sanpedaa-Kastell im Ortsblatt. Die jeweiligen Artikelfassungen und Romanstellen stehen im [Ortskatalog](../../resources/maps/maddraxiversum/places.json).
+Die Weltansicht ohne Nebel ergänzt die Küstenorte Portpatrick, Belfast, Dabblin, Monacco, Piroos, Bodrum, Troodos, das Fischerdorf auf Zypern, Bayruut, Sewastopol, Poti und Berbow. Nydda gehört zur [Oblast Tjumen](maddraxiversum-tjumen-2556.md). Der Standort des Fischerdorfs an der Südwestküste ist geschätzt. Der Zugang zum Bunker von Bodrum steht beim Sanpedaa-Kastell im Ortsblatt. Die jeweiligen Artikelfassungen und Romanstellen stehen im [Ortskatalog](../../resources/maps/maddraxiversum/places.json).
 
 ## Nordpolarmeer
 

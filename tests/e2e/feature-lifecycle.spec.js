@@ -132,7 +132,7 @@ countryTest('a member unlocks the map, Sveedi in the fog and Suizza in the catal
         'suizza', 'doyzland', 'beljeq', 'fraace', 'britana', 'sveedi', 'thul-izela', 'new-york',
         'new-jersey', 'sylvaania', 'district-of-columbia', 'maryland', 'floydaa', 'virginia', 'tennessee', 'north-carolina', 'south-carolina', 'georgia', 'texx', 'arkansas', 'new-mexico', 'oklahoma', 'arizona', 'nevada', 'calfoonien', 'oregon', 'washington', 'britisch-kolumbien', 'yukon', 'alaska', 'tschukotka', 'nordwest-territorien',
         'jakutien', 'krasnojarsk', 'irkutsk', 'tuwa', 'chabarowsk', 'amur', 'juedische-autonome-oblast', 'primorje',
-        'kore', 'mongolei', 'cinna', 'kasachstan', 'magadan',
+        'kore', 'mongolei', 'cinna', 'kasachstan', 'magadan', 'tjumen',
     ];
     const cycles = ['Meeraka', 'Expedition', 'Kratersee'];
     await expect(catalogue.getByText('Zuerst Maddraxiversum freischalten')).toHaveCount(countries.length + cycles.length + 1);
@@ -162,7 +162,7 @@ countryTest('a member unlocks the map, Sveedi in the fog and Suizza in the catal
     await expect(catalogue.getByRole('article').filter({ hasText: 'Tschukotka' })).toContainText('20 Baxx');
     await expect(catalogue.getByRole('article').filter({ hasText: 'Nordwest-Territorien' })).toContainText('20 Baxx');
     for (const name of ['Jakutien', 'Region Krasnojarsk', 'Oblast Irkutsk', 'Republik Tuwa', 'Region Chabarowsk', 'Oblast Amur',
-        'Jüdische Autonome Oblast', 'Primorje', 'Kore', 'Mongolei', 'Cinna', 'Kasachstan', 'Oblast Magadan']) {
+        'Jüdische Autonome Oblast', 'Primorje', 'Kore', 'Mongolei', 'Cinna', 'Kasachstan', 'Oblast Magadan', 'Oblast Tjumen']) {
         await expect(catalogue.getByRole('article').filter({ has: page.getByRole('heading', { name, exact: true }) })).toContainText('20 Baxx');
     }
     await expect(catalogue.getByRole('article').filter({ hasText: 'Virginia' })).toContainText('30 Baxx');
@@ -264,6 +264,57 @@ test('Magadan opens its coast, Ko’yma and the historic fortress with one purch
     await plan.locator('[data-plan-next]').click();
     await expect(plan.locator('.magadan-house [data-section="p10"]')).toBeInViewport();
     await expect(plan.locator('[data-plan-title]')).toHaveText('Über der Zelle');
+    expect(await plan.evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true);
+    expect((await new AxeBuilder({ page }).include('[data-city-plan]').analyze()).violations).toEqual([]);
+    await plan.locator('[data-plan-map]').click();
+    await expect(plan).toBeHidden();
+    await expect(page.getByRole('button', { name: 'Kartensteuerung' })).toBeFocused();
+});
+
+test('one Tjumen purchase opens Jugra, Jamal-Nenzen and the plans of Nydda', async ({ page }) => {
+    test.setTimeout(120_000);
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await login(page, fixture('search-buyer').email);
+    await openWorldMap(page);
+    await ready(page, '[data-maddraxiversum-map]');
+    await page.getByRole('button', { name: 'Oblast Tjumen · 20 Baxx' }).press('Enter');
+    const purchase = page.locator('[data-country-dialog]');
+    await expect(purchase).toContainText('50 Baxx. Danach bleiben 30 Baxx.');
+    await expect(purchase).toContainText('Jugra und Jamal-Nenzen');
+    await purchase.getByRole('button', { name: 'Für 20 Baxx freischalten' }).click();
+    await purchased(page, 'tjumen');
+    const plan = page.locator('[data-city-plan][data-atlas="tjumen"]');
+    const groups = plan.locator('[data-plan-groups]');
+    const sections = plan.locator('[data-plan-sections]');
+    const points = plan.locator('[data-plan-points]');
+    const title = plan.locator('[data-plan-title]');
+    await expect(title).toHaveText('Oblast Tjumen', { timeout: 30_000 });
+    await points.locator('.plan-name[data-section="j6"]').click();
+    await sections.locator('[data-section="j12"]').click();
+    await expect(title).toHaveText('Chanty-Mansijsk');
+    await groups.locator('[data-section="n6"]').click();
+    await sections.locator('[data-section="n12"]').click();
+    await expect(title).toHaveText('Yaamal');
+    const city = plan.locator('[data-plan-filter="city"]');
+    const estimate = points.locator('.plan-estimate');
+    await city.uncheck();
+    await expect(estimate).toBeHidden();
+    await city.check();
+    await expect(estimate).toBeVisible();
+    await groups.locator('[data-section="z4"]').click();
+    await sections.locator('[data-section="z12"]').click();
+    await plan.locator('[data-plan-next]').click();
+    await expect(title).toHaveText('Das Tor von Nydda');
+    await expect(plan.locator('[data-plan-year]')).toHaveText('2519');
+    await expect(plan.locator('.city-plan-map > img')).toHaveJSProperty('naturalWidth', 1152, { timeout: 15_000 });
+    await points.locator('[data-section="citadel"]').click();
+    await plan.locator('[data-plan-next]').click();
+    await points.locator('[data-section="cell"]').click();
+    await expect(title).toHaveText('Der Kerker');
+    await page.setViewportSize({ width: 390, height: 844 });
+    await sections.locator('[data-section="ruin"]').press('Enter');
+    await plan.locator('[data-plan-next]').click();
+    await expect(title).toHaveText('Das Labyrinth');
     expect(await plan.evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true);
     expect((await new AxeBuilder({ page }).include('[data-city-plan]').analyze()).violations).toEqual([]);
     await plan.locator('[data-plan-map]').click();

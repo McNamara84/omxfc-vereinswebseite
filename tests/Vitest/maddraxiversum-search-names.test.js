@@ -33,7 +33,10 @@ it('keeps present-day place names apart from the aliases that reveal wiki cities
     expect(place('Dorf der Inuit').searchNames).toContain('Qasgig');
     expect(place('Namenlose Stadt').searchNames).toContain('Stapletons Haus');
     expect(place('Quelle des Ko’yma').searchNames).toContain('Quelle der Kolyma');
-    expect(places.filter(item => item.searchNames)).toHaveLength(123);
+    expect(place('Nydda').searchNames).toContain('Bahnhof von Nydda');
+    expect(place('Myschkin-Ruine').searchNames).toContain('Labyrinth unter der Ruine');
+    expect(place('Chanty-Mansijsk').searchNames).toContain('Jugra');
+    expect(places.filter(item => item.searchNames)).toHaveLength(128);
     for (const { name, aliases = [], searchNames: today = [] } of places) {
         expect(today.filter(value => [name, ...aliases].includes(value))).toEqual([]);
     }

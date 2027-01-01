@@ -79,6 +79,9 @@ export function mountCountryOffers(root, map, signal, fog, refresh = refreshMap)
         balance.textContent = offer.notice || offer.cost + ' Baxx · ' + (wallet.warning || (affordable
             ? 'Guthaben vor dem Kauf: ' + available + ' Baxx. Danach bleiben ' + (available - offer.cost) + ' Baxx.'
             : 'Dir fehlen noch ' + (offer.cost - available) + ' Baxx.'));
+        if (offer.country === 'tjumen' && !offer.notice) {
+            balance.append(' Der Kauf umfasst auch Jugra und Jamal-Nenzen sowie den Stadtplan von Nydda.');
+        }
         if (offer.cycle && !offer.notice) {
             balance.append(' Der Kauf gilt für Matt und Aruula. Abschnitte im Kartennebel bleiben verdeckt.');
         }
@@ -201,7 +204,7 @@ export function mountCountryOffers(root, map, signal, fog, refresh = refreshMap)
             if (status !== 201) throw new Error('Buchung nicht bestätigt.');
             if (selected.search) refresh(map, undefined, true);
             else if (selected.cycle) refresh(map, selected.cycle);
-            else if (root.parentElement.querySelector('[data-open-region]')?.dataset.openRegion === selected.country) {
+            else if ([...root.parentElement.querySelectorAll('[data-open-region]')].some(button => button.dataset.openRegion === selected.country)) {
                 refresh(map, undefined, undefined, undefined, selected.country);
             }
             else if (root.parentElement.hasAttribute('data-kratersee-active')) refresh(map, undefined, undefined, selected.country);

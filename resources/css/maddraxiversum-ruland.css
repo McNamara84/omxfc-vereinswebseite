@@ -1,0 +1,140 @@
+.city-plan.ruland-plan {
+    --ink: #0c293a;
+    --paper: #fff8eb;
+    --gold: #ffcd78;
+    --teal: #006a68;
+    --mint: #dfeee9;
+}
+.city-plan.ruland-plan [data-plan-scale]::after { width: var(--scale-width); }
+.city-plan.ruland-plan .plan-name {
+    font: 600 2.25cqw/1.2 'Source Serif 4', Georgia, serif;
+    text-align: center;
+    white-space: pre-line;
+}
+.city-plan [data-plan-stamp], .magadan-house {
+    position: absolute;
+    color: var(--paper);
+    background: var(--ink);
+    border-radius: .8cqw;
+}
+.city-plan [data-plan-stamp] {
+    top: 1.74cqw;
+    left: 1.82cqw;
+    padding: .8cqw 1.56cqw;
+    font: 500 1.22cqw/1.35 'IBM Plex Mono', monospace;
+    text-transform: uppercase;
+    white-space: pre;
+    pointer-events: none;
+}
+.city-plan.ruland-plan .plan-marker .city-plan-label {
+    background: none;
+    box-shadow: none;
+    border: 0;
+    color: var(--paper);
+    font: 600 1.56cqw/1.2 'Figtree', sans-serif;
+    -webkit-text-stroke: .32cqw var(--ink);
+    paint-order: stroke fill;
+}
+.city-plan.ruland-plan .plan-marker:is([aria-pressed=true], :focus-visible, :hover) .city-plan-label {
+    color: var(--gold);
+}
+.city-plan.ruland-plan .plan-marker .place-symbol {
+    --pin: #576d63;
+    background: radial-gradient(circle, var(--paper) 22%, var(--pin) 23%);
+    border: .22cqw solid var(--paper);
+}
+.city-plan.ruland-plan .plan-marker .plan-town { --pin: var(--teal); }
+.city-plan.ruland-plan .plan-marker .plan-port { --pin: #1e6e90; }
+.city-plan.ruland-plan .plan-marker .plan-old { --pin: #865224; }
+.city-plan.ruland-plan .plan-marker .place-symbol::before,
+.city-plan.ruland-plan .plan-marker .place-symbol::after { display: none; }
+.city-plan.ruland-plan.city-plan-diagram .plan-marker .city-plan-label {
+    height: 2.4cqw;
+    background: var(--ink);
+    font-size: 1.4cqw;
+    -webkit-text-stroke: 0;
+}
+.city-plan.ruland-plan.city-plan-diagram button:is(:hover, :focus-visible, [aria-pressed=true]) .city-plan-label,
+.city-plan .magadan-house button:is(:hover, :focus-visible, [aria-pressed=true]) {
+    background: var(--gold);
+    color: var(--ink);
+}
+.magadan-house {
+    bottom: 2.26cqw;
+    right: 2.08cqw;
+    width: 23.79cqw;
+    padding: 1.04cqw 1.22cqw;
+}
+.magadan-house h3 { font: 600 1.82cqw/1.5 'Source Serif 4', Georgia, serif; }
+.city-plan-map .magadan-house button {
+    position: static;
+    transform: none;
+    width: 100%;
+    aspect-ratio: auto;
+    min-height: 3.125cqw;
+    display: block;
+    background: #174352;
+    margin-top: .43cqw;
+    font-size: max(12px, 1.3cqw);
+    border-radius: 5px;
+}
+.city-plan.ruland-plan .city-plan-controls {
+    display: block;
+    font-size: 16px;
+}
+.city-plan.ruland-plan .city-plan-controls label { justify-content: flex-start; gap: 5px; }
+.city-plan [data-plan-filters] .place-symbol { display: block; }
+.city-plan.ruland-plan .city-plan-controls input { margin-left: auto; flex: none; }
+.city-plan.ruland-plan .city-plan-controls details { margin: 0; border-top: 1px solid #e1d8c6; }
+.city-plan.ruland-plan summary { padding-block: .6rem; }
+.city-plan.ruland-plan .place-types input { width: 30px; height: 19px; }
+.city-plan.ruland-plan .place-types { grid-template-columns: repeat(auto-fit, minmax(152px, 1fr)); }
+.city-plan.ruland-plan .place-types label { font-size: 13px; color: var(--ink); border-color: #b8caca; }
+.city-plan.ruland-plan .place-types label:has(:checked) { background: var(--mint); }
+.city-plan:has([data-plan-filter="cities"]:not(:checked)) .plan-marker:has(.plan-town, .plan-old),
+.city-plan:has([data-plan-filter="city"]:not(:checked)) .plan-marker:has(.plan-town),
+.city-plan:has([data-plan-filter="history"]:not(:checked)) .plan-marker:has(.plan-old) { display: none; }
+@media (max-width: 1150px), (max-height: 615px) {
+    .city-plan.ruland-plan nav { overflow-x: auto; }
+    .city-plan.ruland-plan nav button { white-space: nowrap; flex: 1 0 auto; padding: 10px 12px; }
+    .city-plan.ruland-plan .city-plan-controls { display: flex; }
+    .city-plan.ruland-plan .city-plan-controls > label { flex: 1 0 auto; }
+    .city-plan.ruland-plan .city-plan-controls [data-plan-filters]:not([open]) { border: 0; }
+    .city-plan.ruland-plan [data-plan-filters][open] { width: 100%; }
+}
+
+/* Der Hof nutzt denselben Stadtplan wie die neun Stationen von Nydda. */
+.city-plan[data-atlas="tjumen"] .city-plan-map { overflow: clip; }
+.city-plan[data-atlas="tjumen"][data-view="inner"] .city-plan-map img {
+    transform-origin: top left;
+    transform: translate(-92.01389%, -36.4532%) scale(2.56);
+}
+.city-plan.ruland-plan .plan-marker .plan-estimate {
+    width: 4.7cqw;
+    aspect-ratio: 1;
+    background: #ffcd782b;
+    border: .24cqw dashed var(--gold);
+    box-shadow: 0 0 0 .18cqw var(--ink);
+}
+.city-plan.ruland-plan .plan-marker:has(.plan-estimate) .city-plan-label { color: var(--gold); }
+.city-plan.ruland-plan button.plan-name {
+    transform: none;
+    width: auto;
+    aspect-ratio: auto;
+    pointer-events: auto;
+}
+.city-plan.ruland-plan button.plan-name:is(:focus-visible, :hover) { color: var(--gold); }
+.city-plan.ruland-plan .plan-name-action {
+    display: block;
+    padding: .8cqw 1.22cqw;
+    background: var(--ink);
+    color: var(--gold);
+    border-radius: .7cqw;
+    font: 700 1.39cqw/1.2 'Figtree', sans-serif;
+    -webkit-text-stroke: 0;
+    white-space: nowrap;
+}
+.city-plan.ruland-plan button.plan-name-action:is(:focus-visible, :hover) {
+    background: var(--gold);
+    color: var(--ink);
+}

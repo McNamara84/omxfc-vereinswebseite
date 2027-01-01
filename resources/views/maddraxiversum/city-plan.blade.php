@@ -1,4 +1,5 @@
-<dialog class="city-plan" aria-label="{{ $title }}" data-atlas="{{ $atlas }}"
+@php($ruland = in_array($atlas, ['magadan', 'tjumen'], true))
+<dialog class="city-plan{{ $ruland ? ' ruland-plan' : '' }}" aria-label="{{ $title }}" data-atlas="{{ $atlas }}"
         data-city-plan="{{ json_encode($plan, JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) }}"
         data-image-url="{{ route('maddraxiversum.'.$atlas, ['ittalya', '__section__']).$reviewQuery }}"
         @if ($canRevealWorld)
@@ -40,6 +41,12 @@
                             <image href="{{ route('maddraxiversum.region-plan-drawing', [$atlas, 'hohlweg']).$reviewQuery }}"
                                    x="402.1" y="365.8" width="158.001" height="34.9004"/>
                         </g>
+                    @elseif ($atlas === 'tjumen')
+                        @foreach (['z4', 'z5', 'z6', 's6', 's7', 'j6', 'j7', 'n6', 'arrival', 'trip', 'train', 'west', 'route'] as $art)
+                            <image data-plan-art="{{ $art === 'train' ? 'train timetable' : $art }}"
+                                   href="{{ route('maddraxiversum.region-plan-drawing', [$atlas, $art]).$reviewQuery }}"
+                                   width="1152" height="812"/>
+                        @endforeach
                     @elseif ($atlas === 'georgia')
                         @include('maddraxiversum.georgia-plans')
                     @elseif ($atlas === 'texx')
@@ -52,8 +59,10 @@
                 <div data-plan-points role="group" aria-label="Schauplätze"></div>
                 @if ($atlas === 'calfoonien')
                     @include('maddraxiversum.calfoonien-plans')
-                @elseif ($atlas === 'magadan')
+                @elseif ($ruland)
                     <span data-plan-stamp></span>
+                @endif
+                @if ($atlas === 'magadan')
                     <section class="magadan-house" data-plan-for="plan" aria-label="Stapletons Haus" hidden>
                         <h3>Stapletons Haus</h3>
                         <button type="button" data-section="p10">Labor über der Zelle</button>
@@ -65,7 +74,7 @@
                 <span data-plan-scale></span>
                 <small>Maddraxikon ·
                     @if (in_array($atlas, ['south-carolina', 'georgia', 'texx', 'arkansas'], true)) USGS 3DEP · @endif
-                    {{ $atlas === 'waashton' ? 'Copernicus DEM · NOAA' : 'Mapzen Terrain' }} · {{ in_array($atlas, ['yukon', 'alaska', 'tschukotka', 'nordwest-territorien', 'magadan'], true) ? 'Natural Earth' : 'TIGERweb' }} · OpenFreeMap ·
+                    {{ $atlas === 'waashton' ? 'Copernicus DEM · NOAA' : 'Mapzen Terrain' }} · {{ $ruland || in_array($atlas, ['yukon', 'alaska', 'tschukotka', 'nordwest-territorien'], true) ? 'Natural Earth' : 'TIGERweb' }} · OpenFreeMap ·
                     <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap-Mitwirkende</a>
                 </small>
             </div>
@@ -74,12 +83,12 @@
             </p>
         </div>
         <aside>
-            <div @class(['city-plan-controls', 'place-switches' => $atlas === 'magadan'])>
+            <div @class(['city-plan-controls', 'place-switches' => $ruland])>
                 <label>Beschriftungen <input type="checkbox" class="toggle" data-plan-labels></label>
-                @if ($atlas === 'magadan')
+                @if ($ruland)
                     <details data-plan-filters open>
                         <summary>Kartenebenen</summary>
-                        @include('maddraxiversum.magadan-controls')
+                        @include('maddraxiversum.region-controls')
                     </details>
                 @endif
                 @if ($canRevealWorld && $review === null)

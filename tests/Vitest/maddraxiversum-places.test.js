@@ -20,6 +20,7 @@ import britischKolumbien from '../../resources/maps/maddraxiversum/britisch-kolu
 import yukon from '../../resources/maps/maddraxiversum/yukon.json';
 import alaska from '../../resources/maps/maddraxiversum/alaska.json';
 import tschukotka from '../../resources/maps/maddraxiversum/tschukotka.json';
+import tjumen from '../../resources/maps/maddraxiversum/tjumen.json';
 import magadan from '../../resources/maps/maddraxiversum/magadan.json';
 import nordwestTerritorien from '../../resources/maps/maddraxiversum/nordwest-territorien.json';
 import oklahoma from '../../resources/maps/maddraxiversum/oklahoma.json';
@@ -890,8 +891,8 @@ function cityPlanHtml(name = 'Waashton', admin = true) {
     const dialog = template.content.querySelector('[data-city-plan]');
     const atlas = places.find(p => p.name === name).planAtlas ?? 'waashton';
     dialog.dataset.atlas = atlas;
-    const catalogue = { maryland, waashton, floydaa, virginia, tennessee, 'north-carolina': northCarolina, 'south-carolina': southCarolina, georgia, texx, arkansas, 'new-mexico': newMexico, oklahoma, arizona, nevada, calfoonien, oregon, washington, 'britisch-kolumbien': britischKolumbien, yukon, alaska, tschukotka, 'nordwest-territorien': nordwestTerritorien, magadan }[atlas];
-    if (atlas === 'magadan') dialog.querySelector('[data-plan-landmarks]').remove();
+    const catalogue = { maryland, waashton, floydaa, virginia, tennessee, 'north-carolina': northCarolina, 'south-carolina': southCarolina, georgia, texx, arkansas, 'new-mexico': newMexico, oklahoma, arizona, nevada, calfoonien, oregon, washington, 'britisch-kolumbien': britischKolumbien, yukon, alaska, tschukotka, 'nordwest-territorien': nordwestTerritorien, magadan, tjumen }[atlas];
+    if (['magadan', 'tjumen'].includes(atlas)) dialog.querySelector('[data-plan-landmarks]').remove();
     else dialog.querySelectorAll('[data-plan-filters], [data-plan-stamp], .magadan-house, [data-plan-art="fort"]').forEach(node => node.remove());
     if (atlas === 'arkansas') dialog.querySelector('[data-plan-lines]').insertAdjacentHTML('beforebegin', arkansasPlans);
     if (atlas === 'texx') dialog.querySelector('[data-plan-lines]').insertAdjacentHTML('beforebegin', texxPlans);
@@ -1003,6 +1004,31 @@ it('updates the locked Magadan offer without loading the plan and hides withdraw
     root.dataset.countryOffers = '[]';
     root.dispatchEvent(new Event('countryofferschange'));
     expect(entry.hidden).toBe(true);
+});
+
+it('only opens the last requested oblast when Magadan loads after Tjumen', async () => {
+    const first = regionEntry();
+    first.insertAdjacentHTML('afterend', '<button data-open-region="tjumen" data-start="z4">Tjumen erkunden</button>');
+    const slow = deferred();
+    servePlans({
+        magadan: () => slow.promise,
+        tjumen: () => Promise.resolve({ data: cityPlanHtml('Nydda', false).html }),
+    });
+    const layer = mount();
+    const previous = layer.openRegion('magadan');
+    await layer.openRegion('tjumen');
+    slow.resolve({ data: cityPlanHtml('Magadan', false).html });
+    await previous;
+    expect(first.disabled).toBe(false);
+    expect(find('[data-atlas="magadan"]').open).toBe(false);
+    const dialog = find('[data-atlas="tjumen"]');
+    expect(dialog.open).toBe(true);
+    expect(dialog.dataset.view).toBe('z4');
+    dialog.querySelector('.plan-name[data-section="n6"]').click();
+    expect(dialog.querySelector('[data-plan-title]').textContent).toBe('Jamal-Nenzen');
+    dialog.querySelector('[data-plan-sections] [data-section="n12"]').click();
+    dialog.querySelector('.plan-name-action[data-section="estimate"]').click();
+    expect(dialog.querySelector('[data-plan-title]').textContent).toBe('Wo liegt Yaamal?');
 });
 
 it('retries the purchased atlas and transfers map filters and focus on close', async () => {

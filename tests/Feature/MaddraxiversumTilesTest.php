@@ -56,7 +56,39 @@ test('each detail catalogue covers every zoom through 12 and references private 
             $this->assertSame([1024, 1024, IMAGETYPE_WEBP], array_slice(getimagesize($path), 0, 3), $path);
         }
     }
-})->with(['magadan', 'kratersee', 'ittalya', 'suizza', 'doyzland', 'beljeq', 'fraace', 'britana', 'alanta', 'sveedi', 'thul-izela', 'new-york', 'new-jersey', 'sylvaania', 'district-of-columbia', 'maryland', 'floydaa', 'virginia', 'tennessee', 'north-carolina', 'south-carolina', 'georgia', 'texx', 'arkansas', 'new-mexico', 'oklahoma', 'arizona', 'nevada', 'calfoonien', 'oregon', 'washington', 'britisch-kolumbien', 'yukon', 'alaska', 'tschukotka', 'nordwest-territorien', 'nordmeer', 'pazifa', 'midaa', 'randmeere']);
+})->with(['tjumen', 'magadan', 'kratersee', 'ittalya', 'suizza', 'doyzland', 'beljeq', 'fraace', 'britana', 'alanta', 'sveedi', 'thul-izela', 'new-york', 'new-jersey', 'sylvaania', 'district-of-columbia', 'maryland', 'floydaa', 'virginia', 'tennessee', 'north-carolina', 'south-carolina', 'georgia', 'texx', 'arkansas', 'new-mexico', 'oklahoma', 'arizona', 'nevada', 'calfoonien', 'oregon', 'washington', 'britisch-kolumbien', 'yukon', 'alaska', 'tschukotka', 'nordwest-territorien', 'nordmeer', 'pazifa', 'midaa', 'randmeere']);
+
+test('regional terrain covers every site and masks even the scaled parent blocks', function (string $region, array $samples): void {
+    $root = resource_path('maps/maddraxiversum');
+    $levels = File::json("{$root}/{$region}/coverage.json");
+    foreach (File::json($root.'/places.json') as $place) {
+        if ($place['region'] !== $region) {
+            continue;
+        }
+        foreach (range(7, 12) as $z) {
+            $x = (int) floor(($place['lon'] + 180) * (1 << $z) / 360);
+            $y = (int) floor((1 - asinh(tan(deg2rad($place['lat']))) / M_PI) * (1 << $z) / 2);
+            $ranges = array_chunk($levels[$z][$y] ?? [], 2);
+            $this->assertTrue(array_any($ranges, fn ($range) => $range[0] <= $x && $x <= $range[1]), "{$place['name']} Z{$z}");
+        }
+    }
+    foreach ([[], [$region]] as $countries) {
+        $this->actingAs($this->unlockedMapMember($countries));
+        foreach ($samples as [$z, $lat, $lon]) {
+            $x = (int) floor(($lon + 180) * (256 << $z) / 360);
+            $y = (int) floor((1 - asinh(tan(deg2rad($lat))) / M_PI) * (256 << $z) / 2);
+            $tile = $this->get("/maddraxiversum/karte/ittalya/{$z}/".intdiv($x, 256).'/'.intdiv($y, 256))->assertOk();
+            $image = imagecreatefromstring($tile->streamedContent());
+            $this->assertNotFalse($image);
+            expect(imagecolorat($image, $x % 256, $y % 256) > 0)->toBe($countries !== []);
+        }
+    }
+})->with([
+    ['magadan', [[4, 60.18, 150.0], [5, 61.13, 152.0], [6, 62.22, 158.0], [12, 62.55, 154.0],
+        [12, 62.52198, 151.9883], [12, 59.566667, 150.8]]],
+    ['tjumen', [[4, 63.5, 72.0], [5, 64.52, 69.1], [6, 58.55, 68.1], [12, 63.5, 72.0],
+        [12, 57.155, 65.54], [12, 61.0, 69.02], [12, 66.383, 72.561], [12, 67.9, 74.9]]],
+]);
 
 test('low zoom tiles reuse the rendered PNG only after authorization and for matching source, coordinates and fog', function (): void {
     $owner = $this->unlockedMapMember(['doyzland']);

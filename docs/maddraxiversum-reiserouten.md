@@ -138,6 +138,7 @@ Beim Wechsel zu Expedition oder Kratersee passt die Karte den Ausschnitt automat
 - **MX 73** führt von den Koppeln des Lagers westwärts über den Ko’yma. Beim Zeichnen und beim Beschneiden am Nebel zählt der kurze Weg über den 180. Längengrad. Sind die Sireenen-Felsen beim Verschieben der Weltkarte an beiden Rändern zu sehen, treffen dort jeweils die Etappen aus MX 73 und MX 75 am selben Romanmarker aufeinander.
 - **MX 75 und 83** verwenden Uferlagen auf den vorhandenen Kacheln. Die Kristallfestung bei Jakutsk (62,0° N, 129,7° O) und das Ziel von Matts Tauchfahrt (57,5° N, 120,0° O) behalten ihre Planpositionen.
 - **MX 84** zeigt eine grob geschätzte Fahrt im ARET von den Bruthöhlen um das Nordufer durch die Taiga zur Bahnlinie aus MX 85. Die goldene Linie bleibt auch bei ausgeblendeten Transportmitteln gestrichelt. Bei ausreichendem Platz erscheint daneben der anklickbare Hinweis „MX 84 geschätzt“. Die Zwischenpunkte dienen nur der Linienführung. Der Roman bleibt ohne festen Kartenpunkt.
+- **MX 85 und 86** schließen an der Bahnquerung an. Der Weg führt über die fünf Gräber nach [Nydda in der Oblast Tjumen](plans/maddraxiversum-tjumen-2556.md) und südlich um die Ob-Bucht zum Tura-Pass. Der Stadtpunkt folgt dem Maddraxikon. Die Zwischenpunkte sind geschätzt. Die Strichelung bleibt auch am Kartennebel sichtbar. Mit Tjumen und Zyklus 4 erscheint MX 85 in der Romanliste. Die Fahrt von Jed und Majela im Zug nach Kiiw gehört zu ihrem eigenen Reiseweg.
 
 | Ort | Planpunkt | Kartenpunkt | Abstand zum Planpunkt | Spielraum |
 | --- | --- | --- | --- | --- |

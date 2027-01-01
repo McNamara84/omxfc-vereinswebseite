@@ -7,7 +7,7 @@ import '../css/maddraxiversum-texx.css';
 import '../css/maddraxiversum-new-mexico.css';
 import '../css/maddraxiversum-oklahoma.css';
 import '../css/maddraxiversum-calfoonien.css';
-import '../css/maddraxiversum-magadan.css';
+import '../css/maddraxiversum-ruland.css';
 
 const kinds = {
     town: 'Stadtviertel', other: 'Schauplatz', ruin: 'Ruine', old: 'Früherer Ort',
@@ -50,6 +50,7 @@ function landmark(point, site, lines) {
     button.setAttribute('aria-description', point.direction ?? (kinds[site.kind] + ' ' + direction(point) + ' des Ausschnitts'));
     const pin = document.createElement('span');
     pin.className = 'place-symbol place-' + (symbols[site.kind] ?? 'site') + ' plan-' + site.kind;
+    if (point.estimated) pin.classList.add('plan-estimate');
     if (point.pinNumber) {
         pin.className = 'plan-pin-number';
         pin.textContent = point.pinNumber;
@@ -72,8 +73,12 @@ function landmark(point, site, lines) {
     return button;
 }
 
-function geographicName({ name, x, y, kind, angle }) {
-    const text = document.createElement('span');
+function geographicName({ name, x, y, kind, angle, target }) {
+    const text = document.createElement(target ? 'button' : 'span');
+    if (target) {
+        text.type = 'button';
+        text.dataset.section = target;
+    }
     text.className = 'plan-name plan-name-' + kind;
     if (angle) text.style.rotate = angle + 'deg';
     text.textContent = name;
@@ -166,7 +171,7 @@ export function mountCityPlan(dialog, labelsToggle, fogToggle, signal) {
         find('[data-plan-title]').textContent = item.title;
         const date = item.year ?? section.year ?? '2556';
         if (year) year.textContent = date;
-        find('[data-plan-kind]').textContent = (item.category ?? (point ? kinds[item.kind] : 'Stadtplan')) + '   /   ' + date;
+        find('[data-plan-kind]').textContent = item.caption ?? (item.category ?? (point ? kinds[item.kind] : 'Stadtplan')) + '   /   ' + date;
         find('[data-plan-description]').textContent = item.description;
         find('[data-plan-note]').textContent = item.note;
         find('footer a').href = item.url;
@@ -217,17 +222,19 @@ export function mountCityPlan(dialog, labelsToggle, fogToggle, signal) {
         const zoom = section.diagramImage ? 'Schema' : 'Z' + (section.zoom ?? 12) + (section.scale > 1 ? '   /   ×' + section.scale : '');
         const stamp = find('[data-plan-stamp]');
         if (stamp) stamp.textContent = (section.diagramImage ? 'Plan' : zoom) + '   /   '
-            + (section.location ?? 'Oblast Magadan') + (section.diagramImage ? '' : '   ·   ' + section.year);
+            + (section.stamp ?? ((section.location ?? 'Oblast ' + name) + (section.diagramImage ? '' : '   ·   ' + section.year)));
         find('[data-plan-zoom]').textContent = name + '   /   ' + (section.profile ? section.name : zoom);
         const scale = find('[data-plan-scale]');
         scale.hidden = Boolean(section.diagramImage || section.schema);
         dialog.classList.toggle('city-plan-diagram', Boolean(section.diagramImage));
+        dialog.dataset.view = section.view ?? id;
         scale.textContent = section.distance ?? (section.scale === 4 ? '500 m' : '250 m');
         scale.dataset.zoom = section.zoom ?? 12;
         if (section.scaleWidth) scale.style.setProperty('--scale-width', section.scaleWidth / 11.52 + 'cqw');
         else scale.style.removeProperty('--scale-width');
         for (const drawing of drawings) {
-            drawing.style.display = [id, section.view].includes(drawing.dataset.planArt) ? '' : 'none';
+            const targets = drawing.dataset.planArt.split(' ');
+            drawing.style.display = targets.includes(id) || targets.includes(section.view) ? '' : 'none';
         }
         lines.replaceChildren();
         points.replaceChildren();
@@ -275,6 +282,9 @@ export function mountCityPlan(dialog, labelsToggle, fogToggle, signal) {
             }
             for (const link of section.links ?? []) {
                 points.append(landmark({ ...link, marker: true }, link, lines));
+            }
+            for (const action of section.actions ?? []) {
+                points.append(geographicName({ ...action, kind: 'action' }));
             }
             for (const link of scroll.querySelectorAll('button[data-section]')) {
                 link.setAttribute('aria-pressed', String(link.dataset.section === (section.activePoint ?? id)));
