@@ -33,10 +33,12 @@ use Illuminate\Validation\ValidationException;
 use Symfony\Component\HttpFoundation\Response;
 
 /**
- * @phpstan-type PlanCatalog array{sections: array<string, array{
+ * @phpstan-type PlanSection array{
  *     cycle?: int, worldOnly?: bool, diagramImage?: string, mapImage?: string,
- *     origin?: array{int, int}, zoom?: int, scale?: float, ...
- * }>, sites?: array<string, array{cycle?: int, worldOnly?: bool, ...}>, ...}
+ *     origin?: array{int, int}, zoom?: int, scale?: float, view?: string, ...
+ * }
+ * @phpstan-type PlanCatalog array{sections: array<string, PlanSection>, views?: array<string, PlanSection>,
+ *     sites?: array<string, array{cycle?: int, worldOnly?: bool, ...}>, ...}
  */
 class MaddraxiversumController extends Controller
 {
@@ -520,6 +522,11 @@ class MaddraxiversumController extends Controller
         return $this->placePlan($request, $layer, $section, 'tschukotka', 'tschukotka');
     }
 
+    public function magadan(Request $request, string $layer, string $section): Response
+    {
+        return $this->placePlan($request, $layer, $section, 'magadan', 'magadan');
+    }
+
     public function nordwestTerritorien(Request $request, string $layer, string $section): Response
     {
         return $this->placePlan($request, $layer, $section, 'nordwest-territorien', 'nordwest-territorien');
@@ -537,12 +544,18 @@ class MaddraxiversumController extends Controller
         $locked = static fn (array $item): bool => (! $canRevealWorld && ($item['worldOnly'] ?? false))
             || (isset($item['cycle']) && ! in_array($item['cycle'], $cycles, true));
         foreach ($catalog['sections'] as $id => $section) {
+            // Mehrere Stationen können denselben Kartenausschnitt mit seinen Markern nutzen.
+            if (isset($section['view'])) {
+                $section += $catalog['views'][$section['view']];
+                $catalog['sections'][$id] = $section;
+            }
             if ($locked($section)) {
                 unset($catalog['sections'][$id]);
             } elseif (! $canRevealWorld && isset($section['worldLabels'])) {
                 unset($catalog['sections'][$id]['worldLabels']);
             }
         }
+        unset($catalog['views']);
 
         // Die Ortsblätter werden separat von den Abschnitten an den Browser übergeben.
         foreach ($catalog['sites'] ?? [] as $id => $site) {
@@ -561,17 +574,20 @@ class MaddraxiversumController extends Controller
         $catalog = $this->planCatalog($atlas, $cycles, $layer === 'welt');
         $plan = $catalog['sections'][$section] ?? null;
         $headers = ['Content-Type' => 'image/webp', 'Cache-Control' => 'private, no-store'];
-        $directory = resource_path("maps/maddraxiversum/{$atlas}");
+        // Die frühere Nachbarvorschau von Tschukotka nutzt dieselben vier Bildvorlagen.
+        // Die Freigabe und der Nebel beziehen sich weiterhin auf den angeforderten Atlas.
+        $filename = $plan['diagramImage'] ?? $plan['mapImage'] ?? $section;
+        $shared = $atlas === 'magadan' && in_array($filename, ['karte-oberlauf', 'karte-felsen', 'karte-stadt', 'plan-festung'], true);
+        $path = resource_path('maps/maddraxiversum/'.($shared ? 'tschukotka' : $atlas).'/'.$filename.'.webp');
 
         // Schematische Pläne haben keinen geografischen Bezug zum Nebelraster.
         if (isset($plan['diagramImage'])) {
-            return response()->file($directory.'/'.$plan['diagramImage'].'.webp', $headers)->setPrivate();
+            return response()->file($path, $headers)->setPrivate();
         }
         if (! isset($plan['origin'], $plan['scale'])) {
             abort(404);
         }
 
-        $path = $directory.'/'.($plan['mapImage'] ?? $section).'.webp';
         if ($layer === 'welt') {
             return response()->file($path, $headers)->setPrivate();
         }
@@ -845,6 +861,7 @@ class MaddraxiversumController extends Controller
             // Ein gemeinsames Relief für das Becken und alle Anrainer. Die
             // persönlichen Grenzen werden erst in der Zielauflösung maskiert.
             $tile = $this->overlayBlock($tile, 'kratersee', $level, $x, $y, $scale);
+            $tile = $this->overlayBlock($tile, 'magadan', $level, $x, $y, $scale);
             if ($level === self::SEA_ZOOM && $level < $z && $tile !== null) {
                 // Die hochskalierte Tiefenkarte muss ihre korrigierten Blockränder behalten.
                 $tile = $this->overlayBlock($tile, 'uebergaenge', $level, $x, $y, $scale);

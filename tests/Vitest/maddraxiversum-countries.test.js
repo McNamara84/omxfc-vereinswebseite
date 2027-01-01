@@ -111,6 +111,28 @@ it('resumes the Kratersee guide only after confirming the individual purchase', 
     }
 });
 
+it('saves the Magadan atlas only after the actual offer price is confirmed', async () => {
+    root.insertAdjacentHTML('afterend', '<button data-open-region="magadan">Magadan</button>');
+    view(62.55, 154, 5);
+    refresh = undefined;
+    const reload = vi.fn();
+    mount([{ country: 'magadan', point: [62.55, 154], title: 'Oblast Magadan', cost: 15 }]);
+    root.dispatchEvent(new CustomEvent('countryrequest', { detail: 'magadan' }));
+    expect(purchaseViewport()).toBeNull();
+    vi.stubGlobal('window', { location: { reload } });
+    try {
+        http.post.mockResolvedValueOnce({ status: 201 });
+        confirm().click();
+        await Promise.resolve();
+        expect(http.post).toHaveBeenCalledExactlyOnceWith('/laender/magadan/freischalten', { cost: 15 }, expect.anything());
+        expect(reload).toHaveBeenCalledOnce();
+        expect(purchaseViewport()).toEqual({ lat: 62.55, lng: 154, zoom: 5, regionPlan: 'magadan' });
+        expect(purchaseViewport()).toBeNull();
+    } finally {
+        vi.unstubAllGlobals();
+    }
+});
+
 it('buys the same country from the peninsula and keeps the Alaska viewport', async () => {
     view(63.69, -153.78, 5);
     const reload = vi.fn();

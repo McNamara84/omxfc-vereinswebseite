@@ -1,0 +1,1360 @@
+{
+    "name": "Magadan",
+    "views": {
+        "z4": {
+            "mapImage": "z4",
+            "zoom": 4,
+            "origin": [
+                3224,
+                722
+            ],
+            "scale": 1,
+            "scaleWidth": 111,
+            "distance": "500 km",
+            "labels": [
+                {
+                    "name": "Kratersee",
+                    "x": 194,
+                    "y": 534,
+                    "kind": "water"
+                },
+                {
+                    "name": "Nordmeer",
+                    "x": 617,
+                    "y": 74,
+                    "kind": "water"
+                },
+                {
+                    "name": "Pazifa-See",
+                    "x": 871,
+                    "y": 572,
+                    "kind": "water"
+                },
+                {
+                    "name": "M A G A D A N",
+                    "x": 551,
+                    "y": 399,
+                    "kind": "land"
+                }
+            ]
+        },
+        "z5": {
+            "mapImage": "z5",
+            "zoom": 5,
+            "origin": [
+                7024,
+                1852
+            ],
+            "scale": 1,
+            "scaleWidth": 111,
+            "distance": "250 km",
+            "labels": [
+                {
+                    "name": "M A G A D A N",
+                    "x": 585,
+                    "y": 336,
+                    "kind": "land"
+                },
+                {
+                    "name": "Ochotskisches Meer",
+                    "x": 444,
+                    "y": 665,
+                    "kind": "water"
+                }
+            ],
+            "links": [
+                {
+                    "name": "Ko’yma",
+                    "x": 531,
+                    "y": 408,
+                    "target": "r7",
+                    "labelX": 551,
+                    "labelY": 408,
+                    "width": 83,
+                    "kind": "port"
+                },
+                {
+                    "name": "Magadan",
+                    "x": 504,
+                    "y": 547,
+                    "target": "z12",
+                    "labelX": 524,
+                    "labelY": 547,
+                    "width": 100,
+                    "kind": "old"
+                }
+            ]
+        },
+        "z6": {
+            "mapImage": "z6",
+            "zoom": 6,
+            "origin": [
+                14625,
+                4112
+            ],
+            "scale": 1,
+            "scaleWidth": 89,
+            "distance": "100 km",
+            "labels": [
+                {
+                    "name": "M A G A D A N",
+                    "x": 634,
+                    "y": 321,
+                    "kind": "land"
+                },
+                {
+                    "name": "Ochotskisches Meer",
+                    "x": 665,
+                    "y": 721,
+                    "kind": "water"
+                }
+            ],
+            "links": [
+                {
+                    "name": "Ko’yma",
+                    "x": 484,
+                    "y": 407,
+                    "target": "r7",
+                    "labelX": 504,
+                    "labelY": 407,
+                    "width": 83,
+                    "kind": "port"
+                },
+                {
+                    "name": "Quellgebiet",
+                    "x": 263,
+                    "y": 507,
+                    "target": "spring",
+                    "labelX": 283,
+                    "labelY": 507,
+                    "width": 122,
+                    "kind": "port"
+                },
+                {
+                    "name": "Magadan",
+                    "x": 430,
+                    "y": 685,
+                    "target": "z12",
+                    "labelX": 450,
+                    "labelY": 685,
+                    "width": 100,
+                    "kind": "old"
+                }
+            ]
+        },
+        "z7": {
+            "mapImage": "z7",
+            "zoom": 7,
+            "origin": [
+                29607,
+                8893
+            ],
+            "scale": 1,
+            "scaleWidth": 102,
+            "distance": "60 km",
+            "labels": [
+                {
+                    "name": "M A G A D A N",
+                    "x": 832,
+                    "y": 285,
+                    "kind": "land"
+                },
+                {
+                    "name": "Ochotskisches\nMeer",
+                    "x": 1049,
+                    "y": 637,
+                    "kind": "water"
+                }
+            ],
+            "links": [
+                {
+                    "name": "Ko’yma",
+                    "x": 611,
+                    "y": 145,
+                    "target": "r7",
+                    "labelX": 631,
+                    "labelY": 145,
+                    "width": 83,
+                    "kind": "port"
+                },
+                {
+                    "name": "Quellgebiet",
+                    "x": 168,
+                    "y": 345,
+                    "target": "spring",
+                    "labelX": 188,
+                    "labelY": 345,
+                    "width": 122,
+                    "kind": "port"
+                },
+                {
+                    "name": "Magadan",
+                    "x": 503,
+                    "y": 701,
+                    "target": "z12",
+                    "labelX": 453,
+                    "labelY": 664,
+                    "width": 100,
+                    "kind": "old"
+                }
+            ]
+        },
+        "z8": {
+            "mapImage": "z8",
+            "zoom": 8,
+            "origin": [
+                59673,
+                18593
+            ],
+            "scale": 1,
+            "scaleWidth": 98,
+            "distance": "30 km",
+            "labels": [
+                {
+                    "name": "Ochotskisches Meer",
+                    "x": 335,
+                    "y": 690,
+                    "kind": "water"
+                }
+            ],
+            "links": [
+                {
+                    "name": "Magadan",
+                    "x": 547,
+                    "y": 595,
+                    "target": "z12",
+                    "labelX": 567,
+                    "labelY": 595,
+                    "width": 100,
+                    "kind": "old"
+                }
+            ]
+        },
+        "z9": {
+            "mapImage": "z9",
+            "zoom": 9,
+            "origin": [
+                119874,
+                37921
+            ],
+            "scale": 1,
+            "scaleWidth": 97,
+            "distance": "15 km",
+            "labels": [
+                {
+                    "name": "Ochotskisches Meer",
+                    "x": 328,
+                    "y": 640,
+                    "kind": "water"
+                }
+            ],
+            "links": [
+                {
+                    "name": "Magadan",
+                    "x": 567,
+                    "y": 456,
+                    "target": "z12",
+                    "labelX": 587,
+                    "labelY": 456,
+                    "width": 100,
+                    "kind": "old"
+                }
+            ]
+        },
+        "z10": {
+            "mapImage": "z10",
+            "zoom": 10,
+            "origin": [
+                240314,
+                76379
+            ],
+            "scale": 1,
+            "scaleWidth": 103,
+            "distance": "8 km",
+            "links": [
+                {
+                    "name": "Magadan",
+                    "x": 567,
+                    "y": 375,
+                    "target": "z12",
+                    "labelX": 587,
+                    "labelY": 375,
+                    "width": 100,
+                    "kind": "old"
+                }
+            ]
+        },
+        "z11": {
+            "mapImage": "z11",
+            "zoom": 11,
+            "origin": [
+                481194,
+                153106
+            ],
+            "scale": 1,
+            "scaleWidth": 103,
+            "distance": "4 km",
+            "links": [
+                {
+                    "name": "Magadan",
+                    "x": 568,
+                    "y": 401,
+                    "target": "z12",
+                    "labelX": 588,
+                    "labelY": 401,
+                    "width": 100,
+                    "kind": "old"
+                }
+            ]
+        },
+        "z12": {
+            "mapImage": "z12",
+            "zoom": 12,
+            "origin": [
+                962949,
+                306608
+            ],
+            "scale": 1,
+            "scaleWidth": 103,
+            "distance": "2 km",
+            "links": [
+                {
+                    "name": "Magadan",
+                    "x": 576,
+                    "y": 406,
+                    "target": "geo",
+                    "labelX": 596,
+                    "labelY": 406,
+                    "width": 100,
+                    "kind": "old"
+                }
+            ]
+        },
+        "r7": {
+            "mapImage": "r7",
+            "zoom": 7,
+            "origin": [
+                29680,
+                8611
+            ],
+            "scale": 1,
+            "scaleWidth": 107,
+            "distance": "60 km",
+            "location": "Lage geschätzt",
+            "labels": [
+                {
+                    "name": "Ko’yma",
+                    "x": 647,
+                    "y": 240,
+                    "kind": "water"
+                }
+            ],
+            "links": [
+                {
+                    "name": "Quellwiese",
+                    "x": 95,
+                    "y": 627,
+                    "target": "spring",
+                    "labelX": 115,
+                    "labelY": 627,
+                    "width": 110,
+                    "kind": "port"
+                },
+                {
+                    "name": "Am Ko’yma",
+                    "x": 538,
+                    "y": 427,
+                    "target": "r8",
+                    "labelX": 558,
+                    "labelY": 427,
+                    "width": 117,
+                    "kind": "other"
+                }
+            ]
+        },
+        "r8": {
+            "mapImage": "r8",
+            "zoom": 8,
+            "origin": [
+                59870,
+                17643
+            ],
+            "scale": 1,
+            "scaleWidth": 107,
+            "distance": "30 km",
+            "location": "Lage geschätzt",
+            "labels": [
+                {
+                    "name": "Ko’yma",
+                    "x": 666,
+                    "y": 266,
+                    "kind": "water"
+                }
+            ],
+            "links": [
+                {
+                    "name": "Fünffingerfelsen",
+                    "x": 567,
+                    "y": 433,
+                    "target": "finger",
+                    "labelX": 587,
+                    "labelY": 433,
+                    "width": 160,
+                    "kind": "other"
+                },
+                {
+                    "name": "Namenlose Stadt",
+                    "x": 516,
+                    "y": 425,
+                    "target": "town",
+                    "labelX": 330,
+                    "labelY": 425,
+                    "width": 166,
+                    "kind": "town"
+                }
+            ]
+        },
+        "r9": {
+            "mapImage": "r9",
+            "zoom": 9,
+            "origin": [
+                120218,
+                35740
+            ],
+            "scale": 1,
+            "scaleWidth": 106,
+            "distance": "15 km",
+            "location": "Lage geschätzt",
+            "labels": [
+                {
+                    "name": "Ko’yma",
+                    "x": 810,
+                    "y": 218,
+                    "kind": "water"
+                }
+            ],
+            "links": [
+                {
+                    "name": "Fünffingerfelsen",
+                    "x": 655,
+                    "y": 412,
+                    "target": "finger",
+                    "labelX": 675,
+                    "labelY": 412,
+                    "width": 160,
+                    "kind": "other"
+                },
+                {
+                    "name": "Namenlose Stadt",
+                    "x": 555,
+                    "y": 395,
+                    "target": "town",
+                    "labelX": 369,
+                    "labelY": 395,
+                    "width": 166,
+                    "kind": "town"
+                }
+            ]
+        },
+        "r11": {
+            "mapImage": "r11",
+            "zoom": 11,
+            "origin": [
+                482678,
+                144178
+            ],
+            "scale": 1,
+            "scaleWidth": 113,
+            "distance": "4 km",
+            "location": "Lage geschätzt",
+            "labels": [
+                {
+                    "name": "Ko’yma",
+                    "x": 764,
+                    "y": 212,
+                    "kind": "water"
+                }
+            ],
+            "links": [
+                {
+                    "name": "Fünffingerfelsen",
+                    "x": 815,
+                    "y": 432,
+                    "target": "finger",
+                    "labelX": 835,
+                    "labelY": 432,
+                    "width": 160,
+                    "kind": "other"
+                },
+                {
+                    "name": "Namenlose Stadt",
+                    "x": 412,
+                    "y": 363,
+                    "target": "town",
+                    "labelX": 432,
+                    "labelY": 363,
+                    "width": 166,
+                    "kind": "town"
+                },
+                {
+                    "name": "Spitzer Felsen",
+                    "x": 329,
+                    "y": 378,
+                    "target": "rock",
+                    "labelX": 164,
+                    "labelY": 378,
+                    "width": 145,
+                    "kind": "other"
+                }
+            ]
+        },
+        "source": {
+            "mapImage": "source",
+            "zoom": 12,
+            "origin": [
+                952230,
+                295218
+            ],
+            "scale": 1,
+            "scaleWidth": 110,
+            "distance": "2 km",
+            "location": "Lagemodell",
+            "labels": [
+                {
+                    "name": "Ko’yma",
+                    "x": 738,
+                    "y": 342,
+                    "kind": "water"
+                }
+            ],
+            "links": [
+                {
+                    "name": "Quellwiese",
+                    "x": 576,
+                    "y": 547,
+                    "target": "spring",
+                    "labelX": 596,
+                    "labelY": 547,
+                    "width": 116,
+                    "kind": "port"
+                }
+            ]
+        },
+        "ridge": {
+            "mapImage": "ridge",
+            "zoom": 12,
+            "origin": [
+                952265,
+                295693
+            ],
+            "scale": 1,
+            "scaleWidth": 109,
+            "distance": "2 km",
+            "location": "Lagemodell",
+            "links": [
+                {
+                    "name": "Hügelkette",
+                    "x": 576,
+                    "y": 406,
+                    "target": "hill",
+                    "labelX": 596,
+                    "labelY": 406,
+                    "width": 108,
+                    "kind": "other"
+                }
+            ]
+        },
+        "fort": {
+            "mapImage": "karte-stadt",
+            "zoom": 12,
+            "origin": [
+                965611,
+                288718
+            ],
+            "scale": 1,
+            "scaleWidth": 113,
+            "distance": "2 km",
+            "location": "Lage geschätzt",
+            "labels": [
+                {
+                    "name": "Ko’yma",
+                    "x": 488,
+                    "y": 605,
+                    "kind": "water"
+                }
+            ],
+            "links": [
+                {
+                    "name": "Spitzer Felsen",
+                    "x": 404,
+                    "y": 394,
+                    "target": "rock",
+                    "labelX": 243,
+                    "labelY": 394,
+                    "width": 141,
+                    "kind": "other"
+                },
+                {
+                    "name": "Hohlweg",
+                    "x": 481,
+                    "y": 390,
+                    "target": "hollow",
+                    "labelX": 434,
+                    "labelY": 427,
+                    "width": 94,
+                    "kind": "other"
+                },
+                {
+                    "name": "Namenlose Stadt",
+                    "x": 570,
+                    "y": 365,
+                    "target": "town",
+                    "labelX": 590,
+                    "labelY": 365,
+                    "width": 165,
+                    "kind": "town"
+                }
+            ]
+        },
+        "hand": {
+            "mapImage": "karte-felsen",
+            "zoom": 12,
+            "origin": [
+                966473,
+                288826
+            ],
+            "scale": 1,
+            "scaleWidth": 113,
+            "distance": "2 km",
+            "location": "Lage geschätzt",
+            "labels": [
+                {
+                    "name": "Ko’yma",
+                    "x": 603,
+                    "y": 223,
+                    "kind": "water"
+                }
+            ],
+            "links": [
+                {
+                    "name": "Uferweg",
+                    "x": 447,
+                    "y": 332,
+                    "target": "path",
+                    "labelX": 340,
+                    "labelY": 332,
+                    "width": 87,
+                    "kind": "other"
+                },
+                {
+                    "name": "Fünffingerfelsen",
+                    "x": 513,
+                    "y": 393,
+                    "target": "finger",
+                    "labelX": 328,
+                    "labelY": 393,
+                    "width": 165,
+                    "kind": "other"
+                },
+                {
+                    "name": "WANJA",
+                    "x": 585,
+                    "y": 430,
+                    "target": "dock",
+                    "labelX": 605,
+                    "labelY": 430,
+                    "width": 84,
+                    "kind": "port"
+                }
+            ]
+        },
+        "turn": {
+            "mapImage": "karte-oberlauf",
+            "zoom": 10,
+            "origin": [
+                240931,
+                71886
+            ],
+            "scale": 1,
+            "scaleWidth": 142,
+            "distance": "10 km",
+            "location": "Lage geschätzt",
+            "labels": [
+                {
+                    "name": "Ko’yma",
+                    "x": 939,
+                    "y": 288,
+                    "kind": "water"
+                }
+            ],
+            "links": [
+                {
+                    "name": "Fünffingerfelsen",
+                    "x": 815,
+                    "y": 419,
+                    "target": "finger",
+                    "labelX": 835,
+                    "labelY": 419,
+                    "width": 160,
+                    "kind": "other"
+                },
+                {
+                    "name": "Namenlose Stadt",
+                    "x": 614,
+                    "y": 385,
+                    "target": "town",
+                    "labelX": 428,
+                    "labelY": 385,
+                    "width": 166,
+                    "kind": "town"
+                }
+            ]
+        },
+        "plan": {
+            "diagramImage": "plan-festung",
+            "location": "Namenlose Stadt · Juli 2521",
+            "links": [
+                {
+                    "name": "Hohlweg",
+                    "x": 135,
+                    "y": 638,
+                    "target": "p1",
+                    "labelX": 93,
+                    "labelY": 675,
+                    "width": 85,
+                    "kind": "other",
+                    "pinNumber": 1,
+                    "direction": "Unten links im Wald vor dem Tor."
+                },
+                {
+                    "name": "Stadttor",
+                    "x": 214,
+                    "y": 593,
+                    "target": "p2",
+                    "labelX": 173,
+                    "labelY": 556,
+                    "width": 82,
+                    "kind": "other",
+                    "pinNumber": 2,
+                    "direction": "Am unteren Ende der Mauer, rechts vom Hohlweg."
+                },
+                {
+                    "name": "Mauer",
+                    "x": 539,
+                    "y": 96,
+                    "target": "p3",
+                    "labelX": 504,
+                    "labelY": 133,
+                    "width": 70,
+                    "kind": "other",
+                    "pinNumber": 3,
+                    "direction": "Am oberen Stadtrand zwischen Häusern und Wald."
+                },
+                {
+                    "name": "Gassen",
+                    "x": 427,
+                    "y": 414,
+                    "target": "p4",
+                    "labelX": 388,
+                    "labelY": 451,
+                    "width": 78,
+                    "kind": "other",
+                    "pinNumber": 4,
+                    "direction": "Zwischen dem Tor und Stapletons Haus."
+                },
+                {
+                    "name": "Türme",
+                    "x": 747,
+                    "y": 224,
+                    "target": "p5",
+                    "labelX": 714,
+                    "labelY": 261,
+                    "width": 67,
+                    "kind": "other",
+                    "pinNumber": 5,
+                    "direction": "Rechts oberhalb von Stapletons Haus."
+                },
+                {
+                    "name": "Erdöl",
+                    "x": 951,
+                    "y": 404,
+                    "target": "p6",
+                    "labelX": 921,
+                    "labelY": 441,
+                    "width": 61,
+                    "kind": "other",
+                    "pinNumber": 6,
+                    "direction": "Rechts am inneren Mauerring."
+                },
+                {
+                    "name": "Haus",
+                    "x": 566,
+                    "y": 387,
+                    "target": "p7",
+                    "labelX": 536,
+                    "labelY": 424,
+                    "width": 60,
+                    "kind": "other",
+                    "pinNumber": 7,
+                    "direction": "Im Zentrum der Festung."
+                }
+            ]
+        }
+    },
+    "sections": {
+        "z4": {
+            "group": "Karte",
+            "name": "Z4 · Lage",
+            "view": "z4",
+            "title": "Im Osten Rulands",
+            "category": "AIAA",
+            "year": "2556",
+            "description": "Zwischen dem Kratersee und der Pazifa-See liegt das östliche Ruland. Im Süden der Oblast erinnert ein alter Ortsname an die verschwundene Stadt Magadan.",
+            "url": "https://de.maddraxikon.com/index.php?title=Ruland&oldid=125887",
+            "next": "z5",
+            "nextLabel": "Zur Oblast Magadan"
+        },
+        "z5": {
+            "group": "Karte",
+            "name": "Z5 · Gebiet",
+            "view": "z5",
+            "title": "Oblast Magadan",
+            "category": "RULAND",
+            "year": "2556",
+            "description": "Der Ko’yma führt im Norden durch dichte Wälder. An der Südküste lag einst Magadan. Wähle den Fluss oder die Küste, um zu den Schauplätzen zu gelangen.",
+            "url": "https://de.maddraxikon.com/index.php?title=Magadan&oldid=125271",
+            "next": "z6",
+            "nextLabel": "Das Relief erkunden"
+        },
+        "z6": {
+            "group": "Karte",
+            "name": "Z6 · Relief",
+            "view": "z6",
+            "title": "Berge und Flusstäler",
+            "category": "MAGADAN",
+            "year": "2556",
+            "description": "Die bewaldeten Ufer des Ko’yma ziehen sich durch das Hochland. Die historische Gebietsgrenze trennt Magadan von Jakutien und Tschukotka.",
+            "url": "https://de.maddraxikon.com/index.php?title=Ko%27yma&oldid=125274",
+            "next": "z7",
+            "nextLabel": "Südwärts zur Küste"
+        },
+        "z7": {
+            "group": "Karte",
+            "name": "Z7 · Süden",
+            "view": "z7",
+            "title": "Vom Strom zum Meer",
+            "category": "MAGADAN",
+            "year": "2556",
+            "description": "Der Fünffingerfelsen liegt im Landesinneren. Weit südlich seines geschätzten Standorts erreicht die Karte die Küste des Ochotskischen Meeres.",
+            "url": "https://de.maddraxikon.com/index.php?title=Magadan&oldid=125271",
+            "next": "z8",
+            "nextLabel": "Die Buchten ansehen"
+        },
+        "z8": {
+            "group": "Karte",
+            "name": "Z8 · Küste",
+            "view": "z8",
+            "title": "Die Küste Magadans",
+            "category": "MAGADAN",
+            "year": "2556",
+            "description": "Buchten schneiden tief ins Bergland ein. Das Maddraxikon nennt den früheren Ort Magadan als südlichen Bezugspunkt für die Suche nach der Namenlosen Stadt.",
+            "url": "https://de.maddraxikon.com/index.php?title=Magadan&oldid=125271",
+            "next": "z9",
+            "nextLabel": "Zum früheren Ort"
+        },
+        "z9": {
+            "group": "Karte",
+            "name": "Z9 · Buchten",
+            "view": "z9",
+            "title": "Zwischen zwei Buchten",
+            "category": "MAGADAN",
+            "year": "2556",
+            "description": "Die überlieferten Koordinaten führen auf den schmalen Landstreifen zwischen zwei Buchten. Im Juli 2521 gab es die Stadt bereits nicht mehr.",
+            "url": "https://de.maddraxikon.com/index.php?title=Magadan&oldid=125271",
+            "next": "z10",
+            "nextLabel": "Den Ort eingrenzen"
+        },
+        "z10": {
+            "group": "Karte",
+            "name": "Z10 · Landenge",
+            "view": "z10",
+            "title": "Die Landenge",
+            "category": "MAGADAN",
+            "year": "2556",
+            "description": "Magadan blieb als Name in alten Unterlagen erhalten. Sie brachten die Reederin Nadia Saljakin auf die Spur einer verborgenen Stadt im Norden.",
+            "url": "https://de.maddraxikon.com/index.php?title=Magadan&oldid=125271",
+            "next": "z11",
+            "nextLabel": "Zum alten Stadtgebiet"
+        },
+        "z11": {
+            "group": "Karte",
+            "name": "Z11 · Ortslage",
+            "view": "z11",
+            "title": "Der alte Stadtpunkt",
+            "category": "MAGADAN",
+            "year": "2556",
+            "description": "Das Gelände zeigt die Lage des früheren Orts. Für das Jahr 2556 sind hier weder erhaltene Gebäude noch eine neue Siedlung belegt.",
+            "url": "https://de.maddraxikon.com/index.php?title=Magadan&oldid=125271",
+            "next": "z12",
+            "nextLabel": "Ortsblatt öffnen"
+        },
+        "z12": {
+            "group": "Karte",
+            "name": "Z12 · Magadan",
+            "view": "z12",
+            "title": "Magadan",
+            "category": "FRÜHERER ORT",
+            "year": "2556",
+            "description": "59,566667° N · 150,800000° O\nSchon im Juli 2521 gab es die Stadt nicht mehr. Die Wildnis zwischen Magadan und Tscherskij durchzieht der Ko’yma.",
+            "url": "https://de.maddraxikon.com/index.php?title=Magadan&oldid=125271",
+            "next": "r7",
+            "nextLabel": "Zum Ko’yma"
+        },
+        "r7": {
+            "group": "Ko’yma",
+            "name": "Z7 · Flussgebiet",
+            "view": "r7",
+            "title": "Der Ko’yma",
+            "category": "KO’YMA",
+            "year": "2556",
+            "description": "Der Ko’yma ist auch als Kolyma bekannt. Von seiner Quelle nahe dem Kratersee fließt er nach Norden und mündet bei Tscherskij ins Nordmeer.",
+            "url": "https://de.maddraxikon.com/index.php?title=Ko%27yma&oldid=125274",
+            "next": "r8",
+            "nextLabel": "Dem Fluss folgen"
+        },
+        "r8": {
+            "group": "Ko’yma",
+            "name": "Z8 · Tal",
+            "view": "r8",
+            "title": "Wald bis ans Wasser",
+            "category": "KO’YMA",
+            "year": "2556",
+            "description": "Die Ufer sind dicht bewachsen. Von Tscherskij aus wagten sich die Kapitäne nur bis zu einer auffälligen Felsformation am linken Ufer.",
+            "url": "https://de.maddraxikon.com/index.php?title=Ko%27yma&oldid=125274",
+            "next": "r9",
+            "nextLabel": "Zu den Flussschleifen"
+        },
+        "r9": {
+            "group": "Ko’yma",
+            "name": "Z9 · Schleifen",
+            "view": "r9",
+            "title": "Die letzte Anlegestelle",
+            "category": "KO’YMA",
+            "year": "2556",
+            "description": "Zwei Tage war der Raddampfer mit Urla und Mr. Black unterwegs. Am Fünffingerfelsen gingen die beiden an Land und wechselten auf ihre Reittiere.",
+            "url": "https://de.maddraxikon.com/index.php?title=F%C3%BCnffingerfelsen&oldid=125272",
+            "next": "turn",
+            "nextLabel": "Den Oberlauf ansehen"
+        },
+        "turn": {
+            "group": "Ko’yma",
+            "name": "Z10 · Oberlauf",
+            "view": "turn",
+            "title": "Schleifen im Wald",
+            "category": "KO’YMA",
+            "year": "2556",
+            "description": "Auf der Karte liegen Festung und Ankerplatz dicht beieinander. Wer dem gewundenen Fluss folgt, braucht bis zum Abzweig gut einen Tagesritt.",
+            "url": "https://de.maddraxikon.com/index.php?title=Ko%27yma&oldid=125274",
+            "next": "r11",
+            "nextLabel": "Flussbögen vergrößern"
+        },
+        "r11": {
+            "group": "Ko’yma",
+            "name": "Z11 · Flussbögen",
+            "view": "r11",
+            "title": "Zwei Wegmarken",
+            "category": "KO’YMA",
+            "year": "2556",
+            "description": "Der Fünffingerfelsen markiert das Ende der Schifffahrt. Erst am spitzen Felsen weiter stromaufwärts zweigt der Weg zur Festung ab.",
+            "url": "https://de.maddraxikon.com/index.php?title=Ko%27yma&oldid=125274",
+            "next": "finger",
+            "nextLabel": "Zum Fünffingerfelsen"
+        },
+        "finger": {
+            "group": "Ko’yma",
+            "name": "Z12 · Fünf Finger",
+            "view": "hand",
+            "title": "Fünffingerfelsen",
+            "category": "FELSEN",
+            "year": "2556",
+            "description": "Am linken Ufer erhebt sich ein Fels wie eine Hand. Nach etwa zwei Dritteln der Strecke von Tscherskij zur Quelle war diese Marke für die Schiffer das Zeichen zum Ankern.",
+            "url": "https://de.maddraxikon.com/index.php?title=F%C3%BCnffingerfelsen&oldid=125272",
+            "next": "dock",
+            "nextLabel": "Zur WANJA"
+        },
+        "dock": {
+            "group": "Schauplätze",
+            "name": "Ankerplatz",
+            "view": "hand",
+            "title": "Die WANJA",
+            "category": "ANKERPLATZ",
+            "year": "2521",
+            "description": "Hier ankerte der Raddampfer der Reederei Saljakin. Urla und Mr. Black nahmen ihre Murometze mit an Land. Der genaue Liegeplatz ist geschätzt.",
+            "url": "https://de.maddraxikon.com/index.php?title=F%C3%BCnffingerfelsen&oldid=125272",
+            "next": "path",
+            "nextLabel": "Am Ufer entlang"
+        },
+        "path": {
+            "group": "Schauplätze",
+            "name": "Uferweg",
+            "view": "hand",
+            "title": "Am Waldrand",
+            "category": "REITWEG",
+            "year": "2521",
+            "description": "Zwischen dem Wasser und dem dichten Wald blieb wenig Platz. Ein schmaler Pfad führte Urla und Black vom Fünffingerfelsen flussaufwärts.",
+            "url": "https://de.maddraxikon.com/index.php?title=F%C3%BCnffingerfelsen&oldid=125272",
+            "next": "rock",
+            "nextLabel": "Zum spitzen Felsen"
+        },
+        "rock": {
+            "group": "Schauplätze",
+            "name": "Spitzer Felsen",
+            "view": "fort",
+            "title": "Der spitze Felsen",
+            "category": "WEGMARKE",
+            "year": "2556",
+            "description": "Nach gut einem Tagesritt sahen die beiden eine Felsspitze über den Bäumen. Hier trennten sie sich. Black folgte dem Fluss, Urla wandte sich nach Osten.",
+            "url": "https://de.maddraxikon.com/index.php?title=Ko%27yma&oldid=125274",
+            "next": "hollow",
+            "nextLabel": "In den Hohlweg"
+        },
+        "hollow": {
+            "group": "Schauplätze",
+            "name": "Hohlweg",
+            "view": "fort",
+            "title": "Der Weg nach Osten",
+            "category": "HOHLWEG",
+            "year": "2556",
+            "description": "Vom spitzen Felsen führt ein Hohlweg durch den Wald. Eine Straße sucht man vergeblich. Auch auf den alten Landkarten fehlte die Festung.",
+            "url": "https://de.maddraxikon.com/index.php?title=Namenlose_Stadt&oldid=125273",
+            "next": "town",
+            "nextLabel": "Zur Namenlosen Stadt"
+        },
+        "town": {
+            "group": "Schauplätze",
+            "name": "Namenlose Stadt",
+            "view": "fort",
+            "title": "Namenlose Stadt",
+            "category": "FESTUNGSSTADT",
+            "year": "2556",
+            "description": "Im Wald östlich des Ko’yma verbargen sich die Anhänger Stapletons. Der Plan zeigt den überlieferten Stand vom Juli 2521. Was bis 2556 blieb, ist offen.",
+            "url": "https://de.maddraxikon.com/index.php?title=Namenlose_Stadt&oldid=125273",
+            "next": "p1",
+            "nextLabel": "Festungsplan von 2521 öffnen"
+        },
+        "spring": {
+            "group": "Schauplätze",
+            "name": "Quellwiese",
+            "view": "source",
+            "title": "Das Rinnsal",
+            "category": "QUELLGEBIET",
+            "year": "2556",
+            "description": "Black folgte dem schmaler werdenden Ko’yma bis zu einer feuchten Wiese. Der Punkt veranschaulicht die erzählte Quelle. Ihre genaue Lage ist unbekannt.",
+            "url": "https://de.maddraxikon.com/index.php?title=Ko%27yma&oldid=125274",
+            "next": "hill",
+            "nextLabel": "Hinter die Quelle"
+        },
+        "hill": {
+            "group": "Schauplätze",
+            "name": "Hügelkette",
+            "view": "ridge",
+            "title": "Graubraune Felsen",
+            "category": "GELÄNDE",
+            "year": "2556",
+            "description": "Jenseits der Quellwiese überquerte Black einen felsigen Höhenzug. Dahinter lag der Wald auf dem Weg zum Kratersee. Der Ausschnitt zeigt eine mögliche Lage.",
+            "url": "https://de.maddraxikon.com/index.php?title=Magadan&oldid=125271",
+            "next": "bounds",
+            "nextLabel": "Zur Einordnung"
+        },
+        "p1": {
+            "group": "Festung",
+            "name": "Hohlweg",
+            "view": "plan",
+            "title": "Versteckter Zugang",
+            "category": "FESTUNG",
+            "year": "2521",
+            "description": "Am spitzen Felsen zweigt der Weg nach Osten ab. Er führt durch den Wald zu einer Festung, die auf keiner der alten Karten zu finden war.",
+            "url": "https://de.maddraxikon.com/index.php?title=Namenlose_Stadt&oldid=125273",
+            "next": "p2",
+            "nextLabel": "Weiter · Stadttor",
+            "activePoint": "p1",
+            "note": "Die Anordnung der Gebäude ist geschätzt."
+        },
+        "p2": {
+            "group": "Festung",
+            "name": "Stadttor",
+            "view": "plan",
+            "title": "Das Stadttor",
+            "category": "FESTUNG",
+            "year": "2521",
+            "description": "Urla und Collyn Hacker näherten sich dem Tor gemeinsam. Dort erwarteten sie Stapletons Leute. Die beiden gerieten in Gefangenschaft.",
+            "url": "https://de.maddraxikon.com/index.php?title=Namenlose_Stadt&oldid=125273",
+            "next": "p3",
+            "nextLabel": "Weiter · Mauer",
+            "activePoint": "p2"
+        },
+        "p3": {
+            "group": "Festung",
+            "name": "Mauer",
+            "view": "plan",
+            "title": "Die Festungsmauer",
+            "category": "FESTUNG",
+            "year": "2521",
+            "description": "Die glatte Mauer ist mindestens zwölf Meter hoch. Der Urwald reicht dicht an sie heran und hat die Stadt fast überwuchert.",
+            "url": "https://de.maddraxikon.com/index.php?title=Namenlose_Stadt&oldid=125273",
+            "next": "p4",
+            "nextLabel": "Weiter · Gassen",
+            "activePoint": "p3"
+        },
+        "p4": {
+            "group": "Festung",
+            "name": "Gassen",
+            "view": "plan",
+            "title": "Menschenleere Gassen",
+            "category": "FESTUNG",
+            "year": "2521",
+            "description": "Bäume brechen durch den Straßenbelag und bilden ein Dach über den Häusern aus Stahlbeton. Im Juli 2521 waren Türen und Fensterläden fest verschlossen.",
+            "url": "https://de.maddraxikon.com/index.php?title=Namenlose_Stadt&oldid=125273",
+            "next": "p5",
+            "nextLabel": "Weiter · Türme",
+            "activePoint": "p4"
+        },
+        "p5": {
+            "group": "Festung",
+            "name": "Türme",
+            "view": "plan",
+            "title": "Die Zwiebeltürme",
+            "category": "FESTUNG",
+            "year": "2521",
+            "description": "Über den Häusern erheben sich Zwiebeltürme. Die Festung entstand unter Stalin als Standort für die Waffenforschung. Später zogen Stapletons Anhänger ein.",
+            "url": "https://de.maddraxikon.com/index.php?title=Namenlose_Stadt&oldid=125273",
+            "next": "p6",
+            "nextLabel": "Weiter · Erdöl",
+            "activePoint": "p5"
+        },
+        "p6": {
+            "group": "Festung",
+            "name": "Erdöl",
+            "view": "plan",
+            "title": "Wärme für die Stadt",
+            "category": "FESTUNG",
+            "year": "2521",
+            "description": "Die Stadt sollte sich selbst versorgen können. Ein großes Erdöllager lieferte den Bewohnern die nötige Wärme. Die Position der Tanks im Plan ist geschätzt.",
+            "url": "https://de.maddraxikon.com/index.php?title=Namenlose_Stadt&oldid=125273",
+            "next": "p7",
+            "nextLabel": "Weiter · Haus",
+            "activePoint": "p6"
+        },
+        "p7": {
+            "group": "Festung",
+            "name": "Haus",
+            "view": "plan",
+            "title": "Stapletons Haus",
+            "category": "FESTUNG",
+            "year": "2521",
+            "description": "In der Mitte der Stadt steht das Haus des Chemikers Stapleton. Eine eisenbeschlagene Tür sichert den Zugang. Oben bröckelt der Putz von rissigen Wänden.",
+            "url": "https://de.maddraxikon.com/index.php?title=Namenlose_Stadt&oldid=125273",
+            "next": "p8",
+            "nextLabel": "Weiter · Arbeitszimmer",
+            "activePoint": "p7"
+        },
+        "p8": {
+            "group": "Festung",
+            "name": "Arbeitszimmer",
+            "view": "plan",
+            "title": "Im zweiten Stock",
+            "category": "FESTUNG",
+            "year": "2521",
+            "description": "Regale voller Bücher säumen das Arbeitszimmer. Hier gibt es auch einen Kamin. Stapletons Anhänger erwarteten, dass fliegende Untertassen sie abholen würden.",
+            "url": "https://de.maddraxikon.com/index.php?title=Namenlose_Stadt&oldid=125273",
+            "next": "p9",
+            "nextLabel": "Weiter · Zelle",
+            "activePoint": "p8"
+        },
+        "p9": {
+            "group": "Festung",
+            "name": "Zelle",
+            "view": "plan",
+            "title": "Im dritten Stock",
+            "category": "FESTUNG",
+            "year": "2521",
+            "description": "Das Fenster der Zelle ist vergittert. Auch Mr. Black geriet in Gefangenschaft, als er Urla und Hacker befreien wollte. Über der Zelle lag Stapletons Labor.",
+            "url": "https://de.maddraxikon.com/index.php?title=Namenlose_Stadt&oldid=125273",
+            "next": "p10",
+            "nextLabel": "Weiter · Labor",
+            "activePoint": "p9"
+        },
+        "p10": {
+            "group": "Festung",
+            "name": "Labor",
+            "view": "plan",
+            "title": "Über der Zelle",
+            "category": "FESTUNG",
+            "year": "2521",
+            "description": "Stapletons Serum ließ Menschen über fünfhundert Jahre alt werden. Seine Nebenwirkungen waren schwerwiegend. Die Bewohner waren unfruchtbar und vertrugen kaum Licht.",
+            "url": "https://de.maddraxikon.com/index.php?title=Namenlose_Stadt&oldid=125273",
+            "next": "voyage",
+            "nextLabel": "Zur Reise der WANJA",
+            "activePoint": "p10"
+        },
+        "voyage": {
+            "group": "MX 141",
+            "name": "Landung",
+            "view": "hand",
+            "title": "Das trockene Meer",
+            "category": "MX 141",
+            "year": "2521",
+            "description": "Nadia Saljakin suchte die Formel eines lebensverlängernden Mittels. In ihrem Auftrag fuhr Urla auf der WANJA zum Fünffingerfelsen. Black begleitete sie.",
+            "url": "https://de.maddraxikon.com/index.php?title=Das_trockene_Meer&oldid=122279",
+            "next": "raid",
+            "nextLabel": "Am Rettungsboot"
+        },
+        "raid": {
+            "group": "MX 141",
+            "name": "Überfall",
+            "view": "hand",
+            "title": "Im Rettungsboot",
+            "category": "MX 141",
+            "year": "2521",
+            "description": "Ygoor Saljakin, Wadim und zwei Komplizen kamen aus ihrem Versteck. Sie töteten Kapitän Abram und seine drei Männer und stahlen die Reittiere.",
+            "url": "https://de.maddraxikon.com/index.php?title=F%C3%BCnffingerfelsen&oldid=125272",
+            "next": "deck",
+            "nextLabel": "Hacker an Bord"
+        },
+        "deck": {
+            "group": "MX 141",
+            "name": "Verfolgung",
+            "view": "hand",
+            "title": "Hacker an Deck",
+            "category": "MX 141",
+            "year": "2521",
+            "description": "Vom Ballon aus sah Hacker die WANJA. Als er sich abseilte, erfasste eine Bö den Ballon. Hacker fiel aufs Deck. Auf dem letzten Murometz ritt er weiter.",
+            "url": "https://de.maddraxikon.com/index.php?title=F%C3%BCnffingerfelsen&oldid=125272",
+            "next": "fork",
+            "nextLabel": "Am Abzweig"
+        },
+        "fork": {
+            "group": "MX 141",
+            "name": "Abzweig",
+            "view": "fort",
+            "title": "Getrennte Wege",
+            "category": "MX 141",
+            "year": "2521",
+            "description": "Urla suchte im Osten nach der Stadt. Hacker holte sie ein. Black folgte unterdessen dem Fluss nach Süden, um am Kratersee die Daa’muren zu beobachten.",
+            "url": "https://de.maddraxikon.com/index.php?title=Magadan&oldid=125271",
+            "next": "wild",
+            "nextLabel": "Zur Quelle"
+        },
+        "wild": {
+            "group": "MX 141",
+            "name": "Quellgebiet",
+            "view": "source",
+            "title": "Der Weg zum Kratersee",
+            "category": "MX 141",
+            "year": "2521",
+            "description": "Der Ko’yma wurde immer schmaler. Hinter der Quelle trennten ein felsiger Höhenzug und ein Wald Black von der Küste des Kratersees. Später kehrte er zur Festung zurück.",
+            "url": "https://de.maddraxikon.com/index.php?title=Magadan&oldid=125271",
+            "next": "captured",
+            "nextLabel": "Zurück zur Festung"
+        },
+        "captured": {
+            "group": "MX 141",
+            "name": "Gefangenschaft",
+            "view": "plan",
+            "title": "In Stapletons Gewalt",
+            "category": "MX 141",
+            "year": "2521",
+            "description": "Auch Black wurde gefasst. Stapleton wollte mit den Genen der Gefangenen sein Serum verbessern. Ygoor hatte seine Versuche bereits mit dem Leben bezahlt.",
+            "url": "https://de.maddraxikon.com/index.php?title=Namenlose_Stadt&oldid=125273",
+            "next": "escape",
+            "nextLabel": "Flucht aus dem Labor",
+            "activePoint": "p9"
+        },
+        "escape": {
+            "group": "MX 141",
+            "name": "Flucht",
+            "view": "plan",
+            "title": "Pofskis Ballon",
+            "category": "MX 141",
+            "year": "2521",
+            "description": "Black stieß den Tisch mit Stapletons Versuchsaufbau um. Durch ein Fenster entkamen er, Urla und Hacker in den Ballon von Alexander Pofski.",
+            "url": "https://de.maddraxikon.com/index.php?title=Namenlose_Stadt&oldid=125273",
+            "next": "town",
+            "nextLabel": "Zur Lage der Festung",
+            "activePoint": "p10"
+        },
+        "bounds": {
+            "group": "Prüfblätter",
+            "name": "Gebiet",
+            "view": "z5",
+            "title": "Die Gebietsgrenze",
+            "category": "PRÜFBLATT",
+            "year": "2556",
+            "description": "Die Oblast lässt sich einzeln freischalten. Als Umriss dient die frühere Verwaltungsgrenze. Das Maddraxikon nennt Ruland und beschreibt die Region um Magadan.",
+            "url": "https://de.maddraxikon.com/index.php?title=Magadan&oldid=125271",
+            "next": "geo",
+            "nextLabel": "Zur Ortslage"
+        },
+        "geo": {
+            "group": "Prüfblätter",
+            "name": "Ortslage",
+            "view": "z12",
+            "title": "Der belegte Ort",
+            "category": "PRÜFBLATT",
+            "year": "2556",
+            "description": "Die Koordinaten im Maddraxikon bezeichnen das frühere Magadan. Der Stadtpunkt an der Küste und die Namenlose Stadt im Landesinneren sind zwei verschiedene Orte.",
+            "url": "https://de.maddraxikon.com/index.php?title=Magadan&oldid=125271",
+            "next": "dist",
+            "nextLabel": "Die Strecke prüfen"
+        },
+        "dist": {
+            "group": "Prüfblätter",
+            "name": "Flussstrecke",
+            "view": "r9",
+            "title": "Zwei Drittel des Wegs",
+            "category": "PRÜFBLATT",
+            "year": "2556",
+            "description": "Die Karte setzt den Felsen etwa 1.420 Flusskilometer von Tscherskij an. Weitere 46 km bis zum Abzweig stehen für einen Tagesritt. Beide Distanzen sind Modellwerte.",
+            "url": "https://de.maddraxikon.com/index.php?title=F%C3%BCnffingerfelsen&oldid=125272",
+            "next": "times",
+            "nextLabel": "Die Festung einordnen",
+            "note": "Die vereinfachte Flusslinie misst insgesamt rund 2.130 km."
+        },
+        "times": {
+            "group": "Prüfblätter",
+            "name": "Zeitebene",
+            "view": "fort",
+            "title": "Die historische Festung",
+            "category": "PRÜFBLATT",
+            "year": "2556",
+            "description": "Lage und Grundriss folgen den Wegangaben aus MX 141. Der Plan rekonstruiert den Juli 2521. Der Zustand der Gebäude im Kartenjahr 2556 ist unbekannt.",
+            "url": "https://de.maddraxikon.com/index.php?title=Namenlose_Stadt&oldid=125273",
+            "next": "water",
+            "nextLabel": "Zur Quellwiese"
+        },
+        "water": {
+            "group": "Prüfblätter",
+            "name": "Quelle",
+            "view": "source",
+            "title": "Am Oberlauf",
+            "category": "PRÜFBLATT",
+            "year": "2556",
+            "description": "Das Maddraxikon nennt eine feuchte Wiese nahe dem Kratersee. Der Marker zeigt eine mögliche Lage im Quellgebiet des Ko’yma. Auch die Hügelkette ist geschätzt.",
+            "url": "https://de.maddraxikon.com/index.php?title=Ko%27yma&oldid=125274",
+            "next": "lake",
+            "nextLabel": "Zum Kratersee"
+        },
+        "lake": {
+            "group": "Prüfblätter",
+            "name": "Kratersee",
+            "view": "z4",
+            "title": "Jenseits der Hügel",
+            "category": "PRÜFBLATT",
+            "year": "2556",
+            "description": "Der Kratersee bleibt frei zugänglich. Die Steilklippe und die Minen der Narod’kratow sind im Atlas bereits der Kraterseeküste von Chabarowsk zugeordnet.",
+            "url": "https://de.maddraxikon.com/index.php?title=Bergwerk_der_Narod%27kratow&oldid=125275",
+            "next": "z5",
+            "nextLabel": "Zurück zur Karte"
+        }
+    }
+}

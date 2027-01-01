@@ -33,7 +33,14 @@
             <div class="city-plan-map place-marker place-z12 place-compact">
                 <img alt="" width="1152" height="812">
                 <svg viewBox="0 0 1152 812" aria-hidden="true">
-                    @if ($atlas === 'georgia')
+                    @if ($atlas === 'magadan')
+                        <g data-plan-art="fort">
+                            <image href="{{ route('maddraxiversum.region-plan-drawing', [$atlas, 'hohlweg-kontur']).$reviewQuery }}"
+                                   x="400.1" y="363.8" width="162.002" height="38.9009"/>
+                            <image href="{{ route('maddraxiversum.region-plan-drawing', [$atlas, 'hohlweg']).$reviewQuery }}"
+                                   x="402.1" y="365.8" width="158.001" height="34.9004"/>
+                        </g>
+                    @elseif ($atlas === 'georgia')
                         @include('maddraxiversum.georgia-plans')
                     @elseif ($atlas === 'texx')
                         @include('maddraxiversum.texx-plans')
@@ -45,11 +52,20 @@
                 <div data-plan-points role="group" aria-label="Schauplätze"></div>
                 @if ($atlas === 'calfoonien')
                     @include('maddraxiversum.calfoonien-plans')
+                @elseif ($atlas === 'magadan')
+                    <span data-plan-stamp></span>
+                    <section class="magadan-house" data-plan-for="plan" aria-label="Stapletons Haus" hidden>
+                        <h3>Stapletons Haus</h3>
+                        <button type="button" data-section="p10">Labor über der Zelle</button>
+                        <button type="button" data-section="p9">3. Stock · Zelle</button>
+                        <button type="button" data-section="p8">2. Stock · Arbeitszimmer</button>
+                        <button type="button" data-section="p7">Eingang am Platz</button>
+                    </section>
                 @endif
                 <span data-plan-scale></span>
                 <small>Maddraxikon ·
                     @if (in_array($atlas, ['south-carolina', 'georgia', 'texx', 'arkansas'], true)) USGS 3DEP · @endif
-                    {{ $atlas === 'waashton' ? 'Copernicus DEM · NOAA' : 'Mapzen Terrain' }} · {{ in_array($atlas, ['yukon', 'alaska', 'tschukotka', 'nordwest-territorien'], true) ? 'Natural Earth' : 'TIGERweb' }} · OpenFreeMap ·
+                    {{ $atlas === 'waashton' ? 'Copernicus DEM · NOAA' : 'Mapzen Terrain' }} · {{ in_array($atlas, ['yukon', 'alaska', 'tschukotka', 'nordwest-territorien', 'magadan'], true) ? 'Natural Earth' : 'TIGERweb' }} · OpenFreeMap ·
                     <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap-Mitwirkende</a>
                 </small>
             </div>
@@ -58,8 +74,14 @@
             </p>
         </div>
         <aside>
-            <div class="city-plan-controls">
+            <div @class(['city-plan-controls', 'place-switches' => $atlas === 'magadan'])>
                 <label>Beschriftungen <input type="checkbox" class="toggle" data-plan-labels></label>
+                @if ($atlas === 'magadan')
+                    <details data-plan-filters open>
+                        <summary>Kartenebenen</summary>
+                        @include('maddraxiversum.magadan-controls')
+                    </details>
+                @endif
                 @if ($canRevealWorld && $review === null)
                     <label>Kartennebel <input type="checkbox" class="toggle" data-plan-fog></label>
                 @endif

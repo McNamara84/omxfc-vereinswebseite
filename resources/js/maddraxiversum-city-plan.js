@@ -7,6 +7,7 @@ import '../css/maddraxiversum-texx.css';
 import '../css/maddraxiversum-new-mexico.css';
 import '../css/maddraxiversum-oklahoma.css';
 import '../css/maddraxiversum-calfoonien.css';
+import '../css/maddraxiversum-magadan.css';
 
 const kinds = {
     town: 'Stadtviertel', other: 'Schauplatz', ruin: 'Ruine', old: 'Früherer Ort',
@@ -39,7 +40,8 @@ function landmark(point, site, lines) {
 
     const button = document.createElement('button');
     button.type = 'button';
-    button.dataset.site = point.site;
+    if (point.target) button.dataset.section = point.target;
+    else button.dataset.site = point.site;
     button.style.left = x / 1152 * 100 + '%';
     button.style.top = y / 812 * 100 + '%';
     const name = point.label ?? site.name;
@@ -125,7 +127,7 @@ export function mountCityPlan(dialog, labelsToggle, fogToggle, signal) {
     const scroll = find('.city-plan-scroll');
     const profile = find('[data-plan-profile]');
     const year = find('[data-plan-year]');
-    const details = find('details');
+    const details = find('aside > details');
     const summary = details.querySelector('summary');
     const defaultSummary = summary.textContent;
     const inserts = dialog.querySelectorAll('[data-plan-for]');
@@ -169,9 +171,9 @@ export function mountCityPlan(dialog, labelsToggle, fogToggle, signal) {
         find('[data-plan-note]').textContent = item.note;
         find('footer a').href = item.url;
         const target = point ?? section;
-        next.textContent = target.nextSite
+        next.textContent = target.nextLabel ?? (target.nextSite
             ? 'Weiter · ' + sites[target.nextSite].name
-            : 'Zum Ausschnitt · ' + sections[target.next].name;
+            : 'Zum Ausschnitt · ' + sections[target.next].name);
         back.textContent = point ? 'Ortsblatt schließen' : 'Zur Karte';
         const story = point && section.story;
         details.classList.toggle('city-plan-story', Boolean(story));
@@ -201,7 +203,7 @@ export function mountCityPlan(dialog, labelsToggle, fogToggle, signal) {
             seen.add(group);
             if (group === section.group) views.append(navButton(key, name, key === id));
         }
-        for (const insert of inserts) insert.hidden = insert.dataset.planFor !== id;
+        for (const insert of inserts) insert.hidden = ![id, section.view].includes(insert.dataset.planFor);
         if (profile) {
             profile.hidden = !section.profile;
             find('.city-plan-map').hidden = !!section.profile;
@@ -213,6 +215,9 @@ export function mountCityPlan(dialog, labelsToggle, fogToggle, signal) {
             }
         }
         const zoom = section.diagramImage ? 'Schema' : 'Z' + (section.zoom ?? 12) + (section.scale > 1 ? '   /   ×' + section.scale : '');
+        const stamp = find('[data-plan-stamp]');
+        if (stamp) stamp.textContent = (section.diagramImage ? 'Plan' : zoom) + '   /   '
+            + (section.location ?? 'Oblast Magadan') + (section.diagramImage ? '' : '   ·   ' + section.year);
         find('[data-plan-zoom]').textContent = name + '   /   ' + (section.profile ? section.name : zoom);
         const scale = find('[data-plan-scale]');
         scale.hidden = Boolean(section.diagramImage || section.schema);
@@ -222,7 +227,7 @@ export function mountCityPlan(dialog, labelsToggle, fogToggle, signal) {
         if (section.scaleWidth) scale.style.setProperty('--scale-width', section.scaleWidth / 11.52 + 'cqw');
         else scale.style.removeProperty('--scale-width');
         for (const drawing of drawings) {
-            drawing.style.display = drawing.dataset.planArt === id ? '' : 'none';
+            drawing.style.display = [id, section.view].includes(drawing.dataset.planArt) ? '' : 'none';
         }
         lines.replaceChildren();
         points.replaceChildren();
@@ -265,22 +270,43 @@ export function mountCityPlan(dialog, labelsToggle, fogToggle, signal) {
                 mark.classList.add('plan-world');
                 points.append(mark);
             }
-            for (const point of section.points) {
+            for (const point of section.points ?? []) {
                 if (!point.listOnly) points.append(landmark(point, sites[point.site], lines));
             }
+            for (const link of section.links ?? []) {
+                points.append(landmark({ ...link, marker: true }, link, lines));
+            }
+            for (const link of scroll.querySelectorAll('button[data-section]')) {
+                link.setAttribute('aria-pressed', String(link.dataset.section === (section.activePoint ?? id)));
+            }
         }
-        find('dl').replaceChildren(...section.more.flatMap(({ heading, text }) => {
+        details.hidden = !section.more?.length;
+        find('dl').replaceChildren(...(section.more ?? []).flatMap(({ heading, text }) => {
             const term = document.createElement('dt');
             const definition = document.createElement('dd');
             term.textContent = heading;
             definition.textContent = text;
             return [term, definition];
         }));
-        const point = section.points.find(p => p.site === siteId);
+        const point = section.points?.find(p => p.site === siteId);
         select(point);
         loadImage();
-        scroll.scrollLeft = section.schema ? 0 : (point?.x ?? 576) / 1152 * scroll.scrollWidth - scroll.clientWidth / 2;
-        scroll.scrollTop = section.profile || section.schema ? 0 : (point?.y ?? 406) / 812 * scroll.scrollHeight - scroll.clientHeight / 2;
+        const focus = point ?? section.links?.find(link => link.target === (section.activePoint ?? id));
+        scroll.scrollLeft = section.schema ? 0 : (focus?.x ?? 576) / 1152 * scroll.scrollWidth - scroll.clientWidth / 2;
+        scroll.scrollTop = section.profile || section.schema ? 0 : (focus?.y ?? 406) / 812 * scroll.scrollHeight - scroll.clientHeight / 2;
+        if (stamp) {
+            // Auch nach einem Sprung über „Weiter“ den gewählten Reiter und das Stockwerk zeigen.
+            dialog.scrollTop = 0;
+            for (const bar of [groups, views]) {
+                const active = bar.querySelector('[aria-current]').getBoundingClientRect();
+                bar.scrollLeft += active.left - bar.getBoundingClientRect().left + (active.width - bar.clientWidth) / 2;
+            }
+            const floor = scroll.querySelector('.magadan-house:not([hidden]) [aria-pressed="true"]');
+            if (floor && !focus) {
+                scroll.scrollLeft = scroll.scrollWidth - scroll.clientWidth;
+                scroll.scrollTop = scroll.scrollHeight - scroll.clientHeight;
+            }
+        }
     }
 
     function navigate(id, siteId) {

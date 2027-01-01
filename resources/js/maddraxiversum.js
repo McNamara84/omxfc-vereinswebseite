@@ -52,8 +52,9 @@ import pazifa from '../maps/maddraxiversum/pazifa/coverage.json';
 import midaa from '../maps/maddraxiversum/midaa/coverage.json';
 import randmeere from '../maps/maddraxiversum/randmeere/coverage.json';
 import kratersee from '../maps/maddraxiversum/kratersee/coverage.json';
+import magadan from '../maps/maddraxiversum/magadan/coverage.json';
 
-const seas = [alanta, nordmeer, pazifa, midaa, randmeere, kratersee];
+const withParentTiles = [alanta, nordmeer, pazifa, midaa, randmeere, kratersee, magadan];
 
 function covered(region, x, y, z) {
     const ranges = region[z]?.[y] ?? [];
@@ -76,12 +77,12 @@ function terrain(url, options, worldZoom, seaZoom) {
     const createTile = details.createTile.bind(details);
     details.createTile = (coords, done) => {
         const { x, y, z } = coords;
-        // Auf See bleibt auch die übergeordnete Kachel bis zur Tiefenkarte nutzbar.
+        // Auf See, am Kratersee und in Magadan bleibt die übergeordnete Kachel bis Z9 nutzbar.
         // Die Anfrage selbst behält die Zielstufe für den pixelgenauen Nebel.
         for (let level = z; level >= Math.min(z, seaZoom); level--) {
             const column = x >> (z - level);
             const row = y >> (z - level);
-            if (seas.some(sea => covered(sea, column, row, level))) {
+            if (withParentTiles.some(region => covered(region, column, row, level))) {
                 return createTile(coords, done);
             }
         }
@@ -326,6 +327,7 @@ export function mountMaddraxiversum(root, { signal: parentSignal } = {}) {
         placesPending = false;
         if (catalog) {
             places = mountMapPlaces(root, catalog, map, cityToggle, signal, fogActive, atlas);
+            if (initial?.regionPlan) places.openRegion(initial.regionPlan);
             mountKratersee(root, map, places, signal, initial?.kratersee);
             if (!root.dataset.searchOffer) {
                 search = mountMapSearch(root, map, { places, labels, signal, fog: fogActive, open: initial?.search });

@@ -87,13 +87,20 @@
 }
 .kratersee-nav button:focus-visible { outline: 3px solid white; outline-offset: -4px; }
 .kratersee-nav [data-shores] [aria-pressed="true"]:focus-visible { outline-color: #0d2939; }
-.journey-panel [data-open-guide] {
-    width: 100%;
+.journey-regions { display: flex; }
+.journey-regions .journey-link {
+    flex: 1;
+    min-width: 0;
     min-height: 44px;
+    padding-inline: 4px;
     justify-content: center;
     border-block: 1px solid var(--rule);
     color: var(--color-primary);
+    text-wrap: balance;
+    line-height: 1.25;
 }
+.journey-regions [data-open-guide]:not([hidden]) + [data-open-region] { border-left: 1px solid var(--rule); }
+.mx-atlas[data-kratersee-active] [data-open-region] { display: none; }
 .kratersee-card { padding-bottom: 1rem; margin-top: auto; }
 .journey-panel .kratersee-card header {
     display: block;

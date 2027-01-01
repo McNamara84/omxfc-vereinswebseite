@@ -17,7 +17,7 @@ pest()->extend(TestCase::class)->use(MaddraxiversumControllerTestFixtures::class
 const REGION_PLANS = [
     'waashton', 'maryland', 'floydaa', 'virginia', 'tennessee', 'north-carolina', 'south-carolina', 'georgia',
     'texx', 'arkansas', 'new-mexico', 'oklahoma', 'arizona', 'nevada', 'calfoonien', 'oregon', 'washington',
-    'britisch-kolumbien', 'yukon', 'alaska', 'tschukotka', 'nordwest-territorien',
+    'britisch-kolumbien', 'yukon', 'alaska', 'tschukotka', 'nordwest-territorien', 'magadan',
 ];
 
 beforeEach(function (): void {

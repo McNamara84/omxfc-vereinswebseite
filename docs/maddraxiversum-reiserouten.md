@@ -121,7 +121,9 @@ Im [Yukon-Territorium](maddraxiversum-yukon.md) sind die Romanmarker für MX 65 
 
 Mit [Alaska](maddraxiversum-alaska.md) und dem dritten Zyklus erscheinen die Romanmarker für MX 64, 69 und 70. Die Missionsstation teilt ihren neuen Uferpunkt mit dem Übergang zu MX 65. Am Porcupine folgt der Panzer ab der Rettung dem Tal bis Fort Yukon. Matt und Aruula gehen dort getrennt auf die Suche. Die geschätzte Fahrt nach Berbow folgt Tälern und Pässen. Ein Fußweg verbindet die Schmiede mit dem Hafen. Die PUUTIN und das Beiboot haben eigene Etappen. Am Strand beginnt der Fußweg aus MX 72.
 
-[Tschukotka](maddraxiversum-tschukotka.md) zeigt mit Zyklus 3 die Landung am Steinstrand, den rund 180 km langen Marsch, die geschätzte Erkundung und die Flucht mit der Planierraupe. Der Marker von MX 72 liegt auf der Arena. An den Koppeln beginnt der Yakk-Ritt aus MX 73. Wer von den beiden Gebieten nur Tschukotka besitzt, sieht den Ritt bis zur Westgrenze.
+[Tschukotka](maddraxiversum-tschukotka.md) zeigt mit Zyklus 3 die Landung am Steinstrand, den rund 180 km langen Marsch, die geschätzte Erkundung und die Flucht mit der Planierraupe. Der Marker von MX 72 liegt auf der Arena. An den Koppeln beginnt der Yakk-Ritt aus MX 73. Mit Tschukotka allein sieht man den Ritt bis zur Westgrenze.
+
+Die [Oblast Magadan](plans/maddraxiversum-magadan-2556.md) schließt in Zyklus 3 die Lücke zwischen Tschukotka und Jakutien. Der angenäherte Ritt führt durch den Norden der Oblast. Blacks spätere Reise flussaufwärts aus MX 141 ist im Ortsatlas als eigener Rückblick auf Juli 2521 zugänglich.
 
 [Jakutien am Kratersee](plans/maddraxiversum-kratersee-2556.md) ergänzt mit Zyklus 3 die Furt und den Romanmarker an den Sireenen-Felsen (MX 73). Mit Zyklus 4 kommen dort die Marker von MX 75, 79 und 83 hinzu. Für den Tauchgang von MX 82 genügt neben Zyklus 4 der Grundzugang zum See.
 

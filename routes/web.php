@@ -539,6 +539,10 @@ Route::middleware(['auth', 'verified', 'redirect.if.anwaerter'])->group(function
             ->whereIn('layer', ['ittalya', 'welt'])
             ->where('section', '[a-z-]+')
             ->name('maddraxiversum.tschukotka');
+        Route::get('/maddraxiversum/karte/{layer}/magadan/{section}', 'magadan')
+            ->whereIn('layer', ['ittalya', 'welt'])
+            ->where('section', '[a-z0-9-]+')
+            ->name('maddraxiversum.magadan');
         Route::get('/maddraxiversum/karte/{layer}/nordwest-territorien/{section}', 'nordwestTerritorien')
             ->whereIn('layer', ['ittalya', 'welt'])
             ->where('section', '[a-z-]+')

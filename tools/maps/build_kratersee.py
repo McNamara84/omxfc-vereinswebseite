@@ -1,4 +1,4 @@
-"""Private Kratersee-WebP-Blöcke für die Web-Mercator-Karte.
+"""Private WebP-Blöcke für Kratersee und Magadan auf der Web-Mercator-Karte.
 
 Python mit Pillow, NumPy, SciPy, Shapely 2 und pyshp. Eingabe: Verzeichnis
 mit Mapzen Terrarium als {z}-{x}-{y}.png und Natural Earth 10m Rivers (ZIP).
@@ -59,15 +59,25 @@ def raster(geometry, x, y, z, size=(FULL, FULL)):
     return np.asarray(image).astype("f") / 255
 
 
-def prepare(dem, rivers):
-    global DEM, AREA, LAKE, DISTANCE, LINES, SITES
+def prepare(dem, rivers, region="kratersee"):
+    global DEM, AREA, LAKE, DISTANCE, LINES, SITES, OUT, VIEWS
     DEM = dem
+    OUT = ROOT / region
+    VIEWS = []
     model = json.loads(SOURCE.read_text())
     LAKE, = polygons(ROOT / "kratersee.json")
-    land = [p for key in model["land"] for p in polygons(ROOT / "fog" / (key + ".json"))]
-    # Im Delta und vor Rula reicht die Detailkarte über die Landmaske hinaus.
-    water = [shapely.Point(*center).buffer(.32) for center in model["offshore"]]
-    AREA = shapely.union_all([LAKE, *land, *water])
+    if region == "magadan":
+        model = {"land": [region], "lakeSites": [], "rivers": []}
+        AREA = shapely.union_all(polygons(ROOT / "fog/magadan.json"))
+        for view in json.loads((ROOT / "magadan.json").read_text())["views"].values():
+            if view.get("zoom", 0) >= 9:
+                source = ROOT / "tschukotka" if view["mapImage"].startswith("karte-") else OUT
+                VIEWS.append((view["zoom"], *view["origin"], source / (view["mapImage"] + ".webp")))
+    else:
+        land = [p for key in model["land"] for p in polygons(ROOT / "fog" / (key + ".json"))]
+        # Im Delta und vor Rula reicht die Detailkarte über die Landmaske hinaus.
+        water = [shapely.Point(*center).buffer(.32) for center in model["offshore"]]
+        AREA = shapely.union_all([LAKE, *land, *water])
     shapely.prepare(AREA)
     # Eine einzige Distanzkarte für die Tiefenfarben und das Ringgebirge,
     # auch dort, wo innerhalb eines ganzen Blocks kein Ufer zu sehen ist.
@@ -219,6 +229,21 @@ def paint(job):
             draw.line(list(zip(a - x, b - y)), fill=215, width=max(1, round(width / rate.mean())), joint="curve")
     rivers = ndimage.gaussian_filter(np.asarray(river).astype("f") / 255, .62)
     image = mix(image, np.array([46, 131, 157], dtype="f"), rivers * (1 - lake))
+    # Dieselben unbeschrifteten Ufer und Flussschleifen wie im Ortsatlas.
+    # Der weiche Rand liegt in Weltkoordinaten, auch über Blockgrenzen hinweg.
+    for level, left, top, path in VIEWS:
+        if level != z:
+            continue
+        x1, y1 = max(left, x), max(top, y)
+        x2, y2 = min(left + 1152, x + FULL), min(top + 812, y + FULL)
+        if x1 >= x2 or y1 >= y2:
+            continue
+        with Image.open(path) as source:
+            patch = source.crop((x1 - left, y1 - top, x2 - left, y2 - top))
+        u, v = np.arange(x1, x2) - left, np.arange(y1, y2)[:, None] - top
+        fade = np.minimum(np.minimum(u, 1151 - u), np.minimum(v, 811 - v)) / 96
+        target = image[y1 - y:y2 - y, x1 - x:x2 - x]
+        target[:] = mix(target, np.asarray(patch.convert("RGB"), dtype="f"), fade)
     alpha = raster(AREA.intersection(bounds), x, y, z)
     if centers:
         fade = np.zeros_like(alpha)
@@ -295,10 +320,12 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("dem", type=Path)
     parser.add_argument("rivers", type=Path)
+    parser.add_argument("--region", choices=("kratersee", "magadan"), default="kratersee")
     parser.add_argument("--workers", type=int, default=5)
     args = parser.parse_args()
-    prepare(args.dem, args.rivers)
-    with ProcessPoolExecutor(args.workers, initializer=prepare, initargs=(args.dem, args.rivers)) as pool:
+    inputs = (args.dem, args.rivers, args.region)
+    prepare(*inputs)
+    with ProcessPoolExecutor(args.workers, initializer=prepare, initargs=inputs) as pool:
         list(pool.map(paint, jobs()))
         for level in (8, 7):
             parents = {(level, x // 2, y // 2) for x, y in blocks(level + 1)}

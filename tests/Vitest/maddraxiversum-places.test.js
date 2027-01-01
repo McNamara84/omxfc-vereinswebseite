@@ -20,6 +20,7 @@ import britischKolumbien from '../../resources/maps/maddraxiversum/britisch-kolu
 import yukon from '../../resources/maps/maddraxiversum/yukon.json';
 import alaska from '../../resources/maps/maddraxiversum/alaska.json';
 import tschukotka from '../../resources/maps/maddraxiversum/tschukotka.json';
+import magadan from '../../resources/maps/maddraxiversum/magadan.json';
 import nordwestTerritorien from '../../resources/maps/maddraxiversum/nordwest-territorien.json';
 import oklahoma from '../../resources/maps/maddraxiversum/oklahoma.json';
 import arkansas from '../../resources/maps/maddraxiversum/arkansas.json';
@@ -63,7 +64,7 @@ beforeEach(() => {
              data-tile-url="/karte/ittalya/{z}/{x}/{y}?review=token"
              data-world-tile-url="/karte/welt/{z}/{x}/{y}"></div>
         <div data-map-controls>
-            <input id="labels" data-maddraxiversum-labels type="checkbox" checked><input id="cities" type="checkbox" checked>
+            <input id="labels" data-maddraxiversum-labels type="checkbox" checked><input id="cities" data-maddraxiversum-cities type="checkbox" checked>
             <div data-place-controls>
                 <details></details>
                 <div data-hydritenorte hidden><details></details></div>
@@ -889,11 +890,15 @@ function cityPlanHtml(name = 'Waashton', admin = true) {
     const dialog = template.content.querySelector('[data-city-plan]');
     const atlas = places.find(p => p.name === name).planAtlas ?? 'waashton';
     dialog.dataset.atlas = atlas;
-    const catalogue = { maryland, waashton, floydaa, virginia, tennessee, 'north-carolina': northCarolina, 'south-carolina': southCarolina, georgia, texx, arkansas, 'new-mexico': newMexico, oklahoma, arizona, nevada, calfoonien, oregon, washington, 'britisch-kolumbien': britischKolumbien, yukon, alaska, tschukotka, 'nordwest-territorien': nordwestTerritorien }[atlas];
+    const catalogue = { maryland, waashton, floydaa, virginia, tennessee, 'north-carolina': northCarolina, 'south-carolina': southCarolina, georgia, texx, arkansas, 'new-mexico': newMexico, oklahoma, arizona, nevada, calfoonien, oregon, washington, 'britisch-kolumbien': britischKolumbien, yukon, alaska, tschukotka, 'nordwest-territorien': nordwestTerritorien, magadan }[atlas];
+    if (atlas === 'magadan') dialog.querySelector('[data-plan-landmarks]').remove();
+    else dialog.querySelectorAll('[data-plan-filters], [data-plan-stamp], .magadan-house, [data-plan-art="fort"]').forEach(node => node.remove());
     if (atlas === 'arkansas') dialog.querySelector('[data-plan-lines]').insertAdjacentHTML('beforebegin', arkansasPlans);
     if (atlas === 'texx') dialog.querySelector('[data-plan-lines]').insertAdjacentHTML('beforebegin', texxPlans);
     if (atlas === 'georgia') dialog.querySelector('[data-plan-lines]').insertAdjacentHTML('beforebegin', georgiaPlans);
-    dialog.dataset.cityPlan = JSON.stringify(catalogue);
+    const sections = Object.fromEntries(Object.entries(catalogue.sections).map(([id, section]) =>
+        [id, { ...catalogue.views?.[section.view], ...section }]));
+    dialog.dataset.cityPlan = JSON.stringify({ ...catalogue, sections });
     if (atlas === 'calfoonien') {
         dialog.querySelector('.city-plan-map').insertAdjacentHTML('beforeend', `
             <button data-plan-for="san-jose" data-section="san-jose-plan" hidden>Detailplan öffnen</button>
@@ -972,6 +977,84 @@ function deferred() {
     result.promise = new Promise((resolve, reject) => Object.assign(result, { resolve, reject }));
     return result;
 }
+
+function regionEntry() {
+    root.insertAdjacentHTML('afterend', `
+        <p data-places-status></p>
+        <button aria-controls="map-settings">Kartensteuerung</button>
+        <div id="map-settings"><button data-open-region="magadan" data-start="z5">Magadan erkunden</button></div>`);
+    return find('[data-open-region]');
+}
+
+it('updates the locked Magadan offer without loading the plan and hides withdrawn offers', () => {
+    const entry = regionEntry();
+    const offer = { country: 'magadan', title: 'Oblast Magadan', cost: 20 };
+    const request = vi.fn();
+    root.addEventListener('countryrequest', event => request(event.detail));
+    root.dataset.countryOffers = JSON.stringify([offer]);
+    mount();
+    expect(entry.textContent).toBe('Oblast Magadan · 20 Baxx');
+    entry.click();
+    expect(request).toHaveBeenCalledExactlyOnceWith('magadan');
+    expect(planRequests()).toEqual([]);
+    root.dataset.countryOffers = JSON.stringify([{ ...offer, cost: 15 }]);
+    root.dispatchEvent(new Event('countryofferschange'));
+    expect(entry.textContent).toBe('Oblast Magadan · 15 Baxx');
+    root.dataset.countryOffers = '[]';
+    root.dispatchEvent(new Event('countryofferschange'));
+    expect(entry.hidden).toBe(true);
+});
+
+it('retries the purchased atlas and transfers map filters and focus on close', async () => {
+    const entry = regionEntry();
+    const { html } = cityPlanHtml('Magadan', false);
+    const serve = vi.fn().mockRejectedValueOnce(new Error('offline')).mockResolvedValue({
+        data: html.replace('<details data-plan-filters', '<input type="checkbox" data-plan-filter="cities"><details data-plan-filters'),
+    });
+    servePlans({ magadan: serve });
+    const layer = mount();
+    expect(entry.textContent).toBe('Magadan erkunden');
+    await layer.openRegion('tschukotka');
+    expect(serve).not.toHaveBeenCalled();
+    await layer.openRegion('magadan');
+    expect(find('[data-places-status]').textContent).toContain('erneut versuchen');
+    expect(entry.disabled).toBe(false);
+    entry.click();
+    await settle();
+    const dialog = find('[data-city-plan]');
+    expect(dialog.open).toBe(true);
+    expect(dialog.querySelector('[data-plan-stamp]').textContent).toContain('Z5');
+    expect(find('[data-places-status]').textContent).toBe('');
+    const local = find('[data-plan-filter="cities"]');
+    expect(local.checked).toBe(true);
+    local.click();
+    expect(cities.checked).toBe(true);
+    find('#map-settings').hidden = true;
+    dialog.close();
+    dialog.dispatchEvent(new Event('close'));
+    expect(cities.checked).toBe(false);
+    expect(document.activeElement).toBe(find('[aria-controls="map-settings"]'));
+    cities.click();
+    expect(local.checked).toBe(true);
+});
+
+it('links the Ko’yma mooring, the passage and the floors in the Magadan fortress', async () => {
+    const dialog = await openCityPlan('Fünffingerfelsen', false);
+    const plan = selector => dialog.querySelector(selector);
+    plan('[data-plan-points] [data-section="dock"]').click();
+    expect(plan('[data-plan-title]').textContent).toBe('Die WANJA');
+    expect(plan('[data-plan-year]').textContent).toBe('2521');
+    expect(plan('.magadan-house').hidden).toBe(true);
+    plan('[data-plan-groups] [data-section="p1"]').click();
+    expect(plan('.magadan-house').hidden).toBe(false);
+    plan('.magadan-house [data-section="p9"]').click();
+    expect(plan('[data-plan-title]').textContent).toBe('Im dritten Stock');
+    plan('[data-plan-next]').click();
+    expect(plan('.magadan-house [data-section="p10"]').getAttribute('aria-pressed')).toBe('true');
+    plan('[data-plan-next]').click();
+    expect(plan('.magadan-house').hidden).toBe(true);
+    expect(plan('[data-plan-sections] [aria-current]').dataset.section).toBe('voyage');
+});
 
 describe('region plans on demand', () => {
     const arizonaPlaces = places.filter(place => place.planAtlas === 'arizona' && place.cityPlan);
