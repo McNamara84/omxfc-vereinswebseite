@@ -49,6 +49,7 @@ Unter `/belohnungen` öffnet der Grundzugang für **100 Baxx** die Karte unter `
 | Cinna | 20 Baxx | 5 | `cinna` |
 | Kasachstan | 20 Baxx | 3 | `kasachstan` |
 | [Oblast Magadan](plans/maddraxiversum-magadan-2556.md) | 20 Baxx | 9 | `magadan` |
+| [Oblast Tjumen einschließlich Jugra und Jamal-Nenzen](plans/maddraxiversum-tjumen-2556.md) | 20 Baxx | 8 | `tjumen` |
 
 Die [Ortssuche](maddraxiversum-orte.md#ortssuche) ist unabhängig von den Ländern für **50 Baxx** erhältlich und trägt die Kennung `ortssuche`. Auch sie setzt den Grundzugang voraus. Ehrenmitglieder und Admins schalten sie wie alle anderen frei.
 
@@ -69,6 +70,8 @@ Die [Migration](../database/migrations/2026_12_20_120000_add_maddraxiversum_coun
 Die [Migration der Kratersee-Anrainer](../database/migrations/2026_12_31_190000_add_maddraxiversum_kratersee_anrainer.php) legt zwölf unabhängig kaufbare Gebiete an. Beide Landreste von Irkutsk gehören zu einem Angebot. Der See selbst gehört zur Kartenebene `sea`. Der gleichnamige Reisezyklus bleibt separat erhältlich.
 
 Die [Migration für Magadan](../database/migrations/2026_12_31_200000_add_maddraxiversum_magadan.php) ergänzt die Oblast als 45. Land. Nach dem Kauf in der Karte öffnet sich die Gebietsansicht auf Z5. Der Festungsplan und der Rückblick auf MX 141 sind im Preis enthalten.
+
+Die [Migration für Tjumen](../database/migrations/2027_01_01_100000_add_maddraxiversum_tjumen.php) ergänzt die Oblast als 46. Land. Ein Kauf öffnet die drei Teilgebiete, den Stadtplan von Nydda und beide Festungen. Über **Tjumen erkunden** beginnt der Rundgang auf Z4.
 
 Die [Migration der Ortssuche](../database/migrations/2026_12_27_150000_add_maddraxiversum_search.php) ergänzt die Belohnung `maddraxiversum-ortssuche`. Der Kauf in der Karte läuft über `POST /maddraxiversum/ortssuche/freischalten`. Suchfeld und heutige Namen liefert der Server nur nach dem Kauf aus.
 

@@ -4,7 +4,7 @@ Der [freigegebene Entwurf](https://www.figma.com/design/6Tau95fWdKDKxEzYjIWRUk/M
 
 ## Zugang und Bedienung
 
-Der [Grundzugang zum Maddraxiversum](../maddraxiversum-laender.md) schaltet das Meer mit Tromsoy und den neun Nebelinseln automatisch frei. Auch für bestehende Zugänge fällt kein Aufpreis an. Das Meer hat keinen eigenen Kauf, Preis oder Länderschalter. Thul’Izela und das Festland behalten ihre bisherigen Freigaben. Dazu gehören die Küstenorte Aalsuund, Nydda, Tscherskij und Berbow.
+Der [Grundzugang zum Maddraxiversum](../maddraxiversum-laender.md) schaltet das Meer mit Tromsoy und den neun Nebelinseln automatisch frei. Auch für bestehende Zugänge fällt kein Aufpreis an. Das Meer hat keinen eigenen Kauf, Preis oder Länderschalter. Thul’Izela und das Festland behalten ihre bisherigen Freigaben. Dazu gehören die Küstenorte Aalsuund, Tscherskij und Berbow. Nydda wird mit der [Oblast Tjumen](maddraxiversum-tjumen-2556.md) freigeschaltet.
 
 Im [Ortskatalog](../maddraxiversum-orte.md#nordmeer) liegen die Inselorte unter **Städte** und Torkur unter **Hydritenorte**. Der Schalter **Beschriftungen** gilt auch für Inselnamen, Gipfel und die sechs Hinweise auf Z12. Letztere sind an das jeweils offene Ortsblatt gebunden. Die Kacheln enthalten keine Schrift, Stadtzeichen oder Reisewege.
 

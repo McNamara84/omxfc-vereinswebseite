@@ -1,0 +1,2579 @@
+{
+    "name": "Tjumen",
+    "views": {
+        "z4": {
+            "mapImage": "z4",
+            "zoom": 4,
+            "origin": [
+                2303,
+                660
+            ],
+            "scale": 1,
+            "scaleWidth": 121,
+            "distance": "500 km",
+            "labels": [
+                {
+                    "name": "Nordmeer",
+                    "x": 554,
+                    "y": 109,
+                    "kind": "water"
+                },
+                {
+                    "name": "Ob-Bucht",
+                    "x": 579,
+                    "y": 228,
+                    "kind": "water",
+                    "target": "z7"
+                },
+                {
+                    "name": "JAMAL-NENZEN",
+                    "x": 652,
+                    "y": 297,
+                    "kind": "land",
+                    "target": "n6"
+                },
+                {
+                    "name": "J U G R A",
+                    "x": 615,
+                    "y": 494,
+                    "kind": "land",
+                    "target": "j6"
+                },
+                {
+                    "name": "SÜDEN",
+                    "x": 551,
+                    "y": 630,
+                    "kind": "land",
+                    "target": "s6"
+                }
+            ],
+            "links": [
+                {
+                    "name": "Nydda",
+                    "x": 571,
+                    "y": 368,
+                    "target": "z12",
+                    "labelX": 597,
+                    "labelY": 368,
+                    "width": 64,
+                    "kind": "town"
+                },
+                {
+                    "name": "Chanty-Mansijsk",
+                    "x": 530,
+                    "y": 506,
+                    "target": "j6",
+                    "labelX": 354,
+                    "labelY": 506,
+                    "width": 148,
+                    "kind": "old"
+                },
+                {
+                    "name": "Tjumen",
+                    "x": 491,
+                    "y": 592,
+                    "target": "s6",
+                    "labelX": 517,
+                    "labelY": 592,
+                    "width": 70,
+                    "kind": "old"
+                }
+            ],
+            "actions": [
+                {
+                    "name": "Nydda und Yaamal",
+                    "x": 570,
+                    "y": 737,
+                    "target": "z5"
+                }
+            ]
+        },
+        "z5": {
+            "mapImage": "z5",
+            "zoom": 5,
+            "origin": [
+                5181,
+                1671
+            ],
+            "scale": 1,
+            "scaleWidth": 126,
+            "distance": "250 km",
+            "labels": [
+                {
+                    "name": "JAMAL-NENZEN",
+                    "x": 730,
+                    "y": 124,
+                    "kind": "land",
+                    "target": "n6"
+                },
+                {
+                    "name": "Ob-Bucht",
+                    "x": 582,
+                    "y": 212,
+                    "kind": "water",
+                    "target": "z7"
+                },
+                {
+                    "name": "J U G R A",
+                    "x": 638,
+                    "y": 604,
+                    "kind": "land",
+                    "target": "j6"
+                }
+            ],
+            "links": [
+                {
+                    "name": "Yaamal · geschätzt",
+                    "x": 619,
+                    "y": 296,
+                    "target": "n6",
+                    "labelX": 652,
+                    "labelY": 296,
+                    "width": 163,
+                    "kind": "town",
+                    "estimated": true
+                },
+                {
+                    "name": "Nydda",
+                    "x": 566,
+                    "y": 384,
+                    "target": "z6",
+                    "labelX": 592,
+                    "labelY": 384,
+                    "width": 64,
+                    "kind": "town"
+                },
+                {
+                    "name": "Chanty-Mansijsk",
+                    "x": 486,
+                    "y": 662,
+                    "target": "j6",
+                    "labelX": 310,
+                    "labelY": 662,
+                    "width": 148,
+                    "kind": "old"
+                }
+            ],
+            "actions": [
+                {
+                    "name": "Tjumen · Süden",
+                    "x": 605,
+                    "y": 743,
+                    "target": "s6"
+                }
+            ]
+        },
+        "z6": {
+            "mapImage": "z6",
+            "zoom": 6,
+            "origin": [
+                10952,
+                3680
+            ],
+            "scale": 1,
+            "scaleWidth": 103,
+            "distance": "100 km",
+            "labels": [
+                {
+                    "name": "Ob-Bucht",
+                    "x": 610,
+                    "y": 156,
+                    "kind": "water",
+                    "target": "z7"
+                },
+                {
+                    "name": "JAMAL-NENZEN",
+                    "x": 738,
+                    "y": 553,
+                    "kind": "land",
+                    "target": "n6"
+                }
+            ],
+            "links": [
+                {
+                    "name": "Yaamal · geschätzt",
+                    "x": 649,
+                    "y": 253,
+                    "target": "n7",
+                    "labelX": 682,
+                    "labelY": 253,
+                    "width": 163,
+                    "kind": "town",
+                    "estimated": true
+                },
+                {
+                    "name": "Nydda",
+                    "x": 542,
+                    "y": 431,
+                    "target": "z7",
+                    "labelX": 568,
+                    "labelY": 431,
+                    "width": 64,
+                    "kind": "town"
+                }
+            ],
+            "actions": [
+                {
+                    "name": "MX 85 · Reiseroute",
+                    "x": 647,
+                    "y": 724,
+                    "target": "route"
+                }
+            ]
+        },
+        "z7": {
+            "mapImage": "z7",
+            "zoom": 7,
+            "origin": [
+                22444,
+                7650
+            ],
+            "scale": 1,
+            "scaleWidth": 105,
+            "distance": "50 km",
+            "labels": [
+                {
+                    "name": "Ob-Bucht",
+                    "x": 614,
+                    "y": 314,
+                    "kind": "water"
+                }
+            ],
+            "links": [
+                {
+                    "name": "Yaamal · geschätzt",
+                    "x": 758,
+                    "y": 216,
+                    "target": "n8",
+                    "labelX": 791,
+                    "labelY": 216,
+                    "width": 163,
+                    "kind": "town",
+                    "estimated": true
+                },
+                {
+                    "name": "Nydda",
+                    "x": 545,
+                    "y": 572,
+                    "target": "z12",
+                    "labelX": 571,
+                    "labelY": 572,
+                    "width": 64,
+                    "kind": "town"
+                }
+            ]
+        },
+        "z8": {
+            "mapImage": "z8",
+            "zoom": 8,
+            "origin": [
+                45399,
+                15856
+            ],
+            "scale": 1,
+            "scaleWidth": 104,
+            "distance": "25 km",
+            "labels": [
+                {
+                    "name": "Ob-Bucht",
+                    "x": 615,
+                    "y": 295,
+                    "kind": "water"
+                }
+            ],
+            "links": [
+                {
+                    "name": "Nydda",
+                    "x": 578,
+                    "y": 587,
+                    "target": "z12",
+                    "labelX": 604,
+                    "labelY": 587,
+                    "width": 64,
+                    "kind": "town"
+                }
+            ]
+        },
+        "z9": {
+            "mapImage": "z9",
+            "zoom": 9,
+            "origin": [
+                91375,
+                32319
+            ],
+            "scale": 1,
+            "scaleWidth": 82,
+            "distance": "10 km",
+            "labels": [
+                {
+                    "name": "Ob-Bucht",
+                    "x": 420,
+                    "y": 290,
+                    "kind": "water"
+                }
+            ],
+            "links": [
+                {
+                    "name": "Nydda",
+                    "x": 580,
+                    "y": 568,
+                    "target": "z12",
+                    "labelX": 606,
+                    "labelY": 568,
+                    "width": 64,
+                    "kind": "town"
+                },
+                {
+                    "name": "Myschkin-Ruine · geschätzt",
+                    "x": 552,
+                    "y": 452,
+                    "target": "north",
+                    "labelX": 585,
+                    "labelY": 452,
+                    "width": 237,
+                    "kind": "other",
+                    "estimated": true
+                }
+            ]
+        },
+        "z10": {
+            "mapImage": "z10",
+            "zoom": 10,
+            "origin": [
+                183308,
+                65280
+            ],
+            "scale": 1,
+            "scaleWidth": 82,
+            "distance": "5 km",
+            "labels": [
+                {
+                    "name": "Ob-Bucht",
+                    "x": 302,
+                    "y": 320,
+                    "kind": "water"
+                }
+            ],
+            "links": [
+                {
+                    "name": "Nydda",
+                    "x": 601,
+                    "y": 493,
+                    "target": "gate",
+                    "labelX": 627,
+                    "labelY": 493,
+                    "width": 64,
+                    "kind": "town"
+                },
+                {
+                    "name": "Myschkin-Ruine · geschätzt",
+                    "x": 547,
+                    "y": 262,
+                    "target": "north",
+                    "labelX": 580,
+                    "labelY": 262,
+                    "width": 237,
+                    "kind": "other",
+                    "estimated": true
+                },
+                {
+                    "name": "Gräber · geschätzt",
+                    "x": 590,
+                    "y": 620,
+                    "target": "graves",
+                    "labelX": 623,
+                    "labelY": 620,
+                    "width": 161,
+                    "kind": "other",
+                    "estimated": true
+                }
+            ]
+        },
+        "z11": {
+            "mapImage": "z11",
+            "zoom": 11,
+            "origin": [
+                367174,
+                131072
+            ],
+            "scale": 1,
+            "scaleWidth": 65,
+            "distance": "2 km",
+            "labels": [
+                {
+                    "name": "Ob-Bucht",
+                    "x": 177,
+                    "y": 236,
+                    "kind": "water"
+                }
+            ],
+            "links": [
+                {
+                    "name": "Hafen · geschätzt",
+                    "x": 442,
+                    "y": 555,
+                    "target": "split",
+                    "labelX": 253,
+                    "labelY": 555,
+                    "width": 154,
+                    "kind": "other",
+                    "estimated": true
+                },
+                {
+                    "name": "Nydda",
+                    "x": 645,
+                    "y": 475,
+                    "target": "gate",
+                    "labelX": 671,
+                    "labelY": 475,
+                    "width": 64,
+                    "kind": "town"
+                }
+            ],
+            "actions": [
+                {
+                    "name": "Stadtplan · 2519",
+                    "x": 645,
+                    "y": 528,
+                    "target": "gate"
+                },
+                {
+                    "name": "Zur Myschkin-Ruine",
+                    "x": 733,
+                    "y": 154,
+                    "target": "north"
+                }
+            ]
+        },
+        "z12": {
+            "mapImage": "z12",
+            "zoom": 12,
+            "origin": [
+                734837,
+                262695
+            ],
+            "scale": 1,
+            "scaleWidth": 131,
+            "distance": "2 km",
+            "labels": [
+                {
+                    "name": "Ob-Bucht",
+                    "x": 177,
+                    "y": 236,
+                    "kind": "water"
+                }
+            ],
+            "links": [
+                {
+                    "name": "Hafen · geschätzt",
+                    "x": 395,
+                    "y": 558,
+                    "target": "split",
+                    "labelX": 206,
+                    "labelY": 558,
+                    "width": 154,
+                    "kind": "other",
+                    "estimated": true
+                },
+                {
+                    "name": "Nydda",
+                    "x": 800,
+                    "y": 399,
+                    "target": "gate",
+                    "labelX": 826,
+                    "labelY": 399,
+                    "width": 64,
+                    "kind": "town"
+                }
+            ],
+            "actions": [
+                {
+                    "name": "Stadtplan · 2519",
+                    "x": 800,
+                    "y": 452,
+                    "target": "gate"
+                }
+            ]
+        },
+        "s6": {
+            "mapImage": "s6",
+            "zoom": 6,
+            "origin": [
+                10802,
+                4475
+            ],
+            "scale": 1,
+            "scaleWidth": 79,
+            "distance": "100 km",
+            "labels": [
+                {
+                    "name": "T J U M E N",
+                    "x": 618,
+                    "y": 392,
+                    "kind": "land"
+                },
+                {
+                    "name": "J U G R A",
+                    "x": 647,
+                    "y": 122,
+                    "kind": "land",
+                    "target": "j6"
+                }
+            ],
+            "links": [
+                {
+                    "name": "Chanty-Mansijsk",
+                    "x": 531,
+                    "y": 190,
+                    "target": "j6",
+                    "labelX": 557,
+                    "labelY": 190,
+                    "width": 148,
+                    "kind": "old"
+                },
+                {
+                    "name": "Tjumen",
+                    "x": 373,
+                    "y": 531,
+                    "target": "s12",
+                    "labelX": 399,
+                    "labelY": 531,
+                    "width": 70,
+                    "kind": "old"
+                }
+            ]
+        },
+        "s7": {
+            "mapImage": "s7",
+            "zoom": 7,
+            "origin": [
+                22035,
+                9539
+            ],
+            "scale": 1,
+            "scaleWidth": 76,
+            "distance": "50 km",
+            "labels": [
+                {
+                    "name": "T J U M E N",
+                    "x": 618,
+                    "y": 392,
+                    "kind": "land"
+                }
+            ],
+            "links": [
+                {
+                    "name": "Tjumen",
+                    "x": 315,
+                    "y": 474,
+                    "target": "s12",
+                    "labelX": 341,
+                    "labelY": 474,
+                    "width": 70,
+                    "kind": "old"
+                }
+            ]
+        },
+        "s8": {
+            "mapImage": "s8",
+            "zoom": 8,
+            "origin": [
+                44302,
+                19571
+            ],
+            "scale": 1,
+            "scaleWidth": 76,
+            "distance": "25 km",
+            "links": [
+                {
+                    "name": "Tjumen",
+                    "x": 397,
+                    "y": 455,
+                    "target": "s12",
+                    "labelX": 423,
+                    "labelY": 455,
+                    "width": 70,
+                    "kind": "old"
+                }
+            ]
+        },
+        "s9": {
+            "mapImage": "s9",
+            "zoom": 9,
+            "origin": [
+                88964,
+                39595
+            ],
+            "scale": 1,
+            "scaleWidth": 121,
+            "distance": "20 km",
+            "links": [
+                {
+                    "name": "Tjumen",
+                    "x": 434,
+                    "y": 456,
+                    "target": "s12",
+                    "labelX": 460,
+                    "labelY": 456,
+                    "width": 70,
+                    "kind": "old"
+                }
+            ]
+        },
+        "s10": {
+            "mapImage": "s10",
+            "zoom": 10,
+            "origin": [
+                178243,
+                79690
+            ],
+            "scale": 1,
+            "scaleWidth": 121,
+            "distance": "10 km",
+            "links": [
+                {
+                    "name": "Tjumen",
+                    "x": 554,
+                    "y": 413,
+                    "target": "s12",
+                    "labelX": 580,
+                    "labelY": 413,
+                    "width": 70,
+                    "kind": "old"
+                }
+            ]
+        },
+        "s11": {
+            "mapImage": "s11",
+            "zoom": 11,
+            "origin": [
+                357025,
+                159800
+            ],
+            "scale": 1,
+            "scaleWidth": 121,
+            "distance": "5 km",
+            "labels": [
+                {
+                    "name": "Tura",
+                    "x": 426,
+                    "y": 277,
+                    "kind": "water"
+                }
+            ],
+            "links": [
+                {
+                    "name": "Tjumen",
+                    "x": 569,
+                    "y": 406,
+                    "target": "s12",
+                    "labelX": 595,
+                    "labelY": 406,
+                    "width": 70,
+                    "kind": "old"
+                }
+            ]
+        },
+        "s12": {
+            "mapImage": "s12",
+            "zoom": 12,
+            "origin": [
+                714611,
+                320005
+            ],
+            "scale": 1,
+            "scaleWidth": 96,
+            "distance": "2 km",
+            "labels": [
+                {
+                    "name": "Tura",
+                    "x": 686,
+                    "y": 362,
+                    "kind": "water"
+                }
+            ],
+            "links": [
+                {
+                    "name": "Tjumen",
+                    "x": 576,
+                    "y": 406,
+                    "target": "s6",
+                    "labelX": 602,
+                    "labelY": 406,
+                    "width": 70,
+                    "kind": "old"
+                }
+            ]
+        },
+        "j6": {
+            "mapImage": "j6",
+            "zoom": 6,
+            "origin": [
+                10911,
+                4178
+            ],
+            "scale": 1,
+            "scaleWidth": 87,
+            "distance": "100 km",
+            "labels": [
+                {
+                    "name": "J U G R A",
+                    "x": 618,
+                    "y": 344,
+                    "kind": "land"
+                }
+            ],
+            "links": [
+                {
+                    "name": "Bahnquerung · geschätzt",
+                    "x": 763,
+                    "y": 243,
+                    "target": "cross",
+                    "labelX": 796,
+                    "labelY": 243,
+                    "width": 214,
+                    "kind": "other",
+                    "estimated": true
+                },
+                {
+                    "name": "Chanty-Mansijsk",
+                    "x": 422,
+                    "y": 487,
+                    "target": "j12",
+                    "labelX": 448,
+                    "labelY": 487,
+                    "width": 148,
+                    "kind": "old"
+                }
+            ]
+        },
+        "j7": {
+            "mapImage": "j7",
+            "zoom": 7,
+            "origin": [
+                22180,
+                8853
+            ],
+            "scale": 1,
+            "scaleWidth": 85,
+            "distance": "50 km",
+            "labels": [
+                {
+                    "name": "J U G R A",
+                    "x": 608,
+                    "y": 303,
+                    "kind": "land"
+                }
+            ],
+            "links": [
+                {
+                    "name": "Chanty-Mansijsk",
+                    "x": 486,
+                    "y": 478,
+                    "target": "j12",
+                    "labelX": 512,
+                    "labelY": 478,
+                    "width": 148,
+                    "kind": "old"
+                }
+            ]
+        },
+        "j8": {
+            "mapImage": "j8",
+            "zoom": 8,
+            "origin": [
+                44702,
+                18215
+            ],
+            "scale": 1,
+            "scaleWidth": 85,
+            "distance": "25 km",
+            "labels": [
+                {
+                    "name": "J U G R A",
+                    "x": 608,
+                    "y": 303,
+                    "kind": "land"
+                }
+            ],
+            "links": [
+                {
+                    "name": "Chanty-Mansijsk",
+                    "x": 631,
+                    "y": 447,
+                    "target": "j12",
+                    "labelX": 657,
+                    "labelY": 447,
+                    "width": 148,
+                    "kind": "old"
+                }
+            ]
+        },
+        "j9": {
+            "mapImage": "j9",
+            "zoom": 9,
+            "origin": [
+                89987,
+                36888
+            ],
+            "scale": 1,
+            "scaleWidth": 135,
+            "distance": "20 km",
+            "labels": [
+                {
+                    "name": "Ob",
+                    "x": 470,
+                    "y": 287,
+                    "kind": "water",
+                    "target": "j8"
+                },
+                {
+                    "name": "Irtysch",
+                    "x": 776,
+                    "y": 536,
+                    "kind": "water",
+                    "target": "j10"
+                }
+            ],
+            "links": [
+                {
+                    "name": "Chanty-Mansijsk",
+                    "x": 678,
+                    "y": 436,
+                    "target": "j12",
+                    "labelX": 704,
+                    "labelY": 436,
+                    "width": 148,
+                    "kind": "old"
+                }
+            ]
+        },
+        "j10": {
+            "mapImage": "j10",
+            "zoom": 10,
+            "origin": [
+                180638,
+                74200
+            ],
+            "scale": 1,
+            "scaleWidth": 135,
+            "distance": "10 km",
+            "labels": [
+                {
+                    "name": "Ob",
+                    "x": 278,
+                    "y": 352,
+                    "kind": "water",
+                    "target": "j8"
+                },
+                {
+                    "name": "Irtysch",
+                    "x": 854,
+                    "y": 532,
+                    "kind": "water"
+                }
+            ],
+            "links": [
+                {
+                    "name": "Chanty-Mansijsk",
+                    "x": 693,
+                    "y": 448,
+                    "target": "j12",
+                    "labelX": 719,
+                    "labelY": 448,
+                    "width": 148,
+                    "kind": "old"
+                }
+            ]
+        },
+        "j11": {
+            "mapImage": "j11",
+            "zoom": 11,
+            "origin": [
+                361947,
+                148829
+            ],
+            "scale": 1,
+            "scaleWidth": 135,
+            "distance": "5 km",
+            "labels": [
+                {
+                    "name": "Irtysch",
+                    "x": 843,
+                    "y": 559,
+                    "kind": "water"
+                }
+            ],
+            "links": [
+                {
+                    "name": "Chanty-Mansijsk",
+                    "x": 715,
+                    "y": 466,
+                    "target": "j12",
+                    "labelX": 741,
+                    "labelY": 466,
+                    "width": 148,
+                    "kind": "old"
+                }
+            ]
+        },
+        "j12": {
+            "mapImage": "j12",
+            "zoom": 12,
+            "origin": [
+                724747,
+                298184
+            ],
+            "scale": 1,
+            "scaleWidth": 108,
+            "distance": "2 km",
+            "labels": [
+                {
+                    "name": "Irtysch",
+                    "x": 794,
+                    "y": 520,
+                    "kind": "water"
+                }
+            ],
+            "links": [
+                {
+                    "name": "Chanty-Mansijsk",
+                    "x": 576,
+                    "y": 406,
+                    "target": "j6",
+                    "labelX": 602,
+                    "labelY": 406,
+                    "width": 148,
+                    "kind": "old"
+                }
+            ]
+        },
+        "n6": {
+            "mapImage": "n6",
+            "zoom": 6,
+            "origin": [
+                10918,
+                3391
+            ],
+            "scale": 1,
+            "scaleWidth": 114,
+            "distance": "100 km",
+            "labels": [
+                {
+                    "name": "Ob-Bucht",
+                    "x": 602,
+                    "y": 325,
+                    "kind": "water",
+                    "target": "z7"
+                }
+            ],
+            "links": [
+                {
+                    "name": "Yaamal · geschätzt",
+                    "x": 683,
+                    "y": 542,
+                    "target": "n12",
+                    "labelX": 716,
+                    "labelY": 542,
+                    "width": 163,
+                    "kind": "town",
+                    "estimated": true
+                },
+                {
+                    "name": "Nydda",
+                    "x": 576,
+                    "y": 720,
+                    "target": "z12",
+                    "labelX": 484,
+                    "labelY": 720,
+                    "width": 64,
+                    "kind": "town"
+                }
+            ]
+        },
+        "n7": {
+            "mapImage": "n7",
+            "zoom": 7,
+            "origin": [
+                22503,
+                7409
+            ],
+            "scale": 1,
+            "scaleWidth": 110,
+            "distance": "50 km",
+            "labels": [
+                {
+                    "name": "Ob-Bucht",
+                    "x": 607,
+                    "y": 340,
+                    "kind": "water",
+                    "target": "z7"
+                }
+            ],
+            "links": [
+                {
+                    "name": "Yaamal · geschätzt",
+                    "x": 699,
+                    "y": 457,
+                    "target": "n12",
+                    "labelX": 732,
+                    "labelY": 457,
+                    "width": 163,
+                    "kind": "town",
+                    "estimated": true
+                }
+            ]
+        },
+        "n8": {
+            "mapImage": "n8",
+            "zoom": 8,
+            "origin": [
+                45691,
+                15273
+            ],
+            "scale": 1,
+            "scaleWidth": 109,
+            "distance": "25 km",
+            "labels": [
+                {
+                    "name": "Ob-Bucht",
+                    "x": 516,
+                    "y": 287,
+                    "kind": "water",
+                    "target": "z7"
+                }
+            ],
+            "links": [
+                {
+                    "name": "Yaamal · geschätzt",
+                    "x": 712,
+                    "y": 459,
+                    "target": "n12",
+                    "labelX": 745,
+                    "labelY": 459,
+                    "width": 163,
+                    "kind": "town",
+                    "estimated": true
+                }
+            ]
+        },
+        "n9": {
+            "mapImage": "n9",
+            "zoom": 9,
+            "origin": [
+                92132,
+                31029
+            ],
+            "scale": 1,
+            "scaleWidth": 87,
+            "distance": "10 km",
+            "labels": [
+                {
+                    "name": "Ob-Bucht",
+                    "x": 390,
+                    "y": 363,
+                    "kind": "water",
+                    "target": "z7"
+                }
+            ],
+            "links": [
+                {
+                    "name": "Yaamal · geschätzt",
+                    "x": 674,
+                    "y": 435,
+                    "target": "n12",
+                    "labelX": 707,
+                    "labelY": 435,
+                    "width": 163,
+                    "kind": "town",
+                    "estimated": true
+                }
+            ]
+        },
+        "n10": {
+            "mapImage": "n10",
+            "zoom": 10,
+            "origin": [
+                185015,
+                62523
+            ],
+            "scale": 1,
+            "scaleWidth": 87,
+            "distance": "5 km",
+            "labels": [
+                {
+                    "name": "Ob-Bucht",
+                    "x": 272,
+                    "y": 316,
+                    "kind": "water",
+                    "target": "z7"
+                }
+            ],
+            "links": [
+                {
+                    "name": "Yaamal · geschätzt",
+                    "x": 598,
+                    "y": 406,
+                    "target": "n12",
+                    "labelX": 631,
+                    "labelY": 406,
+                    "width": 163,
+                    "kind": "town",
+                    "estimated": true
+                }
+            ]
+        },
+        "n11": {
+            "mapImage": "n11",
+            "zoom": 11,
+            "origin": [
+                370605,
+                125451
+            ],
+            "scale": 1,
+            "scaleWidth": 70,
+            "distance": "2 km",
+            "labels": [
+                {
+                    "name": "Ob-Bucht",
+                    "x": 267,
+                    "y": 335,
+                    "kind": "water",
+                    "target": "z7"
+                }
+            ],
+            "links": [
+                {
+                    "name": "Yaamal · geschätzt",
+                    "x": 620,
+                    "y": 406,
+                    "target": "n12",
+                    "labelX": 653,
+                    "labelY": 406,
+                    "width": 163,
+                    "kind": "town",
+                    "estimated": true
+                }
+            ]
+        },
+        "n12": {
+            "mapImage": "n12",
+            "zoom": 12,
+            "origin": [
+                741874,
+                251309
+            ],
+            "scale": 1,
+            "scaleWidth": 139,
+            "distance": "2 km",
+            "labels": [
+                {
+                    "name": "Ob-Bucht",
+                    "x": 198,
+                    "y": 286,
+                    "kind": "water",
+                    "target": "z7"
+                }
+            ],
+            "links": [
+                {
+                    "name": "Yaamal · geschätzt",
+                    "x": 576,
+                    "y": 406,
+                    "target": "estimate",
+                    "labelX": 609,
+                    "labelY": 406,
+                    "width": 163,
+                    "kind": "town",
+                    "estimated": true
+                }
+            ],
+            "actions": [
+                {
+                    "name": "Lage geschätzt",
+                    "x": 576,
+                    "y": 491,
+                    "target": "estimate"
+                }
+            ]
+        },
+        "b12": {
+            "mapImage": "b12",
+            "zoom": 12,
+            "origin": [
+                746534,
+                282535
+            ],
+            "scale": 1,
+            "scaleWidth": 117,
+            "distance": "2 km",
+            "links": [
+                {
+                    "name": "Bahnquerung · geschätzt",
+                    "x": 576,
+                    "y": 406,
+                    "target": "route",
+                    "labelX": 609,
+                    "labelY": 406,
+                    "width": 214,
+                    "kind": "other",
+                    "estimated": true
+                }
+            ],
+            "actions": [
+                {
+                    "name": "Schätzung · ±200 km",
+                    "x": 576,
+                    "y": 501,
+                    "target": "route"
+                }
+            ]
+        },
+        "h12": {
+            "mapImage": "h12",
+            "zoom": 12,
+            "origin": [
+                734656,
+                262847
+            ],
+            "scale": 1,
+            "scaleWidth": 131,
+            "distance": "2 km",
+            "labels": [
+                {
+                    "name": "Ob-Bucht",
+                    "x": 264,
+                    "y": 278,
+                    "kind": "water"
+                }
+            ],
+            "links": [
+                {
+                    "name": "Hafen · geschätzt",
+                    "x": 576,
+                    "y": 406,
+                    "target": "harbor",
+                    "labelX": 609,
+                    "labelY": 406,
+                    "width": 154,
+                    "kind": "other",
+                    "estimated": true
+                },
+                {
+                    "name": "Nydda",
+                    "x": 981,
+                    "y": 247,
+                    "target": "gate",
+                    "labelX": 889,
+                    "labelY": 247,
+                    "width": 64,
+                    "kind": "town"
+                }
+            ]
+        },
+        "r12": {
+            "mapImage": "r12",
+            "zoom": 12,
+            "origin": [
+                734843,
+                261762
+            ],
+            "scale": 1,
+            "scaleWidth": 131,
+            "distance": "2 km",
+            "labels": [
+                {
+                    "name": "Ob-Bucht",
+                    "x": 182,
+                    "y": 181,
+                    "kind": "water"
+                }
+            ],
+            "links": [
+                {
+                    "name": "Myschkin-Ruine · geschätzt",
+                    "x": 576,
+                    "y": 406,
+                    "target": "ruin",
+                    "labelX": 609,
+                    "labelY": 406,
+                    "width": 237,
+                    "kind": "other",
+                    "estimated": true
+                }
+            ],
+            "actions": [
+                {
+                    "name": "Ruine und Labyrinth",
+                    "x": 576,
+                    "y": 509,
+                    "target": "ruin"
+                }
+            ]
+        },
+        "q12": {
+            "mapImage": "q12",
+            "zoom": 12,
+            "origin": [
+                735015,
+                263196
+            ],
+            "scale": 1,
+            "scaleWidth": 130,
+            "distance": "2 km",
+            "links": [
+                {
+                    "name": "Gräber · geschätzt",
+                    "x": 576,
+                    "y": 406,
+                    "target": "arrival",
+                    "labelX": 609,
+                    "labelY": 406,
+                    "width": 161,
+                    "kind": "other",
+                    "estimated": true
+                }
+            ],
+            "actions": [
+                {
+                    "name": "Weiter nach Nydda",
+                    "x": 575,
+                    "y": 123,
+                    "target": "arrival"
+                }
+            ]
+        },
+        "plan": {
+            "diagramImage": "plan",
+            "links": [
+                {
+                    "name": "Stadttor",
+                    "x": 672,
+                    "y": 704,
+                    "target": "gate",
+                    "labelX": 626,
+                    "labelY": 742,
+                    "width": 92,
+                    "kind": "other",
+                    "pinNumber": 1
+                },
+                {
+                    "name": "Markt",
+                    "x": 651,
+                    "y": 555,
+                    "target": "market",
+                    "labelX": 619,
+                    "labelY": 593,
+                    "width": 65,
+                    "kind": "other",
+                    "pinNumber": 2
+                },
+                {
+                    "name": "Gassen",
+                    "x": 858,
+                    "y": 423,
+                    "target": "street",
+                    "labelX": 821,
+                    "labelY": 461,
+                    "width": 74,
+                    "kind": "other",
+                    "pinNumber": 3
+                },
+                {
+                    "name": "Hafenviertel",
+                    "x": 389,
+                    "y": 249,
+                    "target": "quarter",
+                    "labelX": 325,
+                    "labelY": 287,
+                    "width": 128,
+                    "kind": "other",
+                    "pinNumber": 4
+                },
+                {
+                    "name": "Kneipe",
+                    "x": 423,
+                    "y": 475,
+                    "target": "tavern",
+                    "labelX": 386,
+                    "labelY": 513,
+                    "width": 74,
+                    "kind": "other",
+                    "pinNumber": 5
+                },
+                {
+                    "name": "Hafen",
+                    "x": 178,
+                    "y": 314,
+                    "target": "harbor",
+                    "labelX": 146,
+                    "labelY": 352,
+                    "width": 65,
+                    "kind": "other",
+                    "pinNumber": 6
+                },
+                {
+                    "name": "Dampfer",
+                    "x": 107,
+                    "y": 492,
+                    "target": "boat",
+                    "labelX": 66,
+                    "labelY": 530,
+                    "width": 83,
+                    "kind": "other",
+                    "pinNumber": 7
+                },
+                {
+                    "name": "Bahnhof",
+                    "x": 1057,
+                    "y": 497,
+                    "target": "rail",
+                    "labelX": 1016,
+                    "labelY": 535,
+                    "width": 83,
+                    "kind": "other",
+                    "pinNumber": 8
+                },
+                {
+                    "name": "Festung",
+                    "x": 646,
+                    "y": 242,
+                    "target": "citadel",
+                    "labelX": 605,
+                    "labelY": 280,
+                    "width": 83,
+                    "kind": "other",
+                    "pinNumber": 9
+                }
+            ],
+            "actions": [
+                {
+                    "name": "Zur Myschkin-Ruine",
+                    "x": 883,
+                    "y": 85,
+                    "target": "north"
+                },
+                {
+                    "name": "Zur Karte · Z12",
+                    "x": 150,
+                    "y": 757,
+                    "target": "z12"
+                }
+            ]
+        },
+        "inner": {
+            "diagramImage": "plan",
+            "links": [
+                {
+                    "name": "Ecktürme",
+                    "x": 312,
+                    "y": 156,
+                    "target": "wall",
+                    "labelX": 266,
+                    "labelY": 194,
+                    "width": 92,
+                    "kind": "other",
+                    "pinNumber": 1
+                },
+                {
+                    "name": "Hof",
+                    "x": 579,
+                    "y": 543,
+                    "target": "yard",
+                    "labelX": 550,
+                    "labelY": 581,
+                    "width": 58,
+                    "kind": "other",
+                    "pinNumber": 2
+                },
+                {
+                    "name": "Haupthaus",
+                    "x": 568,
+                    "y": 302,
+                    "target": "house",
+                    "labelX": 518,
+                    "labelY": 340,
+                    "width": 101,
+                    "kind": "other",
+                    "pinNumber": 3
+                },
+                {
+                    "name": "Kerker",
+                    "x": 764,
+                    "y": 431,
+                    "target": "cell",
+                    "labelX": 727,
+                    "labelY": 469,
+                    "width": 74,
+                    "kind": "other",
+                    "pinNumber": 4
+                }
+            ],
+            "actions": [
+                {
+                    "name": "Zum Stadtplan",
+                    "x": 136,
+                    "y": 757,
+                    "target": "citadel"
+                },
+                {
+                    "name": "Zur nördlichen Ruine",
+                    "x": 979,
+                    "y": 757,
+                    "target": "north"
+                }
+            ]
+        },
+        "ruin": {
+            "diagramImage": "ruin",
+            "links": [
+                {
+                    "name": "Alte Festung",
+                    "x": 418,
+                    "y": 170,
+                    "target": "ruin",
+                    "labelX": 354,
+                    "labelY": 208,
+                    "width": 128,
+                    "kind": "other",
+                    "pinNumber": 1
+                },
+                {
+                    "name": "Labyrinth",
+                    "x": 613,
+                    "y": 596,
+                    "target": "maze",
+                    "labelX": 563,
+                    "labelY": 634,
+                    "width": 101,
+                    "kind": "other",
+                    "pinNumber": 2
+                }
+            ],
+            "actions": [
+                {
+                    "name": "Lage am Nordufer",
+                    "x": 981,
+                    "y": 82,
+                    "target": "north"
+                },
+                {
+                    "name": "Zurück nach Nydda",
+                    "x": 1006,
+                    "y": 757,
+                    "target": "gate"
+                }
+            ]
+        }
+    },
+    "sections": {
+        "owned": {
+            "group": "Zugang",
+            "name": "Freigeschaltet",
+            "view": "z4",
+            "title": "Tjumen ist offen",
+            "category": "ZUGANG",
+            "year": "2556",
+            "caption": "ZUGANG   /   FREIGESCHALTET",
+            "description": "Tjumen, Jugra und Jamal-Nenzen gehören zu deinem Zugang. Der Stadtplan von Nydda und die historischen Stationen der Expedition sind enthalten.",
+            "url": "https://de.maddraxikon.com/index.php?title=Ruland",
+            "oldid": 125887,
+            "next": "z4",
+            "nextLabel": "Zur Gebietskarte",
+            "stamp": "OBLAST TJUMEN   ·   2556"
+        },
+        "z4": {
+            "group": "Karte",
+            "name": "Z4 · Lage",
+            "view": "z4",
+            "title": "Oblast Tjumen",
+            "category": "RULAND",
+            "year": "2556",
+            "caption": "RULAND   /   2556",
+            "description": "Eine Oblast vom Süden der westsibirischen Ebene bis zum Nordmeer. Die gestrichelten Grenzen trennen den Süden, Jugra und Jamal-Nenzen. Alle drei gehören zu deinem Kauf.",
+            "url": "https://de.maddraxikon.com/index.php?title=Ruland",
+            "oldid": 125887,
+            "next": "z5",
+            "nextLabel": "Zur Ob-Bucht",
+            "stamp": "OBLAST TJUMEN   ·   2556"
+        },
+        "z5": {
+            "group": "Karte",
+            "name": "Z5 · Gebiet",
+            "view": "z5",
+            "title": "Im Westen Sibiirs",
+            "category": "AIAA",
+            "year": "2556",
+            "caption": "AIAA   /   SIBIIR",
+            "description": "Folge dem Ob nach Norden. Dort, wo der Strom ins Nordmeer mündet, findest du Nydda. Der Zug aus Kiiw hält hier und fährt weiter nach Yaamal.",
+            "url": "https://de.maddraxikon.com/index.php?title=Ruland",
+            "oldid": 125887,
+            "next": "z6",
+            "nextLabel": "Die Bucht erkunden",
+            "stamp": "RULAND   ·   2556"
+        },
+        "z6": {
+            "group": "Karte",
+            "name": "Z6 · Norden",
+            "view": "z6",
+            "title": "Am Unterlauf des Ob",
+            "category": "JAMAL-NENZEN",
+            "year": "2556",
+            "caption": "JAMAL-NENZEN   /   KÜSTE",
+            "description": "Nydda liegt im Süden der Ob-Bucht. Weiter nördlich endet die Bahnstrecke aus Kiiw. Die Markierung für Yaamal zeigt eine mögliche Lage.",
+            "url": "https://de.maddraxikon.com/index.php?title=Ob-Bucht",
+            "oldid": 125912,
+            "next": "z7",
+            "nextLabel": "Der Küste folgen",
+            "stamp": "JAMAL-NENZEN   ·   2556"
+        },
+        "z7": {
+            "group": "Karte",
+            "name": "Z7 · Mündung",
+            "view": "z7",
+            "title": "Die Ob-Bucht",
+            "category": "NORDMEER",
+            "year": "2556",
+            "caption": "NORDMEER   /   OB-BUCHT",
+            "description": "Entlang der Küste verlaufen die Gleise nach Kiiw. 2519 legt die GENOSSE TROOZKI in Nydda ab. Rulfan und Dave McKenzie sind an Bord.",
+            "url": "https://de.maddraxikon.com/index.php?title=Ob-Bucht",
+            "oldid": 125912,
+            "next": "z8",
+            "nextLabel": "Zum Südende der Bucht",
+            "stamp": "OB-BUCHT   ·   2556"
+        },
+        "z8": {
+            "group": "Karte",
+            "name": "Z8 · Ufer",
+            "view": "z8",
+            "title": "Öl und Gas",
+            "category": "OB-BUCHT",
+            "year": "1991",
+            "caption": "OB-BUCHT   /   1991",
+            "description": "1991 erschließen Gasprom und der amerikanische Benton-Konzern die Vorkommen an der Bucht. Mit den Arbeitern und ihren Familien kommt Englisch nach Nydda.",
+            "url": "https://de.maddraxikon.com/index.php?title=Ob-Bucht",
+            "oldid": 125912,
+            "next": "z9",
+            "nextLabel": "Nach Nydda",
+            "stamp": "OB-BUCHT   ·   2556"
+        },
+        "z9": {
+            "group": "Karte",
+            "name": "Z9 · Nydda",
+            "view": "z9",
+            "title": "Die englische Stadt",
+            "category": "NYDDA",
+            "year": "2556",
+            "caption": "NYDDA   /   MAI 2519",
+            "description": "Hinter den Mauern hört die Expedition vertraute Worte. Die Nachfahren der Arbeiter aus der Öl- und Gasindustrie sprechen auch nach Jahrhunderten Englisch.",
+            "url": "https://de.maddraxikon.com/index.php?title=Nydda",
+            "oldid": 125911,
+            "next": "z10",
+            "nextLabel": "Beide Festungen finden",
+            "stamp": "NYDDA   ·   2556"
+        },
+        "z10": {
+            "group": "Karte",
+            "name": "Z10 · Umgebung",
+            "view": "z10",
+            "title": "Zwei Festungen",
+            "category": "NYDDA",
+            "year": "2556",
+            "caption": "NYDDA   /   MAI 2519",
+            "description": "Die Metropolitin regiert in der Stadt. Nördlich davon liegt die Ruine der Familie Myschkin. Der Ort im Norden und die Gräber vor der Ankunft sind geschätzt.",
+            "url": "https://de.maddraxikon.com/index.php?title=Nydda",
+            "oldid": 125911,
+            "next": "z11",
+            "nextLabel": "Zum Stadtgebiet",
+            "stamp": "NYDDA   ·   2556"
+        },
+        "z11": {
+            "group": "Karte",
+            "name": "Z11 · Stadtgebiet",
+            "view": "z11",
+            "title": "Stadt und Ufer",
+            "category": "OB-BUCHT",
+            "year": "2556",
+            "caption": "OB-BUCHT   /   ORTSLAGE",
+            "description": "Der Stadtpunkt stammt aus dem Maddraxikon. Rund 6,7 km trennen ihn von der heutigen Küste. Die Karte zeigt dort eine mögliche Hafenlage.",
+            "url": "https://de.maddraxikon.com/index.php?title=Nydda",
+            "oldid": 125911,
+            "next": "z12",
+            "nextLabel": "Zum Stadtpunkt",
+            "stamp": "NYDDA   ·   2556"
+        },
+        "z12": {
+            "group": "Karte",
+            "name": "Z12 · Stadt",
+            "view": "z12",
+            "title": "Nydda",
+            "category": "NYDDA",
+            "year": "2556",
+            "caption": "NYDDA   /   66,383° N · 72,561° O",
+            "description": "Mr. Black schätzt 2519, dass hier mehr als zehntausend Menschen leben. Auf drei Seiten schützt eine Mauer die Stadt. Zum Hafen hin bleibt sie offen.",
+            "url": "https://de.maddraxikon.com/index.php?title=Nydda",
+            "oldid": 125911,
+            "next": "gate",
+            "nextLabel": "Stadtplan von 2519 öffnen",
+            "stamp": "NYDDA   ·   2556"
+        },
+        "s6": {
+            "group": "Tjumen",
+            "name": "Z6 · Süden",
+            "view": "s6",
+            "title": "Südlich von Jugra",
+            "category": "TJUMEN",
+            "year": "2556",
+            "caption": "TJUMEN   /   SÜDEN",
+            "description": "Der südliche Teil der Oblast reicht bis an die Grenze zu Kasachstan. Am westlichen Rand liegt Tjumen, die Stadt, die dem Gebiet seinen Namen gibt.",
+            "url": "https://de.maddraxikon.com/index.php?title=Ruland",
+            "oldid": 125887,
+            "next": "s7",
+            "nextLabel": "In die Ebene",
+            "stamp": "TJUMEN   ·   2556"
+        },
+        "s7": {
+            "group": "Tjumen",
+            "name": "Z7 · Ebene",
+            "view": "s7",
+            "title": "Das südliche Tiefland",
+            "category": "RULAND",
+            "year": "2556",
+            "caption": "RULAND   /   GEOGRAFIE",
+            "description": "Viele kleine Seen prägen die Ebene. Der braune Punkt zeigt die frühere Stadt Tjumen. Für ihre Geschichte nach dem Einschlag fehlt ein Ortsbericht.",
+            "url": "https://de.maddraxikon.com/index.php?title=Ruland",
+            "oldid": 125887,
+            "next": "s8",
+            "nextLabel": "Zum Flussgebiet",
+            "stamp": "TJUMEN   ·   2556"
+        },
+        "s8": {
+            "group": "Tjumen",
+            "name": "Z8 · Seen",
+            "view": "s8",
+            "title": "Zwischen den Seen",
+            "category": "TJUMEN",
+            "year": "2556",
+            "caption": "TJUMEN   /   GEOGRAFIE",
+            "description": "Im Süden liegt die Tura. Ihr Wasser erreicht über Tobol und Irtysch den Ob und schließlich die Bucht von Nydda.",
+            "url": "https://de.maddraxikon.com/index.php?title=Ruland",
+            "oldid": 125887,
+            "next": "s9",
+            "nextLabel": "Dem Fluss folgen",
+            "stamp": "TJUMEN   ·   2556"
+        },
+        "s9": {
+            "group": "Tjumen",
+            "name": "Z9 · Tura",
+            "view": "s9",
+            "title": "Der Weg zur Tura",
+            "category": "TJUMEN",
+            "year": "2556",
+            "caption": "TJUMEN   /   GEOGRAFIE",
+            "description": "Die Tura verbindet die Landschaft mit dem Ural. Der Tura-Pass aus MX 86 liegt weiter westlich, außerhalb des freigeschalteten Gebiets.",
+            "url": "https://de.maddraxikon.com/index.php?title=Ural",
+            "oldid": 124483,
+            "next": "s10",
+            "nextLabel": "Zum alten Stadtgebiet",
+            "stamp": "TJUMEN   ·   2556"
+        },
+        "s10": {
+            "group": "Tjumen",
+            "name": "Z10 · Stadtgebiet",
+            "view": "s10",
+            "title": "An der Tura",
+            "category": "TJUMEN",
+            "year": "2556",
+            "caption": "TJUMEN   /   ORIENTIERUNG",
+            "description": "Die Karte führt an den Fluss, an dem Tjumen lag. Über eine erhaltene Siedlung im Jahr 2556 macht das Maddraxikon keine Angabe.",
+            "url": "https://de.maddraxikon.com/index.php?title=Ruland",
+            "oldid": 125887,
+            "next": "s11",
+            "nextLabel": "Zum Flussbogen",
+            "stamp": "TJUMEN   ·   2556"
+        },
+        "s11": {
+            "group": "Tjumen",
+            "name": "Z11 · Flussbogen",
+            "view": "s11",
+            "title": "Schleifen der Tura",
+            "category": "TJUMEN",
+            "year": "2556",
+            "caption": "TJUMEN   /   ORIENTIERUNG",
+            "description": "Die Flussschlingen geben die Lage der früheren Stadt vor. Der Filter „Früherer Ort“ blendet den geografischen Bezugspunkt ein und aus.",
+            "url": "https://de.maddraxikon.com/index.php?title=Ruland",
+            "oldid": 125887,
+            "next": "s12",
+            "nextLabel": "Zum Ortsblatt",
+            "stamp": "TJUMEN   ·   2556"
+        },
+        "s12": {
+            "group": "Tjumen",
+            "name": "Z12 · Tjumen",
+            "view": "s12",
+            "title": "Tjumen",
+            "category": "GEOGRAFIE",
+            "year": "2556",
+            "caption": "GEOGRAFIE   /   FRÜHERER ORT",
+            "description": "Hier lag der Verwaltungssitz der Oblast. Der Ortsname dient zur Orientierung. Für einen Besuch der Expedition in der Stadt gibt es keinen Beleg.",
+            "url": "https://de.maddraxikon.com/index.php?title=Ruland",
+            "oldid": 125887,
+            "next": "j6",
+            "nextLabel": "Weiter nach Jugra",
+            "stamp": "TJUMEN   ·   2556"
+        },
+        "j6": {
+            "group": "Jugra",
+            "name": "Z6 · Jugra",
+            "view": "j6",
+            "title": "Chanten und Mansen",
+            "category": "RULAND",
+            "year": "2556",
+            "caption": "RULAND   /   AUTONOMER KREIS",
+            "description": "Jugra ist der Autonome Kreis der Chanten und Mansen. Er liegt zwischen dem Süden der Oblast und Jamal-Nenzen und gehört zur selben Freischaltung.",
+            "url": "https://de.maddraxikon.com/index.php?title=Ruland",
+            "oldid": 125887,
+            "next": "j7",
+            "nextLabel": "Ins Flussland",
+            "stamp": "JUGRA   ·   2556"
+        },
+        "j7": {
+            "group": "Jugra",
+            "name": "Z7 · Flussland",
+            "view": "j7",
+            "title": "Das Flussland",
+            "category": "JUGRA",
+            "year": "2556",
+            "caption": "JUGRA   /   GEOGRAFIE",
+            "description": "Der Ob durchquert Jugra von Osten nach Westen. Hinter der Mündung des Irtysch wendet er sich nach Norden zur Ob-Bucht.",
+            "url": "https://de.maddraxikon.com/index.php?title=Ob-Bucht",
+            "oldid": 125912,
+            "next": "j8",
+            "nextLabel": "Dem Ob folgen",
+            "stamp": "JUGRA   ·   2556"
+        },
+        "j8": {
+            "group": "Jugra",
+            "name": "Z8 · Ob",
+            "view": "j8",
+            "title": "Der Ob",
+            "category": "JUGRA",
+            "year": "2556",
+            "caption": "JUGRA   /   FLUSS",
+            "description": "Das Maddraxikon nennt den Ob als Handlungsort von „Der Flug der Todesrochen“. Der Eintrag lässt offen, an welchem Flussabschnitt die Handlung spielt.",
+            "url": "https://de.maddraxikon.com/index.php?title=Der_Flug_der_Todesrochen",
+            "oldid": 122329,
+            "next": "j9",
+            "nextLabel": "Zur Mündung",
+            "stamp": "JUGRA   ·   2556"
+        },
+        "j9": {
+            "group": "Jugra",
+            "name": "Z9 · Mündung",
+            "view": "j9",
+            "title": "Zwei große Ströme",
+            "category": "JUGRA",
+            "year": "2556",
+            "caption": "JUGRA   /   GEOGRAFIE",
+            "description": "Im Westen der früheren Stadt Chanty-Mansijsk mündet der Irtysch in den Ob. Von hier führt die Karte flussaufwärts zur alten Ortslage.",
+            "url": "https://de.maddraxikon.com/index.php?title=Ruland",
+            "oldid": 125887,
+            "next": "j10",
+            "nextLabel": "Den Irtysch erkunden",
+            "stamp": "JUGRA   ·   2556"
+        },
+        "j10": {
+            "group": "Jugra",
+            "name": "Z10 · Irtysch",
+            "view": "j10",
+            "title": "Am Irtysch",
+            "category": "JUGRA",
+            "year": "2556",
+            "caption": "JUGRA   /   GEOGRAFIE",
+            "description": "Der Irtysch kommt aus dem Süden. Bei Chanty-Mansijsk trennen nur wenige Kilometer das alte Stadtgebiet vom Zusammenfluss mit dem Ob.",
+            "url": "https://de.maddraxikon.com/index.php?title=Ruland",
+            "oldid": 125887,
+            "next": "j11",
+            "nextLabel": "Zum Flussufer",
+            "stamp": "JUGRA   ·   2556"
+        },
+        "j11": {
+            "group": "Jugra",
+            "name": "Z11 · Ufer",
+            "view": "j11",
+            "title": "Das rechte Ufer",
+            "category": "JUGRA",
+            "year": "2556",
+            "caption": "JUGRA   /   ORIENTIERUNG",
+            "description": "Zwischen den Flussarmen und den bewaldeten Höhen lag der Verwaltungssitz von Jugra. Die Ortsmarke zeigt seine geografische Lage.",
+            "url": "https://de.maddraxikon.com/index.php?title=Ruland",
+            "oldid": 125887,
+            "next": "j12",
+            "nextLabel": "Zur früheren Stadt",
+            "stamp": "JUGRA   ·   2556"
+        },
+        "j12": {
+            "group": "Jugra",
+            "name": "Z12 · Chanty-Mansijsk",
+            "view": "j12",
+            "title": "Chanty-Mansijsk",
+            "category": "JUGRA",
+            "year": "2556",
+            "caption": "JUGRA   /   FRÜHERER ORT",
+            "description": "Dieser Punkt verortet die frühere Stadt am Irtysch. Ob sie im Jahr 2556 noch bewohnt ist, bleibt offen. Weiter nördlich liegt der Hafen von Nydda.",
+            "url": "https://de.maddraxikon.com/index.php?title=Ruland",
+            "oldid": 125887,
+            "next": "z6",
+            "nextLabel": "Zurück zur Ob-Bucht",
+            "stamp": "JUGRA   ·   2556"
+        },
+        "n6": {
+            "group": "Yaamal",
+            "name": "Z6 · Jamal-Nenzen",
+            "view": "n6",
+            "title": "Jamal-Nenzen",
+            "category": "RULAND",
+            "year": "2556",
+            "caption": "RULAND   /   AUTONOMER KREIS",
+            "description": "Vom Polarmeer zieht sich die Ob-Bucht tief ins Land. An ihrem südlichen Ende liegt Nydda. Der nördliche Endpunkt der Bahn heißt Yaamal.",
+            "url": "https://de.maddraxikon.com/index.php?title=Ruland",
+            "oldid": 125887,
+            "next": "n7",
+            "nextLabel": "Nach Norden",
+            "stamp": "YAAMAL   ·   2556"
+        },
+        "n7": {
+            "group": "Yaamal",
+            "name": "Z7 · Nordfahrt",
+            "view": "n7",
+            "title": "Nördlich von Nydda",
+            "category": "YAAMAL",
+            "year": "2556",
+            "caption": "YAAMAL   /   LAGE GESCHÄTZT",
+            "description": "Für Yaamal ist keine Koordinate überliefert. Die Karte folgt versuchsweise dem Ostufer in Richtung der früheren Gasfelder bei Jamburg.",
+            "url": "https://de.maddraxikon.com/index.php?title=Yaamal",
+            "oldid": 125913,
+            "next": "n8",
+            "nextLabel": "Zur geschätzten Lage",
+            "stamp": "YAAMAL   ·   2556"
+        },
+        "n8": {
+            "group": "Yaamal",
+            "name": "Z8 · Gasfelder",
+            "view": "n8",
+            "title": "Die Spur des Gases",
+            "category": "OSTUFER",
+            "year": "2556",
+            "caption": "OSTUFER   /   LAGE GESCHÄTZT",
+            "description": "Gas und Öl aus Yaamal sind im Süden begehrt. Das Gasfeld bei Jamburg und sein Bahnanschluss geben einen Anhaltspunkt für diese Rekonstruktion.",
+            "url": "https://de.maddraxikon.com/index.php?title=Yaamal",
+            "oldid": 125913,
+            "next": "n9",
+            "nextLabel": "An die Küste",
+            "stamp": "YAAMAL   ·   2556"
+        },
+        "n9": {
+            "group": "Yaamal",
+            "name": "Z9 · Küste",
+            "view": "n9",
+            "title": "Der Handel mit Kiiw",
+            "category": "MX 90",
+            "year": "2556",
+            "caption": "MX 90   /   LAGE GESCHÄTZT",
+            "description": "Auf der Fahrt nach Norden bringt der Zug Vieh, Getreide, Werkzeuge und Honig. Zurück gehen unter anderem Salzfisch und Gold.",
+            "url": "https://de.maddraxikon.com/index.php?title=Yaamal",
+            "oldid": 125913,
+            "next": "n10",
+            "nextLabel": "Zum Bahngebiet",
+            "stamp": "YAAMAL   ·   2556"
+        },
+        "n10": {
+            "group": "Yaamal",
+            "name": "Z10 · Bahn",
+            "view": "n10",
+            "title": "Gleise in den Norden",
+            "category": "MX 90",
+            "year": "2556",
+            "caption": "MX 90   /   LAGE GESCHÄTZT",
+            "description": "Die Helmmenschen schickten einen Zug aus dem Bunker Kiiw hinaus. Gemeinsam mit den Einwohnern verlängerten sie die Strecke bis nach Yaamal.",
+            "url": "https://de.maddraxikon.com/index.php?title=Yaamal",
+            "oldid": 125913,
+            "next": "n11",
+            "nextLabel": "Den Endpunkt suchen",
+            "stamp": "YAAMAL   ·   2556"
+        },
+        "n11": {
+            "group": "Yaamal",
+            "name": "Z11 · Zielgebiet",
+            "view": "n11",
+            "title": "Pjootrs Zug",
+            "category": "MX 90",
+            "year": "2556",
+            "caption": "MX 90   /   LAGE GESCHÄTZT",
+            "description": "Im Jahr 2519 rollt der Zug bereits wieder nach Süden, als Lazarus ihn in seine Gewalt bringt. Jed und Majela sind an Bord.",
+            "url": "https://de.maddraxikon.com/index.php?title=Yaamal",
+            "oldid": 125913,
+            "next": "n12",
+            "nextLabel": "Zum Ortsblatt",
+            "stamp": "YAAMAL   ·   2556"
+        },
+        "n12": {
+            "group": "Yaamal",
+            "name": "Z12 · Yaamal",
+            "view": "n12",
+            "title": "Yaamal",
+            "category": "MX 90",
+            "year": "2556",
+            "caption": "MX 90   /   LAGE GESCHÄTZT",
+            "description": "Yaamal ist der nördliche Endpunkt der Bahn aus Kiiw. Der Ring markiert einen möglichen Standort bei Jamburg. Wo die Stadt und ihr Bahnhof genau lagen, bleibt offen.",
+            "url": "https://de.maddraxikon.com/index.php?title=Yaamal",
+            "oldid": 125913,
+            "next": "rail",
+            "nextLabel": "Zum Bahnhof von Nydda",
+            "stamp": "YAAMAL   ·   2556"
+        },
+        "gate": {
+            "group": "Nydda",
+            "name": "Stadttor",
+            "view": "plan",
+            "title": "Das Tor von Nydda",
+            "category": "STADTPLAN",
+            "year": "2519",
+            "caption": "STADTPLAN   /   MAI 2519",
+            "description": "Von drei Seiten umgibt eine Mauer die Stadt. Mehrere Tore führen hinein. Wer dieses Tor passiert, steht direkt vor den Verkaufsständen des Marktes.",
+            "url": "https://de.maddraxikon.com/index.php?title=Nydda",
+            "oldid": 125911,
+            "next": "market",
+            "nextLabel": "Auf den Marktplatz",
+            "note": "Rekonstruktion · Mai 2519",
+            "stamp": "NYDDA   ·   MAI 2519"
+        },
+        "market": {
+            "group": "Nydda",
+            "name": "Markt",
+            "view": "plan",
+            "title": "Der Marktplatz",
+            "category": "STADTPLAN",
+            "year": "2519",
+            "caption": "STADTPLAN   /   MAI 2519",
+            "description": "Gleich hinter dem Tor haben die Händler ausrangierte Container zu Marktständen umgebaut. Von hier führen die Gassen bis an die Kais.",
+            "url": "https://de.maddraxikon.com/index.php?title=Nydda",
+            "oldid": 125911,
+            "next": "street",
+            "nextLabel": "Durch die Gassen",
+            "note": "Rekonstruktion · Mai 2519",
+            "stamp": "NYDDA   ·   MAI 2519"
+        },
+        "street": {
+            "group": "Nydda",
+            "name": "Gassen",
+            "view": "plan",
+            "title": "Rote Ziegeldächer",
+            "category": "STADTPLAN",
+            "year": "2519",
+            "caption": "STADTPLAN   /   MAI 2519",
+            "description": "Bis zu vier Geschosse hoch sind die Steinhäuser von Nydda. Unter ihren roten Dächern liegen saubere Straßen. Im Hafen finden Seeleute ein Quartier.",
+            "url": "https://de.maddraxikon.com/index.php?title=Nydda",
+            "oldid": 125911,
+            "next": "quarter",
+            "nextLabel": "Ins Hafenviertel",
+            "note": "Rekonstruktion · Mai 2519",
+            "stamp": "NYDDA   ·   MAI 2519"
+        },
+        "quarter": {
+            "group": "Nydda",
+            "name": "Hafenviertel",
+            "view": "plan",
+            "title": "Das Hafenviertel",
+            "category": "STADTPLAN",
+            "year": "2519",
+            "caption": "STADTPLAN   /   MAI 2519",
+            "description": "Zur Bucht hin öffnet sich die Stadt. Zwischen den Unterkünften der Seeleute liegen Kneipen. Hier kann Mr. Black nach seiner Flucht untertauchen.",
+            "url": "https://de.maddraxikon.com/index.php?title=Getrennte_Wege",
+            "oldid": 122771,
+            "next": "tavern",
+            "nextLabel": "Zur Seemannskneipe",
+            "note": "Rekonstruktion · Mai 2519",
+            "stamp": "NYDDA   ·   MAI 2519"
+        },
+        "tavern": {
+            "group": "Nydda",
+            "name": "Kneipe",
+            "view": "plan",
+            "title": "Die Seemannskneipe",
+            "category": "MX 85",
+            "year": "2519",
+            "caption": "MX 85   /   MAI 2519",
+            "description": "Black trifft Jed und Majela und bezahlt ihre Weiterreise. In einer Hafenkneipe hilft er auch Kapitän Boronin. Dafür bietet der Seemann ihm eine Passage an.",
+            "url": "https://de.maddraxikon.com/index.php?title=Getrennte_Wege",
+            "oldid": 122771,
+            "next": "harbor",
+            "nextLabel": "Zum Anleger",
+            "note": "Rekonstruktion · Mai 2519",
+            "stamp": "NYDDA   ·   MAI 2519"
+        },
+        "harbor": {
+            "group": "Nydda",
+            "name": "Hafen",
+            "view": "plan",
+            "title": "Der Hafen",
+            "category": "STADTPLAN",
+            "year": "2519",
+            "caption": "STADTPLAN   /   MAI 2519",
+            "description": "Segelschiffe liegen neben Dampfern an den Kais. Hier ist der Raddampfer GENOSSE TROOZKI zu Hause. Kapitän Boronin fährt mit ihm bis nach Britana.",
+            "url": "https://de.maddraxikon.com/index.php?title=Nydda",
+            "oldid": 125911,
+            "next": "boat",
+            "nextLabel": "An Bord gehen",
+            "note": "Rekonstruktion · Mai 2519",
+            "stamp": "NYDDA   ·   MAI 2519"
+        },
+        "boat": {
+            "group": "Nydda",
+            "name": "Dampfer",
+            "view": "plan",
+            "title": "GENOSSE TROOZKI",
+            "category": "NORDMEER",
+            "year": "2519",
+            "caption": "NORDMEER   /   2519",
+            "description": "Mit Rulfan, Dave und Wulf an Bord legt der Dampfer in Nydda ab. Später kapert Ragnar Orland das Schiff und lässt es versenken.",
+            "url": "https://de.maddraxikon.com/index.php?title=GENOSSE_TROOZKI",
+            "oldid": 103854,
+            "next": "rail",
+            "nextLabel": "Zum Bahnhof",
+            "note": "Rekonstruktion · Mai 2519",
+            "stamp": "NYDDA   ·   MAI 2519"
+        },
+        "rail": {
+            "group": "Nydda",
+            "name": "Bahnhof",
+            "view": "plan",
+            "title": "Bahnhof von Nydda",
+            "category": "MX 85 UND 90",
+            "year": "2519",
+            "caption": "MX 85 UND 90   /   2519",
+            "description": "Die Strecke verbindet Kiiw mit Yaamal. Jed und Majela fahren über Nydda nach Westen. Die Hefte widersprechen sich beim Fahrplan. Sicher ist der Halt in der Hafenstadt.",
+            "url": "https://de.maddraxikon.com/index.php?title=Nydda",
+            "oldid": 125911,
+            "next": "citadel",
+            "nextLabel": "Zur Stadtfestung",
+            "note": "Rekonstruktion · Mai 2519",
+            "stamp": "NYDDA   ·   MAI 2519"
+        },
+        "citadel": {
+            "group": "Nydda",
+            "name": "Festung",
+            "view": "plan",
+            "title": "Die Stadtfestung",
+            "category": "STADTPLAN",
+            "year": "2519",
+            "caption": "STADTPLAN   /   MAI 2519",
+            "description": "Hier wohnt die Metropolitin. In dieser Festung hält man Matt, Aruula und ihre Begleiter fest. Die ältere Anlage der Familie Myschkin liegt außerhalb der Stadt.",
+            "url": "https://de.maddraxikon.com/index.php?title=Nydda",
+            "oldid": 125911,
+            "next": "wall",
+            "nextLabel": "Festung erkunden",
+            "note": "Rekonstruktion · Mai 2519",
+            "stamp": "NYDDA   ·   MAI 2519"
+        },
+        "wall": {
+            "group": "Festungen",
+            "name": "Mauern",
+            "view": "inner",
+            "title": "Die vier Ecktürme",
+            "category": "NYDDA",
+            "year": "2519",
+            "caption": "NYDDA   /   MAI 2519",
+            "description": "Graue Steinquader umschließen den Sitz der Metropolitin. An allen vier Ecken ragen Türme mit spitzen Dächern auf. Der Weg ins Innere führt in den Hof.",
+            "url": "https://de.maddraxikon.com/index.php?title=Nydda",
+            "oldid": 125911,
+            "next": "yard",
+            "nextLabel": "In den Hof",
+            "note": "Rekonstruktion · Mai 2519",
+            "stamp": "STADTFESTUNG   ·   MAI 2519"
+        },
+        "yard": {
+            "group": "Festungen",
+            "name": "Hof",
+            "view": "inner",
+            "title": "Der ARET im Hof",
+            "category": "NYDDA",
+            "year": "2519",
+            "caption": "NYDDA   /   MX 85",
+            "description": "Black schleicht zurück in die Festung. Er will den ARET zurückholen. Im Fahrzeug wartet Baron Grigorij bereits mit gezogener Waffe.",
+            "url": "https://de.maddraxikon.com/index.php?title=Getrennte_Wege",
+            "oldid": 122771,
+            "next": "house",
+            "nextLabel": "Zum Haupthaus",
+            "note": "Rekonstruktion · Mai 2519",
+            "stamp": "STADTFESTUNG   ·   MAI 2519"
+        },
+        "house": {
+            "group": "Festungen",
+            "name": "Haupthaus",
+            "view": "inner",
+            "title": "Das Haupthaus",
+            "category": "NYDDA",
+            "year": "2519",
+            "caption": "NYDDA   /   MAI 2519",
+            "description": "Drei Stockwerke erhebt sich das Haus der Metropolitin in der Mitte der Anlage. Ihr Kanzler Jimi Romanow durchschaut die Pläne der Aufrührer.",
+            "url": "https://de.maddraxikon.com/index.php?title=Nydda",
+            "oldid": 125911,
+            "next": "cell",
+            "nextLabel": "Zu den Gefangenen",
+            "note": "Rekonstruktion · Mai 2519",
+            "stamp": "STADTFESTUNG   ·   MAI 2519"
+        },
+        "cell": {
+            "group": "Festungen",
+            "name": "Kerker",
+            "view": "inner",
+            "title": "Der Kerker",
+            "category": "NYDDA",
+            "year": "2519",
+            "caption": "NYDDA   /   MX 85",
+            "description": "Die Gefährten werden fälschlich des Mordes beschuldigt. Romanow befreit sie. Die Lage des Kerkers innerhalb der Festung ist im Plan geschätzt.",
+            "url": "https://de.maddraxikon.com/index.php?title=Getrennte_Wege",
+            "oldid": 122771,
+            "next": "north",
+            "nextLabel": "Zum Nordufer",
+            "note": "Rekonstruktion · Mai 2519",
+            "stamp": "STADTFESTUNG   ·   MAI 2519"
+        },
+        "north": {
+            "group": "Festungen",
+            "name": "Z12 · Nordufer",
+            "view": "r12",
+            "title": "Am Ufer nach Norden",
+            "category": "NÖRDLICH VON NYDDA",
+            "year": "2519",
+            "caption": "NÖRDLICH VON NYDDA   /   SCHÄTZUNG",
+            "description": "Grigorij zwingt Black, ihn im ARET zur Festung der Aufrührer zu fahren. Belegt ist die Richtung von Nydda aus. Die Entfernung bleibt offen.",
+            "url": "https://de.maddraxikon.com/index.php?title=Getrennte_Wege",
+            "oldid": 122771,
+            "next": "ruin",
+            "nextLabel": "Zur alten Festung",
+            "stamp": "NÖRDLICH VON NYDDA   ·   2519"
+        },
+        "ruin": {
+            "group": "Festungen",
+            "name": "Ruine",
+            "view": "ruin",
+            "title": "Die ältere Festung",
+            "category": "MYSCHKIN",
+            "year": "2519",
+            "caption": "MYSCHKIN   /   MAI 2519",
+            "description": "Die Familie Myschkin besaß einst diese Festung nördlich von Nydda. 2519 sind ihre Mauern zerfallen. Hier trifft sich Grigorij mit Jurii Myschkin.",
+            "url": "https://de.maddraxikon.com/index.php?title=Nydda",
+            "oldid": 125911,
+            "next": "maze",
+            "nextLabel": "Unter die Ruine",
+            "note": "Rekonstruktion · Mai 2519",
+            "stamp": "MYSCHKIN   ·   MAI 2519"
+        },
+        "maze": {
+            "group": "Festungen",
+            "name": "Labyrinth",
+            "view": "ruin",
+            "title": "Das Labyrinth",
+            "category": "MYSCHKIN",
+            "year": "2519",
+            "caption": "MYSCHKIN   /   MAI 2519",
+            "description": "Unter der Ruine erstreckt sich ein weitläufiges Labyrinth. Wie die Gänge verlaufen und wo sie zugänglich sind, lässt das Maddraxikon offen. Der Plan ist eine Rekonstruktion.",
+            "url": "https://de.maddraxikon.com/index.php?title=Nydda",
+            "oldid": 125911,
+            "next": "z12",
+            "nextLabel": "Zurück nach Nydda",
+            "note": "Rekonstruktion · Mai 2519",
+            "stamp": "MYSCHKIN   ·   MAI 2519"
+        },
+        "cross": {
+            "group": "MX 85",
+            "name": "Taiga",
+            "view": "b12",
+            "title": "Die Bahnquerung",
+            "category": "MX 85",
+            "year": "2519",
+            "caption": "MX 85   /   SCHÄTZUNG ±200 KM",
+            "description": "Auf der Fahrt nach Westen überquert der ARET in der Taiga einen Schienenstrang. Der Kartenausschnitt folgt der Routenschätzung bei 63,5° N und 76,5° O.",
+            "url": "https://de.maddraxikon.com/index.php?title=Getrennte_Wege",
+            "oldid": 122771,
+            "next": "graves",
+            "nextLabel": "Vor den Toren",
+            "stamp": "BAHNQUERUNG   ·   2519"
+        },
+        "graves": {
+            "group": "MX 85",
+            "name": "Gräber",
+            "view": "q12",
+            "title": "Fünf Gräber",
+            "category": "MX 85",
+            "year": "2519",
+            "caption": "MX 85   /   LAGE GESCHÄTZT",
+            "description": "Die Gefährten bestatten fünf Tote. Black findet eine Anstecknadel. Sie löst in Nydda eine folgenschwere Verwechslung aus. Die genaue Fundstelle ist unbekannt.",
+            "url": "https://de.maddraxikon.com/index.php?title=Getrennte_Wege",
+            "oldid": 122771,
+            "next": "arrival",
+            "nextLabel": "In die Stadt",
+            "stamp": "VOR NYDDA   ·   2519"
+        },
+        "arrival": {
+            "group": "MX 85",
+            "name": "Ankunft",
+            "view": "z10",
+            "title": "Getrennte Wege",
+            "category": "MX 85",
+            "year": "2519",
+            "caption": "MX 85   /   MAI 2519",
+            "description": "Mit dem ARET erreichen Matt und seine Begleiter Nydda. Nach ihrer Gefangennahme entkommt zunächst nur Mr. Black. Er braucht einen Weg aus der Stadt.",
+            "url": "https://de.maddraxikon.com/index.php?title=Getrennte_Wege",
+            "oldid": 122771,
+            "next": "trip",
+            "nextLabel": "Zur Festung im Norden",
+            "stamp": "NYDDA   ·   2519"
+        },
+        "trip": {
+            "group": "MX 85",
+            "name": "Nordfahrt",
+            "view": "z10",
+            "title": "Grigorijs Plan",
+            "category": "MX 85",
+            "year": "2519",
+            "caption": "MX 85   /   LAGE GESCHÄTZT",
+            "description": "Black und der Baron fahren nach Norden zu Myschkin. Auf dem Rückweg entkommt Black. Wenig später verteidigt er die Metropolitin gegen geflügelte Angreifer.",
+            "url": "https://de.maddraxikon.com/index.php?title=Getrennte_Wege",
+            "oldid": 122771,
+            "next": "split",
+            "nextLabel": "Zur Abreise",
+            "stamp": "NYDDA   ·   2519"
+        },
+        "split": {
+            "group": "MX 85",
+            "name": "Z12 · Hafen",
+            "view": "h12",
+            "title": "Abfahrt in Nydda",
+            "category": "OB-BUCHT",
+            "year": "2519",
+            "caption": "OB-BUCHT   /   LAGE GESCHÄTZT",
+            "description": "Rulfan, Dave und Wulf reisen mit Kapitän Boronin über das Nordmeer. Der Kartenausschnitt zeigt eine mögliche Anlegestelle an der heutigen Uferlinie.",
+            "url": "https://de.maddraxikon.com/index.php?title=Ob-Bucht",
+            "oldid": 125912,
+            "next": "train",
+            "nextLabel": "Zum Zug nach Kiiw",
+            "stamp": "HAFEN VON NYDDA   ·   2519"
+        },
+        "train": {
+            "group": "MX 85",
+            "name": "Bahn",
+            "view": "z7",
+            "title": "Mit dem Zug nach Kiiw",
+            "category": "MX 85 UND 90",
+            "year": "2519",
+            "caption": "MX 85 UND 90   /   2519",
+            "description": "Jed und Majela fahren von Nydda nach Westen. Yaamal ist der nördliche Endpunkt dieser Bahn. Die gestrichelte Strecke verbindet die Orte schematisch.",
+            "url": "https://de.maddraxikon.com/index.php?title=Yaamal",
+            "oldid": 125913,
+            "next": "west",
+            "nextLabel": "Der Landweg",
+            "labels": [
+                {
+                    "name": "Ob-Bucht",
+                    "x": 614,
+                    "y": 314,
+                    "kind": "water"
+                },
+                {
+                    "name": "nach Kiiw",
+                    "x": 159,
+                    "y": 668,
+                    "kind": "track",
+                    "target": "rail"
+                }
+            ],
+            "stamp": "OB-BUCHT   ·   2519"
+        },
+        "west": {
+            "group": "MX 85",
+            "name": "Nach Westen",
+            "view": "j6",
+            "title": "Aufbruch zum Ural",
+            "category": "MX 85 UND 86",
+            "year": "2519",
+            "caption": "MX 85 UND 86   /   2519",
+            "description": "Matt, Aruula und Black fahren im ARET zum Tura-Pass. Aiko, Honeybutt und Pieroo sind mit dem Dingi unterwegs. Der Pass liegt westlich der Oblast.",
+            "url": "https://de.maddraxikon.com/index.php?title=Die_Bunkerliga",
+            "oldid": 122792,
+            "next": "z4",
+            "nextLabel": "Zur Gebietsübersicht",
+            "labels": [
+                {
+                    "name": "J U G R A",
+                    "x": 618,
+                    "y": 344,
+                    "kind": "land"
+                },
+                {
+                    "name": "zum Tura-Pass",
+                    "x": 169,
+                    "y": 674,
+                    "kind": "track",
+                    "target": "s9"
+                }
+            ],
+            "links": [
+                {
+                    "name": "Chanty-Mansijsk",
+                    "x": 422,
+                    "y": 487,
+                    "target": "j12",
+                    "labelX": 448,
+                    "labelY": 487,
+                    "width": 148,
+                    "kind": "old"
+                }
+            ],
+            "stamp": "JUGRA   ·   2519"
+        },
+        "scope": {
+            "group": "Prüfblätter",
+            "name": "Gebiet",
+            "view": "z4",
+            "title": "Drei Teilgebiete, ein Kauf",
+            "category": "PRÜFBLATT",
+            "year": "2556",
+            "caption": "PRÜFBLATT   /   FREISCHALTUNG",
+            "description": "Die drei Teilgebiete zählen als eine Freischaltung. Die Binnengrenzen dienen der Orientierung. Die Ob-Bucht und das Nordmeer bleiben im Grundzugang sichtbar.",
+            "url": "https://de.maddraxikon.com/index.php?title=Ruland",
+            "oldid": 125887,
+            "next": "source",
+            "nextLabel": "Zur Ortslage",
+            "stamp": "OBLAST TJUMEN   ·   2556"
+        },
+        "source": {
+            "group": "Prüfblätter",
+            "name": "Nydda",
+            "view": "z12",
+            "title": "Der belegte Stadtpunkt",
+            "category": "PRÜFBLATT",
+            "year": "2556",
+            "caption": "PRÜFBLATT   /   QUELLENLAGE",
+            "description": "Das Maddraxikon setzt Nydda auf 66,3830° N und 72,5610° O. Das Hafenzeichen liegt am heutigen Ufer. Es ist eine Annahme für die Karte.",
+            "url": "https://de.maddraxikon.com/index.php?title=Nydda",
+            "oldid": 125911,
+            "next": "era",
+            "nextLabel": "Zum Stadtplan",
+            "stamp": "NYDDA   ·   2556"
+        },
+        "era": {
+            "group": "Prüfblätter",
+            "name": "Stadtplan",
+            "view": "plan",
+            "title": "Nydda im Mai 2519",
+            "category": "PRÜFBLATT",
+            "year": "2519",
+            "caption": "PRÜFBLATT   /   ZEITEBENE",
+            "description": "Die Mauer, der Hafen und die beiden Festungen sind belegt. Häuser, Wege und Abstände sind rekonstruiert. Der historische Plan zeigt die Stadt zur Zeit von MX 85.",
+            "url": "https://de.maddraxikon.com/index.php?title=Nydda",
+            "oldid": 125911,
+            "next": "timetable",
+            "nextLabel": "Die Bahn prüfen",
+            "note": "Rekonstruktion · Mai 2519",
+            "stamp": "NYDDA   ·   MAI 2519"
+        },
+        "timetable": {
+            "group": "Prüfblätter",
+            "name": "Fahrplan",
+            "view": "z7",
+            "title": "Zwei Fahrpläne",
+            "category": "PRÜFBLATT",
+            "year": "2519",
+            "caption": "PRÜFBLATT   /   MX 85 UND 90",
+            "description": "MX 85 nennt zwei Fahrten pro Woche. MX 90 nennt zwei pro Jahr. Die Karte zeigt deshalb die Verbindung zwischen Nydda, Kiiw und Yaamal ohne festen Fahrplan.",
+            "url": "https://de.maddraxikon.com/index.php?title=Nydda",
+            "oldid": 125911,
+            "next": "estimate",
+            "nextLabel": "Zur Schätzung",
+            "labels": [
+                {
+                    "name": "Ob-Bucht",
+                    "x": 614,
+                    "y": 314,
+                    "kind": "water"
+                },
+                {
+                    "name": "nach Kiiw",
+                    "x": 159,
+                    "y": 668,
+                    "kind": "track",
+                    "target": "rail"
+                }
+            ],
+            "stamp": "OB-BUCHT   ·   2519"
+        },
+        "estimate": {
+            "group": "Prüfblätter",
+            "name": "Yaamal",
+            "view": "n12",
+            "title": "Wo liegt Yaamal?",
+            "category": "PRÜFBLATT",
+            "year": "2556",
+            "caption": "PRÜFBLATT   /   SCHÄTZUNG",
+            "description": "Der Ortsartikel enthält keine Koordinaten. Die Lage am Ostufer ist ein Vorschlag anhand von Gashandel und historischer Bahn. Andere Standorte bleiben möglich.",
+            "url": "https://de.maddraxikon.com/index.php?title=Yaamal",
+            "oldid": 125913,
+            "next": "route",
+            "nextLabel": "Zur Landroute",
+            "stamp": "YAAMAL   ·   2556"
+        },
+        "route": {
+            "group": "Prüfblätter",
+            "name": "Reiseroute",
+            "view": "z6",
+            "title": "Durch die Taiga",
+            "category": "PRÜFBLATT",
+            "year": "2519",
+            "caption": "PRÜFBLATT   /   MX 85",
+            "description": "Die Bahnquerung ist auf etwa 200 km unsicher. Der Weg nach Nydda verbindet den Schätzpunkt mit der belegten Stadtkoordinate. Gräber und Ruine haben keine festen Koordinaten.",
+            "url": "https://de.maddraxikon.com/index.php?title=Getrennte_Wege",
+            "oldid": 122771,
+            "next": "z4",
+            "nextLabel": "Zurück zur Karte",
+            "links": [
+                {
+                    "name": "Yaamal · geschätzt",
+                    "x": 649,
+                    "y": 253,
+                    "target": "n7",
+                    "labelX": 682,
+                    "labelY": 253,
+                    "width": 163,
+                    "kind": "town",
+                    "estimated": true
+                },
+                {
+                    "name": "Nydda",
+                    "x": 542,
+                    "y": 431,
+                    "target": "z7",
+                    "labelX": 568,
+                    "labelY": 431,
+                    "width": 64,
+                    "kind": "town"
+                },
+                {
+                    "name": "Bahnquerung · geschätzt",
+                    "x": 722,
+                    "y": 741,
+                    "target": "cross",
+                    "labelX": 475,
+                    "labelY": 741,
+                    "width": 212,
+                    "kind": "other",
+                    "estimated": true
+                }
+            ],
+            "actions": [],
+            "stamp": "JAMAL-NENZEN   ·   2519"
+        }
+    }
+}

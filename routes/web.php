@@ -451,7 +451,7 @@ Route::middleware(['auth', 'verified', 'redirect.if.anwaerter'])->group(function
             ->name('maddraxiversum.region-plan');
         Route::get('/maddraxiversum/plan/{atlas}/zeichnung/{drawing}', 'regionPlanDrawing')
             ->withoutMiddleware(LogPageVisit::class)
-            ->where('drawing', '[a-z-]+')
+            ->where('drawing', '[a-z0-9-]+')
             ->name('maddraxiversum.region-plan-drawing');
         Route::get('/maddraxiversum/karte/nordpolarmeer', 'polarOverview')
             ->name('maddraxiversum.polar');
@@ -543,6 +543,10 @@ Route::middleware(['auth', 'verified', 'redirect.if.anwaerter'])->group(function
             ->whereIn('layer', ['ittalya', 'welt'])
             ->where('section', '[a-z0-9-]+')
             ->name('maddraxiversum.magadan');
+        Route::get('/maddraxiversum/karte/{layer}/tjumen/{section}', 'tjumen')
+            ->whereIn('layer', ['ittalya', 'welt'])
+            ->where('section', '[a-z0-9-]+')
+            ->name('maddraxiversum.tjumen');
         Route::get('/maddraxiversum/karte/{layer}/nordwest-territorien/{section}', 'nordwestTerritorien')
             ->whereIn('layer', ['ittalya', 'welt'])
             ->where('section', '[a-z-]+')
