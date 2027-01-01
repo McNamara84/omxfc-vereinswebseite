@@ -18,6 +18,8 @@ Der [abgenommene Entwurf](https://www.figma.com/design/6Tau95fWdKDKxEzYjIWRUk/Ma
 
 Die [Reiserouten](maddraxiversum-reiserouten.md) verwenden den Bunker bei MX 36, 43 und 50 erst mit Floydaa und dem passenden Zyklus. Die Freischaltung von Waashton bleibt unabhängig. Der gemeinsame Schalter „Beschriftungen“ steuert auch die Namen in den Plänen.
 
+Bei Jacs und Titusville zeigt **Hintergrund und Quellen** die Texte zu den Zypressen und dem Dornenwall im Ortsblatt. **Auf der Karte vergrößern** führt zum jeweiligen Ort auf Z12. Historische Pläne und der Schnitt durch Tor’is bleiben über ihre Ortsmarker erreichbar.
+
 ## Zeitebenen und Annäherungen
 
 Der Kreis um Titusville hat einen Radius von 25 km. Der Bunker liegt rund 25,6 km vom Mittelpunkt entfernt. Der Dornenwall endet am Meer. Der Raumhafen von 2517 mit den acht Einzelzielen, das Challenger-Denkmal und die rund sechs Kilometer lange Tunnelverbindung sind historische Ansichten. Die Positionen auf dem Gelände und der gerade Verlauf zwischen den Tunnelenden sind Annäherungen.

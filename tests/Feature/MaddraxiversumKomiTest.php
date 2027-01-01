@@ -62,10 +62,10 @@ test('the six Komi series use georeferenced maps through Z12 with working marker
     foreach (['Karte', 'Syktywkar', 'Uchta', 'Petschora', 'Workuta', 'Manpupuner'] as $group) {
         expect(collect($sections)->where('group', $group)->pluck('zoom')->all())->toBe(range($group === 'Karte' ? 4 : 6, 12));
     }
-    /** @var array<int, array{name: string, cityPlan: string}> $komiPlaces */
+    /** @var array<int, array{name: string, mapTopic: string}> $komiPlaces */
     $komiPlaces = collect($this->mapPlaces())->where('planAtlas', 'komi')->all();
     foreach ($komiPlaces as $place) {
-        $target = $sections[$place['cityPlan']];
+        $target = $sections[$place['mapTopic']];
         expect($target)->toMatchArray(['zoom' => 12, 'title' => $place['name']])
             ->and($target['links'][0])->toMatchArray(['name' => $place['name'], 'x' => 576, 'y' => 406]);
     }

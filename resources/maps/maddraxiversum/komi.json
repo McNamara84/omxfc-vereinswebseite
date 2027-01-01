@@ -1,5 +1,6 @@
 {
     "name": "Komi",
+    "worldMap": true,
     "views": {
         "z4": {
             "mapImage": "z4",

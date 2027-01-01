@@ -1,7 +1,7 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from './test-support.js';
 import { readFileSync } from 'node:fs';
-import { expectDetailTiles, fixture, login, mapPlaces, preparePage, purchased, ready, visitFogMap } from './utils/feature-lifecycle.js';
+import { expectDetailTiles, fixture, login, mapPlaces, preparePage, purchased, ready, visitFogMap, visitMapAt } from './utils/feature-lifecycle.js';
 import { captureViewport } from './utils/ux-screenshots.js';
 
 const heavy = /\/(?:leaflet|chart-|charts-|karte-|maddraxiversum-|char-editor-|rpg-checks-|rpg-progression-|rpg-combats-)/;
@@ -235,28 +235,54 @@ countryTest('a member unlocks the map, Sveedi in the fog and Suizza in the catal
     await expect(dialog.locator('[data-country-confirm]')).toBeHidden();
 });
 
-test('Magadan opens its coast, Ko’yma and the historic fortress with one purchase', async ({ page }) => {
-    test.setTimeout(120_000);
-    await page.setViewportSize({ width: 1440, height: 900 });
-    await login(page, fixture('search-buyer').email);
-    await openWorldMap(page);
-    await ready(page, '[data-maddraxiversum-map]');
-    await page.getByRole('button', { name: 'Oblast Magadan · 20 Baxx' }).press('Enter');
+async function purchaseOnMap(page, key, title, lat, lng, zoom) {
+    await visitMapAt(page, lat, lng, zoom);
+    const map = page.locator('#map');
+    const settings = page.locator('#map-settings');
+    const controls = page.getByRole('button', { name: 'Kartensteuerung' });
+    if (await settings.isHidden()) await controls.click();
+    await expect(settings.getByRole('button', { name: /erkunden/i })).toHaveCount(0);
+    await controls.click();
+    const offer = map.getByRole('button', { name: title + ' für 20 Baxx freischalten' });
+    await offer.press('Enter');
     const purchase = page.locator('[data-country-dialog]');
     await expect(purchase).toContainText('50 Baxx. Danach bleiben 30 Baxx.');
     await purchase.getByRole('button', { name: 'Für 20 Baxx freischalten' }).click();
-    await purchased(page, 'magadan');
+    await purchased(page, key);
+    await expect(offer).toHaveCount(0);
+    await expect(page.locator('dialog[open], [data-kratersee], .journey-regions')).toHaveCount(0);
+    // Am ursprünglichen Mittelpunkt muss dieselbe Kachel auf derselben Zoomstufe liegen.
+    const x = Math.floor((lng + 180) * 2 ** zoom / 360);
+    const y = Math.floor((1 - Math.asinh(Math.tan(lat * Math.PI / 180)) / Math.PI) * 2 ** (zoom - 1));
+    await expect(map.locator(`img.leaflet-tile-loaded[src$="/karte/ittalya/${zoom}/${x}/${y}"]`))
+        .toBeInViewport({ timeout: 20_000 });
+}
+
+async function openMapPin(page, name) {
+    const pin = page.locator(`#map .place-pin[aria-label^="${name} ·"]`);
+    await expect(pin).toBeInViewport({ timeout: 15_000 });
+    await pin.press('Enter');
+    await expect(page.locator('#place-title')).toHaveText(name);
+}
+
+test('Magadan keeps the Ko’yma on the world map and offers the historic fortress at its marker', async ({ page }) => {
+    test.setTimeout(120_000);
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await login(page, fixture('search-buyer').email);
+    await purchaseOnMap(page, 'magadan', 'Oblast Magadan', 62.55, 152.8, 9);
+    await openMapPin(page, 'Fünffingerfelsen');
+    await page.locator('.place-notes summary').click();
+    const topics = page.locator('.place-notes select');
+    await expect(topics).toHaveValue('finger');
+    await topics.selectOption('dock');
+    await expect(page.locator('.place-notes')).toContainText('WANJA');
+    await expect(page.locator('dialog[open]')).toHaveCount(0);
+    await page.locator('[data-place-close]').click();
+    await openMapPin(page, 'Namenlose Stadt');
+    const trigger = page.getByRole('button', { name: 'Zum Festungsplan von 2521' });
+    await trigger.press('Enter');
     const plan = page.locator('[data-city-plan][data-atlas="magadan"]');
-    const sections = plan.locator('[data-plan-sections]');
-    await expect(plan.locator('[data-plan-stamp]')).toContainText('Z5', { timeout: 30_000 });
-    await sections.locator('[data-section="z12"]').press('Enter');
-    await expect(plan.locator('[data-plan-title]')).toHaveText('Magadan');
-    await plan.locator('[data-plan-next]').click();
-    await expect(plan.locator('[data-plan-title]')).toHaveText('Der Ko’yma');
-    await sections.locator('[data-section="finger"]').click();
-    await plan.locator('[data-plan-points] [data-section="dock"]').click();
-    await expect(plan.locator('[data-plan-title]')).toHaveText('Die WANJA');
-    await plan.locator('[data-plan-groups] [data-section="p1"]').click();
+    await expect(plan.locator('[data-section="z4"]')).toHaveCount(0);
     await plan.locator('.magadan-house [data-section="p9"]').press('Enter');
     await expect(plan.locator('[data-plan-year]')).toHaveText('2521');
     await expect(plan.locator('.city-plan-map > img')).toHaveJSProperty('naturalWidth', 1152, { timeout: 15_000 });
@@ -267,127 +293,83 @@ test('Magadan opens its coast, Ko’yma and the historic fortress with one purch
     expect(await plan.evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true);
     expect((await new AxeBuilder({ page }).include('[data-city-plan]').analyze()).violations).toEqual([]);
     await plan.locator('[data-plan-map]').click();
-    await expect(plan).toBeHidden();
-    await expect(page.getByRole('button', { name: 'Kartensteuerung' })).toBeFocused();
+    await expect(trigger).toBeFocused();
 });
 
-test('one Komi purchase opens the Ural and all six geographic views through Z12', async ({ page }) => {
+test('one Komi purchase keeps the viewport and zooms to Z12 without a second map', async ({ page }) => {
     test.setTimeout(120_000);
     await page.setViewportSize({ width: 1440, height: 900 });
     await login(page, fixture('search-buyer').email);
-    await openWorldMap(page);
-    await ready(page, '[data-maddraxiversum-map]');
-    await page.getByRole('button', { name: 'Republik Komi · 20 Baxx' }).press('Enter');
-    const purchase = page.locator('[data-country-dialog]');
-    await expect(purchase).toContainText('50 Baxx. Danach bleiben 30 Baxx.');
-    await expect(purchase).toContainText('sechs Zoomfolgen bis Z12');
-    await purchase.getByRole('button', { name: 'Für 20 Baxx freischalten' }).press('Enter');
-    await purchased(page, 'komi');
-    const plan = page.locator('[data-city-plan][data-atlas="komi"]');
-    const title = plan.locator('[data-plan-title]');
-    const tabs = plan.locator('[data-plan-sections]');
-    const map = plan.locator('.city-plan-map');
-    await expect(title).toHaveText('Republik Komi', { timeout: 30_000 });
-    await tabs.locator('[data-section="z6"]').click();
-    await expect(map.locator('.plan-old')).toHaveCount(4);
-    await expect(map.locator('.plan-park')).toHaveCount(2);
-    await plan.locator('[data-plan-filter="history"]').uncheck();
-    await expect(map.locator('.plan-old').first()).toBeHidden();
-    await expect(map.locator('.plan-park').first()).toBeVisible();
-    await plan.locator('[data-plan-filter="history"]').check();
-    for (const [prefix, name] of Object.entries({ z: 'Manaraga', s: 'Syktywkar', u: 'Uchta', p: 'Petschora', w: 'Workuta', f: 'Manpupuner' })) {
-        if (prefix !== 'z') await plan.locator(`[data-plan-groups] [data-section="${prefix}6"]`).click();
-        await tabs.locator(`[data-section="${prefix}12"]`).click();
-        await expect(title).toHaveText(name);
-        await expect(map.locator(`img[src$="/komi/${prefix}12"]`)).toHaveJSProperty('naturalWidth', 1152, { timeout: 15_000 });
-    }
-    await plan.locator('[data-plan-next]').click();
-    await expect(title).toHaveText('Der Tura-Pass');
-    await expect(plan.locator('footer a')).toHaveAttribute('href', 'https://de.maddraxikon.com/index.php?title=Ural');
+    await purchaseOnMap(page, 'komi', 'Republik Komi', 64, 54, 8);
+    await openMapPin(page, 'Uchta');
+    const card = page.locator('[data-place-card]');
+    await card.getByRole('button', { name: 'Auf der Karte vergrößern' }).press('Enter');
+    await expect(page.locator('#map .leaflet-control-zoom-in')).toHaveAttribute('aria-disabled', 'true');
+    await expect(page.locator('#map .place-z12 .place-pin[aria-label^="Uchta ·"]')).toBeInViewport();
+    await expect(page.locator('#place-title')).toBeFocused();
+    await card.locator('.place-notes summary').press('Enter');
+    const topics = card.locator('select');
+    await expect(topics).toHaveValue('u12');
+    await topics.selectOption('m1');
+    await expect(card.locator('.place-notes a')).toHaveAttribute('href', 'https://de.maddraxikon.com/index.php?title=Ural');
+    await expect(page.locator('[data-city-plan]')).toHaveCount(0);
+    await page.setViewportSize({ width: 390, height: 844 });
+    await expect(topics).toBeInViewport({ ratio: 0.95 });
+    expect(await card.evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true);
+    expect((await new AxeBuilder({ page }).include('[data-place-card]').analyze()).violations).toEqual([]);
     await page.keyboard.press('Escape');
-    await expect(plan).toBeHidden();
-    await expect(page.getByRole('button', { name: 'Oblast Tjumen · 20 Baxx' })).toBeVisible();
+    await expect(card).toBeHidden();
+    await expect(page.locator('#map .place-pin[aria-label^="Uchta ·"]')).toBeFocused();
+    const places = await mapPlaces(page);
+    expect(places.filter(p => p.planAtlas === 'komi')).toHaveLength(6);
+    expect(places.some(p => p.planAtlas === 'tjumen')).toBe(false);
 });
 
-test('one Tjumen purchase opens Jugra, Jamal-Nenzen and the plans of Nydda', async ({ page }) => {
+test('one Tjumen purchase keeps the map and opens the Nydda drawing only on request', async ({ page }) => {
     test.setTimeout(120_000);
-    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.setViewportSize({ width: 1440, height: 1000 });
     await login(page, fixture('search-buyer').email);
-    await openWorldMap(page);
-    await ready(page, '[data-maddraxiversum-map]');
-    await page.getByRole('button', { name: 'Oblast Tjumen · 20 Baxx' }).press('Enter');
-    const purchase = page.locator('[data-country-dialog]');
-    await expect(purchase).toContainText('50 Baxx. Danach bleiben 30 Baxx.');
-    await expect(purchase).toContainText('Jugra und Jamal-Nenzen');
-    await purchase.getByRole('button', { name: 'Für 20 Baxx freischalten' }).click();
-    await purchased(page, 'tjumen');
+    await purchaseOnMap(page, 'tjumen', 'Oblast Tjumen', 65, 72.25, 7);
+    await openMapPin(page, 'Nydda');
+    const trigger = page.getByRole('button', { name: 'Stadtplan von Nydda · Mai 2519' });
+    await trigger.press('Enter');
     const plan = page.locator('[data-city-plan][data-atlas="tjumen"]');
-    const groups = plan.locator('[data-plan-groups]');
-    const sections = plan.locator('[data-plan-sections]');
-    const points = plan.locator('[data-plan-points]');
     const title = plan.locator('[data-plan-title]');
-    await expect(title).toHaveText('Oblast Tjumen', { timeout: 30_000 });
-    await points.locator('.plan-name[data-section="j6"]').click();
-    await sections.locator('[data-section="j12"]').click();
-    await expect(title).toHaveText('Chanty-Mansijsk');
-    await groups.locator('[data-section="n6"]').click();
-    await sections.locator('[data-section="n12"]').click();
-    await expect(title).toHaveText('Yaamal');
-    const city = plan.locator('[data-plan-filter="city"]');
-    const estimate = points.locator('.plan-estimate');
-    await city.uncheck();
-    await expect(estimate).toBeHidden();
-    await city.check();
-    await expect(estimate).toBeVisible();
-    await groups.locator('[data-section="z4"]').click();
-    await sections.locator('[data-section="z12"]').click();
-    await plan.locator('[data-plan-next]').click();
+    await expect(plan.locator('[data-section="z12"]')).toHaveCount(0);
     await expect(title).toHaveText('Das Tor von Nydda');
     await expect(plan.locator('[data-plan-year]')).toHaveText('2519');
     await expect(plan.locator('.city-plan-map > img')).toHaveJSProperty('naturalWidth', 1152, { timeout: 15_000 });
-    await points.locator('[data-section="citadel"]').click();
+    await plan.locator('[data-plan-points] [data-section="citadel"]').click();
     await plan.locator('[data-plan-next]').click();
-    await points.locator('[data-section="cell"]').click();
+    await plan.locator('[data-plan-points] [data-section="cell"]').click();
     await expect(title).toHaveText('Der Kerker');
     await page.setViewportSize({ width: 390, height: 844 });
-    await sections.locator('[data-section="ruin"]').press('Enter');
+    await plan.locator('[data-plan-sections] [data-section="ruin"]').press('Enter');
     await plan.locator('[data-plan-next]').click();
     await expect(title).toHaveText('Das Labyrinth');
     expect(await plan.evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true);
     expect((await new AxeBuilder({ page }).include('[data-city-plan]').analyze()).violations).toEqual([]);
     await plan.locator('[data-plan-map]').click();
-    await expect(plan).toBeHidden();
-    await expect(page.getByRole('button', { name: 'Kartensteuerung' })).toBeFocused();
+    await expect(trigger).toBeFocused();
 });
 
-test('the free Kratersee leads to one paid shore and its Z12 sites', async ({ page }) => {
+test('the free Kratersee and a paid shore have notes on the same world map', async ({ page }) => {
     test.setTimeout(120_000);
     await page.setViewportSize({ width: 1440, height: 900 });
     await login(page, fixture('search-buyer').email);
-    await openWorldMap(page);
-    await ready(page, '[data-maddraxiversum-map]');
-    const guide = page.locator('[data-kratersee]');
-    const start = page.getByRole('button', { name: 'Kratersee erkunden' });
-    await start.press('Enter');
-    await expect(page.locator('[data-guide-card]')).toContainText('Grundzugang · Kostenlos');
-    await guide.getByRole('button', { name: 'Standort des Wandlers' }).click();
-    await expect(page.locator('#place-title')).toHaveText('Standort des Wandlers');
-    await expect(guide).not.toContainText('Kristallfestung');
-    await guide.getByRole('button', { name: 'Jakutien · 20 Baxx' }).click();
-    const dialog = page.locator('[data-country-dialog]');
-    await expect(dialog).toContainText('50 Baxx. Danach bleiben 30 Baxx.');
-    await dialog.getByRole('button', { name: 'Für 20 Baxx freischalten' }).click();
-    await purchased(page, 'jakutien');
-    await expect(page.locator('[data-guide-card]')).toContainText('Z5 · Jakutien');
-    await expect(guide.getByRole('button', { name: 'Mongolei · 20 Baxx' })).toBeVisible();
-    await guide.getByRole('button', { name: 'Kristallfestung' }).click();
-    await expect(page.locator('#place-title')).toHaveText('Kristallfestung');
-    await expect(page.locator('#map .leaflet-control-zoom-in')).toHaveAttribute('aria-disabled', 'true');
-    await page.setViewportSize({ width: 390, height: 844 });
-    await expect(page.locator('#map-settings')).toBeHidden();
-    await guide.getByRole('button', { name: 'Zur Weltkarte' }).click();
-    await expect(guide).toBeHidden();
-    await expect(page.getByRole('button', { name: 'Kartensteuerung' })).toBeFocused();
+    await visitMapAt(page, 57.5, 120, 7);
+    await openMapPin(page, 'Standort des Wandlers');
+    await page.locator('.place-notes summary').click();
+    await expect(page.locator('.place-notes')).toContainText('Grundzugang');
+    expect((await mapPlaces(page)).some(p => p.name === 'Kristallfestung')).toBe(false);
+    await purchaseOnMap(page, 'jakutien', 'Jakutien', 66, 133, 7);
+    await visitMapAt(page, 62.028, 129.4173, 9);
+    await openMapPin(page, 'Kristallfestung');
+    await page.getByRole('button', { name: 'Auf der Karte vergrößern' }).click();
+    await expect(page.locator('#map .place-z12 .place-pin[aria-label^="Kristallfestung ·"]')).toBeInViewport();
+    await page.locator('.place-notes summary').click();
+    await expect(page.locator('.place-notes optgroup')).toHaveAttribute('label', 'Jakutien');
+    await expect(page.locator('dialog[open]')).toHaveCount(0);
 });
 
 countryTest('admin world view hides offers and a price change requires a fresh confirmation', async ({ page }) => {

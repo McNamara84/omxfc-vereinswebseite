@@ -113,8 +113,8 @@ function planNote({ heading, text, x, y, width }) {
     return note;
 }
 
-export function mountCityPlan(dialog, labelsToggle, fogToggle, signal) {
-    const { sections, sites, name = 'Waashton' } = JSON.parse(dialog.dataset.cityPlan);
+export function mountCityPlan(dialog, catalog, labelsToggle, fogToggle, signal) {
+    const { sections, sites, name = 'Waashton' } = catalog;
     const find = selector => dialog.querySelector(selector);
     const groups = find('[data-plan-groups]');
     const views = find('[data-plan-sections]');
@@ -179,7 +179,8 @@ export function mountCityPlan(dialog, labelsToggle, fogToggle, signal) {
         source.href = item.url;
         source.textContent = item.sourceLabel ?? defaultSource;
         const target = point ?? section;
-        next.textContent = target.nextLabel ?? (target.nextSite
+        next.hidden = !sections[target.next];
+        next.textContent = next.hidden ? '' : target.nextLabel ?? (target.nextSite
             ? 'Weiter · ' + sites[target.nextSite].name
             : 'Zum Ausschnitt · ' + sections[target.next].name);
         back.textContent = point ? 'Ortsblatt schließen' : 'Zur Karte';
@@ -287,6 +288,7 @@ export function mountCityPlan(dialog, labelsToggle, fogToggle, signal) {
                 points.append(landmark({ ...link, marker: true }, link, lines));
             }
             for (const action of section.actions ?? []) {
+                if (!sections[action.target]) continue;
                 points.append(geographicName({ ...action, kind: 'action' }));
             }
             for (const link of scroll.querySelectorAll('button[data-section]')) {

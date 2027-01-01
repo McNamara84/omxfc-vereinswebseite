@@ -91,9 +91,8 @@ it('keeps one focusable offer across the date line and falls back to the visible
     expect(offer()).toBeNull();
 });
 
-it('resumes the Kratersee guide only after confirming the individual purchase', async () => {
+it('keeps the Kratersee viewport after confirming the individual purchase', async () => {
     view(55, 117, 4);
-    root.parentElement.setAttribute('data-kratersee-active', '');
     refresh = undefined;
     const reload = vi.fn();
     mount([{ country: 'jakutien', point: [66, 133], title: 'Jakutien', cost: 20 }]);
@@ -105,14 +104,13 @@ it('resumes the Kratersee guide only after confirming the individual purchase', 
         confirm().click();
         await Promise.resolve();
         expect(reload).toHaveBeenCalledOnce();
-        expect(purchaseViewport()).toEqual({ lat: 55, lng: 117, zoom: 4, kratersee: 'jakutien' });
+        expect(purchaseViewport()).toEqual({ lat: 55, lng: 117, zoom: 4 });
     } finally {
         vi.unstubAllGlobals();
     }
 });
 
-it('saves the Magadan atlas only after the actual offer price is confirmed', async () => {
-    root.insertAdjacentHTML('afterend', '<button data-open-region="magadan">Magadan</button>');
+it('keeps the current position when buying Magadan at the actual price', async () => {
     view(62.55, 154, 5);
     refresh = undefined;
     const reload = vi.fn();
@@ -126,7 +124,7 @@ it('saves the Magadan atlas only after the actual offer price is confirmed', asy
         await Promise.resolve();
         expect(http.post).toHaveBeenCalledExactlyOnceWith('/laender/magadan/freischalten', { cost: 15 }, expect.anything());
         expect(reload).toHaveBeenCalledOnce();
-        expect(purchaseViewport()).toEqual({ lat: 62.55, lng: 154, zoom: 5, regionPlan: 'magadan' });
+        expect(purchaseViewport()).toEqual({ lat: 62.55, lng: 154, zoom: 5 });
         expect(purchaseViewport()).toBeNull();
     } finally {
         vi.unstubAllGlobals();

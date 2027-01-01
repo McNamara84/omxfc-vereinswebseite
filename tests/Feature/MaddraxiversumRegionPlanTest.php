@@ -69,6 +69,7 @@ test('the map page contains no region plan', function (): void {
     $this->actingAs($admin);
     $page = $this->get('/maddraxiversum')->assertOk()
         ->assertDontSee('data-city-plan', false)->assertDontSee(';base64,', false)
+        ->assertDontSee(['data-open-region', 'data-open-guide', 'journey-regions', 'Regionen erkunden'], false)
         ->assertSee('data-region-plans="'.e(json_encode(REGION_PLANS)).'"', false)
         ->assertSee('data-region-plan-url="'.url('/maddraxiversum/plan/__atlas__').'"', false);
     expect($page->viewData('regionPlans'))->toBe(REGION_PLANS);
@@ -76,6 +77,26 @@ test('the map page contains no region plan', function (): void {
     $review = app(MapFeedbackLink::class)->url(['lat' => 36.1, 'lng' => -112.1, 'zoom' => 9, 'fog' => true], ['arizona']);
     $this->get($review)->assertOk()->assertSee('data-region-plans="'.e('["arizona"]').'"', false)
         ->assertSee(url('/maddraxiversum/plan/__atlas__').e('?'.parse_url($review, PHP_URL_QUERY)), false);
+});
+
+test('all world map topics refer to geography and only special drawings open separately', function (): void {
+    $regions = ['tjumen', 'magadan', 'komi'];
+    $this->actingAs($this->unlockedMapMember($regions));
+    $places = collect($this->mapPlaces())->whereIn('planAtlas', $regions);
+    expect($places)->toHaveCount(23)
+        ->and($places->whereNotNull('cityPlan')->pluck('name')->all())
+        ->toEqualCanonicalizing(['Myschkin-Ruine', 'Namenlose Stadt', 'Nydda']);
+    foreach ($regions as $region) {
+        $catalog = $this->regionPlan($region);
+        expect($catalog['worldMap'])->toBeTrue();
+        foreach ($places->where('planAtlas', $region) as $place) {
+            $topic = $catalog['sections'][$place['mapTopic']];
+            expect($topic)->toHaveKeys(['title', 'description', 'url', 'origin'])->not->toHaveKey('diagramImage');
+            if (isset($place['cityPlan'])) {
+                expect($catalog['sections'][$place['cityPlan']])->toHaveKey('diagramImage');
+            }
+        }
+    }
 });
 
 test('cycle locks apply to the plan route', function (string $atlas, int $cycle): void {

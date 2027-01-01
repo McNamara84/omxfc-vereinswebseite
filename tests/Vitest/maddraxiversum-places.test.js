@@ -78,7 +78,7 @@ beforeEach(() => {
                 <div data-place-years>
                     ${[2516, 2549, 2556].map(year => `<button data-place-year="${year}"></button>`).join('')}
                 </div>
-                <a></a><button data-place-close></button><button data-place-zoom></button><p role="alert" data-place-plan-error></p>
+                <a></a><button data-place-close></button><button data-place-focus></button><button data-place-zoom></button><p role="alert" data-place-plan-error></p>
             </aside>
         </div>
         <dialog data-place-plan="Oorvisto">
@@ -894,7 +894,7 @@ function cityPlanHtml(name = 'Waashton', admin = true) {
     dialog.dataset.atlas = atlas;
     const catalogue = { maryland, waashton, floydaa, virginia, tennessee, 'north-carolina': northCarolina, 'south-carolina': southCarolina, georgia, texx, arkansas, 'new-mexico': newMexico, oklahoma, arizona, nevada, calfoonien, oregon, washington, 'britisch-kolumbien': britischKolumbien, yukon, alaska, tschukotka, 'nordwest-territorien': nordwestTerritorien, magadan, tjumen, komi }[atlas];
     if (['magadan', 'tjumen', 'komi'].includes(atlas)) dialog.querySelector('[data-plan-landmarks]').remove();
-    else dialog.querySelectorAll('[data-plan-filters], [data-plan-stamp], .magadan-house, [data-plan-art="fort"]').forEach(node => node.remove());
+    else dialog.querySelectorAll('[data-plan-stamp], .magadan-house').forEach(node => node.remove());
     if (atlas === 'arkansas') dialog.querySelector('[data-plan-lines]').insertAdjacentHTML('beforebegin', arkansasPlans);
     if (atlas === 'texx') dialog.querySelector('[data-plan-lines]').insertAdjacentHTML('beforebegin', texxPlans);
     if (atlas === 'georgia') dialog.querySelector('[data-plan-lines]').insertAdjacentHTML('beforebegin', georgiaPlans);
@@ -980,107 +980,128 @@ function deferred() {
     return result;
 }
 
-function regionEntry() {
-    root.insertAdjacentHTML('afterend', `
-        <p data-places-status></p>
-        <button aria-controls="map-settings">Kartensteuerung</button>
-        <div id="map-settings"><button data-open-region="magadan" data-start="z5">Magadan erkunden</button></div>`);
-    return find('[data-open-region]');
+async function expandNotes() {
+    const notes = find('.place-notes');
+    notes.open = true;
+    await settle();
+    return notes;
 }
 
-it('updates the locked Magadan offer without loading the plan and hides withdrawn offers', () => {
-    const entry = regionEntry();
-    const offer = { country: 'magadan', title: 'Oblast Magadan', cost: 20 };
-    const request = vi.fn();
-    root.addEventListener('countryrequest', event => request(event.detail));
-    root.dataset.countryOffers = JSON.stringify([offer]);
-    mount();
-    expect(entry.textContent).toBe('Oblast Magadan · 20 Baxx');
-    entry.click();
-    expect(request).toHaveBeenCalledExactlyOnceWith('magadan');
-    expect(planRequests()).toEqual([]);
-    root.dataset.countryOffers = JSON.stringify([{ ...offer, cost: 15 }]);
-    root.dispatchEvent(new Event('countryofferschange'));
-    expect(entry.textContent).toBe('Oblast Magadan · 15 Baxx');
-    root.dataset.countryOffers = '[]';
-    root.dispatchEvent(new Event('countryofferschange'));
-    expect(entry.hidden).toBe(true);
+it.each(places.filter(place => place.mapTopic))('shows $name on the map through Z12 with its own sources', async place => {
+    servePlans({ [place.planAtlas]: async () => ({ data: cityPlanHtml(place.name, false).html }) });
+    const layer = mount();
+    layer.show(place.name);
+    const notes = await expandNotes();
+    expect(notes.querySelector('select').value).toBe(place.mapTopic);
+    expect(notes.querySelector('a').href).toMatch(/^https:\/\//);
+    expect(find('dialog[open]')).toBeNull();
+    const zoom = find('[data-place-focus]');
+    if (place.minZoom < 12) {
+        expect(zoom.hidden).toBe(false);
+        zoom.click();
+    }
+    expect(map.getZoom()).toBe(12);
+    expect(zoom.hidden).toBe(true);
+    expect(pin(place.name).getAttribute('aria-expanded')).toBe('true');
+    expect(find('dialog[open]')).toBeNull();
+    expect(find('[data-place-zoom]').hidden).toBe(!place.cityPlan);
 });
 
-it('only opens the last requested oblast when Magadan loads after Tjumen', async () => {
-    const first = regionEntry();
-    first.insertAdjacentHTML('afterend', '<button data-open-region="tjumen" data-start="z4">Tjumen erkunden</button>');
+it('keeps the supplementary local history in the former Virginia map excerpts', async () => {
+    servePlans({ virginia: async () => ({ data: cityPlanHtml('Langley', false).html }) });
+    mount().show('Langley');
+    const notes = await expandNotes();
+    expect(notes.textContent).toContain('Der ehemalige Sitz der CIA');
+    expect(notes.textContent).toContain('Die Bahn verlief unterirdisch.');
+    filter('history');
+    expect(find('.place-notes')).toBeNull();
+});
+
+it('keeps the Ural sources on the world map while zooming into Manaraga', async () => {
+    servePlans({ komi: async () => ({ data: cityPlanHtml('Manaraga', false).html }) });
+    const layer = mount();
+    layer.show('Manaraga');
+    expect(planRequests()).toEqual([]);
+    expect(find('[data-place-zoom]').hidden).toBe(true);
+    const center = map.getCenter();
+    const notes = await expandNotes();
+    const select = notes.querySelector('select');
+    const source = () => notes.querySelector('a');
+    expect(source().textContent).toBe('Geografie · Manaraga');
+    expect(source().href).toBe('https://en.wikipedia.org/wiki/Manaraga');
+    select.value = 'm1';
+    select.dispatchEvent(new Event('change'));
+    expect(source().textContent).toBe('Im Maddraxikon lesen');
+    expect(source().href).toBe('https://de.maddraxikon.com/index.php?title=Ural');
+    expect(map.getCenter()).toEqual(center);
+    expect(map.getZoom()).toBe(8);
+    find('[data-place-focus]').click();
+    expect(map.getZoom()).toBe(12);
+    expect(notes.open).toBe(true);
+    expect(document.activeElement).toBe(find('#place-title'));
+    expect(find('[data-city-plan]')).toBeNull();
+    layer.show('Manpupuner');
+    expect((await expandNotes()).querySelector('a').textContent).toBe('Geografie · Manpupuner');
+    expect(planRequests()).toHaveLength(1);
+    controller.abort();
+    expect(find('.place-notes')).toBeNull();
+});
+
+it('does not replace a new place with a late answer from the previous region', async () => {
     const slow = deferred();
     servePlans({
         magadan: () => slow.promise,
-        tjumen: () => Promise.resolve({ data: cityPlanHtml('Nydda', false).html }),
+        tjumen: async () => ({ data: cityPlanHtml('Tjumen', false).html }),
     });
     const layer = mount();
-    const previous = layer.openRegion('magadan');
-    await layer.openRegion('tjumen');
-    slow.resolve({ data: cityPlanHtml('Magadan', false).html });
-    await previous;
-    expect(first.disabled).toBe(false);
-    expect(find('[data-atlas="magadan"]').open).toBe(false);
-    const dialog = find('[data-atlas="tjumen"]');
-    expect(dialog.open).toBe(true);
-    expect(dialog.dataset.view).toBe('z4');
-    dialog.querySelector('.plan-name[data-section="n6"]').click();
-    expect(dialog.querySelector('[data-plan-title]').textContent).toBe('Jamal-Nenzen');
-    dialog.querySelector('[data-plan-sections] [data-section="n12"]').click();
-    dialog.querySelector('.plan-name-action[data-section="estimate"]').click();
-    expect(dialog.querySelector('[data-plan-title]').textContent).toBe('Wo liegt Yaamal?');
+    layer.show('Fünffingerfelsen');
+    const previous = await expandNotes();
+    expect(previous.getAttribute('aria-busy')).toBe('true');
+    layer.show('Tjumen');
+    const current = await expandNotes();
+    slow.resolve({ data: cityPlanHtml('Fünffingerfelsen', false).html });
+    await settle();
+    expect(previous.isConnected).toBe(false);
+    expect(current.querySelector('select').value).toBe('s12');
+    expect(find('dialog[open]')).toBeNull();
 });
 
-it('retries the purchased atlas and transfers map filters and focus on close', async () => {
-    const entry = regionEntry();
-    const { html } = cityPlanHtml('Magadan', false);
-    const serve = vi.fn().mockRejectedValueOnce(new Error('offline')).mockResolvedValue({
-        data: html.replace('<details data-plan-filters', '<input type="checkbox" data-plan-filter="cities"><details data-plan-filters'),
-    });
+it('retries failed reading material without taking the map away', async () => {
+    const serve = vi.fn().mockRejectedValueOnce(new Error('HTTP 503'))
+        .mockResolvedValue({ data: cityPlanHtml('Magadan', false).html });
     servePlans({ magadan: serve });
     const layer = mount();
-    expect(entry.textContent).toBe('Magadan erkunden');
-    await layer.openRegion('tschukotka');
-    expect(serve).not.toHaveBeenCalled();
-    await layer.openRegion('magadan');
-    expect(find('[data-places-status]').textContent).toContain('erneut versuchen');
-    expect(entry.disabled).toBe(false);
-    entry.click();
-    await settle();
-    const dialog = find('[data-city-plan]');
-    expect(dialog.open).toBe(true);
-    expect(dialog.querySelector('[data-plan-stamp]').textContent).toContain('Z5');
-    expect(find('[data-places-status]').textContent).toBe('');
-    const local = find('[data-plan-filter="cities"]');
-    expect(local.checked).toBe(true);
-    local.click();
-    expect(cities.checked).toBe(true);
-    find('#map-settings').hidden = true;
-    dialog.close();
-    dialog.dispatchEvent(new Event('close'));
-    expect(cities.checked).toBe(false);
-    expect(document.activeElement).toBe(find('[aria-controls="map-settings"]'));
-    cities.click();
-    expect(local.checked).toBe(true);
+    layer.show('Magadan');
+    const notes = await expandNotes();
+    expect(notes.textContent).toContain('Laden fehlgeschlagen');
+    notes.open = false;
+    await expandNotes();
+    expect(notes.querySelector('select').value).toBe('z12');
+    expect(serve).toHaveBeenCalledTimes(2);
+    expect(find('dialog[open]')).toBeNull();
 });
 
-it('links the Ko’yma mooring, the passage and the floors in the Magadan fortress', async () => {
-    const dialog = await openCityPlan('Fünffingerfelsen', false);
+it('keeps the fortress and its floors separate from geographic navigation', async () => {
+    const dialog = await openCityPlan('Namenlose Stadt', false);
     const plan = selector => dialog.querySelector(selector);
-    plan('[data-plan-points] [data-section="dock"]').click();
-    expect(plan('[data-plan-title]').textContent).toBe('Die WANJA');
-    expect(plan('[data-plan-year]').textContent).toBe('2521');
-    expect(plan('.magadan-house').hidden).toBe(true);
-    plan('[data-plan-groups] [data-section="p1"]').click();
+    expect(plan('[data-section="z4"]')).toBeNull();
     expect(plan('.magadan-house').hidden).toBe(false);
     plan('.magadan-house [data-section="p9"]').click();
     expect(plan('[data-plan-title]').textContent).toBe('Im dritten Stock');
     plan('[data-plan-next]').click();
     expect(plan('.magadan-house [data-section="p10"]').getAttribute('aria-pressed')).toBe('true');
-    plan('[data-plan-next]').click();
-    expect(plan('.magadan-house').hidden).toBe(true);
-    expect(plan('[data-plan-sections] [aria-current]').dataset.section).toBe('voyage');
+    expect(plan('[data-plan-next]').hidden).toBe(true);
+});
+
+it('leaves only drawings and their valid links inside the Nydda plan', async () => {
+    const dialog = await openCityPlan('Nydda', false);
+    expect(dialog.querySelector('[data-section="z12"]')).toBeNull();
+    expect(dialog.querySelector('[data-section="north"]')).toBeNull();
+    dialog.querySelector('[data-plan-points] [data-section="citadel"]').click();
+    dialog.querySelector('[data-plan-next]').click();
+    dialog.querySelector('[data-plan-points] [data-section="cell"]').click();
+    expect(dialog.querySelector('[data-plan-title]').textContent).toBe('Der Kerker');
+    expect(dialog.querySelector('[data-plan-next]').hidden).toBe(true);
 });
 
 describe('region plans on demand', () => {
@@ -1842,7 +1863,10 @@ it('navigates the projected Waashton sites and mirrors the map controls in both 
 it.each(places.filter(place => place.cityPlan))('opens the local section for $name without admin controls', async place => {
     const dialog = await openCityPlan(place.name, false);
     const url = '/karte/ittalya/' + (place.planAtlas ?? 'waashton') + '/' + place.cityPlan + '?review=token';
-    const { profile } = JSON.parse(dialog.dataset.cityPlan).sections[place.cityPlan];
+    const section = JSON.parse(dialog.dataset.cityPlan).sections[place.cityPlan];
+    // Ein eigener Plan braucht eine Zeichnung, eine Vergrößerung oder zusätzliche Ortsmarken.
+    const { profile, diagramImage, schema, scale, points } = section;
+    expect(profile || diagramImage || schema || scale > 1 || points?.length).toBeTruthy();
     expect(dialog.querySelector('.city-plan-map img').getAttribute('src')).toBe(profile ? null : url);
     expect(dialog.querySelector('.city-plan-map').hidden).toBe(!!profile);
     expect(find('[data-site][aria-pressed="true"]')?.dataset.site).toBe(place.cityPlanSite);
@@ -1850,20 +1874,6 @@ it.each(places.filter(place => place.cityPlan))('opens the local section for $na
     map.fire('journeyopen');
     expect(dialog.open).toBe(false);
     expect(card.hidden).toBe(true);
-});
-
-it('distinguishes geographic and Maddraxikon sources when navigating Komi', async () => {
-    const dialog = await openCityPlan('Manaraga', false);
-    const source = dialog.querySelector('footer a');
-    expect(source.textContent).toBe('Geografie · Manaraga');
-    expect(source.href).toBe('https://en.wikipedia.org/wiki/Manaraga');
-    dialog.querySelector('[data-plan-groups] [data-section="m1"]').click();
-    expect(source.textContent).toBe('Im Maddraxikon lesen');
-    expect(source.href).toBe('https://de.maddraxikon.com/index.php?title=Ural');
-    dialog.querySelector('[data-plan-points] [data-section="f6"]').click();
-    dialog.querySelector('[data-plan-sections] [data-section="f12"]').click();
-    expect(source.textContent).toBe('Geografie · Manpupuner');
-    expect(dialog.querySelector('[data-plan-title]').textContent).toBe('Manpupuner');
 });
 
 it('explores the Roanoke cliff and both XL-339 plans and resets the numbered details', async () => {

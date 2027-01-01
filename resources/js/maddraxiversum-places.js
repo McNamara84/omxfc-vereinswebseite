@@ -2,6 +2,7 @@ import L from 'leaflet';
 import { mapLongitude } from './maddraxiversum-coordinates';
 import { depthProfile } from './maddraxiversum-depth';
 import { mountRegionPlans } from './maddraxiversum-region-plans';
+import { placeNotes, shoreNotes } from './maddraxiversum-place-notes';
 import orbargol from '../images/maddraxiversum/places/orbargol.svg';
 import rymaris from '../images/maddraxiversum/places/rymaris.svg';
 import mombassa from '../images/maddraxiversum/places/mombassa.svg';
@@ -72,6 +73,8 @@ export function mountMapPlaces(root, catalog, map, cityToggle, signal, fog = tru
     const hydritPlaces = places.filter(place => hydritTypes.has(place.type));
     const card = find('[data-place-card]');
     const zoomButton = find('[data-place-zoom]');
+    const shores = shoreNotes(root);
+    const focusButton = find('[data-place-focus]');
     const detailButton = document.createElement('button');
     detailButton.type = 'button';
     detailButton.className = 'journey-link';
@@ -81,7 +84,6 @@ export function mountMapPlaces(root, catalog, map, cityToggle, signal, fog = tru
     signal.addEventListener('abort', () => detailButton.remove(), { once: true });
     const planError = find('[data-place-plan-error]');
     const regionPlans = mountRegionPlans(root, labelsToggle, find('[data-maddraxiversum-fog]'), signal);
-    const regions = new Map();
     const atlasOf = place => place.planAtlas ?? 'waashton';
     const hasCityPlan = place => Boolean(place.cityPlan) && regionPlans.has(atlasOf(place));
     const cityPlanDialog = () => selected && regionPlans.dialog(atlasOf(selected));
@@ -144,6 +146,7 @@ export function mountMapPlaces(root, catalog, map, cityToggle, signal, fog = tru
     }
 
     function updateZoomButton() {
+        focusButton.hidden = map.getZoom() >= 12 || !(selected.mapTopic || shores.has(selected.name) || hasCityPlan(selected));
         const target = selected.detailTarget;
         detailButton.hidden = !target || !atlas?.canJump(target);
         detailButton.textContent = {
@@ -172,7 +175,7 @@ export function mountMapPlaces(root, catalog, map, cityToggle, signal, fog = tru
         }
         zoomButton.removeAttribute('aria-haspopup');
         const targets = nearby();
-        zoomButton.hidden = (!targets.length && !selected.diagram) || map.getZoom() >= 12;
+        zoomButton.hidden = !focusButton.hidden || (!targets.length && !selected.diagram) || map.getZoom() >= 12;
         if (selected.diagram) {
             zoomButton.textContent = 'Zur Detailansicht · Z12';
             return;
@@ -201,62 +204,6 @@ export function mountMapPlaces(root, catalog, map, cityToggle, signal, fog = tru
         if (failed) planError.textContent = 'Der Plan konnte nicht geladen werden.';
         else regionPlans.open(atlasOf(place), place, fog);
     }
-
-    // Direkter Einstieg in einen Ortsatlas, auch ohne Ortssuche und Reisezyklus.
-    for (const button of root.parentElement.querySelectorAll('[data-open-region]')) {
-        const key = button.dataset.openRegion;
-        const personal = catalog.some(place => place.planAtlas === key && place.visibleWithFog);
-        regions.set(key, { button, title: button.textContent, personal });
-        button.addEventListener('click', () => {
-            if (regionAvailable(key)) openRegion(key);
-            else root.dispatchEvent(new CustomEvent('countryrequest', { detail: key }));
-        }, { signal });
-        signal.addEventListener('abort', () => { button.hidden = true; }, { once: true });
-    }
-
-    function regionAvailable(key) {
-        return regionPlans.has(key) && (!fog || regions.get(key).personal);
-    }
-
-    function updateRegions() {
-        const offers = JSON.parse(root.dataset.countryOffers ?? '[]');
-        for (const [key, { button, title }] of regions) {
-            const offer = offers.find(item => item.country === key);
-            const unlocked = regionAvailable(key);
-            button.hidden = !unlocked && !(fog && offer);
-            if (!button.hidden) button.textContent = unlocked
-                ? title : offer.title + ' · ' + (offer.notice || offer.cost + ' Baxx');
-        }
-    }
-
-    let regionRequest;
-    async function openRegion(key) {
-        if (!regions.has(key) || !regionAvailable(key) || regionRequest === key) return;
-        const { button } = regions.get(key);
-        close();
-        regionRequest = key;
-        button.disabled = true;
-        const status = find('[data-places-status]');
-        status.textContent = '';
-        try {
-            await regionPlans.load(key);
-            if (!signal.aborted && regionRequest === key && regionAvailable(key) && !selected) {
-                regionPlans.dialog(key).addEventListener('close', () => {
-                    const trigger = button.closest('[hidden]') ? find('[aria-controls="map-settings"]') : button;
-                    trigger.focus({ preventScroll: true });
-                }, { once: true, signal });
-                regionPlans.open(key, { cityPlan: button.dataset.start }, fog);
-            }
-        } catch {
-            if (!signal.aborted && regionRequest === key) status.textContent = 'Der Plan konnte nicht geladen werden. Bitte erneut versuchen.';
-        } finally {
-            if (regionRequest === key) regionRequest = undefined;
-            button.disabled = false;
-        }
-    }
-
-    updateRegions();
-    root.addEventListener('countryofferschange', updateRegions, { signal });
 
     function openPlan(dialog) {
         // Der Plan vergrößert die obersten 172 Pixel derselben geschützten Z12-Kachel.
@@ -324,6 +271,7 @@ export function mountMapPlaces(root, catalog, map, cityToggle, signal, fog = tru
         if (plan?.open) plan.close();
         const button = markers.get(selected)?.button;
         selected = undefined;
+        card.querySelector('.place-notes')?.remove();
         card.hidden = true;
         panel.scrollTop = 0;
         updateViewport();
@@ -342,25 +290,44 @@ export function mountMapPlaces(root, catalog, map, cityToggle, signal, fog = tru
         map.closePopup();
         map.fire('placeopen');
         selected = place;
-        const { button, marker } = markers.get(place);
+        const { button } = markers.get(place);
         button.setAttribute('aria-expanded', 'true');
         showYear('2556');
         updateZoomButton();
         updateProfile();
+        const shore = shores.get(place.name);
+        if (shore || (place.mapTopic && regionPlans.has(place.planAtlas))) {
+            const notes = placeNotes(place, shore, regionPlans, revealNotes);
+            zoomButton.parentElement.append(notes);
+        }
         // Ein Fehler beim Vorladen fällt erst auf, wenn jemand den Plan sehen will.
         if (hasCityPlan(place)) regionPlans.load(atlasOf(place)).catch(() => {});
         card.hidden = false;
         panel.scrollTop = card.offsetTop + card.offsetHeight > panel.clientHeight ? card.offsetTop : 0;
         find('#place-title').focus({ preventScroll: true });
-        const compact = mobile.matches;
-        // In der Kratersee-Führung liegt die Seitenleiste außerhalb der Karte.
-        if (!root.parentElement.hasAttribute('data-kratersee-active')) {
-            map.panInside(marker.getLatLng(), {
-                paddingTopLeft: [40, compact ? panel.offsetHeight + 40 : 40],
-                paddingBottomRight: [compact ? 44 : panel.offsetWidth + 44, 64], animate: false,
-            });
-        }
+        keepMarkerVisible();
         map.fire('placepanelchange', { place: place.name });
+    }
+
+    function keepMarkerVisible() {
+        const compact = mobile.matches;
+        map.panInside(markerPosition(selected, map.getZoom()), {
+            paddingTopLeft: [40, compact ? panel.offsetHeight + 40 : 40],
+            paddingBottomRight: [compact ? 44 : panel.offsetWidth + 44, 64], animate: false,
+        });
+    }
+
+    // Nur die Seitenleiste scrollen. Auf schmalen Bildschirmen bleibt der
+    // Ortsname oben stehen, während darunter der neu geladene Text erscheint.
+    function revealNotes() {
+        const notes = card.querySelector('.place-notes[open]');
+        if (notes) {
+            const rect = notes.getBoundingClientRect();
+            const bottom = panel.getBoundingClientRect().bottom;
+            const top = card.querySelector('header')?.getBoundingClientRect().bottom ?? rect.top;
+            panel.scrollTop += Math.max(0, Math.min(rect.bottom - bottom, rect.top - top));
+        }
+        map.fire('placepanelchange', { place: selected?.name });
     }
 
     function render() {
@@ -469,6 +436,11 @@ export function mountMapPlaces(root, catalog, map, cityToggle, signal, fog = tru
     root.parentElement.addEventListener('keydown', event => {
         if (event.key === 'Escape' && selected && !cityPlanDialog()?.open && !plans.get(selected.name)?.open) close(true);
     }, { signal });
+    focusButton.addEventListener('click', () => {
+        find('#place-title').focus({ preventScroll: true });
+        map.setView(markerPosition(selected, 12), 12, { animate: false });
+        keepMarkerVisible();
+    }, { signal });
     zoomButton.addEventListener('click', () => {
         if (hasCityPlan(selected)) {
             openCityPlan();
@@ -514,28 +486,26 @@ export function mountMapPlaces(root, catalog, map, cityToggle, signal, fog = tru
     map.on('journeyopen popupopen', dismiss);
     map.on('zoomend', render);
     map.on('moveend', moved);
+    map.on('resize', revealNotes);
     signal.addEventListener('abort', () => {
         for (const dialog of plans.values()) {
             if (dialog.open) dialog.close();
         }
         map.off('zoomend', render);
         map.off('moveend', moved);
+        map.off('resize', revealNotes);
         map.off('journeyopen popupopen', dismiss);
         layer.clearLayers();
         layer.remove();
+        card.querySelector('.place-notes')?.remove();
         card.hidden = controls.hidden = true;
     }, { once: true });
     render();
     return {
         close,
-        openRegion,
         replaces: name => byName.has(name) || aliases.has(name) || replaced.has(name),
         setFog(active) {
             fog = active;
-            updateRegions();
-            for (const key of regions.keys()) {
-                if (!regionAvailable(key)) regionPlans.dialog(key)?.close();
-            }
             render();
             regionPlans.setFog(active);
             if (selected?.fogText) showYear('2556');

@@ -1,5 +1,6 @@
 {
     "name": "Tjumen",
+    "worldMap": true,
     "views": {
         "z4": {
             "mapImage": "z4",

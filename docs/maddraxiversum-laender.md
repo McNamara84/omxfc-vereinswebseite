@@ -2,6 +2,8 @@
 
 Unter `/belohnungen` öffnet der Grundzugang für **100 Baxx** die Karte unter `/maddraxiversum`. Sichtbar sind Ittalya samt zugehörigen Inseln, die Wasserflächen der Alanta-See mit Gomex-See, Karibik, Ärmelkanal, Nordsee und Kaltem Sund sowie das [Nordmeer](plans/maddraxiversum-nordmeer-2556.md) bis zur Beringsee, die [Pazifa-See](plans/maddraxiversum-pazifa-2556.md), die [Midaa-See mit dem Südpolarmeer](plans/maddraxiversum-midaa-2556.md), die [übrigen Meere](plans/maddraxiversum-randmeere-2556.md) und der [Kratersee](plans/maddraxiversum-kratersee-2556.md). Dazu gehören die neun Nebelinseln, Tromsoy, Keloid Island samt Bunker, Hawaii, Galapagos, die Bucht von Sub’Sisco, die Ashmore-Inseln, die vorgelagerten Schelfland-Inseln und insgesamt 24 Hydritenorte. Wer die Karte bereits besitzt, erhält die Meere automatisch ohne weiteren Kauf. Weitere Länder lassen sich in beliebiger Reihenfolge kaufen. Eine Übersicht der ersten Reise steht im [Zyklus Euree](plans/reiserouten/1-Euree.md).
 
+Bei einem Kauf auf der Weltkarte bleiben Mittelpunkt und Zoom erhalten. Für neue Regionen gelten die [Regeln zur gemeinsamen Karte](maddraxiversum-orte.md#verbindlich-für-neue-kartenbereiche).
+
 | Land | Startpreis | Zusätzliche Orte | Kennung |
 | --- | ---: | ---: | --- |
 | Suizza | 20 Baxx | 5 | `suizza` |
@@ -70,11 +72,11 @@ Die [Migration](../database/migrations/2026_12_20_120000_add_maddraxiversum_coun
 
 Die [Migration der Kratersee-Anrainer](../database/migrations/2026_12_31_190000_add_maddraxiversum_kratersee_anrainer.php) legt zwölf unabhängig kaufbare Gebiete an. Beide Landreste von Irkutsk gehören zu einem Angebot. Der See selbst gehört zur Kartenebene `sea`. Der gleichnamige Reisezyklus bleibt separat erhältlich.
 
-Die [Migration für Magadan](../database/migrations/2026_12_31_200000_add_maddraxiversum_magadan.php) ergänzt die Oblast als 45. Land. Nach dem Kauf in der Karte öffnet sich die Gebietsansicht auf Z5. Der Festungsplan und der Rückblick auf MX 141 sind im Preis enthalten.
+Die [Migration für Magadan](../database/migrations/2026_12_31_200000_add_maddraxiversum_magadan.php) ergänzt die Oblast als 45. Land. Nach dem Kauf lichtet sich der Nebel im bisherigen Kartenausschnitt. Der Festungsplan und der Rückblick auf MX 141 sind im Preis enthalten.
 
-Die [Migration für Tjumen](../database/migrations/2027_01_01_100000_add_maddraxiversum_tjumen.php) ergänzt die Oblast als 46. Land. Ein Kauf öffnet die drei Teilgebiete, den Stadtplan von Nydda und beide Festungen. Über **Tjumen erkunden** beginnt der Rundgang auf Z4.
+Die [Migration für Tjumen](../database/migrations/2027_01_01_100000_add_maddraxiversum_tjumen.php) ergänzt die Oblast als 46. Land. Ein Kauf öffnet die drei Teilgebiete, den Stadtplan von Nydda und beide Festungen. Der Stadtplan öffnet sich über den Marker von Nydda.
 
-Die [Migration für Komi](../database/migrations/2027_01_01_110000_add_maddraxiversum_komi.php) ergänzt die Republik als 47. Land. **Komi erkunden** öffnet die Übersicht auf Z4. Für alle sechs Zoomfolgen bis Z12 genügt der Einzelkauf. Tjumen, die Ortssuche und die Reiserouten können unabhängig davon erworben werden.
+Die [Migration für Komi](../database/migrations/2027_01_01_110000_add_maddraxiversum_komi.php) ergänzt die Republik als 47. Land. Alle sechs Ziele lassen sich mit diesem Kauf direkt auf der Weltkarte bis Z12 vergrößern. Tjumen, die Ortssuche und die Reiserouten können unabhängig davon erworben werden.
 
 Die [Migration der Ortssuche](../database/migrations/2026_12_27_150000_add_maddraxiversum_search.php) ergänzt die Belohnung `maddraxiversum-ortssuche`. Der Kauf in der Karte läuft über `POST /maddraxiversum/ortssuche/freischalten`. Suchfeld und heutige Namen liefert der Server nur nach dem Kauf aus.
 

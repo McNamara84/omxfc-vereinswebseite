@@ -22,6 +22,7 @@
             <p data-place-field="description"></p>
             <p data-place-field="note"></p>
         </div>
+        <button type="button" class="journey-link" data-place-focus hidden>Auf der Karte vergrößern</button>
         <button type="button" class="journey-link" data-place-zoom hidden></button>
         <p role="alert" data-place-plan-error></p>
         <footer>

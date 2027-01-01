@@ -37,12 +37,16 @@ export async function preparePage({ page }) {
     await page.route('**/maddraxikon-staedte', route => route.fulfill({ json: { query: { results: {} } } }));
 }
 
-export async function visitFogMap(page, lat, lng, zoom = 12) {
+export async function visitMapAt(page, lat, lng, zoom = 12) {
     await page.evaluate(position => {
         sessionStorage.setItem('omxfc.maddraxiversum.afterPurchase', JSON.stringify(position));
     }, { lat, lng, zoom });
     await page.goto('/maddraxiversum', { timeout: 60_000 });
     await ready(page, '[data-maddraxiversum-map]');
+}
+
+export async function visitFogMap(page, lat, lng, zoom = 12) {
+    await visitMapAt(page, lat, lng, zoom);
     await expect(page.getByRole('checkbox', { name: 'Kartennebel' })).toBeChecked();
 }
 

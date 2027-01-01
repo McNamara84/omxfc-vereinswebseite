@@ -11,25 +11,23 @@ export function purchaseViewport() {
         const saved = sessionStorage.getItem(viewportKey);
         if (!saved) return null;
         sessionStorage.removeItem(viewportKey);
-        const { lat, lng, zoom, cycle, search, kratersee, regionPlan } = JSON.parse(saved);
+        const { lat, lng, zoom, cycle, search } = JSON.parse(saved);
         if (Number.isFinite(lat) && Number.isFinite(lng) && L.latLngBounds(fogBounds).contains([lat, lng])
             && Number.isInteger(zoom) && zoom >= 0 && positionZoom({ lat, lng }, zoom) === zoom) {
             return {
                 lat, lng, zoom,
                 ...(Number.isInteger(cycle) && { cycle }),
                 ...(search === true && { search }),
-                ...(typeof kratersee === 'string' && { kratersee }),
-                ...(typeof regionPlan === 'string' && { regionPlan }),
             };
         }
     } catch { /* Die Karte funktioniert auch ohne Sitzungsspeicher. */ }
     return null;
 }
 
-function refreshMap(map, cycle, search, kratersee, regionPlan) {
+function refreshMap(map, cycle, search) {
     const { lat, lng } = map.getCenter();
     try {
-        sessionStorage.setItem(viewportKey, JSON.stringify({ lat, lng, zoom: map.getZoom(), cycle, search, kratersee, regionPlan }));
+        sessionStorage.setItem(viewportKey, JSON.stringify({ lat, lng, zoom: map.getZoom(), cycle, search }));
     } catch { /* Im privaten Modus ggf. mit dem Standardausschnitt starten. */ }
     // Auch eingebettete Ortsblätter und bereits geladene Kataloge erneuern.
     window.location.reload();
@@ -207,10 +205,6 @@ export function mountCountryOffers(root, map, signal, fog, refresh = refreshMap)
             if (status !== 201) throw new Error('Buchung nicht bestätigt.');
             if (selected.search) refresh(map, undefined, true);
             else if (selected.cycle) refresh(map, selected.cycle);
-            else if ([...root.parentElement.querySelectorAll('[data-open-region]')].some(button => button.dataset.openRegion === selected.country)) {
-                refresh(map, undefined, undefined, undefined, selected.country);
-            }
-            else if (root.parentElement.hasAttribute('data-kratersee-active')) refresh(map, undefined, undefined, selected.country);
             else refresh(map);
         } catch (failure) {
             if (signal.aborted) return;
