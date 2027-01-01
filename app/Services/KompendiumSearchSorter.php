@@ -3,6 +3,7 @@
 namespace App\Services;
 
 use App\Models\KompendiumRoman;
+use App\Support\KompendiumRomanPath;
 
 class KompendiumSearchSorter
 {
@@ -88,8 +89,8 @@ class KompendiumSearchSorter
         usort($indexedPaths, function (array $a, array $b) use ($metadata, $direction): int {
             $pathA = $a['path'];
             $pathB = $b['path'];
-            $metaA = $metadata[$pathA] ?? $this->fallbackMetadata($pathA);
-            $metaB = $metadata[$pathB] ?? $this->fallbackMetadata($pathB);
+            $metaA = $metadata[$pathA];
+            $metaB = $metadata[$pathB];
 
             $dateA = $metaA['erstveroeffentlichtAm'] ?? self::VERY_OLD_DATE;
             $dateB = $metaB['erstveroeffentlichtAm'] ?? self::VERY_OLD_DATE;
@@ -160,32 +161,12 @@ class KompendiumSearchSorter
             $metadata[$path] = [
                 'erstveroeffentlichtAm' => $roman?->erstveroeffentlicht_am?->toDateString(),
                 'erstveroeffentlichtAmFormatted' => $roman?->erstveroeffentlicht_am?->format('d.m.Y'),
-                'serie' => $roman?->serie ?? $this->extractSerie($path),
+                'serie' => $roman?->serie ?? KompendiumRomanPath::serie($path),
                 'romanNrSort' => $roman?->roman_nr ?? $this->extractRomanNr($path),
             ];
         }
 
         return $metadata;
-    }
-
-    /**
-     * @return array{erstveroeffentlichtAm: string|null, erstveroeffentlichtAmFormatted: string|null, serie: string, romanNrSort: int}
-     */
-    private function fallbackMetadata(string $path): array
-    {
-        return [
-            'erstveroeffentlichtAm' => null,
-            'erstveroeffentlichtAmFormatted' => null,
-            'serie' => $this->extractSerie($path),
-            'romanNrSort' => $this->extractRomanNr($path),
-        ];
-    }
-
-    private function extractSerie(string $path): string
-    {
-        $parts = preg_split('#[\\\\\/]+#', $path);
-
-        return $parts[1] ?? 'unknown';
     }
 
     private function extractRomanNr(string $path): int

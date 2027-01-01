@@ -7,17 +7,15 @@ use App\Models\KompendiumRoman;
 use App\Models\Reward;
 use App\Models\User;
 use App\Services\KompendiumSearchAnalyticsService;
+use App\Services\KompendiumSearchRunner;
 use App\Services\KompendiumSearchService;
 use App\Services\KompendiumSearchSorter;
 use App\Services\KompendiumService;
 use App\Services\RewardService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
-use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Log;
-use Illuminate\Support\Facades\Storage;
-use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
 use Illuminate\View\View;
 
@@ -25,15 +23,11 @@ class KompendiumController extends Controller
 {
     public function __construct(
         private readonly KompendiumService $kompendiumService,
-        private readonly KompendiumSearchService $searchService,
+        private readonly KompendiumSearchRunner $searchRunner,
+        private readonly KompendiumSearchSorter $searchSorter,
+        private readonly KompendiumSearchAnalyticsService $searchAnalytics,
         private readonly RewardService $rewardService,
     ) {}
-
-    /** Regex-Pattern für Pfad-Trennung (Windows-Backslash und Unix-Slash) */
-    private const string PATH_SEPARATOR_PATTERN = '#[\\\\\/]+#';
-
-    /** Erlaubtes Basis-Verzeichnis für Roman-Dateien */
-    private const string ALLOWED_BASE_PATH = 'romane/';
 
     /* --------------------------------------------------------------------- */
     /*  Zugangs-Check: Reward gekauft ODER AG-Maddraxikon-Mitglied */
@@ -56,32 +50,6 @@ class KompendiumController extends Controller
 
         // Reward-basierter Zugang
         return $this->rewardService->hasUnlockedReward($user, 'kompendium');
-    }
-
-    /* --------------------------------------------------------------------- */
-    /*  Pfad-Validierung gegen Path-Traversal-Angriffe */
-    /* --------------------------------------------------------------------- */
-    private function isValidRomanPath(string $path): bool
-    {
-        // Normalisiere den Pfad: ersetze Backslashes durch Slashes
-        $normalized = str_replace('\\', '/', $path);
-
-        // Prüfe auf Path-Traversal-Sequenzen (nur an Segment-Grenzen)
-        // Muster: '../' irgendwo, oder './' am Anfang oder nach einem '/'
-        if (preg_match('#(^|/)\.\.(/|$)#', $normalized) || preg_match('#(^|/)\./#', $normalized)) {
-            Log::warning("Kompendium: Verdächtiger Pfad mit Traversal-Sequenz abgelehnt: '{$path}'");
-
-            return false;
-        }
-
-        // Stelle sicher, dass der Pfad mit dem erlaubten Basis-Verzeichnis beginnt
-        if (! str_starts_with($normalized, self::ALLOWED_BASE_PATH)) {
-            Log::warning("Kompendium: Pfad außerhalb des erlaubten Verzeichnisses abgelehnt: '{$path}'");
-
-            return false;
-        }
-
-        return true;
     }
 
     /* --------------------------------------------------------------------- */
@@ -124,37 +92,25 @@ class KompendiumController extends Controller
         }
 
         /* ----- Validierung ------------------------------------------------- */
-        $validSerienKeys = array_keys(KompendiumService::SERIEN);
-        $sorter = app(KompendiumSearchSorter::class);
-
         $request->validate([
             'q' => ['required', 'string', 'min:2', 'max:'.KompendiumSearchService::MAX_QUERY_LENGTH],
             'page' => 'sometimes|integer|min:1',
             'serien' => 'sometimes|array',
-            'serien.*' => ['string', Rule::in($validSerienKeys)],
-            'sort' => ['sometimes', 'string', Rule::in($sorter->validSorts())],
-            'direction' => ['sometimes', 'string', Rule::in($sorter->validDirections())],
+            'serien.*' => ['string', Rule::in(array_keys(KompendiumService::SERIEN))],
+            'sort' => ['sometimes', 'string', Rule::in($this->searchSorter->validSorts())],
+            'direction' => ['sometimes', 'string', Rule::in($this->searchSorter->validDirections())],
         ]);
 
-        $query = mb_strtolower(trim((string) $request->input('q')));
-        $selectedSerien = $request->input('serien', []);
         $page = (int) $request->input('page', 1);
-        $sort = $sorter->normalizeSort($request->input('sort'));
-        $direction = $request->has('direction')
-            ? $sorter->normalizeDirection($request->input('direction'), $sort)
-            : $sorter->defaultDirectionForSort($sort);
-        $perPage = 5;
-        $snippetsPerFile = config('kompendium.snippets_per_novel', 10) ?: 10;
-        $radius = 200;
+        $sort = $this->searchSorter->normalizeSort($request->input('sort'));
+        $direction = $this->searchSorter->normalizeDirection($request->input('direction'), $sort);
 
-        /* ------------------------------------------------------------------ */
-        /*  Query parsen: Phrasen in Anführungszeichen vs. freie Begriffe */
-        /* ------------------------------------------------------------------ */
-        $parsed = $this->searchService->parseSearchQuery($query);
+        /* ----- Suche ------------------------------------------------------- */
+        $query = $this->searchRunner->prepare((string) $request->input('q'));
 
-        if (! $this->searchService->hasPositiveOperands($parsed)) {
+        if (! $query->hasPositiveOperands) {
             if ($page === 1) {
-                app(KompendiumSearchAnalyticsService::class)->record('api_search', 0, 'no_positive_operands');
+                $this->searchAnalytics->record('api_search', 0, 'no_positive_operands');
             }
 
             return response()->json([
@@ -162,261 +118,34 @@ class KompendiumController extends Controller
                 'currentPage' => 1,
                 'lastPage' => 1,
                 'serienCounts' => [],
-                'isPhraseSearch' => $parsed['isPhraseSearch'],
-                'searchInfo' => [
-                    'phrases' => $parsed['phrases'],
-                    'terms' => $parsed['terms'],
-                    'excludedPhrases' => $parsed['excludedPhrases'],
-                    'excludedTerms' => $parsed['excludedTerms'],
-                    'usesOrOperator' => $parsed['usesOrOperator'],
-                    'usesNotOperator' => $parsed['usesNotOperator'],
-                ],
+                'isPhraseSearch' => $query->isPhraseSearch(),
+                'searchInfo' => $query->info(),
                 'sort' => $sort,
                 'direction' => $direction,
                 'message' => 'Bitte gib mindestens einen positiven Suchbegriff ein.',
             ]);
         }
 
-        $tntQuery = $this->searchService->buildTntSearchQuery($parsed);
-
-        /* ------------------------------------------------------------------ */
-        /*  SCOUT-SUCHAUFRUF  (RAW) */
-        /* ------------------------------------------------------------------ */
-        $raw = match (true) {
-            $parsed['requiresFullTextScan'] => ['paths' => $this->searchService->allIndexedPaths()],
-            config('kompendium.search.mode', 'lexical') === 'hybrid' => $this->searchService->searchWithContext($tntQuery, $parsed),
-            default => $this->searchService->search($tntQuery),
-        };
-
-        $ids = $raw['paths'] ?? $raw['ids'] ?? [];              // normalisierte Pfad-Treffer
-        $ids = array_values($ids);                              // re-indexieren
-
-        // Sicherheitsprüfung: Nur gültige Pfade weiterverarbeiten
-        $ids = array_values(array_filter($ids, $this->isValidRomanPath(...)));
-
-        /* ------------------------------------------------------------------ */
-        /*  Phrasensuche: Post-Filterung auf exakte Übereinstimmung */
-        /*  Konfigurierbares I/O-Budget pro Request, damit Suche und Pagination */
-        /*  unter Last kontrollierbar bleiben. */
-        /* ------------------------------------------------------------------ */
-        $textCache = [];
-        $requiredMatches = $sorter->needsFullPostFilter($sort, $direction)
-            ? PHP_INT_MAX
-            : (($page + 1) * $perPage);
-        $postFilterBudget = $this->searchService->postFilterBudget();
-        $candidatesTruncated = false;
-        $scannedCandidates = 0;
-        $selectedSerienLookup = array_fill_keys($selectedSerien, true);
-
-        $requiresPostFilter = $parsed['requiresFullTextScan']
-            || $parsed['usesOrOperator']
-            || $parsed['usesNotOperator']
-            || $parsed['isPhraseSearch']
-            || count($parsed['terms']) > 1;
-
-        if ($requiresPostFilter) {
-            $postFilter = $this->searchService->postFilterResultPaths(
-                $ids,
-                $parsed,
-                function (string $path): ?string {
-                    if (! Storage::disk('private')->exists($path)) {
-                        return null;
-                    }
-
-                    return Storage::disk('private')->get($path);
-                },
-                $requiredMatches,
-                $postFilterBudget['initialBatchSize'],
-                $postFilterBudget['maxCandidatesPerRequest'],
-                $postFilterBudget['batchGrowthFactor'],
-                empty($selectedSerienLookup)
-                    ? null
-                    : fn (string $path): bool => isset($selectedSerienLookup[$this->extractSerieFromPath($path)]),
-            );
-
-            $ids = $postFilter['matchedPaths'];
-            $textCache = $postFilter['textCache'];
-            $candidatesTruncated = $postFilter['candidatesTruncated'];
-            $scannedCandidates = $postFilter['scannedCandidates'];
-        }
-
-        /* ------------------------------------------------------------------ */
-        /*  Serien-Zählung und Filterung (kombiniert für Performance) */
-        /* ------------------------------------------------------------------ */
-        $serienCounts = [];
-        $pathToSerie = [];  // Cache für Serie pro Pfad
-
-        foreach ($ids as $path) {
-            $serie = $this->extractSerieFromPath($path);
-            $pathToSerie[$path] = $serie;
-            $serienCounts[$serie] = ($serienCounts[$serie] ?? 0) + 1;
-        }
-
-        // Wenn Serien-Filter gesetzt, nur diese Serien berücksichtigen
-        if (! empty($selectedSerien)) {
-            $ids = array_values(array_filter($ids, fn ($path) => in_array($pathToSerie[$path], $selectedSerien, true)));
-        }
-
-        $ordered = $sorter->orderPathsWithMetadata($ids, $sort, $direction);
-        $ids = $ordered['paths'];
-        $pathMetadata = $ordered['metadata'];
-
-        $total = count($ids);
-        $slice = array_slice($ids, ($page - 1) * $perPage, $perPage);
-
-        /* ------------------------------------------------------------------ */
-        /*  Suchbegriffe für Snippet-Extraktion zusammenstellen */
-        /*  Immer aus den geparsten Begriffen ableiten, damit keine */
-        /*  Anführungszeichen in den Snippet-Suchterms landen. */
-        /* ------------------------------------------------------------------ */
-        if ($parsed['isPhraseSearch']) {
-            $snippetSearchTerms = array_merge($parsed['phrases'], $parsed['terms']);
-        } elseif (! empty($parsed['terms'])) {
-            // Quotes vorhanden oder normale Suche → individuelle Terme für Highlighting
-            $snippetSearchTerms = $parsed['terms'];
-        } else {
-            // Fallback (sollte selten auftreten)
-            $snippetSearchTerms = [$tntQuery];
-        }
-
-        // Begrenzung der Highlight-Terme: maximal 20 Terme verwenden,
-        // um bei sehr langen Queries das Regex nicht zu sprengen.
-        $maxHighlightTerms = 20;
-        if (count($snippetSearchTerms) > $maxHighlightTerms) {
-            $snippetSearchTerms = array_slice($snippetSearchTerms, 0, $maxHighlightTerms);
-        }
-
-        // Längere Begriffe zuerst → verhindert Teilmarkierungen bei Überlappung
-        usort($snippetSearchTerms, fn ($a, $b) => mb_strlen($b) - mb_strlen($a));
-
-        // Begriffe deduplizieren: Entferne Teilstrings, die bereits von einem längeren
-        // Begriff abgedeckt werden (z.B. "Matthew" wenn "Matthew Drax" schon enthalten ist)
-        $deduplicated = [];
-        foreach ($snippetSearchTerms as $term) {
-            $isSubstring = array_any($deduplicated, fn ($existing) => mb_stripos($existing, $term) !== false);
-            if (! $isSubstring) {
-                $deduplicated[] = $term;
-            }
-        }
-        $snippetSearchTerms = $deduplicated;
-
-        // Kombiniertes Regex-Pattern für Single-Pass-Highlighting (alle Begriffe als Alternation, auf Raw-Text)
-        $highlightPattern = '/('.implode('|', array_map(fn ($t) => preg_quote($t, '/'), $snippetSearchTerms)).')/iu';
-
-        /* ------------------------------------------------------------------ */
-        /*  Treffer in Frontend-Format wandeln */
-        /* ------------------------------------------------------------------ */
-        $hits = [];
-
-        foreach ($slice as $path) {
-
-            // Prüfe ob Datei existiert (könnte nach Indexierung gelöscht worden sein)
-            if (! Storage::disk('private')->exists($path)) {
-                Log::info("Kompendium: Datei nicht gefunden, überspringe: '{$path}'");
-
-                continue;
-            }
-
-            [$serie, $romanNr, $title] = $this->extractMetaFromPath($path);
-
-            /* Original-Text laden (Cache nutzen falls vorhanden) → Snippets bilden */
-            $text = $textCache[$path] ?? Storage::disk('private')->get($path);
-            $snippets = [];
-
-            foreach ($snippetSearchTerms as $searchTerm) {
-                $offset = 0;
-
-                while (
-                    ($pos = mb_stripos($text, $searchTerm, $offset)) !== false &&
-                    count($snippets) < $snippetsPerFile
-                ) {
-                    $start = max($pos - $radius, 0);
-                    $length = mb_strlen($searchTerm) + (2 * $radius);
-                    $snippet = mb_substr($text, $start, $length);
-
-                    // Highlighting auf Raw-Text: in Segmente splitten, einzeln escapen,
-                    // Matches mit <mark> umschließen → keine Matches innerhalb von HTML-Entities
-                    $segments = preg_split($highlightPattern, $snippet, -1, PREG_SPLIT_DELIM_CAPTURE);
-                    $snippet = '';
-                    foreach ($segments as $i => $segment) {
-                        if ($i % 2 === 1) {
-                            // Ungerade Indizes = Matches (Capture-Group)
-                            $snippet .= '<mark>'.e($segment).'</mark>';
-                        } else {
-                            $snippet .= e($segment);
-                        }
-                    }
-
-                    $snippets[] = $snippet;
-                    $offset = $pos + mb_strlen($searchTerm);
-                }
-            }
-
-            // Zyklus-Name aus SERIEN-Konstante, Fallback auf formatierten Key
-            $cycleName = KompendiumService::SERIEN[$serie] ?? Str::of($serie)->replace('-', ' ')->title();
-
-            $hits[] = [
-                'cycle' => $cycleName,
-                'romanNr' => $romanNr,
-                'title' => $title,
-                'serie' => $serie,
-                'erstveroeffentlichtAm' => $pathMetadata[$path]['erstveroeffentlichtAm'] ?? null,
-                'erstveroeffentlichtAmFormatted' => $pathMetadata[$path]['erstveroeffentlichtAmFormatted'] ?? null,
-                'snippets' => $snippets,
-            ];
-        }
-
-        /* ------------------------------------------------------------------ */
-        /*  Pagination-Objekt für das Frontend */
-        /* ------------------------------------------------------------------ */
-        $paginationTotal = $total;
-
-        if ($candidatesTruncated) {
-            $minimumVisibleTotal = $page * $perPage;
-            $paginationTotal = max($paginationTotal, $minimumVisibleTotal);
-
-            if ($total >= $minimumVisibleTotal) {
-                $paginationTotal = max($paginationTotal, $minimumVisibleTotal + 1);
-            }
-        }
-
-        $paginator = new LengthAwarePaginator(
-            $hits,
-            $paginationTotal,
-            $perPage,
-            $page
-        );
+        $result = $this->searchRunner->run($query, $request->input('serien', []), $sort, $direction, $page);
 
         $responseData = [
-            'data' => $paginator->items(),
-            'currentPage' => $paginator->currentPage(),
-            'lastPage' => $paginator->lastPage(),
-            'serienCounts' => $serienCounts,
-            'isPhraseSearch' => $parsed['isPhraseSearch'],
-            'searchInfo' => [
-                'phrases' => $parsed['phrases'],
-                'terms' => $parsed['terms'],
-                'excludedPhrases' => $parsed['excludedPhrases'],
-                'excludedTerms' => $parsed['excludedTerms'],
-                'usesOrOperator' => $parsed['usesOrOperator'],
-                'usesNotOperator' => $parsed['usesNotOperator'],
-            ],
+            'data' => $result->hits,
+            'currentPage' => $page,
+            'lastPage' => $result->lastPage,
+            'serienCounts' => $result->serienCounts,
+            'isPhraseSearch' => $query->isPhraseSearch(),
+            'searchInfo' => $query->info(),
             'sort' => $sort,
             'direction' => $direction,
         ];
 
-        if ($candidatesTruncated) {
+        if ($result->candidatesTruncated) {
             $responseData['candidatesTruncated'] = true;
-            $responseData['scannedCandidates'] = $scannedCandidates;
+            $responseData['scannedCandidates'] = $result->scannedCandidates;
         }
 
         if ($page === 1) {
-            app(KompendiumSearchAnalyticsService::class)->record(
-                'api_search',
-                $total,
-                searchMode: $raw['mode'] ?? 'lexical',
-                durationMs: isset($raw['duration_ms']) ? (int) $raw['duration_ms'] : null,
-            );
+            $this->searchAnalytics->record('api_search', $result->total, searchMode: $result->searchMode, durationMs: $result->durationMs);
         }
 
         return response()->json($responseData);
@@ -450,41 +179,5 @@ class KompendiumController extends Controller
             });
 
         return response()->json($serien);
-    }
-
-    /* --------------------------------------------------------------------- */
-    /*  Hilfsfunktion: Pfad → Serie, Nummer, Titel */
-    /*  Pfad-Format: "romane/{serie}/001 - Titel.txt" */
-    /*  → parts[0]='romane', parts[1]='{serie}' */
-    /* --------------------------------------------------------------------- */
-    private function extractMetaFromPath(string $path): array
-    {
-        $parts = preg_split(self::PATH_SEPARATOR_PATTERN, $path);
-        $serie = $parts[1] ?? 'unknown';
-
-        $filename = pathinfo($path, PATHINFO_FILENAME);
-
-        // Format: "001 - Titel" – falls kein Trennzeichen, Fallback verwenden
-        if (! str_contains($filename, ' - ')) {
-            Log::warning("Kompendium: Dateiname '{$filename}' entspricht nicht dem erwarteten Format '001 - Titel'.");
-
-            return [$serie, '???', $filename];
-        }
-
-        [$romanNr, $title] = explode(' - ', $filename, 2);
-
-        return [$serie, $romanNr, $title];
-    }
-
-    /* --------------------------------------------------------------------- */
-    /*  Hilfsfunktion: Pfad → Serie */
-    /*  Pfad-Format: "romane/{serie}/filename.txt" */
-    /*  → parts[0]='romane', parts[1]='{serie}' */
-    /* --------------------------------------------------------------------- */
-    private function extractSerieFromPath(string $path): string
-    {
-        $parts = preg_split(self::PATH_SEPARATOR_PATTERN, $path);
-
-        return $parts[1] ?? 'unknown';
     }
 }
