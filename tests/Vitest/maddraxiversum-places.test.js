@@ -21,6 +21,7 @@ import yukon from '../../resources/maps/maddraxiversum/yukon.json';
 import alaska from '../../resources/maps/maddraxiversum/alaska.json';
 import tschukotka from '../../resources/maps/maddraxiversum/tschukotka.json';
 import tjumen from '../../resources/maps/maddraxiversum/tjumen.json';
+import komi from '../../resources/maps/maddraxiversum/komi.json';
 import magadan from '../../resources/maps/maddraxiversum/magadan.json';
 import nordwestTerritorien from '../../resources/maps/maddraxiversum/nordwest-territorien.json';
 import oklahoma from '../../resources/maps/maddraxiversum/oklahoma.json';
@@ -891,8 +892,8 @@ function cityPlanHtml(name = 'Waashton', admin = true) {
     const dialog = template.content.querySelector('[data-city-plan]');
     const atlas = places.find(p => p.name === name).planAtlas ?? 'waashton';
     dialog.dataset.atlas = atlas;
-    const catalogue = { maryland, waashton, floydaa, virginia, tennessee, 'north-carolina': northCarolina, 'south-carolina': southCarolina, georgia, texx, arkansas, 'new-mexico': newMexico, oklahoma, arizona, nevada, calfoonien, oregon, washington, 'britisch-kolumbien': britischKolumbien, yukon, alaska, tschukotka, 'nordwest-territorien': nordwestTerritorien, magadan, tjumen }[atlas];
-    if (['magadan', 'tjumen'].includes(atlas)) dialog.querySelector('[data-plan-landmarks]').remove();
+    const catalogue = { maryland, waashton, floydaa, virginia, tennessee, 'north-carolina': northCarolina, 'south-carolina': southCarolina, georgia, texx, arkansas, 'new-mexico': newMexico, oklahoma, arizona, nevada, calfoonien, oregon, washington, 'britisch-kolumbien': britischKolumbien, yukon, alaska, tschukotka, 'nordwest-territorien': nordwestTerritorien, magadan, tjumen, komi }[atlas];
+    if (['magadan', 'tjumen', 'komi'].includes(atlas)) dialog.querySelector('[data-plan-landmarks]').remove();
     else dialog.querySelectorAll('[data-plan-filters], [data-plan-stamp], .magadan-house, [data-plan-art="fort"]').forEach(node => node.remove());
     if (atlas === 'arkansas') dialog.querySelector('[data-plan-lines]').insertAdjacentHTML('beforebegin', arkansasPlans);
     if (atlas === 'texx') dialog.querySelector('[data-plan-lines]').insertAdjacentHTML('beforebegin', texxPlans);
@@ -1849,6 +1850,20 @@ it.each(places.filter(place => place.cityPlan))('opens the local section for $na
     map.fire('journeyopen');
     expect(dialog.open).toBe(false);
     expect(card.hidden).toBe(true);
+});
+
+it('distinguishes geographic and Maddraxikon sources when navigating Komi', async () => {
+    const dialog = await openCityPlan('Manaraga', false);
+    const source = dialog.querySelector('footer a');
+    expect(source.textContent).toBe('Geografie · Manaraga');
+    expect(source.href).toBe('https://en.wikipedia.org/wiki/Manaraga');
+    dialog.querySelector('[data-plan-groups] [data-section="m1"]').click();
+    expect(source.textContent).toBe('Im Maddraxikon lesen');
+    expect(source.href).toBe('https://de.maddraxikon.com/index.php?title=Ural');
+    dialog.querySelector('[data-plan-points] [data-section="f6"]').click();
+    dialog.querySelector('[data-plan-sections] [data-section="f12"]').click();
+    expect(source.textContent).toBe('Geografie · Manpupuner');
+    expect(dialog.querySelector('[data-plan-title]').textContent).toBe('Manpupuner');
 });
 
 it('explores the Roanoke cliff and both XL-339 plans and resets the numbered details', async () => {

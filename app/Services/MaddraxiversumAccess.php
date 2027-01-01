@@ -73,6 +73,7 @@ final readonly class MaddraxiversumAccess
         'kasachstan' => [49.0, 69.4],
         'magadan' => [62.55, 154.0],
         'tjumen' => [63.5, 72.0],
+        'komi' => [64.4, 55.0],
     ];
 
     public bool $hasAccess;

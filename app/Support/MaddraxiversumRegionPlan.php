@@ -31,6 +31,7 @@ enum MaddraxiversumRegionPlan: string
     case NordwestTerritorien = 'nordwest-territorien';
     case Magadan = 'magadan';
     case Tjumen = 'tjumen';
+    case Komi = 'komi';
 
     /** Region, deren Freischaltung den Plan öffnet. */
     public function country(): string
@@ -61,6 +62,7 @@ enum MaddraxiversumRegionPlan: string
             self::Tschukotka => 'Schauplätze in Tschukotka',
             self::NordwestTerritorien => 'Schauplätze in den Nordwest-Territorien',
             self::Magadan, self::Tjumen => "Schauplätze in der Oblast {$this->label()}",
+            self::Komi => 'Schauplätze in der Republik Komi',
             default => "Schauplätze von {$this->label()}",
         };
     }

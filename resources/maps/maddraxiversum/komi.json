@@ -1,0 +1,3380 @@
+{
+    "name": "Komi",
+    "views": {
+        "z4": {
+            "mapImage": "z4",
+            "zoom": 4,
+            "origin": [
+                2114,
+                676
+            ],
+            "scale": 1,
+            "scaleWidth": 118,
+            "distance": "500 km",
+            "labels": [
+                {
+                    "name": "Nordmeer",
+                    "x": 357,
+                    "y": 137,
+                    "kind": "water"
+                },
+                {
+                    "name": "K O M I",
+                    "x": 553,
+                    "y": 340,
+                    "kind": "land",
+                    "target": "z5"
+                }
+            ],
+            "links": [
+                {
+                    "name": "Syktywkar",
+                    "x": 512,
+                    "y": 475,
+                    "target": "s6",
+                    "labelX": 393,
+                    "labelY": 475,
+                    "width": 98,
+                    "kind": "old"
+                },
+                {
+                    "name": "Uchta",
+                    "x": 545,
+                    "y": 428,
+                    "target": "u6",
+                    "labelX": 566,
+                    "labelY": 428,
+                    "width": 64,
+                    "kind": "old"
+                },
+                {
+                    "name": "Petschora",
+                    "x": 585,
+                    "y": 386,
+                    "target": "p6",
+                    "labelX": 469,
+                    "labelY": 386,
+                    "width": 95,
+                    "kind": "old"
+                },
+                {
+                    "name": "Workuta",
+                    "x": 663,
+                    "y": 319,
+                    "target": "w6",
+                    "labelX": 684,
+                    "labelY": 319,
+                    "width": 85,
+                    "kind": "old"
+                }
+            ]
+        },
+        "z5": {
+            "mapImage": "z5",
+            "zoom": 5,
+            "origin": [
+                4803,
+                1758
+            ],
+            "scale": 1,
+            "scaleWidth": 118,
+            "distance": "250 km",
+            "labels": [
+                {
+                    "name": "Nordmeer",
+                    "x": 242,
+                    "y": 105,
+                    "kind": "water"
+                },
+                {
+                    "name": "K O M I",
+                    "x": 481,
+                    "y": 306,
+                    "kind": "land",
+                    "target": "z6"
+                },
+                {
+                    "name": "U R A A L",
+                    "x": 671,
+                    "y": 443,
+                    "kind": "land",
+                    "target": "m1"
+                }
+            ],
+            "links": [
+                {
+                    "name": "Syktywkar",
+                    "x": 449,
+                    "y": 543,
+                    "target": "s6",
+                    "labelX": 330,
+                    "labelY": 543,
+                    "width": 98,
+                    "kind": "old"
+                },
+                {
+                    "name": "Uchta",
+                    "x": 515,
+                    "y": 449,
+                    "target": "u6",
+                    "labelX": 536,
+                    "labelY": 449,
+                    "width": 64,
+                    "kind": "old"
+                },
+                {
+                    "name": "Petschora",
+                    "x": 595,
+                    "y": 367,
+                    "target": "p6",
+                    "labelX": 479,
+                    "labelY": 367,
+                    "width": 95,
+                    "kind": "old"
+                },
+                {
+                    "name": "Workuta",
+                    "x": 750,
+                    "y": 233,
+                    "target": "w6",
+                    "labelX": 771,
+                    "labelY": 233,
+                    "width": 85,
+                    "kind": "old"
+                },
+                {
+                    "name": "Manaraga",
+                    "x": 653,
+                    "y": 372,
+                    "target": "z6",
+                    "labelX": 674,
+                    "labelY": 372,
+                    "width": 105,
+                    "kind": "park"
+                },
+                {
+                    "name": "Manpupuner",
+                    "x": 642,
+                    "y": 514,
+                    "target": "f6",
+                    "labelX": 663,
+                    "labelY": 514,
+                    "width": 132,
+                    "kind": "park"
+                }
+            ]
+        },
+        "z6": {
+            "mapImage": "z6",
+            "zoom": 6,
+            "origin": [
+                10224,
+                3901
+            ],
+            "scale": 1,
+            "scaleWidth": 95,
+            "distance": "100 km",
+            "labels": [
+                {
+                    "name": "K O M I",
+                    "x": 370,
+                    "y": 397,
+                    "kind": "land",
+                    "target": "z5"
+                },
+                {
+                    "name": "U R A A L",
+                    "x": 682,
+                    "y": 473,
+                    "kind": "land",
+                    "target": "m1"
+                }
+            ],
+            "links": [
+                {
+                    "name": "Syktywkar",
+                    "x": 281,
+                    "y": 701,
+                    "target": "s6",
+                    "labelX": 162,
+                    "labelY": 701,
+                    "width": 98,
+                    "kind": "old"
+                },
+                {
+                    "name": "Uchta",
+                    "x": 412,
+                    "y": 513,
+                    "target": "u6",
+                    "labelX": 433,
+                    "labelY": 513,
+                    "width": 64,
+                    "kind": "old"
+                },
+                {
+                    "name": "Petschora",
+                    "x": 572,
+                    "y": 348,
+                    "target": "p6",
+                    "labelX": 456,
+                    "labelY": 348,
+                    "width": 95,
+                    "kind": "old"
+                },
+                {
+                    "name": "Workuta",
+                    "x": 882,
+                    "y": 80,
+                    "target": "w6",
+                    "labelX": 903,
+                    "labelY": 80,
+                    "width": 85,
+                    "kind": "old"
+                },
+                {
+                    "name": "Manaraga",
+                    "x": 688,
+                    "y": 358,
+                    "target": "z7",
+                    "labelX": 709,
+                    "labelY": 358,
+                    "width": 105,
+                    "kind": "park"
+                },
+                {
+                    "name": "Manpupuner",
+                    "x": 667,
+                    "y": 644,
+                    "target": "f6",
+                    "labelX": 688,
+                    "labelY": 644,
+                    "width": 132,
+                    "kind": "park"
+                }
+            ]
+        },
+        "z7": {
+            "mapImage": "z7",
+            "zoom": 7,
+            "origin": [
+                21196,
+                8175
+            ],
+            "scale": 1,
+            "scaleWidth": 96,
+            "distance": "50 km",
+            "labels": [
+                {
+                    "name": "U R A A L",
+                    "x": 611,
+                    "y": 504,
+                    "kind": "land",
+                    "target": "m1"
+                },
+                {
+                    "name": "Kosju",
+                    "x": 641,
+                    "y": 100,
+                    "kind": "water"
+                },
+                {
+                    "name": "Petschora",
+                    "x": 428,
+                    "y": 562,
+                    "kind": "water"
+                }
+            ],
+            "links": [
+                {
+                    "name": "Uchta",
+                    "x": 76,
+                    "y": 653,
+                    "target": "u6",
+                    "labelX": 97,
+                    "labelY": 653,
+                    "width": 64,
+                    "kind": "old"
+                },
+                {
+                    "name": "Petschora",
+                    "x": 396,
+                    "y": 324,
+                    "target": "p6",
+                    "labelX": 280,
+                    "labelY": 324,
+                    "width": 95,
+                    "kind": "old"
+                },
+                {
+                    "name": "Manaraga",
+                    "x": 627,
+                    "y": 343,
+                    "target": "z8",
+                    "labelX": 648,
+                    "labelY": 343,
+                    "width": 105,
+                    "kind": "park"
+                }
+            ]
+        },
+        "z8": {
+            "mapImage": "z8",
+            "zoom": 8,
+            "origin": [
+                42978,
+                16671
+            ],
+            "scale": 1,
+            "scaleWidth": 97,
+            "distance": "25 km",
+            "labels": [
+                {
+                    "name": "U R A A L",
+                    "x": 640,
+                    "y": 504,
+                    "kind": "land",
+                    "target": "m1"
+                },
+                {
+                    "name": "Kosju",
+                    "x": 541,
+                    "y": 100,
+                    "kind": "water"
+                },
+                {
+                    "name": "Petschora",
+                    "x": 303,
+                    "y": 673,
+                    "kind": "water"
+                }
+            ],
+            "links": [
+                {
+                    "name": "Petschora",
+                    "x": 206,
+                    "y": 327,
+                    "target": "p6",
+                    "labelX": 90,
+                    "labelY": 327,
+                    "width": 95,
+                    "kind": "old"
+                },
+                {
+                    "name": "Manaraga",
+                    "x": 668,
+                    "y": 365,
+                    "target": "z9",
+                    "labelX": 689,
+                    "labelY": 365,
+                    "width": 105,
+                    "kind": "park"
+                }
+            ]
+        },
+        "z9": {
+            "mapImage": "z9",
+            "zoom": 9,
+            "origin": [
+                86625,
+                33687
+            ],
+            "scale": 1,
+            "scaleWidth": 77,
+            "distance": "10 km",
+            "labels": [
+                {
+                    "name": "Kosju",
+                    "x": 334,
+                    "y": 103,
+                    "kind": "water"
+                }
+            ],
+            "links": [
+                {
+                    "name": "Manaraga",
+                    "x": 667,
+                    "y": 386,
+                    "target": "z10",
+                    "labelX": 688,
+                    "labelY": 386,
+                    "width": 105,
+                    "kind": "park"
+                }
+            ]
+        },
+        "z10": {
+            "mapImage": "z10",
+            "zoom": 10,
+            "origin": [
+                173917,
+                67771
+            ],
+            "scale": 1,
+            "scaleWidth": 77,
+            "distance": "5 km",
+            "labels": [
+                {
+                    "name": "Kosju",
+                    "x": 479,
+                    "y": 100,
+                    "kind": "water"
+                },
+                {
+                    "name": "Manaraga",
+                    "x": 685,
+                    "y": 449,
+                    "kind": "water"
+                }
+            ],
+            "links": [
+                {
+                    "name": "Manaraga",
+                    "x": 668,
+                    "y": 374,
+                    "target": "z11",
+                    "labelX": 689,
+                    "labelY": 374,
+                    "width": 105,
+                    "kind": "park"
+                }
+            ]
+        },
+        "z11": {
+            "mapImage": "z11",
+            "zoom": 11,
+            "origin": [
+                348526,
+                135890
+            ],
+            "scale": 1,
+            "scaleWidth": 62,
+            "distance": "2 km",
+            "labels": [
+                {
+                    "name": "Kosju",
+                    "x": 320,
+                    "y": 100,
+                    "kind": "water"
+                },
+                {
+                    "name": "Manaraga",
+                    "x": 1037,
+                    "y": 311,
+                    "kind": "water"
+                }
+            ],
+            "links": [
+                {
+                    "name": "Manaraga",
+                    "x": 643,
+                    "y": 400,
+                    "target": "z12",
+                    "labelX": 664,
+                    "labelY": 400,
+                    "width": 105,
+                    "kind": "park"
+                }
+            ]
+        },
+        "z12": {
+            "mapImage": "z12",
+            "zoom": 12,
+            "origin": [
+                697762,
+                272174
+            ],
+            "scale": 1,
+            "scaleWidth": 124,
+            "distance": "2 km",
+            "labels": [
+                {
+                    "name": "Kosju",
+                    "x": 133,
+                    "y": 158,
+                    "kind": "water"
+                },
+                {
+                    "name": "Manaraga",
+                    "x": 695,
+                    "y": 668,
+                    "kind": "water"
+                }
+            ],
+            "links": [
+                {
+                    "name": "Manaraga",
+                    "x": 576,
+                    "y": 406,
+                    "target": "z6",
+                    "labelX": 597,
+                    "labelY": 406,
+                    "width": 105,
+                    "kind": "park"
+                }
+            ]
+        },
+        "s6": {
+            "mapImage": "s6",
+            "zoom": 6,
+            "origin": [
+                9996,
+                4085
+            ],
+            "scale": 1,
+            "scaleWidth": 89,
+            "distance": "100 km",
+            "labels": [
+                {
+                    "name": "K O M I",
+                    "x": 598,
+                    "y": 213,
+                    "kind": "land",
+                    "target": "z5"
+                },
+                {
+                    "name": "U R A A L",
+                    "x": 910,
+                    "y": 289,
+                    "kind": "land",
+                    "target": "m1"
+                }
+            ],
+            "links": [
+                {
+                    "name": "Syktywkar",
+                    "x": 509,
+                    "y": 517,
+                    "target": "s7",
+                    "labelX": 530,
+                    "labelY": 517,
+                    "width": 98,
+                    "kind": "old"
+                },
+                {
+                    "name": "Uchta",
+                    "x": 640,
+                    "y": 329,
+                    "target": "u6",
+                    "labelX": 661,
+                    "labelY": 329,
+                    "width": 64,
+                    "kind": "old"
+                },
+                {
+                    "name": "Petschora",
+                    "x": 800,
+                    "y": 164,
+                    "target": "p6",
+                    "labelX": 684,
+                    "labelY": 164,
+                    "width": 95,
+                    "kind": "old"
+                },
+                {
+                    "name": "Manaraga",
+                    "x": 916,
+                    "y": 174,
+                    "target": "z6",
+                    "labelX": 937,
+                    "labelY": 174,
+                    "width": 105,
+                    "kind": "park"
+                },
+                {
+                    "name": "Manpupuner",
+                    "x": 895,
+                    "y": 460,
+                    "target": "f6",
+                    "labelX": 916,
+                    "labelY": 460,
+                    "width": 132,
+                    "kind": "park"
+                }
+            ]
+        },
+        "s7": {
+            "mapImage": "s7",
+            "zoom": 7,
+            "origin": [
+                20484,
+                8695
+            ],
+            "scale": 1,
+            "scaleWidth": 88,
+            "distance": "50 km",
+            "labels": [
+                {
+                    "name": "Wytschegda",
+                    "x": 838,
+                    "y": 373,
+                    "kind": "water"
+                },
+                {
+                    "name": "Sysola",
+                    "x": 471,
+                    "y": 675,
+                    "kind": "water"
+                }
+            ],
+            "links": [
+                {
+                    "name": "Syktywkar",
+                    "x": 525,
+                    "y": 509,
+                    "target": "s8",
+                    "labelX": 546,
+                    "labelY": 509,
+                    "width": 98,
+                    "kind": "old"
+                },
+                {
+                    "name": "Uchta",
+                    "x": 788,
+                    "y": 133,
+                    "target": "u6",
+                    "labelX": 809,
+                    "labelY": 133,
+                    "width": 64,
+                    "kind": "old"
+                }
+            ]
+        },
+        "s8": {
+            "mapImage": "s8",
+            "zoom": 8,
+            "origin": [
+                41545,
+                17901
+            ],
+            "scale": 1,
+            "scaleWidth": 87,
+            "distance": "25 km",
+            "labels": [
+                {
+                    "name": "Wytschegda",
+                    "x": 1041,
+                    "y": 578,
+                    "kind": "water"
+                },
+                {
+                    "name": "Sysola",
+                    "x": 430,
+                    "y": 672,
+                    "kind": "water"
+                }
+            ],
+            "links": [
+                {
+                    "name": "Syktywkar",
+                    "x": 474,
+                    "y": 508,
+                    "target": "s9",
+                    "labelX": 495,
+                    "labelY": 508,
+                    "width": 98,
+                    "kind": "old"
+                }
+            ]
+        },
+        "s9": {
+            "mapImage": "s9",
+            "zoom": 9,
+            "origin": [
+                83583,
+                36346
+            ],
+            "scale": 1,
+            "scaleWidth": 138,
+            "distance": "20 km",
+            "labels": [
+                {
+                    "name": "Wytschegda",
+                    "x": 309,
+                    "y": 102,
+                    "kind": "water"
+                },
+                {
+                    "name": "Sysola",
+                    "x": 378,
+                    "y": 673,
+                    "kind": "water"
+                }
+            ],
+            "links": [
+                {
+                    "name": "Syktywkar",
+                    "x": 455,
+                    "y": 472,
+                    "target": "s10",
+                    "labelX": 476,
+                    "labelY": 472,
+                    "width": 98,
+                    "kind": "old"
+                }
+            ]
+        },
+        "s10": {
+            "mapImage": "s10",
+            "zoom": 10,
+            "origin": [
+                167582,
+                73148
+            ],
+            "scale": 1,
+            "scaleWidth": 138,
+            "distance": "10 km",
+            "labels": [
+                {
+                    "name": "Wytschegda",
+                    "x": 486,
+                    "y": 104,
+                    "kind": "water"
+                },
+                {
+                    "name": "Sysola",
+                    "x": 435,
+                    "y": 674,
+                    "kind": "water"
+                }
+            ],
+            "links": [
+                {
+                    "name": "Syktywkar",
+                    "x": 494,
+                    "y": 487,
+                    "target": "s11",
+                    "labelX": 515,
+                    "labelY": 487,
+                    "width": 98,
+                    "kind": "old"
+                }
+            ]
+        },
+        "s11": {
+            "mapImage": "s11",
+            "zoom": 11,
+            "origin": [
+                335611,
+                146815
+            ],
+            "scale": 1,
+            "scaleWidth": 138,
+            "distance": "5 km",
+            "labels": [
+                {
+                    "name": "Wytschegda",
+                    "x": 637,
+                    "y": 108,
+                    "kind": "water"
+                },
+                {
+                    "name": "Sysola",
+                    "x": 534,
+                    "y": 667,
+                    "kind": "water"
+                }
+            ],
+            "links": [
+                {
+                    "name": "Syktywkar",
+                    "x": 541,
+                    "y": 455,
+                    "target": "s12",
+                    "labelX": 562,
+                    "labelY": 455,
+                    "width": 98,
+                    "kind": "old"
+                }
+            ]
+        },
+        "s12": {
+            "mapImage": "s12",
+            "zoom": 12,
+            "origin": [
+                671727,
+                294134
+            ],
+            "scale": 1,
+            "scaleWidth": 110,
+            "distance": "2 km",
+            "labels": [
+                {
+                    "name": "Wytschegda",
+                    "x": 940,
+                    "y": 112,
+                    "kind": "water"
+                },
+                {
+                    "name": "Sysola",
+                    "x": 652,
+                    "y": 671,
+                    "kind": "water"
+                }
+            ],
+            "links": [
+                {
+                    "name": "Syktywkar",
+                    "x": 576,
+                    "y": 406,
+                    "target": "s6",
+                    "labelX": 597,
+                    "labelY": 406,
+                    "width": 98,
+                    "kind": "old"
+                }
+            ]
+        },
+        "u6": {
+            "mapImage": "u6",
+            "zoom": 6,
+            "origin": [
+                10110,
+                3974
+            ],
+            "scale": 1,
+            "scaleWidth": 93,
+            "distance": "100 km",
+            "labels": [
+                {
+                    "name": "K O M I",
+                    "x": 484,
+                    "y": 324,
+                    "kind": "land",
+                    "target": "z5"
+                },
+                {
+                    "name": "U R A A L",
+                    "x": 796,
+                    "y": 400,
+                    "kind": "land",
+                    "target": "m1"
+                }
+            ],
+            "links": [
+                {
+                    "name": "Syktywkar",
+                    "x": 395,
+                    "y": 628,
+                    "target": "s6",
+                    "labelX": 416,
+                    "labelY": 628,
+                    "width": 98,
+                    "kind": "old"
+                },
+                {
+                    "name": "Uchta",
+                    "x": 526,
+                    "y": 440,
+                    "target": "u7",
+                    "labelX": 547,
+                    "labelY": 440,
+                    "width": 64,
+                    "kind": "old"
+                },
+                {
+                    "name": "Petschora",
+                    "x": 686,
+                    "y": 275,
+                    "target": "p6",
+                    "labelX": 570,
+                    "labelY": 275,
+                    "width": 95,
+                    "kind": "old"
+                },
+                {
+                    "name": "Manaraga",
+                    "x": 802,
+                    "y": 285,
+                    "target": "z6",
+                    "labelX": 823,
+                    "labelY": 285,
+                    "width": 105,
+                    "kind": "park"
+                },
+                {
+                    "name": "Manpupuner",
+                    "x": 781,
+                    "y": 571,
+                    "target": "f6",
+                    "labelX": 802,
+                    "labelY": 571,
+                    "width": 132,
+                    "kind": "park"
+                }
+            ]
+        },
+        "u7": {
+            "mapImage": "u7",
+            "zoom": 7,
+            "origin": [
+                20778,
+                8374
+            ],
+            "scale": 1,
+            "scaleWidth": 93,
+            "distance": "50 km",
+            "labels": [
+                {
+                    "name": "Uchta",
+                    "x": 409,
+                    "y": 391,
+                    "kind": "water"
+                },
+                {
+                    "name": "Ischma",
+                    "x": 501,
+                    "y": 189,
+                    "kind": "water"
+                }
+            ],
+            "links": [
+                {
+                    "name": "Uchta",
+                    "x": 494,
+                    "y": 454,
+                    "target": "u8",
+                    "labelX": 515,
+                    "labelY": 454,
+                    "width": 64,
+                    "kind": "old"
+                },
+                {
+                    "name": "Petschora",
+                    "x": 814,
+                    "y": 125,
+                    "target": "p6",
+                    "labelX": 698,
+                    "labelY": 125,
+                    "width": 95,
+                    "kind": "old"
+                },
+                {
+                    "name": "Manaraga",
+                    "x": 1045,
+                    "y": 144,
+                    "target": "z6",
+                    "labelX": 919,
+                    "labelY": 144,
+                    "width": 105,
+                    "kind": "park"
+                },
+                {
+                    "name": "Manpupuner",
+                    "x": 1003,
+                    "y": 716,
+                    "target": "f6",
+                    "labelX": 850,
+                    "labelY": 716,
+                    "width": 132,
+                    "kind": "park"
+                }
+            ]
+        },
+        "u8": {
+            "mapImage": "u8",
+            "zoom": 8,
+            "origin": [
+                42048,
+                17179
+            ],
+            "scale": 1,
+            "scaleWidth": 92,
+            "distance": "25 km",
+            "labels": [
+                {
+                    "name": "Uchta",
+                    "x": 327,
+                    "y": 351,
+                    "kind": "water"
+                },
+                {
+                    "name": "Ischma",
+                    "x": 484,
+                    "y": 130,
+                    "kind": "water"
+                }
+            ],
+            "links": [
+                {
+                    "name": "Uchta",
+                    "x": 496,
+                    "y": 477,
+                    "target": "u9",
+                    "labelX": 517,
+                    "labelY": 477,
+                    "width": 64,
+                    "kind": "old"
+                }
+            ]
+        },
+        "u9": {
+            "mapImage": "u9",
+            "zoom": 9,
+            "origin": [
+                84583,
+                34847
+            ],
+            "scale": 1,
+            "scaleWidth": 147,
+            "distance": "20 km",
+            "labels": [
+                {
+                    "name": "Uchta",
+                    "x": 166,
+                    "y": 214,
+                    "kind": "water"
+                },
+                {
+                    "name": "Ischma",
+                    "x": 552,
+                    "y": 219,
+                    "kind": "water"
+                }
+            ],
+            "links": [
+                {
+                    "name": "Uchta",
+                    "x": 505,
+                    "y": 466,
+                    "target": "u10",
+                    "labelX": 526,
+                    "labelY": 466,
+                    "width": 64,
+                    "kind": "old"
+                }
+            ]
+        },
+        "u10": {
+            "mapImage": "u10",
+            "zoom": 10,
+            "origin": [
+                169679,
+                70149
+            ],
+            "scale": 1,
+            "scaleWidth": 147,
+            "distance": "10 km",
+            "labels": [
+                {
+                    "name": "Uchta",
+                    "x": 636,
+                    "y": 401,
+                    "kind": "water"
+                },
+                {
+                    "name": "Ischma",
+                    "x": 514,
+                    "y": 101,
+                    "kind": "water"
+                }
+            ],
+            "links": [
+                {
+                    "name": "Uchta",
+                    "x": 496,
+                    "y": 477,
+                    "target": "u11",
+                    "labelX": 517,
+                    "labelY": 477,
+                    "width": 64,
+                    "kind": "old"
+                }
+            ]
+        },
+        "u11": {
+            "mapImage": "u11",
+            "zoom": 11,
+            "origin": [
+                339830,
+                140813
+            ],
+            "scale": 1,
+            "scaleWidth": 147,
+            "distance": "5 km",
+            "labels": [
+                {
+                    "name": "Uchta",
+                    "x": 801,
+                    "y": 286,
+                    "kind": "water"
+                },
+                {
+                    "name": "Ischma",
+                    "x": 594,
+                    "y": 104,
+                    "kind": "water"
+                }
+            ],
+            "links": [
+                {
+                    "name": "Uchta",
+                    "x": 520,
+                    "y": 439,
+                    "target": "u12",
+                    "labelX": 541,
+                    "labelY": 439,
+                    "width": 64,
+                    "kind": "old"
+                }
+            ]
+        },
+        "u12": {
+            "mapImage": "u12",
+            "zoom": 12,
+            "origin": [
+                680125,
+                282097
+            ],
+            "scale": 1,
+            "scaleWidth": 118,
+            "distance": "2 km",
+            "labels": [
+                {
+                    "name": "Uchta",
+                    "x": 983,
+                    "y": 135,
+                    "kind": "water"
+                }
+            ],
+            "links": [
+                {
+                    "name": "Uchta",
+                    "x": 576,
+                    "y": 406,
+                    "target": "u6",
+                    "labelX": 597,
+                    "labelY": 406,
+                    "width": 64,
+                    "kind": "old"
+                }
+            ]
+        },
+        "p6": {
+            "mapImage": "p6",
+            "zoom": 6,
+            "origin": [
+                10169,
+                3879
+            ],
+            "scale": 1,
+            "scaleWidth": 96,
+            "distance": "100 km",
+            "labels": [
+                {
+                    "name": "K O M I",
+                    "x": 425,
+                    "y": 419,
+                    "kind": "land",
+                    "target": "z5"
+                },
+                {
+                    "name": "U R A A L",
+                    "x": 737,
+                    "y": 495,
+                    "kind": "land",
+                    "target": "m1"
+                }
+            ],
+            "links": [
+                {
+                    "name": "Syktywkar",
+                    "x": 336,
+                    "y": 723,
+                    "target": "s6",
+                    "labelX": 217,
+                    "labelY": 723,
+                    "width": 98,
+                    "kind": "old"
+                },
+                {
+                    "name": "Uchta",
+                    "x": 467,
+                    "y": 535,
+                    "target": "u6",
+                    "labelX": 488,
+                    "labelY": 535,
+                    "width": 64,
+                    "kind": "old"
+                },
+                {
+                    "name": "Petschora",
+                    "x": 627,
+                    "y": 370,
+                    "target": "p7",
+                    "labelX": 511,
+                    "labelY": 370,
+                    "width": 95,
+                    "kind": "old"
+                },
+                {
+                    "name": "Workuta",
+                    "x": 937,
+                    "y": 102,
+                    "target": "w6",
+                    "labelX": 958,
+                    "labelY": 102,
+                    "width": 85,
+                    "kind": "old"
+                },
+                {
+                    "name": "Manaraga",
+                    "x": 743,
+                    "y": 380,
+                    "target": "z6",
+                    "labelX": 764,
+                    "labelY": 380,
+                    "width": 105,
+                    "kind": "park"
+                },
+                {
+                    "name": "Manpupuner",
+                    "x": 722,
+                    "y": 666,
+                    "target": "f6",
+                    "labelX": 743,
+                    "labelY": 666,
+                    "width": 132,
+                    "kind": "park"
+                }
+            ]
+        },
+        "p7": {
+            "mapImage": "p7",
+            "zoom": 7,
+            "origin": [
+                20928,
+                8039
+            ],
+            "scale": 1,
+            "scaleWidth": 98,
+            "distance": "50 km",
+            "labels": [
+                {
+                    "name": "Petschora",
+                    "x": 231,
+                    "y": 198,
+                    "kind": "water"
+                },
+                {
+                    "name": "Koschwa",
+                    "x": 441,
+                    "y": 578,
+                    "kind": "water"
+                }
+            ],
+            "links": [
+                {
+                    "name": "Petschora",
+                    "x": 664,
+                    "y": 460,
+                    "target": "p8",
+                    "labelX": 548,
+                    "labelY": 460,
+                    "width": 95,
+                    "kind": "old"
+                },
+                {
+                    "name": "Manaraga",
+                    "x": 895,
+                    "y": 479,
+                    "target": "z6",
+                    "labelX": 916,
+                    "labelY": 479,
+                    "width": 105,
+                    "kind": "park"
+                }
+            ]
+        },
+        "p8": {
+            "mapImage": "p8",
+            "zoom": 8,
+            "origin": [
+                42498,
+                16506
+            ],
+            "scale": 1,
+            "scaleWidth": 98,
+            "distance": "25 km",
+            "labels": [
+                {
+                    "name": "Petschora",
+                    "x": 619,
+                    "y": 113,
+                    "kind": "water"
+                },
+                {
+                    "name": "Koschwa",
+                    "x": 342,
+                    "y": 675,
+                    "kind": "water"
+                }
+            ],
+            "links": [
+                {
+                    "name": "Petschora",
+                    "x": 686,
+                    "y": 492,
+                    "target": "p9",
+                    "labelX": 570,
+                    "labelY": 492,
+                    "width": 95,
+                    "kind": "old"
+                }
+            ]
+        },
+        "p9": {
+            "mapImage": "p9",
+            "zoom": 9,
+            "origin": [
+                85706,
+                33540
+            ],
+            "scale": 1,
+            "scaleWidth": 78,
+            "distance": "10 km",
+            "labels": [
+                {
+                    "name": "Petschora",
+                    "x": 594,
+                    "y": 104,
+                    "kind": "water"
+                },
+                {
+                    "name": "Koschwa",
+                    "x": 138,
+                    "y": 636,
+                    "kind": "water"
+                }
+            ],
+            "links": [
+                {
+                    "name": "Petschora",
+                    "x": 662,
+                    "y": 455,
+                    "target": "p10",
+                    "labelX": 683,
+                    "labelY": 455,
+                    "width": 95,
+                    "kind": "old"
+                }
+            ]
+        },
+        "p10": {
+            "mapImage": "p10",
+            "zoom": 10,
+            "origin": [
+                172063,
+                67586
+            ],
+            "scale": 1,
+            "scaleWidth": 78,
+            "distance": "5 km",
+            "labels": [
+                {
+                    "name": "Petschora",
+                    "x": 534,
+                    "y": 124,
+                    "kind": "water"
+                },
+                {
+                    "name": "Koschwa",
+                    "x": 157,
+                    "y": 600,
+                    "kind": "water"
+                }
+            ],
+            "links": [
+                {
+                    "name": "Petschora",
+                    "x": 673,
+                    "y": 405,
+                    "target": "p11",
+                    "labelX": 694,
+                    "labelY": 405,
+                    "width": 95,
+                    "kind": "old"
+                }
+            ]
+        },
+        "p11": {
+            "mapImage": "p11",
+            "zoom": 11,
+            "origin": [
+                344877,
+                135569
+            ],
+            "scale": 1,
+            "scaleWidth": 62,
+            "distance": "2 km",
+            "labels": [
+                {
+                    "name": "Petschora",
+                    "x": 339,
+                    "y": 102,
+                    "kind": "water"
+                },
+                {
+                    "name": "Koschwa",
+                    "x": 126,
+                    "y": 522,
+                    "kind": "water"
+                }
+            ],
+            "links": [
+                {
+                    "name": "Petschora",
+                    "x": 595,
+                    "y": 412,
+                    "target": "p12",
+                    "labelX": 616,
+                    "labelY": 412,
+                    "width": 95,
+                    "kind": "old"
+                }
+            ]
+        },
+        "p12": {
+            "mapImage": "p12",
+            "zoom": 12,
+            "origin": [
+                690369,
+                271557
+            ],
+            "scale": 1,
+            "scaleWidth": 124,
+            "distance": "2 km",
+            "labels": [
+                {
+                    "name": "Petschora",
+                    "x": 895,
+                    "y": 674,
+                    "kind": "water"
+                }
+            ],
+            "links": [
+                {
+                    "name": "Petschora",
+                    "x": 576,
+                    "y": 406,
+                    "target": "p6",
+                    "labelX": 597,
+                    "labelY": 406,
+                    "width": 95,
+                    "kind": "old"
+                }
+            ]
+        },
+        "w6": {
+            "mapImage": "w6",
+            "zoom": 6,
+            "origin": [
+                10347,
+                3748
+            ],
+            "scale": 1,
+            "scaleWidth": 101,
+            "distance": "100 km",
+            "labels": [
+                {
+                    "name": "K O M I",
+                    "x": 247,
+                    "y": 550,
+                    "kind": "land",
+                    "target": "z5"
+                },
+                {
+                    "name": "U R A A L",
+                    "x": 559,
+                    "y": 626,
+                    "kind": "land",
+                    "target": "m1"
+                }
+            ],
+            "links": [
+                {
+                    "name": "Uchta",
+                    "x": 289,
+                    "y": 666,
+                    "target": "u6",
+                    "labelX": 310,
+                    "labelY": 666,
+                    "width": 64,
+                    "kind": "old"
+                },
+                {
+                    "name": "Petschora",
+                    "x": 449,
+                    "y": 501,
+                    "target": "p6",
+                    "labelX": 333,
+                    "labelY": 501,
+                    "width": 95,
+                    "kind": "old"
+                },
+                {
+                    "name": "Workuta",
+                    "x": 759,
+                    "y": 233,
+                    "target": "w7",
+                    "labelX": 780,
+                    "labelY": 233,
+                    "width": 85,
+                    "kind": "old"
+                },
+                {
+                    "name": "Manaraga",
+                    "x": 565,
+                    "y": 511,
+                    "target": "z6",
+                    "labelX": 586,
+                    "labelY": 511,
+                    "width": 105,
+                    "kind": "park"
+                }
+            ]
+        },
+        "w7": {
+            "mapImage": "w7",
+            "zoom": 7,
+            "origin": [
+                21479,
+                7688
+            ],
+            "scale": 1,
+            "scaleWidth": 104,
+            "distance": "50 km",
+            "labels": [
+                {
+                    "name": "Workuta",
+                    "x": 698,
+                    "y": 381,
+                    "kind": "water"
+                },
+                {
+                    "name": "Ussa",
+                    "x": 202,
+                    "y": 589,
+                    "kind": "water"
+                }
+            ],
+            "links": [
+                {
+                    "name": "Workuta",
+                    "x": 733,
+                    "y": 274,
+                    "target": "w8",
+                    "labelX": 754,
+                    "labelY": 274,
+                    "width": 85,
+                    "kind": "old"
+                }
+            ]
+        },
+        "w8": {
+            "mapImage": "w8",
+            "zoom": 8,
+            "origin": [
+                43745,
+                15636
+            ],
+            "scale": 1,
+            "scaleWidth": 106,
+            "distance": "25 km",
+            "labels": [
+                {
+                    "name": "Workuta",
+                    "x": 609,
+                    "y": 502,
+                    "kind": "water"
+                },
+                {
+                    "name": "Ussa",
+                    "x": 434,
+                    "y": 673,
+                    "kind": "water"
+                }
+            ],
+            "links": [
+                {
+                    "name": "Workuta",
+                    "x": 680,
+                    "y": 288,
+                    "target": "w9",
+                    "labelX": 701,
+                    "labelY": 288,
+                    "width": 85,
+                    "kind": "old"
+                }
+            ]
+        },
+        "w9": {
+            "mapImage": "w9",
+            "zoom": 9,
+            "origin": [
+                88174,
+                31543
+            ],
+            "scale": 1,
+            "scaleWidth": 85,
+            "distance": "10 km",
+            "labels": [
+                {
+                    "name": "Workuta",
+                    "x": 534,
+                    "y": 673,
+                    "kind": "water"
+                },
+                {
+                    "name": "Ussa",
+                    "x": 688,
+                    "y": 502,
+                    "kind": "water"
+                }
+            ],
+            "links": [
+                {
+                    "name": "Workuta",
+                    "x": 676,
+                    "y": 305,
+                    "target": "w10",
+                    "labelX": 697,
+                    "labelY": 305,
+                    "width": 85,
+                    "kind": "old"
+                }
+            ]
+        },
+        "w10": {
+            "mapImage": "w10",
+            "zoom": 10,
+            "origin": [
+                177041,
+                63328
+            ],
+            "scale": 1,
+            "scaleWidth": 85,
+            "distance": "5 km",
+            "labels": [
+                {
+                    "name": "Workuta",
+                    "x": 475,
+                    "y": 670,
+                    "kind": "water"
+                },
+                {
+                    "name": "Ussa",
+                    "x": 891,
+                    "y": 595,
+                    "kind": "water"
+                }
+            ],
+            "links": [
+                {
+                    "name": "Workuta",
+                    "x": 658,
+                    "y": 368,
+                    "target": "w11",
+                    "labelX": 679,
+                    "labelY": 368,
+                    "width": 85,
+                    "kind": "old"
+                }
+            ]
+        },
+        "w11": {
+            "mapImage": "w11",
+            "zoom": 11,
+            "origin": [
+                354811,
+                127047
+            ],
+            "scale": 1,
+            "scaleWidth": 68,
+            "distance": "2 km",
+            "labels": [
+                {
+                    "name": "Workuta",
+                    "x": 259,
+                    "y": 658,
+                    "kind": "water"
+                }
+            ],
+            "links": [
+                {
+                    "name": "Workuta",
+                    "x": 588,
+                    "y": 346,
+                    "target": "w12",
+                    "labelX": 609,
+                    "labelY": 346,
+                    "width": 85,
+                    "kind": "old"
+                }
+            ]
+        },
+        "w12": {
+            "mapImage": "w12",
+            "zoom": 12,
+            "origin": [
+                710222,
+                254379
+            ],
+            "scale": 1,
+            "scaleWidth": 137,
+            "distance": "2 km",
+            "labels": [
+                {
+                    "name": "Workuta",
+                    "x": 614,
+                    "y": 116,
+                    "kind": "water"
+                }
+            ],
+            "links": [
+                {
+                    "name": "Workuta",
+                    "x": 576,
+                    "y": 406,
+                    "target": "w6",
+                    "labelX": 597,
+                    "labelY": 406,
+                    "width": 85,
+                    "kind": "old"
+                }
+            ]
+        },
+        "f6": {
+            "mapImage": "f6",
+            "zoom": 6,
+            "origin": [
+                10192,
+                4105
+            ],
+            "scale": 1,
+            "scaleWidth": 89,
+            "distance": "100 km",
+            "labels": [
+                {
+                    "name": "K O M I",
+                    "x": 402,
+                    "y": 193,
+                    "kind": "land",
+                    "target": "z5"
+                },
+                {
+                    "name": "U R A A L",
+                    "x": 714,
+                    "y": 269,
+                    "kind": "land",
+                    "target": "m1"
+                }
+            ],
+            "links": [
+                {
+                    "name": "Syktywkar",
+                    "x": 313,
+                    "y": 497,
+                    "target": "s6",
+                    "labelX": 334,
+                    "labelY": 497,
+                    "width": 98,
+                    "kind": "old"
+                },
+                {
+                    "name": "Uchta",
+                    "x": 444,
+                    "y": 309,
+                    "target": "u6",
+                    "labelX": 465,
+                    "labelY": 309,
+                    "width": 64,
+                    "kind": "old"
+                },
+                {
+                    "name": "Petschora",
+                    "x": 604,
+                    "y": 144,
+                    "target": "p6",
+                    "labelX": 488,
+                    "labelY": 144,
+                    "width": 95,
+                    "kind": "old"
+                },
+                {
+                    "name": "Manaraga",
+                    "x": 720,
+                    "y": 154,
+                    "target": "z6",
+                    "labelX": 741,
+                    "labelY": 154,
+                    "width": 105,
+                    "kind": "park"
+                },
+                {
+                    "name": "Manpupuner",
+                    "x": 699,
+                    "y": 440,
+                    "target": "f7",
+                    "labelX": 720,
+                    "labelY": 440,
+                    "width": 132,
+                    "kind": "park"
+                }
+            ]
+        },
+        "f7": {
+            "mapImage": "f7",
+            "zoom": 7,
+            "origin": [
+                21119,
+                8703
+            ],
+            "scale": 1,
+            "scaleWidth": 88,
+            "distance": "50 km",
+            "labels": [
+                {
+                    "name": "Petschora",
+                    "x": 387,
+                    "y": 274,
+                    "kind": "water"
+                }
+            ],
+            "links": [
+                {
+                    "name": "Uchta",
+                    "x": 153,
+                    "y": 125,
+                    "target": "u6",
+                    "labelX": 174,
+                    "labelY": 125,
+                    "width": 64,
+                    "kind": "old"
+                },
+                {
+                    "name": "Manpupuner",
+                    "x": 662,
+                    "y": 387,
+                    "target": "f8",
+                    "labelX": 683,
+                    "labelY": 387,
+                    "width": 132,
+                    "kind": "park"
+                }
+            ]
+        },
+        "f8": {
+            "mapImage": "f8",
+            "zoom": 8,
+            "origin": [
+                42865,
+                17769
+            ],
+            "scale": 1,
+            "scaleWidth": 88,
+            "distance": "25 km",
+            "labels": [
+                {
+                    "name": "Petschora",
+                    "x": 169,
+                    "y": 238,
+                    "kind": "water"
+                }
+            ],
+            "links": [
+                {
+                    "name": "Manpupuner",
+                    "x": 698,
+                    "y": 411,
+                    "target": "f9",
+                    "labelX": 719,
+                    "labelY": 411,
+                    "width": 132,
+                    "kind": "park"
+                }
+            ]
+        },
+        "f9": {
+            "mapImage": "f9",
+            "zoom": 9,
+            "origin": [
+                86454,
+                35955
+            ],
+            "scale": 1,
+            "scaleWidth": 141,
+            "distance": "20 km",
+            "labels": [
+                {
+                    "name": "Petschora",
+                    "x": 191,
+                    "y": 628,
+                    "kind": "water"
+                }
+            ],
+            "links": [
+                {
+                    "name": "Manpupuner",
+                    "x": 672,
+                    "y": 405,
+                    "target": "f10",
+                    "labelX": 693,
+                    "labelY": 405,
+                    "width": 132,
+                    "kind": "park"
+                }
+            ]
+        },
+        "f10": {
+            "mapImage": "f10",
+            "zoom": 10,
+            "origin": [
+                173580,
+                72314
+            ],
+            "scale": 1,
+            "scaleWidth": 141,
+            "distance": "10 km",
+            "labels": [
+                {
+                    "name": "Petschora",
+                    "x": 666,
+                    "y": 674,
+                    "kind": "water"
+                }
+            ],
+            "links": [
+                {
+                    "name": "Manpupuner",
+                    "x": 672,
+                    "y": 406,
+                    "target": "f11",
+                    "labelX": 693,
+                    "labelY": 406,
+                    "width": 132,
+                    "kind": "park"
+                }
+            ]
+        },
+        "f11": {
+            "mapImage": "f11",
+            "zoom": 11,
+            "origin": [
+                347873,
+                145033
+            ],
+            "scale": 1,
+            "scaleWidth": 141,
+            "distance": "5 km",
+            "labels": [
+                {
+                    "name": "Petschora",
+                    "x": 696,
+                    "y": 673,
+                    "kind": "water"
+                }
+            ],
+            "links": [
+                {
+                    "name": "Manpupuner",
+                    "x": 630,
+                    "y": 407,
+                    "target": "f12",
+                    "labelX": 651,
+                    "labelY": 407,
+                    "width": 132,
+                    "kind": "park"
+                }
+            ]
+        },
+        "f12": {
+            "mapImage": "f12",
+            "zoom": 12,
+            "origin": [
+                696430,
+                290473
+            ],
+            "scale": 1,
+            "scaleWidth": 112,
+            "distance": "2 km",
+            "labels": [
+                {
+                    "name": "Petschora",
+                    "x": 934,
+                    "y": 674,
+                    "kind": "water"
+                }
+            ],
+            "links": [
+                {
+                    "name": "Manpupuner",
+                    "x": 576,
+                    "y": 406,
+                    "target": "f6",
+                    "labelX": 597,
+                    "labelY": 406,
+                    "width": 132,
+                    "kind": "park"
+                }
+            ]
+        }
+    },
+    "sections": {
+        "owned": {
+            "group": "Zugang",
+            "name": "Freigeschaltet",
+            "view": "z4",
+            "title": "Komi ist offen",
+            "year": "2556",
+            "caption": "KOMI   /   FREIGESCHALTET",
+            "description": "Alle Zoomstufen sind freigeschaltet. Wähle eine frühere Stadt, erkunde die Steinsäulen von Manpupuner oder lies, was Matt und seine Begleiter am Ural erlebten.",
+            "url": "https://de.maddraxikon.com/index.php?title=Ruland",
+            "oldid": 125887,
+            "next": "z4",
+            "nextLabel": "Zur Karte von Komi",
+            "stamp": "REPUBLIK KOMI   ·   2556",
+            "actions": [
+                {
+                    "name": "Komi erkunden",
+                    "x": 576,
+                    "y": 737,
+                    "target": "z4"
+                }
+            ]
+        },
+        "z4": {
+            "group": "Karte",
+            "name": "Z4 · Lage",
+            "view": "z4",
+            "title": "Republik Komi",
+            "year": "2556",
+            "caption": "RULAND   /   2556",
+            "description": "Komi liegt im Westen Rulands. Den östlichen Rand bildet der Ural. Die braunen Zeichen markieren frühere Städte. Ihr Schicksal im Jahr 2556 ist unbekannt.",
+            "url": "https://de.maddraxikon.com/index.php?title=Ruland",
+            "oldid": 125887,
+            "next": "z5",
+            "nextLabel": "Komi vergrößern",
+            "stamp": "REPUBLIK KOMI   ·   2556",
+            "actions": [
+                {
+                    "name": "Uraal im Maddraxikon",
+                    "x": 576,
+                    "y": 737,
+                    "target": "m1"
+                }
+            ]
+        },
+        "z5": {
+            "group": "Karte",
+            "name": "Z5 · Gebiet",
+            "view": "z5",
+            "title": "Westlich des Ural",
+            "year": "2556",
+            "caption": "KOMI   /   GEOGRAFIE",
+            "description": "Von Syktywkar im Südwesten bis Workuta im Nordosten reicht das Gebiet. Im Osten liegen zwei markante Ziele im Gebirge, Manaraga und Manpupuner.",
+            "url": "https://tourism.rkomi.ru/en/about/cities",
+            "sourceLabel": "Republik Komi",
+            "next": "z6",
+            "nextLabel": "Zum Ural",
+            "stamp": "REPUBLIK KOMI   ·   2556",
+            "actions": [
+                {
+                    "name": "Zu den Steinsäulen",
+                    "x": 576,
+                    "y": 737,
+                    "target": "f6"
+                }
+            ]
+        },
+        "z6": {
+            "group": "Karte",
+            "name": "Z6 · Ural",
+            "view": "z6",
+            "title": "Der Uraal",
+            "year": "2556",
+            "caption": "RULAND   /   MX 97",
+            "description": "Matt Drax und Dave McKenzie nannten den Ural »Uraal«. Der Gebirgszug reicht weit über Komi hinaus. Das Maddraxikon erwähnt zwei Übergänge.",
+            "url": "https://de.maddraxikon.com/index.php?title=Ural",
+            "oldid": 124483,
+            "next": "z7",
+            "nextLabel": "Zum Westhang",
+            "stamp": "KOMI · URAL   ·   2556",
+            "actions": [
+                {
+                    "name": "Zum Gipfel · Z12",
+                    "x": 576,
+                    "y": 737,
+                    "target": "z12"
+                }
+            ]
+        },
+        "z7": {
+            "group": "Karte",
+            "name": "Z7 · Westhang",
+            "view": "z7",
+            "title": "Hinter den Wäldern",
+            "year": "2556",
+            "caption": "URAL   /   MX 86",
+            "description": "Von Westen wirkt der Gebirgskamm wie eine Mauer. Dichte Wälder und Spalten im Hang erschweren den Aufstieg. So beschreibt MX 86 den Ural.",
+            "url": "https://de.maddraxikon.com/index.php?title=Ural",
+            "oldid": 124483,
+            "next": "z8",
+            "nextLabel": "Ins Gebirge",
+            "stamp": "KOMI · URAL   ·   2556",
+            "actions": [
+                {
+                    "name": "Zum Gipfel · Z12",
+                    "x": 576,
+                    "y": 737,
+                    "target": "z12"
+                }
+            ]
+        },
+        "z8": {
+            "group": "Karte",
+            "name": "Z8 · Gebirge",
+            "view": "z8",
+            "title": "Im Norden des Ural",
+            "year": "2556",
+            "caption": "KOMI   /   GEOGRAFIE",
+            "description": "Östlich der Petschora steigt der Ural an. Der Ausschnitt führt zum Manaraga. Der Gipfel dient hier zur Orientierung im Gebirge.",
+            "url": "https://en.wikipedia.org/wiki/Manaraga",
+            "sourceLabel": "Geografie · Manaraga",
+            "next": "z9",
+            "nextLabel": "Zum Nationalpark",
+            "stamp": "KOMI · URAL   ·   2556",
+            "actions": [
+                {
+                    "name": "Zum Gipfel · Z12",
+                    "x": 576,
+                    "y": 737,
+                    "target": "z12"
+                }
+            ]
+        },
+        "z9": {
+            "group": "Karte",
+            "name": "Z9 · Jugyd Wa",
+            "view": "z9",
+            "title": "Jugyd Wa",
+            "year": "2556",
+            "caption": "KOMI   /   NATURRAUM",
+            "description": "Der Manaraga liegt im Nationalpark Jugyd Wa. Die Wälder des Parks und des Reservats Petschora-Ilytsch gehören zum UNESCO-Weltnaturerbe.",
+            "url": "https://whc.unesco.org/en/list/719/",
+            "sourceLabel": "UNESCO",
+            "next": "z10",
+            "nextLabel": "Zum Bergkamm",
+            "stamp": "MANARAGA   ·   2556",
+            "actions": [
+                {
+                    "name": "Zum Gipfel · Z12",
+                    "x": 576,
+                    "y": 737,
+                    "target": "z12"
+                }
+            ]
+        },
+        "z10": {
+            "group": "Karte",
+            "name": "Z10 · Bergkamm",
+            "view": "z10",
+            "title": "Am Manaraga",
+            "year": "2556",
+            "caption": "KOMI   /   NATURRAUM",
+            "description": "An den Hängen des Manaraga wachsen Gräser. Weiter oben tritt der Fels hervor und bildet den gezackten Kamm des Berges.",
+            "url": "https://en.wikipedia.org/wiki/Manaraga",
+            "sourceLabel": "Geografie · Manaraga",
+            "next": "z11",
+            "nextLabel": "Zum Gipfelgrat",
+            "stamp": "MANARAGA   ·   2556",
+            "actions": [
+                {
+                    "name": "Zum Gipfel · Z12",
+                    "x": 576,
+                    "y": 737,
+                    "target": "z12"
+                }
+            ]
+        },
+        "z11": {
+            "group": "Karte",
+            "name": "Z11 · Gipfelgrat",
+            "view": "z11",
+            "title": "Die Bärentatze",
+            "year": "2556",
+            "caption": "KOMI   /   NATURRAUM",
+            "description": "Die Felszacken am Gipfel erinnern an die Krallen eines Bären. Der nenzische Name Manaraga bedeutet »Bärentatze«.",
+            "url": "https://en.wikipedia.org/wiki/Manaraga",
+            "sourceLabel": "Geografie · Manaraga",
+            "next": "z12",
+            "nextLabel": "Manaraga in Z12",
+            "stamp": "MANARAGA   ·   2556",
+            "actions": [
+                {
+                    "name": "Zum Gipfel · Z12",
+                    "x": 576,
+                    "y": 737,
+                    "target": "z12"
+                }
+            ]
+        },
+        "z12": {
+            "group": "Karte",
+            "name": "Z12 · Manaraga",
+            "view": "z12",
+            "title": "Manaraga",
+            "year": "2556",
+            "caption": "KOMI   /   GIPFEL   ·   Z12",
+            "description": "65,044° N · 59,755° O\nDer Berg markiert das Ziel dieser Zoomfolge. Für den Gipfel selbst ist im Maddraxikon kein Ereignis belegt.",
+            "url": "https://en.wikipedia.org/wiki/Manaraga",
+            "sourceLabel": "Geografie · Manaraga",
+            "next": "s6",
+            "nextLabel": "Weiter nach Syktywkar",
+            "stamp": "MANARAGA   ·   2556",
+            "actions": [
+                {
+                    "name": "Zur Republik Komi",
+                    "x": 576,
+                    "y": 737,
+                    "target": "z4"
+                }
+            ]
+        },
+        "s6": {
+            "group": "Syktywkar",
+            "name": "Z6 · Südwesten",
+            "view": "s6",
+            "title": "Der Süden Komis",
+            "year": "2556",
+            "caption": "KOMI   /   FRÜHERER ORT",
+            "description": "Syktywkar war die Hauptstadt der Republik Komi. Sie lag im Südwesten, weit entfernt von den Höhen des Ural im Osten.",
+            "url": "https://tourism.rkomi.ru/en/about/cities",
+            "sourceLabel": "Republik Komi",
+            "next": "s7",
+            "nextLabel": "Zum Flussgebiet",
+            "stamp": "SYKTYWKAR   ·   2556",
+            "actions": [
+                {
+                    "name": "Direkt zu Syktywkar · Z12",
+                    "x": 576,
+                    "y": 737,
+                    "target": "s12"
+                }
+            ]
+        },
+        "s7": {
+            "group": "Syktywkar",
+            "name": "Z7 · Flüsse",
+            "view": "s7",
+            "title": "Zum Weißen Meer",
+            "year": "2556",
+            "caption": "KOMI   /   FRÜHERER ORT",
+            "description": "Das Wasser der Sysola fließt über die Wytschegda und die Nördliche Dwina in das Weiße Meer. An der ersten Flussmündung lag Syktywkar.",
+            "url": "https://en.wikipedia.org/wiki/Sysola",
+            "sourceLabel": "Geografie · Sysola",
+            "next": "s8",
+            "nextLabel": "Zur Wytschegda",
+            "stamp": "SYKTYWKAR   ·   2556",
+            "actions": [
+                {
+                    "name": "Direkt zu Syktywkar · Z12",
+                    "x": 576,
+                    "y": 737,
+                    "target": "s12"
+                }
+            ]
+        },
+        "s8": {
+            "group": "Syktywkar",
+            "name": "Z8 · Wytschegda",
+            "view": "s8",
+            "title": "An zwei Flüssen",
+            "year": "2556",
+            "caption": "KOMI   /   FRÜHERER ORT",
+            "description": "Bei Syktywkar mündet die kleinere Sysola in die Wytschegda. Von dort windet sich die Wytschegda weiter nach Westen.",
+            "url": "https://en.wikipedia.org/wiki/Syktyvkar",
+            "sourceLabel": "Geografie · Syktywkar",
+            "next": "s9",
+            "nextLabel": "Zur Sysola",
+            "stamp": "SYKTYWKAR   ·   2556",
+            "actions": [
+                {
+                    "name": "Direkt zu Syktywkar · Z12",
+                    "x": 576,
+                    "y": 737,
+                    "target": "s12"
+                }
+            ]
+        },
+        "s9": {
+            "group": "Syktywkar",
+            "name": "Z9 · Sysola",
+            "view": "s9",
+            "title": "Die Sysola",
+            "year": "2556",
+            "caption": "KOMI   /   FRÜHERER ORT",
+            "description": "Der Fluss gab der Stadt ihren Namen. In der Sprache der Komi bedeutet Syktywkar etwa »Stadt an der Sysola«.",
+            "url": "https://en.wikipedia.org/wiki/Syktyvkar",
+            "sourceLabel": "Geografie · Syktywkar",
+            "next": "s10",
+            "nextLabel": "Zur Mündung",
+            "stamp": "SYKTYWKAR   ·   2556",
+            "actions": [
+                {
+                    "name": "Direkt zu Syktywkar · Z12",
+                    "x": 576,
+                    "y": 737,
+                    "target": "s12"
+                }
+            ]
+        },
+        "s10": {
+            "group": "Syktywkar",
+            "name": "Z10 · Mündung",
+            "view": "s10",
+            "title": "Ust-Syssolsk",
+            "year": "2556",
+            "caption": "KOMI   /   FRÜHERER ORT",
+            "description": "Der ältere Stadtname Ust-Syssolsk verweist auf die Mündung der Sysola. Die Stadt erhielt 1780 das Stadtrecht.",
+            "url": "https://en.wikipedia.org/wiki/Syktyvkar",
+            "sourceLabel": "Geografie · Syktywkar",
+            "next": "s11",
+            "nextLabel": "Zum Stadtgebiet",
+            "stamp": "SYKTYWKAR   ·   2556",
+            "actions": [
+                {
+                    "name": "Direkt zu Syktywkar · Z12",
+                    "x": 576,
+                    "y": 737,
+                    "target": "s12"
+                }
+            ]
+        },
+        "s11": {
+            "group": "Syktywkar",
+            "name": "Z11 · Stadtgebiet",
+            "view": "s11",
+            "title": "Ein neuer Name",
+            "year": "2556",
+            "caption": "KOMI   /   FRÜHERER ORT",
+            "description": "Zum 150. Jubiläum des Stadtrechts erhielt die Stadt 1930 ihren Namen Syktywkar. Das braune Ortszeichen zeigt ihre frühere Lage.",
+            "url": "https://en.wikipedia.org/wiki/Syktyvkar",
+            "sourceLabel": "Geografie · Syktywkar",
+            "next": "s12",
+            "nextLabel": "Syktywkar in Z12",
+            "stamp": "SYKTYWKAR   ·   2556",
+            "actions": [
+                {
+                    "name": "Direkt zu Syktywkar · Z12",
+                    "x": 576,
+                    "y": 737,
+                    "target": "s12"
+                }
+            ]
+        },
+        "s12": {
+            "group": "Syktywkar",
+            "name": "Z12 · Syktywkar",
+            "view": "s12",
+            "title": "Syktywkar",
+            "year": "2556",
+            "caption": "KOMI   /   FRÜHERER ORT",
+            "description": "61,667° N · 50,817° O\nHier lag die frühere Hauptstadt. Ob im Jahr 2556 noch Menschen an der Mündung der Sysola leben, ist offen.",
+            "url": "https://en.wikipedia.org/wiki/Syktyvkar",
+            "sourceLabel": "Geografie · Syktywkar",
+            "next": "u6",
+            "nextLabel": "Weiter nach Uchta",
+            "stamp": "SYKTYWKAR   ·   2556",
+            "actions": [
+                {
+                    "name": "Zur Republik Komi",
+                    "x": 576,
+                    "y": 737,
+                    "target": "z4"
+                }
+            ]
+        },
+        "u6": {
+            "group": "Uchta",
+            "name": "Z6 · Zentrum",
+            "view": "u6",
+            "title": "Im Herzen Komis",
+            "year": "2556",
+            "caption": "KOMI   /   FRÜHERER ORT",
+            "description": "Zwischen Syktywkar im Südwesten und der Stadt Petschora im Nordosten lag Uchta. Die Region war für ihre Öl- und Gasvorkommen bekannt.",
+            "url": "https://tourism.rkomi.ru/en/about/cities",
+            "sourceLabel": "Republik Komi",
+            "next": "u7",
+            "nextLabel": "Zum Flusstal",
+            "stamp": "UCHTA   ·   2556",
+            "actions": [
+                {
+                    "name": "Direkt zu Uchta · Z12",
+                    "x": 576,
+                    "y": 737,
+                    "target": "u12"
+                }
+            ]
+        },
+        "u7": {
+            "group": "Uchta",
+            "name": "Z7 · Flusstal",
+            "view": "u7",
+            "title": "Fluss und Stadt",
+            "year": "2556",
+            "caption": "KOMI   /   FRÜHERER ORT",
+            "description": "Der Fluss Uchta trägt denselben Namen wie die frühere Stadt. Sein Tal führt durch den mittleren Teil der Republik.",
+            "url": "https://de.wikipedia.org/wiki/Uchta",
+            "sourceLabel": "Geografie · Uchta",
+            "next": "u8",
+            "nextLabel": "Zum Rohstoffgebiet",
+            "stamp": "UCHTA   ·   2556",
+            "actions": [
+                {
+                    "name": "Direkt zu Uchta · Z12",
+                    "x": 576,
+                    "y": 737,
+                    "target": "u12"
+                }
+            ]
+        },
+        "u8": {
+            "group": "Uchta",
+            "name": "Z8 · Vorkommen",
+            "view": "u8",
+            "title": "Öl und Gas",
+            "year": "2556",
+            "caption": "KOMI   /   FRÜHERER ORT",
+            "description": "Unter dem Land um Uchta liegen Erdöl und Erdgas. Die Erschließung der Rohstoffvorkommen prägte das Wachstum der Stadt in den 1930er-Jahren.",
+            "url": "https://de.wikipedia.org/wiki/Uchta",
+            "sourceLabel": "Geografie · Uchta",
+            "next": "u9",
+            "nextLabel": "Zur ersten Siedlung",
+            "stamp": "UCHTA   ·   2556",
+            "actions": [
+                {
+                    "name": "Direkt zu Uchta · Z12",
+                    "x": 576,
+                    "y": 737,
+                    "target": "u12"
+                }
+            ]
+        },
+        "u9": {
+            "group": "Uchta",
+            "name": "Z9 · Tschibju",
+            "view": "u9",
+            "title": "Tschibju",
+            "year": "2556",
+            "caption": "KOMI   /   FRÜHERER ORT",
+            "description": "Die Siedlung, aus der Uchta hervorging, hieß zunächst Tschibju. Sie wurde am 21. August 1929 gegründet.",
+            "url": "https://de.wikipedia.org/wiki/Uchta",
+            "sourceLabel": "Geografie · Uchta",
+            "next": "u10",
+            "nextLabel": "Zum Aufbau der Stadt",
+            "stamp": "UCHTA   ·   2556",
+            "actions": [
+                {
+                    "name": "Direkt zu Uchta · Z12",
+                    "x": 576,
+                    "y": 737,
+                    "target": "u12"
+                }
+            ]
+        },
+        "u10": {
+            "group": "Uchta",
+            "name": "Z10 · Aufbau",
+            "view": "u10",
+            "title": "Zwangsarbeit",
+            "year": "2556",
+            "caption": "KOMI   /   FRÜHERER ORT",
+            "description": "Strafgefangene mussten einen großen Teil der Arbeit beim Aufbau von Uchta leisten. In der Stadt entstanden Wohnviertel und Fabriken.",
+            "url": "https://de.wikipedia.org/wiki/Uchta",
+            "sourceLabel": "Geografie · Uchta",
+            "next": "u11",
+            "nextLabel": "Zum Stadtgebiet",
+            "stamp": "UCHTA   ·   2556",
+            "actions": [
+                {
+                    "name": "Direkt zu Uchta · Z12",
+                    "x": 576,
+                    "y": 737,
+                    "target": "u12"
+                }
+            ]
+        },
+        "u11": {
+            "group": "Uchta",
+            "name": "Z11 · Stadtgebiet",
+            "view": "u11",
+            "title": "Stadtrecht",
+            "year": "2556",
+            "caption": "KOMI   /   FRÜHERER ORT",
+            "description": "1943 erhielt Uchta das Stadtrecht. Die Verarbeitung von Erdöl, Holz und Metall prägte die Stadt über Jahrzehnte.",
+            "url": "https://de.wikipedia.org/wiki/Uchta",
+            "sourceLabel": "Geografie · Uchta",
+            "next": "u12",
+            "nextLabel": "Uchta in Z12",
+            "stamp": "UCHTA   ·   2556",
+            "actions": [
+                {
+                    "name": "Direkt zu Uchta · Z12",
+                    "x": 576,
+                    "y": 737,
+                    "target": "u12"
+                }
+            ]
+        },
+        "u12": {
+            "group": "Uchta",
+            "name": "Z12 · Uchta",
+            "view": "u12",
+            "title": "Uchta",
+            "year": "2556",
+            "caption": "KOMI   /   FRÜHERER ORT",
+            "description": "63,567° N · 53,700° O\nDie Karte zeigt den früheren Stadtstandort am Fluss. Für 2556 fehlen Angaben zum Zustand der Industrieanlagen.",
+            "url": "https://de.wikipedia.org/wiki/Uchta",
+            "sourceLabel": "Geografie · Uchta",
+            "next": "p6",
+            "nextLabel": "Weiter nach Petschora",
+            "stamp": "UCHTA   ·   2556",
+            "actions": [
+                {
+                    "name": "Zur Republik Komi",
+                    "x": 576,
+                    "y": 737,
+                    "target": "z4"
+                }
+            ]
+        },
+        "p6": {
+            "group": "Petschora",
+            "name": "Z6 · Flussland",
+            "view": "p6",
+            "title": "Das Flussland",
+            "year": "2556",
+            "caption": "KOMI   /   FRÜHERER ORT",
+            "description": "Westlich des Ural durchzieht die Petschora das Gebiet von Komi. Eine Stadt an ihrem rechten Ufer trug den gleichen Namen.",
+            "url": "https://de.wikipedia.org/wiki/Petschora",
+            "sourceLabel": "Geografie · Petschora",
+            "next": "p7",
+            "nextLabel": "Zum Flusslauf",
+            "stamp": "PETSCHORA   ·   2556",
+            "actions": [
+                {
+                    "name": "Direkt zu Petschora · Z12",
+                    "x": 576,
+                    "y": 737,
+                    "target": "p12"
+                }
+            ]
+        },
+        "p7": {
+            "group": "Petschora",
+            "name": "Z7 · Petschora",
+            "view": "p7",
+            "title": "Aus dem Ural",
+            "year": "2556",
+            "caption": "KOMI   /   FRÜHERER ORT",
+            "description": "Die Petschora entspringt im nördlichen Ural. Sie fließt durch die Republik Komi und erreicht weit im Norden das Meer.",
+            "url": "https://de.wikipedia.org/wiki/Petschora_(Fluss)",
+            "sourceLabel": "Geografie · Flusslauf",
+            "next": "p8",
+            "nextLabel": "Zur Flussschleife",
+            "stamp": "PETSCHORA   ·   2556",
+            "actions": [
+                {
+                    "name": "Direkt zu Petschora · Z12",
+                    "x": 576,
+                    "y": 737,
+                    "target": "p12"
+                }
+            ]
+        },
+        "p8": {
+            "group": "Petschora",
+            "name": "Z8 · Flussbogen",
+            "view": "p8",
+            "title": "Am rechten Ufer",
+            "year": "2556",
+            "caption": "KOMI   /   FRÜHERER ORT",
+            "description": "In einer weiten Flussschleife lag die Stadt Petschora. Die Hauptstadt Syktywkar befand sich knapp 590 Kilometer südwestlich von hier.",
+            "url": "https://de.wikipedia.org/wiki/Petschora",
+            "sourceLabel": "Geografie · Petschora",
+            "next": "p9",
+            "nextLabel": "Zur Eisenbahn",
+            "stamp": "PETSCHORA   ·   2556",
+            "actions": [
+                {
+                    "name": "Direkt zu Petschora · Z12",
+                    "x": 576,
+                    "y": 737,
+                    "target": "p12"
+                }
+            ]
+        },
+        "p9": {
+            "group": "Petschora",
+            "name": "Z9 · Eisenbahn",
+            "view": "p9",
+            "title": "Die Petschora-Bahn",
+            "year": "2556",
+            "caption": "KOMI   /   FRÜHERER ORT",
+            "description": "Beim Bau der Bahnstrecke ab 1937 entstand der Ort Petschora. Zehntausende Häftlinge des Gulag mussten am Bau der Strecke mitarbeiten.",
+            "url": "https://de.wikipedia.org/wiki/Petschora",
+            "sourceLabel": "Geografie · Petschora",
+            "next": "p10",
+            "nextLabel": "Zum Binnenhafen",
+            "stamp": "PETSCHORA   ·   2556",
+            "actions": [
+                {
+                    "name": "Direkt zu Petschora · Z12",
+                    "x": 576,
+                    "y": 737,
+                    "target": "p12"
+                }
+            ]
+        },
+        "p10": {
+            "group": "Petschora",
+            "name": "Z10 · Binnenhafen",
+            "view": "p10",
+            "title": "Vom Zug aufs Schiff",
+            "year": "2556",
+            "caption": "KOMI   /   FRÜHERER ORT",
+            "description": "Am Binnenhafen von Petschora verluden Arbeiter Steinkohle aus Eisenbahnwaggons auf Schiffe. Die Siedlungen am Hafen und am Bahnhof wuchsen.",
+            "url": "https://de.wikipedia.org/wiki/Petschora",
+            "sourceLabel": "Geografie · Petschora",
+            "next": "p11",
+            "nextLabel": "Zum Stadtgebiet",
+            "stamp": "PETSCHORA   ·   2556",
+            "actions": [
+                {
+                    "name": "Direkt zu Petschora · Z12",
+                    "x": 576,
+                    "y": 737,
+                    "target": "p12"
+                }
+            ]
+        },
+        "p11": {
+            "group": "Petschora",
+            "name": "Z11 · Stadtgebiet",
+            "view": "p11",
+            "title": "Eine Stadt entsteht",
+            "year": "2556",
+            "caption": "KOMI   /   FRÜHERER ORT",
+            "description": "1949 vereinigten sich die beiden Siedlungen zur Stadt Petschora. Der Fluss blieb für den Gütertransport ebenso wichtig wie die Bahn.",
+            "url": "https://de.wikipedia.org/wiki/Petschora",
+            "sourceLabel": "Geografie · Petschora",
+            "next": "p12",
+            "nextLabel": "Petschora in Z12",
+            "stamp": "PETSCHORA   ·   2556",
+            "actions": [
+                {
+                    "name": "Direkt zu Petschora · Z12",
+                    "x": 576,
+                    "y": 737,
+                    "target": "p12"
+                }
+            ]
+        },
+        "p12": {
+            "group": "Petschora",
+            "name": "Z12 · Stadt",
+            "view": "p12",
+            "title": "Petschora",
+            "year": "2556",
+            "caption": "KOMI   /   FRÜHERER ORT",
+            "description": "65,133° N · 57,217° O\nDas Ortszeichen steht am früheren Stadtstandort. Ob Hafen und Bahn im Jahr 2556 noch bestehen, ist unbekannt.",
+            "url": "https://de.wikipedia.org/wiki/Petschora",
+            "sourceLabel": "Geografie · Petschora",
+            "next": "w6",
+            "nextLabel": "Weiter nach Workuta",
+            "stamp": "PETSCHORA   ·   2556",
+            "actions": [
+                {
+                    "name": "Zur Republik Komi",
+                    "x": 576,
+                    "y": 737,
+                    "target": "z4"
+                }
+            ]
+        },
+        "w6": {
+            "group": "Workuta",
+            "name": "Z6 · Nordosten",
+            "view": "w6",
+            "title": "Im hohen Norden",
+            "year": "2556",
+            "caption": "KOMI   /   FRÜHERER ORT",
+            "description": "Workuta lag rund 150 Kilometer nördlich des Polarkreises. Zwischen der Stadt und dem Nordmeer erstreckte sich die Tundra.",
+            "url": "https://tourism.rkomi.ru/en/about/cities",
+            "sourceLabel": "Republik Komi",
+            "next": "w7",
+            "nextLabel": "Zur Tundra",
+            "stamp": "WORKUTA   ·   2556",
+            "actions": [
+                {
+                    "name": "Direkt zu Workuta · Z12",
+                    "x": 576,
+                    "y": 737,
+                    "target": "w12"
+                }
+            ]
+        },
+        "w7": {
+            "group": "Workuta",
+            "name": "Z7 · Tundra",
+            "view": "w7",
+            "title": "Im Dauerfrost",
+            "year": "2556",
+            "caption": "KOMI   /   FRÜHERER ORT",
+            "description": "Im Nordosten Komis liegt unter der Tundra ganzjährig gefrorener Boden. In dieser Landschaft entstand die Bergbaustadt Workuta.",
+            "url": "https://tourism.rkomi.ru/en/about/cities",
+            "sourceLabel": "Republik Komi",
+            "next": "w8",
+            "nextLabel": "Zum Fluss",
+            "stamp": "WORKUTA   ·   2556",
+            "actions": [
+                {
+                    "name": "Direkt zu Workuta · Z12",
+                    "x": 576,
+                    "y": 737,
+                    "target": "w12"
+                }
+            ]
+        },
+        "w8": {
+            "group": "Workuta",
+            "name": "Z8 · Fluss",
+            "view": "w8",
+            "title": "Die Workuta",
+            "year": "2556",
+            "caption": "KOMI   /   FRÜHERER ORT",
+            "description": "Ein Fluss am nördlichen Ende des Ural gab der Stadt ihren Namen. An seinen Ufern förderten Bergleute Steinkohle.",
+            "url": "https://de.wikipedia.org/wiki/Workuta",
+            "sourceLabel": "Geografie · Workuta",
+            "next": "w9",
+            "nextLabel": "Zum Kohlerevier",
+            "stamp": "WORKUTA   ·   2556",
+            "actions": [
+                {
+                    "name": "Direkt zu Workuta · Z12",
+                    "x": 576,
+                    "y": 737,
+                    "target": "w12"
+                }
+            ]
+        },
+        "w9": {
+            "group": "Workuta",
+            "name": "Z9 · Bergbau",
+            "view": "w9",
+            "title": "Das Kohlerevier",
+            "year": "2556",
+            "caption": "KOMI   /   FRÜHERER ORT",
+            "description": "Die Kohle unter der Tundra machte Workuta zum Bergbaurevier. Viele der Menschen, die hier arbeiten mussten, waren Häftlinge des Gulag.",
+            "url": "https://de.wikipedia.org/wiki/Workuta",
+            "sourceLabel": "Geografie · Workuta",
+            "next": "w10",
+            "nextLabel": "Zur Bahnverbindung",
+            "stamp": "WORKUTA   ·   2556",
+            "actions": [
+                {
+                    "name": "Direkt zu Workuta · Z12",
+                    "x": 576,
+                    "y": 737,
+                    "target": "w12"
+                }
+            ]
+        },
+        "w10": {
+            "group": "Workuta",
+            "name": "Z10 · Eisenbahn",
+            "view": "w10",
+            "title": "Der Weg nach Süden",
+            "year": "2556",
+            "caption": "KOMI   /   FRÜHERER ORT",
+            "description": "Gefangene bauten die Bahnverbindung nach Süden. Seit 1941 war Workuta an die Petschora-Bahn angeschlossen.",
+            "url": "https://de.wikipedia.org/wiki/Workuta",
+            "sourceLabel": "Geografie · Workuta",
+            "next": "w11",
+            "nextLabel": "Zum Stadtgebiet",
+            "stamp": "WORKUTA   ·   2556",
+            "actions": [
+                {
+                    "name": "Direkt zu Workuta · Z12",
+                    "x": 576,
+                    "y": 737,
+                    "target": "w12"
+                }
+            ]
+        },
+        "w11": {
+            "group": "Workuta",
+            "name": "Z11 · Stadtgebiet",
+            "view": "w11",
+            "title": "Workutas Lager",
+            "year": "2556",
+            "caption": "KOMI   /   FRÜHERER ORT",
+            "description": "1943 erhielt Workuta Stadtrecht. Zehn Jahre später erhoben sich Häftlinge gegen die Bedingungen in den Arbeitslagern.",
+            "url": "https://de.wikipedia.org/wiki/Workuta",
+            "sourceLabel": "Geografie · Workuta",
+            "next": "w12",
+            "nextLabel": "Workuta in Z12",
+            "stamp": "WORKUTA   ·   2556",
+            "actions": [
+                {
+                    "name": "Direkt zu Workuta · Z12",
+                    "x": 576,
+                    "y": 737,
+                    "target": "w12"
+                }
+            ]
+        },
+        "w12": {
+            "group": "Workuta",
+            "name": "Z12 · Workuta",
+            "view": "w12",
+            "title": "Workuta",
+            "year": "2556",
+            "caption": "KOMI   /   FRÜHERER ORT",
+            "description": "67,500° N · 64,033° O\nHier lag die Bergbaustadt. Über die Stadt und ihre Gruben im Jahr 2556 liegen keine gesicherten Angaben vor.",
+            "url": "https://de.wikipedia.org/wiki/Workuta",
+            "sourceLabel": "Geografie · Workuta",
+            "next": "f6",
+            "nextLabel": "Weiter zu den Steinsäulen",
+            "stamp": "WORKUTA   ·   2556",
+            "actions": [
+                {
+                    "name": "Zur Republik Komi",
+                    "x": 576,
+                    "y": 737,
+                    "target": "z4"
+                }
+            ]
+        },
+        "f6": {
+            "group": "Manpupuner",
+            "name": "Z6 · Südosten",
+            "view": "f6",
+            "title": "Am Fuß des Ural",
+            "year": "2556",
+            "caption": "KOMI   /   NATURRAUM",
+            "description": "Im Südosten Komis liegt das Gebiet der oberen Petschora. Die Zoomfolge führt von den Wäldern in die Höhen des Ural.",
+            "url": "https://de.wikipedia.org/wiki/Petschora_(Fluss)",
+            "sourceLabel": "Geografie · Flusslauf",
+            "next": "f7",
+            "nextLabel": "Zu den Urwäldern",
+            "stamp": "MANPUPUNER   ·   2556",
+            "actions": [
+                {
+                    "name": "Direkt zu Manpupuner · Z12",
+                    "x": 576,
+                    "y": 737,
+                    "target": "f12"
+                }
+            ]
+        },
+        "f7": {
+            "group": "Manpupuner",
+            "name": "Z7 · Urwälder",
+            "view": "f7",
+            "title": "Die Wälder Komis",
+            "year": "2556",
+            "caption": "KOMI   /   NATURRAUM",
+            "description": "In den Urwäldern von Komi wechseln sich Nadelwälder, Moore, Seen und Flüsse ab. Das Reservat Petschora-Ilytsch schützt den südlichen Teil.",
+            "url": "https://whc.unesco.org/en/list/719/",
+            "sourceLabel": "UNESCO",
+            "next": "f8",
+            "nextLabel": "Zum Höhenzug",
+            "stamp": "MANPUPUNER   ·   2556",
+            "actions": [
+                {
+                    "name": "Direkt zu Manpupuner · Z12",
+                    "x": 576,
+                    "y": 737,
+                    "target": "f12"
+                }
+            ]
+        },
+        "f8": {
+            "group": "Manpupuner",
+            "name": "Z8 · Höhenzug",
+            "view": "f8",
+            "title": "Westlich des Kamms",
+            "year": "2556",
+            "caption": "KOMI   /   NATURRAUM",
+            "description": "Am Westhang des Ural liegt das Plateau von Manpupuner. Die Felsformation ist eines der auffälligsten natürlichen Wahrzeichen Komis.",
+            "url": "https://en.wikipedia.org/wiki/Manpupuner_rock_formations",
+            "sourceLabel": "Geografie · Manpupuner",
+            "next": "f9",
+            "nextLabel": "Auf das Plateau",
+            "stamp": "MANPUPUNER   ·   2556",
+            "actions": [
+                {
+                    "name": "Direkt zu Manpupuner · Z12",
+                    "x": 576,
+                    "y": 737,
+                    "target": "f12"
+                }
+            ]
+        },
+        "f9": {
+            "group": "Manpupuner",
+            "name": "Z9 · Plateau",
+            "view": "f9",
+            "title": "Auf dem Plateau",
+            "year": "2556",
+            "caption": "KOMI   /   NATURRAUM",
+            "description": "Sieben freistehende Steinsäulen erheben sich über die Hochfläche. Jede hat eine eigene Gestalt. Die größte ist über vierzig Meter hoch.",
+            "url": "https://en.wikipedia.org/wiki/Manpupuner_rock_formations",
+            "sourceLabel": "Geografie · Manpupuner",
+            "next": "f10",
+            "nextLabel": "Zur Verwitterung",
+            "stamp": "MANPUPUNER   ·   2556",
+            "actions": [
+                {
+                    "name": "Direkt zu Manpupuner · Z12",
+                    "x": 576,
+                    "y": 737,
+                    "target": "f12"
+                }
+            ]
+        },
+        "f10": {
+            "group": "Manpupuner",
+            "name": "Z10 · Gestein",
+            "view": "f10",
+            "title": "Was übrig blieb",
+            "year": "2556",
+            "caption": "KOMI   /   NATURRAUM",
+            "description": "Regen, Wind und Frost trugen über Millionen von Jahren das weichere Gestein ab. Die widerstandsfähigeren Teile blieben als Säulen stehen.",
+            "url": "https://en.wikipedia.org/wiki/Manpupuner_rock_formations",
+            "sourceLabel": "Geografie · Manpupuner",
+            "next": "f11",
+            "nextLabel": "Zu den sieben Säulen",
+            "stamp": "MANPUPUNER   ·   2556",
+            "actions": [
+                {
+                    "name": "Direkt zu Manpupuner · Z12",
+                    "x": 576,
+                    "y": 737,
+                    "target": "f12"
+                }
+            ]
+        },
+        "f11": {
+            "group": "Manpupuner",
+            "name": "Z11 · Steinsäulen",
+            "view": "f11",
+            "title": "Sechs und eine",
+            "year": "2556",
+            "caption": "KOMI   /   NATURRAUM",
+            "description": "Sechs der Säulen stehen dicht an der Kante des Plateaus. Die siebte steht abseits. Ihre Form erinnert an eine umgedrehte Flasche.",
+            "url": "https://en.wikipedia.org/wiki/Manpupuner_rock_formations",
+            "sourceLabel": "Geografie · Manpupuner",
+            "next": "f12",
+            "nextLabel": "Manpupuner in Z12",
+            "stamp": "MANPUPUNER   ·   2556",
+            "actions": [
+                {
+                    "name": "Direkt zu Manpupuner · Z12",
+                    "x": 576,
+                    "y": 737,
+                    "target": "f12"
+                }
+            ]
+        },
+        "f12": {
+            "group": "Manpupuner",
+            "name": "Z12 · Manpupuner",
+            "view": "f12",
+            "title": "Manpupuner",
+            "year": "2556",
+            "caption": "KOMI   /   NATURRAUM",
+            "description": "62,258° N · 59,298° O\nDas Zeichen markiert die Gruppe der sieben Steinsäulen. Das Maddraxikon nennt hier keinen eigenen Schauplatz.",
+            "url": "https://en.wikipedia.org/wiki/Manpupuner_rock_formations",
+            "sourceLabel": "Geografie · Manpupuner",
+            "next": "m1",
+            "nextLabel": "Zum Uraal im Maddraxikon",
+            "stamp": "MANPUPUNER   ·   2556",
+            "actions": [
+                {
+                    "name": "Zur Republik Komi",
+                    "x": 576,
+                    "y": 737,
+                    "target": "z4"
+                }
+            ]
+        },
+        "m1": {
+            "group": "Uraal",
+            "name": "MX 86 · ARET",
+            "view": "z5",
+            "title": "Der Tura-Pass",
+            "year": "2556",
+            "caption": "URAL   /   2519   ·   MX 86",
+            "description": "2519 bringt der verschollene ARET Matt und Aruula am Tura-Pass über den Ural. Die bisherige Reiseroute verläuft südlich von Komi.",
+            "url": "https://de.maddraxikon.com/index.php?title=Ural",
+            "oldid": 124483,
+            "next": "m2",
+            "nextLabel": "Woher kommt »Uraal«?",
+            "stamp": "REPUBLIK KOMI   ·   2556",
+            "actions": [
+                {
+                    "name": "Komi auf der Karte",
+                    "x": 576,
+                    "y": 737,
+                    "target": "z4"
+                }
+            ]
+        },
+        "m2": {
+            "group": "Uraal",
+            "name": "MX 97 · Name",
+            "view": "z6",
+            "title": "Zwei Namen",
+            "year": "2556",
+            "caption": "URAL   /   MX 97, 101, 124",
+            "description": "Matt und Dave McKenzie sagen »Uraal«. Die Daa’muren übernehmen von den Menschen die Bezeichnung »Ural«, wie MX 101 und MX 124 berichten.",
+            "url": "https://de.maddraxikon.com/index.php?title=Ural",
+            "oldid": 124483,
+            "next": "m3",
+            "nextLabel": "Zu den Bunkern",
+            "stamp": "URAL   ·   2556",
+            "actions": [
+                {
+                    "name": "Komi auf der Karte",
+                    "x": 576,
+                    "y": 737,
+                    "target": "z4"
+                }
+            ],
+            "links": [
+                {
+                    "name": "Syktywkar",
+                    "x": 281,
+                    "y": 701,
+                    "target": "s6",
+                    "labelX": 162,
+                    "labelY": 701,
+                    "width": 98,
+                    "kind": "old"
+                },
+                {
+                    "name": "Uchta",
+                    "x": 412,
+                    "y": 513,
+                    "target": "u6",
+                    "labelX": 433,
+                    "labelY": 513,
+                    "width": 64,
+                    "kind": "old"
+                },
+                {
+                    "name": "Petschora",
+                    "x": 572,
+                    "y": 348,
+                    "target": "p6",
+                    "labelX": 456,
+                    "labelY": 348,
+                    "width": 95,
+                    "kind": "old"
+                },
+                {
+                    "name": "Workuta",
+                    "x": 882,
+                    "y": 80,
+                    "target": "w6",
+                    "labelX": 903,
+                    "labelY": 80,
+                    "width": 85,
+                    "kind": "old"
+                },
+                {
+                    "name": "Manaraga",
+                    "x": 688,
+                    "y": 358,
+                    "target": "z6",
+                    "labelX": 709,
+                    "labelY": 358,
+                    "width": 105,
+                    "kind": "park"
+                },
+                {
+                    "name": "Manpupuner",
+                    "x": 667,
+                    "y": 644,
+                    "target": "f6",
+                    "labelX": 688,
+                    "labelY": 644,
+                    "width": 132,
+                    "kind": "park"
+                }
+            ]
+        },
+        "m3": {
+            "group": "Uraal",
+            "name": "MX 139 · Bunker",
+            "view": "z5",
+            "title": "Westlich des Ural",
+            "year": "2556",
+            "caption": "URAL   /   MX 139",
+            "description": "Westlich des Gebirges setzen Bunkerzivilisationen Allzweckpanzer ein. Eine genaue Lage dieser Bunker in der Republik Komi ist nicht überliefert.",
+            "url": "https://de.maddraxikon.com/index.php?title=Ural",
+            "oldid": 124483,
+            "next": "m4",
+            "nextLabel": "Zu Pridens Regimentern",
+            "stamp": "REPUBLIK KOMI   ·   2556",
+            "actions": [
+                {
+                    "name": "Komi auf der Karte",
+                    "x": 576,
+                    "y": 737,
+                    "target": "z4"
+                }
+            ]
+        },
+        "m4": {
+            "group": "Uraal",
+            "name": "MX 148 · Perm",
+            "view": "z4",
+            "title": "Bei Perm",
+            "year": "2556",
+            "caption": "HARMAGEDON   /   MX 148",
+            "description": "Ende September 2521 erreichen Priden und Mr. Black den Ural auf Höhe von Perm. Ihre Truppen überqueren das Gebirge in dreizehn Regimentern.",
+            "url": "https://de.maddraxikon.com/index.php?title=Ural",
+            "oldid": 124483,
+            "next": "m5",
+            "nextLabel": "Zu Radeks Aufstieg",
+            "stamp": "REPUBLIK KOMI   ·   2556",
+            "actions": [
+                {
+                    "name": "Komi auf der Karte",
+                    "x": 576,
+                    "y": 737,
+                    "target": "z4"
+                }
+            ]
+        },
+        "m5": {
+            "group": "Uraal",
+            "name": "MX 148 · Pass",
+            "view": "z5",
+            "title": "Der Osijanka-Pass",
+            "year": "2556",
+            "caption": "URAL   /   2521   ·   MX 148",
+            "description": "Weiter nördlich befiehlt Radek den Nosfera Anfang Oktober 2521 den Aufstieg zum Osijanka-Pass. Die genaue Lage des Übergangs bleibt offen.",
+            "url": "https://de.maddraxikon.com/index.php?title=Ural",
+            "oldid": 124483,
+            "next": "m6",
+            "nextLabel": "Zur Explosion am Kratersee",
+            "stamp": "REPUBLIK KOMI   ·   2556",
+            "actions": [
+                {
+                    "name": "Komi auf der Karte",
+                    "x": 576,
+                    "y": 737,
+                    "target": "z4"
+                }
+            ]
+        },
+        "m6": {
+            "group": "Uraal",
+            "name": "MX 150 · Folgen",
+            "view": "z4",
+            "title": "Bis an den Ural",
+            "year": "2556",
+            "caption": "KRATERSEE   /   MX 150",
+            "description": "Die Explosion am Kratersee verwüstet das Land westwärts bis zum Ural. Was mit einzelnen Orten in Komi geschah, bleibt offen.",
+            "url": "https://de.maddraxikon.com/index.php?title=Ural",
+            "oldid": 124483,
+            "next": "a1",
+            "nextLabel": "Zu den Prüfblättern",
+            "stamp": "REPUBLIK KOMI   ·   2556",
+            "actions": [
+                {
+                    "name": "Komi auf der Karte",
+                    "x": 576,
+                    "y": 737,
+                    "target": "z4"
+                }
+            ]
+        },
+        "a1": {
+            "group": "Prüfblätter",
+            "name": "Freischaltung",
+            "view": "z4",
+            "title": "Einzelkauf",
+            "year": "2556",
+            "caption": "PRÜFBLATT   /   ZUGANG",
+            "description": "Die Republik Komi kostet einmalig 20 Baxx. Der Kauf öffnet die sechs Zoomfolgen bis Z12. Ein Kauf von Tjumen ist dafür nicht erforderlich.",
+            "url": "https://de.maddraxikon.com/index.php?title=Ruland",
+            "oldid": 125887,
+            "next": "a2",
+            "nextLabel": "Kartenpunkte prüfen",
+            "stamp": "REPUBLIK KOMI   ·   2556",
+            "actions": [
+                {
+                    "name": "Zum freigeschalteten Gebiet",
+                    "x": 576,
+                    "y": 737,
+                    "target": "owned"
+                }
+            ]
+        },
+        "a2": {
+            "group": "Prüfblätter",
+            "name": "Orte",
+            "view": "z6",
+            "title": "Sechs Kartenpunkte",
+            "year": "2556",
+            "caption": "PRÜFBLATT   /   GEOGRAFIE",
+            "description": "Vier braune Zeichen stehen für frühere Städte. Die beiden Dreiecke markieren den Manaraga und die Steinsäulen von Manpupuner. Alle sechs dienen der Orientierung.",
+            "url": "https://tourism.rkomi.ru/en/about/cities",
+            "sourceLabel": "Republik Komi",
+            "next": "a3",
+            "nextLabel": "Quellenlage prüfen",
+            "stamp": "KOMI   ·   2556",
+            "actions": [
+                {
+                    "name": "Zum freigeschalteten Gebiet",
+                    "x": 576,
+                    "y": 737,
+                    "target": "owned"
+                }
+            ],
+            "links": [
+                {
+                    "name": "Syktywkar",
+                    "x": 281,
+                    "y": 701,
+                    "target": "s6",
+                    "labelX": 162,
+                    "labelY": 701,
+                    "width": 98,
+                    "kind": "old"
+                },
+                {
+                    "name": "Uchta",
+                    "x": 412,
+                    "y": 513,
+                    "target": "u6",
+                    "labelX": 433,
+                    "labelY": 513,
+                    "width": 64,
+                    "kind": "old"
+                },
+                {
+                    "name": "Petschora",
+                    "x": 572,
+                    "y": 348,
+                    "target": "p6",
+                    "labelX": 456,
+                    "labelY": 348,
+                    "width": 95,
+                    "kind": "old"
+                },
+                {
+                    "name": "Workuta",
+                    "x": 882,
+                    "y": 80,
+                    "target": "w6",
+                    "labelX": 903,
+                    "labelY": 80,
+                    "width": 85,
+                    "kind": "old"
+                },
+                {
+                    "name": "Manaraga",
+                    "x": 688,
+                    "y": 358,
+                    "target": "z6",
+                    "labelX": 709,
+                    "labelY": 358,
+                    "width": 105,
+                    "kind": "park"
+                },
+                {
+                    "name": "Manpupuner",
+                    "x": 667,
+                    "y": 644,
+                    "target": "f6",
+                    "labelX": 688,
+                    "labelY": 644,
+                    "width": 132,
+                    "kind": "park"
+                }
+            ]
+        },
+        "a3": {
+            "group": "Prüfblätter",
+            "name": "Quellenlage",
+            "view": "z5",
+            "title": "Orte im Maddraxikon",
+            "year": "2556",
+            "caption": "PRÜFBLATT   /   MADDRAXIKON",
+            "description": "Von 987 geprüften Koordinateneinträgen liegt keiner innerhalb der heutigen Republik Komi. Der Artikel »Ural« beschreibt das gesamte Gebirge.",
+            "url": "https://de.maddraxikon.com/index.php?title=Ural",
+            "oldid": 124483,
+            "next": "a4",
+            "nextLabel": "Reiseroute prüfen",
+            "stamp": "REPUBLIK KOMI   ·   2556",
+            "actions": [
+                {
+                    "name": "Zum freigeschalteten Gebiet",
+                    "x": 576,
+                    "y": 737,
+                    "target": "owned"
+                }
+            ]
+        },
+        "a4": {
+            "group": "Prüfblätter",
+            "name": "Reiseroute",
+            "view": "z4",
+            "title": "Keine neue Etappe",
+            "year": "2556",
+            "caption": "PRÜFBLATT   /   MX 86",
+            "description": "Der ARET überquert den Ural am Tura-Pass. Für einen Abstecher nach Komi gibt es keinen Beleg. Die Reiseroute von Matt und Aruula bleibt unverändert.",
+            "url": "https://de.maddraxikon.com/index.php?title=Ural",
+            "oldid": 124483,
+            "next": "a5",
+            "nextLabel": "Passlage prüfen",
+            "stamp": "REPUBLIK KOMI   ·   2556",
+            "actions": [
+                {
+                    "name": "Zum freigeschalteten Gebiet",
+                    "x": 576,
+                    "y": 737,
+                    "target": "owned"
+                }
+            ]
+        },
+        "a5": {
+            "group": "Prüfblätter",
+            "name": "Passlage",
+            "view": "z5",
+            "title": "Wo liegt der Pass?",
+            "year": "2556",
+            "caption": "PRÜFBLATT   /   MX 148",
+            "description": "Der Osijanka-Pass liegt nördlich von Pridens Übergang bei Perm. Das grenzt die Lage zu wenig ein, um den Pass in Komi zu markieren.",
+            "url": "https://de.maddraxikon.com/index.php?title=Ural",
+            "oldid": 124483,
+            "next": "z4",
+            "nextLabel": "Zurück zur Karte",
+            "stamp": "REPUBLIK KOMI   ·   2556",
+            "actions": [
+                {
+                    "name": "Zum freigeschalteten Gebiet",
+                    "x": 576,
+                    "y": 737,
+                    "target": "owned"
+                }
+            ]
+        }
+    }
+}
