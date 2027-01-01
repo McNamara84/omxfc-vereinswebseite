@@ -166,3 +166,20 @@ test('a name made of symbols is found in the original texts of indexed novels', 
     'als Phrase' => ['„│┼╟║│▌┤│“'],
     'als Alternative' => ['Samugaar OR │┼╟║│▌┤│'],
 ]);
+
+test('treffer der serie 2012 erscheinen bei unveraenderter serienauswahl', function (string $query): void {
+    $path = 'romane/2012/001 - Der Komet.txt';
+    $this->setupSearchMock([$path => 'Aruula sieht den Kometen.'], [$path]);
+    $user = User::factory()->create();
+    KompendiumRoman::create(['dateiname' => basename($path), 'dateipfad' => $path, 'serie' => '2012', 'roman_nr' => 1, 'titel' => 'Der Komet', 'hochgeladen_am' => now(), 'hochgeladen_von' => $user->id, 'status' => 'indexiert']);
+    Livewire::test(KompendiumSuche::class)
+        ->set('query', $query)
+        ->call('performSearch')
+        ->assertSet('error', null)
+        ->assertSet('serienCounts', ['2012' => 1])
+        ->assertCount('results', 1)
+        ->assertSee('2012 - Das Jahr der Apokalypse – 001: Der Komet');
+})->with([
+    'ein Begriff' => ['Aruula'],
+    'mehrere Begriffe' => ['Aruula Kometen'],
+]);

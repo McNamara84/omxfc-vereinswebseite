@@ -27,11 +27,13 @@ parameters:
         - tests/Unit/FanfictionAuthorDisplayNameTest.php
         - app/Support/Euro.php
         - app/Support/GermanPostalCodeState.php
+        - app/Support/KompendiumRomanPath.php
         - app/Support/RpgExperienceRules.php
         - app/Support/UriSupport.php
         - app/Support/MaddraxikonIdentityHmacPeppers.php
         - app/Support/ScheduleInventory.php
         - app/Support/CoverRatings/CoverSyncInterval.php
+        - app/Services/KompendiumSnippetExtractor.php
         - app/Listeners/LogScheduledTaskFailure.php
         - app/View/Components/AccessibleInput.php
         - app/View/Components/AccessiblePassword.php

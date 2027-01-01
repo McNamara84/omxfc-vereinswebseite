@@ -2971,7 +2971,8 @@
       "component sortiert nach erstveroeffentlichungsdatum",
       "component serienfilter fuellt die seite mit spaeteren treffern aus der ausgewaehlten serie",
       "load more haltet last page mindestens auf der aktuellen seite bei trunkierung nach serienfilter",
-      "a name made of symbols is found in the original texts of indexed novels"
+      "a name made of symbols is found in the original texts of indexed novels",
+      "treffer der serie 2012 erscheinen bei unveraenderter serienauswahl"
     ],
     "seeders": []
   },
@@ -7152,8 +7153,8 @@
   {
     "file": "tests/Integration/KompendiumPathValidationTest.php",
     "runner": "php-integration",
-    "laravel": true,
-    "database": true,
+    "laravel": false,
+    "database": false,
     "methods": [
       "accepts valid roman path",
       "accepts path with nested directories",
@@ -7762,6 +7763,30 @@
     "methods": [
       "failure diagnostic records context without exposing arguments or exception messages",
       "failure without timing does not invent a zero runtime"
+    ],
+    "seeders": []
+  },
+  {
+    "file": "tests/Integration/Services/KompendiumSearchRunnerTest.php",
+    "runner": "php-integration",
+    "laravel": true,
+    "database": true,
+    "methods": [
+      "prepare normalizes the input and describes the query",
+      "prepare recognizes a query without positive operands",
+      "prepare announces the hybrid mode before the engine is called",
+      "a simple query in hybrid mode uses the hybrid engine call",
+      "a hit carries metadata and highlighted snippets",
+      "an unknown series gets a readable name",
+      "each page holds five hits",
+      "several terms must all occur in the novel text",
+      "the series filter limits hits but not the series counts",
+      "sorting applies to all hits before the page is cut",
+      "a truncated scan always offers a further page",
+      "a query the index cannot narrow down scans all indexed novels",
+      "unsafe index paths are dropped and logged",
+      "a deleted file is skipped and logged",
+      "an unnumbered file stays searchable and is logged"
     ],
     "seeders": []
   },
@@ -8513,6 +8538,34 @@
     "methods": [
       "accepts expected txt path for known series",
       "rejects unsafe or inconsistent file data"
+    ],
+    "seeders": []
+  },
+  {
+    "file": "tests/Unit/KompendiumRomanPathTest.php",
+    "runner": "php-unit",
+    "laravel": false,
+    "database": false,
+    "methods": [
+      "reads series number and title from the path",
+      "keeps further separators in the title",
+      "marks an unnumbered filename and uses it as title",
+      "reads the series from either path separator"
+    ],
+    "seeders": []
+  },
+  {
+    "file": "tests/Unit/KompendiumSnippetExtractorTest.php",
+    "runner": "php-unit",
+    "laravel": false,
+    "database": false,
+    "methods": [
+      "puts longer terms first and drops terms they already contain",
+      "limits the number of highlighted terms",
+      "marks every term regardless of case and escapes the novel text",
+      "shows two hundred characters around a match",
+      "stops at the snippet limit",
+      "returns no snippets without a match"
     ],
     "seeders": []
   },
