@@ -132,7 +132,7 @@ countryTest('a member unlocks the map, Sveedi in the fog and Suizza in the catal
         'suizza', 'doyzland', 'beljeq', 'fraace', 'britana', 'sveedi', 'thul-izela', 'new-york',
         'new-jersey', 'sylvaania', 'district-of-columbia', 'maryland', 'floydaa', 'virginia', 'tennessee', 'north-carolina', 'south-carolina', 'georgia', 'texx', 'arkansas', 'new-mexico', 'oklahoma', 'arizona', 'nevada', 'calfoonien', 'oregon', 'washington', 'britisch-kolumbien', 'yukon', 'alaska', 'tschukotka', 'nordwest-territorien',
         'jakutien', 'krasnojarsk', 'irkutsk', 'tuwa', 'chabarowsk', 'amur', 'juedische-autonome-oblast', 'primorje',
-        'kore', 'mongolei', 'cinna', 'kasachstan', 'magadan', 'tjumen',
+        'kore', 'mongolei', 'cinna', 'kasachstan', 'magadan', 'tjumen', 'komi',
     ];
     const cycles = ['Meeraka', 'Expedition', 'Kratersee'];
     await expect(catalogue.getByText('Zuerst Maddraxiversum freischalten')).toHaveCount(countries.length + cycles.length + 1);
@@ -162,7 +162,7 @@ countryTest('a member unlocks the map, Sveedi in the fog and Suizza in the catal
     await expect(catalogue.getByRole('article').filter({ hasText: 'Tschukotka' })).toContainText('20 Baxx');
     await expect(catalogue.getByRole('article').filter({ hasText: 'Nordwest-Territorien' })).toContainText('20 Baxx');
     for (const name of ['Jakutien', 'Region Krasnojarsk', 'Oblast Irkutsk', 'Republik Tuwa', 'Region Chabarowsk', 'Oblast Amur',
-        'Jüdische Autonome Oblast', 'Primorje', 'Kore', 'Mongolei', 'Cinna', 'Kasachstan', 'Oblast Magadan', 'Oblast Tjumen']) {
+        'Jüdische Autonome Oblast', 'Primorje', 'Kore', 'Mongolei', 'Cinna', 'Kasachstan', 'Oblast Magadan', 'Oblast Tjumen', 'Republik Komi']) {
         await expect(catalogue.getByRole('article').filter({ has: page.getByRole('heading', { name, exact: true }) })).toContainText('20 Baxx');
     }
     await expect(catalogue.getByRole('article').filter({ hasText: 'Virginia' })).toContainText('30 Baxx');
@@ -269,6 +269,44 @@ test('Magadan opens its coast, Ko’yma and the historic fortress with one purch
     await plan.locator('[data-plan-map]').click();
     await expect(plan).toBeHidden();
     await expect(page.getByRole('button', { name: 'Kartensteuerung' })).toBeFocused();
+});
+
+test('one Komi purchase opens the Ural and all six geographic views through Z12', async ({ page }) => {
+    test.setTimeout(120_000);
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await login(page, fixture('search-buyer').email);
+    await openWorldMap(page);
+    await ready(page, '[data-maddraxiversum-map]');
+    await page.getByRole('button', { name: 'Republik Komi · 20 Baxx' }).press('Enter');
+    const purchase = page.locator('[data-country-dialog]');
+    await expect(purchase).toContainText('50 Baxx. Danach bleiben 30 Baxx.');
+    await expect(purchase).toContainText('sechs Zoomfolgen bis Z12');
+    await purchase.getByRole('button', { name: 'Für 20 Baxx freischalten' }).press('Enter');
+    await purchased(page, 'komi');
+    const plan = page.locator('[data-city-plan][data-atlas="komi"]');
+    const title = plan.locator('[data-plan-title]');
+    const tabs = plan.locator('[data-plan-sections]');
+    const map = plan.locator('.city-plan-map');
+    await expect(title).toHaveText('Republik Komi', { timeout: 30_000 });
+    await tabs.locator('[data-section="z6"]').click();
+    await expect(map.locator('.plan-old')).toHaveCount(4);
+    await expect(map.locator('.plan-park')).toHaveCount(2);
+    await plan.locator('[data-plan-filter="history"]').uncheck();
+    await expect(map.locator('.plan-old').first()).toBeHidden();
+    await expect(map.locator('.plan-park').first()).toBeVisible();
+    await plan.locator('[data-plan-filter="history"]').check();
+    for (const [prefix, name] of Object.entries({ z: 'Manaraga', s: 'Syktywkar', u: 'Uchta', p: 'Petschora', w: 'Workuta', f: 'Manpupuner' })) {
+        if (prefix !== 'z') await plan.locator(`[data-plan-groups] [data-section="${prefix}6"]`).click();
+        await tabs.locator(`[data-section="${prefix}12"]`).click();
+        await expect(title).toHaveText(name);
+        await expect(map.locator(`img[src$="/komi/${prefix}12"]`)).toHaveJSProperty('naturalWidth', 1152, { timeout: 15_000 });
+    }
+    await plan.locator('[data-plan-next]').click();
+    await expect(title).toHaveText('Der Tura-Pass');
+    await expect(plan.locator('footer a')).toHaveAttribute('href', 'https://de.maddraxikon.com/index.php?title=Ural');
+    await page.keyboard.press('Escape');
+    await expect(plan).toBeHidden();
+    await expect(page.getByRole('button', { name: 'Oblast Tjumen · 20 Baxx' })).toBeVisible();
 });
 
 test('one Tjumen purchase opens Jugra, Jamal-Nenzen and the plans of Nydda', async ({ page }) => {

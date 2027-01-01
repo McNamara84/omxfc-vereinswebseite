@@ -1,0 +1,10 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="26.6506" height="23.75" viewBox="0 0 26.6506 23.75" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Landmarke   /   Manaraga">
+<path d="M13.3253 2.5L24.1506 21.25H2.5L13.3253 2.5Z" fill="#FFCD78"/>
+<mask id="stroke0_0_249" maskUnits="userSpaceOnUse" x="-0.174683" y="-0.5" width="27" height="25" fill="black">
+<rect fill="white" x="-0.174683" y="-0.5" width="27" height="25"/>
+<path d="M13.3253 2.5L24.1506 21.25H2.5L13.3253 2.5Z"/>
+</mask>
+<path d="M13.3253 2.5L24.1506 21.25H2.5L13.3253 2.5Z" stroke-width="5" stroke-linejoin="round" stroke="#0C293A" stroke-opacity="0.94" mask="url(#stroke0_0_249)"/>
+</g>
+</svg>

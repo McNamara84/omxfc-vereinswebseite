@@ -140,6 +140,8 @@ Beim Wechsel zu Expedition oder Kratersee passt die Karte den Ausschnitt automat
 - **MX 84** zeigt eine grob geschätzte Fahrt im ARET von den Bruthöhlen um das Nordufer durch die Taiga zur Bahnlinie aus MX 85. Die goldene Linie bleibt auch bei ausgeblendeten Transportmitteln gestrichelt. Bei ausreichendem Platz erscheint daneben der anklickbare Hinweis „MX 84 geschätzt“. Die Zwischenpunkte dienen nur der Linienführung. Der Roman bleibt ohne festen Kartenpunkt.
 - **MX 85 und 86** schließen an der Bahnquerung an. Der Weg führt über die fünf Gräber nach [Nydda in der Oblast Tjumen](plans/maddraxiversum-tjumen-2556.md) und südlich um die Ob-Bucht zum Tura-Pass. Der Stadtpunkt folgt dem Maddraxikon. Die Zwischenpunkte sind geschätzt. Die Strichelung bleibt auch am Kartennebel sichtbar. Mit Tjumen und Zyklus 4 erscheint MX 85 in der Romanliste. Die Fahrt von Jed und Majela im Zug nach Kiiw gehört zu ihrem eigenen Reiseweg.
 
+Der geschätzte Übergang am Tura-Pass liegt südlich der [Republik Komi](plans/maddraxiversum-komi-2556.md). Weder die Fahrt nach Nydda noch die Weiterfahrt im ARET durchquert Komi. Der Osijanka-Pass aus MX 148 gehört zu Radeks Marsch und hat keine gesicherte Position.
+
 | Ort | Planpunkt | Kartenpunkt | Abstand zum Planpunkt | Spielraum |
 | --- | --- | --- | --- | --- |
 | Bergwerk der Narod’kratow | 61,8° N, 133,5° O | 63,3° N, 132,7° O | rund 172 km | 200 km |

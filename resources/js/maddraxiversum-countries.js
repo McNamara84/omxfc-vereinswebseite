@@ -82,6 +82,9 @@ export function mountCountryOffers(root, map, signal, fog, refresh = refreshMap)
         if (offer.country === 'tjumen' && !offer.notice) {
             balance.append(' Der Kauf umfasst auch Jugra und Jamal-Nenzen sowie den Stadtplan von Nydda.');
         }
+        if (offer.country === 'komi' && !offer.notice) {
+            balance.append(' Der Kauf umfasst die Republik Komi mit sechs Zoomfolgen bis Z12. Nachbargebiete bleiben separat erhältlich.');
+        }
         if (offer.cycle && !offer.notice) {
             balance.append(' Der Kauf gilt für Matt und Aruula. Abschnitte im Kartennebel bleiben verdeckt.');
         }

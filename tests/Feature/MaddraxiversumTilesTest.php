@@ -56,7 +56,7 @@ test('each detail catalogue covers every zoom through 12 and references private 
             $this->assertSame([1024, 1024, IMAGETYPE_WEBP], array_slice(getimagesize($path), 0, 3), $path);
         }
     }
-})->with(['tjumen', 'magadan', 'kratersee', 'ittalya', 'suizza', 'doyzland', 'beljeq', 'fraace', 'britana', 'alanta', 'sveedi', 'thul-izela', 'new-york', 'new-jersey', 'sylvaania', 'district-of-columbia', 'maryland', 'floydaa', 'virginia', 'tennessee', 'north-carolina', 'south-carolina', 'georgia', 'texx', 'arkansas', 'new-mexico', 'oklahoma', 'arizona', 'nevada', 'calfoonien', 'oregon', 'washington', 'britisch-kolumbien', 'yukon', 'alaska', 'tschukotka', 'nordwest-territorien', 'nordmeer', 'pazifa', 'midaa', 'randmeere']);
+})->with(['komi', 'tjumen', 'magadan', 'kratersee', 'ittalya', 'suizza', 'doyzland', 'beljeq', 'fraace', 'britana', 'alanta', 'sveedi', 'thul-izela', 'new-york', 'new-jersey', 'sylvaania', 'district-of-columbia', 'maryland', 'floydaa', 'virginia', 'tennessee', 'north-carolina', 'south-carolina', 'georgia', 'texx', 'arkansas', 'new-mexico', 'oklahoma', 'arizona', 'nevada', 'calfoonien', 'oregon', 'washington', 'britisch-kolumbien', 'yukon', 'alaska', 'tschukotka', 'nordwest-territorien', 'nordmeer', 'pazifa', 'midaa', 'randmeere']);
 
 test('regional terrain covers every site and masks even the scaled parent blocks', function (string $region, array $samples): void {
     $root = resource_path('maps/maddraxiversum');
@@ -86,6 +86,8 @@ test('regional terrain covers every site and masks even the scaled parent blocks
 })->with([
     ['magadan', [[4, 60.18, 150.0], [5, 61.13, 152.0], [6, 62.22, 158.0], [12, 62.55, 154.0],
         [12, 62.52198, 151.9883], [12, 59.566667, 150.8]]],
+    ['komi', [[4, 64.4, 55.0], [5, 64.4, 54.3], [6, 63.56, 53.7], [12, 64.4, 55.0],
+        [12, 61.667, 50.817], [12, 65.04374, 59.75539], [12, 62.25778, 59.29806], [12, 67.5, 64.033]]],
     ['tjumen', [[4, 63.5, 72.0], [5, 64.52, 69.1], [6, 58.55, 68.1], [12, 63.5, 72.0],
         [12, 57.155, 65.54], [12, 61.0, 69.02], [12, 66.383, 72.561], [12, 67.9, 74.9]]],
 ]);

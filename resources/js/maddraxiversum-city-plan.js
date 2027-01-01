@@ -135,6 +135,8 @@ export function mountCityPlan(dialog, labelsToggle, fogToggle, signal) {
     const details = find('aside > details');
     const summary = details.querySelector('summary');
     const defaultSummary = summary.textContent;
+    const source = find('footer a');
+    const defaultSource = source.textContent;
     const inserts = dialog.querySelectorAll('[data-plan-for]');
     const entries = Object.entries(sections);
     let current, selected, fog, selectedButton;
@@ -174,7 +176,8 @@ export function mountCityPlan(dialog, labelsToggle, fogToggle, signal) {
         find('[data-plan-kind]').textContent = item.caption ?? (item.category ?? (point ? kinds[item.kind] : 'Stadtplan')) + '   /   ' + date;
         find('[data-plan-description]').textContent = item.description;
         find('[data-plan-note]').textContent = item.note;
-        find('footer a').href = item.url;
+        source.href = item.url;
+        source.textContent = item.sourceLabel ?? defaultSource;
         const target = point ?? section;
         next.textContent = target.nextLabel ?? (target.nextSite
             ? 'Weiter · ' + sites[target.nextSite].name

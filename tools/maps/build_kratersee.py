@@ -1,4 +1,4 @@
-"""Private WebP-Blöcke für Kratersee, Magadan und Tjumen auf der Web-Mercator-Karte.
+"""Private WebP-Blöcke für den Kratersee und weitere Regionen Rulands.
 
 Python mit Pillow, NumPy, SciPy, Shapely 2 und pyshp. Eingabe: Verzeichnis
 mit Mapzen Terrarium als {z}-{x}-{y}.png und Natural Earth 10m Rivers (ZIP).
@@ -66,7 +66,7 @@ def prepare(dem, rivers, region="kratersee"):
     VIEWS = []
     model = json.loads(SOURCE.read_text())
     LAKE, = polygons(ROOT / "kratersee.json")
-    if region in ("magadan", "tjumen"):
+    if region != "kratersee":
         model = {"land": [region], "lakeSites": [], "rivers": []}
         AREA = shapely.union_all(polygons(ROOT / "fog" / f"{region}.json"))
         for view in json.loads((ROOT / f"{region}.json").read_text())["views"].values():
@@ -320,7 +320,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("dem", type=Path)
     parser.add_argument("rivers", type=Path)
-    parser.add_argument("--region", choices=("kratersee", "magadan", "tjumen"), default="kratersee")
+    parser.add_argument("--region", choices=("kratersee", "magadan", "tjumen", "komi"), default="kratersee")
     parser.add_argument("--workers", type=int, default=5)
     args = parser.parse_args()
     inputs = (args.dem, args.rivers, args.region)

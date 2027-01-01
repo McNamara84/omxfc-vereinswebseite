@@ -46,6 +46,15 @@
 .city-plan.ruland-plan .plan-marker .plan-town { --pin: var(--teal); }
 .city-plan.ruland-plan .plan-marker .plan-port { --pin: #1e6e90; }
 .city-plan.ruland-plan .plan-marker .plan-old { --pin: #865224; }
+.city-plan.ruland-plan .plan-marker .plan-park {
+    background: url('../images/maddraxiversum/places/naturraum.svg') center / contain no-repeat;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+}
+.city-plan.ruland-plan .plan-park + .city-plan-label {
+    font: 600 1.65cqw/1.2 'Source Serif 4', Georgia, serif;
+}
 .city-plan.ruland-plan .plan-marker .place-symbol::before,
 .city-plan.ruland-plan .plan-marker .place-symbol::after { display: none; }
 .city-plan.ruland-plan.city-plan-diagram .plan-marker .city-plan-label {
@@ -137,4 +146,24 @@
 .city-plan.ruland-plan button.plan-name-action:is(:focus-visible, :hover) {
     background: var(--gold);
     color: var(--ink);
+}
+
+.city-plan[data-atlas="komi"] .plan-name-water { font-size: 1.74cqw; }
+.city-plan[data-atlas="komi"][data-view="z4"] .plan-name-water { font-size: 2.52cqw; }
+.city-plan[data-atlas="komi"] [data-plan-description] { white-space: pre-line; }
+.city-plan[data-atlas="komi"] .city-plan-heading {
+    display: flex;
+    flex-direction: column-reverse;
+    padding-block: 16px;
+}
+.city-plan[data-atlas="komi"] .city-plan-heading h3 { margin: 4px 0 0; }
+/* Die Zoomstufe steht bereits im Kartenstempel. */
+.city-plan[data-atlas="komi"] [data-plan-zoom] { display: none; }
+.city-plan[data-atlas="komi"] .place-types {
+    grid-template-columns: repeat(auto-fit, minmax(141px, 1fr));
+}
+.city-plan[data-atlas="komi"] .place-types label { min-height: 36px; padding-inline: 3px; }
+@media (min-width: 1151px) and (min-height: 616px) {
+    /* Der Kopf bietet denselben Rückweg, auch beim Lesen längerer Ortsblätter. */
+    .city-plan[data-atlas="komi"] [data-plan-back] { display: none; }
 }
