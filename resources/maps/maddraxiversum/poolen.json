@@ -1,0 +1,1834 @@
+{
+    "name": "Poolen",
+    "worldMap": true,
+    "views": {
+        "z4": {
+            "mapImage": "z4",
+            "zoom": 4,
+            "origin": [
+                1692,
+                945
+            ],
+            "scale": 1,
+            "scaleWidth": 83,
+            "distance": "500 km"
+        },
+        "z5": {
+            "mapImage": "z5",
+            "zoom": 5,
+            "origin": [
+                3960,
+                2297
+            ],
+            "scale": 1,
+            "scaleWidth": 83,
+            "distance": "250 km"
+        },
+        "z6": {
+            "mapImage": "z6",
+            "zoom": 6,
+            "origin": [
+                8495,
+                4999
+            ],
+            "scale": 1,
+            "scaleWidth": 133,
+            "distance": "200 km"
+        },
+        "w7": {
+            "mapImage": "w7",
+            "zoom": 7,
+            "origin": [
+                17720,
+                10381
+            ],
+            "scale": 1,
+            "scaleWidth": 134,
+            "distance": "100 km"
+        },
+        "w8": {
+            "mapImage": "w8",
+            "zoom": 8,
+            "origin": [
+                36016,
+                21167
+            ],
+            "scale": 1,
+            "scaleWidth": 134,
+            "distance": "50 km"
+        },
+        "w9": {
+            "mapImage": "w9",
+            "zoom": 9,
+            "origin": [
+                72608,
+                42741
+            ],
+            "scale": 1,
+            "scaleWidth": 134,
+            "distance": "25 km"
+        },
+        "w10": {
+            "mapImage": "w10",
+            "zoom": 10,
+            "origin": [
+                145792,
+                85888
+            ],
+            "scale": 1,
+            "scaleWidth": 107,
+            "distance": "10 km"
+        },
+        "w11": {
+            "mapImage": "w11",
+            "zoom": 11,
+            "origin": [
+                292160,
+                172181
+            ],
+            "scale": 1,
+            "scaleWidth": 107,
+            "distance": "5 km"
+        },
+        "w12": {
+            "mapImage": "w12",
+            "zoom": 12,
+            "origin": [
+                584896,
+                344768
+            ],
+            "scale": 1,
+            "scaleWidth": 85,
+            "distance": "2 km"
+        },
+        "g7": {
+            "mapImage": "g7",
+            "zoom": 7,
+            "origin": [
+                17490,
+                10057
+            ],
+            "scale": 1,
+            "scaleWidth": 70,
+            "distance": "50 km"
+        },
+        "g8": {
+            "mapImage": "g8",
+            "zoom": 8,
+            "origin": [
+                35555,
+                20521
+            ],
+            "scale": 1,
+            "scaleWidth": 70,
+            "distance": "25 km"
+        },
+        "g9": {
+            "mapImage": "g9",
+            "zoom": 9,
+            "origin": [
+                71687,
+                41447
+            ],
+            "scale": 1,
+            "scaleWidth": 112,
+            "distance": "20 km"
+        },
+        "g10": {
+            "mapImage": "g10",
+            "zoom": 10,
+            "origin": [
+                143949,
+                83301
+            ],
+            "scale": 1,
+            "scaleWidth": 112,
+            "distance": "10 km"
+        },
+        "g11": {
+            "mapImage": "g11",
+            "zoom": 11,
+            "origin": [
+                288733,
+                167061
+            ],
+            "scale": 1,
+            "scaleWidth": 112,
+            "distance": "5 km"
+        },
+        "g12": {
+            "mapImage": "g12",
+            "zoom": 12,
+            "origin": [
+                578060,
+                334536
+            ],
+            "scale": 1,
+            "scaleWidth": 90,
+            "distance": "2 km"
+        },
+        "s7": {
+            "mapImage": "s7",
+            "zoom": 7,
+            "origin": [
+                17133,
+                10203
+            ],
+            "scale": 1,
+            "scaleWidth": 69,
+            "distance": "50 km"
+        },
+        "s8": {
+            "mapImage": "s8",
+            "zoom": 8,
+            "origin": [
+                34841,
+                20812
+            ],
+            "scale": 1,
+            "scaleWidth": 69,
+            "distance": "25 km"
+        },
+        "s9": {
+            "mapImage": "s9",
+            "zoom": 9,
+            "origin": [
+                70259,
+                42030
+            ],
+            "scale": 1,
+            "scaleWidth": 110,
+            "distance": "20 km"
+        },
+        "s10": {
+            "mapImage": "s10",
+            "zoom": 10,
+            "origin": [
+                141093,
+                84467
+            ],
+            "scale": 1,
+            "scaleWidth": 110,
+            "distance": "10 km"
+        },
+        "s11": {
+            "mapImage": "s11",
+            "zoom": 11,
+            "origin": [
+                282762,
+                169340
+            ],
+            "scale": 1,
+            "scaleWidth": 110,
+            "distance": "5 km"
+        },
+        "s12": {
+            "mapImage": "s12",
+            "zoom": 12,
+            "origin": [
+                566100,
+                339085
+            ],
+            "scale": 1,
+            "scaleWidth": 88,
+            "distance": "2 km"
+        },
+        "d7": {
+            "mapImage": "d7",
+            "zoom": 7,
+            "origin": [
+                17589,
+                10177
+            ],
+            "scale": 1,
+            "scaleWidth": 69,
+            "distance": "50 km"
+        },
+        "d8": {
+            "mapImage": "d8",
+            "zoom": 8,
+            "origin": [
+                35754,
+                20760
+            ],
+            "scale": 1,
+            "scaleWidth": 69,
+            "distance": "25 km"
+        },
+        "d9": {
+            "mapImage": "d9",
+            "zoom": 9,
+            "origin": [
+                72084,
+                41925
+            ],
+            "scale": 1,
+            "scaleWidth": 110,
+            "distance": "20 km"
+        },
+        "d10": {
+            "mapImage": "d10",
+            "zoom": 10,
+            "origin": [
+                144744,
+                84257
+            ],
+            "scale": 1,
+            "scaleWidth": 110,
+            "distance": "10 km"
+        },
+        "d11": {
+            "mapImage": "d11",
+            "zoom": 11,
+            "origin": [
+                290064,
+                168920
+            ],
+            "scale": 1,
+            "scaleWidth": 110,
+            "distance": "5 km"
+        },
+        "d12": {
+            "mapImage": "d12",
+            "zoom": 12,
+            "origin": [
+                580704,
+                338245
+            ],
+            "scale": 1,
+            "scaleWidth": 88,
+            "distance": "2 km"
+        },
+        "k7": {
+            "mapImage": "k7",
+            "zoom": 7,
+            "origin": [
+                17672,
+                10001
+            ],
+            "scale": 1,
+            "scaleWidth": 71,
+            "distance": "50 km"
+        },
+        "k8": {
+            "mapImage": "k8",
+            "zoom": 8,
+            "origin": [
+                35921,
+                20407
+            ],
+            "scale": 1,
+            "scaleWidth": 71,
+            "distance": "25 km"
+        },
+        "k9": {
+            "mapImage": "k9",
+            "zoom": 9,
+            "origin": [
+                72418,
+                41221
+            ],
+            "scale": 1,
+            "scaleWidth": 113,
+            "distance": "20 km"
+        },
+        "k10": {
+            "mapImage": "k10",
+            "zoom": 10,
+            "origin": [
+                145412,
+                82847
+            ],
+            "scale": 1,
+            "scaleWidth": 113,
+            "distance": "10 km"
+        },
+        "k11": {
+            "mapImage": "k11",
+            "zoom": 11,
+            "origin": [
+                291399,
+                166100
+            ],
+            "scale": 1,
+            "scaleWidth": 113,
+            "distance": "5 km"
+        },
+        "k12": {
+            "mapImage": "k12",
+            "zoom": 12,
+            "origin": [
+                583374,
+                332606
+            ],
+            "scale": 1,
+            "scaleWidth": 91,
+            "distance": "2 km"
+        },
+        "p7": {
+            "mapImage": "p7",
+            "zoom": 7,
+            "origin": [
+                17349,
+                10357
+            ],
+            "scale": 1,
+            "scaleWidth": 134,
+            "distance": "100 km"
+        },
+        "p8": {
+            "mapImage": "p8",
+            "zoom": 8,
+            "origin": [
+                35275,
+                21120
+            ],
+            "scale": 1,
+            "scaleWidth": 134,
+            "distance": "50 km"
+        },
+        "p9": {
+            "mapImage": "p9",
+            "zoom": 9,
+            "origin": [
+                71126,
+                42646
+            ],
+            "scale": 1,
+            "scaleWidth": 134,
+            "distance": "25 km"
+        },
+        "p10": {
+            "mapImage": "p10",
+            "zoom": 10,
+            "origin": [
+                142827,
+                85699
+            ],
+            "scale": 1,
+            "scaleWidth": 107,
+            "distance": "10 km"
+        },
+        "p11": {
+            "mapImage": "p11",
+            "zoom": 11,
+            "origin": [
+                286230,
+                171804
+            ],
+            "scale": 1,
+            "scaleWidth": 107,
+            "distance": "5 km"
+        },
+        "p12": {
+            "mapImage": "p12",
+            "zoom": 12,
+            "origin": [
+                573036,
+                344014
+            ],
+            "scale": 1,
+            "scaleWidth": 86,
+            "distance": "2 km"
+        },
+        "b7": {
+            "mapImage": "b7",
+            "zoom": 7,
+            "origin": [
+                17358,
+                10548
+            ],
+            "scale": 1,
+            "scaleWidth": 130,
+            "distance": "100 km"
+        },
+        "b8": {
+            "mapImage": "b8",
+            "zoom": 8,
+            "origin": [
+                35293,
+                21502
+            ],
+            "scale": 1,
+            "scaleWidth": 130,
+            "distance": "50 km"
+        },
+        "b9": {
+            "mapImage": "b9",
+            "zoom": 9,
+            "origin": [
+                71161,
+                43410
+            ],
+            "scale": 1,
+            "scaleWidth": 130,
+            "distance": "25 km"
+        },
+        "b10": {
+            "mapImage": "b10",
+            "zoom": 10,
+            "origin": [
+                142898,
+                87226
+            ],
+            "scale": 1,
+            "scaleWidth": 104,
+            "distance": "10 km"
+        },
+        "b11": {
+            "mapImage": "b11",
+            "zoom": 11,
+            "origin": [
+                286373,
+                174859
+            ],
+            "scale": 1,
+            "scaleWidth": 104,
+            "distance": "5 km"
+        },
+        "b12": {
+            "mapImage": "b12",
+            "zoom": 12,
+            "origin": [
+                573322,
+                350124
+            ],
+            "scale": 1,
+            "scaleWidth": 83,
+            "distance": "2 km"
+        },
+        "l7": {
+            "mapImage": "l7",
+            "zoom": 7,
+            "origin": [
+                17580,
+                10455
+            ],
+            "scale": 1,
+            "scaleWidth": 132,
+            "distance": "100 km"
+        },
+        "l8": {
+            "mapImage": "l8",
+            "zoom": 8,
+            "origin": [
+                35736,
+                21315
+            ],
+            "scale": 1,
+            "scaleWidth": 132,
+            "distance": "50 km"
+        },
+        "l9": {
+            "mapImage": "l9",
+            "zoom": 9,
+            "origin": [
+                72048,
+                43036
+            ],
+            "scale": 1,
+            "scaleWidth": 132,
+            "distance": "25 km"
+        },
+        "l10": {
+            "mapImage": "l10",
+            "zoom": 10,
+            "origin": [
+                144671,
+                86479
+            ],
+            "scale": 1,
+            "scaleWidth": 106,
+            "distance": "10 km"
+        },
+        "l11": {
+            "mapImage": "l11",
+            "zoom": 11,
+            "origin": [
+                289918,
+                173364
+            ],
+            "scale": 1,
+            "scaleWidth": 106,
+            "distance": "5 km"
+        },
+        "l12": {
+            "mapImage": "l12",
+            "zoom": 12,
+            "origin": [
+                580414,
+                347134
+            ],
+            "scale": 1,
+            "scaleWidth": 85,
+            "distance": "2 km"
+        },
+        "c7": {
+            "mapImage": "c7",
+            "zoom": 7,
+            "origin": [
+                17623,
+                10698
+            ],
+            "scale": 1,
+            "scaleWidth": 127,
+            "distance": "100 km"
+        },
+        "c8": {
+            "mapImage": "c8",
+            "zoom": 8,
+            "origin": [
+                35821,
+                21803
+            ],
+            "scale": 1,
+            "scaleWidth": 127,
+            "distance": "50 km"
+        },
+        "c9": {
+            "mapImage": "c9",
+            "zoom": 9,
+            "origin": [
+                72219,
+                44011
+            ],
+            "scale": 1,
+            "scaleWidth": 127,
+            "distance": "25 km"
+        },
+        "c10": {
+            "mapImage": "c10",
+            "zoom": 10,
+            "origin": [
+                145014,
+                88429
+            ],
+            "scale": 1,
+            "scaleWidth": 102,
+            "distance": "10 km"
+        },
+        "c11": {
+            "mapImage": "c11",
+            "zoom": 11,
+            "origin": [
+                290604,
+                177264
+            ],
+            "scale": 1,
+            "scaleWidth": 102,
+            "distance": "5 km"
+        },
+        "c12": {
+            "mapImage": "c12",
+            "zoom": 12,
+            "origin": [
+                581783,
+                354933
+            ],
+            "scale": 1,
+            "scaleWidth": 82,
+            "distance": "2 km"
+        },
+        "i7": {
+            "mapImage": "i7",
+            "zoom": 7,
+            "origin": [
+                17862,
+                10528
+            ],
+            "scale": 1,
+            "scaleWidth": 131,
+            "distance": "100 km"
+        },
+        "i8": {
+            "mapImage": "i8",
+            "zoom": 8,
+            "origin": [
+                36300,
+                21461
+            ],
+            "scale": 1,
+            "scaleWidth": 131,
+            "distance": "50 km"
+        },
+        "i9": {
+            "mapImage": "i9",
+            "zoom": 9,
+            "origin": [
+                73177,
+                43329
+            ],
+            "scale": 1,
+            "scaleWidth": 131,
+            "distance": "25 km"
+        },
+        "i10": {
+            "mapImage": "i10",
+            "zoom": 10,
+            "origin": [
+                146930,
+                87064
+            ],
+            "scale": 1,
+            "scaleWidth": 105,
+            "distance": "10 km"
+        },
+        "i11": {
+            "mapImage": "i11",
+            "zoom": 11,
+            "origin": [
+                294435,
+                174534
+            ],
+            "scale": 1,
+            "scaleWidth": 105,
+            "distance": "5 km"
+        },
+        "i12": {
+            "mapImage": "i12",
+            "zoom": 12,
+            "origin": [
+                589446,
+                349473
+            ],
+            "scale": 1,
+            "scaleWidth": 84,
+            "distance": "2 km"
+        },
+        "r7": {
+            "mapImage": "r7",
+            "zoom": 7,
+            "origin": [
+                17842,
+                10716
+            ],
+            "scale": 1,
+            "scaleWidth": 127,
+            "distance": "100 km"
+        },
+        "r8": {
+            "mapImage": "r8",
+            "zoom": 8,
+            "origin": [
+                36261,
+                21837
+            ],
+            "scale": 1,
+            "scaleWidth": 127,
+            "distance": "50 km"
+        },
+        "r9": {
+            "mapImage": "r9",
+            "zoom": 9,
+            "origin": [
+                73097,
+                44080
+            ],
+            "scale": 1,
+            "scaleWidth": 127,
+            "distance": "25 km"
+        },
+        "r10": {
+            "mapImage": "r10",
+            "zoom": 10,
+            "origin": [
+                146516,
+                88442
+            ],
+            "scale": 1,
+            "scaleWidth": 102,
+            "distance": "10 km"
+        },
+        "r11": {
+            "mapImage": "r11",
+            "zoom": 11,
+            "origin": [
+                293608,
+                177290
+            ],
+            "scale": 1,
+            "scaleWidth": 102,
+            "distance": "5 km"
+        },
+        "r12": {
+            "mapImage": "r12",
+            "zoom": 12,
+            "origin": [
+                587792,
+                354986
+            ],
+            "scale": 1,
+            "scaleWidth": 81,
+            "distance": "2 km"
+        },
+        "e10": {
+            "mapImage": "e10",
+            "zoom": 10,
+            "origin": [
+                147074,
+                88744
+            ],
+            "scale": 1,
+            "scaleWidth": 101,
+            "distance": "10 km"
+        },
+        "e11": {
+            "mapImage": "e11",
+            "zoom": 11,
+            "origin": [
+                294724,
+                177893
+            ],
+            "scale": 1,
+            "scaleWidth": 101,
+            "distance": "5 km"
+        },
+        "e12": {
+            "mapImage": "e12",
+            "zoom": 12,
+            "origin": [
+                590025,
+                356193
+            ],
+            "scale": 1,
+            "scaleWidth": 81,
+            "distance": "2 km"
+        },
+        "m7": {
+            "mapImage": "m7",
+            "zoom": 7,
+            "origin": [
+                17241,
+                10594
+            ],
+            "scale": 1,
+            "scaleWidth": 129,
+            "distance": "100 km"
+        },
+        "m8": {
+            "mapImage": "m8",
+            "zoom": 8,
+            "origin": [
+                35057,
+                21594
+            ],
+            "scale": 1,
+            "scaleWidth": 129,
+            "distance": "50 km"
+        },
+        "m9": {
+            "mapImage": "m9",
+            "zoom": 9,
+            "origin": [
+                70691,
+                43593
+            ],
+            "scale": 1,
+            "scaleWidth": 129,
+            "distance": "25 km"
+        },
+        "m10": {
+            "mapImage": "m10",
+            "zoom": 10,
+            "origin": [
+                141957,
+                87593
+            ],
+            "scale": 1,
+            "scaleWidth": 103,
+            "distance": "10 km"
+        },
+        "m11": {
+            "mapImage": "m11",
+            "zoom": 11,
+            "origin": [
+                284491,
+                175592
+            ],
+            "scale": 1,
+            "scaleWidth": 103,
+            "distance": "5 km"
+        },
+        "m12": {
+            "mapImage": "m12",
+            "zoom": 12,
+            "origin": [
+                569557,
+                351590
+            ],
+            "scale": 1,
+            "scaleWidth": 83,
+            "distance": "2 km"
+        },
+        "a10": {
+            "mapImage": "a10",
+            "zoom": 10,
+            "origin": [
+                143722,
+                83416
+            ],
+            "scale": 1,
+            "scaleWidth": 112,
+            "distance": "10 km"
+        },
+        "a11": {
+            "mapImage": "a11",
+            "zoom": 11,
+            "origin": [
+                288019,
+                167239
+            ],
+            "scale": 1,
+            "scaleWidth": 112,
+            "distance": "5 km"
+        },
+        "a12": {
+            "mapImage": "a12",
+            "zoom": 12,
+            "origin": [
+                576614,
+                334884
+            ],
+            "scale": 1,
+            "scaleWidth": 90,
+            "distance": "2 km"
+        },
+        "h10": {
+            "mapImage": "h10",
+            "zoom": 10,
+            "origin": [
+                143861,
+                83432
+            ],
+            "scale": 1,
+            "scaleWidth": 112,
+            "distance": "10 km"
+        },
+        "h11": {
+            "mapImage": "h11",
+            "zoom": 11,
+            "origin": [
+                288298,
+                167271
+            ],
+            "scale": 1,
+            "scaleWidth": 112,
+            "distance": "5 km"
+        },
+        "h12": {
+            "mapImage": "h12",
+            "zoom": 12,
+            "origin": [
+                577172,
+                334947
+            ],
+            "scale": 1,
+            "scaleWidth": 90,
+            "distance": "2 km"
+        },
+        "y10": {
+            "mapImage": "y10",
+            "zoom": 10,
+            "origin": [
+                143996,
+                83119
+            ],
+            "scale": 1,
+            "scaleWidth": 113,
+            "distance": "10 km"
+        },
+        "y11": {
+            "mapImage": "y11",
+            "zoom": 11,
+            "origin": [
+                288569,
+                166643
+            ],
+            "scale": 1,
+            "scaleWidth": 113,
+            "distance": "5 km"
+        },
+        "y12": {
+            "mapImage": "y12",
+            "zoom": 12,
+            "origin": [
+                577713,
+                333693
+            ],
+            "scale": 1,
+            "scaleWidth": 90,
+            "distance": "2 km"
+        },
+        "o12": {
+            "mapImage": "o12",
+            "zoom": 12,
+            "origin": [
+                584539,
+                344372
+            ],
+            "scale": 1,
+            "scaleWidth": 86,
+            "distance": "2 km"
+        },
+        "v12": {
+            "mapImage": "v12",
+            "zoom": 12,
+            "origin": [
+                585142,
+                345172
+            ],
+            "scale": 1,
+            "scaleWidth": 85,
+            "distance": "2 km"
+        },
+        "t12": {
+            "mapImage": "t12",
+            "zoom": 12,
+            "origin": [
+                577772,
+                334830
+            ],
+            "scale": 1,
+            "scaleWidth": 90,
+            "distance": "2 km"
+        }
+    },
+    "sections": {
+        "z4": {
+            "group": "Poolen",
+            "view": "z4",
+            "title": "Poolen in Euree",
+            "description": "Zwischen dem Kalten Sund und den Gebirgen im Süden liegt Poolen. Der Fluss Weixel durchzieht das Land. An seinem Ufer liegt die Hauptstadt Waarza.",
+            "url": "https://de.maddraxikon.com/index.php?title=Poolen",
+            "oldid": 125932
+        },
+        "z5": {
+            "group": "Poolen",
+            "view": "z5",
+            "title": "Oda und Weixel",
+            "description": "An der Mündung der Oda liegt Stcezetcin. Gdaans bewacht einen Hafen am Kalten Sund. Im Süden rivalisiert Kraka mit Waarza um die Vorherrschaft.",
+            "url": "https://de.maddraxikon.com/index.php?title=Poolen",
+            "oldid": 125932
+        },
+        "z6": {
+            "group": "Poolen",
+            "view": "z6",
+            "title": "Stadtstaaten in Poolen",
+            "description": "Poolen heißt auch Polskaa oder Pollska. Im Jahr 2519 leben hier mindestens 100.000 Menschen. Die Stadtstaaten schützen ihr Umland vor Banden.",
+            "url": "https://de.maddraxikon.com/index.php?title=Poolen",
+            "oldid": 125932
+        },
+        "waarza7": {
+            "group": "Waarza",
+            "view": "w7",
+            "title": "Hauptstadt an der Weixel",
+            "description": "Wo einst Warschau lag, führt eine einzige Brücke nach Waarza. In der Stadt bestimmen der Solnosc und der Sejm die Geschicke der Poolen.",
+            "url": "https://de.maddraxikon.com/index.php?title=Waarza",
+            "oldid": 125933
+        },
+        "waarza8": {
+            "group": "Waarza",
+            "view": "w8",
+            "title": "Ankunft im ARET",
+            "description": "Im August 2519 erreichen Matt, Aruula und Mr. Black die Stadt im ARET. Vor der Jonkathedral drängen sich die Marktstände.",
+            "url": "https://de.maddraxikon.com/index.php?title=Waarza",
+            "oldid": 125933
+        },
+        "waarza9": {
+            "group": "Waarza",
+            "view": "w9",
+            "title": "Das Rennen",
+            "description": "Im GePe führt die Fahrt von der Jonkathedral durch Schloss Wilanow und das sumpfige Lomianki. Auf dem Hauptplatz endet die Reise des ARET.",
+            "url": "https://de.maddraxikon.com/index.php?title=Waarza",
+            "oldid": 125933
+        },
+        "waarza10": {
+            "group": "Waarza",
+            "view": "w10",
+            "title": "Die einzige Brücke",
+            "description": "Die rostrote Schrägseilbrücke führt über die Weixel. Als Vorbild kommt die Siekierkowski-Brücke infrage. Die genaue Zufahrt zum Königsschloss ist unbekannt.",
+            "url": "https://de.maddraxikon.com/index.php?title=Waarza",
+            "oldid": 125933
+        },
+        "waarza11": {
+            "group": "Waarza",
+            "view": "w11",
+            "title": "Zwei Wege in den Untergrund",
+            "description": "Im Königsschloss verbirgt sich der Zugang zur Community. Die Koordinate der Community im Maddraxikon weicht von dieser Ortsbeschreibung ab.",
+            "url": "https://de.maddraxikon.com/index.php?title=Waarza",
+            "oldid": 125933
+        },
+        "waarza12": {
+            "group": "Waarza",
+            "view": "w12",
+            "title": "Hochbahn und Kanalisation",
+            "description": "2527 rattern die Wagen einer Hochbahn über die Ruinen. Unter den Straßen nutzt der Widerstand die Kanalisation.",
+            "url": "https://de.maddraxikon.com/index.php?title=Waarza",
+            "oldid": 125933,
+            "note": "52,21667° N · 21,03333° O"
+        },
+        "jonkathedral12": {
+            "group": "Jonkathedral",
+            "view": "w12",
+            "title": "Marktplatz und Residenz",
+            "description": "Am Platz vor der alten Kirche beginnt und endet der GePe von 2519. Nach dem Rennen wird die Jonkathedral zum Regierungssitz des Solnosc.",
+            "url": "https://de.maddraxikon.com/index.php?title=Jonkathedral",
+            "oldid": 125937,
+            "note": "52,24873° N · 21,01350° O"
+        },
+        "koenigsschloss12": {
+            "group": "Königsschloss",
+            "view": "w12",
+            "title": "Sitz des Sejms",
+            "description": "Hinter der Jonkathedral tagt das Parlament. Eine verborgene Wendeltreppe führt vom Schloss zur Bunkerkolonie. Im Hof übergibt Matt sein neues Amt dem Solnosc.",
+            "url": "https://de.maddraxikon.com/index.php?title=Königsschloss",
+            "oldid": 125938,
+            "note": "52,24780° N · 21,01420° O"
+        },
+        "community12": {
+            "group": "Community Waarza",
+            "view": "w12",
+            "title": "Unterirdische Kolonie",
+            "description": "Der Zugang liegt im Königsschloss. Der Bunkerpunkt folgt der eigenen Koordinate im Maddraxikon, rund 2,7 km südlich davon. Die Ausdehnung ist unbekannt.",
+            "url": "https://de.maddraxikon.com/index.php?title=Community_Waarza",
+            "oldid": 125936,
+            "note": "52,22520° N · 21,02800° O"
+        },
+        "dreifaltigkeitskirche12": {
+            "group": "Dreifaltigkeitskirche",
+            "view": "w12",
+            "title": "Widerstand in Waarza",
+            "description": "Vom Türmchen über der Kuppel entdeckt Tomasz im Mai 2527 die MYRIAL II. Mit Lichtzeichen warnt der Widerstand Matt und lotst ihn zur Kirche.",
+            "url": "https://de.maddraxikon.com/index.php?title=Dreifaltigkeitskirche",
+            "oldid": 125939,
+            "note": "52,23900° N · 21,01060° O"
+        },
+        "bruecke12": {
+            "group": "Weixelbrücke",
+            "view": "w12",
+            "title": "Östliche Zufahrt",
+            "description": "Über die einzige Brücke fahren Matt und Aruula nach Waarza. Die Lage ist geschätzt. Als Orientierung dient die heutige Siekierkowski-Brücke.",
+            "url": "https://de.maddraxikon.com/index.php?title=Waarza",
+            "oldid": 125933
+        },
+        "weixel12": {
+            "group": "Weixel",
+            "view": "w12",
+            "title": "Weichsel bei Waarza",
+            "description": "Über dem breiten Fluss steigt Nebel bis in die Altstadt. Der Punkt zeigt den Abschnitt der Weichsel bei Waarza. Weiter nördlich versumpft das Ufer bei Lomianki.",
+            "url": "https://de.maddraxikon.com/index.php?title=Weixel",
+            "oldid": 125935
+        },
+        "wilanow12": {
+            "group": "Schloss Wilanow",
+            "view": "v12",
+            "title": "Sonderprüfung des GePe",
+            "description": "Die Rennstrecke führt mitten durch das frühere Sommerschloss. Ein Bus rammt den festgefahrenen ARET und befreit ihn. Wilanow brennt aus.",
+            "url": "https://de.maddraxikon.com/index.php?title=Schloss_Wilanow",
+            "oldid": 125940,
+            "note": "52,16510° N · 21,09030° O"
+        },
+        "lomianki12": {
+            "group": "Lomianki",
+            "view": "o12",
+            "title": "Kontrollpunkt am Sumpf",
+            "description": "Acht Fahrzeuge erreichen 2519 die letzte Sonderprüfung. Schlingpflanzen und dichter Bewuchs machen die ehemalige Vorstadt zur Falle für das Fahrerfeld.",
+            "url": "https://de.maddraxikon.com/index.php?title=Lomianki",
+            "oldid": 125941,
+            "note": "52,33330° N · 20,88330° O"
+        },
+        "gdaans7": {
+            "group": "Gdaans",
+            "view": "g7",
+            "title": "Die Hafenstadt",
+            "description": "Gdaans, auch Dansk genannt, liegt an der Ostsee. Im Oktober 2544 wenden sich die Bewohner und die Amazonen aus dem Umland gegen den Woiwoden.",
+            "url": "https://de.maddraxikon.com/index.php?title=Gdaans",
+            "oldid": 125950
+        },
+        "gdaans8": {
+            "group": "Gdaans",
+            "view": "g8",
+            "title": "Die Hafeneinfahrt",
+            "description": "Am Hafen des früheren Danzig bewachen zwei Türme die Zufahrt. Hinter der Stadtmauer leben rund 2.000 Menschen. Die umliegenden Siedlungen liefern Dung und Gemüse.",
+            "url": "https://de.maddraxikon.com/index.php?title=Gdaans",
+            "oldid": 125950
+        },
+        "gdaans9": {
+            "group": "Gdaans",
+            "view": "g9",
+            "title": "Retrologen und Industrie",
+            "description": "Versklavte Retrologen modernisieren Gdaans für Marcin Ogromnek. Die Stadt besitzt eine Glasfabrik, Biogassilos und ein Wasserwerk.",
+            "url": "https://de.maddraxikon.com/index.php?title=Gdaans",
+            "oldid": 125950
+        },
+        "gdaans10": {
+            "group": "Gdaans",
+            "view": "g10",
+            "title": "Zum goldenen Anker",
+            "description": "Im Oktober 2544 dient die Taverne am Hafen als Treffpunkt für Matt und Mihaa. Eine Blüte ist das vereinbarte Erkennungszeichen.",
+            "url": "https://de.maddraxikon.com/index.php?title=Gdaans",
+            "oldid": 125950
+        },
+        "gdaans11": {
+            "group": "Gdaans",
+            "view": "g11",
+            "title": "Die Wasserversorgung",
+            "description": "Das Wasserwerk im Osten speist das Leitungsnetz von Gdaans. Aruula nutzt die Pumpen, um ein Gegenmittel zu verteilen.",
+            "url": "https://de.maddraxikon.com/index.php?title=Gdaans",
+            "oldid": 125950
+        },
+        "gdaans12": {
+            "group": "Gdaans",
+            "view": "g12",
+            "title": "Sturz des Woiwoden",
+            "description": "Eine zweite Mauer schützt die Festung des Woiwoden. Im Oktober 2544 gelangen Aruula und die Rebellen in die Anlage. Am Stadttor endet Ogromneks Herrschaft.",
+            "url": "https://de.maddraxikon.com/index.php?title=Gdaans",
+            "oldid": 125950,
+            "note": "54,35056° N · 18,65278° O"
+        },
+        "anker12": {
+            "group": "Zum goldenen Anker",
+            "view": "g12",
+            "title": "Taverne am Hafen",
+            "description": "Am 20. Oktober 2544 trifft Matt hier Mihaa. Eine Blüte dient als Erkennungszeichen. Die Taverne liegt beim Hafen. Das versetzte Zeichen ist dem Stadtpunkt zugeordnet.",
+            "url": "https://de.maddraxikon.com/index.php?title=Zum_goldenen_Anker",
+            "oldid": 125951
+        },
+        "festung12": {
+            "group": "Festung",
+            "view": "g12",
+            "title": "Festung des Woiwoden",
+            "description": "Eine Bronzekuppel krönt den Fürstenbau. Im Kerker unter der Anlage wird Matt festgehalten. Der Stadtpunkt dient als Bezug, die Lage der Festung ist offen.",
+            "url": "https://de.maddraxikon.com/index.php?title=Gdaans",
+            "oldid": 125950
+        },
+        "wasserwerk12": {
+            "group": "Wasserwerk",
+            "view": "g12",
+            "title": "Versorgung von Gdaans",
+            "description": "Im Osten der Stadt steht ein runder Bau mit Pumpen. Aruula nutzt das Leitungsnetz, um ein Gegenmittel zu verteilen. Die Markierung am Stadtrand ist geschätzt.",
+            "url": "https://de.maddraxikon.com/index.php?title=Gdaans",
+            "oldid": 125950
+        },
+        "zeltstadt12": {
+            "group": "Zeltstadt",
+            "view": "t12",
+            "title": "Lager der Amazonen",
+            "description": "In einem Gewächshaus züchten die Amazonen Triffids für den Aufstand. Belegt ist nur die Lage im Hinterland von Gdaans. Der Punkt ist eine Schätzung.",
+            "url": "https://de.maddraxikon.com/index.php?title=Zeltstadt",
+            "oldid": 125954
+        },
+        "avarron10": {
+            "group": "Avarron",
+            "view": "a10",
+            "title": "Sigurds Dorf",
+            "description": "In einem Tal liegen die strohgedeckten Häuser des Dorfes. Sigurd verweigert dem Woiwoden den Tribut. Anfang Oktober 2544 greift Ogromnek Avarron an.",
+            "url": "https://de.maddraxikon.com/index.php?title=Avarron",
+            "oldid": 125952
+        },
+        "avarron11": {
+            "group": "Avarron",
+            "view": "a11",
+            "title": "Der Überfall",
+            "description": "Bei dem Angriff gehen die Hütten in Flammen auf. Sigurd stirbt in seinem Haus. Die Überlebenden werden verschleppt.",
+            "url": "https://de.maddraxikon.com/index.php?title=Avarron",
+            "oldid": 125952
+        },
+        "avarron12": {
+            "group": "Avarron",
+            "view": "a12",
+            "title": "Die Lage des Dorfes",
+            "description": "Das Maddraxikon verortet Avarron westlich von Kathal. Der Punkt steht für das Dorf als Ganzes. Für Sigurds Haus mit den Rundbögen fehlt eine eigene Lage.",
+            "url": "https://de.maddraxikon.com/index.php?title=Avarron",
+            "oldid": 125952,
+            "note": "54,27934° N · 18,16247° O"
+        },
+        "kathal10": {
+            "group": "Kathal",
+            "view": "h10",
+            "title": "Lieferungen nach Gdaans",
+            "description": "Kathal liefert Dung für die Biogasanlagen des Woiwoden. Die Koordinaten der Siedlung sind im Maddraxikon ausdrücklich als Schätzung markiert.",
+            "url": "https://de.maddraxikon.com/index.php?title=Kathal",
+            "oldid": 125953
+        },
+        "kathal11": {
+            "group": "Kathal",
+            "view": "h11",
+            "title": "Vulkins Auftrag",
+            "description": "In der Nacht zum 21. Oktober 2544 schickt Mihaa den Leibmediker Vulkin aus der Stadt. Angeblich ist der Vorsitzende von Kathal erkrankt.",
+            "url": "https://de.maddraxikon.com/index.php?title=Kathal",
+            "oldid": 125953
+        },
+        "kathal12": {
+            "group": "Kathal",
+            "view": "h12",
+            "title": "Westlich von Gdaans",
+            "description": "Während die Rebellen Gdaans angreifen, ist Vulkin auf dem Weg zu Nessus. Die Lage westlich der Stadt ist belegt. Der genaue Standort bleibt offen.",
+            "url": "https://de.maddraxikon.com/index.php?title=Kathal",
+            "oldid": 125953,
+            "note": "≈ 54,26654° N · 18,35411° O"
+        },
+        "gdynia10": {
+            "group": "Gdynia",
+            "view": "y10",
+            "title": "Gotenhafen",
+            "description": "Gdynia heißt 1945 Gotenhafen. Hier sollen Hasso von Traven und Friedrichsen Akten an Bord eines Schiffes bringen. Die Karte zeigt den historischen Ort.",
+            "url": "https://de.maddraxikon.com/index.php?title=Gdynia",
+            "oldid": 125955
+        },
+        "gdynia11": {
+            "group": "Gdynia",
+            "view": "y11",
+            "title": "Die Fahrt zum Gut",
+            "description": "Auf dem Weg von Deutsch-Eylau zum Hafen halten die beiden Männer am Gut der Familie von Traven. Gotenhafen erreichen sie nie.",
+            "url": "https://de.maddraxikon.com/index.php?title=Gdynia",
+            "oldid": 125955
+        },
+        "gdynia12": {
+            "group": "Gdynia",
+            "view": "y12",
+            "title": "Der historische Hafen",
+            "description": "Der Hafen ist das geplante Ziel der Fahrt im Januar 1945. Wie die Stadt im Kartenjahr 2556 aussieht, geht aus der Quelle nicht hervor.",
+            "url": "https://de.maddraxikon.com/index.php?title=Gdynia",
+            "oldid": 125955,
+            "note": "54,51730° N · 18,53990° O"
+        },
+        "stcezetcin7": {
+            "group": "Stcezetcin",
+            "view": "s7",
+            "title": "Die alte Stadt an der Oda",
+            "description": "Die Kriegerinnen der Dreizehn Inseln nennen die Stadt Steedinen. Vermutlich liegt sie an der Stelle des einstigen Stettin, am westlichen Arm der Oda.",
+            "url": "https://de.maddraxikon.com/index.php?title=Stcezetcin",
+            "oldid": 125958
+        },
+        "stcezetcin8": {
+            "group": "Stcezetcin",
+            "view": "s8",
+            "title": "Einwohner der Ruinen",
+            "description": "Zwischen den Ruinen wachsen Birken und Farn. Um den großen Platz stehen bewohnte Häuser. Anfang Mai 2521 leben hier weniger als 400 Menschen.",
+            "url": "https://de.maddraxikon.com/index.php?title=Stcezetcin",
+            "oldid": 125958
+        },
+        "stcezetcin9": {
+            "group": "Stcezetcin",
+            "view": "s9",
+            "title": "Der Hinterhalt",
+            "description": "Während Aruula vom Kalten Sund her kommt, nähern sich die Daa’muren von Süden auf der Oda. Sie haben in der Stadt einen Hinterhalt vorbereitet.",
+            "url": "https://de.maddraxikon.com/index.php?title=Stcezetcin",
+            "oldid": 125958
+        },
+        "stcezetcin10": {
+            "group": "Stcezetcin",
+            "view": "s10",
+            "title": "Steedinen",
+            "description": "Die Kriegerinnen nennen den Fluss Odaar. Die Stadt liegt dort, wo die Oda sich vor der Mündung in den Kalten Sund teilt.",
+            "url": "https://de.maddraxikon.com/index.php?title=Stcezetcin",
+            "oldid": 125958
+        },
+        "stcezetcin11": {
+            "group": "Stcezetcin",
+            "view": "s11",
+            "title": "Im Kirchturm",
+            "description": "Auf dem großen Platz steht eine schwarze Kathedrale mit zwei Türmen. In einem der Türme ist Aruulas Sohn versteckt.",
+            "url": "https://de.maddraxikon.com/index.php?title=Stcezetcin",
+            "oldid": 125958
+        },
+        "stcezetcin12": {
+            "group": "Stcezetcin",
+            "view": "s12",
+            "title": "Kampf vor der Kathedrale",
+            "description": "Auf dem Platz vor der Kathedrale kämpfen Aruula und ihre Gefährtinnen gegen die Daa’muren. Ihr gemeinsamer Schmerz hilft ihnen, den Angriff abzuwehren.",
+            "url": "https://de.maddraxikon.com/index.php?title=Stcezetcin",
+            "oldid": 125958,
+            "note": "53,42850° N · 14,55280° O"
+        },
+        "kathedrale12": {
+            "group": "Kathedrale",
+            "view": "s12",
+            "title": "Kathedrale am großen Platz",
+            "description": "In einem Turm bleibt Aruulas Sohn in einer Truhe verborgen. Die Quelle beschreibt eine schwarze Kirche mit zwei Türmen. Das Zeichen bezieht sich auf den Stadtpunkt.",
+            "url": "https://de.maddraxikon.com/index.php?title=Stcezetcin",
+            "oldid": 125958
+        },
+        "oda12": {
+            "group": "Oda",
+            "view": "s12",
+            "title": "Westlicher Oderarm",
+            "description": "Die Oda heißt bei den Kriegerinnen Odaar. Sie teilt sich vor der Mündung in den Kalten Sund. Der Marker steht für den westlichen Arm bei Stcezetcin.",
+            "url": "https://de.maddraxikon.com/index.php?title=Oda",
+            "oldid": 125959
+        },
+        "konrburg7": {
+            "group": "Konrburg",
+            "view": "k7",
+            "title": "Konrburg und Kungsberch",
+            "description": "Konrburg und Kungsberch bezeichnen denselben Ort. MX 91 zählt den Stadtstaat zu Poolen. HC 10 ordnet ihn doyzem Gebiet zu.",
+            "url": "https://de.maddraxikon.com/index.php?title=Konrburg",
+            "oldid": 125957
+        },
+        "konrburg8": {
+            "group": "Konrburg",
+            "view": "k8",
+            "title": "Der Stadtstaat",
+            "description": "Im Jahr 2519 gehört Kungsberch zu den Stadtstaaten, die das Umland vor Banden schützen. Eine genaue Außengrenze der Stadt ist unbekannt.",
+            "url": "https://de.maddraxikon.com/index.php?title=Konrburg",
+            "oldid": 125957
+        },
+        "konrburg9": {
+            "group": "Konrburg",
+            "view": "k9",
+            "title": "Das Wirtshaus",
+            "description": "In einem Wirtshaus von Konrburg verkauft der Wirt sogar gezähmte Reitandronen. Früher treffen sich in der Stadt regelmäßig Kämpfer aus Bergen.",
+            "url": "https://de.maddraxikon.com/index.php?title=Konrburg",
+            "oldid": 125957
+        },
+        "konrburg10": {
+            "group": "Konrburg",
+            "view": "k10",
+            "title": "Zwei Namen",
+            "description": "Kungsberch und Konrburg gehen auf den Namen Königsberg zurück. Beide Bezeichnungen führen auf der Karte zum selben Stadtpunkt.",
+            "url": "https://de.maddraxikon.com/index.php?title=Konrburg",
+            "oldid": 125957
+        },
+        "konrburg11": {
+            "group": "Konrburg",
+            "view": "k11",
+            "title": "Widersprüchliche Zuordnung",
+            "description": "Der Stadtstaat liegt nördlich des heutigen polnischen Staatsgebiets. Das Maddraxikon nennt in MX 91 und HC 10 unterschiedliche Zugehörigkeiten.",
+            "url": "https://de.maddraxikon.com/index.php?title=Konrburg",
+            "oldid": 125957
+        },
+        "konrburg12": {
+            "group": "Konrburg",
+            "view": "k12",
+            "title": "Der Kartenausschnitt",
+            "description": "Für die Karte gilt die Zuordnung aus MX 91. Der kleine Ausschnitt um den Stadtpunkt zeigt den Schauplatz. Sein Rand ist eine Darstellungshilfe.",
+            "url": "https://de.maddraxikon.com/index.php?title=Konrburg",
+            "oldid": 125957,
+            "note": "54,73333° N · 20,48333° O"
+        },
+        "deutsch-eylau7": {
+            "group": "Deutsch-Eylau",
+            "view": "d7",
+            "title": "Januar 1945",
+            "description": "Im Januar 1945 leben in Deutsch-Eylau rund 14.000 Menschen und viele Flüchtlinge. Die Karte zeigt die Lage der Stadt aus der Rückblende.",
+            "url": "https://de.maddraxikon.com/index.php?title=Deutsch-Eylau",
+            "oldid": 125956
+        },
+        "deutsch-eylau8": {
+            "group": "Deutsch-Eylau",
+            "view": "d8",
+            "title": "Die Flucht",
+            "description": "In der Nacht zum 20. Januar wecken Sirenen die Einwohner. Sie fliehen nach Westen. Hasso von Traven und Friedrichsen wollen nach Gotenhafen.",
+            "url": "https://de.maddraxikon.com/index.php?title=Deutsch-Eylau",
+            "oldid": 125956
+        },
+        "deutsch-eylau9": {
+            "group": "Deutsch-Eylau",
+            "view": "d9",
+            "title": "Richtung Rosenberg",
+            "description": "Von der Stadt führt eine verschneite Chaussee in Richtung Rosenberg. Das Gut der Familie von Traven liegt im Wald. Seine genaue Lage ist unbekannt.",
+            "url": "https://de.maddraxikon.com/index.php?title=Deutsch-Eylau",
+            "oldid": 125956
+        },
+        "deutsch-eylau10": {
+            "group": "Deutsch-Eylau",
+            "view": "d10",
+            "title": "Auf dem Weg zur Küste",
+            "description": "Die Männer sollen Akten in Gotenhafen an Bord eines Schiffes bringen. Ihr Weg führt sie zunächst auf das Gut der Familie von Traven.",
+            "url": "https://de.maddraxikon.com/index.php?title=Deutsch-Eylau",
+            "oldid": 125956
+        },
+        "deutsch-eylau11": {
+            "group": "Deutsch-Eylau",
+            "view": "d11",
+            "title": "Auf einer Waldlichtung",
+            "description": "Hasso wächst in einem vierstöckigen Haus auf. Die Entfernung zum nächsten Dorf beträgt drei Kilometer. Das Dorf lässt sich nicht eindeutig bestimmen.",
+            "url": "https://de.maddraxikon.com/index.php?title=Deutsch-Eylau",
+            "oldid": 125956
+        },
+        "deutsch-eylau12": {
+            "group": "Deutsch-Eylau",
+            "view": "d12",
+            "title": "Der historische Schauplatz",
+            "description": "Die historischen Szenen spielen vor der Kometenkatastrophe. Der alte Stadtname bleibt für diese Rückblende erhalten. Der Zustand im Jahr 2556 ist unbekannt.",
+            "url": "https://de.maddraxikon.com/index.php?title=Deutsch-Eylau",
+            "oldid": 125956,
+            "note": "53,60000° N · 19,56667° O"
+        },
+        "gut12": {
+            "group": "Gut von Traven",
+            "view": "d12",
+            "title": "Gut der Familie von Traven",
+            "description": "Hasso wächst in einem vierstöckigen Haus auf einer Waldlichtung auf. Die Quelle nennt drei Kilometer zum nächsten Dorf. Die Karte verweist auf Deutsch-Eylau.",
+            "url": "https://de.maddraxikon.com/index.php?title=Deutsch-Eylau",
+            "oldid": 125956
+        },
+        "posna7": {
+            "group": "Posna",
+            "view": "p7",
+            "title": "Posen und Posna",
+            "description": "Der Söldner Jeens erwähnt Posna bei seinem Gespräch in Waarza. Hinter dem Namen vermutet das Maddraxikon das frühere Posen, heute Poznań.",
+            "url": "https://de.maddraxikon.com/index.php?title=Posna",
+            "oldid": 125945
+        },
+        "posna8": {
+            "group": "Posna",
+            "view": "p8",
+            "title": "Jeens erzählt",
+            "description": "Jeens nennt Posna zusammen mit Kraka, Dansk und anderen bewohnten Städten. Für einen Besuch von Matt und Aruula in Posna fehlt ein Beleg.",
+            "url": "https://de.maddraxikon.com/index.php?title=Posna",
+            "oldid": 125945
+        },
+        "posna9": {
+            "group": "Posna",
+            "view": "p9",
+            "title": "Im Westen Poolens",
+            "description": "Der Kartenpunkt liegt westlich von Waarza. In MX 91 nennt Jeens die Stadt im Gespräch, ohne eine Reiseroute dorthin zu beschreiben.",
+            "url": "https://de.maddraxikon.com/index.php?title=Posna",
+            "oldid": 125945
+        },
+        "posna10": {
+            "group": "Posna",
+            "view": "p10",
+            "title": "Der Flug nach Beelinn",
+            "description": "Die Fluglinie verläuft auf der Karte in der Nähe von Posna. Die genaue Strecke der Flugandronen zwischen Waarza und Beelinn ist unbekannt.",
+            "url": "https://de.maddraxikon.com/index.php?title=Posna",
+            "oldid": 125945
+        },
+        "posna11": {
+            "group": "Posna",
+            "view": "p11",
+            "title": "Der alte Stadtname",
+            "description": "Posen ist der deutsche Name von Poznań. Die Zuordnung zu Posna bleibt eine Vermutung.",
+            "url": "https://de.maddraxikon.com/index.php?title=Posna",
+            "oldid": 125945
+        },
+        "posna12": {
+            "group": "Posna",
+            "view": "p12",
+            "title": "Der Stadtpunkt",
+            "description": "Der Kartenpunkt folgt den Koordinaten im Stadtartikel. Die Gleichsetzung mit Posen ist eine Deutung des Namens. Zum Stadtbild gibt es keine Angaben.",
+            "url": "https://de.maddraxikon.com/index.php?title=Posna",
+            "oldid": 125945,
+            "note": "52,40833° N · 16,93417° O"
+        },
+        "breslaa7": {
+            "group": "Breslaa",
+            "view": "b7",
+            "title": "Bedrohung aus dem All",
+            "description": "Breslaa gehört 2519 zu den bewohnten Städten, die Jeens in Waarza aufzählt. Im Februar 2528 droht der Gegend eine Katastrophe aus dem All.",
+            "url": "https://de.maddraxikon.com/index.php?title=Breslaa",
+            "oldid": 125946
+        },
+        "breslaa8": {
+            "group": "Breslaa",
+            "view": "b8",
+            "title": "Takeos Berechnung",
+            "description": "Ein Bruchstück des Mondes rast auf die Erde zu. Miki Takeo berechnet, dass es in der Nähe von Breslaa einschlagen wird.",
+            "url": "https://de.maddraxikon.com/index.php?title=Breslaa",
+            "oldid": 125946
+        },
+        "breslaa9": {
+            "group": "Breslaa",
+            "view": "b9",
+            "title": "Breslau",
+            "description": "Der alte Name der Stadt lautet Breslau. Auf heutigen Karten ist sie unter Wrocław zu finden.",
+            "url": "https://de.maddraxikon.com/index.php?title=Breslaa",
+            "oldid": 125946
+        },
+        "breslaa10": {
+            "group": "Breslaa",
+            "view": "b10",
+            "title": "Gefahr für das Umland",
+            "description": "Die vorausberechnete Einschlagstelle liegt bei Breslaa. Der Artikel gibt dafür keinen eigenen Kartenpunkt an.",
+            "url": "https://de.maddraxikon.com/index.php?title=Breslaa",
+            "oldid": 125946
+        },
+        "breslaa11": {
+            "group": "Breslaa",
+            "view": "b11",
+            "title": "Die Abwehr",
+            "description": "Die Gefahr wird aus der Luft abgewendet. Das Fragment erreicht den Boden bei Breslaa nicht.",
+            "url": "https://de.maddraxikon.com/index.php?title=Breslaa",
+            "oldid": 125946
+        },
+        "breslaa12": {
+            "group": "Breslaa",
+            "view": "b12",
+            "title": "Über Breslaa",
+            "description": "Eine Atomrakete zerstört das Bruchstück rechtzeitig. Die Markierung zeigt die Stadt. Einen Einschlagkrater gibt es hier nicht.",
+            "url": "https://de.maddraxikon.com/index.php?title=Breslaa",
+            "oldid": 125946,
+            "note": "51,11000° N · 17,03222° O"
+        },
+        "lodsch7": {
+            "group": "Lodsch",
+            "view": "l7",
+            "title": "Lodsch und Lodz",
+            "description": "Das ehemalige Łódź heißt nun Lodsch. Manche Bewohner benutzen noch den alten Namen Lodz. Die Stadt schützt die Menschen in ihrem Umland.",
+            "url": "https://de.maddraxikon.com/index.php?title=Lodsch",
+            "oldid": 125943
+        },
+        "lodsch8": {
+            "group": "Lodsch",
+            "view": "l8",
+            "title": "Die Dampfpanzer",
+            "description": "Im Sommer 2521 führt der Solnosc in Waarza seine Dampfpanzer vor. Er kündigt einen Feldzug an und nennt Lodsch als erstes Ziel.",
+            "url": "https://de.maddraxikon.com/index.php?title=Lodsch",
+            "oldid": 125943
+        },
+        "lodsch9": {
+            "group": "Lodsch",
+            "view": "l9",
+            "title": "Stadt und Umland",
+            "description": "Wie andere Städte in Poolen verteidigt Lodsch sein Umland gegen Banden. Die Quelle gibt den Verlauf der Grenzen nicht an.",
+            "url": "https://de.maddraxikon.com/index.php?title=Lodsch",
+            "oldid": 125943
+        },
+        "lodsch10": {
+            "group": "Lodsch",
+            "view": "l10",
+            "title": "Der alte Name",
+            "description": "Die Suche nach Lodz und Łódź führt zu derselben Stadt. Im Maddraxikon sind Lodsch und Lodz für den Ort belegt.",
+            "url": "https://de.maddraxikon.com/index.php?title=Lodsch",
+            "oldid": 125943
+        },
+        "lodsch11": {
+            "group": "Lodsch",
+            "view": "l11",
+            "title": "Das erste Ziel",
+            "description": "Der angekündigte Feldzug belegt die Absicht des Solnosc. Ein genauer Marschweg nach Lodsch lässt sich daraus nicht ableiten.",
+            "url": "https://de.maddraxikon.com/index.php?title=Lodsch",
+            "oldid": 125943
+        },
+        "lodsch12": {
+            "group": "Lodsch",
+            "view": "l12",
+            "title": "Lage des Stadtstaats",
+            "description": "Der Punkt bezeichnet das Zentrum von Lodsch. Wie weit das Gebiet reicht, das der Stadtstaat gegen marodierende Banden verteidigt, bleibt offen.",
+            "url": "https://de.maddraxikon.com/index.php?title=Lodsch",
+            "oldid": 125943,
+            "note": "51,75000° N · 19,46667° O"
+        },
+        "kraka7": {
+            "group": "Kraka",
+            "view": "c7",
+            "title": "Das frühere Krakau",
+            "description": "Kraka, das einstige Krakau, macht Waarza den Rang als Hauptstadt streitig. Eine Stadtmauer schützt den unabhängigen Stadtstaat.",
+            "url": "https://de.maddraxikon.com/index.php?title=Kraka",
+            "oldid": 125942
+        },
+        "kraka8": {
+            "group": "Kraka",
+            "view": "c8",
+            "title": "Der Angriff",
+            "description": "Im Frühjahr 2524 rücken die Dampfpanzer des Solnosc gegen die Stadt vor. Rund 300 Verteidiger stehen mit Steinschlossgewehren auf der Mauer.",
+            "url": "https://de.maddraxikon.com/index.php?title=Kraka",
+            "oldid": 125942
+        },
+        "kraka9": {
+            "group": "Kraka",
+            "view": "c9",
+            "title": "Die Sabotage",
+            "description": "Jola Koslowski und ihre Gefährten schleusen sich als Munitionsträger ein. Präparierte Geschosse machen die Kanonen von fünf Dampfpanzern unbrauchbar.",
+            "url": "https://de.maddraxikon.com/index.php?title=Kraka",
+            "oldid": 125942
+        },
+        "kraka10": {
+            "group": "Kraka",
+            "view": "c10",
+            "title": "Rivalin von Waarza",
+            "description": "Die befestigte Stadt im Süden ist der andere Machtpol neben Waarza. Der Solnosc will sie mit seinen Dampfpanzern unterwerfen.",
+            "url": "https://de.maddraxikon.com/index.php?title=Kraka",
+            "oldid": 125942
+        },
+        "kraka11": {
+            "group": "Kraka",
+            "view": "c11",
+            "title": "Auf der Stadtmauer",
+            "description": "Die Verteidiger stehen mit ihren Gewehren auf der Mauer. Die entscheidende Gegenwehr kommt von den eingeschleusten Munitionsträgern.",
+            "url": "https://de.maddraxikon.com/index.php?title=Kraka",
+            "oldid": 125942
+        },
+        "kraka12": {
+            "group": "Kraka",
+            "view": "c12",
+            "title": "Rückzug des Solnosc",
+            "description": "Der Solnosc bricht den Angriff auf Kraka ab. Die Mauer ist belegt, ihr genauer Verlauf ist unbekannt. Das Zeichen steht für die befestigte Stadt.",
+            "url": "https://de.maddraxikon.com/index.php?title=Kraka",
+            "oldid": 125942,
+            "note": "50,06167° N · 19,93722° O"
+        },
+        "blin7": {
+            "group": "Blin",
+            "view": "i7",
+            "title": "Vermutlich Lublin",
+            "description": "Jeens nennt Blin unter den Städten Poolens. Das Maddraxikon vermutet einen Zusammenhang mit Lublin.",
+            "url": "https://de.maddraxikon.com/index.php?title=Blin",
+            "oldid": 125944
+        },
+        "blin8": {
+            "group": "Blin",
+            "view": "i8",
+            "title": "Fehlende Koordinaten",
+            "description": "Die Quelle nennt keine Koordinaten. Für die Orientierung dient die Lage des früheren Lublin im Osten Poolens.",
+            "url": "https://de.maddraxikon.com/index.php?title=Blin",
+            "oldid": 125944
+        },
+        "blin9": {
+            "group": "Blin",
+            "view": "i9",
+            "title": "Im Osten von Poolen",
+            "description": "Lublin liegt östlich von Waarza und nördlich von Reezoow. Diese Lage dient als Orientierung für Blin.",
+            "url": "https://de.maddraxikon.com/index.php?title=Blin",
+            "oldid": 125944
+        },
+        "blin10": {
+            "group": "Blin",
+            "view": "i10",
+            "title": "Stadt in Jeens’ Bericht",
+            "description": "Der Name stammt aus einem Gespräch in Waarza. Ein Besuch von Matt und Aruula in Blin ist damit nicht belegt.",
+            "url": "https://de.maddraxikon.com/index.php?title=Blin",
+            "oldid": 125944
+        },
+        "blin11": {
+            "group": "Blin",
+            "view": "i11",
+            "title": "Unsichere Zuordnung",
+            "description": "Die Karte übernimmt die Vermutung des Ortsartikels. Ein historischer Stadtkern oder eine Stadtgrenze ist für Blin nicht belegt.",
+            "url": "https://de.maddraxikon.com/index.php?title=Blin",
+            "oldid": 125944
+        },
+        "blin12": {
+            "group": "Blin",
+            "view": "i12",
+            "title": "Geschätzte Lage",
+            "description": "Der Punkt bei 51,25° N und 22,57° O ist eine Schätzung. Auch bei voller Vergrößerung lässt sich aus dem Ortsnamen keine exakte Lage ableiten.",
+            "url": "https://de.maddraxikon.com/index.php?title=Blin",
+            "oldid": 125944
+        },
+        "reezoow7": {
+            "group": "Reezoow",
+            "view": "r7",
+            "title": "Der Bahnhof",
+            "description": "Wo einst Rzeszów lag, stehen Waggons und Blechhütten zwischen mächtigen Dampflokomotiven. Hier beginnt die Zugfahrt nach Ruland.",
+            "url": "https://de.maddraxikon.com/index.php?title=Reezoow",
+            "oldid": 125947
+        },
+        "reezoow8": {
+            "group": "Reezoow",
+            "view": "r8",
+            "title": "Die Besetzung",
+            "description": "Im Sommer 2520 übernehmen als Menschen getarnte Daa’muren den Bahnhof. Sie verladen geraubte Atomsprengköpfe in einen Zug.",
+            "url": "https://de.maddraxikon.com/index.php?title=Reezoow",
+            "oldid": 125947
+        },
+        "reezoow9": {
+            "group": "Reezoow",
+            "view": "r9",
+            "title": "Die EXPLORER",
+            "description": "Als die EXPLORER eintrifft, ist der Zug schon unterwegs. Auf den Abstellgleisen stehen zwei weitere Züge. Die Verfolgung beginnt.",
+            "url": "https://de.maddraxikon.com/index.php?title=Reezoow",
+            "oldid": 125947
+        },
+        "reezoow10": {
+            "group": "Reezoow",
+            "view": "r10",
+            "title": "An der Bahnlinie",
+            "description": "Die Linie nach Osten führt in einem weiten Bogen auf Preeysi zu. Dort gerät der Zug an einer Steigung in einen Hinterhalt.",
+            "url": "https://de.maddraxikon.com/index.php?title=Reezoow",
+            "oldid": 125947
+        },
+        "reezoow11": {
+            "group": "Reezoow",
+            "view": "r11",
+            "title": "Die Verfolgung",
+            "description": "Vom Bahnhof von Reezoow aus verfolgt die EXPLORER den Zug mit den Sprengköpfen. Die Waggons auf den Abstellgleisen bleiben zurück.",
+            "url": "https://de.maddraxikon.com/index.php?title=Reezoow",
+            "oldid": 125947
+        },
+        "reezoow12": {
+            "group": "Reezoow",
+            "view": "r12",
+            "title": "Nach Preeysi",
+            "description": "Östlich von Reezoow führt die Strecke nach Preeysi. Der Punkt bezeichnet die Siedlung am Bahnhof. Die Lage einzelner Gleise bleibt offen.",
+            "url": "https://de.maddraxikon.com/index.php?title=Reezoow",
+            "oldid": 125947,
+            "note": "50,05000° N · 22,00000° O"
+        },
+        "preeysi10": {
+            "group": "Preeysi",
+            "view": "e10",
+            "title": "Der alte Name",
+            "description": "Alte Karten nennen den Ort Przemysi. Vermutlich ist das frühere Przemyśl gemeint. Hinter Reezoow führt die Bahn in einem weiten Bogen darauf zu.",
+            "url": "https://de.maddraxikon.com/index.php?title=Preeysi",
+            "oldid": 125948
+        },
+        "preeysi11": {
+            "group": "Preeysi",
+            "view": "e11",
+            "title": "Überfall am Hang",
+            "description": "An einer Steigung wird der Zug so langsam, dass vier Jäger ihn im Sommer 2520 überfallen können. Sie öffnen einen Waggon und lösen eine Explosion aus.",
+            "url": "https://de.maddraxikon.com/index.php?title=Preeysi",
+            "oldid": 125948
+        },
+        "preeysi12": {
+            "group": "Preeysi",
+            "view": "e12",
+            "title": "Das Feuermal",
+            "description": "Das Ereignis wird als Feuermal von Przemysi bekannt. Die Karte zeigt den Ort. Wo genau an der Steigung der Sprengkopf explodiert, ist unbekannt.",
+            "url": "https://de.maddraxikon.com/index.php?title=Preeysi",
+            "oldid": 125948,
+            "note": "49,78333° N · 22,76667° O"
+        },
+        "riesengebirge7": {
+            "group": "Riesengebirge",
+            "view": "m7",
+            "title": "Insektenheer im Gebirge",
+            "description": "Am Nordrand des Riesengebirges erreicht Chorr’nizz im September 2521 mit seinem Insektenheer die bewaldeten Höhen.",
+            "url": "https://de.maddraxikon.com/index.php?title=Riesengebirge",
+            "oldid": 124493
+        },
+        "riesengebirge8": {
+            "group": "Riesengebirge",
+            "view": "m8",
+            "title": "Am Osthang",
+            "description": "Vom östlichen Hang fliegen achtzig Andronen mit Mutanten zu einem Lagerfeuer hinab. Der genaue Ort des Feuers ist unbekannt.",
+            "url": "https://de.maddraxikon.com/index.php?title=Riesengebirge",
+            "oldid": 124493
+        },
+        "riesengebirge9": {
+            "group": "Riesengebirge",
+            "view": "m9",
+            "title": "Am Nordrand",
+            "description": "Die Szene aus MX 148 spielt am bewaldeten Rand des Gebirges. Die Karte setzt das Zeichen deshalb auf die Seite Poolens.",
+            "url": "https://de.maddraxikon.com/index.php?title=Riesengebirge",
+            "oldid": 124493
+        },
+        "riesengebirge10": {
+            "group": "Riesengebirge",
+            "view": "m10",
+            "title": "Die Andronen",
+            "description": "Die Andronen tragen die Mutanten über den Wald hinweg. Der Flug führt vom Hang zu einem Feuer weiter unten.",
+            "url": "https://de.maddraxikon.com/index.php?title=Riesengebirge",
+            "oldid": 124493
+        },
+        "riesengebirge11": {
+            "group": "Riesengebirge",
+            "view": "m11",
+            "title": "Grenzgebirge",
+            "description": "Karkonosze und Krkonoše sind die heutigen Namen des Gebirges auf polnischer und tschechischer Seite.",
+            "url": "https://de.maddraxikon.com/index.php?title=Riesengebirge",
+            "oldid": 124493
+        },
+        "riesengebirge12": {
+            "group": "Riesengebirge",
+            "view": "m12",
+            "title": "Der Nordhang",
+            "description": "Das Gebirge reicht über die Landesgrenze hinaus. Die Karte zeigt den Nordhang in Poolen. Das Maddraxikon nennt einen Bezugspunkt weiter südlich.",
+            "url": "https://de.maddraxikon.com/index.php?title=Riesengebirge",
+            "oldid": 124493
+        }
+    }
+}

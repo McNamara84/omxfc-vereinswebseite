@@ -23,6 +23,7 @@ import tschukotka from '../../resources/maps/maddraxiversum/tschukotka.json';
 import tjumen from '../../resources/maps/maddraxiversum/tjumen.json';
 import komi from '../../resources/maps/maddraxiversum/komi.json';
 import perm from '../../resources/maps/maddraxiversum/perm.json';
+import poolen from '../../resources/maps/maddraxiversum/poolen.json';
 import magadan from '../../resources/maps/maddraxiversum/magadan.json';
 import nordwestTerritorien from '../../resources/maps/maddraxiversum/nordwest-territorien.json';
 import oklahoma from '../../resources/maps/maddraxiversum/oklahoma.json';
@@ -345,7 +346,7 @@ it('covers every place with native terrain at each detail zoom before falling ba
     }
 });
 
-it.each([7, 8, 9, 10, 11, 12])('introduces all places assigned to zoom %i at their threshold', zoom => {
+it.each([5, 6, 7, 8, 9, 10, 11, 12])('introduces all places assigned to zoom %i at their threshold', zoom => {
     mount();
     for (const { name, lat, lon } of places.filter(place => place.minZoom === zoom)) {
         map.setView([lat, lon], zoom - 1, { animate: false });
@@ -381,7 +382,11 @@ it('replaces old wiki hits and remembers the selected place filters', () => {
         expect(layer.replaces(hit)).toBe(true);
     }
     expect(layer.replaces('Quantico')).toBe(true);
+    for (const hit of ['Waarza', 'Gdaans', 'Dansk', 'Steedinen', 'Kungsberch']) {
+        expect(layer.replaces(hit)).toBe(true);
+    }
     expect(layer.replaces('Unbekannter Ort')).toBe(false);
+    map.setZoom(4);
     expect(pins()).toHaveLength(0);
     map.setView([44.8, 11], 8);
     expect(pin('Millan')).toBeTruthy();
@@ -893,7 +898,7 @@ function cityPlanHtml(name = 'Waashton', admin = true) {
     const dialog = template.content.querySelector('[data-city-plan]');
     const atlas = places.find(p => p.name === name).planAtlas ?? 'waashton';
     dialog.dataset.atlas = atlas;
-    const catalogue = { maryland, waashton, floydaa, virginia, tennessee, 'north-carolina': northCarolina, 'south-carolina': southCarolina, georgia, texx, arkansas, 'new-mexico': newMexico, oklahoma, arizona, nevada, calfoonien, oregon, washington, 'britisch-kolumbien': britischKolumbien, yukon, alaska, tschukotka, 'nordwest-territorien': nordwestTerritorien, magadan, tjumen, komi, perm }[atlas];
+    const catalogue = { maryland, waashton, floydaa, virginia, tennessee, 'north-carolina': northCarolina, 'south-carolina': southCarolina, georgia, texx, arkansas, 'new-mexico': newMexico, oklahoma, arizona, nevada, calfoonien, oregon, washington, 'britisch-kolumbien': britischKolumbien, yukon, alaska, tschukotka, 'nordwest-territorien': nordwestTerritorien, magadan, tjumen, komi, perm, poolen }[atlas];
     if (['magadan', 'tjumen', 'komi', 'perm'].includes(atlas)) dialog.querySelector('[data-plan-landmarks]').remove();
     else dialog.querySelectorAll('[data-plan-stamp], .magadan-house').forEach(node => node.remove());
     if (atlas === 'arkansas') dialog.querySelector('[data-plan-lines]').insertAdjacentHTML('beforebegin', arkansasPlans);
@@ -1016,6 +1021,34 @@ it('keeps the supplementary local history in the former Virginia map excerpts', 
     expect(notes.textContent).toContain('Die Bahn verlief unterirdisch.');
     filter('history');
     expect(find('.place-notes')).toBeNull();
+});
+
+it('keeps Konrburg at its actual point and connects its distant fog label to the marker', async () => {
+    const city = catalog.find(place => place.name === 'Konrburg');
+    city.layouts[9] = { ...city.layouts[9], fogAnchors: [city.labelAnchors[9][1]] };
+    mount();
+    map.setView([city.lat, city.lon], 9);
+    await paint();
+    const caption = [...document.querySelectorAll('.maddraxiversum-label--place')].find(label => label.textContent === city.name);
+    expect(caption.querySelector('.place-leader').style.width).toBe('183px');
+    expect(pin(city.name).querySelector('.place-leader')).toBeNull();
+    map.setZoom(12);
+    await paint();
+    expect(names()).toContain(city.name);
+    expect(find('.maddraxiversum-label--place .place-leader')).toBeNull();
+});
+
+it('centres the estimated bridge area on the Weixel crossing even when its marker is displaced', async () => {
+    const bridge = catalog.find(place => place.name === 'Weixelbrücke');
+    mount();
+    map.setView([bridge.lat, bridge.lon], 11);
+    await paint();
+    const circle = pin(bridge.name).querySelector('.place-estimate');
+    expect(circle.style.translate).toBe('-86px -24px');
+    expect(parseFloat(circle.style.width)).toBeCloseTo(85.5, 0);
+    map.setZoom(12);
+    await paint();
+    expect(pin(bridge.name).querySelector('.place-estimate')).toBeNull();
 });
 
 it('keeps the two Perm bunkers selectable below the surface and scales the estimated area with zoom', async () => {

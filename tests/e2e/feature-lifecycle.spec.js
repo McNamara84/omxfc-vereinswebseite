@@ -132,7 +132,7 @@ countryTest('a member unlocks the map, Sveedi in the fog and Suizza in the catal
         'suizza', 'doyzland', 'beljeq', 'fraace', 'britana', 'sveedi', 'thul-izela', 'new-york',
         'new-jersey', 'sylvaania', 'district-of-columbia', 'maryland', 'floydaa', 'virginia', 'tennessee', 'north-carolina', 'south-carolina', 'georgia', 'texx', 'arkansas', 'new-mexico', 'oklahoma', 'arizona', 'nevada', 'calfoonien', 'oregon', 'washington', 'britisch-kolumbien', 'yukon', 'alaska', 'tschukotka', 'nordwest-territorien',
         'jakutien', 'krasnojarsk', 'irkutsk', 'tuwa', 'chabarowsk', 'amur', 'juedische-autonome-oblast', 'primorje',
-        'kore', 'mongolei', 'cinna', 'kasachstan', 'magadan', 'tjumen', 'komi', 'perm',
+        'kore', 'mongolei', 'cinna', 'kasachstan', 'magadan', 'tjumen', 'komi', 'perm', 'poolen',
     ];
     const cycles = ['Meeraka', 'Expedition', 'Kratersee'];
     await expect(catalogue.getByText('Zuerst Maddraxiversum freischalten')).toHaveCount(countries.length + cycles.length + 1);
@@ -165,6 +165,7 @@ countryTest('a member unlocks the map, Sveedi in the fog and Suizza in the catal
         'Jüdische Autonome Oblast', 'Primorje', 'Kore', 'Mongolei', 'Cinna', 'Kasachstan', 'Oblast Magadan', 'Oblast Tjumen', 'Republik Komi', 'Region Perm']) {
         await expect(catalogue.getByRole('article').filter({ has: page.getByRole('heading', { name, exact: true }) })).toContainText('20 Baxx');
     }
+    await expect(catalogue.getByRole('article').filter({ hasText: 'Poolen' })).toContainText('30 Baxx');
     await expect(catalogue.getByRole('article').filter({ hasText: 'Virginia' })).toContainText('30 Baxx');
     await expect(catalogue.getByRole('article').filter({ hasText: 'Floydaa' })).toContainText('30 Baxx');
     await expect(catalogue.getByRole('article').filter({ hasText: 'Maryland' })).toContainText('30 Baxx');
@@ -235,7 +236,7 @@ countryTest('a member unlocks the map, Sveedi in the fog and Suizza in the catal
     await expect(dialog.locator('[data-country-confirm]')).toBeHidden();
 });
 
-async function purchaseOnMap(page, key, title, lat, lng, zoom) {
+async function purchaseOnMap(page, key, title, lat, lng, zoom, price = 20) {
     await visitMapAt(page, lat, lng, zoom);
     const map = page.locator('#map');
     const settings = page.locator('#map-settings');
@@ -243,11 +244,11 @@ async function purchaseOnMap(page, key, title, lat, lng, zoom) {
     if (await settings.isHidden()) await controls.click();
     await expect(settings.getByRole('button', { name: /erkunden/i })).toHaveCount(0);
     await controls.click();
-    const offer = map.getByRole('button', { name: title + ' für 20 Baxx freischalten' });
+    const offer = map.getByRole('button', { name: title + ' für ' + price + ' Baxx freischalten' });
     await offer.press('Enter');
     const purchase = page.locator('[data-country-dialog]');
-    await expect(purchase).toContainText('50 Baxx. Danach bleiben 30 Baxx.');
-    await purchase.getByRole('button', { name: 'Für 20 Baxx freischalten' }).click();
+    await expect(purchase).toContainText(`50 Baxx. Danach bleiben ${50 - price} Baxx.`);
+    await purchase.getByRole('button', { name: `Für ${price} Baxx freischalten` }).click();
     await purchased(page, key);
     await expect(offer).toHaveCount(0);
     await expect(page.locator('dialog[open], [data-kratersee], .journey-regions')).toHaveCount(0);
@@ -294,6 +295,39 @@ test('Magadan keeps the Ko’yma on the world map and offers the historic fortre
     expect((await new AxeBuilder({ page }).include('[data-city-plan]').analyze()).violations).toEqual([]);
     await plan.locator('[data-plan-map]').click();
     await expect(trigger).toBeFocused();
+});
+
+test('one Poolen purchase keeps the map open from Waarza to the harbour of Gdaans', async ({ page }) => {
+    test.setTimeout(150_000);
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await login(page, fixture('search-buyer').email);
+    await purchaseOnMap(page, 'poolen', 'Poolen', 52.09, 19.32, 6, 30);
+    const places = await mapPlaces(page);
+    expect(places.filter(place => place.planAtlas === 'poolen')).toHaveLength(31);
+    expect(places.some(place => place.name === 'Berlin')).toBe(false);
+    await openMapPin(page, 'Waarza');
+    const card = page.locator('[data-place-card]');
+    await card.getByRole('button', { name: 'Auf der Karte vergrößern' }).press('Enter');
+    await expect(page.locator('#map .place-z12 .place-pin[aria-label^="Waarza ·"]')).toBeInViewport();
+    await page.keyboard.press('Escape');
+    await openMapPin(page, 'Jonkathedral');
+    await card.locator('.place-notes summary').press('Enter');
+    await expect(card.locator('select')).toHaveValue('jonkathedral12');
+    await expect(card.locator('.place-notes a')).toHaveAttribute('href', 'https://de.maddraxikon.com/index.php?title=Jonkathedral');
+    await expect(page.locator('[data-city-plan]')).toHaveCount(0);
+    await page.keyboard.press('Escape');
+    await openMapPin(page, 'Königsschloss');
+    await page.keyboard.press('Escape');
+    await page.setViewportSize({ width: 390, height: 844 });
+    await visitMapAt(page, 54.350556, 18.652778);
+    await expectDetailTiles(page, '2260/1308', 12, 30_000);
+    await openMapPin(page, 'Zum goldenen Anker');
+    await expect(card).toContainText('Mihaa');
+    expect(await card.evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true);
+    expect((await new AxeBuilder({ page }).include('[data-place-card]').analyze()).violations).toEqual([]);
+    await page.keyboard.press('Escape');
+    await expect(page.locator('#map .place-pin[aria-label^="Zum goldenen Anker ·"]')).toBeFocused();
+    await openMapPin(page, 'Festung');
 });
 
 test('one Perm purchase opens the city and both bunkers on the same map up to Z12', async ({ page }) => {

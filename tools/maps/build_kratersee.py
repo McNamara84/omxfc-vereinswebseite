@@ -1,4 +1,4 @@
-"""Private WebP-Blöcke für den Kratersee und weitere Regionen Rulands.
+"""Private WebP-Blöcke für den Kratersee, Regionen Rulands und Poolen.
 
 Python mit Pillow, NumPy, SciPy, Shapely 2 und pyshp. Eingabe: Verzeichnis
 mit Mapzen Terrarium als {z}-{x}-{y}.png und Natural Earth 10m Rivers (ZIP).
@@ -86,7 +86,7 @@ def prepare(dem, rivers, region="kratersee"):
                                 - ndimage.distance_transform_edt(mask)).astype("f"))
     LINES = [(shape({"type": "LineString", "coordinates": line}), width)
              for width, line in model["rivers"]]
-    for record in shapefile.Reader(str(rivers)).iterShapeRecords(bbox=[46, 18, 164, 82]):
+    for record in shapefile.Reader(str(rivers)).iterShapeRecords(bbox=AREA.bounds):
         for line in shapely.get_parts(shape(record.shape.__geo_interface__)):
             if line.length > .05 and not ("Lena" in (record.record["name"] or "") and line.bounds[1] < 70):
                 LINES.append((line, .19 if record.record["name"] else .09))
@@ -302,8 +302,12 @@ def coverage():
 
 
 def jobs():
-    for x in range(79, 123):
-        for y in range(11, 58):
+    # Auch westlich von Ruland alle Z9-Blöcke einschließlich Überlappungsrand erfassen.
+    west, south, east, north = AREA.bounds
+    left, top = pixels(west, north, 9)
+    right, bottom = pixels(east, south, 9)
+    for x in range(int((left - PAD) // SIZE), int((right + PAD) // SIZE) + 1):
+        for y in range(int((top - PAD) // SIZE), int((bottom + PAD) // SIZE) + 1):
             yield 9, x, y, []
     for z in range(10, 13):
         sites = defaultdict(list)
@@ -320,7 +324,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("dem", type=Path)
     parser.add_argument("rivers", type=Path)
-    parser.add_argument("--region", choices=("kratersee", "magadan", "tjumen", "komi", "perm"), default="kratersee")
+    parser.add_argument("--region", choices=("kratersee", "magadan", "tjumen", "komi", "perm", "poolen"), default="kratersee")
     parser.add_argument("--workers", type=int, default=5)
     args = parser.parse_args()
     inputs = (args.dem, args.rivers, args.region)

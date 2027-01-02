@@ -370,10 +370,16 @@ export function mountMapPlaces(root, catalog, map, cityToggle, signal, fog = tru
                 button.style.fontSize = diameter + 'px';
                 // Den Schätzbereich in der lokalen Kartenauflösung zeigen, solange er ins Kartenfenster passt.
                 if (place.estimateKm && zoom >= 8 && zoom <= 11) {
-                    const adjacent = map.unproject(map.project(position, zoom).add([1, 0]), zoom);
+                    // Der Schätzbereich bleibt am Kartenpunkt, auch bei versetztem Symbol.
+                    const center = L.latLng(place.lat, place.lon);
+                    const adjacent = map.unproject(map.project(center, zoom).add([1, 0]), zoom);
                     const circle = document.createElement('span');
                     circle.className = 'place-estimate';
-                    circle.style.width = (2 * place.estimateKm * 1000 / map.distance(position, adjacent)) + 'px';
+                    circle.style.width = (2 * place.estimateKm * 1000 / map.distance(center, adjacent)) + 'px';
+                    if (layout.offset) {
+                        const [dx, dy] = layout.offset;
+                        circle.style.translate = `${-dx}px ${-dy}px`;
+                    }
                     button.prepend(circle);
                 }
                 if (!place.previewFor) button.setAttribute('aria-expanded', String(selected === place));

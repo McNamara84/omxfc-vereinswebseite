@@ -87,7 +87,7 @@
         {"name": "Fraace", "region": "fraace", "kind": "country", "lat": 47.87214, "lon": 1.23047, "width": 59, "size": 18, "spacing": 0.7},
         {"name": "Karibik", "kind": "sea", "lat": 15.28419, "lon": -71.19141, "width": 65, "size": 18, "spacing": 0.5},
         {"name": "Nordsee", "kind": "sea", "lat": 55.47885, "lon": 3.33984, "width": 64, "size": 18, "spacing": 0.5},
-        {"name": "Poolen", "region": "world", "kind": "country", "lat": 51.89005, "lon": 21.44531, "width": 60, "size": 18, "spacing": 0.7},
+        {"name": "Poolen", "region": "poolen", "kind": "country", "lat": 52.14694, "lon": 19.37806, "width": 60, "size": 18, "spacing": 0.7},
         {"name": "Gomex-See", "kind": "sea", "lat": 25.32417, "lon": -89.82422, "width": 85, "size": 17, "spacing": 0.2},
         {"name": "Sveedi", "region": "sveedi", "kind": "country", "lat": 61.68987, "lon": 15.9082, "width": 56, "size": 17, "spacing": 0.7},
         {"name": "Doyzland", "region": "doyzland", "kind": "country", "lat": 51.67256, "lon": 10.63477, "width": 70, "size": 16, "spacing": 0.25},
@@ -151,7 +151,7 @@
         {"name": "Nordmeer", "kind": "sea", "lat": 62.91523, "lon": -1.05469, "width": 105, "size": 23, "spacing": 1, "alternatives": [
             {"lat": 68.553801, "lon": -4.568164}
         ]},
-        {"name": "Poolen", "region": "world", "kind": "country", "lat": 52.10651, "lon": 20.87402, "width": 80, "size": 23, "spacing": 1.6},
+        {"name": "Poolen", "region": "poolen", "kind": "country", "lat": 52.14694, "lon": 19.37806, "width": 80, "size": 23, "spacing": 1.6},
         {"name": "Eirii", "region": "world", "kind": "country", "lat": 53.48805, "lon": -6.85547, "width": 40, "size": 21, "spacing": 1},
         {"name": "Karibik", "kind": "sea", "lat": 15.28419, "lon": -71.19141, "width": 76, "size": 21, "spacing": 0.5},
         {"name": "Britana", "region": "britana", "kind": "country", "lat": 52.50953, "lon": -1.49414, "width": 69, "size": 20, "spacing": 0.65},
@@ -259,7 +259,7 @@
         {"name": "Montana", "region": "world", "kind": "region", "lat": 47.02521, "lon": -108.63281, "width": 125, "size": 28, "spacing": 2.1},
         {"name": "Arizona", "region": "world", "kind": "region", "lat": 35.012, "lon": -111.97266, "width": 103, "size": 27, "spacing": 1.5},
         {"name": "Colorado", "region": "world", "kind": "region", "lat": 38.99357, "lon": -105.73242, "width": 125, "size": 27, "spacing": 1.6},
-        {"name": "Poolen", "region": "world", "kind": "country", "lat": 51.97135, "lon": 18.06152, "width": 93, "size": 27, "spacing": 1.85},
+        {"name": "Poolen", "region": "poolen", "kind": "country", "lat": 52.85, "lon": 19.32, "width": 93, "size": 27, "spacing": 1.85},
         {"name": "Wooming", "region": "world", "kind": "region", "lat": 43.10098, "lon": -107.53418, "width": 129, "size": 27, "spacing": 1.7},
         {"name": "Espaana", "region": "world", "kind": "country", "lat": 40.24599, "lon": -1.4502, "width": 111, "size": 26, "spacing": 1.75},
         {"name": "Maiin", "region": "world", "kind": "region", "lat": 45.44472, "lon": -68.9502, "width": 71, "size": 26, "spacing": 1.65},

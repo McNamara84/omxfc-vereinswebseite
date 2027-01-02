@@ -5171,6 +5171,1135 @@
         ]
     },
     {
+        "name": "Waarza",
+        "region": "poolen",
+        "type": "city",
+        "lat": 52.216667,
+        "lon": 21.033333,
+        "minZoom": 5,
+        "compact": true,
+        "side": "left",
+        "width": 86,
+        "category": "Hauptstadt",
+        "heading": "Hauptstadt an der Weixel",
+        "description": "Auf der einzigen Weixelbrücke fahren Matt und Aruula mit dem ARET in die Hauptstadt. Beim GePe von 2519 starten sie an der Jonkathedral.",
+        "source": "MX 91",
+        "url": "https://de.maddraxikon.com/index.php?title=Waarza",
+        "oldid": 125933,
+        "mapTopic": "waarza12",
+        "planAtlas": "poolen",
+        "searchNames": [
+            "Warschau",
+            "Warszawa"
+        ],
+        "nearby": [
+            "Jonkathedral",
+            "Königsschloss",
+            "Community Waarza",
+            "Dreifaltigkeitskirche",
+            "Weixel",
+            "Weixelbrücke",
+            "Lomianki",
+            "Schloss Wilanow"
+        ],
+        "offsets": {
+            "11": [
+                4,
+                78
+            ],
+            "12": [
+                0,
+                40
+            ]
+        },
+        "labelAnchors": {
+            "6": [
+                [
+                    -20,
+                    51
+                ]
+            ]
+        }
+    },
+    {
+        "name": "Jonkathedral",
+        "region": "poolen",
+        "type": "site",
+        "lat": 52.24873,
+        "lon": 21.0135,
+        "minZoom": 11,
+        "compact": true,
+        "side": "left",
+        "width": 145,
+        "category": "Kathedrale",
+        "heading": "Marktplatz und Residenz",
+        "description": "Der Hauptplatz vor der Jonkathedral ist der Start- und Zielpunkt des GePe. Später zieht der Solnosc in die Kirche ein.",
+        "source": "MX 91 und MX 297",
+        "url": "https://de.maddraxikon.com/index.php?title=Jonkathedral",
+        "oldid": 125937,
+        "mapTopic": "jonkathedral12",
+        "planAtlas": "poolen",
+        "searchNames": [
+            "Jonkatedral",
+            "Johanneskathedrale",
+            "GePe"
+        ],
+        "nearby": [
+            "Königsschloss",
+            "Waarza",
+            "Schloss Wilanow"
+        ],
+        "labelAnchors": {
+            "11": [
+                [
+                    -11,
+                    46
+                ]
+            ]
+        },
+        "offsets": {
+            "11": [
+                -67,
+                -74
+            ],
+            "12": [
+                -58,
+                -58
+            ]
+        }
+    },
+    {
+        "name": "Königsschloss",
+        "region": "poolen",
+        "type": "site",
+        "lat": 52.2478,
+        "lon": 21.0142,
+        "minZoom": 11,
+        "compact": true,
+        "side": "right",
+        "width": 152,
+        "category": "Schloss",
+        "heading": "Sitz des Sejms",
+        "description": "Im früheren Königsschloss tagt der Sejm. Eine verborgene Wendeltreppe verbindet das Gebäude mit dem Bunker der Community.",
+        "source": "MX 91",
+        "url": "https://de.maddraxikon.com/index.php?title=Königsschloss",
+        "oldid": 125938,
+        "mapTopic": "koenigsschloss12",
+        "planAtlas": "poolen",
+        "searchNames": [
+            "Königsschloss von Waarza",
+            "Sejm"
+        ],
+        "nearby": [
+            "Jonkathedral",
+            "Community Waarza"
+        ],
+        "offsets": {
+            "11": [
+                65,
+                -64
+            ],
+            "12": [
+                69,
+                -60
+            ]
+        }
+    },
+    {
+        "name": "Community Waarza",
+        "region": "poolen",
+        "type": "bunker",
+        "lat": 52.2252,
+        "lon": 21.028,
+        "minZoom": 11,
+        "compact": true,
+        "side": "left",
+        "width": 135,
+        "category": "Bunker",
+        "heading": "Unterirdische Kolonie",
+        "description": "Unter Waarza lebt eine Gemeinschaft von Technos. Der geheime Zugang zu ihrem Bunker liegt im Königsschloss.",
+        "source": "MX 91 und MX 297",
+        "url": "https://de.maddraxikon.com/index.php?title=Community_Waarza",
+        "oldid": 125936,
+        "mapTopic": "community12",
+        "planAtlas": "poolen",
+        "mapName": "Community",
+        "searchNames": [
+            "Bunker Waarza",
+            "Community Warschau"
+        ],
+        "note": "Der Artikel beschreibt den Bunker unter dem Schloss. Seine Koordinate liegt jedoch 2,7 km weiter südlich.",
+        "nearby": [
+            "Königsschloss"
+        ],
+        "offsets": {
+            "11": [
+                -77,
+                43
+            ],
+            "12": [
+                -119,
+                11
+            ]
+        }
+    },
+    {
+        "name": "Dreifaltigkeitskirche",
+        "region": "poolen",
+        "type": "site",
+        "lat": 52.239,
+        "lon": 21.0106,
+        "minZoom": 11,
+        "compact": true,
+        "side": "left",
+        "width": 216,
+        "category": "Kirche",
+        "heading": "Widerstand in Waarza",
+        "description": "Tomasz entdeckt im Mai 2527 die MYRIAL II vom Turm der Kirche aus. Der Widerstand nimmt mit Lichtzeichen Kontakt auf.",
+        "source": "MX 297",
+        "url": "https://de.maddraxikon.com/index.php?title=Dreifaltigkeitskirche",
+        "oldid": 125939,
+        "mapTopic": "dreifaltigkeitskirche12",
+        "planAtlas": "poolen",
+        "searchNames": [
+            "Dreifaltigkeitskirche in Waarza"
+        ],
+        "nearby": [
+            "Jonkathedral"
+        ],
+        "labelAnchors": {
+            "11": [
+                [
+                    223,
+                    10
+                ]
+            ]
+        },
+        "offsets": {
+            "11": [
+                -124,
+                -3
+            ],
+            "12": [
+                -60,
+                -17
+            ]
+        }
+    },
+    {
+        "name": "Weixelbrücke",
+        "region": "poolen",
+        "type": "site",
+        "lat": 52.215,
+        "lon": 21.093,
+        "minZoom": 11,
+        "compact": true,
+        "side": "right",
+        "width": 162,
+        "category": "Brücke",
+        "heading": "Östliche Zufahrt",
+        "description": "Eine rostrote Schrägseilbrücke mit zwei Betonpylonen führt nach Waarza. Vermutlich ist es die ehemalige Siekierkowski-Brücke.",
+        "source": "MX 91",
+        "url": "https://de.maddraxikon.com/index.php?title=Waarza",
+        "oldid": 125933,
+        "mapTopic": "bruecke12",
+        "planAtlas": "poolen",
+        "mapName": "Weixelbrücke ≈",
+        "searchNames": [
+            "Weichselbrücke",
+            "Siekierkowski-Brücke"
+        ],
+        "note": "Lage geschätzt. Auf Z11 zeigt der gestrichelte Kreis den Spielraum der Routenplanung von ±2 km.",
+        "nearby": [
+            "Weixel",
+            "Waarza"
+        ],
+        "estimateKm": 2,
+        "offsets": {
+            "11": [
+                86,
+                24
+            ],
+            "12": [
+                55,
+                66
+            ]
+        }
+    },
+    {
+        "name": "Weixel",
+        "region": "poolen",
+        "type": "site",
+        "lat": 52.218966,
+        "lon": 21.064568,
+        "minZoom": 11,
+        "compact": true,
+        "side": "right",
+        "width": 76,
+        "category": "Fluss",
+        "heading": "Weichsel bei Waarza",
+        "description": "Die frühere Weichsel durchzieht Poolen. Am Ufer liegt die Hauptstadt Waarza, weiter nördlich das versumpfte Lomianki.",
+        "source": "MX 91",
+        "url": "https://de.maddraxikon.com/index.php?title=Weixel",
+        "oldid": 125935,
+        "mapTopic": "weixel12",
+        "planAtlas": "poolen",
+        "searchNames": [
+            "Weichsel",
+            "Wisła",
+            "Wisla"
+        ],
+        "nearby": [
+            "Waarza",
+            "Weixelbrücke"
+        ],
+        "symbol": "reservoir",
+        "offsets": {
+            "11": [
+                135,
+                -29
+            ],
+            "12": [
+                50,
+                -74
+            ]
+        }
+    },
+    {
+        "name": "Schloss Wilanow",
+        "region": "poolen",
+        "type": "site",
+        "lat": 52.1651,
+        "lon": 21.0903,
+        "minZoom": 10,
+        "compact": true,
+        "side": "right",
+        "width": 183,
+        "category": "Schloss",
+        "heading": "Sonderprüfung des GePe",
+        "description": "Beim GePe führt eine Sonderprüfung durch das Sommerschloss. Ein Bus befreit den festgefahrenen ARET.",
+        "source": "MX 91",
+        "url": "https://de.maddraxikon.com/index.php?title=Schloss_Wilanow",
+        "oldid": 125940,
+        "mapTopic": "wilanow12",
+        "planAtlas": "poolen",
+        "searchNames": [
+            "Wilanów",
+            "Schloss Wilanów"
+        ],
+        "nearby": [
+            "Jonkathedral",
+            "Lomianki"
+        ],
+        "offsets": {
+            "10": [
+                10,
+                24
+            ]
+        }
+    },
+    {
+        "name": "Lomianki",
+        "region": "poolen",
+        "type": "ruin",
+        "lat": 52.3333,
+        "lon": 20.8833,
+        "minZoom": 10,
+        "compact": true,
+        "side": "left",
+        "width": 102,
+        "category": "Versumpfte Vorstadt",
+        "heading": "Kontrollpunkt am Sumpf",
+        "description": "Schlingpflanzen versperren den Fahrern 2519 den Weg durch die ehemalige Vorstadt. Hier wartet die letzte Sonderprüfung des GePe.",
+        "source": "MX 91",
+        "url": "https://de.maddraxikon.com/index.php?title=Lomianki",
+        "oldid": 125941,
+        "mapTopic": "lomianki12",
+        "planAtlas": "poolen",
+        "searchNames": [
+            "Łomianki"
+        ],
+        "nearby": [
+            "Jonkathedral",
+            "Schloss Wilanow"
+        ],
+        "offsets": {
+            "10": [
+                -10,
+                -24
+            ]
+        }
+    },
+    {
+        "name": "Gdaans",
+        "region": "poolen",
+        "type": "city",
+        "lat": 54.350556,
+        "lon": 18.652778,
+        "minZoom": 5,
+        "compact": true,
+        "side": "left",
+        "width": 83,
+        "category": "Hafenstadt",
+        "heading": "Hafenstadt am Kalten Sund",
+        "description": "Zwei Türme bewachen den Hafen des früheren Danzig. Im Oktober 2544 wenden sich die Bewohner mit Unterstützung der Amazonen gegen den Woiwoden.",
+        "source": "MX 359",
+        "url": "https://de.maddraxikon.com/index.php?title=Gdaans",
+        "oldid": 125950,
+        "mapTopic": "gdaans12",
+        "planAtlas": "poolen",
+        "aliases": [
+            "Dansk"
+        ],
+        "searchNames": [
+            "Danzig",
+            "Gdańsk",
+            "Gdansk"
+        ],
+        "nearby": [
+            "Zum goldenen Anker",
+            "Festung",
+            "Wasserwerk",
+            "Zeltstadt",
+            "Avarron",
+            "Kathal",
+            "Gdynia"
+        ]
+    },
+    {
+        "name": "Zum goldenen Anker",
+        "region": "poolen",
+        "type": "site",
+        "lat": 54.350556,
+        "lon": 18.652778,
+        "minZoom": 11,
+        "compact": true,
+        "side": "left",
+        "width": 164,
+        "category": "Taverne",
+        "heading": "Taverne am Hafen",
+        "description": "Am Hafen von Gdaans wartet Mihaa auf Matt. Die beiden erkennen einander am 20. Oktober 2544 an einer Blüte.",
+        "source": "MX 359",
+        "url": "https://de.maddraxikon.com/index.php?title=Zum_goldenen_Anker",
+        "oldid": 125951,
+        "mapTopic": "anker12",
+        "planAtlas": "poolen",
+        "mapName": "Goldener Anker",
+        "searchNames": [
+            "Goldener Anker"
+        ],
+        "note": "Das Zeichen verweist auf den Stadtpunkt von Gdaans.",
+        "nearby": [
+            "Gdaans",
+            "Festung"
+        ],
+        "offsets": {
+            "11": [
+                -50,
+                -109
+            ],
+            "12": [
+                -86,
+                -93
+            ]
+        }
+    },
+    {
+        "name": "Festung",
+        "region": "poolen",
+        "type": "site",
+        "lat": 54.350556,
+        "lon": 18.652778,
+        "minZoom": 11,
+        "compact": true,
+        "side": "right",
+        "width": 95,
+        "category": "Festung",
+        "heading": "Festung des Woiwoden",
+        "description": "Eine zweite Mauer schützt die Festung des Woiwoden. Unter dem Fürstenbau mit der Bronzekuppel liegt der Kerker.",
+        "source": "MX 359",
+        "url": "https://de.maddraxikon.com/index.php?title=Gdaans",
+        "oldid": 125950,
+        "mapTopic": "festung12",
+        "planAtlas": "poolen",
+        "searchNames": [
+            "Festung von Gdaans",
+            "Festung des Woiwoden"
+        ],
+        "note": "Die genaue Lage innerhalb von Gdaans ist unbekannt.",
+        "nearby": [
+            "Gdaans",
+            "Wasserwerk"
+        ],
+        "offsets": {
+            "11": [
+                78,
+                -90
+            ],
+            "12": [
+                63,
+                -84
+            ]
+        }
+    },
+    {
+        "name": "Wasserwerk",
+        "region": "poolen",
+        "type": "site",
+        "lat": 54.352,
+        "lon": 18.684,
+        "minZoom": 11,
+        "compact": true,
+        "side": "right",
+        "width": 157,
+        "category": "Wasserwerk",
+        "heading": "Versorgung von Gdaans",
+        "description": "Die Pumpen des Wasserwerks versorgen die Stadt. Aruula nutzt sie, um ein Gegenmittel zu verteilen.",
+        "source": "MX 359",
+        "url": "https://de.maddraxikon.com/index.php?title=Gdaans",
+        "oldid": 125950,
+        "mapTopic": "wasserwerk12",
+        "planAtlas": "poolen",
+        "mapName": "Wasserwerk ≈",
+        "searchNames": [
+            "Wasserwerk von Gdaans"
+        ],
+        "note": "Die Lage am östlichen Stadtrand ist geschätzt.",
+        "nearby": [
+            "Gdaans",
+            "Festung"
+        ],
+        "offsets": {
+            "11": [
+                82,
+                0
+            ],
+            "12": [
+                30,
+                18
+            ]
+        }
+    },
+    {
+        "name": "Zeltstadt",
+        "region": "poolen",
+        "type": "site",
+        "lat": 54.29,
+        "lon": 18.56,
+        "minZoom": 10,
+        "compact": true,
+        "side": "right",
+        "width": 126,
+        "category": "Lager",
+        "heading": "Lager der Amazonen",
+        "description": "Im Hinterland von Gdaans bereiten die Amazonen den Aufstand vor. Sie züchten Triffids in einem Gewächshaus.",
+        "source": "MX 359",
+        "url": "https://de.maddraxikon.com/index.php?title=Zeltstadt",
+        "oldid": 125954,
+        "mapTopic": "zeltstadt12",
+        "planAtlas": "poolen",
+        "mapName": "Zeltstadt ≈",
+        "aliases": [
+            "Amazonencamp"
+        ],
+        "searchNames": [
+            "Amazonenlager",
+            "Zeltstadt von Gdaans"
+        ],
+        "note": "Die genaue Lage des Lagers ist unbekannt.",
+        "nearby": [
+            "Gdaans",
+            "Avarron",
+            "Kathal"
+        ],
+        "offsets": {
+            "10": [
+                26,
+                41
+            ]
+        }
+    },
+    {
+        "name": "Avarron",
+        "region": "poolen",
+        "type": "city",
+        "lat": 54.2793369,
+        "lon": 18.1624705,
+        "minZoom": 9,
+        "compact": true,
+        "side": "left",
+        "width": 99,
+        "category": "Dorf",
+        "heading": "Dorf westlich von Gdaans",
+        "description": "In einem Tal liegen die strohgedeckten Häuser des Dorfes. Sigurd verweigert dem Woiwoden den Tribut. Anfang Oktober 2544 greift Ogromnek Avarron an.",
+        "source": "MX 359",
+        "url": "https://de.maddraxikon.com/index.php?title=Avarron",
+        "oldid": 125952,
+        "mapTopic": "avarron12",
+        "planAtlas": "poolen",
+        "nearby": [
+            "Kathal",
+            "Gdaans"
+        ],
+        "offsets": {
+            "9": [
+                -53,
+                -5
+            ]
+        }
+    },
+    {
+        "name": "Kathal",
+        "region": "poolen",
+        "type": "city",
+        "lat": 54.26653602,
+        "lon": 18.35410649,
+        "minZoom": 9,
+        "compact": true,
+        "side": "right",
+        "width": 101,
+        "category": "Siedlung",
+        "heading": "Siedlung westlich von Gdaans",
+        "description": "Kathal beliefert die Biogasanlagen des Woiwoden in Gdaans mit Dung. Mihaa nutzt eine angebliche Erkrankung des Vorsitzenden als Vorwand, um Vulkin fortzuschicken.",
+        "source": "MX 359",
+        "url": "https://de.maddraxikon.com/index.php?title=Kathal",
+        "oldid": 125953,
+        "mapTopic": "kathal12",
+        "planAtlas": "poolen",
+        "mapName": "Kathal ≈",
+        "note": "Die Lage ist schon im Maddraxikon als Schätzung gekennzeichnet.",
+        "nearby": [
+            "Avarron",
+            "Gdaans"
+        ],
+        "offsets": {
+            "9": [
+                0,
+                68
+            ]
+        }
+    },
+    {
+        "name": "Gdynia",
+        "region": "poolen",
+        "type": "history",
+        "lat": 54.5173,
+        "lon": 18.5399,
+        "minZoom": 9,
+        "compact": true,
+        "side": "left",
+        "width": 85,
+        "category": "Historische Hafenstadt",
+        "heading": "Historischer Hafen",
+        "description": "Gdynia heißt 1945 Gotenhafen. Hier sollen Hasso von Traven und Friedrichsen Akten an Bord eines Schiffes bringen. Die Karte zeigt den historischen Ort.",
+        "source": "MX 266",
+        "url": "https://de.maddraxikon.com/index.php?title=Gdynia",
+        "oldid": 125955,
+        "mapTopic": "gdynia12",
+        "planAtlas": "poolen",
+        "searchNames": [
+            "Gotenhafen",
+            "Gdingen"
+        ],
+        "nearby": [
+            "Gdaans",
+            "Deutsch-Eylau"
+        ]
+    },
+    {
+        "name": "Stcezetcin",
+        "region": "poolen",
+        "type": "ruin",
+        "lat": 53.4285,
+        "lon": 14.5528,
+        "minZoom": 5,
+        "compact": true,
+        "side": "right",
+        "width": 122,
+        "category": "Ruinenstadt",
+        "heading": "Ruinenstadt an der Oda",
+        "description": "Die Kriegerinnen der Dreizehn Inseln nennen die Stadt Steedinen. Vermutlich liegt sie an der Stelle des einstigen Stettin, am westlichen Arm der Oda.",
+        "source": "MX 139",
+        "url": "https://de.maddraxikon.com/index.php?title=Stcezetcin",
+        "oldid": 125958,
+        "mapTopic": "stcezetcin12",
+        "planAtlas": "poolen",
+        "aliases": [
+            "Steedinen"
+        ],
+        "searchNames": [
+            "Stettin",
+            "Szczecin",
+            "Stedtl"
+        ],
+        "nearby": [
+            "Kathedrale",
+            "Oda"
+        ]
+    },
+    {
+        "name": "Kathedrale",
+        "region": "poolen",
+        "type": "site",
+        "lat": 53.4285,
+        "lon": 14.5528,
+        "minZoom": 11,
+        "compact": true,
+        "side": "right",
+        "width": 130,
+        "category": "Kathedrale",
+        "heading": "Kathedrale am großen Platz",
+        "description": "An einem großen Platz in Stcezetcin steht die schwarze Kirche mit zwei Türmen. Hier verbirgt sich Aruulas Sohn in einer Truhe.",
+        "source": "MX 139",
+        "url": "https://de.maddraxikon.com/index.php?title=Stcezetcin",
+        "oldid": 125958,
+        "mapTopic": "kathedrale12",
+        "planAtlas": "poolen",
+        "searchNames": [
+            "Kathedrale von Stcezetcin"
+        ],
+        "note": "Der Stadtpunkt von Stcezetcin dient als Bezug.",
+        "nearby": [
+            "Stcezetcin",
+            "Oda"
+        ],
+        "offsets": {
+            "11": [
+                82,
+                -70
+            ],
+            "12": [
+                95,
+                -85
+            ]
+        }
+    },
+    {
+        "name": "Oda",
+        "region": "poolen",
+        "type": "site",
+        "lat": 53.404211,
+        "lon": 14.550362,
+        "minZoom": 11,
+        "compact": true,
+        "side": "right",
+        "width": 49,
+        "category": "Fluss",
+        "heading": "Westlicher Oderarm",
+        "description": "Die frühere Oder teilt sich vor ihrer Mündung in den Kalten Sund. An ihrem westlichen Arm liegt Stcezetcin.",
+        "source": "MX 120 und MX 139",
+        "url": "https://de.maddraxikon.com/index.php?title=Oda",
+        "oldid": 125959,
+        "mapTopic": "oda12",
+        "planAtlas": "poolen",
+        "searchNames": [
+            "Oder",
+            "Odra",
+            "Odaar"
+        ],
+        "nearby": [
+            "Stcezetcin",
+            "Kathedrale"
+        ],
+        "symbol": "reservoir",
+        "offsets": {
+            "11": [
+                52,
+                57
+            ]
+        }
+    },
+    {
+        "name": "Konrburg",
+        "region": "poolen",
+        "type": "city",
+        "lat": 54.733333,
+        "lon": 20.483333,
+        "minZoom": 6,
+        "compact": true,
+        "side": "right",
+        "width": 108,
+        "category": "Stadtstaat",
+        "heading": "Kungsberch, früher Königsberg",
+        "description": "Im Jahr 2519 schützt Konrburg sein Umland vor marodierenden Banden. In einem Wirtshaus verkauft der Wirt gezähmte Reitandronen.",
+        "source": "MX 91 und HC 10",
+        "url": "https://de.maddraxikon.com/index.php?title=Konrburg",
+        "oldid": 125957,
+        "mapTopic": "konrburg12",
+        "planAtlas": "poolen",
+        "labelAnchors": {
+            "6": [
+                [
+                    -20,
+                    11
+                ],
+                [
+                    126,
+                    51
+                ],
+                [
+                    49,
+                    -39
+                ]
+            ],
+            "7": [
+                [
+                    -20,
+                    11
+                ],
+                [
+                    146,
+                    70
+                ],
+                [
+                    49,
+                    -62
+                ]
+            ],
+            "8": [
+                [
+                    -20,
+                    11
+                ],
+                [
+                    182,
+                    106
+                ],
+                [
+                    49,
+                    -116
+                ]
+            ],
+            "9": [
+                [
+                    -22,
+                    11
+                ],
+                [
+                    49,
+                    207
+                ],
+                [
+                    -128,
+                    151
+                ]
+            ]
+        },
+        "aliases": [
+            "Kungsberch"
+        ],
+        "searchNames": [
+            "Königsberg",
+            "Kaliningrad"
+        ],
+        "note": "MX 91 zählt Kungsberch zu Poolen, HC 10 zu doyzem Gebiet. Der Ausschnitt um die Stadt dient nur der Orientierung."
+    },
+    {
+        "name": "Deutsch-Eylau",
+        "region": "poolen",
+        "type": "history",
+        "lat": 53.6,
+        "lon": 19.566667,
+        "minZoom": 6,
+        "compact": true,
+        "side": "right",
+        "width": 164,
+        "category": "Historische Stadt",
+        "heading": "Historische Stadt in Westpreußen",
+        "description": "Im Januar 1945 leben in Deutsch-Eylau rund 14.000 Menschen und viele Flüchtlinge. Die Karte zeigt die Lage der Stadt aus der Rückblende.",
+        "source": "MX 266 und MX 272",
+        "url": "https://de.maddraxikon.com/index.php?title=Deutsch-Eylau",
+        "oldid": 125956,
+        "mapTopic": "deutsch-eylau12",
+        "planAtlas": "poolen",
+        "searchNames": [
+            "Iława",
+            "Ilawa",
+            "Deutsch Eylau"
+        ],
+        "nearby": [
+            "Gut von Traven",
+            "Gdynia"
+        ]
+    },
+    {
+        "name": "Gut von Traven",
+        "region": "poolen",
+        "type": "history",
+        "lat": 53.6,
+        "lon": 19.566667,
+        "minZoom": 11,
+        "compact": true,
+        "side": "left",
+        "width": 165,
+        "category": "Historisches Landgut",
+        "heading": "Gut der Familie von Traven",
+        "description": "Hasso von Traven wächst auf dem Gut seiner Familie auf. Auf der Fahrt nach Gotenhafen kommt er im Januar 1945 noch einmal hierher.",
+        "source": "MX 266 und MX 272",
+        "url": "https://de.maddraxikon.com/index.php?title=Deutsch-Eylau",
+        "oldid": 125956,
+        "mapTopic": "gut12",
+        "planAtlas": "poolen",
+        "searchNames": [
+            "Gut der Familie von Traven"
+        ],
+        "note": "Die Karte verweist auf Deutsch-Eylau. Der genaue Standort des Guts ist unbekannt.",
+        "nearby": [
+            "Deutsch-Eylau",
+            "Gdynia"
+        ],
+        "offsets": {
+            "11": [
+                -82,
+                -63
+            ],
+            "12": [
+                -104,
+                -89
+            ]
+        }
+    },
+    {
+        "name": "Posna",
+        "region": "poolen",
+        "type": "city",
+        "lat": 52.408333,
+        "lon": 16.934167,
+        "minZoom": 6,
+        "compact": true,
+        "side": "left",
+        "width": 71,
+        "category": "Stadt",
+        "heading": "Stadt in Westpoolen",
+        "description": "Der Söldner Jeens erwähnt Posna bei seinem Gespräch in Waarza. Hinter dem Namen vermutet das Maddraxikon das frühere Posen, heute Poznań.",
+        "source": "MX 91",
+        "url": "https://de.maddraxikon.com/index.php?title=Posna",
+        "oldid": 125945,
+        "mapTopic": "posna12",
+        "planAtlas": "poolen",
+        "searchNames": [
+            "Posen",
+            "Poznań",
+            "Poznan"
+        ],
+        "labelAnchors": {
+            "6": [
+                [
+                    39,
+                    49
+                ]
+            ]
+        }
+    },
+    {
+        "name": "Breslaa",
+        "region": "poolen",
+        "type": "city",
+        "lat": 51.11,
+        "lon": 17.032222,
+        "minZoom": 6,
+        "compact": true,
+        "side": "left",
+        "width": 92,
+        "category": "Stadt",
+        "heading": "Das frühere Breslau",
+        "description": "Breslaa gehört 2519 zu den bewohnten Städten, die Jeens in Waarza aufzählt. Im Februar 2528 droht der Gegend eine Katastrophe aus dem All.",
+        "source": "MX 91 und MX 325",
+        "url": "https://de.maddraxikon.com/index.php?title=Breslaa",
+        "oldid": 125946,
+        "mapTopic": "breslaa12",
+        "planAtlas": "poolen",
+        "searchNames": [
+            "Breslau",
+            "Wrocław",
+            "Wroclaw"
+        ]
+    },
+    {
+        "name": "Lodsch",
+        "region": "poolen",
+        "type": "city",
+        "lat": 51.75,
+        "lon": 19.466667,
+        "minZoom": 6,
+        "compact": true,
+        "side": "right",
+        "width": 87,
+        "category": "Stadtstaat",
+        "heading": "Stadtstaat im Landesinneren",
+        "description": "Das ehemalige Łódź heißt nun Lodsch. Manche Bewohner benutzen noch den alten Namen Lodz. Die Stadt schützt die Menschen in ihrem Umland.",
+        "source": "MX 91 und MX 297",
+        "url": "https://de.maddraxikon.com/index.php?title=Lodsch",
+        "oldid": 125943,
+        "mapTopic": "lodsch12",
+        "planAtlas": "poolen",
+        "searchNames": [
+            "Łódź",
+            "Lodz"
+        ],
+        "labelAnchors": {
+            "6": [
+                [
+                    -22,
+                    11
+                ]
+            ]
+        }
+    },
+    {
+        "name": "Kraka",
+        "region": "poolen",
+        "type": "city",
+        "lat": 50.061667,
+        "lon": 19.937222,
+        "minZoom": 5,
+        "compact": true,
+        "side": "left",
+        "width": 72,
+        "category": "Stadtstaat",
+        "heading": "Befestigter Stadtstaat",
+        "description": "Kraka, das einstige Krakau, macht Waarza den Rang als Hauptstadt streitig. Eine Stadtmauer schützt den unabhängigen Stadtstaat.",
+        "source": "MX 91 und MX 297",
+        "url": "https://de.maddraxikon.com/index.php?title=Kraka",
+        "oldid": 125942,
+        "mapTopic": "kraka12",
+        "planAtlas": "poolen",
+        "searchNames": [
+            "Krakau",
+            "Kraków",
+            "Krakow"
+        ],
+        "offsets": {
+            "6": [
+                0,
+                18
+            ]
+        }
+    },
+    {
+        "name": "Blin",
+        "region": "poolen",
+        "type": "city",
+        "lat": 51.25,
+        "lon": 22.568,
+        "minZoom": 6,
+        "compact": true,
+        "side": "right",
+        "width": 76,
+        "category": "Stadt",
+        "heading": "Vermutlich das frühere Lublin",
+        "description": "Jeens zählt Blin zu den bewohnten Städten Poolens. Das Maddraxikon vermutet dahinter den Namen Lublin.",
+        "source": "MX 91",
+        "url": "https://de.maddraxikon.com/index.php?title=Blin",
+        "oldid": 125944,
+        "mapTopic": "blin12",
+        "planAtlas": "poolen",
+        "mapName": "Blin ≈",
+        "searchNames": [
+            "Lublin"
+        ],
+        "note": "Lage geschätzt. Die Markierung folgt der vermuteten Zuordnung zu Lublin."
+    },
+    {
+        "name": "Reezoow",
+        "region": "poolen",
+        "type": "city",
+        "lat": 50.05,
+        "lon": 22.0,
+        "minZoom": 6,
+        "compact": true,
+        "side": "right",
+        "width": 108,
+        "category": "Siedlung",
+        "heading": "Bahnhof und Siedlung",
+        "description": "Wo einst Rzeszów lag, stehen Waggons und Blechhütten zwischen mächtigen Dampflokomotiven. Hier beginnt die Zugfahrt nach Ruland.",
+        "source": "MX 116",
+        "url": "https://de.maddraxikon.com/index.php?title=Reezoow",
+        "oldid": 125947,
+        "mapTopic": "reezoow12",
+        "planAtlas": "poolen",
+        "searchNames": [
+            "Rzeszów",
+            "Rzeszow"
+        ],
+        "nearby": [
+            "Preeysi"
+        ],
+        "offsets": {
+            "6": [
+                16,
+                4
+            ]
+        },
+        "labelAnchors": {
+            "6": [
+                [
+                    64,
+                    52
+                ]
+            ]
+        }
+    },
+    {
+        "name": "Preeysi",
+        "region": "poolen",
+        "type": "city",
+        "lat": 49.783333,
+        "lon": 22.766667,
+        "minZoom": 8,
+        "compact": true,
+        "side": "right",
+        "width": 89,
+        "category": "Siedlung",
+        "heading": "An der Bahnlinie nach Osten",
+        "description": "Alte Karten nennen den Ort Przemysi. Vermutlich ist das frühere Przemyśl gemeint. Hinter Reezoow führt die Bahn in einem weiten Bogen darauf zu.",
+        "source": "MX 116",
+        "url": "https://de.maddraxikon.com/index.php?title=Preeysi",
+        "oldid": 125948,
+        "mapTopic": "preeysi12",
+        "planAtlas": "poolen",
+        "searchNames": [
+            "Przemysi",
+            "Przemyśl",
+            "Przemysl"
+        ],
+        "nearby": [
+            "Reezoow"
+        ]
+    },
+    {
+        "name": "Riesengebirge",
+        "region": "poolen",
+        "type": "site",
+        "lat": 50.793,
+        "lon": 15.739722,
+        "minZoom": 6,
+        "compact": true,
+        "side": "left",
+        "width": 155,
+        "category": "Gebirge",
+        "heading": "Bewaldeter Nordhang",
+        "description": "Am Nordrand des Riesengebirges erreicht Chorr’nizz im September 2521 mit seinem Insektenheer die bewaldeten Höhen.",
+        "source": "MX 148",
+        "url": "https://de.maddraxikon.com/index.php?title=Riesengebirge",
+        "oldid": 124493,
+        "mapTopic": "riesengebirge12",
+        "planAtlas": "poolen",
+        "searchNames": [
+            "Karkonosze",
+            "Krkonoše"
+        ],
+        "note": "Der Punkt steht für den Nordhang in Poolen. Der Bezugspunkt des Maddraxikons liegt weiter südlich.",
+        "labelAnchors": {
+            "6": [
+                [
+                    -85,
+                    -4
+                ]
+            ]
+        }
+    },
+    {
         "name": "Berbow",
         "region": "alaska",
         "type": "city",

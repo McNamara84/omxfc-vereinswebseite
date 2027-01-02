@@ -106,9 +106,10 @@
 - Zwei Tagesreisen weiter: **Minsk (Belarus)** - MXK 53.9, 27.55.
 - Dann bebautes Land, Gehöfte, Tofanenfelder. Am Abend Lichterschein von **Waarza (Warschau)** - MXK 52.2167, 21.0333.
 - Über die **Weichsel (Weixel)** auf der einzigen Brücke, einer rostroten Schrägseilbrücke mit zwei Betonpylonen. Vermutlich die frühere Siekierkowski-Brücke **≈ 52.215, 21.093**.
-- Über die Uliza Solnosc ins Zentrum, **Königsschloss** (Sitz des „Parlaments“, geheimer Abgang zum Bunker der Community Waarza) **≈ 52.248, 21.015**.
-- **GePe-Rennen** mit dem ARET (Matt und Aruula): Start und Ziel an der **Jonkathedral** (Johanneskathedrale) **≈ 52.249, 21.013** - Südosten **Schloss Wilanow** **≈ 52.165, 21.090** - Süden - Westen - Norden durch die versumpfte Vorstadt **Lomianki** **≈ 52.334, 20.886** - zurück nach Waarza.
+- Über die Uliza Solnosc ins Zentrum, **Königsschloss** (Sitz des „Parlaments“, geheimer Abgang zum Bunker der Community Waarza) **MXK 52.24780, 21.01420**.
+- **GePe-Rennen** mit dem ARET (Matt und Aruula): Start und Ziel an der **Jonkathedral** (Johanneskathedrale) **MXK 52.24873, 21.01350** - Südosten **Schloss Wilanow** **MXK 52.16510, 21.09030** - Süden - Westen - Norden durch die versumpfte Vorstadt **Lomianki** **MXK 52.33330, 20.88330** - zurück nach Waarza.
 - Der ARET wird auf dem Hauptplatz von Waarza zerstört. Weiterreise nach Westen auf **Flugandronen** (geflügelte Riesenameisen).
+- Die [Karte von Poolen](../maddraxiversum-poolen-2556.md#reiseroute) verbindet die belegten Stationen durch geschätzte Strecken. Der nahe Vorbeiflug an Posna belegt keinen Zwischenhalt.
 
 ---
 
@@ -173,9 +174,9 @@
 17. Smolensk - ≈ 54.78, 32.05
 18. Minsk - MXK 53.9, 27.55
 19. Weichselbrücke (Siekierkowski) - ≈ 52.215, 21.093
-20. Waarza, Königsschloss / Jonkathedral - ≈ 52.248, 21.014
-21. Schloss Wilanow (Rennen) - ≈ 52.165, 21.090
-22. Lomianki (Rennen) - ≈ 52.334, 20.886
+20. Waarza, Königsschloss und Jonkathedral – MXK 52.24780, 21.01420 und 52.24873, 21.01350
+21. Schloss Wilanow (Rennen) – MXK 52.16510, 21.09030
+22. Lomianki (Rennen) – MXK 52.33330, 20.88330, danach zurück zur Jonkathedral
 23. Beelinn, Stadttor und Reichstag - MXK 52.5186, 13.4083
 24. See mit Nomadenlager (nur Matt) - ≈ 52.95, 12.6
 25. Elbe (nur Matt) - ≈ 53.15, 11.3
@@ -213,9 +214,10 @@
 | Smolensk | 91 | 54.78, 32.05 | 5 km | Russland - Oblast Smolensk | ARET | Schild in der Ruinenstadt, an der E 30 |
 | Minsk | 91 | 53.9, 27.55 (MXK) | - | Belarus | ARET | zwei Tagesreisen westlich von Smolensk |
 | Weichselbrücke | 91 | 52.215, 21.093 | 2 km | Polen - Woiwodschaft Masowien | ARET | rostrote Schrägseilbrücke mit zwei Pylonen → Siekierkowski-Brücke |
-| Waarza, Königsschloss / Jonkathedral | 91 | 52.248, 21.014 | 1 km | Polen - Woiwodschaft Masowien | ARET | Parlament, Zugang zum Bunker, Start und Ziel des GePe |
-| Schloss Wilanow | 91 | 52.165, 21.090 | 1 km | Polen - Woiwodschaft Masowien | ARET (Rennen) | Sonderprüfung quer durch das Schloss |
-| Lomianki | 91 | 52.334, 20.886 | 3 km | Polen - Woiwodschaft Masowien | ARET (Rennen) | letzter Kontrollpunkt, versumpfte Vorstadt an der Weichsel |
+| Königsschloss | 91 | 52.24780, 21.01420 (MXK) | – | Polen - Woiwodschaft Masowien | ARET | Parlament und Zugang zur Community Waarza |
+| Jonkathedral | 91 | 52.24873, 21.01350 (MXK) | – | Polen - Woiwodschaft Masowien | ARET | Start und Ziel des GePe, Anschluss an MX 93 |
+| Schloss Wilanow | 91 | 52.16510, 21.09030 (MXK) | – | Polen - Woiwodschaft Masowien | ARET (Rennen) | Sonderprüfung quer durch das Schloss |
+| Lomianki | 91 | 52.33330, 20.88330 (MXK) | – | Polen - Woiwodschaft Masowien | ARET (Rennen) | letzter Kontrollpunkt, versumpfte Vorstadt an der Weichsel |
 | Beelinn | 93 | 52.5186, 13.4083 (MXK) | - | Deutschland - Berlin | Flugandronen | Stadtmauer, Reichstagsruine (≈ 52.519, 13.376) |
 | See mit Nomadenlager | 95 | 52.95, 12.6 | 50 km | Deutschland - Brandenburg | TFG (außen hängend, nur Matt) | auf dem Nordwestkurs des TFG, eine Nacht vor der Elbe |
 | Elbe | 95 | 53.15, 11.3 | 40 km | Deutschland - Brandenburg / Mecklenburg-Vorpommern / Niedersachsen | Frekkeuscher (nur Matt) | eine Stunde nach Tagesanbruch, Linie Berlin-Hamburg |
