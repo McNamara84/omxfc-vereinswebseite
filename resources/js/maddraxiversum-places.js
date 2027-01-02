@@ -369,7 +369,7 @@ export function mountMapPlaces(root, catalog, map, cityToggle, signal, fog = tru
                 const button = markerButton(place, open, layout.offset);
                 button.style.fontSize = diameter + 'px';
                 // Den Schätzbereich in der lokalen Kartenauflösung zeigen, solange er ins Kartenfenster passt.
-                if (place.estimateKm && zoom >= 8 && zoom <= 11) {
+                if (place.estimateKm && zoom >= (place.estimateZoom?.[0] ?? 8) && zoom <= (place.estimateZoom?.[1] ?? 11)) {
                     // Der Schätzbereich bleibt am Kartenpunkt, auch bei versetztem Symbol.
                     const center = L.latLng(place.lat, place.lon);
                     const adjacent = map.unproject(map.project(center, zoom).add([1, 0]), zoom);

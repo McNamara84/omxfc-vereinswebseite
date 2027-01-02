@@ -28,7 +28,7 @@ const MADDRAXIVERSUM_COUNTRY_PRICES = [
     ['calfoonien', 50], ['oregon', 20], ['washington', 20], ['britisch-kolumbien', 20], ['yukon', 20], ['alaska', 20], ['tschukotka', 20], ['nordwest-territorien', 20],
     ['jakutien', 20], ['krasnojarsk', 20], ['irkutsk', 20], ['tuwa', 20],
     ['chabarowsk', 20], ['amur', 20], ['juedische-autonome-oblast', 20], ['primorje', 20],
-    ['kore', 20], ['mongolei', 20], ['cinna', 20], ['kasachstan', 20], ['magadan', 20], ['tjumen', 20], ['komi', 20], ['perm', 20], ['poolen', 30],
+    ['kore', 20], ['mongolei', 20], ['cinna', 20], ['kasachstan', 20], ['magadan', 20], ['tjumen', 20], ['komi', 20], ['perm', 20], ['poolen', 30], ['swerdlowsk', 10],
 ];
 
 pest()->extend(TestCase::class)->use(MaddraxiversumControllerTestFixtures::class);
@@ -277,6 +277,7 @@ test('a migration and seeding preserve old purchases, country prices and manual 
     ['komi', '2027_01_01_110000_add_maddraxiversum_komi.php'],
     ['perm', '2027_01_02_080000_add_maddraxiversum_perm.php'],
     ['poolen', '2027_01_02_100000_add_maddraxiversum_poolen.php'],
+    ['swerdlowsk', '2027_01_02_180000_add_maddraxiversum_swerdlowsk.php'],
 ]);
 
 test('each country can be purchased first from the map at its own price', function (string $country, int $price): void {

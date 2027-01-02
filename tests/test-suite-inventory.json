@@ -327,6 +327,7 @@
       "a cycle purchased in the map chooser is selected and shares ownership with rewards",
       "Magadan keeps the Ko’yma on the world map and offers the historic fortress at its marker",
       "one Poolen purchase keeps the map open from Waarza to the harbour of Gdaans",
+      "Swerdlowsk opens for 10 Baxx and keeps the pass and the outpost selectable on the same map",
       "one Perm purchase opens the city and both bunkers on the same map up to Z12",
       "one Komi purchase keeps the viewport and zooms to Z12 without a second map",
       "one Tjumen purchase keeps the map and opens the Nydda drawing only on request",
@@ -4513,6 +4514,18 @@
     "seeders": []
   },
   {
+    "file": "tests/Feature/MaddraxiversumSwerdlowskTest.php",
+    "runner": "php-feature",
+    "laravel": true,
+    "database": true,
+    "methods": [
+      "10 Baxx unlock only Swerdlowsk and its four places without a neighbouring region or cycle four",
+      "the pass and the outpost share a location but retain separate markers and sources through Z12",
+      "the estimated MX 86 leg crosses the Tura pass once and hides the novel marker until Perm is unlocked"
+    ],
+    "seeders": []
+  },
+  {
     "file": "tests/Feature/MaddraxiversumTennesseeTest.php",
     "runner": "php-feature",
     "laravel": true,
@@ -4557,6 +4570,7 @@
       "Doggarland remains above the Nordmeer depth map where the two seas overlap",
       "the inlet on the west coast of Sveedi stays open across the detail block boundary",
       "open water uses the appropriate depth tile crop and the Kolay extension stays at sea",
+      "the Ural relief blends into Perm while both sides retain their own purchase boundary",
       "a shared Alpine tile preserves both regions and blends the transparent border",
       "northern ice and tundra stay opaque across regional seams in overview and detail tiles",
       "the terrain correction never reveals the unpaid side of the Porcupine",
@@ -10759,6 +10773,7 @@
       "keeps the supplementary local history in the former Virginia map excerpts",
       "keeps Konrburg at its actual point and connects its distant fog label to the marker",
       "centres the estimated bridge area on the Weixel crossing even when its marker is displaced",
+      "shares a single 80 km estimate between the pass and the outpost only at Z6 to Z8",
       "keeps the two Perm bunkers selectable below the surface and scales the estimated area with zoom",
       "keeps the Ural sources on the world map while zooming into Manaraga",
       "does not replace a new place with a late answer from the previous region",

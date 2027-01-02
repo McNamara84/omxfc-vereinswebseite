@@ -21,6 +21,7 @@ from scipy.interpolate import CubicSpline
 from shapely.geometry import Polygon, box, shape
 
 from atlas_grid import ROOT
+from terrain_edges import smoothstep
 
 OUT = ROOT / "kratersee"
 SOURCE = Path(__file__).with_name("kratersee.json")
@@ -60,9 +61,11 @@ def raster(geometry, x, y, z, size=(FULL, FULL)):
 
 
 def prepare(dem, rivers, region="kratersee"):
-    global DEM, AREA, LAKE, DISTANCE, LINES, SITES, OUT, VIEWS
+    global DEM, AREA, LAKE, DISTANCE, LINES, SITES, OUT, VIEWS, BLEND_INTO
     DEM = dem
     OUT = ROOT / region
+    # Am Ural treffen unterschiedlich schattierte Ortsblätter aufeinander.
+    BLEND_INTO = shapely.union_all(polygons(ROOT / "fog/perm.json")) if region == "swerdlowsk" else None
     VIEWS = []
     model = json.loads(SOURCE.read_text())
     LAKE, = polygons(ROOT / "kratersee.json")
@@ -149,7 +152,10 @@ def paint(job):
     west, north = coordinates(x, y, z)
     east, south = coordinates(x + FULL, y + FULL, z)
     bounds = box(west, south, east, north)
-    if not centers and not AREA.intersects(bounds):
+    halo = 96
+    near = box(*coordinates(x - halo, y + FULL + halo, z),
+               *coordinates(x + FULL + halo, y - halo, z))
+    if not centers and not AREA.intersects(near if BLEND_INTO is not None else bounds):
         return
     lat = np.linspace(north, south, FULL, dtype="f")[:, None]
     lon = np.linspace(west, east, FULL, dtype="f")[None, :]
@@ -160,9 +166,6 @@ def paint(job):
     distance = np.where(distance == 0, 600, distance)
     # Am Ufer fein messen. Der zusätzliche Rand hält die Messung über die
     # Blockgrenze hinweg gleich. Außerhalb weich ins globale Relief blenden.
-    halo = 96
-    near = box(*coordinates(x - halo, y + FULL + halo, z),
-               *coordinates(x + FULL + halo, y - halo, z))
     mask = raster(LAKE.intersection(near), x - halo, y - halo, z, (FULL + 2 * halo,) * 2)
     lake = mask[halo:-halo, halo:-halo]
     if mask.any() and not mask.all():
@@ -245,6 +248,14 @@ def paint(job):
         target = image[y1 - y:y2 - y, x1 - x:x2 - x]
         target[:] = mix(target, np.asarray(patch.convert("RGB"), dtype="f"), fade)
     alpha = raster(AREA.intersection(bounds), x, y, z)
+    if BLEND_INTO is not None and BLEND_INTO.intersects(bounds):
+        # Nur das Relief über die gemeinsame Grenze auslaufen lassen. Der
+        # Server schneidet die Freigabe danach an der Originalgrenze zu.
+        region = raster(AREA.intersection(near), x - halo, y - halo, z, (FULL + 2 * halo,) * 2)
+        if region.any():
+            distance = ndimage.distance_transform_edt(region == 0)[halo:-halo, halo:-halo]
+            neighbour = raster(BLEND_INTO.intersection(bounds), x, y, z)
+            alpha = np.maximum(alpha, neighbour * smoothstep(1 - distance / halo))
     if centers:
         fade = np.zeros_like(alpha)
         xx = x + np.arange(FULL)
@@ -324,7 +335,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("dem", type=Path)
     parser.add_argument("rivers", type=Path)
-    parser.add_argument("--region", choices=("kratersee", "magadan", "tjumen", "komi", "perm", "poolen"), default="kratersee")
+    parser.add_argument("--region", choices=("kratersee", "magadan", "tjumen", "komi", "perm", "poolen", "swerdlowsk"), default="kratersee")
     parser.add_argument("--workers", type=int, default=5)
     args = parser.parse_args()
     inputs = (args.dem, args.rivers, args.region)

@@ -547,6 +547,11 @@ class MaddraxiversumController extends Controller
         return $this->placePlan($request, $layer, $section, 'poolen', 'poolen');
     }
 
+    public function swerdlowsk(Request $request, string $layer, string $section): Response
+    {
+        return $this->placePlan($request, $layer, $section, 'swerdlowsk', 'swerdlowsk');
+    }
+
     public function nordwestTerritorien(Request $request, string $layer, string $section): Response
     {
         return $this->placePlan($request, $layer, $section, 'nordwest-territorien', 'nordwest-territorien');
@@ -889,6 +894,7 @@ class MaddraxiversumController extends Controller
             $tile = $this->overlayBlock($tile, 'komi', $level, $x, $y, $scale);
             $tile = $this->overlayBlock($tile, 'perm', $level, $x, $y, $scale);
             $tile = $this->overlayBlock($tile, 'poolen', $level, $x, $y, $scale);
+            $tile = $this->overlayBlock($tile, 'swerdlowsk', $level, $x, $y, $scale);
             if ($level === self::SEA_ZOOM && $level < $z && $tile !== null) {
                 // Die hochskalierte Tiefenkarte muss ihre korrigierten Blockränder behalten.
                 $tile = $this->overlayBlock($tile, 'uebergaenge', $level, $x, $y, $scale);

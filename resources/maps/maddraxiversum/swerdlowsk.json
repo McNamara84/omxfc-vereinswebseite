@@ -1,0 +1,363 @@
+{
+    "name": "Swerdlowsk",
+    "worldMap": true,
+    "views": {
+        "sve4": {
+            "mapImage": "sve4",
+            "zoom": 4,
+            "origin": [
+                2172,
+                803
+            ],
+            "scale": 1,
+            "scaleWidth": 100,
+            "distance": "500 km"
+        },
+        "sve5": {
+            "mapImage": "sve5",
+            "zoom": 5,
+            "origin": [
+                4921,
+                2012
+            ],
+            "scale": 1,
+            "scaleWidth": 100,
+            "distance": "250 km"
+        },
+        "sve6": {
+            "mapImage": "sve6",
+            "zoom": 6,
+            "origin": [
+                10417,
+                4431
+            ],
+            "scale": 1,
+            "scaleWidth": 80,
+            "distance": "100 km"
+        },
+        "sve7": {
+            "mapImage": "sve7",
+            "zoom": 7,
+            "origin": [
+                21409,
+                9271
+            ],
+            "scale": 1,
+            "scaleWidth": 80,
+            "distance": "50 km"
+        },
+        "sve8": {
+            "mapImage": "sve8",
+            "zoom": 8,
+            "origin": [
+                43087,
+                18965
+            ],
+            "scale": 1,
+            "scaleWidth": 80,
+            "distance": "25 km"
+        },
+        "pass9": {
+            "mapImage": "pass9",
+            "zoom": 9,
+            "origin": [
+                86550,
+                38516
+            ],
+            "scale": 1,
+            "scaleWidth": 126,
+            "distance": "20 km"
+        },
+        "pass10": {
+            "mapImage": "pass10",
+            "zoom": 10,
+            "origin": [
+                173677,
+                77437
+            ],
+            "scale": 1,
+            "scaleWidth": 126,
+            "distance": "10 km"
+        },
+        "pass11": {
+            "mapImage": "pass11",
+            "zoom": 11,
+            "origin": [
+                347930,
+                155281
+            ],
+            "scale": 1,
+            "scaleWidth": 126,
+            "distance": "5 km"
+        },
+        "pass12": {
+            "mapImage": "pass12",
+            "zoom": 12,
+            "origin": [
+                696436,
+                310967
+            ],
+            "scale": 1,
+            "scaleWidth": 101,
+            "distance": "2 km"
+        },
+        "ural9": {
+            "mapImage": "ural9",
+            "zoom": 9,
+            "origin": [
+                86623,
+                37657
+            ],
+            "scale": 1,
+            "scaleWidth": 131,
+            "distance": "20 km"
+        },
+        "ural10": {
+            "mapImage": "ural10",
+            "zoom": 10,
+            "origin": [
+                173823,
+                75721
+            ],
+            "scale": 1,
+            "scaleWidth": 131,
+            "distance": "10 km"
+        },
+        "ural11": {
+            "mapImage": "ural11",
+            "zoom": 11,
+            "origin": [
+                348221,
+                151847
+            ],
+            "scale": 1,
+            "scaleWidth": 131,
+            "distance": "5 km"
+        },
+        "ural12": {
+            "mapImage": "ural12",
+            "zoom": 12,
+            "origin": [
+                697018,
+                304100
+            ],
+            "scale": 1,
+            "scaleWidth": 105,
+            "distance": "2 km"
+        },
+        "ost9": {
+            "mapImage": "ost9",
+            "zoom": 9,
+            "origin": [
+                86678,
+                39003
+            ],
+            "scale": 1,
+            "scaleWidth": 124,
+            "distance": "20 km"
+        },
+        "ost10": {
+            "mapImage": "ost10",
+            "zoom": 10,
+            "origin": [
+                173932,
+                78412
+            ],
+            "scale": 1,
+            "scaleWidth": 124,
+            "distance": "10 km"
+        },
+        "ost11": {
+            "mapImage": "ost11",
+            "zoom": 11,
+            "origin": [
+                348440,
+                157229
+            ],
+            "scale": 1,
+            "scaleWidth": 124,
+            "distance": "5 km"
+        },
+        "ost12": {
+            "mapImage": "ost12",
+            "zoom": 12,
+            "origin": [
+                697455,
+                314864
+            ],
+            "scale": 1,
+            "scaleWidth": 99,
+            "distance": "2 km"
+        }
+    },
+    "sections": {
+        "sve4": {
+            "group": "Swerdlowsk",
+            "view": "sve4",
+            "title": "Am Ural",
+            "description": "Der Ural trennt Euree und Aiaa. Die Oblast Swerdlowsk liegt am Übergang nach Sibiir. Von Nydda her nähert sich der ARET dem Gebirge.",
+            "url": "https://de.maddraxikon.com/index.php?title=Ruland",
+            "oldid": 125887
+        },
+        "sve5": {
+            "group": "Swerdlowsk",
+            "view": "sve5",
+            "title": "Swerdlowsk",
+            "description": "Die Route führt von Nordosten über den Ural nach Perm. Der Pass ist nur ungefähr bekannt. Die gestrichelte Linie zeigt den vermuteten Weg.",
+            "url": "https://de.maddraxikon.com/index.php?title=Ural",
+            "oldid": 124483
+        },
+        "sve6": {
+            "group": "Swerdlowsk",
+            "view": "sve6",
+            "title": "Swerdlowsk",
+            "description": "Die Oblast ist bis Z12 offen. Wähle den Ural oder den Tura-Pass. Der gestrichelte Kreis zeigt, wie unsicher die Lage des Übergangs ist.",
+            "url": "https://de.maddraxikon.com/index.php?title=Ural",
+            "oldid": 124483
+        },
+        "sve7": {
+            "group": "Swerdlowsk",
+            "view": "sve7",
+            "title": "Am Osthang",
+            "description": "Am bewaldeten Gebirge treffen die Schauplätze zweier Reisen aufeinander. 2519 kommt der ARET von Osten. Im Herbst 2521 ziehen die Truppen der Allianz nach Osten.",
+            "url": "https://de.maddraxikon.com/index.php?title=Ural",
+            "oldid": 124483
+        },
+        "sve8": {
+            "group": "Swerdlowsk",
+            "view": "sve8",
+            "title": "Am Tura-Pass",
+            "description": "Der Übergang und der Außenposten teilen sich eine geschätzte Position. Beide Zeichen lassen sich einzeln anwählen. Die Markierung am Osthang zeigt einen Landschaftsausschnitt.",
+            "url": "https://de.maddraxikon.com/index.php?title=Ural",
+            "oldid": 124483
+        },
+        "pass9": {
+            "group": "Tura-Pass",
+            "view": "pass9",
+            "title": "Tura-Pass ≈",
+            "description": "Der ARET gilt als verschollen. Dann erreicht er mit Matt und Aruula den Tura-Pass. Nur wer einen besonderen Auftrag hat, darf zu dieser Zeit den Ural überqueren.",
+            "url": "https://de.maddraxikon.com/index.php?title=Ural",
+            "oldid": 124483
+        },
+        "pass10": {
+            "group": "Tura-Pass",
+            "view": "pass10",
+            "title": "Auf dem Weg nach Perm",
+            "description": "Vom Pass fahren Matt und Aruula weiter nach Westen. In Perm trennen sich die Wege der Gefährten. Mr. Black gelangt in den zweiten Bunker.",
+            "url": "https://de.maddraxikon.com/index.php?title=Die_Bunkerliga",
+            "oldid": 122792
+        },
+        "pass11": {
+            "group": "Tura-Pass",
+            "view": "pass11",
+            "title": "Im Quellgebiet",
+            "description": "Die Routenplanung setzt den Pass ins Quellgebiet der Tura. Der angenommene Spielraum von ±80 km ist auf Z6 bis Z8 als Kreis zu sehen.",
+            "url": "https://de.maddraxikon.com/index.php?title=Ural",
+            "oldid": 124483
+        },
+        "pass12": {
+            "group": "Tura-Pass",
+            "view": "pass12",
+            "title": "Tura-Pass ≈",
+            "description": "Hier biegt die geschätzte Route nach Perm ab. Der Kartenpunkt bei 58,8° N und 59,3° O dient als Orientierung. Der genaue Weg des ARET ist unbekannt.",
+            "url": "https://de.maddraxikon.com/index.php?title=Ural",
+            "oldid": 124483
+        },
+        "post9": {
+            "group": "Außenposten",
+            "view": "pass9",
+            "title": "Der Außenposten",
+            "description": "Die Russische Liga unterhält am Tura-Pass einen Außenposten. Seine genaue Lage ist unbekannt. Die Linie zum Pass zeigt den gemeinsamen Bezugspunkt.",
+            "url": "https://de.maddraxikon.com/index.php?title=2519",
+            "oldid": 125797
+        },
+        "post10": {
+            "group": "Außenposten",
+            "view": "pass10",
+            "title": "Der Überfall",
+            "description": "Im Dezember 2519 greifen 42 Daa’muren den Stützpunkt am Pass an und zerstören ihn. Dr. Nikati Rostow fällt ihnen in die Hände.",
+            "url": "https://de.maddraxikon.com/index.php?title=2519",
+            "oldid": 125797
+        },
+        "post11": {
+            "group": "Außenposten",
+            "view": "pass11",
+            "title": "Gefangen am Pass",
+            "description": "Die Daa’muren bringen Nikati Rostow vom Tura-Pass an den Kratersee. Dort erforschen sie seinen Geist bis zur Aurenschmelze im Jahr 2520.",
+            "url": "https://de.maddraxikon.com/index.php?title=Nikati_Rostow",
+            "oldid": 126690
+        },
+        "post12": {
+            "group": "Außenposten",
+            "view": "pass12",
+            "title": "Außenposten ≈",
+            "description": "Der frühere Standort teilt sich die geschätzte Lage des Passes. Wie die Anlage aussah und was von ihr im Kartenjahr 2557 übrig ist, bleibt offen.",
+            "url": "https://de.maddraxikon.com/index.php?title=2519",
+            "oldid": 125797
+        },
+        "ural9": {
+            "group": "Ural",
+            "view": "ural9",
+            "title": "Ural und Uraal",
+            "description": "Matt und Dave McKenzie nennen das Gebirge auch Uraal. Der Kartenpunkt bei 60° N und 59,5° O stammt aus dem Maddraxikon und steht für den Gebirgszug.",
+            "url": "https://de.maddraxikon.com/index.php?title=Ural",
+            "oldid": 124483
+        },
+        "ural10": {
+            "group": "Ural",
+            "view": "ural10",
+            "title": "Nach Osten",
+            "description": "Die Truppen von General Priden und Mr. Black erreichen den Ural auf der Höhe von Perm. Sie überqueren das Gebirge in mehreren Gruppen.",
+            "url": "https://de.maddraxikon.com/index.php?title=Ural",
+            "oldid": 124483
+        },
+        "ural11": {
+            "group": "Ural",
+            "view": "ural11",
+            "title": "Osijanka-Pass",
+            "description": "Weiter nördlich befiehlt Radek den Nosfera den Aufstieg zum Osijanka-Pass. Seine Lage und die Zugehörigkeit zur Oblast sind offen. Die Karte zeigt den Ural als Bezug.",
+            "url": "https://de.maddraxikon.com/index.php?title=Ural",
+            "oldid": 124483
+        },
+        "ural12": {
+            "group": "Ural",
+            "view": "ural12",
+            "title": "Die bewaldeten Hänge",
+            "description": "Die Berge sind vergleichsweise niedrig. Dichter Wald und tiefe Spalten machen den Aufstieg schwierig. Von Westen wirkt das Gebirge wie eine Mauer hinter den Wäldern.",
+            "url": "https://de.maddraxikon.com/index.php?title=Ural",
+            "oldid": 124483
+        },
+        "ost9": {
+            "group": "Osthang",
+            "view": "ost9",
+            "title": "Der Osthang",
+            "description": "Dieser Ausschnitt zeigt die Ostseite des Urals etwa auf der Breite von Perm. Er steht für den Landschaftsraum, in dem das Insektenheer unterwegs ist.",
+            "url": "https://de.maddraxikon.com/index.php?title=Ural",
+            "oldid": 124483
+        },
+        "ost10": {
+            "group": "Osthang",
+            "view": "ost10",
+            "title": "Chorr’nizz",
+            "description": "Auch das Heer von Chorr’nizz zieht am Osthang des Urals entlang. Eine genaue Marschroute lässt sich aus dem Bericht im Maddraxikon nicht ableiten.",
+            "url": "https://de.maddraxikon.com/index.php?title=Ural",
+            "oldid": 124483
+        },
+        "ost11": {
+            "group": "Osthang",
+            "view": "ost11",
+            "title": "Vom Kratersee her",
+            "description": "Am 18. Oktober 2521 erschüttert eine Explosion den Kratersee. Im Westen reichen die Verwüstungen bis an den Ural.",
+            "url": "https://de.maddraxikon.com/index.php?title=Ruland",
+            "oldid": 125887
+        },
+        "ost12": {
+            "group": "Osthang",
+            "view": "ost12",
+            "title": "Am Rand von Sibiir",
+            "description": "Der Punkt am Hang steht stellvertretend für den Übergang nach Sibiir. Die Karte zeigt das heutige Relief. Die Schäden des Jahres 2521 lassen sich hier nicht genau verorten.",
+            "url": "https://de.maddraxikon.com/index.php?title=Ural",
+            "oldid": 124483
+        }
+    }
+}

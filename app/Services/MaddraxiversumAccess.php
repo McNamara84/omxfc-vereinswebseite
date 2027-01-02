@@ -76,6 +76,7 @@ final readonly class MaddraxiversumAccess
         'komi' => [64.4, 55.0],
         'perm' => [58.15, 56.0],
         'poolen' => [52.09, 19.32],
+        'swerdlowsk' => [59.125, 61.55],
     ];
 
     public bool $hasAccess;

@@ -56,7 +56,7 @@ test('each detail catalogue covers every zoom through 12 and references private 
             $this->assertSame([1024, 1024, IMAGETYPE_WEBP], array_slice(getimagesize($path), 0, 3), $path);
         }
     }
-})->with(['poolen', 'perm', 'komi', 'tjumen', 'magadan', 'kratersee', 'ittalya', 'suizza', 'doyzland', 'beljeq', 'fraace', 'britana', 'alanta', 'sveedi', 'thul-izela', 'new-york', 'new-jersey', 'sylvaania', 'district-of-columbia', 'maryland', 'floydaa', 'virginia', 'tennessee', 'north-carolina', 'south-carolina', 'georgia', 'texx', 'arkansas', 'new-mexico', 'oklahoma', 'arizona', 'nevada', 'calfoonien', 'oregon', 'washington', 'britisch-kolumbien', 'yukon', 'alaska', 'tschukotka', 'nordwest-territorien', 'nordmeer', 'pazifa', 'midaa', 'randmeere']);
+})->with(['swerdlowsk', 'poolen', 'perm', 'komi', 'tjumen', 'magadan', 'kratersee', 'ittalya', 'suizza', 'doyzland', 'beljeq', 'fraace', 'britana', 'alanta', 'sveedi', 'thul-izela', 'new-york', 'new-jersey', 'sylvaania', 'district-of-columbia', 'maryland', 'floydaa', 'virginia', 'tennessee', 'north-carolina', 'south-carolina', 'georgia', 'texx', 'arkansas', 'new-mexico', 'oklahoma', 'arizona', 'nevada', 'calfoonien', 'oregon', 'washington', 'britisch-kolumbien', 'yukon', 'alaska', 'tschukotka', 'nordwest-territorien', 'nordmeer', 'pazifa', 'midaa', 'randmeere']);
 
 test('regional terrain covers every site and masks even the scaled parent blocks', function (string $region, array $samples): void {
     $root = resource_path('maps/maddraxiversum');
@@ -88,6 +88,8 @@ test('regional terrain covers every site and masks even the scaled parent blocks
         [12, 62.52198, 151.9883], [12, 59.566667, 150.8]]],
     ['poolen', [[4, 52.09, 19.32], [5, 52.09, 19.32], [6, 52.216667, 21.033333], [12, 52.09, 19.32],
         [12, 52.24873, 21.0135], [12, 54.350556, 18.652778], [12, 54.733333, 20.483333], [12, 50.793, 15.739722]]],
+    ['swerdlowsk', [[4, 59.125, 61.55], [5, 59.05, 62.0], [6, 60.0, 59.5], [12, 59.125, 61.55],
+        [12, 60.0, 59.5], [12, 58.8, 59.3], [12, 58.1, 59.65]]],
     ['perm', [[4, 58.8, 56.0], [5, 59.35, 55.9], [6, 58.010455, 56.229443], [12, 58.8, 56.0],
         [12, 58.010455, 56.229443], [12, 58.3, 55.7], [12, 58.1544, 56.34132], [12, 58.665, 58.74]]],
     ['komi', [[4, 64.4, 55.0], [5, 64.4, 54.3], [6, 63.56, 53.7], [12, 64.4, 55.0],
@@ -550,6 +552,23 @@ test('open water uses the appropriate depth tile crop and the Kolay extension st
     expect($fog->contains(-35.4117361, 21.3218501))->toBeTrue()
         ->and($fog->contains(-34.2, 21.32))->toBeFalse()
         ->and($fog->regionAt(-35.41, 22.1))->toBe('sea'); // Östlich von Kolay schließt die Midaa-See an.
+});
+
+test('the Ural relief blends into Perm while both sides retain their own purchase boundary', function (): void {
+    // Auf Z9 schneidet die Grenze bei 58,6° N die Kachel 340/152 zwischen den beiden Messpunkten.
+    $block = imagecreatefromwebp(resource_path('maps/maddraxiversum/swerdlowsk/9/85/38.webp'));
+    $this->assertNotFalse($block);
+    expect(imagecolorat($block, 70, 149) >> 24)->toBeBetween(1, 126)
+        ->and(imagecolorat($block, 140, 149) >> 24)->toBe(0);
+
+    foreach ([['perm'], ['swerdlowsk'], ['perm', 'swerdlowsk']] as $countries) {
+        $this->actingAs($this->unlockedMapMember($countries));
+        $response = $this->get('/karten/erde/karte/ittalya/9/340/152')->assertOk();
+        $tile = imagecreatefromstring($response->streamedContent());
+        $this->assertNotFalse($tile);
+        expect(imagecolorat($tile, 70, 149) > 0)->toBe(in_array('perm', $countries, true))
+            ->and(imagecolorat($tile, 140, 149) > 0)->toBe(in_array('swerdlowsk', $countries, true));
+    }
 });
 
 test('a shared Alpine tile preserves both regions and blends the transparent border', function (): void {
