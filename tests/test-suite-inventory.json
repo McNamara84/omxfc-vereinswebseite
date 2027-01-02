@@ -4570,6 +4570,7 @@
       "Doggarland remains above the Nordmeer depth map where the two seas overlap",
       "the inlet on the west coast of Sveedi stays open across the detail block boundary",
       "open water uses the appropriate depth tile crop and the Kolay extension stays at sea",
+      "the Ural relief blends into Perm while both sides retain their own purchase boundary",
       "a shared Alpine tile preserves both regions and blends the transparent border",
       "northern ice and tundra stay opaque across regional seams in overview and detail tiles",
       "the terrain correction never reveals the unpaid side of the Porcupine",

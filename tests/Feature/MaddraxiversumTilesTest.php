@@ -554,6 +554,23 @@ test('open water uses the appropriate depth tile crop and the Kolay extension st
         ->and($fog->regionAt(-35.41, 22.1))->toBe('sea'); // Östlich von Kolay schließt die Midaa-See an.
 });
 
+test('the Ural relief blends into Perm while both sides retain their own purchase boundary', function (): void {
+    // Auf Z9 schneidet die Grenze bei 58,6° N die Kachel 340/152 zwischen den beiden Messpunkten.
+    $block = imagecreatefromwebp(resource_path('maps/maddraxiversum/swerdlowsk/9/85/38.webp'));
+    $this->assertNotFalse($block);
+    expect(imagecolorat($block, 70, 149) >> 24)->toBeBetween(1, 126)
+        ->and(imagecolorat($block, 140, 149) >> 24)->toBe(0);
+
+    foreach ([['perm'], ['swerdlowsk'], ['perm', 'swerdlowsk']] as $countries) {
+        $this->actingAs($this->unlockedMapMember($countries));
+        $response = $this->get('/karten/erde/karte/ittalya/9/340/152')->assertOk();
+        $tile = imagecreatefromstring($response->streamedContent());
+        $this->assertNotFalse($tile);
+        expect(imagecolorat($tile, 70, 149) > 0)->toBe(in_array('perm', $countries, true))
+            ->and(imagecolorat($tile, 140, 149) > 0)->toBe(in_array('swerdlowsk', $countries, true));
+    }
+});
+
 test('a shared Alpine tile preserves both regions and blends the transparent border', function (): void {
     $admin = $this->actingMember('Admin');
     $this->purchaseMaddraxiversumReward($admin);

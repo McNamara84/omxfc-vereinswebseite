@@ -21,7 +21,7 @@ Mit Zyklus 4 ist das Teilstück innerhalb der gekauften Gebiete sichtbar. Erst m
 
 ## Gelände und Prüfung
 
-Die [21 Abschnitte](../../resources/maps/maddraxiversum/swerdlowsk.json) verwenden 17 unbeschriftete Reliefbilder mit je 1152 × 812 Pixeln aus der [Figma-Vorlage](https://www.figma.com/design/6Tau95fWdKDKxEzYjIWRUk/Maddraxiversum?node-id=1456-13109). Der Pass und der Posten nutzen auf Z9 bis Z12 dieselben Ausschnitte. Die [58 Geländeblöcke](../../resources/maps/maddraxiversum/swerdlowsk/coverage.json) decken die Oblast auf Z7 bis Z9 und die Schauplätze bis Z12 ab. Grundlage sind Mapzen Terrain, Natural Earth und Gewässerdaten aus OpenFreeMap und OpenStreetMap.
+Die [21 Abschnitte](../../resources/maps/maddraxiversum/swerdlowsk.json) verwenden 17 unbeschriftete Reliefbilder mit je 1152 × 812 Pixeln aus der [Figma-Vorlage](https://www.figma.com/design/6Tau95fWdKDKxEzYjIWRUk/Maddraxiversum?node-id=1456-13109). Der Pass und der Posten nutzen auf Z9 bis Z12 dieselben Ausschnitte. Die [63 Geländeblöcke](../../resources/maps/maddraxiversum/swerdlowsk/coverage.json) decken die Oblast auf Z7 bis Z9 und die Schauplätze bis Z12 ab. Am Ural blendet das Relief über 96 Pixel in das Gelände von Perm über. Der Kartennebel folgt weiterhin der exakten Gebietsgrenze. Grundlage sind Mapzen Terrain, Natural Earth und Gewässerdaten aus OpenFreeMap und OpenStreetMap.
 
 Zur Neuberechnung benötigt das Werkzeug die Reliefbilder, Terrarium-Kacheln im Format `{z}-{x}-{y}.png` und das Flussnetz von Natural Earth.
 
