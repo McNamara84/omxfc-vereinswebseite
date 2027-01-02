@@ -45,12 +45,12 @@ This document provides comprehensive guidance for AI assistants working with the
 - **Framework:** Laravel 13 (latest version)
 - **PHP:** 8.6 (stable PHP 8.6 only)
 - **Key Packages:**
-  - Laravel Jetstream 5.5 (team management, authentication)
-  - Laravel Sanctum 4.3 (API authentication)
+  - Laravel Jetstream 5.6 (team management, authentication)
+  - Laravel Sanctum 4.5 (API authentication)
   - Livewire 4.x (reactive components)
   - Laravel Scout 11.x (search integration)
   - Spatie Laravel PDF (PDF generation)
-  - Spatie Laravel Sitemap 8.0 (sitemap generation)
+  - Spatie Laravel Sitemap 8.2 (sitemap generation)
 
 ### Frontend
 - **CSS Framework:** Tailwind CSS 4.x
@@ -59,20 +59,20 @@ This document provides comprehensive guidance for AI assistants working with the
 - **JavaScript:**
   - Alpine.js (via Jetstream)
   - Alpine.js Focus plugin 3.17
-  - Chart.js 4.5 (data visualization)
+  - Chart.js 4.6 (data visualization)
   - Leaflet 1.9 (maps)
   - Leaflet MarkerCluster 1.5 (map clustering)
 
 ### Testing & Quality
 - **PHP Testing:** PHPUnit 13.x
 - **JavaScript Testing:**
-  - Vitest 5.0 (unit tests)
-  - Playwright 1.63 (E2E tests)
-  - @axe-core/playwright 4.13 (accessibility testing)
-- **Code Style:** Laravel Pint 1.29
+  - Vitest 5.1 (unit tests)
+  - Playwright 1.66 (E2E tests)
+  - @axe-core/playwright 4.14 (accessibility testing)
+- **Code Style:** Laravel Pint 1.33
 
 ### Development Tools
-- **Package Manager:** Composer 2.10.3, npm 12.1.0
+- **Package Manager:** Composer 2.11.4, npm 12.2.3
 - **Node.js:** v26 (see `.node-version`)
 - **Database:** MariaDB/MySQL (production), SQLite in-memory (testing)
 - **Queue:** Database driver (can be configured for Redis)

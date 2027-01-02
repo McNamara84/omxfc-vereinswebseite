@@ -30,7 +30,8 @@
         "ext-uri": "*",
         "ext-zip": "*",
         "dompdf/dompdf": "^3.1.6",
-        "intervention/image": "^4.4.4",
+        "intervention/image": "^4.4.5",
+        "jfcherng/php-diff": "7.0.5 as 6.16.3 || ^7.0.5",
         "laravel/framework": "^13.50.0",
         "laravel/jetstream": "^5.6.0",
         "laravel/sanctum": "^4.5.0",
@@ -58,7 +59,7 @@
         "pestphp/pest-plugin-mutate": "^5.0.2",
         "pestphp/pest-plugin-phpstan": "^5.4.1",
         "pestphp/pest-plugin-profanity": "^5.0.3",
-        "pestphp/pest-plugin-rector": "^5.1.0",
+        "pestphp/pest-plugin-rector": "^5.1.1",
         "phpunit/phpunit": "^13.4.7",
         "rector/rector": "^2.9.8",
         "symfony/process": "^8.2.3"
