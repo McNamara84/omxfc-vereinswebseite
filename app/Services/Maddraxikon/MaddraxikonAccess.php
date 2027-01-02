@@ -5,12 +5,15 @@ declare(strict_types=1);
 namespace App\Services\Maddraxikon;
 
 use App\Enums\Role;
+use App\Models\MaddraxikonAccessGrant;
 use App\Models\MaddraxikonAccountLink;
 use App\Models\Reward;
 use App\Models\RewardPurchase;
 use App\Models\User;
 use App\Services\BildersucheAccessService;
 use Carbon\CarbonImmutable;
+use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Validation\ValidationException;
 
 /**
  * Berechnet, bis wann ein Mitglied das Maddraxikon lesen darf.
@@ -24,6 +27,9 @@ final readonly class MaddraxikonAccess
 
     /** Freier Zugang wird rollierend vergeben, damit er ohne Abgleich von selbst endet. */
     public const int FREE_DAYS = 60;
+
+    /** Ein zweiter Kauf in dieser Zeit ist ein Doppelklick und keine Verlängerung. */
+    private const int DOUBLE_PURCHASE_SECONDS = 60;
 
     public function __construct(
         private AccountEligibility $eligibility,
@@ -50,13 +56,46 @@ final readonly class MaddraxikonAccess
             && ($user->mitgliederTeamRole() === Role::Ehrenmitglied || $this->wikiTeam->isAgMember($user));
     }
 
+    /** Aktive Autorinnen und Autoren erkennt der tägliche Abgleich mit dem Wiki. */
+    public function hasAuthorAccess(User $user): bool
+    {
+        $link = $this->activeLink($user);
+
+        return $link instanceof MaddraxikonAccountLink && MaddraxikonAccessGrant::query()
+            ->forWiki($link->wiki_key, MaddraxikonAccessGrant::GROUP_AUTHOR)
+            ->where('wiki_user_id', $link->wiki_user_id)
+            ->where('synced_until', '>', now())
+            ->exists();
+    }
+
+    /** Ob die Monatskarte für dieses Konto überhaupt angeboten wird. */
+    public function isOffered(User $user): bool
+    {
+        return self::enabled() && $this->eligibility->isEligible($user);
+    }
+
+    /** @throws ValidationException */
+    public function assertPurchasable(User $user): void
+    {
+        $error = match (true) {
+            ! $this->isOffered($user) => 'Diese Belohnung ist derzeit nicht verfügbar.',
+            ! $this->activeLink($user) instanceof MaddraxikonAccountLink => 'Verknüpfe zuerst dein Maddraxikon-Konto in deinem Profil.',
+            $this->isFree($user) || $this->hasAuthorAccess($user) => 'Du hast bereits freien Zugang.',
+            $this->cardPurchases($user)
+                ->where('purchased_at', '>', now()->subSeconds(self::DOUBLE_PURCHASE_SECONDS))
+                ->exists() => 'Du hast gerade eben eine Monatskarte gekauft.',
+            default => null,
+        };
+
+        if ($error !== null) {
+            throw ValidationException::withMessages(['reward' => $error]);
+        }
+    }
+
     /** Ende von Startmonat und gekauften Monaten, auch wenn es schon vergangen ist. */
     public function paidUntil(User $user): ?CarbonImmutable
     {
-        $starts = RewardPurchase::query()
-            ->active()
-            ->where('user_id', $user->getKey())
-            ->whereIn('reward_id', Reward::query()->select('id')->where('slug', self::REWARD_SLUG))
+        $starts = $this->cardPurchases($user)
             ->pluck('purchased_at')
             ->push($user->maddraxikon_start_month_at)
             ->filter()
@@ -97,5 +136,14 @@ final readonly class MaddraxikonAccess
         $user->syncOriginalAttribute('maddraxikon_start_month_at');
 
         return $granted;
+    }
+
+    /** @return Builder<RewardPurchase> */
+    private function cardPurchases(User $user): Builder
+    {
+        return RewardPurchase::query()
+            ->active()
+            ->where('user_id', $user->getKey())
+            ->whereIn('reward_id', Reward::query()->select('id')->where('slug', self::REWARD_SLUG));
     }
 }

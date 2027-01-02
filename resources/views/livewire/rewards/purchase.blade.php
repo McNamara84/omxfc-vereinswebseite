@@ -12,13 +12,17 @@
                     Freigeschaltet
                 </h2>
                 <h3>{{ $selected['label'] }}</h3>
-                <p>Du findest den Inhalt jederzeit unter „Freigeschaltet“.</p>
+                @if ($selected['card'])
+                    <p>Dein Zugang gilt bis {{ $selected['card']['valid_until']?->format('d.m.Y') }}. Die Freischaltung im Maddraxikon dauert höchstens fünf Minuten.</p>
+                @else
+                    <p>Du findest den Inhalt jederzeit unter „Freigeschaltet“.</p>
+                @endif
                 <dl class="rewards-totals">
                     <div><dt>Ausgegeben</dt><dd>{{ $paid }} Baxx</dd></div>
                     <div><dt>Neues Guthaben</dt><dd>{{ $this->hasAvailableWallet ? $this->availableBaxx.' Baxx' : 'Wird geprüft' }}</dd></div>
                 </dl>
                 @if ($selected['feature_url'])
-                    <a class="rewards-button" href="{{ $selected['feature_url'] }}">{{ $selected['download'] ? 'Herunterladen' : 'Inhalt öffnen' }}</a>
+                    <a class="rewards-button" href="{{ $selected['feature_url'] }}">{{ $selected['download'] ? 'Herunterladen' : ($selected['card'] ? 'Zum Maddraxikon' : 'Inhalt öffnen') }}</a>
                 @endif
                 <button class="rewards-button is-secondary" type="button" x-on:click="$refs.purchase.close()">Weiterstöbern</button>
             </div>
@@ -27,6 +31,12 @@
                 <img class="rewards-preview" src="{{ asset('images/'.$selected['image'].'.webp') }}" alt="">
                 <h2 id="rewards-purchase-title">{{ $selected['label'] }}</h2>
                 <p>{{ $selected['description'] ?: 'Einmal freischalten und dauerhaft nutzen.' }}</p>
+                @if ($selected['card'] && $selected['redeemable'])
+                    <p>
+                        {{ $selected['card']['valid_until'] ? 'Verlängert deinen Zugang' : 'Du bekommst Zugang' }} bis {{ $selected['card']['extended_until']->format('d.m.Y') }}.
+                        Dein Zugang und sein Enddatum werden an das Maddraxikon übertragen.
+                    </p>
+                @endif
                 @if ($purchaseError)
                     <p class="rewards-note" role="alert">{{ $purchaseError }}</p>
                 @endif
@@ -52,7 +62,7 @@
                 <div class="rewards-review-actions">
                     @if ($selected['redeemable'])
                         <button class="rewards-button" type="button" wire:loading.attr="disabled"
-                            wire:click="purchase({{ $reviewId }}, {{ $selected['cost_baxx'] }})">Jetzt freischalten</button>
+                            wire:click="purchase({{ $reviewId }}, {{ $selected['cost_baxx'] }})">{{ ($selected['card']['valid_until'] ?? null) ? 'Jetzt verlängern' : 'Jetzt freischalten' }}</button>
                     @endif
                     <button class="rewards-button is-secondary" type="button" wire:loading.attr="disabled"
                         x-on:click="$refs.purchase.close()">Abbrechen</button>

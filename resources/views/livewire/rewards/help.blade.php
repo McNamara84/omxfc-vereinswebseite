@@ -19,7 +19,11 @@
         <section>
             <img src="{{ asset('images/belohnungen/zugang.svg') }}" alt="">
             <h3>Inhalte wiederfinden</h3>
-            <p>Deine Freischaltungen bleiben dauerhaft aktiv. Unter „Freigeschaltet“ findest du auch deine AG-Zugänge.</p>
+            <p>Deine Freischaltungen bleiben dauerhaft aktiv.
+                @if (\App\Services\Maddraxikon\MaddraxikonAccess::enabled())
+                    Nur die Maddraxikon-Monatskarte gilt jeweils einen Monat.
+                @endif
+                Unter „Freigeschaltet“ findest du auch deine AG-Zugänge.</p>
         </section>
     </div>
     <button class="rewards-button" type="button" x-on:click="$refs.help.close()">Verstanden</button>

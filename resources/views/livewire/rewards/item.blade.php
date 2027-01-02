@@ -44,7 +44,7 @@
                 {{ $isMap ? (($this->mapBase['purchased'] ?? false) ? 'Erweiterungen' : 'Zur Auswahl') : 'Alle ansehen' }}
             </a>
         @else
-            @include('livewire.rewards.actions')
+            @include($offer['card'] ? 'livewire.rewards.card-actions' : 'livewire.rewards.actions')
         @endif
     </div>
 </article>

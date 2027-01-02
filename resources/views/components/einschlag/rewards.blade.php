@@ -47,7 +47,7 @@
                 <ol class="mx-steps">
                     <li><h3>Mach mit</h3><p>Schreib eine Rezension zum neuesten Band, bewerte ein Cover oder tausch einen Roman mit einem anderen Mitglied.</p></li>
                     <li><h3>Sammle Baxx</h3><p>Baxx sind unsere Belohnung fürs Mitmachen. Du bekommst sie für abgeschlossene Tauschvorgänge und für Meilensteine bei Rezensionen oder Cover-Bewertungen.</p></li>
-                    <li><h3>Schalte deine Favoriten frei</h3><p>Wähle im Mitgliederbereich unter „Belohnungen“, wofür du deine Baxx einsetzt. Was du freischaltest, behältst du dauerhaft.</p></li>
+                    <li><h3>Schalte deine Favoriten frei</h3><p>Wähle im Mitgliederbereich unter „Belohnungen“, wofür du deine Baxx einsetzt. Was du freischaltest, behältst du dauerhaft.@if (\App\Services\Maddraxikon\MaddraxikonAccess::enabled()) Nur die Maddraxikon-Monatskarte gilt jeweils einen Monat.@endif</p></li>
                 </ol>
             @else
                 <p class="mx-kicker">Das Baxx-Belohnungssystem</p>

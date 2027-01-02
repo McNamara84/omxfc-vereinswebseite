@@ -11,6 +11,7 @@ use App\Models\Reward;
 use App\Models\Team;
 use App\Services\BildersucheAccessService;
 use App\Services\FanfictionAccessService;
+use App\Services\Maddraxikon\MaddraxikonAccess;
 use App\Services\MaddraxiversumAccess;
 use App\Services\ReviewBaxxService;
 use App\Services\RewardService;
@@ -161,7 +162,7 @@ class BelohnungenIndex extends Component
                 ? $reward->cost_baxx - $walletAvailableBaxx
                 : null;
 
-            return [
+            $offer = [
                 'id' => $reward->id,
                 'slug' => $reward->slug,
                 'title' => $reward->title,
@@ -184,8 +185,49 @@ class BelohnungenIndex extends Component
                 'redeemable' => ! $purchased && ! $requiresMap && $reward->is_active && $canAfford,
                 'wallet_unavailable' => $walletAvailableBaxx === null,
                 'missing_baxx' => $missingBaxx,
+                'card' => null,
             ];
+
+            return $reward->slug === MaddraxikonAccess::REWARD_SLUG
+                ? $this->monthlyCard($reward, $offer, $canAfford)
+                : $offer;
         });
+    }
+
+    /**
+     * Die Monatskarte gilt befristet und lässt sich verlängern. Ein früherer Kauf allein
+     * bedeutet deshalb nicht, dass sie noch freigeschaltet ist.
+     *
+     * @param  array<string, mixed>  $offer
+     * @return array<string, mixed>
+     */
+    private function monthlyCard(Reward $reward, array $offer, bool $canAfford): array
+    {
+        $user = Auth::user();
+        $access = app(MaddraxikonAccess::class);
+        $linked = $access->activeLink($user) !== null;
+        $agAccess = app(BildersucheAccessService::class)->isAgMember($user);
+        $honorary = $user->mitgliederTeamRole() === Role::Ehrenmitglied;
+        $author = $access->hasAuthorAccess($user);
+        $free = $agAccess || $honorary || $author;
+        $paidUntil = $access->paidUntil($user);
+        $validUntil = $paidUntil?->isFuture() ? $paidUntil : null;
+        $purchased = $linked && ($free || $validUntil !== null);
+
+        return [
+            ...$offer,
+            'purchased' => $purchased,
+            'ag_access' => $agAccess,
+            'honorary' => $honorary,
+            'feature_url' => $purchased ? RewardCatalogue::destination($reward) : null,
+            'redeemable' => $linked && ! $free && $reward->is_active && $canAfford,
+            'card' => [
+                'needs_link' => ! $linked,
+                'free' => $free,
+                'valid_until' => $validUntil,
+                'extended_until' => ($validUntil ?? now()->toImmutable())->addMonthNoOverflow(),
+            ],
+        ];
     }
 
     #[Computed]
@@ -297,6 +339,9 @@ class BelohnungenIndex extends Component
         $timeline = app(TimelineAccess::class);
         if (! $timeline->eligible(Auth::user()) || ! $timeline->available()) {
             $query->where('slug', '!=', 'zeitleiste');
+        }
+        if (! app(MaddraxikonAccess::class)->isOffered(Auth::user())) {
+            $query->where('slug', '!=', MaddraxikonAccess::REWARD_SLUG);
         }
 
         return $query;
