@@ -18,6 +18,7 @@ use App\Services\Maddraxikon\MaddraxikonAccess;
 use App\Services\RewardService;
 use Carbon\CarbonImmutable;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Queue;
 use Illuminate\Validation\ValidationException;
 use Livewire\Livewire;
 use Tests\Concerns\CreatesUserWithRole;
@@ -38,6 +39,7 @@ function purchaseError(User $user, Reward $reward): ?string
 
 beforeEach(function (): void {
     $this->travelTo(CarbonImmutable::parse('2027-01-10 12:00:00'));
+    Queue::fake();
     config(['maddraxikon.features.access_enabled' => true]);
     $this->card = Reward::query()->where('slug', MaddraxikonAccess::REWARD_SLUG)->sole();
     $this->card->update(['is_active' => true]);

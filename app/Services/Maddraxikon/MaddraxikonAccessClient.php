@@ -26,6 +26,9 @@ class MaddraxikonAccessClient
     /** Ohne Anmeldung scheitert jedes weitere Konto ebenso, der Lauf kann enden. */
     public const string LOGIN_FAILED = 'login-failed';
 
+    /** Ohne Verbindung würde jedes weitere Konto nur das Zeitlimit abwarten. */
+    public const string UNREACHABLE = 'unreachable';
+
     private const string UNKNOWN_USER = 'nosuchuser';
 
     private const array GROUPS = [
@@ -211,7 +214,7 @@ class MaddraxikonAccessClient
         }
 
         if (! $response instanceof Response) {
-            throw new MaddraxikonApiException('Das Maddraxikon ist nicht erreichbar.');
+            throw new MaddraxikonApiException('Das Maddraxikon ist nicht erreichbar.', self::UNREACHABLE);
         }
         if (! $response->successful()) {
             throw new MaddraxikonApiException('Das Maddraxikon antwortete mit HTTP '.$response->status().'.', null, $response->status());

@@ -10,6 +10,8 @@ final class MaddraxikonMonitoring
 {
     public const string SCHEDULER_HEARTBEAT_CACHE_KEY = 'maddraxikon:monitoring:scheduler-heartbeat';
 
+    private const string ACCESS_SYNC_CACHE_KEY = 'maddraxikon:monitoring:access-sync';
+
     public function recordSchedulerHeartbeat(): CarbonImmutable
     {
         $recordedAt = CarbonImmutable::now('UTC');
@@ -24,7 +26,23 @@ final class MaddraxikonMonitoring
 
     public function schedulerHeartbeat(): ?CarbonImmutable
     {
-        $value = Cache::get(self::SCHEDULER_HEARTBEAT_CACHE_KEY);
+        return $this->recordedAt(self::SCHEDULER_HEARTBEAT_CACHE_KEY);
+    }
+
+    /** Ein Lauf gilt als erfolgreich, wenn er alle Konten erreicht hat. Einzelne Fehler stehen am Konto. */
+    public function recordAccessSync(): void
+    {
+        Cache::forever(self::ACCESS_SYNC_CACHE_KEY, CarbonImmutable::now('UTC')->toIso8601String());
+    }
+
+    public function lastAccessSync(): ?CarbonImmutable
+    {
+        return $this->recordedAt(self::ACCESS_SYNC_CACHE_KEY);
+    }
+
+    private function recordedAt(string $cacheKey): ?CarbonImmutable
+    {
+        $value = Cache::get($cacheKey);
 
         if (! is_string($value) || $value === '') {
             return null;

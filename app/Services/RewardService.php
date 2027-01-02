@@ -3,6 +3,7 @@
 namespace App\Services;
 
 use App\Enums\BaxxPurchaseStatus;
+use App\Jobs\SyncMaddraxikonAccess;
 use App\Models\Activity;
 use App\Models\BaxxPurchase;
 use App\Models\Reward;
@@ -105,7 +106,7 @@ class RewardService
             ]);
         }
 
-        return DB::transaction(function () use ($user, $reward, $confirmedCost) {
+        $purchase = DB::transaction(function () use ($user, $reward, $confirmedCost) {
             // A user row exists even before their first purchase. Serialize all
             // wallet spending before reading purchases or the available balance.
             $user = User::query()->lockForUpdate()->findOrFail($user->id);
@@ -172,6 +173,10 @@ class RewardService
 
             return $purchase;
         });
+
+        $this->syncMonthlyCard($purchase);
+
+        return $purchase;
     }
 
     /**
@@ -189,6 +194,14 @@ class RewardService
             $current->update(['refunded_at' => now(), 'refunded_by' => $admin->id]);
         }, 3);
         $purchase->refresh();
+        $this->syncMonthlyCard($purchase);
+    }
+
+    private function syncMonthlyCard(RewardPurchase $purchase): void
+    {
+        if ($purchase->reward?->slug === MaddraxikonAccess::REWARD_SLUG) {
+            SyncMaddraxikonAccess::request();
+        }
     }
 
     public function getEarnedBaxx(User $user): int

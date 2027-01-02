@@ -166,5 +166,5 @@ test('errors never contain the password, tokens or cookies', function (array $ov
     'server error' => [['userrights' => fn () => Http::response('PASSWORT-GEHEIM', 500)], null],
     'redirect' => [['userrights' => fn () => Http::response('', 302, ['Location' => 'https://example.org'])], null],
     'no json' => [['userrights' => fn () => Http::response('<html>PASSWORT-GEHEIM</html>', 200)], null],
-    'connection lost' => [['clientlogin' => fn () => Http::failedConnection('password=PASSWORT-GEHEIM')], null],
+    'connection lost' => [['clientlogin' => fn () => Http::failedConnection('password=PASSWORT-GEHEIM')], 'unreachable'],
 ]);

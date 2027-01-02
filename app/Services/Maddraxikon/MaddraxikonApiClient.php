@@ -6,6 +6,7 @@ use App\Exceptions\CoverSyncTimeoutException;
 use App\Exceptions\MaddraxikonApiException;
 use App\Services\CoverRatings\CoverSyncDeadline;
 use App\Support\CoverRatings\CoverKeywords;
+use Carbon\CarbonImmutable;
 use Carbon\CarbonInterface;
 use Illuminate\Http\Client\ConnectionException;
 use Illuminate\Http\Client\Response;
@@ -204,6 +205,52 @@ class MaddraxikonApiClient
         } while ($continuation !== []);
 
         return $changes;
+    }
+
+    /**
+     * Alle Bearbeitungen angemeldeter Konten in jedem Namensraum, ohne Bots.
+     *
+     * @return list<array{user_id: int, username: string, edited_at: CarbonImmutable}>
+     */
+    public function recentEdits(CarbonInterface $since): array
+    {
+        $edits = [];
+        $continuation = [];
+        $seenContinuations = [];
+
+        do {
+            $payload = $this->request([
+                ...$continuation,
+                'action' => 'query',
+                'list' => 'recentchanges',
+                'rcdir' => 'newer',
+                'rcstart' => $since->clone()->utc()->format('Y-m-d\TH:i:s\Z'),
+                'rctype' => 'edit|new',
+                'rcshow' => '!anon|!bot',
+                'rcprop' => 'timestamp|user|userid',
+                'rclimit' => 'max',
+            ]);
+            $page = data_get($payload, 'query.recentchanges');
+            if (! is_array($page)) {
+                throw new MaddraxikonApiException('Die Maddraxikon-API lieferte keine gültige RecentChanges-Liste.');
+            }
+
+            foreach ($page as $change) {
+                // Bei versteckten Bearbeitungen fehlt das Konto. Sie zählen nicht.
+                if (is_array($change) && is_int($change['userid'] ?? null) && $change['userid'] > 0
+                    && is_string($change['user'] ?? null) && is_string($change['timestamp'] ?? null)) {
+                    $edits[] = [
+                        'user_id' => $change['userid'],
+                        'username' => $change['user'],
+                        'edited_at' => CarbonImmutable::parse($change['timestamp'])->setTimezone((string) config('app.timezone')),
+                    ];
+                }
+            }
+
+            $continuation = $this->requestGuard->nextContinuation($payload, ['continue', 'rccontinue'], $seenContinuations);
+        } while ($continuation !== []);
+
+        return $edits;
     }
 
     /**

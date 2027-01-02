@@ -4,6 +4,7 @@ namespace App\Services\Maddraxikon;
 
 use App\Enums\MaddraxikonAccountLinkStatus;
 use App\Enums\Role;
+use App\Jobs\SyncMaddraxikonAccess;
 use App\Mail\MaddraxikonAccountLinked;
 use App\Models\Activity;
 use App\Models\MaddraxikonAccountLink;
@@ -214,6 +215,10 @@ final readonly class AccountLinkService
                 ['Maddraxikon'],
                 $result['contact_changed_at'],
             );
+        }
+
+        if ($result['disconnected']) {
+            SyncMaddraxikonAccess::request();
         }
 
         return $result['disconnected'];

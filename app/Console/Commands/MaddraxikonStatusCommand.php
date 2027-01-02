@@ -5,8 +5,11 @@ namespace App\Console\Commands;
 use App\Enums\MaddraxikonContributionStatus;
 use App\Enums\MaddraxikonRewardEventStatus;
 use App\Jobs\EvaluateMaddraxikonContributions;
+use App\Jobs\RefreshMaddraxikonAuthors;
+use App\Jobs\SyncMaddraxikonAccess;
 use App\Jobs\SyncMaddraxikonContributions;
 use App\Jobs\SyncMaddraxikonReviewRatings;
+use App\Models\MaddraxikonAccessGrant;
 use App\Models\MaddraxikonContribution;
 use App\Models\MaddraxikonRatingSyncState;
 use App\Models\MaddraxikonReviewRating;
@@ -14,9 +17,11 @@ use App\Models\MaddraxikonRewardEvent;
 use App\Models\MaddraxikonStreakRun;
 use App\Models\MaddraxikonStreakState;
 use App\Models\MaddraxikonSyncState;
+use App\Services\Maddraxikon\MaddraxikonAccess;
 use App\Services\Maddraxikon\MaddraxikonMonitoring;
 use App\Services\Maddraxikon\MaddraxikonNamespaceHealthService;
 use App\Services\Maddraxikon\MaddraxikonStreakSettings;
+use Carbon\CarbonImmutable;
 use Illuminate\Console\Command;
 use Illuminate\Database\Query\Builder;
 use Illuminate\Support\Facades\DB;
@@ -26,6 +31,9 @@ use Throwable;
 
 class MaddraxikonStatusCommand extends Command
 {
+    /** Der Abgleich läuft alle fünf Minuten, sechs Ausfälle in Folge sind kein Zufall mehr. */
+    private const int ACCESS_STALE_MINUTES = 30;
+
     #[\Override]
     protected $signature = 'maddraxikon:status
         {--skip-api : Namensräume nicht live über die Maddraxikon-API prüfen}';
@@ -145,6 +153,11 @@ class MaddraxikonStatusCommand extends Command
         $ratingSuccessAgeMinutes = $ratingState?->last_succeeded_at
             ? (int) $ratingState->last_succeeded_at->diffInMinutes(now(), true)
             : null;
+        $lastAccessSync = $monitoring->lastAccessSync();
+        $accessErrors = MaddraxikonAccessGrant::query()
+            ->where('wiki_key', $wikiKey)
+            ->whereNotNull('last_error')
+            ->count();
         $queue = $this->queueMetrics();
         $recoveryRequired = $state?->recovery_required_at !== null;
         $recoveryWindow = $recoveryRequired
@@ -162,6 +175,9 @@ class MaddraxikonStatusCommand extends Command
             heartbeatAgeMinutes: $heartbeatAgeMinutes,
             queue: $queue,
         );
+        if (MaddraxikonAccess::enabled()) {
+            $alarms = [...$alarms, ...$this->accessAlarms($lastAccessSync, $accessErrors)];
+        }
 
         $this->table(['Eigenschaft', 'Wert'], [
             ['Wiki', $wikiKey],
@@ -169,6 +185,9 @@ class MaddraxikonStatusCommand extends Command
             ['Synchronisation', $this->switchStatus('sync_enabled')],
             ['Baxx-Auswertung', $this->switchStatus('awards_enabled')],
             ['Rezensionsbewertungen', $this->switchStatus('ratings_enabled')],
+            ['Wiki-Zugang', $this->switchStatus('access_enabled')],
+            ['Letzter Zugangsabgleich (UTC)', $lastAccessSync?->toIso8601String() ?? 'noch keiner'],
+            ['Offene Zugangsfehler', (string) $accessErrors],
             ['Watermark (UTC)', $state?->watermark_at?->utc()->toIso8601String() ?? 'noch nicht gesetzt'],
             ['Go-live-Watermark (UTC)', $state?->initial_watermark_at?->utc()->toIso8601String() ?? 'noch nicht gesetzt'],
             ['Letzter Erfolg (UTC)', $state?->last_succeeded_at?->utc()->toIso8601String() ?? 'noch keiner'],
@@ -278,6 +297,24 @@ class MaddraxikonStatusCommand extends Command
         return config('maddraxikon.features.'.$key, false) ? 'aktiv' : 'inaktiv';
     }
 
+    /** @return list<string> */
+    private function accessAlarms(?CarbonImmutable $lastSync, int $errors): array
+    {
+        $alarms = [];
+        $age = $lastSync instanceof CarbonImmutable ? (int) $lastSync->diffInMinutes(now(), true) : null;
+
+        if ($age === null) {
+            $alarms[] = 'Es wurde noch kein erfolgreicher Zugangsabgleich registriert.';
+        } elseif ($age > self::ACCESS_STALE_MINUTES) {
+            $alarms[] = "Der letzte erfolgreiche Zugangsabgleich ist {$age} Minuten alt.";
+        }
+        if ($errors > 0) {
+            $alarms[] = "{$errors} Wiki-Zugänge konnten nicht übertragen werden.";
+        }
+
+        return $alarms;
+    }
+
     /**
      * @param  array{total: ?int, queued: ?int, failed: ?int, oldest_age_minutes: ?int, connection: string}  $queue
      * @return list<string>
@@ -302,7 +339,7 @@ class MaddraxikonStatusCommand extends Command
             'maddraxikon.features.ratings_enabled',
             false
         );
-        $operationsEnabled = $syncEnabled || $awardsEnabled || $ratingsEnabled;
+        $operationsEnabled = $syncEnabled || $awardsEnabled || $ratingsEnabled || MaddraxikonAccess::enabled();
         $alarms = [];
 
         if ($awardsEnabled && ! $syncEnabled) {
@@ -517,6 +554,8 @@ class MaddraxikonStatusCommand extends Command
             SyncMaddraxikonContributions::class,
             EvaluateMaddraxikonContributions::class,
             SyncMaddraxikonReviewRatings::class,
+            SyncMaddraxikonAccess::class,
+            RefreshMaddraxikonAuthors::class,
         ]);
     }
 
