@@ -111,6 +111,26 @@ class Team extends JetstreamTeam
     }
 
     /**
+     * Entfernt eine Person aus dem Team.
+     *
+     * Hat sie das Team gerade ausgewählt, wechselt sie wie in purge() zum Team
+     * "Mitglieder", weil Jetstream die NOT-NULL-Spalte sonst leeren würde.
+     *
+     * @param  User  $user
+     */
+    #[\Override]
+    public function removeUser($user): void
+    {
+        $membersTeam = self::membersTeam();
+
+        if ($membersTeam && ! $this->isMembersTeam() && $user->current_team_id === $this->id) {
+            $user->forceFill(['current_team_id' => $membersTeam->id])->save();
+        }
+
+        parent::removeUser($user);
+    }
+
+    /**
      * Löscht das Team samt Zuordnungen.
      *
      * Jetstream leert dabei users.current_team_id. Die Spalte ist NOT NULL,

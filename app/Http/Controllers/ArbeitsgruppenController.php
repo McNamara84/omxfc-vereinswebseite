@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Actions\Jetstream\AddTeamMember;
+use App\Actions\Jetstream\RemoveTeamMember;
 use App\Enums\Role;
 use App\Enums\UploadImageType;
 use App\Exceptions\UploadImageException;
@@ -15,6 +16,7 @@ use App\Services\UserRoleService;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\Validator;
@@ -40,6 +42,11 @@ class ArbeitsgruppenController extends Controller
         return Team::where('personal_team', false)
             ->where('name', '!=', 'Mitglieder')
             ->orderBy('name');
+    }
+
+    private function isAg(Team $team): bool
+    {
+        return $this->agQuery()->whereKey($team->getKey())->exists();
     }
 
     private function resolvePublicAgOrAbort(Team $team): Team
@@ -256,6 +263,7 @@ class ArbeitsgruppenController extends Controller
             'team' => $team,
             'users' => $users,
             'availableMembers' => $availableMembers,
+            'canRemoveMembers' => $this->isAg($team) && $user->can('removeTeamMember', $team),
         ]);
     }
 
@@ -329,5 +337,28 @@ class ArbeitsgruppenController extends Controller
 
         return redirect()->route('arbeitsgruppen.edit', $team)
             ->with('status', 'Mitglied hinzugefügt.');
+    }
+
+    /**
+     * Remove a member from the specified AG.
+     *
+     * Only AGs are accepted: leaving the "Mitglieder" team would end the club
+     * membership, which has its own process.
+     */
+    public function removeMember(Request $request, Team $team, User $user, RemoveTeamMember $remover)
+    {
+        abort_unless($this->isAg($team), 404);
+        Gate::authorize('removeTeamMember', $team);
+
+        if ($user->id === $team->user_id) {
+            throw ValidationException::withMessages([
+                'team' => 'Die AG-Leitung kann nicht entfernt werden. Ein Admin muss zuerst eine neue Leitung festlegen.',
+            ])->errorBag('removeTeamMember');
+        }
+
+        $remover->remove($request->user(), $team, $user);
+
+        return redirect()->route('arbeitsgruppen.edit', $team)
+            ->with('status', "{$user->name} wurde aus der Arbeitsgruppe entfernt.");
     }
 }
