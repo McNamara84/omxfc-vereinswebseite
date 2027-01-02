@@ -132,7 +132,7 @@ countryTest('a member unlocks the map, Sveedi in the fog and Suizza in the catal
         'suizza', 'doyzland', 'beljeq', 'fraace', 'britana', 'sveedi', 'thul-izela', 'new-york',
         'new-jersey', 'sylvaania', 'district-of-columbia', 'maryland', 'floydaa', 'virginia', 'tennessee', 'north-carolina', 'south-carolina', 'georgia', 'texx', 'arkansas', 'new-mexico', 'oklahoma', 'arizona', 'nevada', 'calfoonien', 'oregon', 'washington', 'britisch-kolumbien', 'yukon', 'alaska', 'tschukotka', 'nordwest-territorien',
         'jakutien', 'krasnojarsk', 'irkutsk', 'tuwa', 'chabarowsk', 'amur', 'juedische-autonome-oblast', 'primorje',
-        'kore', 'mongolei', 'cinna', 'kasachstan', 'magadan', 'tjumen', 'komi',
+        'kore', 'mongolei', 'cinna', 'kasachstan', 'magadan', 'tjumen', 'komi', 'perm',
     ];
     const cycles = ['Meeraka', 'Expedition', 'Kratersee'];
     await expect(catalogue.getByText('Zuerst Maddraxiversum freischalten')).toHaveCount(countries.length + cycles.length + 1);
@@ -162,7 +162,7 @@ countryTest('a member unlocks the map, Sveedi in the fog and Suizza in the catal
     await expect(catalogue.getByRole('article').filter({ hasText: 'Tschukotka' })).toContainText('20 Baxx');
     await expect(catalogue.getByRole('article').filter({ hasText: 'Nordwest-Territorien' })).toContainText('20 Baxx');
     for (const name of ['Jakutien', 'Region Krasnojarsk', 'Oblast Irkutsk', 'Republik Tuwa', 'Region Chabarowsk', 'Oblast Amur',
-        'Jüdische Autonome Oblast', 'Primorje', 'Kore', 'Mongolei', 'Cinna', 'Kasachstan', 'Oblast Magadan', 'Oblast Tjumen', 'Republik Komi']) {
+        'Jüdische Autonome Oblast', 'Primorje', 'Kore', 'Mongolei', 'Cinna', 'Kasachstan', 'Oblast Magadan', 'Oblast Tjumen', 'Republik Komi', 'Region Perm']) {
         await expect(catalogue.getByRole('article').filter({ has: page.getByRole('heading', { name, exact: true }) })).toContainText('20 Baxx');
     }
     await expect(catalogue.getByRole('article').filter({ hasText: 'Virginia' })).toContainText('30 Baxx');
@@ -294,6 +294,37 @@ test('Magadan keeps the Ko’yma on the world map and offers the historic fortre
     expect((await new AxeBuilder({ page }).include('[data-city-plan]').analyze()).violations).toEqual([]);
     await plan.locator('[data-plan-map]').click();
     await expect(trigger).toBeFocused();
+});
+
+test('one Perm purchase opens the city and both bunkers on the same map up to Z12', async ({ page }) => {
+    test.setTimeout(120_000);
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await login(page, fixture('search-buyer').email);
+    await purchaseOnMap(page, 'perm', 'Region Perm', 58.16, 56, 10);
+    const places = await mapPlaces(page);
+    expect(places.filter(place => place.planAtlas === 'perm')).toHaveLength(7);
+    expect(places.some(place => place.planAtlas === 'komi')).toBe(false);
+    await expect(page.locator('#map .place-estimate')).toBeVisible();
+    await openMapPin(page, 'Perm II');
+    const card = page.locator('[data-place-card]');
+    await expect(card).toContainText('±15 km');
+    await page.keyboard.press('Escape');
+    await openMapPin(page, 'Perm');
+    await page.keyboard.press('Escape');
+    await openMapPin(page, 'Perm I');
+    await card.getByRole('button', { name: 'Auf der Karte vergrößern' }).press('Enter');
+    await expect(page.locator('#map .place-z12 .place-pin[aria-label^="Perm I ·"]')).toBeInViewport();
+    await expect(page.locator('#place-title')).toBeFocused();
+    await card.locator('.place-notes summary').press('Enter');
+    await expect(card.locator('select')).toHaveValue('peter12');
+    await expect(card.locator('.place-notes a')).toHaveAttribute('href', 'https://de.maddraxikon.com/index.php?title=Perm_I');
+    await expect(page.locator('[data-city-plan]')).toHaveCount(0);
+    await page.setViewportSize({ width: 390, height: 844 });
+    await expect(card.locator('select')).toBeInViewport({ ratio: 0.95 });
+    expect(await card.evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true);
+    expect((await new AxeBuilder({ page }).include('[data-place-card]').analyze()).violations).toEqual([]);
+    await page.keyboard.press('Escape');
+    await expect(page.locator('#map .place-pin[aria-label^="Perm I ·"]')).toBeFocused();
 });
 
 test('one Komi purchase keeps the viewport and zooms to Z12 without a second map', async ({ page }) => {

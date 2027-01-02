@@ -38,7 +38,9 @@ it('keeps present-day place names apart from the aliases that reveal wiki cities
     expect(place('Chanty-Mansijsk').searchNames).toContain('Jugra');
     expect(place('Syktywkar').searchNames).toContain('Syktyvkar');
     expect(place('Manaraga').searchNames).toContain('Bärentatze');
-    expect(places.filter(item => item.searchNames)).toHaveLength(134);
+    expect(place('Perm I').searchNames).toContain('Großer Peter');
+    expect(place('Kams’koe-See').searchNames).toContain('Kama-Stausee');
+    expect(places.filter(item => item.searchNames)).toHaveLength(141);
     for (const { name, aliases = [], searchNames: today = [] } of places) {
         expect(today.filter(value => [name, ...aliases].includes(value))).toEqual([]);
     }
@@ -52,7 +54,8 @@ it('lists present-day names only for free-standing map names', () => {
     expect(searchNames['Nordwest-Territorium']).toEqual(['Nordwest-Territorien', 'Northwest Territories']);
     expect(searchNames['Großer Bärensee']).toEqual(['Great Bear Lake']);
     expect(searchNames.Ural).toEqual(['Uraal']);
-    expect(Object.keys(searchNames)).toHaveLength(100);
+    expect(searchNames['Region Perm']).toContain('Oblast Perm');
+    expect(Object.keys(searchNames)).toHaveLength(101);
     expect(searchNames['Greet Playns']).toEqual(['Great Plains']);
     expect(searchNames).toMatchObject({ Eisgebirge: ['Alpen'], 'Midaa-See': ['Indischer Ozean'], Midmeer: ['Mittelmeer'] });
 });

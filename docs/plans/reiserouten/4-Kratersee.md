@@ -81,12 +81,12 @@
 ### MX 86 „Die Bunkerliga“ - Frühsommer 2519
 - Mit dem **ARET** über den **Ural am „Tura-Pass“**. Vermutlich am Quellgebiet der Tura im Mittleren Ural **≈ 58.8, 59.3 (±80 km)**. Das Mutantenheer folgt bis zum Pass.
 - Westhang des Urals, Gebiet um den **Kams'koe-See** (Kama-Stausee).
-- **Perm I / „Großer Peter“**, Bunker unter den Ruinen von **Perm** - MXK 58.0, 56.25. Matt wird dort festgehalten und verhört (EVG).
-- **Perm II**, Bunker 49 km nordwestlich des Stadtbunkers unter einem früheren Militärlager am westlichen Kama-Ufer **≈ 58.3, 55.7 (±15 km)**. Von dort stammte Lewkovs ARET.
+- **[Perm I / „Großer Peter“](https://de.maddraxikon.com/index.php?title=Perm_I&oldid=125909)**, Bunker unter den Ruinen von **Perm** - MXK 58.010455, 56.229443. Matt wird dort festgehalten und verhört (EVG).
+- **[Perm II](https://de.maddraxikon.com/index.php?title=Perm_II&oldid=125910)**, Bunker rund 49 km nordwestlich des Stadtbunkers unter einem früheren Militärlager am westlichen Kama-Ufer **≈ 58.3, 55.7 (±15 km)**. Von dort stammte Lewkovs ARET.
 - Die Gruppe beschließt, das Mutantenheer von Perm fortzulocken und mit dem ARET nach Moskau zu fahren.
 
 ### MX 88 „Sohn der Finsternis“ - Juni 2519
-- Mit dem **ARET** auf der **früheren M7**, als Schosse Entusiastow bis in den Stadtkern von Moskau. Route von Perm bis dahin nicht beschrieben, vermutlich über Kasan und Nischni Nowgorod.
+- Mit dem **ARET** auf der **früheren M7**, als Schosse Entusiastow bis in den Stadtkern von Moskau. Die genaue Strecke von Perm II bis zur M7 ist unbekannt. Die [Weltkarte](../maddraxiversum-perm-2556.md) zeigt diesen Weg als Schätzung.
 - Der Wall um **Moska (Moskau)** folgt dem früheren Autobahnring (MKAD). Einfahrt vermutlich an der Kreuzung M7/MKAD **≈ 55.777, 37.843 (±1 km)**. Moska MXK 55.75, 37.6167.
 - Durch die Innenstadt zum **Roten Platz**, weiter zum **Platz der Revolution** und zum Bolschoi-Theater. Dort liegt das Zufahrtsportal von **Ramenki** - MXK 55.7603, 37.6186. Der eigentliche Bunker liegt laut Roman unter der Lomonossow-Universität **≈ 55.703, 37.531** und ist über eine „zweite Metro“ erreichbar.
 
@@ -162,7 +162,7 @@
 6. Bahnlinie in der Taiga (überquert) - ≈ 63.5, 76.5
 7. Nydda an der Ob-Bucht - MXK 66.3830, 72.5610
 8. Tura-Pass (Ural) - ≈ 58.8, 59.3
-9. Perm I / Großer Peter - MXK 58.0, 56.25
+9. Perm I / Großer Peter - MXK 58.010455, 56.229443
 10. Perm II - ≈ 58.3, 55.7
 11. Einfahrt nach Moska über die M7 - ≈ 55.777, 37.843
 12. Ramenki-Portal am Bolschoi - MXK 55.7603, 37.6186
@@ -202,7 +202,7 @@
 | Bahnlinie in der Taiga | 85 | 63.5, 76.5 | 200 km | Russland - Jamal-Nenzen | ARET | Strecke von Jed und Majela nach Nydda, vermutlich Tjumen-Surgut-Nowy Urengoi |
 | Nydda | 85 | 66.3830, 72.5610 (MXK) | - | Russland - Jamal-Nenzen | ARET | Hafenstadt an der Ob-Bucht |
 | Tura-Pass | 86 | 58.8, 59.3 | 80 km | Russland - Oblast Swerdlowsk | ARET | Überquerung des Urals „beim Tura-Pass“, Quellgebiet der Tura |
-| Perm I / Großer Peter | 86 | 58.0, 56.25 (MXK) | - | Russland - Region Perm | ARET | Bunker unter den Ruinen von Perm |
+| Perm I / Großer Peter | 86 | 58.010455, 56.229443 (MXK) | - | Russland - Region Perm | ARET | Bunker unter den Ruinen von Perm |
 | Perm II | 86 | 58.3, 55.7 | 15 km | Russland - Region Perm | ARET | 49 km nordwestlich des Stadtbunkers, westliches Kama-Ufer |
 | Einfahrt Moska (M7/MKAD) | 88 | 55.777, 37.843 | 1 km | Russland - Moskau | ARET | auf der früheren M7 (Schosse Entusiastow), Wall entlang des Autobahnrings |
 | Ramenki-Portal | 88 | 55.7603, 37.6186 (MXK) | - | Russland - Moskau | ARET | Platz der Revolution / Bolschoi-Theater, Bunker selbst unter der Lomonossow-Universität |

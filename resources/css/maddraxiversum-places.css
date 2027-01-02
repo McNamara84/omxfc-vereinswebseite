@@ -15,6 +15,18 @@
 .place-pin .place-symbol { width: 100%; font-size: inherit; }
 /* Auch kleinere Siedlungen behalten die volle Klickfläche eines Stadtmarkers. */
 .place-pin .place-settlement { width: 75%; }
+.place-estimate {
+    position: absolute;
+    z-index: -1;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    aspect-ratio: 1;
+    border: 2px dashed #ffcd78bf;
+    border-radius: 50%;
+    background: #ffcd780b;
+    pointer-events: none;
+}
 .place-leader {
     position: absolute;
     z-index: -1;

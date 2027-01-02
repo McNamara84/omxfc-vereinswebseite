@@ -54,8 +54,9 @@ import kratersee from '../maps/maddraxiversum/kratersee/coverage.json';
 import magadan from '../maps/maddraxiversum/magadan/coverage.json';
 import tjumen from '../maps/maddraxiversum/tjumen/coverage.json';
 import komi from '../maps/maddraxiversum/komi/coverage.json';
+import perm from '../maps/maddraxiversum/perm/coverage.json';
 
-const withParentTiles = [alanta, nordmeer, pazifa, midaa, randmeere, kratersee, magadan, tjumen, komi];
+const withParentTiles = [alanta, nordmeer, pazifa, midaa, randmeere, kratersee, magadan, tjumen, komi, perm];
 
 function covered(region, x, y, z) {
     const ranges = region[z]?.[y] ?? [];

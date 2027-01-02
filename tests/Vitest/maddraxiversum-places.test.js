@@ -22,6 +22,7 @@ import alaska from '../../resources/maps/maddraxiversum/alaska.json';
 import tschukotka from '../../resources/maps/maddraxiversum/tschukotka.json';
 import tjumen from '../../resources/maps/maddraxiversum/tjumen.json';
 import komi from '../../resources/maps/maddraxiversum/komi.json';
+import perm from '../../resources/maps/maddraxiversum/perm.json';
 import magadan from '../../resources/maps/maddraxiversum/magadan.json';
 import nordwestTerritorien from '../../resources/maps/maddraxiversum/nordwest-territorien.json';
 import oklahoma from '../../resources/maps/maddraxiversum/oklahoma.json';
@@ -892,8 +893,8 @@ function cityPlanHtml(name = 'Waashton', admin = true) {
     const dialog = template.content.querySelector('[data-city-plan]');
     const atlas = places.find(p => p.name === name).planAtlas ?? 'waashton';
     dialog.dataset.atlas = atlas;
-    const catalogue = { maryland, waashton, floydaa, virginia, tennessee, 'north-carolina': northCarolina, 'south-carolina': southCarolina, georgia, texx, arkansas, 'new-mexico': newMexico, oklahoma, arizona, nevada, calfoonien, oregon, washington, 'britisch-kolumbien': britischKolumbien, yukon, alaska, tschukotka, 'nordwest-territorien': nordwestTerritorien, magadan, tjumen, komi }[atlas];
-    if (['magadan', 'tjumen', 'komi'].includes(atlas)) dialog.querySelector('[data-plan-landmarks]').remove();
+    const catalogue = { maryland, waashton, floydaa, virginia, tennessee, 'north-carolina': northCarolina, 'south-carolina': southCarolina, georgia, texx, arkansas, 'new-mexico': newMexico, oklahoma, arizona, nevada, calfoonien, oregon, washington, 'britisch-kolumbien': britischKolumbien, yukon, alaska, tschukotka, 'nordwest-territorien': nordwestTerritorien, magadan, tjumen, komi, perm }[atlas];
+    if (['magadan', 'tjumen', 'komi', 'perm'].includes(atlas)) dialog.querySelector('[data-plan-landmarks]').remove();
     else dialog.querySelectorAll('[data-plan-stamp], .magadan-house').forEach(node => node.remove());
     if (atlas === 'arkansas') dialog.querySelector('[data-plan-lines]').insertAdjacentHTML('beforebegin', arkansasPlans);
     if (atlas === 'texx') dialog.querySelector('[data-plan-lines]').insertAdjacentHTML('beforebegin', texxPlans);
@@ -1015,6 +1016,33 @@ it('keeps the supplementary local history in the former Virginia map excerpts', 
     expect(notes.textContent).toContain('Die Bahn verlief unterirdisch.');
     filter('history');
     expect(find('.place-notes')).toBeNull();
+});
+
+it('keeps the two Perm bunkers selectable below the surface and scales the estimated area with zoom', async () => {
+    servePlans({ perm: async () => ({ data: cityPlanHtml('Perm', false).html }) });
+    const layer = mount();
+    map.setView([58.16, 56], 10);
+    await paint();
+    expect(pin('Perm I').querySelector('.place-leader').style.width).toBe('68px');
+    expect(pin('Perm').querySelector('.place-leader')).toBeNull();
+    const estimate = () => pin('Perm II').querySelector('.place-estimate');
+    expect(parseFloat(estimate().style.width)).toBeCloseTo(374, -1);
+    filter('bunker');
+    expect(pin('Perm I')).toBeNull();
+    expect(pin('Perm II')).toBeNull();
+    expect(pin('Perm')).not.toBeNull();
+    layer.show('Perm II');
+    map.setView([58.3, 55.7], 11);
+    await paint();
+    expect(parseFloat(estimate().style.width)).toBeCloseTo(747, -1);
+    expect(pin('Militärlager').querySelector('.place-leader').style.width).toBe('72px');
+    const notes = await expandNotes();
+    expect(notes.querySelector('select').value).toBe('bunker12');
+    expect(notes.textContent).toContain('44,7 km');
+    find('[data-place-focus]').click();
+    expect(map.getZoom()).toBe(12);
+    expect(estimate()).toBeNull();
+    expect(find('[data-city-plan]')).toBeNull();
 });
 
 it('keeps the Ural sources on the world map while zooming into Manaraga', async () => {

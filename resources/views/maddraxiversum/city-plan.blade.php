@@ -1,4 +1,4 @@
-@php($ruland = in_array($atlas, ['magadan', 'tjumen', 'komi'], true))
+@php($ruland = in_array($atlas, ['magadan', 'tjumen', 'komi', 'perm'], true))
 <dialog class="city-plan{{ $ruland ? ' ruland-plan' : '' }}" aria-label="{{ $title }}" data-atlas="{{ $atlas }}"
         data-city-plan="{{ json_encode($plan, JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) }}"
         data-image-url="{{ route('maddraxiversum.'.$atlas, ['ittalya', '__section__']).$reviewQuery }}"

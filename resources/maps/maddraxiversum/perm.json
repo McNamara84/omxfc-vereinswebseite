@@ -1,0 +1,459 @@
+{
+    "name": "Perm",
+    "worldMap": true,
+    "views": {
+        "z4": {
+            "mapImage": "z4",
+            "zoom": 4,
+            "origin": [
+                2109,
+                810
+            ],
+            "scale": 1,
+            "scaleWidth": 99,
+            "distance": "500 km"
+        },
+        "z5": {
+            "mapImage": "z5",
+            "zoom": 5,
+            "origin": [
+                4794,
+                2027
+            ],
+            "scale": 1,
+            "scaleWidth": 99,
+            "distance": "250 km"
+        },
+        "z6": {
+            "mapImage": "z6",
+            "zoom": 6,
+            "origin": [
+                10165,
+                4459
+            ],
+            "scale": 1,
+            "scaleWidth": 79,
+            "distance": "100 km"
+        },
+        "z7": {
+            "mapImage": "z7",
+            "zoom": 7,
+            "origin": [
+                20905,
+                9333
+            ],
+            "scale": 1,
+            "scaleWidth": 79,
+            "distance": "50 km"
+        },
+        "z8": {
+            "mapImage": "z8",
+            "zoom": 8,
+            "origin": [
+                42386,
+                19160
+            ],
+            "scale": 1,
+            "scaleWidth": 78,
+            "distance": "25 km"
+        },
+        "z9": {
+            "mapImage": "z9",
+            "zoom": 9,
+            "origin": [
+                85349,
+                38920
+            ],
+            "scale": 1,
+            "scaleWidth": 124,
+            "distance": "20 km"
+        },
+        "z10": {
+            "mapImage": "z10",
+            "zoom": 10,
+            "origin": [
+                171274,
+                78329
+            ],
+            "scale": 1,
+            "scaleWidth": 124,
+            "distance": "10 km"
+        },
+        "z11": {
+            "mapImage": "z11",
+            "zoom": 11,
+            "origin": [
+                343371,
+                157367
+            ],
+            "scale": 1,
+            "scaleWidth": 124,
+            "distance": "5 km"
+        },
+        "z12": {
+            "mapImage": "z12",
+            "zoom": 12,
+            "origin": [
+                687492,
+                315357
+            ],
+            "scale": 1,
+            "scaleWidth": 99,
+            "distance": "2 km"
+        },
+        "b11": {
+            "mapImage": "b11",
+            "zoom": 11,
+            "origin": [
+                342804,
+                156759
+            ],
+            "scale": 1,
+            "scaleWidth": 124,
+            "distance": "5 km"
+        },
+        "b12": {
+            "mapImage": "b12",
+            "zoom": 12,
+            "origin": [
+                685950,
+                313759
+            ],
+            "scale": 1,
+            "scaleWidth": 100,
+            "distance": "2 km"
+        },
+        "k11": {
+            "mapImage": "k11",
+            "zoom": 11,
+            "origin": [
+                343605,
+                156925
+            ],
+            "scale": 1,
+            "scaleWidth": 124,
+            "distance": "5 km"
+        },
+        "k12": {
+            "mapImage": "k12",
+            "zoom": 12,
+            "origin": [
+                687904,
+                314478
+            ],
+            "scale": 1,
+            "scaleWidth": 99,
+            "distance": "2 km"
+        },
+        "u9": {
+            "mapImage": "u9",
+            "zoom": 9,
+            "origin": [
+                86347,
+                38610
+            ],
+            "scale": 1,
+            "scaleWidth": 126,
+            "distance": "20 km"
+        },
+        "u10": {
+            "mapImage": "u10",
+            "zoom": 10,
+            "origin": [
+                173269,
+                77627
+            ],
+            "scale": 1,
+            "scaleWidth": 126,
+            "distance": "10 km"
+        },
+        "u11": {
+            "mapImage": "u11",
+            "zoom": 11,
+            "origin": [
+                347114,
+                155659
+            ],
+            "scale": 1,
+            "scaleWidth": 126,
+            "distance": "5 km"
+        },
+        "u12": {
+            "mapImage": "u12",
+            "zoom": 12,
+            "origin": [
+                694805,
+                311725
+            ],
+            "scale": 1,
+            "scaleWidth": 101,
+            "distance": "2 km"
+        }
+    },
+    "sections": {
+        "z4": {
+            "group": "Region Perm",
+            "view": "z4",
+            "title": "Region Perm im Uralvorland",
+            "description": "Zwischen der Kama und dem Ural liegt die Region Perm. Im Süden der Region führt der Weg von Matt und Aruula an der Ruinenstadt vorbei nach Moska.",
+            "url": "https://de.maddraxikon.com/index.php?title=Ruland",
+            "oldid": 125887
+        },
+        "z5": {
+            "group": "Region Perm",
+            "view": "z5",
+            "title": "Westlich des Urals",
+            "description": "Hinter den Wäldern erhebt sich der Ural. Matt und Aruula überqueren das Gebirge 2519 mit Mr. Black im ARET. Die genaue Lage des Tura-Passes ist unbekannt.",
+            "url": "https://de.maddraxikon.com/index.php?title=Ural",
+            "oldid": 124483
+        },
+        "z6": {
+            "group": "Region Perm",
+            "view": "z6",
+            "title": "Zwei Rivalen an der Kama",
+            "description": "Die russischen Technos haben an der Kama zwei Bunkerstädte gebaut. Der Fluss trennt die Rivalen. Die Ruinen von Perm liegen am östlichen Ufer.",
+            "url": "https://de.maddraxikon.com/index.php?title=Perm",
+            "oldid": 125908
+        },
+        "z7": {
+            "group": "Region Perm",
+            "view": "z7",
+            "title": "Zwei Bunkerstädte",
+            "description": "Perm I liegt unter dem Stadtzentrum. Rund 49 km nordwestlich verbirgt sich Perm II unter einem alten Militärlager. Seine Lage ist geschätzt.",
+            "url": "https://de.maddraxikon.com/index.php?title=Perm",
+            "oldid": 125908
+        },
+        "z8": {
+            "group": "Region Perm",
+            "view": "z8",
+            "title": "An der Kama",
+            "description": "Nördlich der Stadt fließt die Kama aus dem Kams’koe-See. 2519 trennen ihre breiten Fluten die beiden Bunker. Die nächste Brücke liegt weit südlich der Ruinen.",
+            "url": "https://de.maddraxikon.com/index.php?title=Kama",
+            "oldid": 125907
+        },
+        "z9": {
+            "group": "Region Perm",
+            "view": "z9",
+            "title": "Stadt und Untergrund",
+            "description": "Perm und der Große Peter teilen sich einen Punkt. Das Stadtsymbol steht für die Oberfläche, die Verbindungslinie weist zum Bunker unter der Stadt.",
+            "url": "https://de.maddraxikon.com/index.php?title=Perm",
+            "oldid": 125908
+        },
+        "z10": {
+            "group": "Region Perm",
+            "view": "z10",
+            "title": "Die Bunkerliga",
+            "description": "Matt und Aruula geraten in die Gewalt der Technos von Perm I. Mr. Black kommt nach Perm II. Dort beschließen die Gefährten, das Mutantenheer nach Moska zu locken.",
+            "url": "https://de.maddraxikon.com/index.php?title=Die_Bunkerliga",
+            "oldid": 122792
+        },
+        "stadt9": {
+            "group": "Perm",
+            "view": "z9",
+            "title": "Das Leben vor den Toren",
+            "description": "Am Ufer der Kama liegt die Ruinenstadt Perm. Von hier bis zu den Hängen des Urals schlagen sich 2519 viele Sippen mit Regenwasser, Insekten und Aas durch.",
+            "url": "https://de.maddraxikon.com/index.php?title=Perm",
+            "oldid": 125908
+        },
+        "stadt10": {
+            "group": "Perm",
+            "view": "z10",
+            "title": "Der Überfall",
+            "description": "Im Juni 2519 zieht das Mutantenheer der Daa’muren auf Nahrungssuche durch Perm. Wer in der Stadt geblieben ist, stirbt. Beide Bunker bleiben verschont.",
+            "url": "https://de.maddraxikon.com/index.php?title=Perm",
+            "oldid": 125908
+        },
+        "stadt11": {
+            "group": "Perm",
+            "view": "z11",
+            "title": "Der Sammelpunkt",
+            "description": "Vor dem Marsch über den Ural sammelt sich die Allianz in Perm. Auf der Kama treffen die Hydriten mit Vorräten und Ausrüstung ein.",
+            "url": "https://de.maddraxikon.com/index.php?title=Perm",
+            "oldid": 125908
+        },
+        "stadt12": {
+            "group": "Perm",
+            "view": "z12",
+            "title": "Perm",
+            "description": "58,010455° N · 56,229443° O\nDie Ruinen stehen direkt über dem Großen Peter. Unter dem Stadtzentrum beginnt die unterirdische Welt der Technos.",
+            "url": "https://de.maddraxikon.com/index.php?title=Perm",
+            "oldid": 125908
+        },
+        "peter9": {
+            "group": "Perm I",
+            "view": "z9",
+            "title": "Der alte Name",
+            "description": "Perm I ist der alte Name des Bunkers unter Perm. Seine Bewohner nennen ihn Großer Peter. Die Gegner in Perm II verwenden noch die alte Bezeichnung.",
+            "url": "https://de.maddraxikon.com/index.php?title=Perm_I",
+            "oldid": 125909
+        },
+        "peter10": {
+            "group": "Perm I",
+            "view": "z10",
+            "title": "Im Großen Peter",
+            "description": "Am 13. Mai lesen die Technos die Erinnerungen von Matt und Aruula aus. Aus dem Blut von Mr. Black gelingt ihnen später die Herstellung eines Immunserums.",
+            "url": "https://de.maddraxikon.com/index.php?title=Perm_I",
+            "oldid": 125909
+        },
+        "peter11": {
+            "group": "Perm I",
+            "view": "z11",
+            "title": "Der verlorene AMOT",
+            "description": "Ein vermisster Panzer kehrt zurück. Ein Daa’mure in der Gestalt von Nikati Rostow und die von ihm unterworfenen Technos bringen den Großen Peter unter ihre Kontrolle.",
+            "url": "https://de.maddraxikon.com/index.php?title=Perm_I",
+            "oldid": 125909
+        },
+        "peter12": {
+            "group": "Perm I",
+            "view": "z12",
+            "title": "Perm I · Großer Peter",
+            "description": "58,010455° N · 56,229443° O\nDer Bunker unter der Ruinenstadt gehört zur Russischen Liga. Am 18. Oktober 2521 legt der permanente EMP hier die Technik lahm.",
+            "url": "https://de.maddraxikon.com/index.php?title=Perm_I",
+            "oldid": 125909
+        },
+        "bunker9": {
+            "group": "Perm II",
+            "view": "z9",
+            "title": "Am Westufer der Kama",
+            "description": "Unter einem alten Militärlager westlich der Kama liegt der zweite Bunker. Laut Maddraxikon sind es etwa 49 km nach Perm I. Die Position ist geschätzt.",
+            "url": "https://de.maddraxikon.com/index.php?title=Perm_II",
+            "oldid": 125910
+        },
+        "bunker10": {
+            "group": "Perm II",
+            "view": "z10",
+            "title": "Der gebrochene Pakt",
+            "description": "2356 schließen beide Bunker Verträge. 2519 lässt Gouverneurin Bassutschok Atomwaffen auf Perm I abfeuern. Die Geschosse sind manipuliert. Der Angriff scheitert.",
+            "url": "https://de.maddraxikon.com/index.php?title=Perm_II",
+            "oldid": 125910
+        },
+        "bunker11": {
+            "group": "Perm II",
+            "view": "b11",
+            "title": "Die Machtübernahme",
+            "description": "Im Sommer 2520 unterwirft Grao’lun’kaan in der Gestalt von Nikati Rostow auch Perm II. Am 18. Oktober 2521 legt der permanente EMP die Technik in beiden Bunkern lahm.",
+            "url": "https://de.maddraxikon.com/index.php?title=Perm_II",
+            "oldid": 125910
+        },
+        "bunker12": {
+            "group": "Perm II",
+            "view": "b12",
+            "title": "Perm II",
+            "description": "≈ 58,3° N · 55,7° O\nDie unterirdische Stadt hat die Form einer Kuppel. An ihrem höchsten Punkt liegt das Hauptschott, 45 Meter unter der Erde. Das Maddraxikon nennt etwa 49 km nach Perm I. Die geschätzten Koordinaten ergeben 44,7 km Luftlinie.",
+            "url": "https://de.maddraxikon.com/index.php?title=Perm_II",
+            "oldid": 125910
+        },
+        "kama9": {
+            "group": "Kama",
+            "view": "z9",
+            "title": "Die Kama",
+            "description": "Die Kama verlässt den Kams’koe-See wenige Kilometer nördlich von Perm. Dort ist der Fluss stellenweise fast so breit wie der südliche Teil des Sees.",
+            "url": "https://de.maddraxikon.com/index.php?title=Kama",
+            "oldid": 125907
+        },
+        "kama10": {
+            "group": "Kama",
+            "view": "z10",
+            "title": "Zwischen den Ufern",
+            "description": "2519 trennt die Kama die verfeindeten Bunker. Auf der Westseite liegt Perm II. Erst weit südlich der Ruinen führt eine Brücke über den Fluss.",
+            "url": "https://de.maddraxikon.com/index.php?title=Kama",
+            "oldid": 125907
+        },
+        "kama11": {
+            "group": "Kama",
+            "view": "z11",
+            "title": "Vorräte für Perm",
+            "description": "Die Hydriten transportieren Proviant und Material über Don, Wolga und Kama nach Perm. Dort sammelt sich die Allianz vor der Überquerung des Urals.",
+            "url": "https://de.maddraxikon.com/index.php?title=Kama",
+            "oldid": 125907
+        },
+        "kama12": {
+            "group": "Kama",
+            "view": "z12",
+            "title": "Kama",
+            "description": "Der Fluss führt an der Ruinenstadt vorbei. Die Markierung steht für diesen Abschnitt der Kama. Wo genau die Brücke südlich der Stadt lag, bleibt offen.",
+            "url": "https://de.maddraxikon.com/index.php?title=Kama",
+            "oldid": 125907
+        },
+        "see9": {
+            "group": "Kams’koe-See",
+            "view": "z9",
+            "title": "Die Ufer des Sees",
+            "description": "Nördlich von Perm weitet sich die Kama zu einem See. Die Darstellung orientiert sich am heutigen Kama-Stausee. Seine Ufer im Jahr 2556 sind unbekannt.",
+            "url": "https://de.maddraxikon.com/index.php?title=Kama",
+            "oldid": 125907
+        },
+        "see10": {
+            "group": "Kams’koe-See",
+            "view": "z10",
+            "title": "Der See im Norden",
+            "description": "Wo die Kama den See verlässt, ist das Wasser noch so breit, dass der Übergang vom See zum Fluss kaum auffällt. Weiter südlich liegt die Ruinenstadt.",
+            "url": "https://de.maddraxikon.com/index.php?title=Kama",
+            "oldid": 125907
+        },
+        "see11": {
+            "group": "Kams’koe-See",
+            "view": "k11",
+            "title": "Putwins Lohn",
+            "description": "Der Späher Putwin überwacht für die Russische Liga die Umgebung. Als Teil seines Lohns darf seine Sippe den Fluss und den Kams’koe-See frei nutzen.",
+            "url": "https://de.maddraxikon.com/index.php?title=Putwin",
+            "oldid": 122145
+        },
+        "see12": {
+            "group": "Kams’koe-See",
+            "view": "k12",
+            "title": "Kams’koe-See",
+            "description": "Südteil des Sees · Lage angenähert\nDie Markierung steht für das Gewässer nördlich der Stadt. Sie folgt dem heutigen Verlauf der Kama am Ausfluss.",
+            "url": "https://de.maddraxikon.com/index.php?title=Kama",
+            "oldid": 125907
+        },
+        "lager11": {
+            "group": "Militärlager",
+            "view": "b11",
+            "title": "Ruinen über der Kuppelstadt",
+            "description": "Die Überreste eines früheren Militärlagers verbergen den zweiten Bunker. Das Lager und die Kuppelstadt teilen sich dieselbe geschätzte Position.",
+            "url": "https://de.maddraxikon.com/index.php?title=Perm_II",
+            "oldid": 125910
+        },
+        "lager12": {
+            "group": "Militärlager",
+            "view": "b12",
+            "title": "Militärlager",
+            "description": "≈ 58,3° N · 55,7° O\nUnter dem Lager liegt Perm II. Die Lage des Lagers ist vom Bunker abgeleitet. Einzelne Gebäude lassen sich nicht verorten.",
+            "url": "https://de.maddraxikon.com/index.php?title=Perm_II",
+            "oldid": 125910
+        },
+        "ural9": {
+            "group": "Ural",
+            "view": "u9",
+            "title": "Der Ural",
+            "description": "Matt und Dave nennen das Gebirge Uraal. Seine dicht bewaldeten Hänge und die tiefen Erdspalten machen die Überquerung beschwerlich.",
+            "url": "https://de.maddraxikon.com/index.php?title=Ural",
+            "oldid": 124483
+        },
+        "ural10": {
+            "group": "Ural",
+            "view": "u10",
+            "title": "Vom Tura-Pass",
+            "description": "2519 überqueren Matt und Aruula im ARET den Ural. Der Weg vom Tura-Pass nach Perm ist nur ungefähr bekannt. Die Karte zeigt eine mögliche Route.",
+            "url": "https://de.maddraxikon.com/index.php?title=Ural",
+            "oldid": 124483
+        },
+        "ural11": {
+            "group": "Ural",
+            "view": "u11",
+            "title": "Über den Ural",
+            "description": "Auf der Höhe von Perm teilen Priden und Mr. Black ihre Truppen in dreizehn Regimenter. Weiter im Norden führt Radek die Nosfera zum Osijanka-Pass.",
+            "url": "https://de.maddraxikon.com/index.php?title=Ural",
+            "oldid": 124483
+        },
+        "ural12": {
+            "group": "Ural",
+            "view": "u12",
+            "title": "Westhang des Urals",
+            "description": "Hinter den Wäldern steigt der Ural schroff an. Der Ausschnitt zeigt den westlichen Hang in der Region Perm. Die genaue Passhöhe ist unbekannt.",
+            "url": "https://de.maddraxikon.com/index.php?title=Ural",
+            "oldid": 124483
+        }
+    }
+}
