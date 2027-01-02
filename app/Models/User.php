@@ -162,6 +162,7 @@ class User extends Authenticatable
             'contact_release_maddraxikon' => 'boolean',
             'contact_release_nextcloud' => 'boolean',
             'contact_released_at' => 'datetime',
+            'maddraxikon_start_month_at' => 'immutable_datetime',
         ];
     }
 

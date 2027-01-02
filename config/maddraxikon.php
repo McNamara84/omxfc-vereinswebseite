@@ -37,6 +37,11 @@ return [
             env('MADDRAXIKON_RATINGS_ENABLED', false),
             FILTER_VALIDATE_BOOLEAN
         ),
+        // Nur auf der Produktivseite einschalten: Sie setzt als einzige Gruppen im Wiki.
+        'access_enabled' => filter_var(
+            env('MADDRAXIKON_ACCESS_ENABLED', false),
+            FILTER_VALIDATE_BOOLEAN
+        ),
     ],
 
     'streaks' => [

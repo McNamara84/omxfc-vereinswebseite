@@ -76,6 +76,8 @@ return [
         'client_secret' => env('MADDRAXIKON_OAUTH_CLIENT_SECRET') ?: null,
         'redirect_uri' => env('MADDRAXIKON_OAUTH_REDIRECT_URI') ?: null,
         'scope' => env('MADDRAXIKON_OAUTH_SCOPE') ?: 'mwoauth-authonly',
+        'access_user' => env('MADDRAXIKON_ACCESS_USER') ?: null,
+        'access_password' => env('MADDRAXIKON_ACCESS_PASSWORD') ?: null,
     ],
 
 ];
