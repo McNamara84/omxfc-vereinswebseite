@@ -89,6 +89,9 @@ export function mountCountryOffers(root, map, signal, fog, refresh = refreshMap)
         if (offer.country === 'poolen' && !offer.notice) {
             balance.append(' Du schaltest ganz Poolen mit allen 31 Schauplätzen bis Zoomstufe 12 frei.');
         }
+        if (offer.country === 'swerdlowsk' && !offer.notice) {
+            balance.append(' Du schaltest die vier Schauplätze der Oblast bis Zoomstufe 12 frei. Perm und Tjumen bleiben separat erhältlich.');
+        }
         if (offer.cycle && !offer.notice) {
             balance.append(' Der Kauf gilt für Matt und Aruula. Abschnitte im Kartennebel bleiben verdeckt.');
         }

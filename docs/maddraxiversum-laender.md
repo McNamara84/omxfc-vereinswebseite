@@ -55,6 +55,7 @@ Bei einem Kauf auf der Weltkarte bleiben Mittelpunkt und Zoom erhalten. Für neu
 | [Republik Komi](plans/maddraxiversum-komi-2556.md) | 20 Baxx | 6 | `komi` |
 | [Region Perm](plans/maddraxiversum-perm-2556.md) | 20 Baxx | 7 | `perm` |
 | [Poolen](plans/maddraxiversum-poolen-2556.md) | 30 Baxx | 31 | `poolen` |
+| [Oblast Swerdlowsk](plans/maddraxiversum-swerdlowsk-2556.md) | 10 Baxx | 4 | `swerdlowsk` |
 
 Die [Ortssuche](maddraxiversum-orte.md#ortssuche) ist unabhängig von den Ländern für **50 Baxx** erhältlich und trägt die Kennung `ortssuche`. Auch sie setzt den Grundzugang voraus. Ehrenmitglieder und Admins schalten sie wie alle anderen frei.
 
@@ -83,6 +84,8 @@ Die [Migration für Komi](../database/migrations/2027_01_01_110000_add_maddraxiv
 Die [Migration für Perm](../database/migrations/2027_01_02_080000_add_maddraxiversum_perm.php) fügt das 48. Land hinzu. Der Kauf umfasst die Ruinenstadt Perm, beide Bunker, das Militärlager, die Kama, den Kams’koe-See und den Westhang des Urals. Für die Reise von Matt und Aruula durch Perm ist zusätzlich Zyklus 4 erforderlich.
 
 Die [Migration für Poolen](../database/migrations/2027_01_02_100000_add_maddraxiversum_poolen.php) ergänzt das 49. Land. Ein Kauf öffnet alle 31 Schauplätze einschließlich Konrburg. Der Kalte Sund bleibt Teil des Grundzugangs.
+
+Die [Migration für Swerdlowsk](../database/migrations/2027_01_02_180000_add_maddraxiversum_swerdlowsk.php) ergänzt die Oblast als 50. Gebiet. Die 10 Baxx schalten alle vier Ortsblätter frei. Der Westhang des Urals gehört zu Perm. Die Reiseroute der Gefährten erfordert weiterhin Zyklus 4.
 
 Die [Migration der Ortssuche](../database/migrations/2026_12_27_150000_add_maddraxiversum_search.php) ergänzt die Belohnung `maddraxiversum-ortssuche`. Der Kauf in der Karte läuft über `POST /karten/erde/ortssuche/freischalten`. Suchfeld und heutige Namen liefert der Server nur nach dem Kauf aus.
 
@@ -133,6 +136,7 @@ Der [Kartennebel](../app/Support/MaddraxiversumFog.php) zeichnet zuerst die bish
 | `calfoonien.json` | Calfoonien mit der Salzseenkette, der Oase und dem Gebiet bis zur Mojave |
 | `oregon.json` | Oregon mit der Hafenbucht von Pootland und der Fahrrinne zur Pazifa-See |
 | `washington.json` | Washington mit Sjettle, der Gletscherfront und dem Puget Sound |
+| `swerdlowsk.json` | Die Oblast folgt RU-SVE von Natural Earth. Perm und Tjumen behalten ihre eigenen Freigaben. |
 | `poolen.json` | Poolen und der Stadtpunkt von Konrburg mit eigenem Kartenausschnitt. Die Küstenmaske schützt auch Gdaans und den westlichen Arm der Oda. |
 
 Zum Neuerzeugen dient [build_maddraxiversum_fog.py](../tools/maps/build_maddraxiversum_fog.py) mit Python, NumPy, Rasterio, SciPy, pyproj und Shapely 2. Der folgende Aufruf setzt das lokale Quellarchiv der Kartenproduktion voraus.

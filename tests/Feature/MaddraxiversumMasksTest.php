@@ -32,7 +32,7 @@ test('selections grant exactly their countries and the corresponding places', fu
         'yukon' => 16, 'alaska' => 7, 'tschukotka' => 2, 'nordwest-territorien' => 8,
         'jakutien' => 23, 'krasnojarsk' => 4, 'irkutsk' => 6, 'tuwa' => 3,
         'chabarowsk' => 4, 'amur' => 1, 'juedische-autonome-oblast' => 1, 'primorje' => 3,
-        'kore' => 3, 'mongolei' => 7, 'cinna' => 5, 'kasachstan' => 3, 'magadan' => 9, 'tjumen' => 8, 'komi' => 6, 'perm' => 7, 'poolen' => 31,
+        'kore' => 3, 'mongolei' => 7, 'cinna' => 5, 'kasachstan' => 3, 'magadan' => 9, 'tjumen' => 8, 'komi' => 6, 'perm' => 7, 'poolen' => 31, 'swerdlowsk' => 4,
     ];
     $places = json_decode(file_get_contents(resource_path('maps/maddraxiversum/places.json')), true, flags: JSON_THROW_ON_ERROR);
     $geometry = new MaddraxiversumGeometry;

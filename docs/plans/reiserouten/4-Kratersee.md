@@ -79,7 +79,7 @@
 ## 4. Ural, Perm und Moska (MX 86-89)
 
 ### MX 86 „Die Bunkerliga“ - Frühsommer 2519
-- Mit dem **ARET** über den **Ural am „Tura-Pass“**. Vermutlich am Quellgebiet der Tura im Mittleren Ural **≈ 58.8, 59.3 (±80 km)**. Das Mutantenheer folgt bis zum Pass.
+- Mit dem **ARET** über den **Ural am „Tura-Pass“**. Vermutlich am Quellgebiet der Tura im Mittleren Ural **≈ 58.8, 59.3 (±80 km)**. Das Mutantenheer folgt bis zum Pass. Die [Karte von Swerdlowsk](../maddraxiversum-swerdlowsk-2556.md#reiseroute) übernimmt diesen Wegpunkt auch für den Außenposten. Der Überfall im Dezember 2519 geschieht erst nach der Durchfahrt des ARET.
 - Westhang des Urals, Gebiet um den **Kams'koe-See** (Kama-Stausee).
 - **[Perm I / „Großer Peter“](https://de.maddraxikon.com/index.php?title=Perm_I&oldid=125909)**, Bunker unter den Ruinen von **Perm** - MXK 58.010455, 56.229443. Matt wird dort festgehalten und verhört (EVG).
 - **[Perm II](https://de.maddraxikon.com/index.php?title=Perm_II&oldid=125910)**, Bunker rund 49 km nordwestlich des Stadtbunkers unter einem früheren Militärlager am westlichen Kama-Ufer **≈ 58.3, 55.7 (±15 km)**. Von dort stammte Lewkovs ARET.

@@ -564,6 +564,10 @@ Route::middleware(['auth', 'verified', 'redirect.if.anwaerter'])->group(function
             ->whereIn('layer', ['ittalya', 'welt'])
             ->where('section', '[a-z0-9-]+')
             ->name('poolen');
+        Route::get('/karte/{layer}/swerdlowsk/{section}', 'swerdlowsk')
+            ->whereIn('layer', ['ittalya', 'welt'])
+            ->where('section', '[a-z0-9-]+')
+            ->name('swerdlowsk');
         Route::get('/karte/{layer}/nordwest-territorien/{section}', 'nordwestTerritorien')
             ->whereIn('layer', ['ittalya', 'welt'])
             ->where('section', '[a-z-]+')

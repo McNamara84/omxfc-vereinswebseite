@@ -132,7 +132,7 @@ countryTest('a member unlocks the map, Sveedi in the fog and Suizza in the catal
         'suizza', 'doyzland', 'beljeq', 'fraace', 'britana', 'sveedi', 'thul-izela', 'new-york',
         'new-jersey', 'sylvaania', 'district-of-columbia', 'maryland', 'floydaa', 'virginia', 'tennessee', 'north-carolina', 'south-carolina', 'georgia', 'texx', 'arkansas', 'new-mexico', 'oklahoma', 'arizona', 'nevada', 'calfoonien', 'oregon', 'washington', 'britisch-kolumbien', 'yukon', 'alaska', 'tschukotka', 'nordwest-territorien',
         'jakutien', 'krasnojarsk', 'irkutsk', 'tuwa', 'chabarowsk', 'amur', 'juedische-autonome-oblast', 'primorje',
-        'kore', 'mongolei', 'cinna', 'kasachstan', 'magadan', 'tjumen', 'komi', 'perm', 'poolen',
+        'kore', 'mongolei', 'cinna', 'kasachstan', 'magadan', 'tjumen', 'komi', 'perm', 'poolen', 'swerdlowsk',
     ];
     const cycles = ['Meeraka', 'Expedition', 'Kratersee'];
     await expect(catalogue.getByText('Zuerst „Karte der Erde“ freischalten')).toHaveCount(countries.length + cycles.length + 1);
@@ -165,6 +165,7 @@ countryTest('a member unlocks the map, Sveedi in the fog and Suizza in the catal
         'Jüdische Autonome Oblast', 'Primorje', 'Kore', 'Mongolei', 'Cinna', 'Kasachstan', 'Oblast Magadan', 'Oblast Tjumen', 'Republik Komi', 'Region Perm']) {
         await expect(catalogue.getByRole('article').filter({ has: page.getByRole('heading', { name, exact: true }) })).toContainText('20 Baxx');
     }
+    await expect(catalogue.getByRole('article').filter({ hasText: 'Oblast Swerdlowsk' })).toContainText('10 Baxx');
     await expect(catalogue.getByRole('article').filter({ hasText: 'Poolen' })).toContainText('30 Baxx');
     await expect(catalogue.getByRole('article').filter({ hasText: 'Virginia' })).toContainText('30 Baxx');
     await expect(catalogue.getByRole('article').filter({ hasText: 'Floydaa' })).toContainText('30 Baxx');
@@ -328,6 +329,43 @@ test('one Poolen purchase keeps the map open from Waarza to the harbour of Gdaan
     await page.keyboard.press('Escape');
     await expect(page.locator('#map .place-pin[aria-label^="Zum goldenen Anker ·"]')).toBeFocused();
     await openMapPin(page, 'Festung');
+});
+
+test('Swerdlowsk opens for 10 Baxx and keeps the pass and the outpost selectable on the same map', async ({ page }) => {
+    test.setTimeout(120_000);
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await login(page, fixture('search-buyer').email);
+    await purchaseOnMap(page, 'swerdlowsk', 'Oblast Swerdlowsk', 59.125, 61.55, 6, 10);
+    const places = await mapPlaces(page);
+    expect(places.filter(place => place.planAtlas === 'swerdlowsk')).toHaveLength(4);
+    expect(places.some(place => ['perm', 'tjumen'].includes(place.planAtlas))).toBe(false);
+    const card = page.locator('[data-place-card]');
+    await expect(page.locator('#map .place-estimate')).toBeVisible();
+    await expect(page.locator('#map .maddraxiversum-label--region').filter({ hasText: 'Swerdlowsk' })).toBeInViewport({ timeout: 15_000 });
+    await openMapPin(page, 'Ural');
+    await page.keyboard.press('Escape');
+    await openMapPin(page, 'Tura-Pass');
+    await expect(card).toContainText('±80 km');
+    await card.getByRole('button', { name: 'Auf der Karte vergrößern' }).press('Enter');
+    await expect(page.locator('#map .place-z12 .place-pin[aria-label^="Tura-Pass ·"]')).toBeInViewport();
+    await expect(page.locator('#map .place-estimate')).toHaveCount(0);
+    await expectDetailTiles(page, '2722/1216', 12, 30_000);
+    await page.keyboard.press('Escape');
+    await page.setViewportSize({ width: 390, height: 844 });
+    await visitMapAt(page, 58.8, 59.3, 8);
+    await expect(page.locator('#map .maddraxiversum-label--place').filter({ hasText: 'Außenposten ≈' })).toBeInViewport({ timeout: 15_000 });
+    await openMapPin(page, 'Osthang');
+    await page.keyboard.press('Escape');
+    await openMapPin(page, 'Außenposten');
+    await expect(card).toContainText('Nikati Rostow');
+    await card.locator('.place-notes summary').press('Enter');
+    await expect(card.locator('select')).toHaveValue('post12');
+    await expect(card.locator('.place-notes a')).toHaveAttribute('href', 'https://de.maddraxikon.com/index.php?title=2519');
+    await expect(page.locator('[data-city-plan]')).toHaveCount(0);
+    expect(await card.evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true);
+    expect((await new AxeBuilder({ page }).include('[data-place-card]').analyze()).violations).toEqual([]);
+    await page.keyboard.press('Escape');
+    await expect(page.locator('#map .place-pin[aria-label^="Außenposten ·"]')).toBeFocused();
 });
 
 test('one Perm purchase opens the city and both bunkers on the same map up to Z12', async ({ page }) => {

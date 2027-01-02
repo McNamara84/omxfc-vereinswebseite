@@ -24,6 +24,7 @@ import tjumen from '../../resources/maps/maddraxiversum/tjumen.json';
 import komi from '../../resources/maps/maddraxiversum/komi.json';
 import perm from '../../resources/maps/maddraxiversum/perm.json';
 import poolen from '../../resources/maps/maddraxiversum/poolen.json';
+import swerdlowsk from '../../resources/maps/maddraxiversum/swerdlowsk.json';
 import magadan from '../../resources/maps/maddraxiversum/magadan.json';
 import nordwestTerritorien from '../../resources/maps/maddraxiversum/nordwest-territorien.json';
 import oklahoma from '../../resources/maps/maddraxiversum/oklahoma.json';
@@ -898,8 +899,8 @@ function cityPlanHtml(name = 'Waashton', admin = true) {
     const dialog = template.content.querySelector('[data-city-plan]');
     const atlas = places.find(p => p.name === name).planAtlas ?? 'waashton';
     dialog.dataset.atlas = atlas;
-    const catalogue = { maryland, waashton, floydaa, virginia, tennessee, 'north-carolina': northCarolina, 'south-carolina': southCarolina, georgia, texx, arkansas, 'new-mexico': newMexico, oklahoma, arizona, nevada, calfoonien, oregon, washington, 'britisch-kolumbien': britischKolumbien, yukon, alaska, tschukotka, 'nordwest-territorien': nordwestTerritorien, magadan, tjumen, komi, perm, poolen }[atlas];
-    if (['magadan', 'tjumen', 'komi', 'perm'].includes(atlas)) dialog.querySelector('[data-plan-landmarks]').remove();
+    const catalogue = { maryland, waashton, floydaa, virginia, tennessee, 'north-carolina': northCarolina, 'south-carolina': southCarolina, georgia, texx, arkansas, 'new-mexico': newMexico, oklahoma, arizona, nevada, calfoonien, oregon, washington, 'britisch-kolumbien': britischKolumbien, yukon, alaska, tschukotka, 'nordwest-territorien': nordwestTerritorien, magadan, tjumen, komi, perm, poolen, swerdlowsk }[atlas];
+    if (['magadan', 'tjumen', 'komi', 'perm', 'swerdlowsk'].includes(atlas)) dialog.querySelector('[data-plan-landmarks]').remove();
     else dialog.querySelectorAll('[data-plan-stamp], .magadan-house').forEach(node => node.remove());
     if (atlas === 'arkansas') dialog.querySelector('[data-plan-lines]').insertAdjacentHTML('beforebegin', arkansasPlans);
     if (atlas === 'texx') dialog.querySelector('[data-plan-lines]').insertAdjacentHTML('beforebegin', texxPlans);
@@ -1049,6 +1050,28 @@ it('centres the estimated bridge area on the Weixel crossing even when its marke
     map.setZoom(12);
     await paint();
     expect(pin(bridge.name).querySelector('.place-estimate')).toBeNull();
+});
+
+it('shares a single 80 km estimate between the pass and the outpost only at Z6 to Z8', async () => {
+    servePlans({ swerdlowsk: async () => ({ data: cityPlanHtml('Tura-Pass', false).html }) });
+    const layer = mount();
+    for (const zoom of [6, 7, 8, 9]) {
+        map.setView([58.8, 59.3], zoom);
+        await paint();
+        const circles = pin('Tura-Pass').querySelectorAll('.place-estimate');
+        if (zoom >= 8) expect(pin('Außenposten').querySelector('.place-estimate')).toBeNull();
+        expect(circles).toHaveLength(zoom <= 8 ? 1 : 0);
+        if (zoom <= 8) {
+            const metresPerPixel = 2 * Math.PI * 6371000 * Math.cos(58.8 * Math.PI / 180) / (256 << zoom);
+            expect(parseFloat(circles[0].style.width)).toBeCloseTo(160000 / metresPerPixel, 1);
+        }
+    }
+    expect(pin('Außenposten').querySelector('.place-leader')).not.toBeNull();
+    expect(pin('Tura-Pass').querySelector('.place-leader')).toBeNull();
+    layer.show('Außenposten');
+    const notes = await expandNotes();
+    expect(notes.querySelector('select').value).toBe('post12');
+    expect(find('[data-city-plan]')).toBeNull();
 });
 
 it('keeps the two Perm bunkers selectable below the surface and scales the estimated area with zoom', async () => {
