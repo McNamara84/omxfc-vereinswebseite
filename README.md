@@ -1147,7 +1147,7 @@ synchronisiert oder neu aufgebaut werden.
 
 ## Abhängigkeiten und Supply-Chain-Prüfungen
 
-Geprüft am **30. Dezember 2026**. Produktion, Entwicklung und
+Geprüft am **2. Januar 2027**. Produktion, Entwicklung und
 Browser-Testserver verwenden ausschließlich das stabile PHP 8.6.1 auf Debian
 Trixie. Composer verlangt `~8.6.0`. Die Laufzeitprüfung
 [verify-php86.php](tools/ci/verify-php86.php) weist andere PHP-Reihen und
@@ -1160,8 +1160,7 @@ Das Composer-Update umfasst [Laravel 13.49.0](https://github.com/laravel/framewo
 `phpunit/php-code-coverage` 14.7.0. Hinzu kommen `league/commonmark` 2.11.2 mit
 Korrekturen für PHP 8.6, `spatie/robots-txt` 2.7.3 und
 `pestphp/pest-plugin-profanity` 5.0.3. Pest 5.5.0 begrenzt PHPUnit weiterhin auf
-13.4.7 und damit ParaTest auf 7.29.0. maryUI 2.9.11 benötigt Diff 6.x und
-darüber Sequence Matcher 4.x. Laravel benötigt `voku/portable-ascii` 2.x.
+13.4.7 und damit ParaTest auf 7.29.0. Laravel benötigt `voku/portable-ascii` 2.x.
 Am **28. Dezember 2026** folgten wegen neuer Sicherheitshinweise
 `league/commonmark` 2.12.0 ([GHSA-5gh6-chcf-gvwv](https://github.com/thephpleague/commonmark/security/advisories/GHSA-5gh6-chcf-gvwv)),
 `php-http/client-common` 2.8.1 ([GHSA-c864-42vw-6fh2](https://github.com/php-http/client-common/security/advisories/GHSA-c864-42vw-6fh2)) und
@@ -1171,7 +1170,16 @@ Am **30. Dezember 2026** folgten 40 weitere Pakete, darunter
 [Guzzle 8.9.1](https://github.com/guzzle/guzzle/releases/tag/8.9.1),
 [`league/commonmark` 2.13.0](https://github.com/thephpleague/commonmark/releases/tag/2.13.0),
 `masterminds/html5` 2.15.1, `phpunit/php-code-coverage` 14.7.3, Rector 2.9.8 und
-die Symfony-Komponenten 8.2.3. `laravel/passkeys` 0.3.1 begrenzt
+die Symfony-Komponenten 8.2.3. Am **2. Januar 2027** folgten
+[`league/commonmark` 2.13.3](https://github.com/thephpleague/commonmark/releases/tag/2.13.3),
+`intervention/image` 4.4.5, `pestphp/pest-plugin-rector` 5.1.1 und wegen neuer
+Sicherheitshinweise [`jfcherng/php-diff` 7.0.5](https://github.com/jfcherng/php-diff/releases/tag/7.0.5)
+([GHSA-q9m3-x7h3-ch35](https://github.com/jfcherng/php-diff/security/advisories/GHSA-q9m3-x7h3-ch35),
+[GHSA-rf74-rwwc-vjxp](https://github.com/jfcherng/php-diff/security/advisories/GHSA-rf74-rwwc-vjxp)).
+maryUI 2.9.11 verlangt noch Diff 6.x, für das es keine Korrektur gibt. Ein Alias in
+`composer.json` (`7.0.5 as 6.16.3 || ^7.0.5`) erlaubt die neue Hauptversion. Die einzige
+Verwendung in maryUI ruft `DiffHelper::calculate()` mit zwei Zeichenketten auf;
+dieser Aufruf ist in Version 7 unverändert. `laravel/passkeys` 0.3.1 begrenzt
 `web-auth/webauthn-lib` auf 5.3.x. Das Composer-Lockfile wird mit Composer 2.11.4
 erzeugt, weil ältere Versionen die Angaben `published-time` entfernen.
 Die Audits aller drei Lockfiles melden keine bekannten Sicherheitslücken.
@@ -1207,7 +1215,7 @@ verfügbaren Ubuntu-Sicherheitsupdates.
 [Typesense-Releases](https://github.com/typesense/typesense/releases/latest).
 
 Das npm-Lockfile enthält `laravel-vite-plugin` 3.2.2, Playwright 1.66.1,
-Three.js 0.188.0, [jsdom 31.3.0](https://github.com/jsdom/jsdom/releases/tag/v31.3.0)
+Chart.js 4.6.5, Three.js 0.188.0, [jsdom 31.3.0](https://github.com/jsdom/jsdom/releases/tag/v31.3.0)
 und [Vite 8.4.6](https://github.com/vitejs/vite/releases/tag/v8.4.6). Die
 Fontsource-Schriften liegen in Version 6 vor und werden nur noch als WOFF2
 ausgeliefert. Die ARIA-Regressionstests bestehen mit Playwright 1.66.1 in
@@ -1292,11 +1300,11 @@ Verbleibende Bindungen werden unter folgenden Bedingungen aufgehoben:
 | Bindung | Bedingung für das nächste Update |
 | --- | --- |
 | PHPUnit 13.4.7 und ParaTest 7.29.0 | Ein stabiles Pest-Release erlaubt neuere Versionen im gemeinsamen Test- und Plugin-Graphen. |
-| Diff 6.x und Sequence Matcher 4.x | maryUI hebt seine transitiven Anforderungen an; Composer löst den Graphen regulär auf. |
+| Alias für Diff 7.0.5 | maryUI erlaubt `jfcherng/php-diff` 7.x; danach entfällt der direkte Eintrag in `composer.json`. Bis dahin bei neuen 7.x-Versionen den Alias mitziehen. |
 | WebAuthn 5.3.x | `laravel/passkeys` erlaubt `web-auth/webauthn-lib` 6.x. |
 | Portable ASCII 2.x | Laravel unterstützt die nächste Hauptversion von `voku/portable-ascii`. |
 | Selector-Parser-Override 7.2.1 | Typography löst regulär einen aktuellen kompatiblen Parser auf; npm-Auflösung, Audit und Tests bestehen ohne Override. |
-| npm-interne Sicherheitspatches | Ein stabiles npm bündelt entsprechend korrigierte Versionen von `glob`, `ip-address`, `minimatch` und `tar`. |
+| npm-interne Sicherheitspatches | Ein stabiles npm bündelt entsprechend korrigierte Versionen von `glob`, `ip-address`, `minimatch`, `postcss-selector-parser` und `tar`. |
 | Xdebug 3.6.0alpha1 nur für Tests | Ein stabiler PHP-8.6-Treiber besteht Coverage-, Mutation- und TIA-Prüfungen; Quellstand und Prüfsumme werden gemeinsam aktualisiert. |
 
 Die Gegenprüfungen verwenden die offiziellen Paketmetadaten von
@@ -1487,8 +1495,8 @@ Playwright-Dockerfile unter `docker/` und die Compose-Service-Images.
 Auch npm 12.2.3 selbst erhält über `docker/patch-npm-security.sh` überprüfte
 Sicherheitskorrekturen für seine gebündelten Abhängigkeiten. Deren eigenes Lockfile
 unter `docker/npm-security/` wird separat auditiert und durch Dependabot überwacht.
-Der Patch installiert `glob` 15.0.20, `ip-address` 10.7.8, `minimatch` 11.0.31
-und `tar` 8.2.3 mit exakten Versionen und Lockfile-Integrität. Die notwendigen
+Der Patch installiert `glob` 15.0.21, `ip-address` 10.7.8, `minimatch` 11.0.33,
+`postcss-selector-parser` 7.2.1 und `tar` 8.2.5 mit exakten Versionen und Lockfile-Integrität. Die notwendigen
 Major-Updates schließen Befunde, deren Korrekturen in neueren Versionsreihen
 liegen. Deshalb meldet `npm ls --global --all` im gepatchten Image für
 `glob`, `minimatch` und `tar` Versionskonflikte mit den ursprünglichen
@@ -1497,7 +1505,8 @@ von npm 12.2.3 mit der API von tar 8. Die Node-Buildstufe wird im
 Container-Sicherheitsworkflow erfasst.
 [tar-Advisory](https://github.com/advisories/GHSA-7c32-79xj-j3jp),
 [glob-Advisory](https://github.com/advisories/GHSA-c6wh-w8c3-cv3g),
-[minimatch-Advisory](https://github.com/advisories/GHSA-c859-jr93-m5j4).
+[minimatch-Advisory](https://github.com/advisories/GHSA-c859-jr93-m5j4),
+[postcss-selector-parser-Advisory](https://github.com/advisories/GHSA-67xj-gfww-g738).
 
 Der Service-Image-Scan verwendet dieselbe Regel wie der Produktionsscan:
 Hohe und kritische Befunde mit verfügbarem Fix blockieren die CI. Befunde ohne
