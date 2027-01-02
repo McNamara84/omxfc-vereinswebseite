@@ -25,14 +25,14 @@ test('each mapped place has one marker and safe label positions at every detail 
     $fog = new MaddraxiversumFog(array_keys(MaddraxiversumAccess::COUNTRIES));
     $service = new MaddraxiversumPlaces($fog);
     $places = collect($service->catalog(true));
-    expect($places)->toHaveCount(564)
-        ->and($places->where('visibleWithFog', true))->toHaveCount(527)
-        ->and($places->unique('name'))->toHaveCount(564)
+    expect($places)->toHaveCount(571)
+        ->and($places->where('visibleWithFog', true))->toHaveCount(534)
+        ->and($places->unique('name'))->toHaveCount(571)
         ->and($places->countBy('type')->all())->toMatchArray([
-            'city' => 191, 'ruin' => 90, 'history' => 106, 'site' => 105, 'water' => 3, 'cave' => 6, 'bunker' => 36, 'tech' => 1,
+            'city' => 191, 'ruin' => 91, 'history' => 106, 'site' => 109, 'water' => 3, 'cave' => 6, 'bunker' => 38, 'tech' => 1,
             'hydrit' => 15, 'abandoned' => 3, 'station' => 8,
         ])
-        ->and($places->countBy('minZoom')->all())->toMatchArray([6 => 14, 7 => 113, 8 => 107, 9 => 89, 10 => 110, 11 => 51, 12 => 80])
+        ->and($places->countBy('minZoom')->all())->toMatchArray([6 => 15, 7 => 116, 8 => 109, 9 => 89, 10 => 110, 11 => 52, 12 => 80])
         ->and($places->firstWhere('name', 'Neu-Drytor'))->toMatchArray(['type' => 'hydrit', 'lat' => 25.04375, 'lon' => -45.71458])
         ->and($places->firstWhere('name', 'En’jak'))->toMatchArray(['type' => 'station', 'minZoom' => 9])
         ->and($places->firstWhere('name', 'Amerdaam'))->toMatchArray(['type' => 'water'])
@@ -82,7 +82,7 @@ test('each mapped place has one marker and safe label positions at every detail 
             'Bunker London', 'Bunker Salisbury', 'Bunker Leeds', 'Bunker Birmingham', 'Bunker Sureei', 'Subplymouth I', 'Subplymouth II',
             'Bunker der Keloids', 'Bunker Kopenhagen', 'Erdhütte des Feuerrohrpriesters', 'Gustaavs-Bunker',
             'Bunker Marsh Island', 'Bunker Canaral', 'New City Hall', 'Calypso', 'Grancentation',
-            'Bunker von Singapur', 'Bunker der Alten', 'Schutzraum', 'Pentagon-Bunker', 'Armystan', 'Pettigrews Bunker', 'Evergreen-Bunker', 'Adobe-Central', 'Camp Bismarck',
+            'Bunker von Singapur', 'Bunker der Alten', 'Schutzraum', 'Pentagon-Bunker', 'Armystan', 'Pettigrews Bunker', 'Evergreen-Bunker', 'Adobe-Central', 'Camp Bismarck', 'Perm I', 'Perm II',
         ])
         ->and($places->firstWhere('name', 'Rooma')['history'][2549]['name'])->toBe('Rom');
 
@@ -158,7 +158,7 @@ test('the world label catalogue follows the approved zoom ranges and Meeraka sel
             ->and(in_array('Doyzland', $names, true))->toBe($zoom >= 4)
             ->and(in_array('Britana', $names, true))->toBe($zoom >= 5);
         $regions = array_column(array_filter($labels, static fn (array $label) => $label['kind'] === 'region'), 'name');
-        expect($regions)->toHaveCount([5 => 9, 6 => 50][$zoom] ?? 0)
+        expect($regions)->toHaveCount([5 => 10, 6 => 51][$zoom] ?? 0)
             ->and(in_array('Tschukotka', $regions, true))->toBe($zoom >= 5);
         if ($zoom === 6) {
             expect($regions)->toContain('Calfoonien', 'Floydaa', 'Kentky', 'Looisa', 'Maiin', 'Sylvaania', 'Texx', 'Utaa', 'Wooming', 'Alaska', 'British Columbia', 'Yukon-Territorium')
@@ -211,10 +211,10 @@ test('labels with fog must fit completely including their margins', function ():
         ->not->toHaveKey('compact')
         ->and($mountains)->not->toHaveKey('Blue Mountain Peak');
     $regionalNames = [
-        5 => ['Republik Komi', 'Oblast Tjumen', 'Oblast Magadan', 'Jakutien', 'Krasnojarsk', 'Yukon-Territorium', 'Alaska', 'Tschukotka', 'Nordwest-Territorium'],
-        6 => ['Republik Komi', 'Oblast Tjumen', 'Jugra', 'Jamal-Nenzen', 'Oblast Magadan', 'Jakutien', 'Krasnojarsk', 'Tuwa', 'Texx', 'Calfoonien', 'Oregon', 'Washington', 'British Columbia', 'Yukon-Territorium', 'Alaska', 'Tschukotka', 'Nordwest-Territorium'],
-        7 => ['Republik Komi', 'Oblast Tjumen', 'Jugra', 'Jamal-Nenzen', 'Oblast Magadan', 'Jakutien', 'Krasnojarsk', 'Irkutsk', 'Tuwa', 'Chabarowsk', 'Primorje', 'Sylvaania', 'New Jersey', 'Maryland', 'Floydaa', 'Virginia', 'Tennessee', 'North Carolina', 'South Carolina', 'Georgia', 'Texx', 'Arkansas', 'New Mexico', 'Oklahoma', 'Arizona', 'Nevada', 'Calfoonien', 'Oregon', 'Washington', 'British Columbia', 'Yukon-Territorium', 'Alaska', 'Tschukotka', 'Nordwest-Territorium'],
-        8 => ['Republik Komi', 'Oblast Tjumen', 'Jugra', 'Jamal-Nenzen', 'Oblast Magadan', 'Jakutien', 'Krasnojarsk', 'Irkutsk', 'Tuwa', 'Chabarowsk', 'Amur', 'Primorje', 'Sylvaania', 'New Jersey', 'Maryland', 'Floydaa', 'Virginia', 'Tennessee', 'North Carolina', 'South Carolina', 'Georgia', 'Texx', 'Arkansas', 'New Mexico', 'Oklahoma', 'Arizona', 'Nevada', 'Calfoonien', 'Oregon', 'Washington', 'British Columbia', 'Yukon-Territorium', 'Alaska', 'Tschukotka', 'Nordwest-Territorium'],
+        5 => ['Region Perm', 'Republik Komi', 'Oblast Tjumen', 'Oblast Magadan', 'Jakutien', 'Krasnojarsk', 'Yukon-Territorium', 'Alaska', 'Tschukotka', 'Nordwest-Territorium'],
+        6 => ['Region Perm', 'Republik Komi', 'Oblast Tjumen', 'Jugra', 'Jamal-Nenzen', 'Oblast Magadan', 'Jakutien', 'Krasnojarsk', 'Tuwa', 'Texx', 'Calfoonien', 'Oregon', 'Washington', 'British Columbia', 'Yukon-Territorium', 'Alaska', 'Tschukotka', 'Nordwest-Territorium'],
+        7 => ['Region Perm', 'Republik Komi', 'Oblast Tjumen', 'Jugra', 'Jamal-Nenzen', 'Oblast Magadan', 'Jakutien', 'Krasnojarsk', 'Irkutsk', 'Tuwa', 'Chabarowsk', 'Primorje', 'Sylvaania', 'New Jersey', 'Maryland', 'Floydaa', 'Virginia', 'Tennessee', 'North Carolina', 'South Carolina', 'Georgia', 'Texx', 'Arkansas', 'New Mexico', 'Oklahoma', 'Arizona', 'Nevada', 'Calfoonien', 'Oregon', 'Washington', 'British Columbia', 'Yukon-Territorium', 'Alaska', 'Tschukotka', 'Nordwest-Territorium'],
+        8 => ['Region Perm', 'Republik Komi', 'Oblast Tjumen', 'Jugra', 'Jamal-Nenzen', 'Oblast Magadan', 'Jakutien', 'Krasnojarsk', 'Irkutsk', 'Tuwa', 'Chabarowsk', 'Amur', 'Primorje', 'Sylvaania', 'New Jersey', 'Maryland', 'Floydaa', 'Virginia', 'Tennessee', 'North Carolina', 'South Carolina', 'Georgia', 'Texx', 'Arkansas', 'New Mexico', 'Oklahoma', 'Arizona', 'Nevada', 'Calfoonien', 'Oregon', 'Washington', 'British Columbia', 'Yukon-Territorium', 'Alaska', 'Tschukotka', 'Nordwest-Territorium'],
         9 => ['Irkutsk', 'Tuwa', 'Chabarowsk', 'Amur', 'Primorje', 'New Jersey', 'Maryland', 'Floydaa', 'Virginia', 'Tennessee', 'North Carolina', 'South Carolina', 'Georgia', 'Texx', 'Arkansas', 'New Mexico'],
         10 => ['Amur', 'Jüdische Autonome Oblast'],
         11 => ['Jüdische Autonome Oblast'],

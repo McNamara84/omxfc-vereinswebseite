@@ -17,7 +17,7 @@ pest()->extend(TestCase::class)->use(MaddraxiversumControllerTestFixtures::class
 const REGION_PLANS = [
     'waashton', 'maryland', 'floydaa', 'virginia', 'tennessee', 'north-carolina', 'south-carolina', 'georgia',
     'texx', 'arkansas', 'new-mexico', 'oklahoma', 'arizona', 'nevada', 'calfoonien', 'oregon', 'washington',
-    'britisch-kolumbien', 'yukon', 'alaska', 'tschukotka', 'nordwest-territorien', 'magadan', 'tjumen', 'komi',
+    'britisch-kolumbien', 'yukon', 'alaska', 'tschukotka', 'nordwest-territorien', 'magadan', 'tjumen', 'komi', 'perm',
 ];
 
 beforeEach(function (): void {
@@ -80,10 +80,10 @@ test('the map page contains no region plan', function (): void {
 });
 
 test('all world map topics refer to geography and only special drawings open separately', function (): void {
-    $regions = ['tjumen', 'magadan', 'komi'];
+    $regions = ['tjumen', 'magadan', 'komi', 'perm'];
     $this->actingAs($this->unlockedMapMember($regions));
     $places = collect($this->mapPlaces())->whereIn('planAtlas', $regions);
-    expect($places)->toHaveCount(23)
+    expect($places)->toHaveCount(30)
         ->and($places->whereNotNull('cityPlan')->pluck('name')->all())
         ->toEqualCanonicalizing(['Myschkin-Ruine', 'Namenlose Stadt', 'Nydda']);
     foreach ($regions as $region) {

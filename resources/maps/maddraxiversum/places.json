@@ -4947,6 +4947,230 @@
         ]
     },
     {
+        "name": "Perm",
+        "region": "perm",
+        "type": "ruin",
+        "lat": 58.010455,
+        "lon": 56.229443,
+        "minZoom": 6,
+        "compact": true,
+        "side": "right",
+        "width": 63,
+        "category": "Ruinenstadt",
+        "heading": "Am Ufer der Kama",
+        "description": "Im Juni 2519 überrennt das Mutantenheer die Stadt. Beide Bunker bleiben verschont. Im Herbst 2521 sammelt sich die Allianz hier vor dem Marsch über den Ural.",
+        "source": "MX 86, 88 und 148",
+        "url": "https://de.maddraxikon.com/index.php?title=Perm",
+        "oldid": 125908,
+        "mapTopic": "stadt12",
+        "planAtlas": "perm",
+        "searchNames": [
+            "Пермь"
+        ],
+        "nearby": [
+            "Perm I"
+        ]
+    },
+    {
+        "name": "Perm I",
+        "region": "perm",
+        "type": "bunker",
+        "lat": 58.010455,
+        "lon": 56.229443,
+        "minZoom": 7,
+        "compact": true,
+        "side": "right",
+        "width": 74,
+        "category": "Bunker",
+        "heading": "Großer Peter · Russische Liga",
+        "description": "Unter dem Zentrum der Ruinenstadt halten die Technos Matt und Aruula gefangen. Am 13. Mai 2519 lesen sie die Erinnerungen der beiden aus.",
+        "source": "MX 86, 119 und 150",
+        "url": "https://de.maddraxikon.com/index.php?title=Perm_I",
+        "oldid": 125909,
+        "mapTopic": "peter12",
+        "planAtlas": "perm",
+        "searchNames": [
+            "Großer Peter",
+            "Grosser Peter",
+            "Perm 1"
+        ],
+        "offsets": {
+            "7": [
+                0,
+                59
+            ],
+            "8": [
+                0,
+                59
+            ],
+            "9": [
+                0,
+                59
+            ],
+            "10": [
+                0,
+                68
+            ],
+            "11": [
+                0,
+                68
+            ],
+            "12": [
+                0,
+                68
+            ]
+        },
+        "nearby": [
+            "Perm"
+        ]
+    },
+    {
+        "name": "Perm II",
+        "mapName": "Perm II ≈",
+        "region": "perm",
+        "type": "bunker",
+        "lat": 58.3,
+        "lon": 55.7,
+        "minZoom": 7,
+        "compact": true,
+        "side": "left",
+        "width": 91,
+        "category": "Bunker",
+        "heading": "Russische Liga · Lage geschätzt",
+        "description": "Etwa 49 km nordwestlich von Perm I liegt unter einem alten Militärlager eine Kuppelstadt. Ihr Hauptschott befindet sich 45 Meter unter der Erde.",
+        "source": "MX 86, 119 und 150",
+        "url": "https://de.maddraxikon.com/index.php?title=Perm_II",
+        "oldid": 125910,
+        "mapTopic": "bunker12",
+        "planAtlas": "perm",
+        "searchNames": [
+            "Perm 2"
+        ],
+        "note": "Das Maddraxikon schätzt die Lage. Auf Z8 bis Z11 zeigt der gestrichelte Kreis den Spielraum der Routenplanung von ±15 km.",
+        "estimateKm": 15,
+        "nearby": [
+            "Militärlager"
+        ]
+    },
+    {
+        "name": "Kama",
+        "region": "perm",
+        "type": "site",
+        "lat": 58.01519,
+        "lon": 56.10718,
+        "minZoom": 8,
+        "compact": true,
+        "side": "left",
+        "width": 65,
+        "category": "Fluss",
+        "heading": "Zwischen den Bunkern",
+        "description": "Die Kama trennt die Rivalen. Im September 2521 bringen die Hydriten hier Proviant und Material nach Perm. Der genaue Standort der Brücke südlich der Ruinen ist unbekannt.",
+        "source": "MX 86 und 148",
+        "url": "https://de.maddraxikon.com/index.php?title=Kama",
+        "oldid": 125907,
+        "mapTopic": "kama12",
+        "planAtlas": "perm",
+        "searchNames": [
+            "Кама"
+        ],
+        "symbol": "reservoir",
+        "offsets": {
+            "8": [
+                -62,
+                32
+            ],
+            "9": [
+                -62,
+                32
+            ]
+        }
+    },
+    {
+        "name": "Kams’koe-See",
+        "region": "perm",
+        "type": "site",
+        "lat": 58.1544,
+        "lon": 56.34132,
+        "minZoom": 8,
+        "compact": true,
+        "side": "right",
+        "width": 157,
+        "category": "See",
+        "heading": "Südteil · Lage angenähert",
+        "description": "Wenige Kilometer nördlich von Perm fließt die Kama aus dem See. Putwin sichert seiner Sippe durch seine Arbeit als Späher freien Zugang zu beiden Gewässern.",
+        "source": "MX 86",
+        "url": "https://de.maddraxikon.com/index.php?title=Kama",
+        "oldid": 125907,
+        "mapTopic": "see12",
+        "planAtlas": "perm",
+        "searchNames": [
+            "Kams'koe-See",
+            "Kama-Stausee",
+            "Kamastausee"
+        ],
+        "symbol": "reservoir",
+        "note": "Die Ufer folgen dem heutigen Stausee. Ihr Verlauf im Jahr 2556 ist unbekannt."
+    },
+    {
+        "name": "Militärlager",
+        "region": "perm",
+        "type": "site",
+        "lat": 58.3,
+        "lon": 55.7,
+        "minZoom": 11,
+        "compact": true,
+        "side": "left",
+        "width": 141,
+        "category": "Ruinen eines Militärlagers",
+        "heading": "Über Perm II · Lage geschätzt",
+        "description": "Die Ruinen verbergen den Zugang zum zweiten Bunker. Die Lage des Lagers ist vom geschätzten Standort von Perm II abgeleitet.",
+        "source": "MX 86",
+        "url": "https://de.maddraxikon.com/index.php?title=Perm_II",
+        "oldid": 125910,
+        "mapTopic": "lager12",
+        "planAtlas": "perm",
+        "searchNames": [
+            "Militärlager bei Perm"
+        ],
+        "offsets": {
+            "11": [
+                0,
+                -72
+            ],
+            "12": [
+                0,
+                -72
+            ]
+        },
+        "nearby": [
+            "Perm II"
+        ]
+    },
+    {
+        "name": "Westhang des Urals",
+        "region": "perm",
+        "type": "site",
+        "lat": 58.665,
+        "lon": 58.74,
+        "minZoom": 7,
+        "compact": true,
+        "side": "left",
+        "width": 209,
+        "category": "Gebirge",
+        "heading": "Uraal · Westhang",
+        "description": "Auf Höhe von Perm überqueren die Truppen von Priden und Mr. Black 2521 den Ural. Der Kartenausschnitt steht für die Landschaft. Die genaue Lage der Pässe ist unbekannt.",
+        "source": "MX 86 und 148",
+        "url": "https://de.maddraxikon.com/index.php?title=Ural",
+        "oldid": 124483,
+        "mapTopic": "ural12",
+        "planAtlas": "perm",
+        "searchNames": [
+            "Uraal",
+            "Ural-Westhang",
+            "Урал"
+        ]
+    },
+    {
         "name": "Berbow",
         "region": "alaska",
         "type": "city",

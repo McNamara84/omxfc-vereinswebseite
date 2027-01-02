@@ -53,6 +53,7 @@ Bei einem Kauf auf der Weltkarte bleiben Mittelpunkt und Zoom erhalten. Für neu
 | [Oblast Magadan](plans/maddraxiversum-magadan-2556.md) | 20 Baxx | 9 | `magadan` |
 | [Oblast Tjumen einschließlich Jugra und Jamal-Nenzen](plans/maddraxiversum-tjumen-2556.md) | 20 Baxx | 8 | `tjumen` |
 | [Republik Komi](plans/maddraxiversum-komi-2556.md) | 20 Baxx | 6 | `komi` |
+| [Region Perm](plans/maddraxiversum-perm-2556.md) | 20 Baxx | 7 | `perm` |
 
 Die [Ortssuche](maddraxiversum-orte.md#ortssuche) ist unabhängig von den Ländern für **50 Baxx** erhältlich und trägt die Kennung `ortssuche`. Auch sie setzt den Grundzugang voraus. Ehrenmitglieder und Admins schalten sie wie alle anderen frei.
 
@@ -77,6 +78,8 @@ Die [Migration für Magadan](../database/migrations/2026_12_31_200000_add_maddra
 Die [Migration für Tjumen](../database/migrations/2027_01_01_100000_add_maddraxiversum_tjumen.php) ergänzt die Oblast als 46. Land. Ein Kauf öffnet die drei Teilgebiete, den Stadtplan von Nydda und beide Festungen. Der Stadtplan öffnet sich über den Marker von Nydda.
 
 Die [Migration für Komi](../database/migrations/2027_01_01_110000_add_maddraxiversum_komi.php) ergänzt die Republik als 47. Land. Alle sechs Ziele lassen sich mit diesem Kauf direkt auf der Weltkarte bis Z12 vergrößern. Tjumen, die Ortssuche und die Reiserouten können unabhängig davon erworben werden.
+
+Die [Migration für Perm](../database/migrations/2027_01_02_080000_add_maddraxiversum_perm.php) fügt das 48. Land hinzu. Der Kauf umfasst die Ruinenstadt Perm, beide Bunker, das Militärlager, die Kama, den Kams’koe-See und den Westhang des Urals. Für die Reise von Matt und Aruula durch Perm ist zusätzlich Zyklus 4 erforderlich.
 
 Die [Migration der Ortssuche](../database/migrations/2026_12_27_150000_add_maddraxiversum_search.php) ergänzt die Belohnung `maddraxiversum-ortssuche`. Der Kauf in der Karte läuft über `POST /maddraxiversum/ortssuche/freischalten`. Suchfeld und heutige Namen liefert der Server nur nach dem Kauf aus.
 

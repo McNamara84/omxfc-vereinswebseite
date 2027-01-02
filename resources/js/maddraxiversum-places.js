@@ -368,6 +368,14 @@ export function mountMapPlaces(root, catalog, map, cityToggle, signal, fog = tru
                 if (item) layer.removeLayer(item.marker);
                 const button = markerButton(place, open, layout.offset);
                 button.style.fontSize = diameter + 'px';
+                // Den Schätzbereich in der lokalen Kartenauflösung zeigen, solange er ins Kartenfenster passt.
+                if (place.estimateKm && zoom >= 8 && zoom <= 11) {
+                    const adjacent = map.unproject(map.project(position, zoom).add([1, 0]), zoom);
+                    const circle = document.createElement('span');
+                    circle.className = 'place-estimate';
+                    circle.style.width = (2 * place.estimateKm * 1000 / map.distance(position, adjacent)) + 'px';
+                    button.prepend(circle);
+                }
                 if (!place.previewFor) button.setAttribute('aria-expanded', String(selected === place));
                 const icon = L.divIcon({
                     className: 'place-marker place-z' + zoom + (place.compact ? ' place-compact' : ''), html: button,

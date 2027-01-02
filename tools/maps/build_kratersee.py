@@ -320,7 +320,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("dem", type=Path)
     parser.add_argument("rivers", type=Path)
-    parser.add_argument("--region", choices=("kratersee", "magadan", "tjumen", "komi"), default="kratersee")
+    parser.add_argument("--region", choices=("kratersee", "magadan", "tjumen", "komi", "perm"), default="kratersee")
     parser.add_argument("--workers", type=int, default=5)
     args = parser.parse_args()
     inputs = (args.dem, args.rivers, args.region)
