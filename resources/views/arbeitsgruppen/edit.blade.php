@@ -18,6 +18,13 @@
                 </x-slot:actions>
             </x-ui.page-header>
 
+            @if (session('status'))
+                <x-alert icon="o-check-circle" class="alert-success" role="status">{{ session('status') }}</x-alert>
+            @endif
+            @error('team', 'removeTeamMember')
+                <x-alert icon="o-exclamation-triangle" class="alert-error" role="alert">{{ $message }}</x-alert>
+            @enderror
+
             <x-ui.panel title="Stammdaten" description="Bearbeite Name, Leitung, Beschreibung, Mailadresse und den wiederkehrenden Termin der AG.">
                 <x-form method="POST" action="{{ route('arbeitsgruppen.update', $team) }}" no-separator enctype="multipart/form-data">
                 @csrf
@@ -94,13 +101,16 @@
             </x-ui.panel>
 
             {{-- Mitglieder-Tabelle --}}
-            <x-ui.panel title="Mitglieder" description="Aktuelle Besetzung der Arbeitsgruppe inklusive Rollen sowie direkter Möglichkeit zum Hinzufügen weiterer Mitwirkender.">
+            <x-ui.panel title="Mitglieder" description="Aktuelle Besetzung der Arbeitsgruppe inklusive Rollen. Hier kannst du Mitwirkende hinzufügen und entfernen.">
                 <div class="overflow-x-auto">
-                <table class="table table-zebra">
+                <table class="table table-zebra mx-records">
                     <thead class="text-base-content">
                         <tr>
                             <th>Name</th>
                             <th>Rolle</th>
+                            @if ($canRemoveMembers)
+                                <th class="text-right">Aktion</th>
+                            @endif
                         </tr>
                     </thead>
                     <tbody>
@@ -108,10 +118,31 @@
                         <tr class="hover:bg-base-200">
                             <td>{{ $member->name }}</td>
                             <td>{{ $member->id === $team->user_id ? 'AG-Leiter' : 'Mitwirkender' }}</td>
+                            @if ($canRemoveMembers)
+                                <td class="text-right">
+                                    @if ($member->id !== $team->user_id)
+                                        <form method="POST" action="{{ route('arbeitsgruppen.remove-member', [$team, $member]) }}"
+                                            data-testid="ag-remove-member"
+                                            onsubmit="return confirm(@js($member->name.' aus der Arbeitsgruppe entfernen? Die Vereinsmitgliedschaft bleibt bestehen.'))">
+                                            @csrf
+                                            @method('DELETE')
+                                            <x-button
+                                                type="submit"
+                                                icon="o-user-minus"
+                                                class="btn-ghost btn-sm text-error"
+                                                title="Entfernen"
+                                                aria-label="{{ $member->name }} aus der Arbeitsgruppe entfernen"
+                                            >
+                                                <span class="hidden sm:inline">Entfernen</span>
+                                            </x-button>
+                                        </form>
+                                    @endif
+                                </td>
+                            @endif
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="2" class="text-center py-8 text-base-content/75">
+                            <td colspan="{{ $canRemoveMembers ? 3 : 2 }}" class="text-center py-8 text-base-content/75">
                                 <x-icon name="o-users" class="w-12 h-12 opacity-30 mx-auto" />
                                 <p class="mt-2">Keine Mitglieder in dieser AG.</p>
                             </td>

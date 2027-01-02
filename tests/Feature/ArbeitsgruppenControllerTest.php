@@ -116,6 +116,86 @@ test('edit page shows member roles', function (): void {
     $this->get(route('arbeitsgruppen.edit', $ag))->assertOk()->assertSee('AG-Leiter')->assertSee('Mitwirkender');
 });
 
+test('leader and admin can remove a member from the ag but not from the club', function (bool $asAdmin): void {
+    $leader = $this->createMemberWithRole();
+    $ag = Team::factory()->create(['user_id' => $leader->id, 'personal_team' => false, 'name' => 'AG Test']);
+    $ag->users()->attach($leader, ['role' => Role::Mitglied->value]);
+    $member = $this->createMemberWithRole();
+    $ag->users()->attach($member, ['role' => Role::Mitwirkender->value]);
+    $this->actingAs($asAdmin ? $this->createMemberWithRole('Admin') : $leader);
+    $this->delete(route('arbeitsgruppen.remove-member', [$ag, $member]))->assertRedirect(route('arbeitsgruppen.edit', $ag));
+    $this->assertDatabaseMissing('team_user', ['team_id' => $ag->id, 'user_id' => $member->id]);
+    $this->assertDatabaseHas('team_user', ['team_id' => $ag->id, 'user_id' => $leader->id]);
+    $this->assertDatabaseHas('team_user', ['team_id' => Team::membersTeam()->id, 'user_id' => $member->id, 'role' => Role::Mitglied->value]);
+    $this->assertModelExists($member);
+    $this->get(route('arbeitsgruppen.edit', $ag))->assertOk()->assertSeeText("{$member->name} wurde aus der Arbeitsgruppe entfernt.");
+})->with(['leader' => false, 'admin' => true]);
+
+test('a removed member who had the ag selected switches to the members team', function (): void {
+    $leader = $this->createMemberWithRole();
+    $ag = Team::factory()->create(['user_id' => $leader->id, 'personal_team' => false, 'name' => 'AG Test']);
+    $member = $this->createMemberWithRole();
+    $ag->users()->attach($member, ['role' => Role::Mitwirkender->value]);
+    $member->forceFill(['current_team_id' => $ag->id])->save();
+    $this->actingAs($leader)->delete(route('arbeitsgruppen.remove-member', [$ag, $member]))->assertRedirect(route('arbeitsgruppen.edit', $ag));
+    $this->assertDatabaseMissing('team_user', ['team_id' => $ag->id, 'user_id' => $member->id]);
+    expect($member->fresh()->current_team_id)->toBe(Team::membersTeam()->id);
+});
+
+test('the ag leader cannot be removed', function (): void {
+    $admin = $this->createMemberWithRole('Admin');
+    $leader = $this->createMemberWithRole();
+    $ag = Team::factory()->create(['user_id' => $leader->id, 'personal_team' => false, 'name' => 'AG Test']);
+    $ag->users()->attach($leader, ['role' => Role::Mitglied->value]);
+    $this->actingAs($admin)->from(route('arbeitsgruppen.edit', $ag))->followingRedirects()->delete(route('arbeitsgruppen.remove-member', [$ag, $leader]))
+        ->assertOk()->assertSeeText('Die AG-Leitung kann nicht entfernt werden.');
+    $this->assertDatabaseHas('team_user', ['team_id' => $ag->id, 'user_id' => $leader->id]);
+});
+
+test('other members cannot remove anyone from the ag', function (): void {
+    $leader = $this->createMemberWithRole();
+    $ag = Team::factory()->create(['user_id' => $leader->id, 'personal_team' => false, 'name' => 'AG Test']);
+    [$member, $colleague, $otherLeader] = [$this->createMemberWithRole(), $this->createMemberWithRole(), $this->createMemberWithRole()];
+    $ag->users()->attach([$member->id, $colleague->id], ['role' => Role::Mitwirkender->value]);
+    Team::factory()->create(['user_id' => $otherLeader->id, 'personal_team' => false, 'name' => 'Andere AG']);
+    foreach ([$colleague, $otherLeader] as $user) {
+        $this->actingAs($user)->delete(route('arbeitsgruppen.remove-member', [$ag, $member]))->assertForbidden();
+    }
+    $this->assertDatabaseHas('team_user', ['team_id' => $ag->id, 'user_id' => $member->id]);
+});
+
+test('nobody can be removed from the club through the ag form', function (): void {
+    $admin = $this->createMemberWithRole('Admin');
+    $member = $this->createMemberWithRole();
+    $membersTeam = Team::membersTeam();
+    $this->actingAs($admin);
+    foreach ([$membersTeam->user_id, $admin->id] as $ownerId) {
+        $membersTeam->update(['user_id' => $ownerId]);
+        $this->delete(route('arbeitsgruppen.remove-member', [$membersTeam, $member]))->assertNotFound();
+        $this->get(route('arbeitsgruppen.edit', $membersTeam))->assertOk()->assertDontSee('data-testid="ag-remove-member"', false);
+    }
+    $this->assertDatabaseHas('team_user', ['team_id' => $membersTeam->id, 'user_id' => $member->id]);
+});
+
+test('removing someone who is not in the ag returns not found', function (): void {
+    $leader = $this->createMemberWithRole();
+    $ag = Team::factory()->create(['user_id' => $leader->id, 'personal_team' => false, 'name' => 'AG Test']);
+    $this->actingAs($leader)->delete(route('arbeitsgruppen.remove-member', [$ag, $this->createMemberWithRole()]))->assertNotFound();
+});
+
+test('edit page offers removal for everyone except the leader', function (): void {
+    $leader = $this->createMemberWithRole();
+    $ag = Team::factory()->create(['user_id' => $leader->id, 'personal_team' => false, 'name' => 'AG Test']);
+    $ag->users()->attach($leader, ['role' => Role::Mitglied->value]);
+    $member = $this->createMemberWithRole();
+    $ag->users()->attach($member, ['role' => Role::Mitwirkender->value]);
+    $page = $this->actingAs($leader)->get(route('arbeitsgruppen.edit', $ag))->assertOk();
+    $forms = (new Crawler($page->getContent()))->filter('form[data-testid="ag-remove-member"]');
+    expect($forms)->toHaveCount(1)
+        ->and($forms->attr('action'))->toBe(route('arbeitsgruppen.remove-member', [$ag, $member]))
+        ->and($forms->filter('input[name="_method"]')->attr('value'))->toBe('DELETE');
+});
+
 test('ag overview does not show members', function (): void {
     $leader = $this->createMemberWithRole();
     $ag = Team::factory()->create(['user_id' => $leader->id, 'personal_team' => false, 'name' => 'AG Test']);

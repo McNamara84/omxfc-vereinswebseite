@@ -368,6 +368,7 @@ Route::middleware(['auth', 'verified', 'redirect.if.anwaerter'])->group(function
         Route::get('{team}/bearbeiten', 'edit')->name('edit');
         Route::put('{team}', 'update')->name('update');
         Route::post('{team}/mitglied-hinzufuegen', 'addMember')->name('add-member');
+        Route::delete('{team}/mitglieder/{user}', 'removeMember')->scopeBindings()->name('remove-member');
     });
 
     Route::get('/ag', [ArbeitsgruppenController::class, 'leaderIndex'])->name('ag.index');

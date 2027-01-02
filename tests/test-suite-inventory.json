@@ -66,7 +66,8 @@
     "methods": [
       "arbeitsgruppen page shows heading for public teams",
       "arbeitsgruppen page links to the protected contact flow and keeps the contact card wide",
-      "arbeitsgruppen page keeps the logo stage stable on narrow viewports"
+      "arbeitsgruppen page keeps the logo stage stable on narrow viewports",
+      "ag leader removes a member after confirming the dialog"
     ],
     "seeders": []
   },
@@ -1201,6 +1202,13 @@
       "admin can add member to any ag",
       "ag leader cannot add more than five members",
       "edit page shows member roles",
+      "leader and admin can remove a member from the ag but not from the club",
+      "a removed member who had the ag selected switches to the members team",
+      "the ag leader cannot be removed",
+      "other members cannot remove anyone from the ag",
+      "nobody can be removed from the club through the ag form",
+      "removing someone who is not in the ag returns not found",
+      "edit page offers removal for everyone except the leader",
       "ag overview does not show members",
       "public contact shows the public contact form",
       "public contact returns not found for non public teams",

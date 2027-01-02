@@ -1,4 +1,5 @@
 import { test, expect } from './test-support.js';
+import { login } from './utils/login.js';
 
 test('arbeitsgruppen page shows heading for public teams', async ({ page }) => {
   await page.goto('/arbeitsgruppen');
@@ -55,4 +56,33 @@ test('arbeitsgruppen page keeps the logo stage stable on narrow viewports', asyn
   await expect(article.getByTestId('ag-logo-stage')).toBeVisible();
   await expect(article.getByTestId('ag-logo-image')).toHaveClass(/object-contain/);
   await expect(article.getByRole('link', { name: 'Kontakt zur Arbeitsgruppe AG Fanhoerbuecher aufnehmen' })).toBeVisible();
+});
+
+test('ag leader removes a member after confirming the dialog', async ({ page }) => {
+  await login(page, 'martin.gobrecht@example.com');
+  await page.goto('/ag');
+  await page.getByRole('link', { name: 'Bearbeiten' }).first().click();
+  await expect(page).toHaveURL(/\/admin\/arbeitsgruppen\/\d+\/bearbeiten$/);
+
+  const memberSelect = page.getByLabel('Mitglied hinzufügen');
+  const name = (await memberSelect.locator('option').nth(1).innerText()).trim();
+  const removeButton = page.getByRole('button', { name: `${name} aus der Arbeitsgruppe entfernen`, exact: true });
+
+  await memberSelect.selectOption({ index: 1 });
+  await page.getByRole('button', { name: 'Hinzufügen' }).click();
+  await expect(removeButton).toBeVisible();
+
+  const messages = [];
+  page.once('dialog', async (dialog) => { messages.push(dialog.message()); await dialog.dismiss(); });
+  await removeButton.click();
+  await expect.poll(() => messages).toEqual([
+    `${name} aus der Arbeitsgruppe entfernen? Die Vereinsmitgliedschaft bleibt bestehen.`,
+  ]);
+  await page.reload();
+  await expect(removeButton).toBeVisible();
+
+  page.once('dialog', (dialog) => dialog.accept());
+  await removeButton.click();
+  await expect(page.getByRole('status').filter({ hasText: `${name} wurde aus der Arbeitsgruppe entfernt.` })).toBeVisible();
+  await expect(removeButton).toHaveCount(0);
 });

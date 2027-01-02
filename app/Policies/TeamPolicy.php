@@ -66,10 +66,13 @@ class TeamPolicy
 
     /**
      * Determine whether the user can remove team members.
+     *
+     * Admins may do so in every working group, but not in the "Mitglieder"
+     * team, because that would end the club membership.
      */
     public function removeTeamMember(User $user, Team $team): bool
     {
-        return $user->ownsTeam($team);
+        return $user->ownsTeam($team) || ($user->hasRole(Role::Admin) && ! $team->isMembersTeam());
     }
 
     /**

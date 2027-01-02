@@ -35,6 +35,8 @@ test('permissions depend on team ownership', function (): void {
         ->and($policy->updateTeamMember($member, $team))->toBeFalse()
         ->and($policy->removeTeamMember($owner, $team))->toBeTrue()
         ->and($policy->removeTeamMember($member, $team))->toBeFalse()
+        ->and($policy->removeTeamMember($admin, $team))->toBeTrue()
+        ->and($policy->removeTeamMember($admin, $adminTeam))->toBeFalse()
         ->and($policy->delete($owner, $team))->toBeTrue()
         ->and($policy->delete($member, $team))->toBeFalse();
 });
