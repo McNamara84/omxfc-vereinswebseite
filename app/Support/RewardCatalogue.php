@@ -5,13 +5,14 @@ declare(strict_types=1);
 namespace App\Support;
 
 use App\Models\Reward;
+use App\Services\Maddraxikon\MaddraxikonAccess;
 use App\Services\MaddraxiversumAccess;
 use Illuminate\Support\Str;
 
 final class RewardCatalogue
 {
     /** Reihenfolge der Einstiege. Weitere Angebote folgen in der Reihenfolge der Verwaltung. */
-    private const array ORDER = ['kompendium', 'maddraxiversum', 'zeitleiste', 'downloads-kurzgeschichte-1', 'bildersuche', 'statistiken'];
+    private const array ORDER = ['kompendium', MaddraxikonAccess::REWARD_SLUG, 'maddraxiversum', 'zeitleiste', 'downloads-kurzgeschichte-1', 'bildersuche', 'statistiken'];
 
     /** @param  array{slug: string}  $offer */
     public static function priority(array $offer): int
@@ -56,6 +57,7 @@ final class RewardCatalogue
             'kompendium', 'kompendium-suche' => route('kompendium.index'),
             'bildersuche', 'zeitleiste' => route($reward->slug.'.index'),
             'mitgliederkarte' => route('mitglieder.karte'),
+            MaddraxikonAccess::REWARD_SLUG => (string) config('maddraxikon.base_url'),
             default => null,
         };
     }
@@ -66,6 +68,7 @@ final class RewardCatalogue
             'kompendium', 'kompendium-suche' => 'einschlag/baxx',
             'mitgliederkarte', 'maddraxiversum' => 'einschlag/mapdrax',
             'zeitleiste' => 'einschlag/termine',
+            MaddraxikonAccess::REWARD_SLUG => 'einschlag/zugang',
             'downloads-kurzgeschichte-1' => 'belohnungen/geschichte',
             'downloads-proto', 'downloads-euphoriewurm' => 'einschlag/videokassetten',
             'maddraxiversum-suizza', 'maddraxiversum-doyzland', 'maddraxiversum-beljeq' => 'belohnungen/'.Str::after($slug, 'maddraxiversum-'),
@@ -87,6 +90,7 @@ final class RewardCatalogue
     {
         return match ($reward->slug) {
             'kompendium' => 'Durchsuche die Romane im Volltext und finde einzelne Textstellen.',
+            MaddraxikonAccess::REWARD_SLUG => 'Lies einen Monat lang alle Seiten im Maddraxikon.',
             'maddraxiversum' => 'Erkunde die Weltkarte und ergänze Länder, Reiserouten und Ortssuche.',
             'zeitleiste' => 'Folge der Geschichte von der Urzeit bis ins Jahr 2557.',
             'downloads-kurzgeschichte-1' => 'Eine Kurzgeschichte von Max T. Hardwet zum Download.',

@@ -3,12 +3,14 @@
 namespace App\Services;
 
 use App\Enums\BaxxPurchaseStatus;
+use App\Jobs\SyncMaddraxikonAccess;
 use App\Models\Activity;
 use App\Models\BaxxPurchase;
 use App\Models\Reward;
 use App\Models\RewardPurchase;
 use App\Models\Team;
 use App\Models\User;
+use App\Services\Maddraxikon\MaddraxikonAccess;
 use App\Services\Timeline\TimelineAccess;
 use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Support\Collection;
@@ -104,7 +106,7 @@ class RewardService
             ]);
         }
 
-        return DB::transaction(function () use ($user, $reward, $confirmedCost) {
+        $purchase = DB::transaction(function () use ($user, $reward, $confirmedCost) {
             // A user row exists even before their first purchase. Serialize all
             // wallet spending before reading purchases or the available balance.
             $user = User::query()->lockForUpdate()->findOrFail($user->id);
@@ -121,18 +123,23 @@ class RewardService
             if (in_array($reward->slug, MaddraxiversumAccess::slugs(), true)) {
                 MaddraxiversumAccess::forUser($user)->assertPurchasable($reward->slug);
             }
+            $isMonthlyCard = $reward->slug === MaddraxikonAccess::REWARD_SLUG;
+            if ($isMonthlyCard) {
+                app(MaddraxikonAccess::class)->assertPurchasable($user);
+            }
             if ($confirmedCost !== null && $reward->cost_baxx !== $confirmedCost) {
                 throw ValidationException::withMessages([
                     'reward' => "Der Preis hat sich auf {$reward->cost_baxx} Baxx geändert. Bitte bestätige den Kauf erneut.",
                 ]);
             }
 
-            $existingPurchase = RewardPurchase::where('user_id', $user->id)
+            // Die Monatskarte darf wiederholt gekauft werden und verlängert dann den Zugang.
+            $alreadyUnlocked = ! $isMonthlyCard && RewardPurchase::where('user_id', $user->id)
                 ->where('reward_id', $reward->id)
                 ->active()
-                ->first();
+                ->exists();
 
-            if ($existingPurchase) {
+            if ($alreadyUnlocked) {
                 throw ValidationException::withMessages([
                     'reward' => 'Du hast diese Belohnung bereits freigeschaltet.',
                 ]);
@@ -166,6 +173,10 @@ class RewardService
 
             return $purchase;
         });
+
+        $this->syncMonthlyCard($purchase);
+
+        return $purchase;
     }
 
     /**
@@ -183,6 +194,14 @@ class RewardService
             $current->update(['refunded_at' => now(), 'refunded_by' => $admin->id]);
         }, 3);
         $purchase->refresh();
+        $this->syncMonthlyCard($purchase);
+    }
+
+    private function syncMonthlyCard(RewardPurchase $purchase): void
+    {
+        if ($purchase->reward?->slug === MaddraxikonAccess::REWARD_SLUG) {
+            SyncMaddraxikonAccess::request();
+        }
     }
 
     public function getEarnedBaxx(User $user): int

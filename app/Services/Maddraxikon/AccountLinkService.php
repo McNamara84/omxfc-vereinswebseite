@@ -4,6 +4,7 @@ namespace App\Services\Maddraxikon;
 
 use App\Enums\MaddraxikonAccountLinkStatus;
 use App\Enums\Role;
+use App\Jobs\SyncMaddraxikonAccess;
 use App\Mail\MaddraxikonAccountLinked;
 use App\Models\Activity;
 use App\Models\MaddraxikonAccountLink;
@@ -30,6 +31,7 @@ final readonly class AccountLinkService
     public function __construct(
         private MembersTeamMembershipLock $membershipLock,
         private ProfileContactUpdateNotifier $profileContactUpdateNotifier,
+        private MaddraxikonAccess $access,
     ) {}
 
     public function activate(
@@ -144,6 +146,10 @@ final readonly class AccountLinkService
                         ]);
                     }
 
+                    if (MaddraxikonAccess::enabled()) {
+                        $this->access->grantStartMonth($user);
+                    }
+
                     return $link;
                 });
         } catch (QueryException $exception) {
@@ -156,6 +162,8 @@ final readonly class AccountLinkService
 
             throw $exception;
         }
+
+        SyncMaddraxikonAccess::request();
 
         try {
             Mail::to($user->email)->queue(new MaddraxikonAccountLinked(
@@ -214,6 +222,10 @@ final readonly class AccountLinkService
                 ['Maddraxikon'],
                 $result['contact_changed_at'],
             );
+        }
+
+        if ($result['disconnected']) {
+            SyncMaddraxikonAccess::request();
         }
 
         return $result['disconnected'];

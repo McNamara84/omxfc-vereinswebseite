@@ -2,9 +2,12 @@
 
 use App\Jobs\EvaluateMaddraxikonContributions;
 use App\Jobs\EvaluateMaddraxikonStreaks;
+use App\Jobs\RefreshMaddraxikonAuthors;
 use App\Jobs\SyncCoverRatingCovers;
+use App\Jobs\SyncMaddraxikonAccess;
 use App\Jobs\SyncMaddraxikonContributions;
 use App\Jobs\SyncMaddraxikonReviewRatings;
+use App\Services\Maddraxikon\MaddraxikonAccess;
 use App\Support\CoverRatings\CoverSyncInterval;
 use Illuminate\Foundation\Inspiring;
 use Illuminate\Support\Facades\Artisan;
@@ -46,6 +49,17 @@ Schedule::job(new SyncMaddraxikonReviewRatings)
     ->cron("*/{$ratingSyncMinutes} * * * *")
     ->name('maddraxikon:review-ratings-sync-job')
     ->withoutOverlapping(15);
+Schedule::job(new SyncMaddraxikonAccess)
+    ->everyFiveMinutes()
+    ->name('maddraxikon:access-sync')
+    ->withoutOverlapping(10)
+    ->when(fn (): bool => MaddraxikonAccess::enabled());
+Schedule::job(new RefreshMaddraxikonAuthors)
+    ->dailyAt('04:45')
+    ->timezone('Europe/Berlin')
+    ->name('maddraxikon:authors-refresh')
+    ->withoutOverlapping(60)
+    ->when(fn (): bool => MaddraxikonAccess::enabled());
 
 $coverSyncHours = CoverSyncInterval::normalize(
     (int) config(

@@ -20,6 +20,8 @@ final class ScheduleInventory
         'maddraxikon:sync-job',
         'maddraxikon:evaluate-job',
         'maddraxikon:review-ratings-sync-job',
+        'maddraxikon:access-sync',
+        'maddraxikon:authors-refresh',
         'cover-ratings:sync-job',
     ];
 

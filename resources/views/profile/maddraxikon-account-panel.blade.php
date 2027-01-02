@@ -98,6 +98,35 @@
             </form>
         </div>
 
+        @if ($access)
+            <section class="rounded-2xl bg-base-200/60 p-4" aria-labelledby="maddraxikon-access-title">
+                <h3 id="maddraxikon-access-title" class="font-semibold text-base-content">Zugang zum Maddraxikon</h3>
+                <p class="mt-1 text-sm leading-relaxed text-base-content/75">
+                    @switch ($access['state'])
+                        @case('free')
+                            {{ $access['honorary'] ? 'Freier Zugang als Ehrenmitglied' : 'Freier Zugang über die AG Maddraxikon' }}
+                            @break
+                        @case('author')
+                            Freier Zugang als aktiver Autor
+                            @break
+                        @case('paid')
+                            Voller Zugang bis {{ $access['until']->locale('de')->isoFormat('D. MMMM YYYY, HH:mm [Uhr]') }}
+                            @break
+                        @default
+                            Kein Zugang
+                    @endswitch
+                </p>
+                @if ($access['pending'])
+                    <p class="mt-1 text-sm leading-relaxed text-base-content/75" role="status">Freischaltung läuft, das dauert höchstens fünf Minuten.</p>
+                @endif
+                @if (in_array($access['state'], ['none', 'paid'], true))
+                    <a href="{{ route('rewards.index', ['suche' => 'Monatskarte']) }}" class="mt-2 inline-block text-sm link link-primary">
+                        {{ $access['state'] === 'none' ? 'Zur Monatskarte' : 'Zugang verlängern' }}
+                    </a>
+                @endif
+            </section>
+        @endif
+
         @if ($ratingsReconsentRequired)
             <div class="space-y-4">
                 <x-alert icon="o-exclamation-triangle" class="alert-warning" role="status">

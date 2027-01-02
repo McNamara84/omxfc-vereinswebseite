@@ -3,12 +3,14 @@
 namespace App\Livewire\Profile;
 
 use App\Enums\MaddraxikonContributionStatus;
+use App\Enums\Role;
 use App\Models\BaxxEarningRule;
 use App\Models\MaddraxikonAccountLink;
 use App\Models\MaddraxikonContribution;
 use App\Models\MaddraxikonRewardEvent;
 use App\Models\User;
 use App\Services\Maddraxikon\AccountEligibility;
+use App\Services\Maddraxikon\MaddraxikonAccess;
 use App\Services\Maddraxikon\MaddraxikonRewardPolicyResolver;
 use Illuminate\Contracts\View\View;
 use Illuminate\Support\Facades\Auth;
@@ -49,6 +51,7 @@ final class MaddraxikonAccountPanel extends Component
     public function render(
         AccountEligibility $eligibility,
         MaddraxikonRewardPolicyResolver $policyResolver,
+        MaddraxikonAccess $access,
     ): View {
         /** @var User $user */
         $user = Auth::user();
@@ -102,6 +105,9 @@ final class MaddraxikonAccountPanel extends Component
             'contributions' => $contributions,
             'counts' => $counts,
             'eligible' => $eligibility->isEligible($user),
+            'access' => $access->isOffered($user) && $link?->isActive() && $link->wiki_key === $wikiKey
+                ? $access->status($user) + ['honorary' => $user->mitgliederTeamRole() === Role::Ehrenmitglied]
+                : null,
             'linkingEnabled' => (bool) config('maddraxikon.features.linking_enabled'),
             'ratingsReconsentRequired' => $link?->isActive()
                 && $link->wiki_key === $wikiKey

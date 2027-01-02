@@ -13,8 +13,7 @@
     "laravel": true,
     "database": true,
     "methods": [
-      "zeigt die startseite im light mode",
-      "schaltet die startseite ueber den header-toggle in den dark mode"
+      "Einschlag bleibt beim Wechsel der Systemdarstellung aktiv"
     ],
     "seeders": []
   },
@@ -24,7 +23,7 @@
     "laravel": true,
     "database": true,
     "methods": [
-      "zeigt das kompakte dashboard responsiv und lädt den feed automatisch nach"
+      "zeigt die Kommandozentrale responsiv und lädt den feed automatisch nach"
     ],
     "seeders": []
   },
@@ -121,7 +120,7 @@
     "database": false,
     "methods": [
       "Erweiterung: bewahrt die neuesten marsianischen Eingaben nach wiederholten Rassenwechseln",
-      "Erweiterung ist mobil im Dark Mode per Tastatur bedienbar",
+      "Erweiterung ist mobil bei dunkler Systemeinstellung per Tastatur bedienbar",
       "Erweiterung ist voreingestellt, beschriftet und ohne verwendete Inhalte abschaltbar",
       "Erweiterung: ${race} lässt sich mit allen Regelboni speichern",
       "Erweiterung: gewählte Ausbildung verhindert das Abschalten und wird nach Abwahl ausgeblendet",
@@ -172,6 +171,7 @@
     "methods": [
       "chronik page displays timeline images with alt text",
       "opens lightbox on image click and shows correct alt text",
+      "navigates through photos and returns focus to the original trigger",
       "closes lightbox via close button",
       "closes lightbox via Escape key",
       "closes lightbox via backdrop click",
@@ -196,12 +196,8 @@
     "laravel": false,
     "database": false,
     "methods": [
-      "applies dark class immediately on load when system prefers dark",
-      "prioritises stored light preference over system dark mode",
-      "dark mode keeps sufficient color contrast in main content",
-      "updates theme when system preference changes and no stored preference exists",
-      "reacts to storage theme updates",
-      "light mode keeps sufficient color contrast in main content"
+      "Einschlag ignores old preferences and OS changes from ${colorScheme}",
+      "contrast on the public landing and application pages"
     ],
     "seeders": []
   },
@@ -224,7 +220,11 @@
     "laravel": false,
     "database": false,
     "methods": [
-      "datenschutz page has data protection contact email"
+      "datenschutz page has data protection contact email",
+      "the AG privacy link opens the correct section without losing the message",
+      "the Kompendium search explains the daily counters before a search",
+      "admin charts work without a member selector or individual visit data",
+      "the Kompendium dashboard offers aggregate filters only"
     ],
     "seeders": []
   },
@@ -324,6 +324,12 @@
     "database": false,
     "methods": [
       "a cycle purchased in the map chooser is selected and shares ownership with rewards",
+      "Magadan keeps the Ko’yma on the world map and offers the historic fortress at its marker",
+      "one Poolen purchase keeps the map open from Waarza to the harbour of Gdaans",
+      "one Perm purchase opens the city and both bunkers on the same map up to Z12",
+      "one Komi purchase keeps the viewport and zooms to Z12 without a second map",
+      "one Tjumen purchase keeps the map and opens the Nydda drawing only on request",
+      "the free Kratersee and a paid shore have notes on the same world map",
       "ordinary pages and locked feature pages exclude heavy modules",
       "maps, charts and RPG survive Livewire navigation and browser history",
       "map feedback follows the expanded sidebar and keeps the selected location and suggestion",
@@ -331,6 +337,7 @@
       "a board member can inspect the reported Suizza tile, label and place card only through the review link",
       "Millan opens on the world map, keeps the full viewport covered and restores the world controls",
       "MAPDRAX fills the space below the header and folds its controls on narrow screens",
+      "missing places can be requested again and leave the zoom buttons free on a phone",
       "the map starts without wiki markers or a selected novel and remembers the folded controls",
       "map labels remember their own switch and never reveal hidden names with fog",
       "map labels switch ranges and summits together while the same relief tiles stay loaded",
@@ -378,7 +385,7 @@
     "laravel": false,
     "database": false,
     "methods": [
-      "footer link navigates to Changelog page"
+      "footer version links to the Changelog page"
     ],
     "seeders": []
   },
@@ -429,7 +436,9 @@
     "database": false,
     "methods": [
       "homepage shows MADDRAX Fanclub title",
-      "the hero switches years without moving its call to action and respects reduced motion"
+      "the hero switches years without moving its call to action and respects reduced motion",
+      "the six Baxx cards open accessible previews and return focus to the card",
+      "the mobile timeline comes first and MAPDRAX toggles each route independently"
     ],
     "seeders": []
   },
@@ -471,6 +480,7 @@
     "methods": [
       "admin can add entries via the modal",
       "admin can edit payment status via the modal",
+      "the member search filters the list and keeps the focus",
       "kassenbuch exposes modal triggers and status badges for analytics tooling"
     ],
     "seeders": []
@@ -493,7 +503,7 @@
       "shows novels with errors",
       "admin link visible on kompendium page",
       "mass actions buttons are visible",
-      "shows the unfiltered ZIP download as a regular browser link",
+      "requires a password before posting the ZIP export",
       "kompendium page requires authentication",
       "public page shows no admin link for guests"
     ],
@@ -526,7 +536,7 @@
       "Bestätigte Serie ist mobil und am Desktop bedienbar und verständlich",
       "Erkannte Aktivität bleibt bis zur Prüfung als vorläufig markiert",
       "Korrekturen zeigen Tagesanspruch und tatsächlichen Baxx-Abzug",
-      "Dark Mode und reduzierte Bewegung behalten lesbare Zustände"
+      "Die Serie bleibt bei reduzierter Bewegung gut lesbar"
     ],
     "seeders": [
       "MaddraxikonStreakPlaywrightSeeder"
@@ -575,6 +585,7 @@
     "database": false,
     "methods": [
       "unconfirmed ${role} retains desktop navigation after reload and Livewire navigation",
+      "the header collapses the sidebar and links to the filtered areas",
       "unconfirmed member can use and reopen the mobile drawer after navigation",
       "member shell exposes a collapsible desktop sidebar with one active link",
       "mobile member drawer opens, closes with escape and closes after navigation",
@@ -624,7 +635,7 @@
     "laravel": false,
     "database": false,
     "methods": [
-      "mitglied-werden form enables submit button after validation and terms acceptance"
+      "membership review, correction and submission at ${width}px"
     ],
     "seeders": []
   },
@@ -634,7 +645,7 @@
     "laravel": false,
     "database": false,
     "methods": [
-      "admin sees accessible map view with legend and popup",
+      "member with access sees the map with a readable legend",
       "member without enough baxx sees preview overlay and earn-cta"
     ],
     "seeders": []
@@ -647,6 +658,7 @@
     "methods": [
       "admin sees export controls and accessible table interactions",
       "admin can copy a single member email address",
+      "mobile search includes members beyond the first group and preserves its URL",
       "regular member sees the list without management actions"
     ],
     "seeders": []
@@ -688,7 +700,8 @@
     "laravel": false,
     "database": false,
     "methods": [
-      "navbar shows login link for guests"
+      "navbar shows login link for guests",
+      "login keeps validation feedback, password recovery and the return to login reachable"
     ],
     "seeders": []
   },
@@ -714,7 +727,7 @@
       "member can search from public pages and switch between both site areas",
       "public mobile menu closes with Escape and focus returns to its toggle",
       "search opened with ${shortcut} from a mobile drawer link returns focus to the search button",
-      "search dialog is accessible in ${theme} and keeps one focus surface on mobile",
+      "search dialog is accessible with the ${theme} system setting and keeps one focus surface on mobile",
       "skip link reaches actual content and fanfiction preview has the public shell",
       "public navigation stays within its viewport for guests and members"
     ],
@@ -749,6 +762,7 @@
     "methods": [
       "profile tour guides real saved input and rewards once (${mobile ? 'mobile' : 'desktop'})",
       "incomplete tour remains open and Later can be resumed",
+      "saving right after typing keeps the new value on a slow connection",
       "an already complete profile with old tour completion earns the new bonus",
       "completion recovers after the final progress request fails"
     ],
@@ -761,7 +775,17 @@
     "database": false,
     "methods": [
       "redirects unauthenticated visitors to the login page",
-      "allows members to open accordion sections and see documents"
+      "allows members to switch between archive years and see their documents"
+    ],
+    "seeders": []
+  },
+  {
+    "file": "tests/e2e/rezensionen.spec.js",
+    "runner": "playwright",
+    "laravel": false,
+    "database": false,
+    "methods": [
+      "a closed section loads its novels when it is opened with the keyboard"
     ],
     "seeders": []
   },
@@ -924,7 +948,7 @@
     "laravel": false,
     "database": false,
     "methods": [
-      "termine page contains link to Google Kalender"
+      "the local agenda never contacts Google before following the external link at "
     ],
     "seeders": []
   },
@@ -977,9 +1001,11 @@
     "laravel": false,
     "database": false,
     "methods": [
-      "navigation and quick-action labels remain readable across responsive boundaries",
+      "audiobooks and statistics show labelled records at 375px",
+      "navigation and task labels remain readable across responsive boundaries",
       "public pages retain a usable layout at narrow widths",
-      "all menu destinations render for ${role}"
+      "all menu destinations render for ${role}",
+      "Einschlag adapts to tablet, phone and desktop widths without clipping navigation or images"
     ],
     "seeders": []
   },
@@ -991,7 +1017,8 @@
     "methods": [
       "UX role ${role}: desktop, mobile, permissions and public return",
       "UX guests: direct destinations, manual gallery, membership and search",
-      "UX member: breadcrumbs, dark mode and keyboard search"
+      "UX member: breadcrumbs, fixed design and keyboard search",
+      "Einschlag: keyboard entry and denied administration at ${width}px"
     ],
     "seeders": []
   },
@@ -1020,6 +1047,18 @@
     "seeders": [
       "VeranstaltungsBaxxPlaywrightSeeder"
     ]
+  },
+  {
+    "file": "tests/e2e/verwaltung.spec.js",
+    "runner": "playwright",
+    "laravel": false,
+    "database": false,
+    "methods": [
+      "management opens from the member menu and supports keyboard review without changing the application",
+      "newsletter preview renders user content as text and cancellation sends nothing",
+      "finance, event and archive tools fit mobile and tablet widths"
+    ],
+    "seeders": []
   },
   {
     "file": "tests/e2e/website-feedback.spec.js",
@@ -1055,6 +1094,7 @@
       "activity created for new book offer",
       "activity created for new book request",
       "activity created for new review comment",
+      "loading the full feed for an assertion leaves the next dashboard request deferred",
       "dashboard shows review preview excerpt",
       "dashboard limits comment preview excerpt",
       "dashboard handles review comment with missing user",
@@ -1178,7 +1218,6 @@
       "rebooting the provider preserves console field doubles and real prefixed components",
       "navigation main removes the invalid drawer overlay aria label",
       "navigation menu sub does not rely on the global str alias",
-      "navigation theme toggle guards its inline storage bootstrap",
       "navigation adapters keep valid list and status semantics",
       "testing environment ignores standard vite hot file",
       "playwright docker environment uses dedicated vite hot file"
@@ -1207,7 +1246,10 @@
       "public contact returns not found when no mail address exists",
       "public contact form sends a server side mail without exposing the target address",
       "public contact form rejects honeypot submissions",
-      "public contact form is rate limited after five requests"
+      "public contact form is rate limited after five requests",
+      "uploaded logos get a variant that both public pages show",
+      "an unreadable logo creates no working group",
+      "an unreadable logo leaves the working group unchanged"
     ],
     "seeders": []
   },
@@ -1376,6 +1418,63 @@
     "seeders": []
   },
   {
+    "file": "tests/Feature/BaxxKaeufeAdminTest.php",
+    "runner": "php-feature",
+    "laravel": true,
+    "database": true,
+    "methods": [
+      "only treasurer, board and admins open the list",
+      "mail and dashboard links work while a working group is the active team",
+      "losing the role ends every action on an open page",
+      "confirming mails the member and works while the shop is off",
+      "the fee may stay empty and the payment day may lie in the past",
+      "invalid payment data stays at the field",
+      "a second confirmation explains itself and sends no mail",
+      "purchases of deleted accounts stay in the list and can be cancelled",
+      "a refund is explained, confirmed and booked",
+      "a refund of spent baxx names the reason",
+      "open purchases show reported ones first and the oldest on top",
+      "switching the filter starts at the first page",
+      "an empty list says so",
+      "the list loads members and actors without extra queries per row",
+      "the credit mail names baxx and purchase number",
+      "the mail to the treasurer links to the list"
+    ],
+    "seeders": []
+  },
+  {
+    "file": "tests/Feature/BaxxKaufenTest.php",
+    "runner": "php-feature",
+    "laravel": true,
+    "database": true,
+    "methods": [
+      "the page is missing while the switch is off",
+      "guests have to log in and applicants are turned away",
+      "members see only active packages",
+      "larger packages show the unit price and whole percent saved over single purchases",
+      "savings follow both current prices and round down before the unit price is rounded",
+      "the unit price remains visible without an active single package",
+      "savings below one percent are not advertised",
+      "a saving of exactly one percent is shown",
+      "a unit price below one cent is not shown as free",
+      "members can go directly to open challenges, reviews and swaps to earn baxx",
+      "members find the wiki profile, fanfiction, fan meetings and cover ratings with their earning conditions",
+      "the earning links account for unavailable activities and fall back to the calendar",
+      "earning examples use current special offers and hide activities without rewards",
+      "the page says so when there is nothing to buy",
+      "buying leads to the payment steps and reporting mails the treasurer once",
+      "the open purchase keeps its price after the package changed",
+      "an open page stops working once the switch is off",
+      "a member cancels an open purchase and can choose again",
+      "rejected steps explain the reason",
+      "members see their last five purchases and none of others",
+      "a single baxx is named in the singular",
+      "the mail names member, package and purchase number",
+      "the mail still renders after the account was deleted"
+    ],
+    "seeders": []
+  },
+  {
     "file": "tests/Feature/BaxxMariaDbConcurrencyTest.php",
     "runner": "mariadb",
     "laravel": true,
@@ -1386,8 +1485,36 @@
       "verification racing deletion leaves no orphan booking",
       "parallel reviews cross the tenth review only once",
       "parallel map and table purchases cannot spend the same 20 Baxx twice",
+      "parallel purchases leave one pending purchase",
+      "parallel confirmation credits and books once",
+      "a refund racing a reward purchase never overdraws the wallet",
       "parallel mission completion books once",
       "parallel publication and special offer activation are single use"
+    ],
+    "seeders": []
+  },
+  {
+    "file": "tests/Feature/BaxxPaketeAdminTest.php",
+    "runner": "php-feature",
+    "laravel": true,
+    "database": true,
+    "methods": [
+      "the shop starts switched off with the two starter packages",
+      "the page switch is stored once and defaults to off without a row",
+      "only active packages are offered",
+      "an admin creates a package that appears in the sorted list",
+      "an admin changes the price of a package without colliding with itself",
+      "invalid input is explained at the field and saves nothing",
+      "the limits and surrounding spaces are allowed",
+      "a new package starts empty after an abandoned edit",
+      "packages can be taken out of the offer and put back",
+      "switching on needs a confirmation, switching off does not",
+      "a cancelled confirmation leaves the page off",
+      "the confirmation lists only active packages",
+      "the tab warns when the page is on without any offer",
+      "the tab names pending purchases",
+      "other roles are rejected",
+      "an open tab stops working once the admin role is gone"
     ],
     "seeders": []
   },
@@ -1400,7 +1527,8 @@
       "admin page loads for admin",
       "admin page links to maddraxikon dashboard",
       "tab badges summarize admin sections",
-      "purchase tab badge counts all filtered purchases beyond table limit",
+      "the packages tab embeds the package administration and refreshes its badge",
+      "every purchase is reachable",
       "tab badges do not load admin statistics",
       "mary tab badges render with upstream alias",
       "admin page forbidden for regular member",
@@ -1441,7 +1569,13 @@
       "create download sanitizes original filename",
       "downloads tab shows downloads",
       "purchase and download tables keep independent sort state",
-      "table sorting falls back for untrusted columns and directions"
+      "table sorting falls back for untrusted columns and directions",
+      "only the active tab is rendered",
+      "the tab in the url opens directly",
+      "the rules tab shows the base rule of reviews next to the running offer",
+      "the reward table has pages while the map offers stay complete",
+      "search, filter and sorting return to the first page",
+      "page links jump back to the start of their list"
     ],
     "seeders": []
   },
@@ -1475,7 +1609,15 @@
       "the wallet names bought baxx separately",
       "the wallet history lists credited and refunded purchases",
       "the wallet links to the shop only while it is active",
-      "categories count their rewards in German"
+      "categories count their rewards in German",
+      "the catalogue groups maps and statistics but a targeted search reveals individual offers",
+      "search combines descriptions, status and categories and can reset an empty result",
+      "redeemable rewards respect prerequisites, availability, ownership and the remaining budget",
+      "a wallet needing review never offers an immediate purchase",
+      "the purchase preview requires the current price before spending baxx and opens the unlocked feature",
+      "a reward withdrawn during confirmation cannot be bought",
+      "purchased downloads, stories and 3D models link to the associated content",
+      "authors can open their own published story without spending baxx and drafts remain hidden"
     ],
     "seeders": [
       "RewardSeeder"
@@ -1820,6 +1962,23 @@
     "seeders": []
   },
   {
+    "file": "tests/Feature/CreateUploadImageVariantsCommandTest.php",
+    "runner": "php-feature",
+    "laravel": true,
+    "database": true,
+    "methods": [
+      "existing uploads get their variants once",
+      "existing offer photos get variants once",
+      "a broken offer photo is reported by offer number",
+      "one broken upload does not stop the others",
+      "dry run changes nothing",
+      "cached stories switch to the new variant",
+      "stories switch to the variants even if an earlier run stopped before clearing the text",
+      "the deployment log names the cause of a failure"
+    ],
+    "seeders": []
+  },
+  {
     "file": "tests/Feature/CustomEmailVerificationControllerTest.php",
     "runner": "php-feature",
     "laravel": true,
@@ -1903,12 +2062,15 @@
     "laravel": true,
     "database": true,
     "methods": [
-      "service returns three stable groups with four metrics each",
-      "personal rank is deterministic and next reward excludes purchases",
+      "service returns tasks, a wallet without a savings target and community metrics",
+      "personal rank is deterministic and available Baxx reflect purchases without suggesting a target",
       "own contributions include reviews both comment types and published fanfiction",
       "community metrics respect seven and thirty day windows",
       "event registration and poll vote are reflected in important metrics",
-      "governance zero states stay visible and neutral"
+      "governance zero states stay visible and neutral",
+      "next event skips past highlights and includes ongoing public meetings",
+      "next appointment compares active recurring meetings with published events across years",
+      "reported baxx payments become a task for the governance roles only"
     ],
     "seeders": []
   },
@@ -1950,7 +2112,7 @@
     "methods": [
       "guest is redirected from database admin page",
       "only admin can view database admin page",
-      "database dump button bypasses livewire navigation",
+      "database dump requires the csrf protected password form",
       "admin navigation contains database link",
       "database admin page requires explicit opt in",
       "database admin page can be disabled",
@@ -2081,13 +2243,20 @@
       "publishing awards baxx to member author",
       "publishing does not award baxx to external author",
       "vorstand can update fanfiction",
+      "updating a published fanfiction keeps its reward in sync without changing the price",
+      "updating a draft does not create a reward",
       "vorstand can delete fanfiction",
       "photo upload respects max file size",
       "photo upload respects max count",
       "vorstand can remove photos during update",
       "publishing already published fanfiction returns info message",
       "publishing creates reward for fanfiction",
-      "deleting published fanfiction removes reward"
+      "deleting published fanfiction removes reward",
+      "fanfiction photos get small and large variants",
+      "unreadable photo is rejected and earlier uploads are removed",
+      "rejected upload keeps photos marked for removal",
+      "removing a photo or deleting the fanfiction removes every variant",
+      "edit form shows existing photos in the small variant"
     ],
     "seeders": []
   },
@@ -2142,7 +2311,9 @@
       "fanfiction index shows wallet warning for ambiguous legacy purchase",
       "purchase with insufficient baxx fails",
       "double purchase is rejected",
-      "purchase unpublished fanfiction returns 404"
+      "purchase unpublished fanfiction returns 404",
+      "public teaser shows the small variant",
+      "story text uses the large variant and tiles link to the original"
     ],
     "seeders": []
   },
@@ -2323,6 +2494,17 @@
     "seeders": []
   },
   {
+    "file": "tests/Feature/HeaderLogoTest.php",
+    "runner": "php-feature",
+    "laravel": true,
+    "database": true,
+    "methods": [
+      "the header logo is small and sharp",
+      "every header uses the small logo"
+    ],
+    "seeders": []
+  },
+  {
     "file": "tests/Feature/HoerbuchLivewireTest.php",
     "runner": "php-feature",
     "laravel": true,
@@ -2445,6 +2627,9 @@
     "database": true,
     "methods": [
       "home page displays all sections and projects",
+      "the six public previews include the models and only released timeline examples",
+      "project links use public AG forms without disclosing addresses",
+      "guest reward previews explain unlocking and route back to the application",
       "home page displays member and review metrics",
       "home page structured data exposes review count for maddrax books",
       "home page excludes soft deleted reviews from metrics",
@@ -2482,6 +2667,18 @@
       "soft deleted reviews are excluded",
       "reviews are cached as array payloads for five minutes",
       "date prefix is rendered outside the bold review title"
+    ],
+    "seeders": []
+  },
+  {
+    "file": "tests/Feature/HomeStatisticsTest.php",
+    "runner": "php-feature",
+    "laravel": true,
+    "database": true,
+    "methods": [
+      "statistics count distinct german states and swiss members of active members",
+      "statistics count community content and exclude completed or deleted entries",
+      "home and club show the same twelve current figures including zeroes"
     ],
     "seeders": []
   },
@@ -2543,7 +2740,8 @@
     "database": true,
     "methods": [
       "team members can be invited to team",
-      "team member invitations can be cancelled"
+      "team member invitations can be cancelled",
+      "only the invited account can preview and then accept a signed invitation"
     ],
     "seeders": []
   },
@@ -2599,7 +2797,9 @@
       "seeding never adds a second reward for the earth map",
       "the maps describe the year 2557 while the blackout stays in 2556"
     ],
-    "seeders": []
+    "seeders": [
+      "RewardSeeder"
+    ]
   },
   {
     "file": "tests/Feature/KassenbuchAccountDeletionTest.php",
@@ -2742,6 +2942,28 @@
       "kassenbuch entry belongs to team",
       "kassenbuch entry belongs to creator",
       "casts transform attributes"
+    ],
+    "seeders": []
+  },
+  {
+    "file": "tests/Feature/KassenbuchListenTest.php",
+    "runner": "php-feature",
+    "laravel": true,
+    "database": true,
+    "methods": [
+      "lists show 25 rows per page",
+      "page links are written in german",
+      "overdue members come first",
+      "newest entries come first",
+      "member search covers name, first name, last name and email",
+      "entry search covers the description",
+      "an empty search result says so",
+      "search terms never reach the url",
+      "approved corrections are reachable from any page",
+      "the summary always shows the latest three entries",
+      "a page beyond the end shows the last page",
+      "saving a payment returns to the same page",
+      "members without access get no lists"
     ],
     "seeders": []
   },
@@ -2889,7 +3111,7 @@
       "directory instead of source file aborts export",
       "writer failure removes temporary archive and is logged",
       "empty archive created by writer is rejected and removed",
-      "admin dashboard shows unfiltered archive download link"
+      "admin dashboard submits the unfiltered archive by post"
     ],
     "seeders": []
   },
@@ -2920,10 +3142,10 @@
       "admin can access search statistics dashboard",
       "non admin cannot access search statistics dashboard",
       "guest is redirected from search statistics dashboard",
-      "dashboard excludes admin searches by default and can include them",
-      "dashboard filters zero results and term",
-      "analytics term filter uses lowercase binding for normalized query",
-      "dashboard can reset all logs and has no export button"
+      "statistics show only daily counts and filter by date source and outcome",
+      "dashboard can reset all counters irrespective of the selected filters",
+      "migration verifies the counts and drops search texts roles and account data",
+      "a failed import keeps the search logs and retrying does not duplicate counters"
     ],
     "seeders": []
   },
@@ -2933,15 +3155,18 @@
     "laravel": true,
     "database": true,
     "methods": [
-      "livewire search submit writes search log",
-      "failed hybrid search is logged as hybrid",
-      "filter and sort changes are logged but load more is not",
-      "negative only query is logged with status",
-      "livewire rejects query longer than search log limit without logging",
-      "admin search is stored but marked as admin search",
-      "api search logs only first page",
-      "api search rejects query longer than search log limit without logging",
-      "search without kompendium access does not write log"
+      "livewire search records daily counters without query or account data",
+      "stale index entries do not inflate counts and unnumbered titles remain searchable",
+      "failed hybrid search counts as a hybrid error",
+      "filter and sort changes are counted but load more is not",
+      "negative only query counts as invalid",
+      "livewire rejects query longer than search limit without counting",
+      "admin and member searches count towards the same total",
+      "api search counts only first page",
+      "api search rejects query longer than search limit without counting",
+      "search without kompendium access does not change counters",
+      "the search controller also denies unauthenticated requests before counting",
+      "listing a newly indexed series preserves its unknown label without counting a search"
     ],
     "seeders": []
   },
@@ -2957,6 +3182,7 @@
       "search returns empty when no matches found",
       "search filters by serien parameter",
       "search returns all serien when no filter",
+      "search finds a name made of symbols that the index cannot contain",
       "search validates invalid serien parameter",
       "search accepts valid serien parameter",
       "search validates invalid sort parameter",
@@ -3049,7 +3275,8 @@
     "database": true,
     "methods": [
       "impressum page shows register information",
-      "datenschutz page highlights legal basis and rights"
+      "datenschutz page highlights legal basis and rights",
+      "privacy notice covers the actual services, contacts and retention periods"
     ],
     "seeders": []
   },
@@ -3073,6 +3300,32 @@
       "service extracts information",
       "load data returns empty when file is missing",
       "load data returns empty when json is invalid"
+    ],
+    "seeders": []
+  },
+  {
+    "file": "tests/Feature/MaddraxikonAccessSyncTest.php",
+    "runner": "php-feature",
+    "laravel": true,
+    "database": true,
+    "methods": [
+      "purchase and refund start the sync right away",
+      "other rewards and a disabled feature do not start the sync",
+      "the sync changes nothing while the feature is off",
+      "an unreachable wiki is retried on the next run",
+      "one failing account does not stop the others",
+      "a failed login or an unreachable wiki ends the run early",
+      "access ends when its reason is gone",
+      "a failed removal is repeated",
+      "an expired card needs no request because the wiki ends it itself",
+      "free access is renewed only when less than thirty days are left",
+      "ten edits in ninety days give free access even without a club account",
+      "author access is extended only shortly before it ends and never shortened",
+      "the service account does not count as an author",
+      "author entries are deleted thirty days after their end",
+      "member sync leaves author groups alone",
+      "both jobs run on schedule but only when the feature is on",
+      "the status command reports open errors and the last run"
     ],
     "seeders": []
   },
@@ -3229,6 +3482,26 @@
     "database": true,
     "methods": [
       "legacy command delegates to safe refresh"
+    ],
+    "seeders": []
+  },
+  {
+    "file": "tests/Feature/MaddraxikonMonatskarteTest.php",
+    "runner": "php-feature",
+    "laravel": true,
+    "database": true,
+    "methods": [
+      "a card costs ten baxx and can be extended, but not by a double click",
+      "a refunded card can be bought again right away",
+      "baxx bought with money are accepted",
+      "other rewards are still bought only once",
+      "the card needs a linked account",
+      "people with free access do not pay",
+      "former authors pay again",
+      "applicants cannot buy a card",
+      "the page shows the end date, the extension and the offer again after expiry",
+      "a running card is shown even without enough baxx for an extension",
+      "the offer is hidden and refused while the feature is off"
     ],
     "seeders": []
   },
@@ -3459,7 +3732,13 @@
       "tampered candidate is rejected",
       "failed followup page keeps last valid snapshot byte identical",
       "refresh imports published new cycles into books snapshots and kompendium metadata",
-      "nightly refresh discovers later articles and publishes them on their berlin release date"
+      "nightly refresh discovers later articles and publishes them on their berlin release date",
+      "stray article in a side series is skipped with a warning and blocks nothing",
+      "failing side series keeps the other series and is reported to the admins",
+      "unexpected error in one series is reported without stopping the others",
+      "known novel that lost its infobox still protects its series",
+      "failed dry run does not notify the admins",
+      "all series share one deadline that ends before php aborts the process"
     ],
     "seeders": []
   },
@@ -3560,6 +3839,20 @@
       "pruning keeps freshly retired snapshots and removes them after retention",
       "schema and active pointer queries are cached outside transactions",
       "active pointer cache can be reset on a long lived repository"
+    ],
+    "seeders": []
+  },
+  {
+    "file": "tests/Feature/MaddraxikonStartMonthTest.php",
+    "runner": "php-feature",
+    "laravel": true,
+    "database": true,
+    "methods": [
+      "the first link starts a free month, a later one does not",
+      "linking starts nothing while the feature is off",
+      "the prepare command gives the month once to all linked active members",
+      "the profile explains the current access",
+      "the privacy page describes the access only while it is used"
     ],
     "seeders": []
   },
@@ -3688,6 +3981,46 @@
     "seeders": []
   },
   {
+    "file": "tests/Feature/MaddraxiversumAlaskaTest.php",
+    "runner": "php-feature",
+    "laravel": true,
+    "database": true,
+    "methods": [
+      "Alaska costs 20 Baxx and grants one set of places independently of the Expedition",
+      "Alaska keeps its historical sections navigable with or without the Expedition",
+      "the public sea excludes Berbow and the mission while the date line stays continuous",
+      "MX 64 to 72 connect across the mission, the forest, the harbour and the corrected landing"
+    ],
+    "seeders": []
+  },
+  {
+    "file": "tests/Feature/MaddraxiversumArizonaTest.php",
+    "runner": "php-feature",
+    "laravel": true,
+    "database": true,
+    "methods": [
+      "Arizona costs 20 Baxx and grants one Dam without the neighbouring states or Meeraka",
+      "Arizona keeps all plans addressable, private and separate from the historical and parallel worlds",
+      "Arizona labels stay in the purchased area and lead to local Z12 targets",
+      "MX 46 keeps the estimated crash in Nevada and takes only Aruula to the Dam"
+    ],
+    "seeders": []
+  },
+  {
+    "file": "tests/Feature/MaddraxiversumArkansasTest.php",
+    "runner": "php-feature",
+    "laravel": true,
+    "database": true,
+    "methods": [
+      "Arkansas costs 10 Baxx once and grants its two sites without Tennessee or the second cycle",
+      "the Arkansas bank and Memvess follow separate unlocks even in the same plan image",
+      "Arkansas labels have local targets and the Ozarks keep their global overview",
+      "the Arkansas atlas links all 25 terrain views and the profile to the two sites",
+      "MX 42 follows the old Interstate 40 before turning south and keeps the clipped ride anonymous"
+    ],
+    "seeders": []
+  },
+  {
     "file": "tests/Feature/MaddraxiversumAtlasTest.php",
     "runner": "php-feature",
     "laravel": true,
@@ -3707,6 +4040,33 @@
       "Züri rechecks the approved countries and layer of each map feedback link",
       "Millan uses the base reward, private layers and a separate, bounded XYZ pyramid",
       "Millan feedback sticks to its verified location, reviewer and permitted map layer"
+    ],
+    "seeders": []
+  },
+  {
+    "file": "tests/Feature/MaddraxiversumBritishColumbiaTest.php",
+    "runner": "php-feature",
+    "laravel": true,
+    "database": true,
+    "methods": [
+      "British Columbia costs 20 Baxx and grants three locations independently of Washington and the Expedition",
+      "British Columbia links the historical sections without exposing locked routes or Alaskan labels",
+      "the rock belongs to British Columbia while the Pacific approach stays open",
+      "MX 61 and 63 to 65 link the straits, eastern landing, Chilkoot Pass and lake chain"
+    ],
+    "seeders": []
+  },
+  {
+    "file": "tests/Feature/MaddraxiversumCalfoonienTest.php",
+    "runner": "php-feature",
+    "laravel": true,
+    "database": true,
+    "methods": [
+      "Calfoonien costs 50 Baxx and adds plans to both free coastal sites without replacing them",
+      "each Calfoonien route comparison needs its own cycle and has working links",
+      "Calfoonien has a local Mojave label and does not unlock Reeno",
+      "the Calfoonien paths meet at Muniport, Arco Plaza and Fresno and stop at the stilt village",
+      "Calfoonien keeps both bays and the salt lake on the same side of the coastline at the detail transition"
     ],
     "seeders": []
   },
@@ -3741,7 +4101,7 @@
     "database": true,
     "methods": [
       "the base costs 100 and countries cannot be bought ahead of it",
-      "the table and fog charge the same wallet only once in any order",
+      "the catalogue and fog charge the same wallet only once in any order",
       "honorary membership grants only the base and country purchases survive losing it",
       "only honorary membership in the club grants the base while a working group is selected",
       "deactivation preserves ownership, a base refund suspends it and a country refund removes it",
@@ -3752,6 +4112,23 @@
     "seeders": [
       "RewardSeeder"
     ]
+  },
+  {
+    "file": "tests/Feature/MaddraxiversumCyclesTest.php",
+    "runner": "php-feature",
+    "laravel": true,
+    "database": true,
+    "methods": [
+      "Euree is included and each later cycle is a separate purchase across the map and rewards",
+      "a sales stop announces a country and a cycle, preserves ownership and blocks both purchase paths",
+      "admins can release selected countries and cycles together without changing prices or the remaining offers",
+      "world access alone does not grant paid reports and a feedback link preserves the reported selection",
+      "journey migration restores rolled back offers while preserving admin decisions and purchases",
+      "the MX 28 hovercraft crosses the Danish straits and rounds southern Norway by sea",
+      "the MX 38 hovercraft reaches Nuu’ork and the Potomac without cutting across the mainland or islands",
+      "the MX 38 report keeps coastal stops private even when the entire waterway is visible"
+    ],
+    "seeders": []
   },
   {
     "file": "tests/Feature/MaddraxiversumFeedbackTest.php",
@@ -3771,21 +4148,74 @@
     "seeders": []
   },
   {
+    "file": "tests/Feature/MaddraxiversumFloydaaTest.php",
+    "runner": "php-feature",
+    "laravel": true,
+    "database": true,
+    "methods": [
+      "Floydaa protects the eight sites and the inland lake separately from the free seas for 30 Baxx",
+      "the Floydaa atlas masks twelve maps at their native zoom and keeps the separate lake profile navigable",
+      "Canaral book locations require both Floydaa and the corresponding journey cycle"
+    ],
+    "seeders": []
+  },
+  {
+    "file": "tests/Feature/MaddraxiversumGeorgiaTest.php",
+    "runner": "php-feature",
+    "laravel": true,
+    "database": true,
+    "methods": [
+      "Georgia costs 10 Baxx and grants all four places and the atlas only once",
+      "Georgia and its neighbours keep their land separate while the Atlantic stays free",
+      "Georgia and the Appalachian foothills focus on local points only after unlocking",
+      "all Georgia views protect the images and keep the historical farm on the same terrain"
+    ],
+    "seeders": []
+  },
+  {
     "file": "tests/Feature/MaddraxiversumJourneysTest.php",
     "runner": "php-feature",
     "laravel": true,
     "database": true,
     "methods": [
       "journeys cover four cycles without inventing journeys for side stories",
+      "each traveller has a connected network within each cycle without a ground leg for the orbital flight",
+      "successive cycles share their transfer points for both travellers",
       "the Kratersee route follows the two coastal estimates and links the caves to the railway",
       "fog omits unlocated novels and keeps the crossing of the date line out of the Atlantic",
       "fog filters journeys and the novel list before sharing the catalogue",
       "the MX 14 bunker stage crosses the shared Doyzland and Beljeq border intact",
       "the shared MX 16 ride skirts the North Sea inlets and meets the walk to the Euro Tunnel at Caalaj",
       "the MX 20 slave caravan stays on land past the coastal cave all the way to Plymeth",
+      "MX 32 and 33 reach the shelf by water through the mouth of Chesapeake Bay",
+      "both 3-MAT journeys stay inland and meet the hike to the raft in Floydaa",
       "changing a journey or a fog polygon invalidates the filtered journeys and suppresses partial reports",
       "journeys split at gaps in the fog and preserve continuous stretches across overlapping regions",
       "a fully unlocked map leaves most of the production memory limit unused"
+    ],
+    "seeders": []
+  },
+  {
+    "file": "tests/Feature/MaddraxiversumKomiTest.php",
+    "runner": "php-feature",
+    "laravel": true,
+    "database": true,
+    "methods": [
+      "Komi costs 20 Baxx once and grants neither Tjumen nor an extra journey cycle",
+      "the six Komi series use georeferenced maps through Z12 with working markers and sources",
+      "Komi does not expose the ARET journey through Jugra and the Tura pass"
+    ],
+    "seeders": []
+  },
+  {
+    "file": "tests/Feature/MaddraxiversumKraterseeTest.php",
+    "runner": "php-feature",
+    "laravel": true,
+    "database": true,
+    "methods": [
+      "the Kratersee belongs to existing base purchases and keeps the twelve shores independent",
+      "all Kratersee views have terrain and each Z12 place belongs to exactly one guide",
+      "the same private detail tiles reveal the water before the land, including scaled terrain"
     ],
     "seeders": []
   },
@@ -3824,6 +4254,30 @@
     "seeders": []
   },
   {
+    "file": "tests/Feature/MaddraxiversumMagadanTest.php",
+    "runner": "php-feature",
+    "laravel": true,
+    "database": true,
+    "methods": [
+      "Magadan costs 20 Baxx and grants all its sites and drawings without a journey purchase",
+      "Magadan links all map views, the ten historic stations and the separate MX 141 account",
+      "the northern leg of MX 73 closes the exact gap between Tschukotka and Jakutien"
+    ],
+    "seeders": []
+  },
+  {
+    "file": "tests/Feature/MaddraxiversumMarylandTest.php",
+    "runner": "php-feature",
+    "laravel": true,
+    "database": true,
+    "methods": [
+      "Maryland keeps the bay and island free but protects the island sheet and the seven plans",
+      "each Maryland site is selectable inside the correctly masked plan",
+      "Maryland and Waashton plans respect independent purchases and review snapshots"
+    ],
+    "seeders": []
+  },
+  {
     "file": "tests/Feature/MaddraxiversumMasksTest.php",
     "runner": "php-feature",
     "laravel": true,
@@ -3858,6 +4312,167 @@
     "seeders": []
   },
   {
+    "file": "tests/Feature/MaddraxiversumNevadaTest.php",
+    "runner": "php-feature",
+    "laravel": true,
+    "database": true,
+    "methods": [
+      "Nevada grants seven places for 20 Baxx and keeps Arizona and the travel stages separate",
+      "the Nevada atlas serves its time periods, plans and masked geography through private sections",
+      "Nevada labels focus on local terrain and keep the Calfoonien border closed",
+      "MX 46 reunites both paths in Freemont and MX 47 continues through the southern pass"
+    ],
+    "seeders": []
+  },
+  {
+    "file": "tests/Feature/MaddraxiversumNewMexicoTest.php",
+    "runner": "php-feature",
+    "laravel": true,
+    "database": true,
+    "methods": [
+      "New Mexico costs 30 Baxx and grants its sites without Texx or Meeraka journeys",
+      "the New Mexico atlas has 48 protected map images and seven navigable diagrams",
+      "New Mexico labels focus on local sites and the Texas border stays closed",
+      "MX 44 to 46 link the canyon, volcanic landscape and landing below Sipapu across country unlocks"
+    ],
+    "seeders": []
+  },
+  {
+    "file": "tests/Feature/MaddraxiversumNorthCarolinaTest.php",
+    "runner": "php-feature",
+    "laravel": true,
+    "database": true,
+    "methods": [
+      "North Carolina costs 15 Baxx and grants the six places and private atlas independently of Virginia",
+      "both Roanoke locations stay on protected land while the strait remains free",
+      "each state grants only its own Roanoke River anchor and focus",
+      "the North Carolina atlas exposes 24 masked sections and seven linked schematic plans"
+    ],
+    "seeders": []
+  },
+  {
+    "file": "tests/Feature/MaddraxiversumNorthwestTerritoriesTest.php",
+    "runner": "php-feature",
+    "laravel": true,
+    "database": true,
+    "methods": [
+      "the Northwest Territories purchase costs 20 Baxx and grants one set of places independently of the Expedition",
+      "the Northwest Territories keep their historical sections navigable with or without the Expedition",
+      "the Northwest Territories include Banks Island but preserve the open ocean and borders with Nunavut and Yukon",
+      "the Yukon comparison requires both the world layer and the Expedition",
+      "the separate MX 66 journeys join at the rescue, then travel via the Inuit village to the MX 68 tank"
+    ],
+    "seeders": []
+  },
+  {
+    "file": "tests/Feature/MaddraxiversumOklahomaTest.php",
+    "runner": "php-feature",
+    "laravel": true,
+    "database": true,
+    "methods": [
+      "Oklahoma costs 30 Baxx separately from Meeraka and the adjacent states",
+      "Oklahoma maps use local scales, the same fog and separate time periods",
+      "Oklahoma labels remain local when the neighbouring states are locked",
+      "MX 42 keeps the Arkansas approach, follows the prairie and joins Fort Woodsboro without leaking locked stops"
+    ],
+    "seeders": []
+  },
+  {
+    "file": "tests/Feature/MaddraxiversumOregonTest.php",
+    "runner": "php-feature",
+    "laravel": true,
+    "database": true,
+    "methods": [
+      "Oregon costs 20 Baxx and grants one Pootland marker and both historical plans",
+      "Oregon atlas links and source images resolve with and without Expedition",
+      "Pootland and the Expedition are independent and the approved voyage follows the Pacific coast"
+    ],
+    "seeders": []
+  },
+  {
+    "file": "tests/Feature/MaddraxiversumPermTest.php",
+    "runner": "php-feature",
+    "laravel": true,
+    "database": true,
+    "methods": [
+      "one Perm purchase opens the entire region but neither Komi nor the Kratersee cycle",
+      "seven Perm locations share georeferenced relief and reach Z12 without a separate plan",
+      "MX 86 meets Perm I and continues from the estimated Perm II into MX 88 only inside the visible area"
+    ],
+    "seeders": []
+  },
+  {
+    "file": "tests/Feature/MaddraxiversumPlacesRouteTest.php",
+    "runner": "php-feature",
+    "laravel": true,
+    "database": true,
+    "methods": [
+      "places match the access of the member",
+      "opening the map leaves the label positions of all places to the places request",
+      "a place plan needs its region",
+      "a preview is computed only once",
+      "a preview is placed like the full place",
+      "unchanged places answer with 304",
+      "review links show the places of the reviewed regions",
+      "the map page stays below 1 MB with every region",
+      "place requests are not counted as page visits"
+    ],
+    "seeders": []
+  },
+  {
+    "file": "tests/Feature/MaddraxiversumPoolenTest.php",
+    "runner": "php-feature",
+    "laravel": true,
+    "database": true,
+    "methods": [
+      "one purchase for 30 Baxx opens Poolen independently of Doyzland and cycle four",
+      "all 31 Poolen locations have separate markers and a protected source at Z12",
+      "MX 91 follows the GePe checkpoints and MX 93 leaves from its finish without revealing the next country"
+    ],
+    "seeders": []
+  },
+  {
+    "file": "tests/Feature/MaddraxiversumRegionPlanTest.php",
+    "runner": "php-feature",
+    "laravel": true,
+    "database": true,
+    "methods": [
+      "every region with a plan is listed once",
+      "a member gets only unlocked region plans",
+      "Waashton follows the District of Columbia",
+      "admins get every region plan",
+      "the map page contains no region plan",
+      "all world map topics refer to geography and only special drawings open separately",
+      "cycle locks apply to the plan route",
+      "review links open only the reviewed regions",
+      "drawings follow the plan access",
+      "plans no longer embed drawings",
+      "drawings of a reviewed plan keep the review link",
+      "plan requests are not counted as page visits"
+    ],
+    "seeders": []
+  },
+  {
+    "file": "tests/Feature/MaddraxiversumSearchTest.php",
+    "runner": "php-feature",
+    "laravel": true,
+    "database": true,
+    "methods": [
+      "the search costs 50 baxx, needs the base and is charged once across the map and rewards",
+      "the rewards page sells the search next to the countries and cycles",
+      "admins change the search price for both purchase paths",
+      "a sales stop keeps the search for owners and shows a notice to others until its release",
+      "base access alone does not include the search for any role",
+      "refunding the base suspends the search and refunding the search removes it",
+      "the search migration restores a rolled back offer while preserving admin decisions and purchases",
+      "present-day names accompany only unlocked searches and labels that reach the client",
+      "present-day place names follow the search and the visibility of their place",
+      "only an unlocked search puts the search field on the map",
+      "the map offers the search on its own once every country and cycle is owned"
+    ],
+    "seeders": []
+  },
+  {
     "file": "tests/Feature/MaddraxiversumSeasTest.php",
     "runner": "php-feature",
     "laravel": true,
@@ -3870,7 +4485,49 @@
       "the Midaa-See and the Southern Ocean share base access and keep mainland sites private",
       "the fog follows the Caspian shore and the Antarctic bed across the old raster edges",
       "the sea excludes the thirteen islands and the separate rock belonging to Sveedi",
+      "the sea mask follows the same precise island outlines as the Sveedi atlas",
+      "sharing coast lookups keeps land access specific to each fog mask",
       "coast blocks are complete and corrupt coverage fails closed"
+    ],
+    "seeders": []
+  },
+  {
+    "file": "tests/Feature/MaddraxiversumSouthCarolinaTest.php",
+    "runner": "php-feature",
+    "laravel": true,
+    "database": true,
+    "methods": [
+      "South Carolina costs 10 Baxx and grants both cities without North Carolina",
+      "the peninsula stays behind the fog while the waters around Chaalston remain free",
+      "the state and Appalachian labels use only accessible local targets",
+      "all 23 atlas views are private and link to valid sections at the same scale for both coastal models"
+    ],
+    "seeders": []
+  },
+  {
+    "file": "tests/Feature/MaddraxiversumTennesseeTest.php",
+    "runner": "php-feature",
+    "laravel": true,
+    "database": true,
+    "methods": [
+      "Tennessee costs 20 Baxx and grants the five places and private atlas independently of Virginia",
+      "Tennessee and Virginia reveal only their own Lynchburg and state labels",
+      "the Tennessee atlas exposes 39 masked map sections and five linked schematic plans",
+      "MX 40 and 41 require both Tennessee and Meeraka and meet at the city markers"
+    ],
+    "seeders": []
+  },
+  {
+    "file": "tests/Feature/MaddraxiversumTexxTest.php",
+    "runner": "php-feature",
+    "laravel": true,
+    "database": true,
+    "methods": [
+      "Texx costs 10 Baxx and grants ten places and the atlas only once",
+      "Texx keeps its cities on land, the bay open and its neighbours separate",
+      "Texx labels and their modern names follow fog and search permissions",
+      "the Texx atlas links every landmark and keeps its three cutaways separate from the terrain",
+      "MX 42 rides through the Panhandle and connects to the same Medical Science Center as MX 44 and 53"
     ],
     "seeders": []
   },
@@ -3882,18 +4539,67 @@
     "methods": [
       "the Maddraxiversum base map has a complete set of 256 pixel PNG tiles",
       "each detail catalogue covers every zoom through 12 and references private map blocks",
+      "regional terrain covers every site and masks even the scaled parent blocks",
       "low zoom tiles reuse the rendered PNG only after authorization and for matching source, coordinates and fog",
+      "the free Pazifa sites use the same Calfoonien coastline before and after purchase",
       "all six detail levels return the right 256 pixel crop under the fog",
+      "overview tiles keep the Z7 relief and ice cover at every zoom",
+      "Thul’Izela keeps the lowlands open and the glaciers frozen across detail zooms",
       "Nordmeer terrain and fog stay aligned across overview zooms",
       "Doggarland remains above the Nordmeer depth map where the two seas overlap",
       "the inlet on the west coast of Sveedi stays open across the detail block boundary",
       "open water uses the appropriate depth tile crop and the Kolay extension stays at sea",
       "a shared Alpine tile preserves both regions and blends the transparent border",
+      "northern ice and tundra stay opaque across regional seams in overview and detail tiles",
+      "the terrain correction never reveals the unpaid side of the Porcupine",
+      "the world layer matches the colours of adjacent blocks at both horizontal and vertical seams",
+      "the ridges between Sylvaania and Maryland continue across the state line at every detail zoom",
       "the Midmeer fills the transition from the Ittalya detail layer to open water",
       "only admins with map access can switch off the fog and load original tiles",
       "other roles cannot bypass the fog",
       "fog keeps concave coasts intact across southern latitude bands",
+      "fog keeps adjacent purchases and subpixel edges when changing the viewport",
       "the fog reveals the mapped regions and covers the surrounding map at every native zoom"
+    ],
+    "seeders": []
+  },
+  {
+    "file": "tests/Feature/MaddraxiversumTjumenTest.php",
+    "runner": "php-feature",
+    "laravel": true,
+    "database": true,
+    "methods": [
+      "one Tjumen purchase grants the south, Jugra and Jamal-Nenzen without buying a route",
+      "all Tjumen map series reach Z12 and link the two distinct fortresses of 2519",
+      "MX 85 follows the ARET to Nydda and MX 86 leaves south of the bay without a train detour"
+    ],
+    "seeders": []
+  },
+  {
+    "file": "tests/Feature/MaddraxiversumTschukotkaTest.php",
+    "runner": "php-feature",
+    "laravel": true,
+    "database": true,
+    "methods": [
+      "Tschukotka costs 20 Baxx and grants one set of places independently of the Expedition",
+      "Tschukotka keeps its historical sections navigable with or without the Expedition",
+      "the mouth of the Ko’yma has a local extension without revealing a river corridor or Alaska",
+      "the projected Pazifa boundary keeps the mainland southwest of Tschukotka covered",
+      "the comparison with neighbouring regions requires the admin world layer even for schematic plans",
+      "the march, search, bulldozer and Yakk ride connect the dinghy to MX 75 and stop at the western fog boundary"
+    ],
+    "seeders": []
+  },
+  {
+    "file": "tests/Feature/MaddraxiversumVirginiaTest.php",
+    "runner": "php-feature",
+    "laravel": true,
+    "database": true,
+    "methods": [
+      "Virginia unlocks the nineteen places and terrain for 30 Baxx separately from Waashton",
+      "the Potomac separates Virginia and Waashton while the bay remains accessible",
+      "the Virginia atlas serves private plans at all six levels and a separate Armystan profile",
+      "MX 39 joins the raft to the walk to Armystan and the next ride without extending the river"
     ],
     "seeders": []
   },
@@ -3907,6 +4613,31 @@
       "the Potomac, Waashton and the selected west bank sites require the separate 50 Baxx purchase",
       "Waashton plan access follows the reviewed map and the active layer",
       "the Waashton city plan has a closed navigation graph and registered images for all eleven views"
+    ],
+    "seeders": []
+  },
+  {
+    "file": "tests/Feature/MaddraxiversumWashingtonTest.php",
+    "runner": "php-feature",
+    "laravel": true,
+    "database": true,
+    "methods": [
+      "Washington costs 20 Baxx and grants three markers independently of Oregon and the District of Columbia",
+      "the Washington atlas keeps its plans, links and historical images usable without disclosing locked routes",
+      "MX 61 changes from ship to ice sailer in the bay of Sjettle and follows the straits north"
+    ],
+    "seeders": []
+  },
+  {
+    "file": "tests/Feature/MaddraxiversumYukonTest.php",
+    "runner": "php-feature",
+    "laravel": true,
+    "database": true,
+    "methods": [
+      "Yukon costs 20 Baxx independently of British Columbia and the Expedition",
+      "Yukon keeps its historical sections navigable with or without the Expedition",
+      "Yukon closes the northern border of British Columbia without unlocking Alaska or Fort McPherson",
+      "MX 65 follows the Stewart to Mayo and MX 68 separates the raft from its pursuers"
     ],
     "seeders": []
   },
@@ -4002,6 +4733,7 @@
     "methods": [
       "cached map data is retrieved with one cache read",
       "service caches and refreshes member map data",
+      "known locations remain visible during a geocoding outage and missing ones are retried",
       "member without coordinates is geocoded and included",
       "map data uses nickname with name fallback",
       "members without plz or with anwaerter role are excluded",
@@ -4169,6 +4901,7 @@
     "methods": [
       "index sorts members by role desc",
       "index sorts members by visible nickname or name asc",
+      "members can load the entire directory and search beyond the visible rows",
       "visible name sort runs in database with stable id tiebreaker",
       "index shows alias author aliases and released contact links",
       "index eager loads maddraxikon links for all members",
@@ -4181,7 +4914,8 @@
       "sort method toggles direction",
       "sort method changes column",
       "sort last activity defaults to desc",
-      "sort ignores invalid column"
+      "sort ignores invalid column",
+      "directory search respects aliases and keeps private addresses out of ordinary results"
     ],
     "seeders": []
   },
@@ -4208,6 +4942,11 @@
       "locked preview remains reachable when members team is missing",
       "missing member map reward is restored instead of returning 404",
       "purchase returns friendly error when reward purchase throws logic exception",
+      "purchase passes validation errors back to the map page",
+      "purchase reports unexpected errors and shows a friendly message",
+      "purchase redirects with success message after unlocking",
+      "locked route redirects to the member map",
+      "stammtisch markers come from the regional stammtisch config",
       "coordinates are cached",
       "member center coordinates are average",
       "map data is cached",
@@ -4250,14 +4989,17 @@
     "database": true,
     "methods": [
       "form renders on page",
-      "successful registration creates user and team",
-      "registration sends confirmation mail",
-      "satzung check required",
-      "password confirmation must match",
+      "only final submission creates an applicant and queues one confirmation",
+      "direct submission without review cannot create an account",
+      "corrections keep contact details and require a new review",
+      "changing the annual fee during review invalidates the reviewed application",
+      "submission reports a missing members team without creating an applicant",
+      "review cannot be submitted after its session expires",
+      "email is checked again after review and can be corrected",
+      "review rejects invalid input",
       "email must be unique",
       "realtime validation on blur",
-      "required fields validated",
-      "mitgliedsbeitrag must be in range"
+      "required fields validated"
     ],
     "seeders": []
   },
@@ -4306,10 +5048,10 @@
       "ag rollenspiel member sees character editor in teams section",
       "global admin with different current team sees character editor in teams section only",
       "authenticated users see termine link in veranstaltungen menu",
-      "authenticated navigation uses adaptive desktop dropdown widths",
+      "authenticated public navigation links back to the member area",
       "navigation menus do not render forms as direct menu children",
       "public route keeps public navbar for authenticated member",
-      "protected route uses single member shell navigation and theme controller",
+      "protected route uses single member shell navigation and fixed design",
       "authenticated users see satzung between protokolle and kassenstand",
       "guests see termine link in navigation",
       "mobile menu button has static accessibility text before alpine initialization",
@@ -4322,7 +5064,9 @@
       "admin users do not see hoerbuch create link in navigation menu",
       "non admin users do not see hoerbuch create link",
       "authenticated users see current event link in navigation",
-      "guests see current event link in navigation"
+      "guests see current event link in navigation",
+      "the menu entry for buying baxx follows the switch",
+      "board roles always reach the purchases, right after the auctions"
     ],
     "seeders": []
   },
@@ -4335,6 +5079,7 @@
       "navigation builder rejects unknown scopes and denies member tree to guests",
       "dynamic labels empty sections and nested visibility cannot expose hidden targets",
       "members find existing and new names",
+      "members find the baxx shop only while it is switched on",
       "empty short or unknown queries have no results",
       "invalid search input is rejected",
       "overlong query is rejected without redirect",
@@ -4360,8 +5105,9 @@
     "database": true,
     "methods": [
       "member navigation renders tour runner and navigation anchors",
-      "main navigation tour uses version eight and shared sidebar selectors",
+      "main navigation tour uses version nine and shared sidebar selectors",
       "bildersuche tour step matches its navigation anchor and feature flag",
+      "baxx shop tour step follows the rewards and matches its navigation anchor",
       "character tour anchor matches visible navigation and reveal targets"
     ],
     "seeders": []
@@ -4388,6 +5134,9 @@
       "mitglied can view published newsletter detail",
       "newsletter archive index uses markdown excerpt for first topic",
       "mitglieder do not see drafts in archive",
+      "newsletter senders see pending issues in the archive and return there after publishing",
+      "other members do not see pending issues in the archive",
+      "archive lists the newest pending issues and names the total",
       "mitglied cannot view vorstand only newsletter archive entry",
       "admin can view published newsletter archive entry even when not recipient",
       "guest is redirected from newsletter archive",
@@ -4406,6 +5155,7 @@
       "authorized roles can publish newsletter archive entry",
       "authorized roles can update newsletter archive entry without sent at",
       "authorized roles cannot update newsletter archive entry with duplicate topic keys",
+      "newsletter archive edit form shows why an update was rejected",
       "navigation builder places newsletter archive only in authenticated verein section",
       "newsletter ausgaben generate unique slugs from subject",
       "newsletter ausgaben truncate generated slugs to database limit"
@@ -4421,6 +5171,9 @@
       "authorized roles can view newsletter form",
       "unauthorized roles cannot view newsletter form",
       "authorized roles can send newsletter to selected roles",
+      "newsletter mails are spaced out and the status names the recipient count",
+      "newsletter mails become available one after another on the database queue",
+      "status names a single recipient",
       "send validation errors",
       "send validation rejects empty roles array",
       "unauthorized roles cannot send newsletter",
@@ -4428,6 +5181,9 @@
       "authorized roles can send newsletter with topic images",
       "send cleans up uploaded images when queueing throws",
       "send validation rejects duplicate topic keys",
+      "newsletter form shows why topic images were rejected",
+      "newsletter form shows missing roles and topic fields",
+      "newsletter form states the image size limit without showing errors initially",
       "newsletter form escapes old topics in alpine payload"
     ],
     "seeders": []
@@ -4438,7 +5194,9 @@
     "laravel": true,
     "database": true,
     "methods": [
-      "newsletter mail renders markdown images and new greeting"
+      "newsletter mail renders markdown images and new greeting",
+      "sent newsletter logs the mail server id without the address",
+      "newsletter jobs queued before the tracing ids existed can still be sent"
     ],
     "seeders": []
   },
@@ -4488,8 +5246,10 @@
     "laravel": true,
     "database": true,
     "methods": [
-      "public page component renders with default classes",
-      "member page component renders for dashboard"
+      "public page component only renders a surface when requested",
+      "member page component renders with its default width",
+      "chronik renders the timeline inside the public page frame",
+      "dashboard renders the command center inside the member layout"
     ],
     "seeders": []
   },
@@ -4499,7 +5259,7 @@
     "laravel": true,
     "database": true,
     "methods": [
-      "termine page contains calendar links",
+      "termine page offers only an external calendar link",
       "changelog page contains release notes container"
     ],
     "seeders": []
@@ -4547,6 +5307,7 @@
     "laravel": true,
     "database": true,
     "methods": [
+      "only the known misconfigured 2023 share is replaced",
       "index loads photos for years",
       "index uses fallback when no photos found",
       "index filters years without configured links",
@@ -4563,7 +5324,9 @@
     "laravel": true,
     "database": true,
     "methods": [
-      "photo gallery page shows context and year overview"
+      "photo gallery page shows context and year overview",
+      "gallery uses previews instead of originals",
+      "download link points to the original"
     ],
     "seeders": []
   },
@@ -4644,6 +5407,19 @@
     "methods": [
       "current profile information is available",
       "profile information can be updated"
+    ],
+    "seeders": []
+  },
+  {
+    "file": "tests/Feature/ProfilePhotoVariantDisplayTest.php",
+    "runner": "php-feature",
+    "laravel": true,
+    "database": true,
+    "methods": [
+      "navigation loads the small profile photo",
+      "navigation keeps the original until its variant exists",
+      "profile page shows a medium photo and enlarges the large one",
+      "members without a photo keep their initials image"
     ],
     "seeders": []
   },
@@ -4770,6 +5546,16 @@
       "mitglied werden bestaetigt page shows confirmation message",
       "spenden page shows heading and description",
       "arbeitsgruppen page shows leader schedule and contact"
+    ],
+    "seeders": []
+  },
+  {
+    "file": "tests/Feature/PublicSitemapTest.php",
+    "runner": "php-feature",
+    "laravel": true,
+    "database": true,
+    "methods": [
+      "the sitemap is generated for APP_URL and only includes canonical public pages"
     ],
     "seeders": []
   },
@@ -4920,6 +5706,7 @@
       "store rejects content too short after stripping heading markers",
       "index requires valid role",
       "index displays total review count per cycle",
+      "review shelf respects filters, image availability and the cover feature flag",
       "index prefers persisted cycle over stale json mapping",
       "index marks missing cycle as data error instead of unknown cycle",
       "new cycles appear first by book number and missing cycles appear last",
@@ -4958,7 +5745,13 @@
       "cycles follow release order with spin offs and hardcovers at end",
       "volk der tiefe accordion renders as daisyui collapse",
       "reviews index shows explicit review write action for books without review",
-      "reviews index marks reviewed books as vorhanden"
+      "reviews index marks reviewed books as vorhanden",
+      "only the newest cycle is rendered at first",
+      "opening a section renders its books and keeps the others",
+      "unknown sections are ignored",
+      "opened sections follow the filters",
+      "a section that was first under a filter keeps its books afterwards",
+      "the review index stays below 500 KB"
     ],
     "seeders": []
   },
@@ -5010,6 +5803,8 @@
       "index highlights matching offers and requests",
       "index does not highlight entries without matching counterpart",
       "index displays offer photo thumbnails",
+      "offer list uses small previews and large enlargements",
+      "offer page and forms use medium photos",
       "index renders placeholder for offer without photo",
       "user can delete own offer",
       "user cannot delete offer of other user",
@@ -5094,7 +5889,8 @@
       "condition only bundle edit preserves different photos within the limit",
       "confirmation returns not found when a source disappears before eager loading",
       "photo cleanup checks exact references without loading the offer history",
-      "deleting a matched source displays a cancellation in the dashboard"
+      "deleting a matched source displays a cancellation in the dashboard",
+      "unreadable photo names the file and keeps existing photos"
     ],
     "seeders": []
   },
@@ -5944,7 +6740,11 @@
       "optional partial save preserves other fields and never awards baxx",
       "historical choice is displayed and can be saved without catalog",
       "changed unknown dropdown value is rejected and not saved",
-      "mutation validation and whitespace normalization"
+      "mutation validation and whitespace normalization",
+      "search ranks exact beginnings first",
+      "search ignores case, umlauts and surrounding spaces",
+      "search returns at most 20 hits and the full total",
+      "only searchable fields can be searched"
     ],
     "seeders": []
   },
@@ -6430,6 +7230,9 @@
       "profile information is updated without photo",
       "profile information is updated with photo and resets property",
       "profile photo replacement is committed with profile update",
+      "replacing the profile photo also replaces its small variants",
+      "unreadable profile photo is rejected at the photo field",
+      "removing a profile photo removes every variant",
       "failed profile update rolls back photo replacement",
       "member can store alias but not author aliases",
       "changing member map profile field invalidates member map cache",
@@ -6468,7 +7271,10 @@
     "methods": [
       "mount populates initial state and renders catalog options",
       "only profile state is serialized on mount validation and save",
-      "seriendaten can be updated"
+      "seriendaten can be updated",
+      "long lists are not part of the page",
+      "the search answers with the catalog of the field",
+      "the profile page stays below 500 KB"
     ],
     "seeders": []
   },
@@ -6506,6 +7312,28 @@
     "seeders": []
   },
   {
+    "file": "tests/Feature/UploadImageVariantsTest.php",
+    "runner": "php-feature",
+    "laravel": true,
+    "database": false,
+    "methods": [
+      "profile photos get a large, medium and small variant",
+      "logos and fanfiction photos get the sizes their pages show",
+      "small photos are never enlarged",
+      "rotated phone photos stand upright and lose their metadata",
+      "animated gifs use their first frame only",
+      "transparent logos stay transparent",
+      "unusable images are rejected without leftovers",
+      "a failed write is logged with its cause and leaves no variant behind",
+      "an image over the pixel limit is no server problem and stays out of the log",
+      "the largest allowed transparent png fits into the memory limit",
+      "a missing original is reported as unusable",
+      "pages get the variant or, while it is missing, the original",
+      "deleting an upload removes the original and every variant"
+    ],
+    "seeders": []
+  },
+  {
     "file": "tests/Feature/UserPointModelTest.php",
     "runner": "php-feature",
     "laravel": true,
@@ -6533,10 +7361,11 @@
     "database": true,
     "methods": [
       "public single destinations are direct and searchable",
-      "quick actions follow existing permissions",
-      "missing email confirmation does not change role based shortcuts",
-      "applicants and revoked gate get no shortcuts",
-      "other current team does not gain governance shortcuts",
+      "members can find all areas and the former menu names",
+      "unlocked navigation follows active purchases, honorary access and allowed sections",
+      "member map and legacy compendium purchases provide separate shortcuts",
+      "after a team switch the directory and search follow the same permissions as the target routes",
+      "applicants and users with revoked dashboard access cannot reach the directory",
       "public context has fixed return link only for eligible members",
       "breadcrumbs use authorized parents and plain group labels",
       "dashboard breadcrumb is empty and titles do not expose route code",
@@ -6561,7 +7390,11 @@
       "service rechecks duplicate registration without additional side effects",
       "member can register for multiple events",
       "different guests can register for the same event",
-      "management user with other active team sees event management cta on public event page"
+      "management user with other active team sees event management cta on public event page",
+      "current event leads to the calendar when nothing is published",
+      "ended highlights disappear from guest and member links without settling attendance",
+      "events run until their explicit end or the end of their start day",
+      "registration preview uses the server fee for guests and members and hides a closed form"
     ],
     "seeders": []
   },
@@ -6689,6 +7522,20 @@
     "seeders": []
   },
   {
+    "file": "tests/Feature/VerwaltungTest.php",
+    "runner": "php-feature",
+    "laravel": true,
+    "database": true,
+    "methods": [
+      "administration is hidden and inaccessible without responsibilities",
+      "the board landing page counts only open tasks and links to the existing workflows",
+      "completed decisions disappear from the list even when the previous page is revisited",
+      "changing the active group preserves membership review but removes the ledger",
+      "only active game leaders get the game management links"
+    ],
+    "seeders": []
+  },
+  {
     "file": "tests/Feature/WebsiteFeedbackTest.php",
     "runner": "php-feature",
     "laravel": true,
@@ -6702,7 +7549,9 @@
       "external feedback page url is rejected",
       "no recipient keeps the feature available and does not queue mail",
       "rate limit blocks queueing without consuming the session",
-      "already submitted session cannot invoke the action again"
+      "already submitted session cannot invoke the action again",
+      "a failed website feedback delivery restores the shared hourly slot for the same draft",
+      "partially queued website feedback completes the session and keeps its hourly slot"
     ],
     "seeders": []
   },
@@ -6799,6 +7648,35 @@
     "seeders": []
   },
   {
+    "file": "tests/Integration/BaxxPurchaseServiceTest.php",
+    "runner": "php-integration",
+    "laravel": true,
+    "database": true,
+    "methods": [
+      "a purchase keeps its own baxx and price when the package changes",
+      "a member has at most one pending purchase",
+      "inactive or unknown packages cannot be bought",
+      "a member cancels an open purchase but not a reported one",
+      "a payment is reported once",
+      "purchases of other members stay untouched",
+      "the payment link carries the exact amount",
+      "each status has a german label",
+      "confirming credits once and books income and fee",
+      "confirming without a fee books only the income",
+      "purchased baxx leave ranking, milestones and earned total untouched",
+      "only confirmed purchases of the member count as purchased baxx",
+      "purchased baxx can unlock a reward",
+      "a refund takes the baxx back once and books the money out",
+      "spent baxx block a refund without any booking",
+      "an unclear wallet blocks a refund with its own warning",
+      "closed purchases cannot change again",
+      "an unpaid purchase cannot be refunded",
+      "a purchase of a deleted account can be cancelled but not confirmed",
+      "a confirmed purchase of a deleted account can still be refunded"
+    ],
+    "seeders": []
+  },
+  {
     "file": "tests/Integration/BaxxWorkflowTest.php",
     "runner": "php-integration",
     "laravel": true,
@@ -6823,15 +7701,12 @@
     "file": "tests/Integration/BrowserStatsServiceTest.php",
     "runner": "php-integration",
     "laravel": true,
-    "database": true,
+    "database": false,
     "methods": [
       "detect browser classifies known agents",
       "detect device type classifies common agents",
       "detect browser version extracts supported versions",
-      "browser usage counts all recent sessions per member",
-      "browser usage does not double count identical devices",
-      "browser usage handles user agents with pipe characters",
-      "browser usage ignores sessions older than thirty days"
+      "privacy browsers take precedence over their underlying browser and can omit versions"
     ],
     "seeders": []
   },
@@ -7102,7 +7977,9 @@
     "laravel": true,
     "database": true,
     "methods": [
-      "it queues one separately addressed mail per recipient"
+      "it queues one separately addressed mail per recipient",
+      "it reports a queue failure and still accepts feedback for the next recipient",
+      "it rejects feedback only when no mail was queued"
     ],
     "seeders": []
   },
@@ -7137,7 +8014,8 @@
     "laravel": true,
     "database": true,
     "methods": [
-      "it limits successful submissions per user for one hour"
+      "it limits successful submissions per user for one hour",
+      "a failed delivery frees only its own slot"
     ],
     "seeders": []
   },
@@ -7240,7 +8118,9 @@
       "post filter result paths bricht innerhalb einer batch ab sobald genug treffer gefunden sind",
       "post filter result paths respektiert ein kleineres maximum als die initiale batchgroesse",
       "post filter budget liest konfigurierbare grenzen",
-      "post filter result paths zaehlt nur passende treffer fuer das required matches limit"
+      "post filter result paths zaehlt nur passende treffer fuer das required matches limit",
+      "gruppen ohne buchstaben und ziffern brauchen die suche in den originaltexten",
+      "post filter result paths haelt bei vielen treffern nur wenige texte im speicher"
     ],
     "seeders": []
   },
@@ -7294,12 +8174,48 @@
     "seeders": []
   },
   {
+    "file": "tests/Integration/MaddraxikonAccessClientTest.php",
+    "runner": "php-integration",
+    "laravel": true,
+    "database": false,
+    "methods": [
+      "a group is set with its expiry date and checked afterwards",
+      "several changes share one login",
+      "a group is removed and checked afterwards",
+      "a removal for a deleted wiki account counts as done",
+      "a reported success that did not change the wiki is an error",
+      "a group that is still there after the removal is an error",
+      "other groups are refused before any request",
+      "missing credentials stop before any request",
+      "errors never contain the password, tokens or cookies"
+    ],
+    "seeders": []
+  },
+  {
+    "file": "tests/Integration/MaddraxikonAccessTest.php",
+    "runner": "php-integration",
+    "laravel": true,
+    "database": true,
+    "methods": [
+      "the reward starts inactive with a price of ten baxx",
+      "paid months are added up without losing days",
+      "the free first month is granted only once",
+      "a running card gives no access without membership or linked account",
+      "an expired card gives no access",
+      "honorary members and the wiki team have free access",
+      "the migration refuses a rollback once months were bought"
+    ],
+    "seeders": []
+  },
+  {
     "file": "tests/Integration/MaddraxikonApiClientTest.php",
     "runner": "php-integration",
     "laravel": true,
     "database": true,
     "methods": [
       "recent changes rejects a malformed result list instead of treating it as no changes",
+      "map cities includes Suizza locations on later pages",
+      "map cities rejects malformed pages and invalid offsets",
       "recent changes follows continuation and uses a fixed window",
       "user contributions batch numeric ids and follow continuation",
       "api url must use https and match the configured origin",
@@ -7331,6 +8247,8 @@
       "parses series specific numbers",
       "2012 series uses navigation number instead of series year",
       "rejects article without number or title",
+      "article without any novel infobox field is recognised as not being a novel",
+      "damaged novel infobox stays a hard crawl error",
       "page title uses the configured maddraxikon origin"
     ],
     "seeders": []
@@ -7379,7 +8297,10 @@
       "external and insecure urls are rejected without request",
       "configured non default https port is accepted",
       "https user info is rejected without request or credential exposure",
-      "expired crawl deadline aborts before sending a request"
+      "expired crawl deadline aborts before sending a request",
+      "articles are requested as content only and keep their umlauts",
+      "forbidden content only output falls back to full pages for the whole run",
+      "other article errors do not fall back to the full page"
     ],
     "seeders": []
   },
@@ -7718,6 +8639,8 @@
       "get wallet state reports missing members team without throwing",
       "get available baxx throws when members team is missing",
       "get spent baxx excludes refunded",
+      "assert reward unlocked rejects guests",
+      "assert reward unlocked grants access only to the buyer until a refund",
       "has unlocked reward returns true for purchased",
       "has unlocked reward accepts legacy kompendium slug",
       "has unlocked reward returns false for not purchased",
@@ -7910,7 +8833,9 @@
       "photo urls ignore non whitelisted image content types",
       "photo urls ignore traversal segments in dav hrefs",
       "photo urls do not append trailing question mark for empty query parts",
-      "photo urls reject doctype responses and do not cache them"
+      "photo urls reject doctype responses and do not cache them",
+      "preview urls encode umlauts, spaces and ampersands",
+      "photos outside a public share have no preview"
     ],
     "seeders": []
   },
@@ -7921,12 +8846,16 @@
     "database": true,
     "methods": [
       "second upload failure cleans up the first file",
-      "missing and corrupted image files are not stored",
+      "a missing or corrupted image stops the upload and names the file",
       "upload photos stores files",
       "upload photos rejects invalid extensions",
       "upload photos accepts valid extensions",
       "delete photo removes file",
       "delete photos removes multiple files",
+      "uploaded offer photos get all variants",
+      "a detailed photo keeps its preview below 50 KB",
+      "deleting a photo removes its variants",
+      "variants stay while another offer of the bundle uses the photo",
       "constants have expected values"
     ],
     "seeders": []
@@ -8063,7 +8992,7 @@
     "laravel": true,
     "database": true,
     "methods": [
-      "theme bootstrap partial includes shared script"
+      "public and guest layouts render the final palette in the initial response"
     ],
     "seeders": []
   },
@@ -8150,7 +9079,12 @@
       "a successful later attempt of an older run supersedes a newer-ID failure",
       "missing or invalid attempt timing cannot approve a runtime",
       "API path references are accepted but malformed run IDs and metadata fail closed",
-      "HTTP errors and missing configuration cannot approve a runtime"
+      "a temporary GitHub outage retries the same lookup with a fresh timeout for each request",
+      "a failed workflow still blocks approval after a 503 with Retry-After",
+      "persistent GitHub errors exhaust the retry budget and cannot approve a runtime",
+      "Retry-After accepts an HTTP date and cannot shorten the local backoff",
+      "retry delays for metadata and workflow results share the original deadline",
+      "permanent HTTP errors and missing configuration cannot approve a runtime"
     ],
     "seeders": []
   },
@@ -8187,6 +9121,7 @@
     "methods": [
       "identical and improved coverage pass",
       "a lost covered line cannot be hidden by covering another line",
+      "JavaScript coverage compares executable sources across JSON transform changes",
       "coverage losses in one file cannot be hidden by gains elsewhere",
       "missing reports, missing files and incompatible profiles fail",
       "raw fractions detect losses hidden by percentage rounding",
@@ -8205,9 +9140,9 @@
       "invalid mutable images fail before any Docker operation or environment change",
       "foreign Compose files fail before containers or volumes can change",
       "untested database upgrades and downgrades are rejected before changing services",
-      "12.3 upgrade clones a cleanly stopped database and verifies 13.0.2 before starting the app",
+      "MariaDB ${sourceVersion} upgrades a clean copy and verifies 13.1.2 before starting the app",
       "unsupported database mounts and existing upgrade targets fail before downtime",
-      "later 13.0 deployments preserve the active database copy instead of reopening the 12.3 volume",
+      "later 13.1 deployments use the active database volume",
       "split storage and the existing /typesense-data mount survive both rollout and recovery",
       "incomplete split storage and missing Typesense mounts are rejected before downtime",
       "12.3 upgrade failure during ${operation} restores the untouched original database",
@@ -8217,19 +9152,26 @@
       "storage inside the code volume blocks replacement before environment changes",
       "valid preparation preserves project, old code volume, image tags and private backups",
       "successful workflow validates services with dependencies and releases maintenance only after health checks",
+      "queues are paused before the worker stops and released once before maintenance ends",
+      "missing image variants are created after maintenance and never fail the release",
       "each unscanned service image is rejected before changing the active configuration or stopping services",
       "malformed resolved configuration fails without revealing its private contents",
       "concurrent Compose JSON validation never reads incomplete fixture state",
       "the PHP fixture forwards complete error output before returning its failure status",
       "failure during ${operation} restores service availability and retains failure status",
       "expired tags, orphan code volumes and private dumps are removed; recent sets and shared volumes survive",
+      "a rollback limit expires surplus recent sets while no limit keeps the full week",
+      "expired sets release their pulled image digest unless a container or another tag needs it",
       "retention preserves a code volume used by a stopped container and an active rollback image tag",
       "retention keeps an expired backup used as an active Compose input",
       "retention rejects foreign volumes and keeps failed cleanup sets for retry",
       "retention ignores symlinks and directories not created by this deployment helper",
       "recognized legacy rollback backups are expired without deleting manual backups",
       "failed recovery keeps maintenance enabled, reports its backup and preserves the original exit code",
-      "termination during maintenance restores the original services and returns the signal exit status"
+      "termination during maintenance restores the original services and returns the signal exit status",
+      "test instance deployments use their own containers, public host and rollback tags",
+      "invalid deployment targets fail before any Docker operation",
+      "a stack without its nginx configuration fails before any Docker operation"
     ],
     "seeders": []
   },
@@ -8291,6 +9233,18 @@
     "seeders": []
   },
   {
+    "file": "tests/Node/production-image.test.mjs",
+    "runner": "node",
+    "laravel": false,
+    "database": false,
+    "methods": [
+      "production stores the multi-gigabyte map tiles in a single image layer",
+      "the asset stage leaves map images out but keeps the metadata Vite imports",
+      "the application image is scanned from the registry with the full blocking policy"
+    ],
+    "seeders": []
+  },
+  {
     "file": "tests/Node/public-sync.test.mjs",
     "runner": "node",
     "laravel": false,
@@ -8314,7 +9268,16 @@
       "failed, cancelled, skipped and timed out release checks cannot deploy",
       "latest attempt is authoritative and managed CodeQL failures block deployment",
       "deployment considers an older run rerun after a newer success while ${status}",
-      "deployment accepts a successful latest attempt independently of API order and run ID"
+      "deployment accepts a successful latest attempt independently of API order and run ID",
+      "release tags report push checks that never ran for the tagged revision",
+      "only revisions contained in main can be released to production",
+      "deployment workflow sends main to the test instance and published releases to production",
+      "production release rejects a revision outside main before reading checks",
+      "production release deploys a verified revision contained in main without a head check",
+      "CodeQL analyses are an explicit gate: failures always block, releases require an analysis",
+      "a production release with a failed CodeQL analysis is not deployed",
+      "test deployments do not wait for a missing CodeQL analysis",
+      "mutable image tags move only to a digest that passed the gates and was deployed"
     ],
     "seeders": []
   },
@@ -8535,6 +9498,17 @@
     "seeders": []
   },
   {
+    "file": "tests/Unit/GermanPostalCodeStateTest.php",
+    "runner": "php-unit",
+    "laravel": false,
+    "database": false,
+    "methods": [
+      "postal codes resolve to their federal state",
+      "invalid postal codes resolve to null"
+    ],
+    "seeders": []
+  },
+  {
     "file": "tests/Unit/KompendiumRomanArchiveTemporaryFileFactoryTest.php",
     "runner": "php-unit",
     "laravel": false,
@@ -8686,6 +9660,21 @@
     "seeders": []
   },
   {
+    "file": "tests/Unit/MaddraxikonWikiFilesTest.php",
+    "runner": "php-unit",
+    "laravel": false,
+    "database": false,
+    "methods": [
+      "the files are valid and switched off in the repository",
+      "the wiki stays open for everyone unless the lock applies",
+      "the lock closes reading and editing but keeps the public list",
+      "links of the main page become public titles",
+      "menu entries become public titles without tools",
+      "a suspiciously short list never replaces the current one"
+    ],
+    "seeders": []
+  },
+  {
     "file": "tests/Unit/MemberLayoutMigrationTest.php",
     "runner": "php-unit",
     "laravel": false,
@@ -8695,6 +9684,16 @@
       "protected full page livewire components use member layout",
       "public and auth pages keep the public layout",
       "obsolete admin layout was removed"
+    ],
+    "seeders": []
+  },
+  {
+    "file": "tests/Unit/NginxStorageCacheTest.php",
+    "runner": "php-unit",
+    "laravel": false,
+    "database": false,
+    "methods": [
+      "uploaded webp variants are cached as long as other images"
     ],
     "seeders": []
   },
@@ -8995,6 +9994,19 @@
     "seeders": []
   },
   {
+    "file": "tests/Unit/TestInstanceComposeSecurityTest.php",
+    "runner": "php-unit",
+    "laravel": false,
+    "database": false,
+    "methods": [
+      "the test instance router requires basic auth and sends noindex",
+      "only the exact health check path bypasses basic auth",
+      "the test instance stays isolated from production names",
+      "the stack layout provides every relative bind mount from the repository"
+    ],
+    "seeders": []
+  },
+  {
     "file": "tests/Unit/TiaNativeStreamSyncTest.php",
     "runner": "php-unit",
     "laravel": false,
@@ -9010,7 +10022,8 @@
     "laravel": false,
     "database": false,
     "methods": [
-      "tia baseline workflow records a fresh graph with the canonical composer script"
+      "tia baseline workflow records a fresh graph with the canonical composer script",
+      "tia baseline workflow runs nightly and on demand, never on push"
     ],
     "seeders": []
   },
@@ -9132,18 +10145,7 @@
     "laravel": false,
     "database": false,
     "methods": [
-      "restores explicit light theme and ignores unrelated storage changes",
-      "falls back to system preference on malformed storage and events without matches",
       "bridges object and array Livewire toast payloads to maryUI",
-      "applies dark class based on preference",
-      "adds dark class when preference changes to dark",
-      "syncs theme toggle pressed state on initial load",
-      "syncs theme toggle pressed state when system preference changes",
-      "keeps maryUI internal state aligned with system preference changes",
-      "syncs theme toggle pressed state after storage theme updates",
-      "syncs newly rendered theme toggles after livewire navigation",
-      "syncs the visible trigger when maryUI announces a theme change",
-      "does not register a second click writer beside maryUI",
       "does not load Leaflet on ordinary pages",
       "registers all Alpine plugins required by the layout",
       "does not re-register Alpine plugins when Livewire Alpine already exists"
@@ -9486,12 +10488,41 @@
     "seeders": []
   },
   {
+    "file": "tests/Vitest/maddraxiversum-bryssels.test.js",
+    "runner": "vitest",
+    "laravel": false,
+    "database": false,
+    "methods": [
+      "moves the only Bryssels marker to the MX 15 anchor while retaining the old town only inside the atlas",
+      "keeps 31 local places, all their sites and six schematic destinations in one ordered directory",
+      "keeps the complete camera over Beljeq for every zoom and limits the airport to Z15",
+      "keeps the selected detail across a comparison and never carries the past into a new view"
+    ],
+    "seeders": []
+  },
+  {
+    "file": "tests/Vitest/maddraxiversum-coellen.test.js",
+    "runner": "vitest",
+    "laravel": false,
+    "database": false,
+    "methods": [
+      "retains the original numbering while excluding Hauptwelt sites and the historical hedge",
+      "matches the 50 km world contour and its bend at Siegburg",
+      "distinguishes all five areas and never borrows a world-only URL in personal mode",
+      "keeps the descent from the castle to the crater floor within site 18 on the right bank",
+      "keeps the Doyzland drag buffer covered at %i × %i"
+    ],
+    "seeders": []
+  },
+  {
     "file": "tests/Vitest/maddraxiversum-countries.test.js",
     "runner": "vitest",
     "laravel": false,
     "database": false,
     "methods": [
       "keeps one focusable offer across the date line and falls back to the visible peninsula",
+      "keeps the Kratersee viewport after confirming the individual purchase",
+      "keeps the current position when buying Magadan at the actual price",
       "buys the same country from the peninsula and keeps the Alaska viewport",
       "shows a disabled offer in the western copy without enabling a purchase",
       "opens the current Maryland offer from the free island only when the offer is available",
@@ -9520,22 +10551,406 @@
     "seeders": []
   },
   {
+    "file": "tests/Vitest/maddraxiversum-feedback.test.js",
+    "runner": "vitest",
+    "laravel": false,
+    "database": false,
+    "methods": [
+      "sends the last selected point and zoom once, keeps the draft when moving the pin and clears it on success",
+      "keeps the feedback pin in the clicked world at %s° and submits %s°",
+      "uses the map center with Enter and restores the previous pin when a move is cancelled",
+      "preserves the draft when Escape closes a sibling control and records fog at selection time",
+      "keeps the pin and text for a retry after HTTP %i",
+      "ignores a late response and detaches the map controls after navigation",
+      "opens a feedback link at the submitted coordinates and zoom without entering edit mode",
+      "ignores an invalid feedback link (%s)",
+      "keeps a review read-only and opens sources after Leaflet replaces the attribution"
+    ],
+    "seeders": []
+  },
+  {
+    "file": "tests/Vitest/maddraxiversum-inseln.test.js",
+    "runner": "vitest",
+    "laravel": false,
+    "database": false,
+    "methods": [
+      "registers the thirteen islands and the separate former Eluu rock without a second purchase",
+      "indexes 57 entries and 19 subentries with valid targets on the map or the appropriate plate",
+      "hides both secret paths and their exits by default, keeping the north bay accessible",
+      "keeps a %i × %i camera in its active island even if the zoom centre falls at sea"
+    ],
+    "seeders": []
+  },
+  {
+    "file": "tests/Vitest/maddraxiversum-journeys.test.js",
+    "runner": "vitest",
+    "laravel": false,
+    "database": false,
+    "methods": [
+      "keeps locked and upcoming cycles out of both checkbox groups and the select-all action",
+      "activates the newly purchased route without losing the previous selection",
+      "keeps shared paths in both individual views and excludes side stories from them",
+      "renders individual novel markers, the transport key and clickable stages at detail zoom",
+      "keeps the map visible on mobile and responds to a changing drawer width",
+      "restores the folded controls without hiding the route or changing the selected filters",
+      "keeps filters in sync and hides the entire layer even after moving the map",
+      "shows only the selected cycles and keeps novels without a map point in the list",
+      "uses the short crossing for MX 73 in the world view and when locating the stage",
+      "keeps MX 73, its marker and MX 75 connected after panning the 1440px map to 20°E",
+      "keeps the return to Britana beside Eurasia in the %ipx world overview",
+      "keeps the separate walks at Fort Yukon and the shared crossing in the selected Expedition",
+      "keeps the distinct flights to the bear lake in the combined and individual views",
+      "moves estimates clear of crossing paths without checking distant river segments",
+      "shows a single estimate per novel without dropping the separate click targets",
+      "keeps MX 84 visibly estimated even with the transport legend disabled",
+      "keeps the estimated Taiga route above its mobile report without zooming in",
+      "centres the selected marker between the measured card and filters, including the novel offset",
+      "positions the marker in the gap above the mobile detail card after the filters collapse",
+      "opens an unambiguous stage immediately without a chooser",
+      "offers both directions of the short MX 2 path even under another hit target",
+      "keeps every complete filtered stage accessible even without transport icons or visible markers",
+      "distinguishes walking and riding on the same stage and simplifies the lowest zoom levels",
+      "limits %s details to the visible area at zoom 12 and preserves the stage",
+      "discards late world responses and clears hidden list and detail content on every fog switch",
+      "does not request routes when disabled and aborts a pending request on disposal",
+      "keeps a feedback location when saved routes arrive late (fog %s)",
+      "keeps the mobile filters open when the initial response arrives late",
+      "announces mobile load failures with collapsed filters and allows retrying directly",
+      "makes room for the search and keeps the novel selection closed"
+    ],
+    "seeders": []
+  },
+  {
+    "file": "tests/Vitest/maddraxiversum-kratersee.test.js",
+    "runner": "vitest",
+    "laravel": false,
+    "database": false,
+    "methods": [
+      "makes the regional background available at every matching map marker",
+      "keeps the free shore text and its sources on the card without exposing locked shores"
+    ],
+    "seeders": []
+  },
+  {
+    "file": "tests/Vitest/maddraxiversum-labels.test.js",
+    "runner": "vitest",
+    "laravel": false,
+    "database": false,
+    "methods": [
+      "opens an island detail in the displayed world copy using a real button",
+      "loads the polar projection only on request and closes it when the map is unmounted",
+      "shows the scene and depth profile only while the shared labels are on",
+      "reserves the feedback button footprint only while it is visible",
+      "keeps only whole, non-overlapping labels and recomputes them after pan and zoom",
+      "uses another section of a long river after panning without repeating its name",
+      "starts on, remembers the choice and does not request names while switched off",
+      "toggles both mountain layers with the other names and keeps the volcanic ring on its summit",
+      "keeps the summit and its offset caption together at the edge and around city markers",
+      "uses the compact range on narrow maps and protects both journey names and route lines",
+      "moves the Hudson name to a clear anchor while the Meeraka route crosses its first position",
+      "keeps only one Kleines Meer even when the lake and the novel caption have room for both",
+      "keeps range and summit collisions aligned with the route before moveend",
+      "leaves room beside tilted ranges but rejects a crossing name",
+      "does not show a late world response through the fog and removes the layer on navigation",
+      "works without local storage and renders text without interpreting markup",
+      "waits for a single request on rapid changes and ignores completion after disposal",
+      "retries a failed catalogue after toggling without falling back to world data",
+      "uses one copy of each world label across the dateline and remeasures after loading fonts",
+      "shares one catalogue request between the map and the search",
+      "loads names for the search while labels stay switched off and retries after an error"
+    ],
+    "seeders": []
+  },
+  {
+    "file": "tests/Vitest/maddraxiversum-landan.test.js",
+    "runner": "vitest",
+    "laravel": false,
+    "database": false,
+    "methods": [
+      "preserves both world markers, aliases and the MX 17 journey separate from the temple",
+      "indexes 45 groups with 59 distinct destinations, keeping the regional diagram outside Leaflet",
+      "fits island and towers into %i × %i with room for controls",
+      "starts the bunker at either entrance, preserves signed URLs and distinguishes both villages"
+    ],
+    "seeders": []
+  },
+  {
+    "file": "tests/Vitest/maddraxiversum-millan.test.js",
+    "runner": "vitest",
+    "laravel": false,
+    "database": false,
+    "methods": [
+      "keeps every corner of a %i × %i viewport inside the covered terrain",
+      "keeps 24 numbered places, 12 linked details, shared villages and all line vertices in bounds",
+      "validates detail links, feedback and purchase return on both sides of the local zoom boundary",
+      "holds the previous world view until decoding finishes and never re-enters after navigation",
+      "supports independent layers, directory, detail and full cleanup on a real Leaflet map",
+      "opens the island overview, follows every directory entry and drops hidden Sund targets on a layer change",
+      "explores Parii with 34 directory entries, two sections and four distinct breaches",
+      "enters Landán from each marker and keeps all 59 destinations reachable on the same Leaflet map",
+      "offers a retry instead of switching on a missing overview and preserves the previous fog layer on failure",
+      "keeps the active terrain on error and restores the chosen world tiles after leaving Millan (fog %s)",
+      "keeps the decoded overview while using Z15 tiles if the panorama is missing",
+      "checks the pointer for quick zooms and constrains two-finger gestures without enabling detail elsewhere"
+    ],
+    "seeders": []
+  },
+  {
+    "file": "tests/Vitest/maddraxiversum-parii.test.js",
+    "runner": "vitest",
+    "laravel": false,
+    "database": false,
+    "methods": [
+      "keeps MX 14 and the Fraace marker separate from the centre of the wall",
+      "indexes 34 entries and keeps decorative landmarks and the main world off the map",
+      "uses two independent sections and one reconstructed sewer ending at the foot of the tower",
+      "fits both banks and clips eight bearings on a %i × %i display"
+    ],
+    "seeders": []
+  },
+  {
+    "file": "tests/Vitest/maddraxiversum-places.test.js",
+    "runner": "vitest",
+    "laravel": false,
+    "database": false,
+    "methods": [
+      "offers the two Landán actions independently and respects ruin and bunker filters",
+      "keeps the research station separate from Gilam’esh’gad and filters the two independently",
+      "keeps the submerged city and Sisco South on their separate marker layers",
+      "opens the Z12 diagram for %s and keeps it with the selected layer",
+      "keeps Torkur in the visible copy of the Bering Sea and scales the model profile with zoom",
+      "only labels the pier with the village card open and the shared names enabled",
+      "updates the open %s card when an admin changes the fog layer",
+      "keeps the dome distinct from the ruins and switches both names and both markers together",
+      "reveals the seven Nuu’ork markers in stages and keeps Gran’tral on the Grancentation card",
+      "covers every place with native terrain at each detail zoom before falling back to parent tiles",
+      "introduces all places assigned to zoom %i at their threshold",
+      "replaces old wiki hits and remembers the selected place filters",
+      "uses the single label toggle for names, keeps markers operable and keeps Rooma on the 2557 map",
+      "returns focus from the Rooma sheet to the map when wheel zoom removes the marker",
+      "keeps only the refuge near Triest and draws it once for either or both independent layers",
+      "switches fog and world copies and keeps names in sync with filters and the visible map",
+      "opens the separate shelter near %s on its own zoom level when enabled",
+      "shows a single two-line label for the shelter outside Kalskroona",
+      "keeps the name of the Gustaavs-Bunker on screen after following the link from Upsalaa on mobile",
+      "keeps the two settlements on the southern island distinct when toggling labels",
+      "keeps Suizza shelters separate from cities and Techno communities and restores focus on zooming out",
+      "keeps the underground bunker clickable at the same coordinates as Tysburk",
+      "keeps Moong and Milans Bunker independently selectable and shares the label switch",
+      "distinguishes the ruins of Le Havre from the abandoned bunker",
+      "shows St. Genis Laval once when either bunker or community is enabled",
+      "keeps the MX 15 book marker but only one Bryssels caption from Z7",
+      "keeps Beelinn in the novel but only shows Berlin on the 2557 map",
+      "keeps the harbour and the two entrances to Subplymouth independently selectable",
+      "shows the village on Guunsay as a settlement and keeps the rock off Sainpeert clear",
+      "filters Hydritenorte independently of surface cities and keeps the master switch available",
+      "scrolls the opened Hydritenorte group into the mobile panel without scrolling the page",
+      "labels %s once across the four cycles",
+      "keeps the reservoir, diner and town individually selectable under the shared switches",
+      "shows $name on the map through Z12 with its own sources",
+      "keeps the supplementary local history in the former Virginia map excerpts",
+      "keeps Konrburg at its actual point and connects its distant fog label to the marker",
+      "centres the estimated bridge area on the Weixel crossing even when its marker is displaced",
+      "keeps the two Perm bunkers selectable below the surface and scales the estimated area with zoom",
+      "keeps the Ural sources on the world map while zooming into Manaraga",
+      "does not replace a new place with a late answer from the previous region",
+      "retries failed reading material without taking the map away",
+      "keeps the fortress and its floors separate from geographic navigation",
+      "leaves only drawings and their valid links inside the Nydda plan",
+      "loads a plan with its place card and opens it without another request",
+      "tells the member while the plan is loading",
+      "does not open a plan after %s",
+      "uses the current fog when the plan arrives",
+      "offers a retry after a failed plan",
+      "clears the message with the card",
+      "reports a login page instead of a plan as a failure",
+      "offers no plan for regions the server did not list",
+      "opens the historical plan at %s and describes each landmark",
+      "returns from the western pass to a local map when the fog is restored",
+      "opens the historical plan from %s and offers nine keyboard-accessible landmarks",
+      "keeps the preview of the fortress outside the fogged Tschukotka atlas",
+      "opens Berbow once, follows its harbour to the tavern cellar and keeps labels off",
+      "opens the eight historical landmarks of %s without changing the map layer",
+      "opens the historical Yukon sections from one Citysphere marker and preserves the label setting",
+      "links the Vancouver street plan to the three historical interiors without losing the label setting",
+      "shows the fortress only in the island flashback and returns to the cave",
+      "follows Washington landmarks through the guarded tunnel and keeps the slide separate",
+      "keeps Deer Meadow and the northern stop in the 1992 chapter with separate directions",
+      "links the numbered harbour and Mol tunnel landmarks, including keyboard focus and the shared labels toggle",
+      "links the Strip before the explosion to the crater and keeps the water tunnel schematic",
+      "opens and closes the San José inset without leaving its paid atlas",
+      "connects the Graancan map to the refuge and restores its scale on the way back",
+      "keeps the Lake Mead comparison tied to the fog and the interior at 2517",
+      "keeps the Oklahoma City station tied to its real position and separates the 2528 workshop",
+      "opens the cave chapters at the spring lake, switching fog without losing the current chapter",
+      "navigates from the single Eden entrance to the chambers and back to the surface",
+      "shows the local details in Los Ranchos with the common map labels",
+      "links the Arkansas rail crossing, the train and the elevation profile without drawing the paid ride",
+      "opens the Texx city sites, cutaways and historical plans without mixing their time periods",
+      "opens one Alentaa marker with three city sites and keeps the labels linked to the map",
+      "switches Georgia drawings and scale bars with the time and detail level of the plan",
+      "keeps the handover and recruitment at one Chaalston marker and switches to the same bay at +8 m",
+      "opens Coolamba with directions and returns focus to the city when the story closes",
+      "navigates the projected Waashton sites and mirrors the map controls in both directions",
+      "opens the local section for $name without admin controls",
+      "explores the Roanoke cliff and both XL-339 plans and resets the numbered details",
+      "keeps the 2517 bridges in the historical plan and opens both floors of Graceland without requesting tiles for them",
+      "keeps the island in the Armystan profile protected and the three-mile perimeter in 2554",
+      "disposes of the open city plan on navigation",
+      "keeps the island marker public and switches between the purchase prompt and the admin sheet",
+      "opens the Tor’is profile, all four reports and the protected landscape in the same dialog",
+      "separates the 2517 Canaral plans and the five older cities from the 2557 map",
+      "opens all seven Maryland plans and their numbered, labelled sites with the shared switches",
+      "returns focus to the map when an admin restores fog over a locked district from the plan",
+      "projects three plan buttons into the 256 × 172 crop and reloads the active tile layer on reopen",
+      "brings an offscreen place back into view when selected from the plan",
+      "leaves Escape to the open dialog before a second Escape closes the place sheet",
+      "closes the open plan with its place sheet on %s",
+      "hands %s from the journey to the city at its own zoom level",
+      "labels Canaral once across cycles 2 and 3 while keeping all three novel markers",
+      "keeps book and city buttons distinct and does not restore disabled city names via journey captions",
+      "keeps a compact panel usable without browser storage",
+      "lists only places the current layer may show",
+      "moves to a found place, zooms only as far as needed and opens its card",
+      "switches a hidden category back on and remembers it",
+      "takes the short way across the date line",
+      "moves to a locked preview without opening the purchase dialog"
+    ],
+    "seeders": []
+  },
+  {
+    "file": "tests/Vitest/maddraxiversum-region-plans.test.js",
+    "runner": "vitest",
+    "laravel": false,
+    "database": false,
+    "methods": [
+      "loads a plan once and reuses it",
+      "knows which plans the server offers",
+      "asks again after a failed request",
+      "removes loaded dialogs when the page is left",
+      "ignores an answer that arrives after the page was left"
+    ],
+    "seeders": []
+  },
+  {
+    "file": "tests/Vitest/maddraxiversum-search-index.test.js",
+    "runner": "vitest",
+    "laravel": false,
+    "database": false,
+    "methods": [
+      "finds places for %s",
+      "accepts places whose optional names are missing or null",
+      "ranks exact names, beginnings, words and fragments in that order",
+      "prefers a map name over an equal present-day name and keeps both Portsmouths apart",
+      "waits for two characters and caps the list at eight",
+      "groups map names, skips details of open place cards and names their kind",
+      "targets a level where %s is written"
+    ],
+    "seeders": []
+  },
+  {
+    "file": "tests/Vitest/maddraxiversum-search-names.test.js",
+    "runner": "vitest",
+    "laravel": false,
+    "database": false,
+    "methods": [
+      "keeps present-day place names apart from the aliases that reveal wiki cities",
+      "lists present-day names only for free-standing map names",
+      "tells the Nebelinseln in the Midmeer from those in the Nordmeer"
+    ],
+    "seeders": []
+  },
+  {
+    "file": "tests/Vitest/maddraxiversum-search.test.js",
+    "runner": "vitest",
+    "laravel": false,
+    "database": false,
+    "methods": [
+      "opens from the button below the zoom controls and returns the focus on Escape",
+      "walks through the results with the arrow keys and opens the first one without a selection",
+      "marks a landscape with a ring until the zoom changes",
+      "keeps places searchable while map names are loading or missing",
+      "repeats the query after a fog change and ignores the outdated catalogue",
+      "drops the results of the previous view at once, before the new map names arrive",
+      "takes the short way across the date line to a landscape",
+      "removes the ring when %s",
+      "makes room when a position is picked for the feedback",
+      "closes when %s fires",
+      "announces a category it switched back on",
+      "loads nothing before the first opening and tries failed map names again",
+      "explains short queries and long result lists",
+      "keeps the chosen option while late map names extend the list",
+      "renders names as text and works without the label switch",
+      "submits like Enter for keyboards that send no key event",
+      "tells the other map layers when its size changes and cleans up",
+      "stays away without an unlocked search",
+      "offers the locked search on the same button and asks for the purchase dialog",
+      "names a stopped sale on the button, also when the sale stops after loading",
+      "opens right away after the purchase"
+    ],
+    "seeders": []
+  },
+  {
+    "file": "tests/Vitest/maddraxiversum-tiles.test.js",
+    "runner": "vitest",
+    "laravel": false,
+    "database": false,
+    "methods": [
+      "requests the fogged base and detail tiles at %s"
+    ],
+    "seeders": []
+  },
+  {
+    "file": "tests/Vitest/maddraxiversum-zueri.test.js",
+    "runner": "vitest",
+    "laravel": false,
+    "database": false,
+    "methods": [
+      "keeps 26 numbered places separate from paths and internal vault stations",
+      "matches the MX 8 landing and the bunker across the world and detail maps",
+      "keeps the Suizza overview behind all camera positions at %i × %i",
+      "allows admin world access only on the active layer and clears every image on returning to fog",
+      "keeps the viewport through the cutaway, links historical paths and reuses the map for Millan"
+    ],
+    "seeders": []
+  },
+  {
     "file": "tests/Vitest/maddraxiversum.test.js",
     "runner": "vitest",
     "laravel": false,
     "database": false,
     "methods": [
+      "re-measures the visible map on drawer changes and stops observing on cleanup",
       "rejects an incomplete dialog before allocating map resources",
       "silently ignores a status response after disposal and cleans up only once",
+      "cancels both pending map requests when navigation is aborted",
       "calculates bearings including dateline crossings and identical coordinates",
-      "loads scoped tiles and cities and opens mission popups through one delegated listener",
+      "waits for city data when the zoom changes while the map is loading",
+      "loads only the fog layer and visible cities and keeps small scales clear",
+      "loads regional maps above the world map and skips gaps in the detail coverage",
+      "does not request wiki markers without the admin control, even on zoom or with old preferences",
+      "uses the server-provided review URL when an admin enables the wiki layer",
+      "loads wiki markers only on demand and respects the switch while loading and zooming",
+      "replaces curated places before clustering and keeps the remaining wiki markers",
+      "starts admins with fog and switches tiles, labels, cities and missions together",
+      "sets the authorized world layer and bounds before navigating to the feedback position",
+      "can center an out-of-region review pin with only fogged tiles available",
       "starts once, flies both legs, completes, and removes transient styles",
-      "resumes a %s mission and sends completion",
+      "resumes a %s mission after %i seconds and sends completion",
       "aborts requests, animation, timers and listeners before a map is removed",
       "cancels the mission waiting period and ignores a late cities response",
       "reports start failures and re-enables the button",
       "reports unexpected completion statuses and request failures",
-      "handles failed cities and status requests without unhandled rejections"
+      "handles failed cities and status requests without unhandled rejections",
+      "mounts places and search after the catalog arrived",
+      "ignores old region shortcuts after a purchase and keeps the previous map position",
+      "respects fog changes while places load",
+      "lets wiki cities wait for places",
+      "lets failed places be retried",
+      "reports a login page instead of places as a failure",
+      "offers the search purchase without waiting for places",
+      "mounts the search offer only once",
+      "ignores places that arrive after the page was left"
     ],
     "seeders": []
   },
@@ -9557,6 +10972,7 @@
     "laravel": false,
     "database": false,
     "methods": [
+      "announces the search and how many matches have been loaded",
       "describes sorting, filters and totals in German",
       "falls back to Nickname/Name and ignores invalid totals",
       "updates aria-sort attributes and summary text",
@@ -9700,7 +11116,9 @@
       "ueberspringt den Vite-Build wenn Hotfile explizit aktiviert ist",
       "laedt die Config und setzt einen konsistenten Run-Token",
       "reicht PLAYWRIGHT_USE_VITE_HOT explizit an den Webserver weiter",
-      "isoliert CI-Browser, Worker, Server und Diagnoseeinstellungen von lokalen Defaults"
+      "isoliert CI-Browser, Worker, Server und Diagnoseeinstellungen von lokalen Defaults",
+      "teilt die Kartentests als eigene, testweise verteilte Gruppe ab",
+      "lehnt eine unbekannte Testgruppe ab, statt stillschweigend alles auszufuehren"
     ],
     "seeders": []
   },
@@ -9907,6 +11325,32 @@
     "seeders": []
   },
   {
+    "file": "tests/Vitest/search-select.test.js",
+    "runner": "vitest",
+    "laravel": false,
+    "database": false,
+    "methods": [
+      "waits 250 ms after the last keystroke before it searches",
+      "keyboard selects a hit",
+      "selects a clicked hit without leaving the field",
+      "choosing a hit dispatches a bubbling change event",
+      "text without a chosen hit falls back to the saved value",
+      "text equal to a hit selects it",
+      "finishes the search for a name typed right before leaving",
+      "enter settles typed text instead of submitting the form",
+      "waits for the running search and saves the new value once",
+      "settles the text even if the field was never left",
+      "still saves the other fields if the search fails",
+      "does not hold back the form without an open search",
+      "clearing the field clears the value",
+      "escape closes the list and keeps the value",
+      "late answers of an older term are dropped",
+      "does not open the list after the field was left or cleared",
+      "status text"
+    ],
+    "seeders": []
+  },
+  {
     "file": "tests/Vitest/statistik-module.test.js",
     "runner": "vitest",
     "laravel": false,
@@ -9959,11 +11403,7 @@
     "laravel": false,
     "database": false,
     "methods": [
-      "applies and prepares the dark system theme without marking it explicit",
-      "treats an existing maryUI value as an explicit preference",
-      "migrates the former theme key and preserves the explicit choice",
-      "continues following system changes for an automatically persisted value",
-      "refreshes an automatically persisted $storedTheme theme from the current system preference"
+      "legacy preference events cannot replace the server-rendered palette"
     ],
     "seeders": []
   },
@@ -10032,7 +11472,7 @@
       "opens all ancestor details and focuses an anchor target",
       "ignores absent or malformed targets: %s",
       "reveals an anchor when the location hash changes",
-      "reveals a deep link after Livewire navigation renders its target",
+      "switches archive years for a deep link after Livewire navigation",
       "allows clean navigation without asking",
       "keeps changed inputs when navigation is cancelled",
       "allows confirmed navigation",

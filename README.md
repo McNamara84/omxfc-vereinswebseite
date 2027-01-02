@@ -27,6 +27,7 @@ Offizielle Laravel-13-Anwendung für die Vereinswebseite des **Offizieller MADDR
   - [Maddrax-Charakter-Editor und Regelquellen](#maddrax-charakter-editor-und-regelquellen)
   - [Baxx-Pakete verwalten](#baxx-pakete-verwalten)
   - [Maddraxikon-Baxx-Regeln verwalten](#maddraxikon-baxx-regeln-verwalten)
+  - [Maddraxikon-Monatskarte](#maddraxikon-monatskarte)
   - [Maddraxikon-Bewertungen in Rezensionen](#maddraxikon-bewertungen-in-rezensionen)
   - [Cover-Bewertungen](#cover-bewertungen)
   - [Maddrax-Bildersuche](#maddrax-bildersuche)
@@ -815,6 +816,52 @@ muss die verwendete Policy, den Netto-Zuwachs, die erreichte Stufe und die
 resultierenden Baxx als Snapshot enthalten. Eine Vergabe lässt sich bei Bedarf
 durch eine neue, global deaktivierte Policy mit zukünftigem Zeitpunkt stoppen,
 ohne historische Regeln oder Buchungen zu löschen.
+
+## Maddraxikon-Monatskarte
+
+Das Maddraxikon bleibt ein eigenständiges MediaWiki. Die Vereinswebsite vergibt dort
+nur zwei befristete Gruppen: `monatskarte` für verknüpfte Mitglieder und `wiki-autor`
+für aktive Autorinnen und Autoren. Wer eine davon hat, liest das gesamte Wiki. Die
+Sperre selbst und die Liste der öffentlichen Seiten liegen unter `deploy/maddraxikon/`.
+
+| Zugang | Voraussetzung | Ende |
+|---|---|---|
+| Startmonat | erste Verknüpfung, einmalig und kostenlos | nach einem Monat |
+| Monatskarte | 10 Baxx unter `/belohnungen`, beliebig oft verlängerbar | je Kauf ein Monat |
+| Freier Zugang | Ehrenmitglied oder AG Maddraxikon | rollierend 60 Tage |
+| Aktive Autoren | 10 Bearbeitungen in 90 Tagen, auch ohne Vereinskonto | wenn die zehntletzte Bearbeitung 90 Tage alt ist |
+
+Die Laufzeit wird immer aus Startmonat und nicht erstatteten Käufen berechnet. Eine
+Erstattung wirkt deshalb beim nächsten Abgleich von selbst. Jede Gruppe trägt im Wiki
+ein Ablaufdatum, sodass Zugänge auch dann enden, wenn die Website nicht erreichbar ist.
+
+```dotenv
+MADDRAXIKON_ACCESS_ENABLED=false
+MADDRAXIKON_ACCESS_USER=
+MADDRAXIKON_ACCESS_PASSWORD=
+```
+
+Der Schalter gehört **nur in die Produktivumgebung**. Eine zweite Installation mit
+denselben Zugangsdaten würde die Gruppen nach ihrer eigenen Datenbank überschreiben.
+Das Dienstkonto meldet sich mit seinem normalen Passwort an, weil MediaWiki
+Gruppenänderungen über Bot-Passwörter und OAuth nicht zulässt. Im Wiki darf es nur
+diese beiden Gruppen setzen und entfernen.
+
+Der Abgleich läuft alle fünf Minuten sowie direkt nach Kauf, Erstattung, Verknüpfen
+und Trennen. Aktive Autorinnen und Autoren werden täglich um 04:45 Uhr ermittelt.
+`maddraxikon:status` meldet den letzten erfolgreichen Abgleich und offene Fehler.
+
+Einführung in dieser Reihenfolge:
+
+1. Migrationen ausführen, Zugangsdaten eintragen und den Schalter einschalten.
+2. `php artisan maddraxikon:prepare-access --dry-run` zeigt, wie viele bereits
+   verknüpfte Mitglieder den Startmonat bekämen. Ohne die Option wird er vergeben.
+3. `php artisan maddraxikon:status --skip-api` auf offene Zugangsfehler prüfen.
+4. Die Belohnung „Maddraxikon-Monatskarte“ in der Verwaltung aktivieren.
+5. Erst danach das Wiki sperren, siehe `deploy/maddraxikon/`.
+
+Zum Zurücknehmen zuerst die Sperre im Wiki ausschalten, dann den Schalter auf der
+Website. Käufe und Laufzeiten bleiben erhalten, die Gruppen im Wiki laufen aus.
 
 ## Maddraxikon-Bewertungen in Rezensionen
 
