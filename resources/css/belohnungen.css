@@ -172,6 +172,9 @@
 .rewards-actions { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
 .rewards-card .rewards-actions { padding: 0 18px 15px; }
 .rewards-cost { display: grid; justify-items: start; gap: 3px; }
+/* Laufende Monatskarte: Enddatum und Preis oben, darunter die beiden Knöpfe. */
+.rewards-actions.is-stacked { flex-wrap: wrap; }
+.rewards-actions.is-stacked > .rewards-state { flex: 1 0 calc(100% - 130px); }
 .rewards-state { font-size: 14px; font-weight: 600; line-height: 1.25; }
 .rewards .is-open { color: var(--color-success); }
 .rewards .is-warning { color: var(--color-warning); }
@@ -193,6 +196,7 @@
 .rewards-button:not(.is-secondary):hover { background-color: #ff955d; }
 .rewards-button.is-secondary:hover { color: var(--color-primary); border-color: currentColor; }
 .rewards-actions > .rewards-button, .rewards-base > .rewards-button { flex: 0 0 146px; padding-inline: 8px; }
+.rewards-actions.is-stacked > .rewards-button { flex: 1 1 120px; }
 .rewards-footer { margin-top: 25px; }
 .rewards-box { padding: 24px; }
 .rewards-empty { grid-column: 1/-1; padding-block: 48px; text-align: center; }

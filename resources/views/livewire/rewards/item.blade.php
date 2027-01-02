@@ -19,7 +19,7 @@
         <h3>{{ $offer['label'] }}</h3>
         <p>{{ $offer['summary'] }}</p>
     </div>
-    <div class="rewards-actions">
+    <div @class(['rewards-actions', 'is-stacked' => ($offer['card'] ?? null) && $offer['purchased'] && ! $offer['card']['free']])>
         @if (isset($offer['group']))
             @php($isMap = $offer['group'] === 'maddraxiversum')
             @if ($isMap && ($this->mapBase['purchased'] ?? false))
