@@ -555,6 +555,10 @@ Route::middleware(['auth', 'verified', 'redirect.if.anwaerter'])->group(function
             ->whereIn('layer', ['ittalya', 'welt'])
             ->where('section', '[a-z0-9-]+')
             ->name('maddraxiversum.perm');
+        Route::get('/maddraxiversum/karte/{layer}/poolen/{section}', 'poolen')
+            ->whereIn('layer', ['ittalya', 'welt'])
+            ->where('section', '[a-z0-9-]+')
+            ->name('maddraxiversum.poolen');
         Route::get('/maddraxiversum/karte/{layer}/nordwest-territorien/{section}', 'nordwestTerritorien')
             ->whereIn('layer', ['ittalya', 'welt'])
             ->where('section', '[a-z-]+')

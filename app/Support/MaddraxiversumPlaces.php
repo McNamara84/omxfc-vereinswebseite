@@ -33,7 +33,7 @@ final readonly class MaddraxiversumPlaces
     // Ohne Maryland passen Namen erst ab Z10 in den schmalen Distrikt. Am Tidal Basin
     // liegen Waashton und die Maarina auf Z12 nur 38 px auseinander.
     private const array CITY_PLAN_SIZES = [
-        6 => [18, 24], 7 => [18, 24], 8 => [18, 26], 9 => [18, 28],
+        5 => [15, 22], 6 => [18, 24], 7 => [18, 24], 8 => [18, 26], 9 => [18, 28],
         10 => [15, 30], 11 => [16, 32], 12 => [16, 30],
     ];
 

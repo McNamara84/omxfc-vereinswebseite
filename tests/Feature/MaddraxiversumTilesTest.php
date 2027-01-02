@@ -56,7 +56,7 @@ test('each detail catalogue covers every zoom through 12 and references private 
             $this->assertSame([1024, 1024, IMAGETYPE_WEBP], array_slice(getimagesize($path), 0, 3), $path);
         }
     }
-})->with(['perm', 'komi', 'tjumen', 'magadan', 'kratersee', 'ittalya', 'suizza', 'doyzland', 'beljeq', 'fraace', 'britana', 'alanta', 'sveedi', 'thul-izela', 'new-york', 'new-jersey', 'sylvaania', 'district-of-columbia', 'maryland', 'floydaa', 'virginia', 'tennessee', 'north-carolina', 'south-carolina', 'georgia', 'texx', 'arkansas', 'new-mexico', 'oklahoma', 'arizona', 'nevada', 'calfoonien', 'oregon', 'washington', 'britisch-kolumbien', 'yukon', 'alaska', 'tschukotka', 'nordwest-territorien', 'nordmeer', 'pazifa', 'midaa', 'randmeere']);
+})->with(['poolen', 'perm', 'komi', 'tjumen', 'magadan', 'kratersee', 'ittalya', 'suizza', 'doyzland', 'beljeq', 'fraace', 'britana', 'alanta', 'sveedi', 'thul-izela', 'new-york', 'new-jersey', 'sylvaania', 'district-of-columbia', 'maryland', 'floydaa', 'virginia', 'tennessee', 'north-carolina', 'south-carolina', 'georgia', 'texx', 'arkansas', 'new-mexico', 'oklahoma', 'arizona', 'nevada', 'calfoonien', 'oregon', 'washington', 'britisch-kolumbien', 'yukon', 'alaska', 'tschukotka', 'nordwest-territorien', 'nordmeer', 'pazifa', 'midaa', 'randmeere']);
 
 test('regional terrain covers every site and masks even the scaled parent blocks', function (string $region, array $samples): void {
     $root = resource_path('maps/maddraxiversum');
@@ -86,6 +86,8 @@ test('regional terrain covers every site and masks even the scaled parent blocks
 })->with([
     ['magadan', [[4, 60.18, 150.0], [5, 61.13, 152.0], [6, 62.22, 158.0], [12, 62.55, 154.0],
         [12, 62.52198, 151.9883], [12, 59.566667, 150.8]]],
+    ['poolen', [[4, 52.09, 19.32], [5, 52.09, 19.32], [6, 52.216667, 21.033333], [12, 52.09, 19.32],
+        [12, 52.24873, 21.0135], [12, 54.350556, 18.652778], [12, 54.733333, 20.483333], [12, 50.793, 15.739722]]],
     ['perm', [[4, 58.8, 56.0], [5, 59.35, 55.9], [6, 58.010455, 56.229443], [12, 58.8, 56.0],
         [12, 58.010455, 56.229443], [12, 58.3, 55.7], [12, 58.1544, 56.34132], [12, 58.665, 58.74]]],
     ['komi', [[4, 64.4, 55.0], [5, 64.4, 54.3], [6, 63.56, 53.7], [12, 64.4, 55.0],
@@ -814,7 +816,7 @@ test('the fog reveals the mapped regions and covers the surrounding map at every
         ['5/16/10', [[216, 171], [227, 87], [160, 192], [160, 215], [46, 255], [60, 255], [99, 188], [121, 188], [29, 114], [34, 181], [209, 35]], [[179, 63], [144, 134]], [[111, 132], [33, 165]]],
         ['5/16/11', [[184, 128], [194, 52], [208, 43], [204, 212], [46, 0], [60, 0], [240, 240]], [], []],
         ['5/16/12', [[207, 52]], [[112, 144]], []],
-        ['5/17/10', [[49, 126], [41, 58], [51, 118], [35, 7], [83, 25]], [[18, 5], [143, 126]], []],
+        ['5/17/10', [[49, 126], [41, 58], [51, 118], [35, 7], [83, 25], [143, 126]], [[18, 5]], []],
         ['5/17/11', [[28, 228], [7, 26]], [[152, 128]], []],
         ['5/17/12', [[48, 84], [17, 58]], [], []],
         ['6/35/14', [[159, 209], [15, 15]], [], []],
@@ -840,7 +842,8 @@ test('the fog reveals the mapped regions and covers the surrounding map at every
         ['6/34/19', [[32, 95], [197, 224], [9, 156], [245, 179], [148, 44], [191, 244], [202, 242], [209, 240], [206, 246], [214, 252], [204, 254], [221, 254], [199, 233], [199, 236], [180, 250], [176, 242]], [], [[62, 234], [71, 248], [17, 90]]],
         ['6/35/19', [[68, 169], [71, 113]], [[252, 36]], [[187, 208]]],
         ['6/36/19', [[47, 98]], [[0, 94]], []],
-        ['6/35/20', [[111, 111]], [], [[0, 95]]],
+        // Mit Poolen sind beide Seiten der Küste am Kalten Sund sichtbar.
+        ['6/35/20', [[111, 111], [0, 95]], [], []],
         ['6/30/21', [[253, 174]], [[80, 16]], []],
         ['6/31/19', [[164, 254], [183, 184]], [[62, 212]], []],
         ['6/31/20', [[169, 255], [182, 63], [202, 80], [30, 30]], [], []],
@@ -856,7 +859,7 @@ test('the fog reveals the mapped regions and covers the surrounding map at every
         ['6/33/22', [[192, 216], [132, 105], [109, 138], [161, 86], [58, 63], [96, 23]], [[226, 128]], []],
         ['6/33/23', [[208, 48], [153, 169], [13, 124], [128, 128]], [], []],
         ['6/33/24', [[158, 104], [72, 184]], [], []],
-        ['6/34/20', [[98, 253], [83, 116], [81, 255], [79, 14], [71, 15], [166, 51], [188, 1], [198, 2], [176, 3]], [[37, 10], [60, 8], [24, 17], [192, 150]], []],
+        ['6/34/20', [[98, 253], [83, 116], [81, 255], [79, 14], [71, 15], [166, 51], [188, 1], [198, 2], [176, 3], [192, 150]], [[37, 10], [60, 8], [24, 17]], []],
         ['6/34/21', [[113, 105], [51, 84], [81, 0]], [[143, 172]], []],
         ['6/34/22', [[48, 200], [14, 53]], [[160, 88]], []],
         ['6/34/23', [[56, 201], [184, 72]], [], []],

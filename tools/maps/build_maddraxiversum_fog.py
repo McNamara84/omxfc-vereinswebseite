@@ -351,7 +351,7 @@ def main():
     # position of a town differs slightly from the original elevation sample.
     sites = {p["name"]: Point(p["lon"], p["lat"]).buffer(.006, quad_segs=3)
              for p in load(ROOT / "places.json")
-             if p["region"] not in ("sea", "district-of-columbia", "maryland", "floydaa", "virginia", "tennessee", "north-carolina", "south-carolina", "georgia", "texx", "arkansas", "new-mexico", "oklahoma", "arizona", "nevada", "calfoonien", "oregon", "washington", "britisch-kolumbien", "yukon", "alaska", "tschukotka", "nordwest-territorien")
+             if p["region"] not in ("sea", "district-of-columbia", "maryland", "floydaa", "virginia", "tennessee", "north-carolina", "south-carolina", "georgia", "texx", "arkansas", "new-mexico", "oklahoma", "arizona", "nevada", "calfoonien", "oregon", "washington", "britisch-kolumbien", "yukon", "alaska", "tschukotka", "nordwest-territorien", "poolen")
              and p["type"] not in ("hydrit", "abandoned", "station", "water")}
     new_york = write_new_york(sites["La’berty"])
     new_jersey = write_new_jersey(new_york)
@@ -465,6 +465,10 @@ def main():
     replace_shores(land, load(Path(__file__).with_name("alaska-ufer.json")), "alaska", alaska)
     # Match the landing beach, the northern shore and the arena to the local terrain.
     replace_shores(land, load(Path(__file__).with_name("tschukotka-ufer.json")), "tschukotka")
+    # The Baltic and marginal sea grids reach inland at Gdaans and the Oda.
+    # Mask the exact land footprint, leaving the Kalter Sund open to everyone.
+    for i, ring in enumerate(load(ROOT / "fog/poolen.json").values()):
+        land[f"coast,poolen,{i}"] = ring
     write_coasts(land)
 
 

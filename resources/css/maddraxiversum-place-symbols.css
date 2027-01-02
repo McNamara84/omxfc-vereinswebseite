@@ -64,8 +64,8 @@
     --place-city: url('../images/maddraxiversum/places/city.svg');
 }
 
-/* Eng beieinanderliegende Orte in Nuu’ork, mit den Größen aus dem Ortskatalog. */
-.place-compact:is(.place-z7, .place-z8) {
+/* Kompakte Ortszeichen, in Poolen bereits ab Z5. */
+.place-compact:is(.place-z5, .place-z6, .place-z7, .place-z8) {
     --place-ruin: url('../images/maddraxiversum/places/ruin-28.svg');
     --place-stone: url('../images/maddraxiversum/places/stone-28.svg');
 }

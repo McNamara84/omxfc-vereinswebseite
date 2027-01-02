@@ -33,6 +33,7 @@ enum MaddraxiversumRegionPlan: string
     case Tjumen = 'tjumen';
     case Komi = 'komi';
     case Perm = 'perm';
+    case Poolen = 'poolen';
 
     /** Region, deren Freischaltung den Plan öffnet. */
     public function country(): string

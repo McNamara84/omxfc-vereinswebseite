@@ -61,7 +61,7 @@
                 <span data-plan-scale></span>
                 <small>Maddraxikon ·
                     @if (in_array($atlas, ['south-carolina', 'georgia', 'texx', 'arkansas'], true)) USGS 3DEP · @endif
-                    {{ $atlas === 'waashton' ? 'Copernicus DEM · NOAA' : 'Mapzen Terrain' }} · {{ $ruland || in_array($atlas, ['yukon', 'alaska', 'tschukotka', 'nordwest-territorien'], true) ? 'Natural Earth' : 'TIGERweb' }} · OpenFreeMap ·
+                    {{ $atlas === 'waashton' ? 'Copernicus DEM · NOAA' : 'Mapzen Terrain' }} · {{ $ruland || in_array($atlas, ['poolen', 'yukon', 'alaska', 'tschukotka', 'nordwest-territorien'], true) ? 'Natural Earth' : 'TIGERweb' }} · OpenFreeMap ·
                     <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap-Mitwirkende</a>
                 </small>
             </div>

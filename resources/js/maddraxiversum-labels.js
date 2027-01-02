@@ -156,6 +156,23 @@ function labelMarker(label, position, map, fog) {
     const action = label.focus || label.scene;
     const html = document.createElement(action ? 'button' : 'div');
     html.append(text);
+    // Bei kleinen freigeschalteten Flächen wie Konrburg passt der Name erst
+    // jenseits des Nebels. Die Linie endet am nächsten Rand der Beschriftung.
+    if (kind === 'place') {
+        const [x, y] = anchor(label);
+        const dx = Math.max(0, Math.min(x, width)) - x;
+        const dy = Math.max(0, Math.min(y, height)) - y;
+        const distance = Math.hypot(dx, dy);
+        if (distance > label.diameter + 5) {
+            const leader = document.createElement('i');
+            leader.className = 'place-leader';
+            leader.style.left = x + 'px';
+            leader.style.top = y + 'px';
+            leader.style.width = distance + 'px';
+            leader.style.transform = `rotate(${Math.atan2(dy, dx)}rad)`;
+            html.append(leader);
+        }
+    }
     if (kind === 'peak' && label.diameter) {
         const dot = document.createElement('i');
         dot.className = label.volcano ? 'mountain-point volcano' : 'mountain-point';
