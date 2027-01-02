@@ -20,35 +20,35 @@ beforeEach(function (): void {
 test('British Columbia costs 20 Baxx and grants three locations independently of Washington and the Expedition', function (): void {
     $member = $this->actingMember('Ehrenmitglied', 20);
     $this->actingAs($member);
-    $map = $this->get('/maddraxiversum')->assertOk();
+    $map = $this->get('/karten/erde')->assertOk();
     $this->assertRegionPlanLocked($map, 'britisch-kolumbien');
     /** @var list<array{country: string, title: string, cost: int}> $offers */
     $offers = $map->viewData('offers');
     expect(collect($offers)->sole('country', 'britisch-kolumbien'))
         ->toMatchArray(['title' => 'Britisch-Kolumbien', 'cost' => 20]);
-    $plan = route('maddraxiversum.britisch-kolumbien', ['ittalya', 'plan']);
+    $plan = route('karten.erde.britisch-kolumbien', ['ittalya', 'plan']);
     $this->get($plan)->assertForbidden();
-    $this->get(route('maddraxiversum.britisch-kolumbien', ['ittalya', 'turm']))->assertForbidden();
-    $purchase = route('maddraxiversum.purchase', 'britisch-kolumbien');
+    $this->get(route('karten.erde.britisch-kolumbien', ['ittalya', 'turm']))->assertForbidden();
+    $purchase = route('karten.erde.purchase', 'britisch-kolumbien');
     $this->postJson($purchase, ['cost' => 10])->assertUnprocessable();
     $this->postJson($purchase, ['cost' => 20])->assertCreated()->assertExactJson(['cost' => 20]);
     $this->postJson($purchase, ['cost' => 20])->assertUnprocessable();
     expect(app(RewardService::class)->getAvailableBaxx($member))->toBe(0);
-    $map = $this->get('/maddraxiversum')->assertOk();
+    $map = $this->get('/karten/erde')->assertOk();
     expect($map->viewData('regionPlans'))->toBe(['britisch-kolumbien']);
     /** @var list<array{name: string, minZoom: int, planAtlas?: string, cityPlan?: string}> $allPlaces */
     $allPlaces = $this->mapPlaces();
-    $this->getJson(route('maddraxiversum.journeys', 'ittalya'))->assertOk()
+    $this->getJson(route('karten.erde.journeys', 'ittalya'))->assertOk()
         ->assertDontSee('Wenkuuwa')->assertDontSee('Felseninsel');
     $places = collect($allPlaces)->where('planAtlas', 'britisch-kolumbien');
     expect($places->pluck('minZoom', 'name')->all())->toBe(['Wenkuuwa' => 6, 'Merril Building' => 12, 'Felseninsel' => 6])
         ->and($places->pluck('cityPlan')->all())->toBe(['plan', 'turm', 'felsen'])
         ->and(array_column($allPlaces, 'name'))->not->toContain('Sjettle', 'Pootland', 'Juneau', 'Skagway');
     $this->get($plan)->assertOk()->assertHeader('Content-Type', 'image/webp');
-    $this->get(route('maddraxiversum.britisch-kolumbien', ['welt', 'plan']))->assertForbidden();
-    $this->get(route('maddraxiversum.washington', ['ittalya', 'stadtplan']))->assertForbidden();
+    $this->get(route('karten.erde.britisch-kolumbien', ['welt', 'plan']))->assertForbidden();
+    $this->get(route('karten.erde.washington', ['ittalya', 'stadtplan']))->assertForbidden();
     /** @var array<int, list<array{name: string, focus?: array<string, int|float>}>> $labels */
-    $labels = $this->getJson(route('maddraxiversum.labels', 'ittalya'))->assertOk()->json('levels');
+    $labels = $this->getJson(route('karten.erde.labels', 'ittalya'))->assertOk()->json('levels');
     expect(array_column($labels[8], 'name'))->toContain('Vancouver Island')
         ->and(array_column($labels[12], 'name'))->toContain('Vancouver Island', 'Königin-Charlotte-Inseln');
     foreach ([6, 7, 8] as $zoom) {
@@ -60,7 +60,7 @@ test('British Columbia costs 20 Baxx and grants three locations independently of
 
 test('British Columbia links the historical sections without exposing locked routes or Alaskan labels', function (): void {
     $this->actingAs($this->unlockedMapMember(['washington'], [3]));
-    $url = route('maddraxiversum.britisch-kolumbien', ['ittalya', 'landung']);
+    $url = route('karten.erde.britisch-kolumbien', ['ittalya', 'landung']);
     $this->get($url)->assertForbidden();
     foreach ([[], [3]] as $cycles) {
         $this->actingAs($this->unlockedMapMember(['britisch-kolumbien'], $cycles));
@@ -75,13 +75,13 @@ test('British Columbia links the historical sections without exposing locked rou
         expect($sections)->toHaveCount($cycles ? 59 : 35)
             ->and(array_column($sections, 'worldLabels'))->toBeEmpty()
             ->and(isset($atlas['sites']['seepunkt']))->toBe((bool) $cycles)
-            ->and($sections['passheute']['year'])->toBe('2556')
-            ->and($sections['linheute']['year'])->toBe('2556')
+            ->and($sections['passheute']['year'])->toBe('2557')
+            ->and($sections['linheute']['year'])->toBe('2557')
             ->and(isset($sections['neu']))->toBe((bool) $cycles);
         foreach (['plan' => 4, 'turm' => 8, 'bahn' => 7, 'buch' => 7, 'fels' => 4, 'trug' => 3] as $id => $count) {
             expect(array_column($sections[$id]['points'], 'pinNumber'))->toBe(range(1, $count))
                 ->and($sections[$id]['year'])->toBe('2518');
-            $this->get(route('maddraxiversum.britisch-kolumbien', ['ittalya', $id]))->assertOk()->assertHeader('Content-Type', 'image/webp');
+            $this->get(route('karten.erde.britisch-kolumbien', ['ittalya', $id]))->assertOk()->assertHeader('Content-Type', 'image/webp');
         }
         foreach ($sections as $section) {
             $image = $section['diagramImage'] ?? $section['mapImage'] ?? null;
@@ -106,7 +106,7 @@ test('British Columbia links the historical sections without exposing locked rou
         }
         if (! $cycles) {
             $this->get($url)->assertNotFound();
-            $this->get(route('maddraxiversum.britisch-kolumbien', ['ittalya', 'getrennt']))->assertNotFound();
+            $this->get(route('karten.erde.britisch-kolumbien', ['ittalya', 'getrennt']))->assertNotFound();
         }
     }
     $result = $this->get($url)->assertOk();
@@ -163,7 +163,7 @@ test('MX 61 and 63 to 65 link the straits, eastern landing, Chilkoot Pass and la
         ->and($paths[65])->toContain([59.449962, -135.319977], [59.692352, -135.239639], [59.783706, -135.09407], [59.846539, -135.00206])
         ->and($paths[65])->not->toContain([59.8, -135])
         ->and(array_last($paths[65]))->toBe([60.006195, -135.004807]);
-    $url = route('maddraxiversum.journeys', 'ittalya');
+    $url = route('karten.erde.journeys', 'ittalya');
     $this->actingAs($this->unlockedMapMember(['washington'], [3]))->getJson($url)
         ->assertOk()->assertDontSee('Wenkuuwa')->assertDontSee('Felseninsel');
     $json = $this->actingAs($this->unlockedMapMember(['britisch-kolumbien'], [3]))->getJson($url)

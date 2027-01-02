@@ -454,6 +454,16 @@
     "seeders": []
   },
   {
+    "file": "tests/e2e/karten.spec.js",
+    "runner": "playwright",
+    "laravel": false,
+    "database": false,
+    "methods": [
+      "the map overview fits every width and opens the earth"
+    ],
+    "seeders": []
+  },
+  {
     "file": "tests/e2e/kassenbuch.spec.js",
     "runner": "playwright",
     "laravel": false,
@@ -2573,6 +2583,25 @@
     "seeders": []
   },
   {
+    "file": "tests/Feature/KartenTest.php",
+    "runner": "php-feature",
+    "laravel": true,
+    "database": true,
+    "methods": [
+      "the overview links the earth and announces the other maps",
+      "the overview shows who can already open the earth",
+      "a withdrawn offer leaves the overview without a price",
+      "guests and applicants cannot open the overview",
+      "the menu opens the overview and still answers to the former names",
+      "the earth map belongs to the menu entry and carries its own title",
+      "former addresses keep their path, parameters and method",
+      "members keep their unlocked map when its reward is renamed",
+      "seeding never adds a second reward for the earth map",
+      "the maps describe the year 2557 while the blackout stays in 2556"
+    ],
+    "seeders": []
+  },
+  {
     "file": "tests/Feature/KassenbuchAccountDeletionTest.php",
     "runner": "php-feature",
     "laravel": true,
@@ -3688,7 +3717,7 @@
     "database": true,
     "methods": [
       "maddraxikon redirects to the existing member map",
-      "MAPDRAX omits the member breadcrumbs and keeps its page title while the member map retains breadcrumbs",
+      "the earth map omits the member breadcrumbs and keeps its page title while the member map retains breadcrumbs",
       "index shows map when user has unlocked reward",
       "index hides map when reward not purchased",
       "index shows effective maddraxiversum rule when reward is locked",

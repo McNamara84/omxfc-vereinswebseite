@@ -1,24 +1,24 @@
-# Die Dreizehn Inseln Ende 2556
+# Die Dreizehn Inseln im Jahr 2557
 
-Mit der [Freischaltung von Sveedi](maddraxiversum-laender.md) für 25 Baxx öffnet der Marker [Kalskroona](/maddraxiversum?lat=56.161111&lng=15.5875&zoom=12) die Inselübersicht. Auch der Schriftzug „Dreizehn Inseln“ führt dorthin. Beim Zoomen über Z12 bleibt der gewählte Kartenausschnitt erhalten. **Zur Weltkarte** bringt dich zum Ausgangspunkt zurück.
+Mit der [Freischaltung von Sveedi](maddraxiversum-laender.md) für 25 Baxx öffnet der Marker [Kalskroona](/karten/erde?lat=56.161111&lng=15.5875&zoom=12) die Inselübersicht. Auch der Schriftzug „Dreizehn Inseln“ führt dorthin. Beim Zoomen über Z12 bleibt der gewählte Kartenausschnitt erhalten. **Zur Weltkarte** bringt dich zum Ausgangspunkt zurück.
 
 ## Orientierung
 
 | Bereich | Was sich erkunden lässt |
 | --- | --- |
 | Inseln | Die Übersicht zeigt alle dreizehn Inseln, die Küste Sveedis und den zusätzlichen Felsen Lou’fer-Rin’go im Südwesten. Eine Nummer öffnet den gewählten Ort in der Karte. |
-| [Königinneninsel](/maddraxiversum?lat=55.9622503&lng=15.4368531&zoom=14) | Vom [Waateruu](/maddraxiversum?lat=55.9729678&lng=15.4049364&zoom=16) und dem Gletscher führt der Weg zum Westufer. |
-| [Königsfestung](/maddraxiversum?lat=55.8764031&lng=15.5415399&zoom=16) | „Geheime Wege“ zeigt den Gang zur Nordbucht mit schematischen Ausgängen etwa alle zwei Kilometer. Der gepunktete Zweig zur südlichen Bucht ist eine Annahme. Der Schnitt zeigt drei mögliche Einstiege ins Labyrinth. |
-| [Hauptsiedlung](/maddraxiversum?lat=55.8427278&lng=15.4777065&zoom=16) | Am Weststrand liegen Hafen, Dorfweiher und die Hütten hinter der Palisade. „Dorf am Palast“ bleibt als Suchname erhalten. |
-| [Speerspitzen-Insel](/maddraxiversum?lat=55.8412941&lng=15.957734&zoom=16) | 21a–d führen zu den vier Siedlungen. |
-| [Lou’fer-Rin’go](/maddraxiversum?lat=55.7508682&lng=15.1381126&zoom=16) | Die frühere Eluu-Insel gehört zur selben Freischaltung wie Sveedi. |
+| [Königinneninsel](/karten/erde?lat=55.9622503&lng=15.4368531&zoom=14) | Vom [Waateruu](/karten/erde?lat=55.9729678&lng=15.4049364&zoom=16) und dem Gletscher führt der Weg zum Westufer. |
+| [Königsfestung](/karten/erde?lat=55.8764031&lng=15.5415399&zoom=16) | „Geheime Wege“ zeigt den Gang zur Nordbucht mit schematischen Ausgängen etwa alle zwei Kilometer. Der gepunktete Zweig zur südlichen Bucht ist eine Annahme. Der Schnitt zeigt drei mögliche Einstiege ins Labyrinth. |
+| [Hauptsiedlung](/karten/erde?lat=55.8427278&lng=15.4777065&zoom=16) | Am Weststrand liegen Hafen, Dorfweiher und die Hütten hinter der Palisade. „Dorf am Palast“ bleibt als Suchname erhalten. |
+| [Speerspitzen-Insel](/karten/erde?lat=55.8412941&lng=15.957734&zoom=16) | 21a–d führen zu den vier Siedlungen. |
+| [Lou’fer-Rin’go](/karten/erde?lat=55.7508682&lng=15.1381126&zoom=16) | Die frühere Eluu-Insel gehört zur selben Freischaltung wie Sveedi. |
 | Kalter Sund | Die Umlandtafel öffnet eine zweite Zeichnung der Männerinsel mit Gudhjem, Hammarshuus und Rønne. Beim Schließen bleibt der Kartenausschnitt erhalten. |
 
 Das Verzeichnis umfasst bis zu 57 Nummern und 19 Untereinträge. Mit Sveedi sind 55 Nummern verfügbar. Doyzland ergänzt die doyze Küste (56). Kobenhachen (54) erscheint ausschließlich in der freigegebenen Weltansicht ohne Nebel. Der Server wählt die passende Illustration aus und liefert nur die erlaubten Einträge und Bildpositionen. Für Rückmeldungen gilt der geografische Kartenausschnitt.
 
 ## Quellen und Bildmaterial
 
-Die Lage folgt den beiden Skizzen im Briefing vom 23. Dezember 2026. Als Bezugspunkt dient Kalskroona. Die Umrisse und Distanzen sind angenähert. Für Ende 2556 nehmen wir unter anderem Owaanas Herrschaft, den Erhalt der Festung und des Gletschers sowie eine erneuerte Hängebrücke an. Die Ortsblätter nennen die Romanstellen und kennzeichnen ergänzte Lagen. Die [KI-gestützten Bildvorlagen in Figma](https://www.figma.com/design/6Tau95fWdKDKxEzYjIWRUk/Maddraxiversum?node-id=788-206) und die [Bedienung im Prototyp](https://www.figma.com/design/6Tau95fWdKDKxEzYjIWRUk/Maddraxiversum?node-id=789-227) bilden die Grundlage der Illustrationen.
+Die Lage folgt den beiden Skizzen im Briefing vom 23. Dezember 2026. Als Bezugspunkt dient Kalskroona. Die Umrisse und Distanzen sind angenähert. Für 2557 nehmen wir unter anderem Owaanas Herrschaft, den Erhalt der Festung und des Gletschers sowie eine erneuerte Hängebrücke an. Die Ortsblätter nennen die Romanstellen und kennzeichnen ergänzte Lagen. Die [KI-gestützten Bildvorlagen in Figma](https://www.figma.com/design/6Tau95fWdKDKxEzYjIWRUk/Maddraxiversum?node-id=788-206) und die [Bedienung im Prototyp](https://www.figma.com/design/6Tau95fWdKDKxEzYjIWRUk/Maddraxiversum?node-id=789-227) bilden die Grundlage der Illustrationen.
 
 Für die näheren Zoomstufen ergänzen zwei Bildtafeln die Figma-Vorlagen. [siedlungen.webp](../resources/maps/maddraxiversum/inseln/art/siedlungen.webp) enthält die vier Orte 21a–d. [gebirge-kueste.webp](../resources/maps/maddraxiversum/inseln/art/gebirge-kueste.webp) zeigt Waateruu, Waarli, Kalskroona und das verlassene Nest. Die Zeichnungen interpretieren Gebäude und Landschaft. Die [Bildbeschreibungen](../tools/maps/inseln-bildvorlagen.md) dokumentieren die Erzeugung.
 

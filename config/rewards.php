@@ -75,7 +75,8 @@ return [
             'points' => 8,
         ],
         [
-            'title' => 'Maddraxiversum',
+            'title' => 'Karte der Erde',
+            'slug' => 'maddraxiversum',
             'description' => 'Zugang zur Karte mit Ittalya, den Wasserflächen der Alanta-See und ihrer Randmeere sowie den Unterwasserorten.',
             'points' => 100,
         ],

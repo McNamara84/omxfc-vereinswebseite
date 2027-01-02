@@ -1,4 +1,4 @@
-# New Mexico im Jahr 2556
+# New Mexico im Jahr 2557
 
 Nach dem Grundzugang lässt sich [New Mexico](https://de.maddraxikon.com/index.php?title=New_Mexico&oldid=125050) für **30 Baxx** auf der Karte oder unter `/belohnungen` freischalten. Die Freigabe umfasst das Gelände und 22 Ortszeichen. Die Reiseroute des Zyklus Meeraka und das benachbarte Texx bleiben eigene Angebote. Am Südrand bleibt Elpaaso auch im Grenzausschnitt verdeckt, solange Texx fehlt.
 
@@ -27,7 +27,7 @@ Bei [Nagii](https://de.maddraxikon.com/index.php?title=Nagii&oldid=125058) führ
 
 ### Rückblicke
 
-Die Pläne zu [Los Alamos](https://de.maddraxikon.com/index.php?title=Los_Alamos&oldid=125053), dem [Very Large Array](https://de.maddraxikon.com/index.php?title=Very_Large_Array&oldid=125056) und [Last Remember](https://de.maddraxikon.com/index.php?title=Last_Remember&oldid=125054) unterscheiden die jeweiligen Zeitstände. Historische Schauplätze bei [Las Cruces](https://de.maddraxikon.com/index.php?title=Las_Cruces&oldid=125067), [Silver City](https://de.maddraxikon.com/index.php?title=Silver_City&oldid=125066), Apache Point und [Trinity](https://de.maddraxikon.com/index.php?title=Trinity&oldid=116895) bleiben im Atlas. Der Vergleich um Corona, die Foster-Ranch und den Stützpunkt gehört zur [New-Mexico-Welt](https://de.maddraxikon.com/index.php?title=New-Mexico-Welt&oldid=125055). Er begründet keine weiteren Stadtzeichen für 2556.
+Die Pläne zu [Los Alamos](https://de.maddraxikon.com/index.php?title=Los_Alamos&oldid=125053), dem [Very Large Array](https://de.maddraxikon.com/index.php?title=Very_Large_Array&oldid=125056) und [Last Remember](https://de.maddraxikon.com/index.php?title=Last_Remember&oldid=125054) unterscheiden die jeweiligen Zeitstände. Historische Schauplätze bei [Las Cruces](https://de.maddraxikon.com/index.php?title=Las_Cruces&oldid=125067), [Silver City](https://de.maddraxikon.com/index.php?title=Silver_City&oldid=125066), Apache Point und [Trinity](https://de.maddraxikon.com/index.php?title=Trinity&oldid=116895) bleiben im Atlas. Der Vergleich um Corona, die Foster-Ranch und den Stützpunkt gehört zur [New-Mexico-Welt](https://de.maddraxikon.com/index.php?title=New-Mexico-Welt&oldid=125055). Er begründet keine weiteren Stadtzeichen für 2557.
 
 ## Der Flug zum Iskatán
 

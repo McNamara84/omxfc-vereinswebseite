@@ -78,7 +78,7 @@ beforeEach(() => {
                 <h2 tabindex="-1" id="place-title"><span class="place-symbol"></span></h2>
                 ${fields.map(field => `<span data-place-field="${field}"></span>`).join('')}
                 <div data-place-years>
-                    ${[2516, 2549, 2556].map(year => `<button data-place-year="${year}"></button>`).join('')}
+                    ${[2516, 2549, 2557].map(year => `<button data-place-year="${year}"></button>`).join('')}
                 </div>
                 <a></a><button data-place-close></button><button data-place-focus></button><button data-place-zoom></button><p role="alert" data-place-plan-error></p>
             </aside>
@@ -407,7 +407,7 @@ it('replaces old wiki hits and remembers the selected place filters', () => {
     expect(pins()).toHaveLength(0);
 });
 
-it('uses the single label toggle for names, keeps markers operable and keeps Rooma on the 2556 map', async () => {
+it('uses the single label toggle for names, keeps markers operable and keeps Rooma on the 2557 map', async () => {
     map.setZoom(7);
     mount();
     await paint();
@@ -430,7 +430,7 @@ it('uses the single label toggle for names, keeps markers operable and keeps Roo
     card.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
     expect(document.activeElement).toBe(pin('Rooma'));
     pin('Rooma').click();
-    expect(find('[data-place-year="2556"]').getAttribute('aria-pressed')).toBe('true');
+    expect(find('[data-place-year="2557"]').getAttribute('aria-pressed')).toBe('true');
     cities.focus();
     cities.click();
     expect(card.hidden).toBe(true);
@@ -722,7 +722,7 @@ it('keeps the MX 15 book marker but only one Bryssels caption from Z7', async ()
     expect(find('[data-novel="15"]')).toBeTruthy();
 });
 
-it('keeps Beelinn in the novel but only shows Berlin on the 2556 map', async () => {
+it('keeps Beelinn in the novel but only shows Berlin on the 2557 map', async () => {
     const book = journeys.books.find(entry => entry.number === 11);
     const draw = createJourneyLayer(map, '', vi.fn(), vi.fn(), controller.signal);
     mount();
@@ -1364,7 +1364,7 @@ it('opens Berbow once, follows its harbour to the tavern cellar and keeps labels
     const landmarks = select('[data-plan-landmarks]');
     const plan = view => expect(select('img').getAttribute('src')).toBe('/karte/ittalya/alaska/' + view + '?review=token');
     plan('berbow');
-    expect(select('[data-plan-year]').textContent).toBe('2556');
+    expect(select('[data-plan-year]').textContent).toBe('2557');
     select('[data-plan-labels]').click();
     next.click();
     plan('hafen');
@@ -1404,7 +1404,7 @@ it('opens the historical Yukon sections from one Citysphere marker and preserves
     const landmarks = select('[data-plan-landmarks]');
     const plan = view => expect(select('img').getAttribute('src')).toBe('/karte/ittalya/yukon/' + view + '?review=token');
     plan('mayo');
-    expect(select('[data-plan-year]').textContent).toBe('2556');
+    expect(select('[data-plan-year]').textContent).toBe('2557');
     select('[data-plan-labels]').click();
     next.click();
     plan('kuppel');
@@ -1454,7 +1454,7 @@ it('shows the fortress only in the island flashback and returns to the cave', as
     const dialog = await openCityPlan('Felseninsel', false);
     const select = selector => dialog.querySelector(selector);
     const next = select('[data-plan-next]');
-    expect(select('[data-plan-year]').textContent).toBe('2556');
+    expect(select('[data-plan-year]').textContent).toBe('2557');
     next.click();
     expect(select('[data-plan-year]').textContent).toBe('2518');
     select('[data-plan-landmarks] [data-site="baum"]').click();
@@ -1469,7 +1469,7 @@ it('shows the fortress only in the island flashback and returns to the cave', as
     expect(select('[data-plan-title]').textContent).toBe('Was im Fels bleibt');
     expect(select('[data-plan-landmarks] [aria-pressed=true]').dataset.site).toBe('stasis');
     next.click();
-    expect(select('[data-plan-year]').textContent).toBe('2556');
+    expect(select('[data-plan-year]').textContent).toBe('2557');
 });
 
 it('follows Washington landmarks through the guarded tunnel and keeps the slide separate', async () => {
@@ -1784,7 +1784,7 @@ it('opens the Texx city sites, cutaways and historical plans without mixing thei
     expect(terrain.getAttribute('src')).toBe('/karte/welt/texx/fort');
     expect(select('[data-plan-art="fort"]').style.display).toBe('');
     goto('woodsboro');
-    expect(select('[data-plan-year]').textContent).toBe('2556');
+    expect(select('[data-plan-year]').textContent).toBe('2557');
     expect(select('[data-plan-art="fort"]').style.display).toBe('none');
     expect(select('[data-site="woodsboro"]').classList.contains('plan-marker')).toBe(true);
 });
@@ -1817,7 +1817,7 @@ it('switches Georgia drawings and scale bars with the time and detail level of t
     expect(drawing()).toEqual([]);
     dialog.querySelector('[data-plan-next]').click();
     expect(drawing()).toEqual(['hofstelle']);
-    expect(currentYear()).toBe('2556');
+    expect(currentYear()).toBe('2557');
     expect(scale.textContent).toBe('200 m');
     expect(scale.style.getPropertyValue('--scale-width')).toBe(georgia.sections.hofstelle.scaleWidth / 11.52 + 'cqw');
     dialog.querySelector('[data-plan-next]').click();
@@ -1832,7 +1832,7 @@ it('switches Georgia drawings and scale bars with the time and detail level of t
     dialog.querySelector('[data-site="eisloch"]').click();
     expect(dialog.querySelector('[data-plan-description]').textContent).toContain('Oktopoo');
     dialog.querySelector('[data-plan-next]').click();
-    expect(currentYear()).toBe('2556');
+    expect(currentYear()).toBe('2557');
     expect(drawing()).toEqual([]);
     expect(dialog.querySelectorAll('[data-site]')).toHaveLength(1);
     dialog.querySelector('[data-plan-fog]').click();
@@ -1861,7 +1861,7 @@ it('keeps the handover and recruitment at one Chaalston marker and switches to t
     expect(dialog.querySelector('[data-plan-year]').textContent).toBe('Modell +8 m');
     dialog.querySelector('[data-site="vergleich"]').click();
     dialog.querySelector('[data-plan-next]').click();
-    expect(dialog.querySelector('[data-plan-year]').textContent).toBe('2556');
+    expect(dialog.querySelector('[data-plan-year]').textContent).toBe('2557');
     expect(dialog.querySelector('[data-site="chaalston"]').style.left).toBe('50%');
 });
 
@@ -1994,7 +1994,7 @@ it('keeps the 2517 bridges in the historical plan and opens both floors of Grace
         find('[data-plan-next]').click();
     }
     expect(sheet()).toBe('anwesen');
-    expect(find('[data-plan-year]').textContent).toBe('2556');
+    expect(find('[data-plan-year]').textContent).toBe('2557');
     controller.abort();
     expect(dialog.open).toBe(false);
 });
@@ -2025,7 +2025,7 @@ it('keeps the island in the Armystan profile protected and the three-mile perime
     find('[data-site="willis"]').click();
     expect(find('[data-plan-title]').textContent).toBe('Die Kommandozentrale');
     find('[data-plan-next]').click();
-    expect(find('[data-plan-year]').textContent).toBe('2556');
+    expect(find('[data-plan-year]').textContent).toBe('2557');
     expect(find('circle.plan-exclusion')).toBeNull();
 });
 
@@ -2089,7 +2089,7 @@ it('opens the Tor’is profile, all four reports and the protected landscape in 
     expect(dialog.close).toHaveBeenCalledOnce();
 });
 
-it('separates the 2517 Canaral plans and the five older cities from the 2556 map', async () => {
+it('separates the 2517 Canaral plans and the five older cities from the 2557 map', async () => {
     const dialog = await openCityPlan('Bunker Canaral', false);
     expect(find('[data-plan-title]').textContent).toBe('Bunker Canaral');
     expect(find('[data-plan-year]').textContent).toBe('2517');

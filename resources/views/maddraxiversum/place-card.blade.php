@@ -13,7 +13,7 @@
     </header>
     <div class="place-body">
         <div role="group" aria-label="Zeitstand des Ortsblatts" data-place-years hidden>
-            @foreach ([2516, 2549, 2556] as $year)
+            @foreach ([2516, 2549, 2557] as $year)
                 <button type="button" data-place-year="{{ $year }}">{{ $year }}</button>
             @endforeach
         </div>

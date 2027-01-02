@@ -1,18 +1,18 @@
-# Coellen aus der Coellen-Welt, Ende 2556
+# Coellen aus der Coellen-Welt, 2557
 
 ## Die Stadt erkunden
 
-Mit dem Grundzugang zum Maddraxiversum und der Freischaltung von **Doyzland** lässt sich bei Coellen über Z12 hinauszoomen. Der Atlas ist im Preis von Doyzland enthalten. Im Ortsblatt führt „Coellen erkunden“ direkt zur Stadt. „Zur Weltkarte“ stellt den ursprünglichen Ausschnitt wieder her.
+Mit dem Grundzugang zur Karte der Erde und der Freischaltung von **Doyzland** lässt sich bei Coellen über Z12 hinauszoomen. Der Atlas ist im Preis von Doyzland enthalten. Im Ortsblatt führt „Coellen erkunden“ direkt zur Stadt. „Zur Weltkarte“ stellt den ursprünglichen Ausschnitt wieder her.
 
 | Direkteinstieg auf der angemeldeten Website | Was es zu entdecken gibt |
 | --- | --- |
-| [Umland](/maddraxiversum?lat=50.938056&lng=6.956944&zoom=13) | Coloneum, Etkütts Hütte, Fantaland und die versetzte Hälfte der Siegburger Feste |
-| [Stadt](/maddraxiversum?lat=50.9395434&lng=6.9629521&zoom=15) | Domruine, Stadtmauer, Hozollerbrück und Hafen |
-| [Domviertel](/maddraxiversum?lat=50.9401113&lng=6.9575877&zoom=16) | Domplatz, Markt, Museum und der Trichter des Anschlags |
-| [Westtor](/maddraxiversum?lat=50.9402194&lng=6.9340272&zoom=16) | Aarachnestraße und Melatenfriedhof |
-| [Schälsick](/maddraxiversum?lat=50.9385969&lng=6.9784017&zoom=16) | Coellen-Burg und Krater der Hochschule |
+| [Umland](/karten/erde?lat=50.938056&lng=6.956944&zoom=13) | Coloneum, Etkütts Hütte, Fantaland und die versetzte Hälfte der Siegburger Feste |
+| [Stadt](/karten/erde?lat=50.9395434&lng=6.9629521&zoom=15) | Domruine, Stadtmauer, Hozollerbrück und Hafen |
+| [Domviertel](/karten/erde?lat=50.9401113&lng=6.9575877&zoom=16) | Domplatz, Markt, Museum und der Trichter des Anschlags |
+| [Westtor](/karten/erde?lat=50.9402194&lng=6.9340272&zoom=16) | Aarachnestraße und Melatenfriedhof |
+| [Schälsick](/karten/erde?lat=50.9385969&lng=6.9784017&zoom=16) | Coellen-Burg und Krater der Hochschule |
 
-Über **Alle 30 Orte** ist jeder Schauplatz erreichbar, auch wenn am aktuellen Zoom einige Namen oder Nummern ausgeblendet sind. Die Chronik zeigt Ereignisse an der Stadt von Ende 2556. **2549** öffnet die Gesamtansicht der Hecke. Von dort führen vier Nummern zu den Orten im Umland. **2550** führt zur Flut am Rathaus und **2551** zum Anschlag an der Domplatte. **2556** kehrt zum Blackout zurück.
+Über **Alle 30 Orte** ist jeder Schauplatz erreichbar, auch wenn am aktuellen Zoom einige Namen oder Nummern ausgeblendet sind. Die Chronik zeigt Ereignisse an der Stadt von 2557. **2549** öffnet die Gesamtansicht der Hecke. Von dort führen vier Nummern zu den Orten im Umland. **2550** führt zur Flut am Rathaus und **2551** zum Anschlag an der Domplatte. **2556** kehrt zum Blackout zurück, **2557** zum Stand der Karte.
 
 Von der **Coellen-Burg** (17) führt „Zum Hochschulkrater“ an den Rand des Kessels (18). „Zum Kesselgrund“ zeigt die eingestürzten Bauten auf Z18. „Zum Kraterrand“ führt zur Übersicht des Kraters zurück.
 
@@ -34,7 +34,7 @@ python tools/maps/build_coellen.py
 
 Dafür werden NumPy, Pillow, die Doyzland-Maske und die Doyzland-Kacheln Z12 benötigt. Der Export baut die deckende Übersicht aus 225 Kacheln, das Panorama, die historische Gesamtansicht, den Katalog und die Detailblätter. Kontrollpunkte verbinden die Illustrationen mit dem gemeinsamen XYZ-Raster. Z13–15 decken das Umland ab, Z16–18 die Stadt. In Lücken bleiben gröbere Blätter sichtbar. Der Puffer um das Kameragebiet hält den Kartenrand beim Ziehen außerhalb des Bildschirms. Nach einer Änderung der Landesmaske muss der Atlas neu gebaut werden.
 
-Die persönlichen Abrufe unter `/maddraxiversum/karte/ittalya/coellen/` prüfen die Freigabe von Doyzland. Die Ebene `welt` und die Prüfansicht für Kartenfeedback verwenden die vorhandenen Berechtigungsprüfungen. Auch die separat geladenen Bilder `saal` und `ring` sind geschützt. Ohne gültiges Manifest und vollständige Übersicht bleibt der Einstieg gesperrt.
+Die persönlichen Abrufe unter `/karten/erde/karte/ittalya/coellen/` prüfen die Freigabe von Doyzland. Die Ebene `welt` und die Prüfansicht für Kartenfeedback verwenden die vorhandenen Berechtigungsprüfungen. Auch die separat geladenen Bilder `saal` und `ring` sind geschützt. Ohne gültiges Manifest und vollständige Übersicht bleibt der Einstieg gesperrt.
 
 ## Prüfung und Veröffentlichung
 

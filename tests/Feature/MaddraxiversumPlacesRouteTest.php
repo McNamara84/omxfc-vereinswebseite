@@ -26,14 +26,14 @@ beforeEach(function (): void {
 });
 
 test('places match the access of the member', function (): void {
-    $url = '/maddraxiversum/orte';
+    $url = '/karten/erde/orte';
     $this->get($url)->assertRedirect(route('login'));
     $this->actingAs($this->actingMember());
     $this->getJson($url)->assertForbidden();
 
     $member = $this->unlockedMapMember(['arizona']);
     $this->actingAs($member);
-    $this->get('/maddraxiversum')->assertOk()->assertSee('data-places-url="'.url($url).'"', false)
+    $this->get('/karten/erde')->assertOk()->assertSee('data-places-url="'.url($url).'"', false)
         ->assertDontSee('data-places="', false)->assertDontSee('Jourlain');
     $places = $this->getJson($url)->assertOk()->json();
     expect(array_column($places, 'name'))->toContain('Jourlain')->not->toContain('Sjettle')
@@ -53,25 +53,25 @@ test('opening the map leaves the label positions of all places to the places req
     });
     $this->actingAs($this->unlockedMapMember(['sylvaania']));
     // Das Vorschauzeichen vor Maryland und der Ortsplan von Oorvisto stehen weiterhin in der Seite.
-    $page = $this->get('/maddraxiversum')->assertOk()->assertSee('data-place-plan="Oorvisto"', false);
+    $page = $this->get('/karten/erde')->assertOk()->assertSee('data-place-plan="Oorvisto"', false);
     expect(array_column($page->viewData('placePreviews'), 'name'))->toBe(['Insel der Höllenhunde'])
         ->and($asked)->toBe([]);
-    $this->getJson('/maddraxiversum/orte')->assertOk();
+    $this->getJson('/karten/erde/orte')->assertOk();
     expect($asked)->not->toBeEmpty();
 });
 
 test('a place plan needs its region', function (): void {
     $plan = 'data-place-plan="Oorvisto"';
     $this->actingAs($this->unlockedMapMember(['arizona']));
-    $this->get('/maddraxiversum')->assertOk()->assertDontSee($plan, false);
+    $this->get('/karten/erde')->assertOk()->assertDontSee($plan, false);
     $admin = $this->actingMember('Admin');
     $this->purchaseMaddraxiversumReward($admin);
-    $this->actingAs($admin)->get('/maddraxiversum')->assertOk()->assertSee($plan, false);
+    $this->actingAs($admin)->get('/karten/erde')->assertOk()->assertSee($plan, false);
 });
 
 test('a preview is computed only once', function (): void {
     $this->actingAs($this->unlockedMapMember([]));
-    $preview = $this->get('/maddraxiversum')->assertOk()->viewData('placePreviews');
+    $preview = $this->get('/karten/erde')->assertOk()->viewData('placePreviews');
     $written = [];
     Event::listen(KeyWritten::class, static function (KeyWritten $event) use (&$written): void {
         $written[] = $event->key;
@@ -80,7 +80,7 @@ test('a preview is computed only once', function (): void {
     Event::listen(CacheHit::class, static function (CacheHit $event) use (&$hits): void {
         $hits[] = Str::beforeLast($event->key, '.');
     });
-    expect($this->get('/maddraxiversum')->assertOk()->viewData('placePreviews'))->toBe($preview)
+    expect($this->get('/karten/erde')->assertOk()->viewData('placePreviews'))->toBe($preview)
         ->and($hits)->toContain('maddraxiversum.place-previews.v8')
         ->and(array_filter($written, static fn (string $key): bool => str_starts_with($key, 'maddraxiversum.place')))->toBe([]);
 });
@@ -95,22 +95,22 @@ test('a preview is placed like the full place', function (): void {
 test('unchanged places answer with 304', function (): void {
     $member = $this->unlockedMapMember(['arizona']);
     $this->actingAs($member);
-    $first = $this->get('/maddraxiversum/orte')->assertOk();
+    $first = $this->get('/karten/erde/orte')->assertOk();
     $etag = $first->headers->get('ETag');
     expect($etag)->not->toBeEmpty()
         ->and($first->headers->get('Cache-Control'))->toContain('private')->toContain('no-cache')->not->toContain('no-store');
 
     // Nginx schwächt den ETag beim Komprimieren ab.
     foreach ([$etag, 'W/'.$etag] as $known) {
-        $second = $this->get('/maddraxiversum/orte', ['If-None-Match' => $known])->assertStatus(304);
+        $second = $this->get('/karten/erde/orte', ['If-None-Match' => $known])->assertStatus(304);
         expect($second->getContent())->toBe('')
             ->and($second->headers->get('Cache-Control'))->toContain('private')->toContain('no-cache');
     }
 
     // 20 Baxx für Arizona, 20 für Nevada.
     $member->incrementTeamPoints(40);
-    $this->postJson(route('maddraxiversum.purchase', 'nevada'), ['cost' => 20])->assertCreated();
-    $third = $this->get('/maddraxiversum/orte', ['If-None-Match' => $etag])->assertOk();
+    $this->postJson(route('karten.erde.purchase', 'nevada'), ['cost' => 20])->assertCreated();
+    $third = $this->get('/karten/erde/orte', ['If-None-Match' => $etag])->assertOk();
     expect($third->headers->get('ETag'))->not->toBe($etag)
         ->and(array_column($third->json(), 'name'))->toContain('Las Vegas');
 });
@@ -119,10 +119,10 @@ test('review links show the places of the reviewed regions', function (): void {
     $this->actingAs($this->actingMember('Vorstand'));
     $review = app(MapFeedbackLink::class)->url(['lat' => 36.1, 'lng' => -112.1, 'zoom' => 9, 'fog' => true], ['arizona']);
     $query = '?'.parse_url($review, PHP_URL_QUERY);
-    $this->get($review)->assertOk()->assertSee('data-places-url="'.url('/maddraxiversum/orte').e($query).'"', false);
-    expect(array_column($this->getJson('/maddraxiversum/orte'.$query)->assertOk()->json(), 'name'))
+    $this->get($review)->assertOk()->assertSee('data-places-url="'.url('/karten/erde/orte').e($query).'"', false);
+    expect(array_column($this->getJson('/karten/erde/orte'.$query)->assertOk()->json(), 'name'))
         ->toContain('Jourlain')->not->toContain('Las Vegas');
-    $this->getJson('/maddraxiversum/orte?review=ungueltig')->assertForbidden();
+    $this->getJson('/karten/erde/orte?review=ungueltig')->assertForbidden();
 });
 
 test('the map page stays below 1 MB with every region', function (): void {
@@ -130,13 +130,13 @@ test('the map page stays below 1 MB with every region', function (): void {
     $admin = $this->actingMember('Admin');
     $this->purchaseMaddraxiversumReward($admin);
     $this->actingAs($admin);
-    $page = $this->get('/maddraxiversum')->assertOk();
+    $page = $this->get('/karten/erde')->assertOk();
     expect($page->viewData('regionPlans'))->toEqualCanonicalizing(array_column(MaddraxiversumRegionPlan::cases(), 'value'))
         ->and(strlen($page->getContent()))->toBeLessThan(1_048_576);
 });
 
 test('place requests are not counted as page visits', function (): void {
     $this->actingAs($this->unlockedMapMember([]));
-    $this->get('/maddraxiversum/orte')->assertOk();
+    $this->get('/karten/erde/orte')->assertOk();
     expect(DB::table('visit_counters')->count())->toBe(0);
 });

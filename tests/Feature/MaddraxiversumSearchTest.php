@@ -27,7 +27,7 @@ beforeEach(function (): void {
 test('the search costs 50 baxx, needs the base and is charged once across the map and rewards', function (): void {
     $member = $this->actingMember('Mitglied', 200);
     $search = Reward::where('slug', 'maddraxiversum-ortssuche')->sole();
-    $url = route('maddraxiversum.purchase-search');
+    $url = route('karten.erde.purchase-search');
     $this->postJson($url, ['cost' => 50])->assertUnauthorized();
     $this->actingAs($member);
     $shop = app(RewardService::class);
@@ -53,7 +53,7 @@ test('the rewards page sells the search next to the countries and cycles', funct
     $member = $this->actingMember('Ehrenmitglied', 60);
     $search = Reward::where('slug', 'maddraxiversum-ortssuche')->sole();
     $this->actingAs($member)->get('/belohnungen?bereich=maddraxiversum')->assertOk()
-        ->assertSeeInOrder(['Maddraxiversum · Länder, Reiserouten und Suche', 'Reiserouten · Kratersee', 'Ortssuche', '50 Baxx']);
+        ->assertSeeInOrder(['Karte der Erde · Länder, Reiserouten und Suche', 'Reiserouten · Kratersee', 'Ortssuche', '50 Baxx']);
     Livewire::test(BelohnungenIndex::class)->set('area', 'maddraxiversum')->call('purchase', $search->id, 50)->assertSee('Freigeschaltet');
     expect(RewardPurchase::where('user_id', $member->id)->sole()->reward_id)->toBe($search->id)
         ->and(app(RewardService::class)->getAvailableBaxx($member))->toBe(10);
@@ -61,7 +61,7 @@ test('the rewards page sells the search next to the countries and cycles', funct
 
 test('admins change the search price for both purchase paths', function (): void {
     $search = Reward::where('slug', 'maddraxiversum-ortssuche')->sole();
-    $url = route('maddraxiversum.purchase-search');
+    $url = route('karten.erde.purchase-search');
     config(['app.testing_minimal_belohnungen_admin' => false]);
     $this->actingAs($this->actingMember('Admin'));
     Livewire::test(BelohnungenAdmin::class)->assertSee('Ortssuche · 50 Baxx')
@@ -92,7 +92,7 @@ test('a sales stop keeps the search for owners and shows a notice to others unti
     Livewire::test(BelohnungenAdmin::class)->call('toggleRewardActive', $search->id);
     expect(MaddraxiversumAccess::forUser($owner)->canSearch())->toBeTrue()
         ->and(MaddraxiversumAccess::forUser($buyer)->searchOffer()['notice'])->toBe('Erscheint mit dem nächsten Update');
-    $url = route('maddraxiversum.purchase-search');
+    $url = route('karten.erde.purchase-search');
     $this->actingAs($buyer)->postJson($url, ['cost' => 50])->assertUnprocessable()
         ->assertJsonPath('searchOffer.notice', 'Erscheint mit dem nächsten Update');
     $this->actingAs($admin);
@@ -150,7 +150,7 @@ test('the search migration restores a rolled back offer while preserving admin d
 });
 
 test('present-day names accompany only unlocked searches and labels that reach the client', function (): void {
-    $url = '/maddraxiversum/karte/ittalya/beschriftungen';
+    $url = '/karten/erde/karte/ittalya/beschriftungen';
     $this->actingAs($member = $this->unlockedMapMember([]));
     $this->getJson($url)->assertOk()->assertJsonMissingPath('searchNames');
     $this->grantMapSearch($member);
@@ -181,31 +181,31 @@ test('present-day place names follow the search and the visibility of their plac
 
 test('only an unlocked search puts the search field on the map', function (): void {
     $field = 'id="map-search"';
-    $this->actingAs($this->actingMember())->get('/maddraxiversum')->assertOk()->assertDontSee($field, false);
+    $this->actingAs($this->actingMember())->get('/karten/erde')->assertOk()->assertDontSee($field, false);
     $this->actingAs($member = $this->unlockedMapMember());
-    $this->get('/maddraxiversum')->assertOk()->assertDontSee($field, false);
+    $this->get('/karten/erde')->assertOk()->assertDontSee($field, false);
     $this->grantMapSearch($member);
-    $this->get('/maddraxiversum')->assertOk()->assertSee($field, false);
+    $this->get('/karten/erde')->assertOk()->assertSee($field, false);
 
     $this->actingAs($admin = $this->actingMember('Admin'));
     $this->purchaseMaddraxiversumReward($admin);
     $this->grantMapSearch($admin);
-    $this->get('/maddraxiversum')->assertOk()->assertSee($field, false);
+    $this->get('/karten/erde')->assertOk()->assertSee($field, false);
     $review = app(MapFeedbackLink::class)->url(['lat' => 44, 'lng' => 11, 'zoom' => 9, 'fog' => true], [], []);
     $this->get($review)->assertOk()->assertDontSee($field, false);
 });
 
 test('the map offers the search on its own once every country and cycle is owned', function (): void {
-    $parts = ['data-search-offer=', 'data-search-purchase="'.route('maddraxiversum.purchase-search').'"', 'data-country-dialog'];
+    $parts = ['data-search-offer=', 'data-search-purchase="'.route('karten.erde.purchase-search').'"', 'data-country-dialog'];
     $this->actingAs($member = $this->unlockedMapMember(cycles: array_keys(MaddraxiversumAccess::CYCLES)));
-    $page = $this->get('/maddraxiversum')->assertOk();
+    $page = $this->get('/karten/erde')->assertOk();
     foreach ($parts as $part) {
         $page->assertSee($part, false);
     }
     expect($page->viewData('searchOffer'))->toMatchArray(['title' => 'Ortssuche', 'cost' => 50]);
 
     $this->grantMapSearch($member);
-    $page = $this->get('/maddraxiversum')->assertOk();
+    $page = $this->get('/karten/erde')->assertOk();
     foreach ($parts as $part) {
         $page->assertDontSee($part, false);
     }

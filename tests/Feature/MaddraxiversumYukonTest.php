@@ -20,25 +20,25 @@ beforeEach(function (): void {
 test('Yukon costs 20 Baxx independently of British Columbia and the Expedition', function (): void {
     $member = $this->actingMember('Ehrenmitglied', 20);
     $this->actingAs($member);
-    $map = $this->get('/maddraxiversum')->assertOk();
+    $map = $this->get('/karten/erde')->assertOk();
     $this->assertRegionPlanLocked($map, 'yukon');
     /** @var list<array{country: string, title: string, cost: int}> $offers */
     $offers = $map->viewData('offers');
     expect(collect($offers)->sole('country', 'yukon'))
         ->toMatchArray(['title' => 'Yukon-Territorium', 'cost' => 20]);
-    $plan = route('maddraxiversum.yukon', ['ittalya', 'mayo']);
+    $plan = route('karten.erde.yukon', ['ittalya', 'mayo']);
     $this->get($plan)->assertForbidden();
-    $this->get(route('maddraxiversum.yukon', ['ittalya', 'turm']))->assertForbidden();
-    $purchase = route('maddraxiversum.purchase', 'yukon');
+    $this->get(route('karten.erde.yukon', ['ittalya', 'turm']))->assertForbidden();
+    $purchase = route('karten.erde.purchase', 'yukon');
     $this->postJson($purchase, ['cost' => 10])->assertUnprocessable();
     $this->postJson($purchase, ['cost' => 20])->assertCreated()->assertExactJson(['cost' => 20]);
     $this->postJson($purchase, ['cost' => 20])->assertUnprocessable();
     expect(app(RewardService::class)->getAvailableBaxx($member))->toBe(0);
-    $map = $this->get('/maddraxiversum')->assertOk();
+    $map = $this->get('/karten/erde')->assertOk();
     expect($map->viewData('regionPlans'))->toBe(['yukon']);
     /** @var list<array{name: string, minZoom: int, planAtlas?: string, cityPlan?: string}> $allPlaces */
     $allPlaces = $this->mapPlaces();
-    $this->getJson(route('maddraxiversum.journeys', 'ittalya'))->assertOk()
+    $this->getJson(route('karten.erde.journeys', 'ittalya'))->assertOk()
         ->assertDontSee('Citysphere 01')->assertDontSee('Autofriedhof');
     $places = collect($allPlaces)->where('planAtlas', 'yukon');
 
@@ -48,11 +48,11 @@ test('Yukon costs 20 Baxx independently of British Columbia and the Expedition',
             'Grotte am Stewart' => 12, 'Wasserfall am Porcupine' => 10,
         ])->and(array_column($allPlaces, 'name'))->not->toContain('Wenkuuwa', 'Mayo', 'Central Tower', 'Fort McPherson');
     $this->get($plan)->assertOk()->assertHeader('Content-Type', 'image/webp');
-    $this->get(route('maddraxiversum.yukon', ['welt', 'mayo']))->assertForbidden();
-    $this->get(route('maddraxiversum.britisch-kolumbien', ['ittalya', 'turm']))->assertForbidden();
+    $this->get(route('karten.erde.yukon', ['welt', 'mayo']))->assertForbidden();
+    $this->get(route('karten.erde.britisch-kolumbien', ['ittalya', 'turm']))->assertForbidden();
 
     /** @var array<int, list<array{name: string, focus?: array<string, int|float>}>> $labels */
-    $labels = $this->getJson(route('maddraxiversum.labels', 'ittalya'))->assertOk()->json('levels');
+    $labels = $this->getJson(route('karten.erde.labels', 'ittalya'))->assertOk()->json('levels');
     foreach ([5, 6, 7, 8] as $zoom) {
         $label = collect($labels[$zoom])->sole('name', 'Yukon-Territorium');
         expect($label['focus'] ?? null)
@@ -62,7 +62,7 @@ test('Yukon costs 20 Baxx independently of British Columbia and the Expedition',
 
 test('Yukon keeps its historical sections navigable with or without the Expedition', function (): void {
     $this->actingAs($this->unlockedMapMember(['britisch-kolumbien'], [3]));
-    $url = route('maddraxiversum.yukon', ['ittalya', 'flusskurs']);
+    $url = route('karten.erde.yukon', ['ittalya', 'flusskurs']);
     $this->get($url)->assertForbidden();
     foreach ([[], [3]] as $cycles) {
         $this->actingAs($this->unlockedMapMember(['yukon'], $cycles));
@@ -79,12 +79,12 @@ test('Yukon keeps its historical sections navigable with or without the Expediti
             ->and(array_column($sections, 'worldLabels'))->toBeEmpty()
             ->and(isset($atlas['sites']['lagerpunkt']))->toBe((bool) $cycles)
             ->and(isset($sections['verfolgung']))->toBe((bool) $cycles)
-            ->and($sections['mayo']['year'])->toBe('2556')
+            ->and($sections['mayo']['year'])->toBe('2557')
             ->and($sections['labor']['year'])->toBe('2011')
             ->and($sections['dorf']['year'])->toBe('vor 2517');
         foreach (['kuppel' => 8, 'turm' => 8, 'labor' => 7, 'bunker' => 4, 'dorf' => 2, 'wasserfall' => 2] as $id => $count) {
             expect(array_column($sections[$id]['points'], 'pinNumber'))->toBe(range(1, $count));
-            $this->get(route('maddraxiversum.yukon', ['ittalya', $id]))->assertOk()->assertHeader('Content-Type', 'image/webp');
+            $this->get(route('karten.erde.yukon', ['ittalya', $id]))->assertOk()->assertHeader('Content-Type', 'image/webp');
         }
         foreach ($sections as $section) {
             $image = $section['diagramImage'] ?? $section['mapImage'] ?? null;
@@ -109,7 +109,7 @@ test('Yukon keeps its historical sections navigable with or without the Expediti
         }
         if (! $cycles) {
             $this->get($url)->assertNotFound();
-            $this->get(route('maddraxiversum.yukon', ['ittalya', 'seil']))->assertNotFound();
+            $this->get(route('karten.erde.yukon', ['ittalya', 'seil']))->assertNotFound();
         }
     }
     $result = $this->get($url)->assertOk();
@@ -181,7 +181,7 @@ test('MX 65 follows the Stewart to Mayo and MX 68 separates the raft from its pu
         ->and($rescue['path'])->toContain([67.416092, -140.93502])
         ->and(array_last($rescue['path']))->toBe($legs->where('book', 69)->sole('mode', 'land')['path'][0]);
 
-    $url = route('maddraxiversum.journeys', 'ittalya');
+    $url = route('karten.erde.journeys', 'ittalya');
     $this->actingAs($this->unlockedMapMember(['britisch-kolumbien'], [3]))->getJson($url)
         ->assertOk()->assertDontSee('Citysphere 01')->assertDontSee('Autofriedhof');
     $json = $this->actingAs($this->unlockedMapMember(['yukon'], [3]))->getJson($url)->assertOk()

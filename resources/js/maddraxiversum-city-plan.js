@@ -171,7 +171,7 @@ export function mountCityPlan(dialog, catalog, labelsToggle, fogToggle, signal) 
             mark.setAttribute('aria-pressed', String(mark.dataset.site === point?.site));
         }
         find('[data-plan-title]').textContent = item.title;
-        const date = item.year ?? section.year ?? '2556';
+        const date = item.year ?? section.year ?? '2557';
         if (year) year.textContent = date;
         find('[data-plan-kind]').textContent = item.caption ?? (item.category ?? (point ? kinds[item.kind] : 'Stadtplan')) + '   /   ' + date;
         find('[data-plan-description]').textContent = item.description;

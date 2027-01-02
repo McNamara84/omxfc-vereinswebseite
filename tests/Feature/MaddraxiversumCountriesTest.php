@@ -41,19 +41,19 @@ beforeEach(function (): void {
 test('the base costs 100 and countries cannot be bought ahead of it', function (): void {
     $base = Reward::where('slug', 'maddraxiversum')->sole();
     $country = Reward::where('slug', 'maddraxiversum-beljeq')->sole();
-    $url = route('maddraxiversum.purchase', 'beljeq');
+    $url = route('karten.erde.purchase', 'beljeq');
     $this->postJson($url, ['cost' => 10])->assertUnauthorized();
     $user = $this->actingMember('Mitglied', 99);
-    $this->actingAs($user)->get('/maddraxiversum')->assertOk()->assertViewHas('showMap', false)
+    $this->actingAs($user)->get('/karten/erde')->assertOk()->assertViewHas('showMap', false)
         ->assertDontSee('data-country-offers')->assertDontSee('data-places');
     $this->postJson($url, ['cost' => 10])->assertUnprocessable()->assertJsonPath('offers', []);
-    $this->postJson(route('maddraxiversum.purchase', 'ittalya'), ['cost' => 1])->assertNotFound();
-    $this->postJson(route('maddraxiversum.purchase', 'danmaak'), ['cost' => 1])->assertNotFound();
+    $this->postJson(route('karten.erde.purchase', 'ittalya'), ['cost' => 1])->assertNotFound();
+    $this->postJson(route('karten.erde.purchase', 'danmaak'), ['cost' => 1])->assertNotFound();
     $this->postJson($url, [])->assertJsonValidationErrors('cost');
     $this->postJson($url.'?review=x', ['cost' => 10])->assertForbidden();
     $service = app(RewardService::class);
     expect(fn () => $service->purchaseReward($user, $country))->toThrow(ValidationException::class);
-    Livewire::test(BelohnungenIndex::class)->set('area', 'maddraxiversum')->assertSee('Zuerst Maddraxiversum freischalten')
+    Livewire::test(BelohnungenIndex::class)->set('area', 'maddraxiversum')->assertSee('Zuerst „Karte der Erde“ freischalten')
         ->call('purchase', $country->id, 10)->call('purchase', $base->id, 100);
     expect(RewardPurchase::where('user_id', $user->id)->count())->toBe(0);
     $user->incrementTeamPoints(1);
@@ -79,34 +79,34 @@ test('the catalogue and fog charge the same wallet only once in any order', func
     $suizza = $rewards['maddraxiversum-suizza'];
     $service = app(RewardService::class);
     $this->get('/belohnungen?bereich=maddraxiversum')->assertOk()
-        ->assertSeeInOrder(['Grundzugang', '100 Baxx', 'Maddraxiversum · Länder, Reiserouten und Suche', 'Suizza', 'Doyzland', 'Beljeq', 'Fraace', 'Britana', 'Sveedi', 'Thul’Izela', 'New York (Bundesstaat)', 'New Jersey', 'Sylvaania', 'District of Columbia']);
+        ->assertSeeInOrder(['Grundzugang', '100 Baxx', 'Karte der Erde · Länder, Reiserouten und Suche', 'Suizza', 'Doyzland', 'Beljeq', 'Fraace', 'Britana', 'Sveedi', 'Thul’Izela', 'New York (Bundesstaat)', 'New Jersey', 'Sylvaania', 'District of Columbia']);
     Livewire::test(BelohnungenIndex::class)->set('area', 'maddraxiversum')->set('categoryFilter', 'Maddraxiversum')
         ->call('purchase', $base->id)->call('purchase', $base->id, 1);
     expect($service->getAvailableBaxx($user))->toBe(145);
     Livewire::test(BelohnungenIndex::class)->set('area', 'maddraxiversum')->call('purchase', $base->id, 100)
-        ->assertSee('5 Baxx fehlen')->assertDontSee('Zuerst Maddraxiversum freischalten');
+        ->assertSee('5 Baxx fehlen')->assertDontSee('Zuerst „Karte der Erde“ freischalten');
     expect($service->getAvailableBaxx($user))->toBe(45);
-    $this->get('/maddraxiversum/orte')->assertOk()->assertSee(['Neu-Drytor', 'En’jak'])
+    $this->get('/karten/erde/orte')->assertOk()->assertSee(['Neu-Drytor', 'En’jak'])
         ->assertDontSee(['Kalskroona', 'Züri', 'Amerdaam', 'Plymeth']);
-    $initial = $this->get('/maddraxiversum')->assertOk()->assertDontSee(['Kalskroona', 'Züri', 'Amerdaam', 'Plymeth']);
+    $initial = $this->get('/karten/erde')->assertOk()->assertDontSee(['Kalskroona', 'Züri', 'Amerdaam', 'Plymeth']);
     expect($initial->headers->get('Cache-Control'))->toContain('private', 'no-store')
         ->and($this->mapPlaces())->toHaveCount(71)
         ->and(array_column($initial->viewData('offers'), 'cost'))->toBe($countryPrices)
         ->and(array_column($initial->viewData('cycleOffers'), 'cost'))->toBe([10, 10, 10]);
-    $url = route('maddraxiversum.purchase', 'sveedi');
+    $url = route('karten.erde.purchase', 'sveedi');
     $this->postJson($url, ['cost' => 25])->assertCreated()->assertExactJson(['cost' => 25]);
     $this->postJson($url, ['cost' => 25])->assertUnprocessable()->assertJsonCount(count(MaddraxiversumAccess::COUNTRIES) - 1, 'offers');
     Livewire::test(BelohnungenIndex::class)->set('area', 'maddraxiversum')->call('purchase', $sveedi->id, 25);
     expect($service->getAvailableBaxx($user))->toBe(20);
-    $this->get('/maddraxiversum/orte')->assertOk()->assertSee('Kalskroona')->assertDontSee(['Züri', 'Kobenhachen']);
-    $map = $this->get('/maddraxiversum')->assertOk()->assertDontSee(['Züri', 'Kobenhachen']);
+    $this->get('/karten/erde/orte')->assertOk()->assertSee('Kalskroona')->assertDontSee(['Züri', 'Kobenhachen']);
+    $map = $this->get('/karten/erde')->assertOk()->assertDontSee(['Züri', 'Kobenhachen']);
     expect($this->mapPlaces())->toHaveCount(84)
         ->and(array_column($map->viewData('offers'), 'country'))->not->toContain('sveedi');
     Livewire::test(BelohnungenIndex::class)->set('area', 'maddraxiversum')->call('purchase', $suizza->id, 20)
         ->set('filter', 'freigeschaltet')->assertSee('Suizza')->assertSee('Sveedi')->assertDontSee('Doyzland');
-    $this->postJson(route('maddraxiversum.purchase', 'suizza'), ['cost' => 20])->assertUnprocessable();
-    $map = $this->actingAs($user->fresh())->get('/maddraxiversum')->assertOk();
-    $this->get('/maddraxiversum/orte')->assertOk()->assertSee(['Kalskroona', 'Züri']);
+    $this->postJson(route('karten.erde.purchase', 'suizza'), ['cost' => 20])->assertUnprocessable();
+    $map = $this->actingAs($user->fresh())->get('/karten/erde')->assertOk();
+    $this->get('/karten/erde/orte')->assertOk()->assertSee(['Kalskroona', 'Züri']);
     expect($this->mapPlaces())->toHaveCount(89)
         ->and($map->viewData('offers'))->toHaveCount(count(MaddraxiversumAccess::COUNTRIES) - 2)
         ->and($service->getAvailableBaxx($user))->toBe(0)
@@ -123,14 +123,14 @@ test('honorary membership grants only the base and country purchases survive los
     $base->update(['is_active' => false]);
     Livewire::test(BelohnungenIndex::class)->set('area', 'maddraxiversum')->assertSee('Grundzugang als Ehrenmitglied');
     $base->update(['is_active' => true]);
-    $this->postJson(route('maddraxiversum.purchase', 'britana'), ['cost' => 50])->assertCreated();
-    $this->get('/maddraxiversum/orte')->assertOk()->assertSee(['Plymeth', 'Subplymouth II'])->assertDontSee(['Caalaj', 'Le Havre']);
-    $this->get('/maddraxiversum')->assertOk()->assertDontSee(['Caalaj', 'Le Havre']);
+    $this->postJson(route('karten.erde.purchase', 'britana'), ['cost' => 50])->assertCreated();
+    $this->get('/karten/erde/orte')->assertOk()->assertSee(['Plymeth', 'Subplymouth II'])->assertDontSee(['Caalaj', 'Le Havre']);
+    $this->get('/karten/erde')->assertOk()->assertDontSee(['Caalaj', 'Le Havre']);
     expect($this->mapPlaces())->toHaveCount(117)->and($service->getAvailableBaxx($user))->toBe(100);
     Team::membersTeam()->users()->updateExistingPivot($user->id, ['role' => 'Mitglied']);
-    $this->actingAs($user->fresh())->get('/maddraxiversum')->assertViewHas('showMap', false);
+    $this->actingAs($user->fresh())->get('/karten/erde')->assertViewHas('showMap', false);
     Livewire::test(BelohnungenIndex::class)->set('area', 'maddraxiversum')->assertSee('Gekauft · Grundzugang fehlt')->call('purchase', $base->id, 100);
-    $this->get('/maddraxiversum/orte')->assertOk()->assertSee('Plymeth');
+    $this->get('/karten/erde/orte')->assertOk()->assertSee('Plymeth');
     expect($service->getAvailableBaxx($user))->toBe(0);
 });
 
@@ -144,18 +144,18 @@ test('only honorary membership in the club grants the base while a working group
     $member->forceFill(['current_team_id' => $group->id])->save();
     $base = Reward::where('slug', MaddraxiversumAccess::BASE)->sole();
 
-    $this->actingAs($honorary->fresh())->get('/maddraxiversum')->assertViewHas('showMap', true);
+    $this->actingAs($honorary->fresh())->get('/karten/erde')->assertViewHas('showMap', true);
     Livewire::test(BelohnungenIndex::class)->set('area', 'maddraxiversum')->assertSee('Grundzugang als Ehrenmitglied')->call('purchase', $base->id, 100);
     $this->assertDatabaseMissing('reward_purchases', ['user_id' => $honorary->id, 'reward_id' => $base->id]);
-    $this->postJson(route('maddraxiversum.purchase', 'suizza'), ['cost' => 20])->assertCreated();
+    $this->postJson(route('karten.erde.purchase', 'suizza'), ['cost' => 20])->assertCreated();
     $base->update(['is_active' => false]);
     Livewire::test(BelohnungenIndex::class)->set('area', 'maddraxiversum')->assertSee('Grundzugang als Ehrenmitglied')->assertDontSee('Gekauft · Grundzugang fehlt');
-    $this->get('/maddraxiversum/orte')->assertOk()->assertSee('Züri');
+    $this->get('/karten/erde/orte')->assertOk()->assertSee('Züri');
     expect(app(RewardService::class)->getAvailableBaxx($honorary))->toBe(100);
 
-    $this->actingAs($member->fresh())->get('/maddraxiversum')->assertViewHas('showMap', false);
+    $this->actingAs($member->fresh())->get('/karten/erde')->assertViewHas('showMap', false);
     Livewire::test(BelohnungenIndex::class)->set('area', 'maddraxiversum')->assertDontSee('Grundzugang als Ehrenmitglied');
-    $this->postJson(route('maddraxiversum.purchase', 'suizza'), ['cost' => 20])->assertUnprocessable();
+    $this->postJson(route('karten.erde.purchase', 'suizza'), ['cost' => 20])->assertUnprocessable();
 });
 
 test('deactivation preserves ownership, a base refund suspends it and a country refund removes it', function (): void {
@@ -167,22 +167,22 @@ test('deactivation preserves ownership, a base refund suspends it and a country 
     $first = $service->purchaseReward($user, $base);
     $second = $service->purchaseReward($user, $suizza);
     $suizza->update(['is_active' => false]);
-    $this->actingAs($user)->get('/maddraxiversum/orte')->assertOk()->assertSee('Züri');
+    $this->actingAs($user)->get('/karten/erde/orte')->assertOk()->assertSee('Züri');
     Livewire::test(BelohnungenIndex::class)->set('area', 'maddraxiversum')->set('filter', 'freigeschaltet')->assertSee('Suizza');
     $service->refundPurchase($first, $admin);
-    $this->get('/maddraxiversum')->assertViewHas('showMap', false);
-    $this->get('/maddraxiversum/orte')->assertForbidden();
-    $this->get('/maddraxiversum/karte/ittalya/0/0/0')->assertForbidden();
+    $this->get('/karten/erde')->assertViewHas('showMap', false);
+    $this->get('/karten/erde/orte')->assertForbidden();
+    $this->get('/karten/erde/karte/ittalya/0/0/0')->assertForbidden();
     expect($service->getAvailableBaxx($user))->toBe(100);
     $service->purchaseReward($user, $base);
-    $this->get('/maddraxiversum/orte')->assertOk()->assertSee('Züri');
+    $this->get('/karten/erde/orte')->assertOk()->assertSee('Züri');
     $service->refundPurchase($second, $admin);
-    $this->get('/maddraxiversum')->assertDontSee('Züri')->assertSee('Suizza')->assertSee('Erscheint mit dem nächsten Update');
-    $this->get('/maddraxiversum/orte')->assertOk()->assertDontSee('Züri');
-    $this->postJson(route('maddraxiversum.purchase', 'suizza'), ['cost' => 20])->assertUnprocessable();
+    $this->get('/karten/erde')->assertDontSee('Züri')->assertSee('Suizza')->assertSee('Erscheint mit dem nächsten Update');
+    $this->get('/karten/erde/orte')->assertOk()->assertDontSee('Züri');
+    $this->postJson(route('karten.erde.purchase', 'suizza'), ['cost' => 20])->assertUnprocessable();
     expect($service->getAvailableBaxx($user))->toBe(20);
     $suizza->update(['is_active' => true]);
-    $this->postJson(route('maddraxiversum.purchase', 'suizza'), ['cost' => 20])->assertCreated();
+    $this->postJson(route('karten.erde.purchase', 'suizza'), ['cost' => 20])->assertCreated();
     expect($service->getAvailableBaxx($user))->toBe(0);
 });
 
@@ -193,20 +193,20 @@ test('admin prices apply to both purchase paths, stale confirmations never charg
     $buyer = $this->actingMember('Ehrenmitglied', 15);
     $this->actingAs($buyer)->get('/belohnungen/admin')->assertForbidden();
     Livewire::test(BelohnungenAdmin::class)->assertForbidden();
-    $this->actingAs($this->actingMember('Admin'))->get('/maddraxiversum')->assertViewHas('showMap', false);
+    $this->actingAs($this->actingMember('Admin'))->get('/karten/erde')->assertViewHas('showMap', false);
     Livewire::test(BelohnungenAdmin::class)->call('openEditReward', $reward->id)
         ->set('rewardCostBaxx', 0)->call('saveReward')->assertHasErrors('rewardCostBaxx')
         ->set('rewardCostBaxx', 15)->call('saveReward')->assertHasNoErrors();
     expect($reward->fresh()->cost_baxx)->toBe(15)->and($purchase->fresh()->cost_baxx)->toBe(10);
-    $this->actingAs($buyer)->postJson(route('maddraxiversum.purchase', 'beljeq'), ['cost' => 10])
+    $this->actingAs($buyer)->postJson(route('karten.erde.purchase', 'beljeq'), ['cost' => 10])
         ->assertUnprocessable()->assertJsonPath('offers.2.cost', 15)->assertJsonPath('wallet.availableBaxx', 15);
     Livewire::test(BelohnungenIndex::class)->set('area', 'maddraxiversum')->call('purchase', $reward->id, 10)
         ->assertSee("reviewPurchase({$reward->id}, 15)", false);
     $service = app(RewardService::class);
     expect(fn () => $service->purchaseReward($buyer, $reward, 10))->toThrow(ValidationException::class)
         ->and($service->getAvailableBaxx($buyer))->toBe(15)
-        ->and($this->get('/maddraxiversum')->viewData('offers')[2]['cost'])->toBe(15);
-    $this->postJson(route('maddraxiversum.purchase', 'beljeq'), ['cost' => 15])->assertCreated();
+        ->and($this->get('/karten/erde')->viewData('offers')[2]['cost'])->toBe(15);
+    $this->postJson(route('karten.erde.purchase', 'beljeq'), ['cost' => 15])->assertCreated();
     expect($service->getAvailableBaxx($buyer))->toBe(0);
 });
 
@@ -237,7 +237,7 @@ test('a migration and seeding preserve old purchases, country prices and manual 
         ->and($country->fresh()->is_active)->toBeFalse()
         ->and(Reward::active()->whereIn('slug', MaddraxiversumAccess::slugs())->count())->toBe(count(MaddraxiversumAccess::slugs()) - 1)
         ->and(app(RewardService::class)->getAvailableBaxx($user))->toBe(0);
-    $map = $this->actingAs($user)->get('/maddraxiversum')->assertOk();
+    $map = $this->actingAs($user)->get('/karten/erde')->assertOk();
     expect($this->mapPlaces())->toHaveCount(71)->and($map->viewData('offers'))->toHaveCount(count(MaddraxiversumAccess::COUNTRIES))
         ->and($map->viewData('offers')[2]['notice'])->toBe('Erscheint mit dem nächsten Update');
     $region->update(['is_active' => false]);
@@ -281,7 +281,7 @@ test('a migration and seeding preserve old purchases, country prices and manual 
 
 test('each country can be purchased first from the map at its own price', function (string $country, int $price): void {
     $user = $this->actingMember('Ehrenmitglied', $price);
-    $this->actingAs($user)->postJson(route('maddraxiversum.purchase', $country), ['cost' => $price])
+    $this->actingAs($user)->postJson(route('karten.erde.purchase', $country), ['cost' => $price])
         ->assertCreated()->assertExactJson(['cost' => $price]);
     $access = MaddraxiversumAccess::forUser($user);
     $purchase = RewardPurchase::where('user_id', $user->id)->sole();

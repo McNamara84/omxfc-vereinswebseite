@@ -19,17 +19,17 @@ beforeEach(function (): void {
 });
 
 test('Thul’Izela unlocks the three island sites and the local stages of MX 28 together', function (): void {
-    $journeys = route('maddraxiversum.journeys', 'ittalya');
-    $labels = route('maddraxiversum.labels', 'ittalya');
-    $tile = '/maddraxiversum/karte/ittalya/12/1799/1089';
+    $journeys = route('karten.erde.journeys', 'ittalya');
+    $labels = route('karten.erde.labels', 'ittalya');
+    $tile = '/karten/erde/karte/ittalya/12/1799/1089';
     $this->actingAs($this->unlockedMapMember(['sveedi'], [2]));
-    $this->get('/maddraxiversum')->assertDontSee('Thul’reygavee')->assertDontSee('Lager der Izekos')->assertDontSee('Eiskuppel');
-    $this->get('/maddraxiversum/orte')->assertOk()->assertDontSee(['Thul’reygavee', 'Lager der Izekos', 'Eiskuppel']);
+    $this->get('/karten/erde')->assertDontSee('Thul’reygavee')->assertDontSee('Lager der Izekos')->assertDontSee('Eiskuppel');
+    $this->get('/karten/erde/orte')->assertOk()->assertDontSee(['Thul’reygavee', 'Lager der Izekos', 'Eiskuppel']);
     $this->getJson($journeys)->assertOk()->assertDontSee('Arena der Götter')->assertDontSee('Izekos');
     $this->getJson($labels)->assertOk()->assertDontSee('Hvuravellir');
     $hidden = imagecreatefromstring($this->get($tile)->assertOk()->streamedContent());
     expect(imagecolorat($hidden, 214, 18))->toBe(0);
-    $coast = imagecreatefromstring($this->get('/maddraxiversum/karte/ittalya/6/28/17')->assertOk()->streamedContent());
+    $coast = imagecreatefromstring($this->get('/karten/erde/karte/ittalya/6/28/17')->assertOk()->streamedContent());
     expect(imagecolorat($coast, 48, 16))->toBe(0)
         ->and(imagecolorat($coast, 48, 155))->toBeGreaterThan(0);
 
@@ -37,7 +37,7 @@ test('Thul’Izela unlocks the three island sites and the local stages of MX 28 
     $this->grantJourneyCycles($buyer, [2]);
     $this->actingAs($buyer);
     $base = array_column($this->mapPlaces(), 'name');
-    $this->postJson(route('maddraxiversum.purchase', 'thul-izela'), ['cost' => 10])
+    $this->postJson(route('karten.erde.purchase', 'thul-izela'), ['cost' => 10])
         ->assertCreated()->assertExactJson(['cost' => 10]);
     expect(app(RewardService::class)->getAvailableBaxx($buyer))->toBe(0);
     $visible = imagecreatefromstring($this->get($tile)->assertOk()->streamedContent());
@@ -71,13 +71,13 @@ test('the Potomac, Waashton and the selected west bank sites require the separat
     $member = $this->actingMember('Ehrenmitglied', 50);
     $this->grantJourneyCycles($member, [2]);
     $this->actingAs($member);
-    $purchase = route('maddraxiversum.purchase', 'district-of-columbia');
-    $plan = '/maddraxiversum/karte/ittalya/waashton/pentagon';
-    $world = '/maddraxiversum/karte/welt/waashton/pentagon';
-    $journeys = route('maddraxiversum.journeys', 'ittalya');
-    $tile = '/maddraxiversum/karte/ittalya/12/1171/1567';
-    $page = $this->get('/maddraxiversum')->assertOk()->assertSee('District of Columbia')->assertDontSee('Foggy Bottom');
-    $this->get('/maddraxiversum/orte')->assertOk()->assertDontSee('Foggy Bottom');
+    $purchase = route('karten.erde.purchase', 'district-of-columbia');
+    $plan = '/karten/erde/karte/ittalya/waashton/pentagon';
+    $world = '/karten/erde/karte/welt/waashton/pentagon';
+    $journeys = route('karten.erde.journeys', 'ittalya');
+    $tile = '/karten/erde/karte/ittalya/12/1171/1567';
+    $page = $this->get('/karten/erde')->assertOk()->assertSee('District of Columbia')->assertDontSee('Foggy Bottom');
+    $this->get('/karten/erde/orte')->assertOk()->assertDontSee('Foggy Bottom');
     $this->assertRegionPlanLocked($page, 'waashton');
     $this->get($plan)->assertForbidden();
     $this->get($world)->assertForbidden();
@@ -89,9 +89,9 @@ test('the Potomac, Waashton and the selected west bank sites require the separat
     $this->postJson($purchase, ['cost' => 50])->assertUnprocessable();
     expect(app(RewardService::class)->getAvailableBaxx($member))->toBe(0);
 
-    $map = $this->get('/maddraxiversum')->assertOk();
+    $map = $this->get('/karten/erde')->assertOk();
     expect($map->viewData('regionPlans'))->toBe(['waashton']);
-    $this->get('/maddraxiversum/plan/waashton')->assertOk()->assertSee('data-city-plan')->assertSee('Foggy Bottom');
+    $this->get('/karten/erde/plan/waashton')->assertOk()->assertSee('data-city-plan')->assertSee('Foggy Bottom');
     $places = collect($this->mapPlaces())->whereNotNull('cityPlan')->keyBy('name');
     expect($places->keys()->all())->toEqualCanonicalizing([
         'Waashton', 'Pentagon-Bunker', 'Hydritenstation', 'Maarina am Tidal Basin', 'Mayfair', 'Eerokaar', 'Takeo Industries',
@@ -116,7 +116,7 @@ test('the Potomac, Waashton and the selected west bank sites require the separat
     expect($fog->contains(38.88, -77.11))->toBeFalse()
         ->and($fog->contains(39.04, -77.05))->toBeFalse();
     $this->get($world)->assertForbidden();
-    $this->get('/maddraxiversum/karte/ittalya/waashton/unknown')->assertNotFound();
+    $this->get('/karten/erde/karte/ittalya/waashton/unknown')->assertNotFound();
     $response = $this->get($plan)->assertOk()->assertHeader('Content-Type', 'image/webp');
     $image = imagecreatefromstring($response->streamedContent());
     expect($response->headers->get('Cache-Control'))->toContain('private', 'no-store')
@@ -135,8 +135,8 @@ test('Waashton plan access follows the reviewed map and the active layer', funct
     $admin = $this->actingMember('Admin');
     $this->purchaseMaddraxiversumReward($admin);
     $this->actingAs($admin);
-    $fog = route('maddraxiversum.waashton', ['ittalya', 'stadtplan']);
-    $world = route('maddraxiversum.waashton', ['welt', 'stadtplan']);
+    $fog = route('karten.erde.waashton', ['ittalya', 'stadtplan']);
+    $world = route('karten.erde.waashton', ['welt', 'stadtplan']);
     $this->get($fog)->assertForbidden();
     $this->get($world)->assertOk()->assertHeader('Content-Type', 'image/webp');
 
@@ -145,12 +145,12 @@ test('Waashton plan access follows the reviewed map and the active layer', funct
     $link = app(MapFeedbackLink::class);
     $without = $link->url($position, []);
     expect($this->get($without)->assertOk()->viewData('regionPlans'))->toBe([]);
-    $this->get('/maddraxiversum/plan/waashton?'.parse_url($without, PHP_URL_QUERY))->assertForbidden();
+    $this->get('/karten/erde/plan/waashton?'.parse_url($without, PHP_URL_QUERY))->assertForbidden();
     $this->get($fog.'?'.parse_url($without, PHP_URL_QUERY))->assertForbidden();
     $with = $link->url($position, ['district-of-columbia']);
     $query = '?'.parse_url($with, PHP_URL_QUERY);
     expect($this->get($with)->assertOk()->viewData('regionPlans'))->toBe(['waashton']);
-    $this->get('/maddraxiversum/plan/waashton'.$query)->assertOk()->assertSee('data-city-plan')->assertDontSee('data-plan-fog');
+    $this->get('/karten/erde/plan/waashton'.$query)->assertOk()->assertSee('data-city-plan')->assertDontSee('data-plan-fog');
     $this->get($fog.$query)->assertOk()->assertHeader('Content-Type', 'image/webp');
     $this->get($world.$query)->assertForbidden();
     $this->get($fog)->assertForbidden();

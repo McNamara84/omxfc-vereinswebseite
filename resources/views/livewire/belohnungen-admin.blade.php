@@ -44,7 +44,7 @@
                     </div>
                 </x-ui.panel>
 
-                <x-ui.panel title="Maddraxiversum · Länder, Reiserouten und Suche" class="mb-6">
+                <x-ui.panel title="Karte der Erde · Länder, Reiserouten und Suche" class="mb-6">
                     <p class="mb-3 text-sm">Preisänderungen gelten für neue Käufe auf der Karte und unter Belohnungen.
                         Inaktive Angebote zeigen „{{ \App\Services\MaddraxiversumAccess::COMING_SOON }}“. Bestehende Freischaltungen bleiben erhalten.</p>
                     @php($mapOffers = $this->rewards->whereIn('slug', \App\Services\MaddraxiversumAccess::extensionSlugs())->where('disabled_by_rollback', false))

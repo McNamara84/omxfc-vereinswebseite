@@ -9,7 +9,7 @@
         "minZoom": 14,
         "zoom": 16,
         "location": "real",
-        "state": "überliefert bis 2520, für 2556 fortgeschrieben",
+        "state": "überliefert bis 2520, für 2557 fortgeschrieben",
         "reference": [9.19139, 45.46417],
         "anchors": [[700, 266]]
     },
@@ -36,7 +36,7 @@
         "minZoom": 15,
         "zoom": 17,
         "location": "real",
-        "state": "überliefert bis 2520, für 2556 fortgeschrieben",
+        "state": "überliefert bis 2520, für 2557 fortgeschrieben",
         "reference": [9.18917, 45.4675],
         "anchors": [[535, 153]]
     },
@@ -50,7 +50,7 @@
         "minZoom": 14,
         "zoom": 16,
         "location": "abgeleitet",
-        "state": "überliefert bis 2520, für 2556 fortgeschrieben",
+        "state": "überliefert bis 2520, für 2557 fortgeschrieben",
         "anchors": [[261, 209]]
     },
     {
@@ -63,7 +63,7 @@
         "minZoom": 15,
         "zoom": 16,
         "location": "real",
-        "state": "überliefert bis 2520, für 2556 fortgeschrieben",
+        "state": "überliefert bis 2520, für 2557 fortgeschrieben",
         "short": "Kloster",
         "reference": [9.17111, 45.46583],
         "anchors": [[371, 316]]
@@ -78,7 +78,7 @@
         "minZoom": 15,
         "zoom": 17,
         "location": "abgeleitet",
-        "state": "überliefert bis 2520, für 2556 fortgeschrieben",
+        "state": "überliefert bis 2520, für 2557 fortgeschrieben",
         "short": "Palisade",
         "anchors": [[579, 426]]
     },
@@ -92,7 +92,7 @@
         "minZoom": 15,
         "zoom": 16,
         "location": "Vorschlag",
-        "state": "überliefert bis 2520, für 2556 fortgeschrieben",
+        "state": "überliefert bis 2520, für 2557 fortgeschrieben",
         "anchors": [[153, 263]]
     },
     {
@@ -105,7 +105,7 @@
         "minZoom": 15,
         "zoom": 17,
         "location": "abgeleitet",
-        "state": "überliefert bis 2520, für 2556 fortgeschrieben",
+        "state": "überliefert bis 2520, für 2557 fortgeschrieben",
         "anchors": [[264, 395]]
     },
     {
@@ -118,7 +118,7 @@
         "minZoom": 15,
         "zoom": 17,
         "location": "Vorschlag",
-        "state": "überliefert bis 2520, für 2556 fortgeschrieben",
+        "state": "überliefert bis 2520, für 2557 fortgeschrieben",
         "anchors": [[466, 254]]
     },
     {
@@ -131,7 +131,7 @@
         "minZoom": 15,
         "zoom": 17,
         "location": "Vorschlag",
-        "state": "überliefert bis 2520, für 2556 fortgeschrieben",
+        "state": "überliefert bis 2520, für 2557 fortgeschrieben",
         "short": "Durchbruch",
         "anchors": [[398, 102]]
     },
@@ -145,7 +145,7 @@
         "minZoom": 15,
         "zoom": 17,
         "location": "Vorschlag",
-        "state": "überliefert bis 2520, für 2556 fortgeschrieben",
+        "state": "überliefert bis 2520, für 2557 fortgeschrieben",
         "short": "Gehöft",
         "anchors": [[500, 349]]
     },
@@ -159,7 +159,7 @@
         "minZoom": 13,
         "zoom": 17,
         "location": "abgeleitet",
-        "state": "überliefert bis 2520, für 2556 fortgeschrieben",
+        "state": "überliefert bis 2520, für 2557 fortgeschrieben",
         "anchors": [
             [86, 351],
             [95, 86],
@@ -176,7 +176,7 @@
         "minZoom": 15,
         "zoom": 17,
         "location": "Vorschlag",
-        "state": "überliefert bis 2520, für 2556 fortgeschrieben",
+        "state": "überliefert bis 2520, für 2557 fortgeschrieben",
         "short": "Hochhäuser",
         "anchors": [
             [224, 80],
@@ -193,20 +193,20 @@
         "minZoom": 15,
         "zoom": 17,
         "location": "Vorschlag",
-        "state": "überliefert bis 2520, für 2556 fortgeschrieben",
+        "state": "überliefert bis 2520, für 2557 fortgeschrieben",
         "anchors": [[416, 408]]
     },
     {
         "id": "15",
         "title": "Dorf der Millani",
         "body": "Rund fünfzig Häuser, Ställe und Hütten stehen am steilen Hang. Bei Gefahr suchen die Dorfbewohner Zuflucht hinter dem Eisentor der Kirche.",
-        "note": "Östlich der Festung belegt. Die Bewohnung im Jahr 2556 ist eine Annahme.",
+        "note": "Östlich der Festung belegt. Die Bewohnung im Jahr 2557 ist eine Annahme.",
         "source": "MX 5",
         "region": "millan",
         "minZoom": 13,
         "zoom": 16,
         "location": "abgeleitet",
-        "state": "überliefert bis 2520, für 2556 fortgeschrieben",
+        "state": "überliefert bis 2520, für 2557 fortgeschrieben",
         "short": "Millani",
         "anchors": [[850, 130]]
     },
@@ -220,7 +220,7 @@
         "minZoom": 15,
         "zoom": 17,
         "location": "abgeleitet",
-        "state": "überliefert bis 2520, für 2556 fortgeschrieben",
+        "state": "überliefert bis 2520, für 2557 fortgeschrieben",
         "short": "Gasthof",
         "anchors": [[798, 140]]
     },
@@ -247,7 +247,7 @@
         "minZoom": 15,
         "zoom": 17,
         "location": "Vorschlag",
-        "state": "überliefert bis 2520, für 2556 fortgeschrieben",
+        "state": "überliefert bis 2520, für 2557 fortgeschrieben",
         "short": "Waldpfad",
         "anchors": [[807, 519]]
     },
@@ -261,7 +261,7 @@
         "minZoom": 13,
         "zoom": 16,
         "location": "abgeleitet",
-        "state": "überliefert bis 2520, für 2556 fortgeschrieben",
+        "state": "überliefert bis 2520, für 2557 fortgeschrieben",
         "anchors": [[623, 214]]
     },
     {
@@ -274,7 +274,7 @@
         "minZoom": 13,
         "zoom": 15,
         "location": "Vorschlag",
-        "state": "überliefert bis 2520, für 2556 fortgeschrieben",
+        "state": "überliefert bis 2520, für 2557 fortgeschrieben",
         "anchors": [
             [36, 254],
             [80, 318],
@@ -303,7 +303,7 @@
         "minZoom": 13,
         "zoom": 15,
         "location": "real",
-        "state": "überliefert bis 2520, für 2556 fortgeschrieben",
+        "state": "überliefert bis 2520, für 2557 fortgeschrieben",
         "anchors": [[750, 90]]
     },
     {
@@ -316,7 +316,7 @@
         "minZoom": 13,
         "zoom": 15,
         "location": "Vorschlag",
-        "state": "überliefert bis 2520, für 2556 fortgeschrieben",
+        "state": "überliefert bis 2520, für 2557 fortgeschrieben",
         "short": "Lichtung",
         "anchors": [[95, 492]]
     },
@@ -330,7 +330,7 @@
         "minZoom": 13,
         "zoom": 15,
         "location": "abgeleitet",
-        "state": "überliefert bis 2520, für 2556 fortgeschrieben",
+        "state": "überliefert bis 2520, für 2557 fortgeschrieben",
         "short": "Lager von 2520",
         "anchors": [[357, 112]]
     },
@@ -344,7 +344,7 @@
         "minZoom": 13,
         "zoom": 15,
         "location": "Vorschlag",
-        "state": "überliefert bis 2520, für 2556 fortgeschrieben",
+        "state": "überliefert bis 2520, für 2557 fortgeschrieben",
         "anchors": [[192, 82]]
     },
     {
@@ -380,7 +380,7 @@
         "id": "14b",
         "title": "San Lorenzo",
         "body": "Zwischen den überwucherten Ruinen könnte sich ein weiteres der alten Götzenhäuser erhalten haben.",
-        "note": "Realer Standort. Der Zustand im Jahr 2556 ist frei ergänzt.",
+        "note": "Realer Standort. Der Zustand im Jahr 2557 ist frei ergänzt.",
         "source": "MX 5",
         "region": "millan",
         "minZoom": 16,
@@ -401,7 +401,7 @@
         "minZoom": 16,
         "zoom": 17,
         "location": "Vorschlag",
-        "state": "überliefert bis 2520, für 2556 fortgeschrieben",
+        "state": "überliefert bis 2520, für 2557 fortgeschrieben",
         "parent": "15",
         "anchors": [[854, 94]]
     },
@@ -415,7 +415,7 @@
         "minZoom": 16,
         "zoom": 17,
         "location": "Vorschlag",
-        "state": "überliefert bis 2520, für 2556 fortgeschrieben",
+        "state": "überliefert bis 2520, für 2557 fortgeschrieben",
         "parent": "15",
         "anchors": [[831, 162]]
     },
@@ -444,7 +444,7 @@
         "minZoom": 16,
         "zoom": 18,
         "location": "Vorschlag",
-        "state": "überliefert bis 2520, für 2556 fortgeschrieben",
+        "state": "überliefert bis 2520, für 2557 fortgeschrieben",
         "parent": "19",
         "anchors": [[790, 336]]
     },
@@ -458,7 +458,7 @@
         "minZoom": 16,
         "zoom": 18,
         "location": "Vorschlag",
-        "state": "überliefert bis 2520, für 2556 fortgeschrieben",
+        "state": "überliefert bis 2520, für 2557 fortgeschrieben",
         "short": "Brunnen",
         "parent": "19",
         "anchors": [[637, 295]]
@@ -473,7 +473,7 @@
         "minZoom": 16,
         "zoom": 18,
         "location": "Vorschlag",
-        "state": "überliefert bis 2520, für 2556 fortgeschrieben",
+        "state": "überliefert bis 2520, für 2557 fortgeschrieben",
         "short": "Calciatore",
         "parent": "19",
         "anchors": [[627, 242]]
@@ -488,7 +488,7 @@
         "minZoom": 16,
         "zoom": 18,
         "location": "Vorschlag",
-        "state": "überliefert bis 2520, für 2556 fortgeschrieben",
+        "state": "überliefert bis 2520, für 2557 fortgeschrieben",
         "short": "Bewahrer",
         "parent": "19",
         "anchors": [[566, 271]]
@@ -497,13 +497,13 @@
         "id": "19f",
         "title": "Cravellis Kranhaus",
         "body": "Wellblech, Altreifen und Schrott bilden die Werkstatt. Über dem Flachdach ragt die abgespannte Kabine eines Baukrans fast zwanzig Meter auf.",
-        "note": "2520 beschrieben. Das Kranhaus als Wahrzeichen von 2556 ist eine Fortschreibung.",
+        "note": "2520 beschrieben. Das Kranhaus als Wahrzeichen von 2557 ist eine Fortschreibung.",
         "source": "MX 112",
         "region": "sansiiro",
         "minZoom": 16,
         "zoom": 18,
         "location": "Vorschlag",
-        "state": "überliefert bis 2520, für 2556 fortgeschrieben",
+        "state": "überliefert bis 2520, für 2557 fortgeschrieben",
         "short": "Kranhaus",
         "parent": "19",
         "anchors": [[576, 354]]
@@ -518,7 +518,7 @@
         "minZoom": 16,
         "zoom": 18,
         "location": "Vorschlag",
-        "state": "überliefert bis 2520, für 2556 fortgeschrieben",
+        "state": "überliefert bis 2520, für 2557 fortgeschrieben",
         "short": "Erdwall",
         "parent": "19",
         "anchors": [[772, 294]]

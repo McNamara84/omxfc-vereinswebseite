@@ -45,7 +45,7 @@ final class RewardCatalogue
         }
 
         if (self::section($reward) === 'maddraxiversum') {
-            return route('maddraxiversum.index');
+            return route('karten.erde.index');
         }
 
         if (str_starts_with($reward->slug, 'statistik-')) {

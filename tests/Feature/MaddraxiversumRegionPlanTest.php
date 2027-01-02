@@ -32,7 +32,7 @@ test('every region with a plan is listed once', function (): void {
 });
 
 test('a member gets only unlocked region plans', function (): void {
-    $url = fn (string $atlas): string => "/maddraxiversum/plan/{$atlas}";
+    $url = fn (string $atlas): string => "/karten/erde/plan/{$atlas}";
     $this->get($url('arizona'))->assertRedirect(route('login'));
     $this->actingAs($this->actingMember());
     $this->get($url('arizona'))->assertForbidden();
@@ -50,7 +50,7 @@ test('a member gets only unlocked region plans', function (): void {
 
 test('Waashton follows the District of Columbia', function (): void {
     $this->actingAs($this->unlockedMapMember(['district-of-columbia']));
-    $this->get('/maddraxiversum/plan/waashton')->assertOk()->assertSee('Foggy Bottom');
+    $this->get('/karten/erde/plan/waashton')->assertOk()->assertSee('Foggy Bottom');
 });
 
 test('admins get every region plan', function (): void {
@@ -58,7 +58,7 @@ test('admins get every region plan', function (): void {
     $this->purchaseMaddraxiversumReward($admin);
     $this->actingAs($admin);
     foreach (REGION_PLANS as $atlas) {
-        $this->get("/maddraxiversum/plan/{$atlas}")->assertOk()->assertSee("data-atlas=\"{$atlas}\"", false)
+        $this->get("/karten/erde/plan/{$atlas}")->assertOk()->assertSee("data-atlas=\"{$atlas}\"", false)
             ->assertSee('data-world-image-url')->assertSee('data-plan-fog');
     }
 });
@@ -67,16 +67,16 @@ test('the map page contains no region plan', function (): void {
     $admin = $this->actingMember('Admin');
     $this->purchaseMaddraxiversumReward($admin);
     $this->actingAs($admin);
-    $page = $this->get('/maddraxiversum')->assertOk()
+    $page = $this->get('/karten/erde')->assertOk()
         ->assertDontSee('data-city-plan', false)->assertDontSee(';base64,', false)
         ->assertDontSee(['data-open-region', 'data-open-guide', 'journey-regions', 'Regionen erkunden'], false)
         ->assertSee('data-region-plans="'.e(json_encode(REGION_PLANS)).'"', false)
-        ->assertSee('data-region-plan-url="'.url('/maddraxiversum/plan/__atlas__').'"', false);
+        ->assertSee('data-region-plan-url="'.url('/karten/erde/plan/__atlas__').'"', false);
     expect($page->viewData('regionPlans'))->toBe(REGION_PLANS);
 
     $review = app(MapFeedbackLink::class)->url(['lat' => 36.1, 'lng' => -112.1, 'zoom' => 9, 'fog' => true], ['arizona']);
     $this->get($review)->assertOk()->assertSee('data-region-plans="'.e('["arizona"]').'"', false)
-        ->assertSee(url('/maddraxiversum/plan/__atlas__').e('?'.parse_url($review, PHP_URL_QUERY)), false);
+        ->assertSee(url('/karten/erde/plan/__atlas__').e('?'.parse_url($review, PHP_URL_QUERY)), false);
 });
 
 test('all world map topics refer to geography and only special drawings open separately', function (): void {
@@ -121,30 +121,30 @@ test('review links open only the reviewed regions', function (): void {
     $this->actingAs($admin);
     $review = app(MapFeedbackLink::class)->url(['lat' => 36.1, 'lng' => -112.1, 'zoom' => 9, 'fog' => true], ['arizona']);
     $query = '?'.parse_url($review, PHP_URL_QUERY);
-    $this->get('/maddraxiversum/plan/arizona'.$query)->assertOk()->assertSee(e($query), false)
+    $this->get('/karten/erde/plan/arizona'.$query)->assertOk()->assertSee(e($query), false)
         ->assertDontSee('data-plan-fog')->assertDontSee('data-world-image-url');
-    $this->get('/maddraxiversum/plan/nevada'.$query)->assertForbidden();
-    $this->get('/maddraxiversum/plan/arizona?review=ungueltig')->assertForbidden();
+    $this->get('/karten/erde/plan/nevada'.$query)->assertForbidden();
+    $this->get('/karten/erde/plan/arizona?review=ungueltig')->assertForbidden();
 });
 
 test('drawings follow the plan access', function (): void {
-    $url = '/maddraxiversum/plan/north-carolina/zeichnung/dorf';
+    $url = '/karten/erde/plan/north-carolina/zeichnung/dorf';
     $this->get($url)->assertRedirect(route('login'));
     $this->actingAs($this->unlockedMapMember(['tennessee']));
     $this->get($url)->assertForbidden();
     $this->actingAs($this->unlockedMapMember(['north-carolina']));
     $response = $this->get($url)->assertOk()->assertHeader('Content-Type', 'image/svg+xml');
     expect($response->headers->get('Cache-Control'))->toContain('private')->toContain('no-store');
-    $this->get('/maddraxiversum/plan/north-carolina/zeichnung/gibt-es-nicht')->assertNotFound();
-    $this->get('/maddraxiversum/plan/tennessee/zeichnung/nummer')->assertForbidden();
+    $this->get('/karten/erde/plan/north-carolina/zeichnung/gibt-es-nicht')->assertNotFound();
+    $this->get('/karten/erde/plan/tennessee/zeichnung/nummer')->assertForbidden();
 });
 
 test('plans no longer embed drawings', function (string $atlas, array $drawings): void {
     $this->actingAs($this->unlockedMapMember([$atlas]));
-    $response = $this->get("/maddraxiversum/plan/{$atlas}")->assertOk()->assertDontSee(';base64,', false);
+    $response = $this->get("/karten/erde/plan/{$atlas}")->assertOk()->assertDontSee(';base64,', false);
     foreach ($drawings as $drawing) {
-        $response->assertSee(route('maddraxiversum.region-plan-drawing', [$atlas, $drawing]), false);
-        $this->get(route('maddraxiversum.region-plan-drawing', [$atlas, $drawing]))->assertOk();
+        $response->assertSee(route('karten.erde.region-plan-drawing', [$atlas, $drawing]), false);
+        $this->get(route('karten.erde.region-plan-drawing', [$atlas, $drawing]))->assertOk();
     }
 })->with([
     'North Carolina' => ['north-carolina', ['capitol', 'klippe', 'dorf', 'gasthaus', 'station', 'raumplan', 'hauptlabor']],
@@ -159,8 +159,8 @@ test('drawings of a reviewed plan keep the review link', function (): void {
     $review = app(MapFeedbackLink::class)->url(['lat' => 35.8, 'lng' => -78.6, 'zoom' => 9, 'fog' => true], ['north-carolina', 'tennessee', 'texx']);
     $query = '?'.parse_url($review, PHP_URL_QUERY);
     foreach (['north-carolina' => 'dorf', 'tennessee' => 'nummer', 'texx' => 'keller'] as $atlas => $drawing) {
-        $url = route('maddraxiversum.region-plan-drawing', [$atlas, $drawing]);
-        $this->get("/maddraxiversum/plan/{$atlas}{$query}")->assertOk()->assertSee($url.$query, false);
+        $url = route('karten.erde.region-plan-drawing', [$atlas, $drawing]);
+        $this->get("/karten/erde/plan/{$atlas}{$query}")->assertOk()->assertSee($url.$query, false);
         $this->get($url.$query)->assertOk();
         $this->get($url)->assertForbidden();
     }
@@ -168,6 +168,6 @@ test('drawings of a reviewed plan keep the review link', function (): void {
 
 test('plan requests are not counted as page visits', function (): void {
     $this->actingAs($this->unlockedMapMember(['arizona']));
-    $this->get('/maddraxiversum/plan/arizona')->assertOk();
+    $this->get('/karten/erde/plan/arizona')->assertOk();
     expect(DB::table('visit_counters')->count())->toBe(0);
 });

@@ -20,11 +20,11 @@ beforeEach(function (): void {
 test('Tennessee costs 20 Baxx and grants the five places and private atlas independently of Virginia', function (): void {
     $member = $this->actingMember('Ehrenmitglied', 20);
     $this->actingAs($member);
-    $url = route('maddraxiversum.tennessee', ['ittalya', 'memvess']);
-    $world = route('maddraxiversum.tennessee', ['welt', 'memvess']);
-    $purchase = route('maddraxiversum.purchase', 'tennessee');
-    $start = $this->get('/maddraxiversum')->assertOk()->assertDontSee('Greaseland')->assertDontSee('Saint Therese');
-    $this->get('/maddraxiversum/orte')->assertOk()->assertDontSee(['Greaseland', 'Saint Therese']);
+    $url = route('karten.erde.tennessee', ['ittalya', 'memvess']);
+    $world = route('karten.erde.tennessee', ['welt', 'memvess']);
+    $purchase = route('karten.erde.purchase', 'tennessee');
+    $start = $this->get('/karten/erde')->assertOk()->assertDontSee('Greaseland')->assertDontSee('Saint Therese');
+    $this->get('/karten/erde/orte')->assertOk()->assertDontSee(['Greaseland', 'Saint Therese']);
     $this->assertRegionPlanLocked($start, 'tennessee');
     expect(collect($start->viewData('offers'))->firstWhere('country', 'tennessee'))
         ->toMatchArray(['title' => 'Tennessee', 'cost' => 20]);
@@ -34,17 +34,17 @@ test('Tennessee costs 20 Baxx and grants the five places and private atlas indep
     $this->postJson($purchase, ['cost' => 20])->assertCreated()->assertExactJson(['cost' => 20]);
     $this->postJson($purchase, ['cost' => 20])->assertUnprocessable();
     expect(app(RewardService::class)->getAvailableBaxx($member))->toBe(0);
-    $page = $this->get('/maddraxiversum')->assertOk();
+    $page = $this->get('/karten/erde')->assertOk();
     expect($page->viewData('regionPlans'))->toBe(['tennessee']);
-    $this->get('/maddraxiversum/plan/tennessee')->assertOk()->assertSee('Greaseland');
+    $this->get('/karten/erde/plan/tennessee')->assertOk()->assertSee('Greaseland');
     $places = collect($this->mapPlaces())->where('planAtlas', 'tennessee');
     expect($places->pluck('minZoom', 'name')->all())->toBe([
         'Godswill' => 7, 'Memvess' => 7, 'Lynchburg (Tennessee)' => 8, 'Kingsport' => 10, 'Johnson City' => 10,
     ]);
     $this->get($url)->assertOk();
     $this->get($world)->assertForbidden();
-    $this->get(route('maddraxiversum.tennessee', ['ittalya', 'ringgraben']))->assertNotFound();
-    $this->get(route('maddraxiversum.tennessee', ['ittalya', 'unbekannt']))->assertNotFound();
+    $this->get(route('karten.erde.tennessee', ['ittalya', 'ringgraben']))->assertNotFound();
+    $this->get(route('karten.erde.tennessee', ['ittalya', 'unbekannt']))->assertNotFound();
 });
 
 test('Tennessee and Virginia reveal only their own Lynchburg and state labels', function (): void {
@@ -55,7 +55,7 @@ test('Tennessee and Virginia reveal only their own Lynchburg and state labels', 
         ->and($va->contains(37.413611, -79.1425))->toBeTrue()
         ->and($tn->contains(37.413611, -79.1425))->toBeFalse();
     $this->actingAs($this->unlockedMapMember(['tennessee']));
-    $levels = $this->getJson(route('maddraxiversum.labels', 'ittalya'))->assertOk()->json('levels');
+    $levels = $this->getJson(route('karten.erde.labels', 'ittalya'))->assertOk()->json('levels');
     foreach (range(7, 12) as $z) {
         $names = array_column($levels[$z], 'name');
         expect($names)->not->toContain('Virginia')
@@ -89,7 +89,7 @@ test('the Tennessee atlas exposes 39 masked map sections and five linked schemat
                 expect(File::size(resource_path("maps/maddraxiversum/tennessee/{$file}.svg")))->toBeGreaterThan(0);
             }
         } else {
-            $response = $this->get(route('maddraxiversum.tennessee', ['ittalya', $id]));
+            $response = $this->get(route('karten.erde.tennessee', ['ittalya', $id]));
             $response->assertOk()->assertHeader('Content-Type', 'image/webp');
             $image = imagecreatefromstring($response->streamedContent());
             expect($response->headers->get('Cache-Control'))->toContain('private', 'no-store')
@@ -111,7 +111,7 @@ test('the Tennessee atlas exposes 39 masked map sections and five linked schemat
 });
 
 test('MX 40 and 41 require both Tennessee and Meeraka and meet at the city markers', function (): void {
-    $url = route('maddraxiversum.journeys', 'ittalya');
+    $url = route('karten.erde.journeys', 'ittalya');
     foreach ([[['tennessee'], []], [['virginia'], [2]]] as [$countries, $cycles]) {
         $data = $this->actingAs($this->unlockedMapMember($countries, $cycles))->getJson($url)->assertOk();
         expect(array_column($data->json('books'), 'number'))->not->toContain(40, 41);

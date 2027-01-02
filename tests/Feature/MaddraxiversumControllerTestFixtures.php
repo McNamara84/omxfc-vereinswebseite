@@ -33,7 +33,7 @@ trait MaddraxiversumControllerTestFixtures
      */
     private function purchaseMaddraxiversumReward(User $user): void
     {
-        $reward = Reward::firstOrCreate(['slug' => 'maddraxiversum'], ['title' => 'Maddraxiversum', 'description' => 'Zugang zum Maddraxiversum', 'category' => 'Minispiele', 'cost_baxx' => 100, 'is_active' => true, 'sort_order' => 0]);
+        $reward = Reward::firstOrCreate(['slug' => 'maddraxiversum'], ['title' => 'Karte der Erde', 'description' => 'Zugang zur Karte der Erde', 'category' => 'Minispiele', 'cost_baxx' => 100, 'is_active' => true, 'sort_order' => 0]);
         RewardPurchase::factory()->create(['user_id' => $user->id, 'wallet_team_id' => Team::membersTeam()->id, 'reward_id' => $reward->id, 'cost_baxx' => $reward->cost_baxx]);
     }
 
@@ -77,20 +77,20 @@ trait MaddraxiversumControllerTestFixtures
     /** Alle Orte der Karte, wie sie der Browser nach dem Öffnen nachlädt. */
     private function mapPlaces(): array
     {
-        return $this->getJson('/maddraxiversum/orte')->assertOk()->json();
+        return $this->getJson('/karten/erde/orte')->assertOk()->json();
     }
 
     /** Katalog eines Regionsplans, wie ihn der Browser beim Öffnen des Plans erhält. */
     private function regionPlan(string $atlas, string $query = ''): array
     {
-        return $this->get(route('maddraxiversum.region-plan', $atlas).$query)->assertOk()->viewData('plan');
+        return $this->get(route('karten.erde.region-plan', $atlas).$query)->assertOk()->viewData('plan');
     }
 
     /** Ein gesperrter Plan fehlt in der Karte und bleibt auch über die direkte Adresse zu. */
     private function assertRegionPlanLocked(TestResponse $page, string $atlas): void
     {
         $this->assertNotContains($atlas, $page->viewData('regionPlans'));
-        $this->get(route('maddraxiversum.region-plan', $atlas))->assertForbidden();
+        $this->get(route('karten.erde.region-plan', $atlas))->assertForbidden();
     }
 
     private function startMission(User $user): void

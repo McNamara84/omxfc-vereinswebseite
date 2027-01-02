@@ -443,7 +443,7 @@ test('Texx unlocks the Panhandle and links the city plans and historical cutaway
     await dialog.getByLabel('Beschriftungen').uncheck();
     await expect(dialog.locator('.city-plan-label').first()).toBeHidden();
     await dialog.locator('[data-section="woodsboro"]').click();
-    await expect(dialog.locator('[data-plan-year]')).toHaveText('2556');
+    await expect(dialog.locator('[data-plan-year]')).toHaveText('2557');
     await expect(dialog.locator('[data-plan-art="fort"]')).toBeHidden();
     await expect(dialog.locator('[data-site="woodsboro"]')).toBeVisible();
 });
@@ -641,7 +641,7 @@ test('Virginia unlocks Armystan and the historical Norfolk base for 30 Baxx', as
     await expect(dialog.locator('.plan-exclusion')).toBeVisible();
     await expect(dialog.locator('.city-plan-map img')).toHaveJSProperty('naturalWidth', 1152, { timeout: 15_000 });
     await dialog.locator('[data-section="naval-station"]').click();
-    await expect(dialog.locator('[data-plan-year]')).toHaveText('2556');
+    await expect(dialog.locator('[data-plan-year]')).toHaveText('2557');
     await expect(dialog.locator('.plan-exclusion')).toHaveCount(0);
     await page.keyboard.press('Escape');
     await expect(dialog).toBeHidden();
@@ -1013,7 +1013,7 @@ test('Yukon unlocks the historical Citysphere and Central Tower independently of
     const next = dialog.locator('[data-plan-next]');
     const list = dialog.locator('[data-plan-landmarks]');
     await expect(dialog.locator('[data-plan-groups]')).not.toContainText('Expedition');
-    await expect(dialog.locator('[data-plan-year]')).toHaveText('2556');
+    await expect(dialog.locator('[data-plan-year]')).toHaveText('2557');
     await expect(terrain).toHaveJSProperty('naturalWidth', 1152);
     await next.press('Enter');
     await expect(dialog.locator('[data-plan-year]')).toHaveText('2518');
@@ -1063,7 +1063,7 @@ test('Alaska opens Berbow and the historical tavern without buying the Expeditio
     const next = dialog.locator('[data-plan-next]');
     const list = dialog.locator('[data-plan-landmarks]');
     await expect(dialog.locator('[data-plan-groups]')).not.toContainText('Expedition');
-    await expect(dialog.locator('[data-plan-year]')).toHaveText('2556');
+    await expect(dialog.locator('[data-plan-year]')).toHaveText('2557');
     await expect(terrain).toHaveJSProperty('naturalWidth', 1152);
     await next.press('Enter');
     await expect(dialog.locator('[data-plan-year]')).toHaveText('2518');

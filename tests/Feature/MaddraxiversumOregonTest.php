@@ -20,18 +20,18 @@ beforeEach(function (): void {
 test('Oregon costs 20 Baxx and grants one Pootland marker and both historical plans', function (): void {
     $member = $this->actingMember('Ehrenmitglied', 20);
     $this->actingAs($member);
-    $map = $this->get('/maddraxiversum')->assertOk();
+    $map = $this->get('/karten/erde')->assertOk();
     $this->assertRegionPlanLocked($map, 'oregon');
     expect(collect($map->viewData('offers'))->sole('country', 'oregon'))
         ->toMatchArray(['title' => 'Oregon', 'cost' => 20]);
-    $url = route('maddraxiversum.oregon', ['ittalya', 'hafenplan']);
+    $url = route('karten.erde.oregon', ['ittalya', 'hafenplan']);
     $this->get($url)->assertForbidden();
-    $purchase = route('maddraxiversum.purchase', 'oregon');
+    $purchase = route('karten.erde.purchase', 'oregon');
     $this->postJson($purchase, ['cost' => 10])->assertUnprocessable();
     $this->postJson($purchase, ['cost' => 20])->assertCreated()->assertExactJson(['cost' => 20]);
     $this->postJson($purchase, ['cost' => 20])->assertUnprocessable();
     expect(app(RewardService::class)->getAvailableBaxx($member))->toBe(0);
-    $map = $this->get('/maddraxiversum')->assertOk();
+    $map = $this->get('/karten/erde')->assertOk();
     expect($map->viewData('regionPlans'))->toBe(['oregon']);
     $atlas = $this->regionPlan('oregon');
     expect(collect($this->mapPlaces())->sole('name', 'Pootland'))
@@ -43,13 +43,13 @@ test('Oregon costs 20 Baxx and grants one Pootland marker and both historical pl
         ->and($atlas['sections']['mol-gaenge']['year'])->toBe('2518')
         ->and($atlas['sections'])->not->toHaveKeys(['kuestenflug', 'flugvergleich', 'seevergleich', 'schiff']);
     foreach (['hafenplan', 'mol-gaenge'] as $name) {
-        $this->get(route('maddraxiversum.oregon', ['ittalya', $name]))->assertOk()->assertHeader('Content-Type', 'image/webp');
+        $this->get(route('karten.erde.oregon', ['ittalya', $name]))->assertOk()->assertHeader('Content-Type', 'image/webp');
     }
     foreach (['schiff', 'flugvergleich', 'karte-schiff', 'seevergleich'] as $name) {
-        $this->get(route('maddraxiversum.oregon', ['ittalya', $name]))->assertNotFound();
+        $this->get(route('karten.erde.oregon', ['ittalya', $name]))->assertNotFound();
     }
-    $this->get(route('maddraxiversum.oregon', ['welt', 'pootland']))->assertForbidden();
-    $this->get(route('maddraxiversum.calfoonien', ['ittalya', 'uebersicht']))->assertForbidden();
+    $this->get(route('karten.erde.oregon', ['welt', 'pootland']))->assertForbidden();
+    $this->get(route('karten.erde.calfoonien', ['ittalya', 'uebersicht']))->assertForbidden();
 });
 
 test('Oregon atlas links and source images resolve with and without Expedition', function (): void {
@@ -74,7 +74,7 @@ test('Oregon atlas links and source images resolve with and without Expedition',
             }
         }
     }
-    $response = $this->get(route('maddraxiversum.oregon', ['ittalya', 'seevergleich']))->assertOk();
+    $response = $this->get(route('karten.erde.oregon', ['ittalya', 'seevergleich']))->assertOk();
     expect($response->headers->get('Cache-Control'))->toContain('private', 'no-store');
     $image = imagecreatefromstring($response->streamedContent());
     expect([imagesx($image), imagesy($image)])->toBe([1152, 812]);
@@ -100,7 +100,7 @@ test('Pootland and the Expedition are independent and the approved voyage follow
         ->and($fog->contains(40.1448459, -120.1520995))->toBeFalse();
     $channel = array_slice($ship['path'], 0, 62);
     expect($fog->visiblePaths($channel))->toBe([$channel]);
-    $url = route('maddraxiversum.journeys', 'ittalya');
+    $url = route('karten.erde.journeys', 'ittalya');
     $this->actingAs($this->unlockedMapMember([], [3]))->getJson($url)->assertOk()->assertDontSee('Pootland');
     $this->actingAs($this->unlockedMapMember(['oregon'], []))->getJson($url)->assertOk()->assertDontSee('Pootland');
     $this->actingAs($this->unlockedMapMember(['oregon'], [3]))->getJson($url)

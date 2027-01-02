@@ -40,7 +40,7 @@ export const brysselsAtlas = {
     },
 };
 
-// The two paths are visible features of the landscape in 2556.
+// The two paths are visible features of the landscape in 2557.
 export function brysselsPaths(map, catalog, selected, choose) {
     const group = L.layerGroup().addTo(map);
     for (const [id, line] of Object.entries(catalog.lines)) {

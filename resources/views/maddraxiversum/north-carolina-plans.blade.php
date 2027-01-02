@@ -5,14 +5,14 @@
         <section data-plan-diagram="{{ $key }}" hidden aria-label="{{ $drawing['title'] }}">
             <div class="nc-title">
                 <div>
-                    <p>{{ $sheet['group'] }} &nbsp; / &nbsp; {{ $sheet['year'] ?? '2556' }}</p>
+                    <p>{{ $sheet['group'] }} &nbsp; / &nbsp; {{ $sheet['year'] ?? '2557' }}</p>
                     <h3>{{ $drawing['title'] }}</h3>
                 </div>
                 <span>Schema &nbsp; / &nbsp; Ohne Maßstab</span>
             </div>
             <div class="nc-schematic">
                 <div class="nc-figure" aria-hidden="true">
-                    <img alt="" loading="lazy" src="{{ route('maddraxiversum.region-plan-drawing', [$atlas, $key]).$reviewQuery }}"
+                    <img alt="" loading="lazy" src="{{ route('karten.erde.region-plan-drawing', [$atlas, $key]).$reviewQuery }}"
                          style="width: {{ $drawing['width'] / 11.52 }}cqw; height: {{ $drawing['height'] / 11.52 }}cqw">
                     @foreach ($sheet['labels'] ?? [] as $label)
                         <span class="nc-{{ $label['kind'] }}"

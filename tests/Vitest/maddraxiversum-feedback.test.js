@@ -14,7 +14,7 @@ const draft = 'Bitte den Namen des Sees verschieben.';
 let controller, map, root, trigger, form, message, send, success;
 
 function mount(query = '') {
-    history.replaceState(null, '', '/maddraxiversum' + query);
+    history.replaceState(null, '', '/karten/erde' + query);
     mountMapFeedback(root, map, controller.signal, feedbackPosition(root, map.getMaxZoom()));
 }
 
@@ -31,7 +31,7 @@ beforeEach(() => {
         <div data-map-feedback>
             <button class="map-feedback-trigger" hidden></button>
             <div data-pick-position hidden><button></button></div>
-            <form action="/maddraxiversum/feedback" hidden>
+            <form action="/karten/erde/feedback" hidden>
                 <output data-coordinates></output><button type="button" data-change-position></button>
                 <textarea required minlength="10"></textarea><p role="alert" hidden></p>
                 <button type="button" data-cancel-feedback></button><button type="submit" disabled></button>

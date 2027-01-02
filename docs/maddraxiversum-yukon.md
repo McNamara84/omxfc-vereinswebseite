@@ -1,10 +1,10 @@
 # Yukon-Territorium im Maddraxiversum
 
-Das [Yukon-Territorium](https://de.maddraxikon.com/index.php?title=Yukon-Territorium&oldid=125207) ist auf der Karte und unter `/belohnungen` für anfangs **20 Baxx** erhältlich. Voraussetzung ist der Grundzugang zum Maddraxiversum. Der Kauf umfasst die Landschaft bis Z12, 16 Ortszeichen und 44 Ansichten im [Atlas](../resources/maps/maddraxiversum/yukon.json). Mit Zyklus 3 „Expedition“ kommen 23 Ansichten mit Reiserouten und Vergleichen hinzu. Britisch-Kolumbien bleibt separat freischaltbar. Das Nordpolarmeer gehört weiter zum Grundzugang.
+Das [Yukon-Territorium](https://de.maddraxikon.com/index.php?title=Yukon-Territorium&oldid=125207) ist auf der Karte und unter `/belohnungen` für anfangs **20 Baxx** erhältlich. Voraussetzung ist der Grundzugang zur Karte der Erde. Der Kauf umfasst die Landschaft bis Z12, 16 Ortszeichen und 44 Ansichten im [Atlas](../resources/maps/maddraxiversum/yukon.json). Mit Zyklus 3 „Expedition“ kommen 23 Ansichten mit Reiserouten und Vergleichen hinzu. Britisch-Kolumbien bleibt separat freischaltbar. Das Nordpolarmeer gehört weiter zum Grundzugang.
 
-## Karte von 2556
+## Karte von 2557
 
-Der Name „Yukon-Territorium“ erscheint auf Z5 bis Z8, sofern die ganze Beschriftung in die sichtbare Fläche passt. Ein Klick führt nach Mayo. Gelände und Gewässer basieren auf Mapzen Terrain, OpenFreeMap und © OpenStreetMap-Mitwirkenden. Die Grenze folgt Natural Earth. Schnee und Eis prägen das ehemalige Waldland am Yukon und am Stewart. Am Porcupine wechselt die Landschaft zu offener Tundra mit Kiesbänken. Die räumliche Verteilung des Eises für 2556 ist geschätzt.
+Der Name „Yukon-Territorium“ erscheint auf Z5 bis Z8, sofern die ganze Beschriftung in die sichtbare Fläche passt. Ein Klick führt nach Mayo. Gelände und Gewässer basieren auf Mapzen Terrain, OpenFreeMap und © OpenStreetMap-Mitwirkenden. Die Grenze folgt Natural Earth. Schnee und Eis prägen das ehemalige Waldland am Yukon und am Stewart. Am Porcupine wechselt die Landschaft zu offener Tundra mit Kiesbänken. Die räumliche Verteilung des Eises für 2557 ist geschätzt.
 
 | Ab | Ortszeichen | Inhalt des Ortsblatts |
 | --- | --- | --- |

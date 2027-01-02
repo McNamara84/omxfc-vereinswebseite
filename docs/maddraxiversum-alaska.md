@@ -2,7 +2,7 @@
 
 [Alaska](https://de.maddraxikon.com/index.php?title=Alaska&oldid=125188) kostet nach dem Grundkauf 20 Baxx. Der Kauf ist auf der Karte und unter „Belohnungen“ möglich. Er öffnet sieben Ortsblätter und 50 Ansichten. Wer zusätzlich den Zyklus „Expedition“ besitzt, kann 19 weitere Ansichten mit Reiseabschnitten und Kursvergleichen aufrufen. Der Zugang zu [Britisch-Kolumbien](maddraxiversum-britisch-kolumbien.md) und zum [Yukon-Territorium](maddraxiversum-yukon.md) bleibt separat. Die freien Seegebiete einschließlich Torkur bleiben zugänglich.
 
-## Orte auf der Karte von 2556
+## Orte auf der Karte von 2557
 
 Der Landesname steht auf Z5 bis Z8, sofern die gesamte Beschriftung in die sichtbare Fläche passt. Die Detailkarte reicht bis Z12. Die Schaltfläche „Beschriftungen“ steuert auch die Namen in der Weltkarte. In den Ortsplänen lässt sich die Schrift gesondert ausblenden.
 
@@ -22,7 +22,7 @@ In den vier schematischen Plänen für die Kapelle, Fort Yukon, den Hafen und di
 
 Die Karte verwendet das Höhenmodell von [Mapzen](https://registry.opendata.aws/terrain-tiles/) und einen um acht Meter angehobenen Meeresspiegel. In der natürlichen Bucht von Berbow hält eine kleine Landzugabe den Wiki-Punkt bei 65,636793° N und 168,090287° W an Land. Der frühere Schätzpunkt der Mission lag rund 550 Meter vor einem geeigneten Ufer. Für die Karte liegt die Station bei 56,500313° N und 132,489109° W. Der Vergleich im Atlas zeigt beide Eingriffe.
 
-Die [Beringstraße](https://de.maddraxikon.com/index.php?title=Beringstra%C3%9Fe&oldid=125240) ist 2518 befahrbar. Für 2521 sind Schollen belegt. Der Rückblick von 2545 zeigt die Land- und Eisbrücke, die den PROTO trug. Für 2556 gibt es keine örtliche Messung. Die offene Meerenge mit einzelnen Schollen ist eine Schätzung.
+Die [Beringstraße](https://de.maddraxikon.com/index.php?title=Beringstra%C3%9Fe&oldid=125240) ist 2518 befahrbar. Für 2521 sind Schollen belegt. Der Rückblick von 2545 zeigt die Land- und Eisbrücke, die den PROTO trug. Für 2557 gibt es keine örtliche Messung. Die offene Meerenge mit einzelnen Schollen ist eine Schätzung.
 
 Die [Landmaske](../resources/maps/maddraxiversum/fog/alaska.json) umfasst auch die schmalen Küstenstreifen der Fjorde. Die Grenzlinie zu Kanada bleibt erhalten. Der Nebelgenerator liest die vier lokalen [Uferkorrekturen](../tools/maps/alaska-ufer.json) für Berbow, die Mission, Juneau und Skagway. Bei einem Planausschnitt über den Aleuten wendet der Server die Maske an beiden Seiten der Datumsgrenze im jeweiligen Weltraster an.
 

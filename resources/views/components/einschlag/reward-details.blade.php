@@ -1,5 +1,5 @@
 @props(['timeline'])
-<x-einschlag.reward-dialog name="world" kicker="MAPDRAX · Erde 2556" title="Interaktive Weltkarte">
+<x-einschlag.reward-dialog name="world" kicker="MAPDRAX · Erde 2557" title="Interaktive Weltkarte">
     <form class="mx-routes" x-ref="routes">
         <div role="img" aria-label="Von Rooma über Beelinn nach Plymeth und weiter über die Alanta-See">
             @foreach (['basis', 'aruula', 'matt'] as $layer)

@@ -151,7 +151,7 @@ final readonly class MaddraxiversumAccess
             throw ValidationException::withMessages(['reward' => 'Als Ehrenmitglied hast du bereits kostenlosen Grundzugang.']);
         }
         if ($slug !== self::BASE && ! $this->hasAccess) {
-            throw ValidationException::withMessages(['reward' => 'Schalte zuerst den Grundzugang zum Maddraxiversum frei.']);
+            throw ValidationException::withMessages(['reward' => 'Schalte zuerst den Grundzugang zur Karte der Erde frei.']);
         }
     }
 

@@ -1,4 +1,4 @@
-# Nevada im Jahr 2556
+# Nevada im Jahr 2557
 
 Nach dem Grundzugang lässt sich [Nevada](https://de.maddraxikon.com/index.php?title=Nevada&oldid=125073) für **20 Baxx** auf der Karte oder unter `/belohnungen` freischalten. Die [Migration](../database/migrations/2026_12_29_110000_add_maddraxiversum_nevada.php) legt den Startpreis fest. Preis und Verfügbarkeit bleiben in der Verwaltung änderbar.
 
@@ -11,7 +11,7 @@ Die sieben Ortszeichen öffnen den [Atlas](../resources/maps/maddraxiversum/neva
 | Z7 | [Las Vegas](https://de.maddraxikon.com/index.php?title=Las_Vegas&oldid=125078) | Stadtpunkt und Romananker liegen zusammen. Freemont, Vorposten, Tradee Stations und Cooking Stations gehören zum Stadtplan. Der Frachthandel ist für 2554 belegt. Ein Landeplatz ist nicht überliefert. |
 | Z7 | [Reeno](https://de.maddraxikon.com/index.php?title=Reeno&oldid=122143) | Stadt am Wiki-Punkt. Heerlon bleibt in Calfoonien. Der Grenzvergleich zeigt dessen Lage nur ohne Kartennebel. |
 | Z7 | [Nevada State Prison](https://de.maddraxikon.com/index.php?title=Nevada_State_Prison&oldid=125083) | Früherer Ort südlich von Reeno. Der Rückblick bis 2511 zeigt die Mauern, Zellen und Kharnovs zerstörtes Labor. |
-| Z9 | [Eden’s Hollow](https://de.maddraxikon.com/index.php?title=Eden%27s_Hollow&oldid=125076) | Die Trümmer der Neon-Kathedrale gehören zu 2556. Turm, Generatoren, Schalthütte und die Letzte Meile zeigt der Rückblick auf 2555. |
+| Z9 | [Eden’s Hollow](https://de.maddraxikon.com/index.php?title=Eden%27s_Hollow&oldid=125076) | Die Trümmer der Neon-Kathedrale gehören zu 2557. Turm, Generatoren, Schalthütte und die Letzte Meile zeigt der Rückblick auf 2555. |
 | Z11 | Burbs | Im Plan von Reeno lassen sich Radd Radicals [Nest](https://de.maddraxikon.com/index.php?title=Radd_Radical&oldid=122084) und das Lager der Händler anwählen. |
 | Z11 | [MA’DALAY’AY](https://de.maddraxikon.com/index.php?title=MA%27DALAY%27AY&oldid=125081) | Die Residenz liegt am Südende der Glücksmeile. Der Schnitt von 2517 verbindet den Festsaal, die Privaträume und das Shark Reef. |
 | Z12 | SEESAWS PALLAS | Der Krater von 2527 bleibt auf der Karte. Das Spielhaus erscheint im Plan der Glücksmeile von 2517. |

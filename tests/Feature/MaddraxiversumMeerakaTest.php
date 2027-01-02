@@ -20,12 +20,12 @@ beforeEach(function (): void {
 test('New York unlocks Nuu’ork, both falls and MX 25–26 while the Kanda bank stays hidden', function (): void {
     $member = $this->actingMember('Ehrenmitglied', 10);
     $this->grantJourneyCycles($member, [2]);
-    $journeys = route('maddraxiversum.journeys', 'ittalya');
-    $labels = route('maddraxiversum.labels', 'ittalya');
-    $falls = '/maddraxiversum/karte/ittalya/12/1148/1503';
-    $harbour = '/maddraxiversum/karte/ittalya/12/1205/1540';
-    $this->actingAs($member)->get('/maddraxiversum')->assertDontSee('Grancentation')->assertDontSee('Calypso');
-    $base = $this->getJson('/maddraxiversum/orte')->assertOk()->assertDontSee(['Grancentation', 'Calypso'])->json();
+    $journeys = route('karten.erde.journeys', 'ittalya');
+    $labels = route('karten.erde.labels', 'ittalya');
+    $falls = '/karten/erde/karte/ittalya/12/1148/1503';
+    $harbour = '/karten/erde/karte/ittalya/12/1205/1540';
+    $this->actingAs($member)->get('/karten/erde')->assertDontSee('Grancentation')->assertDontSee('Calypso');
+    $base = $this->getJson('/karten/erde/orte')->assertOk()->assertDontSee(['Grancentation', 'Calypso'])->json();
     $this->getJson($labels)->assertOk()->assertDontSee('Nigaara Falls')->assertDontSee('Long Island');
     $initial = $this->getJson($journeys)->assertOk()->json();
     expect(array_column($initial['books'], 'number'))->not->toContain(25, 26)
@@ -35,7 +35,7 @@ test('New York unlocks Nuu’ork, both falls and MX 25–26 while the Kanda bank
         ->and(imagecolorat($hidden, 137, 94))->toBe(0)
         ->and(imagecolorat($hidden, 124, 94))->toBe(0);
 
-    $this->postJson(route('maddraxiversum.purchase', 'new-york'), ['cost' => 10])
+    $this->postJson(route('karten.erde.purchase', 'new-york'), ['cost' => 10])
         ->assertCreated()->assertExactJson(['cost' => 10]);
     // Auch der Sicherheitsrand westlich der Statue muss nach dem Kauf wieder Wasser zeigen.
     $bay = imagecreatefromstring($this->get($harbour)->assertOk()->streamedContent());
@@ -74,21 +74,21 @@ test('Sylvaania unlocks twelve places, its terrain and MX 27 without the neighbo
     $user = $this->actingMember('Ehrenmitglied', 10);
     $this->grantJourneyCycles($user, [2]);
     $this->actingAs($user);
-    $labels = route('maddraxiversum.labels', 'ittalya');
-    $journeys = route('maddraxiversum.journeys', 'ittalya');
-    $valley = '/maddraxiversum/karte/ittalya/12/1153/1550';
-    $this->get('/maddraxiversum/orte')->assertOk()->assertDontSee('Millers Crossing');
-    $this->get('/maddraxiversum')->assertOk()->assertDontSee('Millers Crossing');
+    $labels = route('karten.erde.labels', 'ittalya');
+    $journeys = route('karten.erde.journeys', 'ittalya');
+    $valley = '/karten/erde/karte/ittalya/12/1153/1550';
+    $this->get('/karten/erde/orte')->assertOk()->assertDontSee('Millers Crossing');
+    $this->get('/karten/erde')->assertOk()->assertDontSee('Millers Crossing');
     $initial = $this->mapPlaces();
     $this->getJson($labels)->assertOk()->assertDontSee('Sylvaania');
     $this->getJson($journeys)->assertOk()->assertDontSee('Phillia');
     $hidden = imagecreatefromstring($this->get($valley)->assertOk()->streamedContent());
     expect(imagecolorat($hidden, 128, 98))->toBe(0);
 
-    $this->postJson(route('maddraxiversum.purchase', 'sylvaania'), ['cost' => 10])
+    $this->postJson(route('karten.erde.purchase', 'sylvaania'), ['cost' => 10])
         ->assertCreated()->assertExactJson(['cost' => 10]);
-    $map = $this->get('/maddraxiversum')->assertOk()->assertSee('data-place-plan="Oorvisto"', false);
-    $this->get('/maddraxiversum/orte')->assertOk()->assertSee('Millers Crossing');
+    $map = $this->get('/karten/erde')->assertOk()->assertSee('data-place-plan="Oorvisto"', false);
+    $this->get('/karten/erde/orte')->assertOk()->assertSee('Millers Crossing');
     $places = collect($this->mapPlaces())->keyBy('name');
     expect(app(RewardService::class)->getAvailableBaxx($user))->toBe(0)
         ->and(array_column($map->viewData('offers'), 'country'))->toContain('new-york', 'new-jersey')->not->toContain('sylvaania')
@@ -129,8 +129,8 @@ test('Sylvaania unlocks twelve places, its terrain and MX 27 without the neighbo
 
 test('New Jersey costs 10 Baxx independently of New York and the free Alanta-See', function (): void {
     $member = $this->actingMember('Ehrenmitglied', 10);
-    $labels = route('maddraxiversum.labels', 'ittalya');
-    $avalon = '/maddraxiversum/karte/ittalya/12/1198/1563';
+    $labels = route('karten.erde.labels', 'ittalya');
+    $avalon = '/karten/erde/karte/ittalya/12/1198/1563';
     $this->actingAs($member);
     $before = $this->mapPlaces();
     expect(array_column($before, 'name'))->toContain('Drytor', 'Hykton', 'Bunker der Keloids')
@@ -141,11 +141,11 @@ test('New Jersey costs 10 Baxx independently of New York and the free Alanta-See
         ->and(imagecolorat($hidden, 90, 71))->toBe(0)
         ->and(imagecolorat($hidden, 247, 15))->toBe(0);
 
-    $this->postJson(route('maddraxiversum.purchase', 'new-jersey'), ['cost' => 10])
+    $this->postJson(route('karten.erde.purchase', 'new-jersey'), ['cost' => 10])
         ->assertCreated()->assertExactJson(['cost' => 10]);
     expect(app(RewardService::class)->getAvailableBaxx($member))->toBe(0);
-    $map = $this->get('/maddraxiversum')->assertOk()->assertDontSee('Grancentation');
-    $this->get('/maddraxiversum/orte')->assertOk()->assertDontSee('Grancentation');
+    $map = $this->get('/karten/erde')->assertOk()->assertDontSee('Grancentation');
+    $this->get('/karten/erde/orte')->assertOk()->assertDontSee('Grancentation');
     $places = collect($this->mapPlaces())->keyBy('name');
     expect($places->keys()->diff(array_column($before, 'name'))->values()->all())
         ->toEqualCanonicalizing(['Atlantic City', 'Avalon', 'Perth Amboy'])

@@ -40,11 +40,11 @@ test('public single destinations are direct and searchable', function (): void {
 test('members can find all areas and the former menu names', function (Role $role): void {
     $member = $this->createUserWithRole($role);
     $this->actingAs($member)->get(route('bereiche'))->assertOk()
-        ->assertSeeText('Kommandozentrale')->assertSeeText('MAPDRAX')
+        ->assertSeeText('Kommandozentrale')->assertSeeText('Karten')
         ->assertSee(route('mitglieder.index'), false);
     $search = app(NavigationSearch::class);
     expect($search->search($member, 'Dashboard', 'member')[0]['name'])->toBe('Kommandozentrale')
-        ->and($search->search($member, 'Maddraxiversum', 'member')[0]['name'])->toBe('MAPDRAX')
+        ->and($search->search($member, 'Maddraxiversum', 'member')[0]['name'])->toBe('Karten')
         ->and($search->search($member, 'Alle Bereiche', 'member')[0]['link'])->toBe(route('bereiche'));
 })->with([[Role::Mitglied], [Role::Ehrenmitglied], [Role::Admin], [Role::Vorstand], [Role::Kassenwart]]);
 
@@ -56,9 +56,9 @@ test('unlocked navigation follows active purchases, honorary access and allowed 
     $reward = Reward::where('slug', 'maddraxiversum')->first() ?? Reward::factory()->create(['slug' => 'maddraxiversum']);
     RewardPurchase::factory()->create(['user_id' => $member->id, 'reward_id' => $reward->id, 'wallet_team_id' => Team::membersTeam()->id]);
     $honorary = $this->createUserWithRole(Role::Ehrenmitglied);
-    expect(array_column($builder->unlocked($member, $navigation), 'title'))->toBe(['MAPDRAX'])
+    expect(array_column($builder->unlocked($member, $navigation), 'title'))->toBe(['Karten'])
         ->and($builder->unlocked($member, ['sections' => []]))->toBe([])
-        ->and(array_column($builder->unlocked($honorary, $builder->build($honorary)), 'title'))->toContain('MAPDRAX');
+        ->and(array_column($builder->unlocked($honorary, $builder->build($honorary)), 'title'))->toContain('Karten');
     $this->actingAs($member)->get(route('bereiche'))->assertOk()->assertSeeText('Meine Zugänge');
 });
 

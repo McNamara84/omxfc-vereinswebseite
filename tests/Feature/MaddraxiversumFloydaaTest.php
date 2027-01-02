@@ -20,27 +20,27 @@ beforeEach(function (): void {
 test('Floydaa protects the eight sites and the inland lake separately from the free seas for 30 Baxx', function (): void {
     $member = $this->actingMember('Ehrenmitglied', 30);
     $this->actingAs($member);
-    $plan = route('maddraxiversum.floydaa', ['ittalya', 'raumhafen']);
-    $world = route('maddraxiversum.floydaa', ['welt', 'raumhafen']);
-    $page = $this->get('/maddraxiversum')->assertOk()->assertDontSee('Tor’is')->assertDontSee('Bunker Canaral');
-    $this->get('/maddraxiversum/orte')->assertOk()->assertDontSee(['Tor’is', 'Bunker Canaral']);
+    $plan = route('karten.erde.floydaa', ['ittalya', 'raumhafen']);
+    $world = route('karten.erde.floydaa', ['welt', 'raumhafen']);
+    $page = $this->get('/karten/erde')->assertOk()->assertDontSee('Tor’is')->assertDontSee('Bunker Canaral');
+    $this->get('/karten/erde/orte')->assertOk()->assertDontSee(['Tor’is', 'Bunker Canaral']);
     $this->assertRegionPlanLocked($page, 'floydaa');
     $this->get($plan)->assertForbidden();
     $this->get($world)->assertForbidden();
-    $pixel = fn (): int => imagecolorat(imagecreatefromstring($this->get('/maddraxiversum/karte/ittalya/12/1128/1729')
+    $pixel = fn (): int => imagecolorat(imagecreatefromstring($this->get('/karten/erde/karte/ittalya/12/1128/1729')
         ->assertOk()->streamedContent()), 205, 102);
     expect($pixel())->toBe(0);
-    $purchase = route('maddraxiversum.purchase', 'floydaa');
+    $purchase = route('karten.erde.purchase', 'floydaa');
     $this->postJson($purchase, ['cost' => 10])->assertUnprocessable();
     $this->postJson($purchase, ['cost' => 30])->assertCreated()->assertExactJson(['cost' => 30]);
     $this->postJson($purchase, ['cost' => 30])->assertUnprocessable();
     expect(app(RewardService::class)->getAvailableBaxx($member))->toBe(0)
         ->and($pixel())->toBeGreaterThan(0);
     $this->get($world)->assertForbidden();
-    $map = $this->get('/maddraxiversum')->assertOk()->assertDontSee('Bootsgrotte');
-    $this->get('/maddraxiversum/orte')->assertOk()->assertSee('Tor’is')->assertDontSee('Bootsgrotte');
+    $map = $this->get('/karten/erde')->assertOk()->assertDontSee('Bootsgrotte');
+    $this->get('/karten/erde/orte')->assertOk()->assertSee('Tor’is')->assertDontSee('Bootsgrotte');
     expect($map->viewData('regionPlans'))->toBe(['floydaa']);
-    $this->get('/maddraxiversum/plan/floydaa')->assertOk()->assertSee('Tor’is')->assertSee('Bunker Canaral');
+    $this->get('/karten/erde/plan/floydaa')->assertOk()->assertSee('Tor’is')->assertSee('Bunker Canaral');
     $names = array_column($this->mapPlaces(), 'name');
     expect($names)->toContain('Jacs', 'Titusville', 'Taampa', 'Laago', 'Peersburg', 'Kennedy Space Center', 'Tor’is', 'Bunker Canaral')
         ->not->toContain('Gainesville', 'Orlando', 'Miami', 'Perrine', 'Fort Lauderdale');
@@ -55,7 +55,7 @@ test('Floydaa protects the eight sites and the inland lake separately from the f
     foreach ([[27.154, -80.149], [27.9, -82.41], [27.78, -82.5], [28.56, -80.773]] as $point) {
         expect($base->regionAt(...$point))->toBe('sea')->and($unlocked->contains(...$point))->toBeTrue();
     }
-    $levels = $this->getJson(route('maddraxiversum.labels', 'ittalya'))->assertOk()->json('levels');
+    $levels = $this->getJson(route('karten.erde.labels', 'ittalya'))->assertOk()->json('levels');
     foreach (range(7, 12) as $z) {
         $labels = array_column($levels[$z], 'name');
         expect(in_array('Floydaa', $labels, true))->toBe($z <= 9)
@@ -74,7 +74,7 @@ test('the Floydaa atlas masks twelve maps at their native zoom and keeps the sep
     $ids = [];
     foreach ($sections as $name => $section) {
         expect($sections)->toHaveKey($section['next']);
-        $response = $this->get(route('maddraxiversum.floydaa', ['ittalya', $name]));
+        $response = $this->get(route('karten.erde.floydaa', ['ittalya', $name]));
         if ($name === 'seeschnitt') {
             $response->assertNotFound();
             expect($section['profile'])->toBeTrue();
@@ -99,7 +99,7 @@ test('the Floydaa atlas masks twelve maps at their native zoom and keeps the sep
 });
 
 test('Canaral book locations require both Floydaa and the corresponding journey cycle', function (): void {
-    $url = route('maddraxiversum.journeys', 'ittalya');
+    $url = route('karten.erde.journeys', 'ittalya');
     foreach ([[[], [2, 3]], [['floydaa'], []]] as [$countries, $cycles]) {
         $books = $this->actingAs($this->unlockedMapMember($countries, $cycles))->getJson($url)->assertOk()->json('books');
         expect(array_column($books, 'number'))->not->toContain(36, 43, 50);

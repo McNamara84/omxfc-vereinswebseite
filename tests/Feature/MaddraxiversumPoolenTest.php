@@ -20,29 +20,29 @@ beforeEach(function (): void {
 
 test('one purchase for 30 Baxx opens Poolen independently of Doyzland and cycle four', function (): void {
     $member = $this->actingMember('Ehrenmitglied', 30);
-    $map = $this->actingAs($member)->get('/maddraxiversum')->assertOk();
+    $map = $this->actingAs($member)->get('/karten/erde')->assertOk();
     $this->assertRegionPlanLocked($map, 'poolen');
     /** @var list<array{country: string, title: string, cost: int}> $offers */
     $offers = $map->viewData('offers');
     expect(collect($offers)->sole('country', 'poolen'))->toMatchArray(['title' => 'Poolen', 'cost' => 30]);
-    $this->get(route('maddraxiversum.poolen', ['ittalya', 'jonkathedral12']))->assertForbidden();
-    $this->getJson(route('maddraxiversum.labels', 'ittalya'))->assertOk()->assertDontSee('Poolen');
+    $this->get(route('karten.erde.poolen', ['ittalya', 'jonkathedral12']))->assertForbidden();
+    $this->getJson(route('karten.erde.labels', 'ittalya'))->assertOk()->assertDontSee('Poolen');
     expect(collect($this->mapPlaces())->where('planAtlas', 'poolen'))->toBeEmpty();
     $base = new MaddraxiversumFog;
     expect($base->regionAt(54.65, 18.9))->toBe('sea')
         ->and($base->contains(54.350556, 18.652778))->toBeFalse()
         ->and($base->contains(53.404211, 14.550362))->toBeFalse();
 
-    $purchase = route('maddraxiversum.purchase', 'poolen');
+    $purchase = route('karten.erde.purchase', 'poolen');
     $this->postJson($purchase, ['cost' => 20])->assertUnprocessable();
     $this->postJson($purchase, ['cost' => 30])->assertCreated();
     $this->postJson($purchase, ['cost' => 30])->assertUnprocessable();
     expect(app(RewardService::class)->getAvailableBaxx($member))->toBe(0)
         ->and(MaddraxiversumAccess::forUser($member)->cycles())->toBe([1])
         ->and(collect($this->mapPlaces())->where('planAtlas', 'poolen'))->toHaveCount(31);
-    $this->get(route('maddraxiversum.poolen', ['welt', 'jonkathedral12']))->assertForbidden();
-    $this->get(route('maddraxiversum.poolen', ['ittalya', 'jonkathedral13']))->assertNotFound();
-    $this->getJson(route('maddraxiversum.journeys', 'ittalya'))->assertOk()->assertDontSee('Wer explodiert, verliert!');
+    $this->get(route('karten.erde.poolen', ['welt', 'jonkathedral12']))->assertForbidden();
+    $this->get(route('karten.erde.poolen', ['ittalya', 'jonkathedral13']))->assertNotFound();
+    $this->getJson(route('karten.erde.journeys', 'ittalya'))->assertOk()->assertDontSee('Wer explodiert, verliert!');
     $fog = new MaddraxiversumFog(['poolen']);
     expect($fog->regionAt(54.733333, 20.483333))->toBe('poolen') // Konrburg nach MX 91
         ->and($fog->contains(54.733333, 20.68))->toBeFalse()
@@ -91,13 +91,13 @@ test('all 31 Poolen locations have separate markers and a protected source at Z1
         $path = resource_path("maps/maddraxiversum/poolen/{$view}.webp");
         $this->assertSame([1152, 812, IMAGETYPE_WEBP], array_slice(getimagesize($path), 0, 3));
     }
-    $image = $this->get(route('maddraxiversum.poolen', ['ittalya', 'jonkathedral12']))->assertOk()->assertHeader('Content-Type', 'image/webp');
+    $image = $this->get(route('karten.erde.poolen', ['ittalya', 'jonkathedral12']))->assertOk()->assertHeader('Content-Type', 'image/webp');
     expect($image->headers->get('Cache-Control'))->toContain('private', 'no-store');
     $this->assertSame([1152, 812, IMAGETYPE_WEBP], array_slice(getimagesizefromstring($image->streamedContent()), 0, 3));
 });
 
 test('MX 91 follows the GePe checkpoints and MX 93 leaves from its finish without revealing the next country', function (): void {
-    $url = route('maddraxiversum.journeys', 'ittalya');
+    $url = route('karten.erde.journeys', 'ittalya');
     $this->actingAs($this->unlockedMapMember(['doyzland'], [4]));
     $this->getJson($url)->assertOk()->assertDontSee('Wer explodiert, verliert!');
     $this->actingAs($this->unlockedMapMember(['poolen'], [4]));

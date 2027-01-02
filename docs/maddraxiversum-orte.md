@@ -1,6 +1,6 @@
 # Orte auf der Maddraxiversum-Karte
 
-Der [Ortskatalog](../resources/maps/maddraxiversum/places.json) enthält 602 Orte für das Kartenjahr 2556. Zu den 21 Orten in Ittalya, fünf in Suizza, 55 in Doyzland, vier in Beljeq, 17 in Fraace und 46 in Britana kommen 36 Orte in der [Alanta-See und ihren Randmeeren](plans/maddraxiversum-alanta-see-2556.md), 13 in [Sveedi und auf den Dreizehn Inseln](maddraxiversum-inseln.md), drei auf [Thul’Izela](plans/maddraxiversum-thul-izela-2556.md), sieben in [New York](plans/maddraxiversum-new-york-2556.md), drei in [New Jersey](plans/maddraxiversum-new-jersey-2556.md), zwölf in [Sylvaania](plans/maddraxiversum-sylvaania-2556.md), sieben im [District of Columbia](maddraxiversum-waashton.md), acht in [Maryland](maddraxiversum-maryland.md), acht in [Floydaa](maddraxiversum-floydaa.md), 19 in [Virginia](maddraxiversum-virginia.md), fünf in [Tennessee](maddraxiversum-tennessee.md), sechs in [North Carolina](maddraxiversum-north-carolina.md), zwei in [South Carolina](maddraxiversum-south-carolina.md), vier in [Georgia](maddraxiversum-georgia.md), zehn in [Texx](maddraxiversum-texx.md), zwei in [Arkansas](maddraxiversum-arkansas.md), 22 in [New Mexico](maddraxiversum-new-mexico.md), sieben in [Oklahoma](maddraxiversum-oklahoma.md), 13 in [Arizona](maddraxiversum-arizona.md), sieben in [Nevada](maddraxiversum-nevada.md), 45 in [Calfoonien](maddraxiversum-calfoonien.md), einem in [Oregon](maddraxiversum-oregon.md), drei in [Washington](maddraxiversum-washington.md), drei in [Britisch-Kolumbien](maddraxiversum-britisch-kolumbien.md), 16 im [Yukon-Territorium](maddraxiversum-yukon.md), sieben in [Alaska](maddraxiversum-alaska.md), zwei in [Tschukotka](maddraxiversum-tschukotka.md), acht in den [Nordwest-Territorien](maddraxiversum-nordwest-territorien.md), neun in der [Oblast Magadan](plans/maddraxiversum-magadan-2556.md), acht in der [Oblast Tjumen](plans/maddraxiversum-tjumen-2556.md), sechs in der [Republik Komi](plans/maddraxiversum-komi-2556.md), sieben in der [Region Perm](plans/maddraxiversum-perm-2556.md), 31 in [Poolen](plans/maddraxiversum-poolen-2556.md), 75 am [Kratersee](plans/maddraxiversum-kratersee-2556.md) und in seinen Anrainergebieten, drei im [Nordmeer](plans/maddraxiversum-nordmeer-2556.md), sieben in der [Pazifa-See](plans/maddraxiversum-pazifa-2556.md), zwölf an der [Midaa-See und am Südpolarmeer](plans/maddraxiversum-midaa-2556.md) und 19 an den [übrigen Meeren](plans/maddraxiversum-randmeere-2556.md). Die Zeichen folgen dem [freigegebenen Entwurf für Ittalya](https://www.figma.com/design/6Tau95fWdKDKxEzYjIWRUk/?node-id=330-205). Jedes Ortsblatt nennt die Romanstellen oder den Kartenbeleg. Der Katalog hält die verwendete Maddraxikon-Fassung im Link oder im Feld `oldid` fest.
+Der [Ortskatalog](../resources/maps/maddraxiversum/places.json) enthält 602 Orte für das Kartenjahr 2557. Zu den 21 Orten in Ittalya, fünf in Suizza, 55 in Doyzland, vier in Beljeq, 17 in Fraace und 46 in Britana kommen 36 Orte in der [Alanta-See und ihren Randmeeren](plans/maddraxiversum-alanta-see-2556.md), 13 in [Sveedi und auf den Dreizehn Inseln](maddraxiversum-inseln.md), drei auf [Thul’Izela](plans/maddraxiversum-thul-izela-2556.md), sieben in [New York](plans/maddraxiversum-new-york-2556.md), drei in [New Jersey](plans/maddraxiversum-new-jersey-2556.md), zwölf in [Sylvaania](plans/maddraxiversum-sylvaania-2556.md), sieben im [District of Columbia](maddraxiversum-waashton.md), acht in [Maryland](maddraxiversum-maryland.md), acht in [Floydaa](maddraxiversum-floydaa.md), 19 in [Virginia](maddraxiversum-virginia.md), fünf in [Tennessee](maddraxiversum-tennessee.md), sechs in [North Carolina](maddraxiversum-north-carolina.md), zwei in [South Carolina](maddraxiversum-south-carolina.md), vier in [Georgia](maddraxiversum-georgia.md), zehn in [Texx](maddraxiversum-texx.md), zwei in [Arkansas](maddraxiversum-arkansas.md), 22 in [New Mexico](maddraxiversum-new-mexico.md), sieben in [Oklahoma](maddraxiversum-oklahoma.md), 13 in [Arizona](maddraxiversum-arizona.md), sieben in [Nevada](maddraxiversum-nevada.md), 45 in [Calfoonien](maddraxiversum-calfoonien.md), einem in [Oregon](maddraxiversum-oregon.md), drei in [Washington](maddraxiversum-washington.md), drei in [Britisch-Kolumbien](maddraxiversum-britisch-kolumbien.md), 16 im [Yukon-Territorium](maddraxiversum-yukon.md), sieben in [Alaska](maddraxiversum-alaska.md), zwei in [Tschukotka](maddraxiversum-tschukotka.md), acht in den [Nordwest-Territorien](maddraxiversum-nordwest-territorien.md), neun in der [Oblast Magadan](plans/maddraxiversum-magadan-2556.md), acht in der [Oblast Tjumen](plans/maddraxiversum-tjumen-2556.md), sechs in der [Republik Komi](plans/maddraxiversum-komi-2556.md), sieben in der [Region Perm](plans/maddraxiversum-perm-2556.md), 31 in [Poolen](plans/maddraxiversum-poolen-2556.md), 75 am [Kratersee](plans/maddraxiversum-kratersee-2556.md) und in seinen Anrainergebieten, drei im [Nordmeer](plans/maddraxiversum-nordmeer-2556.md), sieben in der [Pazifa-See](plans/maddraxiversum-pazifa-2556.md), zwölf an der [Midaa-See und am Südpolarmeer](plans/maddraxiversum-midaa-2556.md) und 19 an den [übrigen Meeren](plans/maddraxiversum-randmeere-2556.md). Die Zeichen folgen dem [freigegebenen Entwurf für Ittalya](https://www.figma.com/design/6Tau95fWdKDKxEzYjIWRUk/?node-id=330-205). Jedes Ortsblatt nennt die Romanstellen oder den Kartenbeleg. Der Katalog hält die verwendete Maddraxikon-Fassung im Link oder im Feld `oldid` fest.
 
 Ab Z13 ergänzt die [illustrierte Karte von Millan und Umgebung](maddraxiversum-millan.md) die Weltkarte um 36 lokale Ortsblätter. Millan und Montsaa bleiben im bisherigen Weltkatalog enthalten.
 
@@ -56,7 +56,7 @@ Der [Suchindex](../resources/js/maddraxiversum-search-index.js) entsteht im Brow
 
 ### Redaktionelle Entscheidungen
 
-**Rooma** hat einen Anker am Standort des [Rom der Cesaren-Welt](https://de.maddraxikon.com/index.php?title=Rom_(Cesaren-Welt)&oldid=123641). 2556 kennzeichnet die Sanduhr die leere Fläche. Die Jahresauswahl zeigt im Ortsblatt Rooma 2516, das ausgetauschte Rom 2549 und den früheren Standort 2556. Die Grundkarte und das Ortszeichen bleiben dabei auf 2556.
+**Rooma** hat einen Anker am Standort des [Rom der Cesaren-Welt](https://de.maddraxikon.com/index.php?title=Rom_(Cesaren-Welt)&oldid=123641). 2557 kennzeichnet die Sanduhr die leere Fläche. Die Jahresauswahl zeigt im Ortsblatt Rooma 2516, das ausgetauschte Rom 2549 und den früheren Standort 2557. Die Grundkarte und das Ortszeichen bleiben dabei auf 2557.
 
 **Triest** bezeichnet allein die Hafenstadt. Die Position des Refugiums folgt der [Grotta Gigante bei Borgo](https://catastogrotte.regione.fvg.it/scheda/2-Grotta_Gigante). Der Sprung im Ortsblatt von Triest führt zur Grotte. [Rymaris](https://de.maddraxikon.com/index.php?title=Rymaris&oldid=124697) liegt in der südlichen Aadrya und gehört ab Z7 zu den Hydritenorten. Auf Z12 zeigt das Ortsblatt den Schnitt durch die Stadt.
 
@@ -66,18 +66,18 @@ Der [Suchindex](../resources/js/maddraxiversum-search-index.js) entsteht im Brow
 
 | Ab Zoom | Ort | Einordnung und Beleg |
 | --- | --- | --- |
-| 7 | [Züri](https://de.maddraxikon.com/index.php?title=Z%C3%BCri&oldid=124614) | Ruinenstadt. MX 8 beschreibt Bewohner im Jahr 2516. Die Besiedlung Ende 2556 bleibt offen. „Züri erkunden“ öffnet die [Karte am Eingang zur Gruft](maddraxiversum-zueri.md). |
+| 7 | [Züri](https://de.maddraxikon.com/index.php?title=Z%C3%BCri&oldid=124614) | Ruinenstadt. MX 8 beschreibt Bewohner im Jahr 2516. Die Besiedlung 2557 bleibt offen. „Züri erkunden“ öffnet die [Karte am Eingang zur Gruft](maddraxiversum-zueri.md). |
 | 8 | [Baasel](https://de.maddraxikon.com/index.php?title=Baasel&oldid=107347) | Ruinenstadt an der Grenze zu Doyzland. MX 24 belegt Laborräume unter dem Stadtrand. |
 | 8 | [Geneeva](https://de.maddraxikon.com/index.php?title=Geneeva&oldid=124156) | Stadt am Kleinen Meer. Die Evakuierung im Februar 2546 betrifft das Dorf [Poorta](https://de.maddraxikon.com/index.php?title=Poorta&oldid=119235) auf dem ehemaligen Flughafengelände. |
 | 12 | [Bunker de Broglies](https://de.maddraxikon.com/index.php?title=Broglianer-Tempel&oldid=124530) | Unter der 2516 zerstörten Villa. Der Marker folgt der Tempelruine 15 bei 47,3338° N, 8,5298° O. Die [frühere Schätzung](plans/reiserouten/1-Euree.md) lag bei 47,31° N und 8,55° O mit etwa 6 km Spielraum. |
 | 12 | [Schutzraum Russin](https://de.maddraxikon.com/index.php?title=Barrage_de_Verbois&oldid=124529) | MX 368 verortet ihn beim Rathaus. Als Näherung dienen die Koordinaten von [Russin](https://de.maddraxikon.com/index.php?title=Russin&oldid=118198). Die Position des Kraftwerks liegt weiter östlich. |
 
-Die drei Stadtpositionen stammen aus den jeweiligen Ortsartikeln. Für die beiden Schutzorte gibt es keinen Beleg für eine 2556 ansässige Techno-Gemeinschaft. Die [Goldene Gruft](https://de.maddraxikon.com/index.php?title=Goldene_Gruft&oldid=124531) gehört zum Ortsblatt von Züri. Im Mai 2516 bewohnte die Nüssli-Sippe den früheren Tresor der Nationalbank.
+Die drei Stadtpositionen stammen aus den jeweiligen Ortsartikeln. Für die beiden Schutzorte gibt es keinen Beleg für eine 2557 ansässige Techno-Gemeinschaft. Die [Goldene Gruft](https://de.maddraxikon.com/index.php?title=Goldene_Gruft&oldid=124531) gehört zum Ortsblatt von Züri. Im Mai 2516 bewohnte die Nüssli-Sippe den früheren Tresor der Nationalbank.
 
 ### Rund um das Kleine Meer
 
 - **[Versoix](https://de.maddraxikon.com/index.php?title=Versoix&oldid=124613)** war 2546 ein Fischerdorf und Sitz der Wächter des Sees. 2547 lebten rund 200 Menschen hinter einer Palisade auf höherem Gelände. Für den neuen Standort fehlen genaue Koordinaten. Das Ortsblatt von Geneeva unterscheidet den Umzug wegen des steigenden Seespiegels von der Evakuierung Poortas.
-- **[CERN](https://de.maddraxikon.com/index.php?title=CERN&oldid=124612)** war eine Forschungsanlage bei Meyrin. Die Bruderschaft, die den unterirdischen Teil wartete, wurde 2545 getötet. Für 2556 ist dort keine Techno-Gemeinschaft belegt. Das Ortsblatt des Schutzraums in Russin erklärt die Verbindung zum Kraftwerk. Die Strahlung des Wurmlochs erreichte 2546 Poorta. Da das Wurmloch später abtransportiert wurde, entfällt ein fester Gefahrenkreis auf der [Grundkarte](plans/maddraxiversum-suizza-2556.md).
+- **[CERN](https://de.maddraxikon.com/index.php?title=CERN&oldid=124612)** war eine Forschungsanlage bei Meyrin. Die Bruderschaft, die den unterirdischen Teil wartete, wurde 2545 getötet. Für 2557 ist dort keine Techno-Gemeinschaft belegt. Das Ortsblatt des Schutzraums in Russin erklärt die Verbindung zum Kraftwerk. Die Strahlung des Wurmlochs erreichte 2546 Poorta. Da das Wurmloch später abtransportiert wurde, entfällt ein fester Gefahrenkreis auf der [Grundkarte](plans/maddraxiversum-suizza-2556.md).
 - **[SANDOR II](https://de.maddraxikon.com/index.php?title=SANDOR_II&oldid=124615)** lag rund 20 Meter unter der Seeoberfläche. Lemarr zerstörte das Labor im Mai 2516. Der Romanbericht zu MX 7 beschreibt das Ereignis. Der Marker bleibt bei Raroks Fischerdorf, dessen Lage im [Reiseplan](plans/reiserouten/1-Euree.md) geschätzt ist. Für das Labor selbst fehlen Koordinaten.
 
 ### Weitere Wiki-Treffer
@@ -86,7 +86,7 @@ Neben Versoix sind [Aire-la-Ville](https://de.maddraxikon.com/index.php?title=Ai
 
 ## Doyzland
 
-Die [Detailkarte von Doyzland](plans/maddraxiversum-doyzland-2556.md) zeigt 29 Städte, 17 Ruinenstädte, die versunkene Hafenstadt Lybekk, den früheren Standort Schwangau und sieben Bunkeranlagen. Für keine der Anlagen ist 2556 eine aktive Techno-Gemeinschaft gesichert. Deshalb erscheinen sie ausschließlich unter **Bunker**.
+Die [Detailkarte von Doyzland](plans/maddraxiversum-doyzland-2556.md) zeigt 29 Städte, 17 Ruinenstädte, die versunkene Hafenstadt Lybekk, den früheren Standort Schwangau und sieben Bunkeranlagen. Für keine der Anlagen ist 2557 eine aktive Techno-Gemeinschaft gesichert. Deshalb erscheinen sie ausschließlich unter **Bunker**.
 
 | Ab Zoom | Hinzukommende Orte |
 | --- | --- |
@@ -108,9 +108,9 @@ Die [Detailkarte von Doyzland](plans/maddraxiversum-doyzland-2556.md) zeigt 29 S
 
 Die [Detailkarte](plans/maddraxiversum-beljeq-2556.md) und das [Prüfblatt in Figma](https://www.figma.com/design/6Tau95fWdKDKxEzYjIWRUk/Maddraxiversum?node-id=390-314) unterscheiden vier Orte.
 
-| Ab Zoom | Ort | Darstellung für 2556 |
+| Ab Zoom | Ort | Darstellung für 2557 |
 | --- | --- | --- |
-| 7 | [Bryssels](https://de.maddraxikon.com/index.php?title=Bryssels&oldid=124637) | Der einzige Ortsmarker liegt bei den Himmelskugeln aus MX 15. Das bewohnte Dorf ist eine Annahme für Ende 2556. MX 15 bleibt separat anklickbar. Das überwachsene Zentrum von Brüssel erscheint als 25 ausschließlich im [Detailatlas](maddraxiversum-bryssels.md). |
+| 7 | [Bryssels](https://de.maddraxikon.com/index.php?title=Bryssels&oldid=124637) | Der einzige Ortsmarker liegt bei den Himmelskugeln aus MX 15. Das bewohnte Dorf ist eine Annahme für 2557. MX 15 bleibt separat anklickbar. Das überwachsene Zentrum von Brüssel erscheint als 25 ausschließlich im [Detailatlas](maddraxiversum-bryssels.md). |
 | 8 | [Antwerpen](https://de.maddraxikon.com/index.php?title=Antwerpen&oldid=124264) | Ruinenstadt. Der unbeantwortete Funkruf von Terry Nash im November 2514 lässt die Besiedlung offen. |
 | 10 | [Moong](https://de.maddraxikon.com/index.php?title=Moong&oldid=124638) | Das Dorf mit 30 bis 40 Hütten gehört zum Filter **Stadt**. Das kleinere Zeichen behält die normale Klickfläche. Das Ortsblatt führt bei aktivem Bunkerfilter zu Milans Bunker. |
 | 12 | [Milans Bunker](https://de.maddraxikon.com/index.php?title=Moong&oldid=124638) | Eigener Bunkermarker bei 50,464464° N und 4,0544° O. Die Position liegt rund 1,08 km östlich des [Schatoo Dafree](https://de.maddraxikon.com/index.php?title=Schatoo_Dafree&oldid=114870). Das Ortsblatt kennzeichnet die Lage als Annäherung. |
@@ -133,7 +133,7 @@ Im [Ortsvergleich in Figma](https://www.figma.com/design/6Tau95fWdKDKxEzYjIWRUk/
 - [Niec](https://de.maddraxikon.com/index.php?title=Niec&oldid=124420) liegt im 2550 ausgetauschten Gebiet um Monacco. Die Sanduhr kennzeichnet die frühere Siedlung.
 - Das Ortsblatt von [Le Havre](https://de.maddraxikon.com/index.php?title=Le_Havre&oldid=124249) führt zum [verlassenen Bunker](https://de.maddraxikon.com/index.php?title=Community_Le_Havre&oldid=108105). Stadt und Anlage haben eigene Koordinaten. Der Schalter **Bunker** steuert die Anlage.
 - Von [Liion](https://de.maddraxikon.com/index.php?title=Liion&oldid=107419) führt der Sprung zu [St. Genis Laval](https://de.maddraxikon.com/index.php?title=St._Genis_Laval&oldid=108125). Der bewohnte Bunker unter dem Observatorium trägt das violette Zeichen der Gemeinschaft. Für Caalaj und Dunkerque fehlt ein eigener belegter Anlagenstandort.
-- Amboise, Boulogne-sur-Mer, Ferney, Metz, Reims, Verdun, Versailles und Wimereux sind nur für frühere Ereignisse belegt. Auch bei eingeschalteten Wiki-Städten erscheinen sie 2556 ohne Ortszeichen.
+- Amboise, Boulogne-sur-Mer, Ferney, Metz, Reims, Verdun, Versailles und Wimereux sind nur für frühere Ereignisse belegt. Auch bei eingeschalteten Wiki-Städten erscheinen sie 2557 ohne Ortszeichen.
 
 ## Britana
 
@@ -151,7 +151,7 @@ Die [Detailkarte von Britana](plans/maddraxiversum-britana-2556.md) umfasst die 
 - [Britana](https://de.maddraxikon.com/index.php?title=Britana&oldid=124265) erwähnt die Ruinen von Birmingham. Für Stadt und [Bunker](https://de.maddraxikon.com/index.php?title=Community_Birmingham&oldid=120864) ist nur ein gemeinsamer Anker belegt. Auf Z12 verbindet eine Linie das versetzte Bunkerzeichen mit diesem Anker.
 - Bei [Leeds](https://de.maddraxikon.com/index.php?title=Community_Leeds&oldid=124650) gibt die ausführliche Beschreibung in MX 279 am Bridgewater Place den Ausschlag gegenüber der Kathedrale in MX 98. Für den [Bunker Salisbury](https://de.maddraxikon.com/index.php?title=Community_Salisbury&oldid=124644) zählt der Zugang bei [Stonehenge](https://de.maddraxikon.com/index.php?title=Stonehenge&oldid=124646).
 - Das Ortsblatt von [Plymeth](https://de.maddraxikon.com/index.php?title=Plymeth&oldid=124647) führt zu beiden Bunkern. Die Lage von [Subplymouth I](https://de.maddraxikon.com/index.php?title=Subplymouth_I&oldid=120637) beim Nordbahnhof und [Subplymouth II](https://de.maddraxikon.com/index.php?title=Subplymouth_II&oldid=120638) unter der Chemiefabrik ist nach [MX 22 im Reiseplan](plans/reiserouten/1-Euree.md) angenähert. Der Spielraum liegt bei etwa einem bzw. fünf Kilometern.
-- Auf Guunsay ist das [Dorf der Technos](https://de.maddraxikon.com/index.php?title=Dorf_der_Technos&oldid=124648) für 2526 wieder als bewohnt belegt. Es erhält wie andere Dörfer und kleine Siedlungen ein kleineres Zeichen mit voller Klickfläche. Für die sieben Bunker ist 2556 keine aktive Gemeinschaft belegt. Sie gehören zum Filter **Bunker**.
+- Auf Guunsay ist das [Dorf der Technos](https://de.maddraxikon.com/index.php?title=Dorf_der_Technos&oldid=124648) für 2526 wieder als bewohnt belegt. Es erhält wie andere Dörfer und kleine Siedlungen ein kleineres Zeichen mit voller Klickfläche. Für die sieben Bunker ist 2557 keine aktive Gemeinschaft belegt. Sie gehören zum Filter **Bunker**.
 
 ## Alanta-See und Randmeere
 
@@ -188,7 +188,7 @@ Die Ortsblätter von Kalskroona und Upsalaa führen zu den beiden Schutzräumen.
 | Z9 | Lager der Izekos | Kleines Siedlungszeichen im Talkessel. Das Ortsblatt beschreibt auch den Kampf am Delta und den Weg zum Vulkan. |
 | Z11 | Eiskuppel | Eigenes Zeichen am Ostrand von Thul’reygavee. Vom Ortsblatt der Stadt führt ein Sprung auf Z12 zur Kuppel. |
 
-Die Ortsblätter und die [Reise aus MX 28](maddraxiversum-reiserouten.md#meeraka-auf-thulizela) beschreiben [Thul’Izela im Jahr 2517](https://de.maddraxikon.com/index.php?title=Thul%27Izela&oldid=124818). Für 2555 ist an der Ostküste [Meerakas](https://de.maddraxikon.com/index.php?title=Meeraka&oldid=124432) ein deutlicher Eisrückgang belegt. Die Eisgrenze auf Thul’Izela im Kartenjahr 2556 ist eine Annäherung. Das Delta bei den Izekos liegt jetzt offen. Die frühere Gletscherzunge ist im Ortsblatt des Lagers beschrieben. Wasserfall und Eiskuppel bleiben im Gelände sichtbar.
+Die Ortsblätter und die [Reise aus MX 28](maddraxiversum-reiserouten.md#meeraka-auf-thulizela) beschreiben [Thul’Izela im Jahr 2517](https://de.maddraxikon.com/index.php?title=Thul%27Izela&oldid=124818). Für 2555 ist an der Ostküste [Meerakas](https://de.maddraxikon.com/index.php?title=Meeraka&oldid=124432) ein deutlicher Eisrückgang belegt. Die Eisgrenze auf Thul’Izela im Kartenjahr 2557 ist eine Annäherung. Das Delta bei den Izekos liegt jetzt offen. Die frühere Gletscherzunge ist im Ortsblatt des Lagers beschrieben. Wasserfall und Eiskuppel bleiben im Gelände sichtbar.
 
 Z7 bis Z12 folgen demselben [Höhenmodell](plans/maddraxiversum-thul-izela-2556.md#kartendaten). Die Schneegrenze orientiert sich an rund 560 m im Inselinneren und sinkt nach Nordwesten. Gletscher und hohe Kämme bleiben weiß, in den Tälern und an der Küste liegen Vulkangestein und Tundra frei. Bei Änderungen am Relief die Insel in den Übersichten Z0 bis Z6 aus der zusammengesetzten Z7-Karte flächentreu verkleinern, damit die Eisgrenze beim Zoomen erhalten bleibt.
 
@@ -206,7 +206,7 @@ Die [Küste von New Jersey](plans/maddraxiversum-new-jersey-2556.md) erhält dre
 
 ## Floydaa
 
-[Floydaa](maddraxiversum-floydaa.md) ergänzt sieben Ortszeichen und übernimmt den bestehenden Bunker Canaral aus der Weltansicht. Die Hydritenstadt Tor’is liegt in einem Binnensee und gehört zur Freischaltung von Floydaa. Zwölf Karten und ein interaktiver Seeschnitt ergänzen die Ortsblätter. Die historischen Ansichten bleiben von der Karte für 2556 getrennt.
+[Floydaa](maddraxiversum-floydaa.md) ergänzt sieben Ortszeichen und übernimmt den bestehenden Bunker Canaral aus der Weltansicht. Die Hydritenstadt Tor’is liegt in einem Binnensee und gehört zur Freischaltung von Floydaa. Zwölf Karten und ein interaktiver Seeschnitt ergänzen die Ortsblätter. Die historischen Ansichten bleiben von der Karte für 2557 getrennt.
 
 ## Maryland
 
@@ -310,7 +310,7 @@ Heutige Namen für die Ortssuche stehen getrennt davon: bei Orten im Feld `searc
 
 ## Georgia
 
-[Georgia](maddraxiversum-georgia.md) zeigt Alentaa ab Z7, den alten Flughafen und die Sutton-Farm als frühere Orte ab Z10 und die Ruinensiedlung bei der Farm ab Z12. Die 41 Ansichten trennen das Gelände von 2556 von Atlanta 2012, dem Rollfeld 2117 und der Farm 2555. Die drei Schauplätze innerhalb Alentaas sind über das gemeinsame Ortsblatt erreichbar.
+[Georgia](maddraxiversum-georgia.md) zeigt Alentaa ab Z7, den alten Flughafen und die Sutton-Farm als frühere Orte ab Z10 und die Ruinensiedlung bei der Farm ab Z12. Die 41 Ansichten trennen das Gelände von 2557 von Atlanta 2012, dem Rollfeld 2117 und der Farm 2555. Die drei Schauplätze innerhalb Alentaas sind über das gemeinsame Ortsblatt erreichbar.
 
 ## Texx
 
@@ -326,7 +326,7 @@ Heutige Namen für die Ortssuche stehen getrennt davon: bei Orten im Feld `searc
 
 ## Oklahoma
 
-Die [sieben Ortszeichen](maddraxiversum-oklahoma.md) verbinden Oklahoma City, den Bahnhof und Tinker mit den Schauplätzen im Tal der Nebel. Die Höhlen am Quellsee haben einen gemeinsamen Zugang. Die Ortspläne trennen die Rückblicke vom Kartenjahr 2556. Sieben Karten zum Ritt in MX 42 erfordern zusätzlich den Zyklus Meeraka.
+Die [sieben Ortszeichen](maddraxiversum-oklahoma.md) verbinden Oklahoma City, den Bahnhof und Tinker mit den Schauplätzen im Tal der Nebel. Die Höhlen am Quellsee haben einen gemeinsamen Zugang. Die Ortspläne trennen die Rückblicke vom Kartenjahr 2557. Sieben Karten zum Ritt in MX 42 erfordern zusätzlich den Zyklus Meeraka.
 
 ## Arizona
 
@@ -346,7 +346,7 @@ Pootland ist ab Z6 als Hafenstadt sichtbar. Die Ortssuche kennt auch „Portland
 
 ## Washington
 
-Ab Z6 führt Sjettle in den [Atlas von Washington](maddraxiversum-washington.md). Nih’wana erscheint ab Z10, die Spees’Nhidl ab Z11. Die Ortssuche berücksichtigt auch „Seattle“ und „Space Needle“. Der historische Ortsplan von Deer Meadow gehört zum Rückblick auf 1992. Auf der Karte von 2556 gibt es dafür kein Stadtzeichen.
+Ab Z6 führt Sjettle in den [Atlas von Washington](maddraxiversum-washington.md). Nih’wana erscheint ab Z10, die Spees’Nhidl ab Z11. Die Ortssuche berücksichtigt auch „Seattle“ und „Space Needle“. Der historische Ortsplan von Deer Meadow gehört zum Rückblick auf 1992. Auf der Karte von 2557 gibt es dafür kein Stadtzeichen.
 
 ## Britisch-Kolumbien
 

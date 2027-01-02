@@ -20,11 +20,11 @@ beforeEach(function (): void {
 test('New Mexico costs 30 Baxx and grants its sites without Texx or Meeraka journeys', function (): void {
     $member = $this->actingMember('Ehrenmitglied', 30);
     $this->actingAs($member);
-    $url = route('maddraxiversum.new-mexico', ['ittalya', 'hafenplan']);
-    $world = route('maddraxiversum.new-mexico', ['welt', 'hafenplan']);
-    $purchase = route('maddraxiversum.purchase', 'new-mexico');
-    $start = $this->get('/maddraxiversum')->assertOk()->assertDontSee('Déposito')->assertDontSee('Los Ranchos');
-    $this->get('/maddraxiversum/orte')->assertOk()->assertDontSee(['Déposito', 'Los Ranchos']);
+    $url = route('karten.erde.new-mexico', ['ittalya', 'hafenplan']);
+    $world = route('karten.erde.new-mexico', ['welt', 'hafenplan']);
+    $purchase = route('karten.erde.purchase', 'new-mexico');
+    $start = $this->get('/karten/erde')->assertOk()->assertDontSee('Déposito')->assertDontSee('Los Ranchos');
+    $this->get('/karten/erde/orte')->assertOk()->assertDontSee(['Déposito', 'Los Ranchos']);
     $this->assertRegionPlanLocked($start, 'new-mexico');
     expect(collect($start->viewData('offers'))->firstWhere('country', 'new-mexico'))
         ->toMatchArray(['title' => 'New Mexico', 'cost' => 30]);
@@ -34,9 +34,9 @@ test('New Mexico costs 30 Baxx and grants its sites without Texx or Meeraka jour
     $this->postJson($purchase, ['cost' => 30])->assertCreated()->assertExactJson(['cost' => 30]);
     $this->postJson($purchase, ['cost' => 30])->assertUnprocessable();
     expect(app(RewardService::class)->getAvailableBaxx($member))->toBe(0);
-    $page = $this->get('/maddraxiversum')->assertOk();
+    $page = $this->get('/karten/erde')->assertOk();
     expect($page->viewData('regionPlans'))->toBe(['new-mexico']);
-    $this->get('/maddraxiversum/plan/new-mexico')->assertOk()->assertSee('Déposito')->assertSee('Arkosphäre');
+    $this->get('/karten/erde/plan/new-mexico')->assertOk()->assertSee('Déposito')->assertSee('Arkosphäre');
     $places = collect($this->mapPlaces())->where('planAtlas', 'new-mexico')->keyBy('name');
     expect($places)->toHaveCount(22)
         ->and($places->only(['Déposito', 'Corona', 'Silver City', 'Las Cruces', 'Elpaaso']))->toBeEmpty()
@@ -50,9 +50,9 @@ test('New Mexico costs 30 Baxx and grants its sites without Texx or Meeraka jour
         }
     }
     $this->get($world)->assertForbidden();
-    $this->get(route('maddraxiversum.new-mexico', ['ittalya', 'unbekannt']))->assertNotFound();
-    $this->get(route('maddraxiversum.texx', ['ittalya', 'amarillo']))->assertForbidden();
-    $journeys = $this->getJson(route('maddraxiversum.journeys', 'ittalya'))->assertOk();
+    $this->get(route('karten.erde.new-mexico', ['ittalya', 'unbekannt']))->assertNotFound();
+    $this->get(route('karten.erde.texx', ['ittalya', 'amarillo']))->assertForbidden();
+    $journeys = $this->getJson(route('karten.erde.journeys', 'ittalya'))->assertOk();
     expect(array_column($journeys->json('legs'), 'cycle'))->not->toContain(2);
 });
 
@@ -65,7 +65,7 @@ test('the New Mexico atlas has 48 protected map images and seven navigable diagr
     $profiles = [];
     foreach ($sections as $id => $section) {
         expect($sections)->toHaveKey($section['next']);
-        $response = $this->get(route('maddraxiversum.new-mexico', ['ittalya', $id]));
+        $response = $this->get(route('karten.erde.new-mexico', ['ittalya', $id]));
         if (isset($section['profile'])) {
             $response->assertNotFound();
             $profiles[] = $id;
@@ -103,7 +103,7 @@ test('New Mexico labels focus on local sites and the Texas border stays closed',
     $fog = new MaddraxiversumFog(['new-mexico']);
     expect($fog->contains(31.779167, -106.478889))->toBeFalse()
         ->and($fog->regionAt(32.5345, -107.719))->toBe('new-mexico');
-    $url = route('maddraxiversum.labels', 'ittalya');
+    $url = route('karten.erde.labels', 'ittalya');
     $this->actingAs($this->unlockedMapMember([]))->getJson($url)->assertOk()
         ->assertDontSee('New Mexico')->assertDontSee('Cookes Range');
     $levels = $this->actingAs($this->unlockedMapMember(['new-mexico']))->getJson($url)->assertOk()->json('levels');
@@ -118,7 +118,7 @@ test('New Mexico labels focus on local sites and the Texas border stays closed',
 });
 
 test('MX 44 to 46 link the canyon, volcanic landscape and landing below Sipapu across country unlocks', function (): void {
-    $url = route('maddraxiversum.journeys', 'ittalya');
+    $url = route('karten.erde.journeys', 'ittalya');
     $result = $this->actingAs($this->unlockedMapMember(['new-mexico'], [2]))->getJson($url)->assertOk()
         ->assertDontSee('Amarillo')->assertDontSee('Lake Mead');
     $books = collect($result->json('books'))->keyBy('number');

@@ -1,7 +1,7 @@
 @php
     $pageNavigation = app(\App\Support\Navigation\PageNavigation::class)->resolve(auth()->user(), 'member');
     $title = $title ?? ($pageNavigation['title'] . ' – Offizieller MADDRAX Fanclub e. V.');
-    $isMaddraxiversum = request()->routeIs('maddraxiversum.index');
+    $isMaddraxiversum = request()->routeIs('karten.erde.index');
     // Der Rahmen bleibt außerhalb der Livewire-Komponente beim Filtern und Paginieren bestehen.
     $managementArt = match (true) {
         request()->routeIs('admin.fanfiction.*') => 'waashton',

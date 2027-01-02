@@ -1,4 +1,4 @@
-# Maryland im Kartenjahr 2556
+# Maryland im Kartenjahr 2557
 
 Der [Entwurf in Figma](https://www.figma.com/design/6Tau95fWdKDKxEzYjIWRUk/Maddraxiversum?node-id=830-9819) folgt dem [Maddraxikon zu Maryland](https://de.maddraxikon.com/index.php?title=Maryland&oldid=125010). Die [Ortsblätter](../resources/maps/maddraxiversum/places.json) und [Ortspläne](../resources/maps/maddraxiversum/maryland.json) verlinken jeweils die zugrunde gelegte Artikelfassung.
 

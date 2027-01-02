@@ -36,21 +36,21 @@ export function historicalWays(map, catalog, select) {
 }
 
 const plates = {
-    inselgruppe: ['Dreizehn Inseln', 'Übersicht · Ende 2556', 'Die Königinneninsel und zwölf Nachbarinseln vor Sveedi, im Südwesten der einzelne Fels Lou’fer-Rin’go'],
+    inselgruppe: ['Dreizehn Inseln', 'Übersicht · 2557', 'Die Königinneninsel und zwölf Nachbarinseln vor Sveedi, im Südwesten der einzelne Fels Lou’fer-Rin’go'],
     festungsschnitt: ['Festung im Schnitt', 'Königsfestung · Einstiege frei platziert', 'Drei Einstiege ins Labyrinth, der nördliche Gang und die südliche Abzweigung'],
-    'kalter-sund': ['Kalter Sund', 'Umland · Ende 2556', 'Die Küste Sveedis und die Männerinsel im Kalten Sund'],
-    maennerinsel: ['Männerinsel', 'Das frühere Bornholm · Ende 2556', 'Gudhjem im Osten, Hammarshuus im Norden und Rønne im Südwesten'],
-    dornenwall: ['Dornenwall', 'Übersicht · Parii · Ende 2556', 'Das versetzte Gebiet mit vier Breschen im Wall und dem Eiffelturm in der Mitte'],
-    turmschnitt: ['Turmschnitt', 'Eiffelturm · Schnitt · Ende 2556', 'Vom Gewölbe über die Kristallsplitter und die zweite Plattform bis zur Turmspitze'],
-    palastschnitt: ['Palastschnitt', 'Königspalast · Schnitt · Ende 2556', 'Unter der Glaspyramide liegen Thronsaal, Schlafhöhlen und Auffahrt'],
+    'kalter-sund': ['Kalter Sund', 'Umland · 2557', 'Die Küste Sveedis und die Männerinsel im Kalten Sund'],
+    maennerinsel: ['Männerinsel', 'Das frühere Bornholm · 2557', 'Gudhjem im Osten, Hammarshuus im Norden und Rønne im Südwesten'],
+    dornenwall: ['Dornenwall', 'Übersicht · Parii · 2557', 'Das versetzte Gebiet mit vier Breschen im Wall und dem Eiffelturm in der Mitte'],
+    turmschnitt: ['Turmschnitt', 'Eiffelturm · Schnitt · 2557', 'Vom Gewölbe über die Kristallsplitter und die zweite Plattform bis zur Turmspitze'],
+    palastschnitt: ['Palastschnitt', 'Königspalast · Schnitt · 2557', 'Unter der Glaspyramide liegen Thronsaal, Schlafhöhlen und Auffahrt'],
     umland: ['Von Northolt zur Nordsee', 'Landán · 38–45 · Schematische Übersicht', 'Vom Wald bei Ealing über die Docks zur Mündung der Tamms und zum Medway'],
     bunker: ['Unter Westminster', 'Community London · Schematischer Schnitt', 'Vom aufgerissenen Bunkertor über die Vorhalle und den Geheimgang zum Brückensockel'],
     gruft: ['Goldene Gruft', 'Rekonstruktion nach MX 8 · 2516', 'Schnitt durch den Hügel vom Stahltor bis zum Goldsaal'],
-    see: ['Der ganze Zürisee', 'Kantoyn Züri · 2556', 'Der Zürisee von der Limmat im Nordwesten bis zur Steppe im Südosten'],
+    see: ['Der ganze Zürisee', 'Kantoyn Züri · 2557', 'Der Zürisee von der Limmat im Nordwesten bis zur Steppe im Südosten'],
     saal: ['Kronleuchtersaal', '12 · Schematischer Schnitt · MX 594', 'Leuchter unter einem Klinkergewölbe über drei Kanalöffnungen'],
     ring: ['Die Dornenhecke', '35 · Coellen-Welt · 2549', 'Die frühere Hecke rund um Coellen mit der Einbuchtung an der Siegburger Feste'],
-    beljeq: ['Fernziele in Beljeq', 'Schematische Übersicht · 2556', 'Vom Wald um Moong im Süden über Bryssels bis zur Scheldebucht und den Inseln im Nordwesten'],
-    kugeln: ['Himmelskugeln', '01 · Nach dem Brand · Ende 2556', 'Neun ausgebrannte Metallkugeln über dem Dorf. Zwischen den Stützen hängt ein Seilrest.'],
+    beljeq: ['Fernziele in Beljeq', 'Schematische Übersicht · 2557', 'Vom Wald um Moong im Süden über Bryssels bis zur Scheldebucht und den Inseln im Nordwesten'],
+    kugeln: ['Himmelskugeln', '01 · Nach dem Brand · 2557', 'Neun ausgebrannte Metallkugeln über dem Dorf. Zwischen den Stützen hängt ein Seilrest.'],
     'kugeln-2516': ['Himmelskugeln', '01 · Vor dem Brand · 2516', 'Das Atomium vor dem Brand mit dem Korbaufzug der Heiler unter der untersten Kugel'],
 };
 
@@ -113,7 +113,7 @@ export function mountPlate(dialog, signal) {
             find('h2').textContent = title;
             compare.hidden = !spheres && !['kalter-sund', 'maennerinsel'].includes(kind);
             compare.textContent = kind === 'kalter-sund' ? 'Männerinsel erkunden'
-                : kind === 'maennerinsel' ? 'Zum Kalten Sund' : before ? 'Ansicht 2556' : 'Vor dem Brand · 2516';
+                : kind === 'maennerinsel' ? 'Zum Kalten Sund' : before ? 'Ansicht 2557' : 'Vor dem Brand · 2516';
             targets.forEach((item, i) => {
                 const place = before ? item.before : section || distant ? item : data.places.find(p => p.id === item.id);
                 const label = place.short ?? place.title;
@@ -142,7 +142,7 @@ export function mountPlate(dialog, signal) {
             const source = find('[data-plate-source]');
             source.hidden = !islandSection && !cut && !distant && !spheres && kind !== 'bunker';
             source.textContent = islandSection || cut || distant || kind === 'bunker' ? [item.source, islandSection && item.location, item.state].filter(Boolean).join(' · ')
-                : before ? 'MX 15 · Historischer Vergleich' : 'MX 15 · Rekonstruktion 2556';
+                : before ? 'MX 15 · Historischer Vergleich' : 'MX 15 · Rekonstruktion 2557';
         };
         targets.forEach((item, i) => {
             for (const list of [spots, choices]) {

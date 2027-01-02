@@ -20,11 +20,11 @@ beforeEach(function (): void {
 test('North Carolina costs 15 Baxx and grants the six places and private atlas independently of Virginia', function (): void {
     $member = $this->actingMember('Ehrenmitglied', 15);
     $this->actingAs($member);
-    $url = route('maddraxiversum.north-carolina', ['ittalya', 'roanoke-research']);
-    $world = route('maddraxiversum.north-carolina', ['welt', 'roanoke-research']);
-    $purchase = route('maddraxiversum.purchase', 'north-carolina');
-    $start = $this->get('/maddraxiversum')->assertOk()->assertDontSee('XL-339')->assertDontSee('Croatoan');
-    $this->get('/maddraxiversum/orte')->assertOk()->assertDontSee(['XL-339', 'Croatoan']);
+    $url = route('karten.erde.north-carolina', ['ittalya', 'roanoke-research']);
+    $world = route('karten.erde.north-carolina', ['welt', 'roanoke-research']);
+    $purchase = route('karten.erde.purchase', 'north-carolina');
+    $start = $this->get('/karten/erde')->assertOk()->assertDontSee('XL-339')->assertDontSee('Croatoan');
+    $this->get('/karten/erde/orte')->assertOk()->assertDontSee(['XL-339', 'Croatoan']);
     $this->assertRegionPlanLocked($start, 'north-carolina');
     expect(collect($start->viewData('offers'))->firstWhere('country', 'north-carolina'))
         ->toMatchArray(['title' => 'North Carolina', 'cost' => 15]);
@@ -34,17 +34,17 @@ test('North Carolina costs 15 Baxx and grants the six places and private atlas i
     $this->postJson($purchase, ['cost' => 15])->assertCreated()->assertExactJson(['cost' => 15]);
     $this->postJson($purchase, ['cost' => 15])->assertUnprocessable();
     expect(app(RewardService::class)->getAvailableBaxx($member))->toBe(0);
-    $page = $this->get('/maddraxiversum')->assertOk();
+    $page = $this->get('/karten/erde')->assertOk();
     expect($page->viewData('regionPlans'))->toBe(['north-carolina']);
-    $this->get('/maddraxiversum/plan/north-carolina')->assertOk()->assertSee('Croatoan');
+    $this->get('/karten/erde/plan/north-carolina')->assertOk()->assertSee('Croatoan');
     $places = collect($this->mapPlaces())->where('planAtlas', 'north-carolina');
     expect($places->pluck('minZoom', 'name')->all())->toBe([
         'Ashville' => 7, 'Raleigh' => 7, 'Pass' => 10, 'Militärdepot' => 10, 'Roanoke' => 10, 'XL-339' => 10,
     ]);
     $this->get($url)->assertOk();
     $this->get($world)->assertForbidden();
-    $this->get(route('maddraxiversum.north-carolina', ['ittalya', 'klippe']))->assertNotFound();
-    $this->get(route('maddraxiversum.north-carolina', ['ittalya', 'unbekannt']))->assertNotFound();
+    $this->get(route('karten.erde.north-carolina', ['ittalya', 'klippe']))->assertNotFound();
+    $this->get(route('karten.erde.north-carolina', ['ittalya', 'unbekannt']))->assertNotFound();
 });
 
 test('both Roanoke locations stay on protected land while the strait remains free', function (): void {
@@ -61,7 +61,7 @@ test('both Roanoke locations stay on protected land while the strait remains fre
 });
 
 test('each state grants only its own Roanoke River anchor and focus', function (): void {
-    $url = route('maddraxiversum.labels', 'ittalya');
+    $url = route('karten.erde.labels', 'ittalya');
     $this->actingAs($this->unlockedMapMember(['virginia']));
     $va = $this->getJson($url)->assertOk()->json('levels');
     $this->actingAs($this->unlockedMapMember(['north-carolina']));
@@ -109,7 +109,7 @@ test('the North Carolina atlas exposes 24 masked sections and seven linked schem
             expect(array_column($section['points'], 'number'))->toBe(range(1, count($section['points'])))
                 ->and(File::size(resource_path("maps/maddraxiversum/north-carolina/{$id}.svg")))->toBeGreaterThan(0);
         } else {
-            $response = $this->get(route('maddraxiversum.north-carolina', ['ittalya', $id]));
+            $response = $this->get(route('karten.erde.north-carolina', ['ittalya', $id]));
             $response->assertOk()->assertHeader('Content-Type', 'image/webp');
             $image = imagecreatefromstring($response->streamedContent());
             expect($response->headers->get('Cache-Control'))->toContain('private', 'no-store')

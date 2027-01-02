@@ -20,18 +20,18 @@ beforeEach(function (): void {
 
 test('Magadan costs 20 Baxx and grants all its sites and drawings without a journey purchase', function (): void {
     $member = $this->actingMember('Ehrenmitglied', 20);
-    $map = $this->actingAs($member)->get('/maddraxiversum')->assertOk();
+    $map = $this->actingAs($member)->get('/karten/erde')->assertOk();
     $this->assertRegionPlanLocked($map, 'magadan');
     /** @var list<array{country: string, title: string, cost: int}> $offers */
     $offers = $map->viewData('offers');
     expect(collect($offers)->sole('country', 'magadan'))->toMatchArray(['title' => 'Oblast Magadan', 'cost' => 20]);
-    $image = route('maddraxiversum.magadan', ['ittalya', 'p1']);
-    $drawing = route('maddraxiversum.region-plan-drawing', ['magadan', 'hohlweg']);
+    $image = route('karten.erde.magadan', ['ittalya', 'p1']);
+    $drawing = route('karten.erde.region-plan-drawing', ['magadan', 'hohlweg']);
     $this->get($image)->assertForbidden();
     $this->get($drawing)->assertForbidden();
     expect(collect($this->mapPlaces())->where('planAtlas', 'magadan'))->toBeEmpty();
 
-    $this->postJson(route('maddraxiversum.purchase', 'magadan'), ['cost' => 20])->assertCreated();
+    $this->postJson(route('karten.erde.purchase', 'magadan'), ['cost' => 20])->assertCreated();
     expect(app(RewardService::class)->getAvailableBaxx($member))->toBe(0)
         ->and(MaddraxiversumAccess::forUser($member)->cycles())->toBe([1]);
     $places = collect($this->mapPlaces())->where('planAtlas', 'magadan');
@@ -41,10 +41,10 @@ test('Magadan costs 20 Baxx and grants all its sites and drawings without a jour
     ]);
     $this->get($image)->assertOk()->assertHeader('Content-Type', 'image/webp');
     $this->get($drawing)->assertOk()->assertHeader('Content-Type', 'image/svg+xml');
-    $this->get(route('maddraxiversum.magadan', ['welt', 'p1']))->assertForbidden();
-    $this->get(route('maddraxiversum.tschukotka', ['ittalya', 'festung']))->assertForbidden();
-    $this->get(route('maddraxiversum.magadan', ['ittalya', 'hafen']))->assertNotFound();
-    $levels = $this->getJson(route('maddraxiversum.labels', 'ittalya'))->assertOk()->json('levels');
+    $this->get(route('karten.erde.magadan', ['welt', 'p1']))->assertForbidden();
+    $this->get(route('karten.erde.tschukotka', ['ittalya', 'festung']))->assertForbidden();
+    $this->get(route('karten.erde.magadan', ['ittalya', 'hafen']))->assertNotFound();
+    $levels = $this->getJson(route('karten.erde.labels', 'ittalya'))->assertOk()->json('levels');
     expect(collect($levels)->collapse()->pluck('name')->all())->toContain('Oblast Magadan', 'Ko’yma')
         ->not->toContain('Tschukotka', 'Jakutien');
 });
@@ -67,7 +67,7 @@ test('Magadan links all map views, the ten historic stations and the separate MX
             continue;
         }
         $seen[$section['view']] = true;
-        $response = $this->get(route('maddraxiversum.magadan', ['ittalya', $id]))->assertOk();
+        $response = $this->get(route('karten.erde.magadan', ['ittalya', $id]))->assertOk();
         expect($response->headers->get('Cache-Control'))->toContain('private', 'no-store');
         if (isset($section['mapImage'])) {
             $content = $response->streamedContent();

@@ -1,20 +1,20 @@
-# Parii aus der Taratzen-Welt Ende 2556
+# Parii aus der Taratzen-Welt im Jahr 2557
 
 ## Parii erkunden
 
-Mit freigeschaltetem Fraace auf der [Weltkarte bei Parii](/maddraxiversum?lat=48.856667&lng=2.351667&zoom=12) den Ruinenmarker öffnen und **Parii erkunden** wählen. Die Kamera zeigt den Eiffelturm und den Louvre gemeinsam. Beim manuellen Hineinzoomen über Z12 bleibt der gewählte Ausschnitt erhalten. **Zur Weltkarte** bringt dich zum Ausgangspunkt zurück.
+Mit freigeschaltetem Fraace auf der [Weltkarte bei Parii](/karten/erde?lat=48.856667&lng=2.351667&zoom=12) den Ruinenmarker öffnen und **Parii erkunden** wählen. Die Kamera zeigt den Eiffelturm und den Louvre gemeinsam. Beim manuellen Hineinzoomen über Z12 bleibt der gewählte Ausschnitt erhalten. **Zur Weltkarte** bringt dich zum Ausgangspunkt zurück.
 
 | Ziel | Was hier zu finden ist |
 | --- | --- |
 | Wall | Die eingepasste Übersicht des gesamten versetzten Gebiets. Die Nummer 47 führt zu vier Breschen mit unterschiedlichen Texten. |
-| [Stadt](/maddraxiversum?lat=48.8556&lng=2.3249&zoom=13) | Innerer Ring, letzte Barrikade und die Viertel von Parii |
-| [Seine](/maddraxiversum?lat=48.86046&lng=2.315766&zoom=15) | Zwischen Turm und Königspalast |
-| [Turm](/maddraxiversum?lat=48.860516&lng=2.29448&zoom=16) | Eiffelturm, Wrack am Kai, Kanaleinstieg und Portalplatz |
-| [Palast](/maddraxiversum?lat=48.8606&lng=2.337653&zoom=16) | Glaspyramide, Hof und leerer Anleger |
-| [Insel](/maddraxiversum?lat=48.853005&lng=2.349884&zoom=16) | Notre-Dame und Steinbrücken |
-| [La Sante](/maddraxiversum?lat=48.835777&lng=2.341987&zoom=16) | Gefängnis mit roter Kuppel und Stadtpark |
-| [Gassen](/maddraxiversum?lat=48.847075&lng=2.316195&zoom=16) | Nesthäuser, Dampfkessel-Laster und Brandviertel |
-| [Eccon](/maddraxiversum?lat=49.06603&lng=2.25929&zoom=15) | Festung und Landeplatz am nördlichen Wall |
+| [Stadt](/karten/erde?lat=48.8556&lng=2.3249&zoom=13) | Innerer Ring, letzte Barrikade und die Viertel von Parii |
+| [Seine](/karten/erde?lat=48.86046&lng=2.315766&zoom=15) | Zwischen Turm und Königspalast |
+| [Turm](/karten/erde?lat=48.860516&lng=2.29448&zoom=16) | Eiffelturm, Wrack am Kai, Kanaleinstieg und Portalplatz |
+| [Palast](/karten/erde?lat=48.8606&lng=2.337653&zoom=16) | Glaspyramide, Hof und leerer Anleger |
+| [Insel](/karten/erde?lat=48.853005&lng=2.349884&zoom=16) | Notre-Dame und Steinbrücken |
+| [La Sante](/karten/erde?lat=48.835777&lng=2.341987&zoom=16) | Gefängnis mit roter Kuppel und Stadtpark |
+| [Gassen](/karten/erde?lat=48.847075&lng=2.316195&zoom=16) | Nesthäuser, Dampfkessel-Laster und Brandviertel |
+| [Eccon](/karten/erde?lat=49.06603&lng=2.25929&zoom=15) | Festung und Landeplatz am nördlichen Wall |
 
 **Alle 34 Orte** enthält 01–14, 23–41 und 47. Die vier Breschen sind als Unterziele von 47 erreichbar. Auf schmalen Bildschirmen führen das Verzeichnis und die Ortsblätter auch zur Insel, nach La Sante und in die Gassen. **Ortsnamen** schaltet die Beschriftung der Nummern um. Bei knappem Platz haben die ausgewählte Nummer und die Wahrzeichen Vorrang.
 
@@ -22,7 +22,7 @@ Mit freigeschaltetem Fraace auf der [Weltkarte bei Parii](/maddraxiversum?lat=48
 
 ## Quellen und Bildsprache
 
-Grundlage sind das Grafikerbriefing vom 24. Dezember 2026 und die [elf Illustrationen des Figma-Entwurfs](https://www.figma.com/design/6Tau95fWdKDKxEzYjIWRUk/Maddraxiversum?node-id=778-3792). Die KI-gestützten Bilder zeigen einen möglichen Zustand Ende 2556 nach dem Blackout. Die Handlung aus MX 518, Hintergrundinformationen aus MX 528 und die Schilderung des verdorrten Walls und des Portalplatzes in MX 546 sind in den Ortsblättern vermerkt. Bewuchs, Erhaltungszustand, die schematischen Schnitte und einzelne Standorte sind ergänzt. Die Karte ist nach heutigem Norden ausgerichtet. Der rote Pfeil zeigt zum neuen Nordpol im Nordwesten.
+Grundlage sind das Grafikerbriefing vom 24. Dezember 2026 und die [elf Illustrationen des Figma-Entwurfs](https://www.figma.com/design/6Tau95fWdKDKxEzYjIWRUk/Maddraxiversum?node-id=778-3792). Die KI-gestützten Bilder zeigen einen möglichen Zustand 2557 nach dem Blackout. Die Handlung aus MX 518, Hintergrundinformationen aus MX 528 und die Schilderung des verdorrten Walls und des Portalplatzes in MX 546 sind in den Ortsblättern vermerkt. Bewuchs, Erhaltungszustand, die schematischen Schnitte und einzelne Standorte sind ergänzt. Die Karte ist nach heutigem Norden ausgerichtet. Der rote Pfeil zeigt zum neuen Nordpol im Nordwesten.
 
 Acht Bauwerke und Landschaftsmerkmale dienen in der Stadtzeichnung zur Orientierung. Dazu gehören Triumphbogen, Sacré-Cœur, Oper, Père Lachaise, Bois de Boulogne, Invalidendom, Montparnasse-Turm und Panthéon. Sie haben keine eigenen Ortsblätter. Die Stadtansicht endet am Dornenwall, auch bei abgeschaltetem Kartennebel. Die Richtung nach Beelinn erscheint nur im Text zu 36.
 

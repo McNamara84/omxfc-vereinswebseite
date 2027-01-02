@@ -1,4 +1,4 @@
-# Calfoonien im Jahr 2556
+# Calfoonien im Jahr 2557
 
 Nach dem Grundkauf ist [Calfoonien](https://de.maddraxikon.com/index.php?title=Calfoonien&oldid=125106) für **50 Baxx** auf der Karte und unter `/belohnungen` erhältlich. Die [Migration](../database/migrations/2026_12_30_110000_add_maddraxiversum_calfoonien.php) legt den Startpreis fest. Preis und Verfügbarkeit bleiben in der Verwaltung änderbar.
 

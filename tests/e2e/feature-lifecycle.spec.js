@@ -12,7 +12,7 @@ async function navigate(page, path) {
 function openWorldMap(page) {
     // The serial PHP server may still be rendering the previous map's tiles.
     // Avoid restarting the same navigation after the default eight seconds.
-    return page.goto('/maddraxiversum', { timeout: 30_000 });
+    return page.goto('/karten/erde', { timeout: 30_000 });
 }
 // The serial PHP server answers the places first, so journeys and labels can take longer than an assertion waits.
 async function loadFogJourneys(page, action) {
@@ -25,9 +25,9 @@ async function loadFogJourneys(page, action) {
 
 async function openMapRewards(page) {
     await page.goto('/belohnungen');
-    await page.getByRole('article').filter({ has: page.getByRole('heading', { name: 'Maddraxiversum', exact: true }) })
+    await page.getByRole('article').filter({ has: page.getByRole('heading', { name: 'Karte der Erde', exact: true }) })
         .getByRole('link').click();
-    const catalogue = page.getByRole('region', { name: /Maddraxiversum/ });
+    const catalogue = page.getByRole('region', { name: /Karte der Erde/ });
     await expect(catalogue).toBeVisible();
     return catalogue;
 }
@@ -65,11 +65,11 @@ async function openNovel(page, name) {
 async function expectMapLayer(page, active) {
     // Leaflet requests different tiles as the bounds of the revealed regions change.
     const inactive = active === 'ittalya' ? 'welt' : 'ittalya';
-    const tile = page.locator(`#map .leaflet-tile-loaded[src*="/maddraxiversum/karte/${active}/6/"]`).first();
+    const tile = page.locator(`#map .leaflet-tile-loaded[src*="/karten/erde/karte/${active}/6/"]`).first();
     // The local PHP server serves the previous viewport and the new layer in sequence.
     await expect(tile).toBeVisible({ timeout: 15_000 });
     await expect(tile).toHaveJSProperty('naturalWidth', 256);
-    await expect(page.locator(`#map img[src*="/maddraxiversum/karte/${inactive}/"]`)).toHaveCount(0);
+    await expect(page.locator(`#map img[src*="/karten/erde/karte/${inactive}/"]`)).toHaveCount(0);
 }
 
 test.beforeEach(preparePage);
@@ -135,7 +135,7 @@ countryTest('a member unlocks the map, Sveedi in the fog and Suizza in the catal
         'kore', 'mongolei', 'cinna', 'kasachstan', 'magadan', 'tjumen', 'komi', 'perm', 'poolen',
     ];
     const cycles = ['Meeraka', 'Expedition', 'Kratersee'];
-    await expect(catalogue.getByText('Zuerst Maddraxiversum freischalten')).toHaveCount(countries.length + cycles.length + 1);
+    await expect(catalogue.getByText('Zuerst „Karte der Erde“ freischalten')).toHaveCount(countries.length + cycles.length + 1);
     await catalogue.getByRole('button', { name: 'Reiserouten' }).click();
     for (const name of cycles) {
         await expect(catalogue.getByRole('article').filter({ hasText: 'Reiserouten · ' + name })).toContainText('10 Baxx');
@@ -174,7 +174,7 @@ countryTest('a member unlocks the map, Sveedi in the fog and Suizza in the catal
     await expect(catalogue.getByRole('article').filter({ hasText: 'Sylvaania' })).toContainText('10 Baxx');
     await expect(catalogue.getByRole('article').filter({ hasText: 'New Jersey' })).toContainText('10 Baxx');
     await expect(catalogue.getByRole('article').filter({ hasText: 'Thul’Izela' })).toContainText('10 Baxx');
-    await unlockReward(page, 'Maddraxiversum');
+    await unlockReward(page, 'Karte der Erde');
     await expect(page.getByText('Grundzugang freigeschaltet')).toBeVisible();
     await page.getByRole('link', { name: 'Zur Karte', exact: true }).click();
     const map = page.locator('#map');
@@ -496,7 +496,7 @@ test('maps, charts and RPG survive Livewire navigation and browser history', asy
         await ready(page, '[data-member-map-enabled]');
         await expect(page.locator('.leaflet-container')).toHaveCount(1);
         await expect(page.locator('.leaflet-control-container')).toHaveCount(1);
-        await navigate(page, '/maddraxiversum');
+        await navigate(page, '/karten/erde');
         await ready(page, '[data-maddraxiversum-map]');
         await expect(page.locator('.leaflet-container')).toHaveCount(1);
         const fog = page.getByRole('checkbox', { name: 'Kartennebel' });
@@ -530,7 +530,7 @@ test('map feedback follows the expanded sidebar and keeps the selected location 
     test.setTimeout(240_000);
     await page.setViewportSize({ width: 1680, height: 1100 });
     await login(page);
-    await page.goto('/maddraxiversum', { timeout: 60_000 });
+    await page.goto('/karten/erde', { timeout: 60_000 });
     await expect(page.locator('[data-maddraxiversum-map]')).toHaveAttribute('data-feature-state', 'ready', { timeout: 30_000 });
     const map = page.locator('#map');
     const feedback = page.getByRole('button', { name: 'Feedback zur Karte geben' });
@@ -603,13 +603,13 @@ test('map feedback follows the expanded sidebar and keeps the selected location 
     await expect(message).toHaveValue(/Gewässernamen/);
     await expect(map.locator('.map-feedback-pin svg')).toBeVisible();
     await screenshot('mobil-vorschlag');
-    await page.route('**/maddraxiversum/feedback', route => route.fulfill({
+    await page.route('**/karten/erde/feedback', route => route.fulfill({
         status: 503, json: { message: 'Der Versand ist derzeit nicht möglich.' },
     }), { times: 1 });
     await page.getByRole('button', { name: 'Vorschlag senden' }).click();
     await expect(message).toBeFocused();
     await expect(message).toHaveValue(/Gewässernamen/);
-    const response = page.waitForResponse('**/maddraxiversum/feedback');
+    const response = page.waitForResponse('**/karten/erde/feedback');
     await page.getByRole('button', { name: 'Vorschlag senden' }).click();
     const submitted = await response;
     expect(submitted.status()).toBe(200);
@@ -690,7 +690,7 @@ test('Millan opens on the world map, keeps the full viewport covered and restore
     page.on('request', request => {
         if (request.url().includes('/millan/')) requests.push(request.url());
     });
-    await page.goto('/maddraxiversum?lat=45.4625&lng=9.186389&zoom=12', { timeout: 60_000 });
+    await page.goto('/karten/erde?lat=45.4625&lng=9.186389&zoom=12', { timeout: 60_000 });
     const map = page.locator('#map');
     await ready(page, '[data-maddraxiversum-map]');
     expect(requests).toEqual([]);
@@ -752,7 +752,7 @@ test('MAPDRAX fills the space below the header and folds its controls on narrow 
     await page.setViewportSize({ width: 1440, height: 900 });
     await login(page, fixture('layout').email);
     await openWorldMap(page);
-    const map = page.getByRole('region', { name: 'Interaktive Weltkarte MAPDRAX' });
+    const map = page.getByRole('region', { name: 'Interaktive Karte der Erde im Jahr 2557' });
     const fold = page.getByRole('button', { name: 'Kartensteuerung' });
     await ready(page, '[data-maddraxiversum-map]');
     await expect(fold).toHaveAttribute('aria-expanded', 'true');
@@ -780,7 +780,7 @@ test('MAPDRAX fills the space below the header and folds its controls on narrow 
 test('missing places can be requested again and leave the zoom buttons free on a phone', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await login(page, fixture('layout').email);
-    await page.route('**/maddraxiversum/orte*', route => route.fulfill({ status: 503 }), { times: 1 });
+    await page.route('**/karten/erde/orte*', route => route.fulfill({ status: 503 }), { times: 1 });
     await openWorldMap(page);
     const retry = page.locator('[data-places-status]').getByRole('button', { name: 'Erneut versuchen' });
     await expect(retry).toBeVisible({ timeout: 30_000 });
@@ -1086,7 +1086,7 @@ test('Dreizehn Inseln open from Sveedi and keep the map under the sections on de
     page.on('response', r => {
         if (r.url().includes('/inseln/') && r.status() >= 400) errors.push(r.url());
     });
-    await page.goto('/maddraxiversum?lat=56.161111&lng=15.5875&zoom=12', { timeout: 90_000 });
+    await page.goto('/karten/erde?lat=56.161111&lng=15.5875&zoom=12', { timeout: 90_000 });
     await ready(page, '[data-maddraxiversum-map]');
     const map = page.locator('#map');
     const ui = page.locator('[data-millan]');
@@ -1167,7 +1167,7 @@ test('Parii opens from the Fraace ruin, keeps the map under both sections and re
     page.on('response', r => {
         if (r.url().includes('/parii/') && r.status() >= 400) errors.push(r.url());
     });
-    await page.goto('/maddraxiversum?lat=48.856667&lng=2.351667&zoom=12', { timeout: 60_000 });
+    await page.goto('/karten/erde?lat=48.856667&lng=2.351667&zoom=12', { timeout: 60_000 });
     await ready(page, '[data-maddraxiversum-map]');
     const map = page.locator('#map');
     const ui = page.locator('[data-millan]');
@@ -1259,7 +1259,7 @@ test('Landán opens from both world markers and preserves the map under the plat
     page.on('response', r => {
         if (r.url().includes('/landan/') && r.status() >= 400) errors.push(r.url());
     });
-    await page.goto('/maddraxiversum?lat=51.505&lng=-0.124&zoom=12', { timeout: 60_000 });
+    await page.goto('/karten/erde?lat=51.505&lng=-0.124&zoom=12', { timeout: 60_000 });
     await ready(page, '[data-maddraxiversum-map]');
     const map = page.locator('#map');
     const ui = page.locator('[data-millan]');
@@ -1351,7 +1351,7 @@ test('Bryssels opens at the Atomium and keeps the map under both illustrations',
     page.on('response', r => {
         if (r.url().includes('/bryssels/') && r.status() >= 400) errors.push(r.url());
     });
-    await page.goto('/maddraxiversum?lat=50.895&lng=4.341&zoom=12', { timeout: 60_000 });
+    await page.goto('/karten/erde?lat=50.895&lng=4.341&zoom=12', { timeout: 60_000 });
     await ready(page, '[data-maddraxiversum-map]');
     const map = page.locator('#map');
     const ui = page.locator('[data-millan]');
@@ -1440,7 +1440,7 @@ test('Coellen opens the transferred city with its historical wall, sewers and tw
     page.on('response', r => {
         if (r.url().includes('/coellen/') && r.status() >= 400) errors.push(r.url());
     });
-    await page.goto('/maddraxiversum?lat=50.938056&lng=6.956944&zoom=12', { timeout: 60_000 });
+    await page.goto('/karten/erde?lat=50.938056&lng=6.956944&zoom=12', { timeout: 60_000 });
     await ready(page, '[data-maddraxiversum-map]');
     const map = page.locator('#map');
     const ui = page.locator('[data-millan]');
@@ -1473,7 +1473,12 @@ test('Coellen opens the transferred city with its historical wall, sewers and tw
     await expect(dialog).toBeHidden();
     expect(await crater.boundingBox()).toEqual(before);
     await ui.locator('[data-year="2556"]').click();
+    await expect(ui.locator('.millan-story h3')).toHaveText('Der Blackout');
     await page.setViewportSize({ width: 390, height: 844 });
+    await ui.locator('[data-year="2557"]').click();
+    await expect(ui.locator('[data-year="2557"]')).toHaveAttribute('aria-pressed', 'true');
+    await expect(ui.locator('[data-layer=sewer]')).not.toBeChecked();
+    await expect(ui.locator('.millan-story h3')).not.toHaveText('Der Blackout');
     await expect(ui.locator('[data-hall]')).toBeHidden();
     await ui.locator('[data-mobile-hall]').press('Enter');
     await expect(dialog).toHaveAttribute('data-plate', 'saal');
@@ -1519,7 +1524,7 @@ test('Züri opens on the same map with the vault, both shores, historical paths 
     page.on('response', r => {
         if (r.url().includes('/zueri/') && r.status() >= 400) failures.push(r.url());
     });
-    await page.goto('/maddraxiversum?lat=47.3677&lng=8.5397&zoom=12', { timeout: 60_000 });
+    await page.goto('/karten/erde?lat=47.3677&lng=8.5397&zoom=12', { timeout: 60_000 });
     await ready(page, '[data-maddraxiversum-map]');
     const map = page.locator('#map');
     const ui = page.locator('[data-millan]');
@@ -1574,7 +1579,7 @@ test('Suizza loads the Zürichsee detail tiles at zoom 12 with and without fog',
     test.setTimeout(300_000);
     await page.setViewportSize({ width: 1440, height: 1000 });
     await login(page);
-    await page.goto('/maddraxiversum', { timeout: 60_000 });
+    await page.goto('/karten/erde', { timeout: 60_000 });
     await ready(page, '[data-maddraxiversum-map]');
     await zoomToMax(page);
 
@@ -1810,7 +1815,7 @@ test('mobile route filters leave room for the map and navigate to individual nov
     test.setTimeout(60_000);
     await page.setViewportSize({ width: 390, height: 844 });
     await login(page);
-    await page.route('**/maddraxiversum/karte/ittalya/reiserouten', route => route.fulfill({ status: 503 }), { times: 1 });
+    await page.route('**/karten/erde/karte/ittalya/reiserouten', route => route.fulfill({ status: 503 }), { times: 1 });
     await openWorldMap(page);
     await ready(page, '[data-maddraxiversum-map]');
     const filter = page.getByRole('button', { name: 'Routenfilter' });
@@ -1878,7 +1883,7 @@ test('retry reloads a failed stylesheet for the Maddraxiversum map', async ({ pa
     const leafletStylesheet = '**/build/assets/leaflet-*.css';
     await page.route(leafletStylesheet, route => route.abort(), { times: 1 });
 
-    await navigate(page, '/maddraxiversum');
+    await navigate(page, '/karten/erde');
     await expect(page.locator('[data-maddraxiversum-map]')).toHaveAttribute('data-feature-state', 'error');
 
     const [stylesheet] = await Promise.all([
@@ -1959,7 +1964,7 @@ test('the map search costs 50 Baxx on the map and is open after the reload', asy
     await expect(locked).toBeFocused();
 
     await locked.click();
-    const purchase = page.waitForResponse('**/maddraxiversum/ortssuche/freischalten');
+    const purchase = page.waitForResponse('**/karten/erde/ortssuche/freischalten');
     await dialog.getByRole('button', { name: 'Für 50 Baxx freischalten' }).click();
     expect((await purchase).status()).toBe(201);
     const input = page.getByRole('combobox', { name: 'Ort oder Landschaft suchen' });

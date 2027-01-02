@@ -1,4 +1,4 @@
-# Tennessee im Jahr 2556
+# Tennessee im Jahr 2557
 
 [Tennessee](https://de.maddraxikon.com/index.php?title=Tennessee&oldid=124991) kostet einmalig **20 Baxx**. Nach dem Grundzugang lässt sich der Staat über die Karte oder die Belohnungen kaufen. Der zweite Reisezyklus Meeraka kostet unabhängig davon 10 Baxx. Der [Figma-Entwurf](https://www.figma.com/design/6Tau95fWdKDKxEzYjIWRUk/Maddraxiversum?node-id=904-9823) und die [Prüfblätter](https://www.figma.com/design/6Tau95fWdKDKxEzYjIWRUk/Maddraxiversum?node-id=904-9950) dokumentieren die Zuordnungen.
 

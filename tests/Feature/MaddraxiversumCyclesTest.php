@@ -28,14 +28,14 @@ test('Euree is included and each later cycle is a separate purchase across the m
     $member = $this->actingMember('Mitglied', 130);
     $this->actingAs($member);
     $shop = app(RewardService::class);
-    $url = route('maddraxiversum.purchase-cycle', 2);
-    $catalog = route('maddraxiversum.journeys', 'ittalya');
+    $url = route('karten.erde.purchase-cycle', 2);
+    $catalog = route('karten.erde.journeys', 'ittalya');
     $expedition = Reward::where('slug', 'maddraxiversum-reiserouten-expedition')->sole();
     $this->postJson($url, ['cost' => 10])->assertUnprocessable();
     $this->postJson($url.'?review=x', ['cost' => 10])->assertForbidden();
     $this->postJson($url)->assertJsonValidationErrors('cost');
     foreach ([1, 5, 99] as $cycle) {
-        $this->postJson(route('maddraxiversum.purchase-cycle', $cycle), ['cost' => 10])->assertNotFound();
+        $this->postJson(route('karten.erde.purchase-cycle', $cycle), ['cost' => 10])->assertNotFound();
     }
     Livewire::test(BelohnungenIndex::class)->call('purchase', $expedition->id, 10);
     expect($shop->getAvailableBaxx($member))->toBe(130);
@@ -48,14 +48,14 @@ test('Euree is included and each later cycle is a separate purchase across the m
     Livewire::test(BelohnungenIndex::class)->call('purchase', $expedition->id)->call('purchase', $expedition->id, 1);
     expect($shop->getAvailableBaxx($member))->toBe(30);
     Livewire::test(BelohnungenIndex::class)->call('purchase', $expedition->id, 10);
-    $this->postJson(route('maddraxiversum.purchase-cycle', 3), ['cost' => 10])->assertUnprocessable();
+    $this->postJson(route('karten.erde.purchase-cycle', 3), ['cost' => 10])->assertUnprocessable();
     $withExpedition = $this->getJson($catalog)->assertOk()->assertJsonPath('cycles.2.available', true)->json();
     expect(array_values(array_unique(array_column($withExpedition['legs'], 'cycle'))))->toBe([1, 3])
         ->and(array_column($withExpedition['books'], 'number'))->toContain(58)->not->toContain(32, 98);
     $this->postJson($url, ['cost' => 10])->assertCreated()->assertExactJson(['cost' => 10]);
     $this->postJson($url, ['cost' => 10])->assertUnprocessable();
-    $this->postJson(route('maddraxiversum.purchase-cycle', 4), ['cost' => 10])->assertCreated();
-    $this->get('/maddraxiversum')->assertViewHas('cycleOffers', []);
+    $this->postJson(route('karten.erde.purchase-cycle', 4), ['cost' => 10])->assertCreated();
+    $this->get('/karten/erde')->assertViewHas('cycleOffers', []);
     expect($shop->getAvailableBaxx($member))->toBe(0)
         ->and(MaddraxiversumAccess::forUser($member)->countries())->toBe([])
         ->and(MaddraxiversumAccess::forUser($member)->cycles())->toBe([1, 2, 3, 4]);
@@ -74,18 +74,18 @@ test('a sales stop announces a country and a cycle, preserves ownership and bloc
     $this->actingAs($admin);
     Livewire::test(BelohnungenAdmin::class)->call('toggleRewardActive', $reward->id)->call('toggleRewardActive', $country->id);
     $notice = 'Erscheint mit dem nächsten Update';
-    $map = $this->actingAs($buyer)->get('/maddraxiversum')->assertSee($notice);
+    $map = $this->actingAs($buyer)->get('/karten/erde')->assertSee($notice);
     expect($map->viewData('cycleOffers')[2]['notice'])->toBe($notice)
         ->and($map->viewData('offers')[2]['notice'])->toBe($notice);
     $this->get('/belohnungen?bereich=maddraxiversum')->assertSeeInOrder(['Beljeq', $notice, 'Reiserouten · Meeraka', $notice])
         ->assertDontSee("reviewPurchase({$reward->id}, 10)", false)->assertDontSee("reviewPurchase({$country->id}, 10)", false);
-    $url = route('maddraxiversum.purchase-cycle', 2);
+    $url = route('karten.erde.purchase-cycle', 2);
     $this->postJson($url, ['cost' => 10])->assertUnprocessable()->assertJsonPath('cycleOffers.2.notice', $notice);
-    $this->postJson(route('maddraxiversum.purchase', 'beljeq'), ['cost' => 10])->assertUnprocessable();
+    $this->postJson(route('karten.erde.purchase', 'beljeq'), ['cost' => 10])->assertUnprocessable();
     Livewire::test(BelohnungenIndex::class)->call('purchase', $reward->id, 10)->call('purchase', $country->id, 10);
     expect(RewardPurchase::where('user_id', $buyer->id)->exists())->toBeFalse();
     $this->actingAs($owner)->get('/belohnungen?bereich=maddraxiversum')->assertDontSee($notice);
-    $catalog = route('maddraxiversum.journeys', 'ittalya');
+    $catalog = route('karten.erde.journeys', 'ittalya');
     $this->getJson($catalog)->assertJsonPath('cycles.1.available', true);
     $shop->refundPurchase($purchase, $admin);
     $this->getJson($catalog)->assertJsonPath('cycles.1.available', false)->assertJsonMissing(['cycle' => 2]);
@@ -114,7 +114,7 @@ test('admins can release selected countries and cycles together without changing
 test('world access alone does not grant paid reports and a feedback link preserves the reported selection', function (): void {
     $admin = $this->actingMember('Admin');
     $this->purchaseMaddraxiversumReward($admin);
-    $world = route('maddraxiversum.journeys', 'welt');
+    $world = route('karten.erde.journeys', 'welt');
     $this->actingAs($admin)->getJson($world)->assertJsonCount(24, 'books')->assertDontSee('TWILIGHT OF THE GODS');
     $link = app(MapFeedbackLink::class)->url(['lat' => 57.9, 'lng' => 9.3, 'zoom' => 6, 'fog' => false], [], [1, 2]);
     $this->getJson($world.'?'.parse_url($link, PHP_URL_QUERY))->assertJsonCount(49, 'books')
@@ -168,7 +168,7 @@ test('the MX 38 hovercraft reaches Nuu’ork and the Potomac without cutting acr
 });
 
 test('the MX 38 report keeps coastal stops private even when the entire waterway is visible', function (): void {
-    $journeys = route('maddraxiversum.journeys', 'ittalya');
+    $journeys = route('karten.erde.journeys', 'ittalya');
     $ports = ['thul-izela', 'district-of-columbia'];
     foreach ([[], ['new-york'], ['new-jersey'], ['new-york', 'new-jersey']] as $stops) {
         $this->actingAs($this->unlockedMapMember([...$ports, ...$stops], [2]));

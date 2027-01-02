@@ -77,7 +77,7 @@ test('regional terrain covers every site and masks even the scaled parent blocks
         foreach ($samples as [$z, $lat, $lon]) {
             $x = (int) floor(($lon + 180) * (256 << $z) / 360);
             $y = (int) floor((1 - asinh(tan(deg2rad($lat))) / M_PI) * (256 << $z) / 2);
-            $tile = $this->get("/maddraxiversum/karte/ittalya/{$z}/".intdiv($x, 256).'/'.intdiv($y, 256))->assertOk();
+            $tile = $this->get("/karten/erde/karte/ittalya/{$z}/".intdiv($x, 256).'/'.intdiv($y, 256))->assertOk();
             $image = imagecreatefromstring($tile->streamedContent());
             $this->assertNotFalse($image);
             expect(imagecolorat($image, $x % 256, $y % 256) > 0)->toBe($countries !== []);
@@ -101,7 +101,7 @@ test('low zoom tiles reuse the rendered PNG only after authorization and for mat
     $other = $this->unlockedMapMember(['doyzland']);
     $admin = $this->actingMember('Admin');
     $this->purchaseMaddraxiversumReward($admin);
-    $url = '/maddraxiversum/karte/ittalya/6/33/21';
+    $url = '/karten/erde/karte/ittalya/6/33/21';
     $writes = $hits = [];
     Event::listen(KeyWritten::class, static function (KeyWritten $event) use (&$writes): void {
         if (str_starts_with($event->key, 'maddraxiversum.tiles.fog.')) {
@@ -117,7 +117,7 @@ test('low zoom tiles reuse the rendered PNG only after authorization and for mat
     $cold = $this->actingAs($owner)->get($url)->assertOk()->assertHeader('Content-Type', 'image/png');
     $warm = $this->actingAs($other)->get($url)->assertOk()->assertHeader('Content-Type', 'image/png');
     $this->actingAs($this->actingMember())->get($url)->assertForbidden();
-    $this->actingAs($admin)->get('/maddraxiversum/karte/welt/6/33/21')->assertOk();
+    $this->actingAs($admin)->get('/karten/erde/karte/welt/6/33/21')->assertOk();
     $base = $this->get($url)->assertOk();
     $png = $cold->streamedContent();
     expect($warm->streamedContent())->toBe($png)
@@ -131,7 +131,7 @@ test('low zoom tiles reuse the rendered PNG only after authorization and for mat
     $files = File::partialMock();
     $files->shouldReceive('get')->with(resource_path('maps/maddraxiversum/6/33/21.png'))->andReturn($source);
     $changed = $this->actingAs($owner)->get($url)->assertOk()->streamedContent();
-    $this->get('/maddraxiversum/karte/ittalya/6/33/22')->assertOk();
+    $this->get('/karten/erde/karte/ittalya/6/33/22')->assertOk();
     $polygon = resource_path('maps/maddraxiversum/doyzland.json');
     $files->shouldReceive('get')->with($polygon)->andReturn(file_get_contents($polygon)."\n");
     $this->get($url)->assertOk();
@@ -146,7 +146,7 @@ test('the free Pazifa sites use the same Calfoonien coastline before and after p
     foreach ([[], ['calfoonien']] as $countries) {
         $this->actingAs($this->unlockedMapMember($countries));
         foreach ([1582 => [241, 'Sub’Sisco'], 1585 => [14, 'Sisco South']] as $y => [$v, $name]) {
-            $response = $this->get("/maddraxiversum/karte/ittalya/12/655/{$y}")->assertOk()
+            $response = $this->get("/karten/erde/karte/ittalya/12/655/{$y}")->assertOk()
                 ->assertHeader('Content-Type', 'image/png');
             expect($response->headers->get('Cache-Control'))->toContain('private', 'no-store');
             $tile = imagecreatefromstring($response->streamedContent());
@@ -167,7 +167,7 @@ test('the free Pazifa sites use the same Calfoonien coastline before and after p
 test('all six detail levels return the right 256 pixel crop under the fog', function (string $region, array $samples): void {
     $this->actingAs($this->unlockedMapMember(isset(MaddraxiversumAccess::COUNTRIES[$region]) ? [$region] : []));
     foreach ($samples as [$z, $x, $y, $u, $v]) {
-        $response = $this->get("/maddraxiversum/karte/ittalya/{$z}/{$x}/{$y}")->assertOk()
+        $response = $this->get("/karten/erde/karte/ittalya/{$z}/{$x}/{$y}")->assertOk()
             ->assertHeader('Content-Type', 'image/png');
         expect($response->headers->get('Cache-Control'))->toContain('private', 'no-store');
         $tile = imagecreatefromstring($response->streamedContent());
@@ -183,7 +183,7 @@ test('all six detail levels return the right 256 pixel crop under the fog', func
             ->and($pixel)->toBeGreaterThan(0)->toBeLessThan(1 << 24)
             ->and($pixel)->toBe(imagecolorat($block, ($x % 4) * 256 + $u, ($y % 4) * 256 + $v));
     }
-    $this->get("/maddraxiversum/karte/welt/{$z}/{$x}/{$y}")->assertForbidden();
+    $this->get("/karten/erde/karte/welt/{$z}/{$x}/{$y}")->assertForbidden();
 })->with([
     'Aadrya, Man, Kirkall-Kaverne, Majooca, Koos, Männerinsel und Südsumpf' => ['randmeere', [
         [7, 70, 47, 10, 118], [8, 140, 94, 21, 236], [9, 280, 189, 43, 217],
@@ -520,7 +520,7 @@ test('Doggarland remains above the Nordmeer depth map where the two seas overlap
     $this->actingAs($admin);
     // Inselmitte bei 60,846° N, 2,655° O auf den drei gemeinsamen Übersichtsstufen.
     foreach ([[7, 64, 36, 241, 143], [8, 129, 73, 227, 31], [9, 259, 146, 198, 63]] as [$z, $x, $y, $u, $v]) {
-        $response = $this->get("/maddraxiversum/karte/welt/{$z}/{$x}/{$y}")->assertOk();
+        $response = $this->get("/karten/erde/karte/welt/{$z}/{$x}/{$y}")->assertOk();
         $tile = imagecreatefromstring($response->streamedContent());
         $color = imagecolorsforindex($tile, imagecolorat($tile, $u, $v));
         expect($color['green'])->toBeGreaterThan($color['blue'])->and($color['alpha'])->toBe(0);
@@ -540,7 +540,7 @@ test('the inlet on the west coast of Sveedi stays open across the detail block b
 
 test('open water uses the appropriate depth tile crop and the Kolay extension stays at sea', function (): void {
     $this->actingAs($this->actingMember('Ehrenmitglied'));
-    $response = $this->get('/maddraxiversum/karte/ittalya/12/1763/2048')->assertOk();
+    $response = $this->get('/karten/erde/karte/ittalya/12/1763/2048')->assertOk();
     $tile = imagecreatefromstring($response->streamedContent()) ?: $this->fail('Ungültige PNG-Kachel');
     $source = imagecreatefromwebp(resource_path('maps/maddraxiversum/alanta/9/55/64.webp')) ?: $this->fail('Ungültiger WebP-Block');
     expect([imagesx($tile), imagesy($tile)])->toBe([256, 256])
@@ -555,7 +555,7 @@ test('open water uses the appropriate depth tile crop and the Kolay extension st
 test('a shared Alpine tile preserves both regions and blends the transparent border', function (): void {
     $admin = $this->actingMember('Admin');
     $this->purchaseMaddraxiversumReward($admin);
-    $response = $this->actingAs($admin)->get('/maddraxiversum/karte/welt/12/2138/1455')->assertOk();
+    $response = $this->actingAs($admin)->get('/karten/erde/karte/welt/12/2138/1455')->assertOk();
     $tile = imagecreatefromstring($response->streamedContent());
     $suizza = imagecreatefromwebp(resource_path('maps/maddraxiversum/suizza/12/534/363.webp'));
     $ittalya = imagecreatefromwebp(resource_path('maps/maddraxiversum/ittalya/12/534/363.webp'));
@@ -578,7 +578,7 @@ test('northern ice and tundra stay opaque across regional seams in overview and 
             $x = (int) round(($lon + 180) / 360 * $size);
             $y = (int) round((1 - asinh(tan(deg2rad($lat))) / M_PI) / 2 * $size);
             $path = $z.'/'.intdiv($x, 256).'/'.intdiv($y, 256);
-            $tile = imagecreatefromstring($this->get("/maddraxiversum/karte/ittalya/{$path}")->assertOk()->streamedContent());
+            $tile = imagecreatefromstring($this->get("/karten/erde/karte/ittalya/{$path}")->assertOk()->streamedContent());
             $u = $x % 256;
             $v = $y % 256;
             $delta = 0;
@@ -601,7 +601,7 @@ test('northern ice and tundra stay opaque across regional seams in overview and 
 
 test('the terrain correction never reveals the unpaid side of the Porcupine', function (): void {
     $this->actingAs($this->unlockedMapMember(['alaska']));
-    $tile = imagecreatefromstring($this->get('/maddraxiversum/karte/ittalya/8/27/62')->assertOk()->streamedContent());
+    $tile = imagecreatefromstring($this->get('/karten/erde/karte/ittalya/8/27/62')->assertOk()->streamedContent());
     expect(imagecolorat($tile, 164, 23))->toBeGreaterThan(0)
         ->and(imagecolorat($tile, 212, 23))->toBe(0);
 });
@@ -611,7 +611,7 @@ test('the world layer matches the colours of adjacent blocks at both horizontal 
     $this->purchaseMaddraxiversumReward($admin);
     $this->actingAs($admin);
     $get = fn (int $z, int $x, int $y) => imagecreatefromstring(
-        $this->get("/maddraxiversum/karte/welt/{$z}/{$x}/{$y}")->assertOk()->streamedContent()
+        $this->get("/karten/erde/karte/welt/{$z}/{$x}/{$y}")->assertOk()->streamedContent()
     );
 
     foreach ([
@@ -652,7 +652,7 @@ test('the ridges between Sylvaania and Maryland continue across the state line a
         ['11/579/777', 10, 99],
         ['12/1158/1554', 72, 198],
     ] as [$path, $left, $row]) {
-        $response = $this->get("/maddraxiversum/karte/ittalya/{$path}")->assertOk();
+        $response = $this->get("/karten/erde/karte/ittalya/{$path}")->assertOk();
         $tile = imagecreatefromstring($response->streamedContent());
         foreach ([$row, $row + 1] as $y) {
             $delta = 0;
@@ -676,8 +676,8 @@ test('the Midmeer fills the transition from the Ittalya detail layer to open wat
     $admin = $this->actingMember('Admin');
     $this->purchaseMaddraxiversumReward($admin);
     $this->actingAs($admin);
-    $fog = $this->get('/maddraxiversum/karte/ittalya/12/2197/1537?layer=welt')->assertOk();
-    $world = $this->get('/maddraxiversum/karte/welt/12/2197/1537')->assertOk();
+    $fog = $this->get('/karten/erde/karte/ittalya/12/2197/1537?layer=welt')->assertOk();
+    $world = $this->get('/karten/erde/karte/welt/12/2197/1537')->assertOk();
     expect($world->headers->get('Cache-Control'))->toContain('private', 'no-store');
     $masked = imagecreatefromstring($fog->streamedContent());
     $original = imagecreatefromstring($world->streamedContent());
@@ -691,28 +691,28 @@ test('the Midmeer fills the transition from the Ittalya detail layer to open wat
 test('only admins with map access can switch off the fog and load original tiles', function (): void {
     $admin = $this->actingMember('Admin');
     $this->actingAs($admin);
-    $this->get('/maddraxiversum/karte/welt/0/0/0')->assertForbidden();
-    $this->get('/maddraxiversum/karte/ittalya/0/0/0')->assertForbidden();
-    $this->get('/maddraxiversum/karte/ittalya/12/2212/1538')->assertForbidden();
-    $this->getJson('/maddraxiversum/karte/ittalya/beschriftungen')->assertForbidden();
-    $this->getJson('/maddraxiversum/karte/welt/beschriftungen')->assertForbidden();
-    $this->getJson('/maddraxiversum/karte/ittalya/reiserouten')->assertForbidden();
-    $this->getJson('/maddraxiversum/karte/welt/reiserouten')->assertForbidden();
+    $this->get('/karten/erde/karte/welt/0/0/0')->assertForbidden();
+    $this->get('/karten/erde/karte/ittalya/0/0/0')->assertForbidden();
+    $this->get('/karten/erde/karte/ittalya/12/2212/1538')->assertForbidden();
+    $this->getJson('/karten/erde/karte/ittalya/beschriftungen')->assertForbidden();
+    $this->getJson('/karten/erde/karte/welt/beschriftungen')->assertForbidden();
+    $this->getJson('/karten/erde/karte/ittalya/reiserouten')->assertForbidden();
+    $this->getJson('/karten/erde/karte/welt/reiserouten')->assertForbidden();
     $this->purchaseMaddraxiversumReward($admin);
 
-    $this->get('/maddraxiversum')->assertOk()
+    $this->get('/karten/erde')->assertOk()
         ->assertSee('data-maddraxiversum-fog checked', false)
-        ->assertSee('data-world-journeys-url="'.route('maddraxiversum.journeys', 'welt').'"', false)
-        ->assertSee('data-world-labels-url="'.route('maddraxiversum.labels', 'welt').'"', false)
-        ->assertSee('data-world-tile-url="'.url('maddraxiversum/karte/welt/{z}/{x}/{y}').'"', false);
+        ->assertSee('data-world-journeys-url="'.route('karten.erde.journeys', 'welt').'"', false)
+        ->assertSee('data-world-labels-url="'.route('karten.erde.labels', 'welt').'"', false)
+        ->assertSee('data-world-tile-url="'.url('karten/erde/karte/welt/{z}/{x}/{y}').'"', false);
     foreach (['0/0/0', '4/8/5', '5/16/10', '5/17/11', '6/33/21', '6/34/23', '6/63/63'] as $path) {
-        $world = $this->get("/maddraxiversum/karte/welt/{$path}")->assertOk()->assertHeader('Content-Type', 'image/png');
+        $world = $this->get("/karten/erde/karte/welt/{$path}")->assertOk()->assertHeader('Content-Type', 'image/png');
         expect($world->headers->get('Cache-Control'))->toContain('private', 'no-store');
         $this->assertFileEquals(resource_path("maps/maddraxiversum/{$path}.png"), $world->baseResponse->getFile()->getPathname());
     }
-    $this->get('/maddraxiversum/karte/welt/7/0/0')->assertOk()->assertHeader('Content-Type', 'image/png');
+    $this->get('/karten/erde/karte/welt/7/0/0')->assertOk()->assertHeader('Content-Type', 'image/png');
     foreach (['0/1/0', '4/16/0', '5/0/32', '6/64/0', '6/0/64', '7/0/128', '12/4096/1538', '12/2212/4096', '13/4424/3076'] as $path) {
-        $this->get("/maddraxiversum/karte/welt/{$path}")->assertNotFound();
+        $this->get("/karten/erde/karte/welt/{$path}")->assertNotFound();
     }
 });
 
@@ -722,12 +722,12 @@ test('other roles cannot bypass the fog', function (string $role): void {
         $this->purchaseMaddraxiversumReward($user);
     }
     $this->actingAs($user);
-    $this->get('/maddraxiversum?nebel=aus')->assertViewHas('showMap', true)
+    $this->get('/karten/erde?nebel=aus')->assertViewHas('showMap', true)
         ->assertDontSee('data-maddraxiversum-fog')->assertDontSee('data-world-tile-url');
-    $this->get('/maddraxiversum/karte/welt/3/4/2')->assertForbidden();
-    $this->get('/maddraxiversum/karte/welt/6/34/23')->assertForbidden();
-    $this->getJson('/maddraxiversum/karte/welt/beschriftungen')->assertForbidden();
-    $this->getJson('/maddraxiversum/karte/welt/reiserouten')->assertForbidden();
+    $this->get('/karten/erde/karte/welt/3/4/2')->assertForbidden();
+    $this->get('/karten/erde/karte/welt/6/34/23')->assertForbidden();
+    $this->getJson('/karten/erde/karte/welt/beschriftungen')->assertForbidden();
+    $this->getJson('/karten/erde/karte/welt/reiserouten')->assertForbidden();
 })->with(['Mitglied', 'Ehrenmitglied', 'Vorstand', 'Kassenwart', 'Mitwirkender']);
 
 test('fog keeps concave coasts intact across southern latitude bands', function (): void {
@@ -909,7 +909,7 @@ test('the fog reveals the mapped regions and covers the surrounding map at every
         ['6/25/43', [[130, 132]], [], []],
         ['6/32/43', [], [], [[154, 146]]],
     ] as [$path, $visible, $hidden, $coast]) {
-        $response = $this->get("/maddraxiversum/karte/ittalya/{$path}?layer=welt")->assertOk()
+        $response = $this->get("/karten/erde/karte/ittalya/{$path}?layer=welt")->assertOk()
             ->assertHeader('Content-Type', 'image/png');
         $tile = imagecreatefromstring($response->streamedContent());
         $original = imagecreatefrompng(resource_path("maps/maddraxiversum/{$path}.png"));

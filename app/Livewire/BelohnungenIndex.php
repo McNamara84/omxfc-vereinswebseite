@@ -246,7 +246,7 @@ class BelohnungenIndex extends Component
             $cards->push([
                 'group' => $section,
                 'slug' => $section,
-                'label' => $map ? 'Maddraxiversum' : 'Statistiken',
+                'label' => $map ? 'Karte der Erde' : 'Statistiken',
                 'summary' => $map
                     ? 'Erkunde die Weltkarte und ergänze Länder, Reiserouten und Ortssuche.'
                     : 'Vergleiche Bewertungen, Figuren und die Werke der Autorinnen und Autoren.',
@@ -363,7 +363,7 @@ class BelohnungenIndex extends Component
         $section = $this->showHistory ? 'konto' : $area;
         $heading = match ($section) {
             'konto' => 'Mein Baxx-Konto',
-            'maddraxiversum' => 'Maddraxiversum',
+            'maddraxiversum' => 'Karte der Erde',
             'statistiken' => 'Statistiken',
             default => 'Belohnungen',
         };

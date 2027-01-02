@@ -1,10 +1,10 @@
-# Floydaa im Jahr 2556
+# Floydaa im Jahr 2557
 
 Der [abgenommene Entwurf](https://www.figma.com/design/6Tau95fWdKDKxEzYjIWRUk/Maddraxiversum?node-id=855-9823) ergänzt die [Länderkarte](maddraxiversum-laender.md) um den heutigen US-Bundesstaat Florida. Wer den Grundzugang besitzt, kann Floydaa auf der Karte oder unter `/belohnungen` für **30 Baxx** kaufen. Die Alanta-See, die Gomex-See und die mit dem Meer verbundenen Lagunen bleiben frei. Der Ok’cho’bee-See ist ein Binnengewässer. Tor’is wird zusammen mit Floydaa freigeschaltet und lässt sich über „Hydritenorte“ ausblenden.
 
 ## Schauplätze auf der Karte
 
-[MX 548 beschreibt die Verwüstung Floydaas](https://de.maddraxikon.com/index.php?title=Floydaa&oldid=124988). Die Ortsblätter der vier älteren Stadtorte nennen den letzten belegten Stand. Ob diese Städte 2556 bewohnt sind, bleibt offen.
+[MX 548 beschreibt die Verwüstung Floydaas](https://de.maddraxikon.com/index.php?title=Floydaa&oldid=124988). Die Ortsblätter der vier älteren Stadtorte nennen den letzten belegten Stand. Ob diese Städte 2557 bewohnt sind, bleibt offen.
 
 | Ab Zoom | Ortszeichen | Einordnung |
 | --- | --- | --- |

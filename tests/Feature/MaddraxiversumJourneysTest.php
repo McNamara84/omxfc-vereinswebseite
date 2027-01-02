@@ -24,7 +24,7 @@ test('journeys cover four cycles without inventing journeys for side stories', f
     $admin = $this->actingMember('Admin');
     $this->purchaseMaddraxiversumReward($admin);
     $this->grantJourneyCycles($admin);
-    $world = $this->actingAs($admin)->getJson(route('maddraxiversum.journeys', 'welt'))->assertOk();
+    $world = $this->actingAs($admin)->getJson(route('karten.erde.journeys', 'welt'))->assertOk();
     $world->assertJsonMissingPath('fogDescriptions')
         ->assertJsonPath('books.37.sub', 'Wiedersehen in Waashton');
     expect($world->headers->get('Cache-Control'))->toContain('private', 'no-store');
@@ -94,7 +94,7 @@ test('the Kratersee route follows the two coastal estimates and links the caves 
     $admin = $this->actingMember('Admin');
     $this->purchaseMaddraxiversumReward($admin);
     $this->grantJourneyCycles($admin);
-    $world = $this->actingAs($admin)->getJson(route('maddraxiversum.journeys', 'welt'))->assertOk();
+    $world = $this->actingAs($admin)->getJson(route('karten.erde.journeys', 'welt'))->assertOk();
     $books = array_column($world->json('books'), null, 'number');
     $legs = collect($world->json('legs'))->whereIn('cycle', [3, 4]);
     $taiga = $legs->sole('book', 84);
@@ -113,7 +113,7 @@ test('the Kratersee route follows the two coastal estimates and links the caves 
 
 test('fog omits unlocated novels and keeps the crossing of the date line out of the Atlantic', function (): void {
     $this->actingAs($this->unlockedMapMember([], [3, 4]));
-    $response = $this->getJson(route('maddraxiversum.journeys', 'ittalya'))->assertOk()
+    $response = $this->getJson(route('karten.erde.journeys', 'ittalya'))->assertOk()
         ->assertDontSee('Ruland')->assertDontSee('Jakutsk')->assertDontSee('Waashton')
         ->assertDontSee('Amarillo')->assertDontSee('Sibirische Taiga')->assertDontSee('Mont Reyy');
 
@@ -122,11 +122,11 @@ test('fog omits unlocated novels and keeps the crossing of the date line out of 
     $response->assertDontSee('Leeds')->assertDontSee('Amerdaam');
     $member = $this->unlockedMapMember(null, [2, 3, 4]);
     $this->grantMapSearch($member);
-    $more = $this->actingAs($member)->getJson(route('maddraxiversum.journeys', 'ittalya'))->assertOk();
+    $more = $this->actingAs($member)->getJson(route('karten.erde.journeys', 'ittalya'))->assertOk();
     expect(collect($more->json('books'))->where('cycle', 1)->pluck('number')->all())->toBe(range(1, 24))
         ->and(collect($more->json('books'))->whereIn('cycle', [3, 4])->pluck('number')->all())
         ->toBe([50, 52, 53, 54, 57, 58, 59, 60, 61, 63, 64, 65, 66, 67, 68, 69, 70, 72, 73, 74, 75, 79, 82, 83, 85, 86, 91, 93, 95, 97, 98, 99]);
-    $map = $this->get('/maddraxiversum')->assertOk()->assertDontSee('data-country-offers')->assertDontSee('data-country-dialog');
+    $map = $this->get('/karten/erde')->assertOk()->assertDontSee('data-country-offers')->assertDontSee('data-country-dialog');
     expect($this->mapPlaces())->toHaveCount(565)->and($map->viewData('offers'))->toBe([]);
     $bering = [];
     foreach (collect($response->json('legs'))->where('cycle', 3) as $leg) {
@@ -151,7 +151,7 @@ test('fog omits unlocated novels and keeps the crossing of the date line out of 
 
 test('fog filters journeys and the novel list before sharing the catalogue', function (): void {
     $this->actingAs($this->unlockedMapMember([], [2, 3, 4]));
-    $url = route('maddraxiversum.journeys', 'ittalya');
+    $url = route('karten.erde.journeys', 'ittalya');
     $route = $this->getJson($url.'?nebel=aus')->assertOk()->assertDontSee('Las Vegas')->assertDontSee('Amarillo')
         ->assertDontSee('Waashton')->assertDontSee('Kennedy Center')->assertJsonMissingPath('fogDescriptions');
     $books = array_column($route->json('books'), null, 'number');
@@ -174,7 +174,7 @@ test('fog filters journeys and the novel list before sharing the catalogue', fun
 
 test('the MX 14 bunker stage crosses the shared Doyzland and Beljeq border intact', function (): void {
     $this->actingAs($this->unlockedMapMember(['fraace', 'doyzland', 'beljeq']));
-    $legs = $this->getJson(route('maddraxiversum.journeys', 'ittalya'))->assertOk()->json('legs');
+    $legs = $this->getJson(route('karten.erde.journeys', 'ittalya'))->assertOk()->json('legs');
     $stage = collect($legs)->sole('title', 'Zu Fuß zum Bunker');
     expect($stage['book'])->toBe(14)
         ->and($stage['body'])->not->toBeEmpty()
@@ -182,7 +182,7 @@ test('the MX 14 bunker stage crosses the shared Doyzland and Beljeq border intac
 });
 
 test('the shared MX 16 ride skirts the North Sea inlets and meets the walk to the Euro Tunnel at Caalaj', function (): void {
-    $url = route('maddraxiversum.journeys', 'ittalya');
+    $url = route('karten.erde.journeys', 'ittalya');
     $this->actingAs($this->unlockedMapMember(['beljeq']))->getJson($url)->assertOk()
         ->assertDontSee('Caalaj')->assertDontSee('Auf dem Frekkeuscher');
 
@@ -209,7 +209,7 @@ test('the shared MX 16 ride skirts the North Sea inlets and meets the walk to th
 
 test('the MX 20 slave caravan stays on land past the coastal cave all the way to Plymeth', function (): void {
     $this->actingAs($this->unlockedMapMember(['britana']));
-    $catalogue = $this->getJson(route('maddraxiversum.journeys', 'ittalya'))->assertOk()->json();
+    $catalogue = $this->getJson(route('karten.erde.journeys', 'ittalya'))->assertOk()->json();
     $books = array_column($catalogue['books'], null, 'number');
     $stage = collect($catalogue['legs'])->sole('book', 20);
     $path = $stage['path'];
@@ -228,7 +228,7 @@ test('the MX 20 slave caravan stays on land past the coastal cave all the way to
 });
 
 test('MX 32 and 33 reach the shelf by water through the mouth of Chesapeake Bay', function (): void {
-    $url = route('maddraxiversum.journeys', 'ittalya');
+    $url = route('karten.erde.journeys', 'ittalya');
     $this->actingAs($this->unlockedMapMember([], [2]));
     $open = $this->getJson($url)->assertOk()->assertDontSee('Waashton')->json();
     $books = array_column($open['books'], null, 'number');
@@ -260,7 +260,7 @@ test('MX 32 and 33 reach the shelf by water through the mouth of Chesapeake Bay'
 test('both 3-MAT journeys stay inland and meet the hike to the raft in Floydaa', function (): void {
     $states = ['district-of-columbia', 'virginia', 'north-carolina', 'south-carolina', 'georgia', 'floydaa'];
     $this->actingAs($this->unlockedMapMember($states, [2]));
-    $data = $this->getJson(route('maddraxiversum.journeys', 'ittalya'))->assertOk()->json();
+    $data = $this->getJson(route('karten.erde.journeys', 'ittalya'))->assertOk()->json();
     $books = array_column($data['books'], null, 'number');
     $legs = collect($data['legs']);
     $out = $legs->sole('place', 'Waashton → Floydaa')['path'];
@@ -293,7 +293,7 @@ test('both 3-MAT journeys stay inland and meet the hike to the raft in Floydaa',
 
 test('changing a journey or a fog polygon invalidates the filtered journeys and suppresses partial reports', function (): void {
     $this->actingAs($this->actingMember('Ehrenmitglied'));
-    $url = route('maddraxiversum.journeys', 'ittalya');
+    $url = route('karten.erde.journeys', 'ittalya');
     $data = '{"cycles":[{"available":true}],"books":[{"number":1,"cycle":1,"point":[0,-150],"region":"sea"}],"legs":[{"book":1,"cycle":1,"who":"both","mode":"air","title":"Flug","path":[[0,-150],[0,-149]]}]}';
     $updated = str_replace('Flug', 'Reise', $data);
     $polygon = '{"test":[[-152,-2],[-148,-2],[-148,2],[-152,2]]}';

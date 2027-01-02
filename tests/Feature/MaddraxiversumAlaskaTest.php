@@ -20,21 +20,21 @@ beforeEach(function (): void {
 test('Alaska costs 20 Baxx and grants one set of places independently of the Expedition', function (): void {
     $member = $this->actingMember('Ehrenmitglied', 20);
     $this->actingAs($member);
-    $map = $this->get('/maddraxiversum')->assertOk();
+    $map = $this->get('/karten/erde')->assertOk();
     $this->assertRegionPlanLocked($map, 'alaska');
     /** @var list<array{country: string, title: string, cost: int}> $offers */
     $offers = $map->viewData('offers');
     expect(collect($offers)->sole('country', 'alaska'))->toMatchArray(['title' => 'Alaska', 'cost' => 20]);
 
-    $plan = route('maddraxiversum.alaska', ['ittalya', 'berbow']);
+    $plan = route('karten.erde.alaska', ['ittalya', 'berbow']);
     $this->get($plan)->assertForbidden();
-    $this->get(route('maddraxiversum.alaska', ['ittalya', 'kapelle']))->assertForbidden();
-    $purchase = route('maddraxiversum.purchase', 'alaska');
+    $this->get(route('karten.erde.alaska', ['ittalya', 'kapelle']))->assertForbidden();
+    $purchase = route('karten.erde.purchase', 'alaska');
     $this->postJson($purchase, ['cost' => 10])->assertUnprocessable();
     $this->postJson($purchase, ['cost' => 20])->assertCreated()->assertExactJson(['cost' => 20]);
     $this->postJson($purchase, ['cost' => 20])->assertUnprocessable();
     expect(app(RewardService::class)->getAvailableBaxx($member))->toBe(0);
-    $map = $this->get('/maddraxiversum')->assertOk();
+    $map = $this->get('/karten/erde')->assertOk();
     expect($map->viewData('regionPlans'))->toBe(['alaska']);
     /** @var list<array{name: string, minZoom: int, planAtlas?: string, layouts: array<int, array{fogAnchors: list<array{int, int}>}>}> $allPlaces */
     $allPlaces = $this->mapPlaces();
@@ -51,14 +51,14 @@ test('Alaska costs 20 Baxx and grants one set of places independently of the Exp
             $this->assertNotEmpty($layout['fogAnchors'], $place['name'].' Z'.$zoom);
         }
     }
-    $this->getJson(route('maddraxiversum.journeys', 'ittalya'))->assertOk()
+    $this->getJson(route('karten.erde.journeys', 'ittalya'))->assertOk()
         ->assertDontSee('Fort Yukon')->assertDontSee('PUUTIN');
     $this->get($plan)->assertOk()->assertHeader('Content-Type', 'image/webp');
-    $this->get(route('maddraxiversum.alaska', ['welt', 'berbow']))->assertForbidden();
-    $this->get(route('maddraxiversum.yukon', ['ittalya', 'kuppel']))->assertForbidden();
+    $this->get(route('karten.erde.alaska', ['welt', 'berbow']))->assertForbidden();
+    $this->get(route('karten.erde.yukon', ['ittalya', 'kuppel']))->assertForbidden();
 
     /** @var array<int, list<array{name: string, focus?: array<string, int|float>}>> $labels */
-    $labels = $this->getJson(route('maddraxiversum.labels', 'ittalya'))->assertOk()->json('levels');
+    $labels = $this->getJson(route('karten.erde.labels', 'ittalya'))->assertOk()->json('levels');
     foreach ([5, 6, 7, 8] as $zoom) {
         expect(collect($labels[$zoom])->sole('name', 'Alaska')['focus'] ?? null)
             ->toBe(['lat' => 66.5675, 'lon' => -145.256389, 'zoom' => $zoom <= 6 ? 8 : 12]);
@@ -67,7 +67,7 @@ test('Alaska costs 20 Baxx and grants one set of places independently of the Exp
 
 test('Alaska keeps its historical sections navigable with or without the Expedition', function (): void {
     $this->actingAs($this->unlockedMapMember(['britisch-kolumbien'], [3]));
-    $url = route('maddraxiversum.alaska', ['ittalya', 'panzer']);
+    $url = route('karten.erde.alaska', ['ittalya', 'panzer']);
     $this->get($url)->assertForbidden();
     foreach ([[], [3]] as $cycles) {
         $this->actingAs($this->unlockedMapMember(['alaska'], $cycles));
@@ -84,14 +84,14 @@ test('Alaska keeps its historical sections navigable with or without the Expedit
             ->and(array_column($sections, 'worldLabels'))->toBeEmpty()
             ->and(isset($atlas['sites']['panzer']))->toBe((bool) $cycles)
             ->and(isset($sections['beiboot']))->toBe((bool) $cycles)
-            ->and($sections['fort-yukon']['year'])->toBe('2556')
+            ->and($sections['fort-yukon']['year'])->toBe('2557')
             ->and($sections['dyea']['year'])->toBe('1898')
             ->and($sections['wales']['year'])->toBe('2518')
-            ->and($sections['beringstrasse']['year'])->toBe('2556')
+            ->and($sections['beringstrasse']['year'])->toBe('2557')
             ->and($sections['eisbruecke']['year'])->toBe('2545');
         foreach (['kapelle' => 8, 'stadt' => 8, 'hafen' => 8, 'schenke' => 6] as $id => $count) {
             expect(array_column($sections[$id]['points'], 'pinNumber'))->toBe(range(1, $count));
-            $this->get(route('maddraxiversum.alaska', ['ittalya', $id]))->assertOk()->assertHeader('Content-Type', 'image/webp');
+            $this->get(route('karten.erde.alaska', ['ittalya', $id]))->assertOk()->assertHeader('Content-Type', 'image/webp');
         }
         foreach ($sections as $section) {
             $image = $section['diagramImage'] ?? $section['mapImage'] ?? null;
@@ -116,7 +116,7 @@ test('Alaska keeps its historical sections navigable with or without the Expedit
         }
         if (! $cycles) {
             $this->get($url)->assertNotFound();
-            $this->get(route('maddraxiversum.alaska', ['ittalya', 'beiboot']))->assertNotFound();
+            $this->get(route('karten.erde.alaska', ['ittalya', 'beiboot']))->assertNotFound();
         }
     }
     $result = $this->get($url)->assertOk();
@@ -196,7 +196,7 @@ test('MX 64 to 72 connect across the mission, the forest, the harbour and the co
     expect(array_last($stages[3]['path']))->toBe([66.099034, -169.663754])
         ->and($legs->where('book', 72)->firstOrFail()['path'][0])->toBe(array_last($stages[3]['path']));
 
-    $url = route('maddraxiversum.journeys', 'ittalya');
+    $url = route('karten.erde.journeys', 'ittalya');
     $this->actingAs($this->unlockedMapMember([], [3]))->getJson($url)
         ->assertOk()->assertDontSee('Missionsstation')->assertDontSee('Fort Yukon')->assertDontSee('Berbow');
     $json = $this->actingAs($this->unlockedMapMember(['alaska'], [3]))->getJson($url)->assertOk();

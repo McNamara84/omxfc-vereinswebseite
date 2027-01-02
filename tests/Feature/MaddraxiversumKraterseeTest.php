@@ -23,22 +23,22 @@ test('the Kratersee belongs to existing base purchases and keeps the twelve shor
     $member = $this->actingMember('Mitglied', 140);
     $this->purchaseMaddraxiversumReward($member);
     $this->actingAs($member);
-    $url = route('maddraxiversum.index');
+    $url = route('karten.erde.index');
     $map = $this->get($url)->assertOk();
     $guide = $map->viewData('kratersee');
     $offers = collect($map->viewData('offers'))->keyBy('country');
     expect($guide)->toHaveCount(13)
         ->and($guide['sea']['sites'])->toHaveCount(12)->toContain('Standort des Wandlers', 'Astaana im Becken')
         ->and(Reward::where('slug', 'maddraxiversum-kratersee')->exists())->toBeFalse();
-    $this->postJson(route('maddraxiversum.purchase', 'kratersee'), ['cost' => 0])->assertNotFound();
+    $this->postJson(route('karten.erde.purchase', 'kratersee'), ['cost' => 0])->assertNotFound();
     foreach (array_diff_key($guide, ['sea' => true]) as $key => $region) {
         expect(array_keys($region))->toBe(['label'])
             ->and($offers[$key]['cost'])->toBe(20);
     }
-    $this->getJson(route('maddraxiversum.places'))->assertOk()
+    $this->getJson(route('karten.erde.places'))->assertOk()
         ->assertSee('Standort des Wandlers')->assertDontSee(['Kristallfestung', 'Lagtai', 'Bluterde', 'Astaana am Esil']);
-    $this->postJson(route('maddraxiversum.purchase', 'mongolei'), ['cost' => 20])->assertCreated();
-    $this->postJson(route('maddraxiversum.purchase', 'irkutsk'), ['cost' => 20])->assertCreated();
+    $this->postJson(route('karten.erde.purchase', 'mongolei'), ['cost' => 20])->assertCreated();
+    $this->postJson(route('karten.erde.purchase', 'irkutsk'), ['cost' => 20])->assertCreated();
     $map = $this->get($url)->assertOk();
     $guide = $map->viewData('kratersee');
     expect($guide['mongolei']['sites'])->toContain('Karachoto', 'Lagtai')
@@ -46,7 +46,7 @@ test('the Kratersee belongs to existing base purchases and keeps the twelve shor
         ->and($guide['jakutien'])->not->toHaveKey('sites')
         ->and(app(RewardService::class)->getAvailableBaxx($member))->toBe(0)
         ->and(MaddraxiversumAccess::forUser($member)->cycles())->toBe([1]);
-    $this->getJson(route('maddraxiversum.places'))->assertOk()
+    $this->getJson(route('karten.erde.places'))->assertOk()
         ->assertSee(['Lagtai', 'Bluterde', 'Zweiter Landrest'])->assertDontSee(['Kristallfestung', 'Ma’an’tschech']);
 });
 
@@ -79,7 +79,7 @@ test('the same private detail tiles reveal the water before the land, including 
     $pixel = function (float $lat, float $lon, int $zoom = 12): int {
         $x = (int) floor(($lon + 180) * (256 << $zoom) / 360);
         $y = (int) floor((1 - asinh(tan(deg2rad($lat))) / M_PI) * (256 << $zoom) / 2);
-        $url = '/maddraxiversum/karte/ittalya/'.$zoom.'/'.intdiv($x, 256).'/'.intdiv($y, 256);
+        $url = '/karten/erde/karte/ittalya/'.$zoom.'/'.intdiv($x, 256).'/'.intdiv($y, 256);
         $response = $this->get($url)->assertOk()->assertHeader('Content-Type', 'image/png');
         expect($response->headers->get('Cache-Control'))->toContain('private', 'no-store');
         $tile = imagecreatefromstring($response->streamedContent());

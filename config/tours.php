@@ -224,8 +224,8 @@ $tours = [
             ],
             [
                 'key' => 'content-maddraxiversum',
-                'title' => 'Maddraxiversum',
-                'description' => 'Das Maddraxiversum bündelt spielerische und experimentelle Vereinsinhalte.',
+                'title' => 'Karten',
+                'description' => 'Unter Karten findest du die Erde im Jahr 2557. Mond, Mars und Novis folgen.',
                 'selectors' => [
                     'desktop' => '[data-tour-device="desktop"][data-tour-key="content-maddraxiversum"]',
                     'mobile' => '[data-tour-device="mobile"][data-tour-key="content-maddraxiversum"]',

@@ -75,7 +75,7 @@
 }
 .coellen-years {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(5, minmax(0, 1fr));
     gap: 6px;
     margin-top: 18px;
 }
@@ -124,7 +124,7 @@
     :is([data-millan-active=coellen], [data-millan-active=bryssels], [data-millan-active=landan], [data-millan-active=parii], [data-millan-active=inseln]) .millan-story p { margin-top: 5px; }
     [data-millan-active=coellen] .coellen-controls { width: 100%; }
     .coellen-controls small { display: none; }
-    .coellen-years { grid-template-columns: auto repeat(4, 1fr); align-items: center; margin: 8px 0; }
+    .coellen-years { grid-template-columns: auto repeat(5, 1fr); align-items: center; margin: 8px 0; }
     .coellen-years strong { grid-column: auto; }
     .coellen-controls [data-hall] { display: none; }
     :is([data-millan-active=coellen], [data-millan-active=bryssels], [data-millan-active=landan], [data-millan-active=parii], [data-millan-active=inseln]) .millan-side footer {

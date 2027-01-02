@@ -20,19 +20,19 @@ beforeEach(function (): void {
 test('Nevada grants seven places for 20 Baxx and keeps Arizona and the travel stages separate', function (): void {
     $member = $this->actingMember('Ehrenmitglied', 20);
     $this->actingAs($member);
-    $purchase = route('maddraxiversum.purchase', 'nevada');
-    $diagram = route('maddraxiversum.nevada', ['ittalya', 'spielhaeuser']);
-    $map = $this->get('/maddraxiversum')->assertOk();
+    $purchase = route('karten.erde.purchase', 'nevada');
+    $diagram = route('karten.erde.nevada', ['ittalya', 'spielhaeuser']);
+    $map = $this->get('/karten/erde')->assertOk();
     $this->assertRegionPlanLocked($map, 'nevada');
     expect(collect($map->viewData('offers'))->sole('country', 'nevada'))
         ->toMatchArray(['title' => 'Nevada', 'cost' => 20]);
     $this->get($diagram)->assertForbidden();
-    $this->get(route('maddraxiversum.nevada', ['ittalya', 'reeno']))->assertForbidden();
+    $this->get(route('karten.erde.nevada', ['ittalya', 'reeno']))->assertForbidden();
     $this->postJson($purchase, ['cost' => 10])->assertUnprocessable();
     $this->postJson($purchase, ['cost' => 20])->assertCreated()->assertExactJson(['cost' => 20]);
     $this->postJson($purchase, ['cost' => 20])->assertUnprocessable();
     expect(app(RewardService::class)->getAvailableBaxx($member))->toBe(0);
-    $map = $this->get('/maddraxiversum')->assertOk();
+    $map = $this->get('/karten/erde')->assertOk();
     expect($map->viewData('regionPlans'))->toBe(['nevada']);
     $catalog = $this->regionPlan('nevada');
     $sections = $catalog['sections'];
@@ -58,10 +58,10 @@ test('Nevada grants seven places for 20 Baxx and keeps Arizona and the travel st
         expect($sections)->toHaveKey($section['next']);
     }
     $this->get($diagram)->assertOk();
-    $this->get(route('maddraxiversum.nevada', ['welt', 'las-vegas']))->assertForbidden();
-    $this->get(route('maddraxiversum.arizona', ['ittalya', 'innenplan']))->assertForbidden();
+    $this->get(route('karten.erde.nevada', ['welt', 'las-vegas']))->assertForbidden();
+    $this->get(route('karten.erde.arizona', ['ittalya', 'innenplan']))->assertForbidden();
     foreach (['absturz', 'aruula', 'suedpass', 'karte-reeno', 'unbekannt'] as $id) {
-        $this->get(route('maddraxiversum.nevada', ['ittalya', $id]))->assertNotFound();
+        $this->get(route('karten.erde.nevada', ['ittalya', $id]))->assertNotFound();
     }
 });
 
@@ -82,7 +82,7 @@ test('the Nevada atlas serves its time periods, plans and masked geography throu
     $seen = [];
     foreach ($sections as $id => $section) {
         expect($sections)->toHaveKey($section['next']);
-        $response = $this->get(route('maddraxiversum.nevada', ['ittalya', $id]));
+        $response = $this->get(route('karten.erde.nevada', ['ittalya', $id]));
         $response->assertOk()->assertHeader('Content-Type', 'image/webp');
         expect($response->headers->get('Cache-Control'))->toContain('private', 'no-store');
         if (isset($section['diagramImage'])) {
@@ -112,7 +112,7 @@ test('the Nevada atlas serves its time periods, plans and masked geography throu
 });
 
 test('Nevada labels focus on local terrain and keep the Calfoonien border closed', function (): void {
-    $url = route('maddraxiversum.labels', 'ittalya');
+    $url = route('karten.erde.labels', 'ittalya');
     $this->actingAs($this->unlockedMapMember([]))->getJson($url)->assertOk()->assertDontSee('Mojave-Wüste');
     $levels = $this->actingAs($this->unlockedMapMember(['nevada']))->getJson($url)->assertOk()->json('levels');
     $fog = new MaddraxiversumFog(['nevada']);
@@ -153,7 +153,7 @@ test('MX 46 reunites both paths in Freemont and MX 47 continues through the sout
         ->and($walk['mode'])->toBe('foot')
         ->and(array_last($walk['path']))->toBe([34.318, -117.183]);
 
-    $url = route('maddraxiversum.journeys', 'ittalya');
+    $url = route('karten.erde.journeys', 'ittalya');
     $this->actingAs($this->unlockedMapMember(['nevada']))->getJson($url)->assertOk()->assertDontSee('Freemont');
     $result = $this->actingAs($this->unlockedMapMember(['nevada'], [2]))->getJson($url)->assertOk();
     expect(collect($result->json('books'))->sole('number', 46)['sub'])->toBe('Wiedersehen in Freemont')
@@ -169,5 +169,5 @@ test('MX 46 reunites both paths in Freemont and MX 47 continues through the sout
     $this->grantJourneyCycles($admin, [2]);
     $atlas = $this->actingAs($admin)->regionPlan('nevada');
     expect($atlas['sections']['grenzvergleich']['worldLabels'][0]['name'])->toBe('Heerlon');
-    $this->get(route('maddraxiversum.nevada', ['welt', 'absturz']))->assertOk();
+    $this->get(route('karten.erde.nevada', ['welt', 'absturz']))->assertOk();
 });

@@ -22,7 +22,7 @@ beforeEach(function (): void {
 
 test('the Nordmeer includes the island settlements and Torkur without a separate purchase', function (): void {
     $user = $this->actingMember('Ehrenmitglied');
-    $this->actingAs($user)->get('/maddraxiversum')->assertOk();
+    $this->actingAs($user)->get('/karten/erde')->assertOk();
     $places = collect($this->mapPlaces())->keyBy('name');
     foreach (['Byornia' => 9, 'Skölnirziti' => 10, 'Dorf der Hoggads' => 10, 'Torkur' => 6] as $name => $zoom) {
         expect($places[$name]['minZoom'])->toBe($zoom);
@@ -31,7 +31,7 @@ test('the Nordmeer includes the island settlements and Torkur without a separate
         ->and(array_keys($places['Torkur']['depthProfiles']))->toBe([10, 11, 12])
         ->and($places->has('Thul’reygavee'))->toBeFalse()
         ->and(RewardPurchase::where('user_id', $user->id)->exists())->toBeFalse();
-    $this->postJson(route('maddraxiversum.purchase', 'nordmeer'), ['cost' => 1])->assertNotFound();
+    $this->postJson(route('karten.erde.purchase', 'nordmeer'), ['cost' => 1])->assertNotFound();
 
     $sea = new MaddraxiversumFog;
     foreach ([[69.6517, 18.9556], [74.503611, 19.001111], [78.99479, 30.15368],
@@ -43,7 +43,7 @@ test('the Nordmeer includes the island settlements and Torkur without a separate
         $this->assertFalse($sea->contains(...$point), implode(',', $point));
     }
     expect($sea->revealsLabel(61, 179.95, 7, 100, 24))->toBeTrue();
-    $levels = $this->getJson(route('maddraxiversum.labels', 'ittalya'))->assertOk()->json('levels');
+    $levels = $this->getJson(route('karten.erde.labels', 'ittalya'))->assertOk()->json('levels');
     expect(array_column($levels[5], 'name'))->toContain('Nebelinseln', 'Byorn', 'Eilov Duum')
         ->and(array_column($levels[7], 'name'))->toContain('Meera-See', 'Spizborgh', 'Beringstraße')
         ->and(array_column($levels[12], 'name'))->toContain('Tromsoy', 'Jammerberg', 'Fort Nyflheim', 'Pier');
@@ -51,7 +51,7 @@ test('the Nordmeer includes the island settlements and Torkur without a separate
 
 test('the Pazifa-See opens with the map and keeps the adjacent countries private', function (): void {
     $member = $this->actingMember('Ehrenmitglied');
-    $this->actingAs($member)->get('/maddraxiversum')->assertOk();
+    $this->actingAs($member)->get('/karten/erde')->assertOk();
     $places = collect($this->mapPlaces())->keyBy('name');
     foreach (['Gilam’esh’gad' => 6, 'Sub’Sisco' => 7, 'Honuulu' => 7, 'Igin’dir' => 7, 'Ahipara' => 7,
         'Sisco South' => 11, 'Forschungsstation' => 12] as $name => $zoom) {
@@ -64,7 +64,7 @@ test('the Pazifa-See opens with the map and keeps the adjacent countries private
         ->and($places['Igin’dir']['note'])->toContain('2550', 'Transportröhre')
         ->and($places['Honuulu']['note'])->not->toContain('Tschiang')
         ->and(RewardPurchase::where('user_id', $member->id)->exists())->toBeFalse();
-    $this->postJson(route('maddraxiversum.purchase', 'pazifa'), ['cost' => 1])->assertNotFound();
+    $this->postJson(route('karten.erde.purchase', 'pazifa'), ['cost' => 1])->assertNotFound();
 
     $fog = new MaddraxiversumFog;
     foreach ([[0, -180], [0, 180], [26.7, -110.9], [35.736, 171.084], [6.614, 141.302], [-11.993, -148.46],
@@ -76,7 +76,7 @@ test('the Pazifa-See opens with the map and keeps the adjacent countries private
         [-6.25, 144.1], [-36.85, 174.77], [53.439317, -129.321679]] as $point) {
         $this->assertFalse($fog->contains(...$point), implode(',', $point));
     }
-    $levels = $this->getJson(route('maddraxiversum.labels', 'ittalya'))->assertOk()->json('levels');
+    $levels = $this->getJson(route('karten.erde.labels', 'ittalya'))->assertOk()->json('levels');
     expect(array_column($levels[7], 'name'))->toContain('Hawaii', 'Gookal-See', 'Molokai', 'Galapagos-Inseln')
         ->and(array_column($levels[12], 'name'))->toContain('Vulkaninsel', 'Kalan Nauri', 'Tal der Schiffe', 'Meeresfalte', 'Shipwreck Bay')
         ->toContain('Augustus Island', 'Fernish’gar’neh');
@@ -89,7 +89,7 @@ test('the Pazifa-See opens with the map and keeps the adjacent countries private
 
 test('the remaining seas open with the map but do not grant access to neighbouring countries', function (): void {
     $member = $this->actingMember('Ehrenmitglied');
-    $this->actingAs($member)->get('/maddraxiversum')->assertOk()->assertSee('data-polar-overview', false);
+    $this->actingAs($member)->get('/karten/erde')->assertOk()->assertSee('data-polar-overview', false);
     /** @var list<array{name: string, nearby?: list<string>, depthProfiles?: array<int, array{centerDepth: int}>}> $markers */
     $markers = $this->mapPlaces();
     $places = array_column($markers, null, 'name');
@@ -104,7 +104,7 @@ test('the remaining seas open with the map but do not grant access to neighbouri
         ->and(array_keys($profiles))->toBe(range(8, 12))
         ->and($profiles[12]['centerDepth'])->toBe(502);
     $this->assertDatabaseMissing(RewardPurchase::class, ['user_id' => $member->id]);
-    $this->postJson(route('maddraxiversum.purchase', 'randmeere'), ['cost' => 1])->assertNotFound();
+    $this->postJson(route('karten.erde.purchase', 'randmeere'), ['cost' => 1])->assertNotFound();
 
     $fog = new MaddraxiversumFog;
     // Irische See, St.-Georgs-Kanal, Bristolkanal, Man, Lundy, Koos und Majooca.
@@ -118,7 +118,7 @@ test('the remaining seas open with the map but do not grant access to neighbouri
         $this->assertFalse($fog->contains(...$point), implode(',', $point));
     }
     /** @var array<int, list<array{name: string, lat: float, scene?: array{polar?: bool, profile?: array{depths: list<int>}}}>> $levels */
-    $levels = $this->getJson(route('maddraxiversum.labels', 'ittalya'))->assertOk()
+    $levels = $this->getJson(route('karten.erde.labels', 'ittalya'))->assertOk()
         ->assertDontSee('Bristolkanal')->assertDontSee('Irische See')->assertDontSee('St.-Georgs-Kanal')->json('levels');
     $detail = array_column($levels[12], null, 'name');
     expect(array_column($levels[6], null, 'name')['Nordpolarmeer']['scene']['polar'] ?? false)->toBeTrue()
@@ -130,7 +130,7 @@ test('the remaining seas open with the map but do not grant access to neighbouri
 });
 
 test('the polar overview requires base access even after an authorized request', function (): void {
-    $url = route('maddraxiversum.polar');
+    $url = route('karten.erde.polar');
     $image = $this->actingAs($this->actingMember('Ehrenmitglied'))->get($url)->assertOk()
         ->assertHeader('Content-Type', 'image/png');
     expect($image->headers->get('Cache-Control'))->toContain('private', 'no-store');
@@ -139,7 +139,7 @@ test('the polar overview requires base access even after an authorized request',
 
 test('the Midaa-See and the Southern Ocean share base access and keep mainland sites private', function (): void {
     $member = $this->actingMember('Ehrenmitglied');
-    $this->actingAs($member)->get('/maddraxiversum')->assertOk();
+    $this->actingAs($member)->get('/karten/erde')->assertOk();
     $places = collect($this->mapPlaces())->keyBy('name');
     foreach (['Orbargol' => 'hydrit', 'Arkta' => 'hydrit', 'Basis vor Mombassa' => 'station',
         'Samarco' => 'water', 'Bunker von Singapur' => 'bunker', 'Bunker der Alten' => 'bunker',
@@ -152,7 +152,7 @@ test('the Midaa-See and the Southern Ocean share base access and keep mainland s
         ->and($places['Arkta']['depthProfiles'][12]['depths'])->toHaveCount(48)
         ->and($places->keys()->all())->not->toContain('Lanschie', 'Perth', 'Malindi', 'Kisaayo', 'Ansiraana')
         ->and(RewardPurchase::where('user_id', $member->id)->exists())->toBeFalse();
-    $this->postJson(route('maddraxiversum.purchase', 'midaa'), ['cost' => 1])->assertNotFound();
+    $this->postJson(route('karten.erde.purchase', 'midaa'), ['cost' => 1])->assertNotFound();
 
     $fog = new MaddraxiversumFog;
     // Naturhafen, Gründerinseln, Familieninseln und die beiden Seiten der Datumsgrenze.
@@ -166,7 +166,7 @@ test('the Midaa-See and the Southern Ocean share base access and keep mainland s
         [-12.278, 49.29], [-18.75, 46.833], [7.63, 80.68], [.8, 101.4], [-7.6079, 110.2038]] as $point) {
         $this->assertFalse($fog->contains(...$point), implode(',', $point));
     }
-    $levels = $this->getJson(route('maddraxiversum.labels', 'ittalya'))->assertOk()->json('levels');
+    $levels = $this->getJson(route('karten.erde.labels', 'ittalya'))->assertOk()->json('levels');
     expect(array_column($levels[3], 'name'))->toContain('Midaa-See')
         ->and(array_column($levels[5], 'name'))->toContain('Südpolarmeer', 'Ross-Meer')
         ->and(array_column($levels[7], 'name'))->toContain('Schelfland', 'Persischer Golf', 'Straße von Malakka')
@@ -184,7 +184,7 @@ test('the fog follows the Caspian shore and the Antarctic bed across the old ras
     }
     $this->actingAs($this->actingMember('Ehrenmitglied'));
     foreach (['2/0/3' => [173, 111], '6/10/54' => [216, 242], '9/86/439' => [193, 147], '12/694/3516' => [11, 153]] as $tile => [$x, $y]) {
-        $image = imagecreatefromstring($this->get("/maddraxiversum/karte/ittalya/{$tile}")->assertOk()->streamedContent());
+        $image = imagecreatefromstring($this->get("/karten/erde/karte/ittalya/{$tile}")->assertOk()->streamedContent());
         $rgb = imagecolorsforindex($image, imagecolorat($image, $x, $y));
         $this->assertGreaterThan($rgb['red'], $rgb['blue'], $tile);
     }

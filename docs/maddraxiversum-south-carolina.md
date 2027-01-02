@@ -1,4 +1,4 @@
-# South Carolina im Jahr 2556
+# South Carolina im Jahr 2557
 
 Nach dem Grundzugang kostet [South Carolina](https://de.maddraxikon.com/index.php?title=South_Carolina&oldid=125884) einmalig **10 Baxx**. Der Kauf ist auf der Karte und unter `/belohnungen` möglich. Die [Gebietsmaske](../resources/maps/maddraxiversum/fog/south-carolina.json) endet an der Grenze zu North Carolina. Beide Staaten lassen sich unabhängig voneinander kaufen.
 

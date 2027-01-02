@@ -20,11 +20,11 @@ beforeEach(function (): void {
 test('South Carolina costs 10 Baxx and grants both cities without North Carolina', function (): void {
     $member = $this->actingMember('Ehrenmitglied', 10);
     $this->actingAs($member);
-    $url = route('maddraxiversum.south-carolina', ['ittalya', 'chaalston']);
-    $world = route('maddraxiversum.south-carolina', ['welt', 'chaalston']);
-    $purchase = route('maddraxiversum.purchase', 'south-carolina');
-    $start = $this->get('/maddraxiversum')->assertOk()->assertDontSee('Kaliils Lieferung')->assertDontSee('Coolamba');
-    $this->get('/maddraxiversum/orte')->assertOk()->assertDontSee(['Kaliils Lieferung', 'Coolamba']);
+    $url = route('karten.erde.south-carolina', ['ittalya', 'chaalston']);
+    $world = route('karten.erde.south-carolina', ['welt', 'chaalston']);
+    $purchase = route('karten.erde.purchase', 'south-carolina');
+    $start = $this->get('/karten/erde')->assertOk()->assertDontSee('Kaliils Lieferung')->assertDontSee('Coolamba');
+    $this->get('/karten/erde/orte')->assertOk()->assertDontSee(['Kaliils Lieferung', 'Coolamba']);
     $this->assertRegionPlanLocked($start, 'south-carolina');
     expect(collect($start->viewData('offers'))->firstWhere('country', 'south-carolina'))
         ->toMatchArray(['title' => 'South Carolina', 'cost' => 10]);
@@ -34,16 +34,16 @@ test('South Carolina costs 10 Baxx and grants both cities without North Carolina
     $this->postJson($purchase, ['cost' => 10])->assertCreated()->assertExactJson(['cost' => 10]);
     $this->postJson($purchase, ['cost' => 10])->assertUnprocessable();
     expect(app(RewardService::class)->getAvailableBaxx($member))->toBe(0);
-    $page = $this->get('/maddraxiversum')->assertOk();
+    $page = $this->get('/karten/erde')->assertOk();
     expect($page->viewData('regionPlans'))->toBe(['south-carolina']);
-    $this->get('/maddraxiversum/plan/south-carolina')->assertOk()->assertSee('Kaliils Lieferung');
+    $this->get('/karten/erde/plan/south-carolina')->assertOk()->assertSee('Kaliils Lieferung');
     $places = collect($this->mapPlaces())->where('planAtlas', 'south-carolina');
     expect($places->pluck('minZoom', 'name')->all())->toBe(['Coolamba' => 7, 'Chaalston' => 7])
         ->and($places->pluck('cityPlanSite')->all())->toBe(['coolamba', 'chaalston']);
     $this->get($url)->assertOk();
     $this->get($world)->assertForbidden();
-    $this->get(route('maddraxiversum.south-carolina', ['ittalya', 'unbekannt']))->assertNotFound();
-    $this->get(route('maddraxiversum.north-carolina', ['ittalya', 'raleigh']))->assertForbidden();
+    $this->get(route('karten.erde.south-carolina', ['ittalya', 'unbekannt']))->assertNotFound();
+    $this->get(route('karten.erde.north-carolina', ['ittalya', 'raleigh']))->assertForbidden();
 });
 
 test('the peninsula stays behind the fog while the waters around Chaalston remain free', function (): void {
@@ -62,7 +62,7 @@ test('the peninsula stays behind the fog while the waters around Chaalston remai
 });
 
 test('the state and Appalachian labels use only accessible local targets', function (): void {
-    $url = route('maddraxiversum.labels', 'ittalya');
+    $url = route('karten.erde.labels', 'ittalya');
     $north = $this->actingAs($this->unlockedMapMember(['north-carolina']))->getJson($url)->assertOk()->json('levels');
     $south = $this->actingAs($this->unlockedMapMember(['south-carolina']))->getJson($url)->assertOk()->json('levels');
     foreach (range(7, 12) as $zoom) {
@@ -91,7 +91,7 @@ test('all 23 atlas views are private and link to valid sections at the same scal
     $seen = [];
     foreach ($sections as $id => $section) {
         expect($sections)->toHaveKey($section['next']);
-        $response = $this->get(route('maddraxiversum.south-carolina', ['ittalya', $id]));
+        $response = $this->get(route('karten.erde.south-carolina', ['ittalya', $id]));
         $response->assertOk()->assertHeader('Content-Type', 'image/webp');
         $image = imagecreatefromstring($response->streamedContent());
         expect($response->headers->get('Cache-Control'))->toContain('private', 'no-store')

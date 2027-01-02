@@ -42,7 +42,7 @@ it.each([
 ])('requests the fogged base and detail tiles at %s', (_, lat, lng, column, row) => {
     document.body.innerHTML = `
         <div id="map" data-max-zoom="12" data-world-zoom="6" data-sea-zoom="9"
-             data-tile-url="/maddraxiversum/karte/ittalya/{z}/{x}/{y}"
+             data-tile-url="/karten/erde/karte/ittalya/{z}/{x}/{y}"
             data-feedback-position='{"lat":60,"lng":0,"zoom":5,"fog":true}'></div>
         <dialog id="mission-modal">
             <h3 id="mission-title"></h3><p id="mission-description"></p>
@@ -65,7 +65,7 @@ it.each([
             if (z > 6 || lng < 200) expect(map.getCenter().lng).toBeCloseTo(lng, 3);
             const x = column >> (12 - z);
             const y = row >> (12 - z);
-            const url = `/maddraxiversum/karte/ittalya/${z}/${x}/${y}`;
+            const url = `/karten/erde/karte/ittalya/${z}/${x}/${y}`;
             expect(root.querySelector(`img.leaflet-tile[src="${url}"]`), url).not.toBeNull();
         }
     } finally {

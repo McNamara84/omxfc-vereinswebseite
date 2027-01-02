@@ -246,7 +246,7 @@ export function mountMapPlaces(root, catalog, map, cityToggle, signal, fog = tru
 
     function showYear(year) {
         const entry = selected.history?.[year] ?? selected;
-        const fields = { ...entry, ...(fog && entry.fogText), note: selected.history ? 'Die Grundkarte bleibt auf dem Stand 2556.' : entry.note };
+        const fields = { ...entry, ...(fog && entry.fogText), note: selected.history ? 'Die Grundkarte bleibt auf dem Stand 2557.' : entry.note };
         for (const field of card.querySelectorAll('[data-place-field]')) {
             field.textContent = fields[field.dataset.placeField] ?? '';
         }
@@ -292,7 +292,7 @@ export function mountMapPlaces(root, catalog, map, cityToggle, signal, fog = tru
         selected = place;
         const { button } = markers.get(place);
         button.setAttribute('aria-expanded', 'true');
-        showYear('2556');
+        showYear('2557');
         updateZoomButton();
         updateProfile();
         const shore = shores.get(place.name);
@@ -522,7 +522,7 @@ export function mountMapPlaces(root, catalog, map, cityToggle, signal, fog = tru
             fog = active;
             render();
             regionPlans.setFog(active);
-            if (selected?.fogText) showYear('2556');
+            if (selected?.fogText) showYear('2557');
         },
         searchable: () => [...byName.values()].filter(available).map(place => (
             fog && place.fogText?.category ? { ...place, category: place.fogText.category } : place
