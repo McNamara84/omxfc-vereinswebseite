@@ -14,6 +14,7 @@
 @import "./verein.css";
 @import "./zeitleiste.css";
 @import "./belohnungen.css";
+@import "./karten.css";
 
 @source "../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php";
 @source "../../vendor/laravel/jetstream/**/*.blade.php";

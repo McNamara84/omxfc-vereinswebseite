@@ -132,7 +132,7 @@ class NavigationBuilder
         $available = [
             'mitglieder.karte' => in_array('mitgliederkarte', $slugs, true),
             'kompendium.index' => in_array('kompendium', $slugs, true) || $user->isMemberOfTeam('AG Maddraxikon'),
-            'maddraxiversum.index' => (new MaddraxiversumAccess($user, $slugs))->hasAccess,
+            'karten.index' => (new MaddraxiversumAccess($user, $slugs))->hasAccess,
             'statistik.index' => $slugs !== [] && Reward::query()->whereIn('slug', $slugs)->where('category', 'Statistiken')->exists(),
             'bildersuche.index' => app(BildersucheAccessService::class)->hasAccess($user),
             'zeitleiste.index' => app(TimelineAccess::class)->unlocked($user),

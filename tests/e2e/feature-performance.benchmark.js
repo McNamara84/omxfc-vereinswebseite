@@ -10,7 +10,7 @@ const scenarios = [
     { name: 'homepage', url: '/', public: true }, { name: 'login', url: '/login', public: true },
     { name: 'members', url: '/mitglieder' },
     { name: 'member-map', url: '/mitglieder/karte', selector: '[data-member-map] .leaflet-pane' },
-    { name: 'maddraxiversum', url: '/maddraxiversum', selector: '#map .leaflet-pane' },
+    { name: 'maddraxiversum', url: '/karten/erde', selector: '#map .leaflet-pane' },
     { name: 'statistics', url: '/statistiken', chart: true },
     { name: 'admin-charts', url: '/admin/statistiken', chart: true },
     { name: 'character-editor', url: '/rpg/char-editor', editor: true },

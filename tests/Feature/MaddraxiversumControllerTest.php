@@ -30,14 +30,14 @@ beforeEach(function (): void {
 
 test('maddraxikon redirects to the existing member map', function (): void {
     $this->actingAs($this->actingMember('Ehrenmitglied'))
-        ->get('/maddraxikon')->assertRedirectToRoute('maddraxiversum.index');
+        ->get('/maddraxikon')->assertRedirectToRoute('karten.erde.index');
 });
 
-test('MAPDRAX omits the member breadcrumbs and keeps its page title while the member map retains breadcrumbs', function (): void {
+test('the earth map omits the member breadcrumbs and keeps its page title while the member map retains breadcrumbs', function (): void {
     Config::set('app.testing_minimal_layout', false);
     $this->actingAs($this->actingMember('Ehrenmitglied'));
-    $this->get(route('maddraxiversum.index'))->assertOk()
-        ->assertSee('<title>MAPDRAX – Offizieller MADDRAX Fanclub e. V.</title>', false)
+    $this->get(route('karten.erde.index'))->assertOk()
+        ->assertSee('<title>Die Erde im Jahr 2557 – Offizieller MADDRAX Fanclub e. V.</title>', false)
         ->assertDontSee('website-feedback-root')
         ->assertSee('data-map-feedback')
         ->assertSee('href="https://de.maddraxikon.com/">Maddraxikon</a>', false)
@@ -54,12 +54,12 @@ test('index shows map when user has unlocked reward', function (): void {
     $user = $this->actingMember('Mitglied', 15);
     $this->purchaseMaddraxiversumReward($user);
     $this->actingAs($user);
-    $response = $this->get('/maddraxiversum');
+    $response = $this->get('/karten/erde');
     $response->assertOk();
     $response->assertViewIs('maddraxiversum.index');
     $response->assertViewHas('showMap', true);
-    $this->get('/maddraxiversum/orte')->assertOk()->assertSee('Grotta Gigante');
-    $response->assertSee('data-tile-url="'.url('maddraxiversum/karte/ittalya/{z}/{x}/{y}').'"', false)
+    $this->get('/karten/erde/orte')->assertOk()->assertSee('Grotta Gigante');
+    $response->assertSee('data-tile-url="'.url('karten/erde/karte/ittalya/{z}/{x}/{y}').'"', false)
         ->assertSee('data-max-zoom="12"', false)
         ->assertSee('data-world-zoom="6"', false)
         ->assertSee('data-maddraxiversum-labels checked', false)
@@ -75,13 +75,13 @@ test('index shows map when user has unlocked reward', function (): void {
         ->assertSee('data-place-filter="abandoned"', false)
         ->assertSee('data-place-filter="station"', false)
         ->assertDontSee('Ortsregister')
-        ->assertDontSee('Relief 2556')
+        ->assertDontSee('Relief 2557')
         ->assertSee('data-maddraxiversum-journeys checked', false)
         ->assertDontSee('data-journey-view')
         ->assertDontSee('Atlantikübersicht')
-        ->assertSee('data-journeys-url="'.route('maddraxiversum.journeys', 'ittalya').'"', false)
+        ->assertSee('data-journeys-url="'.route('karten.erde.journeys', 'ittalya').'"', false)
         ->assertDontSee('data-world-journeys-url')
-        ->assertSee('data-labels-url="'.route('maddraxiversum.labels', 'ittalya').'"', false)
+        ->assertSee('data-labels-url="'.route('karten.erde.labels', 'ittalya').'"', false)
         ->assertDontSee('data-world-labels-url')
         ->assertDontSee('data-world-tile-url')
         ->assertDontSee('data-maddraxiversum-fog');
@@ -90,7 +90,7 @@ test('index shows map when user has unlocked reward', function (): void {
 test('index hides map when reward not purchased', function (): void {
     $user = $this->actingMember('Mitglied', 2);
     $this->actingAs($user);
-    $response = $this->get('/maddraxiversum');
+    $response = $this->get('/karten/erde');
     $response->assertOk();
     $response->assertViewHas('showMap', false);
     $response->assertDontSee('data-tile-url');
@@ -102,7 +102,7 @@ test('index shows effective maddraxiversum rule when reward is locked', function
     $user = $this->actingMember('Mitglied', 2);
     $this->actingAs($user);
     MaddraxiversumBaxxSpecialOffer::create(['points' => 4, 'every_count' => 2, 'ends_at' => now()->addDay(), 'is_active' => true]);
-    $response = $this->get('/maddraxiversum');
+    $response = $this->get('/karten/erde');
     $response->assertOk();
     $response->assertSee('Aktuelle Vergaberegel für Missionen');
     $response->assertSee('4 Baxx pro 2 Missionen');
@@ -116,19 +116,19 @@ test('only club admins with map access can enable or request legacy wiki markers
     foreach (['Mitglied', 'Mitwirkender', 'Kassenwart', 'Vorstand'] as $role) {
         $user = $this->actingMember($role);
         $this->purchaseMaddraxiversumReward($user);
-        $this->actingAs($user)->get('/maddraxiversum')->assertOk()->assertSee('data-maddraxiversum-cities')
+        $this->actingAs($user)->get('/karten/erde')->assertOk()->assertSee('data-maddraxiversum-cities')
             ->assertDontSee('Wiki-Städte')->assertDontSee('data-maddraxiversum-wiki-cities')->assertDontSee('maddraxikon-staedte');
         $this->getJson('/maddraxikon-staedte?nebel=aus')->assertForbidden();
     }
 
     $owner = $this->unlockedMapMember(withTwoFactor: true);
-    $this->actingAs($owner)->get('/maddraxiversum')->assertOk()->assertDontSee('Wiki-Städte');
-    $this->get('/maddraxiversum/orte')->assertOk()->assertSee('Züri');
+    $this->actingAs($owner)->get('/karten/erde')->assertOk()->assertDontSee('Wiki-Städte');
+    $this->get('/karten/erde/orte')->assertOk()->assertSee('Züri');
     $this->getJson('/maddraxikon-staedte')->assertForbidden();
     $group = Team::factory()->create(['personal_team' => false, 'name' => 'AG Karte']);
     $group->users()->attach($owner, ['role' => 'Admin']);
     $owner->forceFill(['current_team_id' => $group->id])->save();
-    $this->actingAs($owner->fresh())->get('/maddraxiversum')->assertOk()->assertDontSee('Wiki-Städte');
+    $this->actingAs($owner->fresh())->get('/karten/erde')->assertOk()->assertDontSee('Wiki-Städte');
     $this->getJson('/maddraxikon-staedte')->assertForbidden();
 });
 
@@ -139,11 +139,11 @@ test('wiki access follows the club admin role across a team switch and ends when
     $group->users()->attach($admin, ['role' => 'Mitglied']);
     $admin->forceFill(['current_team_id' => $group->id])->save();
     $this->mock(MaddraxikonApiClient::class)->shouldReceive('mapCities')->once()->andReturn([]);
-    $this->actingAs($admin->fresh())->get('/maddraxiversum')->assertOk()->assertSee('Wiki-Städte');
+    $this->actingAs($admin->fresh())->get('/karten/erde')->assertOk()->assertSee('Wiki-Städte');
     $this->getJson('/maddraxikon-staedte')->assertOk();
 
     Team::membersTeam()->users()->updateExistingPivot($admin->id, ['role' => 'Mitglied']);
-    $this->actingAs($admin->fresh())->get('/maddraxiversum')->assertOk()
+    $this->actingAs($admin->fresh())->get('/karten/erde')->assertOk()
         ->assertSee('data-maddraxiversum-cities')->assertDontSee('Wiki-Städte');
     $this->getJson('/maddraxikon-staedte')->assertForbidden();
 });
@@ -226,7 +226,7 @@ test('admins can inspect legacy wiki markers with their world access or a restri
     ]]])]);
     $admin = $this->actingMember('Admin');
     $this->purchaseMaddraxiversumReward($admin);
-    $this->actingAs($admin)->get('/maddraxiversum')->assertOk()
+    $this->actingAs($admin)->get('/karten/erde')->assertOk()
         ->assertSee('Wiki-Städte')->assertSee('data-maddraxiversum-wiki-cities autocomplete="off"', false)
         ->assertSee('data-wiki-cities-url="'.url('maddraxikon-staedte').'"', false);
     $reviewUrl = static function (array $countries): string {
@@ -387,11 +387,11 @@ test('migration provides a purchasable maddraxiversum reward that unlocks the ma
 
     $user = $this->actingMember('Mitglied', 9);
     $this->actingAs($user);
-    $this->get('/maddraxiversum')->assertViewHas('showMap', false);
+    $this->get('/karten/erde')->assertViewHas('showMap', false);
 
     app(RewardService::class)->purchaseReward($user, $reward);
 
-    $this->get('/maddraxiversum')->assertOk()->assertViewHas('showMap', true);
+    $this->get('/karten/erde')->assertOk()->assertViewHas('showMap', true);
 });
 
 test('maddraxiversum reward migration keeps purchases and admin changes across rollbacks', function (): void {

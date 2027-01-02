@@ -43,7 +43,7 @@ beforeEach(() => {
     vi.spyOn(console, 'log').mockImplementation(() => {});
     vi.spyOn(console, 'error').mockImplementation(() => {});
     window.alert = vi.fn();
-    document.body.innerHTML = '<meta name="csrf-token" content="TOKEN"><div id="map" data-max-zoom="12" data-world-zoom="6" data-sea-zoom="9" data-tile-url="/maddraxiversum/karte/ittalya/{z}/{x}/{y}"></div><dialog id="mission-modal"></dialog><h3 id="mission-title"></h3><p id="mission-description"></p><span id="mission-duration"></span><button id="start-mission"></button>';
+    document.body.innerHTML = '<meta name="csrf-token" content="TOKEN"><div id="map" data-max-zoom="12" data-world-zoom="6" data-sea-zoom="9" data-tile-url="/karten/erde/karte/ittalya/{z}/{x}/{y}"></div><dialog id="mission-modal"></dialog><h3 id="mission-title"></h3><p id="mission-description"></p><span id="mission-duration"></span><button id="start-mission"></button>';
     document.querySelector('dialog').showModal = vi.fn();
     document.querySelector('dialog').close = vi.fn();
     wikiCities = document.createElement('input');
@@ -67,7 +67,7 @@ beforeEach(() => {
 afterEach(async () => { cleanup?.(); cleanup = undefined; await tick(); vi.useRealTimers(); vi.restoreAllMocks(); });
 const mount = () => { cleanup = mountMaddraxiversum(document.getElementById('map')); };
 const mountAdmin = () => {
-    document.getElementById('map').dataset.worldTileUrl = '/maddraxiversum/karte/welt/{z}/{x}/{y}';
+    document.getElementById('map').dataset.worldTileUrl = '/karten/erde/karte/welt/{z}/{x}/{y}';
     const toggle = document.createElement('input');
     toggle.type = 'checkbox';
     toggle.dataset.maddraxiversumFog = '';
@@ -172,7 +172,7 @@ describe('Maddraxiversum lifecycle', () => {
         expect(east).toBeGreaterThan(204);
         expect(west).toBeLessThan(-180);
         expect(mocks.leaflet.tileLayer).toHaveBeenCalledTimes(2);
-        expect(mocks.leaflet.tileLayer).toHaveBeenCalledWith('/maddraxiversum/karte/ittalya/{z}/{x}/{y}', expect.objectContaining({
+        expect(mocks.leaflet.tileLayer).toHaveBeenCalledWith('/karten/erde/karte/ittalya/{z}/{x}/{y}', expect.objectContaining({
             minZoom: 0,
             maxNativeZoom: 6,
             maxZoom: 12,
@@ -239,7 +239,7 @@ describe('Maddraxiversum lifecycle', () => {
             for (let z = 7; z <= 12; z++) {
                 const x = column >> (12 - z);
                 const y = row >> (12 - z);
-                expect(details.createTile({ z, x, y })).toBe(`/maddraxiversum/karte/ittalya/${z}/${x}/${y}`);
+                expect(details.createTile({ z, x, y })).toBe(`/karten/erde/karte/ittalya/${z}/${x}/${y}`);
             }
         }
         const done = vi.fn();
@@ -326,14 +326,14 @@ describe('Maddraxiversum lifecycle', () => {
         expect(mocks.mountMapLabels).toHaveBeenCalledWith(document.getElementById('map'), mocks.map, labels, expect.any(AbortSignal), true);
         const [fog, world] = mocks.leaflet.layerGroup.mock.results.map(result => result.value).filter(group => group.layers);
         expect(fog.layers).toHaveLength(2);
-        expect(world.layers[1].createTile({ z: 12, x: 2212, y: 1538 })).toBe('/maddraxiversum/karte/welt/12/2212/1538');
+        expect(world.layers[1].createTile({ z: 12, x: 2212, y: 1538 })).toBe('/karten/erde/karte/welt/12/2212/1538');
         for (const [, options] of mocks.leaflet.tileLayer.mock.calls.filter(([, layer]) => layer.minZoom === 0)) {
             expect(options.attribution).toContain('&copy; <a href="https://de.maddraxikon.com/">Maddraxikon</a> | OMXFC e. V.');
             expect(options.attribution).toContain('data-map-sources');
             expect(options.attribution).toContain('href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>');
             expect(options.attribution).toContain('href="https://openmaptiles.org/">OpenMapTiles</a>');
         }
-        expect(mocks.leaflet.tileLayer).toHaveBeenCalledWith('/maddraxiversum/karte/welt/{z}/{x}/{y}', expect.objectContaining({
+        expect(mocks.leaflet.tileLayer).toHaveBeenCalledWith('/karten/erde/karte/welt/{z}/{x}/{y}', expect.objectContaining({
             minZoom: 0,
             maxNativeZoom: 6,
             maxZoom: 12,
@@ -467,7 +467,7 @@ describe('Maddraxiversum lifecycle', () => {
 });
 
 describe('places on demand', () => {
-    const url = '/maddraxiversum/orte?review=token';
+    const url = '/karten/erde/orte?review=token';
     const catalog = [{ name: 'Rooma' }];
     const placeRequests = () => mocks.get.mock.calls.filter(([path]) => path === url).length;
     let root, status, answers, defaultResponse;

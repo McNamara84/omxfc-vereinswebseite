@@ -29,7 +29,7 @@
     min-height: 44px;
 }
 :is([data-millan-active=landan], [data-millan-active=parii], [data-millan-active=inseln]) .millan-side footer::after {
-    content: "Ende 2556  ·  Nach dem Blackout";
+    content: "2557  ·  Nach dem Blackout";
     display: block;
     text-align: center;
     font-size: 14px;

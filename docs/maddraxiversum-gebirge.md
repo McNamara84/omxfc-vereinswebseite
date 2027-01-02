@@ -1,6 +1,6 @@
-# Berge und Gebirge der Erde 2556
+# Berge und Gebirge der Erde 2557
 
-In der [Karte unter `/maddraxiversum`](../resources/views/maddraxiversum/index.blade.php) bleibt das Relief immer sichtbar. **Beschriftungen** schaltet die geografischen Namen einschließlich der Gipfelpunkte und Höhenangaben gemeinsam. Die getrennten Leaflet-Gruppen für Gebirgszüge und Gipfel teilen sich die vorhandene Einstellung `omxfc.maddraxiversum.labels`. Städte und Reiserouten lassen sich weiterhin unabhängig davon steuern.
+In der [Karte unter `/karten/erde`](../resources/views/maddraxiversum/index.blade.php) bleibt das Relief immer sichtbar. **Beschriftungen** schaltet die geografischen Namen einschließlich der Gipfelpunkte und Höhenangaben gemeinsam. Die getrennten Leaflet-Gruppen für Gebirgszüge und Gipfel teilen sich die vorhandene Einstellung `omxfc.maddraxiversum.labels`. Städte und Reiserouten lassen sich weiterhin unabhängig davon steuern.
 
 ## Namen nach Zoomstufe
 

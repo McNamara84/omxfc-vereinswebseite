@@ -20,7 +20,7 @@ beforeEach(function (): void {
 test('Calfoonien costs 50 Baxx and adds plans to both free coastal sites without replacing them', function (): void {
     $member = $this->actingMember('Ehrenmitglied', 50);
     $this->actingAs($member);
-    $map = $this->get('/maddraxiversum')->assertOk();
+    $map = $this->get('/karten/erde')->assertOk();
     $this->assertRegionPlanLocked($map, 'calfoonien');
     expect(collect($map->viewData('offers'))->sole('country', 'calfoonien'))
         ->toMatchArray(['title' => 'Calfoonien', 'cost' => 50]);
@@ -32,16 +32,16 @@ test('Calfoonien costs 50 Baxx and adds plans to both free coastal sites without
     foreach ($free->sole('name', 'Sisco South')['layouts'] as $layout) {
         expect($layout['fogAnchors'])->toBe([]);
     }
-    $coast = route('maddraxiversum.calfoonien', ['ittalya', 'sub-sisco']);
+    $coast = route('karten.erde.calfoonien', ['ittalya', 'sub-sisco']);
     $this->get($coast)->assertForbidden();
-    $purchase = route('maddraxiversum.purchase', 'calfoonien');
+    $purchase = route('karten.erde.purchase', 'calfoonien');
     $this->postJson($purchase, ['cost' => 20])->assertUnprocessable();
     $this->postJson($purchase, ['cost' => 50])->assertCreated()->assertExactJson(['cost' => 50]);
     $this->postJson($purchase, ['cost' => 50])->assertUnprocessable();
     expect(app(RewardService::class)->getAvailableBaxx($member))->toBe(0);
-    $map = $this->get('/maddraxiversum')->assertOk();
+    $map = $this->get('/karten/erde')->assertOk();
     expect($map->viewData('regionPlans'))->toBe(['calfoonien']);
-    $this->get('/maddraxiversum/plan/calfoonien')->assertOk()->assertSee('Plan schließen')->assertSee('Hydrosseum');
+    $this->get('/karten/erde/plan/calfoonien')->assertOk()->assertSee('Plan schließen')->assertSee('Hydrosseum');
     $places = collect($this->mapPlaces());
     foreach (['Sub’Sisco', 'Sisco South'] as $name) {
         expect($places->sole('name', $name)['planAtlas'])->toBe('calfoonien');
@@ -61,10 +61,10 @@ test('Calfoonien costs 50 Baxx and adds plans to both free coastal sites without
         }
     }
     $this->get($coast)->assertOk();
-    $this->get(route('maddraxiversum.calfoonien', ['welt', 'uebersicht']))->assertForbidden();
-    $this->get(route('maddraxiversum.nevada', ['ittalya', 'reeno']))->assertForbidden();
+    $this->get(route('karten.erde.calfoonien', ['welt', 'uebersicht']))->assertForbidden();
+    $this->get(route('karten.erde.nevada', ['ittalya', 'reeno']))->assertForbidden();
     foreach (['mojave', 'todeszone', 'karte-todeszone', 'vergleich-sueden', 'vergleich-norden', 'unbekannt'] as $id) {
-        $this->get(route('maddraxiversum.calfoonien', ['ittalya', $id]))->assertNotFound();
+        $this->get(route('karten.erde.calfoonien', ['ittalya', $id]))->assertNotFound();
     }
 });
 
@@ -77,7 +77,7 @@ test('each Calfoonien route comparison needs its own cycle and has working links
         ->and($sections['watsonville']['year'])->toBe('2011')
         ->and($sections['mont-reyy']['year'])->toBe('2486');
     foreach ([2 => 'vergleich-sueden', 3 => 'vergleich-norden'] as $cycle => $id) {
-        $response = $this->get(route('maddraxiversum.calfoonien', ['ittalya', $id]));
+        $response = $this->get(route('karten.erde.calfoonien', ['ittalya', $id]));
         if (! in_array($cycle, $cycles, true)) {
             $response->assertNotFound();
 
@@ -119,7 +119,7 @@ test('Calfoonien has a local Mojave label and does not unlock Reeno', function (
     $fog = new MaddraxiversumFog(['calfoonien']);
     expect($fog->contains(39.529902568, -119.8142538))->toBeFalse()
         ->and($fog->contains(40.144846, -120.1521))->toBeTrue();
-    $levels = $this->getJson(route('maddraxiversum.labels', 'ittalya'))->assertOk()->json('levels');
+    $levels = $this->getJson(route('karten.erde.labels', 'ittalya'))->assertOk()->json('levels');
     foreach (range(6, 12) as $zoom) {
         $labels = collect($levels[$zoom]);
         expect($labels->contains('name', 'Calfoonien'))->toBe($zoom <= 8);
@@ -151,7 +151,7 @@ test('the Calfoonien paths meet at Muniport, Arco Plaza and Fresno and stop at t
         ->and($legs[5]['path'])->toContain($books[57]['point'])
         ->and($legs[6]['path'])->toContain([36.743, -121.205], [36.867, -121.57])
         ->and(array_last($legs[6]['path']))->toBe([37.708, -122.445]);
-    $url = route('maddraxiversum.journeys', 'ittalya');
+    $url = route('karten.erde.journeys', 'ittalya');
     $this->actingAs($this->unlockedMapMember([], [3]))->getJson($url)->assertOk()->assertDontSee('Mont Reyy');
     $journeys = $this->actingAs($this->unlockedMapMember(['calfoonien'], [2, 3]))
         ->getJson($url)->assertOk()->assertSee('Mont Reyy')->assertDontSee('Nach dem Flug aus Texas');

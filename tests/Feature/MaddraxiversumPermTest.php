@@ -20,24 +20,24 @@ beforeEach(function (): void {
 
 test('one Perm purchase opens the entire region but neither Komi nor the Kratersee cycle', function (): void {
     $member = $this->actingMember('Ehrenmitglied', 20);
-    $map = $this->actingAs($member)->get('/maddraxiversum')->assertOk();
+    $map = $this->actingAs($member)->get('/karten/erde')->assertOk();
     $this->assertRegionPlanLocked($map, 'perm');
     /** @var list<array{country: string, title: string, cost: int}> $offers */
     $offers = $map->viewData('offers');
     expect(collect($offers)->sole('country', 'perm'))->toMatchArray(['title' => 'Region Perm', 'cost' => 20]);
-    $this->get(route('maddraxiversum.perm', ['ittalya', 'peter12']))->assertForbidden();
+    $this->get(route('karten.erde.perm', ['ittalya', 'peter12']))->assertForbidden();
     expect(collect($this->mapPlaces())->where('planAtlas', 'perm'))->toBeEmpty();
 
-    $purchase = route('maddraxiversum.purchase', 'perm');
+    $purchase = route('karten.erde.purchase', 'perm');
     $this->postJson($purchase, ['cost' => 10])->assertUnprocessable();
     $this->postJson($purchase, ['cost' => 20])->assertCreated();
     $this->postJson($purchase, ['cost' => 20])->assertUnprocessable();
     expect(app(RewardService::class)->getAvailableBaxx($member))->toBe(0)
         ->and(MaddraxiversumAccess::forUser($member)->cycles())->toBe([1]);
-    $this->assertRegionPlanLocked($this->get('/maddraxiversum')->assertOk(), 'komi');
-    $this->get(route('maddraxiversum.perm', ['welt', 'peter12']))->assertForbidden();
-    $this->get(route('maddraxiversum.perm', ['ittalya', 'peter13']))->assertNotFound();
-    $this->getJson(route('maddraxiversum.journeys', 'ittalya'))->assertOk()->assertDontSee('Die Bunkerliga');
+    $this->assertRegionPlanLocked($this->get('/karten/erde')->assertOk(), 'komi');
+    $this->get(route('karten.erde.perm', ['welt', 'peter12']))->assertForbidden();
+    $this->get(route('karten.erde.perm', ['ittalya', 'peter13']))->assertNotFound();
+    $this->getJson(route('karten.erde.journeys', 'ittalya'))->assertOk()->assertDontSee('Die Bunkerliga');
     $fog = new MaddraxiversumFog(['perm']);
     expect($fog->contains(59.0167, 54.6667))->toBeTrue() // Kudymkar im früheren Autonomen Kreis
         ->and($fog->contains(58.8, 59.3))->toBeFalse()
@@ -74,7 +74,7 @@ test('seven Perm locations share georeferenced relief and reach Z12 without a se
             continue;
         }
         $seen[$section['view']] = $section['zoom'];
-        $response = $this->get(route('maddraxiversum.perm', ['ittalya', $id]))->assertOk()->assertHeader('Content-Type', 'image/webp');
+        $response = $this->get(route('karten.erde.perm', ['ittalya', $id]))->assertOk()->assertHeader('Content-Type', 'image/webp');
         expect($response->headers->get('Cache-Control'))->toContain('private', 'no-store');
         $size = getimagesizefromstring($response->streamedContent());
         $this->assertNotFalse($size);
@@ -85,9 +85,9 @@ test('seven Perm locations share georeferenced relief and reach Z12 without a se
 
 test('MX 86 meets Perm I and continues from the estimated Perm II into MX 88 only inside the visible area', function (): void {
     $this->actingAs($this->unlockedMapMember(['komi'], [4]));
-    $this->getJson(route('maddraxiversum.journeys', 'ittalya'))->assertOk()->assertDontSee('Die Bunkerliga');
+    $this->getJson(route('karten.erde.journeys', 'ittalya'))->assertOk()->assertDontSee('Die Bunkerliga');
     $this->actingAs($this->unlockedMapMember(['perm'], [4]));
-    $response = $this->getJson(route('maddraxiversum.journeys', 'ittalya'))->assertOk()->assertDontSee('Ramenki-Portal');
+    $response = $this->getJson(route('karten.erde.journeys', 'ittalya'))->assertOk()->assertDontSee('Ramenki-Portal');
     /** @var array<string, array{lat: float, lon: float}> $places */
     $places = collect($this->mapPlaces())->keyBy('name')->all();
     $first = [$places['Perm I']['lat'], $places['Perm I']['lon']];

@@ -34,7 +34,7 @@
     <a class="rewards-link rewards-accent" href="{{ route('rewards.index', ['bereich' => 'maddraxiversum']) }}" wire:navigate>Alle Erweiterungen anzeigen</a>
 @endif
 @if ($groups->isNotEmpty())
-    <section class="rewards-map" aria-label="Maddraxiversum · Länder, Reiserouten und Suche"
+    <section class="rewards-map" aria-label="Karte der Erde · Länder, Reiserouten und Suche"
         x-data="{ tab: @js($groups->keys()->first()) }">
         <div class="rewards-tabs" role="group" aria-label="Erweiterungen">
             @foreach ($groups as $label => $items)
@@ -55,7 +55,7 @@
     <p>Keine passenden Erweiterungen gefunden.</p>
 @endif
 
-<x-rewards.dialog name="included" kicker="Maddraxiversum" title="Dein Grundzugang">
+<x-rewards.dialog name="included" kicker="Karte der Erde" title="Dein Grundzugang">
     <div class="rewards-guide">
         <section>
             <img src="{{ asset('images/belohnungen/karte.svg') }}" alt="">

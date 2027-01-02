@@ -6,10 +6,10 @@
 
 Ab Z6 führt ein Stadtzeichen zu [Pootland](https://de.maddraxikon.com/index.php?title=Pootland&oldid=125174) bei 45,52° N und 122,681944° W. Mit freigeschalteter Ortssuche findet auch „Portland“ das Ortsblatt. Der [Atlas](../resources/maps/maddraxiversum/oregon.json) enthält 24 Ansichten für Oregon. Mit dem dritten Zyklus „Expedition“ kommen neun Reiseansichten einschließlich zweier Vergleiche hinzu. Die Freigabe gilt auch für die Bildabrufe.
 
-Die Karte zeigt das Jahr 2556. Zwei anklickbare Pläne zeigen den Stand vom Mai 2518 aus [MX 60](https://de.maddraxikon.com/index.php?title=Jenseits_der_D%C3%A4mmerung&oldid=122882). Die Anordnung der Schauplätze ist angenähert.
+Die Karte zeigt das Jahr 2557. Zwei anklickbare Pläne zeigen den Stand vom Mai 2518 aus [MX 60](https://de.maddraxikon.com/index.php?title=Jenseits_der_D%C3%A4mmerung&oldid=122882). Die Anordnung der Schauplätze ist angenähert.
 
 - Der Hafenplan erschließt die steinernen Landestellen, die Werften, die Holzhäuser, den Markt, die Tavernen, den Bach und Maadis Villa.
-- Der schematische Schnitt führt vom Einstieg unter der Treppe durch die [Mol-Gänge](https://de.maddraxikon.com/index.php?title=Mol&oldid=122874) zur Höhle mit der Dampflok. Wie viel nach der Explosion bis 2556 erhalten blieb, ist unbekannt.
+- Der schematische Schnitt führt vom Einstieg unter der Treppe durch die [Mol-Gänge](https://de.maddraxikon.com/index.php?title=Mol&oldid=122874) zur Höhle mit der Dampflok. Wie viel nach der Explosion bis 2557 erhalten blieb, ist unbekannt.
 
 Die Nummern im Bild und die Liste öffnen dieselben Beschreibungen. Der gemeinsame Schalter für Beschriftungen blendet die Namen im Bild aus. Nummern und Liste bleiben bedienbar. Unterirdische Orte erhalten keine zusätzlichen Marker auf der Erdoberfläche.
 

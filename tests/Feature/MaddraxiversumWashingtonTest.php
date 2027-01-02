@@ -20,20 +20,20 @@ beforeEach(function (): void {
 test('Washington costs 20 Baxx and grants three markers independently of Oregon and the District of Columbia', function (): void {
     $member = $this->actingMember('Ehrenmitglied', 20);
     $this->actingAs($member);
-    $map = $this->get('/maddraxiversum')->assertOk();
+    $map = $this->get('/karten/erde')->assertOk();
     $this->assertRegionPlanLocked($map, 'washington');
     /** @var list<array{country: string, title: string, cost: int}> $offers */
     $offers = $map->viewData('offers');
     expect(collect($offers)->sole('country', 'washington'))
         ->toMatchArray(['title' => 'Washington', 'cost' => 20]);
-    $plan = route('maddraxiversum.washington', ['ittalya', 'stadtplan']);
+    $plan = route('karten.erde.washington', ['ittalya', 'stadtplan']);
     $this->get($plan)->assertForbidden();
-    $purchase = route('maddraxiversum.purchase', 'washington');
+    $purchase = route('karten.erde.purchase', 'washington');
     $this->postJson($purchase, ['cost' => 10])->assertUnprocessable();
     $this->postJson($purchase, ['cost' => 20])->assertCreated()->assertExactJson(['cost' => 20]);
     $this->postJson($purchase, ['cost' => 20])->assertUnprocessable();
     expect(app(RewardService::class)->getAvailableBaxx($member))->toBe(0);
-    $map = $this->get('/maddraxiversum')->assertOk();
+    $map = $this->get('/karten/erde')->assertOk();
     expect($map->viewData('regionPlans'))->toBe(['washington']);
     /** @var list<array{name: string, minZoom: int, planAtlas?: string, cityPlan?: string}> $allPlaces */
     $allPlaces = $this->mapPlaces();
@@ -42,10 +42,10 @@ test('Washington costs 20 Baxx and grants three markers independently of Oregon 
         ->and($places->pluck('cityPlan')->all())->toBe(['sjettle', 'eiswand', 'nihwana'])
         ->and(array_column($allPlaces, 'name'))->not->toContain('Pootland', 'Waashton', 'Deer Meadow', 'Everett');
     $this->get($plan)->assertOk()->assertHeader('Content-Type', 'image/webp');
-    $this->get(route('maddraxiversum.washington', ['welt', 'stadtplan']))->assertForbidden();
-    $this->get(route('maddraxiversum.oregon', ['ittalya', 'hafenplan']))->assertForbidden();
+    $this->get(route('karten.erde.washington', ['welt', 'stadtplan']))->assertForbidden();
+    $this->get(route('karten.erde.oregon', ['ittalya', 'hafenplan']))->assertForbidden();
     /** @var array<int, list<array{name: string, focus?: array<string, int|float>}>> $labels */
-    $labels = $this->getJson(route('maddraxiversum.labels', 'ittalya'))->assertOk()->json('levels');
+    $labels = $this->getJson(route('karten.erde.labels', 'ittalya'))->assertOk()->json('levels');
     foreach ([6, 7, 8] as $zoom) {
         $label = collect($labels[$zoom])->sole('name', 'Washington');
         expect($label['focus'] ?? null)
@@ -55,7 +55,7 @@ test('Washington costs 20 Baxx and grants three markers independently of Oregon 
 
 test('the Washington atlas keeps its plans, links and historical images usable without disclosing locked routes', function (): void {
     $this->actingAs($this->unlockedMapMember(['oregon'], [3]));
-    $url = route('maddraxiversum.washington', ['ittalya', 'umstieg']);
+    $url = route('karten.erde.washington', ['ittalya', 'umstieg']);
     $this->get($url)->assertForbidden();
     foreach ([[], [3]] as $cycles) {
         $this->actingAs($this->unlockedMapMember(['washington'], $cycles));
@@ -73,7 +73,7 @@ test('the Washington atlas keeps its plans, links and historical images usable w
         foreach (['stadtplan' => 7, 'eiswand' => 6, 'nihwana' => 7, 'ortsplan' => 8] as $id => $count) {
             expect(array_column($sections[$id]['points'], 'pinNumber'))->toBe(range(1, $count))
                 ->and($sections[$id]['year'])->toBe($id === 'ortsplan' ? '1992' : '2545');
-            $this->get(route('maddraxiversum.washington', ['ittalya', $id]))->assertOk()->assertHeader('Content-Type', 'image/webp');
+            $this->get(route('karten.erde.washington', ['ittalya', $id]))->assertOk()->assertHeader('Content-Type', 'image/webp');
         }
         foreach ($sections as $section) {
             $image = $section['diagramImage'] ?? $section['mapImage'] ?? null;
@@ -98,7 +98,7 @@ test('the Washington atlas keeps its plans, links and historical images usable w
         }
         if (! $cycles) {
             $this->get($url)->assertNotFound();
-            $this->get(route('maddraxiversum.washington', ['ittalya', 'alter-kurs']))->assertNotFound();
+            $this->get(route('karten.erde.washington', ['ittalya', 'alter-kurs']))->assertNotFound();
         }
     }
     $result = $this->get($url)->assertOk();
@@ -131,6 +131,6 @@ test('MX 61 changes from ship to ice sailer in the bay of Sjettle and follows th
         ->and($fog->contains(...array_last($ice['path'])))->toBeFalse()
         ->and($fog->contains(45.52, -122.681944))->toBeFalse();
     $this->actingAs($this->unlockedMapMember(['washington'], [3]))
-        ->getJson(route('maddraxiversum.journeys', 'ittalya'))->assertOk()
+        ->getJson(route('karten.erde.journeys', 'ittalya'))->assertOk()
         ->assertDontSee('Pootland')->assertDontSee('Vancouver');
 });

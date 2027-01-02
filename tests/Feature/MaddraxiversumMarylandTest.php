@@ -21,9 +21,9 @@ beforeEach(function (): void {
 test('Maryland keeps the bay and island free but protects the island sheet and the seven plans', function (): void {
     $member = $this->actingMember('Ehrenmitglied', 30);
     $this->actingAs($member);
-    $map = $this->get('/maddraxiversum')->assertOk()->assertSee('Insel der Höllenhunde')
+    $map = $this->get('/karten/erde')->assertOk()->assertSee('Insel der Höllenhunde')
         ->assertDontSee('Bootsgrotte')->assertDontSee('Morrowhill Manor');
-    $this->get('/maddraxiversum/orte')->assertOk()->assertDontSee(['Bootsgrotte', 'Morrowhill Manor']);
+    $this->get('/karten/erde/orte')->assertOk()->assertDontSee(['Bootsgrotte', 'Morrowhill Manor']);
     expect($map->viewData('regionPlans'))->toBe([]);
     $this->assertRegionPlanLocked($map, 'maryland');
     $preview = collect($map->viewData('placePreviews'))->sole();
@@ -34,33 +34,33 @@ test('Maryland keeps the bay and island free but protects the island sheet and t
     foreach ([[39.26, -76.30], [38.895, -76.228]] as $point) {
         expect($base->regionAt(...$point))->toBe('sea')->and($fog->contains(...$point))->toBeTrue();
     }
-    $island = '/maddraxiversum/karte/ittalya/12/1179/1561';
-    $harbor = '/maddraxiversum/karte/ittalya/12/1176/1561';
+    $island = '/karten/erde/karte/ittalya/12/1179/1561';
+    $harbor = '/karten/erde/karte/ittalya/12/1176/1561';
     $pixel = fn (string $url, int $x, int $y): int => imagecolorat(imagecreatefromstring($this->get($url)->assertOk()->streamedContent()), $x, $y);
     expect($pixel($island, 224, 151))->toBeGreaterThan(0)->and($pixel($harbor, 74, 52))->toBe(0);
-    $plan = route('maddraxiversum.maryland', ['ittalya', 'hoellenhunde']);
-    $world = route('maddraxiversum.maryland', ['welt', 'hoellenhunde']);
+    $plan = route('karten.erde.maryland', ['ittalya', 'hoellenhunde']);
+    $world = route('karten.erde.maryland', ['welt', 'hoellenhunde']);
     $this->get($plan)->assertForbidden();
     $this->get($world)->assertForbidden();
-    $purchase = route('maddraxiversum.purchase', 'maryland');
+    $purchase = route('karten.erde.purchase', 'maryland');
     $this->postJson($purchase, ['cost' => 10])->assertUnprocessable();
     $this->postJson($purchase, ['cost' => 30])->assertCreated()->assertExactJson(['cost' => 30]);
     $this->postJson($purchase, ['cost' => 30])->assertUnprocessable();
     expect(app(RewardService::class)->getAvailableBaxx($member))->toBe(0)
         ->and($pixel($harbor, 74, 52))->toBeGreaterThan(0);
-    $map = $this->get('/maddraxiversum')->assertOk()->assertDontSee('data-place-previews')->assertDontSee('Foggy Bottom');
-    $this->get('/maddraxiversum/orte')->assertOk()->assertDontSee('Foggy Bottom');
+    $map = $this->get('/karten/erde')->assertOk()->assertDontSee('data-place-previews')->assertDontSee('Foggy Bottom');
+    $this->get('/karten/erde/orte')->assertOk()->assertDontSee('Foggy Bottom');
     expect($map->viewData('regionPlans'))->toBe(['maryland']);
-    $this->get('/maddraxiversum/plan/maryland')->assertOk()->assertSee('Bootsgrotte')->assertSee('Morrowhill Manor')
+    $this->get('/karten/erde/plan/maryland')->assertOk()->assertSee('Bootsgrotte')->assertSee('Morrowhill Manor')
         ->assertDontSee('Foggy Bottom');
     $sites = collect($this->mapPlaces())->where('planAtlas', 'maryland');
     expect($sites)->toHaveCount(7)->and($sites->pluck('cityPlan')->all())->toEqualCanonicalizing(array_keys($this->regionPlan('maryland')['sections']))
         ->and($fog->contains(38.895, -77.036667))->toBeFalse()
         ->and($fog->contains(40.0185, -78.618))->toBeFalse();
     $this->get($world)->assertForbidden();
-    $this->get(route('maddraxiversum.waashton', ['ittalya', 'stadtplan']))->assertForbidden();
-    $this->get(route('maddraxiversum.maryland', ['ittalya', 'stadtplan']))->assertNotFound();
-    $labels = $this->getJson(route('maddraxiversum.labels', 'ittalya'))->assertOk()->json('levels');
+    $this->get(route('karten.erde.waashton', ['ittalya', 'stadtplan']))->assertForbidden();
+    $this->get(route('karten.erde.maryland', ['ittalya', 'stadtplan']))->assertNotFound();
+    $labels = $this->getJson(route('karten.erde.labels', 'ittalya'))->assertOk()->json('levels');
     foreach (range(7, 12) as $z) {
         $names = array_column($labels[$z], 'name');
         expect(in_array('Maryland', $names, true))->toBe($z <= 9)
@@ -75,7 +75,7 @@ test('each Maryland site is selectable inside the correctly masked plan', functi
     $fog = new MaddraxiversumFog(['maryland']);
     $ids = [];
     foreach ($data['sections'] as $name => $section) {
-        $response = $this->get(route('maddraxiversum.maryland', ['ittalya', $name]))
+        $response = $this->get(route('karten.erde.maryland', ['ittalya', $name]))
             ->assertOk()->assertHeader('Content-Type', 'image/webp');
         $image = imagecreatefromstring($response->streamedContent());
         expect($response->headers->get('Cache-Control'))->toContain('private', 'no-store')
@@ -102,8 +102,8 @@ test('Maryland and Waashton plans respect independent purchases and review snaps
     $admin = $this->actingMember('Admin');
     $this->purchaseMaddraxiversumReward($admin);
     $this->actingAs($admin);
-    $plan = route('maddraxiversum.maryland', ['ittalya', 'calodine']);
-    $world = route('maddraxiversum.maryland', ['welt', 'calodine']);
+    $plan = route('karten.erde.maryland', ['ittalya', 'calodine']);
+    $world = route('karten.erde.maryland', ['welt', 'calodine']);
     $this->get($plan)->assertForbidden();
     $this->get($world)->assertOk()->assertHeader('Content-Type', 'image/webp');
     $this->actingAs($this->actingMember('Vorstand'));
@@ -111,15 +111,15 @@ test('Maryland and Waashton plans respect independent purchases and review snaps
     $link = app(MapFeedbackLink::class);
     $without = $link->url($position, ['district-of-columbia']);
     $page = $this->get($without)->assertOk()->assertDontSee('Bootsgrotte');
-    $this->get('/maddraxiversum/orte?'.parse_url($without, PHP_URL_QUERY))->assertOk()->assertDontSee('Bootsgrotte');
+    $this->get('/karten/erde/orte?'.parse_url($without, PHP_URL_QUERY))->assertOk()->assertDontSee('Bootsgrotte');
     expect($page->viewData('regionPlans'))->toBe(['waashton']);
-    $this->get('/maddraxiversum/plan/maryland?'.parse_url($without, PHP_URL_QUERY))->assertForbidden();
+    $this->get('/karten/erde/plan/maryland?'.parse_url($without, PHP_URL_QUERY))->assertForbidden();
     $this->get($plan.'?'.parse_url($without, PHP_URL_QUERY))->assertForbidden();
     $with = $link->url($position, ['maryland', 'district-of-columbia']);
     $query = '?'.parse_url($with, PHP_URL_QUERY);
     expect($this->get($with)->assertOk()->viewData('regionPlans'))->toBe(['waashton', 'maryland']);
     foreach (['maryland' => 'Bootsgrotte', 'waashton' => 'Foggy Bottom'] as $atlas => $name) {
-        $this->get("/maddraxiversum/plan/{$atlas}{$query}")->assertOk()->assertSee($name)->assertDontSee('data-plan-fog');
+        $this->get("/karten/erde/plan/{$atlas}{$query}")->assertOk()->assertSee($name)->assertDontSee('data-plan-fog');
     }
     $this->get($plan.$query)->assertOk();
     $this->get($world.$query)->assertForbidden();

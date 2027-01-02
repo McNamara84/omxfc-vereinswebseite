@@ -1,12 +1,12 @@
 @php($ruland = in_array($atlas, ['magadan', 'tjumen', 'komi', 'perm'], true))
 <dialog class="city-plan{{ $ruland ? ' ruland-plan' : '' }}" aria-label="{{ $title }}" data-atlas="{{ $atlas }}"
         data-city-plan="{{ json_encode($plan, JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) }}"
-        data-image-url="{{ route('maddraxiversum.'.$atlas, ['ittalya', '__section__']).$reviewQuery }}"
+        data-image-url="{{ route('karten.erde.'.$atlas, ['ittalya', '__section__']).$reviewQuery }}"
         @if ($canRevealWorld)
-            data-world-image-url="{{ route('maddraxiversum.'.$atlas, ['welt', '__section__']).$reviewQuery }}"
+            data-world-image-url="{{ route('karten.erde.'.$atlas, ['welt', '__section__']).$reviewQuery }}"
         @endif>
     <header>
-        <h2>{{ $name }} <span data-plan-year>2556</span></h2>
+        <h2>{{ $name }} <span data-plan-year>2557</span></h2>
         <button type="button" data-plan-map>Zur Karte</button>
         <nav aria-label="Bereiche des Plans" data-plan-groups></nav>
         <form method="dialog"><button aria-label="Plan schließen" autofocus>×</button></form>

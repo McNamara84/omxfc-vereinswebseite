@@ -2,7 +2,7 @@
 
 Der [Bundesstaat Washington](https://de.maddraxikon.com/index.php?title=Washington_%28Bundesstaat%29&oldid=126122) kostet regulär **20 Baxx**. Der Kauf ist auf der Karte und unter `/belohnungen` möglich. Die [Migration](../database/migrations/2026_12_31_120000_add_maddraxiversum_washington.php) legt `maddraxiversum-washington` an. Den Preis und den Verkaufsstatus verwalten Admins über die Belohnungen. Der District of Columbia mit Waashton, Oregon und Zyklus 3 haben eigene Freischaltungen.
 
-## Karte von 2556
+## Karte von 2557
 
 Die drei Ortszeichen öffnen den [Washington-Atlas](../resources/maps/maddraxiversum/washington.json). Die Beschriftungen folgen dem gemeinsamen Schalter. Die folgende Tabelle unterscheidet die beiden Koordinaten aus dem Maddraxikon von der geschätzten Talmitte.
 
@@ -18,7 +18,7 @@ Die Weltkarte liefert Z6. Der [Kachelindex](../resources/maps/maddraxiversum/was
 
 ## Was ist geschätzt?
 
-Der [freigegebene Entwurf](https://www.figma.com/design/6Tau95fWdKDKxEzYjIWRUk/Maddraxiversum?node-id=1171-9825) übernimmt für 2556 die letzte örtlich beschriebene Eisgrenze aus MX 385. Im Oktober 2545 lag der Eisrand etwa 50 Meter vom Turmfuß entfernt. Auf Z12 entspricht das knapp zwei Kartenpixeln. Südlich der Stadt liegen felsige Hügel mit Gras und einzelnen Nadelbäumen. Für die erwähnten Dörfer fehlen Namen und Positionen.
+Der [freigegebene Entwurf](https://www.figma.com/design/6Tau95fWdKDKxEzYjIWRUk/Maddraxiversum?node-id=1171-9825) übernimmt für 2557 die letzte örtlich beschriebene Eisgrenze aus MX 385. Im Oktober 2545 lag der Eisrand etwa 50 Meter vom Turmfuß entfernt. Auf Z12 entspricht das knapp zwei Kartenpixeln. Südlich der Stadt liegen felsige Hügel mit Gras und einzelnen Nadelbäumen. Für die erwähnten Dörfer fehlen Namen und Positionen.
 
 Die Talmitte liegt im Entwurf rund fünf Kilometer nordöstlich des Turms. Die Dauer der Rutschfahrt erlaubt keine genaue Entfernungsmessung. Die Positionen innerhalb der vier Pläne sind schematisch. Nummern im Bild und Schaltflächen in der Legende öffnen dieselben Ortsblätter. Die räumlichen Beschreibungen sind auch per Screenreader verfügbar.
 

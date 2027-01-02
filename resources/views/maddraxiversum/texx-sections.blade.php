@@ -9,7 +9,7 @@
             </div>
             <div class="texx-cutaway">
                 <img alt="" width="460" height="513" loading="lazy"
-                     src="{{ route('maddraxiversum.region-plan-drawing', [$atlas, $key]).$reviewQuery }}">
+                     src="{{ route('karten.erde.region-plan-drawing', [$atlas, $key]).$reviewQuery }}">
                 <div class="texx-levels">
                     @foreach ($sheet['points'] as $point)
                         @php($site = $plan['sites'][$point['site']])

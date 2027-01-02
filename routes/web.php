@@ -17,6 +17,7 @@ use App\Http\Controllers\FanfictionAdminController;
 use App\Http\Controllers\FanfictionCommentController;
 use App\Http\Controllers\FanfictionController;
 use App\Http\Controllers\HoerbuchController;
+use App\Http\Controllers\KartenController;
 use App\Http\Controllers\KassenbuchController;
 use App\Http\Controllers\KompendiumController;
 use App\Http\Controllers\MaddraxikonOAuthController;
@@ -428,161 +429,166 @@ Route::middleware(['auth', 'verified', 'redirect.if.anwaerter'])->group(function
         Route::post('/{auktion}/nicht-verkauft', 'nichtVerkauft')->name('nicht-verkauft')->whereNumber('auktion');
     });
 
-    Route::redirect('/maddraxikon', '/maddraxiversum');
-    Route::controller(MaddraxiversumController::class)->group(function () {
-        Route::post('/maddraxiversum/laender/{country}/freischalten', 'purchaseCountry')
+    Route::get('/karten', [KartenController::class, 'index'])->name('karten.index');
+    Route::redirect('/maddraxikon', '/karten/erde');
+    // Frühere Adresse der Erdkarte. Geteilte Positionen und Prüflinks aus Mails bleiben gültig.
+    Route::match(['get', 'post'], '/maddraxiversum/{path?}', [KartenController::class, 'formerEarth'])->where('path', '.*');
+    Route::prefix('karten/erde')->name('karten.erde.')->controller(MaddraxiversumController::class)->group(function () {
+        Route::post('/laender/{country}/freischalten', 'purchaseCountry')
             ->whereIn('country', array_keys(MaddraxiversumAccess::COUNTRIES))
-            ->name('maddraxiversum.purchase');
-        Route::post('/maddraxiversum/reiserouten/{cycle}/freischalten', 'purchaseCycle')
+            ->name('purchase');
+        Route::post('/reiserouten/{cycle}/freischalten', 'purchaseCycle')
             ->whereIn('cycle', array_keys(MaddraxiversumAccess::CYCLES))
-            ->name('maddraxiversum.purchase-cycle');
-        Route::post('/maddraxiversum/ortssuche/freischalten', 'purchaseSearch')
-            ->name('maddraxiversum.purchase-search');
-        Route::get('/maddraxiversum', 'index')->name('maddraxiversum.index');
-        Route::post('/maddraxiversum/feedback', 'feedback')
+            ->name('purchase-cycle');
+        Route::post('/ortssuche/freischalten', 'purchaseSearch')
+            ->name('purchase-search');
+        Route::get('/', 'index')->name('index');
+        Route::post('/feedback', 'feedback')
             ->withoutMiddleware(LogPageVisit::class)
-            ->name('maddraxiversum.feedback');
+            ->name('feedback');
         // Orte und Pläne sind Teile der Karte und keine eigenen Seitenaufrufe.
-        Route::get('/maddraxiversum/orte', 'places')
+        Route::get('/orte', 'places')
             ->withoutMiddleware(LogPageVisit::class)
-            ->name('maddraxiversum.places');
-        Route::get('/maddraxiversum/plan/{atlas}', 'regionPlan')
+            ->name('places');
+        Route::get('/plan/{atlas}', 'regionPlan')
             ->withoutMiddleware(LogPageVisit::class)
-            ->name('maddraxiversum.region-plan');
-        Route::get('/maddraxiversum/plan/{atlas}/zeichnung/{drawing}', 'regionPlanDrawing')
+            ->name('region-plan');
+        Route::get('/plan/{atlas}/zeichnung/{drawing}', 'regionPlanDrawing')
             ->withoutMiddleware(LogPageVisit::class)
             ->where('drawing', '[a-z0-9-]+')
-            ->name('maddraxiversum.region-plan-drawing');
-        Route::get('/maddraxiversum/karte/nordpolarmeer', 'polarOverview')
-            ->name('maddraxiversum.polar');
-        Route::get('/maddraxiversum/karte/{layer}/waashton/{section}', 'waashton')
+            ->name('region-plan-drawing');
+        Route::get('/karte/nordpolarmeer', 'polarOverview')
+            ->name('polar');
+        Route::get('/karte/{layer}/waashton/{section}', 'waashton')
             ->whereIn('layer', ['ittalya', 'welt'])
             ->where('section', '[a-z-]+')
-            ->name('maddraxiversum.waashton');
-        Route::get('/maddraxiversum/karte/{layer}/maryland/{section}', 'maryland')
+            ->name('waashton');
+        Route::get('/karte/{layer}/maryland/{section}', 'maryland')
             ->whereIn('layer', ['ittalya', 'welt'])
             ->where('section', '[a-z-]+')
-            ->name('maddraxiversum.maryland');
-        Route::get('/maddraxiversum/karte/{layer}/floydaa/{section}', 'floydaa')
+            ->name('maryland');
+        Route::get('/karte/{layer}/floydaa/{section}', 'floydaa')
             ->whereIn('layer', ['ittalya', 'welt'])
             ->where('section', '[a-z-]+')
-            ->name('maddraxiversum.floydaa');
-        Route::get('/maddraxiversum/karte/{layer}/virginia/{section}', 'virginia')
+            ->name('floydaa');
+        Route::get('/karte/{layer}/virginia/{section}', 'virginia')
             ->whereIn('layer', ['ittalya', 'welt'])
             ->where('section', '[a-z-]+')
-            ->name('maddraxiversum.virginia');
-        Route::get('/maddraxiversum/karte/{layer}/tennessee/{section}', 'tennessee')
+            ->name('virginia');
+        Route::get('/karte/{layer}/tennessee/{section}', 'tennessee')
             ->whereIn('layer', ['ittalya', 'welt'])
             ->where('section', '[a-z-]+')
-            ->name('maddraxiversum.tennessee');
-        Route::get('/maddraxiversum/karte/{layer}/north-carolina/{section}', 'northCarolina')
+            ->name('tennessee');
+        Route::get('/karte/{layer}/north-carolina/{section}', 'northCarolina')
             ->whereIn('layer', ['ittalya', 'welt'])
             ->where('section', '[a-z-]+')
-            ->name('maddraxiversum.north-carolina');
-        Route::get('/maddraxiversum/karte/{layer}/south-carolina/{section}', 'southCarolina')
+            ->name('north-carolina');
+        Route::get('/karte/{layer}/south-carolina/{section}', 'southCarolina')
             ->whereIn('layer', ['ittalya', 'welt'])
             ->where('section', '[a-z-]+')
-            ->name('maddraxiversum.south-carolina');
-        Route::get('/maddraxiversum/karte/{layer}/georgia/{section}', 'georgia')
+            ->name('south-carolina');
+        Route::get('/karte/{layer}/georgia/{section}', 'georgia')
             ->whereIn('layer', ['ittalya', 'welt'])
             ->where('section', '[a-z-]+')
-            ->name('maddraxiversum.georgia');
-        Route::get('/maddraxiversum/karte/{layer}/texx/{section}', 'texx')
+            ->name('georgia');
+        Route::get('/karte/{layer}/texx/{section}', 'texx')
             ->whereIn('layer', ['ittalya', 'welt'])
             ->where('section', '[a-z-]+')
-            ->name('maddraxiversum.texx');
-        Route::get('/maddraxiversum/karte/{layer}/arkansas/{section}', 'arkansas')
+            ->name('texx');
+        Route::get('/karte/{layer}/arkansas/{section}', 'arkansas')
             ->whereIn('layer', ['ittalya', 'welt'])
             ->where('section', '[a-z-]+')
-            ->name('maddraxiversum.arkansas');
-        Route::get('/maddraxiversum/karte/{layer}/new-mexico/{section}', 'newMexico')
+            ->name('arkansas');
+        Route::get('/karte/{layer}/new-mexico/{section}', 'newMexico')
             ->whereIn('layer', ['ittalya', 'welt'])
             ->where('section', '[a-z-]+')
-            ->name('maddraxiversum.new-mexico');
-        Route::get('/maddraxiversum/karte/{layer}/oklahoma/{section}', 'oklahoma')
+            ->name('new-mexico');
+        Route::get('/karte/{layer}/oklahoma/{section}', 'oklahoma')
             ->whereIn('layer', ['ittalya', 'welt'])
             ->where('section', '[a-z-]+')
-            ->name('maddraxiversum.oklahoma');
-        Route::get('/maddraxiversum/karte/{layer}/arizona/{section}', 'arizona')
+            ->name('oklahoma');
+        Route::get('/karte/{layer}/arizona/{section}', 'arizona')
             ->whereIn('layer', ['ittalya', 'welt'])
             ->where('section', '[a-z-]+')
-            ->name('maddraxiversum.arizona');
-        Route::get('/maddraxiversum/karte/{layer}/nevada/{section}', 'nevada')
+            ->name('arizona');
+        Route::get('/karte/{layer}/nevada/{section}', 'nevada')
             ->whereIn('layer', ['ittalya', 'welt'])
             ->where('section', '[a-z-]+')
-            ->name('maddraxiversum.nevada');
-        Route::get('/maddraxiversum/karte/{layer}/calfoonien/{section}', 'calfoonien')
+            ->name('nevada');
+        Route::get('/karte/{layer}/calfoonien/{section}', 'calfoonien')
             ->whereIn('layer', ['ittalya', 'welt'])
             ->where('section', '[a-z-]+')
-            ->name('maddraxiversum.calfoonien');
-        Route::get('/maddraxiversum/karte/{layer}/oregon/{section}', 'oregon')
+            ->name('calfoonien');
+        Route::get('/karte/{layer}/oregon/{section}', 'oregon')
             ->whereIn('layer', ['ittalya', 'welt'])
             ->where('section', '[a-z-]+')
-            ->name('maddraxiversum.oregon');
-        Route::get('/maddraxiversum/karte/{layer}/washington/{section}', 'washington')
+            ->name('oregon');
+        Route::get('/karte/{layer}/washington/{section}', 'washington')
             ->whereIn('layer', ['ittalya', 'welt'])
             ->where('section', '[a-z-]+')
-            ->name('maddraxiversum.washington');
-        Route::get('/maddraxiversum/karte/{layer}/britisch-kolumbien/{section}', 'britischKolumbien')
+            ->name('washington');
+        Route::get('/karte/{layer}/britisch-kolumbien/{section}', 'britischKolumbien')
             ->whereIn('layer', ['ittalya', 'welt'])
             ->where('section', '[a-z-]+')
-            ->name('maddraxiversum.britisch-kolumbien');
-        Route::get('/maddraxiversum/karte/{layer}/yukon/{section}', 'yukon')
+            ->name('britisch-kolumbien');
+        Route::get('/karte/{layer}/yukon/{section}', 'yukon')
             ->whereIn('layer', ['ittalya', 'welt'])
             ->where('section', '[a-z-]+')
-            ->name('maddraxiversum.yukon');
-        Route::get('/maddraxiversum/karte/{layer}/alaska/{section}', 'alaska')
+            ->name('yukon');
+        Route::get('/karte/{layer}/alaska/{section}', 'alaska')
             ->whereIn('layer', ['ittalya', 'welt'])
             ->where('section', '[a-z-]+')
-            ->name('maddraxiversum.alaska');
-        Route::get('/maddraxiversum/karte/{layer}/tschukotka/{section}', 'tschukotka')
+            ->name('alaska');
+        Route::get('/karte/{layer}/tschukotka/{section}', 'tschukotka')
             ->whereIn('layer', ['ittalya', 'welt'])
             ->where('section', '[a-z-]+')
-            ->name('maddraxiversum.tschukotka');
-        Route::get('/maddraxiversum/karte/{layer}/magadan/{section}', 'magadan')
+            ->name('tschukotka');
+        Route::get('/karte/{layer}/magadan/{section}', 'magadan')
             ->whereIn('layer', ['ittalya', 'welt'])
             ->where('section', '[a-z0-9-]+')
-            ->name('maddraxiversum.magadan');
-        Route::get('/maddraxiversum/karte/{layer}/tjumen/{section}', 'tjumen')
+            ->name('magadan');
+        Route::get('/karte/{layer}/tjumen/{section}', 'tjumen')
             ->whereIn('layer', ['ittalya', 'welt'])
             ->where('section', '[a-z0-9-]+')
-            ->name('maddraxiversum.tjumen');
-        Route::get('/maddraxiversum/karte/{layer}/komi/{section}', 'komi')
+            ->name('tjumen');
+        Route::get('/karte/{layer}/komi/{section}', 'komi')
             ->whereIn('layer', ['ittalya', 'welt'])
             ->where('section', '[a-z0-9-]+')
-            ->name('maddraxiversum.komi');
-        Route::get('/maddraxiversum/karte/{layer}/perm/{section}', 'perm')
+            ->name('komi');
+        Route::get('/karte/{layer}/perm/{section}', 'perm')
             ->whereIn('layer', ['ittalya', 'welt'])
             ->where('section', '[a-z0-9-]+')
-            ->name('maddraxiversum.perm');
-        Route::get('/maddraxiversum/karte/{layer}/poolen/{section}', 'poolen')
+            ->name('perm');
+        Route::get('/karte/{layer}/poolen/{section}', 'poolen')
             ->whereIn('layer', ['ittalya', 'welt'])
             ->where('section', '[a-z0-9-]+')
-            ->name('maddraxiversum.poolen');
-        Route::get('/maddraxiversum/karte/{layer}/nordwest-territorien/{section}', 'nordwestTerritorien')
+            ->name('poolen');
+        Route::get('/karte/{layer}/nordwest-territorien/{section}', 'nordwestTerritorien')
             ->whereIn('layer', ['ittalya', 'welt'])
             ->where('section', '[a-z-]+')
-            ->name('maddraxiversum.nordwest-territorien');
-        Route::get('/maddraxiversum/karte/{layer}/beschriftungen', 'labels')
+            ->name('nordwest-territorien');
+        Route::get('/karte/{layer}/beschriftungen', 'labels')
             ->whereIn('layer', ['ittalya', 'welt'])
-            ->name('maddraxiversum.labels');
-        Route::get('/maddraxiversum/karte/{layer}/reiserouten', 'journeys')
+            ->name('labels');
+        Route::get('/karte/{layer}/reiserouten', 'journeys')
             ->whereIn('layer', ['ittalya', 'welt'])
-            ->name('maddraxiversum.journeys');
-        Route::get('/maddraxiversum/karte/{layer}/{atlas}/{asset}', 'atlas')
+            ->name('journeys');
+        Route::get('/karte/{layer}/{atlas}/{asset}', 'atlas')
             ->whereIn('atlas', ['millan', 'zueri', 'coellen', 'bryssels', 'landan', 'parii', 'inseln'])
             ->whereIn('layer', ['ittalya', 'welt'])
             ->whereIn('asset', ['katalog', 'uebersicht', 'panorama', 'gruft', 'see', 'vorschau', 'saal', 'ring', 'kugeln', 'kugeln-2516', 'beljeq', 'umland', 'bunker', 'dornenwall', 'turmschnitt', 'palastschnitt', 'inselgruppe', 'festungsschnitt', 'kalter-sund', 'maennerinsel'])
-            ->name('maddraxiversum.atlas');
-        Route::get('/maddraxiversum/karte/{layer}/{atlas}/{z}/{x}/{y}', 'atlasTile')
+            ->name('atlas');
+        Route::get('/karte/{layer}/{atlas}/{z}/{x}/{y}', 'atlasTile')
             ->whereIn('atlas', ['millan', 'zueri', 'coellen', 'bryssels', 'landan', 'parii', 'inseln'])
             ->whereIn('layer', ['ittalya', 'welt'])
             ->where(['z' => '[0-9]{2}', 'x' => '[0-9]{1,6}', 'y' => '[0-9]{1,6}'])
-            ->name('maddraxiversum.atlas-tile');
-        Route::get('/maddraxiversum/karte/{layer}/{z}/{x}/{y}', 'tile')
+            ->name('atlas-tile');
+        Route::get('/karte/{layer}/{z}/{x}/{y}', 'tile')
             ->whereIn('layer', ['ittalya', 'welt'])
             ->where(['z' => '[0-9]{1,2}', 'x' => '[0-9]{1,4}', 'y' => '[0-9]{1,4}'])
-            ->name('maddraxiversum.tile');
+            ->name('tile');
+    });
+    Route::controller(MaddraxiversumController::class)->group(function () {
         Route::get('/maddraxikon-staedte', 'getCities')
             ->middleware('can:view-maddraxiversum-wiki-cities');
         Route::post('/mission/starten', 'startMission');

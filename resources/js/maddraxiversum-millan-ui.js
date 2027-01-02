@@ -180,7 +180,7 @@ export function mountMillanUI(root, map, scale, { move, back, jump }, signal) {
     function configure() {
         const { name, tabs, groups } = atlas;
         navigation.querySelector('h2 span').textContent = name;
-        navigation.setAttribute('aria-label', name + ' 2556');
+        navigation.setAttribute('aria-label', name + ' 2557');
         navigation.querySelectorAll('[data-region]').forEach(button => button.remove());
         for (const [key, title] of Object.entries(tabs)) {
             const button = document.createElement('button');
@@ -215,7 +215,7 @@ export function mountMillanUI(root, map, scale, { move, back, jump }, signal) {
             showPreview();
         }
         chronology.hidden = !coellen;
-        year = '2556';
+        year = '2557';
         manualSewer = false;
         navigation.querySelector('small').textContent = year;
         layers.history.closest('label').hidden = coellen || bryssels || landan || parii || inseln;
@@ -259,7 +259,7 @@ export function mountMillanUI(root, map, scale, { move, back, jump }, signal) {
             index.querySelector('div').prepend(details);
         }
         const count = inseln ? catalog.places.filter(p => p.id.length === 2).length : catalog.places.length;
-        index.querySelector('small').textContent = count + ' Orte · 2556';
+        index.querySelector('small').textContent = count + ' Orte · 2557';
         directory.textContent = 'Alle ' + count + (coellen || bryssels || landan || parii || inseln ? ' Orte' : ' Schauplätze');
     }
 
@@ -469,7 +469,7 @@ export function mountMillanUI(root, map, scale, { move, back, jump }, signal) {
             button.disabled = level > positionZoom(center, grid.max, grid);
         }
         find('[data-step="1"]').disabled = z >= positionZoom(center, grid.max, grid);
-        find('[data-millan-level]').textContent = 'Z' + z + '   /   2556';
+        find('[data-millan-level]').textContent = 'Z' + z + '   /   2557';
         find('[data-history-key]').hidden = atlas !== atlases.millan || !layers.history.checked;
         historyMenu.hidden = !zueri || !layers.history.checked;
         find('[data-sewer-key]').hidden = !layers.sewer.checked;
@@ -557,6 +557,13 @@ export function mountMillanUI(root, map, scale, { move, back, jump }, signal) {
         year = value;
         const underground = year === '2550' || year === '2551';
         layers.sewer.checked = manualSewer || underground;
+        if (!event) {
+            // 2557 ist der Stand der Grundkarte und kein Ereignis der Chronik.
+            selected = null;
+            jump('coellen');
+            story();
+            return render();
+        }
         if (underground) move(toLatLng(byId(event.related[0]).points[0]), 16);
         else jump(event.target);
         choose(event);

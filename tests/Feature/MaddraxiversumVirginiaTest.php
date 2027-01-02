@@ -20,17 +20,17 @@ beforeEach(function (): void {
 test('Virginia unlocks the nineteen places and terrain for 30 Baxx separately from Waashton', function (): void {
     $member = $this->actingMember('Ehrenmitglied', 30);
     $this->actingAs($member);
-    $plan = route('maddraxiversum.virginia', ['ittalya', 'armystan']);
-    $world = route('maddraxiversum.virginia', ['welt', 'armystan']);
-    $page = $this->get('/maddraxiversum')->assertOk()->assertDontSee('Armystan')->assertDontSee('Hillside');
-    $this->get('/maddraxiversum/orte')->assertOk()->assertDontSee(['Armystan', 'Hillside']);
+    $plan = route('karten.erde.virginia', ['ittalya', 'armystan']);
+    $world = route('karten.erde.virginia', ['welt', 'armystan']);
+    $page = $this->get('/karten/erde')->assertOk()->assertDontSee('Armystan')->assertDontSee('Hillside');
+    $this->get('/karten/erde/orte')->assertOk()->assertDontSee(['Armystan', 'Hillside']);
     $this->assertRegionPlanLocked($page, 'virginia');
     $this->get($plan)->assertForbidden();
     $this->get($world)->assertForbidden();
-    $pixel = fn (): int => imagecolorat(imagecreatefromstring($this->get('/maddraxiversum/karte/ittalya/12/1129/1599')
+    $pixel = fn (): int => imagecolorat(imagecreatefromstring($this->get('/karten/erde/karte/ittalya/12/1129/1599')
         ->assertOk()->streamedContent()), 114, 135);
     expect($pixel())->toBe(0);
-    $purchase = route('maddraxiversum.purchase', 'virginia');
+    $purchase = route('karten.erde.purchase', 'virginia');
     $this->postJson($purchase, ['cost' => 10])->assertUnprocessable();
     $this->postJson($purchase, ['cost' => 30])->assertCreated()->assertExactJson(['cost' => 30]);
     $this->postJson($purchase, ['cost' => 30])->assertUnprocessable();
@@ -38,12 +38,12 @@ test('Virginia unlocks the nineteen places and terrain for 30 Baxx separately fr
         ->and($pixel())->toBeGreaterThan(0);
     $this->get($world)->assertForbidden();
     $this->get($plan)->assertOk();
-    $map = $this->get('/maddraxiversum')->assertOk();
+    $map = $this->get('/karten/erde')->assertOk();
     expect($map->viewData('regionPlans'))->toBe(['virginia']);
     $names = array_column($this->mapPlaces(), 'name');
     expect($names)->toContain('Armystan', 'Beverley Creek', 'Hillside', 'WCA Freedom', 'Pettigrews Bunker', 'Kleine Stadt', 'Portsmouth (Virginia)')
         ->not->toContain('Waashton', 'Pentagon-Bunker', 'Takeo Industries', 'Portsmouth');
-    $levels = $this->getJson(route('maddraxiversum.labels', 'ittalya'))->assertOk()->json('levels');
+    $levels = $this->getJson(route('karten.erde.labels', 'ittalya'))->assertOk()->json('levels');
     foreach (range(7, 12) as $z) {
         expect(in_array('Virginia', array_column($levels[$z], 'name'), true))->toBe($z <= 9);
     }
@@ -80,7 +80,7 @@ test('the Virginia atlas serves private plans at all six levels and a separate A
     $ids = [];
     foreach ($sections as $name => $section) {
         expect($sections)->toHaveKey($section['next']);
-        $response = $this->get(route('maddraxiversum.virginia', ['ittalya', $name]));
+        $response = $this->get(route('karten.erde.virginia', ['ittalya', $name]));
         if ($name === 'grotte') {
             $response->assertNotFound();
             expect($section['profile'])->toBeTrue();
@@ -105,7 +105,7 @@ test('the Virginia atlas serves private plans at all six levels and a separate A
 });
 
 test('MX 39 joins the raft to the walk to Armystan and the next ride without extending the river', function (): void {
-    $url = route('maddraxiversum.journeys', 'ittalya');
+    $url = route('karten.erde.journeys', 'ittalya');
     foreach ([[[], [2]], [['virginia'], []]] as [$countries, $cycles]) {
         $books = $this->actingAs($this->unlockedMapMember($countries, $cycles))->getJson($url)->assertOk()->json('books');
         expect(array_column($books, 'number'))->not->toContain(39);

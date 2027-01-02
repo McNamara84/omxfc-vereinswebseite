@@ -20,11 +20,11 @@ beforeEach(function (): void {
 test('Georgia costs 10 Baxx and grants all four places and the atlas only once', function (): void {
     $member = $this->actingMember('Ehrenmitglied', 10);
     $this->actingAs($member);
-    $url = route('maddraxiversum.georgia', ['ittalya', 'alentaa']);
-    $world = route('maddraxiversum.georgia', ['welt', 'alentaa']);
-    $purchase = route('maddraxiversum.purchase', 'georgia');
-    $start = $this->get('/maddraxiversum')->assertOk()->assertDontSee('Sutton-Farm')->assertDontSee('Hardins Haus');
-    $this->get('/maddraxiversum/orte')->assertOk()->assertDontSee(['Sutton-Farm', 'Hardins Haus']);
+    $url = route('karten.erde.georgia', ['ittalya', 'alentaa']);
+    $world = route('karten.erde.georgia', ['welt', 'alentaa']);
+    $purchase = route('karten.erde.purchase', 'georgia');
+    $start = $this->get('/karten/erde')->assertOk()->assertDontSee('Sutton-Farm')->assertDontSee('Hardins Haus');
+    $this->get('/karten/erde/orte')->assertOk()->assertDontSee(['Sutton-Farm', 'Hardins Haus']);
     $this->assertRegionPlanLocked($start, 'georgia');
     expect(collect($start->viewData('offers'))->firstWhere('country', 'georgia'))
         ->toMatchArray(['title' => 'Georgia', 'cost' => 10]);
@@ -34,9 +34,9 @@ test('Georgia costs 10 Baxx and grants all four places and the atlas only once',
     $this->postJson($purchase, ['cost' => 10])->assertCreated()->assertExactJson(['cost' => 10]);
     $this->postJson($purchase, ['cost' => 10])->assertUnprocessable();
     expect(app(RewardService::class)->getAvailableBaxx($member))->toBe(0);
-    $page = $this->get('/maddraxiversum')->assertOk();
+    $page = $this->get('/karten/erde')->assertOk();
     expect($page->viewData('regionPlans'))->toBe(['georgia']);
-    $this->get('/maddraxiversum/plan/georgia')->assertOk()->assertSee('Hardins Haus');
+    $this->get('/karten/erde/plan/georgia')->assertOk()->assertSee('Hardins Haus');
     $places = collect($this->mapPlaces())->where('planAtlas', 'georgia');
     expect($places->pluck('minZoom', 'name')->all())->toBe([
         'Alentaa' => 7, 'Alter Flughafen' => 10, 'Sutton-Farm' => 10, 'Dorf bei der Farm' => 12,
@@ -48,8 +48,8 @@ test('Georgia costs 10 Baxx and grants all four places and the atlas only once',
     }
     $this->get($url)->assertOk();
     $this->get($world)->assertForbidden();
-    $this->get(route('maddraxiversum.georgia', ['ittalya', 'unbekannt']))->assertNotFound();
-    $this->get(route('maddraxiversum.south-carolina', ['ittalya', 'coolamba']))->assertForbidden();
+    $this->get(route('karten.erde.georgia', ['ittalya', 'unbekannt']))->assertNotFound();
+    $this->get(route('karten.erde.south-carolina', ['ittalya', 'coolamba']))->assertForbidden();
 });
 
 test('Georgia and its neighbours keep their land separate while the Atlantic stays free', function (): void {
@@ -68,7 +68,7 @@ test('Georgia and its neighbours keep their land separate while the Atlantic sta
 });
 
 test('Georgia and the Appalachian foothills focus on local points only after unlocking', function (): void {
-    $url = route('maddraxiversum.labels', 'ittalya');
+    $url = route('karten.erde.labels', 'ittalya');
     $other = $this->actingAs($this->unlockedMapMember(['south-carolina']))->getJson($url)->assertOk()->json('levels');
     $georgia = $this->actingAs($this->unlockedMapMember(['georgia']))->getJson($url)->assertOk()->json('levels');
     foreach (range(7, 12) as $zoom) {
@@ -100,7 +100,7 @@ test('all Georgia views protect the images and keep the historical farm on the s
     $seen = [];
     foreach ($sections as $id => $section) {
         expect($sections)->toHaveKey($section['next']);
-        $response = $this->get(route('maddraxiversum.georgia', ['ittalya', $id]));
+        $response = $this->get(route('karten.erde.georgia', ['ittalya', $id]));
         $response->assertOk()->assertHeader('Content-Type', 'image/webp');
         $image = imagecreatefromstring($response->streamedContent());
         expect($response->headers->get('Cache-Control'))->toContain('private', 'no-store')

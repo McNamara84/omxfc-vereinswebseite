@@ -10,7 +10,7 @@
       "minZoom": 14,
       "zoom": 16,
       "location": "real",
-      "state": "überliefert bis 2520, für 2556 fortgeschrieben",
+      "state": "überliefert bis 2520, für 2557 fortgeschrieben",
       "reference": [
         9.19139,
         45.46417
@@ -50,7 +50,7 @@
       "minZoom": 15,
       "zoom": 17,
       "location": "real",
-      "state": "überliefert bis 2520, für 2556 fortgeschrieben",
+      "state": "überliefert bis 2520, für 2557 fortgeschrieben",
       "reference": [
         9.18917,
         45.4675
@@ -72,7 +72,7 @@
       "minZoom": 14,
       "zoom": 16,
       "location": "abgeleitet",
-      "state": "überliefert bis 2520, für 2556 fortgeschrieben",
+      "state": "überliefert bis 2520, für 2557 fortgeschrieben",
       "points": [
         [
           9.1642807,
@@ -90,7 +90,7 @@
       "minZoom": 15,
       "zoom": 16,
       "location": "real",
-      "state": "überliefert bis 2520, für 2556 fortgeschrieben",
+      "state": "überliefert bis 2520, für 2557 fortgeschrieben",
       "short": "Kloster",
       "reference": [
         9.17111,
@@ -113,7 +113,7 @@
       "minZoom": 15,
       "zoom": 17,
       "location": "abgeleitet",
-      "state": "überliefert bis 2520, für 2556 fortgeschrieben",
+      "state": "überliefert bis 2520, für 2557 fortgeschrieben",
       "short": "Palisade",
       "points": [
         [
@@ -132,7 +132,7 @@
       "minZoom": 15,
       "zoom": 16,
       "location": "Vorschlag",
-      "state": "überliefert bis 2520, für 2556 fortgeschrieben",
+      "state": "überliefert bis 2520, für 2557 fortgeschrieben",
       "points": [
         [
           9.1576065,
@@ -150,7 +150,7 @@
       "minZoom": 15,
       "zoom": 17,
       "location": "abgeleitet",
-      "state": "überliefert bis 2520, für 2556 fortgeschrieben",
+      "state": "überliefert bis 2520, für 2557 fortgeschrieben",
       "points": [
         [
           9.1644661,
@@ -168,7 +168,7 @@
       "minZoom": 15,
       "zoom": 17,
       "location": "Vorschlag",
-      "state": "überliefert bis 2520, für 2556 fortgeschrieben",
+      "state": "überliefert bis 2520, für 2557 fortgeschrieben",
       "points": [
         [
           9.1769493,
@@ -186,7 +186,7 @@
       "minZoom": 15,
       "zoom": 17,
       "location": "Vorschlag",
-      "state": "überliefert bis 2520, für 2556 fortgeschrieben",
+      "state": "überliefert bis 2520, für 2557 fortgeschrieben",
       "short": "Durchbruch",
       "points": [
         [
@@ -205,7 +205,7 @@
       "minZoom": 15,
       "zoom": 17,
       "location": "Vorschlag",
-      "state": "überliefert bis 2520, für 2556 fortgeschrieben",
+      "state": "überliefert bis 2520, für 2557 fortgeschrieben",
       "short": "Gehöft",
       "points": [
         [
@@ -224,7 +224,7 @@
       "minZoom": 13,
       "zoom": 17,
       "location": "abgeleitet",
-      "state": "überliefert bis 2520, für 2556 fortgeschrieben",
+      "state": "überliefert bis 2520, für 2557 fortgeschrieben",
       "points": [
         [
           9.1534661,
@@ -250,7 +250,7 @@
       "minZoom": 15,
       "zoom": 17,
       "location": "Vorschlag",
-      "state": "überliefert bis 2520, für 2556 fortgeschrieben",
+      "state": "überliefert bis 2520, für 2557 fortgeschrieben",
       "short": "Hochhäuser",
       "points": [
         [
@@ -273,7 +273,7 @@
       "minZoom": 15,
       "zoom": 17,
       "location": "Vorschlag",
-      "state": "überliefert bis 2520, für 2556 fortgeschrieben",
+      "state": "überliefert bis 2520, für 2557 fortgeschrieben",
       "points": [
         [
           9.1738594,
@@ -285,13 +285,13 @@
       "id": "15",
       "title": "Dorf der Millani",
       "body": "Rund fünfzig Häuser, Ställe und Hütten stehen am steilen Hang. Bei Gefahr suchen die Dorfbewohner Zuflucht hinter dem Eisentor der Kirche.",
-      "note": "Östlich der Festung belegt. Die Bewohnung im Jahr 2556 ist eine Annahme.",
+      "note": "Östlich der Festung belegt. Die Bewohnung im Jahr 2557 ist eine Annahme.",
       "source": "MX 5",
       "region": "millan",
       "minZoom": 13,
       "zoom": 16,
       "location": "abgeleitet",
-      "state": "überliefert bis 2520, für 2556 fortgeschrieben",
+      "state": "überliefert bis 2520, für 2557 fortgeschrieben",
       "short": "Millani",
       "points": [
         [
@@ -310,7 +310,7 @@
       "minZoom": 15,
       "zoom": 17,
       "location": "abgeleitet",
-      "state": "überliefert bis 2520, für 2556 fortgeschrieben",
+      "state": "überliefert bis 2520, für 2557 fortgeschrieben",
       "short": "Gasthof",
       "points": [
         [
@@ -347,7 +347,7 @@
       "minZoom": 15,
       "zoom": 17,
       "location": "Vorschlag",
-      "state": "überliefert bis 2520, für 2556 fortgeschrieben",
+      "state": "überliefert bis 2520, für 2557 fortgeschrieben",
       "short": "Waldpfad",
       "points": [
         [
@@ -366,7 +366,7 @@
       "minZoom": 13,
       "zoom": 16,
       "location": "abgeleitet",
-      "state": "überliefert bis 2520, für 2556 fortgeschrieben",
+      "state": "überliefert bis 2520, für 2557 fortgeschrieben",
       "points": [
         [
           9.134494,
@@ -384,7 +384,7 @@
       "minZoom": 13,
       "zoom": 15,
       "location": "Vorschlag",
-      "state": "überliefert bis 2520, für 2556 fortgeschrieben",
+      "state": "überliefert bis 2520, für 2557 fortgeschrieben",
       "points": [
         [
           8.9954157,
@@ -458,7 +458,7 @@
       "minZoom": 13,
       "zoom": 15,
       "location": "real",
-      "state": "überliefert bis 2520, für 2556 fortgeschrieben",
+      "state": "überliefert bis 2520, für 2557 fortgeschrieben",
       "points": [
         [
           9.266667,
@@ -476,7 +476,7 @@
       "minZoom": 13,
       "zoom": 15,
       "location": "Vorschlag",
-      "state": "überliefert bis 2520, für 2556 fortgeschrieben",
+      "state": "überliefert bis 2520, für 2557 fortgeschrieben",
       "short": "Lichtung",
       "points": [
         [
@@ -495,7 +495,7 @@
       "minZoom": 13,
       "zoom": 15,
       "location": "abgeleitet",
-      "state": "überliefert bis 2520, für 2556 fortgeschrieben",
+      "state": "überliefert bis 2520, für 2557 fortgeschrieben",
       "short": "Lager von 2520",
       "points": [
         [
@@ -514,7 +514,7 @@
       "minZoom": 13,
       "zoom": 15,
       "location": "Vorschlag",
-      "state": "überliefert bis 2520, für 2556 fortgeschrieben",
+      "state": "überliefert bis 2520, für 2557 fortgeschrieben",
       "points": [
         [
           9.100871,
@@ -568,7 +568,7 @@
       "id": "14b",
       "title": "San Lorenzo",
       "body": "Zwischen den überwucherten Ruinen könnte sich ein weiteres der alten Götzenhäuser erhalten haben.",
-      "note": "Realer Standort. Der Zustand im Jahr 2556 ist frei ergänzt.",
+      "note": "Realer Standort. Der Zustand im Jahr 2557 ist frei ergänzt.",
       "source": "MX 5",
       "region": "millan",
       "minZoom": 16,
@@ -597,7 +597,7 @@
       "minZoom": 16,
       "zoom": 17,
       "location": "Vorschlag",
-      "state": "überliefert bis 2520, für 2556 fortgeschrieben",
+      "state": "überliefert bis 2520, für 2557 fortgeschrieben",
       "parent": "15",
       "points": [
         [
@@ -616,7 +616,7 @@
       "minZoom": 16,
       "zoom": 17,
       "location": "Vorschlag",
-      "state": "überliefert bis 2520, für 2556 fortgeschrieben",
+      "state": "überliefert bis 2520, für 2557 fortgeschrieben",
       "parent": "15",
       "points": [
         [
@@ -658,7 +658,7 @@
       "minZoom": 16,
       "zoom": 18,
       "location": "Vorschlag",
-      "state": "überliefert bis 2520, für 2556 fortgeschrieben",
+      "state": "überliefert bis 2520, für 2557 fortgeschrieben",
       "parent": "19",
       "points": [
         [
@@ -677,7 +677,7 @@
       "minZoom": 16,
       "zoom": 18,
       "location": "Vorschlag",
-      "state": "überliefert bis 2520, für 2556 fortgeschrieben",
+      "state": "überliefert bis 2520, für 2557 fortgeschrieben",
       "short": "Brunnen",
       "parent": "19",
       "points": [
@@ -697,7 +697,7 @@
       "minZoom": 16,
       "zoom": 18,
       "location": "Vorschlag",
-      "state": "überliefert bis 2520, für 2556 fortgeschrieben",
+      "state": "überliefert bis 2520, für 2557 fortgeschrieben",
       "short": "Calciatore",
       "parent": "19",
       "points": [
@@ -717,7 +717,7 @@
       "minZoom": 16,
       "zoom": 18,
       "location": "Vorschlag",
-      "state": "überliefert bis 2520, für 2556 fortgeschrieben",
+      "state": "überliefert bis 2520, für 2557 fortgeschrieben",
       "short": "Bewahrer",
       "parent": "19",
       "points": [
@@ -731,13 +731,13 @@
       "id": "19f",
       "title": "Cravellis Kranhaus",
       "body": "Wellblech, Altreifen und Schrott bilden die Werkstatt. Über dem Flachdach ragt die abgespannte Kabine eines Baukrans fast zwanzig Meter auf.",
-      "note": "2520 beschrieben. Das Kranhaus als Wahrzeichen von 2556 ist eine Fortschreibung.",
+      "note": "2520 beschrieben. Das Kranhaus als Wahrzeichen von 2557 ist eine Fortschreibung.",
       "source": "MX 112",
       "region": "sansiiro",
       "minZoom": 16,
       "zoom": 18,
       "location": "Vorschlag",
-      "state": "überliefert bis 2520, für 2556 fortgeschrieben",
+      "state": "überliefert bis 2520, für 2557 fortgeschrieben",
       "short": "Kranhaus",
       "parent": "19",
       "points": [
@@ -757,7 +757,7 @@
       "minZoom": 16,
       "zoom": 18,
       "location": "Vorschlag",
-      "state": "überliefert bis 2520, für 2556 fortgeschrieben",
+      "state": "überliefert bis 2520, für 2557 fortgeschrieben",
       "short": "Erdwall",
       "parent": "19",
       "points": [

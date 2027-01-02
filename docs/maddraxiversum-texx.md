@@ -1,4 +1,4 @@
-# Texx im Jahr 2556
+# Texx im Jahr 2557
 
 [Texx](https://de.maddraxikon.com/index.php?title=Texx&oldid=125028) wird nach dem Grundzugang für 10 Baxx freigeschaltet. Der Preis ist in der Belohnungsverwaltung änderbar. Beim Kauf bleiben die Gomex-See frei und die benachbarten Landgebiete gesperrt. Die Reiseberichte erfordern zusätzlich den jeweiligen Zyklus.
 

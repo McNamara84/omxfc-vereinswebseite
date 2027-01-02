@@ -262,13 +262,13 @@ test('the catalogue groups maps and statistics but a targeted search reveals ind
     $this->actingMemberWithPoints(125);
 
     $component = Livewire::test(BelohnungenIndex::class)
-        ->assertSee('Maddraxiversum')->assertSee('Statistiken')
+        ->assertSee('Karte der Erde')->assertSee('Statistiken')
         ->assertDontSee('Suizza')->assertDontSee('Top Teamplayer');
 
     expect($component->get('catalogue')->pluck('group')->filter()->values()->all())->toBe(['maddraxiversum', 'statistiken']);
 
     $component->set('search', 'suIZZa')
-        ->assertSee('Suizza')->assertSee('Zuerst Maddraxiversum freischalten')
+        ->assertSee('Suizza')->assertSee('Zuerst „Karte der Erde“ freischalten')
         ->assertDontSee('Doyzland')
         ->set('search', 'Statistiken')->assertDontSee('Top Teamplayer')
         ->set('area', 'statistiken')->assertSee('Top Teamplayer')

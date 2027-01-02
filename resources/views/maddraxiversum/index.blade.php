@@ -1,83 +1,83 @@
 <x-member-layout>
     <div @class(['maddraxiversum-map relative', 'mx-atlas' => $showMap, 'mx-frame py-8' => ! $showMap])>
-        <h1 class="sr-only">MAPDRAX</h1>
+        <h1 class="sr-only">Die Erde im Jahr 2557</h1>
         @if ($showMap)
             <div id="map" data-maddraxiversum-map
                  data-shore-notes="{{ json_encode($kratersee, JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE) }}"
-                 data-places-url="{{ route('maddraxiversum.places').$reviewQuery }}"
+                 data-places-url="{{ route('karten.erde.places').$reviewQuery }}"
                  @if ($placePreviews)
                      data-place-previews="{{ json_encode($placePreviews, JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE) }}"
                  @endif
                  data-max-zoom="{{ $maxZoom }}"
                  @if ($millan)
-                     data-millan-url="{{ url('maddraxiversum/karte/ittalya/millan/__asset__').$reviewQuery }}"
+                     data-millan-url="{{ url('karten/erde/karte/ittalya/millan/__asset__').$reviewQuery }}"
                      @if ($canRevealWorld)
-                         data-world-millan-url="{{ url('maddraxiversum/karte/welt/millan/__asset__').$reviewQuery }}"
+                         data-world-millan-url="{{ url('karten/erde/karte/welt/millan/__asset__').$reviewQuery }}"
                      @endif
                  @endif
                  @if ($zueri && $personalZueri)
-                     data-zueri-url="{{ url('maddraxiversum/karte/ittalya/zueri/__asset__').$reviewQuery }}"
+                     data-zueri-url="{{ url('karten/erde/karte/ittalya/zueri/__asset__').$reviewQuery }}"
                  @endif
                  @if ($zueri && $canRevealWorld)
-                     data-world-zueri-url="{{ url('maddraxiversum/karte/welt/zueri/__asset__').$reviewQuery }}"
+                     data-world-zueri-url="{{ url('karten/erde/karte/welt/zueri/__asset__').$reviewQuery }}"
                  @endif
                  @if ($coellen && $personalCoellen)
-                     data-coellen-url="{{ url('maddraxiversum/karte/ittalya/coellen/__asset__').$reviewQuery }}"
+                     data-coellen-url="{{ url('karten/erde/karte/ittalya/coellen/__asset__').$reviewQuery }}"
                  @endif
                  @if ($coellen && $canRevealWorld)
-                     data-world-coellen-url="{{ url('maddraxiversum/karte/welt/coellen/__asset__').$reviewQuery }}"
+                     data-world-coellen-url="{{ url('karten/erde/karte/welt/coellen/__asset__').$reviewQuery }}"
                  @endif
                  @if ($bryssels && $personalBryssels)
-                     data-bryssels-url="{{ url('maddraxiversum/karte/ittalya/bryssels/__asset__').$reviewQuery }}"
+                     data-bryssels-url="{{ url('karten/erde/karte/ittalya/bryssels/__asset__').$reviewQuery }}"
                  @endif
                  @if ($bryssels && $canRevealWorld)
-                     data-world-bryssels-url="{{ url('maddraxiversum/karte/welt/bryssels/__asset__').$reviewQuery }}"
+                     data-world-bryssels-url="{{ url('karten/erde/karte/welt/bryssels/__asset__').$reviewQuery }}"
                  @endif
                  @if ($landan && $personalLandan)
-                     data-landan-url="{{ url('maddraxiversum/karte/ittalya/landan/__asset__').$reviewQuery }}"
+                     data-landan-url="{{ url('karten/erde/karte/ittalya/landan/__asset__').$reviewQuery }}"
                  @endif
                  @if ($landan && $canRevealWorld)
-                     data-world-landan-url="{{ url('maddraxiversum/karte/welt/landan/__asset__').$reviewQuery }}"
+                     data-world-landan-url="{{ url('karten/erde/karte/welt/landan/__asset__').$reviewQuery }}"
                  @endif
                  @if ($inseln && $personalInseln)
-                     data-inseln-url="{{ url('maddraxiversum/karte/ittalya/inseln/__asset__').$reviewQuery }}"
+                     data-inseln-url="{{ url('karten/erde/karte/ittalya/inseln/__asset__').$reviewQuery }}"
                  @endif
                  @if ($inseln && $canRevealWorld)
-                     data-world-inseln-url="{{ url('maddraxiversum/karte/welt/inseln/__asset__').$reviewQuery }}"
+                     data-world-inseln-url="{{ url('karten/erde/karte/welt/inseln/__asset__').$reviewQuery }}"
                  @endif
                  @if ($parii && $personalParii)
-                     data-parii-url="{{ url('maddraxiversum/karte/ittalya/parii/__asset__').$reviewQuery }}"
+                     data-parii-url="{{ url('karten/erde/karte/ittalya/parii/__asset__').$reviewQuery }}"
                  @endif
                  @if ($parii && $canRevealWorld)
-                     data-world-parii-url="{{ url('maddraxiversum/karte/welt/parii/__asset__').$reviewQuery }}"
+                     data-world-parii-url="{{ url('karten/erde/karte/welt/parii/__asset__').$reviewQuery }}"
                  @endif
                  data-world-zoom="{{ $worldZoom }}"
                  data-sea-zoom="{{ $seaZoom }}"
                  @if ($offers || $cycleOffers || $searchOffer)
                      data-cycle-offers="{{ json_encode($cycleOffers, JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE) }}"
-                     data-cycle-purchase="{{ route('maddraxiversum.purchase-cycle', '__cycle__') }}"
+                     data-cycle-purchase="{{ route('karten.erde.purchase-cycle', '__cycle__') }}"
                      data-country-offers="{{ json_encode($offers, JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE) }}"
-                     data-country-purchase="{{ route('maddraxiversum.purchase', '__country__') }}"
+                     data-country-purchase="{{ route('karten.erde.purchase', '__country__') }}"
                      data-country-wallet="{{ json_encode(['availableBaxx' => $wallet['availableBaxx'], 'warning' => $wallet['warning']], JSON_THROW_ON_ERROR) }}"
                      @if ($searchOffer)
                          data-search-offer="{{ json_encode($searchOffer, JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE) }}"
-                         data-search-purchase="{{ route('maddraxiversum.purchase-search') }}"
+                         data-search-purchase="{{ route('karten.erde.purchase-search') }}"
                      @endif
                  @endif
                  @if ($review !== null)
                      data-feedback-position="{{ json_encode($review, JSON_THROW_ON_ERROR) }}"
                  @endif
                  data-region-plans="{{ json_encode($regionPlans, JSON_THROW_ON_ERROR) }}"
-                 data-region-plan-url="{{ route('maddraxiversum.region-plan', '__atlas__').$reviewQuery }}"
-                 data-tile-url="{{ url('maddraxiversum/karte/ittalya/{z}/{x}/{y}').$reviewQuery }}"
-                 data-labels-url="{{ route('maddraxiversum.labels', 'ittalya').$reviewQuery }}"
-                 data-journeys-url="{{ route('maddraxiversum.journeys', 'ittalya').$reviewQuery }}"
+                 data-region-plan-url="{{ route('karten.erde.region-plan', '__atlas__').$reviewQuery }}"
+                 data-tile-url="{{ url('karten/erde/karte/ittalya/{z}/{x}/{y}').$reviewQuery }}"
+                 data-labels-url="{{ route('karten.erde.labels', 'ittalya').$reviewQuery }}"
+                 data-journeys-url="{{ route('karten.erde.journeys', 'ittalya').$reviewQuery }}"
                  @if ($canRevealWorld)
-                     data-world-tile-url="{{ url('maddraxiversum/karte/welt/{z}/{x}/{y}').$reviewQuery }}"
-                     data-world-labels-url="{{ route('maddraxiversum.labels', 'welt').$reviewQuery }}"
-                     data-world-journeys-url="{{ route('maddraxiversum.journeys', 'welt').$reviewQuery }}"
+                     data-world-tile-url="{{ url('karten/erde/karte/welt/{z}/{x}/{y}').$reviewQuery }}"
+                     data-world-labels-url="{{ route('karten.erde.labels', 'welt').$reviewQuery }}"
+                     data-world-journeys-url="{{ route('karten.erde.journeys', 'welt').$reviewQuery }}"
                  @endif
-                 class="isolate size-full" role="region" aria-label="Interaktive Weltkarte MAPDRAX"></div>
+                 class="isolate size-full" role="region" aria-label="Interaktive Karte der Erde im Jahr 2557"></div>
             @include('maddraxiversum.journeys')
             @includeWhen($canSearch, 'maddraxiversum.search')
             @if ($millan || $zueri || $coellen || $bryssels || $landan || $parii || $inseln)
@@ -93,7 +93,7 @@
                 </div>
                 <figure>
                     <div class="relative mx-auto w-full max-w-[94vh]">
-                        <img data-src="{{ route('maddraxiversum.polar').$reviewQuery }}" width="1152" height="812"
+                        <img data-src="{{ route('karten.erde.polar').$reviewQuery }}" width="1152" height="812"
                              alt="Polansicht des Nordpolarmeers. Die Beringstraße liegt oben, Groland unten links und Spizborgh unten rechts. Land ist schwarz abgedeckt.">
                         <svg class="absolute inset-0 w-full" viewBox="0 0 1152 812" aria-hidden="true">
                             <circle cx="576" cy="406" r="52" stroke="#ffd28c" stroke-dasharray="8 5" stroke-width="3" fill="none"/>

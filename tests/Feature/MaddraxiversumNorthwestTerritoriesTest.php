@@ -20,21 +20,21 @@ beforeEach(function (): void {
 test('the Northwest Territories purchase costs 20 Baxx and grants one set of places independently of the Expedition', function (): void {
     $member = $this->actingMember('Ehrenmitglied', 20);
     $this->actingAs($member);
-    $map = $this->get('/maddraxiversum')->assertOk();
+    $map = $this->get('/karten/erde')->assertOk();
     $this->assertRegionPlanLocked($map, 'nordwest-territorien');
     /** @var list<array{country: string, title: string, cost: int}> $offers */
     $offers = $map->viewData('offers');
     expect(collect($offers)->sole('country', 'nordwest-territorien'))->toMatchArray(['title' => 'Nordwest-Territorien', 'cost' => 20]);
 
-    $plan = route('maddraxiversum.nordwest-territorien', ['ittalya', 'fort-mcpherson']);
+    $plan = route('karten.erde.nordwest-territorien', ['ittalya', 'fort-mcpherson']);
     $this->get($plan)->assertForbidden();
-    $this->get(route('maddraxiversum.nordwest-territorien', ['ittalya', 'nwtpc']))->assertForbidden();
-    $purchase = route('maddraxiversum.purchase', 'nordwest-territorien');
+    $this->get(route('karten.erde.nordwest-territorien', ['ittalya', 'nwtpc']))->assertForbidden();
+    $purchase = route('karten.erde.purchase', 'nordwest-territorien');
     $this->postJson($purchase, ['cost' => 10])->assertUnprocessable();
     $this->postJson($purchase, ['cost' => 20])->assertCreated()->assertExactJson(['cost' => 20]);
     $this->postJson($purchase, ['cost' => 20])->assertUnprocessable();
     expect(app(RewardService::class)->getAvailableBaxx($member))->toBe(0);
-    $map = $this->get('/maddraxiversum')->assertOk();
+    $map = $this->get('/karten/erde')->assertOk();
     expect($map->viewData('regionPlans'))->toBe(['nordwest-territorien']);
     /** @var list<array{name: string, minZoom: int, planAtlas?: string, layouts: array<int, array{fogAnchors: list<array{int, int}>}>}> $allPlaces */
     $allPlaces = $this->mapPlaces();
@@ -49,14 +49,14 @@ test('the Northwest Territories purchase costs 20 Baxx and grants one set of pla
             $this->assertNotEmpty($layout['fogAnchors'], $place['name'].' Z'.$zoom);
         }
     }
-    $this->getJson(route('maddraxiversum.journeys', 'ittalya'))->assertOk()
+    $this->getJson(route('karten.erde.journeys', 'ittalya'))->assertOk()
         ->assertDontSee('Fort McPherson')->assertDontSee('Bärensee');
     $this->get($plan)->assertOk()->assertHeader('Content-Type', 'image/webp');
-    $this->get(route('maddraxiversum.nordwest-territorien', ['welt', 'fort-mcpherson']))->assertForbidden();
-    $this->get(route('maddraxiversum.yukon', ['ittalya', 'kuppel']))->assertForbidden();
+    $this->get(route('karten.erde.nordwest-territorien', ['welt', 'fort-mcpherson']))->assertForbidden();
+    $this->get(route('karten.erde.yukon', ['ittalya', 'kuppel']))->assertForbidden();
 
     /** @var array<int, list<array{name: string, focus?: array<string, int|float>}>> $labels */
-    $labels = $this->getJson(route('maddraxiversum.labels', 'ittalya'))->assertOk()->json('levels');
+    $labels = $this->getJson(route('karten.erde.labels', 'ittalya'))->assertOk()->json('levels');
     foreach ([5, 6, 7, 8] as $zoom) {
         expect(collect($labels[$zoom])->sole('name', 'Nordwest-Territorium')['focus'] ?? null)
             ->toBe(['lat' => 67.433333, 'lon' => -134.883333, 'zoom' => $zoom <= 6 ? 8 : 12]);
@@ -65,7 +65,7 @@ test('the Northwest Territories purchase costs 20 Baxx and grants one set of pla
 
 test('the Northwest Territories keep their historical sections navigable with or without the Expedition', function (): void {
     $this->actingAs($this->unlockedMapMember(['yukon'], [3]));
-    $url = route('maddraxiversum.nordwest-territorien', ['ittalya', 'absturz']);
+    $url = route('karten.erde.nordwest-territorien', ['ittalya', 'absturz']);
     $this->get($url)->assertForbidden();
     foreach ([[], [3]] as $cycles) {
         $this->actingAs($this->unlockedMapMember(['nordwest-territorien'], $cycles));
@@ -82,10 +82,10 @@ test('the Northwest Territories keep their historical sections navigable with or
             ->and(isset($sections['absturz']))->toBe((bool) $cycles)
             ->and($sections['labor']['year'])->toBe('2011')
             ->and($sections['nwtpc']['year'])->toBe('2518')
-            ->and($sections['fort-mcpherson']['year'])->toBe('2556');
+            ->and($sections['fort-mcpherson']['year'])->toBe('2557');
         foreach (['nwtpc' => 10, 'dorfplan' => 5, 'zeltlager' => 7] as $id => $count) {
             expect(array_column($sections[$id]['points'], 'pinNumber'))->toBe(range(1, $count));
-            $this->get(route('maddraxiversum.nordwest-territorien', ['ittalya', $id]))->assertOk()->assertHeader('Content-Type', 'image/webp');
+            $this->get(route('karten.erde.nordwest-territorien', ['ittalya', $id]))->assertOk()->assertHeader('Content-Type', 'image/webp');
         }
         foreach ($sections as $section) {
             $image = $section['diagramImage'] ?? $section['mapImage'] ?? null;
@@ -110,7 +110,7 @@ test('the Northwest Territories keep their historical sections navigable with or
         }
         if (! $cycles) {
             $this->get($url)->assertNotFound();
-            $this->get(route('maddraxiversum.nordwest-territorien', ['ittalya', 'fussweg']))->assertNotFound();
+            $this->get(route('karten.erde.nordwest-territorien', ['ittalya', 'fussweg']))->assertNotFound();
         }
     }
     $result = $this->get($url)->assertOk();
@@ -136,14 +136,14 @@ test('the Northwest Territories include Banks Island but preserve the open ocean
 test('the Yukon comparison requires both the world layer and the Expedition', function (): void {
     $this->actingAs($this->unlockedMapMember(['nordwest-territorien'], [3]));
     foreach (['archipel', 'pass', 'fluege', 'yukon'] as $name) {
-        $this->get(route('maddraxiversum.nordwest-territorien', ['ittalya', $name]))->assertNotFound();
-        $this->get(route('maddraxiversum.nordwest-territorien', ['welt', $name]))->assertForbidden();
+        $this->get(route('karten.erde.nordwest-territorien', ['ittalya', $name]))->assertNotFound();
+        $this->get(route('karten.erde.nordwest-territorien', ['welt', $name]))->assertForbidden();
     }
     $admin = $this->actingMember('Admin');
     $this->purchaseMaddraxiversumReward($admin);
     $this->actingAs($admin);
-    $this->get(route('maddraxiversum.nordwest-territorien', ['welt', 'archipel']))->assertOk()->assertHeader('Content-Type', 'image/webp');
-    $url = route('maddraxiversum.nordwest-territorien', ['welt', 'fluege']);
+    $this->get(route('karten.erde.nordwest-territorien', ['welt', 'archipel']))->assertOk()->assertHeader('Content-Type', 'image/webp');
+    $url = route('karten.erde.nordwest-territorien', ['welt', 'fluege']);
     $this->get($url)->assertNotFound();
     $this->grantJourneyCycles($admin);
     $this->get($url)->assertOk();
@@ -187,7 +187,7 @@ test('the separate MX 66 journeys join at the rescue, then travel via the Inuit 
     }
 
     $this->actingAs($this->unlockedMapMember(['nordwest-territorien'], [3]));
-    $json = $this->getJson(route('maddraxiversum.journeys', 'ittalya'))->assertOk()
+    $json = $this->getJson(route('karten.erde.journeys', 'ittalya'))->assertOk()
         ->assertDontSee('Citysphere 01')->assertDontSee('Autofriedhof');
     expect(array_column($json->json('books'), 'number'))->toContain(66, 67)->not->toContain(65, 68);
     $local = collect($json->json('legs'));

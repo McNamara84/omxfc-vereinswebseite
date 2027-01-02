@@ -1,4 +1,4 @@
-# Oklahoma im Jahr 2556
+# Oklahoma im Jahr 2557
 
 Nach dem Grundzugang lässt sich [Oklahoma](https://de.maddraxikon.com/index.php?title=Oklahoma&oldid=126100) für **30 Baxx** auf der Karte oder unter `/belohnungen` freischalten. Die Freigabe umfasst sieben Ortszeichen und 39 Ansichten im [Atlas](../resources/maps/maddraxiversum/oklahoma.json). Wer auch den Zyklus Meeraka besitzt, sieht sieben weitere Ansichten zum Ritt in MX 42. Die Nachbarstaaten bleiben einzeln freischaltbar.
 

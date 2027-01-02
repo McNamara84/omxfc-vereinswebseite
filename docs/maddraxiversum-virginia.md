@@ -1,4 +1,4 @@
-# Virginia im Jahr 2556
+# Virginia im Jahr 2557
 
 Der [freigegebene Entwurf](https://www.figma.com/design/6Tau95fWdKDKxEzYjIWRUk/Maddraxiversum?node-id=877-9824) ergänzt die [Länderkarte](maddraxiversum-laender.md) um [Virginia](https://de.maddraxikon.com/index.php?title=Virginia&oldid=124955). Der Bundesstaat kostet **30 Baxx** und lässt sich auf der Karte oder unter `/belohnungen` kaufen. Die Chesapeake Bay und die Gezeitengewässer bleiben Teil der freien Alanta-See. Die bereits [Waashton](maddraxiversum-waashton.md) zugeordneten Flächen mit Downtoon, Pentagon-Bunker, Friedhof und Takeo Industries behalten ihre eigene Freischaltung. Der Grenzplan am Potomac berücksichtigt beide Käufe.
 

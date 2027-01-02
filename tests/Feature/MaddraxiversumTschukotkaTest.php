@@ -20,7 +20,7 @@ beforeEach(function (): void {
 test('Tschukotka costs 20 Baxx and grants one set of places independently of the Expedition', function (): void {
     $member = $this->actingMember('Ehrenmitglied', 20);
     $this->actingAs($member);
-    $map = $this->get('/maddraxiversum')->assertOk();
+    $map = $this->get('/karten/erde')->assertOk();
     $this->assertRegionPlanLocked($map, 'tschukotka');
     /** @var list<array{country: string, title: string, cost: int, point: array{float, float}, fallbackPoint?: array{float, float}}> $offers */
     $offers = $map->viewData('offers');
@@ -30,16 +30,16 @@ test('Tschukotka costs 20 Baxx and grants one set of places independently of the
         'point' => [66.66667, 171.0], 'fallbackPoint' => [66.7, -175.2],
     ]);
 
-    $plan = route('maddraxiversum.tschukotka', ['ittalya', 'tscherskij']);
+    $plan = route('karten.erde.tschukotka', ['ittalya', 'tscherskij']);
     $this->get($plan)->assertForbidden();
-    $this->get(route('maddraxiversum.tschukotka', ['ittalya', 'arena']))->assertForbidden();
-    $purchase = route('maddraxiversum.purchase', 'tschukotka');
+    $this->get(route('karten.erde.tschukotka', ['ittalya', 'arena']))->assertForbidden();
+    $purchase = route('karten.erde.purchase', 'tschukotka');
     $this->postJson($purchase, ['cost' => 10])->assertUnprocessable()
         ->assertJsonFragment(['fallbackPoint' => [66.7, -175.2]]);
     $this->postJson($purchase, ['cost' => 20])->assertCreated()->assertExactJson(['cost' => 20]);
     $this->postJson($purchase, ['cost' => 20])->assertUnprocessable();
     expect(app(RewardService::class)->getAvailableBaxx($member))->toBe(0);
-    $map = $this->get('/maddraxiversum')->assertOk();
+    $map = $this->get('/karten/erde')->assertOk();
     expect($map->viewData('regionPlans'))->toBe(['tschukotka']);
     /** @var list<array{name: string, minZoom: int, planAtlas?: string, layouts: array<int, array{fogAnchors: list<array{int, int}>}>}> $allPlaces */
     $allPlaces = $this->mapPlaces();
@@ -53,14 +53,14 @@ test('Tschukotka costs 20 Baxx and grants one set of places independently of the
             $this->assertNotEmpty($layout['fogAnchors'], $place['name'].' Z'.$zoom);
         }
     }
-    $this->getJson(route('maddraxiversum.journeys', 'ittalya'))->assertOk()
+    $this->getJson(route('karten.erde.journeys', 'ittalya'))->assertOk()
         ->assertDontSee('Tschukotka')->assertDontSee('PUUTIN');
     $this->get($plan)->assertOk()->assertHeader('Content-Type', 'image/webp');
-    $this->get(route('maddraxiversum.tschukotka', ['welt', 'tscherskij']))->assertForbidden();
-    $this->get(route('maddraxiversum.yukon', ['ittalya', 'kuppel']))->assertForbidden();
+    $this->get(route('karten.erde.tschukotka', ['welt', 'tscherskij']))->assertForbidden();
+    $this->get(route('karten.erde.yukon', ['ittalya', 'kuppel']))->assertForbidden();
 
     /** @var array<int, list<array{name: string, focus?: array<string, int|float>}>> $labels */
-    $labels = $this->getJson(route('maddraxiversum.labels', 'ittalya'))->assertOk()->json('levels');
+    $labels = $this->getJson(route('karten.erde.labels', 'ittalya'))->assertOk()->json('levels');
     foreach ([5, 6, 7, 8] as $zoom) {
         expect(collect($labels[$zoom])->sole('name', 'Tschukotka')['focus'] ?? null)
             ->toBe(['lat' => 66.02735, 'lon' => -173.9582, 'zoom' => $zoom <= 6 ? 8 : 12]);
@@ -69,7 +69,7 @@ test('Tschukotka costs 20 Baxx and grants one set of places independently of the
 
 test('Tschukotka keeps its historical sections navigable with or without the Expedition', function (): void {
     $this->actingAs($this->unlockedMapMember(['alaska'], [3]));
-    $url = route('maddraxiversum.tschukotka', ['ittalya', 'yakks']);
+    $url = route('karten.erde.tschukotka', ['ittalya', 'yakks']);
     $this->get($url)->assertForbidden();
     foreach ([[], [3]] as $cycles) {
         $this->actingAs($this->unlockedMapMember(['tschukotka'], $cycles));
@@ -86,10 +86,10 @@ test('Tschukotka keeps its historical sections navigable with or without the Exp
             ->and(isset($sections['yakks']))->toBe((bool) $cycles)
             ->and($sections['hafen']['year'])->toBe('2521')
             ->and($sections['arena']['year'])->toBe('2518')
-            ->and($sections['tscherskij']['year'])->toBe('2556');
+            ->and($sections['tscherskij']['year'])->toBe('2557');
         foreach (['arena' => 9, 'hafen' => 9] as $id => $count) {
             expect(array_column($sections[$id]['points'], 'pinNumber'))->toBe(range(1, $count));
-            $this->get(route('maddraxiversum.tschukotka', ['ittalya', $id]))->assertOk()->assertHeader('Content-Type', 'image/webp');
+            $this->get(route('karten.erde.tschukotka', ['ittalya', $id]))->assertOk()->assertHeader('Content-Type', 'image/webp');
         }
         foreach ($sections as $section) {
             $image = $section['diagramImage'] ?? $section['mapImage'] ?? null;
@@ -114,7 +114,7 @@ test('Tschukotka keeps its historical sections navigable with or without the Exp
         }
         if (! $cycles) {
             $this->get($url)->assertNotFound();
-            $this->get(route('maddraxiversum.tschukotka', ['ittalya', 'beiboot']))->assertNotFound();
+            $this->get(route('karten.erde.tschukotka', ['ittalya', 'beiboot']))->assertNotFound();
         }
     }
     $result = $this->get($url)->assertOk();
@@ -153,16 +153,16 @@ test('the projected Pazifa boundary keeps the mainland southwest of Tschukotka c
 test('the comparison with neighbouring regions requires the admin world layer even for schematic plans', function (): void {
     $this->actingAs($this->unlockedMapMember(['tschukotka'], [3]));
     foreach (['festung', 'furt', 'zuechterhof', 'ritt'] as $name) {
-        $this->get(route('maddraxiversum.tschukotka', ['ittalya', $name]))->assertNotFound();
-        $this->get(route('maddraxiversum.tschukotka', ['welt', $name]))->assertForbidden();
+        $this->get(route('karten.erde.tschukotka', ['ittalya', $name]))->assertNotFound();
+        $this->get(route('karten.erde.tschukotka', ['welt', $name]))->assertForbidden();
     }
     $admin = $this->actingMember('Admin');
     $this->purchaseMaddraxiversumReward($admin);
     $this->actingAs($admin);
-    $this->get(route('maddraxiversum.tschukotka', ['welt', 'festung']))->assertOk()->assertHeader('Content-Type', 'image/webp');
-    $this->get(route('maddraxiversum.tschukotka', ['welt', 'ritt']))->assertNotFound();
+    $this->get(route('karten.erde.tschukotka', ['welt', 'festung']))->assertOk()->assertHeader('Content-Type', 'image/webp');
+    $this->get(route('karten.erde.tschukotka', ['welt', 'ritt']))->assertNotFound();
     $this->grantJourneyCycles($admin);
-    $this->get(route('maddraxiversum.tschukotka', ['welt', 'ritt']))->assertOk();
+    $this->get(route('karten.erde.tschukotka', ['welt', 'ritt']))->assertOk();
 });
 
 test('the march, search, bulldozer and Yakk ride connect the dinghy to MX 75 and stop at the western fog boundary', function (): void {
@@ -198,7 +198,7 @@ test('the march, search, bulldozer and Yakk ride connect the dinghy to MX 75 and
         ->and($visible[0][0])->toBe($end)
         ->and(array_last($visible[0])[1] ?? null)->toBeBetween(158.89, 158.90);
 
-    $url = route('maddraxiversum.journeys', 'ittalya');
+    $url = route('karten.erde.journeys', 'ittalya');
     $this->actingAs($this->unlockedMapMember(['tschukotka'], [3]));
     $response = $this->getJson($url)->assertOk()->assertDontSee('Sireenen-Felsen')->assertDontSee('Berbow');
     /** @var list<array{book?: int, mode: string}> $reports */

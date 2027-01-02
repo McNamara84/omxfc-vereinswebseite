@@ -2,13 +2,13 @@
 
 Der Grundzugang ermöglicht den Kauf der Nordwest-Territorien für anfangs **20 Baxx** auf der Karte und unter Belohnungen. Die Verwaltung kann den Preis ändern und die Freigabe zurückstellen. Der Kauf umfasst die acht Ortsblätter und alle drei historischen Pläne. Yukon und der dritte Zyklus „Expedition“ bleiben eigene Käufe.
 
-## Gebiet und Landschaft von 2556
+## Gebiet und Landschaft von 2557
 
 Die [Gebietsmaske](../resources/maps/maddraxiversum/fog/nordwest-territorien.json) schließt das Festland, Banks Island und den zugehörigen Teil von Victoria Island ein. Das Polarmeer bleibt frei. Die Beschriftung „Nordwest-Territorium“ folgt dem [Maddraxikon](https://de.maddraxikon.com/index.php?title=Nordwest-Territorium&oldid=125230). Sie erscheint auf Z5 bis Z8 und führt nach Fort McPherson.
 
 Die [Detailkarte](../resources/maps/maddraxiversum/nordwest-territorien/coverage.json) nutzt auf Z7 bis Z12 private WebP-Blöcke von 1024 × 1024 Pixeln mit jeweils bis zu 16 XYZ-Kacheln. Z0 bis Z6 leiten sich aus Z7 ab. Das Relief beruht auf Mapzen Terrain, die Gewässer auf OpenFreeMap und die Gebietsgrenze auf Natural Earth. Die Küste folgt dem globalen Meeresspiegel von +8 Metern. Im Westen geht die Eiswüste vor den Richardson Mountains in baumlose Tundra mit Moosen und niedrigen Sträuchern über.
 
-Für den [Großen Bärensee](https://de.maddraxikon.com/index.php?title=Gro%C3%9Fer_B%C3%A4rensee&oldid=125233) übernimmt die Karte den Zustand von 2518 aus MX 66 auch für 2556. Eine neuere lokale Eisgrenze ist nicht belegt. Über der Seemitte liegt geschlossenes Eis. Heiße Quellen halten am Ufer einen Streifen von mindestens fünf Kilometern offen. Schollen, Sandbänke, die Sandzunge und das Lager am mittleren Ufer sind angenähert.
+Für den [Großen Bärensee](https://de.maddraxikon.com/index.php?title=Gro%C3%9Fer_B%C3%A4rensee&oldid=125233) übernimmt die Karte den Zustand von 2518 aus MX 66 auch für 2557. Eine neuere lokale Eisgrenze ist nicht belegt. Über der Seemitte liegt geschlossenes Eis. Heiße Quellen halten am Ufer einen Streifen von mindestens fünf Kilometern offen. Schollen, Sandbänke, die Sandzunge und das Lager am mittleren Ufer sind angenähert.
 
 ## Orte und Pläne
 

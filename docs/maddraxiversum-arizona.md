@@ -1,4 +1,4 @@
-# Arizona im Jahr 2556
+# Arizona im Jahr 2557
 
 Nach dem Grundzugang lässt sich [Arizona](https://de.maddraxikon.com/index.php?title=Arizona&oldid=126105) auf der Karte und unter `/belohnungen` für **20 Baxx** freischalten. Die 13 Ortszeichen öffnen den [Atlas](../resources/maps/maddraxiversum/arizona.json) mit 56 Ansichten. Wer auch den Reisezyklus Meeraka besitzt, kann zwei weitere Ausschnitte zum Absturz in MX 46 öffnen. Für beide Freischaltungen gelten die üblichen Regeln der [Länderverwaltung](maddraxiversum-laender.md).
 
@@ -14,7 +14,7 @@ Der [Entwurf in Figma](https://www.figma.com/design/6Tau95fWdKDKxEzYjIWRUk/Maddr
 | Z11 | Kleine Oase |
 | Z12 | Felder am Rand und Bahnhof Mandaluz |
 
-Die Weltkarte zeigt die Landschaft von 2556. An der Serpentine erinnert ein Zeichen für einen früheren Ort an den Busunfall. Für das Dorf am Gila gilt der letzte überlieferte Stand von 2548. Phoenix, Palo Verde, Peach Springs, das Gebiet der Hualapai und die alternativen Zeitlinien bei den Hopi und im Grand Canyon sind im Zeitfenster des Atlas zugänglich. Die Radiomeldung zum Kraftwerk gehört zu Matts Traum in [MX 262](https://de.maddraxikon.com/index.php?title=Route_66&oldid=122459). Der Barringer-Krater bleibt als Geländeform sichtbar.
+Die Weltkarte zeigt die Landschaft von 2557. An der Serpentine erinnert ein Zeichen für einen früheren Ort an den Busunfall. Für das Dorf am Gila gilt der letzte überlieferte Stand von 2548. Phoenix, Palo Verde, Peach Springs, das Gebiet der Hualapai und die alternativen Zeitlinien bei den Hopi und im Grand Canyon sind im Zeitfenster des Atlas zugänglich. Die Radiomeldung zum Kraftwerk gehört zu Matts Traum in [MX 262](https://de.maddraxikon.com/index.php?title=Route_66&oldid=122459). Der Barringer-Krater bleibt als Geländeform sichtbar.
 
 ## Wie die Schauplätze verortet sind
 
@@ -40,7 +40,7 @@ Am [Gila River](https://de.maddraxikon.com/index.php?title=Gila_River&oldid=1261
 
 Der [Dam](https://de.maddraxikon.com/index.php?title=Dam&oldid=126107) steht bei 36,015996° N und 114,737797° W, rund zwölf Meter außerhalb des digitalen Grenzverlaufs. Die [Nebelmaske](../resources/maps/maddraxiversum/fog/arizona.json) umfasst das Bauwerk in einem kleinen Ausschnitt. Es gibt genau ein Ortsblatt. Der Innenplan zeigt die Halle des Heilens, den Sims, Maschinen und den Wasserstollen im Oktober 2517. Ihre Anordnung zueinander ist schematisch.
 
-Der [Reiseplan](plans/reiserouten/2-Meeraka.md) setzt den Absturz bei 36,05° N und 114,75° W an. Diese Schätzung liegt im früheren Becken des Lake Mead, 3,9 km nordwestlich des Dam auf der Seite von Nevada. Der Punkt bleibt der gemeinsame Anschluss beider Routen. Die Tümpel im früheren See sind für 2556 aus dem Befund in [MX 46](https://de.maddraxikon.com/index.php?title=Viva_Las_Vegas%21&oldid=122833) und dem niedrigen Wasserstand in MX 692 abgeleitet.
+Der [Reiseplan](plans/reiserouten/2-Meeraka.md) setzt den Absturz bei 36,05° N und 114,75° W an. Diese Schätzung liegt im früheren Becken des Lake Mead, 3,9 km nordwestlich des Dam auf der Seite von Nevada. Der Punkt bleibt der gemeinsame Anschluss beider Routen. Die Tümpel im früheren See sind für 2557 aus dem Befund in [MX 46](https://de.maddraxikon.com/index.php?title=Viva_Las_Vegas%21&oldid=122833) und dem niedrigen Wasserstand in MX 692 abgeleitet.
 
 Aruulas erster Abschnitt endet am genauen Ortszeichen des Dam. Die Bewohner fanden sie in einem Tümpel und pflegten sie gesund. Wie sie dorthin kam, bleibt offen. Anschließend brachte Ezekiel sie im Pipe-Kart nach [Freemont](maddraxiversum-nevada.md#mx-46-und-47). Matt gelangte über das MA’DALAY’AY ins Viertel. Der Kartennebel verbirgt die Absturzstelle und Las Vegas auch nach dem Kauf von Arizona. Die Lage des gemeinsamen Absturzes erscheint im Vergleich für Admins bei ausgeschaltetem Nebel und freigeschaltetem Zyklus.
 

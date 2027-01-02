@@ -20,11 +20,11 @@ beforeEach(function (): void {
 test('Arkansas costs 10 Baxx once and grants its two sites without Tennessee or the second cycle', function (): void {
     $member = $this->actingMember('Ehrenmitglied', 10);
     $this->actingAs($member);
-    $url = route('maddraxiversum.arkansas', ['ittalya', 'viadukt']);
-    $world = route('maddraxiversum.arkansas', ['welt', 'viadukt']);
-    $purchase = route('maddraxiversum.purchase', 'arkansas');
-    $start = $this->get('/maddraxiversum')->assertOk()->assertDontSee('Steinviadukt')->assertDontSee('Serrak');
-    $this->get('/maddraxiversum/orte')->assertOk()->assertDontSee(['Steinviadukt', 'Serrak']);
+    $url = route('karten.erde.arkansas', ['ittalya', 'viadukt']);
+    $world = route('karten.erde.arkansas', ['welt', 'viadukt']);
+    $purchase = route('karten.erde.purchase', 'arkansas');
+    $start = $this->get('/karten/erde')->assertOk()->assertDontSee('Steinviadukt')->assertDontSee('Serrak');
+    $this->get('/karten/erde/orte')->assertOk()->assertDontSee(['Steinviadukt', 'Serrak']);
     $this->assertRegionPlanLocked($start, 'arkansas');
     expect(collect($start->viewData('offers'))->firstWhere('country', 'arkansas'))
         ->toMatchArray(['title' => 'Arkansas', 'cost' => 10]);
@@ -34,9 +34,9 @@ test('Arkansas costs 10 Baxx once and grants its two sites without Tennessee or 
     $this->postJson($purchase, ['cost' => 10])->assertCreated()->assertExactJson(['cost' => 10]);
     $this->postJson($purchase, ['cost' => 10])->assertUnprocessable();
     expect(app(RewardService::class)->getAvailableBaxx($member))->toBe(0);
-    $page = $this->get('/maddraxiversum')->assertOk();
+    $page = $this->get('/karten/erde')->assertOk();
     expect($page->viewData('regionPlans'))->toBe(['arkansas']);
-    $this->get('/maddraxiversum/plan/arkansas')->assertOk()->assertSee('Steinviadukt');
+    $this->get('/karten/erde/plan/arkansas')->assertOk()->assertSee('Steinviadukt');
     $places = collect($this->mapPlaces())->where('planAtlas', 'arkansas');
     expect($places->pluck('minZoom', 'name')->all())->toBe(['Steinviadukt' => 8, 'Westufer' => 12])
         ->and($places->pluck('type', 'name')->all())->toBe(['Steinviadukt' => 'site', 'Westufer' => 'history']);
@@ -49,9 +49,9 @@ test('Arkansas costs 10 Baxx once and grants its two sites without Tennessee or 
     }
     $this->get($url)->assertOk();
     $this->get($world)->assertForbidden();
-    $this->get(route('maddraxiversum.arkansas', ['ittalya', 'unbekannt']))->assertNotFound();
-    $this->get(route('maddraxiversum.tennessee', ['ittalya', 'memvess']))->assertForbidden();
-    $journeys = $this->getJson(route('maddraxiversum.journeys', 'ittalya'))->assertOk();
+    $this->get(route('karten.erde.arkansas', ['ittalya', 'unbekannt']))->assertNotFound();
+    $this->get(route('karten.erde.tennessee', ['ittalya', 'memvess']))->assertForbidden();
+    $journeys = $this->getJson(route('karten.erde.journeys', 'ittalya'))->assertOk();
     expect(array_column($journeys->json('legs'), 'cycle'))->not->toContain(2);
 });
 
@@ -65,9 +65,9 @@ test('the Arkansas bank and Memvess follow separate unlocks even in the same pla
         ->and($tennessee->regionAt(...$east))->toBe('tennessee')
         ->and($tennessee->contains(...$west))->toBeFalse()
         ->and($arkansas->contains(35.065, -100.46))->toBeFalse();
-    $url = route('maddraxiversum.arkansas', ['ittalya', 'westufer']);
+    $url = route('karten.erde.arkansas', ['ittalya', 'westufer']);
     foreach ([['arkansas'], ['arkansas', 'tennessee']] as $regions) {
-        $this->actingAs($this->unlockedMapMember($regions))->get('/maddraxiversum')->assertOk();
+        $this->actingAs($this->unlockedMapMember($regions))->get('/karten/erde')->assertOk();
         $places = collect($this->mapPlaces())->pluck('name');
         expect($places->contains('Memvess'))->toBe(count($regions) === 2)
             ->and($places->filter(fn ($name) => $name === 'Westufer'))->toHaveCount(1);
@@ -78,7 +78,7 @@ test('the Arkansas bank and Memvess follow separate unlocks even in the same pla
 });
 
 test('Arkansas labels have local targets and the Ozarks keep their global overview', function (): void {
-    $url = route('maddraxiversum.labels', 'ittalya');
+    $url = route('karten.erde.labels', 'ittalya');
     $this->actingAs($this->unlockedMapMember([]))->getJson($url)->assertOk()
         ->assertDontSee('Arkansas')->assertDontSee('Trans-Meeraka-Linie')->assertDontSee('Interstate 40');
     $levels = $this->actingAs($this->unlockedMapMember(['arkansas']))->getJson($url)->assertOk()->json('levels');
@@ -107,7 +107,7 @@ test('the Arkansas atlas links all 25 terrain views and the profile to the two s
     $seen = [];
     foreach ($sections as $id => $section) {
         expect($sections)->toHaveKey($section['next']);
-        $response = $this->get(route('maddraxiversum.arkansas', ['ittalya', $id]));
+        $response = $this->get(route('karten.erde.arkansas', ['ittalya', $id]));
         if (isset($section['profile'])) {
             $response->assertNotFound();
             expect($id)->toBe('hoehenprofil');
@@ -140,7 +140,7 @@ test('MX 42 follows the old Interstate 40 before turning south and keeps the cli
         ->and($ride['path'][0])->toBe([35.149444, -90.048889])
         ->and($ride['path'])->toContain($turn, [34.475, -92.464])
         ->and(array_last($ride['path']))->toBe($legs->sole('title', 'Nachtlager im Waldhain')['path'][0]);
-    $url = route('maddraxiversum.journeys', 'ittalya');
+    $url = route('karten.erde.journeys', 'ittalya');
     $response = $this->actingAs($this->unlockedMapMember(['arkansas'], [2]))->getJson($url)->assertOk()
         ->assertDontSee('Woodsboro')->assertDontSee('Auf zwei Rhiffalos');
     $stage = collect($response->json('legs'))->sole(fn ($leg) => in_array($turn, $leg['path'], true));

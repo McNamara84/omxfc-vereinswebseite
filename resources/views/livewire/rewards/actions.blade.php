@@ -28,7 +28,7 @@
         @if ($offer['upcoming'])
             <span class="rewards-state">{{ \App\Services\MaddraxiversumAccess::COMING_SOON }}</span>
         @elseif ($offer['requires_map'])
-            <span class="rewards-state is-warning">{{ $offer['purchased'] ? 'Gekauft · Grundzugang fehlt' : 'Zuerst Maddraxiversum freischalten' }}</span>
+            <span class="rewards-state is-warning">{{ $offer['purchased'] ? 'Gekauft · Grundzugang fehlt' : 'Zuerst „Karte der Erde“ freischalten' }}</span>
         @elseif ($offer['wallet_unavailable'])
             <span class="rewards-state is-warning">Guthaben wird geprüft</span>
         @elseif ($offer['missing_baxx'])

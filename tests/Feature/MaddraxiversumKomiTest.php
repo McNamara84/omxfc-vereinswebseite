@@ -20,29 +20,29 @@ beforeEach(function (): void {
 
 test('Komi costs 20 Baxx once and grants neither Tjumen nor an extra journey cycle', function (): void {
     $member = $this->actingMember('Ehrenmitglied', 20);
-    $map = $this->actingAs($member)->get('/maddraxiversum')->assertOk();
+    $map = $this->actingAs($member)->get('/karten/erde')->assertOk();
     $this->assertRegionPlanLocked($map, 'komi');
     /** @var list<array{country: string, title: string, cost: int}> $offers */
     $offers = $map->viewData('offers');
     expect(collect($offers)->sole('country', 'komi'))->toMatchArray(['title' => 'Republik Komi', 'cost' => 20]);
-    $this->get(route('maddraxiversum.komi', ['ittalya', 'z12']))->assertForbidden();
+    $this->get(route('karten.erde.komi', ['ittalya', 'z12']))->assertForbidden();
     expect(collect($this->mapPlaces())->where('planAtlas', 'komi'))->toBeEmpty();
 
-    $purchase = route('maddraxiversum.purchase', 'komi');
+    $purchase = route('karten.erde.purchase', 'komi');
     $this->postJson($purchase, ['cost' => 10])->assertUnprocessable();
     $this->postJson($purchase, ['cost' => 20])->assertCreated();
     $this->postJson($purchase, ['cost' => 20])->assertUnprocessable();
     expect(app(RewardService::class)->getAvailableBaxx($member))->toBe(0)
         ->and(MaddraxiversumAccess::forUser($member)->cycles())->toBe([1]);
-    $this->assertRegionPlanLocked($this->get('/maddraxiversum')->assertOk(), 'tjumen');
-    $this->get(route('maddraxiversum.komi', ['welt', 'z12']))->assertForbidden();
-    $this->get(route('maddraxiversum.komi', ['ittalya', 'z13']))->assertNotFound();
+    $this->assertRegionPlanLocked($this->get('/karten/erde')->assertOk(), 'tjumen');
+    $this->get(route('karten.erde.komi', ['welt', 'z12']))->assertForbidden();
+    $this->get(route('karten.erde.komi', ['ittalya', 'z13']))->assertNotFound();
 
     $places = collect($this->mapPlaces())->where('planAtlas', 'komi');
     expect($places->where('type', 'history')->pluck('name')->all())->toEqualCanonicalizing(['Syktywkar', 'Uchta', 'Petschora', 'Workuta'])
         ->and($places->where('type', 'site')->pluck('name')->all())->toEqualCanonicalizing(['Manaraga', 'Manpupuner']);
     /** @var array<int, list<array{name: string}>> $labels */
-    $labels = $this->getJson(route('maddraxiversum.labels', 'ittalya'))->assertOk()->json('levels');
+    $labels = $this->getJson(route('karten.erde.labels', 'ittalya'))->assertOk()->json('levels');
     expect(collect($labels)->collapse()->pluck('name')->all())
         ->toContain('Republik Komi', 'Wytschegda', 'Sysola', 'Petschora')
         ->not->toContain('Jugra', 'Oblast Tjumen');
@@ -88,7 +88,7 @@ test('the six Komi series use georeferenced maps through Z12 with working marker
             continue;
         }
         $seen[$section['view']] = true;
-        $response = $this->get(route('maddraxiversum.komi', ['ittalya', $id]))->assertOk()
+        $response = $this->get(route('karten.erde.komi', ['ittalya', $id]))->assertOk()
             ->assertHeader('Content-Type', 'image/webp');
         expect($response->headers->get('Cache-Control'))->toContain('private', 'no-store');
         $size = getimagesizefromstring($response->streamedContent());

@@ -4,8 +4,8 @@
 </div>
 
 <div data-millan hidden>
-    <nav class="millan-nav" aria-label="Millan 2556">
-        <h2><span>Millan</span> <small>2556</small></h2>
+    <nav class="millan-nav" aria-label="Millan 2557">
+        <h2><span>Millan</span> <small>2557</small></h2>
         <button type="button" data-millan-back>Zur Weltkarte</button>
     </nav>
     <button type="button" class="bryssels-compass" hidden aria-label="N Pol · Norden oben · Neuer Nordpol im heutigen Nordwesten">
@@ -53,9 +53,10 @@
                         <button type="button" data-year="2550">2550</button>
                         <button type="button" data-year="2551">2551</button>
                         <button type="button" data-year="2556">2556</button>
+                        <button type="button" data-year="2557">2557</button>
                     </div>
                     <button type="button" data-ring hidden>35 · Dornenhecke im Überblick</button>
-                    <small>2549 zeigt die einstige Dornenhecke. Die Grundkarte bleibt auf dem Stand von Ende 2556.</small>
+                    <small>2549 zeigt die einstige Dornenhecke. Die Grundkarte bleibt auf dem Stand von 2557.</small>
                 </div>
             </div>
             <div class="millan-band">
@@ -91,7 +92,7 @@
         </footer>
     </aside>
     <section id="millan-index" aria-label="Schauplätze" hidden>
-        <header><h2 tabindex="-1">Schauplätze</h2><small>36 Orte · 2556</small></header>
+        <header><h2 tabindex="-1">Schauplätze</h2><small>36 Orte · 2557</small></header>
         <input type="search" data-inseln-search aria-label="Orte suchen" placeholder="Nummer, Name oder früherer Name" autocomplete="off" hidden>
         <div></div>
     </section>

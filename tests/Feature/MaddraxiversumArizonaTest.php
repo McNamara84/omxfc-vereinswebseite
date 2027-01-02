@@ -20,22 +20,22 @@ beforeEach(function (): void {
 test('Arizona costs 20 Baxx and grants one Dam without the neighbouring states or Meeraka', function (): void {
     $member = $this->actingMember('Ehrenmitglied', 20);
     $this->actingAs($member);
-    $purchase = route('maddraxiversum.purchase', 'arizona');
-    $plan = route('maddraxiversum.arizona', ['ittalya', 'innenplan']);
-    $map = $this->get('/maddraxiversum')->assertOk()->assertDontSee('Jourlain')->assertDontSee('Blubba-Lounge');
-    $this->get('/maddraxiversum/orte')->assertOk()->assertDontSee(['Jourlain', 'Blubba-Lounge']);
+    $purchase = route('karten.erde.purchase', 'arizona');
+    $plan = route('karten.erde.arizona', ['ittalya', 'innenplan']);
+    $map = $this->get('/karten/erde')->assertOk()->assertDontSee('Jourlain')->assertDontSee('Blubba-Lounge');
+    $this->get('/karten/erde/orte')->assertOk()->assertDontSee(['Jourlain', 'Blubba-Lounge']);
     $this->assertRegionPlanLocked($map, 'arizona');
     expect(collect($map->viewData('offers'))->sole('country', 'arizona'))
         ->toMatchArray(['title' => 'Arizona', 'cost' => 20]);
     $this->get($plan)->assertForbidden();
-    $this->get(route('maddraxiversum.arizona', ['ittalya', 'graancan']))->assertForbidden();
+    $this->get(route('karten.erde.arizona', ['ittalya', 'graancan']))->assertForbidden();
     $this->postJson($purchase, ['cost' => 10])->assertUnprocessable();
     $this->postJson($purchase, ['cost' => 20])->assertCreated()->assertExactJson(['cost' => 20]);
     $this->postJson($purchase, ['cost' => 20])->assertUnprocessable();
     expect(app(RewardService::class)->getAvailableBaxx($member))->toBe(0);
-    $map = $this->get('/maddraxiversum')->assertOk();
+    $map = $this->get('/karten/erde')->assertOk();
     expect($map->viewData('regionPlans'))->toBe(['arizona']);
-    $this->get('/maddraxiversum/plan/arizona')->assertOk()->assertSee('Jourlain')->assertSee('Halle des Heilens');
+    $this->get('/karten/erde/plan/arizona')->assertOk()->assertSee('Jourlain')->assertSee('Halle des Heilens');
     $catalog = $this->regionPlan('arizona');
     $sections = $catalog['sections'];
     expect($sections)->toHaveCount(56)->not->toHaveKeys(['fundort', 'grenze']);
@@ -57,11 +57,11 @@ test('Arizona costs 20 Baxx and grants one Dam without the neighbouring states o
         }
     }
     $this->get($plan)->assertOk();
-    $this->get(route('maddraxiversum.arizona', ['welt', 'innenplan']))->assertForbidden();
+    $this->get(route('karten.erde.arizona', ['welt', 'innenplan']))->assertForbidden();
     foreach (['fundort', 'grenze', 'dam-schnitt', 'unbekannt'] as $id) {
-        $this->get(route('maddraxiversum.arizona', ['ittalya', $id]))->assertNotFound();
+        $this->get(route('karten.erde.arizona', ['ittalya', $id]))->assertNotFound();
     }
-    $this->getJson(route('maddraxiversum.journeys', 'ittalya'))->assertOk()
+    $this->getJson(route('karten.erde.journeys', 'ittalya'))->assertOk()
         ->assertJsonMissing(['cycle' => 2]);
 });
 
@@ -82,7 +82,7 @@ test('Arizona keeps all plans addressable, private and separate from the histori
     $seen = [];
     foreach ($sections as $id => $section) {
         expect($sections)->toHaveKey($section['next']);
-        $response = $this->get(route('maddraxiversum.arizona', ['ittalya', $id]));
+        $response = $this->get(route('karten.erde.arizona', ['ittalya', $id]));
         $response->assertOk()->assertHeader('Content-Type', 'image/webp');
         expect($response->headers->get('Cache-Control'))->toContain('private', 'no-store');
         if (isset($section['diagramImage'])) {
@@ -112,7 +112,7 @@ test('Arizona keeps all plans addressable, private and separate from the histori
 });
 
 test('Arizona labels stay in the purchased area and lead to local Z12 targets', function (): void {
-    $url = route('maddraxiversum.labels', 'ittalya');
+    $url = route('karten.erde.labels', 'ittalya');
     $this->actingAs($this->unlockedMapMember([]))->getJson($url)->assertOk()
         ->assertDontSee('Graancan')->assertDontSee('Arizona');
     $levels = $this->actingAs($this->unlockedMapMember(['arizona']))->getJson($url)->assertOk()->json('levels');
@@ -141,9 +141,9 @@ test('MX 46 keeps the estimated crash in Nevada and takes only Aruula to the Dam
         ->and($fog->contains(...$crash))->toBeFalse()
         ->and($fog->contains(...$vegas))->toBeFalse();
     $this->actingAs($this->unlockedMapMember([], [2]))
-        ->get(route('maddraxiversum.arizona', ['ittalya', 'fundort']))->assertForbidden();
+        ->get(route('karten.erde.arizona', ['ittalya', 'fundort']))->assertForbidden();
     $this->actingAs($this->unlockedMapMember(['arizona'], [2]));
-    $response = $this->getJson(route('maddraxiversum.journeys', 'ittalya'))->assertOk()
+    $response = $this->getJson(route('karten.erde.journeys', 'ittalya'))->assertOk()
         ->assertDontSee('Halle des Heilens')->assertDontSee('Las Vegas');
     $stage = collect($response->json('legs'))->sole(fn ($leg) => array_last($leg['path']) === $dam);
     expect($stage)->toMatchArray(['who' => 'aruula', 'mode' => 'mixed', 'cycle' => 2])
@@ -154,5 +154,5 @@ test('MX 46 keeps the estimated crash in Nevada and takes only Aruula to the Dam
     $this->grantJourneyCycles($admin, [2]);
     $atlas = $this->actingAs($admin)->regionPlan('arizona');
     expect($atlas['sections']['fundort']['worldLabels'][0]['name'])->toContain('MX 46');
-    $this->get(route('maddraxiversum.arizona', ['welt', 'fundort']))->assertOk();
+    $this->get(route('karten.erde.arizona', ['welt', 'fundort']))->assertOk();
 });

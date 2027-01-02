@@ -20,15 +20,15 @@ beforeEach(function (): void {
 test('Texx costs 10 Baxx and grants ten places and the atlas only once', function (): void {
     $member = $this->actingMember('Ehrenmitglied', 10);
     $this->actingAs($member);
-    $url = route('maddraxiversum.texx', ['ittalya', 'amarillo']);
-    $world = route('maddraxiversum.texx', ['welt', 'amarillo']);
-    $purchase = route('maddraxiversum.purchase', 'texx');
-    $start = $this->get('/maddraxiversum')->assertOk()->assertDontSee('Fort Woodsboro')->assertDontSee('Die Snäkkenfarm');
-    $this->get('/maddraxiversum/orte')->assertOk()->assertDontSee(['Fort Woodsboro', 'Die Snäkkenfarm']);
+    $url = route('karten.erde.texx', ['ittalya', 'amarillo']);
+    $world = route('karten.erde.texx', ['welt', 'amarillo']);
+    $purchase = route('karten.erde.purchase', 'texx');
+    $start = $this->get('/karten/erde')->assertOk()->assertDontSee('Fort Woodsboro')->assertDontSee('Die Snäkkenfarm');
+    $this->get('/karten/erde/orte')->assertOk()->assertDontSee(['Fort Woodsboro', 'Die Snäkkenfarm']);
     $this->assertRegionPlanLocked($start, 'texx');
     expect(collect($start->viewData('offers'))->firstWhere('country', 'texx'))
         ->toMatchArray(['title' => 'Texx', 'cost' => 10]);
-    $overview = '/maddraxiversum/karte/ittalya/5/7/13';
+    $overview = '/karten/erde/karte/ittalya/5/7/13';
     $locked = imagecreatefromstring($this->get($overview)->assertOk()->streamedContent());
     expect(imagecolorat($locked, 16, 16))->toBe(0)
         ->and(imagecolorat($locked, 210, 180))->toBeGreaterThan(0);
@@ -38,9 +38,9 @@ test('Texx costs 10 Baxx and grants ten places and the atlas only once', functio
     $this->postJson($purchase, ['cost' => 10])->assertCreated()->assertExactJson(['cost' => 10]);
     $this->postJson($purchase, ['cost' => 10])->assertUnprocessable();
     expect(app(RewardService::class)->getAvailableBaxx($member))->toBe(0);
-    $page = $this->get('/maddraxiversum')->assertOk();
+    $page = $this->get('/karten/erde')->assertOk();
     expect($page->viewData('regionPlans'))->toBe(['texx']);
-    $this->get('/maddraxiversum/plan/texx')->assertOk()->assertSee('Die Snäkkenfarm');
+    $this->get('/karten/erde/plan/texx')->assertOk()->assertSee('Die Snäkkenfarm');
     $places = collect($this->mapPlaces())->where('planAtlas', 'texx');
     expect($places->pluck('name')->all())->toEqualCanonicalizing([
         'Dallas', 'Saan’tono', 'Hoosten', 'Corpus Christi', 'Amarillo',
@@ -59,8 +59,8 @@ test('Texx costs 10 Baxx and grants ten places and the atlas only once', functio
         ->and(imagecolorat($unlocked, 18, 139))->toBe(0);
     $this->get($url)->assertOk();
     $this->get($world)->assertForbidden();
-    $this->get(route('maddraxiversum.texx', ['ittalya', 'unbekannt']))->assertNotFound();
-    $this->get(route('maddraxiversum.georgia', ['ittalya', 'alentaa']))->assertForbidden();
+    $this->get(route('karten.erde.texx', ['ittalya', 'unbekannt']))->assertNotFound();
+    $this->get(route('karten.erde.georgia', ['ittalya', 'alentaa']))->assertForbidden();
 });
 
 test('Texx keeps its cities on land, the bay open and its neighbours separate', function (): void {
@@ -85,7 +85,7 @@ test('Texx keeps its cities on land, the bay open and its neighbours separate', 
 });
 
 test('Texx labels and their modern names follow fog and search permissions', function (): void {
-    $url = route('maddraxiversum.labels', 'ittalya');
+    $url = route('karten.erde.labels', 'ittalya');
     $member = $this->unlockedMapMember([]);
     $this->grantMapSearch($member);
     $this->actingAs($member)->getJson($url)->assertOk()->assertDontSee('Texx')->assertDontSee('Great Plains');
@@ -114,7 +114,7 @@ test('the Texx atlas links every landmark and keeps its three cutaways separate 
     $seen = [];
     foreach ($sections as $id => $section) {
         expect($sections)->toHaveKey($section['next']);
-        $response = $this->get(route('maddraxiversum.texx', ['ittalya', $id]));
+        $response = $this->get(route('karten.erde.texx', ['ittalya', $id]));
         if (isset($section['profile'])) {
             $response->assertNotFound();
             expect($id)->toBeIn(['tower', 'keller', 'ciistern'])
@@ -141,7 +141,7 @@ test('the Texx atlas links every landmark and keeps its three cutaways separate 
 });
 
 test('MX 42 rides through the Panhandle and connects to the same Medical Science Center as MX 44 and 53', function (): void {
-    $url = route('maddraxiversum.journeys', 'ittalya');
+    $url = route('karten.erde.journeys', 'ittalya');
     $this->actingAs($this->unlockedMapMember(['texx']))->getJson($url)->assertOk()->assertDontSee('Woodsboro');
     $this->actingAs($this->unlockedMapMember([], [2, 3]))->getJson($url)->assertOk()->assertDontSee('Woodsboro')->assertDontSee('Amarillo');
     $local = $this->actingAs($this->unlockedMapMember(['texx'], [2, 3]))->getJson($url)->assertOk();

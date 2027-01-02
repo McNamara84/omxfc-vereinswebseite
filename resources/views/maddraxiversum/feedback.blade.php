@@ -16,7 +16,7 @@
         </button>
     </div>
 
-    <form class="journey-panel map-feedback-form" action="{{ route('maddraxiversum.feedback') }}" method="post"
+    <form class="journey-panel map-feedback-form" action="{{ route('karten.erde.feedback') }}" method="post"
           aria-labelledby="map-feedback-title" hidden>
         <header>
             <h2 id="map-feedback-title">Kartenfeedback</h2>
@@ -67,31 +67,31 @@
         <h3>Karte und Inhalte</h3>
         @if ($inseln)
             <p>Dreizehn Inseln · KI-gestützte Illustration nach MX 24, 273, 275, 367, 645, 656, 657 und HC 24.
-                Umrisse, Stollen und Einstiege sind angenähert. Für Ende 2556 nehmen wir an, dass Owaana weiter regiert,
+                Umrisse, Stollen und Einstiege sind angenähert. Für 2557 nehmen wir an, dass Owaana weiter regiert,
                 die Burg unbeschädigt ist, alle dreizehn Inseln bewohnt sind, das Wasser hoch geblieben ist und
                 der Gletscher sowie eine erneuerte Hängebrücke den Weg nach Waarli prägen.</p>
         @endif
         @if ($parii)
-            <p>Parii aus der Taratzen-Welt · KI-gestützte Rekonstruktion für Ende 2556 nach MX 518, 528 und 546.
+            <p>Parii aus der Taratzen-Welt · KI-gestützte Rekonstruktion für 2557 nach MX 518, 528 und 546.
                 Der Dornenwall liegt 25 km vom Eiffelturm entfernt. Bewuchs, Lage der Durchbrüche,
                 Kanalverlauf und Gebäudeschnitte sind zeichnerisch ergänzt.</p>
         @endif
         @if ($landan)
-            <p>Landán und die Tamms · KI-gestützte Rekonstruktion für Ende 2556 nach MX 17, 250, 283, 425 und 450.
+            <p>Landán und die Tamms · KI-gestützte Rekonstruktion für 2557 nach MX 17, 250, 283, 425 und 450.
                 Die Wasserlinie und der Durchbruch am Kratersee sind angenähert. Der Schnitt unter Westminster
                 und die Übersicht des Umlands sind schematisch.</p>
         @endif
         @if ($bryssels)
             <p>Bryssels und Beljeq · KI-gestützte Rekonstruktion nach MX 15, MX 284 und HC 8.
-                Die Zeichnungen zeigen eine mögliche Entwicklung bis Ende 2556. Dorf und Wahrzeichen sind
+                Die Zeichnungen zeigen eine mögliche Entwicklung bis 2557. Dorf und Wahrzeichen sind
                 vergrößert, die Fernziele schematisch. Der Vergleich am Atomium zeigt 2516 vor dem Brand.</p>
         @endif
         @if ($zueri)
-            <p>Züri und Zürisee · KI-gestützte Rekonstruktion für Ende 2556. Die Wege und der Schnitt durch
+            <p>Züri und Zürisee · KI-gestützte Rekonstruktion für 2557. Die Wege und der Schnitt durch
                 die Goldene Gruft zeigen die Ereignisse aus MX 8 im Mai 2516. Die heutige Besiedlung ist offen.</p>
         @endif
         <p>Millan, Sansiiro und Umland · Illustrierte Rekonstruktion nach MX 5, MX 112 und HC 18.
-            Die KI-gestützten Illustrationen zeigen einen möglichen Zustand Ende 2556. Wege und Entfernungen sind angenähert.</p>
+            Die KI-gestützten Illustrationen zeigen einen möglichen Zustand 2557. Wege und Entfernungen sind angenähert.</p>
         <p><a href="https://leafletjs.com/">Leaflet</a> | © <a href="https://de.maddraxikon.com/">Maddraxikon</a> | OMXFC e. V.</p>
         <h3>Relief und Geodaten</h3>
         <p><a href="https://www.ncei.noaa.gov/products/etopo-global-relief-model">NOAA ETOPO 2022</a> |

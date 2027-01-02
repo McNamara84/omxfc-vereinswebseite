@@ -20,11 +20,11 @@ beforeEach(function (): void {
 test('Oklahoma costs 30 Baxx separately from Meeraka and the adjacent states', function (): void {
     $member = $this->actingMember('Ehrenmitglied', 30);
     $this->actingAs($member);
-    $purchase = route('maddraxiversum.purchase', 'oklahoma');
-    $plan = route('maddraxiversum.oklahoma', ['ittalya', 'stadtplan']);
-    $world = route('maddraxiversum.oklahoma', ['welt', 'stadtplan']);
-    $locked = $this->get('/maddraxiversum')->assertOk()->assertDontSee('Orginali Street')->assertDontSee('Tal der Nebel');
-    $this->get('/maddraxiversum/orte')->assertOk()->assertDontSee(['Orginali Street', 'Tal der Nebel']);
+    $purchase = route('karten.erde.purchase', 'oklahoma');
+    $plan = route('karten.erde.oklahoma', ['ittalya', 'stadtplan']);
+    $world = route('karten.erde.oklahoma', ['welt', 'stadtplan']);
+    $locked = $this->get('/karten/erde')->assertOk()->assertDontSee('Orginali Street')->assertDontSee('Tal der Nebel');
+    $this->get('/karten/erde/orte')->assertOk()->assertDontSee(['Orginali Street', 'Tal der Nebel']);
     $this->assertRegionPlanLocked($locked, 'oklahoma');
     expect(collect($locked->viewData('offers'))->sole('country', 'oklahoma'))
         ->toMatchArray(['title' => 'Oklahoma', 'cost' => 30]);
@@ -34,9 +34,9 @@ test('Oklahoma costs 30 Baxx separately from Meeraka and the adjacent states', f
     $this->postJson($purchase, ['cost' => 30])->assertCreated()->assertExactJson(['cost' => 30]);
     $this->postJson($purchase, ['cost' => 30])->assertUnprocessable();
     expect(app(RewardService::class)->getAvailableBaxx($member))->toBe(0);
-    $map = $this->get('/maddraxiversum')->assertOk();
+    $map = $this->get('/karten/erde')->assertOk();
     expect($map->viewData('regionPlans'))->toBe(['oklahoma']);
-    $this->get('/maddraxiversum/plan/oklahoma')->assertOk()->assertSee('Orginali Street')->assertSee('HOWAHKANS BERICHT');
+    $this->get('/karten/erde/plan/oklahoma')->assertOk()->assertSee('Orginali Street')->assertSee('HOWAHKANS BERICHT');
     $places = collect($this->mapPlaces())->where('planAtlas', 'oklahoma')->keyBy('name');
     expect($places)->toHaveCount(7)
         ->and($places['Bahnhof']['layouts'][12]['offset'])->toBe([38, 51])
@@ -60,9 +60,9 @@ test('Oklahoma costs 30 Baxx separately from Meeraka and the adjacent states', f
     $this->get($plan)->assertOk();
     $this->get($world)->assertForbidden();
     foreach (['unbekannt', 'ritt', 'vergleich', 'wohnhoehlen'] as $slug) {
-        $this->get(route('maddraxiversum.oklahoma', ['ittalya', $slug]))->assertNotFound();
+        $this->get(route('karten.erde.oklahoma', ['ittalya', $slug]))->assertNotFound();
     }
-    $this->get(route('maddraxiversum.texx', ['ittalya', 'amarillo']))->assertForbidden();
+    $this->get(route('karten.erde.texx', ['ittalya', 'amarillo']))->assertForbidden();
 });
 
 test('Oklahoma maps use local scales, the same fog and separate time periods', function (): void {
@@ -83,7 +83,7 @@ test('Oklahoma maps use local scales, the same fog and separate time periods', f
 
             continue;
         }
-        $response = $this->get(route('maddraxiversum.oklahoma', ['ittalya', $id]));
+        $response = $this->get(route('karten.erde.oklahoma', ['ittalya', $id]));
         $response->assertOk()->assertHeader('Content-Type', 'image/webp');
         $image = imagecreatefromstring($response->streamedContent());
         expect($response->headers->get('Cache-Control'))->toContain('private', 'no-store')
@@ -104,7 +104,7 @@ test('Oklahoma maps use local scales, the same fog and separate time periods', f
 });
 
 test('Oklahoma labels remain local when the neighbouring states are locked', function (): void {
-    $url = route('maddraxiversum.labels', 'ittalya');
+    $url = route('karten.erde.labels', 'ittalya');
     $this->actingAs($this->unlockedMapMember([]))->getJson($url)->assertOk()->assertDontSee('Oklahoma');
     $levels = $this->actingAs($this->unlockedMapMember(['oklahoma']))->getJson($url)->assertOk()->json('levels');
     foreach (range(7, 12) as $zoom) {
@@ -129,8 +129,8 @@ test('MX 42 keeps the Arkansas approach, follows the prairie and joins Fort Wood
         ->and(array_last($path))->toBe($legs->sole('title', 'Nachtlager im Waldhain')['path'][0]);
     $fog = new MaddraxiversumFog(['oklahoma']);
     expect($fog->contains(...array_last($path)))->toBeFalse();
-    $url = route('maddraxiversum.journeys', 'ittalya');
-    $this->actingAs($this->unlockedMapMember([], [2]))->get(route('maddraxiversum.oklahoma', ['ittalya', 'ritt']))->assertForbidden();
+    $url = route('karten.erde.journeys', 'ittalya');
+    $this->actingAs($this->unlockedMapMember([], [2]))->get(route('karten.erde.oklahoma', ['ittalya', 'ritt']))->assertForbidden();
     $data = $this->actingAs($this->unlockedMapMember(['oklahoma'], [2]))->getJson($url)->assertOk()
         ->assertDontSee('Woodsboro')->assertDontSee('Auf zwei Rhiffalos');
     $stage = collect($data->json('legs'))->sole(fn ($leg) => in_array([34.677264, -97.013397], $leg['path'], true));

@@ -19,7 +19,7 @@ class RewardSeeder extends Seeder
 
         foreach ($rewards as $sortOrder => $reward) {
             $title = $reward['title'];
-            $slug = Str::slug($title);
+            $slug = $reward['slug'] ?? Str::slug($title);
             // Die Migration verwaltet das Kartenangebot. Adminänderungen beim Seeden bewahren.
             if ($slug === 'maddraxiversum' && Reward::where('slug', $slug)->exists()) {
                 continue;
@@ -52,7 +52,7 @@ class RewardSeeder extends Seeder
         return match (true) {
             str_starts_with($title, 'Statistik') => 'Statistiken',
             str_starts_with($title, 'Downloads') => 'Downloads',
-            str_starts_with($title, 'Maddraxiversum') => 'Maddraxiversum',
+            str_starts_with($title, 'Karte der Erde') => 'Maddraxiversum',
             str_starts_with($title, 'Kompendium') => 'Kompendium',
             str_starts_with($title, 'Mitgliederkarte') => 'Allgemein',
             default => 'Allgemein',

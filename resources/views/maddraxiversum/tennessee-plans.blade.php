@@ -1,5 +1,5 @@
 @php
-    $drawing = static fn (string $file): string => route('maddraxiversum.region-plan-drawing', [$atlas, $file]).$reviewQuery;
+    $drawing = static fn (string $file): string => route('karten.erde.region-plan-drawing', [$atlas, $file]).$reviewQuery;
 @endphp
 <div data-plan-profile hidden class="tn-plans"
      style="--tn-pin: url('{{ $drawing('nummer') }}'); --tn-history: url('{{ $drawing('nummer-alt') }}')">
@@ -7,7 +7,7 @@
         @continue(!isset($sheet['drawing']))
         <section data-plan-diagram="{{ $key }}" hidden aria-label="{{ $sheet['drawing']['title'] }}">
             <div class="tn-drawing-title">
-                <p>{{ $sheet['group'] }} &nbsp; / &nbsp; {{ $sheet['year'] ?? '2556' }}</p>
+                <p>{{ $sheet['group'] }} &nbsp; / &nbsp; {{ $sheet['year'] ?? '2557' }}</p>
                 <h3>{{ $sheet['drawing']['title'] }}</h3>
                 <span>Schematisch · Ohne Maßstab</span>
             </div>

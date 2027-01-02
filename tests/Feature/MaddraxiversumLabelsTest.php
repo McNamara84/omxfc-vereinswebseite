@@ -123,8 +123,8 @@ test('the world label catalogue follows the approved zoom ranges and Meeraka sel
     $user = $this->actingMember('Admin');
     $this->purchaseMaddraxiversumReward($user);
     $this->actingAs($user);
-    $this->getJson('/maddraxiversum/karte/unknown/beschriftungen')->assertNotFound();
-    $response = $this->getJson('/maddraxiversum/karte/welt/beschriftungen')->assertOk();
+    $this->getJson('/karten/erde/karte/unknown/beschriftungen')->assertNotFound();
+    $response = $this->getJson('/karten/erde/karte/welt/beschriftungen')->assertOk();
     expect($response->headers->get('Cache-Control'))->toContain('private', 'no-store');
     $levels = $response->json('levels');
     expect(array_keys($levels))->toBe(range(1, 12));
@@ -173,7 +173,7 @@ test('the Midaa-See label keeps a local zoom target at each Z8 position with and
     $this->actingAs($admin);
 
     foreach (['ittalya', 'welt'] as $layer) {
-        $levels = $this->getJson(route('maddraxiversum.labels', $layer))->assertOk()->json('levels');
+        $levels = $this->getJson(route('karten.erde.labels', $layer))->assertOk()->json('levels');
         $sea = collect($levels[8])->firstWhere('name', 'Midaa-See');
         $alternatives = collect($sea['alternatives']);
 
@@ -185,7 +185,7 @@ test('the Midaa-See label keeps a local zoom target at each Z8 position with and
 
 test('labels with fog must fit completely including their margins', function (): void {
     $this->actingAs($this->unlockedMapMember());
-    $response = $this->getJson('/maddraxiversum/karte/ittalya/beschriftungen?nebel=aus')->assertOk();
+    $response = $this->getJson('/karten/erde/karte/ittalya/beschriftungen?nebel=aus')->assertOk();
     expect($response->headers->get('Cache-Control'))->toContain('private', 'no-store');
     $levels = $response->json('levels');
     expect($response->json('margin'))->toBe(5)
@@ -236,7 +236,7 @@ test('labels with fog must fit completely including their margins', function ():
 test('mountain labels use the approved scales, slope and independent summit positions', function (): void {
     $user = $this->actingMember('Admin');
     $this->purchaseMaddraxiversumReward($user);
-    $levels = $this->actingAs($user)->getJson(route('maddraxiversum.labels', 'welt'))->assertOk()->json('levels');
+    $levels = $this->actingAs($user)->getJson(route('karten.erde.labels', 'welt'))->assertOk()->json('levels');
     foreach ([1 => 0, 2 => 0, 3 => 6, 4 => 14, 5 => 26, 6 => 45] as $zoom => $count) {
         $mountains = array_filter($levels[$zoom], static fn (array $label) => in_array($label['kind'], ['range', 'peak'], true));
         expect($mountains)->toHaveCount($count);
@@ -263,7 +263,7 @@ test('mountain labels use the approved scales, slope and independent summit posi
 
 test('fog checks the summit dot, its offset caption and the rotated range independently', function (): void {
     $this->actingAs($this->actingMember('Ehrenmitglied'));
-    $url = route('maddraxiversum.labels', 'ittalya');
+    $url = route('karten.erde.labels', 'ittalya');
     $files = File::partialMock();
     $files->shouldReceive('get')->with(resource_path('maps/maddraxiversum/labels.json'))
         ->andReturn('{"6":[
@@ -291,7 +291,7 @@ test('fog filters individual river anchors before selecting the first visible on
     $files->shouldReceive('get')->with(resource_path('maps/maddraxiversum/pazifa.json'))
         ->andReturn('{"test":[[-152,-2],[-148,-2],[-148,2],[-152,2]]}');
 
-    $this->getJson(route('maddraxiversum.labels', 'ittalya'))->assertOk()
+    $this->getJson(route('karten.erde.labels', 'ittalya'))->assertOk()
         ->assertJsonCount(1, 'levels.6')->assertJsonPath('levels.6.0.lon', -151)
         ->assertJsonCount(1, 'levels.6.0.alternatives')->assertJsonPath('levels.6.0.alternatives.0.lon', -149)
         ->assertJsonMissingPath('levels.6.0.focus')->assertJsonMissingPath('levels.6.0.alternatives.0.focus')
@@ -299,8 +299,8 @@ test('fog filters individual river anchors before selecting the first visible on
 });
 
 test('the fog catalogue is shared across authorised users without caching access decisions or world labels', function (): void {
-    $fogUrl = route('maddraxiversum.labels', 'ittalya');
-    $worldUrl = route('maddraxiversum.labels', 'welt');
+    $fogUrl = route('karten.erde.labels', 'ittalya');
+    $worldUrl = route('karten.erde.labels', 'welt');
     $hits = 0;
     Event::listen(CacheHit::class, static function (CacheHit $event) use (&$hits): void {
         if (str_starts_with($event->key, 'maddraxiversum.labels.fog.')) {
@@ -324,7 +324,7 @@ test('the fog catalogue is shared across authorised users without caching access
 
 test('changing either the labels or a fog polygon invalidates the catalogue immediately', function (): void {
     $this->actingAs($this->actingMember('Ehrenmitglied'));
-    $url = route('maddraxiversum.labels', 'ittalya');
+    $url = route('karten.erde.labels', 'ittalya');
     $labels = '{"6":[{"name":"Alt","lat":0,"lon":-150,"size":16,"width":72}]}';
     $renamed = str_replace('Alt', 'Neu', $labels);
     $polygon = '{"test":[[-152,-2],[-148,-2],[-148,2],[-152,2]]}';

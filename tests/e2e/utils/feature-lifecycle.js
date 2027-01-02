@@ -41,7 +41,7 @@ export async function visitMapAt(page, lat, lng, zoom = 12) {
     await page.evaluate(position => {
         sessionStorage.setItem('omxfc.maddraxiversum.afterPurchase', JSON.stringify(position));
     }, { lat, lng, zoom });
-    await page.goto('/maddraxiversum', { timeout: 60_000 });
+    await page.goto('/karten/erde', { timeout: 60_000 });
     await ready(page, '[data-maddraxiversum-map]');
 }
 

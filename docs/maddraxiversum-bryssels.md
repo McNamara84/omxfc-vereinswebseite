@@ -1,4 +1,4 @@
-# Bryssels und die Himmelskugeln Ende 2556
+# Bryssels und die Himmelskugeln im Jahr 2557
 
 ## Das Dorf erkunden
 
@@ -6,21 +6,21 @@ Wer Beljeq freigeschaltet hat, kann auf der Weltkarte bei Bryssels über Z12 hin
 
 | Einstieg auf der angemeldeten Website | Was es zu entdecken gibt |
 | --- | --- |
-| [Umland](/maddraxiversum?lat=50.8821407&lng=4.3727574&zoom=13) | Grasland, Waldrand, Schloss Laeken und der verbreiterte Seekanal |
-| [Dorf](/maddraxiversum?lat=50.8953519&lng=4.3430599&zoom=16) | Die ausgebrannten Himmelskugeln, der breite Weg und das Haus des Majistee |
-| [Südtor](/maddraxiversum?lat=50.8937278&lng=4.3428024&zoom=17) | Die zwei Wachtürme, Frekkeuscher, Zelte und Altäre |
-| [Dorfplatz](/maddraxiversum?lat=50.8965158&lng=4.3473086&zoom=18) | Markt, Kochstellen und Gerber |
-| [Mini-Europa](/maddraxiversum?lat=50.8929157&lng=4.3363651&zoom=18) | Die überwachsene Stadt der Zwerge |
-| [Alte Stadt](/maddraxiversum?lat=50.843333&lng=4.363056&zoom=14) | Das frühere Zentrum von Brüssel, der Bach im Wald und die drei überwachsenen Riesen |
-| [Flugfeld](/maddraxiversum?lat=50.9&lng=4.485&zoom=15) | Zaventem und die Ruinen in Haren |
+| [Umland](/karten/erde?lat=50.8821407&lng=4.3727574&zoom=13) | Grasland, Waldrand, Schloss Laeken und der verbreiterte Seekanal |
+| [Dorf](/karten/erde?lat=50.8953519&lng=4.3430599&zoom=16) | Die ausgebrannten Himmelskugeln, der breite Weg und das Haus des Majistee |
+| [Südtor](/karten/erde?lat=50.8937278&lng=4.3428024&zoom=17) | Die zwei Wachtürme, Frekkeuscher, Zelte und Altäre |
+| [Dorfplatz](/karten/erde?lat=50.8965158&lng=4.3473086&zoom=18) | Markt, Kochstellen und Gerber |
+| [Mini-Europa](/karten/erde?lat=50.8929157&lng=4.3363651&zoom=18) | Die überwachsene Stadt der Zwerge |
+| [Alte Stadt](/karten/erde?lat=50.843333&lng=4.363056&zoom=14) | Das frühere Zentrum von Brüssel, der Bach im Wald und die drei überwachsenen Riesen |
+| [Flugfeld](/karten/erde?lat=50.9&lng=4.485&zoom=15) | Zaventem und die Ruinen in Haren |
 
 **Alle 37 Orte** führt zu den 31 Orten der Detailkarte und den sechs Fernzielen. Die Nummern 10, 23 und 28 fassen mehrere Standorte zusammen. Im Ortsblatt lässt sich zwischen ihnen wechseln. Bei Platzmangel verschwinden zuerst die Namen. Über das Verzeichnis bleiben auch verdeckte Orte erreichbar.
 
-**Himmelskugeln** öffnet die Außenansicht. Die Buchstaben A–D stehen für die Fenster, den Draht an den Stützen, den Rest des Seils und das Tragwerk. „Vor dem Brand · 2516“ zeigt am selben Detail, wie die Heiler die Kugeln nutzten. Unter C ist jetzt der Korbaufzug zu sehen. Nach dem Schließen ist wieder Ende 2556. **Fernziele** öffnet die Übersicht von Beljeq. Beide Ansichten lassen sich mit Escape schließen, ohne die Karte darunter zu verschieben.
+**Himmelskugeln** öffnet die Außenansicht. Die Buchstaben A–D stehen für die Fenster, den Draht an den Stützen, den Rest des Seils und das Tragwerk. „Vor dem Brand · 2516“ zeigt am selben Detail, wie die Heiler die Kugeln nutzten. Unter C ist jetzt der Korbaufzug zu sehen. Nach dem Schließen ist wieder 2557. **Fernziele** öffnet die Übersicht von Beljeq. Beide Ansichten lassen sich mit Escape schließen, ohne die Karte darunter zu verschieben.
 
 ## Quellen und Darstellung
 
-Grundlage ist das Grafikerbriefing vom 23. Dezember 2026. **MX 15 „Die Heiler“** beschreibt das Dorf im Jahr 2516 und die Flucht aus Brüssel 2012. Die Palisade umschließt das Dorf und das ausgebrannte Atomium. Der fortbestehende Handel ist eine Annahme für Ende 2556 nach dem Blackout (MX 700 und 701). Wer heute den Titel des Majistee trägt, bleibt offen. Die Heiler und ihre Nachfahren leben nicht mehr.
+Grundlage ist das Grafikerbriefing vom 23. Dezember 2026. **MX 15 „Die Heiler“** beschreibt das Dorf im Jahr 2516 und die Flucht aus Brüssel 2012. Die Palisade umschließt das Dorf und das ausgebrannte Atomium. Der fortbestehende Handel ist eine Annahme für 2557 nach dem Blackout (MX 700 und 701). Wer heute den Titel des Majistee trägt, bleibt offen. Die Heiler und ihre Nachfahren leben nicht mehr.
 
 Der einzige Weltmarker liegt am [Reiseanker von MX 15](maddraxiversum-reiserouten.md#mx-15-an-den-himmelskugeln). Das alte Zentrum ist Ort 25 im Atlas. **HC 1 und MX 1** beschreiben den Krisenstab, **HC 8 und 9** die Expedition und die veränderte Küste, **MX 284** Moong und Schatoo Dafree. Der rote Pfeil zeigt zum verschobenen Nordpol (MX 31). Die Karte ist nach heutigem Norden ausgerichtet. Deshalb liegt das [Dünendorf im heutigen Nordosten](plans/maddraxiversum-beljeq-2556.md#landschaft-und-quellen). Der angenommene Anstieg des Meeresspiegels beträgt acht Meter.
 

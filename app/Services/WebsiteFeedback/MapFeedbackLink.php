@@ -24,7 +24,7 @@ final readonly class MapFeedbackLink
      */
     public function url(array $position, array $countries = [], array $cycles = [1]): string
     {
-        return route('maddraxiversum.index', [
+        return route('karten.erde.index', [
             'review' => Crypt::encryptString(json_encode(['map_feedback' => $position, 'countries' => $countries, 'cycles' => $cycles], JSON_THROW_ON_ERROR)),
         ]);
     }

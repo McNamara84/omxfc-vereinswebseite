@@ -1,18 +1,18 @@
-# Millan und Umgebung, Ende 2556
+# Millan und Umgebung, 2557
 
 ## Auf der Karte
 
-Mit dem Grundzugang zum Maddraxiversum kann man auf Z12 über Millan weiter hineinzoomen. Die Ortsblätter **Millan** und **Montsaa** öffnen die Detailansicht auch von niedrigeren Zoomstufen aus. Für den Stadtplan fallen keine zusätzlichen Baxx an.
+Mit dem Grundzugang zur Karte der Erde kann man auf Z12 über Millan weiter hineinzoomen. Die Ortsblätter **Millan** und **Montsaa** öffnen die Detailansicht auch von niedrigeren Zoomstufen aus. Für den Stadtplan fallen keine zusätzlichen Baxx an.
 
 | Einstieg | Ansicht |
 | --- | --- |
-| [Umland](/maddraxiversum?lat=45.48&lng=9.17&zoom=13) | Dörfer, Olanya, Montsaa, Lichtung und Flugfeld |
-| [Stadtkern](/maddraxiversum?lat=45.464&lng=9.176&zoom=15) | Palisade, Tor, Kloster, Domo und Festung |
-| [Sansiiro](/maddraxiversum?lat=45.477&lng=9.13&zoom=16) | Stadion und Dorf mit Kranhaus |
+| [Umland](/karten/erde?lat=45.48&lng=9.17&zoom=13) | Dörfer, Olanya, Montsaa, Lichtung und Flugfeld |
+| [Stadtkern](/karten/erde?lat=45.464&lng=9.176&zoom=15) | Palisade, Tor, Kloster, Domo und Festung |
+| [Sansiiro](/karten/erde?lat=45.477&lng=9.13&zoom=16) | Stadion und Dorf mit Kranhaus |
 
 Die Links sind Pfade innerhalb der angemeldeten Website. Die 24 Nummern und zwölf Untereinträge lassen sich über **Alle 36 Schauplätze** öffnen. Mehrere Marker können dasselbe Blatt öffnen, etwa die 15 namenlosen Siedlungen des Dorfrings. Escape schließt das Blatt oder das Verzeichnis. **Zur Weltkarte** stellt den vorherigen Ausschnitt wieder her. Beim Herauszoomen bleibt die geografische Position erhalten.
 
-Die beiden Zusatzebenen **Historische Spuren** und **Kanalisation** beginnen beim Einstieg ausgeschaltet. Die Wegverläufe und das Kanalnetz sind angenähert. Die drei Figma-Illustrationen sind KI-gestützte Rekonstruktionen. Die letzte im Briefing beschriebene lokale Handlung spielt 2520. Die Darstellung für Ende 2556 schreibt Verfall und Vegetation fort.
+Die beiden Zusatzebenen **Historische Spuren** und **Kanalisation** beginnen beim Einstieg ausgeschaltet. Die Wegverläufe und das Kanalnetz sind angenähert. Die drei Figma-Illustrationen sind KI-gestützte Rekonstruktionen. Die letzte im Briefing beschriebene lokale Handlung spielt 2520. Die Darstellung für 2557 schreibt Verfall und Vegetation fort.
 
 ## Kartenmaterial und Redaktion
 
@@ -41,7 +41,7 @@ Der [Exporter](../tools/maps/build_millan.py) prüft 63 Ittalya-Kacheln auf Deck
 
 Die [Grenzen](../resources/maps/maddraxiversum/millan/bounds.json) bestehen aus der Referenzstufe und den XYZ-Koordinaten der Nordwest- und Südostecke. Die Südostkante ist exklusiv. Das Frontend berechnet die erlaubte Mitte aus der Schnittmenge der jeweiligen Region und der um die halbe Ansichtsgröße samt Rand verkleinerten Übersicht. Wenn auf besonders breiten Fenstern Z13 nicht passt, folgt Z14. Leaflet begrenzt das Ziehen direkt. Die Trägheit bleibt innerhalb der Detailkarte abgeschaltet.
 
-Die Karte wartet auf die dekodierte Übersicht, bevor sie die Weltansicht verlässt. Dieses Bild und ein Z15-Panorama der beiden Siedlungen überbrücken das Laden der Detailkacheln. Bei fehlendem Panorama lädt die Karte stattdessen die einzelnen Z15-Kacheln. Die normalen Kartenrouten enden bei Z12. Die privaten Abrufe unter `/maddraxiversum/karte/{layer}/millan/` übernehmen Rollen, Nebel und Prüfzugriff der Weltkarte. Bei abweichendem Hash der Ittalya-Maske oder fehlender Freigabe des gesamten Ausschnitts bleibt der Einstieg gesperrt. Nach Änderungen der Maske den Export und die Zugriffsprüfungen wiederholen.
+Die Karte wartet auf die dekodierte Übersicht, bevor sie die Weltansicht verlässt. Dieses Bild und ein Z15-Panorama der beiden Siedlungen überbrücken das Laden der Detailkacheln. Bei fehlendem Panorama lädt die Karte stattdessen die einzelnen Z15-Kacheln. Die normalen Kartenrouten enden bei Z12. Die privaten Abrufe unter `/karten/erde/karte/{layer}/millan/` übernehmen Rollen, Nebel und Prüfzugriff der Weltkarte. Bei abweichendem Hash der Ittalya-Maske oder fehlender Freigabe des gesamten Ausschnitts bleibt der Einstieg gesperrt. Nach Änderungen der Maske den Export und die Zugriffsprüfungen wiederholen.
 
 ## Prüfung
 

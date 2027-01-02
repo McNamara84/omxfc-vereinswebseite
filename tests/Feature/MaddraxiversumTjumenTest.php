@@ -20,19 +20,19 @@ beforeEach(function (): void {
 
 test('one Tjumen purchase grants the south, Jugra and Jamal-Nenzen without buying a route', function (): void {
     $member = $this->actingMember('Ehrenmitglied', 20);
-    $map = $this->actingAs($member)->get('/maddraxiversum')->assertOk();
+    $map = $this->actingAs($member)->get('/karten/erde')->assertOk();
     $this->assertRegionPlanLocked($map, 'tjumen');
     /** @var list<array{country: string, title: string, cost: int}> $offers */
     $offers = $map->viewData('offers');
     expect(collect($offers)->sole('country', 'tjumen'))->toMatchArray(['title' => 'Oblast Tjumen', 'cost' => 20]);
-    $drawing = route('maddraxiversum.region-plan-drawing', ['tjumen', 'z4']);
+    $drawing = route('karten.erde.region-plan-drawing', ['tjumen', 'z4']);
     $this->get($drawing)->assertForbidden();
     foreach (['s12', 'j12', 'n12', 'gate', 'maze'] as $id) {
-        $this->get(route('maddraxiversum.tjumen', ['ittalya', $id]))->assertForbidden();
+        $this->get(route('karten.erde.tjumen', ['ittalya', $id]))->assertForbidden();
     }
     expect(collect($this->mapPlaces())->where('planAtlas', 'tjumen'))->toBeEmpty();
 
-    $purchase = route('maddraxiversum.purchase', 'tjumen');
+    $purchase = route('karten.erde.purchase', 'tjumen');
     $this->postJson($purchase, ['cost' => 20])->assertCreated();
     $this->postJson($purchase, ['cost' => 20])->assertUnprocessable();
     expect(app(RewardService::class)->getAvailableBaxx($member))->toBe(0)
@@ -45,14 +45,14 @@ test('one Tjumen purchase grants the south, Jugra and Jamal-Nenzen without buyin
         'cityPlan' => 'gate', 'lat' => 66.383, 'lon' => 72.561, 'oldid' => 125911,
     ]);
     $this->get($drawing)->assertOk()->assertHeader('Content-Type', 'image/svg+xml');
-    $this->get(route('maddraxiversum.tjumen', ['welt', 'gate']))->assertForbidden();
-    $this->get(route('maddraxiversum.magadan', ['ittalya', 'p1']))->assertForbidden();
-    $this->get(route('maddraxiversum.tjumen', ['ittalya', 'plan']))->assertNotFound();
-    $levels = $this->getJson(route('maddraxiversum.labels', 'ittalya'))->assertOk()->json('levels');
+    $this->get(route('karten.erde.tjumen', ['welt', 'gate']))->assertForbidden();
+    $this->get(route('karten.erde.magadan', ['ittalya', 'p1']))->assertForbidden();
+    $this->get(route('karten.erde.tjumen', ['ittalya', 'plan']))->assertNotFound();
+    $levels = $this->getJson(route('karten.erde.labels', 'ittalya'))->assertOk()->json('levels');
     expect(collect($levels)->collapse()->pluck('name')->all())
         ->toContain('Oblast Tjumen', 'Jugra', 'Jamal-Nenzen', 'Ob', 'Irtysch', 'Tura', 'Ob-Bucht')
         ->not->toContain('Krasnojarsk', 'Kasachstan');
-    $this->getJson(route('maddraxiversum.journeys', 'ittalya'))->assertOk()->assertDontSee('Nydda');
+    $this->getJson(route('karten.erde.journeys', 'ittalya'))->assertOk()->assertDontSee('Nydda');
 });
 
 test('all Tjumen map series reach Z12 and link the two distinct fortresses of 2519', function (): void {
@@ -80,7 +80,7 @@ test('all Tjumen map series reach Z12 and link the two distinct fortresses of 25
             continue;
         }
         $seen[$section['view']] = true;
-        $response = $this->get(route('maddraxiversum.tjumen', ['ittalya', $id]))->assertOk()
+        $response = $this->get(route('karten.erde.tjumen', ['ittalya', $id]))->assertOk()
             ->assertHeader('Content-Type', 'image/webp');
         expect($response->headers->get('Cache-Control'))->toContain('private', 'no-store');
         if (isset($section['mapImage'])) {
@@ -112,7 +112,7 @@ test('MX 85 follows the ARET to Nydda and MX 86 leaves south of the bay without 
         ->and($visible[0])->toContain([65.6, 72.9])->not->toContain([58.8, 59.3]);
 
     $this->actingAs($this->unlockedMapMember(['tjumen'], [4]));
-    $response = $this->getJson(route('maddraxiversum.journeys', 'ittalya'))->assertOk()
+    $response = $this->getJson(route('karten.erde.journeys', 'ittalya'))->assertOk()
         ->assertSee('Nydda')->assertDontSee('Tura-Pass');
     $stages = collect($response->json('legs'));
     expect($stages->sole('book', 85)['path'])->toBe($arrival['path'])
