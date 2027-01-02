@@ -124,6 +124,32 @@ final readonly class MaddraxikonAccess
         return $until?->isFuture() ? $until : null;
     }
 
+    /**
+     * Zugang für die Anzeige im Profil. `pending` heißt: Das Wiki kennt ihn noch nicht.
+     *
+     * @return array{state: 'free'|'author'|'paid'|'none', until: ?CarbonImmutable, pending: bool}
+     */
+    public function status(User $user): array
+    {
+        $target = $this->targetUntil($user);
+        $free = $target instanceof CarbonImmutable && $this->isFree($user);
+        if (! $free && $this->hasAuthorAccess($user)) {
+            return ['state' => 'author', 'until' => null, 'pending' => false];
+        }
+        if (! $target instanceof CarbonImmutable) {
+            return ['state' => 'none', 'until' => null, 'pending' => false];
+        }
+
+        $link = $this->activeLink($user);
+        $synced = MaddraxikonAccessGrant::query()
+            ->forWiki((string) $link?->wiki_key, MaddraxikonAccessGrant::GROUP_MEMBER)
+            ->where('wiki_user_id', $link?->wiki_user_id)
+            ->where('synced_until', '>', now())
+            ->exists();
+
+        return ['state' => $free ? 'free' : 'paid', 'until' => $free ? null : $target, 'pending' => ! $synced];
+    }
+
     /** Der kostenlose Startmonat wird pro Mitglied genau einmal vergeben. */
     public function grantStartMonth(User $user): bool
     {

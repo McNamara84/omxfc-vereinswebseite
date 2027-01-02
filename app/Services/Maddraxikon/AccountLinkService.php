@@ -31,6 +31,7 @@ final readonly class AccountLinkService
     public function __construct(
         private MembersTeamMembershipLock $membershipLock,
         private ProfileContactUpdateNotifier $profileContactUpdateNotifier,
+        private MaddraxikonAccess $access,
     ) {}
 
     public function activate(
@@ -145,6 +146,10 @@ final readonly class AccountLinkService
                         ]);
                     }
 
+                    if (MaddraxikonAccess::enabled()) {
+                        $this->access->grantStartMonth($user);
+                    }
+
                     return $link;
                 });
         } catch (QueryException $exception) {
@@ -157,6 +162,8 @@ final readonly class AccountLinkService
 
             throw $exception;
         }
+
+        SyncMaddraxikonAccess::request();
 
         try {
             Mail::to($user->email)->queue(new MaddraxikonAccountLinked(
